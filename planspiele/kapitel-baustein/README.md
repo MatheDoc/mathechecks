@@ -30,7 +30,7 @@ Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` sta
 Vorbild ist `planspiele/velotec-1/`. Ein Spiel bringt nur mit:
 
 - **`plan.js`:** `const SPIEL = Spiel({ … })` mit `key` (Ordnername, Kennung im Speicher), `marke` (Kopfzeile), `titel`, `gebiet`, `guthaben`, `text`, `stufen` (`name`, `thema`, `kapitel`) und `checks` (Texte der Links ins Training je `check_id`). Ein Kapitel hat `key` (zugleich sein Ordner), `title`, `kurz` und `checks`. Mit `folgt: true` ist es nur angekündigt: Es steht auf der Startseite, zählt nicht zur Kette und sperrt nichts. Kennungen aus Kleinbuchstaben, Ziffern und Bindestrichen, höchstens 30 Zeichen; sie ändern sich nie.
-- **`index.html`:** die Startseite. Setzt die Farben, lädt `spielstand.js`, `kasse.js`, `kern.js`, `leute.js`, `kapitel.js`, `spiel.js`, `plan.js` und ruft `SPIEL.startseite({ kulisse, bilder })` auf. `bilder` zeichnet je Kapitel die Karte. `kulisse(c, W, H, t, { boden, links })` bekommt zusätzlich den freien Platz rechts neben dem Text: `boden` ist seine Unterkante, `links` sein linker Rand. Dorthin gehört ein Blickfang.
+- **`index.html`:** die Startseite. Setzt die Farben, lädt `spielstand.js`, `kasse.js`, `kern.js`, `leute.js`, `kapitel.js`, `spiel.js`, `plan.js` und ruft `SPIEL.startseite({ kulisse, bilder })` auf. `bilder` zeichnet je Kapitel die Karte. `kulisse(c, W, H, t, { boden, links, stufen })` bekommt zusätzlich den freien Platz rechts neben dem Text: `boden` ist seine Unterkante, `links` sein linker Rand. Dorthin gehört ein Blickfang. Mit `lang: true` reicht die Kulisse über die ganze Seite statt nur über den ersten Bildschirm; `stufen` nennt dafür je Stufe ihre Oberkante `y` und die freie Fläche rechts neben den Karten `frei: { x, y, b, h }` (Beispiel: `velotec-1/index.html`).
 - **Startseite:** Stufen untereinander, je Stufe eine Zeile mit bis zu drei Kapiteln nebeneinander (Autor, 2026-12-23). Sie darf scrollen, die Kulisse scrollt mit dem Kopf weg.
 - **Karten der Startseite** nennen unter dem Kurztext klein die Kompetenzen, gebildet aus `checks` (Form „Lernbereich Nummer: Kompetenz“).
 - **je Kapitel ein Ordner** wie unten beschrieben. Bilder, die mehrere Kapitel oder die Startseite brauchen, stehen in einem gemeinsamen Ordner (Vorbild `velotec-gemeinsam/bilder.js`).
@@ -163,7 +163,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 |---|---|
 | `spiel` | `SPIEL.kapitel('<key>')`, siehe „Ein Planspiel aus Kapiteln“. Im Browser bleibt daneben nur der letzte Fall (`planspiel-<spiel>-<key>`). |
 | `schluessel`, `guthaben` | nur ohne `spiel`: Schlüssel im `localStorage` und Startpunkte. Gespeichert werden der letzte Fall und das beste Ergebnis je Auswahl. |
-| `logik`, `auswahl` | Objekt aus `logik.js`; drei Karten der Auswahl mit `key`, `name`, `unter`, `text` |
+| `logik`, `auswahl` | Objekt aus `logik.js`; drei Karten der Auswahl mit `key`, `name`, `unter`, `text`; in allen Kapiteln einer Stufe dieselben drei (Regel in `docs/plattform/spiele-kapitelmuster.md`) |
 | `ablauf` | Nummern der Fragen und Entscheidungen, etwa `[0, 1, 2, 3, 4, menge, 5, 6, 7, vertrag]` |
 | `texte`, `leute` | wie im Beispiel; Personen siehe „Leute“ |
 | `bild(x, W, H, m)`, `kulisse(c, W, H, t)` | zeichnen Auswahlkarte und Hintergrund (`t` in Sekunden) |

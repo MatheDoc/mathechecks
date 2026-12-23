@@ -36,8 +36,10 @@ const Spiel = plan => {
   }
 
   /* bilder: { key: (x, W, H) => … } zeichnet die Karte eines Kapitels; kulisse(c, W, H, t, platz) den Hintergrund.
-     platz: { boden, links }: Rechts neben dem Text und über den Stufen ist Raum für einen Blickfang; boden ist seine Unterkante, links sein linker Rand. */
-  function startseite({ bilder, kulisse }) {
+     platz: { boden, links, stufen }: Rechts neben dem Text und über den Stufen ist Raum für einen Blickfang; boden ist seine Unterkante, links sein linker Rand.
+     stufen: je Stufe { y, frei }, y ist ihre Oberkante, frei { x, y, b, h } die Fläche rechts neben ihren Karten (b höchstens 0: kein Platz).
+     lang: Die Kulisse reicht über die ganze Seite, sonst nur über den ersten Bildschirm und läuft dann ins Dunkle aus. */
+  function startseite({ bilder, kulisse, lang = false }) {
     const K = Kapitel;
     function karte(k, u) {
       const e = u && u.eintrag, innen = `<canvas data-bild="${k.key}"></canvas><span class="nr"><span class="small dim">Kapitel ${k.nr}</span>${k.folgt ? '<span class="ps-marke zu">folgt</span>' : u.marke}</span><h3>${k.title}</h3><p>${k.kurz}</p><div class="checks">${kompetenzen(k)}</div>
@@ -54,7 +56,8 @@ const Spiel = plan => {
       male();
     }
     const male = () => K.app.querySelectorAll('[data-bild]').forEach(c => { if (bilder[c.dataset.bild]) bilder[c.dataset.bild](K.fit(c), c.clientWidth, c.clientHeight); });
-    K.el('kulisse').classList.add('oben'); render(); K.kulisse((c, W, H, t) => { const s = K.app.querySelector('.stufen'), h = K.app.querySelector('.hero').getBoundingClientRect(); kulisse(c, W, H, t, { boden: s.offsetTop - 22, links: h.right + 30 }); }, male); Kasse.beiAenderung(render);
+    const flaeche = st => { const o = scrollY, k = st.querySelector('.karten').getBoundingClientRect(), l = [...st.querySelectorAll('.modell')].pop().getBoundingClientRect(), x = l.right + 18; return { y: st.getBoundingClientRect().top + o, frei: { x, y: k.top + o, b: k.right - x, h: k.height } }; };
+    K.el('kulisse').classList.add(lang ? 'lang' : 'oben'); render(); K.kulisse((c, W, H, t) => { const s = K.app.querySelector('.stufen'), h = K.app.querySelector('.hero').getBoundingClientRect(); kulisse(c, W, H, t, { boden: s.offsetTop - 22, links: h.right + 30, stufen: [...s.children].map(flaeche) }); }, male); Kasse.beiAenderung(render);
     addEventListener('pageshow', e => { if (e.persisted) render(); });   /* „Zurück“ im Browser zeigt sonst den alten Stand */
   }
 

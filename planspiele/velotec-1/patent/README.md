@@ -4,7 +4,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23, vom Aut
 
 ## Ablauf
 
-1. Neuheit wählen: Froschkönig (schwimmt), Siebenschläfer (zum Schlafen), Barista (wird zum Café).
+1. Neuheit wählen: Haubentaucher (schwimmt), Siebenschläfer (zum Schlafen), Barista (wird zum Café).
 2. Sechs Fragen: leichter Einstieg (ablesen oder Fixkosten), Preis-Absatz-Funktion, Preis und Absatz, Stückkosten oder Ergebnis, Gewinnschwelle, Preis mit den höchsten Einnahmen. Dann **Entscheidung 1**: Welchen Preis setzt du?
 3. Ein Ereignis, drei Fragen, dann **Entscheidung 2**: Welcher Preis gilt ab jetzt?
 4. Bilanz.
@@ -47,8 +47,8 @@ Links läuft Kundschaft am Preisschild vorbei, rechts wandert die verkaufte Stü
 ## Dateien und Prüfen
 
 - `logik.js`, `index.html`: Logik und Oberfläche; Anhänger, Leute und Kulisse stehen in `../../velotec-gemeinsam/bilder.js`
-- `pruefe_logik.js`: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json frosch` (oder `sieben`, `barista`; ohne Modell alle), 150 Partien je Fall
+- `pruefe_logik.js`: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json taucher` (oder `sieben`, `barista`; ohne Modell alle), 150 Partien je Fall
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet alle Sollwerte unabhängig nach
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/velotec-1/patent`
 
-Einzelne Stelle: `?seed=7&wahl=frosch&ereignis=material&richtung=rauf#schritt=5`, Schritt 0 bis 13.
+Einzelne Stelle: `?seed=7&wahl=taucher&ereignis=material&richtung=rauf#schritt=5`, Schritt 0 bis 13.

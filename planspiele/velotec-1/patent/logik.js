@@ -8,10 +8,10 @@ const Patent = (() => {
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe: x => zahl(x), nah: (q, x, b) => q.fein ? 0.004 : Math.max(q.einheit === 'Stück' ? 0 : 0.6, Math.abs(b) * 0.0005),
     knapp: (q, x) => q.rand && Math.abs(x - q.soll) <= 1 ? 'Das ist knapp daneben. Prüfe, in welche Richtung hier gerundet werden muss.' : Math.abs(x - q.soll) <= Math.abs(q.soll) * 0.02 ? 'Das ist knapp daneben. Rechne genauer oder runde erst am Ende.' : '' });
 
-  /* Alle Namen sind männlich (der Froschkönig, einen Froschkönig); mz: Mehrzahl.
+  /* Alle Namen sind männlich (der Haubentaucher, einen Haubentaucher); mz: Mehrzahl.
      a, xw (Wendestelle von K), c, d, m, n: Bereiche der Zahlen */
   const MODELLE = [
-    { key: 'frosch', name: 'Froschkönig', mz: 'Froschkönige', unter: 'Anhänger, der schwimmen kann', text: 'Rollt hinter dem Rad zum See und fährt dort als Boot weiter. Der günstigste der drei.', a: [.004, .005, .008, .01], xw: reihe(75, 150, 25), c: reihe(250, 600, 10), d: reihe(20000, 60000, 2000), m: [2, 2.5, 4], n: reihe(900, 1500, 10) },
+    { key: 'taucher', name: 'Haubentaucher', mz: 'Haubentaucher', unter: 'Anhänger, der schwimmen kann', text: 'Rollt hinter dem Rad zum See und fährt dort als Boot weiter. Der günstigste der drei.', a: [.004, .005, .008, .01], xw: reihe(75, 150, 25), c: reihe(250, 600, 10), d: reihe(20000, 60000, 2000), m: [2, 2.5, 4], n: reihe(900, 1500, 10) },
     { key: 'sieben', name: 'Siebenschläfer', mz: 'Siebenschläfer', unter: 'Anhänger, in dem man schläft', text: 'Bett, Dach und Leselampe für die Radreise. Viel Handarbeit, hoher Preis.', a: [.01, .02], xw: reihe(40, 90, 10), c: reihe(400, 1000, 20), d: reihe(20000, 60000, 2000), m: [4, 6, 8], n: reihe(1800, 3000, 20) },
     { key: 'barista', name: 'Barista', mz: 'Baristas', unter: 'Anhänger, der zum Café wird', text: 'Markise auf, Tresen raus, Espresso marsch. Kleine Serie, sehr hoher Preis.', a: [.2, .25, .4, .5], xw: reihe(20, 60, 5), c: reihe(1200, 3000, 50), d: reihe(30000, 90000, 2000), m: [12, 16, 24, 32], n: reihe(4500, 9000, 20) },
   ];

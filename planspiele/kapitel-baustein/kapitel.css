@@ -74,6 +74,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; } a:fo
 
 /* Startseite eines Spiels (spiel.js): Stufen untereinander, je Stufe eine Zeile mit ihren Kapiteln. Die Kulisse scrollt mit dem Kopf weg. */
 #kulisse.oben { position: absolute; inset: 0 0 auto; height: 100vh; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+#kulisse.lang { position: absolute; height: 100%; } body:has(#kulisse.lang) { position: relative; min-height: 100vh; }
 .spielkopf { min-height: 312px; } .spielkopf .hero { flex: none; width: 640px; padding-top: 8px; } .spielkopf .hero p { font-size: 17px; line-height: 1.45; } .spielkopf .hero .regel { font-size: 14.5px; margin-top: 8px; }
 h1 i { color: var(--akzent); font-style: normal; }
 .spielkopf { display: flex; align-items: flex-start; gap: 24px; } .konto { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 9px; padding: 9px 12px; margin-top: 2px; border-radius: 12px; background: rgba(8,5,8,.72); }

@@ -29,28 +29,29 @@
 <script>
 'use strict';
 (() => {
-  const K = Kapitel, P = Lehrjahr, { zahl, eur, ganz, GROSS } = Kern, { MODELLE } = P, { sgn } = Velotec, { set, fit } = K, { anhaenger, markiert, werkstatt, karte, LEUTE } = VeloBilder;
+  const K = Kapitel, P = Lehrjahr, { zahl, eur, ganz, GROSS } = Kern, { MODELLE } = P, { sgn } = Velotec, { set, fit } = K, { anhaenger, markiert, werkstatt, strecke, karte, LEUTE } = VeloBilder;
   const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', stueck: '#f6f0e8', variabel: '#c79bff', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' };
   const { schritt, achsen, kurve, ablesen } = VeloWerkzeug(F);
   const lg = (col, t, erst) => `<i class="lg ${erst ? 'e' : ''}" style="background:${col}"></i>${t}`;
 
-  /* ================= Links Lage und Notizen, rechts das Blatt ================= */
-  const zweit = () => K.ab(4), angebot = () => K.ab('sonder');
+  /* ================= Links Lage und Notizen, rechts das Blatt: 0 Einnahmen und Kosten, 1 Grenzerlös und Grenzkosten, 2 Kosten je Stück ================= */
+  const blatt = () => K.ab(6) ? 2 : K.ab(4) ? 1 : 0, angebot = () => K.ab('sonder');
   function links(s) {
-    const z = zweit(), { mz } = s.modell, preis = z || K.geloest(1) && K.S.F[1].id === 'preis';
-    const lage = angebot() ? `<h2>Ein Fahrradverleih fragt an</h2><p style="margin-top:7px">Er zahlt einen Sonderpreis und nimmt so viele ${mz}, wie du willst. Der feste Auftrag wird auf jeden Fall gebaut.</p>`
-      : z ? '<h2>Wasser im Büro</h2><p style="margin-top:7px">Ein Rohr ist geplatzt, das erste Blatt ist hin. Geblieben ist das zweite: Was kostet ein einzelner Anhänger, je nach Stückzahl?</p>'
+    const z = blatt(), { mz } = s.modell, preis = z ? z === 2 : K.geloest(1) && K.S.F[1].id === 'preis';
+    const lage = angebot() ? `<h2>Ein Fahrradverleih fragt an</h2><p style="margin-top:7px">Er zahlt einen Sonderpreis und nimmt so viele ${mz}, wie du willst. Der Auftrag des Handels wird auf jeden Fall gebaut.</p>`
+      : z === 2 ? '<h2>Kosten je Stück</h2><p style="margin-top:7px">Auf dem dritten Blatt stehen neben den Grenzkosten die Stückkosten, einmal mit allen Kosten und einmal nur mit Material und Lohn.</p>'
+      : z ? '<h2>Neues Quartal, neuer Preis</h2><p style="margin-top:7px">Das erste Blatt gilt nicht mehr. Das zweite zeigt für jede Stückzahl, was ein weiterer Anhänger einbringt und was er zusätzlich kostet.</p>'
       : `<h2>Dein erstes Quartal</h2><p style="margin-top:7px">Gerechnet hat in dieser Werkstatt nie jemand. Es gibt nur ein Blatt der Buchhalterin: Einnahmen und Kosten im Quartal, je nach Stückzahl. Den Preis macht der Markt.</p>`;
-    const daten = [['Kapazität', `${zahl(s.cap)} Stück`], ...(preis ? [['üblicher Preis', eur(s.p)]] : []), ...(angebot() ? [['fester Auftrag', `${zahl(s.x0)} Stück`], ['Sonderpreis', eur(s.q)]] : [])];
-    const notiz = K.S.notiz.filter(q => !z || q.wert === GROSS || K.S.F.indexOf(q) > 3).map(q => ({ t: q.merke, wichtig: q.wert === GROSS }));
+    const daten = [['Kapazität', `${zahl(s.cap)} Stück`], ...(preis ? [['Marktpreis', eur(z ? s.p2 : s.p)]] : []), ...(angebot() ? [['fester Auftrag', `${zahl(s.x0)} Stück`], ['Sonderpreis', eur(s.q)]] : [])];
+    const notiz = K.S.notiz.filter(q => !z || K.S.F.indexOf(q) > 3).map(q => ({ t: q.merke, wichtig: q.wert === GROSS }));
     return `<div class="panel">${lage}</div><div class="panel"><h3>Im Quartal</h3><div class="dl" style="margin-top:6px">${daten.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div></div><div class="panel">${K.notizblock(notiz)}</div>`;
   }
-  const LEGENDE = [lg(F.erloes, 'Einnahmen $E$', 1) + lg(F.kosten, 'Kosten $K$'), lg(F.kosten, "Grenzkosten $K'$", 1) + lg(F.stueck, 'Stückkosten $k$') + lg(F.variabel, 'variable Stückkosten $k_v$')];
-  const rechts = () => `<div class="panel"><h3>${zweit() ? 'Kosten je Stück' : 'Einnahmen und Kosten'}</h3><canvas id="bild" class="bild" style="height:352px;margin-top:8px"></canvas>
-      <p class="small dim" style="margin-top:6px">${LEGENDE[+zweit()]}</p><p class="small dim">Zeig mit Maus oder Finger ins Diagramm, um Werte abzulesen.</p></div>
+  const LEGENDE = [lg(F.erloes, 'Einnahmen $E$', 1) + lg(F.kosten, 'Kosten $K$'), lg(F.erloes, "Grenzerlös $E'$", 1) + lg(F.kosten, "Grenzkosten $K'$"), lg(F.kosten, "Grenzkosten $K'$", 1) + lg(F.stueck, 'Stückkosten $k$') + lg(F.variabel, 'variable Stückkosten $k_v$')];
+  const rechts = () => `<div class="panel"><h3>${['Einnahmen und Kosten', 'Grenzerlös und Grenzkosten', 'Kosten je Stück'][blatt()]}</h3><canvas id="bild" class="bild" style="height:352px;margin-top:8px"></canvas>
+      <p class="small dim" style="margin-top:6px">${LEGENDE[blatt()]}</p><p class="small dim">Zeig mit Maus oder Finger ins Diagramm, um Werte abzulesen.</p></div>
     <div class="panel"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 95000-72000', { zeile: true })}</div>`;
 
-  const blatt1 = s => [['Einnahmen', v => s.p * v, F.erloes], ['Kosten', v => s.f.K(v), F.kosten]], blatt2 = s => [["K'", v => s.f.Ks(v), F.kosten], ['k', v => v > 0 ? s.f.k(v) : Infinity, F.stueck], ['kᵥ', v => s.f.kv(v), F.variabel]];
+  const blatt1 = s => [['Einnahmen', v => s.p * v, F.erloes], ['Kosten', v => s.f.K(v), F.kosten]], blatt2 = s => [["E'", () => s.p2, F.erloes], ["K'", v => s.f.Ks(v), F.kosten]], blatt3 = s => [["K'", v => s.f.Ks(v), F.kosten], ['k', v => v > 0 ? s.f.k(v) : Infinity, F.stueck], ['kᵥ', v => s.f.kv(v), F.variabel]];
   const hoch1 = s => Math.max(s.p * s.cap, s.f.K(s.cap)) * 1.04;
   /* Kurven im Rahmen halten: k geht links gegen unendlich, K' läuft rechts oben hinaus */
   function kurven(x, A, W, H, s, L, ab = 0, blass = () => 1) {
@@ -65,8 +66,9 @@
     schildchen(x, W, A, `Sonderpreis ${eur(s.q)}`, A.L + 4, Y - 23, F.akzent); schildchen(x, W, A, `fester Auftrag: ${zahl(s.x0)}`, X0 - 60, A.T + 2, F.text);
   }
   function maleBild() {
-    const c = K.el('bild'), x = fit(c), { s } = K.S, z = zweit(), W = c.clientWidth, H = c.clientHeight, L = z ? blatt2(s) : blatt1(s);
-    const A = achsen(x, W, H, { xM: s.cap, lo: 0, hi: z ? s.hi : hoch1(s), je: z, ny: 7, nx: s.cap < 1000 ? 7 : 5 }); kurven(x, A, W, H, s, L, z ? s.cap / 200 : 0);
+    const c = K.el('bild'), x = fit(c), { s } = K.S, n = blatt(), z = n > 0, W = c.clientWidth, H = c.clientHeight, L = [blatt1, blatt2, blatt3][n](s);
+    const A = achsen(x, W, H, { xM: s.cap, lo: 0, hi: z ? s.hi : hoch1(s), je: z, ny: 7, nx: s.cap < 1000 ? 7 : 5 }); kurven(x, A, W, H, s, L, n === 2 ? s.cap / 200 : 0);
+    if (!z) { strich(x, A.X(s.cap), A.T, A.X(s.cap), H - A.B, F.dim); schildchen(x, W, A, `Kapazität ${zahl(s.cap)}`, W, H - A.B - 23, F.dim); }
     if (angebot()) auftrag(x, A, W, H, s); ablesen(x, A, W, H, s.cap, L, z);
   }
 
@@ -97,7 +99,7 @@
   }
 
   function laufSonder(s, e) {
-    const { f, q, x0, cap, modell: m } = s, fest = gruppen(s, 0, x0, s.p), G = gruppen(s, x0, x0 + e.n, q), L = blatt2(s);
+    const { f, q, x0, cap, modell: m } = s, fest = gruppen(s, 0, x0, s.p2), G = gruppen(s, x0, x0 + e.n, q), L = blatt3(s);
     return { zaehler: ['Fester Auftrag', 'Zusätzlich gebaut', 'Einnahmen daraus', 'Zusätzliche Kosten', 'Ergebnis des Sonderauftrags'], hoehe: 296, dauer: e.n ? 6 : 2.4, titel: 'Der Sonderauftrag', bericht: P.berichtSonder(s, e),
       warten: `Grau ist der feste Auftrag, danach kommt der Sonderauftrag. Jeder Anhänger im Bild steht für ${jeBild(G.gr)}.<br>Grün: bringt mehr ein, als er zusätzlich kostet. Rot: kostet mehr.`, male(u, x, W, H) {
         const D = H - HOF, A = achsen(x, W, D, { xM: cap, lo: 0, hi: s.hi, je: true, L: 58, nx: 9 }), fertig = u >= 1, anteil = e.n ? K.anteil(u, .25, 1) : 0, n = Math.round(e.n * anteil), xf = x0 * K.anteil(u, 0, e.n ? .25 : 1);
@@ -124,7 +126,7 @@
   };
   const sonder = {
     id: 'sonder', werte: (s, [n]) => P.werteSonder(s, n), lauf: laufSonder,
-    stelle: s => ({ rede: ['verleih', `Ihr baut im nächsten Quartal ${zahl(s.x0)} ${s.modell.mz} für den Handel, habe ich gehört. Ich zahle nicht so viel wie der, nur <b>${eur(s.q)}</b> je Stück. Dafür nehme ich so viele, wie du mir zusätzlich baust. Kommen wir ins Geschäft?`],
+    stelle: s => ({ rede: ['verleih', `Der Handel nimmt euch im nächsten Quartal nur ${zahl(s.x0)} ${s.modell.mz} ab, habe ich gehört. Ich zahle nicht so viel wie der, nur <b>${eur(s.q)}</b> je Stück. Dafür nehme ich so viele, wie du mir zusätzlich baust. Kommen wir ins Geschäft?`],
       auftrag: `Wie viele ${s.modell.mz} baust du zusätzlich zum festen Auftrag?`, ziel: 'Ziel: möglichst viel Gewinn im Quartal. 0 heißt: Du lehnst ab.', einheit: 'Stück', knopf: 'Antwort geben', leer: 'Trage eine Stückzahl ein, 0 für eine Absage.' }),
     pruefe: (s, [n]) => !ganz(n) ? 'Nur ganze Anhänger, mindestens 0.' : n > s.frei ? `Neben dem festen Auftrag schafft die Werkstatt höchstens ${zahl(s.frei)}.` : '',
     text: (s, { n }) => n ? `Sonderauftrag: ${zahl(n)} zusätzlich` : 'Sonderauftrag abgelehnt', beste: s => s.extra.n, schlecht: s => s.sonder === 'ja' ? 0 : s.frei,
@@ -139,9 +141,10 @@
       tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
     },
     leute: LEUTE,
-    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => werkstatt(c, W, H, t, K.S ? { modell: K.S.s.modell.key } : { x: W - 580, s: 1, text: true }),
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => K.S ? strecke(c, W, H, t, K.S.s.modell.key) : werkstatt(c, W, H, t, { x: W - 580, s: 1, text: true }),
     links, rechts, male: maleBild,
-    meldung: was => was === 4 ? ['buch', 'Im Büro ist ein Rohr geplatzt, das Blatt mit den Einnahmen und Kosten ist nur noch Brei. Gerettet habe ich ein anderes. Es zeigt, was ein einzelner Anhänger kostet, je nachdem, wie viele wir bauen. Damit müssen wir auskommen.'] : null,
+    meldung: was => was === 4 ? ['buch', 'Das erste Quartal ist abgerechnet, und der Marktpreis hat sich geändert. Damit gilt mein altes Blatt nicht mehr. Auf dem neuen siehst du für jede Stückzahl, was ein weiterer Anhänger einbringt und was er zusätzlich kostet.']
+      : was === 6 ? ['buch', 'Bevor du dich mit Kunden an einen Tisch setzt, brauchst du noch dieses Blatt. Die Grenzkosten kennst du schon. Neu ist, was ein Anhänger im Schnitt kostet: einmal mit allen Kosten, einmal nur mit Material und Lohn.'] : null,
     pruefeAntwort: (q, [v]) => q.einheit === 'Stück' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Stückzahl.' : P.tausend(q, v),
     wertText: q => (q.zeigt < 0 ? sgn(q.zeigt) : zahl(q.zeigt, 0) + Kern.NB + q.einheit) + (q.id === 'preis' || q.id === 'fest' ? '' : ' (abgelesen)'),
     bilanz(s) {

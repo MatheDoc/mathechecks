@@ -46,9 +46,12 @@ let wo = ''; setTimeout(() => { if (!fertig) R.fehler.push('Zeitlimit, zuletzt: 
     await lade('index.html?frei'); ok(folge.every(offen), '?frei öffnet alles'); await lade('index.html?frei=0'); pruefeStart('nach ?frei=0');
     gleich(zeilen().length, 0, 'Sprungmarken und ?frei melden nichts');
     /* der Reihe nach: Abbruch, schlechtes Ergebnis, Neuladen, besseres und wieder schlechteres Ergebnis mit anderer Auswahl */
-    let n = 0;
+    let n = 0; const wahlen = {}, stufe = k => plan.stufen.find(s => s.kapitel.some(v => v.key === k.key)).name;
     for (const [i, k] of folge.entries()) {
-      await lade(`${k.key}/index.html?fast`); miss('Auswahl'); ok(text('.modelle + p').includes(i ? `Dein Stand: ${zahl(stand())} Punkte` : `startest mit ${G} Punkten`), 'Satz auf der Auswahl, ' + text('.modelle + p'));
+      await lade(`${k.key}/index.html?fast`); miss('Auswahl');
+      /* in einer Stufe stehen in jedem Kapitel dieselben drei Objekte zur Wahl */
+      const wahl = [...d.querySelectorAll('.modelle .modell')].map(m => m.dataset.k + ' ' + m.querySelector('h2').textContent).join(', '); wahlen[stufe(k)] = wahlen[stufe(k)] || wahl; gleich(wahl, wahlen[stufe(k)], `gleiche Auswahl in der Stufe ${stufe(k)}, ${k.key}`);
+      ok(text('.modelle + p').includes(i ? `Dein Stand: ${zahl(stand())} Punkte` : `startest mit ${G} Punkten`), 'Satz auf der Auswahl, ' + text('.modelle + p'));
       await spiele(0, true, 4); gleich(text('.punkte b').replace(/\D/g, '') > '', true, 'Punkte im Kapitel'); klick('[data-act=ende]'); gleich(zeilen().length, n, 'Abbruch meldet nichts');
       beste[k.key] = await spiele(0, false); n++; ok(beste[k.key] < 0, 'schlechtes Ergebnis ist negativ: ' + beste[k.key]); gleich(zeilen().length, n, 'eine Bilanz, eine Zeile'); w.eval('Kapitel').render(); w.dispatchEvent(new w.Event('resize')); gleich(zeilen().length, n, 'neu gezeichnet, keine weitere Zeile');
       const z = zeilen()[n - 1]; ok(z.format === 'planspiel:' + plan.key && z.unit === k.key && z.result.punkte === beste[k.key] && z.checks.length === k.checks.length, 'Zeile: ' + JSON.stringify(z));

@@ -1,7 +1,7 @@
 /* Prüft die Spiellogik ohne Browser: deno run --allow-read --allow-write planspiele/velotec-1/patent/pruefe_logik.js [zahlen.json] [modell]
-   Mit Dateinamen schreibt es Rohdaten und Sollwerte für die Gegenrechnung in Python (pruefe_logik.py). Mit Modell (frosch, sieben, barista) läuft nur dieses, so lassen sich alle drei gleichzeitig prüfen. */
+   Mit Dateinamen schreibt es Rohdaten und Sollwerte für die Gegenrechnung in Python (pruefe_logik.py). Mit Modell (taucher, sieben, barista) läuft nur dieses, so lassen sich alle drei gleichzeitig prüfen. */
 import { lade, pruefer } from '../../kapitel-baustein/pruefe.js';
-const { Kern, P } = lade(import.meta.url, '../../velotec-gemeinsam/kosten.js'), { fehler, ok, textOk, schluss } = pruefer(/\b1 (Froschkönige|Baristas)\b|[^\d]0,00 €/), JE = 150, roh = [], ids = {}, nur = Deno.args[1];
+const { Kern, P } = lade(import.meta.url, '../../velotec-gemeinsam/kosten.js'), { fehler, ok, textOk, schluss } = pruefer(/\b1 (Baristas)\b|[^\d]0,00 €/), JE = 150, roh = [], ids = {}, nur = Deno.args[1];
 const pkt = Kern.STUFEN, neben = (u, v) => Math.abs(u - v) / v; let n = 0;
 for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Kern.alleFaelle(P.FAELLE)) {
   const summe = {}, plus = (k, v) => { summe[k] = (summe[k] || 0) + v; }, xs = [], ps = [], verh = [], t0 = performance.now();

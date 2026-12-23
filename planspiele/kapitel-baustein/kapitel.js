@@ -43,8 +43,9 @@ const Kapitel = (() => {
 
   /* ================= Kulisse ================= */
   const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0, malt = null;
-  const maleKulisse = ms => { const r = devicePixelRatio || 1; kx.setTransform(r, 0, 0, r, 0, 0); malt(kx, KW, KH, ms / 1000); };
-  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = innerHeight; kul.width = KW * r; kul.height = KH * r; maleKulisse(performance.now()); if (S && S.zeichne) S.zeichne(); }
+  /* Mit der Klasse lang (Startseite) ist die Kulisse so hoch wie die Seite */
+  const khoch = () => kul.classList.contains('lang') ? kul.clientHeight : innerHeight, maleKulisse = ms => { if (khoch() !== KH) return passe(); const r = devicePixelRatio || 1; kx.setTransform(r, 0, 0, r, 0, 0); malt(kx, KW, KH, ms / 1000); };
+  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = khoch(); kul.width = KW * r; kul.height = KH * r; maleKulisse(performance.now()); if (S && S.zeichne) S.zeichne(); }
   /* Der Browser kann den Grafikspeicher jederzeit verwerfen: Dann sind alle Zeichenflächen leer und ihr Maßstab weg. Danach alles neu zeichnen, ohne Eingaben zu verlieren. */
   let stehend = null, frist = 0;
   document.addEventListener('contextrestored', () => { clearTimeout(frist); frist = setTimeout(() => { if (!malt) return; passe(); if (stehend) stehend(); else if (k && (!S || S.fertig)) render(); }, 250); }, true);

@@ -23,10 +23,14 @@
 <script>
 'use strict';
 (() => {
-  const { karte, werkstatt } = VeloBilder, bild = art => (x, W, H) => karte(x, W, H, art);
+  const { karte, werkstatt, betrieb } = VeloBilder, bild = art => (x, W, H) => karte(x, W, H, art);
   SPIEL.startseite({
-    kulisse: (c, W, H, t, { boden, links }) => werkstatt(c, W, H, t, { G: boden, x: Math.max(links + 25, Math.min(W - 610, links + 60)), s: 1, text: true }),
-    bilder: { lehrjahr: bild('rohbau'), preiskampf: bild('packesel'), patent: bild('frosch'), eigenbau: bild('alu') },
+    /* oben die Straße vor der Werkstatt, ab der Stufe Betrieb die Wand des Konstruktionsbüros */
+    lang: true, kulisse(c, W, H, t, { boden, links, stufen: [, { y, frei }] }) {
+      const unten = y - 34; werkstatt(c, W, unten, t, { G: boden, x: Math.max(links + 25, Math.min(W - 610, links + 60)), s: 1, text: true });
+      c.save(); c.translate(0, unten); betrieb(c, W, H - unten, t, frei.x, frei.y - unten, frei.b, frei.h); c.restore();
+    },
+    bilder: { lehrjahr: bild('rohbau'), preiskampf: bild('packesel'), patent: bild('taucher'), eigenbau: bild('alu') },
   });
 })();
 </script>

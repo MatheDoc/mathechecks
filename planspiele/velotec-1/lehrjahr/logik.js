@@ -1,11 +1,11 @@
 'use strict';
 /* Lehrjahr, Spiellogik ohne Oberfläche (README.md). Braucht ../../kapitel-baustein/kern.js und ../../velotec-gemeinsam/kosten.js.
-   Gerechnet wird in € und Stück. Die Terme sieht im Spiel niemand: Alle Antworten kommen aus zwei Diagrammen (Blatt 1: Einnahmen und Kosten, Blatt 2: K', k und k_v). */
+   Gerechnet wird in € und Stück. Die Terme sieht im Spiel niemand: Alle Antworten kommen aus drei Diagrammen (Blatt 1: Einnahmen und Kosten, Blatt 2: E' und K' zum neuen Preis p2, Blatt 3: K', k und k_v). */
 const Lehrjahr = (() => {
   const { zufall, reihe, zahl, eur, tz, KLEIN, GROSS } = Kern, { sgn, loese, Kosten, MODELLE } = Velotec;
   const N = n => zahl(n, 0), tsd = v => Math.round(v / 1000) * 1000, T = v => tz(Math.round(v)), stk = (s, n) => `${N(n)} ${n === 1 ? s.modell.name : s.modell.mz}`;
 
-  /* lage: Das beste Ergebnis liegt mitten im Diagramm (innen) oder an der Kapazitätsgrenze (voll).
+  /* lage: Das beste Ergebnis liegt mitten im Diagramm, und auch die Gewinngrenze ist zu sehen (innen), oder es liegt an der Kapazitätsgrenze (voll).
      sonder, schnitt: Lohnt der Sonderauftrag, und liegt sein Preis unter oder über den Stückkosten beim festen Auftrag? Alle vier Verbindungen kommen vor,
      damit der Vergleich mit den Stückkosten nichts verrät. */
   const FAELLE = { lage: ['innen', 'voll'], sonder: ['ja', 'nein'], schnitt: ['unter', 'ueber'] };
@@ -18,45 +18,50 @@ const Lehrjahr = (() => {
       const a = z.einer(modell.a), xm = z.einer(modell.xm), bm = z.einer(modell.bm), d = z.einer(modell.d), b = 2 * a * xm, c = bm + a * xm * xm;
       if (b * b >= 3 * a * c) continue;
       const f = new Kosten(a, b, c, d), BO = f.BO, xBO = f.xBO, xw = b / (3 * a), voll = lage === 'voll'; if (BO < 1.25 * bm || BO > 2.6 * bm) continue;
-      const p = Math.round(BO * zw(1.1, voll ? 2.2 : 1.6)), innen = f.best(p), st = key === 'packesel' ? 10 : 50, cap = Math.round((voll ? zw(1.2 * xBO, .95 * innen.genau) : innen.genau / zw(.56, .82)) / st) * st;
-      if (p % 5 === 0 || (voll ? f.Ks(cap) > .9 * p || cap < 1.15 * xBO : innen.x % 10 === 0)) continue;
-      const w = voll ? { x: cap, G: f.G(cap, p) } : innen, G = x => f.G(x, p), nst = loese(-a, b, p - c, -d).filter(x => x > 0), gs = nst[0], gg = nst[1];
+      const p = Math.round(BO * zw(1.1, voll ? 2.2 : 1.6)), innen = f.best(p), st = key === 'packesel' ? 10 : 50, nst = loese(-a, b, p - c, -d).filter(x => x > 0), [gs, gg] = nst, cap = Math.round((voll ? zw(1.2 * xBO, .95 * innen.genau) : gg / zw(.86, .95)) / st) * st;
+      if (p % 5 === 0 || (voll ? f.Ks(cap) > .9 * p || cap < 1.15 * xBO : innen.x % 10 === 0 || gg > .955 * cap)) continue;
+      const w = voll ? { x: cap, G: f.G(cap, p) } : innen, G = x => f.G(x, p);
       if (w.G < .15 * d || w.G < 9000 || !(gs > .15 * cap && gs < .75 * w.x) || G(xBO) > .95 * w.G || (!voll && G(cap) > .75 * w.G)) continue;
       if (1000 / (p - f.Ks(gs)) > .02 * cap) continue;   /* Schnitt nicht zu flach zum Ablesen */
 
-      /* Blatt 2: fester Auftrag x0, Sonderpreis q */
-      const hi = 1.2 * p, tol = Math.max(3, .02 * hi), s5 = key === 'packesel' ? 5 : 10, x0 = Math.round(zw(1.1 * xw, (sonder === 'ja' ? .85 : .92) * cap) / s5) * s5, g0 = f.Ks(x0), k0 = f.k(x0), v0 = f.kv(x0);
+      /* Blatt 2: neuer Marktpreis p2 mit der besten Stückzahl w2, deutlich anders als im ersten Quartal */
+      const p2 = Math.round(f.Ks(zw(1.05 * xBO, .93 * cap))), w2 = f.best(p2);
+      if (p2 % 5 === 0 || p2 < 1.06 * BO || p2 < .7 * p || p2 > 1.35 * p || Math.abs(p2 - p) < .07 * p || !w2 || w2.x > .95 * cap || w2.x % 10 === 0 || Math.abs(w2.x - w.x) < .07 * cap) continue;
+
+      /* Blatt 3: fester Auftrag x0, Sonderpreis q */
+      const hi = 1.2 * p2, tol = Math.max(3, .02 * hi), s5 = key === 'packesel' ? 5 : 10, x0 = Math.round(zw(1.1 * xw, (sonder === 'ja' ? .85 : .92) * cap) / s5) * s5, g0 = f.Ks(x0), k0 = f.k(x0), v0 = f.kv(x0);
       /* Bereich für den Sonderpreis: lohnt er sich (gegen g0) und wie liegt er zu den Stückkosten (gegen k0)? */
-      const unten = Math.max(sonder === 'ja' ? 1.12 * g0 : 1.05 * v0, schnitt === 'ueber' ? 1.05 * k0 : 0), oben = Math.min(.96 * p, sonder === 'ja' ? 1e9 : .92 * g0, schnitt === 'unter' ? .94 * (sonder === 'ja' ? BO : k0) : 1e9);
-      if (x0 < 1.08 * xw || g0 > p || Math.ceil(unten) > Math.floor(oben)) continue;
+      const unten = Math.max(sonder === 'ja' ? 1.12 * g0 : 1.05 * v0, schnitt === 'ueber' ? 1.05 * k0 : 0), oben = Math.min(.96 * p2, sonder === 'ja' ? 1e9 : .92 * g0, schnitt === 'unter' ? .94 * (sonder === 'ja' ? BO : k0) : 1e9);
+      if (x0 < 1.08 * xw || g0 > p2 || Math.ceil(unten) > Math.floor(oben)) continue;
       const q = z.aus(Math.ceil(unten), Math.floor(oben)); if (q % 5 === 0) continue;
       const voller = f.best(q), n = sonder === 'ja' ? voller.x - x0 : 0; if (sonder === 'ja' && (voller.x > .95 * cap || n < .12 * cap || n < 8 || n % 10 === 0)) continue;
       const D = m => q * m - (f.K(x0 + m) - f.K(x0));
       /* die gesamte statt der zusätzlichen Stückzahl darf keine Punkte bringen */
       if (sonder === 'ja' && x0 + voller.x <= cap && D(voller.x) > .4 * D(n)) continue;
 
-      /* Stückzahlen und Betrag für die kleinen Fragen, abseits der Kennzahlen */
-      const fern = (x, L) => L.every(y => Math.abs(x - y) >= .05 * cap), frei = reihe(Math.ceil(.2 * cap / 10) * 10, .95 * cap, 10).filter(x => x < cap && fern(x, [gs, w.x]));
+      /* Stückzahlen und Betrag für die kleinen Fragen, abseits der Kennzahlen und im Raster des Zeigers (r) */
+      const fern = (x, L) => L.every(y => Math.abs(x - y) >= .05 * cap), r = cap >= 1500 ? 20 : 10, frei = reihe(Math.ceil(.2 * cap / r) * r, .95 * cap, r).filter(x => x < cap && fern(x, [gs, w.x]));
       const tG = x => Math.max(2000, .03 * f.K(x)), L2 = frei.filter(x => Math.abs(G(x)) > 3 * tG(x));
-      const L3 = frei.filter(x => { const v = [f.Ks(x), f.k(x), f.kv(x)]; return x !== x0 && Math.max(...v) < .94 * hi && [[0, 1], [0, 2], [1, 2]].every(([u, r]) => Math.abs(v[u] - v[r]) > 2.5 * tol) && Math.abs(p - v[0]) > 2.5 * tol; });
+      const L3 = frei.filter(x => { const v = f.Ks(x); return x !== x0 && v < .94 * hi && Math.abs(p2 - v) > 2.5 * tol; });
       if (frei.length < 3 || !L2.length || !L3.length) continue;
       const n1 = z.einer(frei), n2 = z.einer(L2), n3 = z.einer(L3), geld = Math.round(f.K(z.einer(frei)) / 5000) * 5000, reicht = loese(a, -b, c, d - geld).pop();
       if (!(reicht > .15 * cap && reicht < .95 * cap) || n1 === n2 || BO - bm < 3 * tol) continue;
-      return { modell, lage, sonder, schnitt, seed, f, p, cap, w, gs, gg: gg < .96 * cap ? gg : null, xw, x0, q, hi, tol, n1, n2, n3, geld, reicht, extra: { n, x: x0 + n, G: D(n) }, frei: cap - x0,
-        wahl: [z.aus(0, 2), z.aus(0, 2), z.aus(0, 1), z.aus(0, 2), z.aus(0, 2)] };
+      return { modell, lage, sonder, schnitt, seed, f, p, p2, cap, w, w2, gs, gg: gg < .96 * cap ? gg : null, xw, x0, q, hi, tol, n1, n2, n3, geld, reicht, extra: { n, x: x0 + n, G: D(n) }, frei: cap - x0,
+        wahl: [z.aus(0, 2), z.aus(0, 2), z.aus(0, 5), z.aus(0, 3), z.aus(0, 2), z.aus(0, 1)] };
     }
     throw new Error('Kein Zahlensatz: ' + [key, lage, sonder, schnitt, seed]);
   }
   /* Der Sonderauftrag lohnt sich doppelt so oft, wie er abzulehnen ist: Sonst brächte immer ablehnen die Hälfte der Punkte */
   const partie = (key, seed, wunsch, letzte) => { const v = Kern.fall(FAELLE, seed, wunsch, letzte, f => f.sonder === 'ja' ? 2 : 1); return ziehe(key, v.lage, v.sonder, v.schnitt, seed); };
 
-  /* Acht Fragen, alle abzulesen. art: tsd (Blatt 1 in €), stueck, je (Blatt 2 in € je Stück). zeigt: Wert, wie er im Text steht. */
+  /* Acht Fragen, alle abzulesen. art: tsd (Blatt 1 in €), stueck, je (Blatt 2 und 3 in € je Stück). zeigt: Wert, wie er im Text steht. */
   function fragen(s) {
-    const { f, p, cap, n1, n2, n3, modell: { name, mz, mzD } } = s, F = [], G = x => f.G(x, p), E = x => p * x;
+    const { f, p, p2, cap, n1, n2, n3, modell: { name } } = s, F = [], G = x => f.G(x, p), E = x => p * x;
     const geld = [[f.d, 'das, was schon ohne einen einzigen Anhänger anfällt'], ...[n1, n2].flatMap(n => [[f.K(n), `das, was ${N(n)} Stück kosten`], [E(n), `das, was ${N(n)} Stück einbringen`]]), [G(n2), `das Ergebnis bei ${N(n2)} Stück`], [E(cap), 'die Einnahme bei voller Werkstatt'], [f.K(cap), 'das, was eine volle Werkstatt kostet']];
     const mengen = [[s.gs, 'die Stückzahl, ab der ein Gewinn bleibt'], ...(s.gg ? [[s.gg, 'die Stückzahl, ab der wieder ein Verlust entsteht']] : []), [cap, 'die größte mögliche Stückzahl']];
-    const je = [[f.Ks(n3), `das, was bei ${N(n3)} Stück ein weiterer kostet`], [f.k(n3), `das, was ein Stück bei ${N(n3)} Stück im Schnitt insgesamt kostet`], [f.kv(n3), `Material und Lohn je Stück bei ${N(n3)} Stück`], [p, 'der übliche Preis'],
+    const je = [[f.Ks(n3), `das, was bei ${N(n3)} Stück ein weiterer kostet`], [p2, 'der neue Marktpreis'], [p, 'der Preis aus dem ersten Quartal'],
       [f.BO, 'der kleinste Wert der Stückkosten'], [f.BM, 'der kleinste Wert der variablen Stückkosten'], [f.Ks(s.xw), 'der kleinste Wert der Grenzkosten'], [f.xBO, 'eine Stückzahl, kein Betrag'], [f.xBM, 'eine Stückzahl, kein Betrag']];
+    const auf = loese(0, 3 * f.a, -2 * f.b, f.c - p2).shift(), beste = [[s.w.x, 'die beste Stückzahl zum alten Preis'], [cap, 'die größte mögliche Stückzahl'], ...(auf > 0 ? [[auf, 'die Stelle, an der ein weiterer Anhänger erst anfängt, sich zu lohnen']] : [])];
     const stellen = [[s.xw, 'die Stückzahl mit den kleinsten Grenzkosten'], [f.xBM, 'die Stückzahl mit den kleinsten variablen Stückkosten'], [f.xBO, 'die Stückzahl mit den kleinsten Stückkosten']];
     const ART = {
       tsd: { einheit: '€', hinweis: 'In ganzen Euro, zum Beispiel 95 000. So genau, wie es das Diagramm zulässt.', tol: q => Math.max(2000, .03 * Math.abs(q.soll)), bekannt: geld, zeigt: tsd },
@@ -82,31 +87,39 @@ const Lehrjahr = (() => {
         tipp: 'Diesmal sind die Gesamtkosten bekannt, gesucht ist die Stückzahl. Such den Betrag auf der Kurve der Kosten.', weg: `Die Kurve der Kosten erreicht $${T(s.geld)}$ bei $x=${T(s.reicht)}$.`, merke: `${eur(s.geld)} reichen für etwa ${N(s.reicht)} Stück` })][s.wahl[1]]();
     neu('schwelle', 'stueck', { wert: GROSS, wer: 'meister', frage: 'Ein paar wenige Anhänger im Quartal, das rechnet sich nie. Wie viele müssen wir mindestens bauen, damit wir nicht mehr draufzahlen?', soll: s.gs,
       tipp: 'Er sucht die Gewinnschwelle: die Stückzahl, bei der die Einnahmen zum ersten Mal die Kosten decken.', weg: `Links von $x=${T(s.gs)}$ liegen die Kosten über den Einnahmen, rechts davon darunter. Dort schneiden sich die beiden Graphen zum ersten Mal.`, merke: `Kein Verlust mehr ab etwa ${N(s.gs)} Stück` });
-    [() => neu('voll', 'tsd', { wer: 'vertrieb', frage: 'Und wenn die Werkstatt bis an die Grenze arbeitet: Wie viel nehmen wir im Quartal höchstens ein?', soll: E(cap),
+    const rand = { voll: () => neu('voll', 'tsd', { wer: 'vertrieb', frage: 'Und wenn die Werkstatt bis an die Grenze arbeitet: Wie viel nehmen wir im Quartal höchstens ein?', soll: E(cap),
         tipp: 'Sie fragt nach dem größten Erlös. Die Linie der Einnahmen steigt immer weiter, begrenzt wird sie nur durch die Kapazität.', weg: `Die Einnahmen steigen mit jeder Stückzahl. Am größten sind sie an der Kapazitätsgrenze: $E(${tz(cap)})=${T(tsd(E(cap)))}$.`, merke: `Volle Werkstatt: etwa ${eur(tsd(E(cap)))} Einnahmen` }),
-     () => s.gg ? neu('grenze', 'stueck', { wer: 'meister', frage: 'Platz hätten wir noch, aber Überstunden und Aushilfen gehen ins Geld. Wie viele Anhänger können wir höchstens bauen, ohne Verlust zu machen?', soll: s.gg,
-        tipp: 'Er sucht die Gewinngrenze: die Stückzahl, bei der die Kosten die Einnahmen wieder einholen.', weg: `Bis $x=${T(s.gg)}$ liegen die Einnahmen über den Kosten, danach darunter. Dort schneiden sich die beiden Graphen zum zweiten Mal.`, merke: `Wieder Verlust ab etwa ${N(s.gg)} Stück` })
-      : neu('vollkosten', 'tsd', { wer: 'einkauf', frage: 'Falls du die Werkstatt voll auslastest: Mit welchen Kosten muss ich dann im Quartal rechnen?', soll: f.K(cap),
-        tipp: 'Er braucht die Gesamtkosten an der Kapazitätsgrenze.', weg: `An der Kapazitätsgrenze liest man an der Kurve der Kosten $K(${tz(cap)})=${T(tsd(f.K(cap)))}$ ab.`, merke: `Volle Werkstatt: etwa ${eur(tsd(f.K(cap)))} Kosten` })][s.wahl[2]]();
+     grenze: () => neu('grenze', 'stueck', { wer: 'meister', frage: 'Platz hätten wir noch, aber Überstunden und Aushilfen gehen ins Geld. Wie viele Anhänger können wir höchstens bauen, ohne Verlust zu machen?', soll: s.gg,
+        tipp: 'Er sucht die Gewinngrenze: die Stückzahl, bei der die Kosten die Einnahmen wieder einholen.', weg: `Bis $x=${T(s.gg)}$ liegen die Einnahmen über den Kosten, danach darunter. Dort schneiden sich die beiden Graphen zum zweiten Mal.`, merke: `Wieder Verlust ab etwa ${N(s.gg)} Stück` }),
+     vollkosten: () => neu('vollkosten', 'tsd', { wer: 'einkauf', frage: 'Falls du die Werkstatt voll auslastest: Mit welchen Kosten muss ich dann im Quartal rechnen?', soll: f.K(cap),
+        tipp: 'Er braucht die Gesamtkosten an der Kapazitätsgrenze.', weg: `An der Kapazitätsgrenze liest man an der Kurve der Kosten $K(${tz(cap)})=${T(tsd(f.K(cap)))}$ ab.`, merke: `Volle Werkstatt: etwa ${eur(tsd(f.K(cap)))} Kosten` }) }, R = s.gg ? ['grenze', 'voll', 'vollkosten'] : ['voll', 'vollkosten'];
+    rand[R[s.wahl[2] % R.length]]();
 
-    /* ----- Blatt 2: Grenzkosten, Stückkosten, variable Stückkosten ----- */
+    /* ----- Blatt 2: Grenzerlös und Grenzkosten zum neuen Marktpreis ----- */
+    const bleibt = p2 - Math.round(f.Ks(n3));
     [() => neu('zusatz', 'je', { wer: 'vertrieb', frage: `${stk(s, n3)} sind eingeplant, und jetzt will ein Stammkunde noch einen. Was kostet uns dieser eine zusätzlich?`, soll: f.Ks(n3),
         tipp: 'Sie fragt nach den Grenzkosten: Um wie viel steigen die Gesamtkosten durch einen Anhänger mehr?', weg: `Zuständig ist die Kurve $K'$. Bei $x=${tz(n3)}$ liest man $K'(${tz(n3)})=${T(f.Ks(n3))}$ ab.`, merke: `Bei ${N(n3)} Stück kostet ein weiterer etwa ${eur(f.Ks(n3), 0)}` }),
-     () => neu('schnitt', 'je', { wer: 'buch', frage: `Bei ${N(n3)} ${mzD} im Quartal: Was kostet uns einer im Schnitt, wenn ich Miete und alles andere mit einrechne?`, soll: f.k(n3),
-        tipp: 'Sie meint die Stückkosten: alle Kosten, verteilt auf die gebauten Anhänger.', weg: `Zuständig ist die Kurve $k$. Bei $x=${tz(n3)}$ liest man $k(${tz(n3)})=${T(f.k(n3))}$ ab.`, merke: `Bei ${N(n3)} Stück kostet einer im Schnitt etwa ${eur(f.k(n3), 0)}` }),
-     () => neu('material', 'je', { wer: 'einkauf', frage: `Die Miete geht mich nichts an, mich interessieren nur Material und Lohn. Wie viel steckt davon im Schnitt in einem ${name}, wenn wir ${N(n3)} Stück bauen?`, soll: f.kv(n3),
-        tipp: 'Er meint die variablen Stückkosten: die Kosten ohne den festen Teil, verteilt auf die gebauten Anhänger.', weg: `Zuständig ist die Kurve $k_v$. Bei $x=${tz(n3)}$ liest man $k_v(${tz(n3)})=${T(f.kv(n3))}$ ab.`, merke: `Bei ${N(n3)} Stück: etwa ${eur(f.kv(n3), 0)} Material und Lohn je Stück` })][s.wahl[3]]();
-    const bleibt = p - Math.round(f.Ks(n3));
-    [() => neu('wende', 'stueck', { wer: 'meister', frage: 'Am Anfang spielen sich die Handgriffe ein, da kostet jeder weitere Anhänger weniger als der davor. Bis zu welcher Stückzahl geht das so?', soll: s.xw, bekannt: stellen, tol: .035 * cap,
+     () => neu('bleibt', 'je', { wer: 'buch', frage: `Angenommen, wir bauen schon ${stk(s, n3)} und legen noch einen drauf: Um wie viel ändert dieser eine unser Ergebnis? Eine Verschlechterung bitte mit Minus.`, soll: p2 - f.Ks(n3),
+        tipp: 'Sie fragt nach dem Grenzgewinn: Vergleiche, was ein weiterer Anhänger einbringt, mit dem, was er zusätzlich kostet.', weg: `Bei $x=${tz(n3)}$ liest man $E'(${tz(n3)})=${tz(p2)}$ und $K'(${tz(n3)})=${T(f.Ks(n3))}$ ab. $${tz(p2)}-${T(f.Ks(n3))}=${tz(bleibt)}$.`, merke: `Bei ${N(n3)} Stück ändert ein weiterer das Ergebnis um etwa ${sgn(bleibt)}` }),
+     () => neu('wende', 'stueck', { wer: 'meister', frage: 'Am Anfang spielen sich die Handgriffe ein, da kostet jeder weitere Anhänger weniger als der davor. Bis zu welcher Stückzahl geht das so?', soll: s.xw, bekannt: [...stellen, ...beste], tol: .035 * cap,
         tipp: 'Was ein weiterer Anhänger kostet, sagen die Grenzkosten. Bis wohin fallen sie?', weg: `$K'$ fällt bis zum Tiefpunkt bei $x=${T(s.xw)}$ und steigt danach.`, merke: `Jeder weitere wird billiger bis etwa ${N(s.xw)} Stück` }),
-     () => neu('guenstig', 'stueck', { wer: 'chefin', frage: 'Bei welcher Stückzahl kostet uns ein Anhänger im Schnitt am wenigsten, wenn wirklich alles eingerechnet ist?', soll: f.xBO, bekannt: stellen, tol: .035 * cap,
-        tipp: 'Sie sucht das Betriebsoptimum: die Stelle, an der die Stückkosten am kleinsten sind. Dort schneidet die Kurve der Grenzkosten die Kurve der Stückkosten.', weg: `Der Tiefpunkt von $k$ liegt bei $x=${T(f.xBO)}$. Dort schneidet $K'$ die Kurve $k$.`, merke: `Kleinste Stückkosten bei etwa ${N(f.xBO)} Stück` }),
-     () => neu('bleibt', 'je', { wer: 'chefin', frage: `Wir verkaufen zum üblichen Preis von ${eur(p)}. Wenn wir schon ${stk(s, n3)} bauen und noch einen drauflegen: Um wie viel ändert dieser eine unser Ergebnis? Eine Verschlechterung bitte mit Minus.`, soll: p - f.Ks(n3),
-        tipp: 'Sie fragt nach dem Grenzgewinn: Vergleiche, was ein weiterer Anhänger einbringt, mit dem, was er zusätzlich kostet.', weg: `Ein weiterer Anhänger bringt $${tz(p)}$ ein und kostet $K'(${tz(n3)})=${T(f.Ks(n3))}$. $${tz(p)}-${T(f.Ks(n3))}=${tz(bleibt)}$.`, merke: `Bei ${N(n3)} Stück ändert ein weiterer das Ergebnis um etwa ${sgn(bleibt)}` })][s.wahl[4]]();
-    neu('kurz', 'je', { wert: GROSS, wer: 'meister', frage: 'Falls die Preise einmal einbrechen: Wie viel muss ein Anhänger mindestens bringen, damit wenigstens Material und Lohn wieder hereinkommen?', soll: f.BM,
-      tipp: 'Er sucht die kurzfristige Preisuntergrenze: den kleinsten Wert der variablen Stückkosten.', weg: `Der Tiefpunkt von $k_v$ liegt bei $x=${T(f.xBM)}$, dort ist $k_v=${T(f.BM)}$.`, merke: `Material und Lohn gedeckt ab etwa ${eur(f.BM, 0)}` });
-    neu('lang', 'je', { wert: GROSS, wer: 'bank', frage: 'Wir denken in Jahren, nicht in Quartalen. Unter welchen Preis darf ein Anhänger nie dauerhaft fallen, wenn Velotec alle Kosten decken will?', soll: f.BO,
-      tipp: 'Die Bank fragt nach der langfristigen Preisuntergrenze: dem kleinsten Wert der Stückkosten.', weg: `Der Tiefpunkt von $k$ liegt bei $x=${T(f.xBO)}$, dort ist $k=${T(f.BO)}$.`, merke: `Auf Dauer alles gedeckt ab etwa ${eur(f.BO, 0)}` });
+     () => neu('neupreis', 'je', { wer: 'einkauf', frage: `Der Preis hat sich also geändert, und mir sagt wieder keiner etwas. Was bringt ein ${name} jetzt ein?`, soll: p2, zeigt: p2,
+        tipp: 'Gesucht ist der Marktpreis. Jeder weitere Anhänger wird zum selben Preis verkauft: Was heißt das für den Grenzerlös?', weg: `Jeder weitere Anhänger bringt genau den Marktpreis ein. Deshalb ist $E'$ überall gleich groß: $E'(x)=${tz(p2)}$.`, merke: `Neuer Marktpreis: ${eur(p2)} je Stück` })][s.wahl[3]]();
+    neu('lohnt', 'stueck', { wert: GROSS, wer: 'chefin', frage: 'Neuer Preis, neue Planung: Bei welcher Stückzahl wäre der Gewinn jetzt am größten?', soll: s.w2.x, bekannt: [...beste, ...stellen],
+      tipp: 'Sie sucht die gewinnmaximale Stückzahl. Weiterbauen lohnt sich, solange der nächste Anhänger mehr einbringt, als er zusätzlich kostet.', weg: `Bei $x=${T(s.w2.x)}$ läuft $K'$ von unten nach oben durch $E'$. Davor bringt ein weiterer Anhänger mehr ein, als er kostet, danach weniger.`, merke: `Zum neuen Preis am besten: etwa ${N(s.w2.x)} Stück` });
+
+    /* ----- Blatt 3: Grenzkosten, Stückkosten, variable Stückkosten. Zwei von vier Kennzahlen, darunter immer eine Preisuntergrenze, Reihenfolge wechselt ----- */
+    const kenn = {
+      minimum: () => neu('minimum', 'stueck', { wert: GROSS, wer: 'einkauf', frage: 'Die Miete geht mich nichts an, mich interessieren nur Material und Lohn. Bei welcher Stückzahl zahlen wir dafür im Schnitt am wenigsten je Anhänger?', soll: f.xBM, bekannt: stellen, tol: .035 * cap,
+        tipp: 'Er sucht das Betriebsminimum: die Stelle, an der die variablen Stückkosten am kleinsten sind.', weg: `Der Tiefpunkt von $k_v$ liegt bei $x=${T(f.xBM)}$. Dort schneidet $K'$ die Kurve $k_v$.`, merke: `Material und Lohn je Stück am niedrigsten bei etwa ${N(f.xBM)} Stück` }),
+      optimum: () => neu('optimum', 'stueck', { wert: GROSS, wer: 'chefin', frage: 'Bei welcher Stückzahl kostet uns ein Anhänger im Schnitt am wenigsten, wenn wirklich alles eingerechnet ist?', soll: f.xBO, bekannt: stellen, tol: .035 * cap,
+        tipp: 'Sie sucht das Betriebsoptimum: die Stelle, an der die Stückkosten am kleinsten sind.', weg: `Der Tiefpunkt von $k$ liegt bei $x=${T(f.xBO)}$. Dort schneidet $K'$ die Kurve $k$.`, merke: `Kleinste Stückkosten bei etwa ${N(f.xBO)} Stück` }),
+      kurz: () => neu('kurz', 'je', { wert: GROSS, wer: 'meister', frage: 'Falls die Preise einmal einbrechen: Wie viel muss ein Anhänger mindestens bringen, damit wenigstens Material und Lohn wieder hereinkommen?', soll: f.BM,
+        tipp: 'Er sucht die kurzfristige Preisuntergrenze: den kleinsten Wert der variablen Stückkosten.', weg: `Der Tiefpunkt von $k_v$ liegt bei $x=${T(f.xBM)}$, dort ist $k_v=${T(f.BM)}$.`, merke: `Material und Lohn gedeckt ab etwa ${eur(f.BM, 0)}` }),
+      lang: () => neu('lang', 'je', { wert: GROSS, wer: 'bank', frage: 'Wir denken in Jahren, nicht in Quartalen. Unter welchen Preis darf ein Anhänger nie dauerhaft fallen, wenn Velotec alle Kosten decken will?', soll: f.BO,
+        tipp: 'Die Bank fragt nach der langfristigen Preisuntergrenze: dem kleinsten Wert der Stückkosten.', weg: `Der Tiefpunkt von $k$ liegt bei $x=${T(f.xBO)}$, dort ist $k=${T(f.BO)}$.`, merke: `Auf Dauer alles gedeckt ab etwa ${eur(f.BO, 0)}` }),
+    }, paar = [['kurz', 'lang'], ['kurz', 'optimum'], ['minimum', 'lang']][s.wahl[4]];
+    (s.wahl[5] ? [...paar].reverse() : paar).forEach(k => kenn[k]());
     return F;
   }
   /* „Knapp daneben“ ab der doppelten erlaubten Abweichung */

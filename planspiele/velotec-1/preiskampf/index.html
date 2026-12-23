@@ -27,7 +27,7 @@
 <script>
 'use strict';
 (() => {
-  const K = Kapitel, P = Preiskampf, { zahl, eur, ganz, GROSS } = Kern, { MODELLE } = P, { sgn } = Velotec, { set, fit } = K, { anhaenger, markiert, werkstatt, karte, LEUTE } = VeloBilder;
+  const K = Kapitel, P = Preiskampf, { zahl, eur, ganz, GROSS } = Kern, { MODELLE } = P, { sgn } = Velotec, { set, fit } = K, { anhaenger, markiert, werkstatt, strecke, karte, LEUTE } = VeloBilder;
   const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' };
   const { rechnerkarte, rechner, uebernimm, schritt, achsen, kurve, ablesen } = VeloWerkzeug(F);
 
@@ -135,7 +135,7 @@
       tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
     },
     leute: LEUTE,
-    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => werkstatt(c, W, H, t, K.S ? { modell: K.S.s.modell.key } : { x: W - 580, s: 1, text: true }),
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => K.S ? strecke(c, W, H, t, K.S.s.modell.key) : werkstatt(c, W, H, t, { x: W - 580, s: 1, text: true }),
     links, rechts, rechner, male: maleBild, meldung,
     wertText: q => zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (Math.abs(q.soll - Math.round(q.soll)) > .005 && q.id !== 'term' ? ' (gerundet)' : ''),
     aktionen: { kx: () => uebernimm((neuBekannt() ? K.S.s.g : K.S.s.f).text, neuBekannt() ? 'neu: K' : 'K') },
