@@ -54,9 +54,10 @@ Sie sollen vorkommen (Autor). Ein Integralwerkzeug und ein numerischer Gleichung
 ## Reihenfolge
 
 1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`planspiele/velotec-1/patent/`), vom Autor gesichtet. Gemeinsame Teile mit dem Preiskampf liegen in `planspiele/velotec-gemeinsam/`.
-2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`: gebaut am 2026-12-23 mit Preiskampf und Patent (`planspiele/velotec-1/`), Sichtung offen.
-3. Nächster Schritt: Lehrjahr, danach Aluminium, beide direkt dort (Anleitung in `planspiele/kapitel-baustein/README.md`), damit ist Spiel 1 vollständig.
-4. Spiel 2.
+2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`: gebaut am 2026-12-23 mit Preiskampf und Patent (`planspiele/velotec-1/`), vom Autor gesichtet.
+3. Grafik: gebaut am 2026-12-23 (Stil „Abendlicht“, `planspiele/velotec-1/README.md`), Sichtung offen. Für Spiel 2 wünscht sich der Autor etwas Spektakuläreres, an dem man das Wachstum der Firma sieht.
+4. Nächster Schritt: Lehrjahr, danach Aluminium, beide direkt dort (Anleitung in `planspiele/kapitel-baustein/README.md`), damit ist Spiel 1 vollständig.
+5. Spiel 2.
 
 ## Offen
 

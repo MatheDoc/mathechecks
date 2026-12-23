@@ -1,0 +1,62 @@
+/* Stilprobe. Die Seite selbst bleibt neutral, jede Richtung bringt ihre Farben über .stil-a, .stil-b, .stil-c mit. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #ecebe7; color: #22252a; font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3, p { margin: 0; } button { font: inherit; color: inherit; cursor: pointer; } canvas, svg { display: block; }
+.seite { max-width: 1560px; min-width: 1180px; margin: 0 auto; padding: 26px 24px 60px; }
+.seite > h1 { font-size: 30px; letter-spacing: -.01em; } .seite > p { max-width: 900px; margin-top: 6px; color: #555a61; }
+.seite > h2 { font-size: 20px; margin: 38px 0 12px; }
+.drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.namen { position: sticky; top: 0; z-index: 3; background: #ecebe7; padding: 12px 0; margin-top: 18px; border-bottom: 1px solid #cfcdc6; } .namen b { font-size: 19px; }
+.kurz { margin-top: 12px; color: #444950; font-size: 15px; }
+.feld { border-radius: 14px; padding: 18px; background: var(--grund); color: var(--body); min-width: 0; }
+.unter { font-size: 13px; color: var(--dim); margin: 16px 0 8px; } .unter:first-child { margin-top: 0; }
+
+.stil-a { --grund: linear-gradient(#17101a, #3a2019); --panel: rgba(30,22,20,.94); --border: rgba(255,200,140,.22); --text: #fbf3e8; --body: #dccfc0; --dim: #b3a393; --akzent: #ffd24a; --blase: #f7ecd9; --blase-text: #2a1e14; --blase-wer: #8a5a1c; --knopf: #1a1400; --radius: 12px; }
+.stil-b { --grund: #12454f; --panel: #fffaf0; --border: transparent; --text: #152832; --body: #2f444d; --dim: #56686e; --akzent: #c23a20; --blase: #f3ae2b; --blase-text: #152832; --blase-wer: #6e2412; --knopf: #fffaf0; --radius: 6px; }
+.stil-c { --grund: linear-gradient(150deg, #0d4348, #1d6e6e); --panel: #0f4a50; --border: rgba(170,240,220,.24); --text: #f4fbf7; --body: #cfe6df; --dim: #9fc4bd; --akzent: #ffc93c; --blase: #fdf4df; --blase-text: #17363a; --blase-wer: #1f7672; --knopf: #3a2500; --radius: 18px; }
+.stil-b > .unter { color: #b9d3d2; }
+
+/* Avatare */
+.sprechen { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 18px; }
+.person { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: start; } .person + .person { margin-top: 14px; } .person svg { width: 92px; height: 92px; }
+.rede { position: relative; background: var(--blase); color: var(--blase-text); border-radius: 14px; padding: 12px 16px; font-size: 17px; line-height: 1.4; font-weight: 500; } .stil-b .rede { border-radius: 5px; }
+.rede::before { content: ""; position: absolute; left: -9px; top: 32px; border: 9px solid transparent; border-left: 0; border-right-color: var(--blase); }
+.rede b { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--blase-wer); margin-bottom: 2px; }
+.gross { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .gross svg { width: 100%; height: auto; }
+.launen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.launen button { background: none; border: 1px solid transparent; border-radius: 10px; padding: 5px 2px; font-size: 13px; color: var(--grundtext); } .launen svg { width: 100%; height: auto; margin-bottom: 3px; } .launen button[aria-pressed=true] { border-color: currentColor; }
+.feld { --grundtext: #efe6da; } .feld :focus-visible, .leiste :focus-visible, .buehne:focus-visible { outline: 3px solid #ffd24a; outline-offset: 2px; }
+.lid { transform-box: fill-box; transform-origin: 50% 55%; animation: lid 5.2s infinite; } .person + .person .lid, .gross > div + div .lid { animation-delay: 1.7s; } @keyframes lid { 0%, 95.5%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
+
+/* Karten: Auswahl im Kapitel und Startseite */
+.wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.karte { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: var(--body); font-size: 15px; line-height: 1.42; text-align: left; transition: transform .16s, box-shadow .16s; }
+.wahl .karte:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -14px rgba(0,0,0,.7); }
+.karte canvas { width: 100%; height: 170px; } .karte .text { padding: 13px 16px 15px; }
+.karte h3 { font: 800 24px/1.1 Bahnschrift, "Arial Narrow", system-ui; color: var(--text); text-transform: uppercase; } .karte .art { font-size: 14px; color: var(--dim); margin: 1px 0 6px; }
+.spur { width: 100%; height: 96px; border-radius: 8px; } .spur + .spur { height: 52px; margin-top: 6px; }
+
+/* Bühne: Startseite in 1366 x 768, wird als Ganzes verkleinert oder vergrößert */
+.buehne { position: relative; display: block; width: 100%; aspect-ratio: 1366 / 768; overflow: hidden; border: 0; padding: 0; border-radius: 12px; background: #111; text-align: left; }
+.start { position: absolute; left: 0; top: 0; width: 1366px; height: 768px; transform-origin: 0 0; color: var(--body); overflow: hidden; } .start > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.innen { position: absolute; inset: 0; padding: 20px 47px; }
+.start .zurueck { font-size: 14px; color: var(--dim2); } .start .sub { margin-top: 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--marke); }
+.start h1 { font: 800 54px/1 Bahnschrift, "Arial Narrow", system-ui; text-transform: uppercase; color: var(--titel); margin: 7px 0 12px; white-space: nowrap; } .start h1 i { font-style: normal; color: var(--marke); }
+.start .ein { width: 610px; font-size: 17px; line-height: 1.45; color: var(--titel); } .start .regel { width: 610px; font-size: 14.5px; line-height: 1.45; margin-top: 9px; color: var(--dim2); }
+.konto { position: absolute; right: 47px; top: 20px; display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; color: var(--kontotext); background: var(--konto); border: 1px solid var(--kontorand); border-radius: 10px; padding: 6px 14px; } .konto b { font: 700 20px/1 Consolas, ui-monospace, monospace; color: var(--kontozahl); margin-left: 8px; }
+.stufen { position: absolute; left: 47px; right: 47px; top: 366px; bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.stufe { display: flex; flex-direction: column; } .stufe h2 { font-size: 20px; line-height: 1.2; color: var(--stufe); } .stufe > p { font-size: 15px; color: var(--stufe2); } .reihe { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 9px; }
+.reihe .karte canvas { height: 174px; } .stil-b .reihe .karte canvas { height: 164px; } .reihe .text { padding: 9px 16px 10px; } .nr { display: flex; justify-content: space-between; align-items: center; min-height: 21px; font-size: 13.5px; color: var(--dim); } .marke { border: 1px solid currentColor; border-radius: 99px; padding: 3px 8px; font: 700 10.5px/1 system-ui; letter-spacing: .08em; text-transform: uppercase; } .hin { font-size: 13.5px; line-height: 1.35; font-weight: 600; margin-top: 5px; color: var(--dim); }
+.karte.zu canvas { filter: saturate(.45) brightness(.72); }
+.stil-a .start, .start.stil-a { --titel: #fbf3e8; --marke: #ffd24a; --dim2: #c2b3a5; --stufe: #fbf3e8; --stufe2: #d3c4b4; --konto: rgba(10,6,8,.72); --kontorand: rgba(255,210,150,.35); --kontotext: #e2d5c6; --kontozahl: #ffd24a; }
+.start.stil-a .stufe > h2, .start.stil-a .stufe > p { text-shadow: 0 1px 5px #000, 0 0 12px #000; } .start.stil-a h1 { text-shadow: 0 0 26px rgba(255,170,60,.45); } .start.stil-a .karte.offen { border-color: rgba(255,210,74,.75); box-shadow: 0 0 26px -6px rgba(255,190,80,.55); }
+.start.stil-b { --titel: #152832; --marke: #c23a20; --dim2: #45565c; --stufe: #fffaf0; --stufe2: #cfe2df; --konto: #152832; --kontorand: transparent; --kontotext: #fffaf0; --kontozahl: #f3ae2b; }
+.start.stil-b .stufen { top: 374px; } .start.stil-b .karte.offen { box-shadow: 0 0 0 4px #f3ae2b; } .stil-b .karte.zu canvas { filter: saturate(.4) brightness(.93); }
+.start.stil-c { --titel: #f4fbf7; --marke: #ffc93c; --dim2: #b5d6cf; --stufe: #f4fbf7; --stufe2: #bfdcd5; --konto: #0b383d; --kontorand: rgba(170,240,220,.3); --kontotext: #cfe6df; --kontozahl: #ffc93c; }
+.start.stil-c .karte.offen { border-color: #ffc93c; box-shadow: 0 0 0 2px #ffc93c; }
+
+/* Große Ansicht */
+.voll { position: fixed; inset: 0; z-index: 10; background: #0c0c0d; display: none; } .voll.an { display: block; } .voll .buehne { position: absolute; border-radius: 0; aspect-ratio: auto; }
+.leiste { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 11; display: none; gap: 5px; padding: 6px; border-radius: 11px; background: rgba(15,16,18,.92); color: #fff; opacity: 0; transition: opacity .25s; } .voll.an + .leiste { display: flex; } .leiste.da, .leiste:hover, .leiste:focus-within { opacity: 1; }
+.leiste button, .knopf { border: 0; border-radius: 7px; background: #33363c; color: #fff; padding: 7px 13px; font-size: 14px; font-weight: 600; white-space: nowrap; } .leiste button[aria-pressed=true] { background: #fff; color: #111; } .knopf { background: #22252a; margin-top: 10px; } .knopf:hover { background: #444952; }
+@media (prefers-reduced-motion: reduce) { .lid { animation: none; } .karte { transition: none; } }

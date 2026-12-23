@@ -82,9 +82,22 @@
             "fehler": ["Den sicheren Wert \\(X=3\\) ausgeschlossen","Intervalllänge durch Versuchsanzahl geteilt","Nur einen von drei Versuchen als Treffer gezählt"]
         },
         {
-            "frage": "Für \\(X\\sim B(4;0)\\): Wie groß ist \\(P(X\\leq1)\\)?",
-            "antworten": ["\\(1\\)","\\(0\\)","\\(0{,}25\\)","\\(0{,}75\\)"],
-            "fehler": ["Den sicheren Wert \\(X=0\\) ausgeschlossen","Grenze 1 durch \\(n=4\\) geteilt","Gegenanteil zur Grenze verwendet"]
+            "frage": "Drei unabhängige Versuche haben jeweils die Trefferwahrscheinlichkeit \\(0{,}5\\). Wie groß ist die Wahrscheinlichkeit, dass nur der erste Versuch ein Treffer ist?",
+            "antworten": ["\\(0{,}125\\)","\\(0{,}375\\)","\\(0{,}5\\)","\\(0{,}875\\)"],
+            "fehler": ["Genau einen Treffer an beliebiger Stelle berechnet","Die beiden Nieten nicht berücksichtigt","Mindestens einen Treffer berechnet"],
+            "vorlage": {
+                "frage": "Drei unabhängige Versuche haben jeweils die Trefferwahrscheinlichkeit \\([[p]]\\). Wie groß ist die Wahrscheinlichkeit, dass nur der erste Versuch ein Treffer ist?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[p]]\\)","\\([[f2]]\\)"]
+            },
+            "rechnung": {"r": "p*(1-p)**2", "f1": "3*p*(1-p)**2", "f2": "1-(1-p)**3"},
+            "varianten": [
+                {"p": "0{,}5", "r": "0{,}125", "f1": "0{,}375", "f2": "0{,}875"},
+                {"p": "0{,}2", "r": "0{,}128", "f1": "0{,}384", "f2": "0{,}488"},
+                {"p": "0{,}1", "r": "0{,}081", "f1": "0{,}243", "f2": "0{,}271"},
+                {"p": "0{,}4", "r": "0{,}144", "f1": "0{,}432", "f2": "0{,}784"},
+                {"p": "0{,}3", "r": "0{,}147", "f1": "0{,}441", "f2": "0{,}657"},
+                {"p": "0{,}6", "r": "0{,}096", "f1": "0{,}288", "f2": "0{,}936"}
+            ]
         },
         {
             "frage": "Ein Würfel wird 20-mal geworfen, Treffer bedeutet „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Welcher Ansatz passt?",

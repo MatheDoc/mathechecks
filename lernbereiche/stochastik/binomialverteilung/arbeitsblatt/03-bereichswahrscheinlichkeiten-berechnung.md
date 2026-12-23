@@ -320,5 +320,5 @@ $$
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="4,9,5,7,8" data-titel="Abschlusscheck"></div>
+<div data-ab-test="4,9,6,7,8" data-titel="Abschlusscheck"></div>
 </section>

@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
 <link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
 <style>
-  :root { --bg: #040d1f; --panel: rgba(9,26,54,.96); --panel-hi: #17335f; --border: rgba(170,215,255,.2); --tief: #051024;
-    --text: #eef5fc; --body: #c5d4e6; --dim: #90a7c4; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
-    --rand: rgba(170,215,255,.4); --kopf: #24466f; --blase: #eaf2fb; --blase-text: #0f1c2e; --blase-wer: #2f5f9e; }
+  :root { --bg: #0d0906; --panel: #1e1711; --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
+    --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
+    --rand: rgba(255,220,180,.35); --kopf: #6b4026; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
   .buero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.52fr) minmax(0, 1fr); }
 </style>
 </head>
@@ -17,18 +17,19 @@
 <script src="../../../assets/js/spielstand.js"></script>
 <script src="../../kasse.js"></script>
 <script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
 <script src="../../kapitel-baustein/kapitel.js"></script>
 <script src="../../kapitel-baustein/spiel.js"></script>
 <script src="../plan.js"></script>
 <script src="../../velotec-gemeinsam/kosten.js"></script>
 <script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
 <script src="logik.js"></script>
-<script src="bilder.js"></script>
 <script>
 'use strict';
 (() => {
-  const K = Kapitel, P = Patent, { zahl, eur, ganz, GROSS } = Kern, { sgn } = Velotec, { MODELLE } = P, { set, fit } = K, { linie, anhaenger, mensch, kulisse, karte } = PatentBilder;
-  const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', gitter: 'rgba(170,215,255,.12)', grund: 'rgba(3,10,24,.93)' };
+  const K = Kapitel, P = Patent, { zahl, eur, ganz, GROSS } = Kern, { sgn } = Velotec, { MODELLE } = P, { set, fit } = K, { anhaenger, konstruktion, mensch, karte, LEUTE } = VeloBilder;
+  const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' };
   const { rechnerkarte, rechner, uebernimm, achsen, kurve, ablesen } = VeloWerkzeug(F);
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
@@ -69,8 +70,8 @@
       const fertig = u >= 1, B = Math.round(W * .53), boden = H - 30, vorbei = leute.filter(l => l.kauft && l.da <= u).length, q = fertig ? e.x : Math.floor(e.x * (kaeufer ? vorbei / kaeufer : u)), G = v * q - M.f.K(q);
       set('z1', `${zahl(q)} ${q === 1 ? s.modell.name : s.modell.mz}`); set('z2', sgn(Math.round(G)), G >= 0 ? 'gain' : 'loss');
       /* Straße */
-      x.save(); x.beginPath(); x.rect(0, 0, B - 18, H); x.clip(); x.strokeStyle = linie(.45); x.lineWidth = 1.5; x.beginPath(); x.moveTo(8, boden + 1); x.lineTo(B - 26, boden + 1); x.stroke();
-      const figur = (px, l, hat, ph) => { if (hat) anhaenger(x, px - 40, boden, .74, key, F.gain, '#04122b', ph); mensch(x, px, boden, .95, hat ? F.gain : l.weg ? 'rgba(144,167,196,.55)' : '#eaf2fb', ph); };
+      x.save(); x.beginPath(); x.rect(0, 0, B - 18, H); x.clip(); x.strokeStyle = 'rgba(255,220,180,.45)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(8, boden + 1); x.lineTo(B - 26, boden + 1); x.stroke();
+      const figur = (px, l, hat, ph) => { if (hat) anhaenger(x, px - 40, boden, .74, key, ph); mensch(x, px, boden, .95, hat ? F.gain : l.weg ? 'rgba(163,150,134,.55)' : '#f6f0e8', ph); };
       const schild = (px, y, kante) => { x.strokeStyle = F.akzent; x.lineWidth = 2.5; x.beginPath(); x.moveTo(px, boden); x.lineTo(px, y + 34); x.stroke(); x.font = '800 24px Bahnschrift, system-ui'; const t = eur(v), w = x.measureText(t).width + 24, sx = Math.max(6, Math.min(kante - w, px - w / 2)); x.fillStyle = F.akzent; x.beginPath(); x.roundRect(sx, y, w, 34, 6); x.fill(); x.fillStyle = '#1a1400'; x.textAlign = 'center'; x.fillText(t, sx + w / 2, y + 26); };
       if (!fertig) {
         const st = (B - 18) / 2; schild(st, 18, B - 26);
@@ -78,7 +79,7 @@
           if (Math.abs(px - st) < 46) { x.font = '600 14px system-ui'; x.textAlign = 'center'; x.fillStyle = F.grund; x.fillRect(px - 62, boden - 78, 124, 21); x.fillStyle = l.kauft ? F.gain : F.dim; x.fillText(`zahlt bis ${eur(Math.round(l.w))}`, px, boden - 63); } });
       } else {   /* Standbild: alle nach dem Preis geordnet, den sie höchstens zahlen würden */
         const L = 26, R = B - 62, oben = Math.max(M.n, v) * 1.02, X = w => L + (R - L) * w / oben;
-        leute.slice().sort((a, b) => a.w - b.w).forEach(l => { x.globalAlpha = l.kauft ? 1 : .6; if (l.kauft) anhaenger(x, X(l.w) - 15, boden, .36, key, F.gain); mensch(x, X(l.w) + 6, boden, .85, l.kauft ? F.gain : F.dim, 1); x.globalAlpha = 1; }); schild(X(v), 14, B - 26);
+        leute.slice().sort((a, b) => a.w - b.w).forEach(l => { x.globalAlpha = l.kauft ? 1 : .6; if (l.kauft) anhaenger(x, X(l.w) - 15, boden, .36, key); mensch(x, X(l.w) + 6, boden, .85, l.kauft ? F.gain : F.dim, 1); x.globalAlpha = 1; }); schild(X(v), 14, B - 26);
         x.font = '13px system-ui'; x.fillStyle = F.dim; x.textAlign = 'left'; x.fillText('würde wenig zahlen', 10, H - 10); x.textAlign = 'right'; x.fillText(`bis ${eur(M.n)}`, B - 28, H - 10); x.textAlign = 'center'; x.fillStyle = kaeufer ? F.gain : F.dim; x.fillText(e.x ? 'Grün: hat gekauft' : 'Niemand hat gekauft', B / 2, H - 10);
       }
       x.restore();
@@ -112,16 +113,15 @@
       start: { titel: 'Welche Neuheit bringst du heraus?', text: 'Drei Erfindungen sind patentiert, niemand sonst darf sie bauen. Such dir eine aus. Danach kommen deine Leute mit Fragen, und du legst den Preis fest.' },
       tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
     },
-    leute: { buch: ['#e8b88f', '#5a3a22', '#4f7f8f', 'brille', 'lang'], meister: ['#c98a5e', '#2b2019', '#2f5f9e', 'kappe'], vertrieb: ['#8a5a3c', '#1b1310', '#c4563f', 'locken'], einkauf: ['#f0c9a4', '#b9813f', '#5f7f45', 'bart'], chefin: ['#e9bd98', '#c9c4bd', '#6d4a7d', 'kette', 'lang'],
-      bank: ['#d9a37a', '#3a2a20', '#2c3444', 'krawatte'], miete: ['#f1cdb0', '#a03c2c', '#8a7340', 'dutt'], stahl: ['#b97f58', '#3b3b3b', '#c7762a', 'helm'], markt: ['#d8a079', '#2a1c16', '#3f8f86', 'brille'] },
-    bild: (x, W, H, m) => karte(x, W, H, m.key, F.akzent), kulisse: (c, W, H, t) => kulisse(c, W, H, t, K.S && K.S.s.modell.key),
+    leute: LEUTE,
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => konstruktion(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
     links, rechts, rechner, male: maleBild, meldung,
     pruefeAntwort: (q, [v]) => q.einheit === 'Stück' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Stückzahl.' : '',
     wertText: q => zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (Math.abs(q.soll - Math.round(q.soll)) > .005 && !q.fein && q.id !== 'term' ? ' (gerundet)' : ''),
     aktionen: { kx: () => uebernimm(jetzt().f.text, neuBekannt() && s0().ereignis !== 'nachfrage' ? 'neu: K' : 'K'), px: () => uebernimm(jetzt().pText, neuBekannt() && s0().ereignis === 'nachfrage' ? 'neu: p' : 'p') },
     bilanz(s) {
       const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
-      return { titel: `Der ${m.name} ist auf dem Markt`, name: m.name, knopf: 'Andere Neuheit wählen', bild: (x, W, H) => anhaenger(x, 60, H - 4, 1.35, m.key, F.akzent), saetze: [`Beim ${a.name} und beim ${b.name} sind Kosten und Preise ganz andere, und beim nächsten Mal ändert sich vielleicht etwas anderes: Miete, Material oder Nachfrage.`] };
+      return { titel: `Der ${m.name} ist auf dem Markt`, name: m.name, knopf: 'Andere Neuheit wählen', bild: (x, W, H) => anhaenger(x, 58, H - 4, 1.25, m.key), saetze: [`Beim ${a.name} und beim ${b.name} sind Kosten und Preise ganz andere, und beim nächsten Mal ändert sich vielleicht etwas anderes: Miete, Material oder Nachfrage.`] };
     },
   });
 })();

@@ -94,10 +94,11 @@ def _polypol_task(rng: random.Random, used: set, satz: str) -> Task:
         raise ValueError("Keine geeigneten Polypol-Parameter für das Grenzdiagramm gefunden.")
     x_w = -k2 / (3 * k3)
     x_ende = float(capacity)
-    y_max = max(price, k1) * 1.3
+    x0 = _grenzgewinn_stelle(rng, x_gmax, x_ende)
+    # K'(x0) muss im Diagramm liegen, sonst ist der Grenzgewinn nicht ablesbar
+    y_max = max(max(price, k1) * 1.3, ks(x0) * 1.1)
     x_tol = graph_read_tolerance_from_span(x_ende)
     y_tol = graph_read_tolerance_from_span(y_max)
-    x0 = _grenzgewinn_stelle(rng, x_gmax, x_ende)
 
     items = [
         ("Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
@@ -114,7 +115,7 @@ def _polypol_task(rng: random.Random, used: set, satz: str) -> Task:
     ]
     einleitung = (
         f"{satz} Das Diagramm zeigt die Graphen der Grenzerlösfunktion $E'$ und der "
-        "Grenzkostenfunktion $K'$. Lies die Werte so genau wie möglich ab."
+        "Grenzkostenfunktion $K'$ (in GE/ME) in Abhängigkeit von der Menge $x$ (in ME). Lies die Werte so genau wie möglich ab."
     )
     return _task(einleitung, items, curves, x_ende, 0.0, y_max)
 
@@ -160,7 +161,7 @@ def _monopol_task(rng: random.Random, used: set, satz: str) -> Task:
     ]
     einleitung = (
         f"{satz} Das Diagramm zeigt die Graphen der Grenzerlösfunktion $E'$ und der "
-        "Grenzkostenfunktion $K'$. Lies die Werte so genau wie möglich ab."
+        "Grenzkostenfunktion $K'$ (in GE/ME) in Abhängigkeit von der Menge $x$ (in ME). Lies die Werte so genau wie möglich ab."
     )
     return _task(einleitung, items, curves, x_ende, y_min, y_max)
 
@@ -230,7 +231,8 @@ def _grenzgewinn_task(rng: random.Random, used: set, szenario, marktform: str) -
     term = f"{_js(c2)}*x^2+{_js(c1)}*x+{_js(c0)}".replace("+-", "-")
     curves = [_kurve(term, "G'(x)", "Grenzgewinnfunktion", FARBE_G)]
     einleitung = (
-        f"{szenario.satz(marktform)} Das Diagramm zeigt den Graphen der Grenzgewinnfunktion $G'$. "
+        f"{szenario.satz(marktform)} Das Diagramm zeigt den Graphen der Grenzgewinnfunktion $G'$ "
+        "(in GE/ME) in Abhängigkeit von der Menge $x$ (in ME). "
         "Lies die Werte so genau wie möglich ab."
     )
     return _task(einleitung, items, curves, x_ende, y_min, y_max, titel="Grenzgewinn")

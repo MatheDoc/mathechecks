@@ -14,6 +14,7 @@
 </head>
 <body>
 <script src="../../../planspiele/kapitel-baustein/kern.js"></script>
+<script src="../../../planspiele/kapitel-baustein/leute.js"></script>
 <script src="../../../planspiele/kapitel-baustein/kapitel.js"></script>
 <script src="logik.js"></script>
 <script>
@@ -200,7 +201,13 @@
       start: { ueber: 'Oktoberfest · Kapitel Abendshow', titel: 'Was gibt es heute zu gewinnen?', text: 'Du bist mit deinem Glücksrad für die Abendshow im Festzelt gebucht. Ausgeloste Gäste drehen auf der Bühne je einmal. Such dir den Hauptpreis aus. Danach kommen die Leute vom Zelt mit Fragen, und du entscheidest.' },
       tipp: { von: 'Vom Stammtisch', knopf: 'Am Stammtisch nachfragen' }, kauf: { wer: 'Statistikerin' },
     },
-    leute: { wirt: ['#e9b58c', '#8a8178', '#2f5d3a', 'bart'], liefer: ['#b97f58', '#2b2019', '#2f5f9e', 'kappe'], kellner: ['#f0c9a4', '#b9813f', '#b8405a', 'dutt'], mod: ['#8a5a3c', '#1b1310', '#5a3d8f', 'krawatte'], kasse: ['#e8b88f', '#5a3a22', '#4f7f8f', 'brille', 'lang'] },
+    leute: {
+      wirt: { haut: '#e9b58c', haar: '#8a8178', kleid: '#2f5d3a', augen: '#56707e', gesicht: 'rund', alt: true, frisur: 'kranz', bart: 'voll', tracht: 'hemd' },
+      liefer: { haut: '#b97f58', haar: '#2b2019', kleid: '#2f5f9e', gesicht: 'kantig', frisur: 'seiten', bart: 'stoppeln', kopf: 'kappe', deck: '#d9482f', tracht: 'hemd' },
+      kellner: { haut: '#f0c9a4', haar: '#b9813f', kleid: '#b8405a', augen: '#4f7488', weich: true, frisur: 'dutt', tracht: 'bluse' },
+      mod: { haut: '#8a5a3c', haar: '#1b1310', kleid: '#5a3d8f', frisur: 'scheitel', tracht: 'anzug', krawatte: '#ffd24a' },
+      kasse: { haut: '#e8b88f', haar: '#5a3a22', kleid: '#4f7f8f', augen: '#5b7a4a', weich: true, frisur: 'bob', brille: true, tracht: 'bluse' },
+    },
     /* ?ausfall=ansage-einzeln|ansage-summe|neuk-summe legt zum Prüfen fest, wann der Binomial-Rechner ausfällt */
     neu(s) { const au = /^(ansage|neuk)-(einzeln|summe)$/.exec(new URLSearchParams(location.search).get('ausfall') || ''); if (au) s.ausfall = { frage: au[1], bild: au[2] }; return { abend: P.erlebe(s) }; },
     bild(x, W, H, m) { rad(x, W * .3, 86, 76, m.hit, 0, m.key); preisbild(x, W * .76, 92, m.key === 'riese' ? 3.6 : m.key === 'herz' ? 2.9 : 2.7, m.key); },

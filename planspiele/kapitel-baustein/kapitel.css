@@ -54,6 +54,7 @@ table { border-collapse: collapse; width: 100%; } td { padding: 6px 8px; border-
 
 /* Frage und Entscheidung */
 .person { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: start; } .person svg { width: 92px; height: 92px; display: block; }
+.lid { transform-box: fill-box; transform-origin: 50% 55%; animation: lid 5.2s infinite; } @keyframes lid { 0%, 95.5%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
 .rede { position: relative; background: var(--blase); color: var(--blase-text); border-radius: 14px; padding: 13px 17px; font-size: 19px; line-height: 1.42; font-weight: 500; }
 .rede::before { content: ""; position: absolute; left: -9px; top: 32px; border: 9px solid transparent; border-left: 0; border-right-color: var(--blase); }
 .rede b.wer { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--blase-wer); margin-bottom: 3px; }
@@ -67,19 +68,19 @@ table { border-collapse: collapse; width: 100%; } td { padding: 6px 8px; border-
 .hero { padding: 26px 0 4px; max-width: 830px; } .hero p { font-size: 18px; margin-top: 12px; } .hero .sub { font: 600 13px system-ui; letter-spacing: .18em; text-transform: uppercase; color: var(--akzent); margin-bottom: 9px; }
 .modelle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
 .modell { display: flex; flex-direction: column; align-items: flex-start; text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; transition: transform .15s, border-color .15s; } .modell:hover, .modell:focus-visible { border-color: var(--akzent); transform: translateY(-3px); }
-.modell canvas { height: 170px; margin-bottom: 8px; } .modell h2 { font: 800 27px/1.1 Bahnschrift, "Arial Narrow", system-ui; text-transform: uppercase; } .modell .best { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--akzent); }
+.modell { overflow: hidden; } .modell canvas { width: calc(100% + 36px); height: 170px; margin: -16px -18px 12px; } .modell h2 { font: 800 27px/1.1 Bahnschrift, "Arial Narrow", system-ui; text-transform: uppercase; } .modell .best { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--akzent); }
 .zurueck { display: block; width: fit-content; margin-bottom: 10px; color: var(--dim); font-size: 14px; text-decoration: none; } .zurueck:hover { color: var(--text); }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; } a:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; } .ueben a { color: var(--text); }
 
 /* Startseite eines Spiels (spiel.js): Stufen nebeneinander, solange der Platz reicht */
-.hero .regel { font-size: 15px; margin-top: 8px; }
+.spielkopf { min-height: 336px; } .spielkopf .hero { flex: none; width: 640px; padding-top: 8px; } .spielkopf .hero p { font-size: 17px; line-height: 1.45; } .spielkopf .hero .regel { font-size: 14.5px; margin-top: 8px; }
 h1 i { color: var(--akzent); font-style: normal; }
-.spielkopf { display: flex; align-items: flex-start; gap: 24px; } .spielkopf .hero { flex: 1; } .konto { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 9px; padding-top: 26px; }
-.stufen { display: flex; flex-wrap: wrap; gap: 24px 26px; margin-top: 22px; } .stufe { display: flex; flex-direction: column; flex: var(--n) 1 calc(var(--n) * 270px); min-width: 0; max-width: calc(var(--n) * 420px); }
+.spielkopf { display: flex; align-items: flex-start; gap: 24px; } .konto { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 9px; padding: 9px 12px; margin-top: 2px; border-radius: 12px; background: rgba(8,5,8,.72); }
+.stufen { display: flex; flex-wrap: wrap; gap: 24px 26px; margin-top: 14px; } .stufe { display: flex; flex-direction: column; flex: var(--n) 1 calc(var(--n) * 270px); min-width: 0; max-width: calc(var(--n) * 420px); }
 .karten { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 10px; }
-.karten .modell { color: inherit; text-decoration: none; } .karten .modell h3 { font: 800 24px/1.1 Bahnschrift, "Arial Narrow", system-ui; color: var(--text); letter-spacing: 0; margin-bottom: 6px; } .karten .modell p { font-size: 15px; }
+.karten .modell { color: inherit; text-decoration: none; } .karten .modell { padding-bottom: 11px; } .karten .modell canvas { height: 158px; margin-bottom: 8px; } .karten .modell p { line-height: 1.4; } .karten .modell h3 { font: 800 24px/1.1 Bahnschrift, "Arial Narrow", system-ui; color: var(--text); letter-spacing: 0; margin-bottom: 3px; } .karten .modell p { font-size: 15px; }
 .nr { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 22px; margin-bottom: 4px; }
-.modell.zu { border-style: dashed; } .modell.zu canvas { opacity: .45; } .modell.zu:hover { transform: none; border-color: var(--border); }
+.modell.zu { border-style: dashed; } .modell.zu canvas { filter: saturate(.45) brightness(.72); } .modell.zu:hover { transform: none; border-color: var(--border); }
 
 /* Lauf und Bericht */
 .zaehler { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; } .zaehler > div { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; } .zaehler b { display: block; font: 700 23px/1.25 Consolas, ui-monospace, monospace; color: var(--text); } .zaehler b.gain { color: var(--gain); } .zaehler b.loss { color: var(--loss); }
@@ -92,4 +93,4 @@ h1 i { color: var(--akzent); font-style: normal; }
 .stempel { display: inline-block; padding: 5px 13px; border-radius: 8px; font-weight: 700; border: 2px solid currentColor; white-space: nowrap; } .stempel.gut { color: var(--gain); } .stempel.brauchbar { color: var(--akzent); } .stempel.daneben { color: var(--dim); }
 
 #app.neu .frisch { animation: rein .35s ease-out; } @keyframes rein { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { #app.neu .frisch { animation-duration: .01s; } .plus { display: none; } .modell { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #app.neu .frisch { animation-duration: .01s; } .plus { display: none; } .modell { transition: none; } .lid { animation: none; } }

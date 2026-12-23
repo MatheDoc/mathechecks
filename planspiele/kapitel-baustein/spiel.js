@@ -1,6 +1,6 @@
 'use strict';
 /* Rahmen eines Planspiels aus Kapiteln nach dem Kapitelmuster (README.md, „Ein Planspiel aus Kapiteln“): Startseite mit Stufen, Schlössern und Punktestand,
-   dazu alles, was ein Kapitel über das Spiel wissen muss. Braucht spielstand.js, kasse.js, kern.js und kapitel.js.
+   dazu alles, was ein Kapitel über das Spiel wissen muss. Braucht spielstand.js, kasse.js, kern.js, leute.js und kapitel.js.
    const SPIEL = Spiel({ … }) steht in plan.js des Spiels; Startseite: SPIEL.startseite({ … }), Kapitel: Kapitel.starte({ spiel: SPIEL.kapitel('key'), … }) */
 const Spiel = plan => {
   const { zahl, pkt } = Kern, START = '../index.html';
@@ -29,11 +29,12 @@ const Spiel = plan => {
     };
   }
 
-  /* bilder: { key: (x, W, H) => … } zeichnet die Karte eines Kapitels; kulisse(c, W, H, t) den Hintergrund */
+  /* bilder: { key: (x, W, H) => … } zeichnet die Karte eines Kapitels; kulisse(c, W, H, t, platz) den Hintergrund.
+     platz: { boden, links }: Rechts neben dem Text und über den Stufen ist Raum für einen Blickfang; boden ist seine Unterkante, links sein linker Rand. */
   function startseite({ bilder, kulisse }) {
     const K = Kapitel;
     function karte(k, u) {
-      const e = u && u.eintrag, innen = `<span class="nr"><span class="small dim">Kapitel ${k.nr}</span>${k.folgt ? '<span class="ps-marke zu">folgt</span>' : u.marke}</span><canvas data-bild="${k.key}"></canvas><h3>${k.title}</h3><p>${k.kurz}</p>
+      const e = u && u.eintrag, innen = `<canvas data-bild="${k.key}"></canvas><span class="nr"><span class="small dim">Kapitel ${k.nr}</span>${k.folgt ? '<span class="ps-marke zu">folgt</span>' : u.marke}</span><h3>${k.title}</h3><p>${k.kurz}</p>
         ${e ? `<span class="best">Bestes Ergebnis: ${pkt(e.bestes)} von ${zahl(e.max, 0)}</span>` : ''}${u ? u.hinweis : ''}`;
       return u && u.offen ? `<a class="modell" data-kapitel="${k.key}" href="${k.key}/index.html">${innen}</a>` : `<div class="modell zu" data-kapitel="${k.key}">${innen}</div>`;
     }
@@ -46,7 +47,7 @@ const Spiel = plan => {
           <div class="karten">${alle.filter(k => k.stufe === st.name).map(k => karte(k, U[k.key])).join('')}</div></section>`).join('')}</div>`;
       K.app.querySelectorAll('[data-bild]').forEach(c => { if (bilder[c.dataset.bild]) bilder[c.dataset.bild](K.fit(c), c.clientWidth, c.clientHeight); });
     }
-    K.kulisse(kulisse); render(); Kasse.beiAenderung(render);
+    render(); K.kulisse((c, W, H, t) => { const s = K.app.querySelector('.stufen'), h = K.app.querySelector('.hero').getBoundingClientRect(); kulisse(c, W, H, t, { boden: s.offsetTop - 22, links: h.right + 30 }); }); Kasse.beiAenderung(render);
     addEventListener('pageshow', e => { if (e.persisted) render(); });   /* „Zurück“ im Browser zeigt sonst den alten Stand */
   }
 

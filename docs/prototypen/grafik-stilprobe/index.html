@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stilprobe: Grafik der Planspiele</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main class="seite" id="seite"></main>
+<div class="voll" id="voll"></div>
+<div class="leiste" id="leiste"></div>
+<script src="gemeinsam.js"></script>
+<script src="abend.js"></script>
+<script src="plakat.js"></script>
+<script src="modell.js"></script>
+<script>
+'use strict';
+/* Vergleichsseite. #a, #b, #c öffnen die Startseite groß; ?t=8 hält die Bewegung bei Sekunde 8 an; ?zeit misst die Zeichenzeit je Bild. */
+(() => {
+  const { stile } = Probe, el = i => document.getElementById(i), Q = new URLSearchParams(location.search), RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('t'), FEST = +(Q.get('t') || 8);
+  const LAUNEN = { neutral: 'neutral', erfreut: 'erfreut', besorgt: 'besorgt' };
+  const REDE = [['buch', 'Buchhalterin', 'Was kostet uns ein Quartal mit 420 Stück insgesamt?'], ['meister', 'Meister', 'Wie viel Material und Lohn steckt im Schnitt in einem Packesel?']];
+  const MODELLE = [['packesel', 'Packesel', 'Lastenanhänger', 'Wenige Stück, aufwendige Fertigung, hoher Preis. Trägt eine Waschmaschine.'], ['frosch', 'Froschkönig', 'Anhänger, der schwimmen kann', 'Rollt hinter dem Rad zum See und fährt dort als Boot weiter. Der günstigste der drei.']];
+  const STUFEN = [['Werkstatt', 'Der Markt macht den Preis, du bestimmst die Stückzahl.', [['rohbau', 'Lehrjahr', 'Noch rechnet hier niemand. Du liest aus Kurven ab, was die Werkstatt baut.', 'folgt'], ['packesel', 'Preiskampf', 'Ein Importeur drückt die Preise. Weiterbauen, drosseln oder stillstehen?', '']]],
+    ['Betrieb', 'Du setzt den Preis und planst mit schwankenden Kosten.', [['frosch', 'Das Patent', 'Eine Erfindung gehört dir allein. Jetzt legst du den Preis fest.', 'gesperrt', 'Öffnet sich, sobald du „Preiskampf“ abgeschlossen hast.'], ['alu', 'Aluminium', 'Der Aluminiumpreis schwankt. Bis wohin lohnt es sich, selbst zu fertigen?', 'folgt']]]];
+  let nr = 0;
+  const start = s => `<div class="start stil-${s.key}"><canvas data-szene="${s.key}"></canvas><div class="innen"><div class="zurueck">← Planspiele</div><div class="sub">Planspiel · Analysis</div><h1>Velo<i>tec</i>: Gründerjahre</h1>
+    <p class="ein">Velotec baut Fahrradanhänger, und du leitest den Betrieb. Deine Leute kommen mit Fragen, die sich mit einer Rechnung beantworten lassen. Danach entscheidest du, und der Lauf zeigt die Folgen.</p><p class="regel">Du startest mit 500 Punkten. Von jedem Kapitel zählt dein bestes Ergebnis. Abgeschlossen ist ein Kapitel, wenn du die Bilanz erreichst, egal mit wie vielen Punkten.</p>
+    <div class="konto">0 von 2 Kapiteln abgeschlossen<span>Punkte<b>500</b></span></div>
+    <div class="stufen">${STUFEN.map(([n, th, K], i) => `<section class="stufe"><h2>Stufe ${i + 1} · ${n}</h2><p>${th}</p><div class="reihe">${K.map(([art, titel, kurz, marke, hin], k) => `<div class="karte ${marke ? 'zu' : 'offen'}"><canvas data-karte="${s.key}/${art}"></canvas><div class="text"><div class="nr">Kapitel ${i * 2 + k + 1}${marke ? `<span class="marke">${marke}</span>` : ''}</div><h3>${titel}</h3><p>${kurz}</p>${hin ? `<p class="hin">${hin}</p>` : ''}</div></div>`).join('')}</div></section>`).join('')}</div></div></div>`;
+  const reihe = f => `<div class="drei">${stile.map(s => `<div class="feld stil-${s.key}">${f(s)}</div>`).join('')}</div>`, B = s => s.key.toUpperCase();
+  el('seite').innerHTML = `<h1>Stilprobe: Grafik der Planspiele</h1><p>Drei Richtungen für „Velotec: Gründerjahre“, jeweils mit denselben Inhalten. Mischen ist möglich, etwa Avatare aus der einen und Hintergrund aus der anderen Richtung.</p>
+    <div class="drei namen">${stile.map(s => `<b>${B(s)} · ${s.name}</b>`).join('')}</div><div class="drei">${stile.map(s => `<p class="kurz">${s.kurz}</p>`).join('')}</div>
+    <h2>Startseite</h2><div class="drei">${stile.map(s => `<div><button class="buehne" data-gross="${s.key}" aria-label="Startseite ${B(s)} groß ansehen">${start(s)}</button><button class="knopf" data-gross="${s.key}">${B(s)} in voller Größe ansehen</button></div>`).join('')}</div>
+    <h2>Avatare</h2>${reihe(s => `<p class="unter">Wie im Spiel, 92 Pixel</p><div class="sprechen">${REDE.map(([w, n, t]) => `<div class="person">${s.kopf(w)}<div class="rede"><b>${n}</b>${t}</div></div>`).join('')}</div>
+      <p class="unter">Groß, der Ausdruck lässt sich anklicken</p><div class="gross">${REDE.map(([w]) => `<div><div data-bildnis="${s.key}/${w}">${s.kopf(w)}</div><div class="launen">${Object.keys(LAUNEN).map(l => `<button data-laune="${s.key}/${w}/${l}" aria-pressed="${l === 'neutral'}">${s.kopf(w, l)}${LAUNEN[l]}</button>`).join('')}</div></div>`).join('')}</div>`)}
+    <h2>Anhänger</h2>${reihe(s => `<p class="unter">Auswahlkarte</p><div class="wahl">${MODELLE.map(([k, n, u, t]) => `<div class="karte"><canvas data-karte="${s.key}/${k}"></canvas><div class="text"><h3>${n}</h3><p class="art">${u}</p><p>${t}</p></div></div>`).join('')}</div>
+      <p class="unter">Klein wie im Lauf: grün mit Gewinn, rot mit Verlust verkauft</p><canvas class="spur" data-spur="${s.key}/.92"></canvas><canvas class="spur" data-spur="${s.key}/.46"></canvas>`)}`;
+  el('leiste').innerHTML = stile.map(s => `<button data-gross="${s.key}">${B(s)} · ${s.name}</button>`).join('') + '<button data-bild>Vollbild</button><button data-zu>Schließen</button>';
+
+  const stil = k => stile.find(s => s.key === k);
+  /* Zeichenfläche in Bildschirmpixeln, f: Vergrößerung der Bühne */
+  function fit(c, W, H, f = 1) { const r = (devicePixelRatio || 1) * f, w = Math.round(W * r), h = Math.round(H * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const x = c.getContext('2d'); x.setTransform(w / W, 0, 0, h / H, 0, 0); return x; }
+  function karten(wurzel, f = 1) { wurzel.querySelectorAll('[data-karte]').forEach(c => { const [k, art] = c.dataset.karte.split('/'); stil(k).karte(fit(c, c.clientWidth, c.clientHeight, f), c.clientWidth, c.clientHeight, art); }); }
+  const faktor = b => b.clientWidth / 1366;
+  function buehne(b) { const f = faktor(b); b.querySelector('.start').style.transform = `scale(${f})`; karten(b, f); }
+  function szene(b, t) { const c = b.querySelector('[data-szene]'); stil(c.dataset.szene).szene(fit(c, 1366, 768, faktor(b)), 1366, 768, t); }
+  function spur(c, t) {
+    const [k, s] = c.dataset.spur.split('/'), W = c.clientWidth, H = c.clientHeight, x = fit(c, W, H), S = stil(k), b = 88 * s, L = Math.ceil((W / b + 2) / 6) * 6 * b, y = H * .86; S.spur(x, W, H);
+    for (let i = 0; i < L / b; i++) { const X = (i * b + t * 26) % L - b, gut = i % 3 !== 2; x.fillStyle = gut ? '#5fe39a' : '#ff5f70'; x.beginPath(); x.roundRect(X - 27 * s, H - 5, 54 * s, 3, 1.5); x.fill(); S.anhaenger(x, X, y, s, i % 2 ? 'packesel' : 'frosch', S.dreh * t * 26 / (9 * s)); }
+  }
+  const sichtbar = new Set(), seher = new IntersectionObserver(E => E.forEach(e => e.isIntersecting ? sichtbar.add(e.target) : sichtbar.delete(e.target)));
+  document.querySelectorAll('.seite .buehne, .spur').forEach(e => seher.observe(e));
+  let gross = '';
+  const uhr = () => RUHIG ? FEST : performance.now() / 1000 + 6;
+  function male(alle) {
+    const t = uhr(); if (gross) return szene(el('voll').firstElementChild, t);
+    document.querySelectorAll('.seite .buehne, .spur').forEach(e => { if (alle || sichtbar.has(e)) e.dataset.spur ? spur(e, t) : szene(e, t); });
+  }
+  function passe() { document.querySelectorAll('.seite .buehne').forEach(buehne); karten(el('seite').querySelectorAll('.drei')[4]); if (gross) zeige(gross); male(true); }
+  function zeige(k) {
+    gross = k; const v = el('voll'); v.classList.toggle('an', !!k); document.documentElement.style.overflow = k ? 'hidden' : ''; v.innerHTML = k ? `<div class="buehne">${start(stil(k))}</div>` : '';
+    el('leiste').querySelectorAll('[data-gross]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gross === k)); el('seite').inert = !!k; if (!k) return;
+    const f = Math.min(innerWidth / 1366, innerHeight / 768), b = v.firstElementChild; Object.assign(b.style, { width: 1366 * f + 'px', height: 768 * f + 'px', left: (innerWidth - 1366 * f) / 2 + 'px', top: (innerHeight - 768 * f) / 2 + 'px' }); buehne(b); szene(b, uhr());
+  }
+  /* Leiste der großen Ansicht: erscheint bei jeder Bewegung und verschwindet nach drei Sekunden */
+  let ruhe = 0; const leiste = () => { el('leiste').classList.add('da'); clearTimeout(ruhe); ruhe = setTimeout(() => el('leiste').classList.remove('da'), 3000); };
+  ['mousemove', 'touchstart', 'keydown'].forEach(n => addEventListener(n, leiste));
+  const geh = k => { history.replaceState(null, '', k ? '#' + k : location.pathname + location.search); zeige(k); if (!k) { if (document.fullscreenElement) document.exitFullscreen(); male(true); } };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.gross) geh(d.gross); else if ('zu' in d) geh(''); else if ('bild' in d) document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (d.laune) { const [k, w, l] = d.laune.split('/'); document.querySelector(`[data-bildnis="${k}/${w}"]`).innerHTML = stil(k).kopf(w, l); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  });
+  addEventListener('keydown', e => { if (!gross) return; if (e.key === 'Escape') geh(''); const i = stile.findIndex(s => s.key === gross), v = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (v) geh(stile[(i + v) % 3].key); });
+  addEventListener('resize', passe); passe(); if (stil(location.hash.slice(1))) zeige(location.hash.slice(1));
+  if (!RUHIG) { let letzt = 0; requestAnimationFrame(function weiter(now) { if (now - letzt > 50) { letzt = now; male(); } requestAnimationFrame(weiter); }); }
+  if (Q.has('zeit')) { const Z = []; stile.forEach(s => { const c = document.createElement('canvas'), x = fit(c, 1366, 768); s.szene(x, 1366, 768, 0); x.getImageData(0, 0, 1, 1); const D = []; for (let i = 0; i < 60; i++) { const a = performance.now(); s.szene(x, 1366, 768, i * .37); x.getImageData(0, 0, 1, 1); D.push(performance.now() - a); } D.sort((a, b) => a - b); Z.push(`${s.key}: Mitte ${D[30].toFixed(1)} ms, höchstens ${D[59].toFixed(1)} ms`); }); document.title = Z.join(' | '); document.body.insertAdjacentHTML('beforeend', `<pre id="zeit">${Z.join('\n')}</pre>`); }
+})();
+</script>
+</body>
+</html>

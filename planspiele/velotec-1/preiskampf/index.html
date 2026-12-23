@@ -7,26 +7,27 @@
 <link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
 <link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
 <style>
-  :root { --bg: #0d0906; --panel: rgba(30,23,17,.97); --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
+  :root { --bg: #0d0906; --panel: #1e1711; --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
     --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
-    --rand: rgba(255,220,180,.35); --kopf: #4a3926; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
+    --rand: rgba(255,220,180,.35); --kopf: #6b4026; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
 </style>
 </head>
 <body>
 <script src="../../../assets/js/spielstand.js"></script>
 <script src="../../kasse.js"></script>
 <script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
 <script src="../../kapitel-baustein/kapitel.js"></script>
 <script src="../../kapitel-baustein/spiel.js"></script>
 <script src="../plan.js"></script>
 <script src="../../velotec-gemeinsam/kosten.js"></script>
 <script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
 <script src="logik.js"></script>
-<script src="bilder.js"></script>
 <script>
 'use strict';
 (() => {
-  const K = Kapitel, P = Preiskampf, { zahl, eur, ganz, GROSS } = Kern, { MODELLE } = P, { sgn } = Velotec, { set, fit } = K, { anhaenger, kulisse, karte } = PreiskampfBilder;
+  const K = Kapitel, P = Preiskampf, { zahl, eur, ganz, GROSS } = Kern, { MODELLE } = P, { sgn } = Velotec, { set, fit } = K, { anhaenger, markiert, werkstatt, karte, LEUTE } = VeloBilder;
   const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' };
   const { rechnerkarte, rechner, uebernimm, schritt, achsen, kurve, ablesen } = VeloWerkzeug(F);
 
@@ -74,7 +75,7 @@
       x.fillStyle = '#fff'; x.beginPath(); x.arc(A.X(xn), A.Y(G(xn)), 6, 0, 7); x.fill();
       x.strokeStyle = 'rgba(255,200,140,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(A.L, H - 6); x.lineTo(W - A.R, H - 6); x.stroke();
       const s1 = Math.min(1, (A.X(gr) - A.X(0)) / 74);
-      gruppen.forEach((g, i) => { if (g.a >= e.x * u && !fertig) return; const an = fertig ? 1 : Math.min(1, (e.x * u - g.a) / (g.b - g.a) * 1.3), ziel = (A.X(g.a) + A.X(g.b)) / 2; x.globalAlpha = an; anhaenger(x, ziel - 26 * (1 - an), H - 7, s1, m.key, g.n >= 0 ? F.gain : F.loss); x.globalAlpha = 1; });
+      gruppen.forEach((g, i) => { if (g.a >= e.x * u && !fertig) return; const an = fertig ? 1 : Math.min(1, (e.x * u - g.a) / (g.b - g.a) * 1.3), ziel = (A.X(g.a) + A.X(g.b)) / 2; x.globalAlpha = an; markiert(x, ziel - 26 * (1 - an), H - 7, s1, m.key, g.n >= 0 ? F.gain : F.loss); x.globalAlpha = 1; });
       if (fertig) ablesen(x, A, W, H - hof, cap, [['Ergebnis', G, F.akzent]]);
       if (!e.x) { x.fillStyle = F.dim; x.textAlign = 'center'; x.font = '15px system-ui'; x.fillText('Kein Anhänger verlässt den Hof.', W / 2, H - 22); }
       const db = p * xn - f.Kv(xn); set('z1', zahl(xn) + ' ' + (xn === 1 ? m.name : m.mz)); set('z2', sgn(db), db > 0 ? 'gain' : db < 0 ? 'loss' : ''); set('z3', sgn(G(xn)), G(xn) >= 0 ? 'gain' : 'loss');
@@ -104,7 +105,7 @@
       const by = 258, h1 = 42, qw = aw / 4, gross = Math.abs(v.G); for (let q = 0; q < 4 && zeig >= 1; q++) { const an = Math.max(0, Math.min(1, jahr * 4 - q)), bx = ax + q * qw; x.fillStyle = F.dim; x.font = '14px system-ui'; x.textAlign = 'left'; x.fillText(`Quartal ${q + 1}`, bx + 6, by + h1 + 20); x.strokeStyle = 'rgba(255,220,180,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(bx, by); x.lineTo(bx + qw - 8, by); x.stroke();
         if (an > 0) { const yy = v.G >= 0 ? by - h1 * an : by; if (e.an) { x.fillStyle = v.G >= 0 ? F.gain : F.loss; x.fillRect(bx + 6, yy, qw - 26, h1 * an); } else if (fertig) { x.strokeStyle = v.G >= 0 ? F.gain : F.loss; x.setLineDash([5, 4]); x.strokeRect(bx + 6, yy, qw - 26, h1 * an); x.setLineDash([]); }
           if (an >= 1 && (e.an || fertig)) { x.fillStyle = e.an ? F.text : F.dim; x.font = '600 14px system-ui'; x.fillText((e.an ? '' : 'wäre: ') + sgn(v.G), bx + 6, v.G >= 0 ? by + 18 : by - 8); } } }
-      if (e.an && zeig >= 1) for (let k = 0; k < 2; k++) anhaenger(x, 96 + k * 110, H - 14, 1.15, s.modell.key, F.akzent);
+      if (e.an && zeig >= 1) for (let k = 0; k < 2; k++) anhaenger(x, 96 + k * 110, H - 14, 1.15, s.modell.key);
     } };
   }
 
@@ -133,15 +134,14 @@
       start: { titel: 'Womit gehst du in den Preiskampf?', text: 'Ein Importeur drückt die Preise, und du leitest das Werk. Such dir ein Modell aus. Danach kommen deine Leute mit Fragen, und du entscheidest, was gebaut und was unterschrieben wird.' },
       tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
     },
-    leute: { buch: ['#e8b88f', '#5a3a22', '#4f7f8f', 'brille', 'lang'], meister: ['#c98a5e', '#2b2019', '#2f5f9e', 'kappe'], vertrieb: ['#8a5a3c', '#1b1310', '#c4563f', 'locken'], einkauf: ['#f0c9a4', '#b9813f', '#5f7f45', 'bart'], chefin: ['#e9bd98', '#c9c4bd', '#6d4a7d', 'kette', 'lang'],
-      bank: ['#d9a37a', '#3a2a20', '#2c3444', 'krawatte'], miete: ['#f1cdb0', '#a03c2c', '#8a7340', 'dutt'], stahl: ['#b97f58', '#3b3b3b', '#c7762a', 'helm'], kette: ['#efc6a0', '#1f1a17', '#1f6f5c', 'krawatte'] },
-    bild: (x, W, H, m) => karte(x, W, H, m.key, F.akzent), kulisse: (c, W, H, t) => kulisse(c, W, H, t, K.S && K.S.s.modell.key),
+    leute: LEUTE,
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => werkstatt(c, W, H, t, K.S ? { modell: K.S.s.modell.key } : { x: W - 580, s: 1, text: true }),
     links, rechts, rechner, male: maleBild, meldung,
     wertText: q => zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (Math.abs(q.soll - Math.round(q.soll)) > .005 && q.id !== 'term' ? ' (gerundet)' : ''),
     aktionen: { kx: () => uebernimm((neuBekannt() ? K.S.s.g : K.S.s.f).text, neuBekannt() ? 'neu: K' : 'K') },
     bilanz(s) {
       const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
-      return { titel: `Preiskampf überstanden, mit dem ${m.name}`, name: m.name, knopf: 'Anderes Modell wählen', bild: (x, W, H) => anhaenger(x, 60, H - 4, 1.35, m.key, F.akzent), saetze: [`Mit dem ${a.name} oder dem ${b.name} sieht der Preiskampf anders aus: andere Kosten, andere Lage, andere Entscheidung.`] };
+      return { titel: `Preiskampf überstanden, mit dem ${m.name}`, name: m.name, knopf: 'Anderes Modell wählen', bild: (x, W, H) => anhaenger(x, 58, H - 4, 1.25, m.key), saetze: [`Mit dem ${a.name} oder dem ${b.name} sieht der Preiskampf anders aus: andere Kosten, andere Lage, andere Entscheidung.`] };
     },
   });
 })();

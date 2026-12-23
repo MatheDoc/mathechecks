@@ -9,14 +9,15 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `docs/prototypen/bude-abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
 | `docs/prototypen/aussenposten-funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`) |
 
-Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion und Gleichungen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), Aussehen (`velotec.css`).
+Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion und Gleichungen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
 | Datei | Inhalt |
 |---|---|
 | `kern.js` | `Kern`: Zufall, Zahlen, Taschenrechner, Punkte, Rückmeldung. Ohne Browser nutzbar. |
-| `kapitel.js` | `Kapitel`: Auswahl, Fragen, Entscheidungen, Lauf, Bericht, Bilanz, Punktestand, Avatare |
+| `kapitel.js` | `Kapitel`: Auswahl, Fragen, Entscheidungen, Lauf, Bericht, Bilanz, Punktestand |
+| `leute.js` | `Leute`: zeichnet die Avatare mit drei Gesichtsausdrücken. Ohne Browser nutzbar. |
 | `spiel.js` | `Spiel`: Rahmen eines Planspiels mit Startseite, Schlössern und Punktestand; gibt den Kapiteln ihren Stand und die Wege weiter |
 | `kapitel.css` | Gerüst und Bausteine, ohne Farben |
 | `pruefe.js` | gemeinsamer Teil der Logikprüfungen (Deno) |
@@ -28,8 +29,8 @@ Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` sta
 Vorbild ist `planspiele/velotec-1/`. Ein Spiel bringt nur mit:
 
 - **`plan.js`:** `const SPIEL = Spiel({ … })` mit `key` (Ordnername, Kennung im Speicher), `marke` (Kopfzeile), `titel`, `gebiet`, `guthaben`, `text`, `stufen` (`name`, `thema`, `kapitel`) und `checks` (Texte der Links ins Training je `check_id`). Ein Kapitel hat `key` (zugleich sein Ordner), `title`, `kurz` und `checks`. Mit `folgt: true` ist es nur angekündigt: Es steht auf der Startseite, zählt nicht zur Kette und sperrt nichts. Kennungen aus Kleinbuchstaben, Ziffern und Bindestrichen, höchstens 30 Zeichen; sie ändern sich nie.
-- **`index.html`:** die Startseite. Setzt die Farben, lädt `spielstand.js`, `kasse.js`, `kern.js`, `kapitel.js`, `spiel.js`, `plan.js` und ruft `SPIEL.startseite({ kulisse, bilder })` auf. `bilder` zeichnet je Kapitel die Karte.
-- **je Kapitel ein Ordner** wie unten beschrieben. Bilder, die auch die Startseite braucht, stehen im Kapitel in `bilder.js`.
+- **`index.html`:** die Startseite. Setzt die Farben, lädt `spielstand.js`, `kasse.js`, `kern.js`, `leute.js`, `kapitel.js`, `spiel.js`, `plan.js` und ruft `SPIEL.startseite({ kulisse, bilder })` auf. `bilder` zeichnet je Kapitel die Karte. `kulisse(c, W, H, t, { boden, links })` bekommt zusätzlich den freien Platz rechts neben dem Text: `boden` ist seine Unterkante, `links` sein linker Rand. Dorthin gehört ein Blickfang.
+- **je Kapitel ein Ordner** wie unten beschrieben. Bilder, die mehrere Kapitel oder die Startseite brauchen, stehen in einem gemeinsamen Ordner (Vorbild `velotec-gemeinsam/bilder.js`).
 
 Ein Kapitel ans Spiel anschließen: dieselben Skripte vor `logik.js` laden und `Kapitel.starte` statt `schluessel` und `guthaben` die Angabe `spiel: SPIEL.kapitel('<key>')` geben. `texte.marke`, `texte.kapitel` und `texte.start.ueber` kommen dann aus dem Plan. Das Übrige macht der Rahmen:
 
@@ -103,6 +104,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 </head>
 <body>
 <script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/leute.js"></script>
 <script src="../kapitel-baustein/kapitel.js"></script>
 <script src="logik.js"></script>
 <script>
@@ -126,7 +128,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
     schluessel: 'beispiel-limostand', guthaben: 500, logik: P, auswahl: P.STAENDE, ablauf: [0, 1, kisten],
     texte: { marke: 'Limo<i>stand</i>', kapitel: 'Der erste Tag', teil: s => s.stand.name,
       start: { ueber: 'Beispiel', titel: 'Wo baust du auf?', text: 'Such dir einen Platz aus.' }, tipp: { von: 'Von nebenan', knopf: 'Nebenan nachfragen' }, kauf: { wer: 'Beraterin' } },
-    leute: { wirtin: ['#e8b88f', '#5a3a22', '#4f7f8f', 'dutt'], fahrer: ['#8a5a3c', '#1b1310', '#c4563f', 'kappe'] },
+    leute: { wirtin: { haut: '#e8b88f', haar: '#5a3a22', kleid: '#4f7f8f', weich: true, frisur: 'dutt', tracht: 'bluse' }, fahrer: { haut: '#8a5a3c', haar: '#1b1310', kleid: '#c4563f', frisur: 'seiten', kopf: 'kappe' } },
     bild: (x, W, H, m) => kiste(x, W / 2 - 40, H / 2 - 28, 80), kulisse: (c, W, H) => c.clearRect(0, 0, W, H),
     meldung: (was, s) => was === 'kisten' ? ['fahrer', `Es wird ${s.wetter === 'heiss' ? 'heiß' : 'kühl'}. Rechne heute mit ${s.mehr === 1 ? 'einem Glas' : s.mehr + ' Gläsern'} je Gast.`] : null,
     links: s => `<div class="panel"><h2>${s.stand.name}</h2><div class="dl"><span>Gäste</span><b>${s.gaeste}</b><span>Gläser je Kiste</span><b>${s.inhalt}</b><span>Gläser je Gast</span><b>${K.ab('kisten') && K.S.gelesen.includes('kisten') ? `<span class="small dim">vorher ${s.je}</span> ${s.mehr}` : s.je}</b></div></div>
@@ -160,7 +162,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 | `schluessel`, `guthaben` | nur ohne `spiel`: Schlüssel im `localStorage` und Startpunkte. Gespeichert werden der letzte Fall und das beste Ergebnis je Auswahl. |
 | `logik`, `auswahl` | Objekt aus `logik.js`; drei Karten der Auswahl mit `key`, `name`, `unter`, `text` |
 | `ablauf` | Nummern der Fragen und Entscheidungen, etwa `[0, 1, 2, 3, 4, menge, 5, 6, 7, vertrag]` |
-| `texte`, `leute` | wie im Beispiel. Avatar: Haut, Haar, Kleidung, Merkmal, auf Wunsch `'lang'`. Merkmale: `brille`, `kappe`, `locken`, `bart`, `kette`, `krawatte`, `dutt`, `kragen`, `helm`, `funk` |
+| `texte`, `leute` | wie im Beispiel; Personen siehe „Leute“ |
 | `bild(x, W, H, m)`, `kulisse(c, W, H, t)` | zeichnen Auswahlkarte und Hintergrund (`t` in Sekunden) |
 | `links(s)`, `rechts(s)`, `male()` | HTML der Seitenspalten; `male` zeichnet danach die Bilder darin |
 | `meldung(was, s)` | `[wer, text]`, wenn sich vor dieser Frage (Nummer) oder Entscheidung (`id`) die Lage ändert, sonst `null` |
@@ -182,6 +184,23 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
 
+## Leute
+
+Jede Person ist eine Beschreibung aus Farben und Merkmalen, `leute.js` zeichnet daraus den Avatar. Eine Person sieht in allen Kapiteln gleich aus, deshalb stehen die Beschreibungen eines Spiels an einer Stelle (Velotec: `VeloBilder.LEUTE`).
+
+| Angabe | Werte |
+|---|---|
+| `haut`, `haar`, `kleid` | Farben, Pflicht; `augen` auf Wunsch (sonst braun) |
+| `gesicht` | `oval`, `kantig`, `rund` |
+| `frisur` | `kurz`, `scheitel`, `kranz` (oben kahl), `seiten` (unter Kappe oder Helm), `zopf` (unter dem Helm), `lang`, `welle`, `bob`, `locken`, `dutt` |
+| `bart` | `stoppeln`, `schnurr`, `voll`, auch zwei zusammen (`'stoppeln schnurr'`) |
+| `kopf` | `kappe`, `helm`, `funk`; `deck` ist die Farbe, `zeichen: 'V'` das Velotec-Zeichen |
+| `tracht` | `hemd`, `bluse`, `pulli`, `blazer`, `anzug` (mit `krawatte`), `latz`, `weste`, `uniform` (mit `besatz`) |
+| `brille`, `schmuck` | `true` oder Farbe des Gestells; `perlen`, `ohrringe` |
+| `weich`, `alt` | schmalere Brauen und vollere Lippen; Falten |
+
+Der Ausdruck folgt der Antwort: vorher und nach einer gekauften Lösung neutral, nach einer falschen Antwort besorgt, nach einer richtigen erfreut. Vor der Antwort verrät er nichts.
+
 ## Farben
 
 Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt Knöpfe, Punkte und Hervorhebungen, `--gain` und `--loss` stehen nur für gut und schlecht, `--blase…` färbt die Sprechblase, `--kopf` den Avatarhintergrund.
@@ -196,4 +215,4 @@ Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt 
 
 ## Noch nicht enthalten
 
-Bessere Avatare und Kulissen. Bude, Deadstock, Außenposten und das alte Velotec laufen noch ohne den Baustein.
+Bude, Deadstock, Außenposten und das alte Velotec laufen noch ohne den Baustein.

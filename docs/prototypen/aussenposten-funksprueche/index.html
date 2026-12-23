@@ -27,6 +27,7 @@
 </head>
 <body>
 <script src="../../../planspiele/kapitel-baustein/kern.js"></script>
+<script src="../../../planspiele/kapitel-baustein/leute.js"></script>
 <script src="../../../planspiele/kapitel-baustein/kapitel.js"></script>
 <script src="logik.js"></script>
 <script>
@@ -223,7 +224,13 @@
       start: { ueber: 'Mondwerft · Kapitel Zwei Funksprüche', titel: 'Wer funkt zuerst?', text: 'Du leitest die Mondwerft. Aus Erz, Eis und Silikat werden Bauteile, aus den Bauteilen Module. Such dir aus, welche Station den ersten Auftrag schickt. Danach kommt deine Crew mit Fragen, und du entscheidest.' },
       tipp: { von: 'Aus dem Leitstand', knopf: 'Im Leitstand nachfragen' }, kauf: { wer: 'Ingenieurin' },
     },
-    leute: { chefin: ['#c98f68', '#2b2019', '#1f3d63', 'kragen'], lager: ['#e9b58c', '#7d6a58', '#7a5a2c', 'bart'], technik: ['#8a5a3c', '#1b1310', '#c2622e', 'helm'], funk: ['#f0c9a4', '#a8643a', '#3f6f5f', 'funk'], pilot: ['#e8b88f', '#3a2a20', '#56437f', 'brille', 'lang'] },
+    leute: {
+      chefin: { haut: '#c98f68', haar: '#2b2019', kleid: '#28507f', weich: true, frisur: 'dutt', tracht: 'uniform' },
+      lager: { haut: '#e9b58c', haar: '#7d6a58', kleid: '#7a5a2c', augen: '#56707e', gesicht: 'rund', alt: true, frisur: 'kurz', bart: 'voll', tracht: 'weste' },
+      technik: { haut: '#8a5a3c', haar: '#1b1310', kleid: '#c2622e', weich: true, frisur: 'zopf', kopf: 'helm', deck: '#f2f4f6', tracht: 'uniform', besatz: '#dbe6f2' },
+      funk: { haut: '#f0c9a4', haar: '#a8643a', kleid: '#3f6f5f', augen: '#5f7f55', frisur: 'kurz', kopf: 'funk', tracht: 'pulli' },
+      pilot: { haut: '#e8b88f', haar: '#3a2a20', kleid: '#56437f', weich: true, frisur: 'lang', brille: true, tracht: 'uniform', besatz: '#c9b8f2' },
+    },
     /* ?ausfall=teile|bedarf|saetze legt zum Prüfen fest, wann der Matrizenrechner ausfällt */
     neu(s) { const au = new URLSearchParams(location.search).get('ausfall'); if (['teile', 'bedarf', 'saetze'].includes(au)) s.ausfall = au; return { mr: { a: '', b: '', va: [], vb: [], aus: null, hinweis: '', erg: [] } }; },
     bild: (x, W, H, m) => station(x, W, H, m.key), kulisse, links, rechts, male: maleMr, meldung,

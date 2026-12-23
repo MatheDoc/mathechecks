@@ -1,5 +1,5 @@
 'use strict';
-/* Gemeinsame Oberfläche der Planspiel-Kapitel. Aufruf Kapitel.starte({ … }), alle Angaben stehen in README.md. Braucht kern.js und kapitel.css,
+/* Gemeinsame Oberfläche der Planspiel-Kapitel. Aufruf Kapitel.starte({ … }), alle Angaben stehen in README.md. Braucht kern.js, leute.js und kapitel.css,
    in einem Planspiel dazu spiel.js. Kapitel.S ist der Stand der laufenden Partie, auf der Auswahl null. */
 window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };
 const Kapitel = (() => {
@@ -38,19 +38,8 @@ const Kapitel = (() => {
   const akt = () => ABLAUF[S.nr], ab = was => S.nr >= ABLAUF.findIndex(a => a.was === was), geloest = i => S.log.some(l => l.was === S.F[i]);
   const frageJetzt = () => akt().typ === 'frage' ? S.F[akt().was] : null;
 
-  /* ================= Leute: gleiche Büste, je Rolle [Haut, Haar, Kleidung, Merkmal, 'lang' für lange Haare] ================= */
-  function kopf(wer) {
-    const [haut, haar, kleid, m, lang] = k.leute[wer], o = '#1a1712', bart = m === 'bart', akz = 'style="fill:var(--akzent)"';
-    const kr = '<path d="M50 74l-10-6v10zM50 74l10-6v10z" fill="#f6f0e8"/><path d="M50 75l-4 6 4 17 4-17z" fill="#c4563f"/>', dutt = `<circle cx="50" cy="16" r="9" fill="${haar}"/>`;
-    const extra = { brille: `<g fill="none" stroke="${o}" stroke-width="2"><circle cx="41" cy="45" r="6.5"/><circle cx="59" cy="45" r="6.5"/><path d="M47.5 45h5"/></g>`, kappe: '<path d="M28 37c0-24 44-24 44 0z" fill="#d9482f"/><path d="M50 34h32c2 0 2 5-2 5H50z" fill="#b8371f"/>',
-      locken: `<g fill="${haar}">${[[31, 34], [36, 25], [46, 20], [57, 21], [66, 27], [70, 36], [28, 45], [72, 47]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8"/>`).join('')}</g>`, bart: `<path d="M32 50c2 24 34 24 36 0-6 8-30 8-36 0z" fill="${haar}"/>`,
-      kette: '<path d="M38 74q12 13 24 0" fill="none" stroke="#f3e3c0" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>', krawatte: kr, dutt, kragen: dutt + '<path d="M38 78l12 10 12-10" fill="none" stroke="#ffb454" stroke-width="3"/>',
-      helm: `<path d="M26 37c0-28 48-28 48 0z" ${akz}/><path d="M22 36h56v5H22z" ${akz}/><path d="M22 36h56v5H22z" fill="rgba(0,0,0,.18)"/>`,
-      funk: '<path d="M29 46c-2-32 44-32 42 0" fill="none" stroke="#dbe6f2" stroke-width="4"/><rect x="25" y="42" width="8" height="14" rx="4" fill="#dbe6f2"/><rect x="67" y="42" width="8" height="14" rx="4" fill="#dbe6f2"/><path d="M29 55q4 13 15 9" fill="none" stroke="#dbe6f2" stroke-width="2.5"/>' }[m];
-    const frisur = ['kappe', 'helm', 'locken'].includes(m) ? '' : `<path d="M30 46c-4-34 44-34 40 0-2-10-8-15-14-16-9 3-20 3-24 6-1 3-1 6-2 10z" fill="${haar}"/>`, mehr = lang ? `<path d="M29 42c-6 30 2 32 4 32h34c2 0 10-2 4-32z" fill="${haar}"/>` : '';
-    return `<svg viewBox="0 0 100 100" role="img" aria-label="${k.logik.LEUTE[wer]}"><defs><clipPath id="kr-${wer}"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" style="fill:var(--kopf)"/><g clip-path="url(#kr-${wer})">${mehr}<path d="M14 104c0-24 16-32 36-32s36 8 36 32z" fill="${kleid}"/><path d="M43 60h14v14q-7 7-14 0z" fill="${haut}"/><ellipse cx="50" cy="46" rx="19" ry="22" fill="${haut}"/>${frisur}<g fill="${o}"><circle cx="42" cy="46" r="2"/><circle cx="58" cy="46" r="2"/></g>${bart ? extra : ''}<path d="M44 57q6 4 12 0" fill="none" stroke="${o}" stroke-width="2" stroke-linecap="round"/>${bart ? '' : extra}</g></svg>`;
-  }
-  const rede = (wer, text) => `<div class="person frisch">${kopf(wer)}<div class="rede"><b class="wer">${k.logik.LEUTE[wer]}</b>${text}</div></div>`;
+  /* ================= Leute (leute.js): Der Ausdruck folgt der Antwort und verrät nichts, bevor geantwortet ist. ================= */
+  const rede = (wer, text, laune) => `<div class="person frisch">${Leute.kopf(k.leute[wer], k.logik.LEUTE[wer], laune)}<div class="rede"><b class="wer">${k.logik.LEUTE[wer]}</b>${text}</div></div>`;
 
   /* ================= Kulisse ================= */
   const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0, malt = null;
@@ -152,7 +141,7 @@ const Kapitel = (() => {
       ${q.hinweis ? `<p class="small dim" style="margin-top:4px">${q.hinweis}</p>` : ''}<p class="meldung" id="meldung" role="status"></p>
       ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)}</b>${S.fehler}</div>` : ''}${tipp}
       <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">${B.wer} beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">${T.knopf}</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
-    buero(`${rede(q.wer, q.frage)}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
+    buero(`${rede(q.wer, q.frage, l ? l.wie === 'kauf' ? 'neutral' : 'erfreut' : S.fehler ? 'besorgt' : 'neutral')}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
     el(l ? 'weiter' : 'ein-0').focus({ preventScroll: true }); S.letzt = '';
   }
   /* n Felder lesen. Ein leeres Feld oder ein Hinweis von pruefe (Text oder '') zählt nicht als Versuch. */

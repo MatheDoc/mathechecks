@@ -91,19 +91,20 @@ Fertig sind das Muster, vier Kapitel (Preiskampf und Das Patent im Spiel, Abends
 
 **Autor, 2026-12-23:** Die Planspiele dürfen jetzt systematisch überarbeitet werden. Sie sind ohnehin vorläufig; läuft auf der Website zwischendurch etwas nicht rund, ist das nicht schlimm.
 
-Vorgehen (Schritt 1 vom Autor freigegeben am 2026-12-23, die weiteren vorgeschlagen): ein Spiel nach dem anderen, Kapitel nicht mehr als Prototyp, sondern gleich in `planspiele/`.
+Vorgehen (Reihenfolge am 2026-12-23 mit dem Autor besprochen): ein Spiel nach dem anderen, je Schritt ein eigener Chat, Kapitel nicht mehr als Prototyp, sondern gleich in `planspiele/`.
 
-1. **Spielrahmen** mit Preiskampf und Patent: gebaut am 2026-12-23 in `planspiele/velotec-1/`, Sichtung offen. Aufbau in `planspiele/kapitel-baustein/README.md` („Ein Planspiel aus Kapiteln“), Speichern und Schlösser in `planspiele/README.md` („Spiele mit Punkten“). Ein weiteres Spiel bringt nur noch `plan.js`, Startseite und Kapitel mit.
-2. **Velotec, Spiel 1** vervollständigen (nächster Schritt, zuerst das Lehrjahr): Lehrjahr und Aluminium (`velotec-kapitelplan.md`).
-3. **Bude, Außenposten, Deadstock:** je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen.
-4. **Velotec, Spiel 2** (e-Funktionen: Der Taschenrechner kennt $e$ und $\ln$ noch nicht).
+1. **Spielrahmen** mit Preiskampf und Patent: gebaut am 2026-12-23 in `planspiele/velotec-1/`, vom Autor gesichtet: „Macht soweit einen guten Eindruck“. Aufbau in `planspiele/kapitel-baustein/README.md` („Ein Planspiel aus Kapiteln“), Speichern und Schlösser in `planspiele/README.md` („Spiele mit Punkten“). Ein weiteres Spiel bringt nur noch `plan.js`, Startseite und Kapitel mit.
+2. **Grafik**: gebaut am 2026-12-23. Der Autor wählte aus drei Richtungen „Abendlicht“ (`docs/prototypen/grafik-stilprobe/`), das Bräunliche und Werkstattmäßige passt zu den Gründerjahren. Avatare mit Ausdruck stehen im Baustein (`leute.js`), Anhänger, Kulissen und Personen von Velotec in `planspiele/velotec-gemeinsam/bilder.js`. Sichtung durch den Autor offen. Velotec, Spiel 2 darf spektakulärer aussehen: Man soll sehen, dass die Firma groß geworden ist.
+3. **Velotec, Spiel 1** vervollständigen (nächster Schritt): Lehrjahr und Aluminium (`velotec-kapitelplan.md`). Danach mit einigen Lernenden spielen.
+4. **Bude, Außenposten, Deadstock** (Vorschlag: mit der Bude beginnen, die Abendshow ist als Prototyp da): je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen.
+5. **Velotec, Spiel 2** (e-Funktionen: Der Taschenrechner kennt $e$ und $\ln$ noch nicht). Danach entfällt die alte Fassung von Velotec.
 
-Das alte Spiel bleibt jeweils online, bis das neue seine Kapitel ersetzt. Avatare und Kulissen sind ein eigener Schritt. Sobald Spiel 1 von Velotec steht, mit einigen Lernenden spielen, bevor viele weitere Kapitel nach demselben Muster entstehen.
+Das alte Spiel bleibt jeweils online, bis das neue seine Kapitel ersetzt.
 
 ## Offen
 
 - Trägt das Muster bei Zufallsszenarien? Prüfstein: Abendshow der Bude, als Prototyp gebaut am 2026-12-22 (`docs/prototypen/bude-abendshow/`). Erster Eindruck des Autors: „richtig gut“. Der Zeitraffer mit 10 000 Abenden wirkte unvermittelt, stattdessen läuft der Abend jetzt in der Verteilung mit. Der Autor hält beide Prototypen in Logik, Mathematik und Zahlenziehung für sehr gut (2026-12-22).
 - Erprobung mit Lernenden: Länge, Härte der Wertung, Verständlichkeit des Umschlags (Mindestpreis nennen, bevor das Angebot aufgedeckt wird). Den Umschlag will der Autor weiterverfolgen.
-- Avatare realistischer und professioneller gestalten (Autor, später).
+- Spielrahmen: Der Abgleich mit einem echten Konto ist nicht erprobt (anmelden, zweiter Browser, abmelden).
 - Summe der Punkte über alle Spiele.
 - Tempowahl in Bude, Deadstock und Außenposten: Mit der Umstellung entfällt sie nach der Regel zu den Läufen.

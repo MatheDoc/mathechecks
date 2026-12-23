@@ -46,7 +46,7 @@ Links läuft Kundschaft am Preisschild vorbei, rechts wandert die verkaufte Stü
 
 ## Dateien und Prüfen
 
-- `logik.js`, `index.html`: Logik und Oberfläche; `bilder.js`: Anhänger, Leute und Kulisse, auch für die Startseite des Spiels
+- `logik.js`, `index.html`: Logik und Oberfläche; Anhänger, Leute und Kulisse stehen in `../../velotec-gemeinsam/bilder.js`
 - `pruefe_logik.js`: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json frosch` (oder `sieben`, `barista`; ohne Modell alle), 150 Partien je Fall
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet alle Sollwerte unabhängig nach
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/velotec-1/patent`

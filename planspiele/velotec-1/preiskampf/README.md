@@ -35,9 +35,9 @@ Keine Texte je Frage. `Kern.rueckmeldung` im Baustein prüft drei Dinge selbst: 
 
 ## Dateien
 
-- `../../velotec-gemeinsam/`: Kostenfunktion, Gleichungslöser, Diagramm und Rechnerkarte, gemeinsam mit „Das Patent“.
+- `../../velotec-gemeinsam/`: Kostenfunktion, Gleichungslöser, Diagramm, Rechnerkarte und Bilder, gemeinsam mit „Das Patent“.
 - `logik.js`: Zahlenziehung, Fragen, Wertung und Berichte, ohne Oberfläche.
-- `index.html`: Oberfläche des Kapitels (Kurven, Läufe). `bilder.js`: Anhänger und Kulisse, auch für die Startseite des Spiels.
+- `index.html`: Oberfläche des Kapitels (Kurven, Läufe).
 - `pruefe_logik.js`: `deno run --allow-read pruefe_logik.js` prüft 2 160 Partien. Mit einem Pfad als Argument (und `--allow-write`) schreibt es die Werte zum Nachrechnen als JSON.
 - Oberfläche prüfen, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/velotec-1/preiskampf`.
 
