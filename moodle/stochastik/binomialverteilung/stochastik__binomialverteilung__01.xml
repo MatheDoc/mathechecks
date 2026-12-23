@@ -126,7 +126,7 @@
       <text>stochastik__binomialverteilung__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es werden fünf Karten ohne Zurücklegen gezogen. Welche Binomialbedingung ist im Allgemeinen verletzt?</p>]]></text>
+      <text><![CDATA[<p>Es werden fünf Karten ohne Zurücklegen gezogen. Welche Bedingung der Binomialverteilung ist verletzt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>stochastik__binomialverteilung__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Würfel wird zwölfmal geworfen; Treffer bedeutet „eine Sechs“. Ist die Treffer-Niete-Bedingung erfüllt?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel wird zwölfmal geworfen; Treffer bedeutet „eine Sechs“. Ist die Bedingung „zwei Ausgänge pro Versuch“ erfüllt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>stochastik__binomialverteilung__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Passwort wird so oft eingegeben, bis es stimmt. Welche Binomialbedingung fehlt?</p>]]></text>
+      <text><![CDATA[<p>Aus einer Urne wird mit Zurücklegen gezogen, bis die erste rote Kugel erscheint. Welche Bedingung der Binomialverteilung fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -262,21 +262,21 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zwei mögliche Ausgänge pro Eingabe.</p>]]></text>
+      <text><![CDATA[<p>Zwei mögliche Ausgänge pro Zug.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Richtig/falsch als zwei Ausgänge übersehen</p>]]></text>
+        <text><![CDATA[<p>Rot/nicht rot als zwei Ausgänge übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Eine Trefferwahrscheinlichkeit.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorhandene Erfolgswahrscheinlichkeit bestritten</p>]]></text>
+        <text><![CDATA[<p>Vorhandene Trefferwahrscheinlichkeit bestritten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Eine Definition für Treffer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>„Passwort stimmt“ als Trefferdefinition übersehen</p>]]></text>
+        <text><![CDATA[<p>„Rote Kugel“ als Trefferdefinition übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>

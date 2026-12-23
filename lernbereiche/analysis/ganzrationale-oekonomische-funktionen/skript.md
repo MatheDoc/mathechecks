@@ -289,8 +289,6 @@ $$
    xmax=11
    ymin=-100
    ymax=300
-   xdtick=1
-   ydtick=50
 %}
 
 Je größer $a$ ist, desto tiefer liegt der Graph, denn bei jeder Menge $x>0$ steigen die Kosten und der Gewinn sinkt. Der Hochpunkt wandert nach links unten: Die gewinnmaximale Menge sinkt von 6 ME bei $a=30$ auf 4 ME bei $a=68$, der maximale Gewinn von 240 GE auf 48 GE. Die Gewinnzone wird kleiner, die Gewinnschwelle rückt also nach rechts und die Gewinngrenze nach links. Gemeinsam ist allen Graphen der Punkt auf der $y$-Achse: Bei $x=0$ spielt $a$ keine Rolle, die Fixkosten bleiben 48 GE.

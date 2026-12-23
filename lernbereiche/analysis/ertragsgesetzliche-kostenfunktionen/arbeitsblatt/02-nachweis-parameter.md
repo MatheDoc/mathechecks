@@ -22,7 +22,7 @@ Je teurer das Aluminium, desto größer ist $a$. Gerechnet wird in Mengeneinheit
 {% include graph.html
    funktionen='[{"name":"K<sub>24</sub>(x)", "term":"0.2*x^3-3*x^2+24*x+50", "beschriftung_x":8.5, "beschriftung_seite":"links"},{"name":"K<sub>18</sub>(x)", "term":"0.2*x^3-3*x^2+18*x+50", "beschriftung_x":9, "beschriftung_seite":"links"},{"name":"K<sub>9</sub>(x)", "term":"0.2*x^3-3*x^2+9*x+50", "beschriftung_x":7, "beschriftung_seite":"oben"}]'
    xachse="Menge x in ME" yachse="Kosten in GE"
-   xmin=0 xmax=10 ymin=0 ymax=200 xdtick=1 ydtick=20
+   xmin=0 xmax=10 ymin=0 ymax=200
 %}
 
 </div>

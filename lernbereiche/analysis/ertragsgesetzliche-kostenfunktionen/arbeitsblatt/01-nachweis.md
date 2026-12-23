@@ -22,7 +22,7 @@ Kosten, die auch ohne Produktion anfallen, z. B. Miete und Gehälter, heißen *
 {% include graph.html
    funktionen='[{"name":"K(x)", "term":"0.2*x^3-3*x^2+18*x+50", "beschriftung_x":11.5, "beschriftung_seite":"links"}]'
    xachse="Menge x in ME" yachse="Kosten in GE"
-   xmin=0 xmax=13 ymin=0 ymax=220 xdtick=1 ydtick=20
+   xmin=0 xmax=13 ymin=0 ymax=220
 %}
 
 </div>
@@ -69,7 +69,7 @@ Das Diagramm zeigt die Graphen von drei Funktionen dritten Grades mit positivem 
 {% include graph.html
    funktionen='[{"name":"f(x)", "term":"0.2*x^3-3*x^2+18*x-40", "color":"#4363d8", "beschriftung_x":1.6, "beschriftung_seite":"unten"},{"name":"g(x)", "term":"0.5*x^3-6*x^2+18*x+60", "color":"#e6194b", "beschriftung_x":1.5, "beschriftung_seite":"oben"},{"name":"h(x)", "term":"0.1*x^3+0.6*x^2+4*x+20", "color":"#3cb44b", "beschriftung_x":8.5, "beschriftung_seite":"links"}]'
    xachse="Menge x in ME" yachse="Betrag y in GE"
-   xmin=0 xmax=10 ymin=-60 ymax=220 xdtick=1 ydtick=20
+   xmin=0 xmax=10 ymin=-60 ymax=220
 %}
 
 <table class="ab-ausfuelltabelle">

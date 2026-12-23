@@ -27,8 +27,6 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/arbeitsblatt/02-
    xmax=3500
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=40
 %}
 
 Aus den beiden Funktionen ergeben sich die Kennzahlen des Marktes. Zum **Höchstpreis** $p_H$ oder darüber kauft niemand mehr; mehr als die **Sättigungsmenge** $x_S$ wird nicht nachgefragt, selbst wenn das Produkt verschenkt würde. Erst über dem **Mindestangebotspreis** $p_M$ bieten die Hersteller überhaupt an. Im **Marktgleichgewicht** stimmen angebotene und nachgefragte Menge überein, es werden $x_G$ Helme (**Gleichgewichtsmenge**) zum **Gleichgewichtspreis** $p_G$ verkauft. Was die Käuferinnen und Käufer dabei insgesamt bezahlen, ist der **Umsatz im Marktgleichgewicht** $U_G$.

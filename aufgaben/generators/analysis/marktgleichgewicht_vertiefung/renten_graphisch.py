@@ -386,7 +386,6 @@ class MarketEquilibriumRentenGraphischGenerator(TaskGenerator):
                 "xaxis": {
                     "title": "Menge x in ME",
                     "range": [0, s["x_max"]],
-                    "dtick": s["dx"],
                     "zeroline": True,
                     "showline": True,
                     "showgrid": True,
@@ -395,7 +394,6 @@ class MarketEquilibriumRentenGraphischGenerator(TaskGenerator):
                 "yaxis": {
                     "title": "Preis p in GE/ME",
                     "range": [0, s["y_max"]],
-                    "dtick": s["dy"],
                     "zeroline": True,
                     "showline": True,
                     "showgrid": True,

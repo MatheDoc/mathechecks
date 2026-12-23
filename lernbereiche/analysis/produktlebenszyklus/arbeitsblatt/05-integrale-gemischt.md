@@ -35,8 +35,6 @@ Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absat
    xmax=24
    ymin=0
    ymax=16
-   xdtick=2
-   ydtick=2
 %}
 </div>
 

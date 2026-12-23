@@ -10,7 +10,7 @@ OF = `analysis__ganzrationale-oekonomische-funktionen__NN`, EK = `analysis__ertr
 |---|---|---|---|---|---|
 | **1** (ohne Integralrechnung) | Werkstatt | Lehrjahr | Stückzahl aus Erlös- und Kostenkurve ablesen | nur noch das Blatt mit Grenz- und Stückkosten → ein Kunde zahlt einen Sonderpreis: wie viele zusätzlich zum festen Auftrag, oder keinen? | OF 02, 03; EK 03 |
 | | | Preiskampf (Prototyp fertig) | Stückzahl oder Stillstand | Miete oder Material teurer → Mindestpreis vor dem Umschlag | OF 04; EK 04 |
-| | Betrieb | Das Patent (Prototyp gebaut, Sichtung offen) | Preis setzen | Miete, Material oder Nachfrage ändert sich → neuer Preis, oder bleibt er? | OF 01, 04, 05 |
+| | Betrieb | Das Patent (Prototyp fertig) | Preis setzen | Miete, Material oder Nachfrage ändert sich → neuer Preis, oder bleibt er? | OF 01, 04, 05 |
 | | | Aluminium | Bis zu welchem Aluminiumpreis selbst fertigen? Lauf über zwölf Wochen | ein Konkurrent unterbietet → wie weit modernisieren, oder gar nicht? | OF 06; EK 06 |
 | **2** (mit Integralrechnung ab Kapitel 2) | Fabrik | Markteinführung | Sonderschicht terminieren, nur mit dem Graphen von $a'$ | Terme liegen vor → Kapazität der Linie | PLZ 01, 02, 03 |
 | | | Die letzte Auflage | Kupplungen für die ersten Monate, am Graphen geschätzt | Zulieferer steigt aus → Schlussauflage berechnen | PLZ 04, 05 |
@@ -53,9 +53,9 @@ Sie sollen vorkommen (Autor). Ein Integralwerkzeug und ein numerischer Gleichung
 
 ## Reihenfolge
 
-1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`docs/prototypen/velotec-patent/`), Sichtung offen. Gemeinsame Teile mit dem Preiskampf liegen in `docs/prototypen/velotec-gemeinsam/`.
-2. Lehrjahr und Aluminium, damit ist Spiel 1 vollständig.
-3. Umzug nach `planspiele/` mit Anbindung an `kasse.js` (Punkte statt GE, neue Regel für „abgeschlossen“; vorhandene `key` nicht umdeuten).
+1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`docs/prototypen/velotec-patent/`), vom Autor gesichtet. Gemeinsame Teile mit dem Preiskampf liegen in `docs/prototypen/velotec-gemeinsam/`.
+2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`, zuerst mit Preiskampf und Patent (freigegeben am 2026-12-23, Auftrag in `spielrahmen-auftrag.md`; vorher war der Umzug nach Lehrjahr und Aluminium geplant). Einzelheiten: `spiele-kapitelmuster.md`, „Umstellung der Planspiele“.
+3. Lehrjahr und Aluminium direkt dort, damit ist Spiel 1 vollständig.
 4. Spiel 2.
 
 ## Offen

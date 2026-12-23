@@ -63,7 +63,7 @@ Zwei Angebote, deren Kosten sich gleichmäßig ändern, sind zwei lineare Funkti
    funktionen='[{"name":"Radwerk", "term":"3*x+4"},{"name":"Velo-Station", "term":"1.5*x+10", "beschriftung_x":7, "beschriftung_seite":"rechts_unten"}]'
    punkte='[{"x":4,"y":16,"text":"(4 | 16)","label":"(4 | 16)","label_seite":"links"}]'
    xachse="t in Stunden" yachse="Kosten in €"
-   xmin=0 xmax=8 ymin=0 ymax=30 xdtick=1 ydtick=5
+   xmin=0 xmax=8 ymin=0 ymax=30
 %}
 
 Links und rechts der Schnittstelle liegt jeweils ein anderes Angebot vorn; am Graphen ist das günstigere die untere Gerade. Bei Kosten ist der kleinere Wert der bessere, bei Füllmengen, Ersparnissen oder Einnahmen meist der größere. Bei gleicher Steigung und verschiedenen Startwerten sind die Geraden parallel, und ein Angebot liegt überall vorn.

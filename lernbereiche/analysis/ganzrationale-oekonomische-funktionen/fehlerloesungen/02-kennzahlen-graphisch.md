@@ -19,8 +19,6 @@ Ein Hersteller ist alleiniger Anbieter eines faltbaren Fahrradhelms. Das Diagram
    xmax=21
    ymin=-100
    ymax=700
-   xdtick=1
-   ydtick=100
 %}
 
 ## Fehlerhafte Lösung

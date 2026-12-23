@@ -253,3 +253,14 @@ def matrix_eingabe(name: str, zellen: list[list[str]]) -> str:
     """
     zeilen = "".join(f'<span class="matrix-zeile">{"".join(zeile)}</span>' for zeile in zellen)
     return f'\\( {name} = \\)<span class="matrix-eingabe">{zeilen}</span>'
+
+
+def binom_eingabe(n_feld: str, k_feld: str) -> str:
+    """Binomialkoeffizient aus zwei Eingabefeldern übereinander, gestaltet wie eine Matrix (.matrix-eingabe)."""
+    zeilen = "".join(f'<span class="matrix-zeile">{feld}</span>' for feld in (n_feld, k_feld))
+    return f'<span class="matrix-eingabe binom-eingabe">{zeilen}</span>'
+
+
+def potenz_eingabe(basis_feld: str, exponent: int) -> str:
+    """Eingabefeld als Basis einer Potenz mit gegebenem Exponenten (.potenz-eingabe)."""
+    return f'<span class="potenz-eingabe">{basis_feld}<sup>{exponent}</sup></span>'

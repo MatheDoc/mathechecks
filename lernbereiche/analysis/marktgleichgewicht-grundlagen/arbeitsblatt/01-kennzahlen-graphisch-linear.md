@@ -97,8 +97,6 @@ Das Diagramm zeigt die Graphen von $p_N$ und $p_A$ für den Helmmarkt. Vervollst
    xmax=3500
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=40
 %}
 </div>
 
@@ -150,8 +148,6 @@ Auf dem Markt für Trinkflaschen ($x$ in ME, $p$ in GE/ME) sind Angebots- und Na
    xmax=35
    ymin=0
    ymax=65
-   xdtick=5
-   ydtick=5
 %}
 </div>
 
@@ -189,8 +185,6 @@ c) Neue Angebotsgerade durch $(0\mid 30)$, parallel zur alten. Neuer Schnittpunk
    xmax=35
    ymin=0
    ymax=65
-   xdtick=5
-   ydtick=5
 %}
 </div>
 </section>

@@ -3,13 +3,13 @@
 # Format und Leitlinien: _data/warmup/README.md
 # Kern: binom(n,k)·p^k·(1−p)^(n−k) = P(X=k). n alle, k Treffer, p Treffer-Wkt eines Versuchs,
 # 1−p Nieten-Wkt, n−k Nieten, Ergebnis = Wkt für genau k Treffer unter n.
-# Training: 20 Rechnungen, je 6 Fragen (n, k, p, 1−p, n−k, Ergebnis), Ausgänge sind Anzahlen bzw.
-# Wahrscheinlichkeiten im Sachzusammenhang. Falle: Der „Treffer“ ist oft die große Gruppe
-# (z. B. 45 negative von 52 Proben). Welche Gruppe gezählt wird, zeigt der Exponent k.
+# Training: je Aufgabe zwei Zahlen deuten, zwei Rechnungen einem Ereignis zuordnen (Summe; Gegenereignis
+# oder Pfad ohne Koeffizient), n, k und p in einer Formel ergänzen. Falle: Gezählt wird oft die große Gruppe
+# (z. B. 45 negative von 52 Proben). Welche Gruppe gezählt wird, zeigt der Exponent k.
 # Nachgerechnet: 4·0,7³·0,3 = 0,4116; 28·0,1²·0,9⁶ ≈ 0,1488; binom(30,27)·0,92²⁷·0,08³ ≈ 0,2188.
 
 check_id: stochastik__binomialverteilung__02
-abschluss: '<p>Im Training deutest du die sechs Zahlen einer Bernoulli-Formel im Sachzusammenhang. Lies zuerst ab, welche Wahrscheinlichkeit den Exponenten $k$ trägt: Diese Gruppe wird gezählt, auch wenn es die große Gruppe ist. Das Ergebnis ist immer die Wahrscheinlichkeit für <strong>genau</strong> $k$ von $n$.</p>'
+abschluss: '<p>Lies zuerst ab, welche Gruppe gezählt wird: Jede Wahrscheinlichkeit gehört zu ihrem Exponenten. Eine einzelne Bernoulli-Formel steht für <strong>genau</strong> $k$ von $n$, eine Summe oder ein Gegenereignis für „höchstens“ oder „mindestens“. Ohne Binomialkoeffizient ist die Reihenfolge festgelegt.</p>'
 karten:
 
   # ── Phase A: Idee ──────────────────────────────────────────
@@ -82,6 +82,37 @@ karten:
         hinweis: 'Die Formel addiert alle Pfade mit derselben Trefferanzahl, und nur diese.'
         zeige: { eintraege: [erg] }
 
+  - phase: vormachen
+    titel: 'Welches Ereignis ist es?'
+    text: '<p>Ein Paket kommt mit der Wahrscheinlichkeit $0{,}1$ zu spät. Für $8$ Pakete werden drei Rechnungen aufgestellt. Welches Ereignis gehört jeweils dazu?</p>'
+    visual:
+      typ: liste
+      titel: 'Rechnung und Ereignis'
+      eintraege:
+        - { id: summe, text: '$\binom{8}{0}\cdot 0{,}1^0\cdot 0{,}9^8$<br>$+\binom{8}{1}\cdot 0{,}1^1\cdot 0{,}9^7$', gleichung: 'höchstens 1 zu spät' }
+        - { id: gegen, text: '$1-0{,}9^8$', gleichung: 'mindestens 1 zu spät' }
+        - { id: pfad, text: '$0{,}9^7\cdot 0{,}1$', gleichung: 'nur das letzte zu spät' }
+    schritte:
+      - typ: aufdecken
+        frage: 'Welches Ereignis gehört zu $\binom{8}{0}\cdot 0{,}1^0\cdot 0{,}9^8+\binom{8}{1}\cdot 0{,}1^1\cdot 0{,}9^7$?'
+        knopf: 'Zeigen'
+        text: '<p>Der erste Summand steht für genau $0$, der zweite für genau $1$ verspätetes Paket. Zusammen: <strong>höchstens 1</strong> Paket kommt zu spät.</p>'
+        zeige: { eintraege: [summe] }
+      - typ: auswahl
+        frage: '$0{,}9^8$ ist die Wahrscheinlichkeit, dass alle $8$ Pakete pünktlich kommen. Welches Ereignis gehört dann zu $1-0{,}9^8$?'
+        optionen:
+          - 'mindestens 1 Paket kommt zu spät'
+          - 'genau 1 Paket kommt zu spät'
+          - 'alle 8 Pakete kommen zu spät'
+        korrekt: 0
+        hinweis: 'Gesucht ist das Gegenereignis: alles außer „alle pünktlich“.'
+        zeige: { eintraege: [gegen] }
+      - typ: aufdecken
+        frage: 'Welches Ereignis gehört zu $0{,}9^7\cdot 0{,}1$?'
+        knopf: 'Zeigen'
+        text: '<p>Es fehlt der Binomialkoeffizient, also ist die Reihenfolge festgelegt. Zum Beispiel: Die ersten $7$ Pakete kommen pünktlich, das letzte zu spät.</p>'
+        zeige: { eintraege: [pfad] }
+
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Neue Zahlen: Schrauben'
@@ -109,3 +140,26 @@ karten:
         korrekt: 0
         hinweis: 'Gezählt wird die Gruppe mit dem Exponenten $27$, und die Formel steht für „genau“.'
         danach: '<p>Gleichbedeutend: genau $3$ von $30$ Schrauben sind fehlerhaft.</p>'
+  - phase: mitmachen
+    titel: 'Rechnung und Ereignis'
+    text: '<p>Eine Schraube ist mit der Wahrscheinlichkeit $0{,}08$ fehlerhaft. Es werden $12$ Schrauben geprüft.</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Welche Rechnung gehört zu welchem Ereignis?'
+        titel_links: 'Rechnung'
+        titel_rechts: 'Ereignis'
+        paare:
+          - { links: '$\binom{12}{1}\cdot 0{,}08^1\cdot 0{,}92^{11}$', rechts: 'genau 1 ist fehlerhaft' }
+          - { links: '$1-0{,}92^{12}$', rechts: 'mindestens 1 ist fehlerhaft' }
+          - { links: '$0{,}92^{12}$', rechts: 'alle sind einwandfrei' }
+          - { links: '$0{,}92^{11}\cdot 0{,}08$', rechts: 'nur die letzte ist fehlerhaft' }
+        hilfe: 'Tippe erst links, dann rechts.'
+        hinweis: 'Achte auf den Binomialkoeffizienten und auf „1 minus“.'
+      - typ: eingabe
+        frage: 'In der Formel $\binom{n}{k}\cdot p^{18}\cdot 0{,}08^{2}$ werden die einwandfreien Schrauben gezählt. Bestimme die fehlenden Zahlen.'
+        layout: zeile
+        felder:
+          - { label: '$n=$', loesung: 20 }
+          - { label: '$k=$', loesung: 18 }
+          - { label: '$p=$', loesung: 0.92 }
+        hinweis: 'Die Exponenten zählen einwandfreie und fehlerhafte Schrauben, zusammen sind das alle. Beide Wahrscheinlichkeiten ergeben zusammen 1.'

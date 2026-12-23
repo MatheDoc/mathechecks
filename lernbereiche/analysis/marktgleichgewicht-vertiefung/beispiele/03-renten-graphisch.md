@@ -29,8 +29,6 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
    xmax=16
    ymin=0
    ymax=33
-   xdtick=1
-   ydtick=3
 %}
 
 Das Marktgleichgewicht liegt im Schnittpunkt der Graphen bei $(10\mid 15)$, also $x_G=10$ ME und $p_G=15$ GE/ME.

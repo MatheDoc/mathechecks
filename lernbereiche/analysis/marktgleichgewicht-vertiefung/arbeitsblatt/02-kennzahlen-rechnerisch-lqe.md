@@ -31,8 +31,6 @@ $$
    xmax=5000
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=50
 %}
 
 Damit sich mehr Menschen einen Helm leisten können, wird diskutiert, den Preis staatlich auf 100 € pro Helm festzulegen.

@@ -9,9 +9,9 @@
 import { buildGraphFigure } from "../visuals/graph.js";
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js";
-import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261127-venn";
+import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261223-gitter";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261217-papier";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261223-gitter";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";

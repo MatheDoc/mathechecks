@@ -32,8 +32,6 @@ Dabei ist $x$ die Menge in Mengeneinheiten (ME) und $K(x)$ der Betrag in Geldein
    xmax=28
    ymin=0
    ymax=100
-   xdtick=4
-   ydtick=10
 %}
 </div>
 

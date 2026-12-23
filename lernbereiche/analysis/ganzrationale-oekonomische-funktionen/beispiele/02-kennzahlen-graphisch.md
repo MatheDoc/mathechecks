@@ -26,8 +26,6 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
    xmax=14
    ymin=-100
    ymax=450
-   xdtick=1
-   ydtick=50
 %}
 
 - **Marktpreis:** Der Graph von $p$ verläuft auf der konstanten Höhe von etwa $32$, also $p\approx 32$ GE/ME. Dasselbe ergibt die Steigung von $E$ mit dem Punkt $(10\mid 320)$: $\frac{320}{10}=32$.
@@ -61,8 +59,6 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
    xmax=14
    ymin=-100
    ymax=400
-   xdtick=1
-   ydtick=50
 %}
 
 - **Höchstpreis und Sättigungsmenge:** Der Graph von $p$ schneidet die $y$-Achse bei $p_H\approx 110$ GE/ME und die $x$-Achse bei $s_m\approx 13{,}5$ ME.

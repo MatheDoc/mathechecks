@@ -19,8 +19,6 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
    xmax=35
    ymin=0
    ymax=105
-   xdtick=5
-   ydtick=15
 %}
 
 ## Fehlerhafte Lösung

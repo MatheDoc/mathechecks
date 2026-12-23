@@ -274,9 +274,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x_2)=x_2+p_N(x_2)-p_G\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x_2)=x_2\cdot p_N(x_2)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Breite und Höhe addiert statt multipliziert</p>]]></text>
+        <text><![CDATA[<p>Gleichgewichtspreis nicht abgezogen, also den ganzen Umsatz auf dem Teilmarkt angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -415,19 +415,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei \(x_2=3\) liegt ein lokales Maximum von \(A\).</p>]]></text>
+      <text><![CDATA[<p>Bei \(x_2=3\) hat \(A\) ein lokales Maximum.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_2=3\) liegt ein lokales Minimum von \(A\).</p>]]></text>
+      <text><![CDATA[<p>Bei \(x_2=3\) hat \(A\) ein lokales Minimum.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negative zweite Ableitung als Tiefpunktbedingung gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_2=-4\) liegt ein lokales Maximum von \(A\).</p>]]></text>
+      <text><![CDATA[<p>Bei \(x_2=-4\) hat \(A\) ein lokales Maximum.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wert der zweiten Ableitung als Teilmarktmenge verwendet</p>]]></text>
       </feedback>

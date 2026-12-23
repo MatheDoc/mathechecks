@@ -33,8 +33,6 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-vertiefung/arbeitsblatt/05-
    xmax=3500
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=50
 %}
 
 Ein Hersteller möchte einen Teil dieser Ersparnis selbst einnehmen. Er verkauft die neue Kollektion in den ersten Wochen für 200 € pro Helm und erst danach zum Gleichgewichtspreis.
@@ -94,8 +92,6 @@ Welcher Teilmarktpreis bringt am meisten? Das Diagramm zeigt die Nachfragefunkti
    xmax=2600
    ymin=0
    ymax=400
-   xdtick=250
-   ydtick=50
 %}
 
 a) Zeichne die Rechtecke für $x_2=1\,000$, $x_2=1\,500$ und $x_2=2\,000$ ein. Lies jeweils $p_2$ ab und berechne den abgeschöpften Betrag.

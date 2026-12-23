@@ -31,8 +31,6 @@ Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absat
    xmax=24
    ymin=0
    ymax=14
-   xdtick=2
-   ydtick=2
 %}
 
 {% include graph.html
@@ -45,8 +43,6 @@ Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absat
    xmax=24
    ymin=-1
    ymax=3
-   xdtick=2
-   ydtick=0.5
 %}
 </div>
 
@@ -114,8 +110,6 @@ Ein Hersteller bringt ein neues Modell einer Wärmepumpe auf den Markt. Die Funk
    xmax=20
    ymin=-2
    ymax=2.5
-   xdtick=2
-   ydtick=0.5
 %}
 
 Vervollständige die Tabelle.
@@ -182,8 +176,6 @@ Ein Hersteller plant einen neuen Akku-Staubsauger. Die Marketingabteilung erwart
    xmax=24
    ymin=-3
    ymax=4
-   xdtick=2
-   ydtick=1
 %}
 </div>
 
@@ -207,8 +199,6 @@ a) Ein möglicher Graph: Er beginnt im Ursprung, hat den Hochpunkt $(2\mid 3)$, 
    xmax=24
    ymin=-3
    ymax=4
-   xdtick=2
-   ydtick=1
 %}
 
 b) Von 2 bis 6 Monaten: Dort ist $a'(t)>0$, der Absatz steigt also, und $a'$ fällt, der Anstieg wird also immer schwächer.
@@ -236,8 +226,6 @@ Ein Hersteller bringt eine Spielzeugdrohne auf den Markt. Nach der ersten Verkau
    xmax=30
    ymin=-3.5
    ymax=4.5
-   xdtick=3
-   ydtick=1
 %}
 
 a) Ein Mitarbeiter behauptet: „Weil $a'(3)=0$ gilt, ist der monatliche Absatz nach 3 Monaten am höchsten.“ Nimm Stellung.

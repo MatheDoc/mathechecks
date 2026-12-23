@@ -38,8 +38,6 @@ $$
    xmax=30
    ymin=0
    ymax=14
-   xdtick=3
-   ydtick=2
 %}
 </div>
 

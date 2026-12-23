@@ -20,8 +20,6 @@ Das Diagramm zeigt die Graphen der Grenzkosten $K'$, der Stückkosten $k$ und de
    xmax=9
    ymin=0
    ymax=60
-   xdtick=1
-   ydtick=5
 %}
 
 ## Fehlerhafte Lösung

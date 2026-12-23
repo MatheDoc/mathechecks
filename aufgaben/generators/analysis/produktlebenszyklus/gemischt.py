@@ -680,11 +680,12 @@ def _plot_visual(
     trace_name: str,
     term: str,
     beschreibung: str,
-    x_tick: float,
-    y_tick: float,
     x_range: tuple[float, float],
     y_range: tuple[float, float],
+    kaestchen: tuple[float, float] | None = None,
 ) -> dict:
+    """``kaestchen`` (Breite, Höhe) nur, wenn die Aufgabe nach dem Kästchen des Gitters fragt;
+    sonst wählt das Frontend das Gitter (docs/inhalte.md, „Gitter“)."""
     spec: dict = {
         "type": "expression-curves",
         "title": title,
@@ -704,14 +705,14 @@ def _plot_visual(
             "xaxis": {
                 "title": x_axis,
                 "range": [round(x_range[0], 4), round(x_range[1], 4)],
-                "dtick": round(x_tick, 4),
+                **({"dtick": round(kaestchen[0], 4)} if kaestchen else {}),
                 "zeroline": True,
                 "showline": True,
             },
             "yaxis": {
                 "title": y_axis,
                 "range": [round(y_range[0], 4), round(y_range[1], 4)],
-                "dtick": round(y_tick, 4),
+                **({"dtick": round(kaestchen[1], 4)} if kaestchen else {}),
                 "zeroline": True,
                 "showline": True,
             },
@@ -884,8 +885,6 @@ class ProduktlebenszyklusKennzahlenGraphischUmsatzGenerator(TaskGenerator):
                         trace_name=f"{k.fname}(t)",
                         term=_u_term_plain(case),
                         beschreibung=f"{k.adj}er {k.groesse}",
-                        x_tick=x_tick,
-                        y_tick=y_tick,
                         x_range=(0.0, t_limit),
                         y_range=(y_min, y_max),
                     ),
@@ -968,8 +967,6 @@ class ProduktlebenszyklusKennzahlenGraphischAbleitungGenerator(TaskGenerator):
                         trace_name=f"{fprime}(t)",
                         term=_du_term_plain(case, order=1),
                         beschreibung=f"Änderungsrate des {k.adj}en {k.groesse}es",
-                        x_tick=x_tick,
-                        y_tick=y_tick,
                         x_range=(0.0, t_limit),
                         y_range=(y_min, y_max),
                     ),
@@ -1214,10 +1211,9 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
                         trace_name=f"{f}(t)",
                         term=_u_term_plain_scaled(case, sk),
                         beschreibung=f"{k.adj}er {k.groesse}",
-                        x_tick=x_tick,
-                        y_tick=y_tick,
                         x_range=(0.0, t_limit * sk),
                         y_range=(y_min, y_max),
+                        kaestchen=(x_tick, y_tick),
                     ),
                 )
             )

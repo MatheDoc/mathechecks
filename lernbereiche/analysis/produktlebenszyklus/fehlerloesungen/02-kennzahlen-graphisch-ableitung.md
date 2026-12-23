@@ -18,8 +18,6 @@ Ein Hersteller bringt einen E-Scooter auf den Markt. Die Funktion $a$ beschreibt
    xmax=25
    ymin=-1.5
    ymax=2
-   xdtick=2.5
-   ydtick=0.5
 %}
 
 ## Fehlerhafte Lösung

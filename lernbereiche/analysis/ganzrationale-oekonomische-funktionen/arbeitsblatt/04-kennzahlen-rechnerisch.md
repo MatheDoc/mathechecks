@@ -67,8 +67,6 @@ $$
    xmax=14
    ymin=-100
    ymax=440
-   xdtick=5
-   ydtick=150
 %}
 </div>
 <div style="flex:1; min-width:0">
@@ -97,8 +95,6 @@ $$
    xmax=14
    ymin=-100
    ymax=440
-   xdtick=5
-   ydtick=150
 %}
 </div>
 </div>

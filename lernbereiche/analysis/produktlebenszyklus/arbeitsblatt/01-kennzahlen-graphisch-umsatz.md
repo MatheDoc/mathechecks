@@ -31,8 +31,6 @@ Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absat
    xmax=40
    ymin=0
    ymax=14
-   xdtick=4
-   ydtick=2
 %}
 </div>
 
@@ -126,8 +124,6 @@ Ein Smartphone-Hersteller bringt ein Nachfolgemodell heraus; viele Kunden haben 
    xmax=32
    ymin=0
    ymax=16
-   xdtick=4
-   ydtick=2
 %}
 
 Vervollständige die Tabelle.
@@ -200,8 +196,6 @@ Ein Spielzeughersteller plant ein Trendspielzeug. Die Marketingabteilung erwarte
    xmax=16
    ymin=0
    ymax=12
-   xdtick=2
-   ydtick=2
 %}
 </div>
 
@@ -225,8 +219,6 @@ a) Ein möglicher Graph: Er beginnt im Ursprung, ist bis $t\approx 1{,}5$ linksg
    xmax=16
    ymin=0
    ymax=12
-   xdtick=2
-   ydtick=2
 %}
 
 b) Degressiv steigt der Absatz vom stärksten Anstieg bis zum höchsten Absatz, also von ca. 1,5 bis 5 Monaten. Immer schneller sinkt er vom höchsten Absatz bis zum stärksten Rückgang, also von 5 bis ca. 9 Monaten.

@@ -126,7 +126,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für das Betriebsminimum gilt \(k_v'(x)=2x-6\). Welche Menge ist \(x_{BM}\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(k_v'(x)=2x-6\). Welche Menge ist \(x_{BM}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_{BM}=3\) und \(k_v(x)=x^2-6x+12\). Wie groß ist die kurzfristige Preisuntergrenze?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(x_{BM}=3\) und \(k_v(x)=x^2-6x+14\). Wie groß ist die kurzfristige Preisuntergrenze?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,7 +203,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -215,13 +215,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(12\)</p>]]></text>
+      <text><![CDATA[<p>\(14\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Konstanten Term als Ergebnis übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(39\)</p>]]></text>
+      <text><![CDATA[<p>\(41\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Minuszeichen des linearen Terms beim Einsetzen als Pluszeichen gelesen</p>]]></text>
       </feedback>
@@ -338,7 +338,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für die Wendestelle gilt \(K^{\prime\prime}(x)=6x-12\). Welche Menge ist \(x_w\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(K^{\prime\prime}(x)=6x-12\). Welche Menge ist \(x_w\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für das Betriebsoptimum gilt \(k'(x)=2x-8\). Welche Menge ist \(x_{BO}\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(k'(x)=2x-6-\frac{32}{x^2}\). Welche Menge ist \(x_{BO}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -474,21 +474,21 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-4\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Lösen von \(2x-8=0\) vertauscht</p>]]></text>
+        <text><![CDATA[<p>Fixkostenanteil weggelassen und damit das Betriebsminimum bestimmt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term ohne Division durch \(2\) übernommen</p>]]></text>
+        <text><![CDATA[<p>Konstanten Term als Lösung übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(32\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten von \(x\) als Lösung übernommen</p>]]></text>
+        <text><![CDATA[<p>Fixkosten als Menge übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_{BO}=4\) und \(k(4)=7\). Wie groß ist die langfristige Preisuntergrenze?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(x_{BM}=3\), \(x_{BO}=4\), \(k(3)=9\) und \(k(4)=7\). Wie groß ist die langfristige Preisuntergrenze?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -527,6 +527,12 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(9\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Betriebsminimum statt Betriebsoptimum in die Stückkosten eingesetzt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
       <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Menge des Betriebsoptimums statt zugehörigen Stückkostenwert übernommen</p>]]></text>
@@ -536,12 +542,6 @@
       <text><![CDATA[<p>\(11\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Menge und Stückkostenwert addiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Menge vom Stückkostenwert abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>

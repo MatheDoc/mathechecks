@@ -211,8 +211,6 @@ Mengen werden in ME angegeben, Preisuntergrenzen in GE/ME.
    xmax=12
    ymin=0
    ymax=50
-   xdtick=1
-   ydtick=5
 %}
 
 Der Tiefpunkt von $k_v$ liegt bei $(6\mid 12)$: Im Betriebsminimum von 6 ME kostet eine ME variabel 12 GE. Der Preis von 15 GE/ME liegt darüber, die variablen Kosten sind gedeckt und ein Teil der Fixkosten auch. Kurzfristig lohnt es sich also weiterzuproduzieren, denn die Fixkosten fallen ohnehin an. Der Tiefpunkt von $k$ liegt bei etwa $(7\mid 19{,}4)$. Der Preis liegt unter jedem Wert von $k$, die Gesamtkosten sind bei keiner Menge gedeckt. Langfristig macht Velotec bei diesem Preis Verlust. Daher die Namen: Unter der kurzfristigen Preisuntergrenze lohnt sich nicht einmal die laufende Produktion, unter der langfristigen lohnt sie sich auf Dauer nicht.
@@ -351,8 +349,6 @@ Für $a=6$ liefert das wieder $x_{BM}=6$ ME und $KPU=12$ GE/ME.
    xmax=12
    ymin=0
    ymax=40
-   xdtick=1
-   ydtick=5
 %}
 
 Der Tiefpunkt wandert nach rechts unten: Mit größerem $a$ liegt das Betriebsminimum bei einer größeren Menge, und die kurzfristige Preisuntergrenze sinkt. Das zeigen auch die Terme $x_{BM}=a$ und $KPU=30-\frac{a^2}{2}$. Ebenso steigt das Betriebsoptimum (von etwa 5,6 ME bei $a=4$ auf etwa 7,0 ME bei $a=6$), und die langfristige Preisuntergrenze sinkt (von etwa 31,9 GE/ME auf etwa 19,4 GE/ME).

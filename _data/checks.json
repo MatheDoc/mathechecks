@@ -35,12 +35,12 @@
         "Nummer": 2,
         "check_id": "stochastik__binomialverteilung__02",
         "video": "uoE9YUbeYgs",
-        "Ich kann": "die Parameter der Bernoulli-Formel im Sachzusammenhang interpretieren.",
+        "Ich kann": "Rechnungen mit der Bernoulli-Formel im Sachzusammenhang interpretieren.",
         "Sammlung": "interpretation-parameter",
         "Schlagwort": "Bernoulli-Parameter",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-stochastik-binomialverteilung-02",
-        "questionOrder": "shuffle",
+        "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
@@ -66,6 +66,14 @@
             {
                 "cue": "\\(\\binom{n}{k}\\)",
                 "response": "Anzahl der Möglichkeiten für genau \\(k\\) Treffer"
+            },
+            {
+                "cue": "Summe ab \\(k=0\\)",
+                "response": "höchstens so viele Treffer wie im letzten Summanden"
+            },
+            {
+                "cue": "\\(1-P(X=0)\\)",
+                "response": "mindestens ein Treffer"
             }
         ]
     },

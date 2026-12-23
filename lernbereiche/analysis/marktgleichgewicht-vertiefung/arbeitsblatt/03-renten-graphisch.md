@@ -33,8 +33,6 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-vertiefung/arbeitsblatt/03-
    xmax=5000
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=50
 %}
 </div>
 
@@ -135,8 +133,6 @@ Das Diagramm zeigt die Graphen von $p_N$ und $p_A$ eines Marktes. Das Marktgleic
    xmax=28
    ymin=0
    ymax=70
-   xdtick=2
-   ydtick=5
 %}
 
 a) Verbinde jeden Term mit seiner Bedeutung.

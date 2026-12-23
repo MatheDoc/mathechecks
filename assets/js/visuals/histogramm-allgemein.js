@@ -5,7 +5,7 @@
  * visualised with freely specified x and y values (not binomial).
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261217-papier";
+import { themeTextColor } from "./plotly-defaults.js?v=20261223-gitter";
 
 function inferBarWidth(x, explicitWidth) {
     if (explicitWidth != null) return Number(explicitWidth);

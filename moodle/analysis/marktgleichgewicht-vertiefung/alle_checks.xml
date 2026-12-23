@@ -1550,7 +1550,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Konsumentenrente beträgt genau \(80\) GE.</p>]]></text>
+      <text><![CDATA[<p>Die Konsumentenrente beträgt \(80\) GE.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Krümmung ignoriert</p>]]></text>
       </feedback>
@@ -1861,7 +1861,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Verkäufer erhalten \(30\) GE mehr als ihr Mindestpreis.</p>]]></text>
+      <text><![CDATA[<p>Verkäufer nehmen insgesamt \(30\) GE zusätzlich ein.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1926,9 +1926,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(30\) GE</p>]]></text>
+      <text><![CDATA[<p>\(18\) GE</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Integralwert und Umsatz addiert</p>]]></text>
+        <text><![CDATA[<p>Umsatz nicht abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2414,9 +2414,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x_2)=x_2+p_N(x_2)-p_G\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x_2)=x_2\cdot p_N(x_2)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Breite und Höhe addiert statt multipliziert</p>]]></text>
+        <text><![CDATA[<p>Gleichgewichtspreis nicht abgezogen, also den ganzen Umsatz auf dem Teilmarkt angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2555,19 +2555,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei \(x_2=3\) liegt ein lokales Maximum von \(A\).</p>]]></text>
+      <text><![CDATA[<p>Bei \(x_2=3\) hat \(A\) ein lokales Maximum.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_2=3\) liegt ein lokales Minimum von \(A\).</p>]]></text>
+      <text><![CDATA[<p>Bei \(x_2=3\) hat \(A\) ein lokales Minimum.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negative zweite Ableitung als Tiefpunktbedingung gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_2=-4\) liegt ein lokales Maximum von \(A\).</p>]]></text>
+      <text><![CDATA[<p>Bei \(x_2=-4\) hat \(A\) ein lokales Maximum.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wert der zweiten Ableitung als Teilmarktmenge verwendet</p>]]></text>
       </feedback>
@@ -3066,7 +3066,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(p_N\) und \(p_{A,w}\). Für welchen Wert von \(w\) soll die Gleichgewichtsmenge \(5\) ME betragen? Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(p_N\) und \(p_{A,w}\). Gesucht ist der Wert von \(w\), für den die Gleichgewichtsmenge \(5\) ME beträgt. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3104,7 +3104,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(p_N(w)=p_{A,w}(w)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Menge für den Parameter eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Parameter an der Stelle der Menge eingesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

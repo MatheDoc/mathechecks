@@ -218,8 +218,8 @@ def build_plotly_visual_from_cases(
         y_high = y_step * math.ceil((y_max + y_pad) / y_step)
     else:
         y_low, y_high = y_range
-        y_step = axis_tick_step(max(1.0, y_high - y_low))
-    x_step = 1.0 if (x_max - x_min) <= 8.0 else axis_tick_step(x_max - x_min)
+    # x-Achse bis 8 Einheiten: 1er-Gitter, weil ganzzahlige Stellen abzulesen sind; sonst wählt das Frontend
+    x_gitter = {"dtick": 1.0} if (x_max - x_min) <= 8.0 else {}
 
     return {
         "type": "plot",
@@ -233,13 +233,12 @@ def build_plotly_visual_from_cases(
                 "xaxis": {
                     "title": x_axis,
                     "range": [x_min, x_max],
-                    "dtick": round(x_step, 4),
+                    **x_gitter,
                     "zeroline": True,
                 },
                 "yaxis": {
                     "title": y_axis,
                     "range": [round(y_low, 4), round(y_high, 4)],
-                    "dtick": round(y_step, 4),
                     "zeroline": True,
                 },
             },

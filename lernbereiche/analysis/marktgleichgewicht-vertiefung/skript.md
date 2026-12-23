@@ -205,8 +205,6 @@ Schätze für den Helmmarkt zuerst nach Augenmaß: Ist die blaue Fläche mehr al
    xmax=3000
    ymin=0
    ymax=420
-   xdtick=500
-   ydtick=50
 %}
 
 **Abschätzen mit einfachen Figuren.** Ohne Funktionsterme lassen sich die Renten nur abschätzen. Dazu ersetzt man die Fläche durch Figuren, deren Inhalt man kennt.

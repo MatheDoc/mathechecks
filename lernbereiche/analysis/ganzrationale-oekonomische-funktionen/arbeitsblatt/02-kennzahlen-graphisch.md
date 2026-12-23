@@ -26,8 +26,6 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/arbeitsb
    xmax=15
    ymin=0
    ymax=1400
-   xdtick=1
-   ydtick=200
 %}
 </div>
 
@@ -125,8 +123,6 @@ Die Velotec GmbH bietet als einziges Unternehmen einen faltbaren Lastenanhänger
    xmax=21
    ymin=-300
    ymax=1200
-   xdtick=1
-   ydtick=100
 %}
 
 Vervollständige die Tabelle.
@@ -214,8 +210,6 @@ Eine Gärtnerei verkauft Blumenerde zum Marktpreis von 50 GE/ME. Sie kann höch
    xmax=11
    ymin=-150
    ymax=700
-   xdtick=1
-   ydtick=50
 %}
 </div>
 
@@ -247,8 +241,6 @@ b) $G$ hat Nullstellen, wo sich $E$ und $K$ schneiden, also bei 3 ME und 10 ME
    xmax=11
    ymin=-150
    ymax=700
-   xdtick=1
-   ydtick=50
 %}
 
 c) Die Gewinnzone reicht von 3 ME bis 10 ME. Der Abstand ist bei etwa 7 ME am größten: Die gewinnmaximale Menge beträgt etwa 7 ME, der maximale Gewinn etwa 120 GE.
@@ -277,8 +269,6 @@ Ein Unternehmen ist alleiniger Anbieter eines Spezialklebers. Das Diagramm zeigt
    xmax=17
    ymin=-150
    ymax=450
-   xdtick=1
-   ydtick=50
 %}
 
 a) Das Unternehmen verkauft die gewinnmaximale Menge. Bestimme mit abgelesenen Werten den Preis, den Erlös und die Kosten.

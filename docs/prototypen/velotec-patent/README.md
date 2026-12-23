@@ -1,6 +1,6 @@
 # Prototyp: Das Patent (Velotec, Stufe „Betrieb“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23, vom Autor einmal gespielt, seine Anmerkungen sind eingearbeitet (neue Fassung noch nicht gesichtet). Läuft auf dem Baustein `../kapitel-baustein/` und nutzt Kostenfunktion und Werkzeuge aus `../velotec-gemeinsam/` wie der Preiskampf. `index.html` per Doppelklick öffnen. Nicht mit `planspiele/velotec/` verbunden. Fachlicher Auftrag: `AUFTRAG.md`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23, vom Autor gespielt, seine Anmerkungen sind eingearbeitet und gesichtet. Läuft auf dem Baustein `../kapitel-baustein/` und nutzt Kostenfunktion und Werkzeuge aus `../velotec-gemeinsam/` wie der Preiskampf. `index.html` per Doppelklick öffnen. Nicht mit `planspiele/velotec/` verbunden. Fachlicher Auftrag: `AUFTRAG.md`.
 
 ## Ablauf
 

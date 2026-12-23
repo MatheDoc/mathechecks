@@ -89,14 +89,11 @@ class MarketEquilibriumKennzahlenGraphischAllgemeinGenerator(TaskGenerator):
                                 "xaxis": {
                                     "title": "Menge x in ME",
                                     "range": [0, round(max_x, 3)],
-                                    # Gitter passend zur Ableseschrittweite der Toleranz
-                                    "dtick": axis_tick_step(max_x),
                                     "automargin": True,
                                 },
                                 "yaxis": {
                                     "title": "Preis p in GE/ME",
                                     "range": [0, max_y],
-                                    "dtick": axis_tick_step(max_y),
                                     "automargin": True,
                                 },
                             },

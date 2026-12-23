@@ -285,7 +285,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Ereignisse sind stochastisch unabhängig und treten jeweils mit der Wahrscheinlichkeit \(0{,}9\) ein. Wie wahrscheinlich treten beide ein?</p>]]></text>
+      <text><![CDATA[<p>Von einem Knoten im Baumdiagramm gehen genau drei Äste aus, zu \(A\), \(B\) und \(C\). Der Ast zu \(A\) trägt \(0{,}3\), der Ast zu \(B\) trägt \(x\). Welche Wahrscheinlichkeit trägt der Ast zu \(C\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}81\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}7-x\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
+      <text><![CDATA[<p>\(1-x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweites Ereignis ignoriert</p>]]></text>
+        <text><![CDATA[<p>Ast zu \(A\) nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}8\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3-x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addiert statt multipliziert</p>]]></text>
+        <text><![CDATA[<p>Von \(P(A)\) statt vom Rest subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}99\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}7+x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mindestens eines statt beide berechnet</p>]]></text>
+        <text><![CDATA[<p>\(x\) addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
   </question>

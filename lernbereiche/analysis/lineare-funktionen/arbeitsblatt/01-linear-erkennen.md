@@ -52,7 +52,7 @@ Ein Zusammenhang heißt **linear**, wenn gleiche Schritte in $x$ immer dieselbe 
 {% include graph.html
    funktionen='[{"name":"Radwerk", "term":"3*x+4", "beschriftung_x":4.4, "beschriftung_seite":"rechts_unten"},{"name":"Verdoppeln", "term":"2^x", "beschriftung_x":4.9, "beschriftung_seite":"links"}]'
    xachse="t in Stunden" yachse="Kosten in €"
-   xmin=0 xmax=5 ymin=0 ymax=32 xdtick=1 ydtick=4
+   xmin=0 xmax=5 ymin=0 ymax=32
 %}
 
 </div>

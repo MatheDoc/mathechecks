@@ -32,8 +32,6 @@ permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/arbeitsbla
    xmax=30
    ymin=0
    ymax=200
-   xdtick=5
-   ydtick=20
 %}
 </div>
 
@@ -161,8 +159,6 @@ Das Diagramm zeigt für die Hundeanhänger der Velotec GmbH die Grenzkosten $K'$
    xmax=30
    ymin=0
    ymax=200
-   xdtick=5
-   ydtick=20
 %}
 
 a) Vervollständige die Lösung.
@@ -228,8 +224,6 @@ Eine Kerzenmanufaktur mit ertragsgesetzlichem Kostenverlauf kennt ihre Kostenken
    xmax=18
    ymin=0
    ymax=100
-   xdtick=1
-   ydtick=10
 %}
 </div>
 
@@ -262,8 +256,6 @@ a) und b) Tiefpunkte: $(6\mid 10)$ für $K'$, $(9\mid 20)$ für $k_v$, $(12\mid 
    xmax=18
    ymin=0
    ymax=100
-   xdtick=1
-   ydtick=10
 %}
 
 c) Ja. Rechts vom Betriebsminimum (9 ME) steigen die variablen Stückkosten, die Stückkosten sinken aber bis zum Betriebsoptimum (12 ME). Die Fixkosten verteilen sich auf immer mehr ME, und dieser Rückgang ist dort noch größer als der Anstieg der variablen Stückkosten.

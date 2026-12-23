@@ -31,8 +31,6 @@ $$
    xmax=5000
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=50
 %}
 </div>
 
@@ -100,7 +98,7 @@ Auch bei gekrümmten Graphen sind die Kennzahlen besondere Punkte. Ab dem **Höc
 
 - **Graphen zuordnen:** Entscheidend ist die Monotonie, nicht die Form. Der fallende Graph gehört zu $p_N$, der steigende zu $p_A$.
 - **Schnittpunkt ablesen:** Man schreibt $(x_G\mid p_G)$, erst die Menge, dann der Preis.
-- **Zwischenwerte schätzen:** Was bedeutet ein Kästchen? Teile es in Gedanken in Hälften oder Fünftel. Abgelesene Werte sind Näherungen („etwa“, $\approx$).
+- **Zwischenwerte schätzen:** Was bedeutet ein Kästchen? Teile es in Gedanken in Hälften oder Fünftel. Abgelesene Werte sind Näherungen.
 - **Umsatz berechnen:** $U_G=x_G\cdot p_G$
 - **Diagramm beschriften:** waagerecht die Menge $x$ in Mengeneinheiten (ME), senkrecht der Preis $p$ in Geldeinheiten pro Mengeneinheit (GE/ME). Skaliert wird in gleichmäßigen Schritten.
 </section>
@@ -127,8 +125,6 @@ Das Diagramm zeigt die Graphen von $p_N$ und $p_A$ eines Marktes. Vervollständi
    xmax=24
    ymin=0
    ymax=90
-   xdtick=2
-   ydtick=10
 %}
 
 - **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $80$, also $p_H=80$ GE/ME.
@@ -275,8 +271,6 @@ Für den Markt für Regenjacken ($x$ in ME, Preise in GE/ME) sind einige Werte d
    xmax=55
    ymin=0
    ymax=80
-   xdtick=5
-   ydtick=10
 %}
 </div>
 
@@ -310,8 +304,6 @@ a) und c)
    xmax=55
    ymin=0
    ymax=80
-   xdtick=5
-   ydtick=10
 %}
 
 b) Marktgleichgewicht $(30\mid 32)$: $x_G=30$ ME, $p_G=32$ GE/ME, $U_G=30\cdot 32=960$ GE.
@@ -353,8 +345,6 @@ Bei $x=0$ liegt der Graph von $p_A$ bei 20, also unter dem Höchstpreis 60. Der 
    xmax=40
    ymin=0
    ymax=70
-   xdtick=5
-   ydtick=10
 %}
 </div>
 </section>

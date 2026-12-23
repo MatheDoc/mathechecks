@@ -36,8 +36,6 @@ Das Diagramm zeigt die Graphen für vier Werte von $w$.
    xmax=4000
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=50
 %}
 </div>
 

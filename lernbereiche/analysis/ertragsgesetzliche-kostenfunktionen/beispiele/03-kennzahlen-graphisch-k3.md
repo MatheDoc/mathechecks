@@ -22,8 +22,6 @@ Das Diagramm zeigt die Graphen der Grenzkosten $K'$, der Stückkosten $k$ und de
    xmax=12.5
    ymin=0
    ymax=80
-   xdtick=1
-   ydtick=10
 %}
 
 - **Übergang vom degressiven zum progressiven Kostenanstieg:** Der Tiefpunkt von $K'$ liegt bei $x=4$, also $x_w=4$ ME.

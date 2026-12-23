@@ -32,8 +32,6 @@ Dabei ist $x$ die Menge in Mengeneinheiten (ME) und $K_a(x)$ der Betrag in Gelde
    xmax=25
    ymin=0
    ymax=90
-   xdtick=5
-   ydtick=10
 %}
 </div>
 

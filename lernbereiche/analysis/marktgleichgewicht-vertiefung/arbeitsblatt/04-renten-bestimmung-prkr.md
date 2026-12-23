@@ -46,8 +46,6 @@ Im **Marktgleichgewicht** werden rund 2 151 Helme zu je etwa 124,54 € verkau
    xmax=3500
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=50
 %}
 </div>
 

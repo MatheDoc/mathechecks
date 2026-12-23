@@ -19,8 +19,6 @@ karten:
       xMax: 22
       yMin: -2
       yMax: 42
-      xSchritt: 2
-      ySchritt: 4
       xAchse: 'x in ME'
       yAchse: 'p in GE/ME'
       punkte:
@@ -59,8 +57,6 @@ karten:
       xMax: 200
       yMin: -5
       yMax: 175
-      xSchritt: 25
-      ySchritt: 25
       xAchse: 'x in ME'
       yAchse: 'p in GE/ME'
       punkte:
@@ -110,7 +106,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Jetzt liest du ab'
-    text: '<p>Ein neuer Markt, dieselben Kennzahlen. Alle Werte liegen auf Gitterlinien.</p>'
+    text: '<p>Ein neuer Markt, dieselben Kennzahlen. Nicht jeder Wert liegt genau auf einer Gitterlinie. Lies so genau ab, wie es geht.</p>'
     visual:
       typ: graph
       funktionen:
@@ -120,8 +116,6 @@ karten:
       xMax: 44
       yMin: -2
       yMax: 54
-      xSchritt: 5
-      ySchritt: 6
       xAchse: 'x in ME'
       yAchse: 'p in GE/ME'
       punkte:

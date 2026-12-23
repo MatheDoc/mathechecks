@@ -1,382 +1,342 @@
 [
   {
-    "einleitung": "Eine Porzellanmanufaktur stellt Vasen her. Der Großteil der produzierten Vasen ist verkaufsfähig, ein kleiner Teil ist jedoch defekt und muss entsorgt werden. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{47}{6}\\cdot 0{,}10^{6}\\cdot 0{,}90^{41}=0{,}1428 $$",
+    "einleitung": "Eine Porzellanmanufaktur stellt Vasen her. Der Großteil der Vasen ist verkaufsfähig, ein kleiner Teil ist defekt. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{65}{5}\\cdot 0{,}06^{5}\\cdot 0{,}94^{60}\\approx 0{,}1568 $$",
     "fragen": [
-      "Gib an, was die Zahl $47$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $6$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}10$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}90$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $41$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}1428$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $5$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}06$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{14}{0}\\cdot 0{,}06^{0}\\cdot 0{,}94^{14} \\\\ &+ \\binom{14}{1}\\cdot 0{,}06^{1}\\cdot 0{,}94^{13} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{14}{0}\\cdot 0{,}06^{0}\\cdot 0{,}94^{14} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Vasen defekt ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 47 Vasen genau 6 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~=Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 47 Vasen genau 6 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~=Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 47 Vasen genau 6 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~=Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 47 Vasen genau 6 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~=Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 47 Vasen genau 6 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~=Die Wahrscheinlichkeit, dass unter 47 Vasen genau 6 defekt sind.}"
+      "{1:MC:~Die Anzahl der untersuchten Vasen.~=Die Anzahl der Vasen, die defekt sind.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass unter 65 Vasen genau 5 defekt sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Anzahl der Vasen, die verkaufsfähig sind.~=Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass unter 65 Vasen genau 5 defekt sind.}",
+      "{1:MC:~=Von 14 Vasen ist höchstens 1 defekt.~Von 14 Vasen ist genau 1 defekt.~Von 14 Vasen ist höchstens 1 verkaufsfähig.~Von 14 Vasen ist mehr als 1 defekt.~Von 14 Vasen ist mindestens 1 defekt.}",
+      "{1:MC:~Von 14 Vasen ist mindestens 1 verkaufsfähig.~Von 14 Vasen ist höchstens 1 defekt.~Von 14 Vasen ist genau 1 defekt.~Alle 14 Vasen sind verkaufsfähig.~=Von 14 Vasen ist mindestens 1 defekt.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=34:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=3:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,06:0,0001}<sup>3</sup></span>$ {}\\cdot 0{,}94^{31} $"
     ]
   },
   {
-    "einleitung": "Ein Fahrradhersteller prüft Bremshebel aus einer Tagesproduktion. Nur ein kleiner Teil der Hebel fällt in der Qualitätskontrolle durch. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{57}{4}\\cdot 0{,}05^{4}\\cdot 0{,}95^{53}=0{,}1629 $$",
+    "einleitung": "Ein Fahrradhersteller prüft Bremshebel aus der laufenden Produktion. Die meisten Bremshebel sind einwandfrei, nur wenige sind fehlerhaft. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{80}{9}\\cdot 0{,}1^{9}\\cdot 0{,}9^{71}\\approx 0{,}1308 $$",
     "fragen": [
-      "Gib an, was die Zahl $57$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $4$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}05$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}95$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $53$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}1629$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $9$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}1$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{16}{0}\\cdot 0{,}1^{0}\\cdot 0{,}9^{16} \\\\ &+ \\binom{16}{1}\\cdot 0{,}1^{1}\\cdot 0{,}9^{15} \\\\ &+ \\binom{16}{2}\\cdot 0{,}1^{2}\\cdot 0{,}9^{14} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}9^{5}\\cdot 0{,}1 $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Bremshebeln einwandfrei ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 57 Bremshebel genau 4 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~=Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 57 Bremshebel genau 4 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~=Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 57 Bremshebel genau 4 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~=Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 57 Bremshebel genau 4 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~=Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 57 Bremshebel genau 4 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~=Die Wahrscheinlichkeit, dass unter 57 Bremshebel genau 4 fehlerhaft sind.}"
+      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~=Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass unter 80 Bremshebeln genau 9 fehlerhaft sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Anzahl der Bremshebel, die einwandfrei sind.~=Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass unter 80 Bremshebeln genau 9 fehlerhaft sind.}",
+      "{1:MC:~Von 16 Bremshebeln sind mindestens 2 fehlerhaft.~Von 16 Bremshebeln sind mehr als 2 fehlerhaft.~Von 16 Bremshebeln sind höchstens 2 einwandfrei.~=Von 16 Bremshebeln sind höchstens 2 fehlerhaft.~Von 16 Bremshebeln sind genau 2 fehlerhaft.}",
+      "{1:MC:~Alle 6 Bremshebel sind einwandfrei.~Von 6 Bremshebeln sind genau 5 einwandfrei.~Von 6 Bremshebeln sind mindestens 5 einwandfrei.~=Die ersten 5 Bremshebel sind einwandfrei, der letzte ist fehlerhaft.~Die ersten 5 Bremshebel sind fehlerhaft, der letzte ist einwandfrei.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=26:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=22:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,9:0,0001}<sup>22</sup></span>$ {}\\cdot 0{,}1^{4} $"
     ]
   },
   {
-    "einleitung": "Ein Labor untersucht Blutproben auf einen bestimmten Marker. Nur ein kleiner Teil der Proben zeigt einen positiven Befund. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{52}{45}\\cdot 0{,}91^{45}\\cdot 0{,}09^{7}=0{,}0918 $$",
-    "fragen": [
-      "Gib an, was die Zahl $52$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $45$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}91$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}09$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $7$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}0918$ im Sachzusammenhang bedeutet."
-    ],
-    "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 52 Blutproben genau 45 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~=Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 52 Blutproben genau 45 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~=Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 52 Blutproben genau 45 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~=Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 52 Blutproben genau 45 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~=Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 52 Blutproben genau 45 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~=Die Wahrscheinlichkeit, dass unter 52 Blutproben genau 45 negativ sind.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Versandzentrum kontrolliert Pakete auf beschädigte Verpackungen. Die meisten Pakete sind unbeschädigt, einige weisen Schäden auf. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{61}{60}\\cdot 0{,}96^{60}\\cdot 0{,}04^{1}=0{,}2107 $$",
-    "fragen": [
-      "Gib an, was die Zahl $61$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $60$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}96$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}04$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $1$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}2107$ im Sachzusammenhang bedeutet."
-    ],
-    "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 61 Pakete genau 60 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~=Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 61 Pakete genau 60 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~=Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 61 Pakete genau 60 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~=Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 61 Pakete genau 60 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~=Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 61 Pakete genau 60 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~=Die Wahrscheinlichkeit, dass unter 61 Pakete genau 60 unbeschädigt sind.}"
-    ]
-  },
-  {
-    "einleitung": "Eine Schule wertet Mathetests aus. Deutlich weniger als die Hälfte der Tests erreicht die Bestehensgrenze nicht. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{61}{27}\\cdot 0{,}40^{27}\\cdot 0{,}60^{34}=0{,}0815 $$",
-    "fragen": [
-      "Gib an, was die Zahl $61$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $27$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}40$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}60$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $34$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}0815$ im Sachzusammenhang bedeutet."
-    ],
-    "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass unter 61 Tests genau 27 nicht bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~=Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass unter 61 Tests genau 27 nicht bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die nicht bestanden sind.~=Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass unter 61 Tests genau 27 nicht bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~=Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass unter 61 Tests genau 27 nicht bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~=Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass unter 61 Tests genau 27 nicht bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Anzahl der Tests, die bestanden sind.~=Die Wahrscheinlichkeit, dass unter 61 Tests genau 27 nicht bestanden sind.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Obstbetrieb sortiert Äpfel nach Qualitätsklassen. Nur wenige Äpfel werden wegen Druckstellen aussortiert. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{77}{6}\\cdot 0{,}06^{6}\\cdot 0{,}94^{71}=0{,}1367 $$",
+    "einleitung": "Ein Labor untersucht Blutproben auf einen bestimmten Marker. Die meisten Blutproben sind negativ, nur ein kleiner Teil ist positiv. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{81}{77}\\cdot 0{,}95^{77}\\cdot 0{,}05^{4}\\approx 0{,}2003 $$",
     "fragen": [
       "Gib an, was die Zahl $77$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $6$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}06$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}94$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $71$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}1367$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $0{,}05$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{11}{9}\\cdot 0{,}95^{9}\\cdot 0{,}05^{2} \\\\ &+ \\binom{11}{10}\\cdot 0{,}95^{10}\\cdot 0{,}05^{1} \\\\ &+ \\binom{11}{11}\\cdot 0{,}95^{11}\\cdot 0{,}05^{0} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{10}{0}\\cdot 0{,}05^{0}\\cdot 0{,}95^{10} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Blutproben negativ ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 77 Äpfel genau 6 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~=Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 77 Äpfel genau 6 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~=Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 77 Äpfel genau 6 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~=Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 77 Äpfel genau 6 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~=Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 77 Äpfel genau 6 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~=Die Wahrscheinlichkeit, dass unter 77 Äpfel genau 6 aussortiert werden.}"
+      "{1:MC:~Die Anzahl der untersuchten Blutproben.~=Die Anzahl der Blutproben, die negativ sind.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass unter 81 Blutproben genau 77 negativ sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~=Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass unter 81 Blutproben genau 77 negativ sind.}",
+      "{1:MC:~=Von 11 Blutproben sind mindestens 9 negativ.~Von 11 Blutproben sind weniger als 9 negativ.~Von 11 Blutproben sind genau 9 negativ.~Von 11 Blutproben sind höchstens 9 negativ.~Von 11 Blutproben sind mindestens 9 positiv.}",
+      "{1:MC:~Von 10 Blutproben ist mindestens 1 negativ.~Alle 10 Blutproben sind negativ.~Von 10 Blutproben ist genau 1 positiv.~=Von 10 Blutproben ist mindestens 1 positiv.~Von 10 Blutproben ist höchstens 1 positiv.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=38:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=35:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,95:0,0001}<sup>35</sup></span>$ {}\\cdot 0{,}05^{3} $"
     ]
   },
   {
-    "einleitung": "Eine Porzellanmanufaktur stellt Vasen her. Der Großteil der produzierten Vasen ist verkaufsfähig, ein kleiner Teil ist jedoch defekt und muss entsorgt werden. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{67}{62}\\cdot 0{,}91^{62}\\cdot 0{,}09^{5}=0{,}1647 $$",
+    "einleitung": "Ein Versandzentrum kontrolliert die Verpackungen von Paketen. Die meisten Pakete sind unbeschädigt, einige sind beschädigt. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{62}{59}\\cdot 0{,}96^{59}\\cdot 0{,}04^{3}\\approx 0{,}2177 $$",
     "fragen": [
-      "Gib an, was die Zahl $67$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $62$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}91$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}09$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $5$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}1647$ im Sachzusammenhang bedeutet."
-    ],
-    "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass unter 67 Vasen genau 62 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~=Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass unter 67 Vasen genau 62 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die verkaufsfähig sind.~=Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass unter 67 Vasen genau 62 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~=Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass unter 67 Vasen genau 62 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~=Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass unter 67 Vasen genau 62 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Anzahl der Vasen, die defekt sind.~=Die Wahrscheinlichkeit, dass unter 67 Vasen genau 62 verkaufsfähig sind.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Fahrradhersteller prüft Bremshebel aus einer Tagesproduktion. Nur ein kleiner Teil der Hebel fällt in der Qualitätskontrolle durch. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{48}{2}\\cdot 0{,}04^{2}\\cdot 0{,}96^{46}=0{,}2760 $$",
-    "fragen": [
-      "Gib an, was die Zahl $48$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $2$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}04$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}96$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $46$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}2760$ im Sachzusammenhang bedeutet."
-    ],
-    "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 48 Bremshebel genau 2 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~=Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 48 Bremshebel genau 2 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~=Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 48 Bremshebel genau 2 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~=Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 48 Bremshebel genau 2 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~=Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 48 Bremshebel genau 2 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~=Die Wahrscheinlichkeit, dass unter 48 Bremshebel genau 2 fehlerhaft sind.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Labor untersucht Blutproben auf einen bestimmten Marker. Nur ein kleiner Teil der Proben zeigt einen positiven Befund. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{42}{1}\\cdot 0{,}04^{1}\\cdot 0{,}96^{41}=0{,}3151 $$",
-    "fragen": [
-      "Gib an, was die Zahl $42$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $1$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}04$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}96$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $41$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}3151$ im Sachzusammenhang bedeutet."
-    ],
-    "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass unter 42 Blutproben genau 1 positiv sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~=Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass unter 42 Blutproben genau 1 positiv sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die positiv sind.~=Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass unter 42 Blutproben genau 1 positiv sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~=Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass unter 42 Blutproben genau 1 positiv sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~=Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass unter 42 Blutproben genau 1 positiv sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Anzahl der Blutproben, die negativ sind.~=Die Wahrscheinlichkeit, dass unter 42 Blutproben genau 1 positiv sind.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Versandzentrum kontrolliert Pakete auf beschädigte Verpackungen. Die meisten Pakete sind unbeschädigt, einige weisen Schäden auf. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{41}{38}\\cdot 0{,}91^{38}\\cdot 0{,}09^{3}=0{,}2158 $$",
-    "fragen": [
-      "Gib an, was die Zahl $41$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $38$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}91$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}09$ im Sachzusammenhang bedeutet.",
       "Gib an, was die Zahl $3$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}2158$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $0{,}96$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{14}{0}\\cdot 0{,}04^{0}\\cdot 0{,}96^{14} \\\\ &+ \\binom{14}{1}\\cdot 0{,}04^{1}\\cdot 0{,}96^{13} \\\\ &+ \\binom{14}{2}\\cdot 0{,}04^{2}\\cdot 0{,}96^{12} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}96^{5}\\cdot 0{,}04 $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Paketen beschädigt ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 41 Pakete genau 38 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~=Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 41 Pakete genau 38 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~=Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 41 Pakete genau 38 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~=Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 41 Pakete genau 38 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~=Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 41 Pakete genau 38 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~=Die Wahrscheinlichkeit, dass unter 41 Pakete genau 38 unbeschädigt sind.}"
+      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~=Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Wahrscheinlichkeit, dass unter 62 Paketen genau 59 unbeschädigt sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Anzahl der Pakete, die beschädigt sind.~=Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Wahrscheinlichkeit, dass unter 62 Paketen genau 59 unbeschädigt sind.}",
+      "{1:MC:~Von 14 Paketen sind mehr als 2 beschädigt.~Von 14 Paketen sind mindestens 2 beschädigt.~=Von 14 Paketen sind höchstens 2 beschädigt.~Von 14 Paketen sind genau 2 beschädigt.~Von 14 Paketen sind höchstens 2 unbeschädigt.}",
+      "{1:MC:~=Die ersten 5 Pakete sind unbeschädigt, das letzte ist beschädigt.~Von 6 Paketen sind mindestens 5 unbeschädigt.~Von 6 Paketen sind genau 5 unbeschädigt.~Die ersten 5 Pakete sind beschädigt, das letzte ist unbeschädigt.~Alle 6 Pakete sind unbeschädigt.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=47:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=2:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,04:0,0001}<sup>2</sup></span>$ {}\\cdot 0{,}96^{45} $"
     ]
   },
   {
-    "einleitung": "Eine Schule wertet Mathetests aus. Deutlich weniger als die Hälfte der Tests erreicht die Bestehensgrenze nicht. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{85}{63}\\cdot 0{,}78^{63}\\cdot 0{,}22^{22}=0{,}0687 $$",
+    "einleitung": "Ein Prüfungsinstitut wertet Sprachtests aus. Die meisten Tests sind bestanden, einige sind nicht bestanden. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{82}{56}\\cdot 0{,}69^{56}\\cdot 0{,}31^{26}\\approx 0{,}0934 $$",
     "fragen": [
-      "Gib an, was die Zahl $85$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $63$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}78$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}22$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $22$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}0687$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $56$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}69$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{8}{0}\\cdot 0{,}31^{0}\\cdot 0{,}69^{8} \\\\ &+ \\binom{8}{1}\\cdot 0{,}31^{1}\\cdot 0{,}69^{7} \\\\ &+ \\binom{8}{2}\\cdot 0{,}31^{2}\\cdot 0{,}69^{6} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{15}{15}\\cdot 0{,}69^{15}\\cdot 0{,}31^{0} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Tests nicht bestanden ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 85 Tests genau 63 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~=Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 85 Tests genau 63 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~=Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 85 Tests genau 63 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~=Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 85 Tests genau 63 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~=Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 85 Tests genau 63 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~=Die Wahrscheinlichkeit, dass unter 85 Tests genau 63 bestanden sind.}"
+      "{1:MC:~Die Anzahl der untersuchten Tests.~=Die Anzahl der Tests, die bestanden sind.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass unter 82 Tests genau 56 bestanden sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Anzahl der Tests, die nicht bestanden sind.~=Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass unter 82 Tests genau 56 bestanden sind.}",
+      "{1:MC:~=Von 8 Tests sind höchstens 2 nicht bestanden.~Von 8 Tests sind genau 2 nicht bestanden.~Von 8 Tests sind mehr als 2 nicht bestanden.~Von 8 Tests sind höchstens 2 bestanden.~Von 8 Tests sind mindestens 2 nicht bestanden.}",
+      "{1:MC:~Alle 15 Tests sind bestanden.~Von 15 Tests ist genau 1 nicht bestanden.~Von 15 Tests ist höchstens 1 nicht bestanden.~Von 15 Tests ist mindestens 1 bestanden.~=Von 15 Tests ist mindestens 1 nicht bestanden.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=37:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=11:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,31:0,0001}<sup>11</sup></span>$ {}\\cdot 0{,}69^{26} $"
     ]
   },
   {
-    "einleitung": "Ein Obstbetrieb sortiert Äpfel nach Qualitätsklassen. Nur wenige Äpfel werden wegen Druckstellen aussortiert. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{48}{42}\\cdot 0{,}92^{42}\\cdot 0{,}08^{6}=0{,}0969 $$",
+    "einleitung": "Ein Obstbetrieb kontrolliert Äpfel auf Druckstellen. Die meisten Äpfel werden verkauft, nur wenige werden aussortiert. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{80}{78}\\cdot 0{,}95^{78}\\cdot 0{,}05^{2}\\approx 0{,}1446 $$",
     "fragen": [
-      "Gib an, was die Zahl $48$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $42$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $80$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}05$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{13}{12}\\cdot 0{,}95^{12}\\cdot 0{,}05^{1} \\\\ &+ \\binom{13}{13}\\cdot 0{,}95^{13}\\cdot 0{,}05^{0} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}95^{9} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Äpfeln aussortiert wird. Ergänze die fehlenden Zahlen."
+    ],
+    "antworten": [
+      "{1:MC:~=Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die verkauft werden.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel verkauft wird.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass unter 80 Äpfeln genau 78 verkauft werden.}",
+      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die verkauft werden.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel verkauft wird.~=Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass unter 80 Äpfeln genau 78 verkauft werden.}",
+      "{1:MC:~=Von 13 Äpfeln werden mindestens 12 verkauft.~Von 13 Äpfeln werden genau 12 verkauft.~Von 13 Äpfeln werden weniger als 12 verkauft.~Von 13 Äpfeln werden höchstens 12 verkauft.~Von 13 Äpfeln werden mindestens 12 aussortiert.}",
+      "{1:MC:~=Alle 9 Äpfel werden verkauft.~Die ersten 8 Äpfel werden aussortiert, der letzte wird verkauft.~Von 9 Äpfeln werden genau 8 verkauft.~Von 9 Äpfeln werden mindestens 8 verkauft.~Die ersten 8 Äpfel werden verkauft, der letzte wird aussortiert.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=31:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=3:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,05:0,0001}<sup>3</sup></span>$ {}\\cdot 0{,}95^{28} $"
+    ]
+  },
+  {
+    "einleitung": "Eine Hotelkette wertet Buchungen aus. Die meisten Buchungen werden angetreten, ein kleiner Teil wird storniert. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{61}{10}\\cdot 0{,}12^{10}\\cdot 0{,}88^{51}\\approx 0{,}0823 $$",
+    "fragen": [
+      "Gib an, was die Zahl $10$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}88$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{13}{0}\\cdot 0{,}12^{0}\\cdot 0{,}88^{13} \\\\ &+ \\binom{13}{1}\\cdot 0{,}12^{1}\\cdot 0{,}88^{12} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{8}{0}\\cdot 0{,}12^{0}\\cdot 0{,}88^{8} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Buchungen angetreten wird. Ergänze die fehlenden Zahlen."
+    ],
+    "antworten": [
+      "{1:MC:~Die Anzahl der untersuchten Buchungen.~=Die Anzahl der Buchungen, die storniert werden.~Die Anzahl der Buchungen, die angetreten werden.~Die Wahrscheinlichkeit, dass eine Buchung storniert wird.~Die Wahrscheinlichkeit, dass eine Buchung angetreten wird.~Die Wahrscheinlichkeit, dass unter 61 Buchungen genau 10 storniert werden.}",
+      "{1:MC:~Die Anzahl der untersuchten Buchungen.~Die Anzahl der Buchungen, die storniert werden.~Die Anzahl der Buchungen, die angetreten werden.~Die Wahrscheinlichkeit, dass eine Buchung storniert wird.~=Die Wahrscheinlichkeit, dass eine Buchung angetreten wird.~Die Wahrscheinlichkeit, dass unter 61 Buchungen genau 10 storniert werden.}",
+      "{1:MC:~Von 13 Buchungen wird mehr als 1 storniert.~=Von 13 Buchungen wird höchstens 1 storniert.~Von 13 Buchungen wird mindestens 1 storniert.~Von 13 Buchungen wird höchstens 1 angetreten.~Von 13 Buchungen wird genau 1 storniert.}",
+      "{1:MC:~Von 8 Buchungen wird höchstens 1 storniert.~=Von 8 Buchungen wird mindestens 1 storniert.~Von 8 Buchungen wird genau 1 storniert.~Von 8 Buchungen wird mindestens 1 angetreten.~Alle 8 Buchungen werden angetreten.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=25:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=23:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,88:0,0001}<sup>23</sup></span>$ {}\\cdot 0{,}12^{2} $"
+    ]
+  },
+  {
+    "einleitung": "Ein Onlinehändler wertet Rechnungen aus. Die meisten Rechnungen werden pünktlich bezahlt, einige werden verspätet bezahlt. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{62}{9}\\cdot 0{,}19^{9}\\cdot 0{,}81^{53}\\approx 0{,}0924 $$",
+    "fragen": [
+      "Gib an, was die Zahl $53$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}0924$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{20}{0}\\cdot 0{,}19^{0}\\cdot 0{,}81^{20} \\\\ &+ \\binom{20}{1}\\cdot 0{,}19^{1}\\cdot 0{,}81^{19} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}81^{5}\\cdot 0{,}19 $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Rechnungen pünktlich bezahlt wird. Ergänze die fehlenden Zahlen."
+    ],
+    "antworten": [
+      "{1:MC:~Die Anzahl der untersuchten Rechnungen.~Die Anzahl der Rechnungen, die verspätet bezahlt werden.~=Die Anzahl der Rechnungen, die pünktlich bezahlt werden.~Die Wahrscheinlichkeit, dass eine Rechnung verspätet bezahlt wird.~Die Wahrscheinlichkeit, dass eine Rechnung pünktlich bezahlt wird.~Die Wahrscheinlichkeit, dass unter 62 Rechnungen genau 9 verspätet bezahlt werden.}",
+      "{1:MC:~Die Anzahl der untersuchten Rechnungen.~Die Anzahl der Rechnungen, die verspätet bezahlt werden.~Die Anzahl der Rechnungen, die pünktlich bezahlt werden.~Die Wahrscheinlichkeit, dass eine Rechnung verspätet bezahlt wird.~Die Wahrscheinlichkeit, dass eine Rechnung pünktlich bezahlt wird.~=Die Wahrscheinlichkeit, dass unter 62 Rechnungen genau 9 verspätet bezahlt werden.}",
+      "{1:MC:~Von 20 Rechnungen wird höchstens 1 pünktlich bezahlt.~Von 20 Rechnungen wird genau 1 verspätet bezahlt.~Von 20 Rechnungen wird mindestens 1 verspätet bezahlt.~=Von 20 Rechnungen wird höchstens 1 verspätet bezahlt.~Von 20 Rechnungen wird mehr als 1 verspätet bezahlt.}",
+      "{1:MC:~Von 6 Rechnungen werden genau 5 pünktlich bezahlt.~Die ersten 5 Rechnungen werden verspätet bezahlt, die letzte wird pünktlich bezahlt.~Von 6 Rechnungen werden mindestens 5 pünktlich bezahlt.~=Die ersten 5 Rechnungen werden pünktlich bezahlt, die letzte wird verspätet bezahlt.~Alle 6 Rechnungen werden pünktlich bezahlt.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=50:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=41:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,81:0,0001}<sup>41</sup></span>$ {}\\cdot 0{,}19^{9} $"
+    ]
+  },
+  {
+    "einleitung": "Eine Werkstatt prüft gebrauchte Akkus. Die meisten Akkus sind funktionsfähig, einige sind defekt. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{72}{4}\\cdot 0{,}08^{4}\\cdot 0{,}92^{68}\\approx 0{,}1453 $$",
+    "fragen": [
+      "Gib an, was die Zahl $68$ im Sachzusammenhang bedeutet.",
       "Gib an, was die Zahl $0{,}92$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}08$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $6$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}0969$ im Sachzusammenhang bedeutet."
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{13}{12}\\cdot 0{,}92^{12}\\cdot 0{,}08^{1} \\\\ &+ \\binom{13}{13}\\cdot 0{,}92^{13}\\cdot 0{,}08^{0} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{15}{0}\\cdot 0{,}08^{0}\\cdot 0{,}92^{15} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Akkus defekt ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass unter 48 Äpfel genau 42 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~=Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass unter 48 Äpfel genau 42 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die verkaufsfähig sind.~=Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass unter 48 Äpfel genau 42 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~=Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass unter 48 Äpfel genau 42 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~=Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass unter 48 Äpfel genau 42 verkaufsfähig sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Anzahl der Äpfel, die aussortiert werden.~=Die Wahrscheinlichkeit, dass unter 48 Äpfel genau 42 verkaufsfähig sind.}"
+      "{1:MC:~Die Anzahl der untersuchten Akkus.~Die Anzahl der Akkus, die defekt sind.~=Die Anzahl der Akkus, die funktionsfähig sind.~Die Wahrscheinlichkeit, dass ein Akku defekt ist.~Die Wahrscheinlichkeit, dass ein Akku funktionsfähig ist.~Die Wahrscheinlichkeit, dass unter 72 Akkus genau 4 defekt sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Akkus.~Die Anzahl der Akkus, die defekt sind.~Die Anzahl der Akkus, die funktionsfähig sind.~Die Wahrscheinlichkeit, dass ein Akku defekt ist.~=Die Wahrscheinlichkeit, dass ein Akku funktionsfähig ist.~Die Wahrscheinlichkeit, dass unter 72 Akkus genau 4 defekt sind.}",
+      "{1:MC:~Von 13 Akkus sind höchstens 12 funktionsfähig.~Von 13 Akkus sind mindestens 12 defekt.~=Von 13 Akkus sind mindestens 12 funktionsfähig.~Von 13 Akkus sind weniger als 12 funktionsfähig.~Von 13 Akkus sind genau 12 funktionsfähig.}",
+      "{1:MC:~=Von 15 Akkus ist mindestens 1 defekt.~Von 15 Akkus ist mindestens 1 funktionsfähig.~Von 15 Akkus ist genau 1 defekt.~Von 15 Akkus ist höchstens 1 defekt.~Alle 15 Akkus sind funktionsfähig.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=57:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=6:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,08:0,0001}<sup>6</sup></span>$ {}\\cdot 0{,}92^{51} $"
     ]
   },
   {
-    "einleitung": "Eine Porzellanmanufaktur stellt Vasen her. Der Großteil der produzierten Vasen ist verkaufsfähig, ein kleiner Teil ist jedoch defekt und muss entsorgt werden. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{85}{7}\\cdot 0{,}07^{7}\\cdot 0{,}93^{78}=0{,}1415 $$",
+    "einleitung": "Ein Geflügelhof kontrolliert Eier vor dem Verpacken. Die meisten Eier sind unversehrt, nur wenige sind angeknackst. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{61}{3}\\cdot 0{,}03^{3}\\cdot 0{,}97^{58}\\approx 0{,}1661 $$",
     "fragen": [
-      "Gib an, was die Zahl $85$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $7$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}07$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}93$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $61$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}1661$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{13}{0}\\cdot 0{,}03^{0}\\cdot 0{,}97^{13} \\\\ &+ \\binom{13}{1}\\cdot 0{,}03^{1}\\cdot 0{,}97^{12} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}97^{7} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Eiern unversehrt ist. Ergänze die fehlenden Zahlen."
+    ],
+    "antworten": [
+      "{1:MC:~=Die Anzahl der untersuchten Eier.~Die Anzahl der Eier, die angeknackst sind.~Die Anzahl der Eier, die unversehrt sind.~Die Wahrscheinlichkeit, dass ein Ei angeknackst ist.~Die Wahrscheinlichkeit, dass ein Ei unversehrt ist.~Die Wahrscheinlichkeit, dass unter 61 Eiern genau 3 angeknackst sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Eier.~Die Anzahl der Eier, die angeknackst sind.~Die Anzahl der Eier, die unversehrt sind.~Die Wahrscheinlichkeit, dass ein Ei angeknackst ist.~Die Wahrscheinlichkeit, dass ein Ei unversehrt ist.~=Die Wahrscheinlichkeit, dass unter 61 Eiern genau 3 angeknackst sind.}",
+      "{1:MC:~Von 13 Eiern ist mindestens 1 angeknackst.~Von 13 Eiern ist mehr als 1 angeknackst.~=Von 13 Eiern ist höchstens 1 angeknackst.~Von 13 Eiern ist höchstens 1 unversehrt.~Von 13 Eiern ist genau 1 angeknackst.}",
+      "{1:MC:~Von 7 Eiern sind genau 6 unversehrt.~Von 7 Eiern sind mindestens 6 unversehrt.~=Alle 7 Eier sind unversehrt.~Die ersten 6 Eier sind unversehrt, das letzte ist angeknackst.~Die ersten 6 Eier sind angeknackst, das letzte ist unversehrt.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=33:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=31:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,97:0,0001}<sup>31</sup></span>$ {}\\cdot 0{,}03^{2} $"
+    ]
+  },
+  {
+    "einleitung": "Eine Porzellanmanufaktur stellt Vasen her. Der Großteil der Vasen ist verkaufsfähig, ein kleiner Teil ist defekt. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{57}{55}\\cdot 0{,}96^{55}\\cdot 0{,}04^{2}\\approx 0{,}2704 $$",
+    "fragen": [
+      "Gib an, was die Zahl $2$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}2704$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{9}{0}\\cdot 0{,}04^{0}\\cdot 0{,}96^{9} \\\\ &+ \\binom{9}{1}\\cdot 0{,}04^{1}\\cdot 0{,}96^{8} \\\\ &+ \\binom{9}{2}\\cdot 0{,}04^{2}\\cdot 0{,}96^{7} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}96^{6}\\cdot 0{,}04 $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Vasen verkaufsfähig ist. Ergänze die fehlenden Zahlen."
+    ],
+    "antworten": [
+      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die verkaufsfähig sind.~=Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass unter 57 Vasen genau 55 verkaufsfähig sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~=Die Wahrscheinlichkeit, dass unter 57 Vasen genau 55 verkaufsfähig sind.}",
+      "{1:MC:~Von 9 Vasen sind genau 2 defekt.~Von 9 Vasen sind mindestens 2 defekt.~=Von 9 Vasen sind höchstens 2 defekt.~Von 9 Vasen sind mehr als 2 defekt.~Von 9 Vasen sind höchstens 2 verkaufsfähig.}",
+      "{1:MC:~=Die ersten 6 Vasen sind verkaufsfähig, die letzte ist defekt.~Von 7 Vasen sind mindestens 6 verkaufsfähig.~Alle 7 Vasen sind verkaufsfähig.~Die ersten 6 Vasen sind defekt, die letzte ist verkaufsfähig.~Von 7 Vasen sind genau 6 verkaufsfähig.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=60:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=58:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,96:0,0001}<sup>58</sup></span>$ {}\\cdot 0{,}04^{2} $"
+    ]
+  },
+  {
+    "einleitung": "Ein Fahrradhersteller prüft Bremshebel aus der laufenden Produktion. Die meisten Bremshebel sind einwandfrei, nur wenige sind fehlerhaft. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{48}{2}\\cdot 0{,}09^{2}\\cdot 0{,}91^{46}\\approx 0{,}1193 $$",
+    "fragen": [
+      "Gib an, was die Zahl $2$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}91$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{15}{14}\\cdot 0{,}91^{14}\\cdot 0{,}09^{1} \\\\ &+ \\binom{15}{15}\\cdot 0{,}91^{15}\\cdot 0{,}09^{0} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{11}{0}\\cdot 0{,}09^{0}\\cdot 0{,}91^{11} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Bremshebeln einwandfrei ist. Ergänze die fehlenden Zahlen."
+    ],
+    "antworten": [
+      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~=Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass unter 48 Bremshebeln genau 2 fehlerhaft sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~=Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass unter 48 Bremshebeln genau 2 fehlerhaft sind.}",
+      "{1:MC:~Von 15 Bremshebeln sind mindestens 14 fehlerhaft.~Von 15 Bremshebeln sind höchstens 14 einwandfrei.~=Von 15 Bremshebeln sind mindestens 14 einwandfrei.~Von 15 Bremshebeln sind genau 14 einwandfrei.~Von 15 Bremshebeln sind weniger als 14 einwandfrei.}",
+      "{1:MC:~Alle 11 Bremshebel sind einwandfrei.~Von 11 Bremshebeln ist genau 1 fehlerhaft.~Von 11 Bremshebeln ist mindestens 1 einwandfrei.~=Von 11 Bremshebeln ist mindestens 1 fehlerhaft.~Von 11 Bremshebeln ist höchstens 1 fehlerhaft.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=42:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=39:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,91:0,0001}<sup>39</sup></span>$ {}\\cdot 0{,}09^{3} $"
+    ]
+  },
+  {
+    "einleitung": "Ein Labor untersucht Blutproben auf einen bestimmten Marker. Die meisten Blutproben sind negativ, nur ein kleiner Teil ist positiv. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{39}{35}\\cdot 0{,}91^{35}\\cdot 0{,}09^{4}\\approx 0{,}1989 $$",
+    "fragen": [
+      "Gib an, was die Zahl $35$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}91$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{10}{0}\\cdot 0{,}09^{0}\\cdot 0{,}91^{10} \\\\ &+ \\binom{10}{1}\\cdot 0{,}09^{1}\\cdot 0{,}91^{9} \\\\ &+ \\binom{10}{2}\\cdot 0{,}09^{2}\\cdot 0{,}91^{8} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}91^{12} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Blutproben positiv ist. Ergänze die fehlenden Zahlen."
+    ],
+    "antworten": [
+      "{1:MC:~Die Anzahl der untersuchten Blutproben.~=Die Anzahl der Blutproben, die negativ sind.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass unter 39 Blutproben genau 35 negativ sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Anzahl der Blutproben, die positiv sind.~=Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Wahrscheinlichkeit, dass unter 39 Blutproben genau 35 negativ sind.}",
+      "{1:MC:~Von 10 Blutproben sind mehr als 2 positiv.~Von 10 Blutproben sind genau 2 positiv.~Von 10 Blutproben sind mindestens 2 positiv.~Von 10 Blutproben sind höchstens 2 negativ.~=Von 10 Blutproben sind höchstens 2 positiv.}",
+      "{1:MC:~Von 12 Blutproben sind mindestens 11 negativ.~=Alle 12 Blutproben sind negativ.~Die ersten 11 Blutproben sind negativ, die letzte ist positiv.~Von 12 Blutproben sind genau 11 negativ.~Die ersten 11 Blutproben sind positiv, die letzte ist negativ.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=25:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=3:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,09:0,0001}<sup>3</sup></span>$ {}\\cdot 0{,}91^{22} $"
+    ]
+  },
+  {
+    "einleitung": "Ein Versandzentrum kontrolliert die Verpackungen von Paketen. Die meisten Pakete sind unbeschädigt, einige sind beschädigt. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{83}{78}\\cdot 0{,}94^{78}\\cdot 0{,}06^{5}\\approx 0{,}1810 $$",
+    "fragen": [
       "Gib an, was die Zahl $78$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}1415$ im Sachzusammenhang bedeutet."
-    ],
-    "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 85 Vasen genau 7 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~=Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 85 Vasen genau 7 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~=Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 85 Vasen genau 7 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~=Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 85 Vasen genau 7 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~=Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 85 Vasen genau 7 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~=Die Wahrscheinlichkeit, dass unter 85 Vasen genau 7 defekt sind.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Fahrradhersteller prüft Bremshebel aus einer Tagesproduktion. Nur ein kleiner Teil der Hebel fällt in der Qualitätskontrolle durch. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{63}{6}\\cdot 0{,}10^{6}\\cdot 0{,}90^{57}=0{,}1675 $$",
-    "fragen": [
-      "Gib an, was die Zahl $63$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $6$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}10$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}90$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $57$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}1675$ im Sachzusammenhang bedeutet."
-    ],
-    "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 63 Bremshebel genau 6 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~=Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 63 Bremshebel genau 6 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~=Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 63 Bremshebel genau 6 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~=Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 63 Bremshebel genau 6 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~=Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass unter 63 Bremshebel genau 6 fehlerhaft sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Anzahl der Bremshebel, die einwandfrei sind.~=Die Wahrscheinlichkeit, dass unter 63 Bremshebel genau 6 fehlerhaft sind.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Labor untersucht Blutproben auf einen bestimmten Marker. Nur ein kleiner Teil der Proben zeigt einen positiven Befund. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{64}{60}\\cdot 0{,}94^{60}\\cdot 0{,}06^{4}=0{,}2011 $$",
-    "fragen": [
-      "Gib an, was die Zahl $64$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $60$ im Sachzusammenhang bedeutet.",
       "Gib an, was die Zahl $0{,}94$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}06$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $4$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}2011$ im Sachzusammenhang bedeutet."
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{19}{0}\\cdot 0{,}06^{0}\\cdot 0{,}94^{19} \\\\ &+ \\binom{19}{1}\\cdot 0{,}06^{1}\\cdot 0{,}94^{18} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{10}{10}\\cdot 0{,}94^{10}\\cdot 0{,}06^{0} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Paketen unbeschädigt ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 64 Blutproben genau 60 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~=Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 64 Blutproben genau 60 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~=Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 64 Blutproben genau 60 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~=Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 64 Blutproben genau 60 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~=Die Anzahl der Blutproben, die positiv sind.~Die Wahrscheinlichkeit, dass unter 64 Blutproben genau 60 negativ sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Blutproben.~Die Anzahl der Blutproben, die negativ sind.~Die Wahrscheinlichkeit, dass eine Blutprobe negativ ist.~Die Wahrscheinlichkeit, dass eine Blutprobe positiv ist.~Die Anzahl der Blutproben, die positiv sind.~=Die Wahrscheinlichkeit, dass unter 64 Blutproben genau 60 negativ sind.}"
+      "{1:MC:~Die Anzahl der untersuchten Pakete.~=Die Anzahl der Pakete, die unbeschädigt sind.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Wahrscheinlichkeit, dass unter 83 Paketen genau 78 unbeschädigt sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Anzahl der Pakete, die beschädigt sind.~=Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Wahrscheinlichkeit, dass unter 83 Paketen genau 78 unbeschädigt sind.}",
+      "{1:MC:~Von 19 Paketen ist mindestens 1 beschädigt.~Von 19 Paketen ist mehr als 1 beschädigt.~Von 19 Paketen ist höchstens 1 unbeschädigt.~Von 19 Paketen ist genau 1 beschädigt.~=Von 19 Paketen ist höchstens 1 beschädigt.}",
+      "{1:MC:~Von 10 Paketen ist höchstens 1 beschädigt.~Alle 10 Pakete sind unbeschädigt.~Von 10 Paketen ist mindestens 1 unbeschädigt.~=Von 10 Paketen ist mindestens 1 beschädigt.~Von 10 Paketen ist genau 1 beschädigt.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=45:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=42:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,94:0,0001}<sup>42</sup></span>$ {}\\cdot 0{,}06^{3} $"
     ]
   },
   {
-    "einleitung": "Ein Versandzentrum kontrolliert Pakete auf beschädigte Verpackungen. Die meisten Pakete sind unbeschädigt, einige weisen Schäden auf. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{75}{71}\\cdot 0{,}96^{71}\\cdot 0{,}04^{4}=0{,}1715 $$",
+    "einleitung": "Ein Prüfungsinstitut wertet Sprachtests aus. Die meisten Tests sind bestanden, einige sind nicht bestanden. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{54}{46}\\cdot 0{,}81^{46}\\cdot 0{,}19^{8}\\approx 0{,}1090 $$",
+    "fragen": [
+      "Gib an, was die Zahl $54$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}81$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{16}{14}\\cdot 0{,}81^{14}\\cdot 0{,}19^{2} \\\\ &+ \\binom{16}{15}\\cdot 0{,}81^{15}\\cdot 0{,}19^{1} \\\\ &+ \\binom{16}{16}\\cdot 0{,}81^{16}\\cdot 0{,}19^{0} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}81^{9}\\cdot 0{,}19 $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Tests bestanden ist. Ergänze die fehlenden Zahlen."
+    ],
+    "antworten": [
+      "{1:MC:~=Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass unter 54 Tests genau 46 bestanden sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Anzahl der Tests, die nicht bestanden sind.~=Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Wahrscheinlichkeit, dass unter 54 Tests genau 46 bestanden sind.}",
+      "{1:MC:~Von 16 Tests sind höchstens 14 bestanden.~Von 16 Tests sind genau 14 bestanden.~Von 16 Tests sind weniger als 14 bestanden.~=Von 16 Tests sind mindestens 14 bestanden.~Von 16 Tests sind mindestens 14 nicht bestanden.}",
+      "{1:MC:~Die ersten 9 Tests sind nicht bestanden, der letzte ist bestanden.~Von 10 Tests sind genau 9 bestanden.~Von 10 Tests sind mindestens 9 bestanden.~=Die ersten 9 Tests sind bestanden, der letzte ist nicht bestanden.~Alle 10 Tests sind bestanden.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=41:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=34:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,81:0,0001}<sup>34</sup></span>$ {}\\cdot 0{,}19^{7} $"
+    ]
+  },
+  {
+    "einleitung": "Ein Obstbetrieb kontrolliert Äpfel auf Druckstellen. Die meisten Äpfel werden verkauft, nur wenige werden aussortiert. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{75}{10}\\cdot 0{,}1^{10}\\cdot 0{,}9^{65}\\approx 0{,}0880 $$",
     "fragen": [
       "Gib an, was die Zahl $75$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $71$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}96$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}04$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $4$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}1715$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $0{,}0880$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{16}{0}\\cdot 0{,}1^{0}\\cdot 0{,}9^{16} \\\\ &+ \\binom{16}{1}\\cdot 0{,}1^{1}\\cdot 0{,}9^{15} \\\\ &+ \\binom{16}{2}\\cdot 0{,}1^{2}\\cdot 0{,}9^{14} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{16}{16}\\cdot 0{,}9^{16}\\cdot 0{,}1^{0} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Äpfeln verkauft wird. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 75 Pakete genau 71 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~=Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 75 Pakete genau 71 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~=Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 75 Pakete genau 71 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~=Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 75 Pakete genau 71 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~=Die Anzahl der Pakete, die beschädigt sind.~Die Wahrscheinlichkeit, dass unter 75 Pakete genau 71 unbeschädigt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Pakete.~Die Anzahl der Pakete, die unbeschädigt sind.~Die Wahrscheinlichkeit, dass ein Paket unbeschädigt ist.~Die Wahrscheinlichkeit, dass ein Paket beschädigt ist.~Die Anzahl der Pakete, die beschädigt sind.~=Die Wahrscheinlichkeit, dass unter 75 Pakete genau 71 unbeschädigt sind.}"
+      "{1:MC:~=Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Anzahl der Äpfel, die verkauft werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkauft wird.~Die Wahrscheinlichkeit, dass unter 75 Äpfeln genau 10 aussortiert werden.}",
+      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Anzahl der Äpfel, die verkauft werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkauft wird.~=Die Wahrscheinlichkeit, dass unter 75 Äpfeln genau 10 aussortiert werden.}",
+      "{1:MC:~Von 16 Äpfeln werden mehr als 2 aussortiert.~Von 16 Äpfeln werden mindestens 2 aussortiert.~Von 16 Äpfeln werden genau 2 aussortiert.~=Von 16 Äpfeln werden höchstens 2 aussortiert.~Von 16 Äpfeln werden höchstens 2 verkauft.}",
+      "{1:MC:~Von 16 Äpfeln wird genau 1 aussortiert.~Alle 16 Äpfel werden verkauft.~Von 16 Äpfeln wird mindestens 1 verkauft.~Von 16 Äpfeln wird höchstens 1 aussortiert.~=Von 16 Äpfeln wird mindestens 1 aussortiert.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=48:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=44:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,9:0,0001}<sup>44</sup></span>$ {}\\cdot 0{,}1^{4} $"
     ]
   },
   {
-    "einleitung": "Eine Schule wertet Mathetests aus. Deutlich weniger als die Hälfte der Tests erreicht die Bestehensgrenze nicht. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{79}{52}\\cdot 0{,}60^{52}\\cdot 0{,}40^{27}=0{,}0534 $$",
+    "einleitung": "Eine Hotelkette wertet Buchungen aus. Die meisten Buchungen werden angetreten, ein kleiner Teil wird storniert. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{65}{8}\\cdot 0{,}14^{8}\\cdot 0{,}86^{57}\\approx 0{,}1376 $$",
     "fragen": [
-      "Gib an, was die Zahl $79$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $52$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}60$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}40$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $27$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}0534$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $65$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}14$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{13}{0}\\cdot 0{,}14^{0}\\cdot 0{,}86^{13} \\\\ &+ \\binom{13}{1}\\cdot 0{,}14^{1}\\cdot 0{,}86^{12} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}86^{6} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Buchungen storniert wird. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 79 Tests genau 52 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~=Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 79 Tests genau 52 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~=Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 79 Tests genau 52 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~=Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 79 Tests genau 52 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~=Die Anzahl der Tests, die nicht bestanden sind.~Die Wahrscheinlichkeit, dass unter 79 Tests genau 52 bestanden sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Tests.~Die Anzahl der Tests, die bestanden sind.~Die Wahrscheinlichkeit, dass ein Test bestanden ist.~Die Wahrscheinlichkeit, dass ein Test nicht bestanden ist.~Die Anzahl der Tests, die nicht bestanden sind.~=Die Wahrscheinlichkeit, dass unter 79 Tests genau 52 bestanden sind.}"
+      "{1:MC:~=Die Anzahl der untersuchten Buchungen.~Die Anzahl der Buchungen, die storniert werden.~Die Anzahl der Buchungen, die angetreten werden.~Die Wahrscheinlichkeit, dass eine Buchung storniert wird.~Die Wahrscheinlichkeit, dass eine Buchung angetreten wird.~Die Wahrscheinlichkeit, dass unter 65 Buchungen genau 8 storniert werden.}",
+      "{1:MC:~Die Anzahl der untersuchten Buchungen.~Die Anzahl der Buchungen, die storniert werden.~Die Anzahl der Buchungen, die angetreten werden.~=Die Wahrscheinlichkeit, dass eine Buchung storniert wird.~Die Wahrscheinlichkeit, dass eine Buchung angetreten wird.~Die Wahrscheinlichkeit, dass unter 65 Buchungen genau 8 storniert werden.}",
+      "{1:MC:~=Von 13 Buchungen wird höchstens 1 storniert.~Von 13 Buchungen wird höchstens 1 angetreten.~Von 13 Buchungen wird mindestens 1 storniert.~Von 13 Buchungen wird genau 1 storniert.~Von 13 Buchungen wird mehr als 1 storniert.}",
+      "{1:MC:~=Alle 6 Buchungen werden angetreten.~Von 6 Buchungen werden genau 5 angetreten.~Von 6 Buchungen werden mindestens 5 angetreten.~Die ersten 5 Buchungen werden angetreten, die letzte wird storniert.~Die ersten 5 Buchungen werden storniert, die letzte wird angetreten.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=58:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=8:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,14:0,0001}<sup>8</sup></span>$ {}\\cdot 0{,}86^{50} $"
     ]
   },
   {
-    "einleitung": "Ein Obstbetrieb sortiert Äpfel nach Qualitätsklassen. Nur wenige Äpfel werden wegen Druckstellen aussortiert. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{60}{5}\\cdot 0{,}11^{5}\\cdot 0{,}89^{55}=0{,}1448 $$",
+    "einleitung": "Ein Onlinehändler wertet Rechnungen aus. Die meisten Rechnungen werden pünktlich bezahlt, einige werden verspätet bezahlt. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{72}{58}\\cdot 0{,}79^{58}\\cdot 0{,}21^{14}\\approx 0{,}1119 $$",
     "fragen": [
-      "Gib an, was die Zahl $60$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $5$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}11$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}89$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $55$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}1448$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $14$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}21$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{10}{8}\\cdot 0{,}79^{8}\\cdot 0{,}21^{2} \\\\ &+ \\binom{10}{9}\\cdot 0{,}79^{9}\\cdot 0{,}21^{1} \\\\ &+ \\binom{10}{10}\\cdot 0{,}79^{10}\\cdot 0{,}21^{0} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{17}{0}\\cdot 0{,}21^{0}\\cdot 0{,}79^{17} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Rechnungen pünktlich bezahlt wird. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 60 Äpfel genau 5 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~=Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 60 Äpfel genau 5 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~=Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 60 Äpfel genau 5 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~=Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 60 Äpfel genau 5 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~=Die Anzahl der Äpfel, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 60 Äpfel genau 5 aussortiert werden.}",
-      "{1:MC:~Die Anzahl der untersuchten Äpfel.~Die Anzahl der Äpfel, die aussortiert werden.~Die Wahrscheinlichkeit, dass ein Apfel aussortiert wird.~Die Wahrscheinlichkeit, dass ein Apfel verkaufsfähig ist.~Die Anzahl der Äpfel, die verkaufsfähig sind.~=Die Wahrscheinlichkeit, dass unter 60 Äpfel genau 5 aussortiert werden.}"
+      "{1:MC:~Die Anzahl der untersuchten Rechnungen.~Die Anzahl der Rechnungen, die pünktlich bezahlt werden.~=Die Anzahl der Rechnungen, die verspätet bezahlt werden.~Die Wahrscheinlichkeit, dass eine Rechnung pünktlich bezahlt wird.~Die Wahrscheinlichkeit, dass eine Rechnung verspätet bezahlt wird.~Die Wahrscheinlichkeit, dass unter 72 Rechnungen genau 58 pünktlich bezahlt werden.}",
+      "{1:MC:~Die Anzahl der untersuchten Rechnungen.~Die Anzahl der Rechnungen, die pünktlich bezahlt werden.~Die Anzahl der Rechnungen, die verspätet bezahlt werden.~Die Wahrscheinlichkeit, dass eine Rechnung pünktlich bezahlt wird.~=Die Wahrscheinlichkeit, dass eine Rechnung verspätet bezahlt wird.~Die Wahrscheinlichkeit, dass unter 72 Rechnungen genau 58 pünktlich bezahlt werden.}",
+      "{1:MC:~Von 10 Rechnungen werden mindestens 8 verspätet bezahlt.~Von 10 Rechnungen werden weniger als 8 pünktlich bezahlt.~Von 10 Rechnungen werden genau 8 pünktlich bezahlt.~Von 10 Rechnungen werden höchstens 8 pünktlich bezahlt.~=Von 10 Rechnungen werden mindestens 8 pünktlich bezahlt.}",
+      "{1:MC:~Alle 17 Rechnungen werden pünktlich bezahlt.~Von 17 Rechnungen wird höchstens 1 verspätet bezahlt.~Von 17 Rechnungen wird mindestens 1 pünktlich bezahlt.~=Von 17 Rechnungen wird mindestens 1 verspätet bezahlt.~Von 17 Rechnungen wird genau 1 verspätet bezahlt.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=48:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=37:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,79:0,0001}<sup>37</sup></span>$ {}\\cdot 0{,}21^{11} $"
     ]
   },
   {
-    "einleitung": "Eine Porzellanmanufaktur stellt Vasen her. Der Großteil der produzierten Vasen ist verkaufsfähig, ein kleiner Teil ist jedoch defekt und muss entsorgt werden. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{43}{2}\\cdot 0{,}03^{2}\\cdot 0{,}97^{41}=0{,}2331 $$",
+    "einleitung": "Eine Werkstatt prüft gebrauchte Akkus. Die meisten Akkus sind funktionsfähig, einige sind defekt. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{80}{13}\\cdot 0{,}12^{13}\\cdot 0{,}88^{67}\\approx 0{,}0643 $$",
     "fragen": [
-      "Gib an, was die Zahl $43$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $2$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}03$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}97$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $41$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}2331$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $80$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}0643$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{18}{0}\\cdot 0{,}12^{0}\\cdot 0{,}88^{18} \\\\ &+ \\binom{18}{1}\\cdot 0{,}12^{1}\\cdot 0{,}88^{17} \\\\ &+ \\binom{18}{2}\\cdot 0{,}12^{2}\\cdot 0{,}88^{16} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 0{,}88^{10} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Akkus funktionsfähig ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 43 Vasen genau 2 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~=Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 43 Vasen genau 2 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~=Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 43 Vasen genau 2 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~=Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 43 Vasen genau 2 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~=Die Anzahl der Vasen, die verkaufsfähig sind.~Die Wahrscheinlichkeit, dass unter 43 Vasen genau 2 defekt sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Vasen.~Die Anzahl der Vasen, die defekt sind.~Die Wahrscheinlichkeit, dass eine Vase defekt ist.~Die Wahrscheinlichkeit, dass eine Vase verkaufsfähig ist.~Die Anzahl der Vasen, die verkaufsfähig sind.~=Die Wahrscheinlichkeit, dass unter 43 Vasen genau 2 defekt sind.}"
+      "{1:MC:~=Die Anzahl der untersuchten Akkus.~Die Anzahl der Akkus, die defekt sind.~Die Anzahl der Akkus, die funktionsfähig sind.~Die Wahrscheinlichkeit, dass ein Akku defekt ist.~Die Wahrscheinlichkeit, dass ein Akku funktionsfähig ist.~Die Wahrscheinlichkeit, dass unter 80 Akkus genau 13 defekt sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Akkus.~Die Anzahl der Akkus, die defekt sind.~Die Anzahl der Akkus, die funktionsfähig sind.~Die Wahrscheinlichkeit, dass ein Akku defekt ist.~Die Wahrscheinlichkeit, dass ein Akku funktionsfähig ist.~=Die Wahrscheinlichkeit, dass unter 80 Akkus genau 13 defekt sind.}",
+      "{1:MC:~Von 18 Akkus sind genau 2 defekt.~Von 18 Akkus sind mehr als 2 defekt.~=Von 18 Akkus sind höchstens 2 defekt.~Von 18 Akkus sind höchstens 2 funktionsfähig.~Von 18 Akkus sind mindestens 2 defekt.}",
+      "{1:MC:~Von 10 Akkus sind mindestens 9 funktionsfähig.~Die ersten 9 Akkus sind funktionsfähig, der letzte ist defekt.~Die ersten 9 Akkus sind defekt, der letzte ist funktionsfähig.~Von 10 Akkus sind genau 9 funktionsfähig.~=Alle 10 Akkus sind funktionsfähig.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=45:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=41:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,88:0,0001}<sup>41</sup></span>$ {}\\cdot 0{,}12^{4} $"
     ]
   },
   {
-    "einleitung": "Ein Fahrradhersteller prüft Bremshebel aus einer Tagesproduktion. Nur ein kleiner Teil der Hebel fällt in der Qualitätskontrolle durch. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{78}{72}\\cdot 0{,}95^{72}\\cdot 0{,}05^{6}=0{,}0999 $$",
+    "einleitung": "Ein Geflügelhof kontrolliert Eier vor dem Verpacken. Die meisten Eier sind unversehrt, nur wenige sind angeknackst. Für eine Stichprobe wird die folgende Rechnung aufgestellt: $$ \\binom{65}{6}\\cdot 0{,}07^{6}\\cdot 0{,}93^{59}\\approx 0{,}1343 $$",
     "fragen": [
-      "Gib an, was die Zahl $78$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $72$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}95$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}05$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $6$ im Sachzusammenhang bedeutet.",
-      "Gib an, was die Zahl $0{,}0999$ im Sachzusammenhang bedeutet."
+      "Gib an, was die Zahl $59$ im Sachzusammenhang bedeutet.",
+      "Gib an, was die Zahl $0{,}07$ im Sachzusammenhang bedeutet.",
+      "Für eine andere Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ \\begin{aligned} &\\binom{19}{0}\\cdot 0{,}07^{0}\\cdot 0{,}93^{19} \\\\ &+ \\binom{19}{1}\\cdot 0{,}07^{1}\\cdot 0{,}93^{18} \\end{aligned} $$ Gib das Ereignis an.",
+      "Für eine dritte Stichprobe wird die Wahrscheinlichkeit eines Ereignisses so berechnet: $$ 1-\\binom{12}{0}\\cdot 0{,}07^{0}\\cdot 0{,}93^{12} $$ Gib das Ereignis an.",
+      "Mit der folgenden Formel wird die Wahrscheinlichkeit berechnet, dass in einer weiteren Stichprobe eine bestimmte Anzahl von Eiern unversehrt ist. Ergänze die fehlenden Zahlen."
     ],
     "antworten": [
-      "{1:MC:~=Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass unter 78 Bremshebel genau 72 einwandfrei sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~=Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass unter 78 Bremshebel genau 72 einwandfrei sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die einwandfrei sind.~=Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass unter 78 Bremshebel genau 72 einwandfrei sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~=Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass unter 78 Bremshebel genau 72 einwandfrei sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~=Die Anzahl der Bremshebel, die fehlerhaft sind.~Die Wahrscheinlichkeit, dass unter 78 Bremshebel genau 72 einwandfrei sind.}",
-      "{1:MC:~Die Anzahl der untersuchten Bremshebel.~Die Anzahl der Bremshebel, die einwandfrei sind.~Die Wahrscheinlichkeit, dass ein Bremshebel einwandfrei ist.~Die Wahrscheinlichkeit, dass ein Bremshebel fehlerhaft ist.~Die Anzahl der Bremshebel, die fehlerhaft sind.~=Die Wahrscheinlichkeit, dass unter 78 Bremshebel genau 72 einwandfrei sind.}"
+      "{1:MC:~Die Anzahl der untersuchten Eier.~Die Anzahl der Eier, die angeknackst sind.~=Die Anzahl der Eier, die unversehrt sind.~Die Wahrscheinlichkeit, dass ein Ei angeknackst ist.~Die Wahrscheinlichkeit, dass ein Ei unversehrt ist.~Die Wahrscheinlichkeit, dass unter 65 Eiern genau 6 angeknackst sind.}",
+      "{1:MC:~Die Anzahl der untersuchten Eier.~Die Anzahl der Eier, die angeknackst sind.~Die Anzahl der Eier, die unversehrt sind.~=Die Wahrscheinlichkeit, dass ein Ei angeknackst ist.~Die Wahrscheinlichkeit, dass ein Ei unversehrt ist.~Die Wahrscheinlichkeit, dass unter 65 Eiern genau 6 angeknackst sind.}",
+      "{1:MC:~Von 19 Eiern ist genau 1 angeknackst.~Von 19 Eiern ist mehr als 1 angeknackst.~=Von 19 Eiern ist höchstens 1 angeknackst.~Von 19 Eiern ist höchstens 1 unversehrt.~Von 19 Eiern ist mindestens 1 angeknackst.}",
+      "{1:MC:~Von 12 Eiern ist höchstens 1 angeknackst.~Von 12 Eiern ist mindestens 1 unversehrt.~=Von 12 Eiern ist mindestens 1 angeknackst.~Alle 12 Eier sind unversehrt.~Von 12 Eiern ist genau 1 angeknackst.}",
+      "<span class=\"matrix-eingabe binom-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=23:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=21:0}</span></span>$ \\cdot $<span class=\"potenz-eingabe\">{1:NUMERICAL:=0,93:0,0001}<sup>21</sup></span>$ {}\\cdot 0{,}07^{2} $"
     ]
   }
 ]

@@ -73,7 +73,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(k_v(x)=x^2-ax+64\) mit \(a>0\): Wo liegt das Betriebsminimum?</p>]]></text>
+      <text><![CDATA[<p>Für \(k_v(x)=2x^2-ax+64\) mit \(a>0\): Wo liegt das Betriebsminimum?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,25 +97,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_{BM}=\frac{a}{2}\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{BM}=\frac{a}{4}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_{BM}=a\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{BM}=\frac{a}{2}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor 2 aus der Ableitung \(2x\) vergessen</p>]]></text>
+        <text><![CDATA[<p>Beim Ableiten von \(2x^2\) den Exponenten nicht als Faktor berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_{BM}=2a\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{BM}=4a\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Auflösen mit 2 multipliziert statt geteilt</p>]]></text>
+        <text><![CDATA[<p>Beim Auflösen mit 4 multipliziert statt durch 4 geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_{BM}=64-\frac{a^2}{4}\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{BM}=64-\frac{a^2}{8}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kurzfristige Preisuntergrenze statt Betriebsminimum angegeben</p>]]></text>
       </feedback>

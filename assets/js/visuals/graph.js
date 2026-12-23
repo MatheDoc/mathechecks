@@ -6,7 +6,7 @@
  * optional points and optional shaded areas.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261217-papier";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-gitter";
 
 export function buildGraphFigure({
     funktionen,
@@ -24,9 +24,9 @@ export function buildGraphFigure({
     xDtick = null,
     yDtick = null,
 }) {
-    // Optionales festes Raster (z. B. 2er-Kästchen zum Abzählen), etwas kräftigeres Gitter
+    // Festes Gitter nur als Ausnahme (docs/inhalte.md, „Gitter“); sonst wählt plotlyRender die Schrittweite
     const tickRaster = (dtick) => (Number.isFinite(dtick) && dtick > 0
-        ? { tickmode: "linear", tick0: 0, dtick, showgrid: true, gridcolor: themeTextColor() + "40" }
+        ? { tickmode: "linear", tick0: 0, dtick, showgrid: true }
         : {});
     const step = 0.1;
     const eps = 1e-9;

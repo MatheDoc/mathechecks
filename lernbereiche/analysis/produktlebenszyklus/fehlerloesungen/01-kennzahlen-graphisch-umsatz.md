@@ -18,8 +18,6 @@ Ein Hersteller bringt eine Sonderedition eines Fußballtrikots heraus. Das Diagr
    xmax=14
    ymin=0
    ymax=16
-   xdtick=2
-   ydtick=2
 %}
 
 ## Fehlerhafte Lösung

@@ -567,5 +567,11 @@
 .matrix-eingabe::before { left: 0; border-right: 0; border-radius: 2.5mm 0 0 2.5mm / 50% 0 0 50%; }
 .matrix-eingabe::after { right: 0; border-left: 0; border-radius: 0 2.5mm 2.5mm 0 / 0 50% 50% 0; }
 
+/* Lücke als Basis einer Potenz (potenz_eingabe): Exponent direkt oben rechts an der Lücke */
+.binom-eingabe { margin-right: 1.5mm; }
+.potenz-eingabe { display: inline-flex; align-items: flex-start; margin: 0 1mm; vertical-align: middle; }
+.potenz-eingabe .ab-luecke { margin: 0 0 2mm; min-width: 20mm; }
+.potenz-eingabe sup { font-family: "Cambria Math", "Latin Modern Math", serif; font-size: 0.8em; line-height: 1; margin-left: 0.5mm; }
+
 /* Werte in Lösungen von Lückenantworten („x_1 = 7“) etwas absetzen */
 .ab-wert { padding: 0 0.25em; }

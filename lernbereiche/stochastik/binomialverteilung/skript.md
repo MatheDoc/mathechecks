@@ -95,6 +95,22 @@ $$
 
 Durch den häufigen Einsatz von Taschenrechnern oder Tafelwerken gerät die Bedeutung der Bernoulli-Formel in den Hintergrund. Dabei ist gerade diese Formel die Grundlage dafür, dass solche Hilfsmittel Wahrscheinlichkeiten so zuverlässig angeben können. Es ist daher wichtig, die Formel inhaltlich interpretieren zu können.
 
+Eine Basketballspielerin trifft einen Freiwurf mit einer Wahrscheinlichkeit von 70 % und wirft 10 Mal. In der Rechnung
+
+$$
+\binom{10}{8}\cdot 0{,}7^8\cdot 0{,}3^2\approx 0{,}2335
+$$
+
+stehen Anzahlen und Wahrscheinlichkeiten nebeneinander. $10$ ist die Anzahl aller Würfe, $8$ die Anzahl der Treffer und $2$ die Anzahl der Fehlwürfe. $0{,}7$ und $0{,}3$ sind die Wahrscheinlichkeiten für einen Treffer und einen Fehlwurf bei **einem** Wurf. Jede dieser Wahrscheinlichkeiten steht mit der Anzahl im Exponenten, zu der sie gehört. Das Ergebnis ist die Wahrscheinlichkeit, dass sie **genau** 8 Mal trifft.
+
+Oft steht die Bernoulli-Formel nicht allein. Dann verrät der Aufbau der Rechnung, um welches Ereignis es geht:
+
+- **Summe:** $\binom{10}{0}\cdot 0{,}7^0\cdot 0{,}3^{10}+\binom{10}{1}\cdot 0{,}7^1\cdot 0{,}3^9$ fasst die Fälle „kein Treffer“ und „genau 1 Treffer“ zusammen. Das ist die Wahrscheinlichkeit für **höchstens** 1 Treffer. Läuft die Summe dagegen bis zur Anzahl aller Würfe, etwa über 9 und 10 Treffer, geht es um **mindestens** 9 Treffer.
+- **Gegenereignis:** $1-\binom{10}{0}\cdot 0{,}7^0\cdot 0{,}3^{10}$ schließt nur den Fall „kein Treffer“ aus. Das ist die Wahrscheinlichkeit für **mindestens** 1 Treffer. Wegen $\binom{10}{0}=1$ und $0{,}7^0=1$ steht dafür oft kürzer $1-0{,}3^{10}$.
+- **Ohne Binomialkoeffizient:** $0{,}7^9\cdot 0{,}3$ ist die Wahrscheinlichkeit für einen einzigen Pfad, die Reihenfolge ist also festgelegt. Zum Beispiel treffen die ersten 9 Würfe und der letzte nicht. $0{,}7^{10}$ ist die Wahrscheinlichkeit, dass alle 10 Würfe treffen.
+
+„$0{,}7^8\cdot 0{,}3^2$ ist die Wahrscheinlichkeit für genau 8 Treffer.“ Stimmt das? Nein, hier fehlt der Faktor $\binom{10}{8}=45$. Ohne ihn wird nur eine der 45 möglichen Reihenfolgen berücksichtigt.
+
 {% include check-anker.html nummer=2 %}
 
 

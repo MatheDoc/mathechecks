@@ -223,9 +223,9 @@ Eigene kompakte Spec-Typen sind gegenüber rohen `"plotly"`-Trace-Arrays bevorzu
 |---|---|
 | `cost-curves` | Grenzkosten-, Stückkosten-, variable Stückkostenfunktion (K3-Polynom) |
 | `market-curves` | Einfaches lineares Marktdiagramm |
-| `market-equilibrium` | Marktgleichgewicht mit variablen Funktionstypen (linear/quadratisch/exp); `p_N` endet bei `satX`. Achsentitel/`dtick` aus `spec.layout` werden übernommen (Achsen tief gemischt) |
+| `market-equilibrium` | Marktgleichgewicht mit variablen Funktionstypen (linear/quadratisch/exp); `p_N` endet bei `satX`. Achsentitel aus `spec.layout` werden übernommen (Achsen tief gemischt) |
 | `market-abschoepfung` | Abschöpfung durch einen Teilmarkt mit festem Preis: `params.price` (Teilmarktpreis P), `params.xP` (Menge zu P), `eqX`, `eqP`, `maxX`, `maxY`; zeigt KR<sub>1</sub>, KR<sub>2</sub> und den grau schraffierten abgeschöpften Betrag (Rechteck zwischen p_G und P über [0; x_P]). Achsen nur mit x_G, p_G und dem Zahlenwert von P beschriftet (optimales x_2/p_2 wird nicht verraten) |
-| `expression-curves` | Beliebige Terme (`curves[].term`, Variable z. B. `x`/`t`, `^` und `exp(...)` erlaubt, keine Exponentialschreibweise wie `1e-5`), plus `extraTraces` (z. B. Punkte) und freies `layout` (z. B. `dtick`-Gitter, gestrichelte `shapes`). Genutzt u. a. für `renten-graphisch` (Marktgleichgewicht auf Gitterpunkt, Kästchenwert = `dtick_x·dtick_y`) und Produktlebenszyklus |
+| `expression-curves` | Beliebige Terme (`curves[].term`, Variable z. B. `x`/`t`, `^` und `exp(...)` erlaubt, keine Exponentialschreibweise wie `1e-5`), plus `extraTraces` (z. B. Punkte) und freies `layout` (z. B. gestrichelte `shapes`). `dtick` nur als Ausnahme, das Gitter wählt das Frontend (`docs/inhalte.md`, „Gitter“). Genutzt u. a. für `renten-graphisch` und Produktlebenszyklus |
 | `economic-curves` | Erlös-, Kosten-, Gewinnfunktion |
 | `polynomial-curves` | Kurven aus `curves[]` mit eigenem `layout` |
 | `linear-function`, `quadratic-function` | wie `polynomial-curves`, aber festes Koordinatensystem $[-8;8]^2$ mit Gitter 1 |
@@ -264,6 +264,10 @@ Jede Eingabe zählt in der Quote gleich viel, egal wo sie steht (`docs/plattform
 ### Matrizen als Antwort (`matrix_eingabe`)
 
 Ist eine Matrix oder ein Vektor gesucht, stehen die Felder als Matrix in Klammern in der Teilaufgabe, nicht als Buchstabenliste `a=`, `b=` …: `matrix_eingabe(name, zellen)` aus `core/placeholders.py` (in der Linearen Algebra über `matrix_antwort` bzw. `antwort_matrix`). Die Teilaufgabe nennt nur die Matrix („Berechne $ A \cdot B $.“), die Antwort zeigt `name =` und die Felder zeilenweise. So bleiben Teilaufgaben-Reihenfolge und mehrere Matrizen je Aufgabe erhalten. Auf schmalen Karten werden Matrizen ab drei Spalten mit schmaleren Feldern gezeigt; Einträge dort höchstens dreistellig halten.
+
+### Lücken in der Bernoulli-Formel (`binom_eingabe`, `potenz_eingabe`)
+
+`binom_eingabe(n_feld, k_feld)` setzt zwei Felder als Binomialkoeffizient übereinander, `potenz_eingabe(basis_feld, exponent)` ein Feld als Basis einer Potenz mit gegebenem Exponenten (`core/placeholders.py`, genutzt in `interpretation_parameter`). Exponenten sind nie Eingabefelder.
 
 ### Punkte und Intervalle als Antwort (`punkt_eingabe`, `eingabe_gruppe`)
 

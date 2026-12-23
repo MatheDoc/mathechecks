@@ -794,6 +794,20 @@ html.light .check-card__runtime-task {
     }
 }
 
+/* Feld als Basis einer Potenz (potenz_eingabe): Exponent oben rechts am Feld */
+.check-card__runtime-task .potenz-eingabe {
+    display: inline-flex;
+    align-items: flex-start;
+    margin: 0 4px;
+    vertical-align: middle;
+}
+
+.check-card__runtime-task .potenz-eingabe sup {
+    margin-left: 3px;
+    font-size: .85em;
+    line-height: 1;
+}
+
 /* ═══ Prüfzeile: Inhalt des Kartenfußes (.check-card__fuss, cards.css).
    Fester Platz, nur Inhalt und Zustand wechseln. ═══ */
 .task-actions {

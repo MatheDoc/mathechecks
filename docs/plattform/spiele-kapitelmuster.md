@@ -1,6 +1,6 @@
 # Kapitelmuster der Planspiele
 
-Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an drei Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche); alle drei gefallen dem Autor „richtig gut“ (2026-12-23). Mit Lernenden nicht erprobt, in die Spiele unter `planspiele/` noch nicht übertragen. Dort gelten bis zum Umbau die alten Regeln (`spiele.md`).
+Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an vier Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent); die ersten drei gefallen dem Autor „richtig gut“, das Patent „soweit ganz gut“ (2026-12-23). Mit Lernenden nicht erprobt, in die Spiele unter `planspiele/` noch nicht übertragen. Dort gelten bis zum Umbau die alten Regeln (`spiele.md`).
 
 Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokument. Es ersetzt dort „Entscheidung bringt Geld, Kalkulation bringt weiter“ und die Wertung in Spielwährung.
 
@@ -82,21 +82,33 @@ Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lä
 - **Zahlen auch gefühlt plausibel:** „50 Cent weniger, damit einer mehr kauft“ stimmte rechnerisch, wirkte aber zu klein.
 - **Alte Werte** ausschreiben („vorher 2“), nicht durchstreichen: Eine durchgestrichene 2 sieht aus wie ein Z.
 - **Weniger Einstellungen:** Was sich fest wählen lässt, wird nicht zur Option.
-- **Technik:** Spalten mit `minmax(0, …)`, sonst dehnen lange Formeln das Layout. Höhe mit guten und schlechten Eingaben messen, auch nach Fehlversuch und gekaufter Lösung.
+- **Diagramme** dürfen Kurven oben hinauslaufen lassen, damit der interessante Bereich groß genug ist. Immer übersichtlich müssen sie nicht sein: Rechnen darf der genauere Weg sein (Autor, 2026-12-23).
+- **Technik:** Spalten mit `minmax(0, …)`, sonst dehnen lange Formeln das Layout. Höhe mit guten und schlechten Eingaben messen, auch nach Fehlversuch, nach gekaufter Lösung und mit gefüllten Rechnern.
 
-## Wie es weitergeht
+## Umstellung der Planspiele
 
-Schritt 1 ist mit dem Autor vereinbart (2026-12-22), die weiteren sind vorgeschlagen.
+Fertig sind das Muster, vier Prototypen (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent) und der gemeinsame Baustein (`docs/prototypen/kapitel-baustein/README.md`, dort steht auch, wie man ein Kapitel anlegt).
 
-1. Dritter Prototyp: Außenposten, „Zwei Funksprüche“ (`docs/prototypen/aussenposten-funksprueche/`), weil Vektoren und Matrizen neue Anforderungen stellen. Gebaut am 2026-12-22, vom Autor einmal gespielt und gelobt, seine Anmerkungen am 2026-12-23 eingearbeitet.
-2. Gemeinsamer Baustein: gebaut am 2026-12-23, alle drei Prototypen laufen darauf und sind angeglichen (Sichtung offen). Neues Kapitel anlegen: `docs/prototypen/kapitel-baustein/README.md`. Avatare und Kulissen danach als eigener Schritt.
-3. Planspiele einzeln umstellen, zuerst Velotec und Bude. Für Velotec steht der Plan seit 2026-12-23 in `velotec-kapitelplan.md` (zwei Spiele, neun Kapitel); „Das Patent“ ist als Prototyp gebaut (`docs/prototypen/velotec-patent/`, Sichtung offen). Die Tempowahl in Bude, Deadstock und Außenposten könnte dabei wegfallen (Frage an den Autor offen).
+**Autor, 2026-12-23:** Die Planspiele dürfen jetzt systematisch überarbeitet werden. Sie sind ohnehin vorläufig; läuft auf der Website zwischendurch etwas nicht rund, ist das nicht schlimm.
 
-Empfohlen vor Schritt 3: die Prototypen mit einigen Lernenden spielen. Die vier Planspiele sind selbst noch vorläufig (Autor, 2026-12-23): Vor der Umstellung je Spiel erst den Kapitelplan prüfen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht alle 39 Kapitel eins zu eins übertragen.
+Vorgehen (Schritt 1 vom Autor freigegeben am 2026-12-23, die weiteren vorgeschlagen): ein Spiel nach dem anderen, Kapitel nicht mehr als Prototyp, sondern gleich in `planspiele/`.
+
+1. **Spielrahmen** mit Preiskampf und Patent als erstem Inhalt, Auftrag in `spielrahmen-auftrag.md`. Er fehlt bisher, die Prototypen sind Einzelseiten:
+   - Startseite des Spiels mit Stufen, Kapitelkarten und Schlössern; Rückweg aus der Bilanz
+   - Punktestand je Spiel (Startguthaben 500, bester Durchgang je Kapitel)
+   - `planspiele/kasse.js`: Punkte statt Spielwährung, „abgeschlossen“ statt „gemeistert“; alte Stände und `key` nicht umdeuten
+   - Links ins Training in der Bilanz
+   - Baustein und gemeinsame Teile aus `docs/prototypen/` nach `planspiele/` umziehen, Prüfskripte und Pfade mitnehmen
+2. **Velotec, Spiel 1** vervollständigen: Lehrjahr und Aluminium (`velotec-kapitelplan.md`).
+3. **Bude, Außenposten, Deadstock:** je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen.
+4. **Velotec, Spiel 2** (e-Funktionen: Der Taschenrechner kennt $e$ und $\ln$ noch nicht).
+
+Das alte Spiel bleibt jeweils online, bis das neue seine Kapitel ersetzt. Avatare und Kulissen sind ein eigener Schritt. Sobald Spiel 1 von Velotec steht, mit einigen Lernenden spielen, bevor viele weitere Kapitel nach demselben Muster entstehen.
 
 ## Offen
 
 - Trägt das Muster bei Zufallsszenarien? Prüfstein: Abendshow der Bude, als Prototyp gebaut am 2026-12-22 (`docs/prototypen/bude-abendshow/`). Erster Eindruck des Autors: „richtig gut“. Der Zeitraffer mit 10 000 Abenden wirkte unvermittelt, stattdessen läuft der Abend jetzt in der Verteilung mit. Der Autor hält beide Prototypen in Logik, Mathematik und Zahlenziehung für sehr gut (2026-12-22).
 - Erprobung mit Lernenden: Länge, Härte der Wertung, Verständlichkeit des Umschlags (Mindestpreis nennen, bevor das Angebot aufgedeckt wird). Den Umschlag will der Autor weiterverfolgen.
 - Avatare realistischer und professioneller gestalten (Autor, später).
-- Anbindung an `planspiele/kasse.js` und die Schlösser (heute Beträge in Spielwährung und „gemeistert“). Summe über alle Spiele.
+- Summe der Punkte über alle Spiele.
+- Tempowahl in Bude, Deadstock und Außenposten: Mit der Umstellung entfällt sie nach der Regel zu den Läufen.

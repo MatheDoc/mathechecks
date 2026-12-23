@@ -53,8 +53,6 @@ Wird mehr nachgefragt als angeboten, spricht man von einem **Nachfrageüberschus
    xmax=4000
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=40
 %}
 </div>
 
@@ -145,8 +143,6 @@ Um die Hersteller zu stützen, wird für den Helmmarkt ein Preis von $P=180$ �
    xmax=4000
    ymin=0
    ymax=400
-   xdtick=500
-   ydtick=60
 %}
 </div>
 

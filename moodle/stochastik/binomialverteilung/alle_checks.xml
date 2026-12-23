@@ -126,7 +126,7 @@
       <text>stochastik__binomialverteilung__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es werden fünf Karten ohne Zurücklegen gezogen. Welche Binomialbedingung ist im Allgemeinen verletzt?</p>]]></text>
+      <text><![CDATA[<p>Es werden fünf Karten ohne Zurücklegen gezogen. Welche Bedingung der Binomialverteilung ist verletzt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>stochastik__binomialverteilung__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Würfel wird zwölfmal geworfen; Treffer bedeutet „eine Sechs“. Ist die Treffer-Niete-Bedingung erfüllt?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel wird zwölfmal geworfen; Treffer bedeutet „eine Sechs“. Ist die Bedingung „zwei Ausgänge pro Versuch“ erfüllt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>stochastik__binomialverteilung__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Passwort wird so oft eingegeben, bis es stimmt. Welche Binomialbedingung fehlt?</p>]]></text>
+      <text><![CDATA[<p>Aus einer Urne wird mit Zurücklegen gezogen, bis die erste rote Kugel erscheint. Welche Bedingung der Binomialverteilung fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -262,21 +262,21 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zwei mögliche Ausgänge pro Eingabe.</p>]]></text>
+      <text><![CDATA[<p>Zwei mögliche Ausgänge pro Zug.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Richtig/falsch als zwei Ausgänge übersehen</p>]]></text>
+        <text><![CDATA[<p>Rot/nicht rot als zwei Ausgänge übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Eine Trefferwahrscheinlichkeit.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorhandene Erfolgswahrscheinlichkeit bestritten</p>]]></text>
+        <text><![CDATA[<p>Vorhandene Trefferwahrscheinlichkeit bestritten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Eine Definition für Treffer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>„Passwort stimmt“ als Trefferdefinition übersehen</p>]]></text>
+        <text><![CDATA[<p>„Rote Kugel“ als Trefferdefinition übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -555,7 +555,7 @@
       <text>stochastik__binomialverteilung__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In \(P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}\): Was bedeutet \(n\)?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Los bedeutet Treffer „Gewinn“. Was beschreibt \(p=0{,}2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -579,27 +579,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Anzahl der Versuche</p>]]></text>
+      <text><![CDATA[<p>Ein einzelnes Los gewinnt mit Wahrscheinlichkeit \(0{,}2\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Anzahl der Treffer</p>]]></text>
+      <text><![CDATA[<p>Genau zwei Lose gewinnen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(n\) mit \(k\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Einzelwahrscheinlichkeit als sichere Trefferzahl gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Trefferwahrscheinlichkeit pro Versuch</p>]]></text>
+      <text><![CDATA[<p>\(20\) Lose werden gezogen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(n\) mit \(p\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Dezimalzahl als Versuchsanzahl gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für genau \(k\) Treffer</p>]]></text>
+      <text><![CDATA[<p>Alle Lose zusammen gewinnen mit Wahrscheinlichkeit \(0{,}2\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Versuchsanzahl mit dem Formelwert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Trefferwahrscheinlichkeit pro Versuch als Gesamtwahrscheinlichkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -608,7 +608,7 @@
       <text>stochastik__binomialverteilung__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der Bernoulli-Formel: Was bedeutet \(k\)?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Los bedeutet Treffer „Gewinn“ und \(p=0{,}2\). Was bedeutet \(1-p=0{,}8\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -632,192 +632,33 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Anzahl der Treffer</p>]]></text>
+      <text><![CDATA[<p>Ein Los gewinnt mit Wahrscheinlichkeit \(0{,}8\) nicht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Anzahl der Versuche</p>]]></text>
+      <text><![CDATA[<p>Genau acht Lose gewinnen nicht.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(k\) mit \(n\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nietenwahrscheinlichkeit als Anzahl gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Anzahl der Nieten</p>]]></text>
+      <text><![CDATA[<p>Ein Los gewinnt mit Wahrscheinlichkeit \(0{,}8\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Trefferzahl durch \(n-k\) ersetzt</p>]]></text>
+        <text><![CDATA[<p>Gegenwahrscheinlichkeit erneut dem Treffer zugeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Trefferwahrscheinlichkeit</p>]]></text>
+      <text><![CDATA[<p>Kein Los gewinnt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Trefferzahl mit \(p\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nietenwahrscheinlichkeit als Gesamtergebnis gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
   <question type="multichoice">
     <name>
       <text>stochastik__binomialverteilung__02-03</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Bei Paketen bedeutet Treffer „zu spät“. Was beschreibt \(p=0{,}1\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Ein einzelnes Paket kommt mit Wahrscheinlichkeit \(0{,}1\) zu spät.</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Genau ein Paket kommt zu spät.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Einzelwahrscheinlichkeit als sichere Trefferzahl gedeutet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(10\) Pakete werden untersucht.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Dezimalzahl als Versuchsanzahl gelesen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle Pakete kommen zusammen mit Wahrscheinlichkeit \(0{,}1\) zu spät.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Trefferwahrscheinlichkeit pro Versuch als Gesamtwahrscheinlichkeit gedeutet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__binomialverteilung__02-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Bei Paketen bedeutet Treffer „zu spät“ und \(p=0{,}1\). Was bedeutet \(1-p=0{,}9\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Ein Paket kommt mit Wahrscheinlichkeit \(0{,}9\) pünktlich.</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Genau neun Pakete kommen pünktlich.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nietenwahrscheinlichkeit als Anzahl gedeutet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein Paket kommt mit Wahrscheinlichkeit \(0{,}9\) zu spät.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit erneut dem Treffer zugeordnet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kein Paket kommt pünktlich.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Positive Nietenwahrscheinlichkeit als Unmöglichkeit gedeutet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__binomialverteilung__02-05</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>\(X\) zählt die Treffer. Was beschreibt \(P(X=3)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Wahrscheinlichkeit für genau drei Treffer.</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Wahrscheinlichkeit für höchstens drei Treffer.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gleichheit als höchstens gelesen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Wahrscheinlichkeit für mindestens drei Treffer.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gleichheit als mindestens gelesen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Anzahl aller Versuche ist drei.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Trefferzahl mit Versuchsanzahl verwechselt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__binomialverteilung__02-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Bedeutung hat \(\binom{n}{k}\) in der Bernoulli-Formel?</p>]]></text>
@@ -870,10 +711,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__binomialverteilung__02-07</text>
+      <text>stochastik__binomialverteilung__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In \(\binom{8}{2}\cdot0{,}1^2\cdot0{,}9^6\): Wie viele Versuche gibt es?</p>]]></text>
+      <text><![CDATA[<p>In \(\binom{10}{3}\cdot0{,}2^3\cdot0{,}8^7\): Wie viele Versuche gibt es?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -897,25 +738,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Trefferzahl statt Versuchsanzahl gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(7\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nietenanzahl statt Versuchsanzahl gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Trefferwahrscheinlichkeit statt Versuchsanzahl gewählt</p>]]></text>
       </feedback>
@@ -923,10 +764,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__binomialverteilung__02-08</text>
+      <text>stochastik__binomialverteilung__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In \(\binom{8}{2}\cdot0{,}1^2\cdot0{,}9^6\): Wie viele Treffer werden betrachtet?</p>]]></text>
+      <text><![CDATA[<p>In \(\binom{10}{3}\cdot0{,}2^3\cdot0{,}8^7\): Wie viele Treffer werden betrachtet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -950,25 +791,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Versuchsanzahl statt Trefferzahl gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(7\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nietenanzahl statt Trefferzahl gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}8\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nietenwahrscheinlichkeit statt Trefferzahl gewählt</p>]]></text>
       </feedback>
@@ -976,10 +817,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__binomialverteilung__02-09</text>
+      <text>stochastik__binomialverteilung__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In \(\binom{10}{4}p^4(1-p)^6\): Was zählt der Exponent \(6\)?</p>]]></text>
+      <text><![CDATA[<p>In \(\binom{10}{4}\cdot p^4\cdot(1-p)^6\): Was zählt der Exponent \(6\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1029,7 +870,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__binomialverteilung__02-10</text>
+      <text>stochastik__binomialverteilung__02-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Maschine prüft \(n=50\) Teile; Treffer bedeutet „fehlerhaft“. Was ist \(X\)?</p>]]></text>
@@ -1077,6 +918,165 @@
       <text><![CDATA[<p>Die Anzahl nicht fehlerhafter Teile.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Trefferanzahl durch Nietenanzahl ersetzt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__binomialverteilung__02-08</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Bei \(5\) Versuchen ist \(p=0{,}4\). Was berechnet \(\binom{5}{0}\cdot0{,}4^0\cdot0{,}6^5+\binom{5}{1}\cdot0{,}4^1\cdot0{,}6^4\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Die Wahrscheinlichkeit für höchstens einen Treffer.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Die Wahrscheinlichkeit für genau einen Treffer.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nur den letzten Summanden gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Die Wahrscheinlichkeit für mindestens einen Treffer.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Höchstens und mindestens verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Die Wahrscheinlichkeit für höchstens eine Niete.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Treffer und Nieten vertauscht</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__binomialverteilung__02-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Bei \(10\) Versuchen ist \(p=0{,}4\). Was berechnet \(1-0{,}6^{10}\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Die Wahrscheinlichkeit für mindestens einen Treffer.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Die Wahrscheinlichkeit für keinen Treffer.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Subtraktion von 1 übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Die Wahrscheinlichkeit für zehn Treffer.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>„Alle Treffer“ für das Gegenereignis von „kein Treffer“ gehalten</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Die Wahrscheinlichkeit für genau einen Treffer.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Mindestens als genau gelesen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__binomialverteilung__02-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Bei \(5\) Versuchen ist \(p=0{,}4\). Welches Ereignis hat die Wahrscheinlichkeit \(0{,}4^2\cdot0{,}6^3\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Erst zwei Treffer, dann drei Nieten.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Genau zwei Treffer in beliebiger Reihenfolge.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fehlenden Binomialkoeffizienten übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Höchstens zwei Treffer.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Einen einzelnen Pfad als Summe mehrerer Fälle gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Erst zwei Nieten, dann drei Treffer.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Treffer und Nieten vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
