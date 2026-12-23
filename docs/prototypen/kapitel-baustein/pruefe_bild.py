@@ -30,6 +30,8 @@ def bilder(ziel, ordner):
 
 def spiele(ordner):
     erg, da = {}, threading.Event()
+    teile = 3 if len(ordner) == 1 else 1   # ein einzelnes Kapitel auf drei Fenster verteilen, sonst je Kapitel eines
+    auftraege = [(o, i) for o in ordner for i in range(teile)]
     class Server(SimpleHTTPRequestHandler):
         def __init__(self, *a):
             super().__init__(*a, directory=str(WURZEL))
@@ -37,24 +39,27 @@ def spiele(ordner):
             erg[self.path.split('?')[1]] = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
             self.send_response(200)
             self.end_headers()
-            if len(erg) == len(ordner):
+            if len(erg) == len(auftraege):
                 da.set()
         def log_message(self, *a):
             pass
     ThreadingHTTPServer.request_queue_size = 64   # sonst gehen beim gleichzeitigen Laden Anfragen verloren
     srv = ThreadingHTTPServer(('127.0.0.1', 0), Server)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    ps = [subprocess.Popen(edge('--window-size=1400,900', '--remote-debugging-port=0', f'http://127.0.0.1:{srv.server_port}/kapitel-baustein/pruefe_bild.html?kapitel={o}'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for o in ordner]
+    ps = [subprocess.Popen(edge('--window-size=1400,900', '--remote-debugging-port=0', f'http://127.0.0.1:{srv.server_port}/kapitel-baustein/pruefe_bild.html?kapitel={o}&teil={i}&teile={teile}'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for o, i in auftraege]
     da.wait(150)
     for p in ps:
         p.kill()
         p.wait()
-    schlecht = len(erg) < len(ordner)
+    schlecht = len(erg) < len(auftraege)
     for o in ordner:
-        v = erg.get(o)
-        if not v:
-            print(o, 'ZEITLIMIT')
+        L = [erg[k] for k in (f'{o}/{i}' for i in range(teile)) if k in erg]
+        if len(L) < teile:
+            print(o, 'ZEITLIMIT in', teile - len(L), 'von', teile, 'Fenstern')
+        if not L:
             continue
+        v = {k: max(e[k] for e in L) if k == 'max' else sum(e[k] for e in L) if k in ('partien', 'bilder') else [x for e in L for x in e[k]] for k in L[0] if k != 'punkte'}
+        v['punkte'] = {p: sum(e['punkte'].get(p, 0) for e in L) for p in sorted({p for e in L for p in e['punkte']})}
         print(f"{o}: {v['partien']} Partien, {v['bilder']} Bildschirme, höchster {v['max']} px, Punkte {v['punkte']}")
         for k in ('hoch', 'breit', 'text', 'fehler'):
             if v[k]:

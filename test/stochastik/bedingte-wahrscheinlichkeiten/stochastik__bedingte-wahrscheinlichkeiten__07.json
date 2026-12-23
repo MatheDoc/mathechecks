@@ -134,30 +134,30 @@
             ]
         },
         {
-            "frage": "Zwei Ereignisse sind stochastisch unabhängig und treten jeweils mit der Wahrscheinlichkeit \\(0{,}9\\) ein. Wie wahrscheinlich treten beide ein?",
+            "frage": "Von einem Knoten im Baumdiagramm gehen genau drei Äste aus, zu \\(A\\), \\(B\\) und \\(C\\). Der Ast zu \\(A\\) trägt \\(0{,}3\\), der Ast zu \\(B\\) trägt \\(x\\). Welche Wahrscheinlichkeit trägt der Ast zu \\(C\\)?",
             "antworten": [
-                "\\(0{,}81\\)",
-                "\\(0{,}9\\)",
-                "\\(1{,}8\\)",
-                "\\(0{,}99\\)"
+                "\\(0{,}7-x\\)",
+                "\\(1-x\\)",
+                "\\(0{,}3-x\\)",
+                "\\(0{,}7+x\\)"
             ],
             "fehler": [
-                "Zweites Ereignis ignoriert",
-                "Addiert statt multipliziert",
-                "Mindestens eines statt beide berechnet"
+                "Ast zu \\(A\\) nicht berücksichtigt",
+                "Von \\(P(A)\\) statt vom Rest subtrahiert",
+                "\\(x\\) addiert statt subtrahiert"
             ],
             "vorlage": {
-                "frage": "Zwei Ereignisse sind stochastisch unabhängig und treten jeweils mit der Wahrscheinlichkeit \\([[p]]\\) ein. Wie wahrscheinlich treten beide ein?",
-                "antworten": ["\\([[r]]\\)","\\([[p]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+                "frage": "Von einem Knoten im Baumdiagramm gehen genau drei Äste aus, zu \\(A\\), \\(B\\) und \\(C\\). Der Ast zu \\(A\\) trägt \\([[a]]\\), der Ast zu \\(B\\) trägt \\(x\\). Welche Wahrscheinlichkeit trägt der Ast zu \\(C\\)?",
+                "antworten": ["\\([[r]]-x\\)","\\(1-x\\)","\\([[a]]-x\\)","\\([[r]]+x\\)"]
             },
-            "rechnung": {"r": "p*p", "f2": "2*p", "f3": "1-(1-p)*(1-p)"},
+            "rechnung": {"r": "1-a"},
             "varianten": [
-                {"p": "0{,}9", "r": "0{,}81", "f2": "1{,}8", "f3": "0{,}99"},
-                {"p": "0{,}8", "r": "0{,}64", "f2": "1{,}6", "f3": "0{,}96"},
-                {"p": "0{,}5", "r": "0{,}25", "f2": "1", "f3": "0{,}75"},
-                {"p": "0{,}7", "r": "0{,}49", "f2": "1{,}4", "f3": "0{,}91"},
-                {"p": "0{,}6", "r": "0{,}36", "f2": "1{,}2", "f3": "0{,}84"},
-                {"p": "0{,}4", "r": "0{,}16", "f2": "0{,}8", "f3": "0{,}64"}
+                {"a": "0{,}3", "r": "0{,}7"},
+                {"a": "0{,}2", "r": "0{,}8"},
+                {"a": "0{,}1", "r": "0{,}9"},
+                {"a": "0{,}4", "r": "0{,}6"},
+                {"a": "0{,}6", "r": "0{,}4"},
+                {"a": "0{,}7", "r": "0{,}3"}
             ]
         },
         {

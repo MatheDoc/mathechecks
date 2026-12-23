@@ -92,7 +92,7 @@
       "$P(B \\cap \\overline{B})$.",
       "$P_A(\\overline{B})$.",
       "$P_B(A)$.",
-      "Überprüfe die folgende Behauptung: Die Wahl eines bestellten Getränks beeinflusst die gewünschte Temperatur."
+      "Überprüfe die folgende Behauptung: Ob ein Kunde Schokolade oder Kaffee bestellt, hat einen Einfluss darauf, ob das Getränk heiß oder kalt ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6200:0,0001}",
@@ -381,7 +381,7 @@
     "einleitung": "Die Geschäftsleitung eines Restaurants interessiert sich dafür, wie kinderfreundlich die konkurrierenden Restaurants der Stadt sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Restaurant hat einen Biergarten.</li><li>$B$: Ein Restaurant hat eine Spielecke.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "die Wahrscheinlichkeit, dass ein Restaurant über keine Spielecke verfügt",
-      "die Wahrscheinlichkeit, dass ein Restaurant über einen Biergarten aber über keine Spielecke verfügt",
+      "die Wahrscheinlichkeit, dass ein Restaurant über einen Biergarten, aber über keine Spielecke verfügt",
       "$P(A \\cup B)$.",
       "$P(A \\cup B) - P(A \\cap B)$.",
       "$P_A(\\overline{B})$.",

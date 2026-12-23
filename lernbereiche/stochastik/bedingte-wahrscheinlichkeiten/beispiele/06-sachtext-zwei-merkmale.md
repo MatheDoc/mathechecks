@@ -34,6 +34,7 @@ Die übrigen Felder ergeben sich über die Zeilen- und Spaltensummen, z. B. $P(I
 | $T$            | $0{,}18$ | $0{,}096$      | $0{,}276$ |
 | $\overline{T}$ | $0{,}02$ | $0{,}704$      | $0{,}724$ |
 | $\Sigma$       | $0{,}2$  | $0{,}8$        | $1$       |
+{: .vft-table}
 
 **2. Infiziert bei positivem Test.** Gesucht ist $P_T(I)$, die Bedingung ist $T$:
 

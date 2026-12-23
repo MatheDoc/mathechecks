@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Für das Betriebsminimum gilt \\(k_v'(x)=2x-6\\). Welche Menge ist \\(x_{BM}\\)?",
+            "frage": "Es gilt \\(k_v'(x)=2x-6\\). Welche Menge ist \\(x_{BM}\\)?",
             "antworten": [
                 "\\(3\\)",
                 "\\(-3\\)",
@@ -70,7 +70,7 @@
                 "Koeffizienten von \\(x\\) als Lösung übernommen"
             ],
             "vorlage": {
-                "frage": "Für das Betriebsminimum gilt \\(k_v'(x)=[[T]]\\). Welche Menge ist \\(x_{BM}\\)?",
+                "frage": "Es gilt \\(k_v'(x)=[[T]]\\). Welche Menge ist \\(x_{BM}\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"],
                 "fehler": ["Vorzeichen beim Lösen von \\([[T]]=0\\) vertauscht","Konstanten Term ohne Division durch \\([[a]]\\) übernommen","Koeffizienten von \\(x\\) als Lösung übernommen"]
             },
@@ -91,12 +91,12 @@
             ]
         },
         {
-            "frage": "Es gilt \\(x_{BM}=3\\) und \\(k_v(x)=x^2-6x+12\\). Wie groß ist die kurzfristige Preisuntergrenze?",
+            "frage": "Es gilt \\(x_{BM}=3\\) und \\(k_v(x)=x^2-6x+14\\). Wie groß ist die kurzfristige Preisuntergrenze?",
             "antworten": [
-                "\\(3\\)",
+                "\\(5\\)",
                 "\\(9\\)",
-                "\\(12\\)",
-                "\\(39\\)"
+                "\\(14\\)",
+                "\\(41\\)"
             ],
             "fehler": [
                 "Nur den quadratischen Term \\(3^2\\) berechnet",
@@ -110,10 +110,10 @@
             },
             "rechnung": {"T": "term(1,-2*m,c)", "r": "c-m*m", "f1": "m*m", "f2": "c", "f3": "3*m*m+c"},
             "varianten": [
-                {"m": "3", "c": "12", "T": "x^2-6x+12", "r": "3", "f1": "9", "f2": "12", "f3": "39"},
+                {"m": "3", "c": "14", "T": "x^2-6x+14", "r": "5", "f1": "9", "f2": "14", "f3": "41"},
                 {"m": "2", "c": "7", "T": "x^2-4x+7", "r": "3", "f1": "4", "f2": "7", "f3": "19"},
-                {"m": "4", "c": "20", "T": "x^2-8x+20", "r": "4", "f1": "16", "f2": "20", "f3": "68"},
-                {"m": "5", "c": "30", "T": "x^2-10x+30", "r": "5", "f1": "25", "f2": "30", "f3": "105"},
+                {"m": "4", "c": "22", "T": "x^2-8x+22", "r": "6", "f1": "16", "f2": "22", "f3": "70"},
+                {"m": "5", "c": "32", "T": "x^2-10x+32", "r": "7", "f1": "25", "f2": "32", "f3": "107"},
                 {"m": "3", "c": "10", "T": "x^2-6x+10", "r": "1", "f1": "9", "f2": "10", "f3": "37"},
                 {"m": "2", "c": "9", "T": "x^2-4x+9", "r": "5", "f1": "4", "f2": "9", "f3": "21"},
                 {"m": "4", "c": "25", "T": "x^2-8x+25", "r": "9", "f1": "16", "f2": "25", "f3": "73"},
@@ -149,7 +149,7 @@
             ]
         },
         {
-            "frage": "Für die Wendestelle gilt \\(K^{\\prime\\prime}(x)=6x-12\\). Welche Menge ist \\(x_w\\)?",
+            "frage": "Es gilt \\(K^{\\prime\\prime}(x)=6x-12\\). Welche Menge ist \\(x_w\\)?",
             "antworten": [
                 "\\(2\\)",
                 "\\(-2\\)",
@@ -162,7 +162,7 @@
                 "Koeffizienten von \\(x\\) als Lösung übernommen"
             ],
             "vorlage": {
-                "frage": "Für die Wendestelle gilt \\(K^{\\prime\\prime}(x)=[[T]]\\). Welche Menge ist \\(x_w\\)?",
+                "frage": "Es gilt \\(K^{\\prime\\prime}(x)=[[T]]\\). Welche Menge ist \\(x_w\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"],
                 "fehler": ["Vorzeichen beim Lösen von \\([[T]]=0\\) vertauscht","Konstanten Term ohne Division durch \\([[a]]\\) übernommen","Koeffizienten von \\(x\\) als Lösung übernommen"]
             },
@@ -211,45 +211,60 @@
             ]
         },
         {
-            "frage": "Für das Betriebsoptimum gilt \\(k'(x)=2x-8\\). Welche Menge ist \\(x_{BO}\\)?",
+            "frage": "Es gilt \\(k'(x)=2x-6-\\frac{32}{x^2}\\). Welche Menge ist \\(x_{BO}\\)?",
             "antworten": [
                 "\\(4\\)",
-                "\\(-4\\)",
-                "\\(8\\)",
-                "\\(2\\)"
+                "\\(3\\)",
+                "\\(6\\)",
+                "\\(32\\)"
             ],
             "fehler": [
-                "Vorzeichen beim Lösen von \\(2x-8=0\\) vertauscht",
-                "Konstanten Term ohne Division durch \\(2\\) übernommen",
-                "Koeffizienten von \\(x\\) als Lösung übernommen"
+                "Fixkostenanteil weggelassen und damit das Betriebsminimum bestimmt",
+                "Konstanten Term als Lösung übernommen",
+                "Fixkosten als Menge übernommen"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(k'(x)=[[T]]-\\frac{[[d]]}{x^2}\\). Welche Menge ist \\(x_{BO}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[d]]\\)"]
+            },
+            "rechnung": {"T": "term(2,-b)", "d": "r*r*(2*r-b)", "f1": "b/2"},
+            "varianten": [
+                {"b": "6", "r": "4", "d": "32", "T": "2x-6", "f1": "3"},
+                {"b": "4", "r": "3", "d": "18", "T": "2x-4", "f1": "2"},
+                {"b": "8", "r": "5", "d": "50", "T": "2x-8", "f1": "4"},
+                {"b": "6", "r": "5", "d": "100", "T": "2x-6", "f1": "3"},
+                {"b": "4", "r": "5", "d": "150", "T": "2x-4", "f1": "2"},
+                {"b": "8", "r": "6", "d": "144", "T": "2x-8", "f1": "4"},
+                {"b": "2", "r": "3", "d": "36", "T": "2x-2", "f1": "1"},
+                {"b": "10", "r": "6", "d": "72", "T": "2x-10", "f1": "5"}
             ]
         },
         {
-            "frage": "Es gilt \\(x_{BO}=4\\) und \\(k(4)=7\\). Wie groß ist die langfristige Preisuntergrenze?",
+            "frage": "Es gilt \\(x_{BM}=3\\), \\(x_{BO}=4\\), \\(k(3)=9\\) und \\(k(4)=7\\). Wie groß ist die langfristige Preisuntergrenze?",
             "antworten": [
                 "\\(7\\)",
+                "\\(9\\)",
                 "\\(4\\)",
-                "\\(11\\)",
-                "\\(3\\)"
+                "\\(11\\)"
             ],
             "fehler": [
+                "Betriebsminimum statt Betriebsoptimum in die Stückkosten eingesetzt",
                 "Menge des Betriebsoptimums statt zugehörigen Stückkostenwert übernommen",
-                "Menge und Stückkostenwert addiert",
-                "Menge vom Stückkostenwert abgezogen"
+                "Menge und Stückkostenwert addiert"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(x_{BO}=[[x]]\\) und \\(k([[x]])=[[y]]\\). Wie groß ist die langfristige Preisuntergrenze?",
+                "frage": "Es gilt \\(x_{BM}=[[m]]\\), \\(x_{BO}=[[x]]\\), \\(k([[m]])=[[z]]\\) und \\(k([[x]])=[[y]]\\). Wie groß ist die langfristige Preisuntergrenze?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
-            "rechnung": {"r": "y", "f1": "x", "f2": "x+y", "f3": "y-x"},
+            "rechnung": {"r": "y", "f1": "z", "f2": "x", "f3": "x+y"},
             "varianten": [
-                {"x": "4", "y": "7", "r": "7", "f1": "4", "f2": "11", "f3": "3"},
-                {"x": "5", "y": "12", "r": "12", "f1": "5", "f2": "17", "f3": "7"},
-                {"x": "6", "y": "20", "r": "20", "f1": "6", "f2": "26", "f3": "14"},
-                {"x": "3", "y": "8", "r": "8", "f1": "3", "f2": "11", "f3": "5"},
-                {"x": "8", "y": "15", "r": "15", "f1": "8", "f2": "23", "f3": "7"},
-                {"x": "10", "y": "26", "r": "26", "f1": "10", "f2": "36", "f3": "16"},
-                {"x": "2", "y": "9", "r": "9", "f1": "2", "f2": "11", "f3": "7"}
+                {"x": "4", "y": "7", "m": "3", "z": "9", "r": "7", "f1": "9", "f2": "4", "f3": "11"},
+                {"x": "5", "y": "12", "m": "3", "z": "16", "r": "12", "f1": "16", "f2": "5", "f3": "17"},
+                {"x": "6", "y": "20", "m": "4", "z": "28", "r": "20", "f1": "28", "f2": "6", "f3": "26"},
+                {"x": "3", "y": "8", "m": "2", "z": "10", "r": "8", "f1": "10", "f2": "3", "f3": "11"},
+                {"x": "8", "y": "15", "m": "5", "z": "21", "r": "15", "f1": "21", "f2": "8", "f3": "23"},
+                {"x": "10", "y": "26", "m": "7", "z": "30", "r": "26", "f1": "30", "f2": "10", "f3": "36"},
+                {"x": "2", "y": "9", "m": "1", "z": "13", "r": "9", "f1": "13", "f2": "2", "f3": "11"}
             ]
         }
     ]

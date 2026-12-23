@@ -43,7 +43,7 @@ class ErtragsgesetzlicheKostenKennzahlenRechnerischK3Generator(TaskGenerator):
             intro = (
                 "Die Kostenfunktion eines Unternehmens lautet"
                 f"{_display_equation(_poly3_latex('K', k3, k2, k1, k0))}"
-                "Bestimme (auf 2 NKS gerundet)"
+                "(\\(x\\) in ME, \\(K(x)\\) in GE). Bestimme (auf 2 NKS gerundet)"
             )
 
             items = [
@@ -52,7 +52,7 @@ class ErtragsgesetzlicheKostenKennzahlenRechnerischK3Generator(TaskGenerator):
                 ("die langfristige Preisuntergrenze.", _num_tol(langfristige_preisuntergrenze, 0.1)),
                 ("das Betriebsoptimum.", _num_tol(x_betriebsoptimum, 0.1)),
                 (
-                    "die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+                    "die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg.",
                     _num_tol(x_wende, 0.1),
                 ),
             ]

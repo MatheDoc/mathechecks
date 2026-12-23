@@ -79,14 +79,15 @@ class ErtragsgesetzlicheKostenKennzahlenGraphischK3Generator(TaskGenerator):
                 ("die langfristige Preisuntergrenze.", _num_tol(langfristige_preisuntergrenze, y_tolerance)),
                 ("das Betriebsoptimum.", _num_tol(x_betriebsoptimum, x_tolerance)),
                 (
-                    "die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+                    "die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg.",
                     _num_tol(x_wende, x_tolerance),
                 ),
             ]
 
             intro = (
                 "Das Diagramm zeigt die Grenzkosten-, Stückkosten- und variable "
-                "Stückkostenfunktion eines Unternehmens. Bestimme"
+                "Stückkostenfunktion eines Unternehmens "
+                "(Mengen in ME, Kosten in GE/ME). Bestimme"
             )
 
             visual = {
@@ -103,8 +104,8 @@ class ErtragsgesetzlicheKostenKennzahlenGraphischK3Generator(TaskGenerator):
                     },
                     "layout": {
                         "title": "Grenzkosten-, Stückkosten- und variable Stückkostenfunktion",
-                        "xaxis": {"title": "Menge x", "range": [0, max_x]},
-                        "yaxis": {"title": "Kosten", "range": [y_min, y_max]},
+                        "xaxis": {"title": "Menge x in ME", "range": [0, max_x]},
+                        "yaxis": {"title": "Kosten in GE/ME", "range": [y_min, y_max]},
                     },
                     "width": 900,
                     "height": 520,

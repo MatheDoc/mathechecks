@@ -62,12 +62,12 @@
                 "\\(A(x_2)=x_2\\cdot(p_N(x_2)-p_G)\\)",
                 "\\(A(x_2)=x_2\\cdot(p_G-p_N(x_2))\\)",
                 "\\(A(x_2)=x_G\\cdot(p_N(x_2)-p_G)\\)",
-                "\\(A(x_2)=x_2+p_N(x_2)-p_G\\)"
+                "\\(A(x_2)=x_2\\cdot p_N(x_2)\\)"
             ],
             "fehler": [
                 "Preisdifferenz in falscher Reihenfolge gebildet",
                 "Gleichgewichtsmenge statt Teilmarktmenge als Breite verwendet",
-                "Breite und Höhe addiert statt multipliziert"
+                "Gleichgewichtspreis nicht abgezogen, also den ganzen Umsatz auf dem Teilmarkt angegeben"
             ]
         },
         {
@@ -101,9 +101,9 @@
         {
             "frage": "Es gilt \\(A'(3)=0\\) und \\(A^{\\prime\\prime}(3)=-4\\). Welche Aussage folgt?",
             "antworten": [
-                "Bei \\(x_2=3\\) liegt ein lokales Maximum von \\(A\\).",
-                "Bei \\(x_2=3\\) liegt ein lokales Minimum von \\(A\\).",
-                "Bei \\(x_2=-4\\) liegt ein lokales Maximum von \\(A\\).",
+                "Bei \\(x_2=3\\) hat \\(A\\) ein lokales Maximum.",
+                "Bei \\(x_2=3\\) hat \\(A\\) ein lokales Minimum.",
+                "Bei \\(x_2=-4\\) hat \\(A\\) ein lokales Maximum.",
                 "\\(A(3)=0\\)"
             ],
             "fehler": [

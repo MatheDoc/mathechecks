@@ -5,7 +5,7 @@
       "Bestimme das Betriebsminimum in Abhängigkeit von $a$.",
       "Die kurzfristige Preisuntergrenze soll 12,8 GE/ME betragen. Bestimme den zugehörigen Wert von $a$.",
       "Das Betriebsoptimum soll bei 10 ME liegen. Bestimme den zugehörigen Wert von $a$.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird.",
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $a$ größer wird.",
       "Gib an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird."
     ],
     "antworten": [
@@ -57,7 +57,7 @@
       "Das Betriebsoptimum soll bei 7,5 ME liegen. Bestimme den zugehörigen Wert von $t$.",
       "Der Marktpreis beträgt 17 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
       "Gib an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=9,8:0,05}",
@@ -74,7 +74,7 @@
       "Die kurzfristige Preisuntergrenze soll 51 GE/ME betragen. Bestimme den zugehörigen Wert von $a$.",
       "Das Betriebsoptimum soll bei 5 ME liegen. Bestimme den zugehörigen Wert von $a$.",
       "Gib an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:MC:~=\\( x_{BM}=\\frac{a}{4} \\)~\\( x_{BM}=\\frac{a}{6} \\)~\\( x_{BM}=\\frac{a}{2} \\)~\\( x_{BM}=\\frac{a}{8} \\)}",
@@ -91,7 +91,7 @@
       "Bestimme die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
       "Die kurzfristige Preisuntergrenze soll 6,5 GE/ME betragen. Bestimme den zugehörigen Wert von $a$.",
       "Bestimme die langfristige Preisuntergrenze für $a=42$.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=9:0,1}",
@@ -108,7 +108,7 @@
       "Das Betriebsminimum soll bei 15 ME liegen. Bestimme den zugehörigen Wert von $c$.",
       "Ein Konkurrent bietet das Produkt für 274 GE/ME an. Bestimme die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
       "Das Betriebsoptimum soll bei 12 ME liegen. Bestimme den zugehörigen Wert von $c$.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $c$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:MC:~=\\( KPU=470-\\frac{c^2}{4} \\)~\\( KPU=470+\\frac{c^2}{4} \\)~\\( KPU=470-\\frac{c}{2} \\)~\\( KPU=470-\\frac{c^2}{2} \\)}",
@@ -125,7 +125,7 @@
       "Das Betriebsoptimum soll bei 14 ME liegen. Bestimme den zugehörigen Wert von $t$.",
       "Der Marktpreis beträgt 21,6 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
       "Gib an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,275:0,05}",
@@ -142,7 +142,7 @@
       "Die kurzfristige Preisuntergrenze soll 111 GE/ME betragen. Bestimme den zugehörigen Wert von $a$.",
       "Das Betriebsoptimum soll bei 8 ME liegen. Bestimme den zugehörigen Wert von $a$.",
       "Gib an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:MC:~=\\( x_{BM}=\\frac{a}{2} \\)~\\( x_{BM}=\\frac{a}{4} \\)~\\( x_{BM}=a \\)~\\( x_{BM}=\\frac{a}{3} \\)}",
@@ -192,7 +192,7 @@
       "Bestimme die kurzfristige Preisuntergrenze.",
       "Das Betriebsoptimum soll bei 11 ME liegen. Bestimme den zugehörigen Wert von $t$.",
       "Der Marktpreis beträgt 12 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird.",
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $t$ größer wird.",
       "Gib an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird."
     ],
     "antworten": [
@@ -209,7 +209,7 @@
       "Bestimme das Betriebsminimum in Abhängigkeit von $a$.",
       "Die kurzfristige Preisuntergrenze soll 33,1 GE/ME betragen. Bestimme den zugehörigen Wert von $a$.",
       "Das Betriebsoptimum soll bei 20 ME liegen. Bestimme den zugehörigen Wert von $a$.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird.",
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $a$ größer wird.",
       "Gib an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird."
     ],
     "antworten": [
@@ -261,7 +261,7 @@
       "Das Betriebsoptimum soll bei 9 ME liegen. Bestimme den zugehörigen Wert von $t$.",
       "Der Marktpreis beträgt 14 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
       "Gib an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,4:0,05}",
@@ -278,7 +278,7 @@
       "Die kurzfristige Preisuntergrenze soll 5,78 GE/ME betragen. Bestimme den zugehörigen Wert von $a$.",
       "Das Betriebsoptimum soll bei 5 ME liegen. Bestimme den zugehörigen Wert von $a$.",
       "Gib an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:MC:~\\( x_{BM}=\\frac{2}{3}a \\)~\\( x_{BM}=2a \\)~=\\( x_{BM}=a \\)~\\( x_{BM}=\\frac{a}{2} \\)}",
@@ -295,7 +295,7 @@
       "Bestimme die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
       "Ein Konkurrent bietet das Produkt für 58 GE/ME an. Bestimme die Werte von $a$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
       "Bestimme die langfristige Preisuntergrenze für $a=64$.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=12:0,1}",
@@ -312,7 +312,7 @@
       "Das Betriebsminimum soll bei 9,5 ME liegen. Bestimme den zugehörigen Wert von $c$.",
       "Ein Konkurrent bietet das Produkt für 136 GE/ME an. Bestimme die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
       "Das Betriebsoptimum soll bei 8 ME liegen. Bestimme den zugehörigen Wert von $c$.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $c$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:MC:~\\( KPU=200-\\frac{c^2}{2} \\)~\\( KPU=200-\\frac{c}{2} \\)~=\\( KPU=200-\\frac{c^2}{4} \\)~\\( KPU=200+\\frac{c^2}{4} \\)}",
@@ -329,7 +329,7 @@
       "Das Betriebsoptimum soll bei 9 ME liegen. Bestimme den zugehörigen Wert von $t$.",
       "Der Marktpreis beträgt 48,8 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
       "Gib an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
-      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=1,55:0,05}",

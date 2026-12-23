@@ -11,7 +11,7 @@ p_A(x)&=0{,}5x+10.
 \end{align*}
 $$
 
-Durch einen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. Auf dem ersten Teilmarkt gilt der Gleichgewichtspreis $p_G$.
+Durch einen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. Auf dem übrigen Markt gilt weiterhin der Gleichgewichtspreis $p_G$.
 
 1. Bestimme den abgeschöpften Teil der Konsumentenrente, wenn auf dem Teilmarkt ein Preis von $40$ GE/ME verlangt wird.
 2. Bestimme die Teilmarktmenge $x_2$ und den Teilmarktpreis $p_2$, bei denen die Konsumentenrente maximal abgeschöpft wird.
@@ -35,6 +35,7 @@ Durch einen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. Au
    yachse="Preis p in GE/ME"
    xmin=0
    xmax=45
+   xdtick=40
    ymin=0
    ymax=65
 %}
@@ -59,14 +60,14 @@ $$
 \begin{align*}
 -0{,}02x^2-0{,}5x+60&=40\\
 x^2+25x-1\,000&=0\\
-x&\approx 21{,}50 \quad (x\approx -46{,}50 \text{ entfällt})
+x_2&\approx 21{,}50 \quad (x\approx -46{,}50 \text{ entfällt})
 \end{align*}
 $$
 
 Für diese $21{,}50$ ME wird $40-p_G$ mehr gezahlt. Der abgeschöpfte Betrag ist die Fläche des schraffierten Rechtecks:
 
 $$
-21{,}5037\cdot(40-25{,}4508)\approx 312{,}86
+A\approx 21{,}5037\cdot(40-25{,}4508)\approx 312{,}86
 $$
 
 Es werden etwa $312{,}86$ GE der Konsumentenrente abgeschöpft.
@@ -100,4 +101,4 @@ $$
 p_2=p_N(17{,}07)\approx 45{,}64
 $$
 
-Bei einer Teilmarktmenge von $x_2\approx 17{,}07$ ME und einem Teilmarktpreis von $p_2\approx 45{,}64$ GE/ME wird die Konsumentenrente maximal abgeschöpft, und zwar um $A(17{,}07)\approx 344{,}58$ GE.
+Bei einer Teilmarktmenge von $x_2\approx 17{,}07$ ME und einem Teilmarktpreis von $p_2\approx 45{,}64$ GE/ME wird die Konsumentenrente maximal abgeschöpft, und zwar um $A(x_2)\approx 344{,}58$ GE (mit ungerundeten Werten gerechnet).

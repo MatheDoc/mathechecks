@@ -11,7 +11,7 @@ p_A(x)&=0{,}02x^2+0{,}5x+5.
 \end{align*}
 $$
 
-Berechne den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht. Bestimme außerdem Art und Höhe des Überschusses, wenn der Preis auf $40$ GE/ME festgelegt wird.
+Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Berechne den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht. Bestimme außerdem Art und Höhe des Überschusses, wenn der Preis auf $40$ GE/ME festgelegt wird.
 
 **Höchstpreis und Mindestangebotspreis**
 
@@ -29,7 +29,7 @@ Der Höchstpreis beträgt $70$ GE/ME, der Mindestangebotspreis $5$ GE/ME.
 $$
 \begin{align*}
 80e^{-0{,}04x}-10&=0 \quad |\text{ CAS}\\
-x&\approx 51{,}99
+x_S&\approx 51{,}99
 \end{align*}
 $$
 
@@ -41,7 +41,7 @@ $$
 \begin{align*}
 80e^{-0{,}04x}-10&=0{,}02x^2+0{,}5x+5 \quad |\text{ CAS}\\
 x_G&\approx 21{,}08\\
-p_G&=p_N(21{,}08)\approx 24{,}43
+p_G&=p_N(x_G)\approx 24{,}43
 \end{align*}
 $$
 

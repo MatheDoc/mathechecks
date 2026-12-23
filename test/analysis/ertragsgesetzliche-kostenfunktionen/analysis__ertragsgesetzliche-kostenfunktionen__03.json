@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Welche Mengenkennzahl liefert die x-Koordinate der positiven Schnittstelle von \\(K'\\) und \\(k_v\\)?",
+            "frage": "Welche Kennzahl ist die positive \\(x\\)-Koordinate eines Schnittpunkts von \\(K'\\) und \\(k_v\\)?",
             "antworten": [
                 "das Betriebsminimum \\(BM\\)",
                 "das Betriebsoptimum \\(BO\\)",
@@ -66,12 +66,12 @@
             ],
             "fehler": [
                 "Variable Stückkosten \\(k_v\\) mit Stückkosten \\(k\\) verwechselt",
-                "x-Koordinate der Schnittstelle mit dem zugehörigen y-Wert verwechselt",
+                "\\(x\\)-Koordinate mit dem zugehörigen \\(y\\)-Wert verwechselt",
                 "Schnittstelle mit \\(k_v\\) zugleich der falschen Preisuntergrenze zugeordnet"
             ]
         },
         {
-            "frage": "Welche Mengenkennzahl liefert die x-Koordinate der Schnittstelle von \\(K'\\) und \\(k\\)?",
+            "frage": "Welche Kennzahl ist die \\(x\\)-Koordinate des Schnittpunkts von \\(K'\\) und \\(k\\)?",
             "antworten": [
                 "das Betriebsoptimum \\(BO\\)",
                 "das Betriebsminimum \\(BM\\)",
@@ -80,16 +80,16 @@
             ],
             "fehler": [
                 "Stückkosten \\(k\\) mit variablen Stückkosten \\(k_v\\) verwechselt",
-                "x-Koordinate der Schnittstelle mit dem zugehörigen y-Wert verwechselt",
+                "\\(x\\)-Koordinate mit dem zugehörigen \\(y\\)-Wert verwechselt",
                 "Schnittstelle mit \\(k\\) zugleich der falschen Preisuntergrenze zugeordnet"
             ]
         },
         {
-            "frage": "Woran erkennt man den Übergang von degressivem zu progressivem Kostenwachstum am Graphen von \\(K'\\)?",
+            "frage": "Woran erkennt man den Übergang vom degressiven zum progressiven Kostenanstieg am Graphen von \\(K'\\)?",
             "antworten": [
                 "am Tiefpunkt von \\(K'\\)",
                 "am Hochpunkt von \\(K'\\)",
-                "am y-Achsenabschnitt von \\(K'\\)",
+                "am \\(y\\)-Achsenabschnitt von \\(K'\\)",
                 "an einer Nullstelle von \\(K\\)"
             ],
             "fehler": [
@@ -107,7 +107,7 @@
                 "überall fallend"
             ],
             "fehler": [
-                "Kostenwachstum vor und nach der Wendestelle vertauscht",
+                "Kostenanstieg vor und nach der Wendestelle vertauscht",
                 "Abnehmenden Kostenzuwachs mit konstanten Gesamtkosten verwechselt",
                 "Degressives Wachstum fälschlich als fallende Gesamtkosten gedeutet"
             ]
@@ -121,22 +121,22 @@
                 "überall fallend"
             ],
             "fehler": [
-                "Kostenwachstum vor und nach der Wendestelle vertauscht",
+                "Kostenanstieg vor und nach der Wendestelle vertauscht",
                 "Zunehmenden Kostenzuwachs mit konstanten Gesamtkosten verwechselt",
                 "Progressives Wachstum fälschlich als fallende Gesamtkosten gedeutet"
             ]
         },
         {
-            "frage": "Der Tiefpunkt von \\(k_v\\) ist \\(T(6\\mid12)\\). Wie groß ist die kurzfristige Preisuntergrenze?",
+            "frage": "Der Tiefpunkt von \\(k_v\\) ist \\(T(5\\mid8)\\). Wie groß ist die kurzfristige Preisuntergrenze?",
             "antworten": [
-                "\\(KPU=12\\)",
-                "\\(KPU=6\\)",
-                "\\(BM=12\\)",
-                "\\(LPU=12\\)"
+                "\\(KPU=8\\)",
+                "\\(KPU=5\\)",
+                "\\(BM=8\\)",
+                "\\(LPU=8\\)"
             ],
             "fehler": [
-                "x-Koordinate statt y-Koordinate als Preisuntergrenze abgelesen",
-                "y-Koordinate fälschlich als Betriebsminimum bezeichnet",
+                "\\(x\\)-Koordinate statt \\(y\\)-Koordinate als Preisuntergrenze abgelesen",
+                "\\(y\\)-Koordinate fälschlich als Betriebsminimum bezeichnet",
                 "Minimum von \\(k_v\\) der langfristigen statt der kurzfristigen Preisuntergrenze zugeordnet"
             ],
             "vorlage": {
@@ -144,9 +144,9 @@
                 "antworten": ["\\(KPU=[[y]]\\)","\\(KPU=[[x]]\\)","\\(BM=[[y]]\\)","\\(LPU=[[y]]\\)"]
             },
             "varianten": [
-                {"x": "6", "y": "12"},
-                {"x": "4", "y": "20"},
                 {"x": "5", "y": "8"},
+                {"x": "4", "y": "20"},
+                {"x": "6", "y": "12"},
                 {"x": "10", "y": "15"},
                 {"x": "3", "y": "7"},
                 {"x": "8", "y": "30"}

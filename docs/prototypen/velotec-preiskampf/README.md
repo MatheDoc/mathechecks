@@ -35,7 +35,8 @@ Keine Texte je Frage. `Kern.rueckmeldung` im Baustein prüft drei Dinge selbst: 
 
 ## Dateien
 
-- `logik.js`: Kostenfunktion, Zahlenziehung, Fragen, Wertung und Berichte, ohne Oberfläche.
+- `../velotec-gemeinsam/`: Kostenfunktion, Gleichungslöser, Diagramm und Rechnerkarte, gemeinsam mit „Das Patent“.
+- `logik.js`: Zahlenziehung, Fragen, Wertung und Berichte, ohne Oberfläche.
 - `index.html`: Oberfläche des Kapitels (Kurven, Läufe, Anhänger, Kulisse).
 - `pruefe_logik.js`: `deno run --allow-read pruefe_logik.js` prüft 2 160 Partien. Mit einem Pfad als Argument (und `--allow-write`) schreibt es die Werte zum Nachrechnen als JSON.
 - Oberfläche prüfen, aus `docs/prototypen/`: `python kapitel-baustein/pruefe_bild.py velotec-preiskampf`.

@@ -36,6 +36,7 @@ Richtwert aus dem Preiskampf: acht Fragen (fünf kleine, drei große) und zwei E
 - **Stufe 2, Beratung**: Lösung und Rechenweg gegen Punkte.
 - Die Namen gehören ins Szenario (Büro, Gutachten, Funkspruch).
 - Der erste falsche Versuch blendet den Tipp ein, damit gilt der halbe Bonus. Weitere falsche Versuche kosten nichts. Weiter geht es, wenn die Antwort stimmt, notfalls gekauft. Eine andere Sperre gibt es nicht.
+- **Schlösser** (Autor, 2026-12-23): durchgehende Kette je Spiel. Das nächste Kapitel öffnet, wenn das vorige abgeschlossen ist, auch über Stufen hinweg. Abgeschlossen heißt: Bilanz erreicht, egal mit wie vielen Punkten.
 - **Fehlerrückmeldung automatisch**, keine eigenen Texte je Frage: falsches Vorzeichen, knapp daneben, Wert ist im Kapitel etwas anderes, sonst ein allgemeiner Satz.
 
 ## Punkte
@@ -84,7 +85,7 @@ Schritt 1 ist mit dem Autor vereinbart (2026-12-22), die weiteren sind vorgeschl
 
 1. Dritter Prototyp: Außenposten, „Zwei Funksprüche“ (`docs/prototypen/aussenposten-funksprueche/`), weil Vektoren und Matrizen neue Anforderungen stellen. Gebaut am 2026-12-22, vom Autor einmal gespielt und gelobt, seine Anmerkungen am 2026-12-23 eingearbeitet.
 2. Gemeinsamer Baustein: gebaut am 2026-12-23, alle drei Prototypen laufen darauf und sind angeglichen (Sichtung offen). Neues Kapitel anlegen: `docs/prototypen/kapitel-baustein/README.md`. Avatare und Kulissen danach als eigener Schritt.
-3. Planspiele einzeln umstellen, zuerst Velotec und Bude. Die Tempowahl in Bude, Deadstock und Außenposten könnte dabei wegfallen (Frage an den Autor offen).
+3. Planspiele einzeln umstellen, zuerst Velotec und Bude. Für Velotec steht der Plan seit 2026-12-23 in `velotec-kapitelplan.md` (zwei Spiele, neun Kapitel); „Das Patent“ ist als Prototyp gebaut (`docs/prototypen/velotec-patent/`, Sichtung offen). Die Tempowahl in Bude, Deadstock und Außenposten könnte dabei wegfallen (Frage an den Autor offen).
 
 Empfohlen vor Schritt 3: die Prototypen mit einigen Lernenden spielen. Die vier Planspiele sind selbst noch vorläufig (Autor, 2026-12-23): Vor der Umstellung je Spiel erst den Kapitelplan prüfen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht alle 39 Kapitel eins zu eins übertragen.
 

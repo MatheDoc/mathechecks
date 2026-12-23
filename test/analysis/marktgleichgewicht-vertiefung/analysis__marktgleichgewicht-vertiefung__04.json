@@ -59,7 +59,7 @@
         {
             "frage": "Die Produzentenrente beträgt \\(30\\) GE. Was bedeutet das?",
             "antworten": [
-                "Verkäufer erhalten \\(30\\) GE mehr als ihr Mindestpreis.",
+                "Verkäufer nehmen insgesamt \\(30\\) GE zusätzlich ein.",
                 "Käufer sparen insgesamt \\(30\\) GE.",
                 "Der Umsatz beträgt \\(30\\) GE.",
                 "Die Produktionskosten betragen \\(30\\) GE."
@@ -75,28 +75,28 @@
             "antworten": [
                 "\\(6\\) GE",
                 "\\(12\\) GE",
-                "\\(30\\) GE",
+                "\\(18\\) GE",
                 "\\(-6\\) GE"
             ],
             "fehler": [
                 "Nur das Umsatzrechteck \\(3\\cdot4\\) berechnet",
-                "Integralwert und Umsatz addiert",
+                "Umsatz nicht abgezogen",
                 "Umsatz und Zahlungsbereitschaft in falscher Reihenfolge subtrahiert"
             ],
             "vorlage": {
                 "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\), \\(p_G=[[p]]\\) und \\(\\int_0^{x_G}p_N(x)\\,dx=[[I]]\\). Wie groß ist die Konsumentenrente \\(KR\\)?",
-                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"],
-                "fehler": ["Nur das Umsatzrechteck \\([[x]]\\cdot[[p]]\\) berechnet","Integralwert und Umsatz addiert","Umsatz und Zahlungsbereitschaft in falscher Reihenfolge subtrahiert"]
+                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[I]]\\) GE","\\([[f3]]\\) GE"],
+                "fehler": ["Nur das Umsatzrechteck \\([[x]]\\cdot[[p]]\\) berechnet","Umsatz nicht abgezogen","Umsatz und Zahlungsbereitschaft in falscher Reihenfolge subtrahiert"]
             },
-            "rechnung": {"r": "I-x*p", "f1": "x*p", "f2": "I+x*p", "f3": "x*p-I"},
+            "rechnung": {"r": "I-x*p", "f1": "x*p", "f3": "x*p-I"},
             "varianten": [
-                {"x": "3", "p": "4", "I": "18", "r": "6", "f1": "12", "f2": "30", "f3": "-6"},
-                {"x": "2", "p": "5", "I": "16", "r": "6", "f1": "10", "f2": "26", "f3": "-6"},
-                {"x": "4", "p": "3", "I": "20", "r": "8", "f1": "12", "f2": "32", "f3": "-8"},
-                {"x": "5", "p": "2", "I": "16", "r": "6", "f1": "10", "f2": "26", "f3": "-6"},
-                {"x": "3", "p": "6", "I": "25", "r": "7", "f1": "18", "f2": "43", "f3": "-7"},
-                {"x": "4", "p": "5", "I": "26", "r": "6", "f1": "20", "f2": "46", "f3": "-6"},
-                {"x": "2", "p": "7", "I": "20", "r": "6", "f1": "14", "f2": "34", "f3": "-6"}
+                {"x": "3", "p": "4", "I": "18", "r": "6", "f1": "12", "f3": "-6"},
+                {"x": "2", "p": "5", "I": "16", "r": "6", "f1": "10", "f3": "-6"},
+                {"x": "4", "p": "3", "I": "20", "r": "8", "f1": "12", "f3": "-8"},
+                {"x": "5", "p": "2", "I": "16", "r": "6", "f1": "10", "f3": "-6"},
+                {"x": "3", "p": "6", "I": "25", "r": "7", "f1": "18", "f3": "-7"},
+                {"x": "4", "p": "5", "I": "26", "r": "6", "f1": "20", "f3": "-6"},
+                {"x": "2", "p": "7", "I": "20", "r": "6", "f1": "14", "f3": "-6"}
             ]
         },
         {

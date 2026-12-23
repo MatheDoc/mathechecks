@@ -4,6 +4,8 @@ Zweites Planspiel, Gebiet Analysis (ökonomische Funktionen, ertragsgesetzliche 
 
 Diese README ist eine Landkarte, keine Nacherzählung des Codes. Bei Umbauten mitpflegen: Phasen, Stellschrauben, Sprungmarken.
 
+Das Spiel wird auf das neue Kapitelmuster umgebaut, hier nichts mehr ausbauen: `docs/plattform/velotec-kapitelplan.md`.
+
 ## Dateien
 
 | Datei | Inhalt |

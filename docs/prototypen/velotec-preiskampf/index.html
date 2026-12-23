@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velotec: Preiskampf · Prototyp</title>
 <link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../velotec-gemeinsam/velotec.css">
 <style>
   :root { --bg: #0d0906; --panel: rgba(30,23,17,.97); --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
     --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
     --rand: rgba(255,220,180,.35); --kopf: #4a3926; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
-  .buero { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1.4fr) minmax(0, 1.05fr); }
-  input.gross { width: 170px; }
-  .akte { background: var(--tief); border: 1px solid var(--border); border-radius: 10px; padding: 8px; line-height: 1.65; font-size: 13.5px; }
-  .gl { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 5px 5px; align-items: center; margin-top: 8px; font-size: 14px; }
 </style>
 </head>
 <body>
 <script src="../kapitel-baustein/kern.js"></script>
 <script src="../kapitel-baustein/kapitel.js"></script>
+<script src="../velotec-gemeinsam/kosten.js"></script>
+<script src="../velotec-gemeinsam/werkzeug.js"></script>
 <script src="logik.js"></script>
 <script>
 'use strict';
 (() => {
-  const K = Kapitel, P = Preiskampf, { zahl, eur, ganz, GROSS } = Kern, { sgn, MODELLE } = P, { set, fit } = K;
-  const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c' };
+  const K = Kapitel, P = Preiskampf, { zahl, eur, ganz, GROSS } = Kern, { MODELLE } = P, { sgn } = Velotec, { set, fit } = K;
+  const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' };
+  const { rechnerkarte, rechner, uebernimm, schritt, achsen, kurve, ablesen } = VeloWerkzeug(F);
 
   /* ================= Bilder: Anhänger, Kulisse ================= */
   /* Anhänger mit Radaufstandspunkt (x, y), Breite etwa 60·s */
@@ -67,31 +67,7 @@
   function rechts(s) {
     return `<div class="panel"><div class="row"><h3>${zweit() ? 'Kosten' : 'Einnahmen und Kosten'}</h3></div><canvas id="bild" class="bild" style="height:200px;margin-top:8px"></canvas>
         <p class="small dim" style="margin-top:6px">${zweit() ? (neuBekannt() ? `<i class="lg e" style="background:${F.kosten}"></i>Kosten neu, gestrichelt vorher` : `<i class="lg e" style="background:${F.kosten}"></i>Kosten vor der Erhöhung`) : `<i class="lg e" style="background:${F.erloes}"></i>Einnahmen bei ${eur(s.p)} je Stück<i class="lg" style="background:${F.kosten}"></i>Kosten`}</p></div>
-      <div class="panel"><div class="row" style="justify-content:space-between"><h3>Rechner</h3><button class="btn ghost klein" data-act="kx" title="Kostenfunktion in den Rechner übernehmen">K(x) übernehmen</button></div>
-        ${K.taschenrechner('z. B. (80-65)*120', { x: true })}
-        <div class="werk"><span class="small">Gleichung lösen</span><div class="gl">${[['a', 'x³ +'], ['b', 'x² +'], ['c', 'x +'], ['d', '= 0']].map(([k, t]) => `${K.rechenfeld(k, `class="ko" aria-label="Zahl vor ${t}"`)}<span>${t}</span>`).join('')}</div><div class="aus" id="aus-g"></div></div></div>`;
-  }
-  function rechner() {
-    const L = ['a', 'b', 'c', 'd'], W = L.map(k => K.feld(k).trim() ? Kern.rechne(K.feld(k)) : 0), leer = L.slice(0, 3).every(k => !K.feld(k).trim());
-    K.el('aus-g').textContent = leer ? '' : W.some(k => k == null) ? 'Eingabe unvollständig' : (L => L.length ? L.map((x, i) => (L.length > 1 ? `x${'₁₂₃'[i]}` : 'x') + ' ≈ ' + K.kurz(x)).join('   ') : 'keine Lösung')(P.loese(...W));
-  }
-  const schritt = v => { const p = 10 ** Math.floor(Math.log10(Math.max(v, 1e-6))), m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
-  /* Achsen mit Gitter; y in Tausend € */
-  function achsen(x, W, H, o) {
-    const L = o.L || 46, R = 14, T = 24, B = 26, X = v => L + (W - L - R) * v / o.xM, Y = v => T + (H - T - B) * (1 - (v - o.lo) / (o.hi - o.lo)), sy = schritt((o.hi - o.lo) / (o.ny || 4)), sx = schritt(o.xM / (o.nx || Math.min(5, (W - L - R) / 62)));
-    x.font = '13px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(255,220,180,.1)'; x.lineWidth = 1; x.textAlign = 'right';
-    for (let v = Math.ceil(o.lo / sy) * sy; v <= o.hi + 1e-6; v += sy) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - R, Y(v)); x.stroke(); x.fillText(zahl(v / 1000, sy < 1000 ? 1 : 0), L - 6, Y(v) + 4); }
-    x.textAlign = 'center'; for (let v = 0; v <= o.xM; v += sx) { x.beginPath(); x.moveTo(X(v), T); x.lineTo(X(v), H - B); x.stroke(); if (X(v) < W - 62) x.fillText(zahl(v), X(v), H - 8); }
-    x.textAlign = 'left'; x.fillText('Tsd. €', 5, 14); x.textAlign = 'right'; x.fillText('Stück', W - 6, H - 8); return { X, Y, L, R, T, B };
-  }
-  const kurve = (x, A, f, xM, col, dash) => { x.strokeStyle = col; x.lineWidth = 2.5; x.setLineDash(dash || []); x.beginPath(); for (let i = 0; i <= 120; i++) x.lineTo(A.X(xM * i / 120), A.Y(f(xM * i / 120))); x.stroke(); x.setLineDash([]); };
-  /* Ablesen mit Maus oder Finger: Linie an der Stelle, Punkte auf den Kurven, Werte in ganzen Tausend. Zum Schätzen, die Fragen verlangen genauere Werte. */
-  function ablesen(x, A, W, H, xM, kurven) {
-    const { maus } = K.S; if (maus == null) return; const st = schritt(xM / 100), v = Math.max(0, Math.min(xM, Math.round((maus - A.L) / (W - A.L - A.R) * xM / st) * st)), px = A.X(v);
-    x.save(); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px, A.T); x.lineTo(px, H - A.B); x.stroke();
-    const z = [[`${zahl(v)} Stück`, F.text]]; kurven.forEach(([name, f, col]) => { const y = A.Y(f(v)); if (y >= A.T && y <= H - A.B) { x.fillStyle = col; x.beginPath(); x.arc(px, y, 4.5, 0, 7); x.fill(); } z.push([`${name}: ${zahl(Math.round(f(v) / 1000), 0)} Tsd. €`, col]); });
-    x.font = '600 13px system-ui'; const w = Math.max(...z.map(l => x.measureText(l[0]).width)) + 16, h = z.length * 18 + 8, bx = px + 10 + w > W ? Math.max(A.L + 1, px - 10 - w) : px + 10, by = bx > px ? H - A.B - h - 6 : A.T;
-    x.fillStyle = 'rgba(12,8,5,.92)'; x.fillRect(bx, by, w, h); x.textAlign = 'left'; z.forEach((l, i) => { x.fillStyle = l[1]; x.fillText(l[0], bx + 8, by + 18 + i * 18); }); x.restore();
+      ${rechnerkarte('<button class="btn ghost klein" data-act="kx" title="Kostenfunktion in den Rechner übernehmen">K(x) übernehmen</button>')}`;
   }
   function maleBild() {
     const c = K.el('bild'), x = fit(c), { s } = K.S, z = zweit(), W = c.clientWidth, H = c.clientHeight, hi = Math.max(s.p * s.cap, s.f.K(s.cap), z ? s.g.K(s.cap) : 0) * 1.04;
@@ -184,7 +160,7 @@
     bild(x, W, H, m) { x.fillStyle = 'rgba(255,200,140,.12)'; x.beginPath(); x.ellipse(W / 2, H - 14, 105, 9, 0, 0, 7); x.fill(); anhaenger(x, W / 2, H - 14, 2.6, m.key, F.akzent); },
     kulisse, links, rechts, rechner, male: maleBild, meldung,
     wertText: q => zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (Math.abs(q.soll - Math.round(q.soll)) > .005 && q.id !== 'term' ? ' (gerundet)' : ''),
-    aktionen: { kx() { K.S.r.t = (neuBekannt() ? K.S.s.g : K.S.s.f).text; const f = K.el('r-t'); f.value = K.S.r.t; f.dispatchEvent(new Event('input', { bubbles: true })); K.el('r-x').focus(); } },
+    aktionen: { kx: () => uebernimm((neuBekannt() ? K.S.s.g : K.S.s.f).text) },
     bilanz(s) {
       const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
       return { titel: `Preiskampf überstanden, mit dem ${m.name}`, name: m.name, knopf: 'Anderes Modell wählen', bild: (x, W, H) => anhaenger(x, 60, H - 4, 1.35, m.key, F.akzent), saetze: [`Mit dem ${a.name} oder dem ${b.name} sieht der Preiskampf anders aus: andere Kosten, andere Lage, andere Entscheidung.`] };

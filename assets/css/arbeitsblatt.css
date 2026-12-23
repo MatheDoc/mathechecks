@@ -389,6 +389,9 @@
     break-inside: avoid;
 }
 
+/* Diagramm zur Abschöpfung (Trainingsaufgabe): Höhe wie die Graphen des Blatts */
+.ab-training-visual[data-typ="market-abschoepfung"] .intro { width: 100%; height: 75mm; }
+
 /* Baumdiagramme (Includes baumdiagramm*.html): HTML-Baum, Größe aus baum.css */
 .ab-inhalt .baum-rahmen { margin: 2mm 0 3mm; break-inside: avoid; }
 

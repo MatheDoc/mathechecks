@@ -52,13 +52,13 @@
             ],
             "fehler": [
                 "Ungleichungsrichtung beim Umstellen vertauscht",
-                "Mit \\(2\\) statt mit \\(18\\) als Grenzwert gerechnet",
+                "\\(6\\) durch \\(3\\) dividiert statt mit \\(3\\) multipliziert",
                 "Grenzwert und Ungleichungsrichtung falsch bestimmt"
             ],
             "vorlage": {
                 "frage": "Für eine Kostenfunktion \\(K_a\\) liefert die Monotoniebedingung \\([[c]]-\\frac{a}{[[d]]}\\leq0\\). Welcher Parameterbereich folgt?",
                 "antworten": ["\\(a\\geq[[g]]\\)","\\(a\\leq[[g]]\\)","\\(a\\geq[[g2]]\\)","\\(a\\leq[[g2]]\\)"],
-                "fehler": ["Ungleichungsrichtung beim Umstellen vertauscht","Mit \\([[g2]]\\) statt mit \\([[g]]\\) als Grenzwert gerechnet","Grenzwert und Ungleichungsrichtung falsch bestimmt"]
+                "fehler": ["Ungleichungsrichtung beim Umstellen vertauscht","\\([[c]]\\) durch \\([[d]]\\) dividiert statt mit \\([[d]]\\) multipliziert","Grenzwert und Ungleichungsrichtung falsch bestimmt"]
             },
             "rechnung": {"g": "c*d", "g2": "c/d"},
             "varianten": [
@@ -95,7 +95,7 @@
             ],
             "fehler": [
                 "Negative Lösung der quadratischen Ungleichung vergessen",
-                "Lösungsmenge einer Ungleichung mit \\(\\geq\\) als Intervall angegeben",
+                "Wie \\(a^2\\leq 16\\) gelöst, also den Bereich zwischen den Grenzen angegeben",
                 "Wurzel nicht gezogen"
             ]
         },

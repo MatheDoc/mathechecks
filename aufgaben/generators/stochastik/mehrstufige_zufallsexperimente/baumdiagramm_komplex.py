@@ -441,7 +441,8 @@ SZENARIEN: list[Szenario] = [
             "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht "
             "ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht "
             "angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer "
-            "Filiale abgeholt (F) oder an den Absender zurückgeschickt (R)."
+            "Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ein Auslandspaket, das nicht "
+            "zugestellt werden konnte, geht immer an den Absender zurück."
         ),
         gesamt="Ausgewertet wurden {N} Pakete.",
         alle_gen="aller Pakete", der_alle="der Pakete",

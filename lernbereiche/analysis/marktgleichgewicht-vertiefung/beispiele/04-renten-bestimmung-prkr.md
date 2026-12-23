@@ -11,6 +11,8 @@ p_A(x)&=0{,}05x^2+x+10.
 \end{align*}
 $$
 
+Dabei ist $x$ die Menge in Mengeneinheiten (ME) und $p$ der Preis in Geldeinheiten pro Mengeneinheit (GE/ME).
+
 Berechne die Konsumenten- und die Produzentenrente und deute die Ergebnisse im Sachzusammenhang.
 
 **Marktgleichgewicht**
@@ -18,8 +20,8 @@ Berechne die Konsumenten- und die Produzentenrente und deute die Ergebnisse im S
 $$
 \begin{align*}
 60e^{-0{,}05x}&=0{,}05x^2+x+10 \quad |\text{ CAS}\\
-x_G&\approx 12{,}97\\
-p_G&=p_N(12{,}97)\approx 31{,}37
+x_G&\approx 12{,}9671\\
+p_G&=p_N(12{,}9671)\approx 31{,}3743
 \end{align*}
 $$
 
@@ -30,7 +32,7 @@ Der Umsatz im Marktgleichgewicht beträgt $x_G\cdot p_G\approx 406{,}83$ GE.
 $$
 \begin{align*}
 KR&=\int_0^{x_G}p_N(x)\,dx-x_G\cdot p_G\\
-  &=\int_0^{12{,}97}60e^{-0{,}05x}\,dx-12{,}97\cdot 31{,}37\\
+  &=\int_0^{12{,}9671}60e^{-0{,}05x}\,dx-12{,}9671\cdot 31{,}3743\\
   &\approx 572{,}51-406{,}83\\
   &=165{,}68
 \end{align*}
@@ -41,13 +43,11 @@ $$
 $$
 \begin{align*}
 PR&=x_G\cdot p_G-\int_0^{x_G}p_A(x)\,dx\\
-  &=12{,}97\cdot 31{,}37-\int_0^{12{,}97}(0{,}05x^2+x+10)\,dx\\
+  &=12{,}9671\cdot 31{,}3743-\int_0^{12{,}9671}(0{,}05x^2+x+10)\,dx\\
   &\approx 406{,}83-250{,}08\\
   &=156{,}75
 \end{align*}
 $$
-
-Die Integrale und Produkte sind mit den ungerundeten Werten von $x_G$ und $p_G$ berechnet.
 
 **Deutung**
 

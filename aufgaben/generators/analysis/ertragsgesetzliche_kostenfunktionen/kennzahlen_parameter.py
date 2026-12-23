@@ -56,7 +56,7 @@ NAMEN = {
     KPU: "die kurzfristige Preisuntergrenze",
     BO: "das Betriebsoptimum",
     LPU: "die langfristige Preisuntergrenze",
-    XW: "die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum",
+    XW: "die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg",
 }
 # Reaktion der Kennzahlen auf einen größeren Parameter
 EINFLUSS = {

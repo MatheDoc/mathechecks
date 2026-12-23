@@ -1,6 +1,6 @@
 <!DOCTYPE html><meta charset="utf-8"><body><script>
 /* Spielt in einem Rahmen von 1366 × 768 ganze Partien durch und misst jeden Bildschirm. Aufruf durch pruefe_bild.py. */
-const kapitel = new URLSearchParams(location.search).get('kapitel'), R = { partien: 0, bilder: 0, max: 0, breit: [], hoch: [], text: [], fehler: [], punkte: {} };
+const Q = new URLSearchParams(location.search), kapitel = Q.get('kapitel'), [teil, teile] = [+Q.get('teil') || 0, +Q.get('teile') || 1], R = { partien: 0, bilder: 0, max: 0, breit: [], hoch: [], text: [], fehler: [], punkte: {} };
 const warte = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   try {
@@ -17,7 +17,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       if (/undefined|NaN|\[object/.test(d.body.innerText)) R.text.push(n); if (d.querySelectorAll('#app .mitte .rede').length > 1) R.fehler.push(n + ': zwei Sprechblasen'); if (d.querySelector('mjx-merror')) R.text.push(n + ': Formel'); };
     await setze(); miss('Start'); const { auswahl, logik } = K.kapitel, faelle = Kern.alleFaelle(logik.FAELLE), N = Math.max(24, 2 * faelle.length);
     /* jeder Fall kommt mindestens zweimal vor: einmal alles richtig, einmal alles falsch, gekauft und schlecht entschieden */
-    for (let i = 0; i < N; i++) {
+    for (let i = teil; i < N; i += teile) {   /* mehrere Fenster teilen sich die Partien */
       const gut = i < N / 2, fall = faelle[i % faelle.length], key = auswahl[(i + (gut ? 0 : 1)) % 3].key, name = [key, ...Object.values(fall), i + 1, gut ? 'gut' : 'schlecht'].join('/'); K.start(key, i + 1, fall); K.render(); await setze();
       for (;;) {
         const { typ, was, e } = K.schritt, n = `${name} ${typ} ${was ?? ''}`, S = K.S;
@@ -32,6 +32,6 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       R.partien++;
     }
   } catch (e) { R.fehler.push(String(e.stack || e)); }
-  fetch('/fertig?' + kapitel, { method: 'POST', body: JSON.stringify(R) });
+  fetch(`/fertig?${kapitel}/${teil}`, { method: 'POST', body: JSON.stringify(R) });
 })();
 </script>

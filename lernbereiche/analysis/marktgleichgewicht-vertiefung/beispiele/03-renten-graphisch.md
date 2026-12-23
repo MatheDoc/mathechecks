@@ -28,16 +28,16 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
    xmin=0
    xmax=16
    ymin=0
-   ymax=32
+   ymax=33
    xdtick=1
-   ydtick=2
+   ydtick=3
 %}
 
 Das Marktgleichgewicht liegt im Schnittpunkt der Graphen bei $(10\mid 15)$, also $x_G=10$ ME und $p_G=15$ GE/ME.
 
 **1. Ausdruck für die Konsumentenrente**
 
-Die Konsumentenrente ist die Zahlungsbereitschaft (Fläche unter $p_N$) minus den Umsatz (Rechteck $x_G\cdot p_G$):
+Die Konsumentenrente ist die Zahlungsbereitschaft (Fläche unter $p_N$) minus Umsatz (Rechteck $x_G\cdot p_G$):
 
 $$
 KR=\int_0^{10}p_N(x)\,dx-10\cdot 15
@@ -55,13 +55,13 @@ $$
 \frac{1}{2}\cdot 10\cdot 15=75 \text{ GE}
 $$
 
-Der Graph von $p_N$ liegt über der schrägen Dreieckskante – in der Mitte bei $x=5$ bei $26{,}25$ statt bei $22{,}5$ –, die Fläche ist also größer. Mit den Höhen $h_0=15$ und $h_m=11{,}25$ ergibt sich
+Der Graph von $p_N$ liegt über der schrägen Dreieckskante – in der Mitte bei $x=5$ bei etwa $26$ statt bei $22{,}5$ –, die Fläche ist also größer. Mit den Höhen $h_0=30-15=15$ an der $p$-Achse und $h_m\approx 26-15=11$ in der Mitte ergibt sich
 
 $$
-KR\approx\frac{10}{4}\left(15+2\cdot 11{,}25\right)\approx 94 \text{ GE}.
+KR\approx\frac{10}{4}\left(15+2\cdot 11\right)=92{,}5 \text{ GE}.
 $$
 
-Die Konsumentenrente beträgt also etwa $94$ GE (exakt $100$ GE).
+Die Konsumentenrente beträgt also etwa $92{,}5$ GE (mit dem Funktionsterm berechnet sind es $100$ GE).
 
 **4. Schätzwert für die Produzentenrente**
 
@@ -73,4 +73,4 @@ $$
 
 **5. Aussage prüfen**
 
-Das Doppelte der Produzentenrente ist $2\cdot 60=120$ GE. Wegen $94<120$ ist die Konsumentenrente nicht mehr als doppelt so groß. Die Aussage ist **falsch**.
+Das Doppelte der Produzentenrente ist $2\cdot 60=120$ GE. Wegen $92{,}5<120$ ist die Konsumentenrente nicht mehr als doppelt so groß. Die Aussage ist **falsch**.

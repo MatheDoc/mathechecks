@@ -1,12 +1,15 @@
 # Baustein für Planspiel-Kapitel
 
-Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen drei Prototypen, die zugleich Vorlagen sind:
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen vier Prototypen, die zugleich Vorlagen sind:
 
 | Kapitel | Ansehen für |
 |---|---|
 | `velotec-preiskampf/` | Kurven, Taschenrechner mit x, Tabelle mit mehreren Größen im Bericht |
+| `velotec-patent/` | Entscheidung mit Rat, der in die Irre führt, Figuren und Diagramm nebeneinander im Lauf, Gegenrechnung in Python |
 | `bude-abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
 | `aussenposten-funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`) |
+
+Die Velotec-Kapitel teilen sich `velotec-gemeinsam/`: Kostenfunktion und Gleichungen (`kosten.js`), Rechnerkarte und Diagramm mit Ablesen (`werkzeug.js`), Aussehen (`velotec.css`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
@@ -165,8 +168,8 @@ Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt 
 
 ## Prüfen
 
-- **Logik:** `pruefe_logik.js` im Kapitel lädt mit `lade(import.meta.url)` aus `pruefe.js` den Kern und die eigene Logik, Vorlage in den Prototypen. Aufruf: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json`. Die Sollwerte danach in Python gegenrechnen.
-- **Oberfläche:** `python kapitel-baustein/pruefe_bild.py [ordner …]` (aus `docs/prototypen/`) spielt jeden Fall mindestens zweimal, einmal alles richtig, einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Ohne Ordner laufen alle Kapitel, zusammen etwa eine halbe Minute.
+- **Logik:** `pruefe_logik.js` im Kapitel lädt mit `lade(import.meta.url)` aus `pruefe.js` den Kern und die eigene Logik (weitere Skripte als zusätzliche Angaben), Vorlage in den Prototypen. Aufruf: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json`. Die Sollwerte danach in Python gegenrechnen.
+- **Oberfläche:** `python kapitel-baustein/pruefe_bild.py [ordner …]` (aus `docs/prototypen/`) spielt jeden Fall mindestens zweimal, einmal alles richtig, einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Ein einzelnes Kapitel verteilt sich auf drei Fenster. Ohne Ordner laufen alle Kapitel gleichzeitig, je eines pro Fenster.
 - **Aufnahmen:** `python kapitel-baustein/pruefe_bild.py --bilder ziel ordner`
 - **Einzelne Stelle:** `index.html?seed=7&wahl=<key>&<merkmal>=<wert>#schritt=5`. Merkmale sind die Namen aus `FAELLE`. Schritte zählen ab 0, eine Entscheidung und ihr Lauf sind je einer. `&fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht, `&gelesen` überspringt die Meldung.
 

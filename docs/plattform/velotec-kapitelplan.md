@@ -1,0 +1,64 @@
+# Kapitelplan Velotec (Umbau auf das Kapitelmuster)
+
+Stand 2026-12-23, im Gespräch mit dem Autor entwickelt. Gilt für den Umbau von `planspiele/velotec/`; bis dahin bleibt das alte Spiel mit neun Kapiteln und 26 Quartalen online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Der Autor versteht seine Bemerkungen als Hinweise, nicht als endgültige Festlegungen: Wer beim Bauen etwas Besseres findet, schlägt es vor.
+
+OF = `analysis__ganzrationale-oekonomische-funktionen__NN`, EK = `analysis__ertragsgesetzliche-kostenfunktionen__NN`, PLZ = `analysis__produktlebenszyklus__NN`, MGG/MGV = `analysis__marktgleichgewicht-grundlagen__NN` bzw. `-vertiefung__NN`.
+
+## Zwei Planspiele, neun Kapitel, je zwei Entscheidungen
+
+| Spiel | Stufe | Kapitel | Entscheidung 1 | Ereignis → Entscheidung 2 | Checks |
+|---|---|---|---|---|---|
+| **1** (ohne Integralrechnung) | Werkstatt | Lehrjahr | Stückzahl aus Erlös- und Kostenkurve ablesen | nur noch das Blatt mit Grenz- und Stückkosten → ein Kunde zahlt einen Sonderpreis: wie viele zusätzlich zum festen Auftrag, oder keinen? | OF 02, 03; EK 03 |
+| | | Preiskampf (Prototyp fertig) | Stückzahl oder Stillstand | Miete oder Material teurer → Mindestpreis vor dem Umschlag | OF 04; EK 04 |
+| | Betrieb | Das Patent (Prototyp gebaut, Sichtung offen) | Preis setzen | Miete, Material oder Nachfrage ändert sich → neuer Preis, oder bleibt er? | OF 01, 04, 05 |
+| | | Aluminium | Bis zu welchem Aluminiumpreis selbst fertigen? Lauf über zwölf Wochen | ein Konkurrent unterbietet → wie weit modernisieren, oder gar nicht? | OF 06; EK 06 |
+| **2** (mit Integralrechnung ab Kapitel 2) | Fabrik | Markteinführung | Sonderschicht terminieren, nur mit dem Graphen von $a'$ | Terme liegen vor → Kapazität der Linie | PLZ 01, 02, 03 |
+| | | Die letzte Auflage | Kupplungen für die ersten Monate, am Graphen geschätzt | Zulieferer steigt aus → Schlussauflage berechnen | PLZ 04, 05 |
+| | Konzern | Der Marktpreis | Katalogpreis setzen | Preisdeckel → Importmenge; liegt er über dem Gleichgewichtspreis, ist 0 richtig | MGG 03; MGV 01, 02 |
+| | | Sonderedition | Pauschale für die Händler (Konsumentenrente) | neues Modell → Edition auflegen, und zu welchem Preis? | MGV 03, 04, 05 |
+| | | Kunststoff | Kunststoffpreis per Sammeleinkauf senken, oder reicht der heutige? | neuer Kunststoffpreis angekündigt → Mindestpreis für einen Jahresvertrag, dann Umschlag | MGV 06 |
+
+Gewinnmaximale Menge: abgelesen im Lehrjahr, berechnet im Preiskampf. Gewinnmaximaler Preis: beide Entscheidungen im Patent. Beides hält der Autor für unverzichtbar.
+
+## Gegenüber dem alten Spiel
+
+- **Polypol entfällt:** steckt in Entscheidung 1 des Preiskampfs. Die Gewinnschwelle wandert als große Frage ins Patent.
+- **Lehrjahr, Quartal 3 entfällt:** nahm den Preiskampf vorweg. Die Preisuntergrenzen bleiben Ablesefragen.
+- **Kampagne** geht als Ereignis „Nachfrage“ im Patent auf, **Zusatzschicht** entfällt (gleiche Idee wie „selbst fertigen“).
+- **Drei Regionen** wird zur Schätzfrage der Sonderedition bei ausgefallenem Rechner (MGV 03).
+- **Limit im Kunststoff** entfällt, diese Entscheidungsform gehört nur noch Aluminium. Der Umschlag kommt nur im Preiskampf und im Kunststoff vor.
+- **Ohne Kapitel** bleiben EK 01, 02, 05 (Verlauf prüfen, Funktion aufstellen): als Spielzug schwach.
+
+## Festlegungen
+
+- **Zwei unabhängige Spiele in derselben Firma.** Ein ganz anderes Setting für Lebenszyklus und Marktgleichgewicht wurde erwogen, bringt aber wohl keinen Mehrwert; Helme sind schon das Leitszenario im Skript. Spiel 2 setzt kein Wissen aus Spiel 1 voraus: zwei Sätze stellen die Firma vor, Kette, Punktestand, Farben und Kulissen sind eigene.
+- **Stufen erzählen das Wachstum der Firma:** Werkstatt, Betrieb, Fabrik, Konzern.
+- **Schlösser** (Autor): durchgehende Kette je Spiel. Das nächste Kapitel öffnet, wenn das vorige abgeschlossen ist, die nächste Stufe nach dem letzten Kapitel der vorigen. Abgeschlossen heißt: Bilanz erreicht, egal mit wie vielen Punkten. Wegen Tipp und Beratung bleibt niemand hängen.
+- **€ und Stück** statt GE und ME; bei Helmen vorgeschlagen Tausend Stück, sonst werden die Exponenten unhandlich.
+- **Auswahl am Anfang:** Stufe Werkstatt die drei Anhänger des Preiskampfs, Konzern Stadt-, Kinder- und Rennradhelm. Betrieb: siehe Auftrag zum Patent. Fabrik: offen.
+
+## e-Funktionen (Spiel 2)
+
+Sie sollen vorkommen (Autor). Ein Integralwerkzeug und ein numerischer Gleichungslöser werden voraussichtlich nicht gebraucht:
+
+| Gesucht | Weg |
+|---|---|
+| Funktionswert | mit dem Zeiger am Graphen ablesen oder einsetzen |
+| Extrem- und Wendepunkte | Ableitung ist gegeben, Satz vom Nullprodukt, Polynomrechner für die Klammer |
+| Absatz, Renten | Stammfunktion ist gegeben, Grenzen einsetzen |
+| Marktgleichgewicht | ablesen, oder beide Funktionen mit demselben Exponenten ($e^{-kx}$ zusammenfassen, dann $\ln$) |
+
+- **Sonderedition, Entscheidung 2:** Preis-Nachfrage-Funktion immer quadratisch (Autor). Mit $e$-Funktion bliebe nach dem Ableiten von $x\cdot(p_N(x)-p_G)$ eine Konstante neben dem $e$-Term stehen, das Nullprodukt hilft dann nicht. Bei der Pauschale (Entscheidung 1, anderer Markt) darf sie vorkommen.
+- Der Polynomrechner bis Grad 3 steht in `docs/prototypen/velotec-gemeinsam/` (`rechner` in `werkzeug.js`). Der Taschenrechner im Baustein (`Kern.rechne`) kennt $e$ und $\ln$ noch nicht.
+
+## Reihenfolge
+
+1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`docs/prototypen/velotec-patent/`), Sichtung offen. Gemeinsame Teile mit dem Preiskampf liegen in `docs/prototypen/velotec-gemeinsam/`.
+2. Lehrjahr und Aluminium, damit ist Spiel 1 vollständig.
+3. Umzug nach `planspiele/` mit Anbindung an `kasse.js` (Punkte statt GE, neue Regel für „abgeschlossen“; vorhandene `key` nicht umdeuten).
+4. Spiel 2.
+
+## Offen
+
+- Namen der Spiele. Vorschlag: „Velotec: Gründerjahre“ und „Velotec: Großserie“, ohne Nummern, damit niemand glaubt, erst Teil 1 spielen zu müssen.
+- Falls gekürzt werden soll: zuerst Kunststoff (dann fehlt MGV 06).
