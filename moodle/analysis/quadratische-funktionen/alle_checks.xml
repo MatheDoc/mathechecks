@@ -52,7 +52,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>linear</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>erste Differenzen nicht konstant, daher linear ausgeschlossen, aber nicht weiter geprüft</p>]]></text>
+        <text><![CDATA[<p>gleichmäßig wachsende erste Differenzen mit konstanten verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -661,7 +661,60 @@
       <text>analysis__quadratische-funktionen__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welchen Scheitel hat die Parabel zu \(f(x)=(x-2)^2-3\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Parabel ist breiter als die Normalparabel?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(f(x)=-0{,}5x^2\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=-2x^2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\(-2\) statt des Betrags \(2\) mit \(1\) verglichen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=3x^2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Ein großer Öffnungsfaktor wurde als breite Parabel gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=x^2-3\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Die Verschiebung nach unten wurde als Verbreiterung gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__02-04</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Welchen Scheitelpunkt hat die Parabel zu \(f(x)=(x-2)^2-3\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -705,60 +758,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(S(-3\mid 2)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koordinaten des Scheitels vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__02-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welchen Scheitel hat die Parabel zu \(f(x)=-2(x+1)^2+4\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(S(-1\mid 4)\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(1\mid 4)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(-1\mid -4)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Das negative \(a\) wurde fälschlich auf die Scheitelhöhe übertragen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(4\mid -1)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Koordinaten des Scheitels vertauscht</p>]]></text>
+        <text><![CDATA[<p>Koordinaten des Scheitelpunkts vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -873,7 +873,7 @@
       <text>analysis__quadratische-funktionen__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat den Scheitel \(S(1\mid -2)\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat den Scheitelpunkt \(S(1\mid -2)\). Welche Gleichung passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1090,7 +1090,7 @@
       <text>analysis__quadratische-funktionen__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(2\mid -1)\) und den Öffnungsfaktor \(a=1\). Welche Scheitelpunktform passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(2\mid -1)\) und den Öffnungsfaktor \(a=1\). Welche Scheitelpunktform passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1143,7 +1143,7 @@
       <text>analysis__quadratische-funktionen__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(-1\mid 3)\) und den Öffnungsfaktor \(a=-1\). Welche Scheitelpunktform passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(-1\mid 3)\) und den Öffnungsfaktor \(a=-1\). Welche Scheitelpunktform passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1302,7 +1302,7 @@
       <text>analysis__quadratische-funktionen__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph hat den Scheitel \(S(3\mid 2)\). Welcher Ansatz ist richtig, solange \(a\) noch unbekannt ist?</p>]]></text>
+      <text><![CDATA[<p>Ein Graph hat den Scheitelpunkt \(S(3\mid 2)\). Welcher Ansatz ist richtig, solange \(a\) noch unbekannt ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1340,7 +1340,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=a(x-2)^2+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koordinaten des Scheitels vertauscht</p>]]></text>
+        <text><![CDATA[<p>Koordinaten des Scheitelpunkts vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1355,7 +1355,7 @@
       <text>analysis__quadratische-funktionen__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(1\mid 2)\) und geht durch \((2\mid 3)\). Welche Gleichung bestimmt \(a\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(1\mid 2)\) und geht durch \((2\mid 3)\). Welche Gleichung liefert \(a\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1408,7 +1408,7 @@
       <text>analysis__quadratische-funktionen__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(0\mid 1)\) und geht durch \((1\mid -1)\). Wie groß ist \(a\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(0\mid 1)\) und geht durch \((1\mid -1)\). Wie groß ist \(a\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1567,7 +1567,7 @@
       <text>analysis__quadratische-funktionen__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(2\mid 0)\) und geht durch \((3\mid 2)\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(2\mid 0)\) und geht durch \((3\mid 2)\). Welche Gleichung passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1784,7 +1784,7 @@
       <text>analysis__quadratische-funktionen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=-x^2+4\): Welcher Tabellenwert gehört zu \(x=2\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(f(x)=-x^2+4\): Welcher Tabellenwert gehört zu \(x=-2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1808,27 +1808,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(2)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(-2)=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(2)=8\)</p>]]></text>
+      <text><![CDATA[<p>\(f(-2)=8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minus vor dem Quadrat als Plus gelesen</p>]]></text>
+        <text><![CDATA[<p>\(-(-2)^2\) fälschlich als \(+4\) berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(2)=-8\)</p>]]></text>
+      <text><![CDATA[<p>\(f(-2)=-8\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Den Summanden \(4\) fälschlich subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(2)=2\)</p>]]></text>
+      <text><![CDATA[<p>\(f(-2)=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(2^2\) fälschlich als \(2\) berechnet</p>]]></text>
+        <text><![CDATA[<p>\((-2)^2\) fälschlich als \(2\) berechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1934,7 +1934,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(-3)=7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>An der \(y\)-Achse statt an \(x=1\) gespiegelt</p>]]></text>
+        <text><![CDATA[<p>Den Abstand \(2\) zur falschen Seite abgetragen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2160,7 +2160,7 @@
       <text>analysis__quadratische-funktionen__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Auf welche Form muss eine quadratische Gleichung vor der Anwendung der \(p\)-\(q\)-Formel gebracht werden?</p>]]></text>
+      <text><![CDATA[<p>Auf welche Form muss eine quadratische Gleichung vor der Anwendung der pq-Formel gebracht werden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2213,7 +2213,7 @@
       <text>analysis__quadratische-funktionen__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie wird \(2x^2+4x-6=0\) für die \(p\)-\(q\)-Formel normiert?</p>]]></text>
+      <text><![CDATA[<p>Wie wird \(2x^2+4x-6=0\) für die pq-Formel normiert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2266,7 +2266,7 @@
       <text>analysis__quadratische-funktionen__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die normierte Form von \(-2x^2+8x+10=0\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die normierte Form von \(-3x^2+6x+12=0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2290,27 +2290,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x^2-4x-5=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2-2x-4=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2+8x+10=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+6x+12=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor \(-2\) einfach weggelassen</p>]]></text>
+        <text><![CDATA[<p>Den Faktor \(-3\) einfach weggelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2+4x+5=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+2x+4=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>beim Teilen durch \(-2\) die Vorzeichen nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>Beim Teilen durch \(-3\) die Vorzeichen nicht umgekehrt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2-4x+10=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2-2x+12=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur das \(x\)-Glied geteilt</p>]]></text>
+        <text><![CDATA[<p>Den konstanten Term nicht durch \(-3\) geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2319,7 +2319,7 @@
       <text>analysis__quadratische-funktionen__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche \(p\)-\(q\)-Formel ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Welche pq-Formel ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2372,7 +2372,7 @@
       <text>analysis__quadratische-funktionen__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die Diskriminante bei der \(p\)-\(q\)-Formel?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Diskriminante bei der pq-Formel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2425,7 +2425,7 @@
       <text>analysis__quadratische-funktionen__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=9\). Wie viele verschiedene reelle Nullstellen hat sie?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist die Diskriminante \(D\) der Gleichung \(x^2+6x-7=0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2449,27 +2449,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>zwei</p>]]></text>
+      <text><![CDATA[<p>\(D=16\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine</p>]]></text>
+      <text><![CDATA[<p>\(D=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine positive Diskriminante wurde mit dem Fall \(D=0\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen von \(q\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>keine</p>]]></text>
+      <text><![CDATA[<p>\(D=43\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine positive Diskriminante wurde als Fall ohne reelle Nullstellen gedeutet</p>]]></text>
+        <text><![CDATA[<p>Die Halbierung von \(p\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>neun</p>]]></text>
+      <text><![CDATA[<p>\(D=10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Wert der Diskriminante mit der Anzahl der Nullstellen verwechselt</p>]]></text>
+        <text><![CDATA[<p>\(\frac{p}{2}\) nicht quadriert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2478,7 +2478,7 @@
       <text>analysis__quadratische-funktionen__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=0\). Wie viele verschiedene reelle Nullstellen hat sie?</p>]]></text>
+      <text><![CDATA[<p>Bei einer quadratischen Funktion \(f\) ergibt sich für \(f(x)=0\) die Diskriminante \(D=0\). Wie viele Nullstellen hat \(f\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2531,7 +2531,7 @@
       <text>analysis__quadratische-funktionen__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=-4\). Wie viele reelle Nullstellen hat sie?</p>]]></text>
+      <text><![CDATA[<p>Bei einer quadratischen Funktion \(f\) ergibt sich für \(f(x)=0\) die Diskriminante \(D=-4\). Wie viele Nullstellen hat \(f\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2584,7 +2584,7 @@
       <text>analysis__quadratische-funktionen__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(x^2-2x-3=0\) wurde \(D=4\) berechnet. Welcher nächste Ausdruck ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Für \(x^2-2x-3=0\) wurde \(D=4\) berechnet. Wie geht die Rechnung richtig weiter?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>analysis__quadratische-funktionen__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt bereits \(x_{1{,}2}=2\pm3\). Welche Nullstellen folgen?</p>]]></text>
+      <text><![CDATA[<p>Es gilt bereits \(x_{1{,}2}=1\pm4\). Welche Nullstellen folgen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2661,25 +2661,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=5\) und \(x_2=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=5\) und \(x_2=-3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=6\) und \(x_2=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4\) und \(x_2=-3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beim Plusfall fälschlich multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=5\) und \(x_2=1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=5\) und \(x_2=3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beim Minusfall das negative Ergebnis als positiv notiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=2\) und \(x_2=3\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=1\) und \(x_2=4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die beiden Zahlen ohne Plus- und Minusrechnung übernommen</p>]]></text>
       </feedback>
@@ -2748,7 +2748,7 @@
       <text>analysis__quadratische-funktionen__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=4(x+1)(x-5)\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=4(x+3)(x-1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2772,27 +2772,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=5\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=1\) und \(x_2=-5\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=4\) und \(x_2=5\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4\) und \(x_2=1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorfaktor \(4\) fälschlich als erste Nullstelle verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Vorfaktor \(4\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \(5\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Der Vorfaktor \(4\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \(1\) übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2801,7 +2801,7 @@
       <text>analysis__quadratische-funktionen__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstelle gehört zum Faktor \(x+7\)?</p>]]></text>
+      <text><![CDATA[<p>Bei welcher Funktion ist die pq-Formel der schnellste Weg zu den Nullstellen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2825,27 +2825,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-7\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2+6x-2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=7\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3x^2+11x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Fehlendes Absolutglied nicht erkannt: \(x\) ausklammern ist schneller</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=4x^2-28\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Variable fälschlich direkt null gesetzt</p>]]></text>
+        <text><![CDATA[<p>Fehlendes \(x\)-Glied nicht erkannt: nach \(x^2\) auflösen ist schneller</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=0{,}5(x-7)^2-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten von \(x\) statt konstanten Term betrachtet</p>]]></text>
+        <text><![CDATA[<p>Scheitelpunktform nicht genutzt: nach dem Quadrat auflösen ist schneller</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3037,25 +3037,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=5\) und \(x_2=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-3\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Verschiebung \(d=2\) nach dem Wurzelziehen nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=11\) und \(x_2=-7\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-7\) und \(x_2=11\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nicht die Wurzel aus \(9\), sondern \(9\) addiert und subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=5\) und \(x_2=1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=1\) und \(x_2=5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beim kleineren Wert \(2-3\) das Vorzeichen falsch berechnet</p>]]></text>
       </feedback>
@@ -3151,19 +3151,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle \(x=0\) beim Ausklammern verloren</p>]]></text>
+        <text><![CDATA[<p>Durch \(x\) geteilt und dabei die Nullstelle \(0\) verloren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_1=0\) und \(x_2=6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur \(x\), nicht \(2x\) ausgeklammert</p>]]></text>
+        <text><![CDATA[<p>Beim Auflösen nicht durch \(2\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_1=0\) und \(x_2=-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenfehler</p>]]></text>
+        <text><![CDATA[<p>Beim Auflösen der Klammer das Vorzeichen nicht gewechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3204,7 +3204,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>negative Lösung vergessen</p>]]></text>
+        <text><![CDATA[<p>Negative Lösung vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -3283,7 +3283,7 @@
       <text>analysis__quadratische-funktionen__07-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=2x^2-1\). Wie groß ist \(f(2)\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=(x-3)^2+2\). Für welche \(x\) gilt \(f(x)=2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3307,27 +3307,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(7\)</p>]]></text>
+      <text><![CDATA[<p>Nur \(x=3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(x=1\) oder \(x=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zuerst \(2\cdot2-1\) gerechnet und das Quadrat übersehen</p>]]></text>
+        <text><![CDATA[<p>Beim Umstellen \(2\) addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(15\)</p>]]></text>
+      <text><![CDATA[<p>Nur \(x=-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den gesamten Term \(2\cdot2\) quadriert und danach \(1\) abgezogen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen in der Klammer direkt übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>für kein \(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term \(-1\) nicht berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Aus \((x-3)^2=0\) geschlossen, dass es keine Lösung gibt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3474,13 +3474,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=-1\) oder \(x=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Umstellen \(-4\) nicht auf die andere Seite gebracht</p>]]></text>
+        <text><![CDATA[<p>Beim Umstellen \(4\) subtrahiert statt addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-9\) oder \(x=9\)</p>]]></text>
+      <text><![CDATA[<p>\(x=-2\) oder \(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht die Wurzel aus \(9\), sondern \(9\) verwendet</p>]]></text>
+        <text><![CDATA[<p>Nullstellen berechnet, den Funktionswert \(5\) nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -3539,7 +3539,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(-3\) und \(1\) falsch verrechnet</p>]]></text>
+        <text><![CDATA[<p>\(x^2=-4\) wie eine lineare Gleichung behandelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3692,7 +3692,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>auf dem Graphen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen von \(-x^2\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Punktprobe nicht durchgeführt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -3809,7 +3809,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(0)=g(0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die y-Achsenabschnitte statt gleicher Funktionswerte verglichen</p>]]></text>
+        <text><![CDATA[<p>Nur die \(y\)-Achsenabschnitte statt gleicher Funktionswerte verglichen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3818,7 +3818,7 @@
       <text>analysis__quadratische-funktionen__08-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2\) und \(g(x)=x+2\). Welche Gleichung liefert die x-Koordinaten der Schnittpunkte?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2\) und \(g(x)=x+2\). Welche Gleichung liefert die \(x\)-Koordinaten der Schnittpunkte?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3977,7 +3977,7 @@
       <text>analysis__quadratische-funktionen__08-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für einen Schnittpunkt von \(f(x)=x^2\) und \(g(x)=x+2\) gilt \(x=2\). Wie groß ist die y-Koordinate?</p>]]></text>
+      <text><![CDATA[<p>Für einen Schnittpunkt der Graphen von \(f(x)=x^2\) und \(g(x)=x+2\) gilt \(x=2\). Wie groß ist die \(y\)-Koordinate des Schnittpunkts?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4009,13 +4009,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(y=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate direkt als y-Koordinate übernommen</p>]]></text>
+        <text><![CDATA[<p>\(x\)-Koordinate direkt als \(y\)-Koordinate übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(y=6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zum Funktionswert \(f(2)=4\) fälschlich die x-Koordinate \(2\) addiert</p>]]></text>
+        <text><![CDATA[<p>Zum Funktionswert \(f(2)=4\) fälschlich die \(x\)-Koordinate \(2\) addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -4030,7 +4030,7 @@
       <text>analysis__quadratische-funktionen__08-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2-1\) und \(g(x)=3\). Welche Gleichung bestimmt die x-Koordinaten der Schnittpunkte?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2+3x\) und \(g(x)=x^2+x+4\). Welche Gleichung entsteht nach dem Gleichsetzen und Zusammenfassen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4054,27 +4054,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x^2-1=3\)</p>]]></text>
+      <text><![CDATA[<p>\(2x-4=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2-1=0\)</p>]]></text>
+      <text><![CDATA[<p>\(2x+4=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen der Parabel statt Schnittpunkte mit \(g\) gesucht</p>]]></text>
+        <text><![CDATA[<p>Konstanten Term beim Herüberbringen mit falschem Vorzeichen übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2=3x\)</p>]]></text>
+      <text><![CDATA[<p>\(4x-4=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstante Funktion \(g(x)=3\) fälschlich als \(g(x)=3x\) gelesen</p>]]></text>
+        <text><![CDATA[<p>Linearen Term beim Herüberbringen mit falschem Vorzeichen übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2+1=3\)</p>]]></text>
+      <text><![CDATA[<p>\(2x^2+4x+4=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des konstanten Terms von \(f\) verändert</p>]]></text>
+        <text><![CDATA[<p>Terme der rechten Seite addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4083,7 +4083,7 @@
       <text>analysis__quadratische-funktionen__08-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche x-Koordinaten erfüllen \(x^2-1=3\)?</p>]]></text>
+      <text><![CDATA[<p>Welche \(x\)-Koordinaten erfüllen \(x^2-1=3\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4136,7 +4136,7 @@
       <text>analysis__quadratische-funktionen__08-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x=-1\). Es gilt \(g(x)=2x+3\). Wie groß ist die y-Koordinate?</p>]]></text>
+      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x=-1\). Es gilt \(g(x)=2x+3\). Wie groß ist die \(y\)-Koordinate des Schnittpunkts?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4174,13 +4174,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(y=-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate direkt als y-Koordinate übernommen</p>]]></text>
+        <text><![CDATA[<p>\(x\)-Koordinate direkt als \(y\)-Koordinate übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(y=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den y-Achsenabschnitt angegeben</p>]]></text>
+        <text><![CDATA[<p>Nur den \(y\)-Achsenabschnitt angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4189,7 +4189,7 @@
       <text>analysis__quadratische-funktionen__08-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2+1\) und \(g(x)=2x\). Welche Gleichung entsteht nach dem Gleichsetzen?</p>]]></text>
+      <text><![CDATA[<p>Gleichsetzen von \(f(x)\) und \(g(x)\) führt auf \(x^2-2x+1=0\). Wie viele Schnittpunkte haben die Graphen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4213,27 +4213,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x^2+1=2x\)</p>]]></text>
+      <text><![CDATA[<p>Genau einen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2+1=0\)</p>]]></text>
+      <text><![CDATA[<p>Zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen von \(f\) statt Schnittpunkte gesucht</p>]]></text>
+        <text><![CDATA[<p>Das \(\pm\) der pq-Formel immer als zwei Lösungen gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2=2x+1\)</p>]]></text>
+      <text><![CDATA[<p>Keinen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term beim Verschieben auf die rechte Seite mit falschem Vorzeichen übernommen</p>]]></text>
+        <text><![CDATA[<p>Aus \(D=0\) geschlossen, dass es keine Lösung gibt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x+1=2x\)</p>]]></text>
+      <text><![CDATA[<p>Unendlich viele</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadrat im Funktionsterm von \(f\) verloren</p>]]></text>
+        <text><![CDATA[<p>Mit dem Fall identischer Graphen verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4300,7 +4300,7 @@
       <text>analysis__quadratische-funktionen__09-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In welcher Form liegt \(f(x)=2(x-3)^2+1\) vor?</p>]]></text>
+      <text><![CDATA[<p>An welcher Stelle liegt der Scheitelpunkt von \(f(x)=3x^2+12x+5\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4324,27 +4324,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Scheitelpunktform</p>]]></text>
+      <text><![CDATA[<p>\(-2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Normalform</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Klammerform mit einem Quadrat als Normalform eingeordnet</p>]]></text>
+        <text><![CDATA[<p>Das Minuszeichen in \(-\frac{b}{2a}\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>faktorisierte Form</p>]]></text>
+      <text><![CDATA[<p>\(-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Scheitelpunktform mit der Produktform aus Linearfaktoren verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nur durch \(a\) statt durch \(2a\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>lineare Form</p>]]></text>
+      <text><![CDATA[<p>\(-12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine quadratische Funktion fälschlich als lineare Funktion eingeordnet</p>]]></text>
+        <text><![CDATA[<p>Nur \(-b\) gebildet, ohne durch \(2a\) zu teilen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4395,7 +4395,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Potenzform einer linearen Funktion</p>]]></text>
+      <text><![CDATA[<p>lineare Form</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Das Produkt zweier Linearfaktoren fälschlich als lineare Funktion eingeordnet</p>]]></text>
       </feedback>
@@ -4436,7 +4436,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nullprodukt</p>]]></text>
+      <text><![CDATA[<p>Satz vom Nullprodukt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Eine Methode zum Bestimmen von Nullstellen statt zum Bilden der Scheitelpunktform gewählt</p>]]></text>
       </feedback>
@@ -4448,9 +4448,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>lineare Regression</p>]]></text>
+      <text><![CDATA[<p>Ausmultiplizieren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ein statistisches Verfahren statt einer algebraischen Umformung gewählt</p>]]></text>
+        <text><![CDATA[<p>Den Weg zur Normalform statt zur Scheitelpunktform gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4459,7 +4459,7 @@
       <text>analysis__quadratische-funktionen__09-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Methode führt von einer Scheitelpunktform zur Normalform?</p>]]></text>
+      <text><![CDATA[<p>Welche Scheitelpunktform gehört zu \(f(x)=3(x^2+2x+1-1)+5\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4483,27 +4483,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Klammer ausmultiplizieren und zusammenfassen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3(x+1)^2+2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nullstellen mit der p-q-Formel berechnen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3(x+1)^2+4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Nullstellenmethode statt der direkten Formumwandlung gewählt</p>]]></text>
+        <text><![CDATA[<p>Die \(-1\) aus der Klammer gezogen, ohne sie mit \(3\) zu multiplizieren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Den Funktionsterm gleich null setzen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3(x+1)^2+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur eine Gleichung für Nullstellen aufgestellt, ohne die Form umzuwandeln</p>]]></text>
+        <text><![CDATA[<p>Die abgezogene \(1\) beim Zusammenfassen weggelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur den Scheitelpunkt in die Normalform einsetzen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3(x-1)^2+2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Angenommen, der Scheitelpunkt allein lege alle Koeffizienten der Normalform fest</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen in der binomischen Klammer vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4512,7 +4512,7 @@
       <text>analysis__quadratische-funktionen__09-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Normalform gehört zu \(f(x)=(x-2)^2+1\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Normalform gehört zu \(f(x)=(x-4)^2+1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4536,25 +4536,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2-4x+5\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2-8x+17\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2-4x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2-8x+15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Ausmultiplizieren den konstanten Term \(4\) fälschlich um \(1\) vermindert</p>]]></text>
+        <text><![CDATA[<p>Beim Ausmultiplizieren den konstanten Term \(16\) fälschlich um \(1\) vermindert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2-2x+5\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2-4x+17\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den mittleren Term von \((x-2)^2\) als \(-2x\) statt \(-4x\) gebildet</p>]]></text>
+        <text><![CDATA[<p>Den mittleren Term von \((x-4)^2\) als \(-4x\) statt \(-8x\) gebildet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2+4x+5\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2+8x+17\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht</p>]]></text>
       </feedback>
@@ -4777,7 +4777,7 @@
       <text>analysis__quadratische-funktionen__09-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wann lässt sich eine quadratische Normalform über reelle Nullstellen faktorisieren?</p>]]></text>
+      <text><![CDATA[<p>Wann hat eine quadratische Funktion eine faktorisierte Form?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4801,25 +4801,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wenn sie mindestens eine reelle Nullstelle besitzt.</p>]]></text>
+      <text><![CDATA[<p>Wenn sie mindestens eine reelle Nullstelle hat.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur wenn ihr Scheitel auf der y-Achse liegt.</p>]]></text>
+      <text><![CDATA[<p>Nur wenn der Scheitelpunkt auf der y-Achse liegt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Faktorisierbarkeit fälschlich an die Lage der Symmetrieachse gebunden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur wenn der Leitkoeffizient \(1\) ist.</p>]]></text>
+      <text><![CDATA[<p>Nur wenn der Öffnungsfaktor \(1\) ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen beliebigen Leitkoeffizienten in der faktorisierten Form ausgeschlossen</p>]]></text>
+        <text><![CDATA[<p>Einen von \(1\) verschiedenen Öffnungsfaktor in der faktorisierten Form ausgeschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wenn sie nach oben geöffnet ist.</p>]]></text>
+      <text><![CDATA[<p>Wenn ihr Graph nach oben geöffnet ist.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Faktorisierbarkeit fälschlich an die Öffnungsrichtung gebunden</p>]]></text>
       </feedback>
@@ -4835,7 +4835,7 @@
       <text>analysis__quadratische-funktionen__10-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind der Scheitel \(S(2\mid3)\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind der Scheitelpunkt \(S(2\mid3)\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4994,7 +4994,7 @@
       <text>analysis__quadratische-funktionen__10-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Scheitel ist \(S(-2\mid5)\). Welcher Scheitelpunktansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Der Scheitelpunkt ist \(S(-2\mid5)\). Welcher Scheitelpunktansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5047,7 +5047,7 @@
       <text>analysis__quadratische-funktionen__10-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=a(x-1)^2+3\) liegt \(P(0\mid7)\) auf dem Graphen. Welche Gleichung entsteht durch Einsetzen?</p>]]></text>
+      <text><![CDATA[<p>Aus zwei Punkten folgen \(\mathrm{I}\): \(49a-7b+c=33\) und \(\mathrm{II}\): \(100a+10b+c=46\). Welche Gleichung ergibt \({\mathrm{II}-\mathrm{I}}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5071,27 +5071,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(7=a+3\)</p>]]></text>
+      <text><![CDATA[<p>\(51a+17b=13\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0=a(7-1)^2+3\)</p>]]></text>
+      <text><![CDATA[<p>\(51a+3b=13\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x- und y-Koordinate des Punktes beim Einsetzen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Minus vor \(7b\) beim Abziehen nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7=a+1\)</p>]]></text>
+      <text><![CDATA[<p>\(51a+17b=79\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Verschiebungsterm außerhalb der Klammer mit dem falschen Wert eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Rechte Seiten addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3=a+7\)</p>]]></text>
+      <text><![CDATA[<p>\(51a+17b+c=13\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert und konstanten Term vertauscht</p>]]></text>
+        <text><![CDATA[<p>\(c\) nicht mit abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5132,7 +5132,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden Seiten addiert statt \(3\) zu subtrahieren</p>]]></text>
+        <text><![CDATA[<p>\(3\) addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -5144,7 +5144,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Funktionswert direkt als Streckfaktor übernommen</p>]]></text>
+        <text><![CDATA[<p>Den Funktionswert direkt als Öffnungsfaktor übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5206,7 +5206,7 @@
       <text>analysis__quadratische-funktionen__10-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Punkt \(P(2\mid5)\) liegt auf \(f(x)=ax^2+bx+c\). Welche Bedingung folgt?</p>]]></text>
+      <text><![CDATA[<p>Der Punkt \(P(3\mid5)\) liegt auf \(f(x)=ax^2+bx+c\). Welche Bedingung folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5230,25 +5230,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4a+2b+c=5\)</p>]]></text>
+      <text><![CDATA[<p>\(9a+3b+c=5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2a+2b+c=5\)</p>]]></text>
+      <text><![CDATA[<p>\(3a+3b+c=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim quadratischen Term \(2^2\) nicht berechnet</p>]]></text>
+        <text><![CDATA[<p>Beim quadratischen Term \(3^2\) nicht berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4a+5b+c=2\)</p>]]></text>
+      <text><![CDATA[<p>\(9a+5b+c=3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>x- und y-Koordinate beim Einsetzen teilweise vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4a+2b+5=c\)</p>]]></text>
+      <text><![CDATA[<p>\(9a+3b+5=c\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Funktionswert fälschlich in den Funktionsterm eingebaut</p>]]></text>
       </feedback>
@@ -5289,15 +5289,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Scheitel und ein weiterer Punkt</p>]]></text>
+      <text><![CDATA[<p>ein Scheitelpunkt und ein weiterer Punkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit Scheitel und weiterem Punkt den bestimmbaren Streckfaktor übersehen</p>]]></text>
+        <text><![CDATA[<p>Mit Scheitelpunkt und weiterem Punkt den bestimmbaren Öffnungsfaktor übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>zwei Nullstellen und ein weiterer Punkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den zusätzlichen Punkt zur Bestimmung des Streckfaktors nicht berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Den zusätzlichen Punkt zur Bestimmung des Öffnungsfaktors nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -5561,13 +5561,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax^2+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höhe trotz Ursprung im Scheitel addiert</p>]]></text>
+        <text><![CDATA[<p>Höhe trotz Ursprung im Scheitelpunkt addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax^2-5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fußpunkte statt Scheitel im Ursprung</p>]]></text>
+        <text><![CDATA[<p>Fußpunkte statt Scheitelpunkt im Ursprung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -5582,7 +5582,7 @@
       <text>analysis__quadratische-funktionen__11-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Bogen wird durch \(f(x)=-0{,}5x^2+8\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen?</p>]]></text>
+      <text><![CDATA[<p>Ein \(24\) m breiter Bogen wird durch \(f(x)=-0{,}25x^2+36\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen \(2\) m vom linken Rand entfernt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5606,27 +5606,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(8\) m</p>]]></text>
+      <text><![CDATA[<p>\(11\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\) m</p>]]></text>
+      <text><![CDATA[<p>\(35\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Breite und Höhe verwechselt</p>]]></text>
+        <text><![CDATA[<p>Abstand vom Rand als \(x\)-Koordinate eingesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}5\) m</p>]]></text>
+      <text><![CDATA[<p>\(33{,}5\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Öffnungsfaktor als Höhe gedeutet</p>]]></text>
+        <text><![CDATA[<p>nicht quadriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(16\) m</p>]]></text>
+      <text><![CDATA[<p>\(61\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höhe verdoppelt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen von \(a\) übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5741,7 +5741,7 @@
       <text>analysis__quadratische-funktionen__11-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie bestimmst du, wo ein geworfener Ball mit Flugbahn \(h\) auf dem Boden aufkommt?</p>]]></text>
+      <text><![CDATA[<p>Wie bestimmst du, wo ein geworfener Ball mit Flugbahn \(h\) auf dem Boden aufkommt (Ursprung am Boden unter der Abwurfstelle)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5779,7 +5779,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>den Scheitelpunkt bestimmen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>höchsten statt Aufprallpunkt</p>]]></text>
+        <text><![CDATA[<p>höchsten Punkt statt Aufprallpunkt bestimmt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -5794,7 +5794,7 @@
       <text>analysis__quadratische-funktionen__11-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Tor wird durch \(f\) beschrieben (\(x\), \(f(x)\) in m). Wie prüfst du, ob ein \(3\) m hoher Wagen \(1\) m neben der Mitte durchpasst?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor wird durch \(f\) beschrieben (\(x\), \(f(x)\) in m). Wie prüfst du, ob ein \(3\) m hoher und \(2\) m breiter Wagen genau in der Mitte durchpasst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5818,27 +5818,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Höhe des Tors an dieser Stelle mit \(3\) m vergleichen</p>]]></text>
+      <text><![CDATA[<p>Höhe des Tors \(1\) m neben der Mitte mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Breite des Tors am Boden mit \(3\) m vergleichen</p>]]></text>
+      <text><![CDATA[<p>Höhe des Tors in der Mitte mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höhe und Breite verwechselt</p>]]></text>
+        <text><![CDATA[<p>Höhe in der Mitte statt am Rand des Wagens</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0\) lösen</p>]]></text>
+      <text><![CDATA[<p>Höhe des Tors \(2\) m neben der Mitte mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen statt Höhe an der Stelle</p>]]></text>
+        <text><![CDATA[<p>ganze statt halbe Breite des Wagens</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>maximale Höhe mit der Breite des Wagens vergleichen</p>]]></text>
+      <text><![CDATA[<p>Breite des Tors am Boden mit \(2\) m vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größen verwechselt</p>]]></text>
+        <text><![CDATA[<p>nur die Breite geprüft</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5988,7 +5988,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x)=-2x^2+40x\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=-3x^2+48x\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
       </feedback>
@@ -6117,7 +6117,7 @@
       <text>analysis__quadratische-funktionen__12-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Verbrauch eines Fahrzeugs ist \(V(v)=0{,}002(v-60)^2+4{,}8\). Bei welcher Geschwindigkeit ist er am kleinsten?</p>]]></text>
+      <text><![CDATA[<p>Der Verbrauch eines Fahrzeugs ist \(V(v)=0{,}001(v-70)^2+5{,}2\) (\(v\) in km/h, \(V\) in Litern je 100 km). Bei welcher Geschwindigkeit ist er am kleinsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6141,19 +6141,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(60\) km/h</p>]]></text>
+      <text><![CDATA[<p>bei \(70\) km/h</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(4{,}8\) km/h</p>]]></text>
+      <text><![CDATA[<p>bei \(5{,}2\) km/h</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wert statt Stelle</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(-60\) km/h</p>]]></text>
+      <text><![CDATA[<p>bei \(-70\) km/h</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen in der Klammer falsch gedeutet</p>]]></text>
       </feedback>
@@ -6265,7 +6265,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x)=x^2+10\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=x(x+10)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Seitenlänge falsch aufgestellt</p>]]></text>
       </feedback>
@@ -6276,7 +6276,7 @@
       <text>analysis__quadratische-funktionen__12-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A(x)=-2x^2+40x\): Wie groß ist die Scheitelstelle \(d\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(A(x)=-2x^2+36x\): Wie groß ist die Scheitelstelle \(d\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6300,25 +6300,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(10\)</p>]]></text>
+      <text><![CDATA[<p>\(9\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(20\)</p>]]></text>
+      <text><![CDATA[<p>\(18\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>durch \(2\) statt durch \(2a\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-10\)</p>]]></text>
+      <text><![CDATA[<p>\(-9\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen in \(d=-\frac{b}{2a}\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(40\)</p>]]></text>
+      <text><![CDATA[<p>\(36\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>\(b\) übernommen</p>]]></text>
       </feedback>
@@ -6382,7 +6382,7 @@
       <text>analysis__quadratische-funktionen__12-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Draht der Länge \(40\) cm wird geteilt. Aus dem einen Stück (Länge \(x\)) wird ein Quadrat gebogen. Wie lang ist eine Seite dieses Quadrats?</p>]]></text>
+      <text><![CDATA[<p>Welchen kleinsten Wert hat \(Z(x)=x^2-4x+10\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6406,27 +6406,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\frac{x}{4}\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\frac{40-x}{4}\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>anderes Drahtstück genommen</p>]]></text>
+        <text><![CDATA[<p>Stelle statt Wert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x\)</p>]]></text>
+      <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stücklänge als Seitenlänge</p>]]></text>
+        <text><![CDATA[<p>\(Z(0)\) statt Scheitelwert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\frac{x}{2}\)</p>]]></text>
+      <text><![CDATA[<p>\(22\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umfang nur halbiert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Scheitelstelle falsch</p>]]></text>
       </feedback>
     </answer>
   </question>

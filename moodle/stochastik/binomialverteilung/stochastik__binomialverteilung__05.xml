@@ -58,11 +58,11 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(X\geq4)=0{,}70\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kumulierte Unterseite als Oberseite gedeutet</p>]]></text>
+        <text><![CDATA[<p>„Höchstens“ mit „mindestens“ verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(X<4)=0{,}70\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X&lt;4)=0{,}70\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wert 4 fälschlich ausgeschlossen</p>]]></text>
       </feedback>
@@ -73,7 +73,7 @@
       <text>stochastik__binomialverteilung__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Kumulierte Höhen: bei \(k=3\) \(0{,}55\), bei \(k=4\) \(0{,}75\). Wie groß ist \(P(X=4)\)?</p>]]></text>
+      <text><![CDATA[<p>Kumulierte Höhen: \(0{,}55\) bei \(k=3\) und \(0{,}75\) bei \(k=4\). Wie groß ist \(P(X=4)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>stochastik__binomialverteilung__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Kumulierte Höhen: bei \(k=1\) \(0{,}25\), bei \(k=4\) \(0{,}80\). Wie groß ist \(P(2\leq X\leq4)\)?</p>]]></text>
+      <text><![CDATA[<p>Kumulierte Höhen: \(0{,}25\) bei \(k=1\) und \(0{,}80\) bei \(k=4\). Wie groß ist \(P(2\leq X\leq4)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__binomialverteilung__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die kumulierte Höhe bei \(k=2\) ist \(0{,}40\). Wie groß ist \(P(X>2)\)?</p>]]></text>
+      <text><![CDATA[<p>Die kumulierte Höhe bei \(k=2\) ist \(0{,}40\). Wie groß ist \(P(X&gt;2)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>stochastik__binomialverteilung__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Kumulierte Höhen: bei \(k=0\) \(0{,}10\), bei \(k=1\) \(0{,}35\). Wie groß ist \(P(X=1)\)?</p>]]></text>
+      <text><![CDATA[<p>Kumulierte Höhen: \(0{,}10\) bei \(k=0\) und \(0{,}35\) bei \(k=1\). Wie groß ist \(P(X=1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>stochastik__binomialverteilung__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Kumulierte Höhen: bei \(k=4\) \(0{,}60\), bei \(k=8\) \(0{,}95\). Wie groß ist \(P(5\leq X\leq8)\)?</p>]]></text>
+      <text><![CDATA[<p>Kumulierte Höhen: \(0{,}60\) bei \(k=4\) und \(0{,}95\) bei \(k=8\). Wie groß ist \(P(5\leq X\leq8)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

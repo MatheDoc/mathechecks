@@ -86,6 +86,7 @@
     white-space: normal;
 }
 .ab-dokument tr > th { text-align: center; font-weight: bold; }
+.ab-dokument tr.ab-zahlenkopf > th { font-weight: normal; }
 .ab-dokument :is(th, td) mjx-container { display: inline; max-width: none; vertical-align: baseline; }
 
 /* ---- Bildschirm: Druckleiste und Blatt als Papier in der Modulseite ---- */
@@ -316,6 +317,10 @@
 .ab-training-visual table.daten-tabelle:has(.feld-host):not(.daten-tabelle--breit) { table-layout: fixed; width: auto; }
 .ab-training-visual table.daten-tabelle:has(.feld-host):not(.daten-tabelle--breit) col { width: auto !important; }
 .ab-training-visual table.daten-tabelle:has(.feld-host):not(.daten-tabelle--breit) :is(th, td) { width: 22mm; min-width: 22mm; max-width: 22mm; }
+
+/* Mehrere Wertetabellen untereinander (Blöcke ohne Kopf): abgesetzt, Spalten gleich breit und damit bündig */
+.ab-training-visual table.daten-tabelle--teil:not(:has(.feld-host)):not(.daten-tabelle--breit) { table-layout: fixed; width: auto; }
+.ab-training-visual table.daten-tabelle--teil:not(:has(.feld-host)):not(.daten-tabelle--breit) :is(th, td) { width: 15mm; min-width: 15mm; max-width: 15mm; }
 
 /* Schreiblücke im Text: Höhe für Handschrift (Leerblock sitzt auf der Grundlinie und hebt die Zeile an).
    Gegenstück in Formeln: MathJax-Makro \luecke im Layout. */

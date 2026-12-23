@@ -5,12 +5,14 @@ Ziel:    moodle/<gebiet>/<lernbereich>/<check_id>.xml (eine Datei pro Check)
          moodle/<gebiet>/<lernbereich>/alle_checks.xml (alle Checks eines Lernbereichs)
 Vorlage: moodle/gebiet__lernbereich__01.xml
 
-Aufruf: python moodle/test_to_moodle.py
+Aufruf: python moodle/test_to_moodle.py [FILTER ...]
+FILTER: Teil von <gebiet>/<lernbereich> (z. B. quadratische-funktionen); ohne Filter alle Lernbereiche.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -21,6 +23,14 @@ OUT_ROOT = REPO_ROOT / "moodle"
 
 def cdata(text: str) -> str:
     return "<![CDATA[" + str(text).replace("]]>", "]]]]><![CDATA[>") + "]]>"
+
+
+FORMEL = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]", re.S)
+
+
+def html_text(text: str) -> str:
+    """Kleiner- und Größerzeichen in Formeln maskieren: Moodle liest p<k sonst als HTML-Tag."""
+    return FORMEL.sub(lambda m: m.group().replace("<", "&lt;").replace(">", "&gt;"), str(text))
 
 
 def xml_text(text: str) -> str:
@@ -43,9 +53,9 @@ def render_category(path: str) -> str:
 
 def render_answer(text: str, correct: bool, feedback: str = "") -> str:
     fraction = "100" if correct else "0"
-    feedback_markup = cdata(f"<p>{feedback}</p>") if feedback else ""
+    feedback_markup = cdata(f"<p>{html_text(feedback)}</p>") if feedback else ""
     return f"""    <answer fraction="{fraction}" format="html">
-      <text>{cdata(f"<p>{text}</p>")}</text>
+      <text>{cdata(f"<p>{html_text(text)}</p>")}</text>
       <feedback format="html">
         <text>{feedback_markup}</text>
       </feedback>
@@ -64,7 +74,7 @@ def render_question(name: str, frage: str, antworten: list[str], fehler: list[st
       <text>{xml_text(name)}</text>
     </name>
     <questiontext format="html">
-      <text>{cdata(f"<p>{frage}</p>")}</text>
+      <text>{cdata(f"<p>{html_text(frage)}</p>")}</text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -91,18 +101,14 @@ def render_question(name: str, frage: str, antworten: list[str], fehler: list[st
 """
 
 
-def convert_check(source: Path, gebiet: str, lernbereich: str) -> tuple[Path, int]:
+def render_check(source: Path, gebiet: str, lernbereich: str) -> tuple[str, int]:
+    """Kategorie und Fragen eines Checks, dazu die Anzahl der Fragen."""
     check_id = source.stem
-    data = json.loads(source.read_text(encoding="utf-8"))
-    fragen = data.get("fragen")
+    fragen = json.loads(source.read_text(encoding="utf-8")).get("fragen")
     if not isinstance(fragen, list) or not fragen:
         raise ValueError(f"{source}: 'fragen' fehlt oder ist leer")
 
-    parts = ['<?xml version="1.0" encoding="UTF-8"?>\n<quiz>\n']
-    parts.append(render_category(f"$course$/{gebiet}"))
-    parts.append(render_category(f"$course$/{gebiet}/{lernbereich}"))
-    parts.append(render_category(f"$course$/{gebiet}/{lernbereich}/{check_id}"))
-
+    parts = [render_category(f"$course$/{gebiet}/{lernbereich}/{check_id}")]
     for index, frage in enumerate(fragen, start=1):
         text = str(frage.get("frage", "")).strip()
         antworten = frage.get("antworten")
@@ -110,46 +116,20 @@ def convert_check(source: Path, gebiet: str, lernbereich: str) -> tuple[Path, in
             raise ValueError(f"{source}: Frage {index} ist unvollständig")
         fehler = frage.get("fehler") if isinstance(frage.get("fehler"), list) else []
         parts.append(render_question(f"{check_id}-{index:02d}", text, antworten, fehler))
+    return "".join(parts), len(fragen)
 
-    parts.append("</quiz>\n")
 
-    target = OUT_ROOT / gebiet / lernbereich / f"{check_id}.xml"
+def write_quiz(name: str, checks: list[str], gebiet: str, lernbereich: str) -> None:
+    target = OUT_ROOT / gebiet / lernbereich / f"{name}.xml"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text("".join(parts), encoding="utf-8")
-    return target, len(fragen)
-
-
-def convert_lernbereich(sources: list[Path], gebiet: str, lernbereich: str) -> tuple[Path, int]:
-    parts = ['<?xml version="1.0" encoding="UTF-8"?>\n<quiz>\n']
-    parts.append(render_category(f"$course$/{gebiet}"))
-    parts.append(render_category(f"$course$/{gebiet}/{lernbereich}"))
-    question_count = 0
-
-    for source in sources:
-        check_id = source.stem
-        data = json.loads(source.read_text(encoding="utf-8"))
-        fragen = data.get("fragen")
-        if not isinstance(fragen, list) or not fragen:
-            raise ValueError(f"{source}: 'fragen' fehlt oder ist leer")
-
-        parts.append(render_category(f"$course$/{gebiet}/{lernbereich}/{check_id}"))
-        for index, frage in enumerate(fragen, start=1):
-            text = str(frage.get("frage", "")).strip()
-            antworten = frage.get("antworten")
-            if not text or not isinstance(antworten, list) or len(antworten) != 4:
-                raise ValueError(f"{source}: Frage {index} ist unvollständig")
-            fehler = frage.get("fehler") if isinstance(frage.get("fehler"), list) else []
-            parts.append(render_question(f"{check_id}-{index:02d}", text, antworten, fehler))
-            question_count += 1
-
-    parts.append("</quiz>\n")
-    target = OUT_ROOT / gebiet / lernbereich / "alle_checks.xml"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text("".join(parts), encoding="utf-8")
-    return target, question_count
+    kopf = render_category(f"$course$/{gebiet}") + render_category(f"$course$/{gebiet}/{lernbereich}")
+    target.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<quiz>\n' + kopf + "".join(checks) + "</quiz>\n", encoding="utf-8"
+    )
 
 
 def main() -> int:
+    filters = sys.argv[1:]
     written = 0
     question_count = 0
     errors: list[str] = []
@@ -159,25 +139,30 @@ def main() -> int:
         relative = source.relative_to(TEST_ROOT)
         if len(relative.parts) == 3:
             gebiet, lernbereich = relative.parts[0], relative.parts[1]
+            if filters and not any(f in f"{gebiet}/{lernbereich}" for f in filters):
+                continue
             sources_by_lernbereich.setdefault((gebiet, lernbereich), []).append(source)
 
     for (gebiet, lernbereich), sources in sources_by_lernbereich.items():
+        checks: list[str] = []
         for source in sources:
             try:
-                _, fragen_count = convert_check(source, gebiet, lernbereich)
-                written += 1
-                question_count += fragen_count
-            except (ValueError, OSError, json.JSONDecodeError) as error:
+                xml, fragen_count = render_check(source, gebiet, lernbereich)
+            except (ValueError, OSError) as error:
                 errors.append(str(error))
-
-        try:
-            _, fragen_count = convert_lernbereich(sources, gebiet, lernbereich)
+                continue
+            write_quiz(source.stem, [xml], gebiet, lernbereich)
+            checks.append(xml)
             written += 1
             question_count += fragen_count
-        except (ValueError, OSError, json.JSONDecodeError) as error:
-            errors.append(str(error))
+        # Sammeldatei nur, wenn alle Checks des Lernbereichs lesbar sind
+        if len(checks) == len(sources):
+            write_quiz("alle_checks", checks, gebiet, lernbereich)
+            written += 1
 
-    print(f"Moodle-XMLs geschrieben: {written} ({question_count} Fragen, inkl. Sammeldateien)")
+    if not sources_by_lernbereich:
+        errors.append("Keine Test-Dateien gefunden: " + " ".join(filters))
+    print(f"Moodle-XMLs geschrieben: {written} ({question_count} Fragen)")
     if errors:
         print(f"\nFEHLER ({len(errors)}):")
         for error in errors:

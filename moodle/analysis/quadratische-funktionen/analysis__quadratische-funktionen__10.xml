@@ -20,7 +20,7 @@
       <text>analysis__quadratische-funktionen__10-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind der Scheitel \(S(2\mid3)\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind der Scheitelpunkt \(S(2\mid3)\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>analysis__quadratische-funktionen__10-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Scheitel ist \(S(-2\mid5)\). Welcher Scheitelpunktansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Der Scheitelpunkt ist \(S(-2\mid5)\). Welcher Scheitelpunktansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__10-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=a(x-1)^2+3\) liegt \(P(0\mid7)\) auf dem Graphen. Welche Gleichung entsteht durch Einsetzen?</p>]]></text>
+      <text><![CDATA[<p>Aus zwei Punkten folgen \(\mathrm{I}\): \(49a-7b+c=33\) und \(\mathrm{II}\): \(100a+10b+c=46\). Welche Gleichung ergibt \({\mathrm{II}-\mathrm{I}}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(7=a+3\)</p>]]></text>
+      <text><![CDATA[<p>\(51a+17b=13\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0=a(7-1)^2+3\)</p>]]></text>
+      <text><![CDATA[<p>\(51a+3b=13\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x- und y-Koordinate des Punktes beim Einsetzen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Minus vor \(7b\) beim Abziehen nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7=a+1\)</p>]]></text>
+      <text><![CDATA[<p>\(51a+17b=79\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Verschiebungsterm außerhalb der Klammer mit dem falschen Wert eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Rechte Seiten addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3=a+7\)</p>]]></text>
+      <text><![CDATA[<p>\(51a+17b+c=13\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert und konstanten Term vertauscht</p>]]></text>
+        <text><![CDATA[<p>\(c\) nicht mit abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -317,7 +317,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden Seiten addiert statt \(3\) zu subtrahieren</p>]]></text>
+        <text><![CDATA[<p>\(3\) addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -329,7 +329,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Funktionswert direkt als Streckfaktor übernommen</p>]]></text>
+        <text><![CDATA[<p>Den Funktionswert direkt als Öffnungsfaktor übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__10-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Punkt \(P(2\mid5)\) liegt auf \(f(x)=ax^2+bx+c\). Welche Bedingung folgt?</p>]]></text>
+      <text><![CDATA[<p>Der Punkt \(P(3\mid5)\) liegt auf \(f(x)=ax^2+bx+c\). Welche Bedingung folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4a+2b+c=5\)</p>]]></text>
+      <text><![CDATA[<p>\(9a+3b+c=5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2a+2b+c=5\)</p>]]></text>
+      <text><![CDATA[<p>\(3a+3b+c=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim quadratischen Term \(2^2\) nicht berechnet</p>]]></text>
+        <text><![CDATA[<p>Beim quadratischen Term \(3^2\) nicht berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4a+5b+c=2\)</p>]]></text>
+      <text><![CDATA[<p>\(9a+5b+c=3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>x- und y-Koordinate beim Einsetzen teilweise vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4a+2b+5=c\)</p>]]></text>
+      <text><![CDATA[<p>\(9a+3b+5=c\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Funktionswert fälschlich in den Funktionsterm eingebaut</p>]]></text>
       </feedback>
@@ -474,15 +474,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Scheitel und ein weiterer Punkt</p>]]></text>
+      <text><![CDATA[<p>ein Scheitelpunkt und ein weiterer Punkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit Scheitel und weiterem Punkt den bestimmbaren Streckfaktor übersehen</p>]]></text>
+        <text><![CDATA[<p>Mit Scheitelpunkt und weiterem Punkt den bestimmbaren Öffnungsfaktor übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>zwei Nullstellen und ein weiterer Punkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den zusätzlichen Punkt zur Bestimmung des Streckfaktors nicht berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Den zusätzlichen Punkt zur Bestimmung des Öffnungsfaktors nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

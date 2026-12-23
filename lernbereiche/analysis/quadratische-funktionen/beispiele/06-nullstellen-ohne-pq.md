@@ -19,7 +19,7 @@ $$\begin{align*}
 0{,}5(x-3)^2-8 &= 0 \\
 0{,}5(x-3)^2 &= 8 \\
 (x-3)^2 &= 16 \\
-x-3 &= 4 \quad\text{oder}\quad x-3=-4
+x-3 &= -4 \quad\text{oder}\quad x-3=4
 \end{align*}$$
 
 $$x_1=-1, \qquad x_2=7$$
@@ -38,8 +38,10 @@ Kein $x$-Glied: nach $x^2$ auflösen.
 
 $$\begin{align*}
 4x^2-36 &= 0 \\
-x^2 &= 9 \\
-x &= -3 \quad\text{oder}\quad x=3
+4x^2 &= 36 \\
+x^2 &= 9
 \end{align*}$$
+
+$$x_1=-3, \qquad x_2=3$$
 
 Bei $4x^2+36$ stünde $x^2=-9$ da. Dann gäbe es keine Nullstelle.

@@ -20,7 +20,7 @@
       <text>analysis__quadratische-funktionen__09-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In welcher Form liegt \(f(x)=2(x-3)^2+1\) vor?</p>]]></text>
+      <text><![CDATA[<p>An welcher Stelle liegt der Scheitelpunkt von \(f(x)=3x^2+12x+5\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Scheitelpunktform</p>]]></text>
+      <text><![CDATA[<p>\(-2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Normalform</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Klammerform mit einem Quadrat als Normalform eingeordnet</p>]]></text>
+        <text><![CDATA[<p>Das Minuszeichen in \(-\frac{b}{2a}\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>faktorisierte Form</p>]]></text>
+      <text><![CDATA[<p>\(-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Scheitelpunktform mit der Produktform aus Linearfaktoren verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nur durch \(a\) statt durch \(2a\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>lineare Form</p>]]></text>
+      <text><![CDATA[<p>\(-12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine quadratische Funktion fälschlich als lineare Funktion eingeordnet</p>]]></text>
+        <text><![CDATA[<p>Nur \(-b\) gebildet, ohne durch \(2a\) zu teilen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -115,7 +115,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Potenzform einer linearen Funktion</p>]]></text>
+      <text><![CDATA[<p>lineare Form</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Das Produkt zweier Linearfaktoren fälschlich als lineare Funktion eingeordnet</p>]]></text>
       </feedback>
@@ -156,7 +156,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nullprodukt</p>]]></text>
+      <text><![CDATA[<p>Satz vom Nullprodukt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Eine Methode zum Bestimmen von Nullstellen statt zum Bilden der Scheitelpunktform gewählt</p>]]></text>
       </feedback>
@@ -168,9 +168,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>lineare Regression</p>]]></text>
+      <text><![CDATA[<p>Ausmultiplizieren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ein statistisches Verfahren statt einer algebraischen Umformung gewählt</p>]]></text>
+        <text><![CDATA[<p>Den Weg zur Normalform statt zur Scheitelpunktform gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__quadratische-funktionen__09-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Methode führt von einer Scheitelpunktform zur Normalform?</p>]]></text>
+      <text><![CDATA[<p>Welche Scheitelpunktform gehört zu \(f(x)=3(x^2+2x+1-1)+5\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Klammer ausmultiplizieren und zusammenfassen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3(x+1)^2+2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nullstellen mit der p-q-Formel berechnen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3(x+1)^2+4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Nullstellenmethode statt der direkten Formumwandlung gewählt</p>]]></text>
+        <text><![CDATA[<p>Die \(-1\) aus der Klammer gezogen, ohne sie mit \(3\) zu multiplizieren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Den Funktionsterm gleich null setzen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3(x+1)^2+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur eine Gleichung für Nullstellen aufgestellt, ohne die Form umzuwandeln</p>]]></text>
+        <text><![CDATA[<p>Die abgezogene \(1\) beim Zusammenfassen weggelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur den Scheitelpunkt in die Normalform einsetzen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3(x-1)^2+2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Angenommen, der Scheitelpunkt allein lege alle Koeffizienten der Normalform fest</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen in der binomischen Klammer vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__09-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Normalform gehört zu \(f(x)=(x-2)^2+1\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Normalform gehört zu \(f(x)=(x-4)^2+1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,25 +256,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2-4x+5\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2-8x+17\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2-4x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2-8x+15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Ausmultiplizieren den konstanten Term \(4\) fälschlich um \(1\) vermindert</p>]]></text>
+        <text><![CDATA[<p>Beim Ausmultiplizieren den konstanten Term \(16\) fälschlich um \(1\) vermindert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2-2x+5\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2-4x+17\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den mittleren Term von \((x-2)^2\) als \(-2x\) statt \(-4x\) gebildet</p>]]></text>
+        <text><![CDATA[<p>Den mittleren Term von \((x-4)^2\) als \(-4x\) statt \(-8x\) gebildet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2+4x+5\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2+8x+17\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>analysis__quadratische-funktionen__09-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wann lässt sich eine quadratische Normalform über reelle Nullstellen faktorisieren?</p>]]></text>
+      <text><![CDATA[<p>Wann hat eine quadratische Funktion eine faktorisierte Form?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wenn sie mindestens eine reelle Nullstelle besitzt.</p>]]></text>
+      <text><![CDATA[<p>Wenn sie mindestens eine reelle Nullstelle hat.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur wenn ihr Scheitel auf der y-Achse liegt.</p>]]></text>
+      <text><![CDATA[<p>Nur wenn der Scheitelpunkt auf der y-Achse liegt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Faktorisierbarkeit fälschlich an die Lage der Symmetrieachse gebunden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur wenn der Leitkoeffizient \(1\) ist.</p>]]></text>
+      <text><![CDATA[<p>Nur wenn der Öffnungsfaktor \(1\) ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen beliebigen Leitkoeffizienten in der faktorisierten Form ausgeschlossen</p>]]></text>
+        <text><![CDATA[<p>Einen von \(1\) verschiedenen Öffnungsfaktor in der faktorisierten Form ausgeschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wenn sie nach oben geöffnet ist.</p>]]></text>
+      <text><![CDATA[<p>Wenn ihr Graph nach oben geöffnet ist.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Faktorisierbarkeit fälschlich an die Öffnungsrichtung gebunden</p>]]></text>
       </feedback>

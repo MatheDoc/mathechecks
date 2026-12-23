@@ -309,13 +309,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>für \(a<5\)</p>]]></text>
+      <text><![CDATA[<p>für \(a&lt;5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>für \(a>5\)</p>]]></text>
+      <text><![CDATA[<p>für \(a&gt;5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Richtung der Ungleichung nicht geprüft</p>]]></text>
       </feedback>
@@ -327,7 +327,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>für \(a<10\)</p>]]></text>
+      <text><![CDATA[<p>für \(a&lt;10\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Grenze falsch berechnet</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>analysis__ganzrationale-oekonomische-funktionen__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wird \(a\) größer, sinkt der Gewinn \(G_a(x)\) bei jeder Menge \(x>0\). Was folgt für die Gewinnzone?</p>]]></text>
+      <text><![CDATA[<p>Wird \(a\) größer, sinkt der Gewinn \(G_a(x)\) bei jeder Menge \(x&gt;0\). Was folgt für die Gewinnzone?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

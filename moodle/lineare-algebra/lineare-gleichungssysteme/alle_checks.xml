@@ -1226,7 +1226,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t>0\)</p>]]></text>
+      <text><![CDATA[<p>\(t&gt;0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Parameter unnötig auf positive Werte beschränkt</p>]]></text>
       </feedback>
@@ -1814,19 +1814,19 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)&lt;n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für unendlich viele Lösungen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)&lt;\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für keine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A)>\operatorname{rg}(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)&gt;\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Für eine Erweiterung unmögliche Rangrelation</p>]]></text>
       </feedback>
@@ -1861,7 +1861,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)&lt;n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1873,13 +1873,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)&lt;\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für keine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A\mid y)<\operatorname{rg}(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A\mid y)&lt;\operatorname{rg}(A)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Für eine Erweiterung unmögliche Rangrelation</p>]]></text>
       </feedback>
@@ -1914,7 +1914,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)&lt;\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1926,13 +1926,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)&lt;n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für unendlich viele Lösungen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\operatorname{rg}(A)>n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)&gt;n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Rang einer Matrix kann ihre Spaltenzahl nicht übersteigen</p>]]></text>
       </feedback>

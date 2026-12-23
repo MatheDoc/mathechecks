@@ -3,7 +3,8 @@
 // Setzt die deterministischen Bausteine des Arbeitsblatts ein und sammelt alle Lösungen im Lösungsblatt:
 //   [data-ab-beispiel]                 Musterbeispiel (beispiele/NN-<sammlung>.html)
 //   [data-ab-training="auto"|"i"]      Trainingsaufgabe; auto = glatteste Ergebnisse (Index 0-basiert sonst);
-//                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe;
+//                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe (Eingaben in der
+//                                      Darstellung: Wert des ersten Felds gilt für die Fläche darunter);
 //                                      .ab-training-loesung[data-aufgabe="i"] darin ersetzt die Endwert-Lösung
 //                                      Baumwahl (tree-choice) wird zu „Zeichne das Baumdiagramm“
 //                                      questionOrder „shuffle“ (checks.json): Teilfragen fest gemischt wie im
@@ -13,11 +14,11 @@
 //                                      data-raum="n" (Summe) oder "a,b,c" (je Auftrag) Schreibzeilen
 //   [data-ab-test="i,j,…"|"auto"]      Abschlusscheck (Indizes 0-basiert, je Blatt gewählt); auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261223-gitter2";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261223-gitter2";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261223-tabellen";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261223-tabellen";
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
-import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261223-gitter2";
+import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261223-tabellen";
 import { enhanceCheckJumpNav } from "./modules/ui/check-jump-nav.js";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";
 
@@ -53,6 +54,16 @@ function el(tag, cls, html) {
     if (cls) e.className = cls;
     if (html != null) e.innerHTML = formelnMaskieren(html);
     return e;
+}
+
+// Darstellung einer Trainingsaufgabe. Wertetabellen (Kopfzeile ab der zweiten Spalte nur Zahlen) bekommen
+// normale statt fetter x-Werte wie die Wertetabellen im Text des Blatts (.ab-zahlenkopf).
+function visualSetzen(aufgabe, ziel) {
+    renderVisual(aufgabe, ziel);
+    ziel.querySelectorAll("table.daten-tabelle tr").forEach((tr) => {
+        const werte = [...tr.querySelectorAll("th")].slice(1);
+        if (werte.length && werte.every((th) => /^[−-]?\d[\d\s,]*$/.test(th.textContent.trim()))) tr.classList.add("ab-zahlenkopf");
+    });
 }
 
 // Schreibraum in Schreibzeilen (1 Zeile = 2 Kästchen = 1 cm).
@@ -207,8 +218,11 @@ function clozeDruck(text, mitDiagramm = false) {
     let html = ersetze(true);
     let loesung = ersetze(false);
     if (optional) {
-        html += '<span class="ab-optionen"><span class="ab-kreuz">existiert nicht</span></span>';
-        if (keine) loesung = "existiert nicht";
+        // Gruppe aus x_1 und x_2 (Nullstellen): Das Kästchen gilt für beide Werte und nennt sie deshalb.
+        const beide = /eingabe-gruppe[^]*x_1[^]*x_2/.test(roh);
+        const hinweis = beide ? "$x_1$ und $x_2$ existieren nicht" : "existiert nicht";
+        html += `<span class="ab-optionen"><span class="ab-kreuz">${hinweis}</span></span>`;
+        if (keine) loesung = hinweis;
     }
     const raum = rechnen ? 4 : ablesen ? 1 : formulieren ? 2 : auswahl ? 0 : 2;
     return { html, loesung, raum };
@@ -222,7 +236,7 @@ function darstellungMitLoesungen(aufgabe, felder) {
         ? { visual: { spec: { type: "wkt-tabelle", ...spec.verteilung, felder: spec.felder } } }
         : aufgabe;
     const vis = el("div", "ab-training-visual");
-    renderVisual(quelle, vis);
+    visualSetzen(quelle, vis);
     felder.forEach(([feld, k]) => {
         const zelle = vis.querySelector(`[data-feld="${feld}"]`);
         if (zelle) zelle.innerHTML = clozeDruck(aufgabe.antworten[k] || "").loesung;
@@ -282,7 +296,7 @@ async function training(host) {
             if (a.visual.spec?.type) vis.dataset.typ = a.visual.spec.type;
             box.appendChild(vis);
             host.appendChild(box);
-            renderVisual(a, vis);
+            visualSetzen(a, vis);
         }
         // Eingaben in der Darstellung (visual.spec.felder): Zellen bleiben zum Ausfüllen leer, der Auftrag
         // steht hinter der Einleitung (s. o.). Teilaufgaben nur für Antworten ohne Feld.
@@ -291,7 +305,9 @@ async function training(host) {
         const teile = a.fragen.map((frage, k) => ({ frage, k })).filter(({ k }) => !inDarstellung.has(k));
         const lsgInhalt = el("div");
         if (felder.length) {
-            box.appendChild(rechenraum(Number.isInteger(raumVorgabe[0]) && !teile.length ? raumVorgabe[0] : 4));
+            // Schreibraum unter der Darstellung: data-raum an der Stelle des ersten Felds, 0 = keiner
+            const raum = raumVorgabe[Math.min(...inDarstellung)];
+            if (raum !== 0) box.appendChild(rechenraum(Number.isInteger(raum) ? raum : 4));
             lsgInhalt.appendChild(darstellungMitLoesungen(a, felder));
         }
         // Eine einzige Teilaufgabe ohne Buchstaben.
@@ -304,7 +320,7 @@ async function training(host) {
                 li.appendChild(rechenraum(Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : 6));
                 ol.appendChild(li);
                 const lsgLi = el("li");
-                renderVisual({ visual: { spec: { type: "baum", baum: zeichnen.baum } } }, lsgLi);
+                visualSetzen({ visual: { spec: { type: "baum", baum: zeichnen.baum } } }, lsgLi);
                 lsg.appendChild(lsgLi);
                 return;
             }

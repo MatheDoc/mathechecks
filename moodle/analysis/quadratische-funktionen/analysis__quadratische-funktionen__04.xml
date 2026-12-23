@@ -179,7 +179,7 @@
       <text>analysis__quadratische-funktionen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=-x^2+4\): Welcher Tabellenwert gehört zu \(x=2\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(f(x)=-x^2+4\): Welcher Tabellenwert gehört zu \(x=-2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(2)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(-2)=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(2)=8\)</p>]]></text>
+      <text><![CDATA[<p>\(f(-2)=8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minus vor dem Quadrat als Plus gelesen</p>]]></text>
+        <text><![CDATA[<p>\(-(-2)^2\) fälschlich als \(+4\) berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(2)=-8\)</p>]]></text>
+      <text><![CDATA[<p>\(f(-2)=-8\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Den Summanden \(4\) fälschlich subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(2)=2\)</p>]]></text>
+      <text><![CDATA[<p>\(f(-2)=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(2^2\) fälschlich als \(2\) berechnet</p>]]></text>
+        <text><![CDATA[<p>\((-2)^2\) fälschlich als \(2\) berechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -329,7 +329,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(-3)=7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>An der \(y\)-Achse statt an \(x=1\) gespiegelt</p>]]></text>
+        <text><![CDATA[<p>Den Abstand \(2\) zur falschen Seite abgetragen</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -25,7 +25,7 @@ Gegeben ist $f(x)=2x^2-8x+6$. Bestimme den Scheitelpunkt und gib $f$ in Scheitel
 
     $$S(2 \mid -2)$$
 
-    Kontrolle mit der Abkürzung: $d=-\frac{-8}{2\cdot 2}=2$ und $f(2)=8-16+6=-2$ $\checkmark$
+    Kontrolle mit der Abkürzung: $d=-\frac{-8}{2\cdot 2}=2$ und $f(2)=8-16+6=-2$
 
 - Nullstellen aus der Normalform
 

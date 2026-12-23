@@ -96,4 +96,4 @@ Die Liste ist offen – zulässig ist jede Frageart, die die Regeln oben erfüll
 
 Konverter: `moodle/test_to_moodle.py` – liest alle JSON-Dateien und schreibt pro Check eine Moodle-XML nach `moodle/<gebiet>/<lernbereich>/<check_id>.xml` sowie pro Lernbereich `moodle/<gebiet>/<lernbereich>/alle_checks.xml`. Beide nutzen Fragetyp `multichoice`, `single=true`, `shuffleanswers=true`, Fragenname `<check_id>-NN` und Kategoriepfad `$course$/<gebiet>/<lernbereich>/<check_id>`. Die `fehler`-Einträge werden als falsch-spezifisches Antwort-Feedback übernommen. Vorlage für die XML-Parameter: `moodle/gebiet__lernbereich__01.xml`.
 
-Aufruf: `python moodle/test_to_moodle.py`
+Aufruf: `python moodle/test_to_moodle.py [FILTER]`, z. B. mit `quadratische-funktionen` nur für einen Lernbereich. Kleiner- und Größerzeichen in Formeln maskiert der Konverter, sonst liest Moodle `p<k` als HTML-Tag.

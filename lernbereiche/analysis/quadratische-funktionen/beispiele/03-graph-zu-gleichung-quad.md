@@ -7,7 +7,7 @@ Gegeben ist der Graph einer quadratischen Funktion $f$. Bestimme die Gleichung i
 
 {% include graph.html
    funktionen='[{"name":"f(x)", "term":"0.5*(x-1)^2-2"}]'
-   punkte='[{"x":1,"y":-2,"text":"S(1 | -2)"},{"x":-1,"y":0,"text":"(-1 | 0)"},{"x":3,"y":0,"text":"(3 | 0)"}]'
+   punkte='[{"x":1,"y":-2,"text":"S(1 | −2)"},{"x":-1,"y":0,"text":"(−1 | 0)"},{"x":3,"y":0,"text":"(3 | 0)"}]'
    xmin=-3 xmax=5 ymin=-3 ymax=4 xdtick=1 ydtick=1
 %}
 
@@ -41,9 +41,9 @@ Gegeben ist der Graph einer quadratischen Funktion $f$. Bestimme die Gleichung i
 
 - Probe
 
-    Beide Formen ausmultipliziert:
+    $(-1 \mid 0)$ in die Scheitelpunktform und $(1 \mid -2)$ in die faktorisierte Form einsetzen:
 
     $$\begin{align*}
-    0{,}5(x-1)^2-2 &= 0{,}5(x^2-2x+1)-2 = 0{,}5x^2-x-1{,}5 \\
-    0{,}5(x+1)(x-3) &= 0{,}5(x^2-2x-3) = 0{,}5x^2-x-1{,}5 \quad \checkmark
+    0{,}5\cdot(-1-1)^2-2 &= 0{,}5\cdot 4-2 = 0 \\
+    0{,}5\cdot(1+1)\cdot(1-3) &= 0{,}5\cdot 2\cdot(-2) = -2
     \end{align*}$$

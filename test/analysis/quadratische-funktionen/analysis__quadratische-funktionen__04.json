@@ -46,9 +46,9 @@
             "fehler": ["Das Vorzeichen von \\(-4\\cdot(-1)\\) wurde falsch bestimmt", "Sowohl beim Quadrat als auch beim linearen Term entstand ein Vorzeichenfehler", "Das Quadrat von \\(-1\\) wurde als \\(-1\\) behandelt"]
         },
         {
-            "frage": "Für \\(f(x)=-x^2+4\\): Welcher Tabellenwert gehört zu \\(x=2\\)?",
-            "antworten": ["\\(f(2)=0\\)", "\\(f(2)=8\\)", "\\(f(2)=-8\\)", "\\(f(2)=2\\)"],
-            "fehler": ["Minus vor dem Quadrat als Plus gelesen", "Den Summanden \\(4\\) fälschlich subtrahiert", "\\(2^2\\) fälschlich als \\(2\\) berechnet"]
+            "frage": "Für \\(f(x)=-x^2+4\\): Welcher Tabellenwert gehört zu \\(x=-2\\)?",
+            "antworten": ["\\(f(-2)=0\\)", "\\(f(-2)=8\\)", "\\(f(-2)=-8\\)", "\\(f(-2)=2\\)"],
+            "fehler": ["\\(-(-2)^2\\) fälschlich als \\(+4\\) berechnet", "Den Summanden \\(4\\) fälschlich subtrahiert", "\\((-2)^2\\) fälschlich als \\(2\\) berechnet"]
         },
         {
             "frage": "Die Symmetrieachse einer Parabel ist \\(x=2\\). Zu welchem \\(x\\)-Wert ist \\(x=1\\) symmetrisch?",
@@ -74,7 +74,7 @@
         {
             "frage": "Für eine Parabel mit Symmetrieachse \\(x=1\\) gilt \\(f(-1)=7\\). Welcher weitere Wert folgt durch Symmetrie?",
             "antworten": ["\\(f(3)=7\\)", "\\(f(1)=7\\)", "\\(f(2)=7\\)", "\\(f(-3)=7\\)"],
-            "fehler": ["Die Symmetrieachse selbst als Spiegelstelle gewählt", "Den Abstand \\(2\\) mit der Spiegelstelle verwechselt", "An der \\(y\\)-Achse statt an \\(x=1\\) gespiegelt"]
+            "fehler": ["Die Symmetrieachse selbst als Spiegelstelle gewählt", "Den Abstand \\(2\\) mit der Spiegelstelle verwechselt", "Den Abstand \\(2\\) zur falschen Seite abgetragen"]
         },
         {
             "frage": "In einer symmetrischen Wertetabelle gilt \\(f(0)=4\\) und \\(f(4)=4\\). Wo liegt die Symmetrieachse?",

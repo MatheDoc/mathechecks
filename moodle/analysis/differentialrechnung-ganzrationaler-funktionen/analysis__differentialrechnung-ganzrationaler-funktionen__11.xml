@@ -20,7 +20,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Krümmung hat der Graph von \(f\), wenn \(f^{\prime\prime}(x)>0\) gilt?</p>]]></text>
+      <text><![CDATA[<p>Welche Krümmung hat der Graph von \(f\), wenn \(f^{\prime\prime}(x)&gt;0\) gilt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Krümmung hat der Graph von \(f\), wenn \(f^{\prime\prime}(x)<0\) gilt?</p>]]></text>
+      <text><![CDATA[<p>Welche Krümmung hat der Graph von \(f\), wenn \(f^{\prime\prime}(x)&lt;0\) gilt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,19 +415,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x<2\) ist \(f\) rechtsgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>Für \(x&lt;2\) ist \(f\) rechtsgekrümmt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x<2\) ist \(f\) linksgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>Für \(x&lt;2\) ist \(f\) linksgekrümmt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negatives Vorzeichen von \(x-2\) links von \(2\) falsch zugeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x>2\) ist \(f\) rechtsgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>Für \(x&gt;2\) ist \(f\) rechtsgekrümmt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positives Vorzeichen von \(x-2\) rechts von \(2\) falsch zugeordnet</p>]]></text>
       </feedback>

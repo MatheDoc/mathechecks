@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Gegeben sind der Scheitel \\(S(2\\mid3)\\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?",
+            "frage": "Gegeben sind der Scheitelpunkt \\(S(2\\mid3)\\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?",
             "antworten": ["\\(f(x)=a(x-2)^2+3\\)", "\\(f(x)=ax^2+2x+3\\)", "\\(f(x)=a(x-2)(x-3)\\)", "\\(f(x)=a(x+2)^2-3\\)"],
             "fehler": ["Scheitelkoordinaten fälschlich als Koeffizienten der Normalform eingesetzt", "Scheitelkoordinaten fälschlich als Nullstellen verwendet", "Vorzeichenregel der Scheitelpunktform bei beiden Koordinaten vertauscht"]
         },
@@ -16,11 +16,11 @@
             "fehler": ["Eine Form mit den drei anderen Unbekannten \\(a,d,e\\) statt der verlangten Normalform gewählt", "Eine Form mit unbekannten Nullstellen statt der verlangten Koeffizienten gewählt", "Eine lineare statt einer quadratischen Ansatzfunktion gewählt"]
         },
         {
-            "frage": "Der Scheitel ist \\(S(-2\\mid5)\\). Welcher Scheitelpunktansatz passt?",
+            "frage": "Der Scheitelpunkt ist \\(S(-2\\mid5)\\). Welcher Scheitelpunktansatz passt?",
             "antworten": ["\\(f(x)=a(x+2)^2+5\\)", "\\(f(x)=a(x-2)^2+5\\)", "\\(f(x)=a(x+2)^2-5\\)", "\\(f(x)=a(x-2)(x-5)\\)"],
             "fehler": ["Vorzeichen der x-Koordinate in der Klammer nicht gewechselt", "Vorzeichen der y-Koordinate außerhalb der Klammer gewechselt", "Scheitelkoordinaten fälschlich als Nullstellen verwendet"],
             "vorlage": {
-                "frage": "Der Scheitel ist \\(S(-[[k]]\\mid[[e]])\\). Welcher Scheitelpunktansatz passt?",
+                "frage": "Der Scheitelpunkt ist \\(S(-[[k]]\\mid[[e]])\\). Welcher Scheitelpunktansatz passt?",
                 "antworten": ["\\(f(x)=a(x+[[k]])^2+[[e]]\\)","\\(f(x)=a(x-[[k]])^2+[[e]]\\)","\\(f(x)=a(x+[[k]])^2-[[e]]\\)","\\(f(x)=a(x-[[k]])(x-[[e]])\\)"]
             },
             "varianten": [
@@ -34,18 +34,33 @@
             ]
         },
         {
-            "frage": "Für \\(f(x)=a(x-1)^2+3\\) liegt \\(P(0\\mid7)\\) auf dem Graphen. Welche Gleichung entsteht durch Einsetzen?",
-            "antworten": ["\\(7=a+3\\)", "\\(0=a(7-1)^2+3\\)", "\\(7=a+1\\)", "\\(3=a+7\\)"],
-            "fehler": ["x- und y-Koordinate des Punktes beim Einsetzen vertauscht", "Den Verschiebungsterm außerhalb der Klammer mit dem falschen Wert eingesetzt", "Funktionswert und konstanten Term vertauscht"]
+            "frage": "Aus zwei Punkten folgen \\(\\mathrm{I}\\): \\(49a-7b+c=33\\) und \\(\\mathrm{II}\\): \\(100a+10b+c=46\\). Welche Gleichung ergibt \\({\\mathrm{II}-\\mathrm{I}}\\)?",
+            "antworten": ["\\(51a+17b=13\\)", "\\(51a+3b=13\\)", "\\(51a+17b=79\\)", "\\(51a+17b+c=13\\)"],
+            "fehler": ["Minus vor \\(7b\\) beim Abziehen nicht beachtet", "Rechte Seiten addiert statt subtrahiert", "\\(c\\) nicht mit abgezogen"],
+            "vorlage": {
+                "frage": "Aus zwei Punkten folgen \\(\\mathrm{I}\\): \\([[p]]a-[[u]]b+c=[[r]]\\) und \\(\\mathrm{II}\\): \\([[q]]a+[[v]]b+c=[[s]]\\). Welche Gleichung ergibt \\({\\mathrm{II}-\\mathrm{I}}\\)?",
+                "antworten": ["\\([[k]]a+[[m]]b=[[d]]\\)", "\\([[k]]a+[[n]]b=[[d]]\\)", "\\([[k]]a+[[m]]b=[[t]]\\)", "\\([[k]]a+[[m]]b+c=[[d]]\\)"],
+                "fehler": ["Minus vor \\([[u]]b\\) beim Abziehen nicht beachtet", "Rechte Seiten addiert statt subtrahiert", "\\(c\\) nicht mit abgezogen"]
+            },
+            "rechnung": {"p": "u*u", "q": "v*v", "k": "v*v-u*u", "m": "u+v", "n": "v-u", "d": "s-r", "t": "s+r"},
+            "varianten": [
+                {"u": "7", "v": "10", "r": "33", "s": "46", "p": "49", "q": "100", "k": "51", "m": "17", "n": "3", "d": "13", "t": "79"},
+                {"u": "2", "v": "4", "r": "5", "s": "23", "p": "4", "q": "16", "k": "12", "m": "6", "n": "2", "d": "18", "t": "28"},
+                {"u": "2", "v": "5", "r": "3", "s": "17", "p": "4", "q": "25", "k": "21", "m": "7", "n": "3", "d": "14", "t": "20"},
+                {"u": "3", "v": "5", "r": "6", "s": "30", "p": "9", "q": "25", "k": "16", "m": "8", "n": "2", "d": "24", "t": "36"},
+                {"u": "2", "v": "6", "r": "7", "s": "23", "p": "4", "q": "36", "k": "32", "m": "8", "n": "4", "d": "16", "t": "30"},
+                {"u": "3", "v": "6", "r": "2", "s": "20", "p": "9", "q": "36", "k": "27", "m": "9", "n": "3", "d": "18", "t": "22"},
+                {"u": "4", "v": "6", "r": "5", "s": "35", "p": "16", "q": "36", "k": "20", "m": "10", "n": "2", "d": "30", "t": "40"}
+            ]
         },
         {
             "frage": "Für \\(f(x)=a(x-1)^2+3\\) liegt \\(P(0\\mid7)\\) auf dem Graphen. Wie groß ist \\(a\\)?",
             "antworten": ["\\(4\\)", "\\(10\\)", "\\(-4\\)", "\\(7\\)"],
-            "fehler": ["Die beiden Seiten addiert statt \\(3\\) zu subtrahieren", "Vorzeichen beim Auflösen von \\(7=a+3\\) vertauscht", "Den Funktionswert direkt als Streckfaktor übernommen"],
+            "fehler": ["\\(3\\) addiert statt subtrahiert", "Vorzeichen beim Auflösen von \\(7=a+3\\) vertauscht", "Den Funktionswert direkt als Öffnungsfaktor übernommen"],
             "vorlage": {
                 "frage": "Für \\(f(x)=a(x-1)^2+[[e]]\\) liegt \\(P(0\\mid[[y]])\\) auf dem Graphen. Wie groß ist \\(a\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[n]]\\)","\\([[y]]\\)"],
-                "fehler": ["Die beiden Seiten addiert statt \\([[e]]\\) zu subtrahieren","Vorzeichen beim Auflösen von \\([[y]]=a+[[e]]\\) vertauscht","Den Funktionswert direkt als Streckfaktor übernommen"]
+                "fehler": ["\\([[e]]\\) addiert statt subtrahiert","Vorzeichen beim Auflösen von \\([[y]]=a+[[e]]\\) vertauscht","Den Funktionswert direkt als Öffnungsfaktor übernommen"]
             },
             "rechnung": {"r": "y-e", "s": "y+e", "n": "e-y"},
             "varianten": [
@@ -64,9 +79,9 @@
             "fehler": ["Vorzeichen des Produkts \\((0+1)(0-2)\\) vertauscht", "x-Koordinate statt y-Koordinate auf die linke Seite gesetzt", "Den Faktor \\((0-2)\\) fälschlich als \\(-1\\) ausgewertet"]
         },
         {
-            "frage": "Der Punkt \\(P(2\\mid5)\\) liegt auf \\(f(x)=ax^2+bx+c\\). Welche Bedingung folgt?",
-            "antworten": ["\\(4a+2b+c=5\\)", "\\(2a+2b+c=5\\)", "\\(4a+5b+c=2\\)", "\\(4a+2b+5=c\\)"],
-            "fehler": ["Beim quadratischen Term \\(2^2\\) nicht berechnet", "x- und y-Koordinate beim Einsetzen teilweise vertauscht", "Funktionswert fälschlich in den Funktionsterm eingebaut"],
+            "frage": "Der Punkt \\(P(3\\mid5)\\) liegt auf \\(f(x)=ax^2+bx+c\\). Welche Bedingung folgt?",
+            "antworten": ["\\(9a+3b+c=5\\)", "\\(3a+3b+c=5\\)", "\\(9a+5b+c=3\\)", "\\(9a+3b+5=c\\)"],
+            "fehler": ["Beim quadratischen Term \\(3^2\\) nicht berechnet", "x- und y-Koordinate beim Einsetzen teilweise vertauscht", "Funktionswert fälschlich in den Funktionsterm eingebaut"],
             "vorlage": {
                 "frage": "Der Punkt \\(P([[x]]\\mid[[y]])\\) liegt auf \\(f(x)=ax^2+bx+c\\). Welche Bedingung folgt?",
                 "antworten": ["\\([[q]]a+[[x]]b+c=[[y]]\\)","\\([[x]]a+[[x]]b+c=[[y]]\\)","\\([[q]]a+[[y]]b+c=[[x]]\\)","\\([[q]]a+[[x]]b+[[y]]=c\\)"],
@@ -74,18 +89,18 @@
             },
             "rechnung": {"q": "x*x"},
             "varianten": [
-                {"x": "2", "y": "5", "q": "4"},
+                {"x": "3", "y": "5", "q": "9"},
                 {"x": "3", "y": "4", "q": "9"},
                 {"x": "2", "y": "7", "q": "4"},
                 {"x": "3", "y": "10", "q": "9"},
                 {"x": "4", "y": "3", "q": "16"},
-                {"x": "3", "y": "5", "q": "9"}
+                {"x": "2", "y": "5", "q": "4"}
             ]
         },
         {
             "frage": "Welche Angabe reicht allein noch nicht aus, um eine quadratische Funktion eindeutig zu bestimmen?",
-            "antworten": ["zwei Nullstellen", "ein Scheitel und ein weiterer Punkt", "zwei Nullstellen und ein weiterer Punkt", "drei geeignete Punkte"],
-            "fehler": ["Mit Scheitel und weiterem Punkt den bestimmbaren Streckfaktor übersehen", "Den zusätzlichen Punkt zur Bestimmung des Streckfaktors nicht berücksichtigt", "Die drei unabhängigen Punktbedingungen für \\(a,b,c\\) unterschätzt"]
+            "antworten": ["zwei Nullstellen", "ein Scheitelpunkt und ein weiterer Punkt", "zwei Nullstellen und ein weiterer Punkt", "drei geeignete Punkte"],
+            "fehler": ["Mit Scheitelpunkt und weiterem Punkt den bestimmbaren Öffnungsfaktor übersehen", "Den zusätzlichen Punkt zur Bestimmung des Öffnungsfaktors nicht berücksichtigt", "Die drei unabhängigen Punktbedingungen für \\(a,b,c\\) unterschätzt"]
         },
         {
             "frage": "Die Punkte \\(A(0\\mid1)\\), \\(B(1\\mid3)\\) und \\(C(-1\\mid1)\\) liegen auf \\(f(x)=ax^2+bx+c\\). Welche Gleichung stammt von \\(A\\)?",

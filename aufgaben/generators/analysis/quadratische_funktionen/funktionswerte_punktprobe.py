@@ -65,7 +65,8 @@ class FunktionswertePunktprobeQuadGenerator(TaskGenerator):
                 y1 = e + a * k2
                 r = math.sqrt(k2)
                 stellen = [d - r, d + r]
-            if not ist_glatt(y1) or y1 == 0 or abs(y1) > 80 or abs(y0) > 120:
+            # y1 == y0: Die erste Teilfrage würde eine Lösung der zweiten verraten.
+            if not ist_glatt(y1) or y1 in (0, y0) or abs(y1) > 80 or abs(y0) > 120:
                 continue
 
             # Punktprobe

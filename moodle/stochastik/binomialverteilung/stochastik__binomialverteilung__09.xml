@@ -521,7 +521,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(|X-\mu|>4\)</p>]]></text>
+      <text><![CDATA[<p>\(|X-\mu|&gt;4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -533,7 +533,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(|X-\mu|<4\)</p>]]></text>
+      <text><![CDATA[<p>\(|X-\mu|&lt;4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inneres Ereignis nur streng formuliert</p>]]></text>
       </feedback>

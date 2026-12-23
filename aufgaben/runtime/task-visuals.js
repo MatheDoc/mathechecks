@@ -1,8 +1,8 @@
 import { baumBlaetter, baumTiefe, buildAbBaum, buildBaum } from "../../assets/js/visuals/baumdiagramm.js?v=20261214-baum9";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js";
-import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261223-gitter2";
+import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261223-tabellen";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20261223-gitter2";
+import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20261223-tabellen";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 function toNumber(value, fallback) {
@@ -660,9 +660,11 @@ function buildWktTable(spec) {
  * Allgemeine Datentabelle. `bloecke` ist eine Liste von { kopf, zeilen }, die
  * untereinander in einer Tabelle stehen (z. B. Kosten je ME, ein Block je
  * Produktionsstufe); ohne `bloecke` bilden `kopf` und `zeilen` einen Block.
+ * Ein Block ohne `kopf` beginnt eine neue, abgesetzte Tabelle (z. B. Wertetabellen von f und g
+ * mit eigener x-Zeile). Rückgabe: Liste der Tabellen, alle mit gleich vielen Spalten.
  * Kürzere Zeilen werden mit leeren Zellen aufgefüllt.
  */
-function buildDatenTabelle(spec) {
+function buildDatenTabellen(spec) {
     const bloecke = (Array.isArray(spec?.bloecke) ? spec.bloecke : [spec]).map((block) => ({
         kopf: Array.isArray(block?.kopf) ? block.kopf : [],
         zeilen: Array.isArray(block?.zeilen) ? block.zeilen.filter(Array.isArray) : [],
@@ -692,29 +694,36 @@ function buildDatenTabelle(spec) {
         return tr;
     };
 
-    const table = document.createElement("table");
-    table.classList.add("daten-tabelle");
-    if (spec?.breit) table.classList.add("daten-tabelle--breit");
-    const tbody = document.createElement("tbody");
+    const tabellen = [];
     let datenzeile = 0;
     bloecke.forEach((block) => {
+        if (!tabellen.length || !block.kopf.length) {
+            const table = document.createElement("table");
+            table.classList.add("daten-tabelle");
+            if (spec?.breit) table.classList.add("daten-tabelle--breit");
+            table.appendChild(document.createElement("tbody"));
+            tabellen.push(table);
+        }
+        const tbody = tabellen[tabellen.length - 1].tBodies[0];
         if (block.kopf.length) tbody.appendChild(zeile("th", block.kopf));
         block.zeilen.forEach((werte) => {
             tbody.appendChild(zeile("td", werte, datenzeile));
             datenzeile += 1;
         });
     });
-    table.appendChild(tbody);
-    return table;
+    if (tabellen.length > 1) tabellen.forEach((table) => table.classList.add("daten-tabelle--teil"));
+    return tabellen;
 }
 
-function appendScrollTable(wrapper, tbl) {
+function appendScrollTable(wrapper, ...tabellen) {
     const tableWrapper = document.createElement("div");
     tableWrapper.className = "intro";
     const scrollWrapper = document.createElement("div");
     scrollWrapper.className = "table-scroll";
-    ensureEqualColumns(tbl);
-    scrollWrapper.appendChild(tbl);
+    tabellen.forEach((tbl) => {
+        ensureEqualColumns(tbl);
+        scrollWrapper.appendChild(tbl);
+    });
     tableWrapper.appendChild(scrollWrapper);
     wrapper.appendChild(tableWrapper);
 }
@@ -829,7 +838,7 @@ export function renderVisual(task, wrapper) {
     }
 
     if (specType === "tabelle") {
-        appendScrollTable(wrapper, buildDatenTabelle(spec));
+        appendScrollTable(wrapper, ...buildDatenTabellen(spec));
         return;
     }
 

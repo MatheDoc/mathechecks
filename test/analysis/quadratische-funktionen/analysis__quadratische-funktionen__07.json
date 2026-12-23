@@ -22,9 +22,23 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(f(x)=2x^2-1\\). Wie groß ist \\(f(2)\\)?",
-            "antworten": ["\\(7\\)", "\\(3\\)", "\\(15\\)", "\\(8\\)"],
-            "fehler": ["Zuerst \\(2\\cdot2-1\\) gerechnet und das Quadrat übersehen", "Den gesamten Term \\(2\\cdot2\\) quadriert und danach \\(1\\) abgezogen", "Konstanten Term \\(-1\\) nicht berücksichtigt"]
+            "frage": "Gegeben ist \\(f(x)=(x-3)^2+2\\). Für welche \\(x\\) gilt \\(f(x)=2\\)?",
+            "antworten": ["Nur \\(x=3\\)", "\\(x=1\\) oder \\(x=5\\)", "Nur \\(x=-3\\)", "für kein \\(x\\)"],
+            "fehler": ["Beim Umstellen \\(2\\) addiert statt subtrahiert", "Vorzeichen in der Klammer direkt übernommen", "Aus \\((x-3)^2=0\\) geschlossen, dass es keine Lösung gibt"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=(x-[[d]])^2+[[e]]\\). Für welche \\(x\\) gilt \\(f(x)=[[e]]\\)?",
+                "antworten": ["Nur \\(x=[[d]]\\)","\\(x=[[u]]\\) oder \\(x=[[v]]\\)","Nur \\(x=[[nd]]\\)","für kein \\(x\\)"],
+                "fehler": ["Beim Umstellen \\([[e]]\\) addiert statt subtrahiert","Vorzeichen in der Klammer direkt übernommen","Aus \\((x-[[d]])^2=0\\) geschlossen, dass es keine Lösung gibt"]
+            },
+            "rechnung": {"nd": "-d", "u": "d-sqrt(2*e)", "v": "d+sqrt(2*e)"},
+            "varianten": [
+                {"d": "3", "e": "2", "nd": "-3", "u": "1", "v": "5"},
+                {"d": "5", "e": "2", "nd": "-5", "u": "3", "v": "7"},
+                {"d": "1", "e": "8", "nd": "-1", "u": "-3", "v": "5"},
+                {"d": "4", "e": "8", "nd": "-4", "u": "0", "v": "8"},
+                {"d": "6", "e": "2", "nd": "-6", "u": "4", "v": "8"},
+                {"d": "2", "e": "8", "nd": "-2", "u": "-2", "v": "6"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=x^2-4x\\). Wie groß ist \\(f(-1)\\)?",
@@ -53,28 +67,27 @@
         },
         {
             "frage": "Gegeben ist \\(f(x)=x^2-4\\). Für welche \\(x\\) gilt \\(f(x)=5\\)?",
-            "antworten": ["\\(x=-3\\) oder \\(x=3\\)", "\\(x=-1\\) oder \\(x=1\\)", "\\(x=-9\\) oder \\(x=9\\)", "Nur \\(x=3\\)"],
-            "fehler": ["Beim Umstellen \\(-4\\) nicht auf die andere Seite gebracht", "Nicht die Wurzel aus \\(9\\), sondern \\(9\\) verwendet", "Negativen Wert beim Wurzelziehen übersehen"],
+            "antworten": ["\\(x=-3\\) oder \\(x=3\\)", "\\(x=-1\\) oder \\(x=1\\)", "\\(x=-2\\) oder \\(x=2\\)", "Nur \\(x=3\\)"],
+            "fehler": ["Beim Umstellen \\(4\\) subtrahiert statt addiert", "Nullstellen berechnet, den Funktionswert \\(5\\) nicht beachtet", "Negativen Wert beim Wurzelziehen übersehen"],
             "vorlage": {
                 "frage": "Gegeben ist \\(f(x)=x^2-[[c]]\\). Für welche \\(x\\) gilt \\(f(x)=[[y]]\\)?",
-                "antworten": ["\\(x=[[nw]]\\) oder \\(x=[[w]]\\)","\\(x=[[nv]]\\) oder \\(x=[[v]]\\)","\\(x=[[nq]]\\) oder \\(x=[[q]]\\)","Nur \\(x=[[w]]\\)"],
-                "fehler": ["Beim Umstellen \\(-[[c]]\\) nicht auf die andere Seite gebracht","Nicht die Wurzel aus \\([[q]]\\), sondern \\([[q]]\\) verwendet","Negativen Wert beim Wurzelziehen übersehen"]
+                "antworten": ["\\(x=[[nw]]\\) oder \\(x=[[w]]\\)","\\(x=[[nv]]\\) oder \\(x=[[v]]\\)","\\(x=[[nz]]\\) oder \\(x=[[z]]\\)","Nur \\(x=[[w]]\\)"],
+                "fehler": ["Beim Umstellen \\([[c]]\\) subtrahiert statt addiert","Nullstellen berechnet, den Funktionswert \\([[y]]\\) nicht beachtet","Negativen Wert beim Wurzelziehen übersehen"]
             },
-            "rechnung": {"y": "w*w-c", "q": "w*w", "nw": "-w", "v": "sqrt(w*w-2*c)", "nv": "-sqrt(w*w-2*c)", "nq": "-w*w"},
+            "rechnung": {"y": "w*w-c", "nw": "-w", "v": "sqrt(w*w-2*c)", "nv": "-sqrt(w*w-2*c)", "z": "sqrt(c)", "nz": "-sqrt(c)"},
             "varianten": [
-                {"c": "4", "w": "3", "y": "5", "q": "9", "nw": "-3", "v": "1", "nv": "-1", "nq": "-9"},
-                {"c": "8", "w": "5", "y": "17", "q": "25", "nw": "-5", "v": "3", "nv": "-3", "nq": "-25"},
-                {"c": "6", "w": "4", "y": "10", "q": "16", "nw": "-4", "v": "2", "nv": "-2", "nq": "-16"},
-                {"c": "12", "w": "5", "y": "13", "q": "25", "nw": "-5", "v": "1", "nv": "-1", "nq": "-25"},
-                {"c": "16", "w": "6", "y": "20", "q": "36", "nw": "-6", "v": "2", "nv": "-2", "nq": "-36"},
-                {"c": "20", "w": "7", "y": "29", "q": "49", "nw": "-7", "v": "3", "nv": "-3", "nq": "-49"},
-                {"c": "24", "w": "7", "y": "25", "q": "49", "nw": "-7", "v": "1", "nv": "-1", "nq": "-49"}
+                {"c": "4", "w": "3", "y": "5", "nw": "-3", "v": "1", "nv": "-1", "z": "2", "nz": "-2"},
+                {"c": "16", "w": "6", "y": "20", "nw": "-6", "v": "2", "nv": "-2", "z": "4", "nz": "-4"},
+                {"c": "16", "w": "9", "y": "65", "nw": "-9", "v": "7", "nv": "-7", "z": "4", "nz": "-4"},
+                {"c": "36", "w": "9", "y": "45", "nw": "-9", "v": "3", "nv": "-3", "z": "6", "nz": "-6"},
+                {"c": "36", "w": "11", "y": "85", "nw": "-11", "v": "7", "nv": "-7", "z": "6", "nz": "-6"},
+                {"c": "64", "w": "12", "y": "80", "nw": "-12", "v": "4", "nv": "-4", "z": "8", "nz": "-8"}
             ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=x^2+1\\). Für welche \\(x\\) gilt \\(f(x)=-3\\)?",
             "antworten": ["für kein \\(x\\)", "\\(x=-2\\) oder \\(x=2\\)", "\\(x=2\\)", "\\(x=-4\\)"],
-            "fehler": ["Vorzeichen übersehen, Wurzel aus \\(4\\) gezogen", "Vorzeichen übersehen und negative Lösung vergessen", "\\(-3\\) und \\(1\\) falsch verrechnet"]
+            "fehler": ["Vorzeichen übersehen, Wurzel aus \\(4\\) gezogen", "Vorzeichen übersehen und negative Lösung vergessen", "\\(x^2=-4\\) wie eine lineare Gleichung behandelt"]
         },
         {
             "frage": "Gegeben ist \\(f(x)=x^2-3\\). Wie liegt der Punkt \\(P(2\\mid 3)\\) zum Graphen?",
@@ -89,7 +102,7 @@
         {
             "frage": "Gegeben ist \\(f(x)=-x^2+5\\). Wie liegt der Punkt \\(P(1\\mid 2)\\) zum Graphen?",
             "antworten": ["unterhalb des Graphen", "oberhalb des Graphen", "auf dem Graphen", "Das lässt sich nicht entscheiden."],
-            "fehler": ["Vergleich umgedreht", "Vorzeichen von \\(-x^2\\) übersehen", "Punktprobe unbekannt"]
+            "fehler": ["Vergleich umgedreht", "Punktprobe nicht durchgeführt", "Punktprobe unbekannt"]
         },
         {
             "frage": "Wie prüfst du, ob \\(P(3\\mid 7)\\) auf dem Graphen von \\(f\\) liegt?",

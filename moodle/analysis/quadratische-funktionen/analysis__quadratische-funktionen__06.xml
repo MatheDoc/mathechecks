@@ -73,7 +73,7 @@
       <text>analysis__quadratische-funktionen__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=4(x+1)(x-5)\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=4(x+3)(x-1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=5\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=1\) und \(x_2=-5\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=4\) und \(x_2=5\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4\) und \(x_2=1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorfaktor \(4\) fälschlich als erste Nullstelle verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Vorfaktor \(4\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \(5\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Der Vorfaktor \(4\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \(1\) übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__quadratische-funktionen__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstelle gehört zum Faktor \(x+7\)?</p>]]></text>
+      <text><![CDATA[<p>Bei welcher Funktion ist die pq-Formel der schnellste Weg zu den Nullstellen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-7\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x^2+6x-2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=7\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3x^2+11x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Fehlendes Absolutglied nicht erkannt: \(x\) ausklammern ist schneller</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=4x^2-28\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Variable fälschlich direkt null gesetzt</p>]]></text>
+        <text><![CDATA[<p>Fehlendes \(x\)-Glied nicht erkannt: nach \(x^2\) auflösen ist schneller</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=0{,}5(x-7)^2-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten von \(x\) statt konstanten Term betrachtet</p>]]></text>
+        <text><![CDATA[<p>Scheitelpunktform nicht genutzt: nach dem Quadrat auflösen ist schneller</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=5\) und \(x_2=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-3\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Verschiebung \(d=2\) nach dem Wurzelziehen nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=11\) und \(x_2=-7\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-7\) und \(x_2=11\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nicht die Wurzel aus \(9\), sondern \(9\) addiert und subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=5\) und \(x_2=1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=1\) und \(x_2=5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beim kleineren Wert \(2-3\) das Vorzeichen falsch berechnet</p>]]></text>
       </feedback>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle \(x=0\) beim Ausklammern verloren</p>]]></text>
+        <text><![CDATA[<p>Durch \(x\) geteilt und dabei die Nullstelle \(0\) verloren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_1=0\) und \(x_2=6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur \(x\), nicht \(2x\) ausgeklammert</p>]]></text>
+        <text><![CDATA[<p>Beim Auflösen nicht durch \(2\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_1=0\) und \(x_2=-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenfehler</p>]]></text>
+        <text><![CDATA[<p>Beim Auflösen der Klammer das Vorzeichen nicht gewechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -529,7 +529,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>negative Lösung vergessen</p>]]></text>
+        <text><![CDATA[<p>Negative Lösung vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

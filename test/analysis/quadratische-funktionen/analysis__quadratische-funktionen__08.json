@@ -3,10 +3,10 @@
         {
             "frage": "Welcher Ansatz bestimmt die Schnittpunkte der Graphen von \\(f\\) und \\(g\\)?",
             "antworten": ["\\(f(x)=g(x)\\)", "\\(f(x)=0\\)", "\\(g(x)=0\\)", "\\(f(0)=g(0)\\)"],
-            "fehler": ["Nullstellen von \\(f\\) statt Schnittpunkte beider Graphen gesucht", "Nullstellen von \\(g\\) statt Schnittpunkte beider Graphen gesucht", "Nur die y-Achsenabschnitte statt gleicher Funktionswerte verglichen"]
+            "fehler": ["Nullstellen von \\(f\\) statt Schnittpunkte beider Graphen gesucht", "Nullstellen von \\(g\\) statt Schnittpunkte beider Graphen gesucht", "Nur die \\(y\\)-Achsenabschnitte statt gleicher Funktionswerte verglichen"]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=x^2\\) und \\(g(x)=x+2\\). Welche Gleichung liefert die x-Koordinaten der Schnittpunkte?",
+            "frage": "Gegeben sind \\(f(x)=x^2\\) und \\(g(x)=x+2\\). Welche Gleichung liefert die \\(x\\)-Koordinaten der Schnittpunkte?",
             "antworten": ["\\(x^2=x+2\\)", "\\(x^2=0\\)", "\\(x+2=0\\)", "\\(x=x+2\\)"],
             "fehler": ["Nur die Nullstellen der Parabel angesetzt", "Nur die Nullstelle der Geraden angesetzt", "Quadrat im Funktionsterm von \\(f\\) verloren"]
         },
@@ -35,13 +35,13 @@
             ]
         },
         {
-            "frage": "Für einen Schnittpunkt von \\(f(x)=x^2\\) und \\(g(x)=x+2\\) gilt \\(x=2\\). Wie groß ist die y-Koordinate?",
+            "frage": "Für einen Schnittpunkt der Graphen von \\(f(x)=x^2\\) und \\(g(x)=x+2\\) gilt \\(x=2\\). Wie groß ist die \\(y\\)-Koordinate des Schnittpunkts?",
             "antworten": ["\\(y=4\\)", "\\(y=2\\)", "\\(y=6\\)", "\\(y=8\\)"],
-            "fehler": ["x-Koordinate direkt als y-Koordinate übernommen", "Zum Funktionswert \\(f(2)=4\\) fälschlich die x-Koordinate \\(2\\) addiert", "Fälschlich \\(2^3\\) statt \\(2^2\\) berechnet"],
+            "fehler": ["\\(x\\)-Koordinate direkt als \\(y\\)-Koordinate übernommen", "Zum Funktionswert \\(f(2)=4\\) fälschlich die \\(x\\)-Koordinate \\(2\\) addiert", "Fälschlich \\(2^3\\) statt \\(2^2\\) berechnet"],
             "vorlage": {
-                "frage": "Für einen Schnittpunkt von \\(f(x)=x^2\\) und \\(g(x)=x+[[c]]\\) gilt \\(x=[[x]]\\). Wie groß ist die y-Koordinate?",
+                "frage": "Für einen Schnittpunkt der Graphen von \\(f(x)=x^2\\) und \\(g(x)=x+[[c]]\\) gilt \\(x=[[x]]\\). Wie groß ist die \\(y\\)-Koordinate des Schnittpunkts?",
                 "antworten": ["\\(y=[[r]]\\)","\\(y=[[x]]\\)","\\(y=[[s]]\\)","\\(y=[[k]]\\)"],
-                "fehler": ["x-Koordinate direkt als y-Koordinate übernommen","Zum Funktionswert \\(f([[x]])=[[r]]\\) fälschlich die x-Koordinate \\([[x]]\\) addiert","Fälschlich \\([[x]]^3\\) statt \\([[x]]^2\\) berechnet"]
+                "fehler": ["\\(x\\)-Koordinate direkt als \\(y\\)-Koordinate übernommen","Zum Funktionswert \\(f([[x]])=[[r]]\\) fälschlich die \\(x\\)-Koordinate \\([[x]]\\) addiert","Fälschlich \\([[x]]^3\\) statt \\([[x]]^2\\) berechnet"]
             },
             "rechnung": {"c": "x*x-x", "r": "x*x", "s": "x*x+x", "k": "x*x*x"},
             "varianten": [
@@ -52,16 +52,30 @@
             ]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=x^2-1\\) und \\(g(x)=3\\). Welche Gleichung bestimmt die x-Koordinaten der Schnittpunkte?",
-            "antworten": ["\\(x^2-1=3\\)", "\\(x^2-1=0\\)", "\\(x^2=3x\\)", "\\(x^2+1=3\\)"],
-            "fehler": ["Nullstellen der Parabel statt Schnittpunkte mit \\(g\\) gesucht", "Konstante Funktion \\(g(x)=3\\) fälschlich als \\(g(x)=3x\\) gelesen", "Vorzeichen des konstanten Terms von \\(f\\) verändert"]
+            "frage": "Gegeben sind \\(f(x)=x^2+3x\\) und \\(g(x)=x^2+x+4\\). Welche Gleichung entsteht nach dem Gleichsetzen und Zusammenfassen?",
+            "antworten": ["\\(2x-4=0\\)", "\\(2x+4=0\\)", "\\(4x-4=0\\)", "\\(2x^2+4x+4=0\\)"],
+            "fehler": ["Konstanten Term beim Herüberbringen mit falschem Vorzeichen übernommen", "Linearen Term beim Herüberbringen mit falschem Vorzeichen übernommen", "Terme der rechten Seite addiert statt subtrahiert"],
+            "vorlage": {
+                "frage": "Gegeben sind \\(f(x)=[[F]]\\) und \\(g(x)=[[G]]\\). Welche Gleichung entsteht nach dem Gleichsetzen und Zusammenfassen?",
+                "antworten": ["\\([[r]]=0\\)", "\\([[f1]]=0\\)", "\\([[f2]]=0\\)", "\\([[f3]]=0\\)"]
+            },
+            "rechnung": {"F": "term(1,b,0)", "G": "term(1,m,n)", "r": "term(b-m,-n)", "f1": "term(b-m,n)", "f2": "term(b+m,-n)", "f3": "term(2,b+m,n)"},
+            "varianten": [
+                {"b": "3", "m": "1", "n": "4", "F": "x^2+3x", "G": "x^2+x+4", "r": "2x-4", "f1": "2x+4", "f2": "4x-4", "f3": "2x^2+4x+4"},
+                {"b": "5", "m": "2", "n": "6", "F": "x^2+5x", "G": "x^2+2x+6", "r": "3x-6", "f1": "3x+6", "f2": "7x-6", "f3": "2x^2+7x+6"},
+                {"b": "4", "m": "1", "n": "9", "F": "x^2+4x", "G": "x^2+x+9", "r": "3x-9", "f1": "3x+9", "f2": "5x-9", "f3": "2x^2+5x+9"},
+                {"b": "7", "m": "3", "n": "8", "F": "x^2+7x", "G": "x^2+3x+8", "r": "4x-8", "f1": "4x+8", "f2": "10x-8", "f3": "2x^2+10x+8"},
+                {"b": "6", "m": "1", "n": "5", "F": "x^2+6x", "G": "x^2+x+5", "r": "5x-5", "f1": "5x+5", "f2": "7x-5", "f3": "2x^2+7x+5"},
+                {"b": "5", "m": "1", "n": "12", "F": "x^2+5x", "G": "x^2+x+12", "r": "4x-12", "f1": "4x+12", "f2": "6x-12", "f3": "2x^2+6x+12"},
+                {"b": "8", "m": "2", "n": "3", "F": "x^2+8x", "G": "x^2+2x+3", "r": "6x-3", "f1": "6x+3", "f2": "10x-3", "f3": "2x^2+10x+3"}
+            ]
         },
         {
-            "frage": "Welche x-Koordinaten erfüllen \\(x^2-1=3\\)?",
+            "frage": "Welche \\(x\\)-Koordinaten erfüllen \\(x^2-1=3\\)?",
             "antworten": ["\\(x=-2\\) oder \\(x=2\\)", "\\(x=-4\\) oder \\(x=4\\)", "\\(x=-\\sqrt{3}\\) oder \\(x=\\sqrt{3}\\)", "Nur \\(x=2\\)"],
             "fehler": ["Nicht die Wurzel aus \\(4\\), sondern \\(4\\) verwendet", "Konstanten Term \\(-1\\) beim Umstellen nicht berücksichtigt", "Negativen Wert beim Wurzelziehen übersehen"],
             "vorlage": {
-                "frage": "Welche x-Koordinaten erfüllen \\(x^2-[[c]]=[[y]]\\)?",
+                "frage": "Welche \\(x\\)-Koordinaten erfüllen \\(x^2-[[c]]=[[y]]\\)?",
                 "antworten": ["\\(x=[[nw]]\\) oder \\(x=[[w]]\\)","\\(x=[[nq]]\\) oder \\(x=[[q]]\\)","\\(x=-[[v]]\\) oder \\(x=[[v]]\\)","Nur \\(x=[[w]]\\)"],
                 "fehler": ["Nicht die Wurzel aus \\([[q]]\\), sondern \\([[q]]\\) verwendet","Konstanten Term \\(-[[c]]\\) beim Umstellen nicht berücksichtigt","Negativen Wert beim Wurzelziehen übersehen"]
             },
@@ -76,13 +90,13 @@
             ]
         },
         {
-            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x=-1\\). Es gilt \\(g(x)=2x+3\\). Wie groß ist die y-Koordinate?",
+            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x=-1\\). Es gilt \\(g(x)=2x+3\\). Wie groß ist die \\(y\\)-Koordinate des Schnittpunkts?",
             "antworten": ["\\(y=1\\)", "\\(y=5\\)", "\\(y=-1\\)", "\\(y=3\\)"],
-            "fehler": ["Vorzeichen von \\(x=-1\\) beim Einsetzen übersehen", "x-Koordinate direkt als y-Koordinate übernommen", "Nur den y-Achsenabschnitt angegeben"],
+            "fehler": ["Vorzeichen von \\(x=-1\\) beim Einsetzen übersehen", "\\(x\\)-Koordinate direkt als \\(y\\)-Koordinate übernommen", "Nur den \\(y\\)-Achsenabschnitt angegeben"],
             "vorlage": {
-                "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x=[[x]]\\). Es gilt \\(g(x)=[[T]]\\). Wie groß ist die y-Koordinate?",
+                "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x=[[x]]\\). Es gilt \\(g(x)=[[T]]\\). Wie groß ist die \\(y\\)-Koordinate des Schnittpunkts?",
                 "antworten": ["\\(y=[[r]]\\)","\\(y=[[f1]]\\)","\\(y=[[x]]\\)","\\(y=[[b]]\\)"],
-                "fehler": ["Vorzeichen von \\(x=[[x]]\\) beim Einsetzen übersehen","x-Koordinate direkt als y-Koordinate übernommen","Nur den y-Achsenabschnitt angegeben"]
+                "fehler": ["Vorzeichen von \\(x=[[x]]\\) beim Einsetzen übersehen","\\(x\\)-Koordinate direkt als \\(y\\)-Koordinate übernommen","Nur den \\(y\\)-Achsenabschnitt angegeben"]
             },
             "rechnung": {"T": "term(m,b)", "r": "m*x+b", "f1": "-m*x+b"},
             "varianten": [
@@ -96,9 +110,25 @@
             ]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=x^2+1\\) und \\(g(x)=2x\\). Welche Gleichung entsteht nach dem Gleichsetzen?",
-            "antworten": ["\\(x^2+1=2x\\)", "\\(x^2+1=0\\)", "\\(x^2=2x+1\\)", "\\(x+1=2x\\)"],
-            "fehler": ["Nullstellen von \\(f\\) statt Schnittpunkte gesucht", "Konstanten Term beim Verschieben auf die rechte Seite mit falschem Vorzeichen übernommen", "Quadrat im Funktionsterm von \\(f\\) verloren"]
+            "frage": "Gleichsetzen von \\(f(x)\\) und \\(g(x)\\) führt auf \\(x^2-2x+1=0\\). Wie viele Schnittpunkte haben die Graphen?",
+            "antworten": ["Genau einen", "Zwei", "Keinen", "Unendlich viele"],
+            "fehler": ["Das \\(\\pm\\) der pq-Formel immer als zwei Lösungen gedeutet", "Aus \\(D=0\\) geschlossen, dass es keine Lösung gibt", "Mit dem Fall identischer Graphen verwechselt"],
+            "vorlage": {
+                "frage": "Gleichsetzen von \\(f(x)\\) und \\(g(x)\\) führt auf \\([[T]]=0\\). Wie viele Schnittpunkte haben die Graphen?",
+                "antworten": ["[[r]]", "[[f1]]", "[[f2]]", "Unendlich viele"],
+                "fehler": ["[[e1]]", "[[e2]]", "Mit dem Fall identischer Graphen verwechselt"]
+            },
+            "rechnung": {"T": "term(1,p,q)"},
+            "varianten": [
+                {"p": "-2", "q": "1", "T": "x^2-2x+1", "r": "Genau einen", "f1": "Zwei", "f2": "Keinen", "e1": "Das \\(\\pm\\) der pq-Formel immer als zwei Lösungen gedeutet", "e2": "Aus \\(D=0\\) geschlossen, dass es keine Lösung gibt"},
+                {"p": "-4", "q": "3", "T": "x^2-4x+3", "r": "Zwei", "f1": "Genau einen", "f2": "Keinen", "e1": "In der pq-Formel nur das Plus berücksichtigt", "e2": "Vorzeichen der Diskriminante falsch bestimmt"},
+                {"p": "2", "q": "5", "T": "x^2+2x+5", "r": "Keinen", "f1": "Zwei", "f2": "Genau einen", "e1": "Das \\(\\pm\\) der pq-Formel immer als zwei Lösungen gedeutet", "e2": "Negative Diskriminante wie \\(D=0\\) behandelt"},
+                {"p": "6", "q": "9", "T": "x^2+6x+9", "r": "Genau einen", "f1": "Zwei", "f2": "Keinen", "e1": "Das \\(\\pm\\) der pq-Formel immer als zwei Lösungen gedeutet", "e2": "Aus \\(D=0\\) geschlossen, dass es keine Lösung gibt"},
+                {"p": "2", "q": "-3", "T": "x^2+2x-3", "r": "Zwei", "f1": "Genau einen", "f2": "Keinen", "e1": "In der pq-Formel nur das Plus berücksichtigt", "e2": "Vorzeichen der Diskriminante falsch bestimmt"},
+                {"p": "-4", "q": "5", "T": "x^2-4x+5", "r": "Keinen", "f1": "Zwei", "f2": "Genau einen", "e1": "Das \\(\\pm\\) der pq-Formel immer als zwei Lösungen gedeutet", "e2": "Negative Diskriminante wie \\(D=0\\) behandelt"},
+                {"p": "-4", "q": "4", "T": "x^2-4x+4", "r": "Genau einen", "f1": "Zwei", "f2": "Keinen", "e1": "Das \\(\\pm\\) der pq-Formel immer als zwei Lösungen gedeutet", "e2": "Aus \\(D=0\\) geschlossen, dass es keine Lösung gibt"},
+                {"p": "-6", "q": "8", "T": "x^2-6x+8", "r": "Zwei", "f1": "Genau einen", "f2": "Keinen", "e1": "In der pq-Formel nur das Plus berücksichtigt", "e2": "Vorzeichen der Diskriminante falsch bestimmt"}
+            ]
         },
         {
             "frage": "Gegeben sind \\(f(x)=x^2+2\\) und \\(g(x)=2x^2-2\\). Welche Gleichung entsteht beim Gleichsetzen?",

@@ -13,9 +13,9 @@ Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear no
 
 Die $x$-Werte wachsen in gleichen Schritten. Erste und zweite Differenzen:
 
-| erste Differenzen | $2$ | $6$ | $10$ | $14$ |
-|---|---|---|---|---|
-| **zweite Differenzen** | | $4$ | $4$ | $4$ |
+| erste Differenzen | | $2$ | $6$ | $10$ | $14$ |
+|---|---|---|---|---|---|
+| **zweite Differenzen** | | | $4$ | $4$ | $4$ |
 
 Die ersten Differenzen sind nicht konstant, die zweiten schon. Die Tabelle gehört zu einer **quadratischen** Funktion.
 

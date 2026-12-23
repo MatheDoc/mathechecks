@@ -62,7 +62,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(H_1\) wird verworfen, weil \(18<21\) gilt</p>]]></text>
+      <text><![CDATA[<p>\(H_1\) wird verworfen, weil \(18&lt;21\) gilt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Richtung der Entscheidungsregel vertauscht</p>]]></text>
       </feedback>
@@ -109,7 +109,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur bei \(X>13\) wird \(H_0\) verworfen</p>]]></text>
+      <text><![CDATA[<p>Nur bei \(X&gt;13\) wird \(H_0\) verworfen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inklusive Grenze als strenge Grenze gelesen</p>]]></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>stochastik__hypothesentests__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(H_0:p\leq 0{,}4\) und \(H_1:p>0{,}4\). Welcher Wert für \(p\) wird verwendet, um \(P(\text{Fehler 1. Art})\) zu berechnen?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(H_0:p\leq 0{,}4\) und \(H_1:p&gt;0{,}4\). Welcher Wert für \(p\) wird verwendet, um \(P(\text{Fehler 1. Art})\) zu berechnen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -421,7 +421,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein beliebiger Wert \(p>0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Ein beliebiger Wert \(p&gt;0{,}4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Fehler 1. Art unter der Gegenhypothese berechnet</p>]]></text>
       </feedback>

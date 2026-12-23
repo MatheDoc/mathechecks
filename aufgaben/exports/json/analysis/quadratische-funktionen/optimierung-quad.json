@@ -15,173 +15,7 @@
     ]
   },
   {
-    "einleitung": "An einer Hauswand soll ein rechteckiges Gemüsebeet angelegt werden. Die Hauswand bildet eine Seite, für die anderen drei Seiten stehen 50 m Zaun zur Verfügung. Die beiden Seiten, die senkrecht zur Wand stehen, sind jeweils $ x $ Meter lang.",
-    "fragen": [
-      "Stelle eine Funktion $ A $ auf, die den Flächeninhalt in Quadratmetern in Abhängigkeit von $ x $ angibt. Gib sie in Normalform an.",
-      "Bestimme die Länge $ x $, für die der Flächeninhalt am größten ist.",
-      "Bestimme die Länge der Seite, die parallel zur Wand verläuft.",
-      "Bestimme den größten Flächeninhalt."
-    ],
-    "antworten": [
-      "$ A(x)= ${1:NUMERICAL:=-2,00:0,01}$ x^2+ ${1:NUMERICAL:=50,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
-      "{1:NUMERICAL:=12,50:0,01} m",
-      "{1:NUMERICAL:=25,00:0,01} m",
-      "{1:NUMERICAL:=312,50:0,01} m²"
-    ]
-  },
-  {
-    "einleitung": "Ein Feuerwerkskörper wird senkrecht nach oben geschossen. Seine Höhe über dem Boden wird näherungsweise beschrieben durch$$ h(t)=-5t^2+30t+1 $$mit der Zeit $ t $ in Sekunden nach dem Start und der Höhe $ h(t) $ in Metern.",
-    "fragen": [
-      "Gib an, ob $ h $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme den Zeitpunkt, zu dem der Feuerwerkskörper am höchsten ist.",
-      "Bestimme die größte Höhe."
-    ],
-    "antworten": [
-      "{1:MC:~=größten Wert~kleinsten Wert}",
-      "{1:NUMERICAL:=3,00:0,01} s",
-      "{1:NUMERICAL:=46,00:0,01} m"
-    ]
-  },
-  {
-    "einleitung": "Eine Kletterhalle verkauft eine Tageskarte zurzeit für 8 € und hat damit 300 Gäste am Tag. Eine Umfrage zeigt: Jeder Euro, um den die Tageskarte teurer wird, kostet 12 Gäste; jeder Euro, um den sie billiger wird, bringt ebenso viele dazu.",
-    "fragen": [
-      "Stelle eine Funktion $ E $ auf, die die Tageseinnahmen in Euro in Abhängigkeit vom Preis $ p $ der Tageskarte in Euro angibt. Gib sie in Normalform an.",
-      "Bestimme den Preis der Tageskarte, bei dem die Tageseinnahmen am größten sind.",
-      "Bestimme die größten Tageseinnahmen.",
-      "Gib an, ob die Tageskarte dafür teurer oder billiger werden muss."
-    ],
-    "antworten": [
-      "$ E(p)= ${1:NUMERICAL:=-12,00:0,01}$ p^2+ ${1:NUMERICAL:=396,00:0,01}$ p+ ${1:NUMERICAL:=0,00:0,01}",
-      "{1:NUMERICAL:=16,50:0,01} €",
-      "{1:NUMERICAL:=3267,00:0,01} €",
-      "{1:MC:~=teurer~billiger}"
-    ]
-  },
-  {
-    "einleitung": "Ein Quadrat $ ABCD $ hat die Seitenlänge 4 cm. Auf jeder Seite wird ein Punkt so gewählt, dass er von der vorherigen Ecke (im Umlauf $ A \\to B \\to C \\to D $) jeweils $ x $ cm entfernt ist. Die vier Punkte bilden ein kleineres, gedrehtes Quadrat. Nach dem Satz des Pythagoras hat es den Flächeninhalt $ A(x) = x^2 + (4-x)^2 $ (in cm²).",
-    "fragen": [
-      "Gib $ A(x) $ in Normalform an.",
-      "Bestimme $ x $ so, dass das innere Quadrat den kleinsten Flächeninhalt hat.",
-      "Bestimme den kleinsten Flächeninhalt.",
-      "Gib an, welchen Anteil der Fläche des großen Quadrats das innere Quadrat dann einnimmt."
-    ],
-    "antworten": [
-      "$ A(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=-8,00:0,01}$ x+ ${1:NUMERICAL:=16,00:0,01}",
-      "{1:NUMERICAL:=2,00:0,01} cm",
-      "{1:NUMERICAL:=8,00:0,01} cm²",
-      "{1:MC:~ein Viertel~=die Hälfte~drei Viertel}"
-    ]
-  },
-  {
-    "einleitung": "Der Wasserstand eines Stausees über ein Jahr wird näherungsweise beschrieben durch$$ W(t)=0{,}1t^2-1{,}6t+20{,}4 $$mit der Zeit $ t $ in Monaten seit Jahresbeginn ($ 0 \\le t \\le 12 $) und dem Wasserstand $ W(t) $ in Metern.",
-    "fragen": [
-      "Gib an, ob $ W $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme den Zeitpunkt, zu dem der Wasserstand am niedrigsten ist.",
-      "Bestimme den niedrigsten Wasserstand."
-    ],
-    "antworten": [
-      "{1:MC:~größten Wert~=kleinsten Wert}",
-      "{1:NUMERICAL:=8,00:0,01} Monate",
-      "{1:NUMERICAL:=14,00:0,01} m"
-    ]
-  },
-  {
-    "einleitung": "Ein Draht von 20 cm Länge wird in zwei Stücke geschnitten. Aus jedem Stück wird ein Quadrat gebogen. Das erste Stück ist $ x $ cm lang. Die beiden Quadrate haben zusammen den Flächeninhalt $$ A(x) = \\left(\\frac{x}{4}\\right)^2 + \\left(\\frac{20-x}{4}\\right)^2 $$ (in cm²).",
-    "fragen": [
-      "Bestimme die Länge des ersten Stücks, für die der gesamte Flächeninhalt am kleinsten ist.",
-      "Bestimme den kleinsten gesamten Flächeninhalt.",
-      "Bestimme die Seitenlänge der beiden Quadrate in diesem Fall."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=10,00:0,01} cm",
-      "{1:NUMERICAL:=12,50:0,01} cm²",
-      "{1:NUMERICAL:=2,50:0,01} cm"
-    ]
-  },
-  {
-    "einleitung": "Die Anzahl der Gäste in einem Freibad an einem Sommertag wird näherungsweise beschrieben durch$$ G(t)=-12t^2+348t-1\\,023 $$mit der Uhrzeit $ t $ in Stunden ($ 8 \\le t \\le 20 $) und der Anzahl der Gäste $ G(t) $.",
-    "fragen": [
-      "Gib an, ob $ G $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme die Uhrzeit, zu der die meisten Gäste im Freibad sind.",
-      "Bestimme die größte Anzahl der Gäste."
-    ],
-    "antworten": [
-      "{1:MC:~=größten Wert~kleinsten Wert}",
-      "{1:NUMERICAL:=14,50:0,01} Uhr",
-      "{1:NUMERICAL:=1500,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Die Temperatur an einem Wintermorgen wird näherungsweise beschrieben durch$$ T(t)=0{,}2t^2-2{,}4t+1{,}2 $$mit der Zeit $ t $ in Stunden nach Mitternacht ($ 0 \\le t \\le 10 $) und der Temperatur $ T(t) $ in °C.",
-    "fragen": [
-      "Gib an, ob $ T $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme den Zeitpunkt, zu dem es am kältesten ist.",
-      "Bestimme die niedrigste Temperatur."
-    ],
-    "antworten": [
-      "{1:MC:~größten Wert~=kleinsten Wert}",
-      "{1:NUMERICAL:=6,00:0,01} h",
-      "{1:NUMERICAL:=-6,00:0,01} °C"
-    ]
-  },
-  {
-    "einleitung": "Ein Freibad verkauft eine Tageskarte zurzeit für 6 € und hat damit 240 Gäste am Tag. Eine Umfrage zeigt: Jeder Euro, um den die Tageskarte teurer wird, kostet 25 Gäste; jeder Euro, um den sie billiger wird, bringt ebenso viele dazu.",
-    "fragen": [
-      "Stelle eine Funktion $ E $ auf, die die Tageseinnahmen in Euro in Abhängigkeit vom Preis $ p $ der Tageskarte in Euro angibt. Gib sie in Normalform an.",
-      "Bestimme den Preis der Tageskarte, bei dem die Tageseinnahmen am größten sind.",
-      "Bestimme die größten Tageseinnahmen.",
-      "Gib an, ob die Tageskarte dafür teurer oder billiger werden muss."
-    ],
-    "antworten": [
-      "$ E(p)= ${1:NUMERICAL:=-25,00:0,01}$ p^2+ ${1:NUMERICAL:=390,00:0,01}$ p+ ${1:NUMERICAL:=0,00:0,01}",
-      "{1:NUMERICAL:=7,80:0,01} €",
-      "{1:NUMERICAL:=1521,00:0,01} €",
-      "{1:MC:~=teurer~billiger}"
-    ]
-  },
-  {
-    "einleitung": "Der Kraftstoffverbrauch eines Autos bei konstanter Geschwindigkeit wird näherungsweise beschrieben durch$$ V(v)=0{,}0025v^2-0{,}35v+17{,}75 $$mit der Geschwindigkeit $ v $ in km/h und dem Verbrauch $ V(v) $ in Litern je 100 km.",
-    "fragen": [
-      "Gib an, ob $ V $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme die Geschwindigkeit, bei der der Verbrauch am geringsten ist.",
-      "Bestimme den geringsten Verbrauch."
-    ],
-    "antworten": [
-      "{1:MC:~größten Wert~=kleinsten Wert}",
-      "{1:NUMERICAL:=70,00:0,01} km/h",
-      "{1:NUMERICAL:=5,50:0,01} l"
-    ]
-  },
-  {
-    "einleitung": "Eine Wasserrakete startet vom Boden. Ihre Flugbahn wird näherungsweise beschrieben durch$$ h(x)=-0{,}05x^2+2x $$mit der waagerechten Entfernung $ x $ vom Startpunkt in Metern und der Höhe $ h(x) $ in Metern.",
-    "fragen": [
-      "Gib an, ob $ h $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme die waagerechte Entfernung vom Startpunkt, in der die Rakete am höchsten fliegt.",
-      "Bestimme die größte Flughöhe."
-    ],
-    "antworten": [
-      "{1:MC:~=größten Wert~kleinsten Wert}",
-      "{1:NUMERICAL:=20,00:0,01} m",
-      "{1:NUMERICAL:=20,00:0,01} m"
-    ]
-  },
-  {
-    "einleitung": "Ein Schultheater verkauft eine Eintrittskarte zurzeit für 12 € und hat damit 500 Zuschauerinnen und Zuschauer je Aufführung. Eine Umfrage zeigt: Jeder Euro, um den die Eintrittskarte teurer wird, kostet 20 Zuschauerinnen und Zuschauer; jeder Euro, um den sie billiger wird, bringt ebenso viele dazu.",
-    "fragen": [
-      "Stelle eine Funktion $ E $ auf, die die Einnahmen je Aufführung in Euro in Abhängigkeit vom Preis $ p $ der Eintrittskarte in Euro angibt. Gib sie in Normalform an.",
-      "Bestimme den Preis der Eintrittskarte, bei dem die Einnahmen je Aufführung am größten sind.",
-      "Bestimme die größten Einnahmen je Aufführung.",
-      "Gib an, ob die Eintrittskarte dafür teurer oder billiger werden muss."
-    ],
-    "antworten": [
-      "$ E(p)= ${1:NUMERICAL:=-20,00:0,01}$ p^2+ ${1:NUMERICAL:=740,00:0,01}$ p+ ${1:NUMERICAL:=0,00:0,01}",
-      "{1:NUMERICAL:=18,50:0,01} €",
-      "{1:NUMERICAL:=6845,00:0,01} €",
-      "{1:MC:~=teurer~billiger}"
-    ]
-  },
-  {
-    "einleitung": "Am Ufer eines geraden Kanals soll eine rechteckige Liegewiese abgesperrt werden. Das Ufer bildet eine Seite, für die übrigen drei Seiten stehen 30 m Absperrband zur Verfügung. Die beiden Seiten, die senkrecht zur Wand stehen, sind jeweils $ x $ Meter lang.",
+    "einleitung": "An einer Hauswand soll ein rechteckiges Gemüsebeet angelegt werden. Die Hauswand bildet eine Seite, für die anderen drei Seiten stehen 30 m Zaun zur Verfügung. Die beiden Seiten, die senkrecht zur Wand stehen, sind jeweils $ x $ Meter lang.",
     "fragen": [
       "Stelle eine Funktion $ A $ auf, die den Flächeninhalt in Quadratmetern in Abhängigkeit von $ x $ angibt. Gib sie in Normalform an.",
       "Bestimme die Länge $ x $, für die der Flächeninhalt am größten ist.",
@@ -193,6 +27,187 @@
       "{1:NUMERICAL:=7,50:0,01} m",
       "{1:NUMERICAL:=15,00:0,01} m",
       "{1:NUMERICAL:=112,50:0,01} m²"
+    ]
+  },
+  {
+    "einleitung": "Ein Feuerwerkskörper wird senkrecht nach oben geschossen. Seine Höhe über dem Boden wird näherungsweise beschrieben durch$$ h(t)=-5t^2+30t+1 $$mit der Zeit $ t $ in Sekunden nach dem Start und der Höhe $ h(t) $ in Metern.",
+    "fragen": [
+      "Gib an, ob $ h $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
+      "Bestimme den Zeitpunkt, zu dem die Höhe diesen Wert annimmt.",
+      "Bestimme die Höhe zu diesem Zeitpunkt."
+    ],
+    "antworten": [
+      "{1:MC:~=größten Wert~kleinsten Wert}",
+      "{1:NUMERICAL:=3,00:0,01} s",
+      "{1:NUMERICAL:=46,00:0,01} m"
+    ]
+  },
+  {
+    "einleitung": "Eine Kletterhalle verkauft eine Tageskarte zurzeit für 15 € und hat damit 400 Gäste am Tag. Eine Umfrage zeigt: Jeder Euro, um den die Tageskarte teurer wird, kostet 40 Gäste; jeder Euro, um den sie billiger wird, bringt ebenso viele dazu.",
+    "fragen": [
+      "Stelle eine Funktion $ E $ auf, die die Tageseinnahmen in Euro in Abhängigkeit vom Preis $ p $ der Tageskarte in Euro angibt. Gib sie in Normalform an.",
+      "Bestimme den Preis der Tageskarte, bei dem die Tageseinnahmen am größten sind.",
+      "Bestimme die größten Tageseinnahmen.",
+      "Gib an, ob die Tageskarte dafür teurer oder billiger werden muss."
+    ],
+    "antworten": [
+      "$ E(p)= ${1:NUMERICAL:=-40,00:0,01}$ p^2+ ${1:NUMERICAL:=1000,00:0,01}$ p+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=12,50:0,01} €",
+      "{1:NUMERICAL:=6250,00:0,01} €",
+      "{1:MC:~teurer~=billiger}"
+    ]
+  },
+  {
+    "einleitung": "Ein Quadrat $ ABCD $ hat die Seitenlänge 12 cm. Auf jeder Seite wird ein Punkt so gewählt, dass er von der vorherigen Ecke (im Umlauf $ A \\to B \\to C \\to D $) jeweils $ x $ cm entfernt ist. Die vier Punkte bilden ein kleineres, gedrehtes Quadrat. Nach dem Satz des Pythagoras hat es den Flächeninhalt $ A(x) = x^2 + (12-x)^2 $ (in cm²).",
+    "fragen": [
+      "Gib $ A(x) $ in Normalform an.",
+      "Bestimme $ x $ so, dass das innere Quadrat den kleinsten Flächeninhalt hat.",
+      "Bestimme den kleinsten Flächeninhalt.",
+      "Gib an, welchen Anteil der Fläche des großen Quadrats das innere Quadrat dann einnimmt."
+    ],
+    "antworten": [
+      "$ A(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=-24,00:0,01}$ x+ ${1:NUMERICAL:=144,00:0,01}",
+      "{1:NUMERICAL:=6,00:0,01} cm",
+      "{1:NUMERICAL:=72,00:0,01} cm²",
+      "{1:MC:~ein Viertel~=die Hälfte~drei Viertel}"
+    ]
+  },
+  {
+    "einleitung": "Der Wasserstand eines Stausees über ein Jahr wird näherungsweise beschrieben durch$$ W(t)=0{,}1t^2-1{,}5t+25{,}625 $$mit der Zeit $ t $ in Monaten seit Jahresbeginn ($ 0 \\le t \\le 12 $) und dem Wasserstand $ W(t) $ in Metern.",
+    "fragen": [
+      "Gib an, ob $ W $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
+      "Bestimme den Zeitpunkt, zu dem der Wasserstand diesen Wert annimmt.",
+      "Bestimme den Wasserstand zu diesem Zeitpunkt."
+    ],
+    "antworten": [
+      "{1:MC:~größten Wert~=kleinsten Wert}",
+      "{1:NUMERICAL:=7,50:0,01} Monate",
+      "{1:NUMERICAL:=20,00:0,01} m"
+    ]
+  },
+  {
+    "einleitung": "Ein Draht von 16 cm Länge wird in zwei Stücke geschnitten. Aus jedem Stück wird ein Quadrat gebogen. Das erste Stück ist $ x $ cm lang. Die beiden Quadrate haben zusammen den Flächeninhalt (in cm²) $$ A(x) = \\left(\\frac{x}{4}\\right)^2 + \\left(\\frac{16-x}{4}\\right)^2 $$",
+    "fragen": [
+      "Bestimme die Länge des ersten Stücks, für die der gesamte Flächeninhalt am kleinsten ist.",
+      "Bestimme den kleinsten gesamten Flächeninhalt.",
+      "Bestimme die Seitenlänge des ersten Quadrats in diesem Fall."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=8,00:0,01} cm",
+      "{1:NUMERICAL:=8,00:0,01} cm²",
+      "{1:NUMERICAL:=2,00:0,01} cm"
+    ]
+  },
+  {
+    "einleitung": "Die Anzahl der Gäste in einem Freibad an einem Sommertag wird näherungsweise beschrieben durch$$ G(t)=-20t^2+580t-3\\,305 $$mit der Uhrzeit $ t $ in Stunden ($ 8 \\le t \\le 20 $, z. B. $ t=9{,}5 $ für 9:30 Uhr) und der Anzahl der Gäste $ G(t) $.",
+    "fragen": [
+      "Gib an, ob $ G $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
+      "Bestimme die Uhrzeit, zu der die Anzahl der Gäste diesen Wert annimmt.",
+      "Bestimme die Anzahl der Gäste zu dieser Uhrzeit."
+    ],
+    "antworten": [
+      "{1:MC:~=größten Wert~kleinsten Wert}",
+      "{1:NUMERICAL:=14,50:0,01} Uhr",
+      "{1:NUMERICAL:=900,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Die Temperatur an einem Wintermorgen wird näherungsweise beschrieben durch$$ T(t)=0{,}2t^2-2{,}4t+5{,}2 $$mit der Zeit $ t $ in Stunden nach Mitternacht ($ 0 \\le t \\le 10 $) und der Temperatur $ T(t) $ in °C.",
+    "fragen": [
+      "Gib an, ob $ T $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
+      "Bestimme den Zeitpunkt, zu dem die Temperatur diesen Wert annimmt.",
+      "Bestimme die Temperatur zu diesem Zeitpunkt."
+    ],
+    "antworten": [
+      "{1:MC:~größten Wert~=kleinsten Wert}",
+      "{1:NUMERICAL:=6,00:0,01} h",
+      "{1:NUMERICAL:=-2,00:0,01} °C"
+    ]
+  },
+  {
+    "einleitung": "Ein Kino verkauft eine Kinokarte zurzeit für 15 € und hat damit 300 Besucherinnen und Besucher je Vorstellung. Eine Umfrage zeigt: Jeder Euro, um den die Kinokarte teurer wird, kostet 50 Besucherinnen und Besucher; jeder Euro, um den sie billiger wird, bringt ebenso viele dazu.",
+    "fragen": [
+      "Stelle eine Funktion $ E $ auf, die die Einnahmen je Vorstellung in Euro in Abhängigkeit vom Preis $ p $ der Kinokarte in Euro angibt. Gib sie in Normalform an.",
+      "Bestimme den Preis der Kinokarte, bei dem die Einnahmen je Vorstellung am größten sind.",
+      "Bestimme die größten Einnahmen je Vorstellung.",
+      "Gib an, ob die Kinokarte dafür teurer oder billiger werden muss."
+    ],
+    "antworten": [
+      "$ E(p)= ${1:NUMERICAL:=-50,00:0,01}$ p^2+ ${1:NUMERICAL:=1050,00:0,01}$ p+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=10,50:0,01} €",
+      "{1:NUMERICAL:=5512,50:0,01} €",
+      "{1:MC:~teurer~=billiger}"
+    ]
+  },
+  {
+    "einleitung": "Der Kraftstoffverbrauch eines Autos bei konstanter Geschwindigkeit wird näherungsweise beschrieben durch$$ V(v)=0{,}001v^2-0{,}16v+12{,}4 $$mit der Geschwindigkeit $ v $ in km/h ($ 40 \\le v \\le 130 $) und dem Verbrauch $ V(v) $ in Litern je 100 km.",
+    "fragen": [
+      "Gib an, ob $ V $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
+      "Bestimme die Geschwindigkeit, bei der der Verbrauch diesen Wert annimmt.",
+      "Bestimme den Verbrauch bei dieser Geschwindigkeit."
+    ],
+    "antworten": [
+      "{1:MC:~größten Wert~=kleinsten Wert}",
+      "{1:NUMERICAL:=80,00:0,01} km/h",
+      "{1:NUMERICAL:=6,00:0,01} l je 100 km"
+    ]
+  },
+  {
+    "einleitung": "Eine Wasserrakete startet vom Boden. Ihre Flugbahn wird näherungsweise beschrieben durch$$ h(x)=-0{,}08x^2+1{,}6x $$mit der waagerechten Entfernung $ x $ vom Startpunkt in Metern und der Höhe $ h(x) $ in Metern.",
+    "fragen": [
+      "Gib an, ob $ h $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
+      "Bestimme die waagerechte Entfernung vom Startpunkt, in der die Höhe diesen Wert annimmt.",
+      "Bestimme die Flughöhe an dieser Stelle."
+    ],
+    "antworten": [
+      "{1:MC:~=größten Wert~kleinsten Wert}",
+      "{1:NUMERICAL:=10,00:0,01} m",
+      "{1:NUMERICAL:=8,00:0,01} m"
+    ]
+  },
+  {
+    "einleitung": "Ein Schultheater verkauft eine Eintrittskarte zurzeit für 8 € und hat damit 300 Zuschauerinnen und Zuschauer je Aufführung. Eine Umfrage zeigt: Jeder Euro, um den die Eintrittskarte teurer wird, kostet 25 Zuschauerinnen und Zuschauer; jeder Euro, um den sie billiger wird, bringt ebenso viele dazu.",
+    "fragen": [
+      "Stelle eine Funktion $ E $ auf, die die Einnahmen je Aufführung in Euro in Abhängigkeit vom Preis $ p $ der Eintrittskarte in Euro angibt. Gib sie in Normalform an.",
+      "Bestimme den Preis der Eintrittskarte, bei dem die Einnahmen je Aufführung am größten sind.",
+      "Bestimme die größten Einnahmen je Aufführung.",
+      "Gib an, ob die Eintrittskarte dafür teurer oder billiger werden muss."
+    ],
+    "antworten": [
+      "$ E(p)= ${1:NUMERICAL:=-25,00:0,01}$ p^2+ ${1:NUMERICAL:=500,00:0,01}$ p+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=10,00:0,01} €",
+      "{1:NUMERICAL:=2500,00:0,01} €",
+      "{1:MC:~=teurer~billiger}"
+    ]
+  },
+  {
+    "einleitung": "Am Ufer eines geraden Kanals soll eine rechteckige Liegewiese abgesperrt werden. Das Ufer bildet eine Seite, für die übrigen drei Seiten stehen 40 m Absperrband zur Verfügung. Die beiden Seiten, die senkrecht zum Ufer stehen, sind jeweils $ x $ Meter lang.",
+    "fragen": [
+      "Stelle eine Funktion $ A $ auf, die den Flächeninhalt in Quadratmetern in Abhängigkeit von $ x $ angibt. Gib sie in Normalform an.",
+      "Bestimme die Länge $ x $, für die der Flächeninhalt am größten ist.",
+      "Bestimme die Länge der Seite, die parallel zum Ufer verläuft.",
+      "Bestimme den größten Flächeninhalt."
+    ],
+    "antworten": [
+      "$ A(x)= ${1:NUMERICAL:=-2,00:0,01}$ x^2+ ${1:NUMERICAL:=40,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=10,00:0,01} m",
+      "{1:NUMERICAL:=20,00:0,01} m",
+      "{1:NUMERICAL:=200,00:0,01} m²"
+    ]
+  },
+  {
+    "einleitung": "Ein Quadrat $ ABCD $ hat die Seitenlänge 8 cm. Auf jeder Seite wird ein Punkt so gewählt, dass er von der vorherigen Ecke (im Umlauf $ A \\to B \\to C \\to D $) jeweils $ x $ cm entfernt ist. Die vier Punkte bilden ein kleineres, gedrehtes Quadrat. Nach dem Satz des Pythagoras hat es den Flächeninhalt $ A(x) = x^2 + (8-x)^2 $ (in cm²).",
+    "fragen": [
+      "Gib $ A(x) $ in Normalform an.",
+      "Bestimme $ x $ so, dass das innere Quadrat den kleinsten Flächeninhalt hat.",
+      "Bestimme den kleinsten Flächeninhalt.",
+      "Gib an, welchen Anteil der Fläche des großen Quadrats das innere Quadrat dann einnimmt."
+    ],
+    "antworten": [
+      "$ A(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=-16,00:0,01}$ x+ ${1:NUMERICAL:=64,00:0,01}",
+      "{1:NUMERICAL:=4,00:0,01} cm",
+      "{1:NUMERICAL:=32,00:0,01} cm²",
+      "{1:MC:~ein Viertel~=die Hälfte~drei Viertel}"
     ]
   },
   {
@@ -211,72 +226,57 @@
     ]
   },
   {
-    "einleitung": "Ein Quadrat $ ABCD $ hat die Seitenlänge 20 cm. Auf jeder Seite wird ein Punkt so gewählt, dass er von der vorherigen Ecke (im Umlauf $ A \\to B \\to C \\to D $) jeweils $ x $ cm entfernt ist. Die vier Punkte bilden ein kleineres, gedrehtes Quadrat. Nach dem Satz des Pythagoras hat es den Flächeninhalt $ A(x) = x^2 + (20-x)^2 $ (in cm²).",
-    "fragen": [
-      "Gib $ A(x) $ in Normalform an.",
-      "Bestimme $ x $ so, dass das innere Quadrat den kleinsten Flächeninhalt hat.",
-      "Bestimme den kleinsten Flächeninhalt.",
-      "Gib an, welchen Anteil der Fläche des großen Quadrats das innere Quadrat dann einnimmt."
-    ],
-    "antworten": [
-      "$ A(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=-40,00:0,01}$ x+ ${1:NUMERICAL:=400,00:0,01}",
-      "{1:NUMERICAL:=10,00:0,01} cm",
-      "{1:NUMERICAL:=200,00:0,01} cm²",
-      "{1:MC:~ein Viertel~=die Hälfte~drei Viertel}"
-    ]
-  },
-  {
-    "einleitung": "Eine Wasserrakete startet vom Boden. Ihre Flugbahn wird näherungsweise beschrieben durch$$ h(x)=-0{,}08x^2+1{,}6x $$mit der waagerechten Entfernung $ x $ vom Startpunkt in Metern und der Höhe $ h(x) $ in Metern.",
+    "einleitung": "Eine Wasserrakete startet vom Boden. Ihre Flugbahn wird näherungsweise beschrieben durch$$ h(x)=-0{,}05x^2+2x $$mit der waagerechten Entfernung $ x $ vom Startpunkt in Metern und der Höhe $ h(x) $ in Metern.",
     "fragen": [
       "Gib an, ob $ h $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme die waagerechte Entfernung vom Startpunkt, in der die Rakete am höchsten fliegt.",
-      "Bestimme die größte Flughöhe."
+      "Bestimme die waagerechte Entfernung vom Startpunkt, in der die Höhe diesen Wert annimmt.",
+      "Bestimme die Flughöhe an dieser Stelle."
     ],
     "antworten": [
       "{1:MC:~=größten Wert~kleinsten Wert}",
-      "{1:NUMERICAL:=10,00:0,01} m",
-      "{1:NUMERICAL:=8,00:0,01} m"
+      "{1:NUMERICAL:=20,00:0,01} m",
+      "{1:NUMERICAL:=20,00:0,01} m"
     ]
   },
   {
-    "einleitung": "Der Kraftstoffverbrauch eines Autos bei konstanter Geschwindigkeit wird näherungsweise beschrieben durch$$ V(v)=0{,}001v^2-0{,}12v+9{,}6 $$mit der Geschwindigkeit $ v $ in km/h und dem Verbrauch $ V(v) $ in Litern je 100 km.",
+    "einleitung": "Der Kraftstoffverbrauch eines Autos bei konstanter Geschwindigkeit wird näherungsweise beschrieben durch$$ V(v)=0{,}001v^2-0{,}12v+9{,}6 $$mit der Geschwindigkeit $ v $ in km/h ($ 40 \\le v \\le 130 $) und dem Verbrauch $ V(v) $ in Litern je 100 km.",
     "fragen": [
       "Gib an, ob $ V $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme die Geschwindigkeit, bei der der Verbrauch am geringsten ist.",
-      "Bestimme den geringsten Verbrauch."
+      "Bestimme die Geschwindigkeit, bei der der Verbrauch diesen Wert annimmt.",
+      "Bestimme den Verbrauch bei dieser Geschwindigkeit."
     ],
     "antworten": [
       "{1:MC:~größten Wert~=kleinsten Wert}",
       "{1:NUMERICAL:=60,00:0,01} km/h",
-      "{1:NUMERICAL:=6,00:0,01} l"
+      "{1:NUMERICAL:=6,00:0,01} l je 100 km"
     ]
   },
   {
-    "einleitung": "Eine Kletterhalle verkauft eine Tageskarte zurzeit für 15 € und hat damit 150 Gäste am Tag. Eine Umfrage zeigt: Jeder Euro, um den die Tageskarte teurer wird, kostet 15 Gäste; jeder Euro, um den sie billiger wird, bringt ebenso viele dazu.",
+    "einleitung": "Ein Kino verkauft eine Kinokarte zurzeit für 15 € und hat damit 300 Besucherinnen und Besucher je Vorstellung. Eine Umfrage zeigt: Jeder Euro, um den die Kinokarte teurer wird, kostet 30 Besucherinnen und Besucher; jeder Euro, um den sie billiger wird, bringt ebenso viele dazu.",
     "fragen": [
-      "Stelle eine Funktion $ E $ auf, die die Tageseinnahmen in Euro in Abhängigkeit vom Preis $ p $ der Tageskarte in Euro angibt. Gib sie in Normalform an.",
-      "Bestimme den Preis der Tageskarte, bei dem die Tageseinnahmen am größten sind.",
-      "Bestimme die größten Tageseinnahmen.",
-      "Gib an, ob die Tageskarte dafür teurer oder billiger werden muss."
+      "Stelle eine Funktion $ E $ auf, die die Einnahmen je Vorstellung in Euro in Abhängigkeit vom Preis $ p $ der Kinokarte in Euro angibt. Gib sie in Normalform an.",
+      "Bestimme den Preis der Kinokarte, bei dem die Einnahmen je Vorstellung am größten sind.",
+      "Bestimme die größten Einnahmen je Vorstellung.",
+      "Gib an, ob die Kinokarte dafür teurer oder billiger werden muss."
     ],
     "antworten": [
-      "$ E(p)= ${1:NUMERICAL:=-15,00:0,01}$ p^2+ ${1:NUMERICAL:=375,00:0,01}$ p+ ${1:NUMERICAL:=0,00:0,01}",
+      "$ E(p)= ${1:NUMERICAL:=-30,00:0,01}$ p^2+ ${1:NUMERICAL:=750,00:0,01}$ p+ ${1:NUMERICAL:=0,00:0,01}",
       "{1:NUMERICAL:=12,50:0,01} €",
-      "{1:NUMERICAL:=2343,75:0,01} €",
+      "{1:NUMERICAL:=4687,50:0,01} €",
       "{1:MC:~teurer~=billiger}"
     ]
   },
   {
-    "einleitung": "Ein Draht von 48 cm Länge wird in zwei Stücke geschnitten. Aus jedem Stück wird ein Quadrat gebogen. Das erste Stück ist $ x $ cm lang. Die beiden Quadrate haben zusammen den Flächeninhalt $$ A(x) = \\left(\\frac{x}{4}\\right)^2 + \\left(\\frac{48-x}{4}\\right)^2 $$ (in cm²).",
+    "einleitung": "Ein Draht von 80 cm Länge wird in zwei Stücke geschnitten. Aus jedem Stück wird ein Quadrat gebogen. Das erste Stück ist $ x $ cm lang. Die beiden Quadrate haben zusammen den Flächeninhalt (in cm²) $$ A(x) = \\left(\\frac{x}{4}\\right)^2 + \\left(\\frac{80-x}{4}\\right)^2 $$",
     "fragen": [
       "Bestimme die Länge des ersten Stücks, für die der gesamte Flächeninhalt am kleinsten ist.",
       "Bestimme den kleinsten gesamten Flächeninhalt.",
-      "Bestimme die Seitenlänge der beiden Quadrate in diesem Fall."
+      "Bestimme die Seitenlänge des ersten Quadrats in diesem Fall."
     ],
     "antworten": [
-      "{1:NUMERICAL:=24,00:0,01} cm",
-      "{1:NUMERICAL:=72,00:0,01} cm²",
-      "{1:NUMERICAL:=6,00:0,01} cm"
+      "{1:NUMERICAL:=40,00:0,01} cm",
+      "{1:NUMERICAL:=200,00:0,01} cm²",
+      "{1:NUMERICAL:=10,00:0,01} cm"
     ]
   }
 ]

@@ -29,6 +29,6 @@ $$f(-1{,}5)=2\cdot(-1{,}5)^2-4\cdot(-1{,}5)-3=4{,}5+6-3=7{,}5$$
 
 **c)** Gib an, wie der Punkt $P(2 \mid -2)$ zum Graphen von $f$ liegt.
 
-$$f(2)=2\cdot 4-8-3=-3$$
+$$f(2)=2\cdot 2^2-4\cdot 2-3=8-8-3=-3$$
 
 Wegen $-2>-3$ liegt $P$ **oberhalb** des Graphen.

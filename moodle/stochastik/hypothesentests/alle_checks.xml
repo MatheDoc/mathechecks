@@ -62,7 +62,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(H_1\) wird verworfen, weil \(18<21\) gilt</p>]]></text>
+      <text><![CDATA[<p>\(H_1\) wird verworfen, weil \(18&lt;21\) gilt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Richtung der Entscheidungsregel vertauscht</p>]]></text>
       </feedback>
@@ -109,7 +109,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur bei \(X>13\) wird \(H_0\) verworfen</p>]]></text>
+      <text><![CDATA[<p>Nur bei \(X&gt;13\) wird \(H_0\) verworfen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inklusive Grenze als strenge Grenze gelesen</p>]]></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>stochastik__hypothesentests__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(H_0:p\leq 0{,}4\) und \(H_1:p>0{,}4\). Welcher Wert für \(p\) wird verwendet, um \(P(\text{Fehler 1. Art})\) zu berechnen?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(H_0:p\leq 0{,}4\) und \(H_1:p&gt;0{,}4\). Welcher Wert für \(p\) wird verwendet, um \(P(\text{Fehler 1. Art})\) zu berechnen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -421,7 +421,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein beliebiger Wert \(p>0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Ein beliebiger Wert \(p&gt;0{,}4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Fehler 1. Art unter der Gegenhypothese berechnet</p>]]></text>
       </feedback>
@@ -579,13 +579,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(H_1:p<0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(H_1:p&lt;0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(H_1:p>0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(H_1:p&gt;0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Testrichtung vertauscht</p>]]></text>
       </feedback>
@@ -597,7 +597,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(H_0:p<0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(H_0:p&lt;0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ungleichung fälschlich der Nullhypothese zugeordnet</p>]]></text>
       </feedback>
@@ -608,7 +608,7 @@
       <text>stochastik__hypothesentests__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullhypothese gehört zur Gegenhypothese \(H_1:p>0{,}3\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Nullhypothese gehört zur Gegenhypothese \(H_1:p&gt;0{,}3\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -638,13 +638,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(H_0:p>0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(H_0:p&gt;0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenhypothese als Nullhypothese wiederholt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(H_0:p<0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(H_0:p&lt;0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ausgangswert 0,3 nicht in die Nullhypothese aufgenommen</p>]]></text>
       </feedback>
@@ -809,7 +809,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(X<k)\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X&lt;k)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Annahme- statt Ablehnungsbereich betrachtet</p>]]></text>
       </feedback>
@@ -856,7 +856,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k\) ist möglichst groß und \(P_{p_0}(X\leq k)>\alpha\)</p>]]></text>
+      <text><![CDATA[<p>\(k\) ist möglichst groß und \(P_{p_0}(X\leq k)&gt;\alpha\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Signifikanzniveau überschritten</p>]]></text>
       </feedback>

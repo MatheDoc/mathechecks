@@ -97,7 +97,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(K(0)>0\)</p>]]></text>
+      <text><![CDATA[<p>\(K(0)&gt;0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -109,13 +109,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K(0)<0\)</p>]]></text>
+      <text><![CDATA[<p>\(K(0)&lt;0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negative Fixkosten zugelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K'(0)>0\)</p>]]></text>
+      <text><![CDATA[<p>\(K'(0)&gt;0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Fixkosten mit den Grenzkosten bei Produktionsbeginn verwechselt</p>]]></text>
       </feedback>
@@ -632,19 +632,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a>1\)</p>]]></text>
+      <text><![CDATA[<p>\(a&gt;1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a<1\)</p>]]></text>
+      <text><![CDATA[<p>\(a&lt;1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ungleichungsrichtung beim Umstellen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a>-1\)</p>]]></text>
+      <text><![CDATA[<p>\(a&gt;-1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der Konstante beim Umstellen nicht gewechselt</p>]]></text>
       </feedback>
@@ -691,7 +691,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a>6\)</p>]]></text>
+      <text><![CDATA[<p>\(a&gt;6\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Minimum null trotz erlaubter Bedingung \(K_a'\geq0\) ausgeschlossen</p>]]></text>
       </feedback>
@@ -791,7 +791,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0<a\leq 6\)</p>]]></text>
+      <text><![CDATA[<p>\(0&lt;a\leq 6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -809,7 +809,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a>0\)</p>]]></text>
+      <text><![CDATA[<p>\(a&gt;0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Monotoniebedingung nicht berücksichtigt</p>]]></text>
       </feedback>
@@ -873,7 +873,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) mit \(a>0\) erfordert eine positive Wendestelle \(b<0\). Was folgt für \(t\), wenn \(b=-t\) gilt?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) mit \(a&gt;0\) erfordert eine positive Wendestelle \(b&lt;0\). Was folgt für \(t\), wenn \(b=-t\) gilt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -897,13 +897,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t>0\)</p>]]></text>
+      <text><![CDATA[<p>\(t&gt;0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t<0\)</p>]]></text>
+      <text><![CDATA[<p>\(t&lt;0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ungleichungsrichtung beim Multiplizieren mit \(-1\) nicht gewechselt</p>]]></text>
       </feedback>
@@ -2748,7 +2748,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(k_v(x)=2x^2-ax+64\) mit \(a>0\): Wo liegt das Betriebsminimum?</p>]]></text>
+      <text><![CDATA[<p>Für \(k_v(x)=2x^2-ax+64\) mit \(a&gt;0\): Wo liegt das Betriebsminimum?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2854,7 +2854,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welche \(a>0\) gilt \(64-\frac{a^2}{4}<48\)?</p>]]></text>
+      <text><![CDATA[<p>Für welche \(a&gt;0\) gilt \(64-\frac{a^2}{4}&lt;48\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2878,25 +2878,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a>8\)</p>]]></text>
+      <text><![CDATA[<p>\(a&gt;8\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a<8\)</p>]]></text>
+      <text><![CDATA[<p>\(a&lt;8\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beim Multiplizieren mit einer negativen Zahl das Ungleichheitszeichen nicht umgedreht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a>4\)</p>]]></text>
+      <text><![CDATA[<p>\(a&gt;4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Faktor 4 falsch verrechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a>64\)</p>]]></text>
+      <text><![CDATA[<p>\(a&gt;64\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wurzel nicht gezogen</p>]]></text>
       </feedback>
@@ -2907,7 +2907,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welches \(a>0\) beträgt die kurzfristige Preisuntergrenze \(KPU=64-\frac{a^2}{4}\) genau 55 GE/ME?</p>]]></text>
+      <text><![CDATA[<p>Für welches \(a&gt;0\) beträgt die kurzfristige Preisuntergrenze \(KPU=64-\frac{a^2}{4}\) genau 55 GE/ME?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2984,13 +2984,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>für \(a>10\)</p>]]></text>
+      <text><![CDATA[<p>für \(a&gt;10\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>für \(a<10\)</p>]]></text>
+      <text><![CDATA[<p>für \(a&lt;10\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Richtung der Abhängigkeit nicht berücksichtigt</p>]]></text>
       </feedback>

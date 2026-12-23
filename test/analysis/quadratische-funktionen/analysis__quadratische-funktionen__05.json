@@ -1,16 +1,16 @@
 {
     "fragen": [
         {
-            "frage": "Auf welche Form muss eine quadratische Gleichung vor der Anwendung der \\(p\\)-\\(q\\)-Formel gebracht werden?",
+            "frage": "Auf welche Form muss eine quadratische Gleichung vor der Anwendung der pq-Formel gebracht werden?",
             "antworten": ["\\(x^2+px+q=0\\)", "\\(ax^2+bx+c=0\\)", "\\(x^2+px=q\\)", "\\(x+pq=0\\)"],
             "fehler": ["Die Normalform ist noch nicht auf den Leitkoeffizienten \\(1\\) normiert", "Der konstante Term wurde nicht auf die linke Seite gebracht", "Quadratischer und linearer Term wurden zu einem linearen Term verkürzt"]
         },
         {
-            "frage": "Wie wird \\(2x^2+4x-6=0\\) für die \\(p\\)-\\(q\\)-Formel normiert?",
+            "frage": "Wie wird \\(2x^2+4x-6=0\\) für die pq-Formel normiert?",
             "antworten": ["\\(x^2+2x-3=0\\)", "\\(x^2+4x-6=0\\)", "\\(x^2+2x-6=0\\)", "\\(2x^2+2x-3=0\\)"],
             "fehler": ["Nur der Leitkoeffizient wurde durch \\(2\\) geteilt", "Der konstante Term wurde nicht durch \\(2\\) geteilt", "Nur die letzten beiden Terme wurden durch \\(2\\) geteilt"],
             "vorlage": {
-                "frage": "Wie wird \\([[T]]=0\\) für die \\(p\\)-\\(q\\)-Formel normiert?",
+                "frage": "Wie wird \\([[T]]=0\\) für die pq-Formel normiert?",
                 "antworten": ["\\([[N]]=0\\)","\\([[Na]]=0\\)","\\([[Nb]]=0\\)","\\([[Nc]]=0\\)"]
             },
             "rechnung": {"T": "term(2,2*p,2*q)", "N": "term(1,p,q)", "Na": "term(1,2*p,2*q)", "Nb": "term(1,p,2*q)", "Nc": "term(2,p,q)"},
@@ -25,41 +25,56 @@
             ]
         },
         {
-            "frage": "Wie lautet die normierte Form von \\(-2x^2+8x+10=0\\)?",
-            "antworten": ["\\(x^2-4x-5=0\\)", "\\(x^2+8x+10=0\\)", "\\(x^2+4x+5=0\\)", "\\(x^2-4x+10=0\\)"],
-            "fehler": ["Faktor \\(-2\\) einfach weggelassen", "beim Teilen durch \\(-2\\) die Vorzeichen nicht umgekehrt", "nur das \\(x\\)-Glied geteilt"]
+            "frage": "Wie lautet die normierte Form von \\(-3x^2+6x+12=0\\)?",
+            "antworten": ["\\(x^2-2x-4=0\\)", "\\(x^2+6x+12=0\\)", "\\(x^2+2x+4=0\\)", "\\(x^2-2x+12=0\\)"],
+            "fehler": ["Den Faktor \\(-3\\) einfach weggelassen", "Beim Teilen durch \\(-3\\) die Vorzeichen nicht umgekehrt", "Den konstanten Term nicht durch \\(-3\\) geteilt"]
         },
         {
-            "frage": "Welche \\(p\\)-\\(q\\)-Formel ist richtig?",
+            "frage": "Welche pq-Formel ist richtig?",
             "antworten": ["\\(x_{1{,}2}=-\\frac{p}{2}\\pm\\sqrt{\\left(\\frac{p}{2}\\right)^2-q}\\)", "\\(x_{1{,}2}=\\frac{p}{2}\\pm\\sqrt{\\left(\\frac{p}{2}\\right)^2-q}\\)", "\\(x_{1{,}2}=-\\frac{p}{2}\\pm\\sqrt{\\left(\\frac{p}{2}\\right)^2+q}\\)", "\\(x_{1{,}2}=-p\\pm\\sqrt{p^2-q}\\)"],
             "fehler": ["Minuszeichen vor \\(\\frac{p}{2}\\) vergessen", "Vorzeichen vor \\(q\\) unter der Wurzel verwechselt", "Die Halbierung von \\(p\\) wurde an beiden Stellen vergessen"]
         },
         {
-            "frage": "Wie lautet die Diskriminante bei der \\(p\\)-\\(q\\)-Formel?",
+            "frage": "Wie lautet die Diskriminante bei der pq-Formel?",
             "antworten": ["\\(D=\\left(\\frac{p}{2}\\right)^2-q\\)", "\\(D=\\left(\\frac{p}{2}\\right)^2+q\\)", "\\(D=p^2-q\\)", "\\(D=-\\frac{p}{2}-q\\)"],
             "fehler": ["Vorzeichen vor \\(q\\) verwechselt", "Die Halbierung von \\(p\\) vergessen", "Den Term außerhalb der Wurzel mit der Diskriminante vermischt"]
         },
         {
-            "frage": "Für eine quadratische Gleichung gilt \\(D=9\\). Wie viele verschiedene reelle Nullstellen hat sie?",
-            "antworten": ["zwei", "eine", "keine", "neun"],
-            "fehler": ["Eine positive Diskriminante wurde mit dem Fall \\(D=0\\) verwechselt", "Eine positive Diskriminante wurde als Fall ohne reelle Nullstellen gedeutet", "Den Wert der Diskriminante mit der Anzahl der Nullstellen verwechselt"]
+            "frage": "Wie groß ist die Diskriminante \\(D\\) der Gleichung \\(x^2+6x-7=0\\)?",
+            "antworten": ["\\(D=16\\)", "\\(D=2\\)", "\\(D=43\\)", "\\(D=10\\)"],
+            "fehler": ["Vorzeichen von \\(q\\) verwechselt", "Die Halbierung von \\(p\\) vergessen", "\\(\\frac{p}{2}\\) nicht quadriert"],
+            "vorlage": {
+                "frage": "Wie groß ist die Diskriminante \\(D\\) der Gleichung \\([[T]]=0\\)?",
+                "antworten": ["\\(D=[[D]]\\)", "\\(D=[[f1]]\\)", "\\(D=[[f2]]\\)", "\\(D=[[f3]]\\)"]
+            },
+            "rechnung": {"T": "term(1,p,q)", "D": "(p/2)*(p/2)-q", "f1": "(p/2)*(p/2)+q", "f2": "p*p-q", "f3": "p/2-q"},
+            "varianten": [
+                {"p": "6", "q": "-7", "T": "x^2+6x-7", "D": "16", "f1": "2", "f2": "43", "f3": "10"},
+                {"p": "-6", "q": "-16", "T": "x^2-6x-16", "D": "25", "f1": "-7", "f2": "52", "f3": "13"},
+                {"p": "-2", "q": "-8", "T": "x^2-2x-8", "D": "9", "f1": "-7", "f2": "12", "f3": "7"},
+                {"p": "8", "q": "-9", "T": "x^2+8x-9", "D": "25", "f1": "7", "f2": "73", "f3": "13"},
+                {"p": "-4", "q": "-12", "T": "x^2-4x-12", "D": "16", "f1": "-8", "f2": "28", "f3": "10"},
+                {"p": "10", "q": "9", "T": "x^2+10x+9", "D": "16", "f1": "34", "f2": "91", "f3": "-4"},
+                {"p": "-10", "q": "-11", "T": "x^2-10x-11", "D": "36", "f1": "14", "f2": "111", "f3": "6"},
+                {"p": "-8", "q": "7", "T": "x^2-8x+7", "D": "9", "f1": "23", "f2": "57", "f3": "-11"}
+            ]
         },
         {
-            "frage": "Für eine quadratische Gleichung gilt \\(D=0\\). Wie viele verschiedene reelle Nullstellen hat sie?",
+            "frage": "Bei einer quadratischen Funktion \\(f\\) ergibt sich für \\(f(x)=0\\) die Diskriminante \\(D=0\\). Wie viele Nullstellen hat \\(f\\)?",
             "antworten": ["eine", "zwei", "keine", "unendlich viele"],
             "fehler": ["Den Fall \\(D=0\\) mit einer positiven Diskriminante verwechselt", "Den Fall \\(D=0\\) als negative Diskriminante gedeutet", "Eine doppelte Nullstelle fälschlich als unendlich viele Lösungen gedeutet"]
         },
         {
-            "frage": "Für eine quadratische Gleichung gilt \\(D=-4\\). Wie viele reelle Nullstellen hat sie?",
+            "frage": "Bei einer quadratischen Funktion \\(f\\) ergibt sich für \\(f(x)=0\\) die Diskriminante \\(D=-4\\). Wie viele Nullstellen hat \\(f\\)?",
             "antworten": ["keine", "eine", "zwei", "vier"],
             "fehler": ["Eine negative Diskriminante wurde mit dem Fall \\(D=0\\) verwechselt", "Eine negative Diskriminante wurde als positive Diskriminante gedeutet", "Den Betrag der Diskriminante mit der Anzahl der Nullstellen verwechselt"]
         },
         {
-            "frage": "Für \\(x^2-2x-3=0\\) wurde \\(D=4\\) berechnet. Welcher nächste Ausdruck ist richtig?",
+            "frage": "Für \\(x^2-2x-3=0\\) wurde \\(D=4\\) berechnet. Wie geht die Rechnung richtig weiter?",
             "antworten": ["\\(x_{1{,}2}=1\\pm\\sqrt{4}\\)", "\\(x_{1{,}2}=-1\\pm\\sqrt{4}\\)", "\\(x_{1{,}2}=1\\pm4\\)", "\\(x_{1{,}2}=2\\pm\\sqrt{4}\\)"],
             "fehler": ["Vorzeichen bei \\(-\\frac{p}{2}\\) mit \\(p=-2\\) verwechselt", "Die Wurzel aus der Diskriminante nicht gebildet", "\\(p\\) nicht halbiert"],
             "vorlage": {
-                "frage": "Für \\([[T]]=0\\) wurde \\(D=[[D]]\\) berechnet. Welcher nächste Ausdruck ist richtig?",
+                "frage": "Für \\([[T]]=0\\) wurde \\(D=[[D]]\\) berechnet. Wie geht die Rechnung richtig weiter?",
                 "antworten": ["\\(x_{1{,}2}=[[h]]\\pm\\sqrt{[[D]]}\\)","\\(x_{1{,}2}=[[nh]]\\pm\\sqrt{[[D]]}\\)","\\(x_{1{,}2}=[[h]]\\pm[[D]]\\)","\\(x_{1{,}2}=[[hh]]\\pm\\sqrt{[[D]]}\\)"],
                 "fehler": ["Vorzeichen bei \\(-\\frac{p}{2}\\) mit \\(p=[[p]]\\) verwechselt","Die Wurzel aus der Diskriminante nicht gebildet","\\(p\\) nicht halbiert"]
             },
@@ -75,8 +90,8 @@
             ]
         },
         {
-            "frage": "Es gilt bereits \\(x_{1{,}2}=2\\pm3\\). Welche Nullstellen folgen?",
-            "antworten": ["\\(x_1=5\\) und \\(x_2=-1\\)", "\\(x_1=6\\) und \\(x_2=-1\\)", "\\(x_1=5\\) und \\(x_2=1\\)", "\\(x_1=2\\) und \\(x_2=3\\)"],
+            "frage": "Es gilt bereits \\(x_{1{,}2}=1\\pm4\\). Welche Nullstellen folgen?",
+            "antworten": ["\\(x_1=5\\) und \\(x_2=-3\\)", "\\(x_1=4\\) und \\(x_2=-3\\)", "\\(x_1=5\\) und \\(x_2=3\\)", "\\(x_1=1\\) und \\(x_2=4\\)"],
             "fehler": ["Beim Plusfall fälschlich multipliziert", "Beim Minusfall das negative Ergebnis als positiv notiert", "Die beiden Zahlen ohne Plus- und Minusrechnung übernommen"],
             "vorlage": {
                 "frage": "Es gilt bereits \\(x_{1{,}2}=[[h]]\\pm[[w]]\\). Welche Nullstellen folgen?",
@@ -84,8 +99,8 @@
             },
             "rechnung": {"s": "h+w", "d": "h-w", "m": "h*w", "e": "w-h"},
             "varianten": [
-                {"h": "2", "w": "3", "s": "5", "d": "-1", "m": "6", "e": "1"},
                 {"h": "1", "w": "4", "s": "5", "d": "-3", "m": "4", "e": "3"},
+                {"h": "2", "w": "3", "s": "5", "d": "-1", "m": "6", "e": "1"},
                 {"h": "3", "w": "5", "s": "8", "d": "-2", "m": "15", "e": "2"},
                 {"h": "2", "w": "5", "s": "7", "d": "-3", "m": "10", "e": "3"},
                 {"h": "1", "w": "3", "s": "4", "d": "-2", "m": "3", "e": "2"},

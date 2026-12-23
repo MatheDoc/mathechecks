@@ -1,29 +1,59 @@
 {
     "fragen": [
         {
-            "frage": "In welcher Form liegt \\(f(x)=2(x-3)^2+1\\) vor?",
-            "antworten": ["Scheitelpunktform", "Normalform", "faktorisierte Form", "lineare Form"],
-            "fehler": ["Die Klammerform mit einem Quadrat als Normalform eingeordnet", "Die Scheitelpunktform mit der Produktform aus Linearfaktoren verwechselt", "Eine quadratische Funktion fälschlich als lineare Funktion eingeordnet"]
+            "frage": "An welcher Stelle liegt der Scheitelpunkt von \\(f(x)=3x^2+12x+5\\)?",
+            "antworten": ["\\(-2\\)", "\\(2\\)", "\\(-4\\)", "\\(-12\\)"],
+            "fehler": ["Das Minuszeichen in \\(-\\frac{b}{2a}\\) vergessen", "Nur durch \\(a\\) statt durch \\(2a\\) geteilt", "Nur \\(-b\\) gebildet, ohne durch \\(2a\\) zu teilen"],
+            "vorlage": {
+                "frage": "An welcher Stelle liegt der Scheitelpunkt von \\(f(x)=[[T]]\\)?",
+                "antworten": ["\\([[r]]\\)", "\\([[m]]\\)", "\\([[z]]\\)", "\\([[n]]\\)"]
+            },
+            "rechnung": {"T": "term(a,2*a*m,c)", "r": "-m", "z": "-2*m", "n": "-2*a*m"},
+            "varianten": [
+                {"a": "3", "m": "2", "c": "5", "T": "3x^2+12x+5", "r": "-2", "z": "-4", "n": "-12"},
+                {"a": "2", "m": "3", "c": "1", "T": "2x^2+12x+1", "r": "-3", "z": "-6", "n": "-12"},
+                {"a": "2", "m": "1", "c": "7", "T": "2x^2+4x+7", "r": "-1", "z": "-2", "n": "-4"},
+                {"a": "4", "m": "1", "c": "3", "T": "4x^2+8x+3", "r": "-1", "z": "-2", "n": "-8"},
+                {"a": "3", "m": "1", "c": "8", "T": "3x^2+6x+8", "r": "-1", "z": "-2", "n": "-6"},
+                {"a": "2", "m": "4", "c": "9", "T": "2x^2+16x+9", "r": "-4", "z": "-8", "n": "-16"},
+                {"a": "5", "m": "1", "c": "2", "T": "5x^2+10x+2", "r": "-1", "z": "-2", "n": "-10"},
+                {"a": "2", "m": "5", "c": "4", "T": "2x^2+20x+4", "r": "-5", "z": "-10", "n": "-20"}
+            ]
         },
         {
             "frage": "In welcher Form liegt \\(f(x)=-3(x+1)(x-4)\\) vor?",
-            "antworten": ["faktorisierte Form", "Scheitelpunktform", "Normalform", "Potenzform einer linearen Funktion"],
+            "antworten": ["faktorisierte Form", "Scheitelpunktform", "Normalform", "lineare Form"],
             "fehler": ["Das Produkt zweier Linearfaktoren mit der Scheitelpunktform verwechselt", "Die nicht ausmultiplizierte Produktform als Normalform eingeordnet", "Das Produkt zweier Linearfaktoren fälschlich als lineare Funktion eingeordnet"]
         },
         {
             "frage": "Welche Methode führt von \\(f(x)=x^2-6x+5\\) direkt zur Scheitelpunktform?",
-            "antworten": ["quadratische Ergänzung", "Nullprodukt", "Gleichsetzen", "lineare Regression"],
-            "fehler": ["Eine Methode zum Bestimmen von Nullstellen statt zum Bilden der Scheitelpunktform gewählt", "Eine Methode für Schnittpunkte statt für die Formumwandlung gewählt", "Ein statistisches Verfahren statt einer algebraischen Umformung gewählt"]
+            "antworten": ["quadratische Ergänzung", "Satz vom Nullprodukt", "Gleichsetzen", "Ausmultiplizieren"],
+            "fehler": ["Eine Methode zum Bestimmen von Nullstellen statt zum Bilden der Scheitelpunktform gewählt", "Eine Methode für Schnittpunkte statt für die Formumwandlung gewählt", "Den Weg zur Normalform statt zur Scheitelpunktform gewählt"]
         },
         {
-            "frage": "Welche Methode führt von einer Scheitelpunktform zur Normalform?",
-            "antworten": ["Klammer ausmultiplizieren und zusammenfassen", "Nullstellen mit der p-q-Formel berechnen", "Den Funktionsterm gleich null setzen", "Nur den Scheitelpunkt in die Normalform einsetzen"],
-            "fehler": ["Eine Nullstellenmethode statt der direkten Formumwandlung gewählt", "Nur eine Gleichung für Nullstellen aufgestellt, ohne die Form umzuwandeln", "Angenommen, der Scheitelpunkt allein lege alle Koeffizienten der Normalform fest"]
+            "frage": "Welche Scheitelpunktform gehört zu \\(f(x)=3(x^2+2x+1-1)+5\\)?",
+            "antworten": ["\\(f(x)=3(x+1)^2+2\\)", "\\(f(x)=3(x+1)^2+4\\)", "\\(f(x)=3(x+1)^2+5\\)", "\\(f(x)=3(x-1)^2+2\\)"],
+            "fehler": ["Die \\(-1\\) aus der Klammer gezogen, ohne sie mit \\(3\\) zu multiplizieren", "Die abgezogene \\(1\\) beim Zusammenfassen weggelassen", "Vorzeichen in der binomischen Klammer vertauscht"],
+            "vorlage": {
+                "frage": "Welche Scheitelpunktform gehört zu \\(f(x)=[[a]](x^2+[[z]]x+[[q]]-[[q]])+[[c]]\\)?",
+                "antworten": ["\\(f(x)=[[a]](x+[[h]])^2[[va]]\\)", "\\(f(x)=[[a]](x+[[h]])^2[[vb]]\\)", "\\(f(x)=[[a]](x+[[h]])^2[[vc]]\\)", "\\(f(x)=[[a]](x-[[h]])^2[[va]]\\)"],
+                "fehler": ["Die \\(-[[q]]\\) aus der Klammer gezogen, ohne sie mit \\([[a]]\\) zu multiplizieren", "Die abgezogene \\([[q]]\\) beim Zusammenfassen weggelassen", "Vorzeichen in der binomischen Klammer vertauscht"]
+            },
+            "rechnung": {"z": "2*h", "q": "h*h", "va": "vz(c-a*h*h)", "vb": "vz(c-h*h)", "vc": "vz(c)"},
+            "varianten": [
+                {"a": "3", "h": "1", "c": "5", "z": "2", "q": "1", "va": "+2", "vb": "+4", "vc": "+5"},
+                {"a": "2", "h": "2", "c": "3", "z": "4", "q": "4", "va": "-5", "vb": "-1", "vc": "+3"},
+                {"a": "2", "h": "3", "c": "10", "z": "6", "q": "9", "va": "-8", "vb": "+1", "vc": "+10"},
+                {"a": "4", "h": "1", "c": "7", "z": "2", "q": "1", "va": "+3", "vb": "+6", "vc": "+7"},
+                {"a": "3", "h": "2", "c": "5", "z": "4", "q": "4", "va": "-7", "vb": "+1", "vc": "+5"},
+                {"a": "5", "h": "1", "c": "3", "z": "2", "q": "1", "va": "-2", "vb": "+2", "vc": "+3"},
+                {"a": "2", "h": "1", "c": "6", "z": "2", "q": "1", "va": "+4", "vb": "+5", "vc": "+6"}
+            ]
         },
         {
-            "frage": "Welche Normalform gehört zu \\(f(x)=(x-2)^2+1\\)?",
-            "antworten": ["\\(f(x)=x^2-4x+5\\)", "\\(f(x)=x^2-4x+3\\)", "\\(f(x)=x^2-2x+5\\)", "\\(f(x)=x^2+4x+5\\)"],
-            "fehler": ["Beim Ausmultiplizieren den konstanten Term \\(4\\) fälschlich um \\(1\\) vermindert", "Den mittleren Term von \\((x-2)^2\\) als \\(-2x\\) statt \\(-4x\\) gebildet", "Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht"],
+            "frage": "Welche Normalform gehört zu \\(f(x)=(x-4)^2+1\\)?",
+            "antworten": ["\\(f(x)=x^2-8x+17\\)", "\\(f(x)=x^2-8x+15\\)", "\\(f(x)=x^2-4x+17\\)", "\\(f(x)=x^2+8x+17\\)"],
+            "fehler": ["Beim Ausmultiplizieren den konstanten Term \\(16\\) fälschlich um \\(1\\) vermindert", "Den mittleren Term von \\((x-4)^2\\) als \\(-4x\\) statt \\(-8x\\) gebildet", "Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht"],
             "vorlage": {
                 "frage": "Welche Normalform gehört zu \\(f(x)=(x-[[d]])^2+[[e]]\\)?",
                 "antworten": ["\\(f(x)=[[N]]\\)","\\(f(x)=[[Na]]\\)","\\(f(x)=[[Nb]]\\)","\\(f(x)=[[Nc]]\\)"],
@@ -31,9 +61,9 @@
             },
             "rechnung": {"q": "d*d", "z": "2*d", "N": "term(1,-2*d,d*d+e)", "Na": "term(1,-2*d,d*d-e)", "Nb": "term(1,-d,d*d+e)", "Nc": "term(1,2*d,d*d+e)"},
             "varianten": [
-                {"d": "2", "e": "1", "q": "4", "z": "4", "N": "x^2-4x+5", "Na": "x^2-4x+3", "Nb": "x^2-2x+5", "Nc": "x^2+4x+5"},
-                {"d": "3", "e": "2", "q": "9", "z": "6", "N": "x^2-6x+11", "Na": "x^2-6x+7", "Nb": "x^2-3x+11", "Nc": "x^2+6x+11"},
                 {"d": "4", "e": "1", "q": "16", "z": "8", "N": "x^2-8x+17", "Na": "x^2-8x+15", "Nb": "x^2-4x+17", "Nc": "x^2+8x+17"},
+                {"d": "3", "e": "2", "q": "9", "z": "6", "N": "x^2-6x+11", "Na": "x^2-6x+7", "Nb": "x^2-3x+11", "Nc": "x^2+6x+11"},
+                {"d": "2", "e": "1", "q": "4", "z": "4", "N": "x^2-4x+5", "Na": "x^2-4x+3", "Nb": "x^2-2x+5", "Nc": "x^2+4x+5"},
                 {"d": "3", "e": "4", "q": "9", "z": "6", "N": "x^2-6x+13", "Na": "x^2-6x+5", "Nb": "x^2-3x+13", "Nc": "x^2+6x+13"},
                 {"d": "2", "e": "3", "q": "4", "z": "4", "N": "x^2-4x+7", "Na": "x^2-4x+1", "Nb": "x^2-2x+7", "Nc": "x^2+4x+7"},
                 {"d": "5", "e": "2", "q": "25", "z": "10", "N": "x^2-10x+27", "Na": "x^2-10x+23", "Nb": "x^2-5x+27", "Nc": "x^2+10x+27"},
@@ -103,9 +133,9 @@
             ]
         },
         {
-            "frage": "Wann lässt sich eine quadratische Normalform über reelle Nullstellen faktorisieren?",
-            "antworten": ["Wenn sie mindestens eine reelle Nullstelle besitzt.", "Nur wenn ihr Scheitel auf der y-Achse liegt.", "Nur wenn der Leitkoeffizient \\(1\\) ist.", "Wenn sie nach oben geöffnet ist."],
-            "fehler": ["Faktorisierbarkeit fälschlich an die Lage der Symmetrieachse gebunden", "Einen beliebigen Leitkoeffizienten in der faktorisierten Form ausgeschlossen", "Faktorisierbarkeit fälschlich an die Öffnungsrichtung gebunden"]
+            "frage": "Wann hat eine quadratische Funktion eine faktorisierte Form?",
+            "antworten": ["Wenn sie mindestens eine reelle Nullstelle hat.", "Nur wenn der Scheitelpunkt auf der y-Achse liegt.", "Nur wenn der Öffnungsfaktor \\(1\\) ist.", "Wenn ihr Graph nach oben geöffnet ist."],
+            "fehler": ["Faktorisierbarkeit fälschlich an die Lage der Symmetrieachse gebunden", "Einen von \\(1\\) verschiedenen Öffnungsfaktor in der faktorisierten Form ausgeschlossen", "Faktorisierbarkeit fälschlich an die Öffnungsrichtung gebunden"]
         }
     ]
 }

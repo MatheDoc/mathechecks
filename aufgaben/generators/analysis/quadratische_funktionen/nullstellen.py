@@ -107,7 +107,7 @@ class NullstellenPqFormelGenerator(TaskGenerator):
             eq = nf_latex(a, b, c)
             tasks.append(Task(
                 einleitung=f"Gegeben ist die quadratische Funktion $ f $ mit{display_eq(eq)}",
-                fragen=[f"Berechne die Nullstellen von $ f $ mit der pq-Formel. {HINWEIS}"],
+                fragen=[f"Berechne die Nullstellen von $ f $ mit der pq-Formel. Runde, wenn nötig, auf zwei Nachkommastellen. {HINWEIS}"],
                 antworten=[ns_antwort(nullstellen(a, b, c))],
             ))
 
@@ -227,7 +227,8 @@ class NullstellenOhnePqGenerator(TaskGenerator):
 
             tasks.append(Task(
                 einleitung=(
-                    "Bestimme die Nullstellen ohne pq-Formel. " + HINWEIS
+                    "Bestimme die Nullstellen von $ f $ und $ g $ ohne pq-Formel. "
+                    "Runde, wenn nötig, auf zwei Nachkommastellen. " + HINWEIS
                 ),
                 fragen=[
                     f"Bestimme die Nullstellen von $ {funktionen[0][0]} $.",

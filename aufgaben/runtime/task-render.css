@@ -53,6 +53,11 @@
     --table-col-width: 4rem;
 }
 
+/* Mehrere Tabellen untereinander (Blöcke ohne Kopf, z. B. Wertetabellen von f und g) */
+.check-card__runtime-task .table-scroll>table.daten-tabelle--teil+table.daten-tabelle--teil {
+    margin-top: 16px;
+}
+
 /* Tabelle mit Eingaben (visual.spec.felder): unten Platz, damit der Scrollbereich die Lösungsschilder
    der letzten Zeile nicht abschneidet; Spalten so breit wie ein Feld samt Zellrand */
 .check-card__runtime-task .table-scroll:has(.feld-host) {

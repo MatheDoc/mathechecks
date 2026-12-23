@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 import random
 
+from aufgaben.core.latex import fmt
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical_opt, numerical_opt_analysis, numerical_opt_none, punkt_eingabe
 from aufgaben.generators.base import TaskGenerator
@@ -26,7 +27,7 @@ from aufgaben.generators.analysis.quadratische_funktionen.shared import (
 _FRAGE = (
     "Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. "
     "Gib sie nach aufsteigender $ x $-Koordinate an. "
-    "Bei nur einem Schnittpunkt: beide Punkte gleich angeben."
+    "Gibt es nur einen Schnittpunkt, gib ihn für beide Punkte an."
 )
 
 
@@ -95,7 +96,12 @@ class SchnittpunkteQuadGenerator(TaskGenerator):
             return None
 
         eq_f = nf_latex(a1, b1, c1, name="f")
-        eq_g = linear_latex(b2, c2, name="g") if variante == "pg" else nf_latex(a2, b2, c2, name="g")
+        if variante == "pp":
+            eq_g = nf_latex(a2, b2, c2, name="g")
+        elif b2 == 0:
+            eq_g = f"g(x)={fmt(c2)}"  # Konstante ohne führendes Plus
+        else:
+            eq_g = linear_latex(b2, c2, name="g")
 
         xs = nullstellen(1, p, q)
         if not xs:

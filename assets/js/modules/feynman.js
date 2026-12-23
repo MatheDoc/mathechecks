@@ -4,7 +4,7 @@ import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficienc
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261221-blatt";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
 import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261223-komma";
-import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261223-gitter2";
+import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261223-tabellen";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
@@ -14,8 +14,8 @@ import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261221-blatt";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261223-gitter2";
-import { vennKontext } from "../visuals/venn.js?v=20261223-gitter2";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261223-tabellen";
+import { vennKontext } from "../visuals/venn.js?v=20261223-tabellen";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 
 const FY_BEISPIEL_CACHE = new Map();

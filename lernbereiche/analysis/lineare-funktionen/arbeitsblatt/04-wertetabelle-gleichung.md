@@ -150,7 +150,7 @@ Funktionsgleichung: $g(x)=-0{,}5x+9$. Kontrolle: $g(10)=-0{,}5\cdot 10+9=4$.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="13" data-raum="0,0,0" data-titel="Aufgabe 4">
+<div data-ab-training="13" data-raum="4,0,0" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="13" markdown="1">
 Von $x=-5$ zu $x=-4$ ändert sich der Funktionswert um $9-12=-3$, also $m=-3$.
 
@@ -166,7 +166,7 @@ $f(x)=-3x-3$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="15" data-raum="0,0,0" data-titel="Aufgabe 5">
+<div data-ab-training="15" data-raum="4,0,0" data-titel="Aufgabe 5">
 <div class="ab-training-loesung" data-aufgabe="15" markdown="1">
 Von $x=10$ zu $x=15$ ändert sich der Funktionswert um $-28-(-18)=-10$ bei Schrittweite $5$, also $m=\frac{-10}{5}=-2$.
 

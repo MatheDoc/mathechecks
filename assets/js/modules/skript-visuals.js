@@ -1,23 +1,23 @@
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
-import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js?v=20261223-gitter2";
+import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js?v=20261223-tabellen";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure, binomialIntervalProbability } from "../visuals/histogramm.js";
-import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js?v=20261223-gitter2";
-import { buildGraphFigure } from "../visuals/graph.js?v=20261223-gitter2";
+import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js?v=20261223-tabellen";
+import { buildGraphFigure } from "../visuals/graph.js?v=20261223-tabellen";
 import { buildHMethodeAbleitungFigure } from "../visuals/h-methode-ableitung.js";
 import { buildPunktwolkeRegressionFigure, createPunktwolkeRegressionScenario } from "../visuals/punktwolke-regression.js";
 import { buildRegressionMinimierungFigure, leastSquaresFit, sumSquaredErrors, REGRESSION_MINIMIERUNG_PUNKTE } from "../visuals/regression-minimierung.js";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { buildQuadratischeFunktionenFigure } from "../visuals/quadratische-funktionen.js?v=20261223-gitter2";
+import { buildQuadratischeFunktionenFigure } from "../visuals/quadratische-funktionen.js?v=20261223-tabellen";
 import { berechneTilgungsplan, buildTilgungsplanFigure } from "../visuals/tilgungsplan.js";
 import { buildZinseszinsZeitstrahlSvg, formatQ, formatP } from "../visuals/zinseszins-herleitung.js?v=20261211-zzh2";
-import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261223-gitter2";
-import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261223-gitter2";
-import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?v=20261223-gitter2";
-import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20261223-gitter2";
-import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261223-gitter2";
-import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261223-gitter2";
-import { buildGgzFigure, GGZ_EXPERIMENTE, GGZ_MAX_N, GGZ_MAX_REIHEN } from "../visuals/gesetz-grosse-zahlen.js?v=20261223-gitter2";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261223-gitter2";
+import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261223-tabellen";
+import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261223-tabellen";
+import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?v=20261223-tabellen";
+import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20261223-tabellen";
+import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261223-tabellen";
+import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261223-tabellen";
+import { buildGgzFigure, GGZ_EXPERIMENTE, GGZ_MAX_N, GGZ_MAX_REIHEN } from "../visuals/gesetz-grosse-zahlen.js?v=20261223-tabellen";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261223-tabellen";
 import { zahlDe, zahlFormat } from "../utils/zahlformat.js";
 
 function parseNum(raw) {

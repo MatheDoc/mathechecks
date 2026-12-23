@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Ein Gartenschlauch wird 1 m über dem Boden gehalten. Der Wasserstrahl erreicht seine größte Höhe von 2,5 m in 5 m waagerechter Entfernung von der Düse. Die Bahn verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter der Düse.",
+    "einleitung": "Ein Gartenschlauch wird 1 m über dem Boden gehalten. Der Wasserstrahl erreicht seine größte Höhe von 2,5 m in 5 m waagerechter Entfernung von der Düse. Die Bahn ist annähernd parabelförmig und verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter der Düse.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die die Bahn in diesem Koordinatensystem beschreibt, in Normalform.",
       "Berechne die Höhe, in der sich der Wasserstrahl 10 m (waagerecht gemessen) von der Düse entfernt befindet.",
@@ -8,281 +8,281 @@
       "In 7 m Entfernung von der Düse steht eine 1,9 m hohe Hecke. Gib an, ob der Strahl über die Hecke reicht."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,06:0,01}$ x^2+ ${1:NUMERICAL:=0,60:0,01}$ x+ ${1:NUMERICAL:=1,00:0,01}",
+      "$ f(x)= ${1:NUMERICAL:=-0,06:0,001}$ x^2+ ${1:NUMERICAL:=0,60:0,01}$ x+ ${1:NUMERICAL:=1,00:0,01}",
       "{1:NUMERICAL:=1,00:0,01} m",
       "{1:NUMERICAL:=11,45:0,01} m",
       "{1:MC:~=ja~nein}"
     ]
   },
   {
-    "einleitung": "Ein Straßentunnel hat einen parabelförmigen Querschnitt. Am Boden ist er 20 m breit, in der Mitte 9 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Boden genau unter dem höchsten Punkt.",
+    "einleitung": "Ein Straßentunnel hat einen parabelförmigen Querschnitt. Am Boden ist er 10 m breit, in der Mitte 7 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt am linken Rand des Tunnels auf dem Boden.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die den Querschnitt des Tunnels in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe des Tunnels über dem Boden in 3 m Abstand vom linken Rand des Tunnels.",
-      "Bestimme, wie breit der Tunnel in 4,5 m Höhe ist.",
-      "Ein Sondertransport ist 6 m breit und 8,5 m hoch. Gib an, ob er genau in der Mitte durch den Tunnel passt."
+      "Berechne die Höhe des Tunnels über dem Boden in 0,5 m Abstand vom linken Rand des Tunnels.",
+      "Bestimme, wie breit der Tunnel in 5,25 m Höhe ist.",
+      "Die Fahrbahn verläuft genau in der Mitte und ist 4 m breit. Über ihrer ganzen Breite soll der Tunnel mindestens 5,6 m hoch sein. Gib an, ob das der Fall ist."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,09:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=9,00:0,01}",
-      "{1:NUMERICAL:=4,59:0,01} m",
-      "{1:NUMERICAL:=14,14:0,01} m",
-      "{1:MC:~ja~=nein}"
-    ]
-  },
-  {
-    "einleitung": "Das Tor einer Lagerhalle hat die Form eines Parabelbogens. Es ist am Boden 10 m breit und in der Mitte 7 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt am linken Rand des Tors auf dem Boden.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $ f $, die das Tor in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe des Tors über dem Boden in 0,5 m Abstand vom linken Rand des Tors.",
-      "Bestimme, wie breit das Tor in 5,25 m Höhe ist.",
-      "Ein Lkw ist 4 m breit und 5,6 m hoch. Gib an, ob er genau in der Mitte durch das Tor passt."
-    ],
-    "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,28:0,01}$ x^2+ ${1:NUMERICAL:=2,80:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
+      "$ f(x)= ${1:NUMERICAL:=-0,28:0,001}$ x^2+ ${1:NUMERICAL:=2,80:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
       "{1:NUMERICAL:=1,33:0,01} m",
       "{1:NUMERICAL:=5,00:0,01} m",
       "{1:MC:~=ja~nein}"
     ]
   },
   {
-    "einleitung": "Eine Parabolrinne eines Solarkraftwerks hat einen parabelförmigen Querschnitt. Am oberen Rand ist sie 2 m breit und 0,5 m tief. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt in der Mitte der Verbindungslinie der beiden oberen Kanten.",
+    "einleitung": "Das Tor einer Lagerhalle hat die Form eines Parabelbogens. Es ist am Boden 10 m breit und in der Mitte 5 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt am linken Rand des Tors auf dem Boden.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $ f $, die das Tor in diesem Koordinatensystem beschreibt, in Normalform.",
+      "Berechne die Höhe des Tors über dem Boden in 2,5 m Abstand vom linken Rand des Tors.",
+      "Bestimme, wie breit das Tor in 2,5 m Höhe ist.",
+      "Ein Schwertransport ist 4 m breit und 4,5 m hoch. Gib an, ob er genau in der Mitte durch das Tor passt."
+    ],
+    "antworten": [
+      "$ f(x)= ${1:NUMERICAL:=-0,20:0,001}$ x^2+ ${1:NUMERICAL:=2,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=3,75:0,01} m",
+      "{1:NUMERICAL:=7,07:0,01} m",
+      "{1:MC:~ja~=nein}"
+    ]
+  },
+  {
+    "einleitung": "Eine Parabolrinne eines Solarkraftwerks hat einen parabelförmigen Querschnitt. Am oberen Rand ist sie 2 m breit und 1 m tief. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt in der Mitte der Verbindungslinie der beiden oberen Kanten.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die den Querschnitt in diesem Koordinatensystem beschreibt, in Normalform.",
       "Berechne, wie tief die Rinne 0,25 m von der Mitte entfernt unter der oberen Kante liegt.",
       "Bestimme die Breite des Querschnitts 0,25 m über dem tiefsten Punkt."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=0,50:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=-0,50:0,01}",
-      "{1:NUMERICAL:=0,47:0,01} m",
-      "{1:NUMERICAL:=1,41:0,01} m"
+      "$ f(x)= ${1:NUMERICAL:=1,00:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=-1,00:0,01}",
+      "{1:NUMERICAL:=0,94:0,01} m",
+      "{1:NUMERICAL:=1,00:0,01} m"
     ]
   },
   {
-    "einleitung": "Eine Stromleitung hängt zwischen zwei 26 m hohen Masten, die 20 m auseinander stehen. Ihr tiefster Punkt liegt in der Mitte 16 m über dem Boden. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Boden genau unter dem tiefsten Punkt.",
+    "einleitung": "Eine Lichterkette hängt quer über einem Marktplatz zwischen zwei Masten, die 10 m auseinanderstehen. Sie ist an beiden Masten in 5,5 m Höhe befestigt. Ihr tiefster Punkt liegt in der Mitte 3,5 m über dem Boden. Die Lichterkette hat annähernd die Form einer Parabel. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Boden am Fuß des linken Masts.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $ f $, die den Verlauf der Leitung in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne, wie hoch die Leitung 8 m vom linken Mast entfernt über dem Boden hängt.",
-      "Bestimme die beiden Abstände vom linken Mast, in denen die Leitung 18,5 m über dem Boden hängt. Gib sie in aufsteigender Reihenfolge an."
+      "Bestimme die Gleichung der Funktion $ f $, die den Verlauf der Lichterkette in diesem Koordinatensystem beschreibt, in Normalform.",
+      "Berechne, wie hoch die Lichterkette 4 m vom linken Mast entfernt über dem Boden hängt.",
+      "Bestimme die beiden Abstände vom linken Mast, in denen die Lichterkette 4,5 m über dem Boden hängt. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=0,10:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=16,00:0,01}",
-      "{1:NUMERICAL:=16,40:0,01} m",
-      "{1:NUMERICAL:=5,00:0,01} m und {1:NUMERICAL:=15,00:0,01} m"
+      "$ f(x)= ${1:NUMERICAL:=0,08:0,001}$ x^2+ ${1:NUMERICAL:=-0,80:0,01}$ x+ ${1:NUMERICAL:=5,50:0,01}",
+      "{1:NUMERICAL:=3,58:0,01} m",
+      "{1:NUMERICAL:=1,46:0,01} m und {1:NUMERICAL:=8,54:0,01} m"
     ]
   },
   {
-    "einleitung": "Ein Basketball wird aus 2 m Höhe in Richtung Korb geworfen. Seine größte Höhe von 5 m erreicht er in 2 m waagerechter Entfernung vom Abwurfpunkt. Die Bahn verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem Abwurfpunkt.",
+    "einleitung": "Ein Basketball wird aus 2 m Höhe in Richtung Korb geworfen. Seine größte Höhe von 5 m erreicht er in 5 m waagerechter Entfernung vom Abwurfpunkt. Die Bahn ist annähernd parabelförmig und verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem Abwurfpunkt.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die die Bahn in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe, in der sich der Ball 3 m (waagerecht gemessen) vom Abwurfpunkt entfernt befindet.",
+      "Berechne die Höhe, in der sich der Ball 8 m (waagerecht gemessen) vom Abwurfpunkt entfernt befindet.",
       "Bestimme, in welcher waagerechten Entfernung vom Abwurfpunkt der Ball auf dem Boden auftrifft.",
       "Bestimme die beiden waagerechten Entfernungen vom Abwurfpunkt, in denen der Ball 3,5 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,75:0,01}$ x^2+ ${1:NUMERICAL:=3,00:0,01}$ x+ ${1:NUMERICAL:=2,00:0,01}",
-      "{1:NUMERICAL:=4,25:0,01} m",
-      "{1:NUMERICAL:=4,58:0,01} m",
-      "{1:NUMERICAL:=0,59:0,01} m und {1:NUMERICAL:=3,41:0,01} m"
+      "$ f(x)= ${1:NUMERICAL:=-0,12:0,001}$ x^2+ ${1:NUMERICAL:=1,20:0,01}$ x+ ${1:NUMERICAL:=2,00:0,01}",
+      "{1:NUMERICAL:=3,92:0,01} m",
+      "{1:NUMERICAL:=11,45:0,01} m",
+      "{1:NUMERICAL:=1,46:0,01} m und {1:NUMERICAL:=8,54:0,01} m"
     ]
   },
   {
-    "einleitung": "Eine Absperrkette hängt zwischen zwei 1,2 m hohen Pfosten, die 4 m auseinander stehen. In der Mitte hängt sie bis auf 0,6 m über dem Boden durch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Boden genau unter dem tiefsten Punkt.",
+    "einleitung": "Eine Absperrkette hängt zwischen zwei 1 m hohen Pfosten, die 4 m auseinanderstehen. In der Mitte hängt sie bis auf 0,8 m über dem Boden durch. Die Kette hat annähernd die Form einer Parabel. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Boden genau unter dem tiefsten Punkt.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die den Verlauf der Kette in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne, wie hoch die Kette 1 m vom linken Pfosten entfernt über dem Boden hängt.",
-      "Bestimme die beiden Abstände vom linken Pfosten, in denen die Kette 1,05 m über dem Boden hängt. Gib sie in aufsteigender Reihenfolge an."
+      "Berechne, wie hoch die Kette 0,5 m vom linken Pfosten entfernt über dem Boden hängt.",
+      "Bestimme die beiden Abstände vom linken Pfosten, in denen die Kette 0,95 m über dem Boden hängt. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=0,15:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=0,60:0,01}",
-      "{1:NUMERICAL:=0,75:0,01} m",
+      "$ f(x)= ${1:NUMERICAL:=0,05:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=0,80:0,01}",
+      "{1:NUMERICAL:=0,91:0,01} m",
       "{1:NUMERICAL:=0,27:0,01} m und {1:NUMERICAL:=3,73:0,01} m"
     ]
   },
   {
-    "einleitung": "Eine Fontäne tritt 1 m über der Wasseroberfläche aus einer Düse. Der Strahl erreicht seine größte Höhe von 3,5 m in 5 m waagerechter Entfernung von der Düse. Die Bahn verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter der Düse.",
+    "einleitung": "Eine Fontäne tritt 1 m über der Wasseroberfläche aus einer Düse. Der Strahl erreicht seine größte Höhe von 3 m in 2 m waagerechter Entfernung von der Düse. Die Bahn ist annähernd parabelförmig und verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf der Wasseroberfläche. Der Ursprung liegt auf der Wasseroberfläche senkrecht unter der Düse.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die die Bahn in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe, in der sich der Strahl 6 m (waagerecht gemessen) von der Düse entfernt befindet.",
-      "Bestimme, in welcher waagerechten Entfernung von der Düse der Strahl auf dem Boden auftrifft.",
-      "Bestimme die beiden waagerechten Entfernungen von der Düse, in denen der Strahl 2,25 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
+      "Berechne die Höhe, in der sich der Strahl 3 m (waagerecht gemessen) von der Düse entfernt befindet.",
+      "Bestimme, in welcher waagerechten Entfernung von der Düse der Strahl auf der Wasseroberfläche auftrifft.",
+      "Bestimme die beiden waagerechten Entfernungen von der Düse, in denen der Strahl 1,5 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,10:0,01}$ x^2+ ${1:NUMERICAL:=1,00:0,01}$ x+ ${1:NUMERICAL:=1,00:0,01}",
-      "{1:NUMERICAL:=3,40:0,01} m",
-      "{1:NUMERICAL:=10,92:0,01} m",
-      "{1:NUMERICAL:=1,46:0,01} m und {1:NUMERICAL:=8,54:0,01} m"
+      "$ f(x)= ${1:NUMERICAL:=-0,50:0,001}$ x^2+ ${1:NUMERICAL:=2,00:0,01}$ x+ ${1:NUMERICAL:=1,00:0,01}",
+      "{1:NUMERICAL:=2,50:0,01} m",
+      "{1:NUMERICAL:=4,45:0,01} m",
+      "{1:NUMERICAL:=0,27:0,01} m und {1:NUMERICAL:=3,73:0,01} m"
     ]
   },
   {
-    "einleitung": "Beim Kugelstoßen verlässt die Kugel die Hand in 2 m Höhe. Ihre größte Höhe von 3 m erreicht sie 5 m (waagerecht gemessen) vom Abstoßpunkt entfernt. Die Bahn verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem Abstoßpunkt.",
+    "einleitung": "Beim Kugelstoßen verlässt die Kugel die Hand in 2 m Höhe. Ihre größte Höhe von 4,5 m erreicht sie 5 m (waagerecht gemessen) vom Abstoßpunkt entfernt. Die Bahn ist annähernd parabelförmig und verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem Abstoßpunkt.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die die Bahn in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe, in der sich die Kugel 1 m (waagerecht gemessen) vom Abstoßpunkt entfernt befindet.",
+      "Berechne die Höhe, in der sich die Kugel 4 m (waagerecht gemessen) vom Abstoßpunkt entfernt befindet.",
       "Bestimme, in welcher waagerechten Entfernung vom Abstoßpunkt die Kugel auf dem Boden auftrifft.",
-      "Bestimme die beiden waagerechten Entfernungen vom Abstoßpunkt, in denen die Kugel 2,5 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
+      "Bestimme die beiden waagerechten Entfernungen vom Abstoßpunkt, in denen die Kugel 3,25 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,04:0,01}$ x^2+ ${1:NUMERICAL:=0,40:0,01}$ x+ ${1:NUMERICAL:=2,00:0,01}",
-      "{1:NUMERICAL:=2,36:0,01} m",
-      "{1:NUMERICAL:=13,66:0,01} m",
+      "$ f(x)= ${1:NUMERICAL:=-0,10:0,001}$ x^2+ ${1:NUMERICAL:=1,00:0,01}$ x+ ${1:NUMERICAL:=2,00:0,01}",
+      "{1:NUMERICAL:=4,40:0,01} m",
+      "{1:NUMERICAL:=11,71:0,01} m",
       "{1:NUMERICAL:=1,46:0,01} m und {1:NUMERICAL:=8,54:0,01} m"
     ]
   },
   {
-    "einleitung": "Eine Brücke überspannt einen Fluss mit einem parabelförmigen Bogen. Die beiden Fußpunkte des Bogens liegen an den Ufern 20 m auseinander, der höchste Punkt liegt 8 m über dem Wasser. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf Höhe der Wasseroberfläche genau unter dem höchsten Punkt.",
+    "einleitung": "Eine Brücke überspannt einen Fluss mit einem parabelförmigen Bogen. Die beiden Fußpunkte des Bogens liegen an den Ufern 20 m auseinander, der höchste Punkt liegt 6 m über dem Wasser. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt im höchsten Punkt, die $ x $-Achse verläuft waagerecht.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die den Bogen in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe des Bogens über dem Wasser in 7 m Abstand vom linken Fußpunkt.",
-      "Bestimme, wie breit der Bogen in 6 m Höhe ist.",
-      "Ein Ausflugsschiff ist 10 m breit und ragt 5,7 m aus dem Wasser. Gib an, ob es genau in der Mitte unter dem Bogen hindurchpasst."
+      "Berechne die Höhe des Bogens über dem Wasser in 1 m Abstand vom linken Fußpunkt.",
+      "Bestimme, wie breit der Bogen in 1,5 m Höhe ist.",
+      "Ein Ausflugsschiff ist 10 m breit und ragt 4,8 m aus dem Wasser. Gib an, ob es genau in der Mitte unter dem Bogen hindurchpasst."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,08:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=8,00:0,01}",
-      "{1:NUMERICAL:=7,28:0,01} m",
-      "{1:NUMERICAL:=10,00:0,01} m",
-      "{1:MC:~=ja~nein}"
+      "$ f(x)= ${1:NUMERICAL:=-0,06:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=1,14:0,01} m",
+      "{1:NUMERICAL:=17,32:0,01} m",
+      "{1:MC:~ja~=nein}"
     ]
   },
   {
-    "einleitung": "Eine Fußgänger-Hängebrücke hängt an zwei Tragseilen. Die Seile sind an zwei 10 m hohen Pfeilern befestigt, die 40 m voneinander entfernt stehen. In der Mitte hängt das Seil bis auf 2 m über dem Brückenweg durch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Brückenweg genau unter dem tiefsten Punkt.",
+    "einleitung": "Eine Fußgänger-Hängebrücke hängt an zwei Tragseilen. Die Seile sind an zwei 5 m hohen Pfeilern befestigt, die 20 m voneinander entfernt stehen. In der Mitte hängt das Seil bis auf 1 m über dem Brückenweg durch. Das Seil hat annähernd die Form einer Parabel. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Brückenweg genau unter dem tiefsten Punkt.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die den Verlauf des Seils in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne, wie hoch das Seil 36 m vom linken Pfeiler entfernt über dem Brückenweg hängt.",
-      "Bestimme die beiden Abstände vom linken Pfeiler, in denen das Seil 8 m über dem Brückenweg hängt. Gib sie in aufsteigender Reihenfolge an."
+      "Berechne, wie hoch das Seil 8 m vom linken Pfeiler entfernt über dem Brückenweg hängt.",
+      "Bestimme die beiden Abstände vom linken Pfeiler, in denen das Seil 4 m über dem Brückenweg hängt. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=0,02:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=2,00:0,01}",
-      "{1:NUMERICAL:=7,12:0,01} m",
-      "{1:NUMERICAL:=2,68:0,01} m und {1:NUMERICAL:=37,32:0,01} m"
+      "$ f(x)= ${1:NUMERICAL:=0,04:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=1,00:0,01}",
+      "{1:NUMERICAL:=1,16:0,01} m",
+      "{1:NUMERICAL:=1,34:0,01} m und {1:NUMERICAL:=18,66:0,01} m"
     ]
   },
   {
-    "einleitung": "Eine Halfpipe für Skater hat einen parabelförmigen Querschnitt. Oben ist sie 4 m breit, ihr tiefster Punkt liegt 1,8 m unter den Kanten. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt im tiefsten Punkt, die $ x $-Achse verläuft waagerecht.",
+    "einleitung": "Eine Halfpipe für Skater hat einen parabelförmigen Querschnitt. Oben ist sie 10 m breit, ihr tiefster Punkt liegt 2,5 m unter den Kanten. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt in der Mitte der Verbindungslinie der beiden oberen Kanten.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die den Querschnitt in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne, wie tief die Halfpipe 1,5 m von der Mitte entfernt unter der oberen Kante liegt.",
-      "Bestimme die Breite des Querschnitts 0,45 m über dem tiefsten Punkt."
+      "Berechne, wie tief die Halfpipe 3,75 m von der Mitte entfernt unter der oberen Kante liegt.",
+      "Bestimme die Breite des Querschnitts 1,25 m über dem tiefsten Punkt."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=0,45:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
-      "{1:NUMERICAL:=0,79:0,01} m",
-      "{1:NUMERICAL:=2,00:0,01} m"
+      "$ f(x)= ${1:NUMERICAL:=0,10:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=-2,50:0,01}",
+      "{1:NUMERICAL:=1,09:0,01} m",
+      "{1:NUMERICAL:=7,07:0,01} m"
     ]
   },
   {
     "einleitung": "Ein Folien-Gewächshaus hat einen parabelförmigen Querschnitt. Es ist am Boden 8 m breit und in der Mitte 4 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt im höchsten Punkt, die $ x $-Achse verläuft waagerecht.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die den Querschnitt des Gewächshauses in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe des Gewächshauses über dem Boden in 3 m Abstand vom linken Rand.",
+      "Berechne die Höhe des Gewächshauses über dem Boden in 3,5 m Abstand vom linken Rand.",
       "Bestimme, wie breit das Gewächshaus in 1 m Höhe ist.",
-      "Ein Regal ist 4 m breit und 3,3 m hoch und soll genau in der Mitte stehen. Gib an, ob es in das Gewächshaus passt."
+      "Ein Regal ist 3,2 m breit und 3,1 m hoch und soll genau in der Mitte stehen. Gib an, ob es in das Gewächshaus passt."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,25:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
-      "{1:NUMERICAL:=3,75:0,01} m",
+      "$ f(x)= ${1:NUMERICAL:=-0,25:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=3,94:0,01} m",
       "{1:NUMERICAL:=6,93:0,01} m",
-      "{1:MC:~ja~=nein}"
-    ]
-  },
-  {
-    "einleitung": "Eine Brücke überspannt einen Fluss mit einem parabelförmigen Bogen. Die beiden Fußpunkte des Bogens liegen an den Ufern 40 m auseinander, der höchste Punkt liegt 8 m über dem Wasser. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf Höhe der Wasseroberfläche genau unter dem höchsten Punkt.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $ f $, die den Bogen in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe des Bogens über dem Wasser in 19 m Abstand vom linken Fußpunkt.",
-      "Bestimme, wie breit der Bogen in 6 m Höhe ist.",
-      "Ein Ausflugsschiff ist 16 m breit und ragt 6,4 m aus dem Wasser. Gib an, ob es genau in der Mitte unter dem Bogen hindurchpasst."
-    ],
-    "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,02:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=8,00:0,01}",
-      "{1:NUMERICAL:=7,98:0,01} m",
-      "{1:NUMERICAL:=20,00:0,01} m",
       "{1:MC:~=ja~nein}"
     ]
   },
   {
-    "einleitung": "Ein Folien-Gewächshaus hat einen parabelförmigen Querschnitt. Es ist am Boden 10 m breit und in der Mitte 2 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt im höchsten Punkt, die $ x $-Achse verläuft waagerecht.",
+    "einleitung": "Eine Brücke überspannt einen Fluss mit einem parabelförmigen Bogen. Die beiden Fußpunkte des Bogens liegen an den Ufern 20 m auseinander, der höchste Punkt liegt 6 m über dem Wasser. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt im linken Fußpunkt des Bogens.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $ f $, die den Querschnitt des Gewächshauses in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe des Gewächshauses über dem Boden in 2,5 m Abstand vom linken Rand.",
-      "Bestimme, wie breit das Gewächshaus in 1 m Höhe ist.",
-      "Ein Regal ist 3 m breit und 2,1 m hoch und soll genau in der Mitte stehen. Gib an, ob es in das Gewächshaus passt."
+      "Bestimme die Gleichung der Funktion $ f $, die den Bogen in diesem Koordinatensystem beschreibt, in Normalform.",
+      "Berechne die Höhe des Bogens über dem Wasser in 4 m Abstand vom linken Fußpunkt.",
+      "Bestimme, wie breit der Bogen in 4,5 m Höhe ist.",
+      "Ein Ausflugsschiff ist 6 m breit und ragt 5,2 m aus dem Wasser. Gib an, ob es genau in der Mitte unter dem Bogen hindurchpasst."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,08:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
-      "{1:NUMERICAL:=1,50:0,01} m",
-      "{1:NUMERICAL:=7,07:0,01} m",
+      "$ f(x)= ${1:NUMERICAL:=-0,06:0,001}$ x^2+ ${1:NUMERICAL:=1,20:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=3,84:0,01} m",
+      "{1:NUMERICAL:=10,00:0,01} m",
+      "{1:MC:~=ja~nein}"
+    ]
+  },
+  {
+    "einleitung": "Ein Folien-Gewächshaus hat einen parabelförmigen Querschnitt. Es ist am Boden 10 m breit und in der Mitte 3 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt im höchsten Punkt, die $ x $-Achse verläuft waagerecht.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $ f $, die den Querschnitt des Gewächshauses in diesem Koordinatensystem beschreibt, in Normalform.",
+      "Berechne die Höhe des Gewächshauses über dem Boden in 1 m Abstand vom linken Rand.",
+      "Bestimme, wie breit das Gewächshaus in 2,25 m Höhe ist.",
+      "Ein Regal ist 4 m breit und 2,8 m hoch und soll genau in der Mitte stehen. Gib an, ob es in das Gewächshaus passt."
+    ],
+    "antworten": [
+      "$ f(x)= ${1:NUMERICAL:=-0,12:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=1,08:0,01} m",
+      "{1:NUMERICAL:=5,00:0,01} m",
       "{1:MC:~ja~=nein}"
     ]
   },
   {
-    "einleitung": "Ein Volleyball wird beim Aufschlag in 2 m Höhe getroffen. Er erreicht seine größte Höhe von 5 m in 5 m waagerechter Entfernung vom Aufschlagpunkt. Die Bahn verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem Aufschlagpunkt.",
+    "einleitung": "Ein Volleyball wird beim Aufschlag in 2 m Höhe getroffen. Er erreicht seine größte Höhe von 5 m in 5 m waagerechter Entfernung vom Aufschlagpunkt. Die Bahn ist annähernd parabelförmig und verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem höchsten Punkt der Bahn.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die die Bahn in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe, in der sich der Ball 10 m (waagerecht gemessen) vom Aufschlagpunkt entfernt befindet.",
+      "Berechne die Höhe, in der sich der Ball 2 m (waagerecht gemessen) vom Aufschlagpunkt entfernt befindet.",
       "Bestimme, in welcher waagerechten Entfernung vom Aufschlagpunkt der Ball auf dem Boden auftrifft.",
       "Bestimme die beiden waagerechten Entfernungen vom Aufschlagpunkt, in denen der Ball 3,5 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,12:0,01}$ x^2+ ${1:NUMERICAL:=1,20:0,01}$ x+ ${1:NUMERICAL:=2,00:0,01}",
-      "{1:NUMERICAL:=2,00:0,01} m",
+      "$ f(x)= ${1:NUMERICAL:=-0,12:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=5,00:0,01}",
+      "{1:NUMERICAL:=3,92:0,01} m",
       "{1:NUMERICAL:=11,45:0,01} m",
       "{1:NUMERICAL:=1,46:0,01} m und {1:NUMERICAL:=8,54:0,01} m"
     ]
   },
   {
-    "einleitung": "Eine Fußgänger-Hängebrücke hängt an zwei Tragseilen. Die Seile sind an zwei 14 m hohen Pfeilern befestigt, die 20 m voneinander entfernt stehen. In der Mitte hängt das Seil bis auf 2 m über dem Brückenweg durch. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Brückenweg genau unter dem tiefsten Punkt.",
+    "einleitung": "Eine Fußgänger-Hängebrücke hängt an zwei Tragseilen. Die Seile sind an zwei 5 m hohen Pfeilern befestigt, die 20 m voneinander entfernt stehen. In der Mitte hängt das Seil bis auf 2 m über dem Brückenweg durch. Das Seil hat annähernd die Form einer Parabel. Im Koordinatensystem entspricht eine Einheit einem Meter. Der Ursprung liegt auf dem Brückenweg genau unter dem tiefsten Punkt.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die den Verlauf des Seils in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne, wie hoch das Seil 14 m vom linken Pfeiler entfernt über dem Brückenweg hängt.",
-      "Bestimme die beiden Abstände vom linken Pfeiler, in denen das Seil 5 m über dem Brückenweg hängt. Gib sie in aufsteigender Reihenfolge an."
+      "Berechne, wie hoch das Seil 18 m vom linken Pfeiler entfernt über dem Brückenweg hängt.",
+      "Bestimme die beiden Abstände vom linken Pfeiler, in denen das Seil 3,5 m über dem Brückenweg hängt. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=0,12:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=2,00:0,01}",
+      "$ f(x)= ${1:NUMERICAL:=0,03:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=2,00:0,01}",
       "{1:NUMERICAL:=3,92:0,01} m",
-      "{1:NUMERICAL:=5,00:0,01} m und {1:NUMERICAL:=15,00:0,01} m"
+      "{1:NUMERICAL:=2,93:0,01} m und {1:NUMERICAL:=17,07:0,01} m"
     ]
   },
   {
-    "einleitung": "Ein Volleyball wird beim Aufschlag in 2,5 m Höhe getroffen. Er erreicht seine größte Höhe von 5 m in 5 m waagerechter Entfernung vom Aufschlagpunkt. Die Bahn verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem Aufschlagpunkt.",
+    "einleitung": "Ein Volleyball wird beim Aufschlag in 2,5 m Höhe getroffen. Er erreicht seine größte Höhe von 5 m in 5 m waagerechter Entfernung vom Aufschlagpunkt. Die Bahn ist annähernd parabelförmig und verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem Aufschlagpunkt.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die die Bahn in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe, in der sich der Ball 7 m (waagerecht gemessen) vom Aufschlagpunkt entfernt befindet.",
+      "Berechne die Höhe, in der sich der Ball 2 m (waagerecht gemessen) vom Aufschlagpunkt entfernt befindet.",
       "Bestimme, in welcher waagerechten Entfernung vom Aufschlagpunkt der Ball auf dem Boden auftrifft.",
       "Bestimme die beiden waagerechten Entfernungen vom Aufschlagpunkt, in denen der Ball 3,75 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,10:0,01}$ x^2+ ${1:NUMERICAL:=1,00:0,01}$ x+ ${1:NUMERICAL:=2,50:0,01}",
-      "{1:NUMERICAL:=4,60:0,01} m",
+      "$ f(x)= ${1:NUMERICAL:=-0,10:0,001}$ x^2+ ${1:NUMERICAL:=1,00:0,01}$ x+ ${1:NUMERICAL:=2,50:0,01}",
+      "{1:NUMERICAL:=4,10:0,01} m",
       "{1:NUMERICAL:=12,07:0,01} m",
       "{1:NUMERICAL:=1,46:0,01} m und {1:NUMERICAL:=8,54:0,01} m"
     ]
   },
   {
-    "einleitung": "Eine Fontäne tritt 0,5 m über der Wasseroberfläche aus einer Düse. Der Strahl erreicht seine größte Höhe von 4,5 m in 5 m waagerechter Entfernung von der Düse. Die Bahn verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem höchsten Punkt der Bahn.",
+    "einleitung": "Eine Fontäne tritt 0,5 m über der Wasseroberfläche aus einer Düse. Der Strahl erreicht seine größte Höhe von 4,5 m in 5 m waagerechter Entfernung von der Düse. Die Bahn ist annähernd parabelförmig und verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf der Wasseroberfläche. Der Ursprung liegt auf der Wasseroberfläche senkrecht unter dem höchsten Punkt der Bahn.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die die Bahn in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe, in der sich der Strahl 8 m (waagerecht gemessen) von der Düse entfernt befindet.",
-      "Bestimme, in welcher waagerechten Entfernung von der Düse der Strahl auf dem Boden auftrifft.",
-      "Bestimme die beiden waagerechten Entfernungen von der Düse, in denen der Strahl 1,5 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
+      "Berechne die Höhe, in der sich der Strahl 4 m (waagerecht gemessen) von der Düse entfernt befindet.",
+      "Bestimme, in welcher waagerechten Entfernung von der Düse der Strahl auf der Wasseroberfläche auftrifft.",
+      "Bestimme die beiden waagerechten Entfernungen von der Düse, in denen der Strahl 3,5 m hoch ist. Gib sie in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,16:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=4,50:0,01}",
-      "{1:NUMERICAL:=3,06:0,01} m",
+      "$ f(x)= ${1:NUMERICAL:=-0,16:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=4,50:0,01}",
+      "{1:NUMERICAL:=4,34:0,01} m",
       "{1:NUMERICAL:=10,30:0,01} m",
-      "{1:NUMERICAL:=0,67:0,01} m und {1:NUMERICAL:=9,33:0,01} m"
+      "{1:NUMERICAL:=2,50:0,01} m und {1:NUMERICAL:=7,50:0,01} m"
     ]
   },
   {
-    "einleitung": "Ein Gartenschlauch wird 1 m über dem Boden gehalten. Der Wasserstrahl erreicht seine größte Höhe von 2,5 m in 5 m waagerechter Entfernung von der Düse. Die Bahn verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem höchsten Punkt der Bahn.",
+    "einleitung": "Ein Gartenschlauch wird 1 m über dem Boden gehalten. Der Wasserstrahl erreicht seine größte Höhe von 2,5 m in 5 m waagerechter Entfernung von der Düse. Die Bahn ist annähernd parabelförmig und verläuft in einer senkrechten Ebene. Im Koordinatensystem entspricht eine Einheit einem Meter, die $ x $-Achse liegt auf dem Boden. Der Ursprung liegt auf dem Boden senkrecht unter dem höchsten Punkt der Bahn.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $ f $, die die Bahn in diesem Koordinatensystem beschreibt, in Normalform.",
-      "Berechne die Höhe, in der sich der Wasserstrahl 9 m (waagerecht gemessen) von der Düse entfernt befindet.",
+      "Berechne die Höhe, in der sich der Wasserstrahl 2 m (waagerecht gemessen) von der Düse entfernt befindet.",
       "Bestimme, in welcher waagerechten Entfernung von der Düse der Wasserstrahl auf dem Boden auftrifft.",
       "In 9 m Entfernung von der Düse steht eine 1,1 m hohe Hecke. Gib an, ob der Strahl über die Hecke reicht."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-0,06:0,01}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=2,50:0,01}",
-      "{1:NUMERICAL:=1,54:0,01} m",
+      "$ f(x)= ${1:NUMERICAL:=-0,06:0,001}$ x^2+ ${1:NUMERICAL:=0,00:0,01}$ x+ ${1:NUMERICAL:=2,50:0,01}",
+      "{1:NUMERICAL:=1,96:0,01} m",
       "{1:NUMERICAL:=11,45:0,01} m",
       "{1:MC:~=ja~nein}"
     ]

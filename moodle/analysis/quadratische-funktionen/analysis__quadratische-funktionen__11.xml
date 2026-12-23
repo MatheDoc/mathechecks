@@ -211,13 +211,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax^2+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höhe trotz Ursprung im Scheitel addiert</p>]]></text>
+        <text><![CDATA[<p>Höhe trotz Ursprung im Scheitelpunkt addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax^2-5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fußpunkte statt Scheitel im Ursprung</p>]]></text>
+        <text><![CDATA[<p>Fußpunkte statt Scheitelpunkt im Ursprung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__11-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Bogen wird durch \(f(x)=-0{,}5x^2+8\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen?</p>]]></text>
+      <text><![CDATA[<p>Ein \(24\) m breiter Bogen wird durch \(f(x)=-0{,}25x^2+36\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen \(2\) m vom linken Rand entfernt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(8\) m</p>]]></text>
+      <text><![CDATA[<p>\(11\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\) m</p>]]></text>
+      <text><![CDATA[<p>\(35\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Breite und Höhe verwechselt</p>]]></text>
+        <text><![CDATA[<p>Abstand vom Rand als \(x\)-Koordinate eingesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}5\) m</p>]]></text>
+      <text><![CDATA[<p>\(33{,}5\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Öffnungsfaktor als Höhe gedeutet</p>]]></text>
+        <text><![CDATA[<p>nicht quadriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(16\) m</p>]]></text>
+      <text><![CDATA[<p>\(61\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höhe verdoppelt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen von \(a\) übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__11-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie bestimmst du, wo ein geworfener Ball mit Flugbahn \(h\) auf dem Boden aufkommt?</p>]]></text>
+      <text><![CDATA[<p>Wie bestimmst du, wo ein geworfener Ball mit Flugbahn \(h\) auf dem Boden aufkommt (Ursprung am Boden unter der Abwurfstelle)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -429,7 +429,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>den Scheitelpunkt bestimmen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>höchsten statt Aufprallpunkt</p>]]></text>
+        <text><![CDATA[<p>höchsten Punkt statt Aufprallpunkt bestimmt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -444,7 +444,7 @@
       <text>analysis__quadratische-funktionen__11-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Tor wird durch \(f\) beschrieben (\(x\), \(f(x)\) in m). Wie prüfst du, ob ein \(3\) m hoher Wagen \(1\) m neben der Mitte durchpasst?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor wird durch \(f\) beschrieben (\(x\), \(f(x)\) in m). Wie prüfst du, ob ein \(3\) m hoher und \(2\) m breiter Wagen genau in der Mitte durchpasst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Höhe des Tors an dieser Stelle mit \(3\) m vergleichen</p>]]></text>
+      <text><![CDATA[<p>Höhe des Tors \(1\) m neben der Mitte mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Breite des Tors am Boden mit \(3\) m vergleichen</p>]]></text>
+      <text><![CDATA[<p>Höhe des Tors in der Mitte mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höhe und Breite verwechselt</p>]]></text>
+        <text><![CDATA[<p>Höhe in der Mitte statt am Rand des Wagens</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0\) lösen</p>]]></text>
+      <text><![CDATA[<p>Höhe des Tors \(2\) m neben der Mitte mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen statt Höhe an der Stelle</p>]]></text>
+        <text><![CDATA[<p>ganze statt halbe Breite des Wagens</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>maximale Höhe mit der Breite des Wagens vergleichen</p>]]></text>
+      <text><![CDATA[<p>Breite des Tors am Boden mit \(2\) m vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größen verwechselt</p>]]></text>
+        <text><![CDATA[<p>nur die Breite geprüft</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -42,12 +42,12 @@
         {
             "frage": "Ein parabelförmiger Bogen ist \\(5\\) m hoch, der Ursprung liegt im höchsten Punkt. Welcher Ansatz passt?",
             "antworten": ["\\(f(x)=ax^2\\)", "\\(f(x)=ax^2+5\\)", "\\(f(x)=ax^2-5\\)", "\\(f(x)=a(x-5)^2\\)"],
-            "fehler": ["Höhe trotz Ursprung im Scheitel addiert", "Fußpunkte statt Scheitel im Ursprung", "Höhe als Verschiebung nach rechts gedeutet"]
+            "fehler": ["Höhe trotz Ursprung im Scheitelpunkt addiert", "Fußpunkte statt Scheitelpunkt im Ursprung", "Höhe als Verschiebung nach rechts gedeutet"]
         },
         {
-            "frage": "Ein Bogen wird durch \\(f(x)=-0{,}5x^2+8\\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen?",
-            "antworten": ["\\(8\\) m", "\\(4\\) m", "\\(0{,}5\\) m", "\\(16\\) m"],
-            "fehler": ["Breite und Höhe verwechselt", "Öffnungsfaktor als Höhe gedeutet", "Höhe verdoppelt"]
+            "frage": "Ein \\(24\\) m breiter Bogen wird durch \\(f(x)=-0{,}25x^2+36\\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen \\(2\\) m vom linken Rand entfernt?",
+            "antworten": ["\\(11\\) m", "\\(35\\) m", "\\(33{,}5\\) m", "\\(61\\) m"],
+            "fehler": ["Abstand vom Rand als \\(x\\)-Koordinate eingesetzt", "nicht quadriert", "Vorzeichen von \\(a\\) übersehen"]
         },
         {
             "frage": "Ein Bogen wird durch \\(f(x)=-x^2+9\\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie breit ist er am Boden?",
@@ -71,14 +71,14 @@
             "fehler": ["Abwurf am Boden angenommen", "Koeffizient von \\(x\\) als Höhe gedeutet", "Öffnungsfaktor als Höhe gedeutet"]
         },
         {
-            "frage": "Wie bestimmst du, wo ein geworfener Ball mit Flugbahn \\(h\\) auf dem Boden aufkommt?",
+            "frage": "Wie bestimmst du, wo ein geworfener Ball mit Flugbahn \\(h\\) auf dem Boden aufkommt (Ursprung am Boden unter der Abwurfstelle)?",
             "antworten": ["\\(h(x)=0\\) lösen und die positive Lösung nehmen", "\\(h(0)\\) berechnen", "den Scheitelpunkt bestimmen", "\\(h(x)=0\\) lösen und die negative Lösung nehmen"],
-            "fehler": ["Abwurfhöhe statt Aufprall", "höchsten statt Aufprallpunkt", "Lösung hinter dem Abwurf gewählt"]
+            "fehler": ["Abwurfhöhe statt Aufprall", "höchsten Punkt statt Aufprallpunkt bestimmt", "Lösung hinter dem Abwurf gewählt"]
         },
         {
-            "frage": "Ein Tor wird durch \\(f\\) beschrieben (\\(x\\), \\(f(x)\\) in m). Wie prüfst du, ob ein \\(3\\) m hoher Wagen \\(1\\) m neben der Mitte durchpasst?",
-            "antworten": ["Höhe des Tors an dieser Stelle mit \\(3\\) m vergleichen", "Breite des Tors am Boden mit \\(3\\) m vergleichen", "\\(f(x)=0\\) lösen", "maximale Höhe mit der Breite des Wagens vergleichen"],
-            "fehler": ["Höhe und Breite verwechselt", "Nullstellen statt Höhe an der Stelle", "Größen verwechselt"]
+            "frage": "Ein Tor wird durch \\(f\\) beschrieben (\\(x\\), \\(f(x)\\) in m). Wie prüfst du, ob ein \\(3\\) m hoher und \\(2\\) m breiter Wagen genau in der Mitte durchpasst?",
+            "antworten": ["Höhe des Tors \\(1\\) m neben der Mitte mit \\(3\\) m vergleichen", "Höhe des Tors in der Mitte mit \\(3\\) m vergleichen", "Höhe des Tors \\(2\\) m neben der Mitte mit \\(3\\) m vergleichen", "Breite des Tors am Boden mit \\(2\\) m vergleichen"],
+            "fehler": ["Höhe in der Mitte statt am Rand des Wagens", "ganze statt halbe Breite des Wagens", "nur die Breite geprüft"]
         },
         {
             "frage": "Ein Tor wird durch \\(f(x)=-0{,}5x^2+8\\) beschrieben, Ursprung in der Mitte auf dem Boden. Wie hoch ist es \\(2\\) m neben der Mitte?",

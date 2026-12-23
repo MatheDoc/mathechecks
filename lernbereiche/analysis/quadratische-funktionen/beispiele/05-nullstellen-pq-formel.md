@@ -32,4 +32,4 @@ Berechne die Nullstellen von $f(x)=-2x^2+8x+10$.
 
     $$x_1=-1, \qquad x_2=5$$
 
-    Probe: $f(5)=-2\cdot 25+40+10=0$ $\checkmark$
+    Probe: $f(5)=-2\cdot 25+40+10=0$

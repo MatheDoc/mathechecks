@@ -6,18 +6,18 @@
             "fehler": ["Gleichheit der Faktoren fälschlich als Bedingung verwendet", "Summe statt Produkt betrachtet", "Bedingung des Satzes vom Nullprodukt ins Gegenteil verkehrt"]
         },
         {
-            "frage": "Welche Nullstellen hat \\(f(x)=4(x+1)(x-5)\\)?",
-            "antworten": ["\\(x_1=-1\\) und \\(x_2=5\\)", "\\(x_1=1\\) und \\(x_2=-5\\)", "\\(x_1=4\\) und \\(x_2=5\\)", "\\(x_1=-4\\) und \\(x_2=-1\\)"],
-            "fehler": ["Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt", "Vorfaktor \\(4\\) fälschlich als erste Nullstelle verwendet", "Der Vorfaktor \\(4\\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \\(5\\) übersehen"],
+            "frage": "Welche Nullstellen hat \\(f(x)=4(x+3)(x-1)\\)?",
+            "antworten": ["\\(x_1=-3\\) und \\(x_2=1\\)", "\\(x_1=3\\) und \\(x_2=-1\\)", "\\(x_1=4\\) und \\(x_2=1\\)", "\\(x_1=-4\\) und \\(x_2=-3\\)"],
+            "fehler": ["Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt", "Vorfaktor \\(4\\) fälschlich als erste Nullstelle verwendet", "Der Vorfaktor \\(4\\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \\(1\\) übersehen"],
             "vorlage": {
                 "frage": "Welche Nullstellen hat \\(f(x)=4([[A]])([[B]])\\)?",
                 "antworten": ["\\(x_1=[[a]]\\) und \\(x_2=[[b]]\\)","\\(x_1=[[na]]\\) und \\(x_2=[[nb]]\\)","\\(x_1=4\\) und \\(x_2=[[b]]\\)","\\(x_1=-4\\) und \\(x_2=[[a]]\\)"]
             },
             "rechnung": {"A": "term(1,-a)", "B": "term(1,-b)", "na": "-a", "nb": "-b"},
             "varianten": [
+                {"a": "-3", "b": "1", "A": "x+3", "B": "x-1", "na": "3", "nb": "-1"},
                 {"a": "-1", "b": "5", "A": "x+1", "B": "x-5", "na": "1", "nb": "-5"},
                 {"a": "-2", "b": "3", "A": "x+2", "B": "x-3", "na": "2", "nb": "-3"},
-                {"a": "-3", "b": "1", "A": "x+3", "B": "x-1", "na": "3", "nb": "-1"},
                 {"a": "-1", "b": "6", "A": "x+1", "B": "x-6", "na": "1", "nb": "-6"},
                 {"a": "-2", "b": "7", "A": "x+2", "B": "x-7", "na": "2", "nb": "-7"},
                 {"a": "-5", "b": "2", "A": "x+5", "B": "x-2", "na": "5", "nb": "-2"},
@@ -25,9 +25,9 @@
             ]
         },
         {
-            "frage": "Welche Nullstelle gehört zum Faktor \\(x+7\\)?",
-            "antworten": ["\\(x=-7\\)", "\\(x=7\\)", "\\(x=0\\)", "\\(x=-1\\)"],
-            "fehler": ["Vorzeichen beim Nullsetzen des Faktors nicht gewechselt", "Variable fälschlich direkt null gesetzt", "Koeffizienten von \\(x\\) statt konstanten Term betrachtet"]
+            "frage": "Bei welcher Funktion ist die pq-Formel der schnellste Weg zu den Nullstellen?",
+            "antworten": ["\\(f(x)=x^2+6x-2\\)", "\\(f(x)=3x^2+11x\\)", "\\(f(x)=4x^2-28\\)", "\\(f(x)=0{,}5(x-7)^2-3\\)"],
+            "fehler": ["Fehlendes Absolutglied nicht erkannt: \\(x\\) ausklammern ist schneller", "Fehlendes \\(x\\)-Glied nicht erkannt: nach \\(x^2\\) auflösen ist schneller", "Scheitelpunktform nicht genutzt: nach dem Quadrat auflösen ist schneller"]
         },
         {
             "frage": "Welche Nullstellen hat \\(f(x)=3x(x-4)\\)?",
@@ -60,11 +60,11 @@
         },
         {
             "frage": "Welche Nullstellen hat \\(f(x)=(x-2)^2-9\\)?",
-            "antworten": ["\\(x_1=5\\) und \\(x_2=-1\\)", "\\(x_1=3\\) und \\(x_2=-3\\)", "\\(x_1=11\\) und \\(x_2=-7\\)", "\\(x_1=5\\) und \\(x_2=1\\)"],
+            "antworten": ["\\(x_1=-1\\) und \\(x_2=5\\)", "\\(x_1=-3\\) und \\(x_2=3\\)", "\\(x_1=-7\\) und \\(x_2=11\\)", "\\(x_1=1\\) und \\(x_2=5\\)"],
             "fehler": ["Verschiebung \\(d=2\\) nach dem Wurzelziehen nicht berücksichtigt", "Nicht die Wurzel aus \\(9\\), sondern \\(9\\) addiert und subtrahiert", "Beim kleineren Wert \\(2-3\\) das Vorzeichen falsch berechnet"],
             "vorlage": {
                 "frage": "Welche Nullstellen hat \\(f(x)=(x-[[d]])^2-[[q]]\\)?",
-                "antworten": ["\\(x_1=[[s]]\\) und \\(x_2=[[t]]\\)","\\(x_1=[[w]]\\) und \\(x_2=[[nw]]\\)","\\(x_1=[[u]]\\) und \\(x_2=[[v]]\\)","\\(x_1=[[s]]\\) und \\(x_2=[[e]]\\)"],
+                "antworten": ["\\(x_1=[[t]]\\) und \\(x_2=[[s]]\\)","\\(x_1=[[nw]]\\) und \\(x_2=[[w]]\\)","\\(x_1=[[v]]\\) und \\(x_2=[[u]]\\)","\\(x_1=[[e]]\\) und \\(x_2=[[s]]\\)"],
                 "fehler": ["Verschiebung \\(d=[[d]]\\) nach dem Wurzelziehen nicht berücksichtigt","Nicht die Wurzel aus \\([[q]]\\), sondern \\([[q]]\\) addiert und subtrahiert","Beim kleineren Wert \\([[d]]-[[w]]\\) das Vorzeichen falsch berechnet"]
             },
             "rechnung": {"q": "w*w", "s": "d+w", "t": "d-w", "nw": "-w", "u": "d+w*w", "v": "d-w*w", "e": "w-d"},
@@ -86,7 +86,7 @@
         {
             "frage": "Welche Nullstellen hat \\(f(x)=2x^2-6x\\)?",
             "antworten": ["\\(x_1=0\\) und \\(x_2=3\\)", "\\(x=3\\)", "\\(x_1=0\\) und \\(x_2=6\\)", "\\(x_1=0\\) und \\(x_2=-3\\)"],
-            "fehler": ["Nullstelle \\(x=0\\) beim Ausklammern verloren", "nur \\(x\\), nicht \\(2x\\) ausgeklammert", "Vorzeichenfehler"],
+            "fehler": ["Durch \\(x\\) geteilt und dabei die Nullstelle \\(0\\) verloren", "Beim Auflösen nicht durch \\(2\\) geteilt", "Beim Auflösen der Klammer das Vorzeichen nicht gewechselt"],
             "vorlage": {
                 "frage": "Welche Nullstellen hat \\(f(x)=[[T]]\\)?",
                 "antworten": ["\\(x_1=0\\) und \\(x_2=[[r]]\\)","\\(x=[[r]]\\)","\\(x_1=0\\) und \\(x_2=[[z]]\\)","\\(x_1=0\\) und \\(x_2=[[n]]\\)"]
@@ -104,11 +104,11 @@
         {
             "frage": "Welche Nullstellen hat \\(f(x)=x^2-25\\)?",
             "antworten": ["\\(x_1=-5\\) und \\(x_2=5\\)", "\\(x=5\\)", "\\(x=25\\)", "keine"],
-            "fehler": ["negative Lösung vergessen", "Wurzel nicht gezogen", "Vorzeichen von \\(-25\\) falsch gedeutet"],
+            "fehler": ["Negative Lösung vergessen", "Wurzel nicht gezogen", "Vorzeichen von \\(-25\\) falsch gedeutet"],
             "vorlage": {
                 "frage": "Welche Nullstellen hat \\(f(x)=x^2-[[q]]\\)?",
                 "antworten": ["\\(x_1=[[n]]\\) und \\(x_2=[[w]]\\)","\\(x=[[w]]\\)","\\(x=[[q]]\\)","keine"],
-                "fehler": ["negative Lösung vergessen","Wurzel nicht gezogen","Vorzeichen von \\(-[[q]]\\) falsch gedeutet"]
+                "fehler": ["Negative Lösung vergessen","Wurzel nicht gezogen","Vorzeichen von \\(-[[q]]\\) falsch gedeutet"]
             },
             "rechnung": {"q": "w*w", "n": "-w"},
             "varianten": [

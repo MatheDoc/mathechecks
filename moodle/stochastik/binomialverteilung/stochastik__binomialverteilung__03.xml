@@ -217,7 +217,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur genau einen der beiden Pfade berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Genau einen statt mindestens einen Treffer berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -338,7 +338,7 @@
       <text>stochastik__binomialverteilung__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(X\sim B(4;0)\): Wie groß ist \(P(X\leq1)\)?</p>]]></text>
+      <text><![CDATA[<p>Drei unabhängige Versuche haben jeweils die Trefferwahrscheinlichkeit \(0{,}5\). Wie groß ist die Wahrscheinlichkeit, dass nur der erste Versuch ein Treffer ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}125\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}375\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den sicheren Wert \(X=0\) ausgeschlossen</p>]]></text>
+        <text><![CDATA[<p>Genau einen Treffer an beliebiger Stelle berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenze 1 durch \(n=4\) geteilt</p>]]></text>
+        <text><![CDATA[<p>Die beiden Nieten nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}875\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenanteil zur Grenze verwendet</p>]]></text>
+        <text><![CDATA[<p>Mindestens einen Treffer berechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>stochastik__binomialverteilung__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei 20 Würfen bedeutet Treffer „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel wird 20-mal geworfen, Treffer bedeutet „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -535,7 +535,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Differenz zu \(0{,}75\) falsch gebildet</p>]]></text>
+        <text><![CDATA[<p>Genau einen statt mindestens einen Treffer berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

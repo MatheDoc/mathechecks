@@ -11,11 +11,16 @@
             "fehler": ["Das negative Vorzeichen von \\(a\\) wurde als Öffnung nach oben gedeutet", "Eine quadratische Funktion wurde mit einer seitlich geöffneten Parabel verwechselt", "Die Öffnungsrichtung wurde fälschlich vom konstanten Term statt von \\(a\\) abhängig gemacht"]
         },
         {
-            "frage": "Welchen Scheitel hat die Parabel zu \\(f(x)=(x-2)^2-3\\)?",
+            "frage": "Welche Parabel ist breiter als die Normalparabel?",
+            "antworten": ["\\(f(x)=-0{,}5x^2\\)", "\\(f(x)=-2x^2\\)", "\\(f(x)=3x^2\\)", "\\(f(x)=x^2-3\\)"],
+            "fehler": ["\\(-2\\) statt des Betrags \\(2\\) mit \\(1\\) verglichen", "Ein großer Öffnungsfaktor wurde als breite Parabel gedeutet", "Die Verschiebung nach unten wurde als Verbreiterung gedeutet"]
+        },
+        {
+            "frage": "Welchen Scheitelpunkt hat die Parabel zu \\(f(x)=(x-2)^2-3\\)?",
             "antworten": ["\\(S(2\\mid -3)\\)", "\\(S(-2\\mid -3)\\)", "\\(S(2\\mid 3)\\)", "\\(S(-3\\mid 2)\\)"],
-            "fehler": ["Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt", "Vorzeichen des Summanden außerhalb der Klammer verändert", "Koordinaten des Scheitels vertauscht"],
+            "fehler": ["Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt", "Vorzeichen des Summanden außerhalb der Klammer verändert", "Koordinaten des Scheitelpunkts vertauscht"],
             "vorlage": {
-                "frage": "Welchen Scheitel hat die Parabel zu \\(f(x)=([[A]])^2[[ve]]\\)?",
+                "frage": "Welchen Scheitelpunkt hat die Parabel zu \\(f(x)=([[A]])^2[[ve]]\\)?",
                 "antworten": ["\\(S([[d]]\\mid [[e]])\\)","\\(S([[nd]]\\mid [[e]])\\)","\\(S([[d]]\\mid [[ne]])\\)","\\(S([[e]]\\mid [[d]])\\)"]
             },
             "rechnung": {"A": "term(1,-d)", "ve": "vz(e)", "nd": "-d", "ne": "-e"},
@@ -28,11 +33,6 @@
                 {"d": "1", "e": "5", "A": "x-1", "ve": "+5", "nd": "-1", "ne": "-5"},
                 {"d": "-2", "e": "3", "A": "x+2", "ve": "+3", "nd": "2", "ne": "-3"}
             ]
-        },
-        {
-            "frage": "Welchen Scheitel hat die Parabel zu \\(f(x)=-2(x+1)^2+4\\)?",
-            "antworten": ["\\(S(-1\\mid 4)\\)", "\\(S(1\\mid 4)\\)", "\\(S(-1\\mid -4)\\)", "\\(S(4\\mid -1)\\)"],
-            "fehler": ["Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt", "Das negative \\(a\\) wurde fälschlich auf die Scheitelhöhe übertragen", "Koordinaten des Scheitels vertauscht"]
         },
         {
             "frage": "Welche Nullstellen hat \\(f(x)=(x-2)(x+3)\\)?",
@@ -60,11 +60,11 @@
             "fehler": ["Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt", "Beim Faktor \\(x-4\\) wurde das Vorzeichen nicht umgekehrt", "Beim Faktor \\(x+1\\) wurde das Vorzeichen nicht umgekehrt"]
         },
         {
-            "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitel \\(S(1\\mid -2)\\). Welche Gleichung passt?",
+            "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitelpunkt \\(S(1\\mid -2)\\). Welche Gleichung passt?",
             "antworten": ["\\(f(x)=(x-1)^2-2\\)", "\\(f(x)=-(x-1)^2-2\\)", "\\(f(x)=(x+1)^2-2\\)", "\\(f(x)=(x-1)^2+2\\)"],
             "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen der Scheitelstelle in der Klammer verwechselt", "Vorzeichen der Scheitelhöhe verwechselt"],
             "vorlage": {
-                "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitel \\(S([[d]]\\mid [[e]])\\). Welche Gleichung passt?",
+                "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitelpunkt \\(S([[d]]\\mid [[e]])\\). Welche Gleichung passt?",
                 "antworten": ["\\(f(x)=([[A]])^2[[ve]]\\)","\\(f(x)=-([[A]])^2[[ve]]\\)","\\(f(x)=([[B]])^2[[ve]]\\)","\\(f(x)=([[A]])^2[[vn]]\\)"]
             },
             "rechnung": {"A": "term(1,-d)", "B": "term(1,d)", "ve": "vz(e)", "vn": "vz(-e)"},

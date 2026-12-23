@@ -47,6 +47,6 @@ permalink: /lernbereiche/analysis/quadratische-funktionen/beispiele/04-wertetabe
 
     $$g(x)=-0{,}5(x-3)^2+4$$
 
-- Probe mit $x=1$
+- Kontrolle mit $x=1$
 
-    $$g(1)=-0{,}5\cdot(1-3)^2+4=-0{,}5\cdot 4+4=2 \quad \checkmark$$
+    $$g(1)=-0{,}5\cdot(1-3)^2+4=-0{,}5\cdot 4+4=2$$

@@ -27,10 +27,10 @@ Bestimme die Schnittpunkte der Parabel $f(x)=0{,}5x^2-x-2$ mit der Geraden $g(x)
 
     $$S_1(-2 \mid 2), \qquad S_2(6 \mid 10)$$
 
-    Probe mit der Parabel: $f(6)=18-6-2=10$ $\checkmark$
+    Probe mit der Parabel: $f(6)=18-6-2=10$
 
 {% include graph.html
    funktionen='[{"name":"f(x)", "term":"0.5*x^2-x-2"},{"name":"g(x)", "term":"x+4"}]'
-   punkte='[{"x":-2,"y":2,"text":"S₁(-2 | 2)"},{"x":6,"y":10,"text":"S₂(6 | 10)"}]'
+   punkte='[{"x":-2,"y":2,"text":"S₁(−2 | 2)","label":"S₁","label_seite":"unten"},{"x":6,"y":10,"text":"S₂(6 | 10)","label":"S₂","label_seite":"rechts_unten"}]'
    xmin=-4 xmax=8 ymin=-4 ymax=14
 %}

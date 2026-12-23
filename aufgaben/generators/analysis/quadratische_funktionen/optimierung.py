@@ -50,17 +50,19 @@ _GEGEBEN = [
         "text": "Ein Feuerwerkskörper wird senkrecht nach oben geschossen. Seine Höhe über dem Boden wird näherungsweise beschrieben durch",
         "fn": "h", "var": "t", "bed": "mit der Zeit $ t $ in Sekunden nach dem Start und der Höhe $ h(t) $ in Metern.",
         "a": [-5], "d": [2, 2.5, 3, 4], "e": [21, 32, 46, 82], "c_min": 0.5,
-        "frage_stelle": "Bestimme den Zeitpunkt, zu dem der Feuerwerkskörper am höchsten ist.",
-        "frage_wert": "Bestimme die größte Höhe.",
+        "frage_stelle": "Bestimme den Zeitpunkt, zu dem die Höhe diesen Wert annimmt.",
+        "frage_wert": "Bestimme die Höhe zu diesem Zeitpunkt.",
         "e_stelle": "s", "e_wert": "m",
     },
     {
         "max": True,
         "text": "Die Anzahl der Gäste in einem Freibad an einem Sommertag wird näherungsweise beschrieben durch",
-        "fn": "G", "var": "t", "bed": "mit der Uhrzeit $ t $ in Stunden ($ 8 \\le t \\le 20 $) und der Anzahl der Gäste $ G(t) $.",
-        "a": [-12, -15, -20, -10], "d": [14, 14.5, 15, 15.5], "e": [900, 1200, 1500, 1800], "c_min": None,
-        "frage_stelle": "Bestimme die Uhrzeit, zu der die meisten Gäste im Freibad sind.",
-        "frage_wert": "Bestimme die größte Anzahl der Gäste.",
+        "fn": "G", "var": "t", "bed": "mit der Uhrzeit $ t $ in Stunden ($ 8 \\le t \\le 20 $, z.\u00a0B. $ t=9{,}5 $ für 9:30\u00a0Uhr) und der Anzahl der Gäste $ G(t) $.",
+        "a": [-20, -25, -30, -40], "d": [14, 14.5], "e": [900, 1200, 1500, 1800], "c_min": None,
+        # morgens und abends höchstens 40 % der größten Gästezahl
+        "plausibel": lambda f, e: 50 <= f(8) <= 0.4 * e and 50 <= f(20) <= 0.4 * e,
+        "frage_stelle": "Bestimme die Uhrzeit, zu der die Anzahl der Gäste diesen Wert annimmt.",
+        "frage_wert": "Bestimme die Anzahl der Gäste zu dieser Uhrzeit.",
         "e_stelle": "Uhr", "e_wert": "",
     },
     {
@@ -68,26 +70,28 @@ _GEGEBEN = [
         "text": "Eine Wasserrakete startet vom Boden. Ihre Flugbahn wird näherungsweise beschrieben durch",
         "fn": "h", "var": "x", "bed": "mit der waagerechten Entfernung $ x $ vom Startpunkt in Metern und der Höhe $ h(x) $ in Metern.",
         "a": [-0.05, -0.1, -0.2, -0.04, -0.08], "d": [10, 15, 20], "e": [8, 10, 16, 20], "c_min": None,
-        "frage_stelle": "Bestimme die waagerechte Entfernung vom Startpunkt, in der die Rakete am höchsten fliegt.",
-        "frage_wert": "Bestimme die größte Flughöhe.",
+        "frage_stelle": "Bestimme die waagerechte Entfernung vom Startpunkt, in der die Höhe diesen Wert annimmt.",
+        "frage_wert": "Bestimme die Flughöhe an dieser Stelle.",
         "e_stelle": "m", "e_wert": "m",
     },
     {
         "max": False,
         "text": "Der Kraftstoffverbrauch eines Autos bei konstanter Geschwindigkeit wird näherungsweise beschrieben durch",
-        "fn": "V", "var": "v", "bed": "mit der Geschwindigkeit $ v $ in km/h und dem Verbrauch $ V(v) $ in Litern je 100 km.",
+        "fn": "V", "var": "v", "bed": "mit der Geschwindigkeit $ v $ in km/h ($ 40 \\le v \\le 130 $) und dem Verbrauch $ V(v) $ in Litern je 100 km.",
         "a": [0.002, 0.001, 0.0025], "d": [60, 70, 80], "e": [4.5, 5, 5.5, 6], "c_min": None,
-        "frage_stelle": "Bestimme die Geschwindigkeit, bei der der Verbrauch am geringsten ist.",
-        "frage_wert": "Bestimme den geringsten Verbrauch.",
-        "e_stelle": "km/h", "e_wert": "l",
+        "plausibel": lambda f, e: f(130) <= 12,
+        "frage_stelle": "Bestimme die Geschwindigkeit, bei der der Verbrauch diesen Wert annimmt.",
+        "frage_wert": "Bestimme den Verbrauch bei dieser Geschwindigkeit.",
+        "e_stelle": "km/h", "e_wert": "l je 100 km",
     },
     {
         "max": False,
         "text": "Die Temperatur an einem Wintermorgen wird näherungsweise beschrieben durch",
         "fn": "T", "var": "t", "bed": "mit der Zeit $ t $ in Stunden nach Mitternacht ($ 0 \\le t \\le 10 $) und der Temperatur $ T(t) $ in °C.",
         "a": [0.5, 0.25, 0.4, 0.2], "d": [4, 5, 6], "e": [-6, -4, -3, -2], "c_min": None,
-        "frage_stelle": "Bestimme den Zeitpunkt, zu dem es am kältesten ist.",
-        "frage_wert": "Bestimme die niedrigste Temperatur.",
+        "plausibel": lambda f, e: max(f(0), f(10)) <= e + 10,
+        "frage_stelle": "Bestimme den Zeitpunkt, zu dem die Temperatur diesen Wert annimmt.",
+        "frage_wert": "Bestimme die Temperatur zu diesem Zeitpunkt.",
         "e_stelle": "h", "e_wert": "°C",
     },
     {
@@ -95,8 +99,9 @@ _GEGEBEN = [
         "text": "Der Wasserstand eines Stausees über ein Jahr wird näherungsweise beschrieben durch",
         "fn": "W", "var": "t", "bed": "mit der Zeit $ t $ in Monaten seit Jahresbeginn ($ 0 \\le t \\le 12 $) und dem Wasserstand $ W(t) $ in Metern.",
         "a": [0.2, 0.25, 0.1, 0.4], "d": [7, 7.5, 8, 8.5], "e": [14, 16, 18, 20], "c_min": None,
-        "frage_stelle": "Bestimme den Zeitpunkt, zu dem der Wasserstand am niedrigsten ist.",
-        "frage_wert": "Bestimme den niedrigsten Wasserstand.",
+        "plausibel": lambda f, e: f(0) <= e + 13,
+        "frage_stelle": "Bestimme den Zeitpunkt, zu dem der Wasserstand diesen Wert annimmt.",
+        "frage_wert": "Bestimme den Wasserstand zu diesem Zeitpunkt.",
         "e_stelle": "Monate", "e_wert": "m",
     },
 ]
@@ -109,10 +114,12 @@ _EINTRITT = [
 ]
 
 _ZAUN = [
-    ("An einer Hauswand soll ein rechteckiges Gemüsebeet angelegt werden. Die Hauswand bildet eine Seite, für die anderen drei Seiten stehen {L} m Zaun zur Verfügung.", "das Beet"),
-    ("Für Hühner soll an einer Scheunenwand ein rechteckiges Gehege entstehen. Die Wand bildet eine Seite, für die übrigen drei Seiten gibt es {L} m Zaun.", "das Gehege"),
-    ("Am Ufer eines geraden Kanals soll eine rechteckige Liegewiese abgesperrt werden. Das Ufer bildet eine Seite, für die übrigen drei Seiten stehen {L} m Absperrband zur Verfügung.", "die Liegewiese"),
+    ("An einer Hauswand soll ein rechteckiges Gemüsebeet angelegt werden. Die Hauswand bildet eine Seite, für die anderen drei Seiten stehen {L} m Zaun zur Verfügung.", "das Beet", "Wand", [16, 20, 24, 30]),
+    ("Für Hühner soll an einer Scheunenwand ein rechteckiges Gehege entstehen. Die Wand bildet eine Seite, für die übrigen drei Seiten gibt es {L} m Zaun.", "das Gehege", "Wand", [16, 20, 24, 30, 36, 40]),
+    ("Am Ufer eines geraden Kanals soll eine rechteckige Liegewiese abgesperrt werden. Das Ufer bildet eine Seite, für die übrigen drei Seiten stehen {L} m Absperrband zur Verfügung.", "die Liegewiese", "Ufer", [40, 50, 60, 80]),
 ]
+
+_ZUR = {"Wand": "zur Wand", "Ufer": "zum Ufer"}
 
 
 class OptimierungQuadGenerator(TaskGenerator):
@@ -152,7 +159,7 @@ class OptimierungQuadGenerator(TaskGenerator):
             return None, None
         if g["c_min"] is not None and c < g["c_min"]:
             return None, None
-        if g["fn"] == "G" and a * (8 - d) ** 2 + e < 50:
+        if "plausibel" in g and not g["plausibel"](lambda t: a * (t - d) ** 2 + e, e):
             return None, None
         if g["fn"] == "h" and g["var"] == "x" and abs(c) > 1e-9:
             return None, None
@@ -178,19 +185,19 @@ class OptimierungQuadGenerator(TaskGenerator):
 
     # -----------------------------------------------------------------
     def _zaun(self, rng: random.Random):
-        text, objekt = rng.choice(_ZAUN)
-        L = rng.choice([16, 20, 24, 30, 36, 40, 50, 60])
+        text, objekt, rand, laengen = rng.choice(_ZAUN)
+        L = rng.choice(laengen)
         # x = Länge der beiden Seiten senkrecht zur Wand, A(x) = x(L - 2x)
         x_opt = L / 4
         return Task(
             einleitung=(
                 text.format(L=_z(L))
-                + " Die beiden Seiten, die senkrecht zur Wand stehen, sind jeweils $ x $ Meter lang."
+                + f" Die beiden Seiten, die senkrecht {_ZUR[rand]} stehen, sind jeweils $ x $ Meter lang."
             ),
             fragen=[
                 f"Stelle eine Funktion $ A $ auf, die den Flächeninhalt in Quadratmetern in Abhängigkeit von $ x $ angibt. Gib sie in Normalform an.",
                 "Bestimme die Länge $ x $, für die der Flächeninhalt am größten ist.",
-                "Bestimme die Länge der Seite, die parallel zur Wand verläuft.",
+                f"Bestimme die Länge der Seite, die parallel {_ZUR[rand]} verläuft.",
                 "Bestimme den größten Flächeninhalt.",
             ],
             antworten=[
@@ -206,13 +213,17 @@ class OptimierungQuadGenerator(TaskGenerator):
         ort, karte, personen, zeit, einnahmen = rng.choice(_EINTRITT)
         p0 = rng.choice([6, 8, 10, 12, 15])
         n0 = rng.choice([150, 200, 240, 300, 400, 500])
-        k = rng.choice([10, 12, 15, 20, 25, 30])
+        k = rng.choice([10, 12, 15, 20, 25, 30, 40, 50])
         # B(p) = n0 - k(p - p0); E(p) = p·B(p) = -k p² + (n0 + k p0) p
         b = n0 + k * p0
         p_opt = b / (2 * k)
-        if not ist_glatt(p_opt) or abs(p_opt - p0) < 0.5 or n0 - k * (p_opt - p0) <= 0:
+        # Preis auf 50 ct genau, höchstens 40 % Änderung, ganze Personenzahl
+        if not ist_glatt(2 * p_opt, 0) or not 0.5 <= abs(p_opt - p0) <= 0.4 * p0:
             return None, None
-        e_max = p_opt * (n0 - k * (p_opt - p0))
+        personen_opt = n0 - k * (p_opt - p0)
+        if not ist_glatt(personen_opt, 0):
+            return None, None
+        e_max = p_opt * personen_opt
         richtung = "teurer" if p_opt > p0 else "billiger"
         return Task(
             einleitung=(
@@ -268,13 +279,13 @@ class OptimierungQuadGenerator(TaskGenerator):
         return Task(
             einleitung=(
                 f"Ein Draht von {_z(L)} cm Länge wird in zwei Stücke geschnitten. Aus jedem Stück wird ein Quadrat gebogen. "
-                f"Das erste Stück ist $ x $ cm lang. Die beiden Quadrate haben zusammen den Flächeninhalt "
-                f"$$ A(x) = \\left(\\frac{{x}}{{4}}\\right)^2 + \\left(\\frac{{{fmt(L)}-x}}{{4}}\\right)^2 $$ (in cm²)."
+                f"Das erste Stück ist $ x $ cm lang. Die beiden Quadrate haben zusammen den Flächeninhalt (in cm²) "
+                f"$$ A(x) = \\left(\\frac{{x}}{{4}}\\right)^2 + \\left(\\frac{{{fmt(L)}-x}}{{4}}\\right)^2 $$"
             ),
             fragen=[
                 "Bestimme die Länge des ersten Stücks, für die der gesamte Flächeninhalt am kleinsten ist.",
                 "Bestimme den kleinsten gesamten Flächeninhalt.",
-                "Bestimme die Seitenlänge der beiden Quadrate in diesem Fall.",
+                "Bestimme die Seitenlänge des ersten Quadrats in diesem Fall.",
             ],
             antworten=[
                 _einheit(num(x_opt), "cm"),

@@ -103,7 +103,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x)=-2x^2+40x\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=-3x^2+48x\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__12-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Verbrauch eines Fahrzeugs ist \(V(v)=0{,}002(v-60)^2+4{,}8\). Bei welcher Geschwindigkeit ist er am kleinsten?</p>]]></text>
+      <text><![CDATA[<p>Der Verbrauch eines Fahrzeugs ist \(V(v)=0{,}001(v-70)^2+5{,}2\) (\(v\) in km/h, \(V\) in Litern je 100 km). Bei welcher Geschwindigkeit ist er am kleinsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,19 +256,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(60\) km/h</p>]]></text>
+      <text><![CDATA[<p>bei \(70\) km/h</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(4{,}8\) km/h</p>]]></text>
+      <text><![CDATA[<p>bei \(5{,}2\) km/h</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wert statt Stelle</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(-60\) km/h</p>]]></text>
+      <text><![CDATA[<p>bei \(-70\) km/h</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen in der Klammer falsch gedeutet</p>]]></text>
       </feedback>
@@ -380,7 +380,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x)=x^2+10\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=x(x+10)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Seitenlänge falsch aufgestellt</p>]]></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__12-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A(x)=-2x^2+40x\): Wie groß ist die Scheitelstelle \(d\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(A(x)=-2x^2+36x\): Wie groß ist die Scheitelstelle \(d\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(10\)</p>]]></text>
+      <text><![CDATA[<p>\(9\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(20\)</p>]]></text>
+      <text><![CDATA[<p>\(18\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>durch \(2\) statt durch \(2a\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-10\)</p>]]></text>
+      <text><![CDATA[<p>\(-9\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen in \(d=-\frac{b}{2a}\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(40\)</p>]]></text>
+      <text><![CDATA[<p>\(36\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>\(b\) übernommen</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>analysis__quadratische-funktionen__12-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Draht der Länge \(40\) cm wird geteilt. Aus dem einen Stück (Länge \(x\)) wird ein Quadrat gebogen. Wie lang ist eine Seite dieses Quadrats?</p>]]></text>
+      <text><![CDATA[<p>Welchen kleinsten Wert hat \(Z(x)=x^2-4x+10\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\frac{x}{4}\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\frac{40-x}{4}\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>anderes Drahtstück genommen</p>]]></text>
+        <text><![CDATA[<p>Stelle statt Wert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x\)</p>]]></text>
+      <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stücklänge als Seitenlänge</p>]]></text>
+        <text><![CDATA[<p>\(Z(0)\) statt Scheitelwert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\frac{x}{2}\)</p>]]></text>
+      <text><![CDATA[<p>\(22\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umfang nur halbiert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Scheitelstelle falsch</p>]]></text>
       </feedback>
     </answer>
   </question>

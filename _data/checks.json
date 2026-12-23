@@ -3765,7 +3765,7 @@
         "Schlagwort": "Graphen zuordnen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-02",
-        "questionOrder": "shuffle",
+        "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
@@ -3827,7 +3827,7 @@
             },
             {
                 "cue": "Merkregel",
-                "response": "vom Scheitel eine Einheit nach rechts: der Graph steigt bzw. fällt um $a$"
+                "response": "vom Scheitelpunkt eine Einheit nach rechts: der Graph steigt bzw. fällt um $a$"
             },
             {
                 "cue": "Beachte",
@@ -3867,7 +3867,7 @@
                 "response": "Wert in der Mitte zwischen gleichen Funktionswerten"
             },
             {
-                "cue": "$a$ aus der Tabelle, Scheitel $S(d\\mid e)$ bekannt",
+                "cue": "$a$ aus der Tabelle, Scheitelpunkt $S(d\\mid e)$ bekannt",
                 "response": "$a=f(d+1)-e$"
             },
             {
@@ -3979,7 +3979,7 @@
             },
             {
                 "cue": "Anzahl der Stellen mit $f(x)=y_0$",
-                "response": "zwei, eine (Scheitel) oder keine"
+                "response": "zwei, eine (Scheitelpunkt) oder keine"
             },
             {
                 "cue": "Punktprobe für $P(x_0\\mid y_0)$",
@@ -4135,7 +4135,7 @@
             },
             {
                 "cue": "2. Ansatz",
-                "response": "Scheitel bekannt: Scheitelpunktform; Fußpunkte bekannt: faktorisierte Form"
+                "response": "Scheitelpunkt bekannt: Scheitelpunktform; Fußpunkte bekannt: faktorisierte Form"
             },
             {
                 "cue": "3. Höhe an einer Stelle",
@@ -4180,11 +4180,11 @@
             },
             {
                 "cue": "$a<0$",
-                "response": "Scheitel ist Hochpunkt: größter Wert"
+                "response": "Scheitelpunkt ist Hochpunkt: größter Wert"
             },
             {
                 "cue": "$a>0$",
-                "response": "Scheitel ist Tiefpunkt: kleinster Wert"
+                "response": "Scheitelpunkt ist Tiefpunkt: kleinster Wert"
             },
             {
                 "cue": "4. Antwort",

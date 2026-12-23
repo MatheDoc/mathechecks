@@ -126,7 +126,60 @@
       <text>analysis__quadratische-funktionen__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welchen Scheitel hat die Parabel zu \(f(x)=(x-2)^2-3\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Parabel ist breiter als die Normalparabel?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(f(x)=-0{,}5x^2\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=-2x^2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\(-2\) statt des Betrags \(2\) mit \(1\) verglichen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=3x^2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Ein großer Öffnungsfaktor wurde als breite Parabel gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=x^2-3\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Die Verschiebung nach unten wurde als Verbreiterung gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__02-04</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Welchen Scheitelpunkt hat die Parabel zu \(f(x)=(x-2)^2-3\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -170,60 +223,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(S(-3\mid 2)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koordinaten des Scheitels vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__02-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welchen Scheitel hat die Parabel zu \(f(x)=-2(x+1)^2+4\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(S(-1\mid 4)\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(1\mid 4)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(-1\mid -4)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Das negative \(a\) wurde fälschlich auf die Scheitelhöhe übertragen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(4\mid -1)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Koordinaten des Scheitels vertauscht</p>]]></text>
+        <text><![CDATA[<p>Koordinaten des Scheitelpunkts vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__quadratische-funktionen__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat den Scheitel \(S(1\mid -2)\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat den Scheitelpunkt \(S(1\mid -2)\). Welche Gleichung passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

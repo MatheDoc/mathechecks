@@ -2073,19 +2073,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Ja, denn \(4\cdot 12=48<50\).</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(4\cdot 12=48&lt;50\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nein, denn \(50-12=38<48\).</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(50-12=38&lt;48\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Differenz statt Vielfaches verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nein, denn \(4\cdot 50=200>12\).</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(4\cdot 50=200&gt;12\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vielfaches der falschen Rente gebildet</p>]]></text>
       </feedback>
@@ -2907,7 +2907,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(p_{A,w}(x)=w\cdot e^{0{,}1x}\) mit \(w>0\). Welche ökonomische Bedeutung hat \(w\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(p_{A,w}(x)=w\cdot e^{0{,}1x}\) mit \(w&gt;0\). Welche ökonomische Bedeutung hat \(w\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
