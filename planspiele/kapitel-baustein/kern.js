@@ -26,7 +26,7 @@ const Kern = (() => {
     const null_ = Number(Math.abs(x).toFixed(d)) === 0;
     return (x < 0 && !null_ ? '−' : '') + (g.length > 3 ? g.replace(/\B(?=(\d{3})+$)/g, NB) : g) + (k ? ',' + k : '');
   }
-  const eur = (x, n) => zahl(x, n) + NB + '€';
+  const eur = (x, n) => zahl(x, n) + NB + '€', pkt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + zahl(Math.abs(v), 0);   /* Punkte immer mit Vorzeichen */
   const und = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' und ' + L[L.length - 1];
   const ganz = x => x >= 0 && Math.abs(x - Math.round(x)) < EPS;
   /* Zahl im Term: bis zu sechs Nachkommastellen, Dezimalkomma und Tausendergruppen in TeX */
@@ -79,5 +79,5 @@ const Kern = (() => {
     return n ? `${WORT[n]} der ${alle} Zahlen ${n === 1 ? 'stimmt' : 'stimmen'}. Rechne alle ${alle} noch einmal nach.` : `Keine der ${alle} Zahlen stimmt. Prüfe deinen Ansatz.`;
   }
 
-  return { EPS, NB, zufall, reihe, alleFaelle, fall, zahl, eur, und, ganz, tz, parse, rechne, KLEIN, GROSS, STUFEN, punkteFrage, liste, stimmt, rueckmeldung };
+  return { EPS, NB, zufall, reihe, alleFaelle, fall, zahl, eur, pkt, und, ganz, tz, parse, rechne, KLEIN, GROSS, STUFEN, punkteFrage, liste, stimmt, rueckmeldung };
 })();

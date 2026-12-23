@@ -3,7 +3,7 @@
  * f(x) = ax² + bx + c
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261223-gitter";
+import { themeTextColor } from "./plotly-defaults.js?v=20261223-gitter2";
 
 export function buildQuadratischeFunktionenFigure({ a, b, c, xMin = -6, xMax = 6, yMin = -8, yMax = 12, normalparabel = false }) {
     const step = 0.05;

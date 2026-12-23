@@ -1,16 +1,22 @@
 'use strict';
-/* Gemeinsame Oberfläche der Planspiel-Kapitel. Aufruf Kapitel.starte({ … }), alle Angaben stehen in README.md. Braucht kern.js und kapitel.css.
-   Kapitel.S ist der Stand der laufenden Partie, auf der Startseite null. */
+/* Gemeinsame Oberfläche der Planspiel-Kapitel. Aufruf Kapitel.starte({ … }), alle Angaben stehen in README.md. Braucht kern.js und kapitel.css,
+   in einem Planspiel dazu spiel.js. Kapitel.S ist der Stand der laufenden Partie, auf der Auswahl null. */
 window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };
 const Kapitel = (() => {
   const { NB, zahl, STUFEN, GROSS, liste } = Kern, Q = new URLSearchParams(location.search), RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches, FAST = Q.has('fast') || RUHIG;
-  document.head.append(Object.assign(document.createElement('script'), { src: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', async: true }));
   document.body.insertAdjacentHTML('afterbegin', '<div class="narrow">Das Spiel ist für einen breiten Bildschirm gebaut (Laptop, Tablet quer).</div><canvas id="kulisse" aria-hidden="true"></canvas><div id="app"></div>');
   const el = id => document.getElementById(id), app = el('app'), esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let k = null, S = null, ABLAUF = [], raf = 0, letzter = '';
 
-  /* ================= Speicher: je Kapitel ein Schlüssel, darin bestes Ergebnis je Auswahl und letzter Fall ================= */
+  /* ================= Speicher: je Kapitel ein Schlüssel im Browser mit dem letzten Fall. Ergebnisse führt das Planspiel (k.spiel, spiel.js);
+     ein Prototyp ohne Planspiel hat dieselben vier Angaben für sich allein, das beste Ergebnis je Auswahl steht dann im selben Schlüssel. ================= */
   const lies = () => { try { return JSON.parse(localStorage.getItem(k.schluessel)) || {}; } catch (e) { return {}; } }, merke = d => { try { localStorage.setItem(k.schluessel, JSON.stringify(d)); } catch (e) { /* ohne Speicher gilt der Stand bis zum Neuladen */ } };
+  const ALLEIN = {
+    sockel: () => k.guthaben, je: () => lies().best || {}, weiter: () => null,
+    melde: l => { const d = lies(), b = d.best || {}; merke({ ...d, best: { ...b, [l.wahl]: b[l.wahl] == null ? l.punkte : Math.max(b[l.wahl], l.punkte) } }); },
+  };
+  /* bestes Ergebnis des Kapitels über die ganze Auswahl, null vor dem ersten Abschluss */
+  const bestes = () => { const L = Object.values(k.spiel.je()); return L.length ? Math.max(...L) : null; };
 
   /* ================= Helfer, auch für das Kapitel ================= */
   const farben = () => { const c = getComputedStyle(document.documentElement); return Object.fromEntries(['gain', 'loss', 'akzent', 'dim', 'text'].map(n => [n, c.getPropertyValue('--' + n).trim()])); };
@@ -18,7 +24,7 @@ const Kapitel = (() => {
   const anteil = (u, a, b) => Math.max(0, Math.min(1, (u - a) / (b - a)));   /* wie weit u zwischen a und b ist, 0 bis 1 */
   const set = (id, t, cl) => { const e = el(id); e.textContent = t; e.className = cl || ''; };
   function fit(c) { const r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return x; }
-  const pkt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + zahl(Math.abs(v), 0);
+  const { pkt } = Kern;
   const satz = e => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([e]).catch(() => {}); };
   /* MathJax bricht Formeln im Fließtext nicht um. Lange werden deshalb vor = und ≈ geteilt, sehr lange auch vor +; Klammern bleiben zusammen. Ein Satzzeichen bleibt an der Formel. */
   const umbrechbar = html => html.replace(/\$([^$]+)\$([.,;:]?)/g, (_, f, zeichen) => {
@@ -47,12 +53,17 @@ const Kapitel = (() => {
   const rede = (wer, text) => `<div class="person frisch">${kopf(wer)}<div class="rede"><b class="wer">${k.logik.LEUTE[wer]}</b>${text}</div></div>`;
 
   /* ================= Kulisse ================= */
-  const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0;
-  const maleKulisse = ms => k.kulisse(kx, KW, KH, ms / 1000);
+  const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0, malt = null;
+  const maleKulisse = ms => malt(kx, KW, KH, ms / 1000);
   function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = innerHeight; kul.width = KW * r; kul.height = KH * r; kx.setTransform(r, 0, 0, r, 0, 0); maleKulisse(performance.now()); if (S && S.zeichne) S.zeichne(); }
+  /* Hintergrund setzen und bewegen, auch für die Startseite des Spiels */
+  function kulisse(male) {
+    const erste = !malt; malt = male; passe(); if (!erste) return;
+    addEventListener('resize', passe); if (!RUHIG) requestAnimationFrame(function weiter(now) { if (now - kLetzt > 50) { kLetzt = now; maleKulisse(now); } requestAnimationFrame(weiter); });
+  }
 
   /* ================= Gerüst ================= */
-  const summe = () => S.log.reduce((a, l) => a + l.punkte, 0), stand = () => k.guthaben + summe();
+  const summe = () => S.log.reduce((a, l) => a + l.punkte, 0), stand = () => k.spiel.sockel() + summe();
   function render() {
     cancelAnimationFrame(raf); raf = 0; const key = S ? S.nr + '' : 'home'; app.classList.toggle('neu', key !== letzter); if (key !== letzter) scrollTo(0, 0); letzter = key;
     if (S) S.maus = S.zeichne = null;
@@ -60,7 +71,12 @@ const Kapitel = (() => {
   }
   function topbar() {
     const { typ } = akt(), t = k.texte, punkte = ABLAUF.map((a, i) => { if (a.typ !== 'frage' && a.typ !== 'entscheidung') return ''; const l = S.log.find(v => v.nr === i); return `<i class="${a.typ === 'frage' ? '' : 'e'} ${l ? l.wie : ''} ${i === S.nr || (typ === 'lauf' && i === S.nr - 1) ? 'jetzt' : ''}"></i>`; }).join('');
-    return `<div class="top"><span class="brand">${t.marke}</span><span class="schritte" title="Fragen und Entscheidungen">${punkte}</span><span class="dim small">${t.kapitel} · ${typ === 'bilanz' ? 'Bilanz' : t.teil(S.s)}</span><span class="sp"></span><span class="punkte ${stand() < 0 ? 'minus' : ''}">Punkte <b>${zahl(stand(), 0)}</b></span><button class="quit" data-act="ende" title="Beenden" aria-label="Beenden">✕</button></div>`;
+    return `<div class="top"><span class="brand">${t.marke}</span><span class="schritte" title="Fragen und Entscheidungen">${punkte}</span><span class="dim small">${t.kapitel} · ${typ === 'bilanz' ? 'Bilanz' : t.teil(S.s)}</span><span class="sp"></span>${punktestand()}<button class="quit" data-act="ende" title="Beenden" aria-label="Beenden">✕</button></div>`;
+  }
+  /* Erster Durchgang: Er zählt auf jeden Fall, also gleich der Stand im Spiel. Danach zählt nur ein besseres Ergebnis, also der Durchgang neben dem bisher besten. */
+  function punktestand() {
+    const erster = S.bisher == null, v = erster ? stand() : summe();
+    return `<span class="punkte ${v < 0 ? 'minus' : ''}">${erster ? 'Punkte' : `Bisher bestes Ergebnis ${pkt(S.bisher)} · dieser Durchgang`} <b>${erster ? zahl(v, 0) : pkt(v)}</b></span>`;
   }
   function buche(eintrag) {
     S.log.push({ nr: S.nr, ...eintrag });
@@ -101,18 +117,18 @@ const Kapitel = (() => {
     maleMerk(); if (k.rechner) k.rechner();
   }
 
-  /* ================= Startseite ================= */
+  /* ================= Auswahl ================= */
   function home() {
-    const b = lies().best || {}, alle = Object.values(b), t = k.texte;
-    app.innerHTML = `<div class="hero"><div class="sub">${t.start.ueber}</div><h1>${t.start.titel}</h1><p>${t.start.text}</p></div>
+    const b = k.spiel.je(), hoch = bestes(), sockel = k.spiel.sockel(), t = k.texte;
+    app.innerHTML = `<div class="hero">${k.spiel.zurueck || ''}<div class="sub">${t.start.ueber}</div><h1>${t.start.titel}</h1><p>${t.start.text}</p></div>
       <div class="modelle">${k.auswahl.map(m => `<button class="modell" data-act="start" data-k="${m.key}"><canvas data-bild="${m.key}"></canvas><h2>${m.name}</h2><p class="hell">${m.unter}</p><p style="margin-top:6px">${m.text}</p>${b[m.key] != null ? `<span class="best">Bestes Ergebnis: ${pkt(b[m.key])} Punkte</span>` : ''}</button>`).join('')}</div>
-      <p class="dim" style="margin-top:18px">${alle.length ? `Dein Stand: <b class="hell">${zahl(k.guthaben + Math.max(...alle), 0)} Punkte</b>. Es zählt immer dein bestes Ergebnis. ` : `Du startest mit ${zahl(k.guthaben)} Punkten. `}Rechner sind eingebaut, ein Zettel hilft. Jede Partie bringt neue Zahlen.</p>`;
+      <p class="dim" style="margin-top:18px">${hoch != null ? `Dein Stand: <b class="hell">${zahl(sockel + hoch, 0)} Punkte</b>. Von diesem Kapitel zählt dein bestes Ergebnis, bisher ${pkt(hoch)}. ` : sockel === k.guthaben ? `Du startest mit ${zahl(sockel)} Punkten. ` : `Dein Stand: <b class="hell">${zahl(sockel, 0)} Punkte</b>. `}Rechner sind eingebaut, ein Zettel hilft. Jede Partie bringt neue Zahlen.</p>`;
     app.querySelectorAll('[data-bild]').forEach(c => k.bild(fit(c), c.clientWidth, c.clientHeight, k.auswahl.find(m => m.key === c.dataset.bild)));
   }
   function start(key, seed, wunsch = {}) {
     const d = lies(), s = k.logik.partie(key, seed || Math.floor(Math.random() * 2e9) + 1, wunsch, d.letzte || ''), eigen = k.neu ? k.neu(s) : {};
     merke({ ...d, letzte: Object.keys(k.logik.FAELLE).map(n => s[n]).join() });
-    S = { s, key, F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], e: {}, offen: null, r: {}, merk: [], fn: null, frisch: null, letzt: '', maus: null, zeichne: null, ...eigen };
+    S = { s, key, bisher: bestes(), F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], e: {}, offen: null, r: {}, merk: [], fn: null, frisch: null, letzt: '', maus: null, zeichne: null, ...eigen };
   }
 
   /* ================= Fragen ================= */
@@ -185,14 +201,16 @@ const Kapitel = (() => {
 
   /* ================= Bilanz ================= */
   function bilanz() {
-    const su = summe(), max = S.F.reduce((a, q) => a + q.wert, 0) + ABLAUF.filter(a => a.typ === 'entscheidung').length * STUFEN.gut, kauf = S.log.filter(l => l.wie === 'kauf').length, B = k.bilanz(S.s), wer = k.texte.kauf.wer;
-    if (!S.fertig) { S.fertig = true; const d = lies(), b = d.best || {}, alt = b[S.key], alle = Object.values(b); S.standVor = alle.length ? Math.max(...alle) : null; if (!S.still) merke({ ...d, best: { ...b, [S.key]: alt == null ? su : Math.max(alt, su) } }); }
-    const zaehlt = S.standVor == null ? su : Math.max(su, S.standVor), art = { allein: 'allein', tipp: 'mit Tipp', kauf: wer }, farbe = v => v > 0 ? 'gain' : v < 0 ? 'loss' : 'dim';
+    const su = summe(), max = S.F.reduce((a, q) => a + q.wert, 0) + ABLAUF.filter(a => a.typ === 'entscheidung').length * STUFEN.gut, kauf = S.log.filter(l => l.wie === 'kauf').length, B = k.bilanz(S.s), wer = k.texte.kauf.wer, R = k.spiel;
+    if (!S.fertig) { S.fertig = true; if (!S.still) R.melde({ punkte: su, max, wahl: S.key }); }
+    const hoch = bestes(), naechstes = R.weiter(), heim = R.start ? `<a class="btn ${naechstes ? 'ghost' : ''}" href="${R.start}"${naechstes ? '' : ' id="weiter"'}>Zur Übersicht</a>` : '';
+    const ueben = R.lernen && S.log.some(l => ['tipp', 'kauf', 'daneben'].includes(l.wie)) ? `<p class="small ueben">Ohne Spiel drumherum üben: ${R.lernen}</p>` : '', art = { allein: 'allein', tipp: 'mit Tipp', kauf: wer }, farbe = v => v > 0 ? 'gain' : v < 0 ? 'loss' : 'dim';
     app.innerHTML = topbar() + `<div class="panel frisch" style="max-width:1020px;margin:0 auto"><div class="row"><div><h3>Kapitel geschafft</h3><h2 style="font-size:28px;margin-top:3px">${B.titel}</h2></div><span class="sp"></span>${B.bild ? '<canvas id="ding" style="width:130px;height:80px"></canvas>' : ''}</div>
       <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:26px;margin-top:8px"><table>${S.log.map(l => `<tr>${l.art === 'frage' ? `<td>${k.logik.LEUTE[l.was.wer]}: ${l.was.merke}</td>` : `<td class="hell"><b>${l.text}</b></td>`}<td class="small dim" style="white-space:nowrap">${art[l.wie] || WORT[l.wie].toLowerCase()}</td><td class="n ${farbe(l.punkte)}">${pkt(l.punkte)}</td></tr>`).join('')}<tr class="summe"><td>Kapitel</td><td></td><td class="n">${pkt(su)}</td></tr></table>
-      <div class="stack"><div><p class="dim">Von ${max} möglichen Punkten</p><p id="ergebnis" class="${su < 0 ? 'loss' : ''}" style="font:800 44px/1.1 Bahnschrift,system-ui${su < 0 ? '' : ';color:var(--akzent)'}">${pkt(su)}</p><p style="margin-top:4px">Dein Stand: <b class="hell">${zahl(k.guthaben + zaehlt, 0)}</b>${zaehlt > su ? ', denn es zählt dein bestes Ergebnis.' : '.'}</p></div>
+      <div class="stack"><div><p class="dim">Von ${max} möglichen Punkten</p><p id="ergebnis" class="${su < 0 ? 'loss' : ''}" style="font:800 44px/1.1 Bahnschrift,system-ui${su < 0 ? '' : ';color:var(--akzent)'}">${pkt(su)}</p><p style="margin-top:4px">Dein Stand: <b class="hell">${zahl(R.sockel() + (hoch || 0), 0)}</b>${S.still ? '. Dieser Durchgang zählt nicht, er begann an einer Sprungmarke.' : hoch > su ? `, denn es zählt dein bestes Ergebnis (${pkt(hoch)}).` : '.'}</p></div>
         ${kauf ? `<p>${kauf === 1 ? 'Eine Lösung kam' : `${kauf} Lösungen kamen`} von der ${wer}. Im nächsten Durchgang kannst du dir die Punkte zurückholen.</p>` : ''}${B.saetze.map(x => `<p>${x}</p>`).join('')}
-        <div class="row"><button class="btn" data-act="heim" id="weiter">${B.knopf}</button><button class="btn ghost" data-act="start" data-k="${S.key}">Noch einmal: ${B.name}</button></div></div></div></div>`;
+        ${ueben}${naechstes || heim ? `<div class="row">${naechstes ? `<a class="btn" href="${naechstes.url}" id="weiter">Weiter: ${naechstes.title}</a>` : ''}${heim}</div>` : ''}
+        <div class="row"><button class="btn ${heim ? 'ghost klein' : ''}" data-act="heim">${B.knopf}</button><button class="btn ghost ${heim ? 'klein' : ''}" data-act="start" data-k="${S.key}">Noch einmal: ${B.name}</button></div></div></div></div>`;
     if (B.bild) { const c = el('ding'); B.bild(fit(c), c.clientWidth, c.clientHeight); }
   }
 
@@ -222,14 +240,15 @@ const Kapitel = (() => {
     while (S.nr < Math.min(ziel, ABLAUF.length - 1)) { const a = akt(); if (a.typ === 'frage') bucheFrage(frageJetzt(), schlecht ? 'kauf' : a.was === 4 ? 'tipp' : 'allein'); else if (a.typ === 'entscheidung') entschieden(a.e[schlecht ? 'schlecht' : 'beste'](S.s)); else { buche(S.offen); S.offen = null; } naechster(); }
     if (Q.has('gelesen')) S.gelesen.push(akt().was);
   }
-  let bereit = false;
   function starte(kapitel) {
-    k = { aktionen: {}, meldung: () => null, ...kapitel }; S = null; letzter = '';
+    k = { aktionen: {}, meldung: () => null, spiel: ALLEIN, ...kapitel, texte: { ...(kapitel.spiel || {}).texte, ...kapitel.texte } }; S = null; letzter = '';
+    if (k.spiel !== ALLEIN) { k.schluessel = k.spiel.schluessel; k.guthaben = k.spiel.guthaben; k.texte.start = { ueber: k.spiel.ueber, ...k.texte.start }; }
     ABLAUF = k.ablauf.flatMap(a => typeof a === 'number' ? [{ typ: 'frage', was: a }] : [{ typ: 'entscheidung', was: a.id, e: a }, { typ: 'lauf', e: a }]).concat({ typ: 'bilanz' });
-    const h = /schritt=(\d+)/.exec(location.hash); if (h) springe(+h[1]);
-    passe(); render(); if (bereit) return; bereit = true;
-    addEventListener('resize', passe); if (!RUHIG) requestAnimationFrame(function weiter(now) { if (now - kLetzt > 50) { kLetzt = now; maleKulisse(now); } requestAnimationFrame(weiter); });
+    document.head.append(Object.assign(document.createElement('script'), { src: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', async: true }));
+    const h = /schritt=(\d+)/.exec(location.hash), los = () => { if (h) springe(+h[1]); kulisse(k.kulisse); render(); };
+    if (h || !k.spiel.pruefeSchloss) los(); else k.spiel.pruefeSchloss(los);
+    if (k.spiel.beiAenderung) k.spiel.beiAenderung(() => { if (malt && (!S || S.fertig)) render(); });
   }
 
-  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, wertknopf, setzeFeld, kurz };
+  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, kulisse, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, wertknopf, setzeFeld, kurz };
 })();

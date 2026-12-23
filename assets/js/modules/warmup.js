@@ -6,12 +6,12 @@
 // die Reiter, #check-<Nummer> oder ?check_id=.
 // Format und Leitlinien: _data/warmup/README.md
 
-import { buildGraphFigure } from "../visuals/graph.js";
+import { buildGraphFigure } from "../visuals/graph.js?v=20261223-gitter2";
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js";
-import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261223-gitter";
+import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261223-gitter2";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261223-gitter";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261223-gitter2";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";

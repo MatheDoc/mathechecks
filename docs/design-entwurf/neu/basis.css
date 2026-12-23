@@ -1,0 +1,38 @@
+/* Nur Grundgerüst und Vorschauleiste. Das Aussehen steht je Richtung in a.css, b.css, c.css. */
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+h1,h2,h3,p,ol,ul,figure{margin:0}ol,ul{padding:0;list-style:none}
+svg{display:block;width:100%;height:auto}.scroll{overflow-x:auto}.scroll>*{flex:none}.nb{white-space:nowrap}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.katex{font-size:1.08em}.katex-display{margin:0}.formel{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+#vorschau{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:7px 16px;background:#2b2b2b;color:#fff;font:13px/1.2 system-ui,sans-serif}
+#vorschau div{display:flex;gap:2px;overflow-x:auto}
+#vorschau button{flex:none;padding:8px 10px;border-radius:5px;color:#cfcfcf;white-space:nowrap}
+#vorschau button[aria-pressed=true]{background:#fff;color:#111}
+#vorschau .farbe{width:26px;height:26px;padding:0;margin:3px;border-radius:50%}
+#vorschau .farbe[aria-pressed=true]{box-shadow:0 0 0 2px #2b2b2b,0 0 0 4px #fff}
+/* Eingabefeld: Lösung liegt als Schild am Feld, nichts verrutscht */
+.f{position:relative;display:inline-block;vertical-align:middle}
+.f input{width:104px;height:44px;padding:0 10px;border:1.5px solid var(--rand);border-radius:var(--r);background:var(--feld);font-size:17px;font-variant-numeric:tabular-nums}
+.f input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.f.ok input{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--feld))}
+.f.no input{border-color:var(--no);color:var(--no);background:color-mix(in srgb,var(--no) 8%,var(--feld));padding-right:36px}
+.f button{display:none;position:absolute;right:0;top:0;width:36px;height:44px;place-items:center;color:var(--no)}
+.f.no button{display:grid}.f button svg{width:18px}
+.f b{display:none;position:absolute;left:8px;bottom:-13px;padding:1px 8px;border-radius:4px;background:var(--ok);color:var(--feld);font-size:14px;line-height:1.4;white-space:nowrap;z-index:2}
+.f.zeig b{display:block}
+.zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* Beet und Parabel */
+.lab svg text{font:13px var(--ui);fill:var(--ink)}.lab svg .gr{font-size:24px}
+.lab label{display:flex;align-items:center;gap:14px;min-height:44px}.lab input{flex:1;accent-color:var(--ac);height:32px}
+.lab output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:92px}
+.tasten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.tasten button{min-height:50px;text-align:center;font-size:18px}
+.verlauf li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-variant-numeric:tabular-nums}
+#ein{width:100%;border:0;background:none;outline:0;font-variant-numeric:tabular-nums}
+textarea{display:block;width:100%;resize:vertical;line-height:1.55}
+.neu .urteil{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .12s,color .12s}}

@@ -6,6 +6,8 @@
      Kasse.fortschritt(spiel, folge)   „3 von 12 Kapiteln gemeistert“
      Kasse.beiAenderung(fn)            fn läuft, wenn der Abgleich mit dem Konto den Stand geändert hat (Startseite neu zeichnen)
      Kasse.laeufe(spiel), Kasse.stand(spiel), Kasse.anteil(lauf), Kasse.frei
+   Zweite Art, für Spiele nach dem Kapitelmuster (über kapitel-baustein/spiel.js): Kasse.punkte mit melde, stand, uebersicht, fortschritt.
+   Dort gibt es Punkte statt Spielwährung (auch negativ), und ein Kapitel ist abgeschlossen, sobald ein Lauf gemeldet ist.
    Ein Lauf ist { spiel, key, betrag, best, einheit, gemeistert }; key ist die feste Kennung des Kapitels, die Zeit kommt dazu.
    Gespeichert wird über Spielstand (Browser, mit Konto auch Supabase), Format 'planspiel:<spiel>', Einheit = key. */
 window.Kasse = (function () {
@@ -76,6 +78,38 @@ window.Kasse = (function () {
     return `<span class="ps-fortschritt">${n} von ${folge.length} Kapiteln gemeistert${frei ? ' · alle Kapitel freigeschaltet' : ''}</span>`;
   }
 
+  /* ---------- Spiele mit Punkten ----------
+     Ein Lauf ist { spiel, key, checks, punkte, max, wahl }; wahl ist die Auswahl am Kapitelanfang (Produkt, Preis …). */
+  const punkte = {
+    melde: l => { Spielstand.melde(format(l.spiel), { unit: l.key, checks: l.checks, result: { punkte: l.punkte, max: l.max, wahl: l.wahl } }); },
+    /* je Kapitel (key): Zahl der Läufe, bestes Ergebnis mit seinem Höchstwert, bestes Ergebnis je Auswahl */
+    stand(spiel) {
+      const s = {};
+      Spielstand.laeufe(format(spiel)).forEach(({ unit, result: r }) => {
+        if (!Number.isFinite(r.punkte)) return;
+        const e = s[unit] || (s[unit] = { n: 0, bestes: r.punkte, max: r.max, je: {} });
+        e.n++; if (r.punkte > e.bestes) { e.bestes = r.punkte; e.max = r.max; }
+        if (!(e.je[r.wahl] >= r.punkte)) e.je[r.wahl] = r.punkte;
+      });
+      return s;
+    },
+    /* Offen ist das erste Kapitel, jedes nach einem abgeschlossenen und jedes selbst schon abgeschlossene
+       (kommt später ein Kapitel davor hinzu, schließt sich nichts wieder); mit ?frei alle. */
+    uebersicht(spiel, folge) {
+      const s = punkte.stand(spiel);
+      return folge.map((k, i) => {
+        const eintrag = s[k.key] || null, vor = folge[i - 1], offen = frei || !vor || !!eintrag || !!s[vor.key];
+        return { offen, abgeschlossen: !!eintrag, eintrag,
+          marke: eintrag ? `<span class="ps-marke ok">${HAKEN}abgeschlossen</span>` : offen ? '' : `<span class="ps-marke zu">${SCHLOSS}gesperrt</span>`,
+          hinweis: offen ? '' : `<span class="ps-hinweis">Öffnet sich, sobald du „${vor.title}“ abgeschlossen hast.</span>` };
+      });
+    },
+    fortschritt(spiel, folge) {
+      const n = punkte.uebersicht(spiel, folge).filter(x => x.abgeschlossen).length;
+      return `<span class="ps-fortschritt">${n} von ${folge.length} Kapiteln abgeschlossen${frei ? ' · alle Kapitel freigeschaltet' : ''}</span>`;
+    },
+  };
+
   /* Kassenanzeige rechts oben, in allen Planspielen gleich. attr: zusätzliche Attribute am Betrag (z. B. zum Hochzählen). */
   const anzeige = (label, wert, attr = '') => `<span class="ps-kasse">${label}<b${attr ? ' ' + attr : ''}>${wert}</b></span>`;
 
@@ -90,5 +124,5 @@ window.Kasse = (function () {
   button:disabled:has(.ps-marke.zu) { cursor: not-allowed; filter: saturate(.35) brightness(.8); transform: none !important; box-shadow: none !important; }`;
   document.head.appendChild(css);
 
-  return { melde, laeufe, stand, anteil, uebersicht, fortschritt, anzeige, frei, beiAenderung: Spielstand.beiAenderung };
+  return { punkte, melde, laeufe, stand, anteil, uebersicht, fortschritt, anzeige, frei, beiAenderung: Spielstand.beiAenderung };
 })();

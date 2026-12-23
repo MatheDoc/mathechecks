@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Gründerjahre</title>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<style>
+  :root { --bg: #0d0906; --panel: rgba(30,23,17,.97); --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
+    --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a; --rand: rgba(255,220,180,.35); }
+</style>
+</head>
+<body>
+<script src="../../assets/js/spielstand.js"></script>
+<script src="../kasse.js"></script>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
+<script src="../kapitel-baustein/spiel.js"></script>
+<script src="plan.js"></script>
+<script src="preiskampf/bilder.js"></script>
+<script src="patent/bilder.js"></script>
+<script>
+'use strict';
+(() => {
+  const { akzent, dim } = Kapitel.farben();
+  SPIEL.startseite({
+    kulisse: PreiskampfBilder.kulisse,
+    bilder: {
+      lehrjahr: (x, W, H) => PreiskampfBilder.karte(x, W, H, 'streuner', dim),
+      preiskampf: (x, W, H) => PreiskampfBilder.karte(x, W, H, 'packesel', akzent),
+      patent: (x, W, H) => PatentBilder.karte(x, W, H, 'frosch', akzent),
+      aluminium: (x, W, H) => PatentBilder.karte(x, W, H, 'barista', dim),
+    },
+  });
+})();
+</script>
+</body>
+</html>

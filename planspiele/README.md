@@ -10,9 +10,14 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `planspiele.js` | Wahl des Spiels: Kachel markieren, Erläuterung zeigen, „Spielen“ verlinken. Die Wahl steht in der URL (`?spiel=bude`) und im Browser (`localStorage` `planspiele-spiel`). |
 | `planspiele.css` | Nur der Prototyp-Hinweis und die Erläuterung; alles andere aus `spielhalle.css`. |
 | `kasse.js` | Gemeinsamer Baustein aller Planspiele: Kassenanzeige, Stand je Kapitel, Schlösser (siehe „Kasse und Aufstieg“). |
-| `<spiel>/index.html` | Je Spiel eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`, `aussenposten`), Aufbau in `<spiel>/README.md`. |
+| `kapitel-baustein/` | Baustein für Spiele nach dem Kapitelmuster: Oberfläche der Kapitel, Rahmen des Spiels, Prüfskripte. Aufbau in dessen `README.md`. |
+| `velotec-1/` | „Velotec: Gründerjahre“, das erste Spiel auf dem Baustein: Startseite, `plan.js` und je Kapitel ein Ordner. |
+| `velotec-gemeinsam/` | Kostenfunktion, Rechner und Aussehen für die Kapitel beider neuen Velotec-Spiele. |
+| `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`, `aussenposten`), Aufbau in `<spiel>/README.md`. `velotec` ist die alte Fassung und bleibt, bis die neuen Spiele seine Kapitel ersetzt haben. |
 
 ## Ein Planspiel aufnehmen
+
+Neue Spiele entstehen auf dem Baustein (`kapitel-baustein/README.md`, „Ein Planspiel aus Kapiteln“). Dort sind die Schritte 1 bis 4 schon erledigt, es bleibt Schritt 5.
 
 1. Ordner `planspiele/<name>/` mit `index.html` (ohne Jekyll-Kopf) und `README.md`.
 2. Im Startbild des Spiels einen Link `<a class="zurueck" href="../?spiel=<name>">← Planspiele</a>`.
@@ -22,7 +27,7 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 
 ## Kasse und Aufstieg
 
-Die Planspiele bleiben getrennt; gemeinsam ist nur `kasse.js` (Entscheidungen in `docs/plattform/spiele.md`, „Kasse und Aufstieg“). Ein Spiel braucht fünf Aufrufe:
+Die Planspiele bleiben getrennt; gemeinsam ist nur `kasse.js` (Entscheidungen in `docs/plattform/spiele.md`, „Kasse und Aufstieg“). Es kennt zwei Arten von Spielen: mit Spielwährung und „gemeistert“ (die vier älteren, dieser Abschnitt) und mit Punkten (siehe „Spiele mit Punkten“). Ein älteres Spiel braucht fünf Aufrufe:
 
 | Aufruf | Wo im Spiel |
 |---|---|
@@ -38,7 +43,19 @@ Die Planspiele bleiben getrennt; gemeinsam ist nur `kasse.js` (Entscheidungen in
 - **Nicht gemeldet** werden abgebrochene Kapitel, Läufe am Stück (Team, Duell) und vorausgefüllte oder automatische Läufe der Sprungmarken.
 - **Stand ansehen oder löschen:** in der Konsole `Kasse.stand('bude')`, `Kasse.laeufe('bude')`; löschen als Gast mit `localStorage.removeItem('mathechecks.spielstand.v1')` (im Konto bleibt der Stand).
 
+## Spiele mit Punkten
+
+Für Spiele auf dem Baustein, aufgerufen nur von `kapitel-baustein/spiel.js`: `Kasse.punkte` mit `melde`, `stand`, `uebersicht`, `fortschritt`.
+
+- **Zeile:** Format `planspiel:<spiel>`, Einheit = `key`, dazu die Checks des Kapitels und das Ergebnis `{ punkte, max, wahl }` (`wahl`: Produkt, Preis … vom Kapitelanfang). Gespeichert wird wie oben über `spielstand.js`.
+- **Abgeschlossen** ist ein Kapitel, sobald eine Zeile da ist, egal mit wie vielen Punkten, auch im Minus.
+- **Punktestand:** einmal das Startguthaben, dazu je Kapitel das beste Ergebnis über die ganze Auswahl. Es zählt die Punktzahl, nicht der Anteil. Er kann negativ sein.
+- **Schlösser:** Offen ist das erste Kapitel, jedes nach einem abgeschlossenen und jedes selbst schon abgeschlossene. Kommt später eines davor hinzu, schließt sich nichts wieder. `?frei` gilt auch hier.
+- **Stand ansehen:** in der Konsole `Kasse.punkte.stand('velotec-1')`.
+
 ## Prüfen
+
+Prüfskripte (`pruefe*`), `README.md` und `AUFTRAG.md` sind über `exclude` in `_config.yml` von der Website ausgenommen. Den Baustein prüfen: `kapitel-baustein/README.md`, „Prüfen“.
 
 Die Spiele laufen weiter per Doppelklick; nur die Links ins Training und zurück brauchen den Server:
 

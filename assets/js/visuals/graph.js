@@ -6,7 +6,7 @@
  * optional points and optional shaded areas.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-gitter";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-gitter2";
 
 export function buildGraphFigure({
     funktionen,

@@ -1,6 +1,6 @@
 /* Prüft die Spiellogik ohne Browser: deno run --allow-read --allow-write docs/prototypen/bude-abendshow/pruefe_logik.js [zahlen.json]
    Mit Dateinamen schreibt es Rohdaten und Sollwerte; pruefe_logik.py rechnet sie unabhängig nach. */
-import { lade, pruefer } from '../kapitel-baustein/pruefe.js';
+import { lade, pruefer } from '../../../planspiele/kapitel-baustein/pruefe.js';
 const { Kern, P } = lade(import.meta.url), { fehler, ok, textOk, schluss } = pruefer(/1 (Bären|Herzen|Kartons)/), JE = 60, roh = [], ids = {}, aus = {}, faelle = {}, bereich = {}; let n = 0;
 const S = { 'nichts bestellen': 0, 'auf Erwartungswert auffüllen': 0, 'Erwartungswert plus zwei σ': 0, 'Wette: 0 €': 0, 'Wette: 100 €': 0, 'Wette: 1 000 €': 0, 'Wette: Zahlen von Freitag': 0 };
 for (const m of P.PREISE) for (const l of Kern.alleFaelle(P.FAELLE)) for (let i = 0; i < JE; i++) {

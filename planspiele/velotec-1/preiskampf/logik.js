@@ -1,5 +1,5 @@
 'use strict';
-/* Preiskampf, Spiellogik ohne Oberfläche (README.md). Braucht ../kapitel-baustein/kern.js und ../velotec-gemeinsam/kosten.js.
+/* Preiskampf, Spiellogik ohne Oberfläche (README.md). Braucht ../../kapitel-baustein/kern.js und ../../velotec-gemeinsam/kosten.js.
    Gerechnet wird durchgehend in € und Stück: K(x) = a x^3 - b x^2 + c x + d. */
 const Preiskampf = (() => {
   const { EPS, zufall, reihe, zahl, eur, tz, KLEIN, GROSS } = Kern, { sgn, poly, Kosten } = Velotec;

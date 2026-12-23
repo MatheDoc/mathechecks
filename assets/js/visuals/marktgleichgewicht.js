@@ -12,7 +12,7 @@
  * No DOM access apart from theme colors, no Plotly call.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-gitter";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-gitter2";
 
 const FARBE_NACHFRAGE = "#1f77b4";
 const FARBE_ANGEBOT = "#d62728";

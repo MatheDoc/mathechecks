@@ -11,8 +11,8 @@ Eigenständiger Prototyp in diesem Ordner auf dem gemeinsamen Baustein, spielbar
 ## Zuerst lesen
 
 1. `docs/plattform/spiele-kapitelmuster.md` (Regeln, Erfahrungen)
-2. `docs/prototypen/kapitel-baustein/README.md` (Technik, Angaben, Prüfen)
-3. `docs/prototypen/velotec-preiskampf/`: `logik.js`, `index.html`, `pruefe_logik.js`. Beste Vorlage: gleiche Kostenfunktion, Gleichungslöser, Diagramm mit Ablesen, Anhänger, Kulisse
+2. `planspiele/kapitel-baustein/README.md` (Technik, Angaben, Prüfen)
+3. `planspiele/velotec-1/preiskampf/`: `logik.js`, `index.html`, `pruefe_logik.js`. Beste Vorlage: gleiche Kostenfunktion, Gleichungslöser, Diagramm mit Ablesen, Anhänger, Kulisse
 
 ## Fachlicher Kern
 
@@ -121,4 +121,4 @@ Andere Kapitel, Anbindung an `kasse.js`, neue Avatare.
 
 ## Startnachricht für den neuen Chat
 
-> Bau das Velotec-Kapitel „Das Patent“ als Prototyp nach unserem Kapitelmuster. Alles Nötige steht in `docs/prototypen/velotec-patent/AUFTRAG.md`. Leg direkt los, ohne Vorstellung im Chat. Offene Einzelheiten entscheidest du selbst und nennst sie mir am Ende.
+> Bau das Velotec-Kapitel „Das Patent“ als Prototyp nach unserem Kapitelmuster. Alles Nötige steht in `planspiele/velotec-1/patent/AUFTRAG.md`. Leg direkt los, ohne Vorstellung im Chat. Offene Einzelheiten entscheidest du selbst und nennst sie mir am Ende.

@@ -1,6 +1,6 @@
-# Prototyp: Das Patent (Velotec, Stufe „Betrieb“)
+# Das Patent (Velotec: Gründerjahre, Stufe „Betrieb“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23, vom Autor gespielt, seine Anmerkungen sind eingearbeitet und gesichtet. Läuft auf dem Baustein `../kapitel-baustein/` und nutzt Kostenfunktion und Werkzeuge aus `../velotec-gemeinsam/` wie der Preiskampf. `index.html` per Doppelklick öffnen. Nicht mit `planspiele/velotec/` verbunden. Fachlicher Auftrag: `AUFTRAG.md`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23, vom Autor gespielt, seine Anmerkungen sind eingearbeitet und gesichtet. Läuft auf dem Baustein `../../kapitel-baustein/` und nutzt Kostenfunktion und Werkzeuge aus `../../velotec-gemeinsam/` wie der Preiskampf. Startseite, Schlösser und Punktestand kommen aus dem Spiel (`../README.md`). `index.html` startet auch per Doppelklick. Fachlicher Auftrag: `AUFTRAG.md`.
 
 ## Ablauf
 
@@ -46,9 +46,9 @@ Links läuft Kundschaft am Preisschild vorbei, rechts wandert die verkaufte Stü
 
 ## Dateien und Prüfen
 
-- `logik.js`, `index.html`: Logik und Oberfläche
+- `logik.js`, `index.html`: Logik und Oberfläche; `bilder.js`: Anhänger, Leute und Kulisse, auch für die Startseite des Spiels
 - `pruefe_logik.js`: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json frosch` (oder `sieben`, `barista`; ohne Modell alle), 150 Partien je Fall
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet alle Sollwerte unabhängig nach
-- Oberfläche, aus `docs/prototypen/`: `python kapitel-baustein/pruefe_bild.py velotec-patent`
+- Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/velotec-1/patent`
 
 Einzelne Stelle: `?seed=7&wahl=frosch&ereignis=material&richtung=rauf#schritt=5`, Schritt 0 bis 13.

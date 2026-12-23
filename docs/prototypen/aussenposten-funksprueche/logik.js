@@ -1,5 +1,5 @@
 'use strict';
-/* Zwei Funksprüche, Spiellogik ohne Oberfläche (README.md). Braucht ../kapitel-baustein/kern.js. Drei Teile:
+/* Zwei Funksprüche, Spiellogik ohne Oberfläche (README.md). Braucht ../../../planspiele/kapitel-baustein/kern.js. Drei Teile:
    1. Rückmeldung, 2. Matrizen und Tanks, 3. Kapitel */
 const Funksprueche = (() => {
   const { NB, zufall, zahl, tz, und, KLEIN, GROSS } = Kern;

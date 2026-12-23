@@ -1,5 +1,5 @@
 import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261223-komma";
-import { renderVisual } from "./task-visuals.js?v=20261223-gitter";
+import { renderVisual } from "./task-visuals.js?v=20261223-gitter2";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 

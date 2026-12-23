@@ -1,4 +1,4 @@
-import { themeTextColor } from "./plotly-defaults.js?v=20261223-gitter";
+import { themeTextColor } from "./plotly-defaults.js?v=20261223-gitter2";
 
 const REGRESSION_TYPES = [
     {

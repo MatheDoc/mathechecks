@@ -1,6 +1,6 @@
 # Kapitelmuster der Planspiele
 
-Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an vier Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent); die ersten drei gefallen dem Autor „richtig gut“, das Patent „soweit ganz gut“ (2026-12-23). Mit Lernenden nicht erprobt, in die Spiele unter `planspiele/` noch nicht übertragen. Dort gelten bis zum Umbau die alten Regeln (`spiele.md`).
+Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an vier Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent); die ersten drei gefallen dem Autor „richtig gut“, das Patent „soweit ganz gut“ (2026-12-23). Mit Lernenden nicht erprobt. Preiskampf und Das Patent laufen im Planspiel `planspiele/velotec-1/`; in den älteren Spielen gelten bis zum Umbau die alten Regeln (`spiele.md`).
 
 Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokument. Es ersetzt dort „Entscheidung bringt Geld, Kalkulation bringt weiter“ und die Wertung in Spielwährung.
 
@@ -67,7 +67,7 @@ Punkte sind vom Geld im Szenario getrennt: Ein Kapitel kann mit Verlust enden un
 
 ## Prüfen
 
-Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lässt. Je Kapitel: viele Partien über alle Lagen, beste Entscheidung gegen Durchprobieren, Sollwerte in Python gegengerechnet, Ertrag einfacher Ratestrategien, Bildschirme aufgenommen, ganze Partien geklickt. Vorbild: `pruefe_logik.js` in den Prototypen, die Bildschirme prüft `kapitel-baustein/pruefe_bild.py`.
+Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lässt. Je Kapitel: viele Partien über alle Lagen, beste Entscheidung gegen Durchprobieren, Sollwerte in Python gegengerechnet, Ertrag einfacher Ratestrategien, Bildschirme aufgenommen, ganze Partien geklickt. Vorbild: `pruefe_logik.js` in den gebauten Kapiteln, Bildschirme und Rahmen prüft `planspiele/kapitel-baustein/pruefe_bild.py`.
 
 ## Erfahrungen aus den Prototypen
 
@@ -87,19 +87,14 @@ Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lä
 
 ## Umstellung der Planspiele
 
-Fertig sind das Muster, vier Prototypen (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent) und der gemeinsame Baustein (`docs/prototypen/kapitel-baustein/README.md`, dort steht auch, wie man ein Kapitel anlegt).
+Fertig sind das Muster, vier Kapitel (Preiskampf und Das Patent im Spiel, Abendshow und Zwei Funksprüche als Prototypen) und der gemeinsame Baustein mit Spielrahmen (`planspiele/kapitel-baustein/README.md`, dort steht auch, wie man ein Kapitel anlegt).
 
 **Autor, 2026-12-23:** Die Planspiele dürfen jetzt systematisch überarbeitet werden. Sie sind ohnehin vorläufig; läuft auf der Website zwischendurch etwas nicht rund, ist das nicht schlimm.
 
 Vorgehen (Schritt 1 vom Autor freigegeben am 2026-12-23, die weiteren vorgeschlagen): ein Spiel nach dem anderen, Kapitel nicht mehr als Prototyp, sondern gleich in `planspiele/`.
 
-1. **Spielrahmen** mit Preiskampf und Patent als erstem Inhalt, Auftrag in `spielrahmen-auftrag.md`. Er fehlt bisher, die Prototypen sind Einzelseiten:
-   - Startseite des Spiels mit Stufen, Kapitelkarten und Schlössern; Rückweg aus der Bilanz
-   - Punktestand je Spiel (Startguthaben 500, bester Durchgang je Kapitel)
-   - `planspiele/kasse.js`: Punkte statt Spielwährung, „abgeschlossen“ statt „gemeistert“; alte Stände und `key` nicht umdeuten
-   - Links ins Training in der Bilanz
-   - Baustein und gemeinsame Teile aus `docs/prototypen/` nach `planspiele/` umziehen, Prüfskripte und Pfade mitnehmen
-2. **Velotec, Spiel 1** vervollständigen: Lehrjahr und Aluminium (`velotec-kapitelplan.md`).
+1. **Spielrahmen** mit Preiskampf und Patent: gebaut am 2026-12-23 in `planspiele/velotec-1/`, Sichtung offen. Aufbau in `planspiele/kapitel-baustein/README.md` („Ein Planspiel aus Kapiteln“), Speichern und Schlösser in `planspiele/README.md` („Spiele mit Punkten“). Ein weiteres Spiel bringt nur noch `plan.js`, Startseite und Kapitel mit.
+2. **Velotec, Spiel 1** vervollständigen (nächster Schritt, zuerst das Lehrjahr): Lehrjahr und Aluminium (`velotec-kapitelplan.md`).
 3. **Bude, Außenposten, Deadstock:** je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen.
 4. **Velotec, Spiel 2** (e-Funktionen: Der Taschenrechner kennt $e$ und $\ln$ noch nicht).
 

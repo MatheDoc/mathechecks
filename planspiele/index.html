@@ -18,7 +18,7 @@ permalink: /planspiele/
     <header class="sh-kopf">
         <h1>Planspiele</h1>
         <p>Du führst ein Geschäft über mehrere Kapitel. Jede Entscheidung rechnest du selbst durch, dann zeigt der Lauf, ob sie sich gelohnt hat.</p>
-        <p class="ps-prototyp"><i class="fa-solid fa-flask" aria-hidden="true"></i> Prototypen: Es wird noch nichts gespeichert, und die Spiele sind für einen breiten Bildschirm gebaut.</p>
+        <p class="ps-prototyp"><i class="fa-solid fa-flask" aria-hidden="true"></i> Prototypen, gebaut für einen breiten Bildschirm. Deine Ergebnisse bleiben in diesem Browser, mit Konto auch auf anderen Geräten.</p>
     </header>
 
     <section class="sh-block" aria-labelledby="psSpielTitel">
@@ -49,6 +49,22 @@ permalink: /planspiele/
                 <span class="sh-spiel__text">Betreib eine Glücksrad-Bude: vom Schulfest übers Oktoberfest bis nach Las Vegas.</span>
                 <span class="sh-spiel__merkmal">Stochastik · 3 Stufen, 12 Kapitel</span>
             </button>
+            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="velotec-1">
+                <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <defs><linearGradient id="psVelotec1Grund" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0906" /><stop offset=".6" stop-color="#26170c" /><stop offset="1" stop-color="#62371a" /></linearGradient></defs>
+                    <rect width="240" height="110" fill="url(#psVelotec1Grund)" />
+                    <path d="M10 110V62L38 44V62L66 44V62L94 44V62L122 44V110z" fill="#070403" />
+                    <path d="M22 74h10v8h-10zM42 74h10v8h-10zM82 74h10v8h-10zM62 90h10v8h-10zM102 90h10v8h-10z" fill="#ffbe64" fill-opacity=".4" />
+                    <ellipse cx="180" cy="99" rx="46" ry="4" fill="#ffc88c" fill-opacity=".14" />
+                    <path d="M210 82H224" stroke="#ffd24a" stroke-width="3" stroke-linecap="round" />
+                    <rect x="164" y="42" width="30" height="33" rx="3" fill="#eee6da" stroke="#1a120a" stroke-width="2" /><circle cx="179" cy="60" r="9" fill="#8fb7c9" stroke="#1a120a" stroke-width="2" />
+                    <rect x="146" y="74" width="66" height="13" rx="3" fill="#ffd24a" stroke="#1a120a" stroke-width="2" />
+                    <circle cx="180" cy="90" r="9" fill="#1a120a" stroke="#d9cdbd" stroke-width="2" /><circle cx="180" cy="90" r="2" fill="#d9cdbd" />
+                </svg>
+                <span class="sh-spiel__name">Velotec: Gründerjahre</span>
+                <span class="sh-spiel__text">Bring eine Werkstatt für Fahrradanhänger durch den Preiskampf und setz den Preis für deine Erfindung.</span>
+                <span class="sh-spiel__merkmal">Analysis · 2 Stufen, 2 Kapitel, weitere folgen</span>
+            </button>
             <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="velotec">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                     <rect width="240" height="110" fill="#0b1016" />
@@ -58,7 +74,7 @@ permalink: /planspiele/
                     <path d="M89 72V96M157 24V96" stroke="#5fe39a" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="3 3" />
                     <circle cx="89" cy="72" r="3" fill="#ffd24a" /><circle cx="157" cy="24.2" r="3" fill="#ffd24a" />
                 </svg>
-                <span class="sh-spiel__name">Velotec führen</span>
+                <span class="sh-spiel__name">Velotec führen (alte Fassung)</span>
                 <span class="sh-spiel__text">Leite eine Herstellerin von Fahrradanhängern: Menge, Preis, Lebenszyklus, Helmmarkt.</span>
                 <span class="sh-spiel__merkmal">Analysis · 4 Stufen, 9 Kapitel</span>
             </button>
@@ -126,9 +142,32 @@ permalink: /planspiele/
             <a href="{{ '/lernbereiche/stochastik/hypothesentests/' | relative_url }}">Hypothesentests</a></p>
     </section>
 
+    <section class="sh-block ps-detail" data-detail="velotec-1" aria-labelledby="psVelotec1Titel" hidden>
+        <p class="ps-detail__kenn">Planspiel · Analysis</p>
+        <h2 class="ps-detail__titel" id="psVelotec1Titel">Velotec: Gründerjahre</h2>
+        <p>Velotec baut Fahrradanhänger, und du leitest den Betrieb. Buchhalterin, Meister und Hausbank kommen mit Fragen, die du mit einer Rechnung beantwortest. Danach entscheidest du über Stückzahl, Mindestpreis und Verkaufspreis, und der Lauf zeigt die Folgen.</p>
+        <ol class="ps-stufen">
+            <li>
+                <span class="ps-stufe__name">Stufe 1 · Werkstatt</span>
+                <span class="ps-stufe__thema">Polypol: Stückzahl und Preisuntergrenzen</span>
+                <span class="ps-stufe__kapitel">Lehrjahr (folgt) · Preiskampf</span>
+            </li>
+            <li>
+                <span class="ps-stufe__name">Stufe 2 · Betrieb</span>
+                <span class="ps-stufe__thema">Monopol: Preis setzen, Funktionen mit Parameter</span>
+                <span class="ps-stufe__kapitel">Das Patent · Aluminium (folgt)</span>
+            </li>
+        </ol>
+        <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner sind eingebaut. Jede Partie bringt neue Zahlen.</p>
+        <p class="ps-detail__lb">Aus den Lernbereichen
+            <a href="{{ '/lernbereiche/analysis/ganzrationale-oekonomische-funktionen/' | relative_url }}">Ganzrationale ökonomische Funktionen</a> und
+            <a href="{{ '/lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/' | relative_url }}">Ertragsgesetzliche Kostenfunktionen</a></p>
+    </section>
+
     <section class="sh-block ps-detail" data-detail="velotec" aria-labelledby="psVelotecTitel" hidden>
         <p class="ps-detail__kenn">Planspiel · Analysis</p>
-        <h2 class="ps-detail__titel" id="psVelotecTitel">Velotec führen</h2>
+        <h2 class="ps-detail__titel" id="psVelotecTitel">Velotec führen (alte Fassung)</h2>
+        <p><strong>Alte Fassung:</strong> Dieses Spiel wird Kapitel für Kapitel durch „Velotec: Gründerjahre“ und ein weiteres Spiel ersetzt. Preiskampf und Das Patent gibt es dort schon neu.</p>
         <p>Du leitest die Velotec GmbH. Jedes Quartal triffst du eine Entscheidung, die sich nicht zurücknehmen lässt, und siehst im Quartalsbericht, was sie gebracht hat. Gewinnmaximum, Preisuntergrenzen, Cournotscher Punkt, Lebenszyklus und Marktgleichgewicht sind deine Spielzüge.</p>
         <ol class="ps-stufen">
             <li>

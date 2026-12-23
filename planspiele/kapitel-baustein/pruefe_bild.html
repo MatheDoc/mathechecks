@@ -4,7 +4,7 @@ const Q = new URLSearchParams(location.search), kapitel = Q.get('kapitel'), [tei
 const warte = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   try {
-    const f = document.createElement('iframe'); f.style.cssText = 'width:1366px;height:768px;border:0'; f.src = `/${kapitel}/index.html?fast`; const da = new Promise(r => { f.onload = r; }); document.body.append(f); await da;
+    const f = document.createElement('iframe'); f.style.cssText = 'width:1366px;height:768px;border:0'; f.src = `/${kapitel}/index.html?fast&frei`; const da = new Promise(r => { f.onload = r; }); document.body.append(f); await da;
     const w = f.contentWindow, d = f.contentDocument; w.onerror = m => { R.fehler.push(String(m)); }; w.localStorage.clear();
     for (let i = 0; i < 200 && !(w.MathJax && w.MathJax.typesetPromise); i++) await warte(50); await w.MathJax.startup.promise;
     const K = w.eval('Kapitel'), Kern = w.eval('Kern'), setze = () => w.MathJax.typesetPromise();

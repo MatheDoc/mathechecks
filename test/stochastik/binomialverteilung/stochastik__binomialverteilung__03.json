@@ -57,7 +57,7 @@
         {
             "frage": "Für \\(X\\sim B(2;0{,}5)\\): Wie groß ist \\(P(X\\geq1)\\)?",
             "antworten": ["\\(0{,}75\\)","\\(0{,}25\\)","\\(0{,}5\\)","\\(1\\)"],
-            "fehler": ["Nur zwei Treffer statt mindestens eines berechnet","Nur genau einen der beiden Pfade berücksichtigt","Mindestens einen Treffer als sicher angenommen"]
+            "fehler": ["Nur zwei Treffer statt mindestens eines berechnet","Genau einen statt mindestens einen Treffer berechnet","Mindestens einen Treffer als sicher angenommen"]
         },
         {
             "frage": "Für \\(X\\sim B(2;0{,}5)\\): Wie groß ist \\(P(X=1)\\)?",
@@ -87,7 +87,7 @@
             "fehler": ["Den sicheren Wert \\(X=0\\) ausgeschlossen","Grenze 1 durch \\(n=4\\) geteilt","Gegenanteil zur Grenze verwendet"]
         },
         {
-            "frage": "Bei 20 Würfen bedeutet Treffer „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Welcher Ansatz passt?",
+            "frage": "Ein Würfel wird 20-mal geworfen, Treffer bedeutet „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Welcher Ansatz passt?",
             "antworten": ["\\(P(X\\leq3)\\) mit \\(n=20\\) und \\(p=\\frac{1}{6}\\)","\\(P(X\\leq3)\\) mit \\(n=3\\) und \\(p=\\frac{1}{6}\\)","\\(P(X\\geq3)\\) mit \\(n=20\\) und \\(p=\\frac{1}{6}\\)","\\(P(X\\leq3)\\) mit \\(n=20\\) und \\(p=\\frac{5}{6}\\)"],
             "fehler": ["Intervallgrenze als Versuchsanzahl eingesetzt","Höchstens mit mindestens verwechselt","Nietenwahrscheinlichkeit statt Trefferwahrscheinlichkeit verwendet"]
         },
@@ -113,7 +113,7 @@
         {
             "frage": "Bei \\(X\\sim B(2;0{,}5)\\) ist \\(P(X\\leq0)=0{,}25\\). Wie groß ist \\(P(X\\geq1)\\)?",
             "antworten": ["\\(0{,}75\\)","\\(0{,}25\\)","\\(0{,}5\\)","\\(1\\)"],
-            "fehler": ["Wahrscheinlichkeit des Gegenereignisses unverändert übernommen","Nur die Differenz zu \\(0{,}75\\) falsch gebildet","Gegenereignis als sicher angenommen"]
+            "fehler": ["Wahrscheinlichkeit des Gegenereignisses unverändert übernommen","Genau einen statt mindestens einen Treffer berechnet","Gegenereignis als sicher angenommen"]
         }
     ]
 }

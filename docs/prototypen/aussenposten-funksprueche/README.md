@@ -1,6 +1,6 @@
 # Prototyp: Zwei Funksprüche (Außenposten, Stufe Mondwerft)
 
-Drittes Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23. Erste Sichtung durch den Autor (Tycho): „sehr schönes, tragfähiges Szenario“, seine Punkte sind eingearbeitet, die neue Fassung hat er noch nicht gesehen. Dort stehen die allgemeinen Regeln (Ablauf, Punkte, Hilfen), hier nur der Prototyp. Läuft auf dem gemeinsamen Baustein `../kapitel-baustein/` (Aufbau, Angaben und Prüfen in dessen README). `index.html` per Doppelklick öffnen. Nicht mit `planspiele/aussenposten/` verbunden, dort ist nichts geändert. Hintergrund: `AUFTRAG.md`.
+Drittes Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23. Erste Sichtung durch den Autor (Tycho): „sehr schönes, tragfähiges Szenario“, seine Punkte sind eingearbeitet, die neue Fassung hat er noch nicht gesehen. Dort stehen die allgemeinen Regeln (Ablauf, Punkte, Hilfen), hier nur der Prototyp. Läuft auf dem gemeinsamen Baustein `../../../planspiele/kapitel-baustein/` (Aufbau, Angaben und Prüfen in dessen README). `index.html` per Doppelklick öffnen. Nicht mit `planspiele/aussenposten/` verbunden, dort ist nichts geändert. Hintergrund: `AUFTRAG.md`.
 
 ## Ablauf
 
@@ -49,7 +49,7 @@ Das Ereignis kommt anders als in den ersten beiden Prototypen erst nach der sieb
 - `index.html`: Oberfläche des Kapitels (Matrizenrechner, Diagramm, Läufe, Kulisse).
 - `pruefe_logik.js`: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json` prüft 2 160 Partien und schreibt die Werte heraus.
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig nach, die Antworten aus Rohdaten und Fragetext, dazu die Gleichungen in den Rechenwegen.
-- Oberfläche prüfen, aus `docs/prototypen/`: `python kapitel-baustein/pruefe_bild.py aussenposten-funksprueche`.
+- Oberfläche prüfen, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py docs/prototypen/aussenposten-funksprueche`.
 
 Stand 2026-12-23: Logik ohne Fehler, 36 Partien im Browser ohne Befund.
 

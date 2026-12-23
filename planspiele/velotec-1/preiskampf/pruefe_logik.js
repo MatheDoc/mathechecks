@@ -1,7 +1,7 @@
-/* Prüft die Spiellogik ohne Browser: deno run --allow-read --allow-write docs/prototypen/velotec-preiskampf/pruefe_logik.js [zahlen.json]
+/* Prüft die Spiellogik ohne Browser: deno run --allow-read --allow-write planspiele/velotec-1/preiskampf/pruefe_logik.js [zahlen.json]
    Mit Dateinamen schreibt es Rohdaten und Sollwerte für eine Gegenrechnung in einer anderen Sprache. */
-import { lade, pruefer } from '../kapitel-baustein/pruefe.js';
-const { Kern, P } = lade(import.meta.url, '../velotec-gemeinsam/kosten.js'), { fehler, ok, textOk, schluss } = pruefer(), JE = 60, roh = []; let n = 0; const S = { immerVoll: 0, null0: 0, mitte: 0, alt: 0, kurz: 0, sicher: 0 }, ids = {}, xs = {};
+import { lade, pruefer } from '../../kapitel-baustein/pruefe.js';
+const { Kern, P } = lade(import.meta.url, '../../velotec-gemeinsam/kosten.js'), { fehler, ok, textOk, schluss } = pruefer(), JE = 60, roh = []; let n = 0; const S = { immerVoll: 0, null0: 0, mitte: 0, alt: 0, kurz: 0, sicher: 0 }, ids = {}, xs = {};
 for (const m of P.MODELLE) for (const l of Kern.alleFaelle(P.FAELLE)) for (let i = 0; i < JE; i++) {
   const s = P.ziehe(m.key, l.lage, l.ereignis, l.umschlag, 1000 * i + 17), { f, g } = s, wo = [m.key, l.lage, l.ereignis, l.umschlag, i].join('/'); n++;
   /* beste Stückzahl gegen Durchprobieren */

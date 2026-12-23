@@ -15,7 +15,7 @@ Das Oktoberfest-Kapitel „Die Abendshow“ als eigenständigen Prototyp in dies
 ## Zuerst lesen
 
 1. `docs/plattform/spiele-kapitelmuster.md`
-2. `docs/prototypen/velotec-preiskampf/`: README, `logik.js`, `index.html` (einmal ansehen, wie es sich spielt)
+2. `planspiele/velotec-1/preiskampf/`: README, `logik.js`, `index.html` (einmal ansehen, wie es sich spielt)
 3. `planspiele/bude/index.html`: Kapitel `abendshow` in `WIESN`, dazu `zielOf`, `simulateShow`, Bühnenrad und Kulisse; `planspiele/bude/README.md` als Landkarte
 4. `lernbereiche/stochastik/binomialverteilung/` (Skript, Schreibweisen), Checks 2, 3, 6 und 7 in `_data/checks.json`
 

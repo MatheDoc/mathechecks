@@ -1,6 +1,6 @@
-# Prototyp: Preiskampf (Velotec, Stufe „führen“)
+# Preiskampf (Velotec: Gründerjahre, Stufe „Werkstatt“)
 
-Muster für ein Planspiel-Kapitel mit neuer Progression, Stand 2026-12-23. Die allgemeinen Regeln stehen in `docs/plattform/spiele-kapitelmuster.md`, hier nur der Prototyp. Läuft auf dem gemeinsamen Baustein `../kapitel-baustein/` (Aufbau, Angaben und Prüfen in dessen README). `index.html` per Doppelklick öffnen. Nicht mit `planspiele/velotec/` verbunden, dort ist nichts geändert.
+Erstes Kapitel nach dem Kapitelmuster, Stand 2026-12-23. Die allgemeinen Regeln stehen in `docs/plattform/spiele-kapitelmuster.md`, hier nur das Kapitel. Läuft auf dem gemeinsamen Baustein `../../kapitel-baustein/` (Aufbau, Angaben und Prüfen in dessen README). Startseite, Schlösser und Punktestand kommen aus dem Spiel (`../README.md`). `index.html` startet auch per Doppelklick.
 
 ## Ablauf
 
@@ -18,7 +18,7 @@ Die Lage bestimmt, was richtig ist: Der Marktpreis liegt zwischen den beiden Pre
 
 ## Punkte
 
-Punkte sind vom Geld im Szenario getrennt. Start mit 500, es zählt der beste Durchgang.
+Punkte sind vom Geld im Szenario getrennt. Startguthaben und bestes Ergebnis zählt das Spiel.
 
 | | allein | mit Tipp („Im Büro nachfragen“) | Lösung gekauft („Beratung“) |
 |---|---|---|---|
@@ -35,10 +35,10 @@ Keine Texte je Frage. `Kern.rueckmeldung` im Baustein prüft drei Dinge selbst: 
 
 ## Dateien
 
-- `../velotec-gemeinsam/`: Kostenfunktion, Gleichungslöser, Diagramm und Rechnerkarte, gemeinsam mit „Das Patent“.
+- `../../velotec-gemeinsam/`: Kostenfunktion, Gleichungslöser, Diagramm und Rechnerkarte, gemeinsam mit „Das Patent“.
 - `logik.js`: Zahlenziehung, Fragen, Wertung und Berichte, ohne Oberfläche.
-- `index.html`: Oberfläche des Kapitels (Kurven, Läufe, Anhänger, Kulisse).
+- `index.html`: Oberfläche des Kapitels (Kurven, Läufe). `bilder.js`: Anhänger und Kulisse, auch für die Startseite des Spiels.
 - `pruefe_logik.js`: `deno run --allow-read pruefe_logik.js` prüft 2 160 Partien. Mit einem Pfad als Argument (und `--allow-write`) schreibt es die Werte zum Nachrechnen als JSON.
-- Oberfläche prüfen, aus `docs/prototypen/`: `python kapitel-baustein/pruefe_bild.py velotec-preiskampf`.
+- Oberfläche prüfen, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/velotec-1/preiskampf`.
 
 Zum Ansehen einzelner Stellen: `?seed=7&wahl=packesel&lage=A&ereignis=miete&umschlag=unter#schritt=5`. Lage A, B, C; Ereignis `miete`, `material`; Umschlag `ueber`, `unter`; Schritt 0 bis 12. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.

@@ -44,5 +44,9 @@ exclude:
   - "*/CLAUDE.md"
   - README.md
   - "*/README.md"
-  - "*/pruefe_logik.py"
+  # Aufträge und Prüfskripte der Spiele; * steht auch für mehrere Ordner
+  - "*/AUFTRAG.md"
+  - "*/pruefe*.py"
+  - "*/pruefe*.js"
+  - "*/pruefe*.html"
 

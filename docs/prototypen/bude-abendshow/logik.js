@@ -1,5 +1,5 @@
 'use strict';
-/* Abendshow, Spiellogik ohne Oberfläche (README.md). Braucht ../kapitel-baustein/kern.js. Drei Teile:
+/* Abendshow, Spiellogik ohne Oberfläche (README.md). Braucht ../../../planspiele/kapitel-baustein/kern.js. Drei Teile:
    1. Prozent und Rückmeldung, 2. Binomialverteilung, 3. Kapitel */
 const Abendshow = (() => {
   const { NB, zufall, reihe, zahl, eur, tz, ganz, KLEIN, GROSS } = Kern;

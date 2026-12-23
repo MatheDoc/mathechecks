@@ -1,6 +1,6 @@
 /* Prüft die Spiellogik ohne Browser: deno run --allow-read --allow-write docs/prototypen/aussenposten-funksprueche/pruefe_logik.js [zahlen.json]
    Mit Dateinamen schreibt es Rohdaten und Sollwerte; pruefe_logik.py rechnet sie unabhängig nach. */
-import { lade, pruefer } from '../kapitel-baustein/pruefe.js';
+import { lade, pruefer } from '../../../planspiele/kapitel-baustein/pruefe.js';
 const { Kern, P } = lade(import.meta.url), { fehler, ok, textOk, schluss } = pruefer(/1 (Wohnmodule|Labormodule|Zellen|Paneele|Pakete|Paketen|Stück)|  |\.\.|\. \./), JE = 40, roh = [], ids = {}, aus = {}, faelle = {}, zusagen = {}; let n = 0, summeTaeuscht = 0, mitMangel = 0;
 const R1 = { 'nichts bestellen': s => [0, 0, 0], 'ganzer Bedarf': s => s.bedarf, 'ein Viertel vom Lager': s => s.lager.map(x => Math.round(x / 4)), 'vertauschte Module': s => P.mv(s.RE, [s.m[1], s.m[0]]).map((b, i) => Math.max(0, b - s.lager[i])) };
 const q = (T, b) => T.map((t, i) => t / b[i]), fl = Math.floor;

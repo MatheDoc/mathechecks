@@ -1,5 +1,5 @@
 'use strict';
-/* Das Patent, Spiellogik ohne Oberfläche (README.md). Braucht ../kapitel-baustein/kern.js und ../velotec-gemeinsam/kosten.js.
+/* Das Patent, Spiellogik ohne Oberfläche (README.md). Braucht ../../kapitel-baustein/kern.js und ../../velotec-gemeinsam/kosten.js.
    Gerechnet wird durchgehend in € und Stück: K(x) = a x^3 - b x^2 + c x + d, p(x) = n - m x. Preise sind ganze €, verkauft werden ganze Stück. */
 const Patent = (() => {
   const { EPS, zufall, reihe, zahl, eur, tz, KLEIN, GROSS } = Kern, { sgn, poly, loese, zahl0, Kosten } = Velotec;

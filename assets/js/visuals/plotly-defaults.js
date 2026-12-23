@@ -155,11 +155,11 @@ function observeTitleWrap(plotEl) {
 /* ── Gitter ──────────────────────────────────────────────────────
  * Eine Regel für alle Funktionsgraphen (Skript, Beispiele, Training, Warm-Up, Arbeitsblatt): Die Schrittweite
  * 1, 2 oder 5 (mal Zehnerpotenz) folgt nur aus dem Wertebereich, nicht aus der Pixelhöhe wie bei Plotly.
- * Ergebnis: etwa 5 bis 10 Schritte je Achse. Wer eine andere Teilung fachlich braucht (Kästchen, 1er-Gitter,
+ * Ergebnis: etwa 5 bis 11 Schritte je Achse. Wer eine andere Teilung fachlich braucht (Kästchen, 1er-Gitter,
  * eigene Marken), setzt dtick, tickvals oder nticks; das hat Vorrang. Regel: docs/inhalte.md, „Gitter“. */
 
 const GITTER_SCHRITTE = 7;
-const GITTER_SCHRITTE_SCHMAL = 4; // x-Achse schmaler Diagramme (Handy, zwei nebeneinander): Zahlen brauchen Platz
+const GITTER_SCHRITTE_SCHMAL = 5; // x-Achse schmaler Diagramme (Handy, zwei nebeneinander): Zahlen brauchen Platz
 const GITTER_SCHMAL_PX = 420;
 
 /** Schrittweite, deren Schrittzahl (im Verhältnis) am nächsten an ziel liegt. */
@@ -194,6 +194,27 @@ function gitterAchse(name, range, breite) {
     const schmal = name === "xaxis" && breite > 0 && breite < GITTER_SCHMAL_PX;
     const dtick = gitterSchritt(Math.abs(range[1] - range[0]), schmal ? GITTER_SCHRITTE_SCHMAL : GITTER_SCHRITTE);
     return dtick ? { tickmode: "linear", tick0: 0, dtick } : null;
+}
+
+/** Gitter nachziehen: Achsen ohne festen Bereich und Diagramme, die vor dem Einhängen gezeichnet wurden
+ * (Training) oder ihre Breite ändern (Handy drehen). */
+function gitterBeobachten(plotEl, namen) {
+    plotEl._mcGitterObserver?.disconnect(); // neu gezeichnet: alte Achsenliste gilt nicht mehr
+    if (!namen.length) return;
+    const nachziehen = () => {
+        const aenderung = {};
+        namen.forEach((name) => {
+            const achse = plotEl._fullLayout?.[name];
+            const gitter = achse?.type === "linear" ? gitterAchse(name, achse.range, plotEl.clientWidth) : null;
+            if (!gitter || (achse.tickmode === "linear" && achse.dtick === gitter.dtick)) return;
+            Object.entries(gitter).forEach(([k, v]) => { aenderung[`${name}.${k}`] = v; });
+        });
+        if (Object.keys(aenderung).length) window.Plotly.relayout(plotEl, aenderung);
+    };
+    nachziehen();
+    if (typeof ResizeObserver === "undefined") return;
+    plotEl._mcGitterObserver = new ResizeObserver(() => { if (plotEl.clientWidth) nachziehen(); });
+    plotEl._mcGitterObserver.observe(plotEl);
 }
 
 export function plotlyRender(container, data, layout = {}, config = {}) {
@@ -268,32 +289,21 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
 
     if (el) applyTitleWrap(el, mergedLayout);
 
-    // Gitter: Achsen mit festem Bereich sofort, Achsen ohne Bereich nach dem Zeichnen (dann steht er fest)
-    const offeneAchsen = istFunktionsgraph(data)
+    // Gitter: Achsen mit festem Bereich sofort, der Rest (kein Bereich, Breite noch unbekannt) nach dem Zeichnen
+    const gitterAchsen = istFunktionsgraph(data)
         ? ["xaxis", "yaxis"].filter((name) => gitterOffen(mergedLayout[name])) : [];
-    const breite = el?.clientWidth || 0;
-    const ohneBereich = offeneAchsen.filter((name) => {
-        const gitter = gitterAchse(name, mergedLayout[name].range, breite);
-        if (gitter) Object.assign(mergedLayout[name], gitter);
-        return !gitter;
+    gitterAchsen.forEach((name) => {
+        Object.assign(mergedLayout[name], gitterAchse(name, mergedLayout[name].range, el?.clientWidth || 0));
     });
 
     return window.Plotly.newPlot(el || container, data, mergedLayout, mergedConfig)
-        .then(async (plotEl) => {
-            const nachtrag = {};
-            ohneBereich.forEach((name) => {
-                const achse = plotEl._fullLayout?.[name];
-                const gitter = achse?.type === "linear" ? gitterAchse(name, achse.range, breite) : null;
-                if (gitter) Object.entries(gitter).forEach(([k, v]) => { nachtrag[`${name}.${k}`] = v; });
-            });
-            if (Object.keys(nachtrag).length) await window.Plotly.relayout(plotEl, nachtrag);
-            return plotEl;
-        })
         .then((plotEl) => {
             enableTouchScroll(plotEl);
             observeTitleWrap(plotEl);
             plotEl._mcThemePalette = themePalette();
             plotEl._mcConfig = mergedConfig;
+            // Zuletzt: Palette und Konfiguration müssen ohne Verzögerung stehen (plotsAufPapier färbt danach um)
+            gitterBeobachten(plotEl, gitterAchsen);
             return plotEl;
         });
 }

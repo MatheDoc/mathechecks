@@ -4,7 +4,7 @@
 
 Konzept und Ideensammlung, Stand 2026-12-20. Gebaut sind sieben Prototypen: die Planspiele „Die Bude“ (`planspiele/bude/index.html`), „Velotec führen“ (`planspiele/velotec/index.html`), „Deadstock“ (`planspiele/deadstock/index.html`, seit 2026-12-20, Sichtung offen) und „Außenposten“ (`planspiele/aussenposten/index.html`, seit 2026-12-20, Sichtung offen), seit 2026-12-20 über die Seite Planspiele (`planspiele/`, im Drei-Punkte-Menü) erreichbar, sonst ohne Anbindung an die Plattform (seit 2026-12-20 mit gemeinsamer Kasse und Schlössern im Browser, siehe „Kasse und Aufstieg der Planspiele“), und die Arcade-MVPs „Spurt“, „Revier“ und „Rotstift“, die seit 2026-12-20 über die Spielhalle (`spielhalle/`, im Drei-Punkte-Menü) erreichbar sind, sonst aber ebenfalls ohne Anbindung (kein Login, kein Fortschritt). Was unter **Grundsätze** steht, hat der Autor so festgelegt; alles unter **Ideen** und **Offene Fragen** ist Vorschlag.
 
-- **Kapitelmuster der Planspiele** (Autor, 2026-12-22): `spiele-kapitelmuster.md`. Neue Progression mit Auswahl, Fragen von Personen, Tipp und Beratung, Punkten statt Spielgeld; gilt für neue und umgebaute Kapitel und geht den Regeln hier vor. Prototypen: `docs/prototypen/velotec-preiskampf/`, `docs/prototypen/bude-abendshow/`, `docs/prototypen/aussenposten-funksprueche/`, `docs/prototypen/velotec-patent/`.
+- **Kapitelmuster der Planspiele** (Autor, 2026-12-22): `spiele-kapitelmuster.md`. Neue Progression mit Auswahl, Fragen von Personen, Tipp und Beratung, Punkten statt Spielgeld; gilt für neue und umgebaute Kapitel und geht den Regeln hier vor. Im Spiel „Velotec: Gründerjahre“ (`planspiele/velotec-1/`, seit 2026-12-23): Preiskampf und Das Patent. Prototypen: `docs/prototypen/bude-abendshow/`, `docs/prototypen/aussenposten-funksprueche/`. Für diese Spiele gelten statt „Kasse und Aufstieg der Planspiele“ die Punkte und Schlösser aus dem Kapitelmuster.
 - **Umbau von Velotec** (2026-12-23): `velotec-kapitelplan.md`. Zwei Spiele, neun Kapitel; geht dem Abschnitt „Prototyp: Velotec führen“ vor, der das gebaute alte Spiel beschreibt.
 - Lernformate, Player, Meine Checks: `lernformate.md`.
 - Spiele prüfen (Kriterien, Prüfer ohne Kontext, Berichte): `spiele-pruefen.md`, Skill `/spiel-pruefen`.
@@ -108,6 +108,7 @@ Entschieden und gebaut am 2026-12-20 für Spielhalle und Planspiele (Baustein `a
 | | Ergebnis (mit Konto dauerhaft) | nur Browser | flüchtig |
 |---|---|---|---|
 | Planspiele | Lauf je Kapitel wie in der Kasse (Spiel, Kapitel, Betrag, bestmöglicher Betrag, gemeistert, Zeitpunkt) | `?frei`, gewähltes Spiel | Stand mitten im Kapitel |
+| Planspiele mit Punkten (Kapitelmuster) | Lauf je Kapitel: Punkte, Höchstpunktzahl, Auswahl, Checks, Zeitpunkt | `?frei`, gewähltes Spiel, letzter Fall je Kapitel | Stand mitten im Kapitel |
 | Spurt | je Lauf: Stoff, Strecke, Treffer je Check | `gesehen` | laufende Partie |
 | Revier | je Partie: Stoff, Endstand, Treffer je Check und Einsatz | `gesehen`, `verlauf` (Rivalin), `ton` | laufende Partie |
 | Rotstift | je Stapel: Stoff, Punkte, vier Felder, Treffer je Check | `gesehen`, `ton` | laufender Stapel |

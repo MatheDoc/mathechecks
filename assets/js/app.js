@@ -1,14 +1,14 @@
-import { initTrainingModule } from "./modules/training.js?v=20261223-gitter";
+import { initTrainingModule } from "./modules/training.js?v=20261223-gitter2";
 import { initRecallModule } from "./modules/recall.js?v=20261221-blatt";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261223-gitter";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261223-gitter2";
 import { initTestModule } from "./modules/test.js?v=20261221-blatt";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261223-gitter";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261223-gitter2";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261221-blatt";
-import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261223-gitter";
+import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261223-gitter2";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
-import { initWarmupModule } from "./modules/warmup.js?v=20261223-gitter";
+import { initWarmupModule } from "./modules/warmup.js?v=20261223-gitter2";
 import { initVideoModule } from "./modules/video.js?v=20261221-blatt";
-import "./modules/ui/tool-panel.js?v=20261223-gitter"; // Werkzeugleiste aller Modulseiten
+import "./modules/ui/tool-panel.js?v=20261223-gitter2"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";

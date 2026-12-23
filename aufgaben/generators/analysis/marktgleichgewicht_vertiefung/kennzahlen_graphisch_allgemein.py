@@ -1,7 +1,7 @@
 import random
 
 from aufgaben.generators.analysis.marktgleichgewicht_szenarien import szenario_folge
-from aufgaben.core.tolerances import axis_tick_step, graph_read_tolerance_from_span, nice_axis_max
+from aufgaben.core.tolerances import graph_read_tolerance_from_span, nice_axis_max
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.marktgleichgewicht_vertiefung.shared import (

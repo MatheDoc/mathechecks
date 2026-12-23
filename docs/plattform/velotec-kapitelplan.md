@@ -9,8 +9,8 @@ OF = `analysis__ganzrationale-oekonomische-funktionen__NN`, EK = `analysis__ertr
 | Spiel | Stufe | Kapitel | Entscheidung 1 | Ereignis → Entscheidung 2 | Checks |
 |---|---|---|---|---|---|
 | **1** (ohne Integralrechnung) | Werkstatt | Lehrjahr | Stückzahl aus Erlös- und Kostenkurve ablesen | nur noch das Blatt mit Grenz- und Stückkosten → ein Kunde zahlt einen Sonderpreis: wie viele zusätzlich zum festen Auftrag, oder keinen? | OF 02, 03; EK 03 |
-| | | Preiskampf (Prototyp fertig) | Stückzahl oder Stillstand | Miete oder Material teurer → Mindestpreis vor dem Umschlag | OF 04; EK 04 |
-| | Betrieb | Das Patent (Prototyp fertig) | Preis setzen | Miete, Material oder Nachfrage ändert sich → neuer Preis, oder bleibt er? | OF 01, 04, 05 |
+| | | Preiskampf (im Spiel) | Stückzahl oder Stillstand | Miete oder Material teurer → Mindestpreis vor dem Umschlag | OF 04; EK 04 |
+| | Betrieb | Das Patent (im Spiel) | Preis setzen | Miete, Material oder Nachfrage ändert sich → neuer Preis, oder bleibt er? | OF 01, 04, 05 |
 | | | Aluminium | Bis zu welchem Aluminiumpreis selbst fertigen? Lauf über zwölf Wochen | ein Konkurrent unterbietet → wie weit modernisieren, oder gar nicht? | OF 06; EK 06 |
 | **2** (mit Integralrechnung ab Kapitel 2) | Fabrik | Markteinführung | Sonderschicht terminieren, nur mit dem Graphen von $a'$ | Terme liegen vor → Kapazität der Linie | PLZ 01, 02, 03 |
 | | | Die letzte Auflage | Kupplungen für die ersten Monate, am Graphen geschätzt | Zulieferer steigt aus → Schlussauflage berechnen | PLZ 04, 05 |
@@ -49,16 +49,16 @@ Sie sollen vorkommen (Autor). Ein Integralwerkzeug und ein numerischer Gleichung
 | Marktgleichgewicht | ablesen, oder beide Funktionen mit demselben Exponenten ($e^{-kx}$ zusammenfassen, dann $\ln$) |
 
 - **Sonderedition, Entscheidung 2:** Preis-Nachfrage-Funktion immer quadratisch (Autor). Mit $e$-Funktion bliebe nach dem Ableiten von $x\cdot(p_N(x)-p_G)$ eine Konstante neben dem $e$-Term stehen, das Nullprodukt hilft dann nicht. Bei der Pauschale (Entscheidung 1, anderer Markt) darf sie vorkommen.
-- Der Polynomrechner bis Grad 3 steht in `docs/prototypen/velotec-gemeinsam/` (`rechner` in `werkzeug.js`). Der Taschenrechner im Baustein (`Kern.rechne`) kennt $e$ und $\ln$ noch nicht.
+- Der Polynomrechner bis Grad 3 steht in `planspiele/velotec-gemeinsam/` (`rechner` in `werkzeug.js`). Der Taschenrechner im Baustein (`Kern.rechne`) kennt $e$ und $\ln$ noch nicht.
 
 ## Reihenfolge
 
-1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`docs/prototypen/velotec-patent/`), vom Autor gesichtet. Gemeinsame Teile mit dem Preiskampf liegen in `docs/prototypen/velotec-gemeinsam/`.
-2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`, zuerst mit Preiskampf und Patent (freigegeben am 2026-12-23, Auftrag in `spielrahmen-auftrag.md`; vorher war der Umzug nach Lehrjahr und Aluminium geplant). Einzelheiten: `spiele-kapitelmuster.md`, „Umstellung der Planspiele“.
-3. Lehrjahr und Aluminium direkt dort, damit ist Spiel 1 vollständig.
+1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`planspiele/velotec-1/patent/`), vom Autor gesichtet. Gemeinsame Teile mit dem Preiskampf liegen in `planspiele/velotec-gemeinsam/`.
+2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`: gebaut am 2026-12-23 mit Preiskampf und Patent (`planspiele/velotec-1/`), Sichtung offen.
+3. Nächster Schritt: Lehrjahr, danach Aluminium, beide direkt dort (Anleitung in `planspiele/kapitel-baustein/README.md`), damit ist Spiel 1 vollständig.
 4. Spiel 2.
 
 ## Offen
 
-- Namen der Spiele. Vorschlag: „Velotec: Gründerjahre“ und „Velotec: Großserie“, ohne Nummern, damit niemand glaubt, erst Teil 1 spielen zu müssen.
+- Namen der Spiele (auf der Website steht vorläufig „Velotec: Gründerjahre“). Vorschlag: „Velotec: Gründerjahre“ und „Velotec: Großserie“, ohne Nummern, damit niemand glaubt, erst Teil 1 spielen zu müssen.
 - Falls gekürzt werden soll: zuerst Kunststoff (dann fehlt MGV 06).

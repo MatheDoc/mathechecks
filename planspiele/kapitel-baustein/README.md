@@ -1,29 +1,46 @@
 # Baustein für Planspiel-Kapitel
 
-Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen vier Prototypen, die zugleich Vorlagen sind:
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen vier Kapitel, die zugleich Vorlagen sind: zwei im Planspiel `velotec-1/`, zwei als Prototypen ohne Planspiel.
 
 | Kapitel | Ansehen für |
 |---|---|
-| `velotec-preiskampf/` | Kurven, Taschenrechner mit x, Tabelle mit mehreren Größen im Bericht |
-| `velotec-patent/` | Entscheidung mit Rat, der in die Irre führt, Figuren und Diagramm nebeneinander im Lauf, Gegenrechnung in Python |
-| `bude-abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
-| `aussenposten-funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`) |
+| `planspiele/velotec-1/preiskampf/` | Kurven, Taschenrechner mit x, Tabelle mit mehreren Größen im Bericht |
+| `planspiele/velotec-1/patent/` | Entscheidung mit Rat, der in die Irre führt, Figuren und Diagramm nebeneinander im Lauf, Gegenrechnung in Python |
+| `docs/prototypen/bude-abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
+| `docs/prototypen/aussenposten-funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`) |
 
-Die Velotec-Kapitel teilen sich `velotec-gemeinsam/`: Kostenfunktion und Gleichungen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), Aussehen (`velotec.css`).
+Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion und Gleichungen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), Aussehen (`velotec.css`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
 | Datei | Inhalt |
 |---|---|
 | `kern.js` | `Kern`: Zufall, Zahlen, Taschenrechner, Punkte, Rückmeldung. Ohne Browser nutzbar. |
-| `kapitel.js` | `Kapitel`: Startseite, Fragen, Entscheidungen, Lauf, Bericht, Bilanz, Punktestand, Avatare |
+| `kapitel.js` | `Kapitel`: Auswahl, Fragen, Entscheidungen, Lauf, Bericht, Bilanz, Punktestand, Avatare |
+| `spiel.js` | `Spiel`: Rahmen eines Planspiels mit Startseite, Schlössern und Punktestand; gibt den Kapiteln ihren Stand und die Wege weiter |
 | `kapitel.css` | Gerüst und Bausteine, ohne Farben |
 | `pruefe.js` | gemeinsamer Teil der Logikprüfungen (Deno) |
 | `pruefe_bild.py`, `pruefe_bild.html` | spielt Kapitel in Edge durch und misst jeden Bildschirm |
+| `pruefe_spiel.html` | prüft den Rahmen eines Planspiels, Aufruf über `pruefe_bild.py --spiel` |
+
+## Ein Planspiel aus Kapiteln
+
+Vorbild ist `planspiele/velotec-1/`. Ein Spiel bringt nur mit:
+
+- **`plan.js`:** `const SPIEL = Spiel({ … })` mit `key` (Ordnername, Kennung im Speicher), `marke` (Kopfzeile), `titel`, `gebiet`, `guthaben`, `text`, `stufen` (`name`, `thema`, `kapitel`) und `checks` (Texte der Links ins Training je `check_id`). Ein Kapitel hat `key` (zugleich sein Ordner), `title`, `kurz` und `checks`. Mit `folgt: true` ist es nur angekündigt: Es steht auf der Startseite, zählt nicht zur Kette und sperrt nichts. Kennungen aus Kleinbuchstaben, Ziffern und Bindestrichen, höchstens 30 Zeichen; sie ändern sich nie.
+- **`index.html`:** die Startseite. Setzt die Farben, lädt `spielstand.js`, `kasse.js`, `kern.js`, `kapitel.js`, `spiel.js`, `plan.js` und ruft `SPIEL.startseite({ kulisse, bilder })` auf. `bilder` zeichnet je Kapitel die Karte.
+- **je Kapitel ein Ordner** wie unten beschrieben. Bilder, die auch die Startseite braucht, stehen im Kapitel in `bilder.js`.
+
+Ein Kapitel ans Spiel anschließen: dieselben Skripte vor `logik.js` laden und `Kapitel.starte` statt `schluessel` und `guthaben` die Angabe `spiel: SPIEL.kapitel('<key>')` geben. `texte.marke`, `texte.kapitel` und `texte.start.ueber` kommen dann aus dem Plan. Das Übrige macht der Rahmen:
+
+- **Schloss:** Ein gesperrtes Kapitel führt zur Startseite. Vorher wird der Abgleich mit dem Konto abgewartet (höchstens 6 s), damit ein neues Gerät niemanden aussperrt. Sprungmarken (`#schritt=n`) und `?frei` umgehen das.
+- **Melden:** genau einmal, wenn die Bilanz erscheint, über `Kasse.punkte` (`planspiele/README.md`). Abgebrochene Durchgänge und Sprungmarken melden nichts.
+- **Punkte oben rechts:** im ersten Durchgang der Stand im Spiel (Startguthaben, beste Ergebnisse der anderen Kapitel, dieser Durchgang). Bei einer Wiederholung zählt nur ein besseres Ergebnis, dann steht dort der Durchgang neben dem bisher besten.
+- **Bilanz:** weiter zum nächsten Kapitel, zur Übersicht, andere Auswahl, noch einmal. Links ins Training zu den Checks des Kapitels, wenn eine Frage nicht allein gelöst wurde oder eine Entscheidung daneben lag.
 
 ## Neues Kapitel anlegen
 
-1. Ordner neben `kapitel-baustein/` anlegen, darin `logik.js` und `index.html` wie unten. Das Beispiel läuft so, wie es hier steht.
+1. Ordner im Spiel anlegen, darin `logik.js` und `index.html` wie unten. Das Beispiel läuft als Prototyp ohne Planspiel, wenn sein Ordner neben `kapitel-baustein/` liegt.
 2. Zahlenziehung, Fragen und Wertung in `logik.js` fertigstellen und mit `pruefe_logik.js` prüfen, erst danach die Oberfläche bauen.
 3. `pruefe_bild.py` laufen lassen und von jedem Bildschirmtyp eine Aufnahme ansehen.
 4. Kurze `README.md` im Kapitel: Ablauf, Fälle, Wertung, Besonderheiten.
@@ -139,8 +156,9 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 | Angabe | Bedeutung |
 |---|---|
-| `schluessel`, `guthaben` | Schlüssel im `localStorage` und Startpunkte, je Kapitel eigene. Gespeichert werden der letzte Fall und das beste Ergebnis je Auswahl. |
-| `logik`, `auswahl` | Objekt aus `logik.js`; drei Karten der Startseite mit `key`, `name`, `unter`, `text` |
+| `spiel` | `SPIEL.kapitel('<key>')`, siehe „Ein Planspiel aus Kapiteln“. Im Browser bleibt daneben nur der letzte Fall (`planspiel-<spiel>-<key>`). |
+| `schluessel`, `guthaben` | nur ohne `spiel`: Schlüssel im `localStorage` und Startpunkte. Gespeichert werden der letzte Fall und das beste Ergebnis je Auswahl. |
+| `logik`, `auswahl` | Objekt aus `logik.js`; drei Karten der Auswahl mit `key`, `name`, `unter`, `text` |
 | `ablauf` | Nummern der Fragen und Entscheidungen, etwa `[0, 1, 2, 3, 4, menge, 5, 6, 7, vertrag]` |
 | `texte`, `leute` | wie im Beispiel. Avatar: Haut, Haar, Kleidung, Merkmal, auf Wunsch `'lang'`. Merkmale: `brille`, `kappe`, `locken`, `bart`, `kette`, `krawatte`, `dutt`, `kragen`, `helm`, `funk` |
 | `bild(x, W, H, m)`, `kulisse(c, W, H, t)` | zeichnen Auswahlkarte und Hintergrund (`t` in Sekunden) |
@@ -171,10 +189,11 @@ Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt 
 ## Prüfen
 
 - **Logik:** `pruefe_logik.js` im Kapitel lädt mit `lade(import.meta.url)` aus `pruefe.js` den Kern und die eigene Logik (weitere Skripte als zusätzliche Angaben), Vorlage in den Prototypen. Aufruf: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json`. Die Sollwerte danach in Python gegenrechnen.
-- **Oberfläche:** `python kapitel-baustein/pruefe_bild.py [ordner …]` (aus `docs/prototypen/`) spielt jeden Fall mindestens zweimal, einmal alles richtig (ab der ersten Frage mit gefüllten Rechnern), einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Ein einzelnes Kapitel verteilt sich auf drei Fenster. Ohne Ordner laufen alle Kapitel gleichzeitig, je eines pro Fenster.
-- **Aufnahmen:** `python kapitel-baustein/pruefe_bild.py --bilder ziel ordner`
+- **Oberfläche**, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py [ordner …]`, etwa `planspiele/velotec-1/patent`. Spielt jeden Fall mindestens zweimal, einmal alles richtig (ab der ersten Frage mit gefüllten Rechnern), einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Ohne Ordner laufen alle Kapitel. Jedes ist auf drei Aufträge verteilt, höchstens drei Fenster sind zugleich offen.
+- **Rahmen:** `python planspiele/kapitel-baustein/pruefe_bild.py --spiel planspiele/velotec-1` prüft Startseite (leer, teilweise, abgeschlossen, im Minus), Schlösser, Umleitung, Punktestand, Wiederholungen, Links und dass jede Bilanz genau eine Zeile ergibt. Dauert etwa 20 Sekunden.
+- **Aufnahmen:** `python planspiele/kapitel-baustein/pruefe_bild.py --bilder ziel ordner`
 - **Einzelne Stelle:** `index.html?seed=7&wahl=<key>&<merkmal>=<wert>#schritt=5`. Merkmale sind die Namen aus `FAELLE`. Schritte zählen ab 0, eine Entscheidung und ihr Lauf sind je einer. `&fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht, `&gelesen` überspringt die Meldung.
 
 ## Noch nicht enthalten
 
-Anbindung an `planspiele/kasse.js` und Schlösser, bessere Avatare und Kulissen. Die Planspiele unter `planspiele/` nutzen den Baustein noch nicht.
+Bessere Avatare und Kulissen. Bude, Deadstock, Außenposten und das alte Velotec laufen noch ohne den Baustein.

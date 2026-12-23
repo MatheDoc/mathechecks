@@ -19,7 +19,7 @@ Danach wird der gemeinsame Baustein aus allen drei Prototypen herausgelöst, ers
 
 1. `docs/plattform/spiele-kapitelmuster.md`, auch der Abschnitt „Erfahrungen aus den Prototypen“
 2. `docs/prototypen/bude-abendshow/`: README, `logik.js`, `index.html`. Beste technische Vorlage: neuester Stand, dreispaltiger Bericht, feste Laufzeiten, Prüfskripte in JavaScript und Python
-3. `docs/prototypen/velotec-preiskampf/README.md` zum Vergleich
+3. `planspiele/velotec-1/preiskampf/README.md` zum Vergleich
 4. `planspiele/aussenposten/index.html`: `welt`, `rundeNachbestellung`, `baueFunk`, `linie`, Rechenwerk (`rechenwerk`, exakte Brüche), `matHtml`, Kulisse der Mondwerft; `planspiele/aussenposten/README.md` als Landkarte
 5. `lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/skript.md` (Schreibweisen), Checks 1 bis 3 in `_data/checks.json`
 

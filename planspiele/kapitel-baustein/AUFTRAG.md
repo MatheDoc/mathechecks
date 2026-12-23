@@ -9,7 +9,7 @@ Was die drei Prototypen gemeinsam haben, steht einmal in diesem Ordner. Ein neue
 ## Zuerst lesen
 
 1. `docs/plattform/spiele-kapitelmuster.md` (Regeln, Erfahrungen)
-2. README, `logik.js` und `index.html` in `docs/prototypen/velotec-preiskampf/`, `bude-abendshow/`, `aussenposten-funksprueche/`
+2. README, `logik.js` und `index.html` in `planspiele/velotec-1/preiskampf/`, `bude-abendshow/`, `aussenposten-funksprueche/`
 3. `planspiele/README.md`, Abschnitt „Kasse und Aufstieg“, nur damit die spätere Anbindung nicht verbaut wird
 
 ## Befund (Vergleich der Funktionen am 2026-12-23)

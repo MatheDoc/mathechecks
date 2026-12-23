@@ -1,0 +1,73 @@
+<!DOCTYPE html><meta charset="utf-8"><body><script>
+/* Prüft den Rahmen eines Planspiels (spiel.js, kasse.js): Startseite, Schlösser, Punktestand, Speichern. Aufruf durch pruefe_bild.py --spiel ordner.
+   Die Kapitel werden über ihre Oberfläche gespielt, Fragen gekauft oder richtig beantwortet. */
+const Q = new URLSearchParams(location.search), spiel = Q.get('kapitel'), R = { gut: 0, max: 0, fehler: [] };
+const warte = ms => new Promise(r => setTimeout(r, ms)), ok = (b, t) => { if (b) R.gut++; else R.fehler.push(t); }, gleich = (a, b, t) => ok(a === b, `${t}: ${a} statt ${b}`);
+let fertig = false; const melde = () => { if (!fertig) { fertig = true; fetch(`/fertig?${spiel}/0`, { method: 'POST', body: JSON.stringify(R) }); } };
+let wo = ''; setTimeout(() => { if (!fertig) R.fehler.push('Zeitlimit, zuletzt: ' + wo); melde(); }, 60000);
+(async () => {
+  let w, d, f;
+  /* jede Seite in einem frischen Rahmen; da(): ist sie fertig gezeichnet? */
+  async function lade(pfad, da = () => d.querySelector('#app > *')) {
+    wo = pfad; if (f) f.remove(); f = document.createElement('iframe'); f.style.cssText = 'width:1366px;height:768px;border:0'; f.src = `/${spiel}/${pfad}`; document.body.append(f);
+    for (let i = 0; i < 200; i++) { await warte(40); w = f.contentWindow; d = f.contentDocument; if (d && d.readyState === 'complete' && da()) break; }
+    w.confirm = () => true; w.onerror = m => { R.fehler.push(pfad + ': ' + m); }; return w;
+  }
+  const hier = () => w.location.pathname.replace(`/${spiel}/`, ''), text = q => { const e = d.querySelector(q); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  const miss = n => { const h = d.documentElement.scrollHeight; R.max = Math.max(R.max, h); ok(h <= 768, `${n}: ${h} px hoch`); ok(d.documentElement.scrollWidth <= 1366, n + ': zu breit'); ok(!/undefined|NaN|\[object/.test(d.body.innerText), n + ': Text'); };
+  const zeilen = () => (JSON.parse(localStorage.getItem('mathechecks.spielstand.v1')) || { zeilen: [] }).zeilen, zahl = v => w.eval('Kern').zahl(v, 0).replace(/\s/g, ' '), klick = q => { const e = d.querySelector(q); if (!e) throw new Error('fehlt: ' + q); e.click(); };
+  const start = async n => { await lade('index.html'); miss('Startseite ' + n); };
+  const karte = k => d.querySelector(`[data-kapitel="${k.key}"]`), offen = k => karte(k).matches('a');
+  const trage = v => [v].flat().forEach((x, j) => { const e = d.getElementById('ein-' + j); e.value = String(x).replace('.', ','); e.dispatchEvent(new w.Event('input', { bubbles: true })); });
+  /* spielt das geladene Kapitel ab der Auswahl bis zur Bilanz, gibt die Punkte zurück */
+  async function spiele(nr, gut, bis) {
+    const K = w.eval('Kapitel'), runde = v => [v].flat().map(x => Math.round(x * 100) / 100); d.querySelectorAll('[data-act=start]')[nr].click();
+    for (let n = 0; n < 60; n++) {
+      if (d.querySelector('[data-act=gelesen]')) klick('[data-act=gelesen]');
+      const { typ, e } = K.schritt; if (n === bis) return null; if (typ === 'bilanz') { miss('Bilanz'); return K.S.log.reduce((a, l) => a + l.punkte, 0); }
+      if (typ === 'entscheidung') { trage(e[gut ? 'beste' : 'schlecht'](K.S.s)); klick('[data-act=los]'); continue; }
+      if (typ === 'frage') { if (gut) { trage(runde(K.frageJetzt().soll)); klick('[data-act=antwort]'); } else { klick('[data-act=tipp]'); klick('[data-act=kauf]'); } }
+      klick('#weiter');
+    }
+    throw new Error('keine Bilanz');
+  }
+  try {
+    localStorage.clear(); await start('leer'); const S = w.eval('SPIEL'), { folge, plan } = S, G = plan.guthaben, beste = {}, stand = () => Object.values(beste).reduce((a, b) => a + b, G);
+    const pruefeStart = n => { gleich(text('#stand'), zahl(stand()), n + ', Stand'); folge.forEach((k, i) => ok(offen(k) === (!i || folge[i - 1].key in beste || k.key in beste), n + ', Schloss ' + k.key));
+      ok(text('.ps-fortschritt').startsWith(`${Object.keys(beste).length} von ${folge.length} `), n + ', Fortschritt'); d.querySelectorAll('.modell.zu a, a.modell[href=""]').forEach(() => ok(false, n + ', Link in gesperrter Karte')); };
+    pruefeStart('leer');
+    const angekuendigt = plan.stufen.flatMap(s => s.kapitel).filter(k => k.folgt); angekuendigt.forEach(k => ok(!offen(k) && /folgt/.test(karte(k).textContent), 'angekündigt: ' + k.key));
+    /* gesperrtes Kapitel über seine Adresse, dann Sprungmarke und ?frei */
+    for (const k of folge.slice(1)) {
+      await lade(`${k.key}/index.html?fast`, () => w.location.pathname.endsWith(spiel + '/index.html') && d.querySelector('.stufen')); gleich(hier(), 'index.html', 'gesperrt führt zur Übersicht, ' + k.key);
+      await lade(`${k.key}/index.html?fast#schritt=0`); ok(d.querySelector('.top'), 'Sprungmarke umgeht das Schloss, ' + k.key);
+    }
+    for (const k of folge) { await lade(`${k.key}/index.html?fast&falsch#schritt=99`); ok(/Dieser Durchgang zählt nicht/.test(text('.stack')), 'Bilanz der Sprungmarke, ' + k.key); }
+    await lade('index.html?frei'); ok(folge.every(offen), '?frei öffnet alles'); await lade('index.html?frei=0'); pruefeStart('nach ?frei=0');
+    gleich(zeilen().length, 0, 'Sprungmarken und ?frei melden nichts');
+    /* der Reihe nach: Abbruch, schlechtes Ergebnis, Neuladen, besseres und wieder schlechteres Ergebnis mit anderer Auswahl */
+    let n = 0;
+    for (const [i, k] of folge.entries()) {
+      await lade(`${k.key}/index.html?fast`); miss('Auswahl'); ok(text('.modelle + p').includes(i ? `Dein Stand: ${zahl(stand())} Punkte` : `startest mit ${G} Punkten`), 'Satz auf der Auswahl, ' + text('.modelle + p'));
+      await spiele(0, true, 4); gleich(text('.punkte b').replace(/\D/g, '') > '', true, 'Punkte im Kapitel'); klick('[data-act=ende]'); gleich(zeilen().length, n, 'Abbruch meldet nichts');
+      beste[k.key] = await spiele(0, false); n++; ok(beste[k.key] < 0, 'schlechtes Ergebnis ist negativ: ' + beste[k.key]); gleich(zeilen().length, n, 'eine Bilanz, eine Zeile'); w.eval('Kapitel').render(); w.dispatchEvent(new w.Event('resize')); gleich(zeilen().length, n, 'neu gezeichnet, keine weitere Zeile');
+      const z = zeilen()[n - 1]; ok(z.format === 'planspiel:' + plan.key && z.unit === k.key && z.result.punkte === beste[k.key] && z.checks.length === k.checks.length, 'Zeile: ' + JSON.stringify(z));
+      ok(/^[a-z0-9-]{1,30}:[a-z0-9-]{1,30}$/.test(z.format) && /^[a-z0-9-]{1,40}$/.test(z.unit), 'Kennungen passen zur Datenbank'); gleich(text('.punkte b'), zahl(stand()), 'Kopfzeile in der Bilanz'); ok(text('.stack').includes(`Dein Stand: ${zahl(stand())}`), 'Stand in der Bilanz');
+      const L = [...d.querySelectorAll('.ueben a')]; gleich(L.length, k.checks.length, 'Links ins Training'); ok(L.every(a => a.target === '_blank'), 'Links in neuem Tab');
+      const folgt = folge[i + 1], hin = d.querySelector('#weiter'); gleich(hin.getAttribute('href'), folgt ? `../${folgt.key}/index.html` : '../index.html', 'Knopf Weiter'); if (folgt) { ok(d.querySelector('.stack a.ghost[href="../index.html"]'), 'Knopf Übersicht'); }
+      await start('nach schlechtem Ergebnis'); pruefeStart('nach schlechtem Ergebnis, ' + k.key);
+      await lade(`${k.key}/index.html?fast`); miss('Auswahl mit Ergebnis'); gleich(d.querySelectorAll('.modell .best').length, 1, 'bestes Ergebnis an einer Karte');
+      const gut = await spiele(1, true); n++; beste[k.key] = gut; ok(!d.querySelector('.ueben'), 'alles allein gelöst, keine Links'); ok(text('.stack').includes(`Dein Stand: ${zahl(stand())}`), 'Stand nach besserem Ergebnis');
+      klick('[data-act=start]'); klick('[data-act=ende]'); await spiele(2, false); n++; ok(text('.stack').includes(`Dein Stand: ${zahl(stand())}, denn es zählt dein bestes Ergebnis`), 'schlechterer Durchgang zählt nicht'); gleich(zeilen().length, n, 'Zeilen nach drei Durchgängen');
+      await start('nach gutem Ergebnis'); pruefeStart('nach gutem Ergebnis, ' + k.key); ok(karte(k).textContent.includes(`${zahl(gut)} von ${zahl(gut)}`), 'bestes Ergebnis auf der Karte');
+    }
+    pruefeStart('alles abgeschlossen');
+    /* Minusstand: genug schlechte Ergebnisse, um unter 0 zu kommen */
+    localStorage.clear(); await lade('index.html'); folge.forEach((k, i) => { beste[k.key] = -700 - i; w.eval('Kasse').punkte.melde({ spiel: plan.key, key: k.key, checks: k.checks, punkte: beste[k.key], max: 750, wahl: 'x' }); }); await start('im Minus'); pruefeStart('im Minus'); ok(text('#stand').startsWith('−'), 'Minus steht da');
+    /* ein später davor eingefügtes Kapitel schließt nichts wieder */
+    localStorage.clear(); await lade('index.html'); const l = folge[folge.length - 1]; w.eval('Kasse').punkte.melde({ spiel: plan.key, key: l.key, checks: [], punkte: 100, max: 750, wahl: 'x' }); await lade('index.html'); ok(offen(l), 'abgeschlossen bleibt offen');
+    localStorage.clear();
+  } catch (e) { R.fehler.push(String(e.stack || e)); }
+  melde();
+})();
+</script>
