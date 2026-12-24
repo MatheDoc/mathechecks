@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Die Wahrscheinlichkeit für einen defekten Halbleiter beträgt 58 %. Die Standardabweichung beträgt $\\sigma = 8{,}3322$.",
+    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. $X$ zählt die defekten Halbleiter und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 58 %, die Standardabweichung $\\sigma = 8{,}3322$.",
     "fragen": [
       "Bestimme, wie viele defekte Halbleiter im Durchschnitt zu erwarten sind.",
       "Bestimme, wie viele Halbleiter insgesamt betrachtet werden (als ganze Zahl)."
@@ -11,7 +11,7 @@
     ]
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Im Durchschnitt sind 95,46 Passagiere ohne gültigen Fahrschein zu erwarten. Die Standardabweichung beträgt $\\sigma = 7{,}3765$.",
+    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. $X$ zählt die Passagiere ohne gültigen Fahrschein und ist binomialverteilt. Im Durchschnitt sind 95,46 zu erwarten, die Standardabweichung beträgt $\\sigma = 7{,}3765$.",
     "fragen": [
       "Bestimme, wie viele Passagiere insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein (in % auf eine ganze Zahl gerundet)."
@@ -22,7 +22,7 @@
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Die Wahrscheinlichkeit für eine Bestellung mit Streuseln beträgt 37 %. Die Standardabweichung beträgt $\\sigma = 7{,}9626$.",
+    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. $X$ zählt die Bestellungen mit Streuseln und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 37 %, die Standardabweichung $\\sigma = 7{,}9626$.",
     "fragen": [
       "Bestimme, wie viele Bestellungen mit Streuseln im Durchschnitt zu erwarten sind.",
       "Bestimme, wie viele Bestellungen insgesamt betrachtet werden (als ganze Zahl)."
@@ -33,7 +33,7 @@
     ]
   },
   {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. Im Durchschnitt sind 89,70 Treffer zu erwarten. Die Standardabweichung beträgt $\\sigma = 5{,}6031$.",
+    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. $X$ zählt die Treffer und ist binomialverteilt. Im Durchschnitt sind 89,70 zu erwarten, die Standardabweichung beträgt $\\sigma = 5{,}6031$.",
     "fragen": [
       "Bestimme, wie viele Freiwürfe insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für einen Treffer (in % auf eine ganze Zahl gerundet)."
@@ -44,7 +44,7 @@
     ]
   },
   {
-    "einleitung": "Eine Personalabteilung wertet Eignungstests von Bewerbern aus. Die Wahrscheinlichkeit für einen erfolgreichen Bewerber beträgt 20 %. Die Standardabweichung beträgt $\\sigma = 6{,}4374$.",
+    "einleitung": "Eine Personalabteilung wertet Eignungstests von Bewerbern aus. $X$ zählt die erfolgreichen Bewerber und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 20 %, die Standardabweichung $\\sigma = 6{,}4374$.",
     "fragen": [
       "Bestimme den Erwartungswert $\\mu$.",
       "Bestimme, wie viele Bewerber insgesamt betrachtet werden (als ganze Zahl)."
@@ -55,7 +55,7 @@
     ]
   },
   {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. Für die betrachtete Binomialverteilung gelten $\\mu = 105{,}75$ und $\\sigma = 7{,}4865$.",
+    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. $X$ zählt die nicht bestandenen Prüfungen und ist binomialverteilt mit $\\mu = 105{,}75$ und $\\sigma = 7{,}4865$.",
     "fragen": [
       "Bestimme, wie viele Prüfungen insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für eine nicht bestandene Prüfung (in % auf eine ganze Zahl gerundet)."
@@ -66,7 +66,7 @@
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Die Wahrscheinlichkeit für einen gefälschten Turnschuh beträgt 22 %. Die Standardabweichung beträgt $\\sigma = 4{,}6314$.",
+    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. $X$ zählt die gefälschten Turnschuhe und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 22 %, die Standardabweichung $\\sigma = 4{,}6314$.",
     "fragen": [
       "Bestimme den Erwartungswert $\\mu$.",
       "Bestimme, wie viele Turnschuhe insgesamt betrachtet werden (als ganze Zahl)."
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Im Durchschnitt sind 56,00 Fehlschüsse zu erwarten. Die Standardabweichung beträgt $\\sigma = 6{,}6933$.",
+    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. $X$ zählt die Fehlschüsse und ist binomialverteilt. Im Durchschnitt sind 56,00 zu erwarten, die Standardabweichung beträgt $\\sigma = 6{,}6933$.",
     "fragen": [
       "Bestimme, wie viele Torschüsse insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für einen Fehlschuss (in % auf eine ganze Zahl gerundet)."
@@ -88,7 +88,7 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Im betrachteten Modell beträgt die Wahrscheinlichkeit für eine zufriedene Person 27 %. Die Standardabweichung beträgt $\\sigma = 5{,}4915$.",
+    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. $X$ zählt die zufriedenen Mitarbeitenden und ist binomialverteilt mit $p = 0{,}27$ und $\\sigma = 5{,}4915$.",
     "fragen": [
       "Bestimme den Erwartungswert $\\mu$.",
       "Bestimme, wie viele befragte Mitarbeitende insgesamt betrachtet werden (als ganze Zahl)."
@@ -99,7 +99,7 @@
     ]
   },
   {
-    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Der Erwartungswert liegt bei $\\mu = 34{,}73$, die Standardabweichung bei $\\sigma = 5{,}1713$.",
+    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. $X$ zählt die vegetarischen Bestellungen und ist binomialverteilt. Der Erwartungswert liegt bei $\\mu = 34{,}73$, die Standardabweichung bei $\\sigma = 5{,}1713$.",
     "fragen": [
       "Bestimme, wie viele Bestellungen insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für eine vegetarische Bestellung (in % auf eine ganze Zahl gerundet)."
@@ -110,7 +110,7 @@
     ]
   },
   {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. Die Wahrscheinlichkeit für eine zu trockene Pflanze beträgt 44 %. Die Standardabweichung beträgt $\\sigma = 8{,}0806$.",
+    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. $X$ zählt die zu trockenen Pflanzen und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 44 %, die Standardabweichung $\\sigma = 8{,}0806$.",
     "fragen": [
       "Bestimme, wie viele zu trockene Pflanzen im Durchschnitt zu erwarten sind.",
       "Bestimme, wie viele Pflanzen insgesamt betrachtet werden (als ganze Zahl)."
@@ -121,7 +121,7 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. Der Erwartungswert liegt bei $\\mu = 123{,}95$, die Standardabweichung bei $\\sigma = 6{,}3956$.",
+    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. $X$ zählt die Werkzeuge mit Akku und ist binomialverteilt. Der Erwartungswert liegt bei $\\mu = 123{,}95$, die Standardabweichung bei $\\sigma = 6{,}3956$.",
     "fragen": [
       "Bestimme, wie viele Werkzeuge insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für ein Werkzeug mit Akku (in % auf eine ganze Zahl gerundet)."
@@ -132,7 +132,7 @@
     ]
   },
   {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Im betrachteten Modell beträgt die Wahrscheinlichkeit für einen Computer ohne ausreichenden Virenschutz 61 %. Die Standardabweichung beträgt $\\sigma = 6{,}7232$.",
+    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. $X$ zählt die Computer ohne ausreichenden Virenschutz und ist binomialverteilt mit $p = 0{,}61$ und $\\sigma = 6{,}7232$.",
     "fragen": [
       "Bestimme, wie viele Computer ohne ausreichenden Virenschutz im Durchschnitt zu erwarten sind.",
       "Bestimme, wie viele Computer insgesamt betrachtet werden (als ganze Zahl)."
@@ -143,7 +143,7 @@
     ]
   },
   {
-    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. Für die betrachtete Binomialverteilung gelten $\\mu = 70{,}50$ und $\\sigma = 7{,}0250$.",
+    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. $X$ zählt die Krüge mit Kratzern und ist binomialverteilt mit $\\mu = 70{,}50$ und $\\sigma = 7{,}0250$.",
     "fragen": [
       "Bestimme, wie viele Krüge insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für einen Krug mit Kratzer (in % auf eine ganze Zahl gerundet)."
@@ -154,7 +154,7 @@
     ]
   },
   {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. Die Wahrscheinlichkeit für eine angeklickte Empfehlung beträgt 73 %. Die Standardabweichung beträgt $\\sigma = 5{,}2342$.",
+    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. $X$ zählt die angeklickten Empfehlungen und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 73 %, die Standardabweichung $\\sigma = 5{,}2342$.",
     "fragen": [
       "Bestimme, wie viele angeklickte Empfehlungen im Durchschnitt zu erwarten sind.",
       "Bestimme, wie viele angezeigte Empfehlungen insgesamt betrachtet werden (als ganze Zahl)."
@@ -165,7 +165,7 @@
     ]
   },
   {
-    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. Für die betrachtete Binomialverteilung gelten $\\mu = 150{,}28$ und $\\sigma = 8{,}4932$.",
+    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. $X$ zählt die Pakete mit Gutschein und ist binomialverteilt mit $\\mu = 150{,}28$ und $\\sigma = 8{,}4932$.",
     "fragen": [
       "Bestimme, wie viele Pakete insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für ein Paket mit Gutschein (in % auf eine ganze Zahl gerundet)."
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. Im betrachteten Modell beträgt die Wahrscheinlichkeit für eine Seite mit Rechtschreibfehler 74 %. Die Standardabweichung beträgt $\\sigma = 6{,}2803$.",
+    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. $X$ zählt die Seiten mit Rechtschreibfehler und ist binomialverteilt mit $p = 0{,}74$ und $\\sigma = 6{,}2803$.",
     "fragen": [
       "Bestimme den Erwartungswert $\\mu$.",
       "Bestimme, wie viele gedruckte Seiten insgesamt betrachtet werden (als ganze Zahl)."
@@ -187,7 +187,7 @@
     ]
   },
   {
-    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Der Erwartungswert liegt bei $\\mu = 109{,}35$, die Standardabweichung bei $\\sigma = 7{,}7552$.",
+    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. $X$ zählt die auffälligen Wasserproben und ist binomialverteilt. Der Erwartungswert liegt bei $\\mu = 109{,}35$, die Standardabweichung bei $\\sigma = 7{,}7552$.",
     "fragen": [
       "Bestimme, wie viele Wasserproben insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für eine auffällige Wasserprobe (in % auf eine ganze Zahl gerundet)."
@@ -198,7 +198,7 @@
     ]
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Im betrachteten Modell beträgt die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage 68 %. Die Standardabweichung beträgt $\\sigma = 5{,}4799$.",
+    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. $X$ zählt die im Erstkontakt gelösten Anfragen und ist binomialverteilt mit $p = 0{,}68$ und $\\sigma = 5{,}4799$.",
     "fragen": [
       "Bestimme, wie viele im Erstkontakt gelöste Anfragen im Durchschnitt zu erwarten sind.",
       "Bestimme, wie viele Serviceanfragen insgesamt betrachtet werden (als ganze Zahl)."
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. Im Durchschnitt sind 161,33 unvollständige Hausaufgaben zu erwarten. Die Standardabweichung beträgt $\\sigma = 6{,}5999$.",
+    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. $X$ zählt die unvollständigen Hausaufgaben und ist binomialverteilt. Im Durchschnitt sind 161,33 zu erwarten, die Standardabweichung beträgt $\\sigma = 6{,}5999$.",
     "fragen": [
       "Bestimme, wie viele Hausaufgaben insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Wahrscheinlichkeit für eine unvollständige Hausaufgabe (in % auf eine ganze Zahl gerundet)."

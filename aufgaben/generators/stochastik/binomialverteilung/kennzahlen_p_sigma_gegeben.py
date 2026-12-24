@@ -4,7 +4,7 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical, numerical_analysis_calc, numerical_stochastik_calc
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS, probability_intro_variants
+from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS, random_variable_clause
 
 
 def _percent_text(value: float) -> str:
@@ -29,15 +29,15 @@ class BinomialKennzahlenPSigmaGegebenGenerator(TaskGenerator):
             p = rng.choice([x / 100 for x in range(20, 81)])
             mu = n * p
             sigma = math.sqrt(n * p * (1 - p))
-            probability_intros = probability_intro_variants(scenario=scenario, p_text=_percent_text(p))
+            intro = f"{scenario.intro_prefix} {random_variable_clause(scenario)}"
 
             intro_variants = [
                 (
-                    f"{probability_intros[0]} Die Standardabweichung beträgt $\\sigma = {_de(sigma, 4)}$."
+                    f"{intro}. Die Trefferwahrscheinlichkeit beträgt {_percent_text(p)}, "
+                    f"die Standardabweichung $\\sigma = {_de(sigma, 4)}$."
                 ),
                 (
-                    f"{probability_intros[2]} Die Standardabweichung beträgt "
-                    f"$\\sigma = {_de(sigma, 4)}$."
+                    f"{intro} mit $p = {_de(p, 2)}$ und $\\sigma = {_de(sigma, 4)}$."
                 ),
             ]
 

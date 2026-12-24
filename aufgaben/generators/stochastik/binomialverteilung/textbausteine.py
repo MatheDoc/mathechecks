@@ -48,6 +48,13 @@ def probability_intro_variants(
     ]
 
 
+def random_variable_clause(scenario: ScenarioTemplate) -> str:
+    """„X zählt die defekten Halbleiter und ist binomialverteilt“ (ohne Satzende, für „ mit …“ oder „. …“)."""
+    # Nach „die“ steht im Akkusativ Plural dieselbe Form wie im Genitiv Plural („der defekten Halbleiter“).
+    counted = scenario.success_genitive_plural or scenario.success_plural
+    return f"$X$ zählt die {counted} und ist binomialverteilt"
+
+
 def _capitalize(text: str) -> str:
     return text[:1].upper() + text[1:]
 

@@ -4,7 +4,7 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical, numerical_analysis_calc, numerical_stochastik_calc
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS
+from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS, random_variable_clause
 
 
 def _percent_placeholder(value: float) -> str:
@@ -31,17 +31,18 @@ class BinomialKennzahlenMuSigmaGegebenGenerator(TaskGenerator):
             mu = n * p
             sigma = math.sqrt(n * p * (1 - p))
 
+            intro = f"{scenario.intro_prefix} {random_variable_clause(scenario)}"
+
             intro_variants = [
                 (
-                    f"{scenario.intro_prefix} Im Durchschnitt sind {_de(mu, 2)} {scenario.success_plural} zu erwarten. "
-                    f"Die Standardabweichung beträgt $\\sigma = {_de(sigma, 4)}$."
+                    f"{intro}. Im Durchschnitt sind {_de(mu, 2)} zu erwarten, "
+                    f"die Standardabweichung beträgt $\\sigma = {_de(sigma, 4)}$."
                 ),
                 (
-                    f"{scenario.intro_prefix} Für die betrachtete Binomialverteilung gelten "
-                    f"$\\mu = {_de(mu, 2)}$ und $\\sigma = {_de(sigma, 4)}$."
+                    f"{intro} mit $\\mu = {_de(mu, 2)}$ und $\\sigma = {_de(sigma, 4)}$."
                 ),
                 (
-                    f"{scenario.intro_prefix} Der Erwartungswert liegt bei $\\mu = {_de(mu, 2)}$, "
+                    f"{intro}. Der Erwartungswert liegt bei $\\mu = {_de(mu, 2)}$, "
                     f"die Standardabweichung bei $\\sigma = {_de(sigma, 4)}$."
                 ),
             ]
