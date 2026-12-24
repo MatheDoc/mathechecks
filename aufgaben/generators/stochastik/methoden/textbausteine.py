@@ -96,6 +96,7 @@ SCENARIOS: list[ABScenarioTemplate] = [
         trivial_1_text="ein Passagier eine Maske trägt oder nicht",
         trivial_0_text="ein Passagier weder einen gültigen Fahrschein noch einen ungültigen hat",
         weder_noch={"pnanb": "ein Passagier weder einen gültigen Fahrschein hat noch eine Maske trägt"},
+        bereiche={"pa": (85, 97), "pba": (75, 95), "pbna": (40, 80)},
     ),
     # 3) Eisstand
     ABScenarioTemplate(
@@ -265,7 +266,7 @@ SCENARIOS: list[ABScenarioTemplate] = [
     ),
     # 8) Fußballmannschaft
     ABScenarioTemplate(
-        intro="Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen.",
+        intro="Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen.",
         event_a="Ein Spiel ist ein Heimspiel.",
         event_b="Die Mannschaft gewinnt ein Spiel.",
         prob_texts={
@@ -474,7 +475,7 @@ SCENARIOS: list[ABScenarioTemplate] = [
             "pnb": "ein Glas keinen Blaseneinschluss hat",
             "pab": "ein Glas beide Fehler aufweist",
             "panb": "ein Glas einen Riss, aber keinen Blaseneinschluss hat",
-            "pnab": "ein Glas keinen Riss aber einen Blaseneinschluss hat",
+            "pnab": "ein Glas keinen Riss, aber einen Blaseneinschluss hat",
             "pnanb": "ein Glas keinen Fehler aufweist",
             "paub": "ein Glas mindestens einen Fehler aufweist",
             "paunb": "ein Glas einen Riss oder keinen Blaseneinschluss hat",
@@ -675,8 +676,8 @@ SCENARIOS: list[ABScenarioTemplate] = [
             "pb": "ein Produkt regional ist",
             "pnb": "ein Produkt nicht aus der Region stammt",
             "pab": "ein Produkt biologisch und regional ist",
-            "panb": "ein Produkt biologisch ist aber nicht aus der Region stammt",
-            "pnab": "ein Produkt nicht biologisch ist aber aus der Region stammt",
+            "panb": "ein Produkt biologisch ist, aber nicht aus der Region stammt",
+            "pnab": "ein Produkt nicht biologisch ist, aber aus der Region stammt",
             "pnanb": "ein Produkt nicht biologisch und nicht regional ist",
             "paub": "ein Produkt biologisch oder regional ist",
             "paunb": "ein Produkt biologisch oder nicht regional ist",

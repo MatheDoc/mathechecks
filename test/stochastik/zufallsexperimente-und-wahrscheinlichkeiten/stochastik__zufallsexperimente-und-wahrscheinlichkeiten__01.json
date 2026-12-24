@@ -3,7 +3,7 @@
         {
             "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\) und \\(A=\\{2,4,6\\}\\). Wie lautet \\(\\overline{A}\\)?",
             "antworten": ["\\(\\{1,3,5\\}\\)", "\\(\\{2,4,6\\}\\)", "\\(\\{1,2,3,4,5,6\\}\\)", "\\(\\emptyset\\)"],
-            "fehler": ["Ereignis statt Gegenereignis angegeben", "Gesamte Grundmenge angegeben", "Komplement fälschlich als leere Menge gedeutet"],
+            "fehler": ["Ereignis statt Gegenereignis angegeben", "Ganze Ergebnismenge angegeben", "Gegenereignis fälschlich als leere Menge gedeutet"],
             "vorlage": {
                 "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\) und \\(A=[[A]]\\). Wie lautet \\(\\overline{A}\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[A]]\\)","\\(\\{1,2,3,4,5,6\\}\\)","\\(\\emptyset\\)"]
@@ -18,52 +18,60 @@
             ]
         },
         {
-            "frage": "Es gilt \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Wie lautet \\(A\\cap B\\)?",
-            "antworten": ["\\(\\{6\\}\\)", "\\(\\{2,3,4,6\\}\\)", "\\(\\{2,4\\}\\)", "\\(\\emptyset\\)"],
-            "fehler": ["Schnittmenge mit Vereinigung verwechselt", "Elemente aus A ohne gemeinsame Elemente gewählt", "Gemeinsames Element 6 übersehen"],
+            "frage": "Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \\(\\{1,3\\}\\)? Die Augenzahl ist …",
+            "antworten": ["ungerade und kleiner als \\(4\\)", "ungerade oder kleiner als \\(4\\)", "entweder ungerade oder kleiner als \\(4\\), aber nicht beides", "ungerade und mindestens \\(4\\)"],
+            "fehler": ["„Und“ mit „oder“ verwechselt", "Genau eine der beiden Eigenschaften statt beider beschrieben", "Zweite Eigenschaft fälschlich verneint"],
             "vorlage": {
-                "frage": "Es gilt \\(A=[[A]]\\) und \\(B=[[B]]\\). Wie lautet \\(A\\cap B\\)?",
-                "antworten": ["\\([[r]]\\)","\\([[u]]\\)","\\([[d]]\\)","\\(\\emptyset\\)"],
-                "fehler": ["Schnittmenge mit Vereinigung verwechselt","Elemente aus A ohne gemeinsame Elemente gewählt","Gemeinsames Element [[g]] übersehen"]
+                "frage": "Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \\([[M]]\\)? Die Augenzahl ist …",
+                "antworten": ["[[a]] und [[b]]", "[[a]] oder [[b]]", "entweder [[a]] oder [[b]], aber nicht beides", "[[a]] und [[nb]]"]
             },
             "varianten": [
-                {"A": "\\{2,4,6\\}", "B": "\\{3,6\\}", "r": "\\{6\\}", "u": "\\{2,3,4,6\\}", "d": "\\{2,4\\}", "g": "6"},
-                {"A": "\\{1,2,3\\}", "B": "\\{3,5\\}", "r": "\\{3\\}", "u": "\\{1,2,3,5\\}", "d": "\\{1,2\\}", "g": "3"},
-                {"A": "\\{1,3,5\\}", "B": "\\{1,2\\}", "r": "\\{1\\}", "u": "\\{1,2,3,5\\}", "d": "\\{3,5\\}", "g": "1"},
-                {"A": "\\{4,5,6\\}", "B": "\\{2,4\\}", "r": "\\{4\\}", "u": "\\{2,4,5,6\\}", "d": "\\{5,6\\}", "g": "4"},
-                {"A": "\\{1,2,4\\}", "B": "\\{2,6\\}", "r": "\\{2\\}", "u": "\\{1,2,4,6\\}", "d": "\\{1,4\\}", "g": "2"}
+                {"a": "ungerade", "b": "kleiner als \\(4\\)", "nb": "mindestens \\(4\\)", "M": "\\{1,3\\}"},
+                {"a": "gerade", "b": "größer als \\(3\\)", "nb": "höchstens \\(3\\)", "M": "\\{4,6\\}"},
+                {"a": "ungerade", "b": "größer als \\(2\\)", "nb": "höchstens \\(2\\)", "M": "\\{3,5\\}"},
+                {"a": "gerade", "b": "kleiner als \\(5\\)", "nb": "mindestens \\(5\\)", "M": "\\{2,4\\}"}
             ]
         },
         {
             "frage": "Es gilt \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Wie lautet \\(A\\cup B\\)?",
-            "antworten": ["\\(\\{2,3,4,6\\}\\)", "\\(\\{6\\}\\)", "\\(\\{2,4\\}\\)", "\\(\\{2,3,4,6,6\\}\\)"],
-            "fehler": ["Vereinigung mit Schnittmenge verwechselt", "Nur die nicht gemeinsamen Elemente aus A gewählt", "Gemeinsames Element in einer Menge unnötig doppelt aufgeführt"],
+            "antworten": ["\\(\\{2,3,4,6\\}\\)", "\\(\\{6\\}\\)", "\\(\\{2,3,4\\}\\)", "\\(\\{2,3,4,6,6\\}\\)"],
+            "fehler": ["Vereinigung mit Schnittmenge verwechselt", "„Oder“ als „entweder … oder“ gelesen, gemeinsames Element fehlt", "Gemeinsames Element in einer Menge unnötig doppelt aufgeführt"],
             "vorlage": {
                 "frage": "Es gilt \\(A=[[A]]\\) und \\(B=[[B]]\\). Wie lautet \\(A\\cup B\\)?",
-                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[d]]\\)","\\([[x]]\\)"]
+                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[y]]\\)","\\([[x]]\\)"]
             },
             "varianten": [
-                {"A": "\\{2,4,6\\}", "B": "\\{3,6\\}", "r": "\\{2,3,4,6\\}", "s": "\\{6\\}", "d": "\\{2,4\\}", "x": "\\{2,3,4,6,6\\}"},
-                {"A": "\\{1,2,3\\}", "B": "\\{3,5\\}", "r": "\\{1,2,3,5\\}", "s": "\\{3\\}", "d": "\\{1,2\\}", "x": "\\{1,2,3,5,3\\}"},
-                {"A": "\\{1,3,5\\}", "B": "\\{1,2\\}", "r": "\\{1,2,3,5\\}", "s": "\\{1\\}", "d": "\\{3,5\\}", "x": "\\{1,2,3,5,1\\}"},
-                {"A": "\\{4,5,6\\}", "B": "\\{2,4\\}", "r": "\\{2,4,5,6\\}", "s": "\\{4\\}", "d": "\\{5,6\\}", "x": "\\{2,4,5,6,4\\}"},
-                {"A": "\\{1,2,4\\}", "B": "\\{2,6\\}", "r": "\\{1,2,4,6\\}", "s": "\\{2\\}", "d": "\\{1,4\\}", "x": "\\{1,2,4,6,2\\}"}
+                {"A": "\\{2,4,6\\}", "B": "\\{3,6\\}", "r": "\\{2,3,4,6\\}", "s": "\\{6\\}", "y": "\\{2,3,4\\}", "x": "\\{2,3,4,6,6\\}"},
+                {"A": "\\{1,2,3\\}", "B": "\\{3,5\\}", "r": "\\{1,2,3,5\\}", "s": "\\{3\\}", "y": "\\{1,2,5\\}", "x": "\\{1,2,3,5,3\\}"},
+                {"A": "\\{1,3,5\\}", "B": "\\{1,2\\}", "r": "\\{1,2,3,5\\}", "s": "\\{1\\}", "y": "\\{2,3,5\\}", "x": "\\{1,2,3,5,1\\}"},
+                {"A": "\\{4,5,6\\}", "B": "\\{2,4\\}", "r": "\\{2,4,5,6\\}", "s": "\\{4\\}", "y": "\\{2,5,6\\}", "x": "\\{2,4,5,6,4\\}"},
+                {"A": "\\{1,2,4\\}", "B": "\\{2,6\\}", "r": "\\{1,2,4,6\\}", "s": "\\{2\\}", "y": "\\{1,4,6\\}", "x": "\\{1,2,4,6,2\\}"}
             ]
         },
         {
-            "frage": "Welche Mengenoperation bedeutet ‚A oder B, möglicherweise auch beides‘?",
+            "frage": "Welche Schreibweise bedeutet „\\(A\\) oder \\(B\\), möglicherweise auch beides“?",
             "antworten": ["\\(A\\cup B\\)", "\\(A\\cap B\\)", "\\(\\overline{A}\\)", "\\(A\\cap\\overline{B}\\)"],
-            "fehler": ["‚Oder‘ als Schnittmenge gelesen", "Vereinigung mit Gegenereignis verwechselt", "Nur den Teil von A außerhalb B gewählt"]
+            "fehler": ["„Oder“ als Schnittmenge gelesen", "Vereinigung mit Gegenereignis verwechselt", "Nur den Teil von \\(A\\) außerhalb von \\(B\\) gewählt"]
         },
         {
-            "frage": "Welche Mengenoperation bedeutet ‚A und B‘?",
-            "antworten": ["\\(A\\cap B\\)", "\\(A\\cup B\\)", "\\(\\overline{A}\\cup B\\)", "\\(A\\cap\\overline{B}\\)"],
-            "fehler": ["‚Und‘ als Vereinigung gelesen", "Komplement ohne Grundlage ergänzt", "Eintreten von B fälschlich ausgeschlossen"]
+            "frage": "Ein Würfel wird einmal geworfen. \\(A\\): „Die Augenzahl ist größer als \\(3\\).“ Welche Beschreibung passt zu \\(\\overline{A}\\)? Die Augenzahl ist …",
+            "antworten": ["höchstens \\(3\\)", "kleiner als \\(3\\)", "mindestens \\(3\\)", "mindestens \\(4\\)"],
+            "fehler": ["Grenze vergessen: Sie gehört zum Gegenereignis", "Grenze richtig, aber Richtung nicht umgekehrt", "Ereignis statt Gegenereignis beschrieben"],
+            "vorlage": {
+                "frage": "Ein Würfel wird einmal geworfen. \\(A\\): „Die Augenzahl ist [[a]].“ Welche Beschreibung passt zu \\(\\overline{A}\\)? Die Augenzahl ist …",
+                "antworten": ["[[r]]", "[[f1]]", "[[f2]]", "[[f3]]"]
+            },
+            "varianten": [
+                {"a": "größer als \\(3\\)", "r": "höchstens \\(3\\)", "f1": "kleiner als \\(3\\)", "f2": "mindestens \\(3\\)", "f3": "mindestens \\(4\\)"},
+                {"a": "größer als \\(4\\)", "r": "höchstens \\(4\\)", "f1": "kleiner als \\(4\\)", "f2": "mindestens \\(4\\)", "f3": "mindestens \\(5\\)"},
+                {"a": "kleiner als \\(3\\)", "r": "mindestens \\(3\\)", "f1": "größer als \\(3\\)", "f2": "höchstens \\(3\\)", "f3": "höchstens \\(2\\)"},
+                {"a": "kleiner als \\(5\\)", "r": "mindestens \\(5\\)", "f1": "größer als \\(5\\)", "f2": "höchstens \\(5\\)", "f3": "höchstens \\(4\\)"}
+            ]
         },
         {
             "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Wie lautet \\(A\\cap\\overline{B}\\)?",
             "antworten": ["\\(\\{2,4\\}\\)", "\\(\\{6\\}\\)", "\\(\\{3\\}\\)", "\\(\\{1,5\\}\\)"],
-            "fehler": ["B statt Gegenereignis von B verwendet", "A und B vertauscht", "Elemente außerhalb beider Mengen gewählt"],
+            "fehler": ["\\(B\\) statt \\(\\overline{B}\\) verwendet", "\\(A\\) und \\(B\\) vertauscht", "Elemente außerhalb beider Mengen gewählt"],
             "vorlage": {
                 "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=[[A]]\\) und \\(B=[[B]]\\). Wie lautet \\(A\\cap\\overline{B}\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[d]]\\)","\\([[o]]\\)"]
@@ -77,11 +85,11 @@
             ]
         },
         {
-            "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Welche Menge beschreibt ‚weder A noch B‘?",
+            "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Welche Menge enthält alle Ergebnisse, die weder in \\(A\\) noch in \\(B\\) liegen?",
             "antworten": ["\\(\\{1,5\\}\\)", "\\(\\{6\\}\\)", "\\(\\{2,3,4\\}\\)", "\\(\\{2,3,4,6\\}\\)"],
-            "fehler": ["Gemeinsamen Teil statt Außenbereich gewählt", "Genau eines der Ereignisse gewählt", "Vereinigung statt Komplement der Vereinigung gewählt"],
+            "fehler": ["Gemeinsamen Teil statt Außenbereich gewählt", "Genau eines der Ereignisse gewählt", "Vereinigung statt ihres Gegenereignisses gewählt"],
             "vorlage": {
-                "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=[[A]]\\) und \\(B=[[B]]\\). Welche Menge beschreibt ‚weder A noch B‘?",
+                "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=[[A]]\\) und \\(B=[[B]]\\). Welche Menge enthält alle Ergebnisse, die weder in \\(A\\) noch in \\(B\\) liegen?",
                 "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[y]]\\)","\\([[u]]\\)"]
             },
             "varianten": [
@@ -109,9 +117,19 @@
             ]
         },
         {
-            "frage": "Welche Vereinfachung ist richtig?",
-            "antworten": ["\\(\\overline{\\overline{A}}=A\\)", "\\(\\overline{\\overline{A}}=\\overline{A}\\)", "\\(\\overline{\\overline{A}}=\\emptyset\\)", "\\(\\overline{\\overline{A}}=\\Omega\\)"],
-            "fehler": ["Doppelte Verneinung nicht aufgehoben", "Doppeltes Komplement als leere Menge gedeutet", "Doppeltes Komplement immer mit der Grundmenge gleichgesetzt"]
+            "frage": "Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \\(\\{2,4,5,6\\}\\)? Die Augenzahl ist …",
+            "antworten": ["gerade oder größer als \\(4\\)", "entweder gerade oder größer als \\(4\\), aber nicht beides", "gerade und größer als \\(4\\)", "weder gerade noch größer als \\(4\\)"],
+            "fehler": ["Zahlen, die beide Eigenschaften haben, fälschlich ausgeschlossen", "„Oder“ mit „und“ verwechselt", "Gegenereignis der Vereinigung beschrieben"],
+            "vorlage": {
+                "frage": "Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \\([[M]]\\)? Die Augenzahl ist …",
+                "antworten": ["[[a]] oder [[b]]", "entweder [[a]] oder [[b]], aber nicht beides", "[[a]] und [[b]]", "weder [[a]] noch [[b]]"]
+            },
+            "varianten": [
+                {"a": "gerade", "b": "größer als \\(4\\)", "M": "\\{2,4,5,6\\}"},
+                {"a": "ungerade", "b": "kleiner als \\(3\\)", "M": "\\{1,2,3,5\\}"},
+                {"a": "gerade", "b": "kleiner als \\(3\\)", "M": "\\{1,2,4,6\\}"},
+                {"a": "ungerade", "b": "größer als \\(4\\)", "M": "\\{1,3,5,6\\}"}
+            ]
         },
         {
             "frage": "Welche Aussage gilt für jedes Ereignis \\(A\\)?",

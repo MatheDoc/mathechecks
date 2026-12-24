@@ -20,7 +20,7 @@
       <text>stochastik__binomialverteilung__09-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es ist \(\mu=7{,}5\). Welche reelle absolute Umgebung beschreibt „Abweichung höchstens 2“?</p>]]></text>
+      <text><![CDATA[<p>Es ist \(\mu=10{,}5\). Welche noch ungerundeten Grenzen gehören zu „Abweichung höchstens 4“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(5{,}5\leq X\leq9{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(6{,}5\leq X\leq14{,}5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(5\leq X\leq10\)</p>]]></text>
+      <text><![CDATA[<p>\(6\leq X\leq15\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Grenzen bereits nach außen gerundet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\leq X\leq7{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(4\leq X\leq10{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abweichung 2 als untere Grenze verwendet</p>]]></text>
+        <text><![CDATA[<p>Abweichung 4 als untere Grenze verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7{,}5\leq X\leq9{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(10{,}5\leq X\leq14{,}5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur die obere Hälfte der Umgebung betrachtet</p>]]></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>stochastik__binomialverteilung__09-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es ist \(\mu=7{,}5\). Wie groß ist der Radius einer relativen \(10\,\%\)-Umgebung?</p>]]></text>
+      <text><![CDATA[<p>Es ist \(\mu=12\). Wie weit sind die Grenzen einer relativen \(20\,\%\)-Umgebung von \(\mu\) entfernt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,25 +150,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(2{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}10\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}20\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Prozentsatz ohne Multiplikation mit \(\mu\) übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(12\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erwartungswert statt Anteil gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(75\)</p>]]></text>
+      <text><![CDATA[<p>\(240\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Prozentangabe ohne Division durch 100 multipliziert</p>]]></text>
       </feedback>
@@ -179,7 +179,7 @@
       <text>stochastik__binomialverteilung__09-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für ganzzahliges \(X\): Welche Grenzen folgen bei \(\mu=7{,}5\) und höchstens \(10\,\%\) Abweichung?</p>]]></text>
+      <text><![CDATA[<p>Für ganzzahliges \(X\): Welche Grenzen folgen bei \(\mu=15\) und höchstens \(10\,\%\) Abweichung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,25 +203,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(7\leq X\leq8\)</p>]]></text>
+      <text><![CDATA[<p>\(14\leq X\leq16\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\leq X\leq9\)</p>]]></text>
+      <text><![CDATA[<p>\(13\leq X\leq17\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Reelle Grenzen 6,75 und 8,25 nach außen gerundet</p>]]></text>
+        <text><![CDATA[<p>Reelle Grenzen 13,5 und 16,5 nach außen gerundet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7\leq X\leq9\)</p>]]></text>
+      <text><![CDATA[<p>\(14\leq X\leq17\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Obere Grenze nach außen gerundet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\leq X\leq8\)</p>]]></text>
+      <text><![CDATA[<p>\(13\leq X\leq16\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Untere Grenze nach außen gerundet</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>stochastik__binomialverteilung__09-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Faktoren begrenzen eine relative \(r\)-Umgebung von \(\mu\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Grenzen hat eine relative \(r\)-Umgebung von \(\mu\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -276,7 +276,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(r\mu\) und \(\mu\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur Radius und Erwartungswert statt beider Grenzen angegeben</p>]]></text>
+        <text><![CDATA[<p>Nur Abweichung und Erwartungswert statt beider Grenzen angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>stochastik__binomialverteilung__09-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für ganzzahliges \(X\): Welche Grenzen folgen aus \(2{,}92\leq X\leq12{,}08\)?</p>]]></text>
+      <text><![CDATA[<p>Für ganzzahliges \(X\): Welche Grenzen folgen aus \(4{,}37\leq X\leq15{,}63\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\leq X\leq12\)</p>]]></text>
+      <text><![CDATA[<p>\(5\leq X\leq15\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\leq X\leq13\)</p>]]></text>
+      <text><![CDATA[<p>\(4\leq X\leq16\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beide Grenzen nach außen gerundet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\leq X\leq13\)</p>]]></text>
+      <text><![CDATA[<p>\(5\leq X\leq16\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Obere Grenze nach außen gerundet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\leq X\leq12\)</p>]]></text>
+      <text><![CDATA[<p>\(4\leq X\leq15\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Untere Grenze nach außen gerundet</p>]]></text>
       </feedback>

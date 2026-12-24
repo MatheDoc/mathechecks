@@ -1,6 +1,6 @@
 // Gemeinsame Inhalte und Bausteine. Die Richtungen bauen daraus eigene Seiten.
 const D = {}; let seite="uebersicht";
-const SEITEN = {uebersicht:'Übersicht',skript:'Skript',warmup:'Warm-up',training:'Training',feynman:'Feynman',rechner:'Rechner'};
+const SEITEN = {start:'Startseite',uebersicht:'Übersicht',skript:'Skript',warmup:'Warm-up',training:'Training',feynman:'Feynman',rechner:'Rechner'};
 const MODULE = ['Video','Warm-up','Training','Test','Recall','Feynman'];
 const ZIEL = {'Warm-up':'warmup',Training:'training',Feynman:'feynman'};
 const CHECKS = [
@@ -9,10 +9,24 @@ const CHECKS = [
  ['Funktionswerte und Punktprobe','222200'],['Schnittpunkte','222100'],['Scheitelpunktform und faktorisierte Form','221000'],
  ['Gleichung aufstellen','221000'],['Bögen und Flugbahnen','210000'],['Optimierung','210000']
 ].map(([t,s],i)=>({n:i+1,t,s:[...s].map(Number)}));
+// Kompetenzen aus _data/checks.json (Ich kann …)
+[
+ "quadratische, lineare und andere Zusammenhänge an Funktionsterm, Wertetabelle und Sachsituation unterscheiden.",
+ "Graphen quadratischer Funktionen den zugehörigen Funktionsgleichungen zuordnen.",
+ "die Gleichung einer quadratischen Funktion aus ihrem Graphen in Scheitelpunktform und in faktorisierter Form angeben.",
+ "Wertetabellen quadratischer Funktionen aus der Gleichung erstellen und aus einer Wertetabelle mit Scheitelpunkt oder Nullstellen die Gleichung bestimmen.",
+ "die Nullstellen einer quadratischen Funktion in Normalform mit der pq-Formel berechnen.",
+ "die Nullstellen quadratischer Funktionen in faktorisierter Form, in Scheitelpunktform und in den Sonderfällen ohne $x$-Glied oder ohne Absolutglied ohne pq-Formel bestimmen und den schnellsten Lösungsweg wählen.",
+ "Funktionswerte quadratischer Funktionen berechnen, alle Stellen zu einem gegebenen Funktionswert bestimmen und die Lage eines Punktes zum Graphen angeben.",
+ "die Schnittpunkte einer Parabel mit einer Geraden oder einer weiteren Parabel berechnen.",
+ "den Scheitelpunkt einer quadratischen Funktion bestimmen und zwischen Normalform, Scheitelpunktform und faktorisierter Form umwandeln.",
+ "aus Scheitelpunkt, Nullstellen oder drei Punkten die Gleichung einer quadratischen Funktion bestimmen.",
+ "Bögen, Flugbahnen und ähnliche Formen in einem vorgegebenen Koordinatensystem durch eine quadratische Funktion beschreiben und Fragen zu Höhen und Breiten beantworten.",
+ "in Sachsituationen eine quadratische Zielfunktion aufstellen oder verwenden und mithilfe des Scheitelpunkts einen größten oder kleinsten Wert bestimmen."
+].forEach((k,i)=>CHECKS[i].k=k);
 const GRUPPEN = [['Quadratische Zusammenhänge',1,1],['Darstellungsformen',2,4],['Nullstellen',5,6],['Rechnen mit quadratischen Funktionen',7,10],['Anwendungen',11,12]];
 const FERTIG = CHECKS.reduce((a,c)=>a+c.s.filter(s=>s==2).length,0), ALLE = CHECKS.length*6;
 const STAND = ['offen','begonnen','fertig'];
-const AUFGABE = 'An einer Hauswand soll ein rechteckiges Gemüsebeet angelegt werden. Die Hauswand bildet eine Seite, für die anderen drei Seiten stehen 50\u00a0m Zaun zur Verfügung. Die beiden Seiten, die senkrecht zur Wand stehen, sind jeweils $x$\u00a0Meter lang.';
 const TIPPS = [['Zielgröße','Größe festlegen, die möglichst groß oder klein werden soll'],['Zielfunktion','Zielgröße in Abhängigkeit von einer Variablen ausdrücken, Nebenbedingung einsetzen'],['Scheitelpunkt','Scheitelstelle $d=-\\frac{b}{2a}$ oder quadratische Ergänzung'],['Antwort','beide Größen angeben, Ergebnis im Sachzusammenhang deuten']];
 const FEYN = ['Jemand behauptet: „Das größte Beet ist immer quadratisch.“ Erkläre, warum das an der Hauswand nicht stimmt.','Erkläre, woran du an der Zielfunktion erkennst, ob der Scheitelpunkt den größten oder den kleinsten Wert liefert.'];
 const ANTW = ['An der Hauswand braucht man keinen Zaun. Deshalb lohnt es sich, die Seite an der Wand länger zu machen als die beiden anderen.','Man schaut auf den Faktor vor x². Wenn er negativ ist, hat man den größten Wert.'];
@@ -26,12 +40,7 @@ const lies=s=>{const t=s.replace(/[\s\u00a0]/g,'').replace('−','-').replace(',
 const go=(p,t,k='')=>`<button class="${k}" data-go="${p}"${p==seite?' aria-current="page"':''}>${t}</button>`;
 const mod=(n,t,k='')=>ZIEL[n]?go(ZIEL[n],t,k):`<span class="${k}" title="im Entwurf nicht ausgearbeitet">${t}</span>`;
 const AUGE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-const feld=(l,name,v='')=>`<span class="f"><input id="f-${name}" data-l="${l}" value="${v}" inputmode="text" autocomplete="off" aria-label="${name}"><button data-auge aria-label="Lösung zeigen">${AUGE}</button><b>${zahl(l)}</b></span>`;
-const FRAGEN=()=>[
- ['Stelle eine Funktion $A$ auf, die den Flächeninhalt in Quadratmetern in Abhängigkeit von $x$ angibt. Gib sie in Normalform an.',`${m('$A(x)=$')}${feld(-2,'Faktor-a','−2')}${m('$x^2+{}$')}${feld(50,'Faktor-b','50')}${m('$x+{}$')}${feld(0,'Summand-c','0')}`],
- ['Bestimme die Länge $x$, für die der Flächeninhalt am größten ist.',`${m('$x=$')}${feld(12.5,'Laenge-x','25')} m`],
- ['Bestimme die Länge der Seite, die parallel zur Wand verläuft.',feld(25,'Wandseite')+' m'],
- ['Bestimme den größten Flächeninhalt.',feld(312.5,'Flaeche')+' m²']];
+const feld=(l,name,v='',{t=.01,st=2}={})=>`<span class="f"><input id="f-${name}" data-l="${l}" data-t="${t}" value="${v}" inputmode="text" autocomplete="off" aria-label="${name}"><button data-auge aria-label="Lösung zeigen">${AUGE}</button><b>${zahl(l,st)}</b></span>`;
 
 // Beet an der Hauswand; t = Zaunlänge, x = Tiefe
 function beet(t,x,frei){const s=350/t,b=(t-2*x)*s,h=x*s,l=210-b/2;let p='';
@@ -48,9 +57,10 @@ const labor=(x=6)=>`<div class="lab" data-lab><div class="lab-bild"><div data-be
 const TASTEN='sin cos tan ( ) x² √ ^ ln log 7 8 9 ⌫ C 4 5 6 · : 1 2 3 + − 0 , π e ='.split(' ');
 const NAMEN={'⌫':'Zeichen löschen',C:'Alles löschen','=':'Berechnen','√':'Wurzel','·':'mal',':':'geteilt','^':'hoch'};
 const tasten=()=>`<div class="tasten">${TASTEN.map(k=>`<button data-k="${k}" ${NAMEN[k]?`aria-label="${NAMEN[k]}"`:''} class="${/^[\d,]$/.test(k)?'z':k=='='?'gleich':/[C⌫]/.test(k)?'weg':/^[·:+−]$/.test(k)?'op':'fn'}">${k}</button>`).join('')}</div>`;
-let LOG=['50:(2·2)','50−2·12,5','−2·12,5²+50·12,5'];
+let LOG=[];
 const verlauf=()=>`<ol class="verlauf" id="verlauf">${LOG.map(z=>`<li><span>${z}</span><b>= ${zahl(rechne(z),6)}</b></li>`).join('')}</ol>`;
-const eingabe=()=>`<input id="ein" aria-label="Rechnung" autocomplete="off" value="√(312,5)"><p id="aus" aria-live="polite">= ${zahl(rechne('√(312,5)'),6)}</p>`;
+let EIN='';
+const eingabe=()=>`<input id="ein" aria-label="Rechnung" autocomplete="off" value="${EIN}"><p id="aus" aria-live="polite">= ${zahl(rechne(EIN),6)}</p>`;
 const MODI=['Verlauf','Operationen','Gleichungssystem','Binomialverteilung','Graph','Matrizen'];
 const modi=()=>`<div class="modi scroll">${MODI.map((x,i)=>`<span ${i?'title="im Entwurf nicht ausgearbeitet"':'aria-current="true"'}>${x}</span>`).join('')}</div>`;
 function rechne(s){const T=s.replace(/[\s\u00a0]/g,'').replace(/,/g,'.').replace(/−/g,'-').match(/\d+\.?\d*|\.\d+|sin|cos|tan|ln|log|[-+·*:/^()²√πe]|./g)||[];let i=0;const P=T[0]===undefined;if(P)return NaN;

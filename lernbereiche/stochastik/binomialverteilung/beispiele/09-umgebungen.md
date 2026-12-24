@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/stochastik/binomialverteilung/beispiele/09-umgebungen.html
 ---
-Es seien $n=25$ und $p=0{,}3$. Dann sind
+Die Zufallsgröße $X$ ist binomialverteilt mit $n=25$ und $p=0{,}3$. Dann sind
 
 $$
 \mu=25\cdot 0{,}3=7{,}5 \qquad \text{und} \qquad \sigma=\sqrt{25\cdot 0{,}3\cdot 0{,}7}\approx 2{,}29.
@@ -22,7 +22,7 @@ $$
 \begin{align*}
 P(\mu-2\leq X\leq \mu +2)&=P(5{,}5\leq X\leq 9{,}5)\\
                         &=P(6\leq X\leq 9) \\
-                        &=0{,}6171
+                        &\approx 0{,}6171
 \end{align*}
 $$
 
@@ -32,7 +32,7 @@ $$
 \begin{align*}
 P(X\leq 6{,}75 \text{ oder } X\geq 8{,}25)&=P(X\leq 6)+P(X\geq 9)\\
                         &=1-P(7\leq X\leq 8) \\
-                        &=0{,}6637
+                        &\approx 0{,}6637
 \end{align*}
 $$
 
@@ -42,6 +42,6 @@ $$
 \begin{align*}
 P(\mu-2\sigma\leq X\leq \mu+2\sigma)&=P(2{,}92\leq X\leq 12{,}08)\\
                         &=P(3\leq X\leq 12) \\
-                        &=0{,}9736
+                        &\approx 0{,}9736
 \end{align*}
 $$

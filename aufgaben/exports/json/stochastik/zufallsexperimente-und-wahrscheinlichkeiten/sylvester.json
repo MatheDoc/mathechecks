@@ -11,14 +11,14 @@
     ]
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat, 79 % beträgt, dass $ P(B) = 0{,}2215 $ und dass $ P(A\\cap B) = 0{,}1501 $. Berechne (auf 4 NKS gerundet)",
+    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat, 97 % beträgt, dass $ P(B) = 0{,}7525 $ und dass $ P(A\\cap B) = 0{,}7372 $. Berechne (auf 4 NKS gerundet)",
     "fragen": [
       "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder eine Maske trägt.",
       "$ P(\\overline{A}\\cap\\overline{B}) $."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,8614:0,0001}",
-      "{1:NUMERICAL:=0,1386:0,0001}"
+      "{1:NUMERICAL:=0,9853:0,0001}",
+      "{1:NUMERICAL:=0,0147:0,0001}"
     ]
   },
   {
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass die Mannschaft ein Spiel gewinnt, 47,72 % beträgt, dass $ P(A\\cap B) = 0{,}2756 $ und dass $ P(A\\cup B) = 0{,}7216 $. Berechne (auf 4 NKS gerundet)",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass die Mannschaft ein Spiel gewinnt, 47,72 % beträgt, dass $ P(A\\cap B) = 0{,}2756 $ und dass $ P(A\\cup B) = 0{,}7216 $. Berechne (auf 4 NKS gerundet)",
     "fragen": [
       "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist.",
       "die Wahrscheinlichkeit, dass ein Spiel ein Auswärtsspiel ist."

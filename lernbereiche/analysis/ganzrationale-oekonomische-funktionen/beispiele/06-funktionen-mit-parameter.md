@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiele/06-funktionen-mit-parameter.html
 ---
-Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funktion $p(x)=-8x+108$. Die Kosten hängen von den Rohstoffpreisen ab und werden durch $K_a(x)=0{,}5x^3-6x^2+ax+48$ mit $24\le a\le 72$ beschrieben.
+Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funktion $p(x)=-8x+108$. Die Kosten hängen von den Rohstoffpreisen ab und werden durch $K_a(x)=0{,}5x^3-6x^2+ax+48$ mit $24\le a\le 72$ beschrieben ($x$ in ME, $p(x)$ in GE/ME, $K_a(x)$ in GE).
 
 - Funktionen aufstellen
 
@@ -21,12 +21,9 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
 
     Mit $K_a^{\prime}(x)=1{,}5x^2-12x+a$, $K_a^{\prime\prime}(x)=3x-12$ und $K_a^{\prime\prime\prime}(x)=3$:
 
-    $$
-    \begin{align*}
-    \text{Notwendige Bedingung: }& 3x-12=0 \Rightarrow x=4\\
-    \text{Hinreichende Bedingung: }& K_a^{\prime\prime\prime}(4)=3\neq 0
-    \end{align*}
-    $$
+    Notwendige Bedingung: $3x-12=0 \Rightarrow x=4$
+
+    Hinreichende Bedingung: $K_a^{\prime\prime\prime}(4)=3\neq 0$
 
     Der Übergang liegt bei 4 ME. Die Gleichung enthält $a$ nicht, die Menge bleibt also gleich, wenn $a$ größer wird.
 

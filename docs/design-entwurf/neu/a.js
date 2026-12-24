@@ -1,7 +1,9 @@
 // Richtung A „Lehrbuch“: Satz wie in einem sehr guten Fachbuch, Randspalte statt Karten
-{const kopf=()=>`<header class="kopf">${go('uebersicht','MatheChecks','marke')}<nav class="scroll">${Object.entries(SEITEN).filter(([k])=>k!='rechner').map(([k,t])=>go(k,t)).join('')}</nav>${go('rechner','Rechner','rechts')}</header>`;
+{const kopf=()=>`<header class="kopf">${go('start','MatheChecks','marke')}<nav class="scroll">${Object.entries(SEITEN).filter(([k])=>k!='rechner').map(([k,t])=>go(k,t)).join('')}</nav>${go('rechner','Rechner','rechts')}</header>`;
 const titel=t=>`<div class="titel"><p>Check 12</p><h1>${t}</h1></div>`;
 D.a={
+start:()=>kopf()+`<main><section class="auftakt"><div><p>Oberstufe bis Abitur</p><h1>Mathematik, Check für Check</h1><p class="lead">${SATZ}</p>${go('warmup','Weiter mit Check 12: Warm-up','haupt')}</div><ol class="regal">${MEINE.map(l=>`<li>${goLb(l,`<span class="bild">${mini(l.n)}</span><span><b>${l.n}</b><small>${l.gn}, ${l.f} von ${l.alle} Modulen fertig</small></span>`)}</li>`).join('')}</ol></section>
+<h2 class="inhalt-t">Inhalt</h2>${GEBIETE.map(g=>`<section class="kap verz"><h2>${g.n}</h2><ol>${g.lb.map(([n,c])=>`<li>${goLb(lbVon(n),`<span>${n}</span><i></i><small>${c} Checks</small>`)}</li>`).join('')}</ol></section>`).join('')}</main>`,
 uebersicht:()=>kopf()+`<main><section class="auftakt"><div><p>Analysis</p><h1>Quadratische Funktionen</h1><p class="lead">Doppeltes Tempo bedeutet vierfachen Bremsweg. Warum das so ist und was sich damit berechnen lässt, klärst du in zwölf Checks.</p>${go('warmup','Weiter mit Check 12: Warm-up','haupt')}</div>
 <svg viewBox="0 0 520 330" role="img" aria-label="Bremsweg: 25 m bei 50 km/h, 100 m bei 100 km/h"><path d="M20 290H505" stroke="var(--ink)"/><path d="M20 290Q250 290 480 40" fill="none" stroke="var(--ac)" stroke-width="5"/><path d="M250 290V227.5M480 290V40" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="250" cy="227.5" r="7" fill="var(--ac)"/><circle cx="480" cy="40" r="7" fill="var(--ac)"/><text x="238" y="212" text-anchor="end">25 m</text><text x="466" y="38" text-anchor="end">100 m</text><text class="s" x="250" y="314" text-anchor="middle">50 km/h</text><text class="s" x="470" y="314" text-anchor="middle">100 km/h</text></svg></section>
 <div class="stand"><span>${FERTIG} von ${ALLE} Modulen fertig</span><i><b style="width:${FERTIG/ALLE*100}%"></b></i>${go('skript','Skript lesen')}</div>
@@ -19,11 +21,10 @@ warmup:()=>kopf()+`<main class="buch">${titel('Die Zielfunktion')}<ol class="pha
 <figure>${labor(4)}</figure>
 <div><h2>Bei welcher Länge ${m('$x$')} ist der Flächeninhalt am größten?</h2><div class="wahl">${wahl()}</div></div><aside data-rueck aria-live="polite">${RUECK[0]}</aside>
 <div class="fuss">${go('uebersicht','Zurück')}${go('training','Weiter','haupt')}</div></main>`,
-training:()=>kopf()+`<main class="buch">${titel('Ein Beet an der Hauswand')}<p class="lead">${m(AUFGABE)}</p><aside class="skizze lab">${beet(50,14,1)}</aside>
-<ol class="fragen">${FRAGEN().map(([f,e])=>`<li><p>${m(f)}</p><div class="zeile">${e}</div></li>`).join('')}</ol>
-<aside><b>Tipps</b><ol>${TIPPS.slice(0,3).map(([a,b])=>`<li><details><summary>${a}</summary>${m(b)}</details></li>`).join('')}</ol></aside>
-<div class="fuss"><button data-loesung>Lösungen zeigen</button><span data-status aria-live="polite">Noch nicht richtig: Schau dir das rote Feld an.</span><button class="haupt" data-pruefen>Prüfen</button></div></main>`,
+training:()=>kopf()+`<main class="buch b-${aufg}"><div class="titel"><p>${wo().lb}, Check ${wo().n}</p><h1>${A().titel}</h1></div><div class="lead">${aText()}</div>
+<aside><b>Tipps</b><ol>${A().tipps.map(([a,b])=>`<li><details><summary>${m(a)}</summary>${m(b)}</details></li>`).join('')}</ol></aside>${aBild()}${aKern()}
+<div class="fuss"><button data-loesung>Lösungen zeigen</button><span data-status aria-live="polite">Noch nicht richtig: Schau dir an, was rot markiert ist.</span><button class="haupt" data-pruefen>Prüfen</button></div></main>`,
 feynman:()=>kopf()+`<main class="buch">${titel('Erkläre es mit eigenen Worten')}<p class="lead">Schreib so, dass es jemand versteht, der den Stoff noch nicht kennt.</p>
 ${FEYN.map((f,i)=>`<div class="paar" data-teil><div><h2>${f}</h2>${frei(i)}</div><aside>${urteil(i)}</aside></div>`).join('')}
 <div class="fuss"><span>Beispieltexte und Beispielauswertung</span><button class="haupt" data-auswerten>Auswerten</button></div></main>`,
-rechner:()=>kopf()+`<main class="rech"><section><h1>Rechner</h1>${modi()}${verlauf()}<div class="anz">${eingabe()}</div>${tasten()}</section><section class="lab"><h2>${m('$A(x)=-2x^2+50x$')}</h2>${kurve(50,12.5)}<p>Scheitelpunkt ${m('$S(12{,}5\\mid 312{,}5)$')}, Nullstellen ${m('$x_1=0$')} und ${m('$x_2=25$')}</p></section></main>`};}
+rechner:()=>kopf()+`<main class="rech"><section><h1>Rechner</h1>${modi()}${verlauf()}<div class="anz">${eingabe()}</div>${tasten()}</section><section class="lab"><h2>${m('$f(x)=-x^2+2x+12$')}</h2>${pqBild()}<p>Scheitelpunkt ${m('$S(1\\mid 13)$')}, Nullstellen ${m('$x_1\\approx-2{,}61$')} und ${m('$x_2\\approx4{,}61$')}</p></section></main>`};}

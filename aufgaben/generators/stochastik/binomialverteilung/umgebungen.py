@@ -11,8 +11,7 @@ from aufgaben.generators.stochastik.binomialverteilung.shared import (
 )
 from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
     SCENARIOS,
-    environment_probability_question,
-    sample_probability_intro_variants,
+    random_variable_clause,
 )
 
 
@@ -78,8 +77,15 @@ class BinomialUmgebungenGenerator(TaskGenerator):
             else:
                 raise ValueError("Konnte keine plausible Umgebungen-Aufgabe erzeugen.")
 
+            clause = random_variable_clause(scenario)
+            chance = f"Die Wahrscheinlichkeit für {scenario.success_event_accusative} beträgt {int(round(100 * p))}%."
+            p_text = f"{p:.2f}".rstrip("0").replace(".", "{,}")
             intro = rng.choice(
-                sample_probability_intro_variants(scenario=scenario, n=n, p_text=f"{int(round(100 * p))}%")
+                [
+                    f"{scenario.intro_prefix} Es werden {n} {scenario.sample_object_plural} betrachtet. {clause}. {chance}",
+                    f"{scenario.intro_prefix} Die Stichprobe umfasst {n} {scenario.sample_object_plural}. {clause}. {chance}",
+                    f"{scenario.intro_prefix} {clause} mit $n = {n}$ und $p = {p_text}$.",
+                ]
             )
             phrases = [
                 f"um {qualifiers[0]} {delta_abs} vom Erwartungswert abweicht",
@@ -94,7 +100,7 @@ class BinomialUmgebungenGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=intro,
-                    fragen=[environment_probability_question(scenario=scenario, deviation_phrase=phrase) for phrase in phrases],
+                    fragen=[f"Bestimme die Wahrscheinlichkeit, dass $X$ {phrase} (auf 4 NKS gerundet)." for phrase in phrases],
                     antworten=[numerical_stochastik_calc(value) for value in probabilities],
                 )
             )

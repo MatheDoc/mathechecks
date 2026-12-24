@@ -73,7 +73,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A)=0{,}3\). Wie groß ist \(P(\overline{A})\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P(A)=0{,}5\), \(P(B)=0{,}3\) und \(P(A\cap B)=0{,}2\). Wie groß ist die Wahrscheinlichkeit, dass weder \(A\) noch \(B\) eintritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ereigniswahrscheinlichkeit unverändert übernommen</p>]]></text>
+        <text><![CDATA[<p>Gegenwahrscheinlichkeit von „und“ statt von „oder“ berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit zu 1 addiert</p>]]></text>
+        <text><![CDATA[<p>Wahrscheinlichkeit von „oder“ angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur das Vorzeichen geändert</p>]]></text>
+        <text><![CDATA[<p>Gegenwahrscheinlichkeiten multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A)=0{,}3\), \(P(B)=0{,}4\) und \(P(A\cap B)=0{,}2\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P(A)=0{,}6\), \(P(B)=0{,}2\) und \(P(A\cap B)=0{,}1\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,13 +256,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}8\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Schnittmenge nicht abgezogen</p>]]></text>
       </feedback>
@@ -274,7 +274,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}024\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}012\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Alle drei Werte multipliziert</p>]]></text>
       </feedback>
@@ -285,7 +285,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A)=0{,}3\), \(P(A\cap B)=0{,}2\) und \(P(A\cup B)=0{,}5\). Wie groß ist \(P(B)\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P(A)=0{,}45\), \(P(A\cap B)=0{,}15\) und \(P(A\cup B)=0{,}65\). Wie groß ist \(P(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,25 +309,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}35\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}95\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>P(A) beim Umstellen addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Schnittmenge von P(A) abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(1{,}25\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Alle gegebenen Werte addiert</p>]]></text>
       </feedback>

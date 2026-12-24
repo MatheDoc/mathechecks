@@ -338,7 +338,7 @@
       <text>stochastik__binomialverteilung__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das kleinste \(n\) mit \(P(X\geq12)\geq0{,}30\). Für \(n=20\) gilt \(0{,}27\), für \(n=21\) gilt \(0{,}33\). Welches \(n\) passt?</p>]]></text>
+      <text><![CDATA[<p>Gesucht ist das kleinste \(n\) mit \(P(X\geq12)\geq0{,}30\). Für \(n=23\) gilt \(0{,}28\), für \(n=24\) gilt \(0{,}35\). Welches \(n\) passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,13 +362,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(21\)</p>]]></text>
+      <text><![CDATA[<p>\(24\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(20\)</p>]]></text>
+      <text><![CDATA[<p>\(23\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Prüfwert unter 0,30 akzeptiert</p>]]></text>
       </feedback>
@@ -380,7 +380,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(22\)</p>]]></text>
+      <text><![CDATA[<p>\(25\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kleinsten bestätigten Wert unnötig überschritten</p>]]></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>stochastik__binomialverteilung__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das kleinste \(p\) in Hundertstelschritten mit \(P(X\leq10)\leq0{,}30\). Prüfwerte: \(p=0{,}40:0{,}34\), \(p=0{,}41:0{,}28\). Ergebnis?</p>]]></text>
+      <text><![CDATA[<p>Gesucht ist das kleinste \(p\) in Hundertstelschritten mit \(P(X\leq10)\leq0{,}30\). Für \(p=0{,}16\) gilt \(0{,}33\), für \(p=0{,}17\) gilt \(0{,}25\). Welches \(p\) passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,13 +415,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(p=0{,}41\)</p>]]></text>
+      <text><![CDATA[<p>\(p=0{,}17\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p=0{,}40\)</p>]]></text>
+      <text><![CDATA[<p>\(p=0{,}16\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Prüfwert über 0,30 akzeptiert</p>]]></text>
       </feedback>
@@ -433,7 +433,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p=0{,}42\)</p>]]></text>
+      <text><![CDATA[<p>\(p=0{,}18\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kleinsten bestätigten Wert überschritten</p>]]></text>
       </feedback>
@@ -444,7 +444,7 @@
       <text>stochastik__binomialverteilung__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das größte \(k\) mit \(P(X\geq k)\geq0{,}80\). Prüfwerte: \(k=4:0{,}84\), \(k=5:0{,}76\). Ergebnis?</p>]]></text>
+      <text><![CDATA[<p>Gesucht ist das größte \(k\) mit \(P(X\geq k)\geq0{,}80\). Für \(k=4\) gilt \(0{,}89\), für \(k=5\) gilt \(0{,}77\). Welches \(k\) passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>stochastik__binomialverteilung__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das größte \(n\) mit \(P(X\leq5)\geq0{,}70\). Prüfwerte: \(n=9:0{,}74\), \(n=10:0{,}68\). Ergebnis?</p>]]></text>
+      <text><![CDATA[<p>Gesucht ist das größte \(n\) mit \(P(X\leq5)\geq0{,}70\). Für \(n=17\) gilt \(0{,}73\), für \(n=18\) gilt \(0{,}68\). Welches \(n\) passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,13 +521,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(n=9\)</p>]]></text>
+      <text><![CDATA[<p>\(n=17\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n=10\)</p>]]></text>
+      <text><![CDATA[<p>\(n=18\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Prüfwert unter 0,70 akzeptiert</p>]]></text>
       </feedback>
@@ -539,7 +539,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n=8\)</p>]]></text>
+      <text><![CDATA[<p>\(n=16\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Größten zulässigen Wert unnötig unterschritten</p>]]></text>
       </feedback>

@@ -10,7 +10,7 @@ Ein Glücksrad mit zehn gleich großen Feldern, nummeriert von $1$ bis $10$, wir
 
 Für die Gegenereignisse gilt: $\overline{A}$ heißt „ungerade“, $\overline{B}$ heißt „höchstens $6$“.
 
-**Text → Menge:** „Die Zahl ist weder gerade noch größer als $6$.“ Gesucht sind die ungeraden Zahlen bis $6$: $\lbrace 1,3,5\rbrace$.
+**Text → Menge:** „Die Zahl ist weder gerade noch größer als $6$.“ Das sind die ungeraden Zahlen bis $6$, also $\lbrace 1,3,5\rbrace$.
 
 **Text → Symbol:** „Die Zahl ist ungerade oder größer als $6$.“ „Ungerade“ ist $\overline{A}$, „oder“ ist $\cup$: $\overline{A}\cup B$.
 

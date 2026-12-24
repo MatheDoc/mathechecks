@@ -58,13 +58,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\{1,2,3,4,5,6\}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesamte Grundmenge angegeben</p>]]></text>
+        <text><![CDATA[<p>Ganze Ergebnismenge angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\emptyset\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Komplement fälschlich als leere Menge gedeutet</p>]]></text>
+        <text><![CDATA[<p>Gegenereignis fälschlich als leere Menge gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(A=\{2,4,6\}\) und \(B=\{3,6\}\). Wie lautet \(A\cap B\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \(\{1,3\}\)? Die Augenzahl ist …</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\{6\}\)</p>]]></text>
+      <text><![CDATA[<p>ungerade und kleiner als \(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\{2,3,4,6\}\)</p>]]></text>
+      <text><![CDATA[<p>ungerade oder kleiner als \(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge mit Vereinigung verwechselt</p>]]></text>
+        <text><![CDATA[<p>„Und“ mit „oder“ verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\{2,4\}\)</p>]]></text>
+      <text><![CDATA[<p>entweder ungerade oder kleiner als \(4\), aber nicht beides</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Elemente aus A ohne gemeinsame Elemente gewählt</p>]]></text>
+        <text><![CDATA[<p>Genau eine der beiden Eigenschaften statt beider beschrieben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\emptyset\)</p>]]></text>
+      <text><![CDATA[<p>ungerade und mindestens \(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gemeinsames Element 6 übersehen</p>]]></text>
+        <text><![CDATA[<p>Zweite Eigenschaft fälschlich verneint</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -162,9 +162,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\{2,4\}\)</p>]]></text>
+      <text><![CDATA[<p>\(\{2,3,4\}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die nicht gemeinsamen Elemente aus A gewählt</p>]]></text>
+        <text><![CDATA[<p>„Oder“ als „entweder … oder“ gelesen, gemeinsames Element fehlt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -179,7 +179,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Mengenoperation bedeutet ‚A oder B, möglicherweise auch beides‘?</p>]]></text>
+      <text><![CDATA[<p>Welche Schreibweise bedeutet „\(A\) oder \(B\), möglicherweise auch beides“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -211,7 +211,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cap B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Oder‘ als Schnittmenge gelesen</p>]]></text>
+        <text><![CDATA[<p>„Oder“ als Schnittmenge gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -223,7 +223,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cap\overline{B}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Teil von A außerhalb B gewählt</p>]]></text>
+        <text><![CDATA[<p>Nur den Teil von \(A\) außerhalb von \(B\) gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Mengenoperation bedeutet ‚A und B‘?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel wird einmal geworfen. \(A\): „Die Augenzahl ist größer als \(3\).“ Welche Beschreibung passt zu \(\overline{A}\)? Die Augenzahl ist …</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\cap B\)</p>]]></text>
+      <text><![CDATA[<p>höchstens \(3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cup B\)</p>]]></text>
+      <text><![CDATA[<p>kleiner als \(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Und‘ als Vereinigung gelesen</p>]]></text>
+        <text><![CDATA[<p>Grenze vergessen: Sie gehört zum Gegenereignis</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\overline{A}\cup B\)</p>]]></text>
+      <text><![CDATA[<p>mindestens \(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Komplement ohne Grundlage ergänzt</p>]]></text>
+        <text><![CDATA[<p>Grenze richtig, aber Richtung nicht umgekehrt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cap\overline{B}\)</p>]]></text>
+      <text><![CDATA[<p>mindestens \(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintreten von B fälschlich ausgeschlossen</p>]]></text>
+        <text><![CDATA[<p>Ereignis statt Gegenereignis beschrieben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -317,13 +317,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\{6\}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>B statt Gegenereignis von B verwendet</p>]]></text>
+        <text><![CDATA[<p>\(B\) statt \(\overline{B}\) verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\{3\}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>A und B vertauscht</p>]]></text>
+        <text><![CDATA[<p>\(A\) und \(B\) vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -338,7 +338,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\Omega=\{1,2,3,4,5,6\}\), \(A=\{2,4,6\}\) und \(B=\{3,6\}\). Welche Menge beschreibt ‚weder A noch B‘?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\Omega=\{1,2,3,4,5,6\}\), \(A=\{2,4,6\}\) und \(B=\{3,6\}\). Welche Menge enthält alle Ergebnisse, die weder in \(A\) noch in \(B\) liegen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -382,7 +382,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\{2,3,4,6\}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vereinigung statt Komplement der Vereinigung gewählt</p>]]></text>
+        <text><![CDATA[<p>Vereinigung statt ihres Gegenereignisses gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Vereinfachung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \(\{2,4,5,6\}\)? Die Augenzahl ist …</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\overline{\overline{A}}=A\)</p>]]></text>
+      <text><![CDATA[<p>gerade oder größer als \(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\overline{\overline{A}}=\overline{A}\)</p>]]></text>
+      <text><![CDATA[<p>entweder gerade oder größer als \(4\), aber nicht beides</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Doppelte Verneinung nicht aufgehoben</p>]]></text>
+        <text><![CDATA[<p>Zahlen, die beide Eigenschaften haben, fälschlich ausgeschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\overline{\overline{A}}=\emptyset\)</p>]]></text>
+      <text><![CDATA[<p>gerade und größer als \(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Doppeltes Komplement als leere Menge gedeutet</p>]]></text>
+        <text><![CDATA[<p>„Oder“ mit „und“ verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\overline{\overline{A}}=\Omega\)</p>]]></text>
+      <text><![CDATA[<p>weder gerade noch größer als \(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Doppeltes Komplement immer mit der Grundmenge gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Gegenereignis der Vereinigung beschrieben</p>]]></text>
       </feedback>
     </answer>
   </question>

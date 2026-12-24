@@ -179,7 +179,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Versuchsreihen schätzen dieselbe Wahrscheinlichkeit: Reihe 1 mit 30, Reihe 2 mit 3 000 Würfen. Welche ist verlässlicher?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel zeigt bei 6 000 Würfen 1 500 Sechsen. Was folgt daraus?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Reihe 2</p>]]></text>
+      <text><![CDATA[<p>Er ist vermutlich nicht fair.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Reihe 1</p>]]></text>
+      <text><![CDATA[<p>Nichts, das kann immer Zufall sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kleine Stichprobe für genauer gehalten</p>]]></text>
+        <text><![CDATA[<p>Lange Reihe wie eine kurze beurteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>beide gleich</p>]]></text>
+      <text><![CDATA[<p>Er ist fair, Abweichungen sind normal.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Versuchsanzahl nicht berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Deutliche Abweichung trotz vieler Würfe übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>keine von beiden</p>]]></text>
+      <text><![CDATA[<p>Jetzt kommen weniger Sechsen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schätzen aus Daten grundsätzlich abgelehnt</p>]]></text>
+        <text><![CDATA[<p>Ausgleichsvorstellung</p>]]></text>
       </feedback>
     </answer>
   </question>

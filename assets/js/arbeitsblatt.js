@@ -108,7 +108,7 @@ async function beispiel(host) {
 const CLOZE = /\{\d+:(MC|MULTICHOICE|NUMERICAL_OPT|NUMERICAL|SHORTANSWER):((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}/g;
 
 // Auswahlfelder mit mehr Optionen stehen nicht als Kästchen auf dem Blatt, sondern als Karofläche.
-const MAX_KREUZE = 16;
+const MAX_KREUZE = 15;
 
 function numerischeFelder(text) {
     return [...String(text).matchAll(CLOZE)]
@@ -183,7 +183,7 @@ function clozeDruck(text, mitDiagramm = false) {
                 auswahl = true;
                 const optionen = dezimalkommaInFormeln(inhalt).split("~").filter(Boolean);
                 if (!druck) return optionen.find((o) => o.startsWith("="))?.slice(1) ?? "";
-                // Sehr lange Auswahllisten (Deutungen mit 24 Optionen) werden auf Papier frei formuliert.
+                // Sehr lange Auswahllisten (Deutungen mit 16 oder 24 Optionen) werden auf Papier frei formuliert.
                 if (optionen.length > MAX_KREUZE) {
                     formulieren = true;
                     return "";

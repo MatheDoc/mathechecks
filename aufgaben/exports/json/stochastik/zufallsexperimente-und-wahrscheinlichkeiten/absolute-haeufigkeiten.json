@@ -5,7 +5,7 @@
       "ein Auftrag von einem Kleinkunden stammt.",
       "ein Auftrag von einem Kleinkunden stammt und Basis-Qualität erfordert.",
       "ein Auftrag von einem Großkunden stammt oder Premium-Qualität erfordert.",
-      "entweder ein Auftrag von einem Großkunden stammt oder ein Auftrag Premium-Qualität erfordert.",
+      "ein Auftrag entweder von einem Großkunden stammt oder Premium-Qualität erfordert.",
       "ein Auftrag weder von einem Kleinkunden stammt noch Basis-Qualität erfordert."
     ],
     "antworten": [
@@ -17,20 +17,20 @@
     ]
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. In einer Erhebung wurden insgesamt 260 Fälle beobachtet: 53 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und eine Maske trägt; 92 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und keine Maske trägt; 95 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und eine Maske trägt; 20 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und keine Maske trägt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. In einer Erhebung wurden insgesamt 260 Fälle beobachtet: 223 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und eine Maske trägt; 14 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und keine Maske trägt; 18 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und eine Maske trägt; 5 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und keine Maske trägt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Passagier keine Maske trägt.",
       "ein Passagier einen gültigen Fahrschein hat und eine Maske trägt.",
       "ein Passagier keinen gültigen Fahrschein hat oder eine Maske trägt.",
-      "entweder ein Passagier einen gültigen Fahrschein hat oder ein Passagier eine Maske trägt.",
+      "ein Passagier entweder einen gültigen Fahrschein hat oder eine Maske trägt.",
       "ein Passagier weder einen gültigen Fahrschein hat noch eine Maske trägt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4308:0,0010}",
-      "{1:NUMERICAL:=0,2038:0,0010}",
-      "{1:NUMERICAL:=0,6462:0,0010}",
-      "{1:NUMERICAL:=0,7192:0,0010}",
-      "{1:NUMERICAL:=0,0769:0,0010}"
+      "{1:NUMERICAL:=0,0731:0,0010}",
+      "{1:NUMERICAL:=0,8577:0,0010}",
+      "{1:NUMERICAL:=0,9462:0,0010}",
+      "{1:NUMERICAL:=0,1231:0,0010}",
+      "{1:NUMERICAL:=0,0192:0,0010}"
     ]
   },
   {
@@ -39,7 +39,7 @@
       "ein Kunde ein heißes Getränk bestellt.",
       "ein Kunde eine Eisschokolade bestellt.",
       "ein Kunde einen Kaffee oder ein heißes Getränk bestellt.",
-      "entweder ein Kunde einen Kaffee bestellt oder ein Kunde ein heißes Getränk bestellt.",
+      "ein Kunde entweder einen Kaffee bestellt oder ein heißes Getränk bestellt.",
       "ein Kunde weder eine Schokolade noch ein heißes Getränk bestellt."
     ],
     "antworten": [
@@ -51,20 +51,20 @@
     ]
   },
   {
-    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. In einer Erhebung wurden insgesamt 207 Fälle beobachtet: 48 Fälle, in denen ein Paket als Expresssendung verschickt und am Tag nach der Abgabe zugestellt wird; 74 Fälle, in denen ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird; 35 Fälle, in denen ein Paket als Standardsendung verschickt und am Tag nach der Abgabe zugestellt wird; 50 Fälle, in denen ein Paket als Standardsendung verschickt und nicht am Tag nach der Abgabe zugestellt wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. In einer Erhebung wurden insgesamt 207 Fälle beobachtet: 41 Fälle, in denen ein Paket als Expresssendung verschickt und am Tag nach der Abgabe zugestellt wird; 2 Fälle, in denen ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird; 100 Fälle, in denen ein Paket als Standardsendung verschickt und am Tag nach der Abgabe zugestellt wird; 64 Fälle, in denen ein Paket als Standardsendung verschickt und nicht am Tag nach der Abgabe zugestellt wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Paket am Tag nach der Abgabe zugestellt wird.",
       "ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird.",
       "ein Paket als Expresssendung verschickt oder nicht am Tag nach der Abgabe zugestellt wird.",
-      "entweder ein Paket als Expresssendung verschickt wird oder ein Paket am Tag nach der Abgabe zugestellt wird.",
+      "ein Paket entweder als Expresssendung verschickt wird oder am Tag nach der Abgabe zugestellt wird.",
       "ein Paket weder als Expresssendung verschickt noch am Tag nach der Abgabe zugestellt wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4010:0,0010}",
-      "{1:NUMERICAL:=0,3575:0,0010}",
-      "{1:NUMERICAL:=0,8309:0,0010}",
-      "{1:NUMERICAL:=0,5266:0,0010}",
-      "{1:NUMERICAL:=0,2415:0,0010}"
+      "{1:NUMERICAL:=0,6812:0,0010}",
+      "{1:NUMERICAL:=0,0097:0,0010}",
+      "{1:NUMERICAL:=0,5169:0,0010}",
+      "{1:NUMERICAL:=0,4928:0,0010}",
+      "{1:NUMERICAL:=0,3092:0,0010}"
     ]
   },
   {
@@ -73,7 +73,7 @@
       "ein Bewerber Wirtschaftswissenschaftler ist.",
       "ein Bewerber einen Bachelor in Wirtschaftswissenschaft hat.",
       "ein Bewerber Mathematiker ist oder einen Bachelor hat.",
-      "entweder ein Bewerber Wirtschaftswissenschaftler ist oder ein Bewerber einen Bachelor hat.",
+      "ein Bewerber entweder Wirtschaftswissenschaftler ist oder einen Bachelor hat.",
       "ein Bewerber weder Wirtschaftswissenschaftler ist noch einen Master hat."
     ],
     "antworten": [
@@ -107,7 +107,7 @@
       "eine Hantel einen drehbaren Griff hat.",
       "eine Hantel aus Metall ist und einen drehbaren Griff hat.",
       "eine Hantel aus Kunststoff ist oder keinen drehbaren Griff hat.",
-      "entweder eine Hantel aus Metall ist oder eine Hantel keinen drehbaren Griff hat.",
+      "eine Hantel entweder aus Metall ist oder keinen drehbaren Griff hat.",
       "eine Hantel weder aus Metall ist noch einen drehbaren Griff hat."
     ],
     "antworten": [
@@ -119,7 +119,7 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. In einer Erhebung wurden insgesamt 268 Fälle beobachtet: 29 Fälle, in denen ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt; 71 Fälle, in denen ein Spiel ein Heimspiel ist und die Mannschaft es nicht gewinnt; 85 Fälle, in denen ein Spiel ein Auswärtsspiel ist und die Mannschaft es gewinnt; 83 Fälle, in denen ein Spiel ein Auswärtsspiel ist und die Mannschaft es nicht gewinnt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. In einer Erhebung wurden insgesamt 268 Fälle beobachtet: 78 Fälle, in denen ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt; 48 Fälle, in denen ein Spiel ein Heimspiel ist und die Mannschaft es nicht gewinnt; 74 Fälle, in denen ein Spiel ein Auswärtsspiel ist und die Mannschaft es gewinnt; 68 Fälle, in denen ein Spiel ein Auswärtsspiel ist und die Mannschaft es nicht gewinnt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "die Mannschaft ein Spiel nicht gewinnt.",
       "ein Spiel ein Heimspiel ist und die Mannschaft es nicht gewinnt.",
@@ -128,11 +128,11 @@
       "ein Spiel weder ein Heimspiel ist noch von der Mannschaft gewonnen wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,5746:0,0010}",
-      "{1:NUMERICAL:=0,2649:0,0010}",
-      "{1:NUMERICAL:=0,8918:0,0010}",
-      "{1:NUMERICAL:=0,4179:0,0010}",
-      "{1:NUMERICAL:=0,3097:0,0010}"
+      "{1:NUMERICAL:=0,4328:0,0010}",
+      "{1:NUMERICAL:=0,1791:0,0010}",
+      "{1:NUMERICAL:=0,7090:0,0010}",
+      "{1:NUMERICAL:=0,5448:0,0010}",
+      "{1:NUMERICAL:=0,2537:0,0010}"
     ]
   },
   {
@@ -141,7 +141,7 @@
       "ein Mitarbeiter im Home-Office arbeitet.",
       "ein Mitarbeiter in Teilzeit und im Home-Office arbeitet.",
       "ein Mitarbeiter in Präsenz oder in Teilzeit arbeitet.",
-      "entweder ein Mitarbeiter im Home-Office arbeitet oder ein Mitarbeiter in Vollzeit arbeitet.",
+      "ein Mitarbeiter entweder im Home-Office arbeitet oder in Vollzeit arbeitet.",
       "ein Mitarbeiter weder in Präsenz noch in Teilzeit arbeitet."
     ],
     "antworten": [
@@ -153,12 +153,12 @@
     ]
   },
   {
-    "einleitung": "Die Geschäftsleitung eines Restaurants interessiert sich dafür, wie kinderfreundlich die konkurrierenden Restaurants der Stadt sind. In einer Erhebung wurden insgesamt 174 Fälle beobachtet: 18 Fälle, in denen ein Restaurant über einen Biergarten und eine Spielecke verfügt; 12 Fälle, in denen ein Restaurant über einen Biergarten aber über keine Spielecke verfügt; 63 Fälle, in denen ein Restaurant über keinen Biergarten aber über eine Spielecke verfügt; 81 Fälle, in denen ein Restaurant weder über einen Biergarten noch über eine Spielecke verfügt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Die Geschäftsleitung eines Restaurants interessiert sich dafür, wie kinderfreundlich die konkurrierenden Restaurants der Stadt sind. In einer Erhebung wurden insgesamt 174 Fälle beobachtet: 18 Fälle, in denen ein Restaurant über einen Biergarten und eine Spielecke verfügt; 12 Fälle, in denen ein Restaurant über einen Biergarten, aber über keine Spielecke verfügt; 63 Fälle, in denen ein Restaurant über keinen Biergarten, aber über eine Spielecke verfügt; 81 Fälle, in denen ein Restaurant weder über einen Biergarten noch über eine Spielecke verfügt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Restaurant über einen Biergarten verfügt.",
-      "ein Restaurant über keinen Biergarten aber über eine Spielecke verfügt.",
+      "ein Restaurant über keinen Biergarten, aber über eine Spielecke verfügt.",
       "ein Restaurant über einen Biergarten oder eine Spielecke verfügt.",
-      "entweder ein Restaurant über keinen Biergarten verfügt oder ein Restaurant über keine Spielecke verfügt.",
+      "ein Restaurant entweder über keinen Biergarten verfügt oder über keine Spielecke verfügt.",
       "ein Restaurant weder über einen Biergarten noch über eine Spielecke verfügt."
     ],
     "antworten": [
@@ -175,7 +175,7 @@
       "ein Kunde ein Originalprodukt kauft.",
       "ein Kunde ein nachhaltiges Originalprodukt kauft.",
       "ein Kunde nachhaltige Holzkohle oder ein Nachahmerprodukt kauft.",
-      "entweder ein Kunde nachhaltige Holzkohle kauft oder ein Kunde ein Nachahmerprodukt kauft.",
+      "ein Kunde entweder nachhaltige Holzkohle kauft oder ein Nachahmerprodukt kauft.",
       "ein Kunde weder nachhaltige Holzkohle noch ein Originalprodukt kauft."
     ],
     "antworten": [
@@ -209,7 +209,7 @@
       "ein Empfänger auf den Link klickt.",
       "ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt.",
       "ein Empfänger älter als 60 Jahre ist oder nicht auf den Link klickt.",
-      "entweder ein Empfänger älter als 60 Jahre ist oder ein Empfänger nicht auf den Link klickt.",
+      "ein Empfänger entweder älter als 60 Jahre ist oder nicht auf den Link klickt.",
       "ein Empfänger weder älter als 60 Jahre ist noch auf den Link klickt."
     ],
     "antworten": [
@@ -221,12 +221,12 @@
     ]
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. In einer Erhebung wurden insgesamt 141 Fälle beobachtet: 24 Fälle, in denen ein Glas beide Fehler aufweist; 17 Fälle, in denen ein Glas einen Riss aber keinen Blaseneinschluss hat; 16 Fälle, in denen ein Glas keinen Riss aber einen Blaseneinschluss hat; 84 Fälle, in denen ein Glas keinen Fehler aufweist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. In einer Erhebung wurden insgesamt 141 Fälle beobachtet: 24 Fälle, in denen ein Glas beide Fehler aufweist; 17 Fälle, in denen ein Glas einen Riss, aber keinen Blaseneinschluss hat; 16 Fälle, in denen ein Glas keinen Riss, aber einen Blaseneinschluss hat; 84 Fälle, in denen ein Glas keinen Fehler aufweist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Glas einen Blaseneinschluss hat.",
-      "ein Glas einen Riss aber keinen Blaseneinschluss hat.",
+      "ein Glas einen Riss, aber keinen Blaseneinschluss hat.",
       "ein Glas keinen Riss oder einen Blaseneinschluss hat.",
-      "entweder ein Glas einen Riss hat oder ein Glas einen Blaseneinschluss hat.",
+      "ein Glas entweder einen Riss hat oder einen Blaseneinschluss hat.",
       "ein Glas weder einen Riss noch einen Blaseneinschluss hat."
     ],
     "antworten": [
@@ -243,7 +243,7 @@
       "ein vorgeschlagener Partner attraktiv ist.",
       "ein vorgeschlagener Partner ein unattraktiver Raucher ist.",
       "ein vorgeschlagener Partner unattraktiv ist oder nicht raucht.",
-      "entweder ein vorgeschlagener Partner attraktiv ist oder ein vorgeschlagener Partner nicht raucht.",
+      "ein vorgeschlagener Partner entweder attraktiv ist oder nicht raucht.",
       "ein vorgeschlagener Partner weder attraktiv ist noch raucht."
     ],
     "antworten": [
@@ -255,20 +255,20 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. In einer Erhebung wurden insgesamt 232 Fälle beobachtet: 68 Fälle, in denen eine Smartwatch fehlerfrei ist und aussortiert wird; 61 Fälle, in denen eine Smartwatch fehlerfrei ist und nicht aussortiert wird; 70 Fälle, in denen eine Smartwatch fehlerbehaftet ist und aussortiert wird; 33 Fälle, in denen eine Smartwatch fehlerbehaftet ist und nicht aussortiert wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. In einer Erhebung wurden insgesamt 232 Fälle beobachtet: 21 Fälle, in denen eine Smartwatch fehlerfrei ist und aussortiert wird; 185 Fälle, in denen eine Smartwatch fehlerfrei ist und nicht aussortiert wird; 24 Fälle, in denen eine Smartwatch fehlerbehaftet ist und aussortiert wird; 2 Fälle, in denen eine Smartwatch fehlerbehaftet ist und nicht aussortiert wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "eine Smartwatch fehlerfrei ist.",
       "eine Smartwatch fehlerfrei ist und aussortiert wird.",
       "eine Smartwatch fehlerfrei ist oder nicht aussortiert wird.",
-      "entweder eine Smartwatch fehlerbehaftet ist oder eine Smartwatch aussortiert wird.",
+      "eine Smartwatch entweder fehlerbehaftet ist oder aussortiert wird.",
       "eine Smartwatch weder fehlerfrei ist noch aussortiert wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,5560:0,0010}",
-      "{1:NUMERICAL:=0,2931:0,0010}",
-      "{1:NUMERICAL:=0,6983:0,0010}",
-      "{1:NUMERICAL:=0,4353:0,0010}",
-      "{1:NUMERICAL:=0,1422:0,0010}"
+      "{1:NUMERICAL:=0,8879:0,0010}",
+      "{1:NUMERICAL:=0,0905:0,0010}",
+      "{1:NUMERICAL:=0,8966:0,0010}",
+      "{1:NUMERICAL:=0,0991:0,0010}",
+      "{1:NUMERICAL:=0,0086:0,0010}"
     ]
   },
   {
@@ -289,20 +289,20 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen verkauft neue und gebrauchte Beamer. In einer Erhebung wurden insgesamt 226 Fälle beobachtet: 14 Fälle, in denen ein Kunde Neuware kauft und diese reklamiert; 81 Fälle, in denen ein Kunde Neuware kauft und diese nicht reklamiert; 39 Fälle, in denen ein Kunde Gebrauchtware kauft und diese reklamiert; 92 Fälle, in denen ein Kunde Gebrauchtware kauft und diese nicht reklamiert. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Unternehmen verkauft neue und gebrauchte Beamer. In einer Erhebung wurden insgesamt 226 Fälle beobachtet: 9 Fälle, in denen ein Kunde Neuware kauft und diese reklamiert; 88 Fälle, in denen ein Kunde Neuware kauft und diese nicht reklamiert; 13 Fälle, in denen ein Kunde Gebrauchtware kauft und diese reklamiert; 116 Fälle, in denen ein Kunde Gebrauchtware kauft und diese nicht reklamiert. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Kunde ein Produkt nicht reklamiert.",
       "ein Kunde Neuware kauft und diese nicht reklamiert.",
       "ein Kunde Gebrauchtware kauft oder die Ware reklamiert.",
-      "entweder ein Kunde Neuware kauft oder ein Kunde ein Produkt reklamiert.",
+      "ein Kunde entweder Neuware kauft oder ein Produkt reklamiert.",
       "ein Kunde weder Neuware kauft noch ein Produkt reklamiert."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,7655:0,0010}",
-      "{1:NUMERICAL:=0,3584:0,0010}",
-      "{1:NUMERICAL:=0,6416:0,0010}",
-      "{1:NUMERICAL:=0,5310:0,0010}",
-      "{1:NUMERICAL:=0,4071:0,0010}"
+      "{1:NUMERICAL:=0,9027:0,0010}",
+      "{1:NUMERICAL:=0,3894:0,0010}",
+      "{1:NUMERICAL:=0,6106:0,0010}",
+      "{1:NUMERICAL:=0,4469:0,0010}",
+      "{1:NUMERICAL:=0,5133:0,0010}"
     ]
   },
   {
@@ -311,7 +311,7 @@
       "einem Follower Bonny nicht gefällt.",
       "einem Follower Bonny gefällt, Ambition aber nicht.",
       "einem Follower mindestens einer der beiden Lippenstifte nicht gefällt.",
-      "entweder einem Follower Ambition nicht gefällt oder einem Follower Bonny nicht gefällt.",
+      "einem Follower entweder Ambition nicht gefällt oder Bonny nicht gefällt.",
       "einem Follower weder Ambition noch Bonny gefällt."
     ],
     "antworten": [
@@ -323,12 +323,12 @@
     ]
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. In einer Erhebung wurden insgesamt 243 Fälle beobachtet: 74 Fälle, in denen ein Produkt biologisch und regional ist; 75 Fälle, in denen ein Produkt biologisch ist aber nicht aus der Region stammt; 51 Fälle, in denen ein Produkt nicht biologisch ist aber aus der Region stammt; 43 Fälle, in denen ein Produkt nicht biologisch und nicht regional ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. In einer Erhebung wurden insgesamt 243 Fälle beobachtet: 74 Fälle, in denen ein Produkt biologisch und regional ist; 75 Fälle, in denen ein Produkt biologisch ist, aber nicht aus der Region stammt; 51 Fälle, in denen ein Produkt nicht biologisch ist, aber aus der Region stammt; 43 Fälle, in denen ein Produkt nicht biologisch und nicht regional ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Produkt regional ist.",
-      "ein Produkt biologisch ist aber nicht aus der Region stammt.",
+      "ein Produkt biologisch ist, aber nicht aus der Region stammt.",
       "ein Produkt nicht biologisch oder nicht regional ist.",
-      "entweder ein Produkt nicht biologisch ist oder ein Produkt regional ist.",
+      "ein Produkt entweder nicht biologisch ist oder regional ist.",
       "ein Produkt weder biologisch noch regional ist."
     ],
     "antworten": [

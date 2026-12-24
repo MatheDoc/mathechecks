@@ -53,21 +53,21 @@
       "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat keinen Einfluss darauf, ob er eine Maske trägt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2800:0,0001}",
-      "{1:NUMERICAL:=0,2232:0,0001}",
-      "{1:NUMERICAL:=0,8936:0,0001}",
+      "{1:NUMERICAL:=0,0500:0,0001}",
+      "{1:NUMERICAL:=0,7600:0,0001}",
+      "{1:NUMERICAL:=0,9835:0,0001}",
       "{1:NUMERICAL:=1,0000:0,0001}",
-      "{1:NUMERICAL:=0,6200:0,0001}",
-      "{1:NUMERICAL:=0,1764:0,0001}",
+      "{1:NUMERICAL:=0,6700:0,0001}",
+      "{1:NUMERICAL:=0,0799:0,0001}",
       "{1:MC:~Richtig~=Falsch}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.72,
-        "pba": 0.31,
-        "pbna": 0.62,
+        "pa": 0.95,
+        "pba": 0.8,
+        "pbna": 0.67,
         "givenSlots": [
           1,
           2,
@@ -294,7 +294,7 @@
     }
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "$P(A)$.",
       "$P(\\overline{A} \\cap \\overline{B})$.",
@@ -801,7 +801,7 @@
     "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist biologisch.</li><li>$B$: Ein Produkt ist regional.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "$P(\\overline{B})$.",
-      "die Wahrscheinlichkeit, dass ein Produkt biologisch ist aber nicht aus der Region stammt",
+      "die Wahrscheinlichkeit, dass ein Produkt biologisch ist, aber nicht aus der Region stammt",
       "die Wahrscheinlichkeit, dass ein Produkt nicht biologisch oder regional ist",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$.",
       "die Wahrscheinlichkeit, dass ein Bioprodukt aus der Region stammt",

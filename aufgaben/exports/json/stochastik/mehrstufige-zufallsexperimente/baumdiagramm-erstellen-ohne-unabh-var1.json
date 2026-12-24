@@ -56,22 +56,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4200:0,0001}",
-      "{1:NUMERICAL:=0,5700:0,0001}",
-      "{1:NUMERICAL:=0,7500:0,0001}",
-      "{1:NUMERICAL:=0,2394:0,0001}",
-      "{1:NUMERICAL:=0,1806:0,0001}",
-      "{1:NUMERICAL:=0,4350:0,0001}",
-      "{1:NUMERICAL:=0,1450:0,0001}"
+      "{1:NUMERICAL:=0,8900:0,0001}",
+      "{1:NUMERICAL:=0,8700:0,0001}",
+      "{1:NUMERICAL:=0,7400:0,0001}",
+      "{1:NUMERICAL:=0,7743:0,0001}",
+      "{1:NUMERICAL:=0,1157:0,0001}",
+      "{1:NUMERICAL:=0,0814:0,0001}",
+      "{1:NUMERICAL:=0,0286:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm (auf 4 NKS gerundet).",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.42,
-        "pba": 0.57,
-        "pbna": 0.75,
+        "pa": 0.89,
+        "pba": 0.87,
+        "pbna": 0.74,
         "givenSlots": [
           2,
           4,
@@ -315,7 +315,7 @@
     }
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>",
     "fragen": [
       "",
       "",

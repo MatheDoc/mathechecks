@@ -18,7 +18,8 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.stochastik.methoden.textbausteine import SCENARIOS
+from aufgaben.generators.stochastik.methoden.shared import _in_bereich
+from aufgaben.generators.stochastik.methoden.textbausteine import SCENARIOS, ABScenarioTemplate
 
 
 _EINFACH = ["pa", "pna", "pb", "pnb"]
@@ -53,6 +54,31 @@ def _antwort(atome: tuple[str, ...], counts: dict[str, int], total: int) -> str:
     return numerical(sum(counts[a] for a in atome) / total, tolerance=0.001, decimals=4)
 
 
+def _entweder_oder(erst: str, zweit: str) -> str:
+    """Nennt ein gemeinsames Subjekt („eine Hantel“) nur einmal, vor „entweder“."""
+    w1, w2 = erst.split(), zweit.split()
+    n = next((i for i, w in enumerate(w1) if w[0].isupper()), len(w1)) + 1
+    if w1[:n] == w2[:n]:
+        return f"{' '.join(w1[:n])} entweder {' '.join(w1[n:])} oder {' '.join(w2[n:])}"
+    return f"entweder {erst} oder {zweit}"
+
+
+def _im_bereich(counts: dict[str, int], scenario: ABScenarioTemplate) -> dict[str, int]:
+    """Verteilt dieselbe Gesamtanzahl nach den plausiblen Bereichen des Szenarios (ohne neue Zufallszahlen)."""
+    b = scenario.bereiche
+    if not b:
+        return counts
+    total = sum(counts.values())
+    p_a, p_ba, p_bna = (
+        _in_bereich(counts[atom], 8, 95, b[key]) / 100
+        for atom, key in (("ab", "pa"), ("anb", "pba"), ("nab", "pbna"))
+    )
+    n_a = round(total * p_a)
+    n_ab = round(n_a * p_ba)
+    n_nab = round((total - n_a) * p_bna)
+    return {"ab": n_ab, "anb": n_a - n_ab, "nab": n_nab, "nanb": total - n_a - n_nab}
+
+
 class AbsoluteHaeufigkeitenGenerator(TaskGenerator):
     generator_key = "stochastik.methoden.absolute_haeufigkeiten"
 
@@ -65,6 +91,7 @@ class AbsoluteHaeufigkeitenGenerator(TaskGenerator):
             texte = scenario.prob_texts
 
             counts = {atom: rng.randint(8, 95) for atom in ("ab", "anb", "nab", "nanb")}
+            counts = _im_bereich(counts, scenario)
             total = sum(counts.values())
 
             fragen: list[str] = []
@@ -84,7 +111,7 @@ class AbsoluteHaeufigkeitenGenerator(TaskGenerator):
             k = rng.choice(_ODER)
             frage(texte[k], _ATOME[k])
             erst, zweit, atome = rng.choice(_ENTWEDER)
-            frage(f"entweder {texte[erst]} oder {texte[zweit]}", atome)
+            frage(_entweder_oder(texte[erst], texte[zweit]), atome)
             frage(scenario.weder_noch[wn_key], _ATOME[wn_key])
 
             einleitung = (

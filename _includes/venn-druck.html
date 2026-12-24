@@ -1,0 +1,31 @@
+{%- comment -%}
+Venn-Diagramm als SVG für Arbeitsblätter (feste Größe, mehrere nebeneinander, Einträge in den Teilflächen).
+Geometrie und Farben wie assets/js/visuals/venn.js; am Bildschirm weiter venn.html verwenden.
+Parameter: markiert ("a,ab,b,n"), leer (true: alle Teilflächen weiß, zum Schraffieren), breite (Standard 54mm),
+label_a, label_b, label_x, text_a, text_ab, text_b, text_n (Eintrag je Teilfläche),
+schrift (Größe der Einträge, Standard 5), ereignisse (true: Teilflächen mit ihren Ereignissen beschriften).
+{%- endcomment -%}
+{%- assign vm = include.markiert | default: "" | split: "," -%}
+{%- assign va = include.label_a | default: "A" -%}
+{%- assign vb = include.label_b | default: "B" -%}
+{%- assign f0 = "rgba(31,119,180,0.10)" -%}{%- if include.leer -%}{%- assign f0 = "none" -%}{%- endif -%}
+{%- assign f1 = "rgba(31,119,180,0.72)" -%}
+{%- assign fa = f0 -%}{%- if vm contains "a" -%}{%- assign fa = f1 -%}{%- endif -%}
+{%- assign fab = f0 -%}{%- if vm contains "ab" -%}{%- assign fab = f1 -%}{%- endif -%}
+{%- assign fb = f0 -%}{%- if vm contains "b" -%}{%- assign fb = f1 -%}{%- endif -%}
+{%- assign fn = f0 -%}{%- if vm contains "n" -%}{%- assign fn = f1 -%}{%- endif -%}
+<svg class="venn-druck" viewBox="-0.5 -0.5 101 61" role="img" aria-label="Venn-Diagramm" style="display:block; width:{{ include.breite | default: '54mm' }}; max-width:100%; height:auto; margin:0 auto; break-inside:avoid" font-family="Arial, sans-serif" fill="#1a1a2e">
+<path fill-rule="evenodd" fill="{{ fn }}" d="M0 0H100V60H0Z M50 10.95 A22 22 0 1 0 50 49.05 A22 22 0 1 0 50 10.95Z"/>
+<path fill="{{ fa }}" d="M50 10.95 A22 22 0 1 0 50 49.05 A22 22 0 0 1 50 10.95Z"/>
+<path fill="{{ fab }}" d="M50 10.95 A22 22 0 0 1 50 49.05 A22 22 0 0 1 50 10.95Z"/>
+<path fill="{{ fb }}" d="M50 10.95 A22 22 0 1 1 50 49.05 A22 22 0 0 0 50 10.95Z"/>
+<g fill="none" stroke="#1a1a2e" stroke-width="0.6"><rect x="0" y="0" width="100" height="60"/><circle cx="39" cy="30" r="22"/><circle cx="61" cy="30" r="22"/></g>
+<g font-size="7" text-anchor="middle"><text x="19" y="13.5">{{ va }}</text><text x="81" y="13.5">{{ vb }}</text><text x="4.5" y="7.5">{{ include.label_x | default: "X" }}</text></g>
+<g font-size="{{ include.schrift | default: '5' }}" text-anchor="middle">
+{%- if include.ereignisse %}
+<text x="28" y="31.7">{{ va }} ∩ <tspan text-decoration="overline">{{ vb }}</tspan></text><text x="50" y="31.7">{{ va }} ∩ {{ vb }}</text><text x="72" y="31.7"><tspan text-decoration="overline">{{ va }}</tspan> ∩ {{ vb }}</text><text x="50" y="57.3"><tspan text-decoration="overline">{{ va }}</tspan> ∩ <tspan text-decoration="overline">{{ vb }}</tspan></text>
+{%- else %}
+<text x="28" y="31.7">{{ include.text_a }}</text><text x="50" y="31.7">{{ include.text_ab }}</text><text x="72" y="31.7">{{ include.text_b }}</text><text x="50" y="57.3">{{ include.text_n }}</text>
+{%- endif %}
+</g>
+</svg>

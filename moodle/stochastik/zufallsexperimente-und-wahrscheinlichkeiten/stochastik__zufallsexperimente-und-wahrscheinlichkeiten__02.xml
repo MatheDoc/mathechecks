@@ -20,7 +20,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚An einem Tag regnet es.‘ Was bedeutet \(P(A)\)?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): „Es regnet“ und \(B\): „Der Bus ist pünktlich“. Was bedeutet \(P(\overline{A}\cup\overline{B})\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit, dass es regnet</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für höchstens eines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ereignis ‚Es regnet‘</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für keines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ereignis A und seine Wahrscheinlichkeit nicht unterschieden</p>]]></text>
+        <text><![CDATA[<p>Vereinigung der Gegenereignisse als „weder noch“ gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit, dass es nicht regnet</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für mindestens eines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ereignis durch sein Gegenereignis ersetzt</p>]]></text>
+        <text><![CDATA[<p>Verneinung der beiden Ereignisse nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit, dass es an jedem Tag regnet</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für genau eines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelnen Tag fälschlich als Aussage über alle Tage gelesen</p>]]></text>
+        <text><![CDATA[<p>Fall, in dem keines der Ereignisse eintritt, ausgeschlossen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚An einem Tag regnet es.‘ Was bedeutet \(P(\overline{A})\)?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): „Morgen regnet es.“ Was bedeutet \(P(\overline{A})\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,19 +97,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit, dass es nicht regnet</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit, dass es morgen nicht regnet</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit, dass es regnet</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit, dass es morgen regnet</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Komplementzeichen ignoriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ereignis ‚Es regnet nicht‘</p>]]></text>
+      <text><![CDATA[<p>Ereignis „Morgen regnet es nicht“</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenereignis und seine Wahrscheinlichkeit nicht unterschieden</p>]]></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚Es regnet‘ und \(B\): ‚Der Bus ist pünktlich‘. Was bedeutet \(P(A\cap B)\)?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): „Es regnet“ und \(B\): „Der Bus ist pünktlich“. Was bedeutet \(P(A\cap B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚Es regnet‘ und \(B\): ‚Der Bus ist pünktlich‘. Was bedeutet \(P(A\cup B)\)?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): „Es regnet“ und \(B\): „Der Bus ist pünktlich“. Was bedeutet \(P(A\cup B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚Es regnet‘ und \(B\): ‚Der Bus ist pünktlich‘. Welche Schreibweise passt zu „Es regnet nicht und der Bus ist pünktlich“?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): „Es regnet“ und \(B\): „Der Bus ist pünktlich“. Welche Schreibweise gibt die Wahrscheinlichkeit an, dass es nicht regnet und der Bus pünktlich ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚Es regnet‘ und \(B\): ‚Der Bus ist pünktlich‘. Welche Schreibweise passt zu „Es regnet oder der Bus ist nicht pünktlich“?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): „Es regnet“ und \(B\): „Der Bus ist pünktlich“. Welche Schreibweise gibt die Wahrscheinlichkeit an, dass es regnet oder der Bus nicht pünktlich ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -323,7 +323,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Komplemente beiden Ereignissen falsch zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Komplement dem falschen Ereignis zugeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -338,7 +338,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ausdruck beschreibt, dass genau eines der Ereignisse \(A\) und \(B\) eintritt?</p>]]></text>
+      <text><![CDATA[<p>Welcher Ausdruck gibt die Wahrscheinlichkeit an, dass genau eines der Ereignisse \(A\) und \(B\) eintritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -376,13 +376,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fall ‚beide‘ nicht aus der Vereinigung entfernt</p>]]></text>
+        <text><![CDATA[<p>Fall „beide“ nicht aus der Vereinigung entfernt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fall ‚keines‘ statt ‚genau eines‘ gewählt</p>]]></text>
+        <text><![CDATA[<p>Fall „keines“ statt „genau eines“ gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Schreibweise bedeutet: Weder \(A\) noch \(B\) tritt ein?</p>]]></text>
+      <text><![CDATA[<p>Welche Schreibweise gibt die Wahrscheinlichkeit an, dass weder \(A\) noch \(B\) eintritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -423,7 +423,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cup\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Weder noch‘ als Vereinigung der Gegenereignisse gelesen</p>]]></text>
+        <text><![CDATA[<p>„Weder noch“ als Vereinigung der Gegenereignisse gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -435,7 +435,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Weder noch‘ mit ‚mindestens eines‘ verwechselt</p>]]></text>
+        <text><![CDATA[<p>„Weder noch“ mit „mindestens eines“ verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Schreibweise bedeutet: Mindestens eines der Ereignisse \(A\) und \(B\) tritt ein?</p>]]></text>
+      <text><![CDATA[<p>Welche Schreibweise gibt die Wahrscheinlichkeit an, dass mindestens eines der Ereignisse \(A\) und \(B\) eintritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -476,7 +476,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Mindestens eines‘ als gemeinsames Eintreten gelesen</p>]]></text>
+        <text><![CDATA[<p>„Mindestens eines“ als gemeinsames Eintreten gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -497,7 +497,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was beschreibt \(P(A\cap\overline{B})+P(\overline{A}\cap B)\)?</p>]]></text>
+      <text><![CDATA[<p>Was gibt \(P(A\cap\overline{B})+P(\overline{A}\cap B)\) an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Genau eines der Ereignisse \(A\) und \(B\) tritt ein</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für genau eines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Ereignisse treten ein</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für beide Ereignisse zugleich</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beide Summanden falsch als gemeinsamen Schnitt gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Mindestens eines der Ereignisse tritt ein</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für mindestens eines der Ereignisse</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gemeinsames Eintreten zusätzlich eingeschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Keines der Ereignisse tritt ein</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für keines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beide Gegenereignisse statt der gemischten Fälle gewählt</p>]]></text>
       </feedback>

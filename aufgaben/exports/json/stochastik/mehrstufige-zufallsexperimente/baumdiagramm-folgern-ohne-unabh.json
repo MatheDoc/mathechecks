@@ -44,18 +44,18 @@
       "$P(A \\cap \\overline{A})$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,5100:0,0001}",
-      "{1:NUMERICAL:=0,2842:0,0001}",
-      "{1:NUMERICAL:=0,7942:0,0001}",
+      "{1:NUMERICAL:=0,9100:0,0001}",
+      "{1:NUMERICAL:=0,0585:0,0001}",
+      "{1:NUMERICAL:=0,9685:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.51,
-        "pba": 0.3,
-        "pbna": 0.58,
+        "pa": 0.91,
+        "pba": 0.79,
+        "pbna": 0.65,
         "givenSlots": [
           1,
           2,
@@ -252,7 +252,7 @@
     }
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "die Wahrscheinlichkeit, dass die Mannschaft ein Spiel nicht gewinnt",
       "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt",
@@ -327,7 +327,7 @@
     "einleitung": "Die Geschäftsleitung eines Restaurants interessiert sich dafür, wie kinderfreundlich die konkurrierenden Restaurants der Stadt sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Restaurant hat einen Biergarten.</li><li>$B$: Ein Restaurant hat eine Spielecke.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "$P(B)$.",
-      "die Wahrscheinlichkeit, dass ein Restaurant über keinen Biergarten aber über eine Spielecke verfügt",
+      "die Wahrscheinlichkeit, dass ein Restaurant über keinen Biergarten, aber über eine Spielecke verfügt",
       "die Wahrscheinlichkeit, dass ein Restaurant über einen Biergarten oder eine Spielecke verfügt",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$."
     ],
@@ -471,7 +471,7 @@
     "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "die Wahrscheinlichkeit, dass ein Glas keinen Blaseneinschluss hat",
-      "die Wahrscheinlichkeit, dass ein Glas keinen Riss aber einen Blaseneinschluss hat",
+      "die Wahrscheinlichkeit, dass ein Glas keinen Riss, aber einen Blaseneinschluss hat",
       "die Wahrscheinlichkeit, dass ein Glas zumindest einen Fehler nicht aufweist",
       "$P(B \\cap \\overline{B})$."
     ],

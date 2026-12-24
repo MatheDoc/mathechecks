@@ -1,53 +1,53 @@
 {
     "fragen": [
         {
-            "frage": "Es sei \\(A\\): ‚An einem Tag regnet es.‘ Was bedeutet \\(P(A)\\)?",
-            "antworten": ["Wahrscheinlichkeit, dass es regnet", "Ereignis ‚Es regnet‘", "Wahrscheinlichkeit, dass es nicht regnet", "Wahrscheinlichkeit, dass es an jedem Tag regnet"],
-            "fehler": ["Ereignis A und seine Wahrscheinlichkeit nicht unterschieden", "Ereignis durch sein Gegenereignis ersetzt", "Einzelnen Tag fälschlich als Aussage über alle Tage gelesen"]
+            "frage": "Es sei \\(A\\): „Es regnet“ und \\(B\\): „Der Bus ist pünktlich“. Was bedeutet \\(P(\\overline{A}\\cup\\overline{B})\\)?",
+            "antworten": ["Wahrscheinlichkeit für höchstens eines der beiden Ereignisse", "Wahrscheinlichkeit für keines der beiden Ereignisse", "Wahrscheinlichkeit für mindestens eines der beiden Ereignisse", "Wahrscheinlichkeit für genau eines der beiden Ereignisse"],
+            "fehler": ["Vereinigung der Gegenereignisse als „weder noch“ gelesen", "Verneinung der beiden Ereignisse nicht beachtet", "Fall, in dem keines der Ereignisse eintritt, ausgeschlossen"]
         },
         {
-            "frage": "Es sei \\(A\\): ‚An einem Tag regnet es.‘ Was bedeutet \\(P(\\overline{A})\\)?",
-            "antworten": ["Wahrscheinlichkeit, dass es nicht regnet", "Wahrscheinlichkeit, dass es regnet", "Ereignis ‚Es regnet nicht‘", "Wahrscheinlichkeit, dass es an keinem Tag regnet"],
+            "frage": "Es sei \\(A\\): „Morgen regnet es.“ Was bedeutet \\(P(\\overline{A})\\)?",
+            "antworten": ["Wahrscheinlichkeit, dass es morgen nicht regnet", "Wahrscheinlichkeit, dass es morgen regnet", "Ereignis „Morgen regnet es nicht“", "Wahrscheinlichkeit, dass es an keinem Tag regnet"],
             "fehler": ["Komplementzeichen ignoriert", "Gegenereignis und seine Wahrscheinlichkeit nicht unterschieden", "Einzelnen Tag fälschlich als Aussage über alle Tage gelesen"]
         },
         {
-            "frage": "Es sei \\(A\\): ‚Es regnet‘ und \\(B\\): ‚Der Bus ist pünktlich‘. Was bedeutet \\(P(A\\cap B)\\)?",
+            "frage": "Es sei \\(A\\): „Es regnet“ und \\(B\\): „Der Bus ist pünktlich“. Was bedeutet \\(P(A\\cap B)\\)?",
             "antworten": ["Wahrscheinlichkeit für Regen und einen pünktlichen Bus", "Wahrscheinlichkeit für Regen oder einen pünktlichen Bus", "Wahrscheinlichkeit für Regen und einen unpünktlichen Bus", "Wahrscheinlichkeit für keines der beiden Ereignisse"],
             "fehler": ["Schnittmenge als Oder-Verknüpfung gelesen", "Gegenereignis von B ergänzt", "Schnittmenge der beiden Gegenereignisse gewählt"]
         },
         {
-            "frage": "Es sei \\(A\\): ‚Es regnet‘ und \\(B\\): ‚Der Bus ist pünktlich‘. Was bedeutet \\(P(A\\cup B)\\)?",
+            "frage": "Es sei \\(A\\): „Es regnet“ und \\(B\\): „Der Bus ist pünktlich“. Was bedeutet \\(P(A\\cup B)\\)?",
             "antworten": ["Wahrscheinlichkeit für mindestens eines der Ereignisse", "Wahrscheinlichkeit für Regen und einen pünktlichen Bus", "Wahrscheinlichkeit für genau eines der beiden Ereignisse", "Wahrscheinlichkeit für keines der beiden Ereignisse"],
             "fehler": ["Vereinigung als Schnittmenge gelesen", "Gemeinsames Eintreten fälschlich ausgeschlossen", "Gegenereignis der Vereinigung gewählt"]
         },
         {
-            "frage": "Es sei \\(A\\): ‚Es regnet‘ und \\(B\\): ‚Der Bus ist pünktlich‘. Welche Schreibweise passt zu „Es regnet nicht und der Bus ist pünktlich“?",
+            "frage": "Es sei \\(A\\): „Es regnet“ und \\(B\\): „Der Bus ist pünktlich“. Welche Schreibweise gibt die Wahrscheinlichkeit an, dass es nicht regnet und der Bus pünktlich ist?",
             "antworten": ["\\(P(\\overline{A}\\cap B)\\)", "\\(P(A\\cap\\overline{B})\\)", "\\(P(\\overline{A}\\cup B)\\)", "\\(P(A\\cap B)\\)"],
             "fehler": ["Komplement dem falschen Ereignis zugeordnet", "Und-Verknüpfung als Oder-Verknüpfung geschrieben", "Verneinung von A ausgelassen"]
         },
         {
-            "frage": "Es sei \\(A\\): ‚Es regnet‘ und \\(B\\): ‚Der Bus ist pünktlich‘. Welche Schreibweise passt zu „Es regnet oder der Bus ist nicht pünktlich“?",
+            "frage": "Es sei \\(A\\): „Es regnet“ und \\(B\\): „Der Bus ist pünktlich“. Welche Schreibweise gibt die Wahrscheinlichkeit an, dass es regnet oder der Bus nicht pünktlich ist?",
             "antworten": ["\\(P(A\\cup\\overline{B})\\)", "\\(P(A\\cap\\overline{B})\\)", "\\(P(\\overline{A}\\cup B)\\)", "\\(P(A\\cup B)\\)"],
-            "fehler": ["Oder-Verknüpfung als Und-Verknüpfung geschrieben", "Komplemente beiden Ereignissen falsch zugeordnet", "Verneinung von B ausgelassen"]
+            "fehler": ["Oder-Verknüpfung als Und-Verknüpfung geschrieben", "Komplement dem falschen Ereignis zugeordnet", "Verneinung von B ausgelassen"]
         },
         {
-            "frage": "Welcher Ausdruck beschreibt, dass genau eines der Ereignisse \\(A\\) und \\(B\\) eintritt?",
+            "frage": "Welcher Ausdruck gibt die Wahrscheinlichkeit an, dass genau eines der Ereignisse \\(A\\) und \\(B\\) eintritt?",
             "antworten": ["\\(P(A\\cup B)-P(A\\cap B)\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cup B)\\)", "\\(P(\\overline{A}\\cap\\overline{B})\\)"],
-            "fehler": ["Nur gemeinsames Eintreten gewählt", "Fall ‚beide‘ nicht aus der Vereinigung entfernt", "Fall ‚keines‘ statt ‚genau eines‘ gewählt"]
+            "fehler": ["Nur gemeinsames Eintreten gewählt", "Fall „beide“ nicht aus der Vereinigung entfernt", "Fall „keines“ statt „genau eines“ gewählt"]
         },
         {
-            "frage": "Welche Schreibweise bedeutet: Weder \\(A\\) noch \\(B\\) tritt ein?",
+            "frage": "Welche Schreibweise gibt die Wahrscheinlichkeit an, dass weder \\(A\\) noch \\(B\\) eintritt?",
             "antworten": ["\\(P(\\overline{A}\\cap\\overline{B})\\)", "\\(P(\\overline{A}\\cup\\overline{B})\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cup B)\\)"],
-            "fehler": ["‚Weder noch‘ als Vereinigung der Gegenereignisse gelesen", "Gegenereignisse durch ursprüngliche Ereignisse ersetzt", "‚Weder noch‘ mit ‚mindestens eines‘ verwechselt"]
+            "fehler": ["„Weder noch“ als Vereinigung der Gegenereignisse gelesen", "Gegenereignisse durch ursprüngliche Ereignisse ersetzt", "„Weder noch“ mit „mindestens eines“ verwechselt"]
         },
         {
-            "frage": "Welche Schreibweise bedeutet: Mindestens eines der Ereignisse \\(A\\) und \\(B\\) tritt ein?",
+            "frage": "Welche Schreibweise gibt die Wahrscheinlichkeit an, dass mindestens eines der Ereignisse \\(A\\) und \\(B\\) eintritt?",
             "antworten": ["\\(P(A\\cup B)\\)", "\\(P(A\\cap B)\\)", "\\(P(\\overline{A}\\cap\\overline{B})\\)", "\\(P(A\\cup B)-P(A\\cap B)\\)"],
-            "fehler": ["‚Mindestens eines‘ als gemeinsames Eintreten gelesen", "Gegenereignis gewählt", "Fall, in dem beide eintreten, ausgeschlossen"]
+            "fehler": ["„Mindestens eines“ als gemeinsames Eintreten gelesen", "Gegenereignis gewählt", "Fall, in dem beide eintreten, ausgeschlossen"]
         },
         {
-            "frage": "Was beschreibt \\(P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)\\)?",
-            "antworten": ["Genau eines der Ereignisse \\(A\\) und \\(B\\) tritt ein", "Beide Ereignisse treten ein", "Mindestens eines der Ereignisse tritt ein", "Keines der Ereignisse tritt ein"],
+            "frage": "Was gibt \\(P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)\\) an?",
+            "antworten": ["Wahrscheinlichkeit für genau eines der beiden Ereignisse", "Wahrscheinlichkeit für beide Ereignisse zugleich", "Wahrscheinlichkeit für mindestens eines der Ereignisse", "Wahrscheinlichkeit für keines der beiden Ereignisse"],
             "fehler": ["Beide Summanden falsch als gemeinsamen Schnitt gelesen", "Gemeinsames Eintreten zusätzlich eingeschlossen", "Beide Gegenereignisse statt der gemischten Fälle gewählt"]
         }
     ]

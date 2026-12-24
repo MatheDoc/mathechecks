@@ -18,6 +18,7 @@ from dataclasses import dataclass
 
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import mc, numerical
+from aufgaben.core.typografie import zahl_de
 from aufgaben.generators.base import TaskGenerator
 
 
@@ -144,7 +145,7 @@ class GesetzGrosseZahlenGenerator(TaskGenerator):
             "Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.",
             f"Bei {m} weiteren {k.versuchen} ist ungefähr {e}-mal mit „{k.treffer}“ zu rechnen, die tatsächliche Anzahl kann aber davon abweichen.",
             f"Die Wahrscheinlichkeit für „{k.treffer}“ ist {k.naechster} dieselbe, auch wenn zuvor mehrmals hintereinander „{k.gegen}“ eingetreten ist.",
-            f"Die relative Häufigkeit nach {n_lang} {k.versuchen} liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach {n_kurz} {k.versuchen}.",
+            f"Die relative Häufigkeit nach {zahl_de(n_lang)} {k.versuchen} liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach {n_kurz} {k.versuchen}.",
         ]
         falsch = [
             f"Nach fünfmal „{k.gegen}“ hintereinander ist „{k.treffer}“ {k.naechster} wahrscheinlicher, damit es sich ausgleicht.",
