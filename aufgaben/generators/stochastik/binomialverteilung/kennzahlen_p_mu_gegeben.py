@@ -40,7 +40,8 @@ class BinomialKennzahlenPMuGegebenGenerator(TaskGenerator):
                     f"{scenario.success_genitive_plural or scenario.success_plural} beträgt $\\mu = {_de(mu, 2)}$."
                 ),
                 (
-                    f"{probability_intros[2]} Der Erwartungswert beträgt $\\mu = {_de(mu, 2)}$."
+                    f"{probability_intros[2]} Der Erwartungswert der Anzahl der "
+                    f"{scenario.success_genitive_plural or scenario.success_plural} beträgt $\\mu = {_de(mu, 2)}$."
                 ),
             ]
 

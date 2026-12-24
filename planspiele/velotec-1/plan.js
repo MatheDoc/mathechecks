@@ -12,7 +12,7 @@ const SPIEL = Spiel({
     ] },
     { name: 'Betrieb', thema: 'Du setzt den Preis und planst mit schwankenden Kosten.', kapitel: [
       { key: 'patent', title: 'Das Patent', kurz: 'Eine Erfindung gehört dir allein. Jetzt legst du den Preis fest.', checks: [OF(1), OF(4), OF(5)] },
-      { key: 'eigenbau', title: 'Eigenbau', kurz: 'Der Aluminiumpreis schwankt. Bis wohin lohnt es sich, selbst zu fertigen?', checks: [OF(6), EK(6)], folgt: true },
+      { key: 'eigenbau', title: 'Eigenbau', kurz: 'Der Aluminiumpreis schwankt. Bis wohin lohnt es sich, selbst zu fertigen?', checks: [OF(6), EK(6)] },
     ] },
   ],
   /* Texte der Links ins Training */

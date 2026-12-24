@@ -1,5 +1,5 @@
 'use strict';
-/* Gemeinsame Rechnung der Velotec-Kapitel, ohne Oberfläche: Terme in TeX, Gleichungen bis Grad 3, ertragsgesetzliche Kostenfunktion, Anhänger der Stufe Werkstatt.
+/* Gemeinsame Rechnung der Velotec-Kapitel, ohne Oberfläche: Terme in TeX, Gleichungen bis Grad 3, ertragsgesetzliche Kostenfunktion, Anhänger der Stufen Werkstatt und Betrieb.
    Braucht ../kapitel-baustein/kern.js. Gerechnet wird in € und Stück: K(x) = a x^3 - b x^2 + c x + d. */
 const Velotec = (() => {
   const { EPS, reihe, zahl, eur, tz } = Kern;
@@ -57,5 +57,12 @@ const Velotec = (() => {
     { key: 'packesel', name: 'Packesel', mz: 'Packesel', mzD: 'Packeseln', unter: 'Lastenanhänger', text: 'Wenige Stück, aufwendige Fertigung, hoher Preis. Trägt eine Waschmaschine.', a: [0.004, 0.005, 0.008], xm: reihe(125, 250, 25), bm: reihe(260, 400, 10), d: reihe(30000, 80000, 2000) },
   ];
 
-  return { sgn, poly, loese, zahl0, Kosten, MODELLE };
+  /* Die drei Neuheiten der Stufe Betrieb (Das Patent, Eigenbau). Die Bereiche der Zahlen stehen in den Kapiteln, dort rechnet man einmal je Quartal, einmal je Woche. */
+  const BETRIEB = [
+    { key: 'taucher', name: 'Haubentaucher', mz: 'Haubentaucher', unter: 'Anhänger, der schwimmen kann', text: 'Rollt hinter dem Rad zum See und fährt dort als Boot weiter. Der günstigste der drei.' },
+    { key: 'sieben', name: 'Siebenschläfer', mz: 'Siebenschläfer', unter: 'Anhänger, in dem man schläft', text: 'Bett, Dach und Leselampe für die Radreise. Viel Handarbeit, hoher Preis.' },
+    { key: 'barista', name: 'Barista', mz: 'Baristas', unter: 'Anhänger, der zum Café wird', text: 'Markise auf, Tresen raus, Espresso marsch. Kleine Serie, sehr hoher Preis.' },
+  ];
+
+  return { sgn, poly, loese, zahl0, Kosten, MODELLE, BETRIEB };
 })();

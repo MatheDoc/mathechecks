@@ -33,7 +33,7 @@
         {
             "frage": "Für \\(X\\sim B(25;0{,}2)\\): Wie groß ist \\(\\sigma\\)?",
             "antworten": ["\\(2\\)","\\(4\\)","\\(5\\)","\\(\\sqrt{5}\\)"],
-            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert statt Standardabweichung gewählt","Faktor \\(1-p\\) vergessen"],
+            "fehler": ["Wurzel vergessen (Varianz statt Standardabweichung)","Erwartungswert statt Standardabweichung gewählt","Faktor \\(1-p\\) vergessen"],
             "vorlage": {
                 "frage": "Für \\(X\\sim B([[n]];[[p]])\\): Wie groß ist \\(\\sigma\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
@@ -78,7 +78,7 @@
         {
             "frage": "Für eine Binomialverteilung gilt \\(n=9\\), \\(\\mu=3\\). Wie groß ist \\(\\sigma\\)?",
             "antworten": ["\\(\\sqrt{2}\\)","\\(2\\)","\\(3\\)","\\(\\sqrt{3}\\)"],
-            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert gewählt","Faktor \\(1-p\\) vergessen"],
+            "fehler": ["Wurzel vergessen (Varianz statt Standardabweichung)","Erwartungswert gewählt","Faktor \\(1-p\\) vergessen"],
             "vorlage": {
                 "frage": "Für eine Binomialverteilung gilt \\(n=[[n]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(\\sigma\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
@@ -123,7 +123,7 @@
         {
             "frage": "Für eine Binomialverteilung gilt \\(p=0{,}5\\), \\(\\mu=8\\). Wie groß ist \\(\\sigma\\)?",
             "antworten": ["\\(2\\)","\\(4\\)","\\(8\\)","\\(\\sqrt{8}\\)"],
-            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert gewählt","Faktor \\(1-p\\) vergessen"],
+            "fehler": ["Wurzel vergessen (Varianz statt Standardabweichung)","Erwartungswert gewählt","Faktor \\(1-p\\) vergessen"],
             "vorlage": {
                 "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(\\sigma\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]

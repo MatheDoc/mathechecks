@@ -243,7 +243,7 @@ SCENARIOS: list[ScenarioTemplate] = [
         objects_definite_plural="Krüge",
         success_predicate=("Kratzer", "haben", "hat"),
         failure_predicate=("keine Kratzer", "haben", "hat"),
-        success_plural="Krüge mit Kratzer",
+        success_plural="Krüge mit Kratzern",
         failure_plural="Krüge ohne Kratzer",
         success_event_accusative="einen Krug mit Kratzer",
     ),

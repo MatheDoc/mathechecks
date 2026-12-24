@@ -29,4 +29,4 @@ a) **Fehler bei der Auswahl:** Es wurde der Wert gewählt, dessen Wahrscheinlich
 
 b) **Richtig:** Für $n=82$ gilt $0{,}9498<0{,}95$, für $n=83$ gilt $0{,}9668\geq 0{,}95$. Die Gärtnerin muss mindestens 83 Samen aussäen.
 
-c) **Weitere Samenanzahlen:** Alle Anzahlen über 83 erfüllen die Bedingung ebenfalls, denn mit mehr Samen wird die Wahrscheinlichkeit für mindestens 60 keimende Samen immer größer.
+c) **Mittelwert genügt nicht:** 60 ist nur der Durchschnitt. Oft keimen weniger Samen, oft mehr. Mit 75 Samen werden 60 Keimlinge deshalb nur in gut der Hälfte der Fälle erreicht ($P(X\geq 60)\approx 0{,}5685$), nicht in mindestens 95 % der Fälle.

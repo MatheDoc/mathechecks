@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Eigenbau</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
+<style>
+  :root { --bg: #0d0906; --panel: #1e1711; --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
+    --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
+    --rand: rgba(255,220,180,.35); --kopf: #6b4026; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
+  .buero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.52fr) minmax(0, 1fr); }
+  .akte mjx-container { font-size: 96% !important; } .par { display: inline-flex; align-items: center; gap: 5px; } .par input { width: 62px; padding: 5px 7px; text-align: right; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../velotec-gemeinsam/kosten.js"></script>
+<script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Eigenbau, { zahl, eur, tz, ganz } = Kern, { sgn } = Velotec, { MODELLE } = P, { set, fit } = K, { anhaenger, markiert, konstruktion, karte, LEUTE } = VeloBilder;
+  const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' }, SCHAR = ['#ffd9a8', '#ff9a3c', '#d9552b'];
+  const { rechnerkarte, rechner, uebernimm, achsen, kurve, ablesen } = VeloWerkzeug(F);
+
+  /* ================= Links Lage, rechts Diagramm und Rechner ================= */
+  /* Eine neue Lage gilt links und rechts erst, wenn ihre Meldung gelesen ist */
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was));
+  const tText = t => zahl(t, ganz(t) ? 0 : ganz(+(10 * t).toFixed(6)) ? 1 : 2);
+  const phase = () => da(6) ? 3 : da(5) ? 2 : da('grenze') ? 1 : 0;
+  function links(s) {
+    const f = phase(), { name, mz } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
+    const auftrag = `Eine Handelskette nimmt zwölf Wochen lang jede Woche ${H(`${zahl(s.x0)} ${mz}`)} ab und bezahlt ${H(eur(s.p))} je Stück.${f ? '' : ' Das Aluminium kauft Velotec jede Woche neu, und sein Preis schwankt stark.'}`;
+    const lage = f < 2 ? h('Der Großauftrag', auftrag) + (f ? `<p style="margin-top:8px"><b class="hell">Auftragsfertiger:</b> ${eur(s.q)} je Stück, fertig geliefert. Unsere festen Kosten ${s.halle === 'bleibt' ? 'laufen in so einer Woche weiter' : 'entfallen in so einer Woche'}.</p>` : '')
+      : f === 2 ? h('Aluminium zum Festpreis', `Der Einkäufer hat einen Jahresvertrag: Das Aluminium für einen ${name} kostet ab jetzt fest ${H(eur(s.aFest))}.`)
+      : h('Ein Konkurrent bietet mit', `Die Handelskette vergibt einen Jahresauftrag, wenn Material und Lohn je Stück im günstigsten Fall ${H(`höchstens ${eur(s.P)}`)} betragen. Sie bezahlt dann beides und dazu einmalig ${H(eur(s.B))}. Die Stückzahl bestimmt Velotec.`);
+    const akte = f < 2 ? `Kosten in einer Woche:<br>$K_a(x)=${P.KaTex(s)}$<br><span class="small dim">$x$: Zahl der ${mz}<br>$a$: Aluminium für einen ${name} in €</span>`
+      : f === 2 ? `Kosten in einer Woche:<br>$K(x)=${P.Kt(s, s.b).tex}$<br><span class="small dim">$x$: Zahl der ${mz}, Beträge in €</span>`
+      : `Kosten in einer Woche:<br>$K_t(x)=${P.KtTex(s)}$<br><span class="small dim">$x$: Zahl der ${mz}, Beträge in €<br>$t$: Ausbau der Fertigung</span><br>Heute $t=${tz(s.b)}$, möglich bis $t=${tz(s.tMax)}$<br>Umbau: ${eur(s.rate)} je 1, um das $t$ steigt`;
+    return `<div class="panel">${lage}</div><div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">${akte}</div></div>
+      <div class="panel">${K.notizblock(K.S.notiz.filter(q => f > 1 ? q.zwei : !f || q.wert === Kern.GROSS).map(q => ({ t: q.merke, wichtig: q.wert === Kern.GROSS })))}</div>`;
+  }
+  function rechts(s) {
+    const f = phase(), lg = (col, t, e) => `<span style="white-space:nowrap"><i class="lg ${e ? 'e' : ''}" style="background:${col}"></i>${t}</span> `, knopf = '<button class="btn ghost klein" data-act="kx" title="Kostenfunktion in den Rechner übernehmen">K(x)</button>', par = (id, n) => `<label class="par small">${n} = ${K.rechenfeld(id, `title="Wert für ${n}, mit dem K(x) übernommen wird"`)}</label>`;
+    const titel = f < 2 ? 'Einnahmen und Kosten einer Woche' : f === 2 ? 'Kosten einer Woche' : 'Material und Lohn je Stück';
+    const legende = f < 2 ? lg(F.erloes, 'Einnahmen', 1) + '<br>Kosten für $a=$' + s.kurven.map((a, i) => lg(SCHAR[i], zahl(a))).join('') : f === 2 ? lg(F.kosten, 'Kosten', 1) : '$t=$' + s.schar.map((t, i) => lg(SCHAR[i], tText(t))).join('') + lg(F.akzent, 'Vorgabe');
+    return `<div class="panel"><h3>${titel}</h3><canvas id="bild" class="bild" style="height:200px;margin-top:8px"></canvas><p class="small dim" style="margin-top:6px">${legende}</p></div>
+      ${rechnerkarte(`<span class="row" style="gap:8px">${f < 2 ? par('pa', 'a') : f === 3 ? par('pt', 't') : ''}${knopf}</span>`)}`;
+  }
+  /* Term für K mit dem eingetragenen Wert von a bzw. t. Ergebnisse heißen danach K₂₄₀(45). */
+  const tiefer = v => zahl(v).replace(/\u00a0/g, '').replace(/\d/g, z => '₀₁₂₃₄₅₆₇₈₉'[z]);
+  function nimmK() {
+    const { s } = K.S, f = phase(); if (f === 2) return uebernimm(P.Kt(s, s.b).text, 'K');
+    const id = f < 2 ? 'pa' : 'pt', v = Kern.parse(K.feld(id)); if (v == null) return K.el('r-' + id).focus();
+    uebernimm((f < 2 ? P.Ka(s, v) : P.Kt(s, v)).text, 'K' + tiefer(v));
+  }
+  /* Die variablen Stückkosten für drei Werte von t, dazu die Vorgabe; auch im Lauf */
+  const kvAchsen = (x, W, H, s, o) => achsen(x, W, H, { xM: s.xM2, lo: .85 * Math.min(s.P, P.tief(s, s.tMax)), hi: 1.04 * s.c, je: true, ...o });
+  function vorgabe(x, A, W, P_) { x.strokeStyle = F.akzent; x.lineWidth = 2; x.setLineDash([7, 5]); x.beginPath(); x.moveTo(A.L, A.Y(P_)); x.lineTo(W - A.R, A.Y(P_)); x.stroke(); x.setLineDash([]); }
+  const rahmen = (x, A, W, H, male) => { x.save(); x.beginPath(); x.rect(A.L, A.T - 2, W - A.L - A.R, H - A.B - A.T + 2); x.clip(); male(); x.restore(); };
+  function maleBild() {
+    const c = K.el('bild'), x = fit(c), { s } = K.S, W = c.clientWidth, H = c.clientHeight, f = phase();
+    if (f === 3) {
+      const A = kvAchsen(x, W, H, s), L = s.schar.map((t, i) => [`t = ${tText(t)}`, v => P.Kt(s, t).kv(v), SCHAR[i]]);
+      rahmen(x, A, W, H, () => L.forEach(([, g, col]) => kurve(x, A, g, s.xM2, col))); vorgabe(x, A, W, s.P); return ablesen(x, A, W, H, s.xM2, L, true);
+    }
+    const E = v => s.p * v, L = f === 2 ? [['Kosten', v => P.Kt(s, s.b).K(v), F.kosten]] : [['Einnahmen', E, F.erloes], ...s.kurven.map((a, i) => [`a = ${zahl(a)}`, v => P.Ka(s, a).K(v), SCHAR[i]])];
+    const hi = 1.04 * Math.max(...L.map(l => l[1](s.xM))), A = achsen(x, W, H, { xM: s.xM, lo: 0, hi });
+    rahmen(x, A, W, H, () => L.forEach(([, g, col]) => kurve(x, A, g, s.xM, col))); ablesen(x, A, W, H, s.xM, L);
+  }
+  const meldung = (was, s) => was === 'grenze' ? P.fertiger(s) : was === 5 ? P.jahr(s) : was === 6 ? P.angebot(s) : null;
+
+  /* ---------- Lauf 1: zwölf Wochen, oben der Aluminiumpreis gegen die Grenze, darunter, wer gebaut hat ---------- */
+  function lkw(x, px, y, s, farbe) {
+    x.save(); x.translate(px, y); x.scale(s, s); x.fillStyle = farbe; x.fillRect(-34, 0, 68, 4); x.fillStyle = '#8d959c'; x.beginPath(); x.roundRect(-31, -38, 42, 31, 2); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(-31, -38, 42, 3);
+    x.fillStyle = '#5b6b78'; x.beginPath(); x.moveTo(13, -30); x.lineTo(23, -30); x.lineTo(31, -19); x.lineTo(31, -7); x.lineTo(13, -7); x.closePath(); x.fill(); x.fillStyle = '#cfe6ee'; x.beginPath(); x.moveTo(17, -27); x.lineTo(22, -27); x.lineTo(27, -19); x.lineTo(17, -19); x.closePath(); x.fill();
+    [-20, -8, 22].forEach(q => { x.fillStyle = '#0e0b0a'; x.beginPath(); x.arc(q, -5, 5, 0, 7); x.fill(); x.fillStyle = '#b8aea0'; x.beginPath(); x.arc(q, -5, 2, 0, 7); x.fill(); }); x.restore();
+  }
+  function laufGrenze(s, e) {
+    const N = 12, as = s.pfad, lo = Math.min(...as, s.aGrenz), hi = Math.max(...as, s.aGrenz), rand = (hi - lo) * .16;
+    return { zaehler: ['Woche', 'Aluminium je Stück', 'Diese Woche gebaut von', 'Ergebnis bisher'], warten: 'Jeden Montag kommt der neue Aluminiumpreis. Bis zu deiner Grenze baut Velotec selbst, darüber kommt der Lkw des Auftragsfertigers.<br>Grüner Boden: die bessere Wahl. Roter Boden: Die andere Wahl hätte mehr gebracht.', hoehe: 236, dauer: 6, titel: 'Die zwölf Wochen', bericht: P.berichtGrenze(s, e), male(u, x, W, H) {
+      const k = Math.min(N, Math.floor(u * N + 1e-6)), w = e.wochen[k - 1], G = e.wochen.slice(0, k).reduce((a, v) => a + v.G, 0), L = 62, T = 22, B = 132, X = i => L + (W - L - 12) * (i + .5) / N, Y = a => T + (B - T) * (hi + rand - Math.max(lo - rand, Math.min(hi + rand, a))) / (hi - lo + 2 * rand);
+      set('z1', `${k} von ${N}`); set('z2', w ? eur(w.a) : '–'); set('z3', w ? w.eigen ? 'Velotec' : 'Auftragsfertiger' : '–'); set('z4', sgn(Math.round(G)), G >= 0 ? 'gain' : 'loss');
+      x.font = '13px system-ui'; x.fillStyle = F.dim; x.textAlign = 'left'; x.fillText('Aluminium, € je Stück', 6, 14); x.strokeStyle = F.gitter; x.lineWidth = 1;
+      const st = VeloWerkzeug(F).schritt((hi - lo) / 3); x.textAlign = 'right'; for (let v = Math.ceil((lo - rand) / st) * st; v <= hi + rand; v += st) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - 12, Y(v)); x.stroke(); x.fillText(zahl(v), L - 8, Y(v) + 4); }
+      const linie = (v, col, t, oben) => { x.strokeStyle = col; x.lineWidth = 2; x.setLineDash([7, 5]); x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - 12, Y(v)); x.stroke(); x.setLineDash([]); x.font = '600 13px system-ui'; const b = x.measureText(t).width + 12; x.fillStyle = F.grund; x.fillRect(W - 12 - b, Y(v) + (oben ? -22 : 4), b, 18); x.fillStyle = col; x.textAlign = 'right'; x.fillText(t, W - 18, Y(v) + (oben ? -9 : 17)); };
+      x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 1.5; x.beginPath(); e.wochen.slice(0, k).forEach((v, i) => x.lineTo(X(i), Y(v.a))); x.stroke();
+      if (u >= 1 && e.falsch) linie(s.aGrenz, F.gain, `beste Grenze ${eur(s.aGrenz)}`, s.aGrenz > e.v); linie(e.v, F.akzent, `deine Grenze ${eur(e.v)}`, e.v >= s.aGrenz || Y(e.v) > B - 20);
+      e.wochen.slice(0, k).forEach((v, i) => { const col = v.falsch ? F.loss : F.gain; x.fillStyle = col; x.beginPath(); x.arc(X(i), Y(v.a), i === k - 1 && u < 1 ? 7 : 5, 0, 7); x.fill(); v.eigen ? markiert(x, X(i), 206, .82, s.modell.key, col) : lkw(x, X(i), 206, .82, col); });
+      x.font = '13px system-ui'; x.fillStyle = F.dim; x.textAlign = 'center'; for (let i = 0; i < N; i++) x.fillText(i ? `${i + 1}` : 'Woche 1', X(i), H - 8);
+    } };
+  }
+  /* ---------- Lauf 2: Der Tiefpunkt der bekannten Kurve wandert mit dem Umbau zur Vorgabe ---------- */
+  function laufUmbau(s, e) {
+    const bleib = e.t === s.b;
+    return { zaehler: ['Ausbau t', 'Material und Lohn je Stück, günstigster Fall', 'Kosten des Umbaus', 'Jahresauftrag'], warten: bleib ? 'Alles bleibt, wie es ist. Die Handelskette sieht sich eure Kosten an …' : 'Die neuen Maschinen kommen. Mit jedem Schritt sinkt der günstigste Punkt der Kurve, und die Rechnung wächst …', hoehe: 238, dauer: 6, titel: 'Der Umbau', bericht: P.berichtUmbau(s, e), male(u, x, W, H) {
+      const v = K.anteil(u, .05, .85), t = s.b + (e.t - s.b) * v, f = P.Kt(s, t), fertig = u >= 1, B = Math.round(W * .66), xb = f.xBM * (bleib ? v : 1), y = f.kv(xb), gut = y <= s.P + 1e-7, col = fertig ? e.ok ? F.gain : F.loss : gut ? F.gain : F.text;
+      set('z1', zahl(t, 2)); set('z2', eur(y, 2), fertig ? e.ok ? 'gain' : 'loss' : ''); set('z3', eur(s.rate * (t - s.b), 0)); set('z4', fertig ? e.ok ? sgn(s.B) : 'geht an andere' : '…', fertig ? e.ok ? 'gain' : 'loss' : '');
+      const A = kvAchsen(x, B, H, s, { nx: 8, ny: 5 }); rahmen(x, A, B, H, () => { if (!bleib) kurve(x, A, q => P.Kt(s, s.b).kv(q), s.xM2, 'rgba(255,217,168,.4)', [6, 5]); kurve(x, A, q => f.kv(q), s.xM2, F.kosten); }); vorgabe(x, A, B, s.P);
+      x.font = '600 13px system-ui'; const text = `Vorgabe ${eur(s.P)}`, b = x.measureText(text).width + 12; x.fillStyle = F.grund; x.fillRect(A.L + 4, A.Y(s.P) + 4, b, 18); x.fillStyle = F.akzent; x.textAlign = 'left'; x.fillText(text, A.L + 10, A.Y(s.P) + 17);
+      x.fillStyle = col; x.beginPath(); x.arc(A.X(xb), A.Y(y), 7, 0, 7); x.fill();
+      if (!bleib) { x.font = '13px system-ui'; x.fillStyle = F.dim; x.textAlign = 'right'; x.fillText('gestrichelt: vor dem Umbau', B - 14, 15); }
+      const mx = B + (W - B) / 2; if (fertig) markiert(x, mx, H - 48, 2.6, s.modell.key, col); else anhaenger(x, mx, H - 48, 2.6, s.modell.key, 0);
+      x.font = '600 15px system-ui'; x.textAlign = 'center'; x.fillStyle = fertig ? col : F.dim; x.fillText(fertig ? e.ok ? 'Die Handelskette unterschreibt' : 'Kein Jahresauftrag' : 'Bekommt Velotec den Auftrag?', mx, H - 12);
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const grenze = {
+    id: 'grenze', werte: (s, [v]) => P.werteGrenze(s, v), lauf: laufGrenze, beste: s => Math.round(s.aGrenz), schlecht: s => Math.round(s.aFix),
+    stelle: s => ({ rede: ['meister', `Montags erfahre ich, was das Aluminium für einen ${s.modell.name} diese Woche kostet. Dann muss es schnell gehen: selbst bauen oder abgeben? Gib mir eine feste Grenze, dann brauche ich dich nicht jedes Mal zu fragen.`],
+      auftrag: 'Bis zu welchem Aluminiumpreis baut Velotec selbst?', ziel: 'Liegt der Preis darüber, baut in dieser Woche der Auftragsfertiger. Ziel: das beste Ergebnis nach zwölf Wochen.', einheit: '€', knopf: 'Grenze festlegen', leer: 'Trage eine Grenze ein.' }),
+    pruefe: (s, [v]) => v >= 0 ? '' : 'Die Grenze kann nicht negativ sein.', text: (s, e) => `Grenze für Aluminium: ${eur(e.v)}`,
+  };
+  const umbau = {
+    id: 'umbau', werte: (s, [v]) => P.werteUmbau(s, v), lauf: laufUmbau, beste: s => s.tBest, schlecht: s => s.umbau === 'lohnt' ? s.b : s.tMax,
+    stelle: s => ({ rede: ['chefin', 'Ein Umbau kostet Geld, ein verpasster Auftrag auch. Bauen wir um, und wenn ja, wie weit? Oder lassen wir alles, wie es ist? Ich verlasse mich auf dich.'],
+      auftrag: 'Auf welchen Wert von $t$ baust du die Fertigung aus?', ziel: `Heute ist $t=${tz(s.b)}$. Trage diesen Wert ein, wenn du nicht umbauen willst. Ziel: Vom Jahresauftrag soll nach dem Umbau möglichst viel übrig bleiben.`, einheit: '', knopf: 'So machen wir es', leer: 'Trage einen Wert für t ein.' }),
+    pruefe: (s, [v]) => v !== 0 && (v < s.b || v > s.tMax) ? `Möglich sind Werte von ${zahl(s.b, 2)} (kein Umbau) bis ${zahl(s.tMax, 2)}.` : ganz(+(v * 100).toFixed(6)) ? '' : 'Höchstens zwei Nachkommastellen.',
+    text: (s, e) => e.t === s.b ? 'Kein Umbau' : `Umbau auf t = ${zahl(e.t)}`,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('eigenbau'), logik: P, auswahl: MODELLE,
+    ablauf: [0, 1, 2, 3, 4, grenze, 5, 6, 7, umbau],
+    texte: {
+      teil: s => `mit dem ${s.modell.name}`,
+      start: { titel: 'Womit gehst du in Serie?', text: 'Eine Handelskette bestellt im großen Stil, aber der Aluminiumpreis fährt Achterbahn. Such dir einen Anhänger aus. Danach entscheidest du, wann Velotec selbst baut und wie weit ihr die Fertigung ausbaut.' },
+      tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
+    },
+    leute: LEUTE,
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => konstruktion(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
+    links, rechts, rechner, male: maleBild, meldung,
+    pruefeAntwort: (q, [v]) => q.einheit === 'Stück' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Stückzahl.' : '',
+    wertText: q => (q.einheit ? '' : 't = ') + zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (ganz(+(Math.abs(q.soll) * 100).toFixed(6)) ? '' : ' (gerundet)'),
+    aktionen: { kx: nimmK },
+    bilanz(s) {
+      const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
+      return { titel: `Der ${m.name} geht in Serie`, name: m.name, knopf: 'Anderen Anhänger wählen', bild: (x, W, H) => anhaenger(x, 58, H - 4, 1.25, m.key), saetze: [`Beim ${a.name} und beim ${b.name} sind die Zahlen ganz andere. Beim nächsten Mal laufen die festen Kosten vielleicht anders weiter, oder der Umbau lohnt sich nicht.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

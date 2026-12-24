@@ -37,12 +37,13 @@ class BinomialKennzahlenNMuGegebenGenerator(TaskGenerator):
                     f"Im Durchschnitt sind {_de(mu, 2)} {scenario.success_plural} zu erwarten."
                 ),
                 (
-                    f"{scenario.intro_prefix} Für {n} {scenario.sample_object_plural} wird im Mittel "
-                    f"mit {_de(mu, 2)} {scenario.success_plural} gerechnet."
+                    f"{scenario.intro_prefix} Für {n} {scenario.sample_object_plural} werden im Mittel "
+                    f"{_de(mu, 2)} {scenario.success_plural} erwartet."
                 ),
                 (
                     f"{scenario.intro_prefix} {n} {scenario.sample_object_plural} werden zufällig ausgewählt. "
-                    f"Der Erwartungswert liegt bei $\\mu = {_de(mu, 2)}$."
+                    f"Der Erwartungswert der Anzahl der "
+                    f"{scenario.success_genitive_plural or scenario.success_plural} beträgt $\\mu = {_de(mu, 2)}$."
                 ),
             ]
 

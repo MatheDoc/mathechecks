@@ -9,7 +9,7 @@ Für eine binomialverteilte Zufallsgröße $X$ hängen Erwartungswert und Standa
 $$
 \begin{align*}
 \mu &= n\cdot p = 20 \cdot 0{,}5 = 10 \\
-\sigma &= \sqrt{n\cdot p\cdot (1-p)}= \sqrt{20 \cdot 0{,}5 \cdot 0{,}5} \approx 2{,}2361
+\sigma &= \sqrt{n\cdot p\cdot (1-p)}= \sqrt{20 \cdot 0{,}5 \cdot 0{,}5} \approx 2{,}24
 \end{align*}
 $$
 
@@ -19,7 +19,7 @@ $$
 \begin{align*}
 25 &= 200 \cdot p \quad |:200\\
 p &= 0{,}125\\
-\sigma &= \sqrt{200\cdot 0{,}125\cdot (1-0{,}125)}\approx 4{,}6771
+\sigma &= \sqrt{200\cdot 0{,}125\cdot (1-0{,}125)}\approx 4{,}68
 \end{align*}
 $$
 
@@ -29,6 +29,6 @@ $$
 \begin{align*}
 12 &= n \cdot 0{,}15 \quad |:0{,}15\\
 n &= 80\\
-\sigma &= \sqrt{80\cdot 0{,}15\cdot (1-0{,}15)}\approx 3{,}1937
+\sigma &= \sqrt{80\cdot 0{,}15\cdot (1-0{,}15)}\approx 3{,}19
 \end{align*}
 $$

@@ -45,7 +45,7 @@ c) Wie verändert sich die Wahrscheinlichkeit für mindestens $k$ Treffer, wenn 
 </table>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-a) $P(X\geq 8)\geq 0{,}9$: Das erste „mindestens“ gehört zur Wahrscheinlichkeit, das zweite zur Trefferanzahl.
+a) $P(X\geq 8)\geq 0{,}9$: „Mindestens 90 %“ gehört zur Wahrscheinlichkeit, „mindestens 8 Treffer“ zur Trefferanzahl. „Mindestens werfen“ sagt, dass das kleinste $n$ gesucht ist.
 
 b) Mindestens 14 Freiwürfe: Für $n=13$ ist die Wahrscheinlichkeit mit 0,8346 noch zu klein, für $n=14$ beträgt sie 0,9067.
 
@@ -62,8 +62,8 @@ Das gelingt, weil sich die Wahrscheinlichkeit nur in eine Richtung verändert, w
 <section class="ab-ueberblick" markdown="1">
 <h3>Überblick</h3>
 
-1. **Bedingung aufschreiben:** Was ist gegeben, was gesucht? Notiere eine Ungleichung für $P(X\leq k)$ oder $P(X\geq k)$.
-2. **Kleinster oder größter Wert?** „Wie viele Versuche mindestens?“ sucht das kleinste, „wie viele höchstens?“ das größte $n$, ebenso bei $p$. Bei $k$ überlegst du, welche Werte die Bedingung ohnehin erfüllen: Bei $P(X\geq k)\geq 0{,}9$ sind es die kleinen, gesucht ist also das größte $k$.
+1. **Bedingung aufschreiben:** Was ist gegeben, was gesucht? Notiere die Ungleichung.
+2. **Kleinster oder größter Wert?** „Wie viele Versuche mindestens?“ sucht das kleinste, „wie viele höchstens?“ das größte $n$, ebenso bei $p$. Bei $P(X\geq k)\geq 0{,}9$ ist das größte $k$ gesucht, denn kleine $k$ erfüllen die Bedingung ohnehin; bei $P(X\leq k)\geq 0{,}9$ ist es umgekehrt.
 3. **Startwert wählen:** $n\approx\frac{k}{p}$, $p\approx\frac{k}{n}$ oder $k\approx n\cdot p$.
 4. **Probieren**, bis die Bedingung zwischen zwei Nachbarwerten kippt. Taschenrechner: $P(X\leq k)=\operatorname{Bcd}(0;k;n;p)$ und $P(X\geq k)=\operatorname{Bcd}(k;n;n;p)$.
 </section>
@@ -102,36 +102,36 @@ Nun zählt die Trainerin die **Fehlwürfe** der Basketballspielerin. Die Zufalls
 
 a) Wie oft darf sie höchstens werfen, damit die Wahrscheinlichkeit für höchstens 6 Fehlwürfe mindestens 75 % beträgt?
 
-Gegeben sind $p=0{,}3$ und $k=6$. Gesucht ist das größte $n$ mit $P(Y\leq 6)\geq \luecke[20mm]$. Mit mehr Würfen wird diese Wahrscheinlichkeit <span class="ab-luecke"></span>.
+Gegeben sind $p=0{,}3$ und $k=6$. Gesucht ist das größte $n$ mit $P(Y\leq 6)\geq \luecke[20mm]$. Mit mehr Würfen wird diese Wahrscheinlichkeit <span class="ab-luecke"></span>. Startwert: $n\approx\frac{6}{0{,}3}=\luecke[15mm]$. Probiere weiter, bis die Bedingung kippt, und vergleiche beide Werte mit der Schranke.
 
 $$
 \begin{align*}
-\text{für }n=17 \text{ gilt: } P(Y\leq 6)&\approx\luecke[30mm]\\
-\text{für }n=\luecke[15mm] \text{ gilt: } P(Y\leq 6)&\approx\luecke[30mm]
+\text{für }n=\luecke[15mm] \text{ gilt: } P(Y\leq 6)&\approx\luecke[50mm]\\
+\text{für }n=\luecke[15mm] \text{ gilt: } P(Y\leq 6)&\approx\luecke[50mm]
 \end{align*}
 $$
 
 Das größte $n$ ist also $n=\luecke[15mm]$.
 
-b) Sie trainiert weiter und wirft 40-mal. Wie groß darf die Wahrscheinlichkeit für einen Fehlwurf höchstens sein, damit sie mit einer Wahrscheinlichkeit von mindestens 80 % höchstens 10 Fehlwürfe hat (auf 2 NKS)?
+b) Sie trainiert weiter und wirft 40-mal. Wie groß darf die Wahrscheinlichkeit für einen Fehlwurf höchstens sein, damit sie mit einer Wahrscheinlichkeit von mindestens 80 % höchstens 10 Fehlwürfe hat (in Schritten von 0,01)?
 
-Gegeben sind $n=\luecke[15mm]$ und $k=\luecke[15mm]$. Gesucht ist das größte $p$ mit $\luecke[45mm]$.
+Gegeben sind $n=\luecke[15mm]$ und $k=\luecke[15mm]$. Gesucht ist das größte $p$ mit $\luecke[45mm]$. Startwert: $p\approx\luecke[20mm]$.
 
 $$
 \begin{align*}
-\text{für }p=\luecke[20mm] \text{ gilt: } P(Y\leq 10)&\approx\luecke[30mm]\\
-\text{für }p=\luecke[20mm] \text{ gilt: } P(Y\leq 10)&\approx\luecke[30mm]
+\text{für }p=\luecke[20mm] \text{ gilt: } P(Y\leq 10)&\approx\luecke[50mm]\\
+\text{für }p=\luecke[20mm] \text{ gilt: } P(Y\leq 10)&\approx\luecke[50mm]
 \end{align*}
 $$
 
 Das größte $p$ ist also $p=\luecke[20mm]$.
 
-c) Wieder geht jeder Wurf mit einer Wahrscheinlichkeit von 30 % daneben, und sie wirft 40-mal. Bestimme das kleinste $k$, sodass sie mit einer Wahrscheinlichkeit von mindestens 95 % höchstens $k$ Fehlwürfe hat.
+c) Wieder geht jeder Wurf mit einer Wahrscheinlichkeit von 30 % daneben, und sie wirft 40-mal. Mit höchstens wie vielen Fehlwürfen kann sie mit einer Wahrscheinlichkeit von mindestens 95 % rechnen?
 
-<div class="ab-raum" style="--zeilen:4"></div>
+<div class="ab-raum" style="--zeilen:5"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-a) Gesucht ist das größte $n$ mit $P(Y\leq 6)\geq 0{,}75$. Mit mehr Würfen wird diese Wahrscheinlichkeit kleiner.
+a) Gesucht ist das größte $n$ mit $P(Y\leq 6)\geq 0{,}75$. Mit mehr Würfen wird diese Wahrscheinlichkeit kleiner. Für den Startwert $n=20$ ist sie mit 0,6080 noch zu klein, also werden kleinere $n$ probiert.
 
 $$
 \begin{aligned}
@@ -142,7 +142,7 @@ $$
 
 Das größte $n$ ist also $n=17$.
 
-b) Gegeben sind $n=40$ und $k=10$. Gesucht ist das größte $p$ mit $P(Y\leq 10)\geq 0{,}8$.
+b) Gegeben sind $n=40$ und $k=10$. Gesucht ist das größte $p$ mit $P(Y\leq 10)\geq 0{,}8$. Startwert: $p\approx\frac{10}{40}=0{,}25$. Dort ist die Wahrscheinlichkeit mit 0,5839 noch zu klein, also werden kleinere $p$ probiert.
 
 $$
 \begin{aligned}
@@ -162,7 +162,7 @@ $$
 \end{aligned}
 $$
 
-Das kleinste $k$ ist also $k=17$.
+Das kleinste $k$ ist also $k=17$. Sie kann mit höchstens 17 Fehlwürfen rechnen.
 </div>
 </section>
 
@@ -226,7 +226,7 @@ Es dürfen höchstens 206 Computer untersucht werden.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 7</h3>
 
-<div data-ab-fehler data-raum="3,2,2" data-titel="Aufgabe 7" data-zusatz="Welche weiteren Samenanzahlen erfüllen die Bedingung der Gärtnerin ebenfalls? Begründe ohne neue Rechnung."></div>
+<div data-ab-fehler data-raum="3,2,2" data-titel="Aufgabe 7" data-zusatz="Von 75 Samen keimen im Mittel 60. Warum genügen 75 Samen trotzdem nicht?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
@@ -247,7 +247,7 @@ c) Der Hersteller möchte werben: „Wer 20 Packungen kauft, erhält mit einer W
 <div class="ab-raum" style="--zeilen:6"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 8" markdown="1">
-a) Das Gegenereignis zu „mindestens eine Figur“ ist „keine Figur“. Eine Packung enthält mit der Wahrscheinlichkeit $1-0{,}125=0{,}875$ keine Figur, alle $n$ Packungen also mit der Wahrscheinlichkeit $0{,}875^n$.
+a) Das Gegenereignis zu „mindestens eine Figur“ ist „keine Figur“. Eine Packung enthält mit der Wahrscheinlichkeit $1-0{,}125=0{,}875$ keine Figur, alle $n$ Packungen also mit der Wahrscheinlichkeit $0{,}875^n$. Damit gilt $P(X\geq 1)=1-P(X=0)=1-0{,}875^n$.
 
 b) Gesucht ist das kleinste $n$ mit $1-0{,}875^n\geq 0{,}95$, also $0{,}875^n\leq 0{,}05$. Gleichheit gilt für
 

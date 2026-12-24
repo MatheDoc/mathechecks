@@ -2,19 +2,19 @@
 /* Das Patent, Spiellogik ohne Oberfläche (README.md). Braucht ../../kapitel-baustein/kern.js und ../../velotec-gemeinsam/kosten.js.
    Gerechnet wird durchgehend in € und Stück: K(x) = a x^3 - b x^2 + c x + d, p(x) = n - m x. Preise sind ganze €, verkauft werden ganze Stück. */
 const Patent = (() => {
-  const { EPS, zufall, reihe, zahl, eur, tz, KLEIN, GROSS } = Kern, { sgn, poly, loese, zahl0, Kosten } = Velotec;
+  const { EPS, zufall, reihe, zahl, eur, tz, KLEIN, GROSS } = Kern, { sgn, poly, loese, zahl0, Kosten, BETRIEB } = Velotec;
 
   /* nah: Bei Zahlen aus der Preis-Absatz-Funktion (q.fein) zählen auch Nachkommastellen */
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe: x => zahl(x), nah: (q, x, b) => q.fein ? 0.004 : Math.max(q.einheit === 'Stück' ? 0 : 0.6, Math.abs(b) * 0.0005),
     knapp: (q, x) => q.rand && Math.abs(x - q.soll) <= 1 ? 'Das ist knapp daneben. Prüfe, in welche Richtung hier gerundet werden muss.' : Math.abs(x - q.soll) <= Math.abs(q.soll) * 0.02 ? 'Das ist knapp daneben. Rechne genauer oder runde erst am Ende.' : '' });
 
-  /* Alle Namen sind männlich (der Haubentaucher, einen Haubentaucher); mz: Mehrzahl.
+  /* Die Anhänger stehen in kosten.js (BETRIEB). Alle Namen sind männlich (der Haubentaucher, einen Haubentaucher); mz: Mehrzahl.
      a, xw (Wendestelle von K), c, d, m, n: Bereiche der Zahlen */
-  const MODELLE = [
-    { key: 'taucher', name: 'Haubentaucher', mz: 'Haubentaucher', unter: 'Anhänger, der schwimmen kann', text: 'Rollt hinter dem Rad zum See und fährt dort als Boot weiter. Der günstigste der drei.', a: [.004, .005, .008, .01], xw: reihe(75, 150, 25), c: reihe(250, 600, 10), d: reihe(20000, 60000, 2000), m: [2, 2.5, 4], n: reihe(900, 1500, 10) },
-    { key: 'sieben', name: 'Siebenschläfer', mz: 'Siebenschläfer', unter: 'Anhänger, in dem man schläft', text: 'Bett, Dach und Leselampe für die Radreise. Viel Handarbeit, hoher Preis.', a: [.01, .02], xw: reihe(40, 90, 10), c: reihe(400, 1000, 20), d: reihe(20000, 60000, 2000), m: [4, 6, 8], n: reihe(1800, 3000, 20) },
-    { key: 'barista', name: 'Barista', mz: 'Baristas', unter: 'Anhänger, der zum Café wird', text: 'Markise auf, Tresen raus, Espresso marsch. Kleine Serie, sehr hoher Preis.', a: [.2, .25, .4, .5], xw: reihe(20, 60, 5), c: reihe(1200, 3000, 50), d: reihe(30000, 90000, 2000), m: [12, 16, 24, 32], n: reihe(4500, 9000, 20) },
-  ];
+  const BEREICH = {
+    taucher: { a: [.004, .005, .008, .01], xw: reihe(75, 150, 25), c: reihe(250, 600, 10), d: reihe(20000, 60000, 2000), m: [2, 2.5, 4], n: reihe(900, 1500, 10) },
+    sieben: { a: [.01, .02], xw: reihe(40, 90, 10), c: reihe(400, 1000, 20), d: reihe(20000, 60000, 2000), m: [4, 6, 8], n: reihe(1800, 3000, 20) },
+    barista: { a: [.2, .25, .4, .5], xw: reihe(20, 60, 5), c: reihe(1200, 3000, 50), d: reihe(30000, 90000, 2000), m: [12, 16, 24, 32], n: reihe(4500, 9000, 20) },
+  }, MODELLE = BETRIEB.map(m => ({ ...m, ...BEREICH[m.key] }));
   const FAELLE = { ereignis: ['miete', 'material', 'nachfrage'], richtung: ['rauf', 'runter'] };
 
   /* Ein Quartal: Kosten f und Preis-Absatz-Funktion p(x) = n - m x */

@@ -10,8 +10,8 @@ Gegeben sind $p=0{,}61$ und $k=144$. Gesucht ist das kleinste $n$ mit $P(X\geq 1
 
 $$
 \begin{align*}
-\text{für }n=228 \text{ gilt: } P(X\geq 144)&=0{,}2753<0{,}29\\
-\text{für }n=229 \text{ gilt: } P(X\geq 144)&=0{,}3042\geq 0{,}29
+\text{für }n=228 \text{ gilt: } P(X\geq 144)&\approx 0{,}2753<0{,}29\\
+\text{für }n=229 \text{ gilt: } P(X\geq 144)&\approx 0{,}3042\geq 0{,}29
 \end{align*}
 $$
 
@@ -23,8 +23,8 @@ Gegeben sind $n=200$ und $k=130$. Gesucht ist das kleinste $p$ mit $P(X\geq 130)
 
 $$
 \begin{align*}
-\text{für }p=0{,}64 \text{ gilt: } P(X\geq 130)&=0{,}4151<0{,}5\\
-\text{für }p=0{,}65 \text{ gilt: } P(X\geq 130)&=0{,}5325\geq 0{,}5
+\text{für }p=0{,}64 \text{ gilt: } P(X\geq 130)&\approx 0{,}4151<0{,}5\\
+\text{für }p=0{,}65 \text{ gilt: } P(X\geq 130)&\approx 0{,}5325\geq 0{,}5
 \end{align*}
 $$
 
@@ -36,8 +36,8 @@ Gegeben sind $n=200$ und $p=0{,}61$. Gesucht ist das größte $k$ mit $P(X\geq k
 
 $$
 \begin{align*}
-\text{für }k=113 \text{ gilt: } P(X\geq 113)&=0{,}9151\geq 0{,}9\\
-\text{für }k=114 \text{ gilt: } P(X\geq 114)&=0{,}8906<0{,}9
+\text{für }k=113 \text{ gilt: } P(X\geq 113)&\approx 0{,}9151\geq 0{,}9\\
+\text{für }k=114 \text{ gilt: } P(X\geq 114)&\approx 0{,}8906<0{,}9
 \end{align*}
 $$
 

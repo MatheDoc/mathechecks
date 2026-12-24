@@ -11,7 +11,7 @@ OF = `analysis__ganzrationale-oekonomische-funktionen__NN`, EK = `analysis__ertr
 | **1** (ohne Integralrechnung) | Werkstatt | Lehrjahr (im Spiel) | Stückzahl aus Erlös- und Kostenkurve ablesen | neuer Marktpreis, Blatt mit Grenzerlös und Grenzkosten (neue beste Stückzahl), dann Blatt mit Grenz- und Stückkosten → ein Kunde zahlt einen Sonderpreis: wie viele zusätzlich zum festen Auftrag, oder keinen? | OF 02, 03; EK 03 |
 | | | Preiskampf (im Spiel) | Stückzahl oder Stillstand | Miete oder Material teurer → Mindestpreis vor dem Umschlag | OF 04; EK 04 |
 | | Betrieb | Das Patent (im Spiel) | Preis setzen | Miete, Material oder Nachfrage ändert sich → neuer Preis, oder bleibt er? | OF 01, 04, 05 |
-| | | Eigenbau | Bis zu welchem Aluminiumpreis selbst fertigen? Lauf über zwölf Wochen | ein Konkurrent unterbietet → wie weit modernisieren, oder gar nicht? | OF 06; EK 06 |
+| | | Eigenbau (im Spiel) | Bis zu welchem Aluminiumpreis selbst fertigen? Lauf über zwölf Wochen | ein Konkurrent unterbietet → wie weit modernisieren, oder gar nicht? | OF 06; EK 06 |
 | **2** (mit Integralrechnung ab Kapitel 2) | Fabrik | Der Ansturm | Sonderschicht terminieren, nur mit dem Graphen von $a'$ | Terme liegen vor → Kapazität der Linie | PLZ 01, 02, 03 |
 | | | Die letzte Auflage | Kupplungen für die ersten Monate, am Graphen geschätzt | Zulieferer steigt aus → Schlussauflage berechnen | PLZ 04, 05 |
 | | Konzern | Die Preisfrage | Katalogpreis setzen | Preisdeckel → Importmenge; liegt er über dem Gleichgewichtspreis, ist 0 richtig | MGG 03; MGV 01, 02 |
@@ -36,7 +36,7 @@ Gewinnmaximale Menge: abgelesen im Lehrjahr, berechnet im Preiskampf. Gewinnmaxi
 - **Stufen erzählen das Wachstum der Firma:** Werkstatt, Betrieb, Fabrik, Konzern.
 - **Schlösser** (Autor): durchgehende Kette je Spiel. Das nächste Kapitel öffnet, wenn das vorige abgeschlossen ist, die nächste Stufe nach dem letzten Kapitel der vorigen. Abgeschlossen heißt: Bilanz erreicht, egal mit wie vielen Punkten. Wegen Tipp und Beratung bleibt niemand hängen.
 - **€ und Stück** statt GE und ME; bei Helmen vorgeschlagen Tausend Stück, sonst werden die Exponenten unhandlich.
-- **Auswahl am Anfang:** Stufe Werkstatt die drei Anhänger des Preiskampfs, Konzern Stadt-, Kinder- und Rennradhelm. Betrieb: Haubentaucher, Siebenschläfer und Barista, also auch im Eigenbau (die Angaben ziehen dann aus `patent/logik.js` nach `velotec-gemeinsam/`). Fabrik: offen, aber für beide Kapitel dieselben drei. Regel: `spiele-kapitelmuster.md`, „Auswahl im Szenario“.
+- **Auswahl am Anfang:** Stufe Werkstatt die drei Anhänger des Preiskampfs, Konzern Stadt-, Kinder- und Rennradhelm. Betrieb: Haubentaucher, Siebenschläfer und Barista, also auch im Eigenbau (`BETRIEB` in `velotec-gemeinsam/kosten.js`). Fabrik: offen, aber für beide Kapitel dieselben drei. Regel: `spiele-kapitelmuster.md`, „Auswahl im Szenario“.
 
 ## e-Funktionen (Spiel 2)
 
@@ -57,7 +57,7 @@ Sie sollen vorkommen (Autor). Ein Integralwerkzeug und ein numerischer Gleichung
 1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`planspiele/velotec-1/patent/`), vom Autor gesichtet. Gemeinsame Teile mit dem Preiskampf liegen in `planspiele/velotec-gemeinsam/`.
 2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`: gebaut am 2026-12-23 mit Preiskampf und Patent (`planspiele/velotec-1/`), vom Autor gesichtet.
 3. Grafik: gebaut am 2026-12-23 (Stil „Abendlicht“, `planspiele/velotec-1/README.md`), Sichtung offen. Für Spiel 2 wünschte sich der Autor etwas Spektakuläreres, an dem man das Wachstum der Firma sieht: Startseite, Kulissen, Helme und Kartenbilder gebaut am 2026-12-23 (Stil „Blaue Stunde“, `planspiele/velotec-2/README.md`), vom Autor am selben Tag gesichtet: „sieht ganz ordentlich aus“.
-4. Lehrjahr: gebaut am 2026-12-23 (`planspiele/velotec-1/lehrjahr/`), gesichtet und überarbeitet am 2026-12-24 (Blatt mit Grenzerlös und Grenzkosten ergänzt, das beim Neubau gefehlt hatte). Nächster Schritt: Eigenbau, ebenfalls direkt dort (Anleitung in `planspiele/kapitel-baustein/README.md`), damit ist Spiel 1 vollständig.
+4. Lehrjahr: gebaut am 2026-12-23 (`planspiele/velotec-1/lehrjahr/`), gesichtet und überarbeitet am 2026-12-24 (Blatt mit Grenzerlös und Grenzkosten ergänzt, das beim Neubau gefehlt hatte). Eigenbau: gebaut am 2026-12-24 (`planspiele/velotec-1/eigenbau/`), Sichtung offen. Damit ist Spiel 1 vollständig.
 5. Spiel 2.
 
 ## Offen
