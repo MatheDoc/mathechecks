@@ -94,6 +94,7 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
 
 - Format: `{"cue": …, "frage": …, "response": …}`, dazu `tippOrder`: `shuffle` oder `fixed`. `cue` (Stichwort) steht in der Werkzeugleiste zum Nachschlagen, `frage` im Recall und später in Karteikarten; `response` passt zu beiden. Alle drei Felder sind Pflicht (seit 2026-12-25).
 - **Frage:** vollständiger Satz in Du-Form oder neutral, kurz (Richtwert höchstens 12 Wörter), aber für sich allein verständlich, weil Tipps auch einzeln auftreten können (Karteikarten): Gegenstand oder Verfahren einmal kurz nennen („Wo erzeugst du beim Gauß-Jordan-Algorithmus zuerst Nullen?“), nicht mehr. Lässt sich ein Tipp nur umständlich erfragen oder deckt ein anderer ihn ab, entfällt er. Die Frage zielt genau auf die `response` (zwei Teile der Antwort: beide erfragen) und verrät weder sie noch die Antwort eines anderen Tipps im Check, denn Recall zeigt alle Fragen zugleich.
+- **Symbole und Fachbegriffe:** Die Frage nennt das Symbol oder den Begriff, die Antwort die Bedeutung („Wofür steht $K_n$ in der Zinseszinsrechnung?“ → „Endkapital, Guthaben nach $n$ Jahren“), nicht umgekehrt („Welche Größe ist das Endkapital?“). Bei Checks zu Textaufgaben gehören typische Wörter aus den Aufgaben in die Antwort. Bei Formeln und Verfahren: „Wie lautet …?“, „Wie berechnest du …?“. Braucht eine Frage zwei Teile, sind zwei Tipps meist besser.
 - **Stichwort:** innerhalb des Checks eindeutig, nie nur „Beachte“, „Merkregel“ oder „1. Schritt“.
 - Typen:
   - Formel: Name → Formel

@@ -4742,19 +4742,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Startkapital und Endkapital",
-                "frage": "Welche Größe ist bei Zinseszins das Startkapital, welche das Endkapital?",
-                "response": "Startkapital: $K_0$, Endkapital: $K_n$"
+                "cue": "$K_0$",
+                "frage": "Wofür steht $K_0$ in der Zinseszinsrechnung?",
+                "response": "Startkapital, angelegter Betrag"
             },
             {
-                "cue": "Frage nach der Dauer",
-                "frage": "Welche Größe suchst du bei Zinseszins, wenn nach der Dauer gefragt ist?",
-                "response": "$n$, die Anzahl der Jahre"
+                "cue": "$K_n$",
+                "frage": "Wofür steht $K_n$ in der Zinseszinsrechnung?",
+                "response": "Endkapital, Guthaben nach $n$ Jahren"
             },
             {
-                "cue": "gesuchte Größe berechnen",
-                "frage": "Mit welcher Formel findest du bei Zinseszins die gesuchte Größe?",
-                "response": "$K_n = K_0 \\cdot q^n$ nach der gesuchten Größe auflösen"
+                "cue": "$n$",
+                "frage": "Wofür steht $n$ in der Zinseszinsrechnung?",
+                "response": "Laufzeit in Jahren"
+            },
+            {
+                "cue": "Zinseszinsformel",
+                "frage": "Wie lautet die Zinseszinsformel?",
+                "response": "$K_n = K_0 \\cdot q^n$"
             }
         ]
     },
@@ -4922,9 +4927,14 @@
                 "response": "Endwert: Guthaben am Ende der Laufzeit, Barwert: heutiger Wert aller Raten"
             },
             {
-                "cue": "Frage nach Ratenhöhe oder Dauer",
-                "frage": "Welche Größe suchst du bei der Frage nach Ratenhöhe oder Dauer einer Rente?",
-                "response": "Ratenhöhe: $r$, Dauer: $n$"
+                "cue": "$r$",
+                "frage": "Wofür steht $r$ in der Rentenrechnung?",
+                "response": "Rate, gleich hohe jährliche Zahlung"
+            },
+            {
+                "cue": "$n$",
+                "frage": "Wofür steht $n$ in der Rentenrechnung?",
+                "response": "Laufzeit in Jahren"
             }
         ]
     },
@@ -5011,9 +5021,19 @@
                 "response": "$\\overline{R}_n = \\frac{r \\cdot q \\cdot (q^n - 1)}{q - 1}$"
             },
             {
-                "cue": "Frage nach Startkapital, Ratenhöhe oder Dauer",
-                "frage": "Welche Größe suchst du beim Sparplan bei der Frage nach Startkapital, Ratenhöhe oder Dauer?",
-                "response": "Startkapital: $K_0$, Ratenhöhe: $r$, Dauer: $n$"
+                "cue": "$K_0$",
+                "frage": "Wofür steht $K_0$ bei einem Spar- oder Entnahmeplan?",
+                "response": "Startkapital, Guthaben zu Beginn"
+            },
+            {
+                "cue": "$r$",
+                "frage": "Wofür steht $r$ bei einem Spar- oder Entnahmeplan?",
+                "response": "Rate, jährliche Einzahlung oder Entnahme"
+            },
+            {
+                "cue": "$n$",
+                "frage": "Wofür steht $n$ bei einem Spar- oder Entnahmeplan?",
+                "response": "Laufzeit in Jahren"
             }
         ]
     },
@@ -5196,14 +5216,14 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "jährliche Belastung",
-                "frage": "Welche Größe ist bei einem Darlehen die jährliche Belastung?",
-                "response": "Annuität $A$"
+                "cue": "Annuität $A$",
+                "frage": "Was ist die Annuität $A$ bei einem Darlehen?",
+                "response": "gleichbleibende jährliche Zahlung aus Zinsen und Tilgung"
             },
             {
-                "cue": "Schulden nach $k$ Jahren",
-                "frage": "Welche Größe gibt bei einem Darlehen die Schulden nach $k$ Jahren an?",
-                "response": "Restschuld $RK_k$"
+                "cue": "$RK_k$",
+                "frage": "Was gibt $RK_k$ bei einem Darlehen an?",
+                "response": "Restschuld nach $k$ Jahren"
             },
             {
                 "cue": "Zinsen insgesamt",
