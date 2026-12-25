@@ -101,9 +101,9 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 
 Seit 2026-12-14 ersetzt der **Modulabschluss** das Abschluss-Popup (`assets/js/modules/ui/modul-abschluss.js`, `assets/css/modul-abschluss.css`; Konzept `lernformate.md`, „Modulabschluss“).
 
-- **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Fragen sitzen (oder mit dem Klick auf „Zum Abschluss“, wenn Lücken offen bleiben), Feynman wenn die KI-Auswertung vollständig vorliegt. Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote), unabhängig davon, ob der Abschluss geöffnet wird.
+- **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Fragen sitzen (oder mit dem Klick auf „Zum Abschluss“, wenn Lücken offen bleiben), Feynman wenn die KI-Auswertung vollständig vorliegt (gespeichert wird dort erst, wenn alles gut erklärt oder aufgelöst ist, sonst mit dem Klick auf „Zum Abschluss“). Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote), unabhängig davon, ob der Abschluss geöffnet wird.
 - Dann wird der **Hauptknopf unten rechts** im Kartenfuß zu „Zum Abschluss →“. Erst der Klick zeigt die **Abschlussansicht in derselben Karte** (Kopf und Kartenmaß bleiben, kein Overlay): Ergebnis dieses Durchgangs in Prozent (ohne Konto lokal nach derselben Formel wie auf dem Server; Recall und Feynman ohne Konto ohne Zahl), mit Konto die Modulquote mit Tendenz („Trainings-Quote für diesen Check: 72 % → 85 % +13“, Zuwachs grün, Rückgang sachlich), eine Empfehlung mit Hauptknopf und höchstens einer Alternative, im Fuß „← Zurück“ (zur Karte, etwa um Lösungen zu lesen), „Wiederholen“ und „Zur Übersicht“.
-- **Ohne KI-Auswertung** (kein Konto, Tageslimit) heißt der Hauptknopf in Recall und Feynman „Zum Abschluss“ statt „Mit KI auswerten“ und führt ohne Wertung zum Abschluss. Der Anmelde- bzw. Limit-Hinweis steht von Anfang an im Kartenfuß.
+- **Ohne KI-Auswertung** (kein Konto, Tageslimit) zeigen Recall („Lösungen ansehen“) und Feynman („Auflösung ansehen“) die Lösungen zum Selbstvergleich und führen dann ohne Wertung zum Abschluss; nur „Lösungsweg erklären“ in Feynman führt direkt dorthin. Der Anmelde- bzw. Limit-Hinweis steht von Anfang an im Kartenfuß.
 - **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
 - **Ungewerteter Durchgang:** Wurde „Alle Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis.
 - Eine neue Trainingsaufgabe wählt man auch am Abzeichen „#n“ im Kartenkopf („Zufällige Aufgabe“ oder Nummer).
@@ -201,11 +201,14 @@ Die Bewertung erscheint inline am jeweiligen Feld: grün, gelb (teilweise) oder 
 
 ## Feynman-Quote (separates, paralleles Read-Model)
 
-Die Feynman-Quote ist **kein Teil** der Trainingsquote und beeinflusst sie nicht. Sie misst, ob Schülererklärungen zu konkreten Aufgaben den fachlichen Lösungsweg verständlich und tragfähig beschreiben. Grundlage sind zufällig gezogene Aufgaben aus derselben Sammlung wie im Training; statt numerischer Antwortfelder gibt es freie Erklärungstextfelder.
+Die Feynman-Quote ist **kein Teil** der Trainingsquote und beeinflusst sie nicht. Sie misst, ob jemand fachlich tragfähig erklären kann. Zwei Aktivitäten in derselben Karte (seit 2026-12-25), beide zählen gleich für dieselbe Quote:
+
+- **Behauptungen** (Einstieg): zwei falsche Behauptungen je Check aus `_data/behauptungen/`. Aufgabe: „Erkläre, was daran falsch ist und wie es richtig geht.“
+- **Lösungsweg erklären** (anspruchsvoller): zufällig gezogene Aufgabe aus derselben Sammlung wie im Training, je Teilfrage ein Erklärfeld. Erreichbar unten links im Kartenfuß und im Abschluss. Beim Wechsel behält jede Aktivität ihren Stand.
 
 ### Bewertung
 
-Ein serverseitiger Proxy (`supabase/functions/feynman-evaluate`) hält den Gemini-API-Key und bewertet beim ersten Prüfen alle Teilfragen eines Durchgangs gebündelt. Bei späteren Prüfungen erhält die KI weiterhin Check-Kontext, Kompetenz, Tipps, Aufgabenstellung, Visual-Kontext, interne Zielantworten, ggf. Referenzbeispiel und alle aktuellen Schülerantworten, bewertet aber ausschließlich die seit ihrer letzten Bewertung geänderten Teilantworten. Ein erneuter Klick ohne Textänderung erzeugt weder eine KI-Anfrage noch einen weiteren Versuch. Ein vollständiges Ausrechnen bis zum Endwert ist nicht zwingend erforderlich, wenn der Lösungsweg fachlich korrekt erklärt ist.
+Ein serverseitiger Proxy (`supabase/functions/feynman-evaluate`) hält den Gemini-API-Key und bewertet beim ersten Prüfen alle Teilfragen eines Durchgangs gebündelt. Bei späteren Prüfungen erhält die KI weiterhin Check-Kontext, Kompetenz, Tipps, Aufgabenstellung, Visual-Kontext, interne Zielantworten, ggf. Referenzbeispiel und alle aktuellen Schülerantworten, bewertet aber ausschließlich die seit ihrer letzten Bewertung geänderten Teilantworten. Ein erneuter Klick ohne Textänderung erzeugt weder eine KI-Anfrage noch einen weiteren Versuch. Die Anfrage nennt mit `modus` (`behauptung` oder `loesungsweg`), welche Anweisung gilt. Bei Behauptungen ist die Auflösung die interne Zielantwort; jede richtige Begründung zählt. Unter 0,8 verrät die Rückmeldung die fehlende Begründung nicht, sondern fragt nach. Beim Lösungsweg ist ein vollständiges Ausrechnen bis zum Endwert nicht zwingend erforderlich, wenn der Lösungsweg fachlich korrekt erklärt ist.
 
 Score-Skala:
 
@@ -216,7 +219,9 @@ Score-Skala:
 
 ### Taskscore und Aggregation
 
-`task_score = Summe der Item-Scores / checkableCount`. Für jedes Item gilt wie bei Recall `s = s_1 + (s_best - s_1) · w` mit `w = 0,5`. Eine spätere optionale Anzeige einer KI-Erklärung kann über `itemRevealed` als aufgelöst und damit `0` gewertet werden; im MVP gibt es zunächst nur Feedback, keine Musterlösung.
+`task_score = Summe der Item-Scores / checkableCount`. Für jedes Item gilt wie bei Recall `s = s_1 + (s_best - s_1) · w` mit `w = 0,5`.  Wer über das Auge die Lösung aufdeckt, bekommt für dieses Feld `0` (`itemRevealed`).
+
+**Ein Ereignis je Durchgang:** gespeichert wird, sobald alle Felder gut erklärt oder aufgelöst sind, sonst mit „Zum Abschluss“. Nachbessern verbessert so denselben Durchgang und erzeugt keinen zweiten. Mit dem Abschluss erscheinen alle Auflösungen; das ändert den Score nicht. Fällt die KI aus, bleiben die Erklärungen stehen („Erneut versuchen“ oder „Selbst vergleichen“); ohne jede Bewertung wird nichts gespeichert.
 
 Die Check-Feynman-Quote ist das recency-gewichtete Mittel der letzten `N` Taskscores:
 
@@ -228,11 +233,11 @@ mit eigenen Parametern `feynman_proficiency.window_size` (Default `3`), `feynman
 
 ### Erfassung und Projektion
 
-`record_user_activity('feynman', ...)` schreibt pro abgeschlossenem Durchgang `details.rawItemScores`, `details.firstItemScores`, `details.bestItemScores`, `details.itemAttempts`, `details.itemRevealed`, `details.checkableCount`, `details.revealedCount`, `details.itemScores`, `selfOutcome`, `taskIndex` und `model`. `public._compute_feynman_task_score(details, w)` berechnet daraus den Taskscore; Legacy-Events ohne Erst-/Bestscore behalten ihre bisherige Retry-Berechnung. `public.get_user_feynman_proficiency()` liefert `overall`/`checks[]`/`byLernbereich` analog zu Recall.
+`record_user_activity('feynman', ...)` schreibt pro abgeschlossenem Durchgang `details.rawItemScores`, `details.firstItemScores`, `details.bestItemScores`, `details.itemAttempts`, `details.itemRevealed`, `details.checkableCount`, `details.revealedCount`, `details.itemScores`, `selfOutcome`, `variante` (`behauptungen` oder `loesungsweg`; ältere Ereignisse ohne Angabe sind Lösungswege), `taskIndex` (nur Lösungsweg) und `model`. `public._compute_feynman_task_score(details, w)` berechnet daraus den Taskscore; Legacy-Events ohne Erst-/Bestscore behalten ihre bisherige Retry-Berechnung. `public.get_user_feynman_proficiency()` liefert `overall`/`checks[]`/`byLernbereich` analog zu Recall.
 
 ### UI
 
-Feynman-Karten nutzen das breite Aufgabenlayout aus dem Training: links Einleitung/Visualisierung, rechts Teilfragen mit freien Erklärungstextfeldern und Mikrofon. Die Bewertung erscheint inline am jeweiligen Feld: grün `gut erklärt`, orange `nachbessern`, rot `noch unklar`. Der freie Abschluss und der Feed-Abschluss werden erst nach einer vollständigen KI-Auswertung aktiv. Dashboard und Kartenheader zeigen die Feynman-Quote als dritte eigenständige Quote neben Training und Recall.
+Behauptungen: je Zeile links die Behauptung, rechts das Erklärfeld, darunter Auflösung und Rückmeldung; auf schmalen Karten untereinander. Der Lösungsweg nutzt das breite Aufgabenlayout aus dem Training: links Einleitung/Visualisierung, rechts Teilfragen mit freien Erklärungstextfeldern und Mikrofon. Die Bewertung erscheint inline am jeweiligen Feld: grün `gut erklärt`, orange `nachbessern`, rot `noch unklar`. Der freie Abschluss und der Feed-Abschluss werden erst nach einer vollständigen KI-Auswertung aktiv. Dashboard und Kartenheader zeigen die Feynman-Quote als dritte eigenständige Quote neben Training und Recall.
 
 ## Warm-Up-Quote (separates, paralleles Read-Model)
 

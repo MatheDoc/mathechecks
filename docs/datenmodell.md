@@ -21,6 +21,7 @@ Persistente Plattformdaten sind davon getrennt: Check-Auswahl (Meine Checks), Er
 | **Musterprüfungen** | `muster-pruefungen/abitur/pruefungen-md/` (gitignored) | pro Teilaufgabe | Abituraufgaben mit Erwartungshorizont; `_themen.json` = Index Thema → Teilaufgaben |
 | **Beispiele** | `lernbereiche/<gebiet>/<lb>/beispiele/<NN>-<sammlung>.md` | pro Check | Standardbeispiel: Aufgabe + Lösungsweg (Markdown mit LaTeX) |
 | **Arbeitsblatt** | `lernbereiche/<gebiet>/<lb>/arbeitsblatt/<NN>-<sammlung>.md`, dazu `fehlerloesungen/<NN>-<sammlung>.md` | optional pro Check | Druckfertiges Blatt (Modul), Regeln in `docs/arbeitsblatt.md` |
+| **Behauptungen** | `_data/behauptungen/<gebiet>/<lernbereich>.json` | zwei pro Check | Einstieg in Feynman: Liste aus `{check_id, behauptungen: [{behauptung, erklaerung}, …]}`; Regeln → `docs/inhalte.md`. Ausgeliefert als `lernbereiche/<gebiet>/<lb>/behauptungen-data.json` (Stub ohne eigene Daten) |
 | **Warm-Up** | `_data/warmup/<gebiet>/<lernbereich>/<NN>-<sammlung>.yml` | pro Check | Geführter Einstieg: Karten mit Schritten (Vormachen, Fading); Titel, Kompetenz, Nummer aus `checks.json`; Format → `_data/warmup/README.md`. Ausgeliefert je Lernbereich als JSON (`lernbereiche/<gebiet>/<lb>/warmup-data.json`, Stub ohne eigene Daten), einziger Ladeweg für Bibliothek und Player |
 | **Erklärvideos** | `videos/checks/<gebiet>/<lernbereich>/<NN>-<sammlung>.py`, `videos/aufnahmen/<gebiet>/<lernbereich>/<NN>-<sammlung>/*.mp3`; YouTube-ID im Feld `video` in `checks.json`; Vorschaubild `assets/img/videos/<check_id>.webp` | pro Check | Manim-Szene eines Kurzvideos im Hochformat und eigene Sprachaufnahmen je Sprechabschnitt (zusammen die Quelle des Videos); gerenderte Videos sind gitignored und liegen auf YouTube; Ablauf → `videos/README.md` |
 | **Texte der Übersicht** | `_data/start/<lernbereich>.yml` | pro Lernbereich | „Worum geht es“, Vorkenntnisse, optional abweichende Podcast-Adresse (`podcast.audio_url`) |
@@ -53,7 +54,7 @@ Das Bild für die Materialkarte eines Lernbereichs steht im Feld `bild` in `_dat
 | Training | `training.md` | `aufgaben/exports/json/` | Randomisierte Aufgaben, via JS |
 | Test | `test.md` | `test/<gebiet>/<lernbereich>/<check_id>.json` | 10 Single-Choice-Fragen pro Check, via JS |
 | Recall | `recall.md` | `checks.json` (`Tipps`, `Ich kann`) | Geführter Active Recall, via JS |
-| Feynman | `feynman.md` | `checks.json` (Tipps) + `beispiele/*.md` | Tipps + Beispiel, via JS |
+| Feynman | `feynman.md` | `_data/behauptungen/` (Einstieg), Aufgabensammlung (Lösungsweg), `checks.json` (Tipps) + `beispiele/*.md` als KI-Kontext | via JS |
 | Skript | `skript.md` | direkt in MD; je Check-Anker: Beispiel | Fachinhalt mit Szenario und Check-Ankern |
 
 ## Persistente Plattformdaten

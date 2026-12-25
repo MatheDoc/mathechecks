@@ -1964,6 +1964,65 @@ background: var(--bg);
   max-width: 100% !important;
 }
 
+/* Aufgabenwahl nur beim Lösungsweg */
+.check-card__task-chooser[hidden] {
+  display: none;
+}
+
+/* Behauptungen: je Zeile links die Behauptung, rechts das Erklärfeld; schmale Karten untereinander */
+.check-card__runtime-task.fy-behauptungen {
+  display: block;
+}
+
+.fy-behauptungen__auftrag {
+  margin: 0 0 12px;
+}
+
+.fy-behauptungen__liste {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fy-behauptung {
+  display: grid;
+  gap: 10px 16px;
+  align-items: start;
+}
+
+.fy-behauptung > * {
+  min-width: 0;
+}
+
+.fy-behauptung__aussage {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--akzent-flaeche);
+  line-height: 1.6;
+}
+
+.fy-behauptung__aussage p {
+  margin: 0;
+}
+
+.fy-behauptung__wer {
+  font-size: .85rem;
+  color: var(--text-dim);
+}
+
+@container card-body (min-width: 760px) {
+  .fy-behauptung {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  /* Platz für eine Erklärung aus zwei, drei Sätzen */
+  .fy-behauptung textarea.answer-input[data-answer-text] {
+    min-height: 88px;
+  }
+}
+
 .js-plotly-plot .modebar,
 .js-plotly-plot .modebar-group,
 .js-plotly-plot .modebar-btn {

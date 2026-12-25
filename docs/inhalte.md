@@ -109,6 +109,17 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
 - Inline-LaTeX ist erlaubt.
 
 
+## Behauptungen (`_data/behauptungen/<gebiet>/<lernbereich>.json`)
+
+Einstieg in Feynman: falsche Aussagen, zu denen Lernende erklären, was daran falsch ist und wie es richtig geht. Die Auflösung ist zugleich der Maßstab der KI-Auswertung.
+
+- Zwei je Check, möglichst mit verschiedenen Fehlvorstellungen. Vor allem Verständnisfehler, bei leichteren Checks auch Vorzeichen- oder Rechenfehler.
+- Für sich verständlich: Situation, Symbole und Zahlen nennen, lieber ein Satz mehr. Das Thema des Lernbereichs darf bekannt sein.
+- Ein bis zwei Sätze, meist mit falscher Begründung („…, denn …“), damit der Denkfehler erklärt werden muss. Die Behauptung muss eindeutig falsch sein, auch in Sonderfällen.
+- Ansätze und Formeln ausschreiben statt umschreiben. Nur Text, keine Grafiken.
+- Auflösung in zwei bis vier Sätzen: Denkfehler benennen, richtigstellen, gern mit kleinem Zahlenbeispiel. Lange Formeln teilen, damit sie auf 390 px passen.
+- Überschneidung mit Tipps ist erlaubt.
+
 ## Training, Test, Warm-Up, Erklärvideo
 
 - **Training:** Aufgaben werden per Generator erzeugt (`aufgaben/README.md`). Sie sind bewusst nicht an das Skript-Szenario gebunden.

@@ -4,7 +4,7 @@ import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRat
 import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-abfragen";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
 
 const TEST_STATE_PREFIX = "test-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

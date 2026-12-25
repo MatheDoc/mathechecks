@@ -9,7 +9,7 @@ import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-abfragen";
+import { zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
 
 const RECALL_STATE_PREFIX = "recall-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

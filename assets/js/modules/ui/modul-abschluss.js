@@ -228,9 +228,10 @@ function knopfFuer(ziel, { haupt, wiederholen }) {
  * @param {object} options.check  Eintrag aus checks.json
  * @param {object} options.ergebnis  { lauf, text, vorher, nachher, ungewertet, aufgedeckt }
  * @param {function} [options.onWiederholen]  neuer Durchgang (ohne: kein Knopf „Wiederholen“)
+ * @param {{ label: string, aktion: function }} [options.zusatz]  weitere Aktivität desselben Moduls, als Alternative angeboten
  * @returns {{ schliessen: () => void }}
  */
-export function zeigeModulAbschluss(card, { modul, check, ergebnis = {}, onWiederholen = null } = {}) {
+export function zeigeModulAbschluss(card, { modul, check, ergebnis = {}, onWiederholen = null, zusatz = null } = {}) {
   if (!card || !check) return { schliessen() {} };
   card.querySelector(":scope > .modul-abschluss")?.remove();
 
@@ -285,6 +286,12 @@ export function zeigeModulAbschluss(card, { modul, check, ergebnis = {}, onWiede
     const knoepfe = el("div", "modul-abschluss__knoepfe");
     knoepfe.appendChild(knopfFuer(empfehlung, { haupt: true, wiederholen }));
     if (empfehlung.alternative) knoepfe.appendChild(knopfFuer(empfehlung.alternative, { haupt: false, wiederholen }));
+    if (zusatz) {
+      knoepfe.appendChild(knopfFuer({ label: zusatz.label, wiederholen: true }, {
+        haupt: false,
+        wiederholen: () => { schliessen(); zusatz.aktion(); },
+      }));
+    }
     weiter.appendChild(knoepfe);
   });
 

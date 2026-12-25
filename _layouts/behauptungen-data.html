@@ -1,0 +1,7 @@
+{%- comment -%}
+Falsche Behauptungen eines Lernbereichs als JSON (Einstieg in Feynman, assets/js/modules/feynman.js).
+Je Lernbereich eine Stub-Datei lernbereiche/<gebiet>/<lb>/behauptungen-data.json mit gebiet und lernbereich.
+Quelle bleibt _data/behauptungen/<gebiet>/<lb>.json; ohne Behauptungen entsteht [].
+{%- endcomment -%}
+{%- assign beh = site.data.behauptungen[page.gebiet][page.lernbereich] -%}
+{%- if beh -%}{{ beh | jsonify }}{%- else -%}[]{%- endif -%}

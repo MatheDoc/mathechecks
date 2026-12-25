@@ -4,7 +4,7 @@
     "behauptungen": [
       {
         "behauptung": "Es ist $E(x)=50x$ und $K(x)=x^3-6x^2+15x+32$. Dann ist $G(x)=50x-x^3-6x^2+15x+32$.",
-        "erklaerung": "Abgezogen werden die ganzen Kosten, also gehört $K(x)$ in eine Klammer. Beim Auflösen wechselt jedes Vorzeichen: $G(x)=50x-x^3+6x^2-15x-32$, zusammengefasst $G(x)=-x^3+6x^2+35x-32$."
+        "erklaerung": "Abgezogen werden die ganzen Kosten, also gehört $K(x)$ in eine Klammer. Beim Auflösen wechselt jedes Vorzeichen: $-x^3+6x^2-15x-32$. Mit $E(x)=50x$ ist also $G(x)=-x^3+6x^2+35x-32$."
       },
       {
         "behauptung": "Im Monopol gilt die Preisfunktion $p(x)=-2x+60$. Also ist auch $E(x)=-2x+60$, denn der Preis ist das, was man einnimmt.",
