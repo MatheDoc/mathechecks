@@ -1,0 +1,41 @@
+'use strict';
+/* Gezeichnetes der Stufe Flohmarkt: ihre drei Sneaker, Personen, Kulisse und Auswahlkarte. Nach bilder.js laden, ergänzt DeadBilder.
+   Ort ist das Oberdeck eines Parkhauses: Beton, Graffiti, Fahrbahnmarkierung, Ricos Transporter. Kein Marktstand, keine Lichterkette. */
+(() => {
+  const { FARBEN: F, MODELLE, LEUTE, schuh, karton, stift } = DeadBilder, { TINTE, FETT, BOX, lin, rad, kreis, zug, kasten, speicher, raster, graffiti, beton, stapelei } = stift;
+  Object.assign(MODELLE, {
+    /* Block Low: flacher Klassiker, große Farbflächen */
+    block: { form: 'halb', farben: ['#fff8e6', '#f3e6c8', '#d8c49a'], innen: '#6b2f1c', zunge: '#fff8e6', ferse: '#e4482e', leiste: '#2f5fd0', kappe: '#ffc02e', schnur: '#ffffff', naht: 'rgba(80,50,20,.55)', streif: '#2f5fd0', gummi: ['#fffaf0', '#d9ccb0'],
+      muster(z) { z.flaeche('M22-8L24-24C32-31 40-34 46-31L58-8Z', '#2f5fd0', .9); z.flaeche('M56-8L52-22C58-26 66-27 74-24L73-8Z', '#fff8e6', .9); } },
+    /* City Runner: Laufschuh mit Keilsohle und schrägen Streifen */
+    runner: { form: 'halb', farben: ['#4a5568', '#323b4d', '#1e2432'], innen: '#0f131c', zunge: '#ff8a45', ferse: '#ff8a45', leiste: '#aab4c8', kappe: '#aab4c8', schnur: '#ffd9b8', naht: 'rgba(255,190,140,.65)', heben: 4,
+      muster(z) { z.farbe('rgba(255,255,255,.13)'); for (let i = 0; i < 12; i++) for (let j = 0; j < 5; j++) z.punkt(24 + i * 4 + (j % 2) * 2, -12 - j * 3.4, .7); ['M27-10L45-31L50-28L34-10Z', 'M39-10L54-26L59-24L46-10Z'].forEach(d => z.flaeche(d, '#f2f5fa', .7)); },
+      sohle(z) { z.flaeche('M0-19C6-20 14-17 26-15C46-13 70-13 98-14.500C102-9 100-3 95 0L9 0C2-1-2-10 0-19Z', z.lin(-19, 0, '#ffffff', '#c9d1df'), 1.5); z.flaeche('M0-14C16-10 34-9 60-9C44-6 18-6 1-9Z', '#ff8a45', .7); z.flaeche('M5-3.500H99C98-1.500 97 0 95 0H9C7 0 6-1.500 5-3.500Z', '#1e2432'); } },
+    /* Retro High: Basketballschuh der Achtziger, Riemen am Knöchel */
+    retro: { form: 'hoch', farben: ['#ffffff', '#eceaf2', '#c3bfd2'], innen: '#3a1026', zunge: '#ffffff', ferse: '#d8264e', leiste: '#d8264e', kappe: '#ffffff', schnur: '#ffe53b', naht: 'rgba(70,40,80,.5)', streif: '#2bb8a8', gummi: ['#ffffff', '#cfc9da'],
+      muster(z) { z.flaeche('M24-8C28-26 40-34 62-27C58-18 52-12 50-8Z', '#d8264e', .9); z.flaeche('M35-8C39-19 47-25 61-22C57-15 53-11 51-8Z', '#2bb8a8', .8); },
+      deko(z) { z.flaeche('M7-57C16-52 27-52 37-57L39.500-50C28-45 16-45 8-49Z', '#2bb8a8', 1.2); z.flaeche('M27-53.500L35-56L37-50L29-47.500Z', '#ffe53b', .9); z.farbe('#d8264e'); z.punkt(17, -61, 2.6, .8); } },
+  });
+
+  /* Ricos Transporter von der Seite, Heck links offen; (x, y) links unten, b Breite */
+  function transporter(c, x, y, b) {
+    const s = b / 300; c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.strokeStyle = TINTE; c.lineWidth = 3;
+    c.fillStyle = lin(c, 0, -150, 0, 0, [0, '#e9e4d8'], [1, '#a39c8e']); c.beginPath(); c.moveTo(6, -22); c.lineTo(6, -138); c.quadraticCurveTo(6, -150, 20, -150); c.lineTo(196, -150); c.quadraticCurveTo(216, -150, 230, -128); c.lineTo(252, -88); c.lineTo(286, -76); c.quadraticCurveTo(296, -72, 296, -58); c.lineTo(296, -22); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#1b2230'; zug(c, [190, -136], [206, -136], [236, -88], [190, -88]); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#0d0e14'; kasten(c, 18, -134, 84, 108, 4); c.fill(); c.stroke();
+    karton(c, 24, -28, 72, 24, BOX[0]); karton(c, 28, -52, 64, 24, BOX[1]); karton(c, 24, -76, 70, 24, BOX[4]); graffiti(c, 'RICO', 146, -64, 38, ['#fff36b', '#ff3ea5', '#2ee6d6'], { winkel: -.08 });
+    c.fillStyle = '#6d6a64'; c.fillRect(4, -26, 294, 10); [66, 238].forEach(X => { c.fillStyle = '#0b0b10'; kreis(c, X, -16, 24); c.fill(); c.fillStyle = '#9ba1b0'; kreis(c, X, -16, 11); c.fill(); }); c.fillStyle = '#ffd98a'; kasten(c, 284, -62, 11, 15, 3); c.fill(); c.restore();
+  }
+  /* Kulisse der Stufe: Brüstung und Rampe des Oberdecks, unten Transporter und Kartons */
+  const deckFest = speicher((c, W, H) => {
+    beton(c, W, H, '#30323d', '#15161d'); raster(c, W * .6, 0, W * .4, H * .6, 'rgba(255,177,59,.07)', 18, true); graffiti(c, 'ALLES ECHT', W * .5, H - 150, Math.min(W * .13, 160), ['', '', ''], { umriss: 'rgba(255,177,59,.16)', winkel: -.04 });
+    const y = H - 58; c.fillStyle = lin(c, 0, y, 0, H, [0, '#23242d'], [1, '#101117']); c.fillRect(0, y, W, 58); c.fillStyle = 'rgba(255,255,255,.2)'; for (let X = -40; X < W; X += 210) { zug(c, [X + 40, y], [X + 48, y], [X + 10, H], [X, H]); c.fill(); }
+    transporter(c, -40, H - 8, 270); stapelei(c, 250, W + 10, H - 6, 46, q => .5 + 2.6 * q ** 2, 9); c.fillStyle = lin(c, 0, H - 220, 0, H, [0, 'rgba(12,13,18,0)'], [.3, 'rgba(12,13,18,.4)'], [1, 'rgba(12,13,18,.6)']); c.fillRect(0, H - 220, W, 220);
+  });
+  const deck = (c, W, H) => deckFest(c, W, H);
+  /* Auswahlkarte: der Sneaker auf seinem Karton vor der Betonwand */
+  function decke(c, W, H, key) {
+    beton(c, W, H, '#6b6e7e', '#3a3c49'); raster(c, 0, 0, W, H, 'rgba(255,62,165,.45)', 15, true); c.fillStyle = rad(c, W / 2, H * .5, W * .4, [0, 'rgba(255,236,190,.35)'], [1, 'rgba(255,236,190,0)']); c.fillRect(0, 0, W, H);
+    c.fillStyle = '#1d1e27'; c.fillRect(0, H - 16, W, 16); const b = Math.min(196, W - 40), hoch = key === 'retro'; karton(c, W / 2 - b / 2, H - 7, b, 30, { block: BOX[1], runner: BOX[0], retro: BOX[4] }[key], { marke: 'RICO' }); schuh(c, W / 2, H - 37, Math.min(hoch ? 140 : 166, (H - 45) / (hoch ? .8 : .6)), key);
+  }
+  Object.assign(DeadBilder, { transporter, deck, decke });
+})();

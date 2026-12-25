@@ -164,6 +164,8 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Frage:** `id`, `wer`, `frage`, `soll` (Zahl oder Liste), `wert` (`KLEIN` oder `GROSS`), `einheit`, `tol` (erlaubte Abweichung), `bekannt` (Liste aus `{ wert, name }` für „250 ist hier …“), `tipp`, `weg`, `merke` (Zeile für Notizblock und Bilanz). Bei Bedarf `felder` (Beschriftungen bei mehreren Zahlen), `feld` (andere Einheit am Eingabefeld), `hinweis` (Zeile unter dem Feld), `betrag` (Vorzeichen egal). Weitere eigene Merkmale sind erlaubt.
 
+**Antwort durch Antippen:** `antippen: true`, `soll` ist die Liste der richtigen Nummern (Reihenfolge egal), `dinge: ['Paar', 'Paare']` die Bezeichnung für die Rückmeldung („2 Paare passen nicht, 1 fehlt noch.“). `einheit`, `tol` und `felder` entfallen. Die Kacheln zeichnet das Kapitel in `links` mit `Kapitel.kachel(nummer, inhalt, vorlesetext, klasse)`; anklickbar sind sie nur, solange so eine Frage offen ist. Die Auswahl liegt in `Kapitel.S.wahl` und bleibt nach einem Fehlversuch stehen, nach der Lösung zeigt sie die richtige Menge. `pruefe_bild.py` tippt sie selbst an.
+
 ## Was `Kapitel.starte` bekommt
 
 | Angabe | Bedeutung |
@@ -192,7 +194,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Taschenrechner und Zwischenergebnisse:** Er kennt Grundrechenarten, `^`, Klammern, `e` und `ln( )`; ein Exponent mit mehreren Faktoren braucht Klammern (`e^(-0,3*5)`). Der Platzhalter heißt x, mit der Angabe `variable: 't'` in `Kapitel.starte` anders. `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
 
-**Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
+**Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `kachel`, `setzeWert(knopf)`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
 
 **Verlorener Grafikspeicher:** Der Browser kann ihn jederzeit verwerfen, dann sind alle Zeichenflächen leer und ihr Maßstab weg. `kapitel.js` zeichnet danach Kulisse und Bilder neu. Wer Bilder selbst zwischenspeichert, meldet sie bei `contextlost` ab (Vorbild `flaeche` in `velotec-gemeinsam/bilder.js`).
 

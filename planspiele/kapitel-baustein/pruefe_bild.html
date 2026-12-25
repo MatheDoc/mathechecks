@@ -9,7 +9,9 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     for (let i = 0; i < 200 && !(w.MathJax && w.MathJax.typesetPromise); i++) await warte(50); await w.MathJax.startup.promise;
     const K = w.eval('Kapitel'), Kern = w.eval('Kern'), setze = () => w.MathJax.startup.promise;   /* kapitel.js reiht dort jeden Satz ein */
     const klick = async x => { const e = d.querySelector(x); if (!e) throw new Error('fehlt: ' + x); e.click(); await setze(); };
-    const trage = v => Kern.liste(v).forEach((x, j) => { const e = d.getElementById('ein-' + j); e.value = String(x).replace('.', ','); e.dispatchEvent(new w.Event('input', { bubbles: true })); });
+    /* Antwort durch Antippen: genau die Kacheln aus v wählen */
+    const waehle = v => d.querySelectorAll('.kachel').forEach(b => { if (b.disabled) throw new Error('Kachel gesperrt'); if (b.classList.contains('gewaehlt') !== v.includes(+b.dataset.n)) b.click(); });
+    const trage = v => K.schritt.typ === 'frage' && K.frageJetzt().antippen ? waehle(v) : Kern.liste(v).forEach((x, j) => { const e = d.getElementById('ein-' + j); e.value = String(x).replace('.', ','); e.dispatchEvent(new w.Event('input', { bubbles: true })); });
     /* Rechner mit gemerkten Ergebnissen füllen, danach sind alle folgenden Bildschirme am höchsten */
     const fuelle = () => { const e = d.getElementById('r-t'); if (!e) return; for (const x of ['12345*6', '(80-65,5)*1200', '98765,4/3']) { e.value = x; e.dispatchEvent(new w.Event('input', { bubbles: true })); e.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }
       const tippe = q => { const b = d.querySelector(q); if (b) b.click(); return !!b; };
@@ -42,7 +44,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
         if (d.querySelector('[data-act=gelesen]')) { miss(n + ' Meldung'); await klick('[data-act=gelesen]'); }
         if (typ === 'frage') { const q = K.frageJetzt(), runde = Kern.liste(q.soll).map(x => Math.round(x * 100) / 100); miss(n); const lk = q.luecke != null; if (lk) { lueckig(n, q, true); versuche(n, q); } if (gut && !voll && !lk && d.getElementById('r-t')) { voll = true; fuelle(); miss(n + ' Rechner voll'); }
           if (gut) { trage(runde); await klick('[data-act=antwort]'); const x = d.querySelector('details'); if (!x) throw new Error(n + ' nicht angenommen: ' + runde); x.open = true; if (lk) lueckig(n + ' gelöst', q, false); }
-          else { trage(runde.map((x, j) => j ? x : x * 2 + 9)); await klick('[data-act=antwort]'); if (!d.querySelector('.kasten.falsch')) throw new Error(n + ' falsche Antwort ohne Rückmeldung'); miss(n + ' falsch'); if (lk) lueckig(n + ' falsch', q, true); await klick('[data-act=kauf]'); if (lk) lueckig(n + ' gekauft', q, false); } }
+          else { trage(q.antippen ? runde.slice(1) : runde.map((x, j) => j ? x : x * 2 + 9)); await klick('[data-act=antwort]'); if (!d.querySelector('.kasten.falsch')) throw new Error(n + ' falsche Antwort ohne Rückmeldung'); miss(n + ' falsch'); if (lk) lueckig(n + ' falsch', q, true); await klick('[data-act=kauf]'); if (lk) lueckig(n + ' gekauft', q, false); } }
         if (typ === 'entscheidung') { miss(n); trage(e[gut ? 'beste' : 'schlecht'](S.s)); await klick('[data-act=los]'); continue; }
         if (typ === 'bilanz') { miss(n); const p = d.getElementById('ergebnis').textContent; R.punkte[p] = (R.punkte[p] || 0) + 1; break; }
         miss(n + ' fertig'); await klick('#weiter');

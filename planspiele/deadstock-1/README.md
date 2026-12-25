@@ -10,23 +10,50 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | | Die krumme Naht (`naht`) | angekündigt |
 
 - `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal und Kapitelliste nachziehen.
-- `index.html`: Startseite. Streetwear-Look: oben der Verkauf vor einer Betonwand mit Graffiti, darunter der Shop im Handy, zuletzt das Prüfzentrum, dazwischen Klebeband. Keine Marktstände oder Lichterketten, das ist die Bude.
+- `index.html`: Startseite. Streetwear-Look: oben der Verkauf auf dem Parkdeck vor einer Betonwand mit Graffiti, darunter der Shop im Handy, zuletzt das Prüfzentrum, dazwischen Klebeband. Keine Marktstände oder Lichterketten, das ist die Bude.
 
 ## Gemeinsamer Ordner `../deadstock-gemeinsam/`
 
 | Datei | Inhalt |
 |---|---|
-| `ware.js` | `Ware`: die drei Sneaker des Prüfzentrums, Schreibweisen für Paare, Prozent und Dezimalzahlen. Ohne Browser nutzbar. |
+| `ware.js` | `Ware`: die drei Sneaker jeder Stufe, Schreibweisen für Paare, Prozent und Dezimalzahlen. Ohne Browser nutzbar. |
 | `blatt.js` | `Blatt`: Baum- und Tafelblatt. `loese` und `lies` sind ohne Browser nutzbar. |
 | `pruefe_blatt.js` | Prüfung des Blatts (Deno) |
 | `bilder.js` | `DeadBilder`: Sneaker (`FORM` halb oder hoch, `MODELLE` mit Farben, Muster, Sohle, Zutaten; jede Größe wird einmal gezeichnet und dann kopiert), Schuhkartons, Pakete, Sprühschrift, Scanner, Kulissen, Kartenbilder aller sechs Kapitel, Personen (`LEUTE`) |
-| `deadstock.css` | Farben des Prüfzentrums, Aussehen des Blatts. Flohmarkt und Online-Shop brauchen eigene Farben, nach dieser Datei geladen. |
+| `bilder-flohmarkt.js`, `bilder-shop.js` | ergänzen `DeadBilder` um Sneaker, Personen, Kulisse und Auswahlkarte ihrer Stufe; die Startseite lädt beide |
+| `deadstock.css` | Farben des Prüfzentrums und der Startseite, Aussehen des Blatts |
+| `flohmarkt.css`, `shop.css` | Farben der beiden anderen Stufen |
 
 ### Baum- und Tafelblatt
 
-Drei Formen zum Umschalten: Baum mit $F$ und $A$, Vier-Felder-Tafel ($F$ in Spalten, $A$ in Zeilen), Baum mit drei Quellen und einem Ereignis $E$, das man selbst festlegt.
+Man trägt Zahlen, Prozente oder kurze Terme ein (`0,08`, `8 %`, `1-0,85`). Das Blatt meldet nur Widersprüche zwischen Einträgen, nie, ob ein Ansatz zur Frage passt. Zwei Fassungen:
 
-- Man trägt Zahlen, Prozente oder kurze Terme ein (`0,08`, `8 %`, `1-0,85`). Gestrichelt erscheint, was sich daraus ergibt: Gegenwahrscheinlichkeiten, Produkte und Randsummen, in der Tafel nur Summen und Differenzen.
-- Das Blatt teilt nie. Eine bedingte Wahrscheinlichkeit gegen die Baumrichtung bildet man selbst im Taschenrechner; ein Klick auf einen Wert setzt ihn dort ein.
-- Es meldet nur Widersprüche, nie, ob ein Ansatz zur Frage passt.
-- Einbinden: `Blatt.karte([...arten])` in `rechts`, dazu `rechner: Blatt.rechner`, `aktionen: Blatt.aktionen` und `neu: () => ({ blatt: 'baum' })`. Die Beschriftungen $F$, $A$ und die Namen der Quellen stehen noch fest in `blatt.js`. Für das nächste Kapitel müssen sie zur Angabe werden, für den Online-Shop außerdem eine Fassung, die nichts ergänzt.
+- **Ergänzend (Prüfzentrum):** Gestrichelt erscheint, was sich ergibt: Gegenwahrscheinlichkeiten, Produkte und Randsummen, in der Tafel nur Summen und Differenzen. Das Blatt teilt nie. Ein Klick auf einen ergänzten Wert setzt ihn ins zuletzt benutzte Feld.
+- **Streng (Online-Shop):** Es steht nur da, was man einträgt, auch Pfadenden und Summen sind Eingabefelder. Bei einem Term steht außerhalb des Felds sein Wert. Der Pfeil am Feld setzt den Wert ins zuletzt benutzte andere Feld, sonst in den Taschenrechner. Ein Widerspruch wird erst gemeldet, wenn alle beteiligten Felder ausgefüllt sind; auf drei Stellen gerundete Werte gelten.
+
+Einbinden: `Blatt.karte(formen, merkmale)` in `rechts`, dazu `rechner: Blatt.rechner`, `aktionen: Blatt.aktionen` und `neu: () => ({ blatt: '<form>' })`. `formen` ist ein Objekt aus Kennung und Form in der Reihenfolge der Reiter, Vorbild ist der Scanner:
+
+| Angabe | Bedeutung |
+|---|---|
+| `name`, `hinweis` | Aufschrift des Reiters, Zeile unter dem Blatt |
+| `aeste` | Baum mit ein bis drei Stufen: `[{ n: 'Z', aeste: [{ n: 'B' }, …] }, { n: '…' }]`. Ein Ast ohne `aeste` endet dort. Mit `n: ''` steht nur ein Punkt. |
+| `summen` | auf Wunsch: Aufschriften, deren Pfadenden darunter addiert werden |
+| `streng`, `lang` | strenge Fassung; erste Stufe mit Wörtern statt Buchstaben beschriftet (nur bei zwei Stufen) |
+| `spalten`, `zeilen` | statt `aeste`: Vier-Felder-Tafel, immer ergänzend |
+
+- Helfer: `Blatt.paar('F')` ergibt $F$ und $\overline{F}$, `Blatt.zwei(erste, zweite)` einen vollständigen Baum mit zwei Stufen.
+- **Merkmal umschalten:** `merkmale` ist ein Objekt wie `{ K: 'Naht', U: 'Übergröße' }`, eine Form darf dann eine Funktion des Merkmals sein (`m => ({ … })`). Jedes Merkmal behält seine eigenen Einträge. Bei nur einem Merkmal fehlen die Knöpfe. Soll das Blatt im zweiten Teil leer beginnen, dort andere Kennungen verwenden.
+- Mehrere leere Bäume derselben Art sind einfach mehrere Formen.
+- Platz bei 1366 × 768: Ein Baum mit acht Enden, Summenzeile und Taschenrechner ist rund 690 px hoch.
+
+### Neues Kapitel einer Stufe
+
+Nach `deadstock.css` die Farben der Stufe laden, nach `bilder.js` die Zeichnungen der Stufe. Auswahl, Karte und Kulisse stehen fest:
+
+| Stufe | `auswahl` | dazu laden | `bild` | `kulisse` |
+|---|---|---|---|---|
+| Flohmarkt | `Ware.FLOHMARKT` | `flohmarkt.css`, `bilder-flohmarkt.js` | `DeadBilder.decke` | `DeadBilder.deck` |
+| Online-Shop | `Ware.ONLINESHOP` | `shop.css`, `bilder-shop.js` | `DeadBilder.angebot` | `DeadBilder.versand` |
+| Prüfzentrum | `Ware.PRUEFZENTRUM` | | `DeadBilder.vitrine` | `DeadBilder.zentrum` |
+
+Neue Personen und Bilder für die Läufe kommen in die Datei der Stufe (`Object.assign(LEUTE, { … })`), `DeadBilder.stift` enthält das Zeichenwerkzeug. Antworten durch Antippen: `../kapitel-baustein/README.md`.

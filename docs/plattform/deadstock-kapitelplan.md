@@ -57,8 +57,8 @@ Bedingungen für die Ziehung:
 
 | Stufe | Objekte | Größenordnung |
 |---|---|---|
-| Flohmarkt | Gassenhauer, Dauerläufer, Hochstapler | rund 30 €, 60 €, 120 € je Paar |
-| Online-Shop | Nachteule, Eisvogel, Goldesel | viele günstige bis wenige teure Paare |
+| Flohmarkt | Block Low, City Runner, Retro High | rund 30 €, 60 €, 120 € je Paar |
+| Online-Shop | Nova Lite, Wave Pro, Onyx High | viele günstige bis wenige teure Paare |
 | Prüfzentrum | Turbo Max, Viper High, Aloha Low (`key` unverändert: `mondfahrer`, `goldrausch`, `nullserie`) | Sammlerpaare, etwa 200 € bis 2 000 € |
 
 Feste Figuren ziehen sich durch alle Stufen: Rico vom Flohmarkt taucht im Prüfzentrum als Quelle C wieder auf.
@@ -93,7 +93,8 @@ Das Limit gegen schwankende Preise entfällt; diese Entscheidungsform gehört nu
 
 1. **Der Scanner piept** mit dem Spielrahmen, gebaut am 2026-12-25, als Prüfstein: Ohne Kurven und Terme könnten die Fragen wie Trainingsaufgaben mit Turnschuhen wirken. Trägt das Muster hier, dann wohl auch in den leichteren Kapiteln. Außerdem entsteht das Blatt, das drei weitere Kapitel brauchen. Die übrigen Kapitel stehen mit `folgt: true` auf der Startseite und sperren nichts.
 2. Sichtung durch den Autor am 2026-12-26: Aufbau, Fragen, Blatt und beide Entscheidungen gut, das Muster trägt.
-3. Von vorn: Acht von acht, Nasse Kartons, Verschollen im Zoll, Zurück an Absender, Die krumme Naht. Danach ersetzt das neue Spiel das alte.
+3. Planung der übrigen fünf Kapitel in je einer eigenen Sitzung (Autor, 2026-12-26). Jede stellt eine Beispielpartie vor und schreibt nach dem Okay des Autors nur `docs/plattform/deadstock-plaene/<key>.md`. Alle fünf bestätigt am 2026-12-26. Abgleich, Festlegungen und Baureihenfolge: `docs/plattform/deadstock-plaene/abgleich.md`.
+4. Bauen: Acht von acht, Nasse Kartons, Verschollen im Zoll, Zurück an Absender, Die krumme Naht. Danach ersetzt das neue Spiel das alte.
 
 ## Beim Bauen entschieden (Der Scanner piept, 2026-12-25)
 

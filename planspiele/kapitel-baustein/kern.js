@@ -62,13 +62,21 @@ const Kern = (() => {
   const punkteFrage = (wert, wie) => wie === 'allein' ? wert : wie === 'tipp' ? wert / 2 : -wert;
   /* Eine Antwort ist eine Zahl oder eine Liste (mehrere Felder). f.tol: erlaubte Abweichung, f.betrag: Vorzeichen egal */
   const liste = v => [].concat(v);
+  /* f.antippen: Die Antwort ist eine Menge von Nummern, die Reihenfolge ist egal */
+  const sortiert = L => [...L].sort((a, b) => a - b);
   function stimmt(f, v) {
-    const s = liste(f.soll), w = liste(v);
+    const [s, w] = [liste(f.soll), liste(v)].map(L => f.antippen ? sortiert(L) : L);
     return s.length === w.length && s.every((x, i) => w[i] != null && Math.abs((f.betrag ? Math.abs(w[i]) : w[i]) - x) <= (f.tol || 0) + EPS);
+  }
+  /* Angetippte Menge: wie viele zu viel sind und wie viele fehlen, aber nicht, welche. f.dinge: Einzahl und Mehrzahl */
+  function rueckmeldungMenge(f, w) {
+    const [ein, mehr] = f.dinge, s = liste(f.soll), zuviel = w.filter(x => !s.includes(x)).length, offen = s.filter(x => !w.includes(x)).length, n = k => `${k}${NB}${k === 1 ? ein : mehr}`;
+    return [zuviel && `${n(zuviel)} ${zuviel === 1 ? 'passt' : 'passen'} nicht`, offen && `${zuviel ? offen : n(offen)} ${offen === 1 ? 'fehlt' : 'fehlen'} noch`].filter(Boolean).join(', ') + '.';
   }
   /* Rückmeldung ohne eigenen Text je Frage: falsches Vorzeichen, der Wert ist im Kapitel etwas anderes (f.bekannt), knapp daneben, sonst allgemein.
      Das Kapitel legt fest: nah(f, v, b), ab wann v als der bekannte Wert b gilt; knapp(f, v), Text oder ''; schreibe(v, f), wie der Wert im Satz steht. */
   function rueckmeldung(f, v, { nah, knapp, schreibe }) {
+    if (f.antippen) return rueckmeldungMenge(f, liste(v));
     const s = liste(f.soll), w = liste(v), eine = w.length < 2, WORT = ['Keine', 'Eine', 'Zwei', 'Drei', 'Vier'];
     if (eine && stimmt(f, -w[0])) return 'Der Betrag stimmt. Prüfe das Vorzeichen.';
     const t = f.bekannt.map(b => ({ name: b.name, w: liste(b.wert) })).filter(b => b.w.length === w.length && b.w.every((x, i) => Math.abs(x - w[i]) <= nah(f, w[i], x) + EPS) && !stimmt(f, b.w))

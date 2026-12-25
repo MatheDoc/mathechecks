@@ -36,7 +36,10 @@
         <table class="ut"><tr><th>Quelle</th><th>liefert</th><th>davon gefälscht</th><th>Scanner</th></tr>${s.Q.map((q, i) => `<tr><td>${q.name}</td><td>${pz(q.anteil)}</td><td>${pz(q.f)}</td><td>${i === 2 && schwach ? 'alt' : 'neu'}</td></tr>`).join('')}</table><p class="small dim" style="margin-top:3px">Gefälscht: laut Stichproben je Quelle</p></div>
       <div class="panel eng"><h3>${schwach ? 'Die beiden Scanner' : 'Datenblatt des Scanners'}</h3>${schwach ? `<p style="margin-top:4px"><b class="hell">Neu:</b> erkennt ${pz(s.s)} aller Fälschungen, lässt ${pz(1 - s.a)} aller echten Paare ohne Piepen durch.</p><p style="margin-top:4px"><b class="hell">Alt:</b> übersieht ${pz(1 - s.sR)} aller Fälschungen und piept bei ${pz(s.a)} der echten Paare.</p>` : datenblatt(s)}</div>${notiz}`;
   }
-  const rechts = () => Blatt.karte(K.ab(4) ? ['baum', 'tafel', 'quellen'] : ['baum', 'tafel']) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 0,3*0,2')}</div>`;
+  const [bF, bA, bE] = ['F', 'A', 'E'].map(Blatt.paar), BAUM = { name: 'Baum', aeste: Blatt.zwei(bF, bA), summen: bA, hinweis: 'F: gefälscht, A: Alarm (es piept). Ergänzt werden Gegenwahrscheinlichkeiten, Produkte und Summen. Teilen musst du selbst.' },
+    TAFEL = { name: 'Vier-Felder-Tafel', spalten: bF, zeilen: bA, hinweis: 'F: gefälscht, A: Alarm (es piept). Mit Anteilen oder Anzahlen. Ergänzt werden nur Summen, teilen musst du selbst.' },
+    QUELLEN = { name: 'Baum mit drei Quellen', lang: true, aeste: Blatt.zwei(['Nord', 'Hafen', 'Rico'], bE), summen: bE, hinweis: 'Welches Ereignis E ist, legst du fest. Teilen musst du selbst.' };
+  const rechts = () => Blatt.karte(K.ab(4) ? { baum: BAUM, tafel: TAFEL, quellen: QUELLEN } : { baum: BAUM, tafel: TAFEL }) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 0,3*0,2')}</div>`;
 
   const meldung = (was, s) => was === 0 ? ['lager', `Die Lieferung ${s.von} ist da: ${paare(s.N)} ${s.paar.name}. Alle laufen jetzt durch den neuen Scanner. Der piept nicht nur bei Fälschungen, das macht mir Sorgen.`]
     : was === 'labor' ? ['vertreter', `Unser Scanner erkennt ${pz(s.s)} aller Fälschungen! Wenn er piept, ist das Paar also mit ${pz(s.s)} gefälscht. Mehr als ${eur(cent(s.rat))} würde ich für eine Nachprüfung nie zahlen.`]

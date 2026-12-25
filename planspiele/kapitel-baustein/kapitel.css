@@ -97,3 +97,8 @@ h1 i { color: var(--akzent); font-style: normal; }
 
 #app.neu .frisch { animation: rein .35s ease-out; } @keyframes rein { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { #app.neu .frisch { animation-duration: .01s; } .plus { display: none; } .modell { transition: none; } .lid { animation: none; } }
+
+/* Antwort durch Antippen: Kacheln links (Kapitel.kachel), die Auswahl steht neben dem Knopf */
+.kachel { position: relative; min-width: 0; padding: 4px 5px; background: var(--tief); border: 1px solid var(--border); border-radius: 6px; color: var(--text); text-align: left; line-height: 1.2; } .kachel:disabled { cursor: default; color: var(--text); opacity: 1; } .kachel:not(:disabled):hover { border-color: var(--akzent); }
+.kachel.gewaehlt { outline: 3px solid var(--akzent); outline-offset: -2px; } .kachel.gewaehlt::after { content: '✓'; position: absolute; right: 3px; top: 1px; font: 800 13px/1.2 system-ui; color: var(--akzent); }
+.wahl { flex: 1 1 200px; min-width: 0; min-height: 46px; padding: 9px 12px; border: 1px dashed var(--rand); border-radius: 8px; font: 600 16px/1.5 Consolas, ui-monospace, monospace; color: var(--akzent); }
