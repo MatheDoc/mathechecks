@@ -132,10 +132,13 @@ function shuffleArray(items) {
   return arr;
 }
 
+// Recall zeigt die Frage zum Tipp; ohne Frage das Stichwort (cue), das sonst nur die Werkzeugleiste nutzt.
 function normalizeTipp(raw) {
   if (raw && typeof raw === "object") {
+    const frage = typeof raw.frage === "string" ? raw.frage.trim() : "";
     return {
-      cue: typeof raw.cue === "string" ? raw.cue.trim() : "",
+      cue: frage || (typeof raw.cue === "string" ? raw.cue.trim() : ""),
+      istFrage: Boolean(frage),
       response: typeof raw.response === "string" ? raw.response.trim() : "",
     };
   }
@@ -166,7 +169,7 @@ function renderTippListMarkup(items) {
 }
 
 
-// Abfragepunkt: Stichwort, Freitextfeld in Tinte (Feldbaustein des Trainings, task-render.css) und eine
+// Abfragepunkt: Frage (oder Stichwort), Freitextfeld in Tinte (Feldbaustein des Trainings, task-render.css) und eine
 // Zeile mit reservierter Höhe für die Rückmeldung der KI. Die Lösung kommt als Schild unter das Feld.
 function renderCueItemsMarkup(items, cardAnchorId) {
   const entries = items.length ? items : [{ cue: "", response: "" }];
@@ -181,7 +184,7 @@ function renderCueItemsMarkup(items, cardAnchorId) {
     id: inputId,
     inputClass: "recall-input-slot",
     inputAttrs: `data-recall-slot="${index}"`,
-    placeholder: item.cue ? "Was fällt dir dazu ein?" : "Was fällt dir ein?",
+    placeholder: item.istFrage ? "Deine Antwort" : item.cue ? "Was fällt dir dazu ein?" : "Was fällt dir ein?",
     maxlength: 240,
     augeLabel: "Lösung zu diesem Punkt zeigen",
   })}
@@ -311,7 +314,7 @@ function renderCard(check, aiAccess = null) {
               ${fixedTipps.length ? kernpunkteMarkup : noRefsNote}
             </div>
             <div data-recall-stage="retrieve" hidden>
-              <p class="lern-auftrag">Welche Tipps kannst du abrufen?</p>
+              <p class="lern-auftrag">Was weißt du noch?</p>
               <div class="recall-cue-list feld-bereich" data-recall-cue-list>
                 ${renderCueItemsMarkup(queryTipps, cardAnchorId)}
               </div>

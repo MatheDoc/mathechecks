@@ -92,16 +92,18 @@ Ein Check ist systemweit eine didaktische Einheit; im Skript entspricht ihm gena
 
 Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskarte, den Ersatzweg im Player und den KI-Kontext in Training und Feynman. Nicht im Skript.
 
-- Format: `{"cue": …, "response": …}`, dazu `tippOrder`: `shuffle` oder `fixed`.
+- Format: `{"cue": …, "frage": …, "response": …}`, dazu `tippOrder`: `shuffle` oder `fixed`. `cue` (Stichwort) steht in der Werkzeugleiste zum Nachschlagen, `frage` im Recall und später in Karteikarten; `response` passt zu beiden. Alle drei Felder sind Pflicht (seit 2026-12-25).
+- **Frage:** vollständiger Satz in Du-Form oder neutral, kurz (Richtwert höchstens 12 Wörter), aber für sich allein verständlich, weil Tipps auch einzeln auftreten können (Karteikarten): Gegenstand oder Verfahren einmal kurz nennen („Wo erzeugst du beim Gauß-Jordan-Algorithmus zuerst Nullen?“), nicht mehr. Lässt sich ein Tipp nur umständlich erfragen oder deckt ein anderer ihn ab, entfällt er. Die Frage zielt genau auf die `response` (zwei Teile der Antwort: beide erfragen) und verrät weder sie noch die Antwort eines anderen Tipps im Check, denn Recall zeigt alle Fragen zugleich.
+- **Stichwort:** innerhalb des Checks eindeutig, nie nur „Beachte“, „Merkregel“ oder „1. Schritt“.
 - Typen:
   - Formel: Name → Formel
   - Bedeutung: Symbol oder Begriff → Bedeutung
   - Bedingung: Folgerung → Bedingung
-  - `Merkregel`
-  - `Beachte`
-  - Prozess-Tipps: `1. …`, `2. …` mit `tippOrder: fixed`
-- Meist 2–6 Tipps. Stichwortartig, keine vollständigen Sätze, kein Rechenschritt, keine Frageform.
-- Die `response` muss ohne weiteren Kontext abrufbar und prüfbar sein.
+  - Regel oder typischer Fehler: worum es geht → Regel (`Reihenfolge der Faktoren`)
+  - Prozess-Tipps: `1. Berührpunkt`, `2. Tangentensteigung` mit `tippOrder: fixed`
+- Meist 2–6 Tipps. `cue` und `response` stichwortartig, keine vollständigen Sätze, kein Rechenschritt.
+- **Antwort:** beantwortet jeden Teil der Frage, ohne „bzw.“-Kürzel („Preis unter $p_G$: Nachfrageüberschuss, Preis über $p_G$: Angebotsüberschuss“), möglichst in Worten statt nur in Formeln. Mehrere richtige Antworten: die wichtigsten mit „oder“ nennen.
+- `cue` und `response` müssen auch ohne die Frage verständlich sein, denn die Werkzeugleiste zeigt nur sie. Zu Allgemeines („Werte einsetzen und ausrechnen“) ist kein Tipp.
 - Tipps fassen die Kernpunkte des Check-Abschnitts im Skript zusammen; was sie abfragen, ist dort erklärt.
 - Inline-LaTeX ist erlaubt.
 

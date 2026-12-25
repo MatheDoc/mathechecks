@@ -2613,15 +2613,18 @@
         "Tipps": [
             {
                 "cue": "Gleichsetzungsverfahren",
+                "frage": "Wie gehst du beim Gleichsetzungsverfahren vor?",
                 "response": "beide Gleichungen nach derselben Variable umformen, dann gleichsetzen"
             },
             {
                 "cue": "Einsetzungsverfahren",
+                "frage": "Wie gehst du beim Einsetzungsverfahren vor?",
                 "response": "eine Variable isolieren und in die andere Gleichung einsetzen"
             },
             {
                 "cue": "Additionsverfahren",
-                "response": "Gleichungen so umformen, sodass eine Variable durch Addition wegfällt"
+                "frage": "Wie gehst du beim Additionsverfahren vor?",
+                "response": "Gleichungen so umformen, dass beim Addieren eine Variable wegfällt"
             }
         ]
     },
@@ -2642,19 +2645,23 @@
         "Tipps": [
             {
                 "cue": "Gauß-Algorithmus",
+                "frage": "Auf welche Form bringst du ein LGS mit dem Gauß-Algorithmus?",
                 "response": "schrittweise auf obere Dreiecksform umformen"
             },
             {
                 "cue": "elementare Zeilenumformungen",
-                "response": "Zeilenvielfache addieren, evtl. Zeilen tauschen"
+                "frage": "Welche Zeilenumformungen nutzt du beim Gauß-Algorithmus?",
+                "response": "Zeile mit einer Zahl ungleich 0 multiplizieren, Vielfache einer Zeile addieren, Zeilen tauschen"
             },
             {
                 "cue": "Rückwärtseinsetzen",
-                "response": "Gleichungen nacheinander lösen"
+                "frage": "Wie gehst du beim Rückwärtseinsetzen in einem LGS vor?",
+                "response": "Gleichungen von unten nach oben nacheinander lösen"
             },
             {
                 "cue": "Diagonalform",
-                "response": "Gauß nach oben fortsetzen, bis jede Zeile nur noch eine Variable enthält; Lösung rechts vom Strich ablesen"
+                "frage": "Was erkennst du an der Diagonalform eines LGS?",
+                "response": "jede Zeile enthält nur noch eine Variable, nach Teilen durch ihren Faktor Lösung rechts ablesen"
             }
         ]
     },
@@ -2675,18 +2682,22 @@
         "Tipps": [
             {
                 "cue": "Gauß-Algorithmus",
+                "frage": "Auf welche Form bringst du ein LGS mit dem Gauß-Algorithmus?",
                 "response": "schrittweise auf obere Dreiecksform umformen"
             },
             {
                 "cue": "Parameter",
-                "response": "letzte Variable als Parameter $t$ setzen"
+                "frage": "Was setzt du bei einem LGS mit unendlich vielen Lösungen als Parameter?",
+                "response": "eine frei wählbare Variable, meist die letzte: $x_3=t$"
             },
             {
-                "cue": "Rückwärtseinsetzen",
-                "response": "Gleichungen in Abhängigkeit von $t$ nacheinander lösen"
+                "cue": "übrige Variablen",
+                "frage": "Wie bestimmst du bei unendlich vielen Lösungen die übrigen Variablen?",
+                "response": "durch Rückwärtseinsetzen in Abhängigkeit von $t$"
             },
             {
                 "cue": "Lösungsvektor",
+                "frage": "Wie schreibst du unendlich viele Lösungen eines LGS als Vektor?",
                 "response": "$\\vec x = \\vec a + t\\cdot \\vec b$: konstante Anteile in $\\vec a$, Faktoren von $t$ in $\\vec b$"
             }
         ]
@@ -2708,26 +2719,32 @@
         "Tipps": [
             {
                 "cue": "Rang $\\operatorname{rg}(A)$",
+                "frage": "Was gibt der Rang $\\operatorname{rg}(A)$ bei einem LGS in Dreiecksform an?",
                 "response": "Anzahl Nicht-Nullzeilen der Koeffizientenmatrix $A$"
             },
             {
                 "cue": "$\\operatorname{rg}(A\\mid y)$",
+                "frage": "Was gibt $\\operatorname{rg}(A\\mid y)$ bei einem LGS in Dreiecksform an?",
                 "response": "Anzahl Nicht-Nullzeilen der erweiterten Koeffizientenmatrix $(A\\mid y)$"
             },
             {
                 "cue": "Anzahl der Unbekannten $n$",
+                "frage": "Woran erkennst du in der Koeffizientenmatrix die Anzahl der Unbekannten?",
                 "response": "Anzahl der Spalten von $A$"
             },
             {
                 "cue": "$\\operatorname{rg}(A) \\neq \\operatorname{rg}(A\\mid y)$",
+                "frage": "Wie viele Lösungen hat ein LGS mit $\\operatorname{rg}(A) \\neq \\operatorname{rg}(A\\mid y)$?",
                 "response": "keine Lösung"
             },
             {
                 "cue": "$\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) = n$",
-                "response": "eindeutig lösbar"
+                "frage": "Wie viele Lösungen hat ein LGS mit $\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) = n$?",
+                "response": "genau eine Lösung"
             },
             {
                 "cue": "$\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) < n$",
+                "frage": "Wie viele Lösungen hat ein LGS mit $\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) < n$?",
                 "response": "unendlich viele Lösungen"
             }
         ]
@@ -2748,20 +2765,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Schritt",
-                "response": "Gauß-Algorithmus durchführen, den Parameter wie eine Zahl mitführen"
+                "cue": "1. Parameter beim Gauß-Algorithmus",
+                "frage": "Wie behandelst du einen Parameter beim Gauß-Algorithmus?",
+                "response": "wie eine Zahl mitführen"
             },
             {
-                "cue": "2. Schritt",
-                "response": "letzte Zeile in der Form $a \\cdot x_3 = b$ betrachten, $a$ und $b$ hängen vom Parameter ab"
+                "cue": "2. Entscheidende Zeile",
+                "frage": "Welche Zeile entscheidet bei einem LGS in Dreiecksform mit Parameter über die Lösbarkeit?",
+                "response": "die letzte, geschrieben als $a \\cdot x_3 = b$"
             },
             {
-                "cue": "3. Schritt",
+                "cue": "3. Lösungen von $a\\cdot x_3=b$",
+                "frage": "Wann hat $a\\cdot x_3=b$ genau eine, keine oder unendlich viele Lösungen?",
                 "response": "$a \\neq 0$: genau eine Lösung; $a = 0$ und $b \\neq 0$: keine Lösung; $a = b = 0$: unendlich viele Lösungen"
             },
             {
-                "cue": "Beachte",
-                "response": "nicht durch einen Term mit Parameter teilen, ohne den Fall „Term $= 0$“ getrennt zu prüfen"
+                "cue": "Teilen durch einen Term mit Parameter",
+                "frage": "Worauf achtest du beim Teilen durch einen Term mit Parameter?",
+                "response": "Term darf nicht null sein, diesen Fall getrennt prüfen"
             }
         ]
     },
@@ -2782,22 +2803,27 @@
         "Tipps": [
             {
                 "cue": "$a_{ij}$",
+                "frage": "Wofür steht $a_{ij}$ bei einer Matrix $A$?",
                 "response": "Eintrag in Zeile $i$ und Spalte $j$"
             },
             {
                 "cue": "$m \\times n$-Matrix",
+                "frage": "Wie viele Zeilen und Spalten hat eine $m \\times n$-Matrix?",
                 "response": "$m$ Zeilen und $n$ Spalten"
             },
             {
                 "cue": "quadratische Matrix",
+                "frage": "Wann heißt eine Matrix quadratisch?",
                 "response": "gleich viele Zeilen wie Spalten"
             },
             {
                 "cue": "Einheitsmatrix $E$",
+                "frage": "Wie sieht die Einheitsmatrix $E$ aus?",
                 "response": "Einsen auf der Hauptdiagonale, sonst Nullen"
             },
             {
                 "cue": "Bildungsvorschrift",
+                "frage": "Wie nutzt du bei einer Matrix eine Bildungsvorschrift wie $a_{ij}=i+j$?",
                 "response": "für jeden Eintrag Zeilennummer $i$ und Spaltennummer $j$ einsetzen"
             }
         ]
@@ -2819,18 +2845,22 @@
         "Tipps": [
             {
                 "cue": "Matrizen addieren bzw. subtrahieren",
+                "frage": "Wie addierst du zwei Matrizen, und wann geht das?",
                 "response": "eintragsweise, nur bei gleicher Dimension"
             },
             {
                 "cue": "Matrix mit einer Zahl multiplizieren",
+                "frage": "Wie multiplizierst du eine Matrix mit einer Zahl?",
                 "response": "jeden Eintrag mit der Zahl multiplizieren"
             },
             {
                 "cue": "$-A$",
+                "frage": "Wie erhältst du die Matrix $-A$ aus $A$?",
                 "response": "$(-1) \\cdot A$, jedes Vorzeichen ändern"
             },
             {
-                "cue": "Beachte",
+                "cue": "Reihenfolge beim Rechnen",
+                "frage": "In welcher Reihenfolge rechnest du bei Matrizen $2 \\cdot A + 3 \\cdot B$?",
                 "response": "Vervielfachen vor Addieren und Subtrahieren"
             }
         ]
@@ -2852,22 +2882,27 @@
         "Tipps": [
             {
                 "cue": "$A \\cdot B$ ist definiert, falls",
+                "frage": "Wann ist das Matrizenprodukt $A \\cdot B$ definiert?",
                 "response": "Spaltenanzahl von $A$ = Zeilenanzahl von $B$"
             },
             {
                 "cue": "Dimension von $A \\cdot B$ für $A$: $m \\times n$ und $B$: $n \\times p$",
+                "frage": "Welche Dimension hat $A \\cdot B$ für $A$: $m \\times n$ und $B$: $n \\times p$?",
                 "response": "$m \\times p$"
             },
             {
-                "cue": "Merkregel",
+                "cue": "Eintrag von $A \\cdot B$",
+                "frage": "Wie berechnest du einen Eintrag des Matrizenprodukts $A \\cdot B$?",
                 "response": "Zeile von $A$ mal Spalte von $B$"
             },
             {
                 "cue": "$A^2$",
+                "frage": "Was bedeutet $A^2$ bei Matrizen, und wann geht das?",
                 "response": "$A \\cdot A$, nur für quadratische Matrizen"
             },
             {
-                "cue": "Beachte",
+                "cue": "Reihenfolge der Faktoren",
+                "frage": "Was gilt im Allgemeinen für die Matrizenprodukte $A \\cdot B$ und $B \\cdot A$?",
                 "response": "im Allgemeinen $A \\cdot B \\neq B \\cdot A$"
             }
         ]
@@ -2889,15 +2924,18 @@
         "Tipps": [
             {
                 "cue": "$B$ ist die Inverse von $A$, falls",
+                "frage": "Wie prüfst du, ob eine Matrix $B$ die Inverse von $A$ ist?",
                 "response": "$A \\cdot B = E$"
             },
             {
                 "cue": "Gauß-Jordan-Algorithmus",
+                "frage": "Wie berechnest du $A^{-1}$ mit dem Gauß-Jordan-Algorithmus?",
                 "response": "$(A \\mid E)$ durch Zeilenumformungen auf $(E \\mid A^{-1})$ bringen"
             },
             {
-                "cue": "$A$ hat keine Inverse, falls",
-                "response": "$A$ nicht quadratisch ist oder links eine Nullzeile entsteht"
+                "cue": "$A$ hat keine Inverse",
+                "frage": "Woran merkst du beim Gauß-Jordan-Algorithmus, dass $A$ keine Inverse hat?",
+                "response": "links lässt sich $E$ nicht erzeugen, es entsteht eine Nullzeile"
             }
         ]
     },
@@ -2917,24 +2955,29 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1.",
-                "response": "$(A \\mid E)$ aufstellen"
+                "cue": "1. Ansatz für Gauß-Jordan",
+                "frage": "Wie lautet der Ansatz beim Gauß-Jordan-Algorithmus?",
+                "response": "$(A \\mid E)$"
             },
             {
-                "cue": "2.",
-                "response": "Spalte für Spalte unterhalb der Diagonale Nullen erzeugen"
+                "cue": "2. Erste Nullen",
+                "frage": "Wo erzeugst du beim Gauß-Jordan-Algorithmus zuerst Nullen?",
+                "response": "Spalte für Spalte unterhalb der Diagonale"
             },
             {
-                "cue": "3.",
-                "response": "oberhalb der Diagonale Nullen erzeugen"
+                "cue": "3. Weitere Nullen",
+                "frage": "Wo erzeugst du beim Gauß-Jordan-Algorithmus nach den ersten Nullen weitere?",
+                "response": "oberhalb der Diagonale"
             },
             {
-                "cue": "4.",
-                "response": "Diagonaleinträge durch Teilen auf 1 bringen"
+                "cue": "4. Diagonaleinträge",
+                "frage": "Was machst du beim Gauß-Jordan-Algorithmus am Ende mit den Diagonaleinträgen?",
+                "response": "jede Zeile durch ihren Diagonaleintrag teilen, sodass dort 1 steht"
             },
             {
-                "cue": "5.",
-                "response": "$A^{-1}$ rechts ablesen, Probe $A \\cdot A^{-1} = E$"
+                "cue": "5. Ergebnis und Probe",
+                "frage": "Wo steht nach dem Gauß-Jordan-Algorithmus $A^{-1}$, und wie machst du die Probe?",
+                "response": "$A^{-1}$ steht rechts, Probe $A \\cdot A^{-1} = E$"
             }
         ]
     },
@@ -2955,19 +2998,18 @@
         "Tipps": [
             {
                 "cue": "aus $A \\cdot X = B$ folgt",
+                "frage": "Wie löst du die Matrizengleichung $A \\cdot X = B$ nach $X$ auf?",
                 "response": "$X = A^{-1} \\cdot B$"
             },
             {
                 "cue": "aus $X \\cdot A = B$ folgt",
+                "frage": "Wie löst du die Matrizengleichung $X \\cdot A = B$ nach $X$ auf?",
                 "response": "$X = B \\cdot A^{-1}$"
             },
             {
                 "cue": "$A \\cdot X + X$ ausklammern",
+                "frage": "Wie klammerst du bei $A \\cdot X + X$ die Matrix $X$ aus?",
                 "response": "$(A + E) \\cdot X$"
-            },
-            {
-                "cue": "Beachte",
-                "response": "$A^{-1}$ auf der Seite multiplizieren, auf der $A$ steht"
             }
         ]
     },
@@ -2987,19 +3029,23 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Zahl am Pfeil von Input \\( i \\) zu Output \\( j \\)",
-                "response": "benötigte ME von Input \\( i \\) für 1 ME von Output \\( j \\)"
+                "cue": "Zahl am Pfeil",
+                "frage": "Was bedeutet die Zahl an einem Pfeil im Verflechtungsdiagramm?",
+                "response": "benötigte ME des Inputs für 1 ME des Outputs"
             },
             {
                 "cue": "Produktionsmatrix: Zeilen und Spalten",
+                "frage": "Wofür stehen Zeilen und Spalten einer Produktionsmatrix?",
                 "response": "Zeile = Input, Spalte = Output"
             },
             {
                 "cue": "Eintrag \\( a_{ij} \\) einer Produktionsmatrix",
+                "frage": "Was bedeutet der Eintrag $a_{ij}$ einer Produktionsmatrix?",
                 "response": "benötigte ME von Input \\( i \\) für 1 ME von Output \\( j \\)"
             },
             {
                 "cue": "kein Pfeil im Verflechtungsdiagramm",
+                "frage": "Was steht in der Produktionsmatrix, wenn im Verflechtungsdiagramm ein Pfeil fehlt?",
                 "response": "Eintrag 0 in der Produktionsmatrix"
             }
         ]
@@ -3021,14 +3067,17 @@
         "Tipps": [
             {
                 "cue": "Berechnung von $RE$",
-                "response": "$RZ\\cdot ZE = RE$"
+                "frage": "Wie berechnest du $RE$ aus $RZ$ und $ZE$?",
+                "response": "$RE = RZ\\cdot ZE$"
             },
             {
                 "cue": "Berechnung von $RZ$",
+                "frage": "Wie berechnest du $RZ$ aus $RE$ und $ZE$?",
                 "response": "$RZ = RE\\cdot ZE^{-1}$"
             },
             {
                 "cue": "Berechnung von $ZE$",
+                "frage": "Wie berechnest du $ZE$ aus $RE$ und $RZ$?",
                 "response": "$ZE = RZ^{-1}\\cdot RE$"
             }
         ]
@@ -3050,22 +3099,27 @@
         "Tipps": [
             {
                 "cue": "Input aus Output",
+                "frage": "Wie berechnest du aus dem Output den benötigten Input?",
                 "response": "Produktionsmatrix · Outputvektor, z. B. $\\vec{r} = RE\\cdot \\vec{m}$"
             },
             {
                 "cue": "Output aus Input (Lager vollständig räumen)",
+                "frage": "Wie berechnest du den Output, der das Lager vollständig räumt?",
                 "response": "Inverse · Inputvektor, z. B. $\\vec{m} = RE^{-1}\\cdot \\vec{r}$"
             },
             {
                 "cue": "Nachbestellmenge",
+                "frage": "Wie berechnest du die Nachbestellmenge?",
                 "response": "Bedarf − Lagerbestand, falls positiv; sonst 0"
             },
             {
                 "cue": "Endprodukte im Verhältnis $2:3:1$",
+                "frage": "Wie setzt du $\\vec{m}$ bei Endprodukten im Verhältnis $2:3:1$ an?",
                 "response": "Ansatz $\\vec{m} = \\begin{pmatrix} 2x \\\\ 3x \\\\ x \\end{pmatrix}$"
             },
             {
                 "cue": "Höchstmenge im Verhältnis",
+                "frage": "Wie findest du die Höchstmenge bei festem Verhältnis der Endprodukte?",
                 "response": "kleinste obere Grenze für $x$ aus Bedarf ≤ Lagerbestand (Engpass)"
             }
         ]
@@ -3087,26 +3141,32 @@
         "Tipps": [
             {
                 "cue": "Vektor der variablen Stückkosten",
+                "frage": "Wie berechnest du den Vektor der variablen Stückkosten $\\vec{k}_v$?",
                 "response": "$\\vec{k}_v = \\vec{k}_R \\cdot RE + \\vec{k}_Z \\cdot ZE + \\vec{k}_E$"
             },
             {
                 "cue": "variable Kosten",
+                "frage": "Wie berechnest du die variablen Kosten $K_v$ aus $\\vec{k}_v$?",
                 "response": "$K_v = \\vec{k}_v \\cdot \\vec{m}$"
             },
             {
                 "cue": "Erlös",
+                "frage": "Wie berechnest du den Erlös $E$ mit Vektoren?",
                 "response": "$E = \\vec{p} \\cdot \\vec{m}$"
             },
             {
                 "cue": "Vektor der Stückdeckungsbeiträge",
+                "frage": "Wie berechnest du den Vektor der Stückdeckungsbeiträge $\\vec{db}$?",
                 "response": "$\\vec{db} = \\vec{p} - \\vec{k}_v$"
             },
             {
                 "cue": "Deckungsbeitrag",
-                "response": "$DB = \\vec{db} \\cdot \\vec{m} = E - K_v$"
+                "frage": "Wie berechnest du den Deckungsbeitrag $DB$?",
+                "response": "$DB = \\vec{db} \\cdot \\vec{m}$ oder $DB = E - K_v$"
             },
             {
                 "cue": "Gewinn",
+                "frage": "Wie berechnest du den Gewinn $G$ einer Produktion?",
                 "response": "$G = E - K$ oder $G = DB - K_f$"
             }
         ]
@@ -3127,16 +3187,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Schritt",
-                "response": "alle Komponenten von $\\vec{m}(t) \\geq 0$ → zulässiger Bereich für $t$"
+                "cue": "1. Zulässiger Bereich für $t$",
+                "frage": "Wie bestimmst du bei $\\vec{m}(t)$ den zulässigen Bereich für $t$?",
+                "response": "alle Komponenten von $\\vec{m}(t)$ $\\geq 0$ setzen, gemeinsamen Bereich für $t$ nehmen"
             },
             {
-                "cue": "2. Schritt",
-                "response": "Kennzahl als Funktion von $t$: $a + bt$"
+                "cue": "2. Kennzahl als Funktion von $t$",
+                "frage": "Wie hängt z. B. der Gewinn von $t$ ab, wenn $\\vec{m}(t)$ linear in $t$ ist?",
+                "response": "ebenfalls linear: $a + bt$"
             },
             {
-                "cue": "3. Schritt",
-                "response": "Optimum am Rand des zulässigen Bereichs, je nach Vorzeichen von $b$"
+                "cue": "3. Optimum",
+                "frage": "Wo liegt bei linearem $\\vec{m}(t)$ der größte oder kleinste Wert einer Kennzahl?",
+                "response": "am Rand des zulässigen Bereichs, je nach Vorzeichen des Faktors vor $t$"
             }
         ]
     },
@@ -3156,12 +3219,14 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Schritt",
-                "response": "Vorgabe als Gleichung in $t$, z. B. $m_4 = 2\\cdot m_1$"
+                "cue": "1. Vorgabe übersetzen",
+                "frage": "Wie nutzt du bei $\\vec{m}(t)$ eine Vorgabe für Mengen oder Kosten?",
+                "response": "als Gleichung in $t$ schreiben, z. B. $m_4 = 2\\cdot m_1$"
             },
             {
-                "cue": "2. Schritt",
-                "response": "nach $t$ auflösen und mit zulässigem Bereich abgleichen"
+                "cue": "2. $t$ prüfen",
+                "frage": "Was prüfst du, wenn du bei $\\vec{m}(t)$ ein $t$ berechnet hast?",
+                "response": "$t$ muss im zulässigen Bereich liegen"
             }
         ]
     },

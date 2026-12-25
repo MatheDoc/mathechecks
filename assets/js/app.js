@@ -1,5 +1,5 @@
 import { initTrainingModule } from "./modules/training.js?v=20261223-tabellen";
-import { initRecallModule } from "./modules/recall.js?v=20261221-blatt";
+import { initRecallModule } from "./modules/recall.js?v=20261225-fragen";
 import { initFeynmanModule } from "./modules/feynman.js?v=20261223-tabellen";
 import { initTestModule } from "./modules/test.js?v=20261221-blatt";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261223-tabellen";

@@ -205,7 +205,7 @@ Kurze Abfrage quer durch eine Stoffauswahl, nah an der Logik des heutigen Flashc
 
   Stand der Diskussion 2026-12-18 (der Pool speist auch die Arcade- und Quizspiele, `spiele.md`): Der Pool wird nicht eigens geschrieben, sondern per Skript aus den Quellen gebaut; markiert wird an der Quelle.
   - **Testfragen** (1 360, zehn je Check) sind der erste Pool: grundsätzlich alle, Ausnahmen mit `kurz: false`. Voraussetzung ist die Regel „eigenständig verständlich“ aus `test/README.md`; Fragen, die den Kontext des Lernbereichs brauchen, werden umformuliert (Durchsicht entschieden, steht aus).
-  - **Tipps** (Vorschlag): nur mit einem optionalen Feld `frage`, das die eigenständige Formulierung enthält. Cues wie `n` oder „zuerst“ sind ohne Check-Kontext mehrdeutig (113 von 613 Cues kommen im selben Lernbereich mit anderer Antwort vor, rund 100 sind generische Schritte). Ohne falsche Antworten taugen Tipps für Karteikarten, kaum für Spiele mit Auswahl.
+  - **Tipps** über das Feld `frage`, das die eigenständige Formulierung enthält (seit 2026-12-25 bei allen Tipps vorhanden, Regeln in `docs/inhalte.md`); Cues allein sind ohne Check-Kontext oft mehrdeutig. Ohne falsche Antworten taugen Tipps für Karteikarten, kaum für Spiele mit Auswahl.
   - **Trainingsaufgaben** (Vorschlag): zurückstellen, bis es eine Kennung je Teilaufgabe gibt; später ein Kurzmodus der Generatoren mit kopfrechenbaren Zahlen für unbegrenzt viele Varianten.
 - **Wiederholung mit Abstand auf Ebene des Checks**, nicht je Karte (keine Lernkartei-Fächer): Die Karten kommen bevorzugt aus fälligen oder unsicheren Checks (siehe Meine Checks).
 - **Anbindung an die Module** über den Abschluss: Arbeitsliste mit gezieltem Schritt für Checks mit vielen „wusste ich nicht“.

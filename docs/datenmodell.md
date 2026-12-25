@@ -76,7 +76,7 @@ Tabellen, RPCs und Regeln: `docs/plattform/datenbank.md`. XP-Anzeige im Client: 
 | `check_id` | Content | Schema: `<gebiet>__<lernbereich>__<NN>` (zweistellig) |
 | `Ich kann` | Content | Kompetenzformulierung, endet mit Verb |
 | `Schlagwort` | Content | Treffendes Kürzel für den Check (2–4 Wörter). Muss als Dateiname und YouTube-Titel taugen: Das Erklärvideo heißt `<NN> <Schlagwort> <LernbereichAnzeigename>.mp4`. Deshalb keines der Zeichen `<` `>` `:` `"` `/` `\` `\|` `?` `*`, zusammen höchstens 100 Zeichen (`videos/render.py` bricht sonst ab). Statt „A/B“ also „A und B“. |
-| `Tipps` | Content | Array aus `{cue, response}`, Regeln in `inhalte.md` |
+| `Tipps` | Content | Array aus `{cue, frage, response}`, Regeln in `inhalte.md` |
 | `tippOrder` | Content | `shuffle` oder `fixed` (Prozess-Tipps) |
 | `skript_anchor` | Content | Schema: `check-<gebiet>-<lernbereich>-<NN>` |
 | `Flashtyp` | Content | `einzeln` oder `gruppiert` |

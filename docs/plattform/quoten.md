@@ -164,7 +164,7 @@ Die Recall-Quote ist **kein Teil** der obigen Trainings-Quote und beeinflusst si
 
 ### Rohdaten
 
-`checks.json` liefert je Check ein `Tipps`-Array aus `{cue, response}`-Objekten sowie `tippOrder` (`shuffle` als Standard, `fixed` z. B. bei Schritten eines Hypothesentests). `cue` kann leer sein (noch nicht redigierter Kernpunkt); die Abfrage bleibt dann „blind“, das Item zählt aber weiterhin.
+`checks.json` liefert je Check ein `Tipps`-Array aus `{cue, frage, response}`-Objekten (Recall zeigt `frage`, ersatzweise `cue`) sowie `tippOrder` (`shuffle` als Standard, `fixed` z. B. bei Schritten eines Hypothesentests). `cue` kann leer sein (noch nicht redigierter Kernpunkt); die Abfrage bleibt dann „blind“, das Item zählt aber weiterhin.
 
 ### Bewertung
 
