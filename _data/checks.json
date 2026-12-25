@@ -4701,27 +4701,28 @@
         "Tipps": [
             {
                 "cue": "Zinseszinsformel",
+                "frage": "Wie lautet die Zinseszinsformel?",
                 "response": "$K_n = K_0 \\cdot q^n$"
             },
             {
                 "cue": "Zinsfaktor",
+                "frage": "Wie berechnest du den Zinsfaktor $q$ aus dem Zinssatz $p$?",
                 "response": "$q = 1 + \\frac{p}{100}$"
             },
             {
-                "cue": "$K_n$ gesucht",
-                "response": "Werte in Zinseszinsformel einsetzen und ausrechnen"
-            },
-            {
                 "cue": "$K_0$ gesucht",
-                "response": "Zinseszinsformel durch $q^n$ teilen"
+                "frage": "Wie berechnest du $K_0$ mit der Zinseszinsformel?",
+                "response": "durch $q^n$ teilen: $K_0=\\frac{K_n}{q^n}$"
             },
             {
                 "cue": "$p$ gesucht",
-                "response": "Zinseszinsformel durch $K_0$ teilen, $n$-te Wurzel ziehen und $p$ berechnen"
+                "frage": "Wie berechnest du den Zinssatz $p$ mit der Zinseszinsformel?",
+                "response": "durch $K_0$ teilen, $n$-te Wurzel ziehen, $p$ aus $q$ berechnen"
             },
             {
                 "cue": "$n$ gesucht",
-                "response": "Zinseszinsformel durch $K_0$ teilen, dann Logarithmus verwenden"
+                "frage": "Wie berechnest du die Laufzeit $n$ mit der Zinseszinsformel?",
+                "response": "durch $K_0$ teilen, dann Logarithmus: $n=\\log_q\\left(\\frac{K_n}{K_0}\\right)$"
             }
         ]
     },
@@ -4741,16 +4742,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Schritt",
-                "response": "Gegebene Werte notieren"
+                "cue": "Startkapital und Endkapital",
+                "frage": "Welche Größe ist bei Zinseszins das Startkapital, welche das Endkapital?",
+                "response": "Startkapital: $K_0$, Endkapital: $K_n$"
             },
             {
-                "cue": "2. Schritt",
-                "response": "Gesuchten Wert identifizieren"
+                "cue": "Frage nach der Dauer",
+                "frage": "Welche Größe suchst du bei Zinseszins, wenn nach der Dauer gefragt ist?",
+                "response": "$n$, die Anzahl der Jahre"
             },
             {
-                "cue": "3. Schritt",
-                "response": "Werte in $K_n = K_0 \\cdot q^n$ einsetzen und nach gesuchter Größe auflösen"
+                "cue": "gesuchte Größe berechnen",
+                "frage": "Mit welcher Formel findest du bei Zinseszins die gesuchte Größe?",
+                "response": "$K_n = K_0 \\cdot q^n$ nach der gesuchten Größe auflösen"
             }
         ]
     },
@@ -4771,15 +4775,18 @@
         "Tipps": [
             {
                 "cue": "Zeitstrahl",
-                "response": "beide Phasen mit Dauer $n_1$, $n_2$ und Zinssatz $p_1$, $p_2$ eintragen; am Übergang steht der Zwischenwert $K_{n_1}$"
+                "frage": "Was trägst du bei zwei Zinsphasen am Zeitstrahl ein?",
+                "response": "Dauer und Zinssatz beider Phasen, am Übergang den Zwischenwert $K_{n_1}$"
             },
             {
                 "cue": "Zwischenwert berechnen",
-                "response": "$K_{n_1}$ mit Zinseszinsformel und Werten aus Phase 1 oder 2 berechnen"
+                "frage": "Wie berechnest du bei zwei Zinsphasen den Zwischenwert $K_{n_1}$?",
+                "response": "Zinseszinsformel in der Phase, in der alle anderen Größen bekannt sind"
             },
             {
-                "cue": "Gesuchten Wert berechnen",
-                "response": "in der anderen Phase Zinseszinsformel nach der Unbekannten auflösen"
+                "cue": "gesuchte Größe berechnen",
+                "frage": "Wie berechnest du bei zwei Zinsphasen die gesuchte Größe aus $K_{n_1}$?",
+                "response": "$K_{n_1}$ in die Zinseszinsformel der Phase mit der gesuchten Größe einsetzen, auflösen"
             }
         ]
     },
@@ -4799,16 +4806,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Grundidee",
+                "cue": "Vergleich über Barwerte",
+                "frage": "Warum vergleichst du Zahlungsangebote über ihre Barwerte?",
                 "response": "Zahlungen sind nur zum gleichen Zeitpunkt vergleichbar"
             },
             {
-                "cue": "Berechnungen",
+                "cue": "Barwert eines Angebots",
+                "frage": "Wie berechnest du den Barwert eines Angebots mit mehreren Zahlungen?",
                 "response": "$K_0$ für jede Zahlung berechnen, pro Angebot addieren"
             },
             {
-                "cue": "Entscheidung",
-                "response": "Verkäufer wählt den höchsten Barwert, Käufer den niedrigsten"
+                "cue": "Wahl von Verkäufer und Käufer",
+                "frage": "Welches Zahlungsangebot wählt der Verkäufer, welches der Käufer?",
+                "response": "Verkäufer: höchster Barwert, Käufer: niedrigster Barwert"
             }
         ]
     },
@@ -4829,23 +4839,23 @@
         "Tipps": [
             {
                 "cue": "Nachschüssiger Rentenendwert",
+                "frage": "Wie lautet die Formel für den nachschüssigen Rentenendwert?",
                 "response": "$R_n = \\frac{r \\cdot (q^n - 1)}{q - 1}$"
             },
             {
                 "cue": "Vorschüssiger Rentenendwert",
+                "frage": "Wie lautet die Formel für den vorschüssigen Rentenendwert?",
                 "response": "$\\overline{R}_n = \\frac{r \\cdot q \\cdot (q^n - 1)}{q - 1}$"
             },
             {
-                "cue": "$R_n$ oder $\\overline{R}_n$ gesucht",
-                "response": "bekannte Werte einsetzen und ausrechnen"
-            },
-            {
                 "cue": "$r$ gesucht",
-                "response": "bekannte Werte einsetzen, Bruch ausrechnen, durch den Faktor vor $r$ teilen"
+                "frage": "Wie berechnest du die Rate $r$ aus dem Rentenendwert?",
+                "response": "Rentenendwert durch den Faktor vor $r$ teilen"
             },
             {
                 "cue": "$n$ gesucht",
-                "response": "bekannte Werte einsetzen, nach $q^n$ auflösen, dann Logarithmus anwenden"
+                "frage": "Wie berechnest du die Laufzeit $n$ aus dem Rentenendwert?",
+                "response": "nach $q^n$ auflösen, dann Logarithmus anwenden"
             }
         ]
     },
@@ -4866,23 +4876,23 @@
         "Tipps": [
             {
                 "cue": "Nachschüssiger Rentenbarwert",
+                "frage": "Wie lautet die Formel für den nachschüssigen Rentenbarwert?",
                 "response": "$R_0 = \\frac{r \\cdot (q^n - 1)}{q^n\\cdot(q - 1)}$"
             },
             {
                 "cue": "Vorschüssiger Rentenbarwert",
+                "frage": "Wie lautet die Formel für den vorschüssigen Rentenbarwert?",
                 "response": "$\\overline{R}_0 = \\frac{r \\cdot q \\cdot (q^n - 1)}{q^n\\cdot(q - 1)}$"
             },
             {
-                "cue": "$R_0$ oder $\\overline{R}_0$ gesucht",
-                "response": "bekannte Werte einsetzen und ausrechnen"
-            },
-            {
                 "cue": "$r$ gesucht",
-                "response": "bekannte Werte einsetzen, Bruch ausrechnen, durch den Faktor vor $r$ teilen"
+                "frage": "Wie berechnest du die Rate $r$ aus dem Rentenbarwert?",
+                "response": "Rentenbarwert durch den Faktor vor $r$ teilen"
             },
             {
                 "cue": "$n$ gesucht",
-                "response": "bekannte Werte einsetzen, in mehreren Schritten nach $n$ auflösen"
+                "frage": "Wie berechnest du die Laufzeit $n$ aus dem Rentenbarwert?",
+                "response": "mit $q^n$ multiplizieren, nach $q^n$ auflösen, dann Logarithmus anwenden"
             }
         ]
     },
@@ -4903,19 +4913,18 @@
         "Tipps": [
             {
                 "cue": "Zahlungsweise",
-                "response": "am Anfang des Jahres → vorschüssig; am Ende des Jahres → nachschüssig"
+                "frage": "Wann ist eine Rente vorschüssig, wann nachschüssig?",
+                "response": "vorschüssig: Zahlung am Jahresanfang, nachschüssig: am Jahresende"
             },
             {
                 "cue": "Endwert oder Barwert",
-                "response": "Guthaben nach der letzten Rate → Endwert; heutiger Wert, Einmalzahlung statt Rente → Barwert"
+                "frage": "Wann suchst du den Rentenendwert, wann den Rentenbarwert?",
+                "response": "Endwert: Guthaben am Ende der Laufzeit, Barwert: heutiger Wert aller Raten"
             },
             {
-                "cue": "Gesucht Größe erkennen",
-                "response": "Betrag am Ende → $R_n$; heute nötiges Kapital → $R_0$; Ratenhöhe → $r$; Dauer → $n$"
-            },
-            {
-                "cue": "Rechnen",
-                "response": "passende Formel wählen, Werte einsetzen, nach der gesuchten Größe auflösen"
+                "cue": "Frage nach Ratenhöhe oder Dauer",
+                "frage": "Welche Größe suchst du bei der Frage nach Ratenhöhe oder Dauer einer Rente?",
+                "response": "Ratenhöhe: $r$, Dauer: $n$"
             }
         ]
     },
@@ -4936,19 +4945,33 @@
         "Tipps": [
             {
                 "cue": "Kapitalaufbau",
-                "response": "nachschüssig: $E_n = K_0\\cdot q^n + \\frac{r\\cdot(q^n-1)}{q-1}$, vorschüssig: $\\overline{E}_n = K_0\\cdot q^n + \\frac{r\\cdot q\\cdot(q^n-1)}{q-1}$"
+                "frage": "Wie setzt sich das Endkapital beim Kapitalaufbau zusammen?",
+                "response": "$E_n = K_0\\cdot q^n + R_n$, verzinstes Startkapital plus Rentenendwert"
             },
             {
                 "cue": "Kapitalabbau",
-                "response": "nachschüssig: $E_n = K_0\\cdot q^n - \\frac{r\\cdot(q^n-1)}{q-1}$, vorschüssig: $\\overline{E}_n = K_0\\cdot q^n - \\frac{r\\cdot q\\cdot(q^n-1)}{q-1}$"
+                "frage": "Wie setzt sich das Endkapital beim Kapitalabbau zusammen?",
+                "response": "$E_n = K_0\\cdot q^n - R_n$, verzinstes Startkapital minus Rentenendwert"
+            },
+            {
+                "cue": "Nachschüssiger Rentenendwert",
+                "frage": "Wie lautet die Formel für den nachschüssigen Rentenendwert?",
+                "response": "$R_n = \\frac{r \\cdot (q^n - 1)}{q - 1}$"
+            },
+            {
+                "cue": "Vorschüssiger Rentenendwert",
+                "frage": "Wie lautet die Formel für den vorschüssigen Rentenendwert?",
+                "response": "$\\overline{R}_n = \\frac{r \\cdot q \\cdot (q^n - 1)}{q - 1}$"
             },
             {
                 "cue": "$K_0$ oder $r$ gesucht",
-                "response": "Rentenanteil bzw. Zinseszinsanteil ausrechnen, dann nach der gesuchten Größe auflösen"
+                "frage": "Wie berechnest du $K_0$ oder $r$ beim Kapitalauf- oder -abbau?",
+                "response": "zuerst den Anteil ohne die gesuchte Größe ausrechnen ($R_n$ oder $K_0\\cdot q^n$), dann auflösen"
             },
             {
                 "cue": "$n$ gesucht",
-                "response": "Werte einsetzen, $q^n$ ausklammern, dann Logarithmus anwenden"
+                "frage": "Wie berechnest du die Laufzeit $n$ beim Kapitalauf- oder -abbau?",
+                "response": "$q^n$ ausklammern, nach $q^n$ auflösen, dann Logarithmus anwenden"
             }
         ]
     },
@@ -4969,19 +4992,28 @@
         "Tipps": [
             {
                 "cue": "Zahlungsweise",
-                "response": "am Anfang des Jahres → vorschüssig; am Ende des Jahres → nachschüssig"
+                "frage": "Wann ist eine Rente vorschüssig, wann nachschüssig?",
+                "response": "vorschüssig: Zahlung am Jahresanfang, nachschüssig: am Jahresende"
             },
             {
                 "cue": "Endkapital",
-                "response": "nachschüssig: $E_n = K_0\\cdot q^n \\pm \\frac{r\\cdot(q^n-1)}{q-1}$, vorschüssig: $\\overline{E}_n = K_0\\cdot q^n \\pm \\frac{r\\cdot q\\cdot(q^n-1)}{q-1}$; $+$ bei Einzahlungen, $-$ bei Entnahmen"
+                "frage": "Wie berechnest du das Endkapital bei Einzahlungen, wie bei Entnahmen?",
+                "response": "Einzahlungen: $E_n = K_0\\cdot q^n + R_n$, Entnahmen: $E_n = K_0\\cdot q^n - R_n$"
             },
             {
-                "cue": "Gesuchte Größe identifizieren",
-                "response": "Betrag am Ende: $E_n$ bzw. $\\overline{E}_n$; Startkapital: $K_0$; Ratenhöhe: $r$; Dauer: $n$"
+                "cue": "Nachschüssiger Rentenendwert",
+                "frage": "Wie lautet die Formel für den nachschüssigen Rentenendwert?",
+                "response": "$R_n = \\frac{r \\cdot (q^n - 1)}{q - 1}$"
             },
             {
-                "cue": "Rechnen",
-                "response": "passende Formel wählen, Werte einsetzen, nach der gesuchten Größe auflösen"
+                "cue": "Vorschüssiger Rentenendwert",
+                "frage": "Wie lautet die Formel für den vorschüssigen Rentenendwert?",
+                "response": "$\\overline{R}_n = \\frac{r \\cdot q \\cdot (q^n - 1)}{q - 1}$"
+            },
+            {
+                "cue": "Frage nach Startkapital, Ratenhöhe oder Dauer",
+                "frage": "Welche Größe suchst du beim Sparplan bei der Frage nach Startkapital, Ratenhöhe oder Dauer?",
+                "response": "Startkapital: $K_0$, Ratenhöhe: $r$, Dauer: $n$"
             }
         ]
     },
@@ -5001,20 +5033,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Grundidee",
-                "response": "alle Zahlungen eines Angebots auf denselben Zeitpunkt beziehen – meist heute (Barwert)"
+                "cue": "gemeinsamer Zeitpunkt",
+                "frage": "Auf welchen Zeitpunkt beziehst du beim Kapitalvergleich alle Zahlungen?",
+                "response": "auf denselben, meist heute (Barwert)"
             },
             {
                 "cue": "Barwert einer Einmalzahlung",
+                "frage": "Wie berechnest du den Barwert einer Einmalzahlung?",
                 "response": "$K_0 = \\frac{K_n}{q^n}$"
             },
             {
-                "cue": "Barwert einer Rente",
-                "response": "Rentenbarwert $R_0$ bzw. $\\overline{R}_0$; beginnt die Rente später, zusätzlich mit $q^k$ abzinsen"
+                "cue": "Barwert einer später beginnenden Rente",
+                "frage": "Wie berechnest du den Barwert einer Rente, die erst in $k$ Jahren beginnt?",
+                "response": "Rentenbarwert zum Rentenbeginn berechnen, dann durch $q^k$ teilen"
             },
             {
-                "cue": "Entscheidung",
-                "response": "Barwerte je Angebot addieren und vergleichen"
+                "cue": "Wahl nach dem Barwert",
+                "frage": "Welches von zwei Angeboten wählt der Zahlungsempfänger, welches der Zahlende?",
+                "response": "Empfänger: höchster Barwert, Zahlender: niedrigster Barwert"
             }
         ]
     },
@@ -5034,28 +5070,34 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Spalten",
+                "cue": "Spalten des Tilgungsplans",
+                "frage": "Welche Spalten hat ein Tilgungsplan?",
                 "response": "Restschuld (Jahresanfang) · Zinsen · Tilgung · Annuität · Restschuld (Jahresende)"
             },
             {
                 "cue": "Restschuld am Jahresanfang",
-                "response": "Restschuld am Ende des vorherigen Jahres (bzw. Darlehenssumme in der ersten Zeile)"
+                "frage": "Welche Restschuld steht im Tilgungsplan am Jahresanfang?",
+                "response": "Restschuld am Ende des Vorjahres, in der ersten Zeile die Darlehenssumme"
             },
             {
                 "cue": "Zinsen",
-                "response": "$p$ % der Restschuld"
+                "frage": "Wie berechnest du im Tilgungsplan die Zinsen?",
+                "response": "$p$ % der Restschuld am Jahresanfang"
             },
             {
                 "cue": "Tilgung",
-                "response": "Annuität - Zinsen"
+                "frage": "Wie berechnest du im Tilgungsplan die Tilgung?",
+                "response": "Annuität minus Zinsen"
             },
             {
                 "cue": "Annuität",
-                "response": "Annuitätenformel anwenden"
+                "frage": "Wie berechnest du die Annuität für einen Tilgungsplan?",
+                "response": "mit der Annuitätenformel: $A = \\frac{K_0 \\cdot q^n \\cdot (q-1)}{q^n - 1}$"
             },
             {
                 "cue": "Restschuld am Jahresende",
-                "response": "Restschuld am Jahresanfang - Tilgung"
+                "frage": "Wie berechnest du im Tilgungsplan die Restschuld am Jahresende?",
+                "response": "Restschuld am Jahresanfang minus Tilgung"
             }
         ]
     },
@@ -5076,14 +5118,17 @@
         "Tipps": [
             {
                 "cue": "Annuität $A$",
+                "frage": "Wie lautet die Annuitätenformel?",
                 "response": "$A = \\frac{K_0 \\cdot q^n \\cdot (q-1)}{q^n - 1}$"
             },
             {
                 "cue": "Darlehen $K_0$",
-                "response": "Bruch in Annuitätenformel ohne $K_0$ ausrechnen, dann $A$ durch diesen Faktor teilen"
+                "frage": "Wie berechnest du die Darlehenssumme $K_0$ aus der Annuität $A$?",
+                "response": "$A$ durch den Faktor vor $K_0$ in der Annuitätenformel teilen"
             },
             {
                 "cue": "Laufzeit $n$",
+                "frage": "Wie berechnest du die Laufzeit $n$ eines Annuitätendarlehens?",
                 "response": "zuerst $T_1$ berechnen, dann $A=T_1\\cdot q^n$ nach $n$ auflösen"
             }
         ]
@@ -5104,20 +5149,34 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Restschuld",
-                "response": "$RK_k$ ist die Restschuld am Ende des  $k$-ten Jahres bzw. zu Beginn des $k+1$-ten Jahres"
+                "cue": "$RK_k$",
+                "frage": "Was gibt $RK_k$ bei einem Darlehen an?",
+                "response": "Restschuld am Ende des $k$-ten Jahres"
             },
             {
-                "cue": "Zinsen und Tilgung",
-                "response": "$Z_{k+1} = RK_k \\cdot \\frac{p}{100}$, $T_{k+1} = A - Z_{k+1}$"
+                "cue": "Zinsen des Folgejahres",
+                "frage": "Wie berechnest du aus der Restschuld $RK_k$ die Zinsen des Folgejahres?",
+                "response": "$Z_{k+1} = RK_k \\cdot \\frac{p}{100}$"
             },
             {
-                "cue": "Letzte Zeile",
-                "response": "Tilgung $T_n = RK_{n-1}$; letzte Annuität $= RK_{n-1} \\cdot q$"
+                "cue": "Tilgung des Folgejahres",
+                "frage": "Wie berechnest du aus Annuität und Zinsen die Tilgung des Folgejahres?",
+                "response": "Annuität minus Zinsen: $T_{k+1} = A - Z_{k+1}$"
+            },
+            {
+                "cue": "Tilgung im letzten Jahr",
+                "frage": "Wie hoch ist beim Tilgungsplan die Tilgung im letzten Jahr?",
+                "response": "Restschuld des Vorjahres: $T_n = RK_{n-1}$"
+            },
+            {
+                "cue": "letzte Annuität",
+                "frage": "Wie berechnest du die letzte Annuität eines Tilgungsplans?",
+                "response": "Restschuld des Vorjahres mal Zinsfaktor: $RK_{n-1} \\cdot q$"
             },
             {
                 "cue": "Rundungsdifferenz",
-                "response": "Abweichung der letzten Annuität von $A$ (wegen Rundung auf Cent)"
+                "frage": "Was ist die Rundungsdifferenz im Tilgungsplan?",
+                "response": "Abweichung der letzten Annuität von $A$ durch Runden auf Cent"
             }
         ]
     },
@@ -5137,16 +5196,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Gegebene Werte notieren",
-                "response": "Darlehenssumme $K_0$, Zinssatz $p$, Laufzeit $n$, Annuität $A$, Zeitpunkt $k$"
+                "cue": "jährliche Belastung",
+                "frage": "Welche Größe ist bei einem Darlehen die jährliche Belastung?",
+                "response": "Annuität $A$"
             },
             {
-                "cue": "Gesuchte Größe identifizieren",
-                "response": "jährliche Belastung → $A$; mögliche Darlehenssumme → $K_0$; Dauer → $n$; Schulden nach $k$ Jahren → $RK_k$; Zinsen insgesamt → $n \\cdot A - K_0$"
+                "cue": "Schulden nach $k$ Jahren",
+                "frage": "Welche Größe gibt bei einem Darlehen die Schulden nach $k$ Jahren an?",
+                "response": "Restschuld $RK_k$"
             },
             {
-                "cue": "Rechnen",
-                "response": "passende Formel wählen, Werte einsetzen, nach der gesuchten Größe auflösen"
+                "cue": "Zinsen insgesamt",
+                "frage": "Wie berechnest du die gesamten Zinsen eines Annuitätendarlehens?",
+                "response": "alle Annuitäten minus Darlehenssumme: $n \\cdot A - K_0$"
             }
         ]
     },
@@ -5167,30 +5229,37 @@
         "Tipps": [
             {
                 "cue": "Zinssatz aus Restschuld am Jahresanfang und Zinsen",
+                "frage": "Wie berechnest du im Tilgungsplan den Zinssatz aus Zinsen und Restschuld am Jahresanfang?",
                 "response": "$p = \\frac{Z_k}{RK_{k-1}} \\cdot 100$"
             },
             {
                 "cue": "Zinsen aus Restschuld am Jahresanfang und Zinssatz",
+                "frage": "Wie berechnest du im Tilgungsplan die Zinsen aus Restschuld am Jahresanfang und Zinssatz?",
                 "response": "$Z_k = RK_{k-1} \\cdot \\frac{p}{100}$"
             },
             {
                 "cue": "Restschuld am Jahresanfang aus Zinsen und Zinssatz",
+                "frage": "Wie berechnest du im Tilgungsplan die Restschuld am Jahresanfang aus Zinsen und Zinssatz?",
                 "response": "$RK_{k-1} = Z_k \\cdot \\frac{100}{p}$"
             },
             {
                 "cue": "Zinsen aus Annuität und Tilgung",
+                "frage": "Wie berechnest du im Tilgungsplan die Zinsen aus Annuität und Tilgung?",
                 "response": "$Z_k=A-T_k$"
             },
             {
                 "cue": "Tilgung aus Annuität und Zinsen",
+                "frage": "Wie berechnest du im Tilgungsplan die Tilgung aus Annuität und Zinsen?",
                 "response": "$T_k=A-Z_k$"
             },
             {
                 "cue": "Annuität aus Zinsen und Tilgung",
+                "frage": "Wie berechnest du im Tilgungsplan die Annuität aus Zinsen und Tilgung?",
                 "response": "$A=Z_k+T_k$"
             },
             {
                 "cue": "Restschuld am Jahresende $RK_k$ aus Tilgung und Restschuld am Jahresanfang $RK_{k-1}$",
+                "frage": "Wie berechnest du im Tilgungsplan die Restschuld am Jahresende aus der am Jahresanfang?",
                 "response": "$RK_k=RK_{k-1}-T_k$"
             }
         ]
@@ -5212,15 +5281,18 @@
         "Tipps": [
             {
                 "cue": "Annuität der ersten Zinsphase",
-                "response": "erste Annuität mit Annuitätenformel bestimmen ($n=$ gesamter Tilgungszeitraum)"
+                "frage": "Wie berechnest du bei einem Zinssatzwechsel die erste Annuität?",
+                "response": "Annuitätenformel mit erstem Zinssatz und gesamter Laufzeit"
             },
             {
-                "cue": "Zwischenrechnung",
-                "response": "Restschuld zum Zeitpunkt des Wechsels bestimmen → neues $K_0$"
+                "cue": "neues $K_0$ nach dem Zinssatzwechsel",
+                "frage": "Was ist nach einem Zinssatzwechsel das neue $K_0$?",
+                "response": "die Restschuld zum Zeitpunkt des Wechsels"
             },
             {
                 "cue": "Annuität der zweiten Zinsphase",
-                "response": "neue Annuität mit der Annuitätenformel bestimmen (Restschuld als neues $K_0$ und $n=$ zweiter Tilgungszeitraum)"
+                "frage": "Wie berechnest du nach einem Zinssatzwechsel die neue Annuität?",
+                "response": "Annuitätenformel mit neuem $K_0$, neuem Zinssatz und restlicher Laufzeit"
             }
         ]
     },
@@ -5241,11 +5313,18 @@
         "Tipps": [
             {
                 "cue": "Sondertilgung",
-                "response": "Restschuld um den Sonderbetrag verringern, dann neue Annuität (feste Laufzeit) oder neue Laufzeit (feste Annuität) berechnen"
+                "frage": "Wie wirkt eine Sondertilgung auf die Restschuld?",
+                "response": "Restschuld sinkt um den Sonderbetrag"
             },
             {
                 "cue": "Tilgungspause",
-                "response": "im Pausenjahr bleibt Restschuld gleich, dann neue Annuität (feste Laufzeit) oder neue Laufzeit (feste Annuität) berechnen"
+                "frage": "Wie entwickelt sich die Restschuld in einem Jahr mit Tilgungspause?",
+                "response": "bleibt gleich, nur die Zinsen werden gezahlt"
+            },
+            {
+                "cue": "nach Sondertilgung oder Tilgungspause",
+                "frage": "Was berechnest du nach Sondertilgung oder Tilgungspause neu?",
+                "response": "bei fester Laufzeit die Annuität, bei fester Annuität die Laufzeit"
             }
         ]
     }
