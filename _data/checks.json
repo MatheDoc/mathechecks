@@ -15,16 +15,19 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "\\(n\\)",
-                "response": "feste Versuchsanzahl"
+                "cue": "Versuchsanzahl $n$",
+                "frage": "Was gilt bei einer Binomialverteilung für die Versuchsanzahl $n$?",
+                "response": "steht vorher fest"
             },
             {
-                "cue": "pro Versuch",
+                "cue": "Ausgänge pro Versuch",
+                "frage": "Wie viele Ausgänge hat jeder Versuch bei einer Binomialverteilung?",
                 "response": "zwei Ausgänge: Treffer oder Niete"
             },
             {
-                "cue": "\\(p\\)",
-                "response": "Trefferwahrscheinlichkeit in jedem Versuch gleich"
+                "cue": "Trefferwahrscheinlichkeit $p$",
+                "frage": "Was gilt bei einer Binomialverteilung für die Trefferwahrscheinlichkeit $p$?",
+                "response": "in jedem Versuch gleich"
             }
         ]
     },
@@ -45,34 +48,42 @@
         "Tipps": [
             {
                 "cue": "\\(P(X=k)\\)",
+                "frage": "Was bedeutet $P(X=k)$ bei einer Binomialverteilung?",
                 "response": "Wahrscheinlichkeit für genau \\(k\\) Treffer"
             },
             {
                 "cue": "\\(k\\)",
+                "frage": "Wofür steht $k$ in der Bernoulli-Formel?",
                 "response": "Anzahl der Treffer"
             },
             {
                 "cue": "\\(n\\)",
+                "frage": "Wofür steht $n$ in der Bernoulli-Formel?",
                 "response": "Anzahl der Versuche"
             },
             {
                 "cue": "\\(p\\)",
+                "frage": "Wofür steht $p$ in der Bernoulli-Formel?",
                 "response": "Trefferwahrscheinlichkeit pro Versuch"
             },
             {
                 "cue": "\\(1-p\\)",
+                "frage": "Wofür steht $1-p$ in der Bernoulli-Formel?",
                 "response": "Nietenwahrscheinlichkeit pro Versuch"
             },
             {
                 "cue": "\\(\\binom{n}{k}\\)",
+                "frage": "Was gibt $\\binom{n}{k}$ in der Bernoulli-Formel an?",
                 "response": "Anzahl der Möglichkeiten für genau \\(k\\) Treffer"
             },
             {
-                "cue": "Summe ab \\(k=0\\)",
-                "response": "höchstens so viele Treffer wie im letzten Summanden"
+                "cue": "Summe von $P(X=0)$ bis $P(X=k)$",
+                "frage": "Welches Ereignis beschreibt die Summe von $P(X=0)$ bis $P(X=k)$?",
+                "response": "höchstens $k$ Treffer"
             },
             {
                 "cue": "\\(1-P(X=0)\\)",
+                "frage": "Welches Ereignis beschreibt $1-P(X=0)$ bei einer Binomialverteilung?",
                 "response": "mindestens ein Treffer"
             }
         ]
@@ -93,20 +104,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "zuerst prüfen",
-                "response": "binomialverteilt oder nicht"
+                "cue": "Bedingungen für die Binomialverteilung",
+                "frage": "Woran erkennst du, dass du mit der Binomialverteilung rechnen darfst?",
+                "response": "$n$ fest, zwei Ausgänge, $p$ in jedem Versuch gleich"
             },
             {
                 "cue": "\\(n\\)",
+                "frage": "Wofür steht $n$ bei einer Binomialverteilung?",
                 "response": "Anzahl der Versuche"
             },
             {
                 "cue": "\\(p\\)",
-                "response": "Trefferwahrscheinlichkeit im Sachzusammenhang"
+                "frage": "Wofür steht $p$ bei einer Binomialverteilung?",
+                "response": "Trefferwahrscheinlichkeit pro Versuch"
             },
             {
-                "cue": "Intervallgrenzen",
-                "response": "auf innerhalb des Intervalls liegende Anzahlen runden"
+                "cue": "Intervallgrenzen runden",
+                "frage": "Wie rundest du Intervallgrenzen bei einer Binomialverteilung?",
+                "response": "auf ganze Anzahlen innerhalb des Intervalls"
             }
         ]
     },
@@ -127,15 +142,18 @@
         "Tipps": [
             {
                 "cue": "\\(x\\)-Achse",
+                "frage": "Was steht im Histogramm einer Binomialverteilung auf der $x$-Achse?",
                 "response": "Anzahl der Treffer"
             },
             {
-                "cue": "\\(y\\)-Achse",
-                "response": "Einzelwahrscheinlichkeit \\(P(X=k)\\)"
+                "cue": "Balkenhöhe bei $k$",
+                "frage": "Was zeigt die Balkenhöhe bei $k$ im Histogramm der Einzelwahrscheinlichkeiten?",
+                "response": "$P(X=k)$, Wahrscheinlichkeit für genau $k$ Treffer"
             },
             {
                 "cue": "Intervallwahrscheinlichkeit",
-                "response": "passende Balken im Intervall addieren"
+                "frage": "Wie liest du eine Intervallwahrscheinlichkeit aus dem Histogramm der Einzelwahrscheinlichkeiten ab?",
+                "response": "Balken im Intervall addieren"
             }
         ]
     },
@@ -156,19 +174,23 @@
         "Tipps": [
             {
                 "cue": "\\(x\\)-Achse",
+                "frage": "Was steht im kumulierten Histogramm einer Binomialverteilung auf der $x$-Achse?",
                 "response": "Anzahl der Treffer"
             },
             {
-                "cue": "\\(y\\)-Achse",
-                "response": "kumulierte Wahrscheinlichkeit \\(P(X\\leq k)\\)"
-            },
-            {
                 "cue": "Balkenhöhe bei \\(k\\)",
-                "response": "Wahrscheinlichkeit für höchstens \\(k\\) Treffer"
+                "frage": "Was zeigt die Balkenhöhe bei $k$ im kumulierten Histogramm?",
+                "response": "$P(X\\leq k)$, Wahrscheinlichkeit für höchstens $k$ Treffer"
             },
             {
-                "cue": "Einzelwahrscheinlichkeit",
-                "response": "passende Stufenhöhen"
+                "cue": "Einzelwahrscheinlichkeit $P(X=k)$",
+                "frage": "Wie liest du $P(X=k)$ aus dem kumulierten Histogramm ab?",
+                "response": "Stufenhöhe: Balken bei $k$ minus Balken bei $k-1$"
+            },
+            {
+                "cue": "Intervallwahrscheinlichkeit $P(a\\leq X\\leq b)$",
+                "frage": "Wie liest du $P(a\\leq X\\leq b)$ aus dem kumulierten Histogramm ab?",
+                "response": "Balken bei $b$ minus Balken bei $a-1$"
             }
         ]
     },
@@ -188,20 +210,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Bedingung",
-                "response": "als Ungleichung notieren, etwa \\(P(X\\geq k)\\geq 0{,}9\\)"
+                "cue": "mindestens $k$ Treffer mit mindestens 90 %",
+                "frage": "Wie schreibst du „mindestens $k$ Treffer mit mindestens 90 % Wahrscheinlichkeit“?",
+                "response": "als Ungleichung: $P(X\\geq k)\\geq 0{,}9$"
             },
             {
-                "cue": "Probieren",
-                "response": "gesuchte Größe \\(n\\), \\(p\\) oder \\(k\\) schrittweise verändern, Werte mit Tabelle berechnen"
+                "cue": "$n$, $p$ oder $k$ gesucht",
+                "frage": "Wie findest du ein gesuchtes $n$, $p$ oder $k$ einer Binomialverteilung?",
+                "response": "Wert schrittweise verändern, mit Tabelle prüfen"
             },
             {
-                "cue": "Ergebnis",
-                "response": "Übergang: ein Wert erfüllt die Bedingung, sein Nachbar nicht"
-            },
-            {
-                "cue": "Beachte",
-                "response": "kleinster oder größter Wert gesucht"
+                "cue": "kleinstes $n$ beim Probieren",
+                "frage": "Woran erkennst du beim Probieren das kleinste passende $n$?",
+                "response": "$n$ erfüllt die Bedingung, $n-1$ noch nicht"
             }
         ]
     },
@@ -222,15 +243,18 @@
         "Tipps": [
             {
                 "cue": "Erwartungswert",
+                "frage": "Wie berechnest du den Erwartungswert einer Binomialverteilung?",
                 "response": "\\(\\mu=n\\cdot p\\)"
             },
             {
                 "cue": "Standardabweichung",
+                "frage": "Wie berechnest du die Standardabweichung einer Binomialverteilung?",
                 "response": "\\(\\sigma=\\sqrt{n\\cdot p\\cdot (1-p)}\\)"
             },
             {
-                "cue": "Beachte",
-                "response": "fehlende Größe zuerst aus \\(\\mu=n\\cdot p\\), danach \\(\\sigma\\)"
+                "cue": "$n$ oder $p$ gesucht, $\\mu$ gegeben",
+                "frage": "Wie berechnest du $n$ oder $p$ aus dem Erwartungswert $\\mu$ einer Binomialverteilung?",
+                "response": "$n=\\frac{\\mu}{p}$, $p=\\frac{\\mu}{n}$"
             }
         ]
     },
@@ -251,18 +275,22 @@
         "Tipps": [
             {
                 "cue": "Standardabweichung",
+                "frage": "Wie berechnest du die Standardabweichung einer Binomialverteilung?",
                 "response": "\\(\\sigma=\\sqrt{n\\cdot p\\cdot (1-p)}\\)"
             },
             {
                 "cue": "Erwartungswert",
+                "frage": "Wie berechnest du den Erwartungswert einer Binomialverteilung?",
                 "response": "\\(\\mu=n\\cdot p\\)"
             },
             {
                 "cue": "\\(p\\) und \\(\\sigma\\) gegeben",
+                "frage": "Wie berechnest du $n$ aus $p$ und $\\sigma$ einer Binomialverteilung?",
                 "response": "\\(\\sigma^2=n\\cdot p\\cdot (1-p)\\) nach \\(n\\) umstellen"
             },
             {
                 "cue": "\\(\\mu\\) und \\(\\sigma\\) gegeben",
+                "frage": "Wie berechnest du $p$ aus $\\mu$ und $\\sigma$ einer Binomialverteilung?",
                 "response": "\\(\\sigma^2=\\mu\\cdot (1-p)\\) nach \\(p\\) umstellen"
             }
         ]
@@ -283,20 +311,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1.",
-                "response": "Abweichung bestimmen: fester Wert \\(d\\), Anteil \\(r\\cdot\\mu\\) oder Vielfaches \\(c\\cdot\\sigma\\)"
+                "cue": "1. Abweichung bestimmen",
+                "frage": "Welche Abweichung von $\\mu$ gehört zur absoluten, relativen und Sigma-Umgebung?",
+                "response": "absolut: $d$, relativ: $r\\cdot\\mu$, Sigma-Umgebung: $c\\cdot\\sigma$"
             },
             {
-                "cue": "2.",
-                "response": "Grenzen \\(\\mu\\) minus und plus Abweichung berechnen"
+                "cue": "2. Grenzen berechnen",
+                "frage": "Wie berechnest du die Grenzen einer Umgebung des Erwartungswerts?",
+                "response": "$\\mu$ minus Abweichung und $\\mu$ plus Abweichung"
             },
             {
-                "cue": "3.",
-                "response": "auf ganze Anzahlen im gesuchten Bereich runden"
+                "cue": "3. Grenzen runden",
+                "frage": "Wie rundest du die Grenzen einer Umgebung des Erwartungswerts?",
+                "response": "höchstens: nach innen, mindestens: nach außen, jeweils auf ganze Anzahlen"
             },
             {
-                "cue": "4.",
-                "response": "höchstens: innerhalb der Grenzen; mindestens: außerhalb, beide Seiten addieren"
+                "cue": "4. „höchstens“ oder „mindestens“",
+                "frage": "Wo liegen die Werte, die höchstens bzw. mindestens um $d$ von $\\mu$ abweichen?",
+                "response": "höchstens: zwischen den Grenzen; mindestens: links und rechts davon; Grenzen jeweils eingeschlossen"
             }
         ]
     },
@@ -317,11 +349,13 @@
         "Tipps": [
             {
                 "cue": "an jedem Knoten",
+                "frage": "Was gilt im Baumdiagramm an jedem Knoten?",
                 "response": "ausgehende Wahrscheinlichkeiten summieren sich zu 1"
             },
             {
                 "cue": "Pfadmultiplikationsregel",
-                "response": "erste Pfadwahrscheinlichkeit mal zweite Pfadwahrscheinlichkeit = Endwahrscheinlichkeit"
+                "frage": "Wie lautet die Pfadmultiplikationsregel?",
+                "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren, ergibt die Pfadendwahrscheinlichkeit"
             }
         ]
     },
@@ -342,15 +376,18 @@
         "Tipps": [
             {
                 "cue": "an jedem Knoten",
+                "frage": "Was gilt im Baumdiagramm an jedem Knoten?",
                 "response": "ausgehende Wahrscheinlichkeiten summieren sich zu 1"
             },
             {
                 "cue": "Pfadmultiplikationsregel",
-                "response": "erste Pfadwahrscheinlichkeit mal zweite Pfadwahrscheinlichkeit = Endwahrscheinlichkeit"
+                "frage": "Wie lautet die Pfadmultiplikationsregel?",
+                "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren, ergibt die Pfadendwahrscheinlichkeit"
             },
             {
-                "cue": "Pfadmultiplikationsregel umgeformt",
-                "response": "gesuchte Pfadwahrscheinlichkeit = Endwahrscheinlichkeit geteilt durch gegebene Pfadwahrscheinlichkeit"
+                "cue": "fehlende Astwahrscheinlichkeit",
+                "frage": "Wie berechnest du im Baumdiagramm eine fehlende Astwahrscheinlichkeit aus der Pfadendwahrscheinlichkeit?",
+                "response": "Pfadendwahrscheinlichkeit geteilt durch die bekannte Astwahrscheinlichkeit"
             }
         ]
     },
@@ -371,15 +408,18 @@
         "Tipps": [
             {
                 "cue": "an jedem Knoten",
+                "frage": "Was gilt im Baumdiagramm an jedem Knoten?",
                 "response": "ausgehende Wahrscheinlichkeiten summieren sich zu 1"
             },
             {
                 "cue": "Pfadmultiplikationsregel",
-                "response": "erste Pfadwahrscheinlichkeit mal zweite Pfadwahrscheinlichkeit = Endwahrscheinlichkeit"
+                "frage": "Wie lautet die Pfadmultiplikationsregel?",
+                "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren, ergibt die Pfadendwahrscheinlichkeit"
             },
             {
                 "cue": "Pfadadditionsregel",
-                "response": "\\(P(A)=P(A\\cap B)+P(A\\cap \\overline{B})\\)"
+                "frage": "Wie berechnest du $P(B)$ mit der Pfadadditionsregel, wenn $B$ in der zweiten Stufe steht?",
+                "response": "$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$"
             }
         ]
     },
@@ -400,31 +440,38 @@
         "Tipps": [
             {
                 "cue": "\\(P(A)\\)",
-                "response": "erste Pfadwahrscheinlichkeit"
+                "frage": "Wo findest du $P(A)$ im Baumdiagramm mit $A$ in der ersten Stufe?",
+                "response": "am Ast der ersten Stufe zu $A$"
             },
             {
                 "cue": "\\(P(B)\\)",
-                "response": "Summe zweier Pfadendwahrscheinlichkeiten"
+                "frage": "Wie berechnest du $P(B)$ im Baumdiagramm mit $B$ in der zweiten Stufe?",
+                "response": "Summe der beiden Pfadendwahrscheinlichkeiten mit $B$"
             },
             {
                 "cue": "\\(P(A\\cap B)\\)",
-                "response": "entsprechende Pfadendwahrscheinlichkeit"
+                "frage": "Wo findest du $P(A\\cap B)$ im Baumdiagramm?",
+                "response": "am Ende des Pfades über $A$ und $B$"
             },
             {
                 "cue": "\\(P(A\\cup B)\\)",
-                "response": "entsprechende Summe dreier Pfadendwahrscheinlichkeiten"
+                "frage": "Wie berechnest du $P(A\\cup B)$ im Baumdiagramm?",
+                "response": "Summe der drei Pfadendwahrscheinlichkeiten mit $A$ oder $B$"
             },
             {
-                "cue": "\\(P(A\\cup B) - P(A\\cap B)\\) bzw. \\(P(A\\cap\\overline{B}) + P(\\overline{A}\\cap B)\\)",
-                "response": "Summe zweier Pfadendwahrscheinlichkeiten"
+                "cue": "entweder $A$ oder $B$, aber nicht beides",
+                "frage": "Wie berechnest du im Baumdiagramm „entweder $A$ oder $B$“?",
+                "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$, Summe zweier Pfadendwahrscheinlichkeiten"
             },
             {
                 "cue": "\\(P(A\\cup\\overline{A})\\)",
-                "response": "Ereignis tritt immer ein"
+                "frage": "Was bedeutet $P(A\\cup\\overline{A})$, und wie groß ist es?",
+                "response": "Ereignis tritt immer ein, Wahrscheinlichkeit $1$"
             },
             {
                 "cue": "\\(P(A\\cap\\overline{A})\\)",
-                "response": "Ereignis tritt nie ein"
+                "frage": "Was bedeutet $P(A\\cap\\overline{A})$, und wie groß ist es?",
+                "response": "Ereignis tritt nie ein, Wahrscheinlichkeit $0$"
             }
         ]
     },
@@ -445,19 +492,18 @@
         "Tipps": [
             {
                 "cue": "1. Baumdiagramm aufstellen",
-                "response": "Stufen und Ausgänge aus dem Text, auf endende Pfade achten"
+                "frage": "Was legst du fest, wenn du ein Baumdiagramm aus einem Text aufstellst?",
+                "response": "Stufen und Ausgänge jeder Stufe, manche Pfade enden früher"
             },
             {
                 "cue": "2. Angaben eintragen",
-                "response": "Anteil einer Gruppe am Ast, Anteil aller am Pfadende, Gesamtanteil als Summe von Pfaden"
+                "frage": "Wo trägst du „von den $A$ haben … $B$“ ein, wo „… aller haben $A$ und $B$“?",
+                "response": "von den $A$: am Ast von $A$ zu $B$, aller mit $A$ und $B$: am Pfadende"
             },
             {
                 "cue": "3. Baumdiagramm vervollständigen",
+                "frage": "Welche Regeln helfen dir, ein Baumdiagramm zu vervollständigen?",
                 "response": "Knotensumme 1, Pfadmultiplikation (auch rückwärts), Pfadaddition"
-            },
-            {
-                "cue": "4. Baumdiagramm auswerten",
-                "response": "Ast, Pfadende oder Summe von Pfadenden ablesen"
             }
         ]
     },
@@ -478,30 +524,32 @@
         "Tipps": [
             {
                 "cue": "\\(P(A)\\)",
+                "frage": "Was bedeutet $P(A)$ in Worten?",
                 "response": "Wahrscheinlichkeit von \\(A\\)"
             },
             {
-                "cue": "\\(P(B)\\)",
-                "response": "Wahrscheinlichkeit von \\(B\\)"
-            },
-            {
                 "cue": "\\(P(A\\cap B)\\)",
+                "frage": "Was bedeutet $P(A\\cap B)$ in Worten?",
                 "response": "Wahrscheinlichkeit von \\(A\\) und \\(B\\)"
             },
             {
                 "cue": "\\(P(A\\cup B)\\)",
-                "response": "Wahrscheinlichkeit von \\(A\\) oder \\(B\\)"
+                "frage": "Was bedeutet $P(A\\cup B)$ in Worten?",
+                "response": "Wahrscheinlichkeit von $A$ oder $B$ (oder beidem)"
             },
             {
-                "cue": "\\(P(A\\cup B) - P(A\\cap B)\\) bzw. \\(P(A\\cap\\overline{B}) + P(\\overline{A}\\cap B)\\)",
-                "response": "Wahrscheinlichkeit von entweder \\(A\\) oder \\(B\\), aber nicht beides"
+                "cue": "entweder $A$ oder $B$, aber nicht beides",
+                "frage": "Wie schreibst du die Wahrscheinlichkeit für „entweder $A$ oder $B$“?",
+                "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$ oder $P(A\\cup B)-P(A\\cap B)$"
             },
             {
                 "cue": "\\(P_A(B)\\)",
+                "frage": "Was bedeutet $P_A(B)$ in Worten?",
                 "response": "Wahrscheinlichkeit von \\(B\\) unter Bedingung \\(A\\)"
             },
             {
                 "cue": "\\(P_B(A)\\)",
+                "frage": "Was bedeutet $P_B(A)$ in Worten?",
                 "response": "Wahrscheinlichkeit von \\(A\\) unter Bedingung \\(B\\)"
             }
         ]
@@ -523,19 +571,23 @@
         "Tipps": [
             {
                 "cue": "an jedem Knoten",
+                "frage": "Was gilt im Baumdiagramm an jedem Knoten?",
                 "response": "ausgehende Wahrscheinlichkeiten summieren sich zu 1"
             },
             {
                 "cue": "Pfadmultiplikationsregel",
-                "response": "erste Pfadwahrscheinlichkeit mal zweite Pfadwahrscheinlichkeit = Endwahrscheinlichkeit"
+                "frage": "Wie lautet die Pfadmultiplikationsregel?",
+                "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren, ergibt die Pfadendwahrscheinlichkeit"
             },
             {
                 "cue": "Pfadadditionsregel",
-                "response": "\\(P(A)=P(A\\cap B)+P(A\\cap \\overline{B})\\)"
+                "frage": "Wie berechnest du $P(B)$ mit der Pfadadditionsregel, wenn $B$ in der zweiten Stufe steht?",
+                "response": "$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$"
             },
             {
                 "cue": "Unabhängigkeit",
-                "response": "\\( P_A(B)=P_{\\overline{A}}(B) \\)"
+                "frage": "Wann sind zwei Ereignisse $A$ und $B$ unabhängig?",
+                "response": "$P_A(B)=P_{\\overline{A}}(B)$ oder $P_A(B)=P(B)$ oder $P(A\\cap B)=P(A)\\cdot P(B)$"
             }
         ]
     },
@@ -556,39 +608,48 @@
         "Tipps": [
             {
                 "cue": "\\(P(A)\\)",
-                "response": "erste Pfadwahrscheinlichkeit"
+                "frage": "Wo findest du $P(A)$ im Baumdiagramm mit $A$ in der ersten Stufe?",
+                "response": "am Ast der ersten Stufe zu $A$"
             },
             {
                 "cue": "\\(P(B)\\)",
-                "response": "Summe zweier Pfadendwahrscheinlichkeiten"
+                "frage": "Wie berechnest du $P(B)$ im Baumdiagramm mit $B$ in der zweiten Stufe?",
+                "response": "Summe der beiden Pfadendwahrscheinlichkeiten mit $B$"
             },
             {
                 "cue": "\\(P(A\\cap B)\\)",
-                "response": "entsprechende Pfadendwahrscheinlichkeit"
+                "frage": "Wo findest du $P(A\\cap B)$ im Baumdiagramm?",
+                "response": "am Ende des Pfades über $A$ und $B$"
             },
             {
                 "cue": "\\(P(A\\cup B)\\)",
-                "response": "entsprechende Summe dreier Pfadendwahrscheinlichkeiten"
+                "frage": "Wie berechnest du $P(A\\cup B)$ im Baumdiagramm?",
+                "response": "Summe der drei Pfadendwahrscheinlichkeiten mit $A$ oder $B$"
             },
             {
-                "cue": "\\(P(A\\cup B) - P(A\\cap B)\\) bzw. \\(P(A\\cap\\overline{B}) + P(\\overline{A}\\cap B)\\)",
-                "response": "Summe zweier Pfadendwahrscheinlichkeiten"
+                "cue": "entweder $A$ oder $B$, aber nicht beides",
+                "frage": "Wie berechnest du im Baumdiagramm „entweder $A$ oder $B$“?",
+                "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$, Summe zweier Pfadendwahrscheinlichkeiten"
             },
             {
                 "cue": "\\(P(A\\cup\\overline{A})\\)",
-                "response": "Ereignis tritt immer ein"
+                "frage": "Was bedeutet $P(A\\cup\\overline{A})$, und wie groß ist es?",
+                "response": "Ereignis tritt immer ein, Wahrscheinlichkeit $1$"
             },
             {
                 "cue": "\\(P(A\\cap\\overline{A})\\)",
-                "response": "Ereignis tritt nie ein"
+                "frage": "Was bedeutet $P(A\\cap\\overline{A})$, und wie groß ist es?",
+                "response": "Ereignis tritt nie ein, Wahrscheinlichkeit $0$"
             },
             {
                 "cue": "\\(P_A(B)\\)",
-                "response": "zweite Pfadwahrscheinlichkeit"
+                "frage": "Wo findest du $P_A(B)$ im Baumdiagramm mit $A$ in der ersten Stufe?",
+                "response": "am Ast der zweiten Stufe von $A$ zu $B$"
             },
             {
                 "cue": "\\(P_B(A)\\)",
-                "response": "nicht direkt ablesbar, \\(P_B(A) = \\frac{P(A\\cap B)}{P(B)}\\)"
+                "frage": "Wie bestimmst du $P_B(A)$ im Baumdiagramm mit $A$ in der ersten Stufe?",
+                "response": "berechnen: $P_B(A)=\\frac{P(A\\cap B)}{P(B)}$, nicht direkt ablesbar"
             }
         ]
     },
@@ -609,19 +670,23 @@
         "Tipps": [
             {
                 "cue": "äußere Wahrscheinlichkeiten",
+                "frage": "Wie berechnest du in der Vier-Felder-Tafel eine äußere Wahrscheinlichkeit?",
                 "response": "Summe der entsprechenden inneren Wahrscheinlichkeiten"
             },
             {
                 "cue": "innere Wahrscheinlichkeiten",
-                "response": "Differenz aus entsprechender äußerer und innerer Wahrscheinlichkeit"
+                "frage": "Wie berechnest du in der Vier-Felder-Tafel eine innere Wahrscheinlichkeit?",
+                "response": "äußere Wahrscheinlichkeit minus die andere innere Wahrscheinlichkeit"
             },
             {
-                "cue": "Gesamtsumme",
-                "response": "\\(P(A)+P(\\overline{A})=P(B)+P(\\overline{B})=1\\)"
+                "cue": "äußere Wahrscheinlichkeiten zusammen",
+                "frage": "Was ergeben in der Vier-Felder-Tafel $P(A)$ und $P(\\overline{A})$ zusammen?",
+                "response": "$P(A)+P(\\overline{A})=1$, ebenso $P(B)+P(\\overline{B})=1$"
             },
             {
                 "cue": "Unabhängigkeit",
-                "response": "Vier-Felder-Tafel ist multiplikativ, d. h. \\(P(A\\cap B)=P(A)\\cdot P(B)\\)"
+                "frage": "Was gilt in der Vier-Felder-Tafel, wenn $A$ und $B$ unabhängig sind?",
+                "response": "$P(A\\cap B)=P(A)\\cdot P(B)$, innen steht das Produkt der äußeren Werte"
             }
         ]
     },
@@ -642,39 +707,48 @@
         "Tipps": [
             {
                 "cue": "\\(P(A)\\) und \\(P(B)\\)",
-                "response": "letzte Zeile/Spalte"
+                "frage": "Wo findest du $P(A)$ und $P(B)$ in der Vier-Felder-Tafel?",
+                "response": "außen, in der letzten Zeile und Spalte"
             },
             {
                 "cue": "\\(P(A\\cap B)\\)",
-                "response": "entsprechende innere Wahrscheinlichkeit"
+                "frage": "Wo findest du $P(A\\cap B)$ in der Vier-Felder-Tafel?",
+                "response": "im inneren Feld zu $A$ und $B$"
             },
             {
                 "cue": "\\(P(A\\cup B)\\)",
-                "response": "entsprechende Summe dreier innerer Wahrscheinlichkeiten"
+                "frage": "Wie berechnest du $P(A\\cup B)$ aus der Vier-Felder-Tafel?",
+                "response": "Summe der drei inneren Wahrscheinlichkeiten mit $A$ oder $B$"
             },
             {
-                "cue": "\\(P(A\\cup B) - P(A\\cap B)\\) bzw. \\(P(A\\cap\\overline{B}) + P(\\overline{A}\\cap B)\\)",
-                "response": "Summe zweier innerer Wahrscheinlichkeiten"
+                "cue": "entweder $A$ oder $B$, aber nicht beides",
+                "frage": "Wie berechnest du in der Vier-Felder-Tafel „entweder $A$ oder $B$“?",
+                "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$, Summe zweier innerer Wahrscheinlichkeiten"
             },
             {
                 "cue": "\\(P(A\\cup\\overline{A})\\)",
-                "response": "Ereignis tritt immer ein"
+                "frage": "Was bedeutet $P(A\\cup\\overline{A})$, und wie groß ist es?",
+                "response": "Ereignis tritt immer ein, Wahrscheinlichkeit $1$"
             },
             {
                 "cue": "\\(P(A\\cap\\overline{A})\\)",
-                "response": "Ereignis tritt nie ein"
+                "frage": "Was bedeutet $P(A\\cap\\overline{A})$, und wie groß ist es?",
+                "response": "Ereignis tritt nie ein, Wahrscheinlichkeit $0$"
             },
             {
                 "cue": "\\(P_A(B) \\)",
+                "frage": "Wie berechnest du $P_A(B)$ aus der Vier-Felder-Tafel?",
                 "response": "\\(\\frac{P(A\\cap B)}{P(A)}\\)"
             },
             {
                 "cue": "\\(P_B(A) \\)",
+                "frage": "Wie berechnest du $P_B(A)$ aus der Vier-Felder-Tafel?",
                 "response": "\\(\\frac{P(A\\cap B)}{P(B)}\\)"
             },
             {
                 "cue": "Unabhängigkeit prüfen",
-                "response": "\\(P(A)\\cdot P(B)=P(A\\cap B)\\)?"
+                "frage": "Wie prüfst du mit der Vier-Felder-Tafel, ob $A$ und $B$ unabhängig sind?",
+                "response": "prüfen, ob $P(A)\\cdot P(B)=P(A\\cap B)$ gilt"
             }
         ]
     },
@@ -695,27 +769,33 @@
         "Tipps": [
             {
                 "cue": "„Von den A haben … B“",
+                "frage": "Welche Wahrscheinlichkeit beschreibt „Von den $A$ haben … $B$“?",
                 "response": "\\(P_A(B)\\): Anteil innerhalb der Gruppe \\(A\\)"
             },
             {
                 "cue": "„… aller haben A und B“",
+                "frage": "Welche Wahrscheinlichkeit beschreibt „… aller haben $A$ und $B$“?",
                 "response": "\\(P(A\\cap B)\\): Anteil an allen"
             },
             {
                 "cue": "„Insgesamt haben … B“",
-                "response": "\\(P(B)\\): Summe zweier Pfadendwahrscheinlichkeiten"
+                "frage": "Welche Wahrscheinlichkeit beschreibt „Insgesamt haben … $B$“?",
+                "response": "$P(B)$: Gesamtanteil, Summe zweier Pfadendwahrscheinlichkeiten"
             },
             {
                 "cue": "Bedingung gegen die Baumrichtung gegeben",
+                "frage": "Was nutzt du, wenn eine Bedingung gegen die Baumrichtung gegeben ist?",
                 "response": "Vier-Felder-Tafel oder inverses Baumdiagramm"
             },
             {
                 "cue": "\\(P_B(A)\\)",
+                "frage": "Wie berechnest du $P_B(A)$?",
                 "response": "\\(\\frac{P(A\\cap B)}{P(B)}\\)"
             },
             {
                 "cue": "Unabhängigkeit",
-                "response": "\\(P_A(B)=P_{\\overline{A}}(B)\\) bzw. \\(P(A\\cap B)=P(A)\\cdot P(B)\\)"
+                "frage": "Wann sind zwei Ereignisse $A$ und $B$ unabhängig?",
+                "response": "$P_A(B)=P_{\\overline{A}}(B)$ oder $P_A(B)=P(B)$ oder $P(A\\cap B)=P(A)\\cdot P(B)$"
             }
         ]
     },
@@ -736,23 +816,28 @@
         "Tipps": [
             {
                 "cue": "Anteil innerhalb eines Ereignisses",
+                "frage": "Wie berechnest du im Baumdiagramm den Anteil innerhalb eines Ereignisses?",
                 "response": "passende Pfadendwahrscheinlichkeiten geteilt durch die Wahrscheinlichkeit des Ereignisses"
             },
             {
                 "cue": "mehr als zwei Ausgänge",
-                "response": "Äste am Knoten summieren sich zu 1, Ereignis als Summe aller passenden Pfade"
+                "frage": "Was gilt im Baumdiagramm bei mehr als zwei Ausgängen an einem Knoten?",
+                "response": "alle Äste am Knoten summieren sich zu 1"
             },
             {
                 "cue": "wiederholte Prüfung",
+                "frage": "An welche Pfade zeichnest du im Baumdiagramm die Stufe für eine wiederholte Prüfung?",
                 "response": "weitere Stufe nur an den Pfaden, die geprüft werden"
             },
             {
                 "cue": "unbekannte Wahrscheinlichkeit",
+                "frage": "Wie bestimmst du eine unbekannte Wahrscheinlichkeit im Baumdiagramm?",
                 "response": "Variable eintragen, Gleichung über eine bekannte Gesamtwahrscheinlichkeit aufstellen"
             },
             {
                 "cue": "Unabhängigkeit als Modellannahme",
-                "response": "\\(P(A\\cap B)=P(A)\\cdot P(B)\\) als Gleichung nutzen"
+                "frage": "Welche Gleichung liefert die Unabhängigkeit von $A$ und $B$?",
+                "response": "$P(A\\cap B)=P(A)\\cdot P(B)$ oder $P_A(B)=P_{\\overline{A}}(B)$"
             }
         ]
     },
@@ -773,15 +858,18 @@
         "Tipps": [
             {
                 "cue": "$\\overline{A}$",
-                "response": "Komplement von $A$"
+                "frage": "Was bedeutet $\\overline{A}$ bei Ereignissen?",
+                "response": "nicht $A$, Komplement von $A$"
             },
             {
                 "cue": "$A\\cup B$",
-                "response": "$A$ oder $B$"
+                "frage": "Was bedeutet $A\\cup B$ bei Ereignissen?",
+                "response": "$A$ oder $B$ (oder beide)"
             },
             {
                 "cue": "$A\\cap B$",
-                "response": "$A$ und $B$"
+                "frage": "Was bedeutet $A\\cap B$ bei Ereignissen?",
+                "response": "$A$ und $B$ zugleich"
             }
         ]
     },
@@ -802,23 +890,23 @@
         "Tipps": [
             {
                 "cue": "\\(P(A)\\)",
+                "frage": "Was bedeutet $P(A)$ in Worten?",
                 "response": "Wahrscheinlichkeit von \\(A\\)"
             },
             {
-                "cue": "\\(P(B)\\)",
-                "response": "Wahrscheinlichkeit von \\(B\\)"
-            },
-            {
                 "cue": "\\(P(A\\cap B)\\)",
+                "frage": "Was bedeutet $P(A\\cap B)$ in Worten?",
                 "response": "Wahrscheinlichkeit von \\(A\\) und \\(B\\)"
             },
             {
                 "cue": "\\(P(A\\cup B)\\)",
-                "response": "Wahrscheinlichkeit von \\(A\\) oder \\(B\\)"
+                "frage": "Was bedeutet $P(A\\cup B)$ in Worten?",
+                "response": "Wahrscheinlichkeit von $A$ oder $B$ (oder beidem)"
             },
             {
-                "cue": "\\(P(A\\cup B) - P(A\\cap B)\\) oder \\(P(A\\cap\\overline{B}) + P(\\overline{A}\\cap B)\\)",
-                "response": "Wahrscheinlichkeit von entweder \\(A\\) oder \\(B\\), aber nicht beides"
+                "cue": "entweder $A$ oder $B$, aber nicht beides",
+                "frage": "Wie schreibst du die Wahrscheinlichkeit für „entweder $A$ oder $B$“?",
+                "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$ oder $P(A\\cup B)-P(A\\cap B)$"
             }
         ]
     },
@@ -839,11 +927,13 @@
         "Tipps": [
             {
                 "cue": "1. Gesamtanzahl berechnen",
+                "frage": "Wie erhältst du die Gesamtanzahl aus absoluten Häufigkeiten?",
                 "response": "alle absoluten Häufigkeiten addieren"
             },
             {
                 "cue": "2. relative Häufigkeit berechnen",
-                "response": "relative Häufigkeit = absolute Häufigkeit / Gesamtanzahl"
+                "frage": "Wie berechnest du eine relative Häufigkeit?",
+                "response": "absolute Häufigkeit geteilt durch Gesamtanzahl"
             }
         ]
     },
@@ -864,15 +954,18 @@
         "Tipps": [
             {
                 "cue": "relative Häufigkeit bei wenigen Versuchen",
+                "frage": "Wie verhält sich die relative Häufigkeit bei wenigen Versuchen?",
                 "response": "schwankt stark, unsicherer Schätzwert"
             },
             {
                 "cue": "relative Häufigkeit bei vielen Versuchen",
+                "frage": "Wie verhält sich die relative Häufigkeit bei vielen Versuchen?",
                 "response": "stabilisiert sich in der Nähe der Wahrscheinlichkeit"
             },
             {
-                "cue": "nach einer Serie von Misserfolgen",
-                "response": "Wahrscheinlichkeit beim nächsten Versuch unverändert"
+                "cue": "Wahrscheinlichkeit nach einer Serie von Misserfolgen",
+                "frage": "Wie ändert eine Serie von Misserfolgen die Wahrscheinlichkeit beim nächsten unabhängigen Versuch?",
+                "response": "gar nicht, sie bleibt gleich"
             }
         ]
     },
@@ -893,10 +986,12 @@
         "Tipps": [
             {
                 "cue": "Satz von der Gegenwahrscheinlichkeit",
+                "frage": "Wie lautet der Satz von der Gegenwahrscheinlichkeit?",
                 "response": "\\(P(A) = 1 - P(\\overline{A})\\)"
             },
             {
                 "cue": "Satz von Sylvester",
+                "frage": "Wie lautet der Satz von Sylvester für zwei Ereignisse?",
                 "response": "\\(P(A\\cup B) = P(A) + P(B) - P(A\\cap B)\\)"
             }
         ]
@@ -917,11 +1012,13 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Flächen",
+                "cue": "Flächen im Venn-Diagramm",
+                "frage": "Wofür stehen die Flächen in einem Venn-Diagramm?",
                 "response": "Ereignisse"
             },
             {
-                "cue": "Flächeninhalte",
+                "cue": "Flächeninhalte im Venn-Diagramm",
+                "frage": "Wofür stehen die Flächeninhalte in einem Venn-Diagramm?",
                 "response": "Wahrscheinlichkeiten"
             }
         ]
@@ -943,18 +1040,22 @@
         "Tipps": [
             {
                 "cue": "1. Werte",
-                "response": "jedem Pfad den Wert der Zufallsgröße zuordnen, z. B. Erlös minus Kosten"
+                "frage": "Was ordnest du jedem Pfad zu, um eine Wahrscheinlichkeitsverteilung aufzustellen?",
+                "response": "den Wert der Zufallsgröße, z. B. Erlös minus Kosten"
             },
             {
                 "cue": "2. Pfadwahrscheinlichkeiten",
+                "frage": "Wie berechnest du die Wahrscheinlichkeit eines Pfades?",
                 "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren"
             },
             {
                 "cue": "3. Gleiche Werte",
+                "frage": "Was tust du, wenn mehrere Pfade denselben Wert der Zufallsgröße haben?",
                 "response": "Wahrscheinlichkeiten der Pfade addieren"
             },
             {
                 "cue": "4. Kontrolle",
+                "frage": "Wie kontrollierst du eine Wahrscheinlichkeitsverteilung?",
                 "response": "Summe aller Wahrscheinlichkeiten ist \\(1\\)"
             }
         ]
@@ -976,18 +1077,22 @@
         "Tipps": [
             {
                 "cue": "Erwartungswert",
+                "frage": "Wie berechnest du den Erwartungswert einer Zufallsgröße?",
                 "response": "\\(E(X) = \\sum x_i \\cdot P(X=x_i)\\)"
             },
             {
                 "cue": "Standardabweichung",
+                "frage": "Wie berechnest du die Standardabweichung einer Zufallsgröße?",
                 "response": "\\( \\sigma(X) = \\sqrt{\\sum (x_i - E(X))^2 \\cdot P(X=x_i)} \\)"
             },
             {
                 "cue": "Varianz",
-                "response": "Ausdruck unter der Wurzel, \\(\\sigma^2(X)\\)"
+                "frage": "Wie hängt die Varianz mit der Standardabweichung zusammen?",
+                "response": "Varianz $\\sigma^2(X)$ ist das Quadrat der Standardabweichung"
             },
             {
                 "cue": "Erwartung bei \\(n\\) Durchführungen",
+                "frage": "Welche Summe erwartest du bei $n$ Durchführungen eines Zufallsexperiments?",
                 "response": "\\(n \\cdot E(X)\\)"
             }
         ]
@@ -1009,27 +1114,33 @@
         "Tipps": [
             {
                 "cue": "Erwartungswert \\(E(X)\\)",
+                "frage": "Was gibt der Erwartungswert einer Zufallsgröße an?",
                 "response": "langfristig erwarteter Durchschnittswert"
             },
             {
                 "cue": "Standardabweichung \\(\\sigma(X)\\)",
+                "frage": "Was gibt die Standardabweichung einer Zufallsgröße an?",
                 "response": "Maß für die Streuung der Werte"
             },
             {
                 "cue": "Faustregel für gewöhnliche Werte",
+                "frage": "In welchem Bereich liegen die gewöhnlichen Werte einer Zufallsgröße?",
                 "response": "zwischen \\(E(X) - \\sigma(X)\\) und \\(E(X) + \\sigma(X)\\)"
             },
             {
                 "cue": "ungewöhnlicher Wert",
-                "response": "Abstand zum Erwartungswert größer als \\(2\\sigma(X)\\)"
+                "frage": "Ab welchem Abstand zum Erwartungswert gilt ein Wert als ungewöhnlich?",
+                "response": "mehr als zwei Standardabweichungen: $2\\sigma(X)$"
             },
             {
                 "cue": "faires Spiel",
+                "frage": "Wann ist ein Spiel fair?",
                 "response": "Erwartungswert des Gewinns ist \\(0\\)"
             },
             {
                 "cue": "Gewinn des Anbieters",
-                "response": "Gewinn der Spielenden mit umgekehrtem Vorzeichen"
+                "frage": "Wie hängt der Gewinn des Anbieters mit dem der Spielenden zusammen?",
+                "response": "gleicher Betrag, umgekehrtes Vorzeichen"
             }
         ]
     },
@@ -1050,15 +1161,13 @@
         "Tipps": [
             {
                 "cue": "1. Fehlende Wahrscheinlichkeit",
+                "frage": "Wie berechnest du eine fehlende Wahrscheinlichkeit einer Verteilung?",
                 "response": "\\(1\\) minus Summe aller gegebenen Wahrscheinlichkeiten"
             },
             {
-                "cue": "2. Bedingung als Gleichung",
-                "response": "\\(E(X)\\) gleich dem vorgegebenen Wert, z. B. \\(0\\) bei einem fairen Spiel"
-            },
-            {
-                "cue": "3. Fehlenden Wert berechnen",
-                "response": "Erwartungswert-Gleichung nach dem Unbekannten umstellen"
+                "cue": "2. Fehlenden Wert berechnen",
+                "frage": "Wie berechnest du bei gegebenem Erwartungswert einen fehlenden Wert der Zufallsgröße?",
+                "response": "Formel für $E(X)$ gleich dem vorgegebenen Wert setzen, nach dem Unbekannten auflösen"
             }
         ]
     },
@@ -1078,16 +1187,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Gleichung",
+                "cue": "1. Gleichung: Wahrscheinlichkeiten",
+                "frage": "Welche Gleichung gilt für die Wahrscheinlichkeiten jeder Verteilung?",
                 "response": "Summe aller Wahrscheinlichkeiten = 1"
             },
             {
-                "cue": "2. Gleichung",
-                "response": "Erwartungswert-Formel"
+                "cue": "2. Gleichung: Erwartungswert",
+                "frage": "Welche Gleichung liefert ein gegebener Erwartungswert?",
+                "response": "Formel für $E(X)$ gleich dem gegebenen Wert"
             },
             {
                 "cue": "3. Gleichungssystem lösen",
-                "response": "fehlende Werte mit Gleichsetzungs- oder Einsetzungsverfahren berechnen"
+                "frage": "Wie löst du das Gleichungssystem für zwei fehlende Wahrscheinlichkeiten?",
+                "response": "mit dem Gleichsetzungs- oder Einsetzungsverfahren"
             }
         ]
     },
@@ -1107,20 +1219,34 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Entscheidungsregel lesen",
-                "response": "„höchstens \\(k\\)“: \\( \\overline{A}=\\{0,\\ldots,k\\} \\) (linksseitig), „mindestens \\(k\\)“: \\( \\overline{A}=\\{k,\\ldots,n\\} \\) (rechtsseitig)"
+                "cue": "Ablehnung bei höchstens oder mindestens $k$ Treffern",
+                "frage": "Wie lautet der Ablehnungsbereich, wenn $H_0$ bei höchstens oder mindestens $k$ Treffern verworfen wird?",
+                "response": "höchstens $k$: $\\overline{A}=\\{0,\\ldots,k\\}$, mindestens $k$: $\\overline{A}=\\{k,\\ldots,n\\}$"
             },
             {
-                "cue": "Entscheidung",
-                "response": "Stichprobenergebnis in \\( \\overline{A} \\): \\( H_0 \\) verwerfen, sonst beibehalten"
+                "cue": "$H_0$ verwerfen",
+                "frage": "Wann verwirfst du beim Hypothesentest $H_0$?",
+                "response": "falls das Stichprobenergebnis im Ablehnungsbereich $\\overline{A}$ liegt, sonst beibehalten"
             },
             {
                 "cue": "Fehler 1. Art",
-                "response": "\\( H_0 \\) wahr, aber verworfen: Wahrscheinlichkeit des Ablehnungsbereichs mit \\( p_0 \\)"
+                "frage": "Was ist beim Hypothesentest der Fehler 1. Art?",
+                "response": "$H_0$ wird verworfen, obwohl sie wahr ist"
+            },
+            {
+                "cue": "Wahrscheinlichkeit für den Fehler 1. Art",
+                "frage": "Wie berechnest du die Wahrscheinlichkeit für den Fehler 1. Art?",
+                "response": "Wahrscheinlichkeit des Ablehnungsbereichs mit $p_0$"
             },
             {
                 "cue": "Fehler 2. Art",
-                "response": "\\( H_1 \\) wahr, aber \\( H_0 \\) beibehalten: Wahrscheinlichkeit des Annahmebereichs mit \\( p_1 \\)"
+                "frage": "Was ist beim Hypothesentest der Fehler 2. Art?",
+                "response": "$H_0$ wird beibehalten, obwohl sie falsch ist"
+            },
+            {
+                "cue": "Wahrscheinlichkeit für den Fehler 2. Art",
+                "frage": "Wie berechnest du die Wahrscheinlichkeit für den Fehler 2. Art?",
+                "response": "Wahrscheinlichkeit des Annahmebereichs mit $p_1$"
             }
         ]
     },
@@ -1140,20 +1266,34 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Wahl der Hypothesen",
-                "response": "was nachgewiesen werden soll, in \\( H_1 \\); \\( H_0 \\) ist das Gegenteil"
+                "cue": "Hypothese $H_1$",
+                "frage": "Wofür steht beim Hypothesentest $H_1$?",
+                "response": "neue Vermutung, die nachgewiesen werden soll (Gegenhypothese)"
             },
             {
-                "cue": "Hypothesen",
-                "response": "\\( H_0: p\\geq p_0 \\), \\( H_1: p<p_0 \\) (linksseitig) oder \\( H_0: p\\leq p_0 \\), \\( H_1: p>p_0 \\) (rechtsseitig); gerechnet mit \\( p_0 \\)"
+                "cue": "Hypothese $H_0$",
+                "frage": "Wofür steht beim Hypothesentest $H_0$?",
+                "response": "bisherige Annahme, Gegenteil von $H_1$"
+            },
+            {
+                "cue": "linksseitig oder rechtsseitig",
+                "frage": "Wie lautet $H_1$ beim linksseitigen, wie beim rechtsseitigen Hypothesentest?",
+                "response": "linksseitig: $H_1: p<p_0$, rechtsseitig: $H_1: p>p_0$"
             },
             {
                 "cue": "Ablehnungsbereich",
-                "response": "\\( \\overline{A}=\\{0,\\ldots,k\\} \\) (linksseitig) oder \\( \\overline{A}=\\{k,\\ldots,n\\} \\) (rechtsseitig)"
+                "frage": "Wie sieht der Ablehnungsbereich beim linksseitigen, wie beim rechtsseitigen Hypothesentest aus?",
+                "response": "linksseitig: $\\overline{A}=\\{0,\\ldots,k\\}$, rechtsseitig: $\\overline{A}=\\{k,\\ldots,n\\}$"
             },
             {
-                "cue": "Bestimmung von \\( k \\)",
-                "response": "mit \\( p_0 \\): linksseitig größtes \\( k \\) mit \\( P(X\\leq k)\\leq\\alpha \\), rechtsseitig kleinstes \\( k \\) mit \\( P(X\\geq k)\\leq\\alpha \\)"
+                "cue": "Grenze $k$ linksseitig",
+                "frage": "Wie bestimmst du beim linksseitigen Hypothesentest die Grenze $k$?",
+                "response": "größtes $k$, für das $P(X\\leq k)$ höchstens $\\alpha$ ist (mit $p_0$)"
+            },
+            {
+                "cue": "Grenze $k$ rechtsseitig",
+                "frage": "Wie bestimmst du beim rechtsseitigen Hypothesentest die Grenze $k$?",
+                "response": "kleinstes $k$, für das $P(X\\geq k)$ höchstens $\\alpha$ ist (mit $p_0$)"
             }
         ]
     },
@@ -1173,16 +1313,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Fehler 1. Art",
+                "cue": "Wahrscheinlichkeit für den Fehler 1. Art",
+                "frage": "Wie berechnest du die Wahrscheinlichkeit für den Fehler 1. Art?",
                 "response": "Wahrscheinlichkeit des Ablehnungsbereichs mit \\( p_0 \\)"
             },
             {
-                "cue": "Fehler 2. Art",
+                "cue": "Wahrscheinlichkeit für den Fehler 2. Art",
+                "frage": "Wie berechnest du die Wahrscheinlichkeit für den Fehler 2. Art?",
                 "response": "Wahrscheinlichkeit des Annahmebereichs mit \\( p_1 \\)"
             },
             {
                 "cue": "Bestimmung von $p$ oder $n$",
-                "response": "Fehlerwahrscheinlichkeit mit gegebenem Wert gleichsetzen und $p$ oder $n$ durch Probieren bestimmen"
+                "frage": "Wie bestimmst du $p$ oder $n$ aus einer gegebenen Fehlerwahrscheinlichkeit?",
+                "response": "Bedingung für die Fehlerwahrscheinlichkeit aufstellen, $p$ oder $n$ durch Probieren bestimmen"
             }
         ]
     },
