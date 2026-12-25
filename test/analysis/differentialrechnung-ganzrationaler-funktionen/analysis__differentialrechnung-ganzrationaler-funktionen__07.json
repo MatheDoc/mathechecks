@@ -34,12 +34,12 @@
                 "ein Tiefpunkt",
                 "ein Hochpunkt",
                 "ein Wendepunkt",
-                "kein stationärer Punkt"
+                "ein Sattelpunkt"
             ],
             "fehler": [
                 "Vorzeichenkriterium der zweiten Ableitung vertauscht",
                 "Positive zweite Ableitung als Wendepunktbedingung gedeutet",
-                "Die Bedingung \\(f'(x_0)=0\\) für einen stationären Punkt ignoriert"
+                "Sattelpunkt vermutet, obwohl \\(f^{\\prime\\prime}(x_0)\\neq 0\\) ist"
             ]
         },
         {
@@ -48,16 +48,16 @@
                 "ein Hochpunkt",
                 "ein Tiefpunkt",
                 "ein Wendepunkt",
-                "kein stationärer Punkt"
+                "ein Sattelpunkt"
             ],
             "fehler": [
                 "Vorzeichenkriterium der zweiten Ableitung vertauscht",
                 "Negative zweite Ableitung als Wendepunktbedingung gedeutet",
-                "Die Bedingung \\(f'(x_0)=0\\) für einen stationären Punkt ignoriert"
+                "Sattelpunkt vermutet, obwohl \\(f^{\\prime\\prime}(x_0)\\neq 0\\) ist"
             ]
         },
         {
-            "frage": "Gegeben ist \\(f'(x)=2x-4\\). Welche Stelle erfüllt die notwendige Extremstellenbedingung?",
+            "frage": "Gegeben ist \\(f'(x)=2x-4\\). Welche Stelle erfüllt die notwendige Bedingung für Extremstellen?",
             "antworten": [
                 "\\(x=2\\)",
                 "\\(x=-2\\)",
@@ -70,7 +70,7 @@
                 "Die Gleichung \\(f'(x)=0\\) nicht gelöst"
             ],
             "vorlage": {
-                "frage": "Gegeben ist \\(f'(x)=[[T]]\\). Welche Stelle erfüllt die notwendige Extremstellenbedingung?",
+                "frage": "Gegeben ist \\(f'(x)=[[T]]\\). Welche Stelle erfüllt die notwendige Bedingung für Extremstellen?",
                 "antworten": ["\\(x=[[r]]\\)","\\(x=[[f1]]\\)","\\(x=[[b]]\\)","\\(x=0\\)"],
                 "fehler": ["Vorzeichen beim Lösen von \\([[T]]=0\\) vertauscht","Konstanten Term direkt als Lösung übernommen","Die Gleichung \\(f'(x)=0\\) nicht gelöst"]
             },
@@ -91,29 +91,48 @@
             ]
         },
         {
-            "frage": "Es gilt \\(f'(1)=0\\) und \\(f^{\\prime\\prime}(1)=-6\\). Was folgt?",
+            "frage": "Gegeben ist \\(f'(x)=3x^2-12x\\). Welche Stellen erfüllen die notwendige Bedingung für Extremstellen?",
             "antworten": [
-                "Bei \\(x=1\\) liegt eine Hochstelle.",
-                "Bei \\(x=1\\) liegt eine Tiefstelle.",
-                "Bei \\(x=-6\\) liegt eine Hochstelle.",
-                "Bei \\(x=1\\) liegt eine Nullstelle von \\(f\\)."
+                "\\(x=0\\) und \\(x=4\\)",
+                "nur \\(x=4\\)",
+                "\\(x=0\\) und \\(x=-4\\)",
+                "\\(x=0\\) und \\(x=12\\)"
             ],
             "fehler": [
-                "Negativen Wert der zweiten Ableitung als Tiefstelle gedeutet",
-                "Wert der zweiten Ableitung als x-Koordinate übernommen",
-                "Extremstellenprüfung mit Nullstellenprüfung von \\(f\\) verwechselt"
+                "Durch \\(x\\) geteilt und die Lösung \\(x=0\\) verloren",
+                "Vorzeichen beim Lösen der linearen Gleichung vertauscht",
+                "Nicht durch den Faktor vor \\(x^2\\) geteilt"
+            ],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f'(x)=[[T]]\\). Welche Stellen erfüllen die notwendige Bedingung für Extremstellen?",
+                "antworten": ["\\(x=0\\) und \\(x=[[r]]\\)", "nur \\(x=[[r]]\\)", "\\(x=0\\) und \\(x=[[f1]]\\)", "\\(x=0\\) und \\(x=[[b]]\\)"]
+            },
+            "rechnung": {"b": "a*r", "T": "term(a,-a*r,0)", "f1": "-r"},
+            "varianten": [
+                {"a": "3", "r": "4", "b": "12", "T": "3x^2-12x", "f1": "-4"},
+                {"a": "2", "r": "3", "b": "6", "T": "2x^2-6x", "f1": "-3"},
+                {"a": "3", "r": "2", "b": "6", "T": "3x^2-6x", "f1": "-2"},
+                {"a": "2", "r": "-4", "b": "-8", "T": "2x^2+8x", "f1": "4"},
+                {"a": "3", "r": "-2", "b": "-6", "T": "3x^2+6x", "f1": "2"},
+                {"a": "4", "r": "2", "b": "8", "T": "4x^2-8x", "f1": "-2"},
+                {"a": "2", "r": "5", "b": "10", "T": "2x^2-10x", "f1": "-5"},
+                {"a": "-3", "r": "4", "b": "-12", "T": "-3x^2+12x", "f1": "-4"},
+                {"a": "-2", "r": "3", "b": "-6", "T": "-2x^2+6x", "f1": "-3"},
+                {"a": "6", "r": "2", "b": "12", "T": "6x^2-12x", "f1": "-2"},
+                {"a": "1{,}5", "r": "4", "b": "6", "T": "1{,}5x^2-6x", "f1": "-4"},
+                {"a": "3", "r": "-3", "b": "-9", "T": "3x^2+9x", "f1": "3"}
             ]
         },
         {
             "frage": "Es gilt \\(f'(-2)=0\\) und \\(f^{\\prime\\prime}(-2)=5\\). Was folgt?",
             "antworten": [
-                "Bei \\(x=-2\\) liegt eine Tiefstelle.",
-                "Bei \\(x=-2\\) liegt eine Hochstelle.",
-                "Bei \\(x=5\\) liegt eine Tiefstelle.",
+                "Bei \\(x=-2\\) liegt ein Tiefpunkt.",
+                "Bei \\(x=-2\\) liegt ein Hochpunkt.",
+                "Bei \\(x=5\\) liegt ein Tiefpunkt.",
                 "Bei \\(x=-2\\) liegt eine Nullstelle von \\(f\\)."
             ],
             "fehler": [
-                "Positiven Wert der zweiten Ableitung als Hochstelle gedeutet",
+                "Positiven Wert der zweiten Ableitung als Hochpunkt gedeutet",
                 "Wert der zweiten Ableitung als x-Koordinate übernommen",
                 "Extremstellenprüfung mit Nullstellenprüfung von \\(f\\) verwechselt"
             ]
@@ -135,10 +154,10 @@
         {
             "frage": "Es gilt \\(f(2)=3\\), \\(f'(2)=0\\) und \\(f^{\\prime\\prime}(2)<0\\). Welcher Extrempunkt liegt vor?",
             "antworten": [
-                "\\(H(2|3)\\)",
-                "\\(T(2|3)\\)",
-                "\\(H(3|2)\\)",
-                "\\(H(2|0)\\)"
+                "\\(H(2 \\mid 3)\\)",
+                "\\(T(2 \\mid 3)\\)",
+                "\\(H(3 \\mid 2)\\)",
+                "\\(H(2 \\mid 0)\\)"
             ],
             "fehler": [
                 "Negatives Vorzeichen der zweiten Ableitung als Tiefpunkt gedeutet",
@@ -147,7 +166,7 @@
             ],
             "vorlage": {
                 "frage": "Es gilt \\(f([[x]])=[[y]]\\), \\(f'([[x]])=0\\) und \\(f^{\\prime\\prime}([[x]])<0\\). Welcher Extrempunkt liegt vor?",
-                "antworten": ["\\(H([[x]]|[[y]])\\)","\\(T([[x]]|[[y]])\\)","\\(H([[y]]|[[x]])\\)","\\(H([[x]]|0)\\)"]
+                "antworten": ["\\(H([[x]] \\mid [[y]])\\)","\\(T([[x]] \\mid [[y]])\\)","\\(H([[y]] \\mid [[x]])\\)","\\(H([[x]] \\mid 0)\\)"]
             },
             "varianten": [
                 {"x": "2", "y": "3"},

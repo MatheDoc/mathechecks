@@ -128,6 +128,15 @@ Gilt in allen Modulen (Skript, Beispiele, Training, Test, Warm-Up, Video, Arbeit
 - **Eine Zahlenart pro Aufgabe:** keine wählbaren Schwierigkeitsstufen für Zahlen. Abiturnahe, krumme Zahlen kommen über rechnerpflichtige Themen, Klausuren (dort gezielt festlegen) und die Abituraufgaben selbst.
 - Bei Interpretations-, Ablese- und Begründungsaufgaben spielt die Zahlenwahl kaum eine Rolle; dort dürfen die Werte realistisch sein.
 
+### Nur im Lernbereich `differentialrechnung-ganzrationaler-funktionen`
+
+Hier geht es um die Grundzüge der Differentialrechnung. Alles ist ohne Taschenrechner, Raten und Numerik lösbar; numerisches Lösen gehört in andere Lernbereiche, vor allem in Anwendungen (z. B. ganzrationale ökonomische Funktionen). Nicht die Zahl soll einfach sein, sondern der Lösungsweg klar (entschieden 2026-12-24):
+
+- **Gleichungen** sind linear, quadratisch oder durch Ausklammern lösbar, die Lösungen immer vollständig. Geht das bei $f'(x)=0$ oder $f^{\prime\prime}(x)=0$ nicht (z. B. dreifache Nullstelle außerhalb von 0), wird die Ableitung teilweise faktorisiert angegeben, ohne dass die Vielfachheit einer Nullstelle ablesbar ist: $f'(x)=4(x+2)(x^2+4x+4)$, nicht $4(x+2)^3$. Dieselbe Form auch für doppelte Nullstellen ($4(x+2)(x^2+x-2)$) und Restterme ohne Nullstelle ($4(x+2)(x^2+2x+3)$) verwenden, damit sie den Fall nicht verrät. Dazu Aufgaben mischen, in denen $x$ oder $x^2$ selbst auszuklammern ist.
+- **Gesuchte Stellen** sind ganzzahlig oder kurze Dezimalzahlen. Funktionswerte und Steigungen dürfen krummer sein (z. B. $-17{,}5$).
+- **Gleichungssysteme bei Steckbriefaufgaben** (Check 15) dürfen mit dem Taschenrechner gelöst werden (entschieden 2026-12-25). Die Schwierigkeit liegt im Aufstellen der Bedingungen, das Lösungsverfahren (z. B. Gauß) steht nicht im Mittelpunkt. Die Koeffizienten bleiben trotzdem handlich.
+- **Leitkoeffizienten** möglichst breit variieren, nicht nur $\pm0{,}5$, $\pm1$, $\pm2$, sondern z. B. auch $\pm0{,}1$, $\pm0{,}2$, $\pm0{,}25$, $\pm0{,}4$, $\pm1{,}5$, $\pm3$. Beispiel: $f(x)=0{,}2x^3-0{,}9x^2-2{,}4x+1$ hat die Extremstellen $-1$ und $4$.
+
 
 ## Einheitliche Darstellungen
 

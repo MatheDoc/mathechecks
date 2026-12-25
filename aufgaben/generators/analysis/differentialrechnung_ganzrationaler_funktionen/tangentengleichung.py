@@ -33,10 +33,12 @@ _NORMAL_SLOPES = (-4.0, -2.0, -1.0, -0.5, 0.5, 1.0, 2.0, 4.0)
 _KIND_OPTIONS = [
     "ja",
     "nein, die Steigung passt nicht",
-    "nein, der Berührpunkt liegt nicht auf g",
+    "nein, der Berührpunkt passt nicht",
 ]
 _KINDS = ("tangente", "steigung", "punkt")
 _MAX_ABS = 40.0
+# Funktion des Musterbeispiels, x(x^2-1): kommt im Training nicht noch einmal vor.
+_BEISPIEL = (1.0, 0.0, -1.0, 0.0)
 
 
 class TangentengleichungGenerator(TaskGenerator):
@@ -74,7 +76,7 @@ def _sample_function(rng: random.Random, *, degree: int, product: bool) -> tuple
         return polynomial_latex(case), case
 
     scale = rng.choice((-2.0, -1.0, -0.5, 0.5, 1.0, 2.0))
-    prefix = "" if scale == 1.0 else "-" if scale == -1.0 else f"{fmt(scale)}\\cdot "
+    prefix = "" if scale == 1.0 else "-" if scale == -1.0 else fmt(scale)
     if degree == 2:
         root = float(rng.choice((-4, -3, -2, -1, 1, 2, 3, 4)))
         factors = ((1.0, 0.0), (1.0, -root))
@@ -117,6 +119,8 @@ def _decimals_ok(value: float) -> bool:
 
 def _build_task(rng: random.Random, *, degree: int, product: bool, kind: str):
     expression, case = _sample_function(rng, degree=degree, product=product)
+    if case.coeffs == _BEISPIEL:
+        return None
     derivative = case.derivative(1)
     xs = rng.sample(_X_VALUES, 3)
 

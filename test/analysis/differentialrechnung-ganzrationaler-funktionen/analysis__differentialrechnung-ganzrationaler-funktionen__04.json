@@ -53,7 +53,7 @@
                 "\\(t'(x_0)=f(x_0)\\) und \\(t(x_0)=f'(x_0)\\)"
             ],
             "fehler": [
-                "Tangente mit waagrechter Tangente verwechselt",
+                "Tangente mit waagerechter Tangente verwechselt",
                 "Berührpunkt mit Nullstelle verwechselt",
                 "Funktionswert und Steigung vertauscht"
             ]
@@ -100,7 +100,7 @@
                 "\\(t(x)=2x+7\\)"
             ],
             "fehler": [
-                "Waagrechte mit senkrechter Gerade verwechselt",
+                "Waagerechte mit senkrechter Gerade verwechselt",
                 "\\(y\\)-Wert als Steigung genommen",
                 "\\(x\\)-Wert als Steigung genommen"
             ]
@@ -178,30 +178,30 @@
             ]
         },
         {
-            "frage": "Ist \\(g(x)=4x-4\\) die Tangente an den Graphen von \\(f(x)=x^2\\) an der Stelle \\(x=2\\)?",
+            "frage": "Ist \\(g(x)=8x-16\\) die Tangente an den Graphen von \\(f(x)=x^2\\) an der Stelle \\(x=4\\)?",
             "antworten": [
                 "Ja, Punkt und Steigung stimmen überein.",
                 "Nein, die Steigung stimmt nicht.",
-                "Nein, \\(g\\) geht nicht durch \\((2 \\mid 4)\\).",
-                "Nein, die Steigung müsste \\(f(2)=4\\) sein."
+                "Nein, \\(g\\) geht nicht durch \\((4 \\mid 16)\\).",
+                "Nein, die Steigung müsste \\(f(4)=16\\) sein."
             ],
             "fehler": [
-                "\\(f'(2)\\) falsch berechnet",
-                "\\(g(2)\\) falsch berechnet",
-                "Steigung mit Funktionswert verwechselt, obwohl zufällig gleich"
+                "\\(f'(4)\\) falsch berechnet",
+                "\\(g(4)\\) falsch berechnet",
+                "Steigung mit Funktionswert verwechselt"
             ]
         },
         {
-            "frage": "Ist \\(g(x)=3x-2\\) die Tangente an den Graphen von \\(f(x)=x^2\\) an der Stelle \\(x=1\\)?",
+            "frage": "Ist \\(g(x)=-3x-2\\) die Tangente an den Graphen von \\(f(x)=x^2\\) an der Stelle \\(x=-1\\)?",
             "antworten": [
                 "Nein, die Steigung stimmt nicht.",
-                "Ja, \\(g\\) geht durch \\((1 \\mid 1)\\).",
-                "Nein, \\(g\\) geht nicht durch \\((1 \\mid 1)\\).",
-                "Ja, \\(g\\) und \\(f\\) schneiden sich bei \\(x=1\\)."
+                "Ja, \\(g\\) geht durch \\((-1 \\mid 1)\\).",
+                "Nein, \\(g\\) geht nicht durch \\((-1 \\mid 1)\\).",
+                "Ja, \\(g\\) und \\(f\\) schneiden sich bei \\(x=-1\\)."
             ],
             "fehler": [
                 "Nur die Punktbedingung geprüft",
-                "\\(g(1)\\) falsch berechnet",
+                "\\(g(-1)\\) falsch berechnet",
                 "Schnittpunkt mit Berührpunkt gleichgesetzt"
             ]
         }

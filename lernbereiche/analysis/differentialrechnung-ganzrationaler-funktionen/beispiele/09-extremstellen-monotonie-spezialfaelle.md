@@ -3,18 +3,23 @@ layout: null
 permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/09-extremstellen-monotonie-spezialfaelle.html
 ---
 
-Untersuche die Funktion $f(x)=x^4-6x^2+8x$ auf Hochpunkt, Tiefpunkt, Sattelpunkt und Monotonie.
-
-**Erste und zweite Ableitung berechnen**
-
-$$\begin{aligned}
-f'(x) &= 4x^3-12x+8 = 4(x+2)(x-1)^2 \\
-f^{\prime\prime}(x) &= 12x^2-12 = 12(x+1)(x-1)
-\end{aligned}$$
+Untersuche die Funktion $f(x)=x^4-6x^2+8x$ mit der Ableitung $f'(x)=4(x-1)(x^2+x-2)$ auf Hochpunkt, Tiefpunkt, Sattelpunkt und Monotonie.
 
 **Kandidatenstellen bestimmen**
 
-$$f'(x)=0 \quad\Rightarrow\quad 4(x+2)(x-1)^2=0 \quad\Rightarrow\quad x=-2 \text{ oder } x=1$$
+$$4(x-1)(x^2+x-2)=0 \quad\Rightarrow\quad x=1 \quad\text{oder}\quad x^2+x-2=0$$
+
+Die $pq$-Formel liefert
+
+$$x_{1,2}=-0{,}5\pm\sqrt{0{,}5^2+2}=-0{,}5\pm 1{,}5.$$
+
+Die Kandidaten sind also $x=-2$ und $x=1$. Die Stelle $1$ kommt doppelt vor, deshalb gilt auch $f'(x)=4(x+2)(x-1)^2$.
+
+**Zweite Ableitung berechnen**
+
+Aus $f'(x)=4x^3-12x+8$ (Ableitung von $f$ ohne Faktorisierung) folgt
+
+$$f^{\prime\prime}(x)=12x^2-12.$$
 
 **Einfache Extremstelle prüfen**
 
@@ -26,7 +31,7 @@ Also liegt bei $x=-2$ ein Tiefpunkt vor.
 
 $$f^{\prime\prime}(1)=0$$
 
-Der Test mit der zweiten Ableitung entscheidet hier also nicht. Deshalb betrachten wir den Vorzeichenwechsel von $f'$.
+Der Test mit der zweiten Ableitung entscheidet hier also nicht. Deshalb betrachten wir den Vorzeichenwechsel von $f'$ und setzen in jedem Bereich eine Teststelle in $f'$ ein.
 
 **Graph von $f'$ und Vorzeichentabelle**
 
@@ -52,6 +57,14 @@ Der Test mit der zweiten Ableitung entscheidet hier also nicht. Deshalb betracht
             </thead>
             <tbody>
                 <tr>
+                    <td>Teststelle</td>
+                    <td>$f'(-3)=-64$</td>
+                    <td></td>
+                    <td>$f'(0)=8$</td>
+                    <td></td>
+                    <td>$f'(2)=16$</td>
+                </tr>
+                <tr>
                     <td>Vorzeichen von $f'$</td>
                     <td>$-$</td>
                     <td>$0$</td>
@@ -64,7 +77,7 @@ Der Test mit der zweiten Ableitung entscheidet hier also nicht. Deshalb betracht
                     <td>fallend</td>
                     <td>Tiefpunkt</td>
                     <td>wachsend</td>
-                    <td>waagrechte Tangente</td>
+                    <td>Sattelpunkt</td>
                     <td>wachsend</td>
                 </tr>
             </tbody>

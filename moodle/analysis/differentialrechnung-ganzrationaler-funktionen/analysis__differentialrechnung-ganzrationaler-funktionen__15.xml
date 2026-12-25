@@ -126,7 +126,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die zweite Ableitung von \(f(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
+      <text><![CDATA[<p>Der Graph von \(f\) hat den Hochpunkt \(H(2\mid 5)\). Welche Gleichungen folgen daraus?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f^{\prime\prime}(x)=6ax+2b\)</p>]]></text>
+      <text><![CDATA[<p>\(f(2)=5\) und \(f'(2)=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f^{\prime\prime}(x)=3ax^2+2bx+c\)</p>]]></text>
+      <text><![CDATA[<p>nur \(f(2)=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste statt zweite Ableitung angegeben</p>]]></text>
+        <text><![CDATA[<p>Waagerechte Tangente im Hochpunkt nicht verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f^{\prime\prime}(x)=6ax+2c\)</p>]]></text>
+      <text><![CDATA[<p>nur \(f'(2)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim zweiten Ableiten \(b\) und \(c\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Lage des Punkts auf dem Graphen nicht verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f^{\prime\prime}(x)=6a+2b\)</p>]]></text>
+      <text><![CDATA[<p>\(f(2)=0\) und \(f'(2)=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor \(x\) im abgeleiteten kubischen Term weggelassen</p>]]></text>
+        <text><![CDATA[<p>Funktionswert und Steigung vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Ableitungsbedingung gehört zum Extrempunkt \(E(x_E\mid y_E)\)?</p>]]></text>
+      <text><![CDATA[<p>Die Tangente an den Graphen von \(f\) an der Stelle \(x=3\) hat die Gleichung \(t(x)=2x-5\). Welche Gleichungen folgen daraus?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f'(x_E)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(3)=1\) und \(f'(3)=2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f^{\prime\prime}(x_E)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(3)=2\) und \(f'(3)=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wendestellenbedingung statt Extremstellenbedingung gewählt</p>]]></text>
+        <text><![CDATA[<p>Funktionswert und Steigung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x_E)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(3)=-5\) und \(f'(3)=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Extrempunkt fälschlich als Nullstelle der Funktion behandelt</p>]]></text>
+        <text><![CDATA[<p>\(y\)-Achsenabschnitt der Tangente statt \(t(3)\) als Funktionswert verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f'(y_E)=0\)</p>]]></text>
+      <text><![CDATA[<p>nur \(f'(3)=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Koordinate statt x-Koordinate in die Ableitung eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Berührpunkt auf dem Graphen nicht verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph einer ganzrationalen Funktion vierten Grades ist achsensymmetrisch zur y-Achse. Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Der Graph einer ganzrationalen Funktion vierten Grades ist achsensymmetrisch zur \(y\)-Achse. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=ax^3+bx^2+cx+d\) gilt \(f(0)=3\). Was folgt direkt?</p>]]></text>
+      <text><![CDATA[<p>Für \(f(x)=ax^3+bx^2+cx+d\) gilt \(f(0)=5\). Was folgt direkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(d=3\)</p>]]></text>
+      <text><![CDATA[<p>\(d=5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(c=3\)</p>]]></text>
+      <text><![CDATA[<p>\(c=5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Koeffizienten des linearen statt des konstanten Terms gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=3\)</p>]]></text>
+      <text><![CDATA[<p>\(a=5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Leitkoeffizienten statt des konstanten Terms gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(b=3\)</p>]]></text>
+      <text><![CDATA[<p>\(b=5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Koeffizienten des quadratischen statt des konstanten Terms gewählt</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=ax^3+bx^2+cx+d\) gilt \(f^{\prime\prime}(1)=0\). Welche Gleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Für \(f(x)=ax^3+bx^2+cx+d\) gilt \(f^{\prime\prime}(2)=0\). Welche Gleichung folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(6a+2b=0\)</p>]]></text>
+      <text><![CDATA[<p>\(12a+2b=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3a+2b+c=0\)</p>]]></text>
+      <text><![CDATA[<p>\(12a+4b+c=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste statt zweite Ableitung bei \(x=1\) eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Erste statt zweite Ableitung bei \(x=2\) eingesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a+b+c+d=0\)</p>]]></text>
+      <text><![CDATA[<p>\(8a+4b+2c+d=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktion statt zweite Ableitung bei \(x=1\) eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Funktion statt zweite Ableitung bei \(x=2\) eingesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6a+2c=0\)</p>]]></text>
+      <text><![CDATA[<p>\(12a+2c=0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>In der zweiten Ableitung den Koeffizienten \(b\) mit \(c\) verwechselt</p>]]></text>
       </feedback>

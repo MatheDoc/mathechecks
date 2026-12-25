@@ -28,14 +28,7 @@ b) Gesucht ist eine ganzrationale Funktion $g$ vierten Grades, deren Graph achse
 
 - Gleichungssystem lösen
 
-    Mit $c=0$ und $d=3$ bleibt
-
-    $$\begin{aligned}
-    a+b &= -2 \\
-    3a+b &= 0
-    \end{aligned}$$
-
-    Subtrahiert man die erste von der zweiten Gleichung, folgt $2a=2$, also $a=1$ und $b=-3$.
+    Der Taschenrechner liefert $a=1$, $b=-3$, $c=0$ und $d=3$.
 
 - Ergebnis
 
@@ -62,7 +55,7 @@ b) Gesucht ist eine ganzrationale Funktion $g$ vierten Grades, deren Graph achse
 
 - Gleichungssystem lösen
 
-    Aus der dritten Gleichung folgt $b=-2a$. Eingesetzt in die zweite: $a-2a+2=1$, also $a=1$ und $b=-2$.
+    Der Taschenrechner liefert $a=1$, $b=-2$ und $c=2$.
 
 - Ergebnis
 

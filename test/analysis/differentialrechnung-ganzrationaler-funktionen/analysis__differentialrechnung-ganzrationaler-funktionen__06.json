@@ -99,12 +99,12 @@
             ]
         },
         {
-            "frage": "Welche Information liefert die Angabe \\(g(0)=1\\) beim Identifizieren eines Funktionsgraphen?",
+            "frage": "Welche Information liefert die Angabe \\(g(0)=-2\\) beim Identifizieren eines Funktionsgraphen?",
             "antworten": [
-                "Der Graph von \\(g\\) schneidet die y-Achse bei \\(1\\).",
-                "Der Graph von \\(g\\) schneidet die x-Achse bei \\(1\\).",
-                "Der Graph von \\(g\\) hat bei \\(x=0\\) die Steigung \\(1\\).",
-                "Der Graph von \\(g'\\) schneidet die y-Achse bei \\(1\\)."
+                "Der Graph von \\(g\\) schneidet die y-Achse bei \\(-2\\).",
+                "Der Graph von \\(g\\) schneidet die x-Achse bei \\(-2\\).",
+                "Der Graph von \\(g\\) hat bei \\(x=0\\) die Steigung \\(-2\\).",
+                "Der Graph von \\(g'\\) schneidet die y-Achse bei \\(-2\\)."
             ],
             "fehler": [
                 "Funktionswert bei null als x-Achsenabschnitt gedeutet",
@@ -113,12 +113,12 @@
             ]
         },
         {
-            "frage": "Der Graph einer ganzrationalen Funktion dritten Grades wird abgeleitet. Welche Graphenart hat die Ableitung?",
+            "frage": "Eine ganzrationale Funktion dritten Grades wird abgeleitet. Welchen Graphen hat die Ableitung?",
             "antworten": [
                 "eine Parabel",
                 "eine Gerade",
-                "eine Funktion dritten Grades",
-                "eine Funktion vierten Grades"
+                "den Graphen einer Funktion dritten Grades",
+                "den Graphen einer Funktion vierten Grades"
             ],
             "fehler": [
                 "Grad beim Ableiten um zwei statt um eins verringert",
@@ -127,12 +127,12 @@
             ]
         },
         {
-            "frage": "Es gilt \\(f'(a)=2\\) und \\(f'(b)=-4\\). Wo verläuft der Graph von \\(f\\) steiler?",
+            "frage": "Es gilt \\(f'(x_1)=2\\) und \\(f'(x_2)=-4\\). Wo verläuft der Graph von \\(f\\) steiler?",
             "antworten": [
-                "bei \\(b\\)",
-                "bei \\(a\\)",
+                "bei \\(x_2\\)",
+                "bei \\(x_1\\)",
                 "an beiden Stellen gleich steil",
-                "Das hängt von \\(f(a)\\) und \\(f(b)\\) ab."
+                "Das hängt von \\(f(x_1)\\) und \\(f(x_2)\\) ab."
             ],
             "fehler": [
                 "Positive Steigung ungeachtet ihres kleineren Betrags gewählt",

@@ -1,222 +1,222 @@
 [
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ zweiten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $H(4\\mid -3)$ einen Hochpunkt.</li><li>Der Graph verläuft durch den Punkt $P(1\\mid -7{,}5)$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ zweiten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $T(1\\mid 1)$ einen Tiefpunkt.</li><li>Der Graph verläuft durch den Punkt $P(0\\mid 1{,}25)$.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
       "{1:MC:~=\\( f(x)=ax^2+bx+c \\)~\\( f(x)=ax^2+b \\)~\\( f(x)=ax^2+bx \\)}",
-      "$a=${1:NUMERICAL:=-0,50:0,01}, $b=${1:NUMERICAL:=4,00:0,01}, $c=${1:NUMERICAL:=-11,00:0,01}"
+      "$f(x)=${1:NUMERICAL:=0,25:0,01}$x^2+${1:NUMERICAL:=-0,50:0,01}$x+${1:NUMERICAL:=1,25:0,01}"
     ]
   },
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ zweiten Grades. Es gilt:<ul><li>Der Graph schneidet die $y$-Achse bei $y=-2$.</li><li>Der Graph verläuft durch den Punkt $P(1\\mid -7)$.</li><li>An der Stelle $x=-1$ hat der Graph die Steigung $-2$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $H(3\\mid 21)$ einen Hochpunkt.</li><li>Der Graph hat im Punkt $W(0\\mid -6)$ einen Wendepunkt.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^2+bx+c \\)~\\( f(x)=ax^2+b \\)~\\( f(x)=ax^2+bx \\)}",
-      "$a=${1:NUMERICAL:=-1,00:0,01}, $b=${1:NUMERICAL:=-4,00:0,01}, $c=${1:NUMERICAL:=-2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $H(3\\mid 6)$ einen Hochpunkt.</li><li>Der Graph hat im Punkt $W(2\\mid 5)$ einen Wendepunkt.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
       "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=-0,50:0,01}, $b=${1:NUMERICAL:=3,00:0,01}, $c=${1:NUMERICAL:=-4,50:0,01}, $d=${1:NUMERICAL:=6,00:0,01}"
+      "$f(x)=${1:NUMERICAL:=-0,50:0,01}$x^3+${1:NUMERICAL:=0,00:0,01}$x^2+${1:NUMERICAL:=13,50:0,01}$x+${1:NUMERICAL:=-6,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $W(-2\\mid 4)$ einen Wendepunkt.</li><li>Die Tangente im Wendepunkt hat die Steigung $-3$.</li><li>Der Graph schneidet die $y$-Achse bei $y=-10$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Es gilt:<ul><li>Der Graph hat im Punkt $T(-2\\mid -14)$ einen Tiefpunkt.</li><li>Der Graph schneidet die $y$-Achse bei $y=-6$.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=-1,00:0,01}, $b=${1:NUMERICAL:=-6,00:0,01}, $c=${1:NUMERICAL:=-15,00:0,01}, $d=${1:NUMERICAL:=-10,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $S(-2\\mid -3)$ einen Sattelpunkt.</li><li>Der Graph verläuft durch den Punkt $P(-4\\mid 5)$.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=-1,00:0,01}, $b=${1:NUMERICAL:=-6,00:0,01}, $c=${1:NUMERICAL:=-12,00:0,01}, $d=${1:NUMERICAL:=-11,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $T(3\\mid 0)$ einen Tiefpunkt.</li><li>$f$ hat bei $x=-2$ eine Nullstelle.</li><li>Der Graph verläuft durch den Punkt $P(2\\mid 4)$.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=1,00:0,01}, $b=${1:NUMERICAL:=-4,00:0,01}, $c=${1:NUMERICAL:=-3,00:0,01}, $d=${1:NUMERICAL:=18,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades, deren Graph punktsymmetrisch zum Ursprung ist. Es gilt:<ul><li>Der Graph hat im Punkt $H(1\\mid 2)$ einen Hochpunkt.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~\\( f(x)=ax^3+bx^2+cx+d \\)~=\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=-1,00:0,01}, $b=${1:NUMERICAL:=3,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Es gilt:<ul><li>Der Graph hat im Punkt $T(2\\mid -14)$ einen Tiefpunkt.</li><li>Der Graph schneidet die $y$-Achse bei $y=2$.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
       "{1:MC:~\\( f(x)=ax^4+bx^3+cx^2+dx+e \\)~=\\( f(x)=ax^4+bx^2+c \\)~\\( f(x)=ax^4+bx^3+cx \\)}",
-      "$a=${1:NUMERICAL:=1,00:0,01}, $b=${1:NUMERICAL:=-8,00:0,01}, $c=${1:NUMERICAL:=2,00:0,01}"
+      "$f(x)=${1:NUMERICAL:=0,50:0,01}$x^4+${1:NUMERICAL:=0,00:0,01}$x^3+${1:NUMERICAL:=-4,00:0,01}$x^2+${1:NUMERICAL:=0,00:0,01}$x+${1:NUMERICAL:=-6,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Es gilt:<ul><li>Der Graph hat im Punkt $W(1\\mid -2{,}5)$ einen Wendepunkt.</li><li>Der Graph schneidet die $y$-Achse bei $y=-5$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $W(-1\\mid 0)$ einen Wendepunkt.</li><li>Die Tangente im Wendepunkt hat die Steigung $-2$.</li><li>Der Graph verläuft durch den Ursprung.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
-      "{1:MC:~\\( f(x)=ax^4+bx^3+cx^2+dx+e \\)~=\\( f(x)=ax^4+bx^2+c \\)~\\( f(x)=ax^4+bx^3+cx \\)}",
-      "$a=${1:NUMERICAL:=-0,50:0,01}, $b=${1:NUMERICAL:=3,00:0,01}, $c=${1:NUMERICAL:=-5,00:0,01}"
+      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
+      "$f(x)=${1:NUMERICAL:=2,00:0,01}$x^3+${1:NUMERICAL:=6,00:0,01}$x^2+${1:NUMERICAL:=4,00:0,01}$x+${1:NUMERICAL:=0,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Es gilt:<ul><li>Der Graph verläuft durch den Punkt $P(2\\mid -27)$.</li><li>An der Stelle $x=1$ hat der Graph die Steigung $-10$.</li><li>Der Graph schneidet die $y$-Achse bei $y=-3$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ fünften Grades, deren Graph punktsymmetrisch zum Ursprung ist. Es gilt:<ul><li>Der Graph hat im Punkt $H(1\\mid 3{,}6)$ einen Hochpunkt.</li><li>Der Graph verläuft durch den Punkt $P(2\\mid -1{,}8)$.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~\\( f(x)=ax^4+bx^3+cx^2+dx+e \\)~=\\( f(x)=ax^4+bx^2+c \\)~\\( f(x)=ax^4+bx^3+cx \\)}",
-      "$a=${1:NUMERICAL:=-0,50:0,01}, $b=${1:NUMERICAL:=-4,00:0,01}, $c=${1:NUMERICAL:=-3,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ fünften Grades, deren Graph punktsymmetrisch zum Ursprung ist. Es gilt:<ul><li>Der Graph hat im Punkt $H(2\\mid 28{,}8)$ einen Hochpunkt.</li><li>Der Graph verläuft durch den Punkt $P(1\\mid 18{,}9)$.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
       "{1:MC:~\\( f(x)=ax^5+bx^4+cx^3+dx^2+ex+k \\)~=\\( f(x)=ax^5+bx^3+cx \\)~\\( f(x)=ax^5+bx^4+cx^2+d \\)}",
-      "$a=${1:NUMERICAL:=-0,10:0,01}, $b=${1:NUMERICAL:=-1,00:0,01}, $c=${1:NUMERICAL:=20,00:0,01}"
+      "$f(x)=${1:NUMERICAL:=0,10:0,01}$x^5+${1:NUMERICAL:=0,00:0,01}$x^4+${1:NUMERICAL:=-2,00:0,01}$x^3+${1:NUMERICAL:=0,00:0,01}$x^2+${1:NUMERICAL:=5,50:0,01}$x+${1:NUMERICAL:=0,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ fünften Grades, deren Graph punktsymmetrisch zum Ursprung ist. Es gilt:<ul><li>$f$ hat an der Stelle $x=2$ eine Extremstelle.</li><li>An der Stelle $x=0$ hat der Graph die Steigung $-4$.</li><li>Der Graph verläuft durch den Punkt $P(3\\mid -9{,}3)$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $T(0\\mid -6)$ einen Tiefpunkt.</li><li>Der Graph hat im Punkt $H(-4\\mid 0{,}4)$ einen Hochpunkt.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
-      "{1:MC:~\\( f(x)=ax^5+bx^4+cx^3+dx^2+ex+k \\)~=\\( f(x)=ax^5+bx^3+cx \\)~\\( f(x)=ax^5+bx^4+cx^2+d \\)}",
-      "$a=${1:NUMERICAL:=-0,10:0,01}, $b=${1:NUMERICAL:=1,00:0,01}, $c=${1:NUMERICAL:=-4,00:0,01}"
+      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
+      "$f(x)=${1:NUMERICAL:=0,20:0,01}$x^3+${1:NUMERICAL:=1,20:0,01}$x^2+${1:NUMERICAL:=0,00:0,01}$x+${1:NUMERICAL:=-6,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ zweiten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $T(-1\\mid 3)$ einen Tiefpunkt.</li><li>Der Graph verläuft durch den Punkt $P(-3\\mid 11)$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ zweiten Grades. Es gilt:<ul><li>Der Graph schneidet die $y$-Achse bei $y=-6$.</li><li>Der Graph verläuft durch den Punkt $P(-3\\mid -28{,}5)$.</li><li>An der Stelle $x=-4$ hat der Graph die Steigung $15$.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
       "{1:MC:~=\\( f(x)=ax^2+bx+c \\)~\\( f(x)=ax^2+b \\)~\\( f(x)=ax^2+bx \\)}",
-      "$a=${1:NUMERICAL:=2,00:0,01}, $b=${1:NUMERICAL:=4,00:0,01}, $c=${1:NUMERICAL:=5,00:0,01}"
+      "$f(x)=${1:NUMERICAL:=-1,50:0,01}$x^2+${1:NUMERICAL:=3,00:0,01}$x+${1:NUMERICAL:=-6,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ zweiten Grades. Es gilt:<ul><li>Der Graph schneidet die $y$-Achse bei $y=0$.</li><li>Der Graph verläuft durch den Punkt $P(2\\mid -6)$.</li><li>An der Stelle $x=-2$ hat der Graph die Steigung $0$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades, deren Graph punktsymmetrisch zum Ursprung ist. Es gilt:<ul><li>Der Graph hat im Punkt $H(-4\\mid 32)$ einen Hochpunkt.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^2+bx+c \\)~\\( f(x)=ax^2+b \\)~\\( f(x)=ax^2+bx \\)}",
-      "$a=${1:NUMERICAL:=-0,50:0,01}, $b=${1:NUMERICAL:=-2,00:0,01}, $c=${1:NUMERICAL:=0,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $T(1\\mid -6)$ einen Tiefpunkt.</li><li>Der Graph hat im Punkt $W(0\\mid -5)$ einen Wendepunkt.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=0,50:0,01}, $b=${1:NUMERICAL:=0,00:0,01}, $c=${1:NUMERICAL:=-1,50:0,01}, $d=${1:NUMERICAL:=-5,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $W(-1\\mid 1)$ einen Wendepunkt.</li><li>Die Tangente im Wendepunkt hat die Steigung $-3$.</li><li>Der Graph schneidet die $y$-Achse bei $y=-3$.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=-1,00:0,01}, $b=${1:NUMERICAL:=-3,00:0,01}, $c=${1:NUMERICAL:=-6,00:0,01}, $d=${1:NUMERICAL:=-3,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $S(-2\\mid -1)$ einen Sattelpunkt.</li><li>Der Graph verläuft durch den Punkt $P(-3\\mid 0)$.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=-1,00:0,01}, $b=${1:NUMERICAL:=-6,00:0,01}, $c=${1:NUMERICAL:=-12,00:0,01}, $d=${1:NUMERICAL:=-9,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $T(3\\mid 0)$ einen Tiefpunkt.</li><li>$f$ hat bei $x=-3$ eine Nullstelle.</li><li>Der Graph verläuft durch den Punkt $P(-2\\mid 12{,}5)$.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=0,50:0,01}, $b=${1:NUMERICAL:=-1,50:0,01}, $c=${1:NUMERICAL:=-4,50:0,01}, $d=${1:NUMERICAL:=13,50:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades, deren Graph punktsymmetrisch zum Ursprung ist. Es gilt:<ul><li>Der Graph hat im Punkt $T(1\\mid -2)$ einen Tiefpunkt.</li></ul>",
-    "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
       "{1:MC:~\\( f(x)=ax^3+bx^2+cx+d \\)~=\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
-      "$a=${1:NUMERICAL:=1,00:0,01}, $b=${1:NUMERICAL:=-3,00:0,01}"
+      "$f(x)=${1:NUMERICAL:=0,25:0,01}$x^3+${1:NUMERICAL:=0,00:0,01}$x^2+${1:NUMERICAL:=-12,00:0,01}$x+${1:NUMERICAL:=0,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Es gilt:<ul><li>Der Graph hat im Punkt $T(1\\mid -1{,}5)$ einen Tiefpunkt.</li><li>Der Graph verläuft durch den Punkt $P(2\\mid 3)$.</li></ul>",
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $S(0\\mid 5)$ einen Sattelpunkt.</li><li>Der Graph hat im Punkt $T(1\\mid 4{,}75)$ einen Tiefpunkt.</li></ul>",
     "fragen": [
-      "Gib einen passenden Ansatz für $f$ an.",
-      "Bestimme die Koeffizienten des Ansatzes."
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~=\\( f(x)=ax^4+bx^3+cx^2+dx+e \\)~\\( f(x)=ax^4+bx^2+c \\)~\\( f(x)=ax^4+bx^3+cx \\)}",
+      "$f(x)=${1:NUMERICAL:=0,75:0,01}$x^4+${1:NUMERICAL:=-1,00:0,01}$x^3+${1:NUMERICAL:=0,00:0,01}$x^2+${1:NUMERICAL:=0,00:0,01}$x+${1:NUMERICAL:=5,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $S(-2\\mid 0)$ einen Sattelpunkt.</li><li>Der Graph schneidet die $y$-Achse bei $y=-8$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
+      "$f(x)=${1:NUMERICAL:=-1,00:0,01}$x^3+${1:NUMERICAL:=-6,00:0,01}$x^2+${1:NUMERICAL:=-12,00:0,01}$x+${1:NUMERICAL:=-8,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Es gilt:<ul><li>Der Graph hat im Punkt $W(-3\\mid 35{,}5)$ einen Wendepunkt.</li><li>Der Graph schneidet die $y$-Achse bei $y=-5$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
     ],
     "antworten": [
       "{1:MC:~\\( f(x)=ax^4+bx^3+cx^2+dx+e \\)~=\\( f(x)=ax^4+bx^2+c \\)~\\( f(x)=ax^4+bx^3+cx \\)}",
-      "$a=${1:NUMERICAL:=0,50:0,01}, $b=${1:NUMERICAL:=-1,00:0,01}, $c=${1:NUMERICAL:=-1,00:0,01}"
+      "$f(x)=${1:NUMERICAL:=-0,10:0,01}$x^4+${1:NUMERICAL:=0,00:0,01}$x^3+${1:NUMERICAL:=5,40:0,01}$x^2+${1:NUMERICAL:=0,00:0,01}$x+${1:NUMERICAL:=-5,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ zweiten Grades. Es gilt:<ul><li>Der Graph schneidet die $y$-Achse bei $y=5$.</li><li>Die Tangente an der Stelle $x=4$ hat die Gleichung $t(x)=8{,}2x-1{,}4$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~=\\( f(x)=ax^2+bx+c \\)~\\( f(x)=ax^2+b \\)~\\( f(x)=ax^2+bx \\)}",
+      "$f(x)=${1:NUMERICAL:=0,40:0,01}$x^2+${1:NUMERICAL:=5,00:0,01}$x+${1:NUMERICAL:=5,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $H(1\\mid 0)$ einen Hochpunkt.</li><li>$f$ hat bei $x=4$ eine Nullstelle.</li><li>Der Graph schneidet die $y$-Achse bei $y=-2$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
+      "$f(x)=${1:NUMERICAL:=0,50:0,01}$x^3+${1:NUMERICAL:=-3,00:0,01}$x^2+${1:NUMERICAL:=4,50:0,01}$x+${1:NUMERICAL:=-2,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ fünften Grades, deren Graph punktsymmetrisch zum Ursprung ist. Es gilt:<ul><li>$f$ hat die Extremstelle $x=-2$.</li><li>An der Stelle $x=0$ hat der Graph die Steigung $-5$.</li><li>Der Graph verläuft durch den Punkt $P(1\\mid -3{,}45)$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~\\( f(x)=ax^5+bx^4+cx^3+dx^2+ex+k \\)~=\\( f(x)=ax^5+bx^3+cx \\)~\\( f(x)=ax^5+bx^4+cx^2+d \\)}",
+      "$f(x)=${1:NUMERICAL:=-0,20:0,01}$x^5+${1:NUMERICAL:=0,00:0,01}$x^4+${1:NUMERICAL:=1,75:0,01}$x^3+${1:NUMERICAL:=0,00:0,01}$x^2+${1:NUMERICAL:=-5,00:0,01}$x+${1:NUMERICAL:=0,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $H(0\\mid 8)$ einen Hochpunkt.</li><li>Der Graph hat im Punkt $W(1\\mid 5)$ einen Wendepunkt.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
+      "$f(x)=${1:NUMERICAL:=1,50:0,01}$x^3+${1:NUMERICAL:=-4,50:0,01}$x^2+${1:NUMERICAL:=0,00:0,01}$x+${1:NUMERICAL:=8,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Es gilt:<ul><li>Der Graph verläuft durch den Punkt $P(1\\mid -3{,}25)$.</li><li>An der Stelle $x=-1$ hat der Graph die Steigung $-1$.</li><li>Der Graph schneidet die $y$-Achse bei $y=-4$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~\\( f(x)=ax^4+bx^3+cx^2+dx+e \\)~=\\( f(x)=ax^4+bx^2+c \\)~\\( f(x)=ax^4+bx^3+cx \\)}",
+      "$f(x)=${1:NUMERICAL:=-0,25:0,01}$x^4+${1:NUMERICAL:=0,00:0,01}$x^3+${1:NUMERICAL:=1,00:0,01}$x^2+${1:NUMERICAL:=0,00:0,01}$x+${1:NUMERICAL:=-4,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>Der Graph hat im Punkt $H(0\\mid -6)$ einen Hochpunkt.</li><li>Der Graph hat im Punkt $T(-1\\mid -7{,}5)$ einen Tiefpunkt.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
+      "$f(x)=${1:NUMERICAL:=-3,00:0,01}$x^3+${1:NUMERICAL:=-4,50:0,01}$x^2+${1:NUMERICAL:=0,00:0,01}$x+${1:NUMERICAL:=-6,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ dritten Grades. Es gilt:<ul><li>$f$ hat die Wendestelle $x=1$.</li><li>Die Tangente an der Stelle $x=1$ hat die Gleichung $t(x)=-3x-1$.</li><li>Der Graph schneidet die $y$-Achse bei $y=-0{,}6$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~=\\( f(x)=ax^3+bx^2+cx+d \\)~\\( f(x)=ax^3+bx \\)~\\( f(x)=ax^3+bx^2+c \\)}",
+      "$f(x)=${1:NUMERICAL:=-0,40:0,01}$x^3+${1:NUMERICAL:=1,20:0,01}$x^2+${1:NUMERICAL:=-4,20:0,01}$x+${1:NUMERICAL:=-0,60:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ fünften Grades, deren Graph punktsymmetrisch zum Ursprung ist. Es gilt:<ul><li>Der Graph hat im Punkt $W(-1\\mid 4{,}7)$ einen Wendepunkt.</li><li>An der Stelle $x=0$ hat der Graph die Steigung $-4$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~\\( f(x)=ax^5+bx^4+cx^3+dx^2+ex+k \\)~=\\( f(x)=ax^5+bx^3+cx \\)~\\( f(x)=ax^5+bx^4+cx^2+d \\)}",
+      "$f(x)=${1:NUMERICAL:=0,30:0,01}$x^5+${1:NUMERICAL:=0,00:0,01}$x^4+${1:NUMERICAL:=-1,00:0,01}$x^3+${1:NUMERICAL:=0,00:0,01}$x^2+${1:NUMERICAL:=-4,00:0,01}$x+${1:NUMERICAL:=0,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gesucht ist eine ganzrationale Funktion $f$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Es gilt:<ul><li>Der Graph hat im Punkt $H(2\\mid 10)$ einen Hochpunkt.</li><li>Der Graph verläuft durch den Punkt $P(3\\mid -15)$.</li></ul>",
+    "fragen": [
+      "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+      "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein."
+    ],
+    "antworten": [
+      "{1:MC:~\\( f(x)=ax^4+bx^3+cx^2+dx+e \\)~=\\( f(x)=ax^4+bx^2+c \\)~\\( f(x)=ax^4+bx^3+cx \\)}",
+      "$f(x)=${1:NUMERICAL:=-1,00:0,01}$x^4+${1:NUMERICAL:=0,00:0,01}$x^3+${1:NUMERICAL:=8,00:0,01}$x^2+${1:NUMERICAL:=0,00:0,01}$x+${1:NUMERICAL:=-6,00:0,01}"
     ]
   }
 ]

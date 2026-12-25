@@ -31,14 +31,26 @@
             "fehler": ["Unentscheidbaren dritten Ableitungstest fälschlich als Ausschluss verwendet", "Notwendige Wendebedingung fälschlich als Ausschluss verwendet", "Wendestelle ohne Grundlage an eine waagrechte Tangente gebunden"]
         },
         {
-            "frage": "Welche Nullstelle eines Polynoms führt typischerweise zu keinem Vorzeichenwechsel?",
-            "antworten": ["eine Nullstelle gerader Vielfachheit", "eine Nullstelle ungerader Vielfachheit", "jede einfache Nullstelle", "jede Nullstelle bei \\(x=0\\)"],
-            "fehler": ["Ungerade statt gerade Vielfachheit gewählt", "Einfache Nullstellen wechseln typischerweise das Vorzeichen", "Vorzeichenwechsel fälschlich von der Lage bei \\(0\\) abhängig gemacht"]
+            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=(x+1)^2(x-4)\\). Auf welchem größtmöglichen Intervall ist \\(f\\) rechtsgekrümmt?",
+            "antworten": ["\\((-\\infty;4]\\)", "\\([-1;4]\\)", "\\((-\\infty;-1]\\)", "\\([4;\\infty)\\)"],
+            "fehler": ["Intervall an der Nullstelle ohne Vorzeichenwechsel geteilt und nur den rechten Teil genannt", "Intervall an der Nullstelle ohne Vorzeichenwechsel beendet", "Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet"],
+            "vorlage": {
+                "frage": "Es gilt \\(f^{\\prime\\prime}(x)=(x+[[d]])^2(x-[[s]])\\). Auf welchem größtmöglichen Intervall ist \\(f\\) rechtsgekrümmt?",
+                "antworten": ["\\((-\\infty;[[s]]]\\)", "\\([-[[d]];[[s]]]\\)", "\\((-\\infty;-[[d]]]\\)", "\\([[[s]];\\infty)\\)"]
+            },
+            "varianten": [
+                {"d": "1", "s": "4"},
+                {"d": "2", "s": "3"},
+                {"d": "3", "s": "1"},
+                {"d": "4", "s": "2"},
+                {"d": "3", "s": "5"},
+                {"d": "2", "s": "5"}
+            ]
         },
         {
-            "frage": "Welche Nullstelle eines Polynoms führt typischerweise zu einem Vorzeichenwechsel?",
-            "antworten": ["eine Nullstelle ungerader Vielfachheit", "eine Nullstelle gerader Vielfachheit", "jede doppelte Nullstelle", "nur eine Nullstelle bei \\(x=0\\)"],
-            "fehler": ["Gerade statt ungerade Vielfachheit gewählt", "Doppelte Nullstellen wechseln typischerweise nicht das Vorzeichen", "Vorzeichenwechsel fälschlich auf die Stelle \\(0\\) beschränkt"]
+            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=(x-2)(x^2-4x+4)\\). Ist \\(x=2\\) eine Wendestelle?",
+            "antworten": ["Ja, weil \\(f^{\\prime\\prime}\\) dort das Vorzeichen wechselt.", "Ja, weil \\(f^{\\prime\\prime}(2)=0\\) gilt.", "Nein, weil \\(f^{\\prime\\prime\\prime}(2)=0\\) gilt.", "Nein, weil \\(x^2-4x+4\\) das Vorzeichen nicht wechselt."],
+            "fehler": ["Notwendige Bedingung als hinreichend angesehen", "Aus der dritten Ableitung mit Wert \\(0\\) fälschlich geschlossen, dass keine Wendestelle vorliegt", "Nur einen Faktor betrachtet und den Vorzeichenwechsel von \\(x-2\\) übersehen"]
         },
         {
             "frage": "Es gilt \\(f^{\\prime\\prime}(x)=x^2(x-2)\\). Welche Nullstelle ist eine Wendestelle?",
@@ -47,7 +59,7 @@
         },
         {
             "frage": "Links von \\(x_0\\) gilt \\(f^{\\prime\\prime}<0\\), rechts davon ebenfalls. Wie ändert sich die Krümmung?",
-            "antworten": ["Sie ändert sich nicht; der Graph bleibt rechtsgekrümmt.", "Sie wechselt von rechts- zu linksgekrümmt.", "Sie wechselt von links- zu rechtsgekrümmt.", "Sie ändert sich zu keiner Krümmung."],
+            "antworten": ["Sie ändert sich nicht; der Graph bleibt rechtsgekrümmt.", "Sie wechselt von rechts- zu linksgekrümmt.", "Sie wechselt von links- zu rechtsgekrümmt.", "Rechts von \\(x_0\\) ist der Graph nicht mehr gekrümmt."],
             "fehler": ["Gleichbleibend negatives Vorzeichen fälschlich als Wechsel zu positiver Krümmung gedeutet", "Negatives Vorzeichen links fälschlich als linksgekrümmt gedeutet", "Nullstelle der zweiten Ableitung fälschlich als dauerhaft fehlende Krümmung gedeutet"]
         }
     ]

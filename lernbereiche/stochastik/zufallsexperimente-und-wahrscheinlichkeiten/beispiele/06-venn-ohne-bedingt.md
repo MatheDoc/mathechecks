@@ -17,22 +17,20 @@ Das Rechteck $X$ zerfällt in vier Teilflächen:
 | in $B$, nicht in $A$ | $\overline{A}\cap B$ | ja |
 | außerhalb beider Kreise | $\overline{A}\cap\overline{B}$ | ja |
 
-Markiert ist alles außer der Überlappung, also das Gegenereignis von $A\cap B$. Nach de Morgan gilt $\overline{A\cap B}=\overline{A}\cup\overline{B}$: Markiert ist alles, was nicht in $A$ **oder** nicht in $B$ liegt. Die Fläche stellt also
+Markiert ist alles außer der Überlappung, also das Gegenereignis von $A\cap B$. Nach de Morgan gilt $\overline{A\cap B}=\overline{A}\cup\overline{B}$: Markiert ist alles, was nicht in $A$ **oder** nicht in $B$ liegt. Dargestellt ist also die Wahrscheinlichkeit
 
 $$
-P(\overline{A}\cup\overline{B})=1-P(A\cap B)
+P(\overline{A}\cup\overline{B})=1-P(A\cap B).
 $$
-
-dar.
 
 b)
 
 {% include venn.html markiert="a,b" %}
 
-Markiert sind $A\cap\overline{B}$ und $\overline{A}\cap B$: Genau eines der beiden Ereignisse tritt ein. Die Fläche stellt
+Markiert sind $A\cap\overline{B}$ und $\overline{A}\cap B$: Genau eines der beiden Ereignisse tritt ein. Dargestellt ist die Wahrscheinlichkeit
 
 $$
-P(A\cap\overline{B})+P(\overline{A}\cap B)=P(A\cup B)-P(A\cap B)
+P(A\cap\overline{B})+P(\overline{A}\cap B)=P(A\cup B)-P(A\cap B).
 $$
 
-dar: Von der Vereinigung $A\cup B$ wird die Überlappung $A\cap B$ abgezogen.
+Bei der zweiten Schreibweise wird von der Vereinigung $A\cup B$ die Überlappung $A\cap B$ abgezogen.

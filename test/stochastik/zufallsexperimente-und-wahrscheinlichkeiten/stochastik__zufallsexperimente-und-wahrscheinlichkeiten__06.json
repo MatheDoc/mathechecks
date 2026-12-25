@@ -11,9 +11,9 @@
             "fehler": ["Schnittmenge mit Vereinigung verwechselt", "Gesamten Kreis A statt nur Überlappung gewählt", "B-Teil außerhalb von A gewählt"]
         },
         {
-            "frage": "In einem Venn-Diagramm ist nur der Teil von \\(B\\) außerhalb von \\(A\\) markiert. Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(\\overline{A}\\cap B)\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cap\\overline{B})\\)", "\\(P(B)\\)"],
-            "fehler": ["Überlappung statt des B-Teils außerhalb von A gewählt", "Rollen von A und B vertauscht", "Gesamten Kreis B einschließlich Überlappung gewählt"]
+            "frage": "In einem Venn-Diagramm ist alles außer der Überlappung von \\(A\\) und \\(B\\) markiert. Welche Wahrscheinlichkeit ist dargestellt?",
+            "antworten": ["\\(P(\\overline{A}\\cup\\overline{B})\\)", "\\(P(\\overline{A}\\cap\\overline{B})\\)", "\\(P(A\\cup B)-P(A\\cap B)\\)", "\\(P(A\\cap B)\\)"],
+            "fehler": ["Nur die Fläche außerhalb beider Kreise gewählt", "Fläche außerhalb beider Kreise vergessen", "Nicht markierte statt markierter Fläche gewählt"]
         },
         {
             "frage": "In einem Venn-Diagramm sind beide Kreisflächen \\(A\\) und \\(B\\) vollständig markiert. Welche Wahrscheinlichkeit ist dargestellt?",
@@ -36,13 +36,13 @@
             "fehler": ["Rollen von A und B vertauscht", "Überlappung statt des A-Teils außerhalb von B gewählt", "Gesamten Kreis A einschließlich Überlappung gewählt"]
         },
         {
-            "frage": "In einem Venn-Diagramm ist die gesamte Kreisfläche von \\(A\\) markiert, einschließlich der Überlappung mit \\(B\\). Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(A)\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cap\\overline{B})\\)", "\\(P(A\\cup B)\\)"],
-            "fehler": ["Nur Überlappung betrachtet", "Nur den A-Teil außerhalb von B betrachtet", "Beide Kreisflächen statt nur A betrachtet"]
+            "frage": "In einem Venn-Diagramm ist alles markiert außer dem Teil von \\(B\\), der außerhalb von \\(A\\) liegt. Welche Wahrscheinlichkeit ist dargestellt?",
+            "antworten": ["\\(P(A\\cup\\overline{B})\\)", "\\(P(\\overline{A}\\cup B)\\)", "\\(P(\\overline{B})\\)", "\\(P(A)\\)"],
+            "fehler": ["Rollen von A und B vertauscht", "Überlappung vergessen, die auch markiert ist", "Fläche außerhalb beider Kreise vergessen"]
         },
         {
             "frage": "Was entspricht im Venn-Diagramm dem Flächeninhalt einer Ereignisfläche?",
-            "antworten": ["Der Wahrscheinlichkeit des Ereignisses", "Dem Ereignis selbst", "Der Wahrscheinlichkeit des Gegenereignisses", "Immer der Wahrscheinlichkeit \\(1\\)"],
+            "antworten": ["Die Wahrscheinlichkeit des Ereignisses", "Das Ereignis selbst", "Die Wahrscheinlichkeit des Gegenereignisses", "Immer die Wahrscheinlichkeit \\(1\\)"],
             "fehler": ["Fläche (Ereignis) und Flächeninhalt (Wahrscheinlichkeit) verwechselt", "Markierte und nicht markierte Fläche vertauscht", "Nur das ganze Rechteck hat den Inhalt 1"]
         },
         {

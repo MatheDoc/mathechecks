@@ -126,7 +126,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f^{\prime\prime}(x)=6x-12\). Welche Stelle erfüllt die notwendige Wendebedingung?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f^{\prime\prime}(x)=6x-12\). Welche Stelle erfüllt die notwendige Bedingung für Wendestellen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(1)=0\) und \(f^{\prime\prime\prime}(1)=-4\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(3)=0\) und \(f^{\prime\prime\prime}(3)=-4\). Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,15 +203,15 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei \(x=1\) liegt eine Wendestelle vor.</p>]]></text>
+      <text><![CDATA[<p>Bei \(x=3\) liegt eine Wendestelle vor.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=1\) liegt keine Wendestelle vor.</p>]]></text>
+      <text><![CDATA[<p>Bei \(x=3\) liegt keine Wendestelle vor.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Von \(f^{\prime\prime\prime}(1)&lt;0\) fälschlich auf das Fehlen einer Wendestelle geschlossen</p>]]></text>
+        <text><![CDATA[<p>Von \(f^{\prime\prime\prime}(3)&lt;0\) fälschlich auf das Fehlen einer Wendestelle geschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -338,7 +338,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Wendestelle \(x_0\) ist bestätigt. Wie erhältst du die y-Koordinate des Wendepunkts?</p>]]></text>
+      <text><![CDATA[<p>Eine Wendestelle \(x_0\) ist bestätigt. Wie erhältst du die \(y\)-Koordinate des Wendepunkts?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -370,7 +370,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_0\) in \(f'\) einsetzen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung statt y-Koordinate des Graphen berechnet</p>]]></text>
+        <text><![CDATA[<p>Steigung statt \(y\)-Koordinate des Graphen berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f^{\prime\prime}(x)=12x+6\). Welche Gleichung bestimmt den Wendestellenkandidaten?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f^{\prime\prime}(x)=12x^2-24x\). Welche Stellen erfüllen die notwendige Bedingung für Wendestellen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(12x+6=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x=0\) und \(x=2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(12x+6=1\)</p>]]></text>
+      <text><![CDATA[<p>nur \(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweite Ableitung auf \(1\) statt auf \(0\) gesetzt</p>]]></text>
+        <text><![CDATA[<p>Durch \(x\) geteilt und dabei die Lösung \(x=0\) verloren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(12x=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x=0\) und \(x=-2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term der zweiten Ableitung weggelassen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenfehler beim Auflösen des zweiten Faktors</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x=0\) und \(x=24\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Variablen Term der zweiten Ableitung weggelassen</p>]]></text>
+        <text><![CDATA[<p>Koeffizient von \(x\) als Nullstelle übernommen, ohne durch den Leitkoeffizienten zu teilen</p>]]></text>
       </feedback>
     </answer>
   </question>

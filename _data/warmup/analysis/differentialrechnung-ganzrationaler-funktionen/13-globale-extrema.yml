@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__differentialrechnung-ganzrationaler-funktionen__13
-abschluss: '<p>Im Training gibst du Stelle und Wert des globalen Maximums und Minimums an. Kandidaten: lokale Extremstellen im Inneren und die Ränder. Fehlt ein globales Extremum, weil $f$ gegen $\pm\infty$ läuft, trägst du die unbeschränkte Stelle und den Wert $\pm\infty$ ein, z. B. $x_{\min}=+\infty$, $y_{\min}=-\infty$.</p>'
+abschluss: '<p>Im Training gibst du Stelle und Wert des globalen Maximums und Minimums an. Kandidaten: lokale Extremstellen im Inneren und die Ränder. Existiert ein globales Extremum nicht, weil $f$ gegen $\infty$ oder $-\infty$ läuft, setzt du nur das Häkchen bei 🚫.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
@@ -64,7 +64,7 @@ karten:
           - 'Das globale Minimum ist $-5$ bei $x=-2$.'
         korrekt: 0
         hinweis: 'Für große $x$ ist $-x^2$ stark negativ.'
-        danach: '<p>Globales Maximum $4$ bei $x=1$. Ein globales Minimum gibt es nicht: Die Werte fallen nach rechts unter jede Grenze, im Training $x_{\min}=+\infty$, $y_{\min}=-\infty$.</p>'
+        danach: '<p>Globales Maximum $4$ bei $x=1$. Ein globales Minimum gibt es nicht: Die Werte fallen nach rechts unter jede Grenze.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────────
   - phase: mitmachen
@@ -104,4 +104,4 @@ karten:
           - 'Nichts.'
         korrekt: 0
         hinweis: 'Für $x\to\infty$ bestimmt $2x^3$ den Verlauf. Und $f(-2)=-8$ liegt über $-24$.'
-        danach: '<p>$f(x)\to\infty$ für $x\to\infty$, im Training $x_{\max}=+\infty$, $y_{\max}=+\infty$.</p>'
+        danach: '<p>$f(x)\to\infty$ für $x\to\infty$, das globale Maximum existiert also nicht.</p>'

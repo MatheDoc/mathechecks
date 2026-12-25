@@ -1,25 +1,40 @@
-"""Generator fuer Check 10 - Einfache Kruemmungsintervalle bestimmen."""
+"""Generator für Check 11 – Einfache Krümmungsintervalle bestimmen (Zahlenwahl: siehe kruemmung_shared)."""
 
 from __future__ import annotations
 
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import (
-    eingabe_gruppe,
-    interval_bound_analysis,
-    interval_bound_neg_inf,
-    interval_bound_pos_inf,
-    numerical_opt_none,
-)
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
     build_interval_input_note,
-    SimpleInflectionCurvatureCase,
-    build_inflection_function_intro,
-    interval_delimiters,
-    sample_simple_inflection_curvature_case,
 )
+from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.kruemmung_shared import (
+    Interval,
+    curvature_intervals,
+    has_short_coefficients,
+    interval_field,
+    sample_cubic,
+    sample_quartic,
+    shape,
+)
+from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import (
+    PolynomialCase,
+    polynomial_latex,
+)
+
+
+CUBIC_LEADING_SEQUENCE = (-0.5, 2.0, -0.1, 0.4, 1.0, -1.5, 0.2, -3.0, -0.25, 0.5)
+QUARTIC_LEADING_SEQUENCE = (0.5, -0.25, -1.0, 0.1, 1.5, -0.5, 0.25, -0.2, 1.0, -0.1)
+QUARTIC_KIND_SEQUENCE = (
+    "ausklammern", "pq", "pq", "pq", "wurzel", "pq", "ausklammern", "pq", "pq", "ausklammern",
+)
+
+# Kommen im Training nicht noch einmal vor: Musterbeispiel, Leitfunktion des Skripts, Warm-Up, Arbeitsblatt
+_VERGEBEN = {
+    (1.0, -3.0), (1.0, -6.0), (-1.0, 3.0), (1.0, -2.0, -12.0),
+    (0.05, -0.8, 3.6), (0.1, 0.4, -1.8), (-0.25, 1.0, 4.5),
+}
 
 
 class KruemmungsintervalleGenerator(TaskGenerator):
@@ -28,97 +43,50 @@ class KruemmungsintervalleGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
-        used: set[tuple[float, ...]] = set()
+        used: set[tuple[float, ...]] = set(_VERGEBEN)
 
-        for degree in _balanced_degrees(count):
-            for _ in range(900):
-                case = sample_simple_inflection_curvature_case(rng, degree=degree)
-                if case.signature() in used:
+        for number in range(count):
+            index = number // 2
+            for _ in range(5000):
+                if number % 2 == 0:
+                    # Jede dritte Aufgabe hat eine Grenze auf ,5
+                    a_value = CUBIC_LEADING_SEQUENCE[index % len(CUBIC_LEADING_SEQUENCE)]
+                    sample = sample_cubic(rng, a_value, half=index % 3 == 1)
+                else:
+                    a_value = QUARTIC_LEADING_SEQUENCE[index % len(QUARTIC_LEADING_SEQUENCE)]
+                    kind = QUARTIC_KIND_SEQUENCE[index % len(QUARTIC_KIND_SEQUENCE)]
+                    sample = sample_quartic(rng, a_value, kind, half=index % 5 == 2)
+                if sample is None:
                     continue
-                used.add(case.signature())
-                tasks.append(_build_task(case))
+                case, xs = sample
+                if shape(case) in used or not has_short_coefficients(case):
+                    continue
+                used.add(shape(case))
+                tasks.append(_build_task(case, xs))
                 break
             else:
-                raise ValueError("Konnte nicht genug einfache Kruemmungs-Aufgaben erzeugen.")
+                raise ValueError("Konnte nicht genug einfache Krümmungs-Aufgaben erzeugen.")
 
         return tasks
 
 
-def _balanced_degrees(count: int) -> list[int]:
-    return [3 if index % 2 == 0 else 4 for index in range(count)]
-
-
-def _build_task(case: SimpleInflectionCurvatureCase) -> Task:
+def _build_task(case: PolynomialCase, xs: tuple[float, ...]) -> Task:
+    left_curved, right_curved = curvature_intervals(case, xs)
     return Task(
-        einleitung=build_inflection_function_intro(case) + " " + build_interval_input_note() + " Bestimme",
+        einleitung=(
+            f"Gegeben ist die Funktion $$ {polynomial_latex(case)}. $$ "
+            "Gib möglichst große Intervalle von links nach rechts an. "
+            "Nicht immer werden alle Felder gebraucht. "
+            f"{build_interval_input_note()} Bestimme"
+        ),
         fragen=[
             "die Intervalle, in denen $f$ linksgekrümmt bzw. konvex ist.",
             "die Intervalle, in denen $f$ rechtsgekrümmt bzw. konkav ist.",
         ],
-        antworten=[
-            _interval_slot_answer(case.left_curved_intervals),
-            _interval_slot_answer(case.right_curved_intervals),
-        ],
+        antworten=[_two_interval_fields(left_curved), _two_interval_fields(right_curved)],
     )
 
 
-def _interval_slot_answer(intervals: tuple[tuple[float | None, float | None], ...]) -> str:
-    entries: list[str] = []
-    sorted_intervals = tuple(intervals)
-    for index in range(2):
-        label = index + 1
-        interval_bounds = sorted_intervals[index] if index < len(sorted_intervals) else None
-        entries.append(eingabe_gruppe(_single_interval_answer(label, interval_bounds)))
-    return " <br> ".join(entries)
-
-
-def _single_interval_answer(
-    label: int,
-    interval_bounds: tuple[float | None, float | None] | None,
-) -> str:
-    if interval_bounds is None:
-        return (
-            f"$I_{label}=($"
-            f"{numerical_opt_none()}"
-            f"$; $"
-            f"{numerical_opt_none()}"
-            f"$)$"
-        )
-
-    left, right = interval_bounds
-    left_bracket, right_bracket = interval_delimiters(left, right)
-
-    if left is None and right is None:
-        return (
-            f"$I_{label}=($"
-            f"{interval_bound_neg_inf()}"
-            f"$; $"
-            f"{interval_bound_pos_inf()}"
-            f"$)$"
-        )
-
-    if left is None:
-        return (
-            f"$I_{label}=($"
-            f"{interval_bound_neg_inf()}"
-            f"$; $"
-            f"{interval_bound_analysis(right)}"
-            f"${right_bracket}$"
-        )
-
-    if right is None:
-        return (
-            f"$I_{label}={left_bracket}$"
-            f"{interval_bound_analysis(left)}"
-            f"$; $"
-            f"{interval_bound_pos_inf()}"
-            f"$)$"
-        )
-
-    return (
-        f"$I_{label}={left_bracket}$"
-        f"{interval_bound_analysis(left)}"
-        f"$; $"
-        f"{interval_bound_analysis(right)}"
-        f"${right_bracket}$"
-    )
+def _two_interval_fields(intervals: tuple[Interval, ...]) -> str:
+    padded = (*intervals, None)[:2]
+    return " <br> ".join(interval_field(interval, name=f"I_{label}") for label, interval in enumerate(padded, start=1))

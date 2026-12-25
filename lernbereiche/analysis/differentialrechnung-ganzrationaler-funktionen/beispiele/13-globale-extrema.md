@@ -13,11 +13,11 @@ Bestimme die globalen Extremwerte der Funktion $f(x)=-x^2+2x+3$ auf dem Interval
     x &= 1
     \end{aligned}$$
 
-- Randpunkt und inneren Kandidaten auswerten
+- Funktionswerte am Rand und beim inneren Kandidaten berechnen
 
     $$\begin{aligned}
     f(-2) &= -(-2)^2+2\cdot(-2)+3 = -4-4+3 = -5 \\
-    f(1) &= -(1)^2+2\cdot 1+3 = -1+2+3 = 4
+    f(1) &= -1^2+2\cdot 1+3 = -1+2+3 = 4
     \end{aligned}$$
 
 - Verhalten am unendlichen Rand prüfen
@@ -26,12 +26,10 @@ Bestimme die globalen Extremwerte der Funktion $f(x)=-x^2+2x+3$ auf dem Interval
 
     $$f(x)\to -\infty.$$
 
-    Das bedeutet: Die Funktion wird nach rechts immer kleiner. Es gibt also keinen kleinsten Funktionswert.
+    Das bedeutet: Die Funktionswerte fallen unter jede Grenze. Es gibt also keinen kleinsten Funktionswert.
 
 - Ergebnis
 
-    Der **globale Hochpunkt** liegt bei
-
-    $$H(1\mid 4).$$
+    Das **globale Maximum** ist $4$ an der Stelle $x=1$.
 
     Ein **globales Minimum** gibt es auf $D=[-2;\infty)$ nicht.

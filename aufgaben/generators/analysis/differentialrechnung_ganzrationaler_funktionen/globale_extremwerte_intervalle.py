@@ -1,94 +1,69 @@
-"""Generator fuer Check 12 - Globale Extremwerte auf Intervallen."""
+"""Generator für Check 13 – Globale Extremwerte auf Intervallen (Aufbau und Zahlenwahl: globale_extrema_shared)."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from itertools import combinations
 import random
 
-from aufgaben.core.latex import fmt
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import (
-    analysis_bound_analysis,
-    analysis_bound_neg_inf,
-    analysis_bound_pos_inf,
-)
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
-    _fits_bounds,
-    _normalize_function_scale,
-    _required_decimals,
-    _rounded_value,
-    interval_delimiters,
-    sample_simple_extrem_monotonicity_case,
+from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.globale_extrema_shared import (
+    Domain,
+    Extremum,
+    Plan,
+    analyze,
+    build_polynomial,
+    derivative_factors,
+    extremum_answer,
+    factored_text,
+    is_handy,
+    matches,
+    monic,
+    sample_domain,
 )
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import (
     PolynomialCase,
-    integrate_polynomial,
-    multiply_polynomials,
     polynomial_latex,
-    scale_polynomial,
 )
 
 
-_DOMAIN_VARIANTS = ("finite", "left_unbounded", "right_unbounded", "all_reals")
-_NON_ALL_REAL_DEGREES = (2, 3, 4)
-_QUARTIC_ROOT_VALUES = tuple(float(value) for value in range(-4, 5))
-_QUARTIC_SCALES = (-1.0, -0.5, 0.5, 1.0)
-_Y_SHIFTS = tuple(float(value) for value in range(-6, 7))
-_FINITE_ENDPOINT_VALUES = tuple(value / 2.0 for value in range(-14, 15))
-_ENDPOINT_OFFSETS = (-3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0)
-_MIN_ROOT_GAP = 1.5
-_MIN_DOMAIN_WIDTH = 1.5
-_MAX_DOMAIN_WIDTH = 10.0
+PLANS = (
+    Plan("linear", -0.5, "endlich", "innen", "rand"),
+    Plan("pq", 0.5, "endlich", "rand", "innen", outside=1),
+    Plan("x", 0.25, "rechts_offen", "unendlich", "innen"),
+    Plan("pq", -0.2, "endlich", "innen", "innen"),
+    Plan("linear", 1.5, "links_offen", "unendlich", "rand", outside=1),
+    Plan("ausklammern", 2.0, "endlich", "rand", "rand", outside=2),
+    Plan("drei", -0.25, "endlich", "innen", "rand", outside=1),
+    Plan("pq", 0.1, "links_offen", "innen", "unendlich"),
+    Plan("linear", -0.4, "rechts_offen", "innen", "unendlich"),
+    Plan("wurzel", -1.0, "endlich", "rand", "rand"),
+    Plan("x2", 0.5, "endlich", "rand", "innen"),
+    Plan("pq", 0.4, "alles", "unendlich", "unendlich"),
+    Plan("linear", 0.2, "endlich", "rand", "rand", outside=1),
+    Plan("pq", -1.5, "rechts_offen", "innen", "unendlich", outside=1),
+    Plan("x", -0.1, "links_offen", "innen", "unendlich", outside=1),
+    Plan("ausklammern", -0.25, "endlich", "innen", "rand", outside=1),
+    Plan("pq", 1.0, "rechts_offen", "unendlich", "rand"),
+    Plan("rest", 0.5, "links_offen", "unendlich", "innen"),
+    Plan("x", -0.2, "alles", "innen", "unendlich"),
+    Plan("doppelt", -0.5, "endlich", "innen", "rand"),
+)
+MAX_COEFFICIENT = 60.0
+MAX_VALUE = 150.0
 
-
-@dataclass(frozen=True)
-class _DomainSpec:
-    left: float | None
-    right: float | None
-
-    def latex(self) -> str:
-        left_text = r"-\infty" if self.left is None else fmt(self.left)
-        right_text = r"\infty" if self.right is None else fmt(self.right)
-        left_bracket, right_bracket = interval_delimiters(self.left, self.right)
-        return f"{left_bracket}{left_text}; {right_text}{right_bracket}"
-
-    def signature(self) -> tuple[float | str, float | str]:
-        left = "NEG_INF" if self.left is None else round(float(self.left), 4)
-        right = "POS_INF" if self.right is None else round(float(self.right), 4)
-        return (left, right)
-
-
-@dataclass(frozen=True)
-class _BasePolynomialCase:
-    function_case: PolynomialCase
-    critical_points: tuple[float, ...]
-
-
-@dataclass(frozen=True)
-class _ExtremumCandidate:
-    location: float | str
-    value: float | str
-    source: str
-
-
-@dataclass(frozen=True)
-class GlobalExtremaIntervalCase:
-    function_case: PolynomialCase
-    domain: _DomainSpec
-    global_max: _ExtremumCandidate
-    global_min: _ExtremumCandidate
-
-    def signature(self) -> tuple[object, ...]:
-        return (
-            *self.function_case.signature(),
-            *self.domain.signature(),
-            self.global_max.location,
-            self.global_max.value,
-            self.global_min.location,
-            self.global_min.value,
-        )
+# Kommen im Training nicht noch einmal vor (Term ohne Konstante, durch den Leitkoeffizienten geteilt):
+# Musterbeispiel, Leitfunktion des Skripts, Warm-Up, Arbeitsblatt
+_VERGEBEN = {
+    (1.0, -2.0),
+    (1.0, -6.0, 9.0),
+    (1.0, -4.5, 0.0),
+    (1.0, -1.5, -6.0),
+    (1.0, -6.0),
+    (1.0, -10.5, 30.0),
+    (1.0, -3.0, -24.0),
+    (1.0, -4.5, -12.0),
+    (1.0, 0.0, -8.0, 0.0),
+}
 
 
 class GlobaleExtremwerteIntervalleGenerator(TaskGenerator):
@@ -97,304 +72,61 @@ class GlobaleExtremwerteIntervalleGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
-        used: set[tuple[object, ...]] = set()
+        used: set[tuple[float, ...]] = set(_VERGEBEN)
 
-        for degree, variant in _balanced_specs(count, rng):
-            for _ in range(1200):
-                case = sample_global_extrema_interval_case(rng, degree=degree, domain_variant=variant)
-                if case.signature() in used:
+        for number in range(count):
+            plan = PLANS[number % len(PLANS)]
+            for _ in range(20000):
+                sample = _sample(rng, plan)
+                if sample is None or monic(sample[0])[:-1] in used:
                     continue
-                used.add(case.signature())
-                tasks.append(_build_task(case))
+                used.add(monic(sample[0])[:-1])
+                tasks.append(_build_task(*sample))
                 break
             else:
-                raise ValueError("Konnte nicht genug Aufgaben zu globalen Extremwerten erzeugen.")
+                raise ValueError(f"Konnte keine Aufgabe zu globalen Extremwerten erzeugen: {plan}")
 
         return tasks
 
 
-def _balanced_specs(count: int, rng: random.Random) -> list[tuple[int, str]]:
-    variants = [_DOMAIN_VARIANTS[index % len(_DOMAIN_VARIANTS)] for index in range(count)]
-    rng.shuffle(variants)
-
-    specs: list[tuple[int, str]] = []
-    degree_index = 0
-    for variant in variants:
-        if variant == "all_reals":
-            specs.append((3, variant))
-            continue
-        degree = _NON_ALL_REAL_DEGREES[degree_index % len(_NON_ALL_REAL_DEGREES)]
-        degree_index += 1
-        specs.append((degree, variant))
-
-    return specs
-
-
-def sample_global_extrema_interval_case(
-    rng: random.Random,
-    *,
-    degree: int,
-    domain_variant: str,
-) -> GlobalExtremaIntervalCase:
-    for _ in range(600):
-        base_case = _sample_base_polynomial_case(rng, degree=degree)
-        domains = _candidate_domains(base_case.critical_points, domain_variant=domain_variant)
-        if not domains:
-            continue
-        rng.shuffle(domains)
-
-        for domain in domains:
-            max_candidate, min_candidate = _analyze_global_extrema(
-                base_case.function_case,
-                base_case.critical_points,
-                domain,
-            )
-            if max_candidate is None or min_candidate is None:
-                continue
-            if not _outputs_are_clean(max_candidate, min_candidate):
-                continue
-            return GlobalExtremaIntervalCase(
-                function_case=base_case.function_case,
-                domain=domain,
-                global_max=max_candidate,
-                global_min=min_candidate,
-            )
-
-    raise ValueError("Konnte keinen geeigneten Fall fuer globale Extremwerte erzeugen.")
-
-
-def _sample_base_polynomial_case(rng: random.Random, *, degree: int) -> _BasePolynomialCase:
-    if degree in (2, 3):
-        case = sample_simple_extrem_monotonicity_case(rng, degree=degree)
-        return _BasePolynomialCase(
-            function_case=case.function_case,
-            critical_points=tuple(sorted(case.candidate_xs)),
-        )
-    if degree == 4:
-        return _sample_quartic_base_case(rng)
-    raise ValueError("Nur Grade 2, 3 und 4 werden fuer globale Extremwerte unterstuetzt.")
-
-
-def _sample_quartic_base_case(rng: random.Random) -> _BasePolynomialCase:
-    for _ in range(900):
-        roots = sorted(float(value) for value in rng.sample(_QUARTIC_ROOT_VALUES, 3))
-        if roots[1] - roots[0] < _MIN_ROOT_GAP or roots[2] - roots[1] < _MIN_ROOT_GAP:
-            continue
-
-        scale = float(rng.choice(_QUARTIC_SCALES))
-        y_shift = float(rng.choice(_Y_SHIFTS))
-        derivative_case = PolynomialCase(
-            scale_polynomial(
-                multiply_polynomials((1.0, -roots[0]), (1.0, -roots[1]), (1.0, -roots[2])),
-                scale,
-            )
-        )
-        function_case = integrate_polynomial(derivative_case, constant=y_shift)
-
-        try:
-            function_case, derivative_case = _normalize_function_scale(
-                function_case,
-                derivative_case,
-                tuple(roots),
-                preferred_decimal_targets=(0, 1),
-            )
-        except ValueError:
-            continue
-
-        if not _fits_bounds(function_case, derivative_case, tuple(roots)):
-            continue
-
-        second_derivative = function_case.derivative(2)
-        if any(abs(second_derivative.evaluate(root)) < 1e-9 for root in roots):
-            continue
-
-        return _BasePolynomialCase(
-            function_case=function_case,
-            critical_points=tuple(_rounded_value(root) for root in roots),
-        )
-
-    raise ValueError("Konnte keinen quartischen Grundfall fuer globale Extremwerte erzeugen.")
-
-
-def _candidate_domains(
-    critical_points: tuple[float, ...],
-    *,
-    domain_variant: str,
-) -> list[_DomainSpec]:
-    if domain_variant == "all_reals":
-        return [_DomainSpec(left=None, right=None)]
-
-    endpoint_pool = _endpoint_pool(critical_points)
-    if domain_variant == "finite":
-        return [
-            _DomainSpec(left=left, right=right)
-            for left, right in combinations(endpoint_pool, 2)
-            if _MIN_DOMAIN_WIDTH <= right - left <= _MAX_DOMAIN_WIDTH
-        ]
-    if domain_variant == "left_unbounded":
-        return [_DomainSpec(left=None, right=right) for right in endpoint_pool]
-    if domain_variant == "right_unbounded":
-        return [_DomainSpec(left=left, right=None) for left in endpoint_pool]
-    raise ValueError(f"Unbekannte Definitionsbereichsvariante: {domain_variant}")
-
-
-def _endpoint_pool(critical_points: tuple[float, ...]) -> tuple[float, ...]:
-    candidates = set(_FINITE_ENDPOINT_VALUES)
-    for point in critical_points:
-        for offset in _ENDPOINT_OFFSETS:
-            candidates.add(round(point + offset, 4))
-
-    return tuple(
-        sorted(
-            value
-            for value in candidates
-            if -7.0 <= value <= 7.0 and all(abs(value - point) >= 0.4 for point in critical_points)
-        )
-    )
-
-
-def _analyze_global_extrema(
-    function_case: PolynomialCase,
-    critical_points: tuple[float, ...],
-    domain: _DomainSpec,
-) -> tuple[_ExtremumCandidate | None, _ExtremumCandidate | None]:
-    candidates: list[_ExtremumCandidate] = []
-
-    for point in critical_points:
-        if _point_in_domain(point, domain):
-            candidates.append(
-                _ExtremumCandidate(
-                    location=_rounded_value(point),
-                    value=_rounded_value(function_case.evaluate(point)),
-                    source="interior",
-                )
-            )
-
-    if domain.left is None:
-        candidates.append(
-            _ExtremumCandidate(location="NEG_INF", value=_limit_at_neg_inf(function_case), source="neg_inf")
-        )
-    else:
-        candidates.append(
-            _ExtremumCandidate(
-                location=_rounded_value(domain.left),
-                value=_rounded_value(function_case.evaluate(domain.left)),
-                source="left_boundary",
-            )
-        )
-
-    if domain.right is None:
-        candidates.append(
-            _ExtremumCandidate(location="POS_INF", value=_limit_at_pos_inf(function_case), source="pos_inf")
-        )
-    else:
-        candidates.append(
-            _ExtremumCandidate(
-                location=_rounded_value(domain.right),
-                value=_rounded_value(function_case.evaluate(domain.right)),
-                source="right_boundary",
-            )
-        )
-
-    max_candidate = _unique_best_candidate(candidates, pick_max=True)
-    min_candidate = _unique_best_candidate(candidates, pick_max=False)
-    return max_candidate, min_candidate
-
-
-def _point_in_domain(point: float, domain: _DomainSpec) -> bool:
-    if domain.left is not None and point <= domain.left:
-        return False
-    if domain.right is not None and point >= domain.right:
-        return False
-    return True
-
-
-def _limit_at_pos_inf(function_case: PolynomialCase) -> str:
-    return "POS_INF" if function_case.coeffs[0] > 0 else "NEG_INF"
-
-
-def _limit_at_neg_inf(function_case: PolynomialCase) -> str:
-    if function_case.degree % 2 == 0:
-        return "POS_INF" if function_case.coeffs[0] > 0 else "NEG_INF"
-    return "NEG_INF" if function_case.coeffs[0] > 0 else "POS_INF"
-
-
-def _unique_best_candidate(
-    candidates: list[_ExtremumCandidate],
-    *,
-    pick_max: bool,
-) -> _ExtremumCandidate | None:
-    ordered = sorted(candidates, key=lambda candidate: _extended_sort_key(candidate.value), reverse=pick_max)
-    if not ordered:
+def _sample(
+    rng: random.Random, plan: Plan
+) -> tuple[PolynomialCase, str | None, Domain, tuple[Extremum, Extremum]] | None:
+    drawn = derivative_factors(rng, plan.kind)
+    if drawn is None:
         return None
-    if len(ordered) > 1 and _same_extended_value(ordered[0].value, ordered[1].value):
+    factors, solutions = drawn
+    domain = sample_domain(rng, plan, solutions)
+    if domain is None:
         return None
-    return ordered[0]
+    degree = sum(len(factor) - 1 for factor in factors) + 1
+    scale = round(plan.a_value * degree, 6)
+    case = build_polynomial(rng, scale, factors)
+    if not is_handy(case, maximum=MAX_COEFFICIENT):
+        return None
+    extrema = analyze(case, solutions, domain, max_value=MAX_VALUE)
+    if extrema is None or not matches(plan, extrema):
+        return None
+    return case, factored_text(plan.kind, scale, factors), domain, extrema
 
 
-def _extended_sort_key(value: float | str) -> tuple[int, float]:
-    if value == "NEG_INF":
-        return (-1, 0.0)
-    if value == "POS_INF":
-        return (1, 0.0)
-    return (0, float(value))
-
-
-def _same_extended_value(left: float | str, right: float | str) -> bool:
-    if isinstance(left, str) or isinstance(right, str):
-        return left == right
-    return abs(float(left) - float(right)) < 1e-9
-
-
-def _outputs_are_clean(max_candidate: _ExtremumCandidate, min_candidate: _ExtremumCandidate) -> bool:
-    return all(
-        _is_clean_output_value(value)
-        for value in (
-            max_candidate.location,
-            max_candidate.value,
-            min_candidate.location,
-            min_candidate.value,
-        )
-    )
-
-
-def _is_clean_output_value(value: float | str) -> bool:
-    if isinstance(value, str):
-        return True
-    return _required_decimals(float(value), max_decimals=2) is not None
-
-
-def _build_task(case: GlobalExtremaIntervalCase) -> Task:
-    intro = (
-        f"Gegeben ist die Funktion $$ {polynomial_latex(case.function_case, name='f')} $$ "
-        f"mit Definitionsbereich $D={case.domain.latex()}$. "
-        "Falls der Definitionsbereich endliche Randpunkte hat, sind diese enthalten und werden daher mit eckigen Klammern notiert. "
-        "Für unbeschränkte Stellen oder Werte trägst du $-\\infty$ bzw. $+\\infty$ ein, "
-        "zum Beispiel als '-inf' bzw. '+inf'. "
-        "Bestimme"
-    )
+def _build_task(
+    case: PolynomialCase, derivative_text: str | None, domain: Domain, extrema: tuple[Extremum, Extremum]
+) -> Task:
+    function_text = f"Gegeben ist die Funktion $$ {polynomial_latex(case)} $$ "
+    if derivative_text:
+        function_text += f"mit der Ableitung $$ f'(x)={derivative_text} $$ "
     return Task(
-        einleitung=intro,
+        einleitung=(
+            f"{function_text}{'und' if derivative_text else 'mit'} dem Definitionsbereich $D={domain.latex()}$. "
+            "Bestimme"
+        ),
         fragen=[
-            "an welcher Stelle das globale Maximum liegt und welchen Wert das globale Maximum hat.",
-            "an welcher Stelle das globale Minimum liegt und welchen Wert das globale Minimum hat.",
+            "die Stelle und den Wert des globalen Maximums.",
+            "die Stelle und den Wert des globalen Minimums.",
         ],
         antworten=[
-            _extremum_answer(case.global_max, kind="max"),
-            _extremum_answer(case.global_min, kind="min"),
+            extremum_answer(extrema[0], kind="max", value_name="y"),
+            extremum_answer(extrema[1], kind="min", value_name="y"),
         ],
     )
-
-
-def _extremum_answer(candidate: _ExtremumCandidate, *, kind: str) -> str:
-    x_placeholder = _analysis_bound_placeholder(candidate.location)
-    y_placeholder = _analysis_bound_placeholder(candidate.value)
-    return f"$x_{{\\{kind}}}=${x_placeholder} $\\quad y_{{\\{kind}}}=${y_placeholder}"
-
-
-def _analysis_bound_placeholder(value: float | str) -> str:
-    if value == "NEG_INF":
-        return analysis_bound_neg_inf()
-    if value == "POS_INF":
-        return analysis_bound_pos_inf()
-    return analysis_bound_analysis(float(value))

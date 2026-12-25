@@ -115,9 +115,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f^{\prime\prime}(x)=1\)</p>]]></text>
+      <text><![CDATA[<p>\(f^{\prime\prime\prime}(x)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweite Ableitung auf \(1\) statt auf \(0\) gesetzt</p>]]></text>
+        <text><![CDATA[<p>Eine Ableitung zu weit gegangen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -162,15 +162,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur die Stelle \(x=0\)</p>]]></text>
+      <text><![CDATA[<p>nur der rechte Rand \(b\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randprüfung fälschlich auf \(x=0\) beschränkt</p>]]></text>
+        <text><![CDATA[<p>Linken Rand als Kandidaten übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>alle Stellen mit \(f'(x)=0\) außerhalb des Intervalls</p>]]></text>
+      <text><![CDATA[<p>alle Stellen mit \(f'(x)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stellen außerhalb des betrachteten Intervalls einbezogen</p>]]></text>
+        <text><![CDATA[<p>Extremstellen von \(f\) statt von \(f'\) einbezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -221,7 +221,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur die x-Koordinaten der Kandidaten</p>]]></text>
+      <text><![CDATA[<p>nur die \(x\)-Koordinaten der Kandidaten</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Lage der Kandidaten statt ihrer Steigungswerte verglichen</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(x)=3x^2-6x\) auf \([0;3]\). Wo ist die Steigung global maximal?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(x)=x^2-4x\) auf \([0;5]\). Wo ist die Steigung global maximal?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,13 +256,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(x=3\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=1\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inneres Minimum von \(f'\) mit dem Maximum verwechselt</p>]]></text>
       </feedback>
@@ -270,11 +270,11 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>bei \(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert \(0\) statt des größeren Randwerts \(9\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Randwert \(0\) statt des größeren Randwerts \(5\) gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle von \(f'\) ohne Vergleich als Maximum gewählt</p>]]></text>
       </feedback>
@@ -285,7 +285,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(x)=3x^2-6x\) auf \([0;3]\). Wo ist die Steigung global minimal?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(x)=x^2-6x\) auf \([0;8]\). Wo ist die Steigung global minimal?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,13 +309,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(x=1\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=3\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=8\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Globales Maximum von \(f'\) mit dem Minimum verwechselt</p>]]></text>
       </feedback>
@@ -323,11 +323,11 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>bei \(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert \(0\) statt des kleineren Werts \(-3\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Randwert \(0\) statt des kleineren Werts \(-9\) gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=6\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle von \(f'\) ohne Vergleich als Minimum gewählt</p>]]></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(x)=-x+4\) auf \([1;3]\). Wo ist die Steigung global minimal?</p>]]></text>
+      <text><![CDATA[<p>Der Graph von \(f\) hat bei \(x=2\) einen Hochpunkt. Welche Steigung hat er dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(x=3\)</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=1\)</p>]]></text>
+      <text><![CDATA[<p>die größte Steigung im Intervall</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größeren linken Randwert statt des kleineren rechten Randwerts gewählt</p>]]></text>
+        <text><![CDATA[<p>Größten Funktionswert mit größter Steigung verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
+      <text><![CDATA[<p>\(f(2)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Intervallmitte ohne Wertevergleich gewählt</p>]]></text>
+        <text><![CDATA[<p>Funktionswert statt Steigung angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=4\)</p>]]></text>
+      <text><![CDATA[<p>eine negative Steigung</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle von \(f'\) außerhalb des Intervalls gewählt</p>]]></text>
+        <text><![CDATA[<p>Steigung im Hochpunkt mit der Steigung rechts davon verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -486,9 +486,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur außerhalb des Intervalls</p>]]></text>
+      <text><![CDATA[<p>nur an Stellen mit \(f'(x)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Betrachtung fälschlich auf Stellen außerhalb des Intervalls verlagert</p>]]></text>
+        <text><![CDATA[<p>Extremstellen von \(f\) statt von \(f'\) gesucht</p>]]></text>
       </feedback>
     </answer>
   </question>

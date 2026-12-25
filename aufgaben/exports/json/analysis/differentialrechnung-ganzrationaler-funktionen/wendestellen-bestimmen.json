@@ -1,302 +1,302 @@
 [
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3-6x^2-16x. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}5x^3+4{,}5x^2+x-4. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=16,00:0,01}$ \\big) $</span>",
+      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=3,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=20,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^4-2x^3-12x^2+5x+4. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
+      "den Wendepunkt mit maximaler Steigung.",
+      "den Wendepunkt mit minimaler Steigung."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-36,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=36,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-10,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-34,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-2x^3-9x^2+3x+9. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
+      "den Wendepunkt mit maximaler Steigung.",
+      "den Wendepunkt mit minimaler Steigung."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-1,50:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-12,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-1,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-9,00:0,01}$ \\big) $</span>",
       "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^4+4x^3+6x-4. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}5x^4-x^3-6. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-24,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=24,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-32,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\big) $</span>"
+      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=6,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-6,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,50:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3+6x^2+20x-20. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}1x^3-1{,}5x^2-3x-4. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=36,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
+      "$ x_1 = ${1:NUMERICAL_OPT:=5,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=0,60:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=5,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-44,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^4-2x^3+12x^2-20x-24. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}25x^4+1{,}5x^3+3x^2-x+8. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=36,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=-36,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-35,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=64,00:0,01}$ \\big) $</span>"
+      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=-1,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=3,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=14,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=10,75:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3+5x-3. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3+9x^2-3x+1. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
-      "den Wendepunkt mit maximaler Steigung.",
-      "den Wendepunkt mit minimaler Steigung."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^4-4x^3-18x^2+20x+4. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
-      "den Wendepunkt mit maximaler Steigung.",
-      "den Wendepunkt mit minimaler Steigung."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=3,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-48,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=48,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-29,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-125,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3+9x^2+4x+12. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
       "$ x_1 = ${1:NUMERICAL_OPT:=3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=78,00:0,01}$ \\big) $</span>",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=46,00:0,01}$ \\big) $</span>",
       "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^4+4x^3-6x+6. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}1x^4+0{,}6x^2-8x+3. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=24,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=-24,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=10,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,00:0,01}$ \\big) $</span>"
+      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=2,40:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=-2,40:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-4,50:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=11,50:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3-9x^2+4x. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}4x^3-1{,}8x^2+2x-4. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-66,00:0,01}$ \\big) $</span>",
+      "$ x_1 = ${1:NUMERICAL_OPT:=-1,50:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-2,40:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-1,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-9,70:0,01}$ \\big) $</span>",
       "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^4-2x^3+12x^2-20. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^4-10x^3-24x^2+5x-8. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=36,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=-36,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-11,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=28,00:0,01}$ \\big) $</span>"
+      "$ x_1 = ${1:NUMERICAL_OPT:=-4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=-1,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=36,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=-36,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-28,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-28,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3-6x^2-3x+3. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=1{,}5x^3+4{,}5x^2-9x-3. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
-      "den Wendepunkt mit maximaler Steigung.",
-      "den Wendepunkt mit minimaler Steigung."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-7,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^4-4x^3+12x+2. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
-      "den Wendepunkt mit maximaler Steigung.",
-      "den Wendepunkt mit minimaler Steigung."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=24,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=-24,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=2,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-6,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3+6x^2-8x+24. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
-      "den Wendepunkt mit maximaler Steigung.",
-      "den Wendepunkt mit minimaler Steigung."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=24,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^4+4x^3-18x^2-4x+6. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
-      "den Wendepunkt mit maximaler Steigung.",
-      "den Wendepunkt mit minimaler Steigung."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-48,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=48,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-171,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-11,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3-9x^2+x+5. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
-      "den Wendepunkt mit maximaler Steigung.",
-      "den Wendepunkt mit minimaler Steigung."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-52,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^4-4x^3+12x+6. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
-      "den Wendepunkt mit maximaler Steigung.",
-      "den Wendepunkt mit minimaler Steigung."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=24,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=-24,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^3+3x^2+20x+16. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
       "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=6,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=9,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
       "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\big) $</span>"
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=9,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^4-8x^3-18x^2-6x-6. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}5x^4-5x^3+12x^2+2x-7. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=-1,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=24,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=-24,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-11,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-15,00:0,01}$ \\big) $</span>"
+      "$ x_1 = ${1:NUMERICAL_OPT:=1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-18,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=18,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=2,50:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3+9x^2-10x+10. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}2x^3+2{,}4x^2-4x+6. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=34,00:0,01}$ \\big) $</span>",
+      "$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-1,20:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=15,60:0,01}$ \\big) $</span>",
       "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^4+6x^3+24. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}25x^4+2x^3-6x+7. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-      "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
       "den Wendepunkt mit maximaler Steigung.",
       "den Wendepunkt mit minimaler Steigung."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}",
-      "$f'''(x_1)=${1:NUMERICAL_OPT:=-36,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung} $\\qquad$ $f'''(x_2)=${1:NUMERICAL_OPT:=36,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung}",
-      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-57,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=24,00:0,01}$ \\big) $</span>"
+      "$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=12,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=-12,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=47,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=7,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=3x^3-13{,}5x^2-x+9. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
+      "den Wendepunkt mit maximaler Steigung.",
+      "den Wendepunkt mit minimaler Steigung."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=1,50:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=18,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=1,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-12,75:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}2x^4-2{,}4x^3+9{,}6x^2-1. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
+      "den Wendepunkt mit maximaler Steigung.",
+      "den Wendepunkt mit minimaler Steigung."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-4,80:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=4,80:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=21,40:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=50,20:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}25x^3+2{,}25x^2+3x-5. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
+      "den Wendepunkt mit maximaler Steigung.",
+      "den Wendepunkt mit minimaler Steigung."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=1,50:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-0,50:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=1{,}5x^4+3x^3+7x-7. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
+      "den Wendepunkt mit maximaler Steigung.",
+      "den Wendepunkt mit minimaler Steigung."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-18,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=18,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-15,50:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-7,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}5x^3+3x^2+8x-7. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
+      "den Wendepunkt mit maximaler Steigung.",
+      "den Wendepunkt mit minimaler Steigung."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~maximale Steigung~minimale Steigung~=keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=17,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}5x^4-5x^3-12x^2+4x+1. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Wendestellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f'''$ und die Art der Wendestelle.",
+      "den Wendepunkt mit maximaler Steigung.",
+      "den Wendepunkt mit minimaler Steigung."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=-1,00:0,01}",
+      "$f'''(x_1)=${1:NUMERICAL_OPT:=18,00:0,01} $\\quad$ Art:{1:MC:~maximale Steigung~=minimale Steigung~keine}<br>$f'''(x_2)=${1:NUMERICAL_OPT:=-18,00:0,01} $\\quad$ Art:{1:MC:~=maximale Steigung~minimale Steigung~keine}",
+      "<span class=\"eingabe-gruppe\">$ W_{\\max}\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-10,50:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ W_{\\min}\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-15,00:0,01}$ \\big) $</span>"
     ]
   }
 ]

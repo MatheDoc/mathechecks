@@ -29,18 +29,9 @@
             ]
         },
         {
-            "frage": "Wie lautet die zweite Ableitung von \\(f(x)=ax^3+bx^2+cx+d\\)?",
-            "antworten": [
-                "\\(f^{\\prime\\prime}(x)=6ax+2b\\)",
-                "\\(f^{\\prime\\prime}(x)=3ax^2+2bx+c\\)",
-                "\\(f^{\\prime\\prime}(x)=6ax+2c\\)",
-                "\\(f^{\\prime\\prime}(x)=6a+2b\\)"
-            ],
-            "fehler": [
-                "Erste statt zweite Ableitung angegeben",
-                "Beim zweiten Ableiten \\(b\\) und \\(c\\) verwechselt",
-                "Faktor \\(x\\) im abgeleiteten kubischen Term weggelassen"
-            ]
+            "frage": "Der Graph von \\(f\\) hat den Hochpunkt \\(H(2\\mid 5)\\). Welche Gleichungen folgen daraus?",
+            "antworten": ["\\(f(2)=5\\) und \\(f'(2)=0\\)", "nur \\(f(2)=5\\)", "nur \\(f'(2)=0\\)", "\\(f(2)=0\\) und \\(f'(2)=5\\)"],
+            "fehler": ["Waagerechte Tangente im Hochpunkt nicht verwendet", "Lage des Punkts auf dem Graphen nicht verwendet", "Funktionswert und Steigung vertauscht"]
         },
         {
             "frage": "Der Punkt \\(E(x_E\\mid y_E)\\) liegt auf dem Graphen von \\(f\\). Welche Gleichung folgt?",
@@ -57,32 +48,14 @@
             ]
         },
         {
-            "frage": "Welche Ableitungsbedingung gehört zum Extrempunkt \\(E(x_E\\mid y_E)\\)?",
-            "antworten": [
-                "\\(f'(x_E)=0\\)",
-                "\\(f^{\\prime\\prime}(x_E)=0\\)",
-                "\\(f(x_E)=0\\)",
-                "\\(f'(y_E)=0\\)"
-            ],
-            "fehler": [
-                "Wendestellenbedingung statt Extremstellenbedingung gewählt",
-                "Extrempunkt fälschlich als Nullstelle der Funktion behandelt",
-                "y-Koordinate statt x-Koordinate in die Ableitung eingesetzt"
-            ]
+            "frage": "Die Tangente an den Graphen von \\(f\\) an der Stelle \\(x=3\\) hat die Gleichung \\(t(x)=2x-5\\). Welche Gleichungen folgen daraus?",
+            "antworten": ["\\(f(3)=1\\) und \\(f'(3)=2\\)", "\\(f(3)=2\\) und \\(f'(3)=1\\)", "\\(f(3)=-5\\) und \\(f'(3)=2\\)", "nur \\(f'(3)=2\\)"],
+            "fehler": ["Funktionswert und Steigung vertauscht", "\\(y\\)-Achsenabschnitt der Tangente statt \\(t(3)\\) als Funktionswert verwendet", "Berührpunkt auf dem Graphen nicht verwendet"]
         },
         {
-            "frage": "Der Graph einer ganzrationalen Funktion vierten Grades ist achsensymmetrisch zur y-Achse. Welcher Ansatz passt?",
-            "antworten": [
-                "\\(f(x)=ax^4+bx^2+c\\)",
-                "\\(f(x)=ax^4+bx^3+cx\\)",
-                "\\(f(x)=ax^4+bx^2+cx\\)",
-                "\\(f(x)=ax^3+bx\\)"
-            ],
-            "fehler": [
-                "Achsen- mit Punktsymmetrie verwechselt",
-                "Ungeraden Exponenten \\(x^1\\) übersehen",
-                "Grad nicht beachtet"
-            ]
+            "frage": "Der Graph einer ganzrationalen Funktion vierten Grades ist achsensymmetrisch zur \\(y\\)-Achse. Welcher Ansatz passt?",
+            "antworten": ["\\(f(x)=ax^4+bx^2+c\\)", "\\(f(x)=ax^4+bx^3+cx\\)", "\\(f(x)=ax^4+bx^2+cx\\)", "\\(f(x)=ax^3+bx\\)"],
+            "fehler": ["Achsen- mit Punktsymmetrie verwechselt", "Ungeraden Exponenten \\(x^1\\) übersehen", "Grad nicht beachtet"]
         },
         {
             "frage": "Welche notwendige Bedingung gehört zum Wendepunkt \\(W(x_W\\mid y_W)\\)?",
@@ -99,18 +72,9 @@
             ]
         },
         {
-            "frage": "Für \\(f(x)=ax^3+bx^2+cx+d\\) gilt \\(f(0)=3\\). Was folgt direkt?",
-            "antworten": [
-                "\\(d=3\\)",
-                "\\(c=3\\)",
-                "\\(a=3\\)",
-                "\\(b=3\\)"
-            ],
-            "fehler": [
-                "Koeffizienten des linearen statt des konstanten Terms gewählt",
-                "Leitkoeffizienten statt des konstanten Terms gewählt",
-                "Koeffizienten des quadratischen statt des konstanten Terms gewählt"
-            ]
+            "frage": "Für \\(f(x)=ax^3+bx^2+cx+d\\) gilt \\(f(0)=5\\). Was folgt direkt?",
+            "antworten": ["\\(d=5\\)", "\\(c=5\\)", "\\(a=5\\)", "\\(b=5\\)"],
+            "fehler": ["Koeffizienten des linearen statt des konstanten Terms gewählt", "Leitkoeffizienten statt des konstanten Terms gewählt", "Koeffizienten des quadratischen statt des konstanten Terms gewählt"]
         },
         {
             "frage": "Der Graph einer ganzrationalen Funktion dritten Grades ist punktsymmetrisch zum Ursprung. Welcher Ansatz passt?",
@@ -127,27 +91,23 @@
             ]
         },
         {
-            "frage": "Für \\(f(x)=ax^3+bx^2+cx+d\\) gilt \\(f^{\\prime\\prime}(1)=0\\). Welche Gleichung folgt?",
-            "antworten": [
-                "\\(6a+2b=0\\)",
-                "\\(3a+2b+c=0\\)",
-                "\\(a+b+c+d=0\\)",
-                "\\(6a+2c=0\\)"
-            ],
-            "fehler": [
-                "Erste statt zweite Ableitung bei \\(x=1\\) eingesetzt",
-                "Funktion statt zweite Ableitung bei \\(x=1\\) eingesetzt",
-                "In der zweiten Ableitung den Koeffizienten \\(b\\) mit \\(c\\) verwechselt"
-            ],
+            "frage": "Für \\(f(x)=ax^3+bx^2+cx+d\\) gilt \\(f^{\\prime\\prime}(2)=0\\). Welche Gleichung folgt?",
+            "antworten": ["\\(12a+2b=0\\)", "\\(12a+4b+c=0\\)", "\\(8a+4b+2c+d=0\\)", "\\(12a+2c=0\\)"],
+            "fehler": ["Erste statt zweite Ableitung bei \\(x=2\\) eingesetzt", "Funktion statt zweite Ableitung bei \\(x=2\\) eingesetzt", "In der zweiten Ableitung den Koeffizienten \\(b\\) mit \\(c\\) verwechselt"],
             "vorlage": {
                 "frage": "Für \\(f(x)=ax^3+bx^2+cx+d\\) gilt \\(f^{\\prime\\prime}([[k]])=0\\). Welche Gleichung folgt?",
-                "antworten": ["\\([[r]]=0\\)","\\([[f1]]=0\\)","\\([[f2]]=0\\)","\\([[f3]]=0\\)"],
-                "fehler": ["Erste statt zweite Ableitung bei \\(x=[[k]]\\) eingesetzt","Funktion statt zweite Ableitung bei \\(x=[[k]]\\) eingesetzt","In der zweiten Ableitung den Koeffizienten \\(b\\) mit \\(c\\) verwechselt"]
+                "antworten": ["\\([[r]]=0\\)", "\\([[f1]]=0\\)", "\\([[f2]]=0\\)", "\\([[f3]]=0\\)"],
+                "fehler": ["Erste statt zweite Ableitung bei \\(x=[[k]]\\) eingesetzt", "Funktion statt zweite Ableitung bei \\(x=[[k]]\\) eingesetzt", "In der zweiten Ableitung den Koeffizienten \\(b\\) mit \\(c\\) verwechselt"]
             },
-            "rechnung": {"r": "term(6*k,0).replace('x','a')+'+2b'", "f1": "term(3*k*k,2*k,0).replace('x^2','a').replace('x','b')+'+c'", "f2": "term(k**3,k*k,k,0).replace('x^3','a').replace('x^2','b').replace('x','c')+'+d'", "f3": "term(6*k,0).replace('x','a')+'+2c'"},
+            "rechnung": {
+                "r": "term(6*k,0).replace('x','a')+'+2b'",
+                "f1": "term(3*k*k,2*k,0).replace('x^2','a').replace('x','b')+'+c'",
+                "f2": "term(k**3,k*k,k,0).replace('x^3','a').replace('x^2','b').replace('x','c')+'+d'",
+                "f3": "term(6*k,0).replace('x','a')+'+2c'"
+            },
             "varianten": [
-                {"k": "1", "r": "6a+2b", "f1": "3a+2b+c", "f2": "a+b+c+d", "f3": "6a+2c"},
                 {"k": "2", "r": "12a+2b", "f1": "12a+4b+c", "f2": "8a+4b+2c+d", "f3": "12a+2c"},
+                {"k": "1", "r": "6a+2b", "f1": "3a+2b+c", "f2": "a+b+c+d", "f3": "6a+2c"},
                 {"k": "-1", "r": "-6a+2b", "f1": "3a-2b+c", "f2": "-a+b-c+d", "f3": "-6a+2c"},
                 {"k": "3", "r": "18a+2b", "f1": "27a+6b+c", "f2": "27a+9b+3c+d", "f3": "18a+2c"},
                 {"k": "-2", "r": "-12a+2b", "f1": "12a-4b+c", "f2": "-8a+4b-2c+d", "f3": "-12a+2c"},

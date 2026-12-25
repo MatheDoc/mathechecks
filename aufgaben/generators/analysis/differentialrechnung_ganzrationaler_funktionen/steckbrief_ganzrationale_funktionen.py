@@ -1,6 +1,6 @@
 """Generator für Check 15 – Steckbriefaufgaben für ganzrationale Funktionen (Grad 2 bis 5).
 
-Jede Vorlage konstruiert eine Zielfunktion mit glatten Koeffizienten und übersetzt sie in so viele
+Jede Vorlage konstruiert eine Zielfunktion mit kurzen Koeffizienten und übersetzt sie in so viele
 Bedingungen, wie der Ansatz Koeffizienten hat. Bei symmetrischen Graphen hat der Ansatz nur gerade
 bzw. nur ungerade Exponenten; die erste Teilaufgabe fragt deshalb immer nach dem passenden Ansatz.
 Ein Gleichungssystem aus den Bedingungen muss genau die Zielfunktion als Lösung haben.
@@ -13,19 +13,18 @@ import random
 
 import numpy as np
 
-from aufgaben.core.latex import fmt
+from aufgaben.core.latex import coeff_latex, const_latex, fmt
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import mc
+from aufgaben.core.placeholders import mc, numerical_analysis_calc
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import (
     PolynomialCase,
-    coefficient_answer,
 )
 
 
 _LABELS = "abcdek"  # k statt f: f ist der Funktionsname
 _GRAD_WORT = {2: "zweiten", 3: "dritten", 4: "vierten", 5: "fünften"}
-_MAX_VALUE = 60.0
+_MAX_VALUE = 40.0
 
 
 @dataclass(frozen=True)
@@ -64,6 +63,8 @@ def _punkt(f: PolynomialCase, x: float, name: str = "P") -> list[Bedingung]:
 
 
 def _y_achse(f: PolynomialCase) -> list[Bedingung]:
+    if f.evaluate(0) == 0:
+        return [Bedingung("Der Graph verläuft durch den Ursprung.", 0.0, 0, 0.0)]
     return [Bedingung(f"Der Graph schneidet die $y$-Achse bei $y={fmt(f.evaluate(0))}$.", 0.0, 0, f.evaluate(0))]
 
 
@@ -86,7 +87,7 @@ def _extrempunkt(f: PolynomialCase, x: float) -> list[Bedingung]:
 
 
 def _extremstelle(x: float) -> list[Bedingung]:
-    return [Bedingung(f"$f$ hat an der Stelle $x={fmt(x)}$ eine Extremstelle.", x, 1, 0.0)]
+    return [Bedingung(f"$f$ hat die Extremstelle $x={fmt(x)}$.", x, 1, 0.0)]
 
 
 def _wendepunkt(f: PolynomialCase, x: float) -> list[Bedingung]:
@@ -94,6 +95,19 @@ def _wendepunkt(f: PolynomialCase, x: float) -> list[Bedingung]:
     return [
         Bedingung(f"Der Graph hat im Punkt ${_p(x, y, 'W')}$ einen Wendepunkt.", x, 0, y),
         Bedingung("", x, 2, 0.0),
+    ]
+
+
+def _wendestelle(x: float) -> list[Bedingung]:
+    return [Bedingung(f"$f$ hat die Wendestelle $x={fmt(x)}$.", x, 2, 0.0)]
+
+
+def _tangente(f: PolynomialCase, x: float) -> list[Bedingung]:
+    m = f.derivative_value(x)
+    term = f"{coeff_latex(m, 'x', leading=True)}{const_latex(round(f.evaluate(x) - m * x, 6))}"
+    return [
+        Bedingung(f"Die Tangente an der Stelle $x={fmt(x)}$ hat die Gleichung $t(x)={term}$.", x, 0, f.evaluate(x)),
+        Bedingung("", x, 1, m),
     ]
 
 
@@ -111,149 +125,185 @@ def _sattelpunkt(f: PolynomialCase, x: float) -> list[Bedingung]:
     ]
 
 
-def _expand(grad: int, exponenten: tuple[int, ...], werte: tuple[float, ...]) -> PolynomialCase:
-    coeffs = [0.0] * (grad + 1)
-    for exponent, value in zip(exponenten, werte):
-        coeffs[grad - exponent] = value
-    return PolynomialCase(tuple(coeffs))
-
-
 def _from_poly(f: PolynomialCase, exponenten: tuple[int, ...]) -> tuple[float, ...]:
     grad = f.degree
     return tuple(f.coeffs[grad - e] for e in exponenten)
 
 
 # ---------------------------------------------------------------------------
-# Vorlagen: liefern (grad, symmetrie, exponenten, f, bedingungen)
+# Vorlagen: liefern zum Leitkoeffizienten a (grad, symmetrie, exponenten, f, bedingungen)
+#
+# Von Hand lösbar: Fast jede Aufgabe enthält eine Angabe an der Stelle 0, die einen oder zwei Koeffizienten
+# direkt liefert. Es bleiben zwei, höchstens drei Unbekannte.
 # ---------------------------------------------------------------------------
 
 _E_ALL = {2: (2, 1, 0), 3: (3, 2, 1, 0), 4: (4, 3, 2, 1, 0), 5: (5, 4, 3, 2, 1, 0)}
 _E_EVEN = {4: (4, 2, 0)}
 _E_ODD = {3: (3, 1), 5: (5, 3, 1)}
 
+_KLEIN = tuple(float(value) for value in range(-6, 7))
+_KLEIN_OHNE_NULL = tuple(value for value in _KLEIN if value != 0)
 
-def _v2_scheitel(rng):
-    a = rng.choice((-2.0, -1.0, -0.5, 0.5, 1.0, 2.0))
-    h = float(rng.choice((-4, -3, -2, -1, 1, 2, 3, 4)))
-    k = float(rng.randint(-6, 6))
+
+def _stelle(rng, maximum: int) -> float:
+    return float(rng.choice([x for x in range(-maximum, maximum + 1) if x != 0]))
+
+
+def _v2_scheitel(rng, a):
+    h, k = _stelle(rng, 4), rng.choice(_KLEIN)
     f = PolynomialCase((a, -2 * a * h, a * h * h + k))
-    xp = h + rng.choice((-3.0, -2.0, 2.0, 3.0))
-    return 2, "keine", _E_ALL[2], f, _extrempunkt(f, h) + _punkt(f, xp)
+    return 2, "keine", _E_ALL[2], f, _extrempunkt(f, h) + _punkt(f, h + _stelle(rng, 4))
 
 
-def _v2_steigung(rng):
-    f = PolynomialCase((rng.choice((-2.0, -1.0, -0.5, 0.5, 1.0, 2.0)), float(rng.randint(-4, 4)), float(rng.randint(-6, 6))))
-    x1, x2 = rng.sample((-3.0, -2.0, -1.0, 1.0, 2.0, 3.0), 2)
-    bed = _y_achse(f) + _punkt(f, x1) + _steigung(f, x2)
-    return 2, "keine", _E_ALL[2], f, bed
+def _v2_steigung(rng, a):
+    f = PolynomialCase((a, rng.choice(_KLEIN_OHNE_NULL), rng.choice(_KLEIN)))
+    x1, x2 = rng.sample((-4.0, -3.0, -2.0, -1.0, 1.0, 2.0, 3.0, 4.0), 2)
+    return 2, "keine", _E_ALL[2], f, _y_achse(f) + _punkt(f, x1) + _steigung(f, x2)
 
 
-def _v3_extrem_wende(rng):
-    a = rng.choice((-1.0, -0.5, 0.5, 1.0))
-    w = float(rng.randint(-3, 3))
-    d = rng.choice((-2.0, -1.0, 1.0, 2.0))  # Extremstellen bei w ± d
-    yw = float(rng.randint(-5, 5))
-    # f(x) = a(x-w)^3 - 3a d^2 (x-w) + yw
-    f = _shift_cubic(a, 0.0, -3 * a * d * d, yw, w)
+def _v2_tangente(rng, a):
+    f = PolynomialCase((a, rng.choice(_KLEIN_OHNE_NULL), rng.choice(_KLEIN)))
+    return 2, "keine", _E_ALL[2], f, _y_achse(f) + _tangente(f, _stelle(rng, 5))
+
+
+def _v3_extrem_wende(rng, a, wende_auf_y_achse=True):
+    # Extremstellen w ± d, eine der beiden Angaben liegt an der Stelle 0
+    d = _stelle(rng, 3)
+    w = 0.0 if wende_auf_y_achse else -d
+    f = _shift_cubic(a, 0.0, -3 * a * d * d, rng.choice(_KLEIN), w)
     return 3, "keine", _E_ALL[3], f, _extrempunkt(f, w + d) + _wendepunkt(f, w)
 
 
-def _v3_wendetangente(rng):
-    a = rng.choice((-1.0, -0.5, 0.5, 1.0))
-    w = float(rng.choice((-2, -1, 1, 2)))
-    m = float(rng.choice((-3, -2, -1, 1, 2, 3)))
-    yw = float(rng.randint(-4, 4))
-    f = _shift_cubic(a, 0.0, m, yw, w)
+def _v3_wende_extrem(rng, a):
+    return _v3_extrem_wende(rng, a, wende_auf_y_achse=False)
+
+
+def _v3_zwei_extrempunkte(rng, a):
+    e = _stelle(rng, 5)
+    f = PolynomialCase((a, -1.5 * a * e, 0.0, rng.choice(_KLEIN)))
+    return 3, "keine", _E_ALL[3], f, _extrempunkt(f, 0.0) + _extrempunkt(f, e)
+
+
+def _v3_wendetangente(rng, a):
+    f = _shift_cubic(a, 0.0, rng.choice(_KLEIN_OHNE_NULL), rng.choice(_KLEIN), _stelle(rng, 3))
+    w = -f.coeffs[1] / (3 * a)
     return 3, "keine", _E_ALL[3], f, _wendepunkt(f, w) + _wendetangente(f, w) + _y_achse(f)
 
 
-def _v3_sattel(rng):
-    a = rng.choice((-1.0, -0.5, 0.5, 1.0))
-    s = float(rng.choice((-2, -1, 1, 2)))
-    ys = float(rng.randint(-4, 4))
-    f = _shift_cubic(a, 0.0, 0.0, ys, s)
-    xp = s + rng.choice((-2.0, -1.0, 1.0, 2.0))
-    return 3, "keine", _E_ALL[3], f, _sattelpunkt(f, s) + _punkt(f, xp)
+def _v3_tangente_wendestelle(rng, a):
+    f = _shift_cubic(a, 0.0, rng.choice(_KLEIN_OHNE_NULL), rng.choice(_KLEIN), _stelle(rng, 3))
+    w = -f.coeffs[1] / (3 * a)
+    return 3, "keine", _E_ALL[3], f, _wendestelle(w) + _tangente(f, w) + _y_achse(f)
 
 
-def _v3_extrem_nullstelle(rng):
-    # f(x) = a (x - n) (x - r)^2 ... Tiefpunkt/Hochpunkt bei r (doppelte Nullstelle), weitere Nullstelle n
-    a = rng.choice((-1.0, -0.5, 0.5, 1.0))
-    r, n = rng.sample((-3.0, -2.0, -1.0, 1.0, 2.0, 3.0), 2)
-    f = PolynomialCase(tuple(a * c for c in np.polymul(np.polymul((1.0, -r), (1.0, -r)), (1.0, -n))))
-    xp = rng.choice([x for x in (-2.0, -1.0, 0.0, 1.0, 2.0) if x not in (r, n)])
-    return 3, "keine", _E_ALL[3], f, _extrempunkt(f, r) + _nullstelle(f, n) + _punkt(f, xp)
+def _v3_sattel(rng, a):
+    s = _stelle(rng, 3)
+    f = _shift_cubic(a, 0.0, 0.0, rng.choice(_KLEIN), s)
+    return 3, "keine", _E_ALL[3], f, _sattelpunkt(f, s) + _y_achse(f)
 
 
-def _v3_punktsym(rng):
-    a = rng.choice((-1.0, -0.5, 0.5, 1.0))
-    e = float(rng.choice((1, 2, 3)))
+def _v3_extrem_nullstelle(rng, a):
+    # f(x) = a(x-r)^2(x-n): Der Extrempunkt liegt auf der x-Achse, n ist eine weitere Nullstelle.
+    r, n = rng.sample((-4.0, -3.0, -2.0, -1.0, 1.0, 2.0, 3.0, 4.0), 2)
+    f = PolynomialCase((a, -a * (2 * r + n), a * (r * r + 2 * r * n), -a * r * r * n))
+    return 3, "keine", _E_ALL[3], f, _extrempunkt(f, r) + _nullstelle(f, n) + _y_achse(f)
+
+
+def _v3_punktsym(rng, a):
+    e = _stelle(rng, 4)
     f = PolynomialCase((a, 0.0, -3 * a * e * e, 0.0))
     return 3, "punkt", _E_ODD[3], f, _extrempunkt(f, e)
 
 
-def _v4_achsensym_extrem(rng):
-    a = rng.choice((-1.0, -0.5, -0.25, 0.25, 0.5, 1.0))
-    e = float(rng.choice((1, 2)))
-    c = float(rng.randint(-6, 6))
-    f = PolynomialCase((a, 0.0, -2 * a * e * e, 0.0, c))
-    extra = _y_achse(f) if rng.random() < 0.5 else _punkt(f, e + 1)
-    return 4, "achse", _E_EVEN[4], f, _extrempunkt(f, e) + extra
+def _v4_sattel(rng, a):
+    # f(x) = ax^4 + bx^3 + e mit Sattelpunkt auf der y-Achse und Extremstelle t
+    t = _stelle(rng, 3)
+    f = PolynomialCase((a, -4 * a * t / 3, 0.0, 0.0, rng.choice(_KLEIN)))
+    return 4, "keine", _E_ALL[4], f, _sattelpunkt(f, 0.0) + _extrempunkt(f, t)
 
 
-def _v4_achsensym_wende(rng):
-    a = rng.choice((-1.0, -0.5, -0.25, 0.25, 0.5, 1.0))
-    w = float(rng.choice((1, 2)))
-    c = float(rng.randint(-6, 6))
-    f = PolynomialCase((a, 0.0, -6 * a * w * w, 0.0, c))
+def _v4_achsensym_extrem(rng, a):
+    e = _stelle(rng, 3)
+    f = PolynomialCase((a, 0.0, -2 * a * e * e, 0.0, rng.choice(_KLEIN)))
+    return 4, "achse", _E_EVEN[4], f, _extrempunkt(f, e) + _y_achse(f)
+
+
+def _v4_achsensym_punkt(rng, a):
+    e = _stelle(rng, 2)
+    f = PolynomialCase((a, 0.0, -2 * a * e * e, 0.0, rng.choice(_KLEIN)))
+    xp = rng.choice([x for x in (1.0, 2.0, 3.0) if x != abs(e)])
+    return 4, "achse", _E_EVEN[4], f, _extrempunkt(f, e) + _punkt(f, xp)
+
+
+def _v4_achsensym_wende(rng, a):
+    w = _stelle(rng, 3)
+    f = PolynomialCase((a, 0.0, -6 * a * w * w, 0.0, rng.choice(_KLEIN)))
     return 4, "achse", _E_EVEN[4], f, _wendepunkt(f, w) + _y_achse(f)
 
 
-def _v4_achsensym_steigung(rng):
-    a = rng.choice((-1.0, -0.5, 0.5, 1.0))
-    b = float(rng.choice((-4, -3, -2, -1, 1, 2, 3, 4)))
-    c = float(rng.randint(-5, 5))
+def _v4_achsensym_steigung(rng, a):
+    x1, x2 = rng.sample((-2.0, -1.0, 1.0, 2.0), 2)
+    b, c = rng.choice(_KLEIN_OHNE_NULL), rng.choice(_KLEIN)
     f = PolynomialCase((a, 0.0, b, 0.0, c))
-    x1, x2 = rng.sample((1.0, 2.0, 3.0), 2)
-    erste = _nullstelle(f, x1) if abs(f.evaluate(x1)) < 1e-9 else _punkt(f, x1)
-    return 4, "achse", _E_EVEN[4], f, erste + _steigung(f, x2) + _y_achse(f)
+    return 4, "achse", _E_EVEN[4], f, _punkt(f, x1) + _steigung(f, x2) + _y_achse(f)
 
 
-def _v5_punktsym(rng):
-    a = rng.choice((-0.2, -0.1, 0.1, 0.2))
-    b = float(rng.choice((-2, -1, 1, 2)))
-    e = float(rng.choice((1, 2)))
-    c = -(5 * a * e ** 4 + 3 * b * e * e)
-    f = PolynomialCase((a, 0.0, b, 0.0, c, 0.0))
-    xp = rng.choice([x for x in (1.0, 2.0, 3.0) if x != e])
+def _v5_punktsym(rng, a):
+    b, e = _stelle(rng, 3), _stelle(rng, 2)
+    f = PolynomialCase((a, 0.0, b, 0.0, -(5 * a * e**4 + 3 * b * e * e), 0.0))
+    xp = rng.choice([x for x in (1.0, 2.0) if x != abs(e)])
     return 5, "punkt", _E_ODD[5], f, _extrempunkt(f, e) + _punkt(f, xp)
 
 
-def _v5_punktsym_stellen(rng):
-    # Extremstelle e, Steigung im Ursprung m, Punkt
-    a = rng.choice((-0.2, -0.1, 0.1, 0.2))
-    e = float(rng.choice((1, 2)))
-    m = float(rng.choice((-4, -3, -2, -1, 1, 2, 3, 4)))
-    b = -(5 * a * e ** 4 + m) / (3 * e * e)
-    f = PolynomialCase((a, 0.0, b, 0.0, m, 0.0))
-    xp = rng.choice([x for x in (1.0, 2.0, 3.0) if x != e])
+def _v5_punktsym_stellen(rng, a):
+    # Extremstelle e, Steigung m im Ursprung, Punkt
+    e, m = _stelle(rng, 2), rng.choice(_KLEIN_OHNE_NULL)
+    f = PolynomialCase((a, 0.0, -(5 * a * e**4 + m) / (3 * e * e), 0.0, m, 0.0))
+    xp = rng.choice([x for x in (1.0, 2.0) if x != abs(e)])
     return 5, "punkt", _E_ODD[5], f, _extremstelle(e) + _steigung(f, 0.0) + _punkt(f, xp)
 
 
-_VORLAGEN = (
-    _v2_scheitel,
-    _v2_steigung,
-    _v3_extrem_wende,
-    _v3_wendetangente,
-    _v3_sattel,
-    _v3_extrem_nullstelle,
-    _v3_punktsym,
-    _v4_achsensym_extrem,
-    _v4_achsensym_wende,
-    _v4_achsensym_steigung,
-    _v5_punktsym,
-    _v5_punktsym_stellen,
+def _v5_punktsym_wende(rng, a):
+    w, m = _stelle(rng, 2), rng.choice(_KLEIN_OHNE_NULL)
+    f = PolynomialCase((a, 0.0, -10 * a * w * w / 3, 0.0, m, 0.0))
+    return 5, "punkt", _E_ODD[5], f, _wendepunkt(f, w) + _steigung(f, 0.0)
+
+
+# Vorlage und Leitkoeffizient je Aufgabe
+_PLAENE = (
+    (_v2_scheitel, 0.25),
+    (_v3_extrem_wende, -0.5),
+    (_v4_achsensym_extrem, 0.5),
+    (_v3_wendetangente, 2.0),
+    (_v5_punktsym, 0.1),
+    (_v3_zwei_extrempunkte, 0.2),
+    (_v2_steigung, -1.5),
+    (_v3_punktsym, 0.25),
+    (_v4_sattel, 0.75),
+    (_v3_sattel, -1.0),
+    (_v4_achsensym_wende, -0.1),
+    (_v2_tangente, 0.4),
+    (_v3_extrem_nullstelle, 0.5),
+    (_v5_punktsym_stellen, -0.2),
+    (_v3_wende_extrem, 1.5),
+    (_v4_achsensym_steigung, -0.25),
+    (_v3_zwei_extrempunkte, -3.0),
+    (_v3_tangente_wendestelle, -0.4),
+    (_v5_punktsym_wende, 0.3),
+    (_v4_achsensym_punkt, -1.0),
 )
+
+# Kommen im Training nicht noch einmal vor: Musterbeispiel, Leitfunktion des Skripts, Warm-Up, Arbeitsblatt
+_VERGEBEN = {
+    (1.0, -3.0, 0.0, 3.0),
+    (1.0, -2.0, 2.0),
+    (1.0, -6.0, 9.0, 0.0),
+    (-1.0, 4.0, 1.0),
+    (1.0, -3.0),
+    (0.5, -3.0, 2.0, 6.0),
+    (-0.5, 3.0, -3.0),
+    (0.5, -6.0),
+}
 
 
 def _shift_cubic(a: float, b: float, c: float, d: float, w: float) -> PolynomialCase:
@@ -308,9 +358,12 @@ def _gueltig(grad, symmetrie, exponenten, f: PolynomialCase, bedingungen) -> Ste
     loesung = np.linalg.solve(matrix, rhs)
     if not np.allclose(loesung, koeff, atol=1e-9):
         return None
+    # Bei einer Tangente mit m = 0 bliebe vom Term nur eine Zahl
+    if any("Gleichung" in b.text and abs(f.derivative_value(b.x)) < 1e-9 for b in bedingungen):
+        return None
     # Wendepunkt- und Sattelbedingungen müssen echte Wende-/Sattelpunkte sein
     for b in bedingungen:
-        if "Wendepunkt" in b.text or "Sattelpunkt" in b.text:
+        if any(wort in b.text for wort in ("Wendepunkt", "Wendestelle", "Sattelpunkt")):
             if abs(f.derivative_value(b.x, 3)) < 1e-9:
                 return None
     return Steckbrief(grad, symmetrie, exponenten, tuple(float(k) for k in koeff), tuple(bedingungen))
@@ -360,14 +413,25 @@ def _build_task(steckbrief: Steckbrief) -> Task:
     return Task(
         einleitung=intro,
         fragen=[
-            "Gib einen passenden Ansatz für $f$ an.",
-            "Bestimme die Koeffizienten des Ansatzes.",
+            "Gib den passenden Ansatz mit möglichst wenigen Koeffizienten an.",
+            "Bestimme die Funktionsgleichung. Fehlt eine Potenz, trägst du $0$ ein.",
         ],
         antworten=[
             mc(labels, richtig),
-            coefficient_answer(list(_LABELS[: len(steckbrief.exponenten)]), list(steckbrief.koeffizienten)),
+            _funktionsterm_antwort(steckbrief.funktion()),
         ],
     )
+
+
+def _funktionsterm_antwort(f: PolynomialCase) -> str:
+    """Alle Potenzen bis zum Grad, damit die Zahl der Felder den Ansatz nicht verrät."""
+    potenzen = [{0: "", 1: "x"}.get(e, f"x^{e}") for e in range(f.degree, -1, -1)]
+    felder = "".join(
+        f"{numerical_analysis_calc(wert)}${potenz}{'+' if potenz else ''}$"
+        for wert, potenz in zip(f.coeffs, potenzen)
+        if potenz
+    )
+    return f"$f(x)=${felder}{numerical_analysis_calc(f.coeffs[-1])}"
 
 
 class SteckbriefGanzrationaleFunktionenGenerator(TaskGenerator):
@@ -376,18 +440,17 @@ class SteckbriefGanzrationaleFunktionenGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
-        used: set[tuple] = set()
+        used: set[tuple[float, ...]] = set(_VERGEBEN)
 
         for index in range(count):
-            vorlage = _VORLAGEN[index % len(_VORLAGEN)]
+            vorlage, leitkoeffizient = _PLAENE[index % len(_PLAENE)]
             for _ in range(4000):
-                steckbrief = _gueltig(*vorlage(rng))
+                steckbrief = _gueltig(*vorlage(rng, leitkoeffizient))
                 if steckbrief is None:
                     continue
-                key = (steckbrief.koeffizienten, tuple(b.text for b in steckbrief.bedingungen))
-                if key in used:
+                if steckbrief.koeffizienten in used:
                     continue
-                used.add(key)
+                used.add(steckbrief.koeffizienten)
                 tasks.append(_build_task(steckbrief))
                 break
             else:

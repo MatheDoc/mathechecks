@@ -285,7 +285,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die Ableitung des linearen Terms \(-8x\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die erste Ableitung von \(f(x)=(x+4)(x-1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(-8\)</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=2x+3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-8x\)</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linearen Term unverändert übernommen</p>]]></text>
+        <text><![CDATA[<p>Produkt fälschlich faktorweise abgeleitet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=2x-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen beim Ableiten verloren</p>]]></text>
+        <text><![CDATA[<p>Nach dem Ausmultiplizieren Konstante \(-4\) beibehalten und linearen Term \(3x\) weggelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0\)</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=x+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linearen Term wie eine Konstante behandelt</p>]]></text>
+        <text><![CDATA[<p>Exponent von \(x^2\) verringert, aber nicht als Faktor übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -368,9 +368,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Klammern getrennt ableiten und addieren.</p>]]></text>
+      <text><![CDATA[<p>Beide Klammern getrennt ableiten und multiplizieren.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summenregel fälschlich auf die Faktoren angewendet</p>]]></text>
+        <text><![CDATA[<p>Produkt fälschlich faktorweise abgeleitet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -423,7 +423,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=x+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach dem Ausmultiplizieren den Term \(x^2\) wie \(x\) abgeleitet</p>]]></text>
+        <text><![CDATA[<p>Exponent von \(x^2\) verringert, aber nicht als Faktor übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -435,7 +435,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=x^2+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent von \(x^2\) nicht verringert und \(3x\) unvollständig abgeleitet</p>]]></text>
+        <text><![CDATA[<p>Nur \(3x\) abgeleitet, \(x^2\) unverändert übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welchen Grad hat die Ableitung einer ganzrationalen Funktion dritten Grades mit einem von null verschiedenen Leitkoeffizienten?</p>]]></text>
+      <text><![CDATA[<p>Welchen Grad hat die Ableitung einer ganzrationalen Funktion dritten Grades?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die erste Ableitung von \(f(x)=-x^3+2x^2+x-2\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die erste Ableitung von \(f(x)=-2x^3+x^2+5x-4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f'(x)=-3x^2+4x+1\)</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=-6x^2+2x+5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f'(x)=-3x^2+4x-2\)</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=-6x^2+2x-4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Konstanten Term beibehalten und linearen Term nicht korrekt abgeleitet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f'(x)=3x^2+4x+1\)</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=6x^2+2x+5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Minuszeichen des führenden Terms verloren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f'(x)=-x^2+2x+1\)</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=-2x^2+x+5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Exponenten nicht als Faktoren übernommen</p>]]></text>
       </feedback>

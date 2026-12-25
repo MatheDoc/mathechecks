@@ -115,9 +115,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Dort ist \(f\) immer nicht definiert.</p>]]></text>
+      <text><![CDATA[<p>Dort liegt immer ein globales Extremum.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zum Definitionsintervall gehörende Randpunkte fälschlich ausgeschlossen</p>]]></text>
+        <text><![CDATA[<p>Jeden Randpunkt ohne Vergleich als globales Extremum angesehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -156,7 +156,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die x-Koordinaten aller Kandidaten</p>]]></text>
+      <text><![CDATA[<p>die \(x\)-Koordinaten aller Kandidaten</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Lage der Kandidaten statt ihrer Funktionswerte verglichen</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wo nimmt \(f(x)=-x^2\) auf \([-2;1]\) sein globales Minimum an?</p>]]></text>
+      <text><![CDATA[<p>Auf \([0;5]\) sind die Kandidatenwerte \(f(0)=2\), \(f(1)=6\), \(f(4)=-3\) und \(f(5)=4\). Wie lautet das globale Maximum?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(x=-2\)</p>]]></text>
+      <text><![CDATA[<p>\(6\) bei \(x=1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=0\)</p>]]></text>
+      <text><![CDATA[<p>\(4\) bei \(x=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Globales Maximum bei \(0\) mit dem Minimum verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nur die Randwerte verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=1\)</p>]]></text>
+      <text><![CDATA[<p>\(5\) bei \(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechten Randwert \(-1\) statt des kleineren linken Randwerts \(-4\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Größte Stelle statt größten Funktionswert gewählt und Stelle und Wert vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
+      <text><![CDATA[<p>\(2\) bei \(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stelle außerhalb des vorgegebenen Intervalls gewählt</p>]]></text>
+        <text><![CDATA[<p>Linken Randwert ohne Vergleich gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=-x^2+2x+3\) auf \([-2;\infty)\). Welcher globale Extremwert existiert?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=-x^2+4x+1\) auf \([-1;\infty)\). Welcher globale Extremwert existiert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,19 +309,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>ein globales Maximum \(4\) bei \(x=1\)</p>]]></text>
+      <text><![CDATA[<p>ein globales Maximum \(5\) bei \(x=2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein globales Minimum \(-5\) bei \(x=-2\)</p>]]></text>
+      <text><![CDATA[<p>ein globales Minimum \(-4\) bei \(x=-1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Randwert als globales Minimum behandelt, obwohl \(f(x)\to-\infty\) gilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein globales Maximum \(-5\) bei \(x=-2\)</p>]]></text>
+      <text><![CDATA[<p>ein globales Maximum \(-4\) bei \(x=-1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kleineren Randwert fälschlich als globales Maximum gewählt</p>]]></text>
       </feedback>
@@ -329,7 +329,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>kein globaler Extremwert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorhandenes Scheitelmaximum bei \(x=1\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Vorhandenes Scheitelmaximum bei \(x=2\) übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -380,9 +380,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es existiert deshalb immer ein globales Maximum.</p>]]></text>
+      <text><![CDATA[<p>Das globale Minimum liegt im Inneren des Intervalls.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus fehlender unterer Schranke ohne weitere Prüfung ein Maximum gefolgert</p>]]></text>
+        <text><![CDATA[<p>Inneren Tiefpunkt trotz unbeschränkt fallender Werte als globales Minimum angesehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche globalen Extrema besitzt \(f(x)=-x^2\) auf \(\mathbb{R}\)?</p>]]></text>
+      <text><![CDATA[<p>Die Gleichung \(f'(x)=0\) hat die Lösungen \(-1\) und \(3\). Welche Kandidaten für globale Extremstellen von \(f\) gibt es auf \([0;5]\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>ein globales Maximum bei \(x=0\), aber kein globales Minimum</p>]]></text>
+      <text><![CDATA[<p>\(0\), \(3\) und \(5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein globales Minimum bei \(x=0\), aber kein globales Maximum</p>]]></text>
+      <text><![CDATA[<p>\(-1\) und \(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Maximum und Minimum der nach unten geöffneten Parabel vertauscht</p>]]></text>
+        <text><![CDATA[<p>Randstellen vergessen und Lösung außerhalb des Intervalls verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein globales Minimum und Maximum bei \(x=0\)</p>]]></text>
+      <text><![CDATA[<p>\(-1\), \(0\), \(3\) und \(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unbeschränktes Fallen fälschlich als angenommenes Minimum bei \(0\) behandelt</p>]]></text>
+        <text><![CDATA[<p>Lösung außerhalb des Intervalls nicht aussortiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>weder Minimum noch Maximum</p>]]></text>
+      <text><![CDATA[<p>nur \(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das angenommene Maximum bei \(0\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Randstellen vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche globalen Extrema besitzt \(f(x)=x\) auf dem offenen Intervall \((0;1)\)?</p>]]></text>
+      <text><![CDATA[<p>Auf \([0;\infty)\) hat \(f\) nur den Hochpunkt \(H(2\mid 5)\) als Extrempunkt. Es gilt \(f(0)=1\) und \(f(x)\to-\infty\) für \(x\to\infty\). Welche Aussage stimmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>weder ein globales Minimum noch ein globales Maximum</p>]]></text>
+      <text><![CDATA[<p>Das globale Maximum ist \(5\), ein globales Minimum existiert nicht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Minimum bei \(0\) und ein Maximum bei \(1\)</p>]]></text>
+      <text><![CDATA[<p>Das globale Maximum ist \(5\), das globale Minimum ist \(1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht zum offenen Intervall gehörende Randpunkte als Extrema verwendet</p>]]></text>
+        <text><![CDATA[<p>Randwert als Minimum gewählt, obwohl die Funktionswerte unter jede Grenze fallen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur ein globales Minimum bei \(0\)</p>]]></text>
+      <text><![CDATA[<p>Das globale Minimum ist \(1\), ein globales Maximum existiert nicht.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht enthaltenen linken Randpunkt als Minimum verwendet</p>]]></text>
+        <text><![CDATA[<p>Verhalten für \(x\to\infty\) mit wachsenden Funktionswerten verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur ein globales Maximum bei \(1\)</p>]]></text>
+      <text><![CDATA[<p>Es gibt weder ein globales Maximum noch ein globales Minimum.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht enthaltenen rechten Randpunkt als Maximum verwendet</p>]]></text>
+        <text><![CDATA[<p>Aus der unbeschränkten Seite geschlossen, dass auch das Maximum fehlt</p>]]></text>
       </feedback>
     </answer>
   </question>

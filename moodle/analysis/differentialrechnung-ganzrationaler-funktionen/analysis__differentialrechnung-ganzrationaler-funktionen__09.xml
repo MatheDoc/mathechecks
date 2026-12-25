@@ -168,9 +168,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>keine stationäre Stelle</p>]]></text>
+      <text><![CDATA[<p>eine Nullstelle von \(f\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die durch \(f'(x_0)=0\) gegebene stationäre Stelle verneint</p>]]></text>
+        <text><![CDATA[<p>Nullstelle von \(f'\) mit Nullstelle von \(f\) verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -221,9 +221,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>keine stationäre Stelle</p>]]></text>
+      <text><![CDATA[<p>eine Nullstelle von \(f\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die durch \(f'(x_0)=0\) gegebene stationäre Stelle verneint</p>]]></text>
+        <text><![CDATA[<p>Nullstelle von \(f'\) mit Nullstelle von \(f\) verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -429,7 +429,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Es gibt keinen Vorzeichenwechsel.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungerade Vielfachheit fälschlich wie eine gerade Vielfachheit behandelt</p>]]></text>
+        <text><![CDATA[<p>Dritte Potenz fälschlich wie ein Quadrat behandelt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -444,7 +444,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f'(x)=4(x+2)(x-1)^2\): Was geschieht mit dem Vorzeichen von \(f'\) bei \(x=1\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(f'(x)=2(x+3)(x-2)^2\): Was geschieht mit dem Vorzeichen von \(f'\) bei \(x=2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -488,7 +488,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Es bleibt negativ.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positiven Faktor \(x+2\) in der Umgebung von \(1\) als negativ gedeutet</p>]]></text>
+        <text><![CDATA[<p>Positiven Faktor \(x+3\) in der Umgebung von \(2\) als negativ gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(x=1\) gilt \(f'(1)=f^{\prime\prime}(1)=0\), und \(f'\) ist auf beiden Seiten positiv. Wie verläuft \(f\) dort?</p>]]></text>
+      <text><![CDATA[<p>Bei \(x=-3\) gilt \(f'(-3)=f^{\prime\prime}(-3)=0\), und \(f'\) ist auf beiden Seiten positiv. Wie verläuft \(f\) dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,7 +521,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f\) bleibt wachsend und hat bei \(x=1\) eine waagrechte Tangente.</p>]]></text>
+      <text><![CDATA[<p>\(f\) bleibt wachsend und hat bei \(x=-3\) eine waagrechte Tangente.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>

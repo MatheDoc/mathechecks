@@ -5,11 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import combinations
+import math
 import random
 
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical_opt, numerical_opt_none
-from aufgaben.core.tolerances import graph_read_tolerance_from_span
+from aufgaben.core.tolerances import axis_tick_step, graph_read_tolerance_from_span
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import (
     PolynomialCase,
@@ -22,7 +23,8 @@ from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen
 _ROOT_VALUES = (-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0)
 _CENTER_VALUES = (-2.0, -1.0, 0.0, 1.0, 2.0)
 _OFFSET_VALUES = (1.0, 2.0)
-_SCALE_MAGNITUDES = (0.1, 0.12, 0.15, 0.18, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.75, 1.0)
+_SYMMETRY_CENTER_VALUES = (-1.0, 0.0, 1.0)
+_SCALE_MAGNITUDES = (0.01, 0.02, 0.03, 0.04, 0.05, 0.07, 0.1, 0.12, 0.15, 0.18, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0)
 _SINGLE_EVENT_MARGIN = 0.7
 _DOUBLE_EVENT_MARGIN = 0.85
 _TRIPLE_EVENT_MARGIN = 0.75
@@ -33,11 +35,15 @@ _SINGLE_EVENT_MIN_X_WIDTH = 4.25
 _DOUBLE_EVENT_MIN_X_WIDTH = 4.75
 _TRIPLE_EVENT_MIN_X_WIDTH = 4.75
 _MULTI_EVENT_MIN_X_WIDTH = 5.25
-_SEARCH_MARGIN = 3.5
+_SEARCH_MARGIN = 8.0
 _MIN_Y_SPAN = 3.5
 _MAX_Y_ABS = 14.0
-_MIN_INFLECTION_PROMINENCE_ABS = 0.2
-_MIN_INFLECTION_PROMINENCE_REL = 0.02
+_MIN_INFLECTION_PROMINENCE_REL = 0.01
+# Abzulesende Stellen liegen auf halben Einheiten (docs/inhalte.md, "Zahlenwahl").
+_STELLEN_SCHRITT = 0.5
+# Anteil der Kurvenhoehe, den f' eine Einheit neben einer Nullstelle bzw. zwischen
+# benachbarten Extrempunkten mindestens erreicht, damit der Verlauf im Diagramm sichtbar ist.
+_MIN_SICHTBAR_REL = 0.05
 
 _FAMILY_ORDER = (
     "linear",
@@ -55,12 +61,15 @@ _FAMILY_ORDER = (
     "quartic_irreducible_mix",
 )
 
+_SIMPLE_FAMILIES = ("linear", "quadratic_double_root", "quadratic_no_root", "cubic_triple_root")
+
 
 @dataclass(frozen=True)
 class _DerivativeGraphCase:
     family: str
     derivative_case: PolynomialCase
     x_range: tuple[float, float]
+    y_range: tuple[float, float]
     highs: tuple[float, ...]
     lows: tuple[float, ...]
     inflections: tuple[float, ...]
@@ -76,6 +85,8 @@ class AbleitungsgraphFolgernGenerator(TaskGenerator):
         buckets = {family: list(cases) for family, cases in _candidate_pool_by_family().items()}
         families = [family for family in _FAMILY_ORDER if buckets.get(family)]
         rng.shuffle(families)
+        # Einfache Kurven (hoechstens eine besondere Stelle) zuletzt, damit sie sich seltener wiederholen
+        families.sort(key=lambda family: family in _SIMPLE_FAMILIES)
 
         for family in families:
             rng.shuffle(buckets[family])
@@ -97,6 +108,7 @@ class AbleitungsgraphFolgernGenerator(TaskGenerator):
         if len(selected) < count:
             raise ValueError("Zu wenige geeignete Kandidaten fuer ableitungsgraph-folgern.")
 
+        rng.shuffle(selected)
         return [_build_task(case) for case in selected]
 
 
@@ -112,8 +124,13 @@ def _candidate_pool_by_family() -> dict[str, tuple[_DerivativeGraphCase, ...]]:
             min_width=8.0,
         )
         inflections = _roots_with_sign_change(base_case.derivative(1), search_range)
+        if not all(_ist_ablesestelle(value) for value in inflections):
+            continue
         x_range = _final_x_range(real_roots, support_points, inflections)
-        scales = _preferred_scales(base_case, x_range)
+        punkte = _punkte(real_roots, inflections)
+        if not _verlauf_ist_eindeutig(base_case, real_roots, inflections, x_range):
+            continue
+        scales = _preferred_scales(base_case, punkte, x_range)
         if not scales:
             continue
 
@@ -133,7 +150,9 @@ def _candidate_pool_by_family() -> dict[str, tuple[_DerivativeGraphCase, ...]]:
 
             if len(highs) > 2 or len(lows) > 2 or len(inflections_rounded) > 3:
                 continue
-            if not _is_graphically_clear(derivative_case, highs, lows, inflections_rounded, x_range):
+            if not _is_graphically_clear(
+                derivative_case, highs, lows, inflections_rounded, real_roots, x_range
+            ):
                 continue
 
             seen_signatures.add(signature)
@@ -142,6 +161,7 @@ def _candidate_pool_by_family() -> dict[str, tuple[_DerivativeGraphCase, ...]]:
                     family=family,
                     derivative_case=derivative_case,
                     x_range=x_range,
+                    y_range=_y_range(derivative_case, punkte, x_range),
                     highs=highs,
                     lows=lows,
                     inflections=inflections_rounded,
@@ -216,39 +236,23 @@ def _iter_base_cases() -> list[tuple[str, PolynomialCase, tuple[float, ...], tup
                 )
             )
 
-    for root_a, root_b, root_c in combinations(_ROOT_VALUES, 3):
-        cases.append(
-            (
-                "cubic_three_roots",
-                PolynomialCase(multiply_polynomials((1.0, -root_a), (1.0, -root_b), (1.0, -root_c))),
-                (root_a, root_b, root_c),
-                (root_a, root_b, root_c),
-            )
-        )
+    # Bei diesen Familien haetten die Extremstellen von f' krumme Werte (z. B. 0,45). Ein Faktor
+    # ohne Nullstelle verschiebt sie auf halbe Einheiten, die Nullstellen bleiben unveraendert.
+    for roots in combinations(_ROOT_VALUES, 3):
+        cases.extend(_faelle_mit_glatten_extremstellen("cubic_three_roots", roots))
 
-    for linear_root in _ROOT_VALUES:
-        for center in _CENTER_VALUES:
-            for offset in _OFFSET_VALUES:
-                cases.append(
-                    (
-                        "cubic_irreducible_mix",
-                        PolynomialCase(
-                            multiply_polynomials((1.0, -linear_root), _irreducible_quadratic(center, offset))
-                        ),
-                        (linear_root,),
-                        tuple(sorted((linear_root, center))),
-                    )
-                )
+    for root in _ROOT_VALUES:
+        for left, right in combinations([0.5 * step for step in range(-6, 7)], 2):
+            # f''(x) = 3(x - left)(x - right), der konstante Summand folgt aus f'(root) = 0
+            without_constant = PolynomialCase((1.0, -1.5 * (left + right), 3.0 * left * right, 0.0))
+            derivative_case = PolynomialCase((*without_constant.coeffs[:3], -without_constant.evaluate(root)))
+            if derivative_case.evaluate(left) * derivative_case.evaluate(right) > 1e-9:
+                cases.append(("cubic_irreducible_mix", derivative_case, (root,), (root,)))
 
-    for roots in combinations(_ROOT_VALUES, 4):
-        cases.append(
-            (
-                "quartic_four_roots",
-                PolynomialCase(multiply_polynomials(*tuple((1.0, -root) for root in roots))),
-                roots,
-                roots,
-            )
-        )
+    # Vier bzw. zwei einfache Nullstellen: nur symmetrische Lagen ergeben drei glatte Extremstellen.
+    for center in _SYMMETRY_CENTER_VALUES:
+        roots = (center - 2.5, center - 1.0, center + 1.0, center + 2.5)
+        cases.extend(_faelle_mit_glatten_extremstellen("quartic_four_roots", roots))
 
     for root_a, root_b in combinations(_ROOT_VALUES, 2):
         factor_a = (1.0, -root_a)
@@ -264,14 +268,10 @@ def _iter_base_cases() -> list[tuple[str, PolynomialCase, tuple[float, ...], tup
 
     for double_root in _ROOT_VALUES:
         remaining = [root for root in _ROOT_VALUES if root != double_root]
-        for root_b, root_c in combinations(remaining, 2):
-            factor = (1.0, -double_root)
-            cases.append(
-                (
-                    "quartic_double_two_simple",
-                    PolynomialCase(multiply_polynomials(factor, factor, (1.0, -root_b), (1.0, -root_c))),
-                    tuple(sorted((double_root, root_b, root_c))),
-                    tuple(sorted((double_root, root_b, root_c))),
+        for simple_roots in combinations(remaining, 2):
+            cases.extend(
+                _faelle_mit_glatten_extremstellen(
+                    "quartic_double_two_simple", (double_root, double_root, *simple_roots)
                 )
             )
 
@@ -289,50 +289,112 @@ def _iter_base_cases() -> list[tuple[str, PolynomialCase, tuple[float, ...], tup
                 )
             )
 
-    for root_a, root_b in combinations(_ROOT_VALUES, 2):
-        for center in _CENTER_VALUES:
-            for offset in _OFFSET_VALUES:
-                cases.append(
-                    (
-                        "quartic_irreducible_mix",
-                        PolynomialCase(
-                            multiply_polynomials(
-                                (1.0, -root_a),
-                                (1.0, -root_b),
-                                _irreducible_quadratic(center, offset),
-                            )
-                        ),
-                        tuple(sorted((root_a, root_b))),
-                        tuple(sorted((root_a, root_b, center))),
-                    )
-                )
+    for center in _SYMMETRY_CENTER_VALUES:
+        cases.extend(
+            _faelle_mit_glatten_extremstellen("quartic_irreducible_mix", (center - 3.0, center + 3.0))
+        )
 
     return cases
+
+
+def _faelle_mit_glatten_extremstellen(
+    family: str,
+    roots: tuple[float, ...],
+) -> list[tuple[str, PolynomialCase, tuple[float, ...], tuple[float, ...]]]:
+    """Kurven mit den Nullstellen *roots*, deren Extremstellen auf halben Einheiten liegen.
+
+    Ansatz: f'(x) = P(x) * (x^2 + b*x + c), P mit den Nullstellen *roots*. Aus f''(u) = f''(v) = 0
+    folgen b und c. Der quadratische Faktor darf keine Nullstelle haben. Ob auch die uebrigen
+    Extremstellen glatt sind, prueft der Kandidatenfilter.
+    """
+    nullstellen = PolynomialCase(multiply_polynomials(*((1.0, -root) for root in roots)))
+    mal_x = PolynomialCase((*nullstellen.coeffs, 0.0))
+    mal_x2 = PolynomialCase((*nullstellen.coeffs, 0.0, 0.0))
+    distinct_roots = tuple(sorted(set(roots)))
+    low = 2.0 * min(roots) - 4.0
+    stellen = [
+        0.5 * step for step in range(int(low), int(2.0 * max(roots) + 4.0) + 1) if 0.5 * step not in distinct_roots
+    ]
+
+    cases: list[tuple[str, PolynomialCase, tuple[float, ...], tuple[float, ...]]] = []
+    for u, v in combinations(stellen, 2):
+        a1, b1, d1 = (case.derivative_value(u) for case in (mal_x, nullstellen, mal_x2))
+        a2, b2, d2 = (case.derivative_value(v) for case in (mal_x, nullstellen, mal_x2))
+        determinant = a1 * b2 - a2 * b1
+        if abs(determinant) < 1e-9:
+            continue
+        b_value = (b1 * d2 - b2 * d1) / determinant
+        c_value = (a2 * d1 - a1 * d2) / determinant
+        if c_value - 0.25 * b_value * b_value < 0.1:
+            continue
+        derivative_case = PolynomialCase(multiply_polynomials(nullstellen.coeffs, (1.0, b_value, c_value)))
+        cases.append((family, derivative_case, distinct_roots, distinct_roots))
+
+    return cases
+
+
+def _ist_ablesestelle(value: float) -> bool:
+    return abs(value / _STELLEN_SCHRITT - round(value / _STELLEN_SCHRITT)) < 1e-3
+
+
+def _verlauf_ist_eindeutig(
+    derivative_case: PolynomialCase,
+    real_roots: tuple[float, ...],
+    inflections: tuple[float, ...],
+    x_range: tuple[float, float],
+) -> bool:
+    """Nullstellen und Extrempunkte von f' heben sich sichtbar ab, keine Beinahe-Sattelstellen."""
+    y_values = _werte_im_kernbereich(derivative_case, _punkte(real_roots, inflections), x_range)
+    y_span = max(y_values) - min(y_values)
+    minimum = _MIN_SICHTBAR_REL * y_span
+
+    # Vorzeichen neben jeder Nullstelle erkennbar (Abstand 1 bzw. bis zur Mitte der Nachbarn)
+    for root in real_roots:
+        for direction in (-1.0, 1.0):
+            others = [abs(other - root) for other in real_roots if (other - root) * direction > 1e-9]
+            distance = min([1.0, *(0.5 * value for value in others)])
+            if abs(derivative_case.evaluate(root + direction * distance)) < minimum:
+                return False
+
+    heights = [derivative_case.evaluate(value) for value in inflections]
+    if any(abs(right - left) < 2.0 * minimum for left, right in zip(heights, heights[1:])):
+        return False
+
+    # Fast waagerechte Stellen ohne Extrempunkt: nur an Nullstellen von f' (dreifache Nullstelle)
+    second = derivative_case.derivative(1)
+    slope_limit = 0.6 * y_span / (x_range[1] - x_range[0])
+    for value in _roots_with_sign_change(derivative_case.derivative(2), x_range):
+        if abs(second.evaluate(value)) < slope_limit and not any(abs(value - root) < 1e-3 for root in real_roots):
+            return False
+    return True
 
 
 def _build_task(case: _DerivativeGraphCase) -> Task:
     x_tolerance = graph_read_tolerance_from_span(case.x_range[1] - case.x_range[0])
     visual = build_plotly_visual_from_cases(
         [case.derivative_case],
-        names=["f'"],
+        names=["f'(x)"],
         x_range=case.x_range,
+        y_range=case.y_range,
         title="",
         x_axis="",
         y_axis="",
         showlegend=False,
     )
+    # f' wie in Skript und Beispiel rot, damit der Graph nicht fuer f gehalten wird
+    visual["spec"]["curves"][0]["line"]["color"] = "#e6194b"
 
     return Task(
         einleitung=(
             "Das Diagramm zeigt den Graphen der ersten Ableitungsfunktion $f'$ einer ganzrationalen "
-            "Funktion $f$. Gib die x-Werte jeweils in aufsteigender Reihenfolge an. "
-            "Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme"
+            "Funktion $f$. Gib die $x$-Werte jeweils in aufsteigender Reihenfolge an. "
+            "Nicht immer werden alle Felder gebraucht."
         ),
         fragen=[
-            "die x-Werte aller Hochpunkte von $f$.",
-            "die x-Werte aller Tiefpunkte von $f$.",
-            "die x-Werte aller Wendestellen von $f$ mit Krümmungswechsel von linksgekrümmt nach rechtsgekrümmt.",
-            "die x-Werte aller Wendestellen von $f$ mit Krümmungswechsel von rechtsgekrümmt nach linksgekrümmt.",
+            "Bestimme die $x$-Werte aller Hochpunkte von $f$.",
+            "Bestimme die $x$-Werte aller Tiefpunkte von $f$.",
+            "Bestimme alle Wendestellen von $f$, an denen $f$ von linksgekrümmt nach rechtsgekrümmt wechselt.",
+            "Bestimme alle Wendestellen von $f$, an denen $f$ von rechtsgekrümmt nach linksgekrümmt wechselt.",
         ],
         antworten=[
             _x_slot_answer(case.highs, slot_count=2, tolerance=x_tolerance),
@@ -414,9 +476,44 @@ def _classification_delta(
     return max(0.12, min(0.45, max_delta, span_delta))
 
 
-def _preferred_scales(base_case: PolynomialCase, x_range: tuple[float, float]) -> tuple[float, ...]:
-    x_values = _sample_x_values(x_range, steps=240)
-    y_values = [base_case.evaluate(x_value) for x_value in x_values]
+def _punkte(real_roots: tuple[float, ...], inflections: tuple[float, ...]) -> tuple[float, ...]:
+    return tuple(sorted(set(real_roots + inflections)))
+
+
+def _werte_im_kernbereich(
+    case: PolynomialCase,
+    punkte: tuple[float, ...],
+    x_range: tuple[float, float],
+) -> list[float]:
+    """Funktionswerte rund um die abzulesenden Stellen, ohne die steilen Aeste am Rand."""
+    margin = 1.2 if len(punkte) == 1 else 0.6
+    x_min = max(x_range[0], min(punkte) - margin)
+    x_max = min(x_range[1], max(punkte) + margin)
+    return [case.evaluate(x_value) for x_value in _sample_x_values((x_min, x_max), steps=240)]
+
+
+def _y_range(
+    case: PolynomialCase,
+    punkte: tuple[float, ...],
+    x_range: tuple[float, float],
+) -> tuple[float, float]:
+    """y-Ausschnitt nach dem Kernbereich; steile Aeste laufen aus dem Bild."""
+    y_values = [0.0, *_werte_im_kernbereich(case, punkte, x_range)]
+    span = max(y_values) - min(y_values)
+    y_pad = 0.12 * span
+    y_step = axis_tick_step(span + 2.0 * y_pad)
+    return (
+        y_step * math.floor((min(y_values) - y_pad) / y_step),
+        y_step * math.ceil((max(y_values) + y_pad) / y_step),
+    )
+
+
+def _preferred_scales(
+    base_case: PolynomialCase,
+    punkte: tuple[float, ...],
+    x_range: tuple[float, float],
+) -> tuple[float, ...]:
+    y_values = _werte_im_kernbereich(base_case, punkte, x_range)
     y_span = max(y_values) - min(y_values)
     y_abs = max(abs(value) for value in y_values)
 
@@ -568,15 +665,17 @@ def _is_graphically_clear(
     highs: tuple[float, ...],
     lows: tuple[float, ...],
     inflections: tuple[float, ...],
+    points_real: tuple[float, ...],
     x_range: tuple[float, float],
 ) -> bool:
     x_min, x_max = x_range
+    points_all = _punkte(points_real, inflections)
     for points in (highs, lows, inflections):
         if not all(x_min + 0.15 < value < x_max - 0.15 for value in points):
             return False
         if _min_distance(points) < 0.55:
             return False
-    if not _inflections_are_visible(derivative_case, inflections, x_range):
+    if not _inflections_are_visible(derivative_case, inflections, points_all, x_range):
         return False
     return True
 
@@ -584,15 +683,15 @@ def _is_graphically_clear(
 def _inflections_are_visible(
     derivative_case: PolynomialCase,
     inflections: tuple[float, ...],
+    points: tuple[float, ...],
     x_range: tuple[float, float],
 ) -> bool:
     if not inflections:
         return True
 
-    x_values = _sample_x_values(x_range, steps=240)
-    y_values = [derivative_case.evaluate(x_value) for x_value in x_values]
+    y_values = _werte_im_kernbereich(derivative_case, points, x_range)
     y_span = max(y_values) - min(y_values)
-    min_prominence = max(_MIN_INFLECTION_PROMINENCE_ABS, _MIN_INFLECTION_PROMINENCE_REL * y_span)
+    min_prominence = _MIN_INFLECTION_PROMINENCE_REL * y_span
 
     for inflection in inflections:
         delta = _classification_delta(inflection, inflections, x_range)

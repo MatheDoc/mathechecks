@@ -126,7 +126,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie wird die Länge des Intervalls \([a;b]\) im Differenzenquotienten berechnet?</p>]]></text>
+      <text><![CDATA[<p>Wie groß ist die mittlere Änderungsrate von \(f(x)=x^2-2x\) auf \([-2;0]\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(b-a\)</p>]]></text>
+      <text><![CDATA[<p>\(-4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a-b\)</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Reihenfolge der Intervallgrenzen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Änderung des Funktionswerts vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a+b\)</p>]]></text>
+      <text><![CDATA[<p>\(-8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Intervallgrenzen addiert</p>]]></text>
+        <text><![CDATA[<p>Nur die Änderung der Funktionswerte berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\frac{a+b}{2}\)</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Intervalllänge mit Intervallmitte verwechselt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenfehler beim Einsetzen der negativen Zahl</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f(1)=2\) und \(f(5)=10\). Wie groß ist die mittlere Änderungsrate auf \([1;5]\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f(0)=1\) und \(f(2)=9\). Wie groß ist die mittlere Änderungsrate auf \([0;2]\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,7 +203,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -215,13 +215,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Änderung der Stelle durch Änderung des Funktionswerts geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Summe der Funktionswerte durch die Intervalllänge geteilt</p>]]></text>
       </feedback>
@@ -529,7 +529,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>die Änderung von \(f\) genau an der Stelle \(a\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mittlere und momentane Änderungsrate verwechselt</p>]]></text>
+        <text><![CDATA[<p>Änderung an einer einzelnen Stelle statt im ganzen Intervall gemeint</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

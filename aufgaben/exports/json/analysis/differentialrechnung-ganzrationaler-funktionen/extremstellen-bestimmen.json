@@ -1,302 +1,302 @@
 [
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^2+8x-10. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}5x^2-3x-4. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-2x^3-3x^2+36x+20. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=30,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=-30,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=64,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-61,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^2-8x+4. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=2,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-12,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=2x^3-3x^2-12x-4. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-18,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=18,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=3,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-24,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^2+6x-8. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=2,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-17,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-2x^3+9x^2+24x+12. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=30,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=-30,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=124,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^2-8x+5. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=2,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-11,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^3-6x^2+9x. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=3,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=6,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=4,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=0,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^2-8x+20. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=36,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^3-3x^2-9x-10. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=3,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-12,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=12,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-37,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^2+4x-5. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-2x^3-9x^2+24x-6. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=30,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=-30,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=7,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-118,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^2+8x+20. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=36,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^3-1{,}5x^2-36x+8. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-21,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=21,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=75,50:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-96,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-3x^2+18x-8. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
       "den Hochpunkt des Graphen von $f$.",
       "den Tiefpunkt des Graphen von $f$."
     ],
     "antworten": [
       "$ x_1 = ${1:NUMERICAL_OPT:=3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=19,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3-6x^2-9x+10. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=-1,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=6,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=14,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=10,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^2+8x+4. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=20,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^3-3x+4. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=6,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=2,00:0,01}$ \\big) $</span>"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=3x^2+24. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
-    "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-      "den Hochpunkt des Graphen von $f$.",
-      "den Tiefpunkt des Graphen von $f$."
-    ],
-    "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=6,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=1,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
       "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=24,00:0,01}$ \\big) $</span>"
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-8,50:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3-6x^2-9x-4. $$ Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. Nicht benötigte Felder setzt du auf 'keine Lösung'. Bestimme",
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=x^3+3x^2-9x+4. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
     "fragen": [
-      "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
-      "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
       "den Hochpunkt des Graphen von $f$.",
       "den Tiefpunkt des Graphen von $f$."
     ],
     "antworten": [
-      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=-1,00:0,01}",
-      "$f''(x_1)=${1:NUMERICAL_OPT:=6,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt} $\\qquad$ $f''(x_2)=${1:NUMERICAL_OPT:=-6,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt}",
-      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=0,00:0,01}$ \\big) $</span>",
-      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\big) $</span>"
+      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-12,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=12,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=31,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^2-x-6. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-0,50:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-0,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,75:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}5x^3-1{,}5x^2. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=3,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=0,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}25x^2+2x-6. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=0,50:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-10,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}2x^3-3x^2+14{,}4x-3. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=6,00:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-1,20:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=1,20:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=19,40:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=6,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=18,60:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-2x^2+12x+5. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-4,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=23,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-2x^3+6x^2+7{,}5x+9. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-0,50:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=2,50:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=18,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=-18,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=2,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=34,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-0,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=7,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}2x^2-1{,}8x+5. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=4,50:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=0,40:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=4,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=0,95:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}25x^3-3x-2. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=3,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=2,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-6,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}1x^2+1{,}2x-4. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=6,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-0,20:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=6,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-0,40:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-x^3-1{,}5x^2+18x+1. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=15,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=-15,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=23,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-39,50:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=3x^2-6x. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=1,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=6,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=0{,}1x^3+0{,}6x^2-7. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-4,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-1,20:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=1,20:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-3,80:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-7,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}4x^2-2x-1. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-2,50:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-0,80:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-2,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,50:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}4x^3-2{,}4x^2-4{,}5x. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-2,50:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=-1,50:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=1,20:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=-1,20:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-1,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=2,70:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=-2,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=2,50:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=1{,}5x^2-6x-1. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=3,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-7,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=2x^3+3x^2-12x-6. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-18,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=18,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=14,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-13,00:0,01}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-1{,}5x^2-9x+2. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=NONE}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=NONE} $\\quad$ Art:{1:MC:~Hochpunkt~Tiefpunkt~=keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=15,50:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $$ f(x)=-0{,}25x^3+1{,}5x^2-4. $$ Gib die Stellen in aufsteigender Reihenfolge an. Nicht immer werden alle Felder gebraucht. Bestimme",
+    "fragen": [
+      "alle Stellen, die die notwendige Bedingung für Extremstellen erfüllen.",
+      "an jeder dieser Stellen den Wert von $f''$ und die Art des Extrempunkts.",
+      "den Hochpunkt des Graphen von $f$.",
+      "den Tiefpunkt des Graphen von $f$."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01} $\\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}",
+      "$f''(x_1)=${1:NUMERICAL_OPT:=3,00:0,01} $\\quad$ Art:{1:MC:~Hochpunkt~=Tiefpunkt~keine}<br>$f''(x_2)=${1:NUMERICAL_OPT:=-3,00:0,01} $\\quad$ Art:{1:MC:~=Hochpunkt~Tiefpunkt~keine}",
+      "<span class=\"eingabe-gruppe\">$ H\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=4,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ T\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\big) $</span>"
     ]
   }
 ]

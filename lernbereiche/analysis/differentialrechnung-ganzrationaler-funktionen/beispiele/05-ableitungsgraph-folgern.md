@@ -6,7 +6,7 @@ permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen
 Das Diagramm zeigt den Graphen der ersten Ableitung $f'(x)$ einer ganzrationalen Funktion $f$.
 
 {% include graph.html
-   funktionen='[{"name":"f\u2032", "term":"-x^2+2*x+3", "color":"#4363d8"}]'
+   funktionen='[{"name":"f\u2032(x)", "term":"-x^2+2*x+3", "color":"#e6194b"}]'
    xmin=-3 xmax=5 ymin=-3 ymax=5
 %}
 

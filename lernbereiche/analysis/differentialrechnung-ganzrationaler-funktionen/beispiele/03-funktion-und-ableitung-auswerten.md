@@ -12,6 +12,8 @@ Bestimme
 - die Tangentensteigung an der Stelle $x=0$,
 - die Stelle mit $f'(x)=6$.
 
+**Lösung:**
+
 - Funktionswert berechnen
 
     $$f(3)=3^2-4\cdot 3+1=9-12+1=-2$$

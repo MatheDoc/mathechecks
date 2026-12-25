@@ -3,14 +3,14 @@ layout: null
 permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/07-extremstellen-bestimmen.html
 ---
 
-Bestimme Hochpunkt und Tiefpunkt der Funktion $f(x)=x^3-3x+1$.
+Bestimme den Hochpunkt und den Tiefpunkt des Graphen der Funktion $f(x)=x^3-3x+1$.
 
 - Notwendige Bedingung prüfen
 
     $$\begin{aligned}
     f'(x) &= 3x^2-3 \\
     3x^2-3 &= 0 \\
-    x^2-1 &= 0 \\
+    x^2 &= 1 \\
     x &= -1 \text{ oder } x=1
     \end{aligned}$$
 
@@ -20,11 +20,12 @@ Bestimme Hochpunkt und Tiefpunkt der Funktion $f(x)=x^3-3x+1$.
 
     $$f^{\prime\prime}(x)=6x$$
 
-    $$f^{\prime\prime}(-1)=-6<0 \quad\Rightarrow\quad \text{Hochpunkt}$$
+    $$\begin{aligned}
+    f^{\prime\prime}(-1) &= -6<0 \quad\Rightarrow\quad \text{Hochpunkt} \\
+    f^{\prime\prime}(1) &= 6>0 \quad\Rightarrow\quad \text{Tiefpunkt}
+    \end{aligned}$$
 
-    $$f^{\prime\prime}(1)=6>0 \quad\Rightarrow\quad \text{Tiefpunkt}$$
-
-- Zugehörige y-Werte berechnen
+- Zugehörige $y$-Werte berechnen
 
     $$\begin{aligned}
     f(-1) &= (-1)^3-3\cdot(-1)+1 = -1+3+1 = 3 \\

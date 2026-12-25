@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=6x-12\\). Welche Stelle erfüllt die notwendige Wendebedingung?",
+            "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=6x-12\\). Welche Stelle erfüllt die notwendige Bedingung für Wendestellen?",
             "antworten": [
                 "\\(x=2\\)",
                 "\\(x=-2\\)",
@@ -42,7 +42,7 @@
                 "Konstanten Term \\(12\\) als Lösung übernommen"
             ],
             "vorlage": {
-                "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=[[T]]\\). Welche Stelle erfüllt die notwendige Wendebedingung?",
+                "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=[[T]]\\). Welche Stelle erfüllt die notwendige Bedingung für Wendestellen?",
                 "antworten": ["\\(x=[[r]]\\)","\\(x=[[f1]]\\)","\\(x=[[a]]\\)","\\(x=[[b]]\\)"],
                 "fehler": ["Vorzeichen beim Lösen von \\([[T]]=0\\) vertauscht","Koeffizienten \\([[a]]\\) als Lösung übernommen","Konstanten Term \\([[b]]\\) als Lösung übernommen"]
             },
@@ -63,15 +63,15 @@
             ]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(1)=0\\) und \\(f^{\\prime\\prime\\prime}(1)=-4\\). Welche Aussage ist richtig?",
+            "frage": "Es gilt \\(f^{\\prime\\prime}(3)=0\\) und \\(f^{\\prime\\prime\\prime}(3)=-4\\). Welche Aussage ist richtig?",
             "antworten": [
-                "Bei \\(x=1\\) liegt eine Wendestelle vor.",
-                "Bei \\(x=1\\) liegt keine Wendestelle vor.",
+                "Bei \\(x=3\\) liegt eine Wendestelle vor.",
+                "Bei \\(x=3\\) liegt keine Wendestelle vor.",
                 "Die Bedingungen erlauben keine Entscheidung.",
                 "Bei \\(x=-4\\) liegt eine Wendestelle vor."
             ],
             "fehler": [
-                "Von \\(f^{\\prime\\prime\\prime}(1)<0\\) fälschlich auf das Fehlen einer Wendestelle geschlossen",
+                "Von \\(f^{\\prime\\prime\\prime}(3)<0\\) fälschlich auf das Fehlen einer Wendestelle geschlossen",
                 "Den von null verschiedenen Wert der dritten Ableitung nicht als hinreichend erkannt",
                 "Ableitungswert \\(-4\\) mit der Wendestelle verwechselt"
             ]
@@ -105,7 +105,7 @@
             ]
         },
         {
-            "frage": "Eine Wendestelle \\(x_0\\) ist bestätigt. Wie erhältst du die y-Koordinate des Wendepunkts?",
+            "frage": "Eine Wendestelle \\(x_0\\) ist bestätigt. Wie erhältst du die \\(y\\)-Koordinate des Wendepunkts?",
             "antworten": [
                 "\\(x_0\\) in \\(f\\) einsetzen",
                 "\\(x_0\\) in \\(f'\\) einsetzen",
@@ -113,7 +113,7 @@
                 "\\(x_0\\) in \\(f^{\\prime\\prime\\prime}\\) einsetzen"
             ],
             "fehler": [
-                "Steigung statt y-Koordinate des Graphen berechnet",
+                "Steigung statt \\(y\\)-Koordinate des Graphen berechnet",
                 "Notwendige Wendebedingung erneut ausgewertet statt den Funktionswert zu berechnen",
                 "Hinreichenden Test erneut ausgewertet statt den Funktionswert zu berechnen"
             ]
@@ -147,17 +147,21 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=12x+6\\). Welche Gleichung bestimmt den Wendestellenkandidaten?",
-            "antworten": [
-                "\\(12x+6=0\\)",
-                "\\(12x+6=1\\)",
-                "\\(12x=0\\)",
-                "\\(6=0\\)"
-            ],
-            "fehler": [
-                "Zweite Ableitung auf \\(1\\) statt auf \\(0\\) gesetzt",
-                "Konstanten Term der zweiten Ableitung weggelassen",
-                "Variablen Term der zweiten Ableitung weggelassen"
+            "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=12x^2-24x\\). Welche Stellen erfüllen die notwendige Bedingung für Wendestellen?",
+            "antworten": ["\\(x=0\\) und \\(x=2\\)", "nur \\(x=2\\)", "\\(x=0\\) und \\(x=-2\\)", "\\(x=0\\) und \\(x=24\\)"],
+            "fehler": ["Durch \\(x\\) geteilt und dabei die Lösung \\(x=0\\) verloren", "Vorzeichenfehler beim Auflösen des zweiten Faktors", "Koeffizient von \\(x\\) als Nullstelle übernommen, ohne durch den Leitkoeffizienten zu teilen"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=[[a]]x^2-[[b]]x\\). Welche Stellen erfüllen die notwendige Bedingung für Wendestellen?",
+                "antworten": ["\\(x=0\\) und \\(x=[[r]]\\)", "nur \\(x=[[r]]\\)", "\\(x=0\\) und \\(x=-[[r]]\\)", "\\(x=0\\) und \\(x=[[b]]\\)"]
+            },
+            "rechnung": {"b": "a*r"},
+            "varianten": [
+                {"a": "12", "r": "2", "b": "24"},
+                {"a": "6", "r": "3", "b": "18"},
+                {"a": "3", "r": "4", "b": "12"},
+                {"a": "2", "r": "5", "b": "10"},
+                {"a": "6", "r": "5", "b": "30"},
+                {"a": "3", "r": "6", "b": "18"}
             ]
         }
     ]

@@ -338,7 +338,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstelle eines Polynoms führt typischerweise zu keinem Vorzeichenwechsel?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=(x+1)^2(x-4)\). Auf welchem größtmöglichen Intervall ist \(f\) rechtsgekrümmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>eine Nullstelle gerader Vielfachheit</p>]]></text>
+      <text><![CDATA[<p>\((-\infty;4]\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Nullstelle ungerader Vielfachheit</p>]]></text>
+      <text><![CDATA[<p>\([-1;4]\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungerade statt gerade Vielfachheit gewählt</p>]]></text>
+        <text><![CDATA[<p>Intervall an der Nullstelle ohne Vorzeichenwechsel geteilt und nur den rechten Teil genannt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>jede einfache Nullstelle</p>]]></text>
+      <text><![CDATA[<p>\((-\infty;-1]\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einfache Nullstellen wechseln typischerweise das Vorzeichen</p>]]></text>
+        <text><![CDATA[<p>Intervall an der Nullstelle ohne Vorzeichenwechsel beendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>jede Nullstelle bei \(x=0\)</p>]]></text>
+      <text><![CDATA[<p>\([4;\infty)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenwechsel fälschlich von der Lage bei \(0\) abhängig gemacht</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstelle eines Polynoms führt typischerweise zu einem Vorzeichenwechsel?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=(x-2)(x^2-4x+4)\). Ist \(x=2\) eine Wendestelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>eine Nullstelle ungerader Vielfachheit</p>]]></text>
+      <text><![CDATA[<p>Ja, weil \(f^{\prime\prime}\) dort das Vorzeichen wechselt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Nullstelle gerader Vielfachheit</p>]]></text>
+      <text><![CDATA[<p>Ja, weil \(f^{\prime\prime}(2)=0\) gilt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gerade statt ungerade Vielfachheit gewählt</p>]]></text>
+        <text><![CDATA[<p>Notwendige Bedingung als hinreichend angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>jede doppelte Nullstelle</p>]]></text>
+      <text><![CDATA[<p>Nein, weil \(f^{\prime\prime\prime}(2)=0\) gilt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Doppelte Nullstellen wechseln typischerweise nicht das Vorzeichen</p>]]></text>
+        <text><![CDATA[<p>Aus der dritten Ableitung mit Wert \(0\) fälschlich geschlossen, dass keine Wendestelle vorliegt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur eine Nullstelle bei \(x=0\)</p>]]></text>
+      <text><![CDATA[<p>Nein, weil \(x^2-4x+4\) das Vorzeichen nicht wechselt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenwechsel fälschlich auf die Stelle \(0\) beschränkt</p>]]></text>
+        <text><![CDATA[<p>Nur einen Faktor betrachtet und den Vorzeichenwechsel von \(x-2\) übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -539,7 +539,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie ändert sich zu keiner Krümmung.</p>]]></text>
+      <text><![CDATA[<p>Rechts von \(x_0\) ist der Graph nicht mehr gekrümmt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle der zweiten Ableitung fälschlich als dauerhaft fehlende Krümmung gedeutet</p>]]></text>
       </feedback>

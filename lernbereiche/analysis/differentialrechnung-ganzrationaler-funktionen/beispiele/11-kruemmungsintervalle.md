@@ -7,11 +7,14 @@ Bestimme die Krümmungsintervalle der Funktion $f(x)=x^3-3x^2+2$.
 
 - Zweite Ableitung berechnen
 
-    $$f^{\prime\prime}(x)=6x-6=6(x-1)$$
+    $$\begin{aligned}
+    f'(x) &= 3x^2-6x \\
+    f^{\prime\prime}(x) &= 6x-6
+    \end{aligned}$$
 
 - Nullstelle von $f^{\prime\prime}$ bestimmen
 
-    $$x=1$$
+    $$6x-6=0 \quad\Rightarrow\quad x=1$$
 
     Diese Stelle zerlegt die Zahlengerade in zwei Intervalle.
 
@@ -19,7 +22,7 @@ Bestimme die Krümmungsintervalle der Funktion $f(x)=x^3-3x^2+2$.
 
     | Intervall | $(-\infty;1]$ | $[1;\infty)$ |
     |---|---|---|
-    | Beispielwert | $x=0$ | $x=2$ |
+    | Teststelle | $x=0$ | $x=2$ |
     | Wert von $f^{\prime\prime}(x)$ | $-6$ | $6$ |
     | Vorzeichen | $-$ | $+$ |
     | Folgerung | rechtsgekrümmt / konkav | linksgekrümmt / konvex |

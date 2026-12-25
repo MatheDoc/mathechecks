@@ -19,7 +19,7 @@ Bestimme die Monotonieintervalle der Funktion $f(x)=x^3-3x+1$.
 
     | Intervall | $(-\infty;-1]$ | $[-1;1]$ | $[1;\infty)$ |
     |---|---|---|---|
-    | Beispielwert | $x=-2$ | $x=0$ | $x=2$ |
+    | Teststelle | $x=-2$ | $x=0$ | $x=2$ |
     | Wert von $f'(x)$ | $9$ | $-3$ | $9$ |
     | Vorzeichen | $+$ | $-$ | $+$ |
     | Folgerung | streng monoton wachsend | streng monoton fallend | streng monoton wachsend |

@@ -6,9 +6,9 @@
             "fehler": ["Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet", "Krümmung mit Monotonie verwechselt", "Positive zweite Ableitung fälschlich als fallenden Verlauf gedeutet"]
         },
         {
-            "frage": "Welche Krümmung hat der Graph von \\(f\\), wenn \\(f^{\\prime\\prime}(x)<0\\) gilt?",
-            "antworten": ["rechtsgekrümmt und konkav", "linksgekrümmt und konvex", "streng fallend", "streng steigend"],
-            "fehler": ["Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet", "Krümmung mit Monotonie verwechselt", "Negative zweite Ableitung fälschlich als steigenden Verlauf gedeutet"]
+            "frage": "\\(f\\) ist auf \\([0;5]\\) streng monoton wachsend. Was folgt daraus für die Krümmung auf \\([0;5]\\)?",
+            "antworten": ["Nichts, beide Krümmungen sind möglich.", "\\(f\\) ist dort linksgekrümmt.", "\\(f\\) ist dort rechtsgekrümmt.", "\\(f\\) ist dort nicht gekrümmt."],
+            "fehler": ["Wachsend mit linksgekrümmt gleichgesetzt", "Monotonie als Aussage über das Vorzeichen der zweiten Ableitung gedeutet", "Streng monotones Wachstum mit linearem Wachstum verwechselt"]
         },
         {
             "frage": "Wozu bestimmt man bei einer Krümmungsuntersuchung zuerst die Nullstellen von \\(f^{\\prime\\prime}\\)?",
@@ -16,22 +16,22 @@
             "fehler": ["Nullstellen der zweiten Ableitung mit Nullstellen der Funktion verwechselt", "Stellen mit Funktionswerten verwechselt", "Krümmungsuntersuchung fälschlich auf das Vorzeichen der ersten Ableitung bezogen"]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=2x\\). Wo ist \\(f\\) linksgekrümmt?",
-            "antworten": ["auf \\((0;\\infty)\\)", "auf \\(( -\\infty;0)\\)", "auf ganz \\(\\mathbb{R}\\)", "nirgends"],
+            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=2x\\). Auf welchem größtmöglichen Intervall ist \\(f\\) linksgekrümmt?",
+            "antworten": ["auf \\([0;\\infty)\\)", "auf \\((-\\infty;0]\\)", "auf ganz \\(\\mathbb{R}\\)", "nirgends"],
             "fehler": ["Negatives statt positives Vorzeichen von \\(2x\\) gewählt", "Vorzeichenwechsel bei \\(x=0\\) nicht berücksichtigt", "Den positiven Bereich von \\(2x\\) übersehen"]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=-3x\\). Wo ist \\(f\\) rechtsgekrümmt?",
-            "antworten": ["auf \\((0;\\infty)\\)", "auf \\(( -\\infty;0)\\)", "auf ganz \\(\\mathbb{R}\\)", "nirgends"],
+            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=-3x\\). Auf welchem größtmöglichen Intervall ist \\(f\\) rechtsgekrümmt?",
+            "antworten": ["auf \\([0;\\infty)\\)", "auf \\((-\\infty;0]\\)", "auf ganz \\(\\mathbb{R}\\)", "nirgends"],
             "fehler": ["Vorzeichen des Faktors \\(-3\\) nicht berücksichtigt", "Vorzeichenwechsel bei \\(x=0\\) nicht berücksichtigt", "Den negativen Bereich von \\(-3x\\) übersehen"]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=(x-1)(x+1)\\). In welchem Intervall ist \\(f\\) rechtsgekrümmt?",
-            "antworten": ["\\((-1;1)\\)", "\\((1;\\infty)\\)", "\\(( -\\infty;-1)\\)", "\\(( -\\infty;1)\\)"],
+            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=(x-1)(x+1)\\). Auf welchem größtmöglichen Intervall ist \\(f\\) rechtsgekrümmt?",
+            "antworten": ["\\([-1;1]\\)", "\\([1;\\infty)\\)", "\\((-\\infty;-1]\\)", "\\((-\\infty;1]\\)"],
             "fehler": ["Intervall mit zwei positiven Faktoren statt negativem Produkt gewählt", "Intervall mit zwei negativen Faktoren statt negativem Produkt gewählt", "Vorzeichenwechsel an \\(x=-1\\) nicht berücksichtigt"],
             "vorlage": {
-                "frage": "Es gilt \\(f^{\\prime\\prime}(x)=(x[[P]])(x[[Q]])\\). In welchem Intervall ist \\(f\\) rechtsgekrümmt?",
-                "antworten": ["\\(([[q]];[[p]])\\)","\\(([[p]];\\infty)\\)","\\(( -\\infty;[[q]])\\)","\\(( -\\infty;[[p]])\\)"],
+                "frage": "Es gilt \\(f^{\\prime\\prime}(x)=(x[[P]])(x[[Q]])\\). Auf welchem größtmöglichen Intervall ist \\(f\\) rechtsgekrümmt?",
+                "antworten": ["\\([[[q]];[[p]]]\\)","\\([[[p]];\\infty)\\)","\\((-\\infty;[[q]]]\\)","\\((-\\infty;[[p]]]\\)"],
                 "fehler": ["Intervall mit zwei positiven Faktoren statt negativem Produkt gewählt","Intervall mit zwei negativen Faktoren statt negativem Produkt gewählt","Vorzeichenwechsel an \\(x=[[q]]\\) nicht berücksichtigt"]
             },
             "rechnung": {"P": "vz(-p)", "Q": "vz(-q)"},

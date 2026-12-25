@@ -34,12 +34,12 @@
                 "eine Tiefstelle",
                 "eine Hochstelle",
                 "eine Sattelstelle",
-                "keine stationäre Stelle"
+                "eine Nullstelle von \\(f\\)"
             ],
             "fehler": [
                 "Wechsel von negativ nach positiv als Hochstelle gedeutet",
                 "Vorzeichenwechsel von \\(f'\\) trotz Extremstelle als Sattelstelle gedeutet",
-                "Die durch \\(f'(x_0)=0\\) gegebene stationäre Stelle verneint"
+                "Nullstelle von \\(f'\\) mit Nullstelle von \\(f\\) verwechselt"
             ]
         },
         {
@@ -48,12 +48,12 @@
                 "eine Hochstelle",
                 "eine Tiefstelle",
                 "eine Sattelstelle",
-                "keine stationäre Stelle"
+                "eine Nullstelle von \\(f\\)"
             ],
             "fehler": [
                 "Wechsel von positiv nach negativ als Tiefstelle gedeutet",
                 "Vorzeichenwechsel von \\(f'\\) trotz Extremstelle als Sattelstelle gedeutet",
-                "Die durch \\(f'(x_0)=0\\) gegebene stationäre Stelle verneint"
+                "Nullstelle von \\(f'\\) mit Nullstelle von \\(f\\) verwechselt"
             ]
         },
         {
@@ -108,12 +108,12 @@
             ],
             "fehler": [
                 "Vorzeichen einer ungeraden Potenz auf beiden Seiten vertauscht",
-                "Ungerade Vielfachheit fälschlich wie eine gerade Vielfachheit behandelt",
+                "Dritte Potenz fälschlich wie ein Quadrat behandelt",
                 "Ableitungswert an der Stelle auf beide Nachbarintervalle übertragen"
             ]
         },
         {
-            "frage": "Für \\(f'(x)=4(x+2)(x-1)^2\\): Was geschieht mit dem Vorzeichen von \\(f'\\) bei \\(x=1\\)?",
+            "frage": "Für \\(f'(x)=2(x+3)(x-2)^2\\): Was geschieht mit dem Vorzeichen von \\(f'\\) bei \\(x=2\\)?",
             "antworten": [
                 "Es bleibt positiv.",
                 "Es wechselt von positiv nach negativ.",
@@ -123,13 +123,13 @@
             "fehler": [
                 "Quadratischen Faktor fälschlich als Vorzeichenwechsel von positiv nach negativ gedeutet",
                 "Quadratischen Faktor fälschlich als Vorzeichenwechsel von negativ nach positiv gedeutet",
-                "Positiven Faktor \\(x+2\\) in der Umgebung von \\(1\\) als negativ gedeutet"
+                "Positiven Faktor \\(x+3\\) in der Umgebung von \\(2\\) als negativ gedeutet"
             ]
         },
         {
-            "frage": "Bei \\(x=1\\) gilt \\(f'(1)=f^{\\prime\\prime}(1)=0\\), und \\(f'\\) ist auf beiden Seiten positiv. Wie verläuft \\(f\\) dort?",
+            "frage": "Bei \\(x=-3\\) gilt \\(f'(-3)=f^{\\prime\\prime}(-3)=0\\), und \\(f'\\) ist auf beiden Seiten positiv. Wie verläuft \\(f\\) dort?",
             "antworten": [
-                "\\(f\\) bleibt wachsend und hat bei \\(x=1\\) eine waagrechte Tangente.",
+                "\\(f\\) bleibt wachsend und hat bei \\(x=-3\\) eine waagrechte Tangente.",
                 "\\(f\\) wechselt vom Wachsen zum Fallen.",
                 "\\(f\\) wechselt vom Fallen zum Wachsen.",
                 "\\(f\\) ist auf beiden Seiten konstant."

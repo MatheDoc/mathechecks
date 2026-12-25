@@ -126,7 +126,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einem Venn-Diagramm ist nur der Teil von \(B\) außerhalb von \(A\) markiert. Welche Wahrscheinlichkeit ist dargestellt?</p>]]></text>
+      <text><![CDATA[<p>In einem Venn-Diagramm ist alles außer der Überlappung von \(A\) und \(B\) markiert. Welche Wahrscheinlichkeit ist dargestellt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cup\overline{B})\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nur die Fläche außerhalb beider Kreise gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(P(A\cup B)-P(A\cap B)\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fläche außerhalb beider Kreise vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Überlappung statt B-only-Bereich gewählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap\overline{B})\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>A- und B-only-Bereich vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gesamten Kreis B einschließlich Überlappung gewählt</p>]]></text>
+        <text><![CDATA[<p>Nicht markierte statt markierter Fläche gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -370,13 +370,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>A- und B-only-Bereich vertauscht</p>]]></text>
+        <text><![CDATA[<p>Rollen von A und B vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Überlappung statt A-only-Bereich gewählt</p>]]></text>
+        <text><![CDATA[<p>Überlappung statt des A-Teils außerhalb von B gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -391,7 +391,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einem Venn-Diagramm ist die gesamte Kreisfläche von \(A\) markiert, einschließlich der Überlappung mit \(B\). Welche Wahrscheinlichkeit ist dargestellt?</p>]]></text>
+      <text><![CDATA[<p>In einem Venn-Diagramm ist alles markiert außer dem Teil von \(B\), der außerhalb von \(A\) liegt. Welche Wahrscheinlichkeit ist dargestellt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cup\overline{B})\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur Überlappung betrachtet</p>]]></text>
+        <text><![CDATA[<p>Rollen von A und B vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap\overline{B})\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den A-Teil außerhalb von B betrachtet</p>]]></text>
+        <text><![CDATA[<p>Überlappung vergessen, die auch markiert ist</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Kreisflächen statt nur A betrachtet</p>]]></text>
+        <text><![CDATA[<p>Fläche außerhalb beider Kreise vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Wahrscheinlichkeit des Ereignisses</p>]]></text>
+      <text><![CDATA[<p>Die Wahrscheinlichkeit des Ereignisses</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Anzahl der Buchstaben im Ereignisnamen</p>]]></text>
+      <text><![CDATA[<p>Das Ereignis selbst</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beschriftung statt Flächeninhalt interpretiert</p>]]></text>
+        <text><![CDATA[<p>Fläche (Ereignis) und Flächeninhalt (Wahrscheinlichkeit) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Anzahl aller gezeichneten Kreise</p>]]></text>
+      <text><![CDATA[<p>Die Wahrscheinlichkeit des Gegenereignisses</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Diagrammstruktur statt Wahrscheinlichkeit betrachtet</p>]]></text>
+        <text><![CDATA[<p>Markierte und nicht markierte Fläche vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Immer der Wahrscheinlichkeit \(1\)</p>]]></text>
+      <text><![CDATA[<p>Immer die Wahrscheinlichkeit \(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Jede Teilfläche fälschlich als sicheres Ereignis gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nur das ganze Rechteck hat den Inhalt 1</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Teil von B außerhalb von A und die Fläche außerhalb beider Kreise</p>]]></text>
+      <text><![CDATA[<p>Der Teil von \(B\) außerhalb von \(A\) und die Fläche außerhalb beider Kreise</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der gesamte Kreis A</p>]]></text>
+      <text><![CDATA[<p>Der gesamte Kreis \(A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ereignis A statt seines Gegenereignisses gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur die Überlappung von A und B</p>]]></text>
+      <text><![CDATA[<p>Nur die Überlappung von \(A\) und \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur einen innerhalb A liegenden Bereich gewählt</p>]]></text>
+        <text><![CDATA[<p>Nur die Überlappung gewählt, die ganz in A liegt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Teil von A außerhalb von B und die Überlappung</p>]]></text>
+      <text><![CDATA[<p>Der Teil von \(A\) außerhalb von \(B\) und die Überlappung</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die beiden Teilflächen von A zusammengestellt</p>]]></text>
       </feedback>

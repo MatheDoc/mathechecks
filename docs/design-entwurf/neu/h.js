@@ -1,0 +1,30 @@
+// Richtungen H und I: Weiterentwicklung von E (gemeinsamer Aufbau, I nur in anderen Farben, siehe h.css).
+// Training aufgeräumt wie G, Angabe neben den Teilaufgaben wie D, Übersicht nach dem Vorbild der heutigen Seite.
+let LINKS=false; // Check-Leiste ausgeklappt?
+{const {LOGO,band,tafel}=D.e.hilf;
+const menue=()=>`<p>Lernen</p><ul class="wege"><li ${seite=='start'?'aria-current="true"':''}>${go('start',ic('house')+'Startseite')}</li>${AUSSER.map(([i,t])=>`<li>${nix(ic(i)+t)}</li>`).join('')}</ul>`;
+const gebiete=()=>`<p>Gebiete</p><ul class="wege">${GEBIETE.map(g=>`<li>${nix(`<i class="tupf" style="background:var(--g-${g.k})"></i>${g.n}`)}</li>`).join('')}</ul>`;
+const bereiche=()=>`<p>Analysis</p><ul class="wege lang">${GEBIETE[0].lb.map(([n])=>`<li ${n=='Quadratische Funktionen'?'aria-current="true"':''}>${goLb(lbVon(n),n)}</li>`).join('')}</ul>`;
+const checks=()=>`<div class="lbk">${ring(Math.round(wo().fertig/wo().alle*100))}<div><b>${wo().lb}</b><small>${wo().fertig} von ${wo().alle} Modulen fertig</small></div></div><ol>${wo().checks.map(c=>`<li title="Check ${c.n}: ${c.t}" ${c.n==wo().n?'aria-current="true"':''}><span>${c.n}</span><em>${c.t}</em><i class="str">${c.s.map(s=>`<u class="s${s}"></u>`).join('')}</i></li>`).join('')}</ol>`;
+const rahmen=(links,inhalt,modul)=>{const auf=LINKS&&innerWidth>1180;return `<div class="rahmen ${modul?'modul':''} ${auf?'breit':''}"><aside class="seite"><div class="sk">${go('start',LOGO+'<span>MatheChecks</span>','marke')}<button class="lauf" data-links aria-expanded="${auf}" aria-label="${modul?'Checks ein- oder ausklappen':'Menü'}">${ic(modul?'list-ol':'bars')}<span>${modul?'Checks':'Menü'}</span></button></div><div class="sinh">${links}</div></aside><div class="mitte">${inhalt}</div></div>`};
+// Modulseite: Weg durch die sechs Module oben, Werkzeuge rechts (am Handy unten)
+const mseite=(titel,inhalt)=>rahmen(checks(),`<header class="mk"><div class="tit"><p>${go('uebersicht',ic('arrow-left')+wo().lb)}<span>Check ${wo().n}</span></p><h1>${titel}</h1></div><nav aria-label="Module">${MODULE.map((x,i)=>mod(x,`${ic(MIC[x])}<span>${x}</span>`,'mw s'+wo().c.s[i]).replace(/ (title="im|aria-current)/,seite=='rechner'&&x=='Training'?' aria-current="page" $1':' $1').replace(/>/,seite=='rechner'&&x=='Training'?' aria-current="page">':'>')).join('')}</nav></header>
+<div class="buehne ${BLATT?'offen':''}" data-blattrahmen><div class="cq">${inhalt}</div><aside class="blatt" id="blatt">${blattHtml()}</aside><div class="werkz">${werkzeugKnoepfe(1)}${go('skript',ic('book-open')+'<span>Skript</span>')}</div></div>`,1);
+// Übersicht: Quoten sind Beispielwerte, passend zum Stand des Checks (fertig ab 80 %)
+const QM={2:[92,88,100,84,96,81,90],1:[55,65,40,72]};
+const quote=(c,i)=>{const s=c.s[i];return i==0?'–':s?QM[s][(c.n*3+i*5)%QM[s].length]:''};
+const zelle=(c,n,i)=>{const q=i<6?quote(c,i):'–',sym=MIC[n]||{Skript:'book-open',Arbeitsblatt:'file-lines'}[n],ziel=ZIEL[n]||(n=='Skript'?'skript':''),zahlq=typeof q=='number';
+ return `<button class="mz" ${ziel?`data-go="${ziel}"`:'title="im Entwurf nicht ausgearbeitet"'} aria-label="${n} zu Check ${c.n}: ${c.t}${zahlq?`, Quote ${q} %`:''}">${ic(sym)}<span class="na">${n}</span><span class="qu ${zahlq?q>=80?'gut':q>=50?'mittel':'schwach':''}">${zahlq?q+'\u00a0%':q}</span></button>`};
+const SPALTEN=[...MODULE,'Skript','Arbeitsblatt'];
+const nochmal=()=>{const k=Object.keys(AUFGABEN);return k[(k.indexOf(aufg)+1)%k.length]};
+const FUSS_H=()=>`<button class="neben" data-loesung>Lösungen zeigen</button><span class="status" data-status data-lage="no" aria-live="polite">Noch nicht richtig: Schau dir an, was rot markiert ist.</span><span class="tausch"><button class="haupt" data-pruefen>Prüfen</button><button class="haupt weiter" data-aufg="${nochmal()}">Nächste Aufgabe</button></span>`;
+D.h={
+start:()=>rahmen(menue()+gebiete(),D.e.start().match(/<div class="mitte">([\s\S]*)<\/div><\/div>$/)[1]),
+uebersicht:()=>rahmen(menue()+bereiche(),`${band(`<p class="geb-z">Analysis</p><h1>Quadratische Funktionen</h1><p>${LEAD}</p><p class="vk"><b>Vorkenntnisse:</b> Lineare Funktionen, Terme umformen, Quadratwurzeln</p><div class="akt">${go('warmup','Weiter mit Check 12','haupt sonne')}${go('skript',ic('book-open')+'Skript lesen','leise')}<button class="leise pod" title="Podcast, im Entwurf nicht ausgearbeitet">${ic('play')}<i class="spur"></i><span>24:15</span></button></div>`)}
+<main><section class="ueb" style="--n:${SPALTEN.length}"><header><h2>12 Checks</h2><div class="ra">${SPALTEN.map(x=>`<span>${x}</span>`).join('')}</div></header><ol>${CHECKS.map(c=>`<li class="${c.n==12?'jetzt':''}"><span class="nr">${c.n}</span><div class="ko"><h3>${c.t}</h3><p>Ich kann ${m(c.k)}</p></div><div class="ra">${SPALTEN.map((n,i)=>zelle(c,n,i)).join('')}</div></li>`).join('')}</ol></section></main>`),
+skript:()=>mseite('Das größte Beet',`<main class="zwei"><article class="flaeche text"><p class="erst">${SK.frage}</p>${SK.weg()}<div class="merke">${SK.formel()}</div>${SK.schluss()}<h2>Das Vorgehen</h2>${SK.schritte()}${go('training','Zum Training','haupt')}</article>${tafel('sliders','Ausprobieren',labor(),'haft')}</main>`),
+warmup:()=>mseite('Optimierung',`<main class="zwei gleich">${tafel('sliders','Beet und Flächeninhalt',labor(4))}<section class="flaeche fl">${phasen()}<h2>Bei welcher Länge ${m('$x$')} ist der Flächeninhalt am größten?</h2>${m(WU_TEXT)}<div class="wahl">${wahl()}</div><p class="rueck" data-rueck aria-live="polite">${RUECK[0]}</p><footer>${go('uebersicht','Zurück','neben')}${go('training','Weiter','haupt')}</footer></section></main>`),
+training:()=>mseite(wo().c.t,`<main><section class="flaeche fl"><div class="paarung p-${aufg}"><div class="angabe">${aText()}${aBild()}</div>${aKern()}</div><footer>${FUSS_H()}</footer></section></main>`),
+feynman:()=>mseite('Optimierung',`<main><section class="flaeche fl"><h2>Erkläre es mit eigenen Worten</h2>${FEYN.map((f,i)=>`<div class="paar" data-teil><p><b>${f}</b></p><div>${frei(i)}${urteil(i)}</div></div>`).join('')}<footer>${FUSS_F}</footer></section></main>`),
+rechner:()=>D.h.training()};
+D.i=D.h;}

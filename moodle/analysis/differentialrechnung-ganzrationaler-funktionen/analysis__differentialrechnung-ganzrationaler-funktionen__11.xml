@@ -73,7 +73,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Krümmung hat der Graph von \(f\), wenn \(f^{\prime\prime}(x)&lt;0\) gilt?</p>]]></text>
+      <text><![CDATA[<p>\(f\) ist auf \([0;5]\) streng monoton wachsend. Was folgt daraus für die Krümmung auf \([0;5]\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>rechtsgekrümmt und konkav</p>]]></text>
+      <text><![CDATA[<p>Nichts, beide Krümmungen sind möglich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>linksgekrümmt und konvex</p>]]></text>
+      <text><![CDATA[<p>\(f\) ist dort linksgekrümmt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Wachsend mit linksgekrümmt gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>streng fallend</p>]]></text>
+      <text><![CDATA[<p>\(f\) ist dort rechtsgekrümmt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Krümmung mit Monotonie verwechselt</p>]]></text>
+        <text><![CDATA[<p>Monotonie als Aussage über das Vorzeichen der zweiten Ableitung gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>streng steigend</p>]]></text>
+      <text><![CDATA[<p>\(f\) ist dort nicht gekrümmt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negative zweite Ableitung fälschlich als steigenden Verlauf gedeutet</p>]]></text>
+        <text><![CDATA[<p>Streng monotones Wachstum mit linearem Wachstum verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=2x\). Wo ist \(f\) linksgekrümmt?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=2x\). Auf welchem größtmöglichen Intervall ist \(f\) linksgekrümmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,13 +203,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>auf \((0;\infty)\)</p>]]></text>
+      <text><![CDATA[<p>auf \([0;\infty)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>auf \(( -\infty;0)\)</p>]]></text>
+      <text><![CDATA[<p>auf \((-\infty;0]\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negatives statt positives Vorzeichen von \(2x\) gewählt</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=-3x\). Wo ist \(f\) rechtsgekrümmt?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=-3x\). Auf welchem größtmöglichen Intervall ist \(f\) rechtsgekrümmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,13 +256,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>auf \((0;\infty)\)</p>]]></text>
+      <text><![CDATA[<p>auf \([0;\infty)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>auf \(( -\infty;0)\)</p>]]></text>
+      <text><![CDATA[<p>auf \((-\infty;0]\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen des Faktors \(-3\) nicht berücksichtigt</p>]]></text>
       </feedback>
@@ -285,7 +285,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=(x-1)(x+1)\). In welchem Intervall ist \(f\) rechtsgekrümmt?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=(x-1)(x+1)\). Auf welchem größtmöglichen Intervall ist \(f\) rechtsgekrümmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,25 +309,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((-1;1)\)</p>]]></text>
+      <text><![CDATA[<p>\([-1;1]\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((1;\infty)\)</p>]]></text>
+      <text><![CDATA[<p>\([1;\infty)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Intervall mit zwei positiven Faktoren statt negativem Produkt gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(( -\infty;-1)\)</p>]]></text>
+      <text><![CDATA[<p>\((-\infty;-1]\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Intervall mit zwei negativen Faktoren statt negativem Produkt gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(( -\infty;1)\)</p>]]></text>
+      <text><![CDATA[<p>\((-\infty;1]\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichenwechsel an \(x=-1\) nicht berücksichtigt</p>]]></text>
       </feedback>

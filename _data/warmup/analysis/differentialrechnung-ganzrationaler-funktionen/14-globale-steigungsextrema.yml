@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__differentialrechnung-ganzrationaler-funktionen__14
-abschluss: '<p>Im Training gibst du Stelle und Wert der global größten und kleinsten Steigung an. Kandidaten: Wendestellen ($f^{\prime\prime}(x)=0$) und Ränder, verglichen werden die Werte von $f''$. Bei unbeschränktem $D$ entscheidet das Verhalten von $f''$ für $x\to\pm\infty$.</p>'
+abschluss: '<p>Im Training gibst du Stelle und Wert der global größten und kleinsten Steigung an. Kandidaten: Wendestellen ($f^{\prime\prime}(x)=0$) und Ränder, verglichen werden die Werte von $f''$. Bei unbeschränktem $D$ entscheidet das Verhalten von $f''$ für $x\to\pm\infty$. Existiert eine größte oder kleinste Steigung nicht, setzt du nur das Häkchen bei 🚫.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
@@ -94,4 +94,4 @@ karten:
           - 'Maximale Steigung $5$ bei $x=0$, minimale $-7$ bei $x=2$.'
         korrekt: 0
         hinweis: 'Für $x\to\infty$ bestimmt $3x^2$ den Verlauf von $f''$.'
-        danach: '<p>$f''(x)\to\infty$, im Training $x_{\max}=+\infty$, $m_{\max}=+\infty$.</p>'
+        danach: '<p>$f''(x)\to\infty$ für $x\to\infty$, eine größte Steigung existiert also nicht.</p>'

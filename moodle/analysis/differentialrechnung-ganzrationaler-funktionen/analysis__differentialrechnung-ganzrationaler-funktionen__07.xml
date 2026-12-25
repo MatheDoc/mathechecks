@@ -168,9 +168,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>kein stationärer Punkt</p>]]></text>
+      <text><![CDATA[<p>ein Sattelpunkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Bedingung \(f'(x_0)=0\) für einen stationären Punkt ignoriert</p>]]></text>
+        <text><![CDATA[<p>Sattelpunkt vermutet, obwohl \(f^{\prime\prime}(x_0)\neq 0\) ist</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -221,9 +221,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>kein stationärer Punkt</p>]]></text>
+      <text><![CDATA[<p>ein Sattelpunkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Bedingung \(f'(x_0)=0\) für einen stationären Punkt ignoriert</p>]]></text>
+        <text><![CDATA[<p>Sattelpunkt vermutet, obwohl \(f^{\prime\prime}(x_0)\neq 0\) ist</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f'(x)=2x-4\). Welche Stelle erfüllt die notwendige Extremstellenbedingung?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f'(x)=2x-4\). Welche Stelle erfüllt die notwendige Bedingung für Extremstellen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(1)=0\) und \(f^{\prime\prime}(1)=-6\). Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f'(x)=3x^2-12x\). Welche Stellen erfüllen die notwendige Bedingung für Extremstellen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei \(x=1\) liegt eine Hochstelle.</p>]]></text>
+      <text><![CDATA[<p>\(x=0\) und \(x=4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=1\) liegt eine Tiefstelle.</p>]]></text>
+      <text><![CDATA[<p>nur \(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negativen Wert der zweiten Ableitung als Tiefstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Durch \(x\) geteilt und die Lösung \(x=0\) verloren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=-6\) liegt eine Hochstelle.</p>]]></text>
+      <text><![CDATA[<p>\(x=0\) und \(x=-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert der zweiten Ableitung als x-Koordinate übernommen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Lösen der linearen Gleichung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=1\) liegt eine Nullstelle von \(f\).</p>]]></text>
+      <text><![CDATA[<p>\(x=0\) und \(x=12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Extremstellenprüfung mit Nullstellenprüfung von \(f\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nicht durch den Faktor vor \(x^2\) geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -362,19 +362,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei \(x=-2\) liegt eine Tiefstelle.</p>]]></text>
+      <text><![CDATA[<p>Bei \(x=-2\) liegt ein Tiefpunkt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=-2\) liegt eine Hochstelle.</p>]]></text>
+      <text><![CDATA[<p>Bei \(x=-2\) liegt ein Hochpunkt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positiven Wert der zweiten Ableitung als Hochstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Positiven Wert der zweiten Ableitung als Hochpunkt gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=5\) liegt eine Tiefstelle.</p>]]></text>
+      <text><![CDATA[<p>Bei \(x=5\) liegt ein Tiefpunkt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wert der zweiten Ableitung als x-Koordinate übernommen</p>]]></text>
       </feedback>
@@ -468,25 +468,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(H(2|3)\)</p>]]></text>
+      <text><![CDATA[<p>\(H(2 \mid 3)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(T(2|3)\)</p>]]></text>
+      <text><![CDATA[<p>\(T(2 \mid 3)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negatives Vorzeichen der zweiten Ableitung als Tiefpunkt gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(H(3|2)\)</p>]]></text>
+      <text><![CDATA[<p>\(H(3 \mid 2)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>x- und y-Koordinate vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(H(2|0)\)</p>]]></text>
+      <text><![CDATA[<p>\(H(2 \mid 0)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ableitungswert null als y-Koordinate des Extrempunkts verwendet</p>]]></text>
       </feedback>

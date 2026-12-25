@@ -165,11 +165,34 @@ function zahlLoesung(wert, toleranz, ablesen) {
     return `${prefix}${zahl < 0 ? "−" : ""}${gruppiert}${nach ? "," + nach : ""}`;
 }
 
+// Intervalle „I_1=( ___ ; ___ ]“ (Monotonie, Krümmung): Auf Papier eine Lücke für das ganze Intervall samt
+// Klammern, denn vorgedruckte Klammern verraten die unbeschränkte Seite und das leere Feld.
+const INTERVALL = /\$I(?:_\d)?=[([]\$\{\d+:/;
+function intervallDruck(roh) {
+    const grenze = (feld) => {
+        const wert = feld.replace(/^\{\d+:\w+:=|\}$/g, "").split(":")[0];
+        if (wert === "NONE") return null;
+        if (wert === "NEG_INF") return "-\\infty";
+        if (wert === "POS_INF") return "\\infty";
+        return wert.replace(/,?0+$/, "").replace(",", "{,}") || "0";
+    };
+    const teile = [...roh.matchAll(/\$(I(?:_\d)?)=([([])\$(\{[^}]*\})\$; ?\$(\{[^}]*\})\$([)\]])\$/g)];
+    const html = teile
+        .map(([, name]) => `<span style="display:inline-block; margin-right:6mm">$${name}=$ <span class="ab-luecke" style="min-width:38mm"></span><span class="ab-optionen"><span class="ab-kreuz">existiert nicht</span></span></span>`)
+        .join("");
+    const loesung = teile
+        .map(([, name, auf, links, rechts, zu]) =>
+            grenze(links) === null ? `$${name}$ existiert nicht` : `$${name}=${auf}${grenze(links)};${grenze(rechts)}${zu}$`)
+        .join(", ");
+    return { html, loesung, raum: 4 };
+}
+
 // Liefert Druckfassung (html), Lösung (loesung) und geschätzten Schreibraum in Schreibzeilen (raum).
 // Ablesen = Aufgabe mit Diagramm und Toleranz ≥ 0,5 (eine große Toleranz allein heißt nicht Ablesen,
 // z. B. relative Toleranz bei Geldbeträgen).
 function clozeDruck(text, mitDiagramm = false) {
     const roh = String(text);
+    if (INTERVALL.test(roh)) return intervallDruck(roh);
     const mitText = roh.replace(CLOZE, "").trim() !== "";
     let auswahl = false;
     let ablesen = false;
@@ -177,6 +200,9 @@ function clozeDruck(text, mitDiagramm = false) {
     let optional = false;
     let keine = false;
     let formulieren = false;
+    // Mehrere einzelne Felder mit „keine Lösung“ in einer Antwort (x_1 = …  x_2 = …): je Feld ein eigenes Kästchen
+    const optionalEinzeln = !/eingabe-gruppe/.test(roh) && (roh.match(/NUMERICAL_OPT/g) || []).length > 1;
+    const kreuzNichtExistent = '<span class="ab-optionen"><span class="ab-kreuz">existiert nicht</span></span>';
     const ersetze = (druck) =>
         roh.replace(CLOZE, (m, typ, inhalt) => {
             if (typ === "MC" || typ === "MULTICHOICE") {
@@ -198,8 +224,9 @@ function clozeDruck(text, mitDiagramm = false) {
                 optional = true;
                 const [wert, tol = "0"] = inhalt.replace(/^=/, "").split(":");
                 if (wert === "NONE") keine = true;
-                if (!druck && wert === "NONE") return "";
+                if (!druck && wert === "NONE") return optionalEinzeln ? "existiert nicht" : "";
                 if (!druck) return `<span class="ab-wert">${zahlLoesung(wert, parseFloat(tol.replace(",", ".")) || 0, false)}</span>`;
+                if (optionalEinzeln) return `<span class="ab-luecke"></span>${kreuzNichtExistent}`;
                 return mitText ? '<span class="ab-luecke"></span>' : "";
             }
             if (typ === "NUMERICAL") {
@@ -217,7 +244,7 @@ function clozeDruck(text, mitDiagramm = false) {
         });
     let html = ersetze(true);
     let loesung = ersetze(false);
-    if (optional) {
+    if (optional && !optionalEinzeln) {
         // Gruppe aus x_1 und x_2 (Nullstellen): Das Kästchen gilt für beide Werte und nennt sie deshalb.
         const beide = /eingabe-gruppe[^]*x_1[^]*x_2/.test(roh);
         const hinweis = beide ? "$x_1$ und $x_2$ existieren nicht" : "existiert nicht";
@@ -288,7 +315,8 @@ async function training(host) {
         const a = ctx.questionOrder === "shuffle" ? shuffleQuestionsInTask(daten[i], `${ctx.checkId}#${i}`) : daten[i];
         const box = el("div", "ab-training");
         // Arbeitsauftrag für die Eingaben in der Darstellung (a.auftrag) steht im Druck hinter der Einleitung.
-        const einleitung = gleichungssystemAbsetzen(a.einleitung);
+        // Hinweise zur Eingabe am Bildschirm („… zum Beispiel als '-inf' …“) entfallen auf Papier.
+        const einleitung = gleichungssystemAbsetzen(a.einleitung).replace(/Für unbeschränkte Intervallgrenzen trägst du [^]*?'\+inf'\.\s?/, "");
         box.appendChild(el("p", null, a.auftrag ? `${einleitung} ${a.auftrag}` : einleitung));
         const zeichnen = baumZeichnen(a);
         if (a.visual && !zeichnen) {
@@ -438,6 +466,20 @@ function textLoesung(block) {
     loesungen.push({ titel: block.dataset.titel || "", el: block });
 }
 
+// Venn-Diagramme (Musterbeispiel, Trainingsaufgabe): Es wird nichts abgelesen, auf dem Papier genügen 52 mm Höhe.
+function vennKompakt(wurzel) {
+    if (!window.Plotly) return;
+    wurzel.querySelectorAll('.venn-auto, .ab-training-visual[data-typ="venn"]').forEach((host) => {
+        const div = host.matches(".js-plotly-plot") ? host : host.querySelector(".js-plotly-plot");
+        if (!div) return;
+        for (let e = div; e; e = e === host ? null : e.parentElement) e.style.height = "52mm";
+        window.Plotly.relayout(div, {
+            height: 52 * MM,
+            annotations: (div.layout.annotations || []).map((a) => ({ ...a, font: { ...a.font, size: 17 } })),
+        });
+    });
+}
+
 // Histogramme der Binomialverteilung: Balkenhöhen auf dem Papier auf zwei Nachkommastellen ablesbar machen
 // (beschriftetes Gitter alle 0,05, feines Gitter alle 0,01, oberer Rand auf das nächste Vielfache von 0,05),
 // mit Achsentiteln, Dezimalkomma und schmalen Rändern.
@@ -494,7 +536,9 @@ function graphenBeschriften(wurzel) {
     wurzel.querySelectorAll(".js-plotly-plot").forEach((div) => {
         if (!div._fullLayout || !Array.isArray(div.data)) return;
         let vorgaben = [];
-        try { vorgaben = JSON.parse(div.dataset.funktionen || "[]"); } catch { vorgaben = []; }
+        // Trainingsaufgabe: Lage der Namen über "data-beschriftung" am Platzhalter (gleiche Felder wie in graph.html)
+        const eigene = div.closest("[data-ab-training]")?.dataset.beschriftung;
+        try { vorgaben = JSON.parse(eigene || div.dataset.funktionen || "[]"); } catch { vorgaben = []; }
         const xr = div._fullLayout.xaxis.range;
         const yr = div._fullLayout.yaxis.range;
         const innen = (x, y) => x != null && y != null && x >= xr[0] && x <= xr[1] && y >= yr[0] && y <= yr[1];
@@ -596,6 +640,7 @@ async function aufbauen() {
     // Druck (auch schwarz-weiß): Funktionsnamen direkt an die Graphen statt in eine Legende.
     graphenBeschriften(dokument); // Blatt und Lösungsblatt
     histogrammeAblesbar(dokument);
+    vennKompakt(dokument);
 
     if (window.MathJax?.startup?.promise) {
         await window.MathJax.startup.promise;

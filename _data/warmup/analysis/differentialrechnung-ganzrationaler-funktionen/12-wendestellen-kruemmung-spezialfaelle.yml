@@ -38,7 +38,7 @@ karten:
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Ein Kandidat fällt durch'
-    text: '<p>Untersucht wird</p>$$f(x)=\tfrac{3}{4}x^5-\tfrac{15}{2}x^3-15x^2$$<p>mit</p>$$\begin{align*}f^{\prime\prime}(x)&=15(x+1)^2(x-2)\\ f^{\prime\prime\prime}(x)&=45x^2-45\end{align*}$$'
+    text: '<p>Untersucht wird</p>$$f(x)=\tfrac{3}{4}x^5-\tfrac{15}{2}x^3-15x^2$$<p>mit</p>$$\begin{align*}f^{\prime\prime}(x)&=15(x+1)(x^2-x-2)\\ f^{\prime\prime\prime}(x)&=45x^2-45\end{align*}$$'
     visual:
       typ: graph
       funktionen:
@@ -58,7 +58,7 @@ karten:
       - typ: aufdecken
         frage: 'Kandidaten aus $f^{\prime\prime}(x)=0$ und der übliche Test.'
         knopf: 'Zeigen'
-        text: '<p>Kandidaten: $x=-1$ und $x=2$.</p><p>$f^{\prime\prime\prime}(2)=135\neq 0$: Wendestelle bei $x=2$.</p>'
+        text: '<p>Erster Faktor: $x=-1$. Zweiter Faktor mit der $pq$-Formel: $x_{1,2}=0{,}5\pm 1{,}5$, also $-1$ und $2$.</p><p>Kandidaten: $x=-1$ und $x=2$. Die $-1$ kommt doppelt vor, also gilt $f^{\prime\prime}(x)=15(x+1)^2(x-2)$.</p><p>$f^{\prime\prime\prime}(2)=135\neq 0$: Wendestelle bei $x=2$.</p>'
         zeige: { punkte: [n1, n2] }
       - typ: auswahl
         frage: 'Bei $x=-1$ gilt $f^{\prime\prime\prime}(-1)=0$. Schau dir $f^{\prime\prime}$ dort an. Was folgt?'

@@ -391,7 +391,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Information liefert die Angabe \(g(0)=1\) beim Identifizieren eines Funktionsgraphen?</p>]]></text>
+      <text><![CDATA[<p>Welche Information liefert die Angabe \(g(0)=-2\) beim Identifizieren eines Funktionsgraphen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Graph von \(g\) schneidet die y-Achse bei \(1\).</p>]]></text>
+      <text><![CDATA[<p>Der Graph von \(g\) schneidet die y-Achse bei \(-2\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(g\) schneidet die x-Achse bei \(1\).</p>]]></text>
+      <text><![CDATA[<p>Der Graph von \(g\) schneidet die x-Achse bei \(-2\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Funktionswert bei null als x-Achsenabschnitt gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(g\) hat bei \(x=0\) die Steigung \(1\).</p>]]></text>
+      <text><![CDATA[<p>Der Graph von \(g\) hat bei \(x=0\) die Steigung \(-2\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Funktionswert mit Ableitungswert verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(g'\) schneidet die y-Achse bei \(1\).</p>]]></text>
+      <text><![CDATA[<p>Der Graph von \(g'\) schneidet die y-Achse bei \(-2\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Angabe über \(g\) ohne Ableiten auf \(g'\) übertragen</p>]]></text>
       </feedback>
@@ -444,7 +444,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph einer ganzrationalen Funktion dritten Grades wird abgeleitet. Welche Graphenart hat die Ableitung?</p>]]></text>
+      <text><![CDATA[<p>Eine ganzrationale Funktion dritten Grades wird abgeleitet. Welchen Graphen hat die Ableitung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -480,13 +480,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Funktion dritten Grades</p>]]></text>
+      <text><![CDATA[<p>den Graphen einer Funktion dritten Grades</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Grad beim Ableiten unverändert gelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Funktion vierten Grades</p>]]></text>
+      <text><![CDATA[<p>den Graphen einer Funktion vierten Grades</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Grad beim Ableiten erhöht</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(a)=2\) und \(f'(b)=-4\). Wo verläuft der Graph von \(f\) steiler?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(x_1)=2\) und \(f'(x_2)=-4\). Wo verläuft der Graph von \(f\) steiler?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,13 +521,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(b\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x_2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(a\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x_1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positive Steigung ungeachtet ihres kleineren Betrags gewählt</p>]]></text>
       </feedback>
@@ -539,7 +539,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das hängt von \(f(a)\) und \(f(b)\) ab.</p>]]></text>
+      <text><![CDATA[<p>Das hängt von \(f(x_1)\) und \(f(x_2)\) ab.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Steilheit von Funktionswerten statt vom Betrag der Ableitung abhängig gemacht</p>]]></text>
       </feedback>

@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Welche Stellen zerlegen die Zahlengerade für eine Monotonieuntersuchung in Prüfintervalle?",
+            "frage": "Welche Stellen zerlegen die Zahlengerade für eine Monotonieuntersuchung in Intervalle?",
             "antworten": [
                 "die Nullstellen von \\(f'\\)",
                 "die Nullstellen von \\(f\\)",
@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Die Nullstellen von \\(f'\\) sind \\(x=-1\\) und \\(x=2\\). Welches ist ein vollständiges Prüfintervall?",
+            "frage": "Die Nullstellen von \\(f'\\) sind \\(x=-1\\) und \\(x=2\\). Welches ist eines der Intervalle, in die sie die Zahlengerade zerlegen?",
             "antworten": [
                 "zwischen \\(-1\\) und \\(2\\)",
                 "zwischen \\(-2\\) und \\(1\\)",
@@ -56,7 +56,7 @@
                 "Eine Nullstelle als Intervallgrenze ausgelassen"
             ],
             "vorlage": {
-                "frage": "Die Nullstellen von \\(f'\\) sind \\(x=[[a]]\\) und \\(x=[[b]]\\). Welches ist ein vollständiges Prüfintervall?",
+                "frage": "Die Nullstellen von \\(f'\\) sind \\(x=[[a]]\\) und \\(x=[[b]]\\). Welches ist eines der Intervalle, in die sie die Zahlengerade zerlegen?",
                 "antworten": ["zwischen \\([[a]]\\) und \\([[b]]\\)","zwischen \\([[nb]]\\) und \\([[na]]\\)","zwischen \\(0\\) und \\(1\\)","rechts von \\(x=[[a]]\\)"]
             },
             "rechnung": {"na": "-a", "nb": "-b"},
@@ -85,17 +85,36 @@
             ]
         },
         {
-            "frage": "Für \\(x<3\\) gilt \\(f'(x)>0\\), für \\(x>3\\) gilt \\(f'(x)<0\\). Wie verläuft \\(f\\)?",
+            "frage": "Gegeben ist \\(f'(x)=2x-6\\). Auf welchem größtmöglichen Intervall ist \\(f\\) streng monoton wachsend?",
             "antworten": [
-                "links wachsend, rechts fallend",
-                "links fallend, rechts wachsend",
-                "auf beiden Seiten wachsend",
-                "auf beiden Seiten fallend"
+                "\\([3;\\infty)\\)",
+                "\\((-\\infty;3]\\)",
+                "\\([-3;\\infty)\\)",
+                "\\([6;\\infty)\\)"
             ],
             "fehler": [
-                "Zuordnung der Vorzeichen zu Steigen und Fallen vollständig vertauscht",
-                "Negatives Vorzeichen rechts als wachsend gedeutet",
-                "Positives Vorzeichen links als fallend gedeutet"
+                "Negatives Vorzeichen der Ableitung als wachsenden Verlauf gedeutet",
+                "Vorzeichen beim Bestimmen der Nullstelle von \\(f'\\) vertauscht",
+                "Nicht durch den Faktor vor \\(x\\) geteilt"
+            ],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f'(x)=[[T]]\\). Auf welchem größtmöglichen Intervall ist \\(f\\) streng monoton wachsend?",
+                "antworten": ["\\([[[r]];\\infty)\\)", "\\((-\\infty;[[r]]]\\)", "\\([[[n]];\\infty)\\)", "\\([[[b]];\\infty)\\)"]
+            },
+            "rechnung": {"b": "a*r", "T": "term(a,-a*r)", "n": "-r"},
+            "varianten": [
+                {"a": "2", "r": "3", "b": "6", "T": "2x-6", "n": "-3"},
+                {"a": "3", "r": "2", "b": "6", "T": "3x-6", "n": "-2"},
+                {"a": "4", "r": "-2", "b": "-8", "T": "4x+8", "n": "2"},
+                {"a": "2", "r": "5", "b": "10", "T": "2x-10", "n": "-5"},
+                {"a": "3", "r": "-4", "b": "-12", "T": "3x+12", "n": "4"},
+                {"a": "0{,}5", "r": "4", "b": "2", "T": "0{,}5x-2", "n": "-4"},
+                {"a": "5", "r": "2", "b": "10", "T": "5x-10", "n": "-2"},
+                {"a": "2", "r": "-4", "b": "-8", "T": "2x+8", "n": "4"},
+                {"a": "6", "r": "3", "b": "18", "T": "6x-18", "n": "-3"},
+                {"a": "4", "r": "3", "b": "12", "T": "4x-12", "n": "-3"},
+                {"a": "0{,}5", "r": "-6", "b": "-3", "T": "0{,}5x+3", "n": "6"},
+                {"a": "3", "r": "5", "b": "15", "T": "3x-15", "n": "-5"}
             ]
         },
         {
@@ -137,7 +156,7 @@
             "fehler": [
                 "Negativen Ableitungswert als wachsend gedeutet",
                 "Von einem von null verschiedenen Ableitungswert auf Konstanz geschlossen",
-                "Konstantes Vorzeichen innerhalb des Prüfintervalls nicht genutzt"
+                "Konstantes Vorzeichen innerhalb des Intervalls nicht genutzt"
             ]
         },
         {

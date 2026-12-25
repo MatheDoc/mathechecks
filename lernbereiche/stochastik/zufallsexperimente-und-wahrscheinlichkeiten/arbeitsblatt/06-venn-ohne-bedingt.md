@@ -51,7 +51,7 @@ b) Ida gehört zu Fatma in die Überlappung der beiden Kreise, Jonas zu Greta in
 </section>
 
 <div class="ab-info" markdown="1">
-Ein solches Diagramm heißt **Venn-Diagramm**. Das Rechteck stellt die Ergebnismenge dar (hier $X$, oft auch $\Omega$), die Kreise stellen Ereignisse dar. Zwei Ereignisse $A$ und $B$ zerlegen das Rechteck in vier Teilflächen:
+Ein solches Diagramm heißt **Venn-Diagramm**. Das Rechteck stellt die Ergebnismenge dar, die hier $X$ heißt (oft auch $\Omega$ genannt), die Kreise stellen Ereignisse dar. Zwei Ereignisse $A$ und $B$ zerlegen das Rechteck in vier Teilflächen ($\cap$ bedeutet „und“, der Querstrich „nicht“):
 
 <div style="margin:2mm 0" markdown="0">{% include venn-druck.html leer=true ereignisse=true breite="88mm" schrift="4.6" %}</div>
 
@@ -66,7 +66,7 @@ Die Kreise werden meist nicht maßstabsgetreu gezeichnet. Entscheidend ist, welc
 
 1. **Teilflächen prüfen:** Gehe alle vier Teilflächen durch. Welche sind markiert, welche nicht?
 2. **In Worten beschreiben:** Was haben die markierten Teilflächen gemeinsam? Oft hilft auch die Frage, was nicht markiert ist.
-3. **In Symbolen angeben:** „nicht“ ist der Querstrich, „und“ ist $\cap$, „oder“ ist $\cup$. Lassen sich die Teilflächen nicht zusammenfassen, addiert man ihre Wahrscheinlichkeiten.
+3. **In Symbolen angeben:** „nicht“ ist der Querstrich, „und“ ist $\cap$, „oder“ ist $\cup$ (auch beides zugleich). Lassen sich die Teilflächen nicht zusammenfassen, addiert man ihre Wahrscheinlichkeiten.
 4. **Kontrollieren:** Gehören genau die markierten Teilflächen zum Ergebnis, keine zu viel und keine zu wenig?
 </section>
 
@@ -80,12 +80,12 @@ Die Kreise werden meist nicht maßstabsgetreu gezeichnet. Entscheidend ist, welc
 
 Beim Spieleabend wird unter allen Gästen der Preis verlost. $M$ ist das Ereignis, dass der ausgeloste Gast ein eigenes Spiel mitgebracht hat, und $T$ das Ereignis, dass er am Turnier teilnimmt.
 
-<div style="margin:2mm 0 3mm" markdown="0">{% include venn-druck.html markiert="a,n" label_a="M" label_b="T" breite="70mm" %}</div>
+a) Ergänze die Tabelle zum Diagramm.
 
-a) Ergänze die Tabelle.
-
-<table style="width:100%">
-<thead><tr><th>Teilfläche</th><th style="width:48mm">Ereignis</th><th style="width:36mm">markiert?</th></tr></thead>
+<div style="display:grid; grid-template-columns:60mm 1fr; gap:5mm; align-items:center; margin:2mm 0 4mm; break-inside:avoid" markdown="0">
+{% include venn-druck.html markiert="a,n" label_a="M" label_b="T" breite="60mm" %}
+<table style="width:100%; margin:0">
+<thead><tr><th>Teilfläche</th><th style="width:32mm">Ereignis</th><th style="width:24mm">markiert?</th></tr></thead>
 <tbody>
 <tr><td style="height:10mm">in $M$, nicht in $T$</td><td>$M\cap\overline{T}$</td><td></td></tr>
 <tr><td style="height:10mm">in $M$ und in $T$ (Überlappung)</td><td></td><td></td></tr>
@@ -93,8 +93,9 @@ a) Ergänze die Tabelle.
 <tr><td style="height:10mm">außerhalb beider Kreise</td><td></td><td></td></tr>
 </tbody>
 </table>
+</div>
 
-b) Beschreibe im Sachzusammenhang, welche Wahrscheinlichkeit durch den Inhalt der markierten Fläche dargestellt wird.
+b) Welche Wahrscheinlichkeit stellt die markierte Fläche dar? Beschreibe im Sachzusammenhang.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
@@ -119,36 +120,36 @@ c) $P(\overline{T})$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-$A$ und $B$ sind zwei Ereignisse eines Zufallsexperiments.
+a) $A$ und $B$ sind zwei Ereignisse. Schraffiere in (1) bis (4) die Fläche, deren Inhalt die Wahrscheinlichkeit darstellt. Gib in (5) und (6) die dargestellte Wahrscheinlichkeit in Symbolen an.
 
-a) Schraffiere jeweils die Fläche, deren Inhalt die angegebene Wahrscheinlichkeit darstellt.
-
-<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4mm 3mm; margin:2mm 0 4mm; break-inside:avoid" markdown="0">
-<div style="text-align:center"><p style="margin:0 0 1mm">(1) $P(B)$</p>{% include venn-druck.html leer=true %}</div>
-<div style="text-align:center"><p style="margin:0 0 1mm">(2) $P(\overline{A}\cap B)$</p>{% include venn-druck.html leer=true %}</div>
-<div style="text-align:center"><p style="margin:0 0 1mm">(3) $P(A\cup B)$</p>{% include venn-druck.html leer=true %}</div>
-<div style="text-align:center"><p style="margin:0 0 1mm">(4) $P(\overline{A})$</p>{% include venn-druck.html leer=true %}</div>
-<div style="text-align:center"><p style="margin:0 0 1mm">(5) $P(A\cup\overline{B})$</p>{% include venn-druck.html leer=true %}</div>
-<div style="text-align:center"><p style="margin:0 0 1mm">(6) $P(A\cap B)+P(\overline{A}\cap\overline{B})$</p>{% include venn-druck.html leer=true %}</div>
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin:1mm 0 3mm; break-inside:avoid; align-items:end" markdown="0">
+<div style="text-align:center"><p style="margin:0 0 1mm">(1) $P(B)$</p>{% include venn-druck.html leer=true breite="43mm" %}</div>
+<div style="text-align:center"><p style="margin:0 0 1mm">(2) $P(\overline{A}\cap B)$</p>{% include venn-druck.html leer=true breite="43mm" %}</div>
+<div style="text-align:center"><p style="margin:0 0 1mm">(3) $P(A\cup B)$</p>{% include venn-druck.html leer=true breite="43mm" %}</div>
+<div style="text-align:center"><p style="margin:0 0 1mm">(4) $P(A\cup\overline{B})$</p>{% include venn-druck.html leer=true breite="43mm" %}</div>
+<div style="text-align:center"><p style="margin:0 0 1mm">(5) $\luecke[50mm]$</p>{% include venn-druck.html markiert="b,n" breite="43mm" %}</div>
+<div style="text-align:center"><p style="margin:0 0 1mm">(6) $\luecke[50mm]$</p>{% include venn-druck.html markiert="ab,n" breite="43mm" %}</div>
 </div>
 
-b) Um welche Teilfläche unterscheiden sich deine Schraffuren in (1) und (2)? Schreibe $P(B)$ als Summe der Wahrscheinlichkeiten von zwei Teilflächen.
+b) Welche Teilfläche unterscheidet (1) von (2)? Schreibe $P(B)$ als Summe von zwei Wahrscheinlichkeiten.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
 a)
 
-<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4mm 3mm; margin:2mm 0 4mm; break-inside:avoid" markdown="0">
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin:1mm 0 3mm; break-inside:avoid; align-items:end" markdown="0">
 <div style="text-align:center"><p style="margin:0 0 1mm">(1) $P(B)$</p>{% include venn-druck.html markiert="ab,b" breite="46mm" %}</div>
 <div style="text-align:center"><p style="margin:0 0 1mm">(2) $P(\overline{A}\cap B)$</p>{% include venn-druck.html markiert="b" breite="46mm" %}</div>
 <div style="text-align:center"><p style="margin:0 0 1mm">(3) $P(A\cup B)$</p>{% include venn-druck.html markiert="a,ab,b" breite="46mm" %}</div>
-<div style="text-align:center"><p style="margin:0 0 1mm">(4) $P(\overline{A})$</p>{% include venn-druck.html markiert="b,n" breite="46mm" %}</div>
-<div style="text-align:center"><p style="margin:0 0 1mm">(5) $P(A\cup\overline{B})$</p>{% include venn-druck.html markiert="a,ab,n" breite="46mm" %}</div>
+<div style="text-align:center"><p style="margin:0 0 1mm">(4) $P(A\cup\overline{B})$</p>{% include venn-druck.html markiert="a,ab,n" breite="46mm" %}</div>
+<div style="text-align:center"><p style="margin:0 0 1mm">(5) $P(\overline{A})$</p>{% include venn-druck.html markiert="b,n" breite="46mm" %}</div>
 <div style="text-align:center"><p style="margin:0 0 1mm">(6) $P(A\cap B)+P(\overline{A}\cap\overline{B})$</p>{% include venn-druck.html markiert="ab,n" breite="46mm" %}</div>
 </div>
 
-Zu (5): Zu „$A$ oder nicht $B$“ gehört der ganze Kreis $A$ und außerdem alles, was außerhalb von $B$ liegt. Es fehlt nur $\overline{A}\cap B$.
+Zu (4): Zu „$A$ oder nicht $B$“ gehört der ganze Kreis $A$ und außerdem alles, was außerhalb von $B$ liegt. Es fehlt nur $\overline{A}\cap B$.
+
+Zu (6): Die Überlappung und die Fläche außerhalb beider Kreise lassen sich nicht kürzer zusammenfassen, deshalb werden ihre Wahrscheinlichkeiten addiert.
 
 b) Sie unterscheiden sich um die Überlappung $A\cap B$: Sie gehört zu $B$, aber nicht zu $\overline{A}\cap B$. Es ist $P(B)=P(A\cap B)+P(\overline{A}\cap B)$.
 </div>
@@ -157,9 +158,9 @@ b) Sie unterscheiden sich um die Überlappung $A\cap B$: Sie gehört zu $B$, abe
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="4" data-titel="Aufgabe 4">
-<div class="ab-training-loesung" data-aufgabe="4" markdown="1">
-$P(\overline{A}\cap\overline{B})$: Markiert ist nur die Fläche außerhalb beider Kreise, also „weder $A$ noch $B$“.
+<div data-ab-training="10" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="10" markdown="1">
+$P(\overline{A}\cup B)$: Alles außerhalb von $A$ ist markiert, dazu der ganze Kreis $B$, also „$B$ oder nicht $A$“. Es fehlt nur $A\cap\overline{B}$.
 </div>
 </div>
 </section>
@@ -167,19 +168,9 @@ $P(\overline{A}\cap\overline{B})$: Markiert ist nur die Fläche außerhalb beide
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="10" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="10" markdown="1">
-$P(\overline{A}\cup B)$: Alles außerhalb von $A$ ist markiert, dazu der ganze Kreis $B$, also „nicht $A$ oder $B$“. Es fehlt nur $A\cap\overline{B}$.
-</div>
-</div>
-</section>
-
-<section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 6</h3>
-
 Beim Spieleabend wird unter allen Gästen der Preis verlost. $M$ ist das Ereignis, dass der ausgeloste Gast ein eigenes Spiel mitgebracht hat, und $T$ das Ereignis, dass er am Turnier teilnimmt. Im Diagramm steht in jeder Teilfläche ihre Wahrscheinlichkeit.
 
-<div style="margin:2mm 0 3mm" markdown="0">{% include venn-druck.html leer=true label_a="M" label_b="T" breite="80mm" text_a="0,1" text_ab="0,15" text_b="0,3" text_n="0,45" %}</div>
+<div style="margin:2mm 0 3mm" markdown="0">{% include venn-druck.html leer=true label_a="M" label_b="T" breite="60mm" text_a="0,15" text_ab="0,1" text_b="0,3" text_n="0,45" %}</div>
 
 a) Welches Ereignis hat die Wahrscheinlichkeit $0{,}3$? Gib es in Symbolen an und beschreibe es im Sachzusammenhang.
 
@@ -189,27 +180,27 @@ b) Bestimme $P(T)$ und $P(M\cup T)$.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
-c) Mit welcher Wahrscheinlichkeit trifft auf den ausgelosten Gast höchstens eines der beiden Ereignisse zu? Gib die Wahrscheinlichkeit auch in Symbolen an.
+c) Bestimme die Wahrscheinlichkeit, dass höchstens eines der beiden Ereignisse eintritt, auch in Symbolen.
 
-<div class="ab-raum" style="--zeilen:3"></div>
+<div class="ab-raum" style="--zeilen:2"></div>
 
-<div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
+<div class="ab-loesung" data-titel="Aufgabe 5" markdown="1">
 a) $\overline{M}\cap T$: Der ausgeloste Gast nimmt am Turnier teil, hat aber kein eigenes Spiel mitgebracht.
 
-b) $P(T)=0{,}15+0{,}3=0{,}45$ und $P(M\cup T)=0{,}1+0{,}15+0{,}3=0{,}55$
+b) $P(T)=0{,}1+0{,}3=0{,}4$ und $P(M\cup T)=0{,}15+0{,}1+0{,}3=0{,}55$
 
-c) „Höchstens eines“ heißt „nicht beide“. Dazu gehören alle Teilflächen außer der Überlappung: $P(\overline{M}\cup\overline{T})=0{,}1+0{,}3+0{,}45=0{,}85$, kürzer $1-P(M\cap T)=1-0{,}15=0{,}85$.
+c) „Höchstens eines“ heißt „nicht beide“. Dazu gehören alle Teilflächen außer der Überlappung: $P(\overline{M}\cup\overline{T})=0{,}15+0{,}3+0{,}45=0{,}9$, kürzer $1-P(M\cap T)=1-0{,}1=0{,}9$.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 7</h3>
+<h3>Aufgabe 6</h3>
 
-<div data-ab-fehler data-raum="3,2,3" data-titel="Aufgabe 7" data-zusatz="Vergleiche die Diagramme (1) und (2). Woran hätte man erkennen können, dass etwas nicht stimmt?"></div>
+<div data-ab-fehler data-raum="3,2,3" data-titel="Aufgabe 6" data-zusatz="Wie hätte man durch einen Vergleich der Diagramme bemerken können, dass etwas nicht stimmt?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 8</h3>
+<h3>Aufgabe 7</h3>
 
 Ein achtflächiger Würfel mit den Zahlen 1 bis 8 wird einmal geworfen. Wir betrachten die Ereignisse:
 
@@ -217,15 +208,15 @@ Ein achtflächiger Würfel mit den Zahlen 1 bis 8 wird einmal geworfen. Wir betr
 - $B$: Die Zahl ist kleiner als 3.
 - $C$: Die Zahl ist größer als 6.
 
-a) Zeichne ein Venn-Diagramm zu $A$ und $B$ und eines zu $A$ und $C$. Lass dabei keine Teilfläche leer: Zeichne die Kreise so, dass in jeder Teilfläche mindestens eine Zahl steht, und trage alle acht Zahlen ein.
+a) Zeichne ein Venn-Diagramm zu $A$ und $B$ und eines zu $A$ und $C$. Trage alle acht Zahlen ein und zeichne die Kreise so, dass keine Teilfläche leer bleibt.
 
 <div class="ab-raum" style="--zeilen:6"></div>
 
-b) Welche der vier üblichen Teilflächen fehlt jeweils? Wie lassen sich deshalb $P(A\cup B)$ und $P(A\cup C)$ einfacher berechnen?
+b) Welche der vier üblichen Teilflächen fehlt jeweils? Allgemein gilt $P(A\cup B)=P(A)+P(B)-P(A\cap B)$. Wie lassen sich $P(A\cup B)$ und $P(A\cup C)$ hier einfacher berechnen?
 
 <div class="ab-raum" style="--zeilen:4"></div>
 
-<div class="ab-loesung" data-titel="Aufgabe 8" markdown="1">
+<div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
 a)
 
 <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:4mm 3mm; margin:2mm 0 4mm; break-inside:avoid" markdown="0">

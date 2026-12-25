@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Zielbild, Stand 2026-12-02 (nach dem Grundsatzgespräch zu Modul und Format, Stoffauswahl und Zugang), geändert 2026-12-13: **Lernformate gibt es nur über mehrere Checks**; die Formate zu einem Check (Neu lernen, Festigen, Erklären) sind gestrichen, das Arbeitsblatt ist ein Modul (siehe „Module statt Formate zu einem Check“). Was davon schon gebaut ist, steht am Ende unter **Umsetzungsstand**; alles andere ist Konzept. Die Quoten stehen in `quoten.md`. Feed, Session-Fortschritt und Dashboard sind seit 2026-12-21 abgebaut.
+Zielbild, Stand 2026-12-02 (nach dem Grundsatzgespräch zu Modul und Format, Stoffauswahl und Zugang), geändert 2026-12-13: die Formate Neu lernen, Festigen und Erklären sind gestrichen, das Arbeitsblatt ist ein Modul (siehe „Module statt Formate zu einem Check“); gelockert 2026-12-25: **Lernformate dürfen auch einen einzelnen Check umfassen**, die Zahl der Checks ist kein Ausschlusskriterium. Was davon schon gebaut ist, steht am Ende unter **Umsetzungsstand**; alles andere ist Konzept. Die Quoten stehen in `quoten.md`. Feed, Session-Fortschritt und Dashboard sind seit 2026-12-21 abgebaut.
 
 Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher keins). Das Modul Arbeitsblatt steht in `docs/arbeitsblatt.md`. Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
 
@@ -33,7 +33,7 @@ Leitfrage: **Was lernt man in einer Einheit, und woran merkt man, dass sie gesch
 
 ### Formate
 
-Ein Format verbindet **mehrere Checks**, auch über Lernbereiche hinweg, zu einer Einheit mit eigener Logik (Auswahl, Mischung, Abschluss). Was nur Module eines einzelnen Checks nacheinander abspielt, ist kein Format: Die Reihenfolge steckt schon in den Spalten der Übersicht, und Führung gibt der Modulabschluss (entschieden 2026-12-13).
+Ein Format verbindet einen oder mehrere Checks, auch über Lernbereiche hinweg, zu einer Einheit mit eigener Logik (Auswahl, Mischung, Abschluss). Die Beschränkung auf mehrere Checks (2026-12-13) ist aufgehoben (2026-12-25). Auch Einstiege zu einem Check sind möglich, etwa „Was weiß ich dazu noch?“ (Diagnose) oder „Ich weiß noch nichts dazu“ (Input-Module); ihre Ausgestaltung ist offen. Zu beachten bleibt der Grund der damaligen Streichung: keine zwei Fortschrittsanzeigen ineinander.
 
 Jedes Format ist durch sechs Angaben beschrieben:
 
@@ -52,7 +52,7 @@ Der Abschluss einer Einheit ist ein **Ereignis**, kein Kompetenznachweis. Kompet
 
 ### Player
 
-Stand 2026-12-13: Der Prototyp (Neu lernen, Festigen, `lernen.html`) ist mit den Formaten zu einem Check entfernt. Die Festlegungen unten gelten für die Formate über mehrere Checks; Vorbild für Player-Zeile und Abschluss bleibt `docs/prototypen/lernformate/` (und der entfernte Stand in der Git-Historie, `assets/js/modules/lernen.js`).
+Stand 2026-12-13: Der Prototyp (Neu lernen, Festigen, `lernen.html`) ist mit den Formaten zu einem Check entfernt. Die Festlegungen unten gelten für alle Formate; Vorbild für Player-Zeile und Abschluss bleibt `docs/prototypen/lernformate/` (und der entfernte Stand in der Git-Historie, `assets/js/modules/lernen.js`).
 
 - Der Player fragt das Format nach der jeweils nächsten Aktivität (Paar aus Check und Aktivitätstyp) und spielt sie ab: eine Karte zur Zeit, Fortschritt („3 von 5“), Abschlussbildschirm mit Anschlussvorschlag. Eine feste Liste ist der einfachste Fall; adaptive Formate brauchen so keinen Umbau.
 - Der Player kennt keine Fachlogik. Die vorhandenen Modul-Renderer (eine Karte pro Check) werden wiederverwendet und melden ihre Ergebnisse wie bisher; der Player fasst sie nur für den Abschluss zusammen.
@@ -129,6 +129,8 @@ Das Wort „Format“ kommt in der Oberfläche nicht vor. Sie fragt „Was möch
 Soziale Formate (z. B. ein Duell zu zweit) sind didaktisch wertvoll, aber nicht Teil dieses Konzepts; sie brauchen eine eigene Diskussion.
 
 ## Module statt Formate zu einem Check (entschieden 2026-12-13)
+
+Gelockert 2026-12-25: Formate zu einem Check sind wieder möglich (siehe „Formate“). Der Abschnitt hält fest, warum die damaligen Prototypen entfernt wurden.
 
 Die Formate Neu lernen (Video → Warm-Up → Training) und Festigen (Recall → Training → Test) waren als Prototyp im Player gebaut (2026-12-07), Erklären (Feynman) geplant. Gestrichen, weil sie nur Module eines Checks nacheinander abspielten und zwei Fortschritte ineinander zeigten (Streifen des Formats, Fortschritt im Modul, etwa im Warm-Up). Stattdessen:
 

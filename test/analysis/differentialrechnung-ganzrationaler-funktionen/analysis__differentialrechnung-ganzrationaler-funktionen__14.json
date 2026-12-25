@@ -7,28 +7,64 @@
         },
         {
             "frage": "Welche Gleichung liefert innere Kandidaten für globale Steigungsextrema?",
-            "antworten": ["\\(f^{\\prime\\prime}(x)=0\\)", "\\(f'(x)=0\\)", "\\(f(x)=0\\)", "\\(f^{\\prime\\prime}(x)=1\\)"],
-            "fehler": ["Extremstellen von \\(f\\) statt von \\(f'\\) gesucht", "Nullstellen von \\(f\\) statt Extremstellen von \\(f'\\) gesucht", "Zweite Ableitung auf \\(1\\) statt auf \\(0\\) gesetzt"]
+            "antworten": ["\\(f^{\\prime\\prime}(x)=0\\)", "\\(f'(x)=0\\)", "\\(f(x)=0\\)", "\\(f^{\\prime\\prime\\prime}(x)=0\\)"],
+            "fehler": ["Extremstellen von \\(f\\) statt von \\(f'\\) gesucht", "Nullstellen von \\(f\\) statt Extremstellen von \\(f'\\) gesucht", "Eine Ableitung zu weit gegangen"]
         },
         {
             "frage": "Welche zusätzlichen Kandidaten sind auf \\([a;b]\\) für globale Steigungsextrema zu prüfen?",
-            "antworten": ["die Randpunkte \\(a\\) und \\(b\\)", "nur die Nullstellen von \\(f\\)", "nur die Stelle \\(x=0\\)", "alle Stellen mit \\(f'(x)=0\\) außerhalb des Intervalls"],
-            "fehler": ["Nullstellen der Funktion mit Randkandidaten verwechselt", "Randprüfung fälschlich auf \\(x=0\\) beschränkt", "Stellen außerhalb des betrachteten Intervalls einbezogen"]
+            "antworten": ["die Randpunkte \\(a\\) und \\(b\\)", "nur die Nullstellen von \\(f\\)", "nur der rechte Rand \\(b\\)", "alle Stellen mit \\(f'(x)=0\\)"],
+            "fehler": ["Nullstellen der Funktion mit Randkandidaten verwechselt", "Linken Rand als Kandidaten übersehen", "Extremstellen von \\(f\\) statt von \\(f'\\) einbezogen"]
         },
         {
             "frage": "Welche Werte werden am Ende für globale Steigungsextrema verglichen?",
-            "antworten": ["die Werte von \\(f'\\) an allen Kandidaten", "die Werte von \\(f\\) an allen Kandidaten", "die Werte von \\(f^{\\prime\\prime}\\) an allen Kandidaten", "nur die x-Koordinaten der Kandidaten"],
+            "antworten": ["die Werte von \\(f'\\) an allen Kandidaten", "die Werte von \\(f\\) an allen Kandidaten", "die Werte von \\(f^{\\prime\\prime}\\) an allen Kandidaten", "nur die \\(x\\)-Koordinaten der Kandidaten"],
             "fehler": ["Funktionswerte statt Steigungswerte verglichen", "Zweite Ableitungswerte statt Steigungswerte verglichen", "Lage der Kandidaten statt ihrer Steigungswerte verglichen"]
         },
         {
-            "frage": "Es gilt \\(f'(x)=3x^2-6x\\) auf \\([0;3]\\). Wo ist die Steigung global maximal?",
-            "antworten": ["bei \\(x=3\\)", "bei \\(x=1\\)", "bei \\(x=0\\)", "bei \\(x=2\\)"],
-            "fehler": ["Inneres Minimum von \\(f'\\) mit dem Maximum verwechselt", "Randwert \\(0\\) statt des größeren Randwerts \\(9\\) gewählt", "Nullstelle von \\(f'\\) ohne Vergleich als Maximum gewählt"]
+            "frage": "Es gilt \\(f'(x)=x^2-4x\\) auf \\([0;5]\\). Wo ist die Steigung global maximal?",
+            "antworten": ["bei \\(x=5\\)", "bei \\(x=2\\)", "bei \\(x=0\\)", "bei \\(x=4\\)"],
+            "fehler": ["Inneres Minimum von \\(f'\\) mit dem Maximum verwechselt", "Randwert \\(0\\) statt des größeren Randwerts \\(5\\) gewählt", "Nullstelle von \\(f'\\) ohne Vergleich als Maximum gewählt"],
+            "vorlage": {
+                "frage": "Es gilt \\(f'(x)=[[T]]\\) auf \\([0;[[b]]]\\). Wo ist die Steigung global maximal?",
+                "antworten": ["bei \\(x=[[b]]\\)", "bei \\(x=[[s]]\\)", "bei \\(x=0\\)", "bei \\(x=[[n]]\\)"],
+                "fehler": ["Inneres Minimum von \\(f'\\) mit dem Maximum verwechselt", "Randwert \\(0\\) statt des größeren Randwerts \\([[fb]]\\) gewählt", "Nullstelle von \\(f'\\) ohne Vergleich als Maximum gewählt"]
+            },
+            "rechnung": {
+                "T": "term(k,-2*k*s,0)",
+                "n": "2*s",
+                "fb": "k*b*b-2*k*s*b"
+            },
+            "varianten": [
+                {"k": "1", "s": "2", "b": "5", "T": "x^2-4x", "n": "4", "fb": "5"},
+                {"k": "1", "s": "1", "b": "4", "T": "x^2-2x", "n": "2", "fb": "8"},
+                {"k": "2", "s": "1", "b": "3", "T": "2x^2-4x", "n": "2", "fb": "6"},
+                {"k": "1", "s": "3", "b": "7", "T": "x^2-6x", "n": "6", "fb": "7"},
+                {"k": "2", "s": "2", "b": "5", "T": "2x^2-8x", "n": "4", "fb": "10"},
+                {"k": "1", "s": "2", "b": "6", "T": "x^2-4x", "n": "4", "fb": "12"}
+            ]
         },
         {
-            "frage": "Es gilt \\(f'(x)=3x^2-6x\\) auf \\([0;3]\\). Wo ist die Steigung global minimal?",
-            "antworten": ["bei \\(x=1\\)", "bei \\(x=3\\)", "bei \\(x=0\\)", "bei \\(x=2\\)"],
-            "fehler": ["Globales Maximum von \\(f'\\) mit dem Minimum verwechselt", "Randwert \\(0\\) statt des kleineren Werts \\(-3\\) gewählt", "Nullstelle von \\(f'\\) ohne Vergleich als Minimum gewählt"]
+            "frage": "Es gilt \\(f'(x)=x^2-6x\\) auf \\([0;8]\\). Wo ist die Steigung global minimal?",
+            "antworten": ["bei \\(x=3\\)", "bei \\(x=8\\)", "bei \\(x=0\\)", "bei \\(x=6\\)"],
+            "fehler": ["Globales Maximum von \\(f'\\) mit dem Minimum verwechselt", "Randwert \\(0\\) statt des kleineren Werts \\(-9\\) gewählt", "Nullstelle von \\(f'\\) ohne Vergleich als Minimum gewählt"],
+            "vorlage": {
+                "frage": "Es gilt \\(f'(x)=[[T]]\\) auf \\([0;[[b]]]\\). Wo ist die Steigung global minimal?",
+                "antworten": ["bei \\(x=[[s]]\\)", "bei \\(x=[[b]]\\)", "bei \\(x=0\\)", "bei \\(x=[[n]]\\)"],
+                "fehler": ["Globales Maximum von \\(f'\\) mit dem Minimum verwechselt", "Randwert \\(0\\) statt des kleineren Werts \\([[fs]]\\) gewählt", "Nullstelle von \\(f'\\) ohne Vergleich als Minimum gewählt"]
+            },
+            "rechnung": {
+                "T": "term(k,-2*k*s,0)",
+                "n": "2*s",
+                "fs": "-k*s*s"
+            },
+            "varianten": [
+                {"k": "1", "s": "3", "b": "8", "T": "x^2-6x", "n": "6", "fs": "-9"},
+                {"k": "1", "s": "2", "b": "7", "T": "x^2-4x", "n": "4", "fs": "-4"},
+                {"k": "2", "s": "1", "b": "4", "T": "2x^2-4x", "n": "2", "fs": "-2"},
+                {"k": "1", "s": "4", "b": "10", "T": "x^2-8x", "n": "8", "fs": "-16"},
+                {"k": "2", "s": "2", "b": "6", "T": "2x^2-8x", "n": "4", "fs": "-8"},
+                {"k": "1", "s": "1", "b": "5", "T": "x^2-2x", "n": "2", "fs": "-1"}
+            ]
         },
         {
             "frage": "Es gilt \\(f'(x)=2x+1\\) auf \\([0;2]\\). Wo ist die Steigung global maximal?",
@@ -50,28 +86,14 @@
             ]
         },
         {
-            "frage": "Es gilt \\(f'(x)=-x+4\\) auf \\([1;3]\\). Wo ist die Steigung global minimal?",
-            "antworten": ["bei \\(x=3\\)", "bei \\(x=1\\)", "bei \\(x=2\\)", "bei \\(x=4\\)"],
-            "fehler": ["Größeren linken Randwert statt des kleineren rechten Randwerts gewählt", "Intervallmitte ohne Wertevergleich gewählt", "Nullstelle von \\(f'\\) außerhalb des Intervalls gewählt"],
-            "vorlage": {
-                "frage": "Es gilt \\(f'(x)=[[T]]\\) auf \\([[[a]];[[b]]]\\). Wo ist die Steigung global minimal?",
-                "antworten": ["bei \\(x=[[b]]\\)","bei \\(x=[[a]]\\)","bei \\(x=[[mid]]\\)","bei \\(x=[[n]]\\)"]
-            },
-            "rechnung": {"T": "term(m,-m*n)", "mid": "(a+b)/2"},
-            "varianten": [
-                {"m": "-1", "n": "4", "a": "1", "b": "3", "T": "-x+4", "mid": "2"},
-                {"m": "-2", "n": "5", "a": "0", "b": "2", "T": "-2x+10", "mid": "1"},
-                {"m": "-1", "n": "6", "a": "2", "b": "4", "T": "-x+6", "mid": "3"},
-                {"m": "-3", "n": "4", "a": "0", "b": "2", "T": "-3x+12", "mid": "1"},
-                {"m": "-2", "n": "7", "a": "1", "b": "5", "T": "-2x+14", "mid": "3"},
-                {"m": "-1", "n": "8", "a": "2", "b": "6", "T": "-x+8", "mid": "4"},
-                {"m": "-2", "n": "-1", "a": "0", "b": "4", "T": "-2x-2", "mid": "2"}
-            ]
+            "frage": "Der Graph von \\(f\\) hat bei \\(x=2\\) einen Hochpunkt. Welche Steigung hat er dort?",
+            "antworten": ["\\(0\\)", "die größte Steigung im Intervall", "\\(f(2)\\)", "eine negative Steigung"],
+            "fehler": ["Größten Funktionswert mit größter Steigung verwechselt", "Funktionswert statt Steigung angegeben", "Steigung im Hochpunkt mit der Steigung rechts davon verwechselt"]
         },
         {
             "frage": "Im Inneren von \\([a;b]\\) hat \\(f^{\\prime\\prime}\\) keine Nullstelle. Wo können globale Steigungsextrema dennoch liegen?",
-            "antworten": ["an den Randpunkten", "nirgends", "nur an Nullstellen von \\(f\\)", "nur außerhalb des Intervalls"],
-            "fehler": ["Randkandidaten wegen fehlender innerer Kandidaten übersehen", "Nullstellen von \\(f\\) fälschlich als einzige Kandidaten verwendet", "Betrachtung fälschlich auf Stellen außerhalb des Intervalls verlagert"]
+            "antworten": ["an den Randpunkten", "nirgends", "nur an Nullstellen von \\(f\\)", "nur an Stellen mit \\(f'(x)=0\\)"],
+            "fehler": ["Randkandidaten wegen fehlender innerer Kandidaten übersehen", "Nullstellen von \\(f\\) fälschlich als einzige Kandidaten verwendet", "Extremstellen von \\(f\\) statt von \\(f'\\) gesucht"]
         },
         {
             "frage": "Es gilt \\(f'(x)=x^2\\) auf \\(\\mathbb{R}\\). Welche globalen Steigungsextrema besitzt \\(f\\)?",

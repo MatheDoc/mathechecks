@@ -1,4 +1,4 @@
-"""Generator für Check 04 - Graphische Deutung erster Ableitungen."""
+"""Generator für Check 06 - Graphische Deutung erster Ableitungen."""
 
 from __future__ import annotations
 
@@ -19,10 +19,12 @@ from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen
 
 
 _ROOT_VALUES = (-2.5, -1.5, -0.5, 0.5, 1.5, 2.5)
-_FUNCTION_DEGREES = (1, 2, 3)
+_FUNCTION_DEGREES = (1, 2, 2, 3, 3)
 _CONSTANT_LEVELS = (1.0, 1.5, 2.0, 2.5)
-_LINEAR_LEADING_MAGNITUDES = (0.7, 0.9, 1.1)
-_QUADRATIC_LEADING_MAGNITUDES = (0.45, 0.6, 0.75)
+# Gerade Zehntel: Mit den halbzahligen Nullstellen haben die Ableitungen an ganzen Stellen
+# kurze Werte, die Zusatzangabe bleibt am Graphen ablesbar.
+_LINEAR_LEADING_MAGNITUDES = (0.6, 0.8, 1.0, 1.2, 1.4)
+_QUADRATIC_LEADING_MAGNITUDES = (0.4, 0.6, 0.8)
 _UPPER_SHIFTS = (1.0, 2.0, 3.0)
 _LOWER_SHIFTS = (-3.0, -2.0, -1.0)
 _ANCHOR_X_VALUES = (-2.0, -1.0, 0.0, 1.0, 2.0)
@@ -41,6 +43,7 @@ _MIN_RELATIVE_TRACE_SPAN = 0.14
 _MIN_DECOY_AVG_DISTANCE = 2.0
 _MIN_DECOY_CLEAR_POINT_GAP = 0.8
 _MIN_DECOY_CLEAR_POINT_COUNT = 11
+_MIN_WRONG_PAIR_GAP = 0.8
 _PLOT_LABELS = ("a", "b", "c", "d", "e")
 
 
@@ -59,7 +62,7 @@ class GraphischeDeutungAbleitungenGenerator(TaskGenerator):
             except ValueError:
                 failed_samples += 1
                 if failed_samples >= 40:
-                    raise ValueError("Konnte nach mehreren Anläufen keine geeigneten Graphen für Check 04 erzeugen.")
+                    raise ValueError("Konnte nach mehreren Anläufen keine geeigneten Graphen für Check 06 erzeugen.")
                 continue
             task, key = _build_task(rng, f_case, f_prime, g_case, g_prime, decoy_case, anchor)
             if key in used:
@@ -74,7 +77,7 @@ class GraphischeDeutungAbleitungenGenerator(TaskGenerator):
 def _sample_function_pair_task(
     rng: random.Random,
 ) -> tuple[PolynomialCase, PolynomialCase, PolynomialCase, PolynomialCase, PolynomialCase, tuple[str, float, float]]:
-    for _ in range(900):
+    for _ in range(6000):
         shared_root = rng.choice(_ROOT_VALUES)
         sign = rng.choice((-1.0, 1.0))
         degree_f = rng.choice(_FUNCTION_DEGREES)
@@ -106,7 +109,7 @@ def _sample_function_pair_task(
 
         return f_case, f_prime, g_case, g_prime, decoy_case, anchor
 
-    raise ValueError("Konnte keine geeigneten Graphen für Check 04 erzeugen.")
+    raise ValueError("Konnte keine geeigneten Graphen für Check 06 erzeugen.")
 
 
 def _quadratic_from_roots(leading: float, root_a: float, root_b: float) -> PolynomialCase:
@@ -205,10 +208,37 @@ def _pair_is_usable(
     if decoy_case.signature() in {f_prime.signature(), g_prime.signature()}:
         return False
 
+    if f_case.degree == 1 and g_case.degree == 1:
+        return False
+    if _has_confusable_pair(f_case, f_prime, g_case, g_prime, decoy_case):
+        return False
+
     if not _distribution_is_clear(f_case, f_prime, g_case, g_prime, decoy_case):
         return False
 
     return True
+
+
+def _has_confusable_pair(
+    f_case: PolynomialCase,
+    f_prime: PolynomialCase,
+    g_case: PolynomialCase,
+    g_prime: PolynomialCase,
+    decoy_case: PolynomialCase,
+) -> bool:
+    """Passt ein falscher Graph fast so gut als Ableitung wie der richtige (z. B. Steigung 1,4 statt 1,5)?"""
+    cases = (f_case, f_prime, g_case, g_prime, decoy_case)
+    for i, function in enumerate(cases):
+        if function.degree == 0:
+            continue
+        derivative = function.derivative()
+        for j, candidate in enumerate(cases):
+            if i == j or (i, j) in {(0, 1), (2, 3)}:
+                continue
+            gap = max(abs(derivative.evaluate(x) - candidate.evaluate(x)) for x in _Y_FOCUS_X_VALUES)
+            if gap < _MIN_WRONG_PAIR_GAP:
+                return True
+    return False
 
 
 def _case_span(case: PolynomialCase, x_values: tuple[float, ...] = _ANCHOR_X_VALUES) -> float:
@@ -339,6 +369,8 @@ def _choose_anchor(
             value = values[name]
             if abs(value) < 0.35:
                 continue
+            if abs(value * 10 - round(value * 10)) > 1e-9:
+                continue  # Zusatzangabe mit höchstens einer Nachkommastelle
             gap = min(abs(value - other) for other_name, other in values.items() if other_name != name)
             if gap < _MIN_ANCHOR_GAP:
                 continue

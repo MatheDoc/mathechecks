@@ -23,7 +23,7 @@ Gesucht sind die globalen Extremwerte der Steigungsfunktion $f'$ auf dem Interva
     x &= 1
     \end{aligned}$$
 
-    Als Kandidaten für maximale oder minimale Steigung kommen also $x=1$ sowie die Randpunkte $x=0$ und $x=3$ infrage.
+    Als Kandidaten für maximale oder minimale Steigung kommen also $x=1$ sowie die Randstellen $x=0$ und $x=3$ infrage.
 
 - Werte von $f'$ vergleichen
 
@@ -35,10 +35,6 @@ Gesucht sind die globalen Extremwerte der Steigungsfunktion $f'$ auf dem Interva
 
 - Ergebnis
 
-    Die **minimale Steigung** liegt bei
+    Die **minimale Steigung** ist $-3$ an der Stelle $x=1$.
 
-    $$x=1 \quad\text{mit}\quad f'(1)=-3.$$
-
-    Die **maximale Steigung** liegt bei
-
-    $$x=3 \quad\text{mit}\quad f'(3)=9.$$
+    Die **maximale Steigung** ist $9$ an der Stelle $x=3$.

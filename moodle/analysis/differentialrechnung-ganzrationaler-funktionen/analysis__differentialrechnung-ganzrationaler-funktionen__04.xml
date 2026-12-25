@@ -158,7 +158,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(t(x_0)=f(x_0)\) und \(f'(x_0)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Tangente mit waagrechter Tangente verwechselt</p>]]></text>
+        <text><![CDATA[<p>Tangente mit waagerechter Tangente verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -264,7 +264,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Waagrechte mit senkrechter Gerade verwechselt</p>]]></text>
+        <text><![CDATA[<p>Waagerechte mit senkrechter Gerade verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -444,7 +444,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ist \(g(x)=4x-4\) die Tangente an den Graphen von \(f(x)=x^2\) an der Stelle \(x=2\)?</p>]]></text>
+      <text><![CDATA[<p>Ist \(g(x)=8x-16\) die Tangente an den Graphen von \(f(x)=x^2\) an der Stelle \(x=4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, die Steigung stimmt nicht.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(f'(2)\) falsch berechnet</p>]]></text>
+        <text><![CDATA[<p>\(f'(4)\) falsch berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nein, \(g\) geht nicht durch \((2 \mid 4)\).</p>]]></text>
+      <text><![CDATA[<p>Nein, \(g\) geht nicht durch \((4 \mid 16)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(g(2)\) falsch berechnet</p>]]></text>
+        <text><![CDATA[<p>\(g(4)\) falsch berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nein, die Steigung müsste \(f(2)=4\) sein.</p>]]></text>
+      <text><![CDATA[<p>Nein, die Steigung müsste \(f(4)=16\) sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung mit Funktionswert verwechselt, obwohl zufällig gleich</p>]]></text>
+        <text><![CDATA[<p>Steigung mit Funktionswert verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ist \(g(x)=3x-2\) die Tangente an den Graphen von \(f(x)=x^2\) an der Stelle \(x=1\)?</p>]]></text>
+      <text><![CDATA[<p>Ist \(g(x)=-3x-2\) die Tangente an den Graphen von \(f(x)=x^2\) an der Stelle \(x=-1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -527,19 +527,19 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ja, \(g\) geht durch \((1 \mid 1)\).</p>]]></text>
+      <text><![CDATA[<p>Ja, \(g\) geht durch \((-1 \mid 1)\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur die Punktbedingung geprüft</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nein, \(g\) geht nicht durch \((1 \mid 1)\).</p>]]></text>
+      <text><![CDATA[<p>Nein, \(g\) geht nicht durch \((-1 \mid 1)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(g(1)\) falsch berechnet</p>]]></text>
+        <text><![CDATA[<p>\(g(-1)\) falsch berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ja, \(g\) und \(f\) schneiden sich bei \(x=1\).</p>]]></text>
+      <text><![CDATA[<p>Ja, \(g\) und \(f\) schneiden sich bei \(x=-1\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Schnittpunkt mit Berührpunkt gleichgesetzt</p>]]></text>
       </feedback>

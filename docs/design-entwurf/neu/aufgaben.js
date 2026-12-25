@@ -37,8 +37,8 @@ text:{name:'Viel Text',lb:'Bedingte Wahrscheinlichkeiten',n:6,nr:1,titel:'Beding
  tipps:[['„Von den A haben … B“','$P_A(B)$: Anteil innerhalb der Gruppe $A$'],['„… aller haben A und B“','$P(A\\cap B)$: Anteil an allen'],['„Insgesamt haben … B“','$P(B)$: Summe zweier Pfadendwahrscheinlichkeiten'],['$P_B(A)$','$\\frac{P(A\\cap B)}{P(B)}$'],['Unabhängigkeit','$P_A(B)=P_{\\overline{A}}(B)$ bzw. $P(A\\cap B)=P(A)\\cdot P(B)$']],
  log:['0,3·0,9','1−0,59'],ein:'0,27:0,41',notiz:'10 % ist eine bedingte Wahrscheinlichkeit, 14 % ein Pfadende.'}};
 const A=()=>AUFGABEN[aufg];
-// Welcher Check gehört zur Seite? Rechnerseiten von D, F und G sind die Trainingsseite mit offenem Rechner
-const aufgSeite=()=>seite=='training'||seite=='rechner'&&'dfg'.includes(RICHT);
+// Welcher Check gehört zur Seite? Rechnerseiten von D und F bis I sind die Trainingsseite mit offenem Rechner
+const aufgSeite=()=>seite=='training'||seite=='rechner'&&'dfghi'.includes(RICHT);
 const wo=()=>{const a=seite=='rechner'&&!aufgSeite()?AUFGABEN.rechnung:aufgSeite()?A():{lb:'Quadratische Funktionen',n:12},checks=LISTE[a.lb],g=GEBIETE.find(g=>g.lb.some(l=>l[0]==a.lb));return {lb:a.lb,n:a.n,checks,c:checks[a.n-1],g:g.n,k:g.k,fertig:checks.reduce((s,c)=>s+c.s.filter(x=>x==2).length,0),alle:checks.length*6}};
 const woBild=()=>wo().checks==CHECKS?checkbild(wo().n):mini(wo().lb);
 const tippsJetzt=()=>aufgSeite()?A().tipps:TIPPS;
@@ -56,10 +56,11 @@ function dia(o){const W=640,H=380,[xa,xb,xd]=o.x,[ya,yb,yd]=o.y,L=ya<0?14:44,X=v
 const pqBild=()=>dia({x:[-4,6,1],y:[-6,14,2],xt:'x',yt:'y',k:[{f:x=>-x*x+2*x+12,name:'f(x)',bei:[2.9,11.5]}],was:'Graph von f'});
 
 // Baum mit A und B, Maße wie aufgaben/runtime/baum.css. w: zehn Werte in der Reihenfolge P(A), P(nicht A), P_A(B) …; [Lösung, Eingabe] ergibt ein Feld
-function baumf(w){const f=104,h=44,k=32,dx=148,d1=83,d2=33,xA=150,xB=298,xL=326,yA=76,yR=yA+d1,yN=yA+2*d1,nam=['P(A)','P(nicht A)','P_A(B)','P_A(nicht B)','P_nichtA(B)','P_nichtA(nicht B)','P(A und B)','P(A und nicht B)','P(nicht A und B)','P(nicht A und nicht B)'];
+// H und I setzen den Baum am Handy schmaler, damit er ohne Schieben passt
+function baumf(w){const eng=innerWidth<=600&&'hi'.includes(RICHT),f=eng?84:104,h=44,d1=83,d2=33,xA=eng?106:150,xB=eng?208:298,xL=eng?228:326,yA=eng?84:76,B=eng?314:436,H=eng?348:332,yR=yA+d1,yN=yA+2*d1,nam=['P(A)','P(nicht A)','P_A(B)','P_A(nicht B)','P_nichtA(B)','P_nichtA(nicht B)','P(A und B)','P(A und nicht B)','P(nicht A und B)','P(nicht A und nicht B)'];
  const E=[[2,yR,xA,yA],[2,yR,xA,yN],[xA,yA,xB,yA-d2],[xA,yA,xB,yA+d2],[xA,yN,xB,yN-d2],[xA,yN,xB,yN+d2]];
  const wert=(i,x,y,c='')=>Array.isArray(w[i])?`<div class="bw" style="left:${x}px;top:${y}px;transform:translate(${c?'0':'-50%'},-50%)">${feld(w[i][0],nam[i].replace(/ /g,'-').replace(/[()]/g,'_'),w[i][1],P4)}</div>`:`<div class="bw fest" style="left:${x+(c?8:0)}px;top:${y}px;transform:translate(${c?'0':'-50%'},-50%)">${zahl(w[i],4)}</div>`;
- let s='',v='';E.forEach(([a,b,c,d],i)=>{s+=`<path d="M${a} ${b}L${c} ${d}"/>`;const auf=d<b?-1:1,st=i<2?.56:.22,feldq=Array.isArray(w[i]),o=feldq?f*st/2+4+h/2:54*st/2+2+12;v+=wert(i,(a+c)/2,(b+d)/2+auf*o)});
+ let s='',v='';E.forEach(([a,b,c,d],i)=>{s+=`<path d="M${a} ${b}L${c} ${d}"/>`;const auf=d<b?-1:1,st=eng?(i<2?.72:.3):i<2?.56:.22,feldq=Array.isArray(w[i]),o=feldq?f*st/2+4+h/2:54*st/2+2+12;v+=wert(i,(a+c)/2-(eng?10:0),(b+d)/2+auf*o)});
  [yA-d2,yA+d2,yN-d2,yN+d2].forEach((y,i)=>v+=wert(i+6,xL,y,'e'));
  const kn=(x,y,t)=>`<div class="bk" style="left:${x}px;top:${y}px">${m(t)}</div>`,nA='$\\overline{A}$',nB='$\\overline{B}$';
- return `<div class="baumf"><svg viewBox="0 0 436 332" aria-hidden="true"><g stroke="var(--ink)" stroke-width="1.8" opacity=".7">${s}</g></svg>${v}${kn(xA,yA,'$A$')}${kn(xA,yN,nA)}${kn(xB,yA-d2,'$B$')}${kn(xB,yA+d2,nB)}${kn(xB,yN-d2,'$B$')}${kn(xB,yN+d2,nB)}</div>`}
+ return `<div class="baumf ${eng?'eng':''}" style="width:${B}px;height:${H}px"><svg viewBox="0 0 ${B} ${H}" aria-hidden="true"><g stroke="var(--ink)" stroke-width="1.8" opacity=".7">${s}</g></svg>${v}${kn(xA,yA,'$A$')}${kn(xA,yN,nA)}${kn(xB,yA-d2,'$B$')}${kn(xB,yA+d2,nB)}${kn(xB,yN-d2,'$B$')}${kn(xB,yN+d2,nB)}</div>`}
