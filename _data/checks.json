@@ -3048,9 +3048,9 @@
                 "response": "Anzahl Nicht-Nullzeilen der erweiterten Koeffizientenmatrix $(A\\mid y)$"
             },
             {
-                "cue": "Anzahl der Unbekannten $n$",
-                "frage": "Woran erkennst du in der Koeffizientenmatrix die Anzahl der Unbekannten?",
-                "response": "Anzahl der Spalten von $A$"
+                "cue": "$n$",
+                "frage": "Wofür steht $n$ beim Rang-Kriterium?",
+                "response": "Anzahl der Unbekannten, also der Spalten von $A$"
             },
             {
                 "cue": "$\\operatorname{rg}(A) \\neq \\operatorname{rg}(A\\mid y)$",
