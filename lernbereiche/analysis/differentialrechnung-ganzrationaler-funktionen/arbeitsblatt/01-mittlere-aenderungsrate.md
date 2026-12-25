@@ -181,13 +181,13 @@ Im Durchschnitt nimmt der Funktionswert um $6$ pro $x$-Einheit ab.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="3" data-raum="5" data-titel="Aufgabe 4">
-<div class="ab-training-loesung" data-aufgabe="3" markdown="1">
+<div data-ab-training="9" data-raum="5" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="9" markdown="1">
 $$
 \begin{aligned}
-f(3)&=0{,}5\cdot 3^2-3\cdot 3-3{,}5=4{,}5-9-3{,}5=-8\\
-f(5)&=0{,}5\cdot 5^2-3\cdot 5-3{,}5=12{,}5-15-3{,}5=-6\\
-m_{[3;5]}&=\frac{f(5)-f(3)}{5-3}=\frac{-6-(-8)}{2}=\frac{2}{2}=1
+f(5)&=-3\cdot 5^2+24\cdot 5-36=-75+120-36=9\\
+f(8)&=-3\cdot 8^2+24\cdot 8-36=-192+192-36=-36\\
+m_{[5;8]}&=\frac{f(8)-f(5)}{8-5}=\frac{-36-9}{3}=\frac{-45}{3}=-15
 \end{aligned}
 $$
 
@@ -198,13 +198,13 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="7" data-raum="5" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="7" markdown="1">
+<div data-ab-training="2" data-raum="5" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="2" markdown="1">
 $$
 \begin{aligned}
-f(-7)&=-2\cdot(-7)^2-24\cdot(-7)-64=-98+168-64=6\\
-f(-4)&=-2\cdot(-4)^2-24\cdot(-4)-64=-32+96-64=0\\
-m_{[-7;-4]}&=\frac{f(-4)-f(-7)}{-4-(-7)}=\frac{0-6}{3}=\frac{-6}{3}=-2
+f(-6)&=0{,}2\cdot(-6)^2+2{,}4\cdot(-6)+7=7{,}2-14{,}4+7=-0{,}2\\
+f(-3)&=0{,}2\cdot(-3)^2+2{,}4\cdot(-3)+7=1{,}8-7{,}2+7=1{,}6\\
+m_{[-6;-3]}&=\frac{f(-3)-f(-6)}{-3-(-6)}=\frac{1{,}6-(-0{,}2)}{3}=\frac{1{,}8}{3}=0{,}6
 \end{aligned}
 $$
 

@@ -197,35 +197,35 @@ $y$-Koordinaten: $f(-1)=-1-6-9=-16$ und $f(5)=125-150+45=20$. Die Punkte sind $P
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="9" data-raum="2,1,4,6" data-titel="Aufgabe 4">
+<div data-ab-training="9" data-raum="2,2,6,6" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="9" markdown="1">
-a) $f(-2)=-0{,}5\cdot(-2)^3+3\cdot(-2)^2-4\cdot(-2)-5=4+12+8-5=19$
+a) $f(2)=0{,}4\cdot 2^3+2{,}4\cdot 2^2+3{,}2\cdot 2+3=3{,}2+9{,}6+6{,}4+3=22{,}2$
 
-b) $m=f'(2)=-1{,}5\cdot 2^2+6\cdot 2-4=-6+12-4=2$
+b) $m=f'(-3)=1{,}2\cdot(-3)^2+4{,}8\cdot(-3)+3{,}2=10{,}8-14{,}4+3{,}2=-0{,}4$
 
 c)
 
 $$
 \begin{aligned}
--1{,}5x^2+6x-4&=-4 && \mid +4\\
--1{,}5x^2+6x&=0\\
--1{,}5x\cdot(x-4)&=0
+1{,}2x^2+4{,}8x+3{,}2&=9{,}2 && \mid -9{,}2\\
+1{,}2x^2+4{,}8x-6&=0 && \mid :1{,}2\\
+x^2+4x-5&=0
 \end{aligned}
 $$
 
-Die Stellen sind $x_1=0$ und $x_2=4$.
+Mit der $pq$-Formel: $x_{1,2}=-2\pm\sqrt{(-2)^2+5}=-2\pm 3$. Die Stellen sind $x_1=-5$ und $x_2=1$.
 
 d)
 
 $$
 \begin{aligned}
--0{,}5x^3+3x^2-4x-5&=-5 && \mid +5\\
--0{,}5x^3+3x^2-4x&=0\\
-x\cdot(-0{,}5x^2+3x-4)&=0
+0{,}4x^3+2{,}4x^2+3{,}2x+3&=3 && \mid -3\\
+0{,}4x^3+2{,}4x^2+3{,}2x&=0\\
+x\cdot(0{,}4x^2+2{,}4x+3{,}2)&=0
 \end{aligned}
 $$
 
-Also gilt $x=0$ oder $-0{,}5x^2+3x-4=0$. Teilen durch $-0{,}5$ ergibt $x^2-6x+8=0$. Mit der $pq$-Formel: $x=3\pm\sqrt{3^2-8}=3\pm 1$. Die Stellen sind $x_1=0$, $x_2=2$ und $x_3=4$.
+Also gilt $x=0$ oder $0{,}4x^2+2{,}4x+3{,}2=0$. Teilen durch $0{,}4$ ergibt $x^2+6x+8=0$. Mit der $pq$-Formel: $x=-3\pm\sqrt{(-3)^2-8}=-3\pm 1$. Die Stellen sind $x_1=-4$, $x_2=-2$ und $x_3=0$.
 </div>
 </div>
 </section>

@@ -4,11 +4,13 @@ Jede Aufgabe gibt nur $f$ an (Normalform oder Produktform, Grad 2 oder 3); die A
 man selbst. Teilaufgaben:
 
 1. Tangente an der Stelle $x_0$ (Steigung $\\neq 0$).
-2. Normale an der Stelle $x_1$; die Tangentensteigung dort ist $\\pm 0{,}5$, $\\pm 1$, $\\pm 2$ oder
-   $\\pm 4$, damit $-\\frac{1}{m}$ höchstens zwei Nachkommastellen hat.
+2. Normale an der Stelle $x_1$; die Tangentensteigung $m$ dort stammt aus ``_NORMAL_SLOPES``,
+   damit $-\\frac{1}{m}$ höchstens zwei Nachkommastellen hat.
 3. Entscheidung, ob eine gegebene Gerade $g$ an der Stelle $x_2$ Tangente ist: ja / falsche Steigung
    (geht durch den Berührpunkt) / falscher Punkt (gleiche Steigung, verschoben). Jede Variante
    kommt gleich oft vor.
+
+Die Leitkoeffizienten variieren breit (docs/inhalte.md, „Zahlenwahl“).
 """
 
 from __future__ import annotations
@@ -29,7 +31,12 @@ from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen
 
 
 _X_VALUES = (-3, -2, -1, 0, 1, 2, 3)
-_NORMAL_SLOPES = (-4.0, -2.0, -1.0, -0.5, 0.5, 1.0, 2.0, 4.0)
+_NORMAL_SLOPES = tuple(
+    sign * value for value in (0.1, 0.2, 0.25, 0.4, 0.5, 1.0, 2.0, 2.5, 4.0, 5.0, 10.0) for sign in (-1.0, 1.0)
+)
+# Produktform: Grad 2 an den Positionen 1, 4, 7, Grad 3 an den Positionen 2, 5, 8 (ab 0)
+_QUADRATIC_LEADING_SEQUENCE = (-1.0, 0.5, 0.25, -2.0, -0.4, 1.5, -0.1, 0.2, -0.25, 3.0)
+_CUBIC_LEADING_SEQUENCE = (0.4, -1.5, -0.5, 1.0, -0.2, 0.25, -3.0, 0.1, 2.0, -1.0)
 _KIND_OPTIONS = [
     "ja",
     "nein, die Steigung passt nicht",
@@ -54,8 +61,10 @@ class TangentengleichungGenerator(TaskGenerator):
         for index, kind in enumerate(kinds):
             degree = 2 if index % 2 == 0 else 3
             product = index % 3 == 2
+            sequence = _QUADRATIC_LEADING_SEQUENCE if degree == 2 else _CUBIC_LEADING_SEQUENCE
+            a_value = sequence[(index // 2) % len(sequence)]
             for _ in range(3000):
-                built = _build_task(rng, degree=degree, product=product, kind=kind)
+                built = _build_task(rng, a_value=a_value, degree=degree, product=product, kind=kind)
                 if built is None:
                     continue
                 task, key = built
@@ -70,13 +79,14 @@ class TangentengleichungGenerator(TaskGenerator):
         return tasks
 
 
-def _sample_function(rng: random.Random, *, degree: int, product: bool) -> tuple[str, PolynomialCase]:
+def _sample_function(
+    rng: random.Random, *, a_value: float, degree: int, product: bool
+) -> tuple[str, PolynomialCase]:
     if not product:
-        case = _sample_integer_polynomial(rng, degree)
+        case = _sample_normal_form(rng, a_value, degree)
         return polynomial_latex(case), case
 
-    scale = rng.choice((-2.0, -1.0, -0.5, 0.5, 1.0, 2.0))
-    prefix = "" if scale == 1.0 else "-" if scale == -1.0 else fmt(scale)
+    prefix = "" if a_value == 1.0 else "-" if a_value == -1.0 else fmt(a_value)
     if degree == 2:
         root = float(rng.choice((-4, -3, -2, -1, 1, 2, 3, 4)))
         factors = ((1.0, 0.0), (1.0, -root))
@@ -91,22 +101,26 @@ def _sample_function(rng: random.Random, *, degree: int, product: bool) -> tuple
         factors = ((1.0, 0.0, 0.0), (1.0, -root))
         sign = "-" if root > 0 else "+"
         term = f"x^2(x{sign}{fmt(abs(root))})"
-    case = PolynomialCase(scale_polynomial(multiply_polynomials(*factors), scale))
+    case = PolynomialCase(scale_polynomial(multiply_polynomials(*factors), a_value))
     return f"f(x)={prefix}{term}", case
 
 
-def _sample_integer_polynomial(rng: random.Random, degree: int) -> PolynomialCase:
-    """Normalform mit ganzzahligen Koeffizienten; nur der Leitkoeffizient darf ±0,5 sein."""
+def _sample_normal_form(rng: random.Random, a_value: float, degree: int) -> PolynomialCase:
+    """Normalform; bei kleinem Leitkoeffizienten haben auch die mittleren Koeffizienten eine Nachkommastelle."""
+    step = 0.2 if abs(a_value) in (0.1, 0.2, 0.4) else 0.5 if abs(a_value) == 0.25 else 1.0
+    limit = round(4.0 / step) if step == 1.0 else round(3.0 / step)
+    # Bei großem Leitkoeffizienten zählen nur die Stellen nahe 0; _MAX_ABS begrenzt die verwendeten Werte
+    x_limit = 2 if abs(a_value) > 1.0 else 3
     for _ in range(700):
-        coefficients = [rng.choice((-2.0, -1.0, -1.0, -0.5, 0.5, 1.0, 1.0, 2.0))]
-        coefficients += [float(rng.randint(-4, 4)) for _ in range(degree - 1)]
+        coefficients = [a_value]
+        coefficients += [round(step * rng.randint(-limit, limit), 1) for _ in range(degree - 1)]
         coefficients.append(float(rng.randint(-5, 5)))
         if sum(1 for value in coefficients[1:-1] if value != 0.0) == 0:
             continue
         case = PolynomialCase(tuple(coefficients))
-        if max(abs(case.evaluate(x_value)) for x_value in range(-3, 4)) <= 30.0:
+        if max(abs(case.evaluate(x_value)) for x_value in range(-x_limit, x_limit + 1)) <= 30.0:
             return case
-    raise ValueError(f"Konnte kein ganzzahliges Polynom vom Grad {degree} erzeugen.")
+    raise ValueError(f"Konnte kein Polynom vom Grad {degree} erzeugen.")
 
 
 def _line(m_value: float, b_value: float) -> PolynomialCase:
@@ -117,8 +131,8 @@ def _decimals_ok(value: float) -> bool:
     return abs(round(value, 2) - value) < 1e-9
 
 
-def _build_task(rng: random.Random, *, degree: int, product: bool, kind: str):
-    expression, case = _sample_function(rng, degree=degree, product=product)
+def _build_task(rng: random.Random, *, a_value: float, degree: int, product: bool, kind: str):
+    expression, case = _sample_function(rng, a_value=a_value, degree=degree, product=product)
     if case.coeffs == _BEISPIEL:
         return None
     derivative = case.derivative(1)

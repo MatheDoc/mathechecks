@@ -1,302 +1,302 @@
 [
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}5x^2+2x-5 \\\\ f'(x)&=x+2 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}5x^2-2x-2 \\\\ f'(x)&=x-2 \\end{align*} $$\n\nBerechne",
     "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-2 $.",
+      "den Funktionswert von $ f $ an der Stelle $ x=5 $.",
       "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-4 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-5 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-2 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
       "die Stelle $ x $, an der $ f'(x)=1 $ gilt."
     ],
     "antworten": [
-      "$ f(-2) = ${1:NUMERICAL:=-7,00:0,01}",
-      "$ m = ${1:NUMERICAL:=-2,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-4,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}",
+      "$ f(5) = ${1:NUMERICAL:=0,50:0,01}",
+      "$ m = ${1:NUMERICAL:=-6,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}",
+      "$ x = ${1:NUMERICAL:=3,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=x^3+6x^2-1 \\\\ f'(x)&=3x^2+12x \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=-4 $.",
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-1 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-1 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen $ f'(x)=15 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
+    ],
+    "antworten": [
+      "$ f(-4) = ${1:NUMERICAL:=31,00:0,01}",
+      "$ m = ${1:NUMERICAL:=-9,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-6,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-5,00:0,01}\n$ x_2 = ${1:NUMERICAL:=1,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-x^2+4x+4 \\\\ f'(x)&=-2x+4 \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=2 $.",
+      "den Wert der Ableitung an der Stelle $ x=-4 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=4 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=6 $ hat."
+    ],
+    "antworten": [
+      "$ f(2) = ${1:NUMERICAL:=8,00:0,01}",
+      "$ f'(-4) = ${1:NUMERICAL:=12,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}",
       "$ x = ${1:NUMERICAL:=-1,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=x^3-6x^2+4 \\\\ f'(x)&=3x^2-12x \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-2 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=1 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=4 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen $ f'(x)=0 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
-    ],
-    "antworten": [
-      "$ f(-2) = ${1:NUMERICAL:=-28,00:0,01}",
-      "$ m = ${1:NUMERICAL:=-9,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=6,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-0{,}5x^2+2x+3 \\\\ f'(x)&=-x+2 \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-2 $.",
-      "den Wert der Ableitung an der Stelle $ x=-3 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=3 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=-2 $ hat."
-    ],
-    "antworten": [
-      "$ f(-2) = ${1:NUMERICAL:=-3,00:0,01}",
-      "$ f'(-3) = ${1:NUMERICAL:=5,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}",
-      "$ x = ${1:NUMERICAL:=4,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}5x^3+3x^2+4x-7 \\\\ f'(x)&=1{,}5x^2+6x+4 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-0{,}5x^3-3x^2-2{,}5x+3 \\\\ f'(x)&=-1{,}5x^2-6x-2{,}5 \\end{align*} $$\n\nBerechne",
     "fragen": [
       "den Funktionswert von $ f $ an der Stelle $ x=2 $.",
       "den Wert der Ableitung an der Stelle $ x=-2 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-7 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=4 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=3 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=-10 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(2) = ${1:NUMERICAL:=17,00:0,01}",
-      "$ f'(-2) = ${1:NUMERICAL:=-2,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-4,00:0,01}\n$ x_2 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_3 = ${1:NUMERICAL:=0,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-4,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}"
+      "$ f(2) = ${1:NUMERICAL:=-18,00:0,01}",
+      "$ f'(-2) = ${1:NUMERICAL:=3,50:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-5,00:0,01}\n$ x_2 = ${1:NUMERICAL:=-1,00:0,01}\n$ x_3 = ${1:NUMERICAL:=0,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-5,00:0,01}\n$ x_2 = ${1:NUMERICAL:=1,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-2x^2-8x+5 \\\\ f'(x)&=-4x-8 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}25x^2+x+7 \\\\ f'(x)&=0{,}5x+1 \\end{align*} $$\n\nBerechne",
     "fragen": [
       "den Funktionswert von $ f $ an der Stelle $ x=2 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=4 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=11 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der $ f'(x)=-12 $ gilt."
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=6{,}25 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der $ f'(x)=3{,}5 $ gilt."
     ],
     "antworten": [
-      "$ f(2) = ${1:NUMERICAL:=-19,00:0,01}",
-      "$ m = ${1:NUMERICAL:=-24,00:0,01}",
+      "$ f(2) = ${1:NUMERICAL:=10,00:0,01}",
+      "$ m = ${1:NUMERICAL:=0,00:0,01}",
       "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}\n$ x_2 = ${1:NUMERICAL:=-1,00:0,01}",
-      "$ x = ${1:NUMERICAL:=1,00:0,01}"
+      "$ x = ${1:NUMERICAL:=5,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-x^3+x+6 \\\\ f'(x)&=-3x^2+1 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=1{,}5x^3-13{,}5x-2 \\\\ f'(x)&=4{,}5x^2-13{,}5 \\end{align*} $$\n\nBerechne",
     "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-3 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=1 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=6 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen $ f'(x)=-11 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
+      "den Funktionswert von $ f $ an der Stelle $ x=2 $.",
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-3 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-2 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen $ f'(x)=-9 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(-3) = ${1:NUMERICAL:=30,00:0,01}",
-      "$ m = ${1:NUMERICAL:=-2,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-1,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}\n$ x_3 = ${1:NUMERICAL:=1,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-2x^2+4x+5 \\\\ f'(x)&=-4x+4 \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=3 $.",
-      "den Wert der Ableitung an der Stelle $ x=2 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-25 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=12 $ hat."
-    ],
-    "antworten": [
-      "$ f(3) = ${1:NUMERICAL:=-1,00:0,01}",
-      "$ f'(2) = ${1:NUMERICAL:=-4,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}\n$ x_2 = ${1:NUMERICAL:=5,00:0,01}",
-      "$ x = ${1:NUMERICAL:=-2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=x^3-3x^2-4 \\\\ f'(x)&=3x^2-6x \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-2 $.",
-      "den Wert der Ableitung an der Stelle $ x=1 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-4 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=0 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
-    ],
-    "antworten": [
-      "$ f(-2) = ${1:NUMERICAL:=-24,00:0,01}",
-      "$ f'(1) = ${1:NUMERICAL:=-3,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=3,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}5x^2+x+6 \\\\ f'(x)&=x+1 \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-4 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=3 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=6 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der $ f'(x)=3 $ gilt."
-    ],
-    "antworten": [
-      "$ f(-4) = ${1:NUMERICAL:=10,00:0,01}",
-      "$ m = ${1:NUMERICAL:=4,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}",
-      "$ x = ${1:NUMERICAL:=2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-0{,}5x^3+3x^2-4x-5 \\\\ f'(x)&=-1{,}5x^2+6x-4 \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-2 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=2 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-5 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen $ f'(x)=-4 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
-    ],
-    "antworten": [
-      "$ f(-2) = ${1:NUMERICAL:=19,00:0,01}",
-      "$ m = ${1:NUMERICAL:=2,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=2,00:0,01}\n$ x_3 = ${1:NUMERICAL:=4,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-2x^2-4x-3 \\\\ f'(x)&=-4x-4 \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-4 $.",
-      "den Wert der Ableitung an der Stelle $ x=-5 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-3 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=-8 $ hat."
-    ],
-    "antworten": [
-      "$ f(-4) = ${1:NUMERICAL:=-19,00:0,01}",
-      "$ f'(-5) = ${1:NUMERICAL:=16,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}",
-      "$ x = ${1:NUMERICAL:=1,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=x^3+2x-3 \\\\ f'(x)&=3x^2+2 \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=1 $.",
-      "den Wert der Ableitung an der Stelle $ x=2 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-3 $ hat.",
-      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=5 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
-    ],
-    "antworten": [
-      "$ f(1) = ${1:NUMERICAL:=0,00:0,01}",
-      "$ f'(2) = ${1:NUMERICAL:=14,00:0,01}",
-      "$ x = ${1:NUMERICAL:=0,00:0,01}",
+      "$ f(2) = ${1:NUMERICAL:=-17,00:0,01}",
+      "$ m = ${1:NUMERICAL:=27,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}\n$ x_3 = ${1:NUMERICAL:=3,00:0,01}",
       "$ x_1 = ${1:NUMERICAL:=-1,00:0,01}\n$ x_2 = ${1:NUMERICAL:=1,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=2x^2-8x-7 \\\\ f'(x)&=4x-8 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-2x^2+4x-5 \\\\ f'(x)&=-4x+4 \\end{align*} $$\n\nBerechne",
     "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-2 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=1 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-13 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der $ f'(x)=-24 $ gilt."
+      "den Funktionswert von $ f $ an der Stelle $ x=-1 $.",
+      "den Wert der Ableitung an der Stelle $ x=3 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-35 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=16 $ hat."
     ],
     "antworten": [
-      "$ f(-2) = ${1:NUMERICAL:=17,00:0,01}",
-      "$ m = ${1:NUMERICAL:=-4,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=1,00:0,01}\n$ x_2 = ${1:NUMERICAL:=3,00:0,01}",
-      "$ x = ${1:NUMERICAL:=-4,00:0,01}"
+      "$ f(-1) = ${1:NUMERICAL:=-11,00:0,01}",
+      "$ f'(3) = ${1:NUMERICAL:=-8,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}\n$ x_2 = ${1:NUMERICAL:=5,00:0,01}",
+      "$ x = ${1:NUMERICAL:=-3,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}5x^3+1{,}5x^2+5 \\\\ f'(x)&=1{,}5x^2+3x \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-0{,}2x^3-0{,}6x^2+3 \\\\ f'(x)&=-0{,}6x^2-1{,}2x \\end{align*} $$\n\nBerechne",
     "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-1 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=2 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=5 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen $ f'(x)=0 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
+      "den Funktionswert von $ f $ an der Stelle $ x=2 $.",
+      "den Wert der Ableitung an der Stelle $ x=-1 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=3 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=0 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(-1) = ${1:NUMERICAL:=6,00:0,01}",
-      "$ m = ${1:NUMERICAL:=12,00:0,01}",
+      "$ f(2) = ${1:NUMERICAL:=-1,00:0,01}",
+      "$ f'(-1) = ${1:NUMERICAL:=0,60:0,01}",
       "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}",
       "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}5x^2-x-6 \\\\ f'(x)&=x-1 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}2x^2+0{,}8x+5 \\\\ f'(x)&=0{,}4x+0{,}8 \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=-2 $.",
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-5 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=5 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der $ f'(x)=1{,}6 $ gilt."
+    ],
+    "antworten": [
+      "$ f(-2) = ${1:NUMERICAL:=4,20:0,01}",
+      "$ m = ${1:NUMERICAL:=-1,20:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-4,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}",
+      "$ x = ${1:NUMERICAL:=2,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}4x^3+2{,}4x^2+3{,}2x+3 \\\\ f'(x)&=1{,}2x^2+4{,}8x+3{,}2 \\end{align*} $$\n\nBerechne",
     "fragen": [
       "den Funktionswert von $ f $ an der Stelle $ x=2 $.",
-      "den Wert der Ableitung an der Stelle $ x=-1 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-2 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=-3 $ hat."
-    ],
-    "antworten": [
-      "$ f(2) = ${1:NUMERICAL:=-6,00:0,01}",
-      "$ f'(-1) = ${1:NUMERICAL:=-2,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}",
-      "$ x = ${1:NUMERICAL:=-2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-x^3+6x^2-5x+1 \\\\ f'(x)&=-3x^2+12x-5 \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-1 $.",
-      "den Wert der Ableitung an der Stelle $ x=2 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=1 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=4 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
-    ],
-    "antworten": [
-      "$ f(-1) = ${1:NUMERICAL:=13,00:0,01}",
-      "$ f'(2) = ${1:NUMERICAL:=7,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=1,00:0,01}\n$ x_3 = ${1:NUMERICAL:=5,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=1,00:0,01}\n$ x_2 = ${1:NUMERICAL:=3,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=x^2-2x+3 \\\\ f'(x)&=2x-2 \\end{align*} $$\n\nBerechne",
-    "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=5 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-3 $.",
       "alle Stellen $ x $, an denen $ f $ den Wert $ y=3 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der $ f'(x)=-10 $ gilt."
+      "alle Stellen $ x $, an denen $ f'(x)=9{,}2 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(5) = ${1:NUMERICAL:=18,00:0,01}",
-      "$ m = ${1:NUMERICAL:=-6,00:0,01}",
+      "$ f(2) = ${1:NUMERICAL:=22,20:0,01}",
+      "$ m = ${1:NUMERICAL:=-0,40:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-4,00:0,01}\n$ x_2 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_3 = ${1:NUMERICAL:=0,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-5,00:0,01}\n$ x_2 = ${1:NUMERICAL:=1,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-0{,}1x^2+0{,}2x+3 \\\\ f'(x)&=-0{,}2x+0{,}2 \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=-4 $.",
+      "den Wert der Ableitung an der Stelle $ x=1 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=3 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=1 $ hat."
+    ],
+    "antworten": [
+      "$ f(-4) = ${1:NUMERICAL:=0,60:0,01}",
+      "$ f'(1) = ${1:NUMERICAL:=0,00:0,01}",
       "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=2,00:0,01}",
       "$ x = ${1:NUMERICAL:=-4,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=x^3-6x^2+9x-2 \\\\ f'(x)&=3x^2-12x+9 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-x^3-4x+7 \\\\ f'(x)&=-3x^2-4 \\end{align*} $$\n\nBerechne",
     "fragen": [
       "den Funktionswert von $ f $ an der Stelle $ x=2 $.",
-      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=3 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-2 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen $ f'(x)=24 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
+      "den Wert der Ableitung an der Stelle $ x=-1 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=7 $ hat.",
+      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=-31 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(2) = ${1:NUMERICAL:=0,00:0,01}",
-      "$ m = ${1:NUMERICAL:=0,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=3,00:0,01}",
+      "$ f(2) = ${1:NUMERICAL:=-9,00:0,01}",
+      "$ f'(-1) = ${1:NUMERICAL:=-7,00:0,01}",
+      "$ x = ${1:NUMERICAL:=0,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}\n$ x_2 = ${1:NUMERICAL:=3,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=3x^2-18x+1 \\\\ f'(x)&=6x-18 \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=3 $.",
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=5 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-23 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der $ f'(x)=-30 $ gilt."
+    ],
+    "antworten": [
+      "$ f(3) = ${1:NUMERICAL:=-26,00:0,01}",
+      "$ m = ${1:NUMERICAL:=12,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}",
+      "$ x = ${1:NUMERICAL:=-2,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=0{,}1x^3-0{,}6x^2+6 \\\\ f'(x)&=0{,}3x^2-1{,}2x \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=3 $.",
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=2 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=6 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen $ f'(x)=-0{,}9 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
+    ],
+    "antworten": [
+      "$ f(3) = ${1:NUMERICAL:=3,30:0,01}",
+      "$ m = ${1:NUMERICAL:=-1,20:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=6,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=1,00:0,01}\n$ x_2 = ${1:NUMERICAL:=3,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-0{,}4x^2+0{,}8x+1 \\\\ f'(x)&=-0{,}8x+0{,}8 \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=3 $.",
+      "den Wert der Ableitung an der Stelle $ x=4 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-2{,}2 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=0 $ hat."
+    ],
+    "antworten": [
+      "$ f(3) = ${1:NUMERICAL:=-0,20:0,01}",
+      "$ f'(4) = ${1:NUMERICAL:=-2,40:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}",
+      "$ x = ${1:NUMERICAL:=1,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-0{,}25x^3+1{,}5x^2-1{,}25x+3 \\\\ f'(x)&=-0{,}75x^2+3x-1{,}25 \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=-3 $.",
+      "den Wert der Ableitung an der Stelle $ x=1 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=3 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=-5 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
+    ],
+    "antworten": [
+      "$ f(-3) = ${1:NUMERICAL:=27,00:0,01}",
+      "$ f'(1) = ${1:NUMERICAL:=1,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=1,00:0,01}\n$ x_3 = ${1:NUMERICAL:=5,00:0,01}",
       "$ x_1 = ${1:NUMERICAL:=-1,00:0,01}\n$ x_2 = ${1:NUMERICAL:=5,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-2x^2-12x+1 \\\\ f'(x)&=-4x-12 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=1{,}5x^2-6x+4 \\\\ f'(x)&=3x-6 \\end{align*} $$\n\nBerechne",
     "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-5 $.",
-      "den Wert der Ableitung an der Stelle $ x=-2 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=1 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=0 $ hat."
+      "den Funktionswert von $ f $ an der Stelle $ x=1 $.",
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-3 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=4 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der $ f'(x)=6 $ gilt."
     ],
     "antworten": [
-      "$ f(-5) = ${1:NUMERICAL:=11,00:0,01}",
-      "$ f'(-2) = ${1:NUMERICAL:=-4,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-6,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}",
-      "$ x = ${1:NUMERICAL:=-3,00:0,01}"
+      "$ f(1) = ${1:NUMERICAL:=-0,50:0,01}",
+      "$ m = ${1:NUMERICAL:=-15,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=4,00:0,01}",
+      "$ x = ${1:NUMERICAL:=4,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-0{,}5x^3+2x-5 \\\\ f'(x)&=-1{,}5x^2+2 \\end{align*} $$\n\nBerechne",
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=2x^3+12x^2+18x-1 \\\\ f'(x)&=6x^2+24x+18 \\end{align*} $$\n\nBerechne",
     "fragen": [
-      "den Funktionswert von $ f $ an der Stelle $ x=-4 $.",
-      "den Wert der Ableitung an der Stelle $ x=4 $.",
-      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-5 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
-      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=-4 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
+      "den Funktionswert von $ f $ an der Stelle $ x=-1 $.",
+      "die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x=-4 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-1 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen $ f'(x)=0 $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an."
     ],
     "antworten": [
-      "$ f(-4) = ${1:NUMERICAL:=19,00:0,01}",
-      "$ f'(4) = ${1:NUMERICAL:=-22,00:0,01}",
+      "$ f(-1) = ${1:NUMERICAL:=-9,00:0,01}",
+      "$ m = ${1:NUMERICAL:=18,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}\n$ x_2 = ${1:NUMERICAL:=-1,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-1{,}5x^2+3x-2 \\\\ f'(x)&=-3x+3 \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=1 $.",
+      "den Wert der Ableitung an der Stelle $ x=4 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-2 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "die Stelle $ x $, an der die Tangente an den Graphen von $ f $ die Steigung $ m=18 $ hat."
+    ],
+    "antworten": [
+      "$ f(1) = ${1:NUMERICAL:=-0,50:0,01}",
+      "$ f'(4) = ${1:NUMERICAL:=-9,00:0,01}",
+      "$ x_1 = ${1:NUMERICAL:=0,00:0,01}\n$ x_2 = ${1:NUMERICAL:=2,00:0,01}",
+      "$ x = ${1:NUMERICAL:=-5,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit\n\n$$ \\begin{align*} f(x)&=-3x^3+12x-7 \\\\ f'(x)&=-9x^2+12 \\end{align*} $$\n\nBerechne",
+    "fragen": [
+      "den Funktionswert von $ f $ an der Stelle $ x=-3 $.",
+      "den Wert der Ableitung an der Stelle $ x=-2 $.",
+      "alle Stellen $ x $, an denen $ f $ den Wert $ y=-7 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
+      "alle Stellen $ x $, an denen die Tangente an den Graphen von $ f $ die Steigung $ m=3 $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
+    ],
+    "antworten": [
+      "$ f(-3) = ${1:NUMERICAL:=38,00:0,01}",
+      "$ f'(-2) = ${1:NUMERICAL:=-24,00:0,01}",
       "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=0,00:0,01}\n$ x_3 = ${1:NUMERICAL:=2,00:0,01}",
-      "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}\n$ x_2 = ${1:NUMERICAL:=2,00:0,01}"
+      "$ x_1 = ${1:NUMERICAL:=-1,00:0,01}\n$ x_2 = ${1:NUMERICAL:=1,00:0,01}"
     ]
   }
 ]

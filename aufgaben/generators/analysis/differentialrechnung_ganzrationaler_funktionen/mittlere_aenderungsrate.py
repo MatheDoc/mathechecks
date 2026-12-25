@@ -8,11 +8,22 @@ from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical_analysis_calc
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.shared import (
+    PolynomialCase,
     display_eq,
     fmt,
     polynomial_latex,
-    sample_centered_quadratic,
 )
+
+
+# Breit gestreut (docs/inhalte.md, „Zahlenwahl“); die Reihenfolge mischt leichte und krummere Werte
+LEADING_SEQUENCE = (
+    1.0, -0.5, 0.2, -2.0, 0.25, -1.0, 1.5, -0.1, 0.4, -3.0,
+    0.5, -0.25, 3.0, -0.4, 0.1, -1.5, 2.0, -0.2, -1.0, 0.5,
+)
+MAX_COEFFICIENT = 48.0
+MAX_VALUE = 50.0
+# Kommt im Training nicht noch einmal vor: Musterbeispiel 0,5x^2-x+1
+_VERGEBEN = (0.5, -1.0)
 
 
 class MittlereAenderungsrateGenerator(TaskGenerator):
@@ -24,7 +35,10 @@ class MittlereAenderungsrateGenerator(TaskGenerator):
         used: set[tuple[tuple[float, ...], int, int]] = set()
 
         while len(tasks) < count:
-            case, center, _distance = sample_centered_quadratic(rng)
+            a_value = LEADING_SEQUENCE[len(tasks) % len(LEADING_SEQUENCE)]
+            case, center = _sample_quadratic(rng, a_value)
+            if case.signature()[:-1] == _VERGEBEN:
+                continue
             interval = _sample_interval(rng, case, center)
             if interval is None:
                 continue
@@ -56,15 +70,27 @@ class MittlereAenderungsrateGenerator(TaskGenerator):
         return tasks
 
 
-def _sample_interval(rng: random.Random, case, center: float) -> tuple[int, int, float] | None:
-    domain = list(range(max(-9, int(center) - 4), min(9, int(center) + 4) + 1))
+def _sample_quadratic(rng: random.Random, a_value: float) -> tuple[PolynomialCase, int]:
+    """f(x) = a((x-center)^2-distance^2) in Normalform mit handlichen Koeffizienten."""
+    while True:
+        center = rng.randint(-6, 6)
+        distance = rng.choice((1, 2, 3, 4))
+        case = PolynomialCase((a_value, -2.0 * a_value * center, a_value * (center * center - distance * distance)))
+        if max(abs(value) for value in case.coeffs) <= MAX_COEFFICIENT:
+            return case, center
+
+
+def _sample_interval(rng: random.Random, case, center: int) -> tuple[int, int, float] | None:
+    domain = list(range(max(-9, center - 4), min(9, center + 4) + 1))
     if len(domain) < 2:
         return None
 
     for _ in range(60):
         left, right = sorted(rng.sample(domain, 2))
         avg_rate = (case.evaluate(right) - case.evaluate(left)) / (right - left)
-        if abs(avg_rate) < 0.5 or abs(avg_rate) > 12.0:
+        if abs(avg_rate) < 0.15 or abs(avg_rate) > 15.0:
+            continue
+        if max(abs(case.evaluate(left)), abs(case.evaluate(right))) > MAX_VALUE:
             continue
         return left, right, avg_rate
     return None

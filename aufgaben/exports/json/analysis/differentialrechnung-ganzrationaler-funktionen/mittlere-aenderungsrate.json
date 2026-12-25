@@ -9,174 +9,174 @@
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=x^2+6x+8 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}5x^2+2x $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [-7;-3] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-1;2] $."
     ],
     "antworten": [
-      "$ m_{[-7;-3]} = ${1:NUMERICAL:=-4,00:0,01}"
+      "$ m_{[-1;2]} = ${1:NUMERICAL:=1,50:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=x^2+12x+20 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}2x^2+2{,}4x+7 $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [-6;-2] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-6;-3] $."
     ],
     "antworten": [
-      "$ m_{[-6;-2]} = ${1:NUMERICAL:=4,00:0,01}"
+      "$ m_{[-6;-3]} = ${1:NUMERICAL:=0,60:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}5x^2-3x-3{,}5 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=-2x^2+32 $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [3;5] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [0;2] $."
     ],
     "antworten": [
-      "$ m_{[3;5]} = ${1:NUMERICAL:=1,00:0,01}"
+      "$ m_{[0;2]} = ${1:NUMERICAL:=-4,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-2x^2+20x-32 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}25x^2-0{,}25 $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [4;9] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-3;0] $."
     ],
     "antworten": [
-      "$ m_{[4;9]} = ${1:NUMERICAL:=-6,00:0,01}"
+      "$ m_{[-3;0]} = ${1:NUMERICAL:=-0,75:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}5x^2+x+1{,}5 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=-x^2-12x-32 $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [-2;-1] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-6;-5] $."
     ],
     "antworten": [
-      "$ m_{[-2;-1]} = ${1:NUMERICAL:=2,50:0,01}"
+      "$ m_{[-6;-5]} = ${1:NUMERICAL:=-1,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}5x^2+x+7{,}5 $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [-3;1] $."
-    ],
-    "antworten": [
-      "$ m_{[-3;1]} = ${1:NUMERICAL:=2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-2x^2-24x-64 $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [-7;-4] $."
-    ],
-    "antworten": [
-      "$ m_{[-7;-4]} = ${1:NUMERICAL:=-2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-2x^2+16x-24 $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [1;5] $."
-    ],
-    "antworten": [
-      "$ m_{[1;5]} = ${1:NUMERICAL:=4,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}5x^2+8 $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [-2;0] $."
-    ],
-    "antworten": [
-      "$ m_{[-2;0]} = ${1:NUMERICAL:=1,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-x^2+8x-15 $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [1;8] $."
-    ],
-    "antworten": [
-      "$ m_{[1;8]} = ${1:NUMERICAL:=-1,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-x^2+6x+7 $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [1;2] $."
-    ],
-    "antworten": [
-      "$ m_{[1;2]} = ${1:NUMERICAL:=3,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}5x^2+3x-4 $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [-1;3] $."
-    ],
-    "antworten": [
-      "$ m_{[-1;3]} = ${1:NUMERICAL:=2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}5x^2-3x $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [0;1] $."
-    ],
-    "antworten": [
-      "$ m_{[0;1]} = ${1:NUMERICAL:=-2,50:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-x^2+4x-3 $$\n\nBerechne",
-    "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [4;6] $."
-    ],
-    "antworten": [
-      "$ m_{[4;6]} = ${1:NUMERICAL:=-6,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-x^2+10x-21 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=1{,}5x^2-15x+31{,}5 $$\n\nBerechne",
     "fragen": [
       "die mittlere Änderungsrate von $ f $ im Intervall $ [2;3] $."
     ],
     "antworten": [
-      "$ m_{[2;3]} = ${1:NUMERICAL:=5,00:0,01}"
+      "$ m_{[2;3]} = ${1:NUMERICAL:=-7,50:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=2x^2+12x+10 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}1x^2+1{,}2x-2{,}7 $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [-7;-4] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [5;9] $."
     ],
     "antworten": [
-      "$ m_{[-7;-4]} = ${1:NUMERICAL:=-10,00:0,01}"
+      "$ m_{[5;9]} = ${1:NUMERICAL:=-0,20:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}5x^2-5x+4{,}5 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}4x^2+4{,}8x+10{,}8 $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [4;8] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-9;-8] $."
     ],
     "antworten": [
-      "$ m_{[4;8]} = ${1:NUMERICAL:=1,00:0,01}"
+      "$ m_{[-9;-8]} = ${1:NUMERICAL:=-2,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}5x^2-2x+1{,}5 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=-3x^2+24x-36 $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [1;5] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [5;8] $."
     ],
     "antworten": [
-      "$ m_{[1;5]} = ${1:NUMERICAL:=1,00:0,01}"
+      "$ m_{[5;8]} = ${1:NUMERICAL:=-15,00:0,01}"
     ]
   },
   {
-    "einleitung": "Gegeben:\n\n$$ f(x)=-x^2+2x+3 $$\n\nBerechne",
+    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}5x^2+5x+10{,}5 $$\n\nBerechne",
     "fragen": [
-      "die mittlere Änderungsrate von $ f $ im Intervall $ [0;5] $."
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-8;-4] $."
     ],
     "antworten": [
-      "$ m_{[0;5]} = ${1:NUMERICAL:=-3,00:0,01}"
+      "$ m_{[-8;-4]} = ${1:NUMERICAL:=-1,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}25x^2-x+3 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-2;1] $."
+    ],
+    "antworten": [
+      "$ m_{[-2;1]} = ${1:NUMERICAL:=-0,75:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=3x^2+24x+45 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-7;0] $."
+    ],
+    "antworten": [
+      "$ m_{[-7;0]} = ${1:NUMERICAL:=3,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}4x^2-2{,}4x+2{,}8 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-5;-4] $."
+    ],
+    "antworten": [
+      "$ m_{[-5;-4]} = ${1:NUMERICAL:=1,20:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}1x^2-1{,}2x+2{,}7 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [2;8] $."
+    ],
+    "antworten": [
+      "$ m_{[2;8]} = ${1:NUMERICAL:=-0,20:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=-1{,}5x^2-6x+18 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-4;-2] $."
+    ],
+    "antworten": [
+      "$ m_{[-4;-2]} = ${1:NUMERICAL:=3,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=2x^2-2 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [-2;4] $."
+    ],
+    "antworten": [
+      "$ m_{[-2;4]} = ${1:NUMERICAL:=4,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=-0{,}2x^2+0{,}8x-0{,}6 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [4;6] $."
+    ],
+    "antworten": [
+      "$ m_{[4;6]} = ${1:NUMERICAL:=-1,20:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=-x^2+12x-20 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [3;8] $."
+    ],
+    "antworten": [
+      "$ m_{[3;8]} = ${1:NUMERICAL:=1,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:\n\n$$ f(x)=0{,}5x^2-5x+10{,}5 $$\n\nBerechne",
+    "fragen": [
+      "die mittlere Änderungsrate von $ f $ im Intervall $ [2;3] $."
+    ],
+    "antworten": [
+      "$ m_{[2;3]} = ${1:NUMERICAL:=-2,50:0,01}"
     ]
   }
 ]

@@ -6,6 +6,8 @@ Alles ist ohne Raten und ohne Taschenrechner lösbar:
 - Grad 2: f(x)=y per Ausklammern oder pq-Formel, f'(x)=m ist linear.
 - Grad 3: y ist das konstante Glied, also x bzw. x^2 ausklammern; der Rest ist linear,
   hat ganzzahlige Lösungen oder keine (x^2+k). f'(x)=m hat zwei ganzzahlige Lösungen.
+- Die Leitkoeffizienten variieren breit; Funktionswerte und Steigungen haben höchstens zwei
+  Nachkommastellen (docs/inhalte.md, „Zahlenwahl“).
 """
 
 from __future__ import annotations
@@ -23,8 +25,10 @@ from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen
 )
 
 
-QUADRATIC_LEADING_VALUES = (1.0, -1.0, 2.0, -2.0, 0.5, -0.5)
-CUBIC_LEADING_SEQUENCE = (1.0, 0.5, -1.0, 1.0, -0.5)
+QUADRATIC_LEADING_SEQUENCE = (0.5, -1.0, 0.25, -2.0, 0.2, -0.1, 3.0, -0.4, 1.5, -1.5)
+# Gesuchte Stelle zu f'(x)=m bei Grad 2
+QUADRATIC_SLOPE_X_SEQUENCE = (3, -1, 5, -3, 2, -4, -2, 1, 4, -5)
+CUBIC_LEADING_SEQUENCE = (1.0, -0.5, 1.5, -0.2, 0.4, -1.0, 0.1, -0.25, 2.0, -3.0)
 CONSTANT_VALUES = tuple(value for value in range(-8, 9) if value != 0)
 
 # f(x)-d = a*x*(x^2+p*x+q); p ist gerade und durch 3 teilbar, damit beide pq-Formeln glatt bleiben
@@ -37,7 +41,7 @@ CUBIC_RESTS = {
     "doppelt": ((-6, 9), (6, 9)),
     "ohne": ((0, 1), (0, 2), (0, 3), (0, 4)),
 }
-MAX_VALUE = 30.0
+MAX_VALUE = 40.0
 
 
 class FunktionUndAbleitungAuswertenGenerator(TaskGenerator):
@@ -51,7 +55,12 @@ class FunktionUndAbleitungAuswertenGenerator(TaskGenerator):
         while len(tasks) < count:
             index = len(tasks) // 2
             if len(tasks) % 2 == 0:
-                sample = _sample_quadratic(rng, factor_out=(index // 2) % 2 == 0)
+                sample = _sample_quadratic(
+                    rng,
+                    a_value=QUADRATIC_LEADING_SEQUENCE[index % len(QUADRATIC_LEADING_SEQUENCE)],
+                    slope_x=QUADRATIC_SLOPE_X_SEQUENCE[index % len(QUADRATIC_SLOPE_X_SEQUENCE)],
+                    factor_out=(index // 2) % 2 == 0,
+                )
             else:
                 sample = _sample_cubic(
                     rng,
@@ -73,13 +82,11 @@ class FunktionUndAbleitungAuswertenGenerator(TaskGenerator):
 
 
 def _sample_quadratic(
-    rng: random.Random, *, factor_out: bool
+    rng: random.Random, *, a_value: float, slope_x: int, factor_out: bool
 ) -> tuple[PolynomialCase, tuple[int, ...], tuple[int, ...]] | None:
-    a_value = rng.choice(QUADRATIC_LEADING_VALUES)
     center = rng.choice((-3, -2, -1, 1, 2, 3))
     distance = abs(center) if factor_out else rng.choice([d for d in (1, 2, 3, 4) if d != abs(center)])
     case = PolynomialCase((a_value, -2.0 * a_value * center, float(rng.choice(CONSTANT_VALUES))))
-    slope_x = rng.choice([x for x in range(-5, 6) if x != 0])
     return case, (center - distance, center + distance), (slope_x,)
 
 
@@ -88,8 +95,6 @@ def _sample_cubic(
 ) -> tuple[PolynomialCase, tuple[int, ...], tuple[int, ...]] | None:
     p_value, q_value = rng.choice(CUBIC_RESTS[rest])
     case = PolynomialCase((a_value, a_value * p_value, a_value * q_value, float(rng.choice(CONSTANT_VALUES))))
-    if case.coeffs[2] != round(case.coeffs[2]):
-        return None
 
     value_xs = tuple(x for x in range(-6, 7) if x == 0 or x * x + p_value * x + q_value == 0)
     center = -p_value // 3
@@ -119,7 +124,7 @@ def _sample_points(
 
 
 def _is_handy(value: float) -> bool:
-    return value == round(value) and abs(value) <= MAX_VALUE
+    return abs(value - round(value, 2)) < 1e-9 and abs(value) <= MAX_VALUE
 
 
 def _build_task(

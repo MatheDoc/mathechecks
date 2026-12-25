@@ -236,32 +236,32 @@ c) $f(2)=1$ und $f'(2)=0$. Die Tangente ist die waagerechte Gerade $t(x)=1$, die
 
 <div data-ab-training="11" data-raum="6,5,4" data-titel="Aufgabe 5">
 <div class="ab-training-loesung" data-aufgabe="11" markdown="1">
-Ausmultiplizieren und ableiten: $f(x)=-0{,}5x^3+2x$ und $f'(x)=-1{,}5x^2+2$
+Ausmultiplizieren und ableiten: $f(x)=0{,}25x^3-0{,}5x^2$ und $f'(x)=0{,}75x^2-x$
 
 a)
 
 $$
 \begin{aligned}
-f(-1)&=-0{,}5\cdot(-1)^3+2\cdot(-1)=0{,}5-2=-1{,}5\\
-m=f'(-1)&=-1{,}5\cdot(-1)^2+2=0{,}5
+f(-2)&=0{,}25\cdot(-2)^3-0{,}5\cdot(-2)^2=-2-2=-4\\
+m=f'(-2)&=0{,}75\cdot(-2)^2-(-2)=3+2=5
 \end{aligned}
 $$
 
-Einsetzen: $-1{,}5=0{,}5\cdot(-1)+b$, also $b=-1$ und $t(x)=0{,}5x-1$.
+Einsetzen: $-4=5\cdot(-2)+b$, also $b=6$ und $t(x)=5x+6$.
 
 b)
 
 $$
 \begin{aligned}
-f(-2)&=-0{,}5\cdot(-2)^3+2\cdot(-2)=4-4=0\\
-f'(-2)&=-1{,}5\cdot(-2)^2+2=-6+2=-4\\
-m_n&=-\frac{1}{-4}=0{,}25
+f(2)&=0{,}25\cdot 2^3-0{,}5\cdot 2^2=2-2=0\\
+f'(2)&=0{,}75\cdot 2^2-2=3-2=1\\
+m_n&=-\frac{1}{1}=-1
 \end{aligned}
 $$
 
-Einsetzen: $0=0{,}25\cdot(-2)+b$, also $b=0{,}5$ und $n(x)=0{,}25x+0{,}5$.
+Einsetzen: $0=-1\cdot 2+b$, also $b=2$ und $n(x)=-x+2$.
 
-c) Punkt: $f(2)=-4+4=0$ und $g(2)=-6+6=0$, das passt. Steigung: $f'(2)=-6+2=-4$, aber $g$ hat die Steigung $-3$. Also nein, die Steigung passt nicht.
+c) Punkt: $f(1)=0{,}25-0{,}5=-0{,}25$ und $g(1)=-1{,}25+1=-0{,}25$, das passt. Steigung: $f'(1)=0{,}75-1=-0{,}25$, aber $g$ hat die Steigung $-1{,}25$. Also nein, die Steigung passt nicht.
 </div>
 </div>
 </section>
