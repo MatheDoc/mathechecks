@@ -6,11 +6,11 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 |---|---|---|
 | Flohmarkt | Acht von acht (`acht`), Nasse Kartons (`kartons`) | angekündigt |
 | Online-Shop | Verschollen im Zoll (`zoll`), Zurück an Absender (`absender`) | angekündigt |
-| Prüfzentrum | Der Scanner piept (`scanner/`) | gebaut am 2026-12-25, Sichtung offen |
+| Prüfzentrum | Der Scanner piept (`scanner/`) | gebaut am 2026-12-25, gesichtet und überarbeitet am 2026-12-26 |
 | | Die krumme Naht (`naht`) | angekündigt |
 
 - `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal und Kapitelliste nachziehen.
-- `index.html`: Startseite. Oben der Flohmarkt am Abend, darunter das Lager des Online-Shops, zuletzt das Prüfzentrum.
+- `index.html`: Startseite. Streetwear-Look: oben der Verkauf vor einer Betonwand mit Graffiti, darunter der Shop im Handy, zuletzt das Prüfzentrum, dazwischen Klebeband. Keine Marktstände oder Lichterketten, das ist die Bude.
 
 ## Gemeinsamer Ordner `../deadstock-gemeinsam/`
 
@@ -19,7 +19,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | `ware.js` | `Ware`: die drei Sneaker des Prüfzentrums, Schreibweisen für Paare, Prozent und Dezimalzahlen. Ohne Browser nutzbar. |
 | `blatt.js` | `Blatt`: Baum- und Tafelblatt. `loese` und `lies` sind ohne Browser nutzbar. |
 | `pruefe_blatt.js` | Prüfung des Blatts (Deno) |
-| `bilder.js` | `DeadBilder`: Sneaker, Kartons, Scanner, Kulissen, Kartenbilder aller sechs Kapitel, Personen (`LEUTE`) |
+| `bilder.js` | `DeadBilder`: Sneaker (`FORM` halb oder hoch, `MODELLE` mit Farben, Muster, Sohle, Zutaten; jede Größe wird einmal gezeichnet und dann kopiert), Schuhkartons, Pakete, Sprühschrift, Scanner, Kulissen, Kartenbilder aller sechs Kapitel, Personen (`LEUTE`) |
 | `deadstock.css` | Farben des Prüfzentrums, Aussehen des Blatts. Flohmarkt und Online-Shop brauchen eigene Farben, nach dieser Datei geladen. |
 
 ### Baum- und Tafelblatt

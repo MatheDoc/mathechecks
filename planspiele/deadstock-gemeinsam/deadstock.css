@@ -1,6 +1,6 @@
 /* Gemeinsames Aussehen von Deadstock, nach kapitel.css laden. Farben der Stufe Prüfzentrum; Flohmarkt und Online-Shop setzen später eigene. */
 :root { --bg: #08040f; --panel: rgba(24,13,42,.95); --panel-hi: #2f1d52; --border: rgba(200,160,255,.2); --tief: #07030d;
-  --text: #f7f1ea; --body: #d8cde0; --dim: #a797b8; --gain: #5fe39a; --loss: #ff6b7d; --akzent: #ff8a45;
+  --text: #f7f1ea; --body: #d8cde0; --dim: #a797b8; --gain: #5fe39a; --loss: #ff6b7d; --akzent: #ffe53b;
   --rand: rgba(215,185,255,.36); --kopf: #4a2f78; --blase: #f3ecf9; --blase-text: #1d1229; --blase-wer: #7a3fb0; }
 .buero { grid-template-columns: minmax(0, .98fr) minmax(0, 1.3fr) minmax(0, 1.16fr); }
 input.gross { width: 112px; } .antwort .row .btn { padding-inline: 14px; }   /* Zahl, „Paare“, Knopf und Punkte in einer Zeile */
@@ -19,4 +19,6 @@ input.gross { width: 112px; } .antwort .row .btn { padding-inline: 14px; }   /* 
 
 /* Vorlesetext von MathJax: unsichtbar, darf die Karte aber nicht verbreitern */
 mjx-container mjx-assistive-mml { width: 1px !important; }
-.stufe-kopf > *, .modelle + p, .spielkopf .hero p { text-shadow: 0 1px 5px #000, 0 0 12px #000; } .hero h1 { text-shadow: 0 0 26px rgba(185,140,255,.45); }
+.stufe-kopf > *, .modelle + p, .spielkopf .hero p { text-shadow: 0 1px 5px #000, 0 0 12px #000; } /* Streetwear: schräger Titel mit hartem Schatten, kantige Karten */
+.hero h1 { transform: skewX(-7deg); transform-origin: 0 100%; text-shadow: 3px 3px 0 #ff3ea5, 6px 6px 0 #0c0614; } .spielkopf .hero h1 { font-size: 66px; }
+.modell { border-radius: 4px; } a.modell:hover, button.modell:hover { box-shadow: 6px 6px 0 #ff3ea5; }

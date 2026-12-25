@@ -32,8 +32,8 @@
     if (!zwei) return `<div class="panel eng"><h3>Lieferung ${s.von}</h3><h2 style="margin-top:3px">${paare(s.N)} ${name}</h2><p style="margin-top:5px">In Stichproben waren <b class="hell">${pz(s.f)}</b> der Paare aus dieser Quelle gefälscht. Ein echtes Paar verkaufst du für <b class="hell">${eur(s.V)}</b>.</p></div>
       <div class="panel eng"><h3>Datenblatt des Scanners</h3>${datenblatt(s)}<p style="margin-top:5px">Ohne Piepen geht ein Paar in den Verkauf.</p></div>${notiz}`;
     const schwach = s.scanner === 'schwach';
-    return `<div class="panel eng"><h3>Lieferung ans Kaufhaus</h3><p style="margin-top:4px"><b class="hell">${paare(s.M)}</b> ${name} wurden gescannt, nur die ohne Piepen gingen ins Kaufhaus. Dort fand man <b class="hell">${faelsch(s.X)}</b>. Schaden: <b class="hell">${eur(s.schaden)}</b>.</p>
-        <table class="ut"><tr><th>Quelle</th><th>Anteil</th><th>gefälscht</th><th>Scanner</th></tr>${s.Q.map((q, i) => `<tr><td>${q.name}</td><td>${pz(q.anteil)}</td><td>${pz(q.f)}</td><td>${i === 2 && schwach ? 'alt' : 'neu'}</td></tr>`).join('')}</table></div>
+    return `<div class="panel eng"><h3>Lieferung ans Kaufhaus</h3><p style="margin-top:4px">Gescannt: <b class="hell">${paare(s.M)}</b> ${name}. Nur die ohne Piepen gingen ins Kaufhaus, darunter <b class="hell">${faelsch(s.X)}</b>. Schaden: <b class="hell">${eur(s.schaden)}</b>.</p>
+        <table class="ut"><tr><th>Quelle</th><th>liefert</th><th>davon gefälscht</th><th>Scanner</th></tr>${s.Q.map((q, i) => `<tr><td>${q.name}</td><td>${pz(q.anteil)}</td><td>${pz(q.f)}</td><td>${i === 2 && schwach ? 'alt' : 'neu'}</td></tr>`).join('')}</table><p class="small dim" style="margin-top:3px">Gefälscht: laut Stichproben je Quelle</p></div>
       <div class="panel eng"><h3>${schwach ? 'Die beiden Scanner' : 'Datenblatt des Scanners'}</h3>${schwach ? `<p style="margin-top:4px"><b class="hell">Neu:</b> erkennt ${pz(s.s)} aller Fälschungen, lässt ${pz(1 - s.a)} aller echten Paare ohne Piepen durch.</p><p style="margin-top:4px"><b class="hell">Alt:</b> übersieht ${pz(1 - s.sR)} aller Fälschungen und piept bei ${pz(s.a)} der echten Paare.</p>` : datenblatt(s)}</div>${notiz}`;
   }
   const rechts = () => Blatt.karte(K.ab(4) ? ['baum', 'tafel', 'quellen'] : ['baum', 'tafel']) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 0,3*0,2')}</div>`;
@@ -76,14 +76,14 @@
   /* ================= Entscheidungen ================= */
   const labor = {
     id: 'labor', werte: (s, [g]) => P.werteLabor(s, g), lauf: laufLabor,
-    stelle: s => ({ rede: ['labor', `Bisher werft ihr jedes Paar weg, bei dem es piept. Mein Labor kann sie alle prüfen und erkennt sicher, welche echt sind. Die verkauft ihr dann doch noch für ${eur(s.V)}. Ich verlange für jedes geprüfte Paar denselben Preis.`],
+    stelle: s => ({ rede: ['labor', `Bisher werft ihr jedes Paar weg, bei dem es piept. Mein Labor kann sie alle prüfen und erkennt sicher, welche echt sind. Die verkauft ihr dann doch noch für ${eur(s.V)}. Die Prüfung kostet je Paar einen festen Betrag, egal ob es sich als echt oder gefälscht herausstellt.`],
       auftrag: 'Wie viel darf die Prüfung je Paar höchstens kosten?', ziel: 'Ziel: der höchste Preis, bei dem die Prüfung aller Paare mit Alarm nicht mehr kostet, als sie einbringt.', einheit: '€', knopf: 'Grenze nennen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [g]) => g < 0 ? 'Trage einen Betrag ab 0 ein.' : g > s.V ? 'So viel bringt nicht einmal ein echtes Paar ein.' : '',
     text: (s, { g }) => `Labor: höchstens ${eur(g)} je Paar`, beste: s => cent(s.grenze), schlecht: s => cent(s.rat),
   };
   const regress = {
     id: 'regress', werte: (s, [x]) => P.werteRegress(s, x), lauf: laufRegress,
-    stelle: s => ({ rede: ['anwalt', `Rico muss für den Schaden aufkommen, den seine Fälschungen verursacht haben. Welches Paar von wem kam, weiß aber niemand mehr. Vor Gericht zählt deshalb: Mit welcher Wahrscheinlichkeit stammt eine Fälschung aus dem Kaufhaus von ihm?`],
+    stelle: s => ({ rede: ['anwalt', `Rico muss für den Schaden aufkommen, den seine Fälschungen verursacht haben. Welches Paar von wem kam, weiß aber niemand mehr. Vor Gericht zählt deshalb die Wahrscheinlichkeit, dass eine Fälschung aus dem Kaufhaus von ihm stammt. Genau diesen Anteil am Schaden muss er zahlen.`],
       auftrag: `Wie viel von den ${eur(s.schaden)} forderst du von Rico?`, ziel: 'Ziel: genau sein Anteil. Was du zu viel forderst, streicht das Gericht. Was du zu wenig forderst, zahlst du selbst.', einheit: '€', knopf: 'Einreichen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x < 0 ? 'Trage einen Betrag ab 0 ein.' : x > s.schaden ? 'Mehr als den ganzen Schaden kannst du nicht fordern.' : '',
     text: (s, { x }) => `Von Rico gefordert: ${eur(x)}`, beste: s => cent(s.soll), schlecht: s => cent(s.Q[2].anteil * s.schaden),

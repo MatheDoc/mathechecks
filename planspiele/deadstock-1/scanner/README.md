@@ -1,10 +1,10 @@
 # Der Scanner piept (Deadstock, Stufe „Prüfzentrum“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/deadstock-kapitelplan.md`, gebaut am 2026-12-25, Sichtung offen. Checks: BW 01, 03, 07. Läuft auf dem Baustein `../../kapitel-baustein/`, Sneaker, Blatt und Bilder kommen aus `../../deadstock-gemeinsam/`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/deadstock-kapitelplan.md`, gebaut am 2026-12-25, vom Autor gesichtet und überarbeitet am 2026-12-26. Checks: BW 01, 03, 07. Läuft auf dem Baustein `../../kapitel-baustein/`, Sneaker, Blatt und Bilder kommen aus `../../deadstock-gemeinsam/`.
 
 ## Ablauf
 
-1. Sneaker wählen (Mondfahrer, Goldrausch, Nullserie).
+1. Sneaker wählen (Turbo Max, Viper High, Aloha Low; Schlüssel `mondfahrer`, `goldrausch`, `nullserie`).
 2. Erste Lieferung aus einer Quelle. Vier Fragen, dann rät der Vertreter der Scannerfirma falsch, dann **Entscheidung 1**: Wie viel darf die Nachprüfung im Labor je Paar mit Alarm höchstens kosten? Im Lauf stapeln sich die Fehlalarme neben den erkannten Fälschungen, danach steht die Laborrechnung gegen den Erlös.
 3. **Ereignis:** Das Kaufhaus reklamiert Fälschungen aus drei Quellen. Fünf Fragen, dann **Entscheidung 2**: Wie viel vom Schaden wird von Rico gefordert? Im Lauf stapeln sich hinter jedem Scanner die übersehenen Fälschungen.
 4. Bilanz.

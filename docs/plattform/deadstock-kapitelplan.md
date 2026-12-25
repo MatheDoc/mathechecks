@@ -1,6 +1,6 @@
 # Kapitelplan Deadstock (Umbau auf das Kapitelmuster)
 
-Stand 2026-12-25, mit dem Autor abgestimmt („Gut so“). Gilt für den Umbau von `planspiele/deadstock/`; bis dahin bleibt das alte Spiel mit neun Kapiteln und 21 Entscheidungen online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Wer beim Bauen etwas Besseres findet, schlägt es vor. Gebaut sind seit 2026-12-25 der Spielrahmen und „Der Scanner piept“ in `planspiele/deadstock-1/`, Sichtung offen.
+Stand 2026-12-25, mit dem Autor abgestimmt („Gut so“). Gilt für den Umbau von `planspiele/deadstock/`; bis dahin bleibt das alte Spiel mit neun Kapiteln und 21 Entscheidungen online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Wer beim Bauen etwas Besseres findet, schlägt es vor. Gebaut sind seit 2026-12-25 der Spielrahmen und „Der Scanner piept“ in `planspiele/deadstock-1/`, vom Autor gesichtet und überarbeitet am 2026-12-26.
 
 ZE = `stochastik__zufallsexperimente-und-wahrscheinlichkeiten__NN`, MZE = `stochastik__mehrstufige-zufallsexperimente__NN`, BW = `stochastik__bedingte-wahrscheinlichkeiten__NN`. Aufteilung der Stochastik und Grenzen zur Bude: `bude-kapitelplan.md`, „Aufteilung der Stochastik“. Das Wort Erwartungswert kommt nicht vor, weil das Spiel im Stoff davor liegt; gerechnet wird Anteil mal Betrag oder Anzahl.
 
@@ -59,7 +59,7 @@ Bedingungen für die Ziehung:
 |---|---|---|
 | Flohmarkt | Gassenhauer, Dauerläufer, Hochstapler | rund 30 €, 60 €, 120 € je Paar |
 | Online-Shop | Nachteule, Eisvogel, Goldesel | viele günstige bis wenige teure Paare |
-| Prüfzentrum | Mondfahrer, Goldrausch, Nullserie | Sammlerpaare, etwa 200 € bis 2 000 € |
+| Prüfzentrum | Turbo Max, Viper High, Aloha Low (`key` unverändert: `mondfahrer`, `goldrausch`, `nullserie`) | Sammlerpaare, etwa 200 € bis 2 000 € |
 
 Feste Figuren ziehen sich durch alle Stufen: Rico vom Flohmarkt taucht im Prüfzentrum als Quelle C wieder auf.
 
@@ -92,7 +92,7 @@ Das Limit gegen schwankende Preise entfällt; diese Entscheidungsform gehört nu
 ## Reihenfolge
 
 1. **Der Scanner piept** mit dem Spielrahmen, gebaut am 2026-12-25, als Prüfstein: Ohne Kurven und Terme könnten die Fragen wie Trainingsaufgaben mit Turnschuhen wirken. Trägt das Muster hier, dann wohl auch in den leichteren Kapiteln. Außerdem entsteht das Blatt, das drei weitere Kapitel brauchen. Die übrigen Kapitel stehen mit `folgt: true` auf der Startseite und sperren nichts.
-2. Sichtung durch den Autor: Trägt das Muster? Erst danach weiter.
+2. Sichtung durch den Autor am 2026-12-26: Aufbau, Fragen, Blatt und beide Entscheidungen gut, das Muster trägt.
 3. Von vorn: Acht von acht, Nasse Kartons, Verschollen im Zoll, Zurück an Absender, Die krumme Naht. Danach ersetzt das neue Spiel das alte.
 
 ## Beim Bauen entschieden (Der Scanner piept, 2026-12-25)
@@ -103,6 +103,14 @@ Das Limit gegen schwankende Preise entfällt; diese Entscheidungsform gehört nu
 - Eine große Frage ist der zweite Durchgang durch den Scanner, unabhängig vom ersten.
 - Sehr gut ist höchstens 2 %, brauchbar höchstens 10 % neben der Lösung.
 - Das Blatt hat eine dritte Form: Baum mit drei Quellen und einem Ereignis, das man selbst festlegt.
+
+## Sichtung durch den Autor (Der Scanner piept, 2026-12-26)
+
+- **Einfache Fragen dürfen neben dem Check liegen**, etwa Gesamtschaden durch Zahl der Fälschungen oder Anteil mal Anteil mal Anzahl: Sie tragen zum Verständnis bei und geben positive Rückmeldung. Der Schwerpunkt bleibt auf den Checks des Kapitels.
+- Die große Frage mit drei Baumstufen (zweimal Alarm) ist schwer, bleibt aber.
+- Texte geklärt: Laborpreis (fester Betrag je Paar, egal wie die Prüfung ausgeht), Tabelle der Quellen (liefert, davon gefälscht, laut Stichproben), Frage des Vertreters. Die Anwältin stellt keine zweite Frage mehr neben dem Auftrag.
+- **Eigener Look:** Die erste Fassung der Startseite erinnerte mit Lichterkette und Abendhimmel an die Bude. Deadstock ist jetzt Streetwear: Betonwand mit Graffiti, Shop im Handy, Klebeband, schräger Titel. Keine Marktstände, Lichterketten oder Abendhimmel.
+- Statt Regalen am Rand liegen Schuhkartons mit Schuhen am Boden, der wandernde Scannerstrahl bleibt. Sneaker neu und detaillierter gezeichnet, Namen wie bei echten Sneakern (Turbo Max, Viper High, Aloha Low); Scherznamen wie „Opa Turbo“ und „Toast Hawaii“ fand der Autor zu kurios. Keine Zahlen im Namen, sie stünden neben Stückzahlen.
 
 ## Offen
 
