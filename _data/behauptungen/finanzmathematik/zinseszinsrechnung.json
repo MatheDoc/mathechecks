@@ -1,0 +1,54 @@
+[
+  {
+    "check_id": "finanzmathematik__zinseszinsrechnung__01",
+    "behauptungen": [
+      {
+        "behauptung": "Mein Geld ist in 8 Jahren mit Zinseszins um 25 % gewachsen. Also war der Zinssatz $25\\,\\%:8=3{,}125\\,\\%$.",
+        "erklaerung": "Beim Zinseszins werden auch die Zinsen verzinst, das Kapital wird jedes Jahr mit $q$ multipliziert. Aus $q^8=1{,}25$ folgt $q=\\sqrt[8]{1{,}25}\\approx 1{,}0283$. Der Zinssatz war also nur etwa 2,83 %."
+      },
+      {
+        "behauptung": "Bei einem Zinssatz von 5 % ist der Zinsfaktor $q=0{,}05$.",
+        "erklaerung": "Mit 0,05 berechnet man nur die Zinsen. Das Kapital bleibt aber erhalten und die Zinsen kommen dazu: Aus 100 % werden 105 %, also ist $q=1{,}05$."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__zinseszinsrechnung__02",
+    "behauptungen": [
+      {
+        "behauptung": "In 6 Jahren brauche ich 45 000 €. Bei 4 % Zinsen muss ich dafür heute $45\\,000\\cdot 1{,}04^6$ € anlegen.",
+        "erklaerung": "45 000 € ist das Endkapital $K_6$, gesucht ist das Startkapital $K_0$. Man teilt also: $K_0=\\frac{45\\,000}{1{,}04^6}\\approx 35\\,564{,}15$ €. Man muss heute weniger anlegen als man später braucht, denn die Zinsen kommen dazu."
+      },
+      {
+        "behauptung": "Ich lege 5 000 € an und bekomme in 6 Jahren insgesamt 1 000 € Zinsen. Also ist $K_6=1\\,000$ €.",
+        "erklaerung": "1 000 € sind nur die Zinsen. $K_6$ ist das ganze Guthaben nach 6 Jahren, also Startkapital und Zinsen: $K_6=5\\,000+1\\,000=6\\,000$ €."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__zinseszinsrechnung__03",
+    "behauptungen": [
+      {
+        "behauptung": "Nach einigen Jahren ändert sich der Zinssatz. Für die zweite Zinsphase rechne ich wieder mit $K_0$, denn das ist mein Startkapital.",
+        "erklaerung": "In der ersten Phase ist das Geld schon gewachsen. Die zweite Phase beginnt deshalb mit dem Guthaben am Ende der ersten Phase, dem Zwischenwert $K_{n_1}$."
+      },
+      {
+        "behauptung": "Ein Kapital wird 4 Jahre mit 2 % und dann 4 Jahre mit 4 % verzinst. Das ist genau dasselbe wie 8 Jahre mit 3 %, denn 3 % ist der Durchschnitt.",
+        "erklaerung": "Zinssätze darf man beim Zinseszins nicht mitteln, denn es werden Faktoren multipliziert. Aus 10 000 € werden $10\\,000\\cdot 1{,}02^4\\cdot 1{,}04^4\\approx 12\\,662{,}93$ €, mit 3 % wären es etwa 12 667,70 €. Der Unterschied ist klein, aber genau gleich ist es nicht."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__zinseszinsrechnung__04",
+    "behauptungen": [
+      {
+        "behauptung": "Bei einem Angebot bekomme ich 5 000 € sofort und 5 000 € in 4 Jahren. Der Barwert ist $\\frac{10\\,000}{q^4}$, denn insgesamt sind es 10 000 €.",
+        "erklaerung": "Jede Zahlung wird nur um die Jahre abgezinst, die bis zu ihr vergehen. Die sofortigen 5 000 € sind heute genau 5 000 € wert. Der Barwert ist also $5\\,000+\\frac{5\\,000}{q^4}$."
+      },
+      {
+        "behauptung": "Ich kann 10 000 € sofort bekommen oder 10 500 € in 3 Jahren. Der Zinssatz ist 4 %. Das zweite Angebot ist besser, denn 10 500 € sind mehr.",
+        "erklaerung": "Vergleichen kann man die Beträge nur zum gleichen Zeitpunkt. Der Barwert des zweiten Angebots ist $\\frac{10\\,500}{1{,}04^3}\\approx 9\\,334{,}46$ €. Die 10 000 € sofort sind also mehr wert."
+      }
+    ]
+  }
+]

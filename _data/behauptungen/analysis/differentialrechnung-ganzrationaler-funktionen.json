@@ -1,0 +1,197 @@
+[
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__01",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $f(1)=8$ und $f(3)=2$. Die mittlere Änderungsrate auf $[1;3]$ ist $\\frac{8-2}{3-1}=3$, denn man zieht den kleineren Wert vom größeren ab.",
+        "erklaerung": "Man rechnet immer „Ende minus Anfang“, in Zähler und Nenner: $\\frac{f(3)-f(1)}{3-1}=\\frac{2-8}{2}=-3$. Das Minus ist wichtig, denn es zeigt, dass die Funktionswerte abnehmen."
+      },
+      {
+        "behauptung": "Es ist $f(2)=10$ und $f(5)=22$. Die mittlere Änderungsrate auf $[2;5]$ ist $22-10=12$.",
+        "erklaerung": "12 ist die gesamte Änderung. Die Änderungsrate gibt die Änderung pro Einheit an, man teilt also noch durch die Länge des Intervalls: $\\frac{12}{5-2}=4$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__02",
+    "behauptungen": [
+      {
+        "behauptung": "Die Ableitung von $f(x)=x^2\\cdot(x+3)$ ist $f'(x)=2x\\cdot 1=2x$, denn man leitet jeden Faktor einzeln ab.",
+        "erklaerung": "Einzeln ableiten darf man nur Summanden, nicht Faktoren. Man multipliziert zuerst aus: $f(x)=x^3+3x^2$. Dann ist $f'(x)=3x^2+6x$."
+      },
+      {
+        "behauptung": "Die Ableitung von $f(x)=x^3+5$ ist $f'(x)=3x^2+5$, denn eine Zahl bleibt beim Ableiten stehen.",
+        "erklaerung": "Stehen bleibt nur ein konstanter Faktor. Ein konstanter Summand fällt weg, denn er verschiebt den Graphen nur nach oben und ändert die Steigung nicht. Richtig ist $f'(x)=3x^2$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__03",
+    "behauptungen": [
+      {
+        "behauptung": "Gesucht sind die Stellen, an denen $f(x)=x^2-4x$ die Steigung 2 hat. Dafür löse ich $x^2-4x=2$.",
+        "erklaerung": "Damit findet man die Stellen, an denen der Funktionswert 2 ist. Die Steigung gibt die Ableitung an: $f'(x)=2x-4=2$. Daraus folgt $x=3$."
+      },
+      {
+        "behauptung": "Die Steigung der Tangente an den Graphen von $f(x)=x^2-4x$ an der Stelle 3 ist $f(3)=-3$.",
+        "erklaerung": "$f(3)$ ist der $y$-Wert des Punktes auf dem Graphen, nicht die Steigung. Die Steigung berechnet man mit der Ableitung: $f'(x)=2x-4$, also $f'(3)=2$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__04",
+    "behauptungen": [
+      {
+        "behauptung": "Die Tangente hat die Steigung 2. Dann hat die Normale die Steigung $-2$, denn sie verläuft genau andersherum.",
+        "erklaerung": "Die Normale steht senkrecht zur Tangente. Dafür braucht man auch den Kehrwert: $-\\frac{1}{2}$. Probe: Das Produkt der beiden Steigungen muss $-1$ sein, und $2\\cdot\\left(-\\frac{1}{2}\\right)=-1$."
+      },
+      {
+        "behauptung": "Die Tangente an $f(x)=x^2$ bei $x=3$ hat die Steigung 6 und den Berührpunkt $(3\\mid 9)$. Ihre Gleichung ist $y=6x+9$.",
+        "erklaerung": "9 ist der $y$-Wert bei $x=3$, nicht der $y$-Achsenabschnitt. Man setzt den Punkt in $y=6x+b$ ein: $9=18+b$, also $b=-9$. Die Tangente ist $y=6x-9$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__05",
+    "behauptungen": [
+      {
+        "behauptung": "$f'$ hat bei $x=-1$ einen Tiefpunkt, also hat $f$ dort auch einen.",
+        "erklaerung": "Am Tiefpunkt von $f'$ ist die Steigung von $f$ am kleinsten. $f$ hat dort eine Wendestelle. Einen Tiefpunkt hat $f$ dort, wo $f'$ von $-$ nach $+$ wechselt."
+      },
+      {
+        "behauptung": "Wo $f'$ eine Nullstelle hat, hat $f$ immer einen Hoch- oder Tiefpunkt, denn dort ist die Tangente waagerecht.",
+        "erklaerung": "Eine waagerechte Tangente reicht nicht. $f'$ muss an der Stelle auch das Vorzeichen wechseln. Berührt der Graph von $f'$ die $x$-Achse nur, hat $f$ dort einen Sattelpunkt."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__06",
+    "behauptungen": [
+      {
+        "behauptung": "$f$ hat bei $x=2$ eine Nullstelle. Also hat auch $f'$ bei $x=2$ eine Nullstelle.",
+        "erklaerung": "Eine Nullstelle von $f$ sagt nur, dass der Graph dort die $x$-Achse trifft. $f'$ ist null, wo die Steigung null ist. $f(x)=x-2$ hat z. B. bei 2 eine Nullstelle, aber überall die Steigung 1."
+      },
+      {
+        "behauptung": "Der Graph von $f'$ fällt zwischen $x=1$ und $x=4$. Also fällt dort auch der Graph von $f$.",
+        "erklaerung": "Ob $f$ steigt oder fällt, zeigt das Vorzeichen von $f'$. Liegt der Graph von $f'$ oberhalb der $x$-Achse, steigt $f$, auch wenn $f'$ fällt. Der Anstieg wird dann nur flacher."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__07",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $f'(2)=0$ und $f''(2)=6$. Also hat $f$ bei $x=2$ einen Hochpunkt, denn 6 ist positiv.",
+        "erklaerung": "Ist die zweite Ableitung positiv, ist der Graph dort linksgekrümmt, also nach oben geöffnet wie bei $x^2$. An der Stelle liegt deshalb ein Tiefpunkt."
+      },
+      {
+        "behauptung": "Es ist $f'(3)=0$ und $f''(3)=-2$. Also ist $(3\\mid -2)$ ein Hochpunkt von $f$.",
+        "erklaerung": "Der Hochpunkt liegt bei $x=3$, das stimmt. $-2$ ist aber der Wert der zweiten Ableitung. Für den $y$-Wert setzt man 3 in $f$ ein, der Hochpunkt ist $(3\\mid f(3))$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__08",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $f(1)=5$. Der Wert ist positiv, also steigt der Graph von $f$ an der Stelle 1.",
+        "erklaerung": "$f(1)=5$ sagt nur, dass der Graph dort oberhalb der $x$-Achse liegt. Ob er steigt, zeigt das Vorzeichen von $f'(1)$. Bei $f(x)=-x+6$ ist z. B. auch $f(1)=5$, der Graph fällt aber."
+      },
+      {
+        "behauptung": "$f'$ hat nur die Nullstellen $-1$ und 3 und wechselt an beiden das Vorzeichen. Links von $-1$ steigt $f$. Also fällt $f$ für alle $x>-1$.",
+        "erklaerung": "Bei 3 wechselt $f'$ noch einmal das Vorzeichen. $f$ fällt also nur zwischen $-1$ und 3 und steigt danach wieder."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__09",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $f'(0)=0$ und $f''(0)=0$. Also hat $f$ bei $x=0$ einen Sattelpunkt.",
+        "erklaerung": "Bei $f''(0)=0$ ist noch nichts entschieden. Man prüft, ob $f'$ dort das Vorzeichen wechselt. Bei $f(x)=x^4$ ist $f'(x)=4x^3$: Das Vorzeichen wechselt von $-$ nach $+$, also liegt ein Tiefpunkt vor."
+      },
+      {
+        "behauptung": "$f(x)=x^3$ ist nicht streng monoton wachsend, denn an der Stelle 0 ist die Steigung null.",
+        "erklaerung": "Die Steigung ist nur an dieser einen Stelle null, davor und danach ist sie positiv. Zu einem größeren $x$ gehört deshalb immer ein größerer Funktionswert. $f$ wächst also streng monoton."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__10",
+    "behauptungen": [
+      {
+        "behauptung": "Die Wendestellen finde ich mit $f'(x)=0$, denn im Wendepunkt ist der Graph kurz waagerecht.",
+        "erklaerung": "Mit $f'(x)=0$ findet man Stellen mit waagerechter Tangente, also Kandidaten für Extremstellen. Ein Wendepunkt ist nur dann waagerecht, wenn er ein Sattelpunkt ist. An einer Wendestelle wechselt die Krümmung. Kandidaten liefert deshalb $f''(x)=0$."
+      },
+      {
+        "behauptung": "An der Wendestelle $x=1$ ist $f^{\\prime\\prime\\prime}(1)=-6$. Also fällt der Graph dort, denn der Wert ist negativ.",
+        "erklaerung": "Ob der Graph fällt, zeigt $f'(1)$. Das Minus bei $f^{\\prime\\prime\\prime}(1)$ bedeutet, dass die Steigung dort ein Maximum hat, also von links- zu rechtsgekrümmt wechselt."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__11",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $f''(x)=-6x+12$. Ich teile $-6x+12=0$ durch $-6$ und erhalte $x-2=0$. Rechts von 2 ist $x-2$ positiv, also ist $f$ dort linksgekrümmt.",
+        "erklaerung": "Beim Teilen durch $-6$ dreht sich das Vorzeichen des Terms um. Für die Nullstelle ist das egal, für die Krümmung nicht. Man muss die Teststelle in $f''$ einsetzen: $f''(3)=-6<0$, also ist $f$ dort rechtsgekrümmt."
+      },
+      {
+        "behauptung": "Der Graph von $f$ steigt auf einem Intervall. Also ist er dort linksgekrümmt.",
+        "erklaerung": "Steigen und Krümmung sind zwei verschiedene Dinge. Ein Graph kann auch steigen und dabei immer flacher werden, dann ist er rechtsgekrümmt. Das ist z. B. bei $f(x)=-x^2$ für $x<0$ so. Über die Krümmung entscheidet das Vorzeichen von $f''$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__12",
+    "behauptungen": [
+      {
+        "behauptung": "Bei $f(x)=x^4$ ist $f''(0)=0$. Also hat $f$ bei $x=0$ eine Wendestelle.",
+        "erklaerung": "$f''$ muss dort auch das Vorzeichen wechseln. Hier ist $f''(x)=12x^2$ links und rechts von 0 positiv. Die Krümmung ändert sich nicht, also ist 0 keine Wendestelle."
+      },
+      {
+        "behauptung": "Es ist $f''(0)=0$ und $f^{\\prime\\prime\\prime}(0)=0$. Also hat $f$ bei $x=0$ sicher keine Wendestelle, denn die dritte Ableitung müsste ungleich null sein.",
+        "erklaerung": "Ist auch die dritte Ableitung null, ist noch nichts entschieden. Dann prüft man, ob $f''$ das Vorzeichen wechselt. Bei $f(x)=x^5$ ist $f''(x)=20x^3$: Das Vorzeichen wechselt bei 0, also liegt eine Wendestelle vor."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__13",
+    "behauptungen": [
+      {
+        "behauptung": "$f$ hat auf $[0;5]$ nur einen Hochpunkt, nämlich $(2\\mid 4)$. Also ist 4 der größte Funktionswert auf diesem Intervall.",
+        "erklaerung": "Am Rand des Intervalls können die Werte noch größer sein, ohne dass dort ein Hochpunkt liegt. Man muss auch $f(0)$ und $f(5)$ berechnen und alle Werte vergleichen."
+      },
+      {
+        "behauptung": "$f(x)=x^3-3x$ hat den Tiefpunkt $(1\\mid -2)$. Also ist $-2$ der kleinste Funktionswert auf ganz $\\mathbb{R}$.",
+        "erklaerung": "Der Tiefpunkt ist nur in seiner Umgebung am tiefsten. Für $x\\to-\\infty$ werden die Werte beliebig klein, z. B. ist $f(-3)=-18$. Ein globales Minimum gibt es nicht."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__14",
+    "behauptungen": [
+      {
+        "behauptung": "Die Steigung von $f$ ist dort am größten, wo der Graph am höchsten liegt.",
+        "erklaerung": "Die Höhe ist der Funktionswert, die Steigung gibt $f'$ an. In einem Hochpunkt ist die Steigung sogar 0. Für die größte Steigung vergleicht man die Werte von $f'$ an den Wendestellen und an den Rändern."
+      },
+      {
+        "behauptung": "$f(x)=x^2$ hat auf $[0;4]$ keine Wendestelle. Also gibt es dort keine größte Steigung.",
+        "erklaerung": "Auch die Ränder kommen infrage. Es ist $f'(x)=2x$, also $f'(0)=0$ und $f'(4)=8$. Die größte Steigung auf dem Intervall ist 8, sie liegt am rechten Rand."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__15",
+    "behauptungen": [
+      {
+        "behauptung": "$f$ hat den Tiefpunkt $(2\\mid -1)$. Das liefert für den Steckbrief genau eine Gleichung, nämlich $f(2)=-1$.",
+        "erklaerung": "Das ist nur die Gleichung für den Punkt. Weil es ein Tiefpunkt ist, ist dort auch die Steigung null. Man bekommt also eine zweite Gleichung: $f'(2)=0$."
+      },
+      {
+        "behauptung": "Eine Funktion dritten Grades ist punktsymmetrisch zum Ursprung. Der Ansatz ist $f(x)=ax^3+bx^2+cx$, denn nur die Zahl ohne $x$ fällt weg.",
+        "erklaerung": "Bei Punktsymmetrie zum Ursprung kommen nur ungerade Exponenten vor. Auch $bx^2$ fällt weg, weil 2 gerade ist. Der Ansatz ist $f(x)=ax^3+cx$."
+      }
+    ]
+  }
+]

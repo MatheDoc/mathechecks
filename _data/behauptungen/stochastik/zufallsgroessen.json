@@ -1,0 +1,67 @@
+[
+  {
+    "check_id": "stochastik__zufallsgroessen__01",
+    "behauptungen": [
+      {
+        "behauptung": "Ein Spiel kostet 2 € Einsatz. In einem Fall werden 5 € ausgezahlt. Für die Zufallsgröße $X$ „Gewinn in Euro“ trage ich dort 5 ein.",
+        "erklaerung": "5 € ist die Auszahlung. Beim Gewinn zieht man den Einsatz ab, also gilt $X=5-2=3$."
+      },
+      {
+        "behauptung": "Im Baumdiagramm führen zwei Pfade zum Wert $X=3$, mit den Wahrscheinlichkeiten 0,1 und 0,2. Also ist $P(X=3)=0{,}1\\cdot 0{,}2=0{,}02$, denn im Baumdiagramm wird multipliziert.",
+        "erklaerung": "Multipliziert wird nur entlang eines Pfades. Führen verschiedene Pfade zum gleichen Wert, addiert man ihre Wahrscheinlichkeiten: $P(X=3)=0{,}1+0{,}2=0{,}3$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsgroessen__02",
+    "behauptungen": [
+      {
+        "behauptung": "Eine Zufallsgröße nimmt die Werte 0, 5 und 10 an, mit den Wahrscheinlichkeiten 0,7, 0,2 und 0,1. Ihr Erwartungswert ist $\\frac{0+5+10}{3}=5$.",
+        "erklaerung": "So wären alle Werte gleich wahrscheinlich. Hier muss man jeden Wert mit seiner Wahrscheinlichkeit gewichten: $E(X)=0\\cdot 0{,}7+5\\cdot 0{,}2+10\\cdot 0{,}1=2$. Der Wert 0 kommt am häufigsten vor und zieht den Durchschnitt nach unten."
+      },
+      {
+        "behauptung": "Ich habe die quadrierten Abweichungen vom Erwartungswert mit den Wahrscheinlichkeiten multipliziert und addiert. Das Ergebnis ist 9, also ist die Standardabweichung 9.",
+        "erklaerung": "9 ist die Varianz. Für die Standardabweichung zieht man noch die Wurzel: $\\sigma(X)=\\sqrt{9}=3$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsgroessen__03",
+    "behauptungen": [
+      {
+        "behauptung": "$X$ ist der Gewinn der Spielenden in Euro, es gilt $E(X)=-0{,}5$. Der Betreiber macht also auf lange Sicht 0,50 € Verlust pro Spiel, denn der Erwartungswert ist negativ.",
+        "erklaerung": "Das Minus gilt für die Spielenden: Sie verlieren im Durchschnitt 0,50 € pro Spiel. Dieses Geld bekommt der Betreiber, er macht also im Durchschnitt 0,50 € Gewinn pro Spiel."
+      },
+      {
+        "behauptung": "Die Augenzahl beim Würfeln hat den Erwartungswert 3,5. Also ist 3,5 das Ergebnis, das am häufigsten vorkommt.",
+        "erklaerung": "3,5 kann gar nicht gewürfelt werden. Der Erwartungswert ist kein wahrscheinlichstes Ergebnis, sondern der Durchschnitt, den man bei sehr vielen Würfen erwartet."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsgroessen__04",
+    "behauptungen": [
+      {
+        "behauptung": "Der Betreiber will pro Spiel im Durchschnitt 1 € verdienen. $X$ ist der Gewinn der Spielenden in Euro. Also setze ich $E(X)=1$ an.",
+        "erklaerung": "Was der Betreiber verdient, verlieren die Spielenden. Für ihren Gewinn gilt also $E(X)=-1$. Mit $E(X)=1$ würde der Betreiber bei jedem Spiel im Durchschnitt 1 € verlieren."
+      },
+      {
+        "behauptung": "Eine Zufallsgröße nimmt den Wert $a$ mit der Wahrscheinlichkeit 0,1 an. Soll der Erwartungswert um 2 steigen, muss ich $a$ um 2 erhöhen.",
+        "erklaerung": "Im Erwartungswert steht $a\\cdot 0{,}1$. Erhöht man $a$ um 2, steigt der Erwartungswert nur um 0,2. Damit er um 2 steigt, muss $a$ um $\\frac{2}{0{,}1}=20$ größer werden."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsgroessen__05",
+    "behauptungen": [
+      {
+        "behauptung": "Von einer Verteilung sind zwei Wahrscheinlichkeiten $a$ und $b$ unbekannt, die dritte ist 0,4. Dann gilt $a+b=1$, denn Wahrscheinlichkeiten ergeben zusammen 1.",
+        "erklaerung": "Zusammen 1 ergeben alle Wahrscheinlichkeiten der Verteilung, auch die bekannte. Es gilt also $a+b+0{,}4=1$ und damit $a+b=0{,}6$."
+      },
+      {
+        "behauptung": "Zwei unbekannte Wahrscheinlichkeiten einer Verteilung ergeben zusammen 0,6. Also ist jede von ihnen 0,3.",
+        "erklaerung": "Auch 0,1 und 0,5 ergeben zusammen 0,6. Die Summe allein legt die beiden Werte nicht fest. Man braucht eine zweite Gleichung, und die liefert der gegebene Erwartungswert."
+      }
+    ]
+  }
+]

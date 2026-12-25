@@ -1,0 +1,80 @@
+[
+  {
+    "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01",
+    "behauptungen": [
+      {
+        "behauptung": "Beim Würfeln ist $A=\\{2;4;6\\}$ und $B=\\{4;5;6\\}$. Dann ist $A\\cup B=\\{2;5\\}$, denn „oder“ heißt: entweder in $A$ oder in $B$.",
+        "erklaerung": "Das mathematische „oder“ schließt „beides“ ein. Auch 4 und 6 gehören dazu, obwohl sie in beiden Mengen liegen: $A\\cup B=\\{2;4;5;6\\}$."
+      },
+      {
+        "behauptung": "Ich würfle einmal. Das Gegenereignis zu „Die Augenzahl ist mindestens 4“ ist „Die Augenzahl ist höchstens 4“.",
+        "erklaerung": "Bei einer 4 wären dann beide Ereignisse eingetreten, das darf bei einem Gegenereignis nicht sein. Zum Gegenereignis gehören alle übrigen Ergebnisse, also $\\{1;2;3\\}$: „Die Augenzahl ist höchstens 3“."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02",
+    "behauptungen": [
+      {
+        "behauptung": "„Weder $A$ noch $B$ tritt ein“ schreibe ich als $P(\\overline{A}\\cup\\overline{B})$, denn $A$ tritt nicht ein oder $B$ tritt nicht ein.",
+        "erklaerung": "Bei „weder … noch“ treten beide zugleich nicht ein, das ist ein „und“: $P(\\overline{A}\\cap\\overline{B})$. Mit $\\cup$ wäre auch der Fall dabei, dass nur eines der beiden Ereignisse ausbleibt."
+      },
+      {
+        "behauptung": "„Entweder $A$ oder $B$“ schreibe ich als $P(A\\cup B)$, denn $\\cup$ heißt „oder“.",
+        "erklaerung": "$A\\cup B$ enthält auch den Fall, dass beide eintreten. Bei „entweder … oder“ ist er ausgeschlossen. Richtig ist $P(A\\cup B)-P(A\\cap B)$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+    "behauptungen": [
+      {
+        "behauptung": "Von 100 Befragten spielen 40 Fußball und 30 Tennis, 10 davon spielen beides. Also spielen 70 % Fußball oder Tennis.",
+        "erklaerung": "Die 10 Personen, die beides spielen, stecken in den 40 und in den 30. Sie werden doppelt gezählt. Richtig sind $40+30-10=60$ Personen, also 60 %."
+      },
+      {
+        "behauptung": "In der 11a kommen 12 von 20 Personen mit dem Rad, in der 11b 15 von 30. In der 11b ist die relative Häufigkeit größer, denn 15 ist mehr als 12.",
+        "erklaerung": "12 und 15 sind absolute Häufigkeiten. Für die relative Häufigkeit teilt man durch die Gesamtzahl: $\\frac{12}{20}=60\\,\\%$ und $\\frac{15}{30}=50\\,\\%$. In der 11a ist sie also größer."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04",
+    "behauptungen": [
+      {
+        "behauptung": "Eine Münze ist fünfmal hintereinander auf Kopf gefallen. Beim nächsten Wurf ist Zahl wahrscheinlicher, denn auf lange Sicht muss sich das ausgleichen.",
+        "erklaerung": "Die Münze merkt sich die früheren Würfe nicht, Zahl hat weiter die Wahrscheinlichkeit 0,5. Auf lange Sicht nähert sich die relative Häufigkeit 0,5, weil fünf Würfe unter vielen kaum noch ins Gewicht fallen. Ein Ausgleich findet nicht statt."
+      },
+      {
+        "behauptung": "Ich habe zehnmal gewürfelt und keine Sechs bekommen. Also ist die Wahrscheinlichkeit für eine Sechs bei diesem Würfel 0.",
+        "erklaerung": "Bei wenigen Würfen schwankt die relative Häufigkeit stark und ist kein guter Schätzwert. Auch bei einem normalen Würfel bleibt die Sechs in zehn Würfen mit etwa 16 % Wahrscheinlichkeit aus. Man müsste viel öfter würfeln."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $P(A)=0{,}4$, $P(B)=0{,}3$ und $P(A\\cap B)=0{,}1$. Die Wahrscheinlichkeit für „weder $A$ noch $B$“ ist $1-0{,}1=0{,}9$, denn das ist das Gegenteil von „beide“.",
+        "erklaerung": "Das Gegenteil von „weder $A$ noch $B$“ ist „mindestens eines von beiden“, also $A\\cup B$. Es ist $P(A\\cup B)=0{,}4+0{,}3-0{,}1=0{,}6$ und damit die gesuchte Wahrscheinlichkeit $1-0{,}6=0{,}4$. 0,9 gehört zu „nicht beide zugleich“."
+      },
+      {
+        "behauptung": "Es ist $P(A)=0{,}6$, $P(B)=0{,}3$ und $P(A\\cap B)=0{,}2$. Also ist $P(A\\cup B)=0{,}6+0{,}3=0{,}9$, denn „oder“ heißt addieren.",
+        "erklaerung": "Die Fälle, in denen beide Ereignisse eintreten, stecken in $P(A)$ und in $P(B)$ und werden doppelt gezählt. Nach dem Satz von Sylvester zieht man sie einmal ab: $0{,}6+0{,}3-0{,}2=0{,}7$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06",
+    "behauptungen": [
+      {
+        "behauptung": "Im Venn-Diagramm gehört zu $A$ nur der Teil des Kreises außerhalb der Überlappung, denn die Überlappung ist schon $A\\cap B$.",
+        "erklaerung": "Zu $A$ gehört der ganze Kreis, auch die Überlappung. Wer in $A\\cap B$ liegt, liegt ja auch in $A$. Der Teil ohne die Überlappung ist $A\\cap\\overline{B}$."
+      },
+      {
+        "behauptung": "Im Venn-Diagramm hat die Fläche außerhalb der beiden Kreise $A$ und $B$ keine Bedeutung. Alle Wahrscheinlichkeiten in den Kreisen ergeben zusammen immer 1.",
+        "erklaerung": "Die Fläche außerhalb steht für „weder $A$ noch $B$“. Zusammen 1 ergibt erst das ganze Rechteck. Liegen z. B. 0,7 in den Kreisen, bleiben 0,3 für außerhalb."
+      }
+    ]
+  }
+]

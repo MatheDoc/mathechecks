@@ -1,0 +1,54 @@
+[
+  {
+    "check_id": "analysis__regression__01",
+    "behauptungen": [
+      {
+        "behauptung": "Für die Regressionsgerade suche ich zwei Datenpunkte aus und lege die Gerade genau durch diese beiden.",
+        "erklaerung": "Dann hätten die übrigen Datenpunkte keinen Einfluss. Die Regressionsgerade soll zu allen Punkten möglichst gut passen, deshalb gehen alle in die Formel für $m$ ein. Sicher verläuft sie nur durch den Schwerpunkt $(\\bar{x}\\mid\\bar{y})$."
+      },
+      {
+        "behauptung": "Der $y$-Achsenabschnitt der Regressionsgeraden ist $b=\\bar{y}$, denn das ist der Mittelwert der $y$-Werte.",
+        "erklaerung": "Die Gerade geht durch $(\\bar{x}\\mid\\bar{y})$, und dieser Punkt liegt meist nicht auf der $y$-Achse. Es gilt $b=\\bar{y}-m\\cdot\\bar{x}$. Mit $\\bar{x}=4$, $\\bar{y}=10$ und $m=2$ ist also $b=2$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__regression__02",
+    "behauptungen": [
+      {
+        "behauptung": "Ich habe fünf Datenpunkte und suche $f(x)=mx+b$. Ich setze alle Punkte ein und löse das LGS aus fünf Gleichungen, so finde ich die Regressionsgerade.",
+        "erklaerung": "Liegen die Punkte nicht genau auf einer Geraden, hat dieses LGS keine Lösung. Bei der Regression leitet man die Summe der quadrierten Abweichungen nach $m$ und nach $b$ ab und setzt beides null. Das ergibt nur zwei Gleichungen."
+      },
+      {
+        "behauptung": "Bei der Regression kann ich die Abweichungen einfach addieren, ohne sie zu quadrieren. Je kleiner die Summe, desto besser passt die Funktion.",
+        "erklaerung": "Positive und negative Abweichungen heben sich dann auf. Mit $+5$ und $-5$ ist die Summe 0, obwohl die Funktion schlecht passt. Durch das Quadrieren zählt jede Abweichung positiv."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__regression__03",
+    "behauptungen": [
+      {
+        "behauptung": "Aus Daten der Jahre 0 bis 10 habe ich $f(t)=1{,}5t+20$ bestimmt. Im Jahr 100 ist der Wert also sicher $f(100)=170$.",
+        "erklaerung": "Gerechnet ist das richtig, die Prognose ist aber nicht sicher. Die Daten zeigen nur die ersten 10 Jahre. So weit außerhalb kann die Entwicklung ganz anders verlaufen, die Funktion taugt nur für Werte in der Nähe der Daten."
+      },
+      {
+        "behauptung": "$f(t)=1{,}5t+20$ beschreibt den Umsatz in Tausend Euro nach $t$ Jahren. Wann der Umsatz 50 000 € beträgt, berechne ich mit $f(50)$.",
+        "erklaerung": "50 ist hier der Umsatz, also der Funktionswert, und nicht die Zeit. Man löst $1{,}5t+20=50$ und erhält $t=20$ Jahre."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__regression__04",
+    "behauptungen": [
+      {
+        "behauptung": "Eine Regression hat das Bestimmtheitsmaß $R^2=0{,}98$. Also liegen 98 % der Datenpunkte auf dem Graphen.",
+        "erklaerung": "$R^2$ zählt keine Punkte. Es misst, wie gut die Funktion insgesamt zu den Daten passt: Bei 0,98 liegen die Punkte nah am Graphen. Es kann trotzdem sein, dass kein einziger genau darauf liegt."
+      },
+      {
+        "behauptung": "Die kubische Regression hat ein größeres $R^2$ als die lineare. Also liefert sie auch die bessere Prognose.",
+        "erklaerung": "Eine kubische Funktion hat mehr Koeffizienten und passt sich den Daten deshalb immer mindestens so gut an. Außerhalb der Daten kann sie stark steigen oder fallen. Für eine Prognose muss man auch prüfen, ob der Verlauf zur Sache passt."
+      }
+    ]
+  }
+]

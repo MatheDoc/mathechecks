@@ -1,0 +1,80 @@
+[
+  {
+    "check_id": "lineare-algebra__matrizenrechnung__01",
+    "behauptungen": [
+      {
+        "behauptung": "Eine Matrix wird mit $a_{ij}=2i+j$ gebildet. Dann ist $a_{12}=2\\cdot 2+1=5$, denn die 1 ist die Spalte und die 2 die Zeile.",
+        "erklaerung": "Der erste Index ist die Zeile, der zweite die Spalte. Bei $a_{12}$ ist also $i=1$ und $j=2$: $a_{12}=2\\cdot 1+2=4$."
+      },
+      {
+        "behauptung": "Eine $2\\times 3$-Matrix hat 2 Spalten und 3 Zeilen, denn man gibt wie im Koordinatensystem erst die waagerechte und dann die senkrechte Richtung an.",
+        "erklaerung": "Bei Matrizen nennt man immer zuerst die Zeilen und dann die Spalten. Eine $2\\times 3$-Matrix hat also 2 Zeilen und 3 Spalten."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__matrizenrechnung__02",
+    "behauptungen": [
+      {
+        "behauptung": "Ich berechne $3\\cdot A-B$. In $A$ steht oben links eine 2, in $B$ eine 5. Also steht im Ergebnis oben links $3\\cdot(2-5)=-9$.",
+        "erklaerung": "Der Faktor 3 gehört nur zu $A$, denn es stehen keine Klammern da. Erst vervielfachen, dann subtrahieren: $3\\cdot 2-5=1$."
+      },
+      {
+        "behauptung": "Eine $2\\times 3$-Matrix und eine $3\\times 2$-Matrix kann man addieren, denn beide haben 6 Einträge.",
+        "erklaerung": "Addiert wird immer an derselben Position. Dafür müssen Zeilenzahl und Spaltenzahl übereinstimmen, die Anzahl der Einträge reicht nicht. In der $2\\times 3$-Matrix gibt es z. B. keine dritte Zeile."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__matrizenrechnung__03",
+    "behauptungen": [
+      {
+        "behauptung": "$A^2$ berechne ich, indem ich jeden Eintrag der Matrix $A$ quadriere.",
+        "erklaerung": "$A^2$ bedeutet $A\\cdot A$, und Matrizen multipliziert man Zeile mal Spalte. Für $A=\\begin{pmatrix}1&2\\\\3&1\\end{pmatrix}$ steht in $A^2$ oben links $1\\cdot 1+2\\cdot 3=7$ und nicht $1^2=1$."
+      },
+      {
+        "behauptung": "Wenn das Produkt $A\\cdot B$ definiert ist, dann auch $B\\cdot A$, denn bei der Multiplikation ist die Reihenfolge egal.",
+        "erklaerung": "Bei Matrizen ist die Reihenfolge nicht egal. Die Spaltenzahl der ersten muss gleich der Zeilenzahl der zweiten Matrix sein. Bei $2\\times 3$ mal $3\\times 4$ passt das, bei $3\\times 4$ mal $2\\times 3$ nicht."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__matrizenrechnung__04",
+    "behauptungen": [
+      {
+        "behauptung": "In $A\\cdot B$ stehen auf der Diagonale nur Einsen. Also ist $B$ die Inverse von $A$.",
+        "erklaerung": "$A\\cdot B$ muss die ganze Einheitsmatrix sein. Dazu müssen auch alle Einträge neben der Diagonale 0 sein. Steht dort irgendwo eine andere Zahl, ist $B$ nicht die Inverse."
+      },
+      {
+        "behauptung": "Die Inverse einer Matrix bekomme ich, indem ich von jedem Eintrag den Kehrwert nehme, so wie bei Zahlen.",
+        "erklaerung": "Die Inverse muss $A\\cdot A^{-1}=E$ erfüllen. Für $A=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}$ ergäben die Kehrwerte oben links im Produkt $1\\cdot 1+1\\cdot 1=2$ statt 1. Man berechnet die Inverse mit dem Gauß-Jordan-Algorithmus."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__matrizenrechnung__05",
+    "behauptungen": [
+      {
+        "behauptung": "Beim Gauß-Jordan-Algorithmus lautet eine Zeile $0\\;\\,0\\;\\,2\\mid 4\\;\\,{-6}\\;\\,8$. Damit vorn eine 1 steht, mache ich daraus $0\\;\\,0\\;\\,1\\mid 4\\;\\,{-6}\\;\\,8$.",
+        "erklaerung": "Man teilt durch 2, und zwar die ganze Zeile, auch rechts vom Strich. Richtig ist $0\\;\\,0\\;\\,1\\mid 2\\;\\,{-3}\\;\\,4$."
+      },
+      {
+        "behauptung": "Jede quadratische Matrix hat eine Inverse. Man muss beim Gauß-Jordan-Algorithmus nur lange genug umformen.",
+        "erklaerung": "Entsteht links vom Strich eine Nullzeile, lässt sich dort keine Einheitsmatrix mehr erzeugen, egal wie man umformt. Dann hat die Matrix keine Inverse."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__matrizenrechnung__06",
+    "behauptungen": [
+      {
+        "behauptung": "Aus $X\\cdot A=B$ folgt $X=A^{-1}\\cdot B$, denn man multipliziert auf beiden Seiten mit der Inversen.",
+        "erklaerung": "Es kommt auf die Seite an. $A$ steht rechts von $X$, also muss man auch $A^{-1}$ von rechts multiplizieren: $X=B\\cdot A^{-1}$. Bei Matrizen ist die Reihenfolge nicht egal."
+      },
+      {
+        "behauptung": "In $A\\cdot X+X$ klammere ich $X$ aus und erhalte $(A+1)\\cdot X$, denn $X$ ist dasselbe wie $1\\cdot X$.",
+        "erklaerung": "Eine Matrix und eine Zahl kann man nicht addieren. Die Rolle der 1 übernimmt die Einheitsmatrix, denn $X=E\\cdot X$. Richtig ist $(A+E)\\cdot X$."
+      }
+    ]
+  }
+]

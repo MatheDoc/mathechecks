@@ -1,0 +1,93 @@
+[
+  {
+    "check_id": "finanzmathematik__tilgungsrechnung__01",
+    "behauptungen": [
+      {
+        "behauptung": "Bei der Annuitätentilgung bleibt der Zinssatz gleich. Also zahlt man jedes Jahr gleich viel Zinsen.",
+        "erklaerung": "Zinsen zahlt man auf die Restschuld am Jahresanfang. Sie sinkt jedes Jahr durch die Tilgung, also sinken auch die Zinsen. Gleich bleibt nur die Annuität."
+      },
+      {
+        "behauptung": "Die Restschuld sinkt jedes Jahr um die ganze Annuität, denn so viel zahlt man ja zurück.",
+        "erklaerung": "Ein Teil der Annuität sind Zinsen, sie verringern die Schuld nicht. Die Restschuld sinkt nur um die Tilgung, also um Annuität minus Zinsen."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__tilgungsrechnung__02",
+    "behauptungen": [
+      {
+        "behauptung": "Die Annuität beträgt 6 000 €, davon sind im ersten Jahr 2 000 € Zinsen. Für die Laufzeit löse ich nach $A=T_1\\cdot q^n$ die Gleichung $6\\,000=2\\,000\\cdot q^n$.",
+        "erklaerung": "$T_1$ ist die Tilgung im ersten Jahr, nicht die Zinsen. Es ist $T_1=6\\,000-2\\,000=4\\,000$ €. Die richtige Gleichung ist $6\\,000=4\\,000\\cdot q^n$."
+      },
+      {
+        "behauptung": "Wenn ich die Laufzeit eines Annuitätendarlehens verdopple, halbiert sich die Annuität.",
+        "erklaerung": "Das wäre nur ohne Zinsen so. Bei doppelter Laufzeit zahlt man länger Zinsen, die Annuität sinkt also weniger. Für 100 000 € zu 4 % sind es bei 10 Jahren etwa 12 329,09 €, bei 20 Jahren noch etwa 7 358,18 €."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__tilgungsrechnung__03",
+    "behauptungen": [
+      {
+        "behauptung": "Im letzten Jahr eines Darlehens zahlt man genau die Restschuld $RK_{n-1}$, denn danach muss die Schuld 0 sein.",
+        "erklaerung": "Auf die Restschuld fallen im letzten Jahr noch Zinsen an. $RK_{n-1}$ ist nur die letzte Tilgung. Die letzte Annuität ist $RK_{n-1}\\cdot q$."
+      },
+      {
+        "behauptung": "Nach der Hälfte der Laufzeit ist bei einem Annuitätendarlehen die Hälfte der Schuld getilgt.",
+        "erklaerung": "Am Anfang ist die Restschuld hoch. Deshalb besteht die Annuität zuerst zu einem größeren Teil aus Zinsen und es wird weniger getilgt als später. Bei 100 000 € zu 4 % über 10 Jahre sind nach 5 Jahren noch etwa 54 887 € offen."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__tilgungsrechnung__04",
+    "behauptungen": [
+      {
+        "behauptung": "Eine Familie kann jedes Jahr 12 000 € für ein Darlehen zahlen. Gesucht ist, wie viel sie sich leihen kann. Also ist $K_0=12\\,000$ €.",
+        "erklaerung": "12 000 € ist die jährliche Zahlung, also die Annuität $A$. Die Darlehenssumme $K_0$ ist gerade gesucht. Man löst die Annuitätenformel nach $K_0$ auf."
+      },
+      {
+        "behauptung": "Ich leihe mir 100 000 € zu 4 % und zahle sie in 10 Jahren mit gleichen Annuitäten zurück. Insgesamt zahle ich $10\\cdot 4\\,000=40\\,000$ € Zinsen.",
+        "erklaerung": "4 000 € Zinsen fallen nur im ersten Jahr an, danach sinkt die Restschuld und mit ihr die Zinsen. Bei einer Annuität von 12 329,09 € sind es $10\\cdot 12\\,329{,}09-100\\,000=23\\,290{,}90$ €."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__tilgungsrechnung__05",
+    "behauptungen": [
+      {
+        "behauptung": "Im Tilgungsplan ist die Restschuld am Jahresende 45 000 €, die Annuität 7 000 € und die Zinsen betragen 2 000 €. Am Jahresanfang waren es also $45\\,000+7\\,000=52\\,000$ €.",
+        "erklaerung": "Die Restschuld sinkt nur um die Tilgung, nicht um die ganze Annuität. Die Tilgung ist $7\\,000-2\\,000=5\\,000$ €. Am Jahresanfang waren es also $45\\,000+5\\,000=50\\,000$ €."
+      },
+      {
+        "behauptung": "Im Tilgungsplan beträgt die Restschuld am Jahresanfang 50 000 €, am Jahresende 45 000 €. Die Zinsen betragen 2 000 €. Der Zinssatz ist $\\frac{2\\,000}{45\\,000}\\approx 4{,}44\\,\\%$.",
+        "erklaerung": "Zinsen zahlt man auf die Schuld vom Jahresanfang, denn getilgt wird erst am Jahresende. Der Zinssatz ist $\\frac{2\\,000}{50\\,000}=4\\,\\%$."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__tilgungsrechnung__06",
+    "behauptungen": [
+      {
+        "behauptung": "Nach 5 Jahren ändert sich der Zinssatz eines Darlehens von 4 % auf 3 %. Die Restschuld nach 5 Jahren berechne ich mit 3 %, denn das ist der neue Zinssatz.",
+        "erklaerung": "In den ersten 5 Jahren galten noch 4 %. Die Restschuld zum Zeitpunkt des Wechsels berechnet man deshalb mit dem alten Zinssatz. Erst danach rechnet man mit 3 %."
+      },
+      {
+        "behauptung": "Ein Darlehen läuft insgesamt 20 Jahre. Nach 5 Jahren ändert sich der Zinssatz. Für die neue Annuität setze ich $n=20$ ein, denn die Laufzeit bleibt gleich.",
+        "erklaerung": "Von den 20 Jahren sind 5 schon vorbei. Die Restschuld muss in den übrigen 15 Jahren getilgt werden, also ist $n=15$."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__tilgungsrechnung__07",
+    "behauptungen": [
+      {
+        "behauptung": "Ein Darlehen läuft 10 Jahre. Nach 4 Jahren gibt es ein Jahr Tilgungspause, die Gesamtlaufzeit bleibt gleich. Die neue Annuität berechne ich mit $n=6$, denn $10-4=6$.",
+        "erklaerung": "Im Pausenjahr wird nichts getilgt, es fällt also auch weg. Es bleiben $10-4-1=5$ Jahre für die Restschuld, also ist $n=5$."
+      },
+      {
+        "behauptung": "In einem Jahr mit Tilgungspause wächst die Restschuld um die Zinsen, denn es wird nichts gezahlt.",
+        "erklaerung": "Bei einer Tilgungspause setzt nur die Tilgung aus, die Zinsen werden weiter gezahlt. Die Restschuld bleibt deshalb in diesem Jahr gleich."
+      }
+    ]
+  }
+]

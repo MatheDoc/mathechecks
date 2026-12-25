@@ -1,0 +1,67 @@
+[
+  {
+    "check_id": "stochastik__mehrstufige-zufallsexperimente__01",
+    "behauptungen": [
+      {
+        "behauptung": "60 % der Hotelgäste reisen mit dem Auto an. Von diesen buchen 25 % kein Frühstück. Also schreibe ich im Baumdiagramm an den Ast von „Auto“ zu „Frühstück“ 0,25.",
+        "erklaerung": "Die 25 % gehören zu „kein Frühstück“. Am Ast zu „Frühstück“ steht der Rest: $1-0{,}25=0{,}75$. Die Äste an einem Knoten ergeben zusammen 1."
+      },
+      {
+        "behauptung": "Auf einem Pfad im Baumdiagramm steht am Ast der ersten Stufe 0,6 und am Ast der zweiten Stufe 0,3. Also tritt beides zusammen mit der Wahrscheinlichkeit $0{,}6+0{,}3=0{,}9$ ein.",
+        "erklaerung": "Entlang eines Pfades wird multipliziert: $0{,}6\\cdot 0{,}3=0{,}18$. Addieren kann nicht stimmen, denn dass beides eintritt, kann nicht wahrscheinlicher sein als das erste Ereignis allein."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__mehrstufige-zufallsexperimente__02",
+    "behauptungen": [
+      {
+        "behauptung": "Im Baumdiagramm steht am ersten Ast 0,4 und am Ende des Pfades 0,1. Am zweiten Ast steht dann $0{,}4\\cdot 0{,}1=0{,}04$, denn entlang eines Pfades wird multipliziert.",
+        "erklaerung": "Multipliziert werden die beiden Äste, das Ergebnis steht am Pfadende: $0{,}4\\cdot x=0{,}1$. Den fehlenden Ast erhält man durch Teilen: $x=\\frac{0{,}1}{0{,}4}=0{,}25$."
+      },
+      {
+        "behauptung": "Von einem Knoten der ersten Stufe gehen zwei Pfade weiter. An ihren Enden stehen 0,12 und 0,28. Da muss ein Fehler sein, denn die Summe muss 1 ergeben.",
+        "erklaerung": "Zusammen 1 ergeben die Äste an einem Knoten, nicht die Pfadenden. Die beiden Pfadenden ergeben zusammen die Wahrscheinlichkeit, mit der man zu dem Knoten kommt, hier $0{,}12+0{,}28=0{,}4$. Erst alle Pfadenden im Baum ergeben 1."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__mehrstufige-zufallsexperimente__03",
+    "behauptungen": [
+      {
+        "behauptung": "Im Baumdiagramm steht am Ast von $A$ zu $B$ 0,3 und am Ast von $\\overline{A}$ zu $B$ 0,5. Also ist $P(B)=0{,}3+0{,}5=0{,}8$.",
+        "erklaerung": "Addiert werden die Pfadenden, nicht die Äste. Man muss also erst mit der ersten Stufe multiplizieren. Ist z. B. $P(A)=0{,}6$, dann gilt $P(B)=0{,}6\\cdot 0{,}3+0{,}4\\cdot 0{,}5=0{,}38$."
+      },
+      {
+        "behauptung": "Es ist $P(\\overline{A})=0{,}4$, $P(B)=0{,}38$ und $P(A\\cap B)=0{,}18$. Im Baumdiagramm steht am Ast von $\\overline{A}$ zu $B$ also $0{,}38-0{,}18=0{,}2$.",
+        "erklaerung": "Die Differenz 0,2 ist $P(\\overline{A}\\cap B)$ und gehört ans Pfadende. Für den Ast teilt man noch durch $P(\\overline{A})$: $\\frac{0{,}2}{0{,}4}=0{,}5$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__mehrstufige-zufallsexperimente__04",
+    "behauptungen": [
+      {
+        "behauptung": "Für $P(A\\cup B)$ addiere ich im Baumdiagramm nur die Pfade, auf denen genau eines der beiden Ereignisse eintritt, denn „oder“ heißt: entweder das eine oder das andere.",
+        "erklaerung": "Das mathematische „oder“ schließt „beides“ ein. Der Pfad über $A$ und $B$ gehört also auch dazu, insgesamt sind es drei Pfade. Ohne ihn hat man „entweder $A$ oder $B$“ berechnet."
+      },
+      {
+        "behauptung": "Im Baumdiagramm steht $A$ in der ersten und $B$ in der zweiten Stufe. $P(B)$ lese ich am Ast von $A$ zu $B$ ab.",
+        "erklaerung": "Dieser Ast gilt nur, wenn $A$ schon eingetreten ist. $B$ kann aber auch nach $\\overline{A}$ eintreten. Deshalb addiert man die beiden Pfadenden mit $B$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__mehrstufige-zufallsexperimente__05",
+    "behauptungen": [
+      {
+        "behauptung": "40 % der Kunden nutzen die App. 12 % aller Kunden nutzen die App und bekommen den Newsletter. Also steht im Baumdiagramm am Ast von „App“ zu „Newsletter“ 0,12.",
+        "erklaerung": "Die 12 % beziehen sich auf alle Kunden und gehören ans Pfadende. Am Ast steht der Anteil unter den App-Nutzern: $\\frac{0{,}12}{0{,}4}=0{,}3$."
+      },
+      {
+        "behauptung": "Jedes Gerät wird geprüft. Nur wenn es durchfällt, wird es noch einmal geprüft. Im Baumdiagramm zeichne ich die zweite Prüfung an alle Pfade, denn alle Pfade müssen gleich lang sein.",
+        "erklaerung": "Pfade dürfen verschieden lang sein. Besteht ein Gerät die erste Prüfung, ist der Vorgang beendet und der Pfad hört dort auf. Die zweite Stufe steht nur bei „durchgefallen“."
+      }
+    ]
+  }
+]

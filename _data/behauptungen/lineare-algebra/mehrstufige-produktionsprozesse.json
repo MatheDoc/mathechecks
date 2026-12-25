@@ -1,0 +1,80 @@
+[
+  {
+    "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__01",
+    "behauptungen": [
+      {
+        "behauptung": "Für 1 ME von $E_1$ braucht man 2 ME von $Z_1$ und 3 ME von $Z_2$. Also steht in der Matrix $ZE$ in der ersten Zeile $2\\;\\,3$.",
+        "erklaerung": "Die Zeilen gehören zum Input, die Spalten zum Output. Was man für $E_1$ braucht, steht also untereinander in der ersten Spalte. In der ersten Zeile steht, wie viel $Z_1$ die einzelnen Endprodukte brauchen."
+      },
+      {
+        "behauptung": "In der Matrix $RZ$ steht in Zeile 1 und Spalte 2 eine 4. Das heißt: Aus 1 ME von $R_1$ entstehen 4 ME von $Z_2$.",
+        "erklaerung": "Es ist umgekehrt: Für 1 ME von $Z_2$ braucht man 4 ME von $R_1$. Der Eintrag gibt immer den Input für 1 ME des Outputs an."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__02",
+    "behauptungen": [
+      {
+        "behauptung": "Aus $RZ\\cdot ZE=RE$ folgt $RZ=ZE^{-1}\\cdot RE$, denn man multipliziert auf beiden Seiten mit der Inversen von $ZE$.",
+        "erklaerung": "$ZE$ steht rechts von $RZ$. Also muss man die Inverse auf beiden Seiten von rechts multiplizieren: $RZ=RE\\cdot ZE^{-1}$. Von links fällt $ZE$ nicht weg."
+      },
+      {
+        "behauptung": "Die Matrix $RE$ berechne ich als $ZE\\cdot RZ$. Die Reihenfolge ist beim Multiplizieren ja egal.",
+        "erklaerung": "Bei Matrizen ist die Reihenfolge nicht egal. Richtig ist $RE=RZ\\cdot ZE$: Dann stehen in den Zeilen die Rohstoffe, in den Spalten die Endprodukte, und in der Mitte passen die Zwischenprodukte zusammen."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__03",
+    "behauptungen": [
+      {
+        "behauptung": "Im Lager liegen die Rohstoffmengen $\\vec{r}$. Welche Endprodukte ich daraus herstellen kann, berechne ich mit $\\vec{m}=RE\\cdot\\vec{r}$.",
+        "erklaerung": "$RE$ rechnet Endprodukte in Rohstoffe um: $\\vec{r}=RE\\cdot\\vec{m}$. Gesucht ist die andere Richtung, also braucht man die Inverse: $\\vec{m}=RE^{-1}\\cdot\\vec{r}$."
+      },
+      {
+        "behauptung": "Die Endprodukte werden in einem festen Verhältnis hergestellt, die Mengen hängen von $x$ ab. Aus den drei Rohstoffvorräten folgt $x\\leq 40$, $x\\leq 25$ und $x\\leq 60$. Ich nehme $x=60$, denn ich möchte möglichst viel herstellen.",
+        "erklaerung": "Alle drei Rohstoffe müssen reichen. Bei $x=60$ fehlen zwei davon. Der knappste Rohstoff bestimmt die Höchstmenge, also ist $x=25$."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__04",
+    "behauptungen": [
+      {
+        "behauptung": "Die variablen Stückkosten der Endprodukte sind $\\vec{k}_v=\\vec{k}_R+\\vec{k}_Z+\\vec{k}_E$, denn man addiert die Kosten der drei Stufen.",
+        "erklaerung": "$\\vec{k}_R$ gilt je ME Rohstoff und $\\vec{k}_Z$ je ME Zwischenprodukt. Für ein Endprodukt braucht man davon meist mehrere ME. Deshalb rechnet man erst mit den Matrizen um: $\\vec{k}_v=\\vec{k}_R\\cdot RE+\\vec{k}_Z\\cdot ZE+\\vec{k}_E$."
+      },
+      {
+        "behauptung": "Der Deckungsbeitrag beträgt 500 GE. Er ist positiv, also macht das Unternehmen Gewinn.",
+        "erklaerung": "Vom Deckungsbeitrag müssen noch die Fixkosten bezahlt werden: $G=DB-K_f$. Bei Fixkosten von z. B. 800 GE entsteht ein Verlust von 300 GE."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__05",
+    "behauptungen": [
+      {
+        "behauptung": "Der Gewinn beträgt $G(t)=800-5t$, zulässig ist $0\\leq t\\leq 20$. Der größte Gewinn liegt bei $t=20$, denn das ist der größte Wert für $t$.",
+        "erklaerung": "Vor $t$ steht $-5$, der Gewinn sinkt also mit wachsendem $t$. Am größten ist er am linken Rand: $G(0)=800$. Bei $t=20$ sind es nur 700."
+      },
+      {
+        "behauptung": "Der Produktionsvektor hat die Einträge $10-t$ und $2t-6$. Aus $10-t\\geq 0$ folgt $t\\leq 10$. Damit ist der zulässige Bereich $t\\leq 10$.",
+        "erklaerung": "Keine Menge darf negativ sein, also müssen alle Einträge geprüft werden. Aus $2t-6\\geq 0$ folgt zusätzlich $t\\geq 3$. Zulässig ist $3\\leq t\\leq 10$."
+      }
+    ]
+  },
+  {
+    "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__06",
+    "behauptungen": [
+      {
+        "behauptung": "Von $E_1$ sollen doppelt so viele ME hergestellt werden wie von $E_2$. Also gilt $2\\cdot m_1=m_2$, denn die 2 gehört zu $E_1$.",
+        "erklaerung": "Von $E_1$ gibt es mehr. Damit beide Seiten gleich sind, muss man die kleinere Menge verdoppeln: $m_1=2\\cdot m_2$. Probe: Bei 5 ME von $E_2$ sind es 10 ME von $E_1$."
+      },
+      {
+        "behauptung": "Der Produktionsvektor hat die Einträge $10-t$ und $2t-6$. Eine Kostenvorgabe führt auf $t=12$. Damit ist der Produktionsplan gefunden.",
+        "erklaerung": "Das $t$ muss noch im zulässigen Bereich liegen. Für $t=12$ wäre die erste Menge $10-12=-2$, das geht nicht. Die Kostenvorgabe lässt sich also nicht erfüllen."
+      }
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "check_id": "stochastik__bedingte-wahrscheinlichkeiten__01",
+    "behauptungen": [
+      {
+        "behauptung": "$P_B(A)$ ist die Wahrscheinlichkeit für $B$, wenn $A$ schon eingetreten ist, denn $A$ steht in der Klammer.",
+        "erklaerung": "Es ist umgekehrt: Unten steht die Bedingung, in der Klammer das gefragte Ereignis. $P_B(A)$ ist also die Wahrscheinlichkeit für $A$, wenn $B$ eingetreten ist."
+      },
+      {
+        "behauptung": "$A$ steht für „Person raucht“ und $B$ für „Person treibt Sport“. „30 % der Raucher treiben Sport“ heißt $P(A\\cap B)=0{,}3$, denn diese Personen rauchen und treiben Sport.",
+        "erklaerung": "Die 30 % beziehen sich nur auf die Raucher, nicht auf alle Personen. „Raucher“ ist die Bedingung, also gilt $P_A(B)=0{,}3$. $P(A\\cap B)$ wäre der Anteil an allen Personen."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__bedingte-wahrscheinlichkeiten__02",
+    "behauptungen": [
+      {
+        "behauptung": "$A$ und $B$ sind unabhängig, am Ast von $A$ zu $B$ steht 0,3. Dann steht am Ast von $\\overline{A}$ zu $B$ 0,7, denn $\\overline{A}$ ist das Gegenteil von $A$.",
+        "erklaerung": "Unabhängig heißt, dass $B$ gleich wahrscheinlich ist, egal ob $A$ eingetreten ist oder nicht. Am Ast von $\\overline{A}$ zu $B$ steht also auch 0,3. Die 0,7 gehört an die Äste zu $\\overline{B}$."
+      },
+      {
+        "behauptung": "$A$ und $B$ sind unabhängig, also haben sie nichts miteinander zu tun und können nicht zusammen eintreten. Am Pfadende zu $A$ und $B$ steht deshalb 0.",
+        "erklaerung": "Unabhängige Ereignisse können sehr wohl zusammen eintreten, sie beeinflussen sich nur nicht. Es gilt $P(A\\cap B)=P(A)\\cdot P(B)$. Bei $P(A)=0{,}5$ und $P(B)=0{,}3$ steht am Pfadende also 0,15."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__bedingte-wahrscheinlichkeiten__03",
+    "behauptungen": [
+      {
+        "behauptung": "Im Baumdiagramm steht $A$ in der ersten und $B$ in der zweiten Stufe. $P_B(A)$ lese ich am Ast von $A$ zu $B$ ab, denn dort kommen beide Ereignisse vor.",
+        "erklaerung": "An diesem Ast steht $P_A(B)$, denn dort ist $A$ schon eingetreten. $P_B(A)$ steht nicht im Baumdiagramm, man berechnet es mit $P_B(A)=\\frac{P(A\\cap B)}{P(B)}$."
+      },
+      {
+        "behauptung": "Im Baumdiagramm steht am Ast von $A$ zu $B$ 0,4 und am Ast von $\\overline{A}$ zu $B$ 0,6. Zusammen ergibt das 1, also sind $A$ und $B$ unabhängig.",
+        "erklaerung": "Bei Unabhängigkeit müssen die beiden Äste zu $B$ gleich sein, ihre Summe sagt nichts aus. Hier ist $B$ nach $\\overline{A}$ wahrscheinlicher als nach $A$. Die Ereignisse sind also abhängig."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__bedingte-wahrscheinlichkeiten__04",
+    "behauptungen": [
+      {
+        "behauptung": "In einer Vier-Felder-Tafel ist $P(A)=0{,}4$ und $P(B)=0{,}5$. Also ist $P(A\\cap B)=0{,}4\\cdot 0{,}5=0{,}2$, denn innen steht immer das Produkt der Randwerte.",
+        "erklaerung": "Das Produkt darf man nur einsetzen, wenn $A$ und $B$ unabhängig sind. Sonst braucht man eine weitere Angabe, z. B. ein anderes inneres Feld, und rechnet dann mit den Summen."
+      },
+      {
+        "behauptung": "In einer Vier-Felder-Tafel ist $P(A)=0{,}4$ und $P(A\\cap B)=0{,}15$. Dann ist $P(A\\cap\\overline{B})=1-0{,}15=0{,}85$, denn $\\overline{B}$ ist das Gegenteil von $B$.",
+        "erklaerung": "Die beiden Felder zu $A$ ergeben zusammen $P(A)$ und nicht 1. Richtig ist $P(A\\cap\\overline{B})=0{,}4-0{,}15=0{,}25$. Ein Feld zu $A$ kann nie größer sein als $P(A)$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__bedingte-wahrscheinlichkeiten__05",
+    "behauptungen": [
+      {
+        "behauptung": "In einer Vier-Felder-Tafel ist $P(A)=0{,}5$, im Feld zu $A$ und $B$ steht 0,2. Also ist $P_A(B)=0{,}2$.",
+        "erklaerung": "0,2 ist der Anteil an allen. Für $P_A(B)$ betrachtet man nur die Fälle, in denen $A$ eingetreten ist, und teilt deshalb durch $P(A)$: $P_A(B)=\\frac{0{,}2}{0{,}5}=0{,}4$."
+      },
+      {
+        "behauptung": "In einer Vier-Felder-Tafel ist $P(A)=0{,}5$, $P(B)=0{,}4$ und $P(A\\cap B)=0{,}1$. $A$ und $B$ sind unabhängig, denn sie können zusammen eintreten.",
+        "erklaerung": "Dass beide zusammen eintreten können, sagt nichts über die Unabhängigkeit. Man prüft, ob $P(A)\\cdot P(B)=P(A\\cap B)$ gilt. Hier ist $0{,}5\\cdot 0{,}4=0{,}2$ und nicht 0,1. Also sind $A$ und $B$ abhängig."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__bedingte-wahrscheinlichkeiten__06",
+    "behauptungen": [
+      {
+        "behauptung": "Auf einem Campingplatz kommen 60 % der Gäste mit dem Wohnmobil. Von diesen bleiben 30 % länger als eine Woche. Also sind 30 % aller Gäste mit dem Wohnmobil da und bleiben länger als eine Woche.",
+        "erklaerung": "Die 30 % gelten nur für die Gäste mit Wohnmobil, nicht für alle. Von 100 Gästen kommen 60 mit dem Wohnmobil, 30 % davon sind 18. Es sind also 18 % aller Gäste."
+      },
+      {
+        "behauptung": "Von den Gästen mit Wohnmobil bleiben 30 % länger als eine Woche. Also sind von den Gästen, die länger als eine Woche bleiben, 30 % mit dem Wohnmobil da.",
+        "erklaerung": "Die beiden Anteile haben verschiedene Grundgruppen: einmal alle mit Wohnmobil, einmal alle, die länger bleiben. Bleiben z. B. 34 von 100 Gästen länger und 18 davon haben ein Wohnmobil, sind es $\\frac{18}{34}\\approx 53\\,\\%$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__bedingte-wahrscheinlichkeiten__07",
+    "behauptungen": [
+      {
+        "behauptung": "In einer Praxis gibt es Kinder, Erwachsene und Senioren. Ist $x$ der Anteil der Kinder, dann ist $1-x$ der Anteil der Erwachsenen, denn zusammen sind es 100 %.",
+        "erklaerung": "Zusammen 1 ergeben alle drei Gruppen. $1-x$ ist also der Anteil der Erwachsenen und Senioren zusammen. Für die Erwachsenen allein braucht man noch den Anteil der Senioren."
+      },
+      {
+        "behauptung": "Ein Test erkennt 95 % der Kranken. Fällt mein Test positiv aus, bin ich also mit 95 % Wahrscheinlichkeit krank.",
+        "erklaerung": "Die 95 % gelten für die Kranken, gefragt ist aber nach den positiv Getesteten. Ist die Krankheit selten, sind viele davon gesund. Sind z. B. 1 % krank und bekommen 5 % der Gesunden ein positives Ergebnis, dann sind nur etwa 16 % der positiv Getesteten krank."
+      }
+    ]
+  }
+]

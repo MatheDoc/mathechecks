@@ -1,0 +1,132 @@
+[
+  {
+    "check_id": "analysis__lineare-funktionen__01",
+    "behauptungen": [
+      {
+        "behauptung": "In einer Wertetabelle stehen zu $x=0,\\,1,\\,3,\\,7$ die Werte $y=2,\\,4,\\,6,\\,8$. Der Zusammenhang ist linear, denn $y$ steigt immer um 2.",
+        "erklaerung": "Die Schritte in $x$ sind verschieden groß: 1, 2 und 4. Pro Einheit steigt $y$ also um 2, um 1 und um 0,5. Linear wäre es nur, wenn dieser Wert immer gleich wäre."
+      },
+      {
+        "behauptung": "Ein Guthaben wächst jedes Jahr um 5 %. Das ist ein linearer Zusammenhang, denn es sind immer gleich viel Prozent.",
+        "erklaerung": "Bei einem linearen Zusammenhang kommt immer derselbe Betrag dazu. 5 % von einem größeren Guthaben sind aber mehr Euro. Aus 100 € werden 105 € und dann 110,25 €, der Zuwachs steigt also."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__02",
+    "behauptungen": [
+      {
+        "behauptung": "Eine Gerade mit $m=-3$ ist flacher als eine mit $m=-0{,}5$, denn $-3$ ist kleiner.",
+        "erklaerung": "Für die Steilheit zählt der Betrag der Steigung, und 3 ist größer als 0,5. Die Gerade mit $m=-3$ ist also steiler. Das Minus zeigt nur, dass sie fällt."
+      },
+      {
+        "behauptung": "Der Graph von $f(x)=2x-4$ schneidet die $x$-Achse bei $-4$, denn $-4$ steht in der Gleichung.",
+        "erklaerung": "$-4$ ist der $y$-Achsenabschnitt, dort schneidet der Graph die $y$-Achse. Die $x$-Achse schneidet er, wo $2x-4=0$ ist, also bei $x=2$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__03",
+    "behauptungen": [
+      {
+        "behauptung": "Im Steigungsdreieck gehe ich 2 nach rechts und 6 nach oben. Die Steigung ist $m=\\frac{2}{6}=\\frac{1}{3}$.",
+        "erklaerung": "Die Steigung sagt, wie weit es pro Schritt nach rechts nach oben geht. Man teilt also die Höhe durch den Schritt nach rechts: $m=\\frac{6}{2}=3$."
+      },
+      {
+        "behauptung": "Eine Gerade geht bei 2 Schritten nach rechts um 4 nach unten. Die Steigung ist $m=\\frac{4}{2}=2$.",
+        "erklaerung": "Nach unten zählt negativ, also ist $m=\\frac{-4}{2}=-2$. Mit $m=2$ würde die Gerade steigen."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__04",
+    "behauptungen": [
+      {
+        "behauptung": "In der Wertetabelle einer linearen Funktion stehen zu $x=0,\\,2,\\,4$ die Werte 1, 7 und 13. Die Steigung ist 6, denn der Wert steigt immer um 6.",
+        "erklaerung": "Von Spalte zu Spalte wächst $x$ um 2. Die Steigung gilt für einen Schritt von 1: $m=\\frac{6}{2}=3$."
+      },
+      {
+        "behauptung": "Die Wertetabelle einer linearen Funktion beginnt mit $x=2$ und $f(2)=7$. Also ist $b=7$, denn das ist der erste Wert.",
+        "erklaerung": "$b$ ist der Wert bei $x=0$, nicht der erste Wert in der Tabelle. Ist die Steigung z. B. 3, dann gilt $7=3\\cdot 2+b$ und damit $b=1$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__05",
+    "behauptungen": [
+      {
+        "behauptung": "Eine Gerade geht durch $A(1\\mid 2)$ und $B(4\\mid 11)$. Ihre Steigung ist $m=\\frac{11-2}{1-4}=-3$.",
+        "erklaerung": "Im Zähler steht zuerst $B$, im Nenner zuerst $A$. Die Reihenfolge muss oben und unten gleich sein: $m=\\frac{11-2}{4-1}=3$. Dass $m$ positiv ist, sieht man auch daran, dass $B$ rechts von $A$ und höher liegt."
+      },
+      {
+        "behauptung": "Eine Gerade hat die Steigung 3 und geht durch $A(1\\mid 2)$. Ihre Gleichung ist $f(x)=3x+2$, denn der $y$-Wert ist 2.",
+        "erklaerung": "2 ist der $y$-Wert bei $x=1$, $b$ ist aber der Wert bei $x=0$. Man setzt $A$ ein: $2=3\\cdot 1+b$, also $b=-1$ und $f(x)=3x-1$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__06",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $f(x)=2x+1$. Liegt $P(3\\mid 7)$ auf dem Graphen? Ich berechne $f(7)=15$. Das ist nicht 3, also liegt $P$ nicht darauf.",
+        "erklaerung": "Eingesetzt wird die $x$-Koordinate, verglichen wird mit der $y$-Koordinate: $f(3)=2\\cdot 3+1=7$. Das stimmt, also liegt $P$ auf dem Graphen."
+      },
+      {
+        "behauptung": "Es ist $f(x)=2x+1$. Der Punkt $Q(2\\mid 8)$ liegt unterhalb des Graphen, denn $f(2)=5$ ist kleiner als 8.",
+        "erklaerung": "An der Stelle 2 liegt der Graph in der Höhe 5, der Punkt in der Höhe 8. Der Punkt liegt also oberhalb. Kleiner ist der Wert des Graphen, nicht der des Punktes."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__07",
+    "behauptungen": [
+      {
+        "behauptung": "$f(x)=-2x+6$ hat die Nullstelle 3. Rechts davon sind die Funktionswerte positiv, denn nach rechts werden die Werte größer.",
+        "erklaerung": "Nach rechts werden die $x$-Werte größer, die Gerade fällt aber wegen $m=-2$. Rechts der Nullstelle ist sie negativ, z. B. $f(4)=-2$. Positiv ist sie links davon."
+      },
+      {
+        "behauptung": "Die Nullstelle von $f(x)=-2x+6$ berechne ich mit $f(0)=6$, denn bei der Nullstelle setze ich null ein.",
+        "erklaerung": "Bei einer Nullstelle ist der Funktionswert null, nicht $x$. Man löst also $-2x+6=0$ und erhält $x=3$. $f(0)=6$ ist der $y$-Achsenabschnitt."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__08",
+    "behauptungen": [
+      {
+        "behauptung": "Die Geraden $f(x)=-4x+10$ und $g(x)=-x+1$ schneiden sich bei $x=3$. Rechts davon verläuft $f$ oben, denn $f$ ist steiler.",
+        "erklaerung": "$f$ ist zwar steiler, fällt aber auch schneller. Rechts der Schnittstelle liegt die Gerade mit der größeren Steigung oben, und $-1$ ist größer als $-4$. Probe bei $x=4$: $f(4)=-6$ und $g(4)=-3$."
+      },
+      {
+        "behauptung": "$f(x)=2x+1$ und $g(x)=2x+5$ haben dieselbe Steigung. Also ist es ein und dieselbe Gerade.",
+        "erklaerung": "Bei gleicher Steigung verlaufen die Geraden parallel. Dieselbe Gerade wäre es nur, wenn auch $b$ gleich wäre. Hier liegt $g$ überall um 4 höher, es gibt keinen Schnittpunkt."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__09",
+    "behauptungen": [
+      {
+        "behauptung": "Eine Kerze ist 20 cm lang und brennt pro Stunde 2 cm ab. Ihre Länge nach $x$ Stunden ist $f(x)=2x+20$.",
+        "erklaerung": "Die Kerze wird kürzer, die Änderung pro Stunde ist also negativ: $f(x)=-2x+20$. Mit $+2$ würde die Kerze wachsen."
+      },
+      {
+        "behauptung": "Eine Taxifahrt kostet 4 € Grundgebühr und 2 € pro Kilometer. Für $x$ Kilometer gilt $f(x)=4x+2$, denn die 4 wird zuerst genannt.",
+        "erklaerung": "Mit der Kilometerzahl multipliziert wird der Preis pro Kilometer, die Grundgebühr zahlt man nur einmal. Richtig ist $f(x)=2x+4$. Die Reihenfolge im Text spielt keine Rolle."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__lineare-funktionen__10",
+    "behauptungen": [
+      {
+        "behauptung": "Tarif A kostet 5 € Grundgebühr und 0,50 € pro Kilometer, Tarif B 10 € und 0,30 €. Tarif A ist immer günstiger, denn die Grundgebühr ist niedriger.",
+        "erklaerung": "Bei A kostet jeder Kilometer mehr, bei langen Strecken ist deshalb B günstiger. Gleich teuer sind beide bei $0{,}5x+5=0{,}3x+10$, also bei 25 km. Darüber lohnt sich B."
+      },
+      {
+        "behauptung": "Zwei verschiedene Tarife mit Grundgebühr und festem Preis pro Kilometer kosten bei 25 km gleich viel. Also ist es egal, welchen ich nehme.",
+        "erklaerung": "Gleich teuer sind sie nur bei genau 25 km. Bei kürzeren Strecken ist der eine günstiger, bei längeren der andere. Man muss wissen, wie weit man fährt."
+      }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "check_id": "stochastik__hypothesentests__01",
+    "behauptungen": [
+      {
+        "behauptung": "Die Wahrscheinlichkeit für den Fehler 2. Art berechne ich mit dem $p$ aus der Nullhypothese.",
+        "erklaerung": "Beim Fehler 2. Art gilt die Gegenhypothese, $H_0$ ist also falsch. Man rechnet deshalb mit dem Anteil, der für diesen Fall angenommen wird, und bestimmt damit die Wahrscheinlichkeit des Annahmebereichs."
+      },
+      {
+        "behauptung": "Das Ergebnis der Stichprobe liegt im Annahmebereich. Damit ist bewiesen, dass die Nullhypothese stimmt.",
+        "erklaerung": "$H_0$ wird nur beibehalten, weil das Ergebnis nicht deutlich genug dagegen spricht. Bewiesen ist sie nicht: Sie kann trotzdem falsch sein, das wäre ein Fehler 2. Art."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__hypothesentests__02",
+    "behauptungen": [
+      {
+        "behauptung": "Bei einem rechtsseitigen Test ist das Signifikanzniveau 5 %. Es ist $P(X\\geq 27)\\approx 5{,}6\\,\\%$ und $P(X\\geq 28)\\approx 3{,}4\\,\\%$. Der Ablehnungsbereich beginnt bei 27, denn 5,6 % liegt näher an 5 %.",
+        "erklaerung": "Die Wahrscheinlichkeit für den Fehler 1. Art darf höchstens 5 % betragen. 5,6 % ist schon zu viel, auch wenn der Wert näher liegt. Der Ablehnungsbereich beginnt deshalb erst bei 28."
+      },
+      {
+        "behauptung": "Ein Unternehmen vermutet, dass der Anteil zufriedener Kunden auf über 20 % gestiegen ist. Diese Vermutung ist die Nullhypothese, denn sie soll überprüft werden.",
+        "erklaerung": "Die neue Vermutung, die man nachweisen will, ist die Gegenhypothese, hier $H_1: p>0{,}2$. Die Nullhypothese ist die bisherige Annahme, hier $H_0: p\\leq 0{,}2$. Nur sie kann der Test verwerfen."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__hypothesentests__03",
+    "behauptungen": [
+      {
+        "behauptung": "Die Wahrscheinlichkeit für den Fehler 1. Art soll höchstens 5 % betragen. Also darf die Wahrscheinlichkeit des Annahmebereichs höchstens 5 % sein, denn beim Fehler 1. Art ist $H_0$ wahr.",
+        "erklaerung": "Beim Fehler 1. Art ist $H_0$ zwar wahr, wird aber verworfen. Das passiert, wenn das Ergebnis im Ablehnungsbereich liegt. Seine Wahrscheinlichkeit darf mit $p_0$ höchstens 5 % betragen."
+      },
+      {
+        "behauptung": "Ich verkleinere bei einem Test den Ablehnungsbereich und lasse $n$ gleich. Dann werden beide Fehler unwahrscheinlicher, denn man verwirft $H_0$ seltener.",
+        "erklaerung": "Das gilt nur für den Fehler 1. Art. Wird $H_0$ seltener verworfen, behält man sie auch dann öfter bei, wenn sie falsch ist. Der Fehler 2. Art wird also wahrscheinlicher. Beide zugleich werden kleiner, wenn man $n$ vergrößert und die Entscheidungsregel anpasst."
+      }
+    ]
+  }
+]

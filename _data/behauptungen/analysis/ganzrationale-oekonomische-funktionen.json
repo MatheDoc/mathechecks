@@ -1,0 +1,80 @@
+[
+  {
+    "check_id": "analysis__ganzrationale-oekonomische-funktionen__01",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $E(x)=50x$ und $K(x)=x^3-6x^2+15x+32$. Dann ist $G(x)=50x-x^3-6x^2+15x+32$.",
+        "erklaerung": "Abgezogen werden die ganzen Kosten, also gehört $K(x)$ in eine Klammer. Beim Auflösen wechselt jedes Vorzeichen: $G(x)=50x-x^3+6x^2-15x-32$, zusammengefasst $G(x)=-x^3+6x^2+35x-32$."
+      },
+      {
+        "behauptung": "Im Monopol gilt die Preisfunktion $p(x)=-2x+60$. Also ist auch $E(x)=-2x+60$, denn der Preis ist das, was man einnimmt.",
+        "erklaerung": "$p(x)$ ist nur der Preis für eine Mengeneinheit. Der Erlös ist Preis mal Menge: $E(x)=(-2x+60)\\cdot x=-2x^2+60x$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ganzrationale-oekonomische-funktionen__02",
+    "behauptungen": [
+      {
+        "behauptung": "Der Graph der Gewinnfunktion hat den Hochpunkt $(6\\mid 40)$. Also macht man bei 40 ME den größten Gewinn, er beträgt 6 GE.",
+        "erklaerung": "Auf der $x$-Achse steht die Menge, auf der $y$-Achse der Gewinn. Der größte Gewinn beträgt also 40 GE und wird bei 6 ME erreicht."
+      },
+      {
+        "behauptung": "Im Monopol lese ich die gewinnmaximale Menge am Hochpunkt der Erlösfunktion ab, denn wo man am meisten einnimmt, verdient man auch am meisten.",
+        "erklaerung": "Beim Gewinn werden vom Erlös noch die Kosten abgezogen, und die steigen mit der Menge. Die gewinnmaximale Menge liest man am Hochpunkt der Gewinnfunktion ab. Sie ist kleiner als die erlösmaximale Menge."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ganzrationale-oekonomische-funktionen__03",
+    "behauptungen": [
+      {
+        "behauptung": "Am Hochpunkt der Grenzgewinnfunktion $G'$ ist der Gewinn am größten.",
+        "erklaerung": "$G'$ gibt an, wie stark der Gewinn steigt, nicht wie hoch er ist. Am Hochpunkt von $G'$ wächst der Gewinn am stärksten. Am größten ist er dort, wo $G'$ von $+$ nach $-$ wechselt, also an einer Nullstelle von $G'$."
+      },
+      {
+        "behauptung": "Es ist $G'(5)=-2$. Also macht das Unternehmen bei 5 ME einen Verlust.",
+        "erklaerung": "Das Minus sagt nur, dass der Gewinn bei 5 ME gerade fällt. Er kann trotzdem noch positiv sein. Ob ein Verlust vorliegt, zeigt $G(5)$, nicht $G'(5)$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ganzrationale-oekonomische-funktionen__04",
+    "behauptungen": [
+      {
+        "behauptung": "Im Polypol ist der Gewinn an der Kapazitätsgrenze am größten, denn je mehr man verkauft, desto mehr verdient man.",
+        "erklaerung": "Das gilt nur für den Erlös. Die Kosten steigen bei großen Mengen immer stärker, der Gewinn kann dann wieder sinken. Die gewinnmaximale Menge berechnet man mit $G'(x)=0$ und $G''(x)<0$."
+      },
+      {
+        "behauptung": "Die Gleichung $G(x)=0$ hat die Lösungen $x=-3$, $x=2$ und $x=9$. Die Gewinnschwelle liegt bei $-3$, denn das ist die kleinste Lösung.",
+        "erklaerung": "Eine negative Menge gibt es nicht, die Lösung $-3$ fällt also weg. Die Gewinnschwelle ist die kleinste positive Lösung, hier 2 ME. Bei 9 ME liegt die Gewinngrenze."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ganzrationale-oekonomische-funktionen__05",
+    "behauptungen": [
+      {
+        "behauptung": "Die Fixkosten eines Monopolisten steigen um 20 GE. Dann steigt auch der gewinnmaximale Preis, denn das Unternehmen muss die höheren Kosten wieder hereinholen.",
+        "erklaerung": "Höhere Fixkosten verschieben den Graphen von $G$ nur nach unten, der Hochpunkt bleibt bei derselben Menge. Rechnerisch fallen die Fixkosten in $G'$ weg. Gewinnmaximale Menge und Preis bleiben also gleich, nur der maximale Gewinn sinkt um 20 GE."
+      },
+      {
+        "behauptung": "Eine Werbeaktion erhöht die Absatzmenge. Also lohnt sie sich in jedem Fall.",
+        "erklaerung": "Mehr Absatz heißt nicht immer mehr Gewinn: Hinter der gewinnmaximalen Menge sinkt er sogar. Außerdem kostet die Werbung Geld. Sie lohnt sich nur, wenn der Gewinn um mehr steigt, als sie kostet."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ganzrationale-oekonomische-funktionen__06",
+    "behauptungen": [
+      {
+        "behauptung": "Der Gewinn ist $G_a(x)=-x^3+5x^2+(20-a)x-50$. Für $a=10$ ist er bei 5 ME genau 0. Also macht das Unternehmen für jedes $a>10$ bei 5 ME Gewinn.",
+        "erklaerung": "Ein größerer Parameter bedeutet nicht automatisch mehr Gewinn. Hier ist $G_a(5)=50-5a$, der Gewinn sinkt also, wenn $a$ größer wird. Für $a=11$ ist $G_a(5)=-5$, das ist ein Verlust."
+      },
+      {
+        "behauptung": "Beim Ableiten nach $x$ gilt $(ax^2)'=2ax+x^2$, denn $a$ ist auch eine Variable.",
+        "erklaerung": "Abgeleitet wird nur nach $x$. Der Parameter $a$ ist dabei eine feste Zahl, so wie die 3 in $3x^2$. Er bleibt als Faktor stehen: $(ax^2)'=2ax$."
+      }
+    ]
+  }
+]

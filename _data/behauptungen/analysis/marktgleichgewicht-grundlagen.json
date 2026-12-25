@@ -1,0 +1,41 @@
+[
+  {
+    "check_id": "analysis__marktgleichgewicht-grundlagen__01",
+    "behauptungen": [
+      {
+        "behauptung": "Die Sättigungsmenge lese ich am Schnittpunkt von Angebot und Nachfrage ab, denn dort ist der Markt gesättigt.",
+        "erklaerung": "Am Schnittpunkt liest man die Gleichgewichtsmenge ab. Die Sättigungsmenge ist die Menge, die beim Preis 0 nachgefragt wird. Man findet sie an der Nullstelle der Nachfragefunktion."
+      },
+      {
+        "behauptung": "Die Nachfragegerade schneidet die $x$-Achse bei 20 und die $y$-Achse bei 40. Der Höchstpreis ist 20 GE/ME, denn dort endet die Gerade.",
+        "erklaerung": "Auf der $x$-Achse steht die Menge, auf der $y$-Achse der Preis. 20 ME ist also die Sättigungsmenge. Den Höchstpreis liest man an der $y$-Achse ab: 40 GE/ME."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__marktgleichgewicht-grundlagen__02",
+    "behauptungen": [
+      {
+        "behauptung": "Die Nachfragefunktion ist $p_N(x)=-2x+40$. Für die Sättigungsmenge setze ich $x=0$ ein und erhalte 40 ME.",
+        "erklaerung": "Bei der Sättigungsmenge ist der Preis 0, nicht die Menge. Man löst also $-2x+40=0$ und erhält $x=20$ ME. Mit $x=0$ berechnet man den Höchstpreis, hier 40 GE/ME."
+      },
+      {
+        "behauptung": "Es ist $p_N(x)=-2x+40$ und $p_A(x)=x+4$. Gleichsetzen ergibt 12. Der Gleichgewichtspreis ist also 12 GE/ME.",
+        "erklaerung": "Beim Gleichsetzen löst man nach $x$ auf, 12 ME ist also die Gleichgewichtsmenge. Den Preis erhält man durch Einsetzen: $p_A(12)=12+4=16$ GE/ME."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__marktgleichgewicht-grundlagen__03",
+    "behauptungen": [
+      {
+        "behauptung": "Auf einem Markt wird ein Preis über dem Gleichgewichtspreis festgelegt. Dann entsteht ein Nachfrageüberschuss, denn die Kunden bekommen die teure Ware nicht mehr.",
+        "erklaerung": "Bei einem hohen Preis wollen die Kunden weniger kaufen und die Anbieter mehr verkaufen. Es bleibt Ware übrig, also entsteht ein Angebotsüberschuss."
+      },
+      {
+        "behauptung": "Der Preis wird auf 20 GE/ME festgelegt. Die nachgefragte Menge ist also $p_N(20)$.",
+        "erklaerung": "20 ist ein Preis, in $p_N$ setzt man aber eine Menge ein. Gesucht ist die Menge, bei der der Preis 20 beträgt. Man löst also $p_N(x)=20$ nach $x$ auf."
+      }
+    ]
+  }
+]

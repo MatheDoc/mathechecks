@@ -1,0 +1,67 @@
+[
+  {
+    "check_id": "analysis__produktlebenszyklus__01",
+    "behauptungen": [
+      {
+        "behauptung": "Der Absatz geht immer beim Marktaustritt am stärksten zurück, denn dort ist er am niedrigsten.",
+        "erklaerung": "Wie niedrig der Absatz ist, sagt nichts darüber, wie schnell er sinkt. Am stärksten sinkt er dort, wo der Graph am steilsten fällt. Das ist oft an einer Wendestelle, schon vor dem Marktaustritt. Es kann auch am Rand sein, aber nicht deshalb, weil der Absatz dort niedrig ist."
+      },
+      {
+        "behauptung": "Der Absatz steigt degressiv. Das heißt, er wird kleiner.",
+        "erklaerung": "Der Absatz steigt weiter, nur immer langsamer. Der Graph ist dabei rechtsgekrümmt. Kleiner wird der Absatz erst nach dem Hochpunkt."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__produktlebenszyklus__02",
+    "behauptungen": [
+      {
+        "behauptung": "Der Graph von $a'$ hat nach 2,5 Monaten seinen Hochpunkt. Dann ist der Absatz am höchsten.",
+        "erklaerung": "$a'$ zeigt, wie schnell sich der Absatz ändert, nicht wie hoch er ist. Nach 2,5 Monaten steigt er am stärksten. Am höchsten ist er dort, wo $a'$ von $+$ nach $-$ wechselt."
+      },
+      {
+        "behauptung": "Es ist $a'(6)=0$. Also wird nach 6 Monaten nichts mehr verkauft.",
+        "erklaerung": "$a'(6)=0$ heißt nur, dass der Absatz dort gerade weder steigt noch sinkt. Wechselt $a'$ dabei von $+$ nach $-$, ist er sogar am höchsten. Nichts verkauft wird, wenn $a(t)=0$ ist."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__produktlebenszyklus__03",
+    "behauptungen": [
+      {
+        "behauptung": "Den stärksten Anstieg des Absatzes finde ich immer mit $a''(t)=0$, denn er liegt an einer Wendestelle.",
+        "erklaerung": "Er kann auch am Rand liegen, z. B. direkt bei der Markteinführung, wenn der Absatz von Anfang an immer langsamer steigt. Man vergleicht deshalb die Steigungen an den Wendestellen und an den Randstellen."
+      },
+      {
+        "behauptung": "Die Gleichung $(20-2t)\\cdot e^{-0{,}1t}=0$ hat zwei Lösungen: $t=10$ und $t=0$, denn für $t=0$ wird der Exponent null.",
+        "erklaerung": "Ist der Exponent null, ist $e^0=1$ und nicht 0. Die e-Funktion wird nie null. Es bleibt nur der erste Faktor: $20-2t=0$, also $t=10$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__produktlebenszyklus__04",
+    "behauptungen": [
+      {
+        "behauptung": "Ich schätze den Gesamtabsatz mit drei Rechtecken, die je 2 Monate breit sind. Ihre Höhen sind 10, 15 und 12 ME pro Monat. Der Gesamtabsatz ist also etwa $10+15+12=37$ ME.",
+        "erklaerung": "Gesucht ist die Fläche, also Höhe mal Breite. Jede Höhe gilt für 2 Monate: $2\\cdot 10+2\\cdot 15+2\\cdot 12=74$ ME."
+      },
+      {
+        "behauptung": "Nach 6 Monaten zeigt der Graph der Absatzfunktion den Wert 8 ME pro Monat. Bis dahin wurden also insgesamt 8 ME verkauft.",
+        "erklaerung": "8 ME pro Monat ist nur der Absatz zu diesem Zeitpunkt. Der Gesamtabsatz ist alles, was in den 6 Monaten zusammenkommt: die Fläche unter dem Graphen von 0 bis 6."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__produktlebenszyklus__05",
+    "behauptungen": [
+      {
+        "behauptung": "Wann insgesamt 500 ME verkauft sind, berechne ich mit $a(t)=500$.",
+        "erklaerung": "$a(t)$ ist der Absatz zu einem Zeitpunkt, nicht die Summe seit der Markteinführung. Den Gesamtabsatz gibt das Integral an. Man löst also $\\int_0^{z}a(t)\\,dt=500$ nach $z$."
+      },
+      {
+        "behauptung": "Der durchschnittliche Absatz in den ersten 10 Monaten ist $\\frac{a(0)+a(10)}{2}$.",
+        "erklaerung": "So zählen nur der erste und der letzte Wert, was dazwischen passiert, fehlt. Man teilt den Gesamtabsatz durch die Dauer: $\\frac{1}{10}\\int_0^{10}a(t)\\,dt$."
+      }
+    ]
+  }
+]

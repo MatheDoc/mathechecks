@@ -1,0 +1,119 @@
+[
+  {
+    "check_id": "stochastik__binomialverteilung__01",
+    "behauptungen": [
+      {
+        "behauptung": "Ein Würfel hat sechs mögliche Ergebnisse. Also ist die Anzahl der Sechsen bei 20 Würfen nicht binomialverteilt.",
+        "erklaerung": "Gezählt wird nur, ob eine Sechs fällt oder nicht. Das sind zwei Ausgänge, Treffer oder Niete. Außerdem steht $n=20$ fest und in jedem Wurf ist $p=\\frac{1}{6}$. Die Anzahl der Sechsen ist also binomialverteilt."
+      },
+      {
+        "behauptung": "Aus einer Klasse mit 12 Mädchen und 13 Jungen werden 5 verschiedene Personen ausgelost. Die Anzahl der ausgelosten Mädchen ist binomialverteilt, denn es gibt nur zwei Ausgänge.",
+        "erklaerung": "Zwei Ausgänge allein reichen nicht. Die Trefferwahrscheinlichkeit muss auch in jedem Versuch gleich sein. Hier wird niemand zweimal gezogen: Sie beträgt zuerst $\\frac{12}{25}$ und danach $\\frac{11}{24}$ oder $\\frac{12}{24}$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__02",
+    "behauptungen": [
+      {
+        "behauptung": "$P(X=0)+P(X=1)+P(X=2)$ ist die Wahrscheinlichkeit für genau 2 Treffer, denn der letzte Summand gehört zu $k=2$.",
+        "erklaerung": "Addiert werden die Wahrscheinlichkeiten für 0, 1 und 2 Treffer. Zusammen ist das die Wahrscheinlichkeit für höchstens 2 Treffer. Genau 2 Treffer beschreibt nur $P(X=2)$."
+      },
+      {
+        "behauptung": "Bei 10 Versuchen mit $p=0{,}2$ ist die Wahrscheinlichkeit für genau 3 Treffer $0{,}2^3\\cdot 0{,}8^7$, denn es gibt 3 Treffer und 7 Nieten.",
+        "erklaerung": "Das ist nur die Wahrscheinlichkeit für eine bestimmte Reihenfolge, z. B. erst 3 Treffer, dann 7 Nieten. Es gibt aber $\\binom{10}{3}=120$ Reihenfolgen. Richtig ist $\\binom{10}{3}\\cdot 0{,}2^3\\cdot 0{,}8^7\\approx 0{,}2013$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__03",
+    "behauptungen": [
+      {
+        "behauptung": "Von 50 Personen sollen höchstens 25 % Treffer sein. 25 % von 50 sind 12,5, gerundet 13. Also berechne ich $P(X\\leq 13)$.",
+        "erklaerung": "13 von 50 sind 26 % und damit schon zu viel. Bei „höchstens“ zählt die größte ganze Zahl, die noch im Bereich liegt. Das ist 12, also $P(X\\leq 12)$."
+      },
+      {
+        "behauptung": "Für mindestens 4 Treffer rechne ich $P(X\\geq 4)=1-P(X\\leq 4)$, denn das ist die Gegenwahrscheinlichkeit.",
+        "erklaerung": "Das Gegenteil von „mindestens 4“ ist „höchstens 3“. Mit $P(X\\leq 4)$ zieht man auch den Fall $X=4$ ab, obwohl er dazugehört. Richtig ist $P(X\\geq 4)=1-P(X\\leq 3)$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__04",
+    "behauptungen": [
+      {
+        "behauptung": "Im Histogramm der Einzelwahrscheinlichkeiten lese ich $P(X\\leq 3)$ direkt am Balken über 3 ab.",
+        "erklaerung": "Der Balken über 3 zeigt nur $P(X=3)$, also genau 3 Treffer. Für höchstens 3 Treffer addiert man die Balken über 0, 1, 2 und 3."
+      },
+      {
+        "behauptung": "Für $P(2<X\\leq 5)$ addiere ich im Histogramm der Einzelwahrscheinlichkeiten die Balken über 2, 3, 4 und 5, denn das Intervall geht von 2 bis 5.",
+        "erklaerung": "$2<X$ heißt, dass die 2 nicht dazugehört. Man addiert nur die Balken über 3, 4 und 5."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__05",
+    "behauptungen": [
+      {
+        "behauptung": "In einem Histogramm der kumulierten Wahrscheinlichkeiten addiere ich für $P(X\\leq 2)$ die Balken über 0, 1 und 2.",
+        "erklaerung": "Im kumulierten Histogramm ist der Balken über 2 schon die Summe der Wahrscheinlichkeiten für 0, 1 und 2 Treffer. Man liest also nur diesen einen Balken ab."
+      },
+      {
+        "behauptung": "Mit dem Histogramm der kumulierten Wahrscheinlichkeiten berechne ich $P(3\\leq X\\leq 6)$ als $P(X\\leq 6)-P(X\\leq 3)$, denn das Intervall geht von 3 bis 6.",
+        "erklaerung": "Mit $P(X\\leq 3)$ zieht man auch den Fall $X=3$ ab, obwohl er zum Intervall gehört. Abziehen darf man nur 0, 1 und 2 Treffer: $P(X\\leq 6)-P(X\\leq 2)$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__06",
+    "behauptungen": [
+      {
+        "behauptung": "Jedes Los gewinnt mit 20 % Wahrscheinlichkeit. Ich möchte mit mindestens 90 % Wahrscheinlichkeit mindestens einen Gewinn. Bei 10 Losen sind es 89,3 %, bei 11 Losen 91,4 %. Also reichen 10 Lose, denn 89,3 % liegt näher an 90 %.",
+        "erklaerung": "„Mindestens 90 %“ ist eine Bedingung, die erfüllt sein muss. Wie nah ein Wert an 90 % liegt, spielt keine Rolle. 89,3 % ist zu wenig, erst mit 11 Losen klappt es."
+      },
+      {
+        "behauptung": "Die Trefferwahrscheinlichkeit ist 20 %. Bei 25 Versuchen erwarte ich 5 Treffer. Also habe ich bei 25 Versuchen mit mindestens 90 % Wahrscheinlichkeit mindestens 5 Treffer.",
+        "erklaerung": "5 ist nur der Erwartungswert, also der Durchschnitt auf lange Sicht. Oft sind es weniger Treffer: $P(X\\geq 5)$ beträgt hier nur etwa 58 %. Für mindestens 90 % braucht man mehr Versuche."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__07",
+    "behauptungen": [
+      {
+        "behauptung": "Eine binomialverteilte Zufallsgröße hat $\\mu=12$ und $p=0{,}3$. Dann ist $n=12\\cdot 0{,}3=3{,}6$, denn in der Formel für den Erwartungswert wird multipliziert.",
+        "erklaerung": "Die Formel lautet $\\mu=n\\cdot p$. Gesucht ist $n$, also teilt man durch $p$: $n=\\frac{12}{0{,}3}=40$. Dass 3,6 nicht stimmen kann, sieht man auch daran, dass $n$ eine ganze Zahl ist."
+      },
+      {
+        "behauptung": "Bei $n=100$ und $p=0{,}2$ ist die Standardabweichung $\\sigma=100\\cdot 0{,}2\\cdot 0{,}8=16$.",
+        "erklaerung": "Hier fehlt die Wurzel, 16 ist die Varianz $\\sigma^2$. Richtig ist $\\sigma=\\sqrt{100\\cdot 0{,}2\\cdot 0{,}8}=\\sqrt{16}=4$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__08",
+    "behauptungen": [
+      {
+        "behauptung": "Eine binomialverteilte Zufallsgröße hat $\\mu=20$ und $\\sigma=4$. Dann ist $p=\\frac{\\sigma^2}{\\mu}=\\frac{16}{20}=0{,}8$.",
+        "erklaerung": "Es gilt $\\sigma^2=\\mu\\cdot(1-p)$. Der Quotient ist also $1-p$, die Wahrscheinlichkeit für eine Niete. Aus $1-p=0{,}8$ folgt $p=0{,}2$ und damit $n=\\frac{20}{0{,}2}=100$."
+      },
+      {
+        "behauptung": "Bei $p=0{,}5$ und $\\sigma=5$ ist $n=\\frac{5}{0{,}5\\cdot 0{,}5}=20$.",
+        "erklaerung": "Unter der Wurzel steht $n\\cdot p\\cdot(1-p)$, also muss man $\\sigma$ zuerst quadrieren: $25=n\\cdot 0{,}5\\cdot 0{,}5$. Das ergibt $n=\\frac{25}{0{,}25}=100$."
+      }
+    ]
+  },
+  {
+    "check_id": "stochastik__binomialverteilung__09",
+    "behauptungen": [
+      {
+        "behauptung": "Der Erwartungswert ist $\\mu=20$. Das Gegenteil von „$X$ weicht um mindestens 5 von $\\mu$ ab“ ist „$X$ weicht um höchstens 5 von $\\mu$ ab“.",
+        "erklaerung": "Bei einer Abweichung von genau 5, also bei 15 und 25, wären beide Aussagen wahr. Das Gegenteil von „mindestens 5“ ist „weniger als 5“, hier also $16\\leq X\\leq 24$."
+      },
+      {
+        "behauptung": "Der Erwartungswert ist $\\mu=20$, die Standardabweichung $\\sigma=3{,}7$. Weicht $X$ höchstens um $\\sigma$ von $\\mu$ ab, liegt $X$ zwischen 16,3 und 23,7. Gerundet berechne ich also $P(16\\leq X\\leq 24)$.",
+        "erklaerung": "16 und 24 weichen um 4 vom Erwartungswert ab, das ist mehr als 3,7. Bei „höchstens“ rundet man nach innen: $P(17\\leq X\\leq 23)$."
+      }
+    ]
+  }
+]

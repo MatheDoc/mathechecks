@@ -1,0 +1,80 @@
+[
+  {
+    "check_id": "analysis__marktgleichgewicht-vertiefung__01",
+    "behauptungen": [
+      {
+        "behauptung": "Die Graphen von Angebot und Nachfrage schneiden sich in $(5\\mid 30)$. Der Gleichgewichtspreis ist also 5 GE/ME, denn die Menge hängt vom Preis ab und steht deshalb an zweiter Stelle.",
+        "erklaerung": "In den Funktionen $p_N(x)$ und $p_A(x)$ wird die Menge eingesetzt und der Preis kommt heraus. Die Menge steht also auf der $x$-Achse: Gleichgewichtsmenge 5 ME, Gleichgewichtspreis 30 GE/ME."
+      },
+      {
+        "behauptung": "Den Umsatz im Marktgleichgewicht sehe ich als ganze Fläche unter der Nachfragefunktion bis $x_G$.",
+        "erklaerung": "Im Gleichgewicht zahlen alle denselben Preis $p_G$. Der Umsatz ist deshalb das Rechteck mit den Seiten $x_G$ und $p_G$. Die ganze Fläche unter $p_N$ ist größer, denn der Graph liegt bis $x_G$ über dem Gleichgewichtspreis."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__marktgleichgewicht-vertiefung__02",
+    "behauptungen": [
+      {
+        "behauptung": "Der Preis wird auf 20 GE/ME festgelegt. Der Überschuss ist also der Unterschied zwischen $p_N(20)$ und $p_A(20)$.",
+        "erklaerung": "So setzt man den Preis als Menge ein und erhält zwei Preise. Der Überschuss ist aber eine Menge. Man löst $p_N(x)=20$ und $p_A(x)=20$ und bildet die Differenz der beiden Mengen."
+      },
+      {
+        "behauptung": "1 ME sind 1 000 Stück und 1 GE sind 1 000 €. Ein Preis von 5 GE/ME bedeutet also 5 000 € pro Stück.",
+        "erklaerung": "5 GE/ME heißt 5 000 € für 1 000 Stück. Der Faktor 1 000 kürzt sich, ein Stück kostet also 5 €."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__marktgleichgewicht-vertiefung__03",
+    "behauptungen": [
+      {
+        "behauptung": "Die Konsumentenrente ist die Fläche zwischen $p_N$ und der Geraden $p=p_G$ bis zur Sättigungsmenge, denn bis dort gibt es Nachfrage.",
+        "erklaerung": "Verkauft wird nur bis zur Gleichgewichtsmenge $x_G$. Rechts davon liegt $p_N$ unter $p_G$: Diese Kunden würden weniger zahlen und kaufen nicht. Die Fläche geht also nur von 0 bis $x_G$."
+      },
+      {
+        "behauptung": "Die Produzentenrente ist die Fläche unter der Angebotsfunktion von 0 bis $x_G$, denn die Angebotsfunktion gehört zu den Produzenten.",
+        "erklaerung": "Die Produzentenrente ist der Teil der Einnahmen, der über dem geforderten Preis liegt. Das ist die Fläche zwischen der Geraden $p=p_G$ und dem Graphen von $p_A$, also oberhalb der Angebotsfunktion."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__marktgleichgewicht-vertiefung__04",
+    "behauptungen": [
+      {
+        "behauptung": "Die Konsumentenrente ist $\\int_0^{x_G}p_N(x)\\,dx$, denn die Nachfragefunktion gehört zu den Konsumenten.",
+        "erklaerung": "Das Integral gibt an, wie viel die Konsumenten insgesamt zu zahlen bereit wären. Davon muss man abziehen, was sie wirklich zahlen, also den Umsatz: $\\int_0^{x_G}p_N(x)\\,dx-x_G\\cdot p_G$."
+      },
+      {
+        "behauptung": "Die Konsumentenrente beträgt 200 GE. Das heißt, die Konsumenten geben zusammen 200 GE aus.",
+        "erklaerung": "Was die Konsumenten ausgeben, ist der Umsatz $x_G\\cdot p_G$. Die Konsumentenrente ist ihre Ersparnis: Sie zahlen zusammen 200 GE weniger, als sie zu zahlen bereit wären."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__marktgleichgewicht-vertiefung__05",
+    "behauptungen": [
+      {
+        "behauptung": "Um auf dem Teilmarkt möglichst viel Konsumentenrente abzuschöpfen, suche ich das Maximum von $A(x_2)=x_2\\cdot p_N(x_2)$, denn das sind die Einnahmen auf dem Teilmarkt.",
+        "erklaerung": "Den Gleichgewichtspreis $p_G$ hätten diese Kunden ohnehin gezahlt. Abgeschöpft wird nur, was darüber hinausgeht: $A(x_2)=x_2\\cdot(p_N(x_2)-p_G)$."
+      },
+      {
+        "behauptung": "Je höher der Preis auf dem Teilmarkt ist, desto mehr Konsumentenrente wird abgeschöpft.",
+        "erklaerung": "Bei einem höheren Preis kaufen weniger Kunden zu diesem Preis. Beim Höchstpreis kauft niemand mehr, und die Abschöpfung ist 0. Das Maximum liegt dazwischen."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__marktgleichgewicht-vertiefung__06",
+    "behauptungen": [
+      {
+        "behauptung": "Es ist $p_N(x)=-ax+50$ und $p_A(x)=x+10$. Die Gleichgewichtsmenge soll 10 ME sein, also ist $a=10$.",
+        "erklaerung": "Die Gleichgewichtsmenge ist ein Wert für $x$, nicht für $a$. Man setzt $x=10$ in $p_N(x)=p_A(x)$ ein: $-10a+50=20$. Daraus folgt $a=3$."
+      },
+      {
+        "behauptung": "Die Nachfragefunktion fällt, die Angebotsfunktion ist $p_A(x)=x+a$. Wird $a$ größer, steigen Gleichgewichtspreis und Gleichgewichtsmenge, denn der Graph verschiebt sich nach oben.",
+        "erklaerung": "Verschiebt sich die Angebotsgerade nach oben, wandert der Schnittpunkt auf der fallenden Nachfragekurve nach links oben. Der Preis steigt also, die Menge sinkt."
+      }
+    ]
+  }
+]

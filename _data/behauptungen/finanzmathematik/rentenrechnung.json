@@ -1,0 +1,80 @@
+[
+  {
+    "check_id": "finanzmathematik__rentenrechnung__01",
+    "behauptungen": [
+      {
+        "behauptung": "Beim Auflösen der Rentenendwertformel nach $n$ steht bei mir $q^n-1=0{,}5$. Also ist $n=\\log_q(0{,}5)$.",
+        "erklaerung": "Vor dem Logarithmieren muss $q^n$ allein stehen. Erst wird 1 addiert: $q^n=1{,}5$, dann ist $n=\\log_q(1{,}5)$. Mit 0,5 käme eine negative Laufzeit heraus."
+      },
+      {
+        "behauptung": "Bei gleicher Rate ist der vorschüssige Rentenendwert kleiner als der nachschüssige, denn am Jahresanfang sind noch keine Zinsen entstanden.",
+        "erklaerung": "Wer am Jahresanfang einzahlt, bekommt für jede Rate ein Jahr länger Zinsen. Der vorschüssige Rentenendwert ist deshalb größer, und zwar genau um den Faktor $q$."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__rentenrechnung__02",
+    "behauptungen": [
+      {
+        "behauptung": "Im Rentenbarwert $\\frac{r\\cdot(q^n-1)}{q^n\\cdot(q-1)}$ kürze ich $q^n$ im Zähler und im Nenner. Dann kommt $n$ gar nicht mehr vor.",
+        "erklaerung": "$q^n$ steht im Zähler in einer Differenz, daraus darf man nicht kürzen. Der Barwert hängt auch wirklich von $n$ ab: Mehr Raten sind mehr wert. Um $n$ zu bestimmen, multipliziert man mit $q^n$ und löst dann nach $q^n$ auf."
+      },
+      {
+        "behauptung": "Ich bekomme 10 Jahre lang jeweils am Jahresende 1 000 €. Der Zinssatz ist 4 %. Der Rentenbarwert ist 10 000 €, denn so viel bekomme ich insgesamt.",
+        "erklaerung": "Die Raten kommen erst später und sind heute weniger wert. Man muss jede Rate abzinsen. Zusammen ergibt das einen Barwert von etwa 8 110,90 €."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__rentenrechnung__03",
+    "behauptungen": [
+      {
+        "behauptung": "Ich möchte 15 Jahre lang jedes Jahr 3 000 € von einem Konto abheben. Wie viel Geld ich dafür heute brauche, berechne ich mit dem Rentenendwert, denn das Geld ist erst am Ende aufgebraucht.",
+        "erklaerung": "Gesucht ist der Betrag, der heute auf dem Konto liegen muss. Das ist der heutige Wert aller Raten, also der Rentenbarwert. Der Rentenendwert ist der Wert am Ende der Laufzeit."
+      },
+      {
+        "behauptung": "Eine Pacht wird immer am 1. Januar für das neue Jahr gezahlt. Das ist nachschüssig, denn das alte Jahr ist dann schon vorbei.",
+        "erklaerung": "Entscheidend ist, für welches Jahr gezahlt wird. Die Zahlung liegt am Anfang dieses Jahres, also ist sie vorschüssig. Nachschüssig wäre eine Zahlung am Jahresende."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__rentenrechnung__04",
+    "behauptungen": [
+      {
+        "behauptung": "Ich habe ein Startkapital $K_0$ und zahle jedes Jahr eine Rate ein. Am Ende habe ich $E_n=K_0+R_n$, denn das Startkapital kommt einfach dazu.",
+        "erklaerung": "Auch das Startkapital liegt $n$ Jahre auf dem Konto und wird verzinst. Man muss es mit aufzinsen: $E_n=K_0\\cdot q^n+R_n$."
+      },
+      {
+        "behauptung": "Beim Kapitalabbau ziehe ich die Entnahmen zuerst ab und verzinse dann den Rest: $E_n=(K_0-R_n)\\cdot q^n$.",
+        "erklaerung": "$R_n$ ist der Rentenendwert, darin sind die Zinsen bis zum Ende der Laufzeit schon enthalten. Er darf nicht noch einmal aufgezinst werden: $E_n=K_0\\cdot q^n-R_n$."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__rentenrechnung__05",
+    "behauptungen": [
+      {
+        "behauptung": "Ich habe 50 000 € und hebe jedes Jahr eine Rate ab. Am Ende sollen noch 10 000 € übrig sein. Also rechne ich mit $K_0=40\\,000$ €, denn 10 000 € bleiben ja liegen.",
+        "erklaerung": "Auch die 10 000 € liegen die ganze Zeit auf dem Konto und bringen Zinsen. Das Startkapital ist $K_0=50\\,000$ €, die 10 000 € sind das Endkapital $E_n$."
+      },
+      {
+        "behauptung": "Auf meinem Konto sind 20 000 € zu 3 % Zinsen. Ich hebe jedes Jahr am Jahresende 2 000 € ab. Nach 10 Jahren ist das Konto leer, denn $10\\cdot 2\\,000=20\\,000$.",
+        "erklaerung": "Das Geld, das noch auf dem Konto liegt, bringt jedes Jahr Zinsen. Nach 10 Jahren sind deshalb noch $20\\,000\\cdot 1{,}03^{10}-R_{10}\\approx 3\\,950{,}57$ € übrig."
+      }
+    ]
+  },
+  {
+    "check_id": "finanzmathematik__rentenrechnung__06",
+    "behauptungen": [
+      {
+        "behauptung": "Eine nachschüssige Rente zahlt die erste Rate in 4 Jahren. Den Rentenbarwert $R_0$ teile ich also durch $q^4$, um den heutigen Wert zu bekommen.",
+        "erklaerung": "Bei einer nachschüssigen Rente liegt der Rentenbarwert $R_0$ ein Jahr vor der ersten Rate, hier also in 3 Jahren. Man teilt deshalb nur durch $q^3$."
+      },
+      {
+        "behauptung": "Ich möchte ein Grundstück kaufen und kann zwischen zwei Zahlungsplänen wählen. Ich nehme den mit dem höheren Barwert, denn der ist mehr wert.",
+        "erklaerung": "Mehr wert ist er für den, der das Geld bekommt. Wer zahlt, wählt den niedrigeren Barwert, denn dann zahlt er nach heutigem Wert weniger."
+      }
+    ]
+  }
+]

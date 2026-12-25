@@ -1,0 +1,80 @@
+[
+  {
+    "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__01",
+    "behauptungen": [
+      {
+        "behauptung": "Bei einer Kostenfunktion $K$ dritten Grades hat $K'$ zwei positive Nullstellen mit Vorzeichenwechsel. Das passt zum Ertragsgesetz, denn Mengen müssen positiv sein.",
+        "erklaerung": "An diesen Nullstellen hat $K$ einen Hoch- und einen Tiefpunkt, dazwischen fallen die Kosten. Gesamtkosten müssen aber mit der Menge immer steigen. $K'$ darf also keine Nullstelle mit Vorzeichenwechsel haben."
+      },
+      {
+        "behauptung": "$K(x)=x^3-6x^2+15x$ hat einen ertragsgesetzlichen Verlauf, denn der Leitkoeffizient ist positiv und $K$ wächst überall.",
+        "erklaerung": "Beides stimmt, aber es fehlen die Fixkosten: $K(0)=0$. Eine ertragsgesetzliche Kostenfunktion braucht einen positiven $y$-Achsenabschnitt, denn auch ohne Produktion entstehen Kosten, z. B. für Miete."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__02",
+    "behauptungen": [
+      {
+        "behauptung": "$K_a(x)=x^3+ax^2+20x+50$ hat für jedes $a$ eine Wendestelle. Also ist die Bedingung für die Wendestelle immer erfüllt.",
+        "erklaerung": "Die Wendestelle muss auch positiv sein. Aus $K_a''(x)=6x+2a=0$ folgt $x_w=-\\frac{a}{3}$. Das ist nur für $a<0$ positiv."
+      },
+      {
+        "behauptung": "Damit eine Kostenfunktion $K_a$ monoton wächst, muss $a^2\\leq 36$ gelten. Also ist $a\\leq 6$.",
+        "erklaerung": "Auch negative Zahlen können ein zu großes Quadrat haben, z. B. $(-10)^2=100$. Die Gleichung $a^2=36$ hat zwei Lösungen, und beide begrenzen den Bereich: $-6\\leq a\\leq 6$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__03",
+    "behauptungen": [
+      {
+        "behauptung": "Die kurzfristige Preisuntergrenze lese ich am Tiefpunkt der Stückkosten $k$ ab, denn gerade kurzfristig müssen alle Kosten gedeckt sein.",
+        "erklaerung": "Fixkosten fallen kurzfristig auch dann an, wenn nichts produziert wird. Deshalb reicht es kurzfristig, die variablen Kosten zu decken. Man liest am Tiefpunkt von $k_v$ ab. Der Tiefpunkt von $k$ gehört zur langfristigen Preisuntergrenze."
+      },
+      {
+        "behauptung": "Der Graph der Stückkosten $k$ hat den Tiefpunkt $(5\\mid 12)$. Das Betriebsoptimum ist also 12, denn das sind die niedrigsten Kosten.",
+        "erklaerung": "Das Betriebsoptimum ist eine Menge, nämlich die mit den niedrigsten Stückkosten. Man liest den $x$-Wert ab: 5 ME. Der $y$-Wert 12 GE/ME ist die langfristige Preisuntergrenze."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__04",
+    "behauptungen": [
+      {
+        "behauptung": "Die langfristige Preisuntergrenze berechne ich, indem ich das Betriebsminimum in $k$ einsetze, denn dort sind die Kosten am kleinsten.",
+        "erklaerung": "Am Betriebsminimum sind nur die variablen Stückkosten $k_v$ am kleinsten. Die gesamten Stückkosten $k$ sind am Betriebsoptimum am kleinsten. Das muss man in $k$ einsetzen."
+      },
+      {
+        "behauptung": "Es ist $K(x)=x^3-8x^2+30x+50$. Dann sind die variablen Stückkosten $k_v(x)=x^2-8x+30+\\frac{50}{x}$, denn man teilt durch $x$.",
+        "erklaerung": "Zu den variablen Kosten gehören die Fixkosten nicht. Die 50 lässt man also vor dem Teilen weg: $k_v(x)=x^2-8x+30$. Der Term mit $\\frac{50}{x}$ ergibt die gesamten Stückkosten $k(x)$."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__05",
+    "behauptungen": [
+      {
+        "behauptung": "Das Betriebsminimum liegt bei $x=4$. Das liefert die Gleichung $K'(4)=0$, denn bei einem Minimum ist die Ableitung null.",
+        "erklaerung": "Am Betriebsminimum sind die variablen Stückkosten am kleinsten, nicht die Gesamtkosten. Die Gleichung ist also $k_v'(4)=0$. Die Gesamtkosten steigen dort weiter."
+      },
+      {
+        "behauptung": "Für eine Kostenfunktion dritten Grades brauche ich drei Bedingungen, denn sie hat den Grad 3.",
+        "erklaerung": "Der Ansatz $K(x)=ax^3+bx^2+cx+d$ hat vier unbekannte Koeffizienten. Man braucht also vier Gleichungen, eine davon liefern oft die Fixkosten."
+      }
+    ]
+  },
+  {
+    "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__06",
+    "behauptungen": [
+      {
+        "behauptung": "Die variablen Stückkosten sind $k_v(x)=x^2-ax+30$. Für $a=8$ beträgt die kurzfristige Preisuntergrenze 14 GE/ME. Sie soll kleiner sein, also muss auch $a$ kleiner als 8 sein.",
+        "erklaerung": "Hier ist es umgekehrt. Das Betriebsminimum ist $\\frac{a}{2}$, die kurzfristige Preisuntergrenze also $30-\\frac{a^2}{4}$. Sie sinkt, wenn $a$ größer wird. Es muss also $a>8$ sein. Testwert: Für $a=9$ sind es 9,75 GE/ME."
+      },
+      {
+        "behauptung": "Der Parameter steht nur in den Fixkosten. Werden sie größer, steigt auch die kurzfristige Preisuntergrenze, denn jedes Stück wird teurer.",
+        "erklaerung": "Teurer werden nur die gesamten Stückkosten $k$. Die kurzfristige Preisuntergrenze ist der kleinste Wert der variablen Stückkosten $k_v$, und darin kommen die Fixkosten nicht vor. Sie bleibt gleich."
+      }
+    ]
+  }
+]
