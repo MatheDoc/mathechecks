@@ -67,9 +67,9 @@ def spiele(ordner, seite='pruefe_bild'):
             print(f"{o}: {L[0]['gut']} Prüfungen bestanden, {len(L[0]['fehler'])} Fehler, höchster Bildschirm {L[0]['max']} px", *L[0]['fehler'], sep='\n     ')
             schlecht = schlecht or bool(L[0]['fehler'])
             continue
-        v = {k: max(e[k] for e in L) if k == 'max' else sum(e[k] for e in L) if k in ('partien', 'bilder') else [x for e in L for x in e[k]] for k in L[0] if k != 'punkte'}
+        v = {k: max(e[k] for e in L) if k == 'max' else sum(e[k] for e in L) if k in ('partien', 'bilder', 'luecken') else [x for e in L for x in e[k]] for k in L[0] if k != 'punkte'}
         v['punkte'] = {p: sum(e['punkte'].get(p, 0) for e in L) for p in sorted({p for e in L for p in e['punkte']})}
-        print(f"{o}: {v['partien']} Partien, {v['bilder']} Bildschirme, höchster {v['max']} px, Punkte {v['punkte']}")
+        print(f"{o}: {v['partien']} Partien, {v['bilder']} Bildschirme, höchster {v['max']} px, Punkte {v['punkte']}" + (f", {v['luecken']} mit fehlender Matrixspalte" if v['luecken'] else ''))
         for k in ('hoch', 'breit', 'text', 'fehler'):
             if v[k]:
                 schlecht = True

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Außenposten: Jede Tonne zählt</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../aussenposten-gemeinsam/aussenposten.css">
+<style>
+  .kt td, .kt td:nth-child(3) { color: var(--text); font-weight: 650; } .kt td[rowspan] { color: var(--body); font-weight: 400; font-size: 14px; line-height: 1.3; vertical-align: middle; } .kt tr:nth-child(2n+3) > * { padding-top: 5px; } .kt th, .kt tr:nth-child(2n) td { width: 23%; }
+  .kt tr:nth-child(2n) td:first-child { text-align: right; color: var(--text); font-weight: 650; }
+  .antwort input.gross { width: 104px; } .antwort .row .btn { padding-inline: 12px; }   /* Betrag, „Credits“, Knopf und Punkte in einer Zeile */
+  .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.9fr); } .bericht td:nth-child(n+2), .bericht th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+  .bericht tr.kgut td:last-child { color: var(--gain); font-weight: 700; } .bericht tr.kschlecht td:last-child { color: var(--loss); font-weight: 700; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../aussenposten-gemeinsam/matrizen.js"></script>
+<script src="../../aussenposten-gemeinsam/posten.js"></script>
+<script src="../../aussenposten-gemeinsam/werkzeug.js"></script>
+<script src="../../aussenposten-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Tonne, { zahl, und, ganz, GROSS } = Kern, { sum } = Matrizen, { ROH, TEILE, MODULE, module, teil, cr } = Posten, { STATIONEN } = P, { set, anteil } = K, { FARBEN, LEUTE, modul, bauteil, station, werft, frachter } = PostenBilder;
+  const F = { ...K.farben(), ...FARBEN }, W = PostenWerkzeug({ matrizen: () => ({ RZ: K.S.s.RZ, ZE: K.S.s.ZE }), ops: ['mal', 'plus', 'minus'], eigene: ['z3', 'z2', 'v2'] });
+  const weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); }, sg = x => (x < 0 ? '−' : x > 0 ? '+' : '') + zahl(Math.abs(x));
+
+  /* ================= Links die Lage, rechts Baupläne und Rechner ================= */
+  function links(s) {
+    const zwei = K.ab(5), aurora = K.ab(7), o = s.st.kurz, D = cr(Math.abs(s.d));
+    const lage = !zwei ? `<h2>Auftrag aus ${o}</h2><p style="margin-top:5px"><b class="hell">${module(s.m)}</b>, nur zusammen. Preis je Wohnmodul: <b class="hell">${cr(s.p0)}</b>, je Labormodul noch offen.</p>
+        <p style="margin-top:5px">${s.halle === 'auftrag' ? `Eine zweite Halle müsst ihr nur dafür mieten: <b class="hell">${cr(s.F)}</b>.` : `Die zweite Halle kostet <b class="hell">${cr(s.F)}</b> Miete, mit und ohne diesen Auftrag.`}</p>`
+      : `<h2>Neuer Auftrag aus ${o}</h2><p style="margin-top:5px"><b class="hell">${module(s.m2)}</b>, der Vertrag ist unterschrieben.</p><p style="margin-top:5px">Jede Tonne Rohstoff kostet jetzt <b class="hell">${D} ${s.d > 0 ? 'mehr' : 'weniger'}</b> Fracht.</p>`;
+    /* je Kostenart zwei Zeilen: Namen und Werte, davor, wofür sie gelten */
+    const art = (name, je, namen, v) => `<tr><td rowspan="2">${name}<br><span class="dim">${je}</span></td>${namen.map(x => `<th>${x}</th>`).join('')}</tr><tr>${v.map(x => `<td>${x}</td>`).join('')}</tr>`, teile = TEILE.map(x => x.e);
+    const kosten = `<table class="ut kt">${art('Rohstoffe', 'je Tonne', ROH.map(r => r.n), s.kR)}${art('Fertigung', 'je Bauteil', teile, s.kZ)}${aurora ? art('<b class="hell">Aurora</b>', 'je Bauteil', teile, s.A) : art('Montage', 'je Modul', ['Wohnm.', 'Laborm.', ''], [...s.kE, ''])}</table><p class="small dim" style="margin-top:4px;line-height:1.35">Rohstoffe mit ${zwei ? '<b class="hell">alter</b> ' : ''}Fracht, Fertigung ohne Rohstoffe.</p>`;
+    const notiz = K.S.notiz.filter(q => !zwei || q.zwei || q.alt && (aurora ? ['bauteil', 'material'] : ['stueck', 'alle', 'bauteil', 'material', 'labore']).includes(q.id)).map(q => ({ t: q.merke + (zwei && q.alt ? ' <span class="dim" style="font-weight:400">(alt)</span>' : ''), wichtig: q.wert === GROSS }));
+    return `<div class="panel eng">${lage}</div><div class="panel eng"><h3>Kosten in Credits</h3>${kosten}</div><div class="panel eng">${K.notizblock(notiz)}</div>`;
+  }
+  const rechts = s => W.bauplaene(s) + W.rechnerkarte();
+
+  const meldung = (was, s) => was === 0 ? ['funk', `${s.st.name} funkt: „Wir brauchen ${module(s.m)}. Für ein Wohnmodul zahlen wir ${cr(s.p0)}. Über die Labormodule reden wir noch.“`]
+    : was === 5 ? ['pilot', `Der Treibstoff wird ${s.d > 0 ? 'teurer, das muss ich weitergeben' : 'billiger, das gebe ich an euch weiter'}: Jede Tonne Rohstoff kostet ab heute ${cr(Math.abs(s.d))} ${s.d > 0 ? 'mehr' : 'weniger'} Fracht.<br>Und ${s.st.kurz} hat schon wieder bestellt: ${module(s.m2)}, fest vereinbart.`]
+    : was === 7 ? ['funk', `Station Aurora hat Bauteile übrig: „Ihr bekommt ${und(TEILE.map((x, k) => `${['einen Träger', 'eine Zelle', 'ein Paneel'][k]} für ${cr(s.A[k])}`))}. Wir liefern bis an eure Werft, Fracht inbegriffen.“`] : null;
+
+  /* ================= Lauf 1: Der Umschlag geht auf, der Auftrag wird abgerechnet ================= */
+  function umschlag(x, X, Y, auf, zeig, preis) {
+    const b = 210, h = 118; x.save(); x.lineWidth = 2; x.lineJoin = 'round'; x.textAlign = 'center';
+    const klappe = (y, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(X - b / 2, Y); x.lineTo(X, y); x.lineTo(X + b / 2, Y); x.closePath(); x.fill(); x.stroke(); };
+    x.strokeStyle = '#4a6078'; if (auf > .5) klappe(Y - 68 * (2 * auf - 1), '#7f93ab');
+    if (auf > .5) { const ky = Y + 12 - 56 * zeig; x.fillStyle = '#f2f6fb'; x.beginPath(); x.roundRect(X - 86, ky, 172, 98, 6); x.fill(); x.fillStyle = '#101a26'; x.font = '600 13px system-ui'; x.fillText('Preis je Labormodul', X, ky + 19); x.font = '800 27px Bahnschrift, system-ui'; x.fillText(zahl(preis), X, ky + 47); }
+    x.fillStyle = '#b4c3d5'; x.beginPath(); x.moveTo(X - b / 2, Y); x.lineTo(X, Y + 66); x.lineTo(X + b / 2, Y); x.lineTo(X + b / 2, Y + h); x.lineTo(X - b / 2, Y + h); x.closePath(); x.fill(); x.stroke();
+    if (auf <= .5) { klappe(Y + 66 * (1 - 2 * auf), '#93a5bb'); if (auf < .1) { x.fillStyle = F.orange; x.beginPath(); x.arc(X, Y + 62, 12, 0, 7); x.fill(); } } x.restore();
+  }
+  function laufPreis(s, e) {
+    const { pU, grenze, m, kv, db0, miete } = s;
+    return { zaehler: ['Dein Mindestpreis', 'Angebot im Umschlag', 'Auftrag', 'Ergebnis'], warten: 'Der Umschlag geht auf. Kommt der Auftrag zustande?', hoehe: 214, dauer: 6, titel: 'Der Auftrag', bericht: P.berichtPreis(s, e), male(u, x, W, H) {
+      const auf = weich(u, .1, .3), zeig = weich(u, .3, .44), aus = u >= 1, da = zeig >= 1; x.clearRect(0, 0, W, H); umschlag(x, 130, 92, auf, zeig, pU);
+      /* Preisachse: dein Mindestpreis, Angebot, zuletzt die richtige Grenze */
+      const ax = 285, aw = W - ax - 220, L_ = [pU, grenze, Math.max(.5 * grenze, Math.min(1.6 * grenze, e.L))], a = Math.min(...L_), b = Math.max(...L_), r = Math.max(30, .15 * (b - a)), X = p => ax + aw * (Math.max(a - r, Math.min(b + r, p)) - a + r) / (b - a + 2 * r), y = 112;
+      x.lineWidth = 1.5; x.strokeStyle = F.rand; x.beginPath(); x.moveTo(ax, y); x.lineTo(ax + aw, y); x.stroke(); x.textAlign = 'center';
+      const fahne = (p, text, f, h) => { x.strokeStyle = f; x.lineWidth = 2.5; x.beginPath(); x.moveTo(X(p), y + 5); x.lineTo(X(p), y - h); x.stroke(); x.font = '600 15px system-ui'; const w = x.measureText(text).width / 2 + 5, tx = Math.max(ax + w, Math.min(ax + aw - w, X(p))); x.fillStyle = '#0f151f'; x.fillRect(tx - w, y - h - 20, 2 * w, 20); x.fillStyle = f; x.fillText(text, tx, y - h - 5); };
+      if (aus && e.stufe !== 'gut') fahne(grenze, `richtige Grenze: ${zahl(grenze)}`, F.text, 74); if (zeig > .5) fahne(pU, `Angebot: ${zahl(pU)}`, F.wohn, 46); fahne(e.L, `dein Mindestpreis: ${zahl(e.L)}`, F.akzent, 18);
+      /* Abrechnung: Wohnmodule, Labormodule, Halle, Summe */
+      const P0 = [['Wohnmodule', db0 * m[0]], ['Labormodule', (pU - kv[1]) * m[1]], ['Halle', -miete], ['Ergebnis', e.G]], max = Math.max(...P0.map(q => Math.abs(q[1])), 1), bw = aw / 4, Y = 182;
+      if (da) { x.textAlign = 'left'; P0.forEach(([name, v], i) => { const t = weich(u, .5 + i * .1, .62 + i * .1), h = 30 * Math.abs(v) / max * t, bx = ax + i * bw, f = v >= 0 ? F.gain : F.loss; if (!t) return; x.strokeStyle = 'rgba(170,200,235,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(bx, Y); x.lineTo(bx + bw - 14, Y); x.stroke();
+        x.globalAlpha = e.an ? 1 : .45; x.fillStyle = f; x.fillRect(bx, v >= 0 ? Y - h : Y, 44, h); x.globalAlpha = 1; x.fillStyle = e.an ? F.text : F.dim; x.font = `${i > 2 ? 700 : 600} 15px system-ui`; x.fillText(name === 'Halle' && !miete ? 'zählt nicht' : sg(v), bx + 52, Y - 8); x.font = '13px system-ui'; x.fillStyle = F.dim; x.fillText(name, bx + 52, Y + 17); }); if (!e.an) { x.font = '13px system-ui'; x.fillStyle = F.dim; x.fillText('So wäre es mit dem Auftrag ausgegangen:', ax, Y - 40); } }
+      const flug = e.an ? anteil(u, .9, 1) ** 2 : 0; x.strokeStyle = '#4a6078'; x.lineWidth = 3; x.beginPath(); x.moveTo(W - 170, H - 14); x.lineTo(W - 24, H - 14); x.stroke(); frachter(x, W - 97, H - 42 - 34 * flug, flug > 0);
+      set('z1', cr(e.L)); set('z2', zeig > .5 ? cr(pU) : '…'); set('z3', da ? (e.an ? 'angenommen' : 'abgelehnt') : '…', da ? (e.an === e.sollAn ? 'gain' : 'loss') : ''); set('z4', aus ? (e.an ? `${sg(e.G)} Credits` : '0 Credits') : '…', aus && e.an ? (e.G >= 0 ? 'gain' : 'loss') : '');
+    } };
+  }
+
+  /* ================= Lauf 2: Je Bauteil ein Balken, gefüllt aus der eigenen Fertigung und von Aurora ================= */
+  function laufZukauf(s, e) {
+    const { b, c2, A } = s;
+    return { zaehler: ['Von Aurora', 'Selbst gefertigt', 'Kosten der Bauteile', 'Mehr als nötig'], warten: 'Die Bauteile kommen an. Was kosten sie zusammen?', hoehe: 214, dauer: 6, titel: 'Die Bauteile', bericht: P.berichtZukauf(s, e), male(u, x, W, H) {
+      const p = weich(u, .05, .84), aus = u >= 1, zeig = u > .86, kauf = e.x.map(v => v * p), selbst = e.x.map((v, k) => Math.max(0, b[k] - v) * p), max = Math.max(...b.map((v, k) => Math.max(v, e.x[k]))), X0 = 150, B = W - X0 - 480; x.clearRect(0, 0, W, H);
+      x.font = '13px system-ui'; x.textAlign = 'left'; [['von Aurora', F.orange], ['selbst gefertigt', F.wohn], ['Bedarf', F.text]].forEach(([n, f], i) => { x.fillStyle = f; x.fillRect(X0 + i * 150, i === 2 ? 5 : 7, i === 2 ? 3 : 12, i === 2 ? 14 : 10); x.fillStyle = F.dim; x.fillText(n, X0 + 18 + i * 150, 16); });
+      x.textAlign = 'right'; x.fillText('selbst', W - 300, 16); x.fillText('Aurora', W - 215, 16);
+      TEILE.forEach((T, k) => { const y = 32 + k * 61, w = v => B * v / max, a = w(kauf[k]), c = w(selbst[k]), zu = w(Math.max(0, kauf[k] - b[k])); bauteil(x, 30, y + 20, 38, k); x.textAlign = 'left'; x.fillStyle = F.text; x.font = '600 15px system-ui'; x.fillText(T.m, 62, y + 25);
+        x.fillStyle = '#04070c'; x.beginPath(); x.roundRect(X0, y, B, 40, 6); x.fill(); x.fillStyle = F.orange; x.fillRect(X0, y + 4, a, 32); if (zu > 0) { x.fillStyle = 'rgba(255,122,138,.85)'; x.fillRect(X0 + a - zu, y + 4, zu, 32); } x.fillStyle = F.wohn; x.fillRect(X0 + a, y + 4, c, 32); x.fillStyle = F.text; x.fillRect(X0 + w(b[k]) - 1.5, y - 3, 3, 46);
+        /* Preise je Stück, zuletzt der günstigere in Grün */
+        const guenstig = A[k] < c2[k]; x.textAlign = 'right'; x.font = '600 17px Consolas, monospace'; x.fillStyle = zeig && !guenstig ? F.gain : zeig ? F.dim : F.text; x.fillText(zeig ? zahl(c2[k]) : '?', W - 300, y + 26); x.fillStyle = zeig && guenstig ? F.gain : zeig ? F.dim : F.text; x.fillText(zahl(A[k]), W - 215, y + 26); });
+      const flug = anteil(u, .9, 1) ** 2; x.strokeStyle = '#4a6078'; x.lineWidth = 3; x.beginPath(); x.moveTo(W - 170, H - 14); x.lineTo(W - 24, H - 14); x.stroke(); frachter(x, W - 97, H - 42 - 34 * flug, flug > 0);
+      const v = e.K - e.bestK; set('z1', `${zahl(Math.round(sum(kauf)))} Stück`); set('z2', `${zahl(Math.round(sum(selbst)))} Stück`); set('z3', cr(Math.round(e.K * p))); set('z4', aus ? (v ? cr(v) : 'nichts') : '…', aus ? (v ? 'loss' : 'gain') : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const preis = {
+    id: 'preis', werte: (s, [L]) => P.wertePreis(s, L), lauf: laufPreis,
+    stelle: s => ({ rede: ['funk', `${s.st.kurz} hat den Preis für ein Labormodul schon festgelegt, er steckt in diesem Umschlag: „Nennt uns zuerst euren Mindestpreis. Liegt unser Preis nicht darunter, gilt <b>unser</b> Preis. Sonst bestellen wir den ganzen Auftrag woanders.“`],
+      auftrag: 'Welchen Mindestpreis verlangst du für ein Labormodul?', ziel: 'Ziel: die kleinste Zahl, bei der ihr mit dem Auftrag nicht schlechter dasteht als ohne ihn.', einheit: 'Credits', knopf: 'Umschlag öffnen', leer: 'Trage einen Preis ein.' }),
+    pruefe: (s, [L]) => L < 0 ? 'Trage einen Preis ab 0 ein.' : L > 20 * s.kv[1] ? 'So viel zahlt niemand für ein Labormodul.' : '',
+    text: (s, { L }) => `Mindestpreis ${cr(L)}`, beste: s => Math.round(s.grenze * 100) / 100, schlecht: s => s.umschlag === 'ueber' ? s.pU + 50 : Math.round(.6 * s.grenze),
+  };
+  const zukauf = {
+    id: 'zukauf', werte: P.werteZukauf, lauf: laufZukauf,
+    stelle: s => ({ rede: ['chefin', `Aurora wartet auf unsere Bestellung. Was wir dort kaufen, müssen wir nicht mehr fertigen, und die Rohstoffe dafür sparen wir auch. Was wir nicht kaufen, bauen wir selbst.`],
+      auftrag: `Wie viele Bauteile kaufst du für den neuen Auftrag zu?`, ziel: `Ziel: alle Bauteile für ${module(s.m2)} so billig wie möglich. 0 heißt: Die fertigen wir selbst.`, felder: TEILE.map(x => x.m), einheit: '', knopf: 'Bestellen' }),
+    pruefe: (s, v) => !v.every(ganz) ? 'Nur ganze Stückzahlen, mindestens 0.' : v.some(x => x > 5 * Math.max(...s.b)) ? 'So viele Bauteile hat Aurora nicht.' : '',
+    text: (s, { x }) => sum(x) ? `Zugekauft: ${und(x.map((v, k) => v ? teil(v, k) : '').filter(Boolean))}` : 'Nichts zugekauft',
+    beste: P.besterZukauf, schlecht: s => s.b.map((v, k) => s.kauf.includes(k) ? 0 : 2 * v),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('tonne'), logik: P, auswahl: STATIONEN,
+    ablauf: [0, 1, 2, 3, 4, preis, 5, 6, 7, zukauf],
+    texte: {
+      teil: s => `Auftrag aus ${s.st.kurz}`,
+      start: { titel: 'Wer bestellt diesmal?', text: 'Du leitest die Mondwerft. Jede Tonne Rohstoff kommt mit dem Frachter und kostet Geld, und das steckt am Ende in jedem Modul. Such dir aus, für welche Station du baust. Danach kommt deine Crew mit Fragen, und du entscheidest.' },
+      tipp: { von: 'Aus dem Leitstand', knopf: 'Im Leitstand nachfragen' }, kauf: { wer: 'Ingenieurin' },
+    },
+    leute: LEUTE, neu: () => W.neu(), bild: (x, W, H, m) => station(x, W, H, m.key), kulisse: werft, links, rechts, male: W.male, meldung,
+    /* Nur die Fracht je Tonne hat Nachkommastellen. Eine Kommazahl ist sonst kein falscher Versuch. */
+    pruefeAntwort: (q, [v]) => q.id === 'luft' ? '' : !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Zahl.' : '',
+    aktionen: W.aktionen,
+    bilanz(s) {
+      const [a, b] = STATIONEN.filter(m => m !== s.st);
+      return { titel: `Jede Tonne zählt, ${s.st.kurz}`, name: s.st.kurz, knopf: 'Andere Station wählen', saetze: [`Bestellt ${a.kurz} oder ${b.kurz}, sieht es anders aus: andere Baupläne, andere Kosten, ein anderer Preis im Umschlag.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

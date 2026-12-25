@@ -1,0 +1,35 @@
+# Die Bude
+
+Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Plan in `docs/plattform/bude-kapitelplan.md`. Die Kennung `bude-1` (Ordner und Format `planspiel:bude-1`) ändert sich nie. Der Rahmen kommt aus `../kapitel-baustein/` („Ein Planspiel aus Kapiteln“). Das alte Spiel `../bude/` bleibt online, bis alle sechs Kapitel gebaut sind.
+
+| Stufe | Kapitel | Stand |
+|---|---|---|
+| Schulfest | Krauses Erbe (`erbe/`) | gebaut am 2026-12-25, Sichtung offen |
+| | Das Plakat (`plakat`) | angekündigt |
+| Oktoberfest | Die Abendshow (`abendshow`) | am 2026-12-25 aus dem Prototyp umgezogen, Sichtung im Spiel offen |
+| | Auf Sendung (`sendung`) | angekündigt |
+| Las Vegas | Das gezinkte Rad (`gezinkt`) | angekündigt |
+| | Das Kleingedruckte (`kleingedruckt`) | angekündigt |
+
+- `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal und Kapitelliste nachziehen.
+- `index.html`: Startseite. Oben das Schulfest mit der Bude, darunter Oktoberfest und Las Vegas. Die Kartenbilder aller sechs Kapitel sind schon gezeichnet.
+
+## Gemeinsamer Ordner `../bude-gemeinsam/`
+
+| Datei | Inhalt |
+|---|---|
+| `glueck.js` | `Glueck`: die drei Räder der Stufe Schulfest (`RAEDER`), Kennzahlen einer Verteilung, Verteilung eines Spiels, Verlustrisiko, Auslosen, Schreibweisen. Ohne Browser nutzbar. |
+| `binomial.js` | `Binomial`: Binomialverteilung (`verteilung(n, p)`), Prozentschreibweise, die drei Hauptpreise der Stufe Oktoberfest (`PREISE`). Ohne Browser nutzbar. |
+| `werkzeug.js` | `BudeWerkzeug`: Verteilungstabelle (`tabelle()`), Binomial-Rechner (`binomial(ausfall)`), Säulendiagramm (`saeulen`, `bereich`); `rechner` an `Kapitel.starte` bedient beide Rechner |
+| `bilder.js` | `BudeBilder`: Räder, Kulissen, Kartenbilder, Schlange, Kassenlauf, Personen (`LEUTE`), Farben; für das Oktoberfest Preise (`preisbild`), Bühnenrad (`buehnenrad`, `winkel`, `stelle`), Kapitelkulisse (`festzelt`), Personen (`FESTLEUTE`) |
+| `bude.css` | Farben der Stufe Schulfest, Aussehen der Verteilungstabelle |
+| `oktoberfest.css` | Farben der Stufe Oktoberfest und Aussehen des Binomial-Rechners, nach `bude.css` laden |
+
+- **Auswahl:** Name, Einsatz und Schrittweite der Räder stehen in `Glueck.RAEDER`, ihre Zahlenbereiche im Kapitel (`ZAHLEN` in `logik.js`). „Das Plakat“ nimmt dieselben Räder. Ebenso die Hauptpreise in `Binomial.PREISE` für „Auf Sendung“.
+- **Räder:** `rad(c, x, y, R, { key, N, k }, dreh, { a, t, licht })` zeichnet ein Rad mit einem Hauptgewinnfeld und `k` Trostpreisfeldern. „Das Plakat“ braucht mehrere Felder je Preis, dafür `felder` erweitern.
+- **Verteilungstabelle:** vier Spalten, Felder nehmen auch Terme (`2-15`, `3/12`). Ist die Summe nicht 1, erscheint nur die Summe. E(X) und σ(X) sind Knöpfe; sie landen nie in der Tabelle selbst. Dasselbe gilt für den Binomial-Rechner; ist nach Prozent gefragt, trägt der Klick Prozent ein.
+- **Farben und Kulissen:** Das Oktoberfest hat `oktoberfest.css` und `festzelt`. Las Vegas braucht in seinen Kapiteln noch eigene Farben und eine eigene ruhige Kulisse. `oktoberfest` und `vegas` sind für die Startseite gezeichnet.
+
+## Prüfen
+
+Aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py --spiel planspiele/bude-1`, die Kapitel wie in deren `README.md`.

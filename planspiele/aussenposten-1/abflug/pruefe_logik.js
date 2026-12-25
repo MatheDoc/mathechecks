@@ -1,0 +1,38 @@
+/* Prüft die Spiellogik ohne Browser: deno run --allow-read --allow-write planspiele/aussenposten-1/abflug/pruefe_logik.js [zahlen.json]
+   Mit Dateinamen schreibt es Rohdaten und Sollwerte; pruefe_logik.py rechnet sie unabhängig nach. */
+import { lade, pruefer } from '../../kapitel-baustein/pruefe.js';
+const GEMEINSAM = '../../aussenposten-gemeinsam/', { OPS, loese, det3 } = new Function(Deno.readTextFileSync(new URL(GEMEINSAM + 'matrizen.js', import.meta.url)) + ';return Matrizen;')();
+const { Kern, P } = lade(import.meta.url, GEMEINSAM + 'matrizen.js', GEMEINSAM + 'posten.js'), { fehler, ok, textOk, schluss } = pruefer(/(^|[^\d,\u00a0/])1 (Wohnmodule|Labormodule|Solarmodule|Dockmodule|Module|Credits)|  |\.\.|\. \.|−−|\+−|[^\d]1t|\+0t/), JE = 80, roh = [], ids = {}, E1 = {}, E2 = {}, saetze = {}, spanne = {}, arten = {}; let n = 0, gewicht = 0;
+const sum = v => v.reduce((a, b) => a + b, 0), mz = (a, b) => sum(a.map((x, i) => x * b[i]));
+/* Rateregeln: welche Entscheidung sie treffen und was sie im Mittel bringen, gewichtet wie im Spiel */
+const M = (s, t) => P.mvon(s, t), allein = (s, j) => [0, 1, 2, 3].map(i => i === j ? Math.floor(Math.min(...s.RE.map((r, k) => r[j] ? s.r[k] / r[j] : Infinity))) : 0), teuerste = s => s.g.indexOf(Math.max(...s.g));
+const R1 = { 'nur das wertvollste Modul': s => allein(s, teuerste(s)), 'gleich viele von jeder Sorte': s => Array(4).fill(Math.floor(Math.min(...s.r.map((x, k) => x / sum(s.RE[k]))))), 'Vorschlag des Lageristen': s => s.vor, 'Tanks leer, ohne Dockmodule': s => M(s, 0).map(x => Math.max(0, x)), 'Tanks leer, möglichst viele Dockmodule': s => M(s, s.tmax), 'Tanks leer, möglichst wenige Dockmodule': s => M(s, s.tmin), 'Tanks leer, Mitte': s => M(s, Math.round((s.tmin + s.tmax) / 2)), 'Tanks leer, Dockmodul nach Wert je Stück': s => M(s, teuerste(s) === 3 ? s.tmax : s.tmin), 'schlechtestes Programm': s => M(s, s.tschlecht) };
+const R2 = { 'immer absagen': () => P.ABSAGE, 'bestes Programm noch einmal': s => M(s, s.topt), 'immer zusagen, notfalls gerundet': s => M(s, Math.max(s.tmin, Math.min(s.tmax, Math.round(P.wert(s.bed.t))))), 'nur auf ganze Zahlen geachtet': s => Number.isInteger(P.wert(s.bed.t)) ? M(s, P.wert(s.bed.t)).map(Math.abs) : P.ABSAGE };
+for (const st of P.ASTEROIDEN) for (const l of Kern.alleFaelle(P.FAELLE)) for (let i = 0; i < JE; i++) {
+  const s = P.ziehe(st.key, l.dock, l.wunsch, 1000 * i + 17), wo = [st.key, l.dock, l.wunsch, i].join('/'), g = P.oft(l); n++; gewicht += g;
+  /* alle Programme mit leeren Tanks: für jede denkbare Zahl von Dockmodulen das 3×3-System nach Cramer lösen, ganzzahlig und nicht negativ */
+  const L = [], A = s.RE.map(r => r.slice(0, 3)), D = det3(A), viele = Math.floor(Math.min(...s.RE.map((r, k) => s.r[k] / r[3]))); for (let t = 0; t <= viele; t++) { const v = [0, 1, 2].map(j => det3(A.map((r, k) => r.map((x, i) => i === j ? s.r[k] - s.RE[k][3] * t : x))) / D); if (v.every(x => Number.isInteger(x) && x >= 0)) L.push([...v, t]); }
+  const G = L.map(v => mz(s.g, v)), max = Math.max(...G), best = L.filter((v, k) => G[k] === max), T = L.map(v => v[3]); ok(best.length === 1 && best[0].join() === M(s, s.topt).join(), wo + ' bestes Programm'); ok(Math.min(...T) === s.tmin && Math.max(...T) === s.tmax && L.length === s.tmax - s.tmin + 1, wo + ' Bereich');
+  ok(l.dock === 'ja' ? s.topt === s.tmax : s.topt === s.tmin && (l.dock === 'muss') === s.tmin > 0, wo + ' Lage'); const w = v => P.werteProgramm(s, v).stufe; ok(w(best[0]) === 'gut' && w(M(s, s.tschlecht)) === 'daneben', wo + ' Stufen'); ['nur das wertvollste Modul', 'gleich viele von jeder Sorte', 'Vorschlag des Lageristen'].forEach(k => ok(w(R1[k](s)) === 'daneben', wo + ' ' + k));
+  L.forEach((v, k) => ok(w(v) === (G[k] === max ? 'gut' : 2 * (max - G[k]) <= max - Math.min(...G) ? 'brauchbar' : 'daneben'), wo + ' Stufe ' + v)); ok(w(best[0].map((x, k) => x + +(k === i % 4))) === 'daneben', wo + ' eins zu viel');
+  /* Kolonie: welche Programme mit leeren Tanks passen? */
+  const passt = L.filter(v => P.links(s, s.bed, v) === P.rechts(s, s.bed, v)); ok(l.wunsch === 'erfuellbar' ? passt.length === 1 && passt[0].join() === P.besteZusage(s).join() && passt[0].join() !== best[0].join() : !passt.length && P.istAbsage(P.besteZusage(s)), wo + ' Zusage'); arten[s.bed.art + ' ' + l.wunsch] = (arten[s.bed.art + ' ' + l.wunsch] || 0) + 1;
+  const q = v => P.werteZusage(s, v).stufe; ok(q(P.besteZusage(s)) === 'gut' && (l.wunsch !== 'erfuellbar' || q(P.ABSAGE) === 'daneben') && q(best[0]) === 'daneben', wo + ' Stufen Kolonie');
+  /* Rechner: Gleichungssystem */
+  const X = OPS.lgs.rechne(s.RE, s.r.map(x => [x])).L; ok(X[3] === null && [0, 1, 2].every(k => X[k].c === s.m0[k] && X[k].f.length === 1 && X[k].f[0].join() === [3, s.d[k]].join()), wo + ' Gleichungssystem');
+  const F = P.fragen(s); ok(F.length === 8 && F.reduce((a, f) => a + f.wert, 0) === 550 && [2, 4, 6].every(k => F[k].wert === 100), wo + ' Zahl der Fragen');
+  for (const f of F) { ids[f.id] = (ids[f.id] || 0) + 1; ok(f.soll.every(v => Number.isInteger(v) && v >= 0) && sum(f.soll) > 0 && (f.felder || [0]).length === f.soll.length, wo + ' ' + f.id + ' Sollwert ' + f.soll);
+    ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(f[k], wo + ' ' + f.id + ' ' + k)); ok(!/Gleichung|Matrix|Deckungsbeitrag|\$/.test(f.frage), wo + ' ' + f.id + ' Fachbegriff in der Frage');
+    [...f.bekannt.map(x => x.wert), f.soll.map(v => v + 1), f.soll.map(v => 3 * v + 9)].forEach(x => { if (!Kern.stimmt(f, x)) textOk(P.rueckmeldung(f, x), wo + ' ' + f.id); }); }
+  const bericht = (r, t) => [r.kopf, r.satz, r.wahl, r.rechnung, ...r.zeilen.flat()].forEach(x => textOk(x, wo + t));
+  for (const k in R1) { const e = P.werteProgramm(s, R1[k](s)); E1[k] = (E1[k] || 0) + g * Kern.STUFEN[e.stufe]; bericht(P.berichtProgramm(s, e), ' Bericht 1'); } [[0, 0, 0, 0], [1, 1, 1, 1], [900, 0, 0, 1]].forEach(x => bericht(P.berichtProgramm(s, P.werteProgramm(s, x)), ' Bericht 1'));
+  for (const k in R2) { const e = P.werteZusage(s, R2[k](s)); E2[k] = (E2[k] || 0) + g * Kern.STUFEN[e.stufe]; bericht(P.berichtZusage(s, e), ' Bericht 2'); } [P.besteZusage(s), [1, 1, 1, 1], s.vor, [900, 0, 0, 1]].forEach(x => bericht(P.berichtZusage(s, P.werteZusage(s, x)), ' Bericht 2'));
+  (saetze[st.key] = saetze[st.key] || new Set()).add([s.RE, s.r, s.g].join()); const u = spanne[st.key] = spanne[st.key] || { module: [], tank: [], ladung: [], t: [] }; u.module.push(sum(best[0])); u.tank.push(...s.r); u.ladung.push(max); u.t.push(s.tmax);
+  roh.push({ RE: s.RE, r: s.r, g: s.g, k: s.k, bed: P.verlangt(s.bed), best: best[0], schlecht: M(s, s.tschlecht), zusage: P.besteZusage(s), fragen: F.map(f => [f.id, f.soll, f.frage, f.weg]), wege: [P.berichtProgramm(s, P.werteProgramm(s, best[0])).rechnung, P.berichtZusage(s, P.werteZusage(s, P.ABSAGE)).rechnung] });
+}
+ok(OPS.lgs.rechne([[1, 2], [2, 4]], [[1], [3]]).fehler && OPS.lgs.rechne([[1, 2]], [[1], [3]]).fehler && JSON.stringify(loese([[2, 0, 1], [0, 4, 1]], [3, 2])) === '[{"c":1.5,"f":[[2,-0.5]]},{"c":0.5,"f":[[2,-0.25]]},null]' && JSON.stringify(loese([[1, 2, 0], [2, 4, 1]], [3, 7])) === '[{"c":3,"f":[[1,-2]]},null,{"c":1,"f":[]}]', 'Gleichungssystem allgemein');
+console.log(n, 'Partien,', fehler.length, 'Fehler'); console.log('Fragen', JSON.stringify(ids)); console.log('Bedingungen', JSON.stringify(arten));
+for (const k in spanne) console.log(k, ...Object.entries(spanne[k]).map(([x, v]) => `${x} ${Math.min(...v)} bis ${Math.max(...v)},`), saetze[k].size, 'verschiedene Zahlensätze von', n / 3);
+const mittel = E => Object.entries(E).map(([k, v]) => `${k} ${Math.round(v / gewicht)}`).join(', ');
+console.log('Bauprogramm, Punkte im Mittel (von 100):', mittel(E1)); console.log('Kolonie:', mittel(E2));
+schluss(roh);

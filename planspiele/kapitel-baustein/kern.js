@@ -40,16 +40,17 @@ const Kern = (() => {
     if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(u)) return parseFloat(u.replace(/\./g, '').replace(',', '.'));   /* 132.000 meint 132000 */
     return /^-?\d*[.,]?\d+$/.test(u) ? parseFloat(u.replace(',', '.')) : null;
   }
-  /* Term ausrechnen: + - * / ^ mit Klammern, Dezimalkomma, x als Platzhalter; „2x“ heißt 2·x. null bei ungültigem Term */
-  function rechne(text, x) {
-    const s = String(text).replace(/[\s\u00a0]/g, '').replace(/,/g, '.').replace(/[·×]/g, '*').replace(/[:÷]/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').toLowerCase();
-    if (!s || /[^0-9.+\-*/()^x]/.test(s) || (/x/.test(s) && x == null)) return null;
+  /* Term ausrechnen: + - * / ^ mit Klammern, Dezimalkomma, e (Eulersche Zahl) und ln( ), x als Platzhalter; „2x“ heißt 2·x. null bei ungültigem Term.
+     name: anderer Buchstabe für den Platzhalter, etwa t. Ein Exponent mit mehreren Faktoren braucht Klammern: e^(-0,3*5), denn e^-0,3*5 ist (e^-0,3)·5. */
+  function rechne(text, x, name = 'x') {
+    const s = String(text).replace(/[\s\u00a0]/g, '').replace(/,/g, '.').replace(/[·×]/g, '*').replace(/[:÷]/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').toLowerCase().replace(/ln/g, 'L').split(name).join('X');
+    if (!s || /[^0-9.+\-*/()^XeL]/.test(s) || (/X/.test(s) && x == null)) return null;
     let i = 0;
-    const basis = () => { if (s[i] === '(') { i++; const v = summe(); if (s[i] !== ')') throw 0; i++; return v; } if (s[i] === 'x') { i++; return x; }
+    const basis = () => { if (s[i] === '(') { i++; const v = summe(); if (s[i] !== ')') throw 0; i++; return v; } if (s[i] === 'X') { i++; return x; } if (s[i] === 'e') { i++; return Math.E; } if (s[i] === 'L') { i++; if (s[i] !== '(') throw 0; return Math.log(basis()); }
       const m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
     const potenz = () => { const b = basis(); if (s[i] !== '^') return b; i++; let v = 1; if (s[i] === '-') { i++; v = -1; } return Math.pow(b, v * potenz()); };
     const vz = () => s[i] === '-' ? (i++, -vz()) : s[i] === '+' ? (i++, vz()) : potenz();
-    const produkt = () => { let v = vz(); for (;;) { if (s[i] === '*') { i++; v *= vz(); } else if (s[i] === '/') { i++; v /= vz(); } else if (s[i] === '(' || s[i] === 'x') v *= potenz(); else return v; } };
+    const produkt = () => { let v = vz(); for (;;) { if (s[i] === '*') { i++; v *= vz(); } else if (s[i] === '/') { i++; v /= vz(); } else if (/[(XeL]/.test(s[i] || '')) v *= potenz(); else return v; } };
     const summe = () => { let v = produkt(); while (s[i] === '+' || s[i] === '-') { const op = s[i++], w = produkt(); v = op === '+' ? v + w : v - w; } return v; };
     try { const v = summe(); return i === s.length && isFinite(v) ? v : null; } catch (e) { return null; }
   }

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Bude</title>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../bude-gemeinsam/bude.css">
+</head>
+<body>
+<script src="../../assets/js/spielstand.js"></script>
+<script src="../kasse.js"></script>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/leute.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
+<script src="../kapitel-baustein/spiel.js"></script>
+<script src="plan.js"></script>
+<script src="../bude-gemeinsam/bilder.js"></script>
+<script>
+'use strict';
+(() => {
+  const { schulhof, oktoberfest, vegas, karte } = BudeBilder;
+  SPIEL.startseite({
+    /* von oben nach unten: Schulfest mit der Bude, Oktoberfest, Las Vegas */
+    lang: true, kulisse(c, W, H, t, { boden, links, stufen: [s1, s2, s3] }) {
+      const y2 = Math.round(s2.y - 24), y3 = Math.round(s3.y - 24), teil = (y, h, male) => { c.save(); c.beginPath(); c.rect(0, y, W, h); c.clip(); c.translate(0, y); male(h); c.restore(); }, frei = (s, y) => ({ ...s.frei, y: s.frei.y - y });
+      teil(0, y2, h => schulhof(c, W, h, t, { G: Math.round(boden), x: links, frei: s1.frei })); teil(y2, y3 - y2, h => oktoberfest(c, W, h, t, frei(s2, y2))); teil(y3, H - y3, h => vegas(c, W, h, t, frei(s3, y3)));
+    },
+    bilder: Object.fromEntries(['erbe', 'plakat', 'abendshow', 'sendung', 'gezinkt', 'kleingedruckt'].map(k => [k, karte(k)])),
+  });
+})();
+</script>
+</body>
+</html>

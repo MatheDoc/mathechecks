@@ -1,5 +1,5 @@
 'use strict';
-/* Stufen und Kapitel von Velotec, Spiel 2 (docs/plattform/velotec-kapitelplan.md). Noch ist kein Kapitel gebaut, alle sind mit folgt: true nur angekündigt.
+/* Stufen und Kapitel von Velotec, Spiel 2 (docs/plattform/velotec-kapitelplan.md). Kapitel mit folgt: true sind nur angekündigt.
    Der key eines Kapitels ist zugleich sein Ordner und ändert sich nie, sobald es gebaut ist: Daran hängt der gespeicherte Stand. */
 const PLZ = n => 'analysis__produktlebenszyklus__0' + n, MGG = n => 'analysis__marktgleichgewicht-grundlagen__0' + n, MGV = n => 'analysis__marktgleichgewicht-vertiefung__0' + n;
 const SPIEL = Spiel({
@@ -7,7 +7,7 @@ const SPIEL = Spiel({
   text: 'Aus der kleinen Werkstatt ist ein Konzern geworden. Velotec liefert Fahrradanhänger und Helme in die ganze Welt, und du sitzt in der Zentrale. Was du hier entscheidest, geht in Serie.',
   stufen: [
     { name: 'Fabrik', thema: 'Neue Modelle kommen, alte laufen aus.', kapitel: [
-      { key: 'ansturm', title: 'Der Ansturm', kurz: 'Der Absatz zieht an. Wann braucht die Linie eine Sonderschicht?', checks: [PLZ(1), PLZ(2), PLZ(3)], folgt: true },
+      { key: 'ansturm', title: 'Der Hype', kurz: 'Der Absatz zieht an. Wann braucht die Linie eine Sonderschicht?', checks: [PLZ(1), PLZ(2), PLZ(3)] },
       { key: 'auflage', title: 'Die letzte Auflage', kurz: 'Ein Zulieferer steigt aus. Wie viele Kupplungen brauchst du noch?', checks: [PLZ(4), PLZ(5)], folgt: true },
     ] },
     { name: 'Konzern', thema: 'Angebot und Nachfrage bestimmen, was ein Helm kostet.', kapitel: [

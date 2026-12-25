@@ -1,20 +1,32 @@
 <!DOCTYPE html><meta charset="utf-8"><body><script>
 /* Spielt in einem Rahmen von 1366 × 768 ganze Partien durch und misst jeden Bildschirm. Aufruf durch pruefe_bild.py. */
-const Q = new URLSearchParams(location.search), kapitel = Q.get('kapitel'), [teil, teile] = [+Q.get('teil') || 0, +Q.get('teile') || 1], R = { partien: 0, bilder: 0, max: 0, breit: [], hoch: [], text: [], fehler: [], punkte: {} };
+const Q = new URLSearchParams(location.search), kapitel = Q.get('kapitel'), [teil, teile] = [+Q.get('teil') || 0, +Q.get('teile') || 1], R = { partien: 0, bilder: 0, luecken: 0, max: 0, breit: [], hoch: [], text: [], fehler: [], punkte: {} };
 const warte = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   try {
     const f = document.createElement('iframe'); f.style.cssText = 'width:1366px;height:768px;border:0'; f.src = `/${kapitel}/index.html?fast&frei`; const da = new Promise(r => { f.onload = r; }); document.body.append(f); await da;
     const w = f.contentWindow, d = f.contentDocument; w.onerror = m => { R.fehler.push(String(m)); }; w.localStorage.clear();
     for (let i = 0; i < 200 && !(w.MathJax && w.MathJax.typesetPromise); i++) await warte(50); await w.MathJax.startup.promise;
-    const K = w.eval('Kapitel'), Kern = w.eval('Kern'), setze = () => w.MathJax.typesetPromise();
+    const K = w.eval('Kapitel'), Kern = w.eval('Kern'), setze = () => w.MathJax.startup.promise;   /* kapitel.js reiht dort jeden Satz ein */
     const klick = async x => { const e = d.querySelector(x); if (!e) throw new Error('fehlt: ' + x); e.click(); await setze(); };
     const trage = v => Kern.liste(v).forEach((x, j) => { const e = d.getElementById('ein-' + j); e.value = String(x).replace('.', ','); e.dispatchEvent(new w.Event('input', { bubbles: true })); });
     /* Rechner mit gemerkten Ergebnissen füllen, danach sind alle folgenden Bildschirme am höchsten */
     const fuelle = () => { const e = d.getElementById('r-t'); if (!e) return; for (const x of ['12345*6', '(80-65,5)*1200', '98765,4/3']) { e.value = x; e.dispatchEvent(new w.Event('input', { bubbles: true })); e.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }
-      const tippe = q => { const b = d.querySelector(q); if (b) b.click(); return !!b; }; if (!tippe('.chip[data-k=RZ]')) return; tippe('.chip[data-k=ZE]'); tippe('[data-act=mrlos]');
+      const tippe = q => { const b = d.querySelector(q); if (b) b.click(); return !!b; };
+      if (d.querySelector('[data-act=mrop][data-k=lgs]')) {   /* Rechner mit Gleichungssystem: RE | r, danach zwei Produkte mit einer 4er-Spalte */
+        tippe('[data-act=mrop][data-k=lgs]'); tippe('.chip[data-k=RE]'); tippe('.chip[data-k=r]'); miss('Gleichungssystem'); tippe('[data-act=mrlos]'); miss('Gleichungssystem gelöst'); if (!d.querySelector('.lgs')) R.fehler.push('Lösung des Gleichungssystems nicht zu sehen'); tippe('[data-act=mrop][data-k=mal]'); tippe('[data-act=mrleer]');
+        for (const k of ['k', 'RE']) { tippe(`.chip[data-k=${k}]`); tippe('.chip[data-k=v4]'); [123, 456, 78, 910].forEach((v, j) => { const f = d.getElementById('vb-' + j); f.value = v; f.dispatchEvent(new w.Event('input', { bubbles: true })); }); miss('4er-Spalte'); tippe('[data-act=mrlos]'); } if (d.querySelectorAll('.erg .wert').length !== 3) R.fehler.push('Matrizenrechner nicht gefüllt'); return; }
+      if (!tippe('.chip[data-k=RZ]')) return;
+      if (d.querySelector('[data-act=mrop][data-k=inv]')) {   /* Rechner mit Inverser: RZ⁻¹, RZ⁻¹·RE, davon ein Vielfaches */
+        tippe('[data-act=mrop][data-k=inv]'); tippe('[data-act=mrlos]'); miss('Inverse'); tippe('[data-act=mrop][data-k=mal]'); tippe('[data-act=mrleer]'); tippe('.wert[data-act=mr]'); tippe('.chip[data-k=RE]'); miss('Inverse mal'); tippe('[data-act=mrlos]'); miss('Inverse mal, Ergebnis'); const L = d.querySelectorAll('.wert[data-act=mr]'); L[L.length - 1].click(); tippe('.chip[data-k=v2]');
+        [1234, 5678].forEach((v, j) => { const f = d.getElementById('vb-' + j); f.value = v; f.dispatchEvent(new w.Event('input', { bubbles: true })); }); tippe('[data-act=mrlos]'); if (d.querySelectorAll('.wert[data-act=mr]').length !== 3) R.fehler.push('Matrizenrechner nicht gefüllt'); return; }
+      tippe('.chip[data-k=ZE]'); tippe('[data-act=mrlos]');
       for (const k of ['.wert[data-act=mr]', '.chip[data-k=ZE]']) { tippe(k); tippe('.chip[data-k=v2]'); [1234, 5678].forEach((v, j) => { const f = d.getElementById('vb-' + j); f.value = v; f.dispatchEvent(new w.Event('input', { bubbles: true })); }); tippe('[data-act=mrlos]'); }
       if (d.querySelectorAll('.wert[data-act=mr]').length !== 3) R.fehler.push('Matrizenrechner nicht gefüllt'); };
+    /* Frage nach einer verlorenen Matrixspalte (q.luecke): Bis zur Lösung steht dort überall „?“, und der Matrizenrechner rechnet nicht mit der Matrix. Danach ist sie vollständig. */
+    const lueckig = (n, q, offen) => { const zellen = M => [...M.querySelectorAll('b')].map(b => b.textContent), soll = K.S.s.ZE.flatMap(r => r.map((x, j) => offen && j === q.luecke ? '?' : String(x))).join(), falsch = [...d.querySelectorAll('.mats [data-k=ZE] .mat, .slot .mat')].some(M => zellen(M).join() !== soll);
+      if (falsch) R.fehler.push(`${n}: Spalte ${offen ? 'vor der Lösung sichtbar' : 'fehlt noch'}`); };
+    const versuche = (n, q) => { for (const x of ['.chip[data-k=ZE]', '.chip[data-k=v2]', '[data-act=mrlos]']) d.querySelector(x).click(); lueckig(n, q, true); if (d.querySelector('.wert[data-act=mr]') || !/fehlt noch eine Spalte/.test(d.getElementById('mr').textContent)) R.fehler.push(n + ': Rechner rechnet mit der Lücke'); miss(n + ' Lücke im Rechner'); d.querySelector('[data-act=mrleer]').click(); };
     const miss = n => { const h = d.documentElement.scrollHeight, raus = (e, um) => Math.round(e.getBoundingClientRect().right - um.getBoundingClientRect().right); R.bilder++; R.max = Math.max(R.max, h); if (h > 768) R.hoch.push(n + ': ' + h);
       /* nichts ragt seitlich heraus: Seite, Karten, Formeln und Tabellen */
       if (d.documentElement.scrollWidth > 1366) R.breit.push(n); d.querySelectorAll('.panel').forEach(p => { if (p.scrollWidth > p.clientWidth) R.breit.push(n + ': Karte ' + (p.scrollWidth - p.clientWidth)); });
@@ -26,10 +38,11 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       const gut = i < N / 2, fall = faelle[i % faelle.length], key = auswahl[(i + (gut ? 0 : 1)) % 3].key, name = [key, ...Object.values(fall), i + 1, gut ? 'gut' : 'schlecht'].join('/'); let voll = false; K.start(key, i + 1, fall); K.render(); await setze();
       for (;;) {
         const { typ, was, e } = K.schritt, n = `${name} ${typ} ${was ?? ''}`, S = K.S;
+        if (was === 0 && S.F[0].luecke != null) { R.luecken++; lueckig(n + ' Meldung', S.F[0], true); }
         if (d.querySelector('[data-act=gelesen]')) { miss(n + ' Meldung'); await klick('[data-act=gelesen]'); }
-        if (typ === 'frage') { const q = K.frageJetzt(), runde = Kern.liste(q.soll).map(x => Math.round(x * 100) / 100); miss(n); if (gut && !voll) { voll = true; fuelle(); miss(n + ' Rechner voll'); }
-          if (gut) { trage(runde); await klick('[data-act=antwort]'); const x = d.querySelector('details'); if (!x) throw new Error(n + ' nicht angenommen: ' + runde); x.open = true; }
-          else { trage(runde.map((x, j) => j ? x : x * 2 + 9)); await klick('[data-act=antwort]'); if (!d.querySelector('.kasten.falsch')) throw new Error(n + ' falsche Antwort ohne Rückmeldung'); miss(n + ' falsch'); await klick('[data-act=kauf]'); } }
+        if (typ === 'frage') { const q = K.frageJetzt(), runde = Kern.liste(q.soll).map(x => Math.round(x * 100) / 100); miss(n); const lk = q.luecke != null; if (lk) { lueckig(n, q, true); versuche(n, q); } if (gut && !voll && !lk && d.getElementById('r-t')) { voll = true; fuelle(); miss(n + ' Rechner voll'); }
+          if (gut) { trage(runde); await klick('[data-act=antwort]'); const x = d.querySelector('details'); if (!x) throw new Error(n + ' nicht angenommen: ' + runde); x.open = true; if (lk) lueckig(n + ' gelöst', q, false); }
+          else { trage(runde.map((x, j) => j ? x : x * 2 + 9)); await klick('[data-act=antwort]'); if (!d.querySelector('.kasten.falsch')) throw new Error(n + ' falsche Antwort ohne Rückmeldung'); miss(n + ' falsch'); if (lk) lueckig(n + ' falsch', q, true); await klick('[data-act=kauf]'); if (lk) lueckig(n + ' gekauft', q, false); } }
         if (typ === 'entscheidung') { miss(n); trage(e[gut ? 'beste' : 'schlecht'](S.s)); await klick('[data-act=los]'); continue; }
         if (typ === 'bilanz') { miss(n); const p = d.getElementById('ergebnis').textContent; R.punkte[p] = (R.punkte[p] || 0) + 1; break; }
         miss(n + ' fertig'); await klick('#weiter');

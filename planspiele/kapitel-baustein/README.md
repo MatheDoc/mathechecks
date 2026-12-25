@@ -1,6 +1,6 @@
 # Baustein für Planspiel-Kapitel
 
-Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen sechs Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, zwei als Prototypen ohne Planspiel.
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, eins in `velotec-2/`, vier in `aussenposten-1/`, zwei in `bude-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
 
 | Kapitel | Ansehen für |
 |---|---|
@@ -8,10 +8,16 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `planspiele/velotec-1/patent/` | Entscheidung mit Rat, der in die Irre führt, Figuren und Diagramm nebeneinander im Lauf, Gegenrechnung in Python |
 | `planspiele/velotec-1/lehrjahr/` | nur Ablesen: großes Diagramm ohne Terme, Prüfung der Ablesbarkeit, Wechsel des Diagramms im Kapitel |
 | `planspiele/velotec-1/eigenbau/` | Funktionen mit Parameter: Kurvenschar, K(x) mit eingesetztem Parameter in den Rechner, mehrere neue Lagen nacheinander |
-| `docs/prototypen/bude-abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
-| `docs/prototypen/aussenposten-funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`) |
+| `planspiele/velotec-2/ansturm/` | Funktionen der Zeit: Diagramm mit negativen Werten, erst nur Ablesen, dann Terme mit $e$, Taschenrechner mit t |
+| `planspiele/bude-1/abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
+| `planspiele/aussenposten-1/funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`), Matrizenrechner, Matrix mit fehlender Spalte |
+| `planspiele/aussenposten-1/tonne/` | Umschlag und Preisachse im Lauf, Antworten mit Minuszeichen, Matrizenrechner mit Zeilen, Plus und Minus, Notizen, die nach dem Ereignis veralten |
+| `planspiele/aussenposten-1/strandgut/` | Entscheidung mit zwei Feldern, von denen eins 0 bleibt, Inverse mit Brüchen, Matrizen wechseln mit dem Ereignis |
+| `planspiele/aussenposten-1/abflug/` | Entscheidung mit vier Feldern und einem zweiten Knopf („Absagen“) über `aktionen`, Gleichungssystem im Matrizenrechner, ein Lauf für zwei Entscheidungen |
+| `planspiele/bude-1/erbe/` | eigener Rechner mit `rechenfeld` und `wertknopf` (Verteilungstabelle), der erst nach dem Ereignis dazukommt, Zufall Spiel für Spiel im Lauf |
+| `docs/prototypen/aussenposten-funksprueche/` | dasselbe Kapitel als Prototyp, vor dem Umzug ins Spiel |
 
-Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`).
+Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
@@ -184,7 +190,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Bericht:** `kopf`, `wahl` (deine Entscheidung), `satz` (Szenario), `titel`, `spalten`, `zeilen`, `rechnung`. Der letzte Eintrag jeder Zeile ist ihre Klasse: `deine`, `sgut`, `sschlecht` oder `''`.
 
-**Taschenrechner und Zwischenergebnisse:** `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
+**Taschenrechner und Zwischenergebnisse:** Er kennt Grundrechenarten, `^`, Klammern, `e` und `ln( )`; ein Exponent mit mehreren Faktoren braucht Klammern (`e^(-0,3*5)`). Der Platzhalter heißt x, mit der Angabe `variable: 't'` in `Kapitel.starte` anders. `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
 
 **Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
 
@@ -214,11 +220,11 @@ Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt 
 ## Prüfen
 
 - **Logik:** `pruefe_logik.js` im Kapitel lädt mit `lade(import.meta.url)` aus `pruefe.js` den Kern und die eigene Logik (weitere Skripte als zusätzliche Angaben), Vorlage in den Prototypen. Aufruf: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json`. Die Sollwerte danach in Python gegenrechnen.
-- **Oberfläche**, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py [ordner …]`, etwa `planspiele/velotec-1/patent`. Spielt jeden Fall mindestens zweimal, einmal alles richtig (ab der ersten Frage mit gefüllten Rechnern), einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Ohne Ordner laufen alle Kapitel. Jedes ist auf drei Aufträge verteilt, höchstens drei Fenster sind zugleich offen.
+- **Oberfläche**, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py [ordner …]`, etwa `planspiele/velotec-1/patent`. Spielt jeden Fall mindestens zweimal, einmal alles richtig (ab der ersten Frage mit gefüllten Rechnern), einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Hat eine Frage das Merkmal `luecke` (Nummer einer Spalte von $ZE$, die im Rechner fehlt), wird auch gemeldet, wenn die Spalte vor der Lösung zu sehen ist. Ohne Ordner laufen alle Kapitel. Jedes ist auf drei Aufträge verteilt, höchstens drei Fenster sind zugleich offen.
 - **Rahmen:** `python planspiele/kapitel-baustein/pruefe_bild.py --spiel planspiele/velotec-1` prüft Startseite (leer, teilweise, abgeschlossen, im Minus), Schlösser, Umleitung, Punktestand, Wiederholungen, Links und dass jede Bilanz genau eine Zeile ergibt. Dauert etwa 20 Sekunden.
 - **Aufnahmen:** `python planspiele/kapitel-baustein/pruefe_bild.py --bilder ziel ordner`
 - **Einzelne Stelle:** `index.html?seed=7&wahl=<key>&<merkmal>=<wert>#schritt=5`. Merkmale sind die Namen aus `FAELLE`. Schritte zählen ab 0, eine Entscheidung und ihr Lauf sind je einer. `&fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht, `&gelesen` überspringt die Meldung.
 
 ## Noch nicht enthalten
 
-Bude, Deadstock, Außenposten und das alte Velotec laufen noch ohne den Baustein.
+Bude, Deadstock und das alte Velotec laufen noch ohne den Baustein.

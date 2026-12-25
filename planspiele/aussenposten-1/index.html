@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Außenposten</title>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../aussenposten-gemeinsam/aussenposten.css">
+</head>
+<body>
+<script src="../../assets/js/spielstand.js"></script>
+<script src="../kasse.js"></script>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/leute.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
+<script src="../kapitel-baustein/spiel.js"></script>
+<script src="plan.js"></script>
+<script src="../aussenposten-gemeinsam/bilder.js"></script>
+<script>
+'use strict';
+(() => {
+  const { mond, guertel, karte } = PostenBilder;
+  SPIEL.startseite({
+    /* oben der Mond mit der Werft, ab der zweiten Stufe der Asteroidengürtel */
+    lang: true, kulisse(c, W, H, t, { boden, links, stufen: [, { y, frei }] }) {
+      const unten = Math.round(y - 30); mond(c, W, unten, t, { G: Math.round(boden), x: Math.round(Math.max(links, Math.min(W - 640, links + 40))) });
+      c.save(); c.translate(0, unten); guertel(c, W, H - unten, t, { ...frei, y: frei.y - unten }); c.restore();
+    },
+    bilder: Object.fromEntries(['funksprueche', 'tonne', 'strandgut', 'abflug'].map(k => [k, karte(k)])),
+  });
+})();
+</script>
+</body>
+</html>

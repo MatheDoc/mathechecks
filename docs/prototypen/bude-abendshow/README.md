@@ -1,5 +1,7 @@
 # Prototyp: Die Abendshow (Bude, Stufe Oktoberfest)
 
+**Am 2026-12-25 ins Spiel umgezogen:** `planspiele/bude-1/abendshow/`. Änderungen nur noch dort; dieser Stand bleibt als Beleg.
+
 Zweites Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-22. Dort stehen die allgemeinen Regeln (Ablauf, Punkte, Hilfen), hier nur der Prototyp. Läuft auf dem gemeinsamen Baustein `../../../planspiele/kapitel-baustein/` (Aufbau, Angaben und Prüfen in dessen README). `index.html` per Doppelklick öffnen. Nicht mit `planspiele/bude/` verbunden, dort ist nichts geändert. Hintergrund der Entscheidungen: `AUFTRAG.md`.
 
 ## Ablauf

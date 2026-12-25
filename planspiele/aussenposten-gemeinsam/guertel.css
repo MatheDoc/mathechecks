@@ -1,0 +1,7 @@
+/* Farben der Stufe Asteroidengürtel: Violett und Rost. Nach aussenposten.css laden. */
+:root { --bg: #0d0812; --panel: rgba(33,19,34,.95); --panel-hi: #43263a; --border: rgba(240,190,170,.2); --tief: #140a16;
+  --text: #fbf3ee; --body: #e0cfcb; --dim: #b39a9c; --akzent: #ffa63d; --rand: rgba(255,205,180,.38); --kopf: #6b3a45;
+  --blase: #f8ece4; --blase-text: #24141c; --blase-wer: #94492f; }
+.goz .pf { stroke: #a87c7c; } .goz .kn rect { fill: #43263a; stroke: rgba(240,190,170,.45); }
+.chip, .slot, .ops button { border-color: rgba(240,190,170,.35); } .slot.voll { border-color: rgba(240,190,170,.2); }
+.hero h1 { text-shadow: 0 0 26px rgba(235,130,80,.4); }

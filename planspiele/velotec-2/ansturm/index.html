@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Global Player</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
+<link rel="stylesheet" href="../velotec-2.css">
+<style>
+  .buero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.32fr) minmax(0, 1.25fr); }
+  .antwort { margin-left: 0; } input.gross { width: 112px; }   /* die lange Einheit und der Knopf passen so in eine Zeile */
+  .notiz li { margin-bottom: 3px; } .stack > * + * { margin-top: 11px; }
+  .akte mjx-container { font-size: 94% !important; }
+  .gz { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr) auto); gap: 4px; align-items: center; margin-top: 4px; font-size: 14px; } .gz input.ko { padding: 6px 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../velotec-gemeinsam/kosten.js"></script>
+<script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
+<script src="../bilder.js"></script>
+<script src="../zyklus.js"></script>
+<script src="../zeitbild.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Ansturm, { zahl, eur, tz, ganz } = Kern, { MODELLE, je, nach } = P, { set, fit } = K, { anhaenger, markiert, LEUTE } = VeloBilder, { fabrik, karte } = VeloBilder2;
+  const F = { ...K.farben(), kurve: '#5fd6ea', gitter: 'rgba(170,215,255,.12)', achse: 'rgba(220,238,255,.65)', grund: 'rgba(5,12,22,.92)' };
+  const { achsen, kurve, ablesen, rechnerkarte, rechner, uebernimm } = Zeitbild(F);
+
+  /* ================= Links Lage, rechts Diagramm und Rechner ================= */
+  /* Eine neue Lage gilt links und rechts erst, wenn ihre Meldung gelesen ist */
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('linie') ? 2 : da(3) ? 1 : 0;
+  function links(s) {
+    const f = phase(), { name } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
+    const lage = f === 0 ? h('Das Trendblatt', `Der ${name} kommt weltweit in die Läden. Die Trendforscherin hat vorausgesagt, wie sich der Absatz ändert. Mehr als diesen Graphen gibt es noch nicht.`)
+      : f === 1 ? h('Die neue Prognose', `Seit dem Video ist das Trendblatt überholt. Jetzt gilt die Prognose des Controllings für den ${name}.`)
+      : h('Das weltweite Programm', `Die Großkundin zahlt einmalig ${H(eur(s.B))}, wenn die Linie ${H(`ab dem Programmstart ${nach(s.tP)}`)} jeden Monat den ganzen Absatz schafft. Ein Ausbau ist bis dahin fertig.`);
+    const akte = f === 0 ? `$t$: Monate seit dem Verkaufsstart<br>$a(t)$: Absatz in Stück pro Monat<br>$a'(t)$: Änderungsrate des Absatzes<br><span class="small dim">Bekannt ist nur der Graph von $a'$.</span>`
+      : `Absatz in Stück pro Monat:<br>$a(t)=${s.g.tex(0)}$<br>$a'(t)=${s.g.tex(1)}$<br>$a^{\\prime\\prime}(t)=${s.g.tex(2)}$<br><span class="small dim">$t$: Monate seit dem Verkaufsstart</span>${f === 2 ? `<br>Linie heute: ${je(s.K0)}<br>Ausbau: ${eur(s.rate)} je Stück pro Monat mehr` : ''}`;
+    return `<div class="panel">${lage}</div><div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">${akte}</div></div>
+      <div class="panel">${K.notizblock(K.S.notiz.filter(q => !f === !q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === Kern.GROSS })))}</div>`;
+  }
+  const KNOPF = [['ka', 'a(t)', 'Absatz'], ['ka1', 'a′(t)', 'erste Ableitung'], ['ka2', 'a″(t)', 'zweite Ableitung']];
+  function rechts() {
+    const f = phase();
+    return `<div class="panel"><h3 style="text-transform:none;letter-spacing:.02em">${f ? 'Absatz a, neue Prognose' : 'Änderungsrate des Absatzes a′'}</h3><canvas id="bild" class="bild" style="height:${f ? 280 : 360}px;margin-top:8px"></canvas></div>
+      ${f ? rechnerkarte(`<span class="row" style="gap:6px">${KNOPF.map(([k, t, n]) => `<button class="btn ghost klein" data-act="${k}" title="${n}: Term in den Rechner übernehmen">${t}</button>`).join('')}</span>`) : ''}`;
+  }
+  const spanne = (h, xM) => { let lo = 0, hi = 0; for (let i = 0; i <= 200; i++) { const y = h(xM * i / 200); lo = Math.min(lo, y); hi = Math.max(hi, y); } return { xM, lo: lo && 1.12 * lo, hi: 1.1 * hi }; };
+  function maleBild() {
+    const c = K.el('bild'), x = fit(c), { s } = K.S, W = c.clientWidth, H = c.clientHeight, f = phase(), h = f ? t => s.g.a(t) : t => s.f.a1(t), xM = f ? s.xM2 : s.xM, name = f ? 'a(t)' : 'a′(t)';
+    const A = achsen(x, W, H, { ...spanne(h, xM), name: f ? 'a(t) in Stück pro Monat' : 'a′(t)' }); kurve(x, A, h, xM, F.kurve); ablesen(x, A, W, H, h, name, F.kurve);
+  }
+  const meldung = (was, s) => was === 3 ? P.video(s) : was === 'linie' ? P.angebot(s) : null;
+
+  /* ---------- Beide Läufe: links wächst die Absatzkurve Monat für Monat, rechts der Anhänger ---------- */
+  function verlauf(x, A, h, t, col) {
+    x.beginPath(); x.moveTo(A.X(0), A.Y(0)); for (let i = 0; i <= 120; i++) x.lineTo(A.X(t * i / 120), A.Y(h(t * i / 120))); x.lineTo(A.X(t), A.Y(0)); x.closePath(); x.fillStyle = col + '22'; x.fill();
+    x.strokeStyle = col; x.lineWidth = 2.5; x.beginPath(); for (let i = 0; i <= 120; i++) x.lineTo(A.X(t * i / 120), A.Y(h(t * i / 120))); x.stroke(); x.fillStyle = F.text; x.beginPath(); x.arc(A.X(t), A.Y(h(t)), 5, 0, 7); x.fill();
+  }
+  const schild = (x, text, px, py, col, W) => { x.font = '600 13px system-ui'; const b = x.measureText(text).width + 12, l = Math.max(58, Math.min(W - b - 14, px - b / 2)); x.fillStyle = F.grund; x.fillRect(l, py - 14, b, 19); x.fillStyle = col; x.textAlign = 'left'; x.fillText(text, l + 6, py); };
+  const senkrecht = (x, A, H, t, col) => { x.strokeStyle = col; x.lineWidth = 2; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(A.X(t), A.T); x.lineTo(A.X(t), H - A.B); x.stroke(); x.setLineDash([]); };
+  const wagen = (x, mx, H, s, col, text) => { if (col) markiert(x, mx, H - 48, 2.5, s.modell.key, col); else anhaenger(x, mx, H - 48, 2.5, s.modell.key, 0); x.font = '600 15px system-ui'; x.textAlign = 'center'; x.fillStyle = col || F.dim; x.fillText(text, mx, H - 14); };
+
+  function laufSchicht(s, e) {
+    const { f } = s, xM = Math.max(s.xM, Math.ceil(e.v + 1)), col = e.stufe === 'gut' ? F.gain : e.stufe === 'brauchbar' ? F.akzent : F.loss, h = t => f.a(t);
+    return { zaehler: ['Monate seit dem Verkaufsstart', 'Absatz in Stück pro Monat', 'Deine Sonderschicht', 'Anteil am höchsten Absatz'], warten: 'Der Verkauf läuft an, und zum ersten Mal siehst du den Absatz selbst. Der gelbe Streifen ist deine Sonderschicht. Trifft sie die Spitze?', hoehe: 212, dauer: 6, titel: 'Der Verkaufsstart', bericht: P.berichtSchicht(s, e), male(u, x, W, H) {
+      const t = xM * u, B = Math.round(W * .68), dort = t >= e.v, A = achsen(x, B, H, { ...spanne(h, xM), name: 'Stück pro Monat', ny: 4 });
+      set('z1', zahl(t, 1)); set('z2', zahl(h(t), 0)); set('z3', Math.abs(t - e.v) < .5 && u < 1 ? 'läuft' : dort ? 'vorbei' : 'steht bevor'); set('z4', dort ? zahl(100 * e.anteil, 0) + Kern.NB + '%' : '…', dort ? e.stufe === 'gut' ? 'gain' : e.stufe === 'daneben' ? 'loss' : '' : '');
+      const l = Math.max(0, e.v - .5); x.fillStyle = 'rgba(255,210,74,.2)'; x.fillRect(A.X(l), A.T, A.X(Math.min(xM, e.v + .5)) - A.X(l), H - A.B - A.T); verlauf(x, A, h, t, F.kurve);
+      if (dort) { x.fillStyle = col; x.beginPath(); x.arc(A.X(e.v), A.Y(e.a), 7, 0, 7); x.fill(); }
+      if (u >= 1 && e.stufe !== 'gut') { senkrecht(x, A, H, f.tH, F.gain); schild(x, 'höchster Absatz', A.X(f.tH), H - 34, F.gain, B); }
+      wagen(x, B + (W - B) / 2, H, s, u >= 1 ? col : '', u >= 1 ? { gut: 'Volltreffer', brauchbar: 'Fast an der Spitze', daneben: 'Spitze verpasst' }[e.stufe] : dort ? 'Die Sonderschicht ist gelaufen' : 'Wann kommt die Spitze?');
+    } };
+  }
+  function laufLinie(s, e) {
+    const { g, tP, K0 } = s, xM = s.xM2, h = t => g.a(t), hi = 1.1 * Math.max(s.hoch, Math.min(e.v, 1.5 * s.hoch)); let platzt = null; if (!e.ok) for (let t = tP; t <= xM; t += .01) if (h(t) > e.v) { platzt = t; break; }
+    return { zaehler: ['Monate seit dem Verkaufsstart', 'Absatz in Stück pro Monat', 'Die Linie schafft', 'Programm der Großkundin'], warten: 'Bis zum Programmstart helfen Sonderschichten aus. Danach muss die Linie allein mit dem Absatz mithalten, Monat für Monat …', hoehe: 212, dauer: 6, titel: 'Das Programm läuft', bericht: P.berichtLinie(s, e), male(u, x, W, H) {
+      const t = xM * u, B = Math.round(W * .68), im = t >= tP, raus = platzt != null && t >= platzt, A = achsen(x, B, H, { xM, lo: 0, hi, name: 'Stück pro Monat', ny: 4 }), stand = raus ? 'loss' : im ? 'gain' : '';
+      set('z1', zahl(t, 1)); set('z2', zahl(h(t), 0), raus && h(t) > e.v ? 'loss' : ''); set('z3', zahl(im ? e.v : K0, 0)); set('z4', raus ? 'geplatzt' : u >= 1 ? 'geschafft' : im ? 'läuft' : `beginnt ${nach(tP)}`, stand);
+      x.fillStyle = 'rgba(255,210,74,.1)'; x.fillRect(A.X(tP), A.T, A.X(xM) - A.X(tP), H - A.B - A.T); verlauf(x, A, h, t, F.kurve);
+      x.save(); x.beginPath(); x.rect(A.L, A.T, B - A.L - A.R, H - A.B - A.T); x.clip();
+      if (raus) { x.fillStyle = F.loss + '99'; x.beginPath(); x.moveTo(A.X(platzt), A.Y(e.v)); for (let i = 0; i <= 100; i++) { const q = platzt + (t - platzt) * i / 100; x.lineTo(A.X(q), A.Y(Math.max(e.v, h(q)))); } x.lineTo(A.X(t), A.Y(e.v)); x.fill(); }
+      x.strokeStyle = F.akzent; x.lineWidth = 2.5; x.beginPath(); x.moveTo(A.X(0), A.Y(K0)); x.lineTo(A.X(tP), A.Y(K0)); x.lineTo(A.X(tP), A.Y(e.v)); x.lineTo(A.X(xM), A.Y(e.v)); x.stroke(); x.restore();
+      schild(x, 'Programmstart', A.X(tP), H - 34, F.akzent, B); schild(x, `Linie: ${zahl(e.v, 0)}`, B - 70, Math.max(16, A.Y(e.v) - 8), F.akzent, B);
+      wagen(x, B + (W - B) / 2, H, s, u >= 1 ? e.ok ? F.gain : F.loss : '', u >= 1 ? e.ok ? 'Die Großkundin zahlt' : 'Kein Geld von der Großkundin' : 'Hält die Linie mit?');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const schicht = {
+    id: 'schicht', werte: (s, [v]) => P.werteSchicht(s, v), lauf: laufSchicht, beste: s => Math.round(s.f.tH * 10) / 10, schlecht: s => Math.round(s.f.tW1 * 10) / 10,
+    stelle: s => ({ rede: ['werk', `Die Zentrale genehmigt mir genau eine Sonderschicht. Die brauche ich, wenn der ${s.modell.name} am besten läuft.${s.start === 'delle' ? ' Der Start wird zäh, sagt der Vertrieb, aber später verkaufen wir weit mehr als am Anfang.' : ''} Wann soll sie laufen?`],
+      auftrag: 'Zu welchem Zeitpunkt läuft die Sonderschicht?', ziel: 'Ziel: Sie läuft genau dann, wenn der Absatz am höchsten ist. Eine Nachkommastelle reicht.', einheit: 'Monate', knopf: 'Schicht einplanen', leer: 'Trage einen Zeitpunkt ein.' }),
+    pruefe: (s, [v]) => v < 0 ? 'Der Zeitpunkt kann nicht vor dem Verkaufsstart liegen.' : v > s.xM ? `Das Trendblatt reicht nur bis ${s.xM}${Kern.NB}Monate.` : '', text: (s, e) => `Sonderschicht ${nach(e.v)}`,
+  };
+  const linie = {
+    id: 'linie', werte: (s, [v]) => P.werteLinie(s, v), lauf: laufLinie, beste: s => s.best, schlecht: s => s.programm === 'reicht' ? Math.ceil(s.hoch) : s.K0,
+    stelle: s => ({ rede: ['werk', 'Jede Maschine mehr kostet Geld, und eine zu kleine Linie kostet uns das Programm. Wie viele Stück pro Monat soll die Linie schaffen?'],
+      auftrag: 'Auf wie viele Stück pro Monat legst du die Linie aus?', ziel: `Heute schafft sie ${zahl(s.K0)}. Trage diesen Wert ein, wenn du nicht ausbauen willst. Ziel: Von der Zahlung der Großkundin soll möglichst viel übrig bleiben.`, einheit: 'Stück pro Monat', knopf: 'So machen wir es', leer: 'Trage eine Stückzahl pro Monat ein.' }),
+    pruefe: (s, [v]) => v !== 0 && v < s.K0 ? `So viel schafft die Linie schon heute: ${je(s.K0)}. Verkleinern geht nicht.` : v > 5 * s.hoch ? 'Dafür ist die Halle zu klein.' : ganz(v) ? '' : 'Gesucht ist eine ganze Stückzahl.',
+    text: (s, e) => e.v === s.K0 ? 'Kein Ausbau' : `Ausbau auf ${je(e.v)}`,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('ansturm'), logik: P, auswahl: MODELLE, variable: 't',
+    ablauf: [0, 1, 2, schicht, 3, 4, 5, 6, 7, linie],
+    texte: {
+      teil: s => `mit dem ${s.modell.name}`,
+      start: { titel: 'Was geht um die Welt?', text: 'Velotec bringt einen neuen Anhänger in alle Länder zugleich. Such dir einen aus. Danach entscheidest du, wann das Werk eine Sonderschicht fährt und wie groß die Linie werden muss.' },
+      tipp: { von: 'Aus der Zentrale', knopf: 'In der Zentrale nachfragen' }, kauf: { wer: 'Beratung' },
+    },
+    leute: { ...LEUTE, werk: LEUTE.meister },
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => fabrik(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
+    links, rechts, rechner, male: maleBild, meldung,
+    pruefeAntwort: (q, [v]) => q.einheit === 'Monate' && v < 0 ? 'Vor dem Verkaufsstart gibt es keinen Absatz.' : '',
+    wertText: q => { const n = q.einheit === 'Monate' ? q.id === 'rabatt' ? 2 : 1 : 0; return `${zahl(q.soll, n)}${Kern.NB}${q.einheit}${Math.abs(q.soll - Math.round(q.soll * 10 ** n) / 10 ** n) < 1e-6 ? '' : ' (gerundet)'}`; },
+    aktionen: Object.fromEntries(KNOPF.map(([k, t], i) => [k, () => uebernimm(K.S.s.g.text(i), t.slice(0, -3))])),
+    bilanz(s) {
+      const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
+      return { titel: `Der ${m.name} geht um die Welt`, name: m.name, knopf: 'Anderen Anhänger wählen', bild: (x, W, H) => anhaenger(x, 58, H - 4, 1.25, m.key), saetze: [`Beim ${a.name} und beim ${b.name} sind die Zahlen ganz andere. Beim nächsten Mal läuft der Verkauf vielleicht zäher an, oder die Großkundin steigt zu einem anderen Zeitpunkt ein.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

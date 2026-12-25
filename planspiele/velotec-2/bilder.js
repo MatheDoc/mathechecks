@@ -244,13 +244,13 @@ const VeloBilder2 = (() => {
 
   /* ================= Kartenbilder: Bühne mit Leuchtring ================= */
   function karte(c, W, H, art) {
-    const M = W / 2, B = H * .86, R = H * .43, licht = { gold: '#ffc23a', kinder: '#9fe06a', renn: '#ff7a66', kupplung: '#7fc4ff', kunststoff: '#c79bff' }[art] || '#5fd6ea';
+    const M = W / 2, B = H * .86, R = H * .43, licht = { gold: '#ffc23a', kinder: '#9fe06a', renn: '#ff7a66', kupplung: '#7fc4ff', kunststoff: '#c79bff', falter: '#9fe06a', koenig: '#ffc23a' }[art] || '#5fd6ea';
     c.fillStyle = lin(c, 0, 0, 0, H, [0, '#07121f'], [.74, '#17405a'], [.745, '#0f2a3c'], [1, '#050c15']); c.fillRect(0, 0, W, H); for (let k = 0; k < 18; k++) { c.fillStyle = `rgba(150,215,245,${(.02 + wirr(k) * .06).toFixed(3)})`; c.fillRect(W * k / 18, 0, W / 18 - 2, H * .74); }
     schein(c, M, H * .48, R * 2.3, R * 1.9, licht, .5); c.save(); c.beginPath(); c.rect(0, 0, W, H * .8); c.clip(); c.fillStyle = 'rgba(5,14,26,.55)'; kreis(c, M, H * .48, R); c.fill(); c.shadowColor = licht; c.shadowBlur = 16; c.lineWidth = 3.4; c.strokeStyle = licht; c.stroke(); c.shadowBlur = 0; c.lineWidth = 1.2; c.strokeStyle = '#ffffff'; c.stroke(); c.restore();
     [[-.34, .3], [.34, -.3]].forEach(([q, w]) => { c.save(); c.translate(M + W * q, -4); c.rotate(w); flaeche(c, lin(c, 0, 0, 0, H, [0, 'rgba(255,246,214,.38)'], [1, 'rgba(255,240,190,0)']), [-4, 0], [4, 0], [34, H * 1.1], [-34, H * 1.1]); c.restore(); });
     c.fillStyle = lin(c, M - 90, 0, M + 90, 0, [0, '#2a4c61'], [.3, '#b9dcea'], [.6, '#4d7488'], [1, '#13293a']); c.beginPath(); c.ellipse(M, B + 5, W * .4, H * .085, 0, 0, TAU); c.fill(); c.fillStyle = lin(c, 0, B - 8, 0, B + 12, [0, '#2f5468'], [1, '#0d2130']); c.beginPath(); c.ellipse(M, B + 1, W * .4, H * .08, 0, 0, TAU); c.fill(); schein(c, M, B + 1, W * .32, H * .06, '#fff0c0', .5);
     const s = H / 158;
-    if (art === 'premiere') { anhaenger(c, M - 6 * s, B + 3, 1.75 * s, 'kolibri', .3); for (let k = 0; k < 46; k++) { c.save(); c.translate(wirr(k + 7) * W, wirr(k + 30) * H * .8); c.rotate(wirr(k) * 6); c.fillStyle = [GOLD, '#ff7a5a', '#7fe0e6', '#ffffff', '#9fe06a'][k % 5]; c.globalAlpha = .9; c.fillRect(-2.6, -1.2, 5.2, 2.4); c.restore(); } }
+    if (art === 'premiere') { anhaenger(c, M - 6 * s, B + 3, 1.75 * s, 'pinguin', .3); for (let k = 0; k < 46; k++) { c.save(); c.translate(wirr(k + 7) * W, wirr(k + 30) * H * .8); c.rotate(wirr(k) * 6); c.fillStyle = [GOLD, '#ff7a5a', '#7fe0e6', '#ffffff', '#9fe06a'][k % 5]; c.globalAlpha = .9; c.fillRect(-2.6, -1.2, 5.2, 2.4); c.restore(); } }
     else if (art === 'kupplung') { [[-52, 0], [0, 0], [52, 0], [-26, -30], [26, -30], [0, -60]].forEach(([a, b]) => { c.save(); c.translate(M + a * s, B + b * s); c.scale(s, s); kupplung(c); c.restore(); }); }
     else if (art === 'kunststoff') kunststoff(c, M, B + 2, s); else if (!HELM[art]) anhaenger(c, M - 6 * s, B + 3, 1.75 * s, art, .3); else helm(c, M - (art === 'renn' || art === 'gold' ? -4 : 3) * s, B + 3, 2.15 * s, art);
   }

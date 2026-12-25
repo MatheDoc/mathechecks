@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadstock: Der Scanner piept</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/deadstock.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../deadstock-gemeinsam/ware.js"></script>
+<script src="../../deadstock-gemeinsam/blatt.js"></script>
+<script src="../../deadstock-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Scanner, { zahl, eur, ganz, NB, GROSS } = Kern, { paare, faelsch, pz } = Ware, { set, anteil } = K, { FARBEN, LEUTE, schuh, schuhchen, bogen, band, zentrum, vitrine } = DeadBilder;
+  const F = { ...K.farben(), ...FARBEN }, weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); }, cent = x => Math.round(x * 100) / 100;
+
+  /* ================= Links Lieferung und Datenblatt, nach der Reklamation die drei Quellen; rechts Blatt und Taschenrechner ================= */
+  const datenblatt = s => `<p style="margin-top:4px">Er erkennt <b class="hell">${pz(s.s)}</b> aller Fälschungen und lässt <b class="hell">${pz(1 - s.a)}</b> aller echten Paare ohne Piepen durch.</p>`;
+  function links(s) {
+    const zwei = K.ab(4), name = s.paar.name, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    if (!zwei) return `<div class="panel eng"><h3>Lieferung ${s.von}</h3><h2 style="margin-top:3px">${paare(s.N)} ${name}</h2><p style="margin-top:5px">In Stichproben waren <b class="hell">${pz(s.f)}</b> der Paare aus dieser Quelle gefälscht. Ein echtes Paar verkaufst du für <b class="hell">${eur(s.V)}</b>.</p></div>
+      <div class="panel eng"><h3>Datenblatt des Scanners</h3>${datenblatt(s)}<p style="margin-top:5px">Ohne Piepen geht ein Paar in den Verkauf.</p></div>${notiz}`;
+    const schwach = s.scanner === 'schwach';
+    return `<div class="panel eng"><h3>Lieferung ans Kaufhaus</h3><p style="margin-top:4px"><b class="hell">${paare(s.M)}</b> ${name} wurden gescannt, nur die ohne Piepen gingen ins Kaufhaus. Dort fand man <b class="hell">${faelsch(s.X)}</b>. Schaden: <b class="hell">${eur(s.schaden)}</b>.</p>
+        <table class="ut"><tr><th>Quelle</th><th>Anteil</th><th>gefälscht</th><th>Scanner</th></tr>${s.Q.map((q, i) => `<tr><td>${q.name}</td><td>${pz(q.anteil)}</td><td>${pz(q.f)}</td><td>${i === 2 && schwach ? 'alt' : 'neu'}</td></tr>`).join('')}</table></div>
+      <div class="panel eng"><h3>${schwach ? 'Die beiden Scanner' : 'Datenblatt des Scanners'}</h3>${schwach ? `<p style="margin-top:4px"><b class="hell">Neu:</b> erkennt ${pz(s.s)} aller Fälschungen, lässt ${pz(1 - s.a)} aller echten Paare ohne Piepen durch.</p><p style="margin-top:4px"><b class="hell">Alt:</b> übersieht ${pz(1 - s.sR)} aller Fälschungen und piept bei ${pz(s.a)} der echten Paare.</p>` : datenblatt(s)}</div>${notiz}`;
+  }
+  const rechts = () => Blatt.karte(K.ab(4) ? ['baum', 'tafel', 'quellen'] : ['baum', 'tafel']) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 0,3*0,2')}</div>`;
+
+  const meldung = (was, s) => was === 0 ? ['lager', `Die Lieferung ${s.von} ist da: ${paare(s.N)} ${s.paar.name}. Alle laufen jetzt durch den neuen Scanner. Der piept nicht nur bei Fälschungen, das macht mir Sorgen.`]
+    : was === 'labor' ? ['vertreter', `Unser Scanner erkennt ${pz(s.s)} aller Fälschungen! Wenn er piept, ist das Paar also mit ${pz(s.s)} gefälscht. Mehr als ${eur(cent(s.rat))} würde ich für eine Nachprüfung nie zahlen.`]
+    : was === 4 ? ['einkauf', `Wir haben bei euch ${s.paar.name} für alle Filialen gekauft, und jetzt das: <b>${faelsch(s.X)}</b>! Der Schaden beträgt <b>${eur(s.schaden)}</b>, für jede Fälschung gleich viel. Das zahlt ihr!`] : null;
+
+  /* ================= Lauf 1: Alle Paare laufen durch den Scanner. Fehlalarme stapeln sich neben den erkannten Fälschungen, dann steht Laborrechnung gegen Erlös. ================= */
+  const text = (x, t, X, Y, f = F.text, font = '14px system-ui', a = 'left') => { x.textAlign = a; x.fillStyle = f; x.font = font; x.fillText(t, X, Y); };
+  /* Stapel aus n kleinen Schuhen, wächst von unten; g: Größe, bei der max Paare in b × h passen */
+  const groesse = (max, b, h, hoechst) => { let g = hoechst; while (g > 3 && Math.floor(b / (g * 1.15)) * Math.floor(h / (g * .8)) < max) g -= .25; return g; };
+  const stapel = (x, X, Y, b, g, n, f) => { const s = Math.floor(b / (g * 1.15)); for (let i = 0; i < n; i++) schuhchen(x, X + (i % s) * g * 1.15, Y - Math.floor(i / s) * g * .8, g, f); };
+  function laufLabor(s, e) {
+    const { L, V, N, paar } = s, kosten = L.alarm * e.g, erloes = L.fehl * V, max = Math.max(kosten, erloes, 1), g = groesse(Math.max(L.treffer, L.fehl), 215, 150, 26);
+    return { zaehler: ['Gescannt', 'Paare mit Alarm', 'Labor zu deiner Grenze', 'Erlös der echten Paare'], warten: 'Der Scanner läuft. Welche Paare lösen Alarm aus?', hoehe: 230, dauer: 6, titel: 'Der Alarm', bericht: P.berichtLabor(s, e), male(u, x, W, H) {
+      const p = anteil(u, .03, .7), t = Math.round(L.treffer * p), f = Math.round(L.fehl * p), a = weich(u, .74, .92), aus = u >= 1, y = H - 36, laeuft = p > 0 && p < 1; x.clearRect(0, 0, W, H);
+      band(x, 6, y, 262, laeuft ? u * 12 : 0); for (let i = 0; i < 4; i++) { const X = 30 + ((i * 68 + (laeuft ? u * 900 : 20)) % 272) * .8; schuh(x, X, y, 50, paar.key); } bogen(x, 137, y, 118, laeuft && Math.sin(u * 90) > .1 ? 1 : 0, u * 8);
+      [[300, t, F.falsch, 'gefälscht', L.treffer], [540, f, F.echt, 'echt, trotzdem Alarm', L.fehl]].forEach(([X, n, farbe, name]) => { x.fillStyle = 'rgba(255,255,255,.05)'; x.beginPath(); x.roundRect(X, 28, 226, y - 14, 8); x.fill(); stapel(x, X + 7, y + 6, 215, g, n, farbe); text(x, name, X + 2, 18, farbe, '600 14px system-ui'); text(x, zahl(n), X + 224, 19, farbe, '700 19px Consolas, monospace', 'right'); });
+      const bx = 800, bw = W - bx - 10; [[52, kosten, F.akzent, `Labor: ${zahl(L.alarm)} · ${eur(e.g)}`], [140, erloes, F.echt, `Erlös: ${zahl(L.fehl)} · ${eur(V)}`]].forEach(([Y, v, farbe, name]) => { if (!a) return; text(x, name, bx, Y - 9, F.text, '600 15px system-ui'); x.fillStyle = 'rgba(255,255,255,.06)'; x.beginPath(); x.roundRect(bx, Y, bw, 34, 6); x.fill(); x.fillStyle = farbe; x.beginPath(); x.roundRect(bx, Y, Math.max(2, bw * v / max * a), 34, 6); x.fill(); });
+      if (aus) { const X = bx + bw * erloes / max; x.strokeStyle = F.text; x.setLineDash([5, 4]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(X, 46); x.lineTo(X, 92); x.moveTo(X, 134); x.lineTo(X, 180); x.stroke(); x.setLineDash([]); const d = Math.round(erloes - kosten), k = Math.abs(d) <= L.alarm * .005 + 1 ? 0 : d; text(x, e.stufe !== 'gut' && e.d < 0 ? `Bis ${eur(cent(s.grenze))} je Paar hätte es sich gelohnt.` : k === 0 ? 'Beides hebt sich auf.' : k > 0 ? `Es bleiben ${eur(k)}.` : `Es fehlen ${eur(-k)}.`, bx, 208, e.stufe === 'gut' ? F.gain : F.text, '600 16px system-ui'); }
+      set('z1', paare(Math.round(N * p))); set('z2', paare(t + f)); set('z3', a ? eur(Math.round(kosten * a), 0) : '…'); set('z4', a ? eur(Math.round(erloes * a), 0) : '…');
+    } };
+  }
+
+  /* ================= Lauf 2: Jede Quelle hat ihren Scanner. Dahinter stapeln sich die übersehenen Fälschungen, daneben Ricos Anteil am Schaden gegen die Forderung. ================= */
+  function laufRegress(s, e) {
+    const { Q, X: ges, schaden, soll } = s, g = groesse(Math.max(...Q.map(q => q.durch)), 400, 46, 24);
+    return { zaehler: ['Fälschungen im Kaufhaus', 'davon von Rico', 'Deine Forderung', 'Unterschied'], warten: 'Woher kamen die Fälschungen? Der Gutachter rechnet nach.', hoehe: 230, dauer: 6, titel: 'Das Gutachten', bericht: P.berichtRegress(s, e), male(u, x, W, H) {
+      const p = anteil(u, .03, .7), a = weich(u, .74, .86), b = weich(u, .86, .98), aus = u >= 1, laeuft = p > 0 && p < 1, N = Q.map(q => Math.round(q.durch * p)); x.clearRect(0, 0, W, H);
+      Q.forEach((q, i) => { const y = 58 + i * 74, rico = i === 2, alt = rico && s.scanner === 'schwach'; text(x, q.name, 6, y - 24, F.text, '600 15px system-ui'); text(x, `${zahl(q.n)} Paare`, 6, y - 5, F.dim, '13px system-ui'); band(x, 130, y, 150, laeuft ? u * 12 : 0);
+        for (let k = 0; k < 3; k++) schuh(x, 146 + (k * 50 + (laeuft ? u * 700 * (1 + i * .1) : 14)) % 122, y, 30, s.paar.key); bogen(x, 206, y, 50, 0, u * 9 + i); if (alt) text(x, 'alt', 206, y - 18, '#fff', '700 11px system-ui', 'center');
+        x.fillStyle = 'rgba(255,255,255,.05)'; x.beginPath(); x.roundRect(300, y - 46, 420, 60, 8); x.fill(); stapel(x, 310, y + 8, 400, g, N[i], rico ? F.orange : F.falsch); text(x, zahl(N[i]), 734, y - 8, rico ? F.orange : F.falsch, '700 20px Consolas, monospace'); });
+      const bx = 810, bw = W - bx - 10, B = [[52, e.x, a, F.uv, 'deine Forderung'], [140, soll, b, F.orange, 'Schaden durch Ricos Fälschungen']]; if (a) B.forEach(([Y, v, q, f, n]) => { text(x, n, bx, Y - 9, F.text, '600 15px system-ui'); x.fillStyle = 'rgba(255,255,255,.06)'; x.strokeStyle = 'rgba(215,185,255,.4)'; x.lineWidth = 1; x.beginPath(); x.roundRect(bx, Y, bw, 34, 6); x.fill(); x.stroke(); if (q) { x.fillStyle = f; x.beginPath(); x.roundRect(bx, Y, Math.max(2, bw * v / schaden * q), 34, 6); x.fill(); } });
+      if (aus) { const X = bx + bw * soll / schaden; x.strokeStyle = F.text; x.setLineDash([5, 4]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(X, 46); x.lineTo(X, 92); x.moveTo(X, 134); x.lineTo(X, 180); x.stroke(); x.setLineDash([]); } if (a) text(x, `ganzer Balken: ${eur(schaden)}`, W - 10, 200, F.dim, '13px system-ui', 'right');
+      const d = Math.round(e.x - soll); set('z1', `${zahl(N[0] + N[1] + N[2])} von ${zahl(ges)}`); set('z2', zahl(N[2])); set('z3', a ? eur(e.x) : '…'); set('z4', aus ? d === 0 ? 'keiner' : d > 0 ? `${eur(d)} zu viel` : `${eur(-d)} zu wenig` : '…', aus ? e.stufe === 'gut' ? 'gain' : e.stufe === 'daneben' ? 'loss' : '' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const labor = {
+    id: 'labor', werte: (s, [g]) => P.werteLabor(s, g), lauf: laufLabor,
+    stelle: s => ({ rede: ['labor', `Bisher werft ihr jedes Paar weg, bei dem es piept. Mein Labor kann sie alle prüfen und erkennt sicher, welche echt sind. Die verkauft ihr dann doch noch für ${eur(s.V)}. Ich verlange für jedes geprüfte Paar denselben Preis.`],
+      auftrag: 'Wie viel darf die Prüfung je Paar höchstens kosten?', ziel: 'Ziel: der höchste Preis, bei dem die Prüfung aller Paare mit Alarm nicht mehr kostet, als sie einbringt.', einheit: '€', knopf: 'Grenze nennen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [g]) => g < 0 ? 'Trage einen Betrag ab 0 ein.' : g > s.V ? 'So viel bringt nicht einmal ein echtes Paar ein.' : '',
+    text: (s, { g }) => `Labor: höchstens ${eur(g)} je Paar`, beste: s => cent(s.grenze), schlecht: s => cent(s.rat),
+  };
+  const regress = {
+    id: 'regress', werte: (s, [x]) => P.werteRegress(s, x), lauf: laufRegress,
+    stelle: s => ({ rede: ['anwalt', `Rico muss für den Schaden aufkommen, den seine Fälschungen verursacht haben. Welches Paar von wem kam, weiß aber niemand mehr. Vor Gericht zählt deshalb: Mit welcher Wahrscheinlichkeit stammt eine Fälschung aus dem Kaufhaus von ihm?`],
+      auftrag: `Wie viel von den ${eur(s.schaden)} forderst du von Rico?`, ziel: 'Ziel: genau sein Anteil. Was du zu viel forderst, streicht das Gericht. Was du zu wenig forderst, zahlst du selbst.', einheit: '€', knopf: 'Einreichen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x < 0 ? 'Trage einen Betrag ab 0 ein.' : x > s.schaden ? 'Mehr als den ganzen Schaden kannst du nicht fordern.' : '',
+    text: (s, { x }) => `Von Rico gefordert: ${eur(x)}`, beste: s => cent(s.soll), schlecht: s => cent(s.Q[2].anteil * s.schaden),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('scanner'), logik: P, auswahl: P.SNEAKER,
+    ablauf: [0, 1, 2, 3, labor, 4, 5, 6, 7, 8, regress],
+    texte: {
+      teil: s => s.paar.name,
+      start: { titel: 'Was kommt auf das Band?', text: 'Im Prüfzentrum läuft jedes Paar durch den Scanner. Piept er, könnte es eine Fälschung sein, oder auch nicht. Such dir einen Sneaker aus. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },
+      tipp: { von: 'Vom Prüftisch', knopf: 'Am Prüftisch nachfragen' }, kauf: { wer: 'Statistikerin' },
+    },
+    leute: LEUTE, neu: () => ({ blatt: 'baum' }), bild: (x, W, H, m) => vitrine(x, W, H, m.key), kulisse: zentrum, links, rechts, male() {}, rechner: Blatt.rechner, aktionen: Blatt.aktionen, meldung,
+    /* Dezimalzahl statt Prozent oder ein halbes Paar ist kein falscher Versuch */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : q.einheit === 'Paare' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Zahl.' : '',
+    wertText: q => q.einheit === '%' ? zahl(q.soll, ganz(q.soll) ? 0 : 1) + NB + '%' : zahl(q.soll) + NB + (q.feld || (q.soll === 1 ? 'Paar' : q.einheit)),
+    bilanz(s) {
+      const [a, b] = P.SNEAKER.filter(m => m !== s.paar);
+      return { titel: `Der Scanner piept, ${s.paar.name}`, name: s.paar.name, knopf: 'Anderen Sneaker wählen', saetze: [`Mit ${a.name} oder ${b.name} sieht es anders aus: Mal kommt die erste Lieferung vom Großhandel, mal von Rico, und nicht jede Quelle läuft durch denselben Scanner.`], bild: (x, W, H) => schuh(x, W / 2, H - 8, 84, s.paar.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>

@@ -25,7 +25,8 @@ const Kapitel = (() => {
   const set = (id, t, cl) => { const e = el(id); e.textContent = t; e.className = cl || ''; };
   function fit(c) { const r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return x; }
   const { pkt } = Kern;
-  const satz = e => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([e]).catch(() => {}); };
+  /* einer nach dem anderen, sonst setzen zwei Aufträge dieselbe Formel doppelt. Deshalb unten auch tex-chtml: tex-mml-chtml liest seine fertigen Formeln noch einmal ein. */
+  const satz = e => { if (window.MathJax && MathJax.typesetPromise) MathJax.startup.promise = MathJax.startup.promise.then(() => MathJax.typesetPromise([e])).catch(() => {}); };
   /* MathJax bricht Formeln im Fließtext nicht um. Lange werden deshalb vor = und ≈ geteilt, sehr lange auch vor +; Klammern bleiben zusammen. Ein Satzzeichen bleibt an der Formel. */
   const umbrechbar = html => html.replace(/\$([^$]+)\$([.,;:]?)/g, (_, f, zeichen) => {
     const T = ['']; let tiefe = 0;
@@ -84,8 +85,10 @@ const Kapitel = (() => {
   const kurz = v => { const t = zahl(v, Math.abs(v) >= 1000 ? 2 : 4); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; };
   /* Taschenrechner. „=“ oder Enter merkt das Ergebnis; die letzten drei stehen als Knöpfe darunter und heißen wie ihre Rechnung.
      o.zeile: Ergebnis neben statt unter dem Feld; o.x: Feld für x, sobald die Rechnung ein x enthält */
+  /* der Platzhalter heißt x, mit der Angabe variable des Kapitels anders (t) */
+  const vari = () => k.variable || 'x', hatX = t => t.toLowerCase().includes(vari()), rechne = (t, x) => Kern.rechne(t, x, vari());
   const taschenrechner = (platz, o = {}) => { const oben = rechenfeld('t', `aria-label="Rechnung" placeholder="${platz}"`) + '<button class="btn ghost klein" data-act="merke" title="Ausrechnen und Ergebnis merken (Enter)" aria-label="Ausrechnen und merken">=</button>', aus = '<div class="aus" id="aus-t"></div>';
-    return `<div class="tr">${oben}${o.zeile ? aus : ''}</div>${o.zeile ? '' : `<div class="tr zwei">${o.x ? `<label class="small" id="r-fuer">für x = ${rechenfeld('x', '')}</label>` : ''}${aus}</div>`}<div class="werte" id="merk"></div>`; };
+    return `<div class="tr">${oben}${o.zeile ? aus : ''}</div>${o.zeile ? '' : `<div class="tr zwei">${o.x ? `<label class="small" id="r-fuer">für ${vari()} = ${rechenfeld('x', '')}</label>` : ''}${aus}</div>`}<div class="werte" id="merk"></div>`; };
   /* Zahl zum Anklicken: Sie landet im zuletzt benutzten Feld, im Rechner ungerundet */
   const wertknopf = (name, v) => `<button class="wert" data-act="wert" data-v="${v}" title="${esc(name)}: in das zuletzt benutzte Feld einsetzen"><small>${esc(name)}</small>${kurz(v)}</button>`;
   const alsText = (v, n) => { const t = v.toFixed(n).replace('.', ','); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; }, imTerm = v => v < 0 ? `(${alsText(v, 10)})` : alsText(v, 10);
@@ -93,8 +96,8 @@ const Kapitel = (() => {
   const setzeFeld = (f, t, stelle = t.length) => { f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); f.focus(); f.setSelectionRange(stelle, stelle); };
   /* fn { text, name }: der zuletzt übernommene Term, damit das Ergebnis K(520) heißt */
   function merkeErgebnis() {
-    const t = feld('t').trim(), mitX = /x/i.test(t), x = el('r-x') ? Kern.parse(feld('x')) : null, v = Kern.rechne(t, x); if (mitX && x == null && el('r-x')) return el('r-x').focus(); if (v == null) return;
-    const name = S.fn && S.fn.text === t ? `${S.fn.name}(${zahl(x, Number.isInteger(x) ? 0 : 2)})` : mitX ? t.replace(/x/gi, `(${kurz(x)})`) : t;
+    const t = feld('t').trim(), mitX = hatX(t), x = el('r-x') ? Kern.parse(feld('x')) : null, v = rechne(t, x); if (mitX && x == null && el('r-x')) return el('r-x').focus(); if (v == null) return;
+    const name = S.fn && S.fn.text === t ? `${S.fn.name}(${zahl(x, Number.isInteger(x) ? 0 : 2)})` : mitX ? t.replace(new RegExp(vari(), 'gi'), `(${kurz(x)})`) : t;
     if (!/^\(?-?[\d,]+\)?$/.test(t)) { S.merk = S.merk.filter(m => m.name !== name).concat({ name, v }).slice(-3); maleMerk(); }
     /* wie am Taschenrechner: Ein Rechenzeichen rechnet mit dem Ergebnis weiter, eine Ziffer beginnt neu */
     const f = el('r-t'); f.focus(); f.select(); S.frisch = v;
@@ -105,8 +108,8 @@ const Kapitel = (() => {
     const a = f.selectionStart, t = imTerm(v); setzeFeld(f, f.value.slice(0, a) + t + f.value.slice(f.selectionEnd), a + t.length);
   }
   function rechner() {
-    const a = el('aus-t'), fx = el('r-fuer'), t = feld('t'), mitX = /x/i.test(t); if (!a) return; if (fx) fx.style.display = mitX ? '' : 'none';
-    const x = fx ? Kern.parse(feld('x')) : null, v = Kern.rechne(t, x); a.textContent = !t.trim() ? '' : v != null ? '= ' + kurz(v) : fx && mitX && x == null ? 'Welchen Wert hat x?' : 'unvollständig';
+    const a = el('aus-t'), fx = el('r-fuer'), t = feld('t'), mitX = hatX(t); if (!a) return; if (fx) fx.style.display = mitX ? '' : 'none';
+    const x = fx ? Kern.parse(feld('x')) : null, v = rechne(t, x); a.textContent = !t.trim() ? '' : v != null ? '= ' + kurz(v) : fx && mitX && x == null ? `Welchen Wert hat ${vari()}?` : 'unvollständig';
     maleMerk(); if (k.rechner) k.rechner();
   }
 
@@ -237,7 +240,7 @@ const Kapitel = (() => {
     k = { aktionen: {}, meldung: () => null, spiel: ALLEIN, ...kapitel, texte: { ...(kapitel.spiel || {}).texte, ...kapitel.texte } }; S = null; letzter = '';
     if (k.spiel !== ALLEIN) { k.schluessel = k.spiel.schluessel; k.guthaben = k.spiel.guthaben; k.texte.start = { ueber: k.spiel.ueber, ...k.texte.start }; }
     ABLAUF = k.ablauf.flatMap(a => typeof a === 'number' ? [{ typ: 'frage', was: a }] : [{ typ: 'entscheidung', was: a.id, e: a }, { typ: 'lauf', e: a }]).concat({ typ: 'bilanz' });
-    document.head.append(Object.assign(document.createElement('script'), { src: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', async: true }));
+    document.head.append(Object.assign(document.createElement('script'), { src: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js', async: true }));
     const h = /schritt=(\d+)/.exec(location.hash), los = () => { if (h) springe(+h[1]); kulisse(k.kulisse); render(); };
     if (h || !k.spiel.pruefeSchloss) los(); else k.spiel.pruefeSchloss(los);
     if (k.spiel.beiAenderung) k.spiel.beiAenderung(() => { if (malt && (!S || S.fertig)) render(); });

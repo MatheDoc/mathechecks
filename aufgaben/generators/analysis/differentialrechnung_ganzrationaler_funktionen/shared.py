@@ -266,30 +266,6 @@ def sample_normal_polynomial(rng: random.Random, degree: int, *, value_bound: fl
     raise ValueError(f"Konnte kein geeignetes Polynom vom Grad {degree} erzeugen.")
 
 
-def sample_centered_quadratic(rng: random.Random) -> tuple[PolynomialCase, float, float]:
-    for _ in range(300):
-        a_value = rng.choice(LEADING_VALUES)
-        center = float(rng.choice(_WIDE_CENTER_VALUES))
-        distance = float(rng.choice((1, 2, 3, 4)))
-        b_value = -2.0 * a_value * center
-        c_value = a_value * (center * center - distance * distance)
-        case = PolynomialCase((a_value, b_value, c_value))
-        if max(abs(case.evaluate(center + offset)) for offset in range(-4, 5)) <= 24.0:
-            return case, center, distance
-    raise ValueError("Konnte keine geeignete zentrierte quadratische Funktion erzeugen.")
-
-
-def sample_product_quadratic(rng: random.Random) -> tuple[float, float, float, PolynomialCase]:
-    for _ in range(300):
-        case, center, distance = sample_centered_quadratic(rng)
-        if abs(center) < 1e-12:
-            continue
-        root_left = center - distance
-        root_right = center + distance
-        return case.coeffs[0], root_left, root_right, case
-    raise ValueError("Konnte keine geeignete Produktform erzeugen.")
-
-
 def sample_normal_cubic(rng: random.Random) -> PolynomialCase:
     return sample_normal_polynomial(rng, degree=3, value_bound=42.0)
 

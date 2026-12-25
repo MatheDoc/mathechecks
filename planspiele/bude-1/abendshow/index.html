@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Bude: Die Abendshow</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../bude-gemeinsam/bude.css">
+<link rel="stylesheet" href="../../bude-gemeinsam/oktoberfest.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../bude-gemeinsam/binomial.js"></script>
+<script src="../../bude-gemeinsam/werkzeug.js"></script>
+<script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Abendshow, { NB, zahl, eur, ganz, GROSS } = Kern, { pct } = Binomial, { PREISE, EINSATZ } = P, { set, fit, anteil: teil } = K, W = BudeWerkzeug, { saeulen, bereich } = W, { preisbild, buehnenrad, winkel, stelle, festzelt, FESTLEUTE } = BudeBilder;
+  const F = { ...K.farben(), blau: '#4da3ff', nacht: '#050d1f' };
+  const stk = k => `${zahl(k)} ${k === 1 ? K.S.s.preis.eins : K.S.s.preis.mz}`, samstag = () => K.ab(5), achse = () => 'gewonnene ' + K.S.s.preis.mz;
+
+  /* ================= Links Lage, rechts Bild und Rechner ================= */
+  const feldwort = h => ['', 'Eines', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'][h];
+  function links(s) {
+    const z = samstag(), m = s.preis, bringt = h => `${feldwort(h)} der 12 gleich großen Felder ${h === 1 ? 'bringt' : 'bringen'} ${m.ein}`;
+    const lage = !z ? `<h2>Freitag, deine erste Show</h2><p style="margin-top:7px">Heute drehen <b class="hell">${s.n} Gäste</b> je einmal am Rad. ${bringt(s.hit)}.</p>`
+      : s.ereignis === 'gaeste' ? `<h2>Samstag, ausverkauft</h2><p style="margin-top:7px">Der Festwirt lässt <b class="hell">${s.n2 - s.n} Gäste mehr</b> auf die Bühne als gestern. Am Rad ändert sich nichts.</p>`
+      : `<h2>Samstag, ein Gewinnfeld mehr</h2><p style="margin-top:7px">Der Festwirt will mehr Jubel. Ein Nietenfeld wird überklebt und bringt jetzt auch ${m.ein}. Es drehen so viele Gäste wie gestern.</p>`;
+    const zeilen = !z ? [['Drehs', s.n], ['Im Lager', stk(s.lager)], [`Preis je ${m.eins}`, eur(s.kosten)], ...(s.lage === 'C' ? [['Lieferung nur in Kartons zu', stk(s.karton)]] : []), ['Gutschein', eur(s.gut)]]
+      : [['Drehs gestern', s.n], ['Gewinnfelder gestern', `${s.hit} von 12`], ['Frisch bereitgelegt', stk(s.k1)], ['Gutschein', eur(s.gut)]];
+    const notiz = K.S.notiz.filter(q => !z || q.zwei || q.wert === GROSS).map(q => ({ t: (z && !q.zwei ? 'Freitag: ' : '') + q.merke, wichtig: q.wert === GROSS && !!q.zwei === z }));
+    return `<div class="panel">${!z || zeigtRad() ? '' : `<canvas id="radklein" title="Das Bühnenrad" style="float:right;width:64px;height:64px;margin:-6px -6px 0 6px"></canvas>`}${lage}</div>
+      <div class="panel"><h3>Unterlagen</h3><div class="dl" style="margin-top:8px">${zeilen.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div><p class="small dim" style="margin-top:8px">Einen Gutschein bekommt, wer gewinnt, wenn kein ${m.eins} mehr da ist.${!z && K.S.gelesen.includes('bestellung') ? ' Zu viel Bestelltes geht nicht zurück.' : ''}</p></div>
+      <div class="panel">${K.notizblock(notiz)}</div>`;
+  }
+  /* Vor der ersten Frage eines Tages steht rechts das Rad, danach die Verteilung: So lässt sich der Durchschnitt nicht am höchsten Balken ablesen. */
+  const zeigtRad = () => samstag() ? !K.geloest(5) : !K.geloest(0);
+  /* Bei einer Frage je Partie ist der Binomial-Rechner außer Betrieb, dann hilft das Diagramm: einzeln oder summe (kumuliert) */
+  const ausfall = () => (K.frageJetzt() || {}).ausfall || '';
+  function rechts(s) {
+    const z = samstag(), au = ausfall();
+    return `<div class="panel"><h3>${zeigtRad() ? 'Das Bühnenrad' : au === 'summe' ? `Höchstens so viele ${s.preis.mz}` : `Wie viele ${s.preis.mz} gehen weg?`}</h3><canvas id="bild" class="bild" style="height:196px;margin-top:8px"></canvas>
+        <p class="small dim" style="margin-top:6px">${zeigtRad() ? `${z ? s.hit2 : s.hit} von 12 Feldern gewinnen` : au === 'summe' ? `<i class="lg e" style="background:${F.blau}"></i>Wahrscheinlichkeit für höchstens k ${s.preis.mz}${z ? ' heute' : ''}` : z ? `<i class="lg e" style="background:${F.blau}"></i>heute<i class="lg" style="border:2px solid ${F.dim}"></i>gestern` : `<i class="lg e" style="background:${F.blau}"></i>Wahrscheinlichkeit bei ${s.n} Drehs`}</p></div>
+      <div class="panel">${W.binomial(au && 'Eine Maß ist umgekippt. Bis er trocken ist, hilft nur das Diagramm.')}
+        <div class="werk"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. (80-65)*12')}</div></div>`;
+  }
+  function maleBild() {
+    const c = K.el('bild'), x = fit(c), { s, maus } = K.S, z = samstag(), W = c.clientWidth, H = c.clientHeight, kl = K.el('radklein');
+    if (kl) buehnenrad(fit(kl), 32, 32, 31, z ? s.hit2 : s.hit, 0, s.preis.key);
+    if (zeigtRad()) return buehnenrad(x, W / 2, H / 2, 90, z ? s.hit2 : s.hit, 0, s.preis.key);
+    const V = z ? s.v2 : s.v, sum = ausfall() === 'summe', b = bereich(...(z && !sum ? [s.v, s.v2] : [V])); if (sum) b.max = 1.2;
+    const A = saeulen(x, { X0: 0, Y0: 0, W, H, ...b, achse: achse() }), k = maus == null ? null : Math.round((maus - A.X(b.lo)) / A.w) + b.lo;
+    for (let i = b.lo; i <= b.hi; i++) A.saeule(i, sum ? V.bis(i) : V.genau(i), i === k ? F.akzent : F.blau);
+    if (z && !sum) { x.strokeStyle = F.dim; x.lineWidth = 1.5; x.beginPath(); for (let i = b.lo; i <= b.hi; i++) { x.lineTo(A.X(i) - A.w / 2, A.Y(s.v.genau(i))); x.lineTo(A.X(i) + A.w / 2, A.Y(s.v.genau(i))); } x.stroke(); }
+    /* Wer nach einer Einzelwahrscheinlichkeit gefragt ist, kann sie nicht einfach ablesen */
+    const q = K.frageJetzt(), offen = q && !K.S.notiz.includes(q) ? q.id : '';
+    if (k != null && k >= b.lo && k <= b.hi) { x.font = '600 13px system-ui'; x.fillStyle = F.akzent; x.textAlign = 'right'; x.fillText(sum ? `höchstens ${stk(k)}: ${pct(V.bis(k))}` : `genau ${stk(k)}` + (offen === 'genau' ? '' : `: ${pct(V.genau(k))}`), W - 10, 20); }
+  }
+
+  /* Was neu ist, danach steht es links */
+  function meldung(was, s) {
+    return was === 5 ? ['wirt', s.ereignis === 'gaeste' ? `Ausverkauft! Heute hole ich ${s.n2 - s.n} Gäste mehr auf die Bühne als gestern.` : 'Mehr Gewinner, mehr Jubel! Ich habe ein Nietenfeld überklebt, es gewinnt jetzt auch.']
+      : was === 'bestellung' ? ['liefer', `${s.lage === 'C' ? `Ich liefere nur ganze Kartons mit je ${s.karton} ${s.preis.mz}.` : 'Du bekommst von mir so viele, wie du willst.'} Zurück nehme ich nichts. Überleg also gut, was du bestellst.`] : null;
+  }
+
+  /* ================= Läufe: der Abend auf der Bühne, daneben läuft er in der Verteilung mit ================= */
+  /* Verteilung neben der Bühne: Die Säule zum aktuellen Stand h wandert mit. Nach der Show (aus) färbt gut(k) grün oder rot, gestrichelt die Grenze. */
+  function mitlaufen(x, W, H, X0, V, h, zu, aus, gut, grenze, text) {
+    const b = bereich(V), A = saeulen(x, { X0, Y0: 34, W: W - X0, H: H - 34, ...b, max: b.max * 1.12, achse: achse() }), i = Math.max(b.lo, Math.min(b.hi, h)), t = `${zu ? 'heute' : 'bisher'}: ${h}`;
+    for (let k = b.lo; k <= b.hi; k++) A.saeule(k, V.genau(k), aus ? (gut(k) ? F.gain : F.loss) : k === h ? F.akzent : F.blau);
+    if (aus) { const gx = A.X(Math.max(b.lo - .5, Math.min(b.hi + .5, grenze))); x.strokeStyle = F.text; x.lineWidth = 1.5; x.setLineDash([5, 4]); x.beginPath(); x.moveTo(gx, 40); x.lineTo(gx, A.Y(0)); x.stroke(); x.setLineDash([]); }
+    const y = A.Y(V.genau(i)); if (aus && h === i) { x.strokeStyle = F.akzent; x.lineWidth = 3; x.strokeRect(A.X(i) - A.w * .41, y, A.w * .82, A.Y(0) - y); }
+    x.textAlign = 'center'; x.font = '700 14px system-ui'; const tw = x.measureText(t).width / 2 + 7, tx = Math.max(X0 + 44 + tw, Math.min(W - 8 - tw, A.X(i))); x.fillStyle = F.akzent; x.beginPath(); x.roundRect(tx - tw, y - 28, 2 * tw, 21, 5); x.fill(); x.fillStyle = '#22190f'; x.fillText(t, tx, y - 13);
+    x.textAlign = 'left'; x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(text, X0 + 42, 18);
+  }
+  function laufFreitag(s, e) {
+    const m = s.preis, fo = K.S.abend.folge1, h = fo.filter(Boolean).length, w = winkel(fo, s.hit);
+    return { zaehler: ['Drehs auf der Bühne', `Gewonnene ${m.mz}`, 'Noch im Regal', `Gutscheine zu je ${eur(s.gut)}`], warten: 'Die Show läuft. Reicht dein Regal?', hoehe: 254, dauer: 6, titel: 'Der Abend', bericht: P.berichtBestellung(s, e, h), male(u, x, W, H) {
+      const st = stelle(fo, w, teil(u, 0, .85)), zu = st.i >= s.n, leer = Math.max(0, st.h - e.da), rest = Math.max(0, e.da - st.h);
+      buehnenrad(x, 140, H / 2, 128, s.hit, st.dreh, m.key, st.i % 2);
+      /* Regal */
+      const X0 = 300, B = 390, da = Math.max(1, e.da), max = H - 62; let sp = 1; while (Math.ceil(da / sp) * Math.min(B / sp, 58) > max) sp++; const z = Math.min(B / sp, 58);
+      x.textAlign = 'left'; x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(e.da ? `Dein Regal am Freitag: ${stk(e.da)}` : 'Dein Regal ist leer.', X0, 18);
+      for (let i = 0; i < e.da; i++) preisbild(x, X0 + (i % sp + .5) * z, 34 + (Math.floor(i / sp) + .5) * z, z / 46, m.key, i >= rest);
+      if (leer) for (let i = 0; i < leer; i++) { const gx = X0 + i * Math.min(34, (B - 30) / leer); x.fillStyle = F.loss; x.strokeStyle = F.nacht; x.beginPath(); x.roundRect(gx, H - 22, 30, 18, 3); x.fill(); x.stroke(); x.fillStyle = '#2b0610'; x.font = '700 13px system-ui'; x.textAlign = 'center'; x.fillText('€', gx + 15, H - 8); }
+      mitlaufen(x, W, H, 720, s.v, st.h, zu, u > .93, k => k <= e.da, e.da + .5, u > .93 ? `Grün: Dein Regal reicht (${pct(e.P)}). Verlangt sind ${zahl(100 * s.level)}${NB}%.` : `Wie viele ${m.mz} gehen heute weg?`);
+      set('z1', `${st.i} von ${s.n}`); set('z2', zahl(st.h)); set('z3', zahl(rest), rest ? '' : 'loss'); set('z4', zahl(leer), leer ? 'loss' : '');
+    } };
+  }
+
+  function laufSamstag(s, e) {
+    const m = s.preis, fo = K.S.abend.folge2, h = fo.filter(Boolean).length, w = winkel(fo, s.hit2), vz = (v, n) => (v > 0 ? '+' : '') + eur(v, n);
+    return { zaehler: ['Drehs auf der Bühne', `Gewonnene ${m.mz}`, 'Heute für dich', e.an ? 'Auf 100 solche Wetten etwa' : 'Auf 100 solche Wetten wären es etwa'], warten: 'Die Show läuft. Lohnt sich die Wette?', hoehe: 254, dauer: 8, titel: 'Der Abend', bericht: P.berichtWette(s, e, h), male(u, x, W, H) {
+      const auf = teil(u, .05, .13), zeig = teil(u, .11, .18), st = stelle(fo, w, teil(u, .24, .88)), zu = st.i >= s.n2, aus = u > .94;
+      buehnenrad(x, 140, H / 2, 128, s.hit2, st.dreh, m.key, st.i % 2);
+      /* Umschlag, daneben beide Beträge */
+      const ux = 385, uy = 72, bw = 150, bh = 80; x.lineWidth = 2; x.textAlign = 'center'; x.strokeStyle = '#a58b5a';
+      if (auf > .5) { x.fillStyle = '#c9b083'; x.beginPath(); x.moveTo(ux - bw / 2, uy); x.lineTo(ux, uy - 50 * auf); x.lineTo(ux + bw / 2, uy); x.closePath(); x.fill(); }
+      if (auf > .4) { const ky = uy + 8 - 46 * zeig; x.fillStyle = '#fbf6ec'; x.beginPath(); x.roundRect(ux - 58, ky, 116, 66, 5); x.fill(); if (zeig > .5) { x.fillStyle = '#22190f'; x.font = '800 27px Bahnschrift, system-ui'; x.fillText(eur(s.pU), ux, ky + 32); } }
+      x.fillStyle = '#e6d2a8'; x.beginPath(); x.moveTo(ux - bw / 2, uy); x.lineTo(ux, uy + 44); x.lineTo(ux + bw / 2, uy); x.lineTo(ux + bw / 2, uy + bh); x.lineTo(ux - bw / 2, uy + bh); x.closePath(); x.fill(); x.stroke();
+      if (auf <= .5) { x.fillStyle = '#d8c194'; x.beginPath(); x.moveTo(ux - bw / 2, uy); x.lineTo(ux, uy + 44 * (1 - auf)); x.lineTo(ux + bw / 2, uy); x.closePath(); x.fill(); x.stroke(); }
+      x.textAlign = 'left'; x.font = '15px system-ui'; x.fillStyle = F.dim; x.fillText('Du machst mit ab', 485, 60); x.fillStyle = F.akzent; x.font = '700 21px system-ui'; x.fillText(eur(e.L), 485, 85);
+      if (zeig >= 1) { x.font = '800 23px Bahnschrift, system-ui'; x.fillStyle = e.an ? F.gain : F.dim; x.fillText(e.an ? 'DIE WETTE GILT' : 'KEINE WETTE', 485, 125); x.font = '14px system-ui'; x.fillStyle = F.dim; x.fillText(e.an ? `${eur(s.pU)} gegen ${eur(EINSATZ)}` : 'Die Show läuft trotzdem.', 485, 146); }
+      /* Preise auf der Bühne; ab der Marke ist die Wette gewonnen */
+      const X0 = 305, B = 385, zahlM = Math.max(s.g, h), max = H - 200; let sp = 1; while (Math.ceil(zahlM / sp) * Math.min(B / sp, 40) > max) sp++; const z = Math.min(B / sp, 40);
+      x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`Für die Wette nötig: mindestens ${stk(s.g)}`, X0, 184);
+      for (let i = 0; i < Math.max(s.g, st.h); i++) { const px = X0 + (i % sp + .5) * z, py = 196 + (Math.floor(i / sp) + .5) * z; if (i >= s.g) { x.fillStyle = 'rgba(95,227,154,.25)'; x.fillRect(px - z / 2, py - z / 2, z, z); } preisbild(x, px, py, z / 46, m.key, i >= st.h); }
+      mitlaufen(x, W, H, 720, s.v2, st.h, zu, aus, k => k >= s.g, s.g - .5, aus ? `Grün: mindestens ${stk(s.g)} (${pct(s.P)}). Rot: weniger.` : `Wie viele ${m.mz} gehen heute weg?`);
+      const heute = !e.an ? 0 : h >= s.g ? s.pU : -EINSATZ; set('z1', `${st.i} von ${s.n2}`); set('z2', zahl(st.h)); set('z3', zeig < 1 ? '…' : !e.an ? 'keine Wette' : zu ? vz(heute, 0) : 'offen', e.an && zu ? (heute > 0 ? 'gain' : 'loss') : ''); set('z4', aus ? vz(s.h100.summe, 0) : '…', aus ? (s.h100.summe > 0 ? 'gain' : 'loss') : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const bestellung = {
+    id: 'bestellung', werte: (s, [x]) => P.werteBestellung(s, x), lauf: laufFreitag,
+    stelle(s) {
+      const { mz } = s.preis, C = s.lage === 'C';
+      return { rede: ['wirt', `Bei mir geht kein Gewinner leer aus. Na gut, fast keiner: Die ${mz} müssen mit einer Wahrscheinlichkeit von mindestens <b>${zahl(100 * s.level)}${NB}%</b> reichen.`], auftrag: C ? 'Wie viele Kartons bestellst du nach?' : `Wie viele ${mz} bestellst du nach?`,
+        ziel: 'Ziel: so wenige wie möglich, aber der Festwirt muss zufrieden sein. 0 heißt: Der Vorrat genügt.', einheit: C ? 'Kartons' : mz, knopf: 'Bestellen', leer: 'Trage eine Anzahl ein, 0 für keine Bestellung.' };
+    },
+    pruefe: (s, [x]) => !ganz(x) ? (s.lage === 'C' ? 'Nur ganze Kartons, mindestens 0.' : 'Nur ganze Stücke, mindestens 0.') : s.lager + (x - (s.lage === 'C' ? 1 : 0)) * s.karton > s.n ? `Es drehen nur ${s.n} Gäste. So viele ${s.preis.mz} können gar nicht weggehen.` : '',
+    text: (s, { x }) => !x ? 'Nichts nachbestellt' : s.lage === 'C' ? `${zahl(x)} ${x === 1 ? 'Karton' : 'Kartons'} bestellt` : `${stk(x)} nachbestellt`,
+    beste: s => s.soll, schlecht: s => s.soll ? Math.floor(s.soll / 3) : 6,
+  };
+  const wette = {
+    id: 'wette', werte: (s, [x]) => P.werteWette(s, x), lauf: laufSamstag,
+    stelle: s => ({ rede: ['mod', `Kleine Wette? Gehen heute <b>mindestens ${s.g}</b> ${s.preis.mz} weg, bekommst du von mir den Betrag in diesem Umschlag. Sonst bekomme ich ${eur(EINSATZ)} von dir. Nenn mir zuerst den kleinsten Betrag, zu dem du mitmachst.`],
+      auftrag: 'Ab welchem Betrag machst du mit?', ziel: `Liegt im Umschlag mindestens so viel, gilt die Wette, und zwar mit dem Betrag des Moderators. Sonst gibt es keine Wette. Ziel: nur mitmachen, wenn es sich auf lange Sicht für dich lohnt. Für heute liegen genug ${s.preis.mz} bereit.`, einheit: '€', knopf: 'Umschlag öffnen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x < 0 ? 'Trage einen Betrag ein.' : '', text: (s, { L }) => `Wette ab ${eur(L)}`,
+    beste: s => Math.round(s.fair), schlecht: s => s.umschlag === 'ueber' ? s.pU + 40 : 20,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('abendshow'), logik: P, auswahl: PREISE,
+    ablauf: [0, 1, 2, 3, 4, bestellung, 5, 6, 7, wette],
+    texte: {
+      teil: () => samstag() ? 'Oktoberfest, Samstag' : 'Oktoberfest, Freitag',
+      start: { titel: 'Was gibt es heute zu gewinnen?', text: 'Das Schulfest hat sich herumgesprochen: Du bist mit deinem Glücksrad für die Abendshow im Festzelt gebucht. Ausgeloste Gäste drehen auf der Bühne je einmal. Such dir den Hauptpreis aus. Danach kommen die Leute vom Zelt mit Fragen, und du entscheidest.' },
+      tipp: { von: 'Vom Stammtisch', knopf: 'Am Stammtisch nachfragen' }, kauf: { wer: 'Statistikerin' },
+    },
+    leute: FESTLEUTE,
+    /* ?ausfall=ansage-einzeln|ansage-summe|neuk-summe legt zum Prüfen fest, wann der Binomial-Rechner ausfällt */
+    neu(s) { const au = /^(ansage|neuk)-(einzeln|summe)$/.exec(new URLSearchParams(location.search).get('ausfall') || ''); if (au) s.ausfall = { frage: au[1], bild: au[2] }; return { abend: P.erlebe(s) }; },
+    bild(x, W, H, m) { buehnenrad(x, W * .3, 86, 76, m.hit, 0, m.key); preisbild(x, W * .76, 92, m.key === 'riese' ? 3.6 : m.key === 'herz' ? 2.9 : 2.7, m.key); },
+    kulisse: festzelt, links, rechts, rechner: W.rechner, male: maleBild, meldung,
+    /* 0,137 statt 13,7 ist ein Versehen bei der Schreibweise, kein falscher Versuch */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Trage die Wahrscheinlichkeit in Prozent ein: 0,5 wären 50.' : '',
+    wertText: q => q.einheit === '€' ? eur(q.soll) : q.einheit === '%' ? pct(q.soll / 100) : q.id === 'nieten' ? `${zahl(q.soll)} Brezen` : stk(q.soll),
+    bilanz(s) {
+      const m = s.preis, [a, b] = PREISE.filter(p => p !== m);
+      return { titel: `Zwei Abende im Festzelt, mit ${m.dat}`, name: m.name, knopf: 'Anderen Preis wählen', bild: (x, W, H) => preisbild(x, W / 2, H / 2 + 2, 1.8, m.key),
+        saetze: [`Mit ${a.dat} oder ${b.dat} sieht der Abend anders aus: andere Zahlen, andere Lage, andere Wette.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

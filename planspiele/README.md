@@ -12,9 +12,15 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `kasse.js` | Gemeinsamer Baustein aller Planspiele: Kassenanzeige, Stand je Kapitel, Schlösser (siehe „Kasse und Aufstieg“). |
 | `kapitel-baustein/` | Baustein für Spiele nach dem Kapitelmuster: Oberfläche der Kapitel, Rahmen des Spiels, Prüfskripte. Aufbau in dessen `README.md`. |
 | `velotec-1/` | „Velotec: Gründerjahre“, das erste Spiel auf dem Baustein: Startseite, `plan.js` und je Kapitel ein Ordner. |
-| `velotec-2/` | „Velotec: Global Player“, bisher nur Startseite und Grafik, noch nicht auf `/planspiele/` verlinkt. |
+| `velotec-2/` | „Velotec: Global Player“, bisher mit dem Kapitel „Der Hype“, die übrigen vier sind angekündigt. |
 | `velotec-gemeinsam/` | Kostenfunktion, Rechner und Aussehen für die Kapitel beider neuen Velotec-Spiele. |
-| `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`, `aussenposten`), Aufbau in `<spiel>/README.md`. `velotec` ist die alte Fassung und bleibt, bis die neuen Spiele seine Kapitel ersetzt haben. |
+| `aussenposten-1/` | „Außenposten“ auf dem Baustein, mit den Kapiteln „Zwei Funksprüche“, „Jede Tonne zählt“, „Strandgut“ und „Alles muss raus“. |
+| `aussenposten-gemeinsam/` | Güter, Stationen, Diagramm, Matrizenrechner, Bilder und Aussehen für die Kapitel des Außenpostens. |
+| `bude-1/` | „Die Bude“ auf dem Baustein, bisher mit den Kapiteln „Krauses Erbe“ und „Die Abendshow“, die übrigen vier sind angekündigt. |
+| `bude-gemeinsam/` | Räder, Verteilungstabelle, Bilder und Aussehen für die Kapitel der neuen Bude. |
+| `deadstock-1/` | „Deadstock“ auf dem Baustein, bisher mit dem Kapitel „Der Scanner piept“, die übrigen fünf sind angekündigt. |
+| `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Bilder und Aussehen für die Kapitel des neuen Deadstock. |
+| `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`), Aufbau in `<spiel>/README.md`. `bude`, `velotec` und `deadstock` sind alte Fassungen und bleiben, bis die neuen Spiele ihre Kapitel ersetzt haben. |
 
 ## Ein Planspiel aufnehmen
 
@@ -28,7 +34,7 @@ Neue Spiele entstehen auf dem Baustein (`kapitel-baustein/README.md`, „Ein Pla
 
 ## Kasse und Aufstieg
 
-Die Planspiele bleiben getrennt; gemeinsam ist nur `kasse.js` (Entscheidungen in `docs/plattform/spiele.md`, „Kasse und Aufstieg“). Es kennt zwei Arten von Spielen: mit Spielwährung und „gemeistert“ (die vier älteren, dieser Abschnitt) und mit Punkten (siehe „Spiele mit Punkten“). Ein älteres Spiel braucht fünf Aufrufe:
+Die Planspiele bleiben getrennt; gemeinsam ist nur `kasse.js` (Entscheidungen in `docs/plattform/spiele.md`, „Kasse und Aufstieg“). Es kennt zwei Arten von Spielen: mit Spielwährung und „gemeistert“ (die drei älteren, dieser Abschnitt) und mit Punkten (siehe „Spiele mit Punkten“). Ein älteres Spiel braucht fünf Aufrufe:
 
 | Aufruf | Wo im Spiel |
 |---|---|

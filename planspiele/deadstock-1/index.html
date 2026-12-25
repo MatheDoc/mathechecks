@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadstock</title>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../deadstock-gemeinsam/deadstock.css">
+</head>
+<body>
+<script src="../../assets/js/spielstand.js"></script>
+<script src="../kasse.js"></script>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/leute.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
+<script src="../kapitel-baustein/spiel.js"></script>
+<script src="plan.js"></script>
+<script src="../deadstock-gemeinsam/bilder.js"></script>
+<script>
+'use strict';
+(() => {
+  const { markt, shop, labor, karte } = DeadBilder;
+  SPIEL.startseite({
+    /* oben der Flohmarkt am Abend, ab der zweiten Stufe das Lager des Online-Shops, zuletzt das Prüfzentrum */
+    lang: true, kulisse(c, W, H, t, { boden, links, stufen }) {
+      const y1 = Math.round(stufen[1].y - 16), y2 = Math.round(stufen[2].y - 16), teil = (von, bis, male, frei) => { c.save(); c.translate(0, von); c.beginPath(); c.rect(0, 0, W, bis - von); c.clip(); male(c, W, bis - von, t, { ...frei, y: frei.y - von }); c.restore(); };
+      c.save(); c.beginPath(); c.rect(0, 0, W, y1); c.clip(); markt(c, W, y1, t, { G: Math.round(boden), x: Math.round(links + 20) }); c.restore();
+      teil(y1, y2, shop, stufen[1].frei); teil(y2, H, labor, stufen[2].frei);
+    },
+    bilder: Object.fromEntries(['acht', 'kartons', 'zoll', 'absender', 'scanner', 'naht'].map(k => [k, karte(k)])),
+  });
+})();
+</script>
+</body>
+</html>

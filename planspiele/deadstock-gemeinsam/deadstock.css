@@ -1,0 +1,22 @@
+/* Gemeinsames Aussehen von Deadstock, nach kapitel.css laden. Farben der Stufe Prüfzentrum; Flohmarkt und Online-Shop setzen später eigene. */
+:root { --bg: #08040f; --panel: rgba(24,13,42,.95); --panel-hi: #2f1d52; --border: rgba(200,160,255,.2); --tief: #07030d;
+  --text: #f7f1ea; --body: #d8cde0; --dim: #a797b8; --gain: #5fe39a; --loss: #ff6b7d; --akzent: #ff8a45;
+  --rand: rgba(215,185,255,.36); --kopf: #4a2f78; --blase: #f3ecf9; --blase-text: #1d1229; --blase-wer: #7a3fb0; }
+.buero { grid-template-columns: minmax(0, .98fr) minmax(0, 1.3fr) minmax(0, 1.16fr); }
+input.gross { width: 112px; } .antwort .row .btn { padding-inline: 14px; }   /* Zahl, „Paare“, Knopf und Punkte in einer Zeile */
+.panel.eng { padding: 12px 16px; } .quer { text-decoration: overline; text-decoration-thickness: 1.5px; }
+
+/* Baum- und Tafelblatt */
+.blatt { padding: 12px 14px 10px; } .reiter { display: flex; gap: 5px; align-items: center; margin-bottom: 8px; } .reiter button { background: none; border: 1px solid transparent; border-radius: 7px; padding: 3px 8px; min-height: 28px; font-size: 13px; line-height: 1.2; color: var(--dim); } .reiter button:hover { background: var(--panel-hi); } .reiter button.an { color: var(--text); border-color: var(--rand); background: var(--panel-hi); } .reiter .leer { text-decoration: underline; padding-inline: 4px; }
+.baum { position: relative; } .baum svg { position: absolute; inset: 0; } .baum path { fill: none; stroke: var(--dim); stroke-width: 1.4; } .bf { position: relative; display: inline-block; width: 64px; height: 28px; } .baum .bf { position: absolute; transform: translateY(-50%); }
+.baum .kn { position: absolute; transform: translateY(-50%); min-width: 16px; font: 600 15px/1 Cambria, Georgia, serif; color: var(--text); background: #180d2a; padding: 3px 3px; }
+.blatt input { width: 100%; height: 28px; padding: 2px 5px; font-size: 14px; text-align: right; border-radius: 6px; background: var(--tief); } .bw { position: absolute; inset: 0; width: 100%; padding: 0 5px; text-align: right; background: var(--panel-hi); border: 1px dashed var(--rand); border-radius: 6px; color: var(--akzent); font: 600 14px/1 Consolas, ui-monospace, monospace; white-space: nowrap; overflow: hidden; } .bw:hover { border-color: var(--akzent); } .bw[hidden] { display: none; }
+.rand { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--border); } .rand b { font: 600 15px/1 Cambria, Georgia, serif; color: var(--text); } .rand .bf { width: 92px; } .rand .small { margin-right: auto; }
+.tafel th { font: 600 16px/1.2 Cambria, Georgia, serif; color: var(--text); padding: 4px; text-align: center; } .tafel td { padding: 4px; border: 1px solid var(--border); } .tafel .bf { display: block; width: 100%; height: 32px; } .tafel input { height: 32px; } .hinw { margin-top: 7px; line-height: 1.35; font-size: 13px; color: var(--dim); min-height: 36px; } .hinw.loss { color: var(--loss); }
+
+/* Unterlagen links */
+.ut { margin-top: 5px; font-size: 14.5px; } .ut td, .ut th { padding: 2px 0; border: 0; text-align: right; white-space: nowrap; } .ut td:first-child, .ut th:first-child { text-align: left; } .ut td { color: var(--text); font-weight: 650; } .ut th { font-size: 12.5px; font-weight: 600; color: var(--dim); }
+
+/* Vorlesetext von MathJax: unsichtbar, darf die Karte aber nicht verbreitern */
+mjx-container mjx-assistive-mml { width: 1px !important; }
+.stufe-kopf > *, .modelle + p, .spielkopf .hero p { text-shadow: 0 1px 5px #000, 0 0 12px #000; } .hero h1 { text-shadow: 0 0 26px rgba(185,140,255,.45); }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Bude: Krauses Erbe</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../bude-gemeinsam/bude.css">
+<style>
+  #rad { display: block; width: 100%; height: 262px; }
+  .daten td { padding: 3px 0; } .daten td:last-child { text-align: right; color: var(--text); font-weight: 650; white-space: nowrap; }
+  .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.8fr); }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../bude-gemeinsam/glueck.js"></script>
+<script src="../../bude-gemeinsam/werkzeug.js"></script>
+<script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Erbe, { zahl, eur, ganz, GROSS } = Kern, { RAEDER } = P, { set } = K, B = BudeBilder, W = BudeWerkzeug, F = B.FARBEN;
+  const radVon = s => ({ key: s.rad.key, N: s.N, k: s.k }), samstag = () => K.ab(4), merkblatt = () => K.ab('samstag') && (K.S.gelesen.includes('samstag') || K.schritt.was !== 'samstag'), fak = s => zahl(s.faktor, ganz(s.faktor) ? 0 : 1), stufe = s => s.st === 1 ? 'in ganzen Euro' : 'in Schritten von 0,50 €';
+
+  /* ================= Links die Lage, rechts Rad und Rechner ================= */
+  function links(s) {
+    const sa = samstag(), z = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+    const daten = `<table class="daten">${z('Einsatz', eur(s.e))}${z('Felder', s.N)}${z('Hauptgewinn, 1 Feld', `${eur(sa ? s.a1 : s.a0)}${sa ? '' : ' <span class="dim">(Krause)</span>'}`)}${z(`Trostpreis, ${s.k} Felder`, `je ${eur(s.t)}`)}${z('Spiele an beiden Tagen', s.n)}${z('Für die Klassenfahrt nötig', eur(s.ziel))}</table>`;
+    const lage = sa ? `<h2>Samstag</h2><p style="margin-top:5px">Vormittag: <b class="hell">${s.vor} Spiele</b>, ${s.H} Hauptgewinne, ${s.T === 1 ? 'ein Trostpreis' : `${s.T} Trostpreise`}. Am Nachmittag folgen noch ${s.nach} Spiele.</p>${merkblatt() ? `<p style="margin-top:5px"><b class="hell">Merkblatt:</b> typische Abweichung pro Spiel höchstens das ${fak(s)}-Fache des Einsatzes.</p>` : ''}`
+      : `<h2>Freitag</h2><p style="margin-top:5px">Heute ${s.fr} Spiele, morgen ${s.n - s.fr}. Der Erlös bezahlt den Bus für die Klassenfahrt.</p>`;
+    const notiz = K.S.notiz.filter(q => !sa || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS }));
+    return `<div class="panel eng">${lage}</div><div class="panel eng"><h3>Rad und Preise</h3>${daten}</div><div class="panel eng">${K.notizblock(notiz)}</div>`;
+  }
+  const rechts = () => (K.ab(5) ? W.tabelle() : '<div class="panel eng"><canvas id="rad"></canvas></div>') + `<div class="panel"><h3>Taschenrechner</h3><div style="margin-top:9px">${K.taschenrechner('z. B. 3*(8-x)', { x: true })}</div></div>`;
+  function male() { const c = K.el('rad'), s = K.S.s; if (!c) return; const x = K.fit(c), H = c.clientHeight, sa = samstag(); B.rad(x, c.clientWidth / 2, H / 2 + 4, H / 2 - 14, radVon(s), 0, { a: sa ? s.a1 : s.a0, t: s.t }); }
+
+  const meldung = (was, s) => was === 0 ? ['krause', `Vierzig Jahre stand ich mit diesem Rad auf jedem Fest. Jetzt gehört es euch! Der Hauptgewinn ist bei mir ${eur(s.a0)}. Ob ihr das so lasst, müsst ihr selbst wissen.`]
+    : was === 4 ? ['kasse', `Dein Klassenlehrer hat gestern Abend noch einmal nachgerechnet, am Rad stehen jetzt <b>${eur(s.a1)}</b>. Und dann dieser Vormittag: Bei ${s.vor} Spielen kam ${s.H}-mal der Hauptgewinn!`]
+    : was === 5 ? ['wartin', 'Vielleicht springt der Förderverein ein, wenn ihr heute Nachmittag Verlust macht. Vorher muss ich wissen, wie stark es an eurem Rad schwankt. Ich habe euch eine Tabelle mitgebracht: Ihr tragt ein, was ein Spiel bringen kann, das Ausrechnen übernimmt sie.']
+    : was === 'samstag' ? ['wartin', `Unser Merkblatt gilt für alle Stände: Pro Spiel darf es typischerweise höchstens um das <b>${fak(s)}-Fache des Einsatzes</b> vom Durchschnitt abweichen. Dann übernehmen wir einen Verlust vom Nachmittag.`] : null;
+
+  /* ================= Läufe: links das Rad, in der Mitte die Kasse, rechts die Schlange ================= */
+  const HOCH = 236;
+  function szene(x, w, h, s, u, { a, folge, E, soll, stempel }) {
+    x.clearRect(0, 0, w, h); const r = radVon(s), letzte = folge[folge.length - 1]; B.rad(x, 118, h / 2 + 4, 100, r, B.auslauf(r, letzte, u), { a, t: s.t, licht: u < 1 ? Math.floor(u * 24) : 0 });
+    B.legende(x, 296, 15); const L = B.kassenlauf(x, { X: 238, Y: 26, B: w - 238 - 330, H: h - 26, folge, betrag: [s.e, s.e - s.t, s.e - a], E, u });
+    const n = Math.max(2, Math.min(16, Math.round(11 * (a / soll) ** 2))); B.schild(x, w - 160, 36, eur(a), 'Hauptgewinn'); x.fillStyle = 'rgba(255,220,205,.16)'; x.fillRect(w - 300, h - 12, 290, 3); B.schlange(x, w - 296, h - 12, 280, n);
+    if (u >= 1) B.stempel(x, w - 160, 100, ...stempel); return L;
+  }
+  function laufFreitag(s, e) {
+    const folge = P.erlebe(s).freitag, stempel = e.d >= 0 ? ['Klassenfahrt gesichert', F.gain] : ['Reicht im Schnitt nicht', F.loss];
+    return { zaehler: ['Spiele', 'In der Kasse', 'Im Schnitt zu erwarten', 'Hauptgewinne'], warten: 'Die Bude ist offen. Das Rad dreht sich.', hoehe: HOCH, dauer: 6, titel: 'Der Freitag', bericht: P.bericht1(s, e, folge), male(u, x, w, h) {
+      const L = szene(x, w, h, s, u, { a: e.a, folge, E: e.E, soll: s.a1, stempel }); set('z1', `${L.gespielt} von ${s.fr}`); set('z2', eur(L.kasse), L.kasse < 0 ? 'loss' : 'gain'); set('z3', eur(L.gespielt * e.E)); set('z4', zahl(L.haupt));
+    } };
+  }
+  function laufSamstag(s, e) {
+    const folge = P.erlebe(s).samstag, stempel = !e.deckt ? ['Förderverein lehnt ab', F.loss] : e.reicht ? ['Förderverein sagt zu', F.gain] : ['Reicht im Schnitt nicht', F.loss];
+    return { zaehler: ['Spiele', 'Nachmittag', 'Im Schnitt zu erwarten', 'Verluste trägt'], warten: 'Der Nachmittag beginnt. Bringt er wieder Geld?', hoehe: HOCH, dauer: 6, titel: 'Der Nachmittag', bericht: P.bericht2(s, e, folge), male(u, x, w, h) {
+      const L = szene(x, w, h, s, u, { a: e.a, folge, E: e.E, soll: s.a1, stempel }); set('z1', `${L.gespielt} von ${s.nach}`); set('z2', eur(L.kasse), L.kasse < 0 ? 'loss' : 'gain'); set('z3', eur(L.gespielt * e.E)); set('z4', e.deckt ? 'der Förderverein' : 'ihr selbst', e.deckt ? 'gain' : 'loss');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const pruefe = (s, [a]) => a <= s.t ? 'Der Hauptgewinn muss mehr wert sein als ein Trostpreis.' : !P.vielfach(a, s.st) ? `Der Hauptgewinn steht ${stufe(s)} am Rad.` : a > 5 * s.N * s.e ? 'So viel Geld habt ihr nicht.' : '';
+  const schlange = 'Je höher der Hauptgewinn, desto länger die Schlange.';
+  const freitag = {
+    id: 'freitag', werte: (s, [a]) => P.werte1(s, a), lauf: laufFreitag, pruefe,
+    stelle: s => ({ rede: ['lehrer', `Für den Bus brauchen wir im Schnitt mindestens <b>${eur(s.ziel)}</b> aus allen ${s.n} Spielen zusammen. ${schlange} Was schreiben wir ans Rad?`],
+      auftrag: 'Welchen Hauptgewinn schreibst du ans Rad?', ziel: `Ziel: so hoch wie möglich, aber im Schnitt müssen ${eur(s.ziel)} zusammenkommen. ${s.st === 1 ? 'Ganze Euro' : 'In Schritten von 0,50 €'}, Trostpreise bleiben.`, einheit: '€', knopf: 'Bude öffnen', leer: 'Trage einen Betrag ein.' }),
+    text: (s, { a }) => `Freitag: ${eur(a)} Hauptgewinn`, beste: s => s.a1, schlecht: s => s.a1 + 4 * s.st,
+  };
+  const nachmittag = {
+    id: 'samstag', werte: (s, [a]) => P.werte2(s, a), lauf: laufSamstag, pruefe,
+    stelle: s => ({ rede: ['lehrer', `Den Förderverein hätte ich gern dabei. Die ${eur(s.ziel)} aus ${s.n} Spielen brauchen wir im Schnitt aber weiterhin. ${schlange}`],
+      auftrag: 'Welcher Hauptgewinn steht am Nachmittag am Rad?', ziel: `Ziel: so hoch wie möglich, aber der Förderverein muss mitmachen und die Klassenfahrt bezahlbar bleiben. ${s.st === 1 ? 'Ganze Euro' : 'In Schritten von 0,50 €'}, Trostpreise bleiben.`, einheit: '€', knopf: 'Bude öffnen', leer: 'Trage einen Betrag ein.' }),
+    text: (s, { a }) => `Samstag: ${eur(a)} Hauptgewinn`, beste: s => s.a2, schlecht: s => s.a1 + 3 * s.st,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('erbe'), logik: P, auswahl: RAEDER,
+    ablauf: [0, 1, 2, 3, freitag, 4, 5, 6, 7, nachmittag],
+    texte: {
+      teil: () => samstag() ? 'Schulfest, Samstag' : 'Schulfest, Freitag',
+      start: { titel: 'Welches Rad nimmst du mit?', text: 'Herr Krause geht in Rente und schenkt deiner Klasse eines seiner Glücksräder. Beim Schulfest soll es Geld für die Klassenfahrt bringen. Such dir eins aus. Danach kommen deine Leute mit Fragen, und du entscheidest, wie hoch der Hauptgewinn ist.' },
+      tipp: { von: 'Von der Losbude nebenan', knopf: 'An der Losbude fragen' }, kauf: { wer: 'Schülerfirma' },
+    },
+    leute: B.LEUTE, bild: (x, w, h, m) => B.radkarte(x, w, h, m.key), kulisse: B.schulfest, links, rechts, rechner: W.rechner, male, meldung,
+    wertText: q => q.einheit === '%' ? Glueck.pct(q.soll / 100) : eur(q.soll),
+    bilanz(s) {
+      const [a, b] = RAEDER.filter(m => m !== s.rad);
+      return { titel: `Krauses Erbe, ${s.rad.name}`, name: s.rad.name, knopf: 'Anderes Rad wählen', bild: (x, w, h) => B.rad(x, w / 2, h / 2 + 2, h / 2 - 5, radVon(s)), saetze: [`Am ${a.name} oder am ${b.name} sieht es anders aus: anderer Einsatz, andere Felder, eine andere Grenze.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

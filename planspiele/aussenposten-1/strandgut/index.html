@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Außenposten: Strandgut</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../aussenposten-gemeinsam/aussenposten.css">
+<link rel="stylesheet" href="../../aussenposten-gemeinsam/guertel.css">
+<style>
+  .kt { table-layout: fixed; width: 100%; } .kt td:nth-child(n), .kt th { text-align: right; } .kt td:nth-child(n+2) { color: var(--text); font-weight: 650; } .kt td:first-child { text-align: left; }
+  .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.9fr); } .bericht td { padding-block: 4px; } .bericht td:nth-child(n+2), .bericht th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+  .bericht tr.kgut td:last-child { color: var(--gain); font-weight: 700; } .bericht tr.kschlecht td:last-child { color: var(--loss); font-weight: 700; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../aussenposten-gemeinsam/matrizen.js"></script>
+<script src="../../aussenposten-gemeinsam/posten.js"></script>
+<script src="../../aussenposten-gemeinsam/werkzeug.js"></script>
+<script src="../../aussenposten-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Strandgut, { zahl, und, ganz, GROSS } = Kern, { sum } = Matrizen, { ROH, TEILE, MODULE, teil, t } = Posten, { ASTEROIDEN, FREMD, HECK, fremd } = P, { set, anteil } = K, { FARBEN, LEUTE, bauteil, fremdteil, wrack, sterne, fels, bergung, asteroid } = PostenBilder;
+  const F = { ...K.farben(), ...FARBEN }, zwei = () => K.ab(5), leer = (n, m) => Array.from({ length: n }, () => Array(m).fill(null));
+  /* Bekannt sind erst RZ und RE, nach dem Ereignis ZE und ein neues RE */
+  const W = PostenWerkzeug({ matrizen: () => { const s = K.S.s; return zwei() ? { ZE: s.ZE2, RE: s.RE2 } : { RZ: s.RZ, RE: s.RE }; }, ops: ['mal', 'inv'], eigene: ['v2', 'v3'], brueche: true });
+  const weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); };
+
+  /* ================= Links die Lage, rechts Baupläne und Rechner ================= */
+  function links(s) {
+    const notiz = K.S.notiz.filter(q => !zwei() || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })), tab = (kopf, L) => `<table class="ut kt"><tr><th></th>${kopf.map(x => `<th>${x}</th>`).join('')}</tr>${L.map(z => `<tr>${z.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+    const lage = !zwei() ? `<div class="panel eng"><h2>Das Wrack</h2><p style="margin-top:5px"><b class="hell">Wohnmodule und Labormodule</b> einer alten Bauart, von beiden mehr als genug.</p><p style="margin-top:5px">Der Rover kann nur bei <b class="hell">einer</b> Sorte festmachen. Jedes Modul, das ihr öffnet, kostet einen Außeneinsatz.</p></div>
+        <div class="panel eng"><h3>Reparatur der Station</h3>${tab(TEILE.map(x => x.m), [['nötig', ...s.bedarf.map(x => zahl(x))], ['im Depot', ...s.depot.map(x => zahl(x))]])}</div>`
+      : `<div class="panel eng"><h2>Wasser wird knapp</h2><p style="margin-top:5px">Bis zum nächsten Frachter braucht ihr <b class="hell">${t(s.eisSoll)} Eis</b>, im Tank sind noch <b class="hell">${t(s.tank)}</b>.</p></div>
+        <div class="panel eng"><h3>Fremde Bauteile im Depot</h3>${tab(FREMD.map(x => x.m), [['Stück', ...s.vorrat.map(x => zahl(x))]])}<p style="margin-top:5px">Darin steckt Eis. Was ihr einschmelzt, ist verloren.</p></div>`;
+    return `${lage}<div class="panel eng">${K.notizblock(notiz)}</div>`;
+  }
+  function rechts(s) {
+    const roh = ROH.map(r => r.n), teile = TEILE.map(x => x.e), fr = FREMD.map(x => x.e);
+    return (zwei() ? W.plankarte('Module aus dem Heck', W.diagramm(leer(2, 2), s.ZE2, [roh.slice(0, 2), fr, HECK.map(x => x.e)]), [{ k: 'ZE', zeilen: fr, spalten: ['Frachtm.', 'Funkm.'] }, { k: 'RE', zeilen: roh.slice(0, 2), spalten: ['Frachtm.', 'Funkm.'] }], '$ZE$: beim Öffnen gezählt. $RE$: vom Scanner, in Tonnen je Modul.')
+      : W.plankarte('Module im Wrack', W.diagramm(s.RZ, leer(3, 2)), [{ k: 'RZ', zeilen: roh, spalten: teile }, { k: 'RE', zeilen: roh, spalten: ['Wohnm.', 'Laborm.'] }], '$RZ$: übliche Bauteile. $RE$: vom Scanner, in Tonnen je Modul.')) + W.rechnerkarte();
+  }
+  /* Mit dem Ereignis wechseln die Matrizen, der Rechner beginnt neu */
+  function male() { const S = K.S; if (zwei() && !S.mr.zwei) S.mr = { ...W.neu().mr, zwei: true }; W.male(); }
+
+  const meldung = (was, s) => was === 0 ? ['chefin', `Ein Meteorit hat unsere Station getroffen. Für die Reparatur brauchen wir <b>${teile(s.bedarf)}</b>. Ein Teil davon liegt im Depot. Und draußen treibt ein altes Wrack vorbei …`]
+    : was === 5 ? ['lager', `Schlechte Nachricht: Der Wassertank ist leck, es sind nur noch ${t(s.tank)} Eis übrig. Wir brauchen ${t(s.eisSoll)}.<br>Im Heck des Wracks lagen Module aus fremden Bauteilen, <b>Kernen und Ringen</b>. Darin steckt Eis.`] : null;
+  const teile = v => und(v.map((x, k) => teil(x, k)));
+
+  /* ================= Lauf 1: Modul für Modul wird geöffnet, die Regale füllen sich ================= */
+  function laufWrack(s, e) {
+    const { bedarf, depot, ZE } = s, a = e.x[1] ? 1 : 0;
+    return { zaehler: ['Geöffnete Module', 'Geborgene Bauteile', 'Reparatur', 'Unnötige Einsätze'], warten: 'Der Rover ist draußen. Reichen die Bauteile?', hoehe: 214, dauer: 6, titel: 'Die Reparatur', bericht: P.berichtWrack(s, e), male(u, x, W, H) {
+      const p = anteil(u, .08, .86), n = Math.floor(e.N * p + 1e-9), aus = u >= 1, da = [0, 1, 2].map(k => ZE[k][a] * n), X0 = 500, B = W - X0 - 130; x.clearRect(0, 0, W, H);
+      x.save(); x.beginPath(); x.roundRect(0, 0, 370, H, 9); x.clip(); x.fillStyle = '#160c20'; x.fillRect(0, 0, 370, H); sterne(x, 370, H, 50, 40); fels(x, 340, H + 18, 74, 9, .4);
+      wrack(x, 215, 92 + 4 * Math.sin(u * 9), 1.35, a ? F.labor : F.wohn, -.14 + .03 * Math.sin(u * 7), true);
+      /* Rover: fährt hin, bleibt bei der Arbeit am Wrack */
+      const an = e.N ? weich(u, 0, .08) - weich(u, .88, .98) : 0, rx = 40 + 78 * an, ry = 178 - 40 * an; x.fillStyle = 'rgba(255,214,150,.2)'; x.beginPath(); x.moveTo(rx + 26, ry); x.lineTo(rx + 130, ry - 72); x.lineTo(rx + 150, ry - 8); x.fill(); x.fillStyle = '#d9c4b6'; x.strokeStyle = '#170b14'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(rx - 26, ry - 14, 52, 28, 9); x.fill(); x.stroke(); x.fillStyle = '#23131c'; x.beginPath(); x.roundRect(rx, ry - 9, 18, 12, 4); x.fill(); x.fillStyle = '#c2622e'; x.fillRect(rx - 35, ry - 6, 9, 5); x.fillRect(rx - 35, ry + 3, 9, 5); x.restore();
+      x.textAlign = 'left'; x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(e.N ? `${MODULE[a].e} ${zahl(n)} von ${zahl(e.N)}` : 'Der Rover bleibt am Stützpunkt.', 14, 24);
+      x.font = '13px system-ui'; [['im Depot', F.wohn], ['geborgen', F.orange], ['nötig', F.text]].forEach(([q, f], i) => { x.fillStyle = f; x.fillRect(X0 + i * 110, i === 2 ? 5 : 7, i === 2 ? 3 : 12, i === 2 ? 14 : 10); x.fillStyle = F.dim; x.fillText(q, X0 + 18 + i * 110, 16); });
+      TEILE.forEach((T, k) => { const y = 32 + k * 61, max = Math.max(bedarf[k], depot[k] + ZE[k][a] * e.N), w = v => B * v / max, hat = depot[k] + da[k], ok = hat >= bedarf[k]; bauteil(x, 400, y + 20, 38, k); x.font = '600 15px system-ui'; x.textAlign = 'left'; x.fillStyle = F.text; x.fillText(T.m, 430, y + 25);
+        x.fillStyle = '#0a050b'; x.beginPath(); x.roundRect(X0, y, B, 40, 6); x.fill(); x.fillStyle = F.wohn; x.fillRect(X0, y + 4, w(depot[k]), 32); x.fillStyle = F.orange; x.fillRect(X0 + w(depot[k]), y + 4, w(da[k]), 32); x.fillStyle = F.text; x.fillRect(X0 + w(bedarf[k]) - 3, y - 3, 3, 46);
+        x.textAlign = 'right'; x.font = '600 17px Consolas, monospace'; x.fillStyle = ok ? F.gain : aus ? F.loss : F.text; x.fillText(`${zahl(hat)} / ${zahl(bedarf[k])}`, W - 4, y + 26); });
+      const zuviel = e.reicht ? e.N - e.B : 0; set('z1', zahl(n)); set('z2', zahl(sum(da))); set('z3', aus ? (e.reicht ? 'gelungen' : 'gescheitert') : '…', aus ? (e.reicht ? 'gain' : 'loss') : ''); set('z4', aus ? (e.reicht ? (zuviel ? zahl(zuviel) : 'keine') : '–') : '…', aus && e.reicht ? (zuviel ? 'loss' : 'gain') : '');
+    } };
+  }
+
+  /* ================= Lauf 2: Teile wandern in den Ofen, der Tank füllt sich ================= */
+  function laufEis(s, e) {
+    const { vorrat, tank, eisSoll } = s, max = Math.max(eisSoll, tank + e.eis) * 1.12;
+    return { zaehler: ['Kerne geopfert', 'Ringe geopfert', 'Eis im Tank', 'Bis zum Frachter'], warten: 'Der Ofen läuft. Reicht das Wasser?', hoehe: 214, dauer: 6, titel: 'Das Wasser', bericht: P.berichtEis(s, e), male(u, x, W, H) {
+      const weg = e.x.map((v, k) => Math.floor(v * anteil(u, .06 + .4 * k, .46 + .4 * k) + 1e-9)), eis = tank + weg[0] * s.e[0] + weg[1] * s.e[1], aus = u >= 1; x.clearRect(0, 0, W, H);
+      /* Regale: jedes Teil einzeln, geopferte verblassen */
+      FREMD.forEach((T, k) => { const X = 10 + k * 330, spalten = vorrat[k] > 60 ? 20 : vorrat[k] > 24 ? 12 : 7, g = vorrat[k] > 60 ? 15 : vorrat[k] > 24 ? 25 : 42; x.textAlign = 'left'; x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`${T.m}: noch ${zahl(vorrat[k] - weg[k])}`, X, 18);
+        for (let i = 0; i < vorrat[k]; i++) { x.globalAlpha = i >= vorrat[k] - weg[k] ? .13 : 1; fremdteil(x, X + g / 2 + (i % spalten) * g, 32 + g / 2 + Math.floor(i / spalten) * g, g * .82, k); } x.globalAlpha = 1; });
+      /* Ofen */
+      const ox = 740, heiss = u > .06 && u < .88 && sum(e.x) > 0, gl = heiss ? .75 + .25 * Math.sin(u * 90) : .15; x.fillStyle = '#5a3f43'; x.strokeStyle = '#d9a27c'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(ox - 52, 66, 104, 118, 12); x.fill(); x.stroke(); x.fillStyle = `rgba(255,150,60,${gl})`; x.beginPath(); x.roundRect(ox - 32, 104, 64, 46, 8); x.fill(); x.fillStyle = F.dim; x.font = '13px system-ui'; x.textAlign = 'center'; x.fillText('Ofen', ox, 90); x.strokeStyle = '#8397b0'; x.lineWidth = 7; x.beginPath(); x.moveTo(ox + 54, 166); x.lineTo(ox + 118, 166); x.stroke();
+      /* Tank mit der nötigen Menge */
+      const tx = ox + 118, tb = Math.min(190, W - tx - 160), y0 = 10, h = 192, Y = v => y0 + h - h * v / max; x.fillStyle = '#0a050b'; x.beginPath(); x.roundRect(tx, y0, tb, h, 14); x.fill(); x.save(); x.clip(); x.fillStyle = '#5fb6d6'; x.fillRect(tx, Y(eis), tb, h); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(tx, Y(tank), tb, h); x.restore(); x.strokeStyle = '#8397b0'; x.lineWidth = 2.5; x.beginPath(); x.roundRect(tx, y0, tb, h, 14); x.stroke();
+      x.strokeStyle = F.text; x.lineWidth = 2; x.setLineDash([6, 4]); x.beginPath(); x.moveTo(tx - 6, Y(eisSoll)); x.lineTo(tx + tb + 10, Y(eisSoll)); x.stroke(); x.setLineDash([]); x.textAlign = 'left'; x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`nötig: ${t(eisSoll)}`, tx + tb + 16, Y(eisSoll) + 5);
+      if (Math.abs(Y(tank) - Y(eisSoll)) > 18) { x.fillStyle = F.dim; x.font = '13px system-ui'; x.fillText(`vorher: ${t(tank)}`, tx + tb + 16, Y(tank) + 5); }
+      set('z1', zahl(weg[0])); set('z2', zahl(weg[1])); set('z3', t(eis), aus ? (e.reicht ? 'gain' : 'loss') : ''); set('z4', aus ? (e.reicht ? 'reicht das Wasser' : `fehlen ${t(eisSoll - tank - e.eis)}`) : '…', aus ? (e.reicht ? 'gain' : 'loss') : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const oeffnen = {
+    id: 'oeffnen', werte: P.werteWrack, lauf: laufWrack,
+    stelle: () => ({ rede: ['pilot', 'Der Rover ist startklar. Beim Wrack kann ich nur an einer Stelle festmachen: bei den Wohnmodulen oder bei den Labormodulen. Sag mir, was ich öffnen soll.'], auftrag: 'Wie viele Module lässt du öffnen?', ziel: 'Ziel: so wenige wie möglich, aber zusammen mit dem Depot muss es für die Reparatur reichen. 0 heißt: Diese Sorte bleibt zu.', felder: MODULE.map(x => x.m), einheit: '', knopf: 'Rover losschicken' }),
+    pruefe: (s, v) => !v.every(ganz) ? 'Nur ganze Stückzahlen, mindestens 0.' : v[0] && v[1] ? 'Der Rover erreicht nur eine Sorte. Trage bei der anderen 0 ein.' : sum(v) > 999 ? 'So viele Module hat das Wrack nicht.' : '',
+    text: (s, { N, x }) => N ? `Geöffnet: ${zahl(N)} ${N === 1 ? MODULE[x[1] ? 1 : 0].e : MODULE[x[1] ? 1 : 0].m}` : 'Kein Modul geöffnet', beste: P.besteBeute, schlecht: s => { const [a, b] = P.besteBeute(s); return a + b ? [Math.floor(a / 2), Math.floor(b / 2)] : [0, 3]; },
+  };
+  const schmelzen = {
+    id: 'schmelzen', werte: P.werteEis, lauf: laufEis,
+    stelle: s => ({ rede: ['chefin', 'Der Ofen ist heiß. Kerne und Ringe sind selten, wir könnten sie später noch gut gebrauchen. Aber ohne Wasser halten wir nicht durch.'], auftrag: 'Wie viele Kerne und Ringe schmilzt du ein?', ziel: `Ziel: so wenige Teile wie möglich opfern, aber am Ende müssen ${t(s.eisSoll)} Eis im Tank sein.`, felder: FREMD.map(x => x.m), einheit: '', knopf: 'Einschmelzen' }),
+    pruefe: (s, v) => { const k = v.findIndex((x, i) => x > s.vorrat[i]); return !v.every(ganz) ? 'Nur ganze Stückzahlen, mindestens 0.' : k >= 0 ? `Im Depot sind nur ${fremd(s.vorrat[k], k)}.` : ''; },
+    text: (s, { x, N }) => N ? `Eingeschmolzen: ${und(x.map((v, k) => v ? fremd(v, k) : '').filter(Boolean))}` : 'Nichts eingeschmolzen', beste: s => s.best2, schlecht: s => sum(s.best2) ? s.best2.map(x => Math.floor(x / 2)) : [1, 1],
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('strandgut'), logik: P, auswahl: ASTEROIDEN,
+    ablauf: [0, 1, 2, 3, 4, oeffnen, 5, 6, 7, schmelzen],
+    texte: {
+      teil: s => `Station auf ${s.st.kurz}`,
+      start: { titel: 'Wo ist deine Station?', text: 'Du leitest jetzt eine Station im Asteroidengürtel. Nachschub ist weit weg, also lebst du von dem, was vorbeitreibt. Such dir einen Asteroiden aus. Danach kommt deine Crew mit Fragen, und du entscheidest.' },
+      tipp: { von: 'Aus dem Leitstand', knopf: 'Im Leitstand nachfragen' }, kauf: { wer: 'Ingenieurin' },
+    },
+    leute: LEUTE, neu: () => W.neu(), bild: (x, W, H, m) => asteroid(x, W, H, m.key), kulisse: bergung, links, rechts, male, meldung,
+    wertText: q => q.id === 'inhalt' || q.id === 'beute' ? teile(q.soll) : q.id === 'stoffe' ? `${t(q.soll[0])} Erz und ${t(q.soll[1])} Eis` : q.id === 'eis' ? `Kern ${t(q.soll[0])}, Ring ${t(q.soll[1])}` : `${zahl(q.soll[0])} ${q.einheit}`,
+    pruefeAntwort: (q, v) => v.every(ganz) ? '' : v.length > 1 ? 'Gesucht sind ganze Zahlen ab 0.' : 'Gesucht ist eine ganze Zahl.',
+    aktionen: W.aktionen,
+    bilanz(s) {
+      const [a, b] = ASTEROIDEN.filter(m => m !== s.st);
+      return { titel: `Strandgut, ${s.st.kurz}`, name: s.st.kurz, knopf: 'Anderen Asteroiden wählen', saetze: [`Vor ${a.kurz} oder ${b.kurz} treibt ein anderes Wrack: andere Module, andere Schäden, andere Vorräte.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

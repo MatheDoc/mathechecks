@@ -1,0 +1,9 @@
+/* Stufe Oktoberfest: blaue Nacht. Nach bude.css laden. */
+:root { --bg: #050f26; --panel: rgba(9,24,52,.95); --panel-hi: #17315e; --border: rgba(190,220,255,.24); --tief: #050f24;
+    --text: #f4f8ff; --body: #cfdcf2; --dim: #9db2d3; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd166;
+    --rand: rgba(190,220,255,.35); --kopf: #28497f; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
+.modelle + p { background: rgba(5,15,38,.82); } .hero h1 { text-shadow: 0 0 26px rgba(120,180,255,.4); }
+.stufe-kopf > *, .hero p { text-shadow: 0 1px 5px #030a1a, 0 0 12px #030a1a; }
+
+/* Binomial-Rechner (werkzeug.js) */
+.bin { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 7px 8px; align-items: center; margin-top: 8px; font-size: 14px; } .bin label { white-space: nowrap; }

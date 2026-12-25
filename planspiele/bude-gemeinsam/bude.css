@@ -1,0 +1,16 @@
+/* Gemeinsames Aussehen der neuen Bude, nach kapitel.css laden. Farben der Stufe Schulfest; Oktoberfest und Las Vegas setzen später eigene. */
+:root { --bg: #15122b; --panel: rgba(30,25,58,.95); --panel-hi: #3a2f68; --border: rgba(255,214,190,.2); --tief: #120f26;
+  --text: #fff8ef; --body: #ddd3e4; --dim: #a99dbd; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffc94d;
+  --rand: rgba(255,220,205,.36); --kopf: #5a4a92; --blase: #fff3e2; --blase-text: #251a2e; --blase-wer: #a03a5e; }
+input.gross { width: 124px; }
+
+/* Verteilungstabelle (werkzeug.js) */
+.vt { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 6px 5px; align-items: center; margin-top: 9px; font-size: 14px; } .vt > span { white-space: nowrap; color: var(--text); padding-right: 3px; } .vt em { font: italic 600 15px Cambria, Georgia, serif; }
+.vt input { width: 100%; min-width: 0; padding: 6px 5px; font-size: 14px; text-align: right; }
+.vt-aus { display: flex; gap: 8px; align-items: center; min-height: 46px; margin-top: 8px; font-size: 14px; line-height: 1.35; } .vt-aus .wert { flex: none; }
+
+/* Der Satz unter den Auswahlkarten steht vor den Fenstern der Schule */
+.modelle + p { width: fit-content; padding: 5px 12px; border-radius: 8px; background: rgba(21,18,43,.82); color: var(--body); }
+
+/* Überschriften über der Kulisse */
+.stufe-kopf > *, .modelle + p, .spielkopf .hero p, .hero p { text-shadow: 0 1px 5px #0c0818, 0 0 12px #0c0818; } .hero h1 { text-shadow: 0 0 26px rgba(255,120,120,.4); }

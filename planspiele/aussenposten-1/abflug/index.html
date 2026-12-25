@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Außenposten: Alles muss raus</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../aussenposten-gemeinsam/aussenposten.css">
+<link rel="stylesheet" href="../../aussenposten-gemeinsam/guertel.css">
+<style>
+  .kt { width: 100%; } .kt td:nth-child(n), .kt th { text-align: right; } .kt td:nth-child(n+2) { color: var(--text); font-weight: 650; } .kt td:first-child { text-align: left; }
+  .kt em { font: italic 600 15px Cambria, Georgia, serif; }
+  .felder { gap: 10px; } .felder input.gross, .antwort .felder input.gross { width: 68px; } .oder { flex-basis: 100%; height: 0; }
+  #sorten { display: block; width: 100%; height: 74px; background: var(--tief); border-radius: 10px; }
+  .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.75fr); } .bericht td { padding-block: 4px; } .bericht td:nth-child(n+2), .bericht th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../aussenposten-gemeinsam/matrizen.js"></script>
+<script src="../../aussenposten-gemeinsam/posten.js"></script>
+<script src="../../aussenposten-gemeinsam/werkzeug.js"></script>
+<script src="../../aussenposten-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Abflug, { zahl, ganz, GROSS } = Kern, { sum } = Matrizen, { ROH, MODULE4: MOD, t, cr } = Posten, { ASTEROIDEN, programm, verlangt } = P, { set, anteil } = K, { FARBEN, LEUTE, modul, frachter, sterne, fels, bergung, asteroid } = PostenBilder;
+  const F = { ...K.farben(), ...FARBEN }, zwei = () => K.ab(5), SORTE = [F.wohn, F.labor, F.solar, F.dock], KURZ = MOD.map(x => x.k);
+  /* r: Tanks als Spalte, d und k: Deckungsbeitrag und Baukosten je Stück als Zeile */
+  const W = PostenWerkzeug({ matrizen: () => { const s = K.S.s; return { RE: s.RE, r: s.r.map(x => [x]), d: [s.g], k: [s.k] }; }, ops: ['mal', 'lgs'], eigene: ['v4'], brueche: true });
+  const weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); };
+
+  /* ================= Links die Lage, rechts Baupläne und Rechner ================= */
+  function links(s) {
+    const notiz = K.S.notiz.filter(q => !zwei() || q.zwei || q.bleibt).map(q => ({ t: q.merke, wichtig: q.wert === GROSS }));
+    return `${zwei() ? `<div class="panel eng"><h2>Funkspruch der Kolonie</h2><p style="margin-top:5px">Sie nimmt die ganze Ladung, aber nur so: <b class="hell">${verlangt(s.bed)}</b>. Die Tanks müssen trotzdem leer werden.</p></div>`
+      : `<div class="panel eng"><h2>Die Station wird abgebaut</h2><p style="margin-top:5px">Der Frachter nimmt die Tanks nur <b class="hell">leer</b> mit. Aus dem Rest baut ihr Module.</p></div>`}
+      <div class="panel eng"><h3>Je Modul, in Credits</h3><table class="ut kt"><tr><th></th>${KURZ.map(x => `<th>${x}</th>`).join('')}</tr><tr><td>Deckungsbeitrag <em>d</em></td>${s.g.map(x => `<td>${x}</td>`).join('')}</tr><tr><td>Baukosten <em>k</em></td>${s.k.map(x => `<td>${x}</td>`).join('')}</tr></table></div>
+      <div class="panel eng">${K.notizblock(notiz)}</div>`;
+  }
+  const rechts = () => W.plankarte('Baupläne und Tanks', '<canvas id="sorten"></canvas>', [{ k: 'RE', zeilen: ROH.map(r => r.n), spalten: KURZ }, { k: 'r', spalten: ['im Tank'], zeilen: ['', '', ''] }], '$RE$: Rohstoffe in Tonnen je Modul. $r$: Inhalt der Tanks in Tonnen.') + W.rechnerkarte();
+  function male() {
+    W.male(); const c = K.el('sorten'); if (!c) return; const x = K.fit(c), B = c.clientWidth; x.textAlign = 'center'; x.font = '600 13px system-ui';
+    MOD.forEach((m, j) => { const X = B * (j + .5) / 4; modul(x, X, 28, 38, j); x.fillStyle = F.text; x.fillText(m.e, X, 65); });
+  }
+  const meldung = (was, s) => was === 0 ? ['chefin', 'Das war’s, unsere Station wird abgebaut. Der Frachter nimmt alles mit, aber die drei Tanks nur <b>leer</b>.<br>Also verbauen wir den Rest an Erz, Eis und Silikat restlos zu Modulen. Dafür gibt es viele Möglichkeiten. Hilf uns, die beste zu finden.']
+    : was === 5 ? ['funk', `Die Kolonie Ceres will uns die ganze Ladung abnehmen, aber sie stellt eine Bedingung:<br><b>${verlangt(s.bed)[0].toUpperCase() + verlangt(s.bed).slice(1)}</b>.${s.bed.art === 'kosten' ? '<br>So viel erstattet sie, keinen Credit mehr und keinen weniger.' : ''}<br>Die Tanks müssen trotzdem leer werden.`] : null;
+
+  /* ================= Bild beider Läufe: Tanks leeren sich, Module entstehen, der Frachter wartet ================= */
+  /* v: Programm, u: Fortschritt, flug: 0 am Boden bis 1 weg. Geht ein Rohstoff aus, bleibt der Bau stehen. */
+  function bau(x, W, H, s, v, u, flug, halt) {
+    const need = s.RE.map(r => sum(r.map((a, j) => a * v[j]))), stopp = Math.min(1, ...need.map((a, i) => a ? s.r[i] / a : 1)), p = Math.min(anteil(u, .04, .8), stopp), n = v.map(a => Math.floor(a * p + 1e-9)), aus = u >= .8; x.clearRect(0, 0, W, H);
+    ROH.forEach((R, i) => { const X = 8 + i * 96, y0 = 32, h = 142, rest = s.r[i] - need[i] * p, L = h * rest / s.r[i], leer = rest < 1e-6; x.textAlign = 'center'; x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(R.n, X + 37, 20);
+      x.fillStyle = '#0a050b'; x.beginPath(); x.roundRect(X, y0, 74, h, 14); x.fill(); x.save(); x.clip(); x.fillStyle = F.roh[i]; x.fillRect(X, y0 + h - L, 74, L); x.restore(); x.strokeStyle = '#8397b0'; x.lineWidth = 2.5; x.beginPath(); x.roundRect(X, y0, 74, h, 14); x.stroke();
+      const fehlt = aus && need[i] > s.r[i]; x.fillStyle = aus ? (fehlt || !leer ? F.loss : F.gain) : F.text; x.font = '600 15px Consolas, monospace'; x.fillText(fehlt ? `−${t(need[i] - s.r[i])}` : leer ? 'leer' : t(Math.ceil(rest - 1e-6)), X + 37, 198); });
+    const X0 = 420, R0 = W - 236, B = R0 - X0 - 26;
+    MOD.forEach((M, j) => { const y = 4 + j * 52; x.textAlign = 'left'; x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(M.k, 312, y + 28); x.textAlign = 'right'; x.font = '700 17px Consolas, monospace'; x.fillStyle = aus && n[j] < v[j] ? F.loss : F.text; x.fillText(zahl(n[j]), X0 - 12, y + 28); x.fillStyle = '#0a050b'; x.beginPath(); x.roundRect(X0, y, B + 10, 47, 7); x.fill();
+      let z = 1; while (z < 7 && v[j] > z * Math.floor(B / (43 / z))) z++; const g = 43 / z, sp = Math.floor(B / g); for (let i = 0; i < Math.min(n[j], z * sp); i++) modul(x, X0 + 5 + g / 2 + (i % sp) * g, y + 2 + g / 2 + Math.floor(i / sp) * g, g * .86, j); });
+    x.save(); x.beginPath(); x.roundRect(R0, 0, 236, H, 9); x.clip(); x.fillStyle = '#160c20'; x.fillRect(R0, 0, 236, H); x.translate(R0, 0); sterne(x, 236, H - 40, 46, 60); fels(x, 118, H + 78, 150, 6, .2, .6); frachter(x, 118, H - 45 - flug * (H + 140), flug > 0, .8);
+    if (halt && aus) { x.textAlign = 'center'; x.font = '600 14px system-ui'; const b = x.measureText(halt).width + 22; x.fillStyle = 'rgba(10,5,11,.88)'; x.beginPath(); x.roundRect(118 - b / 2, 8, b, 27, 7); x.fill(); x.fillStyle = flug ? F.gain : F.loss; x.fillText(halt, 118, 26); } x.restore();
+    return { n, aus };
+  }
+  const tankStand = e => e.zuviel ? 'reichen nicht' : e.leer ? 'leer' : 'nicht leer';
+
+  /* Lauf 1: Probelauf des Leitstands */
+  const laufProbe = (s, e) => ({ zaehler: ['Gebaute Module', 'Tanks', 'Ladung bringt', 'Verschenkt'], warten: 'Der Leitstand spielt dein Programm durch. Werden die Tanks leer?', hoehe: 212, dauer: 6, titel: 'Der Probelauf', bericht: P.berichtProgramm(s, e), male(u, x, W, H) {
+    const { n, aus } = bau(x, W, H, s, e.v, u, 0, e.leer ? '' : e.zuviel ? 'Bau gestoppt' : 'Tanks nicht leer'), fertig = u >= 1; set('z1', zahl(sum(n))); set('z2', aus ? tankStand(e) : '…', aus ? (e.leer ? 'gain' : 'loss') : ''); set('z3', cr(sum(n.map((a, j) => a * s.g[j])))); set('z4', fertig ? (e.leer ? (e.B > e.G ? cr(e.B - e.G) : 'nichts') : '–') : '…', fertig && e.leer ? (e.B > e.G ? 'loss' : 'gain') : '');
+  } });
+  /* Lauf 2: Es wird gebaut. Der Frachter fliegt zur Kolonie oder nach der Absage zu anderen Käufern; stimmt die Bedingung nicht, bleibt er stehen. */
+  const laufAbflug = (s, e) => ({ zaehler: ['Gebaute Module', 'Tanks', 'Bedingung', 'Frachter'], warten: e.absage ? 'Die Kolonie hat eine Absage bekommen. Der Frachter wird beladen.' : 'Der Frachter wird beladen. Nimmt die Kolonie die Ladung?', hoehe: 212, dauer: 6, titel: 'Der Abflug', bericht: P.berichtZusage(s, e), male(u, x, W, H) {
+    const los = e.absage || e.angenommen, { n, aus } = bau(x, W, H, s, e.flug, u, los ? weich(u, .84, 1) : 0, los ? (u < 1 ? '' : e.absage ? 'unterwegs zu anderen Käufern' : 'unterwegs zur Kolonie') : e.leer ? 'Kolonie lehnt ab' : e.zuviel ? 'Bau gestoppt' : 'Tanks nicht leer'); set('z1', zahl(sum(n))); set('z2', aus ? tankStand(e) : '…', aus ? (e.leer ? 'gain' : 'loss') : '');
+    set('z3', aus ? (e.absage ? 'abgesagt' : e.erfuellt ? 'erfüllt' : 'verfehlt') : '…', aus && !e.absage ? (e.erfuellt ? 'gain' : 'loss') : ''); set('z4', aus ? (e.angenommen ? 'fliegt zur Kolonie' : e.absage ? 'fliegt zu anderen' : 'bleibt stehen') : '…', aus ? (los ? 'gain' : 'loss') : '');
+  } });
+
+  /* ================= Entscheidungen ================= */
+  const zahlen = v => !v.every(ganz) ? 'Nur ganze Stückzahlen, mindestens 0.' : sum(v) > 9999 ? 'So viele Module passen nicht in den Frachter.' : !sum(v) ? 'Mindestens ein Modul muss es sein.' : '';
+  const bauen = {
+    id: 'bauen', werte: P.werteProgramm, lauf: laufProbe,
+    stelle: () => ({ rede: ['chefin', 'Bevor wir anfangen, spielt der Leitstand dein Programm einmal durch. Was wir bauen, entscheidest du.'], auftrag: 'Welches Bauprogramm legst du fest?', ziel: 'Ziel: Alle drei Tanks sind am Ende leer, und die Ladung bringt so viel Deckungsbeitrag wie möglich.', felder: KURZ, einheit: '', knopf: 'Durchspielen' }),
+    pruefe: (s, v) => zahlen(v), text: (s, e) => `Bauprogramm: ${programm(e.v)}`, beste: s => P.mvon(s, s.topt), schlecht: s => s.seed % 2 ? P.mvon(s, s.tschlecht) : P.mvon(s, s.topt).map((x, j) => j === 3 ? x + 2 : x),
+  };
+  /* Absagen ist ein eigener Knopf: Er trägt das Programm P.ABSAGE ein und schickt es ab wie jede andere Entscheidung */
+  const zusagen = {
+    id: 'zusagen', werte: P.werteZusage, lauf: laufAbflug,
+    stelle: s => ({ rede: ['funk', `Die Kolonie wartet auf Antwort: <b>${verlangt(s.bed)}</b>. Wenn wir zusagen, muss es genau stimmen. Wenn es nicht geht, sagen wir lieber gleich ab.`], auftrag: 'Sagst du zu, und mit welchem Programm?', ziel: 'Ziel: Die Bedingung ist erfüllt, und alle drei Tanks sind leer. Absagen ist nur richtig, wenn es kein solches Programm gibt.', felder: KURZ, einheit: '', knopf: 'Zusagen</button><span class="oder"></span><button class="btn ghost" data-act="absagen">Absagen, das geht nicht' }),
+    pruefe: (s, v) => P.istAbsage(v) ? '' : zahlen(v), text: (s, e) => e.absage ? 'Der Kolonie abgesagt' : `Der Kolonie zugesagt: ${programm(e.v)}`, beste: P.besteZusage, schlecht: s => s.wunsch === 'erfuellbar' && s.seed % 2 ? P.ABSAGE : P.mvon(s, s.tmin + 1),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('abflug'), logik: P, auswahl: ASTEROIDEN,
+    ablauf: [0, 1, 2, 3, 4, bauen, 5, 6, 7, zusagen],
+    texte: {
+      teil: s => `Station auf ${s.st.kurz}`,
+      start: { titel: 'Welche Station wird abgebaut?', text: 'Der letzte Frachter steht bereit, und die Tanks sind noch nicht leer. Such dir einen Asteroiden aus. Danach kommt deine Crew ein letztes Mal mit Fragen, und du entscheidest.' },
+      tipp: { von: 'Aus dem Leitstand', knopf: 'Im Leitstand nachfragen' }, kauf: { wer: 'Ingenieurin' },
+    },
+    leute: LEUTE, neu: () => W.neu(), bild: (x, W, H, m) => asteroid(x, W, H, m.key), kulisse: bergung, links, rechts, male, meldung,
+    wertText: q => q.id === 'leer' ? programm([...q.soll, 0]).replace(/ und 0.*/, '').replace(/, (\S+ Solar)-$/, ' und $1module') : q.id === 'haendler' ? programm(q.soll) : q.id === 'bereich' ? `${zahl(q.soll[0])} bis ${zahl(q.soll[1])} Dockmodule` : q.einheit === 'Credits' ? cr(q.soll[0]) : `${zahl(q.soll[0])} ${q.soll[0] === 1 ? q.einheit.replace(/(modul)e$/i, '$1') : q.einheit}`,
+    pruefeAntwort: (q, v) => v.every(ganz) ? '' : v.length > 1 ? 'Gesucht sind ganze Zahlen ab 0.' : 'Gesucht ist eine ganze Zahl.',
+    aktionen: { ...W.aktionen, absagen: () => { K.S.ein = P.ABSAGE.map(String); K.app.querySelector('[data-act=los]').click(); } },
+    bilanz(s) {
+      const [a, b] = ASTEROIDEN.filter(m => m !== s.st);
+      return { titel: `Alles muss raus, ${s.st.kurz}`, name: s.st.kurz, knopf: 'Anderen Asteroiden wählen', saetze: [`Auf ${a.kurz} und ${b.kurz} stehen auch noch Stationen: andere Tanks, andere Baupläne, eine andere Bedingung.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

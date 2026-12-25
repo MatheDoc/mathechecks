@@ -1,6 +1,6 @@
 # Kapitelmuster der Planspiele
 
-Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an vier Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent); die ersten drei gefallen dem Autor „richtig gut“, das Patent „soweit ganz gut“ (2026-12-23). Mit Lernenden nicht erprobt. Lehrjahr, Preiskampf, Das Patent und Eigenbau laufen im Planspiel `planspiele/velotec-1/`; in den älteren Spielen gelten bis zum Umbau die alten Regeln (`spiele.md`).
+Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an vier Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent); die ersten drei gefallen dem Autor „richtig gut“, das Patent „soweit ganz gut“ (2026-12-23). Mit Lernenden nicht erprobt. Lehrjahr, Preiskampf, Das Patent und Eigenbau laufen im Planspiel `planspiele/velotec-1/`, Der Hype in `planspiele/velotec-2/`, Zwei Funksprüche, Jede Tonne zählt, Strandgut und Alles muss raus in `planspiele/aussenposten-1/`, Krauses Erbe und Die Abendshow in `planspiele/bude-1/`; in den älteren Spielen gelten bis zum Umbau die alten Regeln (`spiele.md`).
 
 Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokument. Es ersetzt dort „Entscheidung bringt Geld, Kalkulation bringt weiter“ und die Wertung in Spielwährung.
 
@@ -99,7 +99,7 @@ Während der Fragen tritt die Kulisse zurück: Vorn steht das Gewählte still, b
 
 ## Umstellung der Planspiele
 
-Fertig sind das Muster, sechs Kapitel (Lehrjahr, Preiskampf, Das Patent und Eigenbau im Spiel, Abendshow und Zwei Funksprüche als Prototypen) und der gemeinsame Baustein mit Spielrahmen (`planspiele/kapitel-baustein/README.md`, dort steht auch, wie man ein Kapitel anlegt).
+Fertig sind das Muster, zwölf Kapitel (Lehrjahr, Preiskampf, Das Patent, Eigenbau, Der Hype, Zwei Funksprüche, Jede Tonne zählt, Strandgut, Alles muss raus, Krauses Erbe, Die Abendshow und Der Scanner piept) und der gemeinsame Baustein mit Spielrahmen (`planspiele/kapitel-baustein/README.md`, dort steht auch, wie man ein Kapitel anlegt).
 
 **Autor, 2026-12-23:** Die Planspiele dürfen jetzt systematisch überarbeitet werden. Sie sind ohnehin vorläufig; läuft auf der Website zwischendurch etwas nicht rund, ist das nicht schlimm.
 
@@ -108,14 +108,14 @@ Vorgehen (Reihenfolge am 2026-12-23 mit dem Autor besprochen): ein Spiel nach de
 1. **Spielrahmen** mit Preiskampf und Patent: gebaut am 2026-12-23 in `planspiele/velotec-1/`, vom Autor gesichtet: „Macht soweit einen guten Eindruck“. Aufbau in `planspiele/kapitel-baustein/README.md` („Ein Planspiel aus Kapiteln“), Speichern und Schlösser in `planspiele/README.md` („Spiele mit Punkten“). Ein weiteres Spiel bringt nur noch `plan.js`, Startseite und Kapitel mit.
 2. **Grafik**: gebaut am 2026-12-23. Der Autor wählte aus drei Richtungen „Abendlicht“ (`docs/prototypen/grafik-stilprobe/`), das Bräunliche und Werkstattmäßige passt zu den Gründerjahren. Avatare mit Ausdruck stehen im Baustein (`leute.js`), Anhänger, Kulissen und Personen von Velotec in `planspiele/velotec-gemeinsam/bilder.js`. Sichtung durch den Autor offen. Velotec, Spiel 2 darf spektakulärer aussehen: Man soll sehen, dass die Firma groß geworden ist; gebaut und gesichtet am 2026-12-23 (`planspiele/velotec-2/`).
 3. **Velotec, Spiel 1** vervollständigen: Lehrjahr gebaut am 2026-12-23, überarbeitet am 2026-12-24, Eigenbau gebaut am 2026-12-24 (Sichtung offen). Danach mit einigen Lernenden spielen.
-4. **Velotec, Spiel 2** (Global Player; am 2026-12-23 mit dem Autor vorgezogen, weil Kapitelplan und Grafik fertig sind) (e-Funktionen: Der Taschenrechner kennt $e$ und $\ln$ noch nicht). Danach entfällt die alte Fassung von Velotec.
-5. **Bude, Außenposten, Deadstock** (Vorschlag: mit der Bude beginnen, die Abendshow ist als Prototyp da): je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen.
+4. **Velotec, Spiel 2** (Global Player; am 2026-12-23 mit dem Autor vorgezogen, weil Kapitelplan und Grafik fertig sind) Der Hype gebaut am 2026-12-25 (`planspiele/velotec-2/ansturm/`, Sichtung offen), als Nächstes Die letzte Auflage. Der Taschenrechner kennt seitdem $e$ und $\ln$. Danach entfällt die alte Fassung von Velotec.
+5. **Bude, Außenposten, Deadstock**: je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen. Der Plan für den Außenposten steht seit 2026-12-25: `aussenposten-kapitelplan.md` (vier Kapitel). Gebaut sind seit 2026-12-25 „Zwei Funksprüche“ mit Spielrahmen, „Jede Tonne zählt“, „Strandgut“ und „Alles muss raus“ (`planspiele/aussenposten-1/`, Sichtung offen); das alte Spiel ist seitdem ersetzt und gelöscht. Der Plan für die Bude ebenso: `bude-kapitelplan.md` (sechs Kapitel; „Krauses Erbe“ mit Spielrahmen gebaut am 2026-12-25 in `planspiele/bude-1/`, „Die Abendshow“ am selben Tag aus dem Prototyp umgezogen, Sichtung beider offen, als Nächstes „Das Plakat“), und für Deadstock: `deadstock-kapitelplan.md` (sechs Kapitel; „Der Scanner piept“ mit Spielrahmen gebaut am 2026-12-25 in `planspiele/deadstock-1/` als Prüfstein, Sichtung offen).
 
 Das alte Spiel bleibt jeweils online, bis das neue seine Kapitel ersetzt.
 
 ## Offen
 
-- Trägt das Muster bei Zufallsszenarien? Prüfstein: Abendshow der Bude, als Prototyp gebaut am 2026-12-22 (`docs/prototypen/bude-abendshow/`). Erster Eindruck des Autors: „richtig gut“. Der Zeitraffer mit 10 000 Abenden wirkte unvermittelt, stattdessen läuft der Abend jetzt in der Verteilung mit. Der Autor hält beide Prototypen in Logik, Mathematik und Zahlenziehung für sehr gut (2026-12-22).
+- Trägt das Muster bei Zufallsszenarien? Prüfstein: Abendshow der Bude, als Prototyp gebaut am 2026-12-22, seit 2026-12-25 im Spiel (`planspiele/bude-1/abendshow/`). Erster Eindruck des Autors: „richtig gut“. Der Zeitraffer mit 10 000 Abenden wirkte unvermittelt, stattdessen läuft der Abend jetzt in der Verteilung mit. Der Autor hält beide Prototypen in Logik, Mathematik und Zahlenziehung für sehr gut (2026-12-22).
 - Erprobung mit Lernenden: Länge, Härte der Wertung, Verständlichkeit des Umschlags (Mindestpreis nennen, bevor das Angebot aufgedeckt wird). Den Umschlag will der Autor weiterverfolgen.
 - Spielrahmen: Der Abgleich mit einem echten Konto ist nicht erprobt (anmelden, zweiter Browser, abmelden).
 - Summe der Punkte über alle Spiele.

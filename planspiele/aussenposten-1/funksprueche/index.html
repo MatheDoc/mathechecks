@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Außenposten: Zwei Funksprüche</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../aussenposten-gemeinsam/aussenposten.css">
+<style>
+  .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 2.1fr); } .bericht td:nth-child(n+2), .bericht th:nth-child(n+2) { text-align: right; white-space: nowrap; } .bericht tr td { font-weight: 400; } .bericht tr.sgut td, .bericht tr.sschlecht td, .bericht tr.sgelb td { color: var(--body); font-weight: 400; } .bericht tr.sgut td:last-child { color: var(--gain); font-weight: 700; } .bericht tr.sschlecht td:last-child { color: var(--loss); font-weight: 700; } .bericht tr.sgelb td:last-child { color: var(--akzent); font-weight: 700; } .bericht tr td:first-child { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../aussenposten-gemeinsam/matrizen.js"></script>
+<script src="../../aussenposten-gemeinsam/posten.js"></script>
+<script src="../../aussenposten-gemeinsam/werkzeug.js"></script>
+<script src="../../aussenposten-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Funksprueche, { zahl, und, ganz, GROSS } = Kern, { sum } = Matrizen, { t, ROH, MODULE, module, teil } = Posten, { STATIONEN } = P, { set, anteil } = K, { FARBEN, LEUTE, modul, station, werft } = PostenBilder;
+  const F = { ...K.farben(), ...FARBEN };
+  /* erste Frage offen und dabei eine Spalte von ZE verloren: Dann steht sie weder unter dem Diagramm noch im Rechner */
+  const matrizen = () => P.matrizen(K.S.s, K.geloest(0)), ausfall = () => { const q = K.frageJetzt(); return !!q && !!q.ausfall; };
+  const W = PostenWerkzeug({ matrizen, ausfall });
+  const pakete = n => `${zahl(n)} ${n === 1 ? 'Paket' : 'Pakete'}`, moduleD = v => v.map((n, j) => `${n} ${n === 1 ? MODULE[j].e : MODULE[j].d}`).join(' und ');
+
+  /* ================= Links Lage, rechts Baupläne und Rechner ================= */
+  /* Angaben über einzelne Bauteile und Module gelten auch beim zweiten Funkspruch weiter */
+  const BLEIBT = ['ersatz', 'probe', 'gewicht', 'spalte', 'steckt', 'mehr', 'masse'];
+  function links(s) {
+    const z = K.ab(5), nach = K.ab(7), O = s.st.kurz, K2 = s.st.zwei.kurz, v = nach ? s.v1 : s.v0, T = nach ? s.T1 : s.T0;
+    const lage = !z ? `<h2>Auftrag aus ${O}</h2><p style="margin-top:5px"><b class="hell">${module(s.m)}</b>. Gebaut wird mit dem, was im Lager liegt. Was fehlt, kommt mit der Kapsel von der Erde.</p>`
+      : nach && s.leck >= 0 ? `<h2>Einschlag im ${ROH[s.leck].lager}</h2><p style="margin-top:5px">Ein Teil ist weg. ${K2} will weiter so viele vollständige Pakete wie möglich.</p>`
+      : nach ? `<h2>${K2} plant um</h2><p style="margin-top:5px">Ein Paket besteht jetzt aus <b class="hell">${moduleD(v)}</b>. Am Lager ändert sich nichts.</p>`
+      : `<h2>Auftrag aus ${K2}</h2><p style="margin-top:5px">So viele vollständige Pakete wie möglich, jedes aus <b class="hell">${moduleD(v)}</b>. Das Lager ist neu gefüllt, Nachschub kommt vorher nicht.</p>`;
+    const alt = (a, b) => nach && a !== b ? `<small>vorher ${a}</small>${b}` : b, menge = z ? v : s.m, tank = z ? T : s.lager;
+    const mt = `<table class="ut"><tr><th></th><th>${z ? 'je Paket' : 'Auftrag'}</th><th>Stellplätze</th></tr>${MODULE.map((m, j) => `<tr><td>${z ? m.e : m.m}</td><td>${z ? alt(s.v0[j], menge[j]) : menge[j]}</td><td>je ${s.platz[j]}</td></tr>`).join('')}</table>`, rt = `<table class="ut"><tr><th></th><th>im Lager</th></tr>${ROH.map((r, i) => `<tr><td>${r.n}</td><td>${z ? alt(t(s.T0[i]), t(tank[i])) : t(tank[i])}</td></tr>`).join('')}</table>`;
+    const altesPaket = q => nach && s.ereignis === 'verh' && /Paket/.test(q.merke) && !q.nach ? ' <span class="dim" style="font-weight:400">(altes Paket)</span>' : '';
+    const notiz = K.S.notiz.filter(q => !z || q.zwei || BLEIBT.includes(q.id)).map(q => ({ t: q.merke + altesPaket(q), wichtig: q.wert === GROSS }));
+    return `<div class="panel eng">${lage}</div>
+      <div class="panel eng"><h3>Unterlagen</h3>${mt}${rt}</div>
+      <div class="panel eng">${K.notizblock(notiz)}</div>`;
+  }
+  /* gerade ergänzte Spalte von ZE hervorheben, bis es weitergeht */
+  const rechts = s => W.bauplaene(s, K.schritt.was === 0 && K.geloest(0) && s.luecke != null ? s.luecke : undefined) + W.rechnerkarte();
+
+  /* Funkspruch und Alarm, danach steht der Inhalt links */
+  function meldung(was, s) {
+    return was === 0 ? ['funk', `${s.st.name} funkt: „Wir brauchen ${module(s.m)}.“<br>Das ist ab jetzt unser Auftrag. Die Crew hat gleich ein paar Fragen dazu.`]
+      : was === 5 ? ['funk', `Der nächste Funkspruch, diesmal von ${s.st.zwei.name}: „Wir nehmen Module nur im Paket. Ein Paket besteht aus ${moduleD(s.v0)}. Schickt so viele vollständige Pakete, wie ihr könnt!“`]
+      : was !== 7 ? null : s.leck >= 0 ? ['chefin', `Alarm! Ein Meteorit hat das ${ROH[s.leck].lager} getroffen. Statt ${t(s.T0[s.leck])} sind nur noch ${t(s.T1[s.leck])} da.`] : ['funk', `${s.st.zwei.kurz} funkt noch einmal: „Wir haben umgeplant. Ein Paket soll jetzt aus ${moduleD(s.v1)} bestehen.“`];
+  }
+
+  /* ================= Läufe: Vorräte schrumpfen, Module werden fertig, der Frachter hebt ab ================= */
+  /* Drei Tanks. Jeder hat seine eigene Skala: Voll ist, was da ist (oder gebraucht wird). So sieht man, welcher sich am schnellsten leert. */
+  function tanks(x, H, L) {
+    const B = 82, y0 = 34, h = H - 78;
+    L.forEach((k, i) => { const X = 14 + i * 104, y = v => y0 + h * (1 - Math.max(0, Math.min(1, v / k.voll))); x.fillStyle = '#04070c'; x.beginPath(); x.roundRect(X, y0, B, h, 9); x.fill(); x.save(); x.clip();
+      x.fillStyle = F.roh[i]; x.fillRect(X, y(k.stand), B, h); if (k.neu > 0) { x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(X, y(k.stand), B, y(k.stand - k.neu) - y(k.stand)); } x.restore();
+      x.strokeStyle = k.alarm ? F.loss : '#7e97b4'; x.lineWidth = k.alarm ? 3 : 1.5; x.beginPath(); x.roundRect(X, y0, B, h, 9); x.stroke();
+      x.textAlign = 'center'; x.fillStyle = k.alarm ? F.loss : F.text; x.font = '700 15px Consolas, monospace'; x.fillText(t(Math.round(k.stand)), X + B / 2, 24); x.fillStyle = F.text; x.font = '600 15px system-ui'; x.fillText(ROH[i].n, X + B / 2, H - 25); x.fillStyle = k.alarm ? F.loss : F.dim; x.font = '13px system-ui'; x.fillText(k.unten, X + B / 2, H - 7); });
+    x.textAlign = 'left';
+  }
+  function linie(x, H, laeuft, steht, u) {
+    const y = H / 2; x.strokeStyle = '#4a6078'; x.lineWidth = 6; x.beginPath(); x.moveTo(308, y); x.lineTo(338, y); x.moveTo(420, y); x.lineTo(446, y); x.stroke(); x.fillStyle = '#1b2a3e'; x.strokeStyle = steht ? F.loss : '#7e97b4'; x.lineWidth = steht ? 3 : 1.5; x.beginPath(); x.roundRect(338, y - 34, 82, 68, 9); x.fill(); x.stroke();
+    x.save(); x.translate(379, y - 8); x.rotate(laeuft ? u * 40 : 0); x.strokeStyle = steht ? F.loss : F.akzent; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 9, 0, 7); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; x.moveTo(9 * Math.cos(a), 9 * Math.sin(a)); x.lineTo(15 * Math.cos(a), 15 * Math.sin(a)); } x.stroke(); x.restore();
+    x.textAlign = 'center'; x.font = '600 13px system-ui'; x.fillStyle = steht ? F.loss : F.text; x.fillText(steht ? 'Stopp' : 'Fertigung', 379, y + 26); x.textAlign = 'left';
+  }
+  function frachter(x, W, H, hoch, flug) {
+    x.strokeStyle = '#4a6078'; x.lineWidth = 3; x.beginPath(); x.moveTo(W - 160, H - 14); x.lineTo(W - 24, H - 14); x.stroke(); PostenBilder.frachter(x, W - 92, H - 42 - hoch * 48, flug);
+  }
+  /* so viele Spalten, dass n Felder mit Seitenverhältnis q in B × H passen */
+  function raster(n, B, H, q, max) { let g = { w: 0 }; for (let sp = 1; sp <= n; sp++) { const w = Math.min(B / sp, max, H * q / Math.ceil(n / sp)); if (w > g.w + 1e-9 || (w === max && sp * max <= B)) g = { sp, w, h: w / q }; } return g; }
+  function laufBau(s, e) {
+    const { schritte: St, eng } = e.bau, N = St.length - 1, ges = sum(s.m), folge = St.slice(1).map((v, i) => v.n[0] > St[i].n[0] ? 0 : 1), offen = s.m.flatMap((n, j) => Array(n - e.bau.n[j]).fill(j)), alle = folge.concat(offen);
+    return { zaehler: [MODULE[0].m, MODULE[1].m, 'Kapsel von der Erde', 'Fertigung'], warten: 'Der Bau beginnt. Reicht, was im Lager ist?', hoehe: 238, dauer: 6, titel: 'Der Bau', bericht: P.berichtBestellung(s, e), male(u, x, W, H) {
+      const an = anteil(u, .06, .2), p = anteil(u, .22, .86), i = Math.min(N, Math.floor(p * N)), r = p * N - i, a = St[i], b = St[Math.min(N, i + 1)], aus = p >= 1, steht = aus && eng.length > 0, flug = anteil(u, .9, 1);
+      tanks(x, H, ROH.map((_, k) => { const neu = e.x[k] * an, stand = p > 0 ? a.da[k] + (b.da[k] - a.da[k]) * r : s.lager[k] + neu; return { voll: Math.max(e.da[k], s.bedarf[k]) || 1, stand, neu: p > 0 ? 0 : neu, alarm: steht && eng.includes(k), unten: steht && eng.includes(k) ? 'reicht nicht' : aus ? (stand < .5 ? 'leer' : 'übrig') : e.x[k] && p <= 0 ? `+ ${t(e.x[k])}` : '' }; }));
+      linie(x, H, p > 0 && !aus, steht, u);
+      const X0 = 470, B = W - X0 - 190, g = raster(ges, B, H - 40, 1, 64); x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`Auftrag für ${s.st.kurz}`, X0, 18);
+      alle.forEach((j, k) => modul(x, X0 + (k % g.sp + .5) * g.w, 34 + (Math.floor(k / g.sp) + .5) * g.h, g.w * .86, j, k < i ? '' : steht ? 'fehlt' : 'leer'));
+      frachter(x, W, H, eng.length ? 0 : flug * flug, !eng.length && flug > 0);
+      set('z1', `${a.n[0]} von ${s.m[0]}`, aus ? (a.n[0] < s.m[0] ? 'loss' : 'gain') : ''); set('z2', `${a.n[1]} von ${s.m[1]}`, aus ? (a.n[1] < s.m[1] ? 'loss' : 'gain') : ''); set('z3', sum(e.x) ? (an < 1 ? 'im Anflug' : t(sum(e.x))) : 'nichts bestellt'); set('z4', steht ? 'unterbrochen' : aus ? 'fertig' : p > 0 ? 'läuft' : 'wartet', steht ? 'loss' : aus ? 'gain' : '');
+    } };
+  }
+
+  function laufPakete(s, e) {
+    const N = e.gebaut, zuviel = e.x > s.soll;
+    return { zaehler: ['Zugesagte Pakete', 'Fertige Pakete', 'Am knappsten', 'Fertigung'], warten: 'Der Bau beginnt. Welcher Rohstoff geht zuerst aus?', hoehe: 238, dauer: 6, titel: 'Der Bau', bericht: P.berichtZusage(s, e), male(u, x, W, H) {
+      const p = anteil(u, .06, .84), n = Math.min(N, Math.floor(p * N + 1e-9)), aus = p >= 1, steht = aus && zuviel, flug = anteil(u, .9, 1), zeig = u > .86;
+      tanks(x, H, ROH.map((_, k) => ({ voll: s.T1[k], stand: s.T1[k] - p * N * s.satz1[k], alarm: zeig && k === s.eng, unten: zeig ? `reicht für ${zahl(s.q1[k], 2)}` : '' })));
+      linie(x, H, p > 0 && !aus, steht, u);
+      /* ein Kasten je Paket, darin die Module; ab 130 Kästen wird abgeschnitten */
+      const X0 = 470, B = W - X0 - 190, zeigt = Math.min(130, e.x), k = sum(s.v1), g = raster(Math.max(zeigt, 1), B, H - 40, 1.15, 74), sp = Math.ceil(Math.sqrt(k)), ze = Math.ceil(k / sp), z = Math.min(g.w * .86 / sp, g.h * .84 / ze); x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`Pakete für ${s.st.zwei.kurz}${e.x > zeigt ? ` (die ersten ${zeigt})` : ''}`, X0, 18);
+      for (let i = 0; i < zeigt; i++) { const gx = X0 + i % g.sp * g.w, gy = 32 + Math.floor(i / g.sp) * g.h, da = i < n, art = da ? '' : steht ? 'fehlt' : 'leer'; x.strokeStyle = da ? '#7e97b4' : steht ? F.loss : 'rgba(170,200,235,.25)'; x.lineWidth = 1.2; x.fillStyle = da ? '#1b2a3e' : 'transparent'; x.beginPath(); x.roundRect(gx + 1.5, gy + 1.5, g.w - 4, g.h - 4, 5); x.fill(); x.stroke();
+        for (let m = 0; m < k; m++) modul(x, gx + g.w / 2 + (m % sp - (sp - 1) / 2) * z, gy + g.h / 2 + (Math.floor(m / sp) - (ze - 1) / 2) * z, z * .88, m < s.v1[0] ? 0 : 1, art); }
+      frachter(x, W, H, N ? flug * flug : 0, N && flug > 0);
+      set('z1', zahl(e.x)); set('z2', zahl(n), aus ? (steht ? 'loss' : 'gain') : ''); set('z3', zeig ? ROH[s.eng].n : '…'); set('z4', steht ? 'unterbrochen' : aus ? 'fertig' : p > 0 ? 'läuft' : 'wartet', steht ? 'loss' : aus ? 'gain' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const bestellung = {
+    id: 'bestellung', werte: P.werteBestellung, lauf: laufBau,
+    stelle: s => ({ rede: ['chefin', `Heute geht unsere Bestellung an die Erde raus. Was fehlt uns noch für den Auftrag aus ${s.st.kurz}? Jede Tonne kostet Fracht. Geht uns aber ein Rohstoff aus, können wir nicht weiterbauen.`],
+      auftrag: 'Wie viel bestellst du von jedem Rohstoff nach?', ziel: 'Ziel: so wenig wie möglich, aber der Auftrag muss fertig werden. 0 heißt: Davon ist genug da.', felder: ROH.map(r => r.n), einheit: 't', knopf: 'Bestellen' }),
+    pruefe: (s, v) => !v.every(ganz) ? 'Nur ganze Tonnen, mindestens 0.' : v.some(x => x > 3 * Math.max(...s.bedarf)) ? 'So viel passt nicht in die Kapsel.' : '',
+    text: (s, { x }) => sum(x) ? `Bestellt: ${und(x.map((v, i) => v ? `${t(v)} ${ROH[i].n}` : '').filter(Boolean))}` : 'Nichts bestellt',
+    beste: s => s.fehlt, schlecht: s => sum(s.fehlt) ? [0, 0, 0] : s.bedarf,
+  };
+  const zusage = {
+    id: 'zusage', werte: (s, [x]) => P.werteZusage(s, x), lauf: laufPakete,
+    stelle: s => ({ rede: ['funk', `${s.st.zwei.kurz} wartet auf Antwort. Was du zusagst, planen sie fest ein. Was soll ich funken?`],
+      auftrag: `Wie viele Pakete sagst du ${s.st.zwei.kurz} zu?`, ziel: 'Ziel: so viele wie möglich, aber jedes zugesagte Paket muss sich aus dem Lager bauen lassen.', einheit: 'Pakete', knopf: 'Zusagen' }),
+    pruefe: (s, [x]) => !ganz(x) ? 'Nur vollständige Pakete, also eine ganze Zahl.' : x > 10 * s.soll ? 'So viele Pakete passen in keinen Frachter.' : '',
+    text: (s, { x }) => `${pakete(x)} zugesagt`,
+    beste: s => s.soll, schlecht: s => s.soll + Math.max(3, Math.round(s.soll * .3)),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('funksprueche'), logik: P, auswahl: STATIONEN,
+    ablauf: [0, 1, 2, 3, 4, bestellung, 5, 6, 7, zusage],
+    texte: {
+      teil: () => K.ab(5) ? 'der zweite' : 'der erste',
+      start: { titel: 'Wer funkt zuerst?', text: 'Du leitest die Mondwerft. Aus Erz, Eis und Silikat werden Bauteile, aus den Bauteilen Module. Such dir aus, welche Station den ersten Auftrag schickt. Danach kommt deine Crew mit Fragen, und du entscheidest.' },
+      tipp: { von: 'Aus dem Leitstand', knopf: 'Im Leitstand nachfragen' }, kauf: { wer: 'Ingenieurin' },
+    },
+    leute: LEUTE,
+    /* Zum Prüfen: ?ausfall=teile|bedarf|saetze legt fest, wann der Matrizenrechner ausfällt, ?luecke=0|1 stellt als erste Frage die nach der fehlenden Spalte (Wohn-, Labormodul) */
+    neu(s) { const Q = new URLSearchParams(location.search), au = Q.get('ausfall'), l = Q.get('luecke'); if (['teile', 'bedarf', 'saetze'].includes(au)) s.ausfall = au; if (['0', '1'].includes(l)) { s.wahl[0] = 3; s.luecke = +l; } return W.neu(); },
+    bild: (x, W, H, m) => station(x, W, H, m.key), kulisse: werft, links, rechts, male: W.male, meldung,
+    /* Alle Größen sind ganze Zahlen. Eine Kommazahl ist kein falscher Versuch. */
+    pruefeAntwort: (q, v) => v.every(ganz) ? '' : q.runden ? 'Nur vollständige Pakete zählen, also eine ganze Zahl.' : 'Gesucht ist eine ganze Zahl ab 0.',
+    /* „1 Zelle“, nicht „1 Zellen“ */
+    wertText: q => q.felder ? und(q.soll.map(teil)) : zahl(q.soll[0]) + Kern.NB + q.einheit,
+    aktionen: W.aktionen,
+    bilanz(s) {
+      const [a, b] = STATIONEN.filter(m => m !== s.st);
+      return { titel: `Zwei Funksprüche, ${s.st.kurz} und ${s.st.zwei.kurz}`, name: s.st.kurz, knopf: 'Andere Station wählen', saetze: [`Funkt zuerst ${a.kurz} oder ${b.kurz}, sieht es anders aus: andere Baupläne, andere Vorräte, ein anderer Zwischenfall.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>
