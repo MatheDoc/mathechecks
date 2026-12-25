@@ -1553,12 +1553,6 @@ background: var(--bg);
   }
 }
 
-.recall-no-refs {
-  font-size: .82rem;
-  color: var(--text-muted);
-  margin-bottom: 18px;
-}
-
 /* ── Test-Modul (test.js): zentrierte Spalte, Auswahl als Fläche, Aktionen im Kartenfuß ── */
 
 /* Platz reserviert: eine Fehlermeldung schiebt nichts */
@@ -1789,36 +1783,6 @@ background: var(--bg);
   display: block;
 }
 
-/* Schrittweises Einblenden der Tipps im Memorize-Schritt */
-.recall-list--stepped .recall-tipp {
-  animation: none;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 260ms ease, transform 260ms ease;
-}
-
-.recall-list--stepped .recall-tipp--cue-visible {
-  opacity: 1;
-  transform: none;
-}
-
-.recall-list--stepped .recall-tipp .recall-tipp__response {
-  opacity: 0;
-  transition: opacity 260ms ease;
-}
-
-.recall-list--stepped .recall-tipp--response-visible .recall-tipp__response {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .recall-list--stepped .recall-tipp,
-  .recall-list--stepped .recall-tipp .recall-tipp__response {
-    transition: none;
-  }
-}
-
 .recall-cue-list {
   display: grid;
   gap: 16px;
@@ -1826,7 +1790,7 @@ background: var(--bg);
 }
 
 /* Recall-Punkt: Stichwort, Tintenfeld mit Auge, Rückmeldungszeile mit reserviertem Platz */
-.recall-punkt {
+.recall-punkt:not([hidden]) {
   display: grid;
   gap: 6px;
   min-width: 0;

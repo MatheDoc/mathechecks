@@ -101,7 +101,7 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 
 Seit 2026-12-14 ersetzt der **Modulabschluss** das Abschluss-Popup (`assets/js/modules/ui/modul-abschluss.js`, `assets/css/modul-abschluss.css`; Konzept `lernformate.md`, „Modulabschluss“).
 
-- **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Punkte erkannt oder aufgedeckt sind, Feynman wenn die KI-Auswertung vollständig vorliegt. Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote), unabhängig davon, ob der Abschluss geöffnet wird.
+- **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Fragen sitzen (oder mit dem Klick auf „Zum Abschluss“, wenn Lücken offen bleiben), Feynman wenn die KI-Auswertung vollständig vorliegt. Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote), unabhängig davon, ob der Abschluss geöffnet wird.
 - Dann wird der **Hauptknopf unten rechts** im Kartenfuß zu „Zum Abschluss →“. Erst der Klick zeigt die **Abschlussansicht in derselben Karte** (Kopf und Kartenmaß bleiben, kein Overlay): Ergebnis dieses Durchgangs in Prozent (ohne Konto lokal nach derselben Formel wie auf dem Server; Recall und Feynman ohne Konto ohne Zahl), mit Konto die Modulquote mit Tendenz („Trainings-Quote für diesen Check: 72 % → 85 % +13“, Zuwachs grün, Rückgang sachlich), eine Empfehlung mit Hauptknopf und höchstens einer Alternative, im Fuß „← Zurück“ (zur Karte, etwa um Lösungen zu lesen), „Wiederholen“ und „Zur Übersicht“.
 - **Ohne KI-Auswertung** (kein Konto, Tageslimit) heißt der Hauptknopf in Recall und Feynman „Zum Abschluss“ statt „Mit KI auswerten“ und führt ohne Wertung zum Abschluss. Der Anmelde- bzw. Limit-Hinweis steht von Anfang an im Kartenfuß.
 - **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
@@ -168,11 +168,20 @@ Die Recall-Quote ist **kein Teil** der obigen Trainings-Quote und beeinflusst si
 
 ### Bewertung
 
-Beim Abruf (Retrieve-Stage) tippt der Nutzer je Kernpunkt eine Antwort. Ein minimaler serverseitiger Proxy (`supabase/functions/recall-evaluate`) hält den Gemini-API-Key und bewertet alle geänderten, noch offenen Items eines Durchgangs gebündelt (Score `0.0–1.0` je Item, kurzer Hinweis). Die KI erhält dabei alle aktuellen Antworten als Kontext, gibt aber nur für die markierten offenen Items neue Bewertungen aus. Bereits korrekte, unveränderte Items werden nicht erneut bewertet. Ein erneuter Klick ohne Textänderung erzeugt weder eine KI-Anfrage noch einen weiteren Versuch. Nach jeder Prüfung werden die Response-Felder direkt eingefärbt. Teilweise/falsche Antworten können im selben Feld beliebig oft nachgebessert und erneut geprüft werden; angezeigte Lösungen zählen wie im Training als aufgelöst. Schlägt die KI-Bewertung fehl (Netzwerk, Rate-Limit, Parsing), werden die Lösungen der noch offenen Items eingeblendet; damit ist der Durchgang abschließbar, diese Items zählen aber als aufgelöst.
+**Ablauf** (seit 2026-12-25): Recall fragt zuerst ab und zeigt Lösungen erst danach.
+
+1. **Fragen:** alle Fragen des Checks, einzeln nacheinander (zum Vergleich mit `?fragen=alle` auf einer Seite). Leere Felder sind erlaubt und zählen ohne KI-Anfrage als nicht gewusst.
+2. **Auswertung:** am Ende einmal gebündelt mit KI. Der serverseitige Proxy `supabase/functions/recall-evaluate` hält den Gemini-API-Key und liefert je Item einen Score `0.0–1.0` und einen kurzen Hinweis. Alle Antworten gehen als Kontext mit, bewertet werden nur die ausgefüllten Fragen der Runde.
+3. **Lücken einprägen:** Falsches und Leeres zeigt die Lösung, teilweise Richtiges in der ersten Runde nur den Hinweis (Lösung über das Auge). Der Hauptknopf „Lücken abfragen“ wird nach einer kurzen Lesezeit frei (3 s je Lücke, höchstens 12 s).
+4. **Lücken abfragen:** nur die Lücken, beliebig viele Runden. „Zum Abschluss“ geht jederzeit nach einer Auswertung.
+
+Die Lösung erscheint immer erst nach dem ersten Versuch. Eine Lücke, die danach sitzt, zählt deshalb wie ein richtiger zweiter Versuch im Training, nicht als aufgelöst.
+
+**Ohne KI-Auswertung** (Gast, Tageslimit): dieselben Fragen, danach „Lösungen ansehen“ und selbst vergleichen, ohne Wertung. Schlägt die Auswertung fehl, bleiben die Antworten stehen; möglich sind „Erneut versuchen“ und „Selbst vergleichen“. Bereits bewertete Runden zählen weiter.
 
 ### Taskscore und Aggregation
 
-`task_score = Summe der Item-Scores / checkableCount`. Für ein nicht aufgelöstes Item werden der Score der ersten Bewertung `s_1` und der beste Score aller späteren Bewertungen `s_best` gespeichert. Der Item-Score ist `s = s_1 + (s_best - s_1) · w` mit `w = 0,5`. Eine Verbesserung erhöht damit den Score, ersetzt den Erstversuch aber nicht vollständig und kann den Score niemals verschlechtern. Aufgelöste Items zählen als `0`. Ein Durchgang wird erst abschließbar, wenn alle Items entweder aktuell korrekt bewertet wurden oder die Lösung angezeigt wurde.
+`task_score = Summe der Item-Scores / checkableCount`. Für ein nicht aufgelöstes Item werden der Score der ersten Bewertung `s_1` und der beste Score aller späteren Bewertungen `s_best` gespeichert. Der Item-Score ist `s = s_1 + (s_best - s_1) · w` mit `w = 0,5`. Eine Verbesserung erhöht damit den Score, ersetzt den Erstversuch aber nicht vollständig und kann den Score niemals verschlechtern. Items, die die KI nicht bewerten konnte, bleiben außen vor. Aufgelöste Items (`itemRevealed`) gibt es nur noch in älteren Ereignissen; sie zählen als `0`.
 
 Die Check-Recall-Quote ist wie bei Training das recency-gewichtete Mittel der letzten `N` Taskscores:
 
@@ -188,7 +197,7 @@ mit eigenen Parametern `recall_proficiency.window_size` (Default `3`), `recall_p
 
 ### UI
 
-Die Bewertung erscheint inline am jeweiligen Response-Feld: gemeinsame Trainingsklassen `answer-input`, `is-correct`/`is-incorrect`, zusätzlich `is-partial` für orange, KI-Hinweis direkt unter dem Feld. Bei korrekten Antworten wird die hinterlegte Response direkt angezeigt; bei teilweise/falsch erscheint ein Button „Lösung anzeigen“. Sind alle Items korrekt oder aufgelöst, wird der Hauptknopf zu „Zum Abschluss“ (siehe Modulabschluss).
+Die Bewertung erscheint inline am jeweiligen Feld: grün, gelb (teilweise) oder rot, KI-Hinweis direkt darunter, Lösung als Schild; leer Gelassenes bleibt neutral. Der Abschluss nennt „2 von 5 sofort gewusst, am Ende 5 von 5“.
 
 ## Feynman-Quote (separates, paralleles Read-Model)
 

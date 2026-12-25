@@ -7,9 +7,9 @@ import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluatio
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
-import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
+import { renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261221-blatt";
+import { zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-abfragen";
 
 const RECALL_STATE_PREFIX = "recall-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -111,15 +111,6 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function renderRecallListMarkup(items, { user = false } = {}) {
-  const listClassName = user ? "recall-list recall-list--user" : "recall-list";
-  return `
-    <ul class="${listClassName}">
-      ${items.map((item) => `<li class="recall-list__item">${escapeHtml(item)}</li>`).join("")}
-    </ul>
-  `;
-}
-
 const RECALL_SCORE_THRESHOLDS = { correct: 0.82, partial: 0.65 };
 const RECALL_IMPROVEMENT_WEIGHT = 0.5;
 
@@ -138,7 +129,6 @@ function normalizeTipp(raw) {
     const frage = typeof raw.frage === "string" ? raw.frage.trim() : "";
     return {
       cue: frage || (typeof raw.cue === "string" ? raw.cue.trim() : ""),
-      istFrage: Boolean(frage),
       response: typeof raw.response === "string" ? raw.response.trim() : "",
     };
   }
@@ -155,20 +145,6 @@ function getQueryTipps(check) {
   return order === "fixed" ? tipps : shuffleArray(tipps);
 }
 
-function renderTippListMarkup(items) {
-  return `
-    <ul class="recall-list recall-list--tips recall-list--stepped">
-      ${items
-      .map((item) => {
-        const cueMarkup = item.cue ? `<span class="recall-tipp__cue">${escapeHtml(item.cue)}</span>` : "";
-        return `<li class="recall-list__item recall-tipp" data-recall-tipp>${cueMarkup}<span class="recall-tipp__response">${escapeHtml(item.response)}</span></li>`;
-      })
-      .join("")}
-    </ul>
-  `;
-}
-
-
 // Abfragepunkt: Frage (oder Stichwort), Freitextfeld in Tinte (Feldbaustein des Trainings, task-render.css) und eine
 // Zeile mit reservierter Höhe für die Rückmeldung der KI. Die Lösung kommt als Schild unter das Feld.
 function renderCueItemsMarkup(items, cardAnchorId) {
@@ -184,7 +160,7 @@ function renderCueItemsMarkup(items, cardAnchorId) {
     id: inputId,
     inputClass: "recall-input-slot",
     inputAttrs: `data-recall-slot="${index}"`,
-    placeholder: item.istFrage ? "Deine Antwort" : item.cue ? "Was fällt dir dazu ein?" : "Was fällt dir ein?",
+    placeholder: "Deine Antwort, sonst leer lassen",
     maxlength: 240,
     augeLabel: "Lösung zu diesem Punkt zeigen",
   })}
@@ -217,7 +193,7 @@ async function evaluateRecallItems(items, evaluateNrs) {
     const accessToken = sessionResult?.data?.session?.access_token;
     if (!accessToken) {
       // Ohne echtes Login keine KI-Bewertung anfragen; Aufrufer behandelt das
-      // wie einen KI-Ausfall (Loesungen werden eingeblendet).
+      // wie einen KI-Ausfall (erneut versuchen oder selbst vergleichen).
       console.warn("MatheChecks: Recall-Bewertung uebersprungen, kein aktives Login.");
       return null;
     }
@@ -269,10 +245,12 @@ function applyInitialReveal(root) {
   }, 85);
 }
 
-const RECALL_MEMORIZE_DELAY_MS = 1000;
-const RECALL_TIPP_CUE_REVEAL_MS = 2000;
+// Fragen einzeln nacheinander; mit ?fragen=alle zum Vergleich alle auf einmal.
+const FRAGEN_EINZELN = new URLSearchParams(window.location.search).get("fragen") !== "alle";
+// Lesezeit für die Lösungen, bevor die Lücken noch einmal abgefragt werden
+const EINPRAEGEN_JE_LUECKE_MS = 3000;
+const EINPRAEGEN_MAX_MS = 12000;
 const ZUM_ABSCHLUSS_HTML = "Zum Abschluss <span aria-hidden=\"true\">→</span>";
-const RECALL_TIPP_NEXT_REVEAL_MS = 4000;
 
 function renderCard(check, aiAccess = null) {
   const begriff = check?.recall?.begriff || check.Schlagwort || `Check ${check.Nummer}`;
@@ -281,8 +259,6 @@ function renderCard(check, aiAccess = null) {
   const checkNummer = formatCheckNumber(check?.Nummer);
   const fixedTipps = getFixedTipps(check);
   const queryTipps = getQueryTipps(check);
-  const kernpunkteMarkup = fixedTipps.length ? renderTippListMarkup(fixedTipps) : "";
-  const noRefsNote = `<p class="recall-no-refs">Keine Kernpunkte hinterlegt.</p>`;
   const evaluationBlocked = isAiEvaluationBlocked(aiAccess);
 
   return `
@@ -309,12 +285,8 @@ function renderCard(check, aiAccess = null) {
             <div class="lern-start" data-recall-stage="start">
               <button class="knopf knopf--haupt" type="button" data-recall-start>Start</button>
             </div>
-            <div data-recall-stage="memorize" hidden>
-              <p class="lern-auftrag">Präg dir die Tipps ein.</p>
-              ${fixedTipps.length ? kernpunkteMarkup : noRefsNote}
-            </div>
-            <div data-recall-stage="retrieve" hidden>
-              <p class="lern-auftrag">Was weißt du noch?</p>
+            <div data-recall-stage="abfrage" hidden>
+              <p class="lern-auftrag" data-recall-auftrag aria-live="polite"></p>
               <div class="recall-cue-list feld-bereich" data-recall-cue-list>
                 ${renderCueItemsMarkup(queryTipps, cardAnchorId)}
               </div>
@@ -322,10 +294,10 @@ function renderCard(check, aiAccess = null) {
           </div>
         </div>
         <div class="check-card__fuss">
-          <button class="knopf knopf--still" type="button" data-recall-alle-loesungen hidden>Lösungen zeigen</button>
+          <button class="knopf knopf--still" type="button" data-recall-neben hidden></button>
           <span class="check-card__fuss-status" data-recall-status role="status"></span>
           ${evaluationBlocked ? `<template data-recall-gate>${renderAiEvaluationGateMarkup(aiAccess)}</template>` : ""}
-          <button class="knopf knopf--haupt" type="button" data-recall-main>Start</button>
+          <button class="knopf knopf--haupt" type="button" data-recall-main></button>
         </div>
       </article>
     </section>
@@ -358,103 +330,96 @@ function computeRecallImprovementScore(firstScore, bestScore) {
   return boundedFirst + (boundedBest - boundedFirst) * RECALL_IMPROVEMENT_WEIGHT;
 }
 
-const RECALL_INPUT_STATE_CLASSES = FELD_ERGEBNIS_KLASSEN;
-const setPunktZustand = setFeldZustand;
-const setPunktRueckmeldung = setFeldRueckmeldung;
-
 function showPunktLoesung(itemEl) {
   const badge = showFeldLoesung(itemEl, itemEl?.dataset.response || "");
   if (badge) void renderMath(badge);
 }
 
-function resetRecallInputEvaluation(root) {
-  root?.querySelectorAll?.("[data-recall-cue-item]").forEach((itemEl) => {
-    itemEl.querySelector(".recall-input-slot")?.removeAttribute("data-recall-evaluation");
-    resetFreitextFeld(itemEl);
-  });
+// Ergebnis eines Punkts: richtig grün; teilweise gelb mit Hinweis und Auge (Lösung auf Wunsch, nur in der
+// ersten Runde); sonst rot mit Lösung. Leer gelassen: nur die Lösung, ohne Rot.
+function zeigePunktErgebnis(itemEl, state, { hinweisZuerst }) {
+  const input = itemEl.querySelector(".recall-input-slot");
+  input.readOnly = true;
+  if (state.unchecked) {
+    showPunktLoesung(itemEl);
+    setFeldZustand(itemEl, "fertig");
+    setFeldRueckmeldung(itemEl, "Dieser Punkt konnte nicht automatisch bewertet werden.", "neutral");
+    return;
+  }
+  const { cls } = classifyRecallScore(state.rawScore);
+  if (!state.leer) {
+    input.classList.add({ correct: "is-correct", partial: "is-partial", wrong: "is-incorrect" }[cls]);
+    setFeldRueckmeldung(itemEl, state.reason, cls);
+  }
+  if (cls === "partial" && hinweisZuerst) {
+    setFeldZustand(itemEl, "falsch");
+    return;
+  }
+  setFeldZustand(itemEl, "fertig");
+  if (cls !== "correct") showPunktLoesung(itemEl);
 }
 
-function applyRecallInputEvaluations(cueItemEls, finalItems, itemStates) {
-  cueItemEls.forEach((itemEl, index) => {
-    const input = itemEl.querySelector(".recall-input-slot");
-    if (!input) return;
-    input.classList.remove(...RECALL_INPUT_STATE_CLASSES);
-    setPunktRueckmeldung(itemEl);
-
-    const item = finalItems[index];
-    const state = itemStates[index];
-    if (state?.revealed) {
-      showPunktLoesung(itemEl);
-      input.readOnly = true;
-      setPunktZustand(itemEl, "fertig");
-    }
-    if (!item || item.unchecked) {
-      input.dataset.recallEvaluation = "unchecked";
-      setPunktRueckmeldung(itemEl, "Dieser Punkt konnte nicht automatisch bewertet werden.", "neutral");
-      return;
-    }
-
-    const verdict = classifyRecallScore(item.score);
-    input.classList.add(verdict.cls === "correct" ? "is-correct" : verdict.cls === "partial" ? "is-partial" : "is-incorrect");
-    input.dataset.recallEvaluation = verdict.cls;
-    if (item.reason) setPunktRueckmeldung(itemEl, item.reason, verdict.cls);
-    if (verdict.cls === "correct") {
-      input.readOnly = true;
-      setPunktZustand(itemEl, "fertig");
-    } else if (!state?.revealed) {
-      setPunktZustand(itemEl, "falsch");
-    }
-  });
-}
-
-function buildRecallCompletionDetails(evalState, source = "complete") {
-  const itemScores = Array.isArray(evalState?.itemScores)
-    ? evalState.itemScores.filter((score) => Number.isFinite(Number(score))).map(Number)
-    : [];
+// Rohdaten des Durchgangs für den Taskscore (nur bewertete Punkte). Lösungen erscheinen erst nach dem ersten
+// Versuch, deshalb gilt kein Punkt als aufgelöst.
+function buildRecallCompletionDetails(states) {
+  const model = states.find((state) => state.model)?.model;
   return {
-    selfOutcome: source,
-    ...(itemScores.length ? { itemScores } : {}),
-    ...(Array.isArray(evalState?.rawItemScores) ? { rawItemScores: evalState.rawItemScores } : {}),
-    ...(Array.isArray(evalState?.firstItemScores) ? { firstItemScores: evalState.firstItemScores } : {}),
-    ...(Array.isArray(evalState?.bestItemScores) ? { bestItemScores: evalState.bestItemScores } : {}),
-    ...(Array.isArray(evalState?.itemAttempts) ? { itemAttempts: evalState.itemAttempts } : {}),
-    ...(Array.isArray(evalState?.itemRevealed) ? { itemRevealed: evalState.itemRevealed } : {}),
-    ...(Number.isFinite(Number(evalState?.checkableCount)) ? { checkableCount: Number(evalState.checkableCount) } : {}),
-    ...(Number.isFinite(Number(evalState?.revealedCount)) ? { revealedCount: Number(evalState.revealedCount) } : {}),
-    ...(evalState?.model ? { model: evalState.model } : {}),
+    selfOutcome: "free_complete",
+    itemScores: states.map((state) => computeRecallImprovementScore(state.firstScore, state.bestScore)),
+    rawItemScores: states.map((state) => Number(state.rawScore) || 0),
+    firstItemScores: states.map((state) => Number(state.firstScore)),
+    bestItemScores: states.map((state) => Number(state.bestScore)),
+    itemAttempts: states.map((state) => state.attempts),
+    itemRevealed: states.map(() => false),
+    checkableCount: states.length,
+    revealedCount: 0,
+    ...(model ? { model } : {}),
   };
 }
 
-// Abschluss (ui/modul-abschluss.js): Sind alle Punkte erkannt oder aufgedeckt, wird der Hauptknopf zu
-// „Zum Abschluss“. Ohne KI-Auswertung (kein Konto, Tageslimit) führt er beim Abfragen direkt zum Abschluss;
-// der Hinweis dazu steht von Anfang an im Fuß.
+// Ablauf einer Karte (docs/plattform/quoten.md, „Recall-Quote“):
+//   Start → Fragen (Runde 1, alle) → KI-Auswertung → Ergebnis mit Lösungen zu den Lücken
+//   → Fragen (nächste Runde, nur die Lücken) → Auswertung → … → Modulabschluss.
+// Der erste Durchgang zählt, spätere Runden verbessern ihn wie ein zweiter Versuch im Training.
+// Ohne KI-Auswertung (kein Konto, Tageslimit, Ausfall): Lösungen zum Selbstvergleich, ohne Wertung.
 function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } = {}) {
-  const cards = root.querySelectorAll("[data-recall-card]");
-  const cardEvalState = new WeakMap();
-
-  cards.forEach((card) => {
+  root.querySelectorAll("[data-recall-card]").forEach((card) => {
     const section = card.closest("[data-recall-check-viewport]");
     const checkId = section?.getAttribute("data-check-id") || "";
+    const check = section?.__recallCheck || null;
+    const blocked = Boolean(section?.hasAttribute("data-recall-blocked"));
+    const gateHtml = card.querySelector("template[data-recall-gate]")?.innerHTML || "";
 
     const stageEls = {
       start: card.querySelector('[data-recall-stage="start"]'),
-      memorize: card.querySelector('[data-recall-stage="memorize"]'),
-      retrieve: card.querySelector('[data-recall-stage="retrieve"]'),
+      abfrage: card.querySelector('[data-recall-stage="abfrage"]'),
     };
-
+    const auftragEl = card.querySelector("[data-recall-auftrag]");
     const mainBtn = card.querySelector("[data-recall-main]");
-    const revealAllBtn = card.querySelector("[data-recall-alle-loesungen]");
+    const nebenBtn = card.querySelector("[data-recall-neben]");
     const statusEl = card.querySelector("[data-recall-status]");
     const verlaufEl = card.querySelector("[data-recall-verlauf]");
-    const cueList = card.querySelector("[data-recall-cue-list]");
-    const blocked = section?.hasAttribute("data-recall-blocked");
-    const startBtn = card.querySelector("[data-recall-start]");
-    const check = section?.__recallCheck || null;
+    const itemEls = Array.from(card.querySelectorAll("[data-recall-cue-item]"));
+    const inputOf = (index) => itemEls[index].querySelector(".recall-input-slot");
+    const alle = itemEls.map((_, index) => index);
 
-    // Ablauf: idle (Startknopf mittig) → einpraegen → abfragen; danach ein Hauptknopf im Fuß am selben Platz.
-    let mode = "idle";
+    let runde = 0;
+    let offen = []; // Indizes der Fragen dieser Runde
+    let position = 0;
+    let states = [];
     let busy = false;
+    let abgeschlossen = false;
     let warteTimer = null;
+    let hauptAktion = null;
+    let nebenAktion = null;
+    let recordPromise = null;
+    const xpRun = createRunXpTracker("recall", () => ({ lernbereich, checkId }));
+
+    const istBewertet = (state) => hasRecallEvaluationScore(state?.firstScore);
+    const sitzt = (score) => hasRecallEvaluationScore(score) && Number(score) >= RECALL_SCORE_THRESHOLDS.correct;
+    const luecken = () => alle.filter((index) => istBewertet(states[index]) && !sitzt(states[index].rawScore));
+
+    /* ── Anzeige ── */
 
     function setStage(name) {
       for (const [key, el] of Object.entries(stageEls)) {
@@ -462,404 +427,284 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
       }
     }
 
-    function renderVerlauf() {
-      const order = ["einpraegen", "abfragen"];
-      const labels = { einpraegen: "Einprägen", abfragen: "Abfragen" };
-      const activeIndex = order.indexOf(mode);
-      renderKopfPhasen(verlaufEl, order.map((key, index) => ({
-        label: labels[key],
-        status: index < activeIndex ? "erledigt" : index === activeIndex ? "aktiv" : "offen",
+    function setStatus(text = "") {
+      if (!statusEl) return;
+      if (text) statusEl.textContent = text;
+      else statusEl.innerHTML = blocked ? gateHtml : "";
+    }
+
+    function setKnoepfe({ haupt, neben = null }) {
+      stopWarten();
+      hauptAktion = haupt.aktion;
+      mainBtn.innerHTML = haupt.html;
+      mainBtn.style.visibility = haupt.html ? "visible" : "hidden";
+      nebenAktion = neben?.aktion || null;
+      nebenBtn.hidden = !neben;
+      if (neben) nebenBtn.innerHTML = neben.html;
+    }
+
+    function setVerlauf(aktiv, anteil) {
+      const phasen = ["Abfragen", blocked ? "Vergleichen" : "Lücken"];
+      renderKopfPhasen(verlaufEl, phasen.map((label, index) => ({
+        label,
+        status: index < aktiv ? "erledigt" : index === aktiv ? "aktiv" : "offen",
+        ...(index === aktiv && Number.isFinite(anteil) ? { anteil } : {}),
       })));
     }
 
-    function setStatus(html = "") {
-      if (statusEl) statusEl.innerHTML = html;
-    }
-
-    function syncFuss() {
-      if (!mainBtn) return;
-      const labels = {
-        idle: "Start",
-        einpraegen: "Jetzt abfragen",
-        abfragen: blocked ? ZUM_ABSCHLUSS_HTML : "Mit KI auswerten",
-      };
-      if (!busy) mainBtn.innerHTML = labels[mode];
-      mainBtn.style.visibility = mode === "idle" ? "hidden" : "visible";
-      if (revealAllBtn) revealAllBtn.hidden = !(mode === "abfragen" && blocked);
-      // Ohne KI-Zugang steht der Anmelde- bzw. Limit-Hinweis von Anfang an im Fuß (wie bei Feynman).
-      setStatus(blocked ? (card.querySelector("template[data-recall-gate]")?.innerHTML || "") : "");
-      renderVerlauf();
-    }
-
-    // Wartezeit auf dem Hauptknopf: gesperrt, füllt sich, dann frei.
+    // Lesezeit auf dem Hauptknopf: gesperrt, füllt sich, dann frei.
     function warteKnopf(durationMs) {
-      if (!mainBtn) return;
-      window.clearTimeout(warteTimer);
       mainBtn.disabled = true;
-      mainBtn.classList.remove("knopf--wartet");
       void mainBtn.offsetWidth;
-      mainBtn.style.setProperty("--wartezeit", `${Math.max(0, durationMs)}ms`);
+      mainBtn.style.setProperty("--wartezeit", `${durationMs}ms`);
       mainBtn.classList.add("knopf--wartet");
-      warteTimer = window.setTimeout(() => {
-        mainBtn.classList.remove("knopf--wartet");
-        mainBtn.disabled = false;
-      }, durationMs);
+      warteTimer = window.setTimeout(stopWarten, durationMs);
     }
 
     function stopWarten() {
       window.clearTimeout(warteTimer);
-      mainBtn?.classList.remove("knopf--wartet");
-      if (mainBtn) mainBtn.disabled = false;
+      mainBtn.classList.remove("knopf--wartet");
+      mainBtn.disabled = busy;
     }
 
-    let completionRecordPromise = null;
-    let latestRates = null;
-    let itemStates = [];
-    const xpRun = createRunXpTracker("recall", () => ({ lernbereich, checkId }));
+    function scrollNachOben() {
+      card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
+    }
 
-    function ensureItemStates(cueItemEls = Array.from(card.querySelectorAll("[data-recall-cue-item]"))) {
-      if (itemStates.length !== cueItemEls.length) {
-        itemStates = cueItemEls.map((_, index) => itemStates[index] || {
-          attempts: 0,
-          rawScore: null,
-          firstScore: null,
-          bestScore: null,
-          effectiveScore: null,
-          reason: "",
-          model: "",
-          revealed: false,
-          lastEvaluatedText: null,
-        });
+    /* ── Fragen ── */
+
+    function starteRunde(indizes) {
+      runde += 1;
+      offen = indizes;
+      position = 0;
+      offen.forEach((index) => {
+        inputOf(index).value = "";
+        resetFreitextFeld(itemEls[index]);
+      });
+      setStage("abfrage");
+      zeigeFragen();
+    }
+
+    function zeigeFragen({ fokus = true } = {}) {
+      const einzeln = FRAGEN_EINZELN;
+      const letzte = !einzeln || position === offen.length - 1;
+      const sichtbar = new Set(einzeln ? [offen[position]] : offen);
+      itemEls.forEach((el, index) => { el.hidden = !sichtbar.has(index); });
+
+      auftragEl.textContent = einzeln
+        ? `Frage ${position + 1} von ${offen.length}`
+        : runde === 1 ? "Was weißt du?" : "Weißt du es jetzt?";
+      setVerlauf(runde === 1 ? 0 : 1, einzeln ? (position + 1) / offen.length : undefined);
+      setStatus();
+      setKnoepfe({
+        haupt: letzte
+          ? blocked
+            ? { html: "Lösungen ansehen", aktion: zeigeVergleich }
+            : { html: "Mit KI auswerten", aktion: () => void werteAus() }
+          : { html: "Weiter", aktion: () => geheZu(position + 1) },
+        neben: einzeln && position > 0 ? { html: "← Zurück", aktion: () => geheZu(position - 1) } : null,
+      });
+      scrollNachOben();
+      if (fokus) inputOf(offen[position]).focus({ preventScroll: true });
+    }
+
+    function geheZu(neu) {
+      stopActiveSpeechInput();
+      position = neu;
+      zeigeFragen();
+    }
+
+    /* ── Auswertung ── */
+
+    // Leere Felder zählen ohne KI-Anfrage als nicht gewusst.
+    async function werteAus() {
+      stopActiveSpeechInput();
+      const items = itemEls.map((el, index) => ({
+        cue: el.dataset.cue || "",
+        response: el.dataset.response || "",
+        student: inputOf(index).value.trim(),
+      }));
+      const beantwortet = offen.filter((index) => items[index].student);
+
+      let evalData = { results: [], model: "" };
+      if (beantwortet.length) {
+        busy = true;
+        mainBtn.disabled = true;
+        nebenBtn.disabled = true;
+        mainBtn.textContent = "MatheChecks prüft …";
+        setStatus();
+        offen.forEach((index) => { inputOf(index).readOnly = true; });
+        card.classList.add("check-card--ai-busy");
+
+        evalData = await evaluateRecallItems(items, beantwortet.map((index) => index + 1));
+
+        busy = false;
+        mainBtn.disabled = false;
+        nebenBtn.disabled = false;
+        card.classList.remove("check-card--ai-busy");
+        if (!evalData) {
+          offen.forEach((index) => { inputOf(index).readOnly = false; });
+          setStatus("Die KI-Auswertung war gerade nicht möglich.");
+          setKnoepfe({
+            haupt: { html: "Erneut versuchen", aktion: () => void werteAus() },
+            neben: { html: "Selbst vergleichen", aktion: zeigeVergleich },
+          });
+          return;
+        }
       }
-      return itemStates;
-    }
 
-    function buildEvalState() {
-      const cueItemEls = Array.from(card.querySelectorAll("[data-recall-cue-item]"));
-      const states = ensureItemStates(cueItemEls);
-      const scorable = cueItemEls
-        .map((el, index) => ({ el, state: states[index] }))
-        .filter(({ el }) => String(el.dataset.response || "").trim());
-
-      const ready = scorable.length > 0 && scorable.every(({ state }) => {
-        return Boolean(state?.revealed) || Number(state?.rawScore) >= RECALL_SCORE_THRESHOLDS.correct;
+      offen.forEach((index) => {
+        const state = states[index];
+        const leer = !items[index].student;
+        const result = leer ? { score: 0 } : evalData.results.find((entry) => Number(entry?.nr) === index + 1);
+        state.unchecked = !result || Boolean(result.unchecked) || typeof result.score !== "number";
+        state.leer = leer;
+        state.reason = result?.reason || "";
+        if (state.unchecked) return;
+        const score = Math.max(0, Math.min(1, result.score));
+        state.attempts += 1;
+        state.rawScore = score;
+        if (!istBewertet(state)) state.firstScore = score;
+        state.bestScore = Math.max(Number(state.bestScore) || 0, score);
+        if (evalData.model) state.model = evalData.model;
       });
 
-      return {
-        ready,
-        checkableCount: scorable.length,
-        revealedCount: scorable.filter(({ state }) => Boolean(state?.revealed)).length,
-        rawItemScores: scorable.map(({ state }) => hasRecallEvaluationScore(state?.rawScore) ? Number(state.rawScore) : 0),
-        firstItemScores: scorable.map(({ state }) => hasRecallEvaluationScore(state?.firstScore) ? Number(state.firstScore) : 0),
-        bestItemScores: scorable.map(({ state }) => hasRecallEvaluationScore(state?.bestScore) ? Number(state.bestScore) : 0),
-        itemAttempts: scorable.map(({ state }) => Math.max(0, Number(state?.attempts) || 0)),
-        itemRevealed: scorable.map(({ state }) => Boolean(state?.revealed)),
-        itemScores: scorable.map(({ state }) => {
-          if (state?.revealed) return 0;
-          return computeRecallImprovementScore(state?.firstScore, state?.bestScore);
-        }),
-        model: scorable.find(({ state }) => state?.model)?.state?.model || "",
-      };
-    }
-
-    function publishCompletionState() {
-      const evalState = buildEvalState();
-      xpRun.sync(ensureItemStates().map((state) => (
-        state?.revealed || !hasRecallEvaluationScore(state?.firstScore)
-          ? null
-          : computeRecallImprovementScore(state.firstScore, state.bestScore)
+      xpRun.sync(states.map((state) => (
+        istBewertet(state) ? computeRecallImprovementScore(state.firstScore, state.bestScore) : null
       )));
-      if (evalState.checkableCount > 0) {
-        cardEvalState.set(card, evalState);
-      } else {
-        cardEvalState.delete(card);
-      }
-      section?.dispatchEvent(new CustomEvent("recall:evaluation-ready", { detail: evalState, bubbles: true }));
-      if (evalState.ready && evalState.checkableCount) void recordRecallActivityOnce();
-      abschlussKnopf(card, { bereit: Boolean(evalState.ready), haupt: mainBtn, onClick: () => void zeigeAbschluss() });
-      return evalState;
+      zeigeErgebnis();
     }
 
-    async function recordRecallActivityOnce() {
-      if (completionRecordPromise) return completionRecordPromise;
+    function zeigeErgebnis() {
+      const inRunde = new Set(offen);
+      itemEls.forEach((el, index) => {
+        el.hidden = false;
+        if (inRunde.has(index)) zeigePunktErgebnis(el, states[index], { hinweisZuerst: runde === 1 });
+      });
 
-      completionRecordPromise = (async () => {
-        const evalState = cardEvalState.get(card);
-        const details = buildRecallCompletionDetails(evalState, "free_complete");
-        if (!Array.isArray(details.itemScores) || details.itemScores.length === 0) {
-          latestRates = { previousRate: null, newRate: null };
-          return latestRates;
-        }
+      const offeneLuecken = luecken();
+      const gewusst = alle.filter((index) => sitzt(states[index].bestScore)).length;
+      if (!offeneLuecken.length) {
+        auftragEl.textContent = gewusst < alle.length ? "Das war die Auswertung." : runde === 1 ? "Alles gewusst." : "Jetzt sitzt alles.";
+        setVerlauf(2);
+        setKnoepfe({ haupt: { html: ZUM_ABSCHLUSS_HTML, aktion: () => void zeigeAbschluss() } });
+        void recordOnce();
+      } else {
+        const einpraegen = offeneLuecken.length === 1 ? "Präg dir die Lücke ein." : "Präg dir die Lücken ein.";
+        auftragEl.textContent = gewusst ? `${gewusst} von ${alle.length} gewusst. ${einpraegen}` : "Präg dir die Antworten ein.";
+        setVerlauf(1, runde === 1 ? 0 : undefined);
+        setKnoepfe({
+          haupt: {
+            html: offeneLuecken.length === 1 ? "Lücke abfragen" : "Lücken abfragen",
+            aktion: () => starteRunde(luecken()),
+          },
+          neben: { html: ZUM_ABSCHLUSS_HTML, aktion: () => void zeigeAbschluss() },
+        });
+        warteKnopf(Math.min(EINPRAEGEN_MAX_MS, offeneLuecken.length * EINPRAEGEN_JE_LUECKE_MS));
+      }
+      setStatus();
+      scrollNachOben();
+      void renderMath(stageEls.abfrage);
+    }
 
+    // Selbstvergleich ohne KI: Lösungen als Schild unter den eigenen Antworten, ohne Wertung
+    function zeigeVergleich() {
+      stopActiveSpeechInput();
+      const inRunde = new Set(offen);
+      itemEls.forEach((el, index) => {
+        el.hidden = false;
+        if (!inRunde.has(index)) return;
+        inputOf(index).readOnly = true;
+        showPunktLoesung(el);
+        setFeldZustand(el, "fertig");
+      });
+      auftragEl.textContent = "Vergleiche deine Antworten mit den Lösungen.";
+      setVerlauf(1);
+      setStatus();
+      setKnoepfe({ haupt: { html: ZUM_ABSCHLUSS_HTML, aktion: () => void zeigeAbschluss() } });
+      scrollNachOben();
+    }
+
+    /* ── Abschluss ── */
+
+    function recordOnce() {
+      recordPromise ||= (async () => {
+        const details = buildRecallCompletionDetails(states.filter(istBewertet));
         const before = await getUserRecallProficiency();
         const previousRate = before.ok ? extractRecallProficiencyRate(before.data, checkId) : null;
-
-        await recordUserActivity({
-          activityType: "recall",
-          lernbereichSlug: lernbereich,
-          checkId,
-          contextKey,
-          details,
-        });
-
+        await recordUserActivity({ activityType: "recall", lernbereichSlug: lernbereich, checkId, contextKey, details });
         const after = await getUserRecallProficiency();
         const newRate = after.ok ? extractRecallProficiencyRate(after.data, checkId) : null;
         const runRate = after.ok ? extractCheckLastTaskScore(after.data, checkId) : null;
         updateRateBadge(section?.querySelector(".check-card__rate-badge"), newRate);
-        latestRates = { previousRate, newRate, runRate };
-        return latestRates;
+        return { previousRate, newRate, runRate };
       })();
-
-      return completionRecordPromise;
+      return recordPromise;
     }
 
-    async function zeigeAbschluss({ ohneAuswertung = false } = {}) {
-      const rates = ohneAuswertung ? {} : (latestRates || await recordRecallActivityOnce());
-      zeigeModulAbschluss(card, {
-        modul: "recall",
-        check,
-        ergebnis: ohneAuswertung
-          ? { text: "Diesmal ohne KI-Auswertung (ohne Anmeldung oder nach dem Tageslimit). Vergleiche deine Antworten selbst mit den Lösungen." }
-          : { lauf: rates.runRate ?? null, vorher: rates.previousRate ?? null, nachher: rates.newRate ?? null },
-        onWiederholen: () => resetRecallCard(),
-      });
-    }
-
-    const memorizeRevealTimeouts = [];
-
-    function clearMemorizeReveal() {
-      memorizeRevealTimeouts.forEach((id) => window.clearTimeout(id));
-      memorizeRevealTimeouts.length = 0;
-    }
-
-    // Tipps nacheinander einblenden (Platz ist reserviert, nur die Deckkraft ändert sich);
-    // „Jetzt abfragen“ wird frei, wenn alle Tipps zu sehen sind.
-    function runMemorizeReveal() {
-      clearMemorizeReveal();
-      const tippEls = Array.from(stageEls.memorize?.querySelectorAll("[data-recall-tipp]") || []);
-      tippEls.forEach((el) => el.classList.remove("recall-tipp--cue-visible", "recall-tipp--response-visible"));
-
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (tippEls.length === 0 || reduceMotion) {
-        tippEls.forEach((el) => el.classList.add("recall-tipp--cue-visible", "recall-tipp--response-visible"));
-        warteKnopf(RECALL_MEMORIZE_DELAY_MS);
-        return;
+    async function zeigeAbschluss() {
+      const gewertet = states.some(istBewertet);
+      // Nach dem Speichern bleibt nur der Abschluss: Eine weitere Runde würde nicht mehr zählen.
+      if (!abgeschlossen) {
+        abgeschlossen = true;
+        setKnoepfe({ haupt: { html: ZUM_ABSCHLUSS_HTML, aktion: () => void zeigeAbschluss() } });
       }
-
-      let at = 0;
-      tippEls.forEach((el) => {
-        const hasCue = Boolean(el.querySelector(".recall-tipp__cue"));
-        const revealCueAt = at;
-        memorizeRevealTimeouts.push(window.setTimeout(() => {
-          el.classList.add("recall-tipp--cue-visible");
-          if (!hasCue) el.classList.add("recall-tipp--response-visible");
-        }, revealCueAt));
-        if (hasCue) {
-          memorizeRevealTimeouts.push(window.setTimeout(() => {
-            el.classList.add("recall-tipp--response-visible");
-          }, revealCueAt + RECALL_TIPP_CUE_REVEAL_MS));
-          at = revealCueAt + RECALL_TIPP_CUE_REVEAL_MS + RECALL_TIPP_NEXT_REVEAL_MS;
-        } else {
-          at = revealCueAt + RECALL_TIPP_NEXT_REVEAL_MS;
-        }
-      });
-      warteKnopf(at);
-    }
-
-    function goToMemorizeStage() {
-      mode = "einpraegen";
-      setStage("memorize");
-      card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
-      syncFuss();
-      runMemorizeReveal();
-      void renderMath(stageEls.memorize);
-    }
-
-    function clearRetrieve() {
-      if (cueList) {
-        cueList.querySelectorAll(".recall-input-slot").forEach((el) => { el.value = ""; });
-        resetRecallInputEvaluation(cueList);
+      let ergebnis = { text: "Diesmal ohne KI-Auswertung. Der Durchgang zählt nicht für deine Quote." };
+      if (gewertet) {
+        mainBtn.disabled = true;
+        const rates = await recordOnce();
+        mainBtn.disabled = false;
+        const sofort = states.filter((state) => sitzt(state.firstScore)).length;
+        const amEnde = states.filter((state) => sitzt(state.bestScore)).length;
+        ergebnis = {
+          lauf: rates.runRate ?? null,
+          vorher: rates.previousRate ?? null,
+          nachher: rates.newRate ?? null,
+          text: amEnde > sofort
+            ? `${sofort} von ${alle.length} sofort gewusst, am Ende ${amEnde} von ${alle.length}.`
+            : `${sofort} von ${alle.length} gewusst.`,
+        };
       }
-      cardEvalState.delete(card);
-      completionRecordPromise = null;
-      latestRates = null;
-      itemStates = [];
+      zeigeModulAbschluss(card, { modul: "recall", check, ergebnis, onWiederholen: neuerDurchgang });
+    }
+
+    function neuerDurchgang() {
+      runde = 0;
+      abgeschlossen = false;
+      recordPromise = null;
+      states = alle.map(() => ({ attempts: 0, rawScore: null, firstScore: null, bestScore: null, reason: "", model: "", unchecked: false, leer: false }));
       xpRun.reset();
-      section?.dispatchEvent(new CustomEvent("recall:evaluation-ready", { detail: { ready: false }, bubbles: true }));
+      starteRunde(alle);
     }
 
-    function goToRetrieveStage() {
-      clearMemorizeReveal();
-      stopWarten();
-      clearRetrieve();
-      mode = "abfragen";
-      setStage("retrieve");
-      card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
-      syncFuss();
-      ensureItemStates();
-      cueList?.querySelector(".recall-input-slot")?.focus({ preventScroll: true });
-    }
+    /* ── Ereignisse ── */
 
-    function resetRecallCard() {
-      abschlussKnopf(card, { bereit: false });
-      clearRetrieve();
-      goToMemorizeStage();
-    }
-
-    // KI-Bewertung aller neuen oder geänderten Punkte
-    async function evaluate() {
-      stopActiveSpeechInput();
-
-      const cueItemEls = Array.from(card.querySelectorAll("[data-recall-cue-item]"));
-      const states = ensureItemStates(cueItemEls);
-      const allItems = cueItemEls.map((el) => ({
-        cue: el.dataset.cue || "",
-        response: el.dataset.response || "",
-        student: el.querySelector(".recall-input-slot")?.value.trim() || "",
-      }));
-      const evaluationTargets = allItems
-        .map((item, index) => ({ item, index }))
-        .filter(({ item, index }) => {
-          const state = states[index];
-          if (!item.response || state?.revealed) return false;
-          if (Number(state?.rawScore) >= RECALL_SCORE_THRESHOLDS.correct) return false;
-          return !hasRecallEvaluationScore(state?.rawScore) || state?.lastEvaluatedText !== item.student;
-        });
-      const hasScorableItems = allItems.some((item) => item.response);
-
-      busy = true;
-      mainBtn.disabled = true;
-      mainBtn.textContent = "MatheChecks prüft …";
-      setStatus("");
-      card.classList.add("check-card--ai-busy");
-
-      let finalItems = allItems.map((item, index) => ({
-        ...item,
-        score: hasRecallEvaluationScore(states[index]?.rawScore) ? Number(states[index].rawScore) : 0,
-        reason: states[index]?.reason || "",
-        unchecked: !hasRecallEvaluationScore(states[index]?.rawScore) && !states[index]?.revealed,
-      }));
-      let evaluationOk = false;
-
-      if (evaluationTargets.length) {
-        const evalData = await evaluateRecallItems(
-          allItems,
-          evaluationTargets.map(({ index }) => index + 1)
-        );
-        if (evalData?.results) {
-          evaluationTargets.forEach(({ item, index }, targetPos) => {
-            const result = evalData.results.find((candidate) => Number(candidate?.nr) === index + 1)
-              || evalData.results[targetPos]
-              || {};
-            const state = states[index];
-            const score = typeof result.score === "number" ? Math.max(0, Math.min(1, result.score)) : 0;
-            state.attempts += 1;
-            state.rawScore = score;
-            if (!hasRecallEvaluationScore(state.firstScore)) state.firstScore = score;
-            state.bestScore = hasRecallEvaluationScore(state.bestScore) ? Math.max(Number(state.bestScore), score) : score;
-            state.effectiveScore = computeRecallImprovementScore(state.firstScore, state.bestScore);
-            state.reason = result.reason || "";
-            state.model = evalData.model || "";
-            state.lastEvaluatedText = item.student;
-            finalItems[index] = {
-              ...item,
-              score,
-              reason: result.reason || "",
-              unchecked: Boolean(result.unchecked),
-            };
-          });
-          evaluationOk = true;
-        }
-      } else if (hasScorableItems) {
-        evaluationOk = true;
-      }
-
-      setStatus("");
-      busy = false;
-      mainBtn.disabled = false;
-      mainBtn.textContent = "Mit KI auswerten";
-      card.classList.remove("check-card--ai-busy");
-
-      if (evaluationOk) {
-        applyRecallInputEvaluations(cueItemEls, finalItems, states);
-        publishCompletionState();
-      } else if (hasScorableItems) {
-        setStatus("Automatische Bewertung war gerade nicht möglich. Die Lösungen sind eingeblendet.");
-        evaluationTargets.forEach(({ item, index }) => {
-          const state = states[index];
-          if (!state) return;
-          state.revealed = true;
-          state.rawScore = hasRecallEvaluationScore(state.rawScore) ? Number(state.rawScore) : 0;
-          state.effectiveScore = 0;
-          state.reason = "";
-          finalItems[index] = { ...item, score: state.rawScore, reason: "", unchecked: false };
-        });
-        applyRecallInputEvaluations(cueItemEls, finalItems, states);
-        publishCompletionState();
-      } else {
-        resetRecallInputEvaluation(cueList);
-        cardEvalState.delete(card);
-        section?.dispatchEvent(new CustomEvent("recall:evaluation-ready", { detail: null, bubbles: true }));
-      }
-      void renderMath(stageEls.retrieve);
-    }
-
-    mainBtn?.addEventListener("click", () => {
-      if (mainBtn.disabled || busy) return;
-      if (mode === "idle") goToMemorizeStage();
-      else if (mode === "einpraegen") goToRetrieveStage();
-      else if (mode === "abfragen") {
-        if (blocked) {
-          // Ohne KI-Auswertung (kein Konto, Tageslimit): eigenes Erinnern genügt zum Abschluss.
-          void zeigeAbschluss({ ohneAuswertung: true });
-          return;
-        }
-        void evaluate();
-      }
+    mainBtn.addEventListener("click", () => {
+      if (!mainBtn.disabled && !busy) hauptAktion?.();
     });
-
-    startBtn?.addEventListener("click", () => goToMemorizeStage());
-
-    // Ohne KI-Auswertung: alle Lösungen als Schild zeigen (nur zum Vergleichen, ohne Wertung)
-    revealAllBtn?.addEventListener("click", () => {
-      card.querySelectorAll("[data-recall-cue-item]").forEach((itemEl) => {
-        if (!itemEl.dataset.response) return;
-        showPunktLoesung(itemEl);
-        setPunktZustand(itemEl, "fertig");
-      });
-      revealAllBtn.disabled = true;
+    nebenBtn.addEventListener("click", () => {
+      if (!busy) nebenAktion?.();
     });
+    card.querySelector("[data-recall-start]")?.addEventListener("click", neuerDurchgang);
 
-    card.querySelectorAll("[data-recall-cue-item]").forEach((itemEl, index) => {
-      const input = itemEl.querySelector(".recall-input-slot");
-      input?.addEventListener("input", () => {
-        const states = ensureItemStates();
-        const state = states[index];
-        if (!state || state.revealed || input.readOnly) return;
-        state.rawScore = null;
-        state.effectiveScore = null;
-        state.reason = "";
-        input.classList.remove(...RECALL_INPUT_STATE_CLASSES);
-        input.removeAttribute("data-recall-evaluation");
-        setPunktRueckmeldung(itemEl);
-        setPunktZustand(itemEl, "offen");
-        publishCompletionState();
+    itemEls.forEach((itemEl, index) => {
+      // Enter führt zur nächsten Frage; die KI-Auswertung startet nur über den Knopf (Einwilligung).
+      inputOf(index).addEventListener("keydown", (event) => {
+        if (!FRAGEN_EINZELN || event.key !== "Enter" || event.shiftKey || event.isComposing || event.target.readOnly) return;
+        event.preventDefault();
+        if (position < offen.length - 1) geheZu(position + 1);
+        else mainBtn.focus();
       });
-      // Auge: Lösung dieses Punkts als Schild, die eigene Eingabe bleibt stehen
+      // Auge (teilweise richtig): Lösung als Schild, die eigene Eingabe bleibt stehen
       itemEl.querySelector("[data-feld-auge]")?.addEventListener("click", () => {
-        const state = ensureItemStates()[index];
-        if (!state || state.revealed) return;
-        state.revealed = true;
         showPunktLoesung(itemEl);
-        if (input) input.readOnly = true;
-        setPunktZustand(itemEl, "fertig");
-        publishCompletionState();
+        setFeldZustand(itemEl, "fertig");
       });
     });
 
-    syncFuss();
-
-    section?.addEventListener("recall:reset-request", resetRecallCard);
+    setVerlauf(0, 0);
+    setStatus();
+    setKnoepfe({ haupt: { html: "", aktion: null } });
   });
 }
 

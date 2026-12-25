@@ -146,7 +146,7 @@ Aus den Prototypen bleiben als Grundlage für die Abschlussregeln:
 - **Feynman** als wirksamste und unbeliebteste Aktivität braucht Sichtbarkeit, etwa als Empfehlung nach einem guten Test.
 - **Anschlusstabellen der Prototypen** (Grenzen 80 % und 50 %): nach dem Training „Noch eine Aufgabe“, wenn eine Lösung aufgedeckt wurde oder die Quote unter 80 % liegt; nach dem Test ab 80 % Feynman, 50–79 % Training, unter 50 % zurück zu Video und Warm-Up.
 - **Ehrliche Rückmeldung** ohne Tadel; kein hartes Tor.
-- **Recall ohne Konto:** läuft bis zum Abfragen, Eingabe gesperrt mit Hinweis auf die Anmeldung, statt „Mit KI auswerten“ „Zum Abschluss“ (Entscheidung 2026-12-07, Beschriftung vereinheitlicht 2026-12-15).
+- **Recall ohne Konto:** dieselben Fragen, danach „Lösungen ansehen“ und selbst vergleichen, ohne Wertung (2026-12-25).
 - **Gezielt Teilaufgaben wiederholen** (geprüft 2026-12-05, nicht umgesetzt): Nur in 48 von 145 Sammlungen hat Teilaufgabe *i* in jeder Aufgabe denselben Wortlaut bis auf Zahlen; 64 variieren den Wortlaut, 30 haben nur eine Teilaufgabe, 3 eine ungleiche Zahl. Verlässlich ginge es erst mit einer Kennung je Teilaufgabe aus dem Generator. Bis dahin „Noch eine Aufgabe“ (neue, vollständige Aufgabe).
 
 ## Modulabschluss (umgesetzt 2026-12-14)
@@ -169,7 +169,7 @@ Ersetzt das Abschluss-Popup (wirkte störend: milchiger Hintergrund, nur „OK�
 | Training | ab 80 %, nichts aufgedeckt | nächster Check (Test mit Abstand) | Noch eine Aufgabe |
 | | darunter oder Lösung aufgedeckt | Noch eine Aufgabe | nächster Check |
 | Test | ab 80 % | Feynman | – |
-| | 50–79 % | Training | – |
+| | 50–79 % | Recall | Training |
 | | unter 50 % | Einstieg des Checks (Video, sonst Warm-Up) | – |
 | Recall | – | Training | – |
 | Feynman | – | nächster Check | – |

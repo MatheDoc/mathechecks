@@ -122,7 +122,12 @@ export async function empfehlungFuer(modul, check, { lauf = null, aufgedeckt = f
         return { text: "Der Check sitzt. Die beste Probe: Erkläre ihn.", label: "Zu Feynman", href: modulUrl(check, "feynman") };
       }
       if (wert !== null && wert >= MITTEL) {
-        return { text: "Ein paar Lücken. Rechne noch eine Aufgabe im Training und mach den Test in ein paar Tagen noch einmal.", label: "Zum Training", href: modulUrl(check, "training") };
+        return {
+          text: "Ein paar Lücken. Frag dir im Recall ab, was du noch weißt, und mach den Test in ein paar Tagen noch einmal.",
+          label: "Zum Recall",
+          href: modulUrl(check, "recall"),
+          alternative: { label: "Zum Training", href: modulUrl(check, "training") },
+        };
       }
       const ziel = await einstieg(check);
       return { text: "Arbeite den Check noch einmal von vorn durch.", label: ziel.label, href: modulUrl(check, ziel.modul) };
