@@ -35,40 +35,54 @@
 
 /* ─── Kopf: Eingabehilfe wählen ───────────────────────────── */
 
+.calculator .tool-ref__title {
+    flex: 1 0 auto;
+}
+
+/* Aussehen wie das Klappfeld in den Aufgaben (aufgaben/runtime/feld.css); feste Breite, damit beim Wechsel nichts springt */
 .rechner-wahl {
     position: relative;
-    flex: 0 1 auto;
+    flex: 0 1 194px;
     min-width: 0;
 }
 
 .rechner-wahl__trigger {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
-    min-width: 0;
-    height: 36px;
-    padding: 0 11px;
-    box-sizing: border-box;
+    height: 40px;
+    padding: 0 12px;
+    border: 2px solid var(--field-border);
     border-radius: var(--knopf-radius);
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: .9rem;
+    box-sizing: border-box;
+    background: var(--field-bg);
+    color: var(--text);
+    font-size: .92rem;
     font-weight: 600;
     cursor: pointer;
     list-style: none;
     user-select: none;
-}
-
-html:not(.light) .rechner-wahl__trigger {
-    color: var(--text);
+    transition: border-color 120ms;
 }
 
 .rechner-wahl__trigger::-webkit-details-marker {
     display: none;
 }
 
-.rechner-wahl:is(:hover, [open]) > .rechner-wahl__trigger {
-    background: color-mix(in srgb, var(--accent) 12%, var(--accent-soft));
+.rechner-wahl[open] > .rechner-wahl__trigger {
+    border-color: var(--accent);
+}
+
+.rechner-wahl__trigger:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: 1px;
+}
+
+@media (hover: hover) {
+    .rechner-wahl__trigger:hover {
+        border-color: var(--accent);
+    }
 }
 
 .rechner-wahl__label {
@@ -78,29 +92,36 @@ html:not(.light) .rechner-wahl__trigger {
     white-space: nowrap;
 }
 
-.rechner-wahl__chevron {
-    flex: 0 0 14px;
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.rechner-wahl[open] .rechner-wahl__chevron {
-    transform: rotate(180deg);
+.rechner-wahl__trigger > i {
+    flex: none;
+    color: var(--accent);
+    font-size: .8em;
 }
 
 .rechner-wahl__popover {
+    top: calc(100% + 4px);
     right: 0;
-    width: 232px;
+    left: 0;
+    gap: 0;
 }
 
 .rechner-wahl__popover .menu__item {
     min-height: 44px;
+    padding: 9px 10px;
+    border-radius: var(--knopf-radius);
+    color: var(--text);
     font-size: .95rem;
+    font-weight: 400;
+}
+
+.rechner-wahl__popover .menu__item:is(:hover, :focus-visible) {
+    background: var(--accent-soft);
+}
+
+.rechner-wahl__popover .menu__item.is-active {
+    background: none;
+    color: var(--accent);
+    font-weight: 600;
 }
 
 /* ─── Anzeige: Verlauf, Eingabe, Ergebnis ─────────────────── */
@@ -294,7 +315,7 @@ html:not(.light) .rechner-wahl__trigger {
     gap: 12px;
 }
 
-.calculator[data-active-mode="history"] :is(.calculator-panel-window, .calculator-panels, .calculator-panel.is-active) {
+.calculator:is([data-active-mode="history"], [data-active-mode="graph"]) :is(.calculator-panel-window, .calculator-panels, .calculator-panel.is-active) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: stretch;
@@ -774,7 +795,16 @@ html:not(.light) .rechner-wahl__trigger {
     gap: 6px;
 }
 
-/* ─── Graph: braucht die ganze Fläche ─────────────────────── */
+/* ─── Graph: braucht die ganze Fläche, die Tasten sind dafür flacher ─ */
+
+.calculator[data-active-mode="graph"] {
+    --taste-h: clamp(34px, 5cqh, 50px);
+}
+
+.calculator-panel[data-panel="graph"].is-active {
+    grid-template-rows: auto minmax(200px, 1fr);
+    grid-auto-rows: auto;
+}
 
 .calculator[data-active-mode="graph"] .calculator-menu-window {
     grid-row: 2 / 5;
@@ -803,7 +833,7 @@ html:not(.light) .rechner-wahl__trigger {
 }
 
 .graph-panel-preview {
-    height: clamp(180px, 38cqh, 420px);
+    min-height: 0;
     overflow: hidden;
 }
 
@@ -887,14 +917,19 @@ html:not(.light) .rechner-wahl__trigger {
 /* Schmale Spalte (Tablet quer): Kopf mit dem längsten Namen passt noch */
 @container (max-width: 335px) {
     .calculator .tool-ref__head {
-        gap: 2px;
-        padding: 0 2px 0 14px;
+        gap: 8px;
+        padding: 0 0 0 14px;
     }
 
     .rechner-wahl__trigger {
         gap: 5px;
-        padding: 0 8px;
+        padding: 0 7px;
         font-size: .86rem;
+    }
+
+    .calculator .tool-ref__close {
+        width: 40px;
+        margin-left: -6px;
     }
 }
 

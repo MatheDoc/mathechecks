@@ -931,7 +931,7 @@ body.pen-active .pen-kasten {
         padding-top: var(--seitenrand);
     }
 
-    /* Karte wie die Aufgabe daneben, so hoch wie ihr Inhalt */
+    /* Karte wie die Aufgabe daneben: Rechner, Notizen und Blatt so hoch wie sie, Nachschlagen so hoch wie der Inhalt */
     .calculator-overlay > :is(.calculator-container, .tool-ref) {
         position: relative;
         max-height: 100%;
@@ -941,10 +941,7 @@ body.pen-active .pen-kasten {
         overflow: hidden;
     }
 
-    .calculator-overlay > .calculator-container {
-        height: 700px;
-    }
-
+    .calculator-overlay > .calculator-container,
     .calculator-overlay > .tool-ref:has(.tool-notes, .tool-ref__blatt:not([hidden])) {
         height: 100%;
     }

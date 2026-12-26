@@ -557,7 +557,7 @@ const CalculatorCommands = (() => {
 
             outputApi.setText(
                 uniqueRoots
-                    .map((root, index) => `${formatIndexedVariable('x', index + 1)}=${CalculatorUtils.formatGeneralResult(root)}`)
+                    .map((root, index) => `${uniqueRoots.length === 1 ? 'x' : formatIndexedVariable('x', index + 1)}=${CalculatorUtils.formatGeneralResult(root)}`)
                     .join(', '),
                 { headline: 'Gleichung' }
             );
@@ -630,6 +630,7 @@ const CalculatorCommands = (() => {
 
     const GRAPH_ANALYSIS_CONFIG = Object.freeze({
         zerosTolerance: 1e-9,
+        zerosRefineIterations: 50, // so fein, dass auch krumme Nullstellen die Toleranz einhalten
         zerosMinSteps: 120,
         zerosMaxSteps: 600,
         zerosStepsPerUnit: 40,
@@ -817,7 +818,7 @@ const CalculatorCommands = (() => {
         const { steps, step } = search;
         const signChangeRoots = findSignChangeRoots(evaluateFn, xMin, xMax, step, {
             signTolerance: tolerance,
-            refineIterations: GRAPH_ANALYSIS_CONFIG.defaultRefineIterations,
+            refineIterations: GRAPH_ANALYSIS_CONFIG.zerosRefineIterations,
         });
         const sampleRoots = collectGraphSampleZeroRoots(evaluateFn, xMin, xMax, steps, step, tolerance);
         const boundaryRoots = collectGraphDomainBoundaryRoots(evaluateFn, xMin, xMax, steps, step);
@@ -1084,7 +1085,7 @@ const CalculatorCommands = (() => {
         if (absValue < 0.001 || absValue > 99999) {
             return value.toExponential(2).replace('.', ',');
         }
-        return value.toFixed(GRAPH_ANALYSIS_CONFIG.pointValueDecimals).replace(/\.?0+$/, '').replace('.', ',');
+        return value.toFixed(GRAPH_ANALYSIS_CONFIG.pointValueDecimals).replace(/\.?0+$/, '').replace('.', ',').replace('-', '\u2212');
     }
 
     function formatGraphAnalysisHtml(analysis) {
