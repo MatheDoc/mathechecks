@@ -1,5 +1,5 @@
 // Freitextfeld für KI-ausgewertete Antworten (Recall, Feynman): Feldbaustein des Trainings
-// (task-render.css, .answer-field-group--text) mit Tinte, Mikrofon, Auge und Lösungsschild,
+// (feld.css, .answer-field-group--text) mit Tinte, Mikrofon, Auge und Lösungsschild,
 // darunter eine Zeile mit reservierter Höhe für die Rückmeldung der KI (.feld-rueckmeldung).
 // Zustände des Felds (data-feld-zustand): offen = Mikrofon, falsch = Auge, fertig = nichts.
 

@@ -1,6 +1,6 @@
-import { initTrainingModule } from "./modules/training.js?v=20261226-rahmen";
+import { initTrainingModule } from "./modules/training.js?v=20261226-aufgabe";
 import { initRecallModule } from "./modules/recall.js?v=20261226-rahmen";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261226-rahmen";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261226-aufgabe";
 import { initTestModule } from "./modules/test.js?v=20261226-rahmen";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261223-tabellen";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-rahmen";

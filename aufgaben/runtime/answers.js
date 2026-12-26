@@ -311,11 +311,11 @@ export function answerToPreview(answerText) {
         }
 
         if (kind === "NUMERICAL_OPT") {
-            return `<span class="answer-numopt-group" data-answer-part="${meta.placeholderIndex}" data-kind="NUMERICAL_OPT" data-raw="${escapeHtmlAttribute(raw)}"><textarea class="answer-numopt-input" rows="1" placeholder="Antwort"></textarea><label class="answer-numopt-label" title="keine Lösung"><input type="checkbox" class="answer-numopt-none" /> 🚫</label></span>`;
+            return `<span class="answer-numopt-group" data-answer-part="${meta.placeholderIndex}" data-kind="NUMERICAL_OPT" data-raw="${escapeHtmlAttribute(raw)}"><textarea class="answer-numopt-input" rows="1" placeholder="Antwort"></textarea><label class="answer-numopt-label"><input type="checkbox" class="answer-numopt-none" />existiert nicht</label></span>`;
         }
 
         if (kind === "INTERVAL_BOUND") {
-            return `<span class="answer-numopt-group" data-answer-part="${meta.placeholderIndex}" data-kind="INTERVAL_BOUND" data-raw="${escapeHtmlAttribute(raw)}"><textarea class="answer-numopt-input" rows="1" placeholder="Antwort"></textarea><label class="answer-numopt-label" title="keine Lösung"><input type="checkbox" class="answer-numopt-none" /> 🚫</label></span>`;
+            return `<span class="answer-numopt-group" data-answer-part="${meta.placeholderIndex}" data-kind="INTERVAL_BOUND" data-raw="${escapeHtmlAttribute(raw)}"><textarea class="answer-numopt-input" rows="1" placeholder="Antwort"></textarea><label class="answer-numopt-label"><input type="checkbox" class="answer-numopt-none" />existiert nicht</label></span>`;
         }
 
         if (kind === "NUMERICAL") {

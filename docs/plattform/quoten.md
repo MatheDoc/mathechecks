@@ -25,7 +25,7 @@ Die Quote ist ein didaktisches Instrument für Kompetenzerleben, keine Zeugnisno
 Jedes logische Antwortfeld einer Trainingsaufgabe endet in genau einem von zwei Zuständen. Zusammengesetzte Controls wie Zahl plus „existiert nicht“ (`NUMERICAL_OPT`) zählen als ein Feld. Es ist gleich, ob das Feld unter einer Teilaufgabe oder in einer Darstellung (Vier-Felder-Tafel, Tabelle …) steht:
 
 - **beantwortet:** Der Nutzer hat das Feld über `n >= 1` Versuche schließlich korrekt gelöst. „Prüfen“ prüft alle ausgefüllten, noch offenen Felder; ein Versuch zählt nur, wenn der Wert des Felds seit der letzten Prüfung **neu** ist. Ein stehengelassener falscher Wert kostet also beim Prüfen anderer Felder nichts zusätzlich.
-- **aufgelöst:** Der Nutzer hat die Lösung dieses Felds abgerufen (Auge im rot markierten Feld) oder „Alle Lösungen zeigen“ gewählt, bevor das Feld korrekt geprüft war. Die Lösung erscheint als Schild am Feldrand, die eigene Eingabe bleibt stehen.
+- **aufgelöst:** Der Nutzer hat die Lösung dieses Felds abgerufen (Auge im rot markierten Feld) oder „Lösungen zeigen“ gewählt, bevor das Feld korrekt geprüft war. Die Lösung erscheint als Schild am Feldrand, die eigene Eingabe bleibt stehen.
 
 Der Feldscore ist:
 
@@ -36,7 +36,7 @@ Der Feldscore ist:
 
 `p = 0.5` ergibt: 1. Versuch `1.0`, 2. Versuch `0.5`, 3. Versuch `0.0`. Kleinere `p` machen das Weiterprobieren milder.
 
-Bereits korrekt geprüfte Felder behalten ihren Score (und sind gesperrt), auch wenn anschließend „Alle Lösungen zeigen“ gewählt wird; nur noch offene Felder werden aufgelöst. Bloß eingetragene, ungeprüfte Werte zählen nicht als korrekt beantwortet.
+Bereits korrekt geprüfte Felder behalten ihren Score (und sind gesperrt), auch wenn anschließend „Lösungen zeigen“ gewählt wird; nur noch offene Felder werden aufgelöst. Bloß eingetragene, ungeprüfte Werte zählen nicht als korrekt beantwortet.
 
 ### Taskscore
 
@@ -51,8 +51,8 @@ Technisch meldet `task-render.js` alle Felder als **eine** Gruppe in `question_f
 ### Gate-Regeln
 
 - Das Falsch-/Richtig-Styling nach dem Prüfen beeinflusst die Wertung nicht.
-- Die Lösung eines Felds (Auge) setzt nur dieses Feld auf `0`. „Alle Lösungen zeigen“ setzt alle **noch nicht korrekt geprüften Felder** auf `0`; bereits erzielte Feldscores bleiben erhalten.
-- „Alle Lösungen zeigen“ **vor dem ersten Prüfen** macht den Durchgang ungewertet (`solutionsRevealedGlobally`, Quote bleibt unverändert, siehe Modulabschluss).
+- Die Lösung eines Felds (Auge) setzt nur dieses Feld auf `0`. „Lösungen zeigen“ setzt alle **noch nicht korrekt geprüften Felder** auf `0`; bereits erzielte Feldscores bleiben erhalten.
+- „Lösungen zeigen“ **vor dem ersten Prüfen** macht den Durchgang ungewertet (`solutionsRevealedGlobally`, Quote bleibt unverändert, siehe Modulabschluss).
 
 ### Wertungszeitpunkt
 
@@ -105,18 +105,18 @@ Seit 2026-12-14 ersetzt der **Modulabschluss** das Abschluss-Popup (`assets/js/m
 - Dann wird der **Hauptknopf unten rechts** im Kartenfuß zu „Zum Abschluss →“. Erst der Klick zeigt die **Abschlussansicht in derselben Karte** (Kopf und Kartenmaß bleiben, kein Overlay): Ergebnis dieses Durchgangs in Prozent (ohne Konto lokal nach derselben Formel wie auf dem Server; Recall und Feynman ohne Konto ohne Zahl), mit Konto die Modulquote mit Tendenz („Trainings-Quote für diesen Check: 72 % → 85 % +13“, Zuwachs grün, Rückgang sachlich), eine Empfehlung mit Hauptknopf und höchstens einer Alternative, im Fuß „← Zurück“ (zur Karte, etwa um Lösungen zu lesen), „Wiederholen“ und „Zur Übersicht“.
 - **Ohne KI-Auswertung** (kein Konto, Tageslimit) zeigen Recall („Lösungen ansehen“) und Feynman („Auflösung ansehen“) die Lösungen zum Selbstvergleich und führen dann ohne Wertung zum Abschluss; nur „Lösungsweg erklären“ in Feynman führt direkt dorthin. Der Anmelde- bzw. Limit-Hinweis steht von Anfang an im Kartenfuß.
 - **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
-- **Ungewerteter Durchgang:** Wurde „Alle Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis.
-- Eine neue Trainingsaufgabe wählt man auch am Abzeichen „#n“ im Kartenkopf („Zufällige Aufgabe“ oder Nummer).
+- **Ungewerteter Durchgang:** Wurde „Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis.
+- Eine neue Trainingsaufgabe wählt man auch links im Kartenkopf („Aufgabe 4 von 20“: zufällige Aufgabe oder Nummer).
 
 ### Ablauf im Training
 
-Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scrollenden Kartenkörper, wie die Navigation im Warm-Up): „Alle Lösungen zeigen“, ein Hinweisplatz (nur „Lösungen eingeblendet, nicht gewertet“; richtig und falsch zeigen die Felder selbst) und „Prüfen“. Eingabefelder stehen unter den Teilaufgaben oder direkt in einer Darstellung (z. B. Zellen der Vier-Felder-Tafel, `visual.spec.felder`). Enter in einem Feld prüft ebenfalls. Nichts verschiebt sich dabei (feste Feldbreiten, Lösungsschild über dem Feldrand, fester Platz für den Hinweis).
+Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scrollenden Kartenkörper, wie die Navigation im Warm-Up): „Lösungen zeigen“, ein Hinweisplatz (nach dem Prüfen z. B. „2 Felder stimmen noch nicht“, am Ende „3 von 4 richtig“ oder „Lösungen eingeblendet, nicht gewertet“) und „Prüfen“. Eingabefelder stehen unter den Teilaufgaben oder direkt in einer Darstellung (z. B. Zellen der Vier-Felder-Tafel, `visual.spec.felder`). Enter in einem Feld prüft ebenfalls. Nichts verschiebt sich dabei (feste Feldbreiten, Lösungsschild über dem Feldrand, fester Platz für den Hinweis).
 
 1. Eintragen, so viel man will, und prüfen. Leere Felder bleiben neutral; so lassen sich Zwischenergebnisse einzeln prüfen (Folgefehler vermeiden), ohne Haken an jedem Feld.
 2. Richtig: grün und gesperrt. Falsch: rot; im Feld erscheint statt des Mikrofons ein Auge.
 3. Neue Eingabe im roten Feld: Markierung weg, Mikrofon wieder da; erneutes Prüfen zählt einen Versuch.
 4. Auge: Lösung dieses Felds als grünes Schild am Feldrand, die eigene Eingabe bleibt rot stehen; Feld gesperrt, Score `0`.
-5. „Alle Lösungen zeigen“: Schilder an allen offenen Feldern; vor dem ersten Prüfen ungewertet.
+5. „Lösungen zeigen“: Schilder an allen offenen Feldern; vor dem ersten Prüfen ungewertet.
 6. Fertig ist die Aufgabe, wenn jedes Feld richtig oder aufgelöst ist.
 
 **Versuchszählung bei mehreren Feldern:** Jede Prüfung erhöht `n` für jedes ausgefüllte, noch offene Feld, dessen Wert seit der letzten Prüfung neu ist. Leere, unveränderte, bereits korrekt beantwortete oder aufgelöste Felder erhalten keinen weiteren Versuch. Schrittweises Ausfüllen bleibt möglich; Fehlversuche eines Felds zählen dabei auch dann, wenn andere Felder noch leer sind. Nach korrekter Prüfung oder Auflösung ist dessen Score für diesen Durchgang festgeschrieben.
@@ -146,14 +146,14 @@ Namen sind teils Platzhalter; maßgeblich ist die Trennung zwischen Rohversuch (
 
 1. Erste korrekte Beantwortung aller Fragen einer Aufgabe ergibt Taskscore `1.0`.
 2. Ein im zweiten Versuch gelöstes Feld trägt bei `p = 0.5` den Feldscore `0.5`.
-3. Die Lösung eines Felds setzt nur dieses Feld auf `0`; „Alle Lösungen zeigen“ nur die noch offenen. Bereits korrekt geprüfte Felder behalten ihre Scores.
+3. Die Lösung eines Felds setzt nur dieses Feld auf `0`; „Lösungen zeigen“ nur die noch offenen. Bereits korrekt geprüfte Felder behalten ihre Scores.
 4. Drei aufeinanderfolgende perfekte Varianten heben die Check-Quote auf `100 %`, auch nach schwachem Start.
 5. Ein alter schwacher Taskscore verliert mit jeder neuen Variante an Gewicht und fällt nach `N` Varianten aus dem Fenster.
 6. Training eines Checks der Auswahl hebt die Auswahl-Quote.
 7. Die Lernbereichs-Quote berücksichtigt nur trainierte Checks.
 8. Der Modulabschluss zeigt nach jedem Training mit Konto die Tendenz der Quote; aufwärts motivierend, abwärts sachlich.
 9. `recall`/`feynman` erzeugen keine Quote und kein Delta **in diesem Training-Quote-Modell**. Beide haben eigene, separate Read-Models und ändern nichts am Training-Quote-Verhalten.
-10. „Alle Lösungen zeigen“ vor dem ersten Prüfen macht den Durchgang ungewertet; danach wird gewertet.
+10. „Lösungen zeigen“ vor dem ersten Prüfen macht den Durchgang ungewertet; danach wird gewertet.
 11. Zwei Felder, eines sofort richtig und eines aufgelöst, ergeben Taskscore `0.5`.
 12. Zwei Felder, eines sofort richtig und eines im zweiten Versuch richtig, ergeben Taskscore `0.75`.
 13. Jede Eingabe zählt gleich viel, egal ob sie unter einer Teilaufgabe oder in einer Darstellung steht.

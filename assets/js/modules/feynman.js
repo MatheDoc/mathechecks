@@ -7,11 +7,11 @@ import { getAufgabenSammlung } from "../data/sammlungen-repo.js?v=20260614-expre
 import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261221-blatt";
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261221-blatt";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
-import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261223-komma";
+import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261226-aufgabe";
 import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261223-tabellen";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
-import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
+import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261226-aufgabe";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261221-blatt";
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
@@ -1164,10 +1164,10 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       }
     }
 
-    // Aufgabenwahl im Kartenkopf (nur Lösungsweg): „#n“ öffnet „Zufällige Aufgabe“ und die wählbaren Nummern
+    // Aufgabenwahl im Kartenkopf (nur Lösungsweg): zufällige Aufgabe und die wählbaren Nummern
     function initAufgabenwahl() {
       if (taskPicker || entry.scorableTasks.length <= 1) return;
-      taskPicker = createCardTaskChooser({
+      taskPicker = createAufgabenwahl({
         total: entry.totalTasks,
         current: Number(entry.taskIndex),
         enabledIndices: entry.scorableTasks.map(({ index: poolIndex }) => poolIndex),
@@ -1177,7 +1177,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
         },
         onRandom: () => neuerDurchgang(naechsteZufallsaufgabe()),
       });
-      card.querySelector(".check-card__rate-badge")?.before(taskPicker.element);
+      card.querySelector(".check-card__header")?.prepend(taskPicker.element);
     }
 
     /* ── Ereignisse ── */

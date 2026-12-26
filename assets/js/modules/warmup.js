@@ -1063,7 +1063,7 @@ function buildChoiceStep(step, ctx) {
   return node;
 }
 
-// Eingaben wie im Training (Feldbaustein .answer-field-group in task-render.css, Bereich .feld-bereich):
+// Eingaben wie im Training (Feldbaustein .answer-field-group in feld.css, Bereich .feld-bereich):
 // Tinte, Kasten grün/rot, Symbol im Feld je Zustand (offen = Mikrofon, falsch = Auge, fertig = nichts),
 // Lösung als Schild am Feld, die eigene Eingabe bleibt stehen. „Prüfen“ (und Enter) prüft alle
 // ausgefüllten offenen Felder; ein Versuch zählt nur bei neuem Wert.

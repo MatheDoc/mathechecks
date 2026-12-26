@@ -144,7 +144,7 @@ function getQueryTipps(check) {
   return order === "fixed" ? tipps : shuffleArray(tipps);
 }
 
-// Abfragepunkt: Frage (oder Stichwort), Freitextfeld in Tinte (Feldbaustein des Trainings, task-render.css) und eine
+// Abfragepunkt: Frage (oder Stichwort), Freitextfeld in Tinte (Feldbaustein des Trainings, feld.css) und eine
 // Zeile mit reservierter Höhe für die Rückmeldung der KI. Die Lösung kommt als Schild unter das Feld.
 function renderCueItemsMarkup(items, cardAnchorId) {
   const entries = items.length ? items : [{ cue: "", response: "" }];

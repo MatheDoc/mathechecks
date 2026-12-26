@@ -10,12 +10,12 @@ import {
 } from "../state/check-state-store.js?v=20261221-blatt";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261221-blatt";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261223-tabellen";
-import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261223-komma";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261226-aufgabe";
+import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261226-aufgabe";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
-import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
+import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261226-aufgabe";
 import { registerKiPrompt } from "./ui/tool-panel.js?v=20261223-tabellen";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
 import { vennKontext } from "../visuals/venn.js?v=20261223-tabellen";
@@ -1032,32 +1032,21 @@ Wenn keine Fragen mehr gestellt werden oder du denkst, dass der Lernende dazu be
 `;
 }
 
-// Kopf der Aufgabenkarte: „Aufgabe“ mit der Aufgabenwahl „#n“; den Check nennt der Modulkopf.
+// Kopf der Aufgabenkarte: links die Aufgabenwahl, rechts die Quote; den Check nennt der Modulkopf.
 function createTrainingCardHeader() {
   const header = document.createElement("div");
   header.className = "check-card__header";
-
-  const headerLeft = document.createElement("span");
-  headerLeft.className = "check-card__art";
-  headerLeft.textContent = "Aufgabe";
-
-  const headerRight = document.createElement("div");
-  headerRight.className = "check-card__header-actions";
-
-  // Trainingsquote-Badge (wird asynchron befüllt)
+  const actions = document.createElement("div");
+  actions.className = "check-card__header-actions";
+  // Trainingsquote (wird asynchron befüllt)
   const rateBadge = document.createElement("span");
   rateBadge.className = "check-card__rate-badge";
   rateBadge.dataset.rateName = "Trainingsquote";
-  headerRight.appendChild(rateBadge);
+  actions.appendChild(rateBadge);
   updateRateBadge(rateBadge, null);
-
-  // Tipps, Beispiel und KI stehen in der Werkzeugleiste (ui/tool-panel.js), die Aufgabenwahl am Abzeichen „#n“.
-  header.appendChild(headerLeft);
-  header.appendChild(headerRight);
-  return { header, rateBadge };
+  header.appendChild(actions);
+  return header;
 }
-
-
 
 function createTaskCardNode(
   check,
@@ -1073,7 +1062,7 @@ function createTaskCardNode(
   const card = document.createElement("article");
   card.className = "check-card check-card--training";
 
-  const { header, rateBadge } = createTrainingCardHeader();
+  const header = createTrainingCardHeader();
   card.appendChild(header);
 
   const body = document.createElement("div");
@@ -1105,49 +1094,28 @@ function createTaskCardNode(
   });
 
   runtimeTaskNode = renderRuntimeTask(effectiveAufgabe, {
-    index: 0,
     showSolution: false,
-    showTaskHeading: false,
     containerClass: "check-card__runtime-task",
     interaction: {
-      enableReload: true,
       enableSolutionToggle: true,
-      enableScriptInfoLink: false,
       statePersistenceKey: taskUiStateKey,
       readPersistedState,
-      onReload: onReloadTask,
     },
   });
   body.appendChild(runtimeTaskNode);
 
-  const runtimeToolbar = runtimeTaskNode.querySelector(".task-toolbar");
-  const runtimeActionButtons = runtimeTaskNode.querySelectorAll(".task-toolbar__actions .task-toolbar-btn");
-  const runtimeReloadBtn = Array.from(runtimeActionButtons).find((button) => {
-    const label = `${button.getAttribute("aria-label") || ""} ${button.title || ""}`.toLowerCase();
-    return label.includes("neue aufgabe");
-  });
-
-  // Aufgabenwahl im Kartenkopf: „#n“ öffnet „Zufällige Aufgabe“ und das Nummernraster
   if (typeof onSelectTask === "function" && totalTasks > 1) {
-    const chooser = createCardTaskChooser({
+    header.prepend(createAufgabenwahl({
       total: totalTasks,
       current: taskIndex,
       onSelect: onSelectTask,
-      onRandom: runtimeReloadBtn ? () => runtimeReloadBtn.click() : null,
-    });
-    rateBadge.before(chooser.element);
-  }
-
-  if (runtimeToolbar) {
-    runtimeToolbar.remove();
+      onRandom: onReloadTask,
+    }).element);
   }
 
   // Prüfzeile als Kartenfuß: bleibt fest stehen, während der Kartenkörper scrollt (wie im Warm-Up)
-  const runtimeActions = runtimeTaskNode.querySelector(".task-actions");
-  if (runtimeActions) {
-    runtimeActions.classList.add("check-card__fuss");
-    card.appendChild(runtimeActions);
-  }
+  const fuss = runtimeTaskNode.querySelector(":scope > .check-card__fuss");
+  if (fuss) card.appendChild(fuss);
 
   return card;
 }

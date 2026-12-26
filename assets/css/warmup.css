@@ -248,7 +248,7 @@
 }
 
 /* Zwei Spalten (Text | Bild), sobald der Kartenkörper breit genug ist – nicht die Fensterbreite
-   (offene Werkzeugspalte, Player). Gleiche Schwelle wie die Trainingsaufgaben (task-render.css). */
+   (offene Werkzeugspalte, Player). Gleiche Schwelle wie die Trainingsaufgaben (aufgabe.css). */
 @container card-body (min-width: 760px) {
     .cw-page__layout.has-visual {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

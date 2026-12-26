@@ -2,7 +2,8 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/task-render.css?v=20261223-potenz";
+@import "../../../aufgaben/runtime/aufgabe.css?v=20261226-aufgabe";
+@import "../../../aufgaben/runtime/feld.css?v=20261226-aufgabe";
 @import "../../../aufgaben/runtime/baum.css?v=20261214-baum9";
 @import "./modul-abschluss.css?v=20261214-abschluss2";
 @import "./knopf.css?v=20261213-aufraeumen";
@@ -428,8 +429,7 @@ img{
   letter-spacing: 0.04em;
 }
 
-.card,
-.check-card {
+.card {
   animation: fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -874,14 +874,6 @@ img{
   line-height: 1.45;
 }
 
-/* .check-card__runtime-task wird nur wegen gemeinsamer Card-Variablen
-   mitgenutzt; ab 760px Kartenkörperbreite definiert task-render.css dafuer ein zweispaltiges
-   Trainings-Layout (Intro-Spalte | Fragenliste). Fuer Recall sollen die
-   Kernpunkte aber immer einspaltig untereinander stehen. */
-.recall-cue-list.check-card__runtime-task {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 /* ── KI-Auswertung: kompakter Inline-Hinweis anstelle des Antwortfelds ── */
 .ai-eval-gate-inline {
   display: flex;
@@ -891,9 +883,9 @@ img{
   width: 100%;
   min-height: 42px;
   padding: 10px 14px;
-  border: 1px dashed color-mix(in srgb, var(--dcc-accent, var(--amber)) 38%, var(--border));
+  border: 1px dashed color-mix(in srgb, var(--text-dim) 38%, var(--border));
   border-radius: 10px;
-  background: color-mix(in srgb, var(--surface-hi) 90%, var(--dcc-accent, var(--amber)) 10%);
+  background: color-mix(in srgb, var(--surface-hi) 90%, var(--text-dim) 10%);
 }
 
 /* Im Kartenfuß: schlichter Hinweis ohne Rahmen, rechtsbündig neben dem Hauptknopf */
@@ -936,18 +928,18 @@ img{
 }
 
 .ai-eval-gate-inline__link {
-  color: var(--dcc-accent, var(--amber));
+  color: var(--text-dim);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .ai-eval-gate-inline__link:hover {
-  color: color-mix(in srgb, var(--dcc-accent, var(--amber)) 80%, var(--text));
+  color: color-mix(in srgb, var(--text-dim) 80%, var(--text));
 }
 
 /* ── KI arbeitet: rotierender Licht-Rand um die Karte ──
-   Systemfarbe --accent (wie Hauptknöpfe), nicht --dcc-accent: der ist in den Lernmodulen grau. */
+   Systemfarbe --accent (wie Hauptknöpfe). */
 
 @property --ai-busy-angle {
   syntax: "<angle>";
@@ -957,14 +949,14 @@ img{
 
 .check-card--ai-busy {
   border-color: transparent;
-  box-shadow: var(--shadow-card, none), 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .check-card--ai-busy::after {
   content: "";
   position: absolute;
   inset: -1px;
-  border-radius: 24px;
+  border-radius: var(--karte-radius);
   padding: 2px;
   background: conic-gradient(from var(--ai-busy-angle),
       color-mix(in srgb, var(--accent) 18%, transparent) 0deg,
@@ -1033,11 +1025,6 @@ img{
 .check-card--feynman [data-fy-stage="evaluate"] .diagramm .svg-container {
   width: 100% !important;
   max-width: 100% !important;
-}
-
-/* Aufgabenwahl nur beim Lösungsweg */
-.check-card__task-chooser[hidden] {
-  display: none;
 }
 
 /* Behauptungen: je Zeile links die Behauptung, rechts das Erklärfeld; schmale Karten untereinander */

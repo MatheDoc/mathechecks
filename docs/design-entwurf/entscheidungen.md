@@ -19,7 +19,7 @@ Grundlage für den Umbau ist der letzte Entwurf in `final/` (aus Variante I, „
 
 Reihenfolge: Farben, Schrift und Knöpfe zentral auf eigenem Branch, dann der Rahmen, dann die Module einzeln (Training zuerst, Übersicht und Startseite zuletzt).
 
-**Stand Umbau (Branch `design-umbau`):** Farben, Schrift (Geist) und Knöpfe sind umgestellt (2026-12-26): Farben in `shared.css` (`:root`, `html.light`), Knöpfe in `knopf.css`. Kein Farbnebel im Hintergrund mehr. Der Rahmen (Leiste, Modulkopf, Modulwahl, Werkzeugleiste) ist neu geschrieben, sein altes CSS gelöscht: `rahmen.css`. Als Nächstes das Training.
+**Stand Umbau (Branch `design-umbau`):** Farben, Schrift (Geist) und Knöpfe sind umgestellt (2026-12-26): Farben in `shared.css` (`:root`, `html.light`), Knöpfe in `knopf.css`. Kein Farbnebel im Hintergrund mehr. Der Rahmen (Leiste, Modulkopf, Modulwahl, Werkzeugleiste) ist neu geschrieben, sein altes CSS gelöscht: `rahmen.css`. Das Training ist umgebaut (2026-12-26): Kartenrahmen aller Module in `cards.css`, Aufgabe in `aufgabe.css`, Felder und Auswahl in `feld.css`/`auswahl.js`; `task-render.css`, Select2 und jQuery sind entfernt. „Kurz“ heißt bei zwei Möglichkeiten: je höchstens 20 sichtbare Zeichen. „Ja“, „Richtig“ und „Wahr“ stehen immer links.
 
 **Vorgehen beim Umbau:** Teil für Teil ersetzen statt überschreiben. Ein Teil ist erst fertig, wenn sein altes CSS gelöscht ist. `shared.css` löst sich dabei auf, jeder Teil bekommt eine eigene Datei. Die Logik (Aufgaben, Auswertung, Fortschritt) bleibt.
 

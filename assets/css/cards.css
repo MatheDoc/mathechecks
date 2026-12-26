@@ -1,4 +1,6 @@
-/* Card and check viewport styles for module content containers (e.g. page-shell w-read). */
+/* ═══ Karte der Lernmodule: Kopf, Körper, Fuß ═══
+   Eine flache Karte für alle Module, keine Modulfarben. Den Check nennt der Modulkopf (rahmen.css), im Kartenkopf
+   steht nur, was zum Modul gehört (Aufgabenwahl, Fortschritt, Quote). Inhalt der Aufgaben: aufgaben/runtime/. */
 
 .module-status {
     color: var(--text-dim);
@@ -12,127 +14,201 @@
 }
 
 .check-card {
-    --dcc-accent: var(--text);
-    --dcc-accent-soft: var(--surface-hi);
-    --dcc-border: var(--border);
-    --dcc-radius: 24px;
-    --dcc-header-body-pad-x: clamp(0px, 1vw, 14px);
-    --dcc-header-pad-top: 0px;
-    --dcc-header-pad-bottom: 8px;
-    --dcc-header-action-size: 36px;
-    --dcc-header-min-block-size: calc(var(--dcc-header-action-size) + var(--dcc-header-pad-top) + var(--dcc-header-pad-bottom));
-    --dcc-shell-pad-x: 18px;
-    --dcc-shell-pad-bottom: 18px;
-    --dcc-inner-border: var(--border);
-    --dcc-inner-surface: var(--card-surface-1);
-    --dcc-inner-shadow: none;
-    /* Hinterlegte Fläche in der Systemfarbe, ohne Rand: Warm-Up-Erklärung, Recall-Tipps, Einführung im Training */
+    --karte-rand: 24px;
+    --karte-radius: 12px;
+    /* Hinterlegte Fläche in der Systemfarbe: Warm-Up-Erklärung, Recall-Tipps, Behauptungen (Feynman) */
     --akzent-flaeche: color-mix(in srgb, var(--accent) 11.2%, transparent);
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid var(--dcc-border);
-    border-radius: 24px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
     position: relative;
     isolation: isolate;
-    overflow: visible;
-    /* Flache Fläche: keine Modulfarbe, kein Verlauf, kein Glas, keine Oberkante (entscheidungen.md) */
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--karte-radius);
     background: var(--card-surface-1);
-    box-shadow: var(--shadow-card, none);
-    transition: border-color 220ms, box-shadow 220ms, transform 220ms;
 }
 
-.check-card:has(.check-card__actions-menu[open]) {
+/* Offene Aufgabenwahl liegt über den Nachbarn */
+.check-card:has(.aufgabenwahl[open]) {
     z-index: 90;
 }
 
+/* Check außerhalb der eigenen Auswahl (session-card-scope.js): grau statt Systemfarbe; Grün und Rot bleiben */
+.check-card[data-session-scope="outside"] {
+    --accent: #a8a8b4;
+    --accent-dark: #7e7e8b;
+    --accent-soft: rgba(168, 168, 180, .14);
+}
+
+html.light .check-card[data-session-scope="outside"] {
+    --accent: #6b6b7b;
+    --accent-dark: #4b4b59;
+    --accent-soft: rgba(107, 107, 123, .12);
+}
+
+/* ─── Kopf ────────────────────────────────────────────────── */
+
 .check-card__header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
     align-items: center;
-    min-block-size: var(--dcc-header-min-block-size);
-    position: relative;
-    font-size: 1rem;
-    column-gap: 12px;
-    margin-bottom: 0;
-    padding: var(--dcc-header-pad-top) var(--dcc-header-body-pad-x) var(--dcc-header-pad-bottom);
-    flex: 0 0 auto;
-}
-
-.check-card__header::after {
-    content: "";
-    position: absolute;
-    inset-inline: var(--dcc-header-body-pad-x);
-    bottom: 0;
-    height: 1px;
-    background: color-mix(in srgb, var(--dcc-accent) 24%, var(--border));
-    pointer-events: none;
-}
-
-.check-card__header-left {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: 10px;
-    min-width: 0;
-}
-
-.check-card__badge {
-    display: inline-flex;
-    align-items: center;
-    position: relative;
-    gap: 0.35rem;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0;
-    margin-right: 2px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    color: var(--dcc-accent);
-}
-
-.check-card__badge-prefix,
-.check-card__badge-number {
-    display: inline-block;
-    white-space: nowrap;
-}
-
-.check-card__badge-number {
-    font-variant-numeric: tabular-nums;
-}
-
-/* Modulart und Nummer (Recall 01, Test 02 …) in der Systemfarbe */
-.check-card__badge-prefix,
-.check-card__badge-number {
-    color: var(--accent);
-}
-
-.check-card__badge::after {
-    content: "";
-    display: inline-block;
-    width: 1px;
-    height: 11px;
-    margin: 0 10px;
-    background: color-mix(in srgb, var(--dcc-accent) 28%, transparent);
-}
-
-/* Aufgabe im Training; daneben die Aufgabenwahl */
-.check-card__art {
-    color: var(--text);
-    font-weight: 650;
+    gap: 8px 16px;
+    flex: none;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 4px var(--karte-rand);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: .94rem;
 }
 
 .check-card__header-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    justify-self: end;
+    gap: 14px;
+    flex: none;
+    margin-left: auto;
+}
 
+/* Nummer und Titel, nur im Skript (check-anker.js); sonst stehen sie im Modulkopf */
+.check-card__header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+}
+
+.check-card__badge {
+    display: inline-flex;
+    flex: none;
+    gap: 5px;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.check-card__title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text);
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Quote mit Konto; ohne Wert unsichtbar, der Platz bleibt */
+.check-card__rate-badge {
+    order: -1;
+    min-width: 2.8ch;
+    color: var(--text);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.check-card__rate-badge::before {
+    content: "Quote ";
+    color: var(--text-dim);
+    font-weight: 400;
+}
+
+.check-card__rate-badge:not([data-has-rate]) {
+    visibility: hidden;
+}
+
+/* Aufgabenwahl (ui/aufgabenwahl.js): „Aufgabe 4 von 20“ öffnet zufällige Aufgabe und Nummernraster */
+.aufgabenwahl {
+    position: relative;
+    margin-left: -10px;
+}
+
+.aufgabenwahl[hidden] {
+    display: none;
+}
+
+.aufgabenwahl__knopf {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: var(--knopf-radius);
+    color: var(--text);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+}
+
+.aufgabenwahl__knopf::-webkit-details-marker {
+    display: none;
+}
+
+.aufgabenwahl__knopf small {
+    color: var(--text-dim);
+    font-size: 1em;
+    font-weight: 400;
+}
+
+.aufgabenwahl__knopf i {
+    color: var(--accent);
+    font-size: .78em;
+}
+
+.aufgabenwahl:is(:hover, [open]) > .aufgabenwahl__knopf {
+    background: var(--accent-soft);
+}
+
+.aufgabenwahl__knopf:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.aufgabenwahl__menue {
+    top: calc(100% + 4px);
+    left: 0;
+    width: 262px;
+    box-sizing: border-box;
+}
+
+.aufgabenwahl__menue .menu__item {
+    min-height: 44px;
+    font-size: .95rem;
+}
+
+.aufgabenwahl__raster {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.aufgabenwahl__raster button {
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.aufgabenwahl__raster button:not(:disabled):hover {
+    border-color: var(--accent);
+}
+
+.aufgabenwahl__raster button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 650;
+}
+
+.aufgabenwahl__raster button:disabled {
+    opacity: .35;
+    cursor: default;
 }
 
 /* Fortschritt im Kartenkopf (ui/kopf-verlauf.js): rechts im Kopf statt eigener Zeile.
@@ -253,360 +329,30 @@
     }
 }
 
-/* Trainingsquote-Badge im Karten-Header */
-.check-card__rate-badge {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text-dim);
-    line-height: 1;
-    min-width: 2.8ch;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-    transition: color 300ms ease;
-}
+/* ─── Körper ──────────────────────────────────────────────── */
 
-.check-card__rate-badge[data-has-rate="true"] {
-    color: var(--dcc-accent, var(--text-dim));
-}
-
-/* ── Card three-dot actions menu ── */
-
-.check-card__actions-menu {
-    display: block;
-    position: relative;
-}
-
-.check-card__actions-popover {
-    top: calc(100% + 6px);
-    right: 0;
-    min-width: 220px;
-}
-
-.check-card__actions-popover .menu__item:disabled {
-    cursor: wait;
-}
-
-.menu__item--pending {
-    color: var(--dcc-accent, var(--text));
-    background: color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, transparent);
-}
-
-.menu__item--success {
-    color: var(--green);
-    background: color-mix(in srgb, var(--green) 14%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 18%, transparent);
-}
-
-.menu__item--error {
-    color: var(--rose);
-    background: color-mix(in srgb, var(--rose) 14%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rose) 18%, transparent);
-}
-
-/* Aufgabenwahl im Kartenkopf (createCardTaskChooser): Abzeichen als <summary> */
-.check-card__task-chooser .check-card__task-chip {
-    list-style: none;
-}
-
-.check-card__task-chooser .check-card__task-chip::-webkit-details-marker {
-    display: none;
-}
-
-.check-card__task-chip {
-    border: 1px solid color-mix(in srgb, var(--dcc-accent, var(--text-dim)) 35%, var(--border));
-    background: transparent;
-    color: var(--dcc-accent, var(--text-dim));
-    font-family: inherit;
-    font-size: 0.72rem;
-    font-weight: 700;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    border-radius: 999px;
-    padding: 5px 8px;
-    min-height: 24px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s, border-color 0.15s;
-}
-
-.check-card__task-chip:hover,
-.check-card__task-chip:focus-visible {
-    background: color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, transparent);
-    border-color: var(--dcc-accent, var(--text));
-    outline: none;
-}
-
-.check-card__task-picker-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
-    padding: 4px 4px 6px;
-}
-
-.check-card__task-picker-btn {
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text-body);
-    font-family: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border-radius: 8px;
-    min-height: 34px;
-    padding: 0;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-
-.check-card__task-picker-btn:hover:not(:disabled) {
-    background: var(--menu-hover);
-    color: var(--text);
-}
-
-.check-card__task-picker-btn[aria-pressed="true"] {
-    color: var(--text);
-    background: var(--menu-active);
-    cursor: default;
-}
-
-.check-card__task-picker-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
-
-.menu__item--pending .check-card__actions-icon {
-    animation: dcc-menu-action-pulse 900ms ease-in-out infinite;
-}
-
-.menu__item--success .check-card__actions-icon,
-.menu__item--error .check-card__actions-icon {
-    animation: dcc-menu-action-pop 220ms ease-out;
-}
-
-.check-card__actions-icon {
-    flex-shrink: 0;
-    font-size: 0.92rem;
-    line-height: 1;
-}
-
-@keyframes dcc-menu-action-pulse {
-
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 0.82;
-    }
-
-    50% {
-        transform: scale(1.24);
-        opacity: 1;
-    }
-}
-
-@keyframes dcc-menu-action-pop {
-    0% {
-        transform: scale(0.88);
-    }
-
-    65% {
-        transform: scale(1.16);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .menu__item--pending .check-card__actions-icon {
-        animation: none;
-    }
-}
-
-.check-card__title {
-    display: block;
-    font-size: inherit;
-    font-weight: 680;
-    line-height: 1.25;
-    margin-bottom: 0;
-    letter-spacing: -0.01em;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--accent);
-}
-
-@media (max-width: 600px) {
-    .check-card__header {
-        column-gap: 8px;
-    }
-
-    .check-card__header-left {
-        column-gap: 0px;
-    }
-
-    .check-card__badge {
-        gap: 0;
-    }
-
-    .check-card__badge-prefix {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-    }
-
-    .check-card__badge::after {
-        margin: 0 8px;
-    }
-}
-
-/* Lernmodule ohne Modulfarbe (2026-12-12, Video seit 2026-12-13): neutraler Akzent, Hauptknöpfe in --accent (knopf.css) */
-.check-card--video,
-.check-card--training,
-.check-card--warmup,
-.check-card--test,
-.check-card--recall,
-.check-card--feynman {
-    --dcc-accent: var(--text-dim);
-    --dcc-accent-soft: var(--surface-hi);
-    --dcc-border: var(--border);
-}
-
-/* Check außerhalb der aktiven Session: komplette Karte im neutralen Grau-Schema.
-   Semantische Feedback-Farben (--green, --rose, --amber) bleiben bewusst erhalten. */
-.check-card[data-session-scope="outside"] {
-    --dcc-neutral: #a8a8b4;
-    --dcc-neutral-rgb: 168, 168, 180;
-    --dcc-neutral-soft: rgba(168, 168, 180, 0.12);
-    --dcc-neutral-border: rgba(168, 168, 180, 0.30);
-
-    --dcc-accent: var(--dcc-neutral);
-    --dcc-accent-soft: var(--dcc-neutral-soft);
-    --dcc-border: var(--dcc-neutral-border);
-    --accent: var(--dcc-neutral);
-    --accent-soft: var(--dcc-neutral-soft);
-    --teal: var(--dcc-neutral);
-    --teal-soft: var(--dcc-neutral-soft);
-    --lavender: var(--dcc-neutral);
-    --lavender-soft: var(--dcc-neutral-soft);
-    --blue: var(--dcc-neutral);
-    --blue-soft: var(--dcc-neutral-soft);
-}
-
-html.light .check-card[data-session-scope="outside"] {
-    --dcc-neutral: #6b6b7b;
-    --dcc-neutral-rgb: 107, 107, 123;
-    --dcc-neutral-soft: rgba(107, 107, 123, 0.10);
-    --dcc-neutral-border: rgba(107, 107, 123, 0.28);
-}
-
+/* Container: Der Aufbau der Aufgabe richtet sich nach der Breite der Karte (aufgabe.css) */
 .check-card__body {
-    color: var(--text-body);
-    font-size: 0.92rem;
-    line-height: 1.75;
+    container: card-body / inline-size;
     display: grid;
     gap: 8px;
-    width: 100%;
-    min-width: 0;
-    padding: 14px var(--dcc-header-body-pad-x) 14px;
-    box-sizing: border-box;
     align-content: start;
-}
-
-.check-card__body>* {
-    min-width: 0;
-}
-
-.module-root--pending {
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 170ms ease, transform 220ms ease;
-    min-height: 140px;
-}
-
-.module-root--ready {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.module-check-list {
-    display: grid;
-    gap: 10px;
-}
-
-.check-viewport-item {
-    display: flex;
-    justify-content: center;
-    width: 100%;
     box-sizing: border-box;
-}
-
-.check-viewport-item--scroll-card>.check-card {
     width: 100%;
-    height: auto;
-    max-height: 100%;
-    min-height: 0;
-    flex: 0 1 auto;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Kartenfuß: feste Aktionszeile unter dem scrollenden Kartenkörper (Warm-Up: Zurück/Weiter, Training: Prüfzeile).
-   Links Nebenaktion, Mitte Status, rechts Hauptknopf. */
-.check-card__fuss {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 var(--dcc-header-body-pad-x);
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-}
-
-.check-card__fuss > .knopf {
-    flex-shrink: 0;
-}
-
-/* Schmale Karten: Statuszeile über den Knöpfen statt dazwischen; Feynman ohne Kreise im Kopf
-   (der Titel hat Vorrang, die Farben stehen an den Feldern) */
-@media (max-width: 600px) {
-    .check-card__fuss {
-        flex-wrap: wrap;
-        row-gap: 6px;
-    }
-
-    .check-card__fuss-status:not(:empty) {
-        order: -1;
-        flex-basis: 100%;
-        text-align: left;
-    }
-
-    .check-card__fuss > .knopf {
-        padding-inline: 10px;
-        font-size: .9rem;
-    }
-
-    .check-card__fuss > .knopf--haupt {
-        min-width: 96px;
-        margin-left: auto;
-    }
-}
-
-/* Status in der Mitte des Fußes (Test, Recall …): füllt den Platz zwischen Neben- und Hauptknopf */
-.check-card__fuss-status {
-    flex: 1 1 auto;
     min-width: 0;
-    text-align: right;
-    font-size: .85rem;
-    color: var(--text-dim);
+    padding: 20px var(--karte-rand);
+    color: var(--text-body);
+    font-size: .95rem;
+    line-height: 1.7;
+}
+
+.check-card__body > * {
+    min-width: 0;
+}
+
+/* Training: Der Körper ist mindestens so hoch wie die Karte, die Trennlinie läuft durch */
+.check-card--training > .check-card__body {
+    align-content: stretch;
 }
 
 /* Lernmodule mit einer Spalte (Test, Recall): Inhalt zentriert und schmaler als die Karte */
@@ -632,24 +378,138 @@ html.light .check-card[data-session-scope="outside"] {
 /* Auftrag einer Phase (Recall): ruhige Überschrift statt Etikett */
 .lern-auftrag {
     margin: 22px 0 12px;
+    color: var(--text);
     font-size: 1.05rem;
     font-weight: 650;
     line-height: 1.45;
-    color: var(--text);
 }
 
-/* Kartenkörper als Container: Aufgaben-Layout (task-render.css) richtet sich nach seiner Breite */
-.check-card__body {
-    container: card-body / inline-size;
+/* ─── Fuß: links Nebenaktion, Mitte Status, rechts Hauptknopf ─ */
+
+.check-card__fuss {
+    display: flex;
+    align-items: center;
+    gap: 10px 14px;
+    flex: none;
+    box-sizing: border-box;
+    min-height: 72px;
+    padding: 12px var(--karte-rand) 15px;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 calc(var(--karte-radius) - 1px) calc(var(--karte-radius) - 1px);
+    background: var(--card-surface-1);
+}
+
+.check-card__fuss > .knopf:not([hidden]) {
+    flex: none;
+}
+
+.check-card__fuss > .knopf[hidden] {
+    display: none;
+}
+
+.check-card__fuss > .knopf--haupt {
+    min-width: 104px;
+}
+
+.check-card__fuss-status {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--text-dim);
+    font-size: .92rem;
+    line-height: 1.35;
+    text-align: right;
+}
+
+.check-card__fuss-status[data-lage="richtig"] {
+    color: var(--green);
+    font-weight: 650;
+}
+
+.check-card__fuss-status[data-lage="falsch"] {
+    color: var(--rose);
+}
+
+@media (max-width: 600px) {
+    .check-card {
+        --karte-rand: 14px;
+    }
+
+    .check-card__header-actions {
+        gap: 10px;
+    }
+
+    .check-card__fuss {
+        gap: 8px;
+        min-height: 66px;
+        padding-block: 9px 13px;
+    }
+
+    .check-card__fuss > .knopf {
+        padding-inline: 13px;
+    }
+
+    .check-card__fuss > .knopf--haupt {
+        margin-left: auto;
+    }
+}
+
+/* Schmale Karte mit zwei Knöpfen (Training, Feynman): Der Status steht darüber, seine Zeile ist immer frei */
+@media (max-width: 480px) {
+    .check-card:is(.check-card--training, .check-card--feynman) > .check-card__fuss {
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        padding-block: 6px 13px;
+    }
+
+    .check-card:is(.check-card--training, .check-card--feynman) > .check-card__fuss > .check-card__fuss-status {
+        order: -1;
+        flex-basis: 100%;
+        min-height: 1.35em;
+    }
+
+    .check-card--feynman > .check-card__fuss > .knopf {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-inline: 8px;
+        font-size: .88rem;
+        white-space: normal;
+    }
+}
+
+/* ─── Laden ───────────────────────────────────────────────── */
+
+.module-root--pending {
+    min-height: 140px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 170ms ease, transform 220ms ease;
+}
+
+.module-root--ready {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ─── Bühne ───────────────────────────────────────────────── */
+
+.check-viewport-item {
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.check-viewport-item--scroll-card > .check-card {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 100%;
 }
 
 .check-viewport-item--scroll-card .check-card__body {
     flex: 1 1 auto;
     min-height: 0;
-    overflow-y: auto;
     overflow-x: hidden;
-    scrollbar-gutter: auto;
-    overscroll-behavior: auto;
+    overflow-y: auto;
 }
 
 /* Bühne (ui/check-stage.js): ein Check zur Zeit. Neben der Leiste füllt die Karte den Bildschirm und scrollt selbst;
@@ -710,6 +570,19 @@ html.leiste-oben .check-stage .check-card {
 
 html.leiste-oben .check-stage .check-card__body {
     overflow: visible;
+}
+
+/* Die Knöpfe bleiben am unteren Rand stehen, auch wenn die Karte höher ist als der Bildschirm */
+html.leiste-oben .check-stage .check-card__fuss {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+}
+
+@media (max-height: 480px) {
+    html.leiste-oben .check-stage .check-card__fuss {
+        position: static;
+    }
 }
 
 html.leiste-oben .check-stage .vid-frame {
