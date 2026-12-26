@@ -7,7 +7,7 @@ import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261223-tabellen";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
 import { initWarmupModule } from "./modules/warmup.js?v=20261226-warmup";
-import { initVideoModule } from "./modules/video.js?v=20261226-warmup";
+import { initVideoModule } from "./modules/video.js?v=20261226-video";
 import "./modules/ui/tool-panel.js?v=20261226-feynman"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 

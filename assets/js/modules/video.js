@@ -1,7 +1,7 @@
 // Erklärvideo pro Check (Modul „Video“). Quelle: Feld `video` (YouTube-ID) in checks.json.
-// Alle Videos des Lernbereichs stehen untereinander (eine Karte pro Check, wie in Training/Recall/Feynman).
+// Eine Karte pro Check, ein Check zur Zeit (ui/check-stage.js).
 // Zunächst nur das eigene Vorschaubild; erst der Klick lädt den YouTube-Player (youtube-nocookie) und startet ihn.
-// Es läuft höchstens ein Video: Startet ein anderes oder scrollt es aus dem Bild, pausiert es.
+// Es läuft höchstens ein Video: Startet ein anderes oder verschwindet es aus dem Bild, pausiert es.
 // Kein Fortschritt, keine XP. Einbindung und Datenschutz: videos/README.md
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
@@ -44,7 +44,7 @@ function loadYouTubeApi() {
     script.onerror = () => {
       apiPromise = null;
       script.remove();
-      reject(new Error("YouTube konnte nicht geladen werden."));
+      reject(new Error("YouTube lädt gerade nicht."));
     };
     document.head.appendChild(script);
   });
@@ -83,7 +83,7 @@ function buildPoster(entry, vorschauBase) {
   });
 
   const fallback = el("span", "vid-poster__text");
-  fallback.append(el("span", "vid-poster__kicker", "Ich kann …"), el("span", "vid-poster__kompetenz", escapeHtml(entry.kompetenz)));
+  fallback.textContent = `Ich kann ${entry.kompetenz}`;
 
   poster.append(img, fallback, el("span", "vid-poster__play", PLAY_ICON));
   return poster;
@@ -94,15 +94,11 @@ function renderCard(entry, { vorschauBase }) {
   section.id = `check-${entry.nummer}`;
   section.dataset.checkId = entry.check_id;
 
-  const card = el("article", "check-card check-card--video vid-card");
-  const header = el("div", "check-card__header");
-  const youtubeLink = el("a", "vid-youtube-link", 'Auf YouTube <span aria-hidden="true">↗</span>');
-  youtubeLink.href = `https://www.youtube.com/shorts/${entry.video}`;
-  youtubeLink.target = "_blank";
-  youtubeLink.rel = "noopener";
-  header.appendChild(youtubeLink);
+  let player = null;
+  let ended = false;
 
-  const body = el("div", "check-card__body vid-body");
+  const card = el("article", "check-card check-card--video");
+  const body = el("div", "check-card__body");
   const frame = el("div", "vid-frame");
   const host = el("div", "vid-player");
   const poster = buildPoster(entry, vorschauBase);
@@ -112,35 +108,57 @@ function renderCard(entry, { vorschauBase }) {
 
   const ende = el("div", "vid-end");
   ende.hidden = true;
-  const replay = el("button", "vid-btn vid-btn--ghost", `${REPLAY_ICON} Nochmal`);
+  const replay = el("button", "knopf", `${REPLAY_ICON} Nochmal`);
   replay.type = "button";
-  // Abschluss des Videos: Endbild mit „Nochmal“ und der Empfehlung (ui/modul-abschluss.js), ohne eigene Abschlussansicht.
   ende.append(replay);
+
+  // Fuß: links YouTube, rechts das nächste Modul (ui/modul-abschluss.js). Nach dem Video wird es zum Hauptknopf;
+  // eine eigene Abschlussansicht gibt es nicht.
+  const fuss = el("div", "check-card__fuss");
+  const youtubeLink = el("a", "knopf knopf--still", 'Auf YouTube <span aria-hidden="true">↗</span>');
+  youtubeLink.href = `https://www.youtube.com/shorts/${entry.video}`;
+  youtubeLink.target = "_blank";
+  youtubeLink.rel = "noopener";
+  fuss.append(youtubeLink, el("span", "check-card__fuss-status"));
+  let weiter = null;
   if (entry.check) {
     empfehlungFuer("video", entry.check).then((empfehlung) => {
       if (!empfehlung?.href) return;
-      const weiter = el("a", "vid-btn vid-btn--primary", `${escapeHtml(empfehlung.label)} <span aria-hidden="true">→</span>`);
+      weiter = el("a", "knopf", `${escapeHtml(empfehlung.label)} <span aria-hidden="true">→</span>`);
       weiter.href = empfehlung.href;
-      ende.append(weiter);
+      weiter.classList.toggle("knopf--haupt", ended);
+      fuss.append(weiter);
     });
   }
 
   frame.append(host, poster, ende, status);
 
   body.appendChild(frame);
-  card.append(header, body);
+  card.append(body, fuss);
   section.appendChild(card);
-
-  let player = null;
-  let ended = false;
 
   const showEnd = (visible) => {
     ended = visible;
     ende.hidden = !visible;
-    frame.classList.toggle("is-ended", visible);
+    if (visible) weiter?.classList.add("knopf--haupt");
   };
 
+  // Beim Start rückt die Karte so weit hoch, dass Video und Fuß ganz zu sehen sind (Handy, halber Bildschirm).
+  // Passt nicht beides auf den Schirm, zählt die Oberkante des Videos.
+  function insBild() {
+    const seite = section.closest(".mitte");
+    if (!seite || !document.documentElement.classList.contains("leiste-oben")) return;
+    const sicht = seite.getBoundingClientRect();
+    const oben = frame.getBoundingClientRect().top - sicht.top - 8;
+    const unten = card.getBoundingClientRect().bottom - sicht.bottom + 8;
+    if (unten <= 0 && oben >= 0) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    seite.scrollBy({ top: Math.min(unten, oben), behavior: reduce ? "auto" : "smooth" });
+  }
+
   async function start() {
+    insBild();
+    status.hidden = true;
     if (player) {
       player.playVideo();
       return;
@@ -154,7 +172,7 @@ function renderCard(entry, { vorschauBase }) {
       frame.classList.remove("is-loading");
       poster.disabled = false;
       status.hidden = false;
-      status.textContent = `${error.message} Bitte später erneut versuchen oder das Video direkt auf YouTube ansehen.`;
+      status.textContent = `${error.message} Versuch es gleich noch einmal.`;
       return;
     }
     const target = el("div");
@@ -187,7 +205,7 @@ function renderCard(entry, { vorschauBase }) {
         onError: () => {
           frame.classList.remove("is-loading");
           status.hidden = false;
-          status.textContent = "Das Video kann hier nicht abgespielt werden. Bitte direkt auf YouTube ansehen.";
+          status.textContent = "Das Video lässt sich hier nicht abspielen. Sieh es dir auf YouTube an.";
         },
       },
     });

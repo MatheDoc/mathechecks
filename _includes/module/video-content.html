@@ -1,10 +1,10 @@
 {% comment %}
 Erklärvideo pro Check (Modul-Reiter vor Warm-Up). Quelle: Feld `video` (YouTube-ID) in _data/checks.json,
 Vorschaubild assets/img/videos/<check_id>.webp (aus videos/render.py --final). Abspieler: assets/js/modules/video.js.
-Eine Karte pro Check untereinander (Anker #check-<Nummer>). Einbindung und Datenschutz: videos/README.md
+Eine Karte pro Check, ein Check zur Zeit (Anker #check-<Nummer>). Einbindung und Datenschutz: videos/README.md
 {% endcomment %}
 <div class="page-shell w-work">
-    <section id="video-root" class="vid-root module-check-list" data-lernbereich="{{ page.lernbereich | default: '' | escape }}"
+    <section id="video-root" class="module-check-list" data-lernbereich="{{ page.lernbereich | default: '' | escape }}"
         data-vorschau-base="{{ '/assets/img/videos/' | relative_url }}">
         <p class="module-status">Die Videos werden geladen …</p>
     </section>
