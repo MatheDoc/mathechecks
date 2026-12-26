@@ -1,6 +1,6 @@
 # Kapitelplan Die Bude (Umbau auf das Kapitelmuster)
 
-Stand 2026-12-26, mit dem Autor abgestimmt („Passt soweit“). **Gebaut:** Krauses Erbe mit dem Spielrahmen und Die Abendshow, aus dem Prototyp umgezogen (beide 2026-12-25), Das Plakat, Auf Sendung und Das gezinkte Rad (alle drei 2026-12-26), alle in `planspiele/bude-1/`, Sichtung offen. Als Nächstes: Das Kleingedruckte. Gilt für den Umbau von `planspiele/bude/`; bis dahin bleibt das alte Spiel mit zwölf Kapiteln online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Wer beim Bauen etwas Besseres findet, schlägt es vor.
+Stand 2026-12-26, mit dem Autor abgestimmt („Passt soweit“). **Gebaut:** Krauses Erbe mit dem Spielrahmen und Die Abendshow, aus dem Prototyp umgezogen (beide 2026-12-25), Das Plakat, Auf Sendung, Das gezinkte Rad und Das Kleingedruckte (alle vier 2026-12-26), alle in `planspiele/bude-1/`, Sichtung offen. Damit ist das neue Spiel vollständig. Als Nächstes ersetzt es das alte in `planspiele/bude/`; bis dahin bleibt das alte Spiel mit zwölf Kapiteln online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Wer beim Bauen etwas Besseres findet, schlägt es vor.
 
 ZG = `stochastik__zufallsgroessen__NN`, BV = `stochastik__binomialverteilung__NN`, HT = `stochastik__hypothesentests__NN`.
 
@@ -50,7 +50,7 @@ Nur als Fragen, nicht als Entscheidung:
 - **Das Plakat:** 4 von 12 Gewinnfeldern, 2 € Einsatz, 75 % Rückzahlung, ein Treffer zahlt 2 €: zwei Treffer 5,50 €. Wer bei einem Treffer nur einen Pfad zählt, kommt auf 9,50 €. Für Entscheidung 1 gibt ein Rad mit 20 Feldern weit mehr brauchbare Zahlensätze her als eines mit 12; gebaut ist es mit 20 oder 25 Feldern.
 - **Auf Sendung:** 5 Plüschbären mit mindestens 90 %: 46 Drehs, der Dreisatz sagt 30. Bei der Spanne trifft „2σ, abgerundet“ für 95 % in 101 von 123 geprüften Fällen, für 90 und 99 % nie; deshalb wechselt die Sicherheit. Gebaut mit 95 % halb so oft wie 90 und 99 %, die Faustregel bringt damit im Mittel 26 von 100 Punkten. Zettel: Durchschnitt 90, σ ≈ 8,66 ergibt p ≈ 1/6 und 540 Drehs.
 - **Das gezinkte Rad:** ehrlich 10 %, 200 Probedrehs, Niveau 5 %: rechtsseitig ab 28, linksseitig bis 12. Gebaut mit Niveau 1, 5 oder 10 % und höchstens 1, 2, 5 oder 10 % übersehenen Rädern, beide nie gleich. Die beste Faustregel bringt im Mittel 31 von 100 Punkten.
-- **Das Kleingedruckte:** ehrlich 10 %, gezinkt 18 %, Niveau 5 %, höchstens 10 % übersehen, Schritte von 10: 160 Probedrehs (Grenze 23). 170 reichen wieder nicht, weil die Grenze mitspringt. Bei 210 Drehs findet der Test Räder ab rund 17 % Trefferchance mit mindestens 90 %.
+- **Das Kleingedruckte:** ehrlich 10 %, gezinkt 18 %, Niveau 5 %, höchstens 10 % übersehen, Schritte von 10: 160 Probedrehs (Grenze 23). 170 reichen wieder nicht, weil die Grenze mitspringt. Bei 210 Drehs findet der Test Räder ab rund 17 % Trefferchance mit mindestens 90 %. Gebaut mit Niveau 1, 5 oder 10 % und höchstens 2, 5, 10 oder 20 % übersehenen Rädern, beide nie gleich; die Trefferchance in Entscheidung 2 ist in Zehntelprozent gesucht, weil ganze Prozent zu oft auch bei falschem Rechenweg passten. Beide Vorgaben zu vertauschen bringt im Mittel 23 von 100 Punkten, nie die volle Zahl.
 
 ## Auswahlobjekte
 
@@ -67,7 +67,7 @@ Der Rechner wertet aus, der Ansatz liegt beim Schüler.
 - **Verteilungstabelle** (neu, Schulfest): Werte und Wahrscheinlichkeiten eintragen, sie liefert Summe, E(X) und σ. Dass ein Wert Einsatz minus Auszahlung ist, sagt sie nicht. In Krauses Erbe gibt es sie erst ab Samstag, die Kassenwartin bringt sie mit (Autor, 2026-12-25): So wird E(X) am Freitag selbst gerechnet, und der Hauptgewinn von Entscheidung 1 lässt sich nicht mit ihr durch Probieren finden.
 - **Gleichungslöser** (für Das Plakat gebaut): zwei Gleichungen mit zwei Unbekannten, aufgestellt werden sie selbst. Er steht am Vormittag bereit, am Nachmittag löst ihn die Verteilungstabelle ab.
 - **Binomial-Rechner** (im Prototyp vorhanden): Oktoberfest und Las Vegas. n, p und Grenzen wählt der Schüler; Ausprobieren ist hier der richtige Weg.
-- **Zwei Histogramme übereinander** (Idee aus dem alten Las Vegas): Verteilung des ehrlichen und des gezinkten Rads mit der Grenze, ohne Wahrscheinlichkeiten. Gebaut in `bude-gemeinsam/vegas.js`; die Grenze wandert unter dem Zeiger probeweise mit.
+- **Zwei Histogramme übereinander** (Idee aus dem alten Las Vegas): Verteilung des ehrlichen und des gezinkten Rads mit der Grenze, ohne Wahrscheinlichkeiten. Gebaut in `bude-gemeinsam/vegas.js`; die Grenze wandert unter dem Zeiger probeweise mit. In „Das Kleingedruckte“ folgt das Diagramm der Zahl an Drehs im Binomial-Rechner.
 
 ## Gegenüber dem alten Spiel
 
@@ -92,7 +92,9 @@ Der freie Radentwurf mit Familien, Rechnern und Zockern entfällt: Viele Räder 
 3. **Das Plakat**, gebaut am 2026-12-26. Räder mit mehreren Feldern je Preis und der Gleichungslöser liegen im gemeinsamen Ordner.
 4. **Auf Sendung**, gebaut am 2026-12-26. Entscheidung 2 fragt nach den Drehs, die zur geplanten Sendezeit dazukommen; reicht sie, ist 0 richtig.
 5. **Das gezinkte Rad**, gebaut am 2026-12-26. Räder, Farben, Kulisse, Personen und die zwei Histogramme liegen im gemeinsamen Ordner. Der erste Lauf prüft nur versiegelte ehrliche Räder, der zweite je 30 ehrliche und gezinkte; so bleibt offen, wie viele im Saal gezinkt sind.
-6. Das Kleingedruckte. Danach ersetzt das neue Spiel das alte.
+6. **Das Kleingedruckte**, gebaut am 2026-12-26. Das Angebot der Versicherung ist mal zu knapp, mal großzügiger als nötig. Der zweite Lauf zeigt, welchen Anteil der Räder der Test je Magnetstärke findet.
+
+Als Nächstes ersetzt das neue Spiel das alte; darüber entscheidet der Autor.
 
 ## Offen
 

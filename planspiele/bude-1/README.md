@@ -1,6 +1,6 @@
 # Die Bude
 
-Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Plan in `docs/plattform/bude-kapitelplan.md`. Die Kennung `bude-1` (Ordner und Format `planspiel:bude-1`) ändert sich nie. Der Rahmen kommt aus `../kapitel-baustein/` („Ein Planspiel aus Kapiteln“). Das alte Spiel `../bude/` bleibt online, bis alle sechs Kapitel gebaut sind.
+Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Plan in `docs/plattform/bude-kapitelplan.md`. Die Kennung `bude-1` (Ordner und Format `planspiel:bude-1`) ändert sich nie. Der Rahmen kommt aus `../kapitel-baustein/` („Ein Planspiel aus Kapiteln“). Das alte Spiel `../bude/` bleibt vorerst online: Alle sechs Kapitel sind gebaut, über die Ablösung entscheidet der Autor.
 
 | Stufe | Kapitel | Stand |
 |---|---|---|
@@ -9,7 +9,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | Oktoberfest | Die Abendshow (`abendshow`) | am 2026-12-25 aus dem Prototyp umgezogen, Sichtung im Spiel offen |
 | | Auf Sendung (`sendung/`) | gebaut am 2026-12-26, Sichtung offen |
 | Las Vegas | Das gezinkte Rad (`gezinkt/`) | gebaut am 2026-12-26, Sichtung offen |
-| | Das Kleingedruckte (`kleingedruckt`) | angekündigt |
+| | Das Kleingedruckte (`kleingedruckt/`) | gebaut am 2026-12-26, Sichtung offen |
 
 - `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal und Kapitelliste nachziehen.
 - `index.html`: Startseite. Oben das Schulfest mit der Bude, darunter Oktoberfest und Las Vegas. Die Kartenbilder aller sechs Kapitel sind schon gezeichnet.
@@ -32,7 +32,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 - **Räder:** `rad(c, x, y, R, { key, N, k, h }, dreh, { a, t, licht })` zeichnet ein Rad mit `k` Trostpreisfeldern und `h` Hauptgewinnfeldern. Ohne `h` ist es ein Hauptgewinnfeld wie in „Krauses Erbe“, mit `h: 0, k: 0` ein Rad ohne Preise.
 - **Verteilungstabelle:** vier Spalten, Felder nehmen auch Terme (`2-15`, `3/12`). Ist die Summe nicht 1, erscheint nur die Summe. E(X) und σ(X) sind Knöpfe; sie landen nie in der Tabelle selbst. Dasselbe gilt für den Binomial-Rechner; ist nach Prozent gefragt, trägt der Klick Prozent ein.
 - **Gleichungslöser:** zwei Zeilen „Zahl · x + Zahl · y = Zahl“, Felder nehmen auch Terme. $x$ und $y$ sind Knöpfe wie bei der Verteilungstabelle.
-- **Zwei Histogramme:** `zweiHistogramme(c, { B, H, ehrlich, gezinkt, k, re, maus })`, `gezinkt` ist `null`, solange die Trefferchance unbekannt ist, `re` heißt rechtsseitig. Es zeigt keine Wahrscheinlichkeiten; unter dem Zeiger wandert die Grenze mit.
+- **Zwei Histogramme:** `zweiHistogramme(c, { B, H, ehrlich, gezinkt, k, re, maus })`, `gezinkt` ist `null`, solange die Trefferchance unbekannt ist, `k` ist `null`, solange es keine Grenze gibt, `re` heißt rechtsseitig. Es zeigt keine Wahrscheinlichkeiten; unter dem Zeiger wandert die Grenze mit.
 - **Farben und Kulissen:** Das Oktoberfest hat `oktoberfest.css` und `festzelt`. Las Vegas hat `vegas.css` und `kasino`. `oktoberfest` und `vegas` sind für die Startseite gezeichnet.
 
 ## Prüfen

@@ -16,7 +16,7 @@ const SPIEL = Spiel({
     ] },
     { name: 'Las Vegas', thema: 'Zufall oder Betrug: Wann ziehst du ein Rad aus dem Verkehr?', kapitel: [
       { key: 'gezinkt', title: 'Das gezinkte Rad', kurz: 'Ein Rad trifft auffällig. Ab wann legst du es still?', checks: [HT(1), HT(2)] },
-      { key: 'kleingedruckt', title: 'Das Kleingedruckte', kurz: 'Die Versicherung verlangt Sicherheit. Wie viele Probedrehs reichen gerade?', checks: [HT(2), HT(3)], folgt: true },
+      { key: 'kleingedruckt', title: 'Das Kleingedruckte', kurz: 'Die Versicherung verlangt Sicherheit. Wie viele Probedrehs reichen gerade?', checks: [HT(2), HT(3)] },
     ] },
   ],
   /* Texte der Links ins Training */

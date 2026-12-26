@@ -16,13 +16,13 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `velotec-gemeinsam/` | Kostenfunktion, Rechner und Aussehen für die Kapitel beider Velotec-Spiele. |
 | `aussenposten-1/` | „Außenposten“ auf dem Baustein, mit den Kapiteln „Zwei Funksprüche“, „Jede Tonne zählt“, „Strandgut“ und „Alles muss raus“. |
 | `aussenposten-gemeinsam/` | Güter, Stationen, Diagramm, Matrizenrechner, Bilder und Aussehen für die Kapitel des Außenpostens. |
-| `bude-1/` | „Die Bude“ auf dem Baustein, bisher mit den Kapiteln „Krauses Erbe“, „Das Plakat“, „Die Abendshow“, „Auf Sendung“ und „Das gezinkte Rad“, das letzte ist angekündigt. |
+| `bude-1/` | „Die Bude“ auf dem Baustein, mit allen sechs Kapiteln: „Krauses Erbe“, „Das Plakat“, „Die Abendshow“, „Auf Sendung“, „Das gezinkte Rad“ und „Das Kleingedruckte“. |
 | `bude-gemeinsam/` | Räder, Verteilungstabelle, Gleichungslöser, Binomial-Rechner, Testregeln, Bilder und Aussehen für die Kapitel der neuen Bude. |
 | `deadstock-1/` | „Deadstock“ auf dem Baustein, mit allen sechs Kapiteln. |
 | `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Lagerfilter, Venn-Blatt, Bilder und Aussehen für die Kapitel von Deadstock. |
 | `deadstock/index.html` | Nur noch eine Umleitung auf `deadstock-1/`, das die alte Fassung am 2026-12-26 ersetzt hat. |
 | `velotec/index.html` | Nur noch eine Umleitung auf die Übersicht mit ausgewähltem `velotec-1/`. `velotec-1/` und `velotec-2/` haben die alte Fassung am 2026-12-26 ersetzt. |
-| `bude/index.html` | Alte Fassung der Bude, eine eigenständige Seite ohne Jekyll-Kopf, Aufbau in `bude/README.md`. Sie bleibt, bis das neue Spiel ihre Kapitel ersetzt hat. |
+| `bude/index.html` | Alte Fassung der Bude, eine eigenständige Seite ohne Jekyll-Kopf, Aufbau in `bude/README.md`. Das neue Spiel `bude-1/` ist vollständig; die alte Fassung bleibt, bis der Autor über die Ablösung entscheidet. |
 
 ## Ein Planspiel aufnehmen
 

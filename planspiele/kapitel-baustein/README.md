@@ -1,6 +1,6 @@
 # Baustein für Planspiel-Kapitel
 
-Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, fünf in `velotec-2/`, vier in `aussenposten-1/`, fünf in `bude-1/`, sechs in `deadstock-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, fünf in `velotec-2/`, vier in `aussenposten-1/`, sechs in `bude-1/`, sechs in `deadstock-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
 
 | Kapitel | Ansehen für |
 |---|---|
@@ -22,6 +22,7 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `planspiele/bude-1/plakat/` | Entscheidung mit zwei Feldern, Gleichungslöser für zwei Unbekannte, Werkzeug wechselt mit dem Ereignis, Plakat als gezeichnete Unterlage |
 | `planspiele/bude-1/sendung/` | Entscheidung mit wechselnder Einheit (Stück oder Prozent), Fälle unterschiedlich häufig (`oft` in `Kern.fall`), Unterlage nur bei einer Frage |
 | `planspiele/bude-1/gezinkt/` | zwei Verteilungen auf einer Achse mit beweglicher Grenze, Frage zum Antippen neben Zahlenfragen, viele Räder zugleich im Lauf |
+| `planspiele/bude-1/kleingedruckt/` | Diagramm, das den Eingaben im Rechner folgt, Entscheidung nur in Zehnerschritten, Unterlage mit unleserlicher Stelle, berechnete Kurve über ausgelosten Säulen im Lauf |
 | `docs/prototypen/aussenposten-funksprueche/` | dasselbe Kapitel als Prototyp, vor dem Umzug ins Spiel |
 
 Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`).

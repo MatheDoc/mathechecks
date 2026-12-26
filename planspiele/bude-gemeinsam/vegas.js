@@ -61,13 +61,13 @@ const BudeVegas = (() => {
   function achse(c, { x0, w, lo, hi, y }) { const st = [1, 2, 5, 10, 20, 50].find(v => v * w >= 30) || 100; c.font = '13px system-ui'; c.fillStyle = F.dim; c.textAlign = 'center'; for (let k = Math.ceil(lo / st) * st; k <= hi; k += st) c.fillText(k, x0 + (k - lo + .5) * w, y); }
   /* gestrichelte Grenze zwischen den Säulen; der Text steht auf der Seite, auf der stillgelegt wird, wenn dort Platz ist */
   function grenzlinie(c, { x, y0, y1, text, re, links, rechts }) { c.save(); c.strokeStyle = F.gold; c.lineWidth = 2; c.setLineDash([6, 4]); zug(c, [x, y0], [x, y1]); c.stroke(); c.setLineDash([]); c.font = '700 13px system-ui'; const b = c.measureText(text).width + 12, l = re ? x + b > rechts : x - b >= links, X = l ? x - b : x; c.fillStyle = F.gold; c.beginPath(); c.roundRect(X, y0 - 1, b, 19, 4); c.fill(); c.fillStyle = '#22102c'; c.textAlign = 'left'; c.fillText(text, X + 6, y0 + 13); c.restore(); }
-  /* o: { B, H, ehrlich, gezinkt (null, solange unbekannt), k, re, maus } */
+  /* o: { B, H, ehrlich, gezinkt (null, solange unbekannt), k (null: noch keine Grenze, dann bleiben die Säulen ohne Fehlerfarbe), re, maus } */
   function zweiHistogramme(c, o) {
     const { B, H, ehrlich, gezinkt, re } = o, V = [ehrlich, gezinkt].filter(Boolean), { lo, hi } = bereich(...V), x0 = 8, w = (B - 16) / (hi - lo + 1), unten = H - 34, hoch = (unten - 24) / 2;
     const k = o.maus == null ? o.k : Math.max(lo, Math.min(hi, lo + Math.floor((o.maus - x0) / w)));
     [[ehrlich, 'ehrliches Rad', F.ehrlich, F.fehler1], [gezinkt, 'gezinktes Rad', F.gezinkt, F.fehler2]].forEach(([v, name, f, fehler], i) => {
       const y1 = 22 + (i + 1) * hoch + i * 2; c.strokeStyle = 'rgba(255,190,240,.35)'; c.lineWidth = 1; zug(c, [x0, y1 + .5], [B - 8, y1 + .5]); c.stroke();
-      if (v) { const max = Math.max(...v.pm) * 1.1; for (let j = lo; j <= hi; j++) { const h = v.genau(j) / max * (hoch - 6); c.fillStyle = Testen.trifft(j, k, re) === !i ? fehler : f; c.fillRect(x0 + (j - lo) * w + w * .09, y1 - h, w * .82, h); } }
+      if (v) { const max = Math.max(...v.pm) * 1.1; for (let j = lo; j <= hi; j++) { const h = v.genau(j) / max * (hoch - 6); c.fillStyle = k != null && Testen.trifft(j, k, re) === !i ? fehler : f; c.fillRect(x0 + (j - lo) * w + w * .09, y1 - h, w * .82, h); } }
       else { c.fillStyle = 'rgba(199,146,255,.12)'; c.fillRect(x0, y1 - hoch + 8, B - 16, hoch - 9); c.fillStyle = F.dim; c.textAlign = 'center'; c.font = '14px system-ui'; c.fillText('gezinktes Rad: Trefferchance unbekannt', B / 2, y1 - hoch / 2 + 9); }
       if (v) { c.font = '600 13px system-ui'; const b = c.measureText(name).width, L = v.mu > (lo + hi) / 2; c.fillStyle = f; c.textAlign = 'left'; c.fillText(name, L ? x0 + 2 : B - 10 - b, y1 - hoch + 30); }
     });
@@ -93,6 +93,7 @@ const BudeVegas = (() => {
     croupier: { haut: '#f0c9a4', haar: '#6a3a1e', kleid: '#1f6b5a', augen: '#5b7a4a', frisur: 'scheitel', bart: 'schnurr', tracht: 'weste' },
     aufsicht: { haut: '#eebf9a', haar: '#a9a29c', kleid: '#3f5878', augen: '#4f7488', weich: true, alt: true, frisur: 'dutt', brille: true, tracht: 'blazer' },
     technik: { haut: '#c98f68', haar: '#1c1412', kleid: '#d07a2c', augen: '#3a2a1a', weich: true, frisur: 'locken', tracht: 'latz' },
+    versicherung: { haut: '#f0cdb0', haar: '#7a5a3a', kleid: '#4c5a50', augen: '#4a5a4a', gesicht: 'oval', frisur: 'scheitel', brille: '#2a2a2a', tracht: 'anzug', krawatte: '#b08a3a' },
     gast: { haut: '#e9b58c', haar: '#cfc8c0', kleid: '#b0563a', augen: '#56707e', gesicht: 'rund', alt: true, frisur: 'kranz', bart: 'voll', tracht: 'hemd' },
   };
   return { FARBEN: F, LEUTE, rad, radkarte, kasino, zweiHistogramme, bereich, achse, grenzlinie, radwand, punkte };
