@@ -99,7 +99,7 @@
       start: { titel: 'Wer hat gekleckert?', text: 'Der Laden läuft, der Kredit auch. Nur der Tilgungsplan hat zu viel Kaffee abbekommen. Such dir einen Laden aus und finde heraus, was unter den Flecken stand.', hilfe: 'Tilgungsplan, Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    leute: LEUTE, neu: () => Formelblatt.neu('restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male: Tilgungsplan.spiegel, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Tilgungsplan.aktionen }, meldung,
+    nachlesen: true, leute: LEUTE, neu: () => Formelblatt.neu('restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male: Tilgungsplan.spiegel, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Tilgungsplan.aktionen }, meldung,
     wertText: q => q.felder ? q.felder.map((f, i) => `${f} ${eur(q.soll[i], 2)}`).join(' · ') : q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {
       const [a, b] = P.LAEDEN.filter(m => m !== s.laden);

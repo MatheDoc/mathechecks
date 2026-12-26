@@ -143,7 +143,12 @@ const Kapitel = (() => {
   /* Eine neue Lage kommt vor der Frage oder Entscheidung auf einem eigenen Bild: In der Mitte spricht immer nur eine Person. Danach steht sie links. */
   function meldung() {
     const { was } = akt(), m = !S.gelesen.includes(was) && k.meldung(was, S.s); if (!m) return false;
-    buero(`${rede(...m)}<div class="antwort"><button class="btn" data-act="gelesen" id="weiter">Verstanden</button></div>`); el('weiter').focus({ preventScroll: true }); return true;
+    buero(`${rede(...m)}<div class="antwort"><button class="btn" data-act="gelesen" id="weiter">${S.nochmal ? 'Zurück zur Aufgabe' : 'Verstanden'}</button></div>`); el('weiter').focus({ preventScroll: true }); return true;
+  }
+  /* Mit nachlesen: true im Kapitel führt ein Pfeil über der Aufgabe noch einmal zur Meldung davor. Eingaben, Tipp und Punkte bleiben, wie sie sind. */
+  function pfeil() {
+    const { was } = akt(), m = k.nachlesen && !S.log.some(l => l.nr === S.nr) && S.gelesen.includes(was) && k.meldung(was, S.s); if (!m) return '';
+    const n = k.logik.LEUTE[m[0]]; return `<button class="nochmal" data-act="nachlesen" title="Noch einmal lesen, was vorher gesagt wurde" aria-label="Noch einmal lesen: ${n}">← ${n}</button>`;
   }
   function frage() {
     if (meldung()) return;
@@ -156,7 +161,7 @@ const Kapitel = (() => {
       ${q.hinweis ? `<p class="small dim" style="margin-top:4px">${q.hinweis}</p>` : ''}<p class="meldung" id="meldung" role="status"></p>
       ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)}</b>${S.fehler}</div>` : ''}${tipp}
       <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">${B.wer} beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">${T.knopf}</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
-    buero(`${rede(q.wer, q.frage, l ? l.wie === 'kauf' ? 'neutral' : 'erfreut' : S.fehler ? 'besorgt' : 'neutral')}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
+    buero(`${pfeil()}${rede(q.wer, q.frage, l ? l.wie === 'kauf' ? 'neutral' : 'erfreut' : S.fehler ? 'besorgt' : 'neutral')}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
     el(l ? 'weiter' : 'ein-0').focus({ preventScroll: true }); S.letzt = '';
   }
   /* n Felder lesen. Ein leeres Feld oder ein Hinweis von pruefe (Text oder '') zählt nicht als Versuch. */
@@ -177,7 +182,7 @@ const Kapitel = (() => {
   function entscheidung() {
     if (meldung()) return;
     const o = akt().e.stelle(S.s);
-    buero(`${rede(...o.rede)}<div style="margin-top:20px"><p class="auftrag">${o.auftrag}</p><p style="margin:9px 0 14px 16px">${o.ziel}</p>
+    buero(`${pfeil()}${rede(...o.rede)}<div style="margin-top:20px"><p class="auftrag">${o.auftrag}</p><p style="margin:9px 0 14px 16px">${o.ziel}</p>
       <div class="row" style="margin-left:16px${o.felder ? ';align-items:end' : ''}">${eingabe(o.felder, o.einheit)}<button class="btn" data-act="los">${o.knopf}</button></div><p class="meldung" id="meldung" role="status" style="margin-left:16px"></p>
       <p class="small dim" style="margin-left:16px">Bis zu +${STUFEN.gut} Punkte, nie Abzug. Es gilt der erste Versuch.</p></div>`);
     el('ein-0').focus({ preventScroll: true }); S.letzt = '';
@@ -223,7 +228,7 @@ const Kapitel = (() => {
   const AKTION = {
     start: b => { start(b.dataset.k, +Q.get('seed') || 0, wunsch()); render(); }, heim: () => { S = null; render(); },
     ende: () => { if (S.fertig || confirm('Kapitel abbrechen? Dieser Durchgang zählt dann nicht.')) { S = null; render(); } },
-    gelesen: () => { S.gelesen.push(akt().was); render(); }, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, merke: merkeErgebnis, wert: setzeWert, uebernimm, weiter: () => { naechster(); render(); },
+    gelesen: () => { S.gelesen.push(akt().was); S.nochmal = false; render(); }, nachlesen: () => { S.gelesen = S.gelesen.filter(w => w !== akt().was); S.nochmal = true; render(); }, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, merke: merkeErgebnis, wert: setzeWert, uebernimm, weiter: () => { naechster(); render(); },
   };
   app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const f = AKTION[b.dataset.act] || k.aktionen[b.dataset.act]; f(b); });
   app.addEventListener('input', e => { if (!S) return; const { id, value } = e.target; S.letzt = id; S.frisch = null; if (/^ein-/.test(id)) { S.ein[+id.slice(4)] = value; el('meldung').textContent = ''; maleUebern(); } else if (/^r-/.test(id)) { S.r[id.slice(2)] = value; rechner(); } });

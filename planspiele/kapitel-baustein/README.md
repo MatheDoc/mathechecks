@@ -176,6 +176,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 | `bild(x, W, H, m)`, `kulisse(c, W, H, t)` | zeichnen Auswahlkarte und Hintergrund (`t` in Sekunden) |
 | `links(s)`, `rechts(s)`, `male()` | HTML der Seitenspalten; `male` zeichnet danach die Bilder darin |
 | `meldung(was, s)` | `[wer, text]`, wenn sich vor dieser Frage (Nummer) oder Entscheidung (`id`) die Lage ändert, sonst `null` |
+| `nachlesen` | `true`: Über der Aufgabe führt ein Pfeil mit dem Namen der Person noch einmal zur Meldung davor. Eingaben, Tipp und Punkte bleiben erhalten; nach der Antwort verschwindet er. Bisher nur in Nachspielzeit |
 | `bilanz(s)` | `titel`, `name`, `knopf`, `saetze`, auf Wunsch `bild(x, W, H)` |
 | nur bei Bedarf | `neu(s)`: eigener Stand, landet in `Kapitel.S`, läuft vor `fragen`. `rechner()`: eigene Rechner nach jeder Eingabe. `pruefeAntwort(q, v)`: Hinweis, der nicht als Fehlversuch zählt, sonst `''`. `wertText(q)`: Schreibweise der Lösung. `aktionen`: Knöpfe mit eigenem `data-act`. |
 

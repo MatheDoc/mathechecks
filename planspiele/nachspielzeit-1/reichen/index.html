@@ -86,7 +86,7 @@
       start: { titel: 'Wer hat einen Traum?', text: 'Vom Ersparten leben und trotzdem einen Traum haben: Geht das? Such dir jemanden aus und finde heraus, was am Ende übrig bleibt.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    leute: LEUTE, neu: () => ({ ...Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    nachlesen: true, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
     pruefeAntwort: () => '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {
