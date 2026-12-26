@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Bude: Das Plakat</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../bude-gemeinsam/bude.css">
+<style>
+  #plakat { height: 124px; } #plakat.flach { height: 104px; } .regel { font-size: 15px; margin-top: 4px; } #rad { height: 196px; } #raeder { height: 132px; }
+  .daten td { padding: 3px 0; } .daten td:last-child { text-align: right; color: var(--text); font-weight: 650; white-space: nowrap; }
+  .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.8fr); }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../bude-gemeinsam/glueck.js"></script>
+<script src="../../bude-gemeinsam/werkzeug.js"></script>
+<script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Plakat, { zahl, eur, ganz, GROSS } = Kern, { pct } = Glueck, { RAEDER, ST } = P, { set } = K, B = BudeBilder, W = BudeWerkzeug, F = B.FARBEN;
+  /* Nachmittag ab Krauses Auftritt, der eigene Doppeldreh erst nach seiner Ankündigung */
+  const nachmittag = () => K.ab(4), doppel = () => K.ab(5) && (K.S.gelesen.includes(5) || K.schritt.was !== 5), geklebt = () => K.ab(3);
+  const plakatText = s => ({ anteil: s.plakat === 'nieten' ? ['nur', pct(1 - s.p), 'Nieten am Rad'] : ['am Rad', pct(s.p), 'Gewinnfelder'], q: pct(s.q) });
+  const radVon = (s, x, y) => ({ key: s.rad.key, N: s.N, k: x, h: y }), kleinesRad = s => RAEDER[(RAEDER.indexOf(s.rad) + 1) % 3].key;
+  /* Räder des Doppeldrehs: alle Gewinnfelder gelten gleich */
+  const zwei = s => [{ key: s.rad.key, N: s.N, k: 0, h: s.g }, s.zweit === 'eigen' ? { key: s.rad.key, N: s.N, k: 0, h: s.g } : { key: kleinesRad(s), N: s.N2, k: 0, h: s.g2 }];
+
+  /* ================= Links Plakat und Lage, rechts Rad und Rechner ================= */
+  function links(s) {
+    const z = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, tafel = (titel, L) => `<div class="panel eng"><h3>${titel}</h3><table class="daten">${L.map(l => z(...l)).join('')}</table></div>`, t = plakatText(s);
+    const poster = `<div class="panel eng"><canvas id="plakat" class="${nachmittag() ? 'flach' : ''}" role="img" aria-label="Plakat: ${t.anteil.join(' ')}, mindestens ${t.q} der Einsätze zurück"></canvas></div>`;
+    const krause = `<div class="panel eng"><h3>Krauses Doppeldreh</h3><p class="regel">Auch ${eur(s.e)} für zwei Drehs. ${s.gk} von ${s.Nk} Feldern gewinnen. Zwei Treffer: ${eur(s.X)}, sonst nichts.</p></div>`;
+    const eigen = tafel(`Euer Doppeldreh, ${eur(s.e)} Einsatz`, [['Erster Dreh', `${s.g} von ${s.N} Feldern gewinnen`], ['Zweiter Dreh', s.zweit === 'eigen' ? 'noch einmal dasselbe Rad' : `${s.g2} von ${s.N2} Feldern gewinnen`], ['Ein Treffer', eur(s.a)], ['Zwei Treffer', '?']]);
+    const rad = tafel('Rad und Preise', [['Einsatz', eur(s.e)], ['Felder', s.N], [`<i class="lg e" style="background:${B.trostfarbe(s.rad.key)}"></i>Kleiner Preis`, eur(s.a)], [`<i class="lg e" style="background:${F.gold}"></i>Großer Preis`, eur(s.b)], ['Spiele am Vormittag', s.n1]]);
+    const notiz = K.S.notiz.filter(q => !nachmittag() || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS }));
+    return poster + (nachmittag() ? (doppel() ? eigen : '') + krause : rad) + `<div class="panel eng">${K.notizblock(notiz)}</div>`;
+  }
+  const rechts = () => (nachmittag() ? `<div class="panel eng"><canvas id="raeder"></canvas></div>${W.tabelle()}` : `<div class="panel eng"><canvas id="rad"></canvas></div>${W.gleichungen()}`) + `<div class="panel"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 3*(8-5)')}</div>`;
+  function male() {
+    const s = K.S.s, p = K.el('plakat'), c = K.el('rad'), d = K.el('raeder'); if (p) B.plakat(K.fit(p), p.clientWidth / 2, p.clientHeight / 2 - 2, p.clientWidth - 12, p.clientHeight - 10, plakatText(s));
+    const unter = (x, t, X, H) => { x.fillStyle = F.dim; x.font = '14px system-ui'; x.textAlign = 'center'; x.fillText(t, X, H - 4); };
+    if (c) { const x = K.fit(c), H = c.clientHeight, da = geklebt(); B.rad(x, c.clientWidth / 2, (H - 18) / 2 + 3, (H - 18) / 2 - 8, da ? radVon(s, s.x0, s.y0) : radVon(s, 0, 0)); unter(x, da ? 'zur Probe beklebt' : 'noch ohne Preise', c.clientWidth / 2, H); }
+    if (d) { const x = K.fit(d), H = d.clientHeight, w = d.clientWidth, L = doppel() ? zwei(s) : [0, 1].map(() => ({ key: 'konfetti', N: s.Nk, k: 0, h: s.gk })); L.forEach((r, i) => { B.rad(x, w * (.27 + .46 * i), (H - 18) / 2 + 2, (H - 18) / 2 - 6, r); unter(x, doppel() ? ['erster Dreh', 'zweiter Dreh'][i] : ['Krause, erster Dreh', 'Krause, zweiter Dreh'][i], w * (.27 + .46 * i), H); }); }
+  }
+
+  const drittes = s => s.zweit === 'eigen' ? 'Bei uns dreht jeder jetzt auch zweimal, am selben Rad.' : `Bei uns dreht jeder jetzt auch zweimal: erst an unserem Rad, dann an dem kleinen der Parallelklasse.`;
+  const meldung = (was, s) => was === 0 ? ['brandt', `Mein Plakat hängt schon in der ganzen Stadt, mit eurem Rad darauf! Stimmt das Versprechen, bezahle ich der Schule neue Trikots. Stimmt es nicht, stehe ich als Lügnerin da.`]
+    : was === 4 ? ['krause', `Zwei Tage Rente reichen mir, ich habe wieder eine Bude, gleich gegenüber! Bei mir dreht jeder zweimal. Und wer beide Male trifft, bekommt <b>${eur(s.X)}</b>!`]
+    : was === 5 ? ['kasse', `Das können wir auch! ${drittes(s)} Bezahlt wird nur einmal. Ein Treffer bringt weiter den kleinen Preis von <b>${eur(s.a)}</b>, zwei Treffer bringen den großen. Wie hoch der wird, überlegen wir noch.`] : null;
+
+  /* ================= Läufe: links das Rad, in der Mitte das Ausgezahlte, rechts das Plakat mit dem Urteil ================= */
+  const HOCH = 236, urteil = e => e.stimmt ? ['Stimmt im Schnitt', F.gain] : ['Stimmt so nicht', F.loss];
+  function szene(x, w, h, s, u, e, { X, folge }) {
+    const L = B.auszahlungslauf(x, { X, Y: 28, B: w - X - 330, H: h - 28, folge, soll: s.q * s.e, E: e.E, u }); B.plakat(x, w - 158, 74, 296, 128, plakatText(s), -.02); if (u >= 1) B.stempel(x, w - 158, 186, ...urteil(e));
+    set('z2', eur(L.summe)); set('z3', eur(L.gespielt * s.q * s.e)); return L;
+  }
+  function laufVormittag(s, e) {
+    const arten = P.vormittag(s, e.x, e.y), folge = arten.map(k => k === 2 ? s.b : k ? s.a : 0), r = radVon(s, e.x, e.y);
+    return { zaehler: ['Spiele', 'Ausgezahlt', 'Laut Plakat im Schnitt', 'Große Preise'], warten: 'Die Bude ist offen. Frau Brandt schaut genau zu.', hoehe: HOCH, dauer: 6, titel: 'Der Vormittag', bericht: P.bericht1(s, e, arten), male(u, x, w, h) {
+      x.clearRect(0, 0, w, h); B.rad(x, 118, h / 2 + 4, 100, r, B.auslauf(r, arten[arten.length - 1], u), { licht: u < 1 ? Math.floor(u * 24) : 0 }); const L = szene(x, w, h, s, u, e, { X: 232, folge }); set('z1', `${L.gespielt} von ${s.n1}`); set('z4', zahl(arten.slice(0, L.gespielt).filter(k => k === 2).length));
+    } };
+  }
+  function laufNachmittag(s, e) {
+    const paare = P.nachmittag(s), folge = paare.map(([a, b]) => a && b ? e.w : a || b ? s.a : 0), R = zwei(s), ende = paare[paare.length - 1];
+    return { zaehler: ['Spiele', 'Ausgezahlt', 'Laut Plakat im Schnitt', 'Zwei Treffer'], warten: 'Zwei Drehs für einen Einsatz: Die Schlange steht wieder bei euch.', hoehe: HOCH, dauer: 6, titel: 'Der Nachmittag', bericht: P.bericht2(s, e, paare), male(u, x, w, h) {
+      x.clearRect(0, 0, w, h); R.forEach((r, i) => { B.rad(x, 86 + 166 * i, h / 2 - 6, 74, r, B.auslauf(r, ende[i] ? 2 : 0, u), { licht: u < 1 ? Math.floor(u * 24) : 0 }); x.fillStyle = F.dim; x.font = '14px system-ui'; x.textAlign = 'center'; x.fillText(['erster Dreh', 'zweiter Dreh'][i], 86 + 166 * i, h - 16); });
+      const L = szene(x, w, h, s, u, e, { X: 338, folge }); set('z1', `${L.gespielt} von ${s.n2}`); set('z4', zahl(paare.slice(0, L.gespielt).filter(([a, b]) => a && b).length));
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const aufteilung = {
+    id: 'aufteilung', werte: (s, [x, y]) => P.werte1(s, x, y), lauf: laufVormittag,
+    pruefe: (s, [x, y]) => !ganz(x) || !ganz(y) ? 'Gesucht sind zwei ganze Zahlen ab 0.' : x + y > s.N ? `Das Rad hat nur ${s.N} Felder.` : '',
+    stelle: s => ({ rede: ['brandt', 'In einer halben Stunde macht ihr auf, und die Leute haben mein Plakat gelesen. Wie sieht euer Rad aus?'],
+      auftrag: `Auf wie viele Felder klebst du ${eur(s.a)}, auf wie viele ${eur(s.b)}?`, ziel: 'Ziel: Beide Angaben auf dem Plakat müssen im Schnitt stimmen, und es soll nicht mehr zurückgehen als versprochen.', felder: [`Felder mit ${eur(s.a)}`, `Felder mit ${eur(s.b)}`], knopf: 'Bude öffnen', leer: 'Trage beide Felderzahlen ein.' }),
+    text: (s, e) => `Vormittag: ${e.x}-mal ${eur(s.a)}, ${e.y}-mal ${eur(s.b)}`, beste: s => [s.x, s.y], schlecht: s => [s.x0, s.y0],
+  };
+  const preis = {
+    id: 'preis', werte: (s, [w]) => P.werte2(s, w), lauf: laufNachmittag,
+    pruefe: (s, [w]) => w <= s.a ? 'Zwei Treffer müssen mehr bringen als einer.' : !ganz(w / ST) ? 'Der Preis steht in Schritten von 0,50 € am Rad.' : w > 100 * s.e ? 'So viel Geld habt ihr nicht.' : '',
+    stelle: s => ({ rede: ['brandt', 'Zweimal drehen, das gefällt mir. Aber mein Plakat hängt immer noch! Was im Schnitt zurückgeht, muss auch heute Nachmittag stimmen.'],
+      auftrag: 'Wie viel gibt es für zwei Treffer?', ziel: `Ziel: so wenig wie möglich, aber im Schnitt müssen mindestens ${pct(s.q)} der Einsätze zurückgehen. In Schritten von 0,50 €.`, einheit: '€', knopf: 'Bude öffnen', leer: 'Trage einen Betrag ein.' }),
+    text: (s, e) => `Nachmittag: ${eur(e.w)} für zwei Treffer`, beste: s => s.a2, schlecht: s => s.pfad,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('plakat'), logik: P, auswahl: RAEDER,
+    ablauf: [0, 1, 2, 3, aufteilung, 4, 5, 6, 7, preis],
+    texte: {
+      teil: () => nachmittag() ? 'Schulfest, Sonntagnachmittag' : 'Schulfest, Sonntagvormittag',
+      start: { titel: 'Welches Rad kommt aufs Plakat?', text: 'Am Sonntag hat eure Bude eine Sponsorin: Frau Brandt von Getränke Brandt hat ein Plakat drucken lassen und darauf viel versprochen. Such dir ein Rad aus. Danach kommen deine Leute mit Fragen, und du entscheidest, wie die Felder beklebt werden.' },
+      tipp: { von: 'Von der Losbude nebenan', knopf: 'An der Losbude fragen' }, kauf: { wer: 'Schülerfirma' },
+    },
+    leute: B.LEUTE, bild: (x, w, h, m) => B.radkarte(x, w, h, m.key), kulisse: B.schulfest, links, rechts, rechner: W.rechner, male, meldung,
+    /* 0,42 statt 42: Hinweis, kein Fehlversuch */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && Math.abs(v) <= 1 && Math.abs(100 * v - q.soll) <= q.tol + .5 ? 'Gefragt ist die Angabe in Prozent.' : '',
+    wertText: q => q.einheit === '%' ? pct(q.soll / 100) : q.einheit === '€' ? eur(q.soll) : zahl(q.soll, ganz(Math.round(q.soll * 1e6) / 1e6) ? 0 : 1) + Kern.NB + q.einheit,
+    bilanz(s) {
+      const [a, b] = RAEDER.filter(m => m !== s.rad);
+      return { titel: `Das Plakat, ${s.rad.name}`, name: s.rad.name, knopf: 'Anderes Rad wählen', bild: (x, w, h) => B.rad(x, w / 2, h / 2 + 2, h / 2 - 5, radVon(s, s.x, s.y)), saetze: [`Am ${a.name} oder am ${b.name} verspricht das Plakat etwas anderes, mit anderen Preisen und anderen Feldern.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

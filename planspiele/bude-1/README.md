@@ -5,7 +5,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | Stufe | Kapitel | Stand |
 |---|---|---|
 | Schulfest | Krauses Erbe (`erbe/`) | gebaut am 2026-12-25, Sichtung offen |
-| | Das Plakat (`plakat`) | angekündigt |
+| | Das Plakat (`plakat/`) | gebaut am 2026-12-26, Sichtung offen |
 | Oktoberfest | Die Abendshow (`abendshow`) | am 2026-12-25 aus dem Prototyp umgezogen, Sichtung im Spiel offen |
 | | Auf Sendung (`sendung`) | angekündigt |
 | Las Vegas | Das gezinkte Rad (`gezinkt`) | angekündigt |
@@ -20,14 +20,15 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 |---|---|
 | `glueck.js` | `Glueck`: die drei Räder der Stufe Schulfest (`RAEDER`), Kennzahlen einer Verteilung, Verteilung eines Spiels, Verlustrisiko, Auslosen, Schreibweisen. Ohne Browser nutzbar. |
 | `binomial.js` | `Binomial`: Binomialverteilung (`verteilung(n, p)`), Prozentschreibweise, die drei Hauptpreise der Stufe Oktoberfest (`PREISE`). Ohne Browser nutzbar. |
-| `werkzeug.js` | `BudeWerkzeug`: Verteilungstabelle (`tabelle()`), Binomial-Rechner (`binomial(ausfall)`), Säulendiagramm (`saeulen`, `bereich`); `rechner` an `Kapitel.starte` bedient beide Rechner |
-| `bilder.js` | `BudeBilder`: Räder, Kulissen, Kartenbilder, Schlange, Kassenlauf, Personen (`LEUTE`), Farben; für das Oktoberfest Preise (`preisbild`), Bühnenrad (`buehnenrad`, `winkel`, `stelle`), Kapitelkulisse (`festzelt`), Personen (`FESTLEUTE`) |
-| `bude.css` | Farben der Stufe Schulfest, Aussehen der Verteilungstabelle |
+| `werkzeug.js` | `BudeWerkzeug`: Verteilungstabelle (`tabelle()`), Gleichungslöser (`gleichungen()`), Binomial-Rechner (`binomial(ausfall)`), Säulendiagramm (`saeulen`, `bereich`); `rechner` an `Kapitel.starte` bedient alle drei |
+| `bilder.js` | `BudeBilder`: Räder, Kulissen, Kartenbilder, Schlange, Kassenlauf, Plakat (`plakat`), Auszahlungslauf (`auszahlungslauf`), Personen (`LEUTE`), Farben; für das Oktoberfest Preise (`preisbild`), Bühnenrad (`buehnenrad`, `winkel`, `stelle`), Kapitelkulisse (`festzelt`), Personen (`FESTLEUTE`) |
+| `bude.css` | Farben der Stufe Schulfest, Aussehen von Verteilungstabelle und Gleichungslöser |
 | `oktoberfest.css` | Farben der Stufe Oktoberfest und Aussehen des Binomial-Rechners, nach `bude.css` laden |
 
-- **Auswahl:** Name, Einsatz und Schrittweite der Räder stehen in `Glueck.RAEDER`, ihre Zahlenbereiche im Kapitel (`ZAHLEN` in `logik.js`). „Das Plakat“ nimmt dieselben Räder. Ebenso die Hauptpreise in `Binomial.PREISE` für „Auf Sendung“.
-- **Räder:** `rad(c, x, y, R, { key, N, k }, dreh, { a, t, licht })` zeichnet ein Rad mit einem Hauptgewinnfeld und `k` Trostpreisfeldern. „Das Plakat“ braucht mehrere Felder je Preis, dafür `felder` erweitern.
+- **Auswahl:** Name, Einsatz und Schrittweite der Räder stehen in `Glueck.RAEDER`, ihre Zahlenbereiche im Kapitel (`ZAHLEN` in `logik.js`). „Das Plakat“ nutzt dieselben Räder. Ebenso die Hauptpreise in `Binomial.PREISE` für „Auf Sendung“.
+- **Räder:** `rad(c, x, y, R, { key, N, k, h }, dreh, { a, t, licht })` zeichnet ein Rad mit `k` Trostpreisfeldern und `h` Hauptgewinnfeldern. Ohne `h` ist es ein Hauptgewinnfeld wie in „Krauses Erbe“, mit `h: 0, k: 0` ein Rad ohne Preise.
 - **Verteilungstabelle:** vier Spalten, Felder nehmen auch Terme (`2-15`, `3/12`). Ist die Summe nicht 1, erscheint nur die Summe. E(X) und σ(X) sind Knöpfe; sie landen nie in der Tabelle selbst. Dasselbe gilt für den Binomial-Rechner; ist nach Prozent gefragt, trägt der Klick Prozent ein.
+- **Gleichungslöser:** zwei Zeilen „Zahl · x + Zahl · y = Zahl“, Felder nehmen auch Terme. $x$ und $y$ sind Knöpfe wie bei der Verteilungstabelle.
 - **Farben und Kulissen:** Das Oktoberfest hat `oktoberfest.css` und `festzelt`. Las Vegas braucht in seinen Kapiteln noch eigene Farben und eine eigene ruhige Kulisse. `oktoberfest` und `vegas` sind für die Startseite gezeichnet.
 
 ## Prüfen

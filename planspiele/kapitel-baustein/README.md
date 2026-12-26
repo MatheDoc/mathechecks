@@ -1,6 +1,6 @@
 # Baustein für Planspiel-Kapitel
 
-Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, fünf in `velotec-2/`, vier in `aussenposten-1/`, zwei in `bude-1/`, sechs in `deadstock-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, fünf in `velotec-2/`, vier in `aussenposten-1/`, drei in `bude-1/`, sechs in `deadstock-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
 
 | Kapitel | Ansehen für |
 |---|---|
@@ -19,6 +19,7 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `planspiele/aussenposten-1/strandgut/` | Entscheidung mit zwei Feldern, von denen eins 0 bleibt, Inverse mit Brüchen, Matrizen wechseln mit dem Ereignis |
 | `planspiele/aussenposten-1/abflug/` | Entscheidung mit vier Feldern und einem zweiten Knopf („Absagen“) über `aktionen`, Gleichungssystem im Matrizenrechner, ein Lauf für zwei Entscheidungen |
 | `planspiele/bude-1/erbe/` | eigener Rechner mit `rechenfeld` und `wertknopf` (Verteilungstabelle), der erst nach dem Ereignis dazukommt, Zufall Spiel für Spiel im Lauf |
+| `planspiele/bude-1/plakat/` | Entscheidung mit zwei Feldern, Gleichungslöser für zwei Unbekannte, Werkzeug wechselt mit dem Ereignis, Plakat als gezeichnete Unterlage |
 | `docs/prototypen/aussenposten-funksprueche/` | dasselbe Kapitel als Prototyp, vor dem Umzug ins Spiel |
 
 Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`).

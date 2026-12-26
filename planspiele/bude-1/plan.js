@@ -8,7 +8,7 @@ const SPIEL = Spiel({
   stufen: [
     { name: 'Schulfest', thema: 'Was bleibt pro Spiel übrig, und wie stark schwankt es?', kapitel: [
       { key: 'erbe', title: 'Krauses Erbe', kurz: 'Ein geerbtes Rad und eine Klassenfahrt. Wie hoch darf der Hauptgewinn sein?', checks: [ZG(2), ZG(3), ZG(4)] },
-      { key: 'plakat', title: 'Das Plakat', kurz: 'Der Sponsor hat viel versprochen. Mit welchen Feldern stimmt sein Plakat?', checks: [ZG(1), ZG(4), ZG(5)], folgt: true },
+      { key: 'plakat', title: 'Das Plakat', kurz: 'Die Sponsorin hat viel versprochen. Mit welchen Feldern stimmt ihr Plakat?', checks: [ZG(1), ZG(4), ZG(5)] },
     ] },
     { name: 'Oktoberfest', thema: 'Viele Drehs an einem Abend: Womit kannst du rechnen?', kapitel: [
       { key: 'abendshow', title: 'Die Abendshow', kurz: 'Das Zelt ist voll. Wie viele Preise bestellst du nach?', checks: [BV(2), BV(3), BV(4), BV(5), BV(6), BV(7)] },
