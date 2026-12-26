@@ -112,11 +112,28 @@
 
 /* Die Teilaufgabe, an der gerade gearbeitet wird */
 .qa-item:focus-within {
-    background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+/* Mit der Maus zeigen, um welche Teilaufgabe es geht (Besprechung am Beamer). Es ist immer nur eine getönt:
+   Die unter der Maus geht der mit dem Cursor vor. */
+@media (hover: hover) {
+    .qa-list:has(> .qa-item:hover) > .qa-item:not(:hover) {
+        background: none;
+    }
+
+    .qa-item:hover {
+        background: color-mix(in srgb, var(--accent) 9%, transparent);
+    }
+
+    .qa-item:hover::before {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
 }
 
 /* Nur eine Teilaufgabe: kein Buchstabe */
-.qa-item:only-child {
+.qa-list > .qa-item:only-child {
     padding: 0;
     background: none;
 }
@@ -345,7 +362,7 @@
         left: 0;
     }
 
-    .qa-item:focus-within {
+    .qa-item:is(:hover, :focus-within) {
         background: none;
     }
 
