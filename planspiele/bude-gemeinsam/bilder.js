@@ -248,6 +248,8 @@ const BudeBilder = (() => {
     kellner: { haut: '#f0c9a4', haar: '#b9813f', kleid: '#b8405a', augen: '#4f7488', weich: true, frisur: 'dutt', tracht: 'bluse' },
     mod: { haut: '#8a5a3c', haar: '#1b1310', kleid: '#5a3d8f', frisur: 'scheitel', tracht: 'anzug', krawatte: '#ffd24a' },
     kasse: { haut: '#e8b88f', haar: '#5a3a22', kleid: '#4f7f8f', augen: '#5b7a4a', weich: true, frisur: 'bob', brille: true, tracht: 'bluse' },
+    zeitung: { haut: '#c98f68', haar: '#1c1412', kleid: '#d98a3a', augen: '#4a3a24', weich: true, frisur: 'locken', tracht: 'pulli' },
+    regie: { haut: '#f0c9a4', haar: '#a33d2a', kleid: '#23364f', augen: '#4f7a5a', gesicht: 'kantig', weich: true, frisur: 'bob', kopf: 'funk', tracht: 'blazer' },
   };
 
   const trostfarbe = key => ART[key].trost;

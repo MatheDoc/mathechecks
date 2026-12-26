@@ -7,7 +7,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | Schulfest | Krauses Erbe (`erbe/`) | gebaut am 2026-12-25, Sichtung offen |
 | | Das Plakat (`plakat/`) | gebaut am 2026-12-26, Sichtung offen |
 | Oktoberfest | Die Abendshow (`abendshow`) | am 2026-12-25 aus dem Prototyp umgezogen, Sichtung im Spiel offen |
-| | Auf Sendung (`sendung`) | angekündigt |
+| | Auf Sendung (`sendung/`) | gebaut am 2026-12-26, Sichtung offen |
 | Las Vegas | Das gezinkte Rad (`gezinkt`) | angekündigt |
 | | Das Kleingedruckte (`kleingedruckt`) | angekündigt |
 
@@ -25,7 +25,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | `bude.css` | Farben der Stufe Schulfest, Aussehen von Verteilungstabelle und Gleichungslöser |
 | `oktoberfest.css` | Farben der Stufe Oktoberfest und Aussehen des Binomial-Rechners, nach `bude.css` laden |
 
-- **Auswahl:** Name, Einsatz und Schrittweite der Räder stehen in `Glueck.RAEDER`, ihre Zahlenbereiche im Kapitel (`ZAHLEN` in `logik.js`). „Das Plakat“ nutzt dieselben Räder. Ebenso die Hauptpreise in `Binomial.PREISE` für „Auf Sendung“.
+- **Auswahl:** Name, Einsatz und Schrittweite der Räder stehen in `Glueck.RAEDER`, ihre Zahlenbereiche im Kapitel (`ZAHLEN` in `logik.js`). „Das Plakat“ nutzt dieselben Räder. Ebenso die Hauptpreise in `Binomial.PREISE` für „Die Abendshow“ und „Auf Sendung“.
 - **Räder:** `rad(c, x, y, R, { key, N, k, h }, dreh, { a, t, licht })` zeichnet ein Rad mit `k` Trostpreisfeldern und `h` Hauptgewinnfeldern. Ohne `h` ist es ein Hauptgewinnfeld wie in „Krauses Erbe“, mit `h: 0, k: 0` ein Rad ohne Preise.
 - **Verteilungstabelle:** vier Spalten, Felder nehmen auch Terme (`2-15`, `3/12`). Ist die Summe nicht 1, erscheint nur die Summe. E(X) und σ(X) sind Knöpfe; sie landen nie in der Tabelle selbst. Dasselbe gilt für den Binomial-Rechner; ist nach Prozent gefragt, trägt der Klick Prozent ein.
 - **Gleichungslöser:** zwei Zeilen „Zahl · x + Zahl · y = Zahl“, Felder nehmen auch Terme. $x$ und $y$ sind Knöpfe wie bei der Verteilungstabelle.

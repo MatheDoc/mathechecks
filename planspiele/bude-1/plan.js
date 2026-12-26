@@ -12,7 +12,7 @@ const SPIEL = Spiel({
     ] },
     { name: 'Oktoberfest', thema: 'Viele Drehs an einem Abend: Womit kannst du rechnen?', kapitel: [
       { key: 'abendshow', title: 'Die Abendshow', kurz: 'Das Zelt ist voll. Wie viele Preise bestellst du nach?', checks: [BV(2), BV(3), BV(4), BV(5), BV(6), BV(7)] },
-      { key: 'sendung', title: 'Auf Sendung', kurz: 'Zeitung und Fernsehen wollen Zusagen. Was kannst du halten?', checks: [BV(1), BV(6), BV(8), BV(9)], folgt: true },
+      { key: 'sendung', title: 'Auf Sendung', kurz: 'Zeitung und Fernsehen wollen Zusagen. Was kannst du halten?', checks: [BV(1), BV(6), BV(8), BV(9)] },
     ] },
     { name: 'Las Vegas', thema: 'Zufall oder Betrug: Wann ziehst du ein Rad aus dem Verkehr?', kapitel: [
       { key: 'gezinkt', title: 'Das gezinkte Rad', kurz: 'Ein Rad trifft auffällig. Ab wann legst du es still?', checks: [HT(1), HT(2)], folgt: true },
