@@ -24,7 +24,7 @@ Diese Datei beschreibt die vereinbarte Zielarchitektur des MatheChecks-Rechners.
 - `^` fügt `^(` ein, damit der Exponent eindeutig ist (`2^(2*π)` statt mehrdeutig `2^2π`). Bei `EXE` werden offene Klammern automatisch und sichtbar geschlossen.
 - `⌫` gedrückt halten löscht nach kurzer Verzögerung fortlaufend weiter.
 - Tasten und Schrift wachsen mit der Rechnerhöhe (Container-Query).
-- Aussehen (`assets/css/calculator.css`): Anzeige (Verlauf, Eingabe, Ergebnis) auf blassem Indigo (`--accent-soft`, wie die Rechenzeichen), Ergebnisse als Schilder in der Kartenfarbe. Ab 700 px ist die Spalte eine Karte wie die Aufgabe, der Rechner so hoch wie sie: Der Verlauf bekommt die übrige Höhe, im Modus Graph der Graph (Tasten dort flacher). Die Moduswahl sieht aus wie das Klappfeld in den Aufgaben; Kopf, Schrift und Farben sind für alle Werkzeuge gleich (`tool-rail.css`).
+- Aussehen (`assets/css/calculator.css`): Anzeige (Verlauf, Eingabe, Ergebnis) auf blassem Indigo (`--accent-soft`, wie die Rechenzeichen), Ergebnisse im Verlauf als Knöpfe in der Kartenfarbe (antippen übernimmt den Wert). Ab 700 px ist die Spalte eine Karte wie die Aufgabe, der Rechner so hoch wie sie: Der Verlauf bekommt die übrige Höhe, im Modus Graph der Graph (Tasten dort flacher). Die Moduswahl sieht aus wie das Klappfeld in den Aufgaben; Kopf, Schrift und Farben sind für alle Werkzeuge gleich (`tool-rail.css`).
 - Unterwerkzeuge innerhalb eines Modus sind nicht dasselbe wie ein Rechner-Modus. Im Menü `Operationen` (intern `basic`) betrifft das z. B. `sin`, `cos`, `tan`, `ln`, `log`, `Bruch` und `Potenz`.
 - Der Wechsel eines solchen Unterwerkzeugs ändert nur die lokale Eingabehilfe im aktiven Panel, nicht die globale Rechner-Semantik.
 

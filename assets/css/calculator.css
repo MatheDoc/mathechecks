@@ -20,6 +20,7 @@
     --feld-h: 40px;
     --anzeige: var(--accent-soft);
     --anzeige-wert: var(--panel-solid);
+    --anzeige-kante: color-mix(in srgb, var(--accent) 45%, var(--accent-soft));
     --anzeige-linie: color-mix(in srgb, var(--accent) 24%, var(--accent-soft));
     height: 100%;
     min-height: 430px; /* sehr niedrige Fenster (Handy quer): lieber scrollen als Tasten abschneiden */
@@ -376,7 +377,7 @@
     padding: 0 4px;
     overflow: hidden;
     background: none;
-    color: var(--text-dim);
+    color: var(--text);
     font-weight: 400;
     text-align: left;
     text-overflow: ellipsis;
@@ -392,12 +393,13 @@
     padding-block: 3px;
 }
 
-/* Wert antippen: geht ins Antwortfeld */
+/* Wert antippen: geht ins Antwortfeld. Ein Knopf wie die Tasten: Kante unten, Schrift im Akzent */
 .calculator .calculator-history__chip {
     min-height: 34px;
-    padding: 0 10px;
+    padding: 0 12px;
     background: var(--anzeige-wert);
-    color: var(--text);
+    box-shadow: 0 2px 0 var(--anzeige-kante);
+    color: var(--accent);
     font-weight: 650;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -405,7 +407,13 @@
 
 .calculator .calculator-history__chip.is-done {
     background: #1b7a37;
+    box-shadow: 0 2px 0 #125426;
     color: #fff;
+}
+
+.calculator .calculator-history__chip:active {
+    translate: 0 2px;
+    box-shadow: none;
 }
 
 .calculator-history__text {
@@ -417,8 +425,10 @@
         color: var(--accent);
     }
 
-    .calculator .calculator-history__chip:hover {
-        background: color-mix(in srgb, var(--anzeige-wert) 85%, var(--accent));
+    .calculator .calculator-history__chip:not(.is-done):hover {
+        background: var(--accent);
+        box-shadow: 0 2px 0 var(--accent-dark);
+        color: var(--on-accent);
     }
 }
 

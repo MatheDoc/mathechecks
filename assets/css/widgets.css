@@ -13,7 +13,7 @@
 
 /* Breiter als der Text, wo Platz ist */
 .mod-script-content > .skript-widget {
-  max-width: 60rem;
+  max-width: var(--widgetbreite);
 }
 
 /* Regler neben dem Bild, sobald die Seite breit genug ist (nicht der Bildschirm) */

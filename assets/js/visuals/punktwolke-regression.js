@@ -1,4 +1,4 @@
-import { themeTextColor } from "./plotly-defaults.js?v=20261226-legende";
+import { themeTextColor } from "./plotly-defaults.js?v=20261226-legende2";
 
 const REGRESSION_TYPES = [
     {

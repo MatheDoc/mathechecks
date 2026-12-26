@@ -6,12 +6,12 @@
 // die Reiter, #check-<Nummer> oder ?check_id=.
 // Format und Leitlinien: _data/warmup/README.md
 
-import { buildGraphFigure } from "../visuals/graph.js?v=20261226-legende";
+import { buildGraphFigure } from "../visuals/graph.js?v=20261226-legende2";
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
-import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20261226-legende";
-import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261226-legende";
+import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20261226-legende2";
+import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261226-legende2";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261226-legende";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261226-legende2";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-legende";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
@@ -19,7 +19,7 @@ import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, record
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261226-warmup";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { zahlDe } from "../utils/zahlformat.js";
-import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261226-legende";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261226-legende2";
 
 
 const PHASES = [
