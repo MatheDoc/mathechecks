@@ -1,6 +1,6 @@
-import { initTrainingModule } from "./modules/training.js?v=20261226-unter";
+import { initTrainingModule } from "./modules/training.js?v=20261226-feynman";
 import { initRecallModule } from "./modules/recall.js?v=20261226-recall";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261226-recall";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261226-feynman";
 import { initTestModule } from "./modules/test.js?v=20261226-recall";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261223-tabellen";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-rahmen";
@@ -8,7 +8,7 @@ import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
 import { initWarmupModule } from "./modules/warmup.js?v=20261226-rahmen";
 import { initVideoModule } from "./modules/video.js?v=20261226-rahmen";
-import "./modules/ui/tool-panel.js?v=20261226-rahmen"; // Werkzeugleiste aller Modulseiten
+import "./modules/ui/tool-panel.js?v=20261226-feynman"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";

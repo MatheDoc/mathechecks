@@ -219,7 +219,7 @@ Score-Skala:
 
 ### Taskscore und Aggregation
 
-`task_score = Summe der Item-Scores / checkableCount`. Für jedes Item gilt wie bei Recall `s = s_1 + (s_best - s_1) · w` mit `w = 0,5`.  Wer über das Auge die Lösung aufdeckt, bekommt für dieses Feld `0` (`itemRevealed`).
+`task_score = Summe der Item-Scores / checkableCount`. Für jedes Item gilt wie bei Recall `s = s_1 + (s_best - s_1) · w` mit `w = 0,5`.  Wer die Lösung aufdeckt („Lösung zeigen“), bekommt für dieses Feld `0` (`itemRevealed`).
 
 **Ein Ereignis je Durchgang:** gespeichert wird, sobald alle Felder gut erklärt oder aufgelöst sind, sonst mit „Zum Abschluss“. Nachbessern verbessert so denselben Durchgang und erzeugt keinen zweiten. Mit dem Abschluss erscheinen alle Auflösungen; das ändert den Score nicht. Fällt die KI aus, bleiben die Erklärungen stehen („Erneut versuchen“ oder „Selbst vergleichen“); ohne jede Bewertung wird nichts gespeichert.
 
@@ -237,7 +237,7 @@ mit eigenen Parametern `feynman_proficiency.window_size` (Default `3`), `feynman
 
 ### UI
 
-Behauptungen: je Zeile links die Behauptung, rechts das Erklärfeld, darunter Auflösung und Rückmeldung; auf schmalen Karten untereinander. Der Lösungsweg nutzt das breite Aufgabenlayout aus dem Training: links Einleitung/Visualisierung, rechts Teilfragen mit freien Erklärungstextfeldern und Mikrofon. Die Bewertung erscheint inline am jeweiligen Feld: grün `gut erklärt`, orange `nachbessern`, rot `noch unklar`. Der freie Abschluss und der Feed-Abschluss werden erst nach einer vollständigen KI-Auswertung aktiv. Dashboard und Kartenheader zeigen die Feynman-Quote als dritte eigenständige Quote neben Training und Recall.
+Behauptungen: eine zentrierte Spalte, je Behauptung darunter das Erklärfeld. Der Lösungsweg nutzt das breite Aufgabenlayout aus dem Training: links Einleitung/Visualisierung, rechts Teilfragen mit freien Erklärungstextfeldern und Mikrofon. Die Bewertung erscheint unter dem jeweiligen Feld: grün „Gut erklärt.“, gelb „Da fehlt noch etwas.“, rot „Das stimmt noch nicht.“, dazu der Hinweis der KI; er bleibt beim Nachbessern lesbar. Bei Gelb und Rot wartet die Lösung hinter „Lösung zeigen“ bzw. „Auflösung zeigen“. Der freie Abschluss und der Feed-Abschluss werden erst nach einer vollständigen KI-Auswertung aktiv. Dashboard und Kartenheader zeigen die Feynman-Quote als dritte eigenständige Quote neben Training und Recall.
 
 ## Warm-Up-Quote (separates, paralleles Read-Model)
 

@@ -9,25 +9,6 @@
     font-size: 1.05rem;
 }
 
-/* Diktieren sitzt oben rechts im Feld, groß genug für den Finger */
-.recall-fragen .speech-input-wrap {
-    --speech-mic-space: 48px;
-    align-items: flex-start;
-}
-
-.recall-fragen .speech-input-wrap .speech-mic {
-    top: 4px;
-    right: 4px;
-    width: 40px;
-    height: 40px;
-    transform: none;
-}
-
-.recall-fragen .speech-mic svg {
-    width: 19px;
-    height: 19px;
-}
-
 /* Handy: beide Knöpfe passen nebeneinander; Meldungen („Auswertung nicht möglich“) stehen darüber */
 @media (max-width: 480px) {
     .check-card--recall > .check-card__fuss {

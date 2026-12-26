@@ -10,13 +10,13 @@ import {
 } from "../state/check-state-store.js?v=20261221-blatt";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261221-blatt";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261226-unter";
-import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261226-aufgabe";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261226-feynman";
+import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261226-feynman";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261226-aufgabe";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261223-tabellen";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261226-feynman";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
 import { vennKontext } from "../visuals/venn.js?v=20261223-tabellen";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";

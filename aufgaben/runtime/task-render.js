@@ -1,4 +1,4 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261226-feld";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261226-feynman";
 import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261226-unter";
 import { renderVisual } from "./task-visuals.js?v=20261223-tabellen";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
@@ -433,7 +433,7 @@ function beobachteDarstellungsbreite(wrapper, introColumn) {
 // erst bis zu ihrem Ende mit, sonst wäre der untere Teil nicht zu sehen.
 // „$$ A = …, \quad B = … $$“ ist für MathJax eine einzige, nicht umbrechbare Formel. Einzeln gesetzt brechen die
 // Teile um, statt in schmalen Spalten abgeschnitten zu werden.
-function alsFormelreihe(html) {
+export function alsFormelreihe(html) {
     return html.replace(/\$\$([\s\S]*?)\$\$/g, (ganz, formel) => {
         const teile = formel.split(/\\quad(?![a-zA-Z])/).map((teil) => teil.trim()).filter(Boolean);
         const zahl = (teil, muster) => (teil.match(muster) || []).length;
@@ -444,7 +444,7 @@ function alsFormelreihe(html) {
     });
 }
 
-function haltDieLinkeSpalte(wrapper, introColumn) {
+export function haltDieLinkeSpalte(wrapper, introColumn) {
     if (typeof ResizeObserver !== "function") return;
     let warEingehaengt = false;
     const observer = new ResizeObserver(() => {
