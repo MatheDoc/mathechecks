@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadstock: Verschollen im Zoll</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/deadstock.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/shop.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../deadstock-gemeinsam/ware.js"></script>
+<script src="../../deadstock-gemeinsam/blatt.js"></script>
+<script src="../../deadstock-gemeinsam/bilder.js"></script>
+<script src="../../deadstock-gemeinsam/bilder-shop.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Zoll, { zahl, eur, ganz, NB, GROSS } = Kern, { paare, pz } = Ware, { set, anteil } = K, { FARBEN, LEUTE, schuh, paket, band, zolltor, lkw, kisten, versand, angebot } = DeadBilder, { cent } = P;
+  const F = { ...K.farben(), ...FARBEN }, weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); };
+
+  /* ================= Links die Angaben, wer was zählt; rechts strenges Blatt mit zwei leeren Bäumen und Taschenrechner ================= */
+  function links(s) {
+    const zwei = K.ab(4), name = s.paar.name, S = P.schaden(s), transport = s.angebot === 'transport', satz = (wer, t) => `<p style="margin-top:5px"><b class="hell">${wer}:</b> ${t}</p>`;
+    /* Teil 2 behält die zweite Notiz, die andere der beiden Schadensquoten wird weiter gebraucht */
+    const notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei || q === K.S.F[1]).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    const quoten = `<div class="panel eng"><h3>${zwei ? 'Bisher unterwegs' : 'Unterwegs'}</h3>${satz('Zoll', `Beschlagnahmt im Schnitt <b class="hell">${pz(s.z)}</b> aller bestellten Paare.`)}${satz(S.wer, S.text)}</div>`;
+    if (!zwei) return `<div class="panel eng"><h3>Testlieferung</h3><h2 style="margin-top:3px">${paare(s.n0)} ${name}</h2>${K.ab('bestellung') ? `<p style="margin-top:5px">Für die richtige Lieferung vorbestellt und bezahlt: <b class="hell">${paare(s.T)}</b>.</p>` : ''}</div>${quoten}
+      <div class="panel eng"><h3>Preise je Paar</h3><p style="margin-top:4px">Einkauf <b class="hell">${eur(s.EK)}</b>, Verkauf <b class="hell">${eur(s.V)}</b>${s.bastler ? `, beschädigt als Bastlerware <b class="hell">${eur(s.B)}</b>` : ''}.</p><p style="margin-top:4px">Bezahlt wird jedes bestellte Paar, auch wenn es nicht ankommt.</p></div>${notiz}`;
+    return `<div class="panel eng"><h3>Nächster Drop</h3><h2 style="margin-top:3px">${paare(s.M)} ${name}</h2><p style="margin-top:5px">Schon bestellt. Ein heiles Paar verkaufst du für <b class="hell">${eur(s.V)}</b>.</p></div>${quoten}
+      <div class="panel eng"><h3>Angebot der ${transport ? 'neuen Spediteurin' : 'Zollberaterin'}</h3><p style="margin-top:4px">Zuletzt ${transport ? 'geladen' : 'angemeldet'}: <b class="hell">${paare(s.probe)}</b>. Davon ${transport ? 'beschädigt angekommen' : 'beschlagnahmt'}: <b class="hell">${paare(s.treffer)}</b>.</p></div>${notiz}`;
+  }
+  const [Z, B] = ['Z', 'B'].map(Blatt.paar), BAUM = name => ({ name, streng: true, aeste: [{ n: Z[0], aeste: B.map(n => ({ n })) }, { n: Z[1] }], hinweis: 'Z: durch den Zoll gekommen, B: beschädigt. Hier steht nur, was du einträgst. Rechnungen wie 0,7*0,2 sind erlaubt.' }), BAEUME = { eins: BAUM('Baum 1'), zwei: BAUM('Baum 2') };
+  const rechts = () => Blatt.karte(BAEUME) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 0,3*0,2')}</div>`;
+
+  const meldung = (was, s) => was === 0 ? ['managerin', `Unser neuer Shop bekommt seine erste Lieferung! Zum Testen sind <b>${paare(s.n0)}</b> ${s.paar.name} unterwegs. Zuerst müssen sie durch den Zoll, der manche Paare beschlagnahmt. Die sind für immer weg. Den Rest bringt die Spedition zu uns, und dabei geht auch mal etwas kaputt.`]
+    : was === 'bestellung' ? ['rico', `Rico hier. ${pz(s.z)} weg, ${pz(s.angabe === 'ast' ? s.b : s.e)} kaputt? Dann bestell einfach ${pz(s.ricoAnteil)} mehr, als du brauchst. Hab ich immer so gemacht.`]
+    : was === 4 ? s.angebot === 'transport' ? ['spediteurin', `Ihr habt <b>${paare(s.M)}</b> für den nächsten Drop bestellt? Lasst mich fahren! Ich polstere jeden Karton. Zuletzt habe ich <b>${paare(s.probe)}</b> geladen, nur <b>${zahl(s.treffer)}</b> kamen beschädigt an.`]
+      : ['beraterin', `Ihr habt <b>${paare(s.M)}</b> für den nächsten Drop bestellt? Mit meinen Papieren geht mehr durch den Zoll. Zuletzt habe ich <b>${paare(s.probe)}</b> angemeldet, nur <b>${zahl(s.treffer)}</b> wurden beschlagnahmt.`] : null;
+
+  /* ================= Gemeinsam für beide Läufe ================= */
+  const text = (x, t, X, Y, f = F.text, font = '14px system-ui', a = 'left') => { x.textAlign = a; x.fillStyle = f; x.font = font; x.fillText(t, X, Y); };
+  const feld = (x, X, Y, b, h, f = 'rgba(255,255,255,.05)') => { x.fillStyle = f; x.beginPath(); x.roundRect(X, Y, b, h, 7); x.fill(); };
+  /* so viele Paare stehen für eine Kiste, damit der größte Stapel höchstens hoechst Kisten hat */
+  const jeKiste = (n, hoechst) => { for (let z = 1; ; z *= 10) for (const m of [1, 2, 5]) if (n / (m * z) <= hoechst) return m * z; }, kiste = k => k === 1 ? 'Jede Kiste ist ein Paar.' : `Jede Kiste steht für ${paare(k)}.`;
+  /* Weg eines Pakets: Band bis zum Tor, Schranke geht auf, dahinter pendelt der Wagen */
+  function strecke(x, u, y, laeuft, { von, bis, tor, h, b, wagen: [w0, w1] }) {
+    const lauf = laeuft ? u * 14 : .4, n = 4, L = bis - von; band(x, von, y, L, laeuft ? u * 12 : 0); x.save(); x.beginPath(); x.rect(von, y - h * 1.3, L, h * 1.3 + 2); x.clip(); let nah = 1;
+    for (let i = 0; i < n; i++) { const X = von - b + ((i / n + lauf / n) % 1) * (L + b); paket(x, X, y, b, b * .66); nah = Math.min(nah, Math.abs(X + b / 2 - tor) / 34); } x.restore(); zolltor(x, tor - h * .42, y + 2, h * .84, h, laeuft ? 1 - nah : 0);
+    const B = Math.min(h * 1.25, (w1 - w0) * .72), q = laeuft ? (u * 3.4) % 1 : .5; x.save(); x.beginPath(); x.rect(w0, y - h * 1.2, w1 - w0, h * 1.2 + 12); x.clip(); x.fillStyle = '#0b1036'; x.fillRect(w0, y + 1, w1 - w0, 6); x.fillStyle = F.gelb; for (let X = w0 - 30 + (laeuft ? 0 : 6); X < w1; X += 34) x.fillRect(X, y + 3.5, 16, 1.6); lkw(x, w0 - B + q * (w1 - w0 + B), y + 3, B, u * 60); x.restore();
+  }
+  const balken = (x, X, Y, b, q, farbe, name) => { text(x, name, X, Y - 9, F.text, '600 15px system-ui'); feld(x, X, Y, b, 34, 'rgba(255,255,255,.07)'); if (q > 0) feld(x, X, Y, Math.max(2, b * q), 34, farbe); };
+
+  /* ================= Lauf 1: Zoll, Transport, drei Stapel; am Ende steht der Stapel der heilen Paare neben den Vorbestellungen ================= */
+  function laufBestellung(s, e) {
+    const k = jeKiste(Math.max(e.zoll, e.kaputt, e.heil, s.T), 120), g = 18, sp = 9, voll = n => Math.round(n / k);
+    return { zaehler: ['Bestellt', 'Durch den Zoll', 'Heil angekommen', 'Vorbestellungen'], warten: 'Die Lieferung ist unterwegs. Wie viele Paare kommen heil an?', hoehe: 230, dauer: 6, titel: 'Die Lieferung', bericht: P.berichtBestellung(s, e), male(u, x, W, H) {
+      const p1 = anteil(u, .03, .66), p2 = anteil(u, .1, .74), a = weich(u, .78, .92), laeuft = u > 0 && p2 < 1, y = H - 44, fx = W - 4 * 186; x.clearRect(0, 0, W, H);
+      strecke(x, u, y, laeuft, { von: 6, bis: fx - 236, tor: fx - 300, h: 104, b: 44, wagen: [fx - 226, fx - 16] });
+      const zoll = Math.round(e.zoll * p1), kaputt = Math.round(e.kaputt * p2), heil = Math.round(e.heil * p2), G = [['beschlagnahmt', zoll, F.orange], ['beschädigt', kaputt, F.loss], ['heil', heil, F.gain], ['vorbestellt', a ? s.T : null, F.gelb]];
+      G.forEach(([name, n, farbe], i) => { const X = fx + i * 186; feld(x, X, 32, 176, y - 26); text(x, name, X + 2, 21, farbe, '600 15px system-ui'); if (n == null) return; text(x, zahl(n), X + 174, 22, farbe, '700 19px Consolas, monospace', 'right'); x.globalAlpha = i === 3 ? a : 1; kisten(x, X + 7, y + 2, sp, g, voll(n), () => farbe, i === 3); x.globalAlpha = 1; });
+      text(x, kiste(k), 6, H - 10, F.dim, '13px system-ui');
+      if (u >= 1) { const d = e.d; text(x, d === 0 ? 'Alle Vorbestellungen sind bedient.' : d < 0 ? `${d === -1 ? '1' + NB + 'Kunde geht' : zahl(-d) + NB + 'Kunden gehen'} leer aus.` : `${paare(d)} ${d === 1 ? 'bleibt' : 'bleiben'} übrig.`, W - 10, H - 9, e.stufe === 'gut' ? F.gain : F.text, '600 16px system-ui', 'right'); }
+      set('z1', paare(e.x)); set('z2', zahl(Math.round((e.x - e.zoll) * p1))); set('z3', zahl(heil), u >= 1 && e.stufe === 'gut' ? 'gain' : ''); set('z4', zahl(s.T));
+    } };
+  }
+
+  /* ================= Lauf 2: dieselben Paare auf zwei Wegen. Die zusätzlichen heilen Paare sind gelb, ihr Erlös steht am Ende gegen den Aufpreis ================= */
+  function laufAufpreis(s, e) {
+    const { alt, neu, M } = s, k = jeKiste(neu.heil, 99), g = 17, sp = 11, mehr = neu.heil - alt.heil, max = Math.max(e.gesamt, e.erloes, 1);
+    return { zaehler: ['Heil bisher', 'Heil mit Angebot', 'Dein Aufpreis für alle Paare', 'Zusätzlicher Erlös'], warten: `Dieselben ${paare(M)} einmal wie bisher und einmal mit dem Angebot.`, hoehe: 220, dauer: 6, titel: 'Der nächste Drop', bericht: P.berichtAufpreis(s, e), male(u, x, W, H) {
+      const p = anteil(u, .04, .7), a = weich(u, .74, .86), b = weich(u, .84, .96), laeuft = u > 0 && p < 1; x.clearRect(0, 0, W, H);
+      [[alt, 'bisher'], [neu, 'mit Angebot']].forEach(([L, name], i) => { const y = 88 + i * 112, n = Math.round(L.heil * p), X = 658, basis = Math.round(alt.heil / k); text(x, name, 6, y - 76, i ? F.gelb : F.text, '600 15px system-ui');
+        strecke(x, u + i * .02, y, laeuft, { von: 6, bis: 226, tor: 178, h: 74, b: 32, wagen: [364, 510] }); [[236, L.zoll, 'beschlagnahmt', F.orange], [522, L.kaputt, 'beschädigt', F.loss]].forEach(([Y, v, t, f]) => { text(x, zahl(Math.round(v * p)), Y, y - 24, f, '700 20px Consolas, monospace'); text(x, t, Y, y - 6, f, '13px system-ui'); });
+        feld(x, X, y - 86, 262, 96); kisten(x, X + 6, y + 6, sp, g, Math.round(n / k), j => i && j >= basis ? F.gelb : F.gain); text(x, zahl(n), X + 254, y - 26, F.gain, '700 20px Consolas, monospace', 'right'); text(x, 'heil', X + 254, y - 8, F.gain, '13px system-ui', 'right'); });
+      const bx = 950, bw = W - bx - 8; if (a) { balken(x, bx, 40, bw, e.gesamt / max * a, F.uv, `Aufpreis: ${zahl(M)} · ${eur(e.a)}`); balken(x, bx, 128, bw, e.erloes / max * b, F.gelb, `Erlös: ${zahl(mehr)} Paare mehr · ${eur(s.V)}`); }
+      if (u >= 1) { const d = Math.round(e.erloes - e.gesamt); text(x, d === 0 ? 'Beides hebt sich auf.' : d > 0 ? `Es bleiben ${eur(d)}.` : `Es fehlen ${eur(-d)}.`, bx, 189, e.stufe === 'gut' ? F.gain : F.text, '600 16px system-ui'); }
+      text(x, kiste(k), bx, H - 10, F.dim, '13px system-ui');
+      set('z1', zahl(Math.round(alt.heil * p))); set('z2', zahl(Math.round(neu.heil * p))); set('z3', a ? eur(Math.round(e.gesamt * a), 0) : '…'); set('z4', b ? eur(Math.round(e.erloes * b), 0) : '…');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const bestellung = {
+    id: 'bestellung', werte: (s, [x]) => P.werteBestellung(s, x), lauf: laufBestellung,
+    stelle: s => ({ rede: ['managerin', `Der Vorverkauf ist vorbei: <b>${paare(s.T)}</b> sind bezahlt. Jetzt müssen wir bestellen, und unterwegs geht wieder Ware verloren.`], auftrag: 'Wie viele Paare bestellst du?', ziel: 'Ziel: Im Schnitt sollen genau so viele Paare heil ankommen, wie vorbestellt sind.', einheit: 'Paare', knopf: 'Bestellen', leer: 'Trage eine Anzahl ein.' }),
+    pruefe: (s, [x]) => !ganz(x) ? 'Gesucht ist eine ganze Zahl.' : x < s.T ? `Vorbestellt sind schon ${paare(s.T)}. Weniger zu bestellen, reicht sicher nicht.` : x > 10 * s.T ? 'So viele Paare passen nicht in unser Lager.' : '',
+    text: (s, { x }) => `Bestellt: ${paare(x)}`, beste: s => s.N, schlecht: s => s.rico,
+  };
+  const aufpreis = {
+    id: 'aufpreis', werte: (s, [a]) => P.werteAufpreis(s, a), lauf: laufAufpreis,
+    stelle: s => { const transport = s.angebot === 'transport'; return { rede: [transport ? 'spediteurin' : 'beraterin', `Mein Aufpreis gilt für jedes bestellte Paar, auch ${transport ? 'für beschlagnahmte' : 'wenn es trotzdem beschlagnahmt wird'}. Jedes Paar, das zusätzlich heil ankommt, verkauft ihr für ${eur(s.V)}.`],
+      auftrag: 'Wie viel Aufpreis je bestelltem Paar zahlst du höchstens?', ziel: 'Ziel: der höchste Aufpreis, bei dem du im Schnitt nichts verlierst.', einheit: '€', knopf: 'Grenze nennen', leer: 'Trage einen Betrag ein.' }; },
+    pruefe: (s, [a]) => a < 0 ? 'Trage einen Betrag ab 0 ein.' : a > s.V ? 'So viel bringt nicht einmal ein heiles Paar ein. Gefragt ist der Aufpreis für ein einzelnes Paar.' : '',
+    text: (s, { a }) => `Aufpreis: höchstens ${eur(a)} je Paar`, beste: s => cent(s.soll), schlecht: s => cent(((s.angebot === 'transport' ? s.b : s.z) - s.q) * s.V),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('zoll'), logik: P, auswahl: P.SNEAKER,
+    ablauf: [0, 1, 2, 3, bestellung, 4, 5, 6, 7, aufpreis],
+    texte: {
+      teil: s => s.paar.name,
+      start: { titel: 'Was kommt in den Shop?', text: 'Dein Onlineshop ist offen. Die Ware kommt aus Übersee, und nicht jedes bestellte Paar kommt an. Such dir einen Sneaker aus. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },
+      tipp: { von: 'Aus dem Versand', knopf: 'Im Versand nachfragen' }, kauf: { wer: 'Logistikerin' },
+    },
+    leute: LEUTE, neu: () => ({ blatt: 'eins' }), bild: (x, W, H, m) => angebot(x, W, H, m.key), kulisse: versand, links, rechts, male() {}, rechner: Blatt.rechner, aktionen: Blatt.aktionen, meldung,
+    /* Dezimalzahl statt Prozent oder ein halbes Paar ist kein falscher Versuch */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : q.einheit === 'Paare' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Zahl.' : '',
+    wertText: q => q.einheit === '%' ? zahl(q.soll, ganz(q.soll) ? 0 : 1) + NB + '%' : q.einheit === 'Paare' ? paare(q.soll) : zahl(q.soll) + NB + q.einheit,
+    bilanz(s) {
+      const [a, b] = P.SNEAKER.filter(m => m !== s.paar);
+      return { titel: `Verschollen im Zoll, ${s.paar.name}`, name: s.paar.name, knopf: 'Anderen Sneaker wählen', saetze: [`Mit ${a.name} oder ${b.name} sieht es anders aus: Mal zählt die Spedition die beschädigten Paare, mal das eigene Lager, und nicht immer kommt dasselbe Angebot.`], bild: (x, W, H) => schuh(x, W / 2, H - 8, 84, s.paar.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>
