@@ -25,5 +25,3 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Spi
   - **Während der Fragen tritt die Kulisse zurück** (Autor, 2026-12-23): Vorn steht das Gewählte still, bewegt wird nur Kleines im Hintergrund.
 - Ein Bild braucht ohne Grafikkarte im Median höchstens 7 ms (gemessen bei 1366 × 768 und 1920 × 1080).
 - Personen, alle in `VeloBilder.LEUTE`: aus Spiel 1 der Meister (jetzt Werkleiter) und die Vertriebsleiterin, neu Trendforscherin, Controller, Logistikchefin, Großkundin, Zulieferer und Ministerin. Die neuen Anhänger zeichnet `anhaenger` in `../velotec-gemeinsam/bilder.js`.
-
-Kulissen ansehen: `docs/prototypen/velotec-2-kulissen/index.html`, bis auch die Stufe Konzern ein Kapitel hat; danach löschen.

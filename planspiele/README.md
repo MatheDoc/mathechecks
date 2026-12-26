@@ -13,7 +13,7 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `kapitel-baustein/` | Baustein für Spiele nach dem Kapitelmuster: Oberfläche der Kapitel, Rahmen des Spiels, Prüfskripte. Aufbau in dessen `README.md`. |
 | `velotec-1/` | „Velotec: Gründerjahre“, das erste Spiel auf dem Baustein: Startseite, `plan.js` und je Kapitel ein Ordner. |
 | `velotec-2/` | „Velotec: Global Player“, mit den Kapiteln „Der Hype“, „Die letzte Auflage“, „Die Preisfrage“, „Sonderedition“ und „Rohstoffpoker“. |
-| `velotec-gemeinsam/` | Kostenfunktion, Rechner und Aussehen für die Kapitel beider neuen Velotec-Spiele. |
+| `velotec-gemeinsam/` | Kostenfunktion, Rechner und Aussehen für die Kapitel beider Velotec-Spiele. |
 | `aussenposten-1/` | „Außenposten“ auf dem Baustein, mit den Kapiteln „Zwei Funksprüche“, „Jede Tonne zählt“, „Strandgut“ und „Alles muss raus“. |
 | `aussenposten-gemeinsam/` | Güter, Stationen, Diagramm, Matrizenrechner, Bilder und Aussehen für die Kapitel des Außenpostens. |
 | `bude-1/` | „Die Bude“ auf dem Baustein, bisher mit den Kapiteln „Krauses Erbe“ und „Die Abendshow“, die übrigen vier sind angekündigt. |
@@ -21,7 +21,8 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `deadstock-1/` | „Deadstock“ auf dem Baustein, mit allen sechs Kapiteln. |
 | `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Lagerfilter, Venn-Blatt, Bilder und Aussehen für die Kapitel von Deadstock. |
 | `deadstock/index.html` | Nur noch eine Umleitung auf `deadstock-1/`, das die alte Fassung am 2026-12-26 ersetzt hat. |
-| `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`), Aufbau in `<spiel>/README.md`. Beide sind alte Fassungen und bleiben, bis die neuen Spiele ihre Kapitel ersetzt haben. |
+| `velotec/index.html` | Nur noch eine Umleitung auf die Übersicht mit ausgewähltem `velotec-1/`. `velotec-1/` und `velotec-2/` haben die alte Fassung am 2026-12-26 ersetzt. |
+| `bude/index.html` | Alte Fassung der Bude, eine eigenständige Seite ohne Jekyll-Kopf, Aufbau in `bude/README.md`. Sie bleibt, bis das neue Spiel ihre Kapitel ersetzt hat. |
 
 ## Ein Planspiel aufnehmen
 

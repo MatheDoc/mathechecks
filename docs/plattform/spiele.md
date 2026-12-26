@@ -2,10 +2,10 @@
 
 ## Dokumentstatus
 
-Konzept und Ideensammlung, Stand 2026-12-20. Gebaut sind sieben Prototypen: die Planspiele „Die Bude“ (`planspiele/bude/index.html`), „Velotec führen“ (`planspiele/velotec/index.html`), „Deadstock“ (seit 2026-12-20, am 2026-12-26 durch die neue Fassung in `planspiele/deadstock-1/` ersetzt) und „Außenposten“ (seit 2026-12-20, am 2026-12-25 durch die neue Fassung in `planspiele/aussenposten-1/` ersetzt), seit 2026-12-20 über die Seite Planspiele (`planspiele/`, im Drei-Punkte-Menü) erreichbar, sonst ohne Anbindung an die Plattform (seit 2026-12-20 mit gemeinsamer Kasse und Schlössern im Browser, siehe „Kasse und Aufstieg der Planspiele“), und die Arcade-MVPs „Spurt“, „Revier“ und „Rotstift“, die seit 2026-12-20 über die Spielhalle (`spielhalle/`, im Drei-Punkte-Menü) erreichbar sind, sonst aber ebenfalls ohne Anbindung (kein Login, kein Fortschritt). Was unter **Grundsätze** steht, hat der Autor so festgelegt; alles unter **Ideen** und **Offene Fragen** ist Vorschlag.
+Konzept und Ideensammlung, Stand 2026-12-20. Gebaut sind sieben Prototypen: die Planspiele „Die Bude“ (`planspiele/bude/index.html`), „Velotec führen“ (am 2026-12-26 durch die neuen Fassungen in `planspiele/velotec-1/` und `planspiele/velotec-2/` ersetzt), „Deadstock“ (seit 2026-12-20, am 2026-12-26 durch die neue Fassung in `planspiele/deadstock-1/` ersetzt) und „Außenposten“ (seit 2026-12-20, am 2026-12-25 durch die neue Fassung in `planspiele/aussenposten-1/` ersetzt), seit 2026-12-20 über die Seite Planspiele (`planspiele/`, im Drei-Punkte-Menü) erreichbar, sonst ohne Anbindung an die Plattform (seit 2026-12-20 mit gemeinsamer Kasse und Schlössern im Browser, siehe „Kasse und Aufstieg der Planspiele“), und die Arcade-MVPs „Spurt“, „Revier“ und „Rotstift“, die seit 2026-12-20 über die Spielhalle (`spielhalle/`, im Drei-Punkte-Menü) erreichbar sind, sonst aber ebenfalls ohne Anbindung (kein Login, kein Fortschritt). Was unter **Grundsätze** steht, hat der Autor so festgelegt; alles unter **Ideen** und **Offene Fragen** ist Vorschlag.
 
 - **Kapitelmuster der Planspiele** (Autor, 2026-12-22): `spiele-kapitelmuster.md`. Neue Progression mit Auswahl, Fragen von Personen, Tipp und Beratung, Punkten statt Spielgeld; gilt für neue und umgebaute Kapitel und geht den Regeln hier vor. Im Spiel „Velotec: Gründerjahre“ (`planspiele/velotec-1/`, seit 2026-12-23): Preiskampf und Das Patent. Die Abendshow läuft seit 2026-12-25 in `planspiele/bude-1/`. Prototypen von vor dem Umzug: `docs/prototypen/bude-abendshow/`, `docs/prototypen/aussenposten-funksprueche/`. Für diese Spiele gelten statt „Kasse und Aufstieg der Planspiele“ die Punkte und Schlösser aus dem Kapitelmuster.
-- **Umbau von Velotec** (2026-12-23): `velotec-kapitelplan.md`. Zwei Spiele, neun Kapitel; geht dem Abschnitt „Prototyp: Velotec führen“ vor, der das gebaute alte Spiel beschreibt.
+- **Umbau von Velotec** (2026-12-23): `velotec-kapitelplan.md`. Zwei Spiele, neun Kapitel; geht dem Abschnitt „Prototyp: Velotec führen“ vor, der das ersetzte alte Spiel beschreibt.
 - Lernformate, Player, Meine Checks: `lernformate.md`.
 - Spiele prüfen (Kriterien, Prüfer ohne Kontext, Berichte): `spiele-pruefen.md`, Skill `/spiel-pruefen`.
 - Kurzfragen-Pool (gemeinsam mit Karteikarten und Wo stehe ich?): `lernformate.md`, Abschnitt „Karteikarten“.
@@ -262,6 +262,8 @@ Offen am Rotstift: am echten Handy und mit Lernenden nicht gespielt; das Auslass
 
 ## Prototyp: Velotec führen
 
+Ersetzt am 2026-12-26 durch `planspiele/velotec-1/` und `planspiele/velotec-2/` (Plan: `velotec-kapitelplan.md`). Dieser Abschnitt beschreibt die alte Fassung, ihr Code und ihre README liegen nur noch in der Git-Historie (Commit `ed3a3922`).
+
 Zweites Planspiel, Gebiet Analysis. Du leitest die Velotec GmbH aus den Skripten zu ökonomischen Funktionen und ertragsgesetzlichen Kostenfunktionen (Fahrradanhänger, 1 ME = 100 Anhänger, 1 GE = 1 000 €, Ausgangslage $K(x)=0{,}5x^3-6x^2+30x+48$). Mit dem Autor abgestimmt am 2026-12-19. Seit 2026-12-20 deckt das Spiel alle Analysis-Lernbereiche mit Wirtschaftsbezug ab: dazu kommen der Produktlebenszyklus und, mit Fahrradhelmen als zweitem Geschäft, Marktgleichgewicht Vertiefung.
 
 - **Spielzug:** Je Quartal eine bindende Entscheidung: Menge im Polypol, Preis im Monopol, produzieren oder stillstehen, Auftrag annehmen oder ablehnen. Das Spiel gibt Funktionen oder Daten, aber keine Kennzahl.
@@ -504,7 +506,7 @@ Stand 2026-12-21, für den Einstieg in einer neuen Sitzung (je Punkt eine eigene
 
 1. Testfragen auf Eigenständigkeit durchsehen und nachbessern (Grundlage des Pools, `lernformate.md`).
 2. Arcade-MVPs auf den Testfragen: „Spurt“, „Revier“ und „Rotstift“ sind als Prototypen gebaut; als kleine Hülle bleibt Die Leiter. Die Spielhalle als gemeinsamer Einstieg ist gebaut (2026-12-20, Sichtung offen).
-3. „Velotec führen“ sichten (alle neun Kapitel sind gebaut; Lebenszyklus und die Stufe Helmmarkt seit 2026-12-20, dort zuerst Diagramme, Läufe und Beträge ansehen) und mit Lernenden erproben.
+3. „Velotec: Gründerjahre“ und „Velotec: Global Player“ sichten (alle neun Kapitel gebaut, zuletzt am 2026-12-26) und mit Lernenden erproben.
 4. „Deadstock“ sichten (alle neun Kapitel gebaut am 2026-12-20; zuerst Werkzeuge, Läufe und Beträge ansehen, dann Länge und Schwierigkeit je Kapitel) und mit Lernenden erproben.
 5. „Außenposten“ sichten (neue Fassung, vier Kapitel, gebaut am 2026-12-25) und mit Lernenden erproben.
 5. Bude: Optik, Balancing (Stufen je Gruppe, Pleiterisiko) und Anschluss ans Training sind überarbeitet (2026-12-19). Kapitel sind einzeln anwählbar. Die Stufe Oktoberfest ist gebaut (2026-12-20, Abendshow vom Schulfest dorthin verschoben, Sichtung offen), ebenso die Schulfest-Kapitel Sponsor und Doppeldreh und die Stufe Las Vegas (2026-12-20, Sichtung offen): Die Bude deckt damit Zufallsgrößen, Binomialverteilung und Hypothesentests ab. Als Nächstes sichten, daneben die Kulissen von Oktoberfest und Las Vegas ausarbeiten. Schlösser und gemeinsame Kasse sind gebaut (2026-12-20, „Kasse und Aufstieg der Planspiele“, Sichtung offen), der Prüfungstag je Stufe ist zurückgestellt; daneben mit Lernenden erproben.

@@ -1,6 +1,6 @@
 # Kapitelplan Velotec (Umbau auf das Kapitelmuster)
 
-Stand 2026-12-23, im Gespräch mit dem Autor entwickelt. Gilt für den Umbau von `planspiele/velotec/`; bis dahin bleibt das alte Spiel mit neun Kapiteln und 26 Quartalen online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Der Autor versteht seine Bemerkungen als Hinweise, nicht als endgültige Festlegungen: Wer beim Bauen etwas Besseres findet, schlägt es vor.
+Stand 2026-12-23, im Gespräch mit dem Autor entwickelt. Galt für den Umbau von `planspiele/velotec/` (neun Kapitel, 26 Quartale); seit 2026-12-26 sind alle neun Kapitel in `planspiele/velotec-1/` und `planspiele/velotec-2/` gebaut und das alte Spiel ist ersetzt (Code in der Git-Historie, Commit `ed3a3922`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Der Autor versteht seine Bemerkungen als Hinweise, nicht als endgültige Festlegungen: Wer beim Bauen etwas Besseres findet, schlägt es vor.
 
 OF = `analysis__ganzrationale-oekonomische-funktionen__NN`, EK = `analysis__ertragsgesetzliche-kostenfunktionen__NN`, PLZ = `analysis__produktlebenszyklus__NN`, MGG/MGV = `analysis__marktgleichgewicht-grundlagen__NN` bzw. `-vertiefung__NN`.
 

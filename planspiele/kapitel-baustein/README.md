@@ -233,4 +233,4 @@ Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt 
 
 ## Noch nicht enthalten
 
-Bude, Deadstock und das alte Velotec laufen noch ohne den Baustein.
+Nur die alte Bude läuft noch ohne den Baustein.
