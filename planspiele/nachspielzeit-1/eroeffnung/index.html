@@ -78,7 +78,7 @@
   /* ================= Entscheidungen ================= */
   const kredit = {
     id: 'kredit', werte: (s, [x]) => P.werteKredit(s, x), lauf: (s, e) => lauf(s, e, { B: e.x, A: s.A, n: s.n, bericht: P.berichtKredit(s, e), titel: 'So liefe der Kredit', warten: 'Jahr für Jahr geht eine Zahlung an die Bank. Ist am Ende alles weg?' }),
-    stelle: s => ({ rede: ['ralle', `Wie viel Kredit möglich ist? Das ist doch leicht! ${jahre(s.n)} mal ${eur(s.A)}, das sind <b>${eur(s.bauch1)}</b>. Was soll da schiefgehen?`],
+    stelle: s => ({ rede: ['ralle', `Den höchsten Kredit rechne ich dir im Kopf aus! ${s.laden.person} zahlt ${zahl(s.n)}-mal ${eur(s.A)}, zusammen ${eur(s.bauch1)}. Also sind auch <b>${eur(s.bauch1)} Kredit</b> möglich. Was soll da schiefgehen?`],
       auftrag: 'Wie hoch darf der Kredit höchstens sein?', ziel: `Ziel: genau so viel, dass er nach ${s.n} Zahlungen von je ${eur(s.A)} abbezahlt ist.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 100 * s.B ? 'So viel Geld hat die Bank nicht. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Höchster Kredit: ${eur(x)}`, beste: s => P.cent(s.K0), schlecht: s => s.bauch1,
