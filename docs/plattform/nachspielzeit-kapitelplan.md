@@ -46,6 +46,14 @@ Die Zahl der Kapitel folgt dem Stoffumfang (Autor, 2026-12-26: Rente und Tilgung
 
 Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage des Spiels: Wie hoch ist die letzte Zahlung auf den Cent (Rundungsdifferenz, TR 03)?
 
+### Vorgaben für „Rente mit 34“ (Autor, 2026-12-26)
+
+- **In jeder Partie** kommen beide Umstellungen der Rentenbarwertformel vor: nach der Rentenhöhe $r$ und nach der Laufzeit $n$. Letztere ist die längste Umformung der Rentenrechnung.
+- Vorschüssig und nachschüssig bunt gemischt. Die Reihenfolge der Fragen darf wechseln, wo es passt.
+- Vorrang hat ein rundes Szenario: Jede Frage ergibt sich aus der vorigen.
+
+Vorschlag für den Ablauf im ersten Teil: Der Klient nennt seine Wunschrente. Große Frage: Wie lange reicht das Ersparte damit ($n$)? Es ist viel zu früh leer, also Entscheidung 1: Welche Rente reicht für die ganze Zeit ($r$)?
+
 ## Wechselnde Fälle
 
 | Kapitel | Was wechselt |
@@ -71,6 +79,7 @@ Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage
 | Sparrate | 600 000 € in 10 Jahren bei 3 %: 52 338,30 € zu Silvester, 50 813,89 € zu Neujahr | durch 10 geteilt: 60 000 € |
 | Karriere endet früher | nach 8 statt 10 Einzahlungen (Silvester): 465 409,75 € | 8 · 52 338,30 € = 418 706,40 € |
 | Jahresrente | aus 600 000 € über 40 Jahre bei 3 %: 25 957,43 € zu Silvester, 25 201,39 € zu Neujahr | durch 40 geteilt: 15 000 € |
+| Wunschrente (Frage) | 600 000 € bei 3 %, jedes Jahr 40 000 €: reicht 20,2 Jahre zu Silvester, 19,4 Jahre zu Neujahr | durch 40 000 geteilt: 15 Jahre |
 | Werbevertrag | 8 Jahre lang 12 000 € bei 3 %: 84 236,31 € (Silvester) | addiert: 96 000 € |
 | Restguthaben | 500 000 € bei 3 %, 20 Jahre lang 25 000 € zu Silvester entnommen: 231 296,26 € | „nichts mehr übrig“: 0 € |
 | Trainervertrag | nach 5 Jahren sind 446 908,64 € da, 15 Jahre lang 10 000 € zu Silvester eingezahlt: 882 258,24 € | nur addiert: 596 908,64 € |
