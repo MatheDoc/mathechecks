@@ -92,13 +92,14 @@ const Kapitel = (() => {
   /* Zahl zum Anklicken: Sie landet im zuletzt benutzten Feld, im Rechner ungerundet */
   const wertknopf = (name, v) => `<button class="wert" data-act="wert" data-v="${v}" title="${esc(name)}: in das zuletzt benutzte Feld einsetzen"><small>${esc(name)}</small>${kurz(v)}</button>`;
   const alsText = (v, n) => { const t = v.toFixed(n).replace('.', ','); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; }, imTerm = v => v < 0 ? `(${alsText(v, 10)})` : alsText(v, 10);
-  const maleMerk = () => { const e = el('merk'); if (e) e.innerHTML = S.merk.map(m => wertknopf(m.name, m.v)).join('') || '<span class="small dim">„=“ merkt das Ergebnis.</span>'; };
+  const maleMerk = () => { const e = el('merk'); if (e) e.innerHTML = S.merk.map(m => wertknopf(m.bloss ? 'Zahl' : m.name, m.v)).join('') || '<span class="small dim">„=“ merkt Ergebnis oder Zahl.</span>'; };
   const setzeFeld = (f, t, stelle = t.length) => { f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); f.focus(); f.setSelectionRange(stelle, stelle); };
   /* fn { text, name }: der zuletzt übernommene Term, damit das Ergebnis K(520) heißt */
   function merkeErgebnis() {
     const t = feld('t').trim(), mitX = hatX(t), x = el('r-x') ? Kern.parse(feld('x')) : null, v = rechne(t, x); if (mitX && x == null && el('r-x')) return el('r-x').focus(); if (v == null) return;
     const name = S.fn && S.fn.text === t ? `${S.fn.name}(${zahl(x, Number.isInteger(x) ? 0 : 2)})` : mitX ? t.replace(new RegExp(vari(), 'gi'), `(${kurz(x)})`) : t;
-    if (!/^\(?-?[\d,]+\)?$/.test(t)) { S.merk = S.merk.filter(m => m.name !== name).concat({ name, v }).slice(-3); maleMerk(); }
+    /* eine Zahl ohne Rechnung wird auch gemerkt, aber nicht doppelt, wenn sie schon als Ergebnis dasteht */
+    const bloss = /^\(?-?[\d.,\s\u00a0]+\)?$/.test(t); if (!bloss || !S.merk.some(m => kurz(m.v) === kurz(v))) { S.merk = S.merk.filter(m => m.name !== name).concat({ name, v, bloss }).slice(-3); maleMerk(); }
     /* wie am Taschenrechner: Ein Rechenzeichen rechnet mit dem Ergebnis weiter, eine Ziffer beginnt neu */
     const f = el('r-t'); f.focus(); f.select(); S.frisch = v;
   }

@@ -28,10 +28,13 @@ const Formelblatt = (() => {
       schritte: [['durch', 'K0'], ['durch', ['hoch', 'q', 'n']], ['mal', 'K0'], ['minus', 'K0'], ['wurzel', 'n'], ['log', 'q']] },
   };
   const NAME = { Kn: '<i>K</i><sub><i>n</i></sub>', K0: '<i>K</i><sub>0</sub>', q: '<i>q</i>', n: '<i>n</i>' }, SAG = { Kn: 'K n', K0: 'K 0', q: 'q', n: 'n' }, STUFE = { minus: 1, plus: 1, mal: 2, bruch: 3, log: 3, wurzel: 3, hoch: 3 };
+  /* Wurzelhaken, wächst mit der Höhe dessen, was unter der Wurzel steht */
+  const HAKEN = '<svg class="wh" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 14.6L3.2 12.8L6.6 22.8L11.4 .75H12" /></svg>';
+  const bogen = d => `<svg viewBox="0 0 6 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" /></svg>`;   /* Klammer, wächst ebenso */
   const zeige = t => typeof t === 'number' ? String(t) : typeof t === 'string' ? NAME[t] : ({ mal: (a, b) => `${kl(a, 2)}<span class="op">·</span>${kl(b, 2)}`, minus: (a, b) => `${zeige(a)}<span class="op">−</span>${kl(b, 2)}`, plus: (a, b) => `${zeige(a)}<span class="op">+</span>${zeige(b)}`, bruch: (a, b) => `<span class="fr"><span>${zeige(a)}</span><span>${zeige(b)}</span></span>`,
-    hoch: (a, b) => `${kl(a, 4)}<sup>${zeige(b)}</sup>`, wurzel: (a, b) => `<span class="wu"><sup>${zeige(b)}</sup><span class="wz">√</span><span class="wi">${zeige(a)}</span></span>`, log: (a, b) => `log<sub>${zeige(a)}</sub>(${zeige(b)})` })[t[0]](t[1], t[2]);
+    hoch: (a, b) => `${kl(a, 4)}<sup>${zeige(b)}</sup>`, wurzel: (a, b) => `<span class="wu"><span class="wn">${zeige(b)}</span>${HAKEN}<span class="wi"><span>${zeige(a)}</span></span></span>`, log: (a, b) => `log<sub>${zeige(a)}</sub><span class="kla">${bogen('M5.4 .8Q.8 6 .8 12T5.4 23.2')}<span>${zeige(b)}</span>${bogen('M.6 .8Q5.2 6 5.2 12T.6 23.2')}</span>` })[t[0]](t[1], t[2]);
   const kl = (t, st) => Array.isArray(t) && STUFE[t[0]] < st ? `(${zeige(t)})` : zeige(t);
-  const knopf = ([art, x]) => ({ durch: `: ${zeige(x)}`, mal: `· ${zeige(x)}`, minus: `− ${zeige(x)}`, plus: `+ ${zeige(x)}`, wurzel: `<sup>${zeige(x)}</sup>√`, log: `log<sub>${zeige(x)}</sub>` })[art];
+  const knopf = ([art, x]) => ({ durch: `: ${zeige(x)}`, mal: `· ${zeige(x)}`, minus: `− ${zeige(x)}`, plus: `+ ${zeige(x)}`, wurzel: `<span class="wu"><span class="wn">${zeige(x)}</span>${HAKEN}<span class="wi leer"></span></span>`, log: `log<sub>${zeige(x)}</sub>` })[art];
   const sag = ([art, x]) => ({ durch: 'durch ', mal: 'mal ', minus: 'minus ', plus: 'plus ', wurzel: 'Wurzel ziehen, Wurzelexponent ', log: 'Logarithmus zur Basis ' })[art] + (Array.isArray(x) ? 'q hoch n' : SAG[x]);
   let F = null; const TIEFE = 4;
   /* Zustand in Kapitel.S.fb: weg (Folge der Gleichungen), da (gemerkte Formeln), zeigt (gemerkte Größe, nach der die Formel gerade umgestellt steht) */
@@ -60,15 +63,16 @@ const Formelblatt = (() => {
   function passe() { const k = document.querySelector('#fblatt .gl'), g = k && k.firstElementChild; if (!g) return; g.style.fontSize = ''; const f = Math.min((k.clientWidth - 14) / g.offsetWidth, (k.clientHeight - 8) / g.offsetHeight); if (f < 1) g.style.fontSize = Math.max(.5, f * .97) + 'em'; }
   function rechner() {
     const a = document.getElementById('faus'); if (!a) return; passe(); const e = ergebnis(jetzt(), Object.fromEntries(F.groessen.map(v => [v, lies(v)])));
-    a.innerHTML = e.t ? `<span class="small dim">${st().weg.length > TIEFE ? 'So wird es nicht einfacher. Geh Schritte zurück.' : e.t}</span>` : `<button class="wert" data-act="fwert" data-v="${e.w}" title="Übernehmen"><span class="ferg">${NAME[e.v]} = ${schreib(e.w)}</span></button><span class="small dim">anklicken zum Übernehmen</span>`;
+    a.innerHTML = e.t ? `<span class="small dim">${st().weg.length > TIEFE ? 'So wird es nicht einfacher. Geh Schritte zurück.' : e.t}</span>` : `<span class="ferg">${NAME[e.v]} = ${schreib(e.w)}</span><span class="sp"></span>${document.getElementById('ein-0') ? knopfZiel('ein-0', 'Antwort', e.w) : ''}${knopfZiel('r-t', 'Rechner', e.w)}`;
   }
+  const knopfZiel = (id, name, w) => `<button class="hin" data-act="fwert" data-ziel="${id}" data-v="${w}" title="Ergebnis übernehmen: ${name}">→ ${name}</button>`;
   const merk = () => { const f = frei(jetzt()); if (f && !st().da[f[0]]) st().da[f[0]] = f; };
   const aktionen = {
     fschritt: b => { st().weg.push(tu(jetzt(), F.schritte[+b.dataset.i])); merk(); ersetze(); }, fzurueck: () => { st().weg.pop(); ersetze(); },
     fzeige: b => { const G = st().da[b.dataset.k], s = F.start; st().weg = gleich(G, s) ? [s] : [s, G]; ersetze(); },
-    /* in den Taschenrechner, wenn man dort zuletzt war, sonst in die Antwort */
-    fwert: b => { const v = +b.dataset.v, S = Kapitel.S, r = S.letzt === 'r-t', f = document.getElementById(r ? 'r-t' : 'ein-0') || document.getElementById('r-t'); if (!f) return; const t = v.toFixed(f.id === 'r-t' ? 10 : Math.abs(v) >= 100 ? 2 : 5).replace(/\.?0+$/, '').replace('.', ',');
-      if (f.id !== 'r-t') return Kapitel.setzeFeld(f, t); const a = f.selectionStart; Kapitel.setzeFeld(f, f.value.slice(0, a) + t + f.value.slice(f.selectionEnd), a + t.length); },
+    /* Ergebnis in die Antwort (gerundet) oder an die Schreibstelle im Taschenrechner (genauer) */
+    fwert: b => { const v = +b.dataset.v, f = document.getElementById(b.dataset.ziel), r = b.dataset.ziel === 'r-t'; if (!f) return; const t = v.toFixed(r ? 10 : Math.abs(v) >= 100 ? 2 : 5).replace(/\.?0+$/, '').replace('.', ',');
+      if (!r) return Kapitel.setzeFeld(f, t); const a = f.selectionStart; Kapitel.setzeFeld(f, f.value.slice(0, a) + t + f.value.slice(f.selectionEnd), a + t.length); },
   };
   return { FORMELN, tu, frei, wert, neu, karte, rechner, aktionen };
 })();

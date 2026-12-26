@@ -3,7 +3,7 @@
    Bezeichnungen: K0 heute angelegt, q1 und q2 Zinsfaktoren vor und nach dem Zinswechsel, n Jahre bis zum Karriereende, m Jahre bis zum Wechsel, Km der Zwischenwert. */
 const Handgeld = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { ANPFIFF, jahre, jahren, pz, fak, qt, kurz } = Klienten;
-  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', mika: 'Mika', dario: 'Dario', leni: 'Leni', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin', mutter: 'Mutter', konkurrenz: 'Vertreter einer anderen Bank' };
+  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', mika: 'Mika', dario: 'Dario', leni: 'Leni', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin', mutter: 'Mutter' };
   const FAELLE = { zins: ['faellt', 'steigt'] };
   /* H: ausgezahlter Betrag, Z: Ziel am Karriereende, schritt: auf so viel rundet die Chefin den angelegten Betrag auf, W: Preis des Wunsches, X: runder Betrag für die erste Frage */
   const ZAHLEN = {
@@ -78,7 +78,7 @@ const Handgeld = (() => {
         tipp: `Die Zinssätze ${pz(p1)} und ${pz(p2)} gelten beide für das Geld, das jetzt auf dem Konto ist. Gesucht ist nur der Unterschied.`, weg: `$${Kt}\\cdot (${tz(Math.max(p1, p2) / 100)}-${tz(Math.min(p1, p2) / 100)})\\approx ${tz(cent(Km * Math.abs(p2 - p1) / 100))}$`, merke: `Im nächsten Jahr gibt es ${eur(cent(Km * Math.abs(p2 - p1) / 100))} ${mehr ? 'mehr' : 'weniger'} Zinsen` })][wahl[5]]();
     /* 6: groß, Zinssatz */
     const fremd = wahl[6], qd = 1 + pd / 100;
-    z2({ id: 'zinssatz', ...PZ, wert: GROSS, wer: fremd ? 'konkurrenz' : 'mutter', frage: fremd ? `Wechseln Sie zu uns! Bei uns werden aus ${eur(c)} in ${jahren(k)} ganze ${eur(d)}! Den Zinssatz? Den nenne ich ungern so direkt. Welcher ist es?` : `Mein Sparbrief war auch nicht schlecht! Aus ${eur(c)} sind in ${jahren(k)} ${eur(d)} geworden. Welcher Zinssatz war das eigentlich?`, soll: pd,
+    z2({ id: 'zinssatz', ...PZ, wert: GROSS, wer: fremd ? 'praktikantin' : 'mutter', frage: fremd ? `Eine andere Bank wirbt mit einem Plakat: „Bei uns werden aus ${eur(c)} in ${jahren(k)} ganze ${eur(d)}!“ Der Zinssatz steht nirgends, nicht einmal klein gedruckt. Wie hoch ist er?` : `Mein Sparbrief war auch nicht schlecht! Aus ${eur(c)} sind in ${jahren(k)} ${eur(d)} geworden. Welcher Zinssatz war das eigentlich?`, soll: pd,
       bekannt: [[100 * (d - c) / c / k, 'der Zinssatz ohne Zinsen auf die Zinsen'], [100 * (d - c) / c, 'das Wachstum über die ganze Zeit'], [qd, 'der Zinsfaktor'], [pd / 100, 'der Zinssatz als Dezimalzahl'], [100 * qd, 'der Prozentsatz, auf den das Guthaben in einem Jahr wächst']],
       tipp: `Gegeben sind $K_0$, $K_n$ und $n$. Bestimme zuerst den Zinsfaktor $q$, daraus den Zinssatz.`, weg: `$q=\\sqrt[${k}]{\\frac{${tz(d)}}{${tz(c)}}}\\approx ${tz(qd, 4)}$, also $p\\approx ${tz(pd, 2)}$`, merke: `${fremd ? 'Die andere Bank zahlt' : 'Der Sparbrief brachte'} rund ${kurz(pd, 1)}${NB}%` });
     return T;

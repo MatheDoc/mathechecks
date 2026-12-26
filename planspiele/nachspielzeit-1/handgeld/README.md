@@ -1,6 +1,6 @@
 # Das Handgeld (Nachspielzeit, Stufe „Anpfiff“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor noch nicht gesichtet. Checks: Zinseszinsrechnung 01, 02, 03. Läuft auf dem Baustein `../../kapitel-baustein/`, Leute, Formelblatt und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor gesichtet und überarbeitet am selben Tag. Checks: Zinseszinsrechnung 01, 02, 03. Läuft auf dem Baustein `../../kapitel-baustein/`, Leute, Formelblatt und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
 
 ## Ablauf
 
@@ -14,6 +14,10 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 | `zins` | `faellt`: Der Zinssatz sinkt, die alte Zusage ist zu hoch; `steigt`: Er steigt, die alte Zusage ist zu niedrig |
 
 Angelegt wird unabhängig von Entscheidung 1 der richtige Betrag, aufgerundet auf volle 1 000 € (Leni 5 000 €). So hängt der zweite Teil nicht am ersten.
+
+## Zeitleiste
+
+Im Konto steht eine Zeitleiste mit „heute“, Karriereende und dem Zinssatz über jedem Abschnitt (Autor, 2026-12-26: Man soll sehen, wo man sich zeitlich befindet). Sie nennt Jahreszahlen, aber nicht, wie viele Jahre noch bleiben; das ist Teil der zweiten Entscheidung. Die Lage von „heute“ ist nicht ganz maßstäblich, damit die Beschriftungen Platz haben.
 
 ## Fragen
 

@@ -1,6 +1,6 @@
 # Kapitelplan Nachspielzeit (Finanzmathematik)
 
-Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut ist „Das Handgeld“ (`planspiele/nachspielzeit-1/`), noch nicht gesichtet. Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
+Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut ist „Das Handgeld“ (`planspiele/nachspielzeit-1/`), vom Autor gesichtet. Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -108,7 +108,7 @@ Bedingungen für die Ziehung:
 ## Werkzeuge
 
 - **Taschenrechner** aus dem Baustein, erweitert um `log` mit Basis (gebaut), weil die Plattform $\log_a(b)$ schreibt.
-- **Formelblatt** (gebaut für die Zinseszinsformel, Vorschlag von Claude): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. Hintergrund ist die offene Frage des Autors, wie man ohne Zettel spielen und trotzdem umformen soll; Aufbau in `planspiele/nachspielzeit-1/README.md`.
+- **Formelblatt** (gebaut für die Zinseszinsformel, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
 - **Zeitstrahl** (neu, ab „Zwei Verträge“; „Das Handgeld“ kommt ohne aus): Zahlungen eintragen, Stichtag wählen. Die Zahl der Jahre trägt man selbst ein.
 - **Tilgungsplan** (neu, Stufe 3): nimmt nur Werte an, die man selbst gerechnet hat.
 
@@ -122,7 +122,6 @@ Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
 
 ## Offen
 
-- Urteil des Autors zum Formelblatt, bevor weitere Kapitel es übernehmen.
 - Vereinfachungen, einmal offen im Spiel benannt: feste Zinssätze, keine Steuern, keine Inflation, keine Vorfälligkeitsentschädigung bei der Ablösung.
 - Abgleich mit den Musterprüfungen steht aus (in der Cloud-Umgebung nicht vorhanden).
 - Namen der Figuren.

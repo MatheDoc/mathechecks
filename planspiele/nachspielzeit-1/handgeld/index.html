@@ -25,10 +25,16 @@
   const K = Kapitel, P = Handgeld, { zahl, eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { FARBEN, LEUTE, zimmer, auftritt, ziel } = NachBilder, F = { ...FARBEN, ...K.farben() }, d0 = x => eur(Math.round(x), 0);
 
   /* ================= Links Vertrag und Konto, rechts Formelblatt und Taschenrechner ================= */
+  /* Zeitleiste mit den Zinssätzen. Die Lage von „heute“ ist begrenzt, damit sich die Beschriftungen nicht berühren; wie viele Jahre noch bleiben, rechnet man selbst aus. */
+  function zeitleiste({ n, m, p1, p2 }, zwei) {
+    const x = 100 * Math.min(.62, Math.max(.3, m / n)), an = (l, w = '') => `style="left:${l}%${w && `;width:${w}%`}"`;
+    return zwei ? `<div class="zeit" role="img" aria-label="Zeitleiste: Jahr 0 angelegt, bis heute (Jahr ${m}) ${pz(p1)}, ab heute bis zum Karriereende (Jahr ${n}) ${pz(p2)}"><span class="st um" ${an(0, x)}></span><span class="st" ${an(x, 100 - x)}></span><span class="zs" ${an(x / 2)}>${pz(p1)}</span><span class="zs neu" ${an(50 + x / 2)}>${pz(p2)}</span><span class="pt" ${an(0)}></span><span class="pt ende" ${an(100)}></span><span class="pt jetzt" ${an(x)}></span><span class="na li">angelegt<br>Jahr 0</span><span class="na" ${an(x)}><b>heute</b><br>Jahr ${m}</span><span class="na re">Karriereende<br>Jahr ${n}</span></div>`
+      : `<div class="zeit" role="img" aria-label="Zeitleiste: von heute (Jahr 0) bis zum Karriereende (Jahr ${n}) ${pz(p1)} Zinsen im Jahr"><span class="st" ${an(0, 100)}></span><span class="zs" ${an(50)}>${pz(p1)} Zinsen im Jahr</span><span class="pt ende" ${an(100)}></span><span class="pt jetzt" ${an(0)}></span><span class="na li"><b>heute</b><br>Jahr 0</span><span class="na re">Karriereende<br>Jahr ${n}</span></div>`;
+  }
   function links(s) {
     const zwei = K.ab(4), { wer } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS || q.id === 'zwischen' })))}</div>`;
-    return `<div class="panel eng"><h3>Vertrag von ${wer.name}</h3><div class="dl"><span>${wer.geld}${zwei ? ' damals' : ' heute'}</span><b>${eur(s.H)}</b><span>${zwei ? 'Dauer der Karriere' : 'Karriereende in'}</span><b>${zwei ? jahre(s.n) : jahren(s.n)}</b><span>Ziel am Karriereende</span><b>${eur(s.Z)}</b></div><p class="small dim" style="margin-top:4px">für ${wer.ziel}</p></div>
-      <div class="panel eng"><h3>Konto</h3><div class="dl">${zwei ? `<span>Damals angelegt</span><b>${eur(s.A)}</b><span>Seitdem vergangen</span><b>${jahre(s.m)}</b><span class="neu">Zinssatz ab heute</span><b class="hell">${pz(s.p2)}</b><span class="alt">vorher ${pz(s.p1)}</span>` : `<span>Zinssatz im Jahr</span><b>${pz(s.p1)}</b>`}</div><p class="small dim" style="margin-top:4px">Die Zinsen kommen einmal im Jahr dazu und bleiben auf dem Konto. Vereinfacht: ohne Steuern und Inflation.</p></div>${notiz}`;
+    return `<div class="panel eng"><h3>Vertrag von ${wer.name}</h3><div class="dl"><span>${wer.geld}${zwei ? ' damals' : ' heute'}</span><b>${eur(s.H)}</b>${zwei ? '' : `<span>Karriereende in</span><b>${jahren(s.n)}</b>`}<span>Ziel am Karriereende</span><b>${eur(s.Z)}</b></div><p class="small dim" style="margin-top:4px">für ${wer.ziel}</p></div>
+      <div class="panel eng"><h3>Konto</h3>${zwei ? `<div class="dl"><span>Damals angelegt</span><b>${eur(s.A)}</b></div>` : ''}${zeitleiste(s, zwei)}<p class="small dim" style="margin-top:4px">Die Zinsen kommen einmal im Jahr dazu und bleiben auf dem Konto. Vereinfacht: ohne Steuern und Inflation.</p></div>${notiz}`;
   }
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true })}</div>`;
 

@@ -153,7 +153,6 @@ const NachBilder = (() => {
     ralle: { haut: '#e3a881', haar: '#4a3426', kleid: '#c9652e', gesicht: 'rund', alt: true, frisur: 'kranz', bart: 'schnurr', tracht: 'hemd' },
     praktikantin: { haut: '#6f452e', haar: '#1a1210', kleid: '#e6b04a', weich: true, frisur: 'locken', brille: '#e8503f', tracht: 'bluse' },
     mutter: { haut: '#ddab84', haar: '#7a3f2c', kleid: '#6f5a94', weich: true, alt: true, frisur: 'welle', tracht: 'bluse', schmuck: 'perlen' },
-    konkurrenz: { haut: '#f0c9a4', haar: '#20201f', kleid: '#5a2f4a', gesicht: 'kantig', frisur: 'scheitel', tracht: 'anzug', krawatte: '#ffcf5a' },
   };
   return { FARBEN: F, LEUTE, zimmer, anpfiff, abpfiff, strasse, bande, karte, auftritt, ziel, led };
 })();
