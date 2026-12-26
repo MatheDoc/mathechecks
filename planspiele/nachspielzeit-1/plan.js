@@ -17,7 +17,7 @@ const SPIEL = Spiel({
     ] },
     { name: 'Das zweite Leben', thema: 'Ein Laden auf Kredit: Wann gehört er dir ganz?', kapitel: [
       { key: 'eroeffnung', title: 'Die Eröffnung', kurz: 'Der Laden kostet mehr, als da ist. Wie viel Kredit ist drin?', checks: [TR(1), TR(2), TR(4)] },
-      { key: 'kaffee', title: 'Kaffeeflecken', kurz: 'Der Tilgungsplan ist halb unlesbar. Wie hoch sind die Schulden noch?', checks: [TR(5), TR(1), TR(3)], folgt: true },
+      { key: 'kaffee', title: 'Kaffeeflecken', kurz: 'Der Tilgungsplan ist halb unlesbar. Wie hoch sind die Schulden noch?', checks: [TR(5), TR(1), TR(3)] },
       { key: 'verlaengerung', title: 'Verlängerung', kurz: 'Die Bank ändert den Zinssatz. Was kostet das jedes Jahr?', checks: [TR(6), TR(2)], folgt: true },
       { key: 'jahre', title: 'Gute Jahre, schlechte Jahre', kurz: 'Mal ist Geld übrig, mal fehlt es. Was heißt das für den Kredit?', checks: [TR(7), TR(3)], folgt: true },
     ] },

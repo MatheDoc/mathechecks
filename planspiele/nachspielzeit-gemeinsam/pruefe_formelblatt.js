@@ -5,6 +5,7 @@ const WERTE = { annuitaet: [[300000, 1.05, 15], [60000, 1.0425, 9]].map(([K0, q,
   endwertNach: [[12000, 1.04, 10], [2500, 1.0325, 7.4]].map(([r, q, n]) => ({ r, q, n, Rn: r * (q ** n - 1) / (q - 1) })), endwertVor: [[12000, 1.04, 10], [2500, 1.0325, 7.4]].map(([r, q, n]) => ({ r, q, n, Rv: r * q * (q ** n - 1) / (q - 1) })),
   barwertNach: [[12000, 1.04, 10], [2500, 1.0325, 7.4]].map(([r, q, n]) => ({ r, q, n, R0: r * (q ** n - 1) / (q ** n * (q - 1)) })), barwertVor: [[12000, 1.04, 10], [2500, 1.0325, 7.4]].map(([r, q, n]) => ({ r, q, n, Rq: r * q * (q ** n - 1) / (q ** n * (q - 1)) })),
   ...Object.fromEntries([['aufNach', 1, 0], ['aufVor', 1, 1], ['abNach', -1, 0], ['abVor', -1, 1]].map(([k, z, v]) => [k, [[150000, 8000, 1.04, 10], [80000, 1500, 1.0325, 7.4]].map(([K0, r, q, n]) => ({ K0, r, q, n, [v ? 'Ev' : 'En']: K0 * q ** n + z * r * (v ? q : 1) * (q ** n - 1) / (q - 1) }))])),
+  restschuld: [[300000, 28902.69, 1.05, 10], [60000, 8000, 1.0425, 4]].map(([K0, A, q, n]) => ({ K0, A, q, n, RK: K0 * q ** n - A * (q ** n - 1) / (q - 1) })),
   zinseszins: [3000, 1.03, 6, 140276, 1.0425, 13].reduce((L, _, i, W) => i % 3 ? L : [...L, { K0: W[i], q: W[i + 1], n: W[i + 2], Kn: W[i] * W[i + 1] ** W[i + 2] }], []) };
 /* Werte unter −300 sind Logarithmen von fast null, dort bleibt nur der Rundungsfehler übrig */
 let fehler = 0; for (const [name, f] of Object.entries(F.FORMELN)) {

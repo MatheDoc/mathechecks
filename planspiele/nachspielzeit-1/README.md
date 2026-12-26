@@ -10,7 +10,8 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | | Rente mit 34 (`rente34/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Das muss reichen (`reichen/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
-| | Kaffeeflecken (`kaffee`), Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
+| | Kaffeeflecken (`kaffee/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
+| | Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
 
 - `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal, Kapitelliste und Lernbereiche nachziehen.
 - `index.html`: Startseite. Oben die Arena bei Nacht, darunter die leere Tribüne am Morgen, zuletzt die Straße mit den Läden, dazwischen LED-Banden mit Laufschrift. Keine Lichterketten oder Marktstände, das ist die Bude.
@@ -44,6 +45,7 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - Rentenendwert: `Formelblatt.neu('endwertNach', 'endwertVor')` mit den Umschaltern „nachschüssig“ und „vorschüssig“. Welche Zahlungsweise vorliegt, entscheidet man selbst. Nach $n$ braucht es vier bis fünf Schritte, deshalb hat die Formel eine eigene Grenze (`tiefe`).
 - Rentenbarwert: `Formelblatt.neu('barwertNach', 'barwertVor')`. Für die Laufzeit gibt es zwei eigene Schritte: „$q^n$ ausklammern“ bringt alle Glieder mit $q^n$ auf eine Seite, danach teilt „: ( … )“ durch die Klammer daneben. Beide sind nur wählbar, wenn sie gehen. Der Weg entspricht Skript und Beispiel zu Check 02.
 - Kapitalaufbau und Kapitalabbau: `Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor')`. Oben stehen zwei Schalter, Aufbau/Abbau und nachschüssig/vorschüssig (`paar`). „+ Bruch“ und „− Bruch“ meinen den Rentenendwert in der Formel. „$q^n$ ausklammern“ fasst auch hier alle Glieder mit $q^n$ zusammen.
+- Restschuld: `Formelblatt.neu('restschuld')`, umstellbar nach $RK_k$, $K_0$ und $A$. Die Jahre heißen hier $k$ wie im Skript (`namen`, `sagt`).
 - Weitere Formeln kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.
 
 ### Tilgungsplan
@@ -51,6 +53,7 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - `Tilgungsplan.karte({ titel, unter, zeilen, da, ziel, summe })`: Spalten wie im Skript (Restschuld am Jahresanfang, Zinsen, Tilgung, Zahlung, Restschuld am Jahresende), jede Zelle auf Cent gerundet.
 - Er trägt nur ein, was schon herausgefunden wurde (`da`), der Rest bleibt „?“. Die gefragten Zellen (`ziel`) sind umrahmt; was man in die Antwortfelder tippt, steht gleichzeitig dort.
 - Bekannte Werte antippen setzt sie in den Taschenrechner. Geht mit Maus und Finger.
+- `ab` ist die Nummer der ersten Zeile. Mit `flecken: fund(j, i)` wird der Plan zu Papier: Unbekanntes liegt unter Kaffeeflecken, selbst Gerechnetes (`fund`) steht in blauer Tinte.
 - Einbinden: `male: Tilgungsplan.spiegel` und `aktionen: { …, ...Tilgungsplan.aktionen }`.
 
 ### Zeitstrahl

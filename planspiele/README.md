@@ -20,7 +20,7 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `bude-gemeinsam/` | Räder, Verteilungstabelle, Bilder und Aussehen für die Kapitel der neuen Bude. |
 | `deadstock-1/` | „Deadstock“ auf dem Baustein, bisher mit dem Kapitel „Der Scanner piept“, die übrigen fünf sind angekündigt. |
 | `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Bilder und Aussehen für die Kapitel des neuen Deadstock. |
-| `nachspielzeit-1/` | „Nachspielzeit“ auf dem Baustein, bisher mit den Kapiteln „Das Handgeld“, „Zwei Verträge“, „Solange es läuft“, „Rente mit 34“, „Das muss reichen“ und „Die Eröffnung“, die übrigen drei sind angekündigt. |
+| `nachspielzeit-1/` | „Nachspielzeit“ auf dem Baustein, bisher mit den Kapiteln „Das Handgeld“, „Zwei Verträge“, „Solange es läuft“, „Rente mit 34“, „Das muss reichen“, „Die Eröffnung“ und „Kaffeeflecken“, die übrigen zwei sind angekündigt. |
 | `nachspielzeit-gemeinsam/` | Klienten, Formelblatt, Zeitstrahl, Tilgungsplan, Bilder und Aussehen für die Kapitel der Nachspielzeit. |
 | `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`), Aufbau in `<spiel>/README.md`. `bude`, `velotec` und `deadstock` sind alte Fassungen und bleiben, bis die neuen Spiele ihre Kapitel ersetzt haben. |
 

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit: Kaffeeflecken</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/leben.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachspielzeit-gemeinsam/tilgungsplan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
+<script src="../../nachspielzeit-gemeinsam/lauf.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Kaffee, { zahl, eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { LEUTE, ecke, geschaeft, ziel } = NachBilder, F = K.farben(), { text, strecke, legende } = NachLauf, d0 = x => eur(Math.round(x), 0), ZINS = '#ffb08a', REST = 'rgba(190,220,232,.62)';
+
+  /* wer den Laden kaufen will */
+  const KAEUFER = { cafe: 'Eine Rösterei will das Café kaufen! Sie verspricht, Kaffee nur noch in Tassen zu lagern.', fitness: 'Mein alter Gegner aus dem Ring will das Studio kaufen! Diesmal zahlt er freiwillig.', hotel: 'Unser alter Schlagzeuger will das Hotel kaufen! Er kennt jedes Zimmer, die meisten hat er zerlegt.' };
+
+  /* ================= Links der Kredit, rechts erst der fleckige Tilgungsplan, ab dem Verkauf das Formelblatt ================= */
+  const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, klebt = '<span class="dim">unlesbar</span>';
+  /* Zeitleiste ab heute: ein Strich je Zahlung, Punkt beim Verkauf */
+  const zeitleiste = (m, n) => `<div class="zeit" role="img" aria-label="Zeitleiste: heute, Verkauf in ${jahren(m)}, ohne Verkauf wäre der Kredit in ${jahren(n)} abbezahlt"><span class="st" style="left:0;width:100%"></span><span class="zs" style="left:${Math.max(24, Math.min(76, 100 * m / n))}%">Verkauf in ${jahren(m)}</span>${Array.from({ length: n - 1 }, (_, i) => i + 1 === m ? '' : `<span class="strich" style="left:${100 * (i + 1) / n}%"></span>`).join('')}<span class="pt ende" style="left:${100 * m / n}%"></span><span class="pt jetzt" style="left:0"></span><span class="na li"><b>heute</b><br>Jahr 0</span><span class="na re">Kreditende<br>Jahr ${n}</span></div>`;
+  function links(s) {
+    const zwei = K.ab(4), { laden, wahl } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    if (zwei) return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Heute noch offen', eur(s.E)], ['Zahlung im Jahr', eur(s.A)], ['Zinssatz im Jahr', pz(s.p)]])}${zeitleiste(s.m, s.m + s.offen)}<p class="small dim" style="margin-top:4px">Gezahlt wird zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p></div>${notiz}`;
+    return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Kredit', eur(s.K0)], ['Laufzeit', jahre(s.n)], ['Davon vorbei', jahre(s.k)], ['Zahlung im Jahr', wahl[0] || K.geloest(0) ? eur(s.A) : klebt], ['Zinssatz im Jahr', K.geloest(1) ? pz(s.p) : klebt]])}</div>${notiz}`;
+  }
+  function plan(s) {
+    const { unten, g, wahl, k, Z } = s, q = K.frageJetzt(), offen = q && !K.geloest(K.schritt.was), [f0, f1, f2, f3] = [0, 1, 2, 3].map(i => K.geloest(i)), A = wahl[0] || f0, ende = !wahl[0] || f0;
+    const ZIEL = { zahlung: [[g, 3]], jahresende: [[g, 4]], zeile: [[1, 1], [1, 2], [1, 4]], rueckwaerts: [[0, 0]], zinsen: [[unten ? 2 : 0, 1]], getilgt: [[0, 2]] };
+    /* von Anfang an lesbar: Zeile g ohne den Wert, nach dem zuerst gefragt wird */
+    const lesbar = (j, i) => j === g ? i < 3 || (i === 3 ? wahl[0] : !wahl[0]) : j === g + 1 ? i === 0 && !wahl[0] : j === g - 1 && i === 4;
+    const da = (j, i) => lesbar(j, i) || (i === 3 && A && j <= g + 1) || (j === g && i === 4 && ende) || (j === g + 1 && i === 0 && ende)
+      || (unten ? (j === 1 && f2) || (j === 2 && ((i === 0 && f2) || (i === 1 && f3 && !wahl[3]) || (i === 3 && f2))) : j === 0 && ((i === 0 && f2) || (i < 3 && f3)));
+    return Tilgungsplan.karte({ titel: `Tilgungsplan für ${s.laden.der}`, unter: `Seite 2, die letzten drei Jahre. Seite 1 klebt unter der Kaffeemaschine.`, ab: k - 2, zeilen: Z, da, ziel: offen ? ZIEL[q.id] || [] : K.schritt.was === 'meldung' ? [[2, 4]] : [], flecken: (j, i) => !lesbar(j, i) });
+  }
+  const rechts = s => (K.ab(4) ? Formelblatt.karte() : plan(s)) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab(4) ? 'z. B. 1,05^4' : 'z. B. 4000*0,05', { zeile: true })}</div>`;
+
+  const meldung = (was, s) => { const { laden, k, m, n } = s;
+    return was === 0 ? ['chefin', `${laden.name} läuft jetzt ${jahre(k)}. Leider lief der Kaffee auch, und zwar über den Tilgungsplan. Das Steuerbüro will heute wissen, <b>wie viel vom Kredit noch offen ist</b>. Eine Zeile ist halbwegs trocken geblieben. Von da aus rechnen wir weiter.`]
+      : was === 'meldung' ? ['ralle', `Wozu der Plan? ${eur(s.K0)} durch ${n}${NB}Jahre, und ${k} sind um. Dann sind noch <b>${eur(P.cent(s.rat1))}</b> offen. Und jetzt hol ich mir einen Kaffee.`]
+      : was === 4 ? [laden.wer, `${KAEUFER[laden.key]} In <b>${jahren(m)}</b> soll es so weit sein. Dann muss ich den Kredit ablösen, also <b>alles, was noch offen ist, auf einmal</b> zurückzahlen.`]
+      : was === 'abloese' ? ['ralle', `Nach dem Verkauf wären noch ${s.offen} Zahlungen dran, jede ${eur(s.A)}. Macht <b>${eur(P.cent(s.rat2))}</b>. So viel legst du der Bank hin, und fertig.`] : null; };
+
+  /* ================= Lauf: oben die Restschuld mit der gemeldeten Summe, darunter jede Zahlung geteilt in Zinsen und Tilgung ================= */
+  /* V: je Jahr Restschuld am Ende, Zinsen, Tilgung; ab: Nummer des ersten Jahres */
+  function lauf(s, e, { V, wort, bericht, titel, warten }) {
+    const n = V.length - 1, B = V[0].r, gut = e.stufe === 'gut', max = Math.min(Math.max(B, e.x), 1.25 * B), soll = V[n].r;
+    return { zaehler: ['Jahr', 'Restschuld', 'Zinsen', 'Getilgt'], warten, hoehe: 228, dauer: 6, titel, bericht, male(u, x, W, H) {
+      const t = n * anteil(u, .04, .9), j = Math.floor(t + 1e-9), aus = u >= 1, l = 8, r = W - 330, w = (r - l) / (n + 1), g1 = 132, h1 = 106, g2 = H - 24, h2 = 46, f = aus ? gut ? F.gain : F.loss : F.text;
+      x.clearRect(0, 0, W, H); text(x, 'Restschuld am Jahresende', l, 14, F.dim, '600 14px system-ui'); text(x, 'Zahlung im Jahr', l, g2 - h2 - 9, F.dim, '600 14px system-ui');
+      for (let i = 0; i <= n; i++) {
+        const X = l + i * w + w * .18, b = w * .64, q = i <= j ? 1 : i === j + 1 ? t - j : 0, v = V[i]; text(x, i ? String(i) : wort[0], X + b / 2, H - 7, i <= j ? F.text : F.dim, `${i <= j ? 600 : 400} 13px system-ui`, 'center');
+        if (i > j && !q) { x.fillStyle = 'rgba(200,230,240,.08)'; x.fillRect(X, g1 - 4, b, 4); continue; } x.globalAlpha = .25 + .75 * q; const h = h1 * .92 * v.r / max;
+        x.fillStyle = REST; x.fillRect(X, g1 - h, b, h); if (i) { const s = v.t + v.z, a = h2 * v.t / s, c = h2 * v.z / s; x.fillStyle = F.akzent; x.fillRect(X, g2 - a * q, b, a * q); x.fillStyle = ZINS; x.fillRect(X, g2 - (a + c) * q, b, c * q); } x.globalAlpha = 1;
+      }
+      strecke(x, l, g1, r, g1, 'rgba(200,230,240,.4)', 1.5); strecke(x, l, g2, r, g2, 'rgba(200,230,240,.4)', 1.5);
+      const y = g1 - h1 * .92 * Math.min(1.04, e.x / max), X0 = l + n * w; strecke(x, X0, y, r + 8, y, f, 2.5, [9, 6]); text(x, wort[1], r + 14, Math.max(30, y + 4), f, '600 14px system-ui'); text(x, d0(e.x), r + 14, Math.max(48, y + 22), f, '600 14px system-ui');
+      const c = V[j], zi = V.slice(1, j + 1).reduce((a, v) => a + v.z, 0); ziel(x, W - 86, 112, 150, s.laden.key, Math.max(0, 1 - c.r / s.K0));
+      text(x, `Zu ${Math.floor(100 * (1 - c.r / s.K0))}${NB}% bezahlt`, W - 86, 136, F.text, '600 14px system-ui', 'center'); legende(x, W - 262, 172, [[REST, 'noch offen'], [ZINS, 'Zinsen für die Bank'], [F.akzent, 'Tilgung, senkt die Schulden']]);
+      set('z1', `${j} von ${n}`); set('z2', d0(aus ? soll : c.r), aus ? gut ? 'gain' : 'loss' : ''); set('z3', d0(zi)); set('z4', d0(B - c.r));
+    } };
+  }
+  const zurueck = s => [{ r: s.K0, z: 0, t: 0 }, ...s.plan.map(z => ({ r: z[4], z: z[1], t: z[2] }))], voraus = s => Array.from({ length: s.m + 1 }, (_, j) => { const r = P.rest(s.E, s.q, s.A, j), a = j ? P.rest(s.E, s.q, s.A, j - 1) : r; return { r, z: j ? a * (s.q - 1) : 0, t: a - r }; });
+
+  /* ================= Entscheidungen ================= */
+  const pruefe = (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 3 * s.K0 ? 'So hoch war der Kredit nie. Prüfe die Stellen.' : '';
+  const meldungSteuer = {
+    id: 'meldung', werte: (s, [x]) => P.werteMeldung(s, x), lauf: (s, e) => lauf(s, e, { V: zurueck(s), wort: ['Start', 'gemeldet'], bericht: P.berichtMeldung(s, e), titel: 'So lief der Kredit', warten: 'Die Bank hat noch einen Plan ohne Kaffee gefunden. Stimmt die Meldung?' }),
+    stelle: s => ({ rede: ['chefin', `Das Steuerbüro ist am Telefon. Es fehlt nur noch die letzte Zelle: Was war am Ende von Jahr ${s.k} noch offen?`],
+      auftrag: 'Welche Restschuld meldest du dem Steuerbüro?', ziel: `Ziel: genau der Betrag, der nach der Zahlung in Jahr ${s.k} noch offen ist.`, einheit: '€', knopf: 'Melden', leer: 'Trage einen Betrag ein.' }),
+    pruefe, text: (s, { x }) => `Gemeldete Restschuld: ${eur(x)}`, beste: s => s.E, schlecht: s => P.cent(s.rat1),
+  };
+  const abloese = {
+    id: 'abloese', werte: (s, [x]) => P.werteAbloese(s, x), lauf: (s, e) => lauf(s, e, { V: voraus(s), wort: ['heute', 'genannt'], bericht: P.berichtAbloese(s, e), titel: 'Bis zum Verkauf', warten: 'Noch ein paar Zahlungen, dann wechselt der Schlüssel. Reicht die Summe?' }),
+    stelle: s => ({ rede: ['chefin', `Die Zahlung bleibt, wie sie ist: ${eur(s.A)} im Jahr. Heute sind ${eur(s.E)} offen, die Bank nimmt ${pz(s.p)} Zinsen. Für den Verkauf in ${jahren(s.m)} brauchen wir jetzt eine Zahl.`],
+      auftrag: 'Welche Ablösesumme nennst du für den Verkauf?', ziel: `Ziel: genau die Restschuld nach ${jahren(s.m)}, gleich nach der Zahlung.`, einheit: '€', knopf: 'Nennen', leer: 'Trage einen Betrag ein.' }),
+    pruefe, text: (s, { x }) => `Ablösesumme in ${jahren(s.m)}: ${eur(x)}`, beste: s => P.cent(s.E2), schlecht: s => P.cent(s.rat2),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('kaffee'), logik: P, auswahl: P.LAEDEN, ablauf: [0, 1, 2, 3, meldungSteuer, 4, 5, 6, abloese],
+    texte: {
+      teil: s => s.laden.name,
+      start: { titel: 'Wer hat gekleckert?', text: 'Der Laden läuft, der Kredit auch. Nur der Tilgungsplan hat zu viel Kaffee abbekommen. Such dir einen Laden aus und finde heraus, was unter den Flecken stand.', hilfe: 'Tilgungsplan, Formelblatt und Taschenrechner sind eingebaut.' },
+      tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
+    },
+    leute: LEUTE, neu: () => Formelblatt.neu('restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male: Tilgungsplan.spiegel, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Tilgungsplan.aktionen }, meldung,
+    wertText: q => q.felder ? q.felder.map((f, i) => `${f} ${eur(q.soll[i], 2)}`).join(' · ') : q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
+    bilanz(s) {
+      const [a, b] = P.LAEDEN.filter(m => m !== s.laden);
+      return { titel: `Kaffeeflecken, ${s.laden.name}`, name: s.laden.name, knopf: 'Anderen Laden wählen', saetze: [`${a.name} und ${b.name[0].toLowerCase() + b.name.slice(1)} haben auch eine Kaffeemaschine. Und Flecken gibt es ${s.unten ? 'auch weiter oben' : 'auch weiter unten'}.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.laden.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>

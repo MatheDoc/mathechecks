@@ -18,3 +18,13 @@ input.gross { width: 152px; font-size: 20px; } .ferg { font-size: 14px; white-sp
 .tplan td button { background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 3px; min-height: 32px; font-variant-numeric: tabular-nums; } .tplan td button:hover { border-color: var(--akzent); background: var(--panel-hi); }
 .tplan .tpein { display: inline-block; min-width: 48px; padding: 4px 4px; border-radius: 6px; border: 1.5px dashed var(--akzent); color: var(--akzent); font-weight: 700; } .tplan .tpein.voll { border-style: solid; background: var(--tief); }
 .tplan .su td { border-bottom: 0; } .tplan .su td:first-child { color: var(--dim); }
+/* Tilgungsplan auf Papier mit Kaffeeflecken (Kaffeeflecken): Tassenränder auf dem Blatt, Kleckse auf den unlesbaren Werten, blaue Tinte für selbst Gerechnetes */
+.panel.papier { --text: #2b2118; --dim: #6d5a47; --border: rgba(90,60,30,.32); --akzent: #1d5fa8; --panel-hi: #ecdcc0; --tief: #fffaf0; color: var(--text); border-color: #d9c6a4;
+  background: radial-gradient(circle at 88% 12%, transparent 41px, rgba(122,72,28,.34) 42px, rgba(122,72,28,.2) 46px, transparent 48px), radial-gradient(circle at 12% 96%, transparent 55px, rgba(122,72,28,.3) 56px, rgba(122,72,28,.14) 61px, transparent 63px), linear-gradient(#f8efdc, #efe1c6); }
+.papier h3, .papier .small, .papier .small.dim { color: #57432f; }
+.papier td button.tinte { color: #174f94; font-weight: 600; }
+.fleck { display: inline-block; width: 58px; height: 25px; margin-right: 2px; vertical-align: middle; border-radius: 47% 53% 60% 40% / 58% 45% 55% 42%; background: radial-gradient(ellipse at 42% 45%, #7b4a22 0, #6b3d19 48%, #4f2a0e 82%, #42210a 100%); box-shadow: 0 0 0 1.5px rgba(96,54,20,.35), 0 0 7px rgba(96,54,20,.45); }
+.fleck.f1 { border-radius: 60% 40% 45% 55% / 45% 62% 38% 55%; transform: rotate(-4deg); } .fleck.f2 { border-radius: 38% 62% 52% 48% / 60% 40% 60% 40%; width: 54px; transform: rotate(3deg); } .fleck.f3 { border-radius: 55% 45% 38% 62% / 42% 55% 45% 58%; height: 28px; } .fleck.f4 { border-radius: 45% 55% 62% 38% / 55% 48% 52% 45%; transform: rotate(5deg); width: 56px; }
+/* Platz für fünf Spalten mit Millionen */
+.buero:has(.papier) { grid-template-columns: minmax(0, .72fr) minmax(0, 1.26fr) minmax(0, 1.58fr); }
+.papier.tplan table { font-size: 14px; } .papier.tplan td button { padding-inline: 2px; } .papier.tplan .tpein { min-width: 44px; }

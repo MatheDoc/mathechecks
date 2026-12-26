@@ -1,6 +1,6 @@
 # Kapitelplan Nachspielzeit (Finanzmathematik)
 
-Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, sowie „Die Eröffnung“, „Solange es läuft“, „Rente mit 34“ und „Das muss reichen“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
+Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, sowie „Die Eröffnung“, „Solange es läuft“, „Rente mit 34“, „Das muss reichen“ und „Kaffeeflecken“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -94,7 +94,7 @@ So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt sein
 
 Bedingungen für die Ziehung:
 
-- „Sehr gut“ höchstens 1 %, „brauchbar“ höchstens 5 % neben der Lösung. Ralles Wert muss mehr als 5 % danebenliegen, sonst neu ziehen; im Beispiel „Sehr gutes Jahr“ (4,1 %) ist das noch nicht der Fall.
+- „Sehr gut“ höchstens 1 %, „brauchbar“ höchstens 5 % neben der Lösung; in „Kaffeeflecken“ 0,2 % und 2 %, weil sich eine Restschuld genau angeben lässt. Ralles Wert muss mehr als 5 % danebenliegen, sonst neu ziehen; im Beispiel „Sehr gutes Jahr“ (4,1 %) ist das noch nicht der Fall.
 - Neujahr und Silvester liegen nur 2 bis 5 % auseinander: Wer nur den Zahltag verwechselt, bekommt „brauchbar“.
 - Die letzte Restschuld steht auf dem Kontoauszug, weil Formel und gerundeter Plan sonst um ein bis zwei Cent abweichen.
 
@@ -117,7 +117,7 @@ Bedingungen für die Ziehung:
 ## Werkzeuge
 
 - **Taschenrechner** aus dem Baustein, erweitert um `log` mit Basis (gebaut), weil die Plattform $\log_a(b)$ schreibt.
-- **Formelblatt** (gebaut für Zinseszinsformel, Rentenendwert, Rentenbarwert, Kapitalaufbau und -abbau, Annuitätenformel und $A = T_1 \cdot q^n$, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
+- **Formelblatt** (gebaut für Zinseszinsformel, Rentenendwert, Rentenbarwert, Kapitalaufbau und -abbau, Annuitätenformel, Restschuldformel und $A = T_1 \cdot q^n$, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
 - **Zeitstrahl** (gebaut, ab „Zwei Verträge“; „Das Handgeld“ kommt ohne aus): Die Zahlungen stehen schon da, man wählt den Stichtag und sieht, wie viele Jahre jede Zahlung wandert. Eintragen von Hand entfiel, damit die Bedienung einfach bleibt.
 - **Ratenleiste** (gebaut, Stufe 2): ein Punkt je Zahlung zu Neujahr oder Silvester; Antippen zeigt, wie viele Jahre sie bis zum Ende liegt.
 - **Tilgungsplan** (gebaut, Stufe 3): zeigt nur Werte, die man selbst gerechnet hat; Aufbau ebenfalls dort.
@@ -132,7 +132,8 @@ Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
 4. **Solange es läuft** (gebaut am 2026-12-26).
 5. **Rente mit 34** (gebaut am 2026-12-26).
 6. **Das muss reichen** (gebaut am 2026-12-26). Damit ist die Stufe Abpfiff vollständig.
-7. Die übrigen drei Kapitel von vorn.
+7. **Kaffeeflecken** (gebaut am 2026-12-26).
+8. Die übrigen zwei Kapitel von vorn.
 
 ## Offen
 
