@@ -451,7 +451,7 @@ Verworfen als Rahmen: Auftragsfertiger „Schicht“ (dem Autor zu schlicht), La
 - **Nachtschicht** (Angriffe abwehren): Du leitest die IT-Sicherheit eines Unternehmens; Angriffe laufen als Ketten (Mail kommt durch, jemand klickt, Schadcode läuft), Filter und Alarme sind unsichere Signale. Entscheidungen: an welcher Stelle der Kette das Budget einsetzen, welche Alarme untersuchen. Dem Autor gefällt die Grundidee (2026-12-20); ob mit Stochastik oder einem anderen Gebiet, ist offen. Zu lösen: Die Kasse kennt dort nur Schaden und Budget, keinen Verdienst.
 
 - **Velotec führen** (ökonomische Funktionen, ertragsgesetzliche Kostenfunktionen, Produktlebenszyklus, Marktgleichgewicht Vertiefung): als zweites Planspiel gebaut, siehe „Prototyp: Velotec führen“.
-- **Zeitraffer** (Finanzmathematik): Entscheidungen zu Sparplan, Kredit, Sondertilgung, dann laufen die Jahre sichtbar durch. Zurückgestellt: Die Finanzmathematik bleibt bei den Planspielen vorerst außen vor.
+- **Zeitraffer** (Finanzmathematik): Entscheidungen zu Sparplan, Kredit, Sondertilgung, dann laufen die Jahre sichtbar durch. Aufgegangen in „Nachspielzeit“ (`nachspielzeit-kapitelplan.md`, FHR-Niveau, zuerst) und „Nachtschalter“ (`nachtschalter-kapitelplan.md`, erhöhtes Niveau, zurückgestellt); Autor, 2026-12-26.
 - **Marktplatz live** (Marktgleichgewicht): Die Klasse spielt Anbieter und Nachfrager am eigenen Gerät, an der Tafel entsteht das Gleichgewicht. Mehrspieler, daher später.
 - **Kurvenflug** (Funktionen, Differentialrechnung): Parameter einer Funktion so einstellen, dass ihr Graph durch Tore führt; schwere Level sind Steckbriefaufgaben.
 
