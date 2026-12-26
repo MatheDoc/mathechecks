@@ -14,11 +14,11 @@
 //                                      data-raum="n" (Summe) oder "a,b,c" (je Auftrag) Schreibzeilen
 //   [data-ab-test="i,j,…"|"auto"]      Abschlusscheck (Indizes 0-basiert, je Blatt gewählt); auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261223-tabellen";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261223-tabellen";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261226-komma";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261226-komma";
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
-import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261223-tabellen";
+import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261226-komma";
 import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261226-rahmen";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";
 

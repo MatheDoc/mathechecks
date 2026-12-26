@@ -1,4 +1,4 @@
-import { themeTextColor } from "./plotly-defaults.js?v=20261223-tabellen";
+import { themeTextColor } from "./plotly-defaults.js?v=20261226-komma";
 
 const REGRESSION_TYPES = [
     {
@@ -405,7 +405,7 @@ export function buildPunktwolkeRegressionFigure({ scenario, showCurve = false })
                 size: 8,
                 opacity: 0.52,
             },
-            hovertemplate: "x = %{x:.2f}<br>y = %{y:.2f}<extra></extra>",
+            hovertemplate: "x = %{x:,.2f}<br>y = %{y:,.2f}<extra></extra>",
             cliponaxis: false,
         },
     ];

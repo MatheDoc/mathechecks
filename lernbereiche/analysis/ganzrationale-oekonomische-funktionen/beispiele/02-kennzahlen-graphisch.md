@@ -12,12 +12,12 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
     {"name":"p(x)", "term":"32", "beschreibung":"Preis-Absatz-Funktion", "color":"#ff7f0e"}
    ]'
    punkte='[
-     {"x":0,"y":32,"text":"Marktpreis 32 GE/ME"},
-     {"x":13,"y":416,"text":"maximaler Erlös 416 GE an der Kapazitätsgrenze 13 ME","label":"E<sub>max</sub>","label_seite":"unten"},
-     {"x":4,"y":104,"text":"Übergang vom degressiven zum progressiven Kostenwachstum bei 4 ME","label":"x<sub>w</sub>","label_seite":"oben"},
-     {"x":3.06,"y":0,"text":"Gewinnschwelle 3,06 ME","label":"x<sub>GS</sub>","label_seite":"links_unten"},
-     {"x":11.63,"y":0,"text":"Gewinngrenze 11,63 ME","label":"x<sub>GG</sub>","label_seite":"links_unten"},
-     {"x":8.16,"y":96.16,"text":"gewinnmaximale Menge 8,16 ME, maximaler Gewinn 96,16 GE","label":"Hochpunkt","label_seite":"unten"}
+     {"x":0,"y":32,"text":"Marktpreis 32 GE/ME"},
+     {"x":13,"y":416,"text":"maximaler Erlös 416 GE an der Kapazitätsgrenze 13 ME","label":"E<sub>max</sub>","label_seite":"unten"},
+     {"x":4,"y":104,"text":"Übergang vom degressiven zum progressiven Kostenwachstum bei 4 ME","label":"x<sub>w</sub>","label_seite":"oben"},
+     {"x":3.06,"y":0,"text":"Gewinnschwelle 3,06 ME","label":"x<sub>GS</sub>","label_seite":"links_unten"},
+     {"x":11.63,"y":0,"text":"Gewinngrenze 11,63 ME","label":"x<sub>GG</sub>","label_seite":"links_unten"},
+     {"x":8.16,"y":96.16,"text":"gewinnmaximale Menge 8,16 ME, maximaler Gewinn 96,16 GE","label":"Hochpunkt","label_seite":"unten"}
    ]'
    titel="Ökonomische Funktionen (Polypol)"
    xachse="Menge x in ME"
@@ -44,13 +44,13 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
     {"name":"p(x)", "term":"-8*x+108", "beschreibung":"Preis-Absatz-Funktion", "color":"#ff7f0e", "beschriftung_x":11.5, "beschriftung_seite":"oben"}
    ]'
    punkte='[
-     {"x":0,"y":108,"text":"Höchstpreis 108 GE/ME","label":"p<sub>H</sub>","label_seite":"rechts"},
-     {"x":13.5,"y":0,"text":"Sättigungsmenge 13,5 ME","label":"s<sub>m</sub>","label_seite":"oben"},
-     {"x":6.75,"y":364.5,"text":"erlösmaximale Menge 6,75 ME, maximaler Erlös 364,5 GE","label":"Hochpunkt","label_seite":"oben"},
-     {"x":4,"y":104,"text":"Übergang vom degressiven zum progressiven Kostenwachstum bei 4 ME","label":"x<sub>w</sub>","label_seite":"oben"},
-     {"x":0.63,"y":0,"text":"Gewinnschwelle 0,63 ME","label":"x<sub>GS</sub>","label_seite":"rechts_unten"},
-     {"x":10.27,"y":0,"text":"Gewinngrenze 10,27 ME","label":"x<sub>GG</sub>","label_seite":"links_unten"},
-     {"x":6,"y":240,"text":"gewinnmaximale Menge 6 ME, maximaler Gewinn 240 GE","label":"Hochpunkt","label_seite":"oben"}
+     {"x":0,"y":108,"text":"Höchstpreis 108 GE/ME","label":"p<sub>H</sub>","label_seite":"rechts"},
+     {"x":13.5,"y":0,"text":"Sättigungsmenge 13,5 ME","label":"s<sub>m</sub>","label_seite":"oben"},
+     {"x":6.75,"y":364.5,"text":"erlösmaximale Menge 6,75 ME, maximaler Erlös 364,5 GE","label":"Hochpunkt","label_seite":"oben"},
+     {"x":4,"y":104,"text":"Übergang vom degressiven zum progressiven Kostenwachstum bei 4 ME","label":"x<sub>w</sub>","label_seite":"oben"},
+     {"x":0.63,"y":0,"text":"Gewinnschwelle 0,63 ME","label":"x<sub>GS</sub>","label_seite":"rechts_unten"},
+     {"x":10.27,"y":0,"text":"Gewinngrenze 10,27 ME","label":"x<sub>GG</sub>","label_seite":"links_unten"},
+     {"x":6,"y":240,"text":"gewinnmaximale Menge 6 ME, maximaler Gewinn 240 GE","label":"Hochpunkt","label_seite":"oben"}
    ]'
    titel="Ökonomische Funktionen (Monopol)"
    xachse="Menge x in ME"

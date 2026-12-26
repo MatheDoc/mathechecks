@@ -15,7 +15,7 @@
  * No DOM access apart from theme colors, no Plotly call.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-tabellen";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261226-komma";
 import { zahlDe } from "../utils/zahlformat.js";
 
 const FARBE_NACHFRAGE = "#1f77b4";
@@ -230,7 +230,7 @@ export function buildAbschoepfungMarktFigure({
             mode: "lines",
             name: "p<sub>N</sub>(x)",
             line: { width: 2.5, color: FARBE_NACHFRAGE },
-            hovertemplate: `x = %{x:.2f} ${einheitX}<br>p<sub>N</sub>(x) = %{y:.2f} ${einheitP}<extra></extra>`,
+            hovertemplate: `x = %{x:,.2f} ${einheitX}<br>p<sub>N</sub>(x) = %{y:,.2f} ${einheitP}<extra></extra>`,
         },
         {
             x: xs,
@@ -239,7 +239,7 @@ export function buildAbschoepfungMarktFigure({
             mode: "lines",
             name: "p<sub>A</sub>(x)",
             line: { width: 2.5, color: FARBE_ANGEBOT },
-            hovertemplate: `x = %{x:.2f} ${einheitX}<br>p<sub>A</sub>(x) = %{y:.2f} ${einheitP}<extra></extra>`,
+            hovertemplate: `x = %{x:,.2f} ${einheitX}<br>p<sub>A</sub>(x) = %{y:,.2f} ${einheitP}<extra></extra>`,
         },
         {
             x: [x2],
@@ -249,7 +249,7 @@ export function buildAbschoepfungMarktFigure({
             showlegend: false,
             name: "Teilmarkt",
             marker: { color: themeTextColor(), size: 8, line: { color: "white", width: 1 } },
-            hovertemplate: `x<sub>2</sub> = %{x:.2f} ${einheitX}<br>p<sub>2</sub> = %{y:.2f} ${einheitP}<extra></extra>`,
+            hovertemplate: `x<sub>2</sub> = %{x:,.2f} ${einheitX}<br>p<sub>2</sub> = %{y:,.2f} ${einheitP}<extra></extra>`,
             cliponaxis: false,
         },
     ];
@@ -263,7 +263,6 @@ export function buildAbschoepfungMarktFigure({
 
     const layout = {
         ...titelLayout(titel),
-        separators: ",.",
         xaxis: {
             ...(xAchse ? { title: { text: xAchse } } : {}),
             range: [0, xMax],
@@ -314,7 +313,7 @@ export function buildAbschoepfungZielFigure({
             mode: "lines",
             name: "A(x<sub>2</sub>)",
             line: { width: 2.5, color: FARBE_ZIEL },
-            hovertemplate: `x<sub>2</sub> = %{x:.2f} ${einheitX}<br>A(x<sub>2</sub>) = %{y:.2f} ${einheitA}<extra></extra>`,
+            hovertemplate: `x<sub>2</sub> = %{x:,.2f} ${einheitX}<br>A(x<sub>2</sub>) = %{y:,.2f} ${einheitA}<extra></extra>`,
         },
         {
             x: [x2],
@@ -323,7 +322,7 @@ export function buildAbschoepfungZielFigure({
             mode: "markers",
             name: "aktuelles x<sub>2</sub>",
             marker: { color: textFarbe, size: 10, line: { color: "white", width: 1 } },
-            hovertemplate: `x<sub>2</sub> = %{x:.2f} ${einheitX}<br>A = %{y:.2f} ${einheitA}<extra></extra>`,
+            hovertemplate: `x<sub>2</sub> = %{x:,.2f} ${einheitX}<br>A = %{y:,.2f} ${einheitA}<extra></extra>`,
             cliponaxis: false,
         },
     ];
@@ -342,7 +341,7 @@ export function buildAbschoepfungZielFigure({
             mode: "markers",
             name: "Maximum",
             marker: { color: FARBE_MAXIMUM, size: 12, symbol: "diamond", line: { color: "white", width: 1 } },
-            hovertemplate: `Maximum<br>x<sub>2</sub> = %{x:.2f} ${einheitX}<br>A = %{y:.2f} ${einheitA}<extra></extra>`,
+            hovertemplate: `Maximum<br>x<sub>2</sub> = %{x:,.2f} ${einheitX}<br>A = %{y:,.2f} ${einheitA}<extra></extra>`,
             cliponaxis: false,
         });
         const fmt = (n) => zahlDe(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -361,7 +360,6 @@ export function buildAbschoepfungZielFigure({
 
     const layout = {
         ...titelLayout(titel),
-        separators: ",.",
         xaxis: {
             ...(xAchse ? { title: { text: xAchse } } : {}),
             range: [0, xG],

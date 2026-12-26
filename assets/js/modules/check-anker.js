@@ -1,6 +1,6 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
-import { initSkriptVisuals, refreshSkriptTables } from "./skript-visuals.js?v=20261223-tabellen";
+import { initSkriptVisuals, refreshSkriptTables } from "./skript-visuals.js?v=20261226-komma";
 import { modulUrl } from "./ui/modul-abschluss.js?v=20261226-warmup";
 
 const CHECK_ANKER_BEISPIEL_CACHE = new Map();

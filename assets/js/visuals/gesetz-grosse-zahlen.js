@@ -5,7 +5,7 @@
  * buildGgzFigure          – Verlaufslinien mehrerer Versuchsreihen + Wahrscheinlichkeit als Linie
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261223-tabellen";
+import { themeTextColor } from "./plotly-defaults.js?v=20261226-komma";
 
 export const GGZ_MAX_N = 10000;
 export const GGZ_MAX_REIHEN = 5;
@@ -78,7 +78,7 @@ export function buildGgzFigure({ reihen, p, treffer }) {
                 type: "log",
                 range: [0, Math.log10(nMax)],
                 tickvals: [1, 10, 100, 1000, 10000],
-                ticktext: ["1", "10", "100", "1000", "10000"],
+                ticktext: ["1", "10", "100", "1\u00a0000", "10\u00a0000"],
             },
             yaxis: {
                 title: `relative Häufigkeit „${treffer}“`,

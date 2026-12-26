@@ -122,6 +122,12 @@ Einstiegspunkt: `initSkriptVisuals(root)`.
 - Theme-Toggle löst `location.reload()` aus, damit Plotly-Farben neu berechnet werden.
 
 
+## Zahlen in Widgets
+
+- Text: `zahlText(wert, stellen)`; Formeln: `zahlFormel(wert, stellen)` (setzt `{,}` und `\,`); gerundete Ergebnisse: `gleichFormel(wert)` liefert `=` oder `\approx` dazu. Alle in `skript-visuals.js`, kein eigenes `toFixed(…).replace(…)`.
+- Geraden: `geradengleichung(m, b)` lässt Koeffizient 1 und „+ 0“ weg.
+- Diagramme: Komma, Tausendergruppen und ausgeschriebene Zahlen (50 000 statt 50k) setzt `plotlyRender()`; keine eigenen `separators`.
+
 ## Neues Widget anlegen
 
 1. HTML-Include in `_includes/widgets/widget-<name>.html` mit Standard-Markup (s. o.)

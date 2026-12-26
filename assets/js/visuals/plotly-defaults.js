@@ -12,6 +12,8 @@ export const PLOTLY_LAYOUT_DEFAULTS = {
     paper_bgcolor: "rgba(0,0,0,0)",
     plot_bgcolor: "rgba(0,0,0,0)",
     dragmode: false,
+    // Dezimalkomma, Tausendergruppen mit geschütztem Leerzeichen (wie utils/zahlformat.js)
+    separators: ",\u00a0",
 };
 
 /** Returns the current CSS --text color (adapts to dark/light theme). Optional: color of another element (e.g. paper). */
@@ -232,6 +234,8 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
         zeroline: true,
         zerolinecolor: zeroLineColor,
         zerolinewidth: 3,
+        separatethousands: true,
+        exponentformat: "none", // 50 000 statt 50k
     };
 
     const hoverLabelDefaults = {
@@ -264,8 +268,8 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
                 ...((layout.legend && layout.legend.font) || {}),
             },
         },
-        xaxis: { ...axisDefaults, hoverformat: ".2f", ...layout.xaxis },
-        yaxis: { ...axisDefaults, hoverformat: ".2f", ...layout.yaxis },
+        xaxis: { ...axisDefaults, hoverformat: ",.2f", ...layout.xaxis },
+        yaxis: { ...axisDefaults, hoverformat: ",.2f", ...layout.yaxis },
     };
 
     // Ensure title font inherits theme color

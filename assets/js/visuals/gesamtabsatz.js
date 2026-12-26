@@ -12,7 +12,7 @@
  * No DOM access apart from theme colors, no Plotly call.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-tabellen";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261226-komma";
 import { zahlDe } from "../utils/zahlformat.js";
 
 const FARBE_GRAPH = "#4363d8";
@@ -145,7 +145,7 @@ export function buildGesamtabsatzFigure({
             name: balkenName,
             marker: { color: FARBE_BALKEN_FILL, line: { color: FARBE_BALKEN, width: 1.5 } },
             customdata: werte.balken.map((b) => b.bis),
-            hovertemplate: `%{customdata}. ${zeiteinheit}: %{y:.2f} ${einheitFlaeche}<extra></extra>`,
+            hovertemplate: `%{customdata}. ${zeiteinheit}: %{y:,.2f} ${einheitFlaeche}<extra></extra>`,
         });
     }
 
@@ -158,7 +158,7 @@ export function buildGesamtabsatzFigure({
             mode: "lines",
             name: "Durchschnitt",
             line: { color: FARBE_SCHNITT, width: 2.5, dash: "dash" },
-            hovertemplate: `Durchschnitt: %{y:.2f} ${einheitY}<extra></extra>`,
+            hovertemplate: `Durchschnitt: %{y:,.2f} ${einheitY}<extra></extra>`,
         });
     }
 
@@ -169,12 +169,11 @@ export function buildGesamtabsatzFigure({
         mode: "lines",
         name: `${fname}(t)`,
         line: { width: 2.5, color: FARBE_GRAPH },
-        hovertemplate: `t = %{x:.2f}<br>${fname}(t) = %{y:.2f} ${einheitY}<extra></extra>`,
+        hovertemplate: `t = %{x:,.2f}<br>${fname}(t) = %{y:,.2f} ${einheitY}<extra></extra>`,
     });
 
     const layout = {
         ...titelLayout(titel),
-        separators: ",.",
         barmode: "overlay",
         xaxis: {
             ...(xAchse ? { title: { text: xAchse } } : {}),
@@ -231,7 +230,7 @@ export function buildKumuliertFigure({
             mode: "lines",
             name: `${name}(t)`,
             line: { width: 2.5, color: FARBE_GRAPH },
-            hovertemplate: `t = %{x:.2f}<br>${name}(t) = %{y:.2f} ${einheitFlaeche}<extra></extra>`,
+            hovertemplate: `t = %{x:,.2f}<br>${name}(t) = %{y:,.2f} ${einheitFlaeche}<extra></extra>`,
         },
         {
             // Differenz A(t2) − A(t1) als vertikale Strecke bei t = t2
@@ -253,7 +252,7 @@ export function buildKumuliertFigure({
             name: "Punkte",
             marker: { color: textFarbe, size: 8, line: { color: "white", width: 1 } },
             customdata: [`${name}(t\u2081)`, `${name}(t\u2082)`],
-            hovertemplate: `%{customdata} = %{y:.2f} ${einheitFlaeche}<extra></extra>`,
+            hovertemplate: `%{customdata} = %{y:,.2f} ${einheitFlaeche}<extra></extra>`,
             cliponaxis: false,
         },
     ];
@@ -287,7 +286,6 @@ export function buildKumuliertFigure({
 
     const layout = {
         ...titelLayout(titel),
-        separators: ",.",
         xaxis: {
             ...(xAchse ? { title: { text: xAchse } } : {}),
             range: [0, tmax],

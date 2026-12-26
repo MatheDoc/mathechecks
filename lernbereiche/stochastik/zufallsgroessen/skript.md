@@ -17,7 +17,7 @@ permalink: /lernbereiche/stochastik/zufallsgroessen/skript.html
 
 Die Abiturstufe plant für das Schulfest ein Glücksrad. Ein Spiel kostet 2&nbsp;€ Einsatz. Mit der Wahrscheinlichkeit $0{,}5$ landet der Zeiger auf einer Niete, mit $0{,}3$ auf einem Feld, das 2&nbsp;€ auszahlt, und mit $0{,}2$ auf einem Feld, das 5&nbsp;€ auszahlt. Wie viel gewinnt oder verliert man bei einem Spiel?
 
-Die Ergebnisse von Zufallsexperimenten sind im Allgemeinen keine Zahlen, sondern beliebige Elemente (beim Glücksrad z. B. „Niete“ oder „5-€-Feld“, beim Münzwurf „Kopf“ und „Zahl“). Von solchen Ergebnissen können Wahrscheinlichkeiten bestimmt werden, aber keine Kennzahlen wie ein Mittelwert (beim Münzwurf ist die Frage „Welches Ergebnis werfe ich im Durchschnitt?“ sinnlos). Dazu ist es nötig, dass wir den Ergebnissen Zahlen zuordnen.
+Die Ergebnisse von Zufallsexperimenten sind im Allgemeinen keine Zahlen, sondern beliebige Elemente (beim Glücksrad z. B. „Niete“ oder „5-€-Feld“, beim Münzwurf „Kopf“ und „Zahl“). Von solchen Ergebnissen können Wahrscheinlichkeiten bestimmt werden, aber keine Kennzahlen wie ein Mittelwert (beim Münzwurf ist die Frage „Welches Ergebnis werfe ich im Durchschnitt?“ sinnlos). Dazu ist es nötig, dass wir den Ergebnissen Zahlen zuordnen.
 
 Eine **Zufallsgröße** $X$ ordnet jedem Ergebnis eines Zufallsexperiments eine reelle Zahl zu. Beim Glücksrad interessiert die Spielenden ihr **Gewinn**, also Auszahlung minus Einsatz: Bei einer Niete ist der Gewinn $0 - 2 = -2$&nbsp;€, beim 2-€-Feld $2 - 2 = 0$&nbsp;€ und beim 5-€-Feld $5 - 2 = 3$&nbsp;€. Wir sprechen in der Regel direkt von den Werten einer Zufallsgröße $x_1, x_2, \ldots$ und ihren Wahrscheinlichkeiten $P(X=x_1)$, $P(X=x_2)$, $\ldots$. Diese **Wahrscheinlichkeitsverteilung** stellen wir häufig als Tabelle oder als Histogramm dar. Für den Gewinn $X_A$ bei diesem Rad (Variante A) gilt:
 
@@ -44,17 +44,17 @@ Die Abiturstufe überlegt sich für das Glücksrad eine zweite Variante B mit ei
 
 Soll die Wahrscheinlichkeitsverteilung einer Zufallsgröße aufgestellt werden, so benötigen wir
 
-1. die Wahrscheinlichkeiten des zugrunde liegenden Zufallsexperiments (z. B. in Form eines Baumdiagramms) und
+1. die Wahrscheinlichkeiten des zugrunde liegenden Zufallsexperiments (z. B. in Form eines Baumdiagramms) und
 2. eine weitere Information, die jedem Ergebnis eine reelle Zahl zuordnet.
 
 Im Baumdiagramm stehen am Ende jedes Pfades seine Wahrscheinlichkeit und der zugehörige Gewinn:
 
-{% include baumdiagramm-allgemein.html baum="S[0,2](S[0,2|0,04 · 18 €] S̅[0,8|0,16 · 0,50 €]) S̅[0,8](S[0,2|0,16 · 0,50 €] S̅[0,8|0,64 · −2 €])" %}
+{% include baumdiagramm-allgemein.html baum="S[0,2](S[0,2|0,04 · 18 €] S̅[0,8|0,16 · 0,50 €]) S̅[0,8](S[0,2|0,16 · 0,50 €] S̅[0,8|0,64 · −2 €])" %}
 
 Beim Aufstellen der Tabelle gehen wir in drei Schritten vor:
 
 - **Werte zuordnen:** Jeder Pfad bekommt den Wert der Zufallsgröße. Hier ist das der Gewinn, also Auszahlung minus Einsatz: $20 - 2 = 18$, $2{,}50 - 2 = 0{,}50$ und $0 - 2 = -2$.
-- **Pfadwahrscheinlichkeiten:** Die Wahrscheinlichkeiten entlang eines Pfades werden multipliziert (Pfadmultiplikationsregel), z. B. $0{,}2 \cdot 0{,}8 = 0{,}16$.
+- **Pfadwahrscheinlichkeiten:** Die Wahrscheinlichkeiten entlang eines Pfades werden multipliziert (Pfadmultiplikationsregel), z. B. $0{,}2 \cdot 0{,}8 = 0{,}16$.
 - **Gleiche Werte zusammenfassen:** „Genau ein Stern“ tritt auf zwei Pfaden auf ($S\overline{S}$ und $\overline{S}S$). In der Tabelle steht jeder Wert nur einmal, die Wahrscheinlichkeiten dieser Pfade werden addiert (Pfadadditionsregel): $0{,}16 + 0{,}16 = 0{,}32$.
 
 | $x_i$          | $-2$      | $0{,}5$   | $18$      |
@@ -219,7 +219,7 @@ Die Gleichung ist linear in $a$ und liefert $a = 15$. Bei zwei Sternen dürfen a
 Typische Fehler:
 
 - Das Vorzeichen der Bedingung: Nimmt die Stufe $0{,}60$&nbsp;€ ein, ist der Erwartungswert des Gewinns der Spielenden $-0{,}6$, nicht $+0{,}6$.
-- Die Unbekannte steckt oft in mehreren Werten. Ist z. B. der Einsatz $e$ gesucht, lauten die Gewinne $-e$, $2{,}5-e$ und $20-e$. Die Erwartungswertgleichung bleibt trotzdem eine lineare Gleichung mit einer Unbekannten. Ebenso bei einem Verkaufspreis $p$, wenn B-Ware für $0{,}7p$ verkauft wird.
+- Die Unbekannte steckt oft in mehreren Werten. Ist z. B. der Einsatz $e$ gesucht, lauten die Gewinne $-e$, $2{,}5-e$ und $20-e$. Die Erwartungswertgleichung bleibt trotzdem eine lineare Gleichung mit einer Unbekannten. Ebenso bei einem Verkaufspreis $p$, wenn B-Ware für $0{,}7p$ verkauft wird.
 
 {% include check-anker.html nummer="4" %}
 

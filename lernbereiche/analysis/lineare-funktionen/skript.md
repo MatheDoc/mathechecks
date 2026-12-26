@@ -56,7 +56,7 @@ Das Kennzeichen steckt schon in der Tabelle des Radwerks: Jede weitere Stunde ko
 Zum Vergleich ein Angebot, bei dem sich der Preis mit jeder Stunde verdoppelt: 1 €, 2 €, 4 €, 8 €, 16 €. Auch hier steckt eine Regel dahinter, aber die Änderung wird von Schritt zu Schritt größer. Der Graph ist keine Gerade, sondern eine Kurve, die immer steiler wird.
 
 {% include graph.html
-   funktionen='[{"name":"3 € je Stunde", "term":"3*x+4"},{"name":"Verdoppeln", "term":"2^x"}]'
+   funktionen='[{"name":"3 € je Stunde", "term":"3*x+4"},{"name":"Verdoppeln", "term":"2^x"}]'
    xachse="t in Stunden" yachse="Kosten in €"
    xmin=0 xmax=5 ymin=0 ymax=34
 %}
