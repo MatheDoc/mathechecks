@@ -5,7 +5,7 @@
 // Kein Fortschritt, keine XP. Einbindung und Datenschutz: videos/README.md
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
-import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261225-behauptung";
+import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261226-warmup";
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 

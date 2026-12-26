@@ -5,7 +5,7 @@
     const TARGET_SELECTOR = [
         '.check-card__runtime-task .answer-input:not(select)',
         '.check-card__runtime-task .answer-numopt-input',
-        '.cw-input',
+        '.cw-fields .answer-input',
     ].join(', ');
     // Freitextfelder: Wert an der Cursorposition einfügen statt den Inhalt zu ersetzen.
     const FREE_TEXT_SELECTOR = '.recall-input-slot, .fy-explain-input';

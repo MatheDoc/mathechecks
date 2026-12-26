@@ -15,12 +15,9 @@ Wird vollständig aus _data/warmup/<gebiet>/<lernbereich>/<NN>-<sammlung>.yml un
 Reihenfolge: Lernbereiche wie in _data/lernbereiche.yml, darin nach Check-Nummer.
 {% endcomment %}
 <div class="page-shell w-read">
-  <section class="cw-root">
-    <header class="cw-index-head">
-      <div><span class="cw-chip">Warm-Up pro Check</span> <span class="cw-proto">nicht verlinkt</span></div>
-      <h1>Geführter Einstieg in einen Check</h1>
-      <p class="cw-goal"><span class="cw-goal__text">Drei Phasen: <strong>Idee</strong> → <strong>Zuschauen</strong> (vorgerechnetes Beispiel) → <strong>Mitmachen</strong> (Fading nach Rechenmuster), danach weiter ins Training. Nirgends verlinkt.</span></p>
-    </header>
+  <section>
+    <h1>Alle Warm-Ups</h1>
+    <p>Drei Phasen: <strong>Idee</strong>, <strong>Zuschauen</strong> (vorgerechnetes Beispiel), <strong>Mitmachen</strong>. Danach geht es ins Training. Die Seite ist nirgends verlinkt.</p>
 
     <ul class="cw-index">
       {%- for lb in site.data.lernbereiche -%}

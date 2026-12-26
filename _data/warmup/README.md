@@ -132,7 +132,7 @@ Graph-Terme werden mit math.js ausgewertet (Dezimalpunkt, z. B. `0.5x^3-6x^2`).
 ### Fallstricke
 
 - **Handy (~360 px):**
-  - Auf dem Handy steht das Bild nicht neben den Schritten. Deshalb nicht auf seine Lage verweisen („rechts“, „links daneben“), sondern neutral formulieren: „im Bild“, „in der Übersicht“.
+  - Links stehen Einleitung und Bild, rechts die Schritte; auf dem Handy und auf halbem Bildschirm steht das Bild über den Schritten. Deshalb nicht auf seine Lage verweisen („rechts“, „links daneben“), sondern neutral formulieren: „im Bild“, „in der Übersicht“.
   - Lange Formeln abgesetzt (`$$…$$`), inline nur kurze Ausdrücke. Inline-Formeln brechen nicht um: Ist eine zu lang (ab etwa 20 Zeichen, vor allem in `danach` und `hinweis`), scrollt die ganze Karte seitlich. Keine schließende Klammer direkt hinter einer Formel (`($a$ und $b$)`), sie rutscht allein in die nächste Zeile.
   - Umformungen mit `align*` untereinander, **eine Zeile pro `=`**. Nicht zusätzlich mitten im Term umbrechen (keine Fortsetzungszeilen wie `&\quad+30x+48`): Abgesetzte Formeln dürfen horizontal scrollen, auch in den schmalen Lösungskästen (`danach`, etwa 190 px).
   - Keine `\text{…}`-Erklärungen in abgesetzten Formeln.
@@ -151,7 +151,7 @@ Graph-Terme werden mit math.js ausgewertet (Dezimalpunkt, z. B. `0.5x^3-6x^2`).
 - [ ] Prüfskript ohne Fehler, Warnungen geprüft
 - [ ] Alles bis zur letzten Karte durchspielbar, keine JS-Fehler; Check-Wechsel per `#check-<Nummer>` funktioniert
 - [ ] Jede Auswahl einmal falsch, jede Eingabe einmal falsch (Dezimalkomma, negative Zahlen); `zeige` an der richtigen Stelle
-- [ ] Keine MathJax-Fehler; Desktop (≥ 960 px) und Handy (360–390 px) ohne seitliches Scrollen; Hell- und Dunkelmodus
+- [ ] Keine MathJax-Fehler; Desktop, halber Bildschirm (etwa 590 px) und Handy (360–390 px) ohne seitliches Scrollen; Hell- und Dunkelmodus
 - [ ] Fachlich nachgerechnet, Begriffe wie im Skript
 
 **Playwright:** In verborgenen Tabs läuft kein `requestAnimationFrame`. Dann hängen Klicks, und Bildschirmfotos sind veraltet. Klicks dort mit `locator.dispatchEvent('click')` auslösen, Bildschirmfotos nur im sichtbaren Tab.
@@ -159,4 +159,4 @@ Graph-Terme werden mit math.js ausgewertet (Dezimalpunkt, z. B. `0.5x^3-6x^2`).
 
 ## Offene Punkte
 
-- **Handy:** Unter 960 px steht das Bild unter den Schritten; Änderungen sieht man beim Eintragen nicht sofort. Bei Listen (`liste`) erscheinen neu abgehakte Einträge deshalb zusätzlich im Schritt (`.cw-echo`); für Graph, Histogramm usw. gibt es das noch nicht.
+- **Handy:** Unter 700 px Kartenbreite steht das Bild über den Schritten und scrollt mit; Änderungen sieht man beim Eintragen nicht immer. Bei Listen (`liste`) erscheinen neu abgehakte Einträge deshalb zusätzlich im Schritt (`.cw-echo`); für Graph, Histogramm usw. gibt es das noch nicht.

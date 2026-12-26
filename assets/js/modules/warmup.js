@@ -16,9 +16,10 @@ import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=2026
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261221-blatt";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261226-warmup";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { zahlDe } from "../utils/zahlformat.js";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261226-feynman";
 
 
 const PHASES = [
@@ -76,9 +77,10 @@ async function typeset(node, retries = 20) {
 }
 
 // Kein automatisches Scrollen, wenn Inhalt erscheint (man liest gerade, was aufgedeckt wurde).
-// Stattdessen zeigt ein halbtransparenter Pfeil unten im Kartenkörper, dass es weiter unten weitergeht;
-// er verschwindet, sobald das Ende sichtbar ist. Antippen scrollt ein Stück weiter.
-function attachScrollHint(body) {
+// Stattdessen zeigt ein Pfeil über dem Kartenfuß, dass es weiter unten weitergeht; er verschwindet, sobald
+// das Ende sichtbar ist. Antippen scrollt ein Stück weiter. Breit scrollt der Kartenkörper, mit Leiste oben
+// (Handy, halber Bildschirm) die Seite (.mitte) unter dem stehenden Kartenfuß.
+function attachScrollHint(body, fuss) {
   const hint = el("div", "cw-scroll-hint");
   const button = el("button", "cw-scroll-hint__knopf", '<span aria-hidden="true">↓</span>');
   button.type = "button";
@@ -86,21 +88,27 @@ function attachScrollHint(body) {
   hint.appendChild(button);
   body.appendChild(hint);
 
+  const seite = body.closest(".mitte");
+  const seiteScrollt = () => Boolean(seite) && document.documentElement.classList.contains("leiste-oben");
   let frame = 0;
   const update = () => {
     frame = 0;
-    const rest = body.scrollHeight - body.scrollTop - body.clientHeight;
-    hint.classList.toggle("is-sichtbar", rest > 24);
+    const imKoerper = body.scrollHeight - body.scrollTop - body.clientHeight;
+    const hinterFuss = body.getBoundingClientRect().bottom - fuss.getBoundingClientRect().top;
+    hint.style.bottom = seiteScrollt() ? `${fuss.offsetHeight}px` : "";
+    hint.classList.toggle("is-sichtbar", Math.max(imKoerper, hinterFuss) > 40);
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(update);
   };
   body.addEventListener("scroll", schedule, { passive: true });
+  seite?.addEventListener("scroll", schedule, { passive: true });
   new ResizeObserver(schedule).observe(body);
   new MutationObserver(schedule).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
   button.addEventListener("click", () => {
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    body.scrollBy({ top: Math.round(body.clientHeight * 0.7), behavior: reduce ? "auto" : "smooth" });
+    const scroller = seiteScrollt() ? seite : body;
+    scroller.scrollBy({ top: Math.round(scroller.clientHeight * 0.6), behavior: reduce ? "auto" : "smooth" });
   });
   schedule();
 }
@@ -706,7 +714,7 @@ function createFlowVisual(spec) {
     });
     const marks = state.nur === "matrix" ? [] : state.markiere;
     if (marks.length) {
-      const accent = getComputedStyle(node).getPropertyValue("--cw-accent").trim() || "#e17a13";
+      const accent = getComputedStyle(node).getPropertyValue("--accent").trim();
       const hit = new Set(marks.map(([s, i, j]) => key(s, i, j)));
       // Der Builder legt Linien und Beschriftungen in der Reihenfolge der Pfeile an: erst Stufe 1, dann Stufe 2.
       const order = [...kanten[0].map(([i, j]) => key(1, i, j)), ...kanten[1].map(([i, j]) => key(2, i, j))];
@@ -982,7 +990,7 @@ function feedbackNode() {
 }
 
 function showFeedback(node, html, tone = "neutral") {
-  node.className = `cw-feedback cw-feedback--${tone}`;
+  node.className = `cw-text cw-feedback cw-feedback--${tone}`;
   node.innerHTML = html;
   node.hidden = false;
   typeset(node);
@@ -990,7 +998,7 @@ function showFeedback(node, html, tone = "neutral") {
 
 function buildTextStep(step, ctx) {
   const { node, body } = stepShell(step);
-  body.appendChild(el("div", "cw-step__text", step.text || ""));
+  body.appendChild(el("div", "cw-text", step.text || ""));
   queueMicrotask(() => ctx.complete());
   return node;
 }
@@ -1004,7 +1012,7 @@ function buildRevealStep(step, ctx) {
   box.setAttribute("role", "button");
   const hinweis = step.knopf || "antippen zum Aufdecken";
   box.setAttribute("aria-label", hinweis);
-  const content = el("div", "cw-step__text cw-step__reveal", step.text || "");
+  const content = el("div", "cw-text cw-step__reveal", step.text || "");
   content.setAttribute("aria-hidden", "true");
   box.append(content, el("span", "cw-verdeckt__hinweis", hinweis));
   let open = false;
@@ -1031,7 +1039,7 @@ function buildRevealStep(step, ctx) {
 
 function buildChoiceStep(step, ctx) {
   const { node, body } = stepShell(step);
-  const list = el("div", "cw-options");
+  const list = el("div", "antworten");
   const feedback = feedbackNode();
   const correctIndex = Number(step.korrekt);
   const options = step.optionen || [];
@@ -1040,19 +1048,22 @@ function buildChoiceStep(step, ctx) {
     : shuffle(options.map((_, index) => index));
   let wrongCount = 0;
   const buttons = order.map((index) => {
-    const button = el("button", "cw-option");
-    button.appendChild(el("span", "cw-option__text", options[index]));
+    const button = el("button", "antwort");
+    button.appendChild(el("span", "antwort__text", options[index]));
     button.type = "button";
     button.addEventListener("click", () => {
       if (index === correctIndex) {
-        button.classList.add("is-correct");
-        buttons.forEach((b) => { b.disabled = true; });
+        button.classList.add("antwort--richtig");
+        buttons.forEach((b) => {
+          if (!b.disabled && b !== button) b.classList.add("antwort--blass");
+          b.disabled = true;
+        });
         feedback.hidden = true;
         ctx.complete({ attempts: wrongCount + 1, revealed: false });
         return;
       }
       wrongCount += 1;
-      button.classList.add("is-wrong");
+      button.classList.add("antwort--falsch");
       button.disabled = true;
       showFeedback(feedback, step.hinweis || "Noch nicht – probier eine andere Antwort.", "wrong");
     });
@@ -1073,14 +1084,17 @@ function buildInputStep(step, ctx) {
   const { node, body } = stepShell(step);
   const fieldsWrap = el("div", step.layout === "zeile" ? "cw-fields cw-fields--zeile feld-bereich" : "cw-fields feld-bereich");
   const feedback = feedbackNode();
-  const actions = el("div", "cw-step__actions");
+  const eingabe = el("div", "cw-eingabe");
   const checkButton = el("button", "knopf", "Prüfen");
   checkButton.type = "button";
-  actions.append(checkButton);
+  eingabe.append(fieldsWrap, checkButton);
 
   let attempts = 0;
   let revealedAny = false;
   let finished = false;
+  // Lange Lösungen (Geldbeträge) sollen ganz ins Feld passen; alle Felder eines Schritts sind gleich breit.
+  const laenge = Math.max(0, ...(step.felder || []).map((field) => String(field.loesung).length));
+  if (laenge > 5) fieldsWrap.style.setProperty("--feld-breite", `${54 + laenge * 11}px`);
   const hasNegative = (step.felder || []).some((field) => Number(field.loesung) < 0);
 
   const fields = (step.felder || []).map((field) => {
@@ -1146,7 +1160,8 @@ function buildInputStep(step, ctx) {
     if (finished || !fields.every((field) => field.done)) return;
     finished = true;
     feedback.hidden = true;
-    checkButton.disabled = true;
+    // „Prüfen“ hat ausgedient; an seine Stelle rückt der nächste Schritt
+    checkButton.remove();
     ctx.complete({ attempts: Math.max(attempts, 1), revealed: revealedAny });
   }
 
@@ -1186,7 +1201,7 @@ function buildInputStep(step, ctx) {
   }
 
   checkButton.addEventListener("click", check);
-  body.append(fieldsWrap, actions, feedback);
+  body.append(eingabe, feedback);
   if (window.matchMedia?.("(pointer: fine)").matches) {
     queueMicrotask(() => fields[0]?.input.focus({ preventScroll: true }));
   }
@@ -1263,7 +1278,27 @@ function buildMatchStep(step, ctx) {
     }, 650);
   }
 
+  stapleBeiEnge(grid);
   return node;
+}
+
+// Beide Spalten nebeneinander, damit man Paare ohne Scrollen sieht. Passt eine Formel nicht oder wird eine Karte
+// sehr hoch, stehen die Spalten untereinander.
+function stapleBeiEnge(grid) {
+  let breite = 0;
+  const messen = () => {
+    if (!grid.isConnected || !grid.clientWidth) return;
+    grid.classList.remove("cw-match--gestapelt");
+    const items = Array.from(grid.querySelectorAll(".cw-match__item"));
+    const eng = items.some((item) => item.scrollWidth > item.clientWidth + 1 || item.offsetHeight > 112);
+    grid.classList.toggle("cw-match--gestapelt", eng);
+  };
+  new ResizeObserver(() => {
+    if (grid.clientWidth === breite) return;
+    breite = grid.clientWidth;
+    messen();
+  }).observe(grid);
+  grid.addEventListener("formeln-gesetzt", messen);
 }
 
 function buildMarkStep(step, ctx) {
@@ -1349,24 +1384,26 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
   const page = el("section", `cw-page cw-page--${phase.key}`);
   page.dataset.index = String(pageIndex);
 
-  if (card.titel) {
-    const head = el("header", "cw-page__head");
-    head.appendChild(el("h2", "cw-page__title", card.titel));
-    page.appendChild(head);
-  }
-  if (card.text) page.appendChild(el("div", "cw-page__intro", card.text));
+  // Der Titel steht im Kartenkopf (renderPlayer hängt ihn ein) und wechselt mit der Seite
+  const titel = el("h2", "check-card__stand cw-titel", card.titel || "");
+  titel.hidden = true;
 
+  // Links Einleitung und Bild (bleiben stehen), rechts die Schritte; schmal alles untereinander
   const visual = createVisual(card.visual);
-  const layout = el("div", `cw-page__layout${visual ? " has-visual" : ""}`);
-  const steps = el("ol", "cw-steps");
-  layout.appendChild(steps);
   const isList = visual?.kind === "liste";
+  const links = el("div", "cw-page__links");
+  if (card.text) links.appendChild(el("div", "cw-text cw-page__intro", card.text));
   if (visual) {
     const visualCol = el("div", "cw-page__visual");
     visualCol.appendChild(visual.node);
-    layout.appendChild(visualCol);
+    links.appendChild(visualCol);
   }
-  page.appendChild(layout);
+  const rechts = el("div", "cw-page__rechts");
+  const steps = el("ol", "cw-steps");
+  rechts.appendChild(steps);
+  if (links.childElementCount) page.appendChild(links);
+  page.appendChild(rechts);
+  if (links.childElementCount) haltDieLinkeSpalte(page, links);
 
   const stepSpecs = card.schritte || [];
   let current = 0;
@@ -1377,7 +1414,7 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
   function renderNextStep() {
     if (current >= stepSpecs.length) {
       complete = true;
-      onComplete(page);
+      onComplete();
       return;
     }
     const spec = stepSpecs[current];
@@ -1410,7 +1447,7 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
           renderNextStep();
         };
         if (spec.danach) {
-          const after = el("div", "cw-after", spec.danach);
+          const after = el("div", "cw-text cw-after", spec.danach);
           stepNode.querySelector(".cw-step__body").appendChild(after);
           typeset(after).then(finishStep);
           return;
@@ -1424,19 +1461,25 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
     steps.appendChild(stepNode);
     // vorher: Bildänderung, sobald der Schritt erscheint (zeige: sobald er erledigt ist)
     if (spec.vorher) applyVisual(spec.vorher);
-    typeset(stepNode);
+    typeset(stepNode).then(() => stepNode.querySelector(".cw-match")?.dispatchEvent(new Event("formeln-gesetzt")));
   }
 
   let started = false;
   return {
     node: page,
+    titel,
+    ende: rechts,
     phase: phase.key,
     isComplete: () => complete,
     show() {
       page.hidden = false;
+      titel.hidden = false;
       if (!started) {
         started = true;
-        typeset(page).then(() => {
+        // Bis die Formeln gesetzt sind, bleibt der Text unsichtbar: kein Aufblitzen von LaTeX
+        [page, titel].forEach((node) => node.classList.add("cw-setzt-formeln"));
+        Promise.all([typeset(page), typeset(titel)]).then(() => {
+          [page, titel].forEach((node) => node.classList.remove("cw-setzt-formeln"));
           visual?.render();
           renderNextStep();
         });
@@ -1446,12 +1489,9 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
     },
     hide() {
       page.hidden = true;
+      titel.hidden = true;
     },
   };
-}
-
-function buildCardHeader() {
-  return el("div", "check-card__header");
 }
 
 // Phasen im Kartenkopf: erledigt, aktiv, offen; die Unterstreichung der aktiven Phase zeigt den Anteil ihrer Karten.
@@ -1470,8 +1510,8 @@ function renderPhaseBar(verlaufNode, pages, activeIndex) {
 
 function buildFinish(data) {
   const finish = el("div", "cw-finish");
-  finish.appendChild(el("span", "cw-finish__kicker", "Das Wichtigste"));
-  finish.appendChild(el("div", "cw-finish__text", data.abschluss || "<p>Weiter geht es mit echten Trainingsaufgaben.</p>"));
+  finish.appendChild(el("strong", "cw-finish__titel", "Das Wichtigste"));
+  finish.appendChild(el("div", "cw-text", data.abschluss || "<p>Weiter geht es mit echten Trainingsaufgaben.</p>"));
   return finish;
 }
 
@@ -1480,11 +1520,9 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
   root.innerHTML = "";
   root.classList.add("cw-player");
 
-  const card = el("article", "check-card check-card--warmup cw-card");
+  const card = el("article", "check-card check-card--warmup");
   const phases = createKopfVerlauf("Ablauf");
-  const body = el("div", "check-card__body cw-body");
-  const stage = el("div", "cw-stage");
-  stage.appendChild(card);
+  const body = el("div", "check-card__body");
 
   // Navigation als Fußzeile der Karte (nicht darunter): mehr Höhe, gleiches Kartenmaß wie die anderen Module
   const nav = el("nav", "check-card__fuss");
@@ -1493,8 +1531,8 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
   backButton.type = "button";
   const nextButton = el("button", "knopf knopf--haupt", "Weiter <span aria-hidden=\"true\">→</span>");
   nextButton.type = "button";
-  nav.append(backButton, el("span", "cw-nav__spacer"), nextButton);
-  const header = buildCardHeader();
+  nav.append(backButton, el("span", "check-card__fuss-status"), nextButton);
+  const header = el("div", "check-card__header");
   // Rechts im Kopf wie in den anderen Modulen: Phasen und Warm-Up-Quote (nur mit Konto)
   const rateBadge = el("span", "check-card__rate-badge", "–");
   rateBadge.setAttribute("aria-label", "Warm-Up-Quote");
@@ -1510,7 +1548,7 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
     if (res.ok) setRate(extractWarmupProficiencyRate(res.data, data.check_id));
   });
   card.append(header, body, nav);
-  root.append(stage);
+  root.append(card);
 
   let active = 0;
   const cards = data.karten || [];
@@ -1574,11 +1612,11 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
           });
         }
       },
-      onComplete: (pageNode) => {
+      onComplete: () => {
         if (index === cards.length - 1) {
           recordCompletion();
           const finish = buildFinish(data);
-          pageNode.appendChild(finish);
+          pages[index].ende.appendChild(finish);
           typeset(finish);
         }
         if (index === active) syncNav();
@@ -1587,9 +1625,10 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
   );
   pages.forEach((page) => {
     page.hide();
+    header.insertBefore(page.titel, headerActions);
     body.appendChild(page.node);
   });
-  attachScrollHint(body);
+  attachScrollHint(body, nav);
 
   function syncNav() {
     const isLast = active === pages.length - 1;
@@ -1678,7 +1717,7 @@ export async function initWarmupModule({ root, lernbereich, preferredCheckId = "
   // beim Wechseln seinen Stand.
   const entryById = new Map(entries.map((entry) => [entry.check_id, entry]));
   const sections = entries.map((entry) => {
-    const section = el("section", "check-viewport-item cw-stage-item");
+    const section = el("section", "check-viewport-item check-viewport-item--scroll-card");
     section.id = anchorIdFor(entry);
     section.dataset.checkId = entry.check_id;
     return section;

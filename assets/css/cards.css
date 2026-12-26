@@ -744,10 +744,6 @@ html.light .check-card[data-session-scope="outside"] {
     align-items: stretch;
 }
 
-.check-stage > .cw-stage-item {
-    display: block;
-}
-
 html:not(.leiste-oben) .mod-main:has(.check-stage) {
     display: flex;
     flex-direction: column;
@@ -794,4 +790,109 @@ html.leiste-oben .check-stage .check-card__fuss {
 
 html.leiste-oben .check-stage .vid-frame {
     height: min(68dvh, 620px);
+}
+
+/* ─── Antwortknöpfe (Test, Warm-Up) ───────────────────────── */
+
+.antworten {
+    display: grid;
+    gap: 11px;
+}
+
+.antwort {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
+    box-shadow: 0 3px 0 var(--border);
+    color: var(--text);
+    font: inherit;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 120ms, background-color 120ms, box-shadow 120ms;
+}
+
+@media (hover: hover) {
+    .antwort:not(:disabled):hover {
+        border-color: var(--accent);
+    }
+}
+
+.antwort:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: 2px;
+}
+
+.antwort.is-gewaehlt:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 3px 0 var(--accent);
+}
+
+.antwort:disabled {
+    cursor: default;
+}
+
+/* Nicht umbrechbare Formeln scrollen in der Antwort */
+.antwort__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.antwort--richtig {
+    border-color: var(--green);
+    background: color-mix(in srgb, var(--green) 11%, var(--panel-solid));
+    box-shadow: 0 3px 0 var(--green);
+}
+
+.antwort--falsch {
+    border-color: var(--rose);
+    background: color-mix(in srgb, var(--rose) 9%, var(--panel-solid));
+    box-shadow: 0 3px 0 var(--rose);
+}
+
+.antwort--blass {
+    color: var(--text-dim);
+}
+
+/* Zeichen an der Ecke wie im Training: richtig und falsch hängen nicht nur an der Farbe */
+:is(.antwort--richtig, .antwort--falsch)::after {
+    content: "✓";
+    position: absolute;
+    top: -9px;
+    right: -7px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--panel-solid);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.antwort--falsch::after {
+    content: "✕";
+    background: var(--rose);
+}
+
+@media (max-width: 480px) {
+    .antwort {
+        min-height: 50px;
+        padding: 9px 14px;
+        font-size: 1rem;
+    }
 }

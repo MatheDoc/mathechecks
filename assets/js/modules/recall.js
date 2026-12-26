@@ -7,7 +7,7 @@ import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluatio
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
+import { zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261226-warmup";
 
 const RECALL_STATE_PREFIX = "recall-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

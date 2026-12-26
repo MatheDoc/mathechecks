@@ -3,7 +3,7 @@ import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProfici
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
-import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261226-warmup";
 
 const TEST_STATE_PREFIX = "test-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -199,7 +199,7 @@ function renderCard(check) {
             </div>
             <div class="test-lauf" data-test-stage="run" hidden>
               <p class="lern-frage" data-test-question tabindex="-1"></p>
-              <div class="test-antworten" data-test-answers role="radiogroup" aria-label="Antworten"></div>
+              <div class="antworten" data-test-answers role="radiogroup" aria-label="Antworten"></div>
               <p class="test-feedback" data-test-feedback aria-live="polite"></p>
             </div>
             <div data-test-stage="summary" hidden>
@@ -306,7 +306,7 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
         summary: "Neuer Durchlauf",
       };
       mainBtn.textContent = labels[mode] || "Start";
-      mainBtn.disabled = mode === "frage" && !answersEl?.querySelector(".test-answer.is-gewaehlt");
+      mainBtn.disabled = mode === "frage" && !answersEl?.querySelector(".antwort.is-gewaehlt");
     }
 
     function renderVerlauf() {
@@ -347,8 +347,8 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
           .map((originalIndex) => {
             const answerText = entry.question.antworten[originalIndex];
             return `
-            <button class="test-answer" type="button" role="radio" aria-checked="false" data-test-answer data-original-index="${originalIndex}">
-              <span class="test-answer__text">${escapeHtml(answerText)}</span>
+            <button class="antwort" type="button" role="radio" aria-checked="false" data-test-answer data-original-index="${originalIndex}">
+              <span class="antwort__text">${escapeHtml(answerText)}</span>
             </button>
           `;
           })
@@ -383,7 +383,7 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
 
     function evaluateAnswer() {
       const entry = run[runIndex];
-      const button = answersEl?.querySelector(".test-answer.is-gewaehlt");
+      const button = answersEl?.querySelector(".antwort.is-gewaehlt");
       if (!entry || !button || mode !== "frage") return;
       answersEl.dataset.locked = "1";
 
@@ -412,11 +412,11 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
         answerBtn.disabled = true;
         const originalIndex = Number(answerBtn.dataset.originalIndex);
         if (originalIndex === 0) {
-          answerBtn.classList.add("test-answer--correct");
+          answerBtn.classList.add("antwort--richtig");
         } else if (answerBtn === button) {
-          answerBtn.classList.add("test-answer--wrong");
+          answerBtn.classList.add("antwort--falsch");
         } else {
-          answerBtn.classList.add("test-answer--muted");
+          answerBtn.classList.add("antwort--blass");
         }
       });
 
