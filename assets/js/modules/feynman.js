@@ -10,11 +10,10 @@ import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabas
 import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261223-komma";
 import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261223-tabellen";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
-import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
+import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261221-blatt";
-import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
+import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
@@ -828,10 +827,8 @@ Halte dich kurz.
 
 function renderCard(entry, aiAccess = null) {
   const check = entry?.check || entry;
-  const titel = check.Schlagwort || `Check ${check.Nummer}`;
   const checkId = getCheckId(check);
   const cardAnchorId = getCheckCardAnchorId(checkId);
-  const checkNummer = formatCheckNumber(check?.Nummer);
   const evaluationBlocked = isAiEvaluationBlocked(aiAccess);
   const feynmanTaskMarkup = entry.variante === "behauptung"
     ? renderBehauptungenMarkup(entry, cardAnchorId)
@@ -844,14 +841,6 @@ function renderCard(entry, aiAccess = null) {
   )}" data-task-index="${Number(entry?.taskIndex) || 0}">
       <article class="check-card check-card--feynman" data-fy-card>
         <div class="check-card__header">
-          ${renderCheckMetaRowMarkup({
-    numberText: checkNummer,
-    titleText: titel,
-    prefix: "Feynman",
-    tone: "feynman",
-    rowClass: "check-card__header-left",
-    titleTag: "span",
-  })}
           <div class="check-card__header-actions">
             ${renderRateBadgeMarkup("Feynman-Quote")}
           </div>
@@ -871,23 +860,6 @@ function renderCard(entry, aiAccess = null) {
       </article>
     </section>
   `;
-}
-
-function renderJumpNav(navNode, checks, activeCheckId) {
-  if (!navNode) return;
-
-  navNode.innerHTML = checks
-    .map((check) => {
-      const checkId = getCheckId(check);
-      const nummer = Number.isFinite(Number(check?.Nummer)) ? Number(check.Nummer) : "";
-      const label = `${nummer}. ${check.Schlagwort || "Check"}`;
-      const href = `#${getCheckCardAnchorId(checkId)}`;
-      const activeClass = checkId === activeCheckId ? " active" : "";
-      return `<a class="check-jump-tab${activeClass}" href="${escapeHtml(href)}" data-check-id="${escapeHtml(checkId)}">${escapeHtml(label)}</a>`;
-    })
-    .join("");
-
-  enhanceCheckJumpNav(navNode);
 }
 
 // Ablauf einer Karte: erklären → KI-Auswertung → nachbessern oder auflösen → Abschluss.
@@ -1270,7 +1242,6 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
 
   const byId = new Map(checks.map((check) => [getCheckId(check), check]));
   const state = loadFeynmanState(lernbereich);
-  const navNode = document.getElementById("feynman-jump-nav");
   const hasPreferred = typeof preferredCheckId === "string" && preferredCheckId.trim() !== "";
 
   const preferredSelected = hasPreferred ? byId.get(preferredCheckId.trim()) : null;
@@ -1279,7 +1250,6 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
   state.selectedCheckId = selectedCheckId;
   saveFeynmanState(lernbereich, state);
 
-  renderJumpNav(navNode, checks, selectedCheckId);
   const cardEntries = await buildFeynmanCardEntries(checks);
   const aiAccess = await resolveAiEvaluationAccess("feynman_evaluate");
 
@@ -1287,7 +1257,6 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
   hydrateFeynmanTaskVisuals(root, cardEntries);
   initCheckStage({
     root,
-    navNode,
     sections: root.querySelectorAll("[data-fy-check-viewport][data-check-id]"),
     checks,
     preferredCheckId: preferredSelected ? selectedCheckId : "",

@@ -242,7 +242,7 @@
         const picker = byId('calculatorModePicker');
         if (!picker) return;
         picker.dataset.mode = mode;
-        byId('calculatorModeIcon').className = `topbar-picker__icon fa-solid ${icon}`;
+        byId('calculatorModeIcon').className = `rechner-wahl__icon fa-solid ${icon}`;
         byId('calculatorModeLabel').textContent = label;
         byId('calculatorModeTrigger').setAttribute('aria-label', `Eingabehilfe wählen (aktuell: ${label})`);
         picker.querySelectorAll('[data-calculator-mode]').forEach((item) => {

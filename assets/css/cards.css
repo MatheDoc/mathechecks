@@ -120,6 +120,12 @@
     background: color-mix(in srgb, var(--dcc-accent) 28%, transparent);
 }
 
+/* Aufgabe im Training; daneben die Aufgabenwahl */
+.check-card__art {
+    color: var(--text);
+    font-weight: 650;
+}
+
 .check-card__header-actions {
     display: flex;
     align-items: center;
@@ -537,32 +543,10 @@ html.light .check-card[data-session-scope="outside"] {
 }
 
 .check-viewport-item {
-    min-height: var(--check-stage-height, calc(100dvh - 132px));
     display: flex;
-    align-items: flex-start;
     justify-content: center;
     width: 100%;
-    max-height: var(--check-stage-height, calc(100dvh - 132px));
-    padding: var(--check-container-pad-y) 0;
     box-sizing: border-box;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-gutter: stable;
-    scroll-margin-top: calc(var(--module-sticky-top) + 56px);
-}
-
-.check-viewport-item>.check-card {
-    margin: 0;
-    width: 100%;
-}
-
-.check-viewport-item--scroll-card {
-    overflow: visible;
-}
-
-.check-viewport-item--narrow {
-    max-width: 920px;
-    margin-inline: auto;
 }
 
 .check-viewport-item--scroll-card>.check-card {
@@ -668,20 +652,20 @@ html.light .check-card[data-session-scope="outside"] {
     overscroll-behavior: auto;
 }
 
-/* Bühne (ui/check-stage.js): ein Check zur Zeit, feste Kartenhöhe, Scrollen nur in der Karte. */
+/* Bühne (ui/check-stage.js): ein Check zur Zeit. Neben der Leiste füllt die Karte den Bildschirm und scrollt selbst;
+   liegt die Leiste oben (Handy, halbes und hochkantes Tablet), wächst die Karte mit dem Inhalt und die Seite scrollt. */
 .mod-content:has(.check-stage) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
     min-height: 0;
     padding-bottom: 0;
 }
 
-/* Abstand der Karte zum Rand ringsum gleich (--stage-gap): seitlich statt des Seitenrands, und kein
-   freigehaltener Scrollbalken der Seite (es scrollt nur die Karte) */
-.mod-main:has(.check-stage) {
-    scrollbar-gutter: auto;
-}
-
 .page-shell.w-work:has(.check-stage) {
-    padding-inline: var(--stage-gap, 12px);
+    width: 100%;
+    box-sizing: border-box;
+    padding-inline: var(--seitenrand);
 }
 
 .check-stage > .check-viewport-item[hidden] {
@@ -689,12 +673,7 @@ html.light .check-card[data-session-scope="outside"] {
 }
 
 .check-stage > .check-viewport-item {
-    height: var(--check-stage-height, calc(100dvh - 132px));
-    min-height: 0;
-    max-height: none;
-    padding: var(--stage-gap, 12px) 0 calc(var(--stage-actions-h, 0px) + var(--stage-gap, 12px));
-    overflow: hidden;
-    scrollbar-gutter: auto;
+    padding-bottom: var(--seitenrand);
     align-items: stretch;
 }
 
@@ -702,7 +681,37 @@ html.light .check-card[data-session-scope="outside"] {
     display: block;
 }
 
-.check-stage > .check-viewport-item--scroll-card > .check-card {
+html:not(.leiste-oben) .mod-main:has(.check-stage) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Die Karte misst sich an der Resthöhe unter dem Modulkopf (100cqh) */
+html:not(.leiste-oben) .mod-content:has(.check-stage) {
+    container: buehne / size;
+}
+
+html:not(.leiste-oben) .check-stage > .check-viewport-item {
+    height: 100cqh;
+    overflow: hidden;
+}
+
+html:not(.leiste-oben) .check-stage > .check-viewport-item--scroll-card > .check-card {
     height: 100%;
     max-height: 100%;
+}
+
+html.leiste-oben .check-stage .check-card {
+    height: auto;
+    max-height: none;
+    min-height: min(62dvh, 560px);
+}
+
+html.leiste-oben .check-stage .check-card__body {
+    overflow: visible;
+}
+
+html.leiste-oben .check-stage .vid-frame {
+    height: min(68dvh, 620px);
 }

@@ -3,9 +3,7 @@
    ══════════════════════════════════════════════════════════════ */
 
 /* ── Canvas ──
-   Liegt im Stacking-Context von .shell, bewusst UNTER den sticky-Headern
-   (Jump-Nav 35, Tab-Nav 45, Sidebar 60, Topbar 70), aber über dem Inhalt.
-   So verschwinden Anmerkungen beim Scrollen hinter den Headern statt darüber. */
+   Über dem Inhalt, unter Leiste und Werkzeugen (rahmen.css). */
 #pen-canvas {
   position: fixed;
   inset: 0;
@@ -23,23 +21,6 @@
   height: 100%;
   pointer-events: none;
   touch-action: none;
-}
-
-/* ── Toolbar ── */
-#pen-toolbar {
-  position: fixed;
-  right: calc(14px + var(--calculator-dock-offset, 0px));
-  /* unterhalb Topbar + optionaler Check-Nav (im Vollbild alle 0) */
-  top: calc(
-    var(--module-top-row-h, var(--sticky-topbar-h, 72px))
-    + var(--module-check-nav-h, 0px)
-    + 24px
-  );
-  z-index: 210;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
 }
 
 /* ── Basis-Button ── */
@@ -80,75 +61,9 @@
   pointer-events: none;
 }
 
-#pen-btn-toggle svg { width: 22px; height: 22px; }
-
 #pen-btn-undo svg,
 #pen-btn-delete-sel svg,
 #pen-btn-clear svg { width: 17px; height: 17px; }
-
-/* ── Toggle + Vollbild (immer sichtbar) ── */
-#pen-btn-toggle,
-#pen-toolbar .pen-fullscreen-btn {
-  width: 44px;
-  height: 44px;
-  font-size: 18px;
-  background: color-mix(in srgb, var(--surface) 80%, var(--panel-solid));
-}
-
-#pen-btn-toggle.active {
-  background: var(--accent);
-  border-color: transparent;
-  color: var(--on-accent);
-}
-
-#pen-btn-toggle.active:hover {
-  background: color-mix(in srgb, var(--accent) 85%, #fff);
-  transform: scale(1.05);
-}
-
-/* ── Sub-Tools: versteckt wenn Stiftmodus off ── */
-.pen-tool {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(10px) scale(0.82);
-  transition: opacity 0.18s, transform 0.18s;
-}
-
-.pen-tool.visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(0) scale(1);
-}
-
-/* Gestaffeltes Einblenden */
-.pen-tool:nth-child(2)  { transition-delay: 0ms; }
-.pen-tool:nth-child(3)  { transition-delay: 25ms; }
-.pen-tool:nth-child(4)  { transition-delay: 45ms; }
-.pen-tool:nth-child(5)  { transition-delay: 62ms; }
-.pen-tool:nth-child(6)  { transition-delay: 76ms; }
-.pen-tool:nth-child(7)  { transition-delay: 88ms; }
-.pen-tool:nth-child(8)  { transition-delay: 98ms; }
-.pen-tool:nth-child(9)  { transition-delay: 106ms; }
-.pen-tool:nth-child(10) { transition-delay: 113ms; }
-.pen-tool:nth-child(11) { transition-delay: 119ms; }
-.pen-tool:nth-child(12) { transition-delay: 124ms; }
-.pen-tool:nth-child(13) { transition-delay: 128ms; }
-.pen-tool:nth-child(14) { transition-delay: 131ms; }
-.pen-tool:nth-child(15) { transition-delay: 133ms; }
-.pen-tool:nth-child(16) { transition-delay: 135ms; }
-.pen-tool:nth-child(17) { transition-delay: 137ms; }
-.pen-tool:nth-child(18) { transition-delay: 139ms; }
-
-/* ── Vollbild-Button: über dem Stift-Toggle, gleiche Optik; je nach Zustand Ein- oder Ausstieg ── */
-.pen-fullscreen-btn {
-  order: -1;
-}
-
-body.module-fullscreen #fullscreenEnterBtn,
-body:not(.module-fullscreen) #fullscreenExitBtn { display: none; }
-
-/* Menüeintrag „Vollbild“ im Drei-Punkte-Menü: nur mobil (siehe unten) */
-.menu__item.topbar-fullscreen-item { display: none; }
 
 /* ── Laserstift: Icon in Leuchtfarbe ── */
 #pen-btn-laser { color: #ff4a26; }
@@ -294,76 +209,4 @@ body.pen-active .tool-ki * {
 /* ── Light-Mode ── */
 html.light .pen-fab {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
-}
-
-/* ── Niedrige Fenster (z. B. Laptop mit 768 px): kompaktere Leiste ── */
-@media (max-height: 820px) and (min-width: 681px) {
-  #pen-toolbar { gap: 4px; }
-
-  .pen-fab {
-    width: 34px;
-    height: 34px;
-  }
-
-  .pen-fab svg { width: 18px; height: 18px; }
-
-  #pen-btn-toggle,
-  #pen-toolbar .pen-fullscreen-btn {
-    width: 40px;
-    height: 40px;
-  }
-
-  #pen-btn-undo,
-  #pen-btn-delete-sel,
-  #pen-btn-clear {
-    width: 30px;
-    height: 30px;
-  }
-
-  .pen-color-dot {
-    width: 21px;
-    height: 21px;
-  }
-}
-
-/* ── Mobile ── */
-@media (max-width: 680px) {
-  /* Stift ist mobil aus. Schwebend läge der Vollbild-Button über den Aktionen im
-     Kartenkopf (oben) bzw. über Weiter/Zurück (unten). Daher mobil: Einstieg über
-     das Drei-Punkte-Menü, schwebend nur der Ausstieg, mit eigenem Streifen oben. */
-  #pen-toolbar {
-    right: 8px;
-    gap: 5px;
-  }
-
-  #pen-toolbar #fullscreenEnterBtn { display: none; }
-
-  .menu__item.topbar-fullscreen-item { display: flex; }
-
-  body.module-fullscreen #pen-toolbar { top: 6px; }
-
-  html body.module-fullscreen.page-module { --module-top-row-h: 52px; }
-
-  body.module-fullscreen.page-module .mod-main { padding-top: 52px; }
-
-  #pen-btn-toggle,
-  #pen-toolbar .pen-tool {
-    display: none;
-  }
-
-  .pen-fab {
-    width: 36px;
-    height: 36px;
-    font-size: 13px;
-  }
-
-  #pen-toolbar .pen-fullscreen-btn {
-    width: 40px;
-    height: 40px;
-  }
-
-  .pen-color-dot {
-    width: 22px;
-    height: 22px;
-  }
 }

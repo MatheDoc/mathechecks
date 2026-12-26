@@ -2,10 +2,9 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt"
 import { recordUserActivity, getUserRecallProficiency, extractRecallProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261221-blatt";
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261221-blatt";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
-import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
+import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261221-blatt";
-import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
+import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
@@ -253,10 +252,8 @@ const EINPRAEGEN_MAX_MS = 12000;
 const ZUM_ABSCHLUSS_HTML = "Zum Abschluss <span aria-hidden=\"true\">→</span>";
 
 function renderCard(check, aiAccess = null) {
-  const begriff = check?.recall?.begriff || check.Schlagwort || `Check ${check.Nummer}`;
   const checkId = getCheckId(check);
   const cardAnchorId = getCheckCardAnchorId(checkId);
-  const checkNummer = formatCheckNumber(check?.Nummer);
   const fixedTipps = getFixedTipps(check);
   const queryTipps = getQueryTipps(check);
   const evaluationBlocked = isAiEvaluationBlocked(aiAccess);
@@ -267,14 +264,6 @@ function renderCard(check, aiAccess = null) {
   )}" data-recall-ref-count="${fixedTipps.length}"${evaluationBlocked ? " data-recall-blocked" : ""}>
       <article class="check-card check-card--recall" data-recall-card>
         <div class="check-card__header">
-          ${renderCheckMetaRowMarkup({
-    numberText: checkNummer,
-    titleText: begriff,
-    prefix: "Recall",
-    tone: "recall",
-    rowClass: "check-card__header-left",
-    titleTag: "span",
-  })}
           <div class="check-card__header-actions">
             <ol class="check-card__verlauf" data-recall-verlauf aria-label="Ablauf"></ol>
             ${renderRateBadgeMarkup("Recall-Quote")}
@@ -302,23 +291,6 @@ function renderCard(check, aiAccess = null) {
       </article>
     </section>
   `;
-}
-
-function renderJumpNav(navNode, checks, activeCheckId) {
-  if (!navNode) return;
-
-  navNode.innerHTML = checks
-    .map((check) => {
-      const checkId = getCheckId(check);
-      const nummer = Number.isFinite(Number(check?.Nummer)) ? Number(check.Nummer) : "";
-      const label = `${nummer}. ${check.Schlagwort || check?.recall?.begriff || "Check"}`;
-      const href = `#${getCheckCardAnchorId(checkId)}`;
-      const activeClass = checkId === activeCheckId ? " active" : "";
-      return `<a class="check-jump-tab${activeClass}" href="${escapeHtml(href)}" data-check-id="${escapeHtml(checkId)}">${escapeHtml(label)}</a>`;
-    })
-    .join("");
-
-  enhanceCheckJumpNav(navNode);
 }
 
 function computeRecallImprovementScore(firstScore, bestScore) {
@@ -739,7 +711,6 @@ export async function initRecallModule({ root, lernbereich, preferredCheckId = "
 
   const byId = new Map(checks.map((check) => [getCheckId(check), check]));
   const state = loadRecallState(lernbereich);
-  const navNode = document.getElementById("recall-jump-nav");
   const hasPreferred = typeof preferredCheckId === "string" && preferredCheckId.trim() !== "";
 
   const preferredSelected = hasPreferred ? byId.get(preferredCheckId.trim()) : null;
@@ -748,7 +719,6 @@ export async function initRecallModule({ root, lernbereich, preferredCheckId = "
   state.selectedCheckId = selectedCheckId;
   saveRecallState(lernbereich, state);
 
-  renderJumpNav(navNode, checks, selectedCheckId);
   const aiAccess = await resolveAiEvaluationAccess("recall_evaluate");
 
   root.innerHTML = checks.map((check) => renderCard(check, aiAccess)).join("");
@@ -757,7 +727,6 @@ export async function initRecallModule({ root, lernbereich, preferredCheckId = "
   });
   initCheckStage({
     root,
-    navNode,
     sections: root.querySelectorAll("[data-recall-check-viewport][data-check-id]"),
     checks,
     preferredCheckId: preferredSelected ? selectedCheckId : "",

@@ -19,7 +19,7 @@ import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261223-
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261223-tabellen";
-import { enhanceCheckJumpNav } from "./modules/ui/check-jump-nav.js";
+import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261226-rahmen";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";
 
 const body = document.body;
@@ -757,35 +757,19 @@ schalter?.addEventListener("change", () => {
     body.classList.toggle("ab-ohne-loesungen", !schalter.checked);
 });
 
-// Check-Reiter: ein Reiter je Check mit Blatt, jeder führt zu seiner Seite (arbeitsblaetter.json: check_id → URL).
-// Werkzeugleiste (Tipps, Beispiel, Notizen) auf den Check des Blatts einstellen.
-async function reiterUndWerkzeuge() {
-    const reiter = document.getElementById("ab-jump-nav");
+// Check-Liste der Leiste: Checks mit Blatt führen zu ihrer Seite (arbeitsblaetter.json: check_id → URL), die übrigen sind
+// gesperrt. Werkzeugleiste (Tipps, Beispiel, Notizen) auf den Check des Blatts einstellen.
+async function checkListeUndWerkzeuge() {
+    markiereCheck(ctx.checkId);
     const checks = await getChecksByLernbereich(ctx.lernbereich);
     const check = checks.find((c) => String(c.check_id) === ctx.checkId);
     // Erst melden, wenn die Werkzeugleiste verdrahtet ist (app.js lädt nach diesem Skript).
     if (document.readyState !== "complete") await new Promise((r) => window.addEventListener("load", r, { once: true }));
     if (check) window.dispatchEvent(new CustomEvent("check-stage:change", { detail: { checkId: ctx.checkId, check } }));
-    if (!reiter) return;
-    try {
-        const blaetter = await (await fetch(reiter.dataset.blaetterUrl)).json();
-        const tabs = checks.filter((c) => blaetter[c.check_id]).map((c) => {
-            const tab = el("a", "check-jump-tab", `${c.Nummer}. ${c.Schlagwort || "Check"}`);
-            tab.href = blaetter[c.check_id];
-            if (String(c.check_id) === ctx.checkId) {
-                tab.classList.add("active");
-                tab.setAttribute("aria-current", "page");
-            }
-            return tab;
-        });
-        if (tabs.length) reiter.replaceChildren(...tabs);
-    } catch {
-        // ohne Liste bleibt der Reiter des eigenen Blatts
-    }
-    enhanceCheckJumpNav(reiter);
-    reiter.querySelector(".check-jump-tab.active")?.scrollIntoView({ block: "nearest", inline: "center" });
+    const blaetter = await (await fetch("/arbeitsblaetter.json")).json();
+    bindeCheckListe({ ziele: new Map(Object.entries(blaetter)), grund: "Zu diesem Check gibt es noch kein Arbeitsblatt" });
 }
-reiterUndWerkzeuge().catch(() => {});
+checkListeUndWerkzeuge().catch(() => {});
 
 // Auch nach einem Fehler im Aufbau zeigen: Das Papier ist bis ab-bereit verborgen.
 aufbauen().finally(() => body.classList.add("ab-bereit"));

@@ -13,9 +13,8 @@ import { shuffleQuestionsInTask } from "../utils/task-order.js";
 import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261223-tabellen";
 import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261223-komma";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
-import { createCheckMetaRowNode, formatCheckNumber, updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
-import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
+import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
+import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
 import { registerKiPrompt } from "./ui/tool-panel.js?v=20261223-tabellen";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
@@ -1033,20 +1032,14 @@ Wenn keine Fragen mehr gestellt werden oder du denkst, dass der Lernende dazu be
 `;
 }
 
-function createTrainingCardHeader(check, titleText = check.Schlagwort || check["Ich kann"] || `Check ${check.Nummer}`) {
+// Kopf der Aufgabenkarte: „Aufgabe“ mit der Aufgabenwahl „#n“; den Check nennt der Modulkopf.
+function createTrainingCardHeader() {
   const header = document.createElement("div");
   header.className = "check-card__header";
 
-  const headerLeft = createCheckMetaRowNode(
-    {
-      numberText: formatCheckNumber(check?.Nummer),
-      titleText,
-      prefix: "Aufgabe",
-      tone: "training",
-      rowClass: "check-card__header-left",
-      titleTag: "span",
-    }
-  );
+  const headerLeft = document.createElement("span");
+  headerLeft.className = "check-card__art";
+  headerLeft.textContent = "Aufgabe";
 
   const headerRight = document.createElement("div");
   headerRight.className = "check-card__header-actions";
@@ -1077,11 +1070,10 @@ function createTaskCardNode(
   totalTasks = 0,
   onSelectTask = null
 ) {
-  const titel = check.Schlagwort || check["Ich kann"] || `Check ${check.Nummer}`;
   const card = document.createElement("article");
   card.className = "check-card check-card--training";
 
-  const { header, rateBadge } = createTrainingCardHeader(check, titel);
+  const { header, rateBadge } = createTrainingCardHeader();
   card.appendChild(header);
 
   const body = document.createElement("div");
@@ -1371,26 +1363,9 @@ function renderInfoFallback(root, text) {
 function bindShell(root) {
   return {
     taskHost: root.querySelector("#training-task"),
-    jumpNav: document.getElementById("training-jump-nav"),
   };
 }
 
-
-function renderTrainingJumpNav(navNode, checks, activeCheckId = "") {
-  if (!navNode) return;
-
-  navNode.innerHTML = checks
-    .map((check) => {
-      const checkId = getCheckId(check);
-      const label = `${check.Nummer}. ${check.Schlagwort || "Check"}`;
-      const href = `#${getTrainingCheckAnchorId(check)}`;
-      const activeClass = checkId === activeCheckId ? " active" : "";
-      return `<a class="check-jump-tab${activeClass}" href="${href}" data-check-id="${checkId}">${label}</a>`;
-    })
-    .join("");
-
-  enhanceCheckJumpNav(navNode);
-}
 
 function setTaskMessage(taskHost, message, isError = false) {
   if (!taskHost) return;
@@ -1474,7 +1449,6 @@ export async function initTrainingModule({
       state.selectedCheckId = activeCheckId;
       persist();
     }
-    renderTrainingJumpNav(shell.jumpNav, checks, activeCheckId);
 
     const cards = await Promise.all(
       checks.map(async (check) => {
@@ -1532,7 +1506,6 @@ export async function initTrainingModule({
 
     initCheckStage({
       root: shell.taskHost,
-      navNode: shell.jumpNav,
       sections: shell.taskHost.querySelectorAll(".check-viewport-item[data-check-id]"),
       checks,
       preferredCheckId: preferredId,

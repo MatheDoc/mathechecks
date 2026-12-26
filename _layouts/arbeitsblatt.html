@@ -4,22 +4,15 @@ layout: module
 {% comment %}
   Modul Arbeitsblatt: rendert ein Arbeitsblatt (Quelldatei lernbereiche/<gebiet>/<lb>/arbeitsblatt/NN-<sammlung>.md)
   als druckfertiges A4-Arbeitsblatt mit getrenntem Lösungsblatt, eingebettet wie die anderen Module
-  (Kopfzeile mit Modulauswahl, Check-Reiter, Werkzeugleiste). Die Quelldatei setzt module_key: arbeitsblatt.
-  Eine Seite je Check: Die Reiter führen zu den Blättern der anderen Checks (nur Checks mit Blatt; arbeitsblatt.js
-  setzt sie aus arbeitsblaetter.json, denn site.pages im Liquid kostet je Seite über 1 s Build).
+  (Leiste mit Checks, Modulkopf, Werkzeugleiste). Die Quelldatei setzt module_key: arbeitsblatt.
+  Eine Seite je Check: Die Check-Liste führt zu den Blättern der anderen Checks (nur Checks mit Blatt; arbeitsblatt.js
+  setzt die Ziele aus arbeitsblaetter.json, denn site.pages im Liquid kostet je Seite über 1 s Build).
   Am Bildschirm steht das Blatt wie ein PDF in Seitenbreite: immer in Druckbreite gesetzt (.ab-papier, 210 mm) und als
   Ganzes auf die Modulbreite skaliert. Im Druck erscheint nur das Blatt (assets/css/arbeitsblatt.css, @media print).
   Tipps kommen per Liquid aus _data/checks.json, Beispiel, Training und Test werden zur Laufzeit
   aus ihren Quellen geladen (assets/js/arbeitsblatt.js). Kopf-Einbindungen: _includes/module/arbeitsblatt-head.html.
 {% endcomment %}
 {% assign check = site.data.checks | where: "check_id", page.check_id | first %}
-<div class="check-jump-nav-wrap">
-    <nav id="ab-jump-nav" class="check-jump-nav" aria-label="Check-Navigation"
-        data-blaetter-url="{{ '/arbeitsblaetter.json' | relative_url }}">
-        <a class="check-jump-tab active" href="{{ page.url | relative_url }}" aria-current="page">{{ check.Nummer }}. {{ check.Schlagwort }}</a>
-    </nav>
-</div>
-
 <div class="ab-werkzeug">
     <label><input type="checkbox" id="ab-loesungen-schalter"> Lösungsblatt anzeigen und mitdrucken</label>
     <button type="button" class="knopf" onclick="window.print()"><i class="fa-solid fa-print" aria-hidden="true"></i> Drucken</button>

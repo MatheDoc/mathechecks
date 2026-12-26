@@ -1,9 +1,8 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261221-blatt";
-import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
+import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
+import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
 
 const TEST_STATE_PREFIX = "test-state-v1";
@@ -191,23 +190,13 @@ function estimateVisibleLength(text) {
 }
 
 function renderCard(check) {
-  const begriff = check.Schlagwort || `Check ${check.Nummer}`;
   const checkId = getCheckId(check);
   const cardAnchorId = getCheckCardAnchorId(checkId);
-  const checkNummer = formatCheckNumber(check?.Nummer);
 
   return `
     <section id="${escapeHtml(cardAnchorId)}" class="check-viewport-item check-viewport-item--scroll-card" data-test-check-viewport data-check-id="${escapeHtml(checkId)}">
       <article class="check-card check-card--test" data-test-card>
         <div class="check-card__header">
-          ${renderCheckMetaRowMarkup({
-    numberText: checkNummer,
-    titleText: begriff,
-    prefix: "Test",
-    tone: "test",
-    rowClass: "check-card__header-left",
-    titleTag: "span",
-  })}
           <div class="check-card__header-actions">
             <ol class="check-card__verlauf" data-test-verlauf aria-label="Fragen"></ol>
             ${renderRateBadgeMarkup("Testquote")}
@@ -238,23 +227,6 @@ function renderCard(check) {
       </article>
     </section>
   `;
-}
-
-function renderJumpNav(navNode, checks, activeCheckId) {
-  if (!navNode) return;
-
-  navNode.innerHTML = checks
-    .map((check) => {
-      const checkId = getCheckId(check);
-      const nummer = Number.isFinite(Number(check?.Nummer)) ? Number(check.Nummer) : "";
-      const label = `${nummer}. ${check.Schlagwort || "Check"}`;
-      const href = `#${getCheckCardAnchorId(checkId)}`;
-      const activeClass = checkId === activeCheckId ? " active" : "";
-      return `<a class="check-jump-tab${activeClass}" href="${escapeHtml(href)}" data-check-id="${escapeHtml(checkId)}">${escapeHtml(label)}</a>`;
-    })
-    .join("");
-
-  enhanceCheckJumpNav(navNode);
 }
 
 function buildTestCompletionDetails(results, source = "complete") {
@@ -703,7 +675,6 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
 
   const byId = new Map(checks.map((check) => [getCheckId(check), check]));
   const state = loadTestState(lernbereich);
-  const navNode = document.getElementById("test-jump-nav");
   const hasPreferred = typeof preferredCheckId === "string" && preferredCheckId.trim() !== "";
 
   const preferredSelected = hasPreferred ? byId.get(preferredCheckId.trim()) : null;
@@ -712,7 +683,6 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
   state.selectedCheckId = selectedCheckId;
   saveTestState(lernbereich, state);
 
-  renderJumpNav(navNode, checks, selectedCheckId);
   root.innerHTML = checks.map((check) => renderCard(check)).join("");
   root.querySelectorAll("[data-test-check-viewport][data-check-id]").forEach((section) => {
     section.__testCheck = byId.get(section.dataset.checkId) || null;
@@ -720,7 +690,6 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
 
   initCheckStage({
     root,
-    navNode,
     sections: root.querySelectorAll("[data-test-check-viewport][data-check-id]"),
     checks,
     preferredCheckId: preferredSelected ? selectedCheckId : "",

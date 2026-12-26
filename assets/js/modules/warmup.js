@@ -12,17 +12,14 @@ import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "..
 import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261223-tabellen";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261223-tabellen";
-import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
+import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261221-blatt";
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { zahlDe } from "../utils/zahlformat.js";
 
-const JUMP_NAV_ID = "warmup-jump-nav";
 
 const PHASES = [
   { key: "orientierung", label: "Idee" },
@@ -1453,16 +1450,8 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
   };
 }
 
-function buildCardHeader(data) {
-  const header = el("div", "check-card__header");
-  header.innerHTML = renderCheckMetaRowMarkup({
-    numberText: formatCheckNumber(data.nummer),
-    titleText: data.titel || "Warm-Up",
-    prefix: "Warm-Up",
-    rowClass: "check-card__header-left",
-    titleTag: "span",
-  });
-  return header;
+function buildCardHeader() {
+  return el("div", "check-card__header");
 }
 
 // Phasen im Kartenkopf: erledigt, aktiv, offen; die Unterstreichung der aktiven Phase zeigt den Anteil ihrer Karten.
@@ -1505,7 +1494,7 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
   const nextButton = el("button", "knopf knopf--haupt", "Weiter <span aria-hidden=\"true\">→</span>");
   nextButton.type = "button";
   nav.append(backButton, el("span", "cw-nav__spacer"), nextButton);
-  const header = buildCardHeader(data);
+  const header = buildCardHeader();
   // Rechts im Kopf wie in den anderen Modulen: Phasen und Warm-Up-Quote (nur mit Konto)
   const rateBadge = el("span", "check-card__rate-badge", "–");
   rateBadge.setAttribute("aria-label", "Warm-Up-Quote");
@@ -1656,19 +1645,6 @@ function mergeWithChecks(rawData, checks) {
     .sort((a, b) => a.nummer - b.nummer);
 }
 
-function renderJumpNav(navNode, entries) {
-  if (!navNode) return;
-  navNode.innerHTML = "";
-  entries.forEach((entry) => {
-    const tab = el("a", "check-jump-tab");
-    tab.href = `#${anchorIdFor(entry)}`;
-    tab.dataset.checkId = entry.check_id;
-    tab.textContent = `${entry.nummer}. ${entry.titel || "Check"}`;
-    navNode.appendChild(tab);
-  });
-  enhanceCheckJumpNav(navNode);
-}
-
 // Warm-Up-Daten eines Lernbereichs (Stub lernbereiche/<gebiet>/<lb>/warmup-data.json, Layout warmup-data).
 const warmupDataCache = new Map();
 
@@ -1682,7 +1658,6 @@ export function loadWarmupData(gebiet, lernbereich) {
 
 export async function initWarmupModule({ root, lernbereich, preferredCheckId = "" } = {}) {
   if (!root) return;
-  const navNode = document.getElementById(JUMP_NAV_ID);
 
   let checks = [];
   try {
@@ -1701,7 +1676,6 @@ export async function initWarmupModule({ root, lernbereich, preferredCheckId = "
 
   // Ein Check zur Zeit (ui/check-stage.js); jedes Warm-Up wird beim ersten Aufruf aufgebaut und behält
   // beim Wechseln seinen Stand.
-  renderJumpNav(navNode, entries);
   const entryById = new Map(entries.map((entry) => [entry.check_id, entry]));
   const sections = entries.map((entry) => {
     const section = el("section", "check-viewport-item cw-stage-item");
@@ -1712,7 +1686,6 @@ export async function initWarmupModule({ root, lernbereich, preferredCheckId = "
   root.replaceChildren(...sections);
   initCheckStage({
     root,
-    navNode,
     sections,
     checks,
     preferredCheckId: String(preferredCheckId || "").trim(),

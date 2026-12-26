@@ -84,7 +84,7 @@
 
 .ub-checks__kopf {
     position: sticky;
-    top: var(--module-sticky-top);
+    top: 0;
     z-index: 2;
     padding: 12px 0 10px;
     border-bottom: 1px solid var(--border);
@@ -123,7 +123,7 @@
     align-items: center;
     padding: 18px 0;
     border-bottom: 1px solid var(--border);
-    scroll-margin-top: calc(var(--module-sticky-top) + 56px);
+    scroll-margin-top: 56px;
 }
 
 .ub-check:target {
@@ -307,7 +307,7 @@ a.ub-modul:focus-visible {
 
 /* ── Schmal: Zeile wird Block, Module mit Namen ─────── */
 
-@container ub (max-width: 780px) {
+@container ub (max-width: 960px) {
     .ub-checks__kopf {
         position: static;
         grid-template-columns: minmax(0, 1fr);

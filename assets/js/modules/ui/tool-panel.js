@@ -3,8 +3,7 @@
 // flüchtige Markierung auf dem Seiteninhalt und wirkt nie in Leiste oder Spalte.
 // Oben die Werkzeuge zum sichtbaren Check (Tipps, Beispiel, KI, Notizen), darunter die allgemeinen (Rechner, Blatt;
 // Stift und Vollbild steuern pen-overlay.js bzw. theme-script). Alle außer Stift und Vollbild öffnen die Spalte
-// neben der Leiste; erneuter Klick schließt sie. Schmal (≤ 680 px): dieselben Werkzeuge im ⋮-Menü der Kopfzeile,
-// ohne Blatt (dort ist der Stift aus).
+// neben der Leiste; erneuter Klick schließt sie. Schmal (< 700 px) steht die Leiste unten, ohne Blatt.
 // Blatt: kariert, ohne Check-Bezug, nur zum Schreiben mit dem Stift; nichts wird gespeichert, die Striche
 // bleiben bis zum Neuladen der Seite (das Blatt bleibt im DOM, pen-overlay.js zeichnet in der Spalte).
 //
@@ -33,8 +32,8 @@ const MODULE_LOCKS = {
 };
 const CHECK_TOOLS = new Set(["tipps", "beispiel", "ki", "notizen"]);
 const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", notizen: "Meine Notizen", rechner: "Taschenrechner", blatt: "Blatt" };
-// Schmal ist der Stift aus (pen-overlay.css), ein Blatt hätte dort keinen Zweck
-const SCHMAL = window.matchMedia("(max-width: 680px)");
+// Schmal fehlt der Platz für ein Blatt zum Schreiben
+const SCHMAL = window.matchMedia("(max-width: 699.98px)");
 const BEISPIEL_CACHE = new Map();
 const kiPrompts = new Map();
 
@@ -119,11 +118,6 @@ function sync() {
     button.title = reason ? `${label}: ${reason}` : label;
     button.setAttribute("aria-pressed", open && activeTool === tool ? "true" : "false");
   });
-  document.querySelectorAll("[data-tool-menu]").forEach((item) => {
-    const reason = lockReason(item.dataset.toolMenu);
-    item.disabled = Boolean(reason);
-    item.title = reason;
-  });
 }
 
 /* ───────────────────────── Spalte ───────────────────────── */
@@ -136,7 +130,7 @@ async function typeset(node) {
   }
 }
 
-// Nur das Werkzeug: der Check steht schon in Reiterleiste und Kartenkopf.
+// Nur das Werkzeug: der Check steht schon im Modulkopf.
 function setTitle(tool) {
   const title = $("toolRefTitle");
   if (title) title.textContent = TOOL_LABELS[tool] || "";
@@ -344,23 +338,11 @@ function bind() {
   document.querySelectorAll("#toolRail [data-tool]").forEach((button) => {
     button.addEventListener("click", () => selectTool(button.dataset.tool));
   });
-  document.querySelectorAll("[data-tool-menu]").forEach((item) => {
-    item.addEventListener("click", () => {
-      item.closest("details")?.removeAttribute("open");
-      selectTool(item.dataset.toolMenu);
-    });
-  });
-  // „Taschenrechner“ im ⋮-Menü (schmal) verhält sich wie der Rechner-Knopf der Leiste.
-  $("calculatorToggleMenu")?.addEventListener("click", (event) => {
-    event.stopImmediatePropagation();
-    $("calculatorToggleMenu").closest("details")?.removeAttribute("open");
-    selectTool("rechner");
-  }, { capture: true });
   $("toolRefClose")?.addEventListener("click", closeColumn);
   $("toolRefLeeren")?.addEventListener("click", () => {
     window.dispatchEvent(new CustomEvent("pen:leeren", { detail: { root: $("toolRefBlatt") } }));
   });
-  // Fenster wird schmal, während das Blatt offen ist: schließen (Stift ist dort aus)
+  // Fenster wird schmal, während das Blatt offen ist: schließen
   SCHMAL.addEventListener("change", () => {
     if (SCHMAL.matches && isOpen() && activeTool === "blatt") closeColumn();
     sync();

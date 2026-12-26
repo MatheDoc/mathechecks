@@ -6,7 +6,7 @@ Kurzer, interaktiver Einstieg in **einen** Check, so kurz wie möglich, so lang 
 - **Zuschauen:** Dann wird ein Beispiel vorgerechnet.
 - **Mitmachen:** Danach rechnen die Lernenden mit abnehmender Hilfe mit und wechseln ins Training.
 
-**Status:** Das Warm-Up ist in jedem Lernbereich als Eintrag im Modul-Dropdown der Kopfzeile zwischen Video und Training verlinkt (`_includes/topbar.html`). Es zeigt nur die Checks, für die Warm-Up-Daten existieren; ohne Daten erscheint ein Hinweis. Direktaufruf eines Checks: `…/<lb>/warmup.html#check-<Nummer>`. Die Übersicht `/warmup.html` (`warmup.md` im Wurzelverzeichnis) wird automatisch erzeugt. Für angemeldete Nutzer gibt jeder richtig gelöste bewertete Schritt (`auswahl`, `eingabe`, `zuordnen`, `markieren`) sofort XP; bei Abschluss wird zusätzlich ein Ereignis `warmup` mit den Versuchen je Schritt gespeichert (Grundlage einer späteren Warm-Up-Quote).
+**Status:** Das Warm-Up ist in jedem Lernbereich in der Modulwahl zwischen Video und Training verlinkt (`_includes/module/kopf.html`). Es zeigt nur die Checks, für die Warm-Up-Daten existieren; ohne Daten erscheint ein Hinweis. Direktaufruf eines Checks: `…/<lb>/warmup.html#check-<Nummer>`. Die Übersicht `/warmup.html` (`warmup.md` im Wurzelverzeichnis) wird automatisch erzeugt. Für angemeldete Nutzer gibt jeder richtig gelöste bewertete Schritt (`auswahl`, `eingabe`, `zuordnen`, `markieren`) sofort XP; bei Abschluss wird zusätzlich ein Ereignis `warmup` mit den Versuchen je Schritt gespeichert (Grundlage einer späteren Warm-Up-Quote).
 
 **Gute Vorlagen:**
 - `analysis/ertragsgesetzliche-kostenfunktionen/04-…`: Idee am Graphen, zwei Lösungswege

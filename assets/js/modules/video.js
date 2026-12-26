@@ -3,13 +3,10 @@
 // Zunächst nur das eigene Vorschaubild; erst der Klick lädt den YouTube-Player (youtube-nocookie) und startet ihn.
 // Es läuft höchstens ein Video: Startet ein anderes oder scrollt es aus dem Bild, pausiert es.
 // Kein Fortschritt, keine XP. Einbindung und Datenschutz: videos/README.md
-import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js?v=20261213-quote";
-import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
+import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261225-behauptung";
 
-const JUMP_NAV_ID = "video-jump-nav";
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
 const VISIBLE_RATIO = 0.4;
@@ -99,18 +96,11 @@ function renderCard(entry, { vorschauBase }) {
 
   const card = el("article", "check-card check-card--video vid-card");
   const header = el("div", "check-card__header");
-  header.innerHTML = renderCheckMetaRowMarkup({
-    numberText: formatCheckNumber(entry.nummer),
-    titleText: entry.titel || "Video",
-    prefix: "Video",
-    rowClass: "check-card__header-left",
-    titleTag: "span",
-  });
   const youtubeLink = el("a", "vid-youtube-link", 'Auf YouTube <span aria-hidden="true">↗</span>');
   youtubeLink.href = `https://www.youtube.com/shorts/${entry.video}`;
   youtubeLink.target = "_blank";
   youtubeLink.rel = "noopener";
-  header.firstElementChild.appendChild(youtubeLink);
+  header.appendChild(youtubeLink);
 
   const body = el("div", "check-card__body vid-body");
   const frame = el("div", "vid-frame");
@@ -252,22 +242,8 @@ function buildEntries(checks) {
     .sort((a, b) => a.nummer - b.nummer);
 }
 
-function renderJumpNav(navNode, entries) {
-  if (!navNode) return;
-  navNode.innerHTML = "";
-  entries.forEach((entry) => {
-    const tab = el("a", "check-jump-tab");
-    tab.href = `#check-${entry.nummer}`;
-    tab.dataset.checkId = entry.check_id;
-    tab.textContent = `${entry.nummer}. ${entry.titel || "Check"}`;
-    navNode.appendChild(tab);
-  });
-  enhanceCheckJumpNav(navNode);
-}
-
 export async function initVideoModule({ root, lernbereich, preferredCheckId = "" } = {}) {
   if (!root) return;
-  const navNode = document.getElementById(JUMP_NAV_ID);
   const options = {
     vorschauBase: root.dataset.vorschauBase || "/assets/img/videos/",
   };
@@ -286,10 +262,9 @@ export async function initVideoModule({ root, lernbereich, preferredCheckId = ""
     return;
   }
 
-  renderJumpNav(navNode, entries);
   const sections = entries.map((entry) => renderCard(entry, options));
   root.replaceChildren(...sections);
   window.MathJax?.typesetPromise?.([root]).catch(() => {});
   bindPauseWhenHidden(sections.map((section) => section.querySelector(".vid-frame")));
-  initCheckStage({ root, navNode, sections, checks, preferredCheckId: String(preferredCheckId || "").trim() });
+  initCheckStage({ root, sections, checks, preferredCheckId: String(preferredCheckId || "").trim() });
 }

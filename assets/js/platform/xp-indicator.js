@@ -33,7 +33,7 @@ const FACTOR_LABELS = {
 };
 
 const REFRESH_ON_FOCUS_MS = 60_000;
-// Gleicher Schlüssel wie im Inline-Skript in _includes/topbar.html.
+// Gleicher Schlüssel wie im Inline-Skript in _includes/leiste.html.
 const CACHE_KEY = "mathechecks.xpIndicator.v1";
 
 let currentUserId = null;
@@ -101,7 +101,7 @@ function renderPopover(root, data) {
     .filter((type) => Number(weights[type]) > 0)
     .map((type) => {
       const own = Number(byType[type]) || 0;
-      return `<li><span>${TYPE_LABELS[type]}</span><span>bis ${formatInt(weights[type])} ${TYPE_UNITS[type]}</span><span class="topbar-xp-popover__own">${formatInt(own)}</span></li>`;
+      return `<li><span>${TYPE_LABELS[type]}</span><span>bis ${formatInt(weights[type])} ${TYPE_UNITS[type]}</span><span class="xp-anzeige-popover__own">${formatInt(own)}</span></li>`;
     })
     .join("");
 
@@ -109,15 +109,15 @@ function renderPopover(root, data) {
   const lateAfter = Number(rules.repeatLateAfter) || 3;
 
   popover.innerHTML = `
-    <div class="topbar-xp-popover__head">
+    <div class="xp-anzeige-popover__head">
       <strong>Stufe ${level}</strong>
       <span>${formatInt(data.totalXp)}\u00a0XP</span>
     </div>
-    <div class="topbar-xp-popover__bar" aria-hidden="true"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>
-    <p class="topbar-xp-popover__hint">Noch ${formatInt(remaining)}\u00a0XP bis Stufe ${level + 1}</p>
-    <p class="topbar-xp-popover__title">So gibt es XP <span>deine XP</span></p>
-    <ul class="topbar-xp-popover__rules">${ruleItems}</ul>
-    <p class="topbar-xp-popover__note">
+    <div class="xp-anzeige-popover__bar" aria-hidden="true"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>
+    <p class="xp-anzeige-popover__hint">Noch ${formatInt(remaining)}\u00a0XP bis Stufe ${level + 1}</p>
+    <p class="xp-anzeige-popover__title">So gibt es XP <span>deine XP</span></p>
+    <ul class="xp-anzeige-popover__rules">${ruleItems}</ul>
+    <p class="xp-anzeige-popover__note">
       Erstmals geschafft: ${escapeHtml(formatFactor(rules.firstSuccessFactor ?? 1.5))}.
       Wiederholung innerhalb von ${gap}&nbsp;h: ${escapeHtml(formatFactor(rules.repeatFactor ?? 0.5))},
       ab der ${lateAfter}.: ${escapeHtml(formatFactor(rules.repeatLateFactor ?? 0.25))}.
@@ -153,11 +153,12 @@ function getToastStack(root) {
     stack.setAttribute("aria-live", "polite");
     document.body.appendChild(stack);
   }
-  // Direkt unter dem Ring; ist die Kopfzeile ausgeblendet (Vollbild), oben rechts.
-  const ringRect = root?.querySelector(".topbar-xp__ring")?.getBoundingClientRect();
+  // Unter dem Ring, wenn die Leiste oben liegt, sonst rechts daneben; ohne Leiste (Vollbild) oben rechts.
+  const ringRect = root?.querySelector(".xp-anzeige__ring")?.getBoundingClientRect();
   if (ringRect && ringRect.width > 0) {
-    stack.style.top = `${Math.round(ringRect.bottom + 6)}px`;
-    stack.style.left = `${Math.round(ringRect.left + ringRect.width / 2)}px`;
+    const oben = document.documentElement.classList.contains("leiste-oben");
+    stack.style.top = `${Math.round(oben ? ringRect.bottom + 6 : ringRect.top)}px`;
+    stack.style.left = `${Math.round(oben ? ringRect.left + ringRect.width / 2 : ringRect.right + 90)}px`;
     stack.style.right = "auto";
     stack.classList.add("is-anchored");
   } else {

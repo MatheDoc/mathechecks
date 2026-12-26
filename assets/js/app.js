@@ -1,14 +1,14 @@
-import { initTrainingModule } from "./modules/training.js?v=20261225-behauptung";
-import { initRecallModule } from "./modules/recall.js?v=20261225-behauptung";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261225-behauptung";
-import { initTestModule } from "./modules/test.js?v=20261225-behauptung";
+import { initTrainingModule } from "./modules/training.js?v=20261226-rahmen";
+import { initRecallModule } from "./modules/recall.js?v=20261226-rahmen";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261226-rahmen";
+import { initTestModule } from "./modules/test.js?v=20261226-rahmen";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261223-tabellen";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261221-blatt";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-rahmen";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261223-tabellen";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
-import { initWarmupModule } from "./modules/warmup.js?v=20261225-behauptung";
-import { initVideoModule } from "./modules/video.js?v=20261225-behauptung";
-import "./modules/ui/tool-panel.js?v=20261223-tabellen"; // Werkzeugleiste aller Modulseiten
+import { initWarmupModule } from "./modules/warmup.js?v=20261226-rahmen";
+import { initVideoModule } from "./modules/video.js?v=20261226-rahmen";
+import "./modules/ui/tool-panel.js?v=20261226-rahmen"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
@@ -262,6 +262,8 @@ function scrollToTargetId(targetId, retries = 8) {
   if (!targetId) return;
 
   const target = document.getElementById(targetId);
+  // Karten der Bühne: Der Check ist schon gewählt (ui/check-stage.js), der Modulkopf soll sichtbar bleiben
+  if (target?.closest(".check-stage")) return;
   if (target) {
     requestAnimationFrame(() => {
       suppressScrollSaveFor(900);
@@ -286,11 +288,7 @@ function scrollToSkriptTargetId(targetId, retries = 8, behavior = "auto") {
       suppressScrollSaveFor(900);
 
       const scrollContainer = document.querySelector(".mod-main");
-      const navWrap = document
-        .querySelector("#skript-h2-jump-nav")
-        ?.closest(".check-jump-nav-wrap");
-      const navWrapH = navWrap ? navWrap.offsetHeight : 0;
-      const offset = navWrapH + 12;
+      const offset = 12;
 
       if (scrollContainer) {
         const containerRect = scrollContainer.getBoundingClientRect();
@@ -483,10 +481,7 @@ async function bootstrap() {
 
   // Static pages such as skript rely on markdown content already in the DOM.
   if (context.moduleKey === "skript") {
-    await initSkriptHeadingNav({
-      root: contentRoot,
-      lernbereich: context.lernbereich,
-    });
+    initSkriptHeadingNav({ root: contentRoot });
     scriptContentRoot = contentRoot.querySelector(":scope > .mod-script-content") || contentRoot;
 
     if (explicitTargetId) {

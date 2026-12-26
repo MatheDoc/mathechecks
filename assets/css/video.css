@@ -272,13 +272,7 @@
 
 /* ─── Link zu YouTube im Kartenkopf ───────────────────────── */
 
-.vid-card .check-card__header-left {
-    grid-template-columns: auto minmax(0, max-content) auto;
-    justify-content: start;
-}
-
 .vid-youtube-link {
-    margin-left: 4px;
     color: var(--text-muted);
     font-size: .74rem;
     font-weight: 500;
