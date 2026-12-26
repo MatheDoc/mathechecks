@@ -98,8 +98,7 @@
 #pen-btn-toggle.active {
   background: var(--accent);
   border-color: transparent;
-  color: #fff;
-  box-shadow: 0 4px 18px rgba(124, 106, 255, 0.45);
+  color: var(--on-accent);
 }
 
 #pen-btn-toggle.active:hover {
@@ -295,10 +294,6 @@ body.pen-active .tool-ki * {
 /* ── Light-Mode ── */
 html.light .pen-fab {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
-}
-
-html.light #pen-btn-toggle.active {
-  box-shadow: 0 4px 18px rgba(108, 92, 231, 0.35);
 }
 
 /* ── Niedrige Fenster (z. B. Laptop mit 768 px): kompaktere Leiste ── */

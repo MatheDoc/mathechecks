@@ -19,6 +19,10 @@ Grundlage für den Umbau ist der letzte Entwurf in `final/` (aus Variante I, „
 
 Reihenfolge: Farben, Schrift und Knöpfe zentral auf eigenem Branch, dann der Rahmen, dann die Module einzeln (Training zuerst, Übersicht und Startseite zuletzt).
 
+**Stand Umbau (Branch `design-umbau`):** Farben, Schrift (Geist) und Knöpfe sind umgestellt (2026-12-26): Farben in `shared.css` (`:root`, `html.light`), Knöpfe in `knopf.css`. Kein Farbnebel im Hintergrund mehr. Als Nächstes der Rahmen.
+
+**Vor dem Zusammenführen mit `main`:** die Versionsnummern `?v=…` aller geänderten CSS-Dateien einmal hochsetzen (auch `page_css` in den `warmup.md` und `video.md` der Lernbereiche), sonst zeigen Browser alte Farben. Erst am Schluss, damit parallel bearbeitete Inhaltsdateien nicht unnötig kollidieren.
+
 ## Entschieden
 
 ### Eingaben und Rückmeldung

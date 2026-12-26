@@ -1,41 +1,48 @@
-/* ═══ Knopf: ein Baustein für alle Module (Design-Umbau Schritt 2, entscheidungen.md) ═══
+/* ═══ Knopf: ein Baustein für alle Module (docs/design-entwurf/entscheidungen.md, „Neue Richtung“) ═══
    .knopf          normal (Nebenaktion mit Rahmen, z. B. „Zurück“)
    .knopf--haupt   Hauptknopf (Prüfen, Weiter, Antworten …), eine Farbe für alle Module
-   .knopf--still   Textknopf ohne Fläche (z. B. „Alle Lösungen zeigen“)
+   .knopf--still   Nebenaktion im Kartenfuß; sieht aus wie .knopf
+   .btn-ghost/.btn-primary (Konto) und .vid-btn (Video) sind dieselben beiden Knöpfe unter altem Namen.
    Eingebunden über shared.css. */
 
-.knopf {
+:is(.knopf, .btn-ghost, .btn-primary, .vid-btn, .tool-ki__btn) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    height: 38px;
-    padding: 0 16px;
-    border: 1px solid var(--border, rgba(0, 0, 0, .12));
-    border-radius: 10px;
-    background: transparent;
-    color: var(--text, #1f2330);
+    gap: 7px;
+    min-height: 44px;
+    padding: 7px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
+    box-shadow: 0 3px 0 var(--border);
+    color: var(--text);
     font: inherit;
-    font-size: .9rem;
+    font-size: .95rem;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.2;
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-.knopf:hover:not(:disabled) {
-    background: var(--surface-hi, rgba(0, 0, 0, .04));
+:is(.knopf, .btn-ghost, .vid-btn):hover:not(:disabled) {
+    border-color: var(--field-border);
 }
 
-.knopf:focus-visible {
-    outline: 2px solid var(--accent, #3a7bd5);
+:is(.knopf, .btn-ghost, .btn-primary, .vid-btn, .tool-ki__btn):active:not(:disabled) {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 var(--border);
+}
+
+:is(.knopf, .btn-ghost, .btn-primary, .vid-btn, .tool-ki__btn):focus-visible {
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
 
-.knopf:disabled {
-    opacity: .45;
+:is(.knopf, .btn-ghost, .btn-primary, .vid-btn, .tool-ki__btn):disabled {
+    opacity: .55;
     cursor: default;
 }
 
@@ -43,31 +50,26 @@
     display: none;
 }
 
-.knopf--haupt {
-    border-color: transparent;
-    background: var(--accent, #3a7bd5);
-    color: #fff;
-}
-
-.knopf--haupt:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent, #3a7bd5) 88%, black);
-}
-
-.knopf--still {
-    height: auto;
-    padding: 0;
+:is(.knopf--haupt, .btn-primary, .vid-btn--primary, .tool-ki__btn) {
     border: 0;
-    background: none;
-    color: var(--text-dim, #5c6677);
-    font-size: .85rem;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background: var(--accent);
+    box-shadow: 0 3px 0 var(--accent-dark);
+    color: var(--on-accent);
 }
 
-.knopf--still:hover:not(:disabled) {
-    background: none;
-    color: var(--text, #1f2330);
+:is(.knopf--haupt, .btn-primary, .vid-btn--primary, .tool-ki__btn):hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 88%, white);
+}
+
+:is(.knopf--haupt, .btn-primary, .vid-btn--primary, .tool-ki__btn):active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--accent-dark);
+}
+
+:is(.knopf--haupt, .btn-primary, .vid-btn--primary, .tool-ki__btn):disabled {
+    opacity: 1;
+    background: var(--border);
+    box-shadow: none;
+    color: var(--text-dim);
 }
 
 /* Hauptknopf mit Wartezeit (Recall): gesperrt, füllt sich in --wartezeit von links, dann frei.
@@ -80,8 +82,8 @@
 
 .knopf--haupt.knopf--wartet,
 .knopf--haupt.knopf--wartet:disabled {
-    opacity: 1;
-    background: color-mix(in srgb, var(--accent, #3a7bd5) 38%, transparent);
+    background: color-mix(in srgb, var(--accent) 38%, var(--panel-solid));
+    color: var(--on-accent);
 }
 
 .knopf--wartet::before {
@@ -89,7 +91,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--accent, #3a7bd5);
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: left center;
     animation: knopf-warten var(--wartezeit, 5s) linear forwards;

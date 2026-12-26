@@ -605,7 +605,13 @@ html.light .check-card[data-session-scope="outside"] {
         text-align: left;
     }
 
+    .check-card__fuss > .knopf {
+        padding-inline: 10px;
+        font-size: .9rem;
+    }
+
     .check-card__fuss > .knopf--haupt {
+        min-width: 96px;
         margin-left: auto;
     }
 }

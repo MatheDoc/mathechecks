@@ -696,7 +696,7 @@ html.calculator-resizing * {
     padding: 0 10px 0 16px;
     border-bottom: 1px solid var(--border);
     color: var(--text);
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-ui);
     user-select: none;
     -webkit-user-select: none;
 }
@@ -1543,8 +1543,8 @@ html.calculator-resizing * {
 
 .calculator .buttons--shared > .calc-key--exe {
     border-color: transparent;
-    background: color-mix(in srgb, var(--hauptfarbe) 72%, var(--rechner-taste));
-    color: #ffffff;
+    background: var(--hauptfarbe);
+    color: var(--on-accent);
     font-size: calc(var(--calculator-key-font-size, 19px) * 0.85);
     font-weight: 700;
     letter-spacing: 0.03em;

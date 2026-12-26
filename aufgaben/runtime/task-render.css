@@ -202,9 +202,9 @@
     white-space: nowrap;
 }
 
-.select2-dropdown.mc-select2-dropdown .select2-results__option--highlighted {
-    background: color-mix(in srgb, var(--surface-hi) 60%, transparent);
-    color: var(--text, #253043);
+.select2-dropdown.mc-select2-dropdown .select2-results__option.select2-results__option--highlighted {
+    background: var(--accent-soft);
+    color: var(--text);
 }
 
 /* Training runtime scope */
@@ -254,6 +254,8 @@ html.light .check-card__runtime-task {
     padding: 10px 14px;
     border-radius: 12px;
     background: var(--akzent-flaeche);
+    /* Linien auf der getönten Fläche kräftiger, sonst im Dunkeln kaum sichtbar */
+    --border: color-mix(in srgb, var(--text) 20%, transparent);
     box-sizing: border-box;
 }
 
@@ -416,17 +418,9 @@ html.light .check-card__runtime-task {
 
 /* ═══ Eingabefeld ══════════════════════════════════════════════
    Ein Baustein für Teilaufgaben und Darstellungen (Vier-Felder-Tafel …), Grundform auch für
-   Recall und Feynman. Kasten, Inhalt der Aufgabenfelder in Tinte; nach dem Prüfen grün oder rot,
+   Recall und Feynman. Kasten, Eingaben in der Schrift der Oberfläche; nach dem Prüfen grün oder rot,
    Lösung als Schild am Feldrand (eigene Eingabe bleibt). Breite fest (Länge der Lösung),
    damit Prüfen und Lösungen nichts verschieben (docs/design-entwurf/entscheidungen.md). */
-
-@font-face {
-    font-family: "Caveat";
-    src: url("../../assets/fonts/caveat/caveat-latin-wght.woff2") format("woff2");
-    font-weight: 400 700;
-    font-style: normal;
-    font-display: swap;
-}
 
 /* Feldbaustein: auch außerhalb der Aufgaben nutzbar über .feld-bereich (Warm-Up) */
 :is(.check-card__runtime-task, .feld-bereich) {
@@ -438,7 +432,6 @@ html.light .check-card__runtime-task {
     --feld-richtig: var(--green, #2e9d55);
     --feld-falsch: var(--rose, #d65c5c);
     --feld-teilweise: var(--amber, #d9901a);
-    --feld-tinte: var(--ink, #2f43c9);
 }
 
 :is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-select, .answer-numopt-input) {
@@ -478,30 +471,27 @@ html.light .check-card__runtime-task {
     opacity: .78;
 }
 
-/* Aufgabenfelder (data-answer-part): Tinte, eine feste Breite (5 Ziffern mit Komma; breite Tabellen setzen --feld-breite für Geldbeträge), Längeres läuft seitlich weiter */
+/* Aufgabenfelder (data-answer-part): eine feste Breite (5 Ziffern mit Komma; breite Tabellen setzen --feld-breite für Geldbeträge), Längeres läuft seitlich weiter */
 :is(.check-card__runtime-task, .feld-bereich) :is(.answer-input[data-answer-part], [data-answer-part] .answer-numopt-input) {
     /* rechts Platz für das Symbol im Feld (Mikrofon oder Auge) */
     width: var(--feld-breite, 106px);
     height: 42px;
-    padding: 4px 30px 0 10px;
+    padding: 8px 30px 8px 10px;
     overflow: hidden;
     /* einzeilig: kein Umbruch, lange Eingaben laufen seitlich weiter */
     white-space: pre;
-    color: var(--feld-tinte);
-    font-family: var(--font-ink, "Caveat", "Segoe Print", cursive);
-    font-size: 1.5rem;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-variant-numeric: tabular-nums;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.4;
 }
 
-/* <input> zentriert die Zeile selbst (anders als <textarea>): Polster unten statt oben, sonst sitzt die Tinte zu tief */
-:is(.check-card__runtime-task, .feld-bereich) :is(input.answer-input[data-answer-part], [data-answer-part] input.answer-numopt-input) {
-    padding-top: 0;
-    padding-bottom: 3px;
-}
 
 :is(.check-card__runtime-task, .feld-bereich) :is(.answer-input[data-answer-part], [data-answer-part] .answer-numopt-input)::placeholder {
-    font: 400 .78rem/2.5 system-ui, sans-serif;
+    font-size: .85rem;
+    font-weight: 400;
 }
 
 :is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-select).is-correct,
@@ -588,7 +578,10 @@ html.light .check-card__runtime-task {
     border-radius: 6px;
     background: color-mix(in srgb, var(--feld-richtig) 12%, var(--card-surface-1, #fff));
     color: var(--feld-richtig);
-    font: 600 1rem/1.25 var(--font-ink, "Caveat", "Segoe Print", cursive);
+    font-family: inherit;
+    font-size: .86rem;
+    font-weight: 600;
+    line-height: 1.4;
     text-align: left;
     white-space: normal;
     pointer-events: none;
@@ -612,7 +605,7 @@ html.light .check-card__runtime-task {
     background: color-mix(in srgb, var(--feld-teilweise) 10%, var(--feld-flaeche));
 }
 
-/* Freitext in Tinte (Recall, Feynman): volle Breite, wächst mit, Lösungsschild unter dem Feld im Fluss */
+/* Freitext (Recall, Feynman): volle Breite, wächst mit, Lösungsschild unter dem Feld im Fluss */
 :is(.check-card__runtime-task, .feld-bereich) .answer-field-group--text {
     display: flex;
     width: 100%;
@@ -629,18 +622,18 @@ html.light .check-card__runtime-task {
     display: block;
     width: 100%;
     min-height: 44px;
-    padding: 5px 36px 3px 12px;
-    color: var(--feld-tinte);
-    font-family: var(--font-ink, "Caveat", "Segoe Print", cursive);
-    font-size: 1.4rem;
-    font-weight: 600;
-    line-height: 1.3;
+    padding: 9px 36px 9px 12px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
     white-space: pre-wrap;
     overflow: hidden;
 }
 
 :is(.check-card__runtime-task, .feld-bereich) textarea.answer-input[data-answer-text]::placeholder {
-    font: 400 .85rem/2.3 system-ui, sans-serif;
+    font-size: .9rem;
 }
 
 :is(.check-card__runtime-task, .feld-bereich) .answer-field-group--text > .feld-auge {

@@ -84,8 +84,8 @@
 
 .konto-auth-mode-button[aria-pressed="true"] {
   color: var(--text);
-  background: color-mix(in srgb, var(--teal-soft) 82%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 26%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 82%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 26%, var(--border));
 }
 
 .konto-oauth {
@@ -110,8 +110,8 @@
 }
 
 .konto-oauth-button:hover {
-  border-color: color-mix(in srgb, var(--teal) 36%, var(--border));
-  background: color-mix(in srgb, var(--teal-soft) 70%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
 }
 
 .konto-oauth-button:disabled {
@@ -215,7 +215,6 @@
 .konto-email-auth .btn-primary {
   width: 100%;
   min-height: 3.25rem;
-  border-radius: 999px;
 }
 
 .konto-auth-card .konto-consent-note {
@@ -226,7 +225,7 @@
 }
 
 .konto-consent-note a {
-  color: var(--teal);
+  color: var(--accent);
 }
 
 html.light .konto-form input {
@@ -251,28 +250,28 @@ html.light .konto-auth-mode-button[aria-pressed="true"] {
 .konto-delete-form {
   margin-top: 0.35rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 123, 123, 0.22);
+  border-top: 1px solid color-mix(in srgb, var(--rose) 22%, transparent);
 }
 
 .konto-account-card {
-  border-color: color-mix(in srgb, var(--teal) 18%, var(--border));
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--border));
 }
 
 .konto-delete-form input {
-  border-color: rgba(255, 123, 123, 0.28);
+  border-color: color-mix(in srgb, var(--rose) 28%, transparent);
 }
 
-.konto-danger-button {
-  color: #ff7b7b;
-  border-color: rgba(255, 123, 123, 0.34);
+.konto-danger-button.btn-ghost {
+  color: var(--rose);
+  border-color: color-mix(in srgb, var(--rose) 34%, transparent);
 }
 
 [data-konto-notice][data-tone="success"] {
-  color: var(--teal);
+  color: var(--accent);
 }
 
 [data-konto-notice][data-tone="error"] {
-  color: #ff7b7b;
+  color: var(--rose);
 }
 
 @media (max-width: 640px) {
@@ -286,14 +285,14 @@ html.light .konto-auth-mode-button[aria-pressed="true"] {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--teal);
+  color: var(--accent);
   font: inherit;
   font-size: 0.95rem;
   cursor: pointer;
 }
 
 .konto-link-button:hover {
-  color: color-mix(in srgb, var(--teal) 72%, white);
+  color: color-mix(in srgb, var(--accent) 72%, white);
 }
 
 .konto-link-button[hidden] {

@@ -580,7 +580,7 @@
     top: 0;
     width: 5px;
     height: 10px;
-    border: solid #fff;
+    border: solid var(--on-accent);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
@@ -648,7 +648,7 @@
         top: 1px;
         width: 4px;
         height: 9px;
-        border: solid #fff;
+        border: solid var(--on-accent);
         border-width: 0 2px 2px 0;
         transform: rotate(45deg);
     }
@@ -760,7 +760,7 @@
     height: 20px;
     border-radius: 999px;
     background: var(--cw-ok);
-    color: #fff;
+    color: var(--panel-solid);
     font-size: 0.72rem;
     font-weight: 800;
     line-height: 20px;

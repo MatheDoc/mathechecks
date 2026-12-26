@@ -18,52 +18,59 @@
 }
 
 /* ─────────────────────── Design-Tokens (Dark = Default) ───── */
+/* Farbton Indigo, abgeleitet aus docs/design-entwurf/final/design.css (oklch, Farbton 279).
+   Als Hexwerte, weil Diagramme und Rechner die Tokens per JavaScript lesen.
+   --accent-dark: Kante der Knöpfe; --on-accent: Schrift und Symbole auf --accent-Flächen.
+   Grün, Rot und Gelbbraun (--green, --rose, --amber) nur als Rückmeldung. */
 :root {
-  --bg: #0f0f14;
-  --bg-subtle: #16161e;
+  --bg: #111218;
+  --bg-subtle: #16171e;
   --surface: rgba(255, 255, 255, 0.04);
-  --surface-hi: rgba(255, 255, 255, 0.07);
-  --border: rgba(255, 255, 255, 0.07);
-  --text: #d7d7da;
-  --text-body: #c9c9d8;
-  --text-dim: #bfbfbf;
-  --text-muted: #5a5a6e;
-  --accent: #7c6aff;
-  --accent-soft: rgba(124, 106, 255, 0.15);
+  --surface-hi: rgba(255, 255, 255, 0.08);
+  --border: #323442;
+  --text: #e9eaf3;
+  --text-body: #dcdde7;
+  --text-dim: #a6a9c1;
+  --text-muted: #84879f;
+  --accent: #abb3ff;
+  --accent-dark: #767cd3;
+  --on-accent: #151636;
+  --accent-soft: #292b53;
   --teal: #3dd6c8;
   --teal-soft: rgba(61, 214, 200, 0.12);
-  --amber: #f5a623;
-  --amber-soft: rgba(245, 166, 35, 0.12);
-  --rose: #f76c6c;
-  --rose-soft: rgba(247, 108, 108, 0.10);
+  --amber: #eebf5a;
+  --amber-soft: rgba(238, 191, 90, 0.12);
+  --rose: #ff938c;
+  --rose-soft: rgba(255, 147, 140, 0.12);
   --blue: #4c9aff;
   --blue-soft: rgba(76, 154, 255, 0.12);
   --lavender: #a78bfa;
   --lavender-soft: rgba(167, 139, 250, 0.12);
-  --green: #4ade80;
-  --green-soft: rgba(74, 222, 128, 0.10);
+  --green: #74d28f;
+  --green-soft: rgba(116, 210, 143, 0.12);
   --pink: #f472b6;
   --pink-soft: rgba(244, 114, 182, 0.10);
   --r: 16px;
   --r-lg: 24px;
   --radius: var(--r);
   --card: var(--surface);
-  --panel-solid: #1a1a24;
-  --card-surface-1: rgba(30, 30, 43, 0.92);
-  --card-surface-2: rgba(24, 24, 36, 0.92);
+  --panel-solid: #1a1b24;
+  --card-surface-1: #1a1b24;
+  --card-surface-2: #181921;
   /* Eingabefelder systemweit: neutral; Systemfarbe (--accent) nur beim Fokus */
   --field-bg: var(--card-surface-2);
-  --field-border: rgba(255, 255, 255, 0.12);
+  --field-border: #6c7089;
   --field-radius: 10px;
   --field-placeholder: color-mix(in srgb, var(--text-muted) 78%, var(--text) 22%);
-  /* Tinte: Eingaben der Lernenden in Handschrift und Füllerblau (docs/design-entwurf/entscheidungen.md) */
-  --font-ink: "Caveat", "Segoe Print", cursive;
-  --ink: #9db0ff;
+  /* Schrift der Oberfläche und aller Eingaben */
+  --font-ui: "Geist", system-ui, -apple-system, sans-serif;
+  /* Knöpfe (knopf.css): eckiger als Karten, mit Kante nach unten */
+  --knopf-radius: 7px;
   --nav-tab-bg: rgba(255, 255, 255, 0.06);
   --nav-tab-bg-active: rgba(255, 255, 255, 0.12);
   --nav-tab-text: #bfc0d4;
   --nav-tab-text-active: #f3f3fb;
-  --dropdown-bg: #1d1d2a;
+  --dropdown-bg: #20222d;
   --dropdown-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   /* Menüs (Kopfzeile, Kartenmenüs): Überfahren hellgrau, aktive Option etwas kräftiger */
   --menu-hover: var(--surface-hi);
@@ -84,38 +91,39 @@
 
 /* ─────────────────────── Light-Mode Tokens ──────────────────── */
 html.light {
-  --bg: #f4f4f8;
-  --bg-subtle: #eaeaef;
-  --surface: rgba(0, 0, 0, 0.03);
-  --surface-hi: rgba(0, 0, 0, 0.06);
-  --border: rgba(0, 0, 0, 0.09);
-  --text: #434343;
-  --text-body: #262626;
-  --text-dim: #5a5a72;
-  --text-muted: #8a8a9e;
-  --accent: #6c5ce7;
-  --accent-soft: rgba(108, 92, 231, 0.12);
+  --bg: #eff0f6;
+  --bg-subtle: #e7e9f2;
+  --surface: rgba(26, 27, 51, 0.03);
+  --surface-hi: rgba(26, 27, 51, 0.065);
+  --border: #dbddea;
+  --text: #1a1b33;
+  --text-body: #22243a;
+  --text-dim: #585b77;
+  --text-muted: #6b6f8c;
+  --accent: #4b43c1;
+  --accent-dark: #31288d;
+  --on-accent: #ffffff;
+  --accent-soft: #e6eaff;
   --teal: #00b894;
   --teal-soft: rgba(0, 184, 148, 0.10);
-  --amber: #e17a13;
-  --amber-soft: rgba(225, 122, 19, 0.10);
-  --rose: #e04040;
-  --rose-soft: rgba(224, 64, 64, 0.08);
+  --amber: #875a00;
+  --amber-soft: rgba(135, 90, 0, 0.1);
+  --rose: #c0272d;
+  --rose-soft: rgba(192, 39, 45, 0.08);
   --blue: #3a7bd5;
   --blue-soft: rgba(58, 123, 213, 0.10);
   --lavender: #8b6fde;
   --lavender-soft: rgba(139, 111, 222, 0.10);
-  --green: #27ae60;
-  --green-soft: rgba(39, 174, 96, 0.08);
+  --green: #1b7a37;
+  --green-soft: rgba(27, 122, 55, 0.09);
   --pink: #d94d93;
   --pink-soft: rgba(217, 77, 147, 0.08);
   --panel-solid: #ffffff;
-  --card-surface-1: rgba(255, 255, 255, 0.985);
-  --card-surface-2: rgba(252, 253, 255, 0.975);
+  --card-surface-1: #ffffff;
+  --card-surface-2: #ffffff;
   --field-bg: var(--card-surface-2);
-  --field-border: rgba(0, 0, 0, 0.14);
+  --field-border: #898dab;
   --field-placeholder: color-mix(in srgb, var(--text-muted) 78%, var(--text) 22%);
-  --ink: #2f43c9;
   --nav-tab-bg: rgba(0, 0, 0, 0.06);
   --nav-tab-bg-active: #ffffff;
   --nav-tab-text: #4a4d63;
@@ -129,16 +137,6 @@ html.light {
   --menu-text-strong: var(--text-body);
   --scrollbar-thumb: #b8c3d3;
   --scrollbar-track: #e7edf4;
-}
-
-html.light body::before {
-  background: radial-gradient(circle, rgba(108, 92, 231, 0.10), transparent 70%);
-  opacity: 0.5;
-}
-
-html.light body::after {
-  background: radial-gradient(circle, rgba(0, 184, 148, 0.08), transparent 70%);
-  opacity: 0.5;
 }
 
 html.light .card {
@@ -170,7 +168,7 @@ html {
 }
 
 body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-ui);
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -285,34 +283,6 @@ tbody tr:last-child>* {
 
 .vft-table tr> :last-child {
   border-left: 2px solid var(--table-border-strong);
-}
-
-/* Ambient background blobs */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.35;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body::before {
-  width: 600px;
-  height: 600px;
-  top: -200px;
-  left: -100px;
-  background: radial-gradient(circle, rgba(124, 106, 255, 0.3), transparent 70%);
-}
-
-body::after {
-  width: 500px;
-  height: 500px;
-  bottom: -180px;
-  right: -80px;
-  background: radial-gradient(circle, rgba(61, 214, 200, 0.2), transparent 70%);
 }
 
 /* ─────────────────────── Image ─────────────────────── */
@@ -879,43 +849,7 @@ body.module-fullscreen .topbar {
 
 /* ─────────────────────── Buttons ─────────────────────── */
 
-.btn-ghost {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-dim);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 9px 16px;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 180ms;
-}
-
-.btn-ghost:hover {
-  background: var(--surface-hi);
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.btn-primary {
-  border: 0;
-  background: linear-gradient(135deg, var(--accent), #9b8aff);
-  color: #fff;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 9px 20px;
-  border-radius: 12px;
-  cursor: pointer;
-  box-shadow: 0 4px 18px rgba(124, 106, 255, 0.35);
-  transition: transform 160ms, box-shadow 160ms;
-}
-
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(124, 106, 255, 0.5);
-}
+/* .btn-primary und .btn-ghost (Konto) sehen aus wie .knopf--haupt und .knopf: siehe knopf.css */
 
 /* ─────────────────────── Bento Grid ─────────────────────── */
 .bento {
