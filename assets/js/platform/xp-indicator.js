@@ -153,12 +153,12 @@ function getToastStack(root) {
     stack.setAttribute("aria-live", "polite");
     document.body.appendChild(stack);
   }
-  // Unter dem Ring, wenn die Leiste oben liegt, sonst rechts daneben; ohne Leiste (Vollbild) oben rechts.
+  // Unter dem Ring, wenn er oben steht (Modulkopf, Leiste oben), sonst rechts daneben; ohne Ring (Vollbild) oben rechts.
   const ringRect = root?.querySelector(".xp-anzeige__ring")?.getBoundingClientRect();
   if (ringRect && ringRect.width > 0) {
-    const oben = document.documentElement.classList.contains("leiste-oben");
+    const oben = ringRect.top < window.innerHeight / 2;
     stack.style.top = `${Math.round(oben ? ringRect.bottom + 6 : ringRect.top)}px`;
-    stack.style.left = `${Math.round(oben ? ringRect.left + ringRect.width / 2 : ringRect.right + 90)}px`;
+    stack.style.left = `${Math.round(oben ? Math.min(ringRect.left + ringRect.width / 2, window.innerWidth - 120) : ringRect.right + 90)}px`;
     stack.style.right = "auto";
     stack.classList.add("is-anchored");
   } else {

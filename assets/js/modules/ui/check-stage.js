@@ -1,7 +1,7 @@
 // Bühne der Bibliotheksmodule: ein Check zur Zeit, Wechsel über die Check-Liste der Leiste (ui/check-liste.js).
 // Kartenmaß: cards.css (.check-stage). Links mit #check-<N> wählen den Check; der Wechsel meldet sich als Ereignis
 // „check-stage:change“ (detail: checkId, check), dem z. B. die Werkzeugspalte folgt.
-import { bindeCheckListe, markiereCheck } from "./check-liste.js?v=20261226-rahmen";
+import { bindeCheckListe, markiereCheck } from "./check-liste.js?v=20261226-ordnung";
 
 // Startcheck: ausdrücklich gewünschter Check (z. B. ?check_id=), sonst #check-<N>, sonst der zuletzt gewählte.
 export function initCheckStage({ root, sections = [], checks = [], preferredCheckId = "", lastCheckId = "", onChange = null } = {}) {

@@ -26,7 +26,7 @@ function zeigeInListe(wahl) {
   if (w.top < k.top || w.bottom > k.bottom) kasten.scrollTop += w.top - k.top - (k.height - w.height) / 2;
 }
 
-// Arbeitsblatt in der Werkzeugleiste: nur in Lernbereichen mit Blättern, gesperrt bei Checks ohne Blatt.
+// Arbeitsblatt in der Modulleiste: nur in Lernbereichen mit Blättern, gesperrt bei Checks ohne Blatt.
 let blaetter = null;
 async function setzeArbeitsblatt(checkId) {
   const link = document.querySelector("[data-ab-ziel]");

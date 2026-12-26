@@ -19,7 +19,7 @@ import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261226-
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261226-komma";
-import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261226-rahmen";
+import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261226-ordnung";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";
 
 const body = document.body;

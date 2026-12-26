@@ -10,8 +10,9 @@ Grundlage für den Umbau ist der letzte Entwurf in `final/` (aus Variante I, „
 
 - **Farbton:** Indigo (`data-ton="indigo"`). Gelb nur für den Knopf „Weiter“ auf Startseite und Übersicht. Grün, Rot und Gelbbraun nur als Rückmeldung.
 - **Schülereingaben in normaler Schrift**, keine Handschrift und kein Füllerblau mehr. Gilt auch für Recall, Feynman und Notizen.
-- **Breite:** Der Platz des Moduls entscheidet, nicht der Bildschirm. Training, Warm-Up und Feynman ab 700 px zweispaltig; Video, Test und Recall eine zentrierte Spalte (680 px); Skript in Lesebreite. Unter 1000 px legt sich ein geöffnetes Werkzeug über die Karte.
-- **Checks:** ab 1600 px links ausgeschrieben, darunter als Nummern, unter 900 px hinter dem Knopf „Checks“ oben rechts.
+- **Breite:** Der Platz des Moduls entscheidet, nicht der Bildschirm. Training, Warm-Up und Feynman ab 700 px zweispaltig; Video, Test und Recall eine zentrierte Spalte (680 px); Skript in Lesebreite. Ein geöffnetes Werkzeug steht ab 700 px neben der Karte, darunter kommt es von unten.
+- **Feste Ordnung (2026-12-26):** Checks links, Module oben, Hilfen rechts, Menü immer oben rechts. Nur ein Umbruch bei 1000 px, an dem alles zusammen wechselt (vorher 700, 900 und 1000 px und ein eigener der Modulleiste). Die Modulleiste steht immer unter dem Titel; Skript und Arbeitsblatt gehören dazu, weil sie die Seite wechseln. Vollbild steht neben dem Menü.
+- **Checks:** ab 1600 px links ausgeschrieben, darunter als Nummern, unter 1000 px hinter dem Knopf „Checks“ oben rechts neben dem Menü.
 - **Auswahlfelder im Training:** Der Inhalt entscheidet, nicht die Breite. Genau zwei kurze Möglichkeiten (richtig/falsch, ja/nein) stehen immer offen da und sind direkt anklickbar. Alles andere ist immer ein Feld zum Aufklappen; die Liste liegt über der Seite und verschiebt nichts. Bei kurzer Frage steht das Feld daneben. Die Lösung erscheint als grünes Schild darunter.
 - **Test:** Die Antworten stehen immer untereinander, auch auf breiten Bildschirmen, kein 2 × 2. Der Weißraum neben Test, Recall und Video ist gewollt.
 - **Modulleiste am Handy:** nur Symbole, allein das aktuelle Modul mit Namen. Die Namen aller Module stehen neben den Symbolen in der Übersicht.

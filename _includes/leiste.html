@@ -1,7 +1,7 @@
 {% comment %}
 Leiste links (Layouts module und shell), schmale Fenster: oben. Aussehen: assets/css/rahmen.css, Verhalten: assets/js/rahmen.js.
   Modulseiten: Liste der Checks. Übrige Seiten (Übersicht, Startseite, Konto …): Menü.
-Drei Formen als Klasse am <html>: leiste-oben (unter 900 px oder sehr niedrig), leiste-schmal (nur Nummern),
+Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Nummern),
 leiste-breit (ab 1600 px oder aufgeklappt). Das Skript direkt darunter setzt sie vor dem ersten Zeichnen.
 Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Modul verschieden).
 {% endcomment %}
@@ -13,7 +13,7 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
         var html = document.documentElement, modul = {{ ist_modul }}, form = '';
         var wahl = function () { try { return localStorage.getItem('mathechecks-leiste') || ''; } catch (e) { return ''; } };
         function setze() {
-            var neu = innerWidth < 900 || innerHeight < 520 ? 'oben' : !modul ? 'breit' : wahl() || (innerWidth >= 1600 ? 'breit' : 'schmal');
+            var neu = innerWidth < 1000 || innerHeight < 520 ? 'oben' : !modul ? 'breit' : wahl() || (innerWidth >= 1600 ? 'breit' : 'schmal');
             if (neu === form) return;
             form = neu;
             html.classList.remove('leiste-oben', 'leiste-schmal', 'leiste-breit', 'leiste-auf');

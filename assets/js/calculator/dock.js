@@ -3,7 +3,7 @@
     const OPEN_STATE_KEY = 'calculator-overlay-open-v1';
     const WIDTH_KEY = 'calculator-dock-width-v1';
     // Muss mit dem Breakpoint in rahmen.css übereinstimmen.
-    const DOCK_MEDIA_QUERY = '(min-width: 1000px)';
+    const DOCK_MEDIA_QUERY = '(min-width: 700px)';
     const MIN_WIDTH = 320;
     const DEFAULT_MAX_WIDTH = 480;
     const MIN_CONTENT_WIDTH = 440;

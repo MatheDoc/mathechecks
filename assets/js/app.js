@@ -1,14 +1,14 @@
-import { initTrainingModule } from "./modules/training.js?v=20261226-spalte";
-import { initRecallModule } from "./modules/recall.js?v=20261226-link";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261226-spalte";
-import { initTestModule } from "./modules/test.js?v=20261226-link";
+import { initTrainingModule } from "./modules/training.js?v=20261226-ordnung";
+import { initRecallModule } from "./modules/recall.js?v=20261226-ordnung";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261226-ordnung";
+import { initTestModule } from "./modules/test.js?v=20261226-ordnung";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261226-komma";
 import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261226-skript";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-skript";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-ordnung";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261226-komma";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
-import { initWarmupModule } from "./modules/warmup.js?v=20261226-komma";
-import { initVideoModule } from "./modules/video.js?v=20261226-link";
+import { initWarmupModule } from "./modules/warmup.js?v=20261226-ordnung";
+import { initVideoModule } from "./modules/video.js?v=20261226-ordnung";
 import "./modules/ui/tool-panel.js?v=20261226-spalte"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 

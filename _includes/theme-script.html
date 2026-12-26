@@ -6,7 +6,6 @@
 
         function applyThemeState(isLight) {
             document.documentElement.classList.toggle('light', isLight);
-            toggles.forEach((toggle) => toggle.classList.toggle('is-active', isLight));
         }
 
         applyThemeState(localStorage.getItem(THEME_KEY) === 'light');

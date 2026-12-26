@@ -1,5 +1,5 @@
 // Skript: Die Check-Liste der Leiste springt zum Beispiel eines Checks (.check-anker) und folgt dem Scrollen.
-import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261226-rahmen";
+import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261226-ordnung";
 
 export function initSkriptHeadingNav({ root }) {
     if (!root) return;
