@@ -36,6 +36,8 @@ Die Schwierigkeit steigt, jedes Kapitel hat einen eigenen Kern, kein Check fehlt
 
 Grundlage gebaut am 2026-12-26 (Schritt 1). Wie man Blatt, Farben, Kulissen und Kacheln einbindet, steht in `planspiele/deadstock-1/README.md` und `planspiele/kapitel-baustein/README.md`. Wo ein Plan `F`, `A` als fest im Blatt beschreibt oder die Sneaker als offen nennt, ist das erledigt.
 
+„Acht von acht“, „Verschollen im Zoll“ und „Die krumme Naht“ sind gebaut und zusammengeführt. Der Autor hat sie ohne Einzelsichtung freigegeben, kleinere Mängel dürfen auf der Website auffallen und werden dann behoben. Als Nächstes: Nasse Kartons, Zurück an Absender.
+
 ## Bauen
 
 1. **Grundlage** (eine Sitzung, vor allem anderen): `blatt.js` nach Punkt 1 und 2 samt Prüfung, Scanner danach vollständig prüfen; `ware.js` mit den sechs neuen Sneakern; Zeichnungen und Farben je Stufe in eigenen Dateien (`bilder-flohmarkt.js`, `bilder-shop.js`), damit die Stränge nicht dieselbe Datei ändern; Paare antippen in `kapitel-baustein/kapitel.js`, danach alle Kapitel aller Spiele prüfen.

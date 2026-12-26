@@ -1,6 +1,6 @@
 # Baustein für Planspiel-Kapitel
 
-Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, eins in `velotec-2/`, vier in `aussenposten-1/`, zwei in `bude-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, eins in `velotec-2/`, vier in `aussenposten-1/`, zwei in `bude-1/`, vier in `deadstock-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
 
 | Kapitel | Ansehen für |
 |---|---|

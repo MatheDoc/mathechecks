@@ -4,10 +4,12 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 
 | Stufe | Kapitel | Stand |
 |---|---|---|
-| Flohmarkt | Acht von acht (`acht`), Nasse Kartons (`kartons`) | angekündigt |
-| Online-Shop | Verschollen im Zoll (`zoll`), Zurück an Absender (`absender`) | angekündigt |
+| Flohmarkt | Acht von acht (`acht/`) | gebaut am 2026-12-26, vom Autor ohne Einzelsichtung freigegeben |
+| | Nasse Kartons (`kartons`) | angekündigt |
+| Online-Shop | Verschollen im Zoll (`zoll/`) | wie „Acht von acht“ |
+| | Zurück an Absender (`absender`) | angekündigt |
 | Prüfzentrum | Der Scanner piept (`scanner/`) | gebaut am 2026-12-25, gesichtet und überarbeitet am 2026-12-26 |
-| | Die krumme Naht (`naht`) | angekündigt |
+| | Die krumme Naht (`naht/`) | wie „Acht von acht“ |
 
 - `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal und Kapitelliste nachziehen.
 - `index.html`: Startseite. Streetwear-Look: oben der Verkauf auf dem Parkdeck vor einer Betonwand mit Graffiti, darunter der Shop im Handy, zuletzt das Prüfzentrum, dazwischen Klebeband. Keine Marktstände oder Lichterketten, das ist die Bude.
@@ -22,6 +24,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | `bilder.js` | `DeadBilder`: Sneaker (`FORM` halb oder hoch, `MODELLE` mit Farben, Muster, Sohle, Zutaten; jede Größe wird einmal gezeichnet und dann kopiert), Schuhkartons, Pakete, Sprühschrift, Scanner, Kulissen, Kartenbilder aller sechs Kapitel, Personen (`LEUTE`) |
 | `bilder-flohmarkt.js`, `bilder-shop.js` | ergänzen `DeadBilder` um Sneaker, Personen, Kulisse und Auswahlkarte ihrer Stufe; die Startseite lädt beide |
 | `deadstock.css` | Farben des Prüfzentrums und der Startseite, Aussehen des Blatts |
+| `bilder-pruefzentrum.js` | Labortisch, Kasse, Ersatzkartons und der Trainer `liga` für „Die krumme Naht“ |
 | `flohmarkt.css`, `shop.css` | Farben der beiden anderen Stufen |
 
 ### Baum- und Tafelblatt
@@ -54,6 +57,6 @@ Nach `deadstock.css` die Farben der Stufe laden, nach `bilder.js` die Zeichnunge
 |---|---|---|---|---|
 | Flohmarkt | `Ware.FLOHMARKT` | `flohmarkt.css`, `bilder-flohmarkt.js` | `DeadBilder.decke` | `DeadBilder.deck` |
 | Online-Shop | `Ware.ONLINESHOP` | `shop.css`, `bilder-shop.js` | `DeadBilder.angebot` | `DeadBilder.versand` |
-| Prüfzentrum | `Ware.PRUEFZENTRUM` | | `DeadBilder.vitrine` | `DeadBilder.zentrum` |
+| Prüfzentrum | `Ware.PRUEFZENTRUM` | bei Bedarf `bilder-pruefzentrum.js` | `DeadBilder.vitrine` | `DeadBilder.zentrum` |
 
 Neue Personen und Bilder für die Läufe kommen in die Datei der Stufe (`Object.assign(LEUTE, { … })`), `DeadBilder.stift` enthält das Zeichenwerkzeug. Antworten durch Antippen: `../kapitel-baustein/README.md`.

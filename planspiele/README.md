@@ -18,7 +18,7 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `aussenposten-gemeinsam/` | Güter, Stationen, Diagramm, Matrizenrechner, Bilder und Aussehen für die Kapitel des Außenpostens. |
 | `bude-1/` | „Die Bude“ auf dem Baustein, bisher mit den Kapiteln „Krauses Erbe“ und „Die Abendshow“, die übrigen vier sind angekündigt. |
 | `bude-gemeinsam/` | Räder, Verteilungstabelle, Bilder und Aussehen für die Kapitel der neuen Bude. |
-| `deadstock-1/` | „Deadstock“ auf dem Baustein, bisher mit dem Kapitel „Der Scanner piept“, die übrigen fünf sind angekündigt. |
+| `deadstock-1/` | „Deadstock“ auf dem Baustein, bisher mit vier Kapiteln, „Nasse Kartons“ und „Zurück an Absender“ sind angekündigt. |
 | `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Bilder und Aussehen für die Kapitel des neuen Deadstock. |
 | `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`), Aufbau in `<spiel>/README.md`. `bude`, `velotec` und `deadstock` sind alte Fassungen und bleiben, bis die neuen Spiele ihre Kapitel ersetzt haben. |
 

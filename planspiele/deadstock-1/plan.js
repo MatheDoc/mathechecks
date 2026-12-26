@@ -7,16 +7,16 @@ const SPIEL = Spiel({
   text: 'Du handelst mit gebrauchten Sneakern, erst auf dem Flohmarkt, dann im eigenen Shop, zuletzt mit Sammlerpaaren. Ob ein Paar echt ist, heil ankommt oder zurückgeschickt wird, weiß vorher niemand. Aber du kannst ausrechnen, wie oft es passiert, und danach entscheiden.',
   stufen: [
     { name: 'Flohmarkt', thema: 'Zählen, Anteile und Mengen: Was sagen die Listen wirklich?', kapitel: [
-      { key: 'acht', title: 'Acht von acht', kurz: 'Rico wirbt mit einer makellosen Liste. Wie viel ist seine Ware wert?', checks: [ZE(3), ZE(4)], folgt: true },
+      { key: 'acht', title: 'Acht von acht', kurz: 'Acht Paare geprüft, achtmal dasselbe Ergebnis. Wie viel ist Ricos Ware wert?', checks: [ZE(3), ZE(4)] },
       { key: 'kartons', title: 'Nasse Kartons', kurz: 'Regen hat die Lagerliste verwischt. Wie viele Paare haben welchen Mangel?', checks: [ZE(1), ZE(2), ZE(5), ZE(6)], folgt: true },
     ] },
     { name: 'Online-Shop', thema: 'Mehrere Schritte nacheinander: Wie viel kommt am Ende an?', kapitel: [
-      { key: 'zoll', title: 'Verschollen im Zoll', kurz: 'Unterwegs geht Ware verloren. Wie viele Paare musst du bestellen?', checks: [MZE(1), MZE(2), MZE(4)], folgt: true },
+      { key: 'zoll', title: 'Verschollen im Zoll', kurz: 'Unterwegs geht Ware verloren. Wie viele Paare musst du bestellen?', checks: [MZE(1), MZE(2), MZE(4)] },
       { key: 'absender', title: 'Zurück an Absender', kurz: 'Viele Pakete kommen zurück. Wer darf noch auf Rechnung kaufen?', checks: [MZE(3), MZE(5)], folgt: true },
     ] },
     { name: 'Prüfzentrum', thema: 'Vom Ergebnis zurück zur Ursache: Was verrät ein Alarm?', kapitel: [
       { key: 'scanner', title: 'Der Scanner piept', kurz: 'Nicht jedes Paar mit Alarm ist gefälscht. Was darf die Nachprüfung kosten?', checks: [BW(1), BW(3), BW(7)] },
-      { key: 'naht', title: 'Die krumme Naht', kurz: 'Jemand will Fälschungen an der Naht erkennen. Was ist der Hinweis wert?', checks: [BW(2), BW(4), BW(5), BW(6)], folgt: true },
+      { key: 'naht', title: 'Die krumme Naht', kurz: 'Jemand will Fälschungen an der Naht erkennen. Was ist der Hinweis wert?', checks: [BW(2), BW(4), BW(5), BW(6)] },
     ] },
   ],
   /* Texte der Links ins Training */

@@ -60,4 +60,3 @@ Im Lauf gibt es keinen Zufall, es treten die Schnittwerte ein. Bei einer falsche
 ## Prüfen
 
 - `pruefe_logik.js` (alle drei Sneaker zugleich: als zweite Angabe `novalite`, `wavepro` oder `onyxhigh`), danach `pruefe_logik.py` mit den geschriebenen Dateien. Python rechnet nur mit den Angaben, die links im Spiel stehen, und prüft jede Gleichung in Rechenwegen und Berichten.
-- Solange das Kapitel in `../plan.js` mit `folgt: true` steht, lädt es nicht. Zum Testen die Angabe streichen.
