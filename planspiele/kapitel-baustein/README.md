@@ -17,7 +17,7 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `planspiele/bude-1/erbe/` | eigener Rechner mit `rechenfeld` und `wertknopf` (Verteilungstabelle), der erst nach dem Ereignis dazukommt, Zufall Spiel für Spiel im Lauf |
 | `docs/prototypen/aussenposten-funksprueche/` | dasselbe Kapitel als Prototyp, vor dem Umzug ins Spiel |
 
-Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`).
+Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`), für die Nachspielzeit mit `planspiele/nachspielzeit-gemeinsam/` (`planspiele/nachspielzeit-1/README.md`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
@@ -172,7 +172,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 | `schluessel`, `guthaben` | nur ohne `spiel`: Schlüssel im `localStorage` und Startpunkte. Gespeichert werden der letzte Fall und das beste Ergebnis je Auswahl. |
 | `logik`, `auswahl` | Objekt aus `logik.js`; drei Karten der Auswahl mit `key`, `name`, `unter`, `text`; in allen Kapiteln einer Stufe dieselben drei (Regel in `docs/plattform/spiele-kapitelmuster.md`) |
 | `ablauf` | Nummern der Fragen und Entscheidungen, etwa `[0, 1, 2, 3, 4, menge, 5, 6, 7, vertrag]` |
-| `texte`, `leute` | wie im Beispiel; Personen siehe „Leute“ |
+| `texte`, `leute` | wie im Beispiel; Personen siehe „Leute“. `texte.start.hilfe` ersetzt den Satz über Rechner und Zettel im Startbild. |
 | `bild(x, W, H, m)`, `kulisse(c, W, H, t)` | zeichnen Auswahlkarte und Hintergrund (`t` in Sekunden) |
 | `links(s)`, `rechts(s)`, `male()` | HTML der Seitenspalten; `male` zeichnet danach die Bilder darin |
 | `meldung(was, s)` | `[wer, text]`, wenn sich vor dieser Frage (Nummer) oder Entscheidung (`id`) die Lage ändert, sonst `null` |
@@ -190,7 +190,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Bericht:** `kopf`, `wahl` (deine Entscheidung), `satz` (Szenario), `titel`, `spalten`, `zeilen`, `rechnung`. Der letzte Eintrag jeder Zeile ist ihre Klasse: `deine`, `sgut`, `sschlecht` oder `''`.
 
-**Taschenrechner und Zwischenergebnisse:** Er kennt Grundrechenarten, `^`, Klammern, `e` und `ln( )`; ein Exponent mit mehreren Faktoren braucht Klammern (`e^(-0,3*5)`). Der Platzhalter heißt x, mit der Angabe `variable: 't'` in `Kapitel.starte` anders. `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
+**Taschenrechner und Zwischenergebnisse:** Er kennt Grundrechenarten, `^`, Klammern, `e`, `ln( )` und den Logarithmus mit Basis, `log_1,03(1,5)` oder `log(1,03; 1,5)`; eine Wurzel schreibt man als Potenz (`1,2^(1/6)`); ein Exponent mit mehreren Faktoren braucht Klammern (`e^(-0,3*5)`). Der Platzhalter heißt x, mit der Angabe `variable: 't'` in `Kapitel.starte` anders. `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
 
 **Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
 

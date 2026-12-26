@@ -21,12 +21,12 @@ let wo = ''; setTimeout(() => { if (!fertig) R.fehler.push('Zeitlimit, zuletzt: 
   const trage = v => [v].flat().forEach((x, j) => { const e = d.getElementById('ein-' + j); e.value = String(x).replace('.', ','); e.dispatchEvent(new w.Event('input', { bubbles: true })); });
   /* spielt das geladene Kapitel ab der Auswahl bis zur Bilanz, gibt die Punkte zurück */
   async function spiele(nr, gut, bis) {
-    const K = w.eval('Kapitel'), runde = v => [v].flat().map(x => Math.round(x * 100) / 100); d.querySelectorAll('[data-act=start]')[nr].click();
+    const K = w.eval('Kapitel'), runde = (v, tol) => { const g = tol < .005 ? 1e6 : 100; return [v].flat().map(x => Math.round(x * g) / g); }; d.querySelectorAll('[data-act=start]')[nr].click();
     for (let n = 0; n < 60; n++) {
       if (d.querySelector('[data-act=gelesen]')) klick('[data-act=gelesen]');
       const { typ, e } = K.schritt; if (n === bis) return null; if (typ === 'bilanz') { miss('Bilanz'); return K.S.log.reduce((a, l) => a + l.punkte, 0); }
       if (typ === 'entscheidung') { trage(e[gut ? 'beste' : 'schlecht'](K.S.s)); klick('[data-act=los]'); continue; }
-      if (typ === 'frage') { if (gut) { trage(runde(K.frageJetzt().soll)); klick('[data-act=antwort]'); } else { klick('[data-act=tipp]'); klick('[data-act=kauf]'); } }
+      if (typ === 'frage') { if (gut) { trage(runde(K.frageJetzt().soll, K.frageJetzt().tol)); klick('[data-act=antwort]'); } else { klick('[data-act=tipp]'); klick('[data-act=kauf]'); } }
       klick('#weiter');
     }
     throw new Error('keine Bilanz');

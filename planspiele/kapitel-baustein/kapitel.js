@@ -118,7 +118,7 @@ const Kapitel = (() => {
     const b = k.spiel.je(), hoch = bestes(), sockel = k.spiel.sockel(), t = k.texte;
     app.innerHTML = `<div class="hero">${k.spiel.zurueck || ''}<div class="sub">${t.start.ueber}</div><h1>${t.start.titel}</h1><p>${t.start.text}</p></div>
       <div class="modelle">${k.auswahl.map(m => `<button class="modell" data-act="start" data-k="${m.key}"><canvas data-bild="${m.key}"></canvas><h2>${m.name}</h2><p class="hell">${m.unter}</p><p style="margin-top:6px">${m.text}</p>${b[m.key] != null ? `<span class="best">Bestes Ergebnis: ${pkt(b[m.key])} Punkte</span>` : ''}</button>`).join('')}</div>
-      <p class="dim" style="margin-top:18px">${hoch != null ? `Dein Stand: <b class="hell">${zahl(sockel + hoch, 0)} Punkte</b>. Von diesem Kapitel zählt dein bestes Ergebnis, bisher ${pkt(hoch)}. ` : sockel === k.guthaben ? `Du startest mit ${zahl(sockel)} Punkten. ` : `Dein Stand: <b class="hell">${zahl(sockel, 0)} Punkte</b>. `}Rechner sind eingebaut, ein Zettel hilft. Jede Partie bringt neue Zahlen.</p>`;
+      <p class="dim" style="margin-top:18px">${hoch != null ? `Dein Stand: <b class="hell">${zahl(sockel + hoch, 0)} Punkte</b>. Von diesem Kapitel zählt dein bestes Ergebnis, bisher ${pkt(hoch)}. ` : sockel === k.guthaben ? `Du startest mit ${zahl(sockel)} Punkten. ` : `Dein Stand: <b class="hell">${zahl(sockel, 0)} Punkte</b>. `}${t.start.hilfe || 'Rechner sind eingebaut, ein Zettel hilft.'} Jede Partie bringt neue Zahlen.</p>`;
     app.querySelectorAll('[data-bild]').forEach(c => k.bild(fit(c), c.clientWidth, c.clientHeight, k.auswahl.find(m => m.key === c.dataset.bild)));
   }
   function start(key, seed, wunsch = {}) {

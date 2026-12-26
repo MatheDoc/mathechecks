@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit: Das Handgeld</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Handgeld, { zahl, eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { FARBEN, LEUTE, zimmer, auftritt, ziel } = NachBilder, F = { ...FARBEN, ...K.farben() }, d0 = x => eur(Math.round(x), 0);
+
+  /* ================= Links Vertrag und Konto, rechts Formelblatt und Taschenrechner ================= */
+  function links(s) {
+    const zwei = K.ab(4), { wer } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS || q.id === 'zwischen' })))}</div>`;
+    return `<div class="panel eng"><h3>Vertrag von ${wer.name}</h3><div class="dl"><span>${wer.geld}${zwei ? ' damals' : ' heute'}</span><b>${eur(s.H)}</b><span>${zwei ? 'Dauer der Karriere' : 'Karriereende in'}</span><b>${zwei ? jahre(s.n) : jahren(s.n)}</b><span>Ziel am Karriereende</span><b>${eur(s.Z)}</b></div><p class="small dim" style="margin-top:4px">für ${wer.ziel}</p></div>
+      <div class="panel eng"><h3>Konto</h3><div class="dl">${zwei ? `<span>Damals angelegt</span><b>${eur(s.A)}</b><span>Seitdem vergangen</span><b>${jahre(s.m)}</b><span class="neu">Zinssatz ab heute</span><b class="hell">${pz(s.p2)}</b><span class="alt">vorher ${pz(s.p1)}</span>` : `<span>Zinssatz im Jahr</span><b>${pz(s.p1)}</b>`}</div><p class="small dim" style="margin-top:4px">Die Zinsen kommen einmal im Jahr dazu und bleiben auf dem Konto. Vereinfacht: ohne Steuern und Inflation.</p></div>${notiz}`;
+  }
+  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true })}</div>`;
+
+  const meldung = (was, s) => was === 0 ? ['chefin', `Willkommen bei Nachspielzeit! Dein erster Fall ist ${s.wer.name}. ${s.wer.von} zahlt heute <b>${eur(s.H)}</b> ${s.wer.geld}. Ich war mit 24 auch mal reich. Mit 26 nicht mehr. Deshalb wird hier erst gerechnet und dann gefeiert.`]
+    : was === 'anlage' ? ['ralle', `Das mache ich im Kopf! ${jahre(s.n)} mal ${pz(s.p1)}, das sind ${kurz(s.n * s.p1, 2)}${NB}% Zinsen. Die ziehst du von den ${eur(s.Z)} ab. Ich würde <b>${eur(s.bauch)}</b> weglegen, der Rest ist zum Feiern da.`]
+    : was === 4 ? ['bank', `${jahre(s.m)} sind vergangen. Angelegt wurden damals <b>${eur(s.A)}</b>, die Chefin hatte aufgerundet. ${s.zins === 'steigt' ? 'Heute bringe ich gute Nachrichten' : 'Heute bringe ich leider keine guten Nachrichten'}: Ab sofort gibt es <b>${pz(s.p2)}</b> statt ${pz(s.p1)}, und zwar bis zum Karriereende.`]
+    : was === 'zusage' ? ['ralle', s.zins === 'steigt' ? `Mehr Zinsen? Schön, aber mach es nicht kompliziert. Zugesagt waren ${eur(s.Z)}. Ich würde einfach dabei bleiben.` : `Die paar Prozent merkt doch keiner. Zugesagt waren ${eur(s.Z)}. Ich würde einfach dabei bleiben.`] : null;
+
+  /* ================= Läufe: Jahr für Jahr eine Säule, unten der angelegte Betrag, darüber die Zinsen. Rechts füllt sich das Ziel. ================= */
+  const text = (x, t, X, Y, f = F.text, font = '14px system-ui', a = 'left') => { x.textAlign = a; x.fillStyle = f; x.font = font; x.fillText(t, X, Y); };
+  const strecke = (x, X0, Y0, X1, Y1, f, b = 2, strich = []) => { x.strokeStyle = f; x.lineWidth = b; x.setLineDash(strich); x.beginPath(); x.moveTo(X0, Y0); x.lineTo(X1, Y1); x.stroke(); x.setLineDash([]); };
+  /* o: stand(j), grund, n, max, jahr (0 bis n), farbe(j), linie { w, t, f }, blass(j), blassText */
+  function saeulen(x, W, H, o) {
+    const l = 8, r = W - 330, u = H - 26, h = u - 22, w = (r - l) / (o.n + 1), Y = v => u - h * v / o.max, bis = Math.floor(o.jahr);
+    x.clearRect(0, 0, W, H); strecke(x, l, u, r, u, 'rgba(200,240,230,.4)', 1.5);
+    for (let j = 0; j <= o.n; j++) {
+      const X = l + j * w + w * .14, b = w * .72; text(x, String(j), X + b / 2, H - 8, j <= bis ? F.text : F.dim, `${j <= bis ? 600 : 400} 13px system-ui`, 'center');
+      if (j > Math.ceil(o.jahr)) { x.fillStyle = 'rgba(200,240,230,.05)'; x.fillRect(X, u - 5, b, 5); continue; }
+      const q = j <= o.jahr ? 1 : o.jahr - bis, v = o.stand(j), g = Math.min(v, o.grund); if (j && j > o.jahr && q <= 0) continue;
+      const ganz = (v - g) * (j <= o.jahr ? 1 : q); x.globalAlpha = j <= o.jahr ? 1 : .25 + .75 * q; x.fillStyle = 'rgba(159,240,222,.4)'; x.fillRect(X, Y(g), b, u - Y(g)); x.fillStyle = o.farbe(j); x.fillRect(X, Y(g + ganz), b, Y(g) - Y(g + ganz)); x.globalAlpha = 1;
+    }
+    /* blasse Vergleichslinie */
+    x.strokeStyle = 'rgba(242,251,248,.75)'; x.lineWidth = 2; x.setLineDash([2, 5]); x.beginPath(); for (let j = 0; j <= Math.min(o.n, bis); j++) { const X = l + (j + .5) * w; j ? x.lineTo(X, Y(o.blass(j))) : x.moveTo(X, Y(o.blass(j))); } x.stroke(); x.setLineDash([]);
+    const L = o.linie; strecke(x, l, Y(L.w), r + 6, Y(L.w), L.f, 2, [9, 6]); text(x, L.t, l + 4, Y(L.w) - 7, L.f, '600 14px system-ui');
+  }
+  /* Legende neben den Säulen; Einträge [Farbe, Text, gestrichelt] */
+  const legende = (x, X, Y, E) => E.forEach(([f, t, strich], i) => { const y = Y + i * 21; if (strich) strecke(x, X, y - 5, X + 16, y - 5, f, 2.5, [3, 4]); else { x.fillStyle = f; x.fillRect(X, y - 11, 14, 12); } text(x, t, X + 23, y, F.dim, '13.5px system-ui'); });
+  const laeufe = (u, n) => n * anteil(u, .04, .92);
+
+  function laufAnlage(s, e) {
+    const { n, q1, p1, Z } = s, max = 1.12 * Math.max(Z, e.ende, 1);
+    return { zaehler: ['Jahr', 'Guthaben', 'davon Zinsen', 'Ziel'], warten: 'Ein Jahr nach dem anderen vergeht. Reicht es am Karriereende?', hoehe: 236, dauer: 6, titel: 'Das Karriereende', bericht: P.berichtAnlage(s, e), male(u, x, W, H) {
+      const t = laeufe(u, n), j = Math.floor(t), v = e.x * q1 ** j, aus = u >= 1;
+      saeulen(x, W, H, { n, max, jahr: t, grund: e.x, stand: i => e.x * q1 ** i, farbe: () => F.akzent, blass: i => e.x * (1 + i * p1 / 100), linie: { w: Z, f: aus ? e.stufe === 'gut' || e.ende >= Z ? F.gain : F.loss : F.text, t: `Ziel ${eur(Z)}` } });
+      ziel(x, W - 150, 132, 196, s.wer.key, v / Z); legende(x, W - 300, 164, [['rgba(159,240,222,.4)', 'heute angelegt'], [F.akzent, 'Zinsen'], ['rgba(242,251,248,.8)', 'ohne Zinsen auf die Zinsen', true]]);
+      set('z1', `${j} von ${n}`); set('z2', eur(P.cent(v), 0)); set('z3', eur(P.cent(v - e.x), 0)); set('z4', aus ? v >= Z * .9999 ? 'erreicht' : 'verfehlt' : eur(Z), aus ? v >= Z * .9999 ? 'gain' : 'loss' : '');
+    } };
+  }
+  function laufZusage(s, e) {
+    const { n, m, q1, q2, p1, p2, A, soll } = s, stand = i => i <= m ? A * q1 ** i : s.Km * q2 ** (i - m), max = 1.12 * Math.max(soll, e.x, A * q1 ** n);
+    return { zaehler: ['Jahr', 'Zinssatz', 'Guthaben', 'Deine Zusage'], warten: 'Der Zinssatz wechselt mittendrin. Hält deine Zusage?', hoehe: 236, dauer: 6, titel: 'Der Kassensturz', bericht: P.berichtZusage(s, e), male(u, x, W, H) {
+      const t = laeufe(u, n), j = Math.floor(t), v = stand(j), aus = u >= 1, gut = e.stufe === 'gut';
+      saeulen(x, W, H, { n, max, jahr: t, grund: A, stand, farbe: i => i <= m ? F.akzent : F.gruen, blass: i => A * q1 ** i, linie: { w: e.x, f: aus ? gut ? F.gain : e.d > 0 ? F.loss : F.akzent : F.text, t: `zugesagt ${d0(e.x)}` } });
+      ziel(x, W - 150, 132, 196, s.wer.key, e.x ? v / e.x : 1); legende(x, W - 300, 164, [[F.akzent, `Zinsen mit ${pz(p1)}`], [F.gruen, `Zinsen mit ${pz(p2)}`], ['rgba(242,251,248,.8)', `wenn ${pz(p1)} geblieben wären`, true]]);
+      set('z1', `${j} von ${n}`); set('z2', pz(j < m ? p1 : p2)); set('z3', eur(P.cent(v), 0)); set('z4', aus ? gut ? 'hält' : e.d > 0 ? `${d0(e.d)} zu viel` : `${d0(-e.d)} zu wenig` : d0(e.x), aus ? gut ? 'gain' : e.stufe === 'daneben' ? 'loss' : '' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const anlage = {
+    id: 'anlage', werte: (s, [x]) => P.werteAnlage(s, x), lauf: laufAnlage,
+    stelle: s => ({ rede: ['chefin', `${s.wer.name} braucht am Karriereende ${eur(s.Z)} für ${s.wer.ziel}. Bis dahin arbeiten die Zinsen mit. Was wir heute nicht weglegen, darf ausgegeben werden.`],
+      auftrag: `Wie viel vom ${s.wer.geld} muss heute auf das Konto?`, ziel: `Ziel: genau so viel, dass am Karriereende ${eur(s.Z)} da sind. Bei weniger fehlt dann Geld, bei mehr fehlt es heute.`, einheit: '€', knopf: 'Weglegen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.H ? `Ausgezahlt wurden nur ${eur(s.H)}.` : '',
+    text: (s, { x }) => `Heute weggelegt: ${eur(x)}`, beste: s => P.cent(s.K0), schlecht: s => P.cent(s.bauch),
+  };
+  const zusage = {
+    id: 'zusage', werte: (s, [x]) => P.werteZusage(s, x), lauf: laufZusage,
+    stelle: s => ({ rede: [s.wer.key, `Ich muss jetzt planen, Miete, Umbau, alles. Auf welche Summe kann ich mich am Karriereende verlassen?`],
+      auftrag: `Welche Summe sagst du ${s.wer.name} für das Karriereende zu?`, ziel: 'Ziel: genau so viel, wie dann auf dem Konto ist. Was du zu viel zusagst, fehlt später.', einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : '',
+    text: (s, { x }) => `Zugesagt: ${eur(x)}`, beste: s => P.cent(s.soll), schlecht: s => s.Z,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('handgeld'), logik: P, auswahl: P.KLIENTEN, ablauf: [0, 1, 2, 3, anlage, 4, 5, 6, zusage],
+    texte: {
+      teil: s => s.wer.name,
+      start: { titel: 'Um wessen Geld geht es?', text: 'Drei Leute, drei Verträge, jedes Mal mehr Geld auf einmal als je zuvor. Such dir einen Fall aus. Danach kommen Leute mit Fragen zu dir, und du entscheidest, wie viel heute weggelegt wird.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
+      tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
+    },
+    leute: LEUTE, neu: () => Formelblatt.neu('zinseszins'), bild: (x, W, H, m) => auftritt(x, W, H, m.key), kulisse: zimmer, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: Formelblatt.aktionen, meldung,
+    /* Dezimalzahl statt Prozent ist kein falscher Versuch */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : '',
+    wertText: q => q.einheit === '€' ? eur(q.soll) : q.einheit === 'Jahre' || q.einheit === '%' ? kurz(q.soll, 2) + NB + q.einheit : kurz(q.soll, 4),
+    bilanz(s) {
+      const [a, b] = P.KLIENTEN.filter(m => m !== s.wer);
+      return { titel: `Das Handgeld, ${s.wer.name}`, name: s.wer.name, knopf: 'Anderen Fall wählen', saetze: [`Bei ${a.name} und ${b.name} geht es um andere Beträge. Und der Zinssatz kann beim nächsten Mal steigen oder fallen.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.wer.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>

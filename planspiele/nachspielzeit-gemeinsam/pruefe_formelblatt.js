@@ -1,0 +1,13 @@
+/* Prüft das Formelblatt ohne Browser: deno run --allow-read planspiele/nachspielzeit-gemeinsam/pruefe_formelblatt.js
+   Jede Folge aus bis zu fünf Umstellungen muss mit echten Werten eine wahre Gleichung bleiben, und jede Größe muss sich freistellen lassen. */
+const F = new Function('module', Deno.readTextFileSync(new URL('./formelblatt.js', import.meta.url)) + '\nreturn module.exports;')({}), nah = (a, b) => Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
+const WERTE = { zinseszins: [3000, 1.03, 6, 140276, 1.0425, 13].reduce((L, _, i, W) => i % 3 ? L : [...L, { K0: W[i], q: W[i + 1], n: W[i + 2], Kn: W[i] * W[i + 1] ** W[i + 2] }], []) };
+let fehler = 0; for (const [name, f] of Object.entries(F.FORMELN)) {
+  let n = 0; const kurz = {};
+  (function weiter(G, weg) {
+    n++; for (const W of WERTE[name]) { const [a, b] = G.map(t => F.wert(t, W)); if (isFinite(a) && isFinite(b) && !nah(a, b)) { fehler++; console.log('FEHLER', JSON.stringify(G), a, b); } const z = F.frei(G); if (z && !nah(F.wert(z[1], W), W[z[0]])) { fehler++; console.log('FEHLER frei', JSON.stringify(z)); } if (z && !(weg.length >= (kurz[z[0]] ?? 99))) kurz[z[0]] = weg.length; }
+    if (weg.length < 5) f.schritte.forEach(s => weiter(F.tu(G, s), [...weg, s]));
+  })(f.start, []);
+  for (const v of f.groessen) if (kurz[v] == null) { fehler++; console.log('FEHLER', v, 'lässt sich nicht freistellen'); } console.log(name + ':', n, 'Gleichungen, kürzeste Wege', JSON.stringify(kurz));
+}
+console.log(fehler, 'Fehler'); if (fehler) Deno.exit(1);

@@ -1,0 +1,34 @@
+# Nachspielzeit
+
+Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Plan in `docs/plattform/nachspielzeit-kapitelplan.md`. Der Rahmen kommt aus `../kapitel-baustein/` („Ein Planspiel aus Kapiteln“).
+
+| Stufe | Kapitel | Stand |
+|---|---|---|
+| Anpfiff | Das Handgeld (`handgeld/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
+| | Zwei Verträge (`vertraege`) | angekündigt |
+| Abpfiff | Solange es läuft (`laeuft`), Rente mit 34 (`rente34`), Das muss reichen (`reichen`) | angekündigt |
+| Das zweite Leben | Die Eröffnung (`eroeffnung`), Kaffeeflecken (`kaffee`), Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
+
+- `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal, Kapitelliste und Lernbereiche nachziehen.
+- `index.html`: Startseite. Oben die Arena bei Nacht, darunter die leere Tribüne am Morgen, zuletzt die Straße mit den Läden, dazwischen LED-Banden mit Laufschrift. Keine Lichterketten oder Marktstände, das ist die Bude.
+
+## Gemeinsamer Ordner `../nachspielzeit-gemeinsam/`
+
+| Datei | Inhalt |
+|---|---|
+| `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Schreibweisen für Jahre, Prozent, Zinsfaktoren. Ohne Browser nutzbar. |
+| `formelblatt.js` | `Formelblatt`: Formeln am Bildschirm umstellen und auswerten. `tu`, `frei` und `wert` sind ohne Browser nutzbar. |
+| `pruefe_formelblatt.js` | Prüfung des Formelblatts (Deno) |
+| `bilder.js` | `NachBilder`: Kulissen der drei Stufen, Kartenbilder aller neun Kapitel, LED-Schrift, Zielbilder, Personen (`LEUTE`) |
+| `nachspielzeit.css` | Farben der Stufe Anpfiff, Aussehen des Formelblatts. Die anderen Stufen brauchen eigene Farben, nach dieser Datei geladen. |
+
+### Formelblatt
+
+Vorschlag zur Frage des Autors (2026-12-26), wie man ohne Zettel spielen kann und das Umformen trotzdem dazugehört. Noch nicht von ihm beurteilt.
+
+- Die Formel steht da. Man wählt, was auf beiden Seiten geschieht ($: K_0$, $: q^n$, $\cdot K_0$, $- K_0$, $\sqrt[n]{\;}$, $\log_q$). Das Blatt führt den Schritt aus und kürzt.
+- Es sagt nicht, ob ein Schritt hilft. Auch unnütze Schritte gehen, nach vieren ist Schluss, dann geht es nur zurück.
+- Steht eine Größe allein, merkt sich das Blatt diese Fassung für die Partie (Knopf oben rechts). Umgestellt wird also je Größe nur einmal.
+- Zum Rechnen trägt man alle übrigen Werte ein, auch kurze Terme (`1+3/100`). Ein Klick auf das Ergebnis setzt es in die Antwort, oder in den Taschenrechner, wenn man dort zuletzt war.
+- Beim Schüler bleiben: gegebene und gesuchte Größen, der richtige Zinsfaktor, die Wahl der Schritte. Das Umformen von Hand üben Training und Test.
+- Einbinden: `Formelblatt.karte()` in `rechts`, dazu `rechner: Formelblatt.rechner`, `aktionen: Formelblatt.aktionen` und `neu: () => Formelblatt.neu('zinseszins')`. Weitere Formeln (Renten, Tilgung) kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.

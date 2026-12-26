@@ -40,7 +40,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
         const { typ, was, e } = K.schritt, n = `${name} ${typ} ${was ?? ''}`, S = K.S;
         if (was === 0 && S.F[0].luecke != null) { R.luecken++; lueckig(n + ' Meldung', S.F[0], true); }
         if (d.querySelector('[data-act=gelesen]')) { miss(n + ' Meldung'); await klick('[data-act=gelesen]'); }
-        if (typ === 'frage') { const q = K.frageJetzt(), runde = Kern.liste(q.soll).map(x => Math.round(x * 100) / 100); miss(n); const lk = q.luecke != null; if (lk) { lueckig(n, q, true); versuche(n, q); } if (gut && !voll && !lk && d.getElementById('r-t')) { voll = true; fuelle(); miss(n + ' Rechner voll'); }
+        if (typ === 'frage') { const q = K.frageJetzt(), genau = q.tol < .005 ? 1e6 : 100, runde = Kern.liste(q.soll).map(x => Math.round(x * genau) / genau); miss(n); const lk = q.luecke != null; if (lk) { lueckig(n, q, true); versuche(n, q); } if (gut && !voll && !lk && d.getElementById('r-t')) { voll = true; fuelle(); miss(n + ' Rechner voll'); }
           if (gut) { trage(runde); await klick('[data-act=antwort]'); const x = d.querySelector('details'); if (!x) throw new Error(n + ' nicht angenommen: ' + runde); x.open = true; if (lk) lueckig(n + ' gelöst', q, false); }
           else { trage(runde.map((x, j) => j ? x : x * 2 + 9)); await klick('[data-act=antwort]'); if (!d.querySelector('.kasten.falsch')) throw new Error(n + ' falsche Antwort ohne Rückmeldung'); miss(n + ' falsch'); if (lk) lueckig(n + ' falsch', q, true); await klick('[data-act=kauf]'); if (lk) lueckig(n + ' gekauft', q, false); } }
         if (typ === 'entscheidung') { miss(n); trage(e[gut ? 'beste' : 'schlecht'](S.s)); await klick('[data-act=los]'); continue; }
