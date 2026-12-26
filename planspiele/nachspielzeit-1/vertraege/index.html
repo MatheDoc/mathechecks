@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit: Zwei Verträge</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
+<script src="../../nachspielzeit-gemeinsam/lauf.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Vertraege, { zahl, eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { FARBEN, LEUTE, zimmer, auftritt, ziel } = NachBilder, F = { ...FARBEN, ...K.farben() }, { text, strecke, saeulen, legende } = NachLauf, d0 = x => eur(Math.round(x), 0);
+
+  /* ================= Links die Verträge mit Zeitstrahl, rechts Formelblatt und Taschenrechner ================= */
+  const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
+  function links(s) {
+    const { wer, bei } = s, zwei = K.ab(4), rest = K.ab('rest'), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS || q.id === 'offen' })))}</div>`;
+    const bank = `<div class="panel eng"><h3>Bei der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)]])}<p class="small dim" style="margin-top:4px">Vereinfacht: ohne Steuern und Inflation.</p></div>`;
+    if (zwei) return `<div class="panel eng"><h3>Vertrag A · ${bei.a}</h3>${dl([['Vereinbart, alles heute', eur(s.G)], ['Davon kommen heute', eur(s.so)], ...rest ? [['Der Rest kommt in', jahren(s.m)]] : []])}${rest ? Zeitstrahl.karte({ n: s.m, zahlungen: [{ j: 0, w: s.so }, { j: s.m, w: null }] }) : ''}</div>${bank}${notiz}`;
+    return `<div class="panel eng"><h3>Vertrag B · ${bei.b}</h3>${Zeitstrahl.karte({ n: s.n, zahlungen: [{ j: 0, w: s.b0 }, { j: s.n, w: s.b1 }] })}</div><div class="panel eng"><h3>Vertrag A · ${bei.a}</h3><p class="small" style="margin-top:5px">Alles heute. Der Betrag steckt im Umschlag.</p></div>${bank}${notiz}`;
+  }
+  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true })}</div>`;
+
+  const meldung = (was, s) => { const { wer, bei } = s;
+    return was === 0 ? ['chefin', `Zwei ${bei.art} wollen ${wer.name}. <b>Vertrag B</b> zahlt sofort ${eur(s.b0)} und in ${jahren(s.n)} noch einmal ${eur(s.b1)}. <b>Vertrag A</b> zahlt alles auf einen Schlag, aber der Betrag steckt in einem Umschlag. Den machen wir erst auf, wenn wir wissen, was wir wollen.`]
+      : was === 'grenze' ? ['ralle', `Umschlag hin oder her: B zahlt ${eur(s.b0)} und ${eur(s.b1)}, macht zusammen <b>${eur(s.summe)}</b>. Unter dem Betrag würde ich bei A gar nicht erst den Stift rausholen.`]
+      : was === 4 ? ['verhandler', `${s.besser === 'a' ? `Unser Angebot über ${eur(s.a0)} hat also gewonnen. Sehr klug!` : `${eur(s.a0)} waren also zu wenig. Gut, wir legen nach: <b>${eur(s.G)}</b>, damit schlagen wir Vertrag B.`} Nur eine Kleinigkeit noch: Heute haben wir bloß <b>${eur(s.so)}</b> dabei. Der Rest kommt später.`]
+      : was === 'rest' ? ['ralle', `In ${jahren(s.m)} wollen sie den Rest zahlen? Na und, Rest ist Rest! ${eur(s.G)} minus ${eur(s.so)}, das sind <b>${eur(s.off)}</b>. Genau das schreibst du rein.`] : null; };
+
+  /* ================= Lauf 1: Die spätere Zahlung wandert Jahr für Jahr zurück und schrumpft, bis sie heute auf der ersten steht. Danach geht der Umschlag auf. ================= */
+  function umschlag(x, X, Y, b, u, t) {
+    const h = b * .6, auf = anteil(u, 0, .5), zieh = anteil(u, .35, 1), kl = h * .52; x.save(); x.translate(X, Y);
+    if (auf > .5) { x.fillStyle = '#c98a55'; x.beginPath(); x.moveTo(-b / 2, -h); x.lineTo(0, -h - kl * (2 * auf - 1)); x.lineTo(b / 2, -h); x.fill(); }
+    x.fillStyle = '#a86c3e'; x.fillRect(-b / 2, -h, b, h);
+    if (zieh > 0) { x.save(); x.beginPath(); x.rect(-b, -h - 200, 2 * b, 200 + h * .55); x.clip(); x.fillStyle = '#f2f8f6'; const y = -h * .1 - h * 1.2 * zieh; x.fillRect(-b * .43, y, b * .86, h); text(x, t, 0, y + 25, '#0c211d', '800 20px Bahnschrift, system-ui', 'center'); text(x, 'alles heute', 0, y + 43, '#31564e', '13px system-ui', 'center'); x.restore(); }
+    x.fillStyle = '#d9a06c'; x.beginPath(); x.moveTo(-b / 2, -h); x.lineTo(0, -h * .38); x.lineTo(b / 2, -h); x.lineTo(b / 2, 0); x.lineTo(-b / 2, 0); x.fill();
+    if (auf <= .5) { x.fillStyle = '#c98a55'; x.beginPath(); x.moveTo(-b / 2, -h); x.lineTo(0, -h + kl * 1.35 * (1 - 2 * auf)); x.lineTo(b / 2, -h); x.fill(); x.fillStyle = F.akzent; x.beginPath(); x.arc(0, -h + kl * 1.2 * (1 - 2 * auf), 10, 0, 7); x.fill(); x.fillStyle = '#1a1400'; x.font = '800 13px system-ui'; x.textAlign = 'center'; x.fillText('A', 0, -h + kl * 1.2 * (1 - 2 * auf) + 5); }
+    x.restore();
+  }
+  function laufGrenze(s, e) {
+    const { n, b0, b1, q, K: wert, a0 } = s, max = 1.16 * Math.max(s.summe, Math.min(e.x, 1.25 * s.summe));
+    return { zaehler: ['Zahlung steht in Jahr', 'Dort ist sie wert', 'Vertrag B heute', 'Im Umschlag'], warten: 'Die spätere Zahlung wandert zurück bis heute. Danach geht der Umschlag auf.', hoehe: 236, dauer: 7, titel: 'Der Umschlag', bericht: P.berichtGrenze(s, e), male(u, x, W, H) {
+      const l = 8, r = W - 330, un = H - 26, h = un - 14, w = (r - l) / (n + 1), Y = v => h * v / max, z = n * (1 - anteil(u, .05, .6)), j = Math.ceil(z - 1e-9), v = b1 / q ** (n - z), da = z <= 0, auf = anteil(u, .68, .92), offen = auf >= 1, B = w * .72, X = i => l + i * w + w * .14;
+      x.clearRect(0, 0, W, H); strecke(x, l, un, r, un, 'rgba(200,240,230,.4)', 1.5);
+      for (let i = 0; i <= n; i++) { text(x, i ? String(i) : 'heute', X(i) + B / 2, H - 8, i === j ? F.text : F.dim, `${i === j ? 700 : 400} 13px system-ui`, 'center'); if (i > z && i) { const g = Y(b1 / q ** (n - i)); x.fillStyle = 'rgba(255,176,103,.2)'; x.fillRect(X(i), un - g, B, g); } }
+      const g0 = Y(b0), g = Y(v), ueber = z < 1 ? (1 - z) * g0 : 0; x.fillStyle = 'rgba(159,240,222,.6)'; x.fillRect(X(0), un - g0, B, g0); x.fillStyle = F.akzent; x.fillRect(X(0) + z * w, un - ueber - g, B, g);
+      if (e.x <= max) { const y = un - Y(e.x), f = da ? e.stufe === 'gut' ? F.gain : F.loss : F.text; strecke(x, l, y, r + 6, y, f, 2, [9, 6]); text(x, `deine Grenze ${d0(e.x)}`, r, y - 7, f, '600 14px system-ui', 'right'); }
+      umschlag(x, W - 150, 150, 168, auf, eur(a0)); legende(x, W - 262, 182, [['rgba(159,240,222,.6)', 'B: kommt sofort'], [F.akzent, 'B: kommt später']]);
+      set('z1', j ? `${j}` : 'heute'); set('z2', d0(da ? s.B1 : b1 / q ** (n - j))); set('z3', da ? d0(wert) : '?'); set('z4', offen ? eur(a0) : 'verschlossen', offen ? a0 > wert ? 'gain' : 'loss' : '');
+    } };
+  }
+  /* Lauf 2: Der offene Rest wächst, als läge er bei der Bank. Rechts beide Wege im Vergleich. */
+  function laufRest(s, e) {
+    const { m, q, off, so, G, soll, p } = s, max = 1.12 * Math.max(soll, Math.min(e.x, 1.6 * soll)), ganz = G * q ** m, topf = 1.05 * Math.max(ganz, so * q ** m + Math.min(e.x, 1.6 * soll));
+    return { zaehler: ['Jahr', 'Der Rest wäre bei der Bank', 'Du verlangst', 'Unterschied'], warten: 'So würde der offene Rest bei der Bank wachsen. Hält deine Forderung mit?', hoehe: 236, dauer: 6, titel: 'Zahltag', bericht: P.berichtRest(s, e), male(u, x, W, H) {
+      const t = m * anteil(u, .04, .9), j = Math.floor(t + 1e-9), aus = u >= 1, v = off * q ** j, gut = e.stufe === 'gut', f = aus ? gut ? F.gain : F.loss : F.text;
+      saeulen(x, W, H, { n: m, max, jahr: t, grund: off, stand: i => off * q ** i, farbe: () => F.akzent, blass: i => off * (1 + i * p / 100), linie: { w: Math.min(e.x, max * 1.02), f, t: `deine Forderung ${d0(e.x)}` } });
+      /* zwei Töpfe: alles heute bekommen oder in zwei Teilen */
+      const un = 146, h = 112, Y = w => h * w / topf; text(x, `Am Ende von Jahr ${m}`, W - 150, 18, F.dim, '600 14px system-ui', 'center'); strecke(x, W - 270, un, W - 30, un, 'rgba(200,240,230,.4)', 1.5); const g = aus ? 1 : anteil(u, .7, 1);
+      x.fillStyle = 'rgba(159,240,222,.75)'; x.fillRect(W - 250, un - Y(ganz) * g, 76, Y(ganz) * g); const s1 = Y(so * q ** m) * g, s2 = Y(Math.min(e.x, 1.6 * soll)) * g; x.fillRect(W - 126, un - s1, 76, s1); x.fillStyle = aus ? f : F.akzent; x.fillRect(W - 126, un - s1 - s2, 76, s2);
+      text(x, 'alles heute', W - 212, 163, F.text, '13.5px system-ui', 'center'); text(x, 'zwei Teile', W - 88, 163, F.text, '13.5px system-ui', 'center'); legende(x, W - 300, 190, [[F.akzent, 'Zinsen auf den Rest'], ['rgba(242,251,248,.8)', 'ohne Zinsen auf die Zinsen', true]]);
+      const d = Math.round(e.x - soll); set('z1', `${j} von ${m}`); set('z2', d0(v)); set('z3', d0(e.x)); set('z4', aus ? gut && Math.abs(d) < 2 ? 'keiner' : `${d0(Math.abs(d))} ${d > 0 ? 'zu viel' : 'zu wenig'}` : '…', aus ? gut ? 'gain' : e.stufe === 'daneben' ? 'loss' : '' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const grenze = {
+    id: 'grenze', werte: (s, [x]) => P.werteGrenze(s, x), lauf: laufGrenze,
+    stelle: s => ({ rede: ['chefin', `Jetzt legen wir unsere Grenze fest, und erst dann geht der Umschlag auf. Steht mindestens dieser Betrag drin, nehmen wir Vertrag A. Sonst nehmen wir B. Die Bank zahlt ${pz(s.p)}.`],
+      auftrag: 'Wie viel muss Vertrag A heute mindestens zahlen?', ziel: `Ziel: genau der Betrag, der heute so viel wert ist wie beide Zahlungen aus Vertrag B.`, einheit: '€', knopf: 'Grenze festlegen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 20 * s.summe ? 'So viel zahlt niemand. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Grenze für Vertrag A: ${eur(x)}`, beste: s => P.cent(s.K), schlecht: s => s.summe,
+  };
+  const rest = {
+    id: 'rest', werte: (s, [x]) => P.werteRest(s, x), lauf: laufRest,
+    stelle: s => ({ rede: ['verhandler', `Heute gibt es ${eur(s.so)}, der Rest kommt in ${jahren(s.m)}. Nennt mir einfach einen Betrag, dann schreibe ich ihn in den Vertrag. Aber bitte fair bleiben.`],
+      auftrag: `Welche Restzahlung verlangst du in ${jahren(s.m)}?`, ziel: `Ziel: ${s.wer.name} steht am Ende genauso da, als wären die ${eur(s.G)} heute komplett gekommen.`, einheit: '€', knopf: 'Verlangen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 20 * s.G ? 'So viel zahlt niemand. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Restzahlung in ${jahren(s.m)}: ${eur(x)}`, beste: s => P.cent(s.soll), schlecht: s => s.off,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('vertraege'), logik: P, auswahl: P.KLIENTEN, ablauf: [0, 1, 2, 3, grenze, 4, 5, 6, rest],
+    texte: {
+      teil: s => s.wer.name,
+      start: { titel: 'Wer hat die Wahl?', text: 'Zwei Verträge liegen auf dem Tisch. Der eine zahlt alles sofort, der andere später mehr. Such dir einen Fall aus und finde heraus, welcher Vertrag heute mehr wert ist.', hilfe: 'Zeitstrahl, Formelblatt und Taschenrechner sind eingebaut.' },
+      tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
+    },
+    leute: LEUTE, neu: () => ({ ...Formelblatt.neu('zinseszins'), stichtag: null }), bild: (x, W, H, m) => auftritt(x, W, H, m.key), kulisse: zimmer, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < .1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : '',
+    wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
+    bilanz(s) {
+      const [a, b] = P.KLIENTEN.filter(m => m !== s.wer);
+      return { titel: `Zwei Verträge, ${s.wer.name}`, name: s.wer.name, knopf: 'Anderen Fall wählen', saetze: [`${s.besser === 'a' ? 'Diesmal war der kleinere Betrag mehr wert' : 'Diesmal war Vertrag B zuerst wirklich besser'}. Bei ${a.name} und ${b.name} kann es anders ausgehen.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.wer.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>

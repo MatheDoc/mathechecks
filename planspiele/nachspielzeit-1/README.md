@@ -5,7 +5,7 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | Stufe | Kapitel | Stand |
 |---|---|---|
 | Anpfiff | Das Handgeld (`handgeld/`) | gebaut am 2026-12-26, vom Autor gesichtet und überarbeitet am selben Tag |
-| | Zwei Verträge (`vertraege`) | angekündigt |
+| | Zwei Verträge (`vertraege/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | Abpfiff | Solange es läuft (`laeuft`), Rente mit 34 (`rente34`), Das muss reichen (`reichen`) | angekündigt |
 | Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Kaffeeflecken (`kaffee`), Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
@@ -19,6 +19,8 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 |---|---|
 | `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Café, Fitnessstudio und Hotel (`LEBEN`), Schreibweisen für Jahre, Prozent, Zinsfaktoren. Ohne Browser nutzbar. |
 | `formelblatt.js` | `Formelblatt`: Formeln am Bildschirm umstellen und auswerten. `tu`, `frei` und `wert` sind ohne Browser nutzbar. |
+| `zeitstrahl.js` | `Zeitstrahl`: wann welche Zahlung kommt, siehe unten |
+| `lauf.js` | `NachLauf`: Säulen Jahr für Jahr, Legende, Text und Strecken für die Läufe |
 | `tilgungsplan.js` | `Tilgungsplan`: Plan mit Lücken, siehe unten |
 | `leben.css` | Farben der Stufe „Das zweite Leben“ und Aussehen des Tilgungsplans, nach `nachspielzeit.css` laden |
 | `pruefe_formelblatt.js` | Prüfung des Formelblatts (Deno) |
@@ -44,3 +46,10 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - Er trägt nur ein, was schon herausgefunden wurde (`da`), der Rest bleibt „?“. Die gefragten Zellen (`ziel`) sind umrahmt; was man in die Antwortfelder tippt, steht gleichzeitig dort.
 - Bekannte Werte antippen setzt sie in den Taschenrechner. Geht mit Maus und Finger.
 - Einbinden: `male: Tilgungsplan.spiegel` und `aktionen: { …, ...Tilgungsplan.aktionen }`.
+
+### Zeitstrahl
+
+- `Zeitstrahl.karte({ n, zahlungen: [{ j, w }] })`: Zahlung `w` in Jahr `j`, `w: null` steht als „?“ da.
+- Ein Tipp auf ein Jahr macht es zum Stichtag. Bögen zeigen dann, wie viele Jahre jede Zahlung vor oder zurück wandert. Der Zeitstrahl rechnet nichts und sagt nicht, welcher Stichtag passt.
+- Beträge antippen setzt sie in den Taschenrechner.
+- Einbinden: `stichtag: null` im Stand (`neu`) und `aktionen: { …, ...Zeitstrahl.aktionen }`. Je Bildschirm nur ein Zeitstrahl.

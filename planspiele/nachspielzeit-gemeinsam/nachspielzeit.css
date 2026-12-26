@@ -29,3 +29,10 @@ mjx-container mjx-assistive-mml { width: 1px !important; }
 .hero h1 { text-shadow: 0 0 34px rgba(170,245,228,.55), 0 2px 0 #02100d; } .spielkopf .hero h1 { font-size: 58px; }
 a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(255,176,103,.6); }
 .stufe .karten:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); gap: 14px; } .karten:has(> :nth-child(4)) .modell { padding-inline: 14px; } .karten:has(> :nth-child(4)) .modell canvas { width: calc(100% + 28px); margin-inline: -14px; height: 150px; } .karten:has(> :nth-child(4)) h3 { font-size: 21px; }
+
+/* Zeitstrahl (zeitstrahl.js) */
+.zst { margin-top: 8px; } .zst-ob { position: relative; height: 46px; } .zst-ob > i { position: absolute; bottom: 0; width: 2px; height: 12px; margin-left: -1px; background: var(--akzent); }
+.zst-z { position: absolute; top: 0; height: 34px; padding: 0 9px; border-radius: 8px; border: 1.5px solid var(--akzent); background: var(--panel-hi); color: var(--text); font: 700 15px/1 system-ui; white-space: nowrap; } span.zst-z { display: inline-flex; align-items: center; border-style: dashed; color: var(--akzent); padding-inline: 14px; } button.zst-z:hover { filter: brightness(1.2); }
+.zst-j { display: flex; border-top: 3px solid var(--rand); } .zst-j button { flex: 1; min-width: 0; height: 34px; padding: 0; background: none; border: 0; border-radius: 0 0 8px 8px; font: 600 15px system-ui; color: var(--text); } .zst-j button:hover { background: var(--panel-hi); } .zst-j button.an { background: var(--akzent); color: #1a1400; }
+.zst-un { position: relative; height: 44px; } .zst-un svg { position: absolute; inset: 0 0 auto; width: 100%; height: 24px; } .zst-un path { fill: none; stroke: var(--akzent); stroke-width: 2px; vector-effect: non-scaling-stroke; } .zst-un > b { position: absolute; top: 0; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom: 9px solid var(--akzent); } .zst-w { position: absolute; inset: 22px 0 0; } .zst-w span { position: absolute; font-size: 14px; color: var(--text); white-space: nowrap; }
+.zst-un > .small { padding-top: 3px; line-height: 1.35; }

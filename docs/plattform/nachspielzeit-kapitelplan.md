@@ -1,6 +1,6 @@
 # Kapitelplan Nachspielzeit (Finanzmathematik)
 
-Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“, vom Autor gesichtet, und „Die Eröffnung“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
+Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“, vom Autor gesichtet, sowie „Die Eröffnung“ und „Zwei Verträge“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -51,7 +51,7 @@ Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage
 | Kapitel | Was wechselt |
 |---|---|
 | Das Handgeld | Zinssatz steigt oder fällt |
-| Zwei Verträge | das nominell höhere Angebot ist besser oder schlechter |
+| Zwei Verträge | der Vertrag mit der höheren Summe ist heute mehr oder weniger wert |
 | Solange es läuft | Sparen zu Neujahr (vorschüssig) oder zu Silvester (nachschüssig); Karriere endet früher oder später |
 | Rente mit 34 | Rente und Werbevertrag vor- oder nachschüssig, unabhängig voneinander |
 | Das muss reichen | Entnahme größer oder kleiner als die Zinsen |
@@ -109,7 +109,7 @@ Bedingungen für die Ziehung:
 
 - **Taschenrechner** aus dem Baustein, erweitert um `log` mit Basis (gebaut), weil die Plattform $\log_a(b)$ schreibt.
 - **Formelblatt** (gebaut für Zinseszinsformel, Annuitätenformel und $A = T_1 \cdot q^n$, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
-- **Zeitstrahl** (neu, ab „Zwei Verträge“; „Das Handgeld“ kommt ohne aus): Zahlungen eintragen, Stichtag wählen. Die Zahl der Jahre trägt man selbst ein.
+- **Zeitstrahl** (gebaut, ab „Zwei Verträge“; „Das Handgeld“ kommt ohne aus): Die Zahlungen stehen schon da, man wählt den Stichtag und sieht, wie viele Jahre jede Zahlung wandert. Eintragen von Hand entfiel, damit die Bedienung einfach bleibt.
 - **Tilgungsplan** (gebaut, Stufe 3): zeigt nur Werte, die man selbst gerechnet hat; Aufbau ebenfalls dort.
 
 Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
@@ -118,7 +118,8 @@ Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
 
 1. **Das Handgeld** mit dem Spielrahmen (gebaut am 2026-12-26).
 2. **Die Eröffnung** als Prüfstein für den Tilgungsplan (gebaut am 2026-12-26).
-3. Die übrigen sieben Kapitel von vorn.
+3. **Zwei Verträge** (gebaut am 2026-12-26).
+4. Die übrigen sechs Kapitel von vorn.
 
 ## Offen
 

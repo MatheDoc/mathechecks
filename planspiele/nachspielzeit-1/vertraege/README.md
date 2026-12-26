@@ -1,0 +1,49 @@
+# Zwei Verträge (Nachspielzeit, Stufe „Anpfiff“)
+
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor noch nicht gesichtet. Checks: Zinseszinsrechnung 04, 02. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Zeitstrahl und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
+
+## Ablauf
+
+1. Person wählen (Mika, Dario, Leni; Schlüssel `mika`, `dario`, `leni`).
+2. Vertrag B zahlt einen Teil sofort und einen größeren in einigen Jahren. Vertrag A zahlt alles sofort, der Betrag steckt im Umschlag. Vier Fragen, Onkel Ralle rät falsch, dann **Entscheidung 1**: Wie viel muss Vertrag A heute mindestens zahlen? Im Lauf wandert die spätere Zahlung zurück bis heute, dann geht der Umschlag auf.
+3. **Ereignis:** Vertrag A steht, aber es kommt heute nur ein Teil. Drei Fragen, dann **Entscheidung 2**: Welche Restzahlung verlangst du?
+4. Bilanz.
+
+| Merkmal | Möglichkeiten |
+|---|---|
+| `besser` | `a`: Im Umschlag steht weniger als die Summe von B und doch mehr, als B heute wert ist; `b`: Es ist zu wenig, A legt danach nach |
+
+In beiden Fällen kommt Vertrag A zustande, unabhängig von Entscheidung 1. Wann der Rest kommt, steht erst vor der zweiten Entscheidung da, damit es nicht mit der Laufzeit aus Frage 6 verwechselt wird.
+
+## Fragen
+
+Fünf kleine und zwei große. Vier der kleinen und eine große haben zwei Fassungen.
+
+| Nr. | Art | Inhalt |
+|---|---|---|
+| 1 | klein | Summe von Vertrag B oder Unterschied der beiden Zahlungen |
+| 2 | klein | die erste Zahlung aufzinsen oder ihre Zinsen |
+| 3 | groß | heutiger Wert einer einzelnen späteren Zahlung (Werbung) |
+| 4 | klein | was das Warten kostet oder Vergleich mit einer Sofortzahlung |
+| 5 | klein | was vom vereinbarten Geld heute fehlt |
+| 6 | groß | Zinssatz oder Laufzeit zum Vorschlag des Unterhändlers |
+| 7 | klein | offener Betrag nach einem Jahr oder die Zinsen dafür |
+
+Frage 3 übt den Barwert an einer Zahlung, Entscheidung 1 braucht ihn für zwei.
+
+## Wertung
+
+Entscheidungen: höchstens 1 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Gewertet wird die Grenze, nicht der Umschlag: Eine zu hohe Grenze kann zufällig zur richtigen Unterschrift führen. Höchstens 650 Punkte, schlechtester Durchgang −450.
+
+- 0 Punkte bringen: Ralles Rat, beide Zahlungen abgezinst, erste Zahlung vergessen, Wert am Ende statt heute (Entscheidung 1); alles aufgezinst, abgezinst statt aufgezinst, Vorschlag aus Frage 6 (Entscheidung 2).
+- 50 Punkte bringen Rechnungen ohne Zinsen auf die Zinsen und in der Regel ein Jahr zu wenig. Bei vier bis acht Jahren macht das kaum mehr als 5 % aus.
+- Schätzen: Der beste feste Anteil an einer naheliegenden Größe bringt im Mittel höchstens rund 46 Punkte.
+
+## Zahlen
+
+`ziehe` verwirft, bis die naheliegenden Fehler außerhalb der Wertung liegen. Der heutige Wert von B liegt breit gestreut bei 75 % bis 87 % der Summe. Je Person und Fall ergaben 1 000 Partien über 900 verschiedene Zahlensätze. Vereinfacht und im Spiel genannt: keine Steuern, keine Inflation. Teams, Labels und Vereine sind erfunden.
+
+## Prüfen
+
+- `pruefe_logik.js` (Deno, Ausgabedatei als Angabe), danach `pruefe_logik.py` mit dieser Datei. Python verzinst Jahr für Jahr, sucht Barwert, Laufzeit und Zinssatz durch Einschachteln und rechnet jede Gleichung der Rechenwege nach.
+- Oberfläche: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/nachspielzeit-1/vertraege`
