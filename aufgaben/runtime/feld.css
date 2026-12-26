@@ -91,6 +91,7 @@
 
 .auswahl-platz {
     display: inline-grid;
+    grid-template-columns: minmax(0, max-content);
     min-width: 0;
     max-width: 100%;
 }
@@ -142,6 +143,34 @@
     min-width: 0;
     font-weight: 600;
     overflow-wrap: anywhere;
+}
+
+/* Formeln brechen nicht um: sehr lange scrollen im Feld, statt aus der Karte zu ragen */
+.auswahl__text {
+    margin-block: -5px;
+    padding-block: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Lange Gleichungen passen auf dem Handy so ins Feld */
+@container card-body (max-width: 480px) {
+    :is(.auswahl--klapp, .auswahl__mass) {
+        gap: 8px;
+        padding-inline: 11px;
+    }
+}
+
+/* Dasselbe in der schmalen rechten Spalte */
+@container card-body (max-width: 900px) {
+    :is(.auswahl__text, .auswahl__texte) mjx-container {
+        font-size: 100% !important;
+    }
+}
+
+/* Unsichtbare Vorlesefassung der Formeln: sonst zählt ihre Breite mit */
+.auswahl-liste mjx-assistive-mml {
+    width: 1px !important;
 }
 
 .auswahl__text.ist-leer {
@@ -468,8 +497,8 @@ html:not(.light) .answer-numopt-none {
     border-radius: 0 10px 10px 0 / 0 50% 50% 0;
 }
 
-/* Schmale Karte: Matrizen ab drei Spalten mit schmaleren Feldern (Einträge dort höchstens dreistellig) */
-@container card-body (max-width: 480px) {
+/* Schmale Karte oder schmale rechte Spalte: breite Matrizen mit schmaleren Feldern (Einträge höchstens dreistellig) */
+@container card-body (max-width: 900px) {
     .matrix-eingabe:has(> .matrix-zeile > :nth-child(3)) {
         --feld-breite: 70px;
         padding-inline: 10px;
@@ -477,6 +506,41 @@ html:not(.light) .answer-numopt-none {
 
     .matrix-eingabe:has(> .matrix-zeile > :nth-child(3)) > .matrix-zeile {
         gap: 4px;
+    }
+}
+
+@container card-body (max-width: 1150px) {
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) {
+        --feld-breite: 64px;
+        padding-inline: 10px;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) > .matrix-zeile {
+        gap: 4px;
+    }
+
+    /* Drei Ziffern und das Auge nebeneinander */
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) .answer-input[data-answer-part] {
+        padding-inline: 5px;
+        font-size: .98rem;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) .speech-mic {
+        display: none;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) .feld-auge {
+        width: 20px;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) .feld-auge svg {
+        width: 14px;
+    }
+}
+
+@container card-body (max-width: 480px) {
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) {
+        --feld-breite: 56px;
     }
 }
 

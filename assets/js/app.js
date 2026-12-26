@@ -1,4 +1,4 @@
-import { initTrainingModule } from "./modules/training.js?v=20261226-test";
+import { initTrainingModule } from "./modules/training.js?v=20261226-formel";
 import { initRecallModule } from "./modules/recall.js?v=20261226-rahmen";
 import { initFeynmanModule } from "./modules/feynman.js?v=20261226-aufgabe";
 import { initTestModule } from "./modules/test.js?v=20261226-test";

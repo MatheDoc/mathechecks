@@ -431,6 +431,19 @@ function beobachteDarstellungsbreite(wrapper, introColumn) {
 
 // Die linke Spalte bleibt beim Scrollen stehen (aufgabe.css). Ist sie höher als der sichtbare Bereich, scrollt sie
 // erst bis zu ihrem Ende mit, sonst wäre der untere Teil nicht zu sehen.
+// „$$ A = …, \quad B = … $$“ ist für MathJax eine einzige, nicht umbrechbare Formel. Einzeln gesetzt brechen die
+// Teile um, statt in schmalen Spalten abgeschnitten zu werden.
+function alsFormelreihe(html) {
+    return html.replace(/\$\$([\s\S]*?)\$\$/g, (ganz, formel) => {
+        const teile = formel.split(/\\quad(?![a-zA-Z])/).map((teil) => teil.trim()).filter(Boolean);
+        const zahl = (teil, muster) => (teil.match(muster) || []).length;
+        const trennbar = teile.length > 1 && teile.every((teil) =>
+            zahl(teil, /\\begin\{/g) === zahl(teil, /\\end\{/g) && zahl(teil, /\{/g) === zahl(teil, /\}/g));
+        if (!trennbar) return ganz;
+        return `<span class="formelreihe">${teile.map((teil) => `<span>\\(\\displaystyle ${teil}\\)</span>`).join(" ")}</span>`;
+    });
+}
+
 function haltDieLinkeSpalte(wrapper, introColumn) {
     if (typeof ResizeObserver !== "function") return;
     let warEingehaengt = false;
@@ -481,7 +494,7 @@ export function renderTask(task, options = {}) {
 
     const intro = document.createElement("div");
     intro.className = "intro";
-    intro.innerHTML = task?.einleitung ?? "";
+    intro.innerHTML = alsFormelreihe(task?.einleitung ?? "");
     introColumn.appendChild(intro);
 
     renderVisual(task, introColumn);
