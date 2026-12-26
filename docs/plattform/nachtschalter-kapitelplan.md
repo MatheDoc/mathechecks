@@ -12,6 +12,16 @@ Das Bankhaus Ewig & Erben, gegründet 1431, Erben bisher keine, führt Konten f�
 - **Ein Gedanke für alles:** Geld lässt sich nur am selben Zeitpunkt vergleichen. In Stufe 1 arbeitet die Zeit für dich, in Stufe 2 hält sie sich die Waage, in Stufe 3 arbeitet sie gegen dich.
 - **Ton:** trockener Bürohumor. Witzig ist die Lage, nie der Fachinhalt. Verträge, Kontoauszüge und Tilgungspläne sehen aus wie echte.
 
+## Anforderungsniveau
+
+Die Finanzmathematik lernen Schüler, die die Fachhochschulreife erwerben (Autor, 2026-12-26). Das Spiel liegt deshalb etwas unter Deadstock und Außenposten. Die Welt bleibt, die Rechenwege werden kürzer:
+
+- **Eine Entscheidung, eine Formel.** Jeder Zwischenwert (Guthaben beim Zinswechsel, Restschuld) ist vorher eine eigene Frage und steht dann im Notizblock.
+- **Mehr leichte Fragen:** sechs bis sieben je Kapitel, höchstens zwei große. Zwischen zwei großen steht immer eine leichte.
+- **Formelzettel von Herrn Moder** liegt immer links bei den Unterlagen, je Stufe mit deren Formeln. Er sagt nicht, welche passt.
+- **Umstellen in Maßen:** Nach $n$ aufgelöst wird vor allem in „Bitte wecken“. Danach wird überwiegend eingesetzt.
+- **Kurze Texte,** und die Zahlungsweise steht ausdrücklich da („jedes Jahr zu Silvester“).
+
 ## Figuren
 
 | Figur | Rolle |
@@ -32,8 +42,8 @@ Das Bankhaus Ewig & Erben, gegründet 1431, Erben bisher keine, führt Konten f�
 | Schalterhalle | Bitte wecken | Die Kundschaft legt sich schlafen, bis das Guthaben für die Sanierung reicht: Nach wie vielen Jahren soll der Wecker klingeln? | Mitten im Schlaf ändert sich der Zinssatz → Auf welches Jahr stellst du ihn um? | ZZ 01, 02, 03 |
 | | Das Porträt | Ein Sammler zahlt in zwei späteren Beträgen, das Museum sofort: Welchen Betrag muss das Museum mindestens bieten? | Das Museum kann nur einen Teil sofort zahlen → Welche Schlusszahlung verlangst du? | ZZ 04, 02 |
 | Kurhaus Nebelbad | Rente mit 867 | Wie viel muss jedes Jahr eingezahlt werden, damit das Geld zum Ruhestand reicht? | Der Ruhestand beginnt, das Kurhaus legt den Zahltag fest → Welche Jahresrente sagst du zu? | RR 01, 02, 03 |
-| | Ewig ist lang | Wie viel darf jedes Jahr höchstens entnommen werden, wenn am Ende eine Reserve bleiben muss? | Phisto will die Rente abkaufen → Ab welchem Betrag nimmst du an? | RR 04, 05, 06 |
-| Untergeschoss | Der Pakt | Welche Jahreszahlung unterschreibst du, damit die Schuld genau zum Vertragsende getilgt ist? | Der Tilgungsplan hat Brandlöcher, Phisto verlangt alle offenen Raten → Welche Summe löst den Pakt ab? | TR 01, 02, 04, 05 |
+| | Ewig ist lang | Jedes Jahr wird ein fester Betrag entnommen: Welches Restguthaben sagst du den Nachkommen für das Ende zu? | Phisto will die Rente abkaufen → Ab welchem Betrag nimmst du an? | RR 04, 05, 06 |
+| Untergeschoss | Der Pakt | Welche Jahreszahlung unterschreibst du, damit die Schuld genau zum Vertragsende getilgt ist? | Der Tilgungsplan hat Brandlöcher, Phisto verlangt die Summe aller offenen Raten → Welche Summe löst den Pakt ab? | TR 01, 02, 04, 05 |
 | | Auf den Cent | Die Zinsbindung endet: Welche neue Jahreszahlung hält das Vertragsende? | Ein Schatzfund oder ein Spukverbot → Wie viel ist ab jetzt jedes Jahr zu zahlen? | TR 03, 06, 07 |
 
 Alle 17 Checks der Finanzmathematik kommen vor. Alle Entscheidungen verlangen eine Zahl, und die gesuchte Größe wechselt: Laufzeit, Barwert, Endwert, Rate, Annuität, Restschuld.
@@ -49,8 +59,8 @@ Alle 17 Checks der Finanzmathematik kommen vor. Alle Entscheidungen verlangen ei
 | Bitte wecken | Zinssatz steigt (früher wecken) oder fällt (später wecken); Zeitpunkt des Wechsels |
 | Das Porträt | zwei Zahlungen nah oder fern; das nominell höhere Angebot ist das bessere oder das schlechtere |
 | Rente mit 867 | Zahlung zu Neujahr (vorschüssig) oder zu Silvester (nachschüssig), beim Sparen und bei der Rente unabhängig |
-| Ewig ist lang | mit oder ohne Reserve; Rente befristet oder ewig |
-| Der Pakt | welche Felder verbrannt sind, also ob vorwärts oder rückwärts gerechnet wird |
+| Ewig ist lang | Entnahme kleiner oder größer als die Zinsen (das Guthaben wächst oder schrumpft); Laufzeit der Rente |
+| Der Pakt | welche Felder verbrannt sind; höchstens ein Schritt rückwärts |
 | Auf den Cent | neuer Zinssatz höher oder niedriger; Sondertilgung oder Tilgungspause; am Ende fehlen Cent oder sind zu viel |
 
 ## Beispielzahlen (in Python nachgerechnet)
@@ -63,10 +73,10 @@ Alle 17 Checks der Finanzmathematik kommen vor. Alle Entscheidungen verlangen ei
 | Schlusszahlung | 30 000 € fehlen, fällig in 10 Jahren bei 4 %: 44 407,33 € | „dann eben 30 000 €“ |
 | Einzahlung | 200 000 € in 20 Jahren bei 3 %: 7 443,14 € zu Silvester, 7 226,35 € zu Neujahr | durch 20 geteilt: 10 000 € |
 | Jahresrente | aus 200 000 € über 25 Jahre bei 3 %: 11 485,57 € zu Silvester, 11 151,04 € zu Neujahr | durch 25 geteilt: 8 000 € |
-| Entnahme | 300 000 € bei 4 %, nach 20 Jahren noch 100 000 €: 18 716,35 € (Silvester) | (300 000 − 100 000) : 20 = 10 000 € |
-| Rente abkaufen | 15 000 € im Jahr bei 4 %: 20 Jahre lang 203 854,90 €, ewig 375 000 € | 20 · 15 000 € = 300 000 €; ewig „unbezahlbar“ |
+| Restguthaben | 300 000 € bei 4 %, 20 Jahre lang 15 000 € zu Silvester entnommen: 210 665,76 € | 300 000 − 20 · 15 000 = 0 €, „nichts bleibt übrig“ |
+| Rente abkaufen | 15 000 € im Jahr bei 4 %: 20 Jahre lang 203 854,90 € | 20 · 15 000 € = 300 000 € |
 | Jahreszahlung | 600 000 € bei 6 % über 20 Jahre: 52 310,73 € | Schuld durch 20 plus erste Zinsen: 66 000 € |
-| Ablösung | nach 7 Jahren: rund 463 090 €, rekonstruiert aus den Zinsen des 6. Jahres (30 483,29 €) | 13 offene Raten: 680 039,49 € |
+| Ablösung | zwei verbrannte Zeilen aus der Restschuld nach 5 Jahren (508 054,90 €) ergänzt, nach 7 Jahren: 463 090,38 € | 13 offene Raten: 680 039,49 € |
 | Zinsbindung | Restschuld nach 8 Jahren 438 565,07 €, neu 4 %, 12 Jahre: 46 730,06 € | mit 600 000 € und 20 Jahren: 44 149,05 € |
 | Schatzfund | nach 10 Jahren 379 022,66 €, davon 100 000 € getilgt: 34 400,97 € | 10 000 € weniger im Jahr: 36 730,06 € |
 | Spukverbot | ein Jahr nur Zinsen, dann 9 statt 10 Jahre: 50 975,89 € | weiter 46 730,06 € |
@@ -115,6 +125,6 @@ Der Rechner wertet aus, der Ansatz liegt beim Schüler.
 ## Offen
 
 - Trägt der Ton bei 16- bis 19-Jährigen? In Deadstock fand der Autor Scherznamen zu kurios; hier heißen die Figuren deshalb schlicht, nur M. Phisto ist ein Wortspiel.
-- **Ewige Rente:** gehört zu keinem Check, eine Testfrage in RR 03 sagt ausdrücklich, sie werde nicht behandelt. Vorschlag: trotzdem aufnehmen, weil sie ohne Formel geht (nur die Zinsen entnehmen). Sie wird in einer leichten Frage vorbereitet.
+- **Ewige Rente:** gehört zu keinem Check, eine Testfrage in RR 03 sagt, sie werde nicht behandelt. Vorschlag: nur als leichte Frage in „Ewig ist lang“, nicht als Entscheidung. 375 000 € bei 4 % werfen jedes Jahr 15 000 € Zinsen ab; wer nur sie entnimmt, bekommt sie für immer. Das ist einfache Prozentrechnung.
 - **Feste Zinssätze über Jahrzehnte, keine Inflation:** Vereinfachung, einmal offen im Spiel benannt („Währungsreformen hat das Haus höflich ignoriert“).
 - Falls gekürzt werden soll: zuerst Das Porträt (dann fehlt ZZ 04, der Barwertvergleich kommt in Ewig ist lang wieder).
