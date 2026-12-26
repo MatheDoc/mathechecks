@@ -117,6 +117,20 @@ html.light .check-card[data-session-scope="outside"] {
     visibility: hidden;
 }
 
+/* Stand im Modul, links („Frage 3 von 10“) */
+.check-card__stand {
+    color: var(--text);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.check-card__stand small {
+    color: var(--text-dim);
+    font-size: 1em;
+    font-weight: 400;
+}
+
 /* Aufgabenwahl (ui/aufgabenwahl.js): „Aufgabe 4 von 20“ öffnet zufällige Aufgabe und Nummernraster */
 .aufgabenwahl {
     position: relative;
@@ -359,7 +373,7 @@ html.light .check-card[data-session-scope="outside"] {
 .lern-spalte {
     box-sizing: border-box;
     width: 100%;
-    max-width: 720px;
+    max-width: 680px;
     margin: 0 auto;
     padding: 8px 0 4px;
 }

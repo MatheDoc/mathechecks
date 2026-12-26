@@ -89,7 +89,7 @@ function getCheckCardAnchorId(checkId) {
 }
 
 function renderInfo(root, text) {
-  root.innerHTML = `<p style="color:var(--text-dim);line-height:1.6;">${text}</p>`;
+  root.innerHTML = `<p class="module-status">${text}</p>`;
 }
 
 function escapeHtml(value) {
@@ -177,18 +177,6 @@ function applyInitialReveal(root) {
   }, 85);
 }
 
-const ANSWER_LONG_TEXT_THRESHOLD = 55;
-
-// Sichtbare Textlaenge ohne LaTeX-Markup (Befehle/Klammern zaehlen nicht als Anzeigebreite).
-function estimateVisibleLength(text) {
-  return String(text || "")
-    .replaceAll(/\\[()\[\]]/g, "")
-    .replaceAll(/\\[a-zA-Z]+/g, "")
-    .replaceAll(/[{}_^]/g, "")
-    .trim()
-    .length;
-}
-
 function renderCard(check) {
   const checkId = getCheckId(check);
   const cardAnchorId = getCheckCardAnchorId(checkId);
@@ -197,6 +185,7 @@ function renderCard(check) {
     <section id="${escapeHtml(cardAnchorId)}" class="check-viewport-item check-viewport-item--scroll-card" data-test-check-viewport data-check-id="${escapeHtml(checkId)}">
       <article class="check-card check-card--test" data-test-card>
         <div class="check-card__header">
+          <span class="check-card__stand" data-test-stand></span>
           <div class="check-card__header-actions">
             <ol class="check-card__verlauf" data-test-verlauf aria-label="Fragen"></ol>
             ${renderRateBadgeMarkup("Testquote")}
@@ -208,18 +197,18 @@ function renderCard(check) {
               <button class="knopf knopf--haupt" type="button" data-test-start>Start</button>
               <p class="test-load-error" data-test-load-error role="status"></p>
             </div>
-            <div data-test-stage="run" hidden>
-              <p class="test-question" data-test-question></p>
-              <div class="test-answer-grid" data-test-answers role="radiogroup" aria-label="Antworten"></div>
+            <div class="test-lauf" data-test-stage="run" hidden>
+              <p class="test-question" data-test-question tabindex="-1"></p>
+              <div class="test-antworten" data-test-answers role="radiogroup" aria-label="Antworten"></div>
               <p class="test-feedback" data-test-feedback aria-live="polite"></p>
             </div>
             <div data-test-stage="summary" hidden>
               <p class="test-summary-headline" data-test-summary-headline></p>
-              <div class="test-summary-list" data-test-summary-list></div>
+              <ul class="test-summary-list" data-test-summary-list></ul>
             </div>
           </div>
         </div>
-        <div class="check-card__fuss">
+        <div class="check-card__fuss" data-test-fuss hidden>
           <button class="knopf knopf--still" type="button" data-test-skip>Überspringen</button>
           <span class="check-card__fuss-status" data-test-status role="status"></span>
           <button class="knopf knopf--haupt" type="button" data-test-main>Start</button>
@@ -260,9 +249,10 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
       run: card.querySelector('[data-test-stage="run"]'),
       summary: card.querySelector('[data-test-stage="summary"]'),
     };
+    const standEl = card.querySelector("[data-test-stand]");
+    const fussEl = card.querySelector("[data-test-fuss]");
     const mainBtn = card.querySelector("[data-test-main]");
     const skipBtn = card.querySelector("[data-test-skip]");
-    const statusEl = card.querySelector("[data-test-status]");
     const verlaufEl = card.querySelector("[data-test-verlauf]");
     const loadErrorEl = card.querySelector("[data-test-load-error]");
     const questionEl = card.querySelector("[data-test-question]");
@@ -293,9 +283,20 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
       }
     }
 
-    // Fuß: Überspringen nur bei offener Frage (sonst unsichtbar, Platz bleibt), Hauptknopf je Zustand
+    // Links im Kopf: wo man gerade ist. Vor dem Start die Zahl der Fragen (die Fragen des gezeigten Checks sind
+    // dann schon geladen, vorladen()).
+    function renderStand(anzahl = run.length) {
+      if (!standEl) return;
+      if (mode === "summary") standEl.textContent = "Auswertung";
+      else if (mode === "idle") standEl.textContent = anzahl ? `${anzahl} Fragen` : "";
+      else standEl.innerHTML = `Frage ${runIndex + 1} <small>von ${run.length}</small>`;
+    }
+
+    // Fuß: Überspringen nur bei offener Frage (sonst unsichtbar, Platz bleibt), Hauptknopf je Zustand.
+    // Vor dem Start steht der Startknopf mittig in der Karte, der Fuß fehlt.
     function syncFuss() {
       if (skipBtn) skipBtn.style.visibility = mode === "frage" ? "visible" : "hidden";
+      if (fussEl) fussEl.hidden = mode === "idle";
       if (!mainBtn) return;
       const last = runIndex + 1 >= run.length;
       const labels = {
@@ -305,8 +306,6 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
         summary: "Neuer Durchlauf",
       };
       mainBtn.textContent = labels[mode] || "Start";
-      // Vor dem Start steht der Startknopf mittig in der Karte; der Fußknopf hält nur den Platz.
-      mainBtn.style.visibility = mode === "idle" ? "hidden" : "visible";
       mainBtn.disabled = mode === "frage" && !answersEl?.querySelector(".test-answer.is-gewaehlt");
     }
 
@@ -347,10 +346,9 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
         answersEl.innerHTML = entry.answerOrder
           .map((originalIndex) => {
             const answerText = entry.question.antworten[originalIndex];
-            const longClass = estimateVisibleLength(answerText) > ANSWER_LONG_TEXT_THRESHOLD ? " test-answer--long" : "";
             return `
-            <button class="test-answer${longClass}" type="button" role="radio" aria-checked="false" data-test-answer data-original-index="${originalIndex}">
-              <span class="test-answer__scroll"><span class="test-answer__text">${escapeHtml(answerText)}</span></span>
+            <button class="test-answer" type="button" role="radio" aria-checked="false" data-test-answer data-original-index="${originalIndex}">
+              <span class="test-answer__text">${escapeHtml(answerText)}</span>
             </button>
           `;
           })
@@ -359,9 +357,17 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
 
       questionShownAt = performance.now();
       renderVerlauf();
+      renderStand();
+      // Der Knopf, der hierher geführt hat, ist gleich gesperrt: Tastatur und Vorleseprogramm gehen bei der Frage weiter
+      const vomFuss = fussEl?.contains(document.activeElement) || document.activeElement?.matches("[data-test-start]");
       syncFuss();
       card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
-      void renderMath(stageEls.run);
+      stageEls.run?.classList.add("setzt-formeln");
+      void renderMath(stageEls.run).finally(() => {
+        stageEls.run?.classList.remove("setzt-formeln");
+        questionEl?.scrollIntoView({ block: "nearest" });
+        if (vomFuss) questionEl?.focus({ preventScroll: true });
+      });
     }
 
     // Antippen wählt nur aus (Fläche in der Systemfarbe); gewertet wird mit „Antworten“.
@@ -425,7 +431,8 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
             : `<strong>Leider falsch.</strong>`;
           feedbackEl.classList.add("is-incorrect");
         }
-        void renderMath(feedbackEl);
+        // Schmale Bildschirme: Die Begründung liegt sonst oft unter dem Kartenfuß
+        void renderMath(feedbackEl).finally(() => feedbackEl.scrollIntoView({ block: "nearest", behavior: "smooth" }));
       }
 
       mode = "ausgewertet";
@@ -466,22 +473,17 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
           .map((entry, index) => {
             const result = results[index];
             const correctAnswer = entry.question.antworten[0];
-            const chosenAnswer = result?.skipped
-              ? "übersprungen"
-              : Number.isFinite(result?.answerIndex)
-                ? entry.question.antworten[result.answerIndex]
-                : "";
+            const chosenAnswer = Number.isFinite(result?.answerIndex) ? entry.question.antworten[result.answerIndex] : "";
             const detail = result?.correct
               ? ""
-              : `<p class="test-summary-item__detail"><span class="test-summary-item__label">Deine Antwort:</span> ${escapeHtml(chosenAnswer)}<br><span class="test-summary-item__label">Richtig:</span> ${escapeHtml(correctAnswer)}</p>`;
+              : `<p class="test-summary-item__detail">${result?.skipped ? "Übersprungen" : `Deine Antwort: ${escapeHtml(chosenAnswer)}`}<br>Richtig: <b>${escapeHtml(correctAnswer)}</b></p>`;
             return `
-              <div class="test-summary-item ${result?.correct ? "test-summary-item--correct" : "test-summary-item--wrong"}">
-                <span class="test-summary-item__icon">${result?.correct ? "✓" : "✗"}</span>
-                <div class="test-summary-item__content">
+              <li class="test-summary-item ${result?.correct ? "test-summary-item--correct" : "test-summary-item--wrong"}">
+                <div>
                   <p class="test-summary-item__question">${escapeHtml(entry.question.frage)}</p>
                   ${detail}
                 </div>
-              </div>
+              </li>
             `;
           })
           .join("");
@@ -489,8 +491,10 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
       mode = "summary";
       setStage("summary");
       renderVerlauf();
+      renderStand();
       syncFuss();
       card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
+      summaryHeadlineEl?.scrollIntoView({ block: "nearest" });
       void renderMath(stageEls.summary);
     }
 
@@ -562,6 +566,7 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
       if (answersEl) delete answersEl.dataset.locked;
       setStage("idle");
       renderVerlauf();
+      renderStand();
       syncFuss();
     }
 
@@ -590,7 +595,18 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
       renderQuestion();
     }
 
+    // Fragen des gezeigten Checks laden, bevor „Start“ gedrückt wird; ein Fehler meldet sich erst beim Start
+    async function vorladen() {
+      try {
+        const fragen = await ensureQuestions();
+        if (mode === "idle") renderStand(fragen?.length || 0);
+      } catch {
+        questionsPromise = null;
+      }
+    }
+
     syncFuss();
+    section?.addEventListener("test:vorladen", () => void vorladen());
 
     // Startknopf mittig, danach ein Hauptknopf am selben Platz: Antworten → Nächste Frage → … → Auswerten → Zum Abschluss
     mainBtn?.addEventListener("click", () => {
@@ -688,6 +704,13 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
     section.__testCheck = byId.get(section.dataset.checkId) || null;
   });
 
+  // check-stage meldet den ersten Check schon, bevor die Karten bedienbar sind
+  let bereit = false;
+  let gezeigt = selectedCheckId;
+  const vorladen = (checkId) => {
+    root.querySelector(`[data-test-check-viewport][data-check-id="${CSS.escape(checkId)}"]`)?.dispatchEvent(new CustomEvent("test:vorladen"));
+  };
+
   initCheckStage({
     root,
     sections: root.querySelectorAll("[data-test-check-viewport][data-check-id]"),
@@ -695,12 +718,16 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
     preferredCheckId: preferredSelected ? selectedCheckId : "",
     lastCheckId: selectedCheckId,
     onChange: (checkId) => {
+      gezeigt = checkId;
+      if (bereit) vorladen(checkId);
       state.selectedCheckId = checkId;
       saveTestState(lernbereich, state);
     },
   });
   applyInitialReveal(root);
   initInteractiveTestCards(root, lernbereich);
+  bereit = true;
+  vorladen(gezeigt);
   getUserTestProficiency().then((proficiency) => {
     if (!proficiency.ok) return;
     root.querySelectorAll("[data-test-check-viewport][data-check-id]").forEach((section) => {
