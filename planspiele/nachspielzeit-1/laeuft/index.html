@@ -95,7 +95,7 @@
       start: { titel: 'Wer denkt an später?', text: 'Noch läuft die Karriere, noch kommt jedes Jahr Geld. Such dir jemanden aus und finde heraus, wie viel davon aufs Konto muss, damit es danach reicht.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    nachlesen: true, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('endwertNach', 'endwertVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    blaettern: true, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('endwertNach', 'endwertVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
     pruefeAntwort: () => '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {

@@ -101,7 +101,7 @@
       start: { titel: 'Wer hat die Wahl?', text: 'Zwei Verträge liegen auf dem Tisch. Der eine zahlt alles sofort, der andere später mehr. Such dir einen Fall aus und finde heraus, welcher Vertrag heute mehr wert ist.', hilfe: 'Zeitstrahl, Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    nachlesen: true, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('zinseszins'), stichtag: null }), bild: (x, W, H, m) => auftritt(x, W, H, m.key), kulisse: zimmer, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    blaettern: true, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('zinseszins'), stichtag: null }), bild: (x, W, H, m) => auftritt(x, W, H, m.key), kulisse: zimmer, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
     pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < .1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {

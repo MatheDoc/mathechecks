@@ -40,7 +40,7 @@ const Kapitel = (() => {
   const frageJetzt = () => akt().typ === 'frage' ? S.F[akt().was] : null;
 
   /* ================= Leute (leute.js): Der Ausdruck folgt der Antwort und verrät nichts, bevor geantwortet ist. ================= */
-  const rede = (wer, text, laune) => `<div class="person frisch">${Leute.kopf(k.leute[wer], k.logik.LEUTE[wer], laune)}<div class="rede"><b class="wer">${k.logik.LEUTE[wer]}</b>${text}</div></div>`;
+  const rede = (wer, text, laune) => `<div class="person frisch"><div>${Leute.kopf(k.leute[wer], k.logik.LEUTE[wer], laune)}${pfeile()}</div><div class="rede"><b class="wer">${k.logik.LEUTE[wer]}</b>${text}</div></div>`;
 
   /* ================= Kulisse ================= */
   const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0, malt = null;
@@ -61,7 +61,7 @@ const Kapitel = (() => {
   function render() {
     cancelAnimationFrame(raf); raf = 0; const key = S ? S.nr + '' : 'home'; app.classList.toggle('neu', key !== letzter); if (key !== letzter) scrollTo(0, 0); letzter = key;
     if (S) S.maus = S.zeichne = null;
-    ({ home, frage, entscheidung, lauf, bilanz })[S ? akt().typ : 'home'](); satz(app);
+    if (S && S.blick != null) rueckblick(); else ({ home, frage, entscheidung, lauf, bilanz })[S ? akt().typ : 'home'](); satz(app);
   }
   function topbar() {
     const { typ } = akt(), t = k.texte, punkte = ABLAUF.map((a, i) => { if (a.typ !== 'frage' && a.typ !== 'entscheidung') return ''; const l = S.log.find(v => v.nr === i); return `<i class="${a.typ === 'frage' ? '' : 'e'} ${l ? l.wie : ''} ${i === S.nr || (typ === 'lauf' && i === S.nr - 1) ? 'jetzt' : ''}"></i>`; }).join('');
@@ -132,7 +132,7 @@ const Kapitel = (() => {
   function start(key, seed, wunsch = {}) {
     const d = lies(), s = k.logik.partie(key, seed || Math.floor(Math.random() * 2e9) + 1, wunsch, d.letzte || ''), eigen = k.neu ? k.neu(s) : {};
     merke({ ...d, letzte: Object.keys(k.logik.FAELLE).map(n => s[n]).join() });
-    S = { s, key, bisher: bestes(), F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], e: {}, offen: null, r: {}, merk: [], fn: null, frisch: null, letzt: '', maus: null, zeichne: null, ...eigen };
+    S = { s, key, bisher: bestes(), F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], versuche: {}, blick: null, e: {}, offen: null, r: {}, merk: [], fn: null, frisch: null, letzt: '', maus: null, zeichne: null, ...eigen };
   }
 
   /* ================= Fragen ================= */
@@ -143,14 +143,28 @@ const Kapitel = (() => {
   /* Eine neue Lage kommt vor der Frage oder Entscheidung auf einem eigenen Bild: In der Mitte spricht immer nur eine Person. Danach steht sie links. */
   function meldung() {
     const { was } = akt(), m = !S.gelesen.includes(was) && k.meldung(was, S.s); if (!m) return false;
-    buero(`${rede(...m)}<div class="antwort"><button class="btn" data-act="gelesen" id="weiter">${S.nochmal ? k.logik.LEUTE[sprecher()] + ' →' : 'Verstanden'}</button></div>`); el('weiter').focus({ preventScroll: true }); return true;
+    buero(`${rede(...m)}<div class="antwort"><button class="btn" data-act="gelesen" id="weiter">Verstanden</button></div>`); el('weiter').focus({ preventScroll: true }); return true;
   }
-  /* Wer bei der Aufgabe selbst spricht */
-  const sprecher = () => akt().typ === 'frage' ? frageJetzt().wer : akt().e.stelle(S.s).rede[0];
-  /* Mit nachlesen: true im Kapitel führt ein Pfeil über der Aufgabe noch einmal zur Meldung davor. Eingaben, Tipp und Punkte bleiben, wie sie sind. */
-  function pfeil() {
-    const { was } = akt(), m = k.nachlesen && !S.log.some(l => l.nr === S.nr) && S.gelesen.includes(was) && k.meldung(was, S.s); if (!m) return '';
-    const n = k.logik.LEUTE[m[0]]; return `<button class="nochmal" data-act="nachlesen" title="Noch einmal lesen, was vorher gesagt wurde" aria-label="Noch einmal lesen: ${n}">← ${n}</button>`;
+  /* Blättern (blaettern: true im Kapitel): Pfeile unter dem Bild der Person führen zu den früheren Karten der Mitte und zurück, nur zum Ansehen.
+     Eine Phase reicht von Bericht zu Bericht, weiter zurück geht es nicht. S.blick ist die angesehene Karte, null die aktuelle; die Seitenspalten bleiben auf dem heutigen Stand. */
+  function karten() {
+    let a = S.nr; while (a && ABLAUF[a - 1].typ !== 'lauf') a--;
+    return ABLAUF.slice(a, S.nr + 1).flatMap(({ was }, d) => { const nr = a + d, m = k.meldung(was, S.s); return [...m ? [{ nr, m }] : [], ...!m || nr < S.nr || S.gelesen.includes(was) ? [{ nr }] : []]; });
+  }
+  const sprecher = ({ nr, m }) => k.logik.LEUTE[m ? m[0] : ABLAUF[nr].typ === 'frage' ? S.F[ABLAUF[nr].was].wer : ABLAUF[nr].e.stelle(S.s).rede[0]];
+  function pfeile() {
+    if (!k.blaettern) return ''; const L = karten(), i = S.blick == null ? L.length - 1 : S.blick; if (L.length < 2) return '';
+    const knopf = (z, zeichen, wort) => `<button data-act="blaettere" data-z="${z}"${L[z] ? ` aria-label="${wort}: ${sprecher(L[z])}" title="${wort}: ${sprecher(L[z])}"` : ' style="visibility:hidden" tabindex="-1" aria-hidden="true"'}>${zeichen}</button>`;
+    return `<div class="blatt">${knopf(i - 1, '←', 'Karte davor')}${knopf(i + 1, '→', 'Karte danach')}</div>`;
+  }
+  function rueckblick() {
+    const { nr, m } = karten()[S.blick], q = m ? null : S.F[ABLAUF[nr].was], l = q && S.log.find(v => v.nr === nr), V = (S.versuche[nr] || []).slice(-3), kauf = l && l.wie === 'kauf';
+    buero(`${m ? rede(...m) : rede(q.wer, q.frage)}<div class="antwort breit"><p class="small dim">Rückblick</p>${m ? '' : `${V.length ? `<p class="hell" style="margin-top:4px">${V.length > 1 ? 'Deine falschen Versuche' : 'Dein falscher Versuch'}: ${V.join('; ')}</p>` : ''}
+      <div class="kasten ${kauf ? '' : 'richtig'}"><b class="t">${kauf ? `Lösung der ${k.texte.kauf.wer}` : 'Richtig'} · ${pkt(l.punkte)} Punkte</b><b>${wertText(q)}</b><details style="margin-top:4px"><summary>Rechenweg ansehen</summary>${umbrechbar(q.weg)}</details></div>`}</div>`);
+  }
+  function blaettere(b) {
+    const z = +b.dataset.z, vor = z > (S.blick == null ? Infinity : S.blick); S.blick = z >= karten().length - 1 ? null : z; render(); if (S.blick == null) return;
+    const P = [...app.querySelectorAll('.blatt button')], f = P[vor ? 1 : 0]; (f.style.visibility ? P[vor ? 0 : 1] : f).focus({ preventScroll: true });
   }
   function frage() {
     if (meldung()) return;
@@ -163,7 +177,7 @@ const Kapitel = (() => {
       ${q.hinweis ? `<p class="small dim" style="margin-top:4px">${q.hinweis}</p>` : ''}<p class="meldung" id="meldung" role="status"></p>
       ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)}</b>${S.fehler}</div>` : ''}${tipp}
       <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">${B.wer} beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">${T.knopf}</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
-    buero(`${pfeil()}${rede(q.wer, q.frage, l ? l.wie === 'kauf' ? 'neutral' : 'erfreut' : S.fehler ? 'besorgt' : 'neutral')}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
+    buero(`${rede(q.wer, q.frage, l ? l.wie === 'kauf' ? 'neutral' : 'erfreut' : S.fehler ? 'besorgt' : 'neutral')}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
     el(l ? 'weiter' : 'ein-0').focus({ preventScroll: true }); S.letzt = '';
   }
   /* n Felder lesen. Ein leeres Feld oder ein Hinweis von pruefe (Text oder '') zählt nicht als Versuch. */
@@ -174,6 +188,7 @@ const Kapitel = (() => {
   function antworte() {
     const q = frageJetzt(), v = liesEingabe(liste(q.soll).length, k.pruefeAntwort && (w => k.pruefeAntwort(q, w))); if (!v) return;
     if (Kern.stimmt(q, v)) return loese(q, S.tipp ? 'tipp' : 'allein');
+    (S.versuche[S.nr] = S.versuche[S.nr] || []).push(q.felder ? q.felder.map((f, i) => `${f} ${kurz(v[i])}`).join(', ') : kurz(v[0]) + (einheit(q) ? NB + einheit(q) : ''));
     S.falsch = v.length > 1 ? 'Noch nicht richtig' : `${S.ein[0].trim()} stimmt nicht`; S.fehler = k.logik.rueckmeldung(q, v); S.tipp = true; if (v.length < 2) S.ein = []; render();
   }
   function bucheFrage(q, wie) { buche({ wie, punkte: Kern.punkteFrage(q.wert, wie), was: q, art: 'frage' }); S.notiz.push(q); }
@@ -184,7 +199,7 @@ const Kapitel = (() => {
   function entscheidung() {
     if (meldung()) return;
     const o = akt().e.stelle(S.s);
-    buero(`${pfeil()}${rede(...o.rede)}<div style="margin-top:20px"><p class="auftrag">${o.auftrag}</p><p style="margin:9px 0 14px 16px">${o.ziel}</p>
+    buero(`${rede(...o.rede)}<div style="margin-top:20px"><p class="auftrag">${o.auftrag}</p><p style="margin:9px 0 14px 16px">${o.ziel}</p>
       <div class="row" style="margin-left:16px${o.felder ? ';align-items:end' : ''}">${eingabe(o.felder, o.einheit)}<button class="btn" data-act="los">${o.knopf}</button></div><p class="meldung" id="meldung" role="status" style="margin-left:16px"></p>
       <p class="small dim" style="margin-left:16px">Bis zu +${STUFEN.gut} Punkte, nie Abzug. Es gilt der erste Versuch.</p></div>`);
     el('ein-0').focus({ preventScroll: true }); S.letzt = '';
@@ -230,7 +245,7 @@ const Kapitel = (() => {
   const AKTION = {
     start: b => { start(b.dataset.k, +Q.get('seed') || 0, wunsch()); render(); }, heim: () => { S = null; render(); },
     ende: () => { if (S.fertig || confirm('Kapitel abbrechen? Dieser Durchgang zählt dann nicht.')) { S = null; render(); } },
-    gelesen: () => { S.gelesen.push(akt().was); S.nochmal = false; render(); }, nachlesen: () => { S.gelesen = S.gelesen.filter(w => w !== akt().was); S.nochmal = true; render(); }, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, merke: merkeErgebnis, wert: setzeWert, uebernimm, weiter: () => { naechster(); render(); },
+    gelesen: () => { S.gelesen.push(akt().was); render(); }, blaettere, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, merke: merkeErgebnis, wert: setzeWert, uebernimm, weiter: () => { naechster(); render(); },
   };
   app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const f = AKTION[b.dataset.act] || k.aktionen[b.dataset.act]; f(b); });
   app.addEventListener('input', e => { if (!S) return; const { id, value } = e.target; S.letzt = id; S.frisch = null; if (/^ein-/.test(id)) { S.ein[+id.slice(4)] = value; el('meldung').textContent = ''; maleUebern(); } else if (/^r-/.test(id)) { S.r[id.slice(2)] = value; rechner(); } });
