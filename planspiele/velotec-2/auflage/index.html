@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Global Player</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
+<link rel="stylesheet" href="../velotec-2.css">
+<style>
+  .buero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.32fr) minmax(0, 1.25fr); }
+  .antwort { margin-left: 0; } input.gross { width: 112px; }   /* die lange Einheit und der Knopf passen so in eine Zeile */
+  .notiz li { margin-bottom: 3px; } .stack > * + * { margin-top: 11px; }
+  .akte mjx-container { font-size: 94% !important; }
+  .gz { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr) auto); gap: 4px; align-items: center; margin-top: 4px; font-size: 14px; } .gz input.ko { padding: 6px 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../velotec-gemeinsam/kosten.js"></script>
+<script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
+<script src="../bilder.js"></script>
+<script src="../zyklus.js"></script>
+<script src="../zeitbild.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Auflage, { zahl, eur, ganz } = Kern, { MODELLE, je, nach, kp } = P, { set, fit } = K, { anhaenger, markiert, LEUTE } = VeloBilder, { fabrik, karte } = VeloBilder2;
+  const F = { ...K.farben(), kurve: '#5fd6ea', gitter: 'rgba(170,215,255,.2)', achse: 'rgba(220,238,255,.65)', grund: 'rgba(5,12,22,.92)' };
+  const { achsen, kurve, ablesen, rechnerkarte, rechner, uebernimm } = Zeitbild(F);
+
+  /* ================= Links Lage, rechts Diagramm und Rechner ================= */
+  /* Eine neue Lage gilt links und rechts erst, wenn ihre Meldung gelesen ist */
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('auflage') ? 2 : da(3) ? 1 : 0;
+  const zeitraum = s => s.t1 ? `die Zeit von ${s.t1} bis ${s.t2}${Kern.NB}Monaten nach dem Verkaufsstart` : `die ersten ${s.t2}${Kern.NB}Monate`;
+  function links(s) {
+    const f = phase(), { name } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
+    const lage = f === 0 ? h('Kupplungen für den ' + name, `Jeder ${name} braucht eine Kupplung, und die gießt nur ein einziger Zulieferer. Vor dem Verkaufsstart gibt es vom Absatz erst dieses Diagramm.`)
+      : f === 1 ? h('Alles nach Plan', `Der ${name} verkauft sich wie vorhergesagt. Jetzt liegen auch die Terme vor.`)
+      : h('Der Zulieferer hört auf', `Die letzte Auflage kommt ${nach(s.tA)}. ${P.bisWann(s)}`);
+    const akte = f === 0 ? `$t$: Monate seit dem Verkaufsstart<br>$a(t)$: Absatz in Stück pro Monat<br><span class="small dim">Bekannt ist nur der Graph von $a$.</span>`
+      : `Absatz in Stück pro Monat:<br>$a(t)=${s.f.tex(0)}$<br>Eine Stammfunktion von $a$:<br>$A(t)=${s.f.S.tex(0)}$<br><span class="small dim">${f === 2 ? '' : '$t$: Monate seit dem Verkaufsstart. '}Der Term gilt, bis der Absatz auf 0 gesunken ist.</span>${f === 2 ? `<br>Vorrat ${nach(s.tA)}: ${H(kp(s.R))}<br>Kupplung zu viel bestellt: ${eur(s.preis)} Verlust<br>Kupplung fehlt: ${eur(s.gewinn)} Gewinn entgangen` : ''}`;
+    return `<div class="panel">${lage}</div><div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">${akte}</div></div>
+      <div class="panel">${K.notizblock(K.S.notiz.filter(q => !f === !q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === Kern.GROSS })))}</div>`;
+  }
+  const KNOPF = [['ka', 'a(t)', 'Absatz', s => s.f], ['kA', 'A(t)', 'Stammfunktion', s => s.f.S]];
+  function rechts() {
+    const f = phase();
+    return `<div class="panel"><h3 style="text-transform:none;letter-spacing:.02em">Absatz a</h3><canvas id="bild" class="bild" style="height:${f ? 270 : 340}px;margin-top:8px"></canvas></div>
+      ${f ? rechnerkarte(`<span class="row" style="gap:6px">${KNOPF.map(([k, t, n]) => `<button class="btn ghost klein" data-act="${k}" title="${n}: Term in den Rechner übernehmen">${t}</button>`).join('')}</span>`) : `<div class="panel"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 3*250+400')}</div>`}`;
+  }
+  /* nach dem Marktaustritt wird nichts mehr verkauft */
+  const absatz = s => t => t >= s.f.tN ? 0 : s.f.a(t);
+  function maleBild() {
+    const c = K.el('bild'), x = fit(c), { s } = K.S, W = c.clientWidth, H = c.clientHeight, h = absatz(s), { xM, sx, sy } = s;
+    const A = achsen(x, W, H, { xM, lo: 0, hi: 1.1 * s.f.spitze, sx, sy, name: 'a(t) in Stück pro Monat' }); kurve(x, A, h, xM, F.kurve); ablesen(x, A, W, H, h, 'a(t)', F.kurve);
+  }
+  const meldung = (was, s) => was === 3 ? P.terme(s) : was === 'auflage' ? P.abschied(s) : null;
+
+  /* ---------- Beide Läufe: Die verkauften Anhänger füllen die Fläche unter dem Graphen, die Kupplungen im Lager nehmen ab ---------- */
+  const streifen = (x, A, h, a, b, col) => { if (b <= a) return; x.beginPath(); x.moveTo(A.X(a), A.Y(0)); for (let i = 0; i <= 100; i++) x.lineTo(A.X(a + (b - a) * i / 100), A.Y(h(a + (b - a) * i / 100))); x.lineTo(A.X(b), A.Y(0)); x.closePath(); x.fillStyle = col; x.fill(); };
+  const schild = (x, text, px, py, col, W) => { x.font = '600 13px system-ui'; const b = x.measureText(text).width + 12, l = Math.max(58, Math.min(W - b - 14, px - b / 2)); x.fillStyle = F.grund; x.fillRect(l, py - 14, b, 19); x.fillStyle = col; x.textAlign = 'left'; x.fillText(text, l + 6, py); };
+  const senkrecht = (x, A, H, t, col) => { x.strokeStyle = col; x.lineWidth = 2; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(A.X(t), A.T); x.lineTo(A.X(t), H - A.B); x.stroke(); x.setLineDash([]); };
+  const wagen = (x, mx, H, s, col, text) => { if (col) markiert(x, mx, H - 48, 2.5, s.modell.key, col); else anhaenger(x, mx, H - 48, 2.5, s.modell.key, 0); x.font = '600 15px system-ui'; x.textAlign = 'center'; x.fillStyle = col || F.dim; x.fillText(text, mx, H - 14); };
+  /* o: von, bis, vorrat (Kupplungen am Anfang), bedarf, marken [[t, Text]], ende(u >= 1): [Farbe, Text] */
+  function male(s, o) {
+    const h = absatz(s), weg = t => P.summe(s.f, o.von, t), { xM, sx, sy } = s;
+    let leer = null; if (o.vorrat < o.bedarf) { let a = o.von, b = o.bis; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (weg(m) < o.vorrat) a = m; else b = m; } leer = b; }
+    return (u, x, W, H) => {
+      const t = o.von + (o.bis - o.von) * u, B = Math.round(W * .68), aus = leer != null && t > leer && u > 0, rest = Math.max(0, o.vorrat - weg(t)), fehlt = aus ? weg(t) - o.vorrat : 0, A = achsen(x, B, H, { xM, lo: 0, hi: 1.1 * s.f.spitze, sx, sy, name: 'Stück pro Monat' });
+      set('z1', zahl(t, 1)); set('z2', zahl(u >= 1 ? o.bedarf : Math.floor(weg(t)), 0)); set('z3', zahl(u >= 1 ? Math.max(0, o.vorrat - o.bedarf) : Math.floor(rest), 0), aus ? 'loss' : ''); set('z4', zahl(u >= 1 ? Math.max(0, o.bedarf - o.vorrat) : Math.floor(fehlt), 0), aus ? 'loss' : '');
+      streifen(x, A, h, o.von, aus ? leer : t, F.kurve + '55'); if (aus) streifen(x, A, h, leer, t, F.loss + '99'); kurve(x, A, h, xM, F.kurve);
+      o.marken.forEach(([q, text], i) => { senkrecht(x, A, H, q, F.akzent); schild(x, text, A.X(q), 40 + 22 * i, F.akzent, B); });
+      if (aus) schild(x, 'Kupplungen aufgebraucht', A.X(leer), H - 34, F.loss, B);
+      x.fillStyle = F.text; x.beginPath(); x.arc(A.X(t), A.Y(h(t)), 5, 0, 7); x.fill(); const [col, text] = u >= 1 ? o.ende : ['', aus ? 'Hier fehlt etwas …' : 'Reichen die Kupplungen?']; wagen(x, B + (W - B) / 2, H, s, col, text);
+    };
+  }
+  const zaehler = ['Monate seit dem Verkaufsstart', 'Anhänger verlangt', 'Kupplungen im Lager', 'Kupplungen fehlen'], FARBE = { gut: F.gain, brauchbar: F.akzent, daneben: F.loss };
+  const laufLiefer = (s, e) => ({ zaehler, warten: 'Der Verkauf läuft. Jeder Anhänger verbraucht eine Kupplung, und die Fläche unter dem Graphen füllt sich …', hoehe: 212, dauer: 6, titel: 'Der Verkaufsstart', bericht: P.berichtLiefer(s, e),
+    male: male(s, { von: s.t1, bis: s.t2, vorrat: e.v, bedarf: s.n1, marken: s.t1 ? [[s.t1, 'ab hier'], [s.t2, 'bis hier']] : [[s.t2, 'bis hier']], ende: [FARBE[e.stufe], { gut: 'Passt genau', brauchbar: 'Passt ungefähr', daneben: e.diff < 0 ? 'Viel zu wenig' : 'Viel zu viel' }[e.stufe]] }) });
+  const laufAuflage = (s, e) => ({ zaehler, warten: 'Der Zulieferer hat zugesperrt. Von jetzt an zählt nur noch, was im Lager liegt …', hoehe: 212, dauer: 6, titel: 'Der letzte Akt', bericht: P.berichtAuflage(s, e),
+    male: male(s, { von: s.tA, bis: s.tE, vorrat: s.R + e.v, bedarf: s.n2, marken: [[s.tA, 'letzte Auflage'], [s.tE, s.ende === 'neu' ? 'neues Modell' : 'niemand kauft mehr']], ende: [FARBE[e.stufe], e.stufe === 'gut' ? 'Alles richtig geplant' : e.fehlt ? 'Es fehlen Kupplungen' : 'Zu viele bestellt'] }) });
+
+  /* ================= Entscheidungen ================= */
+  const anzahl = ([v]) => ganz(v) ? v > 1e7 ? 'So viele kann der Zulieferer nicht gießen.' : '' : 'Gesucht ist eine ganze Zahl ab 0.';
+  const lieferung = {
+    id: 'lieferung', werte: (s, [v]) => P.werteLiefer(s, v), lauf: laufLiefer, beste: s => s.n1, schlecht: s => Math.round(s.f.spitze), pruefe: (s, v) => anzahl(v), text: (s, e) => `Erste Lieferung: ${kp(e.v)}`,
+    stelle: s => ({ rede: ['werk', `${s.t1 ? `Für die ersten ${s.t1}${Kern.NB}Monate haben wir noch Kupplungen vom Vormodell. Danach brauche` : 'Zum Verkaufsstart brauche'} ich eine große Lieferung. Sie muss ${s.t1 ? 'für ' : ''}${zeitraum(s)} reichen, vorher kommt nichts nach.`],
+      auftrag: `Wie viele Kupplungen bestellst du für ${zeitraum(s)}?`, ziel: 'Ziel: möglichst genau so viele, wie Anhänger verkauft werden. Eine gute Schätzung mit dem Diagramm genügt.', einheit: 'Kupplungen', knopf: 'Bestellen', leer: 'Trage eine Anzahl ein.' }),
+  };
+  const auflage = {
+    id: 'auflage', werte: (s, [v]) => P.werteAuflage(s, v), lauf: laufAuflage, beste: s => s.best, schlecht: s => s.n2, pruefe: (s, v) => anzahl(v), text: (s, e) => e.v ? `Letzte Auflage: ${kp(e.v)}` : 'Keine letzte Auflage',
+    stelle: s => ({ rede: ['werk', `Ausgerechnet jetzt! ${P.bisWann(s)} Und ${nach(s.tA)} liegen noch ${kp(s.R)} im Lager. Wie viele soll er uns zum Abschied gießen?`],
+      auftrag: 'Wie viele Kupplungen bestellst du als letzte Auflage?', ziel: `Ziel: Jeder ${s.modell.name}, der danach noch verkauft wird, bekommt eine Kupplung, und möglichst keine bleibt übrig. Trage 0 ein, wenn du nichts bestellen willst.`, einheit: 'Kupplungen', knopf: 'Bestellen', leer: 'Trage eine Anzahl ein.' }),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('auflage'), logik: P, auswahl: MODELLE, variable: 't',
+    ablauf: [0, 1, 2, lieferung, 3, 4, 5, 6, 7, auflage],
+    texte: {
+      teil: s => `mit dem ${s.modell.name}`,
+      start: { titel: 'Wessen Kupplung wird knapp?', text: 'Ohne Kupplung rollt kein Anhänger vom Hof. Such dir ein Modell aus. Du bestellst die Kupplungen für den Verkaufsstart, und später musst du entscheiden, wie viele es bis zum Schluss noch sein sollen.' },
+      tipp: { von: 'Aus der Zentrale', knopf: 'In der Zentrale nachfragen' }, kauf: { wer: 'Beratung' },
+    },
+    leute: { ...LEUTE, werk: LEUTE.meister },
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => fabrik(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
+    links, rechts, rechner, male: maleBild, meldung,
+    wertText: q => { const n = q.einheit === 'Monate' ? 1 : 0; return `${zahl(q.soll, n)}${Kern.NB}${q.einheit}${Math.abs(q.soll - Math.round(q.soll * 10 ** n) / 10 ** n) < 1e-6 ? '' : ' (gerundet)'}`; },
+    aktionen: Object.fromEntries(KNOPF.map(([k, t, , h]) => [k, () => uebernimm(h(K.S.s).text(0), t.slice(0, -3))])),
+    bilanz(s) {
+      const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
+      return { titel: `Der ${m.name} nimmt Abschied`, name: m.name, knopf: 'Anderen Anhänger wählen', bild: (x, W, H) => anhaenger(x, 58, H - 4, 1.25, m.key), saetze: [`Beim ${a.name} und beim ${b.name} sind die Zahlen ganz andere. Beim nächsten Mal kommt vielleicht früher ein neues Modell, oder im Lager liegt mehr, als du denkst.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Global Player</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
+<link rel="stylesheet" href="../velotec-2.css">
+<style>
+  .buero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.32fr) minmax(0, 1.25fr); }
+  .antwort { margin-left: 0; } input.gross { width: 112px; }   /* die lange Einheit und der Knopf passen so in eine Zeile */
+  .notiz li { margin-bottom: 3px; } .stack > * + * { margin-top: 11px; }
+  .akte mjx-container { font-size: 94% !important; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../velotec-gemeinsam/kosten.js"></script>
+<script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
+<script src="../bilder.js"></script>
+<script src="../markt.js"></script>
+<script src="../marktbild.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Preisfrage, { zahl } = Kern, { MODELLE, tsd, preis } = P, { set, fit } = K, { LEUTE } = VeloBilder, { konzern, karte, helm } = VeloBilder2;
+  const F = { ...K.farben(), nachfrage: '#5fd6ea', angebot: '#ff9a5c', gitter: 'rgba(170,215,255,.14)', achse: 'rgba(220,238,255,.6)', grund: 'rgba(5,12,22,.92)' };
+  const { achsen, kurve, linie, ablesen, schild, legende, rechnerkarte, rechner, uebernimm } = Marktbild(F);
+
+  /* ================= Links Lage, rechts Diagramm und Rechner ================= */
+  /* Eine neue Lage gilt links und rechts erst, wenn ihre Meldung gelesen ist: 0 Markt heute, 1 dazu die neue Saison, 2 ein Jahr später mit Termen, 3 Preisdeckel */
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('import') ? 3 : da(3) ? 2 : da('katalog') ? 1 : 0;
+  function links(s) {
+    const f = phase(), { name, mz } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
+    const lage = f === 0 ? h('Der Markt heute', `Viele Hersteller bieten ${mz} an, Velotec ist der größte. Das Diagramm zeigt, wie viele Helme die Leute zu welchem Preis kaufen und die Hersteller anbieten.`)
+      : f === 1 ? h('Die neue Saison', `Die Nachfrage ${s.nachfrage === 'steigt' ? 'steigt' : 'sinkt'}, die gestrichelte Linie zeigt sie. Das Angebot bleibt gleich.`)
+      : f === 2 ? h('Ein Jahr später', `Der Markt hat sich verändert. Jetzt gibt es Terme für Nachfrage und Angebot.`)
+      : h('Der Preisdeckel', `Ein ${name} darf höchstens ${H(preis(s.D))} kosten, auf dem ganzen Markt.`);
+    const akte = f < 2 ? '$x$: Menge in Tausend Stück pro Jahr<br>$p$: Preis in € je Stück<br><span class="small dim">Bekannt sind nur die Graphen.</span>'
+      : `Nachfrage:<br>$p_N(x)=${s.m.N.formel}$<br>Angebot:<br>$p_A(x)=${s.m.A.formel}$<br><span class="small dim">$x$ in Tausend Stück pro Jahr, $p$ in € je Stück</span>${f === 3 ? `<br>Importhelm: ${preis(s.kI)} im Einkauf<br><span class="small dim">Gekauft werden zuerst die Helme der Hersteller hier. Was vom Import übrig bleibt, ist wertlos.</span>` : ''}`;
+    return `<div class="panel">${lage}</div><div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">${akte}</div></div>
+      <div class="panel">${K.notizblock(K.S.notiz.filter(q => f < 2 === !q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === Kern.GROSS })))}</div>`;
+  }
+  const KNOPF = [['kN', 'pN(x)', 'Nachfrage', s => s.m.N], ['kA', 'pA(x)', 'Angebot', s => s.m.A]];
+  function rechts() {
+    const f = phase(), L = [['Nachfrage' + (f === 1 ? ' heute' : ''), F.nachfrage], ...(f === 1 ? [['neue Saison', F.akzent, 1]] : []), ['Angebot', F.angebot], ...(f === 3 ? [['Preisdeckel', F.akzent, 1]] : [])];
+    return `<div class="panel"><h3 style="text-transform:none;letter-spacing:.02em">Der Markt für ${K.S.s.modell.mz}</h3>${legende(L)}<canvas id="bild" class="bild" style="height:${f < 2 ? 330 : 236}px;margin-top:8px"></canvas></div>
+      ${f < 2 ? `<div class="panel"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 120-45')}</div>` : rechnerkarte(`<span class="row" style="gap:6px">${KNOPF.map(([k, t, n]) => `<button class="btn ghost klein" data-act="${k}" title="${n}: Term in den Rechner übernehmen">p<sub>${t[1]}</sub>(x)</button>`).join('')}</span>`, K.S.s.form === 'e' ? 'z. B. ln(0,5)/(-0,03)' : undefined)}`;
+  }
+  function maleBild() {
+    const c = K.el('bild'), x = fit(c), { s } = K.S, f = phase(), q = f < 2 ? s.h : s.m, A = achsen(x, c.clientWidth, c.clientHeight, f < 2 ? { xM: s.xM, hi: s.hi } : { xM: s.xM2, hi: s.hi2, ny: 5 });
+    kurve(x, A, q.A, F.angebot); kurve(x, A, q.N, F.nachfrage); if (f === 1) kurve(x, A, s.n.N, F.akzent, [8, 5]); if (f === 3) linie(x, A, s.D, 0, s.xM2, F.akzent, 2, [8, 5]);
+    ablesen(x, A, [['Nachfrage' + (f === 1 ? ' heute' : ''), q.N, F.nachfrage], ...(f === 1 ? [['neue Saison', s.n.N, F.akzent]] : []), ['Angebot', q.A, F.angebot]]);
+  }
+  const meldung = (was, s) => was === 'katalog' ? P.saison(s) : was === 3 ? P.jahr(s) : was === 'import' ? P.deckel(s) : null;
+
+  /* ---------- Läufe: Auf der Höhe des Preises füllt sich das Regal, Helm für Helm ---------- */
+  const FARBE = { gut: F.gain, brauchbar: F.akzent, daneben: F.loss };
+  function held(x, mx, H, s, col, text) { if (col) { x.save(); x.globalAlpha = .28; x.fillStyle = col; x.beginPath(); x.ellipse(mx, H - 92, 92, 74, 0, 0, 7); x.fill(); x.restore(); } helm(x, mx, H - 48, 2.1, s.modell.key); x.font = '600 15px system-ui'; x.textAlign = 'center'; x.fillStyle = col || F.dim; x.fillText(text, mx, H - 14); }
+  function laufKatalog(s, e) {
+    const { n } = s, kauf = Math.min(e.xN, e.xA), ende = Math.max(e.xN, e.xA), zuviel = e.xA > e.xN;
+    return { zaehler: ['Dein Katalogpreis', 'Helme verkauft', 'Kunden gehen leer aus', 'Helme bleiben liegen'], warten: 'Der Katalog ist draußen, und alle Hersteller richten sich nach deinem Preis. Die Leute kaufen, solange Helme da sind …', hoehe: 212, dauer: 6, titel: 'Die neue Saison', bericht: P.berichtKatalog(s, e), male(u, x, W, H) {
+      const B = Math.round(W * .68), A = achsen(x, B, H, { xM: s.xM, hi: s.hi, ny: 4 }), q = ende * K.anteil(u, 0, .95), weg = Math.min(q, kauf), rest = Math.max(0, q - kauf), T = v => tsd(v, 1);
+      set('z1', preis(e.v)); set('z2', T(weg)); set('z3', T(zuviel ? 0 : rest), !zuviel && rest > .05 && e.stufe !== 'gut' ? 'loss' : ''); set('z4', T(zuviel ? rest : 0), zuviel && rest > .05 && e.stufe !== 'gut' ? 'loss' : '');
+      kurve(x, A, n.A, F.angebot); kurve(x, A, n.N, F.akzent, [8, 5]); linie(x, A, e.v, 0, s.xM, F.dim, 1, [3, 4]); linie(x, A, e.v, 0, weg, F.gain, 7); if (rest) linie(x, A, e.v, kauf, q, F.loss, 7);
+      if (u >= 1) { x.fillStyle = F.gain; x.beginPath(); x.arc(A.X(n.xG), A.Y(n.pG), 6, 0, 7); x.fill(); if (e.stufe !== 'gut') schild(x, A, 'neuer Marktpreis', A.X(n.xG), A.Y(n.pG) + (e.v > n.pG ? 26 : -14), F.gain); }
+      held(x, B + (W - B) / 2, H, s, u >= 1 ? FARBE[e.stufe] : '', u >= 1 ? { gut: 'Alle zufrieden', brauchbar: 'Fast alle zufrieden', daneben: zuviel ? 'Volle Regale' : 'Leere Regale' }[e.stufe] : 'Geht die Rechnung auf?');
+    } };
+  }
+  function laufImport(s, e) {
+    const { m, D } = s, hoch = s.deckel === 'hoch', hier = hoch ? m.xG : s.xA, ende = hier + Math.max(e.v, s.fehlt);
+    return { zaehler: ['Preis auf dem Markt', 'Verkauft von Herstellern hier', 'Verkauft vom Import', 'Import bleibt liegen'], warten: 'Der Deckel gilt. Zuerst verkaufen die Hersteller hier ihre Helme, danach kommt dein Import ins Regal …', hoehe: 212, dauer: 6, titel: 'Der Deckel gilt', bericht: P.berichtImport(s, e), male(u, x, W, H) {
+      const B = Math.round(W * .68), xM = Math.max(s.xM2, Math.min(1.05 * ende, 1.5 * s.xM2)), A = achsen(x, B, H, { xM, hi: s.hi2, ny: 4 }), q = ende * K.anteil(u, 0, .95), imp = Math.max(0, Math.min(q - hier, e.v)), weg = Math.min(imp, e.weg), rest = imp - weg, T = v => tsd(v, 1);
+      set('z1', preis(s.P, hoch ? 2 : 0)); set('z2', T(Math.min(q, hier))); set('z3', T(weg)); set('z4', T(rest), rest > .05 && e.stufe !== 'gut' ? 'loss' : '');
+      kurve(x, A, m.A, F.angebot); kurve(x, A, m.N, F.nachfrage); linie(x, A, D, 0, xM, F.akzent, 2, [8, 5]); schild(x, A, 'Preisdeckel', B - 70, A.Y(D) - 8, F.akzent);
+      linie(x, A, s.P, 0, Math.min(q, hier), F.angebot, 7); linie(x, A, s.P, hier, hier + weg, F.gain, 7); if (rest) linie(x, A, s.P, hier + weg, hier + imp, F.loss, 7);
+      if (u >= 1 && e.offen > .02 * s.m.xG) { linie(x, A, s.P, hier + e.weg, s.xN, F.loss, 3, [4, 5]); schild(x, A, 'fehlen immer noch', A.X((hier + e.weg + s.xN) / 2), A.Y(s.P) + 24, F.loss); }
+      held(x, B + (W - B) / 2, H, s, u >= 1 ? FARBE[e.stufe] : '', u >= 1 ? e.stufe === 'gut' ? hoch ? 'Kein Import nötig' : 'Alle bekommen einen Helm' : e.rest > .05 ? 'Ladenhüter' : 'Es fehlen Helme' : 'Wer kauft den Import?');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const katalog = {
+    id: 'katalog', werte: (s, [v]) => P.werteKatalog(s, v), lauf: laufKatalog, beste: s => Math.round(s.n.pG), schlecht: s => Math.round(s.h.pG), text: (s, e) => `Katalogpreis: ${preis(e.v)}`,
+    stelle: s => ({ rede: ['vertrieb', `Der Katalog für die neue Saison geht heute in Druck. Was darin steht, gilt die ganze Saison, und alle anderen Hersteller übernehmen unseren Preis. Was soll der ${s.modell.name} kosten?`],
+      auftrag: `Welchen Preis druckst du für den ${s.modell.name}?`, ziel: 'Ziel: In der neuen Saison bleibt kein Helm liegen, und niemand geht leer aus. Auf ganze Euro genügt.', einheit: '€', knopf: 'In Druck geben', leer: 'Trage einen Preis ein.' }),
+    pruefe: (s, [v]) => v <= 0 ? 'Verschenken wollen wir ihn nicht.' : v > s.hi ? 'So viel zahlt niemand für einen Helm.' : '',
+  };
+  const einfuhr = {
+    id: 'import', werte: (s, [v]) => P.werteImport(s, v), lauf: laufImport, beste: s => Math.round(s.fehlt * 100) / 100, schlecht: s => Math.round(Math.max(s.xN, s.xA) * 100) / 100, text: (s, e) => e.v ? `Import: ${tsd(e.v)} Helme` : 'Kein Import',
+    stelle: s => ({ rede: ['einkauf', `In Übersee bekomme ich ${s.modell.mz} für ${preis(s.kI)} das Stück. Wir verkaufen sie hier zu dem Preis, der mit dem Deckel auf dem Markt gilt. Wie viele soll ich bestellen, oder lassen wir es?`],
+      auftrag: 'Wie viele Helme lässt du importieren?', ziel: 'Ziel: möglichst viel Gewinn mit dem Import. Zwei Nachkommastellen genügen. Trage 0 ein, wenn du nichts bestellen willst.', einheit: 'Tausend Stück', knopf: 'Bestellen', leer: 'Trage eine Menge ein.' }),
+    pruefe: (s, [v]) => v < 0 ? 'Die Menge kann nicht negativ sein.' : v > 5 * s.m.xS ? 'So viele Helme passen auf kein Schiff. Die Menge zählt in Tausend Stück.' : '',
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('preisfrage'), logik: P, auswahl: MODELLE,
+    ablauf: [0, 1, 2, katalog, 3, 4, 5, 6, 7, einfuhr],
+    texte: {
+      teil: s => `mit dem ${s.modell.name}`,
+      start: { titel: 'Welcher Helm kommt in den Katalog?', text: 'Velotec verkauft jetzt auch Helme, und die halbe Branche schaut auf deinen Preis. Such dir einen Helm aus. Du setzt seinen Katalogpreis, und später redet auch noch die Politik mit.' },
+      tipp: { von: 'Aus der Zentrale', knopf: 'In der Zentrale nachfragen' }, kauf: { wer: 'Beratung' },
+    },
+    leute: LEUTE,
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => konzern(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
+    links, rechts, rechner: () => { if (K.el('aus-g')) rechner(); }, male: maleBild, meldung,
+    wertText: q => { const n = q.zwei && q.id !== 'umsatz' ? 2 : 0, g = Math.round(q.soll * 10 ** n) / 10 ** n; return `${zahl(g, Number.isInteger(g) ? 0 : n)}${Kern.NB}${q.einheit}${Math.abs(q.soll - g) < 1e-6 ? '' : ' (gerundet)'}`; },
+    aktionen: Object.fromEntries(KNOPF.map(([k, t, , h]) => [k, () => uebernimm(h(K.S.s).text, t.slice(0, -3))])),
+    bilanz(s) {
+      const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
+      return { titel: `Der ${m.name} hat seinen Preis`, name: m.name, knopf: 'Anderen Helm wählen', bild: (x, W, H) => helm(x, 65, H - 6, 1.15, m.key), saetze: [`Beim ${a.name} und beim ${b.name} sind die Zahlen ganz andere. Beim nächsten Mal dreht sich die Nachfrage vielleicht in die andere Richtung, oder der Deckel liegt woanders.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

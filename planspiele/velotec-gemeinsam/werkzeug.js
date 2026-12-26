@@ -3,9 +3,9 @@
    Braucht kapitel.js und kosten.js. Aufruf VeloWerkzeug(F) mit den Farben des Kapitels, dazu F.gitter (Gitterlinien) und F.grund (Kasten beim Ablesen). */
 const VeloWerkzeug = F => {
   const K = Kapitel, { zahl } = Kern;
-  /* knopf: Schaltflächen neben der Überschrift, etwa „K(x) übernehmen“ */
-  const rechnerkarte = knopf => `<div class="panel"><div class="row" style="justify-content:space-between"><h3>Rechner</h3>${knopf}</div>
-        ${K.taschenrechner('z. B. (80-65)*120', { x: true })}
+  /* knopf: Schaltflächen neben der Überschrift, etwa „K(x) übernehmen“; platz: Beispiel im leeren Rechenfeld */
+  const rechnerkarte = (knopf, platz = 'z. B. (80-65)*120') => `<div class="panel"><div class="row" style="justify-content:space-between"><h3>Rechner</h3>${knopf}</div>
+        ${K.taschenrechner(platz, { x: true })}
         <div class="werk" style="margin-top:6px;padding-top:6px"><div class="gl"><span class="gt">Gleichung lösen</span>${['l', 'r'].map(s => [3, 2, 1, 0].map(g => `${K.rechenfeld(s + g, `class="ko" aria-label="${s === 'l' ? 'links' : 'rechts'}, ${g ? 'Zahl vor ' + ['', 'x', 'x²', 'x³'][g] : 'Zahl ohne x'}"`)}<span>${g ? ['', 'x', 'x²', 'x³'][g] + '+' : s === 'l' ? '=' : ''}</span>`).join('')).join('')}</div><div class="werte" id="aus-g"></div></div></div>`;
   /* Gleichungslöser: links und rechts je ein Term bis Grad 3, leere Felder zählen 0. So lassen sich Koeffizienten abschreiben, ohne sie im Kopf zusammenzufassen; den Ansatz liefert er nicht. */
   function rechner() {

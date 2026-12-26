@@ -8,11 +8,11 @@ const SPIEL = Spiel({
   stufen: [
     { name: 'Fabrik', thema: 'Neue Modelle kommen, alte laufen aus.', kapitel: [
       { key: 'ansturm', title: 'Der Hype', kurz: 'Der Absatz zieht an. Wann braucht die Linie eine Sonderschicht?', checks: [PLZ(1), PLZ(2), PLZ(3)] },
-      { key: 'auflage', title: 'Die letzte Auflage', kurz: 'Ein Zulieferer steigt aus. Wie viele Kupplungen brauchst du noch?', checks: [PLZ(4), PLZ(5)], folgt: true },
+      { key: 'auflage', title: 'Die letzte Auflage', kurz: 'Ein Zulieferer steigt aus. Wie viele Kupplungen brauchst du noch?', checks: [PLZ(4), PLZ(5)] },
     ] },
     { name: 'Konzern', thema: 'Angebot und Nachfrage bestimmen, was ein Helm kostet.', kapitel: [
-      { key: 'preisfrage', title: 'Die Preisfrage', kurz: 'Der Katalog geht in Druck. Welcher Preis hält am Markt?', checks: [MGG(3), MGV(1), MGV(2)], folgt: true },
-      { key: 'sonderedition', title: 'Sonderedition', kurz: 'Manche würden mehr bezahlen. Lohnt sich ein Helm nur für sie?', checks: [MGV(3), MGV(4), MGV(5)], folgt: true },
+      { key: 'preisfrage', title: 'Die Preisfrage', kurz: 'Der Katalog geht in Druck. Welcher Preis hält am Markt?', checks: [MGG(3), MGV(1), MGV(2)] },
+      { key: 'sonderedition', title: 'Sonderedition', kurz: 'Manche würden mehr bezahlen. Lohnt sich ein Helm nur für sie?', checks: [MGV(3), MGV(4), MGV(5)] },
       { key: 'rohstoffpoker', title: 'Rohstoffpoker', kurz: 'Der Rohstoff wird teurer. Bis zu welchem Preis hältst du mit?', checks: [MGV(6)], folgt: true },
     ] },
   ],

@@ -1,6 +1,6 @@
 # Baustein für Planspiel-Kapitel
 
-Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, eins in `velotec-2/`, vier in `aussenposten-1/`, zwei in `bude-1/`, sechs in `deadstock-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, vier in `velotec-2/`, vier in `aussenposten-1/`, zwei in `bude-1/`, sechs in `deadstock-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
 
 | Kapitel | Ansehen für |
 |---|---|
@@ -9,6 +9,9 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `planspiele/velotec-1/lehrjahr/` | nur Ablesen: großes Diagramm ohne Terme, Prüfung der Ablesbarkeit, Wechsel des Diagramms im Kapitel |
 | `planspiele/velotec-1/eigenbau/` | Funktionen mit Parameter: Kurvenschar, K(x) mit eingesetztem Parameter in den Rechner, mehrere neue Lagen nacheinander |
 | `planspiele/velotec-2/ansturm/` | Funktionen der Zeit: Diagramm mit negativen Werten, erst nur Ablesen, dann Terme mit $e$, Taschenrechner mit t |
+| `planspiele/velotec-2/auflage/` | Fläche unter dem Graphen: Gitter mit festen Kästchen, erst schätzen, dann mit gegebener Stammfunktion rechnen, Vorrat im Lauf |
+| `planspiele/velotec-2/preisfrage/` | Marktdiagramm mit Angebot und Nachfrage, neue Kurve als Ereignis, Funktionen mit $\ln$ oder Gleichungslöser |
+| `planspiele/velotec-2/sonderedition/` | Flächen im Marktdiagramm, die im Lauf wachsen, Stammfunktionen im Rechner |
 | `planspiele/bude-1/abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
 | `planspiele/aussenposten-1/funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`), Matrizenrechner, Matrix mit fehlender Spalte |
 | `planspiele/aussenposten-1/tonne/` | Umschlag und Preisachse im Lauf, Antworten mit Minuszeichen, Matrizenrechner mit Zeilen, Plus und Minus, Notizen, die nach dem Ereignis veralten |

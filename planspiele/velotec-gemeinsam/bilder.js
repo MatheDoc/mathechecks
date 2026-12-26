@@ -340,6 +340,8 @@ const VeloBilder = (() => {
     controller: { haut: '#e9c3a2', haar: '#6a4a32', kleid: '#3f5f8a', augen: '#4c6a80', gesicht: 'oval', frisur: 'scheitel', brille: '#1f2d3a', tracht: 'hemd' },
     logistik: { haut: '#9a6440', haar: '#1c1512', kleid: '#e08a1e', gesicht: 'oval', weich: true, frisur: 'zopf', kopf: 'helm', deck: '#f4f6f8', tracht: 'weste' },
     kundin: { haut: '#e2ae88', haar: '#1d1a20', kleid: '#1f4f5c', augen: '#3a5a4a', weich: true, alt: true, frisur: 'dutt', tracht: 'blazer', schmuck: 'perlen ohrringe' },
+    ministerin: { haut: '#d8a07a', haar: '#5b2f22', kleid: '#8a2f3f', augen: '#4a5a46', weich: true, frisur: 'bob', tracht: 'blazer', schmuck: 'perlen' },
+    zulieferer: { haut: '#e0ab86', haar: '#c9c4bc', kleid: '#5a6f4a', augen: '#4f6a7a', gesicht: 'rund', alt: true, frisur: 'kranz', bart: 'schnurr', tracht: 'latz' },
   };
   /* stift: Werkzeug für die Bilder von Spiel 2 (../velotec-2/bilder.js) */
   return { anhaenger, markiert, karte, werkstatt, strecke, betrieb, konstruktion, mensch, LEUTE, stift: { lin, rad, kreis, zug, wirr, speicher, flaeche, gespann, bau, FAHR, ALLE } };
