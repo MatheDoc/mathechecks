@@ -8,9 +8,9 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Spi
 | | Die letzte Auflage (`auflage/`) | gebaut, Sichtung offen |
 | Konzern | Die Preisfrage (`preisfrage/`) | gebaut, Sichtung offen |
 | | Sonderedition (`sonderedition/`) | gebaut, Sichtung offen |
-| | Rohstoffpoker | angekündigt |
+| | Rohstoffpoker (`rohstoffpoker/`) | gebaut, Sichtung offen |
 
-- `plan.js`: Stufen, Kapitel, Checks und Texte. Angekündigte Kapitel tragen `folgt: true`. Kommt eines dazu: `folgt` streichen, Kartenbild in `index.html` prüfen, in `../index.html` Merkmal und Kapitelliste nachziehen.
+- `plan.js`: Stufen, Kapitel, Checks und Texte. Alle fünf Kapitel sind gebaut.
 - `zyklus.js` (`Fabrik`, ohne Oberfläche): die drei Anhänger der Stufe Fabrik (`MODELLE`: Falter, Pinguin, Sonnenkönig, vom Autor am 2026-12-25 freigegeben; auch für „Die letzte Auflage“) und `Zyklus`, die Absatzfunktion mit Ableitungen, Formeln und Termen für den Rechner.
 - `zeitbild.js` (`Zeitbild`): Diagramm über der Zeit, auch mit negativen Werten, Ablesen, Rechnerkarte mit t und Gleichungslöser in einer Zeile. Das Kapitel gibt dazu `variable: 't'` an.
 - `markt.js` (`Konzern`, ohne Oberfläche): die drei Helme der Stufe Konzern (`MODELLE`), Preisfunktionen mit Stammfunktion (`Preis`), Marktgleichgewicht (`Markt`) und ihre Ziehung (`zieh`). Mengen in Tausend Stück, Preise in € je Stück.

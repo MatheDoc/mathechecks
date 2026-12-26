@@ -12,7 +12,7 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `kasse.js` | Gemeinsamer Baustein aller Planspiele: Kassenanzeige, Stand je Kapitel, Schlösser (siehe „Kasse und Aufstieg“). |
 | `kapitel-baustein/` | Baustein für Spiele nach dem Kapitelmuster: Oberfläche der Kapitel, Rahmen des Spiels, Prüfskripte. Aufbau in dessen `README.md`. |
 | `velotec-1/` | „Velotec: Gründerjahre“, das erste Spiel auf dem Baustein: Startseite, `plan.js` und je Kapitel ein Ordner. |
-| `velotec-2/` | „Velotec: Global Player“, bisher mit den Kapiteln „Der Hype“, „Die letzte Auflage“, „Die Preisfrage“ und „Sonderedition“, „Rohstoffpoker“ ist angekündigt. |
+| `velotec-2/` | „Velotec: Global Player“, mit den Kapiteln „Der Hype“, „Die letzte Auflage“, „Die Preisfrage“, „Sonderedition“ und „Rohstoffpoker“. |
 | `velotec-gemeinsam/` | Kostenfunktion, Rechner und Aussehen für die Kapitel beider neuen Velotec-Spiele. |
 | `aussenposten-1/` | „Außenposten“ auf dem Baustein, mit den Kapiteln „Zwei Funksprüche“, „Jede Tonne zählt“, „Strandgut“ und „Alles muss raus“. |
 | `aussenposten-gemeinsam/` | Güter, Stationen, Diagramm, Matrizenrechner, Bilder und Aussehen für die Kapitel des Außenpostens. |

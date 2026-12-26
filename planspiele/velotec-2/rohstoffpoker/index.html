@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Global Player</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
+<link rel="stylesheet" href="../velotec-2.css">
+<style>
+  .buero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.32fr) minmax(0, 1.25fr); }
+  .antwort { margin-left: 0; } input.gross { width: 112px; }   /* die lange Einheit und der Knopf passen so in eine Zeile */
+  .notiz li { margin-bottom: 3px; } .stack > * + * { margin-top: 11px; }
+  .akte mjx-container { font-size: 94% !important; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../velotec-gemeinsam/kosten.js"></script>
+<script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
+<script src="../bilder.js"></script>
+<script src="../markt.js"></script>
+<script src="../marktbild.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Rohstoffpoker, { zahl, NB } = Kern, { MODELLE, tsd, preis, geld, vz } = P, { set, fit } = K, { LEUTE } = VeloBilder, { konzern, karte, helm } = VeloBilder2;
+  const F = { ...K.farben(), nachfrage: '#5fd6ea', angebot: '#ff9a5c', schar: 'rgba(255,154,92,.55)', gitter: 'rgba(170,215,255,.14)', achse: 'rgba(220,238,255,.6)', grund: 'rgba(5,12,22,.92)' };
+  const { achsen, kurve, linie, ablesen, schild, legende, innen, rechnerkarte, rechner, uebernimm } = Marktbild(F);
+
+  /* ================= Links Lage, rechts Diagramm und Rechner ================= */
+  /* Eine neue Lage gilt erst, wenn ihre Meldung gelesen ist: 0 heute, 1 Prämie, 2 ein Jahr später, 3 neuer Kunststoffpreis */
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('vertrag') ? 3 : da(3) ? 2 : da('einkauf') ? 1 : 0, wJetzt = s => phase() === 3 ? s.w2 : s.w0;
+  function links(s) {
+    const f = phase(), { mz } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
+    const lage = f === 0 ? h('Kunststoff macht den Preis', `Alle Hersteller brauchen für ${mz} denselben Kunststoff. Sein Preis steckt im Angebot.`)
+      : f === 1 ? h('Die Prämie', `${H(geld(s.F))} von der Ministerin, wenn auf dem Markt mindestens ${H(tsd(s.x0))} ${mz} verkauft werden.`)
+      : f === 2 ? h('Ein Jahr später', 'An der Rohstoffbörse ist alles möglich. Nachfrage und Hersteller sind dieselben wie bisher.')
+      : h('Der neue Preis', `Ab Januar kostet der Kunststoff ${H(preis(s.w2))} je Helm. Die Nachfrage bleibt gleich.`);
+    const akte = `Nachfrage:<br>$p_N(x)=${s.N.formel}$<br>Angebot:<br>$p_{A,w}(x)=${P.angebotTex(s)}$<br><span class="small dim">$x$ in Tausend Stück pro Jahr, $p$ in € je Stück.<br>$w$: Preis des Kunststoffs für einen Helm in €</span>
+      <div class="dl" style="margin-top:8px"><span>Kunststoff ${f === 3 ? 'ab Januar' : 'heute'}</span><b>${f === 3 ? `<span class="small dim">vorher ${zahl(s.w0)}</span> ` : ''}${preis(wJetzt(s))}</b></div>`;
+    return `<div class="panel">${lage}</div><div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">${akte}</div></div>
+      <div class="panel">${K.notizblock(K.S.notiz.map(q => ({ t: q.merke, wichtig: q.wert === Kern.GROSS })))}</div>`;
+  }
+  const KNOPF = [['kN', 'pN(x)', () => 'Nachfrage', s => s.N.text], ['kA', 'pA(x)', s => `Angebot mit w = ${zahl(wJetzt(s))}`, s => s.angebot(wJetzt(s)).text]];
+  const rechts = () => { const { s } = K.S; return `<div class="panel"><h3 style="text-transform:none;letter-spacing:.02em">Der Markt für ${s.modell.mz}</h3>${legende([['Nachfrage', F.nachfrage], [`Angebot, $w=${zahl(s.w0)}$`, F.angebot], [`$w=${s.schar[0]}$ und $w=${s.schar[1]}$`, F.schar, true]])}<canvas id="bild" class="bild" style="height:209px;margin-top:8px"></canvas></div>
+      ${rechnerkarte(`<span class="row" style="gap:5px">${KNOPF.map(([k, t, n]) => `<button class="btn ghost klein" data-act="${k}" title="${n(s)}: Term in den Rechner übernehmen" style="padding-left:7px;padding-right:7px">${t[0]}<sub>${t[1]}</sub>(x)${k === 'kA' ? `, w${NB}=${NB}${zahl(wJetzt(s))}` : ''}</button>`).join('')}</span>`)}`; };
+  function maleBild() {
+    const c = K.el('bild'), x = fit(c), { s } = K.S, A = achsen(x, c.clientWidth, c.clientHeight, { xM: s.xM, hi: s.hi, ny: 5 });
+    s.schar.forEach(w => kurve(x, A, s.angebot(w), F.schar, [6, 5])); kurve(x, A, s.h.A, F.angebot); kurve(x, A, s.N, F.nachfrage); ablesen(x, A, [['Nachfrage', s.N, F.nachfrage], ['Angebot', s.h.A, F.angebot]]);
+  }
+  const meldung = (was, s) => was === 'einkauf' ? P.praemie(s) : was === 3 ? P.boerse(s) : was === 'vertrag' ? P.ansage(s) : null;
+
+  /* ---------- Läufe ---------- */
+  const FARBE = { gut: F.gain, brauchbar: F.akzent, daneben: F.loss }, weich = v => v * v * (3 - 2 * v);
+  function held(x, mx, H, art, col, text) { if (col) { x.save(); x.globalAlpha = .28; x.fillStyle = col; x.beginPath(); x.ellipse(mx, H - 92, 92, 74, 0, 0, 7); x.fill(); x.restore(); } helm(x, mx, H - 48, 2.1, art); x.font = '600 15px system-ui'; x.textAlign = 'center'; x.fillStyle = col || F.dim; x.fillText(text, mx, H - 14); }
+  const senkrecht = (x, A, v, y, col, dash) => innen(x, A, () => { x.strokeStyle = col; x.lineWidth = 2; x.setLineDash(dash || []); x.beginPath(); x.moveTo(A.X(v), A.Y(0)); x.lineTo(A.X(v), y == null ? A.T : A.Y(y)); x.stroke(); x.setLineDash([]); });
+  const punkt = (x, A, a, b, col) => { x.fillStyle = col; x.beginPath(); x.arc(A.X(a), A.Y(b), 5.5, 0, 7); x.fill(); };
+  /* Erst rutscht das Angebot mit dem Kunststoffpreis, dann laufen die Verkäufe bis zur Gleichgewichtsmenge */
+  function laufEinkauf(s, e) {
+    return { zaehler: ['Kunststoff je Helm', 'Helme verkauft', 'Verlangt für die Prämie', 'Ergebnis'], warten: Math.abs(e.v - s.w0) < .005 ? 'Der Kunststoff kostet so viel wie bisher. Kommen trotzdem genug Helme auf die Köpfe?' : 'Der Kunststoff wird billiger, das Angebot rutscht nach unten. Reicht das für die Prämie?', hoehe: 212, dauer: 6, titel: 'Das Jahr der Prämie', bericht: P.berichtEinkauf(s, e), male(u, x, W, H) {
+      const B = Math.round(W * .68), A = achsen(x, B, H, { xM: s.xM, hi: s.hi, ny: 4 }), w = s.w0 + (e.v - s.w0) * weich(K.anteil(u, .05, .45)), q = e.xG * K.anteil(u, .45, .95), m = s.markt(w), fertig = u >= 1;
+      set('z1', preis(w)); set('z2', tsd(q, 1), fertig ? e.da ? 'gain' : 'loss' : ''); set('z3', tsd(s.x0)); set('z4', fertig ? vz(e.G) : '…', fertig ? e.G > .5 ? 'gain' : e.G < -.5 ? 'loss' : '' : '');
+      kurve(x, A, s.h.A, F.schar, [6, 5]); kurve(x, A, m.A, F.angebot); kurve(x, A, s.N, F.nachfrage); senkrecht(x, A, s.x0, null, F.akzent, [5, 4]); linie(x, A, m.pG, 0, q, F.text, 5); punkt(x, A, m.xG, m.pG, F.text); schild(x, A, 'für die Prämie', A.X(s.x0), A.T + 14, F.akzent);
+      held(x, B + (W - B) / 2, H, s.modell.key, fertig ? FARBE[e.stufe] : '', fertig ? e.da ? e.stufe === 'gut' ? 'Prämie kassiert' : 'Prämie, aber teuer' : 'Keine Prämie' : 'Reicht das?');
+    } };
+  }
+  /* Das Angebot verschiebt sich zum neuen Kunststoffpreis, der neue Marktpreis stellt sich ein, dann geht der Umschlag auf */
+  function umschlag(x, ux, uy, auf, zeig, text) {
+    const bw = 190, bh = 96, k = 54; x.lineWidth = 2; x.textAlign = 'center';
+    if (auf > .5) { x.fillStyle = '#b9c9d8'; x.beginPath(); x.moveTo(ux - bw / 2, uy); x.lineTo(ux, uy - 56 * auf); x.lineTo(ux + bw / 2, uy); x.closePath(); x.fill(); }
+    if (auf > .4) { const ky = uy + 12 - 52 * zeig; x.fillStyle = '#fbfdff'; x.beginPath(); x.roundRect(ux - 78, ky, 156, 78, 6); x.fill(); if (zeig > .5) { x.fillStyle = '#122233'; x.font = '600 13px system-ui'; x.fillText('Mein Preis je Helm', ux, ky + 18); x.font = '800 27px Bahnschrift, system-ui'; x.fillText(text, ux, ky + 45); } }
+    x.fillStyle = '#dbe6f0'; x.strokeStyle = '#7f97ab'; x.beginPath(); x.moveTo(ux - bw / 2, uy); x.lineTo(ux, uy + k); x.lineTo(ux + bw / 2, uy); x.lineTo(ux + bw / 2, uy + bh); x.lineTo(ux - bw / 2, uy + bh); x.closePath(); x.fill(); x.stroke();
+    if (auf <= .5) { x.fillStyle = '#c9d7e4'; x.beginPath(); x.moveTo(ux - bw / 2, uy); x.lineTo(ux, uy + k * (1 - auf)); x.lineTo(ux + bw / 2, uy); x.closePath(); x.fill(); x.stroke(); }
+  }
+  function laufVertrag(s, e) {
+    return { zaehler: ['Dein Mindestpreis', 'Preis im Umschlag', 'Neuer Marktpreis', 'Vertrag gegenüber Markt'], warten: 'Der neue Kunststoffpreis verschiebt den Markt. Und was steht im Umschlag?', hoehe: 212, dauer: 6, titel: 'Der Umschlag', bericht: P.berichtVertrag(s, e), male(u, x, W, H) {
+      const B = Math.round(W * .62), A = achsen(x, B, H, { xM: s.xM, hi: s.hi, ny: 4 }), w = s.w0 + (s.w2 - s.w0) * weich(K.anteil(u, .05, .42)), m = s.markt(w), auf = weich(K.anteil(u, .5, .66)), zeig = weich(K.anteil(u, .66, .85)), fertig = u >= 1, mx = B + (W - B) / 2;
+      set('z1', preis(e.L)); set('z2', zeig > .5 ? preis(s.pU) : '?'); set('z3', u >= .42 ? preis(s.p2) : '…'); set('z4', fertig ? e.an ? vz(e.D) : 'kein Vertrag' : '…', fertig && e.an ? e.D > 0 ? 'gain' : 'loss' : '');
+      kurve(x, A, s.h.A, F.schar, [6, 5]); kurve(x, A, m.A, F.angebot); kurve(x, A, s.N, F.nachfrage); linie(x, A, m.pG, 0, m.xG, F.text, 2, [6, 4]); punkt(x, A, m.xG, m.pG, F.text); if (zeig > .5) linie(x, A, s.pU, 0, s.xM, e.an ? F.gain : F.dim, 3);
+      if (u >= .42) schild(x, A, 'neuer Marktpreis', A.X(s.xM * .2), A.Y(m.pG) + (s.pU > s.p2 ? 20 : -8), F.text); if (zeig > .5) schild(x, A, 'Umschlag', A.X(s.xM * .86), A.Y(s.pU) + (s.pU > s.p2 ? -8 : 20), e.an ? F.gain : F.dim);
+      umschlag(x, mx, 78, auf, zeig, preis(s.pU)); x.font = '600 15px system-ui'; x.textAlign = 'center'; x.fillStyle = fertig ? FARBE[e.stufe] : F.dim; x.fillText(fertig ? e.an ? 'Der Vertrag gilt' : 'Kein Vertrag' : 'Kommt der Vertrag?', mx, H - 14);
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const einkauf = {
+    id: 'einkauf', werte: (s, [v]) => P.werteEinkauf(s, v), lauf: laufEinkauf, beste: s => s.einkauf === 'reicht' ? s.w0 : Math.round(s.ws * 100) / 100, schlecht: s => Math.round(s.w0 / 2), text: (s, e) => Math.abs(e.v - s.w0) < .005 ? 'Kunststoffpreis nicht gesenkt' : `Kunststoff gedrückt auf ${preis(e.v)}`,
+    stelle: s => ({ rede: ['zulieferer', `Kaufen alle Hersteller gemeinsam bei mir ein, dann wird der Kunststoff für alle billiger. Velotec zahlt mir dafür ${geld(s.R)} für jeden Euro, um den der Preis je Helm sinkt. Ihr könnt aber auch alles lassen, wie es ist.`],
+      auftrag: 'Wie viel soll der Kunststoff für einen Helm kosten?', ziel: `Ziel: die Prämie bekommen und so wenig wie möglich dafür zahlen. Auf ganze Cent genügt. Trage ${zahl(s.w0)} ein, wenn der heutige Preis bleiben soll.`, einheit: '€', knopf: 'Abmachen', leer: 'Trage einen Preis ein.' }),
+    pruefe: (s, [v]) => v < 0 ? 'Der Preis kann nicht negativ sein.' : v > s.w0 + .001 ? `Teurer als heute muss der Kunststoff nicht werden. Er kostet ${preis(s.w0)}.` : '',
+  };
+  const vertrag = {
+    id: 'vertrag', werte: (s, [v]) => P.werteVertrag(s, v), lauf: laufVertrag, beste: s => Math.round(s.p2 * 100) / 100, schlecht: s => s.umschlag === 'ueber' ? Math.ceil(Math.max(s.h.pG, s.voll)) : Math.floor(Math.min(s.h.pG, s.voll)), text: (s, e) => `Mindestpreis: ${preis(e.L)}`,
+    stelle: s => ({ rede: ['kundin', `Ich nehme euch im neuen Jahr ${tsd(s.Q)} ${s.modell.mz} zum festen Preis ab. Er steht in diesem Umschlag. Nenn mir zuerst deinen Mindestpreis: Liegt mein Preis nicht darunter, gilt <b>mein</b> Preis. Sonst gehe ich.`],
+      auftrag: 'Welchen Mindestpreis nennst du?', ziel: 'Ziel: nie weniger einnehmen als auf dem Markt. Ohne Vertrag verkaufst du diese Helme dort zum neuen Marktpreis.', einheit: '€', knopf: 'Umschlag öffnen', leer: 'Trage einen Preis ein.' }),
+    pruefe: (s, [v]) => v <= 0 ? 'Trage einen Preis über 0 ein.' : v >= s.N.p(0) ? `So viel zahlt niemand für einen ${s.modell.name}.` : '',
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('rohstoffpoker'), logik: P, auswahl: MODELLE,
+    ablauf: [0, 1, 2, einkauf, 3, 4, 5, 6, 7, vertrag],
+    texte: {
+      teil: s => `mit dem ${s.modell.name}`,
+      start: { titel: 'Mit welchem Helm pokerst du?', text: 'Jeder Helm braucht Kunststoff, und dessen Preis spielt verrückt. Such dir einen Helm aus und finde heraus, was das für den ganzen Markt bedeutet.' },
+      tipp: { von: 'Aus der Zentrale', knopf: 'In der Zentrale nachfragen' }, kauf: { wer: 'Beratung' },
+    },
+    leute: LEUTE,
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => konzern(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
+    links, rechts, rechner: () => { if (K.el('aus-g')) rechner(); }, male: maleBild, meldung,
+    wertText: q => { const n = q.einheit === 'Tsd. €' || q.einheit === '%' ? 0 : 2, g = Math.round(q.soll * 10 ** n) / 10 ** n; return `${zahl(g, Number.isInteger(g) ? 0 : n)}${NB}${q.einheit}${Math.abs(q.soll - g) < 1e-6 ? '' : ' (gerundet)'}`; },
+    aktionen: Object.fromEntries(KNOPF.map(([k, t, , h]) => [k, () => uebernimm(h(K.S.s), t.slice(0, -3))])),
+    bilanz(s) {
+      const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
+      return { titel: 'Die Karten sind gespielt', name: m.name, knopf: 'Anderen Helm wählen', bild: (x, W, H) => helm(x, 65, H - 6, 1.15, m.key), saetze: [`Wird der Kunststoff teurer, trifft das Hersteller und Käufer: Vom Aufschlag landete hier ${s.teil < 50 ? 'weniger' : 'mehr'} als die Hälfte im Helmpreis.`, `Beim ${a.name} und beim ${b.name} kann das ganz anders sein.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

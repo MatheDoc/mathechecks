@@ -1,5 +1,5 @@
 'use strict';
-/* Stufen und Kapitel von Velotec, Spiel 2 (docs/plattform/velotec-kapitelplan.md). Kapitel mit folgt: true sind nur angekündigt.
+/* Stufen und Kapitel von Velotec, Spiel 2 (docs/plattform/velotec-kapitelplan.md).
    Der key eines Kapitels ist zugleich sein Ordner und ändert sich nie, sobald es gebaut ist: Daran hängt der gespeicherte Stand. */
 const PLZ = n => 'analysis__produktlebenszyklus__0' + n, MGG = n => 'analysis__marktgleichgewicht-grundlagen__0' + n, MGV = n => 'analysis__marktgleichgewicht-vertiefung__0' + n;
 const SPIEL = Spiel({
@@ -13,7 +13,7 @@ const SPIEL = Spiel({
     { name: 'Konzern', thema: 'Angebot und Nachfrage bestimmen, was ein Helm kostet.', kapitel: [
       { key: 'preisfrage', title: 'Die Preisfrage', kurz: 'Der Katalog geht in Druck. Welcher Preis hält am Markt?', checks: [MGG(3), MGV(1), MGV(2)] },
       { key: 'sonderedition', title: 'Sonderedition', kurz: 'Manche würden mehr bezahlen. Lohnt sich ein Helm nur für sie?', checks: [MGV(3), MGV(4), MGV(5)] },
-      { key: 'rohstoffpoker', title: 'Rohstoffpoker', kurz: 'Der Rohstoff wird teurer. Bis zu welchem Preis hältst du mit?', checks: [MGV(6)], folgt: true },
+      { key: 'rohstoffpoker', title: 'Rohstoffpoker', kurz: 'Der Kunststoffpreis spielt verrückt. Was heißt das für deinen Helm?', checks: [MGV(6)] },
     ] },
   ],
   /* Texte der Links ins Training */
