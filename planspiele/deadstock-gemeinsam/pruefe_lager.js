@@ -1,0 +1,20 @@
+/* Prüft Lagerfilter und Venn-Blatt ohne Browser: deno run --allow-read planspiele/deadstock-gemeinsam/pruefe_lager.js
+   Der Filter wird gegen JavaScript-Ausdrücke gestellt: feste Fälle aus dem Plan und viele zufällige, die unabhängig vom Leser erzeugt werden. */
+const hier = new URL('.', import.meta.url), { Kern, Lager, Venn } = new Function([new URL('../kapitel-baustein/kern.js', hier), new URL('lager.js', hier), new URL('venn.js', hier)].map(u => Deno.readTextFileSync(u)).join('\n') + '\nreturn { Kern, Lager, Venn };')();
+let n = 0, falsch = 0; const ok = (b, t) => { n++; if (!b && ++falsch < 20) console.log('FEHLER', t); }, z = Kern.zufall(11);
+const WELT = [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ n: i + 1, K: !!(i & 1), E: !!(i & 2), G: !!(i & 4) })), menge = b => WELT.filter(p => Lager.test(b, p)).map(p => p.n).join();
+const FAELLE = { K: p => p.K, nK: p => !p.K, nnK: p => p.K, KsnE: p => p.K && !p.E, EsnK: p => p.E && !p.K, 'n(KsE)': p => !(p.K && p.E), 'n(KuE)': p => !(p.K || p.E), nKsnE: p => !p.K && !p.E, nKunE: p => !p.K || !p.E, '(KsnE)u(nKsE)': p => p.K !== p.E, '(KuE)sn(KsE)': p => p.K !== p.E, GsKsE: p => p.G && p.K && p.E, 'Gs(KuE)': p => p.G && (p.K || p.E), GsnKsnE: p => p.G && !p.K && !p.E, 'Gsn(KuE)': p => p.G && !p.K && !p.E, '(GsK)uE': p => p.G && p.K || p.E, 'Ku(EsG)': p => p.K || p.E && p.G, '((K))': p => p.K, 'n(n(K)uE)': p => p.K && !p.E };
+for (const [t, f] of Object.entries(FAELLE)) { const { b, fehler } = Lager.lies([...t]); ok(b && !fehler && menge(b) === WELT.filter(f).map(p => p.n).join(), t); }
+for (const [t, f] of Object.entries({ '': 'leer', KsEuG: 'gemischt', KuEsG: 'gemischt', 'Gs(KuEsG)': 'gemischt', KE: 'zeichen', 'K(E)': 'zeichen', KnE: 'zeichen', '(K)E': 'zeichen', Ks: 'offen', sK: 'offen', n: 'offen', '(K': 'offen', 'K)': 'offen', '()': 'offen', 'Gs(KuE': 'offen', Ksn: 'offen' })) { const r = Lager.lies([...t]); ok(!r.b && r.fehler === f, `${t} meldet ${r.fehler} statt ${f}`); }
+ok(Object.values(Lager.HINWEIS).every(Boolean) && Lager.schreibe(Lager.lies([...'Gsn(KuE)']).b) === 'G ∩ <span class="ov">K ∪ E</span>' && Lager.schreibe(Lager.lies([...'Gs(KuE)']).b) === 'G ∩ (K ∪ E)', 'Schreibweise');
+/* zufällige Ausdrücke: Zeichenfolge und Funktion entstehen nebeneinander */
+const bau = t => { const r = z.r(); if (!t || r < .25) { const c = z.einer(['K', 'E', 'G']); return [c, p => p[c]]; } if (r < .5) { const [s, f] = bau(t - 1); return /^n*[KEG]$/.test(s) ? ['n' + s, p => !f(p)] : [`n(${s})`, p => !f(p)]; }
+  const op = z.einer(['s', 'u']), T = Array.from({ length: z.aus(2, 3) }, () => bau(t - 1)), s = T.map(([x]) => /[su]/.test(x) ? `(${x})` : x).join(op); return [s, p => op === 's' ? T.every(([, f]) => f(p)) : T.some(([, f]) => f(p))]; };
+for (let i = 0; i < 20000; i++) { const [s, f] = bau(3), { b, fehler } = Lager.lies([...s]); ok(b && menge(b) === WELT.filter(f).map(p => p.n).join() && Lager.zaehle(b, WELT) === WELT.filter(f).length, s + ' ' + fehler); }
+/* beliebige Zeichenfolgen stürzen nie ab und melden immer entweder ein Ergebnis oder einen Hinweis */
+for (let i = 0; i < 20000; i++) { const s = Array.from({ length: z.aus(0, 9) }, () => z.einer([...'KEGsun()'])), r = Lager.lies(s); ok(!!r.b !== !!r.fehler && (r.b || Lager.HINWEIS[r.fehler]), s.join('')); }
+/* Venn: addiert nur, was da ist */
+const V = Venn.summen, gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+ok(gleich(V({ F: 22, B: 8, L: 12, N: 58 }), { flecken: 30, sohle: 20, alle: 100 }) && gleich(V({}), { flecken: null, sohle: null, alle: null }) && gleich(V({ F: 22 }), { flecken: 22, sohle: null, alle: 22 }) && gleich(V({ F: .1, B: .2, L: 0 }), { flecken: .3, sohle: .2, alle: .3 }), 'Summen');
+ok(Venn.lies('8 %') === 8 && Venn.lies('30-8') === 22 && Venn.lies('') === null && Venn.lies('a') === null && Venn.lies('12,5') === 12.5, 'Lesen'); ok(Venn.zettel('F').includes('cx="97" cy="61" r="53" fill') && Venn.zettel('L').includes('cx="163" cy="61" r="53" fill'), 'Zettel');
+console.log(n, 'Prüfungen,', falsch, 'Fehler'); if (falsch) Deno.exit(1);

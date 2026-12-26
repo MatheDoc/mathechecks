@@ -69,4 +69,38 @@
     if (weg) { c.strokeStyle = F.falsch; c.lineWidth = r * .11; c.lineCap = 'round'; zug(c, [x - r * .8, y + r * .62], [x + r * .8, y - r * .62]); c.stroke(); }
   }
   Object.assign(DeadBilder, { transporter, deck, decke, schrift, achsen, kurve, grenzlinie, siegel });
+
+  /* ================= Nasse Kartons: Personen, Regen und Bilder für beide Läufe ================= */
+  Object.assign(LEUTE, {
+    mia: { haut: '#d9a57c', haar: '#2a1c16', kleid: '#ff8a45', weich: true, frisur: 'zopf', kopf: 'kappe', deck: '#2f5fd0', tracht: 'pulli' },
+    ben: { haut: '#8a5a3c', haar: '#17110e', kleid: '#2f7f78', gesicht: 'rund', frisur: 'kurz', tracht: 'pulli' },
+    los: { haut: '#eac09c', haar: '#d8b26a', kleid: '#7a4fb0', weich: true, alt: true, frisur: 'welle', tracht: 'bluse', brille: '#d8264e', augen: '#4f7fa8' },
+    trainer: { haut: '#e8b88f', haar: '#8c8279', kleid: '#2f6fb0', gesicht: 'kantig', alt: true, frisur: 'seiten', kopf: 'kappe', deck: '#1f4f86', bart: 'stoppeln', tracht: 'weste' },
+  });
+  const { wirr } = Kapitel;
+  /* Regen vor der Kulisse: Pfützen auf dem Oberdeck, Tropfen darüber */
+  function regen(c, W, H, t) {
+    c.fillStyle = 'rgba(8,12,24,.28)'; c.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { const x = W * (.12 + .19 * i), y = H - 14 - 26 * wirr(i + 4), r = 46 + 50 * wirr(i); c.fillStyle = 'rgba(140,175,215,.17)'; c.beginPath(); c.ellipse(x, y, r, r * .15, 0, 0, 7); c.fill(); const q = (t * .7 + wirr(i + 9)) % 1; c.strokeStyle = `rgba(190,215,245,${.4 * (1 - q)})`; c.lineWidth = 1; c.beginPath(); c.ellipse(x - r * .2, y, r * .5 * q, r * .075 * q, 0, 0, 7); c.stroke(); }
+    c.strokeStyle = 'rgba(175,205,240,.2)'; c.lineWidth = 1.2; c.beginPath(); for (let i = 0; i < 90; i++) { const x = wirr(i) * (W + 60), y = (wirr(i + 200) * H + t * (520 + 240 * wirr(i + 400))) % (H + 30) - 20; c.moveTo(x, y); c.lineTo(x - 4, y + 17); } c.stroke();
+  }
+  /* Garage mit undichtem Dach und aufgeweichten Kartons; (x, y) links unten, b Breite, h Höhe, u bewegt die Tropfen */
+  function garage(c, x, y, b, h, u) {
+    c.save(); c.lineJoin = 'round'; c.fillStyle = lin(c, 0, y - h, 0, y, [0, '#7d8090'], [1, '#4d505f']); kasten(c, x, y - h, b, h, 4); c.fill(); c.strokeStyle = TINTE; c.lineWidth = 2; c.stroke(); const X = x + b * .1, B = b * .8, Y = y - h * .8; c.fillStyle = '#12131a'; c.fillRect(X, Y, B, h * .8); c.strokeRect(X, Y, B, h * .8);
+    c.fillStyle = '#5f6272'; for (let i = 0; i < 3; i++) c.fillRect(X, Y + i * 7, B, 5); [[.04, 0, .5, 0], [.5, 0, .46, 1], [.12, 1, .46, 4]].forEach(([p, r, w, f]) => { c.save(); c.translate(X + B * p, y - 2 - r * h * .16); c.rotate(r ? -.05 : 0); karton(c, 0, 0, B * w, h * .16, BOX[f]); c.fillStyle = 'rgba(20,30,60,.35)'; c.fillRect(0, -h * .07, B * w, h * .07); c.restore(); });
+    c.strokeStyle = '#7fc4ff'; c.lineWidth = 2; c.lineCap = 'round'; for (let i = 0; i < 5; i++) { const q = (u * 9 + wirr(i + 2)) % 1, tx = X + B * (.14 + .18 * i), ty = Y + 24 + (h * .8 - 34) * q; zug(c, [tx, ty], [tx, ty + 7]); c.stroke(); } c.restore();
+  }
+  /* Werkbank der Schuhmacherin mit Leisten, Kleber und Hammer; (x, y) links unten, b Breite */
+  function werkbank(c, x, y, b, art) {
+    const s = b / 130; c.save(); c.translate(x, y); c.scale(s, s); c.strokeStyle = TINTE; c.lineWidth = 2; c.lineJoin = c.lineCap = 'round'; c.fillStyle = '#6e452a'; [[10, 11], [109, 11]].forEach(([X, w]) => { c.fillRect(X, -34, w, 34); c.strokeRect(X, -34, w, 34); }); c.fillStyle = lin(c, 0, -46, 0, -32, [0, '#c98a55'], [1, '#8a5630']); kasten(c, 0, -46, 130, 13, 3); c.fill(); c.stroke(); schuh(c, 52, -46, 66, art);
+    c.fillStyle = '#ffe53b'; zug(c, [98, -46], [95, -66], [109, -66], [106, -46]); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#d8264e'; kasten(c, 99, -73, 6, 7, 1); c.fill(); c.stroke(); c.strokeStyle = '#c98a55'; c.lineWidth = 4; zug(c, [116, -48], [122, -72]); c.stroke(); c.fillStyle = '#aab4c8'; c.strokeStyle = TINTE; c.lineWidth = 1.5; kasten(c, 113, -79, 17, 8, 2); c.fill(); c.stroke(); c.restore();
+  }
+  /* Sporttasche als Umriss mit Henkeln, darin ist Platz für Schuhe; (x, y) links oben */
+  function tasche(c, x, y, b, h) {
+    c.save(); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = '#1f4f86'; c.lineWidth = 9; c.beginPath(); c.moveTo(x + b * .3, y + 6); c.quadraticCurveTo(x + b * .33, y - 24, x + b * .5, y - 24); c.quadraticCurveTo(x + b * .67, y - 24, x + b * .7, y + 6); c.stroke();
+    c.fillStyle = lin(c, 0, y, 0, y + h, [0, '#2b5f98'], [1, '#17365c']); kasten(c, x, y, b, h, 16); c.fill(); c.strokeStyle = TINTE; c.lineWidth = 2; c.stroke(); c.fillStyle = 'rgba(255,255,255,.75)'; c.fillRect(x + 14, y + 7, b - 28, 2); c.fillStyle = F.gelb; kasten(c, x + b * .5 - 8, y + 4, 16, 8, 2); c.fill(); c.restore();
+  }
+  /* kleine Zeichen wie in der Lagerliste; (x, y) links oben, g Breite */
+  function kartonzeichen(c, x, y, g) { c.fillStyle = '#d9803f'; c.fillRect(x + g * .06, y + g * .28, g * .88, g * .52); c.fillStyle = '#ffb27a'; c.fillRect(x, y + g * .08, g, g * .22); }
+  function senkelzeichen(c, x, y, g) { c.save(); c.translate(x, y); c.scale(g / 18, g / 18); c.strokeStyle = '#6fe3d8'; c.lineWidth = 2.2; c.lineCap = 'round'; c.stroke(new Path2D('M9 7C5 0 0 3 2 6s5 2 7 1c2 1 5 2 7-1S13 0 9 7M8.500 7 4 14M9.500 7 14 14')); c.restore(); }
+  Object.assign(DeadBilder, { regen, garage, werkbank, tasche, kartonzeichen, senkelzeichen });
 })();
