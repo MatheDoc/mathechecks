@@ -159,8 +159,8 @@ const Kapitel = (() => {
   }
   function rueckblick() {
     const { nr, m } = karten()[S.blick], q = m ? null : S.F[ABLAUF[nr].was], l = q && S.log.find(v => v.nr === nr), V = (S.versuche[nr] || []).slice(-3), kauf = l && l.wie === 'kauf';
-    buero(`${m ? rede(...m) : rede(q.wer, q.frage)}<div class="antwort breit"><p class="small dim">Rückblick</p>${m ? '' : `${V.length ? `<p class="hell" style="margin-top:4px">${V.length > 1 ? 'Deine falschen Versuche' : 'Dein falscher Versuch'}: ${V.join('; ')}</p>` : ''}
-      <div class="kasten ${kauf ? '' : 'richtig'}"><b class="t">${kauf ? `Lösung der ${k.texte.kauf.wer}` : 'Richtig'} · ${pkt(l.punkte)} Punkte</b><b>${wertText(q)}</b><details style="margin-top:4px"><summary>Rechenweg ansehen</summary>${umbrechbar(q.weg)}</details></div>`}</div>`);
+    buero(`${m ? rede(...m) : rede(q.wer, q.frage)}${m ? '' : `<div class="antwort breit">${V.length ? `<p class="hell">${V.length > 1 ? 'Deine falschen Versuche' : 'Dein falscher Versuch'}: ${V.join('; ')}</p>` : ''}
+      <div class="kasten ${kauf ? '' : 'richtig'}"><b class="t">${kauf ? `Lösung der ${k.texte.kauf.wer}` : 'Richtig'} · ${pkt(l.punkte)} Punkte</b><b>${wertText(q)}</b><details style="margin-top:4px"><summary>Rechenweg ansehen</summary>${umbrechbar(q.weg)}</details></div></div>`}`);
   }
   function blaettere(b) {
     const z = +b.dataset.z, vor = z > (S.blick == null ? Infinity : S.blick); S.blick = z >= karten().length - 1 ? null : z; render(); if (S.blick == null) return;
