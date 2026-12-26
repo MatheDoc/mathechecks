@@ -1,13 +1,13 @@
-import { initTrainingModule } from "./modules/training.js?v=20261226-warmup";
-import { initRecallModule } from "./modules/recall.js?v=20261226-warmup";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261226-warmup";
-import { initTestModule } from "./modules/test.js?v=20261226-warmup";
+import { initTrainingModule } from "./modules/training.js?v=20261226-link";
+import { initRecallModule } from "./modules/recall.js?v=20261226-link";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261226-link";
+import { initTestModule } from "./modules/test.js?v=20261226-link";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261223-tabellen";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-rahmen";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261223-tabellen";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
-import { initWarmupModule } from "./modules/warmup.js?v=20261226-warmup";
-import { initVideoModule } from "./modules/video.js?v=20261226-video";
+import { initWarmupModule } from "./modules/warmup.js?v=20261226-link";
+import { initVideoModule } from "./modules/video.js?v=20261226-link";
 import "./modules/ui/tool-panel.js?v=20261226-feynman"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 

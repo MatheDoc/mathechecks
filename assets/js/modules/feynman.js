@@ -14,7 +14,7 @@ import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261226-aufgabe";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261226-recall";
-import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
+import { initCheckStage } from "./ui/check-stage.js?v=20261226-link";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261226-warmup";
 import { registerKiPrompt } from "./ui/tool-panel.js?v=20261226-feynman";

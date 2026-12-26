@@ -41,7 +41,12 @@ export function initCheckStage({ root, sections = [], checks = [], preferredChec
 
   const fromHash = () => {
     const id = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
-    return id ? items.find((section) => section.id === id)?.dataset.checkId || "" : "";
+    if (!id) return "";
+    // Test, Recall und Feynman haben eigene Karten-IDs; #check-<N> gilt trotzdem in jedem Modul
+    const nummer = /^check-0*(\d+)$/.exec(id)?.[1];
+    const perNummer = (section) => Number(checkById.get(section.dataset.checkId)?.Nummer) === Number(nummer);
+    const treffer = items.find((section) => section.id === id) || (nummer && items.find(perNummer));
+    return treffer?.dataset.checkId || "";
   };
   window.addEventListener("hashchange", () => {
     const id = fromHash();
