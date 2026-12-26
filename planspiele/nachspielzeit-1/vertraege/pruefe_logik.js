@@ -20,7 +20,7 @@ for (const m of P.KLIENTEN) for (const l of Kern.alleFaelle(P.FAELLE)) {
     ok(P.werteGrenze(s, s.K * 1.01).nimmt === (l.besser === 'a') && P.werteGrenze(s, s.K * .99).nimmt === (l.besser === 'a'), wo + ' gute Grenze entscheidet falsch');
     for (const [E, w, b, pf, best] of [[E1, P.werteGrenze, P.berichtGrenze, 'E1 ', s.K], [E2, P.werteRest, P.berichtRest, 'E2 ', s.soll]]) { for (const [k, v] of Object.entries(E)) { const e = w(s, r2(v)); plus(pf + k, pkt[e.stufe]); const R = b(s, e); textOk(Object.values(R), `${wo} ${pf}${k}`); ok(R.zeilen.filter(z => z[z.length - 1] === 'deine').length === 1, wo + ' Tabelle'); }
       for (const f of [1, .97, 1.03, .1, .5, 1.001, 3]) textOk(Object.values(b(s, w(s, r2(best * f)))), `${wo} ${pf}${f}`); }
-    roh.push({ key: m.key, ...l, ...Object.fromEntries(['b0', 'b1', 'n', 'p', 'K', 'a0', 'G', 'so', 'off', 'm', 'soll', 'w', 'k', 'y', 'h', 'x'].map(k => [k, s[k]])), fragen: F.map(f => [f.id, f.soll, f.weg]), rechnung: [P.berichtGrenze(s, P.werteGrenze(s, 1000)).rechnung, P.berichtRest(s, P.werteRest(s, 1000)).rechnung] });
+    roh.push({ key: m.key, ...l, ...Object.fromEntries(['b0', 'b1', 'n', 'p', 'K', 'a0', 'G', 'so', 'off', 'm', 'soll', 'h', 'x'].map(k => [k, s[k]])), an: s.an, fragen: F.map(f => [f.id, f.soll, f.weg]), rechnung: [P.berichtGrenze(s, P.werteGrenze(s, 1000)).rechnung, P.berichtRest(s, P.werteRest(s, 1000)).rechnung] });
   }
   /* Schätzen: bester fester Anteil an einer naheliegenden Größe */
   const zeit = (performance.now() - t0) / JE, best = (g, soll) => { let b = [0, 0]; for (let f = .3; f < 3; f += .01) { const w = liste.reduce((a, s) => a + pkt[P.stufe(f * g(s), soll(s))], 0) / JE; if (w > b[0]) b = [w, f]; } return `${Math.round(b[0])} (mal ${b[1].toFixed(2)})`; };

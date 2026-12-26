@@ -49,7 +49,7 @@ def wege(wo, text):
 
 for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     wo = f"{s['key']}/{s['besser']}/{nr}"
-    b0, b1, n, p, G, so, m, w, k, y, h, x = (s[v] for v in ['b0', 'b1', 'n', 'p', 'G', 'so', 'm', 'w', 'k', 'y', 'h', 'x'])
+    b0, b1, n, p, G, so, m, h, x = (s[v] for v in ['b0', 'b1', 'n', 'p', 'G', 'so', 'm', 'h', 'x'])
     f, off = 1 + p / 100, G - so
     # heutiger Wert durch Einschachteln: Welcher Betrag wird bis dahin zu genau der späteren Zahlung?
     heute = lambda betrag, jahre: suche(lambda v: float(konto(v, (jahre, p))) - betrag, 0, betrag)
@@ -57,8 +57,12 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     gleich(wo + ' Umschlag', 1, (s['a0'] > s['K']) == (s['besser'] == 'a'))
     # zweimal zahlen ist so gut wie einmal: beide Wege über m Jahre
     gleich(wo + ' Restzahlung', konto(so, (m, p)) + D(repr(s['soll'])), konto(G, (m, p)))
-    W0 = heute(w, k)
-    soll = {'summe': b0 + b1, 'mehr': b1 - b0, 'auf': konto(b0, (n, p)), 'aufzins': konto(b0, (n, p)) - b0, 'heute': W0, 'abschlag': w - W0, 'abstand': abs(y - W0), 'offen': off,
+    a = s['an']
+    t, r, p1, p2, X = (a[v] for v in ['t', 'r', 'p1', 'p2', 'X'])
+    gleich(wo + ' Zinswechsel', X, konto(b0, (t, p1), (r, p2)), fest=0.501)
+    gleich(wo + ' anderes Angebot bringt weniger', 1, X < konto(b0, (t + r, p)))
+    soll = {'summe': b0 + b1, 'mehr': b1 - b0, 'auf': konto(b0, (n, p)), 'aufzins': konto(b0, (n, p)) - b0, 'frueher': heute(b1, 1), 'wenigerfrueher': b1 - heute(b1, 1),
+            'phase2': suche(lambda v: float(konto(b0, (t, p1), (r, v))) - X, 0, 100), 'phase1': suche(lambda v: b0 * (1 + p1 / 100) ** v * (1 + p2 / 100) ** r - X, 0, 100), 'offen': off,
             'zinssatz': suche(lambda v: off * (1 + v / 100) ** h - x, 0, 100), 'dauer': suche(lambda v: off * f ** v - x, 0, 200), 'einjahr': konto(off, (1, p)), 'entgeht': konto(off, (1, p)) - off}
     for i, v, weg in s['fragen']:
         gleich(f'{wo} {i}', v, soll[i])

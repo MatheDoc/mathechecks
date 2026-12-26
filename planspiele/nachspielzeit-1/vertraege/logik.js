@@ -7,21 +7,35 @@ const Vertraege = (() => {
   const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', mika: 'Mika', dario: 'Dario', leni: 'Leni', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin', verhandler: 'Unterhändler von A' };
   /* besser: welcher Vertrag heute mehr wert ist, sobald der Umschlag offen ist. In der Summe zahlt B immer mehr. */
   const FAELLE = { besser: ['a', 'b'] };
-  /* wer dahintersteckt: art „zwei Teams“, a und b die Namen, spende: wer für Werbung zahlt */
+  /* wer dahintersteckt: art „zwei Teams“, a und b die Namen */
   const PARTNER = {
-    mika: { art: 'Teams', a: 'Team Pixelsturm', b: 'Team Nachteule', werbung: 'Ein Hersteller von Schreibtischstühlen' },
-    dario: { art: 'Labels', a: 'Label Goldrille', b: 'Label Tiefton', werbung: 'Ein Hersteller von Kopfhörern' },
-    leni: { art: 'Vereine', a: 'FC Abendrot', b: 'SV Nebelhorn', werbung: 'Ein Hersteller von Müsliriegeln' },
+    mika: { art: 'Teams', a: 'Team Pixelsturm', b: 'Team Nachteule' },
+    dario: { art: 'Labels', a: 'Label Goldrille', b: 'Label Tiefton' },
+    leni: { art: 'Vereine', a: 'FC Abendrot', b: 'SV Nebelhorn' },
   };
-  /* Beträge in Tausend: b0, b1, w Werbung als [von, bis, Schritt]; r: Schritt für Umschlag und Teilzahlung in Euro */
+  /* Beträge in Tausend: b0, b1 als [von, bis, Schritt]; r: Schritt für Umschlag und Teilzahlung in Euro */
   const ZAHLEN = {
-    mika: { b0: [20, 45, 5], b1: [50, 90, 5], w: [6, 15, 1], r: 1000 },
-    dario: { b0: [50, 110, 10], b1: [130, 230, 10], w: [15, 40, 5], r: 1000 },
-    leni: { b0: [150, 300, 10], b1: [350, 650, 10], w: [50, 120, 10], r: 5000 },
+    mika: { b0: [20, 45, 5], b1: [50, 90, 5], r: 1000 },
+    dario: { b0: [50, 110, 10], b1: [130, 230, 10], r: 1000 },
+    leni: { b0: [150, 300, 10], b1: [350, 650, 10], r: 5000 },
   };
   const SEHR = .01, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + .01 ? 'gut' : d <= NOCH * soll + .01 ? 'brauchbar' : 'daneben'; };
   const fern = (v, soll, um = 1.08 * NOCH) => Math.abs(v - soll) > um * soll, cent = x => Math.round(x * 100 + 1e-7) / 100, rund = (x, s) => Math.round(x / s) * s;
+
+  /* Anderes Angebot: b0 liegt t Jahre zu p1 und r Jahre zu p2, am Ende sind es X. lock: erst viel, dann wenig, sonst umgekehrt.
+     Es bringt immer weniger als die eigene Bank. Deshalb bleibt deren Zinssatz der Maßstab.
+     Ist t gesucht, dauert es nicht n Jahre: Sonst ließe sich t am Zeitstrahl abzählen. */
+  function angebot(z, lock, b0, n, p) {
+    for (let i = 0; i < 40; i++) {
+      const t = lock ? z.aus(2, 7) : z.aus(2, n - 2), r = lock ? z.aus(2, 4) : n - t, tief = z.aus(2, 10) / 4, hoch = z.aus(18, 32) / 4, p1 = lock ? hoch : tief, p2 = lock ? tief : hoch, q1 = fak(p1), q2 = fak(p2), Z = b0 * q1 ** t, X = Math.round(Z * q2 ** r), E = b0 * fak(p) ** (t + r);
+      if (t === r || (lock && (t + r === n || t === n || n - r < 2)) || hoch < p + .5 || tief > p - .5 || X > .985 * E || X < .85 * E) continue;
+      const v = lock ? Math.log(X / q2 ** r / b0) / Math.log(q1) : 100 * ((X / Z) ** (1 / r) - 1), einfach = lock ? 100 * (X / q2 ** r / b0 - 1) / p1 : 100 * (X / Z - 1) / r;
+      if (Math.abs(einfach - v) < .08) continue;
+      return { t, r, p1, p2, q1, q2, Z, X, v, einfach };
+    }
+    return null;
+  }
 
   /* Gezogen wird, bis jeder naheliegende Fehler außerhalb der Wertung liegt (README.md, „Zahlen“) */
   function ziehe(key, besser, seed) {
@@ -36,11 +50,12 @@ const Vertraege = (() => {
       /* zweiter Teil */
       const so = rund(G * z.aus(35, 65) / 100, 5 * Z.r), off = G - so, m = z.aus(4, 8), soll = off * q ** m;
       if (m === n || so === b0 || so === off || Math.abs(q ** m - wachs) > .02 || ![off, G * q ** m - so, G * q ** m, off * q, off / q ** m, so, so * q ** m].every(v => fern(v, soll)) || !fern(off * (1 + m * p / 100), soll, 1.05 * SEHR)) continue;
-      /* Nebenfragen: Werbung w in k Jahren oder y sofort; Vorschlag x für den Rest in h Jahren */
-      const w = 1000 * z.aus(...Z.w), k = z.aus(2, 7), W0 = w / q ** k, y = rund(W0 * z.einer([.86, .9, 1.08, 1.12]), Z.r / 2); if (k === n || k === m || Math.abs(W0 - y) < .03 * W0 || y >= w || Math.abs(w - y - Math.abs(y - W0)) < 5) continue;
+      /* Nebenfragen: anderes Angebot für b0 mit Zinswechsel; Vorschlag x für den Rest in h Jahren */
+      if (Math.abs(b0 * q ** n - b1) < .02 * b1) continue;
+      const lock = z.aus(0, 1), an = angebot(z, lock, b0, n, p); if (!an) continue;
       const h = z.aus(3, 7), x = rund(off * (1 + z.aus(4, 22) / 100), Z.r / 2), ps = 100 * ((x / off) ** (1 / h) - 1), hn = Math.log(x / off) / Math.log(q), lin = 100 * (x - off) / off;
       if (h === m || ps < .8 || ps > p - .6 || Math.abs(lin / h - ps) < .13 || hn < 1.6 || Math.abs(lin / p - hn) < .13 || Math.abs(hn - Math.round(hn)) < .08 || !fern(x, soll)) continue;
-      return { wer, bei: PARTNER[key], besser, seed, b0, b1, n, p, q, summe, B1, K, a0, G, so, off, m, soll, w, k, W0, y, h, x, ps, hn, wahl: Array.from({ length: 7 }, () => z.aus(0, 1)) };
+      return { wer, bei: PARTNER[key], besser, seed, b0, b1, n, p, q, summe, B1, K, a0, G, so, off, m, soll, an, h, x, ps, hn, wahl: Array.from({ length: 7 }, (_, j) => j === 2 ? lock : z.aus(0, 1)) };
     }
     throw new Error('Kein Zahlensatz: ' + [key, besser, seed]);
   }
@@ -51,7 +66,7 @@ const Vertraege = (() => {
 
   /* Die sieben Fragen: vier vor dem Umschlag, drei zur Ratenzahlung */
   function fragen(s) {
-    const { wer, bei, b0, b1, n, p, q, summe, G, so, off, w, k, W0, y, h, x, ps, hn, wahl } = s, T = [], ich = wer.key, t = v => tz(v), Q = `${qt(p)}`;
+    const { wer, bei, b0, b1, n, p, q, summe, G, so, off, an, h, x, ps, hn, wahl } = s, T = [], ich = wer.key, t = v => tz(v), Q = `${qt(p)}`;
     const neu = o => T.push({ wert: KLEIN, einheit: '€', tol: 1, hinweis: '', ...o, bekannt: o.bekannt.map(([wert, name]) => ({ wert, name })) }), eins = { hinweis: 'Auf eine Nachkommastelle gerundet genügt.', tol: .06 };
     /* 0: leichter Einstieg */
     [() => neu({ id: 'summe', wer: ich, frage: `Ich mag ja große Zahlen. Wie viel zahlt Vertrag B insgesamt?`, soll: summe, bekannt: [[b0, 'nur die Zahlung, die sofort kommt'], [b1, 'nur die spätere Zahlung'], [b1 - b0, 'der Unterschied der beiden Zahlungen']],
@@ -64,14 +79,19 @@ const Vertraege = (() => {
         tipp: `Gegeben sind $K_0$, $q$ und $n$, gesucht ist $K_n$: $K_n=K_0\\cdot q^n$.`, weg: ET, merke: `${eur(b0)} von heute sind in ${jahren(n)} ${eur(cent(E))} wert` }),
      () => neu({ id: 'aufzins', wer: 'bank', frage: `Geld, das sofort kommt, kann bei uns arbeiten. Nehmen wir die ${eur(b0)} aus Vertrag B: Wie viele Euro Zinsen bringen sie bei ${pz(p)} in ${jahren(n)}?`, soll: E - b0, bekannt: [[b0 * n * p / 100, 'der Betrag ohne Zinsen auf die Zinsen'], [E, 'das ganze Guthaben'], [b0 * p / 100, 'nur die Zinsen im ersten Jahr']],
         tipp: `Bestimme zuerst das Guthaben mit $K_n=K_0\\cdot q^n$. Davon sind nur die Zinsen gefragt.`, weg: `${ET}. Zinsen: $${t(cent(E))}-${t(b0)}=${t(cent(cent(E) - b0))}$.`, merke: `${eur(b0)} bringen in ${jahren(n)} ${eur(cent(E - b0))} Zinsen` })][wahl[1]]();
-    /* 2: groß, eine einzelne spätere Zahlung abzinsen */
-    neu({ id: 'heute', wert: GROSS, wer: ich, frage: `${bei.werbung} will mit mir werben: <b>${eur(w)}</b>, aber erst in ${jahren(k)}. Welcher Betrag, sofort angelegt, würde bis dahin genauso viel bringen?`, soll: W0, bekannt: [[w * q ** k, 'der Wert in die falsche Richtung gerechnet'], [w * (1 - k * p / 100), 'der Betrag, wenn die Zinsen einfach abgezogen werden'], [w / (1 + k * p / 100), 'der Betrag ohne Zinsen auf die Zinsen'], [w / q, 'der Wert nur ein Jahr früher'], [w - W0, 'der Betrag der Zinsen']],
-      tipp: `Die spätere Zahlung ist $K_n$, gesucht ist $K_0$. Diesen Betrag nennt man Barwert.`, weg: `$K_0=\\frac{${t(w)}}{${Q}^{${k}}}\\approx ${t(cent(W0))}$`, merke: `${eur(w)} in ${jahren(k)} sind heute ${eur(cent(W0))} wert` });
-    /* 3: leicht, Vergleich */
-    [() => neu({ id: 'abschlag', wer: 'praktikantin', frage: `Dann verliert man ja Geld, nur weil man wartet! Wie viel weniger als ${eur(w)} ist die Werbung heute wert?`, soll: w - W0, bekannt: [[W0, 'der heutige Wert selbst'], [w * k * p / 100, 'der Betrag ohne Zinsen auf die Zinsen'], [w * p / 100, 'der Betrag für ein Jahr']],
-        tipp: `Den heutigen Wert hast du gerade bestimmt, er steht im Notizblock.`, weg: `$${t(w)}-${t(cent(W0))}=${t(cent(w - cent(W0)))}$`, merke: `Das Warten auf die Werbung kostet ${eur(cent(w - W0))}` }),
-     () => neu({ id: 'abstand', wer: 'praktikantin', frage: `Die Firma würde auch sofort zahlen, dann aber nur ${eur(y)}. Wie viel ist das ${y > W0 ? 'mehr' : 'weniger'} als der heutige Wert der späteren Zahlung?`, soll: Math.abs(y - W0), bekannt: [[w - y, 'der Unterschied zur späteren Zahlung selbst'], [W0, 'der heutige Wert der späteren Zahlung']],
-        tipp: `Den heutigen Wert hast du gerade bestimmt, er steht im Notizblock.`, weg: y > W0 ? `$${t(y)}-${t(cent(W0))}=${t(cent(y - cent(W0)))}$` : `$${t(cent(W0))}-${t(y)}=${t(cent(cent(W0) - y))}$`, merke: `${eur(y)} sofort wären ${eur(cent(Math.abs(y - W0)))} ${y > W0 ? 'besser' : 'schlechter'}` })][wahl[3]]();
+    /* 2: groß, Zinswechsel; gesucht ist der zweite Zinssatz oder die Dauer der ersten Phase */
+    const { t: t1, r, p1, p2, q1, X, v, einfach } = an, Q1 = qt(p1), Q2 = qt(p2), S = cent(an.Z), Zt = cent(X / an.q2 ** r), ende = `Das andere Angebot macht aus ${eur(b0)} in ${jahren(t1 + r)} nur ${eur(X)}`;
+    [() => neu({ id: 'phase2', ...eins, einheit: '%', wert: GROSS, wer: 'praktikantin', frage: `Eine andere Bank will die ${eur(b0)} aus Vertrag B: ${jahre(t1)} lang ${pz(p1)}, danach ${jahre(r)} lang einen höheren Zinssatz. Am Ende sind es ${eur(X)}. Wie hoch ist der zweite Zinssatz?`, soll: v,
+        bekannt: [[einfach, 'der Zinssatz ohne Zinsen auf die Zinsen'], [100 * ((X / b0) ** (1 / r) - 1), 'der Zinssatz, wenn die erste Zeit gar keine Zinsen bringt'], [100 * ((X / b0) ** (1 / n) - 1), 'der durchschnittliche Zinssatz über die ganze Zeit'], [100 * (X / an.Z - 1), 'das Wachstum über die ganze zweite Zeit'], [1 + v / 100, 'der Zinsfaktor']],
+        tipp: `Bestimme zuerst das Guthaben nach ${jahren(t1)}. Es ist das $K_0$ für die zweite Zeit. Das nennt man Zinssatzwechsel.`, weg: `$${t(b0)}\\cdot ${Q1}^{${t1}}\\approx ${t(S)}$. $q=\\sqrt[${r}]{\\frac{${t(X)}}{${t(S)}}}\\approx ${tz(1 + v / 100, 4)}$, also $p\\approx ${tz(v, 2)}$`, merke: ende }),
+     () => neu({ id: 'phase1', ...eins, einheit: 'Jahre', wert: GROSS, wer: 'praktikantin', frage: `Eine andere Bank will die ${eur(b0)} aus Vertrag B: Erst gibt es ${pz(p1)}, in den letzten ${jahren(r)} nur noch ${pz(p2)}. Am Ende sind es ${eur(X)}. Wie viele Jahre lang gibt es die ${pz(p1)}?`, soll: v,
+        bekannt: [[einfach, 'die Zeit ohne Zinsen auf die Zinsen'], [Math.log(X / b0) / Math.log(q1), `die Zeit, wenn es immer ${pz(p1)} gäbe`], [n, 'die Laufzeit von Vertrag B'], [r, 'die Dauer der zweiten Zeit'], [n - r, 'der Rest der Laufzeit von Vertrag B']],
+        tipp: `Rechne vom Ende zurück: Bestimme zuerst das Guthaben vor den letzten ${jahren(r)}. Das ist das $K_n$ für die erste Zeit.`, weg: `$\\frac{${t(X)}}{${Q2}^{${r}}}\\approx ${t(Zt)}$. $n=\\log_{${Q1}}(\\frac{${t(Zt)}}{${t(b0)}})\\approx ${tz(v, 2)}$`, merke: ende })][wahl[2]]();
+    /* 3: leicht, die spätere Zahlung aus Vertrag B ein Jahr zurück; die Entscheidung geht den ganzen Weg */
+    [() => neu({ id: 'frueher', wer: 'bank', frage: `Dann doch lieber zu uns. Übrigens: Vertrag B könnte die ${eur(b1)} auch ein Jahr früher zahlen, dann aber etwas weniger. Welcher Betrag wäre genauso viel wert?`, soll: b1 / q, bekannt: [[b1 * q, 'der Wert in die falsche Richtung gerechnet'], [b1 * (1 - p / 100), 'der Betrag, wenn die Zinsen einfach abgezogen werden'], [b1 - b1 / q, 'nur der Unterschied'], [b1 / q ** n, 'der Wert von heute']],
+        tipp: `Aus dem gesuchten Betrag werden in einem Jahr mit ${pz(p)} Zinsen ${eur(b1)}. Er ist also $K_0$.`, weg: `$\\frac{${t(b1)}}{${Q}}\\approx ${t(cent(b1 / q))}$`, merke: `Ein Jahr früher sind die ${eur(b1)} aus Vertrag B ${eur(cent(b1 / q))} wert` }),
+     () => neu({ id: 'wenigerfrueher', wer: 'bank', frage: `Dann doch lieber zu uns. Übrigens: Vertrag B könnte die ${eur(b1)} auch ein Jahr früher zahlen. Wie viel weniger dürfte es dann sein, ohne dass ${wer.name} etwas verliert?`, soll: b1 - b1 / q, bekannt: [[b1 / q, 'der Betrag selbst, nicht der Unterschied'], [b1 * p / 100, 'der Betrag, wenn die Zinsen auf die ganze Zahlung gerechnet werden']],
+        tipp: `Bestimme zuerst den Betrag, aus dem in einem Jahr mit ${pz(p)} Zinsen ${eur(b1)} werden.`, weg: `$\\frac{${t(b1)}}{${Q}}\\approx ${t(cent(b1 / q))}$ und $${t(b1)}-${t(cent(b1 / q))}=${t(cent(b1 - cent(b1 / q)))}$`, merke: `Ein Jahr früher sind die ${eur(b1)} aus Vertrag B ${eur(cent(b1 / q))} wert` })][wahl[3]]();
 
     /* ---------- nur ein Teil kommt sofort ---------- */
     const v2 = o => neu({ zwei: true, ...o });

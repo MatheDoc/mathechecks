@@ -8,7 +8,7 @@ const SPIEL = Spiel({
   stufen: [
     { name: 'Anpfiff', thema: 'Ein Betrag und viele Jahre: Was machen die Zinsen daraus?', kapitel: [
       { key: 'handgeld', title: 'Das Handgeld', kurz: 'So viel Geld auf einmal gab es noch nie. Wie viel davon darf heute weg?', checks: [ZZ(1), ZZ(2), ZZ(3)] },
-      { key: 'vertraege', title: 'Zwei Verträge', kurz: 'Der eine zahlt sofort, der andere später mehr. Welcher ist besser?', checks: [ZZ(4), ZZ(2)] },
+      { key: 'vertraege', title: 'Zwei Verträge', kurz: 'Der eine zahlt sofort, der andere später mehr. Welcher ist besser?', checks: [ZZ(4), ZZ(3), ZZ(2)] },
     ] },
     { name: 'Abpfiff', thema: 'Jedes Jahr eine Zahlung: Wie lange trägt das Ersparte?', kapitel: [
       { key: 'laeuft', title: 'Solange es läuft', kurz: 'Jedes gute Jahr geht etwas aufs Konto. Wie viel muss es sein?', checks: [RR(1), RR(3)], folgt: true },

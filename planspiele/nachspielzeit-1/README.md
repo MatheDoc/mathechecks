@@ -5,7 +5,7 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | Stufe | Kapitel | Stand |
 |---|---|---|
 | Anpfiff | Das Handgeld (`handgeld/`) | gebaut am 2026-12-26, vom Autor gesichtet und überarbeitet am selben Tag |
-| | Zwei Verträge (`vertraege/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
+| | Zwei Verträge (`vertraege/`) | gebaut am 2026-12-26, vom Autor gesichtet |
 | Abpfiff | Solange es läuft (`laeuft`), Rente mit 34 (`rente34`), Das muss reichen (`reichen`) | angekündigt |
 | Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Kaffeeflecken (`kaffee`), Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |

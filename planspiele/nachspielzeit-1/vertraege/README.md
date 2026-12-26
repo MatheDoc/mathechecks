@@ -1,6 +1,6 @@
 # Zwei Verträge (Nachspielzeit, Stufe „Anpfiff“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor noch nicht gesichtet. Checks: Zinseszinsrechnung 04, 02. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Zeitstrahl und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26. Checks: Zinseszinsrechnung 04, 03, 02. Erste Rückmeldung des Autors eingearbeitet: Die Nebengeschichte mit der Werbung ist raus, dafür gibt es einen Zinssatzwechsel. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Zeitstrahl und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
 
 ## Ablauf
 
@@ -17,19 +17,19 @@ In beiden Fällen kommt Vertrag A zustande, unabhängig von Entscheidung 1. Wann
 
 ## Fragen
 
-Fünf kleine und zwei große. Vier der kleinen und eine große haben zwei Fassungen.
+Fünf kleine und zwei große. Alle bis auf Frage 5 haben zwei Fassungen. Alle Beträge vor der ersten Entscheidung stammen aus Vertrag B.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
 | 1 | klein | Summe von Vertrag B oder Unterschied der beiden Zahlungen |
 | 2 | klein | die erste Zahlung aufzinsen oder ihre Zinsen |
-| 3 | groß | heutiger Wert einer einzelnen späteren Zahlung (Werbung) |
-| 4 | klein | was das Warten kostet oder Vergleich mit einer Sofortzahlung |
+| 3 | groß | Zinssatzwechsel: Angebot einer anderen Bank für die erste Zahlung, gesucht ist der zweite Zinssatz oder die Dauer der ersten Phase (dann mit anderer Gesamtdauer als Vertrag B, sonst wäre sie abzählbar) |
+| 4 | klein | die spätere Zahlung ein Jahr früher: gleichwertiger Betrag oder Unterschied |
 | 5 | klein | was vom vereinbarten Geld heute fehlt |
 | 6 | groß | Zinssatz oder Laufzeit zum Vorschlag des Unterhändlers |
 | 7 | klein | offener Betrag nach einem Jahr oder die Zinsen dafür |
 
-Frage 3 übt den Barwert an einer Zahlung, Entscheidung 1 braucht ihn für zwei.
+Frage 4 geht mit der späteren Zahlung ein Jahr zurück, Entscheidung 1 geht den ganzen Weg bis heute. Das andere Bankangebot bringt immer weniger als die eigene Bank, deshalb bleibt deren Zinssatz der Maßstab.
 
 ## Wertung
 
