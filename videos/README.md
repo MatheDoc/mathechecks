@@ -199,8 +199,8 @@ Modul „Video“ in jedem Lernbereich (`lernbereiche/<gebiet>/<lb>/video.md`, R
 | `assets/css/video.css` | Styling (Präfix `vid-`) |
 | `assets/img/videos/<check_id>.webp` | Vorschaubild aus `render.py --final` |
 
-- **Datenschutz:** Beim Seitenaufruf wird nur das eigene Vorschaubild geladen, keine Verbindung zu YouTube. Erst der Klick auf das Bild lädt die YouTube-IFrame-API und den Player (`youtube-nocookie.com`, `rel=0`) und startet das Video; Abschnitt „YouTube-Videos“ in `datenschutz.md`. Im Kartenfuß steht links der Link „Auf YouTube ↗“.
+- **Datenschutz:** Beim Seitenaufruf wird nur das eigene Vorschaubild geladen, keine Verbindung zu YouTube. Erst der Klick auf das Bild lädt die YouTube-IFrame-API und den Player (`youtube-nocookie.com`, `rel=0`) und startet das Video; Abschnitt „YouTube-Videos“ in `datenschutz.md`. Im Kartenkopf steht rechts der Link „Auf YouTube ↗“.
 - **Ein Klick:** Auf dem Desktop startet das Video direkt. Auf iPhone und iPad kann Safari den automatischen Start verweigern; dann bleibt der Play-Knopf von YouTube stehen und ein zweites Tippen ist nötig.
-- **Ende:** Statt der YouTube-Vorschläge erscheint eine eigene Fläche mit „Nochmal“. Im Kartenfuß steht rechts das nächste Modul (Warm-Up, sonst Training); nach dem Video wird es zum Hauptknopf.
+- **Ende:** Statt der YouTube-Vorschläge erscheint eine eigene Fläche mit „Nochmal“. Einen Verweis auf das nächste Modul gibt es in der Karte nicht, die Modulleiste steht direkt darüber.
 - Fehlt das Vorschaubild, zeigt die Karte stattdessen den Kompetenzsatz.
 - **Cache:** nach Änderungen an `video.js` den `?v=` des Imports in `assets/js/app.js` und den von `app.js` in `_layouts/module.html` erhöhen; nach Änderungen an `video.css` `page_css` in allen `video.md`.

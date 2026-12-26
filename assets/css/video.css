@@ -1,6 +1,5 @@
 /* ═══ Video (modules/video.js) ═══
-   Erklärvideo im Hochformat, mittig in der Karte. Ohne Kartenkopf, damit das Video möglichst groß ist; im Fuß links
-   „Auf YouTube“, rechts das nächste Modul. Eingebunden über page_css (lernbereiche/<gebiet>/<lb>/video.md).
+   Erklärvideo im Hochformat, mittig in der Karte. Im Kopf rechts „Auf YouTube“, kein Kartenfuß. Eingebunden über page_css (lernbereiche/<gebiet>/<lb>/video.md).
    Vorschaubild, Datenschutz und Abspielen: videos/README.md */
 
 .check-card--video {
@@ -30,16 +29,30 @@
 
 /* Leiste oben (Handy, halber Bildschirm): so hoch, dass das ganze Video ohne Scrollen zu sehen ist */
 html.leiste-oben .vid-frame {
-    height: clamp(440px, 100dvh - 300px, 720px);
+    height: clamp(440px, 100dvh - 345px, 720px);
 }
 
-/* Der Fuß steht unter dem Video, statt es unten zu verdecken */
-html.leiste-oben .check-stage .check-card--video > .check-card__fuss {
-    position: static;
+.vid-extern {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-right: -8px;
+    padding: 0 8px;
+    border-radius: var(--knopf-radius);
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
 }
 
-.check-card--video > .check-card__fuss > .check-card__fuss-status + .knopf {
-    margin-left: auto;
+.vid-extern:focus-visible {
+    outline: 3px solid var(--accent);
+}
+
+@media (hover: hover) {
+    .vid-extern:hover {
+        background: var(--accent-soft);
+    }
 }
 
 .vid-player,

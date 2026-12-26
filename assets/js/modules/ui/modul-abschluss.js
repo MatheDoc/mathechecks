@@ -96,12 +96,6 @@ async function zumNaechstenCheck(check, text) {
 export async function empfehlungFuer(modul, check, { lauf = null, aufgedeckt = false } = {}) {
   const wert = zahl(lauf);
   switch (modul) {
-    case "video": {
-      if (await hatWarmup(check)) {
-        return { text: "Im Warm-Up rechnest du das Beispiel Schritt für Schritt mit.", label: "Zum Warm-Up", href: modulUrl(check, "warmup") };
-      }
-      return { text: "Rechne jetzt selbst eine Aufgabe.", label: "Zum Training", href: modulUrl(check, "training") };
-    }
     case "warmup":
       return wert !== null && wert < GUT
         ? { text: "Rechne jetzt eine Aufgabe selbst. Tipps und Beispiel findest du dabei in der Werkzeugleiste.", label: "Zum Training", href: modulUrl(check, "training") }

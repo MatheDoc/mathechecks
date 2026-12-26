@@ -156,14 +156,13 @@ Ersetzt das Abschluss-Popup (wirkte störend: milchiger Hintergrund, nur „OK�
 - **Ablauf:** Ist das Modul fertig, wird der Hauptknopf unten rechts zu „Zum Abschluss →“. Der Klick zeigt die Abschlussansicht in derselben Karte.
 - **Inhalt:** Ergebnis dieses Durchgangs; mit Konto die Modulquote mit Tendenz; „Wie geht es weiter?“ mit einer begründeten Empfehlung (Hauptknopf, höchstens eine Alternative); schlicht „Wiederholen“ und „Zur Übersicht“; „← Zurück“ zur Karte. Andere Module wählt man weiter über den Modulwähler der Kopfzeile.
 - **Ohne Konto:** nur das Ergebnis dieses Durchgangs, keine Tendenz. Recall und Feynman zeigen ohne KI-Auswertung die Lösungen zum Selbstvergleich und lassen sich dann abschließen.
-- **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
+- **Video:** keine Abschlussansicht; das Endbild zeigt nur „Nochmal“ (seit 2026-12-27 ohne Empfehlung, die Modulleiste genügt).
 - Empfehlungen bleiben **im selben Check**, außer beim Weitergehen zum nächsten Check (dort Einstieg über Video, sonst Warm-Up, sonst Training; nach dem letzten Check die Übersicht).
 
 **Empfehlungen** (erster Vorschlag, leicht anpassbar in `empfehlungFuer`; Grenzen 80 % und 50 %):
 
 | Modul | Ergebnis | Empfehlung | Alternative |
 |---|---|---|---|
-| Video | – | Warm-Up, ohne Warm-Up Training | – |
 | Warm-Up | ab 80 % | Training | – |
 | | unter 80 % | Training, mit Hinweis auf Tipps und Beispiel in der Werkzeugleiste | – |
 | Training | ab 80 %, nichts aufgedeckt | nächster Check (Test mit Abstand) | Noch eine Aufgabe |

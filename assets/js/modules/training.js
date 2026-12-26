@@ -22,7 +22,7 @@ import { vennKontext } from "../visuals/venn.js?v=20261226-legende2";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261226-kopf2";
 import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261226-kopf2";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261226-warmup";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-video";
 
 const TR_BEISPIEL_CACHE = new Map();
 

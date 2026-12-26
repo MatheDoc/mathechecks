@@ -5,7 +5,6 @@
 // Kein Fortschritt, keine XP. Einbindung und Datenschutz: videos/README.md
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-legende";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
-import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261226-warmup";
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
@@ -112,38 +111,28 @@ function renderCard(entry, { vorschauBase }) {
   replay.type = "button";
   ende.append(replay);
 
-  // Fuß: links YouTube, rechts das nächste Modul (ui/modul-abschluss.js). Nach dem Video wird es zum Hauptknopf;
-  // eine eigene Abschlussansicht gibt es nicht.
-  const fuss = el("div", "check-card__fuss");
-  const youtubeLink = el("a", "knopf knopf--still", 'Auf YouTube <span aria-hidden="true">↗</span>');
+  // Kopf wie in allen Modulen; einen Fuß gibt es nicht, weil es nichts zu prüfen oder weiterzublättern gibt
+  const kopf = el("div", "check-card__header", '<span class="check-card__stand">Erklärvideo</span>');
+  const youtubeLink = el("a", "vid-extern", 'Auf YouTube <span aria-hidden="true">↗</span>');
   youtubeLink.href = `https://www.youtube.com/shorts/${entry.video}`;
   youtubeLink.target = "_blank";
   youtubeLink.rel = "noopener";
-  fuss.append(youtubeLink, el("span", "check-card__fuss-status"));
-  let weiter = null;
-  if (entry.check) {
-    empfehlungFuer("video", entry.check).then((empfehlung) => {
-      if (!empfehlung?.href) return;
-      weiter = el("a", "knopf", `${escapeHtml(empfehlung.label)} <span aria-hidden="true">→</span>`);
-      weiter.href = empfehlung.href;
-      weiter.classList.toggle("knopf--haupt", ended);
-      fuss.append(weiter);
-    });
-  }
+  const aktionen = el("div", "check-card__header-actions");
+  aktionen.append(youtubeLink);
+  kopf.append(aktionen);
 
   frame.append(host, poster, ende, status);
 
   body.appendChild(frame);
-  card.append(body, fuss);
+  card.append(kopf, body);
   section.appendChild(card);
 
   const showEnd = (visible) => {
     ended = visible;
     ende.hidden = !visible;
-    if (visible) weiter?.classList.add("knopf--haupt");
   };
 
-  // Beim Start rückt die Karte so weit hoch, dass Video und Fuß ganz zu sehen sind (Handy, halber Bildschirm).
+  // Beim Start rückt die Karte so weit hoch, dass das Video ganz zu sehen ist (Handy, halber Bildschirm).
   // Passt nicht beides auf den Schirm, zählt die Oberkante des Videos.
   function insBild() {
     const seite = section.closest(".mitte");
@@ -249,7 +238,6 @@ function buildEntries(checks) {
       const checkId = String(check.check_id || "");
       return {
         check_id: checkId,
-        check,
         video,
         nummer,
         titel: String(check.Schlagwort || "").trim(),
