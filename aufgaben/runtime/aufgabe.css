@@ -52,6 +52,17 @@
     margin: .25em 0;
 }
 
+/* Lange Formeln im Satz: Der Text scrollt für sich, nicht die Karte */
+.check-card__runtime-task :is(.intro, .frage) {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Unsichtbare Vorlesefassung der Formeln: sonst zählt ihre Breite mit */
+.check-card__runtime-task mjx-assistive-mml {
+    width: 1px !important;
+}
+
 /* Breite Formeln scrollen für sich */
 .check-card__runtime-task mjx-container[display="true"] {
     display: block;

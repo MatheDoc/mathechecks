@@ -1,5 +1,5 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261226-aufgabe";
-import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261226-aufgabe";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261226-feld";
+import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261226-feld";
 import { renderVisual } from "./task-visuals.js?v=20261223-tabellen";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";

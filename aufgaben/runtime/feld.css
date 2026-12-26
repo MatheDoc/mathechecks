@@ -34,6 +34,7 @@
 
 :is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input),
 .auswahl--klapp,
+.auswahl__mass,
 .auswahl__option {
     box-sizing: border-box;
     max-width: 100%;
@@ -88,7 +89,31 @@
     outline-offset: 1px;
 }
 
+.auswahl-platz {
+    display: inline-grid;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.auswahl-platz > * {
+    grid-area: 1 / 1;
+}
+
+.auswahl-platz > .answer-field-group {
+    display: flex;
+    align-self: start;
+}
+
+.auswahl__mass {
+    visibility: hidden;
+}
+
 .auswahl--klapp {
+    justify-content: space-between;
+    width: 100%;
+}
+
+:is(.auswahl--klapp, .auswahl__mass) {
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -98,7 +123,8 @@
     cursor: pointer;
 }
 
-.auswahl--klapp > i {
+.auswahl--klapp > i,
+.auswahl__mass > i {
     flex: none;
     color: var(--accent);
     font-size: .8em;
@@ -106,26 +132,21 @@
 
 .auswahl__texte {
     display: grid;
-    align-items: center;
-    min-width: 0;
-    overflow-wrap: anywhere;
 }
 
 .auswahl__texte > * {
     grid-area: 1 / 1;
-    visibility: hidden;
 }
 
-.auswahl__texte > .ist-gewaehlt {
-    visibility: visible;
-}
-
-.auswahl__texte > :not(.auswahl__leer) {
+:is(.auswahl__text, .auswahl__texte) {
+    min-width: 0;
     font-weight: 600;
+    overflow-wrap: anywhere;
 }
 
-.auswahl__leer {
+.auswahl__text.ist-leer {
     color: var(--text-dim);
+    font-weight: 400;
 }
 
 .auswahl--offen {

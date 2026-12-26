@@ -4,8 +4,8 @@
 // Der Inhalt entscheidet über die Form (docs/design-entwurf/entscheidungen.md):
 //   genau zwei kurze Möglichkeiten   stehen offen da und sind direkt anklickbar (.auswahl--offen)
 //   alles andere                     Feld zum Aufklappen (.auswahl--klapp)
-// Das Feld ist von Anfang an so groß wie seine längste Möglichkeit, und die Liste liegt über der Seite:
-// Wählen verschiebt nichts.
+// Der Platz für die längste Möglichkeit ist von Anfang an frei, und die Liste liegt über der Seite: Wählen
+// verschiebt nichts.
 
 const KURZ = 20;
 const RAND = 12;
@@ -45,28 +45,41 @@ function baueOffen(select, optionen) {
     return gruppe;
 }
 
-function baueKlapp(select, optionen) {
-    const feld = knopf("auswahl auswahl--klapp");
-    feld.setAttribute("aria-haspopup", "listbox");
-    feld.setAttribute("aria-expanded", "false");
-    // Alle Möglichkeiten liegen übereinander, sichtbar ist nur die gewählte
+function pfeil() {
+    const node = document.createElement("i");
+    node.className = "fa-solid fa-chevron-down";
+    node.setAttribute("aria-hidden", "true");
+    return node;
+}
+
+// Unsichtbares Maß unter dem Klappfeld: Alle Möglichkeiten liegen übereinander und halten Breite und Höhe der
+// größten frei. Das Feld selbst ist leer einzeilig wie jedes andere und wächst beim Wählen in diesen Platz.
+function baueMass(gruppe, optionen) {
+    const mass = document.createElement("span");
+    mass.className = "auswahl__mass";
+    mass.setAttribute("aria-hidden", "true");
     const texte = document.createElement("span");
     texte.className = "auswahl__texte";
-    const leer = document.createElement("span");
-    leer.className = "auswahl__leer";
-    leer.dataset.wert = "";
-    leer.textContent = "Auswählen";
-    texte.appendChild(leer);
-    optionen.forEach((option) => {
+    [{ value: "", textContent: "Auswählen", dataset: {} }, ...optionen].forEach((option) => {
         const text = document.createElement("span");
         text.dataset.wert = option.value;
         text.textContent = latexVon(option);
         texte.appendChild(text);
     });
-    const pfeil = document.createElement("i");
-    pfeil.className = "fa-solid fa-chevron-down";
-    pfeil.setAttribute("aria-hidden", "true");
-    feld.append(texte, pfeil);
+    mass.append(texte, pfeil());
+    const platz = document.createElement("span");
+    platz.className = "auswahl-platz";
+    gruppe.before(platz);
+    platz.append(mass, gruppe);
+}
+
+function baueKlapp(select) {
+    const feld = knopf("auswahl auswahl--klapp");
+    feld.setAttribute("aria-haspopup", "listbox");
+    feld.setAttribute("aria-expanded", "false");
+    const text = document.createElement("span");
+    text.className = "auswahl__text";
+    feld.append(text, pfeil());
     feld.addEventListener("click", () => oeffneListe(select, feld));
     feld.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
@@ -75,6 +88,8 @@ function baueKlapp(select, optionen) {
     });
     return feld;
 }
+
+const moeglichkeiten = (select) => select?.closest(".auswahl-platz")?.querySelectorAll(".auswahl__texte > [data-wert]") || [];
 
 let schliesse = null;
 
@@ -87,7 +102,7 @@ function oeffneListe(select, feld) {
     liste.className = "auswahl-liste";
     liste.setAttribute("role", "listbox");
     liste.setAttribute("aria-label", "Antwort wählen");
-    const eintraege = [...feld.querySelectorAll(".auswahl__texte > :not(.auswahl__leer)")].map((text) => {
+    const eintraege = [...moeglichkeiten(select)].filter((text) => text.dataset.wert).map((text) => {
         const node = knopf("auswahl-liste__option");
         node.tabIndex = -1;
         node.setAttribute("role", "option");
@@ -165,9 +180,9 @@ export function zeigeAuswahl(select, { loesung = null } = {}) {
     if (!auswahl) return;
     if (auswahl.matches(".auswahl--klapp")) {
         auswahl.disabled = select.disabled;
-        auswahl.querySelectorAll("[data-wert]").forEach((node) => {
-            node.classList.toggle("ist-gewaehlt", node.dataset.wert === select.value);
-        });
+        const text = auswahl.querySelector(".auswahl__text");
+        text.replaceChildren(...textDerMoeglichkeit(select, select.value));
+        text.classList.toggle("ist-leer", select.value === "");
         return;
     }
     auswahl.querySelectorAll("[data-wert]").forEach((node) => {
@@ -182,8 +197,7 @@ export const istOffeneAuswahl = (select) =>
 
 /** Gesetzter Text (samt Formeln) einer Möglichkeit im Klappfeld, für das Lösungsschild. */
 export function textDerMoeglichkeit(select, wert) {
-    const texte = select?.closest(".answer-field-group")?.querySelectorAll(".auswahl__texte > [data-wert]") || [];
-    const text = [...texte].find((node) => node.dataset.wert === wert);
+    const text = [...moeglichkeiten(select)].find((node) => node.dataset.wert === wert);
     return text ? [...text.cloneNode(true).childNodes] : null;
 }
 
@@ -193,7 +207,7 @@ export function baueAuswahlen(root) {
         const optionen = [...select.options].filter((option) => option.value !== "");
         const offen = optionen.length === 2 && optionen.every((option) => sichtlaenge(latexVon(option)) <= KURZ);
         select.hidden = true;
-        select.after(offen ? baueOffen(select, optionen) : baueKlapp(select, optionen));
+        select.after(offen ? baueOffen(select, optionen) : baueKlapp(select));
         const gruppe = select.closest(".answer-field-group");
         gruppe?.classList.add("answer-field-group--auswahl");
 
@@ -207,6 +221,7 @@ export function baueAuswahlen(root) {
             && optionen.every((option) => sichtlaenge(latexVon(option)) <= 28)) {
             zeile.classList.add("qa-item--neben");
         }
+        if (gruppe && !offen) baueMass(gruppe, optionen);
         zeigeAuswahl(select);
     });
 }
