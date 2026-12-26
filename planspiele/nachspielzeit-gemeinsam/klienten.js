@@ -18,8 +18,14 @@ const Klienten = (() => {
     { key: 'fitness', name: 'Das Fitnessstudio', unter: euro('Bo, früher Boxer · Kredit rund 300 000 €'), text: 'Zwölf Runden waren nie ein Problem. Ein Kredit hat ein paar Runden mehr.', wer: 'bo', person: 'Bo', laden: 'ein Fitnessstudio', der: 'das Fitnessstudio', ding: 'die Laufbänder' },
     { key: 'hotel', name: 'Das Hotel', unter: euro('Viktor, früher Rockstar · Kredit rund 3 000 000 €'), text: 'Hat auf Tour so manches Hotelzimmer zerlegt. Jetzt kauft er lieber gleich das ganze Haus.', wer: 'viktor', person: 'Viktor', laden: 'ein Hotel', der: 'das Hotel', ding: 'den Aufzug' },
   ];
+  /* Stufe Abpfiff: die Karriere läuft noch, für danach soll etwas da sein. zahlt: woher das Geld kommt; danach: was dann geplant ist */
+  const ABPFIFF = [
+    { key: 'mila', name: 'Mila', unter: euro('Turnerin · Ziel rund 150 000 €'), text: 'Landet seit Jahren auf einem Balken, der zehn Zentimeter breit ist. Auf dem Konto darf es etwas mehr Spielraum sein.' },
+    { key: 'rudi', name: 'Rudi', unter: euro('Schlagersänger · Ziel rund 550 000 €'), text: 'Singt seit Jahren vom ewigen Sommer. Für die Zeit danach ist noch nichts zurückgelegt.' },
+    { key: 'henk', name: 'Henk', unter: euro('Torwart · Ziel rund 2 000 000 €'), text: 'Hat fast alles gehalten. Nur das Geld ist immer durchgerutscht.' },
+  ];
   const jahre = n => `${zahl(n)}${NB}${n === 1 ? 'Jahr' : 'Jahre'}`, jahren = n => `${zahl(n)}${NB}${n === 1 ? 'Jahr' : 'Jahren'}`;
   /* p in Prozent (3.25): im Text und als Zinsfaktor in Formeln */
   const kurz = (x, n) => { const t = zahl(x, n); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; }, pz = p => kurz(p, 2) + NB + '%', fak = p => +(1 + p / 100).toFixed(10), qt = p => tz(fak(p));
-  return { ANPFIFF, LEBEN, jahre, jahren, pz, fak, qt, kurz };
+  return { ANPFIFF, ABPFIFF, LEBEN, jahre, jahren, pz, fak, qt, kurz };
 })();

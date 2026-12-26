@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit: Solange es läuft</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/abpfiff.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
+<script src="../../nachspielzeit-gemeinsam/lauf.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Laeuft, { eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { LEUTE, tribuene, morgenbild } = NachBilder, F = K.farben(), { text, strecke, legende } = NachLauf, d0 = x => eur(Math.round(x), 0);
+  const EIGEN = 'rgba(178,222,226,.72)';
+
+  /* warum die Karriere früher oder später endet */
+  const GRUND = {
+    mila: { frueher: 'Mein Trainer hört auf, und ohne ihn turne ich nicht weiter.', spaeter: 'Der Balken und ich haben uns wieder vertragen. Ich turne weiter!' },
+    rudi: { frueher: 'Meine Stimme will früher in Rente als ich.', spaeter: 'Mein alter Hit läuft plötzlich auf jeder Hochzeit. Ich mache weiter!' },
+    henk: { frueher: 'Der Verein hat einen Jüngeren gefunden. Der kann sogar mit dem Fuß.', spaeter: 'Der Neue lässt alles durch. Ich soll doch noch bleiben!' },
+  };
+
+  /* ================= Links Sparplan mit Ratenleiste, rechts Formelblatt und Taschenrechner ================= */
+  const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
+  function links(s) {
+    const { wer, vor } = s, zwei = K.ab(4), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    const plan = zwei ? [['Ziel war', `${eur(s.S)}`], ['Vereinbart im Jahr', eur(s.R)], ['Karriereende', `nach ${jahren(s.m)}`], ['', `vorher ${s.n}`]] : [['Ziel', eur(s.S)], ['Karriereende', `nach ${jahren(s.n)}`], [`${wer.name}s Idee, im Jahr`, eur(s.E)]];
+    return `<div class="panel eng"><h3>Sparplan für ${wer.name}</h3>${dl(plan)}<p class="zahltag">Gezahlt wird immer <b>${P.wann(s)}</b>.</p>${Zeitstrahl.raten({ n: zwei ? s.m : s.n, vor })}</div>
+      <div class="panel eng"><h3>Bei der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)]])}<p class="small dim" style="margin-top:4px">Zinsen gibt es zu Silvester. Vereinfacht: ohne Steuern.</p></div>${notiz}`;
+  }
+  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true })}</div>`;
+
+  const meldung = (was, s) => { const { wer } = s;
+    return was === 0 ? ['chefin', `${wer.name} will in ${jahren(s.n)} aufhören. Dann sollen <b>${eur(s.S)}</b> auf dem Konto sein, heute sind es null. Solange es läuft, geht jedes Jahr <b>${P.wann(s)}</b> derselbe Betrag aufs Konto. ${s.vor ? 'Heute ist Neujahr, also geht es sofort los.' : 'Heute ist Neujahr, die erste Zahlung kommt also in einem Jahr.'}`]
+      : was === 'rate' ? ['ralle', `Kinderspiel! ${eur(s.S)} in ${jahren(s.n)}, also teilst du durch ${s.n}. Macht <b>${eur(P.cent(s.S / s.n))}</b> im Jahr. Dafür brauche ich nicht mal ein Bierdeckelchen.`]
+      : was === 4 ? [wer.key, `${eur(s.R)} im Jahr, so ist es abgemacht. Aber es gibt Neuigkeiten: ${GRUND[wer.key][s.ende]} Schluss ist schon jetzt absehbar: nach <b>${jahren(s.m)}</b> statt nach ${s.n}.`.replace(' Schluss ist schon jetzt absehbar: nach', ' Schluss ist jetzt nach')]
+      : was === 'summe' ? ['ralle', `${jahre(s.m)} mal ${eur(s.R)}, das sind <b>${eur(s.m * s.R)}</b>. So viel ist dann da. Was du einzahlst, das hast du, alte Familienregel.`] : null; };
+
+  /* ================= Lauf: Jede Zahlung ist eine eigene Säule und wächst für sich weiter. Rechts liegen alle zusammen auf dem Konto. ================= */
+  function lauf(s, e, { r, n, linie, linienText, zaehler4, bericht, titel, warten }) {
+    const { q, vor } = s, erste = vor ? 0 : 1, oben = r * q ** (n - erste), voll = r * P.faktor(q, n, vor), max = Math.max(voll, linie), gut = e.stufe === 'gut', deckel = 1.7 * Math.min(voll, linie), topf = Math.min(max, deckel) * 1.04;
+    return { zaehler: ['Jahr', 'Eingezahlt', 'Zinsen', 'Auf dem Konto'], warten, hoehe: 228, dauer: 7, titel, bericht, male(u, x, W, H) {
+      const t = n * anteil(u, .03, .9), aus = u >= 1, l = 8, re = W - 330, un = H - 26, h = un - 30, w = (re - l) / (n + 1), j = Math.floor(t + 1e-9);
+      x.clearRect(0, 0, W, H); text(x, 'Jede Zahlung wächst für sich', l, 15, F.dim, '600 14px system-ui'); strecke(x, l, un, re, un, 'rgba(220,238,240,.45)', 1.5);
+      let ein = 0, stand = 0;
+      for (let i = 0; i <= n; i++) {
+        const X = l + i * w + w * .14, b = w * .72, gibt = i >= erste && i < erste + n; text(x, i ? String(i) : 'heute', X + b / 2, H - 8, i <= t ? F.text : F.dim, `${i <= t ? 600 : 400} 13px system-ui`, 'center'); if (!gibt) continue;
+        if (i > t + 1e-9) { x.fillStyle = 'rgba(220,238,240,.09)'; x.fillRect(X, un - 4, b, 4); continue; }
+        /* Zinsen kommen am Jahresende, gezeichnet wird dazwischen stetig */
+        const v = r * q ** (t - i), a = h * .96 * r / oben, z = h * .96 * (v - r) / oben; ein += r; stand += v; x.fillStyle = EIGEN; x.fillRect(X, un - a, b, a); x.fillStyle = F.akzent; x.fillRect(X, un - a - z, b, z);
+      }
+      /* Konto rechts */
+      const X = W - 292, b = 92, Y = v => Math.min(1.02, v / topf) * h, f = aus ? gut ? F.gain : F.loss : F.text; strecke(x, X - 14, un, X + b + 14, un, 'rgba(220,238,240,.45)', 1.5); x.fillStyle = EIGEN; x.fillRect(X, un - Y(ein), b, Y(ein)); x.fillStyle = F.akzent; x.fillRect(X, un - Y(stand), b, Math.max(0, Y(stand) - Y(ein)));
+      const y = un - Y(linie); strecke(x, X - 14, y, X + b + 14, y, f, 2.5, [9, 6]); text(x, 'Konto', X + b / 2, H - 8, F.text, '600 13px system-ui', 'center'); text(x, linienText, X + b + 22, Math.max(28, y + 5), f, '600 14px system-ui'); text(x, d0(linie), X + b + 22, Math.max(28, y + 5) + 19, f, '600 14px system-ui');
+      legende(x, X + b + 22, un - 26, [[F.akzent, 'Zinsen'], [EIGEN, 'eingezahlt']]);
+      const gj = r * P.faktor(q, j, vor) + (vor && j < n ? r : 0), ej = r * Math.min(n, vor ? j + 1 : j); set('z1', `${j} von ${n}`); set('z2', d0(aus ? n * r : ej)); set('z3', d0(aus ? voll - n * r : gj - ej)); set('z4', d0(aus ? voll : gj), aus ? gut ? 'gain' : 'loss' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const rate = {
+    id: 'rate', werte: (s, [x]) => P.werteRate(s, x), lauf: (s, e) => lauf(s, e, { r: e.x, n: s.n, linie: s.S, linienText: 'Ziel', bericht: P.berichtRate(s, e), titel: 'Am Karriereende', warten: 'Jahr für Jahr kommt eine Zahlung dazu. Reicht es am Ende?' }),
+    stelle: s => ({ rede: ['chefin', `Jetzt legen wir den Betrag fest. ${s.wer.name} zahlt ihn ${jahre(s.n)} lang immer ${P.wann(s)}. Die Bank gibt ${pz(s.p)} Zinsen im Jahr.`],
+      auftrag: 'Wie viel soll jedes Jahr aufs Konto?', ziel: `Ziel: Am Ende von Jahr ${s.n} sind genau ${eur(s.S)} da.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.S ? 'Damit wäre das Ziel schon mit einer Zahlung erreicht. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Sparplan: ${eur(x)} im Jahr`, beste: s => P.cent(s.r1), schlecht: s => P.cent(s.S / s.n),
+  };
+  const summe = {
+    id: 'summe', werte: (s, [x]) => P.werteSumme(s, x), lauf: (s, e) => lauf(s, e, { r: s.R, n: s.m, linie: e.x, linienText: 'zugesagt', bericht: P.berichtSumme(s, e), titel: 'Schlusspfiff', warten: 'Letzte Jahre, letzte Zahlungen. Stimmt deine Zusage?' }),
+    stelle: s => ({ rede: ['chefin', `${s.wer.name} zahlt also ${jahre(s.m)} lang immer ${P.wann(s)} ${eur(s.R)} ein, bei ${pz(s.p)} Zinsen. Danach muss die Planung stehen. Dafür brauchen wir von dir eine Zahl, auf die Verlass ist.`],
+      auftrag: `Welche Summe sagst du ${s.wer.name} zu?`, ziel: `Ziel: genau der Betrag, der am Ende von Jahr ${s.m} auf dem Konto ist.`, einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 20 * s.S ? 'So viel kommt nie zusammen. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Zusage nach ${jahren(s.m)}: ${eur(x)}`, beste: s => P.cent(s.soll), schlecht: s => s.m * s.R,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('laeuft'), logik: P, auswahl: P.KLIENTEN, ablauf: [0, 1, 2, 3, rate, 4, 5, 6, summe],
+    texte: {
+      teil: s => s.wer.name,
+      start: { titel: 'Wer denkt an später?', text: 'Noch läuft die Karriere, noch kommt jedes Jahr Geld. Such dir jemanden aus und finde heraus, wie viel davon aufs Konto muss, damit es danach reicht.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
+      tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
+    },
+    leute: LEUTE, neu: () => ({ ...Formelblatt.neu('endwertNach', 'endwertVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    pruefeAntwort: () => '',
+    wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
+    bilanz(s) {
+      const [a, b] = P.KLIENTEN.filter(m => m !== s.wer);
+      return { titel: `Solange es läuft, ${s.wer.name}`, name: s.wer.name, knopf: 'Jemand anderen wählen', saetze: [`${a.name} und ${b.name} haben andere Ziele. Und beim nächsten Mal wird vielleicht ${s.vor ? 'zu Silvester' : 'zu Neujahr'} gezahlt.`], bild: (x, W, H) => { const f = Math.min(W / 230, H / 140); x.save(); x.scale(f, f); morgenbild(x, W / f, H / f, s.wer.key); x.restore(); } };
+    },
+  });
+})();
+</script>
+</body>
+</html>

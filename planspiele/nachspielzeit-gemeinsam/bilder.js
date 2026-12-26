@@ -154,6 +154,24 @@ const NachBilder = (() => {
     c.restore();
   }
 
+  /* Auswahlkarten der Stufe 2: Ding des Berufs im Morgenlicht */
+  function morgenbild(c, W, H, key) {
+    c.save(); morgen(c, W, H); for (let r = 0; r < 2; r++) for (let i = -1; i * 34 < W; i++) sitz(c, i * 34 + (r % 2) * 16, 30 + r * 30, 25, '#5d9a98'); c.fillStyle = 'rgba(190,215,216,.35)'; c.fillRect(0, 0, W, H); flaeche(c, '#24474f', 0, H - 18, W, 18); const x = W / 2, y = H - 18;
+    if (key === 'mila') { /* Stufenbarren mit Medaille */
+      c.lineCap = 'round'; c.strokeStyle = '#16343c'; c.lineWidth = 6; [[-92, .5], [-34, .5], [26, .82], [92, .82]].forEach(([d, h]) => { zug(c, [x + d, y], [x + d, y - H * h]); c.stroke(); }); c.strokeStyle = '#ffe6c8'; c.lineWidth = 7; zug(c, [x - 98, y - H * .5], [x - 28, y - H * .5]); c.stroke(); zug(c, [x + 20, y - H * .82], [x + 98, y - H * .82]); c.stroke();
+      c.strokeStyle = '#d9574a'; c.lineWidth = 7; zug(c, [x + 48, y - H * .82], [x + 60, y - H * .42], [x + 72, y - H * .82]); c.stroke(); kreis(c, x + 60, y - H * .34, 17); voll(c, '#ffcf7a'); kreis(c, x + 60, y - H * .34, 12); voll(c, '#f0b04a'); c.fillStyle = '#5a3410'; c.font = '800 16px system-ui'; c.textAlign = 'center'; c.fillText('1', x + 60, y - H * .34 + 6); kasten(c, x - 112, y - 9, 224, 9, 3); voll(c, '#2f7f86'); }
+    else if (key === 'rudi') { /* Mikrofon, Herzen und Rose */
+      const herz = (X, Y, r, f) => { c.beginPath(); c.moveTo(X, Y + r); c.bezierCurveTo(X - r * 1.9, Y - r * .3, X - r * .9, Y - r * 1.5, X, Y - r * .45); c.bezierCurveTo(X + r * .9, Y - r * 1.5, X + r * 1.9, Y - r * .3, X, Y + r); voll(c, f); };
+      [[-92, .62, 15], [-58, .36, 10], [62, .42, 12], [98, .66, 17], [-116, .3, 8], [118, .28, 9]].forEach(([d, h, r], i) => herz(x + d, H * h, r, i % 2 ? '#ff9d92' : '#e2556a')); mikro(c, x, y + 4, H * .84); c.strokeStyle = '#2f7a52'; c.lineWidth = 4; c.beginPath(); c.moveTo(x - 46, y - 4); c.quadraticCurveTo(x - 8, y - 16, x + 34, y - 8); c.stroke(); kreis(c, x + 42, y - 9, 10); voll(c, '#d43a52'); c.strokeStyle = '#8f1f35'; c.lineWidth = 1.6; c.beginPath(); c.arc(x + 42, y - 9, 5.5, 0, 4.6); c.stroke(); }
+    else { /* Handschuhe vor dem Tornetz */
+      c.strokeStyle = '#f7fbfa'; c.lineWidth = 5; c.strokeRect(x - 110, H * .16, 220, y - H * .16 + 3); c.lineWidth = 1; c.globalAlpha = .5; for (let i = 1; i < 18; i++) { zug(c, [x - 110 + i * 12.2, H * .16], [x - 110 + i * 12.2, y]); c.stroke(); } for (let i = 1; i < 9; i++) { const Y = H * .16 + i * (y - H * .16) / 9; zug(c, [x - 110, Y], [x + 110, Y]); c.stroke(); } c.globalAlpha = 1;
+      const hs = s => { c.save(); c.translate(x + s * 40, y - 4); c.scale(s * H / 150, H / 150); c.rotate(.1); c.fillStyle = '#e2664a'; [[-23, 40, 0], [-11, 48, 0], [1, 47, 0], [13, 39, 0]].forEach(([X, h]) => { kasten(c, X, -46 - h, 11, h + 12, 5.5); c.fill(); }); c.save(); c.translate(-24, -34); c.rotate(-.65); kasten(c, -6, -32, 12, 38, 6); c.fill(); c.restore(); kasten(c, -25, -58, 50, 42, 10); c.fill(); kasten(c, -17, -51, 34, 26, 7); voll(c, '#f7fbfa'); kasten(c, -23, -18, 46, 16, 4); voll(c, '#16343c'); c.restore(); }; hs(-1); hs(1); }
+    c.restore();
+  }
+  /* Kulisse während der Kapitel der Stufe 2 */
+  const SPRUCH2 = 'DANKE FÜR DIE SCHÖNE ZEIT   +++   JEDES JAHR EIN BISSCHEN   +++   BITTE DIE SITZE HOCHKLAPPEN   +++   ';
+  function tribuene(c, W, H, t) { abpfiff(c, W, H, t); bande(c, 0, H - 18, W, 18, SPRUCH2, t); }
+
   /* Auswahlkarten der Stufe 3: der Laden bei Tag */
   function geschaeft(c, W, H, key) { c.save(); tag(c, W, H); c.fillStyle = 'rgba(255,255,255,.5)'; [[.1, 34, 16], [.16, 28, 21], [.22, 35, 14], [.82, 44, 14], [.88, 37, 20], [.94, 45, 13]].forEach(([q, y, r]) => { kreis(c, W * q, y, r); c.fill(); }); c.save(); c.translate(W / 2, H - 14); ZIEL[key](c, (H - 24) / .64); c.restore(); c.restore(); }
   /* Kulisse während der Kapitel der Stufe 3: die Straße vor dem Laden am Vormittag, unten fährt der Lieferroller vorbei */
@@ -177,9 +195,12 @@ const NachBilder = (() => {
     ralle: { haut: '#e3a881', haar: '#4a3426', kleid: '#c9652e', gesicht: 'rund', alt: true, frisur: 'kranz', bart: 'schnurr', tracht: 'hemd' },
     praktikantin: { haut: '#6f452e', haar: '#1a1210', kleid: '#e6b04a', weich: true, frisur: 'locken', brille: '#e8503f', tracht: 'bluse' },
     mutter: { haut: '#ddab84', haar: '#7a3f2c', kleid: '#6f5a94', weich: true, alt: true, frisur: 'welle', tracht: 'bluse', schmuck: 'perlen' },
+    mila: { haut: '#f0c9a6', haar: '#5a3422', kleid: '#c2445a', weich: true, frisur: 'dutt', tracht: 'uniform', besatz: '#ffe6c8', augen: '#4f7f6a' },
+    rudi: { haut: '#e8b48c', haar: '#d8b36a', kleid: '#2f7f86', alt: true, frisur: 'scheitel', tracht: 'blazer', augen: '#4a7fa8' },
+    henk: { haut: '#a8714a', haar: '#241812', kleid: '#e2664a', gesicht: 'kantig', frisur: 'kurz', bart: 'stoppeln', tracht: 'uniform', besatz: '#f7fbfa' },
     juna: { haut: '#c98f68', haar: '#2f7f86', kleid: '#ff9a7a', weich: true, frisur: 'bob', tracht: 'latz', schmuck: 'ohrringe', augen: '#3f6b55' },
     bo: { haut: '#6b4530', haar: '#15100d', kleid: '#3f5f94', gesicht: 'kantig', frisur: 'kurz', bart: 'voll', tracht: 'pulli' },
     viktor: { haut: '#e6b795', haar: '#a7a39c', kleid: '#2b2f3a', gesicht: 'kantig', alt: true, frisur: 'lang', bart: 'stoppeln', tracht: 'blazer', augen: '#4f7f94' },
   };
-  return { FARBEN: F, LEUTE, ecke, geschaeft, zimmer, anpfiff, abpfiff, strasse, bande, karte, auftritt, ziel, led };
+  return { FARBEN: F, LEUTE, ecke, geschaeft, zimmer, tribuene, morgenbild, anpfiff, abpfiff, strasse, bande, karte, auftritt, ziel, led };
 })();

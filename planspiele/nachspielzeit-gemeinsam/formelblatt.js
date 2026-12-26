@@ -35,7 +35,11 @@ const Formelblatt = (() => {
     laufzeit: { name: 'Laufzeit', reiter: 'mit <i>T</i><sub>1</sub>', groessen: ['A', 'T1', 'q', 'n'], legende: '<i>A</i> Zahlung im Jahr, <i>T</i><sub>1</sub> erste Tilgung, <i>q</i> Zinsfaktor, <i>n</i> Jahre', start: ['A', ['mal', 'T1', Q]],
       schritte: [['durch', 'T1'], ['durch', Q], ['mal', 'T1'], ['minus', 'T1'], ['wurzel', 'n'], ['log', 'q']] },
   };
-  const NAME = { Kn: '<i>K</i><sub><i>n</i></sub>', K0: '<i>K</i><sub>0</sub>', q: '<i>q</i>', n: '<i>n</i>', A: '<i>A</i>', T1: '<i>T</i><sub>1</sub>' }, SAG = { A: 'A', T1: 'T 1', Kn: 'K n', K0: 'K 0', q: 'q', n: 'n' }, STUFE = { minus: 1, plus: 1, mal: 2, bruch: 3, log: 3, wurzel: 3, hoch: 3 };
+  /* Rentenendwert, Zahlung am Jahresende oder am Jahresanfang. tiefe: so viele Schritte braucht der längste sinnvolle Weg */
+  const RENTE = (R, zaehler, mehr, reiter) => ({ name: 'Rentenendwert', reiter, tiefe: 4 + mehr.length, groessen: [R, 'r', 'q', 'n'], loesbar: [R, 'r', 'n'], legende: `${NAME[R]} Endwert, <i>r</i> Zahlung im Jahr, <i>q</i> Zinsfaktor, <i>n</i> Jahre`, start: [R, ['bruch', ['mal', zaehler, QN1], Q1]],
+    schritte: [['mal', Q1], ['durch', QN1], ['durch', 'r'], ...mehr, ['plus', 1], ['log', 'q']] });
+  const NAME = { Rn: '<i>R</i><sub><i>n</i></sub>', Rv: '<i class="quer">R</i><sub><i>n</i></sub>', r: '<i>r</i>', Kn: '<i>K</i><sub><i>n</i></sub>', K0: '<i>K</i><sub>0</sub>', q: '<i>q</i>', n: '<i>n</i>', A: '<i>A</i>', T1: '<i>T</i><sub>1</sub>' }, SAG = { 1: '1', r: 'r', Rn: 'R n', Rv: 'R n quer', A: 'A', T1: 'T 1', Kn: 'K n', K0: 'K 0', q: 'q', n: 'n' }, STUFE = { minus: 1, plus: 1, mal: 2, bruch: 3, log: 3, wurzel: 3, hoch: 3 };
+  Object.assign(FORMELN, { endwertNach: RENTE('Rn', 'r', [], 'nachschüssig'), endwertVor: RENTE('Rv', ['mal', 'r', 'q'], [['durch', 'q']], 'vorschüssig') });
   /* Wurzelhaken, wächst mit der Höhe dessen, was unter der Wurzel steht */
   const HAKEN = '<svg class="wh" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 14.6L3.2 12.8L6.6 22.8L11.4 .75H12" /></svg>';
   const bogen = d => `<svg viewBox="0 0 6 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" /></svg>`;   /* Klammer, wächst ebenso */
@@ -49,8 +53,8 @@ const Formelblatt = (() => {
   const neu = (...arten) => ({ fb: { art: arten[0], alle: Object.fromEntries(arten.map(a => [a, { weg: [FORMELN[a].start], da: { [frei(FORMELN[a].start)[0]]: FORMELN[a].start } }])) } });
   const st = () => Kapitel.S.fb.alle[Kapitel.S.fb.art], jetzt = () => st().weg[st().weg.length - 1];
   function innen() {
-    const { art, alle } = Kapitel.S.fb, arten = Object.keys(alle); F = FORMELN[art]; const { weg, da } = st(), G = jetzt(), f = frei(G), tief = weg.length > TIEFE;
-    return `<div class="fkopf">${arten.length > 1 ? `<h3>Formel</h3>${arten.map(a => `<button data-act="fart" data-k="${a}" class="reiter ${a === art ? 'an' : ''}" aria-pressed="${a === art}">${FORMELN[a].reiter}</button>`).join('')}` : `<h3>${F.name}</h3>`}<span class="sp"></span>${Object.keys(da).map(v => `<button data-act="fzeige" data-k="${v}" class="${f && f[0] === v ? 'an' : ''}" title="Gemerkte Formel für ${SAG[v]} benutzen">${NAME[v]} =</button>`).join('')}</div>
+    const { art, alle } = Kapitel.S.fb, arten = Object.keys(alle); F = FORMELN[art]; const { weg, da } = st(), G = jetzt(), f = frei(G), tief = weg.length > (F.tiefe || TIEFE);
+    return `<div class="fkopf">${arten.length > 1 ? `${F.tiefe ? '' : '<h3>Formel</h3>'}${arten.map(a => `<button data-act="fart" data-k="${a}" class="reiter ${a === art ? 'an' : ''}" aria-pressed="${a === art}">${FORMELN[a].reiter}</button>`).join('')}` : `<h3>${F.name}</h3>`}<span class="sp"></span>${Object.keys(da).map(v => `<button data-act="fzeige" data-k="${v}" class="${f && f[0] === v ? 'an' : ''}" title="Gemerkte Formel für ${SAG[v]} benutzen">${NAME[v]} =</button>`).join('')}</div>
       <div class="gl" role="math"><span>${zeige(G[0])}<span class="op">=</span>${zeige(G[1])}</span></div>
       ${F.legende ? `<p class="flegende">${F.legende}</p>` : ''}<div class="fschr"><span class="small dim">Umstellen, auf beiden Seiten:</span><span class="fkn">${F.schritte.map((s, i) => `<button data-act="fschritt" data-i="${i}" aria-label="${sag(s)}"${tief ? ' disabled' : ''}>${knopf(s)}</button>`).join('')}<button class="zur" data-act="fzurueck"${weg.length < 2 ? ' disabled' : ''} aria-label="Schritt zurück" title="Schritt zurück">↶</button></span></div>
       <div class="fein">${F.groessen.map(v => `<label><span class="gr">${NAME[v]} =</span>${Kapitel.rechenfeld('f' + v, `aria-label="Wert für ${SAG[v]}"`)}</label>`).join('')}</div><div class="faus" id="faus" role="status"></div>`;
@@ -72,7 +76,7 @@ const Formelblatt = (() => {
   function passe() { const k = document.querySelector('#fblatt .gl'), g = k && k.firstElementChild; if (!g) return; g.style.fontSize = ''; const f = Math.min((k.clientWidth - 14) / g.offsetWidth, (k.clientHeight - 8) / g.offsetHeight); if (f < 1) g.style.fontSize = Math.max(.4, f * .97) + 'em'; }
   function rechner() {
     const a = document.getElementById('faus'); if (!a) return; passe(); const e = ergebnis(jetzt(), Object.fromEntries(F.groessen.map(v => [v, lies(v)])));
-    a.innerHTML = e.t ? `<span class="small dim">${st().weg.length > TIEFE ? 'So wird es nicht einfacher. Geh Schritte zurück.' : e.t}</span>` : `<span class="ferg">${NAME[e.v]} = ${schreib(e.w)}</span><span class="sp"></span>${document.getElementById('ein-0') ? knopfZiel('ein-0', 'Antwort', e.w) : ''}${knopfZiel('r-t', 'Rechner', e.w)}`;
+    a.innerHTML = e.t ? `<span class="small dim">${st().weg.length > (F.tiefe || TIEFE) && !frei(jetzt()) ? 'So wird es nicht einfacher. Geh Schritte zurück.' : e.t}</span>` : `<span class="ferg">${NAME[e.v]} = ${schreib(e.w)}</span><span class="sp"></span>${document.getElementById('ein-0') ? knopfZiel('ein-0', 'Antwort', e.w) : ''}${knopfZiel('r-t', 'Rechner', e.w)}`;
   }
   const knopfZiel = (id, name, w) => `<button class="hin" data-act="fwert" data-ziel="${id}" data-v="${w}" title="Ergebnis übernehmen: ${name}">→ ${name}</button>`;
   const merk = () => { const f = frei(jetzt()); if (f && !st().da[f[0]]) st().da[f[0]] = f; };

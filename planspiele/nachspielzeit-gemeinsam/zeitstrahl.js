@@ -15,7 +15,16 @@ const Zeitstrahl = (() => {
   }
   /* o: n letztes Jahr, zahlungen [{ j, w }], w null heißt unbekannt */
   const karte = o => { O = o; return `<div class="zst" id="zst">${innen()}</div>`; };
+  /* Ratenleiste: n gleiche Zahlungen, vor: am Jahresanfang (Jahr 0 bis n − 1), sonst am Jahresende (Jahr 1 bis n). Antippen zeigt, wie lange eine Zahlung bis zum Ende liegt.
+     Auch sie rechnet nichts. Gewählte Zahlung in Kapitel.S.rate. */
+  let L = null;
+  function leiste() {
+    const { n, vor } = L, r = Kapitel.S.rate, da = r != null && r >= (vor ? 0 : 1) && r <= (vor ? n - 1 : n), x = j => (j + .5) * 100 / (n + 1), d = n - r;
+    return `<div class="rl-j">${Array.from({ length: n + 1 }, (_, j) => { const z = vor ? j < n : j > 0; return z ? `<button data-act="rate" data-j="${j}" class="${da && j === r ? 'an' : ''}" aria-pressed="${da && j === r}" aria-label="Zahlung in Jahr ${j}"><i></i>${j}</button>` : `<span><i></i>${j}</span>`; }).join('')}</div>
+      <div class="zst-un">${da ? `${d ? `<svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M${x(r)} 0Q${(x(r) + x(n)) / 2} 38 ${x(n)} 2" /></svg><b style="left:${x(n)}%"></b>` : ''}<div class="zst-w"><span style="right:0">${d ? `liegt noch ${Klienten.jahre(d)} bis zum Ende` : 'kommt erst ganz am Ende'}</span></div>` : '<p class="small dim">0 ist heute, jeder Punkt eine Zahlung. Tippe einen an und sieh, wie lange er liegt.</p>'}</div>`;
+  }
+  const raten = o => { L = o; return `<div class="zst" id="rl">${leiste()}</div>`; };
   const einsetzen = b => { const f = document.getElementById('r-t'); if (!f) return; const t = b.dataset.v.replace('.', ','), a = f.selectionStart; Kapitel.setzeFeld(f, f.value.slice(0, a) + t + f.value.slice(f.selectionEnd), a + t.length); };
-  const aktionen = { stichtag: b => { const S = Kapitel.S, j = +b.dataset.j; S.stichtag = S.stichtag === j ? null : j; document.getElementById('zst').innerHTML = innen(); document.querySelector(`#zst [data-j="${j}"]`).focus({ preventScroll: true }); }, zstwert: einsetzen };
-  return { karte, aktionen };
+  const aktionen = { rate: b => { const S = Kapitel.S, j = +b.dataset.j; S.rate = S.rate === j ? null : j; document.getElementById('rl').innerHTML = leiste(); document.querySelector(`#rl [data-j="${j}"]`).focus({ preventScroll: true }); }, stichtag: b => { const S = Kapitel.S, j = +b.dataset.j; S.stichtag = S.stichtag === j ? null : j; document.getElementById('zst').innerHTML = innen(); document.querySelector(`#zst [data-j="${j}"]`).focus({ preventScroll: true }); }, zstwert: einsetzen };
+  return { karte, raten, aktionen };
 })();

@@ -2,6 +2,7 @@
    Jede Folge aus bis zu fünf Umstellungen muss mit echten Werten eine wahre Gleichung bleiben, und jede Größe muss sich freistellen lassen. */
 const F = new Function('module', Deno.readTextFileSync(new URL('./formelblatt.js', import.meta.url)) + '\nreturn module.exports;')({}), nah = (a, b) => Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
 const WERTE = { annuitaet: [[300000, 1.05, 15], [60000, 1.0425, 9]].map(([K0, q, n]) => ({ K0, q, n, A: K0 * q ** n * (q - 1) / (q ** n - 1) })), laufzeit: [[13900, 1.05, 15], [2000, 1.0425, 7.3]].map(([T1, q, n]) => ({ T1, q, n, A: T1 * q ** n })),
+  endwertNach: [[12000, 1.04, 10], [2500, 1.0325, 7.4]].map(([r, q, n]) => ({ r, q, n, Rn: r * (q ** n - 1) / (q - 1) })), endwertVor: [[12000, 1.04, 10], [2500, 1.0325, 7.4]].map(([r, q, n]) => ({ r, q, n, Rv: r * q * (q ** n - 1) / (q - 1) })),
   zinseszins: [3000, 1.03, 6, 140276, 1.0425, 13].reduce((L, _, i, W) => i % 3 ? L : [...L, { K0: W[i], q: W[i + 1], n: W[i + 2], Kn: W[i] * W[i + 1] ** W[i + 2] }], []) };
 let fehler = 0; for (const [name, f] of Object.entries(F.FORMELN)) {
   let n = 0; const kurz = {};

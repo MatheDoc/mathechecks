@@ -6,7 +6,8 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 |---|---|---|
 | Anpfiff | Das Handgeld (`handgeld/`) | gebaut am 2026-12-26, vom Autor gesichtet und überarbeitet am selben Tag |
 | | Zwei Verträge (`vertraege/`) | gebaut am 2026-12-26, vom Autor gesichtet |
-| Abpfiff | Solange es läuft (`laeuft`), Rente mit 34 (`rente34`), Das muss reichen (`reichen`) | angekündigt |
+| Abpfiff | Solange es läuft (`laeuft/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
+| | Rente mit 34 (`rente34`), Das muss reichen (`reichen`) | angekündigt |
 | Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Kaffeeflecken (`kaffee`), Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
 
@@ -17,15 +18,16 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 
 | Datei | Inhalt |
 |---|---|
-| `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Café, Fitnessstudio und Hotel (`LEBEN`), Schreibweisen für Jahre, Prozent, Zinsfaktoren. Ohne Browser nutzbar. |
+| `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Mila, Rudi und Henk (`ABPFIFF`), Café, Fitnessstudio und Hotel (`LEBEN`), Schreibweisen für Jahre, Prozent, Zinsfaktoren. Ohne Browser nutzbar. |
 | `formelblatt.js` | `Formelblatt`: Formeln am Bildschirm umstellen und auswerten. `tu`, `frei` und `wert` sind ohne Browser nutzbar. |
 | `zeitstrahl.js` | `Zeitstrahl`: wann welche Zahlung kommt, siehe unten |
 | `lauf.js` | `NachLauf`: Säulen Jahr für Jahr, Legende, Text und Strecken für die Läufe |
 | `tilgungsplan.js` | `Tilgungsplan`: Plan mit Lücken, siehe unten |
 | `leben.css` | Farben der Stufe „Das zweite Leben“ und Aussehen des Tilgungsplans, nach `nachspielzeit.css` laden |
+| `abpfiff.css` | Farben der Stufe Abpfiff, nach `nachspielzeit.css` laden |
 | `pruefe_formelblatt.js` | Prüfung des Formelblatts (Deno) |
 | `bilder.js` | `NachBilder`: Kulissen der drei Stufen, Kartenbilder aller neun Kapitel, LED-Schrift, Zielbilder, Personen (`LEUTE`) |
-| `nachspielzeit.css` | Farben der Stufe Anpfiff, Aussehen des Formelblatts. Abpfiff braucht noch eigene Farben, nach dieser Datei geladen. |
+| `nachspielzeit.css` | Farben der Stufe Anpfiff, Aussehen von Formelblatt, Zeitstrahl und Ratenleiste. |
 
 ### Formelblatt
 
@@ -38,7 +40,8 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - Beim Schüler bleiben: gegebene und gesuchte Größen, der richtige Zinsfaktor, die Wahl der Schritte. Das Umformen von Hand üben Training und Test.
 - Einbinden: `Formelblatt.karte()` in `rechts`, dazu `rechner: Formelblatt.rechner`, `aktionen: Formelblatt.aktionen` und `neu: () => Formelblatt.neu('zinseszins')`.
 - Mehrere Formeln: `Formelblatt.neu('annuitaet', 'laufzeit')` zeigt oben einen Umschalter („mit $K_0$“, „mit $T_1$“). Welche passt, sagt das Blatt nicht. `loesbar` nennt die Größen, nach denen sich eine Formel hier umstellen lässt; die Annuitätenformel führt zu $A$ und $K_0$, nach $n$ geht es über $A = T_1 \cdot q^n$.
-- Weitere Formeln (Renten) kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.
+- Rentenendwert: `Formelblatt.neu('endwertNach', 'endwertVor')` mit den Umschaltern „nachschüssig“ und „vorschüssig“. Welche Zahlungsweise vorliegt, entscheidet man selbst. Nach $n$ braucht es vier bis fünf Schritte, deshalb hat die Formel eine eigene Grenze (`tiefe`).
+- Weitere Formeln (Rentenbarwert) kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.
 
 ### Tilgungsplan
 
@@ -52,4 +55,5 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - `Zeitstrahl.karte({ n, zahlungen: [{ j, w }] })`: Zahlung `w` in Jahr `j`, `w: null` steht als „?“ da.
 - Ein Tipp auf ein Jahr macht es zum Stichtag. Bögen zeigen dann, wie viele Jahre jede Zahlung vor oder zurück wandert. Der Zeitstrahl rechnet nichts und sagt nicht, welcher Stichtag passt.
 - Beträge antippen setzt sie in den Taschenrechner.
+- **Ratenleiste** für gleiche Zahlungen: `Zeitstrahl.raten({ n, vor })`, ein Punkt je Zahlung, zu Neujahr (`vor`, Jahr 0 bis n − 1) oder zu Silvester (Jahr 1 bis n). Antippen zeigt, wie viele Jahre eine Zahlung bis zum Ende liegt. Stand: `rate: null`.
 - Einbinden: `stichtag: null` im Stand (`neu`) und `aktionen: { …, ...Zeitstrahl.aktionen }`. Je Bildschirm nur ein Zeitstrahl.
