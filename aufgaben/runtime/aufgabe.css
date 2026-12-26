@@ -177,19 +177,6 @@
     margin-bottom: 0;
 }
 
-.qa-item--neben {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 20px;
-}
-
-.qa-item--neben > .frage {
-    flex: 1 1 230px;
-    margin: 0;
-}
-
 /* Antwortzeile: Text, Formeln und Felder in einer Reihe; ein <br> im Aufgabentext beginnt eine neue */
 .answer-preview,
 .answer-preview-line {

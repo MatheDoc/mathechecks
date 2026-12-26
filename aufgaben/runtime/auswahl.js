@@ -210,17 +210,6 @@ export function baueAuswahlen(root) {
         select.after(offen ? baueOffen(select, optionen) : baueKlapp(select));
         const gruppe = select.closest(".answer-field-group");
         gruppe?.classList.add("answer-field-group--auswahl");
-
-        // Kurze Frage, kurze Möglichkeiten und sonst nichts: Die Antwort steht neben der Frage
-        const zeile = select.closest(".qa-item");
-        const frage = zeile?.querySelector(":scope > .frage");
-        const allein = gruppe && gruppe.parentElement?.matches(".answer-preview")
-            && gruppe.parentElement.textContent.trim() === gruppe.textContent.trim()
-            && gruppe.parentElement.children.length === 1;
-        if (frage && allein && sichtlaenge(frage.textContent) <= 90
-            && optionen.every((option) => sichtlaenge(latexVon(option)) <= 28)) {
-            zeile.classList.add("qa-item--neben");
-        }
         if (gruppe && !offen) baueMass(gruppe, optionen);
         zeigeAuswahl(select);
     });
