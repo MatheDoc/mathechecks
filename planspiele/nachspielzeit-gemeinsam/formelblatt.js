@@ -9,16 +9,31 @@ const Formelblatt = (() => {
   /* t geteilt durch x, falls x als Faktor darin steckt, sonst null */
   const nimm = (t, x) => { if (gleich(t, x)) return 1; if (t[0] === 'mal') for (const i of [1, 2]) { const r = nimm(t[i], x); if (r != null) return r === 1 ? t[3 - i] : i === 1 ? ['mal', r, t[2]] : ['mal', t[1], r]; } if (t[0] === 'bruch') { const r = nimm(t[1], x); if (r != null) return ['bruch', r, t[2]]; } return null; };
   const durch = (t, x) => { const r = nimm(t, x); return r != null ? r : t[0] === 'bruch' ? ['bruch', t[1], mal(t[2], x)] : ['bruch', t, x]; };
-  const mal = (t, x) => { if (t === 1) return x; if (t[0] !== 'bruch') return ['mal', t, x]; const r = nimm(t[2], x); return r == null ? ['bruch', mal(t[1], x), t[2]] : r === 1 ? t[1] : ['bruch', t[1], r]; };
+  const mal = (t, x) => { if (t === 1) return x; if (x === 1) return t; if ((t[0] === 'plus' || t[0] === 'minus') && t.slice(1).some(s => s[0] === 'bruch' && nimm(s[2], x) != null)) return [t[0], mal(t[1], x), mal(t[2], x)]; if (t[0] !== 'bruch') return ['mal', t, x]; const r = nimm(t[2], x); return r == null ? ['bruch', mal(t[1], x), t[2]] : r === 1 ? t[1] : ['bruch', t[1], r]; };
   const TUN = {
     durch, mal,
-    minus: (t, x) => gleich(t, x) ? 0 : t[0] === 'plus' && gleich(t[2], x) ? t[1] : ['minus', t, x], plus: (t, x) => t === 0 ? x : t[0] === 'minus' && gleich(t[2], x) ? t[1] : ['plus', t, x],
+    minus: (t, x) => gleich(t, x) ? 0 : t[0] === 'plus' && gleich(t[2], x) ? t[1] : t[0] === 'plus' && gleich(t[1], x) ? t[2] : ['minus', t, x], plus: (t, x) => t === 0 ? x : t[0] === 'minus' && gleich(t[2], x) ? t[1] : ['plus', t, x],
     wurzel: (t, n) => t[0] === 'hoch' && gleich(t[2], n) ? t[1] : ['wurzel', t, n], log: (t, q) => t[0] === 'hoch' && gleich(t[1], q) ? t[2] : gleich(t, q) ? 1 : ['log', q, t],
   };
-  /* Zwei Schritte für den Rentenbarwert, x ist q^n. sammeln: a·x = k·(x − 1) wird zu k = x·(k − a), alle Glieder mit x stehen dann auf einer Seite und x ist ausgeklammert.
+  /* t als a·x + b, beides als Liste [Vorzeichen, Term]; null, wenn x anders vorkommt */
+  const linear = (t, x) => {
+    if (gleich(t, x)) return { a: [[1, 1]], b: [] }; if (!hatTerm(t, x)) return { a: [], b: [[1, t]] }; if (!Array.isArray(t)) return null; const [art, u, v] = t, L = linear(u, x), M = linear(v, x), je = (l, f) => l.map(([z, s]) => [z, f(s)]), alle = (N, f) => ({ a: je(N.a, f), b: je(N.b, f) });
+    if (art === 'plus' || art === 'minus') { const z = art === 'plus' ? 1 : -1; return L && M && { a: [...L.a, ...M.a.map(([y, s]) => [y * z, s])], b: [...L.b, ...M.b.map(([y, s]) => [y * z, s])] }; }
+    if (art === 'mal') return !hatTerm(v, x) ? L && alle(L, s => mal(s, v)) : !hatTerm(u, x) ? M && alle(M, s => mal(u, s)) : null;
+    return art === 'bruch' && !hatTerm(v, x) ? L && alle(L, s => durch(s, v)) : null;
+  };
+  const hatTerm = (t, x) => gleich(t, x) || (Array.isArray(t) && t.slice(1).some(s => hatTerm(s, x)));
+  /* Summe aus Vorzeichen und Termen, ein positiver zuerst; null, wenn es keinen gibt */
+  const summe = l => { const S = [...l].sort((a, b) => b[0] - a[0]); return !S.length || S[0][0] < 0 ? null : S.slice(1).reduce((t, [z, s]) => [z > 0 ? 'plus' : 'minus', t, s], S[0][1]); };
+  /* Kapitalaufbau und -abbau: a₁·x + b₁ = a₂·x + b₂ wird zu b₁ − b₂ = x·(a₂ − a₁) */
+  const ordne = ([l, r], x) => {
+    if ([[l, r], [r, l]].some(([s, t]) => { const k = nimm(s, x); return !hatTerm(t, x) && k != null && !hatTerm(k, x); })) return null; const L = linear(l, x), R = linear(r, x); if (!L || !R) return null;
+    const um = l => l.map(([z, s]) => [-z, s]), a = [...R.a, ...um(L.a)], b = [...L.b, ...um(R.b)]; for (const f of [s => s, um]) { const A = summe(f(a)), B = summe(f(b)); if (A != null && B != null) return [B, A === 1 ? x : ['mal', x, A]]; } return null;
+  };
+  /* Zwei Schritte, um nach n umzustellen, x ist q^n. sammeln: a·x = k·(x − 1) wird zu k = x·(k − a), alle Glieder mit x stehen dann auf einer Seite und x ist ausgeklammert.
      klammer: durch die Klammer teilen, die neben x steht. Beide geben null, wenn sie gerade nicht gehen. */
-  const sammeln = (G, x) => { for (const [i, j] of [[0, 1], [1, 0]]) { const a = nimm(G[i], x), k = nimm(G[j], ['minus', x, 1]); if (a == null || k == null) continue; const L = []; L[i] = ['mal', x, ['minus', k, a]]; L[j] = k; return L; } return null; };
-  const klammer = (G, x) => { for (const t of G) { const k = nimm(t, x); if (k && k[0] === 'minus') return G.map(s => durch(s, k)); } return null; };
+  const sammeln = (G, x) => { for (const [i, j] of [[0, 1], [1, 0]]) { const a = nimm(G[i], x), k = nimm(G[j], ['minus', x, 1]); if (a == null || k == null) continue; const L = []; L[i] = ['mal', x, ['minus', k, a]]; L[j] = k; return L; } return ordne(G, x); };
+  const klammer = (G, x) => { for (const t of G) { const k = nimm(t, x); if (k && (k[0] === 'minus' || k[0] === 'plus')) return G.map(s => durch(s, k)); } return null; };
   /* ein Schritt auf beiden Seiten */
   const tu = (G, [art, x]) => art === 'sammeln' ? sammeln(G, x) : art === 'klammer' ? klammer(G, x) : G.map(t => TUN[art](t, x));
   /* Größe, die allein auf einer Seite steht und auf der anderen nicht vorkommt: [Größe, Term], sonst null */
@@ -45,26 +60,33 @@ const Formelblatt = (() => {
   /* Rentenbarwert. Der längste sinnvolle Weg (nach n) hat fünf Schritte, einer mehr ist als Umweg frei */
   const BARWERT = (R, zaehler, mehr, reiter) => ({ name: 'Rentenbarwert', reiter, tiefe: 6, groessen: [R, 'r', 'q', 'n'], loesbar: [R, 'r', 'n'], legende: `${NAME[R]} Barwert, <i>r</i> Zahlung im Jahr, <i>q</i> Zinsfaktor, <i>n</i> Jahre`, start: [R, ['bruch', ['mal', zaehler, QN1], ['mal', Q, Q1]]],
     schritte: [['mal', Q1], ['mal', Q], ['durch', QN1], ...mehr, ['sammeln', Q], ['klammer', Q], ['log', 'q']] });
-  const NAME = { R0: '<i>R</i><sub>0</sub>', Rq: '<i class="quer">R</i><sub>0</sub>', Rn: '<i>R</i><sub><i>n</i></sub>', Rv: '<i class="quer">R</i><sub><i>n</i></sub>', r: '<i>r</i>', Kn: '<i>K</i><sub><i>n</i></sub>', K0: '<i>K</i><sub>0</sub>', q: '<i>q</i>', n: '<i>n</i>', A: '<i>A</i>', T1: '<i>T</i><sub>1</sub>' }, SAG = { 1: '1', R0: 'R 0', Rq: 'R 0 quer', r: 'r', Rn: 'R n', Rv: 'R n quer', A: 'A', T1: 'T 1', Kn: 'K n', K0: 'K 0', q: 'q', n: 'n' }, STUFE = { minus: 1, plus: 1, mal: 2, bruch: 3, log: 3, wurzel: 3, hoch: 3 };
+  /* Kapitalaufbau (zeichen plus) und Kapitalabbau (minus). paar: zwei Schalter statt einer Reihe Reiter, [Richtung, Zahlungsweise] */
+  const KAPITAL = (E, art, zaehler, mehr, paar) => { const R = ['bruch', ['mal', zaehler, QN1], Q1], K = ['mal', 'K0', Q], auf = art === 'plus'; return { name: 'Kapital', paar, tiefe: 6, bruch: R, groessen: [E, 'K0', 'r', 'q', 'n'], loesbar: [E, 'K0', 'r', 'n'], legende: `${NAME[E]} am Ende, <i>K</i><sub>0</sub> heute, <i>r</i> Zahlung im Jahr, <i>n</i> Jahre`, start: [E, [art, K, R]],
+    schritte: [auf ? ['minus', R] : ['plus', R], auf ? ['minus', K] : ['minus', E], ['mal', Q1], ['durch', QN1], ['durch', Q], ...mehr, ['sammeln', Q], ['klammer', Q], ['log', 'q']] }; };
+  const NAME = { En: '<i>E</i><sub><i>n</i></sub>', Ev: '<i class="quer">E</i><sub><i>n</i></sub>', R0: '<i>R</i><sub>0</sub>', Rq: '<i class="quer">R</i><sub>0</sub>', Rn: '<i>R</i><sub><i>n</i></sub>', Rv: '<i class="quer">R</i><sub><i>n</i></sub>', r: '<i>r</i>', Kn: '<i>K</i><sub><i>n</i></sub>', K0: '<i>K</i><sub>0</sub>', q: '<i>q</i>', n: '<i>n</i>', A: '<i>A</i>', T1: '<i>T</i><sub>1</sub>' }, SAG = { 1: '1', En: 'E n', Ev: 'E n quer', R0: 'R 0', Rq: 'R 0 quer', r: 'r', Rn: 'R n', Rv: 'R n quer', A: 'A', T1: 'T 1', Kn: 'K n', K0: 'K 0', q: 'q', n: 'n' }, STUFE = { minus: 1, plus: 1, mal: 2, bruch: 3, log: 3, wurzel: 3, hoch: 3 };
   Object.assign(FORMELN, { endwertNach: RENTE('Rn', 'r', [], 'nachschüssig'), endwertVor: RENTE('Rv', ['mal', 'r', 'q'], [['durch', 'q']], 'vorschüssig'),
-    barwertNach: BARWERT('R0', 'r', [], 'nachschüssig'), barwertVor: BARWERT('Rq', ['mal', 'r', 'q'], [['durch', 'q']], 'vorschüssig') });
+    barwertNach: BARWERT('R0', 'r', [], 'nachschüssig'), barwertVor: BARWERT('Rq', ['mal', 'r', 'q'], [['durch', 'q']], 'vorschüssig'),
+    aufNach: KAPITAL('En', 'plus', 'r', [], ['Aufbau', 'nachschüssig']), aufVor: KAPITAL('Ev', 'plus', ['mal', 'r', 'q'], [['durch', 'q']], ['Aufbau', 'vorschüssig']),
+    abNach: KAPITAL('En', 'minus', 'r', [], ['Abbau', 'nachschüssig']), abVor: KAPITAL('Ev', 'minus', ['mal', 'r', 'q'], [['durch', 'q']], ['Abbau', 'vorschüssig']) });
   /* Wurzelhaken, wächst mit der Höhe dessen, was unter der Wurzel steht */
   const HAKEN = '<svg class="wh" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 14.6L3.2 12.8L6.6 22.8L11.4 .75H12" /></svg>';
   const bogen = d => `<svg viewBox="0 0 6 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" /></svg>`;   /* Klammer, wächst ebenso */
   const zeige = t => typeof t === 'number' ? String(t) : typeof t === 'string' ? NAME[t] : ({ mal: (a, b) => `${kl(a, 2)}<span class="op">·</span>${kl(b, 2)}`, minus: (a, b) => `${zeige(a)}<span class="op">−</span>${kl(b, 2)}`, plus: (a, b) => `${zeige(a)}<span class="op">+</span>${zeige(b)}`, bruch: (a, b) => `<span class="fr"><span>${zeige(a)}</span><span>${zeige(b)}</span></span>`,
     hoch: (a, b) => `${kl(a, 4)}<sup>${zeige(b)}</sup>`, wurzel: (a, b) => `<span class="wu"><span class="wn">${zeige(b)}</span>${HAKEN}<span class="wi"><span>${zeige(a)}</span></span></span>`, log: (a, b) => `log<sub>${zeige(a)}</sub><span class="kla">${bogen('M5.4 .8Q.8 6 .8 12T5.4 23.2')}<span>${zeige(b)}</span>${bogen('M.6 .8Q5.2 6 5.2 12T.6 23.2')}</span>` })[t[0]](t[1], t[2]);
   const kl = (t, st) => Array.isArray(t) && STUFE[t[0]] < st ? `(${zeige(t)})` : zeige(t);
-  const knopf = ([art, x]) => ({ durch: `: ${kl(x, 2)}`, mal: `· ${kl(x, 2)}`, minus: `− ${zeige(x)}`, plus: `+ ${zeige(x)}`, wurzel: `<span class="wu"><span class="wn">${zeige(x)}</span>${HAKEN}<span class="wi leer"></span></span>`, log: `log<sub>${zeige(x)}</sub>`, sammeln: `${zeige(x)} ausklammern`, klammer: ': ( … )' })[art];
-  const sag = ([art, x]) => art === 'sammeln' ? 'Alle Glieder mit q hoch n auf eine Seite bringen und q hoch n ausklammern' : art === 'klammer' ? 'durch die Klammer neben q hoch n' : ({ durch: 'durch ', mal: 'mal ', minus: 'minus ', plus: 'plus ', wurzel: 'Wurzel ziehen, Wurzelexponent ', log: 'Logarithmus zur Basis ' })[art] + (gleich(x, Q) ? 'q hoch n' : gleich(x, Q1) ? 'Klammer q minus 1' : gleich(x, QN1) ? 'Klammer q hoch n minus 1' : SAG[x]);
+  const knopf = ([art, x]) => x[0] === 'bruch' ? `${art === 'plus' ? '+' : '−'} Bruch` : ({ durch: `: ${kl(x, 2)}`, mal: `· ${kl(x, 2)}`, minus: `− ${zeige(x)}`, plus: `+ ${zeige(x)}`, wurzel: `<span class="wu"><span class="wn">${zeige(x)}</span>${HAKEN}<span class="wi leer"></span></span>`, log: `log<sub>${zeige(x)}</sub>`, sammeln: `${zeige(x)} ausklammern`, klammer: ': ( … )' })[art];
+  const sag = ([art, x]) => art === 'sammeln' ? 'Alle Glieder mit q hoch n auf eine Seite bringen und q hoch n ausklammern' : art === 'klammer' ? 'durch die Klammer neben q hoch n' : ({ durch: 'durch ', mal: 'mal ', minus: 'minus ', plus: 'plus ', wurzel: 'Wurzel ziehen, Wurzelexponent ', log: 'Logarithmus zur Basis ' })[art] + (x[0] === 'bruch' ? 'den Bruch' : gleich(x, ['mal', 'K0', Q]) ? 'K 0 mal q hoch n' : gleich(x, Q) ? 'q hoch n' : gleich(x, Q1) ? 'Klammer q minus 1' : gleich(x, QN1) ? 'Klammer q hoch n minus 1' : SAG[x]);
   let F = null; const TIEFE = 4;
   /* Zustand in Kapitel.S.fb: art (gewählte Formel) und je Formel in alle: weg (Folge der Gleichungen), da (gemerkte Formeln), zeigt (gemerkte Größe, nach der die Formel gerade umgestellt steht) */
   const neu = (...arten) => ({ fb: { art: arten[0], alle: Object.fromEntries(arten.map(a => [a, { weg: [FORMELN[a].start], da: { [frei(FORMELN[a].start)[0]]: FORMELN[a].start } }])) } });
   const st = () => Kapitel.S.fb.alle[Kapitel.S.fb.art], jetzt = () => st().weg[st().weg.length - 1];
   function innen() {
     const { art, alle } = Kapitel.S.fb, arten = Object.keys(alle); F = FORMELN[art]; const { weg, da } = st(), G = jetzt(), f = frei(G), tief = weg.length > (F.tiefe || TIEFE);
-    return `<div class="fkopf">${arten.length > 1 ? `${F.tiefe ? '' : '<h3>Formel</h3>'}${arten.map(a => `<button data-act="fart" data-k="${a}" class="reiter ${a === art ? 'an' : ''}" aria-pressed="${a === art}">${FORMELN[a].reiter}</button>`).join('')}` : `<h3>${F.name}</h3>`}<span class="sp"></span>${Object.keys(da).map(v => `<button data-act="fzeige" data-k="${v}" class="${f && f[0] === v ? 'an' : ''}" title="Gemerkte Formel für ${SAG[v]} benutzen">${NAME[v]} =</button>`).join('')}</div>
+    /* Schalter: die andere Hälfte des Paars bleibt stehen */
+    const schalter = i => `<span class="fpaar">${[...new Set(arten.map(a => FORMELN[a].paar[i]))].map(w => { const k = arten.find(a => FORMELN[a].paar[i] === w && FORMELN[a].paar[1 - i] === F.paar[1 - i]); return `<button data-act="fart" data-k="${k}" class="reiter ${k === art ? 'an' : ''}" aria-pressed="${k === art}">${w}</button>`; }).join('')}</span>`;
+    return `${F.paar ? `<div class="fkopf">${schalter(0)}<span class="sp"></span>${schalter(1)}</div>` : ''}<div class="fkopf">${F.paar ? `<span class="small dim">Umgestellt nach:</span>` : arten.length > 1 ? `${F.tiefe ? '' : '<h3>Formel</h3>'}${arten.map(a => `<button data-act="fart" data-k="${a}" class="reiter ${a === art ? 'an' : ''}" aria-pressed="${a === art}">${FORMELN[a].reiter}</button>`).join('')}` : `<h3>${F.name}</h3>`}<span class="sp"></span>${Object.keys(da).map(v => `<button data-act="fzeige" data-k="${v}" class="${f && f[0] === v ? 'an' : ''}" title="Gemerkte Formel für ${SAG[v]} benutzen">${NAME[v]} =</button>`).join('')}</div>
       <div class="gl" role="math"><span>${zeige(G[0])}<span class="op">=</span>${zeige(G[1])}</span></div>
-      ${F.legende ? `<p class="flegende">${F.legende}</p>` : ''}<div class="fschr"><span class="small dim">Umstellen, auf beiden Seiten:</span><span class="fkn${F.name === 'Rentenbarwert' ? ' viele' : ''}">${F.schritte.map((s, i) => `<button data-act="fschritt" data-i="${i}" aria-label="${sag(s)}"${s[0] === 'sammeln' ? ` title="${sag(s)}"` : ''}${tief || !tu(G, s) ? ' disabled' : ''}>${knopf(s)}</button>`).join('')}<button class="zur" data-act="fzurueck"${weg.length < 2 ? ' disabled' : ''} aria-label="Schritt zurück" title="Schritt zurück">↶</button></span></div>
+      ${F.legende ? `<p class="flegende">${F.legende}</p>` : ''}<div class="fschr"><span class="small dim">Umstellen, auf beiden Seiten:</span><span class="fkn${F.name === 'Rentenbarwert' || F.paar ? ' viele' : ''}">${F.schritte.map((s, i) => `<button data-act="fschritt" data-i="${i}" aria-label="${sag(s)}"${s[0] === 'sammeln' ? ` title="${sag(s)}"` : ''}${tief || !tu(G, s) ? ' disabled' : ''}>${knopf(s)}</button>`).join('')}<button class="zur" data-act="fzurueck"${weg.length < 2 ? ' disabled' : ''} aria-label="Schritt zurück" title="Schritt zurück">↶</button></span></div>
       <div class="fein">${F.groessen.map(v => `<label><span class="gr">${NAME[v]} =</span>${Kapitel.rechenfeld('f' + v, `aria-label="Wert für ${SAG[v]}"`)}</label>`).join('')}</div><div class="faus" id="faus" role="status"></div>`;
   }
   const karte = () => `<div class="panel eng fblatt" id="fblatt">${innen()}</div>`;
@@ -81,7 +103,7 @@ const Formelblatt = (() => {
     const w = wert(f[1], W); return isFinite(w) ? { v: f[0], w } : { t: 'Mit diesen Werten gibt es kein Ergebnis.' };
   }
   /* lange Gleichungen verkleinern, bis sie in den Kasten passen */
-  function passe() { const k = document.querySelector('#fblatt .gl'), g = k && k.firstElementChild; if (!g) return; g.style.fontSize = ''; const f = Math.min((k.clientWidth - 14) / g.offsetWidth, (k.clientHeight - 8) / g.offsetHeight); if (f < 1) g.style.fontSize = Math.max(.4, f * .97) + 'em'; }
+  function passe() { const k = document.querySelector('#fblatt .gl'), g = k && k.firstElementChild; if (!g) return; g.style.fontSize = ''; const f = Math.min((k.clientWidth - 14) / g.offsetWidth, (k.clientHeight - 8) / g.offsetHeight); if (f < 1) g.style.fontSize = Math.max(.25, f * .97) + 'em'; }
   function rechner() {
     const a = document.getElementById('faus'); if (!a) return; passe(); const e = ergebnis(jetzt(), Object.fromEntries(F.groessen.map(v => [v, lies(v)])));
     a.innerHTML = e.t ? `<span class="small dim">${st().weg.length > (F.tiefe || TIEFE) && !frei(jetzt()) ? 'So wird es nicht einfacher. Geh Schritte zurück.' : e.t}</span>` : `<span class="ferg">${NAME[e.v]} = ${schreib(e.w)}</span><span class="sp"></span>${document.getElementById('ein-0') ? knopfZiel('ein-0', 'Antwort', e.w) : ''}${knopfZiel('r-t', 'Rechner', e.w)}`;

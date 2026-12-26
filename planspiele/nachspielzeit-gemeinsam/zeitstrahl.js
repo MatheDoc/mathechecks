@@ -17,14 +17,14 @@ const Zeitstrahl = (() => {
   const karte = o => { O = o; return `<div class="zst" id="zst">${innen()}</div>`; };
   /* Ratenleiste: n gleiche Zahlungen, vor: am Jahresanfang (Jahr 0 bis n − 1), sonst am Jahresende (Jahr 1 bis n). Antippen zeigt, wie lange eine Zahlung bis zum Ende liegt.
      Auch sie rechnet nichts. Gewählte Zahlung in Kapitel.S.rate. */
-  /* heute: true zeigt stattdessen, wie weit eine Zahlung von heute entfernt ist (Barwert). Ab 15 Jahren steht nur Anfang und Ende da, ohne Antippen; satz ersetzt den Hinweis darunter. */
+  /* heute: true zeigt stattdessen, wie weit eine Zahlung von heute entfernt ist (Barwert). Ab 15 Jahren steht nur Anfang und Ende da, ohne Antippen; satz ersetzt den Hinweis darunter. fehlt: Es sind Entnahmen. */
   let L = null;
   function leiste() {
     const { n, vor, heute, satz } = L, r = Kapitel.S.rate, zahlt = j => vor ? j < n : j > 0;
     if (n > 14) return `<div class="rl-j">${[0, 1, 2, 3, null, n - 2, n - 1, n].map(j => j == null ? '<span>…</span>' : `<span${zahlt(j) ? ' class="z"' : ''}><i></i>${j}</span>`).join('')}</div><div class="zst-un"><p class="small dim">${satz || '0 ist heute, jeder Punkt eine Zahlung.'}</p></div>`;
-    const da = r != null && r <= n && zahlt(r), x = j => (j + .5) * 100 / (n + 1), z = heute ? 0 : n, d = Math.abs(z - r), wort = heute ? d ? `kommt in ${Klienten.jahren(d)}` : 'kommt schon heute' : d ? `liegt noch ${Klienten.jahre(d)} bis zum Ende` : 'kommt erst ganz am Ende';
+    const da = r != null && r <= n && zahlt(r), x = j => (j + .5) * 100 / (n + 1), z = heute ? 0 : n, d = Math.abs(z - r), wort = L.fehlt ? d ? `fehlt dort bis zum Ende ${Klienten.jahre(d)}` : 'fehlt erst ganz am Ende' : heute ? d ? `kommt in ${Klienten.jahren(d)}` : 'kommt schon heute' : d ? `liegt noch ${Klienten.jahre(d)} bis zum Ende` : 'kommt erst ganz am Ende';
     return `<div class="rl-j">${Array.from({ length: n + 1 }, (_, j) => zahlt(j) ? `<button data-act="rate" data-j="${j}" class="${da && j === r ? 'an' : ''}" aria-pressed="${da && j === r}" aria-label="Zahlung in Jahr ${j}"><i></i>${j}</button>` : `<span><i></i>${j}</span>`).join('')}</div>
-      <div class="zst-un">${da ? `${d ? `<svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M${x(r)} 0Q${(x(r) + x(z)) / 2} 38 ${x(z)} 2" /></svg><b style="left:${x(z)}%"></b>` : ''}<div class="zst-w"><span style="${heute ? 'left' : 'right'}:0">${wort}</span></div>` : `<p class="small dim">0 ist heute, jeder Punkt eine Zahlung. Tippe einen an und sieh, ${heute ? 'wann sie kommt' : 'wie lange er liegt'}.</p>`}</div>`;
+      <div class="zst-un">${da ? `${d ? `<svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M${x(r)} 0Q${(x(r) + x(z)) / 2} 38 ${x(z)} 2" /></svg><b style="left:${x(z)}%"></b>` : ''}<div class="zst-w"><span style="${heute ? 'left' : 'right'}:0">${wort}</span></div>` : `<p class="small dim">0 ist heute, jeder Punkt eine Zahlung. Tippe einen an und sieh, ${heute ? 'wann sie kommt' : L.fehlt ? 'wie lange das Geld fehlt' : 'wie lange er liegt'}.</p>`}</div>`;
   }
   const raten = o => { L = o; return `<div class="zst" id="rl">${leiste()}</div>`; };
   const einsetzen = b => { const f = document.getElementById('r-t'); if (!f) return; const t = b.dataset.v.replace('.', ','), a = f.selectionStart; Kapitel.setzeFeld(f, f.value.slice(0, a) + t + f.value.slice(f.selectionEnd), a + t.length); };

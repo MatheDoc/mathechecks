@@ -43,3 +43,4 @@ a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 3
 .rl-j span.z { color: var(--text); } .rl-j span.z i { width: 13px; height: 13px; border-radius: 50%; background: var(--akzent); }
 /* Rentenbarwert: Schritte in zwei Reihen */
 .fkn.viele { display: flex; flex-wrap: wrap; gap: 5px; } .fkn.viele button { flex: 1 0 auto; padding-left: 9px; padding-right: 9px; } .fkn.viele .zur { flex: 0 0 34px; }
+.fpaar { display: inline-flex; gap: 4px; } .fpaar .reiter { padding: 1px 7px; }

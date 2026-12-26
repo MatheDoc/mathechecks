@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit: Das muss reichen</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/abpfiff.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
+<script src="../../nachspielzeit-gemeinsam/lauf.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Reichen, { eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { LEUTE, tribuene, morgenbild } = NachBilder, F = K.farben(), { text, strecke, legende } = NachLauf, d0 = x => eur(Math.round(x), 0);
+  const EIGEN = 'rgba(178,222,226,.72)';
+
+  /* der neue Beruf */
+  const BERUF = { mila: 'Ich werde Trainerin! Jetzt darf ich vom Rand aus „Zehen strecken!“ rufen.', rudi: 'Ich sitze jetzt in der Jury einer Gesangsshow! Ich muss nur nicken und gerührt sein.', henk: 'Ich werde Torwarttrainer! Jetzt fliegen die Bälle endlich auf andere.' };
+
+  /* ================= Links das Konto mit Zahlungsleiste, rechts Formelblatt und Taschenrechner ================= */
+  const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, tag = (was, vor) => `<p class="zahltag">${was} immer <b>${P.wann(vor)}</b>.</p>`, gross = t => t.replace(/^(die|das|der) /, '');
+  function links(s) {
+    const { wer, vor, vor2, N } = s, zwei = K.ab(4), ding = gross(wer.traum[0]), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    const konto = zwei ? dl([['Heute auf dem Konto', eur(s.G)], ['Einzahlung im Jahr', eur(s.A)], ['So lange', jahre(s.M)]]) + tag('Eingezahlt wird', vor2) + Zeitstrahl.raten({ n: s.M, vor: vor2 })
+      : dl([['Heute auf dem Konto', eur(s.K)], ['Entnahme im Jahr', eur(s.R)], ['So lange', `${jahre(N)}, bis ${P.ALTER + N}`]]) + tag('Abgehoben wird', vor) + Zeitstrahl.raten({ n: N, vor, fehlt: true });
+    return `<div class="panel eng"><h3>Konto von ${wer.name}</h3>${konto}</div>
+      <div class="panel eng">${dl([['Zinssatz im Jahr', pz(s.p)], [`${ding} kostet`, eur(zwei ? s.Z2 : s.Z)], ...(zwei ? [['Entnahme bisher', eur(s.R)]] : [])])}<p class="small dim" style="margin-top:4px">Zinsen gibt es zu Silvester, ohne Steuern.</p></div>${notiz}`;
+  }
+  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true })}</div>`;
+
+  const meldung = (was, s) => { const { wer, N, M } = s;
+    return was === 0 ? ['chefin', `${wer.name} ist ${P.ALTER} und hat <b>${eur(s.K)}</b> auf dem Konto. Davon wird jetzt gelebt: <b>${jahre(N)}</b> lang geht jedes Jahr <b>${P.wann(s.vor)}</b> derselbe Betrag ab. Am Ende soll noch etwas übrig sein, denn da ist dieser Traum: ${wer.traum[2]} für <b>${eur(s.Z)}</b>.`]
+      : was === 'rest' ? ['ralle', `Das hab ich an den Fingern abgezählt: ${eur(s.K)} minus ${N} mal ${eur(s.R)}. Bleiben <b>${eur(s.K - N * s.R)}</b>. Was weg ist, ist weg.`]
+      : was === 4 ? [wer.key, `${jahre(s.k)} sind um, und es gibt Neuigkeiten. ${BERUF[wer.key]} Ab heute hebe ich nichts mehr ab. Stattdessen zahle ich <b>${jahre(M)}</b> lang <b>${P.wann(s.vor2)}</b> <b>${eur(s.A)}</b> ein. Dafür darf der Traum größer werden: <b>${eur(s.Z2)}</b>.`]
+      : was === 'guthaben' ? ['ralle', `Jetzt geht es aufwärts! ${eur(s.G)} sind da, ${M} mal ${eur(s.A)} kommen dazu. Macht <b>${eur(s.G + M * s.A)}</b>. Zusammenzählen kann ich.`] : null; };
+
+  /* ================= Lauf: Kontostand Jahr für Jahr. Unten, was ohne Zinsen da wäre, darüber die Zinsen. Rechts das Ende neben der Zusage. ================= */
+  function lauf(s, e, { G, r, n, vor, bericht, titel, warten }) {
+    const { q } = s, gut = e.stufe === 'gut', stand = [], eigen = []; let g = G, a = G; for (let j = 0; j <= n; j++) { if (j) g *= q; if (vor ? j < n : j > 0) { g += r; a += r; } stand.push(g); eigen.push(a); }
+    const soll = stand[n], max = Math.max(...stand), deckel = Math.min(Math.max(max, e.x), 1.6 * max) * 1.04, bewegt = j => Math.abs(eigen[j] - G);
+    return { zaehler: ['Jahr', r < 0 ? 'Abgehoben' : 'Eingezahlt', 'Zinsen', 'Auf dem Konto'], warten, hoehe: 212, dauer: 7, titel, bericht, male(u, x, W, H) {
+      const t = n * anteil(u, .03, .9), aus = u >= 1, l = 8, re = W - 330, un = H - 26, h = un - 30, w = (re - l) / (n + 1), j = Math.min(n, Math.floor(t + 1e-9)), Y = v => Math.min(1.02, v / deckel) * h, f = aus ? gut ? F.gain : F.loss : F.text;
+      const saeule = (X, b, i) => { x.fillStyle = EIGEN; x.fillRect(X, un - Y(eigen[i]), b, Y(eigen[i])); x.fillStyle = F.akzent; x.fillRect(X, un - Y(stand[i]), b, Math.max(0, Y(stand[i]) - Y(eigen[i]))); };
+      x.clearRect(0, 0, W, H); text(x, 'Auf dem Konto', l, 15, F.dim, '600 14px system-ui'); strecke(x, l, un, re, un, 'rgba(220,238,240,.45)', 1.5);
+      for (let i = 0; i <= n; i++) { const X = l + i * w + w * .14, b = w * .72; text(x, i ? String(i) : 'heute', X + b / 2, H - 8, i <= t ? F.text : F.dim, `${i <= t ? 600 : 400} 13px system-ui`, 'center'); if (i > j) { x.fillStyle = 'rgba(220,238,240,.09)'; x.fillRect(X, un - 4, b, 4); } else saeule(X, b, i); }
+      const X = W - 292, b = 92; strecke(x, X - 14, un, X + b + 14, un, 'rgba(220,238,240,.45)', 1.5); saeule(X, b, j);
+      const y = un - Y(e.x), ty = Math.min(un - 66, Math.max(28, y + 5)); strecke(x, X - 14, y, X + b + 14, y, f, 2.5, [9, 6]); text(x, aus ? 'am Ende' : 'Konto', X + b / 2, H - 8, F.text, '600 13px system-ui', 'center'); text(x, 'zugesagt', X + b + 22, ty, f, '600 14px system-ui'); text(x, d0(e.x), X + b + 22, ty + 19, f, '600 14px system-ui');
+      legende(x, X + b + 22, un - 26, [[F.akzent, 'Zinsen'], [EIGEN, 'ohne Zinsen']]);
+      set('z1', `${j} von ${n}`); set('z2', d0(bewegt(j))); set('z3', d0(stand[j] - eigen[j])); set('z4', d0(aus ? soll : stand[j]), aus ? gut ? 'gain' : 'loss' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const pruefe = (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 20 * s.K ? 'So viel kommt nie zusammen. Prüfe die Stellen.' : '';
+  const rest = {
+    id: 'rest', werte: (s, [x]) => P.werteRest(s, x), lauf: (s, e) => lauf(s, e, { G: s.K, r: -s.R, n: s.N, vor: s.vor, bericht: P.berichtRest(s, e), titel: `Mit ${P.ALTER + s.N}`, warten: 'Jedes Jahr geht etwas ab, und jedes Jahr kommen Zinsen dazu. Was gewinnt?' }),
+    stelle: s => ({ rede: ['chefin', `${s.wer.name} will jetzt schon wissen, was am Ende übrig ist. ${jahre(s.N)} lang werden ${P.wann(s.vor)} ${eur(s.R)} abgehoben, die Bank gibt ${pz(s.p)} Zinsen im Jahr.`],
+      auftrag: `Welche Summe sagst du ${s.wer.name} für das Ende zu?`, ziel: `Ziel: genau der Betrag, der nach ${jahren(s.N)} noch da ist.`, einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
+    pruefe, text: (s, { x }) => `Rest nach ${jahren(s.N)}: ${eur(x)}`, beste: s => P.cent(s.E), schlecht: s => s.K - s.N * s.R,
+  };
+  const guthaben = {
+    id: 'guthaben', werte: (s, [x]) => P.werteGuthaben(s, x), lauf: (s, e) => lauf(s, e, { G: s.G, r: s.A, n: s.M, vor: s.vor2, bericht: P.berichtGuthaben(s, e), titel: 'Nachgezählt', warten: 'Diesmal kommt jedes Jahr etwas dazu, und die Zinsen gibt es obendrauf.' }),
+    stelle: s => ({ rede: ['chefin', `Mit dieser Zahl geht ${s.wer.name} später zur Bank, sie muss also stimmen. ${eur(s.G)} sind da, ${jahre(s.M)} lang kommen ${P.wann(s.vor2)} ${eur(s.A)} dazu, bei ${pz(s.p)} Zinsen.`],
+      auftrag: `Welche Summe sagst du ${s.wer.name} jetzt zu?`, ziel: `Ziel: genau der Betrag, der nach ${jahren(s.M)} auf dem Konto ist.`, einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
+    pruefe, text: (s, { x }) => `Guthaben nach ${jahren(s.M)}: ${eur(x)}`, beste: s => P.cent(s.E2), schlecht: s => s.G + s.M * s.A,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('reichen'), logik: P, auswahl: P.KLIENTEN, ablauf: [0, 1, 2, 3, rest, 4, 5, 6, guthaben],
+    texte: {
+      teil: s => s.wer.name,
+      start: { titel: 'Wer hat einen Traum?', text: 'Vom Ersparten leben und trotzdem einen Traum haben: Geht das? Such dir jemanden aus und finde heraus, was am Ende übrig bleibt.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
+      tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
+    },
+    leute: LEUTE, neu: () => ({ ...Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    pruefeAntwort: () => '',
+    wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
+    bilanz(s) {
+      const [a, b] = P.KLIENTEN.filter(m => m !== s.wer);
+      return { titel: `Das muss reichen, ${s.wer.name}`, name: s.wer.name, knopf: 'Jemand anderen wählen', saetze: [`${a.name} und ${b.name} haben auch einen Traum. Und beim nächsten Mal ${s.mehr ? 'wächst das Konto vielleicht, obwohl abgehoben wird' : 'wird vielleicht mehr abgehoben, als Zinsen dazukommen'}.`], bild: (x, W, H) => { const f = Math.min(W / 230, H / 140); x.save(); x.scale(f, f); morgenbild(x, W / f, H / f, s.wer.key); x.restore(); } };
+    },
+  });
+})();
+</script>
+</body>
+</html>
