@@ -5,9 +5,9 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | Stufe | Kapitel | Stand |
 |---|---|---|
 | Flohmarkt | Acht von acht (`acht/`) | gebaut am 2026-12-26, vom Autor ohne Einzelsichtung freigegeben |
-| | Nasse Kartons (`kartons`) | angekündigt |
+| | Nasse Kartons (`kartons/`) | wie „Acht von acht“ |
 | Online-Shop | Verschollen im Zoll (`zoll/`) | wie „Acht von acht“ |
-| | Zurück an Absender (`absender`) | angekündigt |
+| | Zurück an Absender (`absender/`) | wie „Acht von acht“ |
 | Prüfzentrum | Der Scanner piept (`scanner/`) | gebaut am 2026-12-25, gesichtet und überarbeitet am 2026-12-26 |
 | | Die krumme Naht (`naht/`) | wie „Acht von acht“ |
 
@@ -25,6 +25,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | `bilder-flohmarkt.js`, `bilder-shop.js` | ergänzen `DeadBilder` um Sneaker, Personen, Kulisse und Auswahlkarte ihrer Stufe; die Startseite lädt beide |
 | `deadstock.css` | Farben des Prüfzentrums und der Startseite, Aussehen des Blatts |
 | `bilder-pruefzentrum.js` | Labortisch, Kasse, Ersatzkartons und der Trainer `liga` für „Die krumme Naht“ |
+| `lager.js`, `venn.js`, `lager.css` | Lagerliste mit Filter und Venn-Blatt für „Nasse Kartons“, geprüft mit `pruefe_lager.js` (Deno) |
 | `flohmarkt.css`, `shop.css` | Farben der beiden anderen Stufen |
 
 ### Baum- und Tafelblatt

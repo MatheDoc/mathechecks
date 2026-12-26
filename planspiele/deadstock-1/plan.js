@@ -8,11 +8,11 @@ const SPIEL = Spiel({
   stufen: [
     { name: 'Flohmarkt', thema: 'Zählen, Anteile und Mengen: Was sagen die Listen wirklich?', kapitel: [
       { key: 'acht', title: 'Acht von acht', kurz: 'Acht Paare geprüft, achtmal dasselbe Ergebnis. Wie viel ist Ricos Ware wert?', checks: [ZE(3), ZE(4)] },
-      { key: 'kartons', title: 'Nasse Kartons', kurz: 'Regen hat die Lagerliste verwischt. Wie viele Paare haben welchen Mangel?', checks: [ZE(1), ZE(2), ZE(5), ZE(6)], folgt: true },
+      { key: 'kartons', title: 'Nasse Kartons', kurz: 'Regen hat die Lagerliste zerstört. Wie viele Paare haben welchen Schaden?', checks: [ZE(1), ZE(2), ZE(5), ZE(6)] },
     ] },
     { name: 'Online-Shop', thema: 'Mehrere Schritte nacheinander: Wie viel kommt am Ende an?', kapitel: [
       { key: 'zoll', title: 'Verschollen im Zoll', kurz: 'Unterwegs geht Ware verloren. Wie viele Paare musst du bestellen?', checks: [MZE(1), MZE(2), MZE(4)] },
-      { key: 'absender', title: 'Zurück an Absender', kurz: 'Viele Pakete kommen zurück. Wer darf noch auf Rechnung kaufen?', checks: [MZE(3), MZE(5)], folgt: true },
+      { key: 'absender', title: 'Zurück an Absender', kurz: 'Viele Pakete kommen zurück. Wer darf noch auf Rechnung kaufen?', checks: [MZE(3), MZE(5)] },
     ] },
     { name: 'Prüfzentrum', thema: 'Vom Ergebnis zurück zur Ursache: Was verrät ein Alarm?', kapitel: [
       { key: 'scanner', title: 'Der Scanner piept', kurz: 'Nicht jedes Paar mit Alarm ist gefälscht. Was darf die Nachprüfung kosten?', checks: [BW(1), BW(3), BW(7)] },

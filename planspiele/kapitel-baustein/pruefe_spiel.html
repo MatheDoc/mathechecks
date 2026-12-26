@@ -26,7 +26,7 @@ let wo = ''; setTimeout(() => { if (!fertig) R.fehler.push('Zeitlimit, zuletzt: 
       if (d.querySelector('[data-act=gelesen]')) klick('[data-act=gelesen]');
       const { typ, e } = K.schritt; if (n === bis) return null; if (typ === 'bilanz') { miss('Bilanz'); return K.S.log.reduce((a, l) => a + l.punkte, 0); }
       if (typ === 'entscheidung') { trage(e[gut ? 'beste' : 'schlecht'](K.S.s)); klick('[data-act=los]'); continue; }
-      if (typ === 'frage') { if (gut) { trage(runde(K.frageJetzt().soll)); klick('[data-act=antwort]'); } else { klick('[data-act=tipp]'); klick('[data-act=kauf]'); } }
+      if (typ === 'frage') { if (gut) { const q = K.frageJetzt(); if (q.antippen) [q.soll].flat().forEach(x => klick(`.kachel[data-n="${x}"]`)); else trage(runde(q.soll)); klick('[data-act=antwort]'); } else { klick('[data-act=tipp]'); klick('[data-act=kauf]'); } }
       klick('#weiter');
     }
     throw new Error('keine Bilanz');

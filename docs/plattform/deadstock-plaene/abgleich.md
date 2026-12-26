@@ -36,7 +36,7 @@ Die Schwierigkeit steigt, jedes Kapitel hat einen eigenen Kern, kein Check fehlt
 
 Grundlage gebaut am 2026-12-26 (Schritt 1). Wie man Blatt, Farben, Kulissen und Kacheln einbindet, steht in `planspiele/deadstock-1/README.md` und `planspiele/kapitel-baustein/README.md`. Wo ein Plan `F`, `A` als fest im Blatt beschreibt oder die Sneaker als offen nennt, ist das erledigt.
 
-„Acht von acht“, „Verschollen im Zoll“ und „Die krumme Naht“ sind gebaut und zusammengeführt. Der Autor hat sie ohne Einzelsichtung freigegeben, kleinere Mängel dürfen auf der Website auffallen und werden dann behoben. Als Nächstes: Nasse Kartons, Zurück an Absender.
+Alle sechs Kapitel sind gebaut und zusammengeführt. Der Autor hat sie (außer dem gesichteten Scanner) ohne Einzelsichtung freigegeben, kleinere Mängel dürfen auf der Website auffallen und werden dann behoben. Als Nächstes: das alte Spiel `planspiele/deadstock/` durch das neue ersetzen.
 
 ## Bauen
 

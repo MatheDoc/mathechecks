@@ -125,7 +125,7 @@
     ablauf: [0, 1, 2, 3, faecher, 4, 5, 6, 7, 8, rechnung],
     texte: {
       teil: s => s.paar.name,
-      start: { titel: 'Welcher Sneaker kommt zurück?', text: 'Die Aktion lief gut, aber nicht jedes verkaufte Paar bleibt beim Kunden. Such dir einen Sneaker aus. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },
+      start: { titel: 'Was kommt zurück?', text: 'Die Aktion lief gut, aber nicht jedes verkaufte Paar bleibt beim Kunden. Such dir einen Sneaker aus. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },
       tipp: { von: 'Aus dem Versand', knopf: 'Im Versand nachfragen' }, kauf: { wer: 'Logistikerin' },
     },
     leute: LEUTE, neu: () => ({ blatt: 'arten' }), bild: (x, W, H, m) => angebot(x, W, H, m.key), kulisse: versand, links, rechts, male() {}, rechner: Blatt.rechner, aktionen: Blatt.aktionen, meldung,
