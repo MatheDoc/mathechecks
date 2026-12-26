@@ -615,67 +615,6 @@ img{
   }
 }
 
-@keyframes kwIn {
-  from {
-    opacity: 0;
-    transform: scale(.85) translateY(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-/* Breite Karte (einheitliches Kartenmaß, docs/plattform/lernformate.md): Test und Recall nutzen
-   die Fläche mit etwas größerer Schrift statt schmaler Spalte. */
-
-.recall-list {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 8px;
-  padding: 0;
-  list-style: none;
-}
-
-.recall-list__item {
-  position: relative;
-  width: 100%;
-  display: block;
-  background: rgba(255, 255, 255, .03);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 14px;
-  font-size: .92rem;
-  color: var(--text);
-  line-height: 1.45;
-  list-style: none;
-  animation: kwIn 200ms ease both;
-}
-
-.recall-list__item::marker {
-  content: "";
-}
-
-/* Tipps zum Einprägen: hinterlegte Fläche wie die Erklärung im Warm-Up, ohne Rand */
-.recall-list--tips .recall-list__item {
-  border-color: transparent;
-  background: var(--akzent-flaeche);
-}
-
-/* ── Tipp-Item: Cue und Response als getrennte Zeilen ── */
-
-.recall-tipp__cue {
-  display: block;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 2px;
-}
-
-.recall-tipp__response {
-  display: block;
-}
-
 .js-plotly-plot .modebar,
 .js-plotly-plot .modebar-group,
 .js-plotly-plot .modebar-btn {

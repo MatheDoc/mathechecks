@@ -1,6 +1,6 @@
 # Rechner-Architektur
 
-Stand: Mai 2026
+Stand: Dezember 2026
 
 Diese Datei beschreibt die vereinbarte Zielarchitektur des MatheChecks-Rechners. Sie ist bewusst keine Prompt-Datei, sondern eine fachlich-technische Referenz für Verhalten, Rollen und UX-Leitplanken.
 
@@ -20,10 +20,11 @@ Diese Datei beschreibt die vereinbarte Zielarchitektur des MatheChecks-Rechners.
 - **Blatt:** kariertes Blatt in der Spalte (`#toolRefBlatt`), ohne Check-Bezug, nur für den Stift. Beim Öffnen schaltet sich der Stift ein (Laser wird zum Stift). Nichts wird gespeichert; die Striche bleiben bis zum Neuladen, weil das Blatt im DOM bleibt (nur `hidden`). Der Papierkorb im Spaltenkopf leert das Blatt (Ereignis `pen:leeren`, mit Rückgängig).
 - **Stift in der Spalte:** Der Stift schreibt auch in Beispiel, Tipps und Blatt, nicht in Rechner, Notizen und KI-Auftrag. Dafür legt `pen-overlay.js` eine zweite Leinwand in `#toolRef` an; jeder Strich merkt sich seine Fläche (Inhalt oder Spalte). Wechselt der Check oder das Werkzeug, entfallen die Striche im Spaltenkörper wie im Inhalt.
 - **Stift und Notizen:** Der Stift (`pen-overlay.js`) markiert flüchtig auf dem Seiteninhalt (Zeigen, Hervorheben, Unterricht) und wird nicht gespeichert; Striche hängen am Inhalt und folgen dem sichtbaren Check. Notizen sind dauerhafter eigener Text zum Check (`ui/notes-store.js`, gespeichert im Browser und mit Konto). Der Stift wirkt auf dem Seiteninhalt und in Beispiel, Tipps und Blatt der Spalte, nie in Leiste, Rechner, Notizen, KI-Auftrag, Modulkopf; dort bleibt im Stiftmodus alles normal bedienbar, Notizen lassen sich also auch mit aktivem Stift schreiben. Handschrift in Notizen käme später als eigene, gespeicherte Zeichenfläche der Notiz, nicht über das Overlay.
-- Tastenfeld (4 Spalten): `x = C ⌫` / `π e ^ ÷` / Ziffernblock mit Operatoren rechts / `( ) 0 , EXE`. `=` ist das Gleichungszeichen und steht bewusst weit weg von `EXE`. Alle Tasten haben dieselbe Fläche; hervorgehoben sind nur die Operatoren (Textfarbe Akzent), die Löschtasten `C`/`⌫` (Textfarbe rot) und EXE (gedämpfte Akzentfläche).
+- Tastenfeld (4 Spalten): `x = C ⌫` / `π e ^ ÷` / Ziffernblock mit Operatoren rechts / `( ) 0 , EXE`. `=` ist das Gleichungszeichen und steht bewusst weit weg von `EXE`. Stufen: Ziffern weiß, Zeichen und Löschen grau, Rechenzeichen hell indigo, EXE voll indigo. Rot bleibt Rückmeldungen vorbehalten.
 - `^` fügt `^(` ein, damit der Exponent eindeutig ist (`2^(2*π)` statt mehrdeutig `2^2π`). Bei `EXE` werden offene Klammern automatisch und sichtbar geschlossen.
 - `⌫` gedrückt halten löscht nach kurzer Verzögerung fortlaufend weiter.
-- Angedockt wachsen Tasten und Schrift mit der Rechnerhöhe (Container-Query); mobil bleiben die Größen fest.
+- Tasten und Schrift wachsen mit der Rechnerhöhe (Container-Query).
+- Aussehen (`assets/css/calculator.css`): Anzeige (Verlauf, Eingabe, Ergebnis) dunkel in der Farbe der Leiste, in Hell und Dunkel. Eingabehilfen stehen darüber auf der hellen Fläche. Ab 1000 px ist die Spalte eine Karte wie die Aufgabe; Kopf, Schrift und Farben sind für alle Werkzeuge gleich (`tool-rail.css`).
 - Unterwerkzeuge innerhalb eines Modus sind nicht dasselbe wie ein Rechner-Modus. Im Menü `Operationen` (intern `basic`) betrifft das z. B. `sin`, `cos`, `tan`, `ln`, `log`, `Bruch` und `Potenz`.
 - Der Wechsel eines solchen Unterwerkzeugs ändert nur die lokale Eingabehilfe im aktiven Panel, nicht die globale Rechner-Semantik.
 
@@ -47,12 +48,12 @@ Diese Datei beschreibt die vereinbarte Zielarchitektur des MatheChecks-Rechners.
 - Ist keine allgemeine Ausgabefläche für große visuelle oder mehrschrittige Ergebnisse.
 - Die erste sichtbare Zeile bleibt eine kompakte Einzelzeile. Statt einer Kopieraktion gibt es Verlauf und Übernahme in Antwortfelder.
 - Längere Hinweise dürfen darunter erscheinen, ersetzen aber nicht die eigentliche Panel-Ausgabe.
-- Über dem Ergebnis steht klein die ausgeführte Rechnung (ohne angehängtes `=`, da Gleichungen selbst ein `=` enthalten).
+- Das Ergebnis steht unter der Eingabe. Wird schon die nächste Rechnung getippt (`is-stale`), steht im Verlauf nichts darunter (das Ergebnis ist eine Zeile höher zu lesen), in den Eingabehilfen das alte Ergebnis blass mit seiner Rechnung davor. So steht nie ein fremdes Ergebnis unter einer Eingabe.
 
 ### Verlauf und Übernahme in Antwortfelder
 
-- Jede erfolgreiche Ausführung landet im Verlauf (`assets/js/calculator/history.js`, pro Gerät, max. 20). Der Verlauf ist ein eigener Menüpunkt und beim ersten Öffnen aktiv. Die neueste Rechnung steht unten, direkt über Ergebnis und Eingabe. Klick auf die Rechnung setzt sie wieder in den Main-Input.
-- Übernahme (`assets/js/calculator/answer-transfer.js`): Ziel ist das zuletzt angeklickte Antwortfeld. Bei offenem Rechner trägt es oben links ein kleines 🧮-Abzeichen, der Rahmen bleibt unverändert. Jeder Wert-Chip im Verlauf (`x₁=3, x₂=5` → zwei Chips) schreibt den angezeigten Wert ins Zielfeld; ohne Zielfeld geht er in den Main-Input. Kurze Antwortfelder werden ersetzt, Freitextfelder (Recall, Feynman) bekommen den Wert an der Cursorposition.
+- Jede erfolgreiche Ausführung landet im Verlauf (`assets/js/calculator/history.js`, pro Gerät, max. 20). Der Verlauf ist ein eigener Menüpunkt und beim ersten Öffnen aktiv. Die neueste Rechnung steht unten, direkt über der Eingabe. Klick auf die Rechnung setzt sie wieder in den Main-Input.
+- Übernahme (`assets/js/calculator/answer-transfer.js`): Ziel ist das zuletzt angeklickte Antwortfeld. Bei offenem Rechner trägt es oben links ein kleines Rechner-Abzeichen, der Rahmen bleibt unverändert. Jeder Wert-Chip im Verlauf (`x₁=3, x₂=5` → zwei Chips) schreibt den angezeigten Wert ins Zielfeld; ohne Zielfeld geht er in den Main-Input. Kurze Antwortfelder werden ersetzt, Freitextfelder (Recall, Feynman) bekommen den Wert an der Cursorposition.
 - Kopplung nur über Ereignisse: `calculator:result` (Eingabe, Text, Werte) und `calculator:cleared`.
 
 Typische Inhalte:

@@ -798,6 +798,63 @@ body.pen-active .pen-kasten {
     }
 }
 
+/* Kopf aller Werkzeuge der Spalte, auch des Rechners (den gibt es auch auf Seiten ohne tool-rail.css) */
+.tool-ref__head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: var(--werkzeug-kopf-h);
+    padding: 0 6px 0 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tool-ref__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text);
+    font: 650 1.05rem/1.3 var(--font-ui);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tool-ref__close {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: var(--text-dim);
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .tool-ref__close:hover {
+        color: var(--accent);
+    }
+}
+
+.tool-ref__close:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.tool-ref__close svg {
+    width: 19px;
+    height: 19px;
+}
+
+.tool-ref__close[hidden] {
+    display: none;
+}
+
 /* ─── Lage der Werkzeug-Spalte (Rechner, Tipps, Beispiel …) ─ */
 
 .calculator-overlay {
@@ -820,7 +877,23 @@ body.pen-active .pen-kasten {
         grid-area: spalte;
         position: relative;
         width: var(--calculator-dock-w);
-        border-left: 1px solid var(--border);
+        padding: 12px 10px 12px 0;
+        box-sizing: border-box;
+        background: var(--bg);
+    }
+
+    /* Karte wie die Aufgabe daneben; die Leiste steht dann ohne Trennlinie auf dem Grund */
+    .calculator-overlay > :is(.calculator-container, .tool-ref) {
+        position: relative;
+        height: 100%;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .shell:has(> .calculator-overlay.open) .tool-rail {
+        border-left-color: transparent;
     }
 
     .calculator-dock-resizer {

@@ -3,14 +3,14 @@
         aria-orientation="vertical" aria-controls="calculator-overlay" aria-label="Breite des Taschenrechners"
         title="Ziehen zum Ändern der Breite, Doppelklick setzt zurück"></div>
     <div class="calculator-container">
-        <section class="calculator" aria-label="Taschenrechner">
+        <section class="calculator" data-active-mode="history" aria-label="Taschenrechner">
             <div class="calculator-shell">
                 <div class="calculator-workspace">
-                    <div class="calculator-topbar">
-                        <details class="rechner-wahl calculator-mode-picker" id="calculatorModePicker" data-mode="history" data-menue>
+                    <div class="tool-ref__head">
+                        <p class="tool-ref__title">Rechner</p>
+                        <details class="rechner-wahl" id="calculatorModePicker" data-mode="history" data-menue>
                             <summary class="rechner-wahl__trigger" id="calculatorModeTrigger"
                                 aria-label="Eingabehilfe wählen (aktuell: Verlauf)" title="Eingabehilfe wählen">
-                                <i class="rechner-wahl__icon fa-solid fa-clock-rotate-left" id="calculatorModeIcon" aria-hidden="true"></i>
                                 <span class="rechner-wahl__label" id="calculatorModeLabel">Verlauf</span>
                                 <svg class="rechner-wahl__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"></path></svg>
                             </summary>
@@ -41,7 +41,7 @@
                                 </button>
                             </div>
                         </details>
-                        <button type="button" class="calculator-topbar__close" id="calculatorCloseBtn"
+                        <button type="button" class="tool-ref__close" id="calculatorCloseBtn"
                             aria-label="Taschenrechner schließen" title="Taschenrechner schließen">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -590,19 +590,17 @@
                     </div>
 
                     <section class="calculator-output" aria-live="polite">
-                        <div class="calculator-echo" id="calculatorEcho" aria-hidden="true"></div>
-                        <div class="result-row">
+                        <div class="calculator-output__zeile">
+                            <div class="calculator-echo" id="calculatorEcho" aria-hidden="true"></div>
                             <div class="result-display" id="resultDisplay">0</div>
                         </div>
-                        <div class="calculator-output-body">
-                            <div id="calculatorTextOutput" class="calculator-output-text"></div>
-                        </div>
+                        <div id="calculatorTextOutput" class="calculator-output-text"></div>
                     </section>
 
                     <div class="main-input">
                         <input type="text" id="mainInput" name="calc-main-input" inputmode="decimal" autocomplete="off"
                             autocapitalize="off" spellcheck="false"
-                            placeholder="Rechnung, Gleichung oder Kommando eingeben"
+                            placeholder="Rechnung oder Gleichung"
                             aria-label="Rechnung, Gleichung oder Kommando eingeben">
                     </div>
 

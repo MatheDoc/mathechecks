@@ -4,84 +4,58 @@
 .calculator-overlay .calculator-container[hidden],
 .tool-ref[hidden],
 .tool-ref__body[hidden],
-.tool-ref__blatt[hidden],
-.tool-ref__close[hidden] {
+.tool-ref__blatt[hidden] {
     display: none;
 }
 
 .tool-ref {
-    /* Hinterlegte Fläche wie in der Karte (cards.css), hier für die Tipps */
-    --akzent-flaeche: color-mix(in srgb, var(--accent) 11.2%, transparent);
     position: absolute;
     inset: 0;
     display: flex;
     flex-direction: column;
-    background: var(--bg);
+    background: var(--panel-solid);
     color: var(--text-body);
-}
-
-/* Kopf wie beim Rechner (--werkzeug-kopf-h, rahmen.css) */
-.tool-ref__head {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-sizing: border-box;
-    height: var(--werkzeug-kopf-h);
-    padding: 0 10px 0 16px;
-    border-bottom: 1px solid var(--border);
-}
-
-.tool-ref__title {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: 0;
-    overflow: hidden;
-    color: var(--text);
-    font-size: 0.9rem;
-    font-weight: 700;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.tool-ref__close {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text-dim);
-    cursor: pointer;
-}
-
-.tool-ref__close:hover {
-    background: var(--surface-hi);
-    color: var(--text);
-}
-
-.tool-ref__close svg {
-    width: 18px;
-    height: 18px;
 }
 
 .tool-ref__body {
     flex: 1 1 auto;
     min-height: 0;
     overflow: auto;
-    padding: 14px 16px 24px;
+    padding: 16px 18px 24px;
     /* Schrift wie im Kartenkörper (cards.css, .check-card__body) */
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     line-height: 1.6;
     overscroll-behavior: contain;
 }
 
-.tool-ref__body .tool-tipps {
+/* Tipps: Frage fett, Antwort darunter, mit Linien getrennt */
+.tool-tipps {
+    margin: -12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tool-ref__body .tool-tipps > li {
     margin: 0;
+    padding: 12px 0;
+}
+
+.tool-tipps > li + li {
+    border-top: 1px solid var(--border);
+}
+
+.tool-tipps :is(b, span) {
+    display: block;
+}
+
+.tool-tipps b {
+    color: var(--text);
+    font-weight: 650;
+}
+
+.tool-tipps span {
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 /* Beispiel in der Spalte: Lesetext wie im Skript (dort .page-skript-md), hier ohne dessen Seitenstile */
@@ -124,7 +98,7 @@
     flex: 1 1 auto;
     min-height: 0;
     overflow: hidden;
-    background-color: var(--bg);
+    background-color: var(--panel-solid);
     background-image:
         linear-gradient(var(--karo-linie) 1px, transparent 1px),
         linear-gradient(90deg, var(--karo-linie) 1px, transparent 1px);
@@ -142,13 +116,8 @@
     margin: 0;
 }
 
-.tool-ki__btn {
+.tool-ki .knopf {
     justify-self: start;
-}
-
-.tool-ki__btn:disabled {
-    opacity: 0.6;
-    cursor: progress;
 }
 
 .tool-ki__status {
@@ -157,7 +126,7 @@
 }
 
 /* Notizen: Text je Check (notes-store.js); füllt die Spalte */
-.tool-ref__body:has(.tool-notes) {
+.tool-ref__body:not([hidden]):has(.tool-notes) {
     display: flex;
 }
 
@@ -171,22 +140,29 @@
 
 .tool-notes__input {
     flex: 1 1 auto;
-    min-height: 200px;
+    min-height: 160px;
     width: 100%;
     box-sizing: border-box;
     padding: 12px 14px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
+    border: 1.5px solid var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-bg);
     color: var(--text);
     font: inherit;
-    line-height: 1.55;
     resize: none;
 }
 
+/* iPad und Handy vergrößern die Seite beim Antippen von Feldern unter 16 px */
+@media (pointer: coarse) {
+    .tool-notes__input {
+        font-size: 16px;
+    }
+}
+
 .tool-notes__input:focus {
-    outline: none;
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    outline: 0;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .tool-notes__status {

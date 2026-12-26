@@ -1,5 +1,5 @@
 // Übernahme von Rechner-Ergebnissen in Antwortfelder.
-// Ziel ist das zuletzt angeklickte Antwortfeld; bei offenem Rechner trägt es oben links ein kleines 🧮-Abzeichen.
+// Ziel ist das zuletzt angeklickte Antwortfeld; bei offenem Rechner trägt es oben links ein kleines Rechner-Abzeichen.
 // Die Wert-Chips im Verlauf (history.js) schreiben über window.CalculatorAnswerTarget in dieses Feld.
 (() => {
     const TARGET_SELECTOR = [
@@ -16,7 +16,7 @@
     badge.className = 'calc-target-badge';
     badge.setAttribute('aria-hidden', 'true');
     badge.title = 'Ziel für Werte aus dem Taschenrechner';
-    badge.textContent = '🧮';
+    badge.innerHTML = '<i class="fa-solid fa-calculator"></i>';
 
     function isUsable(field) {
         return Boolean(field && field.isConnected && !field.disabled && !field.readOnly);

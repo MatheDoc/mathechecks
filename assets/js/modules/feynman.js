@@ -17,7 +17,7 @@ import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluatio
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-link";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261226-warmup";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261226-komma";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261226-spalte";
 import { vennKontext } from "../visuals/venn.js?v=20261226-komma";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 

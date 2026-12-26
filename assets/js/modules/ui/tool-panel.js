@@ -31,7 +31,7 @@ const MODULE_LOCKS = {
   },
 };
 const CHECK_TOOLS = new Set(["tipps", "beispiel", "ki", "notizen"]);
-const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", notizen: "Meine Notizen", rechner: "Taschenrechner", blatt: "Blatt" };
+const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", notizen: "Meine Notizen", rechner: "Rechner", blatt: "Blatt" };
 // Schmal fehlt der Platz für ein Blatt zum Schreiben
 const SCHMAL = window.matchMedia("(max-width: 699.98px)");
 const BEISPIEL_CACHE = new Map();
@@ -63,23 +63,19 @@ function getTipps(check) {
   return Array.isArray(check?.Tipps) ? check.Tipps.map(normalizeTipp).filter((tipp) => tipp.response) : [];
 }
 
-// Tipps als Liste im gleichen Markup wie im Recall (recall-list, recall-tipp__cue/__response).
 function buildTippsList(check) {
   const tipps = getTipps(check);
   if (!tipps.length) return null;
   const list = document.createElement("ul");
-  list.className = "recall-list recall-list--tips tool-tipps";
+  list.className = "tool-tipps";
   tipps.forEach((tipp) => {
     const item = document.createElement("li");
-    item.className = "recall-list__item";
     if (tipp.cue) {
-      const cue = document.createElement("span");
-      cue.className = "recall-tipp__cue";
+      const cue = document.createElement("b");
       cue.textContent = tipp.cue;
       item.appendChild(cue);
     }
     const response = document.createElement("span");
-    response.className = "recall-tipp__response";
     response.textContent = tipp.response;
     item.appendChild(response);
     list.appendChild(item);
@@ -144,7 +140,7 @@ function renderKi(body, token) {
   intro.textContent = entry?.intro || "";
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "tool-ki__btn";
+  button.className = "knopf knopf--haupt";
   button.textContent = "Auftrag kopieren";
   const status = document.createElement("p");
   status.className = "tool-ki__status";
