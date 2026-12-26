@@ -34,12 +34,22 @@ function form(){const r=$('.rahmen');if(!r)return;const w=innerWidth,neu=w<OBEN;
  const l=$('.leiste'),k=$('[data-leiste]');l.classList.toggle('auf',oben&&!!wunsch);k.hidden=!oben&&!istModul();k.style.display=k.hidden?'none':'';k.setAttribute('aria-expanded',oben?!!wunsch:breit);k.setAttribute('aria-label',`${istModul()?'Checks':'Menü'} ${(oben?wunsch:breit)?'einklappen':'ausklappen'}`);platz()}
 let zweispaltig=null;
 function platz(){const c=$('.cq'),p=$('.platz',v);if(!p)return;if(!c)return p.textContent='';const b=Math.round(c.clientWidth),k=$('.karte',c),i=$('.inhalt',c),sp=getComputedStyle(i).gridTemplateColumns.split(' ').length;p.textContent=`Platz fürs Modul: ${b} px, ${k.classList.contains('m-schmal')||sp<2?'eine Spalte':'zwei Spalten'}`;const s=b>0&&innerWidth<=600;if(zweispaltig!==null&&s!=zweispaltig&&$('.baumf'))karteNeu();zweispaltig=s}
-const beob=new ResizeObserver(platz);
+let letzteB=0;const beob=new ResizeObserver(()=>{platz();const b=$('.cq')?.clientWidth;if(b!=letzteB){letzteB=b;klappen()}});
 const dunkel=()=>R.dataset.theme?R.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-function vorschau(){const b=(k,x,t,an)=>`<button data-${k}="${x}" aria-pressed="${an}">${t}</button>`,ton=R.dataset.ton||'indigo',sg=R.dataset.signal||'gelb';
- v.innerHTML=`<div><span>Farbton</span>${b('ton','blau','Blauer',ton=='blau')}${b('ton','indigo','Indigo',ton=='indigo')}${b('ton','violett','Violetter',ton=='violett')}</div><div><span>Weiter-Knopf</span>${b('sig','gelb','Gelb',sg=='gelb')}${b('sig','weiss','Weiß',sg=='weiss')}</div>${seite=='training'?`<div><span>Aufgabentyp</span>${Object.entries(TYPEN).map(([k,t])=>b('typ',k,t,k==typ)).join('')}</div>`:''}<div>${b('hell','',dunkel()?'Hell':'Dunkel',false)}</div><span class="platz"></span>`}
-function leeren(){if(seite!='training')return;$$('#karte .f input').forEach(i=>{i.value='';i.placeholder=''});$$('#karte .mcf button').forEach(b=>b.setAttribute('aria-pressed',false))}
-function markiere(){$$('#karte .mcf[data-l]').forEach(f=>$$('button',f)[f.dataset.l]?.classList.add('lsg'))}
+function vorschau(){const b=(k,x,t,an)=>`<button data-${k}="${x}" aria-pressed="${an}">${t}</button>`;
+ v.innerHTML=`${seite=='training'?`<div><span>Aufgabentyp</span>${Object.entries(TYPEN).map(([k,t])=>b('typ',k,t,k==typ)).join('')}</div>`:''}<div>${b('hell','',dunkel()?'Hell':'Dunkel',false)}</div><span class="platz"></span>`}
+function leeren(){if(seite!='training')return;$$('#karte .f input').forEach(i=>{i.value='';i.placeholder=''});$$('#karte [data-mc]').forEach(b=>b.setAttribute('aria-pressed',false))}
+function markiere(){$$('#karte .mcf[data-l]').forEach(f=>$$('[data-mc]',f)[f.dataset.l]?.classList.add('lsg'));klappen()}
+// Auswahlfelder: angezeigte Wahl, Liste als Popover, Feld neben kurzen Fragen
+const zeigeWahl=f=>{const w=$$('[data-mc]',f).find(x=>x.getAttribute('aria-pressed')=='true');$('.wahl span',f).innerHTML=w?w.innerHTML:'Auswählen';f.classList.toggle('leer',!w)};
+function klappen(){$$('#karte .mcf[data-l]').forEach(f=>{const o=$('.opt',f);if(f.classList.contains('klapp')){if(!o.popover)o.popover='auto';else if(o.matches(':popover-open'))o.hidePopover();
+  o.style.cssText='display:flex;visibility:hidden;width:max-content;max-width:none';f.breit=o.offsetWidth;o.style.cssText=''}zeigeWahl(f)});
+ // kurze Frage: Feld daneben, sonst darunter; in einer Aufgabe einheitlich
+ const li=$$('#karte .fragen li').filter(l=>$('.klapp',l));li.forEach(l=>l.classList.remove('langf'));const lang=li.some(l=>{const r=document.createRange();r.selectNodeContents(l.firstElementChild);return $$('.mcf,.f',l).length!=1||r.getBoundingClientRect().width+$('.mcf',l).breit+98>l.clientWidth});li.forEach(l=>l.classList.toggle('langf',lang))}
+document.addEventListener('toggle',e=>{const o=e.target;if(!o.matches?.('.opt')||e.newState!='open')return;const w=o.previousElementSibling.getBoundingClientRect(),h=o.offsetHeight,fuss=innerWidth<=700?84:8,unten=innerHeight-fuss-w.bottom-4,oben=w.top-12;
+ o.style.minWidth=w.width+'px';o.style.left=Math.max(8,Math.min(w.left,innerWidth-8-o.offsetWidth))+'px';o.style.top=(h<=unten||unten>=oben?w.bottom+4:Math.max(8,w.top-4-h))+'px';o.style.maxHeight=(h<=unten||unten>=oben?unten:oben)+'px';($('[aria-pressed=true]',o)||$('[data-mc]',o)).focus({preventScroll:true})},true);
+addEventListener('scroll',()=>$$('.klapp .opt').forEach(o=>o.matches(':popover-open')&&o.hidePopover()),{passive:true});
+document.addEventListener('keydown',e=>{const b=e.target.closest?.('.klapp .opt [data-mc]'),r={ArrowDown:1,ArrowUp:-1}[e.key];if(!b||!r)return;e.preventDefault();const l=$$('[data-mc]',b.parentElement);l[(l.indexOf(b)+r+l.length)%l.length].focus()});
 function karteNeu(){$('.cq').innerHTML=MODUL[seite]();leeren();markiere();nachbau();platz()}
 let uhr;function nachbau(){clearTimeout(uhr);const s=$('.sperr');if(s)uhr=setTimeout(()=>s.disabled=false,parseFloat(s.style.getPropertyValue('--dauer'))*1000);if(seite=='warmup')$$('.schritt').forEach((e,j)=>{const x=stand('wu').s[stand('wu').i][j];if(x?.gepr)$$('.f',e).forEach(pruefe)})}
 function zeige(){const [s,n,t]=location.hash.slice(1).split('-');seite=BAU[s]||MODUL[s]?s:'start';if(+n>=1&&+n<=12)CHECK=+n;typ=TYPEN[t]&&seite=='training'?t:'check';if(typ!='check')aufg=typ;if(oben)wunsch=null;if(SPERRE[seite]?.[BLATT])BLATT=null;
@@ -47,7 +57,7 @@ function zeige(){const [s,n,t]=location.hash.slice(1).split('-');seite=BAU[s]||M
 const zu=(s,n=CHECK,t)=>{const h='#'+s+(BAU[s]?'':'-'+n)+(t&&t!='check'?'-'+t:'');if(location.hash==h)zeige();else location.hash=h};
 
 const felder=()=>$$('#karte .f,#karte .mcf[data-l]');
-function pruefe(f){f.classList.remove('ok','no','zeig');if(f.matches('.mcf')){const w=$$('button',f).findIndex(x=>x.getAttribute('aria-pressed')=='true');if(w>=0)f.classList.add(w==f.dataset.l?'ok':'no')}else{const i=$('input',f);if(i.dataset.l=='NaN'&&i.value.trim())f.classList.add(i.value=='keine'?'ok':'no');else if(i.value.trim())f.classList.add(Math.abs(lies(i.value)-i.dataset.l)<=+i.dataset.t+1e-9?'ok':'no')}return f.classList.contains('ok')}
+function pruefe(f){f.classList.remove('ok','no','zeig');if(f.matches('.mcf')){const w=$$('[data-mc]',f).findIndex(x=>x.getAttribute('aria-pressed')=='true');if(w>=0)f.classList.add(w==f.dataset.l?'ok':'no')}else{const i=$('input',f);if(i.dataset.l=='NaN'&&i.value.trim())f.classList.add(i.value=='keine'?'ok':'no');else if(i.value.trim())f.classList.add(Math.abs(lies(i.value)-i.dataset.l)<=+i.dataset.t+1e-9?'ok':'no')}return f.classList.contains('ok')}
 const meld=(t,l='')=>{const s=$('[data-status]');s.textContent=t;s.dataset.lage=l};
 function pruefen(){const f=felder();f.forEach(pruefe);const z=k=>f.filter(x=>x.classList.contains(k)).length,ok=z('ok'),no=z('no'),alles=ok==f.length;meld(alles?'Alles richtig.':no?'Schau dir an, was rot markiert ist.':ok?'Bis hierhin richtig.':'Fülle ein Feld aus.',alles?'ok':no?'no':'');
  if(alles){const b=$('[data-pruefen]');b.outerHTML='<button class="haupt" data-naechste>Nächste Aufgabe</button>';$('[data-loesung]').classList.add('unsicht')}}
@@ -66,7 +76,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-zuk
  else if('leiste' in d){wunsch=oben?!wunsch:!$('.rahmen').classList.contains('breit');form()}
  else if(d.check)zu(d.modul||seite,+d.check);
  else if(d.zu)zu(d.zu);
- else if(d.ton){R.dataset.ton=d.ton;vorschau();platz()}else if(d.sig){R.dataset.signal=d.sig;vorschau();platz()}
  else if(d.typ)zu('training',CHECK,d.typ);
  else if('hell' in d){R.dataset.theme=dunkel()?'light':'dark';vorschau();platz()}
  else if(d.blatt)blatt(d.blatt);
@@ -79,7 +88,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-zuk
  else if('auf' in d){const z=stand('wu');z.s[z.i][+d.j]={ok:1};karteNeu()}
  else if('wupruef' in d){const z=stand('wu'),j=+d.j,fs=$$('.f',b.closest('.schritt')),val=fs.map(f=>$('input',f).value),ok=fs.map(pruefe).every(Boolean);z.s[z.i][j]={v:val,ok,hin:!ok,gepr:1};karteNeu()}
  else if(d.wu){stand('wu').i+=+d.wu;karteNeu()}
- else if('mc' in d){const f=b.closest('.mcf');f.classList.remove('ok','no','zeig');geaendert();$$('button',f).forEach(x=>x.setAttribute('aria-pressed',x==b))}
+ else if('mc' in d){const f=b.closest('.mcf');f.classList.remove('ok','no','zeig');geaendert();$$('[data-mc]',f).forEach(x=>x.setAttribute('aria-pressed',x==b));zeigeWahl(f);if(f.classList.contains('klapp')){$('.opt',f).hidePopover();$('.wahl',f).focus({preventScroll:true})}}
  else if(d.antwort){stand('test').w=+d.antwort;$$('[data-antwort]').forEach(x=>x.setAttribute('aria-checked',x==b));$('[data-test=antworten]').disabled=false}
  else if(d.test){TEST[d.test](stand('test'));karteNeu();$('.antworten button,[data-test=naechste]')?.focus({preventScroll:true})}
  else if(d.recall){RECALL[d.recall](stand('recall'));karteNeu();$('[data-recalltext]')?.focus({preventScroll:true})}
@@ -95,4 +104,4 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  else if(t.closest('.f')){t.closest('.f').classList.remove('ok','no','zeig');geaendert()}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&oben&&wunsch){wunsch=null;form();$('[data-leiste]').focus()}if(e.key!='Enter')return;const t=e.target;if(t.id=='ein')rechnen();else if(t.closest('.f')&&t.tagName=='INPUT'){const w=t.closest('.schritt')?.querySelector('[data-wupruef]');w?w.click():pruefen()}});
 document.addEventListener('mousedown',e=>{if(e.target.closest('[data-k]'))e.preventDefault()});
-addEventListener('hashchange',zeige);addEventListener('resize',form);LOG=[];EIN='';zeige()}
+addEventListener('hashchange',zeige);addEventListener('resize',form);LOG=[];EIN='';zeige();document.fonts.ready.then(klappen)}
