@@ -92,22 +92,22 @@
         {
             "frage": "Gegeben ist \\(f(x)=x^2-3\\). Wie liegt der Punkt \\(P(2\\mid 3)\\) zum Graphen?",
             "antworten": ["oberhalb des Graphen", "auf dem Graphen", "unterhalb des Graphen", "Das lässt sich nicht entscheiden."],
-            "fehler": ["Punktprobe nicht durchgeführt", "Vergleich umgedreht", "Punktprobe unbekannt"]
+            "fehler": ["Punktprobe nicht durchgeführt", "Vergleich umgedreht", "Doch: \\(f(2)=1\\), der Punkt liegt mit \\(y=3\\) darüber."]
         },
         {
             "frage": "Gegeben ist \\(f(x)=2x^2\\). Wie liegt der Punkt \\(P(-1\\mid 2)\\) zum Graphen?",
             "antworten": ["auf dem Graphen", "oberhalb des Graphen", "unterhalb des Graphen", "Das lässt sich nicht entscheiden."],
-            "fehler": ["\\((-1)^2\\) als \\(-1\\) gerechnet", "Vergleich ohne Rechnung", "Punktprobe unbekannt"]
+            "fehler": ["\\((-1)^2\\) als \\(-1\\) gerechnet", "Vergleich ohne Rechnung", "Doch: \\(f(-1)=2\\), der Punkt liegt genau auf dem Graphen."]
         },
         {
             "frage": "Gegeben ist \\(f(x)=-x^2+5\\). Wie liegt der Punkt \\(P(1\\mid 2)\\) zum Graphen?",
             "antworten": ["unterhalb des Graphen", "oberhalb des Graphen", "auf dem Graphen", "Das lässt sich nicht entscheiden."],
-            "fehler": ["Vergleich umgedreht", "Punktprobe nicht durchgeführt", "Punktprobe unbekannt"]
+            "fehler": ["Vergleich umgedreht", "Punktprobe nicht durchgeführt", "Doch: \\(f(1)=4\\), der Punkt liegt mit \\(y=2\\) darunter."]
         },
         {
             "frage": "Wie prüfst du, ob \\(P(3\\mid 7)\\) auf dem Graphen von \\(f\\) liegt?",
             "antworten": ["\\(f(3)\\) berechnen und mit \\(7\\) vergleichen", "\\(f(7)\\) berechnen und mit \\(3\\) vergleichen", "\\(f(x)=0\\) lösen", "\\(3\\) und \\(7\\) addieren"],
-            "fehler": ["Koordinaten vertauscht", "Nullstellen statt Punktprobe", "keine sinnvolle Methode"]
+            "fehler": ["Koordinaten vertauscht", "Nullstellen statt Punktprobe", "\\(3\\) gehört in den Term, \\(7\\) ist der Vergleichswert."]
         }
     ]
 }
