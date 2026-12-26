@@ -15,7 +15,7 @@ const SPIEL = Spiel({
       { key: 'sendung', title: 'Auf Sendung', kurz: 'Zeitung und Fernsehen wollen Zusagen. Was kannst du halten?', checks: [BV(1), BV(6), BV(8), BV(9)] },
     ] },
     { name: 'Las Vegas', thema: 'Zufall oder Betrug: Wann ziehst du ein Rad aus dem Verkehr?', kapitel: [
-      { key: 'gezinkt', title: 'Das gezinkte Rad', kurz: 'Ein Rad trifft auffällig. Ab wann legst du es still?', checks: [HT(1), HT(2)], folgt: true },
+      { key: 'gezinkt', title: 'Das gezinkte Rad', kurz: 'Ein Rad trifft auffällig. Ab wann legst du es still?', checks: [HT(1), HT(2)] },
       { key: 'kleingedruckt', title: 'Das Kleingedruckte', kurz: 'Die Versicherung verlangt Sicherheit. Wie viele Probedrehs reichen gerade?', checks: [HT(2), HT(3)], folgt: true },
     ] },
   ],

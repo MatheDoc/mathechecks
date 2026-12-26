@@ -16,8 +16,8 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `velotec-gemeinsam/` | Kostenfunktion, Rechner und Aussehen für die Kapitel beider Velotec-Spiele. |
 | `aussenposten-1/` | „Außenposten“ auf dem Baustein, mit den Kapiteln „Zwei Funksprüche“, „Jede Tonne zählt“, „Strandgut“ und „Alles muss raus“. |
 | `aussenposten-gemeinsam/` | Güter, Stationen, Diagramm, Matrizenrechner, Bilder und Aussehen für die Kapitel des Außenpostens. |
-| `bude-1/` | „Die Bude“ auf dem Baustein, bisher mit den Kapiteln „Krauses Erbe“, „Das Plakat“, „Die Abendshow“ und „Auf Sendung“, die übrigen zwei sind angekündigt. |
-| `bude-gemeinsam/` | Räder, Verteilungstabelle, Gleichungslöser, Bilder und Aussehen für die Kapitel der neuen Bude. |
+| `bude-1/` | „Die Bude“ auf dem Baustein, bisher mit den Kapiteln „Krauses Erbe“, „Das Plakat“, „Die Abendshow“, „Auf Sendung“ und „Das gezinkte Rad“, das letzte ist angekündigt. |
+| `bude-gemeinsam/` | Räder, Verteilungstabelle, Gleichungslöser, Binomial-Rechner, Testregeln, Bilder und Aussehen für die Kapitel der neuen Bude. |
 | `deadstock-1/` | „Deadstock“ auf dem Baustein, mit allen sechs Kapiteln. |
 | `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Lagerfilter, Venn-Blatt, Bilder und Aussehen für die Kapitel von Deadstock. |
 | `deadstock/index.html` | Nur noch eine Umleitung auf `deadstock-1/`, das die alte Fassung am 2026-12-26 ersetzt hat. |
