@@ -3,10 +3,9 @@ import { recordUserActivity, getUserRecallProficiency, extractRecallProficiencyR
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261221-blatt";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
-import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261221-blatt";
+import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261226-recall";
 import { initCheckStage } from "./ui/check-stage.js?v=20261226-rahmen";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
-import { renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
 
@@ -97,7 +96,7 @@ function getCheckCardAnchorId(checkId) {
 }
 
 function renderInfo(root, text) {
-  root.innerHTML = `<p style="color:var(--text-dim);line-height:1.6;">${text}</p>`;
+  root.innerHTML = `<p class="module-status">${text}</p>`;
   void renderMath(root);
 }
 
@@ -144,25 +143,18 @@ function getQueryTipps(check) {
   return order === "fixed" ? tipps : shuffleArray(tipps);
 }
 
-// Abfragepunkt: Frage (oder Stichwort), Freitextfeld in Tinte (Feldbaustein des Trainings, feld.css) und eine
-// Zeile mit reservierter Höhe für die Rückmeldung der KI. Die Lösung kommt als Schild unter das Feld.
-function renderCueItemsMarkup(items, cardAnchorId) {
+// Eine Frage: Frage als Überschrift, darunter ein Schreibfeld. Zu sehen ist immer nur eine.
+function renderFragenMarkup(items, cardAnchorId) {
   const entries = items.length ? items : [{ cue: "", response: "" }];
   return entries
     .map((item, index) => {
       const inputId = `recall-input-${cardAnchorId}-${index}`;
-      const label = item.cue ? escapeHtml(item.cue) : `Punkt ${index + 1}`;
       return `
-        <div class="recall-punkt" data-recall-cue-item data-cue="${escapeHtml(item.cue)}" data-response="${escapeHtml(item.response)}">
-          <label class="recall-punkt__cue" for="${inputId}">${label}</label>
-          ${renderFreitextFeldMarkup({
-    id: inputId,
-    inputClass: "recall-input-slot",
-    inputAttrs: `data-recall-slot="${index}"`,
-    placeholder: "Deine Antwort, sonst leer lassen",
-    maxlength: 240,
-    augeLabel: "Lösung zu diesem Punkt zeigen",
-  })}
+        <div data-recall-cue-item data-cue="${escapeHtml(item.cue)}" data-response="${escapeHtml(item.response)}" hidden>
+          <label class="lern-frage" for="${inputId}">${item.cue ? escapeHtml(item.cue) : `Punkt ${index + 1}`}</label>
+          <span class="answer-field-group answer-field-group--text" data-feld-zustand="offen">
+            <textarea class="answer-input recall-input-slot" id="${inputId}" rows="5" maxlength="240" data-answer-text placeholder="Schreib auf, was du noch weißt"></textarea>
+          </span>
         </div>
       `;
     })
@@ -170,9 +162,9 @@ function renderCueItemsMarkup(items, cardAnchorId) {
 }
 
 function classifyRecallScore(score) {
-  if (score >= RECALL_SCORE_THRESHOLDS.correct) return { label: "korrekt", cls: "correct" };
-  if (score >= RECALL_SCORE_THRESHOLDS.partial) return { label: "teilweise", cls: "partial" };
-  return { label: "nicht erkannt", cls: "wrong" };
+  if (score >= RECALL_SCORE_THRESHOLDS.correct) return "richtig";
+  if (score >= RECALL_SCORE_THRESHOLDS.partial) return "teilweise";
+  return "falsch";
 }
 
 function hasRecallEvaluationScore(value) {
@@ -244,8 +236,6 @@ function applyInitialReveal(root) {
   }, 85);
 }
 
-// Fragen einzeln nacheinander; mit ?fragen=alle zum Vergleich alle auf einmal.
-const FRAGEN_EINZELN = new URLSearchParams(window.location.search).get("fragen") !== "alle";
 // Lesezeit für die Lösungen, bevor die Lücken noch einmal abgefragt werden
 const EINPRAEGEN_JE_LUECKE_MS = 3000;
 const EINPRAEGEN_MAX_MS = 12000;
@@ -264,6 +254,7 @@ function renderCard(check, aiAccess = null) {
   )}" data-recall-ref-count="${fixedTipps.length}"${evaluationBlocked ? " data-recall-blocked" : ""}>
       <article class="check-card check-card--recall" data-recall-card>
         <div class="check-card__header">
+          <span class="check-card__stand" data-recall-stand></span>
           <div class="check-card__header-actions">
             <ol class="check-card__verlauf" data-recall-verlauf aria-label="Ablauf"></ol>
             ${renderRateBadgeMarkup("Recall-Quote")}
@@ -273,19 +264,21 @@ function renderCard(check, aiAccess = null) {
           <div class="lern-spalte">
             <div class="lern-start" data-recall-stage="start">
               <button class="knopf knopf--haupt" type="button" data-recall-start>Start</button>
+              ${renderAiEvaluationGateMarkup(aiAccess)}
             </div>
-            <div data-recall-stage="abfrage" hidden>
-              <p class="lern-auftrag" data-recall-auftrag aria-live="polite"></p>
-              <div class="recall-cue-list feld-bereich" data-recall-cue-list>
-                ${renderCueItemsMarkup(queryTipps, cardAnchorId)}
-              </div>
+            <div class="recall-fragen feld-bereich" data-recall-stage="abfrage" hidden>
+              ${renderFragenMarkup(queryTipps, cardAnchorId)}
+            </div>
+            <div data-recall-stage="ergebnis" hidden>
+              <p class="bilanz-titel" data-recall-titel tabindex="-1"></p>
+              <p class="bilanz-auftrag" data-recall-auftrag></p>
+              <ul class="bilanz" data-recall-bilanz></ul>
             </div>
           </div>
         </div>
-        <div class="check-card__fuss">
-          <button class="knopf knopf--still" type="button" data-recall-neben hidden></button>
+        <div class="check-card__fuss" data-recall-fuss hidden>
+          <button class="knopf knopf--still" type="button" data-recall-neben></button>
           <span class="check-card__fuss-status" data-recall-status role="status"></span>
-          ${evaluationBlocked ? `<template data-recall-gate>${renderAiEvaluationGateMarkup(aiAccess)}</template>` : ""}
           <button class="knopf knopf--haupt" type="button" data-recall-main></button>
         </div>
       </article>
@@ -302,33 +295,22 @@ function computeRecallImprovementScore(firstScore, bestScore) {
   return boundedFirst + (boundedBest - boundedFirst) * RECALL_IMPROVEMENT_WEIGHT;
 }
 
-function showPunktLoesung(itemEl) {
-  const badge = showFeldLoesung(itemEl, itemEl?.dataset.response || "");
-  if (badge) void renderMath(badge);
-}
-
-// Ergebnis eines Punkts: richtig grün; teilweise gelb mit Hinweis und Auge (Lösung auf Wunsch, nur in der
-// ersten Runde); sonst rot mit Lösung. Leer gelassen: nur die Lösung, ohne Rot.
-function zeigePunktErgebnis(itemEl, state, { hinweisZuerst }) {
-  const input = itemEl.querySelector(".recall-input-slot");
-  input.readOnly = true;
-  if (state.unchecked) {
-    showPunktLoesung(itemEl);
-    setFeldZustand(itemEl, "fertig");
-    setFeldRueckmeldung(itemEl, "Dieser Punkt konnte nicht automatisch bewertet werden.", "neutral");
-    return;
-  }
-  const { cls } = classifyRecallScore(state.rawScore);
-  if (!state.leer) {
-    input.classList.add({ correct: "is-correct", partial: "is-partial", wrong: "is-incorrect" }[cls]);
-    setFeldRueckmeldung(itemEl, state.reason, cls);
-  }
-  if (cls === "partial" && hinweisZuerst) {
-    setFeldZustand(itemEl, "falsch");
-    return;
-  }
-  setFeldZustand(itemEl, "fertig");
-  if (cls !== "correct") showPunktLoesung(itemEl);
+// Eine Zeile der Auswertung: Zeichen, Frage, eigene Antwort, Rückmeldung, Lösung.
+// lage: richtig | teilweise | falsch | "" (ohne Wertung). verdeckt: Die Lösung wartet hinter einem Knopf; ihr Platz ist frei.
+function renderBilanzZeile({ item, antwort, lage = "", hinweis = "", verdeckt = false }) {
+  return `
+    <li class="bilanz__zeile" data-lage="${lage}">
+      <div>
+        <p class="bilanz__frage">${escapeHtml(item.cue)}</p>
+        <p class="bilanz__detail">${antwort ? `Deine Antwort: <span class="mathjax_ignore">${escapeHtml(antwort)}</span>` : "Nicht beantwortet"}</p>
+        ${hinweis ? `<p class="bilanz__detail">${escapeHtml(hinweis)}</p>` : ""}
+        <div class="bilanz__loesung"${verdeckt ? " data-verdeckt" : ""}>
+          <p class="bilanz__detail" tabindex="-1">Lösung: <b>${escapeHtml(item.response)}</b></p>
+          ${verdeckt ? '<button class="knopf" type="button" data-recall-loesung>Lösung zeigen</button>' : ""}
+        </div>
+      </div>
+    </li>
+  `;
 }
 
 // Rohdaten des Durchgangs für den Taskscore (nur bewertete Punkte). Lösungen erscheinen erst nach dem ersten
@@ -360,12 +342,16 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
     const checkId = section?.getAttribute("data-check-id") || "";
     const check = section?.__recallCheck || null;
     const blocked = Boolean(section?.hasAttribute("data-recall-blocked"));
-    const gateHtml = card.querySelector("template[data-recall-gate]")?.innerHTML || "";
 
     const stageEls = {
       start: card.querySelector('[data-recall-stage="start"]'),
       abfrage: card.querySelector('[data-recall-stage="abfrage"]'),
+      ergebnis: card.querySelector('[data-recall-stage="ergebnis"]'),
     };
+    const standEl = card.querySelector("[data-recall-stand]");
+    const titelEl = card.querySelector("[data-recall-titel]");
+    const bilanzEl = card.querySelector("[data-recall-bilanz]");
+    const fussEl = card.querySelector("[data-recall-fuss]");
     const auftragEl = card.querySelector("[data-recall-auftrag]");
     const mainBtn = card.querySelector("[data-recall-main]");
     const nebenBtn = card.querySelector("[data-recall-neben]");
@@ -397,19 +383,20 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
       for (const [key, el] of Object.entries(stageEls)) {
         if (el) el.hidden = key !== name;
       }
+      // Vor dem Start steht nur der Startknopf in der Karte
+      fussEl.hidden = name === "start";
+      if (name === "start") standEl.textContent = itemEls.length === 1 ? "1 Frage" : `${itemEls.length} Fragen`;
+      if (name === "ergebnis") standEl.textContent = blocked ? "Vergleich" : "Auswertung";
     }
 
     function setStatus(text = "") {
-      if (!statusEl) return;
-      if (text) statusEl.textContent = text;
-      else statusEl.innerHTML = blocked ? gateHtml : "";
+      statusEl.textContent = text;
     }
 
     function setKnoepfe({ haupt, neben = null }) {
       stopWarten();
       hauptAktion = haupt.aktion;
       mainBtn.innerHTML = haupt.html;
-      mainBtn.style.visibility = haupt.html ? "visible" : "hidden";
       nebenAktion = neben?.aktion || null;
       nebenBtn.hidden = !neben;
       if (neben) nebenBtn.innerHTML = neben.html;
@@ -439,8 +426,10 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
       mainBtn.disabled = busy;
     }
 
-    function scrollNachOben() {
+    // Neue Ansicht: Die Karte beginnt oben; am Handy scrollt die Seite statt der Karte
+    function zeigeAnfang(el) {
       card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
+      el?.scrollIntoView({ block: "nearest" });
     }
 
     /* ── Fragen ── */
@@ -451,22 +440,19 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
       position = 0;
       offen.forEach((index) => {
         inputOf(index).value = "";
-        resetFreitextFeld(itemEls[index]);
+        inputOf(index).readOnly = false;
       });
       setStage("abfrage");
-      zeigeFragen();
+      zeigeFrage();
     }
 
-    function zeigeFragen({ fokus = true } = {}) {
-      const einzeln = FRAGEN_EINZELN;
-      const letzte = !einzeln || position === offen.length - 1;
-      const sichtbar = new Set(einzeln ? [offen[position]] : offen);
-      itemEls.forEach((el, index) => { el.hidden = !sichtbar.has(index); });
+    function zeigeFrage() {
+      const letzte = position === offen.length - 1;
+      const aktuell = offen[position];
+      itemEls.forEach((el, index) => { el.hidden = index !== aktuell; });
 
-      auftragEl.textContent = einzeln
-        ? `Frage ${position + 1} von ${offen.length}`
-        : runde === 1 ? "Was weißt du?" : "Weißt du es jetzt?";
-      setVerlauf(runde === 1 ? 0 : 1, einzeln ? (position + 1) / offen.length : undefined);
+      standEl.innerHTML = `Frage ${position + 1} <small>von ${offen.length}</small>`;
+      setVerlauf(runde === 1 ? 0 : 1, (position + 1) / offen.length);
       setStatus();
       setKnoepfe({
         haupt: letzte
@@ -474,16 +460,16 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
             ? { html: "Lösungen ansehen", aktion: zeigeVergleich }
             : { html: "Mit KI auswerten", aktion: () => void werteAus() }
           : { html: "Weiter", aktion: () => geheZu(position + 1) },
-        neben: einzeln && position > 0 ? { html: "← Zurück", aktion: () => geheZu(position - 1) } : null,
+        neben: position > 0 ? { html: "← Zurück", aktion: () => geheZu(position - 1) } : null,
       });
-      scrollNachOben();
-      if (fokus) inputOf(offen[position]).focus({ preventScroll: true });
+      zeigeAnfang(itemEls[aktuell]);
+      inputOf(aktuell).focus({ preventScroll: true });
     }
 
     function geheZu(neu) {
       stopActiveSpeechInput();
       position = neu;
-      zeigeFragen();
+      zeigeFrage();
     }
 
     /* ── Auswertung ── */
@@ -530,7 +516,7 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
         const leer = !items[index].student;
         const result = leer ? { score: 0 } : evalData.results.find((entry) => Number(entry?.nr) === index + 1);
         state.unchecked = !result || Boolean(result.unchecked) || typeof result.score !== "number";
-        state.leer = leer;
+        state.antwort = items[index].student;
         state.reason = result?.reason || "";
         if (state.unchecked) return;
         const score = Math.max(0, Math.min(1, result.score));
@@ -547,54 +533,76 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
       zeigeErgebnis();
     }
 
-    function zeigeErgebnis() {
-      const inRunde = new Set(offen);
-      itemEls.forEach((el, index) => {
-        el.hidden = false;
-        if (inRunde.has(index)) zeigePunktErgebnis(el, states[index], { hinweisZuerst: runde === 1 });
-      });
+    // Zeilen der Auswertung; was noch fehlt, steht oben, damit man es sich einprägen kann
+    function renderBilanz(zeilen) {
+      bilanzEl.innerHTML = [...zeilen.filter((zeile) => zeile.lage !== "richtig"), ...zeilen.filter((zeile) => zeile.lage === "richtig")]
+        .map(renderBilanzZeile)
+        .join("");
+      zeigeAnfang(titelEl);
+      titelEl.focus({ preventScroll: true });
+      void renderMath(bilanzEl);
+    }
 
+    function bilanzZeile(index) {
+      const state = states[index];
+      const item = { cue: itemEls[index].dataset.cue || `Punkt ${index + 1}`, response: itemEls[index].dataset.response || "" };
+      if (state.unchecked) {
+        return { item, antwort: state.antwort, hinweis: "Diese Antwort konnte nicht automatisch bewertet werden." };
+      }
+      const lage = classifyRecallScore(state.rawScore);
+      return {
+        item,
+        antwort: state.antwort,
+        lage,
+        hinweis: lage === "richtig" || !state.antwort ? "" : state.reason,
+        // Teilweise richtig: in der ersten Runde erst nur der Hinweis
+        verdeckt: lage === "teilweise" && runde === 1,
+      };
+    }
+
+    function zeigeErgebnis() {
+      setStage("ergebnis");
       const offeneLuecken = luecken();
       const gewusst = alle.filter((index) => sitzt(states[index].bestScore)).length;
+      titelEl.textContent = `${gewusst} von ${alle.length} gewusst`;
       if (!offeneLuecken.length) {
-        auftragEl.textContent = gewusst < alle.length ? "Das war die Auswertung." : runde === 1 ? "Alles gewusst." : "Jetzt sitzt alles.";
+        auftragEl.textContent = gewusst < alle.length ? "" : runde === 1 ? "Alles gewusst." : "Jetzt sitzt alles.";
         setVerlauf(2);
         setKnoepfe({ haupt: { html: ZUM_ABSCHLUSS_HTML, aktion: () => void zeigeAbschluss() } });
         void recordOnce();
       } else {
-        const einpraegen = offeneLuecken.length === 1 ? "Präg dir die Lücke ein." : "Präg dir die Lücken ein.";
-        auftragEl.textContent = gewusst ? `${gewusst} von ${alle.length} gewusst. ${einpraegen}` : "Präg dir die Antworten ein.";
+        const eine = offeneLuecken.length === 1;
+        const nochmal = "Gleich wirst du noch einmal danach gefragt.";
+        if (gewusst) {
+          auftragEl.textContent = `Präg dir die ${eine ? "Lücke" : "Lücken"} ein. ${nochmal}`;
+        } else {
+          titelEl.textContent = `Präg dir die ${eine ? "Antwort" : "Antworten"} ein`;
+          auftragEl.textContent = nochmal;
+        }
         setVerlauf(1, runde === 1 ? 0 : undefined);
         setKnoepfe({
-          haupt: {
-            html: offeneLuecken.length === 1 ? "Lücke abfragen" : "Lücken abfragen",
-            aktion: () => starteRunde(luecken()),
-          },
+          haupt: { html: eine ? "Lücke abfragen" : "Lücken abfragen", aktion: () => starteRunde(luecken()) },
           neben: { html: ZUM_ABSCHLUSS_HTML, aktion: () => void zeigeAbschluss() },
         });
         warteKnopf(Math.min(EINPRAEGEN_MAX_MS, offeneLuecken.length * EINPRAEGEN_JE_LUECKE_MS));
       }
       setStatus();
-      scrollNachOben();
-      void renderMath(stageEls.abfrage);
+      renderBilanz(alle.map(bilanzZeile));
     }
 
-    // Selbstvergleich ohne KI: Lösungen als Schild unter den eigenen Antworten, ohne Wertung
+    // Selbstvergleich ohne KI: eigene Antwort und Lösung untereinander, ohne Wertung
     function zeigeVergleich() {
       stopActiveSpeechInput();
       const inRunde = new Set(offen);
-      itemEls.forEach((el, index) => {
-        el.hidden = false;
-        if (!inRunde.has(index)) return;
-        inputOf(index).readOnly = true;
-        showPunktLoesung(el);
-        setFeldZustand(el, "fertig");
-      });
-      auftragEl.textContent = "Vergleiche deine Antworten mit den Lösungen.";
+      setStage("ergebnis");
+      titelEl.textContent = "Vergleiche selbst";
+      auftragEl.textContent = "Was stimmt schon, was fehlt noch?";
       setVerlauf(1);
       setStatus();
       setKnoepfe({ haupt: { html: ZUM_ABSCHLUSS_HTML, aktion: () => void zeigeAbschluss() } });
-      scrollNachOben();
+      renderBilanz(alle.map((index) => (inRunde.has(index)
+        ? { ...bilanzZeile(index), antwort: inputOf(index).value.trim(), lage: "", hinweis: "", verdeckt: false }
+        : bilanzZeile(index))));
     }
 
     /* ── Abschluss ── */
@@ -644,7 +652,7 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
       runde = 0;
       abgeschlossen = false;
       recordPromise = null;
-      states = alle.map(() => ({ attempts: 0, rawScore: null, firstScore: null, bestScore: null, reason: "", model: "", unchecked: false, leer: false }));
+      states = alle.map(() => ({ attempts: 0, rawScore: null, firstScore: null, bestScore: null, reason: "", model: "", unchecked: false, antwort: "" }));
       xpRun.reset();
       starteRunde(alle);
     }
@@ -659,24 +667,25 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
     });
     card.querySelector("[data-recall-start]")?.addEventListener("click", neuerDurchgang);
 
-    itemEls.forEach((itemEl, index) => {
+    itemEls.forEach((_, index) => {
       // Enter führt zur nächsten Frage; die KI-Auswertung startet nur über den Knopf (Einwilligung).
       inputOf(index).addEventListener("keydown", (event) => {
-        if (!FRAGEN_EINZELN || event.key !== "Enter" || event.shiftKey || event.isComposing || event.target.readOnly) return;
+        if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.target.readOnly) return;
         event.preventDefault();
         if (position < offen.length - 1) geheZu(position + 1);
         else mainBtn.focus();
       });
-      // Auge (teilweise richtig): Lösung als Schild, die eigene Eingabe bleibt stehen
-      itemEl.querySelector("[data-feld-auge]")?.addEventListener("click", () => {
-        showPunktLoesung(itemEl);
-        setFeldZustand(itemEl, "fertig");
-      });
     });
 
+    bilanzEl.addEventListener("click", (event) => {
+      const loesung = event.target.closest("[data-recall-loesung]")?.closest(".bilanz__loesung");
+      if (!loesung) return;
+      loesung.removeAttribute("data-verdeckt");
+      loesung.querySelector("p").focus({ preventScroll: true });
+    });
+
+    setStage("start");
     setVerlauf(0, 0);
-    setStatus();
-    setKnoepfe({ haupt: { html: "", aktion: null } });
   });
 }
 

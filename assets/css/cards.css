@@ -389,13 +389,157 @@ html.light .check-card[data-session-scope="outside"] {
     align-items: center;
 }
 
-/* Auftrag einer Phase (Recall): ruhige Überschrift statt Etikett */
-.lern-auftrag {
-    margin: 22px 0 12px;
+/* Eine Frage zur Zeit (Test, Recall). Zwei Zeilen reserviert, damit das Darunter von Frage zu Frage möglichst an
+   derselben Stelle liegt */
+.lern-frage {
+    display: block;
+    min-height: 2.9em;
+    margin: 0 0 18px;
+    scroll-margin-top: 20px;
     color: var(--text);
-    font-size: 1.05rem;
-    font-weight: 650;
+    font-size: 1.2rem;
+    font-weight: 600;
     line-height: 1.45;
+}
+
+.lern-frage:focus,
+.bilanz-titel:focus {
+    outline: none;
+}
+
+@media (max-width: 480px) {
+    .lern-frage {
+        font-size: 1.1rem;
+    }
+}
+
+/* ─── Auswertung als Liste (Test, Recall) ─────────────────── */
+
+.bilanz-titel {
+    margin: 0 0 14px;
+    scroll-margin-top: 20px;
+    color: var(--text);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.bilanz-auftrag {
+    margin: -8px 0 16px;
+    color: var(--text-body);
+    line-height: 1.5;
+}
+
+.bilanz-auftrag:empty {
+    display: none;
+}
+
+.bilanz {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bilanz__zeile {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 0 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+}
+
+.bilanz__zeile::before {
+    content: "•";
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    color: var(--panel-solid);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.bilanz__zeile[data-lage="richtig"]::before {
+    content: "✓";
+    background: var(--green);
+}
+
+.bilanz__zeile[data-lage="teilweise"]::before {
+    content: "–";
+    background: var(--amber);
+}
+
+.bilanz__zeile[data-lage="falsch"]::before {
+    content: "✕";
+    background: var(--rose);
+}
+
+.bilanz__zeile p {
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overflow-wrap: anywhere;
+}
+
+.bilanz__frage {
+    color: var(--text);
+}
+
+.bilanz__detail {
+    padding-top: 4px;
+    color: var(--text-dim);
+}
+
+.bilanz__detail b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* Verdeckte Lösung: Knopf und Lösung liegen auf demselben Platz, Aufdecken verschiebt nichts */
+.bilanz__loesung {
+    display: grid;
+    align-items: center;
+}
+
+.bilanz__loesung > * {
+    grid-area: 1 / 1;
+    justify-self: start;
+    max-width: 100%;
+}
+
+.bilanz__loesung > p:focus {
+    outline: none;
+}
+
+.bilanz__loesung > .knopf {
+    margin-top: 8px;
+}
+
+.bilanz__loesung[data-verdeckt] > p,
+.bilanz__loesung:not([data-verdeckt]) > .knopf {
+    visibility: hidden;
+}
+
+/* Warum es keine KI-Auswertung gibt (ui/ai-eval-gate.js): unter dem Startknopf oder im Kartenfuß */
+.ki-hinweis {
+    color: var(--text-dim);
+    font-size: .92rem;
+    line-height: 1.4;
+}
+
+.ki-hinweis a {
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 2px;
+}
+
+.lern-start > .ki-hinweis {
+    margin-top: 18px;
+    text-align: center;
 }
 
 /* ─── Fuß: links Nebenaktion, Mitte Status, rechts Hauptknopf ─ */
@@ -423,6 +567,11 @@ html.light .check-card[data-session-scope="outside"] {
 
 .check-card__fuss > .knopf--haupt {
     min-width: 104px;
+}
+
+/* Vor dem Start (Test, Recall) steht nur der Startknopf in der Karte */
+.check-card__fuss[hidden] {
+    display: none;
 }
 
 .check-card__fuss-status {

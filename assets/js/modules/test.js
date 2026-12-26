@@ -198,13 +198,13 @@ function renderCard(check) {
               <p class="test-load-error" data-test-load-error role="status"></p>
             </div>
             <div class="test-lauf" data-test-stage="run" hidden>
-              <p class="test-question" data-test-question tabindex="-1"></p>
+              <p class="lern-frage" data-test-question tabindex="-1"></p>
               <div class="test-antworten" data-test-answers role="radiogroup" aria-label="Antworten"></div>
               <p class="test-feedback" data-test-feedback aria-live="polite"></p>
             </div>
             <div data-test-stage="summary" hidden>
-              <p class="test-summary-headline" data-test-summary-headline></p>
-              <ul class="test-summary-list" data-test-summary-list></ul>
+              <p class="bilanz-titel" data-test-summary-headline></p>
+              <ul class="bilanz" data-test-summary-list></ul>
             </div>
           </div>
         </div>
@@ -476,11 +476,11 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
             const chosenAnswer = Number.isFinite(result?.answerIndex) ? entry.question.antworten[result.answerIndex] : "";
             const detail = result?.correct
               ? ""
-              : `<p class="test-summary-item__detail">${result?.skipped ? "Übersprungen" : `Deine Antwort: ${escapeHtml(chosenAnswer)}`}<br>Richtig: <b>${escapeHtml(correctAnswer)}</b></p>`;
+              : `<p class="bilanz__detail">${result?.skipped ? "Übersprungen" : `Deine Antwort: ${escapeHtml(chosenAnswer)}`}<br>Richtig: <b>${escapeHtml(correctAnswer)}</b></p>`;
             return `
-              <li class="test-summary-item ${result?.correct ? "test-summary-item--correct" : "test-summary-item--wrong"}">
+              <li class="bilanz__zeile" data-lage="${result?.correct ? "richtig" : "falsch"}">
                 <div>
-                  <p class="test-summary-item__question">${escapeHtml(entry.question.frage)}</p>
+                  <p class="bilanz__frage">${escapeHtml(entry.question.frage)}</p>
                   ${detail}
                 </div>
               </li>

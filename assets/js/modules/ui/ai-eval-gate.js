@@ -56,20 +56,10 @@ export function renderAiEvaluationGateMarkup(access) {
   if (!isAiEvaluationBlocked(access)) return "";
 
   if (access.state === "limited") {
-    return `
-      <div class="ai-eval-gate-inline" data-ai-eval-gate="limited">
-        <span class="ai-eval-gate-inline__icon" aria-hidden="true">⏳</span>
-        <span class="ai-eval-gate-inline__text">Tageslimit für KI-Auswertungen erreicht.</span>
-      </div>
-    `;
+    return `<span class="ki-hinweis" data-ai-eval-gate="limited">Tageslimit für KI-Auswertungen erreicht.</span>`;
   }
 
   const nextPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   const loginUrl = buildAccountUrl(nextPath);
-  return `
-    <div class="ai-eval-gate-inline" data-ai-eval-gate="anonymous">
-      <span class="ai-eval-gate-inline__icon" aria-hidden="true">🔒</span>
-      <span class="ai-eval-gate-inline__text">Für die KI-Auswertung bitte <a class="ai-eval-gate-inline__link" href="${escapeHtml(loginUrl)}">anmelden</a>.</span>
-    </div>
-  `;
+  return `<span class="ki-hinweis" data-ai-eval-gate="anonymous">Für die KI-Auswertung bitte <a href="${escapeHtml(loginUrl)}">anmelden</a>.</span>`;
 }

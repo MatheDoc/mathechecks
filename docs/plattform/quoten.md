@@ -103,7 +103,7 @@ Seit 2026-12-14 ersetzt der **Modulabschluss** das Abschluss-Popup (`assets/js/m
 
 - **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Fragen sitzen (oder mit dem Klick auf „Zum Abschluss“, wenn Lücken offen bleiben), Feynman wenn die KI-Auswertung vollständig vorliegt (gespeichert wird dort erst, wenn alles gut erklärt oder aufgelöst ist, sonst mit dem Klick auf „Zum Abschluss“). Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote), unabhängig davon, ob der Abschluss geöffnet wird.
 - Dann wird der **Hauptknopf unten rechts** im Kartenfuß zu „Zum Abschluss →“. Erst der Klick zeigt die **Abschlussansicht in derselben Karte** (Kopf und Kartenmaß bleiben, kein Overlay): Ergebnis dieses Durchgangs in Prozent (ohne Konto lokal nach derselben Formel wie auf dem Server; Recall und Feynman ohne Konto ohne Zahl), mit Konto die Modulquote mit Tendenz („Trainings-Quote für diesen Check: 72 % → 85 % +13“, Zuwachs grün, Rückgang sachlich), eine Empfehlung mit Hauptknopf und höchstens einer Alternative, im Fuß „← Zurück“ (zur Karte, etwa um Lösungen zu lesen), „Wiederholen“ und „Zur Übersicht“.
-- **Ohne KI-Auswertung** (kein Konto, Tageslimit) zeigen Recall („Lösungen ansehen“) und Feynman („Auflösung ansehen“) die Lösungen zum Selbstvergleich und führen dann ohne Wertung zum Abschluss; nur „Lösungsweg erklären“ in Feynman führt direkt dorthin. Der Anmelde- bzw. Limit-Hinweis steht von Anfang an im Kartenfuß.
+- **Ohne KI-Auswertung** (kein Konto, Tageslimit) zeigen Recall („Lösungen ansehen“) und Feynman („Auflösung ansehen“) die Lösungen zum Selbstvergleich und führen dann ohne Wertung zum Abschluss; nur „Lösungsweg erklären“ in Feynman führt direkt dorthin. Der Anmelde- bzw. Limit-Hinweis steht in Recall unter dem Startknopf, in Feynman von Anfang an im Kartenfuß.
 - **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
 - **Ungewerteter Durchgang:** Wurde „Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis.
 - Eine neue Trainingsaufgabe wählt man auch links im Kartenkopf („Aufgabe 4 von 20“: zufällige Aufgabe oder Nummer).
@@ -170,9 +170,9 @@ Die Recall-Quote ist **kein Teil** der obigen Trainings-Quote und beeinflusst si
 
 **Ablauf** (seit 2026-12-25): Recall fragt zuerst ab und zeigt Lösungen erst danach.
 
-1. **Fragen:** alle Fragen des Checks, einzeln nacheinander (zum Vergleich mit `?fragen=alle` auf einer Seite). Leere Felder sind erlaubt und zählen ohne KI-Anfrage als nicht gewusst.
+1. **Fragen:** alle Fragen des Checks, einzeln nacheinander. Leere Felder sind erlaubt und zählen ohne KI-Anfrage als nicht gewusst.
 2. **Auswertung:** am Ende einmal gebündelt mit KI. Der serverseitige Proxy `supabase/functions/recall-evaluate` hält den Gemini-API-Key und liefert je Item einen Score `0.0–1.0` und einen kurzen Hinweis. Alle Antworten gehen als Kontext mit, bewertet werden nur die ausgefüllten Fragen der Runde.
-3. **Lücken einprägen:** Falsches und Leeres zeigt die Lösung, teilweise Richtiges in der ersten Runde nur den Hinweis (Lösung über das Auge). Der Hauptknopf „Lücken abfragen“ wird nach einer kurzen Lesezeit frei (3 s je Lücke, höchstens 12 s).
+3. **Lücken einprägen:** Die Auswertung ist eine Liste (Frage, eigene Antwort, Hinweis, Lösung), Lücken zuerst. Falsches und Leeres zeigt die Lösung, teilweise Richtiges in der ersten Runde nur den Hinweis (Lösung über „Lösung zeigen“). Der Hauptknopf „Lücken abfragen“ wird nach einer kurzen Lesezeit frei (3 s je Lücke, höchstens 12 s).
 4. **Lücken abfragen:** nur die Lücken, beliebig viele Runden. „Zum Abschluss“ geht jederzeit nach einer Auswertung.
 
 Die Lösung erscheint immer erst nach dem ersten Versuch. Eine Lücke, die danach sitzt, zählt deshalb wie ein richtiger zweiter Versuch im Training, nicht als aufgelöst.
