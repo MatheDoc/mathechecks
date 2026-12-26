@@ -1,6 +1,6 @@
 # Kapitelplan Nachspielzeit (Finanzmathematik)
 
-Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, sowie „Die Eröffnung“ und „Solange es läuft“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
+Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, sowie „Die Eröffnung“, „Solange es läuft“ und „Rente mit 34“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -52,7 +52,7 @@ Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage
 - Vorschüssig und nachschüssig bunt gemischt. Die Reihenfolge der Fragen darf wechseln, wo es passt.
 - Vorrang hat ein rundes Szenario: Jede Frage ergibt sich aus der vorigen.
 
-Vorschlag für den Ablauf im ersten Teil: Der Klient nennt seine Wunschrente. Große Frage: Wie lange reicht das Ersparte damit ($n$)? Es ist viel zu früh leer, also Entscheidung 1: Welche Rente reicht für die ganze Zeit ($r$)?
+So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt seine Wunschrente. Große Frage: Wie lange reicht das Ersparte damit ($n$)? Es ist viel zu früh leer, also Entscheidung 1: Welche Rente reicht für die ganze Zeit ($r$)?
 
 ## Wechselnde Fälle
 
@@ -117,7 +117,7 @@ Bedingungen für die Ziehung:
 ## Werkzeuge
 
 - **Taschenrechner** aus dem Baustein, erweitert um `log` mit Basis (gebaut), weil die Plattform $\log_a(b)$ schreibt.
-- **Formelblatt** (gebaut für Zinseszinsformel, Rentenendwert, Annuitätenformel und $A = T_1 \cdot q^n$, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
+- **Formelblatt** (gebaut für Zinseszinsformel, Rentenendwert, Rentenbarwert, Annuitätenformel und $A = T_1 \cdot q^n$, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
 - **Zeitstrahl** (gebaut, ab „Zwei Verträge“; „Das Handgeld“ kommt ohne aus): Die Zahlungen stehen schon da, man wählt den Stichtag und sieht, wie viele Jahre jede Zahlung wandert. Eintragen von Hand entfiel, damit die Bedienung einfach bleibt.
 - **Ratenleiste** (gebaut, Stufe 2): ein Punkt je Zahlung zu Neujahr oder Silvester; Antippen zeigt, wie viele Jahre sie bis zum Ende liegt.
 - **Tilgungsplan** (gebaut, Stufe 3): zeigt nur Werte, die man selbst gerechnet hat; Aufbau ebenfalls dort.
@@ -130,7 +130,8 @@ Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
 2. **Die Eröffnung** als Prüfstein für den Tilgungsplan (gebaut am 2026-12-26).
 3. **Zwei Verträge** (gebaut am 2026-12-26).
 4. **Solange es läuft** (gebaut am 2026-12-26).
-5. Die übrigen fünf Kapitel von vorn.
+5. **Rente mit 34** (gebaut am 2026-12-26).
+6. Die übrigen vier Kapitel von vorn.
 
 ## Offen
 

@@ -12,7 +12,7 @@ const SPIEL = Spiel({
     ] },
     { name: 'Abpfiff', thema: 'Jedes Jahr eine Zahlung: Wie lange trägt das Ersparte?', kapitel: [
       { key: 'laeuft', title: 'Solange es läuft', kurz: 'Jedes gute Jahr geht etwas aufs Konto. Wie viel muss es sein?', checks: [RR(1), RR(3)] },
-      { key: 'rente34', title: 'Rente mit 34', kurz: 'Das Ersparte wird zur Rente. Welchen Betrag gibt es jedes Jahr?', checks: [RR(2), RR(3), RR(6)], folgt: true },
+      { key: 'rente34', title: 'Rente mit 34', kurz: 'Das Ersparte wird zur Rente. Welchen Betrag gibt es jedes Jahr?', checks: [RR(2), RR(3), RR(6)] },
       { key: 'reichen', title: 'Das muss reichen', kurz: 'Es wird entnommen, und trotzdem gibt es Zinsen. Was bleibt übrig?', checks: [RR(4), RR(5)], folgt: true },
     ] },
     { name: 'Das zweite Leben', thema: 'Ein Laden auf Kredit: Wann gehört er dir ganz?', kapitel: [

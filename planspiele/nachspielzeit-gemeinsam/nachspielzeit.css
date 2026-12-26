@@ -40,3 +40,6 @@ a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 3
 .rl-j { display: flex; } .rl-j > * { flex: 1; min-width: 0; height: 46px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; background: none; border: 0; border-bottom: 3px solid var(--rand); font: 600 14px/1.4 system-ui; color: var(--dim); } .rl-j button { color: var(--text); cursor: pointer; } .rl-j button i { width: 13px; height: 13px; border-radius: 50%; background: var(--akzent); } .rl-j button:hover { background: var(--panel-hi); } .rl-j button.an { background: var(--akzent); color: #1a1400; border-radius: 8px 8px 0 0; } .rl-j button.an i { background: #1a1400; }
 .quer { text-decoration: overline; text-decoration-thickness: 1.5px; }
 .zahltag { margin-top: 7px; font-size: 15px; color: var(--text); } .zahltag b { color: var(--akzent); }
+.rl-j span.z { color: var(--text); } .rl-j span.z i { width: 13px; height: 13px; border-radius: 50%; background: var(--akzent); }
+/* Rentenbarwert: Schritte in zwei Reihen */
+.fkn.viele { display: flex; flex-wrap: wrap; gap: 5px; } .fkn.viele button { flex: 1 0 auto; padding-left: 9px; padding-right: 9px; } .fkn.viele .zur { flex: 0 0 34px; }

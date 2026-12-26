@@ -7,7 +7,8 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | Anpfiff | Das Handgeld (`handgeld/`) | gebaut am 2026-12-26, vom Autor gesichtet und überarbeitet am selben Tag |
 | | Zwei Verträge (`vertraege/`) | gebaut am 2026-12-26, vom Autor gesichtet |
 | Abpfiff | Solange es läuft (`laeuft/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
-| | Rente mit 34 (`rente34`), Das muss reichen (`reichen`) | angekündigt |
+| | Rente mit 34 (`rente34/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
+| | Das muss reichen (`reichen`) | angekündigt |
 | Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Kaffeeflecken (`kaffee`), Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
 
@@ -41,7 +42,8 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - Einbinden: `Formelblatt.karte()` in `rechts`, dazu `rechner: Formelblatt.rechner`, `aktionen: Formelblatt.aktionen` und `neu: () => Formelblatt.neu('zinseszins')`.
 - Mehrere Formeln: `Formelblatt.neu('annuitaet', 'laufzeit')` zeigt oben einen Umschalter („mit $K_0$“, „mit $T_1$“). Welche passt, sagt das Blatt nicht. `loesbar` nennt die Größen, nach denen sich eine Formel hier umstellen lässt; die Annuitätenformel führt zu $A$ und $K_0$, nach $n$ geht es über $A = T_1 \cdot q^n$.
 - Rentenendwert: `Formelblatt.neu('endwertNach', 'endwertVor')` mit den Umschaltern „nachschüssig“ und „vorschüssig“. Welche Zahlungsweise vorliegt, entscheidet man selbst. Nach $n$ braucht es vier bis fünf Schritte, deshalb hat die Formel eine eigene Grenze (`tiefe`).
-- Weitere Formeln (Rentenbarwert) kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.
+- Rentenbarwert: `Formelblatt.neu('barwertNach', 'barwertVor')`. Für die Laufzeit gibt es zwei eigene Schritte: „$q^n$ ausklammern“ bringt alle Glieder mit $q^n$ auf eine Seite, danach teilt „: ( … )“ durch die Klammer daneben. Beide sind nur wählbar, wenn sie gehen. Der Weg entspricht Skript und Beispiel zu Check 02.
+- Weitere Formeln kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.
 
 ### Tilgungsplan
 
@@ -55,5 +57,5 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - `Zeitstrahl.karte({ n, zahlungen: [{ j, w }] })`: Zahlung `w` in Jahr `j`, `w: null` steht als „?“ da.
 - Ein Tipp auf ein Jahr macht es zum Stichtag. Bögen zeigen dann, wie viele Jahre jede Zahlung vor oder zurück wandert. Der Zeitstrahl rechnet nichts und sagt nicht, welcher Stichtag passt.
 - Beträge antippen setzt sie in den Taschenrechner.
-- **Ratenleiste** für gleiche Zahlungen: `Zeitstrahl.raten({ n, vor })`, ein Punkt je Zahlung, zu Neujahr (`vor`, Jahr 0 bis n − 1) oder zu Silvester (Jahr 1 bis n). Antippen zeigt, wie viele Jahre eine Zahlung bis zum Ende liegt. Stand: `rate: null`.
+- **Ratenleiste** für gleiche Zahlungen: `Zeitstrahl.raten({ n, vor })`, ein Punkt je Zahlung, zu Neujahr (`vor`, Jahr 0 bis n − 1) oder zu Silvester (Jahr 1 bis n). Antippen zeigt, wie viele Jahre eine Zahlung bis zum Ende liegt. Stand: `rate: null`. Mit `heute: true` zeigt sie, in wie vielen Jahren eine Zahlung kommt (Barwert). Ab 15 Jahren stehen nur Anfang und Ende da.
 - Einbinden: `stichtag: null` im Stand (`neu`) und `aktionen: { …, ...Zeitstrahl.aktionen }`. Je Bildschirm nur ein Zeitstrahl.
