@@ -1,24 +1,13 @@
 // Skript: Die Check-Liste der Leiste springt zum Beispiel eines Checks (.check-anker) und folgt dem Scrollen.
 import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261226-rahmen";
 
-function ensureSkriptContentContainer(root) {
-    const vorhanden = root.querySelector(":scope > .mod-script-content");
-    if (vorhanden) return vorhanden;
-    const container = document.createElement("div");
-    container.className = "mod-script-content";
-    container.append(...root.childNodes);
-    root.appendChild(container);
-    return container;
-}
-
 export function initSkriptHeadingNav({ root }) {
     if (!root) return;
-    const inhalt = ensureSkriptContentContainer(root);
     const scroller = document.querySelector(".mod-main");
     const idJeNummer = new Map(
         Array.from(document.querySelectorAll("#check-liste .check-wahl")).map((link) => [link.dataset.nummer, link.dataset.checkId])
     );
-    const anker = Array.from(inhalt.querySelectorAll(".check-anker[data-nummer]"))
+    const anker = Array.from(root.querySelectorAll(".check-anker[data-nummer]"))
         .map((node) => ({ node, checkId: idJeNummer.get(node.dataset.nummer) }))
         .filter((eintrag) => eintrag.checkId);
     if (!anker.length || !scroller) return;

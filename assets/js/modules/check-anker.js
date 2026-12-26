@@ -1,7 +1,7 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { initSkriptVisuals, refreshSkriptTables } from "./skript-visuals.js?v=20261223-tabellen";
-import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js?v=20261213-quote";
+import { modulUrl } from "./ui/modul-abschluss.js?v=20261226-warmup";
 
 const CHECK_ANKER_BEISPIEL_CACHE = new Map();
 
@@ -22,34 +22,32 @@ async function typesetNode(node, retries = 4) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Card-Wrapper                                                       */
+/*  Kasten: Titel, Beispiel, Weg zum Training                          */
 /* ------------------------------------------------------------------ */
 
-function createAnkerCard(check, label, moduleTone) {
-    const card = document.createElement("article");
-    card.className = `check-card check-card--${moduleTone}`;
-    if (check?.check_id) card.dataset.checkId = String(check.check_id);
+function createBeispiel(check) {
+    const kasten = document.createElement("article");
+    kasten.className = "beispiel";
 
-    const header = document.createElement("div");
-    header.className = "check-card__header";
-
-    const headerLeft = createCheckMetaRowNode({
-        numberText: formatCheckNumber(check?.Nummer),
-        titleText: check.Schlagwort || check["Ich kann"] || `Check ${check.Nummer}`,
-        prefix: label,
-        tone: moduleTone,
-        rowClass: "check-card__header-left",
-        titleTag: "span",
-    });
-
-    header.appendChild(headerLeft);
-    card.appendChild(header);
+    const titel = document.createElement("h4");
+    titel.className = "beispiel__titel";
+    const nummer = document.createElement("span");
+    nummer.textContent = `Beispiel ${Number(check.Nummer)}`;
+    titel.append(nummer, check.Schlagwort || check["Ich kann"] || "");
 
     const body = document.createElement("div");
-    body.className = "check-card__body";
-    card.appendChild(body);
 
-    return { card, body };
+    const fuss = document.createElement("div");
+    fuss.className = "beispiel__fuss";
+    const link = document.createElement("a");
+    link.className = "knopf";
+    link.href = modulUrl(check, "training");
+    link.innerHTML = 'Zum Training <span aria-hidden="true">→</span>';
+    link.setAttribute("aria-label", `Zum Training von Check ${Number(check.Nummer)}`);
+    fuss.appendChild(link);
+
+    kasten.append(titel, body, fuss);
+    return { kasten, body };
 }
 
 /* ------------------------------------------------------------------ */
@@ -61,9 +59,9 @@ async function renderBeispiel(container, check) {
         const html = await fetchBeispielHtml(check, CHECK_ANKER_BEISPIEL_CACHE);
         if (!html.trim()) { container.hidden = true; return; }
 
-        const { card, body } = createAnkerCard(check, "Beispiel", "feynman");
+        const { kasten, body } = createBeispiel(check);
         body.innerHTML = html;
-        container.appendChild(card);
+        container.appendChild(kasten);
 
         initSkriptVisuals(body);
         await typesetNode(body);

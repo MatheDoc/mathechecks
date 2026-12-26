@@ -2,8 +2,9 @@ import { initTrainingModule } from "./modules/training.js?v=20261226-link";
 import { initRecallModule } from "./modules/recall.js?v=20261226-link";
 import { initFeynmanModule } from "./modules/feynman.js?v=20261226-link";
 import { initTestModule } from "./modules/test.js?v=20261226-link";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261223-tabellen";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-rahmen";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261226-skript";
+import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261226-skript";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-skript";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261223-tabellen";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
 import { initWarmupModule } from "./modules/warmup.js?v=20261226-link";
@@ -311,21 +312,19 @@ function scrollToSkriptTargetId(targetId, retries = 8, behavior = "auto") {
   setTimeout(() => scrollToSkriptTargetId(targetId, retries - 1, behavior), 120);
 }
 
-function scheduleSkriptTargetAlignment(targetId) {
-  if (!targetId) return;
-
-  const passesMs = [160, 420, 860, 1300];
-  passesMs.forEach((delay) => {
-    window.setTimeout(() => {
-      if (userInteractedSinceBootstrap) return;
-      scrollToSkriptTargetId(targetId, 0, "auto");
-    }, delay);
-  });
-
-  window.addEventListener("load", () => {
-    if (userInteractedSinceBootstrap) return;
+// Beispiele, Formeln und Diagramme kommen nach und nach und verschieben das Ziel: bei jeder Höhenänderung neu
+// ausrichten, bis der Nutzer selbst scrollt oder tippt.
+function haltSkriptZiel(targetId) {
+  const inhalt = document.querySelector(".mod-script-content");
+  if (!targetId || !inhalt) return;
+  const beobachter = new ResizeObserver(() => {
+    if (userInteractedSinceBootstrap) {
+      beobachter.disconnect();
+      return;
+    }
     scrollToSkriptTargetId(targetId, 0, "auto");
-  }, { once: true });
+  });
+  beobachter.observe(inhalt);
 }
 
 function setManualScrollRestoration() {
@@ -482,11 +481,11 @@ async function bootstrap() {
   // Static pages such as skript rely on markdown content already in the DOM.
   if (context.moduleKey === "skript") {
     initSkriptHeadingNav({ root: contentRoot });
-    scriptContentRoot = contentRoot.querySelector(":scope > .mod-script-content") || contentRoot;
+    scriptContentRoot = contentRoot.querySelector(".mod-script-content") || contentRoot;
 
     if (explicitTargetId) {
       scrollToSkriptTargetId(explicitTargetId, 2, "auto");
-      scheduleSkriptTargetAlignment(explicitTargetId);
+      haltSkriptZiel(explicitTargetId);
       handledSkriptTargetEarly = true;
     }
 
@@ -498,13 +497,14 @@ async function bootstrap() {
 
   if (context.moduleKey === "skript" && scriptContentRoot) {
     refreshSkriptTables(scriptContentRoot);
+    initSkriptFormeln(scriptContentRoot);
   }
 
   if (explicitTargetId) {
     if (context.moduleKey === "skript") {
       if (!handledSkriptTargetEarly) {
         scrollToSkriptTargetId(explicitTargetId, 10, "auto");
-        scheduleSkriptTargetAlignment(explicitTargetId);
+        haltSkriptZiel(explicitTargetId);
       }
     } else {
       scrollToTargetId(explicitTargetId);
