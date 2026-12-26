@@ -12,7 +12,7 @@
  * No DOM access apart from theme colors, no Plotly call.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261226-komma";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261226-legende";
 import { zahlDe } from "../utils/zahlformat.js";
 
 const FARBE_GRAPH = "#4363d8";

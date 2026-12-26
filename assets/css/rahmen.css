@@ -593,12 +593,16 @@ html.leiste-oben .modulkopf__rechts {
     display: none;
 }
 
-/* Skript und Arbeitsblatt sind keine Übungsschritte */
+/* Arbeitsblatt und Skript sind keine Übungsschritte */
 .modulwahl__strich {
     flex: none;
     width: 1px;
     margin: 8px 5px;
     background: var(--border);
+}
+
+.modulwahl__strich:has(+ [hidden]) {
+    display: none;
 }
 
 .modulwahl__modul:hover {
@@ -684,7 +688,7 @@ html.leiste-oben .modulwahl__modul {
         display: none;
     }
 
-    html .modulwahl__modul--ab:not([aria-current]) {
+    html :is(.modulwahl__modul--ab, .modulwahl__strich:has(+ .modulwahl__modul--ab)):not([aria-current], :has(+ [aria-current])) {
         display: none;
     }
 }

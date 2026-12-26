@@ -1,4 +1,4 @@
-import { themeTextColor } from "./plotly-defaults.js?v=20261226-komma";
+import { themeTextColor } from "./plotly-defaults.js?v=20261226-legende";
 
 const REGRESSION_TYPES = [
     {

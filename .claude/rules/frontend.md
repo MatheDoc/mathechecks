@@ -32,7 +32,7 @@ Alles zum Rahmen steht in `assets/css/rahmen.css` (Kopfkommentar: Breiten), `ass
 
 - **Feste Ordnung:** Checks links, Module oben unter dem Titel, Hilfen rechts, Menü immer oben rechts. Ein Umbruch bei 1000 px (Klasse `leiste-oben`), an dem alles zusammen wechselt: Checks nach oben, Hilfen nach unten. Keine weiteren Umbrüche, an denen etwas den Platz wechselt.
 - **Leiste:** auf Modulseiten die Checks des Lernbereichs (ab 1600 px ausgeschrieben, darunter Nummern, unter 1000 px hinter „Checks“ oben), sonst die Wege der Seite. Das `<html>` trägt `leiste-breit`, `leiste-schmal` oder `leiste-oben`; Breitenregeln, die an der Leiste hängen, an diese Klassen knüpfen.
-- **Modulkopf:** Lernbereich, Check, rechts Vollbild, Stufe und Menü, darunter die Modulleiste: sechs Lernmodule, nach einem Strich Skript und Arbeitsblatt. Der Titel des Checks steht nur hier, nicht noch einmal in der Karte.
+- **Modulkopf:** Lernbereich, Check, rechts Vollbild, Stufe und Menü, darunter die Modulleiste: sechs Lernmodule, dann, je durch einen Strich getrennt, Arbeitsblatt und Skript. Der Titel des Checks steht nur hier, nicht noch einmal in der Karte.
 - **Typische Nutzung:** iPad mit MatheChecks auf der einen und einer Notiz-App auf der anderen Bildschirmhälfte. Breiten um 500 bis 680 px sind deshalb eine Hauptgröße, kein Randfall. Bedienflächen mindestens 40 px hoch, nichts nur per Hover erreichbar.
 - Geprüft wird bei 390, 590, 820, 1080 und 1680 px, hell und dunkel.
 

@@ -219,6 +219,25 @@ function gitterBeobachten(plotEl, namen) {
     plotEl._mcGitterObserver.observe(plotEl);
 }
 
+/* ── Legende unter dem Diagramm ──────────────────────────────────
+ * Ihr Abstand (legend.y) ist ein Anteil der Diagrammhöhe. In niedrigen Diagrammen (Warm-Up, Handy) rutscht sie
+ * damit in den Achsennamen; dann hier so weit nach unten, dass dazwischen Luft bleibt. */
+const LEGENDE_LUFT = 8;
+
+function legendeFreihalten(plotEl) {
+    const { legend, showlegend, _size } = plotEl._fullLayout || {};
+    if (!showlegend || legend?.orientation !== "h" || !(legend.y < 0) || legend.yref === "container") return;
+    const name = plotEl.querySelector(".xtitle")?.getBoundingClientRect();
+    const kasten = plotEl.querySelector(".legend")?.getBoundingClientRect();
+    if (!name?.height || !kasten?.height || !_size?.h) return;
+    const luft = kasten.top - name.bottom;
+    const breite = plotEl.clientWidth;
+    if (plotEl._mcLegende?.breite !== breite) plotEl._mcLegende = { breite, versuche: 0 };
+    if (luft >= LEGENDE_LUFT - 2 || plotEl._mcLegende.versuche >= 4) return;
+    plotEl._mcLegende.versuche += 1;
+    window.Plotly.relayout(plotEl, { "legend.y": legend.y - (LEGENDE_LUFT - luft) / _size.h });
+}
+
 export function plotlyRender(container, data, layout = {}, config = {}) {
     const textColor = themeTextColor();
     const surfaceColor = themeSurfaceColor();
@@ -303,6 +322,8 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
     return window.Plotly.newPlot(el || container, data, mergedLayout, mergedConfig)
         .then((plotEl) => {
             enableTouchScroll(plotEl);
+            legendeFreihalten(plotEl);
+            plotEl.on("plotly_afterplot", () => legendeFreihalten(plotEl));
             observeTitleWrap(plotEl);
             plotEl._mcThemePalette = themePalette();
             plotEl._mcConfig = mergedConfig;

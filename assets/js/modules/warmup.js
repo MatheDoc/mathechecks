@@ -6,20 +6,20 @@
 // die Reiter, #check-<Nummer> oder ?check_id=.
 // Format und Leitlinien: _data/warmup/README.md
 
-import { buildGraphFigure } from "../visuals/graph.js?v=20261226-komma";
+import { buildGraphFigure } from "../visuals/graph.js?v=20261226-legende";
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
-import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20261226-komma";
-import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261226-komma";
+import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20261226-legende";
+import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261226-legende";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261226-komma";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261226-legende";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { initCheckStage } from "./ui/check-stage.js?v=20261226-ordnung";
+import { initCheckStage } from "./ui/check-stage.js?v=20261226-legende";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261221-blatt";
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261226-warmup";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { zahlDe } from "../utils/zahlformat.js";
-import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261226-komma";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261226-legende";
 
 
 const PHASES = [
@@ -1013,7 +1013,9 @@ function buildRevealStep(step, ctx) {
   box.setAttribute("aria-label", hinweis);
   const content = el("div", "cw-text cw-step__reveal", step.text || "");
   content.setAttribute("aria-hidden", "true");
-  box.append(content, el("span", "cw-verdeckt__hinweis", hinweis));
+  const deckel = el("div", "cw-verdeckt__hinweis");
+  deckel.append(el("span", "", hinweis)); // eigener Kasten: sonst wird jede Formel im Text zu einer eigenen Rasterzeile
+  box.append(content, deckel);
   let open = false;
   const reveal = () => {
     if (open) return;

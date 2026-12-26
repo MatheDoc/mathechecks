@@ -1,15 +1,15 @@
-import { initTrainingModule } from "./modules/training.js?v=20261226-ordnung";
-import { initRecallModule } from "./modules/recall.js?v=20261226-ordnung";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261226-ordnung";
-import { initTestModule } from "./modules/test.js?v=20261226-ordnung";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261226-komma";
+import { initTrainingModule } from "./modules/training.js?v=20261226-legende";
+import { initRecallModule } from "./modules/recall.js?v=20261226-legende";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261226-legende";
+import { initTestModule } from "./modules/test.js?v=20261226-legende";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261226-legende";
 import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261226-skript";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-ordnung";
-import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261226-komma";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-legende";
+import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261226-legende";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
-import { initWarmupModule } from "./modules/warmup.js?v=20261226-ordnung";
-import { initVideoModule } from "./modules/video.js?v=20261226-ordnung";
-import "./modules/ui/tool-panel.js?v=20261226-spalte"; // Werkzeugleiste aller Modulseiten
+import { initWarmupModule } from "./modules/warmup.js?v=20261226-legende";
+import { initVideoModule } from "./modules/video.js?v=20261226-legende";
+import "./modules/ui/tool-panel.js?v=20261226-legende"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";

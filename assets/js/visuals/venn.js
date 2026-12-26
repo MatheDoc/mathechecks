@@ -13,7 +13,7 @@
  * nutzt dieselben Schlüssel.
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261226-komma";
+import { themeTextColor } from "./plotly-defaults.js?v=20261226-legende";
 
 export const VENN_REGIONEN = ["a", "ab", "b", "n"];
 

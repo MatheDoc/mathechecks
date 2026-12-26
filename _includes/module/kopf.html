@@ -1,6 +1,6 @@
 {% comment %}
 Kopf der Modulseiten: Weg zurück zur Übersicht und Check als Überschrift, rechts Vollbild, Stufe und Menü, darunter immer
-die Modulleiste: sechs Lernmodule, durch einen Strich getrennt Skript und Arbeitsblatt (nur in Lernbereichen mit Blättern).
+die Modulleiste: sechs Lernmodule, durch Striche getrennt Arbeitsblatt (nur in Lernbereichen mit Blättern) und Skript.
 Titel, Nummer und Ziele folgen dem gewählten Check
 (assets/js/modules/ui/check-liste.js); das Skript unten setzt sie schon beim Laden aus der Adresse.
 Der Kopf steht fest über Inhalt und Werkzeugen. Auf Handy, halbem Tablet und in sehr niedrigen Fenstern zieht mcKopf
@@ -21,7 +21,7 @@ stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
     </div>
     <nav class="modulwahl" aria-label="Module">
         {% for mt in site.data.moduletypen %}
-        {% if mt.key == 'skript' %}<span class="modulwahl__strich" aria-hidden="true"></span>{% endif %}
+        {% if mt.key == 'arbeitsblatt' or mt.key == 'skript' %}<span class="modulwahl__strich" aria-hidden="true"></span>{% endif %}
         {% if mt.key == 'arbeitsblatt' %}<a class="modulwahl__modul modulwahl__modul--ab" href="{% if page.module_key == mt.key %}{{ page.url | relative_url }}{% else %}{{ kopf_base | relative_url }}{% endif %}" data-ab-ziel="{{ '/arbeitsblaetter.json' | relative_url }}" title="Arbeitsblatt zum Check"{% if page.module_key == mt.key %} aria-current="page"{% else %} hidden{% endif %}>{% else %}<a class="modulwahl__modul" href="{{ kopf_base | append: mt.key | append: '.html' | relative_url }}" data-modul="{{ mt.key }}" title="{{ mt.name }}"{% if mt.key == page.module_key %} aria-current="page"{% endif %}>{% endif %}<i class="fa-solid {{ mt.fa_icon }}" aria-hidden="true"></i><span>{{ mt.name }}</span></a>
         {% endfor %}
     </nav>
@@ -39,6 +39,11 @@ stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
         mitscrollen.addEventListener('change', window.mcKopf);
         window.addEventListener('leiste:form', window.mcKopf);
     })();
+    // Arbeitsblatt aus dem letzten Besuch bekannt: gleich zeigen, damit die Modulleiste nicht springt (check-liste.js)
+    try {
+        var blaetter = JSON.parse(localStorage.getItem('mathechecks-arbeitsblaetter') || '{}');
+        if (Array.from(document.querySelectorAll('.check-wahl')).some(function (w) { return blaetter[w.dataset.checkId]; })) document.querySelector('[data-ab-ziel]').hidden = false;
+    } catch (e) { /* dann erscheint es nach dem Laden */ }
     (function () {
         var nr = (location.hash.match(/^#check-(\d+)$/) || [])[1], id = (location.hash.match(/^#(?:test|recall|fy)-check-(.+)$/) || [])[1];
         var wahl = document.querySelector(nr ? '.check-wahl[data-nummer="' + nr + '"]' : id ? '.check-wahl[data-check-id="' + id.replace(/[^\w-]/g, '') + '"]' : null);

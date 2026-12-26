@@ -19,7 +19,7 @@ Anrede: systemweit „du“ (Aufgabentexte, Beispiele, Tests, Warm-Ups, Videos, 
 
 - **Lernbereiche** (`lernbereiche/<gebiet>/<lernbereich>/`) sind in **Checks** gegliedert. Ein Check = eine überprüfbare Kompetenz.
 - Zuordnung der Checks zu Lernbereichen und Modulen: `_data/checks.json`.
-- Einstieg je Lernbereich ist die **Übersicht** (`index.md`, Ordner-URL, `module_key: uebersicht`): Checks als Zeilen, Module in festen Spalten. Module pro Lernbereich (Reihenfolge der Navigation): pro Check `video`, `warmup`, `training`, `test`, `recall`, `feynman`, danach `skript` und, wo vorhanden, `arbeitsblatt`.
+- Einstieg je Lernbereich ist die **Übersicht** (`index.md`, Ordner-URL, `module_key: uebersicht`): Checks als Zeilen, Module in festen Spalten. Module pro Lernbereich (Reihenfolge der Navigation): pro Check `video`, `warmup`, `training`, `test`, `recall`, `feynman`, danach, wo vorhanden, `arbeitsblatt` und zuletzt `skript`.
 - Pro Check: ein Eintrag in `checks.json` (Kompetenz „Ich kann …“), eine Aufgabensammlung (`aufgaben/exports/json/`, Python-generiert), Tipps, ein Beispiel (`beispiele/`), ein Test (`test/`), ein Check-Anker im Skript; optional Warm-Up und Video.
 - Ziel jedes Lernbereichs: Vorbereitung auf die Abituraufgaben seines Themas (Musterprüfungen in `muster-pruefungen/abitur/pruefungen-md/`, Index `_themen.json`).
 

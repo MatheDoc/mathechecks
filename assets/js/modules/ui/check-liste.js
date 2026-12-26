@@ -33,6 +33,7 @@ async function setzeArbeitsblatt(checkId) {
   if (!link) return;
   blaetter ||= fetch(link.dataset.abZiel).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const urls = await blaetter;
+  try { localStorage.setItem("mathechecks-arbeitsblaetter", JSON.stringify(urls)); } catch { /* nur Vorgriff für kopf.html */ }
   link.hidden = !eintraege().some((wahl) => urls[wahl.dataset.checkId]);
   if (urls[checkId]) link.href = urls[checkId];
   sperre(link, urls[checkId] ? "" : "Zu diesem Check gibt es noch kein Arbeitsblatt");
