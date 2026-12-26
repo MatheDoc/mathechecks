@@ -14,7 +14,7 @@
 
 .calculator {
     /* Tasten und Schrift wachsen mit der Höhe der Spalte */
-    --taste-h: clamp(34px, 6cqh, 50px);
+    --taste-h: clamp(34px, 6.6cqh, 50px);
     --taste-schrift: clamp(16px, 2.2cqh, 19px);
     --feld-h: 40px;
     height: 100%;
@@ -135,8 +135,13 @@ html:not(.light) .rechner-wahl__trigger {
 }
 
 .calculator[data-active-mode="history"] .main-input {
-    padding-top: 4px;
+    padding-top: 0;
     border-radius: 0;
+}
+
+/* Verlauf und aktuelle Rechnung trennen */
+.calculator[data-active-mode="history"] .calculator-menu-window {
+    border-bottom: 1px solid var(--leiste-hoch);
 }
 
 .calculator .main-input input {
@@ -145,11 +150,12 @@ html:not(.light) .rechner-wahl__trigger {
     margin: 0;
     padding: 0 12px 0 42px;
     border: 0;
-    border-radius: var(--knopf-radius);
+    border-radius: 0;
     box-sizing: border-box;
-    background: var(--leiste-hoch);
+    background: none;
     color: #fff;
-    font: 500 1.25rem/1.2 var(--font-ui);
+    caret-color: var(--leiste-akzent);
+    font: 500 1.4rem/1.2 var(--font-ui);
     font-variant-numeric: tabular-nums;
     text-align: right;
 }
@@ -161,9 +167,9 @@ html:not(.light) .rechner-wahl__trigger {
     opacity: 1;
 }
 
+/* Die ganze Anzeige ist das Feld: die blinkende Marke zeigt, wo getippt wird */
 .calculator .main-input input:focus {
-    outline: 2px solid var(--leiste-akzent);
-    outline-offset: 0;
+    outline: 0;
 }
 
 /* Mikrofon links, die Zahlen stehen rechts */
@@ -188,7 +194,7 @@ html:not(.light) .rechner-wahl__trigger {
 }
 
 .calculator .main-input .speech-preview--overlap {
-    background: var(--leiste-hoch);
+    background: var(--leiste);
 }
 
 .calculator-output {
@@ -222,6 +228,10 @@ html:not(.light) .rechner-wahl__trigger {
 
 .calculator .result-display.has-matrix {
     font-size: 1rem;
+}
+
+.calculator .result-display.ist-zahl::before {
+    content: "= ";
 }
 
 /* Rechnung zum Ergebnis: nur nötig, wenn in der Eingabe schon etwas anderes steht */
@@ -889,7 +899,11 @@ html:not(.light) .rechner-wahl__trigger {
 }
 
 /* Handy: Höhe für Verlauf und Eingabehilfen */
-@container (max-height: 660px) {
+@container (max-height: 620px) {
+    .calculator {
+        --taste-h: clamp(34px, 6cqh, 50px);
+    }
+
     .calculator .main-input {
         padding-top: 7px;
     }

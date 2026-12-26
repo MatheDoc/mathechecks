@@ -757,6 +757,7 @@
             outputRoot?.classList.toggle('has-secondary-content', Boolean(detailText));
             if (resultDisplay) {
                 resultDisplay.classList.remove('has-matrix');
+                resultDisplay.classList.toggle('ist-zahl', /^[\u2212-]?\d/.test(String(text)));
                 resultDisplay.textContent = text;
             }
             state.ans = text;
@@ -777,6 +778,7 @@
             if (resultDisplay) {
                 resultDisplay.innerHTML = '';
                 resultDisplay.classList.add('has-matrix');
+                resultDisplay.classList.remove('ist-zahl');
                 resultDisplay.appendChild(CalculatorCommands.renderMatrixGrid(matrix));
             }
             state.ans = CalculatorCommands.matSerialize(matrix);

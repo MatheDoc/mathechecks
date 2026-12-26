@@ -8,6 +8,7 @@
      700 bis 899 px     Tablet hochkant: Leiste oben, Werkzeuge rechts
      ab 900 px          Tablet quer und PC: Leiste links als Nummern, ab 1600 px ausgeschrieben
      ab 1000 px         offenes Werkzeug steht neben dem Inhalt, darunter liegt es darüber
+   Der Modulkopf geht über Inhalt und Werkzeuge; beide beginnen auf gleicher Höhe.
    Die Form der Leiste (leiste-oben, -schmal, -breit am <html>) setzt das Skript in leiste.html.
    ════════════════════════════════════════════════════════════ */
 
@@ -15,6 +16,7 @@
     --seitenrand: 20px;
     --calculator-dock-w: clamp(320px, 30vw, 480px);
     --werkzeug-kopf-h: 52px;
+    --werkzeuge-w: 96px;
     /* Höhe eines Werkzeugs, das schmal von unten hereinkommt: oben bleibt die Aufgabe sichtbar */
     --blatt-h: min(54dvh, 480px);
 }
@@ -31,13 +33,23 @@ body {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template: "leiste mitte spalte werk" minmax(0, 1fr) / auto minmax(0, 1fr) auto auto;
+    grid-template:
+        "leiste kopf kopf kopf" auto
+        "leiste mitte spalte werk" minmax(0, 1fr) / auto minmax(0, 1fr) auto auto;
     height: 100dvh;
+}
+
+/* Große Bildschirme: Kopf, Karte und Werkzeuge stehen als ein Block in der Mitte */
+html:not(.leiste-oben) .shell:has(> .kopf) {
+    grid-template:
+        "leiste . kopf kopf kopf ." auto
+        "leiste . mitte spalte werk ." minmax(0, 1fr) / auto minmax(0, 1fr) minmax(0, var(--w-work)) auto auto minmax(0, 1fr);
 }
 
 html.leiste-oben .shell {
     grid-template:
         "leiste leiste leiste" auto
+        "kopf kopf kopf" auto
         "mitte spalte werk" minmax(0, 1fr) / minmax(0, 1fr) auto auto;
 }
 
@@ -447,6 +459,14 @@ html.leiste-auf .leiste-schleier {
 
 /* ─── Modulkopf ───────────────────────────────────────────── */
 
+/* Fest über Inhalt und Werkzeugen; schmal oder sehr niedrig scrollt er in .mitte mit (module/kopf.html) */
+.kopf {
+    grid-area: kopf;
+    flex: none;
+    min-width: 0;
+    container: kopf / inline-size;
+}
+
 .modulkopf {
     display: flex;
     align-items: flex-end;
@@ -454,8 +474,6 @@ html.leiste-auf .leiste-schleier {
     gap: 10px 24px;
     flex: none;
     width: 100%;
-    max-width: var(--w-work);
-    margin: 0 auto;
     padding: 14px var(--seitenrand) 14px;
     box-sizing: border-box;
 }
@@ -559,7 +577,7 @@ html.leiste-auf .leiste-schleier {
 }
 
 /* Zu wenig Platz für sechs Namen neben dem Titel: nur das aktuelle Modul ausgeschrieben */
-@container mitte (max-width: 1080px) {
+@container kopf (max-width: 1080px) {
     .modulwahl__modul:not([aria-current]) span {
         position: absolute;
         width: 1px;
@@ -573,7 +591,7 @@ html.leiste-auf .leiste-schleier {
     }
 }
 
-@container mitte (max-width: 720px) {
+@container kopf (max-width: 720px) {
     .modulkopf {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -600,17 +618,17 @@ html.leiste-auf .leiste-schleier {
 
 /* ─── Werkzeugleiste ──────────────────────────────────────── */
 
+/* Einzelne Knöpfe wie .knopf, ab der Oberkante der Karte. Sie werden flacher, wenn die Höhe knapp ist. */
 .tool-rail {
     grid-area: werk;
     z-index: 66;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    width: 88px;
-    padding: 12px 6px;
-    border-left: 1px solid var(--border);
+    gap: 8px;
+    width: var(--werkzeuge-w);
+    min-height: 0;
+    padding: 0 var(--seitenrand) var(--seitenrand) 0;
     box-sizing: border-box;
-    background: var(--bg);
 }
 
 .tool-rail__group {
@@ -619,9 +637,13 @@ html.leiste-auf .leiste-schleier {
 
 .tool-rail__sep {
     flex: none;
-    height: 1px;
-    margin: 6px 14px;
-    background: var(--border);
+    height: 2px;
+}
+
+.tool-rail__btn,
+#pen-toolbar {
+    flex: 0 1 62px;
+    min-height: 40px;
 }
 
 .tool-rail__btn {
@@ -631,17 +653,18 @@ html.leiste-auf .leiste-schleier {
     justify-content: center;
     gap: 4px;
     width: 100%;
-    min-height: 54px;
-    padding: 4px 0;
-    border: 0;
-    border-radius: var(--knopf-radius);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
     box-sizing: border-box;
-    background: none;
+    background: var(--panel-solid);
+    box-shadow: 0 2px 0 var(--border);
     color: var(--text);
-    font: 600 .77rem/1.2 var(--font-ui);
+    font: 600 .75rem/1.2 var(--font-ui);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .tool-rail__btn[hidden] {
@@ -649,6 +672,7 @@ html.leiste-auf .leiste-schleier {
 }
 
 .tool-rail__btn > svg {
+    flex: none;
     width: 21px;
     height: 21px;
     color: var(--accent);
@@ -662,12 +686,19 @@ html.leiste-auf .leiste-schleier {
 
 @media (hover: hover) {
     .tool-rail__btn:hover {
-        background: var(--accent-soft);
+        border-color: var(--accent);
     }
 }
 
+.tool-rail__btn:active:not([aria-disabled="true"]) {
+    translate: 0 2px;
+    box-shadow: none;
+}
+
 .tool-rail__btn:is([aria-pressed="true"], [aria-current], .active) {
+    border-color: var(--accent);
     background: var(--accent);
+    box-shadow: 0 2px 0 var(--accent-dark);
     color: var(--on-accent);
 }
 
@@ -677,9 +708,11 @@ html.leiste-auf .leiste-schleier {
 
 /* Gesperrt (aria-disabled, damit der Tooltip mit dem Grund erscheint) */
 .tool-rail__btn[aria-disabled="true"] {
+    border-color: var(--border);
     background: none;
+    box-shadow: none;
     color: var(--text-dim);
-    opacity: .42;
+    opacity: .5;
     cursor: not-allowed;
 }
 
@@ -694,6 +727,7 @@ body:not(.module-fullscreen) #fullscreenExitBtn {
 
 #pen-toolbar {
     position: relative;
+    display: grid;
 }
 
 /* Werkzeuge des Stifts: Kasten neben der Leiste, solange der Stift an ist */
@@ -717,27 +751,33 @@ body.pen-active .pen-kasten {
     display: flex;
 }
 
-@media (max-height: 700px) and (min-width: 700px) {
+@media (max-height: 640px) and (min-width: 700px) {
     .tool-rail {
-        padding-block: 6px;
+        gap: 5px;
     }
 
     .tool-rail__btn {
-        min-height: 47px;
-        gap: 2px;
-    }
-
-    .tool-rail__sep {
-        margin-block: 2px;
+        gap: 1px;
+        min-height: 36px;
+        font-size: .72rem;
     }
 }
 
-@media (max-height: 540px) and (min-width: 700px) {
-    .tool-rail__btn {
-        min-height: 40px;
+/* Handy quer: zwei Spalten, die Leiste beginnt ganz oben */
+@media (max-height: 519.98px) and (min-width: 700px) {
+    .tool-rail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-content: start;
+        width: 142px;
+        padding: var(--seitenrand) var(--seitenrand) 0 0;
     }
 
-    .tool-rail__btn > span {
+    .tool-rail__btn {
+        min-height: 48px;
+    }
+
+    .tool-rail__sep {
         display: none;
     }
 }
@@ -754,9 +794,10 @@ body.pen-active .pen-kasten {
     .tool-rail {
         flex-direction: row;
         width: auto;
-        padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
-        border: 0;
+        gap: clamp(3px, 1vw, 8px);
+        padding: 7px 8px calc(8px + env(safe-area-inset-bottom));
         border-top: 1px solid var(--border);
+        background: var(--bg);
     }
 
     .tool-rail__btn,
@@ -768,7 +809,7 @@ body.pen-active .pen-kasten {
     .tool-rail__btn {
         min-height: 50px;
         gap: 3px;
-        font-size: .74rem;
+        font-size: clamp(.68rem, 3vw, .77rem);
     }
 
     .tool-rail__sep,
@@ -877,23 +918,35 @@ body.pen-active .pen-kasten {
         grid-area: spalte;
         position: relative;
         width: var(--calculator-dock-w);
-        padding: 12px 10px 12px 0;
+        padding: 12px var(--seitenrand) 12px 0;
         box-sizing: border-box;
-        background: var(--bg);
     }
 
-    /* Karte wie die Aufgabe daneben; die Leiste steht dann ohne Trennlinie auf dem Grund */
+    /* Unter dem Modulkopf beginnt und endet die Spalte mit der Karte daneben */
+    .kopf ~ .calculator-overlay {
+        padding-block: 0 var(--seitenrand);
+    }
+
+    body.module-fullscreen .calculator-overlay {
+        padding-top: var(--seitenrand);
+    }
+
+    /* Karte wie die Aufgabe daneben, so hoch wie ihr Inhalt */
     .calculator-overlay > :is(.calculator-container, .tool-ref) {
         position: relative;
-        height: 100%;
+        max-height: 100%;
         border: 1px solid var(--border);
         border-radius: 12px;
         box-sizing: border-box;
         overflow: hidden;
     }
 
-    .shell:has(> .calculator-overlay.open) .tool-rail {
-        border-left-color: transparent;
+    .calculator-overlay > .calculator-container {
+        height: 700px;
+    }
+
+    .calculator-overlay > .tool-ref:has(.tool-notes, .tool-ref__blatt:not([hidden])) {
+        height: 100%;
     }
 
     .calculator-dock-resizer {
@@ -932,8 +985,11 @@ body.pen-active .pen-kasten {
         justify-self: end;
         position: relative;
         width: min(380px, 100%);
-        border-left: 1px solid var(--border);
+        border: solid var(--border);
+        border-width: 1px 0 0 1px;
+        border-radius: 12px 0 0;
         box-shadow: 0 0 34px rgba(0, 0, 0, .28);
+        overflow: hidden;
     }
 }
 
@@ -943,6 +999,7 @@ body.pen-active .pen-kasten {
     .calculator-overlay {
         width: 100%;
         border: 0;
+        border-radius: 0;
     }
 
     .calculator-overlay:has(> .tool-ref:not([hidden])) {
@@ -960,6 +1017,12 @@ body.pen-active .pen-kasten {
 
 body.module-fullscreen :is(.leiste, .modulkopf) {
     display: none;
+}
+
+@media (min-width: 700px) {
+    body.module-fullscreen .tool-rail {
+        padding-top: var(--seitenrand);
+    }
 }
 
 body.module-fullscreen .check-stage {

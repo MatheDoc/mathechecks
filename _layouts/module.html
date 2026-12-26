@@ -22,8 +22,9 @@
     data-checks-url="{{ '/checks.json' | relative_url }}">
     <div class="shell">
         {% include leiste.html %}
+        {% if ist_modul %}{% include module/kopf.html %}{% endif %}
         <div class="mitte mod-main">
-            {% if ist_modul %}{% include module/kopf.html %}{% endif %}
+            {% if ist_modul %}<script>window.mcKopf();</script>{% endif %}
             <main class="mod-content">
                 {% if page.module_key == "skript" %}<div class="mod-script-content">
 {{ content }}
@@ -39,7 +40,7 @@
     <script
         src="{{ '/assets/js/calculator/commands.js?v=20260512-calculator-integral-t-variable' | relative_url }}"></script>
     <script
-        src="{{ '/assets/js/calculator/app.js?v=20261226-spalte' | relative_url }}"></script>
+        src="{{ '/assets/js/calculator/app.js?v=20261226-kopf' | relative_url }}"></script>
     <script src="{{ '/assets/js/calculator/dock.js?v=20261112-close-btn' | relative_url }}"></script>
     <script src="{{ '/assets/js/calculator/history.js?v=20261226-spalte' | relative_url }}"></script>
     <script src="{{ '/assets/js/calculator/answer-transfer.js?v=20261226-spalte' | relative_url }}"></script>
