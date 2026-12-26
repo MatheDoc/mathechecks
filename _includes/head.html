@@ -66,6 +66,10 @@
 		if (storedCalculatorDockWidth > 0) {
 			document.documentElement.style.setProperty('--calculator-dock-w', storedCalculatorDockWidth + 'px');
 		}
+		// Angemeldet (Supabase-Sitzung im Browser): Platz für die Quote im Kartenkopf gleich freihalten (cards.css)
+		if (Object.keys(localStorage).some(function (key) { return /^sb-.+-auth-token$/.test(key); })) {
+			document.documentElement.classList.add('mit-konto');
+		}
 	} catch (error) {}
 </script>
 <link rel="stylesheet" href="{{ '/assets/css/privacy-consent.css?v=20261105-calculator-dock' | relative_url }}">

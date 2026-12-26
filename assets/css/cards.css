@@ -96,9 +96,9 @@ html.light .check-card[data-session-scope="outside"] {
     white-space: nowrap;
 }
 
-/* Quote mit Konto; ohne Wert unsichtbar, der Platz bleibt */
+/* Quote, immer ganz rechts im Kopf („–“ bis zum ersten Durchgang), nur mit Konto.
+   html.mit-konto setzt head.html vor dem ersten Zeichnen, progress-client.js berichtigt */
 .check-card__rate-badge {
-    order: -1;
     min-width: 2.8ch;
     color: var(--text);
     font-weight: 650;
@@ -113,8 +113,8 @@ html.light .check-card[data-session-scope="outside"] {
     font-weight: 400;
 }
 
-.check-card__rate-badge:not([data-has-rate]) {
-    visibility: hidden;
+html:not(.mit-konto) .check-card__rate-badge {
+    display: none;
 }
 
 /* Stand im Modul, links („Frage 3 von 10“) */
@@ -129,6 +129,52 @@ html.light .check-card[data-session-scope="outside"] {
     color: var(--text-dim);
     font-size: 1em;
     font-weight: 400;
+}
+
+/* Umschalter zwischen zwei Aktivitäten derselben Karte (Feynman) */
+.umschalter {
+    display: flex;
+    flex: none;
+    gap: 3px;
+    margin-left: -6px;
+    padding: 3px;
+    border-radius: calc(var(--knopf-radius) + 3px);
+    background: var(--accent-soft);
+}
+
+.umschalter > button {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.umschalter > button[aria-pressed="true"] {
+    background: var(--panel-solid);
+    box-shadow: 0 2px 0 var(--border);
+    color: var(--accent);
+    cursor: default;
+}
+
+.umschalter > button:disabled {
+    cursor: default;
+}
+
+.umschalter > button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 1px;
+}
+
+@media (hover: hover) {
+    .umschalter > button:not(:disabled, [aria-pressed="true"]):hover {
+        color: var(--accent);
+    }
 }
 
 /* Aufgabenwahl (ui/aufgabenwahl.js): „Aufgabe 4 von 20“ öffnet zufällige Aufgabe und Nummernraster */

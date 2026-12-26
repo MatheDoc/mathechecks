@@ -4,8 +4,8 @@
 // Beide nutzen dieselben Felder, dieselbe KI-Auswertung und dieselbe Quote; jede behält ihren Zustand beim Wechsel.
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { getAufgabenSammlung } from "../data/sammlungen-repo.js?v=20260614-expression-curves-b";
-import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261221-blatt";
-import { createRunXpTracker } from "../platform/xp-awards.js?v=20261221-blatt";
+import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261226-kopf2";
+import { createRunXpTracker } from "../platform/xp-awards.js?v=20261226-kopf2";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
 import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261226-feynman";
 import { alsFormelreihe, haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261226-legende2";
@@ -844,7 +844,11 @@ function renderCard(entry, aiAccess = null) {
   )}" data-task-index="${Number(entry?.taskIndex) || 0}">
       <article class="check-card check-card--feynman" data-fy-card>
         <div class="check-card__header">
-          <span class="check-card__stand" data-fy-stand></span>
+          ${entry.behauptungen.length ? `
+          <div class="umschalter" role="group" aria-label="Was möchtest du erklären?">
+            <button type="button" data-fy-wechsel="behauptung">Behauptungen</button>
+            <button type="button" data-fy-wechsel="weg">Lösungsweg</button>
+          </div>` : `<span class="check-card__stand" data-fy-stand>Lösungsweg erklären</span>`}
           <div class="check-card__header-actions">
             ${renderRateBadgeMarkup("Feynman-Quote")}
           </div>
@@ -855,7 +859,6 @@ function renderCard(entry, aiAccess = null) {
         </div>
         </div>
         <div class="check-card__fuss">
-          ${entry.behauptungen.length ? `<button class="knopf knopf--still" type="button" data-fy-wechsel>Lösungsweg erklären</button>` : ""}
           <button class="knopf knopf--still" type="button" data-fy-vergleich hidden>Selbst vergleichen</button>
           <span class="check-card__fuss-status" data-fy-status role="status"></span>
           ${evaluationBlocked ? `<template data-fy-gate>${renderAiEvaluationGateMarkup(aiAccess)}</template>` : ""}
@@ -878,7 +881,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     const stage = card.querySelector('[data-fy-stage="evaluate"]');
     const mainBtn = card.querySelector("[data-fy-run-evaluation]");
     const vergleichBtn = card.querySelector("[data-fy-vergleich]");
-    const wechselBtn = card.querySelector("[data-fy-wechsel]");
+    const wechselBtns = Array.from(card.querySelectorAll("[data-fy-wechsel]"));
     const statusEl = card.querySelector("[data-fy-status]");
     const standEl = card.querySelector("[data-fy-stand]");
     const gateHtml = card.querySelector("template[data-fy-gate]")?.innerHTML || "";
@@ -968,15 +971,11 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       else if (blocked || limit) mainBtn.textContent = istWeg() ? "Lösungen ansehen" : "Auflösung ansehen";
       else mainBtn.textContent = lauf.ausfall ? "Erneut versuchen" : "Mit KI auswerten";
       vergleichBtn.hidden = busy || fertig || lauf.ausfall !== "fehler";
-      if (wechselBtn) {
-        wechselBtn.disabled = busy;
-        // Links steht immer nur eine Nebenaktion
-        wechselBtn.hidden = !vergleichBtn.hidden;
-        wechselBtn.textContent = istWeg() ? "← Behauptungen" : "Lösungsweg erklären";
-      }
-      const anzahl = entry.behauptungen.length;
-      standEl.hidden = istWeg() && Boolean(taskPicker);
-      standEl.textContent = istWeg() ? "Lösungsweg erklären" : anzahl === 1 ? "1 Behauptung" : `${anzahl} Behauptungen`;
+      wechselBtns.forEach((btn) => {
+        btn.disabled = busy;
+        btn.setAttribute("aria-pressed", String(btn.dataset.fyWechsel === entry.variante));
+      });
+      if (standEl) standEl.hidden = Boolean(taskPicker);
       if (taskPicker) {
         taskPicker.element.hidden = !istWeg();
         taskPicker.element.inert = busy;
@@ -1156,7 +1155,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       if (busy || ziel === entry.variante) return;
       stopActiveSpeechInput();
       if (ziel === "weg" && !entry.task) {
-        if (wechselBtn) wechselBtn.disabled = true;
+        wechselBtns.forEach((btn) => { btn.disabled = true; });
         await ladeAufgabe(entry);
         initAufgabenwahl();
       }
@@ -1188,7 +1187,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
         },
         onRandom: () => neuerDurchgang(naechsteZufallsaufgabe()),
       });
-      card.querySelector(".check-card__header")?.prepend(taskPicker.element);
+      card.querySelector(".check-card__header-actions")?.before(taskPicker.element);
     }
 
     /* ── Ereignisse ── */
@@ -1226,7 +1225,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       else void werteAus();
     });
     vergleichBtn.addEventListener("click", zeigeVergleich);
-    wechselBtn?.addEventListener("click", () => void wechsle(istWeg() ? "behauptung" : "weg"));
+    wechselBtns.forEach((btn) => btn.addEventListener("click", () => void wechsle(btn.dataset.fyWechsel)));
 
     // Ersatz für eine eigene KI (z. B. ohne Konto): Auftrag über die Werkzeugleiste (Werkzeug „KI-Hilfe“).
     registerKiPrompt(checkId, {

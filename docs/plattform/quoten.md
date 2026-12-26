@@ -204,7 +204,7 @@ Die Bewertung erscheint inline am jeweiligen Feld: grün, gelb (teilweise) oder 
 Die Feynman-Quote ist **kein Teil** der Trainingsquote und beeinflusst sie nicht. Sie misst, ob jemand fachlich tragfähig erklären kann. Zwei Aktivitäten in derselben Karte (seit 2026-12-25), beide zählen gleich für dieselbe Quote:
 
 - **Behauptungen** (Einstieg): zwei falsche Behauptungen je Check aus `_data/behauptungen/`. Aufgabe: „Erkläre, was daran falsch ist und wie es richtig geht.“
-- **Lösungsweg erklären** (anspruchsvoller): zufällig gezogene Aufgabe aus derselben Sammlung wie im Training, je Teilfrage ein Erklärfeld. Erreichbar unten links im Kartenfuß und im Abschluss. Beim Wechsel behält jede Aktivität ihren Stand.
+- **Lösungsweg erklären** (anspruchsvoller): zufällig gezogene Aufgabe aus derselben Sammlung wie im Training, je Teilfrage ein Erklärfeld. Umschalter „Behauptungen | Lösungsweg“ links im Kartenkopf, daneben beim Lösungsweg die Aufgabenwahl; dazu der Weg über den Abschluss. Beim Wechsel behält jede Aktivität ihren Stand.
 
 ### Bewertung
 

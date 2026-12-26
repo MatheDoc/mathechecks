@@ -2,6 +2,33 @@
    Behauptungen: eine Spalte (.lern-spalte). Lösungsweg: Aufgabe links, Erklärungen rechts wie im Training (aufgabe.css).
    Teilfragen (.qa-item) und Schreibfeld: aufgabe.css und feld.css. Verdeckte Lösung (.bilanz__loesung): cards.css. */
 
+/* Kopf: Umschalter, daneben die Aufgabenwahl (nur Lösungsweg); auf schmaler Karte darunter */
+.umschalter + .aufgabenwahl {
+    margin-left: -4px;
+}
+
+@container mitte (max-width: 560px) {
+    .check-card--feynman > .check-card__header {
+        flex-wrap: wrap;
+        gap: 0 8px;
+    }
+
+    .umschalter + .aufgabenwahl {
+        order: 1;
+        flex: 1 0 100%;
+    }
+}
+
+@container mitte (max-width: 420px) {
+    .check-card--feynman .check-card__rate-badge::before {
+        content: none;
+    }
+
+    .umschalter > button {
+        padding-inline: 10px;
+    }
+}
+
 .fy-auftrag {
     margin: 0;
     color: var(--text);

@@ -3,7 +3,7 @@
 import {
   XP_AWARDED_EVENT,
   getUserXpSummary,
-} from "./progress-client.js?v=20261221-blatt";
+} from "./progress-client.js?v=20261226-kopf2";
 import { zahlDe } from "../utils/zahlformat.js";
 
 const TYPE_LABELS = {
