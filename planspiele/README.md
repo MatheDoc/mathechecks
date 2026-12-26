@@ -19,8 +19,9 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `bude-1/` | „Die Bude“ auf dem Baustein, bisher mit den Kapiteln „Krauses Erbe“ und „Die Abendshow“, die übrigen vier sind angekündigt. |
 | `bude-gemeinsam/` | Räder, Verteilungstabelle, Bilder und Aussehen für die Kapitel der neuen Bude. |
 | `deadstock-1/` | „Deadstock“ auf dem Baustein, mit allen sechs Kapiteln. |
-| `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Lagerfilter, Venn-Blatt, Bilder und Aussehen für die Kapitel des neuen Deadstock. |
-| `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`), Aufbau in `<spiel>/README.md`. `bude`, `velotec` und `deadstock` sind alte Fassungen und bleiben, bis die neuen Spiele ihre Kapitel ersetzt haben. |
+| `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Lagerfilter, Venn-Blatt, Bilder und Aussehen für die Kapitel von Deadstock. |
+| `deadstock/index.html` | Nur noch eine Umleitung auf `deadstock-1/`, das die alte Fassung am 2026-12-26 ersetzt hat. |
+| `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`), Aufbau in `<spiel>/README.md`. Beide sind alte Fassungen und bleiben, bis die neuen Spiele ihre Kapitel ersetzt haben. |
 
 ## Ein Planspiel aufnehmen
 

@@ -212,7 +212,7 @@ V wie im Plan „Acht von acht“. N ist immer ein Vielfaches von 100, dann sind
 - Tasten: „K Karton“, „E Ersatzsenkel“, „G ab Größe 42“, „und ∩“, „oder ∪“, „nicht“ (Strich über dem, was folgt), Klammern, letztes Zeichen löschen, leeren.
 - Zeigt den Ausdruck in Mengenschreibweise, zählt „Der Filter zählt 10 von 25 Paaren.“ und hebt die Kacheln hervor.
 - Schnitt und Vereinigung gemischt nur mit Klammern, sonst Hinweis. So fällt eine vergessene Klammer auf.
-- Vorlage: `mengeParse`, `mengeTest`, `mengeHtml`, `filterHtml` in `planspiele/deadstock/index.html`. Buchstaben von A, B, C auf K, E, G umstellen.
+- Vorlage: `mengeParse`, `mengeTest`, `mengeHtml`, `filterHtml` in der alten Fassung `planspiele/deadstock/index.html` (nur noch in der Git-Historie, Commit `bdc60713`). Buchstaben von A, B, C auf K, E, G umstellen.
 - Der Filter bleibt während Entscheidung 1 benutzbar: Die Leistung ist die Übersetzung.
 
 **2. Venn-Blatt (Teil 2, ersetzt den Filter)**

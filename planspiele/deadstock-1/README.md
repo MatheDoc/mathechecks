@@ -1,6 +1,6 @@
 # Deadstock
 
-Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Plan in `docs/plattform/deadstock-kapitelplan.md`. Der Rahmen kommt aus `../kapitel-baustein/` („Ein Planspiel aus Kapiteln“). Das alte Spiel `../deadstock/` bleibt online, bis dieses es ersetzt.
+Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Plan in `docs/plattform/deadstock-kapitelplan.md`. Der Rahmen kommt aus `../kapitel-baustein/` („Ein Planspiel aus Kapiteln“). Das alte Spiel ist seit 2026-12-26 ersetzt, `../deadstock/` leitet nur noch hierher um.
 
 | Stufe | Kapitel | Stand |
 |---|---|---|
