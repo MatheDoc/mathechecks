@@ -875,13 +875,6 @@ html.light .skript-widget select {
 }
 
 /* ── h-Methode der Ableitung ── */
-/* Platz für die Rechnung zum Differenzenquotienten */
-@container mitte (min-width: 1000px) {
-  .qhm-widget.skript-widget--aside .widget-controls {
-    flex-basis: 440px;
-  }
-}
-
 .qhm-widget .widget-row--center {
   text-align: center;
 }
