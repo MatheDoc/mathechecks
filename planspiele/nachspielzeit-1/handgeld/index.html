@@ -39,10 +39,10 @@
   }
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
-  const meldung = (was, s) => was === 0 ? ['chefin', `Willkommen bei Nachspielzeit! Dein erster Fall ist ${s.wer.name}. ${s.wer.von} zahlt heute <b>${eur(s.H)}</b> ${s.wer.geld}. Ich war mit 24 auch mal reich. Mit 26 nicht mehr. Deshalb wird hier erst gerechnet und dann gefeiert.`]
-    : was === 'anlage' ? ['ralle', `Das mache ich im Kopf! ${jahre(s.n)} mal ${pz(s.p1)}, das sind ${kurz(s.n * s.p1, 2)}${NB}% Zinsen. Die ziehst du von den ${eur(s.Z)} ab. Ich würde <b>${eur(s.bauch)}</b> weglegen, der Rest ist zum Feiern da.`]
-    : was === 4 ? ['bank', `${jahre(s.m)} sind vergangen. Angelegt wurden damals <b>${eur(s.A)}</b>, die Chefin hatte aufgerundet. ${s.zins === 'steigt' ? 'Heute bringe ich gute Nachrichten' : 'Heute bringe ich leider keine guten Nachrichten'}: Ab sofort gibt es <b>${pz(s.p2)}</b> statt ${pz(s.p1)}, und zwar bis zum Karriereende.`]
-    : was === 'zusage' ? ['ralle', s.zins === 'steigt' ? `Mehr Zinsen? Schön, aber mach es nicht kompliziert. Zugesagt waren ${eur(s.Z)}. Ich würde einfach dabei bleiben.` : `Die paar Prozent merkt doch keiner. Zugesagt waren ${eur(s.Z)}. Ich würde einfach dabei bleiben.`] : null;
+  const meldung = (was, s) => was === 0 ? ['chefin', `Willkommen bei Nachspielzeit! Dein erster Fall ist ${s.wer.name}. ${s.wer.von} zahlt heute ${eur(s.H)} ${s.wer.geld}. Ich war mit 24 auch mal reich. Mit 26 nicht mehr. Deshalb wird hier erst gerechnet und dann gefeiert.`]
+    : was === 'anlage' ? ['chefin', `${s.wer.name} braucht am Karriereende ${eur(s.Z)} für ${s.wer.ziel}. Bis dahin arbeiten die Zinsen mit. Was wir heute nicht weglegen, darf ausgegeben werden. Wie viel müssen wir also weglegen?`]
+    : was === 4 ? ['bank', `${jahre(s.m)} sind vergangen. Angelegt wurden damals ${eur(s.A)}, die Chefin hatte aufgerundet. ${s.zins === 'steigt' ? 'Heute bringe ich gute Nachrichten' : 'Heute bringe ich leider keine guten Nachrichten'}: Ab sofort gibt es ${pz(s.p2)} statt ${pz(s.p1)}, und zwar bis zum Karriereende.`]
+    : was === 'zusage' ? [s.wer.key, `Ich muss jetzt planen, Miete, Umbau, alles. Auf welche Summe kann ich mich am Karriereende verlassen?`] : null;
 
   /* ================= Läufe: Jahr für Jahr eine Säule, unten der angelegte Betrag, darüber die Zinsen. Rechts füllt sich das Ziel. ================= */
   const laeufe = (u, n) => n * anteil(u, .04, .92);
@@ -69,14 +69,14 @@
   /* ================= Entscheidungen ================= */
   const anlage = {
     id: 'anlage', werte: (s, [x]) => P.werteAnlage(s, x), lauf: laufAnlage,
-    stelle: s => ({ rede: ['chefin', `${s.wer.name} braucht am Karriereende ${eur(s.Z)} für ${s.wer.ziel}. Bis dahin arbeiten die Zinsen mit. Was wir heute nicht weglegen, darf ausgegeben werden.`],
+    stelle: s => ({ rede: ['ralle', `Das mache ich im Kopf! ${jahre(s.n)} mal ${pz(s.p1)}, das sind ${kurz(s.n * s.p1, 2)}${NB}% Zinsen. Die ziehst du von den ${eur(s.Z)} ab. Ich würde ${eur(s.bauch)} weglegen, der Rest ist zum Feiern da.`],
       auftrag: `Wie viel vom ${s.wer.geld} muss heute auf das Konto?`, ziel: `Ziel: genau so viel, dass am Karriereende ${eur(s.Z)} da sind. Bei weniger fehlt dann Geld, bei mehr fehlt es heute.`, einheit: '€', knopf: 'Weglegen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.H ? `Ausgezahlt wurden nur ${eur(s.H)}.` : '',
     text: (s, { x }) => `Heute weggelegt: ${eur(x)}`, beste: s => P.cent(s.K0), schlecht: s => P.cent(s.bauch),
   };
   const zusage = {
     id: 'zusage', werte: (s, [x]) => P.werteZusage(s, x), lauf: laufZusage,
-    stelle: s => ({ rede: [s.wer.key, `Ich muss jetzt planen, Miete, Umbau, alles. Auf welche Summe kann ich mich am Karriereende verlassen?`],
+    stelle: s => ({ rede: ['ralle', s.zins === 'steigt' ? `Mehr Zinsen? Schön, aber mach es nicht kompliziert. Zugesagt waren ${eur(s.Z)}. Ich würde einfach dabei bleiben.` : `Dass es weniger Zinsen gibt, merkt doch keiner. Zugesagt waren ${eur(s.Z)}. Ich würde einfach dabei bleiben.`],
       auftrag: `Welche Summe sagst du ${s.wer.name} für das Karriereende zu?`, ziel: 'Ziel: genau so viel, wie dann auf dem Konto ist. Was du zu viel zusagst, fehlt später.', einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : '',
     text: (s, { x }) => `Zugesagt: ${eur(x)}`, beste: s => P.cent(s.soll), schlecht: s => s.Z,

@@ -43,10 +43,10 @@
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { wer, N } = s;
-    return was === 0 ? ['chefin', `${wer.name} ist ${P.ALTER} und hört auf. <b>${eur(s.K)}</b> sind gespart, daraus wird jetzt eine Rente. Ab heute gibt es jedes Jahr <b>${P.wann(s.vor)}</b> denselben Betrag, und das soll <b>${jahre(N)}</b> lang reichen. ${s.vor ? 'Heute ist Neujahr, die erste Rente gibt es also sofort.' : 'Heute ist Neujahr, die erste Rente gibt es also in einem Jahr.'}`]
-      : was === 'rente' ? ['ralle', `Ganz einfach: ${eur(s.K)} durch ${jahre(N)}, das sind <b>${eur(P.cent(s.K / N))}</b> im Jahr. Mehr ist nicht drin, sonst fehlt am Ende was. Ich hab das im Gefühl.`]
-      : was === 4 ? [wer.key, `Die Rente steht: ${eur(s.R)} im Jahr. Und jetzt das! ${FIRMA[wer.key]} Sie müsste mir noch <b>${jahre(s.M)}</b> lang ${P.wann(s.vorW)} <b>${eur(s.A)}</b> zahlen. Lieber will sie sich freikaufen, für einmalig <b>${eur(s.X)}</b>.`]
-      : was === 'grenze' ? ['ralle', `Lass dich nicht über den Tisch ziehen! ${s.M} mal ${eur(s.A)} sind <b>${eur(s.M * s.A)}</b>. Darunter würde ich nicht mal ans Telefon gehen.`] : null; };
+    return was === 0 ? ['chefin', `${wer.name} ist ${P.ALTER} und hört auf. ${eur(s.K)} sind gespart, daraus wird jetzt eine Rente. Ab heute gibt es jedes Jahr ${P.wann(s.vor)} denselben Betrag, und das soll ${jahre(N)} lang reichen. ${s.vor ? 'Heute ist Neujahr, die erste Rente gibt es also sofort.' : 'Heute ist Neujahr, die erste Rente gibt es also in einem Jahr.'}`]
+      : was === 'rente' ? ['chefin', `Der Wunsch war zu groß, also brauchen wir den richtigen Betrag. ${s.wer.name} bekommt ihn ${jahre(s.N)} lang immer ${P.wann(s.vor)}. Die Bank gibt ${pz(s.p)} Zinsen im Jahr. Wie hoch darf die Rente sein?`]
+      : was === 4 ? [wer.key, `Die Rente steht: ${eur(s.R)} im Jahr. Und jetzt das! ${FIRMA[wer.key]} Sie müsste mir noch ${jahre(s.M)} lang ${P.wann(s.vorW)} ${eur(s.A)} zahlen. Lieber will sie sich freikaufen, für einmalig ${eur(s.X)}.`]
+      : was === 'grenze' ? ['chefin', `Bevor ${s.wer.name} zurückruft, brauchen wir eine Grenze. Im Vertrag stehen noch ${s.M} Zahlungen von je ${eur(s.A)}, immer ${P.wann(s.vorW)}. Gerechnet wird mit ${pz(s.p)}. Wie viel sind sie heute zusammen wert?`] : null; };
 
   /* ================= Lauf: Das Konto gibt Jahr für Jahr die Zahlung her, bis es leer ist. Rechts wächst, was ausgezahlt wurde. ================= */
   function lauf(s, e, { G, r, n, vor, alter, bericht, titel, warten, zahl2 }) {
@@ -73,14 +73,14 @@
   /* ================= Entscheidungen ================= */
   const rente = {
     id: 'rente', werte: (s, [x]) => P.werteRente(s, x), lauf: (s, e) => lauf(s, e, { G: s.K, r: e.x, n: s.N, vor: s.vor, alter: P.ALTER, zahl2: 'Rente bisher', bericht: P.berichtRente(s, e), titel: `Mit ${P.ALTER + s.N}`, warten: 'Jahr für Jahr geht die Rente ab, und Zinsen kommen dazu. Reicht es?' }),
-    stelle: s => ({ rede: ['chefin', `Der Wunsch war zu groß, also brauchen wir den richtigen Betrag. ${s.wer.name} bekommt ihn ${jahre(s.N)} lang immer ${P.wann(s.vor)}. Die Bank gibt ${pz(s.p)} Zinsen im Jahr.`],
+    stelle: s => ({ rede: ['ralle', `Ganz einfach: ${eur(s.K)} durch ${jahre(s.N)}, das sind ${eur(P.cent(s.K / s.N))} im Jahr. Mehr ist nicht drin, sonst fehlt am Ende was. Ich hab das im Gefühl.`],
       auftrag: `Welche Rente sagst du ${s.wer.name} im Jahr zu?`, ziel: `Ziel: Nach genau ${jahren(s.N)} ist das Konto leer.`, einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.K ? 'So viel ist gar nicht auf dem Konto. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Rente: ${eur(x)} im Jahr`, beste: s => P.cent(s.r1), schlecht: s => P.cent(s.K / s.N),
   };
   const grenze = {
     id: 'grenze', werte: (s, [x]) => P.werteGrenze(s, x), lauf: (s, e) => lauf(s, e, { G: e.x, r: s.A, n: s.M, vor: s.vorW, alter: 0, zahl2: 'Selbst ausgezahlt', bericht: P.berichtGrenze(s, e), titel: 'Die Probe', warten: 'Die Probe: Deine Grenze wird angelegt und zahlt jedes Jahr das Werbegeld. Für wie viele Jahre reicht sie?' }),
-    stelle: s => ({ rede: ['chefin', `Bevor ${s.wer.name} zurückruft, brauchen wir eine Grenze: Wie viel sind die ${s.M} Zahlungen von ${eur(s.A)} heute zusammen wert? Gezahlt wird ${P.wann(s.vorW)}, gerechnet wird mit ${pz(s.p)}.`],
+    stelle: s => ({ rede: ['ralle', `Lass dich nicht über den Tisch ziehen! ${s.M} mal ${eur(s.A)} sind ${eur(s.M * s.A)}. Darunter würde ich nicht mal ans Telefon gehen.`],
       auftrag: `Ab welchem Betrag soll ${s.wer.name} annehmen?`, ziel: 'Ziel: genau der Betrag, bei dem Vertrag und Ablösung gleich gut sind.', einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 10 * s.M * s.A ? 'So viel zahlt niemand. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Ablösung ab ${eur(x)}`, beste: s => P.cent(s.B), schlecht: s => s.M * s.A,

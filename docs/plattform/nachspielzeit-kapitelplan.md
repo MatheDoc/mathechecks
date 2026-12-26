@@ -16,7 +16,7 @@ Der Humor kommt aus den Leuten und der Lage, nie aus dem Fachinhalt. Verträge, 
 |---|---|
 | Die Chefin | leitet die Agentur, hat ihr erstes eigenes Vermögen selbst verloren und redet offen darüber |
 | Der Kollege aus der Buchhaltung | gibt den Tipp und die Beratung |
-| Onkel Ralle | selbst ernannter Berater der Familie, rechnet „aus dem Bauch“. Vor jeder Entscheidung schlägt er den Wert vor, der aus dem naheliegenden Fehler folgt. Er meint es gut |
+| Onkel Ralle | selbst ernannter Berater der Familie, rechnet „aus dem Bauch“. Vor jeder Entscheidung schlägt er den Wert vor, der aus dem naheliegenden Fehler folgt. Zuerst erklärt jemand anderes die Lage und endet mit einer Frage, dann antwortet Ralle darauf direkt über der Aufgabe (vom Autor am 2026-12-26 bestätigt). Er meint es gut |
 
 ## Anforderungsniveau
 

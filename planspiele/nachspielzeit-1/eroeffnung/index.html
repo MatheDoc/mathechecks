@@ -49,9 +49,9 @@
 
   const meldung = (was, s) => { const { laden } = s;
     return was === 0 ? ['chefin', `${laden.person} hat genug vom Rampenlicht und macht ${laden.laden} auf. Aber der Traum kostet mehr, als auf dem Konto ist. Den Rest gibt es bei der Bank, und die will ihn zurück. Mit Zinsen, sonst wäre sie ja ein Freund.`]
-      : was === 'kredit' ? ['bank', `Der kleine Kredit ist geklärt, jetzt zum großen für ${laden.der}. Wir verlangen ${pz(s.p)} Zinsen, und nach ${jahren(s.n)} soll alles abbezahlt sein. ${laden.person} kann jedes Jahr höchstens ${eur(s.A)} zahlen. <b>Wie viel Kredit ist damit überhaupt möglich?</b>`]
-      : was === 4 ? ['bank', `Fassen wir zusammen: Für Kauf und Umbau fehlen ${eur(s.B)}. Möglich wären höchstens ${d0(s.K0)} Kredit. ` + (s.kredit === 'reicht' ? `<b>Das reicht!</b><p style="margin-top:8px">Der Vertrag geht also über ${eur(s.B)}. Das ist weniger als möglich, deshalb darf der Kredit kürzer laufen als ${jahre(s.n)}.</p>` : `<b>Das reicht nicht ganz.</b><p style="margin-top:8px">Wir geben die ${eur(s.B)} trotzdem. Dafür muss der Kredit länger laufen als ${jahre(s.n)}.</p>`)]
-      : was === 'vertrag' ? ['bank', `Hier ist unser Vertrag: ${eur(s.B)} Kredit zu ${pz(s.p)} Zinsen, und als Laufzeit nehmen wir ${jahre(s.n2)}. Eine Zeile ist noch leer: die <b>Annuität</b>, also der Betrag, den ${laden.person} jedes Jahr zahlt. Sobald sie stimmt, wird unterschrieben und eröffnet.`] : null; };
+      : was === 'kredit' ? ['bank', `Der kleine Kredit ist geklärt, jetzt zum großen für ${laden.der}. Wir verlangen ${pz(s.p)} Zinsen, und nach ${jahren(s.n)} soll alles abbezahlt sein. ${laden.person} kann jedes Jahr höchstens ${eur(s.A)} zahlen. Wie viel Kredit ist damit überhaupt möglich?`]
+      : was === 4 ? ['bank', `Fassen wir zusammen: Für Kauf und Umbau fehlen ${eur(s.B)}. Möglich wären höchstens ${d0(s.K0)} Kredit. ` + (s.kredit === 'reicht' ? `Das reicht!<p style="margin-top:8px">Der Vertrag geht also über ${eur(s.B)}. Das ist weniger als möglich, deshalb darf der Kredit kürzer laufen als ${jahre(s.n)}.</p>` : `Das reicht nicht ganz.<p style="margin-top:8px">Wir geben die ${eur(s.B)} trotzdem. Dafür muss der Kredit länger laufen als ${jahre(s.n)}.</p>`)]
+      : was === 'vertrag' ? ['bank', `Hier ist unser Vertrag: ${eur(s.B)} Kredit zu ${pz(s.p)} Zinsen, und als Laufzeit nehmen wir ${jahre(s.n2)}. Eine Zeile ist noch leer: die Annuität, also der Betrag, den ${laden.person} jedes Jahr zahlt. Sobald sie stimmt, wird unterschrieben und eröffnet.`] : null; };
 
   /* ================= Lauf: oben die Restschuld, darunter jede Zahlung geteilt in Zinsen und Tilgung. Rechts gehört mit jeder Tilgung mehr vom Laden dir. ================= */
   const text = (x, t, X, Y, f = F.text, font = '14px system-ui', a = 'left') => { x.textAlign = a; x.fillStyle = f; x.font = font; x.fillText(t, X, Y); };
@@ -78,14 +78,14 @@
   /* ================= Entscheidungen ================= */
   const kredit = {
     id: 'kredit', werte: (s, [x]) => P.werteKredit(s, x), lauf: (s, e) => lauf(s, e, { B: e.x, A: s.A, n: s.n, bericht: P.berichtKredit(s, e), titel: 'So liefe der Kredit', warten: 'Jahr für Jahr geht eine Zahlung an die Bank. Ist am Ende alles weg?' }),
-    stelle: s => ({ rede: ['ralle', `Den höchsten Kredit rechne ich dir im Kopf aus! ${s.laden.person} zahlt ${zahl(s.n)}-mal ${eur(s.A)}, zusammen ${eur(s.bauch1)}. Also sind auch <b>${eur(s.bauch1)} Kredit</b> möglich. Was soll da schiefgehen?`],
+    stelle: s => ({ rede: ['ralle', `Den höchsten Kredit rechne ich dir im Kopf aus! ${s.laden.person} zahlt ${zahl(s.n)}-mal ${eur(s.A)}, zusammen ${eur(s.bauch1)}. Also sind auch ${eur(s.bauch1)} Kredit möglich. Was soll da schiefgehen?`],
       auftrag: 'Wie hoch darf der Kredit höchstens sein?', ziel: `Ziel: genau so viel, dass er nach ${s.n} Zahlungen von je ${eur(s.A)} abbezahlt ist.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 100 * s.B ? 'So viel Geld hat die Bank nicht. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Höchster Kredit: ${eur(x)}`, beste: s => P.cent(s.K0), schlecht: s => s.bauch1,
   };
   const vertrag = {
     id: 'vertrag', werte: (s, [x]) => P.werteVertrag(s, x), lauf: (s, e) => lauf(s, e, { B: s.B, A: e.x, n: s.n2, bericht: P.berichtVertrag(s, e), titel: 'So läuft der Vertrag', warten: 'Der Laden ist offen, die erste Zahlung auch. Wem gehört er am Ende?' }),
-    stelle: s => ({ rede: ['ralle', `Die Zeile fülle ich dir aus! Kredit durch ${s.n2} teilen und jedes Jahr die Zinsen vom ersten Jahr drauflegen. Das sind <b>${eur(P.cent(s.bauch2))}</b> im Jahr, und alle sind zufrieden.`],
+    stelle: s => ({ rede: ['ralle', `Die Zeile fülle ich dir aus! Kredit durch ${s.n2} teilen und jedes Jahr die Zinsen vom ersten Jahr drauflegen. Das sind ${eur(P.cent(s.bauch2))} im Jahr, und alle sind zufrieden.`],
       auftrag: 'Welche Annuität kommt in den Vertrag?', ziel: `Ziel: jedes Jahr dieselbe Zahlung, und nach ${jahren(s.n2)} ist genau alles abbezahlt.`, einheit: '€', knopf: 'Unterschreiben', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.B * s.q ? 'Damit wäre der ganze Kredit schon nach einem Jahr zurückgezahlt. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Vertrag: ${eur(x)} im Jahr`, beste: s => P.cent(s.soll), schlecht: s => P.cent(s.bauch2),

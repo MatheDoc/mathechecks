@@ -143,8 +143,10 @@ const Kapitel = (() => {
   /* Eine neue Lage kommt vor der Frage oder Entscheidung auf einem eigenen Bild: In der Mitte spricht immer nur eine Person. Danach steht sie links. */
   function meldung() {
     const { was } = akt(), m = !S.gelesen.includes(was) && k.meldung(was, S.s); if (!m) return false;
-    buero(`${rede(...m)}<div class="antwort"><button class="btn" data-act="gelesen" id="weiter">${S.nochmal ? 'Zurück zur Aufgabe' : 'Verstanden'}</button></div>`); el('weiter').focus({ preventScroll: true }); return true;
+    buero(`${rede(...m)}<div class="antwort"><button class="btn" data-act="gelesen" id="weiter">${S.nochmal ? k.logik.LEUTE[sprecher()] + ' →' : 'Verstanden'}</button></div>`); el('weiter').focus({ preventScroll: true }); return true;
   }
+  /* Wer bei der Aufgabe selbst spricht */
+  const sprecher = () => akt().typ === 'frage' ? frageJetzt().wer : akt().e.stelle(S.s).rede[0];
   /* Mit nachlesen: true im Kapitel führt ein Pfeil über der Aufgabe noch einmal zur Meldung davor. Eingaben, Tipp und Punkte bleiben, wie sie sind. */
   function pfeil() {
     const { was } = akt(), m = k.nachlesen && !S.log.some(l => l.nr === S.nr) && S.gelesen.includes(was) && k.meldung(was, S.s); if (!m) return '';

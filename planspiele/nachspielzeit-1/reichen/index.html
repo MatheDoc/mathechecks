@@ -43,10 +43,10 @@
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { wer, N, M } = s;
-    return was === 0 ? ['chefin', `${wer.name} ist ${P.ALTER} und hat <b>${eur(s.K)}</b> auf dem Konto. Davon wird jetzt gelebt: <b>${jahre(N)}</b> lang geht jedes Jahr <b>${P.wann(s.vor)}</b> derselbe Betrag ab. Am Ende soll noch etwas übrig sein, denn da ist dieser Traum: ${wer.traum[2]} für <b>${eur(s.Z)}</b>.`]
-      : was === 'rest' ? ['ralle', `Das hab ich an den Fingern abgezählt: ${eur(s.K)} minus ${N} mal ${eur(s.R)}. Bleiben <b>${eur(s.K - N * s.R)}</b>. Was weg ist, ist weg.`]
-      : was === 4 ? [wer.key, `${jahre(s.k)} sind um, und es gibt Neuigkeiten. ${BERUF[wer.key]} Ab heute hebe ich nichts mehr ab. Stattdessen zahle ich <b>${jahre(M)}</b> lang <b>${P.wann(s.vor2)}</b> <b>${eur(s.A)}</b> ein. Dafür darf der Traum größer werden: <b>${eur(s.Z2)}</b>.`]
-      : was === 'guthaben' ? ['ralle', `Jetzt geht es aufwärts! ${eur(s.G)} sind da, ${M} mal ${eur(s.A)} kommen dazu. Macht <b>${eur(s.G + M * s.A)}</b>. Zusammenzählen kann ich.`] : null; };
+    return was === 0 ? ['chefin', `${wer.name} ist ${P.ALTER} und hat ${eur(s.K)} auf dem Konto. Davon wird jetzt gelebt: ${jahre(N)} lang geht jedes Jahr ${P.wann(s.vor)} derselbe Betrag ab. Am Ende soll noch etwas übrig sein, denn da ist dieser Traum: ${wer.traum[2]} für ${eur(s.Z)}.`]
+      : was === 'rest' ? ['chefin', `${jahre(s.N)} lang werden ${P.wann(s.vor)} ${eur(s.R)} abgehoben, die Bank gibt ${pz(s.p)} Zinsen im Jahr. ${s.wer.name} will jetzt schon wissen: Wie viel ist am Ende noch übrig?`]
+      : was === 4 ? [wer.key, `${jahre(s.k)} sind um, und es gibt Neuigkeiten. ${BERUF[wer.key]} Ab heute hebe ich nichts mehr ab. Stattdessen zahle ich ${jahre(M)} lang ${P.wann(s.vor2)} ${eur(s.A)} ein. Dafür darf der Traum größer werden: ${eur(s.Z2)}.`]
+      : was === 'guthaben' ? ['chefin', `${eur(s.G)} sind da, ${jahre(s.M)} lang kommen ${P.wann(s.vor2)} ${eur(s.A)} dazu, bei ${pz(s.p)} Zinsen. Wie viel wird daraus? Mit der Zahl geht ${s.wer.name} später zur Bank, sie muss also stimmen.`] : null; };
 
   /* ================= Lauf: Kontostand Jahr für Jahr. Unten, was ohne Zinsen da wäre, darüber die Zinsen. Rechts das Ende neben der Zusage. ================= */
   function lauf(s, e, { G, r, n, vor, bericht, titel, warten }) {
@@ -68,13 +68,13 @@
   const pruefe = (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 20 * s.K ? 'So viel kommt nie zusammen. Prüfe die Stellen.' : '';
   const rest = {
     id: 'rest', werte: (s, [x]) => P.werteRest(s, x), lauf: (s, e) => lauf(s, e, { G: s.K, r: -s.R, n: s.N, vor: s.vor, bericht: P.berichtRest(s, e), titel: `Mit ${P.ALTER + s.N}`, warten: 'Jedes Jahr geht etwas ab, und jedes Jahr kommen Zinsen dazu. Was gewinnt?' }),
-    stelle: s => ({ rede: ['chefin', `${s.wer.name} will jetzt schon wissen, was am Ende übrig ist. ${jahre(s.N)} lang werden ${P.wann(s.vor)} ${eur(s.R)} abgehoben, die Bank gibt ${pz(s.p)} Zinsen im Jahr.`],
+    stelle: s => ({ rede: ['ralle', `Das hab ich an den Fingern abgezählt: ${eur(s.K)} minus ${s.N} mal ${eur(s.R)}. Bleiben ${eur(s.K - s.N * s.R)}. Was weg ist, ist weg.`],
       auftrag: `Welche Summe sagst du ${s.wer.name} für das Ende zu?`, ziel: `Ziel: genau der Betrag, der nach ${jahren(s.N)} noch da ist.`, einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
     pruefe, text: (s, { x }) => `Rest nach ${jahren(s.N)}: ${eur(x)}`, beste: s => P.cent(s.E), schlecht: s => s.K - s.N * s.R,
   };
   const guthaben = {
     id: 'guthaben', werte: (s, [x]) => P.werteGuthaben(s, x), lauf: (s, e) => lauf(s, e, { G: s.G, r: s.A, n: s.M, vor: s.vor2, bericht: P.berichtGuthaben(s, e), titel: 'Nachgezählt', warten: 'Diesmal kommt jedes Jahr etwas dazu, und die Zinsen gibt es obendrauf.' }),
-    stelle: s => ({ rede: ['chefin', `Mit dieser Zahl geht ${s.wer.name} später zur Bank, sie muss also stimmen. ${eur(s.G)} sind da, ${jahre(s.M)} lang kommen ${P.wann(s.vor2)} ${eur(s.A)} dazu, bei ${pz(s.p)} Zinsen.`],
+    stelle: s => ({ rede: ['ralle', `Jetzt geht es aufwärts! ${eur(s.G)} sind da, ${s.M} mal ${eur(s.A)} kommen dazu. Macht ${eur(s.G + s.M * s.A)}. Zusammenzählen kann ich.`],
       auftrag: `Welche Summe sagst du ${s.wer.name} jetzt zu?`, ziel: `Ziel: genau der Betrag, der nach ${jahren(s.M)} auf dem Konto ist.`, einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
     pruefe, text: (s, { x }) => `Guthaben nach ${jahren(s.M)}: ${eur(x)}`, beste: s => P.cent(s.E2), schlecht: s => s.G + s.M * s.A,
   };

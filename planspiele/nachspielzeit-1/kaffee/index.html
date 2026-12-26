@@ -51,10 +51,10 @@
   const rechts = s => (K.ab(4) ? Formelblatt.karte() : plan(s)) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab(4) ? 'z. B. 1,05^4' : 'z. B. 4000*0,05', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { laden, k, m, n } = s;
-    return was === 0 ? ['chefin', `${laden.name} läuft jetzt ${jahre(k)}. Leider lief der Kaffee auch, und zwar über den Tilgungsplan. Das Steuerbüro will heute wissen, <b>wie viel vom Kredit noch offen ist</b>. Eine Zeile ist halbwegs trocken geblieben. Von da aus rechnen wir weiter.`]
-      : was === 'meldung' ? ['ralle', `Wozu der Plan? ${eur(s.K0)} durch ${n}${NB}Jahre, und ${k} sind um. Dann sind noch <b>${eur(P.cent(s.rat1))}</b> offen. Und jetzt hol ich mir einen Kaffee.`]
-      : was === 4 ? [laden.wer, `${KAEUFER[laden.key]} In <b>${jahren(m)}</b> soll es so weit sein. Dann muss ich den Kredit ablösen, also <b>alles, was noch offen ist, auf einmal</b> zurückzahlen.`]
-      : was === 'abloese' ? ['ralle', `Nach dem Verkauf wären noch ${s.offen} Zahlungen dran, jede ${eur(s.A)}. Macht <b>${eur(P.cent(s.rat2))}</b>. So viel legst du der Bank hin, und fertig.`] : null; };
+    return was === 0 ? ['chefin', `${laden.name} läuft jetzt ${jahre(k)}. Leider lief der Kaffee auch, und zwar über den Tilgungsplan. Das Steuerbüro will heute wissen, wie viel vom Kredit noch offen ist. Eine Zeile ist halbwegs trocken geblieben. Von da aus rechnen wir weiter.`]
+      : was === 'meldung' ? ['chefin', `Das Steuerbüro ist am Telefon. Es fehlt nur noch die letzte Zelle: Was war am Ende von Jahr ${s.k} noch offen?`]
+      : was === 4 ? [laden.wer, `${KAEUFER[laden.key]} In ${jahren(m)} soll es so weit sein. Dann muss ich den Kredit ablösen, also alles, was noch offen ist, auf einmal zurückzahlen.`]
+      : was === 'abloese' ? ['chefin', `Die Zahlung bleibt, wie sie ist: ${eur(s.A)} im Jahr. Heute sind ${eur(s.E)} offen, die Bank nimmt ${pz(s.p)} Zinsen. Der Verkauf ist in ${jahren(s.m)}. Wie viel ist dann noch offen?`] : null; };
 
   /* ================= Lauf: oben die Restschuld mit der gemeldeten Summe, darunter jede Zahlung geteilt in Zinsen und Tilgung ================= */
   /* V: je Jahr Restschuld am Ende, Zinsen, Tilgung; ab: Nummer des ersten Jahres */
@@ -81,13 +81,13 @@
   const pruefe = (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 3 * s.K0 ? 'So hoch war der Kredit nie. Prüfe die Stellen.' : '';
   const meldungSteuer = {
     id: 'meldung', werte: (s, [x]) => P.werteMeldung(s, x), lauf: (s, e) => lauf(s, e, { V: zurueck(s), wort: ['Start', 'gemeldet'], bericht: P.berichtMeldung(s, e), titel: 'So lief der Kredit', warten: 'Die Bank hat noch einen Plan ohne Kaffee gefunden. Stimmt die Meldung?' }),
-    stelle: s => ({ rede: ['chefin', `Das Steuerbüro ist am Telefon. Es fehlt nur noch die letzte Zelle: Was war am Ende von Jahr ${s.k} noch offen?`],
+    stelle: s => ({ rede: ['ralle', `Wozu der Plan? ${eur(s.K0)} durch ${s.n}${NB}Jahre, und ${s.k} sind um. Dann sind noch ${eur(P.cent(s.rat1))} offen. Und jetzt hol ich mir einen Kaffee.`],
       auftrag: 'Welche Restschuld meldest du dem Steuerbüro?', ziel: `Ziel: genau der Betrag, der nach der Zahlung in Jahr ${s.k} noch offen ist.`, einheit: '€', knopf: 'Melden', leer: 'Trage einen Betrag ein.' }),
     pruefe, text: (s, { x }) => `Gemeldete Restschuld: ${eur(x)}`, beste: s => s.E, schlecht: s => P.cent(s.rat1),
   };
   const abloese = {
     id: 'abloese', werte: (s, [x]) => P.werteAbloese(s, x), lauf: (s, e) => lauf(s, e, { V: voraus(s), wort: ['heute', 'genannt'], bericht: P.berichtAbloese(s, e), titel: 'Bis zum Verkauf', warten: 'Noch ein paar Zahlungen, dann wechselt der Schlüssel. Reicht die Summe?' }),
-    stelle: s => ({ rede: ['chefin', `Die Zahlung bleibt, wie sie ist: ${eur(s.A)} im Jahr. Heute sind ${eur(s.E)} offen, die Bank nimmt ${pz(s.p)} Zinsen. Für den Verkauf in ${jahren(s.m)} brauchen wir jetzt eine Zahl.`],
+    stelle: s => ({ rede: ['ralle', `Nach dem Verkauf wären noch ${s.offen} Zahlungen dran, jede ${eur(s.A)}. Macht ${eur(P.cent(s.rat2))}. So viel legst du der Bank hin, und fertig.`],
       auftrag: 'Welche Ablösesumme nennst du für den Verkauf?', ziel: `Ziel: genau die Restschuld nach ${jahren(s.m)}, gleich nach der Zahlung.`, einheit: '€', knopf: 'Nennen', leer: 'Trage einen Betrag ein.' }),
     pruefe, text: (s, { x }) => `Ablösesumme in ${jahren(s.m)}: ${eur(x)}`, beste: s => P.cent(s.E2), schlecht: s => P.cent(s.rat2),
   };

@@ -37,10 +37,10 @@
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { wer, bei } = s;
-    return was === 0 ? ['chefin', `Zwei ${bei.art} wollen ${wer.name}. <b>Vertrag B</b> zahlt sofort ${eur(s.b0)} und in ${jahren(s.n)} noch einmal ${eur(s.b1)}. <b>Vertrag A</b> zahlt alles auf einen Schlag, aber der Betrag steckt in einem Umschlag. Den machen wir erst auf, wenn wir wissen, was wir wollen.`]
-      : was === 'grenze' ? ['ralle', `Umschlag hin oder her: B zahlt ${eur(s.b0)} und ${eur(s.b1)}, macht zusammen <b>${eur(s.summe)}</b>. Unter dem Betrag würde ich bei A gar nicht erst den Stift rausholen.`]
-      : was === 4 ? ['verhandler', `${s.besser === 'a' ? `Unser Angebot über ${eur(s.a0)} hat also gewonnen. Sehr klug!` : `${eur(s.a0)} waren also zu wenig. Gut, wir legen nach: <b>${eur(s.G)}</b>, damit schlagen wir Vertrag B.`} Nur eine Kleinigkeit noch: Heute haben wir bloß <b>${eur(s.so)}</b> dabei. Der Rest kommt später.`]
-      : was === 'rest' ? ['ralle', `In ${jahren(s.m)} wollen sie den Rest zahlen? Na und, Rest ist Rest! ${eur(s.G)} minus ${eur(s.so)}, das sind <b>${eur(s.off)}</b>. Genau das schreibst du rein.`] : null; };
+    return was === 0 ? ['chefin', `Zwei ${bei.art} wollen ${wer.name}. Vertrag B zahlt sofort ${eur(s.b0)} und in ${jahren(s.n)} noch einmal ${eur(s.b1)}. Vertrag A zahlt alles auf einen Schlag, aber der Betrag steckt in einem Umschlag. Den machen wir erst auf, wenn wir wissen, was wir wollen.`]
+      : was === 'grenze' ? ['chefin', `Jetzt legen wir unsere Grenze fest, und erst dann geht der Umschlag auf. Steht mindestens dieser Betrag drin, nehmen wir Vertrag A. Sonst nehmen wir B. Die Bank zahlt ${pz(s.p)}. Wie viel muss also mindestens drinstehen?`]
+      : was === 4 ? ['verhandler', `${s.besser === 'a' ? `Unser Angebot über ${eur(s.a0)} hat also gewonnen. Sehr klug!` : `${eur(s.a0)} waren also zu wenig. Gut, wir legen nach: ${eur(s.G)}, damit schlagen wir Vertrag B.`} Nur eine Kleinigkeit noch: Heute haben wir bloß ${eur(s.so)} dabei. Der Rest kommt später.`]
+      : was === 'rest' ? ['verhandler', `Heute gibt es ${eur(s.so)}, der Rest kommt in ${jahren(s.m)}. Wie viel soll das dann sein? Nennt mir einfach einen Betrag, dann schreibe ich ihn in den Vertrag. Aber bitte fair bleiben.`] : null; };
 
   /* ================= Lauf 1: Die spätere Zahlung wandert Jahr für Jahr zurück und schrumpft, bis sie heute auf der ersten steht. Danach geht der Umschlag auf. ================= */
   function umschlag(x, X, Y, b, u, t) {
@@ -81,14 +81,14 @@
   /* ================= Entscheidungen ================= */
   const grenze = {
     id: 'grenze', werte: (s, [x]) => P.werteGrenze(s, x), lauf: laufGrenze,
-    stelle: s => ({ rede: ['chefin', `Jetzt legen wir unsere Grenze fest, und erst dann geht der Umschlag auf. Steht mindestens dieser Betrag drin, nehmen wir Vertrag A. Sonst nehmen wir B. Die Bank zahlt ${pz(s.p)}.`],
+    stelle: s => ({ rede: ['ralle', `Umschlag hin oder her: B zahlt ${eur(s.b0)} und ${eur(s.b1)}, macht zusammen ${eur(s.summe)}. Unter dem Betrag würde ich bei A gar nicht erst den Stift rausholen.`],
       auftrag: 'Wie viel muss Vertrag A heute mindestens zahlen?', ziel: `Ziel: genau der Betrag, der heute so viel wert ist wie beide Zahlungen aus Vertrag B.`, einheit: '€', knopf: 'Grenze festlegen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 20 * s.summe ? 'So viel zahlt niemand. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Grenze für Vertrag A: ${eur(x)}`, beste: s => P.cent(s.K), schlecht: s => s.summe,
   };
   const rest = {
     id: 'rest', werte: (s, [x]) => P.werteRest(s, x), lauf: laufRest,
-    stelle: s => ({ rede: ['verhandler', `Heute gibt es ${eur(s.so)}, der Rest kommt in ${jahren(s.m)}. Nennt mir einfach einen Betrag, dann schreibe ich ihn in den Vertrag. Aber bitte fair bleiben.`],
+    stelle: s => ({ rede: ['ralle', `Ob heute oder in ${jahren(s.m)}, Rest ist Rest! ${eur(s.G)} minus ${eur(s.so)}, das sind ${eur(s.off)}. Genau das schreibst du rein.`],
       auftrag: `Welche Restzahlung verlangst du in ${jahren(s.m)}?`, ziel: `Ziel: ${s.wer.name} steht am Ende genauso da, als wären die ${eur(s.G)} heute komplett gekommen.`, einheit: '€', knopf: 'Verlangen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 20 * s.G ? 'So viel zahlt niemand. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Restzahlung in ${jahren(s.m)}: ${eur(x)}`, beste: s => P.cent(s.soll), schlecht: s => s.off,

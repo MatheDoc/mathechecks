@@ -46,10 +46,10 @@
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { wer } = s;
-    return was === 0 ? ['chefin', `${wer.name} will in ${jahren(s.n)} aufhören. Dann sollen <b>${eur(s.S)}</b> auf dem Konto sein, heute sind es null. Solange es läuft, geht jedes Jahr <b>${P.wann(s)}</b> derselbe Betrag aufs Konto. ${s.vor ? 'Heute ist Neujahr, also geht es sofort los.' : 'Heute ist Neujahr, die erste Zahlung kommt also in einem Jahr.'}`]
-      : was === 'rate' ? ['ralle', `Kinderspiel! ${eur(s.S)} in ${jahren(s.n)}, also teilst du durch ${s.n}. Macht <b>${eur(P.cent(s.S / s.n))}</b> im Jahr. Dafür brauche ich nicht mal ein Bierdeckelchen.`]
-      : was === 4 ? [wer.key, `${eur(s.R)} im Jahr, so ist es abgemacht. Aber es gibt Neuigkeiten: ${GRUND[wer.key][s.ende]} Schluss ist schon jetzt absehbar: nach <b>${jahren(s.m)}</b> statt nach ${s.n}.`.replace(' Schluss ist schon jetzt absehbar: nach', ' Schluss ist jetzt nach')]
-      : was === 'summe' ? ['ralle', `${jahre(s.m)} mal ${eur(s.R)}, das sind <b>${eur(s.m * s.R)}</b>. So viel ist dann da. Was du einzahlst, das hast du, alte Familienregel.`] : null; };
+    return was === 0 ? ['chefin', `${wer.name} will in ${jahren(s.n)} aufhören. Dann sollen ${eur(s.S)} auf dem Konto sein, heute sind es null. Solange es läuft, geht jedes Jahr ${P.wann(s)} derselbe Betrag aufs Konto. ${s.vor ? 'Heute ist Neujahr, also geht es sofort los.' : 'Heute ist Neujahr, die erste Zahlung kommt also in einem Jahr.'}`]
+      : was === 'rate' ? ['chefin', `Jetzt legen wir den Betrag fest. ${s.wer.name} zahlt ihn ${jahre(s.n)} lang immer ${P.wann(s)}. Die Bank gibt ${pz(s.p)} Zinsen im Jahr. Wie viel muss es jedes Jahr sein, damit am Ende ${eur(s.S)} da sind?`]
+      : was === 4 ? [wer.key, `${eur(s.R)} im Jahr, so ist es abgemacht. Aber es gibt Neuigkeiten: ${GRUND[wer.key][s.ende]} Schluss ist schon jetzt absehbar: nach ${jahren(s.m)} statt nach ${s.n}.`.replace(' Schluss ist schon jetzt absehbar: nach', ' Schluss ist jetzt nach')]
+      : was === 'summe' ? ['chefin', `${s.wer.name} zahlt also ${jahre(s.m)} lang immer ${P.wann(s)} ${eur(s.R)} ein, bei ${pz(s.p)} Zinsen. Danach muss die Planung stehen. Wie viel ist dann auf dem Konto?`] : null; };
 
   /* ================= Lauf: Jede Zahlung ist eine eigene Säule und wächst für sich weiter. Rechts liegen alle zusammen auf dem Konto. ================= */
   function lauf(s, e, { r, n, linie, linienText, zaehler4, bericht, titel, warten }) {
@@ -75,14 +75,14 @@
   /* ================= Entscheidungen ================= */
   const rate = {
     id: 'rate', werte: (s, [x]) => P.werteRate(s, x), lauf: (s, e) => lauf(s, e, { r: e.x, n: s.n, linie: s.S, linienText: 'Ziel', bericht: P.berichtRate(s, e), titel: 'Am Karriereende', warten: 'Jahr für Jahr kommt eine Zahlung dazu. Reicht es am Ende?' }),
-    stelle: s => ({ rede: ['chefin', `Jetzt legen wir den Betrag fest. ${s.wer.name} zahlt ihn ${jahre(s.n)} lang immer ${P.wann(s)}. Die Bank gibt ${pz(s.p)} Zinsen im Jahr.`],
+    stelle: s => ({ rede: ['ralle', `Kinderspiel! ${eur(s.S)} in ${jahren(s.n)}, also teilst du durch ${s.n}. Macht ${eur(P.cent(s.S / s.n))} im Jahr. Dafür brauche ich nicht mal ein Bierdeckelchen.`],
       auftrag: 'Wie viel soll jedes Jahr aufs Konto?', ziel: `Ziel: Am Ende von Jahr ${s.n} sind genau ${eur(s.S)} da.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.S ? 'Damit wäre das Ziel schon mit einer Zahlung erreicht. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Sparplan: ${eur(x)} im Jahr`, beste: s => P.cent(s.r1), schlecht: s => P.cent(s.S / s.n),
   };
   const summe = {
     id: 'summe', werte: (s, [x]) => P.werteSumme(s, x), lauf: (s, e) => lauf(s, e, { r: s.R, n: s.m, linie: e.x, linienText: 'zugesagt', bericht: P.berichtSumme(s, e), titel: 'Schlusspfiff', warten: 'Letzte Jahre, letzte Zahlungen. Stimmt deine Zusage?' }),
-    stelle: s => ({ rede: ['chefin', `${s.wer.name} zahlt also ${jahre(s.m)} lang immer ${P.wann(s)} ${eur(s.R)} ein, bei ${pz(s.p)} Zinsen. Danach muss die Planung stehen. Dafür brauchen wir von dir eine Zahl, auf die Verlass ist.`],
+    stelle: s => ({ rede: ['ralle', `${jahre(s.m)} mal ${eur(s.R)}, das sind ${eur(s.m * s.R)}. So viel ist dann da. Was du einzahlst, das hast du, alte Familienregel.`],
       auftrag: `Welche Summe sagst du ${s.wer.name} zu?`, ziel: `Ziel: genau der Betrag, der am Ende von Jahr ${s.m} auf dem Konto ist.`, einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 20 * s.S ? 'So viel kommt nie zusammen. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Zusage nach ${jahren(s.m)}: ${eur(x)}`, beste: s => P.cent(s.soll), schlecht: s => s.m * s.R,
