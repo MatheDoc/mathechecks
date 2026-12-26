@@ -37,5 +37,36 @@
     beton(c, W, H, '#6b6e7e', '#3a3c49'); raster(c, 0, 0, W, H, 'rgba(255,62,165,.45)', 15, true); c.fillStyle = rad(c, W / 2, H * .5, W * .4, [0, 'rgba(255,236,190,.35)'], [1, 'rgba(255,236,190,0)']); c.fillRect(0, 0, W, H);
     c.fillStyle = '#1d1e27'; c.fillRect(0, H - 16, W, 16); const b = Math.min(196, W - 40), hoch = key === 'retro'; karton(c, W / 2 - b / 2, H - 7, b, 30, { block: BOX[1], runner: BOX[0], retro: BOX[4] }[key], { marke: 'RICO' }); schuh(c, W / 2, H - 37, Math.min(hoch ? 140 : 166, (H - 45) / (hoch ? .8 : .6)), key);
   }
-  Object.assign(DeadBilder, { transporter, deck, decke });
+  /* ================= Leute der Stufe ================= */
+  Object.assign(LEUTE, {
+    schuster: { haut: '#c98f68', haar: '#6f6a72', kleid: '#7a4a2c', weich: true, alt: true, frisur: 'dutt', tracht: 'latz', brille: '#c9a24a' },
+    nebenan: { haut: '#f0c9a4', haar: '#b5532c', kleid: '#2f7f78', weich: true, gesicht: 'rund', frisur: 'locken', tracht: 'pulli', schmuck: 'ohrringe', augen: '#5f7f55' },
+    stamm: { haut: '#8a5a3c', haar: '#1b1310', kleid: '#d8264e', weich: true, frisur: 'bob', tracht: 'pulli' },
+    blog: { haut: '#eac09c', haar: '#e58ab8', kleid: '#5a4bd0', weich: true, frisur: 'lang', tracht: 'hemd', schmuck: 'ohrringe', augen: '#4f7fa8' },
+    markt: { haut: '#e8b88f', haar: '#3a2a20', kleid: '#39465c', weich: true, gesicht: 'kantig', frisur: 'welle', tracht: 'blazer', schmuck: 'perlen' },
+  });
+
+  /* ================= Der Anteil im Verlauf (Acht von acht): Werkzeug und beide Läufe ================= */
+  const schrift = (c, t, x, y, f, font = '13px system-ui', a = 'left') => { c.textAlign = a; c.fillStyle = f; c.font = font; c.fillText(t, x, y); };
+  /* Achsen in der Fläche (x, y, b, h). oben: Anteil am oberen Rand; marken: Anteile mit Aufschrift; schritte: Anzahlen mit Aufschrift; n: Anzahl am rechten Rand. Ergebnis: Umrechnung in Punkte. */
+  function achsen(c, { x, y, b, h, n, oben = 1, marken, schritte = [], name }) {
+    const X = k => x + b * k / n, Y = q => y + h * (1 - q / oben); c.lineWidth = 1;
+    marken.forEach(q => { c.strokeStyle = q ? 'rgba(220,225,245,.14)' : 'rgba(220,225,245,.5)'; zug(c, [x, Y(q)], [x + b, Y(q)]); c.stroke(); schrift(c, Math.round(100 * q) + '\u00a0%', x - 7, Y(q) + 4, '#a2a5b6', '12px system-ui', 'right'); });
+    schritte.forEach(k => { c.strokeStyle = 'rgba(220,225,245,.5)'; zug(c, [X(k), y + h], [X(k), y + h + 4]); c.stroke(); schrift(c, String(k), X(k), y + h + 17, '#a2a5b6', '12px system-ui', 'center'); }); if (name) schrift(c, name, x + b, y + h + 17, '#a2a5b6', '12px system-ui', 'right');
+    return { X, Y };
+  }
+  /* Kurve des bisherigen Anteils: L ist die Folge aus 0 und 1, gezeichnet bis zum Paar bis. ab: erst ab diesem Paar. Was oben hinausläuft, wird abgeschnitten. */
+  function kurve(c, A, { X, Y }, L, { bis = L.length, ab = 1, farbe, dick = 2.5, punkt = true, strich = [] }) {
+    let summe = 0; const P = []; for (let i = 0; i < Math.min(bis, L.length); i++) { summe += L[i]; if (i + 1 >= ab) P.push([X(i + 1), Y(summe / (i + 1))]); } if (!P.length) return null;
+    c.save(); c.beginPath(); c.rect(A.x - 6, A.y - 6, A.b + 14, A.h + 12); c.clip(); c.lineWidth = dick; c.strokeStyle = c.fillStyle = farbe; c.lineJoin = c.lineCap = 'round'; c.setLineDash(strich); zug(c, ...P); c.stroke(); const [x, y] = P[P.length - 1]; if (punkt) { kreis(c, x, y, dick * 1.7); c.fill(); } c.restore(); return { x, y: Math.max(A.y, y), q: summe / Math.min(bis, L.length) };
+  }
+  /* waagerechte Grenze mit Aufschrift */
+  function grenzlinie(c, A, { Y }, q, farbe, text = '', rechts = true) { c.save(); c.strokeStyle = farbe; c.lineWidth = 2; c.setLineDash([7, 5]); zug(c, [A.x, Y(q)], [A.x + A.b, Y(q)]); c.stroke(); c.restore(); if (text) schrift(c, text, rechts ? A.x + A.b : A.x + 6, Y(q) - 6, farbe, '600 13px system-ui', rechts ? 'right' : 'left'); }
+  /* Siegel „Geprüfter Händler“ als Aufkleber; weg: entwertet */
+  function siegel(c, x, y, r, weg) {
+    c.save(); c.translate(x, y); c.rotate(-.1); if (weg) c.globalAlpha = .55; c.fillStyle = weg ? '#6b6e7e' : F.gelb; c.beginPath(); for (let i = 0; i < 48; i++) { const w = i * Math.PI / 24, q = r * (i % 2 ? .92 : 1); c.lineTo(q * Math.cos(w), q * Math.sin(w)); } c.closePath(); c.fill(); c.strokeStyle = c.fillStyle = TINTE; c.lineWidth = r * .035; kreis(c, 0, 0, r * .8); c.stroke();
+    c.textAlign = 'center'; c.font = `900 ${r * .27}px ${FETT}`; c.fillText('GEPRÜFTER', 0, -r * .02); c.fillText('HÄNDLER', 0, r * .27); c.lineWidth = r * .09; c.lineCap = c.lineJoin = 'round'; zug(c, [-r * .2, -r * .45], [-r * .05, -r * .3], [r * .22, -r * .6]); c.stroke(); c.restore();
+    if (weg) { c.strokeStyle = F.falsch; c.lineWidth = r * .11; c.lineCap = 'round'; zug(c, [x - r * .8, y + r * .62], [x + r * .8, y - r * .62]); c.stroke(); }
+  }
+  Object.assign(DeadBilder, { transporter, deck, decke, schrift, achsen, kurve, grenzlinie, siegel });
 })();

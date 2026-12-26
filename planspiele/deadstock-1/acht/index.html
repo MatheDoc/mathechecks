@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadstock: Acht von acht</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/deadstock.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/flohmarkt.css">
+<style>
+  /* Kaffeefleck auf der Mai-Liste */
+  .fleck { display: inline-block; width: 46px; height: 22px; vertical-align: middle; border-radius: 47% 53% 58% 42% / 55% 46% 54% 45%; background: radial-gradient(ellipse at 45% 50%, #7a4a26 0 48%, #4f2c14 62%, #8a5a32 78%, rgba(138,90,50,.25)); transform: rotate(-7deg); }
+  .buero { grid-template-columns: minmax(0, .93fr) minmax(0, 1.5fr) minmax(0, 1.08fr); }   /* breite Mitte: Frage 6 ist lang */
+  .bild { height: 232px; } .legende { font-size: 13px; color: var(--body); margin: 5px 0 6px; } .legende i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin: 0 6px 0 14px; vertical-align: 4px; } .legende i:first-child { margin-left: 0; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../deadstock-gemeinsam/ware.js"></script>
+<script src="../../deadstock-gemeinsam/bilder.js"></script>
+<script src="../../deadstock-gemeinsam/bilder-flohmarkt.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Acht, { zahl, eur, ganz, NB, GROSS } = Kern, { paare, pz } = Ware, { set, anteil } = K, { FARBEN, LEUTE, schuh, schuhchen, deck, decke, schrift, achsen, kurve, grenzlinie, siegel } = DeadBilder;
+  const F = { ...K.farben(), ...FARBEN }, LISTE = { mai: F.orange, juni: F.tuerkis, samstag: F.pink }, weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); };
+
+  /* ================= Links Ricos Listen, nach dem Ereignis die Saison mit der Regel des Siegels; rechts Bild und Taschenrechner ================= */
+  const maiDa = () => K.geloest(2);   /* vorher verriete die Zahl oder die Länge der Kurve die Antwort auf Frage 3 */
+  function links(s) {
+    const zwei = K.ab(4), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    if (!zwei) return `<div class="panel eng"><h3>Dein Geschäft</h3><h2 style="margin-top:3px">${s.sneaker.name}</h2><p style="margin-top:5px">Ein echtes Paar verkaufst du für <b class="hell">${eur(s.V)}</b>. Eine Fälschung darfst du nicht verkaufen, sie bringt nichts.</p></div>
+      <div class="panel eng"><h3>Ricos Ware, geprüft von der Schuhmacherin</h3><table class="ut"><tr><th>Prüftag</th><th>echt</th><th>gefälscht</th></tr><tr><td>im Mai</td><td>${s.eM}</td><td>${maiDa() ? s.nM - s.eM : '<span class="fleck" role="img" aria-label="Kaffeefleck, nicht lesbar"></span>'}</td></tr><tr><td>im Juni</td><td>${s.eJ}</td><td>${s.nJ - s.eJ}</td></tr><tr><td>letzten Samstag</td><td>${s.e8}</td><td>${8 - s.e8}</td></tr></table>
+        <p style="margin-top:7px">Alle Paare stammen aus Ricos Lager. Er mischt seine Kartons vor jedem Markt neu.</p></div>${notiz}`;
+    return `<div class="panel eng"><h3>Deine Saison: ${s.sneaker.name}</h3><table class="ut"><tr><th>Monat</th><th>verkauft</th><th>davon reklamiert</th></tr>${P.MONATE.map((m, i) => `<tr><td>${m}</td><td>${s.v[i]}</td><td>${s.r[i]}</td></tr>`).join('')}</table></div>
+      <div class="panel eng"><h3>Siegel „Geprüfter Händler“</h3><p style="margin-top:4px">Über die ganze Saison dürfen höchstens <b class="hell">${s.G}${NB}%</b> der verkauften Paare reklamiert werden.</p></div>${notiz}`;
+  }
+  const strich = (f, t) => `<i style="background:${f}"></i>${t}`;
+  const rechts = () => `<div class="panel eng">${K.ab(4) ? `<h3>Reklamationen je Monat</h3><p class="legende">Anteil an den verkauften Paaren des Monats</p>` : `<h3>Anteil echter Paare im Verlauf</h3><p class="legende">${maiDa() ? strich(LISTE.mai, 'Mai') : ''}${strich(LISTE.juni, 'Juni')}${strich(LISTE.samstag, 'Samstag')}</p>`}<canvas class="bild" id="verlauf" role="img" aria-label="${K.ab(4) ? 'Säulen: Anteil der Reklamationen je Monat' : 'Kurven: bisheriger Anteil echter Paare nach jedem geprüften Paar'}"></canvas></div>
+    <div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 12/40*100')}</div>`;
+  /* Achsen fest für alle Partien, damit sie nichts verraten */
+  function male() {
+    const c = K.el('verlauf'); if (!c) return; const s = K.S.s, x = K.fit(c), W = c.clientWidth, H = c.clientHeight, A = { x: 50, y: 16, b: W - 68, h: H - 44 };
+    if (!K.ab(4)) { const S = achsen(x, { ...A, n: 130, marken: [0, .5, 1], schritte: [50, 100], name: 'geprüft' }); (maiDa() ? ['mai', 'juni', 'samstag'] : ['juni', 'samstag']).forEach(k => kurve(x, A, S, s[k], { farbe: LISTE[k] })); return; }
+    const S = achsen(x, { ...A, n: 3, oben: .28, marken: [0, .1, .2] }); P.MONATE.forEach((m, i) => { const b = A.b / 3 * .5, X = S.X(i + .5), y = S.Y(s.r[i] / s.v[i]); x.fillStyle = F.tuerkis; x.beginPath(); x.roundRect(X - b / 2, y, b, A.y + A.h - y, [5, 5, 0, 0]); x.fill(); schrift(x, m, X, A.y + A.h + 18, F.text, '13px system-ui', 'center'); }); grenzlinie(x, A, S, s.G / 100, F.akzent, `Siegel: ${s.G}${NB}%`, false);
+  }
+
+  const meldung = (was, s) => was === 0 ? s.gut ? ['rico', `Letzten Samstag wurden acht Paare von mir geprüft. Acht von acht echt! Für ${eur(s.rat)} je Paar gehören sie dir, dann verdienst du an jedem ${eur(s.V - s.rat)}.`] : ['nebenan', 'Letzten Samstag wurden acht Paare von Rico geprüft. Acht von acht gefälscht! Zahl ihm keinen Cent.']
+    : was === 4 ? ['markt', `Bei mir liegen Reklamationen zu deinen Schuhen. Mal löst sich die Sohle, mal geht eine Naht auf. Das Siegel „Geprüfter Händler“ behält nur, bei wem über die ganze Saison höchstens ${s.G}${NB}% der verkauften Paare reklamiert werden.`] : null;
+
+  /* Streifen unter der Kurve: jedes Paar ein Strich, grün oder rot */
+  const streifen = (x, A, S, L, bis, farben) => { const b = Math.max(1, A.b / S.n - .6); for (let i = 0; i < bis; i++) { const f = farben(i); if (!f) continue; x.fillStyle = f; x.fillRect(S.X(i + 1) - b / 2, A.y + A.h + 24, b, 12); } };
+
+  /* ================= Lauf 1: Rico verkauft, die Schuhmacherin prüft Paar für Paar. Der Anteil schwankt erst, dann wird er ruhig. Danach steht der Einkauf gegen den Erlös. ================= */
+  function laufPreis(s, e) {
+    const { N, V, kauf } = s, kosten = N * e.g, echt = 2 * s.E, erloes = echt * V, max = N * V, bisher = []; kauf.reduce((a, q) => { bisher.push(a + q); return a + q; }, 0);
+    return { zaehler: ['Geprüft', 'davon echt', 'Einkauf zu deinem Preis', 'Erlös der echten Paare'], warten: 'Die Schuhmacherin prüft jedes Paar. Wie viele sind echt?', hoehe: 274, dauer: 7, titel: 'Die Prüfung', bericht: P.berichtPreis(s, e), male(u, x, W, H) {
+      const p = anteil(u, .02, .72), n = Math.round(N * p * p * (3 - 2 * p)), a = weich(u, .76, .94), A = { x: 58, y: 26, b: 730, h: H - 86 }, noetig = e.g / V; x.clearRect(0, 0, W, H);
+      const S = { ...achsen(x, { ...A, n: N, marken: [0, .5, 1] }), n: N }; schrift(x, 'bisheriger Anteil echter Paare', A.x, 14, F.text, '600 14px system-ui'); grenzlinie(x, A, S, noetig, F.akzent); schrift(x, `gestrichelt: bei deinem Preis nötig, ${pz(noetig, 0)}`, A.x + A.b, 14, F.akzent, '600 13px system-ui', 'right'); streifen(x, A, S, kauf, n, i => kauf[i] ? F.echt : F.falsch);
+      const z = kurve(x, A, S, kauf, { bis: n, farbe: F.tuerkis, dick: 3, punkt: false }); if (z) schuhchen(x, z.x - 4, z.y + 7, 22, kauf[n - 1] ? F.echt : F.falsch); schrift(x, 'jedes Paar ein Strich: grün echt, rot gefälscht', A.x, A.y + A.h + 50, F.dim, '12px system-ui');
+      const bx = 850, bw = W - bx - 10; if (a) { [[60, kosten, F.akzent, `Einkauf: ${zahl(N)} · ${eur(e.g)}`], [146, erloes, F.echt, `Erlös: ${zahl(echt)} · ${eur(V)}`]].forEach(([Y, v, f, t]) => { schrift(x, t, bx, Y - 9, F.text, '600 15px system-ui'); x.fillStyle = 'rgba(255,255,255,.06)'; x.beginPath(); x.roundRect(bx, Y, bw, 34, 6); x.fill(); x.fillStyle = f; x.beginPath(); x.roundRect(bx, Y, Math.max(2, bw * v / max * a), 34, 6); x.fill(); }); } else schuh(x, bx + bw / 2, 190, 170, s.sneaker.key);
+      if (u >= 1) { const X = bx + bw * erloes / max; x.strokeStyle = F.text; x.setLineDash([5, 4]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(X, 54); x.lineTo(X, 100); x.moveTo(X, 140); x.lineTo(X, 186); x.stroke(); x.setLineDash([]); const d = Math.round(erloes - kosten), k = Math.abs(d) <= N * .005 + 1 ? 0 : d; schrift(x, e.stufe !== 'gut' && e.d < 0 ? `Bis ${eur(P.cent(s.grenze))} je Paar lohnt sich der Kauf.` : k === 0 ? 'Beides hebt sich auf.' : k > 0 ? `Es bleiben ${eur(k)}.` : `Es fehlen ${eur(-k)}.`, bx, 218, e.stufe === 'gut' ? F.gain : F.text, '600 16px system-ui'); }
+      set('z1', `${zahl(n)} von ${zahl(N)}`); set('z2', n ? zahl(bisher[n - 1]) : '0'); set('z3', a ? eur(Math.round(kosten * a), 0) : '…'); set('z4', a ? eur(Math.round(erloes * a), 0) : '…');
+    } };
+  }
+
+  /* ================= Lauf 2: dieselbe Kurve für die Reklamationen. Erst läuft die Saison durch, dann senkt jedes geprüfte Paar die Quote. ================= */
+  function laufSiegel(s, e) {
+    const { S: verkauft, G, v } = s, g = G / 100, L = [...s.saison, ...Array(Math.max(e.k, s.soll)).fill(0)], ende = verkauft + e.k, n0 = Math.max(L.length, verkauft + 12) * 1.03, bisher = []; L.reduce((a, q) => { bisher.push(a + q); return a + q; }, 0);
+    return { zaehler: ['Verkauft', 'davon reklamiert', 'Quote seit Saisonbeginn', 'Siegel'], warten: 'Die Marktleiterin geht die ganze Saison durch. Bleibt das Siegel?', hoehe: 274, dauer: 7, titel: 'Die Saison', bericht: P.berichtSiegel(s, e), male(u, x, W, H) {
+      const p = anteil(u, .02, .55), n = u < .6 ? Math.round(verkauft * p) : verkauft + Math.round(e.k * anteil(u, .6, .93)), aus = u >= 1, A = { x: 58, y: 26, b: 930, h: H - 86 }, oben = 3.2 * g; x.clearRect(0, 0, W, H);
+      const S = { ...achsen(x, { ...A, n: n0, oben, marken: [0, g, 2 * g, 3 * g] }), n: n0 }; schrift(x, 'bisheriger Anteil der reklamierten Paare', A.x, 14, F.text, '600 14px system-ui');
+      let ab = 0; [...v, e.k].forEach((m, i) => { if (i < 3 || n > verkauft) { const X = S.X(ab), b = S.X(ab + m) - X, t = [...P.MONATE, 'geprüfte Paare'][i]; if (i === 3) { x.fillStyle = 'rgba(95,227,154,.09)'; x.fillRect(X, A.y, b, A.h); } if (i) { x.strokeStyle = 'rgba(220,225,245,.25)'; x.lineWidth = 1; x.beginPath(); x.moveTo(X, A.y); x.lineTo(X, A.y + A.h + 36); x.stroke(); } x.font = '13px system-ui'; const kurz = x.measureText(t).width + 6 > b ? { 2: 'Sept.', 3: 'geprüft' }[i] || t : t; if (x.measureText(kurz).width + 4 <= b) schrift(x, kurz, X + b / 2, A.y + A.h + 17, i === 3 ? F.echt : F.dim, '13px system-ui', 'center'); } ab += m; });
+      grenzlinie(x, A, S, g, F.akzent); schrift(x, `gestrichelt: Grenze des Siegels, ${G}${NB}%`, A.x + A.b, 14, F.akzent, '600 13px system-ui', 'right'); streifen(x, A, S, L, n, i => L[i] ? F.falsch : i >= verkauft ? F.echt : 'rgba(220,225,245,.28)'); schrift(x, 'jedes Paar ein Strich: rot reklamiert, grün vorher geprüft', A.x, A.y + A.h + 50, F.dim, '12px system-ui');
+      if (aus && e.d < 0) kurve(x, A, S, L, { bis: verkauft + s.soll, ab: ende, farbe: F.dim, dick: 2, strich: [3, 5] });
+      const z = kurve(x, A, S, L, { bis: n, farbe: F.tuerkis, dick: 3, punkt: false }), q = n ? bisher[n - 1] / n : 0; if (z) schuhchen(x, z.x - 4, z.y + 7, 22, n > verkauft ? F.echt : L[n - 1] ? F.falsch : F.text);
+      siegel(x, 1000 + (W - 1000) / 2 + 6, 118, 96, aus && !e.haelt); if (aus) schrift(x, e.haelt ? 'Du behältst es.' : 'Du verlierst es.', 1000 + (W - 1000) / 2 + 6, 246, e.haelt ? F.gain : F.loss, '600 17px system-ui', 'center');
+      const st = 100 * s.R === G * n || Math.abs(100 * q - G) >= .005 ? 2 : 3; set('z1', paare(n)); set('z2', zahl(n ? bisher[n - 1] : 0)); set('z3', n ? pz(q, st) : '…'); set('z4', aus ? e.haelt ? 'bleibt' : 'weg' : '…', aus ? e.haelt ? 'gain' : 'loss' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const preis = {
+    id: 'preis', werte: (s, [g]) => P.wertePreis(s, g), lauf: laufPreis,
+    stelle: s => ({ rede: ['schuster', `Rico verkauft dir ${zahl(s.N)} Paare, ungeprüft und gemischt. Ich sortiere danach die Fälschungen aus, die darfst du nicht verkaufen.`],
+      auftrag: 'Wie viel zahlst du höchstens je Paar?', ziel: 'Ziel: der höchste Preis, bei dem du im Schnitt nichts verlierst.', einheit: '€', knopf: 'Preis nennen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [g]) => g < 0 ? 'Trage einen Betrag ab 0 ein.' : g > s.V ? 'So viel bringt nicht einmal ein echtes Paar ein.' : '',
+    text: (s, { g }) => `Ricos Ware: höchstens ${eur(g)} je Paar`, beste: s => P.cent(s.grenze), schlecht: s => s.gut ? s.rat : 0,
+  };
+  const siegelwahl = {
+    id: 'siegel', werte: (s, [k]) => P.werteSiegel(s, Math.round(k)), lauf: laufSiegel,
+    stelle: () => ({ rede: ['markt', 'Die Saison läuft noch. Lass ab jetzt jedes Paar vor dem Verkauf prüfen, dann kommt keine Reklamation mehr dazu.'],
+      auftrag: 'Wie viele geprüfte Paare musst du noch verkaufen, damit du das Siegel behältst?', ziel: 'Ziel: so wenige wie möglich. Reicht es schon, trägst du 0\u00a0ein.', einheit: 'Paare', knopf: 'Festlegen', leer: 'Trage eine Anzahl ein.' }),
+    pruefe: (s, [k]) => !ganz(k) ? 'Gesucht ist eine ganze Zahl ab 0.' : k > 1000 ? 'So viele Paare schaffst du in dieser Saison nicht mehr.' : '',
+    text: (s, { k }) => `Noch zu verkaufen: ${paare(k)}, alle geprüft`, beste: s => s.soll, schlecht: s => s.soll ? 0 : s.noetig,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('acht'), logik: P, auswahl: P.SNEAKER,
+    ablauf: [0, 1, 2, 3, preis, 4, 5, 6, 7, siegelwahl],
+    texte: {
+      teil: s => s.sneaker.name,
+      start: { titel: 'Was hat Rico im Wagen?', text: 'Flohmarkt oben auf dem Parkhaus. Rico verkauft Sneaker, echte und gefälschte durcheinander. Such dir ein Modell aus. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },
+      tipp: { von: 'Von der Schuhmacherin', knopf: 'Bei der Schuhmacherin nachfragen' }, kauf: { wer: 'Statistikerin' },
+    },
+    leute: LEUTE, bild: (x, W, H, m) => decke(x, W, H, m.key), kulisse: deck, links, rechts, male, meldung,
+    /* Dezimalzahl statt Prozent oder ein halbes Paar ist kein falscher Versuch */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : ['Paare', 'Reklamationen'].includes(q.einheit) && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Zahl.' : '',
+    wertText: q => q.einheit === '%' ? zahl(q.soll, ganz(q.soll) ? 0 : 1) + NB + '%' : zahl(q.soll) + NB + (q.feld || q.einheit),
+    bilanz(s) {
+      const [a, b] = P.SNEAKER.filter(m => m !== s.sneaker);
+      return { titel: `Acht von acht, ${s.sneaker.name}`, name: s.sneaker.name, knopf: 'Anderen Sneaker wählen', saetze: [`Mit ${a.name} oder ${b.name} sieht es anders aus: Mal schwärmt Rico von acht echten Paaren, mal waren alle acht gefälscht. Und nicht immer ist das Siegel in Gefahr.`], bild: (x, W, H) => schuh(x, W / 2, H - 8, s.sneaker.key === 'retro' ? 84 : 104, s.sneaker.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>
