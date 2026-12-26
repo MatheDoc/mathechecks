@@ -112,7 +112,7 @@ Bedingungen für die Ziehung:
 |---|---|---|
 | Anpfiff | Vertragszimmer mit Blick auf die beleuchtete Bühne | Saison für Saison läuft durch, das Guthaben wächst als Kurve, daneben blass die Gerade ohne Zinseszins |
 | Abpfiff | leere Tribüne am Morgen danach | Jede Rate ist eine eigene Säule und wächst für sich weiter, zusammen ergeben sie den Rentenendwert |
-| Das zweite Leben | eigener Laden an einer Straßenecke | Jede Jahreszahlung teilt sich in Zinsen und Tilgung; mit jeder Tilgung gehört ein weiteres Stück des Ladens dir |
+| Das zweite Leben | eigener Laden in einer Ladenstraße am Abend | Jede Jahreszahlung teilt sich in Zinsen und Tilgung; mit jeder Tilgung gehört ein weiteres Stück des Ladens dir |
 
 ## Werkzeuge
 
@@ -140,4 +140,3 @@ Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
 - Vereinfachungen, einmal offen im Spiel benannt: feste Zinssätze, keine Steuern, keine Inflation, keine Vorfälligkeitsentschädigung bei der Ablösung.
 - Abgleich mit den Musterprüfungen steht aus (in der Cloud-Umgebung nicht vorhanden).
 - Namen der Figuren.
-- Falls gekürzt werden soll: „Kaffeeflecken“ in „Die Eröffnung“ ziehen (so im ersten Entwurf).

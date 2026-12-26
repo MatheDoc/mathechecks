@@ -1,12 +1,12 @@
 # Die Eröffnung (Nachspielzeit, Stufe „Das zweite Leben“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor noch nicht gesichtet. Checks: Tilgungsrechnung 01, 02, 04. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Tilgungsplan und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut und vom Autor gesichtet am 2026-12-26, danach überarbeitet. Checks: Tilgungsrechnung 01, 02, 04. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Tilgungsplan und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
 
 ## Ablauf
 
 1. Laden wählen (Junas Café, Bos Fitnessstudio, Viktors Hotel; Schlüssel `cafe`, `fitness`, `hotel`).
-2. Vier Fragen: Was kostet der Laden, dann drei am Tilgungsplan eines kleinen Kredits über drei Jahre. Onkel Ralle rät falsch, dann **Entscheidung 1**: Wie hoch darf der Kredit höchstens sein, wenn jedes Jahr nur ein bestimmter Betrag drin ist?
-3. **Ereignis:** Die Bank bewilligt den Kredit, den der Laden wirklich braucht. Drei Fragen, dann **Entscheidung 2**: Welche Zahlung im Jahr kommt in den Vertrag?
+2. Vier Fragen: Was kostet der Laden, dann drei am Tilgungsplan eines kleinen Kredits über drei Jahre. Der Bankberater nennt die Bedingungen für den großen Kredit, Onkel Ralle rät falsch, **Entscheidung 1**: Wie hoch darf der Kredit höchstens sein, wenn jedes Jahr nur ein bestimmter Betrag drin ist?
+3. **Ereignis:** Die Bank bewilligt den Kredit, den der Laden wirklich braucht. Drei Fragen, dann der Vertrag und **Entscheidung 2**: Welche Annuität kommt in den Vertrag?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -16,6 +16,10 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 Der Kredit im zweiten Teil hängt nicht von Entscheidung 1 ab. Die Laufzeit steht erst vor der zweiten Entscheidung da, damit sie der Frage nach der Laufzeit nicht widerspricht.
 
 ## Bildschirm
+
+Links stehen die vorliegenden Angaben, in der Mitte wird gehandelt, rechts liegen die Werkzeuge. Links ist nur der Kredit zu sehen, um den es gerade geht, auch der Notizblock zeigt nur dessen Zeilen. Vor beiden Entscheidungen erklärt erst der Bankberater die Lage; Onkel Ralles Rat steht danach direkt über der Aufgabe, damit klar ist, worauf er sich bezieht.
+
+Im Plan, im Formelblatt und im Vertrag heißt die Zahlung im Jahr Annuität, in den Sprechblasen darf sie umschrieben werden.
 
 Rechts steht immer nur ein Werkzeug über dem Taschenrechner: bis zur ersten Entscheidung der Tilgungsplan, ab dann das Formelblatt. Die Zeitleiste zeigt heute, das Ende und einen Strich je Zahlung.
 

@@ -3,7 +3,7 @@
    Was in die Antwortfelder getippt wird, steht gleich an seiner Stelle im Plan. Bekannte Werte lassen sich antippen und landen im Taschenrechner.
    Braucht kapitel.js. */
 const Tilgungsplan = (() => {
-  const SPALTEN = ['Restschuld Jahresanfang', 'Zinsen', 'Tilgung', 'Zahlung', 'Restschuld Jahresende'];
+  const SPALTEN = ['Restschuld Jahresanfang', 'Zinsen', 'Tilgung', 'Annuität', 'Restschuld Jahresende'];
   /* geld ohne €, immer mit Cent */
   const geld = v => Kern.zahl(v, 2);
   /* o: titel, unter, zeilen (je Jahr fünf Werte), da(j, i) Wert bekannt?, ziel: Zellen der Antwortfelder als [Jahr, Spalte], 'summe' für die Summe der Zinsen; summe (Wert oder null).

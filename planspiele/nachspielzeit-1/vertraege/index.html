@@ -34,7 +34,7 @@
     if (zwei) return `<div class="panel eng"><h3>Vertrag A · ${bei.a}</h3>${dl([['Vereinbart, alles heute', eur(s.G)], ['Davon kommen heute', eur(s.so)], ...rest ? [['Der Rest kommt in', jahren(s.m)]] : []])}${rest ? Zeitstrahl.karte({ n: s.m, zahlungen: [{ j: 0, w: s.so }, { j: s.m, w: null }] }) : ''}</div>${bank}${notiz}`;
     return `<div class="panel eng"><h3>Vertrag B · ${bei.b}</h3>${Zeitstrahl.karte({ n: s.n, zahlungen: [{ j: 0, w: s.b0 }, { j: s.n, w: s.b1 }] })}</div><div class="panel eng"><h3>Vertrag A · ${bei.a}</h3><p class="small" style="margin-top:5px">Alles heute. Der Betrag steckt im Umschlag.</p></div>${bank}${notiz}`;
   }
-  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true })}</div>`;
+  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { wer, bei } = s;
     return was === 0 ? ['chefin', `Zwei ${bei.art} wollen ${wer.name}. <b>Vertrag B</b> zahlt sofort ${eur(s.b0)} und in ${jahren(s.n)} noch einmal ${eur(s.b1)}. <b>Vertrag A</b> zahlt alles auf einen Schlag, aber der Betrag steckt in einem Umschlag. Den machen wir erst auf, wenn wir wissen, was wir wollen.`]

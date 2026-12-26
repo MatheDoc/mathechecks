@@ -40,7 +40,7 @@
     return `<div class="panel eng"><h3>Rente für ${wer.name}</h3>${dl([['Erspartes', eur(s.K)], ['Wunsch im Jahr', eur(s.W)], ['Soll reichen', `${jahre(N)}, bis ${P.ALTER + N}`]])}${tag('Ausgezahlt wird', vor)}${Zeitstrahl.raten({ n: N, vor, satz: `0 ist heute, ${wer.name} ist ${P.ALTER}. Jeder Punkt ist eine Auszahlung.` })}</div>
       <div class="panel eng"><h3>Bei der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)]])}<p class="small dim" style="margin-top:4px">Zinsen gibt es zu Silvester. Vereinfacht: ohne Steuern.</p></div>${notiz}`;
   }
-  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true })}</div>`;
+  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { wer, N } = s;
     return was === 0 ? ['chefin', `${wer.name} ist ${P.ALTER} und hört auf. <b>${eur(s.K)}</b> sind gespart, daraus wird jetzt eine Rente. Ab heute gibt es jedes Jahr <b>${P.wann(s.vor)}</b> denselben Betrag, und das soll <b>${jahre(N)}</b> lang reichen. ${s.vor ? 'Heute ist Neujahr, die erste Rente gibt es also sofort.' : 'Heute ist Neujahr, die erste Rente gibt es also in einem Jahr.'}`]

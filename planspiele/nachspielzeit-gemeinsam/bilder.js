@@ -87,10 +87,6 @@ const NachBilder = (() => {
     kasten(c, -b * .44, -h * .52, b * .54, h * .42, 2); voll(c, lin(c, 0, -h * .52, 0, 0, [0, '#fff0cf'], [1, '#e9a75f'])); kasten(c, b * .17, -h * .52, b * .27, h * .52, 2); voll(c, '#fff0cf'); c.strokeStyle = '#06201c'; c.lineWidth = b * .013; c.stroke(); kreis(c, b * .39, -h * .25, b * .014); voll(c, '#06201c'); if (o.innen) o.innen(c, b, h); else { c.fillStyle = '#7a4a2a'; [[-.36, .2], [-.24, .26], [-.1, .17]].forEach(([X, q]) => { kasten(c, b * X, -h * .1 - h * q, b * .08, h * q, 2); c.fill(); }); }
     const n = 8, w = b * .96 / n; for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? '#f4fbf8' : m; c.beginPath(); c.moveTo(-b * .48 + i * w, -h * .66); c.lineTo(-b * .48 + (i + 1) * w, -h * .66); c.lineTo(-b * .48 + (i + 1) * w, -h * .53); c.arc(-b * .48 + (i + .5) * w, -h * .53, w / 2, 0, Math.PI); c.closePath(); c.fill(); } c.restore();
   }
-  const strasseFest = speicher((c, W, H, y, h) => {
-    c.fillStyle = lin(c, 0, 0, 0, H, [0, '#0f3c44'], [.5, '#215f63'], [1, '#0a2529']); c.fillRect(0, 0, W, H); const G = H - 34; for (let i = 0, X = -20; X < W; i++) { const b = 90 + 80 * wirr(i + 3), k = (H - 60) * (.5 + .42 * wirr(i + 8)); flaeche(c, ['#17484c', '#1b5355', '#123d42'][i % 3], X, G - k, b, k); for (let u = 0; u * 24 < b - 28; u++) for (let v = 0; v * 32 < k - 40; v++) flaeche(c, wirr(i * 31 + u * 7 + v) > .7 ? 'rgba(255,221,164,.75)' : 'rgba(5,30,33,.45)', X + 14 + u * 24, G - k + 16 + v * 32, 12, 17); X += b + 5; } flaeche(c, '#0a2024', 0, G, W, 34); flaeche(c, '#5b8f8d', 0, G, W, 3); if (H - y - h > 150) laden(c, W * .5, G, 190, { text: 'NEU ERÖFFNET' });
-  });
-  function strasse(c, W, H, t, { y, h }) { strasseFest(c, W, H, Math.round(y), Math.round(h)); }
 
   /* ================= Zielbilder: Laden für Computer, Tonstudio, Fußballschule. u: wie viel davon bezahlt ist (0 bis 1), der Rest bleibt Umriss ================= */
   const ZIEL = {
@@ -174,15 +170,53 @@ const NachBilder = (() => {
 
   /* Auswahlkarten der Stufe 3: der Laden bei Tag */
   function geschaeft(c, W, H, key) { c.save(); tag(c, W, H); c.fillStyle = 'rgba(255,255,255,.5)'; [[.1, 34, 16], [.16, 28, 21], [.22, 35, 14], [.82, 44, 14], [.88, 37, 20], [.94, 45, 13]].forEach(([q, y, r]) => { kreis(c, W * q, y, r); c.fill(); }); c.save(); c.translate(W / 2, H - 14); ZIEL[key](c, (H - 24) / .64); c.restore(); c.restore(); }
-  /* Kulisse während der Kapitel der Stufe 3: die Straße vor dem Laden am Vormittag, unten fährt der Lieferroller vorbei */
-  const eckeFest = speicher((c, W, H) => {
-    c.fillStyle = lin(c, 0, 0, 0, H, [0, '#2d7f95'], [.6, '#7cbfc6'], [1, '#cfe6dc']); c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,255,255,.28)'; for (let i = 0; i < 5; i++) { const x = W * (.1 + .21 * i), y = 34 + 40 * wirr(i + 21); c.beginPath(); [[-26, 6, 15], [0, 0, 22], [28, 7, 14]].forEach(([X, Y, r]) => { c.moveTo(x + X + r, y + Y); c.arc(x + X, y + Y, r, 0, TAU); }); c.fill(); } const G = H - 58;
-    for (let i = 0, X = -30; X < W; i++) { const b = 120 + 70 * wirr(i + 4), h = (H - 60) * (.5 + .34 * wirr(i + 9)); flaeche(c, ['#4f8f97', '#6aa3a0', '#3f7f8d', '#86aea6'][i % 4], X, G - h, b, h); flaeche(c, 'rgba(255,255,255,.35)', X, G - h, b, 5); for (let u = 0; u * 34 < b - 40; u++) for (let v = 0; v * 46 < h - 80; v++) { flaeche(c, 'rgba(235,248,248,.5)', X + 18 + u * 34, G - h + 22 + v * 46, 20, 29); flaeche(c, 'rgba(30,80,95,.55)', X + 20 + u * 34, G - h + 24 + v * 46, 16, 25); } X += b + 2; }
-    flaeche(c, '#a9c2bd', 0, G, W, 14); flaeche(c, '#2b4951', 0, G + 14, W, H - G); c.fillStyle = 'rgba(255,255,255,.5)'; for (let X = 10; X < W; X += 70) c.fillRect(X, H - 8, 36, 3); c.fillStyle = 'rgba(8,34,44,.38)'; c.fillRect(0, 0, W, H); c.fillStyle = lin(c, 0, 0, 0, 70, [0, 'rgba(5,24,32,.8)'], [1, 'rgba(5,24,32,0)']); c.fillRect(0, 0, W, 70);
-  });
-  function roller(c, x, y) { c.save(); c.translate(x, y); c.strokeStyle = '#0d2730'; c.lineWidth = 3.5; [-17, 17].forEach(X => { kreis(c, X, -7, 6); c.stroke(); }); c.lineCap = 'round'; c.strokeStyle = '#e8f6f8'; c.lineWidth = 5; zug(c, [-17, -13], [3, -13], [14, -13], [18, -31]); c.stroke(); kasten(c, -29, -36, 22, 20, 2); voll(c, F.apricot); c.strokeStyle = '#1f4f7a'; c.lineWidth = 7; zug(c, [-2, -20], [0, -34]); c.stroke(); c.lineWidth = 4; zug(c, [0, -32], [15, -30]); c.stroke(); kreis(c, 1, -42, 6); voll(c, '#d9574a'); c.restore(); }
+  /* Kulisse während der Kapitel der Stufe 3: die Ladenstraße am frühen Abend. Dunkel und ruhig, nur Fenster, Laternen und die Lichterkette leuchten. */
+  const HAUS = [['#3d6474', '#2a4b5a'], ['#6b5560', '#4b3c49'], ['#4c6f6c', '#334f50'], ['#7a6555', '#55473f'], ['#465a7a', '#303f59'], ['#5f7470', '#435552']], MARKISE = ['#c9785a', '#4f9a94', '#c99a55', '#7f6f9f'];
+  function fenster(c, x, y, b, h, an) {
+    flaeche(c, 'rgba(226,236,232,.3)', x - 2.5, y - 2.5, b + 5, h + 5); flaeche(c, an ? lin(c, 0, y, 0, y + h, [0, '#ffd996'], [1, '#e79b56']) : lin(c, 0, y, b * .4, y + h, [0, '#4f7a8c'], [1, '#1c3644']), x, y, b, h);
+    flaeche(c, an ? 'rgba(96,52,28,.6)' : 'rgba(226,236,232,.28)', x + b / 2 - .8, y, 1.6, h); flaeche(c, an ? 'rgba(96,52,28,.6)' : 'rgba(226,236,232,.28)', x, y + h * .34, b, 1.6); flaeche(c, 'rgba(232,240,236,.42)', x - 4, y + h + 2.5, b + 8, 3);
+  }
+  /* ein Stadthaus mit Laden im Erdgeschoss: X linke Kante, G Boden, b Breite, h Höhe bis zur Traufe */
+  function haus(c, X, G, b, h, i) {
+    const [oben, unten] = HAUS[i % HAUS.length], eg = 92, dach = i % 3, m = MARKISE[i % MARKISE.length], n = Math.max(2, Math.round((b - 24) / 44)), s = (b - 20) / n, y0 = G - h;
+    c.fillStyle = lin(c, 0, y0 - 50, 0, y0, [0, '#20333f'], [1, '#2f4754']); c.beginPath();
+    if (dach === 0) { c.moveTo(X, y0); c.lineTo(X + b / 2, y0 - 56); c.lineTo(X + b, y0); } else if (dach === 1) { c.moveTo(X, y0); c.lineTo(X + 14, y0 - 40); c.lineTo(X + b - 14, y0 - 40); c.lineTo(X + b, y0); } else { [[0, 0], [0, -14], [.18, -14], [.18, -28], [.34, -28], [.34, -44], [.66, -44], [.66, -28], [.82, -28], [.82, -14], [1, -14], [1, 0]].forEach(([q, d], z) => z ? c.lineTo(X + q * b, y0 + d) : c.moveTo(X, y0)); }
+    c.closePath(); if (dach !== 1) c.fillStyle = oben; c.fill(); flaeche(c, lin(c, 0, y0, 0, G, [0, oben], [1, unten]), X, y0, b, h);
+    if (dach === 1) [.3, .7].forEach(q => fenster(c, X + b * q - 8, y0 - 30, 16, 20, wirr(i * 5 + q * 10) > .6)); else { kreis(c, X + b / 2, y0 - 22, 8); voll(c, 'rgba(226,236,232,.3)'); kreis(c, X + b / 2, y0 - 22, 5.5); voll(c, wirr(i + 40) > .5 ? '#f0b66c' : '#1f3b49'); }
+    flaeche(c, 'rgba(232,240,236,.34)', X - 3, y0 - 2, b + 6, 5); flaeche(c, 'rgba(0,0,0,.16)', X, y0 + 3, b, 5); flaeche(c, lin(c, X, 0, X + b, 0, [0, 'rgba(255,255,255,.06)'], [.5, 'rgba(255,255,255,0)'], [1, 'rgba(0,0,0,.2)']), X, y0, b, h);
+    for (let v = 0; y0 + 24 + v * 66 + 42 < G - eg - 8; v++) for (let u = 0; u < n; u++) fenster(c, X + 10 + u * s + (s - 22) / 2, y0 + 24 + v * 66, 22, 38, wirr(i * 37 + u * 11 + v * 5) > .68);
+    /* Laden: Gesims, Schild, Schaufenster, Tür, Markise */
+    flaeche(c, '#152a34', X + 5, G - eg, b - 10, eg); flaeche(c, 'rgba(232,240,236,.36)', X, G - eg - 4, b, 4); const l = X + 13, sb = b - 60, tuer = X + b - 39;
+    flaeche(c, lin(c, 0, G - 62, 0, G - 10, [0, '#ffe0a6'], [1, '#d98a4c']), l, G - 62, sb, 50); flaeche(c, 'rgba(70,36,20,.5)', l + sb / 2 - 1, G - 62, 2, 50); c.fillStyle = 'rgba(92,48,26,.55)'; for (let q = 0; q * 17 < sb - 18; q++) { const hh = 9 + 17 * wirr(i * 9 + q); kasten(c, l + 6 + q * 17, G - 12 - hh, 10, hh, 3); c.fill(); }
+    flaeche(c, '#e9b06d', tuer, G - 62, 26, 62); flaeche(c, '#22404c', tuer + 3, G - 22, 20, 22); kreis(c, tuer + 21, G - 30, 1.6); voll(c, '#22404c');
+    const k = Math.round((b - 14) / 14), w = (b - 14) / k; for (let q = 0; q < k; q++) { c.fillStyle = q % 2 ? '#e4dccb' : m; const x = X + 7 + q * w; c.beginPath(); c.moveTo(x + (q < k / 2 ? 2 : -2), G - 80); c.lineTo(x + w, G - 80); c.lineTo(x + w, G - 62); c.arc(x + w / 2, G - 62, w / 2, 0, Math.PI); c.closePath(); c.fill(); } flaeche(c, 'rgba(0,0,0,.18)', X + 7, G - 66, b - 14, 4);
+  }
+  function baum(c, x, G, r) { c.strokeStyle = '#2b2a28'; c.lineWidth = 5; zug(c, [x, G], [x, G - r * 1.7]); c.stroke(); [[0, 2.35, 1], [-.62, 1.95, .72], [.62, 2, .74], [.1, 2.9, .7]].forEach(([X, Y, q]) => { kreis(c, x + X * r, G - Y * r, q * r); voll(c, rad(c, x + (X - .25) * r, G - (Y + .3) * r, q * r * 1.3, [0, '#5f8f74'], [1, '#274d47'])); }); }
+  /* Laternen stehen in gleichen Abständen, zwischen ihnen hängt die Lichterkette */
+  const laternen = W => { const n = Math.max(3, Math.round(W / 330)); return Array.from({ length: n + 1 }, (_, i) => W * i / n + (i ? i === n ? -20 : 0 : 20)); };
+  function haeuserzeile(c, W, G, hoch) { for (let i = 0, X = -36; X < W; i++) { const b = 136 + 44 * wirr(i + 4); haus(c, X, G, b, hoch * (.72 + .28 * wirr(i + 9)), i); X += b + (i % 4 === 2 ? 58 : 1); if (i % 4 === 2) baum(c, X - 30, G, 25); } }
+  function strassenbild(c, W, H, hoch, schleier) {
+    const G = H - 58; c.fillStyle = lin(c, 0, 0, 0, G, [0, '#16394f'], [.45, '#3f7488'], [.8, '#c08f7c'], [1, '#e2ab7e']); c.fillRect(0, 0, W, H); c.fillStyle = rad(c, W * .7, G * .82, W * .5, [0, 'rgba(255,206,150,.5)'], [1, 'rgba(255,206,150,0)']); c.fillRect(0, 0, W, H);
+    /* Stadt im Dunst, zwei Ebenen, hinten mit Kirchturm */
+    [['rgba(64,104,124,.55)', .3, 74, 3], ['rgba(40,76,96,.7)', .12, 98, 50]].forEach(([f, q, br, z], e) => { c.fillStyle = f; for (let i = 0, X = -20; X < W; i++) { const b = br * (.6 + .8 * wirr(i + z)), h = hoch * (.92 + q + .22 * wirr(i + z + 7)); c.fillRect(X, G - h, b + 1, h); if (i % 3 === e) { zug(c, [X, G - h], [X + b / 2, G - h - 22], [X + b, G - h]); c.fill(); } X += b; } if (!e) { const X = W * .23, h = hoch * 1.5; c.fillRect(X, G - h, 30, h); zug(c, [X - 4, G - h], [X + 15, G - h - 78], [X + 34, G - h]); c.fill(); } });
+    c.fillStyle = lin(c, 0, G - hoch * 1.3, 0, G - hoch * .5, [0, 'rgba(226,178,144,0)'], [1, 'rgba(226,178,144,.3)']); c.fillRect(0, 0, W, G); haeuserzeile(c, W, G, hoch);
+    /* Gehweg und Pflaster mit dem Licht aus den Läden */
+    flaeche(c, lin(c, 0, G, 0, G + 16, [0, '#9a9288'], [1, '#6d6f70']), 0, G, W, 16); flaeche(c, lin(c, 0, G + 16, 0, H, [0, '#33454e'], [1, '#1b2a33']), 0, G + 16, W, H - G); flaeche(c, 'rgba(236,240,236,.35)', 0, G + 15, W, 2);
+    laternen(W).forEach(x => { c.strokeStyle = '#13232c'; c.lineWidth = 4; zug(c, [x, G + 10], [x, G - 128]); c.stroke(); flaeche(c, '#13232c', x - 5, G - 4, 10, 14); kasten(c, x - 8, G - 146, 16, 20, 4); voll(c, '#ffe6b4'); flaeche(c, '#13232c', x - 10, G - 149, 20, 4); c.fillStyle = rad(c, x, G + 26, 90, [0, 'rgba(255,200,130,.22)'], [1, 'rgba(255,200,130,0)']); c.fillRect(x - 90, G + 4, 180, 54); });
+    /* Schleier: Der Hintergrund bleibt hinter den Karten zurück */
+    c.fillStyle = `rgba(8,30,42,${schleier})`; c.fillRect(0, 0, W, H); c.fillStyle = lin(c, 0, 0, 0, 90, [0, 'rgba(5,24,32,.75)'], [1, 'rgba(5,24,32,0)']); c.fillRect(0, 0, W, 90);
+    laternen(W).forEach(x => { c.fillStyle = rad(c, x, G - 136, 70, [0, 'rgba(255,214,150,.4)'], [1, 'rgba(255,214,150,0)']); c.fillRect(x - 70, G - 206, 140, 140); });
+  }
+  /* Startseite: dieselbe Straße, in der Lücke unter den Karten (y, h) der eigene Laden */
+  const strasseFest = speicher((c, W, H, y, h) => { strassenbild(c, W, H, Math.min(430, (H - 58) * .62), .3); if (H - y - h > 150) laden(c, W * .5, H - 46, 190, { text: 'NEU ERÖFFNET' }); });
+  function strasse(c, W, H, t, { y, h }) { strasseFest(c, W, H, Math.round(y), Math.round(h)); lichterkette(c, W, H, t); }
+  const eckeFest = speicher((c, W, H) => strassenbild(c, W, H, Math.min(430, (H - 58) * .56), .42));
+  function lichterkette(c, W, H, t) {
+    const L = laternen(W), y = H - 58 - 126; L.slice(1).forEach((b, i) => { const a = L[i], P = q => [a + (b - a) * q, y + 4 * 30 * q * (1 - q)]; c.strokeStyle = 'rgba(12,26,34,.8)'; c.lineWidth = 1.4; zug(c, ...Array.from({ length: 21 }, (_, j) => P(j / 20))); c.stroke();
+      for (let j = 1; j < 12; j++) { const [x, Y] = P(j / 12), h = .62 + .2 * Math.sin(t * .8 + 2.1 * j + i); c.fillStyle = `rgba(255,206,130,${.2 * h})`; kreis(c, x, Y + 5, 8); c.fill(); c.fillStyle = `rgba(255,226,170,${h})`; kreis(c, x, Y + 5, 2.6); c.fill(); } });
+  }
   const SPRUCH3 = 'HEUTE KEINE AUTOGRAMME   +++   ERST DIE ZINSEN, DANN DIE TILGUNG   +++   NEU ERÖFFNET   +++   ';
-  function ecke(c, W, H, t) { eckeFest(c, W, H); roller(c, (t * 70) % (W + 500) - 60, H - 22); bande(c, 0, H - 18, W, 18, SPRUCH3, t); }
+  function ecke(c, W, H, t) { eckeFest(c, W, H); lichterkette(c, W, H, t); bande(c, 0, H - 18, W, 18, SPRUCH3, t); }
 
   /* ================= Leute ================= */
   const LEUTE = {

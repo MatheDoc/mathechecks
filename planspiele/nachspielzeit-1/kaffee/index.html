@@ -36,8 +36,8 @@
   const zeitleiste = (m, n) => `<div class="zeit" role="img" aria-label="Zeitleiste: heute, Verkauf in ${jahren(m)}, ohne Verkauf wäre der Kredit in ${jahren(n)} abbezahlt"><span class="st" style="left:0;width:100%"></span><span class="zs" style="left:${Math.max(24, Math.min(76, 100 * m / n))}%">Verkauf in ${jahren(m)}</span>${Array.from({ length: n - 1 }, (_, i) => i + 1 === m ? '' : `<span class="strich" style="left:${100 * (i + 1) / n}%"></span>`).join('')}<span class="pt ende" style="left:${100 * m / n}%"></span><span class="pt jetzt" style="left:0"></span><span class="na li"><b>heute</b><br>Jahr 0</span><span class="na re">Kreditende<br>Jahr ${n}</span></div>`;
   function links(s) {
     const zwei = K.ab(4), { laden, wahl } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
-    if (zwei) return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Heute noch offen', eur(s.E)], ['Zahlung im Jahr', eur(s.A)], ['Zinssatz im Jahr', pz(s.p)]])}${zeitleiste(s.m, s.m + s.offen)}<p class="small dim" style="margin-top:4px">Gezahlt wird zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p></div>${notiz}`;
-    return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Kredit', eur(s.K0)], ['Laufzeit', jahre(s.n)], ['Davon vorbei', jahre(s.k)], ['Zahlung im Jahr', wahl[0] || K.geloest(0) ? eur(s.A) : klebt], ['Zinssatz im Jahr', K.geloest(1) ? pz(s.p) : klebt]])}</div>${notiz}`;
+    if (zwei) return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Heute noch offen', eur(s.E)], ['Annuität', eur(s.A)], ['Zinssatz im Jahr', pz(s.p)]])}${zeitleiste(s.m, s.m + s.offen)}<p class="small dim" style="margin-top:4px">Gezahlt wird zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p></div>${notiz}`;
+    return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Kredit', eur(s.K0)], ['Laufzeit', jahre(s.n)], ['Davon vorbei', jahre(s.k)], ['Annuität', wahl[0] || K.geloest(0) ? eur(s.A) : klebt], ['Zinssatz im Jahr', K.geloest(1) ? pz(s.p) : klebt]])}</div>${notiz}`;
   }
   function plan(s) {
     const { unten, g, wahl, k, Z } = s, q = K.frageJetzt(), offen = q && !K.geloest(K.schritt.was), [f0, f1, f2, f3] = [0, 1, 2, 3].map(i => K.geloest(i)), A = wahl[0] || f0, ende = !wahl[0] || f0;
@@ -48,7 +48,7 @@
       || (unten ? (j === 1 && f2) || (j === 2 && ((i === 0 && f2) || (i === 1 && f3 && !wahl[3]) || (i === 3 && f2))) : j === 0 && ((i === 0 && f2) || (i < 3 && f3)));
     return Tilgungsplan.karte({ titel: `Tilgungsplan für ${s.laden.der}`, unter: `Seite 2, die letzten drei Jahre. Seite 1 klebt unter der Kaffeemaschine.`, ab: k - 2, zeilen: Z, da, ziel: offen ? ZIEL[q.id] || [] : K.schritt.was === 'meldung' ? [[2, 4]] : [], flecken: (j, i) => !lesbar(j, i) });
   }
-  const rechts = s => (K.ab(4) ? Formelblatt.karte() : plan(s)) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab(4) ? 'z. B. 1,05^4' : 'z. B. 4000*0,05', { zeile: true })}</div>`;
+  const rechts = s => (K.ab(4) ? Formelblatt.karte() : plan(s)) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab(4) ? 'z. B. 1,05^4' : 'z. B. 4000*0,05', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { laden, k, m, n } = s;
     return was === 0 ? ['chefin', `${laden.name} läuft jetzt ${jahre(k)}. Leider lief der Kaffee auch, und zwar über den Tilgungsplan. Das Steuerbüro will heute wissen, <b>wie viel vom Kredit noch offen ist</b>. Eine Zeile ist halbwegs trocken geblieben. Von da aus rechnen wir weiter.`]
@@ -62,7 +62,7 @@
     const n = V.length - 1, B = V[0].r, gut = e.stufe === 'gut', max = Math.min(Math.max(B, e.x), 1.25 * B), soll = V[n].r;
     return { zaehler: ['Jahr', 'Restschuld', 'Zinsen', 'Getilgt'], warten, hoehe: 228, dauer: 6, titel, bericht, male(u, x, W, H) {
       const t = n * anteil(u, .04, .9), j = Math.floor(t + 1e-9), aus = u >= 1, l = 8, r = W - 330, w = (r - l) / (n + 1), g1 = 132, h1 = 106, g2 = H - 24, h2 = 46, f = aus ? gut ? F.gain : F.loss : F.text;
-      x.clearRect(0, 0, W, H); text(x, 'Restschuld am Jahresende', l, 14, F.dim, '600 14px system-ui'); text(x, 'Zahlung im Jahr', l, g2 - h2 - 9, F.dim, '600 14px system-ui');
+      x.clearRect(0, 0, W, H); text(x, 'Restschuld am Jahresende', l, 14, F.dim, '600 14px system-ui'); text(x, 'Annuität', l, g2 - h2 - 9, F.dim, '600 14px system-ui');
       for (let i = 0; i <= n; i++) {
         const X = l + i * w + w * .18, b = w * .64, q = i <= j ? 1 : i === j + 1 ? t - j : 0, v = V[i]; text(x, i ? String(i) : wort[0], X + b / 2, H - 7, i <= j ? F.text : F.dim, `${i <= j ? 600 : 400} 13px system-ui`, 'center');
         if (i > j && !q) { x.fillStyle = 'rgba(200,230,240,.08)'; x.fillRect(X, g1 - 4, b, 4); continue; } x.globalAlpha = .25 + .75 * q; const h = h1 * .92 * v.r / max;

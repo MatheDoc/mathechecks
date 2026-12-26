@@ -56,9 +56,9 @@ const Eroeffnung = (() => {
         tipp: `Zähle Kauf und Umbau zusammen und zieh das eigene Geld ab.`, weg: `$${t(P)}+${t(U)}-${t(E)}=${t(B)}$`, merke: `Für Kauf und Umbau fehlen ${eur(B)}` })][wahl[0]]();
     /* 1: erste Zeile im Tilgungsplan */
     const c = { tol: .05, hinweis: 'Auf den Cent genau.' };
-    [() => neu({ ...c, id: 'zinsen', wer: 'chefin', frage: `Rechts liegt der Plan für ${D}. Auch das läuft auf Kredit. Wie viele Euro Zinsen fallen im ersten Jahr an?`, soll: z1[1], bekannt: [[z1[2], 'der Teil der Zahlung, der die Schulden senkt'], [Am, 'die ganze Zahlung'], [cent(G * fak(pm)), 'der Kredit mit den Zinsen zusammen'], [z1[4], 'die Restschuld nach einem Jahr']],
+    [() => neu({ ...c, id: 'zinsen', wer: 'chefin', frage: `Fangen wir klein an, mit dem kleinen Kredit für ${D}. Wie viele Euro Zinsen fallen im ersten Jahr an?`, soll: z1[1], bekannt: [[z1[2], 'der Teil der Zahlung, der die Schulden senkt'], [Am, 'die ganze Zahlung'], [cent(G * fak(pm)), 'der Kredit mit den Zinsen zusammen'], [z1[4], 'die Restschuld nach einem Jahr']],
         tipp: `Im ersten Jahr wird der ganze Kredit verzinst: ${pz(pm)} von ${eur(G)}.`, weg: `$${t(G)}\\cdot ${t(pm / 100)}=${t(z1[1])}$`, merke: `Im ersten Jahr kostet der kleine Kredit ${eur(z1[1])} Zinsen` }),
-     () => neu({ ...c, id: 'tilgung', wer: 'chefin', frage: `Rechts liegt der Plan für ${D}. Auch das läuft auf Kredit. Die Bank bekommt ${eur(Am)}. Wie viel davon senkt im ersten Jahr wirklich die Schulden?`, soll: z1[2], bekannt: [[z1[1], 'nur der Betrag der Zinsen'], [Am, 'die ganze Zahlung'], [z1[4], 'die Restschuld nach einem Jahr'], [cent(Am + z1[1]), 'die Zahlung mit den Zinsen zusammen']],
+     () => neu({ ...c, id: 'tilgung', wer: 'chefin', frage: `Fangen wir klein an, mit dem kleinen Kredit für ${D}. Die Bank bekommt jährlich ${eur(Am)}. Wie viel davon senkt im ersten Jahr wirklich die Schulden?`, soll: z1[2], bekannt: [[z1[1], 'nur der Betrag der Zinsen'], [Am, 'die ganze Zahlung'], [z1[4], 'die Restschuld nach einem Jahr'], [cent(Am + z1[1]), 'die Zahlung mit den Zinsen zusammen']],
         tipp: `Dieser Teil heißt Tilgung. Von der Zahlung gehen zuerst die Zinsen ab: ${pz(pm)} von ${eur(G)}.`, weg: `Zinsen: $${t(G)}\\cdot ${t(pm / 100)}=${t(z1[1])}$. Tilgung: $${t(Am)}-${t(z1[1])}=${t(z1[2])}$.`, merke: `Im ersten Jahr werden ${eur(z1[2])} vom kleinen Kredit getilgt` })][wahl[1]]();
     /* 2: groß, zweite Zeile */
     const alt = cent(z1[4] - z1[2]);
@@ -120,9 +120,9 @@ const Eroeffnung = (() => {
       : nahe(x, B / n2) ? 'So wäre es ganz ohne Zinsen.' : nahe(x, B * q ** n2 / n2) ? 'So wäre es, wenn der ganze Kredit bis zum Schluss offen bliebe.' : nahe(x, B * faktor(q, n)) ? `Das passt zu ${jahren(n)}. Im Vertrag stehen aber ${jahre(n2)}.` : nahe(x, A) ? 'Das ist die höchste Zahlung, die drin ist. So viel ist aber nicht nötig.'
       : x <= B * (q - 1) ? 'Das deckt nicht einmal die Zinsen, die Schulden sinken nie.' : e.d > 0 ? 'So viel verlangt der Kredit nicht.' : 'Für die Tilgung bleibt zu wenig übrig.';
     const satz = gut ? `Nach ${jahren(n2)} gehört ${laden.der} ganz ${wn}. Die Bank bekommt insgesamt ${d0(n2 * soll - B)} Zinsen.` : offen > 0 ? `Nach ${jahren(n2)} sind noch ${d0(offen)} offen. So lange gehört ein Teil der Bank.` : `Abbezahlt ist schon nach ${jn(e.dauer)}. Dafür fehlen im Laden jedes Jahr ${d0(e.d)}.`;
-    const zeilen = gruppen([[x, 'deine Zahlung'], [soll, 'passende Zahlung'], [bauch2, 'Onkel Ralle'], [B / n2, 'ohne Zinsen']]).map(({ v, t }) => [t.join(', '), eur(cent(v)), stand(B, q, v, n2), t.includes('deine Zahlung') ? 'deine' : t.includes('passende Zahlung') ? 'sgut' : '']);
+    const zeilen = gruppen([[x, 'deine Annuität'], [soll, 'passende Annuität'], [bauch2, 'Onkel Ralle'], [B / n2, 'ohne Zinsen']]).map(({ v, t }) => [t.join(', '), eur(cent(v)), stand(B, q, v, n2), t.includes('deine Annuität') ? 'deine' : t.includes('passende Annuität') ? 'sgut' : '']);
     const Q = `${qt(p)}^{${n2}}`;
-    return { kopf, wahl: `Du unterschreibst ${eur(x)} im Jahr. ${grund}`, satz, titel: 'Welche Zahlung passt zum Vertrag?', spalten: ['', 'im Jahr', `nach ${jahren(n2)}`], zeilen, rechnung: `Gesucht ist $A$: $A=\\frac{${tz(B)}\\cdot ${Q}\\cdot ${tz(p / 100)}}{${Q}-1}\\approx ${tz(cent(soll))}$ €` };
+    return { kopf, wahl: `Du unterschreibst ${eur(x)} im Jahr. ${grund}`, satz, titel: 'Welche Annuität passt zum Vertrag?', spalten: ['', 'im Jahr', `nach ${jahren(n2)}`], zeilen, rechnung: `Gesucht ist $A$: $A=\\frac{${tz(B)}\\cdot ${Q}\\cdot ${tz(p / 100)}}{${Q}-1}\\approx ${tz(cent(soll))}$ €` };
   }
 
   function partie(key, seed, wunsch, letzte) { return ziehe(key, Kern.fall(FAELLE, seed, wunsch, letzte).kredit, seed); }

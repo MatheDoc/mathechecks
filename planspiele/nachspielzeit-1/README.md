@@ -9,12 +9,12 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | Abpfiff | Solange es läuft (`laeuft/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Rente mit 34 (`rente34/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Das muss reichen (`reichen/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
-| Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
+| Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut und vom Autor gesichtet am 2026-12-26, danach überarbeitet |
 | | Kaffeeflecken (`kaffee/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
 
 - `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal, Kapitelliste und Lernbereiche nachziehen.
-- `index.html`: Startseite. Oben die Arena bei Nacht, darunter die leere Tribüne am Morgen, zuletzt die Straße mit den Läden, dazwischen LED-Banden mit Laufschrift. Keine Lichterketten oder Marktstände, das ist die Bude.
+- `index.html`: Startseite. Oben die Arena bei Nacht, darunter die leere Tribüne am Morgen, zuletzt die Ladenstraße am Abend, dazwischen LED-Banden mit Laufschrift. Keine Lichterketten oder Marktstände, das ist die Bude.
 
 ## Gemeinsamer Ordner `../nachspielzeit-gemeinsam/`
 

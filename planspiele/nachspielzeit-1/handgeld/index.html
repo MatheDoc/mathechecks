@@ -37,7 +37,7 @@
     return `<div class="panel eng"><h3>Vertrag von ${wer.name}</h3><div class="dl"><span>${wer.geld}${zwei ? ' damals' : ' heute'}</span><b>${eur(s.H)}</b>${zwei ? '' : `<span>Karriereende in</span><b>${jahren(s.n)}</b>`}<span>Ziel am Karriereende</span><b>${eur(s.Z)}</b></div><p class="small dim" style="margin-top:4px">für ${wer.ziel}</p></div>
       <div class="panel eng"><h3>Konto</h3>${zwei ? `<div class="dl"><span>Damals angelegt</span><b>${eur(s.A)}</b></div>` : ''}${zeitleiste(s, zwei)}<p class="small dim" style="margin-top:4px">Die Zinsen kommen einmal im Jahr dazu und bleiben auf dem Konto. Vereinfacht: ohne Steuern und Inflation.</p></div>${notiz}`;
   }
-  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true })}</div>`;
+  const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => was === 0 ? ['chefin', `Willkommen bei Nachspielzeit! Dein erster Fall ist ${s.wer.name}. ${s.wer.von} zahlt heute <b>${eur(s.H)}</b> ${s.wer.geld}. Ich war mit 24 auch mal reich. Mit 26 nicht mehr. Deshalb wird hier erst gerechnet und dann gefeiert.`]
     : was === 'anlage' ? ['ralle', `Das mache ich im Kopf! ${jahre(s.n)} mal ${pz(s.p1)}, das sind ${kurz(s.n * s.p1, 2)}${NB}% Zinsen. Die ziehst du von den ${eur(s.Z)} ab. Ich würde <b>${eur(s.bauch)}</b> weglegen, der Rest ist zum Feiern da.`]

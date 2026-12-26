@@ -32,23 +32,26 @@
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
   const silvester = '<p class="small dim" style="margin-top:4px">Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p>';
   function links(s) {
-    const zwei = K.ab(4), kredit = K.ab('kredit'), { laden } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    const zwei = K.ab(4), kredit = K.ab('kredit'), klein = K.ab(1) && !kredit, { laden } = s, PLAN = K.S.F.slice(1, 4), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => zwei ? q.zwei : klein === PLAN.includes(q)).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
     const haus = `<div class="panel eng"><h3>${laden.name}</h3>${dl(kredit ? [['Kauf und Umbau', eur(s.P + s.U)], ['Eigenes Geld', eur(s.E)], ['Es fehlen', eur(s.B)]] : [['Kaufpreis', eur(s.P)], ['Umbau', eur(s.U)], ['Eigenes Geld', eur(s.E)]])}</div>`;
+    /* Vor den Fragen zum Vertrag stehen einmal beide Beträge nebeneinander, von denen die Bank spricht */
+    if (zwei && !K.ab('vertrag') && K.schritt.was === 4 && !K.S.gelesen.includes(4)) return `<div class="panel eng"><h3>Passt das Geld?</h3>${dl([['Es fehlen', eur(s.B)], ['Höchstens möglich', d0(s.K0)]])}</div>`;
+    if (klein) return `<div class="panel eng"><h3>Kredit für ${laden.ding}</h3>${dl([['Kredit', eur(s.G)], ['Zinssatz im Jahr', pz(s.pm)], ['Laufzeit', jahre(3)]])}<p class="small dim" style="margin-top:4px">Gezahlt wird jedes Jahr zu Silvester.</p></div>${notiz}`;
     if (zwei) return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Kredit', eur(s.B)], ['Zinssatz im Jahr', pz(s.p)], ...K.ab('vertrag') ? [['Laufzeit', jahre(s.n2)]] : []])}${K.ab('vertrag') ? zeitleiste(s.n2) : ''}${silvester}</div>${notiz}`;
-    return haus + (kredit ? `<div class="panel eng"><h3>Angebot der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)], ['Laufzeit', jahre(s.n)], ['Höchstens im Jahr', eur(s.A)]])}${zeitleiste(s.n)}${silvester}</div>` : '') + notiz;
+    return haus + (kredit ? `<div class="panel eng"><h3>Angebot der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)], ['Laufzeit', jahre(s.n)], ['Höchste Annuität', eur(s.A)]])}${zeitleiste(s.n)}${silvester}</div>` : '') + notiz;
   }
   function plan(s) {
     const q = K.frageJetzt(), offen = q && !K.geloest(K.schritt.was), id = q && q.id, ZIEL = { zinsen: [[0, 1]], tilgung: [[0, 2]], zeile: [[1, 1], [1, 2], [1, 4]], schluss: [[2, 3]], zinssumme: [] }, f1 = K.geloest(1), f2 = K.geloest(2), f3 = K.geloest(3), summe = s.wahl[3] === 1;
     const da = (j, i) => j === 0 ? f1 || i === 0 || i === 3 : j === 1 ? f2 || (i === 0 && f1) || i === 3 : (summe ? f2 : f3) || (i === 0 && f2);
-    return Tilgungsplan.karte({ titel: `Tilgungsplan für ${s.laden.ding}`, unter: `Kredit ${eur(s.G)} · ${pz(s.pm)} Zinsen im Jahr · Zahlung zu Silvester`, zeilen: s.plan, da, ziel: offen ? ZIEL[id] : [], ...summe && f2 && K.ab(3) ? { summe: f3 ? P.cent(s.plan[0][1] + s.plan[1][1] + s.plan[2][1]) : null } : {} });
+    return Tilgungsplan.karte({ titel: `Tilgungsplan für ${s.laden.ding}`, unter: 'Annuität heißt die Zahlung im Jahr: Zinsen und Tilgung zusammen.', zeilen: s.plan, da, ziel: offen ? ZIEL[id] : [], ...summe && f2 && K.ab(3) ? { summe: f3 ? P.cent(s.plan[0][1] + s.plan[1][1] + s.plan[2][1]) : null } : {} });
   }
-  const rechts = s => (K.ab('kredit') ? Formelblatt.karte() : K.ab(1) ? plan(s) : '') + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab('kredit') ? 'z. B. 1,05^12' : 'z. B. 4000*0,05', { zeile: true })}</div>`;
+  const rechts = s => (K.ab('kredit') ? Formelblatt.karte() : K.ab(1) ? plan(s) : '') + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab('kredit') ? 'z. B. 1,05^12' : 'z. B. 4000*0,05', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { laden } = s;
     return was === 0 ? ['chefin', `${laden.person} hat genug vom Rampenlicht und macht ${laden.laden} auf. Aber der Traum kostet mehr, als auf dem Konto ist. Den Rest gibt es bei der Bank, und die will ihn zurück. Mit Zinsen, sonst wäre sie ja ein Freund.`]
-      : was === 'kredit' ? ['ralle', `Das ist doch leicht! ${jahre(s.n)} mal ${eur(s.A)}, das sind <b>${eur(s.bauch1)}</b>. So viel Kredit nimmst du auf. Was soll da schiefgehen?`]
-      : was === 4 ? ['bank', s.kredit === 'reicht' ? `Drin wären höchstens ${d0(s.K0)}, es fehlen aber nur ${eur(s.B)}. Das reicht also! Wir geben den Kredit über <b>${eur(s.B)}</b> zu ${pz(s.p)}. Weil er kleiner ist, darf er auch kürzer laufen.` : `Drin wären höchstens ${d0(s.K0)}, es fehlen aber ${eur(s.B)}. Das reicht nicht! Wir geben den Kredit über <b>${eur(s.B)}</b> zu ${pz(s.p)} trotzdem. Dafür muss er länger laufen.`]
-      : was === 'vertrag' ? ['ralle', `${jahre(s.n2)} stehen im Vertrag. Also teilst du den Kredit durch ${s.n2} und legst jedes Jahr die Zinsen vom ersten Jahr drauf. Ich würde <b>${eur(P.cent(s.bauch2))}</b> hinschreiben, dann sind alle zufrieden.`] : null; };
+      : was === 'kredit' ? ['bank', `Der kleine Kredit ist geklärt, jetzt zum großen für ${laden.der}. Wir verlangen ${pz(s.p)} Zinsen, und nach ${jahren(s.n)} soll alles abbezahlt sein. ${laden.person} kann jedes Jahr höchstens ${eur(s.A)} zahlen. <b>Wie viel Kredit ist damit überhaupt möglich?</b>`]
+      : was === 4 ? ['bank', `Fassen wir zusammen: Für Kauf und Umbau fehlen ${eur(s.B)}. Möglich wären höchstens ${d0(s.K0)} Kredit. ` + (s.kredit === 'reicht' ? `<b>Das reicht!</b><p style="margin-top:8px">Der Vertrag geht also über ${eur(s.B)}. Das ist weniger als möglich, deshalb darf der Kredit kürzer laufen als ${jahre(s.n)}.</p>` : `<b>Das reicht nicht ganz.</b><p style="margin-top:8px">Wir geben die ${eur(s.B)} trotzdem. Dafür muss der Kredit länger laufen als ${jahre(s.n)}.</p>`)]
+      : was === 'vertrag' ? ['bank', `Hier ist unser Vertrag: ${eur(s.B)} Kredit zu ${pz(s.p)} Zinsen, und als Laufzeit nehmen wir ${jahre(s.n2)}. Eine Zeile ist noch leer: die <b>Annuität</b>, also der Betrag, den ${laden.person} jedes Jahr zahlt. Sobald sie stimmt, wird unterschrieben und eröffnet.`] : null; };
 
   /* ================= Lauf: oben die Restschuld, darunter jede Zahlung geteilt in Zinsen und Tilgung. Rechts gehört mit jeder Tilgung mehr vom Laden dir. ================= */
   const text = (x, t, X, Y, f = F.text, font = '14px system-ui', a = 'left') => { x.textAlign = a; x.fillStyle = f; x.font = font; x.fillText(t, X, Y); };
@@ -58,7 +61,7 @@
     const V = verlauf(B, s.q, A, n), max = Math.max(B, V[n].r), fertig = V.findIndex((v, j) => j && v.r < .001 * B), gut = e.stufe === 'gut';
     return { zaehler: ['Jahr', 'Restschuld', 'Zinsen bisher', 'Getilgt'], warten, hoehe: 240, dauer: 6, titel, bericht, male(u, x, W, H) {
       const t = n * anteil(u, .04, .92), j = Math.floor(t + 1e-9), aus = u >= 1, l = 8, r = W - 330, w = (r - l) / (n + 1), g1 = 138, h1 = 112, g2 = H - 24, h2 = 50;
-      x.clearRect(0, 0, W, H); text(x, 'Restschuld am Jahresende', l, 14, F.dim, '600 14px system-ui'); text(x, 'Zahlung im Jahr', l, g2 - h2 - 9, F.dim, '600 14px system-ui');
+      x.clearRect(0, 0, W, H); text(x, 'Restschuld am Jahresende', l, 14, F.dim, '600 14px system-ui'); text(x, 'Annuität', l, g2 - h2 - 9, F.dim, '600 14px system-ui');
       for (let i = 0; i <= n; i++) {
         const X = l + i * w + w * .14, b = w * .72, q = i <= j ? 1 : i === j + 1 ? t - j : 0, v = V[i], h = h1 * .92 * v.r / max; text(x, String(i), X + b / 2, H - 7, i <= j ? F.text : F.dim, `${i <= j ? 600 : 400} 13px system-ui`, 'center');
         if (i > j && !q) { x.fillStyle = 'rgba(200,230,240,.08)'; x.fillRect(X, g1 - 4, b, 4); continue; } x.globalAlpha = .25 + .75 * q;
@@ -75,15 +78,15 @@
   /* ================= Entscheidungen ================= */
   const kredit = {
     id: 'kredit', werte: (s, [x]) => P.werteKredit(s, x), lauf: (s, e) => lauf(s, e, { B: e.x, A: s.A, n: s.n, bericht: P.berichtKredit(s, e), titel: 'So liefe der Kredit', warten: 'Jahr für Jahr geht eine Zahlung an die Bank. Ist am Ende alles weg?' }),
-    stelle: s => ({ rede: ['bank', `Wir verlangen ${pz(s.p)} Zinsen, nach ${jahren(s.n)} soll alles abbezahlt sein. ${s.laden.person} kann jedes Jahr höchstens ${eur(s.A)} zahlen. Da ist nicht jeder Kredit möglich.`],
+    stelle: s => ({ rede: ['ralle', `Wie viel Kredit möglich ist? Das ist doch leicht! ${jahre(s.n)} mal ${eur(s.A)}, das sind <b>${eur(s.bauch1)}</b>. Was soll da schiefgehen?`],
       auftrag: 'Wie hoch darf der Kredit höchstens sein?', ziel: `Ziel: genau so viel, dass er nach ${s.n} Zahlungen von je ${eur(s.A)} abbezahlt ist.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 100 * s.B ? 'So viel Geld hat die Bank nicht. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Höchster Kredit: ${eur(x)}`, beste: s => P.cent(s.K0), schlecht: s => s.bauch1,
   };
   const vertrag = {
     id: 'vertrag', werte: (s, [x]) => P.werteVertrag(s, x), lauf: (s, e) => lauf(s, e, { B: s.B, A: e.x, n: s.n2, bericht: P.berichtVertrag(s, e), titel: 'So läuft der Vertrag', warten: 'Der Laden ist offen, die erste Zahlung auch. Wem gehört er am Ende?' }),
-    stelle: s => ({ rede: ['bank', `Hier ist der Vertrag: ${eur(s.B)} Kredit, ${pz(s.p)} Zinsen, ${jahre(s.n2)} Laufzeit. Eine Zeile ist noch leer. Danach darf jemand die Schere für das rote Band holen.`],
-      auftrag: 'Welche Zahlung im Jahr kommt in den Vertrag?', ziel: `Ziel: jedes Jahr derselbe Betrag, und nach ${jahren(s.n2)} ist genau alles abbezahlt.`, einheit: '€', knopf: 'Unterschreiben', leer: 'Trage einen Betrag ein.' }),
+    stelle: s => ({ rede: ['ralle', `Die Zeile fülle ich dir aus! Kredit durch ${s.n2} teilen und jedes Jahr die Zinsen vom ersten Jahr drauflegen. Das sind <b>${eur(P.cent(s.bauch2))}</b> im Jahr, und alle sind zufrieden.`],
+      auftrag: 'Welche Annuität kommt in den Vertrag?', ziel: `Ziel: jedes Jahr dieselbe Zahlung, und nach ${jahren(s.n2)} ist genau alles abbezahlt.`, einheit: '€', knopf: 'Unterschreiben', leer: 'Trage einen Betrag ein.' }),
     pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.B * s.q ? 'Damit wäre der ganze Kredit schon nach einem Jahr zurückgezahlt. Prüfe die Stellen.' : '',
     text: (s, { x }) => `Vertrag: ${eur(x)} im Jahr`, beste: s => P.cent(s.soll), schlecht: s => P.cent(s.bauch2),
   };

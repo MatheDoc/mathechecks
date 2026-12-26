@@ -44,7 +44,7 @@ const Kaffee = (() => {
     const neu = o => { const f = { wert: KLEIN, einheit: '€', tol: .05, hinweis: 'Auf den Cent genau.', ...o }, F = o.bekannt.map(([wert, name]) => ({ wert, name })); f.bekannt = F.filter(b => !Kern.stimmt(f, b.wert)); f.zusammen = F.length - f.bekannt.length; L.push(f); };
     /* 0: leichter Einstieg in der lesbaren Zeile */
     [() => neu({ id: 'zahlung', wer: ich, frage: `Ich überweise jedes Jahr denselben Betrag. Wie viel, klebt unter dem Kaffee. Kriegst du das aus Jahr ${nr(g)} heraus?`, soll: A, bekannt: [[t0, 'nur die Tilgung'], [z0, 'nur der Betrag der Zinsen'], [cent(t0 - z0), 'der Unterschied zwischen Tilgung und Zinsen'], [e0, 'die Restschuld am Jahresende']],
-        tipp: `Jede Zahlung besteht aus zwei Teilen: Zinsen und Tilgung.`, weg: `$${t(z0)}+${t(t0)}=${t(A)}$`, merke: `Zahlung im Jahr: ${eur(A)}` }),
+        tipp: `Die Zahlung im Jahr heißt Annuität. Sie besteht aus zwei Teilen: Zinsen und Tilgung.`, weg: `$${t(z0)}+${t(t0)}=${t(A)}$`, merke: `Die Annuität beträgt ${eur(A)}` }),
      () => neu({ id: 'jahresende', wer: ich, frage: `Auf Jahr ${nr(g)} klebt auch noch ein halber Keks. Wie viel war am Ende von diesem Jahr noch offen?`, soll: e0, bekannt: [[cent(R0 - A), 'die Restschuld, wenn die ganze Zahlung tilgen würde'], [cent(R0 + t0), 'die Summe aus Restschuld und Tilgung'], [cent(R0 - z0), 'die Restschuld weniger die Zinsen'], [R0, 'die Restschuld am Jahresanfang']],
         tipp: `Nur die Tilgung senkt die Schulden, die Zinsen nicht.`, weg: `$${t(R0)}-${t(t0)}=${t(e0)}$`, merke: `Am Ende von Jahr ${nr(g)} waren ${eur(e0)} offen` })][wahl[0]]();
     /* 1: Zinssatz */
