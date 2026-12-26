@@ -25,19 +25,24 @@ Zielgruppe ist die Fachhochschulreife (Autor, 2026-12-26), etwas unter Deadstock
 - **Eine Entscheidung, eine Formel.** Jeder Zwischenwert ist vorher eine eigene Frage und steht dann im Notizblock.
 - **Sechs bis sieben Fragen je Kapitel,** höchstens zwei große, dazwischen immer eine leichte.
 - **Formelzettel** links bei den Unterlagen, je Stufe mit deren Formeln. Er sagt nicht, welche passt.
-- **Nach der Laufzeit** wird nur in Fragen aufgelöst, nicht in Entscheidungen.
+- **Nach der Laufzeit** wird nur einmal in einer Entscheidung aufgelöst („Verlängerung“, über $A = T_1 \cdot q^n$), sonst in Fragen.
 - **Zahlungsweise** steht ausdrücklich da („jedes Jahr zu Silvester“).
 
-## Drei Stufen, sechs Kapitel, je zwei Entscheidungen
+## Drei Stufen, neun Kapitel, je zwei Entscheidungen
+
+Die Zahl der Kapitel folgt dem Stoffumfang (Autor, 2026-12-26: Rente und Tilgung brauchen mehr als Zinseszins): zwei, drei und vier Kapitel für vier, sechs und sieben Checks.
 
 | Stufe | Kapitel | Entscheidung 1 | Ereignis → Entscheidung 2 | Checks |
 |---|---|---|---|---|
 | Anpfiff | Das Handgeld | Wie viel davon muss heute weggelegt werden, damit am Karriereende genug da ist? | Die Bank ändert den Zinssatz → Welche Summe sagst du jetzt für das Karriereende zu? | ZZ 01, 02, 03 |
 | | Zwei Verträge | Klub B zahlt später mehr: Wie viel muss Klub A sofort mindestens bieten? | Klub A kann nur einen Teil sofort zahlen → Welche Restzahlung verlangst du? | ZZ 04, 02 |
-| Abpfiff | Rente mit 34 | Wie viel muss jedes Jahr gespart werden? | Die Karriere ist vorbei → Welche Jahresrente sagst du zu? | RR 01, 02, 03 |
-| | Das muss reichen | Jedes Jahr wird ein fester Betrag entnommen: Welches Restguthaben sagst du für das Ende zu? | Der Werbepartner will seine Jahreszahlungen auf einmal ablösen → Ab welchem Betrag nimmst du an? | RR 04, 05, 06 |
-| Das zweite Leben | Die Eröffnung | Welche Jahreszahlung unterschreibst du, damit der Kredit pünktlich getilgt ist? | Kaffee über dem Tilgungsplan, und jemand will den Kredit vorzeitig ablösen → Wie hoch ist die Ablösesumme? | TR 01, 02, 04, 05 |
-| | Verlängerung | Die Zinsbindung endet: Welche neue Jahreszahlung hält das Vertragsende? | Ein sehr gutes oder ein schlechtes Jahr → Wie viel ist ab jetzt jedes Jahr zu zahlen? | TR 03, 06, 07 |
+| Abpfiff | Solange es läuft | Wie viel muss jedes Jahr gespart werden (Endwert)? | Die Karriere endet früher → Welche Summe ist dann da? | RR 01, 03 |
+| | Rente mit 34 | Das Ersparte wird zur Rente: Welchen Betrag sagst du jedes Jahr zu (Barwert)? | Der Werbepartner will seine Jahreszahlungen auf einmal ablösen → Ab welchem Betrag nimmst du an? | RR 02, 03, 06 |
+| | Das muss reichen | Jedes Jahr wird ein fester Betrag entnommen: Welches Restguthaben sagst du für das Ende zu (Kapitalabbau)? | Ein Trainervertrag, jetzt wird eingezahlt statt entnommen → Welches Guthaben sagst du zu (Kapitalaufbau)? | RR 04, 05 |
+| Das zweite Leben | Die Eröffnung | Diese Jahreszahlung ist drin: Welchen Kredit nimmst du höchstens auf? | Der Kredit steht fest, die Bank legt den Vertrag vor → Welche Jahreszahlung unterschreibst du? | TR 01, 02, 04 |
+| | Kaffeeflecken | Der Tilgungsplan ist halb unlesbar: Welche Restschuld meldest du dem Steuerbüro? | Jemand will den Laden in einigen Jahren kaufen → Welche Ablösesumme nennst du? | TR 05, 01, 03 |
+| | Verlängerung | Die Zinsbindung endet: Welche neue Jahreszahlung hält das Vertragsende? | Die alte Jahreszahlung soll bleiben → Im wievielten Jahr ist der Laden abbezahlt? | TR 06, 02 |
+| | Gute Jahre, schlechte Jahre | Ein sehr gutes Jahr, Sondertilgung → Wie viel ist ab jetzt zu zahlen? | Ein schlechtes Jahr, Tilgungspause → Wie viel ist danach zu zahlen? | TR 07, 03 |
 
 Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage des Spiels: Wie hoch ist die letzte Zahlung auf den Cent (Rundungsdifferenz, TR 03)?
 
@@ -47,10 +52,13 @@ Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage
 |---|---|
 | Das Handgeld | Zinssatz steigt oder fällt |
 | Zwei Verträge | das nominell höhere Angebot ist besser oder schlechter |
-| Rente mit 34 | Zahlung zu Neujahr (vorschüssig) oder zu Silvester (nachschüssig), beim Sparen und bei der Rente unabhängig |
+| Solange es läuft | Sparen zu Neujahr (vorschüssig) oder zu Silvester (nachschüssig); Karriere endet früher oder später |
+| Rente mit 34 | Rente und Werbevertrag vor- oder nachschüssig, unabhängig voneinander |
 | Das muss reichen | Entnahme größer oder kleiner als die Zinsen |
-| Die Eröffnung | welche Felder der Kaffee verdeckt; höchstens ein Schritt rückwärts |
-| Verlängerung | neuer Zinssatz höher oder niedriger; Sondertilgung oder Tilgungspause; letzte Zahlung etwas höher oder niedriger |
+| Die Eröffnung | Kredit reicht für den Laden oder nicht |
+| Kaffeeflecken | welche Felder verdeckt sind; höchstens ein Schritt rückwärts |
+| Verlängerung | neuer Zinssatz höher oder niedriger |
+| Gute Jahre, schlechte Jahre | Reihenfolge der Jahre; nach der Sondertilgung bleibt die Laufzeit oder die Jahreszahlung; letzte Zahlung etwas höher oder niedriger |
 
 ## Beispielzahlen (in Python nachgerechnet)
 
@@ -61,14 +69,19 @@ Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage
 | Angebot | 150 000 € sofort und 300 000 € in 5 Jahren bei 4 %: 396 578,13 € | addiert: 450 000 € |
 | Restzahlung | Klub A zahlt 350 000 € sofort, Rest in 3 Jahren bei 4 %: 52 394,06 € | 46 578,13 € |
 | Sparrate | 600 000 € in 10 Jahren bei 3 %: 52 338,30 € zu Silvester, 50 813,89 € zu Neujahr | durch 10 geteilt: 60 000 € |
+| Karriere endet früher | nach 8 statt 10 Einzahlungen (Silvester): 465 409,75 € | 8 · 52 338,30 € = 418 706,40 € |
 | Jahresrente | aus 600 000 € über 40 Jahre bei 3 %: 25 957,43 € zu Silvester, 25 201,39 € zu Neujahr | durch 40 geteilt: 15 000 € |
-| Restguthaben | 500 000 € bei 3 %, 20 Jahre lang 25 000 € zu Silvester entnommen: 231 296,26 € | „nichts mehr übrig“: 0 € |
 | Werbevertrag | 8 Jahre lang 12 000 € bei 3 %: 84 236,31 € (Silvester) | addiert: 96 000 € |
+| Restguthaben | 500 000 € bei 3 %, 20 Jahre lang 25 000 € zu Silvester entnommen: 231 296,26 € | „nichts mehr übrig“: 0 € |
+| Trainervertrag | nach 5 Jahren sind 446 908,64 € da, 15 Jahre lang 10 000 € zu Silvester eingezahlt: 882 258,24 € | nur addiert: 596 908,64 € |
+| Höchster Kredit | 30 000 € im Jahr, 15 Jahre, 5 %: 311 389,74 € | 15 · 30 000 € = 450 000 € |
 | Jahreszahlung | 300 000 € bei 5 % über 15 Jahre: 28 902,69 € | Kredit durch 15 plus erste Zinsen: 35 000 € |
-| Ablösesumme | Restschuld nach 5 Jahren: 223 178,86 € | 10 offene Raten: 289 026,90 € |
+| Restschuld im Plan | zwei verdeckte Zeilen ergänzt, nach 5 Jahren: 223 178,86 € | jedes Jahr ein Fünfzehntel getilgt: 200 000 € |
+| Ablösesumme | Restschuld nach 10 Jahren: 125 133,46 € | 5 offene Raten: 144 513,45 € |
 | Zinsbindung | 223 178,86 € über 10 Jahre bei 3,5 %: 26 835,33 € | „bleibt bei 28 902,69 €“ |
+| Abbezahlt | 28 902,69 € weiterzahlen: 9,16 Jahre, also im 10. Jahr | 223 178,86 : 28 902,69 = 7,7, also im 8. Jahr |
 | Sehr gutes Jahr | nach weiteren 3 Jahren 164 085,82 €, davon 40 000 € getilgt, 7 Jahre: 20 293,55 € | 40 000 : 7 weniger: 21 121,04 € |
-| Schlechtes Jahr | ein Jahr nur Zinsen, dann 6 statt 7 Jahre: 30 793,69 € | weiter 26 835,33 € |
+| Schlechtes Jahr | im Jahr darauf 108 135,27 € Restschuld, ein Jahr nur Zinsen, dann 5 statt 6 Jahre: 23 949,95 € | weiter 20 293,55 € |
 
 Bedingungen für die Ziehung:
 
@@ -104,10 +117,11 @@ Alle drei werden so gebaut, dass Nachtschalter sie später nutzen kann.
 
 1. **Das Handgeld** mit dem Spielrahmen.
 2. **Die Eröffnung** als Prüfstein für den Tilgungsplan.
-3. Zwei Verträge, Rente mit 34, Das muss reichen, Verlängerung.
+3. Die übrigen sieben Kapitel von vorn.
 
 ## Offen
 
 - Vereinfachungen, einmal offen im Spiel benannt: feste Zinssätze, keine Steuern, keine Inflation, keine Vorfälligkeitsentschädigung bei der Ablösung.
 - Abgleich mit den Musterprüfungen steht aus (in der Cloud-Umgebung nicht vorhanden).
 - Namen der Figuren.
+- Falls gekürzt werden soll: „Kaffeeflecken“ in „Die Eröffnung“ ziehen (so im ersten Entwurf).
