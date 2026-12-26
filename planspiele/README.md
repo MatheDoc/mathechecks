@@ -7,9 +7,9 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Startseite (Jekyll, Layout `shell`): Kacheln, je Spiel ein Abschnitt `data-detail` mit der Erläuterung, Leiste mit „Spielen“. Lädt `spielhalle/spielhalle.css` mit (Kacheln `.sh-spiel`, Leiste `.sh-los` sehen aus wie in der Spielhalle). |
-| `planspiele.js` | Wahl des Spiels: Kachel markieren, Erläuterung zeigen, „Spielen“ verlinken. Die Wahl steht in der URL (`?spiel=bude`) und im Browser (`localStorage` `planspiele-spiel`). |
+| `planspiele.js` | Wahl des Spiels: Kachel markieren, Erläuterung zeigen, „Spielen“ verlinken. Die Wahl steht in der URL (`?spiel=bude-1`) und im Browser (`localStorage` `planspiele-spiel`). |
 | `planspiele.css` | Nur der Prototyp-Hinweis und die Erläuterung; alles andere aus `spielhalle.css`. |
-| `kasse.js` | Gemeinsamer Baustein aller Planspiele: Kassenanzeige, Stand je Kapitel, Schlösser (siehe „Kasse und Aufstieg“). |
+| `kasse.js` | Gemeinsamer Baustein aller Planspiele: Punktestand, Stand je Kapitel, Schlösser (siehe „Punkte und Schlösser“). |
 | `kapitel-baustein/` | Baustein für Spiele nach dem Kapitelmuster: Oberfläche der Kapitel, Rahmen des Spiels, Prüfskripte. Aufbau in dessen `README.md`. |
 | `velotec-1/` | „Velotec: Gründerjahre“, das erste Spiel auf dem Baustein: Startseite, `plan.js` und je Kapitel ein Ordner. |
 | `velotec-2/` | „Velotec: Global Player“, mit den Kapiteln „Der Hype“, „Die letzte Auflage“, „Die Preisfrage“, „Sonderedition“ und „Rohstoffpoker“. |
@@ -17,50 +17,24 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `aussenposten-1/` | „Außenposten“ auf dem Baustein, mit den Kapiteln „Zwei Funksprüche“, „Jede Tonne zählt“, „Strandgut“ und „Alles muss raus“. |
 | `aussenposten-gemeinsam/` | Güter, Stationen, Diagramm, Matrizenrechner, Bilder und Aussehen für die Kapitel des Außenpostens. |
 | `bude-1/` | „Die Bude“ auf dem Baustein, mit allen sechs Kapiteln: „Krauses Erbe“, „Das Plakat“, „Die Abendshow“, „Auf Sendung“, „Das gezinkte Rad“ und „Das Kleingedruckte“. |
-| `bude-gemeinsam/` | Räder, Verteilungstabelle, Gleichungslöser, Binomial-Rechner, Testregeln, Bilder und Aussehen für die Kapitel der neuen Bude. |
+| `bude-gemeinsam/` | Räder, Verteilungstabelle, Gleichungslöser, Binomial-Rechner, Testregeln, Bilder und Aussehen für die Kapitel der Bude. |
 | `deadstock-1/` | „Deadstock“ auf dem Baustein, mit allen sechs Kapiteln. |
 | `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Lagerfilter, Venn-Blatt, Bilder und Aussehen für die Kapitel von Deadstock. |
-| `deadstock/index.html` | Nur noch eine Umleitung auf `deadstock-1/`, das die alte Fassung am 2026-12-26 ersetzt hat. |
-| `velotec/index.html` | Nur noch eine Umleitung auf die Übersicht mit ausgewähltem `velotec-1/`. `velotec-1/` und `velotec-2/` haben die alte Fassung am 2026-12-26 ersetzt. |
-| `bude/index.html` | Alte Fassung der Bude, eine eigenständige Seite ohne Jekyll-Kopf, Aufbau in `bude/README.md`. Das neue Spiel `bude-1/` ist vollständig; die alte Fassung bleibt, bis der Autor über die Ablösung entscheidet. |
 
 ## Ein Planspiel aufnehmen
 
-Neue Spiele entstehen auf dem Baustein (`kapitel-baustein/README.md`, „Ein Planspiel aus Kapiteln“). Dort sind die Schritte 1 bis 4 schon erledigt, es bleibt Schritt 5.
+Neue Spiele entstehen auf dem Baustein (`kapitel-baustein/README.md`, „Ein Planspiel aus Kapiteln“). Danach in `index.html` Kachel (`data-spiel` = Ordnername, Vorschaubild als SVG in der Optik des Spiels, ein Satz, Merkmal „Gebiet · Stufen, Kapitel“) und Abschnitt `data-detail` ergänzen. Stufen, Themen und Kapitel von Hand aus `plan.js` übernehmen und bei Umbauten mitpflegen.
 
-1. Ordner `planspiele/<name>/` mit `index.html` (ohne Jekyll-Kopf) und `README.md`.
-2. Im Startbild des Spiels einen Link `<a class="zurueck" href="../?spiel=<name>">← Planspiele</a>`.
-3. Links ins Training über `PLATTFORM = ''` (Pfade ab der Wurzel, dieselbe Seite).
-4. `<script src="../../assets/js/spielstand.js"></script>` und danach `<script src="../kasse.js"></script>` einbinden und die Aufrufe aus „Kasse und Aufstieg“ setzen. Jedes Kapitel braucht einen festen `key`, der sich nie mehr ändert (daran hängt der gespeicherte Stand).
-5. In `index.html` Kachel (`data-spiel` = Ordnername, Vorschaubild als SVG in der Optik des Spiels, ein Satz, Merkmal „Gebiet · Stufen, Kapitel“) und Abschnitt `data-detail` ergänzen. Stufen, Themen und Kapitel von Hand aus `STUFEN` und den Kapiteln des Spiels übernehmen und bei Umbauten mitpflegen.
+## Punkte und Schlösser
 
-## Kasse und Aufstieg
+Gemeinsam für alle Planspiele in `kasse.js`, aufgerufen nur von `kapitel-baustein/spiel.js`.
 
-Die Planspiele bleiben getrennt; gemeinsam ist nur `kasse.js` (Entscheidungen in `docs/plattform/spiele.md`, „Kasse und Aufstieg“). Es kennt zwei Arten von Spielen: mit Spielwährung und „gemeistert“ (die drei älteren, dieser Abschnitt) und mit Punkten (siehe „Spiele mit Punkten“). Ein älteres Spiel braucht fünf Aufrufe:
-
-| Aufruf | Wo im Spiel |
-|---|---|
-| `Kasse.anzeige(label, wert, attr)` | Kopfzeile rechts: die Kassenanzeige, in allen Planspielen gleich (Klasse `.ps-kasse`, Farben fest in `kasse.js`, nicht aus dem Schauplatz). |
-| `Kasse.melde({ spiel, key, betrag, best, einheit, gemeistert })` | Einmal am Ende eines einzeln gespielten Kapitels. `key` = feste Kennung des Kapitels, `betrag` = im Kapitel verdient (ohne Startkasse), `best` = bestmöglich, beides in Spielwährung; `gemeistert` nach dem Kriterium des Spiels. |
-| `Kasse.uebersicht(spiel, folge)` | Startseite: `folge` sind alle Kapitel in Spielreihenfolge (`{ key, stufe, kapitel, title }`). Liefert je Kapitel `offen`, `gemeistert`, `marke` (in die Zeile „Kapitel N“), `hinweis` (unter den Kurztext) und `attr` (`disabled` für die Karte). |
-| `Kasse.fortschritt(spiel, folge)` | Startseite: „3 von 12 Kapiteln gemeistert“. |
-| `Kasse.beiAenderung(fn)` | Einmal beim Start: `fn` zeichnet die Startseite neu, wenn der Stand aus dem Konto nachkommt. |
-
-- **Stand:** eine Zeile je abgeschlossenem Kapitel mit Zeitpunkt, gespeichert über `assets/js/spielstand.js` (Format `planspiel:<spiel>`, Einheit = `key`): im Browser (`localStorage` `mathechecks.spielstand.v1`) und mit Konto in Supabase (`format_runs`); Regeln für Gäste, Anmelden und Abmelden in `docs/plattform/spiele.md`, „Speicherung: Browser und Konto“. Zeilen aus dem früheren Schlüssel `planspiele-kasse` (Kapitel als Stufe plus Nummer) werden beim ersten Laden übersetzt. Ausgewertet wird beim Lesen (`Kasse.stand(spiel)`: Zahl der Läufe, bestes Ergebnis nach Anteil, letztes, gemeistert). Vergleichbar über Spiele hinweg ist der Anteil am Bestmöglichen (`Kasse.anteil`), nicht der Betrag. Ohne Browser-Speicher gilt der Stand bis zum Neuladen.
-- **Schlösser:** Zielregel für alle Spiele (`docs/plattform/spiele.md`, „Entscheidung bringt Geld, Kalkulation bringt weiter“): geschafft ist ein Kapitel, wenn die Kalkulation am Ende stimmt; bisher nur im Lehrjahr von Velotec gebaut. Offen ist das erste Kapitel eines Spiels und jedes, dessen Vorgänger gemeistert ist, über Stufen hinweg. Gemeistert bleibt gemeistert; gemeisterte Kapitel sind beliebig wiederholbar.
-- **Alles öffnen (Prüfen, Unterricht):** `?frei` an der Adresse eines Spiels öffnet alle Kapitel aller Planspiele und bleibt in diesem Browser gemerkt; `?frei=0` nimmt es zurück. Die Sprungmarken der Spiele umgehen die Schlösser ohnehin.
-- **Nicht gemeldet** werden abgebrochene Kapitel, Läufe am Stück (Team, Duell) und vorausgefüllte oder automatische Läufe der Sprungmarken.
-- **Stand ansehen oder löschen:** in der Konsole `Kasse.stand('bude')`, `Kasse.laeufe('bude')`; löschen als Gast mit `localStorage.removeItem('mathechecks.spielstand.v1')` (im Konto bleibt der Stand).
-
-## Spiele mit Punkten
-
-Für Spiele auf dem Baustein, aufgerufen nur von `kapitel-baustein/spiel.js`: `Kasse.punkte` mit `melde`, `stand`, `uebersicht`, `fortschritt`.
-
-- **Zeile:** Format `planspiel:<spiel>`, Einheit = `key`, dazu die Checks des Kapitels und das Ergebnis `{ punkte, max, wahl }` (`wahl`: Produkt, Preis … vom Kapitelanfang). Gespeichert wird wie oben über `spielstand.js`.
+- **Zeile:** Format `planspiel:<spiel>`, Einheit = `key`, dazu die Checks des Kapitels und das Ergebnis `{ punkte, max, wahl }` (`wahl`: Produkt, Preis … vom Kapitelanfang). Gespeichert wird über `assets/js/spielstand.js`: im Browser (`localStorage` `mathechecks.spielstand.v1`) und mit Konto in Supabase (`format_runs`); Regeln für Gäste, Anmelden und Abmelden in `docs/plattform/spiele.md`, „Speicherung: Browser und Konto“. Ohne Browser-Speicher gilt der Stand bis zum Neuladen.
 - **Abgeschlossen** ist ein Kapitel, sobald eine Zeile da ist, egal mit wie vielen Punkten, auch im Minus.
 - **Punktestand:** einmal das Startguthaben, dazu je Kapitel das beste Ergebnis über die ganze Auswahl. Es zählt die Punktzahl, nicht der Anteil. Er kann negativ sein.
-- **Schlösser:** Offen ist das erste Kapitel, jedes nach einem abgeschlossenen und jedes selbst schon abgeschlossene. Kommt später eines davor hinzu, schließt sich nichts wieder. `?frei` gilt auch hier.
-- **Stand ansehen:** in der Konsole `Kasse.punkte.stand('velotec-1')`.
+- **Schlösser:** Offen ist das erste Kapitel, jedes nach einem abgeschlossenen und jedes selbst schon abgeschlossene. Kommt später eines davor hinzu, schließt sich nichts wieder.
+- **Alles öffnen (Prüfen, Unterricht):** `?frei` an der Adresse eines Spiels öffnet alle Kapitel aller Planspiele und bleibt in diesem Browser gemerkt; `?frei=0` nimmt es zurück.
+- **Stand ansehen oder löschen:** in der Konsole `Kasse.punkte.stand('velotec-1')`; löschen als Gast mit `localStorage.removeItem('mathechecks.spielstand.v1')` (im Konto bleibt der Stand).
 
 ## Prüfen
 

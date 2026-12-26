@@ -235,6 +235,3 @@ Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt 
 - **Aufnahmen:** `python planspiele/kapitel-baustein/pruefe_bild.py --bilder ziel ordner`
 - **Einzelne Stelle:** `index.html?seed=7&wahl=<key>&<merkmal>=<wert>#schritt=5`. Merkmale sind die Namen aus `FAELLE`. Schritte zählen ab 0, eine Entscheidung und ihr Lauf sind je einer. `&fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht, `&gelesen` überspringt die Meldung.
 
-## Noch nicht enthalten
-
-Nur die alte Bude läuft noch ohne den Baustein.

@@ -1,6 +1,6 @@
 # Kapitelplan Die Bude (Umbau auf das Kapitelmuster)
 
-Stand 2026-12-26, mit dem Autor abgestimmt („Passt soweit“). **Gebaut:** Krauses Erbe mit dem Spielrahmen und Die Abendshow, aus dem Prototyp umgezogen (beide 2026-12-25), Das Plakat, Auf Sendung, Das gezinkte Rad und Das Kleingedruckte (alle vier 2026-12-26), alle in `planspiele/bude-1/`, Sichtung offen. Damit ist das neue Spiel vollständig. Als Nächstes ersetzt es das alte in `planspiele/bude/`; bis dahin bleibt das alte Spiel mit zwölf Kapiteln online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Wer beim Bauen etwas Besseres findet, schlägt es vor.
+Stand 2026-12-26, mit dem Autor abgestimmt („Passt soweit“). **Gebaut:** Krauses Erbe mit dem Spielrahmen und Die Abendshow, aus dem Prototyp umgezogen (beide 2026-12-25), Das Plakat, Auf Sendung, Das gezinkte Rad und Das Kleingedruckte (alle vier 2026-12-26), alle in `planspiele/bude-1/`, Sichtung offen. Damit ist das neue Spiel vollständig. Es hat das alte in `planspiele/bude/` (zwölf Kapitel) am 2026-12-26 ersetzt; dessen Code liegt nur noch in der Git-Historie (Commit `2bd3976b`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Wer beim Bauen etwas Besseres findet, schlägt es vor.
 
 ZG = `stochastik__zufallsgroessen__NN`, BV = `stochastik__binomialverteilung__NN`, HT = `stochastik__hypothesentests__NN`.
 
@@ -94,7 +94,7 @@ Der freie Radentwurf mit Familien, Rechnern und Zockern entfällt: Viele Räder 
 5. **Das gezinkte Rad**, gebaut am 2026-12-26. Räder, Farben, Kulisse, Personen und die zwei Histogramme liegen im gemeinsamen Ordner. Der erste Lauf prüft nur versiegelte ehrliche Räder, der zweite je 30 ehrliche und gezinkte; so bleibt offen, wie viele im Saal gezinkt sind.
 6. **Das Kleingedruckte**, gebaut am 2026-12-26. Das Angebot der Versicherung ist mal zu knapp, mal großzügiger als nötig. Der zweite Lauf zeigt, welchen Anteil der Räder der Test je Magnetstärke findet.
 
-Als Nächstes ersetzt das neue Spiel das alte; darüber entscheidet der Autor.
+Das alte Spiel ist seit 2026-12-26 gelöscht.
 
 ## Offen
 

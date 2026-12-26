@@ -1,6 +1,6 @@
 # Die Bude
 
-Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Plan in `docs/plattform/bude-kapitelplan.md`. Die Kennung `bude-1` (Ordner und Format `planspiel:bude-1`) ändert sich nie. Der Rahmen kommt aus `../kapitel-baustein/` („Ein Planspiel aus Kapiteln“). Das alte Spiel `../bude/` bleibt vorerst online: Alle sechs Kapitel sind gebaut, über die Ablösung entscheidet der Autor.
+Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Plan in `docs/plattform/bude-kapitelplan.md`. Die Kennung `bude-1` (Ordner und Format `planspiel:bude-1`) ändert sich nie. Der Rahmen kommt aus `../kapitel-baustein/` („Ein Planspiel aus Kapiteln“). Das alte Spiel ist seit 2026-12-26 gelöscht.
 
 | Stufe | Kapitel | Stand |
 |---|---|---|
