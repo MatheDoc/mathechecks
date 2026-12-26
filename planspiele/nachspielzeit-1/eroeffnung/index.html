@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit: Die Eröffnung</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/leben.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachspielzeit-gemeinsam/tilgungsplan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Eroeffnung, { zahl, eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { LEUTE, ecke, geschaeft, ziel } = NachBilder, F = K.farben(), d0 = x => eur(Math.round(x), 0), ZINS = '#ffb08a';
+
+  /* ================= Links Laden, Kreditrahmen oder Vertrag; rechts erst der Tilgungsplan, ab der ersten Entscheidung das Formelblatt ================= */
+  /* Zeitleiste des Kredits, ein Strich je Zahlung */
+  const zeitleiste = n => `<div class="zeit" role="img" aria-label="Zeitleiste: heute (Jahr 0) wird der Kredit ausgezahlt, danach ${zahl(n)} Zahlungen, nach Jahr ${n} ist er abbezahlt"><span class="st" style="left:0;width:100%"></span><span class="zs" style="left:50%">${zahl(n)} gleiche Zahlungen</span>${Array.from({ length: n - 1 }, (_, i) => `<span class="strich" style="left:${100 * (i + 1) / n}%"></span>`).join('')}<span class="pt ende" style="left:100%"></span><span class="pt jetzt" style="left:0"></span><span class="na li"><b>heute</b><br>Jahr 0</span><span class="na re">abbezahlt<br>Jahr ${n}</span></div>`;
+  const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
+  const silvester = '<p class="small dim" style="margin-top:4px">Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p>';
+  function links(s) {
+    const zwei = K.ab(4), kredit = K.ab('kredit'), { laden } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    const haus = `<div class="panel eng"><h3>${laden.name}</h3>${dl(kredit ? [['Kauf und Umbau', eur(s.P + s.U)], ['Eigenes Geld', eur(s.E)], ['Es fehlen', eur(s.B)]] : [['Kaufpreis', eur(s.P)], ['Umbau', eur(s.U)], ['Eigenes Geld', eur(s.E)]])}</div>`;
+    if (zwei) return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Kredit', eur(s.B)], ['Zinssatz im Jahr', pz(s.p)], ...K.ab('vertrag') ? [['Laufzeit', jahre(s.n2)]] : []])}${K.ab('vertrag') ? zeitleiste(s.n2) : ''}${silvester}</div>${notiz}`;
+    return haus + (kredit ? `<div class="panel eng"><h3>Angebot der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)], ['Laufzeit', jahre(s.n)], ['Höchstens im Jahr', eur(s.A)]])}${zeitleiste(s.n)}${silvester}</div>` : '') + notiz;
+  }
+  function plan(s) {
+    const q = K.frageJetzt(), offen = q && !K.geloest(K.schritt.was), id = q && q.id, ZIEL = { zinsen: [[0, 1]], tilgung: [[0, 2]], zeile: [[1, 1], [1, 2], [1, 4]], schluss: [[2, 3]], zinssumme: [] }, f1 = K.geloest(1), f2 = K.geloest(2), f3 = K.geloest(3), summe = s.wahl[3] === 1;
+    const da = (j, i) => j === 0 ? f1 || i === 0 || i === 3 : j === 1 ? f2 || (i === 0 && f1) || i === 3 : (summe ? f2 : f3) || (i === 0 && f2);
+    return Tilgungsplan.karte({ titel: `Tilgungsplan für ${s.laden.ding}`, unter: `Kredit ${eur(s.G)} · ${pz(s.pm)} Zinsen im Jahr · Zahlung zu Silvester`, zeilen: s.plan, da, ziel: offen ? ZIEL[id] : [], ...summe && f2 && K.ab(3) ? { summe: f3 ? P.cent(s.plan[0][1] + s.plan[1][1] + s.plan[2][1]) : null } : {} });
+  }
+  const rechts = s => (K.ab('kredit') ? Formelblatt.karte() : K.ab(1) ? plan(s) : '') + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab('kredit') ? 'z. B. 1,05^12' : 'z. B. 4000*0,05', { zeile: true })}</div>`;
+
+  const meldung = (was, s) => { const { laden } = s;
+    return was === 0 ? ['chefin', `${laden.person} hat genug vom Rampenlicht und macht ${laden.laden} auf. Aber der Traum kostet mehr, als auf dem Konto ist. Den Rest gibt es bei der Bank, und die will ihn zurück. Mit Zinsen, sonst wäre sie ja ein Freund.`]
+      : was === 'kredit' ? ['ralle', `Das ist doch leicht! ${jahre(s.n)} mal ${eur(s.A)}, das sind <b>${eur(s.bauch1)}</b>. So viel Kredit nimmst du auf. Was soll da schiefgehen?`]
+      : was === 4 ? ['bank', s.kredit === 'reicht' ? `Drin wären höchstens ${d0(s.K0)}, es fehlen aber nur ${eur(s.B)}. Das reicht also! Wir geben den Kredit über <b>${eur(s.B)}</b> zu ${pz(s.p)}. Weil er kleiner ist, darf er auch kürzer laufen.` : `Drin wären höchstens ${d0(s.K0)}, es fehlen aber ${eur(s.B)}. Das reicht nicht! Wir geben den Kredit über <b>${eur(s.B)}</b> zu ${pz(s.p)} trotzdem. Dafür muss er länger laufen.`]
+      : was === 'vertrag' ? ['ralle', `${jahre(s.n2)} stehen im Vertrag. Also teilst du den Kredit durch ${s.n2} und legst jedes Jahr die Zinsen vom ersten Jahr drauf. Ich würde <b>${eur(P.cent(s.bauch2))}</b> hinschreiben, dann sind alle zufrieden.`] : null; };
+
+  /* ================= Lauf: oben die Restschuld, darunter jede Zahlung geteilt in Zinsen und Tilgung. Rechts gehört mit jeder Tilgung mehr vom Laden dir. ================= */
+  const text = (x, t, X, Y, f = F.text, font = '14px system-ui', a = 'left') => { x.textAlign = a; x.fillStyle = f; x.font = font; x.fillText(t, X, Y); };
+  /* Verlauf bei Kredit K und Zahlung A über n Jahre: je Jahr Restschuld am Ende, Zinsen, Tilgung */
+  function verlauf(B, q, A, n) { const V = [{ r: B, z: 0, t: 0 }]; for (let j = 1, r = B; j <= n; j++) { const z = r * (q - 1), a = Math.min(A, r + z); r = r + z - a; if (r < .005) r = 0; V.push({ r, z: Math.min(z, a), t: Math.max(0, a - z) }); } return V; }
+  function lauf(s, e, { B, A, n, bericht, titel, warten }) {
+    const V = verlauf(B, s.q, A, n), max = Math.max(B, V[n].r), fertig = V.findIndex((v, j) => j && v.r < .001 * B), gut = e.stufe === 'gut';
+    return { zaehler: ['Jahr', 'Restschuld', 'Zinsen bisher', 'Getilgt'], warten, hoehe: 240, dauer: 6, titel, bericht, male(u, x, W, H) {
+      const t = n * anteil(u, .04, .92), j = Math.floor(t + 1e-9), aus = u >= 1, l = 8, r = W - 330, w = (r - l) / (n + 1), g1 = 138, h1 = 112, g2 = H - 24, h2 = 50;
+      x.clearRect(0, 0, W, H); text(x, 'Restschuld am Jahresende', l, 14, F.dim, '600 14px system-ui'); text(x, 'Zahlung im Jahr', l, g2 - h2 - 9, F.dim, '600 14px system-ui');
+      for (let i = 0; i <= n; i++) {
+        const X = l + i * w + w * .14, b = w * .72, q = i <= j ? 1 : i === j + 1 ? t - j : 0, v = V[i], h = h1 * .92 * v.r / max; text(x, String(i), X + b / 2, H - 7, i <= j ? F.text : F.dim, `${i <= j ? 600 : 400} 13px system-ui`, 'center');
+        if (i > j && !q) { x.fillStyle = 'rgba(200,230,240,.08)'; x.fillRect(X, g1 - 4, b, 4); continue; } x.globalAlpha = .25 + .75 * q;
+        x.fillStyle = aus && i === n && v.r > .001 * B ? F.loss : 'rgba(190,220,232,.62)'; x.fillRect(X, g1 - h, b, h); if (!h) { x.fillStyle = F.gain; x.fillRect(X, g1 - 3, b, 3); }
+        if (i) { const a = h2 * v.t / A, z = h2 * v.z / A; x.fillStyle = F.akzent; x.fillRect(X, g2 - a * q, b, a * q); x.fillStyle = ZINS; x.fillRect(X, g2 - (a + z) * q, b, z * q); } x.globalAlpha = 1;
+      }
+      x.fillStyle = 'rgba(200,230,240,.4)'; x.fillRect(l, g1, r - l, 1.5); x.fillRect(l, g2, r - l, 1.5);
+      const c = V[j], meins = Math.max(0, 1 - c.r / B), zi = V.slice(1, j + 1).reduce((a, v) => a + v.z, 0); ziel(x, W - 150, 132, 196, s.laden.key, meins);
+      text(x, meins >= .999 ? `Gehört ganz ${s.laden.person}!` : `Zu ${Math.floor(100 * meins)}${NB}% bezahlt`, W - 150, 157, meins >= .999 ? F.gain : F.text, '600 15px system-ui', 'center'); [['rgba(190,220,232,.62)', 'noch offen'], [ZINS, 'Zinsen für die Bank'], [F.akzent, 'Tilgung, senkt die Schulden']].forEach(([f, k], i) => { const y = 182 + i * 21; x.fillStyle = f; x.fillRect(W - 262, y - 11, 14, 12); text(x, k, W - 240, y, F.dim, '14px system-ui'); });
+      set('z1', `${j} von ${n}`); set('z2', d0(c.r), aus ? c.r < .001 * B ? 'gain' : 'loss' : ''); set('z3', d0(zi)); set('z4', aus && fertig > 0 && fertig < n ? `schon im ${fertig}.${NB}Jahr` : aus && gut ? 'alles' : d0(Math.max(0, B - c.r)), aus && gut ? 'gain' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const kredit = {
+    id: 'kredit', werte: (s, [x]) => P.werteKredit(s, x), lauf: (s, e) => lauf(s, e, { B: e.x, A: s.A, n: s.n, bericht: P.berichtKredit(s, e), titel: 'So liefe der Kredit', warten: 'Jahr für Jahr geht eine Zahlung an die Bank. Ist am Ende alles weg?' }),
+    stelle: s => ({ rede: ['bank', `Wir verlangen ${pz(s.p)} Zinsen, nach ${jahren(s.n)} soll alles abbezahlt sein. ${s.laden.person} kann jedes Jahr höchstens ${eur(s.A)} zahlen. Da ist nicht jeder Kredit möglich.`],
+      auftrag: 'Wie hoch darf der Kredit höchstens sein?', ziel: `Ziel: genau so viel, dass er nach ${s.n} Zahlungen von je ${eur(s.A)} abbezahlt ist.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > 100 * s.B ? 'So viel Geld hat die Bank nicht. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Höchster Kredit: ${eur(x)}`, beste: s => P.cent(s.K0), schlecht: s => s.bauch1,
+  };
+  const vertrag = {
+    id: 'vertrag', werte: (s, [x]) => P.werteVertrag(s, x), lauf: (s, e) => lauf(s, e, { B: s.B, A: e.x, n: s.n2, bericht: P.berichtVertrag(s, e), titel: 'So läuft der Vertrag', warten: 'Der Laden ist offen, die erste Zahlung auch. Wem gehört er am Ende?' }),
+    stelle: s => ({ rede: ['bank', `Hier ist der Vertrag: ${eur(s.B)} Kredit, ${pz(s.p)} Zinsen, ${jahre(s.n2)} Laufzeit. Eine Zeile ist noch leer. Danach darf jemand die Schere für das rote Band holen.`],
+      auftrag: 'Welche Zahlung im Jahr kommt in den Vertrag?', ziel: `Ziel: jedes Jahr derselbe Betrag, und nach ${jahren(s.n2)} ist genau alles abbezahlt.`, einheit: '€', knopf: 'Unterschreiben', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.B * s.q ? 'Damit wäre der ganze Kredit schon nach einem Jahr zurückgezahlt. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Vertrag: ${eur(x)} im Jahr`, beste: s => P.cent(s.soll), schlecht: s => P.cent(s.bauch2),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('eroeffnung'), logik: P, auswahl: P.LAEDEN, ablauf: [0, 1, 2, 3, kredit, 4, 5, 6, vertrag],
+    texte: {
+      teil: s => s.laden.name,
+      start: { titel: 'Welcher Laden macht auf?', text: 'Drei Leute, die früher auf dem Brett, im Ring oder auf der Bühne standen, wollen etwas Eigenes. Such dir einen Laden aus. Du rechnest nach, wie viel Kredit drin ist und was die Bank dafür jedes Jahr bekommt.', hilfe: 'Tilgungsplan, Formelblatt und Taschenrechner sind eingebaut.' },
+      tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
+    },
+    leute: LEUTE, neu: () => Formelblatt.neu('annuitaet', 'laufzeit'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male: Tilgungsplan.spiegel, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Tilgungsplan.aktionen }, meldung,
+    wertText: q => q.felder ? q.felder.map((f, i) => `${f} ${eur(q.soll[i], 2)}`).join(' · ') : q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
+    bilanz(s) {
+      const [a, b] = P.LAEDEN.filter(m => m !== s.laden);
+      return { titel: `Die Eröffnung, ${s.laden.name}`, name: s.laden.name, knopf: 'Anderen Laden wählen', saetze: [`${a.name} und ${b.name[0].toLowerCase() + b.name.slice(1)} brauchen andere Kredite. Und beim nächsten Mal kann das Geld reichen oder nicht.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.laden.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>

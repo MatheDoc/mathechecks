@@ -1,6 +1,6 @@
 # Kapitelplan Nachspielzeit (Finanzmathematik)
 
-Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut ist „Das Handgeld“ (`planspiele/nachspielzeit-1/`), vom Autor gesichtet. Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
+Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“, vom Autor gesichtet, und „Die Eröffnung“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -108,16 +108,16 @@ Bedingungen für die Ziehung:
 ## Werkzeuge
 
 - **Taschenrechner** aus dem Baustein, erweitert um `log` mit Basis (gebaut), weil die Plattform $\log_a(b)$ schreibt.
-- **Formelblatt** (gebaut für die Zinseszinsformel, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
+- **Formelblatt** (gebaut für Zinseszinsformel, Annuitätenformel und $A = T_1 \cdot q^n$, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
 - **Zeitstrahl** (neu, ab „Zwei Verträge“; „Das Handgeld“ kommt ohne aus): Zahlungen eintragen, Stichtag wählen. Die Zahl der Jahre trägt man selbst ein.
-- **Tilgungsplan** (neu, Stufe 3): nimmt nur Werte an, die man selbst gerechnet hat.
+- **Tilgungsplan** (gebaut, Stufe 3): zeigt nur Werte, die man selbst gerechnet hat; Aufbau ebenfalls dort.
 
 Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
 
 ## Reihenfolge
 
 1. **Das Handgeld** mit dem Spielrahmen (gebaut am 2026-12-26).
-2. **Die Eröffnung** als Prüfstein für den Tilgungsplan.
+2. **Die Eröffnung** als Prüfstein für den Tilgungsplan (gebaut am 2026-12-26).
 3. Die übrigen sieben Kapitel von vorn.
 
 ## Offen

@@ -84,7 +84,7 @@ const NachBilder = (() => {
   function laden(c, x, y, b, o = {}) {
     const h = b * .74, f = o.f || '#1c6a60', m = o.m || '#ffb067'; c.save(); c.translate(x, y); kasten(c, -b / 2, -h, b, h, 3); voll(c, lin(c, 0, -h, 0, 0, [0, f], [1, '#0d342f'])); c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1; for (let i = 1; i < 9; i++) { zug(c, [-b / 2, -h + i * h / 9], [b / 2, -h + i * h / 9]); c.globalAlpha = .4; c.stroke(); } c.globalAlpha = 1;
     kasten(c, -b * .44, -h * .92, b * .88, h * .19, 3); voll(c, '#06201c'); c.fillStyle = m; c.font = `800 ${h * .125}px Bahnschrift, "Arial Narrow", system-ui`; c.textAlign = 'center'; c.fillText(o.text || 'CAFÉ', 0, -h * .785);
-    kasten(c, -b * .44, -h * .52, b * .54, h * .42, 2); voll(c, lin(c, 0, -h * .52, 0, 0, [0, '#fff0cf'], [1, '#e9a75f'])); kasten(c, b * .17, -h * .52, b * .27, h * .52, 2); voll(c, '#fff0cf'); c.strokeStyle = '#06201c'; c.lineWidth = b * .013; c.stroke(); kreis(c, b * .39, -h * .25, b * .014); voll(c, '#06201c'); c.fillStyle = '#7a4a2a'; [[-.36, .2], [-.24, .26], [-.1, .17]].forEach(([X, q]) => { kasten(c, b * X, -h * .1 - h * q, b * .08, h * q, 2); c.fill(); });
+    kasten(c, -b * .44, -h * .52, b * .54, h * .42, 2); voll(c, lin(c, 0, -h * .52, 0, 0, [0, '#fff0cf'], [1, '#e9a75f'])); kasten(c, b * .17, -h * .52, b * .27, h * .52, 2); voll(c, '#fff0cf'); c.strokeStyle = '#06201c'; c.lineWidth = b * .013; c.stroke(); kreis(c, b * .39, -h * .25, b * .014); voll(c, '#06201c'); if (o.innen) o.innen(c, b, h); else { c.fillStyle = '#7a4a2a'; [[-.36, .2], [-.24, .26], [-.1, .17]].forEach(([X, q]) => { kasten(c, b * X, -h * .1 - h * q, b * .08, h * q, 2); c.fill(); }); }
     const n = 8, w = b * .96 / n; for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? '#f4fbf8' : m; c.beginPath(); c.moveTo(-b * .48 + i * w, -h * .66); c.lineTo(-b * .48 + (i + 1) * w, -h * .66); c.lineTo(-b * .48 + (i + 1) * w, -h * .53); c.arc(-b * .48 + (i + .5) * w, -h * .53, w / 2, 0, Math.PI); c.closePath(); c.fill(); } c.restore();
   }
   const strasseFest = speicher((c, W, H, y, h) => {
@@ -98,6 +98,17 @@ const NachBilder = (() => {
     dario(c, b) { const h = b * .62; flaeche(c, '#5a2f3a', -b / 2, -h, b, h); for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) flaeche(c, (i + j) % 2 ? '#6d3c48' : '#4b2630', -b / 2 + i * b / 12, -h + j * h * .12, b / 12, h * .12); flaeche(c, '#0b2622', -b * .46, -h * .22, b * .92, h * .22); c.fillStyle = '#9ff0de'; for (let i = 0; i < 15; i++) c.fillRect(-b * .41 + i * b * .057, -h * (.07 + .09 * wirr(i + 2)), b * .03, h * .022); [-.36, .36].forEach(q => { kasten(c, b * q - b * .07, -h * .56, b * .14, h * .33, 3); voll(c, '#06100f'); kreis(c, b * q, -h * .34, b * .048); voll(c, '#38564f'); kreis(c, b * q, -h * .48, b * .026); voll(c, '#38564f'); }); mikro(c, 0, -h * .22, h * .64); },
     leni(c, b) { const h = b * .62; flaeche(c, '#3b8fa0', -b / 2, -h, b, h * .62); flaeche(c, '#2f9a63', -b / 2, -h * .4, b, h * .4); c.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 4; i++) c.fillRect(-b / 2 + i * b / 4, -h * .4, b / 8, h * .4); flaeche(c, '#f4fbf8', -b * .48, -h * .82, b * .34, h * .46); flaeche(c, '#ffb067', -b * .5, -h * .9, b * .38, h * .1); flaeche(c, '#0d3b35', -b * .4, -h * .62, b * .07, h * .26); flaeche(c, '#7fd6e0', -b * .29, -h * .66, b * .1, h * .12); c.strokeStyle = '#fff'; c.lineWidth = b * .016; c.strokeRect(b * .06, -h * .62, b * .34, h * .34); c.lineWidth = 1; c.globalAlpha = .5; for (let i = 1; i < 8; i++) { zug(c, [b * (.06 + i * .0425), -h * .62], [b * (.06 + i * .0425), -h * .28]); c.stroke(); } for (let i = 1; i < 5; i++) { zug(c, [b * .06, -h * (.62 - i * .068)], [b * .4, -h * (.62 - i * .068)]); c.stroke(); } c.globalAlpha = 1; ball(c, b * .02, -h * .1, b * .06); },
   };
+  /* Läden der Stufe 3, Breite b, Boden y = 0, ebenso hoch wie die Zielbilder */
+  Object.assign(ZIEL, {
+    cafe(c, b) { laden(c, 0, 0, b * .83, { text: 'CAFÉ JUNA', f: '#2f7f86', m: '#ff9a7a' }); [-1, 1].forEach(s => { flaeche(c, '#7a4a2a', s * b * .47 - b * .03, -b * .05, b * .06, b * .05); kreis(c, s * b * .47, -b * .09, b * .05); voll(c, '#4fae7c'); }); },
+    fitness(c, b) {
+      laden(c, 0, 0, b * .83, { text: 'BOS FITNESS', f: '#3f5f94', m: '#7fd0ff', innen(c, b, h) { kasten(c, -b * .43, -h * .5, b * .52, h * .38, 1); voll(c, '#dff2ff'); c.lineCap = 'round'; c.strokeStyle = '#1d3350'; c.lineWidth = b * .018; zug(c, [-b * .4, -h * .14], [-b * .24, -h * .17], [-b * .22, -h * .38]); c.stroke(); c.strokeStyle = '#d9574a'; c.lineWidth = b * .026; zug(c, [-b * .32, -h * .37], [-b * .325, -h * .27], [-b * .29, -h * .18]); c.stroke(); zug(c, [-b * .325, -h * .27], [-b * .37, -h * .21]); c.stroke(); zug(c, [-b * .32, -h * .35], [-b * .275, -h * .31]); c.stroke(); kreis(c, -b * .315, -h * .435, b * .023); voll(c, '#d9574a'); c.fillStyle = '#1d3350'; c.fillRect(-b * .15, -h * .3, b * .19, h * .025); [-.15, .02].forEach(q => { kasten(c, b * q, -h * .36, b * .025, h * .145, 2); c.fill(); }); c.fillRect(-b * .12, -h * .15, b * .13, h * .03); } });
+      [-1, 1].forEach(s => { kasten(c, s * b * .47 - b * .025, -b * .16, b * .05, b * .16, 3); voll(c, '#243a5c'); }); },
+    hotel(c, b) {
+      const h = b * .62; kasten(c, -b * .4, -h * .84, b * .8, h * .84, 3); voll(c, lin(c, 0, -h, 0, 0, [0, '#c98a72'], [1, '#8a4f45'])); flaeche(c, '#f3e2d2', -b * .43, -h * .86, b * .86, h * .045); flaeche(c, '#12303a', -b * .24, -h * .99, b * .48, h * .13); c.fillStyle = '#ffd9a0'; c.font = `800 ${h * .092}px Bahnschrift, "Arial Narrow", system-ui`; c.textAlign = 'center'; c.fillText('HOTEL VIKTOR', 0, -h * .888);
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 7; i++) { const x = -b * .355 + i * b * .108; kasten(c, x, -h * (.765 - r * .165), b * .062, h * .105, 1); voll(c, wirr(r * 7 + i + 2) > .35 ? '#fff0cf' : '#3d5a66'); flaeche(c, '#f3e2d2', x - b * .006, -h * (.655 - r * .165), b * .074, h * .014); }
+      flaeche(c, '#f3e2d2', -b * .4, -h * .29, b * .8, h * .02); [-.3, .3].forEach(q => { kasten(c, b * q - b * .07, -h * .22, b * .14, h * .16, 2); voll(c, '#fff0cf'); }); kasten(c, -b * .07, -h * .22, b * .14, h * .22, 2); voll(c, '#fff0cf'); c.strokeStyle = '#12303a'; c.lineWidth = b * .01; zug(c, [0, -h * .22], [0, 0]); c.stroke(); c.fillStyle = '#d9574a'; zug(c, [-b * .13, -h * .21], [b * .13, -h * .21], [b * .1, -h * .3], [-b * .1, -h * .3]); c.fill(); flaeche(c, '#d9574a', -b * .05, -h * .02, b * .1, h * .02); },
+  });
   function ziel(c, x, y, b, key, u = 1) {
     const h = b * .62; c.save(); c.translate(x, y); c.save(); c.globalAlpha = .2; c.filter = 'grayscale(1)'; ZIEL[key](c, b); c.restore(); if (u > 0) { c.save(); c.beginPath(); c.rect(-b / 2 - 2, -h * Math.min(1, u), b + 4, h * Math.min(1, u) + 2); c.clip(); ZIEL[key](c, b); c.restore(); }
     c.strokeStyle = u >= 1 ? F.apricot : 'rgba(200,240,230,.5)'; c.lineWidth = 2; c.strokeRect(-b / 2, -h, b, h); if (u > 0 && u < 1) flaeche(c, F.apricot, -b / 2, -h * u - 1, b, 2); c.restore();
@@ -143,6 +154,18 @@ const NachBilder = (() => {
     c.restore();
   }
 
+  /* Auswahlkarten der Stufe 3: der Laden bei Tag */
+  function geschaeft(c, W, H, key) { c.save(); tag(c, W, H); c.fillStyle = 'rgba(255,255,255,.5)'; [[.1, 34, 16], [.16, 28, 21], [.22, 35, 14], [.82, 44, 14], [.88, 37, 20], [.94, 45, 13]].forEach(([q, y, r]) => { kreis(c, W * q, y, r); c.fill(); }); c.save(); c.translate(W / 2, H - 14); ZIEL[key](c, (H - 24) / .64); c.restore(); c.restore(); }
+  /* Kulisse während der Kapitel der Stufe 3: die Straße vor dem Laden am Vormittag, unten fährt der Lieferroller vorbei */
+  const eckeFest = speicher((c, W, H) => {
+    c.fillStyle = lin(c, 0, 0, 0, H, [0, '#2d7f95'], [.6, '#7cbfc6'], [1, '#cfe6dc']); c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,255,255,.28)'; for (let i = 0; i < 5; i++) { const x = W * (.1 + .21 * i), y = 34 + 40 * wirr(i + 21); c.beginPath(); [[-26, 6, 15], [0, 0, 22], [28, 7, 14]].forEach(([X, Y, r]) => { c.moveTo(x + X + r, y + Y); c.arc(x + X, y + Y, r, 0, TAU); }); c.fill(); } const G = H - 58;
+    for (let i = 0, X = -30; X < W; i++) { const b = 120 + 70 * wirr(i + 4), h = (H - 60) * (.5 + .34 * wirr(i + 9)); flaeche(c, ['#4f8f97', '#6aa3a0', '#3f7f8d', '#86aea6'][i % 4], X, G - h, b, h); flaeche(c, 'rgba(255,255,255,.35)', X, G - h, b, 5); for (let u = 0; u * 34 < b - 40; u++) for (let v = 0; v * 46 < h - 80; v++) { flaeche(c, 'rgba(235,248,248,.5)', X + 18 + u * 34, G - h + 22 + v * 46, 20, 29); flaeche(c, 'rgba(30,80,95,.55)', X + 20 + u * 34, G - h + 24 + v * 46, 16, 25); } X += b + 2; }
+    flaeche(c, '#a9c2bd', 0, G, W, 14); flaeche(c, '#2b4951', 0, G + 14, W, H - G); c.fillStyle = 'rgba(255,255,255,.5)'; for (let X = 10; X < W; X += 70) c.fillRect(X, H - 8, 36, 3); c.fillStyle = 'rgba(8,34,44,.38)'; c.fillRect(0, 0, W, H); c.fillStyle = lin(c, 0, 0, 0, 70, [0, 'rgba(5,24,32,.8)'], [1, 'rgba(5,24,32,0)']); c.fillRect(0, 0, W, 70);
+  });
+  function roller(c, x, y) { c.save(); c.translate(x, y); c.strokeStyle = '#0d2730'; c.lineWidth = 3.5; [-17, 17].forEach(X => { kreis(c, X, -7, 6); c.stroke(); }); c.lineCap = 'round'; c.strokeStyle = '#e8f6f8'; c.lineWidth = 5; zug(c, [-17, -13], [3, -13], [14, -13], [18, -31]); c.stroke(); kasten(c, -29, -36, 22, 20, 2); voll(c, F.apricot); c.strokeStyle = '#1f4f7a'; c.lineWidth = 7; zug(c, [-2, -20], [0, -34]); c.stroke(); c.lineWidth = 4; zug(c, [0, -32], [15, -30]); c.stroke(); kreis(c, 1, -42, 6); voll(c, '#d9574a'); c.restore(); }
+  const SPRUCH3 = 'HEUTE KEINE AUTOGRAMME   +++   ERST DIE ZINSEN, DANN DIE TILGUNG   +++   NEU ERÖFFNET   +++   ';
+  function ecke(c, W, H, t) { eckeFest(c, W, H); roller(c, (t * 70) % (W + 500) - 60, H - 22); bande(c, 0, H - 18, W, 18, SPRUCH3, t); }
+
   /* ================= Leute ================= */
   const LEUTE = {
     chefin: { haut: '#d9a57c', haar: '#e6e2dc', kleid: '#0f5f58', weich: true, alt: true, frisur: 'bob', tracht: 'blazer', schmuck: 'ohrringe', augen: '#4d6f66' },
@@ -153,6 +176,9 @@ const NachBilder = (() => {
     ralle: { haut: '#e3a881', haar: '#4a3426', kleid: '#c9652e', gesicht: 'rund', alt: true, frisur: 'kranz', bart: 'schnurr', tracht: 'hemd' },
     praktikantin: { haut: '#6f452e', haar: '#1a1210', kleid: '#e6b04a', weich: true, frisur: 'locken', brille: '#e8503f', tracht: 'bluse' },
     mutter: { haut: '#ddab84', haar: '#7a3f2c', kleid: '#6f5a94', weich: true, alt: true, frisur: 'welle', tracht: 'bluse', schmuck: 'perlen' },
+    juna: { haut: '#c98f68', haar: '#2f7f86', kleid: '#ff9a7a', weich: true, frisur: 'bob', tracht: 'latz', schmuck: 'ohrringe', augen: '#3f6b55' },
+    bo: { haut: '#6b4530', haar: '#15100d', kleid: '#3f5f94', gesicht: 'kantig', frisur: 'kurz', bart: 'voll', tracht: 'pulli' },
+    viktor: { haut: '#e6b795', haar: '#a7a39c', kleid: '#2b2f3a', gesicht: 'kantig', alt: true, frisur: 'lang', bart: 'stoppeln', tracht: 'blazer', augen: '#4f7f94' },
   };
-  return { FARBEN: F, LEUTE, zimmer, anpfiff, abpfiff, strasse, bande, karte, auftritt, ziel, led };
+  return { FARBEN: F, LEUTE, ecke, geschaeft, zimmer, anpfiff, abpfiff, strasse, bande, karte, auftritt, ziel, led };
 })();

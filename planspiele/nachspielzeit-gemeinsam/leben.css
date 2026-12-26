@@ -1,0 +1,20 @@
+/* Farben der Stufe „Das zweite Leben“ (Straße am Vormittag), nach nachspielzeit.css laden, und der Tilgungsplan (tilgungsplan.js) */
+:root { --bg: #0b2a36; --panel: rgba(10,40,52,.96); --panel-hi: #17505f; --border: rgba(170,220,235,.24); --tief: #061e28;
+  --text: #f4fafc; --body: #d3e4ea; --dim: #9dbdc8; --gain: #7ee0a0; --loss: #ff8a94; --akzent: #7fd0ff;
+  --rand: rgba(180,225,240,.4); --kopf: #2a6f82; --blase: #f3f9fb; --blase-text: #0d2630; --blase-wer: #0f6783; }
+.btn { color: #06222e; } .btn.ghost { color: var(--text); }
+a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(127,208,255,.6); }
+.zeit .st { background: rgba(127,208,255,.3); } .zeit .pt { background: #7fd0ff; } .zeit .strich { position: absolute; top: 22px; width: 2px; height: 9px; margin-left: -1px; background: var(--dim); }
+/* Platz für Millionen mit Cent */
+input.gross { width: 152px; font-size: 20px; } .ferg { font-size: 14px; white-space: nowrap; } .faus { gap: 6px; }
+/* drei Beträge mit Cent nebeneinander */
+.felder input.gross { width: 116px; font-size: 18px; padding: 8px 9px; }
+/* Mit Tilgungsplan ist die rechte Spalte breiter */
+.buero:has(.tplan) { grid-template-columns: minmax(0, .78fr) minmax(0, 1.3fr) minmax(0, 1.5fr); }
+
+.buero:has(.tplan) .rede { font-size: 18px; padding-block: 11px; }
+.tplan > .small { margin-top: 3px; } .tplan table { margin: 7px 0; font-size: 14.5px; } .tplan th { font-size: 13px; line-height: 1.25; font-weight: 600; color: var(--dim); text-align: right; vertical-align: bottom; padding: 0 4px 5px; border-bottom: 1px solid var(--border); hyphens: manual; } .tplan th:first-child, .tplan td:first-child { text-align: left; padding-left: 2px; }
+.tplan td { text-align: right; white-space: nowrap; padding: 2px 1px; height: 38px; vertical-align: middle; color: var(--text); font-variant-numeric: tabular-nums; } .tplan td .dim { padding-right: 5px; }
+.tplan td button { background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 3px; min-height: 32px; font-variant-numeric: tabular-nums; } .tplan td button:hover { border-color: var(--akzent); background: var(--panel-hi); }
+.tplan .tpein { display: inline-block; min-width: 48px; padding: 4px 4px; border-radius: 6px; border: 1.5px dashed var(--akzent); color: var(--akzent); font-weight: 700; } .tplan .tpein.voll { border-style: solid; background: var(--tief); }
+.tplan .su td { border-bottom: 0; } .tplan .su td:first-child { color: var(--dim); }

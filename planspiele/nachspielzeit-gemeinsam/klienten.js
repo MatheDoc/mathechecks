@@ -12,8 +12,14 @@ const Klienten = (() => {
     { key: 'leni', name: 'Leni', unter: 'Fußballerin · rund 700 000 € Handgeld'.replace('700 000 €', `700${NB}000${NB}€`), text: 'Trifft aus jeder Lage. Die Knie halten so etwas nicht ewig aus.',
       von: 'Der neue Verein', geld: 'Handgeld', ziel: 'eine eigene Fußballschule', wunsch: 'Der Sportwagen' },
   ];
+  /* wer: Name im Gespräch; laden, der: „eröffnet ein Café“, „das Café“; ding: was dort schon auf Kredit steht („für die Siebträgermaschine“) */
+  const euro = t => t.replace(/ (?=\d{3}|€)/g, NB), LEBEN = [
+    { key: 'cafe', name: 'Das Café', unter: euro('Juna, früher Skaterin · Kredit rund 60 000 €'), text: 'Hat sich beim Skaten fast alles einmal gebrochen. Jetzt soll höchstens noch Geschirr zu Bruch gehen.', wer: 'juna', person: 'Juna', laden: 'ein Café', der: 'das Café', ding: 'die Siebträgermaschine' },
+    { key: 'fitness', name: 'Das Fitnessstudio', unter: euro('Bo, früher Boxer · Kredit rund 300 000 €'), text: 'Zwölf Runden waren nie ein Problem. Ein Kredit hat ein paar Runden mehr.', wer: 'bo', person: 'Bo', laden: 'ein Fitnessstudio', der: 'das Fitnessstudio', ding: 'die Laufbänder' },
+    { key: 'hotel', name: 'Das Hotel', unter: euro('Viktor, früher Rockstar · Kredit rund 3 000 000 €'), text: 'Hat auf Tour so manches Hotelzimmer zerlegt. Jetzt kauft er lieber gleich das ganze Haus.', wer: 'viktor', person: 'Viktor', laden: 'ein Hotel', der: 'das Hotel', ding: 'den Aufzug' },
+  ];
   const jahre = n => `${zahl(n)}${NB}${n === 1 ? 'Jahr' : 'Jahre'}`, jahren = n => `${zahl(n)}${NB}${n === 1 ? 'Jahr' : 'Jahren'}`;
   /* p in Prozent (3.25): im Text und als Zinsfaktor in Formeln */
   const kurz = (x, n) => { const t = zahl(x, n); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; }, pz = p => kurz(p, 2) + NB + '%', fak = p => +(1 + p / 100).toFixed(10), qt = p => tz(fak(p));
-  return { ANPFIFF, jahre, jahren, pz, fak, qt, kurz };
+  return { ANPFIFF, LEBEN, jahre, jahren, pz, fak, qt, kurz };
 })();

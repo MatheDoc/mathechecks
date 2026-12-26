@@ -7,7 +7,8 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | Anpfiff | Das Handgeld (`handgeld/`) | gebaut am 2026-12-26, vom Autor gesichtet und überarbeitet am selben Tag |
 | | Zwei Verträge (`vertraege`) | angekündigt |
 | Abpfiff | Solange es läuft (`laeuft`), Rente mit 34 (`rente34`), Das muss reichen (`reichen`) | angekündigt |
-| Das zweite Leben | Die Eröffnung (`eroeffnung`), Kaffeeflecken (`kaffee`), Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
+| Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
+| | Kaffeeflecken (`kaffee`), Verlängerung (`verlaengerung`), Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
 
 - `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal, Kapitelliste und Lernbereiche nachziehen.
 - `index.html`: Startseite. Oben die Arena bei Nacht, darunter die leere Tribüne am Morgen, zuletzt die Straße mit den Läden, dazwischen LED-Banden mit Laufschrift. Keine Lichterketten oder Marktstände, das ist die Bude.
@@ -16,11 +17,13 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 
 | Datei | Inhalt |
 |---|---|
-| `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Schreibweisen für Jahre, Prozent, Zinsfaktoren. Ohne Browser nutzbar. |
+| `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Café, Fitnessstudio und Hotel (`LEBEN`), Schreibweisen für Jahre, Prozent, Zinsfaktoren. Ohne Browser nutzbar. |
 | `formelblatt.js` | `Formelblatt`: Formeln am Bildschirm umstellen und auswerten. `tu`, `frei` und `wert` sind ohne Browser nutzbar. |
+| `tilgungsplan.js` | `Tilgungsplan`: Plan mit Lücken, siehe unten |
+| `leben.css` | Farben der Stufe „Das zweite Leben“ und Aussehen des Tilgungsplans, nach `nachspielzeit.css` laden |
 | `pruefe_formelblatt.js` | Prüfung des Formelblatts (Deno) |
 | `bilder.js` | `NachBilder`: Kulissen der drei Stufen, Kartenbilder aller neun Kapitel, LED-Schrift, Zielbilder, Personen (`LEUTE`) |
-| `nachspielzeit.css` | Farben der Stufe Anpfiff, Aussehen des Formelblatts. Die anderen Stufen brauchen eigene Farben, nach dieser Datei geladen. |
+| `nachspielzeit.css` | Farben der Stufe Anpfiff, Aussehen des Formelblatts. Abpfiff braucht noch eigene Farben, nach dieser Datei geladen. |
 
 ### Formelblatt
 
@@ -31,4 +34,13 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - Steht eine Größe allein, merkt sich das Blatt diese Fassung für die Partie (Knopf oben rechts). Umgestellt wird also je Größe nur einmal.
 - Zum Rechnen trägt man alle übrigen Werte ein, auch kurze Terme (`1+3/100`). Das Ergebnis übernimmt man mit „→ Antwort“ oder „→ Rechner“, dort an der Schreibstelle zum Weiterrechnen.
 - Beim Schüler bleiben: gegebene und gesuchte Größen, der richtige Zinsfaktor, die Wahl der Schritte. Das Umformen von Hand üben Training und Test.
-- Einbinden: `Formelblatt.karte()` in `rechts`, dazu `rechner: Formelblatt.rechner`, `aktionen: Formelblatt.aktionen` und `neu: () => Formelblatt.neu('zinseszins')`. Weitere Formeln (Renten, Tilgung) kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.
+- Einbinden: `Formelblatt.karte()` in `rechts`, dazu `rechner: Formelblatt.rechner`, `aktionen: Formelblatt.aktionen` und `neu: () => Formelblatt.neu('zinseszins')`.
+- Mehrere Formeln: `Formelblatt.neu('annuitaet', 'laufzeit')` zeigt oben einen Umschalter („mit $K_0$“, „mit $T_1$“). Welche passt, sagt das Blatt nicht. `loesbar` nennt die Größen, nach denen sich eine Formel hier umstellen lässt; die Annuitätenformel führt zu $A$ und $K_0$, nach $n$ geht es über $A = T_1 \cdot q^n$.
+- Weitere Formeln (Renten) kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.
+
+### Tilgungsplan
+
+- `Tilgungsplan.karte({ titel, unter, zeilen, da, ziel, summe })`: Spalten wie im Skript (Restschuld am Jahresanfang, Zinsen, Tilgung, Zahlung, Restschuld am Jahresende), jede Zelle auf Cent gerundet.
+- Er trägt nur ein, was schon herausgefunden wurde (`da`), der Rest bleibt „?“. Die gefragten Zellen (`ziel`) sind umrahmt; was man in die Antwortfelder tippt, steht gleichzeitig dort.
+- Bekannte Werte antippen setzt sie in den Taschenrechner. Geht mit Maus und Finger.
+- Einbinden: `male: Tilgungsplan.spiegel` und `aktionen: { …, ...Tilgungsplan.aktionen }`.
