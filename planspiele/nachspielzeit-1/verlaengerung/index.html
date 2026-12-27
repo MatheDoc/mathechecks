@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit: Verlängerung</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/leben.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
+<script src="../../nachspielzeit-gemeinsam/lauf.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Verlaengerung, { zahl, eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { LEUTE, ecke, geschaeft, ziel } = NachBilder, F = K.farben(), { text, strecke, legende } = NachLauf, d0 = x => eur(Math.round(x), 0), ZINS = '#ffb08a', REST = 'rgba(190,220,232,.62)';
+
+  /* ================= Links der Kredit, wie er gerade steht; rechts Formelblatt und Taschenrechner ================= */
+  const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, vorher = t => `<span class="small dim">vorher ${t}</span> `;
+  /* Zeitleiste über die ganze Laufzeit: ein Strich je Zahlung, hervorgehoben ist heute, das Ende der Zinsbindung */
+  const zeitleiste = (k, n) => `<div class="zeit" role="img" aria-label="Zeitleiste: Kreditbeginn, heute nach ${jahren(k)} endet die Zinsbindung, geplantes Ende nach ${jahren(n)}"><span class="st" style="left:0;width:100%"></span><span class="zs" style="left:${Math.max(26, Math.min(74, 100 * k / n))}%"><b>heute</b>, nach ${jahren(k)}</span>${Array.from({ length: n - 1 }, (_, i) => i + 1 === k ? '' : `<span class="strich" style="left:${100 * (i + 1) / n}%"></span>`).join('')}<span class="pt jetzt" style="left:${100 * k / n}%"></span><span class="na li">Beginn<br>Jahr 0</span><span class="na re">geplantes Ende<br>Jahr ${n}</span></div>`;
+  const silvester = '<p class="small dim" style="margin-top:4px">Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p>';
+  function links(s) {
+    const zwei = K.ab(4), neu = K.ab(3), { laden } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    const L = zwei ? [['Heute noch offen', eur(s.R)], ['Zinssatz im Jahr', pz(s.p2)], ['Annuität bleibt', eur(s.A)], [`Für ${jahre(s.m)} nötig`, eur(P.cent(s.A2))]]
+      : neu ? [['Heute noch offen', eur(s.R)], ['Zinssatz im Jahr', vorher(pz(s.p)) + pz(s.p2)], ['Annuität bisher', eur(s.A)]] : [['Kredit am Anfang', eur(s.K0)], ['Zinssatz bis heute', pz(s.p)], ['Annuität', eur(s.A)], ['Laufzeit', jahre(s.n)]];
+    return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl(L)}${zeitleiste(s.k, s.n)}${silvester}</div>${notiz}`;
+  }
+  const rechts = () => `${Formelblatt.karte()}<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,05^12', { zeile: true, antwort: true })}</div>`;
+
+  const meldung = (was, s) => { const { laden, hoeher, k, m } = s, wn = laden.person;
+    return was === 0 ? ['chefin', `${laden.name} läuft seit ${jahren(k)}, und genauso lange war der Zinssatz fest. Das heißt Zinsbindung, und die endet heute. Gleich kommt die Bank mit einem neuen Zinssatz. Vorher sehen wir nach, wie der Kredit steht.`]
+      : was === 3 ? ['bank', `Seit damals sind die Zinsen ${hoeher ? 'gestiegen' : 'gefallen'}. Ab heute verlangen wir ${pz(s.p2)} im Jahr statt ${pz(s.p)}. Das gilt nur für das, was noch offen ist, also für ${eur(s.R)}.`]
+      : was === 'annuitaet' ? ['chefin', `Am Ende soll sich nichts ändern: In ${jahren(m)} ist alles abbezahlt, so war es geplant. Offen sind noch ${eur(s.R)}, und dafür gelten jetzt ${pz(s.p2)}. Wie viel muss ${wn} dann jedes Jahr zahlen?`]
+      : was === 4 ? [laden.wer, hoeher ? `${eur(P.cent(s.A2))} im Jahr wären also nötig. So viel wirft der Laden nicht ab! ${eur(s.A)} wie bisher sind drin, mehr nicht.<p style="margin-top:8px">Ich will deshalb bei der alten Annuität bleiben. Dann dauert es eben länger.</p>`
+        : `${eur(P.cent(s.A2))} im Jahr würden also reichen. Aber die ${eur(s.A)} habe ich bisher auch jedes Jahr geschafft!<p style="margin-top:8px">Ich will deshalb bei der alten Annuität bleiben. Dann bin ich früher fertig.</p>`]
+      : was === 'ende' ? ['bank', `Dann schreibe ich in den Vertrag: ${eur(s.R)} sind offen, der Zinssatz ist ${pz(s.p2)}, und ${wn} zahlt weiter ${eur(s.A)} im Jahr. Eine Zeile fehlt noch: Nach wie vielen Jahren ist alles abbezahlt?`] : null; };
+
+  /* ================= Lauf: oben die Restschuld, darunter jede Zahlung geteilt in Zinsen und Tilgung ================= */
+  /* je Jahr Restschuld am Ende, Zinsen, Tilgung */
+  function verlauf(B, q, A, n) { const V = [{ r: B, z: 0, t: 0 }]; for (let j = 1, r = B; j <= n; j++) { const z = r * (q - 1), a = Math.min(A, r + z); r = r + z - a; if (r < .005) r = 0; V.push({ r, z: Math.min(z, a), t: Math.max(0, a - z) }); } return V; }
+  /* marken: [Jahre, Text, Farbe, Zeile] als senkrechte Striche; alt: blasse Linie auf der Höhe der bisherigen Annuität */
+  function lauf(s, e, { A, n, alt, marken, ok, bericht, titel, warten }) {
+    const B = s.R, V = verlauf(B, s.q2, A, n), max = Math.max(B, V[n].r), oben = Math.max(A, alt || 0), fertig = V.findIndex((v, j) => j && v.r < .001 * B);
+    return { zaehler: ['Jahr ab heute', 'Restschuld', 'Zinsen ab heute', 'Getilgt ab heute'], warten, hoehe: 240, dauer: 6, titel, bericht, male(u, x, W, H) {
+      const t = n * anteil(u, .04, .92), j = Math.floor(t + 1e-9), aus = u >= 1, l = 8, r = W - 330, w = (r - l) / (n + 1), g1 = 142, h1 = marken ? 86 : 112, g2 = H - 24, h2 = 46;
+      x.clearRect(0, 0, W, H); text(x, 'Restschuld am Jahresende', l, 14, F.dim, '600 14px system-ui'); text(x, 'Annuität', l, g2 - h2 - 9, F.dim, '600 14px system-ui');
+      for (let i = 0; i <= n; i++) {
+        const X = l + i * w + w * .14, b = w * .72, q = i <= j ? 1 : i === j + 1 ? t - j : 0, v = V[i], h = h1 * .92 * v.r / max; text(x, i ? String(i) : n > 16 ? '0' : 'heute', X + b / 2, H - 7, i <= j ? F.text : F.dim, `${i <= j ? 600 : 400} 13px system-ui`, 'center');
+        if (i > j && !q) { x.fillStyle = 'rgba(200,230,240,.08)'; x.fillRect(X, g1 - 4, b, 4); continue; } x.globalAlpha = .25 + .75 * q;
+        x.fillStyle = aus && !marken && i === n && v.r > .002 * B ? F.loss : REST; x.fillRect(X, g1 - h, b, h); if (v.r < .001 * B) { x.fillStyle = F.gain; x.fillRect(X, g1 - 3, b, 3); }
+        if (i) { const a = h2 * v.t / oben, z = h2 * v.z / oben; x.fillStyle = F.akzent; x.fillRect(X, g2 - a * q, b, a * q); x.fillStyle = ZINS; x.fillRect(X, g2 - (a + z) * q, b, z * q); } x.globalAlpha = 1;
+      }
+      strecke(x, l, g1, r, g1, 'rgba(200,230,240,.4)', 1.5); strecke(x, l, g2, r, g2, 'rgba(200,230,240,.4)', 1.5);
+      if (alt) { const y = g2 - h2 * alt / oben; strecke(x, l + w, y, r, y, F.text, 1.5, [5, 5]); }
+      /* Jahr v liegt am rechten Rand seiner Säule: Dort wird gezahlt */
+      if (marken) marken(aus).forEach(([v, k, f, zeile]) => { const X = Math.min(r, l + (v + .86) * w), y = 14 + 18 * zeile; x.font = '600 14px system-ui'; const re = X + 8 + x.measureText(k).width > r + 40; strecke(x, X, y - 11, X, g1, f, 2, [6, 5]); text(x, k, X + (re ? -7 : 7), y, f, '600 14px system-ui', re ? 'right' : 'left'); });
+      const c = V[j], zi = V.slice(1, j + 1).reduce((a, v) => a + v.z, 0), meins = Math.max(0, 1 - c.r / s.K0), ganz = c.r < .001 * B; ziel(x, W - 86, 112, 150, s.laden.key, ganz ? 1 : meins);
+      text(x, ganz ? `Gehört ganz ${s.laden.person}!` : `Zu ${Math.floor(100 * meins)}${NB}% bezahlt`, W - 86, 136, ganz ? F.gain : F.text, '600 14px system-ui', 'center');
+      legende(x, W - 262, 164, [[REST, 'noch offen'], [ZINS, 'Zinsen für die Bank'], [F.akzent, 'Tilgung, senkt die Schulden'], ...alt ? [[F.text, 'Annuität bisher', true]] : []]);
+      set('z1', `${j} von ${n}`); set('z2', d0(c.r), aus && ok ? c.r < .002 * B ? 'gain' : 'loss' : ''); set('z3', d0(zi)); set('z4', aus && ok && fertig > 0 && fertig < n ? `alles, schon im ${fertig}.${NB}Jahr` : d0(B - c.r));
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const annuitaet = {
+    id: 'annuitaet', werte: (s, [x]) => P.werteAnnuitaet(s, x), lauf: (s, e) => lauf(s, e, { A: e.x, n: s.m, alt: s.A, ok: true, bericht: P.berichtAnnuitaet(s, e), titel: 'So ginge es weiter', warten: 'Neuer Zinssatz, neue Annuität. Ist zum geplanten Ende alles weg?' }),
+    stelle: s => ({ rede: ['ralle', `Das ist ein Dreisatz! Bei ${pz(s.p)} waren es ${eur(s.A)}. Geteilt durch ${kurz(s.p, 2)}, mal ${kurz(s.p2, 2)}, das macht bei ${pz(s.p2)} genau ${eur(P.cent(s.rat1))} im Jahr.`],
+      auftrag: 'Welche neue Annuität kommt in den Vertrag?', ziel: `Ziel: jedes Jahr dieselbe Zahlung, und in ${jahren(s.m)} ist genau alles abbezahlt.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.R * s.q2 ? 'Damit wäre der ganze Rest schon nach einem Jahr zurückgezahlt. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Neue Annuität: ${eur(x)}`, beste: s => P.cent(s.A2), schlecht: s => P.cent(s.rat1),
+  };
+  const ende = {
+    id: 'ende', werte: (s, [x]) => P.werteEnde(s, x),
+    lauf: (s, e) => { const n = Math.ceil(Math.max(s.N, s.m, Math.min(e.x, s.N + 5))), gut = e.stufe === 'gut'; return lauf(s, e, { A: s.A, n, bericht: P.berichtEnde(s, e), titel: 'So läuft es weiter', warten: 'Die Annuität bleibt, der Zinssatz ist neu. Wann ist die letzte Zahlung dran?',
+      marken: aus => [[s.m, 'altes Ende', F.dim, 1], [Math.min(e.x, n), 'deine Antwort', aus ? gut ? F.gain : F.loss : F.text, 2]] }); },
+    stelle: s => ({ rede: ['ralle', `Die Zeile fülle ich aus! ${eur(s.R)} sind offen, jedes Jahr gehen ${eur(s.A)} weg. Geteilt macht das ${zahl(s.rat2, 1)}. Nach ${zahl(s.rat2, 1)}${NB}Jahren ist Schluss.`],
+      auftrag: 'Nach wie vielen Jahren ist der Kredit abbezahlt?', ziel: 'Ziel: die Zeit ab heute, auf eine Nachkommastelle genau.', einheit: 'Jahre', knopf: 'Eintragen', leer: 'Trage eine Anzahl Jahre ein.' }),
+    pruefe: (s, [x]) => x <= 0 ? 'Trage eine Zahl über 0 ein.' : x > 100 ? 'So lange läuft kein Kredit. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Abbezahlt nach ${x === 1 ? jahren(1) : `${kurz(x, 2)}${NB}Jahren`}`, beste: s => Math.round(s.N * 10) / 10, schlecht: s => Math.round(s.rat2 * 10) / 10,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('verlaengerung'), logik: P, auswahl: P.LAEDEN, ablauf: [0, 1, 2, 3, annuitaet, 4, 5, 6, ende],
+    texte: {
+      teil: s => s.laden.name,
+      start: { titel: 'Wer geht in die Verlängerung?', text: 'Der Laden läuft, aber die Bank hat den Zinssatz nur für ein paar Jahre versprochen. Die sind jetzt um. Such dir einen Laden aus und rechne nach, wie es mit dem Kredit weitergeht.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
+      tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
+    },
+    blaettern: true, leute: LEUTE, neu: () => Formelblatt.neu('annuitaet', 'laufzeit', 'restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: Formelblatt.aktionen, meldung,
+    wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
+    bilanz(s) {
+      const [a, b] = P.LAEDEN.filter(m => m !== s.laden);
+      return { titel: `Verlängerung, ${s.laden.name}`, name: s.laden.name, knopf: 'Anderen Laden wählen', saetze: [`${a.name} und ${b.name[0].toLowerCase() + b.name.slice(1)} haben auch eine Zinsbindung. Und beim nächsten Mal kann der Zinssatz ${s.hoeher ? 'fallen' : 'steigen'}.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.laden.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>

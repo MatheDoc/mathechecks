@@ -1,6 +1,6 @@
 # Kapitelplan Nachspielzeit (Finanzmathematik)
 
-Stand 2026-12-26. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, sowie „Die Eröffnung“, „Solange es läuft“, „Rente mit 34“, „Das muss reichen“ und „Kaffeeflecken“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
+Stand 2026-12-27. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, „Die Eröffnung“, gesichtet und überarbeitet, sowie „Solange es läuft“, „Rente mit 34“, „Das muss reichen“, „Kaffeeflecken“ und „Verlängerung“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -41,7 +41,7 @@ Die Zahl der Kapitel folgt dem Stoffumfang (Autor, 2026-12-26: Rente und Tilgung
 | | Das muss reichen | Jedes Jahr wird ein fester Betrag entnommen: Welches Restguthaben sagst du für das Ende zu (Kapitalabbau)? | Ein Trainervertrag, jetzt wird eingezahlt statt entnommen → Welches Guthaben sagst du zu (Kapitalaufbau)? | RR 04, 05 |
 | Das zweite Leben | Die Eröffnung | Diese Jahreszahlung ist drin: Welchen Kredit nimmst du höchstens auf? | Der Kredit steht fest, die Bank legt den Vertrag vor → Welche Jahreszahlung unterschreibst du? | TR 01, 02, 04 |
 | | Kaffeeflecken | Der Tilgungsplan ist halb unlesbar: Welche Restschuld meldest du dem Steuerbüro? | Jemand will den Laden in einigen Jahren kaufen → Welche Ablösesumme nennst du? | TR 05, 01, 03 |
-| | Verlängerung | Die Zinsbindung endet: Welche neue Jahreszahlung hält das Vertragsende? | Die alte Jahreszahlung soll bleiben → Im wievielten Jahr ist der Laden abbezahlt? | TR 06, 02 |
+| | Verlängerung | Die Zinsbindung endet: Welche neue Jahreszahlung hält das Vertragsende? | Die alte Jahreszahlung soll bleiben → Nach wie vielen Jahren ist der Laden abbezahlt? | TR 06, 02 |
 | | Gute Jahre, schlechte Jahre | Ein sehr gutes Jahr, Sondertilgung → Wie viel ist ab jetzt zu zahlen? | Ein schlechtes Jahr, Tilgungspause → Wie viel ist danach zu zahlen? | TR 07, 03 |
 
 Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage des Spiels: Wie hoch ist die letzte Zahlung auf den Cent (Rundungsdifferenz, TR 03)?
@@ -87,8 +87,8 @@ So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt sein
 | Jahreszahlung | 300 000 € bei 5 % über 15 Jahre: 28 902,69 € | Kredit durch 15 plus erste Zinsen: 35 000 € |
 | Restschuld im Plan | zwei verdeckte Zeilen ergänzt, nach 5 Jahren: 223 178,86 € | jedes Jahr ein Fünfzehntel getilgt: 200 000 € |
 | Ablösesumme | Restschuld nach 10 Jahren: 125 133,46 € | 5 offene Raten: 144 513,45 € |
-| Zinsbindung | 223 178,86 € über 10 Jahre bei 3,5 %: 26 835,33 € | „bleibt bei 28 902,69 €“ |
-| Abbezahlt | 28 902,69 € weiterzahlen: 9,16 Jahre, also im 10. Jahr | 223 178,86 : 28 902,69 = 7,7, also im 8. Jahr |
+| Zinsbindung | 223 178,86 € über 10 Jahre bei 3,5 %: 26 835,33 € | Dreisatz mit den Zinssätzen: 20 231,88 € |
+| Abbezahlt | 28 902,69 € weiterzahlen: 9,16 Jahre | 223 178,86 : 28 902,69 = 7,7 Jahre |
 | Sehr gutes Jahr | nach weiteren 3 Jahren 164 085,82 €, davon 40 000 € getilgt, 7 Jahre: 20 293,55 € | 40 000 : 7 weniger: 21 121,04 € |
 | Schlechtes Jahr | im Jahr darauf 108 135,27 € Restschuld, ein Jahr nur Zinsen, dann 5 statt 6 Jahre: 23 949,95 € | weiter 20 293,55 € |
 
@@ -145,7 +145,8 @@ Stand 2026-12-27, gelten auch für die übrigen Kapitel:
 5. **Rente mit 34** (gebaut am 2026-12-26).
 6. **Das muss reichen** (gebaut am 2026-12-26). Damit ist die Stufe Abpfiff vollständig.
 7. **Kaffeeflecken** (gebaut am 2026-12-26).
-8. Die übrigen zwei Kapitel von vorn.
+8. **Verlängerung** (gebaut am 2026-12-27).
+9. „Gute Jahre, schlechte Jahre“, erst auf Wunsch des Autors.
 
 ## Offen
 
