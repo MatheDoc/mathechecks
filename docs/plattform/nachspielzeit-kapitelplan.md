@@ -37,7 +37,7 @@ Die Zahl der Kapitel folgt dem Stoffumfang (Autor, 2026-12-26: Rente und Tilgung
 | Anpfiff | Das Handgeld | Wie viel davon muss heute weggelegt werden, damit am Karriereende genug da ist? | Die Bank ändert den Zinssatz → Welche Summe sagst du jetzt für das Karriereende zu? | ZZ 01, 02, 03 |
 | | Zwei Verträge | Klub B zahlt später mehr: Wie viel muss Klub A sofort mindestens bieten? | Klub A kann nur einen Teil sofort zahlen → Welche Restzahlung verlangst du? | ZZ 04, 03, 02 |
 | Abpfiff | Solange es läuft | Wie viel muss jedes Jahr gespart werden (Endwert)? | Der Verein will den Vertrag sofort beenden → Ab welchem Betrag nimmst du an (Barwert)? | RR 01, 03, 06 |
-| | Rente mit 34 | Das Ersparte wird zur Rente: Welchen Betrag sagst du jedes Jahr zu (Barwert)? | Das Werbegeld kommt weiter und wird gespart → Wie viel ist am Vertragsende da (Endwert)? | RR 02, 03, 01 |
+| | Rente mit 34 | Das Ersparte wird zur Rente, höher als geplant: Nach wie vielen Jahren ist das Konto leer (Barwert)? | Werbegeld wird für einen Traum gespart, das Angebot reicht nicht → Wie viel muss die Firma im Jahr zahlen (Endwert)? | RR 02, 03, 01 |
 | | Das muss reichen | Jedes Jahr wird ein fester Betrag entnommen: Welches Restguthaben sagst du für das Ende zu (Kapitalabbau)? | Ein Trainervertrag, jetzt wird eingezahlt statt entnommen → Welches Guthaben sagst du zu (Kapitalaufbau)? | RR 04, 05 |
 | Das zweite Leben | Die Eröffnung | Diese Jahreszahlung ist drin: Welchen Kredit nimmst du höchstens auf? | Der Kredit steht fest, die Bank legt den Vertrag vor → Welche Jahreszahlung unterschreibst du? | TR 01, 02, 04 |
 | | Kaffeeflecken | Der Tilgungsplan ist halb unlesbar: Welche Restschuld meldest du dem Steuerbüro? | Jemand will den Laden in einigen Jahren kaufen → Welche Ablösesumme nennst du? | TR 05, 01, 03 |
@@ -52,7 +52,7 @@ Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage
 - Vorschüssig und nachschüssig bunt gemischt. Die Reihenfolge der Fragen darf wechseln, wo es passt.
 - Vorrang hat ein rundes Szenario: Jede Frage ergibt sich aus der vorigen.
 
-So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt seine Wunschrente. Große Frage: Wie lange reicht das Ersparte damit ($n$)? Es ist viel zu früh leer, also Entscheidung 1: Welche Rente reicht für die ganze Zeit ($r$)?
+So gebaut (seit 2026-12-27 in dieser Reihenfolge, auf Anregung des Autors): Große Frage: Welche Rente reicht für die ganze Zeit ($r$)? Sie ist dem Klienten zu niedrig, er bleibt beim Wunsch. Also Entscheidung 1: Nach wie vielen Jahren ist das Konto leer ($n$)?
 
 ### End- und Barwert gemischt (Autor, 2026-12-27)
 
@@ -138,6 +138,9 @@ Stand 2026-12-27, gelten auch für die übrigen Kapitel:
 - **Sprechblasen:** kein Fettdruck, keine Anspielung, die man erst enträtseln muss.
 - **Begriffe:** In Plan, Formelblatt, Aufgabe und Vertrag heißt es Annuität, in der Sprechblase darf umschrieben werden („Die Bank bekommt jährlich …“).
 - **Einstieg:** Man klickt schnell eine Person an. Die erste Sprechblase sagt deshalb, wer spricht, worum es der Person geht und was gesucht ist.
+- **Erste Frage abwechseln:** „Was wäre ganz ohne Zinsen?“ ist ab und zu gut, aber nicht der Einstieg in jedes Kapitel.
+- **Entscheidungen:** Die letzte muss nicht das Schwerste sein, aber etwas Anspruch haben, etwa ein Umstellen. Zwei Kapitel hintereinander fragen nicht dasselbe.
+- **Umstellen:** Ein Knopf im Formelblatt macht genau einen Schritt, so wie man ihn aufschreiben würde.
 - **Blättern** (`blaettern: true`) und **„→ Antwort“** (`antwort: true` am Taschenrechner) gehören in jedes Kapitel.
 - **Kulisse:** hochwertig, aber im Hintergrund.
 

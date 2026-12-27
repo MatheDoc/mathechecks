@@ -64,13 +64,14 @@ def wege(wo, text):
 
 for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     wo = f"{s['key']}/{s['rente']}/{s['werbung']}/{nr}"
-    K, W, p, N, R, M, A, V, Z, m, k, G = (s[v] for v in ['K', 'W', 'p', 'N', 'R', 'M', 'A', 'V', 'Z', 'm', 'k', 'G'])
+    K, W, p, N, M, A, V, Z, k, G = (s[v] for v in ['K', 'W', 'p', 'N', 'M', 'A', 'V', 'Z', 'k', 'G'])
     vor, vorw, i = s['rente'] == 'neujahr', s['werbung'] == 'neujahr', p / 100
     q = 1 + i
     # jede Zahlung einzeln auf heute bezogen
     heute = lambda r, n, v: sum(D(repr(r)) / D(repr(q)) ** (j - 1 if v else j) for j in range(1, n + 1))
     gleich(wo + ' Rente', heute(s['r1'], N, vor), K)
-    gleich(wo + ' Zusage', V, sparplan(A, M, p, vorw))
+    gleich(wo + ' Endwert', V, sparplan(A, M, p, vorw))
+    gleich(wo + ' Forderung', sparplan(s['rn'], M, p, vorw), Z)
     gleich(wo + ' Kontostand', G, sparplan(A, k, p, vorw), fest=0.00501)
     # Konto Jahr für Jahr: am Ende leer
     gleich(wo + ' Konto Rente', K + rest(K, s['r1'], N, p, vor), K, 1e-6)
@@ -80,8 +81,9 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     t = dauer(K, W, vor)
     gleich(wo + ' Laufzeit', s['t'], t, 1e-8)
     eins = rest(K, W, 1, p, vor)
-    soll = {'summe': N * W, 'ohnezinsen': K / W, 'zinsen1': eins + W - K, 'stand1': eins, 'laufzeit': t, 'alter': 34 + t, 'luecke': N - t, 'werbegeld': M * A, 'traumohne': Z / A,
-            'wann': suche(lambda v: A * (q ** v - 1) / i * (q if vorw else 1) - Z, 0, 100), 'schneller': suche(lambda v: float(sparplan(v, m, p, vorw)) - Z, 0, Z),
+    # höchste Rente, bei der nach N Jahren nichts fehlt
+    rente, E = suche(lambda v: -float(rest(K, v, N, p, vor)), 0, K), float(sparplan(A, M, p, vorw))
+    soll = {'monat': W / 12, 'nurzinsen': konto(K, (1, p)) - K, 'zinsen1': eins + W - K, 'stand1': eins, 'rente': rente, 'weniger': W - rente, 'anteil': 100 * rente / W, 'endwert': E, 'fehlt': Z - E, 'zinsanteil': E - M * A,
             'naechstes': naechstes, 'jahreszinsen': naechstes - D(repr(G)) - A}
     for i_, v, weg in s['fragen']:
         gleich(f'{wo} {i_}', v, soll[i_], 1e-8)

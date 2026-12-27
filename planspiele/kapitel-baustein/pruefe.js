@@ -5,7 +5,7 @@ export const lade = (url, ...mehr) => new Function('module', lies(new URL('./ker
 /* muster: zusätzliche Fehler in Texten, etwa falsche Einzahl */
 export function pruefer(muster = /$^/) {
   const fehler = [], ok = (b, t) => { if (!b && fehler.push(t) && fehler.length < 25) console.log('FEHLER', t); };
-  const textOk = (t, wo) => { const s = [t].flat(9).join(' | '); ok(!/undefined|NaN|null|Infinity|\+-|--|\[object/.test(s) && !muster.test(s), wo + ': ' + s); };
+  const textOk = (t, wo) => { const s = [t].flat(9).join(' | '); ok(!/undefined|NaN|null|Infinity|\+-|--|\[object|(?<!\\)\b(approx|cdot|d?frac)\b|(?<![\\\w])approx|\}approx/.test(s) && !muster.test(s), wo + ': ' + s); };
   const schluss = roh => { if (Deno.args[0]) Deno.writeTextFileSync(Deno.args[0], JSON.stringify(roh)); if (fehler.length) Deno.exit(1); };
   return { fehler, ok, textOk, schluss };
 }

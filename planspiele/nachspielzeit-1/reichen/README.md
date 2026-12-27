@@ -22,7 +22,7 @@ Fünf kleine und zwei große. Alle bis auf Frage 3 haben zwei Fassungen.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
-| 1 | klein | Summe der Entnahmen oder wie lange das Geld ohne Zinsen reicht |
+| 1 | klein | Anteil der Entnahme am Guthaben in Prozent oder Zinsen im ersten Jahr ohne Entnahme |
 | 2 | klein | Kontostand nach einem Jahr oder Unterschied zu heute |
 | 3 | groß | nach wie vielen Jahren genau der Preis des Traums auf dem Konto ist (immer) |
 | 4 | klein | Alter dann (auf ein Jahr genau) oder Abstand zum Ende des Plans |
