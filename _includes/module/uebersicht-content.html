@@ -51,13 +51,13 @@ Eine Spalte erscheint nur, wenn mindestens ein Check des Lernbereichs das Modul 
 {% endfor %}
 {% assign cols = cols | split: "," %}
 
-<div class="ub{% if cols.size > 7 %} ub--viele-module{% endif %}" style="--ub-cols: {{ cols.size }};">
-    <header class="ub-kopf">
-        <div class="ub-kopf__text">
+<div class="seite ub{% if cols.size > 7 %} ub--viele-module{% endif %}" style="--ub-cols: {{ cols.size }};">
+    <header class="seitenkopf ub-kopf">
             <p class="ub-kopf__gebiet">{{ gebiet_info.name | default: page.gebiet }}</p>
-            <h1 class="ub-kopf__titel">{{ lb_info.name | default: page.title }}</h1>
+            <h1>{{ lb_info.name | default: page.title }}</h1>
             {% if sd.worum_geht_es and sd.worum_geht_es != "" %}
-            <div class="ub-kopf__intro">{{ sd.worum_geht_es | markdownify }}</div>
+            <div class="ub-kopf__intro" id="ubIntro">{{ sd.worum_geht_es | markdownify }}</div>
+            <button class="ub-kopf__mehr" type="button" data-intro aria-controls="ubIntro" aria-expanded="false">Mehr lesen</button>
             {% endif %}
             {% if sd.vorkenntnisse or sd.vorkenntnisse_extern %}
             <p class="ub-kopf__vk"><span>Vorkenntnisse:</span>
@@ -80,7 +80,6 @@ Eine Spalte erscheint nur, wenn mindestens ein Check des Lernbereichs das Modul 
                 </div>
                 {% endif %}
             </div>
-        </div>
     </header>
 
     <section class="ub-checks" aria-labelledby="ub-checks-titel">
@@ -120,7 +119,7 @@ Eine Spalte erscheint nur, wenn mindestens ein Check des Lernbereichs das Modul 
                     <a class="ub-modul" href="{{ href }}" data-modul="{{ key }}"
                         aria-label="{{ p[1] }} zu Check {{ c.Nummer }}: {{ c.Schlagwort | escape }}">
                         <i class="fa-solid {{ p[2] }}" aria-hidden="true"></i>
-                        <span class="ub-modul__name" aria-hidden="true">{{ p[1] }}</span>
+                        <span class="ub-modul__name" aria-hidden="true">{% if key == "arbeitsblatt" %}Blatt{% else %}{{ p[1] }}{% endif %}</span>
                         <span class="ub-modul__quote"{% if p[3] == '1' %} data-quote="{{ key }}"{% endif %}></span>
                     </a>
                     {% else %}

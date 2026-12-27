@@ -1,0 +1,31 @@
+/* ═══ Seiten außerhalb der Module: gleiche Breite, gleicher Kopf ═══
+   .seite        Inhaltsspalte (Spielhalle, Planspiele, Lernbereiche, Übersicht, Meine Checks)
+   .seitenkopf   Überschrift mit einem Satz darunter
+   Eingebunden über shared.css. */
+
+.seite {
+    box-sizing: border-box;
+    width: min(100%, 1040px);
+    margin: 0 auto;
+    padding: 16px var(--page-pad-inline) 40px;
+    color: var(--text-body);
+}
+
+.seitenkopf {
+    margin-bottom: 26px;
+}
+
+.seitenkopf h1 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.seitenkopf p {
+    max-width: 78ch;
+    margin: 0;
+    color: var(--text-dim);
+    line-height: 1.5;
+}

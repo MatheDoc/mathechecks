@@ -102,7 +102,7 @@
     };
     haken.addEventListener('click', umschalten);
     haken.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') umschalten(e); });
-    if (set.size) el.open = true;
+    if (set.size && set.size < nummern(el).length) el.open = true;       // nur zeigen, was sonst nicht erkennbar ist
   }
 
   $('shLeeren').addEventListener('click', () => aendere(() => auswahl.forEach(set => set.clear())));

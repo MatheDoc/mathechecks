@@ -24,6 +24,10 @@ Reihenfolge: Farben, Schrift und Knöpfe zentral auf eigenem Branch, dann der Ra
 
 **Spielhalle und Planspiele** (2026-12-27): keine klebende Leiste mehr. Ein Klick auf eine Kachel öffnet ein Fenster (`.sh-fenster`): Bild, kurze Info, unten immer sichtbar „Spielen“, auf dem Handy von unten über die ganze Breite. In der Spielhalle steht dort auch der Stoff, die Liste erst auf „Ändern“. Kacheln sind weiße Karten wie in den Modulen, Gewähltes trägt die Systemfarbe.
 
+**Übersicht je Lernbereich und Meine Checks** (2026-12-27): Aufbau bleibt (Checks als Zeilen, Module in festen Spalten), jetzt auf weißen Karten wie in den Modulen. Kopfzeile mit den Modulnamen bleibt beim Scrollen oben stehen. Auf schmalen Seiten ist die Einleitung auf zwei Zeilen gekürzt („Mehr lesen“), damit die Checks schnell in Sicht sind. In Meine Checks stehen Name, Knöpfe und Fortschritt auf einer Karte; die nur geplanten Formate sind nicht mehr als Kacheln zu sehen, sie kommen dazu, sobald es sie gibt. „Bearbeiten“ öffnet dasselbe Fenster wie in der Spielhalle.
+
+**Gemeinsamer Rahmen der Seiten außerhalb der Module:** `seite.css` mit `.seite` (Breite, Rand) und `.seitenkopf` (Überschrift, ein Satz). Was antippbar ist oder zusammengehört, liegt auf einer weißen Karte mit 12 px Radius. Kleine Titel in normaler Schreibweise, keine Versalien.
+
 **Vorgehen beim Umbau:** Teil für Teil ersetzen statt überschreiben. Ein Teil ist erst fertig, wenn sein altes CSS gelöscht ist. `shared.css` löst sich dabei auf, jeder Teil bekommt eine eigene Datei. Die Logik (Aufgaben, Auswertung, Fortschritt) bleibt.
 
 **Vor dem Zusammenführen mit `main`:** die Versionsnummern `?v=…` aller geänderten CSS-Dateien einmal hochsetzen (auch `page_css` in den `warmup.md` und `video.md` der Lernbereiche), sonst zeigen Browser alte Farben. Erst am Schluss, damit parallel bearbeitete Inhaltsdateien nicht unnötig kollidieren.

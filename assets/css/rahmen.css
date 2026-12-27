@@ -66,13 +66,25 @@ html.leiste-oben .shell {
 .shell-main {
     display: flex;
     flex-direction: column;
-    padding: var(--page-pad-top) clamp(12px, 2.2vw, 24px) 24px;
+    padding: 0 clamp(12px, 2.2vw, 24px) 24px;
+}
+
+/* Die Übersicht steht im Layout der Module, hat aber denselben Rand wie die übrigen Seiten */
+body[data-module-key="uebersicht"] .mitte {
+    padding: 0 clamp(12px, 2.2vw, 24px) 24px;
+}
+
+body[data-module-key="uebersicht"] .mod-content {
+    padding-top: var(--page-pad-top);
 }
 
 .shell-inhalt {
     flex: 1 0 auto;
+    box-sizing: border-box;
     width: 100%;
     min-width: 0;
+    /* hier statt an .mitte: klebende Tabellenköpfe schließen so oben bündig ab */
+    padding-top: var(--page-pad-top);
 }
 
 body.page-home .shell-inhalt {

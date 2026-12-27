@@ -73,6 +73,13 @@ function initPodcast(root) {
 export async function initUebersichtModule({ root = document.querySelector(".ub") } = {}) {
   if (!root) return;
   initPodcast(root);
+  // Einleitung auf schmalen Seiten gekürzt (uebersicht.css), damit die Checks schnell in Sicht sind
+  const mehr = root.querySelector("[data-intro]");
+  mehr?.addEventListener("click", () => {
+    const offen = root.classList.toggle("ub--intro-offen");
+    mehr.setAttribute("aria-expanded", String(offen));
+    mehr.textContent = offen ? "Weniger" : "Mehr lesen";
+  });
 
   const modulKeys = Object.keys(QUELLEN);
   const ergebnisse = await Promise.all(modulKeys.map((key) => QUELLEN[key]()));
