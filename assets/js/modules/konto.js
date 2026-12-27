@@ -663,6 +663,51 @@ async function handleProfileUpdate(event, supabase, refreshAuthState, recoveryMo
   setStatus(displayName ? "Anzeigename gespeichert." : "Anzeigename entfernt.", "success");
 }
 
+/* Bestätigung von Mindestalter und Datenschutzerklärung bei Google-Konten:
+   Der Zeitpunkt des Tippens auf „Mit Google fortfahren“ (Hinweis steht darunter) übersteht die Weiterleitung im
+   sessionStorage und wird nach der Rückkehr im Konto gespeichert, mit denselben Feldern wie bei der Registrierung
+   per E-Mail. Nur bei gerade angelegten Konten: Ältere haben diesen Hinweis bei der Registrierung nicht gesehen. */
+const CONSENT_KEY = "mathechecks-konto-bestaetigung";
+const NEW_ACCOUNT_MS = 2 * 60 * 1000;
+
+function rememberConsent() {
+  try { sessionStorage.setItem(CONSENT_KEY, new Date().toISOString()); } catch { /* ohne Speicher: Anmeldung geht vor */ }
+}
+
+function pendingConsent() {
+  try { return sessionStorage.getItem(CONSENT_KEY) || ""; } catch { return ""; }
+}
+
+function forgetConsent() {
+  try { sessionStorage.removeItem(CONSENT_KEY); } catch { /* nichts gemerkt */ }
+}
+
+function isNewAccount(user) {
+  /* Beide Zeiten kommen vom Server, die Uhr des Geräts spielt keine Rolle */
+  const created = Date.parse(user?.created_at || ""), signedIn = Date.parse(user?.last_sign_in_at || "");
+  return Math.abs(signedIn - created) < NEW_ACCOUNT_MS;
+}
+
+async function saveConsent(user, supabase) {
+  const acceptedAt = pendingConsent();
+  if (!acceptedAt) return;
+  if (isNewAccount(user) && !user.user_metadata?.consent_privacy_accepted_at) {
+    const warn = (error) => console.warn("MatheChecks: Bestätigung konnte nicht gespeichert werden.", error);
+    const save = async () => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const { error } = await supabase.auth.updateUser({
+          data: { consent_min_age_16: true, consent_privacy_accepted_at: acceptedAt },
+        });
+        if (!error) return;
+        warn(error);
+      }
+    };
+    /* Höchstens 6 s warten, damit die Anmeldung nie hängen bleibt */
+    await Promise.race([save().catch(warn), new Promise((done) => setTimeout(done, 6000))]);
+  }
+  forgetConsent();
+}
+
 async function handleOAuthSignIn(provider, supabase) {
   const providerMeta = oauthProviderMeta[provider];
   if (!providerMeta) {
@@ -672,6 +717,7 @@ async function handleOAuthSignIn(provider, supabase) {
 
   setStatus(`Weiterleitung zu ${providerMeta.label} …`);
   setOAuthButtonsDisabled(true);
+  rememberConsent();
 
   const { error } = await supabase.auth.signInWithOAuth({
     provider,
@@ -681,6 +727,7 @@ async function handleOAuthSignIn(provider, supabase) {
   });
 
   if (error) {
+    forgetConsent();
     setOAuthButtonsDisabled(false);
     throw error;
   }
@@ -834,6 +881,8 @@ async function initKontoPage() {
       currentUser = session?.user || currentUser;
       renderProfile(currentUser);
       renderAuthUi(currentUser, recoveryMode);
+      /* Erst speichert initKontoPage die Bestätigung und leitet dann weiter; hier wäre das Speichern abgebrochen */
+      if (arrivedFromAuthRedirect && pendingConsent()) return;
       if (event === "SIGNED_IN" && arrivedFromAuthRedirect && !recoveryMode) {
         const hasDisplayName = Boolean(getEditableDisplayName(currentUser));
         setStatus(
@@ -890,6 +939,12 @@ async function initKontoPage() {
   const state = await getCurrentAuthState();
   currentUser = state.user || null;
   applyUiState(currentUser, recoveryMode);
+
+  if (state.user && arrivedFromAuthRedirect && !recoveryMode) {
+    await saveConsent(state.user, supabase);
+  } else {
+    forgetConsent(); // abgebrochene Anmeldung
+  }
 
   if (state.user && arrivedFromAuthRedirect && !recoveryMode && redirectAfterSuccessfulAuth({ fallbackPath: "/meine-checks/" })) {
     return;

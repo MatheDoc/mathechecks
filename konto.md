@@ -7,7 +7,7 @@ body_class: page-konto
 published: true
 noindex: true
 permalink: /konto.html
-module_script: /assets/js/modules/konto.js?v=20261227-umbau
+module_script: /assets/js/modules/konto.js?v=20261227-bestaetigung
 page_css: /assets/css/konto.css?v=20261227-umbau
 ---
 
