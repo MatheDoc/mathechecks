@@ -16,7 +16,7 @@ stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
         <p class="modulkopf__pfad"><a href="{{ kopf_base | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>{{ kopf_lb.name }}</a><span id="modulCheck">{{ kopf_mt.name }}</span></p>
         {% if page.module_key == 'arbeitsblatt' %}<p class="modulkopf__titel" id="modulTitel">{{ page.title }}</p>{% elsif page.module_key != 'skript' %}<h1 class="modulkopf__titel" id="modulTitel">{{ kopf_lb.name }}: {{ kopf_mt.name }}</h1>{% endif %}
     </div>
-    <div class="modulkopf__rechts">
+    <div class="kopf-rechts">
         <button class="mehr__knopf" id="fullscreenEnterBtn" data-fullscreen-enter="true" type="button" aria-label="Vollbild: Leisten ausblenden" title="Vollbild"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
     </div>
     <nav class="modulwahl" aria-label="Module">
@@ -33,8 +33,7 @@ stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
         window.mcKopf = function () {
             var mitte = document.querySelector('.mitte');
             if (mitscrollen.matches) mitte.prepend(kopf); else mitte.before(kopf);
-            var oben = window.mcLeiste.form() === 'oben';
-            document.querySelector(oben ? '.leiste' : '.modulkopf__rechts').append(document.querySelector('.leiste__fuss'));
+            window.mcLeiste.fuss();
         };
         mitscrollen.addEventListener('change', window.mcKopf);
         window.addEventListener('leiste:form', window.mcKopf);

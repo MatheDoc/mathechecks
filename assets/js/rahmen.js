@@ -2,7 +2,7 @@
 (() => {
     const html = document.documentElement;
     const knopf = document.querySelector('[data-leiste-knopf]');
-    const { setze, form } = window.mcLeiste;
+    const { setze, form, schluessel } = window.mcLeiste;
     const offen = () => (form() === 'oben' ? html.classList.contains('leiste-auf') : form() === 'breit');
 
     function zeigeStand() {
@@ -16,7 +16,7 @@
             html.classList.toggle('leiste-auf', auf);
             if (auf) document.querySelector('.leiste__inhalt [aria-current]')?.scrollIntoView({ block: 'nearest' });
         } else {
-            try { localStorage.setItem('mathechecks-leiste', auf ? 'breit' : 'schmal'); } catch { /* gilt dann nur bis zum Neuladen */ }
+            try { localStorage.setItem(schluessel, auf ? 'breit' : 'schmal'); } catch { /* gilt dann nur bis zum Neuladen */ }
             setze();
             window.dispatchEvent(new Event('resize')); // Diagramme neu messen
         }
@@ -26,13 +26,15 @@
     knopf.addEventListener('click', () => klappe(!offen()));
     window.addEventListener('leiste:form', zeigeStand);
     zeigeStand();
+    // Aktuellen Eintrag in einer langen Liste zeigen
+    if (form() !== 'oben') document.querySelector('.gebiet [aria-current]')?.scrollIntoView({ block: 'nearest' });
 
     const zu = () => { if (form() === 'oben' && offen()) klappe(false); };
     document.querySelector('[data-leiste-zu]').addEventListener('click', zu);
 
     // Gesperrte Einträge führen nirgendwohin; eine Wahl schließt die aufgeklappte Leiste
     document.addEventListener('click', (event) => {
-        const link = event.target.closest('.leiste a, .leiste__werkzeuge button, .modulwahl a, .tool-rail a');
+        const link = event.target.closest('.leiste a, .modulwahl a, .tool-rail a');
         if (!link) return;
         if (link.getAttribute('aria-disabled') === 'true') { event.preventDefault(); event.stopPropagation(); }
         else if (link.closest('.leiste__inhalt')) zu();

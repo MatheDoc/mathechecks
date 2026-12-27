@@ -3,9 +3,11 @@
    Markup: _includes/leiste.html, module/kopf.html, tool-rail.html, calculator.html
    Verhalten: assets/js/rahmen.js, modules/ui/check-liste.js, modules/ui/tool-panel.js, calculator/dock.js
 
-   Eine feste Ordnung: Checks links, Module oben, Hilfen rechts, Menü oben rechts.
+   Eine feste Ordnung: links, wohin es geht (Checks bzw. Wege und Gebiete), Module oben, Hilfen zur Aufgabe rechts,
+   Stufe, Anmelden und Menü oben rechts.
    Ein Umbruch, an dem alles zusammen wechselt (Klasse leiste-oben am <html>):
-     ab 1000 px         Leiste links (Nummern, ab 1600 px ausgeschrieben), Werkzeuge rechts
+     ab 1000 px         Leiste links (Nummern, ab 1600 px ausgeschrieben; übrige Seiten Symbole, ab 1200 px
+                        ausgeschrieben; einklappbar), Werkzeuge rechts
      darunter           Leiste oben, Werkzeuge unten; auch in sehr niedrigen Fenstern
    Ein offenes Werkzeug steht neben dem Inhalt; unter 700 px kommt es von unten oder füllt die Fläche.
    Die Form der Leiste (leiste-oben, -schmal, -breit am <html>) setzt das Skript in leiste.html.
@@ -184,10 +186,6 @@ body.page-home .shell-inhalt {
     display: none;
 }
 
-.mehr__knopf span {
-    display: none;
-}
-
 .mehr__knopf:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: -3px;
@@ -227,10 +225,27 @@ body.page-home .shell-inhalt {
     font-size: .86rem;
 }
 
-.leiste__werkzeuge {
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 1px solid var(--leiste-hoch);
+/* Gebiete zum Aufklappen, darin die Lernbereiche */
+.gebiet > summary::-webkit-details-marker {
+    display: none;
+}
+
+.gebiet__pfeil {
+    margin-left: auto;
+    font-size: .8rem;
+    transition: rotate 150ms ease;
+}
+
+.gebiet[open] > summary .gebiet__pfeil {
+    rotate: 180deg;
+}
+
+.gebiet .wege {
+    padding: 2px 0 8px;
+}
+
+.gebiet .wege .weg {
+    padding-left: 42px;
 }
 
 .check-wahl {
@@ -329,12 +344,14 @@ body.page-home .shell-inhalt {
     display: none;
 }
 
-/* Seiten ohne Checks haben links genug Platz für das Menü: dort nichts einzuklappen */
-html.leiste-breit body:not(:has(.modulkopf)) .leiste__knopf {
-    display: none;
+/* Schmal fehlt der Platz für ein Blatt zum Schreiben */
+@media (max-width: 699.98px) {
+    .menu__item[data-seitenwerkzeug="blatt"] {
+        display: none;
+    }
 }
 
-/* Nur Nummern */
+/* Nur Nummern bzw. Symbole */
 html.leiste-schmal .leiste {
     width: 72px;
     padding-inline: 9px;
@@ -370,6 +387,31 @@ html.leiste-schmal .check-wahl {
     min-height: 42px;
     padding: 0;
     font-size: .98rem;
+}
+
+/* Wege als Symbol mit kleiner Beschriftung; die Gebiete stehen dann auf der Seite „Lernbereiche“ */
+html.leiste-schmal .leiste--wege {
+    width: 96px;
+    padding-inline: 8px;
+}
+
+html.leiste-schmal .leiste--wege .weg {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 7px 0;
+    font-size: .76rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+html.leiste-schmal .leiste--wege .weg i {
+    font-size: 1.1rem;
+}
+
+html.leiste-schmal .gebiete {
+    display: none;
 }
 
 .leiste-tipp {
@@ -410,7 +452,7 @@ html.leiste-oben .marke {
     margin-right: auto;
 }
 
-/* Reihenfolge oben rechts: Stufe, Checks, ganz außen das Menü */
+/* Reihenfolge oben rechts: Stufe, Anmelden, Checks bzw. Wege, ganz außen das Menü */
 html.leiste-oben .leiste__fuss {
     display: contents;
 }
@@ -483,6 +525,12 @@ html.leiste-auf .leiste-schleier {
     }
 }
 
+@media (max-width: 479.98px) {
+    html.leiste-oben.gast .marke__name {
+        display: none;
+    }
+}
+
 /* ─── Modulkopf ───────────────────────────────────────────── */
 
 /* Fest über Inhalt und Werkzeugen; schmal oder sehr niedrig scrollt er in .mitte mit (module/kopf.html) */
@@ -508,14 +556,56 @@ html.leiste-auf .leiste-schleier {
     min-width: 0;
 }
 
-.modulkopf__rechts {
+/* Oben rechts auf allen Seiten: Vollbild (nur Module), Stufe, Anmelden, Menü */
+.kopf-rechts {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 2px;
 }
 
-html.leiste-oben .modulkopf__rechts {
+/* Seiten ohne Modulkopf: eigene Zeile, bündig mit dem Inhalt (.seite) */
+.kopf-seite {
+    grid-area: kopf;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(1040px + 2 * clamp(12px, 2.2vw, 24px));
+    margin: 0 auto;
+    padding: 8px clamp(12px, 2.2vw, 24px) 0;
+}
+
+html:not(.leiste-oben) .kopf-seite ~ .mitte {
+    --page-pad-top: 0px;
+}
+
+html.leiste-oben :is(.kopf-rechts, .kopf-seite) {
     display: none;
+}
+
+/* Klasse gast am <html>: leiste.html sofort, auth-shell.js nach dem Laden */
+html:not(.gast) .anmelden {
+    display: none;
+}
+
+.anmelden {
+    min-height: 40px;
+    margin-right: 4px;
+    padding-block: 5px;
+    box-shadow: none;
+}
+
+.anmelden:active:not(:disabled) {
+    translate: none;
+    box-shadow: none;
+}
+
+.leiste .anmelden {
+    order: 2;
+    margin: 0;
+    padding-inline: 14px;
+    border-color: rgba(255, 255, 255, .28);
+    background: none;
+    color: inherit;
 }
 
 .modulkopf__pfad {
@@ -998,7 +1088,8 @@ html.leiste-oben .pen-kasten {
     }
 
     /* Unter dem Modulkopf beginnt und endet die Spalte mit der Karte daneben */
-    .kopf ~ .calculator-overlay {
+    .kopf ~ .calculator-overlay,
+    .kopf-seite ~ .calculator-overlay {
         padding-block: 0 var(--seitenrand);
     }
 
@@ -1157,12 +1248,12 @@ body.module-fullscreen .mitte {
     transition: stroke-dasharray 700ms ease;
 }
 
-/* Im Modulkopf auf hellem Grund */
-.modulkopf .xp-anzeige__track {
+/* Rechts oben auf dem Seitengrund */
+.kopf-rechts .xp-anzeige__track {
     stroke: var(--border);
 }
 
-.modulkopf .xp-anzeige__progress {
+.kopf-rechts .xp-anzeige__progress {
     stroke: var(--accent);
 }
 
@@ -1204,14 +1295,6 @@ body.module-fullscreen .mitte {
     color: var(--text-body);
     font-size: 0.82rem;
     line-height: 1.45;
-}
-
-/* Unten in der Leiste (Seiten ohne Modulkopf): nach oben */
-html:not(.leiste-oben) .leiste .xp-anzeige-popover {
-    top: auto;
-    right: auto;
-    bottom: calc(100% + 8px);
-    left: 0;
 }
 
 html.leiste-oben .xp-anzeige-popover {

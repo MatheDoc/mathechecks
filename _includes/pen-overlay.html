@@ -1,6 +1,10 @@
 <canvas id="pen-canvas" aria-hidden="true"></canvas>
-<!-- Die Stift-Werkzeuge (#pen-toolbar) stehen in der Werkzeugleiste: _includes/tool-rail.html -->
+{% comment %} Stift-Werkzeuge: _includes/stift-kasten.html. Seiten ohne Werkzeugleiste laden den Stift erst mit dem Blatt. {% endcomment %}
 
 <div id="pen-lasso-hint" role="status" aria-live="polite"></div>
 
-<script type="module" src="{{ '/assets/js/modules/pen-overlay.js?v=20261227-umbau' | relative_url }}"></script>
+{% if ist_modul %}
+<script type="module" src="{{ '/assets/js/modules/pen-overlay.js?v=20261227-menue' | relative_url }}"></script>
+{% else %}
+<script src="{{ '/assets/js/seiten-werkzeuge.js?v=20261227-menue' | relative_url }}" data-stift="{{ '/assets/js/modules/pen-overlay.js?v=20261227-menue' | relative_url }}"></script>
+{% endif %}

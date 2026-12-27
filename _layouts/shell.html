@@ -5,6 +5,8 @@
     {% include head.html %}
     {% include mathjax.html %}
     {% include supabase-runtime-config.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/pen-overlay.css?v=20261227-menue' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/tool-rail.css?v=20261227-menue' | relative_url }}">
 </head>
 
 <body class="page-shell {{ page.body_class }}"
@@ -34,16 +36,17 @@
         src="{{ '/assets/js/calculator/commands.js?v=20261227-umbau' | relative_url }}"></script>
     <script
         src="{{ '/assets/js/calculator/app.js?v=20261227-umbau' | relative_url }}"></script>
-    <script src="{{ '/assets/js/calculator/dock.js?v=20261227-umbau' | relative_url }}"></script>
+    <script src="{{ '/assets/js/calculator/dock.js?v=20261227-menue' | relative_url }}"></script>
+    {% include pen-overlay.html %}
     <script src="{{ '/assets/js/calculator/history.js?v=20261227-umbau' | relative_url }}"></script>
     <script src="{{ '/assets/js/calculator/answer-transfer.js?v=20261227-umbau' | relative_url }}"></script>
     <script type="module" src="{{ '/assets/js/calculator/speech.js?v=20261227-umbau' | relative_url }}"></script>
     {% if page.module_script %}
     <script type="module" src="{{ page.module_script | relative_url }}"></script>
     {% endif %}
-    <script src="{{ '/assets/js/rahmen.js?v=20261227-umbau' | relative_url }}"></script>
+    <script src="{{ '/assets/js/rahmen.js?v=20261227-menue' | relative_url }}"></script>
     {% include theme-script.html %}
-    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261227-umbau' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261227-menue' | relative_url }}"></script>
     {{ page.after_scripts }}
 </body>
 

@@ -281,7 +281,9 @@ function onAnyScroll() {
 // daher per getBoundingClientRect() korrekt mit Scroll (auch verschachtelt),
 // Zoom und Fenstergrößen-Änderung mit.
 // Seiteninhalt sowie in der Spalte das Beispiel, die Tipps und das Blatt (nicht Rechner, Notizen, KI-Auftrag).
-const ANCHOR_ROOT_SEL = '.mod-content, .shell-main, .tool-ref__body, .tool-ref__blatt';
+// Seiten ohne Werkzeugleiste (seiten-werkzeuge.js) haben nur das Blatt.
+const AUF_SEITE = Boolean(document.getElementById('toolRail'));
+const ANCHOR_ROOT_SEL = AUF_SEITE ? '.mod-content, .tool-ref__body, .tool-ref__blatt' : '.tool-ref__blatt';
 const NO_DRAW_SEL = '.tool-notes, .tool-ki';
 
 /**
@@ -1177,13 +1179,15 @@ function clearWithin(root) {
   redraw();
 }
 
-// Schnittstelle für die Werkzeugspalte (ui/tool-panel.js):
+// Schnittstelle für die Werkzeugspalte (ui/tool-panel.js, seiten-werkzeuge.js):
 // pen:blatt  → Blatt geöffnet: Stift an, Laser (verblasst) durch Stift ersetzen
 // pen:leeren → Striche im übergebenen Bereich löschen
+// pen:aus    → Stift aus (Blatt geschlossen, nur Seiten ohne Werkzeugleiste)
 window.addEventListener('pen:blatt', () => {
   if (!penMode) setPenMode(true);
   if (activeTool === 'laser') setTool('pen');
 });
+window.addEventListener('pen:aus', () => { if (penMode) setPenMode(false); });
 window.addEventListener('pen:leeren', e => clearWithin(e.detail?.root));
 
 // ─── Stiftmodus ───────────────────────────────────────────────────────────────
@@ -1192,6 +1196,7 @@ function setPenMode(on) {
   // Canvas bleibt immer pointer-events:none, damit Finger-Touch zum Inhalt
   // durchreicht und scrollt; gezeichnet wird über window-Listener (mouse/pen).
   document.body.classList.toggle('pen-active', on);
+  document.body.classList.toggle('pen-seite', on && AUF_SEITE);
 
   const toggle = document.getElementById('pen-btn-toggle');
   if (toggle) {

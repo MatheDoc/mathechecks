@@ -639,7 +639,8 @@
         </section>
     </div>
     <!-- Werkzeuge zum Check (Tipps, Beispiel, KI, Notizen) und das Blatt in derselben Spalte wie der Rechner;
-         Auswahl über die Werkzeugleiste (_includes/tool-rail.html, assets/js/modules/ui/tool-panel.js).
+         Auswahl über die Werkzeugleiste (_includes/tool-rail.html, assets/js/modules/ui/tool-panel.js),
+         auf Seiten ohne Leiste nur Rechner und Blatt über das Menü „…“ (assets/js/seiten-werkzeuge.js).
          Das Blatt bleibt im DOM (nur hidden), damit seine Striche bis zum Neuladen erhalten bleiben (pen-overlay.js). -->
     <section class="tool-ref" id="toolRef" role="region" aria-labelledby="toolRefTitle" hidden>
         <div class="tool-ref__head">
@@ -653,6 +654,7 @@
                     stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
         </div>
+        {% unless ist_modul %}<div id="pen-toolbar" role="group" aria-label="Stift">{% include stift-kasten.html %}</div>{% endunless %}
         <div class="tool-ref__body" id="toolRefBody"></div>
         <div class="tool-ref__blatt" id="toolRefBlatt" role="img" aria-label="Kariertes Blatt zum Schreiben mit dem Stift" hidden></div>
     </section>

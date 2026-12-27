@@ -34,6 +34,8 @@ Reihenfolge: Farben, Schrift und Knöpfe zentral auf eigenem Branch, dann der Ra
 
 **Übernahme nach main** (2026-12-27): Das neue Design ist vollständig übernommen. Die Startseite hat vorerst nur die neue Optik, Aufbau und Inhalt sind unverändert; ihre Überarbeitung folgt zusammen mit den Lernformaten. Der Text der Konzeptseite wird gesondert inhaltlich überarbeitet.
 
+**Rahmen auf allen Seiten gleich** (2026-12-27): Links steht, wohin es geht, oben rechts alles zu Person und Einstellungen, rechts am Rand die Hilfen zur Aufgabe (nur Modulseiten). Die Leiste ist auch außerhalb der Module einklappbar und zeigt alle Gebiete zum Aufklappen. Taschenrechner und Blatt stehen dort im Menü „…“; ein Stift für die Seite selbst fehlt bewusst, weil es kaum etwas zu markieren gibt. Gäste sehen „Anmelden“ als Knopf.
+
 **Vorgehen beim Umbau:** Teil für Teil ersetzen statt überschreiben. Ein Teil ist erst fertig, wenn sein altes CSS gelöscht ist. `shared.css` löst sich dabei auf, jeder Teil bekommt eine eigene Datei. Die Logik (Aufgaben, Auswertung, Fortschritt) bleibt.
 
 **Vor dem Zusammenführen mit `main`:** die Versionsnummern `?v=…` aller geänderten CSS-Dateien einmal hochsetzen (auch `page_css` in den `warmup.md` und `video.md` der Lernbereiche), sonst zeigen Browser alte Farben. Erst am Schluss, damit parallel bearbeitete Inhaltsdateien nicht unnötig kollidieren.

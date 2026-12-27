@@ -1,4 +1,0 @@
-{% comment %} Rechner (nur ohne Werkzeugleiste), Farbschema und Konto: im Menü der Leiste bzw. im Menü „…“ der Modulseiten (_includes/leiste.html) {% endcomment %}
-{% unless ist_modul %}<button class="{{ include.klasse }}" id="calculatorToggleMenu" type="button"><i class="{{ include.symbol }} fa-solid fa-calculator" aria-hidden="true"></i><span>Taschenrechner</span></button>{% endunless %}
-<button class="{{ include.klasse }}" id="themeToggleMenu" data-theme-toggle="true" type="button"><i class="{{ include.symbol }} fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Hell / Dunkel</span></button>
-<a class="{{ include.klasse }}" id="avatarMenuBtn" href="{{ '/konto.html' | relative_url }}"><i class="{{ include.symbol }} fa-solid fa-user" aria-hidden="true"></i><span data-auth-label>Konto</span></a>

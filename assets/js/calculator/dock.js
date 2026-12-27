@@ -12,7 +12,6 @@
     const root = document.documentElement;
     const overlay = document.getElementById('calculator-overlay');
     const resizer = document.getElementById('calculatorDockResizer');
-    const toggleButtons = Array.from(document.querySelectorAll('.calculator-toggle, #calculatorToggleMenu'));
 
     function readStorage(key) {
         try {
@@ -139,15 +138,8 @@
 
     // ── Öffnen / Schließen ──
 
-    function updateToggleButtons(open) {
-        toggleButtons.forEach((button) => {
-            button.classList.toggle('is-active', open);
-            button.classList.toggle('active', open);
-            button.setAttribute('aria-pressed', open ? 'true' : 'false');
-        });
-    }
-
-    function toggleCalculatorOverlay(forceOpen) {
+    // merken: false = beim nächsten Laden nicht wieder öffnen
+    function toggleCalculatorOverlay(forceOpen, { merken = true } = {}) {
         if (!overlay) {
             root.classList.remove('calculator-open');
             return;
@@ -159,8 +151,7 @@
         overlay.classList.toggle('open', shouldOpen);
         overlay.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
         root.classList.toggle('calculator-open', shouldOpen);
-        writeStorage(OPEN_STATE_KEY, shouldOpen ? '1' : '0');
-        updateToggleButtons(shouldOpen);
+        writeStorage(OPEN_STATE_KEY, shouldOpen && merken ? '1' : '0');
         if (shouldOpen !== wasOpen) {
             notifyLayoutChange();
             window.dispatchEvent(new CustomEvent('calculator:visibility', { detail: { open: shouldOpen } }));
@@ -183,12 +174,6 @@
 
     window.toggleCalculatorOverlay = toggleCalculatorOverlay;
 
-    const menuButton = document.getElementById('calculatorToggleMenu');
-    if (menuButton && menuButton.dataset.boundCalculator !== 'true') {
-        menuButton.dataset.boundCalculator = 'true';
-        menuButton.addEventListener('click', () => toggleCalculatorOverlay());
-    }
-
     document.getElementById('calculatorCloseBtn')?.addEventListener('click', () => toggleCalculatorOverlay(false));
 
     syncWidth();
@@ -201,6 +186,5 @@
         toggleCalculatorOverlay(true);
     } else {
         root.classList.remove('calculator-open');
-        updateToggleButtons(false);
     }
 })();

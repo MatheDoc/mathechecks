@@ -167,11 +167,10 @@
    Daher KEIN pointer-events:none auf dem Inhalt (das würde Touch-Scroll
    blockieren) – nur Textauswahl unterbinden und den Stift-Cursor zeigen.
    Der Cursor-Wert kommt dynamisch (farbabhängig) per JS über --pen-cursor.
-   Inhalt: .mod-content (Modulseiten) bzw. .shell-main (übrige Seiten), wie ANCHOR_ROOT_SEL in pen-overlay.js. */
-body.pen-active .mod-content,
-body.pen-active .mod-content *,
-body.pen-active .shell-main,
-body.pen-active .shell-main *,
+   pen-seite: Stift wirkt auch auf dem Seiteninhalt (Modulseiten), sonst nur auf dem Blatt. Kein :has() am body:
+   Das prüft der Browser bei jeder gesetzten Formel neu, lange Skripte laden dann auf dem Handy nicht mehr. */
+body.pen-seite .mod-content,
+body.pen-seite .mod-content *,
 body.pen-active .tool-ref__body,
 body.pen-active .tool-ref__body *,
 body.pen-active .tool-ref__blatt {
@@ -184,11 +183,9 @@ body.pen-active .tool-ref__blatt {
    So zeichnet der Stift, statt den Inhalt zu scrollen. Bei Finger-Touch wird
    die Klasse entfernt → Touch scrollt weiterhin nativ. Mausrad bleibt von
    touch-action unberührt. */
-body.pen-active.pen-input-active .mod-main,
-body.pen-active.pen-input-active .mod-content,
-body.pen-active.pen-input-active .mod-content *,
-body.pen-active.pen-input-active .shell-main,
-body.pen-active.pen-input-active .shell-main *,
+body.pen-seite.pen-input-active .mod-main,
+body.pen-seite.pen-input-active .mod-content,
+body.pen-seite.pen-input-active .mod-content *,
 body.pen-active.pen-input-active .tool-ref__body,
 body.pen-active.pen-input-active .tool-ref__body *,
 body.pen-active.pen-input-active .tool-ref__blatt {

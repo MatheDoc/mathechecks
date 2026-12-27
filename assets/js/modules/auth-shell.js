@@ -39,6 +39,8 @@ function updateTopbarButton(button, state) {
   if (!button) return;
 
   syncXpIndicator(state?.configured ? state : null);
+  const guest = Boolean(state.configured && !state.user && !state.error && document.querySelector(".anmelden"));
+  document.documentElement.classList.toggle("gast", guest);
 
   const labelNode = button.querySelector("[data-auth-label]") || button.querySelector("span:last-child");
   const statusNode = document.querySelector("[data-auth-status]");

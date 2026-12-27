@@ -106,6 +106,30 @@
     background-position: -1px -1px;
 }
 
+/* Seiten ohne Werkzeugleiste: Stift-Werkzeuge als Zeile über dem Blatt; der Laser verblasst und fehlt hier,
+   geleert wird über den Papierkorb im Kopf */
+.tool-ref > #pen-toolbar {
+    flex: none;
+    min-height: 0;
+    z-index: 6;
+}
+
+.tool-ref > #pen-toolbar .pen-kasten {
+    position: static;
+    flex-flow: row wrap;
+    width: auto;
+    max-width: none;
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.tool-ref > #pen-toolbar :is(#pen-btn-laser, #pen-btn-clear, .pen-fab-sep) {
+    display: none;
+}
+
 /* KI: Hinweis und Knopf zum Kopieren des Prompts */
 .tool-ki {
     display: grid;
