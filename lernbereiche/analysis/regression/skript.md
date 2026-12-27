@@ -13,118 +13,133 @@ permalink: /lernbereiche/analysis/regression/skript.html
 
 # Regression: passende Funktionen zu Daten finden
 
-## Regression
+## Einführung
 
-Wie hängen zwei Größen voneinander ab? Diese Frage stellt sich in nahezu sämtlichen Gebieten, z. B. in der Wirtschaft (Wie hängt der Gewinn von der Absatzmenge ab?), in der Politik (Wie hängt die Bevölkerungsanzahl von der Zeit ab?) oder in den Naturwissenschaften (Wie hängt die zurückgelegte Fallstrecke eines frei fallenden Körpers von seiner Fallzeit ab?). Eine Antwort auf diese Frage kann aus einer konkreten mathematischen Funktion bestehen, die die beiden Größen zueinander in Beziehung setzt. Um eine solche Funktion zu finden, werden zunächst durch Umfragen, Messungen u. Ä. Datenpunkte ermittelt (z. B. x-Wert Jahreszahl, y-Wert Bevölkerungszahl). Im Anschluss sucht man dann nach einer Funktion, die diese Datenpunkte möglichst gut approximiert (annähert). Dieses Vorgehen heißt Regression. Dabei treten zwei Fragen auf:
+Ein Online-Shop hat fünf Monate lang unterschiedlich viel Geld für Werbung ausgegeben und jeweils den Umsatz notiert:
 
-1. Welche Funktionsart (linear, quadratisch, kubisch, exponentiell etc.) ist am ehesten geeignet?
-2. Welchen Wert haben die Parameter der gewählten Funktionsart (bei linearen Funktionen müssen z. B. die Werte der Steigung und des y-Abschnitts bestimmt werden)?
+| Werbeausgaben $x$ in 1 000 € | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Umsatz $y$ in 10 000 € | 2 | 3,5 | 3 | 5 | 5,5 |
+
+Mit welchem Umsatz kann der Shop rechnen, wenn er im nächsten Monat 6 000 € für Werbung ausgibt? In der Tabelle steht dieser Wert nicht. Offenbar wächst der Umsatz mit den Werbeausgaben, aber nicht ganz gleichmäßig: Von 2 000 € auf 3 000 € ist er sogar gesunken. Gesucht ist deshalb eine Funktion, die den Zusammenhang möglichst gut beschreibt, auch wenn sie nicht jeden Datenpunkt genau trifft. Eine solche Funktion zu Daten zu bestimmen, heißt **Regression**.
+
+Dabei treten zwei Fragen auf:
+
+1. **Welche Funktionsart passt?** Ein Blick auf die Punktwolke hilft: Liegen die Punkte ungefähr auf einer Geraden, auf einer Parabel oder auf einer anderen Kurve? Danach heißt die Regression linear, quadratisch, kubisch oder exponentiell.
+2. **Welche Koeffizienten passen am besten?** Bei einer Geraden sind das zum Beispiel die Steigung und der $y$-Achsenabschnitt.
+
+Um die erste Frage geht es im Widget. Überlege bei jeder Punktwolke zuerst selbst, welche Funktionsart passt, bevor die Lösung eingeblendet wird.
 
 {% include widgets/widget-punktwolke-regression.html %}
 
-Die erste Frage kann grob beantwortet werden, indem man die vorliegenden Datenpunkte graphisch darstellt und sich dann überlegt, welcher Funktionsgraph am besten zu der Punktwolke passt (hier gibt es natürlich auch systematischere Verfahren). Hat man sich bei der ersten Frage für eine lineare Funktion entschieden, so spricht man auch von einer linearen Regression (entsprechend: quadratisch, exponentiell etc.).
+Die Daten des Online-Shops liegen ungefähr auf einer Geraden, hier passt also eine lineare Regression.
 
-Die zweite Frage steht im Zentrum dieses Skripts. Zunächst klären wir, was „möglichst gut approximieren" überhaupt bedeutet. Danach bestimmen wir die Parameter rechnerisch: zuerst für lineare Funktionen mit zwei fertigen Formeln, anschließend für quadratische und kubische Funktionen über ein lineares Gleichungssystem. Zum Abschluss zeigen wir, wie der GTR dieselbe Rechnung auf Knopfdruck erledigt.
+## Regressionsfunktionen berechnen
 
-## Die Idee: quadratische Abweichungen minimieren
+Steht die Funktionsart fest, werden die Koeffizienten berechnet. Für Geraden gibt es fertige Formeln, für andere Funktionsarten führt der Weg über ein lineares Gleichungssystem.
 
-Wann approximiert eine Funktion die Datenpunkte möglichst gut? Um das zu präzisieren, vergleichen wir für eine Kandidatenfunktion $f$ an jeder gegebenen Stelle $x_i$ den Funktionswert $f(x_i)$ mit dem tatsächlich gemessenen Wert $y_i$. Die Differenz $y_i-f(x_i)$ heißt Abweichung (auch: Residuum). Anschaulich ist die Abweichung der senkrechte Abstand zwischen dem Datenpunkt $(x_i \mid y_i)$ und dem Graphen von $f$: Liegt der Datenpunkt oberhalb des Graphen, ist die Abweichung positiv, liegt er unterhalb, ist sie negativ.
+### Regressionsgerade mit Formeln berechnen
 
-Eine gute Funktion sollte insgesamt kleine Abweichungen haben. Die Abweichungen einfach zu addieren, ist allerdings keine gute Idee: Positive und negative Abweichungen heben sich gegenseitig auf, sodass auch eine schlecht passende Funktion eine Abweichungssumme nahe null haben kann. Deshalb werden die Abweichungen zuerst quadriert. Das hat zwei Effekte: Die Vorzeichen verschwinden (jede Abweichung zählt positiv), und große Abweichungen wiegen überproportional schwer.
+Durch die fünf Datenpunkte des Online-Shops lassen sich viele Geraden $f(x)=m\cdot x+b$ legen, die „ganz gut“ passen. Welche ist die beste?
 
-Als Gütekriterium dient also die Summe der Abweichungsquadrate. Für eine Gerade $f(x)=m\cdot x+b$ lautet sie
+**Abweichungen messen.** Für jeden Datenpunkt $(x_i\mid y_i)$ wird der gemessene Wert $y_i$ mit dem Funktionswert $f(x_i)$ verglichen. Die Differenz $y_i-f(x_i)$ heißt **Abweichung**. Sie ist positiv, wenn der Punkt oberhalb der Geraden liegt, und negativ, wenn er unterhalb liegt.
 
-$$S(m,b)=\sum_{i=1}^{n}\big(y_i-(m\cdot x_i+b)\big)^2.$$
+„Die beste Gerade ist die, bei der die Summe der Abweichungen null ist.“ Stimmt das? Nein. Positive und negative Abweichungen heben sich auf. Auch eine waagerechte Gerade in Höhe des mittleren Umsatzes hat die Summe null, obwohl sie den Anstieg gar nicht beschreibt. Deshalb werden die Abweichungen quadriert: Dann zählt jede positiv, und große Abweichungen fallen besonders ins Gewicht. Die beste Gerade ist die mit der kleinsten **Summe der quadrierten Abweichungen**. Dieses Vorgehen heißt **Methode der kleinsten Quadrate**.
 
-Die beste Gerade ist diejenige, für die $S(m,b)$ so klein wie möglich wird. Dieses Vorgehen heißt **Methode der kleinsten Quadrate**.
+Das Widget zeigt die Daten des Online-Shops. Jedes orange Quadrat gehört zu einer Abweichung, seine Fläche ist die quadrierte Abweichung.
 
-Im folgenden Widget kannst du die Steigung $m$ und den y-Achsenabschnitt $b$ einer Geraden selbst einstellen. Die Abweichungsquadrate werden als Flächen angezeigt, ihre Summe wird laufend berechnet.
+- Stelle $m$ und $b$ so ein, dass die Summe möglichst klein wird. Wie weit kommst du?
+- Blende dann die beste Gerade ein. Welchen $y$-Wert hat sie an der Stelle $x=3$?
 
 {% include widgets/widget-regression-minimierung.html %}
 
-Verändere $m$ und $b$ und versuche, die Summe der Abweichungsquadrate so klein wie möglich zu machen. Genau diese Minimierungsaufgabe lösen wir in den nächsten Abschnitten rechnerisch – die von dir gefundene beste Gerade lässt sich dann exakt bestimmen.
+**Die beste Gerade läuft durch den Schwerpunkt.** Im Mittel hat der Shop $\bar{x}=3$ für Werbung ausgegeben und $\bar{y}=3{,}8$ Umsatz gemacht. Der Punkt $(\bar{x}\mid\bar{y})=(3\mid 3{,}8)$ heißt **Schwerpunkt** der Daten, und genau durch ihn läuft die beste Gerade. Das ist plausibel: Liefe sie darüber oder darunter vorbei, lägen die Punkte im Mittel auf einer Seite der Geraden, und Verschieben würde die Abweichungen verkleinern. Mit dem Schwerpunkt ist nur noch die Steigung $m$ offen.
 
-## Spezialfall: Gerade durch zwei Punkte
-
-Bei genau zwei Datenpunkten $(x_1 \mid y_1)$ und $(x_2 \mid y_2)$ mit $x_1\neq x_2$ ist die Lösung bereits bekannt: Es gibt genau eine Gerade, die exakt durch beide Punkte verläuft. Beide Abweichungen sind dann null, also ist auch die Summe der Abweichungsquadrate $S=0$ – kleiner geht es nicht. Die beste Gerade im Sinne der Regression ist hier also einfach die Gerade durch die beiden Punkte.
-
-Ihre Steigung liefert die bekannte Steigungsformel
-
-$$m=\frac{y_2-y_1}{x_2-x_1},$$
-
-also Differenz der y-Werte geteilt durch Differenz der x-Werte. Den y-Achsenabschnitt $b$ erhält man anschließend, indem man einen der beiden Punkte in $y=m\cdot x+b$ einsetzt und nach $b$ auflöst.
-
-Ab drei Datenpunkten liegen die Punkte in der Regel nicht mehr exakt auf einer gemeinsamen Geraden. Dann ist $S=0$ nicht mehr erreichbar, und wir brauchen ein Verfahren, das die Gerade mit der kleinstmöglichen Abweichungssumme findet. Genau das leistet der nächste Abschnitt.
-
-## Lineare Regression
-
-Die Abweichungssumme $S(m,b)$ hängt von den beiden Parametern $m$ und $b$ ab. Um ihr Minimum zu finden, verwenden wir die gewöhnlichen Methoden der Differentialrechnung. Da hier zwei Variablen $m$ und $b$ auftreten, betrachten wir einmal $S$ in Abhängigkeit von $b$ mit Parameter $m$, d. h. $S_m(b)$, und einmal $S$ in Abhängigkeit von $m$ mit Parameter $b$, d. h. $S_b(m)$. Die notwendige Bedingung für Extrema besagt, dass $S'_m(b)=0$ und $S'_b(m)=0$ sein muss. Diese beiden Gleichungen können nun nach den beiden Unbekannten $m$ und $b$ aufgelöst werden (auf die hinreichende Bedingung verzichten wir hier, man kann zeigen, dass die Lösungen der notwendigen Bedingung wirklich extremal sind).
-
-### Beispiel
-
-Gegeben sind die drei Datenpunkte $(1 \mid 1)$, $(2 \mid 3)$ und $(3 \mid 2)$. Die Abweichungssumme für eine Gerade $f(x)=m\cdot x+b$ lautet
+**Die beste Steigung.** Dreht man eine Gerade um den Schwerpunkt, hängt die Summe der quadrierten Abweichungen nur noch von $m$ ab. Für den Online-Shop ergibt sich
 
 $$
-\begin{align*}
-S(m,b)&=\big(1-(m\cdot 1+b)\big)^2+\big(3-(m\cdot 2+b)\big)^2+\big(2-(m\cdot 3+b)\big)^2\\
-&=14m^2+12mb+3b^2-26m-12b+14.
-\end{align*}
+S(m)=10m^2-17m+8{,}3.
 $$
 
-Fasst man $m$ als Parameter auf und sortiert nach Potenzen von $b$, entsteht eine quadratische Funktion in $b$:
+Das ist eine nach oben geöffnete Parabel. Ihr kleinster Wert liegt am Scheitelpunkt, hier bei $m=\frac{17}{2\cdot 10}=0{,}85$. Dieselbe Überlegung führt für beliebige Datenpunkte auf die **Regressionsformeln**:
 
-$$S_m(b)=3b^2+(12m-12)\cdot b+\big(14m^2-26m+14\big)$$
+$$
+m=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (x_i-\bar{x})^2}, \qquad b=\bar{y}-m\cdot\bar{x}
+$$
 
-Ihre Ableitung nach $b$ wird null gesetzt:
+Das Zeichen $\sum$ bedeutet, dass über alle Datenpunkte summiert wird. Beim Online-Shop steht im Zähler $8{,}5$ und im Nenner $10$, die Regressionsgerade ist $f(x)=0{,}85x+1{,}25$.
 
-$$S'_m(b)=6b+12m-12=0$$
+**Was die Formeln sagen:**
 
-Genauso wird $S$ nach Potenzen von $m$ sortiert (jetzt ist $b$ der Parameter) 
+- **Zähler von $m$:** Er vergleicht, ob $x$- und $y$-Werte gemeinsam von ihren Mittelwerten abweichen. Gehören zu überdurchschnittlichen $x$-Werten meist auch überdurchschnittliche $y$-Werte, sind die Produkte überwiegend positiv und die Gerade steigt. Ist es umgekehrt, fällt sie.
+- **Nenner von $m$:** Er misst, wie weit die $x$-Werte streuen, und ist nie negativ. Das Vorzeichen der Steigung kommt also immer aus dem Zähler.
+- **Formel für $b$:** Sie ist die umgestellte Gleichung $\bar{y}=m\cdot\bar{x}+b$, also die Bedingung, dass der Schwerpunkt auf der Geraden liegt.
 
-$$S_b(m)=14m^2+(12b-26)\cdot m+\big(3b^2-12b+14\big)$$
+**Vorgehen.** Zuerst werden die Mittelwerte $\bar{x}$ und $\bar{y}$ berechnet, dann in einer Tabelle die Abweichungen von den Mittelwerten, ihre Produkte und die Quadrate der $x$-Abweichungen. Mit den beiden Summen folgt $m$ und danach $b$. Zur **Kontrolle** wird $\bar{x}$ in die fertige Gleichung eingesetzt: Es muss $\bar{y}$ herauskommen.
 
-und die Ableitung nach $m$ gleich null gesetzt
+**Typische Fehler:**
 
-$$S'_b(m)=28m+12b-26=0.$$
-
-Damit liegen zwei lineare Gleichungen für die beiden Unbekannten $m$ und $b$ vor. Die erste Gleichung liefert nach $b$ aufgelöst $b=2-2m$; eingesetzt in die zweite Gleichung:
-
-$$28m+12\cdot(2-2m)-26=0 \quad\Longrightarrow\quad 4m-2=0 \quad\Longrightarrow\quad m=0{,}5$$
-
-Mit $b=2-2\cdot 0{,}5=1$ lautet die beste Gerade also $f(x)=0{,}5x+1$.
-
-{% include graph.html
-	funktionen='[{"name":"f", "term":"0.5*x+1", "color":"#4363d8"}]'
-	punkte='[
-	 {"x":1,"y":1,"text":"(1 | 1)"},
-	 {"x":2,"y":3,"text":"(2 | 3)"},
-	 {"x":3,"y":2,"text":"(3 | 2)"}
-	]'
-	xachse="x"
-	yachse="y"
-	xmin=0
-	xmax=4
-	ymin=0
-	ymax=4
-%}
-
-Beachte: Abgeleitet wird hier nach $x$, sondern nach $m$ bzw. nach $b$. Die Datenwerte $x_i$ und $y_i$ sind feste Zahlen aus der Wertetabelle; die Variablen der Funktion $S$ sind die Parameter der gesuchten Geraden.
-
-Für den allgemeinen Fall betrachten wir $n$ Datenpunkte $(x_1 \mid y_1),\,(x_2 \mid y_2),\,\ldots,\,(x_n \mid y_n)$ und gehen genauso vor wie im Beispiel – nur mit Summenzeichen statt konkreter Zahlen: Die Abweichungssumme $S(m,b)$ wird einmal als Funktion $S_m(b)$ und einmal als Funktion $S_b(m)$ aufgefasst, beide Ableitungen werden null gesetzt, und das entstehende Gleichungssystem wird nach $m$ und $b$ aufgelöst.
-
-Man kann zeigen (siehe Exkurs unten), dass die beiden Gleichungen $S'_m(b)=0$ und $S'_b(m)=0$ zu folgenden **Regressionsformeln** führen:
-
-$$m=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (x_i-\bar{x})^2}, \qquad b=\bar{y}-m\cdot\bar{x}$$
-
-Dabei sind $\bar{x}$ und $\bar{y}$ die Mittelwerte der x-Werte bzw. der y-Werte. In der Praxis legt man eine Tabelle mit den Abweichungen $x_i-\bar{x}$ und $y_i-\bar{y}$ an, bildet daraus die Produkte und Quadrate und summiert.
-
-Die beiden Formeln lassen sich anschaulich deuten: Der Zähler der $m$-Formel misst, ob die x- und y-Werte gemeinsam von ihren Mittelwerten abweichen – liegen $x_i$ und $y_i$ tendenziell gleichzeitig über bzw. unter ihrem Mittelwert, sind die Produkte überwiegend positiv und die Steigung wird positiv. Der Nenner misst die Streuung der x-Werte. (Der Zähler trägt übrigens – bis auf einen Faktor – den Namen *Kovarianz*.) Stellt man die $b$-Formel zu $\bar{y}=m\cdot\bar{x}+b$ um, ergibt sich ein nützlicher Merksatz: **Die Regressionsgerade läuft immer durch den Schwerpunkt $(\bar{x} \mid \bar{y})$ der Datenpunkte.** Das eignet sich hervorragend als Plausibilitätskontrolle: Einfach $\bar{x}$ in die berechnete Regressionsfunktion einsetzen – es muss $\bar{y}$ herauskommen.
+- Vorzeichen verlieren: Das Produkt zweier negativer Abweichungen ist positiv.
+- im Nenner die $y$-Abweichungen quadrieren statt der $x$-Abweichungen
+- erst alle Abweichungen addieren und dann multiplizieren: Die Summe der Abweichungen vom Mittelwert ist immer null. Es werden erst die Produkte gebildet und dann addiert.
 
 {% include check-anker.html nummer="1" %}
 
+### Regressionsfunktionen über ein LGS bestimmen
+
+Nicht jede Punktwolke passt zu einer Geraden. Für Parabeln oder Funktionen dritten Grades gibt es keine so handlichen Formeln. Das Prinzip bleibt aber gleich: Gesucht sind die Koeffizienten, für die die Summe der quadrierten Abweichungen am kleinsten ist. Ein Minimum lässt sich mit Ableitungen finden.
+
+**Das Verfahren am Beispiel der Geraden.** Für die Daten des Online-Shops $(1\mid 2)$, $(2\mid 3{,}5)$, $(3\mid 3)$, $(4\mid 5)$, $(5\mid 5{,}5)$ und den Ansatz $f(x)=m\cdot x+b$ lautet die Summe
+
+$$
+\begin{align*}
+S(m,b)=\;&\big(2-(m\cdot 1+b)\big)^2+\big(3{,}5-(m\cdot 2+b)\big)^2+\big(3-(m\cdot 3+b)\big)^2\\
++\;&\big(5-(m\cdot 4+b)\big)^2+\big(5{,}5-(m\cdot 5+b)\big)^2.
+\end{align*}
+$$
+
+Die Daten sind feste Zahlen, die Variablen sind jetzt die Koeffizienten $m$ und $b$. Weil es zwei sind, wird zweimal abgeleitet: einmal nach $m$, dabei wird $b$ wie eine feste Zahl behandelt, und einmal nach $b$, dabei ist $m$ fest. Solche Ableitungen heißen **partielle Ableitungen**. Man schreibt $S'_b(m)$ für die Ableitung nach $m$ bei festem $b$ und $S'_m(b)$ für die Ableitung nach $b$ bei festem $m$. Am Minimum sind beide null:
+
+$$
+\begin{align*}
+S'_b(m)&=110m+30b-131=0\\
+S'_m(b)&=30m+10b-38=0
+\end{align*}
+$$
+
+Das ist ein lineares Gleichungssystem mit zwei Gleichungen für zwei Unbekannte. Seine Lösung ist $m=0{,}85$ und $b=1{,}25$, also dieselbe Gerade, die auch die Regressionsformeln liefern. Dass wirklich ein Minimum vorliegt, muss nicht extra geprüft werden: Eine Summe von Quadraten ist nach unten beschränkt, und das Gleichungssystem hat hier nur eine Lösung.
+
+**Andere Funktionsarten.** Der Weg ist immer derselbe, nur die Anzahl der Koeffizienten ändert sich. Für jeden Koeffizienten gibt es eine partielle Ableitung und damit eine Gleichung:
+
+| Regression | Ansatz | Unbekannte = Gleichungen |
+|---|---|---|
+| linear | $f(x)=mx+b$ | 2 |
+| quadratisch | $f(x)=ax^2+bx+c$ | 3 |
+| kubisch | $f(x)=ax^3+bx^2+cx+d$ | 4 |
+
+Beim quadratischen Ansatz lauten die Bedingungen zum Beispiel
+
+$$
+S'_{b,c}(a)=0, \qquad S'_{a,c}(b)=0, \qquad S'_{a,b}(c)=0.
+$$
+
+„Bei einer quadratischen Regression entsteht ein quadratisches Gleichungssystem.“ Stimmt das? Nein. Quadriert werden die Datenwerte $x_i$, und das sind feste Zahlen. Die gesuchten Koeffizienten stehen im Ansatz nur in der ersten Potenz. Nach dem Ableiten von $S$ entsteht deshalb **immer ein lineares Gleichungssystem**.
+
+**Rechnereinsatz.** Von Hand wären diese Rechnungen lang. Entscheidend ist, den Ansatz zu wählen, die Summe der quadrierten Abweichungen richtig aufzustellen und die Bedingungen zu nennen. Das Ableiten übernimmt ein Taschenrechner, der mit Termen rechnen kann, das Lösen des Gleichungssystems jeder Rechner mit LGS-Funktion.
+
+**Sonderfall: wenige Punkte.** Gibt es genauso viele Datenpunkte (mit verschiedenen $x$-Werten) wie Koeffizienten, geht der Graph genau durch alle Punkte: eine Gerade durch zwei Punkte, eine Parabel durch drei. Dann ist die Summe der quadrierten Abweichungen null, kleiner geht es nicht. In diesem Fall genügt es, die Punkte in den Ansatz einzusetzen.
+
+**Typische Fehler:**
+
+- nach $x$ ableiten: Abgeleitet wird nach den Koeffizienten, $x$ kommt in $S$ gar nicht mehr vor.
+- die Klammer um den Funktionsterm vergessen: Abgezogen wird der ganze Funktionswert.
+- einen Datenpunkt auslassen: Jeder Punkt liefert genau einen Summanden.
+
+{% include check-anker.html nummer="2" %}
+
 ### Exkurs: Herleitung der Regressionsformeln
 
-Dieser Abschnitt zeigt, wie die beiden Regressionsformeln entstehen. Er kann beim ersten Lesen übersprungen werden.
+Dieser Abschnitt zeigt, wie die beiden Regressionsformeln entstehen, wenn man mit beliebigen Datenpunkten statt mit konkreten Zahlen rechnet. Er kann beim ersten Lesen übersprungen werden.
 
 Leitet man $S(m,b)=\sum\big(y_i-(m\cdot x_i+b)\big)^2$ nach $b$ ab (bei festem $m$) und setzt die Ableitung gleich null, ergibt sich nach Division durch $-2$ und Ausmultiplizieren die erste Gleichung. Analog liefert das Ableiten nach $m$ (bei festem $b$) die zweite Gleichung:
 
@@ -154,116 +169,86 @@ $$\begin{aligned}
 
 Damit sind beide Regressionsformeln hergeleitet.
 
-## Weitere Regressionsfunktionen
+## Regressionsfunktionen anwenden
 
-Die gleiche Methode funktioniert auch für andere Funktionstypen. Beim quadratischen Ansatz $f(x)=ax^2+bx+c$ lautet die Abweichungssumme
+Eine Regressionsfunktion ist kein Selbstzweck: Mit ihr werden Fragen beantwortet, für die es keine Messwerte gibt. Dabei ist immer mitzudenken, wie gut die Funktion zu den Daten passt.
 
-$$S(a,b,c)=\sum_{i=1}^{n}\big(y_i-(a x_i^2+b x_i+c)\big)^2.$$
+### Regression im Sachzusammenhang
 
-Sie hängt jetzt von drei Koeffizienten ab. Das Rezept bleibt dasselbe: $S$ wird nacheinander als Funktion jeweils eines Koeffizienten betrachtet (die anderen beiden festgehalten), abgeleitet und die Ableitung gleich null gesetzt.
+Für den Online-Shop beschreibt $f(x)=0{,}85x+1{,}25$ den Umsatz (in 10 000 €) in Abhängigkeit von den Werbeausgaben $x$ (in 1 000 €). Mit dieser Funktion lassen sich Fragen beantworten, die die Tabelle offenlässt.
 
-$$S'_{b,c}(a)=0 \qquad S'_{a,c}(b)=0 \qquad S'_{a,b}(c)=0$$
+**Koeffizienten deuten.** Die Steigung $0{,}85$ bedeutet: Je 1 000 € zusätzlicher Werbung steigt der Umsatz nach dem Modell um $0{,}85\cdot 10\,000$ €, also um 8 500 €. Der $y$-Achsenabschnitt $1{,}25$ ist der Umsatz ohne Werbung, nach dem Modell 12 500 €.
 
-Dies ist ein lineares 3×3-Gleichungssystem in den Unbekannten $a$, $b$ und $c$. Es kann mit dem GTR oder dem Gauß-Algorithmus gelöst werden. Analog der kubische Ansatz $f(x)=ax^3+bx^2+cx+d$: Hier entsteht ein 4×4-LGS mit den Unbekannten $a$, $b$, $c$ und $d$.
+**Prognose.** Die Stelle ist gegeben, der Funktionswert gesucht: Der $x$-Wert wird eingesetzt. Bei Werbeausgaben von 6 000 € ist $f(6)=6{,}35$, der Shop kann also mit etwa 63 500 € Umsatz rechnen.
 
-Obwohl die Regressionsfunktionen z. B. quadratisch oder kubisch sind, entsteht **immer ein lineares Gleichungssystem**, weil die gesuchten Koeffizienten linear in den Ansatz eingehen (sie werden nur mit festen Zahlen wie $x_i^2$ oder $x_i^3$ multipliziert und aufaddiert). Ob der Graph gekrümmt ist, spielt für die Struktur der Gleichungen keine Rolle.
+**Umkehrfrage.** Der Funktionswert ist gegeben, die Stelle gesucht: Eine Gleichung wird gelöst. Soll der Umsatz 80 000 € erreichen, führt $f(x)=8$ auf $x\approx 7{,}94$. Nötig sind also rund 7 940 € Werbeausgaben.
 
-{% include check-anker.html nummer="2" %}
+Bei einer quadratischen Regressionsfunktion hat die Gleichung oft zwei Lösungen. Welche passt, entscheidet der Sachzusammenhang: Liegt sie im sinnvollen Bereich? Ist nach einem Anstieg oder nach einem Rückgang gefragt? Bei Formulierungen wie „erstmals“ oder „fällt unter“ hilft eine Skizze des Graphen.
 
-## Regression im Sachzusammenhang
+**Grenzen des Modells.** „Mit 100 000 € Werbung macht der Shop nach dem Modell 862 500 € Umsatz.“ Stimmt das? Gerechnet ist es richtig, denn $f(100)=86{,}25$. Glaubwürdig ist es nicht. Die Daten reichen nur von 1 000 € bis 5 000 €. Je weiter eine Prognose diesen Bereich verlässt (**Extrapolation**), desto unsicherer wird sie. Das Modell weiß nichts von Sättigung, neuen Konkurrenten oder plötzlichen Trendwechseln. Auch unmögliche Werte wie negative Konzentrationen oder Stückzahlen zeigen, dass der sinnvolle Bereich verlassen ist.
 
-In Anwendungsaufgaben wird typischweise eine Regressionsfunktion ermittelt, um im Anschluss Sachfragen beantworteten zu können. Möchte man beispielsweise wissen, wie hoch die Bevölkerung eines Landes in 20 Jahren ist oder wann sie um 10 % zugenommen hat, so könnten wir zunächst aus den historischen Daten eine Regressionsfunktion bestimmen um dann diese Fragen zu beantworten. 
+**Typische Fehler:**
 
-Hinweis: Eine Regressionsfunktion beschreibt die Daten in dem Bereich, in dem gemessen wurde. Je weiter eine Prognose diesen Datenbereich verlässt (sogenannte Extrapolation), desto unzuverlässiger wird sie. Ein Modell, das die ersten Monate gut beschreibt, weiß nichts über plötzliche Trendwechsel, Sättigungseffekte oder Ereignisse weit in der Zukunft. Es lohnt sich also immer zu fragen, ob ein prognostizierter Wert im Sachkontext überhaupt noch plausibel ist.
+- Einheiten übersehen: $f(6)=6{,}35$ sind nicht 6,35 €, sondern 63 500 €.
+- Zeitangaben falsch einsetzen: Zählt $t$ die Jahre seit 2020, gehört zum Jahr 2026 der Wert $t=6$.
+- bei der Umkehrfrage den gegebenen $y$-Wert für $x$ einsetzen
 
 {% include check-anker.html nummer="3" %}
 
-## Regression mit dem GTR
+### Regression mit dem GTR und Bestimmtheitsmaß
 
-Alle bisherigen Rechenschritte erledigt auch der GTR auf Knopfdruck: Daten eingeben, Regressionsart wählen, Koeffizienten ablesen. Der GTR führt im Hintergrund die oben erläuterten Rechnungen durch. Dabei können viele GTR auch die Regressionsfunktion bestimmen, wenn kein LGS vorliegt. Bei einer exponentiellen Regression mit dem Ansatz $f(x)=a\cdot e^{bx}$ geht beispielsweise der Parameter $b$ nicht linear in den Ansatz ein, deshalb führt das Ableiten hier auf kein lineares Gleichungssystem. Die exponentielle Regression lässt sich also nicht direkt über ein LGS bestimmen, der GTR liefert aber trotzdem eine Lösung.
+Der GTR erledigt eine Regression auf Knopfdruck: Daten als Listen eingeben, Regressionsart wählen, Koeffizienten ablesen. Für die Daten des Online-Shops liefert er bei linearer Regression wieder $f(x)=0{,}85x+1{,}25$. Die Entscheidung für die Funktionsart nimmt er niemandem ab.
 
-Zum Schluss stellt sich die Frage, wie gut die gefundene Funktion die Daten beschreibt. Dafür wird in der Regel das Bestimmtheitsmaß $R^2$ verwendet. Es nimmt Werte zwischen 0 und 1 an. Je näher $R^2$ an 1 liegt, desto besser passt die gewählte Funktion zu den Daten. Auch dieser Wert wird direkt vom GTR angegeben. Vereinfacht gesagt ist die Regression für
+**Regressionsart wählen.** Zuerst werden die Datenpunkte graphisch dargestellt. Ihr Verlauf gibt den Hinweis:
 
-- $R^2>0{,}9$ gut bis sehr gut,
-- $0{,}7< R^2<0{,}9$ akzeptabel,
-- $R^2< 0{,}7$ schwach.
+| Regression | Funktionsgleichung | typischer Verlauf der Punkte |
+|---|---|---|
+| linear | $f(x)=ax+b$ | gleichmäßig steigend oder fallend |
+| quadratisch | $f(x)=ax^2+bx+c$ | ein Hoch- oder Tiefpunkt |
+| kubisch | $f(x)=ax^3+bx^2+cx+d$ | Wechsel der Krümmung |
+| exponentiell | $f(x)=a\cdot e^{bx}$ | Änderung immer um etwa denselben Faktor in gleichen Abständen |
 
-Im folgenden verwenden wir den [Casio fx-CG 20](https://www.casio-schulrechner.de/materialdatenbanken/data/Kurzanleitung_FX-CG20V2.pdf "Anleitung"). Andere Taschenrechner funktionieren ähnlich, z. B. der [Casio fx-CP400](https://www.casio-schulrechner.de/materialdatenbanken/data/Hilfekatalog%20Classpad%20400%20Sekundarstufe%20I.pdf "Anleitung").
+Bei der exponentiellen Regression steht der Koeffizient $b$ im Exponenten. Das Ableiten der Abweichungssumme führt hier nicht auf ein lineares Gleichungssystem. Der GTR hat dafür ein eigenes Verfahren, die Bedienung bleibt gleich.
 
-<!--### Beispiel: Lineare Regression
+**Bestimmtheitsmaß.** Wie gut passt die gefundene Funktion? Darüber gibt das **Bestimmtheitsmaß** $R^2$ Auskunft, das der GTR mit den Koeffizienten anzeigt. Es liegt zwischen 0 und 1. Je näher es an 1 liegt, desto besser passt die Funktion zu den Daten. Als grobe Orientierung gilt:
 
-Gegeben sind folgende Werte:
+- $R^2\geq 0{,}9$: gute bis sehr gute Anpassung
+- $0{,}7\leq R^2<0{,}9$: akzeptable Anpassung
+- $R^2<0{,}7$: schwache Anpassung
 
-| x   | 0,5   | 1,5   | 2,5  | 3,5  | 4,5  |
-| y   | -2,67 | -0,77 | 0,81 | 2,39 | 4,24 |
+Beim Online-Shop ist $R^2\approx 0{,}870$. Die Gerade beschreibt den Zusammenhang also akzeptabel, der Umsatz hängt aber nicht allein von der Werbung ab.
+
+„Je größer $R^2$, desto besser die Prognose.“ Stimmt das? Nein. Eine ganzrationale Funktion vierten Grades geht genau durch alle fünf Datenpunkte des Shops und hat $R^2=1$. Für 6 000 € Werbeausgaben sagt sie aber einen Umsatz von $-80\,000$ € voraus:
 
 {% include graph.html
-	funktionen='[]'
-	punkte='[
-	 {"x":0.5,"y":-2.67,"text":"Messpunkt 1"},
-	 {"x":1.5,"y":-0.77,"text":"Messpunkt 2"},
-	 {"x":2.5,"y":0.81,"text":"Messpunkt 3"},
-	 {"x":3.5,"y":2.39,"text":"Messpunkt 4"},
-	 {"x":4.5,"y":4.24,"text":"Messpunkt 5"}
+	funktionen='[
+	 {"name":"f(x)", "term":"0.85*x+1.25", "beschreibung":"lineare Regression"},
+	 {"name":"g(x)", "term":"-17/48*x^4+103/24*x^3-859/48*x^2+731/24*x-14.5", "beschreibung":"Funktion vierten Grades"}
 	]'
-	xachse="x"
-	yachse="y"
+	punkte='[
+	 {"x":1,"y":2,"text":"(1 | 2)"},
+	 {"x":2,"y":3.5,"text":"(2 | 3,5)"},
+	 {"x":3,"y":3,"text":"(3 | 3)"},
+	 {"x":4,"y":5,"text":"(4 | 5)"},
+	 {"x":5,"y":5.5,"text":"(5 | 5,5)"}
+	]'
+	titel="Lineare Regression und Funktion vierten Grades"
+	xachse="Werbeausgaben x in 1 000 €"
+	yachse="Umsatz y in 10 000 €"
 	xmin=0
-	xmax=5
-	ymin=-4
-	ymax=5
+	xmax=6.5
+	ymin=-9
+	ymax=9
 %}
 
-Wir vermuten, dass die Datenpunkte in etwa auf einer Geraden liegen, daher wird mit dem GTR eine lineare Regression durchgeführt:
+$R^2$ misst nur, wie gut die Funktion zu den **vorhandenen** Daten passt. Zusätzlich muss ihr Verlauf zum Sachzusammenhang passen. Ist $R^2$ bei zwei Funktionsarten fast gleich, ist die einfachere meist die bessere Wahl.
 
-- Menü 2 (Statistik) auswählen
-- in List1 und List2 die x- und y-Werte der Datenpunkte eingeben
-- Graph1 wählen um Datenpunkte anzeigen zu lassen
-- CALC wählen und Regressionsart festlegen (hier: $X$ für eine lineare Regression)
-- evtl.: Regressionsfunktion präzisieren (hier kann einfach $ax+b$ gewählt werden)
-- im Anschluss werden die Parameter der Regressionsfunktion angezeigt (hier $a=1{,}70$ und $b=-3{,}45$)
-- DRAW zeigt die Datenpunkte und den Graphen der Regressionsfunktion an
-- Die Regressionsfunktion lautet also $f(x)=1{,}70x-3{,}45$.
-- Das Bestimmtheitsmaß lautet $R^2=0{,}999$. Dieser Wert liegt sehr nah an $1$, die lineare Regression ist also gut geeignet, um den Zusammenhang zwischen den beiden Größen zu beschreiben.
+**Typische Fehler:**
 
-### Beispiel: Quadratische Regression
+- $x$- und $y$-Liste vertauschen
+- Koeffizienten falsch zuordnen: Der GTR nennt sie $a$, $b$, $c$, …, die angezeigte Funktionsgleichung sagt, welcher wohin gehört.
+- $R^2$ mit $r$ verwechseln: Zeigt der GTR beide Werte an, ist $R^2$ das Bestimmtheitsmaß.
 
-Gegeben sind folgende Werte:
-
-| x   | -7     | -3     | 1    | 6    | 11     |
-| y   | -47,24 | -14,85 | 5,83 | 2,42 | -34,33 |
-
-{% include graph.html
-	funktionen='[]'
-	punkte='[
-	 {"x":-7,"y":-47.24,"text":"Messpunkt 1"},
-	 {"x":-3,"y":-14.85,"text":"Messpunkt 2"},
-	 {"x":1,"y":5.83,"text":"Messpunkt 3"},
-	 {"x":6,"y":2.42,"text":"Messpunkt 4"},
-	 {"x":11,"y":-34.33,"text":"Messpunkt 5"}
-	]'
-	xachse="x"
-	yachse="y"
-	xmin=-8
-	xmax=12
-	ymin=-50
-	ymax=10
-%}
-
-Wir vermuten, dass die Datenpunkte in etwa auf einer Parabel liegen, daher wird mit dem GTR eine quadratische Regression durchgeführt:
-
-- Menü 2 (Statistik) auswählen
-- in List1 und List2 die x- und y-Werte der Datenpunkte eingeben
-- Graph1 wählen um Datenpunkte anzeigen zu lassen
-- CALC wählen und Regressionsart festlegen (hier: $X^2$ für eine quadratische Regression)
-- evtl.: Regressionsfunktion präzisieren (hier gibt es keine Auswahl)
-- im Anschluss werden die Parameter der Regressionsfunktion angezeigt (hier $a=-0{,}59$, $b=3{,}20$ und $c=2{,}74$)
-- DRAW zeigt die Datenpunkte und den Graphen der Regressionsfunktion an
-- Die Regressionsfunktion lautet also $f(x)=-0{,}59x^2+3{,}20x+2{,}74$.
-- Das Bestimmtheitsmaß lautet $R^2=0{,}994$. Dieser Wert liegt sehr nah an $1$, die quadratische Regression ist also gut geeignet, um den Zusammenhang zwischen den beiden Größen zu beschreiben.
--->
-
+Im folgenden Beispiel verwenden wir den [Casio fx-CG 20](https://www.casio-schulrechner.de/materialdatenbanken/data/Kurzanleitung_FX-CG20V2.pdf "Anleitung"). Andere Taschenrechner funktionieren ähnlich, z. B. der [Casio fx-CP400](https://www.casio-schulrechner.de/materialdatenbanken/data/Hilfekatalog%20Classpad%20400%20Sekundarstufe%20I.pdf "Anleitung").
 
 {% include check-anker.html nummer="4" %}
-
-

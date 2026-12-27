@@ -95,6 +95,11 @@
     color: var(--text);
 }
 
+.mod-script-content :is(p, li) a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+}
+
 /* Tabellen so breit wie ihr Inhalt; wird es eng, brechen Texte in den Zellen um, erst danach wird gescrollt */
 .mod-script-content > .table-scroll {
     max-width: var(--lesebreite);

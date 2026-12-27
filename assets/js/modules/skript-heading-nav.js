@@ -1,22 +1,17 @@
 // Skript: #check-N und die Check-Liste der Leiste springen zum Anfang des Check-Abschnitts; die Liste folgt dem Scrollen.
 import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261227-umbau";
 
-// Der Check-Anker schließt seinen Abschnitt ab (docs/inhalte.md, „Gliederung nach Checks“). Der Anfang ist die ###-Überschrift
-// davor. Skripte ohne diese Gliederung: bei mehreren oder keinen ### die ##-Überschrift, ohne Überschrift der Anker selbst.
+// Der Check-Anker schließt seinen Abschnitt ab (docs/inhalte.md, „Gliederung nach Checks“), der Anfang ist die
+// ###-Überschrift davor. Fehlt sie, bleibt der Anker selbst das Ziel.
 function abschnittsAnfaenge(root) {
     const anfaenge = new Map();
-    let block = null;
-    let unter = [];
-    root.querySelectorAll("h2, h3, .check-anker[data-nummer]").forEach((node) => {
-        if (node.matches("h2")) {
-            block = node;
-            unter = [];
-        } else if (node.matches("h3")) {
-            if (!/^(Exkurs|Beispiel)/.test(node.textContent.trim())) unter.push(node);
+    let anfang = null;
+    root.querySelectorAll("h3, .check-anker[data-nummer]").forEach((node) => {
+        if (node.matches("h3")) {
+            anfang = node;
         } else {
-            anfaenge.set(node, (unter.length === 1 ? unter[0] : block || unter[0]) || node);
-            block = null;
-            unter = [];
+            anfaenge.set(node, anfang || node);
+            anfang = null;
         }
     });
     return anfaenge;
