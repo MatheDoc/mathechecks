@@ -469,8 +469,8 @@ function ansichtBearbeiten() {
   return `<div class="sh-fenster__inhalt" tabindex="-1">
       <h2 class="sh-fenster__titel" id="mcFensterTitel">Auswahl bearbeiten</h2>
       <div class="mc-felder">
-        <label class="mc-feld"><span>Name</span><input type="text" id="mcName" maxlength="80" value="${esc(entwurf.name)}" placeholder="z.${NBSP}B. Klausur Stochastik"></label>
-        <label class="mc-feld"><span>Termin (freiwillig)</span><input type="date" id="mcTermin" min="${datumText(new Date())}" value="${esc(entwurf.termin)}"></label>
+        <label class="feld"><span>Name</span><input type="text" id="mcName" maxlength="80" value="${esc(entwurf.name)}" placeholder="z.${NBSP}B. Klausur Stochastik"></label>
+        <label class="feld"><span>Termin (freiwillig)</span><input type="date" id="mcTermin" min="${datumText(new Date())}" value="${esc(entwurf.termin)}"></label>
       </div>
       <div class="mc-baum">${baum}</div>
     </div>

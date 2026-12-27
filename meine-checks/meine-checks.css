@@ -202,37 +202,8 @@
     margin: 14px 0 20px;
 }
 
-.mc-feld {
-    display: grid;
-    gap: 4px;
-    color: var(--text-dim);
+.mc-felder .feld {
     flex: 1 1 200px;
-    font-size: .92rem;
-    font-weight: 600;
-}
-
-.mc-feld input {
-    box-sizing: border-box;
-    width: 100%;
-    height: 44px;
-    padding: 0 12px;
-    border: 1px solid var(--field-border);
-    border-radius: var(--field-radius);
-    background: var(--field-bg);
-    color: var(--text);
-    font: inherit;
-    font-size: 1rem;
-    font-weight: 400;
-}
-
-/* Kalendersymbol des Browsers im dunklen Modus hell */
-html:not(.light) .mc-feld input {
-    color-scheme: dark;
-}
-
-.mc-feld input:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
 }
 
 @container ub (max-width: 620px) {

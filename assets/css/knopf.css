@@ -2,10 +2,10 @@
    .knopf          normal (Nebenaktion mit Rahmen, z. B. „Zurück“)
    .knopf--haupt   Hauptknopf (Prüfen, Weiter, Antworten …), eine Farbe für alle Module
    .knopf--still   Nebenaktion im Kartenfuß; sieht aus wie .knopf
-   .btn-ghost/.btn-primary (Konto) sind dieselben beiden Knöpfe unter altem Namen.
+   .knopf--gefahr  löscht endgültig (Konto): Schrift und Rand rot
    Eingebunden über shared.css. */
 
-:is(.knopf, .btn-ghost, .btn-primary) {
+.knopf {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -27,21 +27,21 @@
     transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-:is(.knopf, .btn-ghost):hover:not(:disabled) {
+.knopf:hover:not(:disabled) {
     border-color: var(--field-border);
 }
 
-:is(.knopf, .btn-ghost, .btn-primary):active:not(:disabled) {
+.knopf:active:not(:disabled) {
     translate: 0 2px;
     box-shadow: 0 1px 0 var(--border);
 }
 
-:is(.knopf, .btn-ghost, .btn-primary):focus-visible {
+.knopf:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
 
-:is(.knopf, .btn-ghost, .btn-primary):disabled {
+.knopf:disabled {
     opacity: .55;
     cursor: default;
 }
@@ -50,26 +50,31 @@
     display: none;
 }
 
-:is(.knopf--haupt, .btn-primary) {
+.knopf--haupt {
     border: 0;
     background: var(--accent);
     box-shadow: 0 3px 0 var(--accent-dark);
     color: var(--on-accent);
 }
 
-:is(.knopf--haupt, .btn-primary):hover:not(:disabled) {
+.knopf--haupt:hover:not(:disabled) {
     background: color-mix(in srgb, var(--accent) 88%, white);
 }
 
-:is(.knopf--haupt, .btn-primary):active:not(:disabled) {
+.knopf--haupt:active:not(:disabled) {
     box-shadow: 0 1px 0 var(--accent-dark);
 }
 
-:is(.knopf--haupt, .btn-primary):disabled {
+.knopf--haupt:disabled {
     opacity: 1;
     background: var(--border);
     box-shadow: none;
     color: var(--text-dim);
+}
+
+.knopf--gefahr {
+    border-color: color-mix(in srgb, var(--rose) 45%, var(--border));
+    color: var(--rose);
 }
 
 /* Hauptknopf mit Wartezeit (Recall): gesperrt, füllt sich in --wartezeit von links, dann frei.
