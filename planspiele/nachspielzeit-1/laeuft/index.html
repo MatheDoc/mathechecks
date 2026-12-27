@@ -36,11 +36,11 @@
     henk: 'Der Verein hat einen Jüngeren gefunden. Der kann es sogar mit dem Fuß.',
   };
 
-  /* ================= Links Sparplan, dann der Vertrag, je mit Ratenleiste; rechts Formelblatt und Taschenrechner ================= */
+  /* ================= Links Sparplan, dann der Vertrag, je mit Zeitstrahl; rechts Formelblatt und Taschenrechner ================= */
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, tag = vor => `<p class="zahltag">Gezahlt wird immer <b>${P.wann(vor)}</b>.</p>`;
   function links(s) {
     const { wer, vor, vorW, zahler } = s, zwei = K.ab(4), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
-    if (zwei) return `<div class="panel eng"><h3>Vertrag mit ${zahler.dem}</h3>${dl([['Zahlung im Jahr', eur(s.A)], ['Läuft noch', jahre(s.M)], ['Angebot, einmalig heute', eur(s.X)]])}${tag(vorW)}${Zeitstrahl.raten({ n: s.M, vor: vorW, heute: K.ab(6) })}</div>
+    if (zwei) return `<div class="panel eng"><h3>Vertrag mit ${zahler.dem}</h3>${dl([['Zahlung im Jahr', eur(s.A)], ['Läuft noch', jahre(s.M)], ['Angebot, einmalig heute', eur(s.X)]])}${tag(vorW)}${Zeitstrahl.raten({ n: s.M, vor: vorW })}</div>
       <div class="panel eng"><h3>Außerdem</h3>${dl([['Zinssatz im Jahr', pz(s.p)], [`${wer.name}s Sparziel`, eur(s.S)]])}</div>${notiz}`;
     return `<div class="panel eng"><h3>Sparplan für ${wer.name}</h3>${dl([['Ziel', eur(s.S)], ['Karriereende', `nach ${jahren(s.n)}`], [`${wer.name}s Idee, im Jahr`, eur(s.E)]])}${tag(vor)}${Zeitstrahl.raten({ n: s.n, vor })}</div>
       <div class="panel eng"><h3>Bei der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)]])}<p class="small dim" style="margin-top:4px">Zinsen gibt es zu Silvester. Vereinfacht: ohne Steuern.</p></div>${notiz}`;
@@ -77,7 +77,7 @@
       start: { titel: 'Wer denkt an später?', text: 'Drei Leute verdienen gerade gut, aber nicht mehr lange. Danach soll genug auf dem Konto sein. Such dir jemanden aus und finde heraus, wie viel dafür jedes Jahr gespart werden muss.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('endwertNach', 'endwertVor', 'barwertNach', 'barwertVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => Formelblatt.neu('endwertNach', 'endwertVor', 'barwertNach', 'barwertVor'), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen }, meldung,
     pruefeAntwort: () => '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : Klienten.kurz(q.soll, 2) + Kern.NB + q.einheit,
     bilanz(s) {

@@ -17,7 +17,7 @@ Der zweite Teil hängt nicht von der eigenen Entscheidung 1 ab. Die passende Ann
 
 ## Bildschirm
 
-Links steht der Kredit, wie er gerade ist: bis zum neuen Zinssatz mit den Angaben vom Anfang, danach mit der Restschuld. Die Zeitleiste zeigt die ganze Laufzeit mit „heute“ am Ende der Zinsbindung. Rechts liegt von Anfang an das Formelblatt mit Annuitätenformel, $A = T_1 \cdot q^n$ und Restschuldformel. Welche passt, sagt es nicht.
+Links steht der Kredit, wie er gerade ist: bis zum neuen Zinssatz mit den Angaben vom Anfang, danach mit der Restschuld. Die Zeitleiste zeigt die ganze Laufzeit, der Ring steht am Ende der Zinsbindung, also heute. Rechts liegt von Anfang an das Formelblatt mit Annuitätenformel, $A = T_1 \cdot q^n$ und Restschuldformel. Welche passt, sagt es nicht.
 
 Im Lauf stehen oben die Restschuld und darunter jede Zahlung, geteilt in Zinsen und Tilgung: im ersten mit der alten Annuität als gestrichelter Linie, im zweiten mit dem alten Ende und der eigenen Antwort als senkrechten Strichen.
 

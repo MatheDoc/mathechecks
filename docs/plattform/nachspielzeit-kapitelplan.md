@@ -124,8 +124,7 @@ Bedingungen für die Ziehung:
 
 - **Taschenrechner** aus dem Baustein, erweitert um `log` mit Basis (gebaut), weil die Plattform $\log_a(b)$ schreibt.
 - **Formelblatt** (gebaut für Zinseszinsformel, Rentenendwert, Rentenbarwert, Kapitalaufbau und -abbau, Annuitätenformel, Restschuldformel und $A = T_1 \cdot q^n$, vom Autor am 2026-12-26 für gut befunden): Man wählt den Umformungsschritt, das Blatt führt ihn auf beiden Seiten aus. So geht es ohne Zettel, und das Umformen gehört trotzdem dazu; Aufbau in `planspiele/nachspielzeit-1/README.md`.
-- **Zeitstrahl** (gebaut, ab „Zwei Verträge“; „Das Handgeld“ kommt ohne aus): Die Zahlungen stehen schon da, man wählt den Stichtag und sieht, wie viele Jahre jede Zahlung wandert. Eintragen von Hand entfiel, damit die Bedienung einfach bleibt.
-- **Ratenleiste** (gebaut, Stufe 2): ein Punkt je Zahlung zu Neujahr oder Silvester; Antippen zeigt, wie viele Jahre sie bis zum Ende liegt.
+- **Zeitstrahl** (gebaut, in allen Kapiteln gleich): Linie mit Jahreszahlen, Ring für heute, Punkt je Zahlung, bei Krediten ein Strich je Jahr. In „Zwei Verträge“ wählt man darauf den Stichtag und sieht, wie viele Jahre jede Zahlung wandert; sonst ist er nur zum Ansehen.
 - **Tilgungsplan** (gebaut, Stufe 3): zeigt nur Werte, die man selbst gerechnet hat; Aufbau ebenfalls dort.
 
 Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
@@ -144,6 +143,7 @@ Stand 2026-12-27, gelten auch für die übrigen Kapitel:
 - **Entscheidungen:** Die letzte muss nicht das Schwerste sein, aber etwas Anspruch haben, etwa ein Umstellen. Zwei Kapitel hintereinander fragen nicht dasselbe.
 - **Umstellen:** Ein Knopf im Formelblatt macht genau einen Schritt, so wie man ihn aufschreiben würde.
 - **Blättern** (`blaettern: true`) und **„→ Antwort“** (`antwort: true` am Taschenrechner) gehören in jedes Kapitel.
+- **Zeitstrahl:** überall dasselbe Zeichen. Was heute ist, sagt das Szenario, der Ring zeigt es ohne Schrift. Texte daneben passen zu den Zahlen darauf („erstmals in 2 Jahren“, nicht „ab Jahr 3“).
 - **Kulisse:** hochwertig, aber im Hintergrund.
 
 ## Reihenfolge

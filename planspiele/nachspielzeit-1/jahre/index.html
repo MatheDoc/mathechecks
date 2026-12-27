@@ -17,6 +17,7 @@
 <script src="../../kapitel-baustein/spiel.js"></script>
 <script src="../plan.js"></script>
 <script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
 <script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
 <script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
 <script src="../../nachspielzeit-gemeinsam/lauf.js"></script>
@@ -33,7 +34,7 @@
   /* ================= Links der Kredit, wie er gerade steht; rechts Formelblatt und Taschenrechner ================= */
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
   /* Zeitleiste vom heutigen Tag bis zum geplanten Ende: ein Strich je Jahr, das Pausenjahr ist hell */
-  const zeitleiste = (n, pause) => `<div class="zeit" role="img" aria-label="Zeitleiste: heute, geplantes Ende in ${jahren(n)}${pause ? ', das erste Jahr ist die Tilgungspause' : ''}"><span class="st" style="left:0;width:100%"></span>${pause ? `<span class="st um" style="left:0;width:${100 / n}%"></span><span class="zs" style="left:0;transform:none">Pause</span>` : ''}${Array.from({ length: n - 1 }, (_, i) => `<span class="strich" style="left:${100 * (i + 1) / n}%"></span>`).join('')}<span class="pt ende" style="left:100%"></span><span class="pt jetzt" style="left:0"></span><span class="na li"><b>heute</b><br>Jahr 0</span><span class="na re">geplantes Ende<br>Jahr ${n}</span></div>`;
+  const zeitleiste = (n, pause) => Zeitstrahl.linie({ n, striche: true, ...pause ? { hell: [0, 1], oben: [[0, 'Pause']] } : {}, sagt: `geplantes Ende in ${jahren(n)}${pause ? ', das erste Jahr ist die Tilgungspause' : ''}` });
   /* Fehlt im letzten Jahr, und solange nach der Zahl der Zahlungen gefragt ist, die sich hier ablesen ließe */
   const silvester = '<p class="small dim" style="margin-top:4px">Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p>';
   function links(s) {

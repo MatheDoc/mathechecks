@@ -1,6 +1,6 @@
 # Rente mit 34 (Nachspielzeit, Stufe „Abpfiff“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, zweiter Teil am 2026-12-27 neu (Angebotsvergleich, Wunsch des Autors), vom Autor noch nicht gesichtet. Checks: Rentenrechnung 02, 06, 01. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Zahlungsleiste und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, zweiter Teil am 2026-12-27 neu (Angebotsvergleich, Wunsch des Autors), vom Autor noch nicht gesichtet. Checks: Rentenrechnung 02, 06, 01. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Zeitstrahl und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
 
 ## Ablauf
 
@@ -35,7 +35,7 @@ Fünf kleine und zwei große. Die Fragen 1, 2 und 4 haben zwei Fassungen.
 | 6 | groß | was die später beginnende jährliche Zahlung am Ende wert ist (Endwert, Zahlungen zählen) |
 | 7 | klein | um wie viel das bessere Angebot besser ist |
 
-Links stehen alle drei Angebote mit ihren Zahlungen als Punkte auf einer gemeinsamen Jahresleiste. Eine Zahlung zu Neujahr „ab Jahr 3“ liegt dort bei 2, dem Beginn von Jahr 3.
+Links stehen alle drei Angebote mit ihren Zahlungen als Punkte über einem gemeinsamen Zeitstrahl. Der Beginn heißt „erstmals in 3 Jahren“ statt „ab Jahr 3“, denn das liegt bei Zahlung zu Neujahr auf der 2.
 
 ## Lauf
 

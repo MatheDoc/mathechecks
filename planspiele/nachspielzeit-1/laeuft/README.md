@@ -1,6 +1,6 @@
 # Solange es läuft (Nachspielzeit, Stufe „Abpfiff“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor gesichtet, zweiter Teil am 2026-12-27 neu. Checks: Rentenrechnung 01, 03, 06. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Ratenleiste und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor gesichtet, zweiter Teil am 2026-12-27 neu. Checks: Rentenrechnung 01, 03, 06. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Zeitstrahl und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
 
 ## Ablauf
 

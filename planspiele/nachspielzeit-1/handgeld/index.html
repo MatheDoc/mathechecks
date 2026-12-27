@@ -16,6 +16,7 @@
 <script src="../../kapitel-baustein/spiel.js"></script>
 <script src="../plan.js"></script>
 <script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
 <script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
 <script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
 <script src="../../nachspielzeit-gemeinsam/lauf.js"></script>
@@ -26,11 +27,11 @@
   const K = Kapitel, P = Handgeld, { zahl, eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { FARBEN, LEUTE, zimmer, auftritt, ziel } = NachBilder, F = { ...FARBEN, ...K.farben() }, { saeulen, legende } = NachLauf, d0 = x => eur(Math.round(x), 0);
 
   /* ================= Links Vertrag und Konto, rechts Formelblatt und Taschenrechner ================= */
-  /* Zeitleiste mit den Zinssätzen. Die Lage von „heute“ ist begrenzt, damit sich die Beschriftungen nicht berühren; wie viele Jahre noch bleiben, rechnet man selbst aus. */
+  /* Zeitstrahl mit den Zinssätzen. Nur hier steht „heute“ am Ring, danach ist er bekannt. Die Lage von heute ist begrenzt, damit sich die Wörter nicht berühren; ohne Striche, denn wie viele Jahre noch bleiben, rechnet man selbst aus. */
   function zeitleiste({ n, m, p1, p2 }, zwei) {
-    const x = 100 * Math.min(.62, Math.max(.3, m / n)), an = (l, w = '') => `style="left:${l}%${w && `;width:${w}%`}"`;
-    return zwei ? `<div class="zeit" role="img" aria-label="Zeitleiste: Jahr 0 angelegt, bis heute (Jahr ${m}) ${pz(p1)}, ab heute bis zum Karriereende (Jahr ${n}) ${pz(p2)}"><span class="st um" ${an(0, x)}></span><span class="st" ${an(x, 100 - x)}></span><span class="zs" ${an(x / 2)}>${pz(p1)}</span><span class="zs neu" ${an(50 + x / 2)}>${pz(p2)}</span><span class="pt" ${an(0)}></span><span class="pt ende" ${an(100)}></span><span class="pt jetzt" ${an(x)}></span><span class="na li">angelegt<br>Jahr 0</span><span class="na" ${an(x)}><b>heute</b><br>Jahr ${m}</span><span class="na re">Karriereende<br>Jahr ${n}</span></div>`
-      : `<div class="zeit" role="img" aria-label="Zeitleiste: von heute (Jahr 0) bis zum Karriereende (Jahr ${n}) ${pz(p1)} Zinsen im Jahr"><span class="st" ${an(0, 100)}></span><span class="zs" ${an(50)}>${pz(p1)} Zinsen im Jahr</span><span class="pt ende" ${an(100)}></span><span class="pt jetzt" ${an(0)}></span><span class="na li"><b>heute</b><br>Jahr 0</span><span class="na re">Karriereende<br>Jahr ${n}</span></div>`;
+    const mitte = 100 * Math.min(.62, Math.max(.3, m / n)), lage = j => j === 0 ? 3.5 : j === n ? 96.5 : mitte;
+    return zwei ? Zeitstrahl.linie({ n, heute: m, lage, zahlen: [0, m, n], hell: [0, m], oben: [[0, pz(p1), mitte / 2], [n, pz(p2), 50 + mitte / 2]], unten: [[0, 'angelegt'], [m, 'heute'], [n, 'Karriereende']], sagt: `Jahr 0 angelegt, bis heute ${pz(p1)}, danach bis zum Karriereende in Jahr ${n} ${pz(p2)}` })
+      : Zeitstrahl.linie({ n, lage, zahlen: [0, n], oben: [[0, `${pz(p1)} Zinsen im Jahr`, 50]], unten: [[0, 'heute'], [n, 'Karriereende']], sagt: `bis zum Karriereende in Jahr ${n} ${pz(p1)} Zinsen im Jahr` });
   }
   function links(s) {
     const zwei = K.ab(4), { wer } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS || q.id === 'zwischen' })))}</div>`;

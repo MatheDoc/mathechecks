@@ -17,6 +17,7 @@
 <script src="../../kapitel-baustein/spiel.js"></script>
 <script src="../plan.js"></script>
 <script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
 <script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
 <script src="../../nachspielzeit-gemeinsam/tilgungsplan.js"></script>
 <script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
@@ -28,7 +29,7 @@
 
   /* ================= Links Laden, Kreditrahmen oder Vertrag; rechts erst der Tilgungsplan, ab der ersten Entscheidung das Formelblatt ================= */
   /* Zeitleiste des Kredits, ein Strich je Zahlung */
-  const zeitleiste = n => `<div class="zeit" role="img" aria-label="Zeitleiste: heute (Jahr 0) wird der Kredit ausgezahlt, danach ${zahl(n)} Zahlungen, nach Jahr ${n} ist er abbezahlt"><span class="st" style="left:0;width:100%"></span><span class="zs" style="left:50%">${zahl(n)} gleiche Zahlungen</span>${Array.from({ length: n - 1 }, (_, i) => `<span class="strich" style="left:${100 * (i + 1) / n}%"></span>`).join('')}<span class="pt ende" style="left:100%"></span><span class="pt jetzt" style="left:0"></span><span class="na li"><b>heute</b><br>Jahr 0</span><span class="na re">abbezahlt<br>Jahr ${n}</span></div>`;
+  const zeitleiste = n => Zeitstrahl.linie({ n, striche: true, sagt: `${zahl(n)} gleiche Zahlungen, nach Jahr ${n} ist der Kredit abbezahlt` });
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
   const silvester = '<p class="small dim" style="margin-top:4px">Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p>';
   function links(s) {

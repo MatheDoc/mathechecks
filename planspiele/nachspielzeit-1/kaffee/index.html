@@ -17,6 +17,7 @@
 <script src="../../kapitel-baustein/spiel.js"></script>
 <script src="../plan.js"></script>
 <script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
 <script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
 <script src="../../nachspielzeit-gemeinsam/tilgungsplan.js"></script>
 <script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
@@ -32,8 +33,8 @@
 
   /* ================= Links der Kredit, rechts erst der fleckige Tilgungsplan, ab dem Verkauf das Formelblatt ================= */
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, klebt = '<span class="dim">unlesbar</span>';
-  /* Zeitleiste ab heute: ein Strich je Zahlung, Punkt beim Verkauf */
-  const zeitleiste = (m, n) => `<div class="zeit" role="img" aria-label="Zeitleiste: heute, Verkauf in ${jahren(m)}, ohne Verkauf wäre der Kredit in ${jahren(n)} abbezahlt"><span class="st" style="left:0;width:100%"></span><span class="zs" style="left:${Math.max(24, Math.min(76, 100 * m / n))}%">Verkauf in ${jahren(m)}</span>${Array.from({ length: n - 1 }, (_, i) => i + 1 === m ? '' : `<span class="strich" style="left:${100 * (i + 1) / n}%"></span>`).join('')}<span class="pt ende" style="left:${100 * m / n}%"></span><span class="pt jetzt" style="left:0"></span><span class="na li"><b>heute</b><br>Jahr 0</span><span class="na re">Kreditende<br>Jahr ${n}</span></div>`;
+  /* Zeitleiste ab heute: ein Strich je Jahr, Punkt beim Verkauf */
+  const zeitleiste = (m, n) => Zeitstrahl.linie({ n, striche: true, punkte: [m], oben: [[m, 'Verkauf']], sagt: `Verkauf in ${jahren(m)}, ohne Verkauf wäre der Kredit in ${jahren(n)} abbezahlt` });
   function links(s) {
     const zwei = K.ab(4), { laden, wahl } = s, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
     if (zwei) return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl([['Heute noch offen', eur(s.E)], ['Annuität', eur(s.A)], ['Zinssatz im Jahr', pz(s.p)]])}${zeitleiste(s.m, s.m + s.offen)}<p class="small dim" style="margin-top:4px">Gezahlt wird zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p></div>${notiz}`;

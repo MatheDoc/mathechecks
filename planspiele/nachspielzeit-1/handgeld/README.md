@@ -17,7 +17,7 @@ Angelegt wird unabhängig von Entscheidung 1 der richtige Betrag, aufgerundet au
 
 ## Zeitleiste
 
-Im Konto steht eine Zeitleiste mit „heute“, Karriereende und dem Zinssatz über jedem Abschnitt (Autor, 2026-12-26: Man soll sehen, wo man sich zeitlich befindet). Sie nennt Jahreszahlen, aber nicht, wie viele Jahre noch bleiben; das ist Teil der zweiten Entscheidung. Die Lage von „heute“ ist nicht ganz maßstäblich, damit die Beschriftungen Platz haben.
+Im Konto steht eine Zeitleiste mit „heute“, Karriereende und dem Zinssatz über jedem Abschnitt. Nur hier steht „heute“ als Wort am Ring, danach ist das Zeichen bekannt (Autor, 2026-12-26: Man soll sehen, wo man sich zeitlich befindet). Sie nennt Jahreszahlen, aber nicht, wie viele Jahre noch bleiben; das ist Teil der zweiten Entscheidung. Die Lage von „heute“ ist nicht ganz maßstäblich, damit die Beschriftungen Platz haben.
 
 ## Fragen
 

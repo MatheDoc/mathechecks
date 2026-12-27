@@ -23,7 +23,7 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 |---|---|
 | `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Mila, Rudi und Henk (`ABPFIFF`), Café, Fitnessstudio und Hotel (`LEBEN`), Schreibweisen für Jahre, Prozent, Zinsfaktoren, Namensschild der Beraterin (`nenne`). Ohne Browser nutzbar. |
 | `formelblatt.js` | `Formelblatt`: Formeln am Bildschirm umstellen und auswerten. `tu`, `frei` und `wert` sind ohne Browser nutzbar. |
-| `zeitstrahl.js` | `Zeitstrahl`: wann welche Zahlung kommt, siehe unten |
+| `zeitstrahl.js` | `Zeitstrahl`: Linie mit heute und Zahlungen, in allen Kapiteln gleich, siehe unten |
 | `lauf.js` | `NachLauf`: Säulen Jahr für Jahr, Legende, Text und Strecken für die Läufe |
 | `renten.js` | `Renten`: End- und Barwert, Laufzeiten, Konto, Terme und Wertung für „Solange es läuft“ und „Rente mit 34“. Ohne Browser nutzbar. |
 | `rentenlauf.js` | `RentenLauf`: die Läufe Ansparen und Auszahlen für dieselben Kapitel, nach `lauf.js` laden |
@@ -32,7 +32,7 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | `abpfiff.css` | Farben der Stufe Abpfiff, nach `nachspielzeit.css` laden |
 | `pruefe_formelblatt.js` | Prüfung des Formelblatts (Deno) |
 | `bilder.js` | `NachBilder`: Kulissen der drei Stufen, Kartenbilder aller neun Kapitel, LED-Schrift, Zielbilder, Personen (`LEUTE`) |
-| `nachspielzeit.css` | Farben der Stufe Anpfiff, Aussehen von Formelblatt, Zeitstrahl und Ratenleiste. |
+| `nachspielzeit.css` | Farben der Stufe Anpfiff, Aussehen von Formelblatt, Zeitstrahl. |
 
 ### Formelblatt
 
@@ -62,11 +62,13 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 
 ### Zeitstrahl
 
+- In allen Kapiteln gleich (Autor, 2026-12-27): Linie mit Jahreszahlen, der **Ring ist heute**, ein **Punkt ist eine Zahlung**, bei Krediten steht je Jahr ein Strich. „heute“ steht nur in „Das Handgeld“ als Wort am Ring. Sonst bekommen nur Besonderheiten ein Wort (Verkauf, Pause).
+- `Zeitstrahl.linie({ n, heute, punkte, striche, hell, oben, unten })` für alles, was man nur ansieht. Ab 15 Jahren steht nicht jede Zahl da.
+- `Zeitstrahl.raten({ n, vor })`: gleiche Zahlungen zu Neujahr (`vor`, Jahr 0 bis n − 1) oder zu Silvester (Jahr 1 bis n). Antippen entfiel: Wie lange eine Zahlung liegt, lässt sich abzählen, und der Lauf zeigt es.
 - `Zeitstrahl.karte({ n, zahlungen: [{ j, w }] })`: Zahlung `w` in Jahr `j`, `w: null` steht als „?“ da.
-- Ein Tipp auf ein Jahr macht es zum Stichtag. Bögen zeigen dann, wie viele Jahre jede Zahlung vor oder zurück wandert. Der Zeitstrahl rechnet nichts und sagt nicht, welcher Stichtag passt.
+- In der `karte` macht ein Tipp auf ein Jahr es zum Stichtag. Bögen zeigen dann, wie viele Jahre jede Zahlung vor oder zurück wandert. Der Zeitstrahl rechnet nichts und sagt nicht, welcher Stichtag passt.
 - Beträge antippen setzt sie in den Taschenrechner.
-- **Ratenleiste** für gleiche Zahlungen: `Zeitstrahl.raten({ n, vor })`, ein Punkt je Zahlung, zu Neujahr (`vor`, Jahr 0 bis n − 1) oder zu Silvester (Jahr 1 bis n). Antippen zeigt, wie viele Jahre eine Zahlung bis zum Ende liegt. Stand: `rate: null`. Mit `heute: true` zeigt sie, in wie vielen Jahren eine Zahlung kommt (Barwert). Mit `fehlt: true` sind es Entnahmen, und sie zeigt, wie lange das Geld bis zum Ende fehlt. Ab 15 Jahren stehen nur Anfang und Ende da.
-- Einbinden: `stichtag: null` im Stand (`neu`) und `aktionen: { …, ...Zeitstrahl.aktionen }`. Je Bildschirm nur ein Zeitstrahl.
+- Einbinden: `stichtag: null` im Stand (`neu`) und `aktionen: { …, ...Zeitstrahl.aktionen }`. Nur für `karte`, davon je Bildschirm nur eine.
 
 ## Prüfen ohne Windows (Cloud)
 

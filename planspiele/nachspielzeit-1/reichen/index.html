@@ -31,12 +31,12 @@
   /* der neue Beruf */
   const BERUF = { mila: 'Ich werde Trainerin! Jetzt darf ich vom Rand aus „Zehen strecken!“ rufen.', rudi: 'Ich sitze jetzt in der Jury einer Gesangsshow! Ich muss nur nicken und gerührt sein.', henk: 'Ich werde Torwarttrainer! Jetzt fliegen die Bälle endlich auf andere.' };
 
-  /* ================= Links das Konto mit Zahlungsleiste, rechts Formelblatt und Taschenrechner ================= */
+  /* ================= Links das Konto mit Zeitstrahl, rechts Formelblatt und Taschenrechner ================= */
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, tag = (was, vor) => `<p class="zahltag">${was} immer <b>${P.wann(vor)}</b>.</p>`, gross = t => t.replace(/^(die|das|der) /, '');
   function links(s) {
     const { wer, vor, vor2, N } = s, zwei = K.ab(4), ding = gross(wer.traum[0]), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
     const konto = zwei ? dl([['Heute auf dem Konto', eur(s.G)], ['Einzahlung im Jahr', eur(s.A)], ['So lange', jahre(s.M)]]) + tag('Eingezahlt wird', vor2) + Zeitstrahl.raten({ n: s.M, vor: vor2 })
-      : dl([['Heute auf dem Konto', eur(s.K)], ['Entnahme im Jahr', eur(s.R)], ['So lange', `${jahre(N)}, bis ${P.ALTER + N}`]]) + tag('Abgehoben wird', vor) + Zeitstrahl.raten({ n: N, vor, fehlt: true });
+      : dl([['Heute auf dem Konto', eur(s.K)], ['Entnahme im Jahr', eur(s.R)], ['So lange', `${jahre(N)}, bis ${P.ALTER + N}`]]) + tag('Abgehoben wird', vor) + Zeitstrahl.raten({ n: N, vor });
     return `<div class="panel eng"><h3>Konto von ${wer.name}</h3>${konto}</div>
       <div class="panel eng">${dl([['Zinssatz im Jahr', pz(s.p)], [`${ding} kostet`, eur(zwei ? s.Z2 : s.Z)], ...(zwei ? [['Entnahme bisher', eur(s.R)]] : [])])}<p class="small dim" style="margin-top:4px">Zinsen gibt es zu Silvester, ohne Steuern.</p></div>${notiz}`;
   }
@@ -86,7 +86,7 @@
       start: { titel: 'Wer hat einen Traum?', text: 'Vom Ersparten leben und trotzdem einen Traum haben: Geht das? Such dir jemanden aus und finde heraus, was am Ende übrig bleibt.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor'), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen }, meldung,
     pruefeAntwort: () => '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {

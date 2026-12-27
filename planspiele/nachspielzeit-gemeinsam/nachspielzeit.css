@@ -7,9 +7,6 @@ input.gross { width: 146px; } .antwort:not(.breit) { margin-left: 74px; } .antwo
 .panel.eng { padding: 12px 16px; }
 .dl { margin-top: 6px; } 
 /* Zeitleiste: ausgefüllt ist, was vergangen ist; der Ring steht auf heute */
-.zeit { position: relative; height: 72px; margin: 8px 6px 7px; font-size: 14px; line-height: 1.25; color: var(--dim); } .zeit > * { position: absolute; white-space: nowrap; } .zeit .st { top: 24px; height: 5px; background: rgba(159,240,222,.28); border-radius: 3px; } .zeit .st.um { background: #9ff0de; } .zeit .zs { top: 0; transform: translateX(-50%); font-weight: 600; color: var(--text); } .zeit .zs.neu { color: var(--akzent); }
-.zeit .pt { top: 21px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #9ff0de; } .zeit .pt.ende { background: var(--tief); border: 2px solid var(--dim); } .zeit .pt.jetzt { top: 18px; width: 17px; height: 17px; margin-left: -8.5px; background: var(--akzent); border: 3px solid var(--tief); box-shadow: 0 0 0 2px var(--akzent); }
-.zeit .na { top: 37px; transform: translateX(-50%); text-align: center; } .zeit .na.li { transform: none; left: -6px; text-align: left; } .zeit .na.re { transform: none; right: -6px; text-align: right; } .zeit .na b { color: var(--akzent); }
 
 /* Formelblatt */
 .fblatt { font-size: 15px; } .fblatt i, .gl { font-family: Cambria, "Times New Roman", serif; } .fblatt button { background: var(--panel-hi); border: 1px solid var(--border); border-radius: 7px; color: var(--text); min-height: 34px; padding: 3px 9px; font: 600 16px/1.1 Cambria, "Times New Roman", serif; white-space: nowrap; } .fblatt button:hover:not(:disabled) { border-color: var(--akzent); } .fblatt button:disabled { opacity: .35; cursor: default; }
@@ -32,21 +29,24 @@ mjx-container mjx-assistive-mml { width: 1px !important; }
 a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(255,176,103,.6); }
 .stufe .karten:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); gap: 14px; } .karten:has(> :nth-child(4)) .modell { padding-inline: 14px; } .karten:has(> :nth-child(4)) .modell canvas { width: calc(100% + 28px); margin-inline: -14px; height: 150px; } .karten:has(> :nth-child(4)) h3 { font-size: 21px; }
 
-/* Zeitstrahl (zeitstrahl.js) */
+/* Zeitstrahl (zeitstrahl.js): --y ist die Höhe der Linie. Ring heißt heute, Punkt heißt Zahlung */
+.zl { --y: 11px; position: relative; height: 42px; margin-top: 9px; font-size: 14px; line-height: 18px; color: var(--text); } .zl.mo { --y: 33px; height: 64px; } .zl.mu { height: 60px; } .zl.mo.mu { height: 82px; } .zl > * { position: absolute; white-space: nowrap; }
+.zl-l { top: calc(var(--y) - 1.5px); height: 3px; background: var(--rand); border-radius: 2px; } .zl-l.hell { top: calc(var(--y) - 2.5px); height: 5px; background: #9ff0de; } .zl-s { top: calc(var(--y) - 5px); width: 2px; height: 10px; margin-left: -1px; background: var(--dim); }
+.zl > i { top: calc(var(--y) - 5.5px); width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--akzent); } .zl.eng > i { top: calc(var(--y) - 2.5px); width: 5px; height: 5px; margin-left: -2.5px; }
+.zl-h { position: absolute; box-sizing: border-box; width: 21px; height: 21px; margin-left: -10.5px; border-radius: 50%; border: 3px solid var(--text); background: var(--tief); pointer-events: none; } .zl .zl-h { top: calc(var(--y) - 10.5px); } .zl.eng .zl-h { width: 15px; height: 15px; margin-left: -7.5px; top: calc(var(--y) - 7.5px); }
+.zl-z { top: calc(var(--y) + 12px); transform: translateX(-50%); font-weight: 600; } .zl-o { top: 0; transform: translateX(-50%); font-weight: 600; } .zl-u { top: calc(var(--y) + 29px); transform: translateX(-50%); color: var(--dim); } .zl .li { transform: none; left: 0; } .zl .re { transform: none; right: 0; }
+.zst-ob .zl-h { bottom: -12px; }
 .zst { margin-top: 8px; } .zst-ob { position: relative; height: 46px; } .zst-ob > i { position: absolute; bottom: 0; width: 2px; height: 12px; margin-left: -1px; background: var(--akzent); }
 .zst-z { position: absolute; top: 0; height: 34px; padding: 0 9px; border-radius: 8px; border: 1.5px solid var(--akzent); background: var(--panel-hi); color: var(--text); font: 700 15px/1 system-ui; white-space: nowrap; } span.zst-z { display: inline-flex; align-items: center; border-style: dashed; color: var(--akzent); padding-inline: 14px; } button.zst-z:hover { filter: brightness(1.2); }
 .zst-j { display: flex; border-top: 3px solid var(--rand); } .zst-j button { flex: 1; min-width: 0; height: 34px; padding: 0; background: none; border: 0; border-radius: 0 0 8px 8px; font: 600 15px system-ui; color: var(--text); } .zst-j button:hover { background: var(--panel-hi); } .zst-j button.an { background: var(--akzent); color: #1a1400; }
 .zst-un { position: relative; height: 44px; } .zst-un svg { position: absolute; inset: 0 0 auto; width: 100%; height: 24px; } .zst-un path { fill: none; stroke: var(--akzent); stroke-width: 2px; vector-effect: non-scaling-stroke; } .zst-un > b { position: absolute; top: 0; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom: 9px solid var(--akzent); } .zst-w { position: absolute; inset: 22px 0 0; } .zst-w span { position: absolute; font-size: 14px; color: var(--text); white-space: nowrap; }
 .zst-un > .small { padding-top: 3px; line-height: 1.35; }
-/* Ratenleiste: Punkt über dem Jahr heißt, hier wird gezahlt */
-.rl-j { display: flex; } .rl-j > * { flex: 1; min-width: 0; height: 46px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; background: none; border: 0; border-bottom: 3px solid var(--rand); font: 600 14px/1.4 system-ui; color: var(--dim); } .rl-j button { color: var(--text); cursor: pointer; } .rl-j button i { width: 13px; height: 13px; border-radius: 50%; background: var(--akzent); } .rl-j button:hover { background: var(--panel-hi); } .rl-j button.an { background: var(--akzent); color: #1a1400; border-radius: 8px 8px 0 0; } .rl-j button.an i { background: #1a1400; }
 .quer { text-decoration: overline; text-decoration-thickness: 1.5px; }
 .zahltag { margin-top: 7px; font-size: 15px; color: var(--text); } .zahltag b { color: var(--akzent); }
-.rl-j span.z { color: var(--text); } .rl-j span.z i { width: 13px; height: 13px; border-radius: 50%; background: var(--akzent); }
 /* Rentenbarwert: Schritte in zwei Reihen */
 .fkn.viele { display: flex; flex-wrap: wrap; gap: 5px; } .fkn.viele button { flex: 1 0 auto; padding-left: 9px; padding-right: 9px; } .fkn.viele .zur { flex: 0 0 34px; }
 .fpaar { display: inline-flex; gap: 4px; } .fpaar .reiter { padding: 1px 7px; }
-/* Angebotsvergleich (rente34): je Angebot eine Zeile und seine Zahlungen als Punkte, darunter eine gemeinsame Jahresleiste */
+/* Angebotsvergleich (rente34): je Angebot eine Zeile und seine Zahlungen als Punkte, darunter ein gemeinsamer Zeitstrahl. Blasse Punkte: Betrag noch offen */
 .ang { margin-top: 6px; } .ang-t { font-size: 14.5px; line-height: 1.3; margin-top: 6px; } .ang-t b { display: block; color: var(--text); } .ang-t span { color: var(--dim); white-space: nowrap; }
-.ang-p, .ang-j { display: flex; } .ang-p > i, .ang-j > span { flex: 1; min-width: 0; text-align: center; } .ang-p { height: 13px; align-items: center; } .ang-p > i.z::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--akzent); vertical-align: top; box-sizing: border-box; } .ang-p.offen > i.z::before { background: none; border: 2px solid var(--akzent); }
-.ang-p > i { line-height: 9px; font-size: 9px; } .ang-j { border-top: 2px solid var(--rand); margin: 3px 0 2px; font-size: 13px; color: var(--text); }
+.ang-p { display: flex; } .ang-p > i { flex: 1; min-width: 0; text-align: center; } .ang-p { height: 13px; align-items: center; } .ang-p > i.z::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--akzent); vertical-align: top; box-sizing: border-box; } .ang-p.offen > i.z::before { background: var(--dim); }
+.ang-p > i { line-height: 9px; font-size: 9px; } .ang .zl { margin-top: 2px; }

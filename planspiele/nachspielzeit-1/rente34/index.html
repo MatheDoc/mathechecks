@@ -29,19 +29,19 @@
 (() => {
   const K = Kapitel, P = Rente34, { NB, eur, zahl, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { LEUTE, tribuene, morgenbild } = NachBilder, { ansparen, auszahlen } = RentenLauf;
 
-  /* ================= Links Rente mit Zahlungsleiste, dann die drei Angebote mit ihren Zahlungen als Punkte, rechts Formelblatt und Taschenrechner ================= */
+  /* ================= Links Rente mit Zeitstrahl, dann die drei Angebote mit ihren Zahlungen als Punkte, rechts Formelblatt und Taschenrechner ================= */
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, tag = (was, vor) => `<p class="zahltag">${was} immer <b>${P.wann(vor)}</b>.</p>`;
   /* Zahlungen in Jahr j, 0 ist heute; offen: Betrag noch unbekannt */
   function angebote(s) {
     const { M, d, vorW, b, a, c1, e, c2 } = s, ab = vorW ? 0 : 1, reihe = (name, text, kommt, offen) => `<p class="ang-t"><b>${name}</b><span>${text}</span></p><div class="ang-p${offen ? ' offen' : ''}">${Array.from({ length: M + 1 }, (_, j) => `<i${kommt(j) ? ' class="z"' : ''}></i>`).join('')}</div>`;
-    return `<div class="ang">${reihe(s.lieb, 'jedes Jahr, Betrag noch offen', j => j >= ab && j < M + ab, true)}${reihe(s.jaehrlich, `${eur(b)} im Jahr, aber erst ab Jahr ${d + 1}`, j => j >= d + ab && j < M + ab)}${reihe(s.einzeln, `${eur(c1)} nach ${a}, ${eur(c2)} nach ${jahren(e)}`, j => j === a || j === e)}
-      <div class="ang-j">${Array.from({ length: M + 1 }, (_, j) => `<span>${j}</span>`).join('')}</div></div><p class="small dim">0 ist heute, 1 das Ende von Jahr 1. Jährlich gezahlt wird immer ${P.wann(vorW)}.</p>`;
+    return `<div class="ang">${reihe(s.lieb, 'jedes Jahr, Betrag noch offen', j => j >= ab && j < M + ab, true)}${reihe(s.jaehrlich, `${eur(b)} jährlich, erstmals in ${jahren(d + ab)}`, j => j >= d + ab && j < M + ab)}${reihe(s.einzeln, `${eur(c1)} nach ${a}, ${eur(c2)} nach ${jahren(e)}`, j => j === a || j === e)}
+      ${Zeitstrahl.linie({ n: M, sagt: `Vergleich nach ${jahren(M)}` })}</div><p class="zahltag">Jährlich gezahlt wird immer <b>${P.wann(vorW)}</b>.</p>`;
   }
   function links(s) {
     const { wer, vor, N } = s, zwei = K.ab(4), dauer = K.ab('dauer'), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
     if (zwei) return `<div class="panel eng"><h3>Drei Angebote für ${wer.name}</h3>${angebote(s)}</div>
       <div class="panel eng"><h3>Das neue Konto</h3>${dl([['Zinssatz im Jahr', pz(s.p)], ['Verglichen wird', `nach ${jahren(s.M)}`]])}</div>${notiz}`;
-    return `<div class="panel eng"><h3>Rente für ${wer.name}</h3>${dl([['Erspartes', eur(s.K)], ['Wunsch im Jahr', eur(s.W)], ...(dauer ? [] : [['Soll reichen', `${jahre(N)}, bis ${P.ALTER + N}`]])])}${tag('Ausgezahlt wird', vor)}${dauer ? '' : Zeitstrahl.raten({ n: N, vor, satz: `0 ist heute, ${wer.name} ist ${P.ALTER}. Jeder Punkt ist eine Auszahlung.` })}</div>
+    return `<div class="panel eng"><h3>Rente für ${wer.name}</h3>${dl([['Erspartes', eur(s.K)], ['Wunsch im Jahr', eur(s.W)], ...(dauer ? [] : [['Soll reichen', `${jahre(N)}, bis ${P.ALTER + N}`]])])}${tag('Ausgezahlt wird', vor)}${dauer ? '' : Zeitstrahl.raten({ n: N, vor })}</div>
       <div class="panel eng"><h3>Bei der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)]])}<p class="small dim" style="margin-top:4px">Zinsen gibt es zu Silvester. Vereinfacht: ohne Steuern.</p></div>${notiz}`;
   }
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
@@ -76,7 +76,7 @@
       start: { titel: 'Wer geht in Rente?', text: 'Die Karriere ist vorbei, das Leben noch lange nicht. Such dir jemanden aus und finde heraus, wie lange das Ersparte reicht.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('endwertNach', 'endwertVor', 'barwertNach', 'barwertVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => Formelblatt.neu('endwertNach', 'endwertVor', 'barwertNach', 'barwertVor'), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen }, meldung,
     pruefeAntwort: () => '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {
