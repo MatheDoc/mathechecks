@@ -29,7 +29,7 @@ Leitfrage: **Was lernt man in einer Einheit, und woran merkt man, dass sie gesch
 - Je Check enthält die Bibliothek Video, Warm-Up, Training, Test, Recall, Feynman und Beispiel.
 - Verbindungen zwischen den Modulen eines Checks stellt der **Modulabschluss** her: Ergebnis des Moduls und eine didaktisch begründete Empfehlung für das nächste Modul (siehe „Modulabschluss“). Sonst führt nichts in einer Karte aus dem Modul hinaus.
 - **Übersicht** (Lernbereichsseite, umgesetzt 2026-12-13, ersetzt Start und Kompetenzliste): Navigationsseite, nicht mit Meine Checks zu verwechseln. Für Gäste und Angemeldete gleich, ohne Stand je Check; Angemeldete sehen dezent die Quote je Modul. Je Check alle Module in festen Spalten (Arbeitsblatt, wo vorhanden); die Spaltenreihenfolge ist zugleich die empfohlene Reihenfolge. Später möglich: Formate über den ganzen Lernbereich (Wo stehe ich?, Karteikarten, Probeklausur) und „zu Meine Checks hinzufügen“. Offen: wo Formate über mehrere Lernbereiche starten.
-- **Skript:** Lese- und Nachschlagetext des Lernbereichs mit Theorie und Beispielen. Der Check-Anker zeigt nur das Beispiel und ist Sprungziel der Check-Reiter. Tipps und Beispiel stehen in der Werkzeugleiste rechts, ohne die Seite zu verlassen.
+- **Skript:** Lese- und Nachschlagetext des Lernbereichs mit Theorie und Beispielen. Der Check-Anker zeigt nur das Beispiel; Links auf einen Check springen zum Anfang seines Abschnitts. Tipps und Beispiel stehen in der Werkzeugleiste rechts, ohne die Seite zu verlassen.
 
 ### Formate
 

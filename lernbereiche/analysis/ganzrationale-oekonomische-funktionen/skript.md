@@ -13,32 +13,42 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/skript.h
 
 # Ganzrationale ökonomische Funktionen: Kennzahlen, Graphen und Berechnungen
 
-## Ökonomische Funktionen
+## Einführung
 
 Die Velotec GmbH stellt Fahrradanhänger her. Wie viel nimmt sie ein, wenn sie 500 Anhänger verkauft? Auf dem Markt für Fahrradanhänger gibt es viele Anbieter, ein Anhänger kostet überall etwa 320 €. Velotec kann diesen Preis nicht beeinflussen: Wer teurer ist, verkauft nichts. 500 Anhänger bringen also 500 · 320 € = 160 000 € ein.
 
 In ökonomischen Aufgaben rechnen wir mit **Mengeneinheiten (ME)** und **Geldeinheiten (GE)**. Bei Velotec ist 1 ME = 100 Anhänger und 1 GE = 1 000 €. Die Menge $x$ wird in ME angegeben, Preise in GE/ME und Erlöse, Kosten und Gewinne in GE. Der Preis von 320 € pro Anhänger entspricht 32 GE/ME.
 
-### Preis-Absatz-Funktion
+Daneben entwickelt Velotec einen faltbaren Lastenanhänger mit patentierter Kupplung. Niemand sonst darf ihn anbieten, Velotec legt den Preis also selbst fest. Diese beiden Marktformen begleiten den ganzen Lernbereich:
 
-Die **Preis-Absatz-Funktion** $p$ gibt an, zu welchem Preis (in GE/ME) die Menge $x$ abgesetzt wird.
+- Im **Angebotspolypol** gibt es viele Anbieter, der Preis wird vom Markt bestimmt. Man spricht vom **Marktpreis**. So ist es beim gewöhnlichen Anhänger.
+- Im **Angebotsmonopol** gibt es nur einen Anbieter. Er kann den Preis selbst festlegen, aber je höher der Preis, desto weniger wird gekauft. So ist es beim Faltanhänger.
 
-- Im **Angebotspolypol** gibt es viele Anbieter, der Preis wird vom Markt bestimmt. $p$ ist konstant, bei Velotec $p(x)=32$. Man spricht vom **Marktpreis**.
-- Im **Angebotsmonopol** gibt es nur einen Anbieter. Er kann den Preis selbst festlegen, aber je höher der Preis, desto weniger wird gekauft. $p$ ist deshalb monoton fallend. In diesem Lernbereich ist $p$ dann linear, zum Beispiel $p(x)=-8x+108$.
+In beiden Fällen muss Velotec entscheiden, welche Menge sich lohnt. Dafür werden Preis, Erlös, Kosten und Gewinn als Funktionen der Menge $x$ beschrieben.
 
-### Erlösfunktion
+## Ökonomische Funktionen
 
-Der **Erlös** ist das, was der Verkauf einbringt: Preis mal Menge.
+Vier Funktionen beschreiben Velotecs Lage. Sie hängen so zusammen, dass aus zweien oft die beiden anderen folgen.
+
+### Funktionsgleichungen aufstellen
+
+**Preis-Absatz-Funktion.** Die Funktion $p$ gibt an, zu welchem Preis (in GE/ME) die Menge $x$ abgesetzt wird. Im Angebotspolypol ist $p$ konstant, bei Velotec $p(x)=32$. Im Angebotsmonopol ist $p$ monoton fallend, in diesem Lernbereich linear. Für den Faltanhänger ergibt die Marktforschung $p(x)=-8x+108$: Verlangt Velotec 60 GE/ME, also 600 € pro Anhänger, werden 6 ME abgesetzt.
+
+**Erlösfunktion.** Der **Erlös** ist das, was der Verkauf einbringt: Preis mal Menge.
 
 $$
 E(x) = p(x) \cdot x
 $$
 
-Für Velotec im Polypol ist $E(x)=32x$, also $E(5)=160$: 5 ME bringen 160 GE ein, das sind die 160 000 € vom Anfang. Im Polypol ist der Graph von $E$ eine Ursprungsgerade, deren Steigung der Marktpreis ist.
+Im Polypol ist $E(x)=32x$, also $E(5)=160$: 5 ME bringen 160 GE ein, das sind 160 000 €. Der Graph von $E$ ist eine Ursprungsgerade, deren Steigung der Marktpreis ist. Im Monopol hängt der Preis selbst von $x$ ab, deshalb ist $E$ nicht mehr linear:
 
-### Kostenfunktion
+$$
+E(x) = (-8x+108)\cdot x = -8x^2+108x
+$$
 
-Die **Kostenfunktion** $K$ gibt die Gesamtkosten (in GE) für die Menge $x$ an. Für Velotec gilt
+Der Graph ist eine nach unten geöffnete Parabel. Mehr verkaufen bringt also nicht immer mehr Erlös, weil dafür der Preis sinken muss.
+
+**Kostenfunktion.** Die **Kostenfunktion** $K$ gibt die Gesamtkosten (in GE) für die Menge $x$ an. Für Velotec gilt
 
 $$
 K(x) = 0{,}5x^3 - 6x^2 + 30x + 48.
@@ -46,9 +56,9 @@ $$
 
 Der konstante Summand $48$ sind die **Fixkosten**: Miete, Maschinen und Gehälter fallen auch an, wenn kein einziger Anhänger produziert wird. Der übrige Teil sind die variablen Kosten. Mit wachsender Menge steigen die Kosten immer, aber unterschiedlich schnell. Zuerst steigen sie immer langsamer, weil sich Maschinen besser auslasten lassen (**degressiv**). Ab einer bestimmten Menge steigen sie immer schneller, etwa durch Überstunden und Verschleiß (**progressiv**). Diesen Verlauf beschreibt eine ganzrationale Funktion dritten Grades.
 
-### Gewinnfunktion
+Beide Anhänger laufen über dieselben Anlagen, die Kostenfunktion ist deshalb in beiden Marktformen gleich.
 
-Der **Gewinn** ist Erlös minus Kosten:
+**Gewinnfunktion.** Der **Gewinn** ist Erlös minus Kosten:
 
 $$
 G(x) = E(x) - K(x)
@@ -56,33 +66,23 @@ $$
 
 Für Velotec im Polypol ist $G(x) = 32x - (0{,}5x^3 - 6x^2 + 30x + 48) = -0{,}5x^3 + 6x^2 + 2x - 48$. Bei 5 ME bleiben $G(5)=160-110{,}5=49{,}5$ GE Gewinn. Bei 2 ME dagegen ist $G(2)=64-88=-24$: Der Erlös deckt die Kosten nicht, Velotec macht Verlust.
 
-### Velotec wird Monopolist
+Im Monopol ergibt sich mit derselben Kostenfunktion $G(x)=-0{,}5x^3-2x^2+78x-48$.
 
-Velotec entwickelt einen faltbaren Lastenanhänger mit patentierter Kupplung. Niemand sonst darf ihn anbieten, Velotec ist alleinige Anbieterin und legt den Preis selbst fest. Die Marktforschung ergibt die Preis-Absatz-Funktion $p(x)=-8x+108$: Verlangt Velotec 60 GE/ME, also 600 € pro Anhänger, werden 6 ME abgesetzt. Die Produktion läuft auf denselben Anlagen, die Kostenfunktion bleibt gleich.
+**Gleichungen umstellen.** Die vier Funktionen hängen über $E(x)=p(x)\cdot x$ und $G(x)=E(x)-K(x)$ zusammen. Sind zwei von ihnen bekannt, lassen sich die beiden anderen bestimmen. Die Gleichungen werden dafür umgestellt, zum Beispiel $K(x)=E(x)-G(x)$ oder $p(x)=\frac{E(x)}{x}$. Nur aus $p$ und $E$ allein lassen sich $K$ und $G$ nicht bestimmen, denn beide enthalten keine Information über die Kosten.
 
-Im Monopol ist der Erlös kein lineares Produkt mehr, denn der Preis hängt selbst von $x$ ab:
+**Typische Fehler.** „$K(x)=E(x)+G(x)$.“ Stimmt das? Nein: Aus $G=E-K$ folgt $K=E-G$ und $E=G+K$. Ein zweiter typischer Fehler steckt in der Klammer: Bei $E(x)-K(x)$ wird die *ganze* Kostenfunktion abgezogen, also ändern alle Summanden von $K$ ihr Vorzeichen, auch die Fixkosten.
 
-$$
-E(x) = (-8x+108)\cdot x = -8x^2+108x, \qquad G(x) = -0{,}5x^3 - 2x^2 + 78x - 48.
-$$
-
-Der Graph von $E$ ist eine nach unten geöffnete Parabel. Mehr verkaufen bringt also nicht immer mehr Erlös, weil dafür der Preis sinken muss.
-
-### Funktionen aufstellen
-
-Die vier Funktionen hängen über $E(x)=p(x)\cdot x$ und $G(x)=E(x)-K(x)$ zusammen. Sind zwei von ihnen bekannt, lassen sich die beiden anderen bestimmen. Die Gleichungen werden dafür umgestellt, zum Beispiel $K(x)=E(x)-G(x)$ oder $p(x)=\frac{E(x)}{x}$. Nur aus $p$ und $E$ allein lassen sich $K$ und $G$ nicht bestimmen, denn beide enthalten keine Information über die Kosten.
-
-„$K(x)=E(x)+G(x)$.“ Stimmt das? Nein: Aus $G=E-K$ folgt $K=E-G$ und $E=G+K$. Ein zweiter typischer Fehler steckt in der Klammer: Bei $E(x)-K(x)$ wird die *ganze* Kostenfunktion abgezogen, also ändern alle Summanden von $K$ ihr Vorzeichen, auch die Fixkosten.
-
-{% include check-anker.html nummer=1 %}
+{% include check-anker.html nummer="1" %}
 
 ## Ökonomische Kennzahlen
 
-Wie viele Anhänger muss Velotec mindestens verkaufen, um keinen Verlust zu machen? Bei welcher Menge ist der Gewinn am größten? Solche Fragen beantworten die **ökonomischen Kennzahlen**. Jede Kennzahl ist eine besondere Stelle oder ein besonderer Wert einer der vier Funktionen.
+Wie viele Anhänger muss Velotec mindestens verkaufen, um keinen Verlust zu machen? Bei welcher Menge ist der Gewinn am größten? Solche Fragen beantworten die **ökonomischen Kennzahlen**. Jede ist eine besondere Stelle oder ein besonderer Wert einer ökonomischen Funktion.
 
-### Preis und Erlös
+### Kennzahlen graphisch bestimmen
 
-Diese Kennzahlen hängen von der Marktform ab.
+Jede Kennzahl liegt auf dem Graphen einer bestimmten Funktion. Beim Ablesen hilft deshalb zuerst die Frage, zu welcher der vier Funktionen $p$, $E$, $K$ und $G$ sie gehört.
+
+**Preis und Erlös.** Diese Kennzahlen hängen von der Marktform ab.
 
 | Kennzahl | Symbol | Bedeutung | mathematisch |
 |---|---|---|---|
@@ -94,7 +94,7 @@ Diese Kennzahlen hängen von der Marktform ab.
 
 Im Polypol steigt die Erlösgerade immer weiter. Der Erlös wird deshalb bei der größten Menge maximal, die das Unternehmen herstellen kann, der **Kapazitätsgrenze**. Bei Velotec liegt sie bei 13 ME. Im Monopol hat die Erlösparabel dagegen einen echten Hochpunkt.
 
-### Kosten
+**Kosten.** Diese Kennzahlen gehören zum Graphen von $K$.
 
 | Kennzahl | Symbol | Bedeutung | mathematisch |
 |---|---|---|---|
@@ -103,7 +103,7 @@ Im Polypol steigt die Erlösgerade immer weiter. Der Erlös wird deshalb bei der
 
 An der Wendestelle ist der Kostenanstieg am kleinsten: Links davon nimmt die Steigung von $K$ ab, rechts davon zu. Weil $K$ in beiden Marktformen gleich ist, liegt $x_w$ bei Velotec im Polypol wie im Monopol bei derselben Menge.
 
-### Gewinn
+**Gewinn.** Diese Kennzahlen gehören zum Graphen von $G$, nur der Break-even-Point zu $E$ und $K$.
 
 | Kennzahl | Symbol | Bedeutung | mathematisch |
 |---|---|---|---|
@@ -112,14 +112,10 @@ An der Wendestelle ist der Kostenanstieg am kleinsten: Links davon nimmt die Ste
 | gewinnmaximale Menge | $x_{Gmax}$ | Menge mit dem größten Gewinn | Maximalstelle von $G$ |
 | maximaler Gewinn | $G_{max}$ | größter möglicher Gewinn | $G(x_{Gmax})$ |
 | Break-even-Point | $BEP$ | Punkt, an dem Erlös und Kosten gleich sind | Schnittpunkt von $E$ und $K$ |
-| gewinnmaximaler Preis (Monopol) | $p_{max}$ | Preis, zu dem die gewinnmaximale Menge abgesetzt wird | $p(x_{Gmax})$ |
-| Cournotscher Punkt (Monopol) | $C$ | gewinnmaximale Menge mit zugehörigem Preis | $C(x_{Gmax}\mid p_{max})$ |
 
 Zwischen Gewinnschwelle und Gewinngrenze liegt die **Gewinnzone**. Gewinnschwelle und Break-even-Point beschreiben dieselbe Stelle: Wo $E(x)=K(x)$ gilt, ist $G(x)=0$.
 
-## Kennzahlen graphisch bestimmen
-
-Im Graphen ist der Gewinn als Abstand zwischen Erlös- und Kostenkurve zu sehen. Das Widget zeigt die vier Funktionen von Velotec. Der Balken bei der eingestellten Menge $x$ verbindet $K(x)$ und $E(x)$. Seine Länge ist der Gewinn, die gestrichelte Linie trägt denselben Wert als $G(x)$ von der $x$-Achse aus ab.
+**Der Gewinn im Graphen.** Im Graphen ist der Gewinn als Abstand zwischen Erlös- und Kostenkurve zu sehen. Das Widget zeigt die vier Funktionen von Velotec. Der Balken bei der eingestellten Menge $x$ verbindet $K(x)$ und $E(x)$. Seine Länge ist der Gewinn, die gestrichelte Linie trägt denselben Wert als $G(x)$ von der $x$-Achse aus ab.
 
 - Bei $x=2$ ist der Balken grau. Woran erkennt man im Graphen, dass Velotec hier Verlust macht?
 - Schiebe $x$ nach rechts, bis der Balken verschwindet. Was gilt dort für $G$?
@@ -133,20 +129,13 @@ Ist $K(x)$ größer als $E(x)$, liegt die Kostenkurve über der Erlöskurve und 
 
 Im Monopol erzielt Velotec schon bei 2 ME Gewinn, weil der Preis dort $p(2)=92$ beträgt und damit weit über dem Marktpreis von 32 liegt. Dafür lässt sich höchstens die Sättigungsmenge von 13,5 ME absetzen. Insgesamt lohnt sich das Patent: Der maximale Gewinn steigt von etwa 96 GE im Polypol auf 240 GE im Monopol.
 
-„Der Gewinn ist dort am größten, wo der Erlös am größten ist.“ Stimmt das? Nein. Im Monopol liegt das Erlösmaximum bei 6,75 ME, das Gewinnmaximum aber schon bei 6 ME. Rechts von 6 ME steigen die Kosten stärker als der Erlös, auch wenn der Erlös noch wächst.
+**Typische Fehler.** „Der Gewinn ist dort am größten, wo der Erlös am größten ist.“ Stimmt das? Nein. Im Monopol liegt das Erlösmaximum bei 6,75 ME, das Gewinnmaximum aber schon bei 6 ME. Rechts von 6 ME steigen die Kosten stärker als der Erlös, auch wenn der Erlös noch wächst.
 
-Beim Ablesen hilft die Frage, auf welcher Kurve die Kennzahl liegt:
+Bei Mengen gehört die $x$-Koordinate zur Antwort, bei Preisen, Erlösen, Kosten und Gewinnen die $y$-Koordinate. Ein weiterer häufiger Fehler ist, beim Hochpunkt von $G$ die falsche Koordinate anzugeben.
 
-- **auf $p$:** Marktpreis (konstante Höhe), Höchstpreis ($y$-Achsenabschnitt), Sättigungsmenge (Nullstelle)
-- **auf $E$:** erlösmaximale Menge und maximaler Erlös (Polypol: rechter Rand an der Kapazitätsgrenze, Monopol: Hochpunkt)
-- **auf $K$:** Fixkosten ($y$-Achsenabschnitt), Übergang vom degressiven zum progressiven Kostenwachstum (Wendepunkt)
-- **auf $G$:** Gewinnschwelle und Gewinngrenze (Nullstellen), gewinnmaximale Menge und maximaler Gewinn (Hochpunkt)
+{% include check-anker.html nummer="2" %}
 
-Bei Mengen gehört die $x$-Koordinate zur Antwort, bei Preisen, Erlösen, Kosten und Gewinnen die $y$-Koordinate. Ein häufiger Fehler ist, beim Hochpunkt von $G$ die falsche Koordinate anzugeben.
-
-{% include check-anker.html nummer=2 %}
-
-## Grenzbetrachtung
+### Kennzahlen aus Grenzfunktionen bestimmen
 
 Velotec produziert im Polypol gerade 4 ME. Lohnt es sich, noch etwas mehr herzustellen? Das hängt davon ab, ob eine zusätzliche Mengeneinheit mehr einbringt, als sie kostet. Diese Frage beantworten die Ableitungen der ökonomischen Funktionen, die **Grenzfunktionen**:
 
@@ -184,9 +173,9 @@ Manchmal ist statt $E'$ und $K'$ direkt die **Grenzgewinnfunktion** $G'$ gezeich
 
 „Im Schnittpunkt von $E'$ und $K'$ liegt der Break-even-Point.“ Stimmt das? Nein. Dort sind die *Steigungen* von $E$ und $K$ gleich, nicht ihre Werte. Gewinnschwelle, Gewinngrenze und der maximale Gewinn selbst lassen sich aus den Grenzfunktionen nicht ablesen, dafür braucht man $E$, $K$ oder $G$.
 
-{% include check-anker.html nummer=3 %}
+{% include check-anker.html nummer="3" %}
 
-## Kennzahlen berechnen
+### Kennzahlen berechnen
 
 Aus dem Graphen lassen sich die Kennzahlen nur ungefähr ablesen. Genau werden sie mit der Differentialrechnung bestimmt. Der erste Schritt ist immer, die gesuchte Kennzahl einem mathematischen Konzept zuzuordnen:
 
@@ -196,11 +185,11 @@ Aus dem Graphen lassen sich die Kennzahlen nur ungefähr ablesen. Genau werden s
 | Nullstelle | $f(x)=0$ lösen | $s_m$, $x_{GS}$, $x_{GG}$ |
 | Maximalstelle | $f'(x)=0$ lösen, $f^{\prime\prime}(x)<0$ prüfen | $x_{Emax}$ (Monopol), $x_{Gmax}$ |
 | Wendestelle | $f^{\prime\prime}(x)=0$ lösen, $f^{\prime\prime\prime}(x)\neq 0$ prüfen | $x_w$ |
-| Funktionswert | Stelle einsetzen | $E_{max}$, $G_{max}$, $p_{max}$ |
+| Funktionswert | Stelle einsetzen | $E_{max}$, $G_{max}$ |
 
-Dabei zählt nur der **ökonomische Definitionsbereich**: Mengen sind nicht negativ, im Polypol höchstens so groß wie die Kapazitätsgrenze und im Monopol höchstens so groß wie die Sättigungsmenge. Die Gleichung $G(x)=0$ hat bei Velotec drei Lösungen, eine davon negativ. Sie wird verworfen, die beiden positiven sind Gewinnschwelle und Gewinngrenze.
+Dabei zählt nur der **ökonomische Definitionsbereich**: Mengen sind nicht negativ, im Polypol höchstens so groß wie die Kapazitätsgrenze und im Monopol höchstens so groß wie die Sättigungsmenge. Im Polypol ist Velotecs Gewinnfunktion $G(x)=-0{,}5x^3+6x^2+2x-48$. Die Gleichung $G(x)=0$ hat drei Lösungen, eine davon negativ. Sie wird verworfen, die beiden positiven sind Gewinnschwelle und Gewinngrenze.
 
-Typische Sonderfälle:
+**Typische Sonderfälle:**
 
 - Im Polypol ist $E'(x)=p$ konstant und nie null. Die erlösmaximale Menge ergibt sich deshalb nicht über die Ableitung, sondern ist die Kapazitätsgrenze.
 - Liegt die Maximalstelle von $G$ hinter der Kapazitätsgrenze, kann sie nicht produziert werden. Dann ist der Gewinn an der Kapazitätsgrenze am größten.
@@ -208,11 +197,17 @@ Typische Sonderfälle:
 
 Ein Wert wie $x_{Gmax}\approx 8{,}16$ ME ist ein Rechenergebnis. Im Sachzusammenhang heißt er: Bei etwa 816 Anhängern ist der Gewinn am größten. Jede Antwort gehört deshalb mit Einheit in einen Antwortsatz.
 
-{% include check-anker.html nummer=4 %}
+{% include check-anker.html nummer="4" %}
 
-## Gewinnsituationen analysieren
+## Gewinnsituationen im Monopol
 
-Als Monopolist kann Velotec Preis und Absatzmenge nicht unabhängig voneinander festlegen: Zu jeder Menge gehört über die Preis-Absatz-Funktion genau ein Preis. Velotec wählt deshalb die gewinnmaximale Menge und verlangt den Preis, zu dem sich genau diese Menge absetzen lässt. Beide zusammen bilden den **Cournotschen Punkt**
+Wer den Preis selbst festlegt, kann ihn auch falsch festlegen. Mit der Gewinnfunktion lässt sich beurteilen, welche Entscheidung sich lohnt.
+
+### Gewinnsituationen analysieren
+
+Den faltbaren Lastenanhänger bietet nur Velotec an, mit $p(x)=-8x+108$ und $G(x)=-0{,}5x^3-2x^2+78x-48$. Zu welchem Preis soll das Unternehmen ihn verkaufen, und was ändert sich, wenn die Miete steigt?
+
+**Cournotscher Punkt.** Als Monopolist kann Velotec Preis und Absatzmenge nicht unabhängig voneinander festlegen: Zu jeder Menge gehört über die Preis-Absatz-Funktion genau ein Preis. Velotec wählt deshalb die gewinnmaximale Menge und verlangt den Preis, zu dem sich genau diese Menge absetzen lässt. Beide zusammen bilden den **Cournotschen Punkt**
 
 $$
 C\bigl(x_{Gmax}\mid p(x_{Gmax})\bigr).
@@ -222,9 +217,7 @@ Für Velotec ist $C(6\mid 60)$: Am meisten verdient das Unternehmen, wenn es 600
 
 „Der Cournotsche Punkt ist der Hochpunkt der Gewinnfunktion.“ Stimmt das? Nein. Er liegt auf dem Graphen von $p$, nicht auf dem von $G$. Seine $x$-Koordinate ist zwar die gewinnmaximale Menge, die $y$-Koordinate ist aber ein Preis in GE/ME und kein Gewinn.
 
-### Veränderte Fixkosten
-
-Die Miete für die Fertigungshalle steigt. Was bedeutet das für Velotecs Gewinn und für den Cournotschen Punkt? Im Widget sind Gewinnzone und Cournotscher Punkt eingeblendet.
+**Veränderte Fixkosten.** Die Miete für die Fertigungshalle steigt. Was bedeutet das für Velotecs Gewinn und für den Cournotschen Punkt? Im Widget sind Gewinnzone und Cournotscher Punkt eingeblendet.
 
 - Erhöhe die Fixkosten von 48 GE auf 100 GE. Wie verändert sich der Graph von $G$?
 - Was passiert mit Gewinnschwelle und Gewinngrenze, was mit der gewinnmaximalen Menge?
@@ -239,9 +232,7 @@ Die gewinnmaximale Menge bleibt dagegen bei 6 ME. Beim Ableiten fällt der kons
 
 Gewinn ist nur möglich, solange $G_{max}>0$ gilt. Die Fixkosten dürfen also höchstens um den bisherigen maximalen Gewinn steigen, bei Velotec auf $48+240=288$ GE.
 
-### Weitere Fragen an die Gewinnfunktion
-
-Mit der Gewinnfunktion lassen sich viele Entscheidungen begründen. Der Ansatz ergibt sich jeweils aus der Frage:
+**Weitere Fragen an die Gewinnfunktion.** Mit der Gewinnfunktion lassen sich viele Entscheidungen begründen. Der Ansatz ergibt sich jeweils aus der Frage:
 
 - **Mindestgewinn:** Bei welchen Mengen beträgt der Gewinn mindestens $c$ GE? Die Gleichung $G(x)=c$ liefert die Grenzen des Mengenbereichs.
 - **Grenzgewinn:** $G'(x_0)$ gibt an, wie stark der Gewinn bei $x_0$ wächst. Bei Velotec ist $G'(4)=38$: Eine zusätzliche ME bringt dort ungefähr 38 GE mehr Gewinn. Ist $G'(x_0)>0$, ist das Gewinnmaximum noch nicht erreicht, ist $G'(x_0)<0$, ist es überschritten.
@@ -249,7 +240,7 @@ Mit der Gewinnfunktion lassen sich viele Entscheidungen begründen. Der Ansatz e
 - **Lohnt sich eine Maßnahme?** Eine Werbekampagne soll Velotecs Absatz von 4 ME auf 6 ME steigern. Der Gewinn wächst dadurch um $G(6)-G(4)=240-200=40$ GE. Kostet die Kampagne 50 GE, lohnt sie sich nicht. Verglichen wird der Gewinnzuwachs, nicht der neue Gesamtgewinn.
 - **Patent läuft aus:** Kommen Konkurrenten auf den Markt, gilt wieder ein fester Marktpreis. Velotec rechnet dann wie im Polypol und verdient mit 32 GE/ME nur noch etwa 96 GE statt 240 GE.
 
-{% include check-anker.html nummer=5 %}
+{% include check-anker.html nummer="5" %}
 
 ## Ökonomische Funktionen mit Parameter
 
@@ -322,4 +313,4 @@ Typische Fehler:
 - die hinreichende Bedingung weglassen, wenn eine gewinnmaximale Menge vorgegeben ist
 - beim Parameterbereich nur die Grenze angeben, ohne die Richtung zu prüfen
 
-{% include check-anker.html nummer=6 %}
+{% include check-anker.html nummer="6" %}

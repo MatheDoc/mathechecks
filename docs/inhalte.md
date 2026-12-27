@@ -47,7 +47,7 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
   - Achsen ohne Skalierung (Schrittweite größer als der Bereich, z. B. `xdtick=1000`),
   - Histogramme der Binomialverteilung auf dem Arbeitsblatt (`docs/arbeitsblatt.md`).
 - **Widgets** einsetzen, wenn Interaktion einen Zusammenhang erfahrbar macht (Parameter, Fläche, Wertetabelle). Sie werden im Text vorbereitet und mit einem konkreten Arbeitsauftrag eingebettet („Schiebe … Wann …? Warum …?“). Die Beobachtung wird danach im Text eingeordnet. Technik: `docs/widgets.md`.
-- **Check-Anker:** `{% include check-anker.html nummer="N" %}` blendet das Beispiel des Checks ein und ist Sprungziel der Check-Reiter. Der Skripttext muss zum Beispiel passen.
+- **Check-Anker:** `{% include check-anker.html nummer="N" %}` blendet das Beispiel des Checks ein. Links auf den Check (`#check-N`) springen zum Anfang seines Abschnitts. Der Skripttext muss zum Beispiel passen.
 - **Beispiele im Text:** keine eigenen `Beispiel`-Abschnitte mit Rechenweg; das Beispiel des Checks kommt über den Anker.
 
 ### Gliederung nach Checks
@@ -63,7 +63,7 @@ Ein Check ist systemweit eine didaktische Einheit; im Skript entspricht ihm gena
 | Exkurs | `### Exkurs: …` in einem Themenblock | – |
 
 - **Check-Abschnitt:** reicht von der `###`-Überschrift bis einschließlich Anker. Der Anker ist sein letztes Element; danach folgt eine Überschrift oder das Seitenende.
-  - Die Überschrift öffnet den Check und benennt seinen Inhalt; der Anker schließt ihn ab, ordnet ihn der `Nummer` zu, blendet das Beispiel ein und ist Sprungziel der Check-Reiter.
+  - Die Überschrift öffnet den Check und benennt seinen Inhalt; der Anker schließt ihn ab, ordnet ihn der `Nummer` zu und blendet das Beispiel ein. Sprungziel von `#check-N` ist die Überschrift.
   - Jeder Check hat genau einen Abschnitt, die Abschnitte folgen der `Nummer`.
   - Anker stehen nur am Ende von Check-Abschnitten, nie in Einführung, Blockeinleitung oder Exkurs.
 - **Themenblock:** Der Text zwischen `##` und dem ersten `###` ist eine kurze Hinführung (1–3 Sätze). Was ein Check braucht, steht in seinem `###`, denn Formate zeigen die Blockeinleitung nicht immer. Ein Block mit nur einem Check ist erlaubt, auch wenn es formal wirkt.
