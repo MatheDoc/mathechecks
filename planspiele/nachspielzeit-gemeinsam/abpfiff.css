@@ -1,0 +1,10 @@
+/* Farben der Stufe „Abpfiff“ (leere Tribüne am Morgen danach), nach nachspielzeit.css laden */
+:root { --bg: #1a343d; --panel: rgba(27,54,64,.96); --panel-hi: #3b6673; --border: rgba(215,235,238,.24); --tief: #10262e;
+  --text: #f6fbfb; --body: #dbe7e9; --dim: #a9c3c9; --gain: #8fe3a4; --loss: #ff8f92; --akzent: #ffd3a8;
+  --rand: rgba(220,238,240,.4); --kopf: #5f8f98; --blase: #f7faf9; --blase-text: #142a31; --blase-wer: #2b6f7c; }
+.btn { color: #2a1a0c; } .btn.ghost { color: var(--text); }
+a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(255,211,168,.6); }
+/* großer Bruch im Bericht in eigener Zeile */
+.rweg { display: block; margin-top: 7px; }
+/* Millionen mit Cent */
+input.gross { width: 152px; font-size: 20px; } .ferg { font-size: 14px; white-space: nowrap; } .faus { gap: 6px; }

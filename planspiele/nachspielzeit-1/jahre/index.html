@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit: Gute Jahre, schlechte Jahre</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/leben.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachspielzeit-gemeinsam/bilder.js"></script>
+<script src="../../nachspielzeit-gemeinsam/lauf.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Jahre, { zahl, eur, NB, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { set, anteil } = K, { LEUTE, ecke, geschaeft, ziel } = NachBilder, F = K.farben(), { text, strecke, legende } = NachLauf, d0 = x => eur(Math.round(x), 0), ZINS = '#ffb08a', REST = 'rgba(190,220,232,.62)', SONDER = '#ffe08a';
+
+  /* was die Jahre gut und schlecht macht */
+  const GUT = { cafe: 'Ein Video vom Kakao mit Sahne ging herum, und seitdem reicht die Schlange bis zur Ecke.', fitness: 'Im Januar wollten alle fit werden. Und diesmal kamen sie im Februar wieder.', hotel: 'Eine Band hat das ganze Hotel gemietet und nichts zerlegt. Fast war es ein bisschen langweilig.' };
+  const SCHLECHT = { cafe: 'Nächstes Jahr wird die Straße aufgerissen. Ins Café kommt dann nur, wer gut klettern kann.', fitness: 'Nächstes Jahr bekommt das Studio ein neues Dach. So lange trainieren hier nur die Dachdecker.', hotel: 'Nächstes Jahr wird das Hotel saniert. Die meisten Zimmer gehören dann den Handwerkern.' };
+
+  /* ================= Links der Kredit, wie er gerade steht; rechts Formelblatt und Taschenrechner ================= */
+  const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
+  /* Zeitleiste vom heutigen Tag bis zum geplanten Ende: ein Strich je Jahr, das Pausenjahr ist hell */
+  const zeitleiste = (n, pause) => Zeitstrahl.linie({ n, striche: true, ...pause ? { hell: [0, 1], oben: [[0, 'Pause']] } : {}, sagt: `geplantes Ende in ${jahren(n)}${pause ? ', das erste Jahr ist die Tilgungspause' : ''}` });
+  /* Fehlt im letzten Jahr, und solange nach der Zahl der Zahlungen gefragt ist, die sich hier ablesen ließe */
+  const silvester = '<p class="small dim" style="margin-top:4px">Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p>';
+  function links(s) {
+    const { laden, gut, p, S, j, m, T: [a, b] } = s, zwei = K.ab(4), drei = K.ab(6), zins = ['Zinssatz im Jahr', pz(p)], sonder = ['Sondertilgung heute', eur(S)], fertig = i => K.geloest(i), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => drei ? q.drei : !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    const L = drei ? [['Am Jahresanfang offen', eur(s.schluss)], zins, ['Annuität bisher', eur(b.soll)]]
+      : zwei ? [...fertig(5) ? [[gut ? 'Heute noch offen' : 'Mit Sondertilgung offen', eur(b.offen)]] : [[gut ? 'Nach Sondertilgung offen' : 'Nach der Pause offen', eur(a.offen)], ['Seitdem vorbei', jahre(j)]], ['Annuität bisher', eur(a.soll)], zins, ...gut || fertig(5) ? [] : [sonder]]
+      : [...gut && fertig(0) ? [['Mit Sondertilgung offen', eur(a.offen)]] : [['Heute noch offen', eur(s.R)]], ['Annuität bisher', eur(s.A)], zins, ...gut && !fertig(0) ? [sonder] : []];
+    return `<div class="panel eng"><h3>${drei ? 'Das letzte Jahr' : `Kredit für ${laden.der}`}</h3>${dl(L)}${drei || (zwei && !gut && !fertig(4)) ? '' : zeitleiste(zwei ? b.n + (gut ? 1 : 0) : m, zwei ? gut : !gut)}${silvester}</div>${notiz}`;
+  }
+  const rechts = () => `${Formelblatt.karte()}<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,05^12', { zeile: true, antwort: true })}</div>`;
+
+  const absatz = t => `<p style="margin-top:8px">${t}</p>`;
+  const meldung = (was, s) => { const { laden, gut, m, j, S, p, T: [a, b], M } = s, wn = laden.person, z2 = P.cent(b.vor * p / 100);
+    /* Beide Jahre werden gleich erklärt, egal welches zuerst kommt */
+    const sonder = `${GUT[laden.key]}${absatz(`${eur(S)} sind übrig. Damit leistet ${wn} heute eine Sondertilgung: Das Geld kommt zur Annuität dazu und senkt sofort die Schulden.`)}`, pause = `${SCHLECHT[laden.key]}${absatz(`Die Bank erlaubt deshalb eine Tilgungspause: Ein Jahr lang zahlt ${wn} nur die Zinsen. Getilgt wird nichts, die Restschuld bleibt gleich.`)}`;
+    return was === 0 ? ['beraterin', gut ? sonder : pause]
+      : was === 'erste' ? ['beraterin', gut ? `Früher fertig wäre schön. ${wn} will aber lieber ab jetzt jedes Jahr weniger zahlen, und das geplante Ende bleibt.${absatz(`Offen sind noch ${eur(a.offen)}, und es kommen ${a.n} Zahlungen. Wie hoch muss jede sein?`)}` : `Mit der alten Annuität bleibt am Ende also etwas offen. ${wn} will aber zum geplanten Ende fertig sein.${absatz(`Nach der Pause sind immer noch ${eur(a.offen)} offen, und es kommen ${a.n} Zahlungen. Wie hoch muss jede sein?`)}`]
+      : was === 4 ? ['bank', `Seit der ${gut ? 'Sondertilgung' : 'Pause'} sind ${jahre(j)} vorbei, und jedes Mal kamen pünktlich ${eur(a.soll)}. ${gut ? pause : sonder}`]
+      : was === 'zweite' ? ['bank', gut ? `Heute sind ${eur(b.offen)} offen. In der Pause zahlt ${wn} nur ${eur(z2)} Zinsen, die Restschuld bleibt also gleich.${absatz(`Danach kommen noch ${M} Zahlungen bis zum geplanten Ende. Wie hoch muss jede sein?`)}` : `Die Sondertilgung ist angekommen, jetzt sind noch ${eur(b.offen)} offen. Das geplante Ende bleibt auch diesmal.${absatz(`Es kommen noch ${M} Zahlungen. Wie hoch muss jede sein?`)}`]
+      : was === 6 ? ['bank', `Mit ${eur(b.soll)} im Jahr ging es auf das geplante Ende zu, und jetzt ist es fast da. Am Anfang des letzten Jahres stehen noch ${eur(s.schluss)} auf dem Kontoauszug.${absatz(`Zu Silvester kommt die letzte Zahlung. Dann gehört ${laden.der} ganz ${wn}.`)}`] : null; };
+
+  /* ================= Lauf: oben die Restschuld, darunter jede Zahlung geteilt in Zinsen und Tilgung ================= */
+  function lauf(s, e, { bericht, titel, warten }) {
+    const t0 = s.T[e.nr], G = t0.art === 'gut', q = s.q, ab = G ? 0 : 1, n = t0.n + ab, V = [{ r: t0.offen, z: 0, t: 0 }];
+    if (!G) V.push({ r: t0.offen, z: t0.offen * (q - 1), t: 0 });
+    for (let r = t0.offen; V.length <= n;) { const z = r * (q - 1), a = Math.min(e.x, r + z); r = r + z - a; if (r < .005) r = 0; V.push({ r, z: Math.min(z, a), t: Math.max(0, a - z) }); }
+    const max = Math.max(t0.vor, V[n].r), oben = Math.max(e.x, t0.alt), klein = .002 * t0.offen, fertig = V.findIndex((v, j) => j && v.r < klein);
+    return { zaehler: ['Jahr ab heute', 'Restschuld', 'Zinsen ab heute', 'Getilgt ab heute'], warten, hoehe: 240, dauer: 6, titel, bericht, male(u, x, W, H) {
+      const t = n * anteil(u, .04, .92), j = Math.floor(t + 1e-9), aus = u >= 1, l = 8, r = W - 330, w = (r - l) / (n + 1), g1 = 142, h1 = 112, g2 = H - 24, h2 = 46;
+      x.clearRect(0, 0, W, H); text(x, 'Restschuld am Jahresende', l, 14, F.dim, '600 14px system-ui'); text(x, 'Annuität', l, g2 - h2 - 9, F.dim, '600 14px system-ui');
+      for (let i = 0; i <= n; i++) {
+        const X = l + i * w + w * .14, b = w * .72, q = i <= j ? 1 : i === j + 1 ? t - j : 0, v = V[i], h = h1 * .92 * v.r / max; text(x, i ? String(i) : n > 16 ? '0' : 'heute', X + b / 2, H - 7, i <= j ? F.text : F.dim, `${i <= j ? 600 : 400} 13px system-ui`, 'center');
+        if (i > j && !q) { x.fillStyle = 'rgba(200,230,240,.08)'; x.fillRect(X, g1 - 4, b, 4); continue; } x.globalAlpha = .25 + .75 * q;
+        x.fillStyle = aus && i === n && v.r > klein ? F.loss : REST; x.fillRect(X, g1 - h, b, h); if (v.r < klein) { x.fillStyle = F.gain; x.fillRect(X, g1 - 3, b, 3); }
+        if (!i && G) { const hs = h1 * .92 * (t0.vor - t0.offen) / max; x.fillStyle = SONDER; x.fillRect(X, g1 - h - hs, b, hs); }
+        if (i) { const a = h2 * v.t / oben, z = h2 * v.z / oben; x.fillStyle = F.akzent; x.fillRect(X, g2 - a * q, b, a * q); x.fillStyle = ZINS; x.fillRect(X, g2 - (a + z) * q, b, z * q); if (i === 1 && !G) text(x, 'Pause', X + b / 2, g2 - z - 6, F.text, '600 13px system-ui', 'center'); } x.globalAlpha = 1;
+      }
+      strecke(x, l, g1, r, g1, 'rgba(200,230,240,.4)', 1.5); strecke(x, l, g2, r, g2, 'rgba(200,230,240,.4)', 1.5); const y = g2 - h2 * t0.alt / oben; strecke(x, l + (1 + ab) * w, y, r, y, F.text, 1.5, [5, 5]);
+      const c = V[j], zi = V.slice(1, j + 1).reduce((a, v) => a + v.z, 0), ganz = c.r < klein, meins = Math.max(0, 1 - c.r / s.K0); ziel(x, W - 86, 96, 134, s.laden.key, ganz ? 1 : meins);
+      text(x, ganz ? 'Alles abbezahlt!' : `Zu ${Math.floor(100 * meins)}${NB}% bezahlt`, W - 86, 118, ganz ? F.gain : F.text, '600 14px system-ui', 'center');
+      legende(x, W - 262, 143, [...G ? [[SONDER, 'Sondertilgung']] : [], [REST, 'noch offen'], [ZINS, 'Zinsen für die Bank'], [F.akzent, 'Tilgung, senkt die Schulden'], [F.text, 'Annuität bisher', true]]);
+      set('z1', `${j} von ${n}`); set('z2', d0(c.r), aus ? c.r < klein ? 'gain' : 'loss' : ''); set('z3', d0(zi)); set('z4', aus && fertig > 0 && fertig < n ? `alles, schon im ${fertig}.${NB}Jahr` : d0(t0.vor - c.r));
+    } };
+  }
+
+  /* ================= Entscheidungen: beide Male die neue Annuität bis zum geplanten Ende ================= */
+  const entscheidung = (id, nr) => ({
+    id, werte: (s, [x]) => P.werte(s, nr, x),
+    lauf: (s, e) => { const G = s.T[nr].art === 'gut'; return lauf(s, e, { bericht: P.bericht(s, e), titel: 'So geht es weiter', warten: G ? 'Die Schulden sind auf einen Schlag kleiner. Passt die neue Annuität bis zum geplanten Ende?' : 'Erst die Pause, dann die neue Annuität. Ist zum geplanten Ende alles weg?' }); },
+    stelle: s => { const t = s.T[nr], G = t.art === 'gut', r = eur(P.cent(t.rat)); return { rede: ['ralle', G ? `Ich verteile die Sondertilgung! ${eur(s.S)} durch ${t.n} Zahlungen, so viel geht jedes Mal von den ${eur(t.alt)} herunter. Bleiben ${r} im Jahr.` : `Nach der Pause wird einfach geteilt! ${eur(t.offen)} durch ${t.n} Zahlungen, das macht ${r} im Jahr. Die Pause hat sich gelohnt!`],
+      auftrag: `Welche Annuität gilt ${G ? 'nach der Sondertilgung' : 'nach der Pause'}?`, ziel: `Ziel: Mit ${t.n} gleichen Zahlungen ist zum geplanten Ende genau alles abbezahlt.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }; },
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.T[nr].offen * s.q ? 'Damit wäre der ganze Rest schon mit einer Zahlung weg. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `Annuität ${s.T[nr].art === 'gut' ? 'nach der Sondertilgung' : 'nach der Pause'}: ${eur(x)}`, beste: s => s.T[nr].soll, schlecht: s => P.cent(s.T[nr].rat),
+  });
+
+  K.starte({
+    spiel: SPIEL.kapitel('jahre'), logik: P, auswahl: P.LAEDEN, ablauf: [0, 1, 2, 3, entscheidung('erste', 0), 4, 5, entscheidung('zweite', 1), 6],
+    texte: {
+      teil: s => s.laden.name,
+      start: { titel: 'Wen begleitest du bis zum Schluss?', text: 'Mal ist Geld übrig, mal fehlt es. Der Kredit läuft trotzdem weiter. Such dir einen Laden aus und bring ihn durch ein gutes und ein schlechtes Jahr, bis zur allerletzten Zahlung.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
+      tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
+    },
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => Formelblatt.neu('annuitaet', 'laufzeit', 'restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: Formelblatt.aktionen, meldung,
+    wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
+    bilanz(s) {
+      return { titel: `Abbezahlt: ${s.laden.name}`, name: s.laden.name, knopf: 'Anderen Laden wählen', saetze: [`Die letzte Zahlung ist raus, ${s.laden.der} gehört ganz ${s.laden.person}. Beim nächsten Mal kommt vielleicht das ${s.gut ? 'schlechte' : 'gute'} Jahr zuerst.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.laden.key, 1) };
+    },
+  });
+})();
+</script>
+</body>
+</html>

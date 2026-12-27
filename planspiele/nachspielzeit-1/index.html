@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachspielzeit</title>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../nachspielzeit-gemeinsam/nachspielzeit.css">
+</head>
+<body>
+<script src="../../assets/js/spielstand.js"></script>
+<script src="../kasse.js"></script>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/leute.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
+<script src="../kapitel-baustein/spiel.js"></script>
+<script src="plan.js"></script>
+<script src="../nachspielzeit-gemeinsam/bilder.js"></script>
+<script>
+'use strict';
+(() => {
+  const { anpfiff, abpfiff, strasse, karte, bande } = NachBilder;
+  SPIEL.startseite({
+    /* oben die Arena bei Nacht, dann die leere Tribüne am Morgen, zuletzt die Straße mit dem eigenen Laden; dazwischen LED-Banden */
+    lang: true, kulisse(c, W, H, t, { boden, links, stufen }) {
+      const y1 = Math.round(stufen[1].y - 16), y2 = Math.round(stufen[2].y - 16), teil = (von, bis, male, p) => { c.save(); c.translate(0, von); c.beginPath(); c.rect(0, 0, W, bis - von); c.clip(); male(c, W, bis - von, t, { ...p, ...(p.y == null ? {} : { y: p.y - von }) }); c.restore(); };
+      teil(0, y1, anpfiff, { G: Math.round(boden), x: Math.round(links + 20), frei: stufen[0].frei }); teil(y1, y2, abpfiff, {}); teil(y2, H, strasse, stufen[2].frei);
+      [[y1, 'ABPFIFF   +++   UND JETZT?   +++   NOCH 50 JAHRE   +++   '], [y2, 'DAS ZWEITE LEBEN   +++   NEU ERÖFFNET   +++   HEUTE KEINE AUTOGRAMME   +++   ']].forEach(([y, text]) => bande(c, 0, y - 10, W, 20, text, t));
+    },
+    bilder: Object.fromEntries(SPIEL.plan.stufen.flatMap(s => s.kapitel).map(k => [k.key, karte(k.key)])),
+  });
+})();
+</script>
+</body>
+</html>

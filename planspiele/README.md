@@ -20,6 +20,8 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `bude-gemeinsam/` | Räder, Verteilungstabelle, Gleichungslöser, Binomial-Rechner, Testregeln, Bilder und Aussehen für die Kapitel der Bude. |
 | `deadstock-1/` | „Deadstock“ auf dem Baustein, mit allen sechs Kapiteln. |
 | `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Lagerfilter, Venn-Blatt, Bilder und Aussehen für die Kapitel von Deadstock. |
+| `nachspielzeit-1/` | „Nachspielzeit“ auf dem Baustein, vollständig mit neun Kapiteln: „Das Handgeld“, „Zwei Verträge“, „Solange es läuft“, „Rente mit 34“, „Das muss reichen“, „Die Eröffnung“, „Kaffeeflecken“, „Verlängerung“ und „Gute Jahre, schlechte Jahre“. |
+| `nachspielzeit-gemeinsam/` | Klienten, Formelblatt, Zeitstrahl, Tilgungsplan, Bilder und Aussehen für die Kapitel der Nachspielzeit. |
 
 ## Ein Planspiel aufnehmen
 
