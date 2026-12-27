@@ -97,8 +97,8 @@ class Visual:
             problems.append(f"{where}: unbekannter visual.typ {self.typ!r}")
             return
         if self.typ == "graph":
-            if not spec.get("funktionen"):
-                problems.append(f"{where}: graph ohne funktionen")
+            if not spec.get("funktionen") and not spec.get("punkte"):
+                problems.append(f"{where}: graph ohne funktionen und ohne punkte")
             for key in ("xSchritt", "ySchritt"):
                 if key in spec and not (is_number(spec[key]) and spec[key] > 0):
                     problems.append(f"{where}: graph.{key} muss eine positive Zahl sein")

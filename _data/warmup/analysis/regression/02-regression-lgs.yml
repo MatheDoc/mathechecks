@@ -1,0 +1,188 @@
+# Warm-Up zu Check 02 „Regression via LGS“ (Regression)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Bewusst nur Ansätze mit zwei Koeffizienten. Sprechweise: „b bleibt fest und steht als Index“,
+# Schreibweise S'_b(a); nicht „partielle Ableitung“.
+
+check_id: analysis__regression__02
+abschluss: '<p>Summe $S$ aufstellen, nach jedem Koeffizienten ableiten, null setzen, LGS lösen. Hat der Ansatz drei oder vier Koeffizienten, bekommst du drei oder vier Gleichungen. Dann nimmst du für das LGS am besten den Taschenrechner.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Eine Parabel, die möglichst gut passt'
+    text: '<p>Drei Punkte sind gegeben. Gesucht ist die Funktion der Form</p>$$f(x)=ax^2+bx$$<p>die am besten zu ihnen passt. Im Bild ist sie schon eingezeichnet.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*x^2-3*x', name: 'f(x)' }
+      xMin: -1.5
+      xMax: 3
+      yMin: -2
+      yMax: 8
+      punkte:
+        - { id: p1, x: -1, y: 6, label: '(−1|6)', ax: 36, ay: -14, sichtbar: true }
+        - { id: p2, x: 1, y: 2, label: '(1|2)', ax: 0, ay: -28, sichtbar: true }
+        - { id: p3, x: 2, y: 1, label: '(2|1)', ax: 34, ay: 14, sichtbar: true }
+      flaechen:
+        - { id: d1, term: '6', basis: '2*x^2-3*x', von: -1.04, bis: -0.96, farbe: '#d62728' }
+        - { id: d2, term: '2', basis: '2*x^2-3*x', von: 0.96, bis: 1.04, farbe: '#d62728' }
+        - { id: d3, term: '1', basis: '2*x^2-3*x', von: 1.96, bis: 2.04, farbe: '#d62728' }
+    schritte:
+      - typ: aufdecken
+        frage: 'Was heißt „am besten“?'
+        knopf: 'Abweichungen zeigen'
+        text: '<p>Die roten Strecken sind die <strong>Abweichungen</strong>: $y$-Wert des Punktes minus Funktionswert. Jede Abweichung wird quadriert, dann wird alles addiert. Diese Summe heißt $S$. Gesucht sind die Koeffizienten, für die $S$ <strong>am kleinsten</strong> ist.</p>'
+        zeige: { flaechen: [d1, d2, d3] }
+      - typ: auswahl
+        frage: 'Welcher Punkt trägt am meisten zu $S$ bei?'
+        optionen:
+          - '$(-1\mid 6)$'
+          - '$(1\mid 2)$'
+          - '$(2\mid 1)$'
+        korrekt: 1
+        mischen: false
+        hinweis: 'Bei welchem Punkt ist die rote Strecke am längsten?'
+        danach: '<p>Die Abweichungen sind $1$, $3$ und $-1$, also</p>$$S=1^2+3^2+(-1)^2=11$$<p>Mit anderen Werten für $a$ und $b$ wäre $S$ größer. $S$ hängt also von $a$ <strong>und</strong> $b$ ab: $S(a,b)$.</p>'
+
+  - phase: orientierung
+    titel: 'Einen Koeffizienten festhalten'
+    text: '<p>Wie findet man das Minimum, wenn es zwei Variablen gibt? Wir üben das an einer einfachen Funktion:</p>$$S(a,b)=a^2+2ab+3b^2-8a-16b+25$$<p>Im Bild ist $b=2$ festgehalten. Dann hängt $S$ nur noch von $a$ ab, und es entsteht eine gewöhnliche Parabel.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: 'x^2-4*x+5', name: 'S für b = 2' }
+      xMin: -1
+      xMax: 5
+      yMin: 0
+      yMax: 10
+      xAchse: 'a'
+      yAchse: 'S'
+      punkte:
+        - { id: t, x: 2, y: 1, label: 'Tiefpunkt (2|1)', ax: 0, ay: -40 }
+    schritte:
+      - typ: aufdecken
+        frage: 'Erst bleibt $b$ fest. Der feste Buchstabe wird als <strong>Index</strong> notiert, abgeleitet wird nach $a$.'
+        knopf: 'Nach a ableiten'
+        text: '<p>$b$ wird behandelt wie eine Zahl, zum Beispiel wie $5$:</p><ul><li>aus $a^2$ wird $2a$</li><li>aus $2ab$ wird $2b$, so wie aus $10a$ die $10$ wird</li><li>aus $-8a$ wird $-8$</li><li>$3b^2$, $-16b$ und $25$ enthalten kein $a$ und fallen weg</li></ul>$$S''_b(a)=2a+2b-8$$'
+      - typ: auswahl
+        frage: 'Jetzt umgekehrt: $a$ bleibt fest, abgeleitet wird nach $b$. Wie lautet $S''_a(b)$?'
+        optionen:
+          - '$2a+6b-16$'
+          - '$2a+2b+6b-16$'
+          - '$2a+2b-8$'
+        korrekt: 0
+        hinweis: 'Jetzt ist $a$ wie eine Zahl. Aus $2ab$ wird $2a$, und $a^2$ fällt weg.'
+      - typ: aufdecken
+        frage: 'Was hilft das für das Minimum?'
+        knopf: 'Idee zeigen'
+        text: '<p>Im Tiefpunkt ist die Steigung null. Das muss in <strong>beiden</strong> Richtungen gelten:</p>$$\begin{align*}S''_b(a)&=0\\ S''_a(b)&=0\end{align*}$$<p>Hier ist das bei $a=2$ und $b=2$ der Fall.</p><p><strong>Merke:</strong> Für jeden Koeffizienten einmal ableiten, der andere bleibt dabei fest. Beide Ableitungen null setzen. Das ergibt ein LGS.</p>'
+        zeige: { punkte: [t] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Schritt 1: Die Summe S aufstellen'
+    text: '<p>Gesucht ist die Regressionsfunktion mit dem Ansatz</p>$$f(x)=ax^2+bx$$<p>zu diesen Werten:</p><table class="cw-table"><tr><td>$x$</td><td>$-1$</td><td>$1$</td><td>$2$</td></tr><tr><td>$y$</td><td>$6$</td><td>$2$</td><td>$1$</td></tr></table>'
+    schritte:
+      - typ: auswahl
+        frage: 'Für die Abweichungen brauchst du die Funktionswerte. Was ergibt $f(-1)$?'
+        optionen:
+          - '$a-b$'
+          - '$-a-b$'
+          - '$a+b$'
+        korrekt: 0
+        hinweis: 'Setze $-1$ mit Klammern ein: $a\cdot(-1)^2+b\cdot(-1)$.'
+        danach: '<p>Genauso ist $f(1)=a+b$ und $f(2)=4a+2b$.</p>'
+      - typ: aufdecken
+        frage: 'Jeder Punkt liefert einen Summanden: $y$-Wert minus Funktionswert, zum Quadrat.'
+        knopf: 'S zeigen'
+        text: '$$\begin{align*}S(a,b)=\;&\big(6-(a-b)\big)^2\\ +\;&\big(2-(a+b)\big)^2\\ +\;&\big(1-(4a+2b)\big)^2\end{align*}$$<p>Die Klammer um den Funktionswert ist wichtig, denn er wird als Ganzes abgezogen.</p>'
+      - typ: aufdecken
+        frage: 'Zum Ableiten multiplizieren wir aus und fassen zusammen.'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Die drei Quadrate einzeln:</p>$$a^2-2ab+b^2-12a+12b+36$$$$a^2+2ab+b^2-4a-4b+4$$$$16a^2+16ab+4b^2-8a-4b+1$$<p>Zusammen:</p>$$S(a,b)=18a^2+16ab+6b^2-24a+4b+41$$'
+
+  - phase: vormachen
+    titel: 'Schritt 2: Ableiten und null setzen'
+    text: '$$S(a,b)=18a^2+16ab+6b^2-24a+4b+41$$<p>Ein Koeffizient bleibt jeweils fest und steht als Index.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '$b$ bleibt fest, abgeleitet wird nach $a$.'
+        knopf: 'Zeigen'
+        text: '$$S''_b(a)=36a+16b-24$$<p>$6b^2$, $4b$ und $41$ enthalten kein $a$ und fallen weg.</p>'
+      - typ: auswahl
+        frage: '$a$ bleibt fest, abgeleitet wird nach $b$. Welche Ableitung ist richtig?'
+        optionen:
+          - '$S''_a(b)=16a+12b+4$'
+          - '$S''_a(b)=36a+12b+4$'
+          - '$S''_a(b)=12b+4$'
+        korrekt: 0
+        hinweis: 'Aus $18a^2$ wird $0$. Aus $16ab$ wird $16a$, denn $16a$ ist hier der feste Vorfaktor von $b$.'
+        danach: '<p>Beide null setzen und die Zahlen nach rechts bringen:</p>$$\begin{align*}I:\quad 36a+16b&=24\\ II:\quad 16a+12b&=-4\end{align*}$$<p>Das ist ein lineares Gleichungssystem für $a$ und $b$.</p>'
+
+  - phase: vormachen
+    titel: 'Schritt 3: Das LGS lösen'
+    text: '<p>Beide Gleichungen lassen sich durch $4$ teilen:</p>$$\begin{align*}I:\quad 9a+4b&=6\\ II:\quad 4a+3b&=-1\end{align*}$$<p>Im Bild steht das LGS in Matrixform.</p>'
+    visual:
+      typ: matrix
+      trenn: 2
+      zeilen:
+        - [9, 4, 6]
+        - [4, 3, -1]
+    schritte:
+      - typ: auswahl
+        frage: 'Unten links soll eine $0$ entstehen. Welche Umformung passt für Zeile $II$?'
+        optionen:
+          - '$9\cdot II-4\cdot I$'
+          - '$4\cdot II-9\cdot I$'
+          - '$II-4\cdot I$'
+        korrekt: 0
+        hinweis: 'In der ersten Spalte stehen $9$ und $4$. Es soll $9\cdot 4-4\cdot 9=0$ herauskommen.'
+        zeige: { werte: [[9, 4, 6], [0, 11, -33]] }
+        danach: '<p>Die neue zweite Zeile bedeutet $11b=-33$, also $b=-3$.</p>'
+      - typ: eingabe
+        frage: 'Setze $b=-3$ in $9a+4b=6$ ein und bestimme $a$.'
+        felder:
+          - { label: '$a=$', loesung: 2 }
+        hinweis: '$9a-12=6$, also $9a=18$.'
+        danach: '<p>Die Regressionsfunktion ist $f(x)=2x^2-3x$.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Neuer Ansatz, wieder zwei Koeffizienten:</p>$$f(x)=ax^2+c$$<table class="cw-table"><tr><td>$x$</td><td>$-1$</td><td>$1$</td><td>$2$</td></tr><tr><td>$y$</td><td>$2$</td><td>$0$</td><td>$7$</td></tr></table>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Welcher Summand von $S$ gehört zu welchem Punkt?'
+        titel_links: 'Punkt'
+        titel_rechts: 'Summand'
+        paare:
+          - { links: '$(-1\mid 2)$', rechts: '$\big(2-(a+c)\big)^2$' }
+          - { links: '$(1\mid 0)$', rechts: '$\big(0-(a+c)\big)^2$' }
+          - { links: '$(2\mid 7)$', rechts: '$\big(7-(4a+c)\big)^2$' }
+        danach: '<p>Ausmultipliziert und zusammengefasst:</p>$$S(a,c)=18a^2+12ac+3c^2-60a-18c+53$$'
+      - typ: eingabe
+        frage: '$c$ bleibt fest. Leite nach $a$ ab.'
+        layout: zeile
+        felder:
+          - { label: '$S''_c(a)=$', loesung: 36, einheit: '$a\;+$', aria: 'Vorfaktor von a' }
+          - { loesung: 12, einheit: '$c\;-$', aria: 'Vorfaktor von c' }
+          - { loesung: 60, aria: 'Zahl' }
+        hinweis: 'Nur Summanden mit $a$ bleiben übrig: $18a^2$, $12ac$ und $-60a$.'
+      - typ: eingabe
+        frage: 'Leite jetzt nach $c$ ab.'
+        layout: zeile
+        felder:
+          - { label: '$S''_a(c)=$', loesung: 12, einheit: '$a\;+$', aria: 'Vorfaktor von a' }
+          - { loesung: 6, einheit: '$c\;-$', aria: 'Vorfaktor von c' }
+          - { loesung: 18, aria: 'Zahl' }
+        hinweis: 'Jetzt ist $a$ fest. Übrig bleiben die Ableitungen von $12ac$, $3c^2$ und $-18c$.'
+        danach: '<p>Null setzen:</p>$$\begin{align*}I:\quad 36a+12c&=60\\ II:\quad 12a+6c&=18\end{align*}$$'
+      - typ: eingabe
+        frage: 'Löse das LGS.'
+        layout: zeile
+        felder:
+          - { label: '$a=$', loesung: 2, einheit: '$\quad c=$' }
+          - { loesung: -1 }
+        hinweis: 'Rechne $I-2\cdot II$, dann fällt $c$ weg: $12a=24$.'
+        danach: '<p>Die Regressionsfunktion ist $f(x)=2x^2-1$.</p>'

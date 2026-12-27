@@ -1,0 +1,139 @@
+# Warm-Up zu Check 04 „Regression + R² mit GTR“ (Regression)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Bewusst unabhängig vom Rechnermodell formuliert.
+
+check_id: analysis__regression__04
+abschluss: '<p>Daten eingeben, Regressionsart wählen, Koeffizienten und $R^2$ ablesen. Je näher $R^2$ an $1$ liegt, desto besser passt die Funktion zu den Daten.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Der Rechner rechnet, du wählst'
+    text: '<p>Der Taschenrechner bestimmt eine Regressionsfunktion in wenigen Sekunden. Du musst ihm aber sagen, <strong>welche Art</strong> von Funktion er nehmen soll. Im Bild sind zu denselben Punkten zwei Regressionsfunktionen eingezeichnet: eine lineare und eine quadratische.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.7714*x+3.1333', name: 'linear' }
+        - { term: '-0.5714*x^2+4.7714*x-2.2', name: 'quadratisch' }
+      xMin: 0
+      xMax: 7
+      yMin: 0
+      yMax: 10
+      punkte:
+        - { id: p1, x: 1, y: 2, sichtbar: true }
+        - { id: p2, x: 2, y: 5, sichtbar: true }
+        - { id: p3, x: 3, y: 7, sichtbar: true }
+        - { id: p4, x: 4, y: 8, sichtbar: true }
+        - { id: p5, x: 5, y: 7, sichtbar: true }
+        - { id: p6, x: 6, y: 6, sichtbar: true }
+    schritte:
+      - typ: aufdecken
+        frage: 'Woran erkennt man eine gute Wahl?'
+        knopf: 'Erklären'
+        text: '<p>Am Bild: Der Graph soll dem Verlauf der Punkte folgen. Und an einer Zahl, die der Rechner mitliefert, dem <strong>Bestimmtheitsmaß</strong> $R^2$. Es liegt zwischen $0$ und $1$. Je näher an $1$, desto besser passt die Funktion.</p>'
+      - typ: auswahl
+        frage: 'Der Rechner liefert einmal $R^2\approx 0{,}990$ und einmal $R^2\approx 0{,}456$. Welcher Wert gehört zur quadratischen Funktion?'
+        optionen:
+          - '$0{,}990$'
+          - '$0{,}456$'
+        korrekt: 0
+        hinweis: 'Welcher der beiden Graphen verläuft näher an den Punkten?'
+        danach: '<p><strong>Merke:</strong> Erst die Punkte ansehen und die Regressionsart wählen. Dann mit $R^2$ prüfen, wie gut sie passt.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'So geht es am Rechner'
+    text: '<table class="cw-table"><tr><td>$x$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$5$</td><td>$7$</td></tr><tr><td>$y$</td><td>$11{,}08$</td><td>$20{,}91$</td><td>$45{,}02$</td><td>$195{,}77$</td><td>$703{,}49$</td></tr></table><p>Die Tasten heißen je nach Modell anders, der Ablauf ist immer gleich.</p>'
+    visual:
+      typ: liste
+      titel: 'Ablauf'
+      eintraege:
+        - { id: daten, text: 'Daten eingeben', gleichung: '$x$-Werte in die erste Liste, $y$-Werte in die zweite' }
+        - { id: art, text: 'Regressionsart wählen', gleichung: 'linear, quadratisch, kubisch oder exponentiell' }
+        - { id: koeff, text: 'Koeffizienten ablesen', gleichung: 'in die Funktionsgleichung einsetzen' }
+        - { id: r2, text: 'Bestimmtheitsmaß ablesen', gleichung: '$R^2$ nahe $1$: gute Anpassung' }
+    schritte:
+      - typ: aufdecken
+        frage: 'Im Statistik-Menü gibt es eine Tabelle mit Listen.'
+        knopf: 'Daten eingeben'
+        text: '<p>Die $x$-Werte kommen in die erste Liste, die $y$-Werte in die zweite. Zusammengehörige Werte stehen in derselben Zeile. Lass dir die Punkte danach anzeigen.</p>'
+        zeige: { eintraege: [daten] }
+      - typ: auswahl
+        frage: 'Von $x=1$ bis $x=3$ verdoppeln sich die $y$-Werte ungefähr bei jedem Schritt. Welche Regressionsart passt dazu?'
+        optionen:
+          - 'exponentiell'
+          - 'linear'
+          - 'quadratisch'
+        korrekt: 0
+        hinweis: 'Es wird immer wieder mit etwa derselben Zahl <em>multipliziert</em>.'
+        zeige: { eintraege: [art] }
+      - typ: auswahl
+        frage: 'Der Rechner nennt die Form $y=a\cdot e^{bx}$ und zeigt $a\approx 5{,}43$ und $b\approx 0{,}70$. Wie lautet die Regressionsfunktion?'
+        optionen:
+          - '$f(x)=5{,}43\cdot e^{0{,}70x}$'
+          - '$f(x)=0{,}70\cdot e^{5{,}43x}$'
+          - '$f(x)=5{,}43x+0{,}70$'
+        korrekt: 0
+        hinweis: 'Setze $a$ und $b$ genau dort ein, wo sie in der angezeigten Form stehen.'
+        zeige: { eintraege: [koeff] }
+      - typ: aufdecken
+        frage: 'Zum Schluss: Wie gut passt sie?'
+        knopf: 'Bestimmtheitsmaß ablesen'
+        text: '$$R^2\approx 0{,}999$$<p>Der Wert liegt sehr nah an $1$, die Funktion passt also sehr gut. Zeigt dein Rechner $r$ und $r^2$ an, nimmst du $r^2$.</p>'
+        zeige: { eintraege: [r2] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Regressionsart passt?'
+    text: '<p>Der Verlauf der Punkte gibt den Hinweis.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Verlauf der Punkte'
+        titel_rechts: 'Regressionsart'
+        paare:
+          - { links: 'steigen gleichmäßig', rechts: 'linear:<br>$ax+b$' }
+          - { links: 'fallen erst und steigen dann, ein Tiefpunkt', rechts: 'quadratisch:<br>$ax^2+bx+c$' }
+          - { links: 'steigen, fallen, steigen wieder', rechts: 'kubisch:<br>$ax^3+bx^2+cx+d$' }
+          - { links: 'wachsen immer um etwa denselben Faktor', rechts: 'exponentiell:<br>$a\cdot e^{bx}$' }
+
+  - phase: mitmachen
+    titel: 'Jetzt du mit deinem Rechner'
+    text: '<p>Gib diese Werte in deinen Taschenrechner ein:</p><table class="cw-table"><tr><td>$x$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$4$</td><td>$5$</td><td>$6$</td></tr><tr><td>$y$</td><td>$9{,}1$</td><td>$4{,}8$</td><td>$2{,}9$</td><td>$3{,}2$</td><td>$5{,}9$</td><td>$10{,}8$</td></tr></table>'
+    visual:
+      typ: graph
+      funktionen: []
+      xMin: -0.5
+      xMax: 7
+      yMin: 0
+      yMax: 12
+      punkte:
+        - { id: p1, x: 0, y: 9.1, sichtbar: true }
+        - { id: p2, x: 1, y: 4.8, sichtbar: true }
+        - { id: p3, x: 2, y: 2.9, sichtbar: true }
+        - { id: p4, x: 4, y: 3.2, sichtbar: true }
+        - { id: p5, x: 5, y: 5.9, sichtbar: true }
+        - { id: p6, x: 6, y: 10.8, sichtbar: true }
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Regressionsart wählst du?'
+        optionen:
+          - 'quadratisch'
+          - 'linear'
+          - 'exponentiell'
+        korrekt: 0
+        hinweis: 'Die Punkte fallen erst und steigen dann.'
+      - typ: eingabe
+        frage: 'Führe die Regression durch. Runde auf zwei Nachkommastellen.'
+        layout: zeile
+        felder:
+          - { label: '$f(x)=$', loesung: 0.87, toleranz: 0.0101, einheit: '$x^2\;+$', aria: 'a' }
+          - { loesung: -4.94, toleranz: 0.0101, einheit: '$x\;+$', aria: 'b' }
+          - { loesung: 9.07, toleranz: 0.0101, aria: 'c' }
+        hinweis: 'Der Rechner zeigt $a$, $b$ und $c$ zur Form $ax^2+bx+c$. Übernimm auch das Minuszeichen. Prüfe sonst, ob alle Werte richtig in den Listen stehen.'
+      - typ: eingabe
+        frage: 'Gib das Bestimmtheitsmaß an. Runde auf drei Nachkommastellen.'
+        felder:
+          - { label: '$R^2=$', loesung: 0.997, toleranz: 0.00101 }
+        hinweis: 'Der Wert steht bei den Koeffizienten, meist als $r^2$ oder $R^2$.'
+        danach: '<p>Die quadratische Funktion passt sehr gut zu den Daten.</p>'

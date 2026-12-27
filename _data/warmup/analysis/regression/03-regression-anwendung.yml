@@ -1,0 +1,171 @@
+# Warm-Up zu Check 03 „Regression im Sachkontext“ (Regression)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Bewusst nur Ansätze mit zwei Koeffizienten. Sprechweise: „b bleibt fest und steht als Index“,
+# Schreibweise S'_b(a); nicht „partielle Ableitung“.
+
+check_id: analysis__regression__03
+abschluss: '<p>Zeitpunkt gegeben: einsetzen. Wert gegeben: Gleichung lösen und prüfen, welche Lösung zur Situation passt. Achte immer auf die Einheiten.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Was eine Regressionsfunktion verrät'
+    text: '<p>Ein Akku wird geladen. Zu Beginn und nach $1$, $2$ und $3$ Stunden wird der Ladestand gemessen. Die Regressionsgerade zu diesen Messwerten ist</p>$$L(t)=15t+10$$<p>mit $t$ in Stunden und $L(t)$ in Prozent.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '15*x+10', name: 'L(t)' }
+      xMin: 0
+      xMax: 9
+      yMin: 0
+      yMax: 150
+      xAchse: 't in Stunden'
+      yAchse: 'Ladestand in %'
+      punkte:
+        - { id: m0, x: 0, y: 12, sichtbar: true }
+        - { id: m1, x: 1, y: 23, sichtbar: true }
+        - { id: m2, x: 2, y: 38, sichtbar: true }
+        - { id: m3, x: 3, y: 57, sichtbar: true }
+        - { id: p5, x: 5, y: 85, label: '(5|85)', ax: 34, ay: 20, hilfslinie: true }
+        - { id: p4, x: 4, y: 70, label: '(4|70)', ax: -30, ay: -24, hilfslinie: true }
+        - { id: p8, x: 8, y: 130, label: '(8|130)', ax: -40, ay: -14, hilfslinie: true }
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Zeitpunkt gegeben:</strong> Wie voll ist der Akku nach 5 Stunden?'
+        knopf: 'Einsetzen'
+        text: '$$L(5)=15\cdot 5+10=85$$<p>Nach dem Modell sind es 85 %. Dieser Wert wurde nicht gemessen, er ist eine <strong>Prognose</strong>.</p>'
+        zeige: { punkte: [p5] }
+      - typ: aufdecken
+        frage: '<strong>Wert gegeben:</strong> Wann ist der Akku zu 70 % geladen?'
+        knopf: 'Gleichung lösen'
+        text: '<p>Jetzt ist $t$ gesucht:</p>$$\begin{align*}15t+10&=70\quad|-10\\ 15t&=60\quad|:15\\ t&=4\end{align*}$$<p>Nach dem Modell ist das nach 4 Stunden der Fall.</p>'
+        zeige: { punkte: [p4] }
+      - typ: auswahl
+        vorher: { punkte: [p8] }
+        frage: 'Jetzt ist auch der Punkt für $t=8$ eingezeichnet. Was hältst du von dieser Prognose?'
+        optionen:
+          - 'Sie ist unbrauchbar, mehr als 100 % sind nicht möglich.'
+          - 'Sie ist zuverlässig, denn der Punkt liegt genau auf der Geraden.'
+        korrekt: 0
+        hinweis: 'Lies den Ladestand ab und denke an einen echten Akku.'
+        danach: '<p>Gemessen wurde nur bis $t=3$. Je weiter man sich davon entfernt, desto unsicherer wird die Prognose.</p><p><strong>Merke:</strong> Zeitpunkt gegeben: einsetzen. Wert gegeben: Gleichung lösen. Danach prüfen, ob das Ergebnis zur Situation passt.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Die Regressionsfunktion bestimmen'
+    text: '<p>Nach der Einnahme eines Medikaments wird die Konzentration des Wirkstoffs im Blut gemessen:</p><table class="cw-table"><tr><td>$t$ in Stunden</td><td>$1$</td><td>$2$</td><td>$3$</td></tr><tr><td>Konzentration in mg/l</td><td>$11$</td><td>$27$</td><td>$29$</td></tr></table><p>Der Ansatz ist</p>$$K(t)=at^2+bt$$<p>Er passt zur Situation: Bei der Einnahme ist noch kein Wirkstoff im Blut, und es ist $K(0)=0$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Schritt 1:</strong> Summe der quadrierten Abweichungen aufstellen, Messwert minus Funktionswert.'
+        knopf: 'S zeigen'
+        text: '$$\begin{align*}S(a,b)=\;&\big(11-(a+b)\big)^2\\ +\;&\big(27-(4a+2b)\big)^2\\ +\;&\big(29-(9a+3b)\big)^2\end{align*}$$<p>Ausmultipliziert und zusammengefasst:</p>$$S(a,b)=98a^2+72ab+14b^2-760a-304b+1\,691$$'
+      - typ: auswahl
+        frage: '<strong>Schritt 2:</strong> Zuerst bleibt $b$ fest und steht als Index. Wie lautet die Ableitung nach $a$?'
+        optionen:
+          - '$S''_b(a)=196a+72b-760$'
+          - '$S''_b(a)=72a+28b-304$'
+          - '$S''_b(a)=196a+72b+28b-760$'
+        korrekt: 0
+        hinweis: 'Abgeleitet wird nach $a$. $14b^2$ und $-304b$ enthalten kein $a$ und fallen weg.'
+        danach: '<p>Bleibt $a$ fest, erhält man</p>$$S''_a(b)=72a+28b-304$$'
+      - typ: aufdecken
+        frage: '<strong>Schritt 3:</strong> Beide Ableitungen null setzen und das LGS lösen.'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Beide Gleichungen sind schon durch $4$ geteilt:</p>$$\begin{align*}I:\quad 49a+18b&=190\\ II:\quad 18a+7b&=76\end{align*}$$<p>Mit $7\cdot I-18\cdot II$ fällt $b$ weg:</p>$$\begin{align*}19a&=-38\\ a&=-2\end{align*}$$<p>Einsetzen in $II$:</p>$$\begin{align*}-36+7b&=76\\ b&=16\end{align*}$$<p>Die Regressionsfunktion ist</p>$$K(t)=-2t^2+16t$$'
+
+  - phase: vormachen
+    titel: 'Fragen zur Situation beantworten'
+    text: '<p>Das Modell für die Konzentration in mg/l, $t$ Stunden nach der Einnahme:</p>$$K(t)=-2t^2+16t$$'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-2*x^2+16*x', name: 'K(t)', xmin: 0, xmax: 9 }
+      xMin: 0
+      xMax: 9.5
+      yMin: -20
+      yMax: 40
+      xAchse: 't in Stunden'
+      yAchse: 'Konzentration in mg/l'
+      punkte:
+        - { id: m1, x: 1, y: 11, sichtbar: true }
+        - { id: m2, x: 2, y: 27, sichtbar: true }
+        - { id: m3, x: 3, y: 29, sichtbar: true }
+        - { id: p5, x: 5, y: 30, label: '(5|30)', ax: 34, ay: -20 }
+        - { id: u1, x: 1, y: 14, label: '(1|14)', ax: -14, ay: -34 }
+        - { id: u2, x: 7, y: 14, label: '(7|14)', ax: 36, ay: -14 }
+        - { id: g, x: 9, y: -18, label: '(9|−18)', ax: -44, ay: 0 }
+    schritte:
+      - typ: eingabe
+        frage: 'Welche Konzentration sagt das Modell für 5 Stunden nach der Einnahme voraus?'
+        felder:
+          - { label: '$K(5)=$', loesung: 30, einheit: 'mg/l' }
+        hinweis: '$-2\cdot 25+16\cdot 5$'
+        zeige: { punkte: [p5] }
+      - typ: auswahl
+        frage: 'Unter 14 mg/l wirkt das Medikament nicht mehr. Die Gleichung $K(t)=14$ hat die Lösungen $t_1=1$ und $t_2=7$. Wann lässt die Wirkung nach?'
+        vorher: { punkte: [u1, u2] }
+        optionen:
+          - 'nach 7 Stunden'
+          - 'nach 1 Stunde'
+          - 'nach 6 Stunden'
+        korrekt: 0
+        hinweis: 'Gesucht ist die Stelle, an der die Konzentration <em>unter</em> 14 mg/l fällt. Steigt oder fällt der Graph dort?'
+        danach: '<p>Bei $t=1$ steigt die Konzentration auf 14 mg/l, bei $t=7$ fällt sie darunter.</p><p>So kommt man auf die Lösungen:</p>$$\begin{align*}-2t^2+16t&=14\quad|-14\\ -2t^2+16t-14&=0\quad|:(-2)\\ t^2-8t+7&=0\end{align*}$$<p>Dann hilft die $pq$-Formel.</p>'
+      - typ: aufdecken
+        frage: 'Gilt das Modell auch noch nach 9 Stunden?'
+        knopf: 'Prüfen'
+        text: '$$K(9)=-18$$<p>Eine negative Konzentration gibt es nicht. Nach $t=8$ ist das Modell nicht mehr sinnvoll.</p>'
+        zeige: { punkte: [g] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Von der Frage zur Rechnung'
+    text: '<p>$V(t)$ beschreibt, wie viele Stück eines neuen Produkts im Monat $t$ nach der Einführung verkauft werden, <strong>in Tausend</strong>.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Frage'
+        titel_rechts: 'Rechnung'
+        paare:
+          - { links: 'Wie viele Stück werden im Monat 6 verkauft?', rechts: '$V(6)$ berechnen' }
+          - { links: 'Wann werden 6 000 Stück verkauft?', rechts: '$V(t)=6$ lösen' }
+          - { links: 'Wie viele Stück sind es laut Modell zu Beginn?', rechts: '$V(0)$ berechnen' }
+          - { links: 'Um wie viel steigt der Absatz von Monat 0 bis Monat 6?', rechts: '$V(6)-V(0)$ berechnen' }
+        danach: '<p>6 000 Stück sind 6 Tausend, deshalb steht in der Gleichung eine $6$.</p>'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Ein neuer Onlinekurs wird immer beliebter:</p><table class="cw-table"><tr><td>Monat $t$</td><td>$0$</td><td>$1$</td><td>$2$</td></tr><tr><td>Teilnehmer</td><td>$103$</td><td>$116$</td><td>$181$</td></tr></table><p>Der Ansatz ist</p>$$N(t)=at^2+c$$<p>Die Summe der quadrierten Abweichungen ist schon zusammengefasst:</p>$$S(a,c)=17a^2+10ac+3c^2-1\,680a-800c+56\,826$$'
+    schritte:
+      - typ: eingabe
+        frage: '$c$ bleibt fest. Leite nach $a$ ab.'
+        layout: zeile
+        felder:
+          - { label: '$S''_c(a)=$', loesung: 34, einheit: '$a\;+$', aria: 'Vorfaktor von a' }
+          - { loesung: 10, einheit: '$c\;-$', aria: 'Vorfaktor von c' }
+          - { loesung: 1680, aria: 'Zahl' }
+        hinweis: 'Nur Summanden mit $a$ bleiben übrig: $17a^2$, $10ac$ und $-1\,680a$.'
+        danach: '<p>Bleibt $a$ fest, ist $S''_a(c)=10a+6c-800$. Null setzen und durch $2$ teilen:</p>$$\begin{align*}I:\quad 17a+5c&=840\\ II:\quad 5a+3c&=400\end{align*}$$'
+      - typ: eingabe
+        frage: 'Löse das LGS.'
+        layout: zeile
+        felder:
+          - { label: '$a=$', loesung: 20, einheit: '$\quad c=$' }
+          - { loesung: 100 }
+        hinweis: 'Rechne $3\cdot I-5\cdot II$, dann fällt $c$ weg: $26a=520$.'
+        danach: '<p>Die Regressionsfunktion ist $N(t)=20t^2+100$.</p>'
+      - typ: auswahl
+        frage: 'Was bedeutet die $100$ in $N(t)=20t^2+100$?'
+        optionen:
+          - 'Laut Modell gibt es zu Beginn 100 Teilnehmer.'
+          - 'Jeden Monat kommen 100 Teilnehmer dazu.'
+          - 'Der Kurs hat höchstens 100 Teilnehmer.'
+        korrekt: 0
+        hinweis: 'Setze $t=0$ ein.'
+        danach: '<p>Gezählt wurden $103$. Die Regressionsfunktion trifft die Messwerte nur ungefähr.</p>'
+      - typ: eingabe
+        frage: 'In welchem Monat erreicht der Kurs nach dem Modell 420 Teilnehmer?'
+        felder:
+          - { label: '$t=$', loesung: 4 }
+        hinweis: 'Löse $20t^2+100=420$, also $t^2=16$.'
+        danach: '<p>Die zweite Lösung $t=-4$ liegt vor dem Start des Kurses und entfällt.</p>'

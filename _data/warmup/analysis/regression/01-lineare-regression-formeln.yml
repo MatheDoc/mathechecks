@@ -1,0 +1,126 @@
+# Warm-Up zu Check 01 „Regressionsgerade rechnerisch“ (Regression)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__regression__01
+abschluss: '<p>Erst die Mittelwerte, dann die Abweichungen, dann $m$ und zum Schluss $b$. Achte bei den Produkten auf die Vorzeichen.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Die Gerade, die am besten passt'
+    text: '<p>Vier Messpunkte liegen ungefähr auf einer Geraden, aber nicht genau. Gesucht ist die Gerade $f(x)=m\cdot x+b$, die am besten zu ihnen passt: die <strong>Regressionsgerade</strong>. Im Bild ist sie schon eingezeichnet.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: 'x+1.5', name: 'f(x)' }
+      xMin: 0
+      xMax: 5
+      yMin: 0
+      yMax: 7
+      punkte:
+        - { id: p1, x: 1, y: 3, label: '(1|3)', ax: -10, ay: -28, sichtbar: true }
+        - { id: p2, x: 2, y: 2, label: '(2|2)', ax: 10, ay: 28, sichtbar: true }
+        - { id: p3, x: 3, y: 6, label: '(3|6)', ax: -10, ay: -28, sichtbar: true }
+        - { id: p4, x: 4, y: 5, label: '(4|5)', ax: 10, ay: 28, sichtbar: true }
+        - { id: s, x: 2.5, y: 4, label: 'S(2,5|4)', ax: -50, ay: -22 }
+      flaechen:
+        - { id: d1, term: '3', basis: 'x+1.5', von: 0.96, bis: 1.04, farbe: '#d62728' }
+        - { id: d2, term: '2', basis: 'x+1.5', von: 1.96, bis: 2.04, farbe: '#d62728' }
+        - { id: d3, term: '6', basis: 'x+1.5', von: 2.96, bis: 3.04, farbe: '#d62728' }
+        - { id: d4, term: '5', basis: 'x+1.5', von: 3.96, bis: 4.04, farbe: '#d62728' }
+    schritte:
+      - typ: aufdecken
+        frage: 'Was heißt „am besten“?'
+        knopf: 'Abweichungen zeigen'
+        text: '<p>Die roten Strecken sind die <strong>Abweichungen</strong>: $y$-Wert des Punktes minus Funktionswert. Sie werden quadriert, damit sich positive und negative nicht aufheben. Die beste Gerade hat die <strong>kleinste Summe der quadrierten Abweichungen</strong>.</p>'
+        zeige: { flaechen: [d1, d2, d3, d4] }
+      - typ: auswahl
+        vorher: { punkte: [s] }
+        frage: 'Der Mittelwert der $x$-Werte ist $\bar{x}=2{,}5$, der Mittelwert der $y$-Werte ist $\bar{y}=4$. Der Punkt $S(\bar{x}\mid\bar{y})$ ist jetzt eingezeichnet. Wo liegt er?'
+        optionen:
+          - 'auf der Geraden'
+          - 'oberhalb der Geraden'
+          - 'unterhalb der Geraden'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Suche im Bild den Punkt $S(2{,}5\mid 4)$.'
+        danach: '<p>Das ist kein Zufall: Jede Regressionsgerade läuft durch diesen <strong>Schwerpunkt</strong>.</p>'
+      - typ: aufdecken
+        frage: 'Für $m$ und $b$ gibt es fertige Formeln.'
+        knopf: 'Formeln zeigen'
+        text: '$$m=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (x_i-\bar{x})^2}$$<p>Das Zeichen $\sum$ heißt: für jeden Punkt ausrechnen, dann alles addieren.</p>$$b=\bar{y}-m\cdot\bar{x}$$<p><strong>Merke:</strong> Zuerst die Mittelwerte, dann $m$, dann $b$. Die Formel für $b$ sorgt dafür, dass die Gerade durch den Schwerpunkt läuft.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Mit einer Tabelle rechnen'
+    text: '<p>Gesucht ist die Regressionsgerade zu diesen Werten:</p><table class="cw-table"><tr><td>$x$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr><tr><td>$y$</td><td>$5{,}5$</td><td>$6{,}5$</td><td>$8{,}5$</td><td>$11{,}5$</td></tr></table>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Schritt 1:</strong> Mittelwerte berechnen.'
+        knopf: 'Zeigen'
+        text: '$$\begin{align*}\bar{x}&=\frac{1+2+3+4}{4}=2{,}5\\ \bar{y}&=\frac{5{,}5+6{,}5+8{,}5+11{,}5}{4}=8\end{align*}$$'
+      - typ: eingabe
+        frage: '<strong>Schritt 2:</strong> Von jedem Wert den Mittelwert abziehen und die Abweichungen multiplizieren. Beim Punkt $(1\mid 5{,}5)$ sind sie $-1{,}5$ und $-2{,}5$. Berechne das Produkt.'
+        felder:
+          - { label: '$(-1{,}5)\cdot(-2{,}5)=$', loesung: 3.75 }
+        hinweis: 'Minus mal minus ergibt plus.'
+        danach: '<p>Genauso für die anderen Punkte. Dazu kommt das Quadrat der $x$-Abweichung:</p><table class="cw-table" style="font-size:.85em"><tr><th>Abw. $x$</th><th>Abw. $y$</th><th>Produkt</th><th>Quadrat</th></tr><tr><td>$-1{,}5$</td><td>$-2{,}5$</td><td>$3{,}75$</td><td>$2{,}25$</td></tr><tr><td>$-0{,}5$</td><td>$-1{,}5$</td><td>$0{,}75$</td><td>$0{,}25$</td></tr><tr><td>$0{,}5$</td><td>$0{,}5$</td><td>$0{,}25$</td><td>$0{,}25$</td></tr><tr><td>$1{,}5$</td><td>$3{,}5$</td><td>$5{,}25$</td><td>$2{,}25$</td></tr></table><p>Die Summe der Produkte ist $10$, die Summe der Quadrate ist $5$.</p>'
+      - typ: aufdecken
+        frage: '<strong>Schritt 3:</strong> In die Formeln einsetzen.'
+        knopf: 'Zeigen'
+        text: '$$\begin{align*}m&=\frac{10}{5}=2\\ b&=8-2\cdot 2{,}5=3\end{align*}$$<p>Die Regressionsgerade ist $f(x)=2x+3$.</p><p>Kontrolle mit dem Schwerpunkt: $f(2{,}5)=8$. Stimmt.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Zähler und Nenner'
+    text: '<p>Gegeben sind die Punkte $(1\mid 2)$, $(3\mid 4)$ und $(5\mid 9)$ mit den Mittelwerten $\bar{x}=3$ und $\bar{y}=5$.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Rechnung gehört in den Zähler von $m$?'
+        optionen:
+          - '$(-2)\cdot(-3)+0\cdot(-1)+2\cdot 4$'
+          - '$(-2+0+2)\cdot(-3-1+4)$'
+          - '$1\cdot 2+3\cdot 4+5\cdot 9$'
+        korrekt: 0
+        hinweis: 'Erst für jeden Punkt die beiden Abweichungen vom Mittelwert multiplizieren, danach addieren.'
+        danach: '<p>Der Zähler ist $6+0+8=14$. Addiert man zuerst die Abweichungen, kommt immer $0$ heraus.</p>'
+      - typ: eingabe
+        frage: 'Berechne den Nenner und die Steigung.'
+        layout: zeile
+        felder:
+          - { label: 'Nenner:', loesung: 8, einheit: '$\quad m=$' }
+          - { loesung: 1.75 }
+        hinweis: 'Im Nenner stehen nur die $x$-Abweichungen, quadriert: $(-2)^2+0^2+2^2$. Dann $14$ durch dieses Ergebnis teilen.'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<table class="cw-table"><tr><td>$x$</td><td>$1$</td><td>$2$</td><td>$4$</td><td>$5$</td></tr><tr><td>$y$</td><td>$10$</td><td>$6$</td><td>$5$</td><td>$3$</td></tr></table><p>Die $y$-Werte fallen. Die Steigung sollte also negativ werden.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Berechne die Mittelwerte.'
+        layout: zeile
+        felder:
+          - { label: '$\bar{x}=$', loesung: 3, einheit: '$\quad\bar{y}=$' }
+          - { loesung: 6 }
+        hinweis: 'Alle vier Werte addieren und durch $4$ teilen.'
+      - typ: eingabe
+        frage: 'Berechne für jeden Punkt das Produkt der beiden Abweichungen.'
+        felder:
+          - { label: '$(1\mid 10)$:', loesung: -8 }
+          - { label: '$(2\mid 6)$:', loesung: 0 }
+          - { label: '$(4\mid 5)$:', loesung: -1 }
+          - { label: '$(5\mid 3)$:', loesung: -6 }
+        hinweis: 'Beim ersten Punkt: $(1-3)\cdot(10-6)$.'
+        danach: '<p>Die Summe der Produkte ist $-15$.</p>'
+      - typ: eingabe
+        frage: 'Bestimme $m$.'
+        felder:
+          - { label: '$m=$', loesung: -1.5 }
+        hinweis: 'Nenner: $4+1+1+4=10$.'
+      - typ: eingabe
+        frage: 'Bestimme $b$.'
+        felder:
+          - { label: '$b=$', loesung: 10.5 }
+        hinweis: '$b=\bar{y}-m\cdot\bar{x}$. Achtung, $m$ ist negativ: $6-(-1{,}5)\cdot 3$.'
+        danach: '<p>Die Regressionsgerade ist $f(x)=-1{,}5x+10{,}5$. Kontrolle: $f(3)=6$. Stimmt.</p>'
