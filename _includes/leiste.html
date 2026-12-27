@@ -1,0 +1,133 @@
+{% comment %}
+Leiste links (Layouts module und shell), schmale Fenster: oben. Aussehen: assets/css/rahmen.css, Verhalten: assets/js/rahmen.js.
+  Modulseiten: Liste der Checks. Übrige Seiten (Übersicht, Startseite, Konto …): Menü.
+Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Nummern),
+leiste-breit (ab 1600 px oder aufgeklappt). Das Skript direkt darunter setzt sie vor dem ersten Zeichnen.
+Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Modul verschieden).
+{% endcomment %}
+{% assign ist_modul = false %}{% if page.module_key and page.module_key != 'uebersicht' %}{% assign ist_modul = true %}{% endif %}
+{% assign leiste_lb = site.data.lernbereiche | where: "slug", page.lernbereich | first %}
+{% assign leiste_gebiet = site.data.gebiete | where: "key", leiste_lb.gebiet | first %}
+<script>
+    (function () {
+        var html = document.documentElement, modul = {{ ist_modul }}, form = '';
+        var wahl = function () { try { return localStorage.getItem('mathechecks-leiste') || ''; } catch (e) { return ''; } };
+        function setze() {
+            var neu = innerWidth < 1000 || innerHeight < 520 ? 'oben' : !modul ? 'breit' : wahl() || (innerWidth >= 1600 ? 'breit' : 'schmal');
+            if (neu === form) return;
+            form = neu;
+            html.classList.remove('leiste-oben', 'leiste-schmal', 'leiste-breit', 'leiste-auf');
+            html.classList.add('leiste-' + form);
+            window.dispatchEvent(new Event('leiste:form'));
+        }
+        setze();
+        window.addEventListener('resize', setze);
+        window.mcLeiste = { setze: setze, form: function () { return form; } };
+    })();
+</script>
+<aside class="leiste" id="leiste">
+    <div class="leiste__kopf">
+        <a class="marke" href="{{ '/index.html' | relative_url }}" aria-label="MatheChecks, zur Startseite">
+            <span class="marke__logo" style="--logo-mask-url: url('{{ '/assets/img/logo-dark-mode.svg' | relative_url }}');" aria-hidden="true"></span>
+            <span class="marke__name">MatheChecks</span>
+        </a>
+        <button class="leiste__knopf" type="button" data-leiste-knopf aria-controls="leisteInhalt" aria-expanded="false">
+            <i class="fa-solid {% if ist_modul %}fa-list-ol{% else %}fa-bars{% endif %}" aria-hidden="true"></i>
+            <span>{% if ist_modul %}Checks{% else %}Menü{% endif %}</span>
+        </button>
+    </div>
+
+    <div class="leiste__inhalt" id="leisteInhalt">
+        {% if ist_modul %}
+        {% assign leiste_checks = site.data.checks | where: "Lernbereich", page.lernbereich | sort: "Nummer" %}
+        {% assign leiste_warmups = site.data.warmup[page.gebiet][page.lernbereich] %}
+        <nav aria-label="Checks">
+            <ol class="check-liste" id="check-liste">
+                {% for c in leiste_checks %}
+                {% assign ohne = "" %}
+                {% unless c.video and c.video != "" %}{% assign ohne = ohne | append: "video " %}{% endunless %}
+                {% assign wanfang = c.Nummer | prepend: '00' | slice: -2, 2 | append: '-' %}{% assign mit_warmup = false %}
+                {% for w in leiste_warmups %}{% assign wkey = w[0] | slice: 0, 3 %}{% if wkey == wanfang %}{% assign mit_warmup = true %}{% endif %}{% endfor %}
+                {% unless mit_warmup %}{% assign ohne = ohne | append: "warmup " %}{% endunless %}
+                <li><a class="check-wahl" href="#check-{{ c.Nummer }}" data-check-id="{{ c.check_id }}" data-nummer="{{ c.Nummer }}" data-ohne="{{ ohne | strip }}"><b>{{ c.Nummer }}</b><span>{{ c.Schlagwort }}</span></a></li>
+                {% endfor %}
+            </ol>
+        </nav>
+        {% else %}
+        <nav aria-label="Lernen">
+            <p class="leiste__titel">Lernen</p>
+            <ul class="wege">
+                <li><a class="weg" href="{{ '/index.html' | relative_url }}"{% if page.nav == "home" %} aria-current="page"{% endif %}><i class="fa-solid fa-house" aria-hidden="true"></i><span>Startseite</span></a></li>
+                <li><a class="weg" href="{{ '/meine-checks/' | relative_url }}"{% if page.nav == "meine-checks" %} aria-current="page"{% endif %}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>Meine Checks</span></a></li>
+                <li><a class="weg" href="{{ '/material.html' | relative_url }}"{% if page.nav == "material" %} aria-current="page"{% endif %}><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Lernbereiche</span></a></li>
+                <li><a class="weg" href="{{ '/spielhalle/' | relative_url }}"{% if page.nav == "spielhalle" %} aria-current="page"{% endif %}><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>Spielhalle</span></a></li>
+                <li><a class="weg" href="{{ '/planspiele/' | relative_url }}"{% if page.nav == "planspiele" %} aria-current="page"{% endif %}><i class="fa-solid fa-chess-knight" aria-hidden="true"></i><span>Planspiele</span></a></li>
+            </ul>
+        </nav>
+        {% if leiste_lb %}
+        {% assign leiste_lbs = site.data.lernbereiche | where: "gebiet", leiste_lb.gebiet | sort: "didactic_order" %}
+        <nav aria-label="{{ leiste_gebiet.name }}">
+            <p class="leiste__titel">{{ leiste_gebiet.name }}</p>
+            <ul class="wege">
+                {% for lb in leiste_lbs %}
+                <li><a class="weg" href="{{ '/lernbereiche/' | append: lb.gebiet | append: '/' | append: lb.slug | append: '/' | relative_url }}"{% if lb.slug == page.lernbereich %} aria-current="page"{% endif %}><span>{{ lb.name }}</span></a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+        {% endif %}
+        <div class="wege leiste__werkzeuge" role="group" aria-label="Werkzeuge und Einstellungen">
+            {% include leiste-aktionen.html klasse="weg" symbol="" %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="leiste__fuss">
+        <details class="xp-anzeige" data-xp-indicator data-menue hidden>
+            <summary class="xp-anzeige__summary" aria-label="Erfahrungspunkte und Stufe">
+                <span class="xp-anzeige__ring" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" focusable="false">
+                        <circle class="xp-anzeige__track" cx="18" cy="18" r="15"></circle>
+                        <circle class="xp-anzeige__progress" data-xp-ring cx="18" cy="18" r="15" pathLength="100"></circle>
+                    </svg>
+                    <span class="xp-anzeige__level" data-xp-level>1</span>
+                </span>
+            </summary>
+            <div class="xp-anzeige-popover" data-xp-popover></div>
+        </details>
+        <script>
+            // Letzten bekannten Stand sofort zeigen (kein Flackern bei Seitenwechsel); xp-indicator.js aktualisiert danach.
+            (function () {
+                try {
+                    var cached = JSON.parse(window.localStorage.getItem("mathechecks.xpIndicator.v1") || "null");
+                    var root = document.currentScript && document.currentScript.previousElementSibling;
+                    if (!cached || !root || !root.matches("[data-xp-indicator]")) return;
+                    root.querySelector("[data-xp-level]").textContent = String(cached.level);
+                    root.querySelector("[data-xp-ring]").style.strokeDasharray = cached.dash;
+                    var summary = root.querySelector("summary");
+                    summary.setAttribute("title", cached.label);
+                    summary.setAttribute("aria-label", cached.label);
+                    root.hidden = false;
+                } catch (error) { /* ohne Cache erscheint die Anzeige nach dem Laden */ }
+            })();
+        </script>
+        {% if ist_modul %}
+        <details class="mehr" data-menue>
+            <summary class="mehr__knopf" aria-label="Menü" title="Menü"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span>Menü</span></summary>
+            <div class="menu mehr__menue">
+                <a class="menu__item" href="{{ '/meine-checks/' | relative_url }}"><i class="menu__icon fa-solid fa-list-check" aria-hidden="true"></i><span>Meine Checks</span></a>
+                <a class="menu__item" href="{{ '/material.html' | relative_url }}"><i class="menu__icon fa-solid fa-layer-group" aria-hidden="true"></i><span>Lernbereiche</span></a>
+                <a class="menu__item" href="{{ '/spielhalle/' | relative_url }}"><i class="menu__icon fa-solid fa-gamepad" aria-hidden="true"></i><span>Spielhalle</span></a>
+                <a class="menu__item" href="{{ '/planspiele/' | relative_url }}"><i class="menu__icon fa-solid fa-chess-knight" aria-hidden="true"></i><span>Planspiele</span></a>
+                <div class="menu__gruppe">
+                    <button class="menu__item mehr__vollbild" data-fullscreen-enter="true" type="button"><i class="menu__icon fa-solid fa-expand" aria-hidden="true"></i><span>Vollbild</span></button>
+                    {% include leiste-aktionen.html klasse="menu__item" symbol="menu__icon" %}
+                </div>
+            </div>
+        </details>
+        {% endif %}
+    </div>
+</aside>
+<div class="leiste-schleier" data-leiste-zu aria-hidden="true"></div>
+<span class="visually-hidden" data-auth-status>Auth nicht konfiguriert</span>
+<script id="gebiete-data" type="application/json">{{ site.data.gebiete | jsonify }}</script>
+<script id="lernbereiche-data" type="application/json">{{ site.data.lernbereiche | jsonify }}</script>

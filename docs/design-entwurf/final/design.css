@@ -14,6 +14,7 @@
 :root[data-signal=weiss]{--signal:#fff;--signalt:var(--aufh);--signals:oklch(.78 .06 var(--h));--signalh:var(--hell)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+:root{--vs:42px}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui)}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}a{color:inherit}
 h1,h2,h3,p,ol,ul,figure{margin:0}ol,ul{padding:0;list-style:none}svg{display:block;width:100%;height:auto}
@@ -23,12 +24,12 @@ h1{font-size:30px;font-weight:700;line-height:1.12;letter-spacing:-.03em;text-wr
 .katex{font-size:1.08em}.katex-display{margin:0;text-align:left}.katex-display>.katex{text-align:left}.formel{overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:1.12em}
 @media(prefers-reduced-motion:no-preference){button{transition:background-color .12s,color .12s}}
 /* Vorschauleiste, gehört nicht zum Entwurf */
-#vorschau{display:flex;gap:4px 18px;align-items:center;overflow-x:auto;padding:5px 14px;background:#2b2b2b;color:#cfcfcf;font:13px/1.2 system-ui,sans-serif;white-space:nowrap}
+#vorschau{height:var(--vs);display:flex;gap:4px 18px;align-items:center;overflow-x:auto;padding:5px 14px;background:#2b2b2b;color:#cfcfcf;font:13px/1.2 system-ui,sans-serif;white-space:nowrap}
 #vorschau>*{flex:none}#vorschau div{display:flex;align-items:center;gap:2px}#vorschau button{padding:8px 9px;border-radius:5px}#vorschau button[aria-pressed=true]{background:#fff;color:#111}#vorschau span{padding-right:5px;color:#a9a9a9}#vorschau .platz{margin-left:auto;padding:0;color:#cfcfcf;font-variant-numeric:tabular-nums}
 #hinweis{position:fixed;z-index:60;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:var(--r);background:#2b2b2b;color:#fff;font-size:15px;visibility:hidden}#hinweis.an{visibility:visible}
 
 /* Rahmen: links die Leiste (Checks oder Menü), oben am Handy */
-.rahmen{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:100dvh;&.schmal{grid-template-columns:76px minmax(0,1fr)}&.oben{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}}
+.rahmen{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100dvh - var(--vs));&.schmal{grid-template-columns:76px minmax(0,1fr)}&.oben{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}}
 .leiste{background:var(--leistef);color:var(--hell)}
 .leiste .halt{position:sticky;top:0;padding:16px 12px 20px}
 .breit .leiste .halt{max-height:100dvh;overflow-y:auto}.breit .lauf span{display:none}
@@ -85,5 +86,5 @@ h1{font-size:30px;font-weight:700;line-height:1.12;letter-spacing:-.03em;text-wr
 @container ueb (max-width:560px){.ueb li .ra{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:4px}}
 @container mitte (max-width:860px){.band .bandt{width:auto;padding:22px 20px 26px}.band{min-height:0;& .papier{display:none}}}
 @media(max-width:700px){.mitte{padding:16px 12px 92px;gap:14px}.ohnewerk .mitte{padding-bottom:24px}h1{font-size:25px}
- .mk nav{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:3px}.mw{display:grid;justify-items:center;gap:3px;padding:8px 0 12px;font-size:12px;& i{font-size:16px}&::after{left:8px;right:8px;bottom:5px}}
+ .mk nav{width:100%;display:flex;gap:2px;padding:3px}.mw{flex:1 1 0;min-width:0;min-height:46px;justify-content:center;padding:6px 0 11px;font-size:15px;& i{font-size:18px}&::after{left:9px;right:9px;bottom:5px}&:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}&[aria-current]{flex:0 0 auto;padding-inline:clamp(8px,3.4vw,14px)}}
  .ueb{padding:0 14px 8px;&>header{position:static;margin:0;padding-inline:0}& .jetzt{margin-inline:-14px;padding-inline:14px}}}

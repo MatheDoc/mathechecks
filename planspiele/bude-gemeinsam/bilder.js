@@ -27,14 +27,17 @@ const BudeBilder = (() => {
     loewe: { niete: ['#7d4420', '#935829'], trost: '#f3e3c0', rand: '#d9812b', schrift: '#4a2810', nabe: '#f0b04a' },
   };
   /* Felder: 0 Niete, 1 Trostpreis, 2 Hauptgewinn; der Hauptgewinn liegt auf Feld 0, die Trostpreise verteilt */
-  const felder = (N, k) => { const L = Array(N).fill(0); L[0] = 2; for (let j = 0; j < k; j++) L[1 + Math.floor((j + .5) * (N - 1) / k)] = 1; return L; };
-  /* r: { key, N, k }; dreh in Umdrehungen, Zeiger oben; o.a, o.t: Beträge auf den Feldern, o.licht: wandernde Lämpchen */
+  const felder = (N, k, h = 1) => { const L = Array(N).fill(0);
+    /* mehrere (oder keine) Hauptgewinnfelder: alle Gewinnfelder gleichmäßig verteilt, die Hauptgewinne gleichmäßig darunter */
+    if (h !== 1) { const g = k + h; for (let j = 0; j < g; j++) L[Math.floor(j * N / g)] = Math.floor((j + 1) * h / g) > Math.floor(j * h / g) ? 2 : 1; return L; }
+    L[0] = 2; for (let j = 0; j < k; j++) L[1 + Math.floor((j + .5) * (N - 1) / k)] = 1; return L; };
+  /* r: { key, N, k, h } mit k Trostpreisen und h Hauptgewinnen (ohne Angabe 1); dreh in Umdrehungen, Zeiger oben; o.a, o.t: Beträge auf den Feldern, o.licht: wandernde Lämpchen */
   function rad(c, x, y, R, r, dreh = 0, o = {}) {
     const A = ART[r.key], w = TAU / r.N, q = R * .86; c.save(); c.translate(x, y); c.lineJoin = 'round';
     if (r.key === 'loewe') { c.fillStyle = '#a4561a'; for (let i = 0; i < 26; i++) { const a = i * TAU / 26; zug(c, [R * .93 * Math.cos(a - .16), R * .93 * Math.sin(a - .16)], [R * 1.1 * Math.cos(a), R * 1.1 * Math.sin(a)], [R * .93 * Math.cos(a + .16), R * .93 * Math.sin(a + .16)]); c.fill(); } }
     kreis(c, 0, 0, R); c.fillStyle = lin(c, -R, -R, R, R, [0, A.rand], [.5, A.rand], [1, '#2a1630']); c.fill(); c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = Math.max(1, R / 70); c.stroke();
     c.save(); c.rotate(dreh * TAU);
-    felder(r.N, r.k).forEach((art, i) => {
+    felder(r.N, r.k, r.h).forEach((art, i) => {
       const a = i * w - Math.PI / 2 - w / 2; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, q, a, a + w); c.closePath(); c.fillStyle = art === 2 ? F.gold : art ? A.trost : A.niete[i % 2]; c.fill(); c.strokeStyle = 'rgba(20,8,30,.5)'; c.stroke();
       if (!art) return; c.save(); c.rotate(i * w); c.textAlign = 'center'; const s = Math.min(R * .16, q * w * .34);
       if (art === 2) { c.fillStyle = '#c22a4e'; stern(c, 0, -q * .84, R * .085); c.fill(); }
@@ -54,7 +57,7 @@ const BudeBilder = (() => {
     c.fillStyle = '#f0405f'; c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, R / 60); zug(c, [0, -R * .78], [-R * .09, -R * 1.06], [R * .09, -R * 1.06]); c.closePath(); c.fill(); c.stroke(); c.restore();
   }
   /* Drehwinkel des Laufs: Das Rad läuft aus und bleibt auf einem Feld der Art des letzten Drehs stehen */
-  const auslauf = (r, letzte, u) => { const L = felder(r.N, r.k), i = L.indexOf(letzte); return (9 - i / r.N) * (1 - (1 - u) ** 2); };
+  const auslauf = (r, letzte, u) => { const L = felder(r.N, r.k, r.h), i = L.indexOf(letzte); return (9 - i / r.N) * (1 - (1 - u) ** 2); };
 
   /* Radbild der Auswahlkarte: Rad vor Lichtschein, Felder nur als Muster (die echten Zahlen zieht das Kapitel) */
   function radkarte(c, W, H, key) {
@@ -208,6 +211,23 @@ const BudeBilder = (() => {
   }
   /* Legende zum Kassenlauf, eine Zeile */
   function legende(c, x, y) { c.font = '13px system-ui'; c.textAlign = 'left'; [['Kasse', F.gold, 0], ['im Schnitt zu erwarten', F.tuerkis, 1], ['Hauptgewinn', F.loss, 2]].reduce((X, [t, f, a]) => { c.strokeStyle = c.fillStyle = f; c.lineWidth = 2.5; if (a === 2) { kreis(c, X + 6, y - 4, 4); c.fill(); } else { c.setLineDash(a ? [6, 4] : []); zug(c, [X, y - 4], [X + 20, y - 4]); c.stroke(); c.setLineDash([]); } const d = a === 2 ? 16 : 27; c.fillStyle = F.dim; c.fillText(t, X + d, y); return X + d + c.measureText(t).width + 22; }, x); }
+  /* Plakat der Sponsorin, Mitte (x, y). anteil: [Zeile darüber, Zahl, Zeile darunter], q: versprochene Rückzahlung als Text */
+  function plakat(c, x, y, b, h, { anteil, q }, dreh = 0) {
+    c.save(); c.translate(x, y); c.rotate(dreh); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-b / 2 + 4, -h / 2 + 5, b, h); c.fillStyle = F.creme; c.fillRect(-b / 2, -h / 2, b, h); const k = Math.round(h * .23); c.fillStyle = '#c42a56'; c.fillRect(-b / 2, -h / 2, b, k);
+    c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `800 ${Math.min(17, k * .66)}px Bahnschrift, system-ui`; c.fillText('GETRÄNKE BRANDT VERSPRICHT', 0, -h / 2 + k * .73); c.fillStyle = 'rgba(51,32,79,.25)'; c.fillRect(-1, -h / 2 + k + 9, 2, h - k - 18);
+    [anteil, ['mindestens', q, 'der Einsätze zurück']].forEach(([oben, gross, unten], i) => { const X = (i - .5) * b / 2, Y = -h / 2 + k; c.fillStyle = '#33204f'; c.font = '600 14px system-ui'; c.fillText(oben, X, Y + 18); c.fillText(unten, X, h / 2 - 9); c.font = `800 ${Math.min(38, h * .3)}px Bahnschrift, system-ui`; c.fillText(gross, X, Y + (h - k) / 2 + h * .115); });
+    c.restore();
+  }
+  /* Ausgezahltes über die Spiele eines Tages, dazu als Geraden, was das Plakat verspricht und was das eigene Rad im Schnitt auszahlt. o: { X, Y, B, H, folge: Auszahlung je Spiel, soll und E pro Spiel, u } */
+  function auszahlungslauf(c, { X, Y, B, H, folge, soll, E, u }) {
+    const n = folge.length, S = [0]; folge.forEach(f => S.push(S[S.length - 1] + f)); const hi = Math.max(S[n], n * E, n * soll) * 1.07, x0 = X + 66, w = B - 78, y1 = Y + H - 24, px = i => x0 + w * i / n, py = v => y1 - (y1 - Y) * v / hi, st = [10, 20, 25, 50, 100, 200, 250, 500, 1000].find(v => hi / v <= 5) || 2000;
+    c.font = '13px system-ui'; c.lineWidth = 1; for (let v = 0; v <= hi; v += st) { c.strokeStyle = v ? 'rgba(255,220,205,.12)' : 'rgba(255,220,205,.55)'; zug(c, [x0, py(v)], [x0 + w, py(v)]); c.stroke(); c.fillStyle = F.dim; c.textAlign = 'right'; c.fillText(eur(v), x0 - 7, py(v) + 4); }
+    c.fillStyle = F.dim; c.textAlign = 'center'; for (let i = 0; i < 4; i++) c.fillText(Math.round(n * i / 4), px(Math.round(n * i / 4)), Y + H - 7); c.textAlign = 'right'; c.fillText(n + ' Spiele', x0 + w, Y + H - 7);
+    [[soll, F.pink, [9, 6]], [E, F.tuerkis, [3, 5]]].forEach(([m, f, d]) => { c.setLineDash(d); c.strokeStyle = f; c.lineWidth = 2; zug(c, [px(0), py(0)], [px(n), py(n * m)]); c.stroke(); }); c.setLineDash([]);
+    const m = Math.min(n, Math.floor(u * n + 1e-9)); c.strokeStyle = F.gold; c.lineWidth = 2.6; c.lineJoin = 'round'; c.beginPath(); c.moveTo(px(0), py(0)); for (let i = 1; i <= m; i++) c.lineTo(px(i), py(S[i])); c.stroke(); kreis(c, px(m), py(S[m]), 5); c.fillStyle = F.gold; c.fill();
+    c.textAlign = 'left'; [['ausgezahlt', F.gold, []], ['vom Plakat versprochen', F.pink, [9, 6]], ['im Schnitt mit deinen Preisen', F.tuerkis, [3, 5]]].reduce((x, [t, f, d]) => { c.setLineDash(d); c.strokeStyle = f; c.lineWidth = 2.5; zug(c, [x, Y - 15], [x + 24, Y - 15]); c.stroke(); c.setLineDash([]); c.fillStyle = F.dim; c.fillText(t, x + 30, Y - 11); return x + 48 + c.measureText(t).width; }, x0);
+    return { gespielt: m, summe: S[m] };
+  }
   function stempel(c, x, y, text, f) { c.save(); c.translate(x, y); c.rotate(-.09); c.font = '800 19px Bahnschrift, system-ui'; const b = c.measureText(text).width + 26; kasten(c, -b / 2, -18, b, 36, 6); c.fillStyle = 'rgba(18,15,38,.85)'; c.fill(); c.strokeStyle = f; c.lineWidth = 3; c.stroke(); c.fillStyle = f; c.textAlign = 'center'; c.fillText(text, 0, 7); c.restore(); }
 
   /* ================= Leute ================= */
@@ -217,6 +237,7 @@ const BudeBilder = (() => {
     kind: { haut: '#c98f68', haar: '#2b1a12', kleid: '#e0a02c', gesicht: 'rund', weich: true, frisur: 'locken', tracht: 'pulli' },
     lehrer: { haut: '#e8b88f', haar: '#4a3526', kleid: '#4f6fa8', gesicht: 'kantig', frisur: 'scheitel', bart: 'stoppeln', brille: true, tracht: 'hemd' },
     wartin: { haut: '#eebf9a', haar: '#8d8178', kleid: '#6b3a78', augen: '#4f7488', weich: true, alt: true, frisur: 'bob', tracht: 'blazer', schmuck: 'perlen' },
+    brandt: { haut: '#d9a27a', haar: '#5a2c1c', kleid: '#2f6f8f', augen: '#4f6b3e', gesicht: 'oval', weich: true, frisur: 'welle', tracht: 'blazer', schmuck: 'ohrringe' },
     sprecherin: { haut: '#8a5a3c', haar: '#1b1310', kleid: '#c2405e', weich: true, frisur: 'dutt', tracht: 'bluse', schmuck: 'ohrringe' },
   };
 
@@ -227,7 +248,11 @@ const BudeBilder = (() => {
     kellner: { haut: '#f0c9a4', haar: '#b9813f', kleid: '#b8405a', augen: '#4f7488', weich: true, frisur: 'dutt', tracht: 'bluse' },
     mod: { haut: '#8a5a3c', haar: '#1b1310', kleid: '#5a3d8f', frisur: 'scheitel', tracht: 'anzug', krawatte: '#ffd24a' },
     kasse: { haut: '#e8b88f', haar: '#5a3a22', kleid: '#4f7f8f', augen: '#5b7a4a', weich: true, frisur: 'bob', brille: true, tracht: 'bluse' },
+    zeitung: { haut: '#c98f68', haar: '#1c1412', kleid: '#d98a3a', augen: '#4a3a24', weich: true, frisur: 'locken', tracht: 'pulli' },
+    regie: { haut: '#f0c9a4', haar: '#a33d2a', kleid: '#23364f', augen: '#4f7a5a', gesicht: 'kantig', weich: true, frisur: 'bob', kopf: 'funk', tracht: 'blazer' },
   };
 
-  return { FARBEN: F, LEUTE, FESTLEUTE, rad, auslauf, radkarte, schulfest, schulhof, oktoberfest, vegas, karte, schlange, schild, kassenlauf, legende, stempel, preisbild, buehnenrad, festzelt, winkel, stelle };
+  const trostfarbe = key => ART[key].trost;
+
+  return { trostfarbe, plakat, auszahlungslauf, FARBEN: F, LEUTE, FESTLEUTE, rad, auslauf, radkarte, schulfest, schulhof, oktoberfest, vegas, karte, schlange, schild, kassenlauf, legende, stempel, preisbild, buehnenrad, festzelt, winkel, stelle };
 })();

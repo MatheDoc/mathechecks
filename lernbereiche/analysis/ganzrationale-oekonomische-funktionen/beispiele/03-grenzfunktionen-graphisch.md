@@ -10,8 +10,8 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
     {"name":"K′(x)", "term":"1.5*x^2-12*x+30", "beschreibung":"Grenzkostenfunktion", "color":"#d62728"}
    ]'
    punkte='[
-     {"x":4,"y":6,"text":"Tiefpunkt von K′: x_w = 4 ME, minimale Grenzkosten 6 GE/ME"},
-     {"x":8.16,"y":32,"text":"Schnittpunkt von E′ und K′: gewinnmaximale Menge 8,16 ME"}
+     {"x":4,"y":6,"text":"Tiefpunkt von K′: x_w = 4 ME, minimale Grenzkosten 6 GE/ME"},
+     {"x":8.16,"y":32,"text":"Schnittpunkt von E′ und K′: gewinnmaximale Menge 8,16 ME"}
    ]'
    titel="Grenzfunktionen (Polypol)"
    xachse="Menge x in ME"
@@ -35,9 +35,9 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
     {"name":"K′(x)", "term":"1.5*x^2-12*x+30", "beschreibung":"Grenzkostenfunktion", "color":"#d62728"}
    ]'
    punkte='[
-     {"x":4,"y":6,"text":"Tiefpunkt von K′: x_w = 4 ME"},
-     {"x":6,"y":12,"text":"Schnittpunkt von E′ und K′: gewinnmaximale Menge 6 ME"},
-     {"x":6.75,"y":0,"text":"Nullstelle von E′: erlösmaximale Menge 6,75 ME"}
+     {"x":4,"y":6,"text":"Tiefpunkt von K′: x_w = 4 ME"},
+     {"x":6,"y":12,"text":"Schnittpunkt von E′ und K′: gewinnmaximale Menge 6 ME"},
+     {"x":6.75,"y":0,"text":"Nullstelle von E′: erlösmaximale Menge 6,75 ME"}
    ]'
    titel="Grenzfunktionen (Monopol)"
    xachse="Menge x in ME"
@@ -60,8 +60,8 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
     {"name":"G′(x)", "term":"-1.5*x^2+12*x+2", "beschreibung":"Grenzgewinnfunktion", "color":"#1f77b4"}
    ]'
    punkte='[
-     {"x":8.16,"y":0,"text":"Nullstelle von G′ (Vorzeichenwechsel + nach −): gewinnmaximale Menge 8,16 ME"},
-     {"x":4,"y":26,"text":"Hochpunkt von G′: stärkster Gewinnanstieg bei 4 ME"}
+     {"x":8.16,"y":0,"text":"Nullstelle von G′ (Vorzeichenwechsel + nach −): gewinnmaximale Menge 8,16 ME"},
+     {"x":4,"y":26,"text":"Hochpunkt von G′: stärkster Gewinnanstieg bei 4 ME"}
    ]'
    titel="Grenzgewinn (Polypol)"
    xachse="Menge x in ME"

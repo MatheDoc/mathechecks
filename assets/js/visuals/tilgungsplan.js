@@ -61,9 +61,8 @@ export function buildTilgungsplanFigure(plan, { zinsColor = "#f472b6", tilgungCo
             height: 320,
             margin: { l: 60, r: 10, t: 10, b: 40 },
             xaxis: { title: "Jahr", dtick: 1 },
-            yaxis: { title: "€", separatethousands: true },
+            yaxis: { title: "€" },
             legend: { orientation: "h", y: 1.12 },
-            separators: ",.",
         },
     };
 }

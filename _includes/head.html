@@ -48,13 +48,14 @@
 		}).catch(function () {});
 	}
 </script>
-<meta name="theme-color" content="#f7f6f9">
+<meta name="theme-color" content="#eff0f6">
 <meta name="apple-mobile-web-app-title" content="MatheChecks">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="{{ '/assets/css/shared.css?v=20261225-behauptung' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/calculator.css?v=20261221-blatt' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/shared.css?v=20261227-umbau' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/calculator.css?v=20261227-umbau' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/rahmen.css?v=20261227-umbau' | relative_url }}">
 <script>
 	// Rechner-Dock vor dem ersten Rendern reservieren, damit der Inhalt nicht springt.
 	try {
@@ -65,9 +66,13 @@
 		if (storedCalculatorDockWidth > 0) {
 			document.documentElement.style.setProperty('--calculator-dock-w', storedCalculatorDockWidth + 'px');
 		}
+		// Angemeldet (Supabase-Sitzung im Browser): Platz für die Quote im Kartenkopf gleich freihalten (cards.css)
+		if (Object.keys(localStorage).some(function (key) { return /^sb-.+-auth-token$/.test(key); })) {
+			document.documentElement.classList.add('mit-konto');
+		}
 	} catch (error) {}
 </script>
-<link rel="stylesheet" href="{{ '/assets/css/privacy-consent.css?v=20261105-calculator-dock' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/privacy-consent.css?v=20261227-umbau' | relative_url }}">
 {% if page.page_css %}
 <link rel="stylesheet" href="{{ page.page_css | relative_url }}">
 {% endif %}

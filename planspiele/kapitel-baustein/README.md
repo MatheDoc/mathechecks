@@ -1,23 +1,31 @@
 # Baustein für Planspiel-Kapitel
 
-Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, eins in `velotec-2/`, vier in `aussenposten-1/`, zwei in `bude-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen diese Kapitel, die zugleich Vorlagen sind: vier im Planspiel `velotec-1/`, fünf in `velotec-2/`, vier in `aussenposten-1/`, sechs in `bude-1/`, sechs in `deadstock-1/`. Zwei Prototypen von vor dem Umzug liegen noch in `docs/prototypen/`.
 
 | Kapitel | Ansehen für |
 |---|---|
 | `planspiele/velotec-1/preiskampf/` | Kurven, Taschenrechner mit x, Tabelle mit mehreren Größen im Bericht |
 | `planspiele/velotec-1/patent/` | Entscheidung mit Rat, der in die Irre führt, Figuren und Diagramm nebeneinander im Lauf, Gegenrechnung in Python |
 | `planspiele/velotec-1/lehrjahr/` | nur Ablesen: großes Diagramm ohne Terme, Prüfung der Ablesbarkeit, Wechsel des Diagramms im Kapitel |
-| `planspiele/velotec-1/eigenbau/` | Funktionen mit Parameter: Kurvenschar, K(x) mit eingesetztem Parameter in den Rechner, mehrere neue Lagen nacheinander |
+| `planspiele/velotec-1/eigenbau/` | Funktionen mit Parameter: Kurvenschar, Funktionsrechner, der x und Parameter einsetzt, mehrere neue Lagen nacheinander |
 | `planspiele/velotec-2/ansturm/` | Funktionen der Zeit: Diagramm mit negativen Werten, erst nur Ablesen, dann Terme mit $e$, Taschenrechner mit t |
+| `planspiele/velotec-2/auflage/` | Fläche unter dem Graphen: Gitter mit festen Kästchen, erst schätzen, dann mit gegebener Stammfunktion rechnen, Vorrat im Lauf |
+| `planspiele/velotec-2/preisfrage/` | Marktdiagramm mit Angebot und Nachfrage, neue Kurve als Ereignis, Funktionen mit $\ln$ oder Gleichungslöser |
+| `planspiele/velotec-2/sonderedition/` | Flächen im Marktdiagramm, die im Lauf wachsen, Stammfunktionen im Rechner |
+| `planspiele/velotec-2/rohstoffpoker/` | Marktgleichgewicht mit Parameter: Kurvenschar, Parameter aus einer Vorgabe bestimmen, Umschlag neben dem Diagramm |
 | `planspiele/bude-1/abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
 | `planspiele/aussenposten-1/funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`), Matrizenrechner, Matrix mit fehlender Spalte |
 | `planspiele/aussenposten-1/tonne/` | Umschlag und Preisachse im Lauf, Antworten mit Minuszeichen, Matrizenrechner mit Zeilen, Plus und Minus, Notizen, die nach dem Ereignis veralten |
 | `planspiele/aussenposten-1/strandgut/` | Entscheidung mit zwei Feldern, von denen eins 0 bleibt, Inverse mit Brüchen, Matrizen wechseln mit dem Ereignis |
 | `planspiele/aussenposten-1/abflug/` | Entscheidung mit vier Feldern und einem zweiten Knopf („Absagen“) über `aktionen`, Gleichungssystem im Matrizenrechner, ein Lauf für zwei Entscheidungen |
 | `planspiele/bude-1/erbe/` | eigener Rechner mit `rechenfeld` und `wertknopf` (Verteilungstabelle), der erst nach dem Ereignis dazukommt, Zufall Spiel für Spiel im Lauf |
+| `planspiele/bude-1/plakat/` | Entscheidung mit zwei Feldern, Gleichungslöser für zwei Unbekannte, Werkzeug wechselt mit dem Ereignis, Plakat als gezeichnete Unterlage |
+| `planspiele/bude-1/sendung/` | Entscheidung mit wechselnder Einheit (Stück oder Prozent), Fälle unterschiedlich häufig (`oft` in `Kern.fall`), Unterlage nur bei einer Frage |
+| `planspiele/bude-1/gezinkt/` | zwei Verteilungen auf einer Achse mit beweglicher Grenze, Frage zum Antippen neben Zahlenfragen, viele Räder zugleich im Lauf |
+| `planspiele/bude-1/kleingedruckt/` | Diagramm, das den Eingaben im Rechner folgt, Entscheidung nur in Zehnerschritten, Unterlage mit unleserlicher Stelle, berechnete Kurve über ausgelosten Säulen im Lauf |
 | `docs/prototypen/aussenposten-funksprueche/` | dasselbe Kapitel als Prototyp, vor dem Umzug ins Spiel |
 
-Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`), für die Nachspielzeit mit `planspiele/nachspielzeit-gemeinsam/` (`planspiele/nachspielzeit-1/README.md`).
+Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser, Funktionsrechner und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`), für die Nachspielzeit mit `planspiele/nachspielzeit-gemeinsam/` (`planspiele/nachspielzeit-1/README.md`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
@@ -164,6 +172,8 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Frage:** `id`, `wer`, `frage`, `soll` (Zahl oder Liste), `wert` (`KLEIN` oder `GROSS`), `einheit`, `tol` (erlaubte Abweichung), `bekannt` (Liste aus `{ wert, name }` für „250 ist hier …“), `tipp`, `weg`, `merke` (Zeile für Notizblock und Bilanz). Bei Bedarf `felder` (Beschriftungen bei mehreren Zahlen), `feld` (andere Einheit am Eingabefeld), `hinweis` (Zeile unter dem Feld), `betrag` (Vorzeichen egal). Weitere eigene Merkmale sind erlaubt.
 
+**Antwort durch Antippen:** `antippen: true`, `soll` ist die Liste der richtigen Nummern (Reihenfolge egal), `dinge: ['Paar', 'Paare']` die Bezeichnung für die Rückmeldung („2 Paare passen nicht, 1 fehlt noch.“). `einheit`, `tol` und `felder` entfallen. Die Kacheln zeichnet das Kapitel in `links` mit `Kapitel.kachel(nummer, inhalt, vorlesetext, klasse)`; anklickbar sind sie nur, solange so eine Frage offen ist. Die Auswahl liegt in `Kapitel.S.wahl` und bleibt nach einem Fehlversuch stehen, nach der Lösung zeigt sie die richtige Menge. `pruefe_bild.py` tippt sie selbst an.
+
 ## Was `Kapitel.starte` bekommt
 
 | Angabe | Bedeutung |
@@ -192,9 +202,9 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Bericht:** `kopf`, `wahl` (deine Entscheidung), `satz` (Szenario), `titel`, `spalten`, `zeilen`, `rechnung`. Der letzte Eintrag jeder Zeile ist ihre Klasse: `deine`, `sgut`, `sschlecht` oder `''`.
 
-**Taschenrechner und Zwischenergebnisse:** Er kennt Grundrechenarten, `^`, Klammern, `e`, `ln( )` und den Logarithmus mit Basis, `log_1,03(1,5)` oder `log(1,03; 1,5)`; eine Wurzel schreibt man als Potenz (`1,2^(1/6)`); ein Exponent mit mehreren Faktoren braucht Klammern (`e^(-0,3*5)`). Der Platzhalter heißt x, mit der Angabe `variable: 't'` in `Kapitel.starte` anders. `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit; auch eine bloße Zahl wird so gemerkt. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
+**Taschenrechner und Zwischenergebnisse:** Er kennt Grundrechenarten, `^`, Klammern, `e`, `ln( )` und den Logarithmus mit Basis, `log_1,03(1,5)` oder `log(1,03; 1,5)`; eine Wurzel schreibt man als Potenz (`1,2^(1/6)`); ein Exponent mit mehreren Faktoren braucht Klammern (`e^(-0,3*5)`). Der Platzhalter heißt x, mit der Angabe `variable: 't'` in `Kapitel.starte` anders. `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit; auch eine bloße Zahl wird so gemerkt. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Liegt das im selben Werkzeug (Klasse `werk`), landet das Ergebnis im Taschenrechner. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
 
-**Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `taschenrechner(platz, { zeile, x, antwort })` (`antwort: true` zeigt „→ Antwort“ und setzt das Ergebnis gerundet ins Antwortfeld, bei mehreren Feldern ins nächste leere; braucht die Klasse `uebern`, siehe `nachspielzeit.css`), `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
+**Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `kachel`, `setzeWert(knopf)`, `taschenrechner(platz, { zeile, x, antwort })` (`antwort: true` zeigt „→ Antwort“ und setzt das Ergebnis gerundet ins Antwortfeld, bei mehreren Feldern ins nächste leere; braucht die Klasse `uebern`, siehe `nachspielzeit.css`), `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
 
 **Verlorener Grafikspeicher:** Der Browser kann ihn jederzeit verwerfen, dann sind alle Zeichenflächen leer und ihr Maßstab weg. `kapitel.js` zeichnet danach Kulisse und Bilder neu. Wer Bilder selbst zwischenspeichert, meldet sie bei `contextlost` ab (Vorbild `flaeche` in `velotec-gemeinsam/bilder.js`).
 
@@ -227,6 +237,3 @@ Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt 
 - **Aufnahmen:** `python planspiele/kapitel-baustein/pruefe_bild.py --bilder ziel ordner`
 - **Einzelne Stelle:** `index.html?seed=7&wahl=<key>&<merkmal>=<wert>#schritt=5`. Merkmale sind die Namen aus `FAELLE`. Schritte zählen ab 0, eine Entscheidung und ihr Lauf sind je einer. `&fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht, `&gelesen` überspringt die Meldung.
 
-## Noch nicht enthalten
-
-Bude, Deadstock und das alte Velotec laufen noch ohne den Baustein.

@@ -1,0 +1,381 @@
+/* ═══ Aufgabe: Einleitung, Darstellung und Teilaufgaben ═══
+   Für Training und Feynman (.check-card__runtime-task). Aufbau: task-render.js, Darstellungen: task-visuals.js.
+   Eingabefelder und Auswahl: feld.css, Baumdiagramme: baum.css, Tabellen allgemein: shared.css. */
+
+.check-card__runtime-task {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+    width: 100%;
+    color: var(--text-body);
+    font-size: 1.03rem;
+    line-height: 1.6;
+}
+
+/* ─── Links: worum es geht ────────────────────────────────── */
+
+.task-intro-column {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    align-content: start;
+    min-width: 0;
+}
+
+.task-intro-column:not(:has(> :not(:empty))),
+.task-intro-column > .intro:empty {
+    display: none;
+}
+
+.task-intro-column .intro > :first-child {
+    margin-top: 0;
+}
+
+.task-intro-column .intro > :last-child {
+    margin-bottom: 0;
+}
+
+.task-intro-column .intro :is(ul, ol) {
+    margin: .5em 0;
+    padding-left: 1.4em;
+}
+
+.task-intro-column .intro ul {
+    list-style: disc outside;
+}
+
+.task-intro-column .intro ol {
+    list-style: decimal outside;
+}
+
+.task-intro-column .intro li {
+    margin: .25em 0;
+}
+
+/* Lange Formeln im Satz: Der Text scrollt für sich, nicht die Karte */
+.check-card__runtime-task :is(.intro, .frage) {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Unsichtbare Vorlesefassung der Formeln: sonst zählt ihre Breite mit */
+.check-card__runtime-task mjx-assistive-mml {
+    width: 1px !important;
+}
+
+/* Mehrere Formeln nebeneinander, etwa gegebene Matrizen (alsFormelreihe in task-render.js) */
+.formelreihe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 24px;
+    margin: 14px 0;
+}
+
+/* Breite Formeln scrollen für sich */
+.check-card__runtime-task mjx-container[display="true"] {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+}
+
+.task-intro-column :is(.js-plotly-plot, .plotly, .plot-container, .svg-container) {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Über Diagrammen weiter senkrecht scrollen (Rest in plotly-defaults.js) */
+.js-plotly-plot {
+    touch-action: pan-y !important;
+}
+
+/* ─── Rechts: was zu tun ist ──────────────────────────────── */
+
+.qa-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    align-content: start;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: teilaufgabe;
+}
+
+.qa-item {
+    counter-increment: teilaufgabe;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 12px 12px 16px 54px;
+    border-radius: 10px;
+}
+
+.qa-item::before {
+    content: counter(teilaufgabe, lower-alpha);
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--knopf-radius);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Die Teilaufgabe, an der gerade gearbeitet wird */
+.qa-item:focus-within {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+/* Mit der Maus zeigen, um welche Teilaufgabe es geht (Besprechung am Beamer). Es ist immer nur eine getönt:
+   Die unter der Maus geht der mit dem Cursor vor. */
+@media (hover: hover) {
+    .qa-list:has(> .qa-item:hover) > .qa-item:not(:hover) {
+        background: none;
+    }
+
+    .qa-item:hover {
+        background: color-mix(in srgb, var(--accent) 9%, transparent);
+    }
+
+    .qa-item:hover::before {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+}
+
+/* Nur eine Teilaufgabe: kein Buchstabe */
+.qa-list > .qa-item:only-child {
+    padding: 0;
+    background: none;
+}
+
+.qa-item:only-child::before {
+    display: none;
+}
+
+.qa-item > .frage {
+    margin-bottom: 10px;
+    color: var(--text);
+    white-space: pre-line;
+}
+
+.qa-item--auftrag {
+    padding-bottom: 12px;
+}
+
+.qa-item--auftrag > .frage {
+    margin-bottom: 0;
+}
+
+/* Antwortzeile: Text, Formeln und Felder in einer Reihe; ein <br> im Aufgabentext beginnt eine neue */
+.answer-preview,
+.answer-preview-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 7px;
+    min-width: 0;
+}
+
+.answer-preview:has(> .answer-preview-line) {
+    display: grid;
+    gap: 14px;
+}
+
+/* Feld mit dem, was davor steht (task-render.js, bindeFeldnamen) */
+.feld-mit-name {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.feld-mit-name > :first-child {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--feld-hoehe);
+    white-space: pre;
+}
+
+.feld-mit-name:has(+ .feld-mit-name--abstand) {
+    margin-right: 10px;
+}
+
+.eingabe-gruppe {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 5px;
+}
+
+.check-card__runtime-task :is(.feld-host, .answer-preview--feld) {
+    display: inline-flex;
+    margin: 0;
+    vertical-align: middle;
+}
+
+/* ─── Tabellen: was Aufgaben anders machen als shared.css ─── */
+
+.check-card__runtime-task .table-scroll > table {
+    min-width: 0;
+    margin-block: 0;
+}
+
+/* Datentabelle (visual "tabelle"): kurze Werte, schmale Spalten */
+.check-card__runtime-task .table-scroll > table.daten-tabelle {
+    --table-col-width: 4rem;
+}
+
+/* Mehrere Tabellen untereinander (Blöcke ohne Kopf, z. B. Wertetabellen von f und g) */
+.check-card__runtime-task table.daten-tabelle--teil + table.daten-tabelle--teil {
+    margin-top: 16px;
+}
+
+/* Mit Eingaben: Spalten so breit wie ein Feld; unten Platz, damit der Scrollbereich die Lösungsschilder
+   der letzten Zeile nicht abschneidet */
+.check-card__runtime-task .table-scroll:has(.feld-host) {
+    padding: 8px 8px 14px 0;
+}
+
+.check-card__runtime-task .table-scroll > table:has(.feld-host) {
+    --table-col-width: calc(var(--feld-breite) + 26px);
+    overflow: visible;
+}
+
+/* Wertetabelle mit einzelnen Feldern: nur die Spalte mit dem Feld wird breiter, sonst läge es rechts außerhalb */
+.check-card__runtime-task .table-scroll > table.daten-tabelle:not(.daten-tabelle--breit):has(.feld-host) {
+    table-layout: auto;
+}
+
+.check-card__runtime-task table.daten-tabelle:not(.daten-tabelle--breit):has(.feld-host) > colgroup > col {
+    width: auto;
+}
+
+.check-card__runtime-task table.daten-tabelle:not(.daten-tabelle--breit):has(.feld-host) :is(th, td) {
+    min-width: 3.4rem;
+    padding-inline: 8px;
+}
+
+/* Breite Tabelle (spec.breit, z. B. Tilgungsplan): Geldbeträge, nur die erste Spalte (Jahr) schmal */
+.check-card__runtime-task .table-scroll > table.daten-tabelle--breit {
+    --feld-breite: 148px;
+    --table-cell-padding: 8px;
+    --table-col-width: calc(var(--feld-breite) + 18px);
+}
+
+.check-card__runtime-task table.daten-tabelle--breit > colgroup > col:first-child {
+    width: 4rem;
+}
+
+/* Kopfzellen brechen um (lange Ergebnisnamen bei fester Spaltenbreite) */
+.check-card__runtime-task .table-scroll th {
+    white-space: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Baumwahl (visual "tree-choice"): vier kleine Bäume A bis D im Raster 2 × 2 */
+.tree-choice {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tree-choice__option {
+    min-width: 0;
+    margin: 0;
+    padding: 6px 8px 2px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.tree-choice__label {
+    color: var(--text);
+    font-weight: 700;
+    text-align: center;
+}
+
+.tree-choice .baum {
+    font-size: .85em;
+}
+
+/* ─── Zwei Spalten ────────────────────────────────────────────
+   Die Breite der Karte entscheidet, nicht die des Bildschirms (Container: cards.css, .check-card__body). */
+
+@container card-body (min-width: 700px) {
+    .check-card__runtime-task:has(> .qa-list):has(> .task-intro-column > :not(:empty)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        align-content: stretch;
+        min-height: 100%;
+    }
+
+    .check-card__runtime-task > .qa-list {
+        padding-left: 22px;
+        border-left: 1px solid var(--border);
+    }
+
+    .check-card__runtime-task > .qa-list:has(> :only-child) {
+        padding-left: 28px;
+    }
+
+    /* Einleitung und Diagramm bleiben stehen, während man durch die Teilaufgaben scrollt
+       (--haft-oben setzt task-render.js: höhere Spalten scrollen erst bis zu ihrem Ende mit) */
+    .check-card__runtime-task > .task-intro-column {
+        position: sticky;
+        top: var(--haft-oben, 0px);
+        align-self: start;
+    }
+
+    /* Eingaben in der Darstellung: links so breit wie die Darstellung (--darstellung-breite, task-render.js);
+       bleibt daneben zu wenig Platz, steht alles untereinander */
+    .check-card__runtime-task.task--felder:has(> .qa-list):has(> .task-intro-column) {
+        grid-template-columns: minmax(calc(50% - 14px), var(--darstellung-breite, 0px)) minmax(0, 1fr);
+    }
+
+    .check-card__runtime-task.task--gestapelt:has(> .qa-list):has(> .task-intro-column) {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .check-card__runtime-task.task--gestapelt > .task-intro-column {
+        position: static;
+    }
+
+    .check-card__runtime-task.task--gestapelt > .qa-list {
+        padding-left: 0;
+        border-left: 0;
+    }
+}
+
+@container card-body (max-width: 480px) {
+    .qa-item {
+        padding: 10px 0 14px 40px;
+    }
+
+    .qa-item::before {
+        top: 9px;
+        left: 0;
+    }
+
+    .qa-item:is(:hover, :focus-within) {
+        background: none;
+    }
+
+    /* Intervall oder Punkt in einer Zeile */
+    .eingabe-gruppe {
+        --feld-breite: 92px;
+    }
+}

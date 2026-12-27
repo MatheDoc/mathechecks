@@ -1,9 +1,9 @@
-// Taschenrechner-Fenster: Öffnen/Schließen, Andocken rechts (breite Viewports) bzw. Overlay, Breite per Griff.
+// Werkzeug-Spalte: Öffnen/Schließen, Andocken neben dem Inhalt (breit) bzw. darüber, Breite per Griff (Lage: rahmen.css).
 (() => {
     const OPEN_STATE_KEY = 'calculator-overlay-open-v1';
     const WIDTH_KEY = 'calculator-dock-width-v1';
-    // Muss mit dem Breakpoint in calculator.css übereinstimmen.
-    const DOCK_MEDIA_QUERY = '(min-width: 800px)';
+    // Muss mit dem Breakpoint in rahmen.css übereinstimmen.
+    const DOCK_MEDIA_QUERY = '(min-width: 700px)';
     const MIN_WIDTH = 320;
     const DEFAULT_MAX_WIDTH = 480;
     const MIN_CONTENT_WIDTH = 440;
@@ -12,7 +12,6 @@
     const root = document.documentElement;
     const overlay = document.getElementById('calculator-overlay');
     const resizer = document.getElementById('calculatorDockResizer');
-    const topbar = document.querySelector('.shell > .topbar');
     const toggleButtons = Array.from(document.querySelectorAll('.calculator-toggle, #calculatorToggleMenu'));
 
     function readStorage(key) {
@@ -60,8 +59,9 @@
     let userWidth = Number.parseInt(readStorage(WIDTH_KEY), 10) || null;
 
     function getWidthBounds() {
-        const viewportWidth = window.innerWidth;
-        const max = Math.min(Math.round(viewportWidth * 0.6), viewportWidth - MIN_CONTENT_WIDTH);
+        // Platz zwischen Leiste und Werkzeugleiste
+        const platz = (document.querySelector('.mitte')?.offsetWidth || window.innerWidth) + (overlay?.offsetWidth || 0);
+        const max = Math.min(Math.round(platz * 0.6), platz - MIN_CONTENT_WIDTH);
         return { min: MIN_WIDTH, max: Math.max(MIN_WIDTH, max) };
     }
 
@@ -84,7 +84,7 @@
     }
 
     function syncWidth() {
-        const defaultWidth = Math.min(Math.round(window.innerWidth / 3), DEFAULT_MAX_WIDTH);
+        const defaultWidth = Math.min(Math.round(window.innerWidth / 3.4), DEFAULT_MAX_WIDTH);
         applyWidth(userWidth ?? defaultWidth);
     }
 
@@ -92,11 +92,6 @@
         userWidth = width === null ? null : applyWidth(width);
         if (width === null) syncWidth();
         if (persist) writeStorage(WIDTH_KEY, userWidth === null ? null : String(userWidth));
-    }
-
-    function syncTop() {
-        const bottom = topbar ? Math.max(0, Math.round(topbar.getBoundingClientRect().bottom)) : 0;
-        root.style.setProperty('--calculator-dock-top', `${bottom}px`);
     }
 
     function bindResizer() {
@@ -120,7 +115,7 @@
 
         resizer.addEventListener('pointermove', (event) => {
             if (event.pointerId !== activePointerId) return;
-            setUserWidth(window.innerWidth - event.clientX, { persist: false });
+            setUserWidth(overlay.getBoundingClientRect().right - event.clientX, { persist: false });
         });
 
         resizer.addEventListener('pointerup', finishResize);
@@ -196,14 +191,9 @@
 
     document.getElementById('calculatorCloseBtn')?.addEventListener('click', () => toggleCalculatorOverlay(false));
 
-    syncTop();
     syncWidth();
     bindResizer();
-    if (topbar && typeof ResizeObserver === 'function') {
-        new ResizeObserver(syncTop).observe(topbar);
-    }
     window.addEventListener('resize', () => {
-        syncTop();
         syncWidth();
     });
 

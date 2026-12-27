@@ -1,24 +1,50 @@
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
-import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js?v=20261223-tabellen";
-import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure, binomialIntervalProbability } from "../visuals/histogramm.js";
-import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js?v=20261223-tabellen";
-import { buildGraphFigure } from "../visuals/graph.js?v=20261223-tabellen";
-import { buildHMethodeAbleitungFigure } from "../visuals/h-methode-ableitung.js";
-import { buildPunktwolkeRegressionFigure, createPunktwolkeRegressionScenario } from "../visuals/punktwolke-regression.js";
-import { buildRegressionMinimierungFigure, leastSquaresFit, sumSquaredErrors, REGRESSION_MINIMIERUNG_PUNKTE } from "../visuals/regression-minimierung.js";
+import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js?v=20261227-umbau";
+import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure, binomialIntervalProbability } from "../visuals/histogramm.js?v=20261227-umbau";
+import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js?v=20261227-umbau";
+import { buildGraphFigure } from "../visuals/graph.js?v=20261227-umbau";
+import { buildHMethodeAbleitungFigure } from "../visuals/h-methode-ableitung.js?v=20261227-umbau";
+import { buildPunktwolkeRegressionFigure, createPunktwolkeRegressionScenario } from "../visuals/punktwolke-regression.js?v=20261227-umbau";
+import { buildRegressionMinimierungFigure, leastSquaresFit, sumSquaredErrors, REGRESSION_MINIMIERUNG_PUNKTE } from "../visuals/regression-minimierung.js?v=20261227-umbau";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { buildQuadratischeFunktionenFigure } from "../visuals/quadratische-funktionen.js?v=20261223-tabellen";
-import { berechneTilgungsplan, buildTilgungsplanFigure } from "../visuals/tilgungsplan.js";
+import { buildQuadratischeFunktionenFigure } from "../visuals/quadratische-funktionen.js?v=20261227-umbau";
+import { berechneTilgungsplan, buildTilgungsplanFigure } from "../visuals/tilgungsplan.js?v=20261227-umbau";
 import { buildZinseszinsZeitstrahlSvg, formatQ, formatP } from "../visuals/zinseszins-herleitung.js?v=20261211-zzh2";
-import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261223-tabellen";
-import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261223-tabellen";
-import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?v=20261223-tabellen";
-import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20261223-tabellen";
-import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261223-tabellen";
-import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261223-tabellen";
-import { buildGgzFigure, GGZ_EXPERIMENTE, GGZ_MAX_N, GGZ_MAX_REIHEN } from "../visuals/gesetz-grosse-zahlen.js?v=20261223-tabellen";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261223-tabellen";
-import { zahlDe, zahlFormat } from "../utils/zahlformat.js";
+import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261227-umbau";
+import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261227-umbau";
+import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?v=20261227-umbau";
+import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20261227-umbau";
+import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261227-umbau";
+import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261227-umbau";
+import { buildGgzFigure, GGZ_EXPERIMENTE, GGZ_MAX_N, GGZ_MAX_REIHEN } from "../visuals/gesetz-grosse-zahlen.js?v=20261227-umbau";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261227-umbau";
+import { zahlDe, zahlFormat, zahlTex } from "../utils/zahlformat.js";
+
+// Zahlen in den Widgets: im Text mit echtem Minuszeichen, in Formeln mit {,}. Auf stellen Nachkommastellen
+// gerundet, ohne Nullen am Ende.
+function zahlText(wert, stellen = 2) {
+    return zahlDe(gerundet(wert, stellen), { maximumFractionDigits: stellen }).replace("-", "\u2212");
+}
+
+function zahlFormel(wert, stellen = 2) {
+    return zahlTex(zahlDe(gerundet(wert, stellen), { maximumFractionDigits: stellen }));
+}
+
+// Auch −0 wird zu 0
+function gerundet(wert, stellen) {
+    return Number(Number(wert).toFixed(stellen)) + 0;
+}
+
+// „= 0,2646“ oder „≈ 0,0123“ in Formeln, je nachdem, ob die Rundung etwas weglässt. Sehr kleine Werte
+// behalten vier geltende Ziffern, statt zu 0 zu werden.
+function gleichFormel(wert, stellen = 4) {
+    const text = Math.abs(wert) >= 10 ** -stellen || wert === 0
+        ? { zahl: gerundet(wert, stellen), optionen: { maximumFractionDigits: stellen } }
+        : { zahl: Number(wert.toPrecision(4)), optionen: { maximumSignificantDigits: 4 } };
+    const zeichen = Math.abs(text.zahl - wert) <= 1e-9 * Math.abs(wert) ? "=" : "\\approx";
+    if (zeichen !== "=" && text.optionen.maximumFractionDigits) text.optionen.minimumFractionDigits = stellen;
+    return { zeichen, zahl: zahlTex(zahlDe(text.zahl, text.optionen)) };
+}
 
 function parseNum(raw) {
     if (raw == null || raw === "") return null;
@@ -368,7 +394,7 @@ function initRouletteWidgets(root) {
 
         function updateProbability() {
             const eventDefinition = rouletteEventDefinition(eventSelect);
-            probabilityNode.textContent = `$P(${eventDefinition.label}) = ${eventDefinition.favorable}/37 \\approx ${formatDecimalDe(eventDefinition.favorable / 37, 4)}$`;
+            probabilityNode.textContent = `$P(${eventDefinition.label}) = ${eventDefinition.favorable}/37 \\approx ${zahlFormel(eventDefinition.favorable / 37, 4)}$`;
             if (window.MathJax?.typesetPromise) {
                 window.MathJax.typesetPromise([probabilityNode]);
             }
@@ -459,18 +485,18 @@ function initGgzWidgets(root) {
                     info.innerHTML = `Reihe ${reihen.length}: noch keine Durchführung. Starte mit „+10“.`;
                 } else {
                     const treffer = aktiv[n - 1];
-                    let text = `<strong>Reihe ${reihen.length}:</strong> n = ${n}, Treffer „${exp.treffer}“: ${treffer}, `
+                    let text = `<strong>Reihe ${reihen.length}:</strong> n = ${zahlText(n)}, Treffer „${exp.treffer}“: ${zahlText(treffer)}, `
                         + `relative Häufigkeit h<sub>n</sub> = ${fmt(treffer / n)}`;
                     if (zeigeP.checked) {
                         const erwartet = n * p;
                         const abw = treffer - erwartet;
                         text += `<br>Wahrscheinlichkeit p = ${pText()}`
-                            + `<br>erwartete Treffer n·p ≈ ${fmt(erwartet, 1)}, Abweichung der Trefferzahl: ${abw >= 0 ? "+" : "−"}${fmt(Math.abs(abw), 1)}`
+                            + `<br>erwartete Treffer n·p ≈ ${zahlText(erwartet, 1)}, Abweichung der Trefferzahl: ${abw >= 0 ? "+" : "−"}${zahlText(Math.abs(abw), 1)}`
                             + `<br>Abweichung der relativen Häufigkeit: ${fmt(Math.abs(treffer / n - p))}`;
                     } else if (exp.verdeckt) {
                         text += "<br>Die Wahrscheinlichkeit ist verdeckt. Schätze sie und decke sie dann auf.";
                     }
-                    if (n >= GGZ_MAX_N) text += `<br>Höchstens ${GGZ_MAX_N} Durchführungen je Reihe.`;
+                    if (n >= GGZ_MAX_N) text += `<br>Höchstens ${zahlText(GGZ_MAX_N)} Durchführungen je Reihe.`;
                     info.innerHTML = text;
                 }
             }
@@ -597,23 +623,6 @@ function initRegressionMinimierungWidgets(root) {
             ),
         );
 
-        function fmt(n) {
-            const r = Math.round(n * 100) / 100;
-            return r % 1 === 0 ? String(r) : r.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
-        }
-        function fmtDe(n) { return fmt(n).replace(".", ","); }
-
-        function buildEquation(m, b) {
-            let term = "";
-            if (m === 1) term = "x";
-            else if (m === -1) term = "-x";
-            else term = fmtDe(m) + "x";
-            if (b !== 0) {
-                const sign = b > 0 ? "+" : "-";
-                term += " " + sign + " " + fmtDe(Math.abs(b));
-            }
-            return "$ f(x) = " + term + " $";
-        }
 
         function snapToSlider(slider, value) {
             const min = parseFloat(slider.min);
@@ -627,14 +636,14 @@ function initRegressionMinimierungWidgets(root) {
             const m = parseFloat(mSlider.value);
             const b = parseFloat(bSlider.value);
 
-            mWert.textContent = fmtDe(m);
-            bWert.textContent = fmtDe(b);
+            mWert.textContent = zahlText(m);
+            bWert.textContent = zahlText(b);
 
-            eqDisplay.innerHTML = buildEquation(m, b);
+            eqDisplay.innerHTML = geradengleichung(m, b);
             if (window.MathJax?.typesetPromise) MathJax.typesetPromise([eqDisplay]);
 
             const sse = sumSquaredErrors(points, m, b);
-            sseValue.textContent = fmtDe(Math.round(sse * 100) / 100);
+            sseValue.textContent = zahlText(sse);
             // Square-root scale keeps small values near the optimum visible.
             const percent = Math.min(100, Math.sqrt(sse / sseRef) * 100);
             sseFill.style.width = percent.toFixed(1) + "%";
@@ -661,6 +670,13 @@ function initRegressionMinimierungWidgets(root) {
     });
 }
 
+// f(x) = mx + b ohne überflüssige Glieder: 1x -> x, + 0 entfällt
+function geradengleichung(m, b) {
+    let term = m === 0 ? "" : `${m === 1 ? "" : m === -1 ? "-" : zahlFormel(m)}x`;
+    if (b !== 0 || !term) term += term ? ` ${b > 0 ? "+" : "-"} ${zahlFormel(Math.abs(b))}` : zahlFormel(b);
+    return `$ f(x) = ${term} $`;
+}
+
 /* ---- Gauß-Schritte-Widget ---- */
 
 const GAUSS_ROW_NAMES = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
@@ -682,7 +698,7 @@ function gaussFormatCell(value) {
             return `${sign}\\tfrac{${Math.abs(num)}}{${denom}}`;
         }
     }
-    return rounded.toString().replace(".", ",");
+    return zahlFormel(rounded, 9);
 }
 
 function gaussApplyOp(matrix, op) {
@@ -940,7 +956,7 @@ function initTilgungsplanWidgets(root) {
             const n = parseInt(nSlider.value, 10);
 
             k0Wert.textContent = ganz.format(k0);
-            pWert.textContent = String(p).replace(".", ",");
+            pWert.textContent = zahlText(p);
             nWert.textContent = String(n);
 
             const plan = berechneTilgungsplan({ k0, p, n });
@@ -1298,7 +1314,7 @@ function initAbschoepfungWidgets(root) {
 /* ---- Marktgleichgewicht mit linearen Funktionen ---- */
 function initMarktgleichgewichtWidgets(root) {
     const zahl = zahlFormat({ minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    const f2 = (n) => zahl.format(n);
+    const f2 = (n) => zahl.format(n).replace("-", "\u2212");
     const steigung = zahlFormat({ minimumFractionDigits: 0, maximumFractionDigits: 4 });
 
     root.querySelectorAll(".mg-widget").forEach((widget) => {
@@ -1404,7 +1420,7 @@ function initMarktgleichgewichtWidgets(root) {
 /* ---- Ökonomische Funktionen (Polypol/Monopol, Gewinn als Abstand E − K) ---- */
 function initOekonomischeFunktionenWidgets(root) {
     const zahl = zahlFormat({ minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    const f2 = (n) => zahl.format(n);
+    const f2 = (n) => zahl.format(n).replace("-", "\u2212");
     const MENGE_SCHRITTE = 200;
 
     root.querySelectorAll(".of-widget").forEach((widget) => {
@@ -1721,7 +1737,8 @@ function initHypothesentestWidgets(root) {
             const bereich = sichtbarerBereich([pmf0, pmf1], n, k);
             const ymax = Math.max(...pmf0, ...pmf1);
             const ablehnung = seite === "links" ? `{0, …, ${k}}` : `{${k}, …, ${n}}`;
-            const annahme = seite === "links" ? `{${k + 1}, …, ${n}}` : `{0, …, ${k - 1}}`;
+            const annahmeLeer = seite === "links" ? k >= n : k <= 0;
+            const annahme = annahmeLeer ? "{ }" : seite === "links" ? `{${k + 1}, …, ${n}}` : `{0, …, ${k - 1}}`;
 
             if (info) {
                 info.innerHTML = `Ablehnungsbereich: ${ablehnung}<br>`
@@ -1943,7 +1960,8 @@ export function initSkriptVisuals(root) {
 
             if (intervallEl) {
                 const pIntervall = binomialIntervalProbability(n, p, a, b);
-                intervallEl.innerHTML = `$ P(${a} ≤ X ≤ ${b}) = ${pIntervall.toFixed(4)} $`;
+                const { zeichen, zahl } = gleichFormel(pIntervall);
+                intervallEl.innerHTML = `$ P(${a} \\leq X \\leq ${b}) ${zeichen} ${zahl} $`;
                 if (window.MathJax?.typesetPromise) MathJax.typesetPromise([intervallEl]);
             }
 
@@ -1977,14 +1995,7 @@ export function initSkriptVisuals(root) {
         const plotDiv = row.querySelector(".lf-plotGraph");
         const tableBody = row.querySelector(".lf-tableBody");
 
-        function fmt(n) {
-            const r = Math.round(n * 10) / 10;
-            return r % 1 === 0 ? String(r) : r.toFixed(1);
-        }
-
-        function fmtDe(n) {
-            return fmt(n).replace(".", ",");
-        }
+        const fmtDe = (n) => zahlText(n, 1);
 
         function update() {
             const m = parseFloat(mSlider.value);
@@ -1994,9 +2005,7 @@ export function initSkriptVisuals(root) {
             bWert.textContent = fmtDe(b);
 
             // Equation (LaTeX)
-            const bAbs = Math.abs(b);
-            const sign = b >= 0 ? "+" : "-";
-            eqDisplay.innerHTML = "$ f(x) = " + fmtDe(m) + " \\cdot x " + sign + " " + fmtDe(bAbs) + " $";
+            eqDisplay.innerHTML = geradengleichung(m, b);
             if (window.MathJax?.typesetPromise) MathJax.typesetPromise([eqDisplay]);
 
             // Graph via buildGraphFigure (matches the legacy graph preview rendering)
@@ -2105,14 +2114,15 @@ export function initSkriptVisuals(root) {
             const na_b = (1 - pa) * pbna;
             const na_nb = (1 - pa) * (1 - pbna);
 
-            c("ab").textContent = fmtDe(a_b, 4);
-            c("anb").textContent = fmtDe(a_nb, 4);
-            c("nab").textContent = fmtDe(na_b, 4);
-            c("nanb").textContent = fmtDe(na_nb, 4);
-            c("asum").textContent = fmtDe(a_b + a_nb, 2);
-            c("nasum").textContent = fmtDe(na_b + na_nb, 2);
-            c("sumb").textContent = fmtDe(a_b + na_b, 2);
-            c("sumnb").textContent = fmtDe(a_nb + na_nb, 2);
+            // Alle Werte haben höchstens vier Nachkommastellen; ungerundet gehen Zeilen- und Spaltensummen auf.
+            c("ab").textContent = zahlText(a_b, 4);
+            c("anb").textContent = zahlText(a_nb, 4);
+            c("nab").textContent = zahlText(na_b, 4);
+            c("nanb").textContent = zahlText(na_nb, 4);
+            c("asum").textContent = zahlText(a_b + a_nb, 4);
+            c("nasum").textContent = zahlText(na_b + na_nb, 4);
+            c("sumb").textContent = zahlText(a_b + na_b, 4);
+            c("sumnb").textContent = zahlText(a_nb + na_nb, 4);
             c("sumsum").textContent = "1";
 
             // Unabhängigkeit
@@ -2139,18 +2149,8 @@ export function initSkriptVisuals(root) {
         const controls = row.querySelector(".widget-controls");
         const eps = 1e-9;
 
-        function fmt(n) {
-            const r = Math.round(n * 100) / 100;
-            return r % 1 === 0 ? String(r) : r.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
-        }
-
-        function fmtDe(n) {
-            return fmt(n).replace(".", ",");
-        }
-
-        function fmtTex(n) {
-            return fmtDe(n).replaceAll("-", "-");
-        }
+        const fmtDe = (n) => zahlText(n);
+        const fmtTex = (n) => zahlFormel(n);
 
         function update() {
             const x0 = parseFloat(x0Slider.value);
@@ -2172,7 +2172,7 @@ export function initSkriptVisuals(root) {
                 const sign = h >= 0 ? "+" : "-";
                 formulaDisplay.innerHTML = `$$\\begin{aligned}
 m_h & = \\frac{f(x_0+h)-f(x_0)}{h} = \\frac{(x_0+h)^2-x_0^2}{h} = 2x_0+h \\\\
-m_h & = 2\\cdot ${fmtTex(x0)} ${sign} ${fmtTex(Math.abs(h))} = ${fmtTex(sekantenSteigung)} \\\\
+m_h & = 2\\cdot ${x0 < 0 ? `(${fmtTex(x0)})` : fmtTex(x0)} ${sign} ${fmtTex(Math.abs(h))} = ${fmtTex(sekantenSteigung)} \\\\
 f'(x_0) & = \\lim_{h \\to 0} m_h = 2x_0 = ${fmtTex(tangentSteigung)}
 \\end{aligned}$$`;
                 info.innerHTML = "Je näher $h$ an $0$ liegt, desto näher rückt die Sekante an die Tangente.";
@@ -2227,16 +2227,18 @@ f'(x_0) & = \\lim_{h \\to 0} m_h = 2x_0 = ${fmtTex(tangentSteigung)}
             if (k > n) { k = n; kSlider.value = n; }
 
             nWert.textContent = n;
-            pWert.textContent = p;
+            pWert.textContent = zahlText(p);
             kWert.textContent = k;
 
             const anz = binom(n, k);
             const pw = Math.pow(p, k) * Math.pow(1 - p, n - k);
             const bern = anz * pw;
 
-            anzahlPfade.textContent = `$ \\binom{n}{k}=  ${anz} $`;
-            pfadwkeit.textContent = `$ p^${k} \\cdot (1-p)^${n - k} =  ${zahlDe(pw, { maximumFractionDigits: 4 })}$`;
-            bernoulli.textContent = `\\begin{align*} P(X=k) &= \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k} \\\\ &=${anz}\\cdot ${zahlDe(pw, { maximumFractionDigits: 4 })} \\\\ &=  ${zahlDe(bern, { maximumFractionDigits: 4 })}\\end{align*}`;
+            anzahlPfade.textContent = `$ \\binom{n}{k} = ${zahlFormel(anz)} $`;
+            const pfad = gleichFormel(pw);
+            const ergebnis = gleichFormel(bern);
+            pfadwkeit.textContent = `$ p^{${k}} \\cdot (1-p)^{${n - k}} ${pfad.zeichen} ${pfad.zahl} $`;
+            bernoulli.textContent = `\\begin{align*} P(X=k) &= \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k} \\\\ &${pfad.zeichen} ${zahlFormel(anz)}\\cdot ${pfad.zahl} \\\\ &${ergebnis.zeichen} ${ergebnis.zahl}\\end{align*}`;
 
             if (window.MathJax?.typesetPromise) {
                 MathJax.typesetPromise([anzahlPfade, pfadwkeit, bernoulli]);
@@ -2268,13 +2270,8 @@ f'(x_0) & = \\lim_{h \\to 0} m_h = 2x_0 = ${fmtTex(tangentSteigung)}
         const plotDiv = row.querySelector(".qf-plotGraph");
         const tableBody = row.querySelector(".qf-tableBody");
 
-        function fmt(n) {
-            const r = Math.round(n * 100) / 100;
-            return r % 1 === 0 ? String(r) : r.toFixed(2).replace(/0+$/, "");
-        }
-        function fmtDe(n) { return fmt(n).replace(".", ","); }
-        function fmtTex(n) { return fmt(n).replace(".", "{,}"); }
-
+        const fmtDe = (n) => zahlText(n);
+        const fmtTex = (n) => zahlFormel(n);
         function summand(wert, variable) {
             if (wert === 0) return "";
             const sign = wert > 0 ? " + " : " - ";

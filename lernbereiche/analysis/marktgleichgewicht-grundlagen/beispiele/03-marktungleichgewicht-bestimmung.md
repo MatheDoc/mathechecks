@@ -23,7 +23,7 @@ Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Auf dem Markt wird ein
     {"x":4,"y":10,"xLabel":"x<sub>N</sub>"},
     {"x":6,"y":10,"xLabel":"x<sub>A</sub>"}
    ]'
-   titel="Festgelegter Preis von 10 GE/ME"
+   titel="Festgelegter Preis von 10 GE/ME"
    xachse="Menge x in ME"
    yachse="Preis p in GE/ME"
    xmin=0

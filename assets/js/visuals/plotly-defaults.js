@@ -12,6 +12,8 @@ export const PLOTLY_LAYOUT_DEFAULTS = {
     paper_bgcolor: "rgba(0,0,0,0)",
     plot_bgcolor: "rgba(0,0,0,0)",
     dragmode: false,
+    // Dezimalkomma, Tausendergruppen mit geschütztem Leerzeichen (wie utils/zahlformat.js)
+    separators: ",\u00a0",
 };
 
 /** Returns the current CSS --text color (adapts to dark/light theme). Optional: color of another element (e.g. paper). */
@@ -217,6 +219,27 @@ function gitterBeobachten(plotEl, namen) {
     plotEl._mcGitterObserver.observe(plotEl);
 }
 
+/* ── Legende unter dem Diagramm ──────────────────────────────────
+ * Ihr Abstand (legend.y) ist ein Anteil der Diagrammhöhe: In niedrigen Diagrammen rutscht sie damit in den
+ * Achsennamen, in hohen oder ohne Achsennamen bleibt darüber eine Lücke. Hier bekommt sie überall denselben Abstand
+ * zu dem, was über ihr steht (Achsenname, sonst Achsenzahlen). */
+const LEGENDE_LUFT = 10;
+
+function legendeSetzen(plotEl) {
+    const { legend, showlegend, _size } = plotEl._fullLayout || {};
+    if (!showlegend || legend?.orientation !== "h" || !(legend.y < 0) || legend.yref === "container") return;
+    const kasten = plotEl.querySelector(".legend")?.getBoundingClientRect();
+    if (!kasten?.height || !_size?.h) return;
+    const darueber = [...plotEl.querySelectorAll(".xtitle, .xtick text")].map((n) => n.getBoundingClientRect().bottom);
+    const luft = kasten.top - Math.max(plotEl.getBoundingClientRect().top + _size.t + _size.h, ...darueber);
+    const breite = plotEl.clientWidth;
+    if (plotEl._mcLegende?.breite !== breite) plotEl._mcLegende = { breite, versuche: 0 };
+    plotEl._mcLegende.y = legend.y;
+    if (Math.abs(luft - LEGENDE_LUFT) <= 2 || plotEl._mcLegende.versuche >= 6) return;
+    plotEl._mcLegende.versuche += 1;
+    window.Plotly.relayout(plotEl, { "legend.y": legend.y - (LEGENDE_LUFT - luft) / _size.h });
+}
+
 export function plotlyRender(container, data, layout = {}, config = {}) {
     const textColor = themeTextColor();
     const surfaceColor = themeSurfaceColor();
@@ -232,6 +255,8 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
         zeroline: true,
         zerolinecolor: zeroLineColor,
         zerolinewidth: 3,
+        separatethousands: true,
+        exponentformat: "none", // 50 000 statt 50k
     };
 
     const hoverLabelDefaults = {
@@ -264,8 +289,8 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
                 ...((layout.legend && layout.legend.font) || {}),
             },
         },
-        xaxis: { ...axisDefaults, hoverformat: ".2f", ...layout.xaxis },
-        yaxis: { ...axisDefaults, hoverformat: ".2f", ...layout.yaxis },
+        xaxis: { ...axisDefaults, hoverformat: ",.2f", ...layout.xaxis },
+        yaxis: { ...axisDefaults, hoverformat: ",.2f", ...layout.yaxis },
     };
 
     // Ensure title font inherits theme color
@@ -289,6 +314,13 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
 
     if (el) applyTitleWrap(el, mergedLayout);
 
+    // Neu gezeichnet (Regler bewegt): mit der zuletzt passenden Lage beginnen, sonst zuckt die Legende
+    const lage = el?._mcLegende;
+    if (lage) {
+        lage.versuche = 0;
+        if (mergedLayout.legend.y < 0 && lage.breite === el.clientWidth) mergedLayout.legend.y = lage.y;
+    }
+
     // Gitter: Achsen mit festem Bereich sofort, der Rest (kein Bereich, Breite noch unbekannt) nach dem Zeichnen
     const gitterAchsen = istFunktionsgraph(data)
         ? ["xaxis", "yaxis"].filter((name) => gitterOffen(mergedLayout[name])) : [];
@@ -299,6 +331,8 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
     return window.Plotly.newPlot(el || container, data, mergedLayout, mergedConfig)
         .then((plotEl) => {
             enableTouchScroll(plotEl);
+            legendeSetzen(plotEl);
+            plotEl.on("plotly_afterplot", () => legendeSetzen(plotEl));
             observeTitleWrap(plotEl);
             plotEl._mcThemePalette = themePalette();
             plotEl._mcConfig = mergedConfig;

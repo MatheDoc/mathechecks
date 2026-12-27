@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Global Player</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
+<link rel="stylesheet" href="../velotec-2.css">
+<style>
+  .buero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.32fr) minmax(0, 1.25fr); }
+  .antwort { margin-left: 0; } input.gross { width: 112px; }   /* die lange Einheit und der Knopf passen so in eine Zeile */
+  .notiz li { margin-bottom: 3px; } .stack > * + * { margin-top: 11px; }
+  .akte mjx-container { font-size: 94% !important; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../velotec-gemeinsam/kosten.js"></script>
+<script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
+<script src="../bilder.js"></script>
+<script src="../markt.js"></script>
+<script src="../marktbild.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Sonderedition, { zahl } = Kern, { MODELLE, tsd, preis, geld } = P, { set, fit } = K, { LEUTE } = VeloBilder, { konzern, karte, helm } = VeloBilder2;
+  const F = { ...K.farben(), nachfrage: '#5fd6ea', angebot: '#ff9a5c', gold: '#ffd24a', gitter: 'rgba(170,215,255,.14)', achse: 'rgba(220,238,255,.6)', grund: 'rgba(5,12,22,.92)' };
+  const { achsen, kurve, linie, ablesen, schild, legende, innen, rechnerkarte, rechner, uebernimm } = Marktbild(F);
+
+  /* ================= Links Lage, rechts Diagramm und Rechner ================= */
+  /* Eine neue Lage gilt erst, wenn ihre Meldung gelesen ist: 0 Markt heute, 1 Angebot des Verbands, 2 ein Jahr später, 3 Idee der Sonderedition */
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('edition') ? 3 : da(3) ? 2 : da('pauschale') ? 1 : 0, markt = s => phase() < 2 ? s.h : s.m;
+  function links(s) {
+    const f = phase(), { mz } = s.modell, m = markt(s), h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
+    const lage = f === 0 ? h('Alle zahlen dasselbe', `Jeder zahlt für ${mz} den Marktpreis. Manchen wäre der Helm mehr wert.`)
+      : f === 1 ? h('Der Händlerverband', `Er kauft alle ${mz} zum Marktpreis und zahlt dazu eine Pauschale, solange er damit nicht draufzahlt.`)
+      : f === 2 ? h('Ein Jahr später', 'Der Markt hat sich verändert, es gelten neue Terme.')
+      : h('Die Sonderedition', `Fans zahlen mehr für Gold, alle anderen den Marktpreis. Kosten: einmalig ${H(geld(s.F))}.`);
+    const akte = `Nachfrage:<br>$p_N(x)=${m.N.formel}$<br>$S_N(x)=${m.N.stamm}$<br>Angebot:<br>$p_A(x)=${m.A.formel}$<br>$S_A(x)=${m.A.stamm}$<br><span class="small dim">$x$ in Tausend Stück pro Jahr, $p$ in € je Stück. $S_N$ und $S_A$ sind Stammfunktionen.</span>${f === 1 ? `<br>Marktpreis: ${preis(m.pG)} bei ${tsd(m.xG)}` : ''}`;
+    return `<div class="panel">${lage}</div><div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">${akte}</div></div>
+      <div class="panel">${K.notizblock(K.S.notiz.filter(q => f < 2 === !q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === Kern.GROSS })))}</div>`;
+  }
+  const KNOPF = [['kN', 'pN(x)', 'Nachfrage', m => m.N.text], ['kA', 'pA(x)', 'Angebot', m => m.A.text], ['kSN', 'SN(x)', 'Stammfunktion der Nachfrage', m => m.N.stammText], ['kSA', 'SA(x)', 'Stammfunktion des Angebots', m => m.A.stammText]];
+  const rechts = () => `<div class="panel"><h3 style="text-transform:none;letter-spacing:.02em">Der Markt für ${K.S.s.modell.mz}</h3>${legende([['Nachfrage', F.nachfrage], ['Angebot', F.angebot]])}<canvas id="bild" class="bild" style="height:236px;margin-top:8px"></canvas></div>
+      ${rechnerkarte(`<span class="row" style="gap:5px">${KNOPF.map(([k, t, n]) => `<button class="btn ghost klein" data-act="${k}" title="${n}: Term in den Rechner übernehmen" style="padding-left:7px;padding-right:7px">${t[0]}<sub>${t[1]}</sub>(x)</button>`).join('')}</span>`)}`;
+  function maleBild() {
+    const c = K.el('bild'), x = fit(c), { s } = K.S, m = markt(s), A = achsen(x, c.clientWidth, c.clientHeight, { ...(m === s.h ? { xM: s.xM, hi: s.hi } : { xM: s.xM2, hi: s.hi2 }), ny: 5 });
+    kurve(x, A, m.A, F.angebot); kurve(x, A, m.N, F.nachfrage); ablesen(x, A, [['Nachfrage', m.N, F.nachfrage], ['Angebot', m.A, F.angebot]]);
+  }
+  const meldung = (was, s) => was === 'pauschale' ? P.verband(s) : was === 3 ? P.jahr(s) : was === 'edition' ? P.gold(s) : null;
+
+  /* ---------- Läufe ---------- */
+  const FARBE = { gut: F.gain, brauchbar: F.akzent, daneben: F.loss };
+  function held(x, mx, H, art, col, text) { if (col) { x.save(); x.globalAlpha = .28; x.fillStyle = col; x.beginPath(); x.ellipse(mx, H - 92, 92, 74, 0, 0, 7); x.fill(); x.restore(); } helm(x, mx, H - 48, 2.1, art); x.font = '600 15px system-ui'; x.textAlign = 'center'; x.fillStyle = col || F.dim; x.fillText(text, mx, H - 14); }
+  /* Fläche zwischen dem Graphen von p und der Höhe P, von a bis b; oben: höchstens bis zu dieser Höhe */
+  const flaeche = (x, A, p, P0, a, b, col, deckung, oben = Infinity) => { if (b <= a) return; innen(x, A, () => { x.save(); x.globalAlpha = deckung; x.fillStyle = col; x.beginPath(); x.moveTo(A.X(a), A.Y(P0)); for (let i = 0; i <= 60; i++) { const v = a + (b - a) * i / 60; x.lineTo(A.X(v), A.Y(Math.min(oben, p.p(v)))); } x.lineTo(A.X(b), A.Y(P0)); x.fill(); x.restore(); }); };
+  /* Helm für Helm wächst die Ersparnis der Händler: gold, solange sie noch für die Pauschale draufgeht, danach grün */
+  function laufPauschale(s, e) {
+    const { N, xG, pG } = s.h, spar = q => N.S(q) - N.S(0) - q * pG; let lo = 0, hi = xG; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (spar(m) < e.v) lo = m; else hi = m; } const deckt = e.v >= s.KR ? xG : lo;
+    return { zaehler: ['Deine Pauschale', 'So viel sind die Helme wert', 'Kaufpreis der Händler', 'Ersparnis der Händler'], warten: 'Der Händlerverband rechnet nach, Helm für Helm: Reicht die Ersparnis für die Pauschale?', hoehe: 212, dauer: 6, titel: 'Der Verband rechnet nach', bericht: P.berichtPauschale(s, e), male(u, x, W, H) {
+      const B = Math.round(W * .68), A = achsen(x, B, H, { xM: s.xM, hi: s.hi, ny: 4 }), q = xG * K.anteil(u, 0, .95);
+      set('z1', geld(e.v)); set('z2', geld(N.S(q) - N.S(0))); set('z3', geld(q * pG)); set('z4', geld(spar(q)), u >= 1 ? e.an ? 'gain' : 'loss' : '');
+      flaeche(x, A, N, pG, 0, Math.min(q, deckt), e.an || u < 1 ? F.gold : F.loss, .55); flaeche(x, A, N, pG, deckt, q, F.gain, .5);
+      kurve(x, A, s.h.A, F.angebot); kurve(x, A, N, F.nachfrage); linie(x, A, pG, 0, xG, F.text, 2, [6, 4]); schild(x, A, 'Marktpreis', A.X(xG * .2), A.Y(pG) + 20, F.text);
+      held(x, B + (W - B) / 2, H, s.modell.key, u >= 1 ? FARBE[e.stufe] : '', u >= 1 ? e.an ? 'Unterschrieben' : 'Abgesprungen' : 'Unterschreiben sie?');
+    } };
+  }
+  /* Der goldene Helm verkauft sich an alle, denen er so viel wert ist; das Rechteck über dem Marktpreis ist die zusätzliche Einnahme */
+  function laufEdition(s, e) {
+    const { N, A: An, xG, pG } = s.m, ende = e.v ? e.x : 0;
+    return { zaehler: ['Preis der Sonderedition', 'Goldene Helme verkauft', 'Zusätzliche Einnahme', 'Nach Abzug der Kosten'], warten: e.v ? 'Die Schachteln glänzen im Schaufenster. Wer greift zu Gold, wer bleibt beim normalen Helm?' : 'Die Edition bleibt in der Schublade. Alle kaufen den normalen Helm zum Marktpreis …', hoehe: 212, dauer: 6, titel: 'Der Verkauf läuft', bericht: P.berichtEdition(s, e), male(u, x, W, H) {
+      const B = Math.round(W * .68), A = achsen(x, B, H, { xM: s.xM2, hi: s.hi2, ny: 4 }), q = xG * K.anteil(u, 0, .95), g = Math.min(q, ende), M = e.v ? g * (e.v - pG) : 0, G = e.v ? M - s.F : 0;
+      set('z1', e.v ? preis(e.v) : 'keine'); set('z2', tsd(g, 1)); set('z3', geld(M)); set('z4', geld(G), G > .5 ? 'gain' : G < -.5 ? 'loss' : '');
+      flaeche(x, A, N, pG, 0, xG, F.nachfrage, .13); if (e.v) flaeche(x, A, N, pG, 0, g, F.gold, .6, e.v);
+      kurve(x, A, An, F.angebot); kurve(x, A, N, F.nachfrage); linie(x, A, pG, ende, Math.max(ende, q), F.text, 5); if (e.v) linie(x, A, e.v, 0, g, F.gold, 5); schild(x, A, 'Marktpreis', A.X(xG * .85), A.Y(pG) + 20, F.text);
+      held(x, B + (W - B) / 2, H, e.v ? 'gold' : s.modell.key, u >= 1 ? FARBE[e.stufe] : '', u >= 1 ? !e.v ? e.stufe === 'gut' ? 'Geld gespart' : 'Chance verpasst' : e.G > .5 ? e.stufe === 'gut' ? 'Goldrichtig' : 'Es ginge mehr' : 'Verlust gemacht' : e.v ? 'Wer kauft Gold?' : 'Alles wie immer');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const pauschale = {
+    id: 'pauschale', werte: (s, [v]) => P.wertePauschale(s, v), lauf: laufPauschale, beste: s => Math.round(s.KR), schlecht: s => Math.round(s.W), text: (s, e) => `Pauschale: ${geld(e.v)}`,
+    stelle: s => ({ rede: ['vertrieb', 'So ein Angebot bekommen wir nur einmal. Verlangen wir zu wenig, verschenken wir Geld. Verlangen wir zu viel, springen sie ab. Welche Zahl schreibe ich in den Vertrag?'],
+      auftrag: 'Welche Pauschale verlangst du vom Händlerverband?', ziel: 'Ziel: so viel wie möglich, aber der Verband muss annehmen. Auf ganze Tausend € genügt.', einheit: 'Tsd. €', knopf: 'Vertrag vorlegen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [v]) => v < 0 ? 'Du willst doch Geld bekommen, nicht bezahlen.' : v > 4 * s.W ? 'So viel Geld hat der ganze Verband nicht. Der Betrag zählt in Tausend €.' : '',
+  };
+  const edition = {
+    id: 'edition', werte: (s, [v]) => P.werteEdition(s, v), lauf: laufEdition, beste: s => s.edition === 'teuer' ? 0 : Math.round(s.p2), schlecht: s => s.edition === 'teuer' ? Math.round(s.p2) : Math.round(.97 * s.m.N.p(0)), text: (s, e) => e.v ? `Sonderedition: ${preis(e.v)}` : 'Keine Sonderedition',
+    stelle: s => ({ rede: ['vertrieb', 'Gold klingt gut, aber der Preis muss stimmen: Zu billig bringt nichts, zu teuer kauft keiner. Und die Kosten müssen auch wieder herein. Machen wir das, und wenn ja, zu welchem Preis?'],
+      auftrag: `Was kostet der goldene ${s.modell.name}?`, ziel: 'Ziel: möglichst viel Gewinn mit der Edition. Auf ganze Euro genügt. Trage 0 ein, wenn du sie nicht auflegen willst.', einheit: '€', knopf: 'Entscheiden', leer: 'Trage einen Preis ein.' }),
+    pruefe: (s, [v]) => v < 0 ? 'Der Preis kann nicht negativ sein.' : v && v <= s.m.pG ? 'So günstig gibt es schon den normalen Helm. Die Edition muss mehr kosten als der Marktpreis.' : v >= s.m.N.p(0) ? 'So viel zahlt nicht einmal der größte Fan.' : '',
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('sonderedition'), logik: P, auswahl: MODELLE,
+    ablauf: [0, 1, 2, pauschale, 3, 4, 5, 6, 7, edition],
+    texte: {
+      teil: s => `mit dem ${s.modell.name}`,
+      start: { titel: 'Welcher Helm wird vergoldet?', text: 'Alle zahlen denselben Preis, aber manche würden mehr ausgeben. Such dir einen Helm aus und finde heraus, wie viel Geld da noch liegt.' },
+      tipp: { von: 'Aus der Zentrale', knopf: 'In der Zentrale nachfragen' }, kauf: { wer: 'Beratung' },
+    },
+    leute: LEUTE,
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => konzern(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
+    links, rechts, rechner: () => { if (K.el('aus-g')) rechner(); }, male: maleBild, meldung,
+    wertText: q => { const n = q.einheit === 'Tsd. €' ? 0 : 2, g = Math.round(q.soll * 10 ** n) / 10 ** n; return `${zahl(g, Number.isInteger(g) ? 0 : n)}${Kern.NB}${q.einheit}${Math.abs(q.soll - g) < 1e-6 ? '' : ' (gerundet)'}`; },
+    aktionen: Object.fromEntries(KNOPF.map(([k, t, , h]) => [k, () => uebernimm(h(markt(K.S.s)), t.slice(0, -3))])),
+    bilanz(s) {
+      const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
+      return { titel: 'Die Zahlen glänzen', name: m.name, knopf: 'Anderen Helm wählen', bild: (x, W, H) => helm(x, 65, H - 6, 1.15, s.edition === 'teuer' ? m.key : 'gold'), saetze: [`Beim ${a.name} und beim ${b.name} sind die Zahlen ganz andere. Und beim nächsten Mal ist Gold vielleicht ${s.edition === 'teuer' ? 'sein Geld wert' : 'zu teuer'}.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

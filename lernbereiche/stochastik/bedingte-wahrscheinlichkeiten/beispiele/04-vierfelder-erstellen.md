@@ -50,4 +50,4 @@ $$
 \end{align*}
 $$
 
-Zur Kontrolle: Auch die übrigen Felder sind Produkte, z. B. $④=0{,}3\cdot 0{,}8=0{,}24$.
+Zur Kontrolle: Auch die übrigen Felder sind Produkte, z. B. $④=0{,}3\cdot 0{,}8=0{,}24$.

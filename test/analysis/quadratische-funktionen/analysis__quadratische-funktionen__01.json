@@ -3,22 +3,22 @@
         {
             "frage": "Eine Tabelle hat gleiche \\(x\\)-Schritte, die ersten Differenzen der Funktionswerte sind \\(3;\\ 5;\\ 7;\\ 9\\). Welcher Zusammenhang liegt vor?",
             "antworten": ["quadratisch", "linear", "weder linear noch quadratisch", "Das lässt sich nicht entscheiden."],
-            "fehler": ["gleichmäßig wachsende erste Differenzen mit konstanten verwechselt", "zweite Differenzen (konstant 2) übersehen", "Prüfkriterium unbekannt"]
+            "fehler": ["gleichmäßig wachsende erste Differenzen mit konstanten verwechselt", "zweite Differenzen (konstant 2) übersehen", "Doch: Die zweiten Differenzen sind alle \\(2\\), also quadratisch."]
         },
         {
             "frage": "Eine Tabelle hat gleiche \\(x\\)-Schritte, die ersten Differenzen der Funktionswerte sind \\(4;\\ 4;\\ 4;\\ 4\\). Welcher Zusammenhang liegt vor?",
             "antworten": ["linear", "quadratisch", "weder linear noch quadratisch", "Das lässt sich nicht entscheiden."],
-            "fehler": ["konstante Differenzen mit konstanten zweiten Differenzen verwechselt", "Kriterium für linear unbekannt", "Prüfkriterium unbekannt"]
+            "fehler": ["konstante Differenzen mit konstanten zweiten Differenzen verwechselt", "Gleiche erste Differenzen bedeuten: linear.", "Doch: Die ersten Differenzen sind alle gleich, also linear."]
         },
         {
             "frage": "Die Funktionswerte einer Tabelle mit gleichen \\(x\\)-Schritten lauten \\(1;\\ 2;\\ 4;\\ 8;\\ 16\\). Welcher Zusammenhang liegt vor?",
             "antworten": ["weder linear noch quadratisch", "quadratisch", "linear", "Das lässt sich nicht entscheiden."],
-            "fehler": ["wachsende Zuwächse vorschnell als quadratisch gedeutet", "nur die Zunahme gesehen", "Prüfkriterium unbekannt"]
+            "fehler": ["wachsende Zuwächse vorschnell als quadratisch gedeutet", "nur die Zunahme gesehen", "Doch: Weder die ersten noch die zweiten Differenzen sind konstant."]
         },
         {
             "frage": "Was ist bei einer quadratischen Funktion mit gleichen \\(x\\)-Schritten in der Wertetabelle konstant?",
             "antworten": ["die zweiten Differenzen", "die ersten Differenzen", "die Quotienten aufeinanderfolgender Werte", "die Funktionswerte"],
-            "fehler": ["Kriterium für lineare Funktionen", "Kriterium für exponentielles Wachstum", "Zusammenhang nicht verstanden"]
+            "fehler": ["Kriterium für lineare Funktionen", "Kriterium für exponentielles Wachstum", "Gleiche Funktionswerte hat nur eine konstante Funktion."]
         },
         {
             "frage": "Welche Funktion ist quadratisch?",
@@ -33,7 +33,7 @@
         {
             "frage": "Wie verändert sich der Flächeninhalt eines Quadrats, wenn die Seitenlänge verdoppelt wird?",
             "antworten": ["Er wird vervierfacht.", "Er wird verdoppelt.", "Er wächst um 4 Einheiten.", "Er bleibt gleich."],
-            "fehler": ["proportionalen Zusammenhang angenommen", "additiv statt multiplikativ gedacht", "Zusammenhang nicht erkannt"]
+            "fehler": ["proportionalen Zusammenhang angenommen", "additiv statt multiplikativ gedacht", "In das neue Quadrat passt das alte viermal."]
         },
         {
             "frage": "Welcher Zusammenhang ist quadratisch?",
@@ -43,12 +43,12 @@
         {
             "frage": "Für \\(f(x)=ax^2+bx+c\\) gilt \\(a=0\\). Welche Art von Funktion liegt vor?",
             "antworten": ["eine lineare Funktion", "eine quadratische Funktion", "eine Exponentialfunktion", "keine Funktion"],
-            "fehler": ["Bedingung \\(a\\neq0\\) übersehen", "Funktionstypen verwechselt", "Begriff Funktion missverstanden"]
+            "fehler": ["Bedingung \\(a\\neq0\\) übersehen", "Bei einer Exponentialfunktion steht \\(x\\) im Exponenten, hier nicht.", "Auch \\(f(x)=bx+c\\) ordnet jedem \\(x\\) genau einen Wert zu."]
         },
         {
             "frage": "Die zweiten Differenzen einer Wertetabelle mit gleichen \\(x\\)-Schritten sind alle \\(0\\). Welcher Zusammenhang liegt vor?",
             "antworten": ["linear", "quadratisch", "weder linear noch quadratisch", "Das lässt sich nicht entscheiden."],
-            "fehler": ["konstante zweite Differenzen ohne Blick auf den Wert 0 gedeutet", "Prüfkriterium falsch angewendet", "Prüfkriterium unbekannt"]
+            "fehler": ["konstante zweite Differenzen ohne Blick auf den Wert 0 gedeutet", "Zweite Differenzen \\(0\\) heißt: Die ersten Differenzen sind konstant.", "Doch: Zweite Differenzen \\(0\\) heißt, die ersten sind konstant, also linear."]
         }
     ]
 }

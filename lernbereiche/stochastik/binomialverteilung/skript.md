@@ -95,7 +95,7 @@ $$
 
 Durch den häufigen Einsatz von Taschenrechnern oder Tafelwerken gerät die Bedeutung der Bernoulli-Formel in den Hintergrund. Dabei ist gerade diese Formel die Grundlage dafür, dass solche Hilfsmittel Wahrscheinlichkeiten so zuverlässig angeben können. Es ist daher wichtig, die Formel inhaltlich interpretieren zu können.
 
-Eine Basketballspielerin trifft einen Freiwurf mit einer Wahrscheinlichkeit von 70 % und wirft 10 Mal. In der Rechnung
+Eine Basketballspielerin trifft einen Freiwurf mit einer Wahrscheinlichkeit von 70 % und wirft 10 Mal. In der Rechnung
 
 $$
 \binom{10}{8}\cdot 0{,}7^8\cdot 0{,}3^2\approx 0{,}2335
@@ -128,8 +128,8 @@ $$
 \begin{align*}
 P(X \leq 2) &= P(X = 0) + P(X = 1) + P(X = 2) \\
 &= \binom{20}{0} \cdot 0{,}1^0 \cdot 0{,}9^{20} + \binom{20}{1} \cdot 0{,}1^1 \cdot 0{,}9^{19} + \binom{20}{2} \cdot 0{,}1^2 \cdot 0{,}9^{18}\\
-&=0,1216 + 0,2702 + 0,2852\\
-&=0,6769.
+&\approx 0{,}1216 + 0{,}2702 + 0{,}2852\\
+&\approx 0{,}6769.
 \end{align*}
 $$
 

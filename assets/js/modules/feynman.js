@@ -4,22 +4,21 @@
 // Beide nutzen dieselben Felder, dieselbe KI-Auswertung und dieselbe Quote; jede behält ihren Zustand beim Wechsel.
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { getAufgabenSammlung } from "../data/sammlungen-repo.js?v=20260614-expression-curves-b";
-import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261221-blatt";
-import { createRunXpTracker } from "../platform/xp-awards.js?v=20261221-blatt";
+import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261227-umbau";
+import { createRunXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
-import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261223-komma";
-import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261223-tabellen";
+import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261227-umbau";
+import { alsFormelreihe, haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261227-umbau";
+import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261227-umbau";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
-import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
-import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
-import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261221-blatt";
-import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
-import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
-import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261223-tabellen";
-import { vennKontext } from "../visuals/venn.js?v=20261223-tabellen";
+import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
+import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
+import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261227-umbau";
+import { initCheckStage } from "./ui/check-stage.js?v=20261227-umbau";
+import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-umbau";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261227-umbau";
+import { vennKontext } from "../visuals/venn.js?v=20261227-umbau";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 
 const FY_BEISPIEL_CACHE = new Map();
@@ -130,7 +129,7 @@ function getCheckCardAnchorId(checkId) {
 }
 
 function renderInfo(root, text) {
-  root.innerHTML = `<p style="color:var(--text-dim);line-height:1.6;">${text}</p>`;
+  root.innerHTML = `<p class="module-status">${text}</p>`;
   void renderMath(root);
 }
 
@@ -489,29 +488,34 @@ function buildTaskVisualContext(task) {
 
 const BEHAUPTUNG_AUFTRAG = "Erkläre, was daran falsch ist und wie es richtig geht.";
 
+// Eine Teilfrage bzw. Behauptung: Text, Schreibfeld und darunter der Platz für Rückmeldung und Lösung
+function renderErklaerung({ inputId, frageHtml, frage, loesung, rows, placeholder, ariaLabel, inputAttrs = "" }) {
+  return `
+    <li class="qa-item" data-fy-question-item data-question="${escapeHtml(frage)}" data-answer="${escapeHtml(loesung)}">
+      <div class="frage">${frageHtml}</div>
+      <span class="answer-field-group answer-field-group--text" data-feld-zustand="offen">
+        <textarea class="answer-input fy-explain-input" id="${escapeHtml(inputId)}" rows="${rows}" maxlength="900" data-answer-text ${inputAttrs} aria-label="${escapeHtml(ariaLabel)}" placeholder="${escapeHtml(placeholder)}"></textarea>
+      </span>
+      <div class="fy-rueckmeldung" data-fy-rueckmeldung aria-live="polite"></div>
+    </li>
+  `;
+}
+
 function renderBehauptungenMarkup(entry, cardAnchorId) {
   const mehrere = entry.behauptungen.length > 1;
   return `
-    <div class="fy-behauptungen check-card__runtime-task" data-fy-task>
-      <p class="fy-behauptungen__auftrag">${mehrere ? "Diese Behauptungen sind falsch. Erkläre jeweils, was daran falsch ist und wie es richtig geht." : `Diese Behauptung ist falsch. ${BEHAUPTUNG_AUFTRAG}`}</p>
-      <ol class="fy-behauptungen__liste">
-        ${entry.behauptungen.map(({ behauptung, erklaerung }, index) => `
-          <li class="fy-behauptung" data-fy-question-item data-question="${escapeHtml(`Jemand behauptet: „${behauptung}“ ${BEHAUPTUNG_AUFTRAG}`)}" data-answer="${escapeHtml(erklaerung)}">
-            <div class="fy-behauptung__aussage">
-              <span class="fy-behauptung__wer">Jemand behauptet:</span>
-              <p>„${escapeHtml(behauptung)}“</p>
-            </div>
-            <div class="fy-behauptung__antwort">
-              ${renderFreitextFeldMarkup({
-    id: `fy-input-${cardAnchorId}-b${index}`,
-    inputClass: "fy-explain-input",
+    <div class="lern-spalte feld-bereich fy-behauptungen" data-fy-task>
+      <p class="fy-auftrag">${mehrere ? "Diese Behauptungen sind falsch. Erkläre jeweils, was daran falsch ist und wie es richtig geht." : `Diese Behauptung ist falsch. ${BEHAUPTUNG_AUFTRAG}`}</p>
+      <ol class="qa-list">
+        ${entry.behauptungen.map(({ behauptung, erklaerung }, index) => renderErklaerung({
+    inputId: `fy-input-${cardAnchorId}-b${index}`,
+    frageHtml: `„${escapeHtml(behauptung)}“`,
+    frage: `Jemand behauptet: „${behauptung}“ ${BEHAUPTUNG_AUFTRAG}`,
+    loesung: erklaerung,
+    rows: 4,
     placeholder: "Was ist falsch, und wie geht es richtig?",
     ariaLabel: `Erklärung zu Behauptung ${index + 1}`,
-    maxlength: 900,
-    augeLabel: "Auflösung zeigen",
-  })}
-            </div>
-          </li>`).join("")}
+  })).join("")}
       </ol>
     </div>
   `;
@@ -520,7 +524,7 @@ function renderBehauptungenMarkup(entry, cardAnchorId) {
 function renderFeynmanTaskMarkup(entry, cardAnchorId) {
   const task = entry?.task || null;
   if (entry?.error) {
-    return `<p class="module-status" style="color:var(--rose);">${escapeHtml(entry.error)}</p>`;
+    return `<p class="module-status">${escapeHtml(entry.error)}</p>`;
   }
   if (!task) {
     return `<p class="module-status">Keine Aufgabe in dieser Sammlung gefunden.</p>`;
@@ -528,30 +532,23 @@ function renderFeynmanTaskMarkup(entry, cardAnchorId) {
 
   const scorableItems = getFeynmanScorableItems(task);
   const questionItems = scorableItems.length > 0
-    ? scorableItems.map(({ key, questionHtml, questionText, targetText }, position) => {
-      const nr = position + 1;
-      const inputId = `fy-input-${cardAnchorId}-${key}`;
-      return `
-        <li class="qa-item fy-question-item" data-fy-question-item data-fy-question-nr="${nr}" data-question="${escapeHtml(questionText)}" data-answer="${escapeHtml(targetText)}">
-          <div class="frage">${questionHtml}</div>
-          ${renderFreitextFeldMarkup({
-        id: inputId,
-        inputClass: "fy-explain-input",
-        inputAttrs: `data-fy-response-slot="${escapeHtml(key)}"`,
-        placeholder: "Erklär es mit eigenen Worten",
-        ariaLabel: `Erklärung zu Teilfrage ${nr}`,
-        maxlength: 900,
-        augeLabel: "Musterlösung zu dieser Teilfrage zeigen",
-      })}
-        </li>
-      `;
-    }).join("")
+    ? scorableItems.map(({ key, questionHtml, questionText, targetText }, position) => renderErklaerung({
+      inputId: `fy-input-${cardAnchorId}-${key}`,
+      frageHtml: questionHtml,
+      frage: questionText,
+      loesung: targetText,
+      rows: 3,
+      placeholder: "Erklär es mit eigenen Worten",
+      ariaLabel: `Erklärung zu Teilfrage ${position + 1}`,
+      inputAttrs: `data-fy-response-slot="${escapeHtml(key)}"`,
+    })).join("")
     : `<li class="qa-item"><p class="module-status">Keine auswertbaren Teilfragen gefunden.</p></li>`;
 
   return `
-    <div class="fy-task check-card__runtime-task" data-fy-task data-task-index="${Number(entry?.taskIndex) || 0}">
+    <div class="fy-weg check-card__runtime-task" data-fy-task data-task-index="${Number(entry?.taskIndex) || 0}">
+      <p class="fy-auftrag">Erkläre, wie du vorgehst und warum. Ausrechnen musst du nichts.</p>
       <div class="task-intro-column" data-fy-task-intro-column>
-        <div class="intro">${task?.einleitung || ""}</div>
+        <div class="intro">${alsFormelreihe(task?.einleitung || "")}</div>
       </div>
       <ol class="qa-list" data-fy-question-list>
         ${questionItems}
@@ -560,14 +557,18 @@ function renderFeynmanTaskMarkup(entry, cardAnchorId) {
   `;
 }
 
+// Darstellung der Aufgabe zeichnen und die linke Spalte stehen lassen, während rechts gescrollt wird (wie im Training)
+function setzeDarstellung(host, task) {
+  const introColumn = host.querySelector("[data-fy-task-intro-column]");
+  if (!introColumn || !task) return;
+  renderVisual(task, introColumn);
+  haltDieLinkeSpalte(introColumn.parentElement, introColumn);
+  requestAnimationFrame(() => resizePlotlyInNode(introColumn));
+}
+
 function hydrateFeynmanTaskVisuals(root, cardEntries) {
-  const sections = Array.from(root.querySelectorAll("[data-fy-check-viewport][data-check-id]"));
-  sections.forEach((section, index) => {
-    const entry = cardEntries[index];
-    const introColumn = section.querySelector("[data-fy-task-intro-column]");
-    if (entry?.variante !== "weg" || !entry.task || !introColumn) return;
-    renderVisual(entry.task, introColumn);
-    requestAnimationFrame(() => resizePlotlyInNode(introColumn));
+  root.querySelectorAll("[data-fy-check-viewport][data-check-id]").forEach((section, index) => {
+    if (cardEntries[index]?.variante === "weg") setzeDarstellung(section, cardEntries[index].task);
   });
 }
 
@@ -665,59 +666,60 @@ function computeFeynmanImprovementScore(firstScore, bestScore) {
 }
 
 function classifyFeynmanScore(score) {
-  if (score >= FEYNMAN_SCORE_THRESHOLDS.good) return { label: "gut erklärt", cls: "correct" };
-  if (score >= FEYNMAN_SCORE_THRESHOLDS.partial) return { label: "nachbessern", cls: "partial" };
-  return { label: "noch unklar", cls: "wrong" };
+  if (score >= FEYNMAN_SCORE_THRESHOLDS.good) return { label: "Gut erklärt.", cls: "is-correct" };
+  if (score >= FEYNMAN_SCORE_THRESHOLDS.partial) return { label: "Da fehlt noch etwas.", cls: "is-partial" };
+  return { label: "Das stimmt noch nicht.", cls: "is-incorrect" };
 }
 
 function hasFeynmanEvaluationScore(value) {
   return value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
 }
 
-const FEYNMAN_INPUT_STATE_CLASSES = FELD_ERGEBNIS_KLASSEN;
+const FELD_ERGEBNIS_KLASSEN = ["is-correct", "is-partial", "is-incorrect"];
 
-// Ergebnis je Teilfrage wie im Training: grün (gut erklärt, fertig), gelb (nachbessern) oder rot (unklar);
-// bei Gelb und Rot bleibt das Feld offen für eine Überarbeitung und das Auge zeigt die Musterlösung.
-// Die Begründung der KI steht in der Rückmeldungszeile unter dem Feld.
-// mitAufloesung (Behauptungen): auch zu einer guten Erklärung erscheint die Auflösung zum Vergleichen.
-function applyFeynmanInputEvaluations(itemEls, finalItems, { mitAufloesung = false } = {}) {
-  itemEls.forEach((itemEl, index) => {
-    const input = itemEl.querySelector(".fy-explain-input");
-    if (!input) return;
-    input.classList.remove(...FEYNMAN_INPUT_STATE_CLASSES);
-    input.removeAttribute("data-fy-evaluation");
-    setFeldRueckmeldung(itemEl);
-
-    const item = finalItems[index];
-    if (!item || item.unchecked) {
-      input.dataset.fyEvaluation = "unchecked";
-      setFeldRueckmeldung(itemEl, "Diese Erklärung konnte nicht automatisch bewertet werden.", "neutral");
-      return;
-    }
-
-    const verdict = classifyFeynmanScore(item.score);
-    input.classList.add(verdict.cls === "correct" ? "is-correct" : verdict.cls === "partial" ? "is-partial" : "is-incorrect");
-    input.dataset.fyEvaluation = verdict.cls;
-    setFeldRueckmeldung(itemEl, item.reason || verdict.label, verdict.cls);
-    if (verdict.cls === "correct") {
-      input.readOnly = true;
-      setFeldZustand(itemEl, "fertig");
-      if (mitAufloesung) zeigeFeynmanLoesung(itemEl);
-    } else {
-      setFeldZustand(itemEl, "falsch");
-    }
-  });
+function feldFertig(itemEl) {
+  itemEl.querySelector(".fy-explain-input").readOnly = true;
+  itemEl.querySelector(".answer-field-group").dataset.feldZustand = "fertig";
 }
 
-function zeigeFeynmanLoesung(itemEl) {
-  const neu = !itemEl?.querySelector(".feld-loesung");
-  const badge = showFeldLoesung(itemEl, itemEl?.dataset.answer || "");
-  // Der gesetzte Text (mit Formeln) wird vorgelesen, nicht der Quelltext.
-  badge?.removeAttribute("aria-label");
-  const input = itemEl?.querySelector(".fy-explain-input");
-  if (input) input.readOnly = true;
-  setFeldZustand(itemEl, "fertig");
-  if (badge && neu) void renderMath(badge);
+// Ergebnis unter dem Feld: Urteil und Begründung der KI, darunter die Lösung. Bei Gelb und Rot bleibt das Feld offen
+// zum Nachbessern, und die Lösung wartet hinter einem Knopf; ihr Platz ist frei, Aufdecken verschiebt nichts.
+// mitAufloesung (Behauptungen): auch zu einer guten Erklärung erscheint die Auflösung zum Vergleichen.
+function zeigeBewertung(itemEl, { score, reason, student }, { mitAufloesung = false } = {}) {
+  const urteil = classifyFeynmanScore(score);
+  const gut = urteil.cls === "is-correct";
+  const input = itemEl.querySelector(".fy-explain-input");
+  input.classList.remove(...FELD_ERGEBNIS_KLASSEN);
+  input.classList.add(urteil.cls);
+  if (gut) feldFertig(itemEl);
+
+  const host = itemEl.querySelector("[data-fy-rueckmeldung]");
+  host.removeAttribute("data-veraltet");
+  host.innerHTML = `
+    <p class="${urteil.cls}"><b>${student ? urteil.label : "Noch nicht beantwortet."}</b> ${student ? escapeHtml(reason) : ""}</p>
+    ${gut && !mitAufloesung ? "" : renderLoesung(itemEl, { verdeckt: !gut, name: mitAufloesung ? "Auflösung" : "Lösung" })}
+  `;
+}
+
+function renderLoesung(itemEl, { verdeckt, name }) {
+  return `
+    <div class="bilanz__loesung"${verdeckt ? " data-verdeckt" : ""}>
+      <p class="fy-loesung" tabindex="-1"><b>${name}:</b> ${escapeHtml(itemEl.dataset.answer || "")}</p>
+      ${verdeckt ? `<button class="knopf" type="button" data-fy-loesung>${name} zeigen</button>` : ""}
+    </div>
+  `;
+}
+
+function zeigeFeynmanLoesung(itemEl, name) {
+  feldFertig(itemEl);
+  const host = itemEl.querySelector("[data-fy-rueckmeldung]");
+  const loesung = host.querySelector(".bilanz__loesung");
+  if (loesung) {
+    loesung.removeAttribute("data-verdeckt");
+  } else {
+    host.insertAdjacentHTML("beforeend", renderLoesung(itemEl, { verdeckt: false, name }));
+    void renderMath(host);
+  }
 }
 
 function buildFeynmanCompletionDetails(evalState, source = "complete") {
@@ -828,10 +830,8 @@ Halte dich kurz.
 
 function renderCard(entry, aiAccess = null) {
   const check = entry?.check || entry;
-  const titel = check.Schlagwort || `Check ${check.Nummer}`;
   const checkId = getCheckId(check);
   const cardAnchorId = getCheckCardAnchorId(checkId);
-  const checkNummer = formatCheckNumber(check?.Nummer);
   const evaluationBlocked = isAiEvaluationBlocked(aiAccess);
   const feynmanTaskMarkup = entry.variante === "behauptung"
     ? renderBehauptungenMarkup(entry, cardAnchorId)
@@ -844,14 +844,11 @@ function renderCard(entry, aiAccess = null) {
   )}" data-task-index="${Number(entry?.taskIndex) || 0}">
       <article class="check-card check-card--feynman" data-fy-card>
         <div class="check-card__header">
-          ${renderCheckMetaRowMarkup({
-    numberText: checkNummer,
-    titleText: titel,
-    prefix: "Feynman",
-    tone: "feynman",
-    rowClass: "check-card__header-left",
-    titleTag: "span",
-  })}
+          ${entry.behauptungen.length ? `
+          <div class="umschalter" role="group" aria-label="Was möchtest du erklären?">
+            <button type="button" data-fy-wechsel="behauptung">Behauptungen</button>
+            <button type="button" data-fy-wechsel="weg">Lösungsweg</button>
+          </div>` : `<span class="check-card__stand" data-fy-stand>Lösungsweg erklären</span>`}
           <div class="check-card__header-actions">
             ${renderRateBadgeMarkup("Feynman-Quote")}
           </div>
@@ -862,32 +859,14 @@ function renderCard(entry, aiAccess = null) {
         </div>
         </div>
         <div class="check-card__fuss">
-          ${entry.behauptungen.length ? `<button class="knopf knopf--still" type="button" data-fy-wechsel>Lösungsweg erklären</button>` : ""}
+          <button class="knopf knopf--still" type="button" data-fy-vergleich hidden>Selbst vergleichen</button>
           <span class="check-card__fuss-status" data-fy-status role="status"></span>
           ${evaluationBlocked ? `<template data-fy-gate>${renderAiEvaluationGateMarkup(aiAccess)}</template>` : ""}
-          <button class="knopf" type="button" data-fy-vergleich hidden>Selbst vergleichen</button>
           <button class="knopf knopf--haupt" type="button" data-fy-run-evaluation>Mit KI auswerten</button>
         </div>
       </article>
     </section>
   `;
-}
-
-function renderJumpNav(navNode, checks, activeCheckId) {
-  if (!navNode) return;
-
-  navNode.innerHTML = checks
-    .map((check) => {
-      const checkId = getCheckId(check);
-      const nummer = Number.isFinite(Number(check?.Nummer)) ? Number(check.Nummer) : "";
-      const label = `${nummer}. ${check.Schlagwort || "Check"}`;
-      const href = `#${getCheckCardAnchorId(checkId)}`;
-      const activeClass = checkId === activeCheckId ? " active" : "";
-      return `<a class="check-jump-tab${activeClass}" href="${escapeHtml(href)}" data-check-id="${escapeHtml(checkId)}">${escapeHtml(label)}</a>`;
-    })
-    .join("");
-
-  enhanceCheckJumpNav(navNode);
 }
 
 // Ablauf einer Karte: erklären → KI-Auswertung → nachbessern oder auflösen → Abschluss.
@@ -902,8 +881,9 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     const stage = card.querySelector('[data-fy-stage="evaluate"]');
     const mainBtn = card.querySelector("[data-fy-run-evaluation]");
     const vergleichBtn = card.querySelector("[data-fy-vergleich]");
-    const wechselBtn = card.querySelector("[data-fy-wechsel]");
+    const wechselBtns = Array.from(card.querySelectorAll("[data-fy-wechsel]"));
     const statusEl = card.querySelector("[data-fy-status]");
+    const standEl = card.querySelector("[data-fy-stand]");
     const gateHtml = card.querySelector("template[data-fy-gate]")?.innerHTML || "";
     const blocked = isAiEvaluationBlocked(aiAccess);
 
@@ -922,6 +902,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     let lauf = laeufe[entry.variante];
 
     const istWeg = () => entry.variante === "weg";
+    const loesungsName = () => (istWeg() ? "Lösung" : "Auflösung");
     const itemElsJetzt = () => Array.from(card.querySelectorAll("[data-fy-question-item]"));
 
     /* ── Zustand ── */
@@ -990,10 +971,11 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       else if (blocked || limit) mainBtn.textContent = istWeg() ? "Lösungen ansehen" : "Auflösung ansehen";
       else mainBtn.textContent = lauf.ausfall ? "Erneut versuchen" : "Mit KI auswerten";
       vergleichBtn.hidden = busy || fertig || lauf.ausfall !== "fehler";
-      if (wechselBtn) {
-        wechselBtn.disabled = busy;
-        wechselBtn.textContent = istWeg() ? "← Zu den Behauptungen" : "Lösungsweg erklären";
-      }
+      wechselBtns.forEach((btn) => {
+        btn.disabled = busy;
+        btn.setAttribute("aria-pressed", String(btn.dataset.fyWechsel === entry.variante));
+      });
+      if (standEl) standEl.hidden = Boolean(taskPicker);
       if (taskPicker) {
         taskPicker.element.hidden = !istWeg();
         taskPicker.element.inert = busy;
@@ -1001,7 +983,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       abschlussKnopf(card, { bereit: fertig && !busy, haupt: mainBtn, onClick: () => void zeigeAbschluss() });
 
       if (busy) setStatus();
-      else if (lauf.verglichen) setStatus("Vergleiche deine Erklärungen mit der Lösung.");
+      else if (lauf.verglichen) setStatus("Vergleiche mit der Lösung.");
       else if (limit) setStatus("Das Tageslimit für KI-Auswertungen ist erreicht.");
       else if (lauf.ausfall) setStatus("Die KI-Auswertung war gerade nicht möglich.");
       else if (fertig && !lauf.recordPromise) setStatus("Du kannst noch nachbessern.");
@@ -1082,21 +1064,23 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       });
       if (unbewertet.size) lauf.ausfall = "fehler";
 
-      const bewertet = targets.filter(({ itemIndex }) => !unbewertet.has(itemIndex)).map(({ itemIndex }) => itemIndex);
-      applyFeynmanInputEvaluations(
-        bewertet.map((itemIndex) => itemEls[itemIndex]),
-        bewertet.map((itemIndex) => ({ score: states[itemIndex].rawScore, reason: states[itemIndex].reason })),
-        { mitAufloesung: !istWeg() },
-      );
+      const bewertet = targets.filter(({ itemIndex }) => !unbewertet.has(itemIndex));
+      bewertet.forEach(({ itemIndex, student }) => {
+        const { rawScore, reason } = states[itemIndex];
+        zeigeBewertung(itemEls[itemIndex], { score: rawScore, reason, student }, { mitAufloesung: !istWeg() });
+      });
       nachAenderung();
-      void renderMath(stage);
+      await renderMath(stage);
+      // Dorthin, wo noch etwas zu tun ist, sonst zum Anfang
+      const ziel = bewertet.find(({ itemIndex }) => !istGut(states[itemIndex])) || bewertet[0];
+      if (ziel) itemEls[ziel.itemIndex].scrollIntoView({ block: "nearest" });
     }
 
     // Selbstvergleich ohne KI: Lösungen unter den eigenen Erklärungen, ohne Wertung
     function zeigeVergleich() {
       stopActiveSpeechInput();
       lauf.verglichen = true;
-      itemElsJetzt().forEach(zeigeFeynmanLoesung);
+      itemElsJetzt().forEach((itemEl) => zeigeFeynmanLoesung(itemEl, loesungsName()));
       aktualisiereFuss();
     }
 
@@ -1122,7 +1106,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       if (istGewertet()) {
         // Mit dem Abschluss steht das Ergebnis fest: Offenes wird aufgelöst, zählt aber mit seinem Score.
         const record = recordOnce();
-        itemElsJetzt().forEach(zeigeFeynmanLoesung);
+        itemElsJetzt().forEach((itemEl) => zeigeFeynmanLoesung(itemEl, loesungsName()));
         aktualisiereFuss();
         const rates = await record;
         ergebnis = { lauf: rates.runRate ?? null, vorher: rates.previousRate ?? null, nachher: rates.newRate ?? null };
@@ -1154,11 +1138,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       stage.innerHTML = istWeg()
         ? renderFeynmanTaskMarkup(entry, section?.id || checkId)
         : renderBehauptungenMarkup(entry, section?.id || checkId);
-      const introColumn = stage.querySelector("[data-fy-task-intro-column]");
-      if (introColumn && entry.task) {
-        renderVisual(entry.task, introColumn);
-        requestAnimationFrame(() => resizePlotlyInNode(introColumn));
-      }
+      setzeDarstellung(stage, entry.task);
       bindeFelder();
       enhanceSpeechInputs(card, ".fy-explain-input");
       aktualisiereFuss();
@@ -1175,7 +1155,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       if (busy || ziel === entry.variante) return;
       stopActiveSpeechInput();
       if (ziel === "weg" && !entry.task) {
-        if (wechselBtn) wechselBtn.disabled = true;
+        wechselBtns.forEach((btn) => { btn.disabled = true; });
         await ladeAufgabe(entry);
         initAufgabenwahl();
       }
@@ -1184,6 +1164,8 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       lauf = laeufe[ziel];
       if (ablage[ziel] && (ziel !== "weg" || entry.task)) {
         stage.replaceChildren(...ablage[ziel]);
+        const introColumn = stage.querySelector("[data-fy-task-intro-column]");
+        if (introColumn) haltDieLinkeSpalte(introColumn.parentElement, introColumn);
         requestAnimationFrame(() => resizePlotlyInNode(stage));
         aktualisiereFuss();
         card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
@@ -1192,10 +1174,10 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       }
     }
 
-    // Aufgabenwahl im Kartenkopf (nur Lösungsweg): „#n“ öffnet „Zufällige Aufgabe“ und die wählbaren Nummern
+    // Aufgabenwahl im Kartenkopf (nur Lösungsweg): zufällige Aufgabe und die wählbaren Nummern
     function initAufgabenwahl() {
       if (taskPicker || entry.scorableTasks.length <= 1) return;
-      taskPicker = createCardTaskChooser({
+      taskPicker = createAufgabenwahl({
         total: entry.totalTasks,
         current: Number(entry.taskIndex),
         enabledIndices: entry.scorableTasks.map(({ index: poolIndex }) => poolIndex),
@@ -1205,7 +1187,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
         },
         onRandom: () => neuerDurchgang(naechsteZufallsaufgabe()),
       });
-      card.querySelector(".check-card__rate-badge")?.before(taskPicker.element);
+      card.querySelector(".check-card__header-actions")?.before(taskPicker.element);
     }
 
     /* ── Ereignisse ── */
@@ -1218,16 +1200,19 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
           if (!state || state.revealed || input.readOnly) return;
           state.rawScore = null;
           state.reason = "";
-          input.removeAttribute("data-fy-evaluation");
-          resetFreitextFeld(itemEl);
+          // Der Hinweis bleibt beim Nachbessern lesbar, gehört aber zur vorigen Fassung
+          input.classList.remove(...FELD_ERGEBNIS_KLASSEN);
+          itemEl.querySelector("[data-fy-rueckmeldung]").setAttribute("data-veraltet", "");
           aktualisiereFuss();
         });
-        // Auge (bei Gelb/Rot): Lösung als Schild; das Feld zählt dann ohne Wertung (0)
-        itemEl.querySelector("[data-feld-auge]")?.addEventListener("click", () => {
+        // „Lösung zeigen“ (bei Gelb/Rot): Das Feld zählt dann ohne Wertung (0)
+        itemEl.addEventListener("click", (event) => {
+          if (!event.target.closest("[data-fy-loesung]")) return;
           const state = statesJetzt()[itemIndex];
           if (!state || state.revealed || busy) return;
           state.revealed = true;
-          zeigeFeynmanLoesung(itemEl);
+          zeigeFeynmanLoesung(itemEl, loesungsName());
+          itemEl.querySelector(".fy-loesung").focus({ preventScroll: true });
           nachAenderung();
         });
       });
@@ -1240,7 +1225,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       else void werteAus();
     });
     vergleichBtn.addEventListener("click", zeigeVergleich);
-    wechselBtn?.addEventListener("click", () => void wechsle(istWeg() ? "behauptung" : "weg"));
+    wechselBtns.forEach((btn) => btn.addEventListener("click", () => void wechsle(btn.dataset.fyWechsel)));
 
     // Ersatz für eine eigene KI (z. B. ohne Konto): Auftrag über die Werkzeugleiste (Werkzeug „KI-Hilfe“).
     registerKiPrompt(checkId, {
@@ -1270,7 +1255,6 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
 
   const byId = new Map(checks.map((check) => [getCheckId(check), check]));
   const state = loadFeynmanState(lernbereich);
-  const navNode = document.getElementById("feynman-jump-nav");
   const hasPreferred = typeof preferredCheckId === "string" && preferredCheckId.trim() !== "";
 
   const preferredSelected = hasPreferred ? byId.get(preferredCheckId.trim()) : null;
@@ -1279,7 +1263,6 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
   state.selectedCheckId = selectedCheckId;
   saveFeynmanState(lernbereich, state);
 
-  renderJumpNav(navNode, checks, selectedCheckId);
   const cardEntries = await buildFeynmanCardEntries(checks);
   const aiAccess = await resolveAiEvaluationAccess("feynman_evaluate");
 
@@ -1287,7 +1270,6 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
   hydrateFeynmanTaskVisuals(root, cardEntries);
   initCheckStage({
     root,
-    navNode,
     sections: root.querySelectorAll("[data-fy-check-viewport][data-check-id]"),
     checks,
     preferredCheckId: preferredSelected ? selectedCheckId : "",

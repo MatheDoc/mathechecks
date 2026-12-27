@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: marktgleichgewicht-grundlagen
 gebiet: analysis
-page_css: /assets/css/video.css?v=20261213-grau
+page_css: /assets/css/video.css?v=20261227-umbau
 permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/video.html
 ---
 

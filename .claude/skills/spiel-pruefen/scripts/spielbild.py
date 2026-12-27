@@ -11,8 +11,8 @@ und schreibt in den Ausgabeordner:
 
 Aufruf aus dem Repo-Wurzelverzeichnis:
 
-  python .claude/skills/spiel-pruefen/scripts/spielbild.py "planspiele/velotec/index.html?satz=0#plan=1" --out <ordner> --name plan1
-  python ... "planspiele/velotec/index.html?satz=0#plan=1" --schritte schritte.json --out <ordner> --name bericht1
+  python .claude/skills/spiel-pruefen/scripts/spielbild.py "planspiele/velotec-1/lehrjahr/index.html?fast&seed=7&wahl=kolibri#schritt=1" --out <ordner> --name plan1
+  python ... "planspiele/velotec-1/lehrjahr/index.html?fast&seed=7&wahl=kolibri#schritt=1" --schritte schritte.json --out <ordner> --name bericht1
 
 schritte.json ist eine Liste, die der Reihe nach ausgeführt wird:
   {"setze": "#e-x", "wert": "8,7"}     Feld füllen (löst input und change aus)

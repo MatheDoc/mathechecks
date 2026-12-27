@@ -13,14 +13,14 @@
    Teilen: „Link teilen“ kopiert /meine-checks/?stoff=…&name=…&termin=… (die Auswahl steckt ganz im Link, nichts in der
    Datenbank). Wer den Link öffnet, sieht die geteilte Auswahl auch ohne Konto mit allen Modulen; mit Konto lässt sie
    sich als eigene Auswahl übernehmen (ersetzt die bisherige). */
-import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient } from "/assets/js/platform/supabase-client.js?v=20261221-strang-e";
+import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient } from "/assets/js/platform/supabase-client.js?v=20261221-blatt";
 import {
   getUserCheckProficiency,
   getUserFeynmanProficiency,
   getUserRecallProficiency,
   getUserTestProficiency,
   getUserWarmupProficiency,
-} from "/assets/js/platform/progress-client.js?v=20261221-strang-e";
+} from "/assets/js/platform/progress-client.js?v=20261227-umbau";
 
 const NBSP = "\u00a0";
 const SEITE = "/meine-checks/";
@@ -31,8 +31,8 @@ const MODULE = [
   { key: "test", name: "Test", icon: "fa-bullseye", quote: true, quelle: getUserTestProficiency },
   { key: "recall", name: "Recall", icon: "fa-brain", quote: true, quelle: getUserRecallProficiency },
   { key: "feynman", name: "Feynman", icon: "fa-chalkboard-user", quote: true, quelle: getUserFeynmanProficiency },
-  { key: "skript", name: "Skript", icon: "fa-book-open", quote: false },
   { key: "arbeitsblatt", name: "Arbeitsblatt", icon: "fa-file-lines", quote: false },
+  { key: "skript", name: "Skript", icon: "fa-book-open", quote: false },
 ];
 const DEMO = {
   vorname: "Sven",
@@ -47,6 +47,7 @@ const parameter = new URLSearchParams(location.search);
 const demo = parameter.get("demo") === "1";
 const wurzel = document.getElementById("mc");
 const inhalt = document.getElementById("mcInhalt");
+const fenster = document.getElementById("mcFenster");
 
 let alleChecks = [], lernbereiche = [], gebiete = [], warmups = new Set(), blaetter = {};
 let supabase = null, nutzer = null;
@@ -273,9 +274,9 @@ function zeile(check, spalten) {
     if (!hatModul(check, m.key)) return '<span class="ub-modul ub-modul--leer" aria-hidden="true"></span>';
     const q = m.quote ? quote(check, m.key) : undefined;
     /* Module ohne Quote (Video, Skript, Arbeitsblatt) tragen einen Strich: Hier fehlt nichts, es gibt nur keine Quote */
-    const wert = !m.quote ? "–" : q === undefined ? "" : prozent(q);
+    const wert = !m.quote ? (nutzer || demo ? "–" : "") : q === undefined ? "" : prozent(q);
     return `<a class="ub-modul" href="${modulUrl(check, m.key)}" data-modul="${m.key}" aria-label="${m.name} zu Check ${check.Nummer}: ${esc(check.Schlagwort)}${q === undefined ? "" : ", Quote " + wert}">
-      <i class="fa-solid ${m.icon}" aria-hidden="true"></i><span class="ub-modul__name" aria-hidden="true">${m.name}</span>
+      <i class="fa-solid ${m.icon}" aria-hidden="true"></i><span class="ub-modul__name" aria-hidden="true">${m.key === "arbeitsblatt" ? "Blatt" : m.name}</span>
       <span class="ub-modul__quote"${q === undefined ? "" : ` data-ton="${ton(q)}"`}>${wert}</span></a>`;
   }).join("");
   return `<li class="ub-check">
@@ -303,8 +304,8 @@ function begruessung() {
   const s = stand.streak;
   const flamme = s.tage > 0
     ? `<span class="mc-streak${s.heute ? "" : " mc-streak--offen"}" title="Streak: ${s.tage}${NBSP}${s.tage === 1 ? "Tag" : "Tage"}, ${s.heute ? "heute aktiv" : "heute noch offen"}"><i class="fa-solid fa-fire" aria-hidden="true"></i> ${s.tage}<span class="visually-hidden"> ${s.tage === 1 ? "Tag" : "Tage"} in Folge aktiv${s.heute ? "" : ", heute noch offen"}</span></span>` : "";
-  return `<header class="mc-gruss">
-    <h1 class="ub-kopf__titel">${text}</h1>
+  return `<header class="seitenkopf mc-gruss">
+    <h1>${text}</h1>
     <p class="mc-gruss__zeile"><span>${datum}</span>${flamme}</p>
   </header>`;
 }
@@ -320,18 +321,10 @@ function terminText(termin = stand.termin) {
   return ` · ${t.getDate()}.${NBSP}${monat}, ${rest}`;
 }
 
-/* Formate über die ganze Auswahl, direkt unter dem Kopf: die Auswahl geht als Stoff mit (Spielhalle: ?stoff=…) */
-function formate(auswahl = stand.auswahl) {
-  const stoff = encodeURIComponent(alsStoff(auswahl));
-  const geplant = (icon, name, text) => `<span class="mc-format mc-format--geplant" title="Geplant"><i class="fa-solid ${icon}" aria-hidden="true"></i>
-    <span class="mc-format__name">${name}</span><span class="mc-format__text">${text} · geplant</span></span>`;
-  return `<nav class="mc-formate" aria-label="Mit dieser Auswahl">
-    <a class="mc-format" href="/spielhalle/?stoff=${stoff}"><i class="fa-solid fa-gamepad" aria-hidden="true"></i>
-      <span class="mc-format__name">Spielhalle</span><span class="mc-format__text">Kurzfragen als Spiel</span></a>
-    ${geplant("fa-compass", "Wo stehe ich?", "Kurze Diagnose")}
-    ${geplant("fa-clone", "Karteikarten", "Kernideen abfragen")}
-    ${geplant("fa-file-pen", "Probeklausur", "Je Check eine Teilaufgabe")}
-  </nav>`;
+/* Die Auswahl geht als Stoff an die Spielhalle (?stoff=…). Weitere Formate über die Auswahl (Diagnose, Karteikarten,
+   Probeklausur) kommen hier dazu, sobald es sie gibt: docs/plattform/lernformate.md. */
+function spielhalleKnopf(auswahl) {
+  return `<a class="knopf" href="/spielhalle/?stoff=${encodeURIComponent(alsStoff(auswahl))}"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Spielhalle</a>`;
 }
 
 /* Fortschritt der Auswahl ohne Schwelle je Check: alle Module mit Quote, nach Bewertungsfarbe gezählt */
@@ -348,7 +341,7 @@ function fortschritt(checks) {
   return `<section class="mc-stand" aria-label="Fortschritt deiner Auswahl">
     <div class="mc-stand__kopf">
       <p class="mc-stand__zahl"><strong>${alle - zahl.offen}</strong> von ${alle} Modulen bearbeitet</p>
-      <p class="mc-stand__legende">${arten.filter((k) => zahl[k]).map((k) => `<span data-ton="${k}">${zahl[k]} ${name[k]}</span>`).join("")}</p>
+      <p class="mc-stand__legende">${arten.filter((k) => zahl[k]).map((k) => `<span data-ton="${k}">${name[k]}: ${zahl[k]}</span>`).join("")}</p>
     </div>
     <div class="mc-stand__balken" aria-hidden="true">${arten.map(teil).join("")}</div>
   </section>`;
@@ -378,27 +371,29 @@ function checkBloecke(auswahl) {
 function ansichtAuswahl() {
   const { checks, bloecke, umfang } = checkBloecke(stand.auswahl);
   return `${begruessung()}
-    <div class="mc-kopf">
-      <div>
-        <h2 class="mc-kopf__titel">${esc(stand.name || STANDARDNAME)}</h2>
-        <p class="mc-kopf__meta">${umfang}${terminText()}</p>
+    <section class="mc-auswahl">
+      <div class="mc-kopf">
+        <div>
+          <h2 class="mc-kopf__titel">${esc(stand.name || STANDARDNAME)}</h2>
+          <p class="mc-kopf__meta">${umfang}${terminText()}</p>
+        </div>
+        <div class="mc-knoepfe">
+          ${spielhalleKnopf(stand.auswahl)}
+          <button class="knopf" type="button" data-aktion="teilen" title="Link zu dieser Auswahl kopieren, etwa für deine Klasse"><i class="fa-solid fa-link" aria-hidden="true"></i> <span data-teilen-text>Link teilen</span></button>
+          <button class="knopf" type="button" data-aktion="bearbeiten"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Bearbeiten</button>
+        </div>
       </div>
-      <div class="mc-knoepfe mc-knoepfe--eng">
-        <button class="knopf" type="button" data-aktion="teilen" title="Link zu dieser Auswahl kopieren, etwa für deine Klasse"><i class="fa-solid fa-link" aria-hidden="true"></i> <span data-teilen-text>Link teilen</span></button>
-        <button class="knopf" type="button" data-aktion="bearbeiten"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Auswahl bearbeiten</button>
-      </div>
-    </div>
-    ${formate()}
-    ${fortschritt(checks)}
+      ${fortschritt(checks)}
+    </section>
     ${bloecke}`;
 }
 
 /* Geöffneter Teilen-Link: die Auswahl eines anderen, mit eigenen Quoten (falls angemeldet) */
 function ansichtGeteilt() {
   if (anzahl(geteilt.auswahl) === 0) {
-    return `<header class="ub-kopf">
-      <h1 class="ub-kopf__titel">Dieser Link enthält keine Checks</h1>
-      <div class="ub-kopf__intro"><p>Vielleicht ist er unvollständig oder die Checks gibt es nicht mehr. Frag am besten nach einem neuen Link.</p></div>
+    return `<header class="seitenkopf">
+      <h1>Dieser Link enthält keine Checks</h1>
+      <p>Vielleicht ist er unvollständig oder die Checks gibt es nicht mehr. Frag am besten nach einem neuen Link.</p>
       <div class="mc-knoepfe"><a class="knopf" href="${SEITE}">Zu Meine Checks</a><a class="knopf" href="/material.html">Lernbereiche ansehen</a></div>
     </header>`;
   }
@@ -413,34 +408,35 @@ function ansichtGeteilt() {
     ? `<button class="knopf knopf--haupt" type="button" data-aktion="uebernehmen"${speichert ? " disabled" : ""}>${speichert ? "Übernehme …" : "Als meine Auswahl übernehmen"}</button>
        <a class="knopf" href="${SEITE}${demo ? "?demo=1" : ""}">${eigene ? "Zu meiner Auswahl" : "Nicht übernehmen"}</a>`
     : `<a class="knopf knopf--haupt" href="${esc(buildAccountUrl(location.pathname + location.search))}">Anmelden und übernehmen</a>`;
-  return `<header class="mc-geteilt">
-      <p class="mc-geteilt__marke"><i class="fa-solid fa-link" aria-hidden="true"></i> Geteilte Auswahl</p>
-      <h1 class="mc-kopf__titel">${esc(geteilt.name || "Checks für dich")}</h1>
-      <p class="mc-kopf__meta">${umfang}${terminText(geteilt.termin)}</p>
-      ${hinweis}
-      <div class="mc-knoepfe mc-knoepfe--eng">${knoepfe}</div>
+  return `<header class="seitenkopf">
+      <p class="ub-kopf__gebiet"><i class="fa-solid fa-link" aria-hidden="true"></i> Geteilte Auswahl</p>
+      <h1>${esc(geteilt.name || "Checks für dich")}</h1>
+      <p>${umfang}${terminText(geteilt.termin)}</p>
     </header>
-    ${formate(geteilt.auswahl)}
-    ${nutzer || demo ? fortschritt(checks) : ""}
+    <section class="mc-auswahl">
+      ${hinweis}
+      <div class="mc-knoepfe">${knoepfe}${spielhalleKnopf(geteilt.auswahl)}</div>
+      ${nutzer || demo ? fortschritt(checks) : ""}
+    </section>
     ${bloecke}`;
 }
 
 function ansichtLeer() {
   return `${begruessung()}
-    <header class="ub-kopf">
+    <section class="mc-auswahl">
       <h2 class="mc-kopf__titel">Stell dir deinen Stoff zusammen</h2>
-      <div class="ub-kopf__intro"><p>Wähl die Checks, die du gerade brauchst, etwa den Stoff der nächsten Klausur. Hier siehst du dann auf einen Blick, wie weit du bist, und kommst direkt in jedes Modul.</p></div>
+      <p>Wähl die Checks, die du gerade brauchst, etwa den Stoff der nächsten Klausur. Hier siehst du dann auf einen Blick, wie weit du bist, und kommst direkt in jedes Modul.</p>
       <div class="mc-knoepfe">
         <button class="knopf knopf--haupt" type="button" data-aktion="bearbeiten">Checks auswählen</button>
         <a class="knopf" href="/material.html">Lernbereiche ansehen</a>
       </div>
-    </header>`;
+    </section>`;
 }
 
 function ansichtGast() {
-  return `<header class="ub-kopf">
-      <h1 class="ub-kopf__titel">Dein Stoff, dein Stand</h1>
-      <div class="ub-kopf__intro"><p>Mit einem Konto stellst du dir die Checks zusammen, die du gerade brauchst, und siehst zu jedem Modul deine Quote. Alle Lernbereiche kannst du auch ohne Konto nutzen.</p></div>
+  return `<header class="seitenkopf">
+      <h1>Dein Stoff, dein Stand</h1>
+      <p>Mit einem Konto stellst du dir die Checks zusammen, die du gerade brauchst, und siehst zu jedem Modul deine Quote. Alle Lernbereiche kannst du auch ohne Konto nutzen.</p>
       <div class="mc-knoepfe">
         <a class="knopf knopf--haupt" href="${esc(buildAccountUrl(SEITE))}">Anmelden</a>
         <a class="knopf" href="/material.html">Lernbereiche ansehen</a>
@@ -456,7 +452,7 @@ function ansichtBearbeiten() {
       if (!checks.length) return "";
       const wahl = karte.get(lb.slug) || new Set();
       const haken = wahl.size === 0 ? "false" : wahl.size >= checks.length ? "true" : "mixed";
-      return `<details class="sh-lb${wahl.size ? " is-gewaehlt" : ""}" data-lb="${lb.slug}"${wahl.size ? " open" : ""}>
+      return `<details class="sh-lb${wahl.size ? " is-gewaehlt" : ""}" data-lb="${lb.slug}"${wahl.size && wahl.size < checks.length ? " open" : ""}>
         <summary class="sh-lb__kopf">
           <span class="sh-haken" role="checkbox" tabindex="0" aria-checked="${haken}" aria-label="${esc(lb.name)}: alle Checks"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
           <span class="sh-lb__name">${esc(lb.name)}</span>
@@ -470,29 +466,35 @@ function ansichtBearbeiten() {
   }).join("");
   const n = anzahl(karte);
   const text = meldung || (n === 0 ? "Wähl mindestens einen Check." : n === 1 ? "1 Check gewählt" : `${n} Checks gewählt`);
-  return `<header class="ub-kopf">
-      <h1 class="ub-kopf__titel">Auswahl bearbeiten</h1>
+  return `<div class="sh-fenster__inhalt" tabindex="-1">
+      <h2 class="sh-fenster__titel" id="mcFensterTitel">Auswahl bearbeiten</h2>
       <div class="mc-felder">
-        <label class="mc-feld"><span>Name</span><input type="text" id="mcName" maxlength="80" value="${esc(entwurf.name)}" placeholder="z.${NBSP}B. Klausur Stochastik"></label>
-        <label class="mc-feld"><span>Termin (freiwillig)</span><input type="date" id="mcTermin" min="${datumText(new Date())}" value="${esc(entwurf.termin)}"></label>
+        <label class="feld"><span>Name</span><input type="text" id="mcName" maxlength="80" value="${esc(entwurf.name)}" placeholder="z.${NBSP}B. Klausur Stochastik"></label>
+        <label class="feld"><span>Termin (freiwillig)</span><input type="date" id="mcTermin" min="${datumText(new Date())}" value="${esc(entwurf.termin)}"></label>
       </div>
-    </header>
-    <section class="mc-baum">${baum}</section>
-    <div class="sh-los">
-      <p class="sh-los__text${meldung ? " mc-fehler" : ""}" role="status">${esc(text)}</p>
-      <div class="mc-knoepfe mc-knoepfe--eng">
+      <div class="mc-baum">${baum}</div>
+    </div>
+    <footer class="sh-fenster__fuss">
+      <p class="sh-fenster__status${meldung ? " mc-fehler" : ""}" role="status">${esc(text)}</p>
+      <div class="mc-knoepfe">
         <button class="knopf" type="button" data-aktion="abbrechen"${speichert ? " disabled" : ""}>Abbrechen</button>
         <button class="knopf knopf--haupt" type="button" data-aktion="fertig"${n === 0 || speichert ? " disabled" : ""}>${speichert ? "Speichere …" : "Speichern"}</button>
       </div>
-    </div>`;
+    </footer>`;
 }
 
 /* ── Zeichnen und Bedienen ── */
+/* Bearbeitet wird in einem Fenster über der Seite (.sh-fenster wie in der Spielhalle) */
 function zeichne() {
-  inhalt.innerHTML = entwurf ? ansichtBearbeiten()
-    : geteilt ? ansichtGeteilt()
-      : !nutzer && !demo ? ansichtGast()
+  if (entwurf) {
+    fenster.innerHTML = ansichtBearbeiten();
+    if (!fenster.open) { fenster.showModal(); fenster.querySelector(".sh-fenster__inhalt").focus({ preventScroll: true }); }
+    return;
+  }
+  inhalt.innerHTML = geteilt ? ansichtGeteilt()
+    : !nutzer && !demo ? ansichtGast()
       : anzahl(stand.auswahl) === 0 ? ansichtLeer() : ansichtAuswahl();
+  if (fenster.open) { fenster.close(); inhalt.querySelector('[data-aktion="bearbeiten"]')?.focus({ preventScroll: true }); }
 }
 
 function uebernimmFelder() {
@@ -501,14 +503,16 @@ function uebernimmFelder() {
   if (termin) entwurf.termin = termin.value;
 }
 
-/* Neu zeichnen, ohne dass aufgeklappte Lernbereiche zugehen oder die Seite springt */
+/* Fenster neu zeichnen, ohne dass Lernbereiche zugehen, die Liste springt oder der Fokus verloren geht */
 function zeichneBaum() {
-  const offen = [...document.querySelectorAll(".sh-lb[open]")].map((d) => d.dataset.lb);
-  const oben = window.scrollY;
+  const offen = [...fenster.querySelectorAll(".sh-lb[open]")].map((d) => d.dataset.lb);
+  const oben = fenster.querySelector(".sh-fenster__inhalt").scrollTop;
+  const aktiv = document.activeElement, slug = aktiv?.closest(".sh-lb")?.dataset.lb, nr = aktiv?.dataset.nr;
   uebernimmFelder();
   zeichne();
-  document.querySelectorAll(".sh-lb").forEach((d) => d.toggleAttribute("open", offen.includes(d.dataset.lb)));
-  window.scrollTo(0, oben);
+  fenster.querySelectorAll(".sh-lb").forEach((d) => d.toggleAttribute("open", offen.includes(d.dataset.lb)));
+  if (slug) fenster.querySelector(`.sh-lb[data-lb="${slug}"] ${nr ? `[data-nr="${nr}"]` : ".sh-haken"}`)?.focus({ preventScroll: true });
+  fenster.querySelector(".sh-fenster__inhalt").scrollTop = oben;
 }
 
 async function fertig() {
@@ -540,7 +544,6 @@ async function fertig() {
   }
   entwurf = null;
   zeichne();
-  window.scrollTo(0, 0);
 }
 
 async function teilen(knopf) {
@@ -593,10 +596,9 @@ function klick(ev) {
     entwurf = { name: stand.name, termin: stand.termin, auswahl: kopie(stand.auswahl) };
     meldung = "";
     zeichne();
-    window.scrollTo(0, 0);
     return;
   }
-  if (aktion === "abbrechen") { entwurf = null; zeichne(); window.scrollTo(0, 0); return; }
+  if (aktion === "abbrechen") { entwurf = null; zeichne(); return; }
   if (aktion === "fertig") { void fertig(); return; }
   if (!entwurf) return;
 
@@ -632,6 +634,8 @@ async function start() {
   warmups = new Set((document.getElementById("mcWarmups")?.textContent || "").split("|").filter(Boolean));
   wurzel.addEventListener("click", klick);
   wurzel.addEventListener("keydown", taste);
+  /* Esc verwirft wie „Abbrechen“, nur nicht mitten im Speichern */
+  fenster.addEventListener("cancel", (ev) => { ev.preventDefault(); if (!speichert) { entwurf = null; zeichne(); } });
 
   try {
     const [checks, blatt, auth] = await Promise.all([

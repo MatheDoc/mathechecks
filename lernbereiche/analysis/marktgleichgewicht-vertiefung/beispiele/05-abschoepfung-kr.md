@@ -30,7 +30,7 @@ Durch einen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. Au
     {"x":21.5037,"y":40,"xLabel":"21,50"},
     {"x":30.9017,"y":25.4508,"xLabel":"x<sub>G</sub>","yLabel":"p<sub>G</sub>"}
    ]'
-   titel="Abschöpfung bei einem Teilmarktpreis von 40 GE/ME"
+   titel="Abschöpfung bei einem Teilmarktpreis von 40 GE/ME"
    xachse="Menge x in ME"
    yachse="Preis p in GE/ME"
    xmin=0

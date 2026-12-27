@@ -50,7 +50,7 @@ Interne Hilfsfunktionen ohne Nutzer-Freigabe, u. a.: `_compute_*_score` (Scores 
 
 ## Schreibflüsse
 
-- **Anmeldung:** E-Mail und Passwort oder OAuth (Google, Apple) über Supabase Auth auf `konto.html`; dort auch Passwortänderung und Recovery. Die E-Mail-Bestätigung ist im gehosteten Projekt derzeit deaktiviert. Provider-Secrets, Redirect-URLs und SMTP liegen im Supabase-Dashboard.
+- **Anmeldung:** E-Mail und Passwort oder OAuth (Google, Apple) über Supabase Auth auf `konto.html`; dort auch Passwortänderung und Recovery. Mindestalter und Kenntnisnahme der Datenschutzerklärung stehen mit Zeitpunkt in den Nutzerdaten von Supabase Auth (`consent_min_age_16`, `consent_privacy_accepted_at`): bei E-Mail direkt mit der Registrierung, bei OAuth nach der Rückkehr und nur für gerade angelegte Konten (`saveConsent` in `konto.js`). Die E-Mail-Bestätigung ist im gehosteten Projekt derzeit deaktiviert. Provider-Secrets, Redirect-URLs und SMTP liegen im Supabase-Dashboard.
 - **Auswahl speichern:** Meine Checks übergibt Name, Zieltermin, Lernbereiche und die abgewählten `check_id`s an `save_active_learning_session`. Die RPC legt die aktive Session an oder ersetzt ihre Auswahl atomar. Eine leere Auswahl beendet die Session als `aborted`.
 - **Aktivität abschließen:** Das Modul ruft `record_user_activity` auf; das schreibt das Ereignis.
 - **XP:** `award_xp` sofort je richtiger Teilantwort bzw. KI-Auswertung.

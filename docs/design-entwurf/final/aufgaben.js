@@ -7,7 +7,10 @@ const LISTE={
  'Bedingte Wahrscheinlichkeiten':[['Bedingte Wkt. symbolisch','222222'],['Baumdiagramm vervollständigen bei Unabhängigkeit','222222'],['Baumdiagramm interpretieren (mit bed. Wkt.)','222222'],['Vier-Felder-Tafel vervollständigen','222222'],['Vier-Felder-Tafel interpretieren','222222'],['Bedingte Wkt. aus Sachtext','222100'],['Komplexe Sachverhalte','000000']]};
 for(const k in LISTE)LISTE[k]=LISTE[k].map(([t,s],i)=>({n:i+1,t,s:[...s].map(Number)}));
 LISTE['Quadratische Funktionen']=CHECKS;
-const mcf=(opt,l,wahl)=>`<span class="mcf" data-l="${l}">${opt.map((o,i)=>`<button data-mc aria-pressed="${i===wahl}">${m(o)}</button>`).join('')}</span>`;
+// Auswahl: Genau zwei kurze Möglichkeiten stehen immer offen da, alles andere ist immer ein Feld zum Aufklappen (Klasse klapp).
+const kurz=o=>o.length==2&&o.every(x=>x.replace(/\\[a-z]+|[\\${}^_]/g,'').length<=16);
+let mcNr=0;
+const mcf=(opt,l,wahl)=>{const id='opt'+ ++mcNr;return `<span class="mcf ${kurz(opt)?'':'klapp'}" data-l="${l}"><button class="wahl" popovertarget="${id}" aria-haspopup="true"><span>Auswählen</span>${ic('chevron-down')}</button><span class="opt" id="${id}" role="group" aria-label="Möglichkeiten">${opt.map((o,i)=>`<button data-mc aria-pressed="${i===wahl}">${m(o)}</button>`).join('')}</span><span class="lsgs">${m(opt[l])}</span></span>`};
 const RF=['Richtig','Falsch'],P4={t:.0001,st:4};
 const AUFGABEN={
 // quadratische-funktionen, Check 5, Aufgabe 6

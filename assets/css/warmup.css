@@ -1,390 +1,317 @@
-/* ════════════════════════════════════════════════════════════
-   Warm-Up – geführter Einstieg in einen Check (Präfix cw-)
-   Nur über page_css eingebunden: lernbereiche/<gebiet>/<lb>/warmup.md
-   und die Übersicht warmup.md. Format: _data/warmup/README.md
-   ════════════════════════════════════════════════════════════ */
+/* ═══ Warm-Up (modules/warmup.js) ═══
+   Geführter Einstieg in einen Check, eine Karte nach der anderen: Titel und Phasen im Kartenkopf, links Einleitung
+   und Bild, rechts die Schritte, die nacheinander erscheinen. Karte, Kopf, Fuß und Antwortknöpfe: cards.css,
+   Eingabefelder: feld.css. Eingebunden über page_css (lernbereiche/<gebiet>/<lb>/warmup.md und warmup.md).
+   Format der Inhalte: _data/warmup/README.md */
 
-.cw-root {
-    /* keine Modulfarbe (entscheidungen.md): Akzent wie die Hauptknöpfe */
-    --cw-accent: var(--accent);
-    --cw-accent-soft: color-mix(in srgb, var(--cw-accent) 16%, transparent);
-    --cw-ok: var(--green);
-    --cw-ok-soft: var(--green-soft);
-    --cw-bad: var(--rose);
-    --cw-bad-soft: var(--rose-soft);
-    display: grid;
-    gap: 18px;
-    padding: 18px 0 48px;
-    color: var(--text-body);
-}
-
-/* ─── Abspieler: füllt die Bühne (ui/check-stage.js) ─ */
-/* Kartenmaß und Bühnenhöhe kommen von außen (cards.css .check-stage); die Navigation
-   ist Fußzeile der Karte. */
-.cw-root.cw-player {
-    height: 100%;
-    min-height: 0;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-}
-
-.cw-stage {
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-}
-
-.cw-card.check-card {
-    flex: 1 1 auto;
-    min-height: 0;
+.cw-player,
+.check-card--warmup {
+    width: 100%;
     height: 100%;
 }
 
-.cw-body.check-card__body {
+/* ─── Kopf ────────────────────────────────────────────────── */
+
+.cw-titel {
     flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-gutter: stable;
-    overscroll-behavior: contain;
-    display: block;
-}
-
-/* Hinweis „weiter unten geht es weiter“ (warmup.js, attachScrollHint): klebt am unteren Rand
-   des Kartenkörpers, nimmt keinen Platz ein und blendet sich am Ende aus. */
-.cw-scroll-hint {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    height: 0;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-}
-
-.cw-scroll-hint__knopf {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
+    min-width: 0;
     margin: 0;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--surface) 80%, transparent);
-    color: var(--text-dim);
-    font: inherit;
-    font-size: 1.15rem;
-    line-height: 1;
-    cursor: pointer;
-    transform: translateY(calc(-100% - 6px));
-    opacity: 0;
+    padding-block: 6px;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+    white-space: normal;
+}
+
+.cw-titel[hidden],
+.zeigt-abschluss .cw-titel {
+    display: none;
+}
+
+/* Handy: Titel und Phase brauchen den Kopf; die Quote zeigt der Abschluss */
+@media (max-width: 480px) {
+    .check-card--warmup .check-card__rate-badge {
+        display: none;
+    }
+}
+
+.cw-setzt-formeln {
     visibility: hidden;
-    transition: opacity 200ms ease, visibility 200ms ease, color 150ms ease, border-color 150ms ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    backdrop-filter: blur(2px);
 }
 
-.cw-scroll-hint.is-sichtbar .cw-scroll-hint__knopf {
-    opacity: 0.75;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.cw-scroll-hint.is-sichtbar .cw-scroll-hint__knopf:hover {
-    opacity: 1;
-    color: var(--text);
-    border-color: color-mix(in srgb, var(--cw-accent) 45%, var(--border));
-}
-
-.cw-scroll-hint__knopf:focus-visible {
-    outline: 2px solid var(--cw-accent);
-    outline-offset: 2px;
-}
-
-/* ─── Seite (Inhalt einer Karte) ─────────────────────────── */
+/* ─── Seite ───────────────────────────────────────────────── */
 
 .cw-page {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 4px 0 8px;
-    animation: cwFadeIn 260ms ease;
+    gap: 22px;
+    color: var(--text-body);
+    font-size: 1.05rem;
+    line-height: 1.6;
 }
 
 .cw-page[hidden] {
     display: none;
 }
 
-@keyframes cwFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
+.cw-page__links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-content: start;
+    min-width: 0;
+    container: cw-links / inline-size;
+}
+
+.cw-page__visual,
+.cw-page__rechts {
+    min-width: 0;
+}
+
+/* Zwei Spalten nach dem Platz in der Karte wie im Training (aufgabe.css). Einleitung und Bild bleiben stehen,
+   während rechts die Schritte wachsen (--haft-oben setzt haltDieLinkeSpalte). */
+@container card-body (min-width: 700px) {
+    .cw-page:has(> .cw-page__links) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
     }
 
-    to {
-        opacity: 1;
-        transform: none;
+    .cw-page__links {
+        position: sticky;
+        top: var(--haft-oben, 0px);
+    }
+
+    .cw-page__links + .cw-page__rechts {
+        padding-left: 28px;
+        border-left: 1px solid var(--border);
     }
 }
 
-.cw-goal {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 0;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--surface);
-    font-size: 0.92rem;
-    line-height: 1.5;
+/* Einspaltig: Linie zwischen Bild und Schritten */
+@container card-body (max-width: 699.98px) {
+    .cw-page__links:has(> .cw-page__visual) + .cw-page__rechts {
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
 }
 
-.cw-page__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
+@container card-body (max-width: 480px) {
+    .cw-page {
+        gap: 18px;
+        font-size: 1rem;
+    }
 }
 
-.cw-chip {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--cw-accent-soft);
-    color: var(--cw-accent);
-    font-size: 0.7rem;
-    font-weight: 750;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+/* Ohne Einleitung und Bild: Lesespalte */
+.cw-page__rechts:only-child {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
 }
 
-.cw-page__title {
-    margin: 0;
-    font-size: 1.3rem;
-    font-weight: 750;
-    letter-spacing: -0.01em;
-    color: var(--text);
+/* ─── Text aus den Daten ──────────────────────────────────── */
+
+/* Breite Formeln und Tabellen scrollen im eigenen Kasten */
+.cw-text {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
-.cw-page__intro {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--text-body);
+:is(.cw-page, .cw-titel) mjx-container[display="true"] {
+    max-width: 100%;
+    padding-block: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
-.cw-page__intro p,
-.cw-step__text p,
-.cw-after p,
-.cw-finish__text p {
-    margin: 0 0 0.6em;
+:is(.cw-text, .cw-step__lead) :is(p, ul, ol) {
+    margin: 0 0 .6em;
 }
 
-.cw-page__intro p:last-child,
-.cw-step__text p:last-child,
-.cw-after p:last-child,
-.cw-finish__text p:last-child {
+:is(.cw-text, .cw-step__lead) > :last-child {
     margin-bottom: 0;
 }
 
-.cw-page__intro :is(ul, ol),
-.cw-step__lead :is(ul, ol),
-.cw-step__text :is(ul, ol),
-.cw-after :is(ul, ol),
-.cw-feedback :is(ul, ol),
-.cw-finish__text :is(ul, ol) {
-    margin: 0 0 0.6em;
+:is(.cw-text, .cw-step__lead) :is(ul, ol) {
     padding-left: 1.4em;
     list-style-position: outside;
 }
 
-.cw-page__intro ul,
-.cw-step__lead ul,
-.cw-step__text ul,
-.cw-after ul,
-.cw-feedback ul,
-.cw-finish__text ul {
+:is(.cw-text, .cw-step__lead) ul {
     list-style-type: disc;
 }
 
-.cw-page__intro li + li,
-.cw-step__text li + li,
-.cw-after li + li,
-.cw-finish__text li + li {
-    margin-top: 0.25em;
+:is(.cw-text, .cw-step__lead) li + li {
+    margin-top: .25em;
 }
 
-.cw-page__intro :is(ul, ol):last-child,
-.cw-step__text :is(ul, ol):last-child,
-.cw-after :is(ul, ol):last-child,
-.cw-finish__text :is(ul, ol):last-child {
-    margin-bottom: 0;
+.cw-formula-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 28px;
+    margin-top: 10px;
+    text-align: center;
 }
 
-/* Breite Formeln scrollen im eigenen Kasten statt die Karte zu sprengen. */
-.cw-root mjx-container[display="true"] {
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-block: 2px;
-}
-
-.cw-page__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-}
-
-/* Rasterspalten nie breiter als der Platz – breite Formeln scrollen dann in ihrem Kasten. */
-.cw-steps,
-.cw-step__body,
-.cw-finish,
-.cw-options,
-.cw-fields,
-.cw-brief,
-.cw-brief__content {
-    grid-template-columns: minmax(0, 1fr);
-}
-
-/* Zwei Spalten (Text | Bild), sobald der Kartenkörper breit genug ist – nicht die Fensterbreite
-   (offene Werkzeugspalte, Player). Gleiche Schwelle wie die Trainingsaufgaben (task-render.css). */
-@container card-body (min-width: 760px) {
-    .cw-page__layout.has-visual {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: start;
-    }
-
-    .cw-page__layout.has-visual .cw-page__visual {
-        position: sticky;
-        top: 0;
-    }
-}
-
-/* Grafik direkt auf der Karte, ohne eigenen Kasten */
-.cw-page__visual {
-    min-width: 0;
-}
-
-.cw-plot {
+.cw-table {
     width: 100%;
-    min-height: 320px;
+    table-layout: auto;
+    margin-top: 10px;
+    border-collapse: collapse;
 }
 
-.cw-plot--venn {
-    min-height: 240px;
+.cw-table :is(th, td) {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
 }
 
-/* ─── Abschluss ──────────────────────────────────────────── */
-
-.cw-finish {
-    display: grid;
-    gap: 6px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    border: 1px solid color-mix(in srgb, var(--cw-accent) 40%, var(--border));
-    background: var(--cw-accent-soft);
-    animation: cwFadeIn 260ms ease;
+.cw-table th {
+    color: var(--text-dim);
+    font-size: .95em;
+    font-weight: 600;
 }
 
-.cw-finish__kicker {
-    font-size: 0.72rem;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cw-accent);
+@container cw-links (max-width: 480px) {
+    .cw-table :is(th, td) {
+        padding: 8px 6px;
+    }
+
+    .zeitstrahl {
+        padding: 0 3.2rem 0 2.8rem;
+    }
+
+    .zeitstrahl__track {
+        min-width: 0;
+        height: 190px;
+    }
+
+    .zeitstrahl__label {
+        font-size: .8rem;
+        white-space: normal;
+    }
+
+    .zeitstrahl__achse {
+        right: -3rem;
+        font-size: .8rem;
+    }
 }
 
-.cw-finish__text {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--text);
-}
-
-/* ─── Schritte (Lösungsweg) ──────────────────────────────── */
+/* ─── Schritte ────────────────────────────────────────────── */
 
 .cw-steps {
     display: grid;
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
     padding: 0;
     list-style: none;
-    min-width: 0;
 }
 
-/* Schritte untereinander, ohne Häkchenleiste links (Fortschritt steht im Kartenkopf) */
 .cw-step {
-    display: grid;
-    padding-bottom: 18px;
-    animation: cwFadeIn 240ms ease;
+    min-width: 0;
+    animation: cw-einblenden 200ms ease;
+}
+
+.cw-step + .cw-step {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+@keyframes cw-einblenden {
+    from {
+        opacity: 0;
+    }
 }
 
 .cw-step__body {
     display: grid;
-    gap: 10px;
-    min-width: 0;
-    font-size: 1rem;
-    line-height: 1.6;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
 }
 
-/* Kontext normal, die eigentliche Frage setzt warmup.js fett (emphasizeQuestion). */
+/* Zusammenhang normal, die eigentliche Frage setzt warmup.js fett (emphasizeQuestion) */
 .cw-step__lead {
-    color: var(--text);
-}
-
-.cw-step__text {
     min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
+    color: var(--text);
 }
 
 .cw-step__help {
     margin: 0;
-    font-size: 0.84rem;
     color: var(--text-dim);
+    font-size: .95rem;
 }
 
 .cw-step__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 10px 14px;
 }
 
 .cw-step__counter {
-    font-size: 0.82rem;
     color: var(--text-dim);
+    font-size: .95rem;
 }
 
-.cw-after {
-    padding: 10px 14px;
-    border-radius: 12px;
+/* Erklärung nach dem Schritt und „Das Wichtigste“ am Ende */
+.cw-after,
+.cw-finish {
+    padding: 12px 16px;
+    border-radius: var(--knopf-radius);
     background: var(--akzent-flaeche);
-    font-size: 0.93rem;
-    line-height: 1.6;
-    color: var(--text-body);
-    animation: cwFadeIn 220ms ease;
+    color: var(--text);
 }
 
-/* Aufdecken an Ort und Stelle (buildRevealStep): Platzhalter in der Größe des Inhalts */
+.cw-finish {
+    margin-top: 24px;
+}
+
+.cw-finish__titel {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.cw-feedback {
+    padding: 10px 16px;
+    border-radius: var(--knopf-radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.cw-feedback[hidden] {
+    display: none;
+}
+
+.cw-feedback--wrong {
+    background: color-mix(in srgb, var(--rose) 11%, transparent);
+}
+
+/* Aufdecken an Ort und Stelle: Platzhalter in der Größe des Inhalts, nichts verschiebt sich */
 .cw-verdeckt {
     position: relative;
-    justify-self: start;
-    min-width: min(12rem, 100%);
-    max-width: 100%;
     box-sizing: border-box;
-    padding: 6px 12px;
-    border: 1px dashed color-mix(in srgb, var(--text-dim) 45%, transparent);
-    border-radius: 10px;
-    background: var(--surface);
+    min-height: 54px;
+    padding: 12px 16px;
+    border: 1.5px dashed var(--field-border);
+    border-radius: var(--knopf-radius);
     cursor: pointer;
-    transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-.cw-verdeckt:hover,
+@media (hover: hover) {
+    .cw-verdeckt:not(.is-offen):hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+    }
+}
+
 .cw-verdeckt:focus-visible {
-    border-color: var(--cw-accent);
-    outline: none;
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: 2px;
 }
 
 .cw-verdeckt > .cw-step__reveal {
@@ -396,93 +323,44 @@
     inset: 0;
     display: grid;
     place-items: center;
-    padding: 0 10px;
-    font-size: .85rem;
-    color: var(--text-dim);
+    padding: 0 12px;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
     text-align: center;
 }
 
 .cw-verdeckt.is-offen {
     border-color: transparent;
-    background: color-mix(in srgb, var(--cw-accent) 6%, transparent);
+    background: var(--akzent-flaeche);
+    color: var(--text);
     cursor: default;
 }
 
 .cw-verdeckt.is-offen > .cw-step__reveal {
     visibility: visible;
-    animation: cwFadeIn 220ms ease;
 }
 
 .cw-verdeckt.is-offen > .cw-verdeckt__hinweis {
     display: none;
 }
 
-/* ─── Auswahl ────────────────────────────────────────────── */
+/* ─── Eingabe ─────────────────────────────────────────────── */
 
-.cw-options {
-    display: grid;
-    gap: 8px;
-}
-
-/* Wie die Antworten im Test (.test-answer in shared.css): Kartenfläche, klarer Rand. */
-.cw-option {
+/* „Prüfen“ steht neben dem letzten Feld, solange Platz ist */
+.cw-eingabe {
     display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 56px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    font-size: 1rem;
-    line-height: 1.4;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px 20px;
+    padding-top: 4px;
 }
-
-.cw-option__text {
-    min-width: 0;
-}
-
-.cw-option:hover:not(:disabled) {
-    border-color: color-mix(in srgb, var(--cw-accent) 45%, var(--border));
-}
-
-.cw-option:focus-visible {
-    outline: 2px solid var(--cw-accent);
-    outline-offset: 2px;
-}
-
-.cw-option:disabled {
-    cursor: default;
-}
-
-.cw-option.is-correct {
-    border-color: var(--cw-ok);
-    background: var(--cw-ok-soft);
-}
-
-.cw-option.is-wrong {
-    border-color: color-mix(in srgb, var(--cw-bad) 60%, var(--border));
-    background: var(--cw-bad-soft);
-    opacity: 0.7;
-    text-decoration: line-through;
-    text-decoration-color: color-mix(in srgb, var(--cw-bad) 60%, transparent);
-}
-
-.cw-options:has(.is-correct) .cw-option:not(.is-correct):not(.is-wrong) {
-    opacity: 0.5;
-}
-
-/* ─── Eingabe ────────────────────────────────────────────── */
 
 .cw-fields {
     display: grid;
     gap: 14px;
-    padding-bottom: 6px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .cw-field {
@@ -490,310 +368,270 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    min-width: 0;
 }
 
 .cw-field__label {
     min-width: 0;
 }
 
-.cw-field__unit {
-    color: var(--text-dim);
-    font-size: 0.9rem;
-}
-
 .cw-fields--zeile {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 6px;
+    gap: 14px 8px;
 }
 
 .cw-fields--zeile .cw-field {
     flex-wrap: nowrap;
-    gap: 6px;
 }
 
-.cw-fields--zeile .cw-field__unit {
-    color: var(--text);
-    font-size: 0.98rem;
-}
-
-/* ─── Steckbrief (Liste mit abhakbaren Informationen) ────── */
-
-.cw-brief {
-    display: grid;
-    gap: 10px;
-    padding: 8px 6px;
-}
-
-.cw-brief__title {
-    font-size: 0.72rem;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cw-accent);
-}
-
-.cw-brief__list {
-    display: grid;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.cw-brief__item {
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr);
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--card-surface-1);
-    transition: border-color 200ms ease, background 200ms ease;
-}
-
-.cw-brief__check {
-    position: relative;
-    width: 18px;
-    height: 18px;
-    margin-top: 2px;
-    border-radius: 6px;
-    border: 2px solid color-mix(in srgb, var(--cw-accent) 45%, var(--border));
-    box-sizing: border-box;
-}
-
-.cw-brief__item.is-done {
-    border-color: color-mix(in srgb, var(--cw-accent) 45%, var(--border));
-    background: color-mix(in srgb, var(--cw-accent-soft) 60%, var(--card-surface-1));
-}
-
-.cw-brief__item.is-done .cw-brief__check {
-    border-color: var(--cw-accent);
-    background: var(--cw-accent);
-}
-
-.cw-brief__item.is-done .cw-brief__check::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 0;
-    width: 5px;
-    height: 10px;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-}
-
-.cw-brief__content {
-    display: grid;
-    gap: 6px;
-    min-width: 0;
-    font-size: 0.93rem;
-    line-height: 1.5;
-}
-
-.cw-brief__eq {
-    min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    color: var(--text);
-    animation: cwFadeIn 220ms ease;
-}
-
-.cw-brief__eq[hidden] {
-    display: none;
-}
-
-/* ─── Abgehakte Listeneinträge im Schritt (schmal) ───────── */
-/* Unter 760 px Kartenkörperbreite steht die Liste nicht neben, sondern unter den Schritten.
-   Neu abgehakte Einträge erscheinen deshalb zusätzlich im Schritt. */
-
-.cw-echo {
-    display: none;
-}
-
-@container card-body (max-width: 759.98px) {
-    .cw-echo {
-        display: grid;
-        gap: 6px;
-        padding: 8px 10px;
-        border-radius: 12px;
-        border: 1px dashed color-mix(in srgb, var(--cw-accent) 45%, var(--border));
-        background: color-mix(in srgb, var(--cw-accent-soft) 45%, transparent);
-        font-size: 0.86rem;
-        line-height: 1.45;
-        animation: cwFadeIn 220ms ease;
-    }
-
-    .cw-echo__row {
-        display: grid;
-        grid-template-columns: 16px minmax(0, 1fr);
-        gap: 8px;
-    }
-
-    .cw-echo__check {
-        position: relative;
-        width: 16px;
-        height: 16px;
-        margin-top: 2px;
-        border-radius: 5px;
-        background: var(--cw-accent);
-    }
-
-    .cw-echo__check::after {
-        content: "";
-        position: absolute;
-        left: 5px;
-        top: 1px;
-        width: 4px;
-        height: 9px;
-        border: solid #fff;
-        border-width: 0 2px 2px 0;
-        transform: rotate(45deg);
-    }
-
-    .cw-echo__content {
-        display: grid;
-        gap: 2px;
-        min-width: 0;
-    }
-
-    .cw-echo__eq {
-        min-width: 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        color: var(--text);
-    }
-}
-
-/* ─── Rückmeldung ────────────────────────────────────────── */
-
-.cw-feedback {
-    padding: 9px 12px;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    background: var(--surface);
-}
-
-.cw-feedback[hidden] {
-    display: none;
-}
-
-.cw-feedback--wrong {
-    background: var(--cw-bad-soft);
-    color: var(--text);
-}
-
-/* ─── Zuordnen ───────────────────────────────────────────── */
+/* ─── Zuordnen ────────────────────────────────────────────── */
 
 .cw-match {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px 14px;
+    gap: 14px;
+}
+
+.cw-match--gestapelt {
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .cw-match__col {
     display: grid;
-    gap: 8px;
+    gap: 11px;
     align-content: start;
+    min-width: 0;
 }
 
 .cw-match__head {
-    font-size: 0.72rem;
-    font-weight: 750;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--text-dim);
-}
-
-/* Formeln in Überschriften nicht in Großbuchstaben setzen (f′ bliebe sonst nicht f′, sondern F′) */
-.cw-match__head mjx-container,
-.cw-brief__title mjx-container,
-.cw-finish__kicker mjx-container,
-.cw-table th mjx-container,
-.cw-zs__caption-label mjx-container {
-    text-transform: none;
-    letter-spacing: normal;
+    font-size: .95rem;
 }
 
 .cw-match__item {
     position: relative;
+    box-sizing: border-box;
     min-width: 0;
-    min-height: 44px;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    padding: 9px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    min-height: 50px;
+    padding: 9px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
+    box-shadow: 0 3px 0 var(--border);
     color: var(--text);
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.4;
     text-align: left;
+    overflow-wrap: break-word;
+    hyphens: auto;
     cursor: pointer;
-    transition: border-color 140ms ease, background 140ms ease;
+}
+
+@media (hover: hover) {
+    .cw-match__item:not(:disabled):hover {
+        border-color: var(--accent);
+    }
+}
+
+.cw-match__item:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: 2px;
 }
 
 .cw-match__item.is-selected {
-    border-color: var(--cw-accent);
-    background: var(--cw-accent-soft);
-    box-shadow: 0 0 0 2px var(--cw-accent-soft);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 3px 0 var(--accent);
 }
 
+.cw-match__item.is-wrong {
+    border-color: var(--rose);
+    background: color-mix(in srgb, var(--rose) 9%, var(--panel-solid));
+    box-shadow: 0 3px 0 var(--rose);
+}
+
+/* Gefundene Paare tragen dieselbe Nummer */
 .cw-match__item.is-matched {
-    padding-right: 34px;
-    border-color: color-mix(in srgb, var(--cw-ok) 60%, var(--border));
-    background: var(--cw-ok-soft);
+    border-color: var(--green);
+    background: color-mix(in srgb, var(--green) 11%, var(--panel-solid));
+    box-shadow: 0 3px 0 var(--green);
     cursor: default;
 }
 
 .cw-match__item.is-matched::after {
     content: attr(data-badge);
     position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
+    top: -9px;
+    right: -7px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--panel-solid);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+@container card-body (max-width: 480px) {
+    .cw-match {
+        gap: 11px;
+    }
+
+    .cw-match__item {
+        padding: 8px 10px;
+        font-size: .95rem;
+    }
+}
+
+/* ─── Pfeil „weiter unten geht es weiter“ (attachScrollHint) ─ */
+
+/* Klebt über dem Kartenfuß und nimmt keinen Platz ein */
+.cw-scroll-hint {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    height: 0;
+    pointer-events: none;
+}
+
+.cw-scroll-hint__knopf {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    background: var(--panel-solid);
+    color: var(--accent);
+    font: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    translate: 0 calc(-100% - 8px);
+    visibility: hidden;
+}
+
+.cw-scroll-hint.is-sichtbar .cw-scroll-hint__knopf {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.cw-scroll-hint__knopf:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* ─── Bild: Liste (Steckbrief, Übersicht) ─────────────────── */
+
+.cw-brief__title {
+    margin-bottom: 4px;
+    color: var(--text);
+    font-weight: 650;
+}
+
+.cw-brief__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cw-brief__item,
+.cw-echo__row {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 10px;
+}
+
+.cw-brief__item {
+    padding: 9px 0;
+}
+
+.cw-brief__item + .cw-brief__item {
+    border-top: 1px solid var(--border);
+}
+
+.cw-brief__check,
+.cw-echo__check {
+    position: relative;
+    box-sizing: border-box;
     width: 20px;
     height: 20px;
-    border-radius: 999px;
-    background: var(--cw-ok);
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 800;
-    line-height: 20px;
-    text-align: center;
+    margin-top: 3px;
+    border: 2px solid var(--field-border);
+    border-radius: 6px;
 }
 
-.cw-match__item.is-wrong {
-    border-color: var(--cw-bad);
-    background: var(--cw-bad-soft);
-    animation: cwShake 320ms ease;
+:is(.cw-brief__item.is-done .cw-brief__check, .cw-echo__check) {
+    border-color: var(--accent);
+    background: var(--accent);
 }
 
-@keyframes cwShake {
+:is(.cw-brief__item.is-done .cw-brief__check, .cw-echo__check)::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 5px;
+    width: 4px;
+    height: 9px;
+    border: solid var(--on-accent);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+}
 
-    0%,
-    100% {
-        transform: translateX(0);
-    }
+.cw-brief__content,
+.cw-echo__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+}
 
-    25% {
-        transform: translateX(-4px);
-    }
+.cw-brief__eq,
+.cw-echo__eq {
+    color: var(--text);
+    overflow-x: auto;
+    overflow-y: hidden;
+}
 
-    75% {
-        transform: translateX(4px);
+.cw-brief__eq[hidden] {
+    display: none;
+}
+
+/* Einspaltig steht die Liste über den Schritten; neu abgehakte Einträge erscheinen deshalb auch im Schritt */
+.cw-echo {
+    display: grid;
+    gap: 8px;
+}
+
+@container card-body (min-width: 700px) {
+    .cw-echo {
+        display: none;
     }
 }
 
-/* ─── Matrix ─────────────────────────────────────────────── */
+/* ─── Bild: Graph, Histogramm, Venn-Diagramm ──────────────── */
+
+.cw-plot {
+    width: 100%;
+    min-height: 320px;
+}
+
+.cw-plot--venn {
+    min-height: 240px;
+}
+
+/* ─── Bild: Matrix ─────────────────────────────────────────────── */
 
 .cw-matrix {
     display: flex;
-    padding: 18px 8px;
+    padding: 6px 8px;
     overflow-x: auto;
 }
 
@@ -875,13 +713,13 @@
 }
 
 .cw-matrix__row.is-picked .cw-matrix__cell {
-    background: color-mix(in srgb, var(--cw-accent) 34%, transparent);
+    background: color-mix(in srgb, var(--accent) 34%, transparent);
     color: var(--text);
     font-weight: 700;
 }
 
 .cw-matrix__row.is-marked .cw-matrix__cell {
-    background: color-mix(in srgb, var(--cw-accent) 26%, transparent);
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
 }
 
 .cw-matrix[data-bereich="A"] .cw-matrix__row.is-picked .cw-matrix__cell--y,
@@ -910,21 +748,21 @@
     bottom: -2px;
     left: 5px;
     right: 5px;
-    background: color-mix(in srgb, var(--cw-accent) 24%, transparent);
-    border-left: 2px solid var(--cw-accent);
-    border-right: 2px solid var(--cw-accent);
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
+    border-left: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
     pointer-events: none;
 }
 
 .cw-matrix__row:first-child .cw-matrix__cell.is-col-marked::after {
     top: 0;
-    border-top: 2px solid var(--cw-accent);
+    border-top: 2px solid var(--accent);
     border-radius: 8px 8px 0 0;
 }
 
 .cw-matrix__row:last-child .cw-matrix__cell.is-col-marked::after {
     bottom: 0;
-    border-bottom: 2px solid var(--cw-accent);
+    border-bottom: 2px solid var(--accent);
     border-radius: 0 0 8px 8px;
 }
 
@@ -949,18 +787,18 @@
     padding: 0 4px;
     border: 0;
     background: transparent;
-    font-size: 0.86em;
+    font-size: .86em;
     white-space: nowrap;
     text-align: left;
-    color: var(--cw-accent);
+    color: var(--accent);
 }
 
-/* ─── Produkt A · B = C ──── */
+/* ─── Bild: Produkt A · B = C ──── */
 
 .cw-produkt {
     display: grid;
     gap: 6px;
-    padding: 18px 8px;
+    padding: 6px 8px;
     overflow-x: auto;
 }
 
@@ -986,12 +824,12 @@
 }
 
 .cw-produkt__name {
-    font-size: 0.95rem;
+    font-size: .95rem;
     color: var(--text-dim);
 }
 
 .cw-produkt__dim {
-    font-size: 0.82rem;
+    font-size: .82rem;
     color: var(--text-dim);
 }
 
@@ -1007,7 +845,7 @@
 }
 
 .cw-produkt .cw-matrix__cell.is-hit {
-    background: color-mix(in srgb, var(--cw-accent) 26%, transparent);
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
 }
 
 .cw-produkt .cw-matrix__row .cw-matrix__cell.is-hit {
@@ -1020,11 +858,11 @@
 
 .cw-produkt .cw-matrix__cell.is-target,
 .cw-verflechtung .cw-matrix__cell.is-target {
-    background: color-mix(in srgb, var(--cw-accent) 48%, transparent);
+    background: color-mix(in srgb, var(--accent) 48%, transparent);
     color: var(--text);
     font-weight: 700;
     border-radius: 6px;
-    outline: 2px solid var(--cw-accent);
+    outline: 2px solid var(--accent);
     outline-offset: -2px;
 }
 
@@ -1033,7 +871,7 @@
     text-align: center;
 }
 
-/* ─── Verflechtungsdiagramm mit Produktionsmatrizen ──────── */
+/* ─── Bild: Verflechtungsdiagramm mit Produktionsmatrizen ──────── */
 
 .cw-verflechtung {
     display: grid;
@@ -1058,7 +896,7 @@
 
 /* Unbekannte (a, b, …) statt eines Werts */
 .cw-verflechtung .cw-matrix__cell.is-unknown {
-    color: var(--cw-accent);
+    color: var(--accent);
     font-style: italic;
     font-weight: 700;
 }
@@ -1067,198 +905,13 @@
     color: var(--text);
 }
 
-/* ─── Formelzeile & Tabelle in Texten ────────────────────── */
-
-.cw-formula-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 28px;
-    margin: 10px 0 0;
-}
-
-.cw-formula-row > div {
-    text-align: center;
-}
-
-.cw-table {
-    width: 100%;
-    margin-top: 10px;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-}
-
-.cw-table th,
-.cw-table td {
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-}
-
-.cw-table th {
-    font-size: 0.74rem;
-    font-weight: 750;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-}
-
-/* ─── Navigation (Fußzeile der Karte, Baustein .check-card__fuss in cards.css) ─── */
-
-.cw-nav__spacer {
-    flex: 1 1 auto;
-}
-
-/* ─── Übersicht ──────────────────────────────────────────── */
-
-.cw-index-head {
-    display: grid;
-    gap: 10px;
-}
-
-.cw-index-head h1 {
-    margin: 0;
-    font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text);
-}
-
-.cw-index-head .cw-goal {
-    background: transparent;
-    padding: 0;
-}
-
-.cw-index {
-    display: grid;
-    gap: 12px;
-    margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.cw-index a {
-    display: grid;
-    gap: 4px;
-    padding: 16px 18px;
-    border-radius: 18px;
-    border: 1px solid color-mix(in srgb, var(--cw-accent) 22%, var(--border));
-    background: var(--surface);
-    color: var(--text);
-    text-decoration: none;
-}
-
-.cw-index a:hover {
-    border-color: var(--cw-accent);
-}
-
-.cw-index small {
-    color: var(--text-dim);
-}
-
-/* ─── Responsive ─────────────────────────────────────────── */
-
-@media (max-width: 640px) {
-    .cw-page__intro .zeitstrahl {
-        padding: 0 3.2rem 0 2.8rem;
-    }
-
-    .cw-page__intro .zeitstrahl__track {
-        min-width: 0;
-        height: 190px;
-    }
-
-    .cw-page__intro .zeitstrahl__wert {
-        font-size: 0.78rem;
-    }
-
-    .cw-page__intro .zeitstrahl__label {
-        font-size: 0.74rem;
-        white-space: normal;
-    }
-
-    .cw-page__intro .zeitstrahl__achse {
-        right: -3rem;
-        font-size: 0.72rem;
-    }
-
-    .cw-goal {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-    }
-
-    .cw-table th,
-    .cw-table td {
-        padding: 8px 6px;
-    }
-
-    .cw-table th {
-        letter-spacing: 0.02em;
-        overflow-wrap: anywhere;
-        hyphens: auto;
-    }
-
-    .cw-match {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 14px;
-    }
-
-    .cw-match__item {
-        font-size: 0.86rem;
-        padding: 8px 10px;
-    }
-
-    .cw-matrix__cell {
-        padding: 5px 7px;
-    }
-
-    /* Breite (A | E)-Matrizen mit Umformungsspalte: Name darüber, schmalere Zellen */
-    .cw-matrix__wrap {
-        display: inline-grid;
-        grid-template-columns: auto auto;
-        align-items: center;
-        column-gap: 6px;
-        row-gap: 4px;
-    }
-
-    .cw-matrix__name {
-        grid-column: 1 / -1;
-        justify-self: center;
-    }
-
-    .cw-matrix {
-        padding: 14px 2px;
-    }
-
-    .cw-matrix__ops {
-        min-width: 0;
-    }
-
-    .cw-matrix__op {
-        font-size: 0.78em;
-        padding: 0 2px;
-    }
-
-    .cw-matrix__table,
-    .cw-matrix__ops {
-        font-size: 0.98rem;
-    }
-
-    .cw-matrix__cell {
-        min-width: 1.6em;
-        padding: 5px 4px;
-    }
-}
-
-/* ─── Zahlenstrahl (Bereiche von Anzahlen, Bcd-Eingabe) ──── */
+/* ─── Bild: Zahlenstrahl (Bereiche von Anzahlen, Bcd-Eingabe) ──── */
 
 .cw-zs {
-    --cw-zs-mark: #4a7bdc;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    padding: 34px 18px 16px;
+    padding: 30px 18px 6px;
 }
 
 .cw-zs__track {
@@ -1281,7 +934,7 @@
     top: 9px;
     height: 8px;
     min-width: 0;
-    background: var(--cw-zs-mark);
+    background: var(--accent);
     border-radius: 4px;
     opacity: 0.55;
 }
@@ -1301,15 +954,15 @@
     height: 10px;
     margin-left: -5px;
     border-radius: 50%;
-    background: var(--cw-zs-mark);
-    box-shadow: 0 0 0 2px var(--surface, #fff);
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--card-surface-1);
 }
 
 .cw-zs__label {
     position: absolute;
     top: 24px;
     transform: translateX(-50%);
-    font-size: 0.72rem;
+    font-size: .82rem;
     font-variant-numeric: tabular-nums;
     color: var(--text-dim);
     white-space: nowrap;
@@ -1325,7 +978,7 @@
     top: -2px;
     width: 0;
     height: 30px;
-    border-left: 2px dashed var(--cw-accent);
+    border-left: 2px dashed var(--text);
 }
 
 .cw-zs__marke-text {
@@ -1334,9 +987,9 @@
     left: 0;
     transform: translateX(-50%);
     padding: 0 4px 2px;
-    font-size: 0.72rem;
+    font-size: .82rem;
     font-weight: 750;
-    color: var(--cw-accent);
+    color: var(--text);
     white-space: nowrap;
 }
 
@@ -1351,34 +1004,14 @@
 }
 
 .cw-zs__caption-label {
-    font-size: 0.68rem;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--text-dim);
 }
-@media (prefers-reduced-motion: reduce) {
 
-    .cw-page,
-    .cw-finish,
-    .cw-step,
-    .cw-after,
-    .cw-echo,
-    .cw-match__item.is-wrong {
-        animation: none;
-    }
-
-    .cw-option,
-    .cw-scroll-hint__knopf {
-        transition: none;
-    }
-}
-
-/* ─── Vier-Felder-Tafel ──────────────────────────────────── */
+/* ─── Bild: Vier-Felder-Tafel ──────────────────────────────────── */
 
 .cw-vft {
     display: flex;
-    padding: 18px 8px;
+    padding: 6px 8px;
     overflow-x: auto;
 }
 
@@ -1392,7 +1025,7 @@
 .cw-vft__table th,
 .cw-vft__table td {
     min-width: 4.2em;
-    font-size: 0.98rem;
+    font-size: .98rem;
     white-space: nowrap;
 }
 
@@ -1406,8 +1039,8 @@
 
 /* Teil (markiere) und Ganzes (bezug) einer bedingten Wahrscheinlichkeit */
 .vft-table .cw-vft__cell.is-teil {
-    background: color-mix(in srgb, var(--cw-accent) 30%, var(--table-bg));
-    box-shadow: inset 0 0 0 2px var(--cw-accent);
+    background: color-mix(in srgb, var(--accent) 30%, var(--table-bg));
+    box-shadow: inset 0 0 0 2px var(--accent);
     font-weight: 700;
 }
 
@@ -1417,14 +1050,80 @@
     font-weight: 700;
 }
 
-@media (max-width: 420px) {
-    .cw-vft {
-        padding: 12px 0;
+/* Schmale Spalte: Name über der Matrix, engere Zellen */
+@container cw-links (max-width: 460px) {
+    .cw-matrix {
+        padding-inline: 2px;
     }
 
-    .cw-vft__table th,
-    .cw-vft__table td {
+    .cw-matrix__wrap {
+        display: inline-grid;
+        grid-template-columns: auto auto;
+        gap: 4px 6px;
+    }
+
+    .cw-matrix__name {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+
+    .cw-matrix__cell {
+        min-width: 1.6em;
+        padding: 5px 4px;
+    }
+
+    .cw-matrix__ops {
+        min-width: 0;
+    }
+
+    .cw-matrix__op {
+        padding: 0 2px;
+        font-size: .82em;
+    }
+
+    .cw-matrix__table,
+    .cw-matrix__ops {
+        font-size: 1rem;
+    }
+
+    .cw-vft__table :is(th, td) {
         min-width: 3.4em;
         padding: 8px 6px;
     }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .cw-step {
+        animation: none;
+    }
+}
+
+/* ─── Übersicht aller Warm-Ups (/warmup.html, nicht verlinkt) ─ */
+
+.cw-index {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cw-index a {
+    display: grid;
+    gap: 4px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-surface-1);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.cw-index a:hover {
+    border-color: var(--accent);
+}
+
+.cw-index small {
+    color: var(--text-dim);
 }

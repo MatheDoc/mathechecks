@@ -1,0 +1,31 @@
+/* ═══ Recall (modules/recall.js) ═══
+   Eine Frage zur Zeit mit Schreibfeld, danach die Auswertung als Liste. Karte, Frage (.lern-frage), Liste (.bilanz)
+   und Fuß: cards.css. Schreibfeld: feld.css. */
+
+/* Von Anfang an Platz für ein paar Zeilen; bei mehr Text wächst das Feld mit */
+.recall-fragen.feld-bereich textarea.answer-input[data-answer-text] {
+    min-height: 9.2rem;
+    padding-block: 12px;
+    font-size: 1.05rem;
+}
+
+/* Handy: beide Knöpfe passen nebeneinander; Meldungen („Auswertung nicht möglich“) stehen darüber */
+@media (max-width: 480px) {
+    .check-card--recall > .check-card__fuss {
+        flex-wrap: wrap;
+    }
+
+    .check-card--recall > .check-card__fuss > .knopf {
+        padding-inline: 9px;
+        font-size: .88rem;
+    }
+
+    .check-card--recall > .check-card__fuss > .check-card__fuss-status {
+        order: -1;
+        flex-basis: 100%;
+    }
+
+    .check-card--recall > .check-card__fuss > .check-card__fuss-status:empty {
+        position: absolute;
+    }
+}

@@ -433,10 +433,10 @@
 /* ---- Druck ---- */
 
 @media print {
-    /* Nur das Blatt: Kopfzeile, Reiter, Druckleiste, Werkzeugleiste, Rechner und Stift ausblenden,
+    /* Nur das Blatt: Leiste, Kopf, Druckleiste, Werkzeugleiste, Rechner und Stift ausblenden,
        Modulseite (feste Höhe, eigener Scrollbereich) in normalen Fluss setzen */
-    .page-arbeitsblatt .topbar,
-    .page-arbeitsblatt .check-jump-nav-wrap,
+    .page-arbeitsblatt .leiste,
+    .page-arbeitsblatt .modulkopf,
     .page-arbeitsblatt .ab-werkzeug,
     .page-arbeitsblatt .tool-rail,
     .page-arbeitsblatt .calculator-overlay,
@@ -444,11 +444,7 @@
     .page-arbeitsblatt #pen-lasso-hint { display: none !important; }
     /* !important: Die Modulregeln (body.page-module .shell u. a.) sind spezifischer */
     html, body.page-arbeitsblatt { background: #ffffff !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
-    /* Farbflecken des App-Hintergrunds (shared.css: body::before/::after, fixiert) erschienen sonst als grauer Schleier */
-    body.page-arbeitsblatt::before,
-    body.page-arbeitsblatt::after { display: none !important; }
     .page-arbeitsblatt .shell,
-    .page-arbeitsblatt .designs-body,
     .page-arbeitsblatt .mod-main,
     .page-arbeitsblatt .mod-content {
         display: block !important;

@@ -1,19 +1,20 @@
 import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
 
 function setStatus(message, tone = "neutral") {
-  document.querySelectorAll("[data-konto-notice]").forEach((statusNode) => {
-    statusNode.hidden = !message;
-    statusNode.textContent = message;
-    statusNode.dataset.tone = tone;
-  });
-}
-
-function setHeaderStatus(message, tone = "neutral") {
-  const statusNode = document.querySelector("[data-konto-header-status]");
+  const statusNode = document.querySelector("[data-konto-notice]");
   if (!statusNode) return;
   statusNode.hidden = !message;
   statusNode.textContent = message;
   statusNode.dataset.tone = tone;
+  /* Die Meldung steht über den Karten; nach einem Formular weiter unten sonst nicht zu sehen */
+  if (message) statusNode.scrollIntoView({ block: "nearest" });
+}
+
+function setText(selector, text) {
+  const node = document.querySelector(selector);
+  if (!node) return;
+  node.textContent = text;
+  node.hidden = !text;
 }
 
 function getAuthView(user, recoveryMode) {
@@ -21,15 +22,17 @@ function getAuthView(user, recoveryMode) {
   return user ? "signed-in" : "signed-out";
 }
 
+const SIGNED_OUT_COPY = "Mit einem Konto speicherst du deinen Fortschritt und kannst Antworten von der KI auswerten lassen. Alle Lernbereiche kannst du auch ohne Konto nutzen.";
+
 const signedOutTextByMode = Object.freeze({
   login: {
     title: "Anmelden",
-    copy: "",
+    copy: SIGNED_OUT_COPY,
     submitLabel: "Anmelden",
   },
   register: {
     title: "Registrieren",
-    copy: "",
+    copy: SIGNED_OUT_COPY,
     submitLabel: "Registrieren",
   },
 });
@@ -39,13 +42,11 @@ let signedOutAuthMode = "login";
 const accountViewText = {
   signedIn: {
     title: "Konto",
-    profileCopy: "Optional: Lege einen Anzeigenamen fest, der in MatheChecks für dein Profil verwendet wird.",
-    passwordCopy: "Vergib ein neues Passwort für dein Konto. Die aktuelle Session bleibt dabei aktiv.",
+    passwordCopy: "Mindestens 6 Zeichen. Du bleibst dabei angemeldet.",
   },
   recovery: {
     title: "Neues Passwort setzen",
-    profileCopy: "",
-    passwordCopy: "Der Reset-Link hat eine temporäre Recovery-Session geöffnet. Vergib jetzt ein neues Passwort.",
+    passwordCopy: "Mindestens 6 Zeichen. Danach bist du wieder normal angemeldet.",
   },
 };
 
@@ -191,12 +192,6 @@ function getEditableDisplayName(user) {
 
 function renderProfileForm(user, recoveryMode) {
   const displayNameInput = document.querySelector("[data-konto-display-name-input]");
-  const profileCopy = document.querySelector("[data-konto-profile-card-copy]");
-
-  if (profileCopy) {
-    profileCopy.textContent = recoveryMode ? "" : accountViewText.signedIn.profileCopy;
-    profileCopy.hidden = recoveryMode;
-  }
 
   if (!displayNameInput) return;
 
@@ -265,7 +260,7 @@ function renderOAuthProviders() {
     const label = document.createElement("span");
 
     button.type = "button";
-    button.className = "konto-oauth-button";
+    button.className = "knopf";
     button.dataset.kontoOauthProvider = provider;
     label.textContent = `Mit ${providerMeta.label} fortfahren`;
 
@@ -295,8 +290,6 @@ function setOAuthButtonsDisabled(disabled) {
 function renderSignedOutMode() {
   const authMode = getSignedOutAuthMode();
   const authModeText = signedOutTextByMode[authMode];
-  const titleNode = document.querySelector("[data-konto-auth-card-title]");
-  const copyNode = document.querySelector("[data-konto-auth-card-copy]");
   const submitButton = document.querySelector("[data-konto-auth-submit]");
   const displayNameInput = document.querySelector("[data-konto-auth-display-name-input]");
   const passwordInput = document.querySelector("[data-konto-auth-password-input]");
@@ -304,11 +297,8 @@ function renderSignedOutMode() {
 
   document.body.dataset.kontoAuthMode = authMode;
 
-  if (titleNode) titleNode.textContent = authModeText.title;
-  if (copyNode) {
-    copyNode.textContent = authModeText.copy;
-    copyNode.hidden = !authModeText.copy;
-  }
+  setText("[data-konto-title]", authModeText.title);
+  setText("[data-konto-intro]", authModeText.copy);
   if (submitButton) submitButton.textContent = authModeText.submitLabel;
 
   document.querySelectorAll("[data-konto-auth-mode]").forEach((button) => {
@@ -342,7 +332,6 @@ function renderSignedOutMode() {
 function renderAuthUi(user, recoveryMode) {
   const view = getAuthView(user, recoveryMode);
   document.body.dataset.kontoView = view;
-  setHeaderStatus(user || recoveryMode ? "Angemeldet" : "Abgemeldet", user || recoveryMode ? "success" : "neutral");
 
   document.querySelectorAll("[data-auth-view]").forEach((node) => {
     const allowedViews = String(node.dataset.authView || "")
@@ -353,15 +342,12 @@ function renderAuthUi(user, recoveryMode) {
   });
 
   const passwordCopy = document.querySelector("[data-konto-password-card-copy]");
-  const accountTitle = document.querySelector("[data-konto-account-card-title]");
   const accountText = recoveryMode ? accountViewText.recovery : accountViewText.signedIn;
 
   if (passwordCopy) {
     passwordCopy.textContent = accountText.passwordCopy;
   }
-  if (accountTitle) {
-    accountTitle.textContent = accountText.title;
-  }
+  setText("[data-konto-title]", accountText.title);
 
   renderProfileForm(user, recoveryMode);
 
@@ -437,11 +423,11 @@ function mapAuthError(error, fallbackMessage) {
   const normalized = message.toLowerCase();
 
   if (code === "over_email_send_rate_limit") {
-    return "Zu viele Auth-Mails in kurzer Zeit. Die aktuelle Supabase-Standard-Mailzustellung ist stark begrenzt. Warte etwas oder richte für weitere Tests ein eigenes SMTP-Setup ein.";
+    return "Gerade wurden zu viele E-Mails verschickt. Warte etwas und versuch es dann noch einmal.";
   }
 
   if (code === "email_address_not_authorized") {
-    return "Diese E-Mail-Adresse ist für die aktuelle Supabase-Standardzustellung nicht freigegeben. Ohne eigenes SMTP sendet Supabase nur an vorautorisierte Team-Adressen.";
+    return "An diese E-Mail-Adresse können wir gerade keine E-Mail schicken. Versuch es später noch einmal oder nimm eine andere Adresse.";
   }
 
   if (code === "invalid_credentials") {
@@ -449,7 +435,7 @@ function mapAuthError(error, fallbackMessage) {
   }
 
   if (code === "email_not_confirmed") {
-    return "Die E-Mail-Adresse ist noch nicht bestätigt. Prüfe, ob im Supabase-Projekt versehentlich wieder eine E-Mail-Bestätigung aktiv ist.";
+    return "Deine E-Mail-Adresse ist noch nicht bestätigt. Öffne den Link in der Bestätigungs-E-Mail und melde dich dann an.";
   }
 
   if (code === "user_already_exists" || code === "email_exists") {
@@ -465,11 +451,11 @@ function mapAuthError(error, fallbackMessage) {
   }
 
   if (code === "pgrst202" || normalized.includes("delete_current_user_account")) {
-    return "Kontolöschung ist aktuell nicht verfügbar. Prüfe die Supabase-Migration.";
+    return "Das Konto lässt sich gerade nicht löschen. Versuch es später noch einmal.";
   }
 
   if (code.includes("provider") || normalized.includes("provider is not enabled") || normalized.includes("unsupported provider")) {
-    return "Diese externe Anmeldung ist in Supabase noch nicht aktiviert. Prüfe die OAuth-Provider im Supabase-Dashboard.";
+    return "Diese Anmeldung ist gerade nicht verfügbar. Melde dich mit E-Mail-Adresse und Passwort an.";
   }
 
   if (!normalized) {
@@ -477,11 +463,11 @@ function mapAuthError(error, fallbackMessage) {
   }
 
   if (normalized.includes("email rate limit exceeded")) {
-    return "Zu viele Auth-Mails in kurzer Zeit. Die aktuelle Supabase-Standard-Mailzustellung ist stark begrenzt. Warte etwas oder richte für weitere Tests ein eigenes SMTP-Setup ein.";
+    return "Gerade wurden zu viele E-Mails verschickt. Warte etwas und versuch es dann noch einmal.";
   }
 
   if (normalized.includes("email address not authorized")) {
-    return "Diese E-Mail-Adresse ist für die aktuelle Supabase-Standardzustellung nicht freigegeben. Ohne eigenes SMTP sendet Supabase nur an vorautorisierte Team-Adressen.";
+    return "An diese E-Mail-Adresse können wir gerade keine E-Mail schicken. Versuch es später noch einmal oder nimm eine andere Adresse.";
   }
 
   if (normalized.includes("invalid login credentials")) {
@@ -489,7 +475,7 @@ function mapAuthError(error, fallbackMessage) {
   }
 
   if (normalized.includes("email not confirmed")) {
-    return "Die E-Mail-Adresse ist noch nicht bestätigt. Prüfe, ob im Supabase-Projekt versehentlich wieder eine E-Mail-Bestätigung aktiv ist.";
+    return "Deine E-Mail-Adresse ist noch nicht bestätigt. Öffne den Link in der Bestätigungs-E-Mail und melde dich dann an.";
   }
 
   if (normalized.includes("user already registered")) {
@@ -501,7 +487,7 @@ function mapAuthError(error, fallbackMessage) {
   }
 
   if (normalized.includes("oauth") || normalized.includes("external provider")) {
-    return "Diese externe Anmeldung konnte nicht gestartet werden. Prüfe die OAuth-Provider im Supabase-Dashboard.";
+    return "Diese Anmeldung konnte nicht gestartet werden. Melde dich mit E-Mail-Adresse und Passwort an.";
   }
 
   if (normalized.includes("confirmation required")) {
@@ -524,13 +510,8 @@ function setConfiguredState(configured) {
 }
 
 function renderProfile(user) {
-  const profileSummary = document.querySelector("[data-konto-profile-summary]");
-
-  if (profileSummary) {
-    profileSummary.textContent = user
-      ? `Angemeldet als ${formatAuthDisplayName(user)}${user.email ? ` (${user.email})` : ""}.`
-      : "Du bist nicht angemeldet.";
-  }
+  if (!user) return; // abgemeldet setzt renderSignedOutMode den Text
+  setText("[data-konto-intro]", `Angemeldet als ${formatAuthDisplayName(user)}${user.email ? ` (${user.email})` : ""}`);
 }
 
 async function handleCredentialAuth(event, supabase) {
@@ -560,7 +541,7 @@ async function handleCredentialAuth(event, supabase) {
   }
 
   if (authMode === "login") {
-    setStatus("Anmeldung läuft ...");
+    setStatus("Anmeldung läuft …");
 
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -580,7 +561,7 @@ async function handleCredentialAuth(event, supabase) {
     return;
   }
 
-  setStatus("Konto wird erstellt ...");
+  setStatus("Konto wird erstellt …");
 
   const signUpOptions = {
     emailRedirectTo: getMeineChecksRedirectUrl(),
@@ -634,12 +615,12 @@ async function handlePasswordResetRequest(event, supabase) {
   const email = String(emailInput?.value || "").trim();
 
   if (!email) {
-    setStatus("Gib zuerst deine E-Mail-Adresse ein, damit wir dir den Reset-Link senden können.", "error");
+    setStatus("Gib zuerst deine E-Mail-Adresse ein, damit wir dir einen Link zum Zurücksetzen schicken können.", "error");
     emailInput?.focus();
     return;
   }
 
-  setStatus("Reset-Link wird versendet ...");
+  setStatus("Link wird versendet …");
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: getAccountRedirectUrl(),
@@ -649,7 +630,7 @@ async function handlePasswordResetRequest(event, supabase) {
     throw error;
   }
 
-  setStatus("Reset-Link versendet. Prüfe dein Postfach.", "success");
+  setStatus("Link versendet. Prüfe dein Postfach.", "success");
 }
 
 async function handleProfileUpdate(event, supabase, refreshAuthState, recoveryMode) {
@@ -660,7 +641,7 @@ async function handleProfileUpdate(event, supabase, refreshAuthState, recoveryMo
   const formData = new FormData(form);
   const displayName = String(formData.get("display_name") || "").trim();
 
-  setStatus("Profil wird gespeichert ...");
+  setStatus("Name wird gespeichert …");
 
   const { error: profileError } = await supabase.rpc("update_own_profile", {
     p_display_name: displayName || null,
@@ -682,6 +663,51 @@ async function handleProfileUpdate(event, supabase, refreshAuthState, recoveryMo
   setStatus(displayName ? "Anzeigename gespeichert." : "Anzeigename entfernt.", "success");
 }
 
+/* Bestätigung von Mindestalter und Datenschutzerklärung bei Google-Konten:
+   Der Zeitpunkt des Tippens auf „Mit Google fortfahren“ (Hinweis steht darunter) übersteht die Weiterleitung im
+   sessionStorage und wird nach der Rückkehr im Konto gespeichert, mit denselben Feldern wie bei der Registrierung
+   per E-Mail. Nur bei gerade angelegten Konten: Ältere haben diesen Hinweis bei der Registrierung nicht gesehen. */
+const CONSENT_KEY = "mathechecks-konto-bestaetigung";
+const NEW_ACCOUNT_MS = 2 * 60 * 1000;
+
+function rememberConsent() {
+  try { sessionStorage.setItem(CONSENT_KEY, new Date().toISOString()); } catch { /* ohne Speicher: Anmeldung geht vor */ }
+}
+
+function pendingConsent() {
+  try { return sessionStorage.getItem(CONSENT_KEY) || ""; } catch { return ""; }
+}
+
+function forgetConsent() {
+  try { sessionStorage.removeItem(CONSENT_KEY); } catch { /* nichts gemerkt */ }
+}
+
+function isNewAccount(user) {
+  /* Beide Zeiten kommen vom Server, die Uhr des Geräts spielt keine Rolle */
+  const created = Date.parse(user?.created_at || ""), signedIn = Date.parse(user?.last_sign_in_at || "");
+  return Math.abs(signedIn - created) < NEW_ACCOUNT_MS;
+}
+
+async function saveConsent(user, supabase) {
+  const acceptedAt = pendingConsent();
+  if (!acceptedAt) return;
+  if (isNewAccount(user) && !user.user_metadata?.consent_privacy_accepted_at) {
+    const warn = (error) => console.warn("MatheChecks: Bestätigung konnte nicht gespeichert werden.", error);
+    const save = async () => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const { error } = await supabase.auth.updateUser({
+          data: { consent_min_age_16: true, consent_privacy_accepted_at: acceptedAt },
+        });
+        if (!error) return;
+        warn(error);
+      }
+    };
+    /* Höchstens 6 s warten, damit die Anmeldung nie hängen bleibt */
+    await Promise.race([save().catch(warn), new Promise((done) => setTimeout(done, 6000))]);
+  }
+  forgetConsent();
+}
+
 async function handleOAuthSignIn(provider, supabase) {
   const providerMeta = oauthProviderMeta[provider];
   if (!providerMeta) {
@@ -689,8 +715,9 @@ async function handleOAuthSignIn(provider, supabase) {
     return;
   }
 
-  setStatus(`Weiterleitung zu ${providerMeta.label} ...`);
+  setStatus(`Weiterleitung zu ${providerMeta.label} …`);
   setOAuthButtonsDisabled(true);
+  rememberConsent();
 
   const { error } = await supabase.auth.signInWithOAuth({
     provider,
@@ -700,6 +727,7 @@ async function handleOAuthSignIn(provider, supabase) {
   });
 
   if (error) {
+    forgetConsent();
     setOAuthButtonsDisabled(false);
     throw error;
   }
@@ -722,7 +750,7 @@ async function handlePasswordUpdate(event, supabase, recoveryMode) {
     return;
   }
 
-  setStatus("Neues Passwort wird gesetzt ...");
+  setStatus("Neues Passwort wird gesetzt …");
 
   const { error } = await supabase.auth.updateUser({ password });
   if (error) {
@@ -735,7 +763,7 @@ async function handlePasswordUpdate(event, supabase, recoveryMode) {
 }
 
 async function handleSignOut(supabase) {
-  setStatus("Abmeldung läuft ...");
+  setStatus("Abmeldung läuft …");
   const { error } = await supabase.auth.signOut({ scope: "local" });
   if (error) {
     throw error;
@@ -756,7 +784,7 @@ async function handleDeleteAccount(event, supabase, onDeleted) {
     return;
   }
 
-  setStatus("Konto wird gelöscht ...");
+  setStatus("Konto wird gelöscht …");
 
   const { error } = await supabase.rpc("delete_current_user_account", {
     p_confirmation: confirmation,
@@ -820,14 +848,14 @@ async function initKontoPage() {
   }
 
   if (!config.configured) {
-    setHeaderStatus("");
-    setStatus("Supabase ist noch nicht konfiguriert. Ergänze zuerst `supabase_url` und `supabase_anon_key` in Jekyll.");
+    console.warn("MatheChecks: supabase_url und supabase_anon_key fehlen in der Jekyll-Konfiguration.");
+    setStatus("Die Anmeldung ist gerade nicht verfügbar.", "error");
     return;
   }
 
   const supabase = await getSupabaseClient();
   if (!supabase) {
-    setStatus("Supabase-Client konnte nicht initialisiert werden.", "error");
+    setStatus("Die Anmeldung konnte nicht geladen werden. Lade die Seite neu oder versuch es später noch einmal.", "error");
     return;
   }
 
@@ -853,6 +881,8 @@ async function initKontoPage() {
       currentUser = session?.user || currentUser;
       renderProfile(currentUser);
       renderAuthUi(currentUser, recoveryMode);
+      /* Erst speichert initKontoPage die Bestätigung und leitet dann weiter; hier wäre das Speichern abgebrochen */
+      if (arrivedFromAuthRedirect && pendingConsent()) return;
       if (event === "SIGNED_IN" && arrivedFromAuthRedirect && !recoveryMode) {
         const hasDisplayName = Boolean(getEditableDisplayName(currentUser));
         setStatus(
@@ -882,7 +912,7 @@ async function initKontoPage() {
       renderProfile(currentUser);
       applyRecoveryMode(true);
       cleanupAuthUrl();
-      setStatus("Reset-Link erkannt. Vergib jetzt ein neues Passwort.", "neutral");
+      setStatus("Vergib jetzt ein neues Passwort.", "neutral");
       return;
     }
 
@@ -894,7 +924,7 @@ async function initKontoPage() {
   let emailLinkError = "";
   if (emailLinkToken) {
     cleanupAuthUrl();
-    setStatus("Link wird geprüft ...");
+    setStatus("Link wird geprüft …");
     const { error } = await supabase.auth.verifyOtp({
       token_hash: emailLinkToken.tokenHash,
       type: emailLinkToken.type,
@@ -909,6 +939,12 @@ async function initKontoPage() {
   const state = await getCurrentAuthState();
   currentUser = state.user || null;
   applyUiState(currentUser, recoveryMode);
+
+  if (state.user && arrivedFromAuthRedirect && !recoveryMode) {
+    await saveConsent(state.user, supabase);
+  } else {
+    forgetConsent(); // abgebrochene Anmeldung
+  }
 
   if (state.user && arrivedFromAuthRedirect && !recoveryMode && redirectAfterSuccessfulAuth({ fallbackPath: "/meine-checks/" })) {
     return;
@@ -928,7 +964,7 @@ async function initKontoPage() {
   } else if (state.user) {
     cleanupAuthUrl();
     if (recoveryMode) {
-      setStatus("Reset-Link erkannt. Vergib jetzt ein neues Passwort.", "neutral");
+      setStatus("Vergib jetzt ein neues Passwort.", "neutral");
     } else {
       setStatus("");
     }
@@ -986,7 +1022,7 @@ async function initKontoPage() {
     try {
       await handlePasswordResetRequest(event, supabase);
     } catch (error) {
-      setStatus(mapAuthError(error, "Reset-Link konnte nicht versendet werden."), "error");
+      setStatus(mapAuthError(error, "Der Link konnte nicht versendet werden."), "error");
     }
   });
 

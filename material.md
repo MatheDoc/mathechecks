@@ -5,7 +5,6 @@ description: "Alle Lernbereiche von MatheChecks: Analysis, Stochastik, Lineare A
 page_context: Lernbereiche
 nav: material
 body_class: page-material
-page_css: /spielhalle/spielhalle.css
 published: true
 permalink: /material.html
 ---

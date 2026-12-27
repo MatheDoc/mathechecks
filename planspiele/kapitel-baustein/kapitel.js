@@ -106,7 +106,7 @@ const Kapitel = (() => {
     const f = el('r-t'); f.focus(); f.select(); S.frisch = v;
   }
   function setzeWert(b) {
-    const v = +b.dataset.v, f = el(S.letzt) || el('r-t'); if (!f) return;
+    const v = +b.dataset.v, z = el(S.letzt), eigen = b.closest('.werk'), f = z && !(eigen && eigen.contains(z)) ? z : el('r-t'); if (!f) return;   /* nie in das Werkzeug, das es gerade berechnet hat */
     if (!/^r-/.test(f.id)) return setzeFeld(f, alsText(v, 2)); if (f.id === 'r-x') return setzeFeld(f, alsText(v, 10));
     const a = f.selectionStart, t = imTerm(v); setzeFeld(f, f.value.slice(0, a) + t + f.value.slice(f.selectionEnd), a + t.length);
   }
@@ -134,14 +134,22 @@ const Kapitel = (() => {
   function start(key, seed, wunsch = {}) {
     const d = lies(), s = k.logik.partie(key, seed || Math.floor(Math.random() * 2e9) + 1, wunsch, d.letzte || ''), eigen = k.neu ? k.neu(s) : {};
     merke({ ...d, letzte: Object.keys(k.logik.FAELLE).map(n => s[n]).join() });
-    S = { s, key, bisher: bestes(), F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], versuche: {}, blick: null, e: {}, offen: null, r: {}, merk: [], fn: null, frisch: null, letzt: '', maus: null, zeichne: null, ...eigen };
+    S = { s, key, bisher: bestes(), F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], versuche: {}, blick: null, e: {}, offen: null, r: {}, merk: [], fn: null, frisch: null, letzt: '', wahl: [], maus: null, zeichne: null, ...eigen };
   }
 
   /* ================= Fragen ================= */
   const einheit = q => q.feld != null ? q.feld : q.einheit;
-  const wertText = q => k.wertText ? k.wertText(q) : q.felder ? Kern.und(q.soll.map((x, i) => `${zahl(x)} ${q.felder[i]}`)) : zahl(liste(q.soll)[0]) + (einheit(q) ? NB + einheit(q) : '');
+  const wertText = q => q.antippen ? `{${liste(q.soll).join('; ')}}` : k.wertText ? k.wertText(q) : q.felder ? Kern.und(q.soll.map((x, i) => `${zahl(x)} ${q.felder[i]}`)) : zahl(liste(q.soll)[0]) + (einheit(q) ? NB + einheit(q) : '');
   const eingabe = (felder, eh) => !felder ? `<input type="text" class="gross" id="ein-0" aria-label="Deine Antwort" value="${esc(S.ein[0])}" autocomplete="off"><span class="hell">${eh}</span>`
     : `<div class="felder">${felder.map((n, i) => `<div><label for="ein-${i}">${n}</label><span class="f"><input type="text" class="gross" id="ein-${i}" value="${esc(S.ein[i])}" autocomplete="off">${eh ? `<span class="hell">${eh}</span>` : ''}</span></div>`).join('')}</div>`;
+  /* Antwort durch Antippen (q.antippen): Das Kapitel zeichnet links Kacheln mit kachel(nummer, inhalt, vorlesetext). Anklickbar sind sie nur, solange so eine Frage offen ist; die Auswahl liegt in S.wahl. */
+  const tippbar = () => { const q = frageJetzt(); return !!q && !!q.antippen && !S.log.some(v => v.nr === S.nr) && !!el('wahl'); };
+  const kachel = (n, inhalt, name, klasse = '') => `<button class="kachel ${klasse}" data-act="tippe" data-n="${n}" aria-label="${esc(name)}">${inhalt}</button>`;
+  function maleWahl() {
+    const an = tippbar(), q = frageJetzt(), zeig = !!q && !!q.antippen; app.querySelectorAll('.kachel').forEach(b => { const da = zeig && S.wahl.includes(+b.dataset.n); b.disabled = !an; b.classList.toggle('gewaehlt', da); if (zeig) b.setAttribute('aria-pressed', da); });
+    if (an) el('wahl').textContent = S.wahl.length ? [...S.wahl].sort((a, b) => a - b).join('; ') : 'noch nichts angetippt';
+  }
+  function tippe(b) { if (!tippbar()) return; const n = +b.dataset.n; S.wahl = S.wahl.includes(n) ? S.wahl.filter(x => x !== n) : [...S.wahl, n]; el('meldung').textContent = ''; maleWahl(); }
   /* Eine neue Lage kommt vor der Frage oder Entscheidung auf einem eigenen Bild: In der Mitte spricht immer nur eine Person. Danach steht sie links. */
   function meldung() {
     const { was } = akt(), m = !S.gelesen.includes(was) && k.meldung(was, S.s); if (!m) return false;
@@ -157,7 +165,7 @@ const Kapitel = (() => {
   function pfeile() {
     if (!k.blaettern) return ''; const L = karten(), i = S.blick == null ? L.length - 1 : S.blick; if (L.length < 2) return '';
     const knopf = (z, zeichen, wort) => `<button data-act="blaettere" data-z="${z}"${L[z] ? ` aria-label="${wort}: ${sprecher(L[z])}" title="${wort}: ${sprecher(L[z])}"` : ' style="visibility:hidden" tabindex="-1" aria-hidden="true"'}>${zeichen}</button>`;
-    return `<div class="blatt">${knopf(i - 1, '←', 'Karte davor')}${knopf(i + 1, '→', 'Karte danach')}</div>`;
+    return `<div class="blaettern">${knopf(i - 1, '←', 'Karte davor')}${knopf(i + 1, '→', 'Karte danach')}</div>`;
   }
   function rueckblick() {
     const { nr, m } = karten()[S.blick], q = m ? null : S.F[ABLAUF[nr].was], l = q && S.log.find(v => v.nr === nr), V = (S.versuche[nr] || []).slice(-3), kauf = l && l.wie === 'kauf';
@@ -166,7 +174,7 @@ const Kapitel = (() => {
   }
   function blaettere(b) {
     const z = +b.dataset.z, vor = z > (S.blick == null ? Infinity : S.blick); S.blick = z >= karten().length - 1 ? null : z; render(); if (S.blick == null) return;
-    const P = [...app.querySelectorAll('.blatt button')], f = P[vor ? 1 : 0]; (f.style.visibility ? P[vor ? 0 : 1] : f).focus({ preventScroll: true });
+    const P = [...app.querySelectorAll('.blaettern button')], f = P[vor ? 1 : 0]; (f.style.visibility ? P[vor ? 0 : 1] : f).focus({ preventScroll: true });
   }
   function frage() {
     if (meldung()) return;
@@ -175,12 +183,12 @@ const Kapitel = (() => {
     let unten;
     if (l) unten = l.wie === 'kauf' ? `<div class="kasten"><b class="t">Die ${B.wer} · ${pkt(l.punkte)} Punkte</b><p>${umbrechbar(q.weg)}</p><p style="margin-top:6px">Antwort: <b>${wertText(q)}</b></p></div>${wtr}`
       : `<div class="kasten richtig"><b class="t">Stimmt · ${pkt(l.punkte)} Punkte</b><b>${wertText(q)}</b><details style="margin-top:4px"><summary>Rechenweg ansehen</summary>${umbrechbar(q.weg)}</details></div>${wtr}`;
-    else unten = `<div class="row"${q.felder ? ' style="align-items:end"' : ''}>${eingabe(q.felder, q.felder ? '' : einheit(q))}<button class="btn" data-act="antwort">Antworten</button><span class="gain small"${q.felder ? ' style="padding-bottom:10px"' : ''}>+${wert}</span></div>
+    else unten = `<div class="row"${q.felder ? ' style="align-items:end"' : ''}>${q.antippen ? '<span class="wahl" id="wahl" role="status"></span>' : eingabe(q.felder, q.felder ? '' : einheit(q))}<button class="btn" data-act="antwort">Antworten</button><span class="gain small"${q.felder ? ' style="padding-bottom:10px"' : ''}>+${wert}</span></div>
       ${q.hinweis ? `<p class="small dim" style="margin-top:4px">${q.hinweis}</p>` : ''}<p class="meldung" id="meldung" role="status"></p>
       ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)}</b>${S.fehler}</div>` : ''}${tipp}
       <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">${B.wer} beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">${T.knopf}</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
     buero(`${rede(q.wer, q.frage, l ? l.wie === 'kauf' ? 'neutral' : 'erfreut' : S.fehler ? 'besorgt' : 'neutral')}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
-    el(l ? 'weiter' : 'ein-0').focus({ preventScroll: true }); S.letzt = '';
+    maleWahl(); (el(l ? 'weiter' : 'ein-0') || app.querySelector('[data-act=antwort]')).focus({ preventScroll: true }); S.letzt = '';
   }
   /* n Felder lesen. Ein leeres Feld oder ein Hinweis von pruefe (Text oder '') zählt nicht als Versuch. */
   function liesEingabe(n, pruefe, leer) {
@@ -188,14 +196,15 @@ const Kapitel = (() => {
     if (m) { el('meldung').textContent = m; return null; } return v;
   }
   function antworte() {
-    const q = frageJetzt(), v = liesEingabe(liste(q.soll).length, k.pruefeAntwort && (w => k.pruefeAntwort(q, w))); if (!v) return;
+    const q = frageJetzt(); if (q.antippen && !S.wahl.length) { el('meldung').textContent = `Tippe links die ${q.dinge[1]} an, die passen.`; return; }
+    const v = q.antippen ? [...S.wahl] : liesEingabe(liste(q.soll).length, k.pruefeAntwort && (w => k.pruefeAntwort(q, w))); if (!v) return;
     if (Kern.stimmt(q, v)) return loese(q, S.tipp ? 'tipp' : 'allein');
-    (S.versuche[S.nr] = S.versuche[S.nr] || []).push(q.felder ? q.felder.map((f, i) => `${f} ${kurz(v[i])}`).join(', ') : kurz(v[0]) + (einheit(q) ? NB + einheit(q) : ''));
-    S.falsch = v.length > 1 ? 'Noch nicht richtig' : `${S.ein[0].trim()} stimmt nicht`; S.fehler = k.logik.rueckmeldung(q, v); S.tipp = true; if (v.length < 2) S.ein = []; render();
+    (S.versuche[S.nr] = S.versuche[S.nr] || []).push(q.antippen ? `{${v.join('; ')}}` : q.felder ? q.felder.map((f, i) => `${f} ${kurz(v[i])}`).join(', ') : kurz(v[0]) + (einheit(q) ? NB + einheit(q) : ''));
+    S.falsch = v.length > 1 || q.antippen ? 'Noch nicht richtig' : `${S.ein[0].trim()} stimmt nicht`; S.fehler = k.logik.rueckmeldung(q, v); S.tipp = true; if (v.length < 2) S.ein = []; render();
   }
   function bucheFrage(q, wie) { buche({ wie, punkte: Kern.punkteFrage(q.wert, wie), was: q, art: 'frage' }); S.notiz.push(q); }
-  function loese(q, wie) { bucheFrage(q, wie); render(); }
-  function naechster() { S.nr++; S.ein = []; S.tipp = false; S.fehler = ''; }
+  function loese(q, wie) { if (q.antippen) S.wahl = [...liste(q.soll)]; bucheFrage(q, wie); render(); }
+  function naechster() { S.nr++; S.ein = []; S.wahl = []; S.tipp = false; S.fehler = ''; }
 
   /* ================= Entscheidungen, Läufe, Bericht ================= */
   function entscheidung() {
@@ -247,7 +256,7 @@ const Kapitel = (() => {
   const AKTION = {
     start: b => { start(b.dataset.k, +Q.get('seed') || 0, wunsch()); render(); }, heim: () => { S = null; render(); },
     ende: () => { if (S.fertig || confirm('Kapitel abbrechen? Dieser Durchgang zählt dann nicht.')) { S = null; render(); } },
-    gelesen: () => { S.gelesen.push(akt().was); render(); }, blaettere, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, merke: merkeErgebnis, wert: setzeWert, uebernimm, weiter: () => { naechster(); render(); },
+    gelesen: () => { S.gelesen.push(akt().was); render(); }, blaettere, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, merke: merkeErgebnis, wert: setzeWert, uebernimm, tippe, weiter: () => { naechster(); render(); },
   };
   app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const f = AKTION[b.dataset.act] || k.aktionen[b.dataset.act]; f(b); });
   app.addEventListener('input', e => { if (!S) return; const { id, value } = e.target; S.letzt = id; S.frisch = null; if (/^ein-/.test(id)) { S.ein[+id.slice(4)] = value; el('meldung').textContent = ''; maleUebern(); } else if (/^r-/.test(id)) { S.r[id.slice(2)] = value; rechner(); } });
@@ -278,5 +287,5 @@ const Kapitel = (() => {
     if (k.spiel.beiAenderung) k.spiel.beiAenderung(() => { if (malt && (!S || S.fertig)) render(); });
   }
 
-  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, kulisse, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, wertknopf, setzeFeld, kurz };
+  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, kulisse, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, wertknopf, setzeWert, kachel, setzeFeld, kurz };
 })();

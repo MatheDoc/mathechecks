@@ -1,0 +1,56 @@
+{% comment %}
+Kopf der Modulseiten: Weg zurück zur Übersicht und Check als Überschrift, rechts Vollbild, Stufe und Menü, darunter immer
+die Modulleiste: sechs Lernmodule, durch Striche getrennt Arbeitsblatt (nur in Lernbereichen mit Blättern) und Skript.
+Titel, Nummer und Ziele folgen dem gewählten Check
+(assets/js/modules/ui/check-liste.js); das Skript unten setzt sie schon beim Laden aus der Adresse.
+Der Kopf steht fest über Inhalt und Werkzeugen. Auf Handy, halbem Tablet und in sehr niedrigen Fenstern zieht mcKopf
+ihn in den Scrollbereich (.mitte) um, damit er beim Scrollen Platz macht. Stufe und Menü (.leiste__fuss aus leiste.html)
+stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
+{% endcomment %}
+{% assign kopf_lb = site.data.lernbereiche | where: "slug", page.lernbereich | first %}
+{% assign kopf_mt = site.data.moduletypen | where: "key", page.module_key | first %}
+{% assign kopf_base = '/lernbereiche/' | append: kopf_lb.gebiet | append: '/' | append: kopf_lb.slug | append: '/' %}
+<div class="kopf">
+<header class="modulkopf">
+    <div class="modulkopf__text">
+        <p class="modulkopf__pfad"><a href="{{ kopf_base | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>{{ kopf_lb.name }}</a><span id="modulCheck">{{ kopf_mt.name }}</span></p>
+        {% if page.module_key == 'arbeitsblatt' %}<p class="modulkopf__titel" id="modulTitel">{{ page.title }}</p>{% elsif page.module_key != 'skript' %}<h1 class="modulkopf__titel" id="modulTitel">{{ kopf_lb.name }}: {{ kopf_mt.name }}</h1>{% endif %}
+    </div>
+    <div class="modulkopf__rechts">
+        <button class="mehr__knopf" id="fullscreenEnterBtn" data-fullscreen-enter="true" type="button" aria-label="Vollbild: Leisten ausblenden" title="Vollbild"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+    </div>
+    <nav class="modulwahl" aria-label="Module">
+        {% for mt in site.data.moduletypen %}
+        {% if mt.key == 'arbeitsblatt' or mt.key == 'skript' %}<span class="modulwahl__strich" aria-hidden="true"></span>{% endif %}
+        {% if mt.key == 'arbeitsblatt' %}<a class="modulwahl__modul modulwahl__modul--ab" href="{% if page.module_key == mt.key %}{{ page.url | relative_url }}{% else %}{{ kopf_base | relative_url }}{% endif %}" data-ab-ziel="{{ '/arbeitsblaetter.json' | relative_url }}" title="Arbeitsblatt zum Check"{% if page.module_key == mt.key %} aria-current="page"{% else %} hidden{% endif %}>{% else %}<a class="modulwahl__modul" href="{{ kopf_base | append: mt.key | append: '.html' | relative_url }}" data-modul="{{ mt.key }}" title="{{ mt.name }}"{% if mt.key == page.module_key %} aria-current="page"{% endif %}>{% endif %}<i class="fa-solid {{ mt.fa_icon }}" aria-hidden="true"></i><span>{{ mt.name }}</span></a>
+        {% endfor %}
+    </nav>
+</header>
+</div>
+<script>
+    (function () {
+        var kopf = document.querySelector('.kopf'), mitscrollen = matchMedia('(max-width: 699.98px), (max-height: 519.98px)');
+        window.mcKopf = function () {
+            var mitte = document.querySelector('.mitte');
+            if (mitscrollen.matches) mitte.prepend(kopf); else mitte.before(kopf);
+            var oben = window.mcLeiste.form() === 'oben';
+            document.querySelector(oben ? '.leiste' : '.modulkopf__rechts').append(document.querySelector('.leiste__fuss'));
+        };
+        mitscrollen.addEventListener('change', window.mcKopf);
+        window.addEventListener('leiste:form', window.mcKopf);
+    })();
+    // Arbeitsblatt aus dem letzten Besuch bekannt: gleich zeigen, damit die Modulleiste nicht springt (check-liste.js)
+    try {
+        var blaetter = JSON.parse(localStorage.getItem('mathechecks-arbeitsblaetter') || '{}');
+        if (Array.from(document.querySelectorAll('.check-wahl')).some(function (w) { return blaetter[w.dataset.checkId]; })) document.querySelector('[data-ab-ziel]').hidden = false;
+    } catch (e) { /* dann erscheint es nach dem Laden */ }
+    (function () {
+        var nr = (location.hash.match(/^#check-(\d+)$/) || [])[1], id = (location.hash.match(/^#(?:test|recall|fy)-check-(.+)$/) || [])[1];
+        var wahl = document.querySelector(nr ? '.check-wahl[data-nummer="' + nr + '"]' : id ? '.check-wahl[data-check-id="' + id.replace(/[^\w-]/g, '') + '"]' : null);
+        var titel = document.getElementById('modulTitel');
+        if (!wahl || !titel) return;
+        wahl.setAttribute('aria-current', 'true');
+        titel.textContent = wahl.querySelector('span').textContent;
+        document.getElementById('modulCheck').textContent = 'Check ' + wahl.dataset.nummer;
+    })();
+</script>

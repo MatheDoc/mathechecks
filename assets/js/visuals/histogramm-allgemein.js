@@ -5,7 +5,7 @@
  * visualised with freely specified x and y values (not binomial).
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261223-tabellen";
+import { themeTextColor } from "./plotly-defaults.js?v=20261227-umbau";
 
 function inferBarWidth(x, explicitWidth) {
     if (explicitWidth != null) return Number(explicitWidth);
@@ -56,7 +56,7 @@ export function buildHistogrammAllgemeinFigure({
             title: "x",
             tickmode: "array",
             tickvals: numericX.map((value) => value + barWidth / 2),
-            ticktext: x.map((value) => String(value).replace(".", ",")),
+            ticktext: x.map((value) => String(value).replace(".", ",").replace("-", "\u2212")),
             type: "linear",
             range: [Math.min(...numericX), Math.max(...numericX) + barWidth],
             showgrid: false,

@@ -1,6 +1,7 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261223-komma";
-import { renderVisual } from "./task-visuals.js?v=20261223-tabellen";
-import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261227-umbau";
+import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261227-umbau";
+import { renderVisual } from "./task-visuals.js?v=20261227-umbau";
+import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261227-umbau";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 const TASK_UI_STATE_PREFIX = "task-ui-state-v1::";
@@ -153,20 +154,10 @@ function applyFieldUiState(field, state) {
 
 const AUGE_SVG = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5Z"/><circle cx="8" cy="8" r="2"/></svg>';
 
-function getSelect2Selection(control) {
-    return control?.matches?.("select")
-        ? control.closest(".answer-field-group")?.querySelector(".select2-container .select2-selection")
-        : null;
-}
-
 function setControlMark(control, mark) {
     if (!control) return;
-    const targets = [control, getSelect2Selection(control)].filter(Boolean);
-    targets.forEach((node) => {
-        node.classList.remove("is-correct", "is-incorrect");
-        if (mark === "correct") node.classList.add("is-correct");
-        if (mark === "incorrect") node.classList.add("is-incorrect");
-    });
+    control.classList.toggle("is-correct", mark === "correct");
+    control.classList.toggle("is-incorrect", mark === "incorrect");
 }
 
 // Vergleichswert eines Felds: Ein Feld zählt beim Prüfen nur dann einen Versuch, wenn er neu ist.
@@ -196,6 +187,7 @@ function lockControl(control) {
     }
     if (control instanceof HTMLSelectElement) {
         control.disabled = true;
+        zeigeAuswahl(control);
         return;
     }
     control.readOnly = true;
@@ -216,10 +208,19 @@ function solutionLabel(solution) {
 function showSolutionBadge(control, solution) {
     const group = control?.closest(".answer-field-group");
     if (!group || group.querySelector(":scope > .feld-loesung")) return;
+    // Offene Auswahl: die richtige Möglichkeit wird an ihrem Platz grün
+    if (istOffeneAuswahl(control)) {
+        zeigeAuswahl(control, { loesung: solution.text });
+        return;
+    }
     const badge = document.createElement("span");
-    badge.className = "feld-loesung";
     const label = solutionLabel(solution);
-    if (/[\\$]/.test(label)) {
+    badge.className = sichtlaenge(label) > 28 ? "feld-loesung feld-loesung--lang" : "feld-loesung";
+    // Auswahl: Text mit einzelnen Formeln, schon gesetzt
+    const text = textDerMoeglichkeit(control, solution.text);
+    if (text) {
+        badge.append(...text);
+    } else if (/[\\$]/.test(label)) {
         badge.textContent = `\\(${label.replace(/^\$+|\$+$/g, "")}\\)`;
         window.MathJax?.typesetPromise?.([badge]);
     } else {
@@ -238,11 +239,10 @@ function verbindeEingabeGruppe(field) {
     if (!haken) {
         const label = document.createElement("label");
         label.className = "answer-numopt-label eingabe-gruppe__none";
-        label.title = "keine Lösung";
         haken = document.createElement("input");
         haken.type = "checkbox";
         haken.className = "answer-numopt-none";
-        label.append(haken, " 🚫");
+        label.append(haken, "existiert nicht");
         gruppe.after(label);
         gruppe._gruppenNone = haken;
         // Neue Eingabe für alle Felder der Gruppe: Markierung zurücksetzen (onEdit über das input-Ereignis).
@@ -273,176 +273,6 @@ function wrapFieldControl(field, { interactive }) {
         group.appendChild(eye);
     }
     return group;
-}
-
-function renderSelect2OptionWithMath(data) {
-    if (!data) return "";
-
-    const encodedLatex = data.element?.getAttribute?.("data-latex") || "";
-    const latexSource = encodedLatex ? decodeURIComponent(encodedLatex) : String(data.text || "");
-
-    const span = document.createElement("span");
-    span.textContent = latexSource;
-
-    const queueTypeset = (retries = 12) => {
-        const mathJax = window.MathJax;
-        if (!mathJax || typeof mathJax.typesetPromise !== "function") {
-            if (retries <= 0) return;
-            setTimeout(() => queueTypeset(retries - 1), 80);
-            return;
-        }
-
-        if (!span.isConnected) {
-            if (retries <= 0) return;
-            requestAnimationFrame(() => queueTypeset(retries - 1));
-            return;
-        }
-
-        mathJax.typesetPromise([span]).catch(() => {
-            // Keep dropdown usable if a formula fails to parse.
-        });
-    };
-
-    requestAnimationFrame(() => queueTypeset());
-    return span;
-}
-
-function measureTextWidthPx(text, font) {
-    const span = document.createElement("span");
-    span.textContent = text;
-    span.style.position = "absolute";
-    span.style.visibility = "hidden";
-    span.style.whiteSpace = "nowrap";
-    span.style.pointerEvents = "none";
-    span.style.font = font || "inherit";
-    document.body.appendChild(span);
-    const width = span.getBoundingClientRect().width;
-    span.remove();
-    return width;
-}
-
-const ANSWER_FIELD_BASE_WIDTH_PX = 104;
-
-function getSelect2AvailableWidthPx(selectNode) {
-    const fieldGroup = selectNode?.closest?.(".answer-field-group");
-    if (!fieldGroup) return 260;
-
-    const answerPreview = fieldGroup.closest(".answer-preview");
-    const rowWidth = answerPreview?.clientWidth || 0;
-    if (rowWidth <= 0) return 260;
-
-    const groupRect = fieldGroup.getBoundingClientRect();
-    const previewRect = answerPreview.getBoundingClientRect();
-    const remaining = previewRect.right - groupRect.left - 30;
-    return Math.max(ANSWER_FIELD_BASE_WIDTH_PX, Math.min(rowWidth, remaining));
-}
-
-function computeSelect2DesiredWidthPx(selectNode) {
-    if (!selectNode) return ANSWER_FIELD_BASE_WIDTH_PX;
-
-    const selectionRendered = selectNode
-        .closest(".answer-field-group")
-        ?.querySelector(".select2-selection__rendered");
-    const fontSource = selectionRendered || selectNode;
-    const font = window.getComputedStyle(fontSource).font;
-
-    let maxOptionWidth = measureTextWidthPx("Antwort", font);
-    Array.from(selectNode.options || []).forEach((optionNode) => {
-        const text = String(optionNode.textContent || "").trim();
-        if (!text) return;
-        maxOptionWidth = Math.max(maxOptionWidth, measureTextWidthPx(text, font));
-    });
-
-    const contentWidth = maxOptionWidth + 50;
-    const availableWidth = getSelect2AvailableWidthPx(selectNode);
-    return Math.max(ANSWER_FIELD_BASE_WIDTH_PX, Math.min(contentWidth, availableWidth));
-}
-
-function measureRenderedDropdownWidthPx() {
-    const dropdownNode = document.querySelector(".select2-container--open .select2-dropdown.mc-select2-dropdown");
-    if (!dropdownNode) return 0;
-    return dropdownNode.scrollWidth || 0;
-}
-
-function applySelect2WidthPx(selectNode, widthPx) {
-    const fieldGroup = selectNode?.closest?.(".answer-field-group");
-    if (!fieldGroup) return;
-    fieldGroup.style.setProperty("--mc-select-width", `${Math.round(widthPx)}px`);
-}
-
-function initializeSelect2ForDropdowns(rootNode) {
-    if (!rootNode) return;
-
-    const $ = window.jQuery || window.$;
-    if (!$ || !$.fn || typeof $.fn.select2 !== "function") return;
-
-    const selects = Array.from(rootNode.querySelectorAll("select"));
-    selects.forEach((selectNode) => {
-        const answerFieldGroup = selectNode.closest(".answer-field-group");
-        if (answerFieldGroup) {
-            answerFieldGroup.classList.add("answer-field-group--select2");
-        }
-
-        // Start compact and grow to the required width after interaction.
-        applySelect2WidthPx(selectNode, ANSWER_FIELD_BASE_WIDTH_PX);
-
-        const $select = $(selectNode);
-        if ($select.data("select2")) {
-            $select.select2("destroy");
-        }
-
-        const $dropdownParent = $(document.body);
-
-        $select.select2({
-            placeholder: "Antwort",
-            minimumResultsForSearch: Infinity,
-            width: "100%",
-            dropdownAutoWidth: false,
-            dropdownCssClass: "mc-select2-dropdown",
-            selectionCssClass: "mc-select2-selection",
-            dropdownParent: $dropdownParent,
-            templateResult: renderSelect2OptionWithMath,
-            templateSelection: renderSelect2OptionWithMath,
-        });
-
-        if (selectNode.value) {
-            applySelect2WidthPx(selectNode, computeSelect2DesiredWidthPx(selectNode));
-        }
-
-        $select.off(".adaptiveWidth");
-        $select.on("select2:open.adaptiveWidth select2:select.adaptiveWidth", () => {
-            applySelect2WidthPx(selectNode, computeSelect2DesiredWidthPx(selectNode));
-        });
-
-        $select.off(".mathjax");
-        $select.on("select2:open.mathjax select2:select.mathjax select2:close.mathjax", () => {
-            const mathJax = window.MathJax;
-            if (!mathJax || typeof mathJax.typesetPromise !== "function") return;
-
-            const nodes = [];
-            const dropdownNode = document.querySelector(".select2-container--open .select2-results");
-            const selectionNode = $select
-                .next(".select2-container")
-                .find(".select2-selection__rendered")
-                .get(0);
-
-            if (dropdownNode) nodes.push(dropdownNode);
-            if (selectionNode) nodes.push(selectionNode);
-            if (nodes.length === 0) return;
-
-            mathJax.typesetPromise(nodes).then(() => {
-                const dropdownWidth = measureRenderedDropdownWidthPx();
-                if (dropdownWidth > 0) {
-                    const currentWidth = computeSelect2DesiredWidthPx(selectNode);
-                    if (dropdownWidth > currentWidth) {
-                        applySelect2WidthPx(selectNode, dropdownWidth);
-                    }
-                }
-            }).catch(() => {
-                // Ignore rendering errors in single options.
-            });
-        });
-    });
 }
 
 function createStructuredLine(lineClassName) {
@@ -499,6 +329,32 @@ function wrapInlineBreaksAsLines(container, lineClassName) {
     }
 }
 
+// Was vor einem Feld steht („x₁ =“, „Art:“, „x²+“), bleibt beim Umbruch bei seinem Feld. Ein führendes \quad
+// (Abstand zum Feld davor) wird zum Außenabstand, sonst rückte es am Zeilenanfang ein.
+const NAME_KURZ = 26;
+
+function bindeFeldnamen(root) {
+    root.querySelectorAll(".qa-list .answer-field-group").forEach((feld) => {
+        const zeile = feld.parentElement;
+        if (!zeile?.matches(".answer-preview, .answer-preview-line, .eingabe-gruppe")) return;
+        const davor = [];
+        for (let node = feld.previousSibling; node?.nodeType === Node.TEXT_NODE; node = node.previousSibling) davor.unshift(node);
+        const text = davor.map((node) => node.textContent).join("");
+        if (!text.trim()) return;
+        const ohneAbstand = text
+            .replace(/^\s*(?:\$\s*\\quad\s*\$|\\\(\s*\\quad\s*\\\))/, "")
+            .replace(/^(\s*(?:\$|\\\())\s*\\quad\s*/, "$1");
+        if (sichtlaenge(ohneAbstand) > NAME_KURZ) return;
+        const paar = document.createElement("span");
+        paar.className = ohneAbstand === text ? "feld-mit-name" : "feld-mit-name feld-mit-name--abstand";
+        const name = document.createElement("span");
+        name.textContent = ohneAbstand.trim();
+        davor.forEach((node) => node.remove());
+        feld.before(paar);
+        paar.append(name, feld);
+    });
+}
+
 function ensureEqualColumns(table) {
     if (!table) return;
 
@@ -545,10 +401,10 @@ function wrapTablesForHorizontalScroll(root) {
 
 // Eingaben in der Darstellung (task--felder): zweispaltig, solange neben der Darstellung (natürliche Breite
 // der Tabelle bzw. des Baums, unabhängig vom Layout) noch FRAGEN_MIN_BREITE für die Teilfragen bleibt;
-// sonst einspaltig (task--gestapelt). Maße der linken Spalte: task-render.css.
+// sonst einspaltig (task--gestapelt). Maße der Spalten: aufgabe.css.
 const FRAGEN_MIN_BREITE = 300;
-const SPALTEN_ABSTAND = 16;
-const DARSTELLUNG_POLSTER = 28;
+const SPALTEN_ABSTAND = 50;
+const DARSTELLUNG_POLSTER = 10;
 
 function beobachteDarstellungsbreite(wrapper, introColumn) {
     if (typeof ResizeObserver !== "function") return;
@@ -573,26 +429,51 @@ function beobachteDarstellungsbreite(wrapper, introColumn) {
     observer.observe(wrapper);
 }
 
+// Die linke Spalte bleibt beim Scrollen stehen (aufgabe.css). Ist sie höher als der sichtbare Bereich, scrollt sie
+// erst bis zu ihrem Ende mit, sonst wäre der untere Teil nicht zu sehen.
+// „$$ A = …, \quad B = … $$“ ist für MathJax eine einzige, nicht umbrechbare Formel. Einzeln gesetzt brechen die
+// Teile um, statt in schmalen Spalten abgeschnitten zu werden.
+export function alsFormelreihe(html) {
+    return html.replace(/\$\$([\s\S]*?)\$\$/g, (ganz, formel) => {
+        const teile = formel.split(/\\quad(?![a-zA-Z])/).map((teil) => teil.trim()).filter(Boolean);
+        const zahl = (teil, muster) => (teil.match(muster) || []).length;
+        const trennbar = teile.length > 1 && teile.every((teil) =>
+            zahl(teil, /\\begin\{/g) === zahl(teil, /\\end\{/g) && zahl(teil, /\{/g) === zahl(teil, /\}/g));
+        if (!trennbar) return ganz;
+        return `<span class="formelreihe">${teile.map((teil) => `<span>\\(\\displaystyle ${teil}\\)</span>`).join(" ")}</span>`;
+    });
+}
+
+export function haltDieLinkeSpalte(wrapper, introColumn) {
+    if (typeof ResizeObserver !== "function") return;
+    let warEingehaengt = false;
+    const observer = new ResizeObserver(() => {
+        if (!wrapper.isConnected) {
+            if (warEingehaengt) observer.disconnect();
+            return;
+        }
+        warEingehaengt = true;
+        const scroller = wrapper.closest("html.leiste-oben .mitte, .check-card__body");
+        if (!scroller) return;
+        observer.observe(scroller);
+        const luft = scroller.clientHeight - introColumn.offsetHeight - 20;
+        wrapper.style.setProperty("--haft-oben", `${Math.min(scroller.matches(".mitte") ? 20 : 0, luft)}px`);
+    });
+    observer.observe(wrapper);
+    observer.observe(introColumn);
+}
+
 export function renderTask(task, options = {}) {
     const {
-        index = 0,
         showSolution = false,
-        showTaskHeading = true,
         containerClass = "task",
-        headingPrefix = "Aufgabe",
         interaction = null,
     } = options;
 
     const interactionConfig = {
-        enableReload: false,
         enableSolutionToggle: true,
-        enableScriptInfoLink: false,
-        scriptInfoHref: "",
-        scriptInfoLabel: "Zur passenden Skript-Info",
-        reloadLabel: "Neue Aufgabe",
         statePersistenceKey: "",
         readPersistedState: true,
-        onReload: null,
         ...(interaction && typeof interaction === "object" ? interaction : {}),
     };
 
@@ -611,20 +492,15 @@ export function renderTask(task, options = {}) {
     const introColumn = document.createElement("div");
     introColumn.className = "task-intro-column";
 
-    if (showTaskHeading) {
-        const title = document.createElement("h2");
-        title.textContent = `${headingPrefix} ${index + 1}`;
-        wrapper.appendChild(title);
-    }
-
     const intro = document.createElement("div");
     intro.className = "intro";
-    intro.innerHTML = task?.einleitung ?? "";
+    intro.innerHTML = alsFormelreihe(task?.einleitung ?? "");
     introColumn.appendChild(intro);
 
     renderVisual(task, introColumn);
 
     wrapper.appendChild(introColumn);
+    haltDieLinkeSpalte(wrapper, introColumn);
 
     const fragen = Array.isArray(task?.fragen) ? task.fragen : [];
     const antworten = Array.isArray(task?.antworten) ? task.antworten : [];
@@ -646,10 +522,6 @@ export function renderTask(task, options = {}) {
 
     const qaList = document.createElement("ol");
     qaList.className = "qa-list";
-    qaList.style.margin = "0";
-    qaList.style.padding = "0";
-    qaList.style.paddingInline = "0";
-    qaList.style.paddingBlock = "0";
 
     const answerFields = [];
     const questionPreviews = [];
@@ -723,6 +595,11 @@ export function renderTask(task, options = {}) {
     let checkButton = null;
     let solutionButton = null;
 
+    const meldeStatus = (text, lage = "") => {
+        statusNode.textContent = text;
+        statusNode.dataset.lage = lage;
+    };
+
     const updateActionRow = () => {
         if (!actionRow) return;
         const fields = collectFieldStates();
@@ -732,10 +609,12 @@ export function renderTask(task, options = {}) {
         const done = total === 0 || correct + revealed >= total;
 
         checkButton.disabled = done;
-        if (solutionButton) solutionButton.style.visibility = done ? "hidden" : "visible";
+        if (solutionButton) solutionButton.hidden = done;
 
-        // Richtig und falsch zeigen die Felder selbst; der Status nennt nur, was man dort nicht sieht.
-        statusNode.textContent = total > 0 && done && globalSolutionsRevealed ? "Lösungen eingeblendet, nicht gewertet" : "";
+        if (!done || total === 0) meldeStatus("");
+        else if (globalSolutionsRevealed) meldeStatus("Lösungen eingeblendet, nicht gewertet");
+        else if (correct === total) meldeStatus("Alles richtig", "richtig");
+        else meldeStatus(`${correct} von ${total} richtig`);
     };
 
     const dispatchTaskProgress = () => {
@@ -864,6 +743,7 @@ export function renderTask(task, options = {}) {
     // ein stehengelassener falscher Wert kostet also nichts zusätzlich.
     function runTaskCheck() {
         stopActiveSpeechInput();
+        let neuGeprueft = 0;
         checkableQuestionIndexes.forEach((questionIndex) => {
             const state = getQuestionState(questionIndex);
             const result = evaluateAnswerFields(antworten[questionIndex], questionPreviews[questionIndex]);
@@ -873,6 +753,7 @@ export function renderTask(task, options = {}) {
                 const value = readPartValue(part.control);
                 if (field.attempts === 0 || field.lastValue !== value) {
                     field.attempts += 1;
+                    neuGeprueft += 1;
                     field.lastValue = value;
                     field.correct = part.isCorrect;
                 }
@@ -881,6 +762,11 @@ export function renderTask(task, options = {}) {
         });
         persistCurrentUiState();
         dispatchTaskProgress();
+        if (checkButton.disabled) return;
+        // Auf langen Aufgaben liegen die markierten Felder oft außerhalb des Bildschirms
+        const falsch = wrapper.querySelectorAll('[data-feld-zustand="falsch"]').length;
+        if (falsch > 0) meldeStatus(falsch === 1 ? "1 Feld stimmt noch nicht" : `${falsch} Felder stimmen noch nicht`, "falsch");
+        else meldeStatus(neuGeprueft > 0 ? "Bis hierhin richtig" : "Trag zuerst etwas ein", neuGeprueft > 0 ? "richtig" : "");
     }
 
     function revealField(questionIndex, partIndex) {
@@ -910,27 +796,27 @@ export function renderTask(task, options = {}) {
     if (interactiveMode) {
         // Prüfzeile: training.js setzt sie als Kartenfuß fest unter den scrollenden Kartenkörper.
         actionRow = document.createElement("div");
-        actionRow.className = "task-actions";
+        actionRow.className = "check-card__fuss";
 
         if (interactionConfig.enableSolutionToggle) {
             solutionButton = document.createElement("button");
             solutionButton.type = "button";
-            solutionButton.className = "task-actions__solution knopf knopf--still";
-            solutionButton.textContent = "Alle Lösungen zeigen";
+            solutionButton.className = "knopf knopf--still";
+            solutionButton.textContent = "Lösungen zeigen";
             solutionButton.title = "Blendet die Lösungen aller offenen Felder ein. Vor dem ersten Prüfen wird die Aufgabe nicht gewertet.";
             solutionButton.addEventListener("click", revealAllFields);
             actionRow.appendChild(solutionButton);
         }
 
         statusNode = document.createElement("span");
-        statusNode.className = "task-actions__status";
+        statusNode.className = "check-card__fuss-status";
         statusNode.setAttribute("role", "status");
         statusNode.setAttribute("aria-live", "polite");
         actionRow.appendChild(statusNode);
 
         checkButton = document.createElement("button");
         checkButton.type = "button";
-        checkButton.className = "task-actions__check knopf knopf--haupt";
+        checkButton.className = "knopf knopf--haupt";
         checkButton.textContent = "Prüfen";
         checkButton.addEventListener("click", runTaskCheck);
         actionRow.appendChild(checkButton);
@@ -954,49 +840,6 @@ export function renderTask(task, options = {}) {
         wrapper.addEventListener("input", onEdit);
         wrapper.addEventListener("change", onEdit);
 
-        const toolbar = document.createElement("header");
-        toolbar.className = "task-toolbar";
-
-        // Left side: stat chips (future use — e.g. attempt count, error rate)
-        const statsSlot = document.createElement("div");
-        statsSlot.className = "task-toolbar__stats";
-        toolbar.appendChild(statsSlot);
-
-        // Right side: action icon buttons
-        const actions = document.createElement("div");
-        actions.className = "task-toolbar__actions";
-
-        if (interactionConfig.enableReload) {
-            const reloadBtn = document.createElement("button");
-            reloadBtn.type = "button";
-            reloadBtn.className = "task-toolbar-btn";
-            reloadBtn.title = interactionConfig.reloadLabel;
-            reloadBtn.setAttribute("aria-label", interactionConfig.reloadLabel);
-            reloadBtn.innerHTML = '<i class="fa-solid fa-rotate-right" aria-hidden="true"></i>';
-            reloadBtn.addEventListener("click", () => {
-                if (typeof interactionConfig.onReload === "function") {
-                    interactionConfig.onReload();
-                    return;
-                }
-
-                wrapper.dispatchEvent(new CustomEvent("task:reload", { bubbles: true }));
-            });
-            actions.appendChild(reloadBtn);
-        }
-
-        if (interactionConfig.enableScriptInfoLink && interactionConfig.scriptInfoHref) {
-            const scriptInfoLink = document.createElement("a");
-            scriptInfoLink.className = "task-toolbar-btn task-toolbar-link";
-            scriptInfoLink.href = interactionConfig.scriptInfoHref;
-            scriptInfoLink.title = interactionConfig.scriptInfoLabel;
-            scriptInfoLink.setAttribute("aria-label", interactionConfig.scriptInfoLabel);
-            scriptInfoLink.innerHTML = '<i class="fa-solid fa-book-open" aria-hidden="true"></i>';
-            actions.appendChild(scriptInfoLink);
-        }
-
-        toolbar.appendChild(actions);
-        wrapper.insertBefore(toolbar, wrapper.firstChild);
-
         if (persistenceKey) {
             const persistedInputs = Array.isArray(persistedState?.inputs) ? persistedState.inputs : [];
             answerFields.forEach((field, fieldIndex) => applyFieldUiState(field, persistedInputs[fieldIndex]));
@@ -1004,10 +847,11 @@ export function renderTask(task, options = {}) {
     }
 
     wrapTablesForHorizontalScroll(wrapper);
-    initializeSelect2ForDropdowns(wrapper);
+    bindeFeldnamen(wrapper);
+    baueAuswahlen(wrapper);
 
     if (interactiveMode) {
-        // Nach Select2: Markierungen erreichen auch dessen Auswahlfeld.
+        // Nach dem Bau der Auswahlen: Sperre und Lösung erreichen auch deren Bedienung.
         syncAllFields();
         persistCurrentUiState();
         scheduleTaskProgress();

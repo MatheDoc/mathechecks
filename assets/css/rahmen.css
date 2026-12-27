@@ -1,0 +1,1363 @@
+/* ════════════════════════════════════════════════════════════
+   Rahmen aller Seiten: Leiste, Modulkopf, Werkzeugleiste und Lage der Werkzeug-Spalte
+   Markup: _includes/leiste.html, module/kopf.html, tool-rail.html, calculator.html
+   Verhalten: assets/js/rahmen.js, modules/ui/check-liste.js, modules/ui/tool-panel.js, calculator/dock.js
+
+   Eine feste Ordnung: Checks links, Module oben, Hilfen rechts, Menü oben rechts.
+   Ein Umbruch, an dem alles zusammen wechselt (Klasse leiste-oben am <html>):
+     ab 1000 px         Leiste links (Nummern, ab 1600 px ausgeschrieben), Werkzeuge rechts
+     darunter           Leiste oben, Werkzeuge unten; auch in sehr niedrigen Fenstern
+   Ein offenes Werkzeug steht neben dem Inhalt; unter 700 px kommt es von unten oder füllt die Fläche.
+   Die Form der Leiste (leiste-oben, -schmal, -breit am <html>) setzt das Skript in leiste.html.
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+    --seitenrand: 20px;
+    --calculator-dock-w: clamp(320px, 30vw, 480px);
+    --werkzeug-kopf-h: 52px;
+    --werkzeuge-w: 96px;
+    /* Höhe eines Werkzeugs, das schmal von unten hereinkommt: oben bleibt die Aufgabe sichtbar */
+    --blatt-h: min(54dvh, 480px);
+}
+
+html.leiste-oben {
+    --seitenrand: 12px;
+}
+
+body {
+    overflow: hidden;
+}
+
+.shell {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template:
+        "leiste kopf kopf kopf" auto
+        "leiste mitte spalte werk" minmax(0, 1fr) / auto minmax(0, 1fr) auto auto;
+    height: 100dvh;
+}
+
+/* Große Bildschirme: Kopf, Karte und Werkzeuge stehen als ein Block in der Mitte */
+html:not(.leiste-oben) .shell:has(> .kopf) {
+    grid-template:
+        "leiste . kopf kopf kopf ." auto
+        "leiste . mitte spalte werk ." minmax(0, 1fr) / auto minmax(0, 1fr) minmax(0, var(--w-work)) auto auto minmax(0, 1fr);
+}
+
+html.leiste-oben .shell {
+    grid-template:
+        "leiste leiste" auto
+        "kopf kopf" auto
+        "mitte spalte" minmax(0, 1fr)
+        "werk werk" auto / minmax(0, 1fr) auto;
+}
+
+/* Fläche mit dem Inhalt; hier scrollt die Seite */
+.mitte {
+    grid-area: mitte;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    container: mitte / inline-size;
+}
+
+.shell-main {
+    display: flex;
+    flex-direction: column;
+    padding: 0 clamp(12px, 2.2vw, 24px) 24px;
+}
+
+/* Die Übersicht steht im Layout der Module, hat aber denselben Rand wie die übrigen Seiten */
+body[data-module-key="uebersicht"] .mitte {
+    padding: 0 clamp(12px, 2.2vw, 24px) 24px;
+}
+
+body[data-module-key="uebersicht"] .mod-content {
+    padding-top: var(--page-pad-top);
+}
+
+.shell-inhalt {
+    flex: 1 0 auto;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    /* hier statt an .mitte: klebende Tabellenköpfe schließen so oben bündig ab */
+    padding-top: var(--page-pad-top);
+}
+
+body.page-home .shell-inhalt {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── Leiste ──────────────────────────────────────────────── */
+
+.leiste {
+    grid-area: leiste;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 268px;
+    min-height: 0;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    background: var(--leiste);
+    color: var(--leiste-text);
+}
+
+.leiste :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+
+.leiste__kopf {
+    display: grid;
+    gap: 6px;
+    flex: none;
+}
+
+.marke {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: var(--knopf-radius);
+    color: inherit;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-decoration: none;
+}
+
+.marke__logo {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    background: currentColor;
+    -webkit-mask: var(--logo-mask-url) center / contain no-repeat;
+    mask: var(--logo-mask-url) center / contain no-repeat;
+}
+
+.leiste__knopf,
+.weg {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    box-sizing: border-box;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: .94rem;
+    line-height: 1.3;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Knöpfe oben rechts: Vollbild, Stufe, Menü. Breit auf dem Seitengrund, schmal in der Leiste. */
+.mehr__knopf {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: var(--text);
+    font-size: 1.15rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.mehr__knopf::-webkit-details-marker {
+    display: none;
+}
+
+.mehr__knopf span {
+    display: none;
+}
+
+.mehr__knopf:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.leiste .mehr__knopf {
+    color: inherit;
+}
+
+.leiste i {
+    flex: none;
+    width: 18px;
+    color: var(--leiste-akzent);
+    text-align: center;
+}
+
+.leiste__inhalt {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--leiste-hoch) transparent;
+}
+
+.leiste ol,
+.leiste ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.leiste__titel {
+    margin: 0;
+    padding: 14px 12px 6px;
+    color: var(--leiste-dim);
+    font-size: .86rem;
+}
+
+.leiste__werkzeuge {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--leiste-hoch);
+}
+
+.check-wahl {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: var(--knopf-radius);
+    box-sizing: border-box;
+    color: inherit;
+    font-size: .9rem;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.check-wahl b {
+    color: var(--leiste-dim);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.leiste__fuss {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+
+.mehr,
+.xp-anzeige {
+    position: relative;
+}
+
+@media (hover: hover) {
+    .mehr__knopf:hover {
+        background: var(--accent-soft);
+    }
+
+    .leiste__knopf:hover,
+    .leiste .mehr__knopf:hover,
+    .weg:hover,
+    .check-wahl:hover {
+        background: var(--leiste-hoch);
+    }
+}
+
+.mehr[open] > .mehr__knopf {
+    background: var(--accent-soft);
+}
+
+.leiste .mehr[open] > .mehr__knopf {
+    background: var(--leiste-hoch);
+}
+
+.weg[aria-current],
+.check-wahl[aria-current] {
+    background: var(--leiste-wahl);
+    color: var(--leiste-wahl-text);
+    font-weight: 600;
+}
+
+.weg[aria-current] i,
+.check-wahl[aria-current] b {
+    color: inherit;
+}
+
+.check-wahl[aria-disabled] {
+    background: none;
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* Menüs klappen aus der Leiste heraus über den Inhalt */
+.leiste .menu i {
+    color: var(--text-dim);
+}
+
+.leiste .menu :focus-visible {
+    outline-color: var(--accent);
+}
+
+.mehr__menue {
+    right: 0;
+    width: 230px;
+}
+
+.mehr__menue .menu__item {
+    min-height: 44px;
+    font-size: .92rem;
+}
+
+.mehr__vollbild {
+    display: none;
+}
+
+/* Seiten ohne Checks haben links genug Platz für das Menü: dort nichts einzuklappen */
+html.leiste-breit body:not(:has(.modulkopf)) .leiste__knopf {
+    display: none;
+}
+
+/* Nur Nummern */
+html.leiste-schmal .leiste {
+    width: 72px;
+    padding-inline: 9px;
+}
+
+html.leiste-schmal :is(.marke__name, .check-wahl span) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+html.leiste-schmal .marke {
+    justify-content: center;
+    padding: 0;
+}
+
+html.leiste-schmal .leiste__knopf {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 0;
+    font-size: .78rem;
+}
+
+html.leiste-schmal .leiste__inhalt {
+    scrollbar-width: none;
+}
+
+html.leiste-schmal .check-wahl {
+    grid-template-columns: 1fr;
+    min-height: 42px;
+    padding: 0;
+    font-size: .98rem;
+}
+
+.leiste-tipp {
+    position: fixed;
+    z-index: 240;
+    max-width: 300px;
+    padding: 8px 13px;
+    border-radius: var(--knopf-radius);
+    background: var(--leiste);
+    color: var(--leiste-text);
+    font-size: .9rem;
+    line-height: 1.3;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
+    pointer-events: none;
+    translate: 0 -50%;
+    visibility: hidden;
+}
+
+.leiste-tipp.ist-an {
+    visibility: visible;
+}
+
+/* Oben: Marke, Stufe, Menü, Checks; die Liste klappt darunter auf */
+html.leiste-oben .leiste {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    padding: 6px max(8px, env(safe-area-inset-right)) 6px max(6px, env(safe-area-inset-left));
+}
+
+html.leiste-oben .leiste__kopf {
+    display: contents;
+}
+
+html.leiste-oben .marke {
+    margin-right: auto;
+}
+
+/* Reihenfolge oben rechts: Stufe, Checks, ganz außen das Menü */
+html.leiste-oben .leiste__fuss {
+    display: contents;
+}
+
+html.leiste-oben .leiste .mehr {
+    order: 4;
+}
+
+html.leiste-oben .leiste__knopf {
+    order: 3;
+    width: auto;
+    gap: 9px;
+    padding-inline: 14px;
+    border: 1.5px solid rgba(255, 255, 255, .28);
+    font-weight: 600;
+}
+
+html.leiste-auf .leiste__knopf,
+html.leiste-auf .leiste__knopf i {
+    background: var(--leiste-wahl);
+    color: var(--leiste-wahl-text);
+}
+
+html.leiste-oben .mehr__vollbild {
+    display: flex;
+}
+
+html.leiste-oben .leiste__inhalt {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 64px);
+    padding: 4px 12px 16px;
+    background: var(--leiste);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, .35);
+    visibility: hidden;
+}
+
+html.leiste-oben.leiste-auf .leiste__inhalt {
+    visibility: visible;
+}
+
+.leiste-schleier {
+    display: none;
+}
+
+html.leiste-auf .leiste-schleier {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 69;
+    background: rgba(0, 0, 0, .4);
+}
+
+@media (min-width: 560px) {
+    html.leiste-oben .check-liste {
+        columns: 2;
+        column-gap: 12px;
+    }
+
+    html.leiste-oben .check-liste li {
+        break-inside: avoid;
+    }
+}
+
+@media (max-width: 389px) {
+    html.leiste-oben .marke__name {
+        display: none;
+    }
+}
+
+/* ─── Modulkopf ───────────────────────────────────────────── */
+
+/* Fest über Inhalt und Werkzeugen; schmal oder sehr niedrig scrollt er in .mitte mit (module/kopf.html) */
+.kopf {
+    grid-area: kopf;
+    flex: none;
+    min-width: 0;
+    container: kopf / inline-size;
+}
+
+.modulkopf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    padding: 8px var(--seitenrand) 12px;
+}
+
+.modulkopf__text {
+    display: flex;
+    align-items: baseline;
+    gap: 4px 14px;
+    align-self: center;
+    min-width: 0;
+}
+
+.modulkopf__rechts {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+html.leiste-oben .modulkopf__rechts {
+    display: none;
+}
+
+.modulkopf__pfad {
+    flex: 0 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--text-dim);
+    font-size: .86rem;
+    white-space: nowrap;
+}
+
+.modulkopf__pfad a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 32px;
+    overflow: hidden;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+}
+
+.modulkopf__pfad a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.modulkopf__pfad i {
+    font-size: .75rem;
+}
+
+.modulkopf__pfad span {
+    flex: none;
+    padding-left: 10px;
+    border-left: 1px solid var(--field-border);
+    line-height: 1.2;
+}
+
+.modulkopf__titel {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.modulwahl {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: flex;
+    box-sizing: border-box;
+    max-width: 100%;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel-solid);
+}
+
+.modulwahl__modul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--knopf-radius);
+    box-sizing: border-box;
+    color: var(--text);
+    font-size: .88rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.modulwahl__modul[hidden] {
+    display: none;
+}
+
+/* Arbeitsblatt und Skript sind keine Übungsschritte */
+.modulwahl__strich {
+    flex: none;
+    width: 1px;
+    margin: 8px 5px;
+    background: var(--border);
+}
+
+.modulwahl__strich:has(+ [hidden]) {
+    display: none;
+}
+
+.modulwahl__modul:hover {
+    background: var(--accent-soft);
+}
+
+.modulwahl__modul[aria-current] {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+}
+
+.modulwahl__modul[aria-disabled] {
+    background: none;
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* Schmal: Titel unter dem Weg zurück, Module über die ganze Breite */
+html.leiste-oben .modulkopf {
+    padding-top: 6px;
+}
+
+html.leiste-oben .modulkopf__text {
+    display: block;
+}
+
+html.leiste-oben .modulkopf__titel {
+    margin-bottom: 4px;
+    font-size: 1.3rem;
+    white-space: normal;
+    text-wrap: balance;
+}
+
+html.leiste-oben .modulwahl {
+    justify-self: stretch;
+}
+
+html.leiste-oben .modulwahl__modul {
+    flex: 1 1 auto;
+    padding: 0 8px;
+}
+
+/* Kein Platz für alle Namen: nur das aktuelle Modul ausgeschrieben */
+@container kopf (max-width: 779.98px) {
+    html .modulwahl__modul:not([aria-current]) span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    html .modulwahl__modul i {
+        font-size: 1.08rem;
+    }
+
+    html.leiste-oben .modulwahl__modul {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0 2px;
+    }
+
+    html.leiste-oben .modulwahl__modul[aria-current] {
+        flex: 0 0 auto;
+        padding-inline: clamp(8px, 3cqw, 16px);
+    }
+}
+
+/* Handy: das Arbeitsblatt ist zum Drucken da */
+@container kopf (max-width: 479.98px) {
+    html .modulwahl {
+        gap: 0;
+        padding: 3px;
+    }
+
+    html .modulwahl__strich {
+        margin-inline: 1px;
+    }
+
+    /* mehr Platz zum Tippen auf die anderen */
+    html .modulwahl__modul[aria-current] i {
+        display: none;
+    }
+
+    html :is(.modulwahl__modul--ab, .modulwahl__strich:has(+ .modulwahl__modul--ab)):not([aria-current], :has(+ [aria-current])) {
+        display: none;
+    }
+}
+
+/* ─── Werkzeugleiste ──────────────────────────────────────── */
+
+/* Einzelne Knöpfe wie .knopf, ab der Oberkante der Karte. Sie werden flacher, wenn die Höhe knapp ist. */
+.tool-rail {
+    grid-area: werk;
+    z-index: 66;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: var(--werkzeuge-w);
+    min-height: 0;
+    padding: 0 var(--seitenrand) var(--seitenrand) 0;
+    box-sizing: border-box;
+}
+
+.tool-rail__group {
+    display: contents;
+}
+
+.tool-rail__sep {
+    flex: none;
+    height: 2px;
+}
+
+.tool-rail__btn,
+#pen-toolbar {
+    flex: 0 1 62px;
+    min-height: 40px;
+}
+
+.tool-rail__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-sizing: border-box;
+    background: var(--panel-solid);
+    box-shadow: 0 2px 0 var(--border);
+    color: var(--text);
+    font: 600 .75rem/1.2 var(--font-ui);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tool-rail__btn[hidden] {
+    display: none;
+}
+
+.tool-rail__btn > svg {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    color: var(--accent);
+}
+
+.tool-rail__btn > i {
+    color: var(--accent);
+    font-size: 1.1rem;
+    line-height: 21px;
+}
+
+@media (hover: hover) {
+    .tool-rail__btn:hover {
+        border-color: var(--accent);
+    }
+}
+
+.tool-rail__btn:active:not([aria-disabled="true"]) {
+    translate: 0 2px;
+    box-shadow: none;
+}
+
+.tool-rail__btn:is([aria-pressed="true"], [aria-current], .active) {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 2px 0 var(--accent-dark);
+    color: var(--on-accent);
+}
+
+.tool-rail__btn:is([aria-pressed="true"], [aria-current], .active) > :is(svg, i) {
+    color: inherit;
+}
+
+/* Gesperrt (aria-disabled, damit der Tooltip mit dem Grund erscheint) */
+.tool-rail__btn[aria-disabled="true"] {
+    border-color: var(--border);
+    background: none;
+    box-shadow: none;
+    color: var(--text-dim);
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.tool-rail__btn[aria-disabled="true"] > :is(svg, i) {
+    color: inherit;
+}
+
+body:not(.module-fullscreen) #fullscreenExitBtn {
+    display: none;
+}
+
+/* Beenden steht dort, wo eben noch „Vollbild“ stand */
+html:not(.leiste-oben) #fullscreenExitBtn {
+    order: -1;
+}
+
+#pen-toolbar {
+    position: relative;
+    display: grid;
+}
+
+/* Werkzeuge des Stifts: Kasten neben der Leiste, solange der Stift an ist */
+.pen-kasten {
+    display: none;
+    position: absolute;
+    right: calc(100% + 12px);
+    bottom: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 7px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-solid);
+    box-shadow: var(--dropdown-shadow);
+}
+
+body.pen-active .pen-kasten {
+    display: flex;
+}
+
+/* Leiste unten, sobald die Checks oben stehen */
+html.leiste-oben .tool-rail {
+    flex-direction: row;
+    justify-content: center;
+    gap: clamp(3px, 1vw, 8px);
+    width: auto;
+    padding: 7px 8px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+}
+
+html.leiste-oben :is(.tool-rail__btn, #pen-toolbar) {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 120px;
+    min-height: 50px;
+}
+
+html.leiste-oben .tool-rail__btn {
+    gap: 3px;
+    font-size: clamp(.68rem, 3vw, .77rem);
+}
+
+html.leiste-oben .tool-rail__sep {
+    display: none;
+}
+
+html.leiste-oben .pen-kasten {
+    right: 0;
+    bottom: calc(100% + 12px);
+    flex-flow: row wrap;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+}
+
+/* Handy quer: nur Symbole, damit Höhe für die Aufgabe bleibt */
+@media (max-height: 519.98px) {
+    html.leiste-oben .tool-rail {
+        padding-block: 4px 5px;
+    }
+
+    html.leiste-oben :is(.tool-rail__btn, #pen-toolbar) {
+        min-height: 40px;
+    }
+
+    .tool-rail__btn > span {
+        display: none;
+    }
+}
+
+@media (max-width: 699.98px) {
+    html.leiste-oben .shell {
+        grid-template:
+            "leiste" auto
+            "mitte" minmax(0, 1fr)
+            "werk" auto / minmax(0, 1fr);
+    }
+
+    .tool-rail__btn[data-tool="blatt"] {
+        display: none;
+    }
+}
+
+/* Handy: kein Stift (Finger scrollen), sonst wird die Leiste zu eng */
+@media (max-width: 479.98px) {
+    #pen-toolbar {
+        display: none;
+    }
+}
+
+/* Kopf aller Werkzeuge der Spalte, auch des Rechners (den gibt es auch auf Seiten ohne tool-rail.css) */
+.tool-ref__head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: var(--werkzeug-kopf-h);
+    padding: 0 6px 0 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tool-ref__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text);
+    font: 650 1.05rem/1.3 var(--font-ui);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tool-ref__close {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: var(--text-dim);
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .tool-ref__close:hover {
+        color: var(--accent);
+    }
+}
+
+.tool-ref__close:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.tool-ref__close svg {
+    width: 19px;
+    height: 19px;
+}
+
+.tool-ref__close[hidden] {
+    display: none;
+}
+
+/* ─── Lage der Werkzeug-Spalte (Rechner, Tipps, Beispiel …) ─ */
+
+.calculator-overlay {
+    display: none;
+    z-index: 65;
+    min-width: 0;
+    min-height: 0;
+}
+
+.calculator-overlay.open {
+    display: block;
+}
+
+.calculator-dock-resizer {
+    display: none;
+}
+
+@media (min-width: 700px) {
+    .calculator-overlay {
+        grid-area: spalte;
+        position: relative;
+        width: var(--calculator-dock-w);
+        padding: 12px var(--seitenrand) 12px 0;
+        box-sizing: border-box;
+    }
+
+    /* Unter dem Modulkopf beginnt und endet die Spalte mit der Karte daneben */
+    .kopf ~ .calculator-overlay {
+        padding-block: 0 var(--seitenrand);
+    }
+
+    body.module-fullscreen .calculator-overlay {
+        padding-top: var(--seitenrand);
+    }
+
+    /* Karte wie die Aufgabe daneben: Rechner, Notizen und Blatt so hoch wie sie, Nachschlagen so hoch wie der Inhalt */
+    .calculator-overlay > :is(.calculator-container, .tool-ref) {
+        position: relative;
+        max-height: 100%;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+
+    .calculator-overlay > .tool-ref {
+        overflow: hidden;
+    }
+
+    .calculator-overlay > .calculator-container,
+    .calculator-overlay > .tool-ref:has(.tool-notes, .tool-ref__blatt:not([hidden])) {
+        height: 100%;
+    }
+
+    .calculator-dock-resizer {
+        display: block;
+        position: absolute;
+        inset-block: 0;
+        left: -6px;
+        z-index: 2;
+        width: 12px;
+        cursor: col-resize;
+        touch-action: none;
+    }
+
+    .calculator-dock-resizer::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        left: 5px;
+        width: 2px;
+    }
+
+    .calculator-dock-resizer:is(:hover, :focus-visible)::after,
+    html.calculator-resizing .calculator-dock-resizer::after {
+        background: var(--accent);
+    }
+
+    .calculator-dock-resizer:focus-visible {
+        outline: none;
+    }
+}
+
+/* Handy und halbes Tablet: der Rechner braucht die ganze Fläche, Nachschlagen (Tipps, Beispiel …) kommt von unten
+   und lässt die Aufgabe darüber sichtbar; der Inhalt lässt sich bis dorthin hochscrollen */
+@media (max-width: 699.98px) {
+    .calculator-overlay {
+        grid-area: mitte;
+        position: relative;
+        width: 100%;
+    }
+
+    .calculator-overlay:has(> .tool-ref:not([hidden])) {
+        align-self: end;
+        height: var(--blatt-h);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 0 34px rgba(0, 0, 0, .28);
+    }
+
+    html:has(.calculator-overlay.open > .tool-ref:not([hidden])) .mitte {
+        padding-bottom: var(--blatt-h);
+    }
+}
+
+/* ─── Vollbild ────────────────────────────────────────────── */
+
+body.module-fullscreen :is(.leiste, .modulkopf) {
+    display: none;
+}
+
+html:not(.leiste-oben) body.module-fullscreen .tool-rail {
+    padding-top: var(--seitenrand);
+}
+
+body.module-fullscreen .mitte {
+    padding-top: var(--seitenrand);
+    box-sizing: border-box;
+}
+
+/* ─── Stufe und Erfahrungspunkte ──────────────────────────── */
+
+.xp-anzeige[hidden] {
+    display: none;
+}
+
+.xp-anzeige__summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    color: inherit;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: background 180ms ease;
+}
+
+.xp-anzeige__summary::-webkit-details-marker {
+    display: none;
+}
+
+.xp-anzeige__summary:hover,
+.xp-anzeige[open] .xp-anzeige__summary {
+    background: var(--accent-soft);
+}
+
+.leiste .xp-anzeige[open] .xp-anzeige__summary,
+.leiste .xp-anzeige__summary:hover {
+    background: var(--leiste-hoch);
+}
+
+.xp-anzeige__ring {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+}
+
+.xp-anzeige__ring svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.xp-anzeige__track,
+.xp-anzeige__progress {
+    fill: none;
+    stroke-width: 3.5;
+}
+
+.xp-anzeige__track {
+    stroke: var(--leiste-hoch);
+}
+
+.xp-anzeige__progress {
+    stroke: var(--leiste-akzent);
+    stroke-linecap: round;
+    stroke-dasharray: 0 100;
+    transition: stroke-dasharray 700ms ease;
+}
+
+/* Im Modulkopf auf hellem Grund */
+.modulkopf .xp-anzeige__track {
+    stroke: var(--border);
+}
+
+.modulkopf .xp-anzeige__progress {
+    stroke: var(--accent);
+}
+
+.xp-anzeige__level {
+    position: relative;
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.xp-anzeige.is-gaining .xp-anzeige__ring {
+    animation: xp-ring-pop 600ms ease;
+}
+
+.xp-anzeige.is-leveling .xp-anzeige__ring {
+    animation: xp-ring-level 1100ms ease;
+}
+
+@keyframes xp-ring-pop {
+    40% { transform: scale(1.18); }
+}
+
+@keyframes xp-ring-level {
+    0%, 100% { transform: scale(1); filter: none; }
+    30% { transform: scale(1.3); filter: drop-shadow(0 0 6px var(--amber)); }
+    60% { transform: scale(1.1); filter: drop-shadow(0 0 4px var(--amber)); }
+}
+
+.xp-anzeige-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 80;
+    width: min(300px, calc(100vw - 24px));
+    padding: 12px 14px;
+    background: var(--panel-solid);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-body);
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+/* Unten in der Leiste (Seiten ohne Modulkopf): nach oben */
+html:not(.leiste-oben) .leiste .xp-anzeige-popover {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 8px);
+    left: 0;
+}
+
+html.leiste-oben .xp-anzeige-popover {
+    position: fixed;
+    top: 60px;
+    right: 12px;
+    bottom: auto;
+    left: auto;
+}
+
+.xp-anzeige-popover__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--text);
+}
+
+.xp-anzeige-popover__head strong {
+    font-size: 1rem;
+}
+
+.xp-anzeige-popover__bar {
+    height: 6px;
+    margin: 8px 0 4px;
+    border-radius: 999px;
+    background: var(--surface-hi);
+    overflow: hidden;
+}
+
+.xp-anzeige-popover__bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+}
+
+.xp-anzeige-popover__hint {
+    margin: 0 0 10px;
+    color: var(--text-dim);
+}
+
+.xp-anzeige-popover__title {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 4px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.xp-anzeige-popover__title span {
+    font-weight: 500;
+    color: var(--text-dim);
+}
+
+.xp-anzeige-popover__rules {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.xp-anzeige-popover__rules li {
+    display: grid;
+    grid-template-columns: 1fr auto 3.5em;
+    gap: 8px;
+}
+
+.xp-anzeige-popover__own {
+    text-align: right;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.xp-anzeige-popover__note {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.76rem;
+}
+
+.xp-toast-stack {
+    position: fixed;
+    top: 58px;
+    right: 16px;
+    z-index: 200;
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    pointer-events: none;
+}
+
+.xp-toast-stack.is-anchored {
+    justify-items: center;
+    transform: translateX(-50%);
+}
+
+.xp-toast {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--panel-solid);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    animation: xp-toast 2000ms ease forwards;
+}
+
+.xp-toast strong {
+    font-size: 0.9rem;
+    color: var(--accent);
+}
+
+.xp-toast span {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+
+.xp-toast--level {
+    border-color: var(--amber);
+    animation-duration: 3600ms;
+}
+
+.xp-toast--level strong {
+    color: var(--amber);
+}
+
+@keyframes xp-toast {
+    0% { opacity: 0; transform: translateY(-6px) scale(0.85); }
+    15% { opacity: 1; transform: translateY(0) scale(1.08); }
+    25% { transform: scale(1); }
+    75% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xp-anzeige__progress {
+        transition: none;
+    }
+
+    .xp-anzeige.is-gaining .xp-anzeige__ring,
+    .xp-anzeige.is-leveling .xp-anzeige__ring,
+    .xp-toast {
+        animation: none;
+    }
+}

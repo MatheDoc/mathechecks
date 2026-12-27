@@ -1,0 +1,112 @@
+/* ═══ Feynman (modules/feynman.js) ═══
+   Behauptungen: eine Spalte (.lern-spalte). Lösungsweg: Aufgabe links, Erklärungen rechts wie im Training (aufgabe.css).
+   Teilfragen (.qa-item) und Schreibfeld: aufgabe.css und feld.css. Verdeckte Lösung (.bilanz__loesung): cards.css. */
+
+/* Kopf: Umschalter, daneben die Aufgabenwahl (nur Lösungsweg); auf schmaler Karte darunter */
+.umschalter + .aufgabenwahl {
+    margin-left: -4px;
+}
+
+@container mitte (max-width: 560px) {
+    .check-card--feynman > .check-card__header {
+        flex-wrap: wrap;
+        gap: 0 8px;
+    }
+
+    .umschalter + .aufgabenwahl {
+        order: 1;
+        flex: 1 0 100%;
+    }
+}
+
+@container mitte (max-width: 420px) {
+    .check-card--feynman .check-card__rate-badge::before {
+        content: none;
+    }
+
+    .umschalter > button {
+        padding-inline: 10px;
+    }
+}
+
+.fy-auftrag {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-wrap: balance;
+}
+
+.fy-behauptungen {
+    font-size: 1.03rem;
+    line-height: 1.6;
+}
+
+.fy-behauptungen > .fy-auftrag {
+    margin-bottom: 14px;
+}
+
+/* Der Auftrag gilt für beide Spalten */
+.check-card__runtime-task.fy-weg {
+    grid-template-rows: auto 1fr;
+    row-gap: 18px;
+}
+
+.fy-weg > .fy-auftrag {
+    grid-column: 1 / -1;
+}
+
+.fy-rueckmeldung {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+}
+
+.fy-rueckmeldung:not(:empty) {
+    margin-top: 10px;
+}
+
+.fy-rueckmeldung p {
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overflow-wrap: anywhere;
+}
+
+/* Der Knopf steht direkt unter dem Hinweis, der freie Platz für die Lösung darunter */
+.fy-rueckmeldung > .bilanz__loesung {
+    align-items: start;
+}
+
+.fy-rueckmeldung > .bilanz__loesung > .knopf {
+    margin-top: 2px;
+}
+
+.fy-rueckmeldung > .is-correct > b {
+    color: var(--green);
+}
+
+.fy-rueckmeldung > .is-partial > b {
+    color: var(--amber);
+}
+
+.fy-rueckmeldung > .is-incorrect > b {
+    color: var(--rose);
+}
+
+/* Seit der Bewertung weitergeschrieben */
+.fy-rueckmeldung[data-veraltet] > p,
+.fy-rueckmeldung[data-veraltet] > p > b {
+    color: var(--text-dim);
+}
+
+/* Sehr schmales Handy: beide Knöpfe teilen sich die Zeile, langer Text bricht im Knopf um */
+@media (max-width: 380px) {
+    .check-card--feynman > .check-card__fuss > .knopf {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: normal;
+        line-height: 1.2;
+    }
+}

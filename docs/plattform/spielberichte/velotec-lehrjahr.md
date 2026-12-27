@@ -1,5 +1,7 @@
 # Velotec führen · Kapitel Lehrjahr: offene Befunde
 
+**Betrifft die alte Fassung**, am 2026-12-26 durch `planspiele/velotec-1/lehrjahr/` ersetzt. Als Beispiel für einen Bericht aufgehoben.
+
 Stand 2026-12-21, erste Prüfung mit dem Skill `/spiel-pruefen` (zugleich dessen Erprobung). Geprüft: Blicktest an Zahlensatz 0, Durchspielen in der Rolle „schwach“ an Satz 3 und „rechner“ an Satz 5, Messung der drei Planbildschirme (1366 × 768), Balancing über alle acht Sätze. Kriterien: `docs/plattform/spiele-pruefen.md`.
 
 Gesamturteil: Das Kapitel ist rechnerisch in Ordnung (alle Berichte stimmen mit der Nachrechnung überein), ohne Skriptfehler spielbar, und die drei Quartale verlangen wirklich Verschiedenes. Die Schwächen lagen in der Klarheit; Auftrag, Ziel und Preislinie sind inzwischen umgesetzt (siehe „Behoben“), offen bleiben vor allem die Wertung in Quartal 3, der Bericht nach den Grenzkurven und die Wiederholung (Befunde 7 bis 9).

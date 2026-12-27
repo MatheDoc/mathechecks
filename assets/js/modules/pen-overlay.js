@@ -142,7 +142,6 @@ let activeTool  = 'laser'; // 'laser' | 'pen' | 'marker' | 'lasso' | 'eraser'
 let penColor    = '#3b82f6';
 let markerColor = '#ffe600';
 let drawing     = false;
-let _clipTop    = 0;       // Oberkante des Clip-Bereichs, pro redraw() berechnet
 let _capturedPid = /** @type {number|null} */ (null); // gefangener Pointer (Pen/Maus)
 let _activePid   = /** @type {number|null} */ (null); // Pointer des laufenden Strichs
 
@@ -283,7 +282,7 @@ function onAnyScroll() {
 // Zoom und Fenstergrößen-Änderung mit.
 // Seiteninhalt sowie in der Spalte das Beispiel, die Tipps und das Blatt (nicht Rechner, Notizen, KI-Auftrag).
 const ANCHOR_ROOT_SEL = '.mod-content, .shell-main, .tool-ref__body, .tool-ref__blatt';
-const NO_DRAW_SEL = '.check-jump-nav-wrap, .tool-notes, .tool-ki';
+const NO_DRAW_SEL = '.tool-notes, .tool-ki';
 
 /**
  * Findet das tiefste hit-testbare Inhaltselement an einer Viewport-Position.
@@ -354,18 +353,6 @@ function collectClipAncestors(el) {
   return list;
 }
 
-/** Oberkante des erlaubten Zeichenbereichs: unter den oberen Sticky-Leisten. */
-function contentClipTop() {
-  let top = 0;
-  for (const sel of ['.topbar', '.mod-tab-nav', '.check-jump-nav-wrap']) {
-    const el = document.querySelector(sel);
-    if (!el) continue;
-    const r = el.getBoundingClientRect();
-    if (r.height > 0 && r.bottom > top) top = r.bottom;
-  }
-  return top;
-}
-
 /** Sichtbares Clip-Rechteck eines Strichs (Schnitt aller Clip-Vorfahren). */
 function computeStrokeClip(s) {
   let left = 0, top = 0, right = viewW, bottom = viewH;
@@ -378,8 +365,6 @@ function computeStrokeClip(s) {
     if (r.right  < right)  right  = r.right;
     if (r.bottom < bottom) bottom = r.bottom;
   }
-  // Sticky-Leisten des Inhalts betreffen die Spalte nicht (dort clippt der Spaltenkörper)
-  if (s.surface !== 'spalte' && _clipTop > top) top = _clipTop;
   if (right <= left || bottom <= top) return null; // nichts sichtbar
   return { left, top, right, bottom };
 }
@@ -422,7 +407,6 @@ function pruneOrphanStrokes() {
 function redraw() {
   ctx.clearRect(0, 0, viewW, viewH);
   const spalteSichtbar = syncSpalte();
-  _clipTop = contentClipTop();
 
   for (let i = 0; i < strokes.length; i++) {
     const s = strokes[i];
@@ -712,7 +696,7 @@ function onDown(e) {
   // Der Stift wirkt nur auf dem Seiteninhalt: Werkzeugleiste, Spalte (Rechner, Tipps, Beispiel, Notizen)
   // und Kopfzeile bleiben im Stiftmodus normal bedienbar.
   if (!e.target?.closest?.(ANCHOR_ROOT_SEL)) return;
-  // Reiterleiste (Checks, Schritte im Player), Notizen und KI-Auftrag sind Bedienung, kein Inhalt
+  // Notizen und KI-Auftrag sind Bedienung, kein Inhalt
   if (e.target.closest(NO_DRAW_SEL)) return;
   e.preventDefault();
   suppressNextClick = true;

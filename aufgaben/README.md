@@ -26,7 +26,7 @@ aufgaben/
 │   └── finanzmathematik/   # Generatoren für Finanzmathematik (shared.py: Formeln/Formatierung, szenarien.py: 20 Textszenarien)
 ├── exports/
 │   └── json/               # Ausgabeverzeichnis (gebiet/lernbereich/sammlung.json)
-├── runtime/                # JS-Rendering für die Website (task-render.js, task-visuals.js)
+├── runtime/                # JS und CSS für die Website (task-render.js, task-visuals.js, auswahl.js; aufgabe.css, feld.css, baum.css)
 └── tools/
     └── validate_binomial_semantics.py
 ```

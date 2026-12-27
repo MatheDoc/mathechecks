@@ -110,3 +110,20 @@
     flex-wrap: nowrap;
     gap: 8px;
 }
+
+@media (max-width: 480px) {
+    .modul-abschluss > .check-card__fuss > .knopf {
+        flex: 0 1 auto;
+        min-width: 0;
+        padding-inline: 7px;
+        font-size: .88rem;
+    }
+
+    .modul-abschluss > .check-card__fuss > .check-card__fuss-status:empty {
+        display: none;
+    }
+
+    .modul-abschluss > .check-card__fuss > .knopf:first-child {
+        margin-right: auto;
+    }
+}

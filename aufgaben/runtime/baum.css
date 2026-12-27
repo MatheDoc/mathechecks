@@ -32,7 +32,7 @@
 .baum {
     /* Maße: Feldbreite und -höhe, Knotendurchmesser, Luft zwischen Feld und Ast bzw. Knoten */
     --f: var(--feld-breite, 106px);
-    --h: 42px;
+    --h: var(--feld-hoehe, 42px);
     --k: 32px;
     --g: 4px;
     --luft: 12px;

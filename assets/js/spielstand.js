@@ -6,7 +6,7 @@
      Spielstand.laeufe(format)                           alle Ergebnisse des Formats, älteste zuerst, sofort aus dem Browser
      Spielstand.beiAenderung(fn)                         fn läuft, wenn der Abgleich mit dem Konto den Stand geändert hat
      Spielstand.bereit(format)                           Promise: Abgleich für dieses Format ist durch
-   Ein Ergebnis ist { id, format, unit, checks, result, zeit }; format z. B. 'planspiel:bude' oder 'arcade:spurt'.
+   Ein Ergebnis ist { id, format, unit, checks, result, zeit }; format z. B. 'planspiel:bude-1' oder 'arcade:spurt'.
    Gespeichert werden nur Ergebnisse, nie Stände: Bestwert, gemeistert und Schlösser berechnet das Spiel daraus.
 
    Regel für Gäste und Angemeldete:

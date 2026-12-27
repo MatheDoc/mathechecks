@@ -6,7 +6,12 @@
  * optional points and optional shaded areas.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-tabellen";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261227-umbau";
+
+// Beschriftungen aus den Inhalten: Bindestrich vor einer Zahl als echtes Minuszeichen, „(-2 | 5)“ -> „(−2 | 5)“
+function mitMinus(text) {
+    return typeof text === "string" ? text.replace(/(^|[\s(|=])-(?=\d)/g, "$1\u2212") : text;
+}
 
 export function buildGraphFigure({
     funktionen,
@@ -51,7 +56,7 @@ export function buildGraphFigure({
             y: yWerte,
             type: "scatter",
             mode: "lines",
-            name: f.name,
+            name: mitMinus(f.name),
             text: f.beschreibung || "",
             hoverinfo: "name+x+y",
             ...(f.color || f.dash ? { line: { ...(f.color ? { color: f.color } : {}), ...(f.dash ? { dash: f.dash } : {}) } } : {}),
@@ -129,7 +134,7 @@ export function buildGraphFigure({
             mode: "markers", showlegend: false, type: "scatter",
             name: "Punkte",
             marker: { color: themeTextColor(), size: 8, symbol: "circle", line: { color: "white", width: 1 } },
-            text: punkte.map((p) => p.text),
+            text: punkte.map((p) => mitMinus(p.text)),
             hoverinfo: "text+x+y",
             cliponaxis: false,
         });

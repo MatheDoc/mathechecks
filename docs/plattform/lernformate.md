@@ -9,7 +9,7 @@ Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bish
 ## Ausgangslage
 
 - Die Inhalte sind reichhaltig und hochwertig: je Check Training (Aufgabensammlung), Test, Recall, Feynman, Beispiel und Tipps, oft auch Warm-Up und Video. Dazu kommt das Skript je Lernbereich.
-- Die Oberfläche ist nach Modultyp geordnet: Lernbereich wählen, dann Modul, dann Check in der Reiterleiste. Wer weiß, wo etwas liegt, findet es sofort, etwa die Lehrkraft für einen Link. Wer neu ist, findet keinen Weg hindurch.
+- Die Oberfläche ist nach Modultyp geordnet: Lernbereich wählen, dann Modul, dann Check in der Leiste. Wer weiß, wo etwas liegt, findet es sofort, etwa die Lehrkraft für einen Link. Wer neu ist, findet keinen Weg hindurch.
 - Der Feed ist die einzige geführte Lernarchitektur. Er braucht vorab eine Session und schickt neuen Stoff direkt ins Training: Video und Warm-Up gehören nicht zur Kette, sodass am ersten Tag mehrere Trainings ohne Erklärung hintereinander kommen können.
 - Wiederholung über die Session hinaus (Retention-Flashcards, „Auffrischen“) ist lerntheoretisch sinnvoll, kommt im Alltag aber kaum an. Flashcards werden insgesamt wenig genutzt.
 
@@ -156,14 +156,13 @@ Ersetzt das Abschluss-Popup (wirkte störend: milchiger Hintergrund, nur „OK�
 - **Ablauf:** Ist das Modul fertig, wird der Hauptknopf unten rechts zu „Zum Abschluss →“. Der Klick zeigt die Abschlussansicht in derselben Karte.
 - **Inhalt:** Ergebnis dieses Durchgangs; mit Konto die Modulquote mit Tendenz; „Wie geht es weiter?“ mit einer begründeten Empfehlung (Hauptknopf, höchstens eine Alternative); schlicht „Wiederholen“ und „Zur Übersicht“; „← Zurück“ zur Karte. Andere Module wählt man weiter über den Modulwähler der Kopfzeile.
 - **Ohne Konto:** nur das Ergebnis dieses Durchgangs, keine Tendenz. Recall und Feynman zeigen ohne KI-Auswertung die Lösungen zum Selbstvergleich und lassen sich dann abschließen.
-- **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
+- **Video:** keine Abschlussansicht; das Endbild zeigt nur „Nochmal“ (seit 2026-12-27 ohne Empfehlung, die Modulleiste genügt).
 - Empfehlungen bleiben **im selben Check**, außer beim Weitergehen zum nächsten Check (dort Einstieg über Video, sonst Warm-Up, sonst Training; nach dem letzten Check die Übersicht).
 
 **Empfehlungen** (erster Vorschlag, leicht anpassbar in `empfehlungFuer`; Grenzen 80 % und 50 %):
 
 | Modul | Ergebnis | Empfehlung | Alternative |
 |---|---|---|---|
-| Video | – | Warm-Up, ohne Warm-Up Training | – |
 | Warm-Up | ab 80 % | Training | – |
 | | unter 80 % | Training, mit Hinweis auf Tipps und Beispiel in der Werkzeugleiste | – |
 | Training | ab 80 %, nichts aufgedeckt | nächster Check (Test mit Abstand) | Noch eine Aufgabe |
@@ -237,8 +236,8 @@ Eine Klausur aus der Stoffauswahl, als PDF erzeugt, mit Musterlösung und Selbst
 Umgesetzt am 2026-12-20: `meine-checks/` (Seite `/meine-checks/`), im Menü und auf der Startseite anstelle des Dashboards verlinkt; nach dem Anmelden führt die Konto-Seite dorthin. Dashboard und Feed sind am 2026-12-21 vollständig abgebaut (Frontend und Datenbank, `supabase/migrations/20261221120000_feed_und_dashboard_entfernen.sql`).
 
 - **Daten:** allein aus der Datenbank, nichts im Browser. Die Auswahl ist die aktive Session des Kontos (`learning_sessions` mit Name und Zieldatum, `session_lernbereiche`, `session_check_exclusions`), gespeichert über `save_active_learning_session(p_name, p_target_date, p_lernbereiche, p_excluded_check_ids)`. Quoten je Modul aus denselben Abfragen wie die Übersicht, Streak aus `get_user_activity_overview`. Ohne Anmeldung nur die Einladung zum Anmelden; `?demo=1` zeigt Beispieldaten zum Prüfen des Layouts.
-- **Aufbau:** Begrüßung nach Tageszeit mit Datum und Streak (aus dem bisherigen Dashboard); Name der Auswahl mit Umfang und Termin, „Auswahl bearbeiten“; in einer Zeile die Formate über die Auswahl (Spielhalle mit der Auswahl als Stoff, geplant: Wo stehe ich?, Karteikarten, Probeklausur); Fortschrittsbalken über alle Module der Auswahl nach Bewertungsfarbe; dann die Checks je Lernbereich mit derselben Zeile und denselben Spalten wie die Übersicht.
-- **Teilen (2026-12-21):** „Link teilen“ neben „Auswahl bearbeiten“ kopiert `/meine-checks/?stoff=…&name=…&termin=…` (Stoff-Format der Spielhalle). Die Auswahl steckt ganz im Link, nichts in der Datenbank. Wer den Link öffnet, sieht die geteilte Auswahl auch ohne Konto mit allen Modulen und der Spielhalle; mit Konto „Als meine Auswahl übernehmen“ (ersetzt die bisherige), ohne Konto „Anmelden und übernehmen“ (Rücksprung auf den Link). Gedacht für Lehrkräfte, die ihrer Klasse den Stoff schicken.
+- **Aufbau:** Begrüßung nach Tageszeit mit Datum und Streak (aus dem bisherigen Dashboard); darunter eine Karte mit Name, Umfang und Termin der Auswahl und den Knöpfen „Spielhalle“ (Auswahl als Stoff), „Link teilen“ und „Bearbeiten“ (Fenster). Wo stehe ich?, Karteikarten und Probeklausur kommen dort dazu, sobald es sie gibt (bis 2026-12-27 standen sie als Kacheln „geplant“); Fortschrittsbalken über alle Module der Auswahl nach Bewertungsfarbe; dann die Checks je Lernbereich mit derselben Zeile und denselben Spalten wie die Übersicht.
+- **Teilen (2026-12-21):** „Link teilen“ neben „Bearbeiten“ kopiert `/meine-checks/?stoff=…&name=…&termin=…` (Stoff-Format der Spielhalle). Die Auswahl steckt ganz im Link, nichts in der Datenbank. Wer den Link öffnet, sieht die geteilte Auswahl auch ohne Konto mit allen Modulen und der Spielhalle; mit Konto „Als meine Auswahl übernehmen“ (ersetzt die bisherige), ohne Konto „Anmelden und übernehmen“ (Rücksprung auf den Link). Gedacht für Lehrkräfte, die ihrer Klasse den Stoff schicken.
 - **Quoten:** in Bewertungsfarbe (ab 80 % grün, ab 50 % orange, darunter rot), Module ohne Quote (Video, Skript, Arbeitsblatt) mit Strich; beides auch in der Übersicht.
 - **Entschieden (2026-12-20):** Die Seite gilt nur der Auswahl; eine kontoweite Statistik gehört nicht hierher (kein Filter Plattform/Auswahl). Keine Schwelle „sicher“ und keine Check-Quote (nie entschieden). „Wie geht es weiter?“ (Link oder Knopf im Kopf) ist vorerst draußen, als Idee für später vorgemerkt.
 

@@ -16,12 +16,14 @@
 <script src="../kapitel-baustein/spiel.js"></script>
 <script src="plan.js"></script>
 <script src="../deadstock-gemeinsam/bilder.js"></script>
+<script src="../deadstock-gemeinsam/bilder-flohmarkt.js"></script>
+<script src="../deadstock-gemeinsam/bilder-shop.js"></script>
 <script>
 'use strict';
 (() => {
   const { markt, shop, labor, karte, klebeband } = DeadBilder;
   SPIEL.startseite({
-    /* oben der Verkauf unter der Brücke, ab der zweiten Stufe der Shop im Handy, zuletzt das Prüfzentrum; dazwischen Klebeband */
+    /* oben der Verkauf auf dem Parkdeck, ab der zweiten Stufe der Shop im Handy, zuletzt das Prüfzentrum; dazwischen Klebeband */
     lang: true, kulisse(c, W, H, t, { boden, links, stufen }) {
       const y1 = Math.round(stufen[1].y - 16), y2 = Math.round(stufen[2].y - 16), teil = (von, bis, male, frei) => { c.save(); c.translate(0, von); c.beginPath(); c.rect(0, 0, W, bis - von); c.clip(); male(c, W, bis - von, t, { ...frei, y: frei.y - von }); c.restore(); };
       c.save(); c.beginPath(); c.rect(0, 0, W, y1); c.clip(); markt(c, W, y1, t, { G: Math.round(boden), x: Math.round(links + 20), frei: stufen[0].frei }); c.restore();

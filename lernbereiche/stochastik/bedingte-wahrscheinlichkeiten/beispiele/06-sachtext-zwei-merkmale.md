@@ -27,7 +27,7 @@ $$
 P(I\cap T)=P(I)\cdot P_I(T)=0{,}2\cdot 0{,}9=0{,}18.
 $$
 
-Die übrigen Felder ergeben sich über die Zeilen- und Spaltensummen, z. B. $P(I\cap\overline{T})=0{,}2-0{,}18=0{,}02$ und $P(T)=0{,}18+0{,}096=0{,}276$:
+Die übrigen Felder ergeben sich über die Zeilen- und Spaltensummen, z. B. $P(I\cap\overline{T})=0{,}2-0{,}18=0{,}02$ und $P(T)=0{,}18+0{,}096=0{,}276$:
 
 |                | $I$      | $\overline{I}$ | $\Sigma$  |
 | -------------- | -------- | -------------- | --------- |

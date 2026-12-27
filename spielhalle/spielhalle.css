@@ -1,44 +1,19 @@
 /* Spielhalle: Einstieg der Arcade-Spiele (spielhalle/index.html). Graustufen wie die übrige Plattform;
    Farbe tragen nur die Vorschaubilder der Spiele, in deren eigener Optik. */
 
-.spielhalle {
-    width: min(100%, 960px);
-    margin: 0 auto;
-    padding: var(--page-pad-top) var(--page-pad-inline) 0;
+.seitenkopf .sh-kopf__stoff {
+    margin-top: 6px;
+    color: var(--text-body);
 }
 
-.sh-kopf h1 {
-    margin: 8px 0 6px;
-    font-size: clamp(1.6rem, 3vw, 2.1rem);
-    color: var(--text);
-}
-
-.sh-kopf p {
-    margin: 0;
-    color: var(--text-dim);
-}
-
-.sh-block {
+.sh-block + .sh-block {
     margin-top: 28px;
-}
-
-.sh-block__kopf {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.sh-block__titel {
-    margin: 0 0 12px;
-    font-size: 1.15rem;
-    color: var(--text);
 }
 
 /* ── Spiele ── */
 .sh-spiele {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(230px, 30%)), 1fr));
     gap: 14px;
 }
 
@@ -49,27 +24,22 @@
     padding: 0 0 14px;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: var(--r);
-    background: var(--surface);
+    border-radius: 12px;
+    background: var(--panel-solid);
     color: var(--text-body);
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    transition: border-color 150ms ease;
 }
 
 .sh-spiel:hover {
-    border-color: color-mix(in srgb, var(--text) 35%, transparent);
+    border-color: var(--accent);
 }
 
 .sh-spiel:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-}
-
-.sh-spiel[aria-checked="true"] {
-    border-color: var(--text);
-    box-shadow: 0 0 0 1px var(--text);
 }
 
 .sh-spiel__bild {
@@ -103,6 +73,14 @@
     color: var(--text-dim);
 }
 
+/* Planspiele: abgeschlossene Kapitel */
+.sh-spiel__stand {
+    padding: 0 14px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--green);
+}
+
 /* ── Stoff ── */
 .sh-gebiet + .sh-gebiet {
     margin-top: 22px;
@@ -113,10 +91,8 @@
     align-items: center;
     gap: 8px;
     margin: 0 0 4px;
-    font-size: .8rem;
+    font-size: .92rem;
     font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: uppercase;
     color: var(--text-dim);
 }
 
@@ -128,7 +104,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 2px;
+    min-height: 44px;
+    padding: 4px 2px;
     list-style: none;
     cursor: pointer;
     color: var(--text-body);
@@ -162,16 +139,24 @@
 
 /* Haken für den ganzen Lernbereich: leer, teilweise (Strich), alle (Haken) */
 .sh-haken {
+    position: relative;
     flex: none;
     display: inline-grid;
     place-items: center;
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     border: 1.5px solid color-mix(in srgb, var(--text) 45%, transparent);
     border-radius: 5px;
     font-size: .7rem;
     color: transparent;
     cursor: pointer;
+}
+
+/* Tippfläche größer als das Kästchen */
+.sh-haken::before {
+    content: "";
+    position: absolute;
+    inset: -11px;
 }
 
 .sh-haken:focus-visible {
@@ -180,13 +165,13 @@
 }
 
 .sh-haken[aria-checked="true"] {
-    border-color: var(--text);
-    background: var(--text);
-    color: var(--bg);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
 }
 
 .sh-haken[aria-checked="mixed"] {
-    border-color: var(--text);
+    border-color: var(--accent);
 }
 
 .sh-haken[aria-checked="mixed"] i {
@@ -198,7 +183,7 @@
     width: 10px;
     height: 2px;
     border-radius: 1px;
-    background: var(--text);
+    background: var(--accent);
 }
 
 .sh-checks {
@@ -210,21 +195,23 @@
 
 .sh-check {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: 6px;
+    min-height: 40px;
     padding: 5px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
+    border: 1px solid var(--field-border);
+    border-radius: var(--knopf-radius);
+    text-align: left;
     background: transparent;
-    color: var(--text-dim);
+    color: var(--text-body);
     font: inherit;
-    font-size: .85rem;
+    font-size: .9rem;
     cursor: pointer;
     transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .sh-check:hover {
-    background: var(--surface-hi);
+    border-color: var(--accent);
 }
 
 .sh-check:focus-visible {
@@ -233,8 +220,8 @@
 }
 
 .sh-check[aria-pressed="true"] {
-    border-color: var(--text);
-    background: var(--surface-hi);
+    border-color: var(--accent);
+    background: var(--accent-soft);
     color: var(--text);
 }
 
@@ -243,44 +230,205 @@
     font-weight: 600;
 }
 
-/* ── Leiste unten ── */
-.sh-los {
+/* ── Fenster zum Spiel: Bild, kurze Info, unten immer „Spielen“ (fenster.js) ── */
+.sh-fenster {
+    --bild-hoehe: 150px;
+    --oben: max(16px, 6dvh);
+    width: min(640px, 100vw - 32px);
+    max-width: none;
+    max-height: min(780px, 100dvh - var(--oben) - 16px);
+    /* Oben verankert: Klappt der Stoff auf, wächst das Fenster nach unten und „Fertig“ steht, wo „Ändern“ war */
+    margin: var(--oben) auto auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-solid);
+    color: var(--text-body);
+}
+
+.sh-fenster[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.sh-fenster::backdrop {
+    background: rgba(10, 10, 24, .6);
+}
+
+.sh-fenster__inhalt {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 24px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    outline: none;
+}
+
+.sh-fenster__inhalt p {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+/* Beim Scrollen bleibt ein Streifen des Bilds stehen, darauf liegt das ✕ */
+.sh-fenster__bild {
     position: sticky;
-    bottom: 0;
+    top: calc(64px - var(--bild-hoehe));
+    z-index: 1;
+    height: var(--bild-hoehe);
+    margin: 0 -24px 18px;
+}
+
+.sh-fenster__bild svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.sh-fenster__titel {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+    color: var(--text);
+}
+
+.sh-fenster__inhalt .sh-fenster__merkmal {
+    font-size: .88rem;
+    color: var(--text-dim);
+}
+
+.sh-fenster__zu {
+    position: absolute;
     z-index: 2;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: var(--knopf-radius);
+    background: rgba(10, 10, 24, .72);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.sh-fenster__zu:hover {
+    background: rgb(10, 10, 24);
+}
+
+.sh-fenster__zu:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.sh-fenster__fuss {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-top: 24px;
-    padding: 14px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+    flex: none;
+    padding: 12px 24px calc(15px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--border);
-    background: var(--bg);
 }
 
-.sh-los__text {
+.sh-fenster__status {
     margin: 0;
     font-size: .92rem;
-    color: var(--text-body);
 }
 
-.sh-los .knopf {
+.sh-fenster__fuss .knopf {
+    flex: none;
+    min-width: 132px;
+    margin-left: auto;
+}
+
+/* Stoff im Fenster: gewählter Stoff als Satz, die Liste erst auf „Ändern“. Die Zeile bleibt beim Scrollen unter dem
+   Bildstreifen stehen, damit „Fertig“ (Liste zuklappen) erreichbar ist. */
+.sh-stoff {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    position: sticky;
+    top: 64px;
+    z-index: 1;
+    min-height: 48px;
+    margin-top: 18px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    background: var(--panel-solid);
+}
+
+.sh-stoff .sh-stoff__text {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+#shAendern {
     min-width: 96px;
 }
 
-/* Schmal: Kacheln als Zeilen, Bild links */
+.sh-stoff__text strong {
+    display: block;
+    color: var(--text);
+}
+
+#shAuswahl {
+    margin-top: 6px;
+}
+
 @media (max-width: 600px) {
+    .sh-fenster {
+        --bild-hoehe: 120px;
+        width: 100vw;
+        max-height: calc(100dvh - 24px);
+        margin: auto 0 0;
+        border-width: 1px 0 0;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .sh-fenster__inhalt {
+        padding: 0 16px 16px;
+    }
+
+    .sh-fenster__bild {
+        margin: 0 -16px 14px;
+    }
+
+    .sh-fenster__fuss {
+        padding-inline: 16px;
+    }
+
+    .sh-checks {
+        padding-left: 0;
+    }
+}
+
+/* Niedriger Bildschirm (Handy quer): Platz für die Info statt fürs Bild */
+@media (max-height: 520px) {
+    .sh-fenster {
+        --bild-hoehe: 64px;
+    }
+
+    .sh-stoff {
+        position: static;
+    }
+}
+
+/* Eine Spalte: Kacheln als Zeilen, Bild links */
+@container mitte (max-width: 520px) {
     .sh-spiel {
         display: grid;
         grid-template-columns: 112px 1fr;
-        grid-template-rows: auto auto auto;
-        column-gap: 12px;
-        row-gap: 2px;
+        grid-template-rows: auto auto 1fr auto;
+        gap: 2px 12px;
         padding: 0 12px 0 0;
     }
 
     .sh-spiel__bild {
-        grid-row: 1 / 4;
+        grid-row: 1 / 5;
         width: 112px;
         height: 100%;
         min-height: 96px;
@@ -301,7 +449,8 @@
         padding: 2px 0 10px;
     }
 
-    .sh-checks {
-        padding-left: 0;
+    .sh-spiel__stand {
+        grid-column: 2;
+        padding: 0 0 10px;
     }
 }

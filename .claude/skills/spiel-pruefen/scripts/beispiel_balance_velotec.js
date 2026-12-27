@@ -1,7 +1,9 @@
 /* Vorlage für Abschnitt 4 des Skills spiel-pruefen: Balancing eines Kapitels über alle Zahlensätze, hier Velotec, Kapitel Lehrjahr.
-   Aufruf aus dem Repo-Wurzelverzeichnis: deno run --allow-read .claude/skills/spiel-pruefen/scripts/beispiel_balance_velotec.js
+   Das Beispiel rechnet mit der alten Fassung, die nur noch in der Git-Historie liegt. Zum Ausführen zuerst: git show ed3a3922:planspiele/velotec/index.html > <ordner>/velotec-alt.html
+   Aufruf aus dem Repo-Wurzelverzeichnis: deno run --allow-read .claude/skills/spiel-pruefen/scripts/beispiel_balance_velotec.js <ordner>/velotec-alt.html
+   Kapitel auf dem Baustein messen dasselbe in ihrer pruefe_logik.js („Punkte ohne Verständnis“), etwa planspiele/velotec-2/rohstoffpoker/.
    Je Entscheidung: beste Menge, Meisterungsfenster, Ergebnis naheliegender Strategien ohne Rechnung (gemeistert ja/nein, Gewinn), Toleranzen der Kalkulation. */
-const html = await Deno.readTextFile('planspiele/velotec/index.html');
+const html = await Deno.readTextFile(Deno.args[0]);
 const js = html.slice(html.indexOf("'use strict';"), html.lastIndexOf('</script>'));
 const V = new Function('module', js + '\nreturn module.exports;')({ exports: {} });
 const r2 = v => v.toFixed(2).padStart(7);

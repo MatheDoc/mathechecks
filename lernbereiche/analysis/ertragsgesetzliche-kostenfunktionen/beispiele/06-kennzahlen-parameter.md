@@ -6,7 +6,7 @@ Die Kosten eines Unternehmens werden durch die ertragsgesetzliche Kostenfunktion
 
 - Funktionen aufstellen
 
-    Mit dem Parameter $a$ wird gerechnet wie mit einer Zahl, abgeleitet wird nach $x$. Die Fixkosten betragen 128 GE, die variablen Kosten sind $K_{v,a}(x)=x^3-ax^2+75x$.
+    Mit dem Parameter $a$ wird gerechnet wie mit einer Zahl, abgeleitet wird nach $x$. Die Fixkosten betragen 128 GE, die variablen Kosten sind $K_{v,a}(x)=x^3-ax^2+75x$.
 
     $$
     \begin{align*}

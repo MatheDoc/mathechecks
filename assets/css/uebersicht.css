@@ -1,53 +1,61 @@
-/* ═══ Übersicht eines Lernbereichs (_includes/module/uebersicht-content.html) ═══
-   Checks als Zeilen, Module in festen Spalten (Raster). Gäste und Angemeldete sehen
-   dasselbe Raster; die Quotenzeile unter dem Icon ist immer reserviert (kein Springen). */
+/* ═══ Übersicht eines Lernbereichs (_includes/module/uebersicht-content.html) und Meine Checks ═══
+   Checks als Zeilen, Module in festen Spalten (Raster), auf einer weißen Karte wie in den Modulen.
+   Gäste und Angemeldete sehen dasselbe Raster; die Quotenzeile unter dem Icon ist immer reserviert (kein Springen).
+   Breite und Seitenkopf: seite.css. */
 
 .ub {
-    --ub-zelle: 72px;
-    --ub-info: minmax(0, 1fr);
-    max-width: 1040px;
-    margin: 0 auto;
+    --ub-zelle: 73px;
+    --karte-rand: 22px;
     /* Umbrüche richten sich nach der Breite der Übersicht, nicht des Fensters:
-       mit offenem Rechner oder Werkzeugbereich bleibt weniger Platz */
+       mit offenem Rechner bleibt weniger Platz */
     container: ub / inline-size;
-    padding: 28px var(--page-pad-inline) 64px;
-    color: var(--text-body);
+}
+
+/* Neben acht Modulspalten braucht der Text mehr Breite als auf den übrigen Seiten */
+.seite.ub {
+    width: min(100%, 1140px);
 }
 
 /* ── Kopf ───────────────────────────────────────────── */
 
-.ub-kopf {
-    margin-bottom: 36px;
-}
-
-.ub-kopf__gebiet {
-    margin: 0 0 6px;
-    color: var(--text-dim);
-    font-size: .8rem;
+.seitenkopf .ub-kopf__gebiet {
+    margin: 0 0 4px;
+    font-size: .92rem;
     font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
 }
 
-.ub-kopf__titel {
-    margin: 0 0 12px;
-    color: var(--text);
-    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
-    font-weight: 800;
-    line-height: 1.15;
+.ub-kopf__intro {
+    margin-top: 10px;
 }
 
-.ub-kopf__intro p {
-    margin: 0 0 10px;
-    font-size: 1rem;
-    line-height: 1.6;
+.seitenkopf .ub-kopf__intro p {
+    max-width: none;
+    margin: 0 0 8px;
+    color: var(--text-body);
+    line-height: 1.55;
 }
 
-.ub-kopf__vk {
-    margin: 0 0 18px;
-    color: var(--text-dim);
-    font-size: .9rem;
-    line-height: 1.6;
+.ub-kopf__mehr {
+    display: none;
+    min-height: 40px;
+    margin: -6px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ub-kopf__mehr:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.seitenkopf .ub-kopf__vk {
+    max-width: none;
+    font-size: .92rem;
 }
 
 .ub-kopf__vk span {
@@ -69,32 +77,42 @@
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     gap: 10px;
+    margin-top: 16px;
 }
 
-
 /* ── Checks ─────────────────────────────────────────── */
+
+.ub-checks {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-solid);
+}
 
 .ub-checks__kopf,
 .ub-check {
     display: grid;
-    grid-template-columns: var(--ub-info) calc(var(--ub-cols) * var(--ub-zelle));
+    grid-template-columns: minmax(0, 1fr) calc(var(--ub-cols) * var(--ub-zelle));
     column-gap: 20px;
-    align-items: end;
+    align-items: center;
+    padding: 14px var(--karte-rand);
 }
 
 .ub-checks__kopf {
     position: sticky;
-    top: var(--module-sticky-top);
+    top: 0;
     z-index: 2;
-    padding: 12px 0 10px;
+    min-height: 48px;
+    padding-block: 8px;
+    box-sizing: border-box;
     border-bottom: 1px solid var(--border);
-    background: var(--bg);
+    border-radius: 11px 11px 0 0;
+    background: var(--panel-solid);
 }
 
 .ub-checks__titel {
     margin: 0;
     color: var(--text);
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 700;
 }
 
@@ -105,12 +123,11 @@
 
 .ub-spalte {
     color: var(--text-dim);
-    font-size: .72rem;
+    font-size: .8rem;
     font-weight: 600;
+    letter-spacing: -.01em;
     text-align: center;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .ub-liste {
@@ -120,70 +137,77 @@
 }
 
 .ub-check {
-    align-items: center;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--border);
-    scroll-margin-top: calc(var(--module-sticky-top) + 56px);
+    scroll-margin-top: 56px;
+}
+
+.ub-check + .ub-check {
+    border-top: 1px solid var(--border);
+}
+
+.ub-check:last-child {
+    border-radius: 0 0 11px 11px;
 }
 
 .ub-check:target {
-    background: linear-gradient(90deg, var(--surface-hi), transparent 70%);
+    background: var(--accent-soft);
 }
 
 .ub-check__info {
     display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px;
 }
 
 .ub-check__nr {
-    color: var(--text-muted);
-    font-size: 1.25rem;
+    color: var(--text-dim);
+    font-size: 1.02rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
     font-variant-numeric: tabular-nums;
 }
 
 .ub-check__titel {
-    margin: 0 0 4px;
+    margin: 0 0 3px;
     color: var(--text);
     font-size: 1.02rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
 }
 
 .ub-check__kompetenz {
     margin: 0;
     color: var(--text-dim);
-    font-size: .9rem;
-    line-height: 1.5;
+    font-size: .92rem;
+    line-height: 1.45;
 }
 
-/* ── Modulzelle: Icon, Name (nur mobil), Quote ───────── */
+/* ── Modulzelle: Icon, Name (nur schmal), Quote ───────── */
 
 .ub-modul {
     display: grid;
-    grid-template-rows: 40px 16px;
+    grid-template-rows: 34px 18px;
     justify-items: center;
     align-items: center;
-    border-radius: 10px;
-    color: var(--text-dim);
+    padding: 2px 0 4px;
+    border-radius: var(--knopf-radius);
+    color: var(--text-body);
     text-decoration: none;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: background-color 120ms ease, color 120ms ease;
 }
 
 .ub-modul i {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
 }
 
-a.ub-modul:hover {
-    background: var(--surface-hi);
-    color: var(--text);
+a.ub-modul:hover,
+a.ub-modul:active {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 
 a.ub-modul:focus-visible {
-    outline: 2px solid var(--text-dim);
-    outline-offset: 2px;
+    outline: 3px solid var(--accent);
+    outline-offset: -1px;
 }
 
 .ub-modul__name {
@@ -191,11 +215,11 @@ a.ub-modul:focus-visible {
 }
 
 .ub-modul__quote {
-    color: var(--text-muted);
-    font-size: .74rem;
+    color: var(--text-dim);
+    font-size: .82rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    line-height: 16px;
+    line-height: 18px;
 }
 
 /* Quote in Bewertungsfarbe (data-ton setzt uebersicht.js; auch auf „Meine Checks“) */
@@ -219,11 +243,12 @@ a.ub-modul:focus-visible {
     align-items: center;
     gap: 8px;
     min-width: 0;
-    height: 38px;
-    padding: 0 12px 0 4px;
+    min-height: 44px;
+    padding: 0 12px 0 2px;
     box-sizing: border-box;
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
     color: var(--text);
     font-size: .9rem;
 }
@@ -231,8 +256,8 @@ a.ub-modul:focus-visible {
 .ub-podcast__play {
     display: inline-grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border: 0;
     border-radius: 8px;
@@ -307,7 +332,22 @@ a.ub-modul:focus-visible {
 
 /* ── Schmal: Zeile wird Block, Module mit Namen ─────── */
 
-@container ub (max-width: 780px) {
+@container ub (max-width: 940px) {
+    .ub-kopf__intro {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .ub--intro-offen .ub-kopf__intro {
+        display: block;
+    }
+
+    .ub-kopf__mehr {
+        display: block;
+    }
+
     .ub-checks__kopf {
         position: static;
         grid-template-columns: minmax(0, 1fr);
@@ -319,44 +359,37 @@ a.ub-modul:focus-visible {
 
     .ub-check {
         grid-template-columns: minmax(0, 1fr);
-        row-gap: 12px;
+        row-gap: 8px;
     }
 
     /* Feste Spalten auch hier: jedes Modul an derselben Stelle, leere Zellen bleiben */
     .ub-check .ub-raster {
         grid-template-columns: repeat(var(--ub-cols), minmax(0, 1fr));
-        padding-left: 44px;
     }
 
     .ub-modul {
-        grid-template-rows: 32px 16px 16px;
-        padding: 4px 0;
+        grid-template-rows: 30px 17px 18px;
     }
 
     .ub-modul__name {
         display: block;
-        max-width: 100%;
-        overflow: hidden;
-        font-size: .62rem;
+        font-size: .78rem;
         letter-spacing: -.01em;
-        line-height: 16px;
-        text-overflow: ellipsis;
+        line-height: 17px;
         white-space: nowrap;
     }
 }
 
-@container ub (max-width: 430px) {
-    .ub-check .ub-raster {
-        padding-left: 0;
+@container ub (max-width: 620px) {
+    .ub-checks {
+        --karte-rand: 14px;
     }
+}
 
-    /* Mehr als 7 Module: zwei Reihen à 4, jedes Modul bleibt an fester Stelle */
+/* Handy, mehr als 7 Module: zwei Reihen à 4, jedes Modul bleibt an fester Stelle */
+@container ub (max-width: 460px) {
     .ub--viele-module .ub-check .ub-raster {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         row-gap: 4px;
-    }
-
-    .ub--viele-module .ub-modul__name {
-        font-size: .68rem;
     }
 }

@@ -15,7 +15,7 @@ permalink: /lernbereiche/analysis/quadratische-funktionen/skript.html
 
 ## Einführung
 
-In der Fahrschule lernt man eine Faustformel für den Bremsweg eines Autos: Geschwindigkeit in km/h durch 10 teilen und das Ergebnis mit sich selbst malnehmen. Bei 50 km/h ergibt das $5\cdot 5=25$, also 25 m Bremsweg. Wie lang ist der Bremsweg bei 100 km/h? Doppelt so lang?
+In der Fahrschule lernt man eine Faustformel für den Bremsweg eines Autos: Geschwindigkeit in km/h durch 10 teilen und das Ergebnis mit sich selbst malnehmen. Bei 50 km/h ergibt das $5\cdot 5=25$, also 25 m Bremsweg. Wie lang ist der Bremsweg bei 100 km/h? Doppelt so lang?
 
 Die Faustformel als Funktion des Tempos $v$:
 
@@ -25,7 +25,7 @@ $$s(v)=\left(\frac{v}{10}\right)^2=0{,}01v^2$$
 |---|---|---|---|---|---|---|
 | Bremsweg $s(v)$ in m | $0$ | $1$ | $4$ | $9$ | $16$ | $25$ |
 
-Bei 100 km/h sind es $10\cdot 10=100$ m, also nicht doppelt, sondern **viermal** so viel wie bei 50 km/h. Doppelte Geschwindigkeit bedeutet vierfachen Bremsweg, dreifache Geschwindigkeit neunfachen. Der Grund: Die Geschwindigkeit wird quadriert. Ein solcher Zusammenhang heißt **quadratisch**.
+Bei 100 km/h sind es $10\cdot 10=100$ m, also nicht doppelt, sondern **viermal** so viel wie bei 50 km/h. Doppelte Geschwindigkeit bedeutet vierfachen Bremsweg, dreifache Geschwindigkeit neunfachen. Der Grund: Die Geschwindigkeit wird quadriert. Ein solcher Zusammenhang heißt **quadratisch**.
 
 Jede quadratische Funktion lässt sich in die **Normalform** bringen:
 
@@ -38,7 +38,7 @@ Wichtig ist nur $a\neq 0$, sonst fällt $x^2$ weg und die Funktion ist linear. E
 
 $$A(v)=0{,}01v^2+0{,}3v$$
 
-Bei 50 km/h sind das 40 m, bei 100 km/h 130 m.
+Bei 50 km/h sind das 40 m, bei 100 km/h 130 m.
 
 Der Graph einer quadratischen Funktion heißt **Parabel**. Die einfachste ist die **Normalparabel** mit $f(x)=x^2$. Ihr tiefster Punkt liegt im Ursprung, und sie ist symmetrisch zur $y$-Achse. Jede Parabel hat einen solchen tiefsten oder höchsten Punkt, den **Scheitelpunkt**, und ist symmetrisch zur senkrechten Geraden durch ihn.
 
@@ -80,7 +80,7 @@ Das gilt auch, wenn die $x$-Werte in Zweier- oder Zehnerschritten wachsen. Die S
 **An der Sachsituation** erkennst du quadratische Zusammenhänge an zwei typischen Mustern:
 
 - Eine Größe wird quadriert: Flächeninhalt eines Quadrats oder Kreises, Bremsweg, Fallstrecke eines Steins.
-- Zwei Größen, die beide linear von $x$ abhängen, werden multipliziert. Ein Rechteck mit 20 cm Umfang und der Seitenlänge $x$ hat die zweite Seite $10-x$ und den Flächeninhalt $x(10-x)$. Ein Kino, das bei steigendem Preis weniger Karten verkauft, hat die Einnahmen Preis mal Kartenzahl.
+- Zwei Größen, die beide linear von $x$ abhängen, werden multipliziert. Ein Rechteck mit 20 cm Umfang und der Seitenlänge $x$ hat die zweite Seite $10-x$ und den Flächeninhalt $x(10-x)$. Ein Kino, das bei steigendem Preis weniger Karten verkauft, hat die Einnahmen Preis mal Kartenzahl.
 
 Der Umfang eines Quadrats ist dagegen linear, das Volumen eines Würfels ($x^3$) und alles, was sich prozentual oder durch Verdoppeln ändert, weder linear noch quadratisch.
 
@@ -410,7 +410,7 @@ Brückenbögen, Wasserstrahlen und viele Optimierungsfragen führen auf quadrati
 
 ### Bögen und Flugbahnen
 
-Ein Brückenbogen überspannt einen 40 m breiten Fluss und ist in der Mitte 12 m hoch. Um ihn durch eine Funktion zu beschreiben, braucht es zuerst ein **Koordinatensystem**: Wo liegt der Ursprung, wohin zeigen die Achsen, welche Einheit gilt? Erst damit ist die Gleichung eindeutig. Derselbe Bogen sieht in drei Koordinatensystemen so aus:
+Ein Brückenbogen überspannt einen 40 m breiten Fluss und ist in der Mitte 12 m hoch. Um ihn durch eine Funktion zu beschreiben, braucht es zuerst ein **Koordinatensystem**: Wo liegt der Ursprung, wohin zeigen die Achsen, welche Einheit gilt? Erst damit ist die Gleichung eindeutig. Derselbe Bogen sieht in drei Koordinatensystemen so aus:
 
 | Ursprung | Ansatz | Gleichung |
 |---|---|---|
@@ -431,21 +431,21 @@ Wähle den Ansatz danach, was der Text verrät: Ist der höchste oder tiefste Pu
 
 Mit der Gleichung beantwortest du die typischen Fragen. Wichtig ist, jede Angabe aus dem Text erst in eine Koordinate zu übersetzen.
 
-- **Höhe an einer Stelle:** Funktionswert. Ein Punkt 8 m vom linken Ufer entfernt hat im ersten Koordinatensystem die Koordinate $x=-12$, nicht $x=8$. Die Höhe dort ist $f(-12)=7{,}68$ m.
-- **Breite in einer Höhe:** Löse $f(x)=h$. Die Breite ist der Abstand der beiden Lösungen. In 9 m Höhe ergibt $-0{,}03x^2+12=9$ die Stellen $\pm 10$, der Bogen ist dort 20 m breit.
-- **Passt ein Fahrzeug durch?** Ein Schiff, das 10 m breit ist und genau in der Mitte fährt, reicht bis 5 m links und rechts der Mitte. Dort muss der Bogen höher sein als das Schiff: $f(5)=11{,}25$ m.
+- **Höhe an einer Stelle:** Funktionswert. Ein Punkt 8 m vom linken Ufer entfernt hat im ersten Koordinatensystem die Koordinate $x=-12$, nicht $x=8$. Die Höhe dort ist $f(-12)=7{,}68$ m.
+- **Breite in einer Höhe:** Löse $f(x)=h$. Die Breite ist der Abstand der beiden Lösungen. In 9 m Höhe ergibt $-0{,}03x^2+12=9$ die Stellen $\pm 10$, der Bogen ist dort 20 m breit.
+- **Passt ein Fahrzeug durch?** Ein Schiff, das 10 m breit ist und genau in der Mitte fährt, reicht bis 5 m links und rechts der Mitte. Dort muss der Bogen höher sein als das Schiff: $f(5)=11{,}25$ m.
 
 **Flugbahnen** von Bällen oder Wasserstrahlen beschreibst du meist mit dem Ursprung auf dem Boden unter dem Abwurfpunkt. Dann ist $f(0)$ die Abwurfhöhe, der Scheitelpunkt die größte Höhe und die positive Nullstelle der Aufprallpunkt. Die negative Nullstelle liegt hinter dem Werfer und hat im Sachzusammenhang keine Bedeutung.
 
 Nach oben geöffnete Parabeln beschreiben hängende Seile und Ketten oder den Querschnitt einer Rinne. Dort ist der Scheitelpunkt der tiefste Punkt.
 
-„Der Punkt 8 m vom linken Ufer hat die Höhe $f(8)$.“ Stimmt das? Nur, wenn der Ursprung im linken Fußpunkt liegt. Liegt er in der Mitte, muss die Entfernung erst in die Koordinate $x=-12$ umgerechnet werden.
+„Der Punkt 8 m vom linken Ufer hat die Höhe $f(8)$.“ Stimmt das? Nur, wenn der Ursprung im linken Fußpunkt liegt. Liegt er in der Mitte, muss die Entfernung erst in die Koordinate $x=-12$ umgerechnet werden.
 
 {% include check-anker.html nummer="11" %}
 
 ### Optimierung
 
-Ein Gemüsebeet soll an einer Hauswand angelegt werden. Für die drei übrigen Seiten stehen 40 m Zaun bereit. Wie lang müssen die Seiten sein, damit das Beet möglichst groß wird?
+Ein Gemüsebeet soll an einer Hauswand angelegt werden. Für die drei übrigen Seiten stehen 40 m Zaun bereit. Wie lang müssen die Seiten sein, damit das Beet möglichst groß wird?
 
 Was schätzt du: Ist ein quadratisches Beet am größten?
 
@@ -453,7 +453,7 @@ Die Antwort liefert eine **Zielfunktion**. Die Größe, die möglichst groß ode
 
 $$A(x)=x(40-2x)=-2x^2+40x$$
 
-Die Zielfunktion ist quadratisch mit $a<0$. Ihr Scheitelpunkt ist der höchste Punkt, also das Maximum. Er liegt bei $x=10$ mit $A(10)=200$. Das beste Beet ist 10 m tief und 20 m breit, also kein Quadrat. Die Schätzung stimmt nicht, weil die Hauswand nichts kostet: Es lohnt sich, die freie Seite lang zu machen.
+Die Zielfunktion ist quadratisch mit $a<0$. Ihr Scheitelpunkt ist der höchste Punkt, also das Maximum. Er liegt bei $x=10$ mit $A(10)=200$. Das beste Beet ist 10 m tief und 20 m breit, also kein Quadrat. Die Schätzung stimmt nicht, weil die Hauswand nichts kostet: Es lohnt sich, die freie Seite lang zu machen.
 
 {% include graph.html
    funktionen='[{"name":"A(x)", "term":"-2*x^2+40*x"}]'
@@ -474,11 +474,11 @@ Das Vorgehen ist immer gleich:
 - $a<0$: Die Parabel ist nach unten geöffnet, der Scheitelpunkt ist ein Hochpunkt, die Zielgröße hat dort ihren **größten** Wert (Fläche, Einnahmen, Flughöhe).
 - $a>0$: Die Parabel ist nach oben geöffnet, der Scheitelpunkt ist ein Tiefpunkt, die Zielgröße hat dort ihren **kleinsten** Wert (Verbrauch, Materialbedarf, Temperatur).
 
-Oft ist die Zielfunktion schon gegeben, etwa der Kraftstoffverbrauch $V(v)=0{,}002v^2-0{,}24v+12$ in Litern je 100 km bei der Geschwindigkeit $v$ in km/h. Hier ist $a>0$, der Scheitelpunkt $S(60 \mid 4{,}8)$ gibt den geringsten Verbrauch an: 4,8 Liter je 100 km bei 60 km/h.
+Oft ist die Zielfunktion schon gegeben, etwa der Kraftstoffverbrauch $V(v)=0{,}002v^2-0{,}24v+12$ in Litern je 100 km bei der Geschwindigkeit $v$ in km/h. Hier ist $a>0$, der Scheitelpunkt $S(60 \mid 4{,}8)$ gibt den geringsten Verbrauch an: 4,8 Liter je 100 km bei 60 km/h.
 
 Typische Fehler:
 
-- Stelle und Wert verwechselt: Die Scheitelstelle $d$ ist die beste Wahl der Variablen (10 m), der Scheitelwert $e$ der beste Wert der Zielgröße (200 m²). Gefragt sind oft beide.
+- Stelle und Wert verwechselt: Die Scheitelstelle $d$ ist die beste Wahl der Variablen (10 m), der Scheitelwert $e$ der beste Wert der Zielgröße (200 m²). Gefragt sind oft beide.
 - Nebenbedingung vergessen: $A=x\cdot y$ hängt von zwei Variablen ab und hat so keinen Scheitelpunkt. Erst mit $y=40-2x$ entsteht eine quadratische Funktion.
 - Ergebnis nicht geprüft: Eine negative Seitenlänge oder ein Preis unter null zeigt einen Rechenfehler.
 
