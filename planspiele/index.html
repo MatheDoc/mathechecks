@@ -10,9 +10,9 @@ page_css_extra:
 permalink: /planspiele/
 ---
 {% comment %}
-  Einstieg der Planspiele: Spiel wählen, kurz erläutert, spielen (Aufbau: planspiele/README.md).
+  Einstieg der Planspiele: Klick auf ein Spiel öffnet ein Fenster mit Erläuterung und „Spielen“ (Aufbau: planspiele/README.md).
   Kacheln wie in der Spielhalle (Klassen .sh-* aus spielhalle/spielhalle.css), Erläuterung je Spiel in einem
-  Abschnitt data-detail; Logik in planspiele/planspiele.js. Ein Planspiel neu aufnehmen: Kachel und Abschnitt ergänzen.
+  Abschnitt data-detail im Fenster; Logik in planspiele/planspiele.js. Ein Planspiel neu aufnehmen: Kachel und Abschnitt ergänzen.
 {% endcomment %}
 <div class="spielhalle planspiele">
     <header class="sh-kopf">
@@ -21,10 +21,9 @@ permalink: /planspiele/
         <p class="ps-prototyp"><i class="fa-solid fa-flask" aria-hidden="true"></i> Prototypen, gebaut für einen breiten Bildschirm. Deine Ergebnisse bleiben in diesem Browser, mit Konto auch auf anderen Geräten.</p>
     </header>
 
-    <section class="sh-block" aria-labelledby="psSpielTitel">
-        <h2 class="sh-block__titel" id="psSpielTitel">Planspiel</h2>
-        <div class="sh-spiele" role="radiogroup" aria-labelledby="psSpielTitel">
-            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="bude-1">
+    <section class="sh-block" aria-label="Planspiele">
+        <div class="sh-spiele">
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="bude-1">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                     <defs><linearGradient id="psBude1Himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231d4a" /><stop offset=".5" stop-color="#7a3f68" /><stop offset=".86" stop-color="#f5a45e" /></linearGradient></defs>
                     <rect width="240" height="110" fill="url(#psBude1Himmel)" /><rect y="96" width="240" height="14" fill="#4a5a40" /><path d="M0 4H240" stroke="#fff3dc" stroke-opacity=".4" />
@@ -38,7 +37,7 @@ permalink: /planspiele/
                 <span class="sh-spiel__text">Übernimm eine Glücksrad-Bude: Wie hoch darf der Hauptgewinn sein, wie viele Preise bestellst du, und ab wann gilt ein Rad als gezinkt?</span>
                 <span class="sh-spiel__merkmal">Stochastik · 3 Stufen, 6 Kapitel</span>
             </button>
-            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="velotec-1">
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="velotec-1">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                     <defs><linearGradient id="psVelotec1Grund" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0d1c" /><stop offset=".45" stop-color="#3a2236" /><stop offset=".86" stop-color="#d07c3c" /></linearGradient><linearGradient id="psVelotec1Tor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a85f28" /><stop offset=".6" stop-color="#f6bd68" /><stop offset="1" stop-color="#c98242" /></linearGradient></defs>
                     <rect width="240" height="110" fill="url(#psVelotec1Grund)" />
@@ -57,7 +56,7 @@ permalink: /planspiele/
                 <span class="sh-spiel__text">Bring eine Werkstatt für Fahrradanhänger durch den Preiskampf und setz den Preis für deine Erfindung.</span>
                 <span class="sh-spiel__merkmal">Analysis · 2 Stufen, 4 Kapitel</span>
             </button>
-            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="velotec-2">
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="velotec-2">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                     <defs><linearGradient id="psVelotec2Himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040814" /><stop offset=".55" stop-color="#174060" /><stop offset=".86" stop-color="#d98a58" /></linearGradient><linearGradient id="psVelotec2Turm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd6ea" /><stop offset=".5" stop-color="#215f80" /><stop offset="1" stop-color="#123048" /></linearGradient><linearGradient id="psVelotec2Pinguin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a7f9c" /><stop offset="1" stop-color="#0d1c2c" /></linearGradient></defs>
                     <rect width="240" height="110" fill="url(#psVelotec2Himmel)" />
@@ -72,7 +71,7 @@ permalink: /planspiele/
                 <span class="sh-spiel__text">Aus der Werkstatt ist ein Konzern geworden: Plane Sonderschichten und Maschinen für einen weltweiten Ansturm.</span>
                 <span class="sh-spiel__merkmal">Analysis · 2 Stufen, 5 Kapitel</span>
             </button>
-            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="deadstock-1">
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="deadstock-1">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                     <defs><linearGradient id="psDead1Grund" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1150" /><stop offset="1" stop-color="#0c0520" /></linearGradient><linearGradient id="psDead1Bogen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e7ab4" /><stop offset=".5" stop-color="#4c3a72" /><stop offset="1" stop-color="#2a1c48" /></linearGradient><linearGradient id="psDead1Strahl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6b7d" stop-opacity="0" /><stop offset=".5" stop-color="#ff6b7d" stop-opacity=".8" /><stop offset="1" stop-color="#ff6b7d" stop-opacity="0" /></linearGradient></defs>
                     <rect width="240" height="110" fill="url(#psDead1Grund)" /><path d="M18 9H92M148 9H222" stroke="#dec8ff" stroke-width="3" stroke-linecap="round" />
@@ -86,7 +85,7 @@ permalink: /planspiele/
                 <span class="sh-spiel__text">Handle mit gebrauchten Sneakern, vom Flohmarkt bis zum Prüfzentrum: Was ist echt, und was kommt heil an?</span>
                 <span class="sh-spiel__merkmal">Stochastik · 3 Stufen, 6 Kapitel</span>
             </button>
-            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="aussenposten-1">
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="aussenposten-1">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                     <defs><linearGradient id="psPostenHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050912" /><stop offset="1" stop-color="#16294a" /></linearGradient><linearGradient id="psPostenMond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8797ab" /><stop offset="1" stop-color="#343f52" /></linearGradient><linearGradient id="psPostenRumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fa" /><stop offset="1" stop-color="#5b6c82" /></linearGradient><radialGradient id="psPostenErde" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8cc6f4" /><stop offset=".5" stop-color="#2f6cae" /><stop offset="1" stop-color="#0c2140" /></radialGradient></defs>
                     <rect width="240" height="110" fill="url(#psPostenHimmel)" />
@@ -105,133 +104,141 @@ permalink: /planspiele/
         </div>
     </section>
 
-    <section class="sh-block ps-detail" data-detail="bude-1" aria-labelledby="psBude1Titel" hidden>
-        <p class="ps-detail__kenn">Planspiel · Stochastik</p>
-        <h2 class="ps-detail__titel" id="psBude1Titel">Die Bude</h2>
-        <p>Du übernimmst eine Glücksrad-Bude: erst auf dem Schulfest, dann auf dem Oktoberfest, am Ende in Las Vegas. Deine Leute kommen mit Fragen, die du mit einer Rechnung beantwortest. Danach entscheidest du, und das Rad zeigt die Folgen. Gewertet wird deine Entscheidung, nie das Glück.</p>
-        <ol class="ps-stufen">
-            <li>
-                <span class="ps-stufe__name">Stufe 1 · Schulfest</span>
-                <span class="ps-stufe__thema">Was bleibt pro Spiel übrig, und wie stark schwankt es?</span>
-                <span class="ps-stufe__kapitel">Krauses Erbe · Das Plakat</span>
-            </li>
-            <li>
-                <span class="ps-stufe__name">Stufe 2 · Oktoberfest</span>
-                <span class="ps-stufe__thema">Viele Drehs an einem Abend: Womit kannst du rechnen?</span>
-                <span class="ps-stufe__kapitel">Die Abendshow · Auf Sendung</span>
-            </li>
-            <li>
-                <span class="ps-stufe__name">Stufe 3 · Las Vegas</span>
-                <span class="ps-stufe__thema">Zufall oder Betrug: Wann ziehst du ein Rad aus dem Verkehr?</span>
-                <span class="ps-stufe__kapitel">Das gezinkte Rad · Das Kleingedruckte</span>
-            </li>
-        </ol>
-        <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner sind eingebaut. Jede Partie bringt neue Zahlen.</p>
-        <p class="ps-detail__lb">Aus den Lernbereichen
-            <a href="{{ '/lernbereiche/stochastik/zufallsgroessen/' | relative_url }}">Zufallsgrößen</a>,
-            <a href="{{ '/lernbereiche/stochastik/binomialverteilung/' | relative_url }}">Binomialverteilung</a> und
-            <a href="{{ '/lernbereiche/stochastik/hypothesentests/' | relative_url }}">Hypothesentests</a></p>
-    </section>
+    <dialog class="sh-fenster" id="psFenster">
+        <div class="sh-fenster__inhalt" tabindex="-1">
+            <div class="sh-fenster__bild" data-bild></div>
 
-    <section class="sh-block ps-detail" data-detail="velotec-1" aria-labelledby="psVelotec1Titel" hidden>
-        <p class="ps-detail__kenn">Planspiel · Analysis</p>
-        <h2 class="ps-detail__titel" id="psVelotec1Titel">Velotec: Gründerjahre</h2>
-        <p>Velotec baut Fahrradanhänger, und du leitest den Betrieb. Buchhalterin, Meister und Hausbank kommen mit Fragen, die du mit einem Diagramm oder einer Rechnung beantwortest. Danach entscheidest du über Stückzahl, Mindestpreis, Verkaufspreis und Eigenbau, und der Lauf zeigt die Folgen.</p>
-        <ol class="ps-stufen">
-            <li>
-                <span class="ps-stufe__name">Stufe 1 · Werkstatt</span>
-                <span class="ps-stufe__thema">Polypol: Stückzahl und Preisuntergrenzen</span>
-                <span class="ps-stufe__kapitel">Lehrjahr · Preiskampf</span>
-            </li>
-            <li>
-                <span class="ps-stufe__name">Stufe 2 · Betrieb</span>
-                <span class="ps-stufe__thema">Monopol: Preis setzen, Funktionen mit Parameter</span>
-                <span class="ps-stufe__kapitel">Das Patent · Eigenbau</span>
-            </li>
-        </ol>
-        <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner sind eingebaut. Jede Partie bringt neue Zahlen.</p>
-        <p class="ps-detail__lb">Aus den Lernbereichen
-            <a href="{{ '/lernbereiche/analysis/ganzrationale-oekonomische-funktionen/' | relative_url }}">Ganzrationale ökonomische Funktionen</a> und
-            <a href="{{ '/lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/' | relative_url }}">Ertragsgesetzliche Kostenfunktionen</a></p>
-    </section>
+            <section class="ps-detail" data-detail="bude-1" aria-labelledby="psBude1Titel" hidden>
+                <p class="ps-detail__kenn">Planspiel · Stochastik</p>
+                <h2 class="ps-detail__titel" id="psBude1Titel">Die Bude</h2>
+                <p>Du übernimmst eine Glücksrad-Bude: erst auf dem Schulfest, dann auf dem Oktoberfest, am Ende in Las Vegas. Deine Leute kommen mit Fragen, die du mit einer Rechnung beantwortest. Danach entscheidest du, und das Rad zeigt die Folgen. Gewertet wird deine Entscheidung, nie das Glück.</p>
+                <ol class="ps-stufen">
+                    <li>
+                        <span class="ps-stufe__name">Stufe 1 · Schulfest</span>
+                        <span class="ps-stufe__thema">Was bleibt pro Spiel übrig, und wie stark schwankt es?</span>
+                        <span class="ps-stufe__kapitel">Krauses Erbe · Das Plakat</span>
+                    </li>
+                    <li>
+                        <span class="ps-stufe__name">Stufe 2 · Oktoberfest</span>
+                        <span class="ps-stufe__thema">Viele Drehs an einem Abend: Womit kannst du rechnen?</span>
+                        <span class="ps-stufe__kapitel">Die Abendshow · Auf Sendung</span>
+                    </li>
+                    <li>
+                        <span class="ps-stufe__name">Stufe 3 · Las Vegas</span>
+                        <span class="ps-stufe__thema">Zufall oder Betrug: Wann ziehst du ein Rad aus dem Verkehr?</span>
+                        <span class="ps-stufe__kapitel">Das gezinkte Rad · Das Kleingedruckte</span>
+                    </li>
+                </ol>
+                <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner sind eingebaut. Jede Partie bringt neue Zahlen.</p>
+                <p class="ps-detail__lb">Aus den Lernbereichen
+                    <a href="{{ '/lernbereiche/stochastik/zufallsgroessen/' | relative_url }}">Zufallsgrößen</a>,
+                    <a href="{{ '/lernbereiche/stochastik/binomialverteilung/' | relative_url }}">Binomialverteilung</a> und
+                    <a href="{{ '/lernbereiche/stochastik/hypothesentests/' | relative_url }}">Hypothesentests</a></p>
+            </section>
 
-    <section class="sh-block ps-detail" data-detail="velotec-2" aria-labelledby="psVelotec2Titel" hidden>
-        <p class="ps-detail__kenn">Planspiel · Analysis</p>
-        <h2 class="ps-detail__titel" id="psVelotec2Titel">Velotec: Global Player</h2>
-        <p>Velotec liefert in die ganze Welt, und du sitzt in der Zentrale. Vertrieb, Logistik, Controlling und Werk kommen mit Fragen, die du mit einem Diagramm oder einer Rechnung beantwortest. Danach entscheidest du, und der Lauf zeigt die Folgen. „Velotec: Gründerjahre“ musst du dafür nicht gespielt haben.</p>
-        <ol class="ps-stufen">
-            <li>
-                <span class="ps-stufe__name">Stufe 1 · Fabrik</span>
-                <span class="ps-stufe__thema">Neue Modelle kommen, alte laufen aus</span>
-                <span class="ps-stufe__kapitel">Der Hype · Die letzte Auflage</span>
-            </li>
-            <li>
-                <span class="ps-stufe__name">Stufe 2 · Konzern</span>
-                <span class="ps-stufe__thema">Angebot und Nachfrage auf dem Helmmarkt</span>
-                <span class="ps-stufe__kapitel">Die Preisfrage · Sonderedition · Rohstoffpoker</span>
-            </li>
-        </ol>
-        <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner sind eingebaut. Jede Partie bringt neue Zahlen.</p>
-        <p class="ps-detail__lb">Aus den Lernbereichen
-            <a href="{{ '/lernbereiche/analysis/produktlebenszyklus/' | relative_url }}">Produktlebenszyklus</a>,
-            <a href="{{ '/lernbereiche/analysis/marktgleichgewicht-grundlagen/' | relative_url }}">Marktgleichgewicht Grundlagen</a> und
-            <a href="{{ '/lernbereiche/analysis/marktgleichgewicht-vertiefung/' | relative_url }}">Marktgleichgewicht Vertiefung</a></p>
-    </section>
+            <section class="ps-detail" data-detail="velotec-1" aria-labelledby="psVelotec1Titel" hidden>
+                <p class="ps-detail__kenn">Planspiel · Analysis</p>
+                <h2 class="ps-detail__titel" id="psVelotec1Titel">Velotec: Gründerjahre</h2>
+                <p>Velotec baut Fahrradanhänger, und du leitest den Betrieb. Buchhalterin, Meister und Hausbank kommen mit Fragen, die du mit einem Diagramm oder einer Rechnung beantwortest. Danach entscheidest du über Stückzahl, Mindestpreis, Verkaufspreis und Eigenbau, und der Lauf zeigt die Folgen.</p>
+                <ol class="ps-stufen">
+                    <li>
+                        <span class="ps-stufe__name">Stufe 1 · Werkstatt</span>
+                        <span class="ps-stufe__thema">Polypol: Stückzahl und Preisuntergrenzen</span>
+                        <span class="ps-stufe__kapitel">Lehrjahr · Preiskampf</span>
+                    </li>
+                    <li>
+                        <span class="ps-stufe__name">Stufe 2 · Betrieb</span>
+                        <span class="ps-stufe__thema">Monopol: Preis setzen, Funktionen mit Parameter</span>
+                        <span class="ps-stufe__kapitel">Das Patent · Eigenbau</span>
+                    </li>
+                </ol>
+                <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner sind eingebaut. Jede Partie bringt neue Zahlen.</p>
+                <p class="ps-detail__lb">Aus den Lernbereichen
+                    <a href="{{ '/lernbereiche/analysis/ganzrationale-oekonomische-funktionen/' | relative_url }}">Ganzrationale ökonomische Funktionen</a> und
+                    <a href="{{ '/lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/' | relative_url }}">Ertragsgesetzliche Kostenfunktionen</a></p>
+            </section>
 
-    <section class="sh-block ps-detail" data-detail="deadstock-1" aria-labelledby="psDeadstock1Titel" hidden>
-        <p class="ps-detail__kenn">Planspiel · Stochastik</p>
-        <h2 class="ps-detail__titel" id="psDeadstock1Titel">Deadstock</h2>
-        <p>Du handelst mit gebrauchten Sneakern. Ob ein Paar echt ist, heil ankommt oder zurückgeschickt wird, weiß vorher niemand. Kundschaft, Lager und Lieferanten kommen mit Fragen, die du mit einem Baumdiagramm, einer Vier-Felder-Tafel oder einer Rechnung beantwortest. Danach entscheidest du, und der Lauf zeigt die Folgen.</p>
-        <ol class="ps-stufen">
-            <li>
-                <span class="ps-stufe__name">Stufe 1 · Flohmarkt</span>
-                <span class="ps-stufe__thema">Zählen, Anteile und Mengen</span>
-                <span class="ps-stufe__kapitel">Acht von acht · Nasse Kartons</span>
-            </li>
-            <li>
-                <span class="ps-stufe__name">Stufe 2 · Online-Shop</span>
-                <span class="ps-stufe__thema">Mehrere Schritte nacheinander</span>
-                <span class="ps-stufe__kapitel">Verschollen im Zoll · Zurück an Absender</span>
-            </li>
-            <li>
-                <span class="ps-stufe__name">Stufe 3 · Prüfzentrum</span>
-                <span class="ps-stufe__thema">Vom Ergebnis zurück zur Ursache</span>
-                <span class="ps-stufe__kapitel">Der Scanner piept · Die krumme Naht</span>
-            </li>
-        </ol>
-        <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner und ein Blatt für Baum und Vier-Felder-Tafel sind eingebaut. Jede Partie bringt neue Zahlen.</p>
-        <p class="ps-detail__lb">Aus den Lernbereichen
-            <a href="{{ '/lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/' | relative_url }}">Zufallsexperimente und Wahrscheinlichkeiten</a>,
-            <a href="{{ '/lernbereiche/stochastik/mehrstufige-zufallsexperimente/' | relative_url }}">Mehrstufige Zufallsexperimente</a> und
-            <a href="{{ '/lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/' | relative_url }}">Bedingte Wahrscheinlichkeiten</a></p>
-    </section>
+            <section class="ps-detail" data-detail="velotec-2" aria-labelledby="psVelotec2Titel" hidden>
+                <p class="ps-detail__kenn">Planspiel · Analysis</p>
+                <h2 class="ps-detail__titel" id="psVelotec2Titel">Velotec: Global Player</h2>
+                <p>Velotec liefert in die ganze Welt, und du sitzt in der Zentrale. Vertrieb, Logistik, Controlling und Werk kommen mit Fragen, die du mit einem Diagramm oder einer Rechnung beantwortest. Danach entscheidest du, und der Lauf zeigt die Folgen. „Velotec: Gründerjahre“ musst du dafür nicht gespielt haben.</p>
+                <ol class="ps-stufen">
+                    <li>
+                        <span class="ps-stufe__name">Stufe 1 · Fabrik</span>
+                        <span class="ps-stufe__thema">Neue Modelle kommen, alte laufen aus</span>
+                        <span class="ps-stufe__kapitel">Der Hype · Die letzte Auflage</span>
+                    </li>
+                    <li>
+                        <span class="ps-stufe__name">Stufe 2 · Konzern</span>
+                        <span class="ps-stufe__thema">Angebot und Nachfrage auf dem Helmmarkt</span>
+                        <span class="ps-stufe__kapitel">Die Preisfrage · Sonderedition · Rohstoffpoker</span>
+                    </li>
+                </ol>
+                <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner sind eingebaut. Jede Partie bringt neue Zahlen.</p>
+                <p class="ps-detail__lb">Aus den Lernbereichen
+                    <a href="{{ '/lernbereiche/analysis/produktlebenszyklus/' | relative_url }}">Produktlebenszyklus</a>,
+                    <a href="{{ '/lernbereiche/analysis/marktgleichgewicht-grundlagen/' | relative_url }}">Marktgleichgewicht Grundlagen</a> und
+                    <a href="{{ '/lernbereiche/analysis/marktgleichgewicht-vertiefung/' | relative_url }}">Marktgleichgewicht Vertiefung</a></p>
+            </section>
 
-    <section class="sh-block ps-detail" data-detail="aussenposten-1" aria-labelledby="psAussenposten1Titel" hidden>
-        <p class="ps-detail__kenn">Planspiel · Lineare Algebra</p>
-        <h2 class="ps-detail__titel" id="psAussenposten1Titel">Außenposten</h2>
-        <p>Du leitest die Mondwerft. Aus Erz, Eis und Silikat werden Bauteile, aus den Bauteilen Module für die Stationen auf dem Mond. Deine Crew kommt mit Fragen, die du mit einem Diagramm oder einer Rechnung beantwortest. Danach entscheidest du, und der Lauf zeigt die Folgen.</p>
-        <ol class="ps-stufen">
-            <li>
-                <span class="ps-stufe__name">Stufe 1 · Mondwerft</span>
-                <span class="ps-stufe__thema">Vom Auftrag zum Rohstoff</span>
-                <span class="ps-stufe__kapitel">Zwei Funksprüche · Jede Tonne zählt</span>
-            </li>
-            <li>
-                <span class="ps-stufe__name">Stufe 2 · Asteroidengürtel</span>
-                <span class="ps-stufe__thema">Vom Rohstoff zum Produkt</span>
-                <span class="ps-stufe__kapitel">Strandgut · Alles muss raus</span>
-            </li>
-        </ol>
-        <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, ein Rechner für Matrizen ist eingebaut. Welche Rechnung zur Frage passt, entscheidest du. Jede Partie bringt neue Zahlen.</p>
-        <p class="ps-detail__lb">Aus dem Lernbereich
-            <a href="{{ '/lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/' | relative_url }}">Mehrstufige Produktionsprozesse</a>, vorausgesetzt werden
-            <a href="{{ '/lernbereiche/lineare-algebra/matrizenrechnung/' | relative_url }}">Matrizenrechnung</a> und
-            <a href="{{ '/lernbereiche/lineare-algebra/lineare-gleichungssysteme/' | relative_url }}">Lineare Gleichungssysteme</a></p>
-    </section>
+            <section class="ps-detail" data-detail="deadstock-1" aria-labelledby="psDeadstock1Titel" hidden>
+                <p class="ps-detail__kenn">Planspiel · Stochastik</p>
+                <h2 class="ps-detail__titel" id="psDeadstock1Titel">Deadstock</h2>
+                <p>Du handelst mit gebrauchten Sneakern. Ob ein Paar echt ist, heil ankommt oder zurückgeschickt wird, weiß vorher niemand. Kundschaft, Lager und Lieferanten kommen mit Fragen, die du mit einem Baumdiagramm, einer Vier-Felder-Tafel oder einer Rechnung beantwortest. Danach entscheidest du, und der Lauf zeigt die Folgen.</p>
+                <ol class="ps-stufen">
+                    <li>
+                        <span class="ps-stufe__name">Stufe 1 · Flohmarkt</span>
+                        <span class="ps-stufe__thema">Zählen, Anteile und Mengen</span>
+                        <span class="ps-stufe__kapitel">Acht von acht · Nasse Kartons</span>
+                    </li>
+                    <li>
+                        <span class="ps-stufe__name">Stufe 2 · Online-Shop</span>
+                        <span class="ps-stufe__thema">Mehrere Schritte nacheinander</span>
+                        <span class="ps-stufe__kapitel">Verschollen im Zoll · Zurück an Absender</span>
+                    </li>
+                    <li>
+                        <span class="ps-stufe__name">Stufe 3 · Prüfzentrum</span>
+                        <span class="ps-stufe__thema">Vom Ergebnis zurück zur Ursache</span>
+                        <span class="ps-stufe__kapitel">Der Scanner piept · Die krumme Naht</span>
+                    </li>
+                </ol>
+                <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, Rechner und ein Blatt für Baum und Vier-Felder-Tafel sind eingebaut. Jede Partie bringt neue Zahlen.</p>
+                <p class="ps-detail__lb">Aus den Lernbereichen
+                    <a href="{{ '/lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/' | relative_url }}">Zufallsexperimente und Wahrscheinlichkeiten</a>,
+                    <a href="{{ '/lernbereiche/stochastik/mehrstufige-zufallsexperimente/' | relative_url }}">Mehrstufige Zufallsexperimente</a> und
+                    <a href="{{ '/lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/' | relative_url }}">Bedingte Wahrscheinlichkeiten</a></p>
+            </section>
 
-    <div class="sh-los">
-        <p class="sh-los__text" id="psStatus" aria-live="polite">Wähl ein Planspiel.</p>
-        <a class="knopf knopf--haupt" id="psLos" href="#" hidden>Spielen</a>
-    </div>
+            <section class="ps-detail" data-detail="aussenposten-1" aria-labelledby="psAussenposten1Titel" hidden>
+                <p class="ps-detail__kenn">Planspiel · Lineare Algebra</p>
+                <h2 class="ps-detail__titel" id="psAussenposten1Titel">Außenposten</h2>
+                <p>Du leitest die Mondwerft. Aus Erz, Eis und Silikat werden Bauteile, aus den Bauteilen Module für die Stationen auf dem Mond. Deine Crew kommt mit Fragen, die du mit einem Diagramm oder einer Rechnung beantwortest. Danach entscheidest du, und der Lauf zeigt die Folgen.</p>
+                <ol class="ps-stufen">
+                    <li>
+                        <span class="ps-stufe__name">Stufe 1 · Mondwerft</span>
+                        <span class="ps-stufe__thema">Vom Auftrag zum Rohstoff</span>
+                        <span class="ps-stufe__kapitel">Zwei Funksprüche · Jede Tonne zählt</span>
+                    </li>
+                    <li>
+                        <span class="ps-stufe__name">Stufe 2 · Asteroidengürtel</span>
+                        <span class="ps-stufe__thema">Vom Rohstoff zum Produkt</span>
+                        <span class="ps-stufe__kapitel">Strandgut · Alles muss raus</span>
+                    </li>
+                </ol>
+                <p class="ps-detail__hinweis">Das nächste Kapitel öffnet sich, sobald du die Bilanz des vorigen erreichst. Einen Taschenrechner brauchst du nicht, ein Rechner für Matrizen ist eingebaut. Welche Rechnung zur Frage passt, entscheidest du. Jede Partie bringt neue Zahlen.</p>
+                <p class="ps-detail__lb">Aus dem Lernbereich
+                    <a href="{{ '/lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/' | relative_url }}">Mehrstufige Produktionsprozesse</a>, vorausgesetzt werden
+                    <a href="{{ '/lernbereiche/lineare-algebra/matrizenrechnung/' | relative_url }}">Matrizenrechnung</a> und
+                    <a href="{{ '/lernbereiche/lineare-algebra/lineare-gleichungssysteme/' | relative_url }}">Lineare Gleichungssysteme</a></p>
+            </section>
+        </div>
+        <footer class="sh-fenster__fuss">
+            <p class="sh-fenster__status" id="psStatus"></p>
+            <a class="knopf knopf--haupt" id="psLos" href="#">Spielen</a>
+        </footer>
+        <button class="sh-fenster__zu" type="button" data-zu aria-label="Schließen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </dialog>
 </div>
+<script src="{{ '/assets/js/spielstand.js' | relative_url }}"></script>
+<script src="{{ '/spielhalle/fenster.js' | relative_url }}"></script>
 <script src="{{ '/planspiele/planspiele.js' | relative_url }}"></script>

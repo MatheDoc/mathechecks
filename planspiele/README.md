@@ -1,13 +1,13 @@
 # Planspiele
 
-Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der Kopfzeile unter der Spielhalle. Man wählt ein Planspiel, sieht eine kurze Erläuterung (Gebiet, Stufen mit Thema und Kapiteln, Lernbereiche) und startet es. Anders als in der Spielhalle wählt man keinen Stoff: Ein Planspiel hat feste Kapitel mit eigenen Checks. Idee und Entscheidungen stehen in `docs/plattform/spiele.md`; diese Datei beschreibt den Aufbau.
+Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der Kopfzeile unter der Spielhalle. Ein Klick auf ein Planspiel öffnet ein Fenster mit kurzer Erläuterung (Gebiet, Stufen mit Thema und Kapiteln, Lernbereiche) und „Spielen“; wer schon Kapitel abgeschlossen hat, sieht das auf der Kachel und liest „Weiterspielen“. Anders als in der Spielhalle wählt man keinen Stoff: Ein Planspiel hat feste Kapitel mit eigenen Checks. Idee und Entscheidungen stehen in `docs/plattform/spiele.md`; diese Datei beschreibt den Aufbau.
 
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite (Jekyll, Layout `shell`): Kacheln, je Spiel ein Abschnitt `data-detail` mit der Erläuterung, Leiste mit „Spielen“. Lädt `spielhalle/spielhalle.css` mit (Kacheln `.sh-spiel`, Leiste `.sh-los` sehen aus wie in der Spielhalle). |
-| `planspiele.js` | Wahl des Spiels: Kachel markieren, Erläuterung zeigen, „Spielen“ verlinken. Die Wahl steht in der URL (`?spiel=bude-1`) und im Browser (`localStorage` `planspiele-spiel`). |
+| `index.html` | Startseite (Jekyll, Layout `shell`): Kacheln und ein Fenster (`<dialog>`), darin je Spiel ein Abschnitt `data-detail` mit der Erläuterung. Lädt `spielhalle/spielhalle.css` und `spielhalle/fenster.js` mit (Kacheln `.sh-spiel` und Fenster `.sh-fenster` wie in der Spielhalle). |
+| `planspiele.js` | Klick auf eine Kachel: Erläuterung im Fenster zeigen, „Spielen“ verlinken, abgeschlossene Kapitel aus `assets/js/spielstand.js` nennen. Die Spiele verlinken mit `?spiel=bude-1` zurück; dann liegt der Fokus auf ihrer Kachel. |
 | `planspiele.css` | Nur der Prototyp-Hinweis und die Erläuterung; alles andere aus `spielhalle.css`. |
 | `kasse.js` | Gemeinsamer Baustein aller Planspiele: Punktestand, Stand je Kapitel, Schlösser (siehe „Punkte und Schlösser“). |
 | `kapitel-baustein/` | Baustein für Spiele nach dem Kapitelmuster: Oberfläche der Kapitel, Rahmen des Spiels, Prüfskripte. Aufbau in dessen `README.md`. |

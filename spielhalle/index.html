@@ -8,7 +8,7 @@ page_css: /spielhalle/spielhalle.css
 permalink: /spielhalle/
 ---
 {% comment %}
-  Einstieg der Arcade-Spiele: Spiel wählen, Stoff wählen, los (Aufbau: spielhalle/README.md).
+  Einstieg der Arcade-Spiele: Klick auf ein Spiel öffnet ein Fenster mit Stoff und „Spielen“ (Aufbau: spielhalle/README.md).
   Stoff über alle Gebiete aus _data/checks.json; Logik in spielhalle/spielhalle.js, Format der Auswahl in spielhalle/stoff.js.
   Ein Spiel neu aufnehmen: Kachel unten ergänzen (data-spiel = Ordnername, data-min = Mindestzahl an Checks,
   data-gut-ab = ab wie vielen Checks das Spiel trägt, sonst Hinweis).
@@ -16,14 +16,14 @@ permalink: /spielhalle/
 <div class="spielhalle">
     <header class="sh-kopf">
         <h1>Spielhalle</h1>
-        <p>Kurzfragen aus deinem Stoff, verpackt in ein Spiel. Wähl ein Spiel und den Stoff, dann geht es los.</p>
+        <p>Kurzfragen aus deinem Stoff, verpackt in ein Spiel.</p>
+        <p class="sh-kopf__stoff" id="shStoffZeile" hidden></p>
     </header>
 
-    <section class="sh-block" aria-labelledby="shSpielTitel">
-        <h2 class="sh-block__titel" id="shSpielTitel">Spiel</h2>
-        <div class="sh-spiele" role="radiogroup" aria-labelledby="shSpielTitel">
-            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="spurt" data-min="1">
-                <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <section class="sh-block" aria-label="Spiele">
+        <div class="sh-spiele">
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="spurt" data-min="1">
+                <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
                     <rect width="240" height="110" fill="#0b0e1c" />
                     <path d="M0 40 H240" stroke="#2a3160" stroke-width="1" />
                     <path d="M112 40 L40 110 M117 40 L100 110 M123 40 L140 110 M128 40 L200 110" stroke="#2a3160" stroke-width="1.5" />
@@ -38,7 +38,7 @@ permalink: /spielhalle/
                 <span class="sh-spiel__text">Wähl mit deiner Spur die Antwort und halt das Tempo hoch.</span>
                 <span class="sh-spiel__merkmal">Tempo · Tastatur oder Touch</span>
             </button>
-            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="revier" data-min="2" data-gut-ab="4">
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="revier" data-min="2" data-gut-ab="4">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                     <rect width="240" height="110" fill="#0a0f1e" />
                     <g stroke="#0a0f1e" stroke-width="3">
@@ -57,7 +57,7 @@ permalink: /spielhalle/
                 <span class="sh-spiel__text">Erobere Felder mit richtigen Antworten und setz darauf, wie sicher du dir bist.</span>
                 <span class="sh-spiel__merkmal">Rundenbasiert · gegen eine Computergegnerin</span>
             </button>
-            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="rotstift" data-min="1">
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="rotstift" data-min="1">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                     <rect width="240" height="110" fill="#1a100a" />
                     <rect x="66" y="14" width="112" height="90" rx="3" fill="#ece5d0" transform="rotate(-4 122 59)" />
@@ -73,11 +73,18 @@ permalink: /spielhalle/
         </div>
     </section>
 
-    <section class="sh-block" aria-labelledby="shStoffTitel">
-        <div class="sh-block__kopf">
-            <h2 class="sh-block__titel" id="shStoffTitel">Stoff</h2>
-            <button class="knopf knopf--still" type="button" id="shLeeren" hidden>Auswahl leeren</button>
-        </div>
+    <dialog class="sh-fenster" id="shFenster" aria-labelledby="shFensterTitel">
+        <div class="sh-fenster__inhalt" tabindex="-1">
+            <div class="sh-fenster__bild" data-bild></div>
+            <h2 class="sh-fenster__titel" id="shFensterTitel"></h2>
+            <p id="shFensterText"></p>
+            <p class="sh-fenster__merkmal" id="shFensterMerkmal"></p>
+            <div class="sh-stoff">
+                <p class="sh-stoff__text"><strong>Dein Stoff</strong> <span id="shStoffText"></span></p>
+                <button class="knopf" type="button" id="shAendern" aria-controls="shAuswahl">Ändern</button>
+                <button class="knopf" type="button" id="shLeeren">Leeren</button>
+            </div>
+            <div id="shAuswahl">
         {% assign gebiete_sorted = site.data.gebiete | sort: "order" %}
         {% for g in gebiete_sorted %}
         {% assign g_lbs = site.data.lernbereiche | where: "gebiet", g.key | sort: "didactic_order" %}
@@ -109,12 +116,15 @@ permalink: /spielhalle/
         </div>
         {% endif %}
         {% endfor %}
-    </section>
-
-    <div class="sh-los">
-        <p class="sh-los__text" id="shStatus" aria-live="polite"></p>
-        <button class="knopf knopf--haupt" type="button" id="shLos" disabled>Los</button>
-    </div>
+            </div>
+        </div>
+        <footer class="sh-fenster__fuss">
+            <p class="sh-fenster__status" id="shStatus" aria-live="polite"></p>
+            <button class="knopf knopf--haupt" type="button" id="shLos" disabled>Spielen</button>
+        </footer>
+        <button class="sh-fenster__zu" type="button" data-zu aria-label="Schließen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </dialog>
 </div>
 <script src="{{ '/spielhalle/stoff.js' | relative_url }}"></script>
+<script src="{{ '/spielhalle/fenster.js' | relative_url }}"></script>
 <script src="{{ '/spielhalle/spielhalle.js' | relative_url }}"></script>

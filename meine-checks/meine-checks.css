@@ -305,3 +305,28 @@ a.mc-format:focus-visible {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* ── Leiste unten beim Bearbeiten ── */
+.sh-los {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 14px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.sh-los__text {
+    margin: 0;
+    font-size: .92rem;
+    color: var(--text-body);
+}
+
+.sh-los .knopf {
+    min-width: 96px;
+}
