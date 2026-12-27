@@ -2,7 +2,7 @@
 python pruefe_bild.py [ordner ...]            ohne Ordner alle Kapitel auf dem Baustein, höchstens drei Fenster zugleich
 python pruefe_bild.py --spiel ordner ...      Startseite, Schlösser und Speichern eines Planspiels (pruefe_spiel.html)
 python pruefe_bild.py --bilder ziel ordner    von jedem Schritt eine Aufnahme nach ziel"""
-import json, subprocess, sys, tempfile, threading
+import json, os, subprocess, sys, tempfile, threading
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,11 +11,12 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 HIER = Path(__file__).resolve().parent
 WURZEL = HIER.parents[1]   # Hauptordner: Kapitel liegen unter planspiele/ und docs/prototypen/
-EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' if os.name == 'nt' else os.environ.get('BROWSER_BIN', '/opt/pw-browsers/chromium')
+MATHJAX = os.environ.get('MATHJAX')   # Ordner es5 des npm-Pakets mathjax@3, falls das CDN nicht erreichbar ist
 tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
 
 def edge(*arg):
-    return [EDGE, '--headless=new', '--disable-gpu', '--no-first-run', f'--user-data-dir={tempfile.mkdtemp(dir=tmp.name)}', *arg]
+    return [EDGE, '--headless=new', *([] if os.name == 'nt' else ['--no-sandbox']), '--disable-gpu', '--no-first-run', f'--user-data-dir={tempfile.mkdtemp(dir=tmp.name)}', *arg]
 
 def bilder(ziel, ordner):
     ziel = Path(ziel).resolve()
@@ -37,6 +38,14 @@ def spiele(ordner, seite='pruefe_bild'):
     class Server(SimpleHTTPRequestHandler):
         def __init__(self, *a):
             super().__init__(*a, directory=str(WURZEL))
+        def do_GET(self):
+            if MATHJAX and self.path.startswith('/mj/'):
+                d = Path(MATHJAX + self.path[3:]).read_bytes(); art = 'font/woff' if self.path.endswith('woff') else 'text/javascript'
+            elif MATHJAX and self.path.split('?')[0].endswith('kapitel-baustein/kapitel.js'):
+                d = (WURZEL / 'planspiele/kapitel-baustein/kapitel.js').read_text(encoding='utf-8').replace('https://cdn.jsdelivr.net/npm/mathjax@3/es5/', '/mj/').encode(); art = 'text/javascript; charset=utf-8'
+            else:
+                return super().do_GET()
+            self.send_response(200); self.send_header('Content-Type', art); self.send_header('Content-Length', str(len(d))); self.end_headers(); self.wfile.write(d)
         def do_POST(self):
             name = self.path.split('?')[1]
             erg[name] = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
@@ -51,7 +60,7 @@ def spiele(ordner, seite='pruefe_bild'):
     def fenster(auftrag):
         o, i = auftrag
         p = subprocess.Popen(edge('--window-size=1400,900', '--remote-debugging-port=0', f'http://127.0.0.1:{srv.server_port}/planspiele/kapitel-baustein/{seite}.html?kapitel={o}&teil={i}&teile={teile}'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        da[f'{o}/{i}'].wait(150)
+        da[f'{o}/{i}'].wait(400)
         p.kill()
         p.wait()
     with ThreadPoolExecutor(3) as pool:

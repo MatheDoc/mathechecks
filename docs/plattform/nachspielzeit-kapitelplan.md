@@ -124,6 +124,18 @@ Bedingungen für die Ziehung:
 
 Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
 
+## Bauregeln aus den Rückmeldungen des Autors
+
+Stand 2026-12-27, gelten auch für die übrigen Kapitel:
+
+- **Einfach bleiben:** nicht zu schwer, Bedienung ohne Erklärung, ein rundes Szenario ohne Nebengeschichten. Jede Frage gehört zum laufenden Fall, die Reihenfolge der Fragen richtet sich danach. Neues wird eingeführt, bevor damit gerechnet wird; Übergänge fassen zusammen, was gerade geklärt ist.
+- **Aufteilung:** links die vorliegenden Angaben, nur zum aktuellen Fall, ebenso der Notizblock; in der Mitte eine Person mit Sprechblase und Eingabe; rechts die Werkzeuge, dazu zählen Tilgungsplan und Formelblatt.
+- **Onkel Ralle:** Erst erklärt jemand die Lage und stellt die Frage, dann antwortet Ralle darauf direkt über der Aufgabe. Er sagt, was er ausrechnet, nicht nur „das ist leicht“.
+- **Sprechblasen:** kein Fettdruck, keine Anspielung, die man erst enträtseln muss.
+- **Begriffe:** In Plan, Formelblatt, Aufgabe und Vertrag heißt es Annuität, in der Sprechblase darf umschrieben werden („Die Bank bekommt jährlich …“).
+- **Blättern** (`blaettern: true`) und **„→ Antwort“** (`antwort: true` am Taschenrechner) gehören in jedes Kapitel.
+- **Kulisse:** hochwertig, aber im Hintergrund.
+
 ## Reihenfolge
 
 1. **Das Handgeld** mit dem Spielrahmen (gebaut am 2026-12-26).

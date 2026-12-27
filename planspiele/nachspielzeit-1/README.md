@@ -63,3 +63,13 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - Beträge antippen setzt sie in den Taschenrechner.
 - **Ratenleiste** für gleiche Zahlungen: `Zeitstrahl.raten({ n, vor })`, ein Punkt je Zahlung, zu Neujahr (`vor`, Jahr 0 bis n − 1) oder zu Silvester (Jahr 1 bis n). Antippen zeigt, wie viele Jahre eine Zahlung bis zum Ende liegt. Stand: `rate: null`. Mit `heute: true` zeigt sie, in wie vielen Jahren eine Zahlung kommt (Barwert). Mit `fehlt: true` sind es Entnahmen, und sie zeigt, wie lange das Geld bis zum Ende fehlt. Ab 15 Jahren stehen nur Anfang und Ende da.
 - Einbinden: `stichtag: null` im Stand (`neu`) und `aktionen: { …, ...Zeitstrahl.aktionen }`. Je Bildschirm nur ein Zeitstrahl.
+
+## Prüfen ohne Windows (Cloud)
+
+Vorbereitung im Scratchpad: `npm pack mathjax@3` entpacken und `MATHJAX` auf den Ordner `package/es5` setzen (das CDN ist dort gesperrt), Deno mit `npm install deno`. Chromium und Playwright sind vorhanden.
+
+- Logik: je Kapitel `pruefe_logik.js` (Deno, mit `--allow-read --allow-write`), danach `pruefe_logik.py`.
+- Bildschirme: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/nachspielzeit-1/<kapitel>`, Startseite mit `--spiel planspiele/nachspielzeit-1`. Höchstens vier Kapitel zugleich.
+- `../nachspielzeit-gemeinsam/pruefen/aufnahme.js`: Aufnahmen einzelner Schritte.
+- `../nachspielzeit-gemeinsam/pruefen/blaettern.js`: spielt Kapitel durch und prüft das Blättern.
+- `../nachspielzeit-gemeinsam/pruefen/testfassung.py`: alle Kapitel in einer Datei zum Verschicken, danach `testfassung_spielen.js`. Neue Kapitel sind automatisch dabei.
