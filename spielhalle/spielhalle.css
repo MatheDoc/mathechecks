@@ -252,10 +252,12 @@
 /* ── Fenster zum Spiel: Bild, kurze Info, unten immer „Spielen“ (fenster.js) ── */
 .sh-fenster {
     --bild-hoehe: 150px;
+    --oben: max(16px, 6dvh);
     width: min(640px, 100vw - 32px);
     max-width: none;
-    max-height: min(780px, 100dvh - 32px);
-    margin: auto;
+    max-height: min(780px, 100dvh - var(--oben) - 16px);
+    /* Oben verankert: Klappt der Stoff auf, wächst das Fenster nach unten und „Fertig“ steht, wo „Ändern“ war */
+    margin: var(--oben) auto auto;
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--border);
@@ -361,15 +363,20 @@
     margin-left: auto;
 }
 
-/* Stoff im Fenster: gewählter Stoff als Satz, die Liste erst auf „Ändern“ */
+/* Stoff im Fenster: gewählter Stoff als Satz, die Liste erst auf „Ändern“. Die Zeile bleibt beim Scrollen unter dem
+   Bildstreifen stehen, damit „Fertig“ (Liste zuklappen) erreichbar ist. */
 .sh-stoff {
     display: flex;
     align-items: center;
     gap: 8px;
+    position: sticky;
+    top: 64px;
+    z-index: 1;
     min-height: 48px;
     margin-top: 18px;
-    padding-top: 14px;
+    padding: 12px 0;
     border-top: 1px solid var(--border);
+    background: var(--panel-solid);
 }
 
 .sh-stoff .sh-stoff__text {
@@ -378,13 +385,17 @@
     margin: 0;
 }
 
+#shAendern {
+    min-width: 96px;
+}
+
 .sh-stoff__text strong {
     display: block;
     color: var(--text);
 }
 
 #shAuswahl {
-    margin-top: 14px;
+    margin-top: 6px;
 }
 
 @media (max-width: 600px) {
@@ -392,7 +403,7 @@
         --bild-hoehe: 120px;
         width: 100vw;
         max-height: calc(100dvh - 24px);
-        margin-bottom: 0;
+        margin: auto 0 0;
         border-width: 1px 0 0;
         border-radius: 12px 12px 0 0;
     }
@@ -418,6 +429,10 @@
 @media (max-height: 520px) {
     .sh-fenster {
         --bild-hoehe: 64px;
+    }
+
+    .sh-stoff {
+        position: static;
     }
 }
 

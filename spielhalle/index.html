@@ -81,8 +81,8 @@ permalink: /spielhalle/
             <p class="sh-fenster__merkmal" id="shFensterMerkmal"></p>
             <div class="sh-stoff">
                 <p class="sh-stoff__text"><strong>Dein Stoff</strong> <span id="shStoffText"></span></p>
-                <button class="knopf" type="button" id="shAendern" aria-controls="shAuswahl">Ändern</button>
                 <button class="knopf" type="button" id="shLeeren">Leeren</button>
+                <button class="knopf" type="button" id="shAendern" aria-controls="shAuswahl" aria-expanded="false">Ändern</button>
             </div>
             <div id="shAuswahl">
         {% assign gebiete_sorted = site.data.gebiete | sort: "order" %}

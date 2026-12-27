@@ -1,6 +1,6 @@
 # Spielhalle
 
-Einstieg der Arcade-Spiele unter `/spielhalle/`, verlinkt im Drei-Punkte-Menü der Kopfzeile. Ein Klick auf ein Spiel öffnet ein Fenster mit kurzer Info, dem Stoff (Checks aus allen Gebieten) und „Spielen“. Der zuletzt gewählte Stoff ist schon eingetragen, die Liste klappt erst auf „Ändern“ auf. Idee und Entscheidungen stehen in `docs/plattform/spiele.md` (Abschnitt „Spielhalle“); diese Datei beschreibt den Aufbau. Die Planspiele (Bude, Velotec) gehören nicht hierher, sie haben eine eigene Startseite unter `/planspiele/` (`planspiele/README.md`).
+Einstieg der Arcade-Spiele unter `/spielhalle/`, verlinkt im Drei-Punkte-Menü der Kopfzeile. Ein Klick auf ein Spiel öffnet ein Fenster mit kurzer Info, dem Stoff (Checks aus allen Gebieten) und „Spielen“. Der zuletzt gewählte Stoff ist schon eingetragen, die Liste klappt mit „Ändern“ auf und mit „Fertig“ wieder zu. Idee und Entscheidungen stehen in `docs/plattform/spiele.md` (Abschnitt „Spielhalle“); diese Datei beschreibt den Aufbau. Die Planspiele (Bude, Velotec) gehören nicht hierher, sie haben eine eigene Startseite unter `/planspiele/` (`planspiele/README.md`).
 
 ## Dateien
 

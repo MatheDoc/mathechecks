@@ -51,7 +51,9 @@
     $('shStoffZeile').textContent = `Dein Stoff: ${stoffText()}`;
     $('shStoffText').textContent = stoffText() || 'Noch nichts gewählt.';
     $('shAuswahl').hidden = !listeOffen;
-    $('shAendern').hidden = listeOffen;
+    $('shAendern').textContent = listeOffen ? 'Fertig' : 'Ändern';
+    $('shAendern').setAttribute('aria-expanded', String(listeOffen));
+    $('shAendern').hidden = n === 0;                     // ohne Stoff bleibt die Liste offen
     $('shLeeren').hidden = !listeOffen || n === 0;
     const k = kachel(spiel);
     if (!k) return;
@@ -78,7 +80,11 @@
   function aendere(fn) { fn(); sichere(); male(); }
 
   kacheln.forEach(k => k.addEventListener('click', () => oeffne(k)));
-  $('shAendern').addEventListener('click', () => { listeOffen = true; male(); });
+  $('shAendern').addEventListener('click', () => {
+    listeOffen = !listeOffen;
+    male();
+    if (!listeOffen) $('shFenster').querySelector('.sh-fenster__inhalt').scrollTop = 0;
+  });
 
   for (const el of lbs) {
     const set = auswahl.get(el.dataset.lb);
