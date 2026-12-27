@@ -51,10 +51,10 @@
   const rechts = s => (K.ab(4) ? Formelblatt.karte() : plan(s)) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab(4) ? 'z. B. 1,05^4' : 'z. B. 4000*0,05', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { laden, k, m, n } = s;
-    return was === 0 ? ['chefin', `${laden.name} läuft jetzt ${jahre(k)}. Leider lief der Kaffee auch, und zwar über den Tilgungsplan. Das Steuerbüro will heute wissen, wie viel vom Kredit noch offen ist. Eine Zeile ist halbwegs trocken geblieben. Von da aus rechnen wir weiter.`]
-      : was === 'meldung' ? ['chefin', `Das Steuerbüro ist am Telefon. Es fehlt nur noch die letzte Zelle: Was war am Ende von Jahr ${s.k} noch offen?`]
+    return was === 0 ? ['beraterin', `${laden.name} läuft jetzt ${jahre(k)}. Leider lief der Kaffee auch, und zwar über den Tilgungsplan. Das Steuerbüro will heute wissen, wie viel vom Kredit noch offen ist. Eine Zeile ist halbwegs trocken geblieben. Von da aus rechnen wir weiter.`]
+      : was === 'meldung' ? ['beraterin', `Das Steuerbüro ist am Telefon. Es fehlt nur noch die letzte Zelle: Was war am Ende von Jahr ${s.k} noch offen?`]
       : was === 4 ? [laden.wer, `${KAEUFER[laden.key]} In ${jahren(m)} soll es so weit sein. Dann muss ich den Kredit ablösen, also alles, was noch offen ist, auf einmal zurückzahlen.`]
-      : was === 'abloese' ? ['chefin', `Die Zahlung bleibt, wie sie ist: ${eur(s.A)} im Jahr. Heute sind ${eur(s.E)} offen, die Bank nimmt ${pz(s.p)} Zinsen. Der Verkauf ist in ${jahren(s.m)}. Wie viel ist dann noch offen?`] : null; };
+      : was === 'abloese' ? ['beraterin', `Die Zahlung bleibt, wie sie ist: ${eur(s.A)} im Jahr. Heute sind ${eur(s.E)} offen, die Bank nimmt ${pz(s.p)} Zinsen. Der Verkauf ist in ${jahren(s.m)}. Wie viel ist dann noch offen?`] : null; };
 
   /* ================= Lauf: oben die Restschuld mit der gemeldeten Summe, darunter jede Zahlung geteilt in Zinsen und Tilgung ================= */
   /* V: je Jahr Restschuld am Ende, Zinsen, Tilgung; ab: Nummer des ersten Jahres */
@@ -99,7 +99,7 @@
       start: { titel: 'Wer hat gekleckert?', text: 'Der Laden läuft, der Kredit auch. Nur der Tilgungsplan hat zu viel Kaffee abbekommen. Such dir einen Laden aus und finde heraus, was unter den Flecken stand.', hilfe: 'Tilgungsplan, Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    blaettern: true, leute: LEUTE, neu: () => Formelblatt.neu('restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male: Tilgungsplan.spiegel, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Tilgungsplan.aktionen }, meldung,
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => Formelblatt.neu('restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male: Tilgungsplan.spiegel, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Tilgungsplan.aktionen }, meldung,
     wertText: q => q.felder ? q.felder.map((f, i) => `${f} ${eur(q.soll[i], 2)}`).join(' · ') : q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {
       const [a, b] = P.LAEDEN.filter(m => m !== s.laden);

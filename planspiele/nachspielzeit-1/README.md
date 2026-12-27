@@ -6,8 +6,8 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 |---|---|---|
 | Anpfiff | Das Handgeld (`handgeld/`) | gebaut am 2026-12-26, vom Autor gesichtet und überarbeitet am selben Tag |
 | | Zwei Verträge (`vertraege/`) | gebaut am 2026-12-26, vom Autor gesichtet |
-| Abpfiff | Solange es läuft (`laeuft/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
-| | Rente mit 34 (`rente34/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
+| Abpfiff | Solange es läuft (`laeuft/`) | gebaut am 2026-12-26, vom Autor gesichtet, zweiter Teil am 2026-12-27 neu |
+| | Rente mit 34 (`rente34/`) | gebaut am 2026-12-26, zweiter Teil am 2026-12-27 neu, vom Autor noch nicht gesichtet |
 | | Das muss reichen (`reichen/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut und vom Autor gesichtet am 2026-12-26, danach überarbeitet |
 | | Kaffeeflecken (`kaffee/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
@@ -21,10 +21,12 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 
 | Datei | Inhalt |
 |---|---|
-| `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Mila, Rudi und Henk (`ABPFIFF`), Café, Fitnessstudio und Hotel (`LEBEN`), Schreibweisen für Jahre, Prozent, Zinsfaktoren. Ohne Browser nutzbar. |
+| `klienten.js` | `Klienten`: Mika, Dario und Leni (`ANPFIFF`), Mila, Rudi und Henk (`ABPFIFF`), Café, Fitnessstudio und Hotel (`LEBEN`), Schreibweisen für Jahre, Prozent, Zinsfaktoren, Namensschild der Beraterin (`nenne`). Ohne Browser nutzbar. |
 | `formelblatt.js` | `Formelblatt`: Formeln am Bildschirm umstellen und auswerten. `tu`, `frei` und `wert` sind ohne Browser nutzbar. |
 | `zeitstrahl.js` | `Zeitstrahl`: wann welche Zahlung kommt, siehe unten |
 | `lauf.js` | `NachLauf`: Säulen Jahr für Jahr, Legende, Text und Strecken für die Läufe |
+| `renten.js` | `Renten`: End- und Barwert, Laufzeiten, Konto, Terme und Wertung für „Solange es läuft“ und „Rente mit 34“. Ohne Browser nutzbar. |
+| `rentenlauf.js` | `RentenLauf`: die Läufe Ansparen und Auszahlen für dieselben Kapitel, nach `lauf.js` laden |
 | `tilgungsplan.js` | `Tilgungsplan`: Plan mit Lücken, siehe unten |
 | `leben.css` | Farben der Stufe „Das zweite Leben“ und Aussehen des Tilgungsplans, nach `nachspielzeit.css` laden |
 | `abpfiff.css` | Farben der Stufe Abpfiff, nach `nachspielzeit.css` laden |
@@ -45,6 +47,7 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - Mehrere Formeln: `Formelblatt.neu('annuitaet', 'laufzeit')` zeigt oben einen Umschalter („mit $K_0$“, „mit $T_1$“). Welche passt, sagt das Blatt nicht. `loesbar` nennt die Größen, nach denen sich eine Formel hier umstellen lässt; die Annuitätenformel führt zu $A$ und $K_0$, nach $n$ geht es über $A = T_1 \cdot q^n$.
 - Rentenendwert: `Formelblatt.neu('endwertNach', 'endwertVor')` mit den Umschaltern „nachschüssig“ und „vorschüssig“. Welche Zahlungsweise vorliegt, entscheidet man selbst. Nach $n$ braucht es vier bis fünf Schritte, deshalb hat die Formel eine eigene Grenze (`tiefe`).
 - Rentenbarwert: `Formelblatt.neu('barwertNach', 'barwertVor')`. Für die Laufzeit gibt es zwei eigene Schritte: „$q^n$ ausklammern“ bringt alle Glieder mit $q^n$ auf eine Seite, danach teilt „: ( … )“ durch die Klammer daneben. Beide sind nur wählbar, wenn sie gehen. Der Weg entspricht Skript und Beispiel zu Check 02.
+- End- und Barwert gemischt: `Formelblatt.neu('endwertNach', 'endwertVor', 'barwertNach', 'barwertVor')`, dann stehen oben zwei Schalter, Endwert/Barwert und nachschüssig/vorschüssig.
 - Kapitalaufbau und Kapitalabbau: `Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor')`. Oben stehen zwei Schalter, Aufbau/Abbau und nachschüssig/vorschüssig (`paar`). „+ Bruch“ und „− Bruch“ meinen den Rentenendwert in der Formel. „$q^n$ ausklammern“ fasst auch hier alle Glieder mit $q^n$ zusammen.
 - Restschuld: `Formelblatt.neu('restschuld')`, umstellbar nach $RK_k$, $K_0$ und $A$. Die Jahre heißen hier $k$ wie im Skript (`namen`, `sagt`). Neben anderen Formeln heißt der Umschalter „mit $RK_k$“ („Verlängerung“, „Gute Jahre, schlechte Jahre“).
 - Weitere Formeln kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.

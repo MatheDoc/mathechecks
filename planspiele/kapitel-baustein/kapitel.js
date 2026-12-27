@@ -40,7 +40,9 @@ const Kapitel = (() => {
   const frageJetzt = () => akt().typ === 'frage' ? S.F[akt().was] : null;
 
   /* ================= Leute (leute.js): Der Ausdruck folgt der Antwort und verrät nichts, bevor geantwortet ist. ================= */
-  const rede = (wer, text, laune) => `<div class="person frisch"><div>${Leute.kopf(k.leute[wer], k.logik.LEUTE[wer], laune)}${pfeile()}</div><div class="rede"><b class="wer">${k.logik.LEUTE[wer]}</b>${text}</div></div>`;
+  /* Name über der Sprechblase; nenne(wer, s) im Kapitel macht ihn von der Partie abhängig („Henks Beraterin“) */
+  const nenne = wer => k.nenne && S && S.s && k.nenne(wer, S.s) || k.logik.LEUTE[wer];
+  const rede = (wer, text, laune) => `<div class="person frisch"><div>${Leute.kopf(k.leute[wer], nenne(wer), laune)}${pfeile()}</div><div class="rede"><b class="wer">${nenne(wer)}</b>${text}</div></div>`;
 
   /* ================= Kulisse ================= */
   const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0, malt = null;
@@ -151,7 +153,7 @@ const Kapitel = (() => {
     let a = S.nr; while (a && ABLAUF[a - 1].typ !== 'lauf') a--;
     return ABLAUF.slice(a, S.nr + 1).flatMap(({ was }, d) => { const nr = a + d, m = k.meldung(was, S.s); return [...m ? [{ nr, m }] : [], ...!m || nr < S.nr || S.gelesen.includes(was) ? [{ nr }] : []]; });
   }
-  const sprecher = ({ nr, m }) => k.logik.LEUTE[m ? m[0] : ABLAUF[nr].typ === 'frage' ? S.F[ABLAUF[nr].was].wer : ABLAUF[nr].e.stelle(S.s).rede[0]];
+  const sprecher = ({ nr, m }) => nenne(m ? m[0] : ABLAUF[nr].typ === 'frage' ? S.F[ABLAUF[nr].was].wer : ABLAUF[nr].e.stelle(S.s).rede[0]);
   function pfeile() {
     if (!k.blaettern) return ''; const L = karten(), i = S.blick == null ? L.length - 1 : S.blick; if (L.length < 2) return '';
     const knopf = (z, zeichen, wort) => `<button data-act="blaettere" data-z="${z}"${L[z] ? ` aria-label="${wort}: ${sprecher(L[z])}" title="${wort}: ${sprecher(L[z])}"` : ' style="visibility:hidden" tabindex="-1" aria-hidden="true"'}>${zeichen}</button>`;

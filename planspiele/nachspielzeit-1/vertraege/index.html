@@ -37,8 +37,8 @@
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { wer, bei } = s;
-    return was === 0 ? ['chefin', `Zwei ${bei.art} wollen ${wer.name}. Vertrag B zahlt sofort ${eur(s.b0)} und in ${jahren(s.n)} noch einmal ${eur(s.b1)}. Vertrag A zahlt alles auf einen Schlag, aber der Betrag steckt in einem Umschlag. Den machen wir erst auf, wenn wir wissen, was wir wollen.`]
-      : was === 'grenze' ? ['chefin', `Jetzt legen wir unsere Grenze fest, und erst dann geht der Umschlag auf. Steht mindestens dieser Betrag drin, nehmen wir Vertrag A. Sonst nehmen wir B. Die Bank zahlt ${pz(s.p)}. Wie viel muss also mindestens drinstehen?`]
+    return was === 0 ? ['beraterin', `Zwei ${bei.art} wollen ${wer.name}. Vertrag B zahlt sofort ${eur(s.b0)} und in ${jahren(s.n)} noch einmal ${eur(s.b1)}. Vertrag A zahlt alles auf einen Schlag, aber der Betrag steckt in einem Umschlag. Den machen wir erst auf, wenn wir wissen, was Vertrag B heute wert ist.`]
+      : was === 'grenze' ? ['beraterin', `Jetzt legen wir unsere Grenze fest, und erst dann geht der Umschlag auf. Steht mindestens dieser Betrag drin, nehmen wir Vertrag A. Sonst nehmen wir B. Die Bank zahlt ${pz(s.p)}. Wie viel muss also mindestens drinstehen?`]
       : was === 4 ? ['verhandler', `${s.besser === 'a' ? `Unser Angebot über ${eur(s.a0)} hat also gewonnen. Sehr klug!` : `${eur(s.a0)} waren also zu wenig. Gut, wir legen nach: ${eur(s.G)}, damit schlagen wir Vertrag B.`} Nur eine Kleinigkeit noch: Heute haben wir bloß ${eur(s.so)} dabei. Der Rest kommt später.`]
       : was === 'rest' ? ['verhandler', `Heute gibt es ${eur(s.so)}, der Rest kommt in ${jahren(s.m)}. Wie viel soll das dann sein? Nennt mir einfach einen Betrag, dann schreibe ich ihn in den Vertrag. Aber bitte fair bleiben.`] : null; };
 
@@ -101,7 +101,7 @@
       start: { titel: 'Wer hat die Wahl?', text: 'Zwei Verträge liegen auf dem Tisch. Der eine zahlt alles sofort, der andere später mehr. Such dir einen Fall aus und finde heraus, welcher Vertrag heute mehr wert ist.', hilfe: 'Zeitstrahl, Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    blaettern: true, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('zinseszins'), stichtag: null }), bild: (x, W, H, m) => auftritt(x, W, H, m.key), kulisse: zimmer, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('zinseszins'), stichtag: null }), bild: (x, W, H, m) => auftritt(x, W, H, m.key), kulisse: zimmer, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
     pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < .1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {

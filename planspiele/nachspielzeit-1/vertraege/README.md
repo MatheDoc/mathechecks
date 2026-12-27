@@ -33,7 +33,7 @@ Frage 4 geht mit der späteren Zahlung ein Jahr zurück, Entscheidung 1 geht den
 
 ## Wertung
 
-Entscheidungen: höchstens 1 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Gewertet wird die Grenze, nicht der Umschlag: Eine zu hohe Grenze kann zufällig zur richtigen Unterschrift führen. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Gewertet wird die Grenze, nicht der Umschlag: Eine zu hohe Grenze kann zufällig zur richtigen Unterschrift führen. Höchstens 650 Punkte, schlechtester Durchgang −450.
 
 - 0 Punkte bringen: Ralles Rat, beide Zahlungen abgezinst, erste Zahlung vergessen, Wert am Ende statt heute (Entscheidung 1); alles aufgezinst, abgezinst statt aufgezinst, Vorschlag aus Frage 6 (Entscheidung 2).
 - 50 Punkte bringen Rechnungen ohne Zinsen auf die Zinsen und in der Regel ein Jahr zu wenig. Bei vier bis acht Jahren macht das kaum mehr als 5 % aus.

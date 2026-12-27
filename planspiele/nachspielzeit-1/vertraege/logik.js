@@ -4,7 +4,7 @@
    Danach zahlt A nur so sofort, off bleibt offen, soll ist die passende Restzahlung in m Jahren. p, q: Zinssatz und Zinsfaktor der Bank. */
 const Vertraege = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { ANPFIFF, jahre, jahren, pz, fak, qt, kurz } = Klienten;
-  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', mika: 'Mika', dario: 'Dario', leni: 'Leni', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin', verhandler: 'Unterhändler von A' };
+  const LEUTE = { beraterin: 'Beraterin', bank: 'Bankberater', mika: 'Mika', dario: 'Dario', leni: 'Leni', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin', verhandler: 'Unterhändler von A' };
   /* besser: welcher Vertrag heute mehr wert ist, sobald der Umschlag offen ist. In der Summe zahlt B immer mehr. */
   const FAELLE = { besser: ['a', 'b'] };
   /* wer dahintersteckt: art „zwei Teams“, a und b die Namen */
@@ -19,7 +19,7 @@ const Vertraege = (() => {
     dario: { b0: [50, 110, 10], b1: [130, 230, 10], r: 1000 },
     leni: { b0: [150, 300, 10], b1: [350, 650, 10], r: 5000 },
   };
-  const SEHR = .01, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
+  const SEHR = .002, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + .01 ? 'gut' : d <= NOCH * soll + .01 ? 'brauchbar' : 'daneben'; };
   const fern = (v, soll, um = 1.08 * NOCH) => Math.abs(v - soll) > um * soll, cent = x => Math.round(x * 100 + 1e-7) / 100, rund = (x, s) => Math.round(x / s) * s;
 
@@ -44,12 +44,12 @@ const Vertraege = (() => {
       if (i % 4000 === 0) { anteil = z.aus(75, 87) / 100; wachs = z.aus(117, 142) / 100; }
       const b0 = 1000 * z.aus(...Z.b0), b1 = 1000 * z.aus(...Z.b1), n = z.aus(4, 8), p = z.einer([3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.75, 5, 5.25, 5.5]), q = fak(p), summe = b0 + b1, B1 = b1 / q ** n, K = b0 + B1;
       if (b1 === 2 * b0 || Math.abs(K / summe - anteil) > .01) continue;
-      if (![summe, summe / q ** n, B1, b0 * q ** n + b1, b0 + b1 / q].every(v => fern(v, K)) || !fern(b0 + b1 / (1 + n * p / 100), K, 1.2 * SEHR) || !fern(b0 + b1 * (1 - n * p / 100), K, 1.2 * SEHR)) continue;
+      if (![summe, summe / q ** n, B1, b0 * q ** n + b1, b0 + b1 / q].every(v => fern(v, K)) || !fern(b0 + b1 / (1 + n * p / 100), K, .012) || !fern(b0 + b1 * (1 - n * p / 100), K, .012)) continue;
       const a0 = rund(K * z.aus(...besser === 'a' ? [104, 110] : [88, 96]) / 100, Z.r); if (besser === 'a' ? a0 < 1.03 * K || a0 > .97 * summe : a0 > .97 * K) continue;
       const G = besser === 'a' ? a0 : Math.ceil(K / Z.r) * Z.r; if (G >= .985 * summe) continue;
       /* zweiter Teil */
       const so = rund(G * z.aus(35, 65) / 100, 5 * Z.r), off = G - so, m = z.aus(4, 8), soll = off * q ** m;
-      if (m === n || so === b0 || so === off || Math.abs(q ** m - wachs) > .02 || ![off, G * q ** m - so, G * q ** m, off * q, off / q ** m, so, so * q ** m].every(v => fern(v, soll)) || !fern(off * (1 + m * p / 100), soll, 1.05 * SEHR)) continue;
+      if (m === n || so === b0 || so === off || Math.abs(q ** m - wachs) > .02 || ![off, G * q ** m - so, G * q ** m, off * q, off / q ** m, so, so * q ** m].every(v => fern(v, soll)) || !fern(off * (1 + m * p / 100), soll, .0105)) continue;
       /* Nebenfragen: anderes Angebot für b0 mit Zinswechsel; Vorschlag x für den Rest in h Jahren */
       if (Math.abs(b0 * q ** n - b1) < .02 * b1) continue;
       const lock = z.aus(0, 1), an = angebot(z, lock, b0, n, p); if (!an) continue;
@@ -99,9 +99,9 @@ const Vertraege = (() => {
     v2({ id: 'offen', wer: ich, frage: `Moment. Wie viel vom vereinbarten Geld fehlt mir denn dann heute?`, soll: off, bekannt: [[so, 'der Teil, der sofort kommt'], [G, 'das ganze vereinbarte Geld'], [G + so, 'die Summe statt des Unterschieds']],
       tipp: `Vereinbart ist eine Zahlung, die ganz heute kommen sollte. Ein Teil davon kommt auch.`, weg: `$${t(G)}-${t(so)}=${t(off)}$`, merke: `Heute bleiben ${eur(off)} offen` });
     /* 5: groß, Zinssatz oder Laufzeit */
-    [() => v2({ id: 'zinssatz', ...eins, einheit: '%', wert: GROSS, wer: 'chefin', frage: `Der Unterhändler schlägt vor: „Statt ${eur(off)} heute gibt es ${eur(x)} in ${jahren(h)}.“ Das klingt großzügig. Wie viel Prozent Zinsen im Jahr sind das?`, soll: ps, bekannt: [[100 * (x - off) / off / h, 'der Zinssatz ohne Zinsen auf die Zinsen'], [100 * (x - off) / off, 'das Wachstum über die ganze Zeit'], [1 + ps / 100, 'der Zinsfaktor'], [p, 'der Zinssatz der Bank']],
+    [() => v2({ id: 'zinssatz', ...eins, einheit: '%', wert: GROSS, wer: 'beraterin', frage: `Der Unterhändler schlägt vor: „Statt ${eur(off)} heute gibt es ${eur(x)} in ${jahren(h)}.“ Das klingt großzügig. Wie viel Prozent Zinsen im Jahr sind das?`, soll: ps, bekannt: [[100 * (x - off) / off / h, 'der Zinssatz ohne Zinsen auf die Zinsen'], [100 * (x - off) / off, 'das Wachstum über die ganze Zeit'], [1 + ps / 100, 'der Zinsfaktor'], [p, 'der Zinssatz der Bank']],
         tipp: `Gegeben sind $K_0$, $K_n$ und $n$. Bestimme zuerst den Zinsfaktor $q$, daraus den Zinssatz.`, weg: `$q=\\sqrt[${h}]{\\frac{${t(x)}}{${t(off)}}}\\approx ${tz(1 + ps / 100, 4)}$, also $p\\approx ${tz(ps, 2)}$`, merke: `Der Vorschlag bringt nur ${kurz(ps, 1)}${NB}%, die Bank zahlt ${pz(p)}` }),
-     () => v2({ id: 'dauer', ...eins, einheit: 'Jahre', wert: GROSS, wer: 'chefin', frage: `Der Unterhändler schlägt vor: „Statt ${eur(off)} heute gibt es später ${eur(x)}.“ Wann, sagt er nicht. Nach wie vielen Jahren hätte man das bei der Bank auch?`, soll: hn, bekannt: [[100 * (x - off) / off / p, 'die Zeit ohne Zinsen auf die Zinsen'], [x / off, 'das Verhältnis der beiden Beträge']],
+     () => v2({ id: 'dauer', ...eins, einheit: 'Jahre', wert: GROSS, wer: 'beraterin', frage: `Der Unterhändler schlägt vor: „Statt ${eur(off)} heute gibt es später ${eur(x)}.“ Wann, sagt er nicht. Nach wie vielen Jahren hätte man das bei der Bank auch?`, soll: hn, bekannt: [[100 * (x - off) / off / p, 'die Zeit ohne Zinsen auf die Zinsen'], [x / off, 'das Verhältnis der beiden Beträge']],
         tipp: `Gegeben sind $K_0$, $K_n$ und $q$, gesucht ist $n$. Teile zuerst durch $K_0$.`, weg: `$${Q}^n=\\frac{${t(x)}}{${t(off)}}$. $n=\\log_{${Q}}(\\frac{${t(x)}}{${t(off)}})\\approx ${tz(hn, 2)}$`, merke: `Bei der Bank werden aus ${eur(off)} in ${kurz(hn, 1)}${NB}Jahren ${eur(x)}` })][wahl[5]]();
     /* 6: leicht, ein Jahr */
     [() => v2({ id: 'einjahr', wer: ich, frage: `Angenommen, ich warte nur ein einziges Jahr auf die ${eur(off)}. Wie viel müsste dann kommen, damit ich nichts verliere?`, soll: off * q, bekannt: [[off * p / 100, 'nur der Betrag der Zinsen'], [off, 'der Betrag, der heute fehlt'], [off / q, 'der Wert in die falsche Richtung gerechnet']],

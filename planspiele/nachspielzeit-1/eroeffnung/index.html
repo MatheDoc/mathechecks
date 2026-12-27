@@ -48,7 +48,7 @@
   const rechts = s => (K.ab('kredit') ? Formelblatt.karte() : K.ab(1) ? plan(s) : '') + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab('kredit') ? 'z. B. 1,05^12' : 'z. B. 4000*0,05', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { laden } = s;
-    return was === 0 ? ['chefin', `${laden.person} hat genug vom Rampenlicht und macht ${laden.laden} auf. Aber der Traum kostet mehr, als auf dem Konto ist. Den Rest gibt es bei der Bank, und die will ihn zurück. Mit Zinsen, sonst wäre sie ja ein Freund.`]
+    return was === 0 ? ['beraterin', `${laden.person} hat genug vom Rampenlicht und macht ${laden.laden} auf. Ich berate, und du rechnest nach. Denn der Traum kostet mehr, als auf dem Konto ist. Den Rest gibt es bei der Bank, und die will ihn zurück. Mit Zinsen, sonst wäre sie ja ein Freund.`]
       : was === 'kredit' ? ['bank', `Der kleine Kredit ist geklärt, jetzt zum großen für ${laden.der}. Wir verlangen ${pz(s.p)} Zinsen, und nach ${jahren(s.n)} soll alles abbezahlt sein. ${laden.person} kann jedes Jahr höchstens ${eur(s.A)} zahlen. Wie viel Kredit ist damit überhaupt möglich?`]
       : was === 4 ? ['bank', `Fassen wir zusammen: Für Kauf und Umbau fehlen ${eur(s.B)}. Möglich wären höchstens ${d0(s.K0)} Kredit. ` + (s.kredit === 'reicht' ? `Das reicht!<p style="margin-top:8px">Der Vertrag geht also über ${eur(s.B)}. Das ist weniger als möglich, deshalb darf der Kredit kürzer laufen als ${jahre(s.n)}.</p>` : `Das reicht nicht ganz.<p style="margin-top:8px">Wir geben die ${eur(s.B)} trotzdem. Dafür muss der Kredit länger laufen als ${jahre(s.n)}.</p>`)]
       : was === 'vertrag' ? ['bank', `Hier ist unser Vertrag: ${eur(s.B)} Kredit zu ${pz(s.p)} Zinsen, und als Laufzeit nehmen wir ${jahre(s.n2)}. Eine Zeile ist noch leer: die Annuität, also der Betrag, den ${laden.person} jedes Jahr zahlt. Sobald sie stimmt, wird unterschrieben und eröffnet.`] : null; };
@@ -98,7 +98,7 @@
       start: { titel: 'Welcher Laden macht auf?', text: 'Drei Leute, die früher auf dem Brett, im Ring oder auf der Bühne standen, wollen etwas Eigenes. Such dir einen Laden aus. Du rechnest nach, wie viel Kredit drin ist und was die Bank dafür jedes Jahr bekommt.', hilfe: 'Tilgungsplan, Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    blaettern: true, leute: LEUTE, neu: () => Formelblatt.neu('annuitaet', 'laufzeit'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male: Tilgungsplan.spiegel, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Tilgungsplan.aktionen }, meldung,
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => Formelblatt.neu('annuitaet', 'laufzeit'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male: Tilgungsplan.spiegel, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Tilgungsplan.aktionen }, meldung,
     wertText: q => q.felder ? q.felder.map((f, i) => `${f} ${eur(q.soll[i], 2)}`).join(' · ') : q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {
       const [a, b] = P.LAEDEN.filter(m => m !== s.laden);

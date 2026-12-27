@@ -4,14 +4,14 @@
    R: Restschuld heute, p2 und q2: neuer Zinssatz. A2: Annuität, mit der es bei m Jahren bleibt. Bleibt stattdessen A, tilgt sie im nächsten Jahr T1, und nach N Jahren ist alles abbezahlt. */
 const Verlaengerung = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { LEBEN, jahre, jahren, pz, fak, qt, kurz } = Klienten;
-  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
+  const LEUTE = { beraterin: 'Beraterin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
   const FAELLE = { zins: ['hoeher', 'niedriger'] };
   /* K0 als [von, bis, Schritt], Laufzeit */
   const ZAHLEN = { cafe: { K: [48000, 78000, 1000], n: [15, 21] }, fitness: { K: [240000, 390000, 10000], n: [15, 22] }, hotel: { K: [2400000, 3900000, 100000], n: [16, 25] } };
-  const SEHR = .01, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
+  const SEHR = .002, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + 1e-9 ? 'gut' : d <= NOCH * soll + 1e-9 ? 'brauchbar' : 'daneben'; };
   /* Auf ganze Jahre aufgerundet ist brauchbar: In diesem Jahr kommt die letzte Zahlung */
-  const stufeJahre = (v, N) => { const w = stufe(v, N); return w === 'daneben' && v === Math.ceil(N) ? 'brauchbar' : w; };
+  const stufeJahre = (v, N) => { const w = Math.abs(v - N) <= .051 ? 'gut' : stufe(v, N); return w === 'daneben' && v === Math.ceil(N) ? 'brauchbar' : w; };
   const fern = (v, soll, um = 1.08 * NOCH) => Math.abs(v - soll) > um * soll, cent = x => Math.round(x * 100 + 1e-7) / 100;
   const faktor = (q, n) => q ** n * (q - 1) / (q ** n - 1), rest = (K, q, A, k) => K * q ** k - A * (q ** k - 1) / (q - 1), dauer = (K, q, A) => A > K * (q - 1) ? Math.log(A / (A - K * (q - 1))) / Math.log(q) : Infinity;
 
@@ -54,7 +54,7 @@ const Verlaengerung = (() => {
         tipp: `Von der Annuität gehen zuerst die Zinsen auf den ganzen Kredit ab. Der Rest ist die Tilgung.`, weg: `Zinsen: $${t(K0)}\\cdot ${t(i)}=${t(cent(z1))}$. Tilgung: $${t(A)}-${t(cent(z1))}=${t(cent(t1))}$.`, merke: `Im ersten Jahr wurden ${eur(cent(t1))} getilgt` })][wahl[1]]();
     /* 2: groß, Restschuldformel mit dem alten Zinssatz */
     const Y = `${qt(p)}^{${k}}`;
-    neu({ id: 'restschuld', wert: GROSS, wer: 'chefin', frage: `Ein Teil jeder Zahlung waren aber Zinsen. Wie viel ist heute, nach ${jahren(k)}, noch offen?`, soll: R,
+    neu({ id: 'restschuld', wert: GROSS, wer: 'beraterin', frage: `Ein Teil jeder Zahlung waren aber Zinsen. Wie viel ist heute, nach ${jahren(k)}, noch offen?`, soll: R,
       bekannt: [[K0 - k * A, 'der Betrag, wenn die ganze Zahlung tilgen würde'], [K0 * q ** k, 'der Betrag, wenn gar nichts gezahlt worden wäre'], [K0 - k * t1, 'der Betrag, wenn die Tilgung nie wächst'], [K0 * m / n, 'der Betrag, wenn jedes Jahr gleich viel getilgt wird'], [rest(K0, q, A, k - 1), 'der Betrag ein Jahr früher'], [rest(K0, q, A, m), `der Betrag nach ${jahren(m)}`], [K0 - R, 'der Betrag, der schon getilgt ist'], [K0 - A * (q ** k - 1) / (q - 1), 'der Betrag, wenn auf den Kredit keine Zinsen anfallen']],
       tipp: `Hier hilft die Restschuldformel mit $K_0$, $A$ und $k=${k}$. Welcher Zinssatz galt in dieser Zeit?`, weg: `$${t(K0)}\\cdot ${Y}-\\frac{${t(A)}\\cdot (${Y}-1)}{${t(i)}}\\approx ${t(R)}$`, merke: `Heute sind noch ${eur(R)} offen` });
     /* 3: leicht, der neue Zinssatz */
@@ -77,7 +77,7 @@ const Verlaengerung = (() => {
       bekannt: [[R - j * A, 'der Betrag ganz ohne Zinsen'], [rest(R, q2, A2, j), `der Betrag mit der Annuität für das alte Ende`], [rest(R, q, A, j), 'der Betrag mit dem alten Zinssatz'], [R * q2 ** j, 'der Betrag, wenn gar nichts gezahlt wird'], [R - j * T1, 'der Betrag, wenn die Tilgung nie wächst'], [rest(R, q2, A, j - 1), 'der Betrag ein Jahr früher'], [rest(R, q2, A, j + 1), 'der Betrag ein Jahr später'], [R - A * (q2 ** j - 1) / (q2 - 1), 'der Betrag, wenn auf die Restschuld von heute keine Zinsen anfallen'], [rest(K0, q2, A, j), 'der Betrag, wenn noch der ganze Kredit offen wäre']],
       tipp: `Hier hilft die Restschuldformel. Heute sind ${eur(R)} offen, das ist jetzt $K_0$.`, weg: `$${t(R)}\\cdot ${Y2}-\\frac{${t(A)}\\cdot (${Y2}-1)}{${t(i2)}}\\approx ${t(cent(Rj))}$`, merke: `In ${jahren(j)} sind noch ${eur(cent(Rj))} offen` });
     /* 6: leicht, die Tilgung braucht die zweite Entscheidung */
-    v2({ id: 'tilgungneu', wer: 'chefin', frage: `Wann Schluss ist, hängt davon ab, wie viel getilgt wird. Wie viel von den ${eur(A)} senkt im nächsten Jahr wirklich die Schulden?`, soll: T1, bekannt: [[zn, 'nur der Betrag der Zinsen'], [A, 'die ganze Zahlung'], [A - alt, 'die Tilgung mit dem alten Zinssatz'], [A2 - zn, 'die Tilgung mit der Annuität für das alte Ende'], [R - T1, 'die Restschuld nach einem Jahr'], [t1, 'die Tilgung im allerersten Jahr']],
+    v2({ id: 'tilgungneu', wer: 'beraterin', frage: `Wann Schluss ist, hängt davon ab, wie viel getilgt wird. Wie viel von den ${eur(A)} senkt im nächsten Jahr wirklich die Schulden?`, soll: T1, bekannt: [[zn, 'nur der Betrag der Zinsen'], [A, 'die ganze Zahlung'], [A - alt, 'die Tilgung mit dem alten Zinssatz'], [A2 - zn, 'die Tilgung mit der Annuität für das alte Ende'], [R - T1, 'die Restschuld nach einem Jahr'], [t1, 'die Tilgung im allerersten Jahr']],
       tipp: `Gesucht ist die Tilgung $T_1$. Von der Annuität gehen zuerst die Zinsen ab, jetzt mit dem neuen Zinssatz.`, weg: `Zinsen: $${t(R)}\\cdot ${t(i2)}\\approx ${t(cent(zn))}$. Tilgung: $T_1=${t(A)}-${t(cent(zn))}=${t(cent(A - cent(zn)))}$.`, merke: `Tilgung im nächsten Jahr: ${eur(cent(A - cent(zn)))}` });
     return L;
   }

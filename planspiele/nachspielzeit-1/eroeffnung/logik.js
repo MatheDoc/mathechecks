@@ -4,7 +4,7 @@
    Kleiner Kredit mit Tilgungsplan über drei Jahre: G, Zinssatz pm, Zahlung Am, plan = Zeilen [Restschuld am Anfang, Zinsen, Tilgung, Annuität, Restschuld am Ende]. */
 const Eroeffnung = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { LEBEN, jahre, jahren, pz, fak, qt, kurz } = Klienten;
-  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
+  const LEUTE = { beraterin: 'Beraterin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
   /* reicht: Der höchste Kredit deckt, was fehlt, der Vertrag läuft kürzer. knapp: Er reicht nicht, die Bank verlängert die Laufzeit. */
   const FAELLE = { kredit: ['reicht', 'knapp'] };
   /* A in A-Schritten, B gerundet auf b, G Preis der Anschaffung, aw Schritt für runde Zahlungen */
@@ -13,7 +13,7 @@ const Eroeffnung = (() => {
     fitness: { A: [26000, 38000, 1000], n: [10, 17], b: 5000, G: [18000, 36000, 3000], aw: 500 },
     hotel: { A: [230000, 330000, 10000], n: [13, 20], b: 50000, G: [60000, 90000, 5000], aw: 5000 },
   };
-  const SEHR = .01, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
+  const SEHR = .002, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + .01 ? 'gut' : d <= NOCH * soll + .01 ? 'brauchbar' : 'daneben'; };
   const fern = (v, soll, um = 1.08 * NOCH) => Math.abs(v - soll) > um * soll, cent = x => Math.round(x * 100 + 1e-7) / 100, rund = (x, s) => Math.round(x / s) * s;
   const faktor = (q, n) => q ** n * (q - 1) / (q ** n - 1), rest = (K, q, A, k) => K * q ** k - A * (q ** k - 1) / (q - 1), dauer = (K, q, A) => A > K * (q - 1) ? Math.log(A / (A - K * (q - 1))) / Math.log(q) : Infinity;
@@ -56,9 +56,9 @@ const Eroeffnung = (() => {
         tipp: `Zähle Kauf und Umbau zusammen und zieh das eigene Geld ab.`, weg: `$${t(P)}+${t(U)}-${t(E)}=${t(B)}$`, merke: `Für Kauf und Umbau fehlen ${eur(B)}` })][wahl[0]]();
     /* 1: erste Zeile im Tilgungsplan */
     const c = { tol: .05, hinweis: 'Auf den Cent genau.' };
-    [() => neu({ ...c, id: 'zinsen', wer: 'chefin', frage: `Fangen wir klein an, mit dem kleinen Kredit für ${D}. Wie viele Euro Zinsen fallen im ersten Jahr an?`, soll: z1[1], bekannt: [[z1[2], 'der Teil der Zahlung, der die Schulden senkt'], [Am, 'die ganze Zahlung'], [cent(G * fak(pm)), 'der Kredit mit den Zinsen zusammen'], [z1[4], 'die Restschuld nach einem Jahr']],
+    [() => neu({ ...c, id: 'zinsen', wer: 'beraterin', frage: `Fangen wir klein an, mit dem kleinen Kredit für ${D}. Wie viele Euro Zinsen fallen im ersten Jahr an?`, soll: z1[1], bekannt: [[z1[2], 'der Teil der Zahlung, der die Schulden senkt'], [Am, 'die ganze Zahlung'], [cent(G * fak(pm)), 'der Kredit mit den Zinsen zusammen'], [z1[4], 'die Restschuld nach einem Jahr']],
         tipp: `Im ersten Jahr wird der ganze Kredit verzinst: ${pz(pm)} von ${eur(G)}.`, weg: `$${t(G)}\\cdot ${t(pm / 100)}=${t(z1[1])}$`, merke: `Im ersten Jahr kostet der kleine Kredit ${eur(z1[1])} Zinsen` }),
-     () => neu({ ...c, id: 'tilgung', wer: 'chefin', frage: `Fangen wir klein an, mit dem kleinen Kredit für ${D}. Die Bank bekommt jährlich ${eur(Am)}. Wie viel davon senkt im ersten Jahr wirklich die Schulden?`, soll: z1[2], bekannt: [[z1[1], 'nur der Betrag der Zinsen'], [Am, 'die ganze Zahlung'], [z1[4], 'die Restschuld nach einem Jahr'], [cent(Am + z1[1]), 'die Zahlung mit den Zinsen zusammen']],
+     () => neu({ ...c, id: 'tilgung', wer: 'beraterin', frage: `Fangen wir klein an, mit dem kleinen Kredit für ${D}. Die Bank bekommt jährlich ${eur(Am)}. Wie viel davon senkt im ersten Jahr wirklich die Schulden?`, soll: z1[2], bekannt: [[z1[1], 'nur der Betrag der Zinsen'], [Am, 'die ganze Zahlung'], [z1[4], 'die Restschuld nach einem Jahr'], [cent(Am + z1[1]), 'die Zahlung mit den Zinsen zusammen']],
         tipp: `Dieser Teil heißt Tilgung. Von der Zahlung gehen zuerst die Zinsen ab: ${pz(pm)} von ${eur(G)}.`, weg: `Zinsen: $${t(G)}\\cdot ${t(pm / 100)}=${t(z1[1])}$. Tilgung: $${t(Am)}-${t(z1[1])}=${t(z1[2])}$.`, merke: `Im ersten Jahr werden ${eur(z1[2])} vom kleinen Kredit getilgt` })][wahl[1]]();
     /* 2: groß, zweite Zeile */
     const alt = cent(z1[4] - z1[2]);
@@ -76,9 +76,9 @@ const Eroeffnung = (() => {
     /* ---------- der Vertrag ---------- */
     const v2 = o => neu({ zwei: true, ...o });
     /* 4: Zinsen oder Tilgung im ersten Jahr, Zwischenschritt für die Laufzeit */
-    [() => v2({ id: 'zinsen1', wer: 'chefin', frage: `Bevor wir über Zahlungen reden: Wie viele Euro Zinsen verlangt die Bank für diesen Kredit allein im ersten Jahr?`, soll: zi, bekannt: [[B * q, 'der Kredit mit den Zinsen zusammen'], [zi * 10, 'zehnmal so viel wie die Zinsen']],
+    [() => v2({ id: 'zinsen1', wer: 'beraterin', frage: `Bevor wir über Zahlungen reden: Wie viele Euro Zinsen verlangt die Bank für diesen Kredit allein im ersten Jahr?`, soll: zi, bekannt: [[B * q, 'der Kredit mit den Zinsen zusammen'], [zi * 10, 'zehnmal so viel wie die Zinsen']],
         tipp: `Im ersten Jahr wird der ganze Kredit verzinst.`, weg: `$${t(B)}\\cdot ${t(p / 100)}=${t(zi)}$`, merke: `Im ersten Jahr verlangt die Bank ${eur(zi)} Zinsen` }),
-     () => v2({ id: 'tilgung1', wer: 'chefin', frage: `${laden.person} würde gern ${eur(aw)} im Jahr zahlen. Wie viel davon senkt im ersten Jahr wirklich die Schulden?`, soll: t1, bekannt: [[zi, 'nur der Betrag der Zinsen'], [aw, 'die ganze Zahlung'], [B - t1, 'die Restschuld nach einem Jahr']],
+     () => v2({ id: 'tilgung1', wer: 'beraterin', frage: `${laden.person} würde gern ${eur(aw)} im Jahr zahlen. Wie viel davon senkt im ersten Jahr wirklich die Schulden?`, soll: t1, bekannt: [[zi, 'nur der Betrag der Zinsen'], [aw, 'die ganze Zahlung'], [B - t1, 'die Restschuld nach einem Jahr']],
         tipp: `Gesucht ist die Tilgung $T_1$. Von der Zahlung gehen zuerst die Zinsen ab.`, weg: `Zinsen: $${t(B)}\\cdot ${t(p / 100)}=${t(zi)}$. Tilgung: $T_1=${t(aw)}-${t(zi)}=${t(t1)}$.`, merke: `Von ${eur(aw)} senken im ersten Jahr ${eur(t1)} die Schulden` })][wahl[4]]();
     /* 5: groß, Laufzeit mit A = T1 · q^n */
     v2({ id: 'dauer', wert: GROSS, einheit: 'Jahre', tol: .06, hinweis: 'Auf eine Nachkommastelle gerundet genügt.', wer: ich, frage: `Angenommen, ich zahle jedes Jahr genau ${eur(aw)}. Nach wie vielen Jahren bin ich schuldenfrei?`, soll: nw, bekannt: [[B / aw, 'die Zeit ohne Zinsen'], [aw / t1, 'das Verhältnis von Zahlung und Tilgung'], [B / t1, 'die Zeit, wenn die Tilgung nie wächst']],

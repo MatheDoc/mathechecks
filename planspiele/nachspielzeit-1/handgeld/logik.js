@@ -3,15 +3,15 @@
    Bezeichnungen: K0 heute angelegt, q1 und q2 Zinsfaktoren vor und nach dem Zinswechsel, n Jahre bis zum Karriereende, m Jahre bis zum Wechsel, Km der Zwischenwert. */
 const Handgeld = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { ANPFIFF, jahre, jahren, pz, fak, qt, kurz } = Klienten;
-  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', mika: 'Mika', dario: 'Dario', leni: 'Leni', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin', mutter: 'Mutter' };
+  const LEUTE = { beraterin: 'Beraterin', bank: 'Bankberater', mika: 'Mika', dario: 'Dario', leni: 'Leni', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin', mutter: 'Mutter' };
   const FAELLE = { zins: ['faellt', 'steigt'] };
-  /* H: ausgezahlter Betrag, Z: Ziel am Karriereende, schritt: auf so viel rundet die Chefin den angelegten Betrag auf, W: Preis des Wunsches, X: runder Betrag für die erste Frage */
+  /* H: ausgezahlter Betrag, Z: Ziel am Karriereende, schritt: auf so viel rundet die Beraterin den angelegten Betrag auf, W: Preis des Wunsches, X: runder Betrag für die erste Frage */
   const ZAHLEN = {
     mika: { H: [90, 95, 100, 105, 110], Z: [70, 80, 90, 100, 110], schritt: 1000, W: [6, 7, 8, 9, 12], X: [10, 15, 20, 25] },
     dario: { H: [230, 240, 250, 260, 270], Z: [160, 180, 200, 220, 240, 260], schritt: 1000, W: [18, 22, 25, 28, 32], X: [20, 30, 40, 50] },
     leni: { H: [650, 680, 700, 720, 750], Z: [450, 500, 550, 600, 650, 700, 750], schritt: 5000, W: [95, 110, 120, 140, 160], X: [50, 60, 80, 100] },
   };
-  const SEHR = .01, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
+  const SEHR = .002, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + .01 ? 'gut' : d <= NOCH * soll + .01 ? 'brauchbar' : 'daneben'; };
   const fern = (v, soll, um = 1.08 * NOCH) => Math.abs(v - soll) > um * soll, cent = x => Math.round(x * 100) / 100;
 
@@ -25,7 +25,7 @@ const Handgeld = (() => {
       const A = Math.ceil(K0 / B.schritt) * B.schritt; if (A > 1.02 * K0) continue;
       const m = z.aus(4, n - 5), rest = n - m, p2 = z.einer(hoch ? [4.25, 4.5, 4.75, 5, 5.25] : [1.25, 1.5, 1.75, 2, 2.25]), q2 = fak(p2), Km = A * q1 ** m, soll = Km * q2 ** rest;
       if (Math.abs(p2 - p1) === Math.min(p1, p2)) continue;   /* sonst ist der Unterschied der Zinsen so groß wie die Zinsen selbst */
-      if (![Z, A * q1 ** n, A * q2 ** n, Km, Km * q2 ** n, Km * q2, A * q2 ** rest, A * q2 ** m * q1 ** rest].every(v => fern(v, soll)) || !fern(Km * (1 + rest * p2 / 100), soll, 1.2 * SEHR)) continue;
+      if (![Z, A * q1 ** n, A * q2 ** n, Km, Km * q2 ** n, Km * q2, A * q2 ** rest, A * q2 ** m * q1 ** rest].every(v => fern(v, soll)) || !fern(Km * (1 + rest * p2 / 100), soll, .012)) continue;
       /* Zahlen für die Leute mit Nebenfragen */
       const X = 1000 * z.einer(B.X), W = 1000 * z.einer(B.W), pA = z.einer([1.25, 1.75, 2.25, 2.75, 3.75].filter(p => p !== p1)), a = 1000 * z.aus(8, 30, 2), b = a + 1000 * z.aus(3, 9), c = 1000 * z.aus(8, 30, 2), d = c + 1000 * z.aus(2, 8), k = z.aus(5, 9), pd = 100 * ((d / c) ** (1 / k) - 1), nb = Math.log(b / a) / Math.log(q1);
       const linN = 100 * (b - a) / a / p1, linP = 100 * (d - c) / c / k;   /* ohne Zinseszins gerechnet, muss danebenliegen */
@@ -51,7 +51,7 @@ const Handgeld = (() => {
     /* 1: Zinsfaktor und Zinssatz */
     [() => neu({ id: 'faktor', einheit: '', feld: '', tol: 5e-6, wer: 'bank', frage: `Ich richte das Konto ein. Das Programm will nur eine Zahl: Womit wird das Guthaben jedes Jahr multipliziert?`, soll: q1, bekannt: [[p1 / 100, 'nur der Anteil der Zinsen'], [p1, 'der Zinssatz in Prozent'], [1 + p1 / 10, 'der Faktor für den zehnfachen Zinssatz'], [1 + p1, 'die Zahl ohne das Teilen durch 100']],
         tipp: `Diese Zahl heißt Zinsfaktor $q$. Es gilt $q=1+\\frac{p}{100}$.`, weg: `$q=1+\\frac{${tz(p1)}}{100}=${qt(p1)}$`, merke: `Zinsfaktor bei ${pz(p1)}: $q=${qt(p1)}$` }),
-     () => neu({ id: 'satz', einheit: '%', tol: .004, wer: 'chefin', frage: `Eine andere Bank wirbt so: „Wir multiplizieren dein Geld jedes Jahr mit ${kurz(fak(pA), 4)}!“ Klingt gewaltig. Welcher Zinssatz ist das?`, soll: pA, bekannt: [[100 * fak(pA), 'der Prozentsatz, auf den das Guthaben wächst'], [fak(pA), 'der Faktor selbst'], [pA / 100, 'der Zinssatz als Dezimalzahl']],
+     () => neu({ id: 'satz', einheit: '%', tol: .004, wer: 'beraterin', frage: `Eine andere Bank wirbt so: „Wir multiplizieren dein Geld jedes Jahr mit ${kurz(fak(pA), 4)}!“ Klingt gewaltig. Welcher Zinssatz ist das?`, soll: pA, bekannt: [[100 * fak(pA), 'der Prozentsatz, auf den das Guthaben wächst'], [fak(pA), 'der Faktor selbst'], [pA / 100, 'der Zinssatz als Dezimalzahl']],
         tipp: `Die Zahl ist der Zinsfaktor $q$. Es gilt $q=1+\\frac{p}{100}$, gesucht ist $p$.`, weg: `$p=(${qt(pA)}-1)\\cdot 100=${tz(pA)}$`, merke: `Der Faktor ${kurz(fak(pA), 4)} bedeutet ${pz(pA)} Zinsen` })][wahl[1]]();
     /* 2: Endwert */
     const Wn = W * q1 ** n, WT = `${tz(W)}\\cdot ${qt(p1)}^{${n}}`;
@@ -72,9 +72,9 @@ const Handgeld = (() => {
     z2({ id: 'zwischen', wer: ich, frage: `Schon ${jahre(m)} rum? Wie viel ist denn jetzt auf dem Konto?`, soll: Km, bekannt: [[A * (1 + m * p1 / 100), 'der Betrag ohne Zinsen auf die Zinsen'], [A * q2 ** m, 'der Betrag mit dem neuen Zinssatz'], [A * q1 ** n, 'der Betrag am Karriereende ohne Zinswechsel'], [A * q1 ** (m - 1), 'der Betrag ein Jahr früher'], [A * q1 ** (m + 1), 'der Betrag ein Jahr später'], [Km - A, 'nur der Betrag der Zinsen'], [A * q1 ** rest, 'der Betrag nach den falschen Jahren']],
       tipp: `Bis heute galt der alte Zinssatz. Angelegt wurden ${eur(A)}.`, weg: `$${tz(A)}\\cdot ${qt(p1)}^{${m}}\\approx ${Kt}$`, merke: `Nach ${jahren(m)} sind ${eur(cent(Km))} auf dem Konto` });
     /* 5: leicht */
-    [() => z2({ id: 'naechstes', wer: 'chefin', frage: `Und mit dem neuen Zinssatz: Wie viele Euro Zinsen gibt es dann im nächsten Jahr?`, soll: Km * p2 / 100, bekannt: [[Km * p1 / 100, 'der Betrag mit dem alten Zinssatz'], [Km * q2, 'das ganze Guthaben nach dem nächsten Jahr'], [A * p2 / 100, 'der Betrag für das zuerst angelegte Geld']],
+    [() => z2({ id: 'naechstes', wer: 'beraterin', frage: `Und mit dem neuen Zinssatz: Wie viele Euro Zinsen gibt es dann im nächsten Jahr?`, soll: Km * p2 / 100, bekannt: [[Km * p1 / 100, 'der Betrag mit dem alten Zinssatz'], [Km * q2, 'das ganze Guthaben nach dem nächsten Jahr'], [A * p2 / 100, 'der Betrag für das zuerst angelegte Geld']],
         tipp: `Verzinst wird, was jetzt auf dem Konto ist, nicht der Betrag vom Anfang.`, weg: `$${Kt}\\cdot ${tz(p2 / 100)}\\approx ${tz(cent(Km * p2 / 100))}$`, merke: `Zinsen im nächsten Jahr: ${eur(cent(Km * p2 / 100))}` }),
-     () => z2({ id: 'unterschied', wer: 'chefin', frage: `Was macht das aus? Wie viele Euro Zinsen gibt es im nächsten Jahr ${mehr ? 'mehr' : 'weniger'}, als es mit dem alten Zinssatz gewesen wären?`, soll: Km * Math.abs(p2 - p1) / 100, bekannt: [[Km * p2 / 100, 'der Betrag aller Zinsen im nächsten Jahr'], [Km * p1 / 100, 'der Betrag aller Zinsen mit dem alten Zinssatz'], [A * Math.abs(p2 - p1) / 100, 'der Unterschied für das zuerst angelegte Geld']],
+     () => z2({ id: 'unterschied', wer: 'beraterin', frage: `Was macht das aus? Wie viele Euro Zinsen gibt es im nächsten Jahr ${mehr ? 'mehr' : 'weniger'}, als es mit dem alten Zinssatz gewesen wären?`, soll: Km * Math.abs(p2 - p1) / 100, bekannt: [[Km * p2 / 100, 'der Betrag aller Zinsen im nächsten Jahr'], [Km * p1 / 100, 'der Betrag aller Zinsen mit dem alten Zinssatz'], [A * Math.abs(p2 - p1) / 100, 'der Unterschied für das zuerst angelegte Geld']],
         tipp: `Die Zinssätze ${pz(p1)} und ${pz(p2)} gelten beide für das Geld, das jetzt auf dem Konto ist. Gesucht ist nur der Unterschied.`, weg: `$${Kt}\\cdot (${tz(Math.max(p1, p2) / 100)}-${tz(Math.min(p1, p2) / 100)})\\approx ${tz(cent(Km * Math.abs(p2 - p1) / 100))}$`, merke: `Im nächsten Jahr gibt es ${eur(cent(Km * Math.abs(p2 - p1) / 100))} ${mehr ? 'mehr' : 'weniger'} Zinsen` })][wahl[5]]();
     /* 6: groß, Zinssatz */
     const fremd = wahl[6], qd = 1 + pd / 100;

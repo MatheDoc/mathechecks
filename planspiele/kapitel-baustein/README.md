@@ -177,6 +177,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 | `links(s)`, `rechts(s)`, `male()` | HTML der Seitenspalten; `male` zeichnet danach die Bilder darin |
 | `meldung(was, s)` | `[wer, text]`, wenn sich vor dieser Frage (Nummer) oder Entscheidung (`id`) die Lage ändert, sonst `null` |
 | `blaettern` | `true`: Unter dem Bild der Person führen Pfeile zu den früheren Karten der Mitte und zurück, nur innerhalb der Phase (bis zum letzten Bericht) und nur zum Ansehen: Frage, falsche Versuche, Antwort, Punkte, Rechenweg. Die Seitenspalten bleiben auf dem heutigen Stand, Eingaben bleiben erhalten. Bisher nur in Nachspielzeit |
+| `nenne(wer, s)` | Name über der Sprechblase, wenn er von der Partie abhängt („Henks Beraterin“); sonst gilt `logik.LEUTE` |
 | `bilanz(s)` | `titel`, `name`, `knopf`, `saetze`, auf Wunsch `bild(x, W, H)` |
 | nur bei Bedarf | `neu(s)`: eigener Stand, landet in `Kapitel.S`, läuft vor `fragen`. `rechner()`: eigene Rechner nach jeder Eingabe. `pruefeAntwort(q, v)`: Hinweis, der nicht als Fehlversuch zählt, sonst `''`. `wertText(q)`: Schreibweise der Lösung. `aktionen`: Knöpfe mit eigenem `data-act`. |
 

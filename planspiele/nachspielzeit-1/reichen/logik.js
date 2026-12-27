@@ -5,7 +5,7 @@
    vor, vor2: gezahlt wird zu Neujahr (vorschüssig, zum ersten Mal heute), sonst zu Silvester. Heute ist jeweils Neujahr. */
 const Reichen = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { ABPFIFF, jahre, jahren, pz, fak, qt, kurz } = Klienten;
-  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', mila: 'Mila', rudi: 'Rudi', henk: 'Henk', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' }, ALTER = 34;
+  const LEUTE = { beraterin: 'Beraterin', bank: 'Bankberater', mila: 'Mila', rudi: 'Rudi', henk: 'Henk', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' }, ALTER = 34;
   /* traum: Nominativ, Akkusativ, „für eine eigene …“, Satzanfang im zweiten Teil */
   const TEXT = { mila: { unter: 'Turnerin · Erspartes rund 150 000 €', text: 'Träumt von einer eigenen Turnhalle. Bis dahin wird gelebt, und zwar vom Ersparten.', traum: ['die Turnhalle', 'die Turnhalle', 'eine eigene Turnhalle', 'Die größere Turnhalle'] }, rudi: { unter: 'Schlagersänger · Erspartes rund 550 000 €', text: 'Träumt von einem Ausflugsschiff mit Bühne. Das Publikum kann dann nicht mehr weg.', traum: ['das Schiff', 'das Schiff', 'ein eigenes Ausflugsschiff', 'Das größere Schiff'] }, henk: { unter: 'Torwart · Erspartes rund 2 000 000 €', text: 'Träumt von einer eigenen Torwartschule. Alle Kinder sollen dort ins Tor dürfen.', traum: ['die Torwartschule', 'die Torwartschule', 'eine eigene Torwartschule', 'Die größere Torwartschule'] } };
   const KLIENTEN = ABPFIFF.map(k => ({ ...k, ...TEXT[k.key], unter: TEXT[k.key].unter.replace(/ (?=\d{3}|€)/g, NB) }));
@@ -13,7 +13,7 @@ const Reichen = (() => {
   const FAELLE = { entnahme: ['mehr', 'weniger'], zahltag: ['neujahr', 'silvester'] };
   /* K in Tausend als [von, bis, Schritt]; r: Schritt für Entnahme und Einzahlung, z: für den Preis des Traums */
   const ZAHLEN = { mila: { K: [120, 190, 5], r: 500, z: 5000 }, rudi: { K: [450, 700, 10], r: 1000, z: 10000 }, henk: { K: [1500, 2600, 50], r: 5000, z: 50000 } };
-  const SEHR = .01, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
+  const SEHR = .002, NOCH = .05;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + .01 ? 'gut' : d <= NOCH * soll + .01 ? 'brauchbar' : 'daneben'; };
   const fern = (v, soll, um = 1.08 * NOCH) => Math.abs(v - soll) > um * soll, cent = x => Math.round(x * 100 + 1e-7) / 100, rund = (x, s) => Math.round(x / s) * s;
   /* Endwert von n Zahlungen zu je 1 €; Guthaben nach n Jahren, r negativ bei Entnahmen; Jahre bis zum Guthaben Z */
@@ -26,11 +26,11 @@ const Reichen = (() => {
       if (i % 4000 === 0) anteil = z.aus(...(mehr ? [105, 140] : [130, 200])) / 100;   /* Rest gemessen an der Rechnung ohne Zinsen: breit gestreut gegen Schätzen */
       const p = z.aus(...(mehr ? [10, 19] : [14, 20])) / 4, q = fak(p), N = z.aus(9, 14), K = 1000 * z.aus(...D.K), R = rund(K * (q - 1) * z.aus(...(mehr ? [135, 260] : [60, 88])) / 100, D.r), E = ende(K, -R, q, N, vor), ohne = K - N * R;
       if (R < 2 * D.r || ohne < .12 * K || Math.abs(E / ohne - (mehr ? 1 + (anteil - 1) * 2 : anteil)) > .03 || (mehr ? E > .92 * K : E < 1.06 * K)) continue;
-      if (![ohne, K, K * q ** N, ende(K, R, q, N, vor), K * q ** N - N * R].every(v => fern(v, E)) || !fern(ende(K, -R, q, N, !vor), E, 1.2 * SEHR)) continue;
+      if (![ohne, K, K * q ** N, ende(K, R, q, N, vor), K * q ** N - N * R].every(v => fern(v, E)) || !fern(ende(K, -R, q, N, !vor), E, .012)) continue;
       const Z = rund(ende(K, -R, q, z.aus(30, 10 * N - 15) / 10, vor), D.z), t = bis(K, -R, q, Z, vor); if (!(t > 2.5 && t < N - 1.2) || Math.abs(Z - K) < 2 * D.z || !fern(Z, E, 1.04 * NOCH) || Math.abs(t - Math.round(t)) < .1 || Math.abs(bis(K, -R, q, Z, !vor) - t) < .08) continue;
       /* neuer Beruf */
       const vor2 = !!z.aus(0, 1), k = z.aus(3, N - 4), G = Math.round(ende(K, -R, q, k, vor)), M = z.aus(6, 12), A = rund(G * z.aus(6, 14) / 100, D.r), E2 = ende(G, A, q, M, vor2);
-      if (A < 2 * D.r || A === R || ![G + M * A, G * q ** M, A * faktor(q, M, vor2), ende(G, -A, q, M, vor2), G * q ** M + M * A].every(v => fern(v, E2)) || !fern(ende(G, A, q, M, !vor2), E2, 1.2 * SEHR)) continue;
+      if (A < 2 * D.r || A === R || ![G + M * A, G * q ** M, A * faktor(q, M, vor2), ende(G, -A, q, M, vor2), G * q ** M + M * A].every(v => fern(v, E2)) || !fern(ende(G, A, q, M, !vor2), E2, .012)) continue;
       const Z2 = rund(E2 * z.aus(108, 130) / 100, D.z), r2 = (Z2 - G * q ** M) / faktor(q, M, vor2), K2 = (Z2 - A * faktor(q, M, vor2)) / q ** M; if (!fern(Z2, E2, .07) || Z2 <= Z || K2 < G) continue;
       return { wer, entnahme, zahltag, mehr, vor, vor2, seed, K, R, p, q, N, E, Z, t, k, G, M, A, E2, Z2, r2, K2, wahl: Array.from({ length: 7 }, () => z.aus(0, 1)) };
     }
@@ -80,9 +80,9 @@ const Reichen = (() => {
      () => v2({ id: 'einzahlungen', wer: ich, frage: `Endlich geht mal etwas aufs Konto statt runter! Wie viel zahle ich in den ${jahren(M)} insgesamt ein?`, soll: M * A, bekannt: [[A, 'der Betrag für ein Jahr'], [G + M * A, 'der Betrag zusammen mit dem, was schon da ist'], [M * R, 'der Betrag mit der alten Entnahme']],
         tipp: `Gefragt sind nur die neuen Einzahlungen, ohne Zinsen.`, weg: `$${M}\\cdot ${T(A)}=${T(M * A)}$`, merke: `In ${jahren(M)} werden ${eur(M * A)} eingezahlt` })][wahl[4]]();
     /* 5: groß, Kapitalaufbau rückwärts: nach der Zahlung oder nach dem Startkapital */
-    [() => v2({ id: 'zahlung', wert: GROSS, wer: 'chefin', frage: `${neuerTraum} kostet ${eur(Z2)}. Wie viel müsste ${wer.name} jedes Jahr ${wann(vor2)} einzahlen, damit nach ${jahren(M)} genau so viel da ist?`, soll: r2, bekannt: [[(Z2 - G) / M, 'der Betrag ganz ohne Zinsen'], [(Z2 - G * q ** M) / faktor(q, M, !vor2), 'der Betrag, wenn zum anderen Zeitpunkt im Jahr gezahlt wird'], [Z2 / faktor(q, M, vor2), 'der Betrag, wenn heute noch nichts auf dem Konto wäre'], [(Z2 - G) / faktor(q, M, vor2), 'der Betrag, wenn das Geld von heute keine Zinsen bringt'], [A, 'die geplante Einzahlung']],
+    [() => v2({ id: 'zahlung', wert: GROSS, wer: 'beraterin', frage: `${neuerTraum} kostet ${eur(Z2)}. Wie viel müsste ${wer.name} jedes Jahr ${wann(vor2)} einzahlen, damit nach ${jahren(M)} genau so viel da ist?`, soll: r2, bekannt: [[(Z2 - G) / M, 'der Betrag ganz ohne Zinsen'], [(Z2 - G * q ** M) / faktor(q, M, !vor2), 'der Betrag, wenn zum anderen Zeitpunkt im Jahr gezahlt wird'], [Z2 / faktor(q, M, vor2), 'der Betrag, wenn heute noch nichts auf dem Konto wäre'], [(Z2 - G) / faktor(q, M, vor2), 'der Betrag, wenn das Geld von heute keine Zinsen bringt'], [A, 'die geplante Einzahlung']],
         tipp: `Es ist schon Geld da, und jedes Jahr kommt etwas dazu: ein Kapitalaufbau. Gesucht ist $r$, gezahlt wird ${art(vor2)}.`, weg: `$${T(Z2)}-${kapT(p, G, M)}\\approx ${T(cent(Z2 - G * q ** M))}$. $\\dfrac{${T(cent(Z2 - G * q ** M))}\\cdot ${T(i)}}{${vor2 ? Q + '\\cdot ' : ''}(${Q}^{${M}}-1)}\\approx ${T(cent(r2))}$`, merke: `Für ${eur(Z2)} wären ${eur(cent(r2))} im Jahr nötig` }),
-     () => v2({ id: 'startkapital', wert: GROSS, wer: 'chefin', frage: `${neuerTraum} kostet ${eur(Z2)}. Eingezahlt werden ${jahre(M)} lang ${wann(vor2)} ${eur(A)}. Wie viel müsste heute schon auf dem Konto sein, damit es am Ende genau reicht?`, soll: K2, bekannt: [[Z2 - M * A, 'der Betrag ganz ohne Zinsen'], [(Z2 - A * faktor(q, M, !vor2)) / q ** M, 'der Betrag, wenn zum anderen Zeitpunkt im Jahr gezahlt wird'], [Z2 / q ** M, 'der Betrag, wenn gar nichts eingezahlt wird'], [Z2 - A * faktor(q, M, vor2), 'der Betrag, wenn das Geld von heute keine Zinsen bringt'], [G, 'der Betrag, der heute da ist']],
+     () => v2({ id: 'startkapital', wert: GROSS, wer: 'beraterin', frage: `${neuerTraum} kostet ${eur(Z2)}. Eingezahlt werden ${jahre(M)} lang ${wann(vor2)} ${eur(A)}. Wie viel müsste heute schon auf dem Konto sein, damit es am Ende genau reicht?`, soll: K2, bekannt: [[Z2 - M * A, 'der Betrag ganz ohne Zinsen'], [(Z2 - A * faktor(q, M, !vor2)) / q ** M, 'der Betrag, wenn zum anderen Zeitpunkt im Jahr gezahlt wird'], [Z2 / q ** M, 'der Betrag, wenn gar nichts eingezahlt wird'], [Z2 - A * faktor(q, M, vor2), 'der Betrag, wenn das Geld von heute keine Zinsen bringt'], [G, 'der Betrag, der heute da ist']],
         tipp: `Es ist schon Geld da, und jedes Jahr kommt etwas dazu: ein Kapitalaufbau. Gesucht ist $K_0$, gezahlt wird ${art(vor2)}.`, weg: `$${endT(p, A, M, vor2)}\\approx ${T(cent(A * faktor(q, M, vor2)))}$. $(${T(Z2)}-${T(cent(A * faktor(q, M, vor2)))}):${Q}^{${M}}\\approx ${T(cent(K2))}$`, merke: `Für ${eur(Z2)} müssten heute ${eur(cent(K2))} da sein` })][wahl[5]]();
     /* 6: leicht */
     const G1 = ende(G, A, q, 1, vor2), GM = G * q ** M;

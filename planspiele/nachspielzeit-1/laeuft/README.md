@@ -1,26 +1,20 @@
 # Solange es läuft (Nachspielzeit, Stufe „Abpfiff“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor noch nicht gesichtet. Checks: Rentenrechnung 01, 03. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Ratenleiste und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, vom Autor gesichtet, zweiter Teil am 2026-12-27 neu. Checks: Rentenrechnung 01, 03, 06. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Ratenleiste und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
 
 ## Ablauf
 
 1. Person wählen (Turnerin Mila, Schlagersänger Rudi, Torwart Henk; Schlüssel `mila`, `rudi`, `henk`).
-2. Bis zum Karriereende soll ein Betrag zusammenkommen, jedes Jahr mit derselben Zahlung. Vier Fragen zu einer ersten Idee, die nicht reicht. Onkel Ralle rät falsch, dann **Entscheidung 1**: Wie viel soll jedes Jahr aufs Konto?
-3. **Ereignis:** Die Karriere endet früher oder später als geplant. Drei Fragen, dann **Entscheidung 2**: Welche Summe sagst du zu?
+2. **Sparplan (Endwert):** Am Karriereende soll ein Ziel erreicht sein. Vier Fragen zur ersten Idee, Onkel Ralle rät falsch, dann **Entscheidung 1**: Welche Zahlung im Jahr ist nötig?
+3. **Ereignis:** Verband, Plattenfirma oder Verein will den Vertrag sofort beenden und bietet eine einmalige Summe. Drei Fragen, dann **Entscheidung 2 (Barwert)**: Ab welchem Betrag wird angenommen?
 4. Bilanz.
+
+End- und Barwert sind gemischt (Autor, 2026-12-27): Das Formelblatt zeigt immer beide Formeln, welche passt, entscheidet man selbst. Der Barwert kommt hier zum ersten Mal und ohne Umstellen, die langen Umformungen folgen in „Rente mit 34“.
 
 | Merkmal | Möglichkeiten |
 |---|---|
-| `zahltag` | `neujahr`: vorschüssig, erste Zahlung heute; `silvester`: nachschüssig, erste Zahlung in einem Jahr |
-| `ende` | `frueher`, `spaeter` |
-
-Heute ist immer Neujahr. Die vereinbarte Zahlung im zweiten Teil ist die passende, etwas aufgerundet, unabhängig von Entscheidung 1.
-
-## Bildschirm
-
-Links der Sparplan mit der Ratenleiste, rechts Formelblatt (Umschalter nachschüssig/vorschüssig) und Taschenrechner. Die Wörter vorschüssig und nachschüssig stehen nur am Formelblatt und im Tipp, im Gespräch heißt es „zu Neujahr“ und „zu Silvester“.
-
-Im Lauf ist jede Zahlung eine eigene Säule und wächst für sich. Rechts daneben liegt alles zusammen auf dem Konto, mit dem Ziel oder der Zusage als Linie.
+| `zahltag` | gespart wird zu `neujahr` (vorschüssig) oder `silvester` (nachschüssig) |
+| `vertrag` | der Vertrag zahlt zu `neujahr` oder `silvester`, unabhängig davon |
 
 ## Fragen
 
@@ -28,25 +22,29 @@ Fünf kleine und zwei große. Alle bis auf Frage 3 haben zwei Fassungen.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
-| 1 | klein | Summe der Einzahlungen oder was ohne Zinsen fehlt |
-| 2 | klein | die erste oder zweite Zahlung allein bis zum Ende verzinst |
-| 3 | groß | Endwert aller Zahlungen |
-| 4 | klein | was zum Ziel fehlt oder die Zinsen insgesamt |
-| 5 | klein | wie viel mehr oder weniger eingezahlt wird oder die Einzahlungen der ersten Jahre |
-| 6 | groß | nach wie vielen Jahren ein Betrag da ist oder welche Zahlung von Anfang an nötig gewesen wäre |
-| 7 | klein | Kontostand ein Jahr später oder die Zinsen in diesem Jahr |
+| 1 | klein | Summe der Einzahlungen oder Lücke zum Ziel, beides ohne Zinsen |
+| 2 | klein | eine einzelne Zahlung bis zum Ende verzinst, als Aufwärmen vor allen zusammen |
+| 3 | groß | Endwert aller Zahlungen (immer) |
+| 4 | klein | was noch fehlt oder wie viel davon Zinsen sind |
+| 5 | klein | Summe aller Zahlungen aus dem Vertrag oder Abstand zum Angebot |
+| 6 | groß | alles aus dem Vertrag gespart: nach wie vielen Jahren ist das Ziel erreicht oder wie viel ist am Vertragsende da (Endwert) |
+| 7 | klein | eine einzelne Zahlung auf heute bezogen |
+
+## Lauf
+
+Im ersten Lauf ist jede Zahlung eine eigene Säule und wächst für sich weiter, rechts liegen alle zusammen auf dem Konto. Im zweiten ist es die Probe: Die Grenze wird angelegt und zahlt aus, was im Vertrag steht. Beide Läufe kommen aus `../../nachspielzeit-gemeinsam/rentenlauf.js`.
 
 ## Wertung
 
-Entscheidungen: höchstens 1 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 650 Punkte, schlechtester Durchgang −450.
 
-- 0 Punkte bringen: Ralles Rat, die erste Idee, ein Jahr zu viel oder zu wenig (Entscheidung 1); Ralles Rat, das alte Ziel, anteilig gekürzt oder verlängert, ein Jahr zu wenig (Entscheidung 2).
-- Den Zahltag verwechselt: im Mittel rund 30 Punkte, weil der Unterschied nur ein Jahr Zinsen ist (3 bis 6 %).
-- Schätzen: Der beste feste Anteil an einer naheliegenden Größe bringt im Mittel höchstens 48 Punkte.
+- 0 Punkte bringen: Ralles Rat, die erste Idee, die Barwertformel, ein Jahr zu viel oder zu wenig (Entscheidung 1); Ralles Rat, das Angebot, der Endwert, das Sparziel, ein Jahr zu wenig (Entscheidung 2).
+- Den Zahltag verwechselt: im Mittel rund 30 Punkte, weil der Unterschied nur ein Jahr Zinsen ist (3 bis 6 %). Der Bericht nennt den Fehler.
+- Schätzen: Der beste feste Anteil an einer naheliegenden Größe bringt im Mittel höchstens 35 Punkte.
 
 ## Zahlen
 
-`ziehe` verwirft, bis die naheliegenden Fehler außerhalb der Wertung liegen. Je Person und Fall ergaben 500 Partien mindestens 450 verschiedene Zahlensätze. Vereinfacht: ohne Steuern.
+`ziehe` verwirft, bis die naheliegenden Fehler außerhalb der Wertung liegen. Je Person und Fall ergaben 500 Partien mindestens 499 verschiedene Zahlensätze. Vereinfacht: ohne Steuern.
 
 ## Prüfen
 

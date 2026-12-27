@@ -28,6 +28,13 @@ def rest(g, r, jahre, p, vor):
         k = (k - r) * z if vor else k * z - r
     return k
 
+def sparplan(r, jahre, p, vor):
+    """jedes Jahr r Euro, vor: am Jahresanfang, sonst am Jahresende"""
+    k, r, z = D(0), D(repr(r)), 1 + D(str(p)) / 100
+    for _ in range(jahre):
+        k = (k + r) * z if vor else k * z + r
+    return k
+
 def suche(f, lo, hi):
     """Nullstelle der wachsenden Funktion f"""
     for _ in range(200):
@@ -57,24 +64,25 @@ def wege(wo, text):
 
 for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     wo = f"{s['key']}/{s['rente']}/{s['werbung']}/{nr}"
-    K, W, p, N, R, M, A, X = (s[v] for v in ['K', 'W', 'p', 'N', 'R', 'M', 'A', 'X'])
+    K, W, p, N, R, M, A, V, Z, m, k, G = (s[v] for v in ['K', 'W', 'p', 'N', 'R', 'M', 'A', 'V', 'Z', 'm', 'k', 'G'])
     vor, vorw, i = s['rente'] == 'neujahr', s['werbung'] == 'neujahr', p / 100
     q = 1 + i
     # jede Zahlung einzeln auf heute bezogen
     heute = lambda r, n, v: sum(D(repr(r)) / D(repr(q)) ** (j - 1 if v else j) for j in range(1, n + 1))
     gleich(wo + ' Rente', heute(s['r1'], N, vor), K)
-    gleich(wo + ' Ablösung', s['B'], heute(A, M, vorw))
+    gleich(wo + ' Zusage', V, sparplan(A, M, p, vorw))
+    gleich(wo + ' Kontostand', G, sparplan(A, k, p, vorw), fest=0.00501)
     # Konto Jahr für Jahr: am Ende leer
     gleich(wo + ' Konto Rente', K + rest(K, s['r1'], N, p, vor), K, 1e-6)
-    gleich(wo + ' Konto Ablösung', K + rest(s['B'], A, M, p, vorw), K, 1e-6)
+    naechstes = (D(repr(G)) + A) * D(repr(q)) if vorw else D(repr(G)) * D(repr(q)) + A
     # Laufzeit: Endwert der Entnahmen gleich verzinstes Guthaben
     dauer = lambda g, r, v: suche(lambda n: r * (q ** n - 1) / i * (q if v else 1) - g * q ** n, 0, 200)
     t = dauer(K, W, vor)
     gleich(wo + ' Laufzeit', s['t'], t, 1e-8)
     eins = rest(K, W, 1, p, vor)
-    soll = {'summe': N * W, 'ohnezinsen': K / W, 'zinsen1': eins + W - K, 'stand1': eins, 'laufzeit': t, 'alter': 34 + t, 'luecke': N - t, 'zusammen': R + A, 'zumwunsch': W - R - A,
-            'mehrrente': suche(lambda v: float(heute(v, N, vor)) - X, 0, X) if s['fragen'][5][0] == 'mehrrente' else 0, 'angebotreicht': dauer(X, A, vorw),
-            'naechstewert': D(A) / D(repr(q)), 'letztewert': D(A) / D(repr(q)) ** (M - 1 if vorw else M)}
+    soll = {'summe': N * W, 'ohnezinsen': K / W, 'zinsen1': eins + W - K, 'stand1': eins, 'laufzeit': t, 'alter': 34 + t, 'luecke': N - t, 'werbegeld': M * A, 'traumohne': Z / A,
+            'wann': suche(lambda v: A * (q ** v - 1) / i * (q if vorw else 1) - Z, 0, 100), 'schneller': suche(lambda v: float(sparplan(v, m, p, vorw)) - Z, 0, Z),
+            'naechstes': naechstes, 'jahreszinsen': naechstes - D(repr(G)) - A}
     for i_, v, weg in s['fragen']:
         gleich(f'{wo} {i_}', v, soll[i_], 1e-8)
         wege(f'{wo} {i_}', weg)

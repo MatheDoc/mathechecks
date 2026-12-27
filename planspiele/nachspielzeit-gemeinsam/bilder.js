@@ -220,7 +220,7 @@ const NachBilder = (() => {
 
   /* ================= Leute ================= */
   const LEUTE = {
-    chefin: { haut: '#d9a57c', haar: '#e6e2dc', kleid: '#0f5f58', weich: true, alt: true, frisur: 'bob', tracht: 'blazer', schmuck: 'ohrringe', augen: '#4d6f66' },
+    beraterin: { haut: '#d9a57c', haar: '#e6e2dc', kleid: '#0f5f58', weich: true, alt: true, frisur: 'bob', tracht: 'blazer', schmuck: 'ohrringe', augen: '#4d6f66' },
     bank: { haut: '#efc6a2', haar: '#6b4a32', kleid: '#2f4c63', gesicht: 'rund', frisur: 'scheitel', brille: true, tracht: 'anzug', krawatte: '#c9584a' },
     verhandler: { haut: '#f2d3b8', haar: '#2a1d18', kleid: '#3a3f46', gesicht: 'kantig', frisur: 'scheitel', bart: 'voll', tracht: 'anzug', krawatte: '#d9a23a' },
     mika: { haut: '#f0cba8', haar: '#d9793a', kleid: '#e0576b', frisur: 'kurz', kopf: 'funk', tracht: 'pulli', augen: '#4f8f7a' },

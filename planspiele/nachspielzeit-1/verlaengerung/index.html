@@ -40,9 +40,9 @@
   const rechts = () => `${Formelblatt.karte()}<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,05^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { laden, hoeher, k, m } = s, wn = laden.person;
-    return was === 0 ? ['chefin', `${laden.name} läuft seit ${jahren(k)}, und genauso lange war der Zinssatz fest. Das heißt Zinsbindung, und die endet heute. Gleich kommt die Bank mit einem neuen Zinssatz. Vorher sehen wir nach, wie der Kredit steht.`]
+    return was === 0 ? ['beraterin', `${laden.name} läuft seit ${jahren(k)}, und genauso lange war der Zinssatz fest. Das heißt Zinsbindung, und die endet heute. Gleich kommt die Bank mit einem neuen Zinssatz. Vorher sehen wir nach, wie der Kredit steht.`]
       : was === 3 ? ['bank', `Seit damals sind die Zinsen ${hoeher ? 'gestiegen' : 'gefallen'}. Ab heute verlangen wir ${pz(s.p2)} im Jahr statt ${pz(s.p)}. Das gilt nur für das, was noch offen ist, also für ${eur(s.R)}.`]
-      : was === 'annuitaet' ? ['chefin', `Am Ende soll sich nichts ändern: In ${jahren(m)} ist alles abbezahlt, so war es geplant. Offen sind noch ${eur(s.R)}, und dafür gelten jetzt ${pz(s.p2)}. Wie viel muss ${wn} dann jedes Jahr zahlen?`]
+      : was === 'annuitaet' ? ['beraterin', `Am Ende soll sich nichts ändern: In ${jahren(m)} ist alles abbezahlt, so war es geplant. Offen sind noch ${eur(s.R)}, und dafür gelten jetzt ${pz(s.p2)}. Wie viel muss ${wn} dann jedes Jahr zahlen?`]
       : was === 4 ? [laden.wer, hoeher ? `${eur(P.cent(s.A2))} im Jahr wären also nötig. So viel wirft der Laden nicht ab! ${eur(s.A)} wie bisher sind drin, mehr nicht.<p style="margin-top:8px">Ich will deshalb bei der alten Annuität bleiben. Dann dauert es eben länger.</p>`
         : `${eur(P.cent(s.A2))} im Jahr würden also reichen. Aber die ${eur(s.A)} habe ich bisher auch jedes Jahr geschafft!<p style="margin-top:8px">Ich will deshalb bei der alten Annuität bleiben. Dann bin ich früher fertig.</p>`]
       : was === 'ende' ? ['bank', `Dann schreibe ich in den Vertrag: ${eur(s.R)} sind offen, der Zinssatz ist ${pz(s.p2)}, und ${wn} zahlt weiter ${eur(s.A)} im Jahr. Eine Zeile fehlt noch: Nach wie vielen Jahren ist alles abbezahlt?`] : null; };
@@ -98,11 +98,10 @@
       start: { titel: 'Wer geht in die Verlängerung?', text: 'Der Laden läuft, aber die Bank hat den Zinssatz nur für ein paar Jahre versprochen. Die sind jetzt um. Such dir einen Laden aus und rechne nach, wie es mit dem Kredit weitergeht.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    blaettern: true, leute: LEUTE, neu: () => Formelblatt.neu('annuitaet', 'laufzeit', 'restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: Formelblatt.aktionen, meldung,
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => Formelblatt.neu('annuitaet', 'laufzeit', 'restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: Formelblatt.aktionen, meldung,
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {
-      const [a, b] = P.LAEDEN.filter(m => m !== s.laden);
-      return { titel: `Verlängerung, ${s.laden.name}`, name: s.laden.name, knopf: 'Anderen Laden wählen', saetze: [`${a.name} und ${b.name[0].toLowerCase() + b.name.slice(1)} haben auch eine Zinsbindung. Und beim nächsten Mal kann der Zinssatz ${s.hoeher ? 'fallen' : 'steigen'}.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.laden.key) };
+      return { titel: `Verlängerung, ${s.laden.name}`, name: s.laden.name, knopf: 'Anderen Laden wählen', saetze: [`Beim nächsten Laden kann der Zinssatz auch ${s.hoeher ? 'fallen' : 'steigen'}.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.laden.key) };
     },
   });
 })();

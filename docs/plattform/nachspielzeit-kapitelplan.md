@@ -6,7 +6,7 @@ ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenr
 
 ## Idee
 
-Du fängst in der Agentur Nachspielzeit an. Sie kümmert sich um das Geld von Leuten mit kurzer Karriere: Mit 20 kommt viel, mit 34 ist Schluss, danach sind noch Jahrzehnte zu bezahlen. Keine echten Personen, Vereine oder Marken.
+Du fängst bei einer Beraterin an. Sie kümmert sich um das Geld von Leuten mit kurzer Karriere: Mit 20 kommt viel, mit 34 ist Schluss, danach sind noch Jahrzehnte zu bezahlen. Keine echten Personen, Vereine oder Marken.
 
 Der Humor kommt aus den Leuten und der Lage, nie aus dem Fachinhalt. Verträge, Kontoauszüge und Tilgungspläne sehen aus wie echte.
 
@@ -14,7 +14,7 @@ Der Humor kommt aus den Leuten und der Lage, nie aus dem Fachinhalt. Verträge, 
 
 | Figur | Rolle |
 |---|---|
-| Die Chefin | leitet die Agentur, hat ihr erstes eigenes Vermögen selbst verloren und redet offen darüber |
+| Die Beraterin | berät die Person, um die es geht, in Gelddingen und eröffnet jedes Kapitel. Über der Sprechblase steht deshalb „Henks Beraterin“ (Autor, 2026-12-27; vorher „Die Chefin“). Wer spielt, rechnet für beide. Sie hat ihr erstes eigenes Vermögen selbst verloren und redet offen darüber |
 | Der Kollege aus der Buchhaltung | gibt den Tipp und die Beratung |
 | Onkel Ralle | selbst ernannter Berater der Familie, rechnet „aus dem Bauch“. Vor jeder Entscheidung schlägt er den Wert vor, der aus dem naheliegenden Fehler folgt. Zuerst erklärt jemand anderes die Lage und endet mit einer Frage, dann antwortet Ralle darauf direkt über der Aufgabe (vom Autor am 2026-12-26 bestätigt). Er meint es gut |
 
@@ -36,8 +36,8 @@ Die Zahl der Kapitel folgt dem Stoffumfang (Autor, 2026-12-26: Rente und Tilgung
 |---|---|---|---|---|
 | Anpfiff | Das Handgeld | Wie viel davon muss heute weggelegt werden, damit am Karriereende genug da ist? | Die Bank ändert den Zinssatz → Welche Summe sagst du jetzt für das Karriereende zu? | ZZ 01, 02, 03 |
 | | Zwei Verträge | Klub B zahlt später mehr: Wie viel muss Klub A sofort mindestens bieten? | Klub A kann nur einen Teil sofort zahlen → Welche Restzahlung verlangst du? | ZZ 04, 03, 02 |
-| Abpfiff | Solange es läuft | Wie viel muss jedes Jahr gespart werden (Endwert)? | Die Karriere endet früher → Welche Summe ist dann da? | RR 01, 03 |
-| | Rente mit 34 | Das Ersparte wird zur Rente: Welchen Betrag sagst du jedes Jahr zu (Barwert)? | Der Werbepartner will seine Jahreszahlungen auf einmal ablösen → Ab welchem Betrag nimmst du an? | RR 02, 03, 06 |
+| Abpfiff | Solange es läuft | Wie viel muss jedes Jahr gespart werden (Endwert)? | Der Verein will den Vertrag sofort beenden → Ab welchem Betrag nimmst du an (Barwert)? | RR 01, 03, 06 |
+| | Rente mit 34 | Das Ersparte wird zur Rente: Welchen Betrag sagst du jedes Jahr zu (Barwert)? | Das Werbegeld kommt weiter und wird gespart → Wie viel ist am Vertragsende da (Endwert)? | RR 02, 03, 01 |
 | | Das muss reichen | Jedes Jahr wird ein fester Betrag entnommen: Welches Restguthaben sagst du für das Ende zu (Kapitalabbau)? | Ein Trainervertrag, jetzt wird eingezahlt statt entnommen → Welches Guthaben sagst du zu (Kapitalaufbau)? | RR 04, 05 |
 | Das zweite Leben | Die Eröffnung | Diese Jahreszahlung ist drin: Welchen Kredit nimmst du höchstens auf? | Der Kredit steht fest, die Bank legt den Vertrag vor → Welche Jahreszahlung unterschreibst du? | TR 01, 02, 04 |
 | | Kaffeeflecken | Der Tilgungsplan ist halb unlesbar: Welche Restschuld meldest du dem Steuerbüro? | Jemand will den Laden in einigen Jahren kaufen → Welche Ablösesumme nennst du? | TR 05, 01, 03 |
@@ -54,14 +54,18 @@ Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage
 
 So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt seine Wunschrente. Große Frage: Wie lange reicht das Ersparte damit ($n$)? Es ist viel zu früh leer, also Entscheidung 1: Welche Rente reicht für die ganze Zeit ($r$)?
 
+### End- und Barwert gemischt (Autor, 2026-12-27)
+
+„Solange es läuft“ und „Rente mit 34“ bleiben zwei Kapitel, jedes hat aber einen Teil mit Endwert und einen mit Barwert. So muss man selbst erkennen, welche Formel passt. In „Solange es läuft“ kommt der Barwert zuerst ohne Umstellen, die langen Umformungen stehen in „Rente mit 34“.
+
 ## Wechselnde Fälle
 
 | Kapitel | Was wechselt |
 |---|---|
 | Das Handgeld | Zinssatz steigt oder fällt |
 | Zwei Verträge | der Vertrag mit der höheren Summe ist heute mehr oder weniger wert |
-| Solange es läuft | Sparen zu Neujahr (vorschüssig) oder zu Silvester (nachschüssig); Karriere endet früher oder später |
-| Rente mit 34 | Rente und Werbevertrag vor- oder nachschüssig, unabhängig voneinander |
+| Solange es läuft | Sparen zu Neujahr (vorschüssig) oder zu Silvester (nachschüssig); der Vertrag ebenso, unabhängig davon |
+| Rente mit 34 | Rente und Werbegeld vor- oder nachschüssig, unabhängig voneinander |
 | Das muss reichen | Entnahme größer oder kleiner als die Zinsen; Entnahme und Einzahlung vor- oder nachschüssig, unabhängig voneinander |
 | Die Eröffnung | Kredit reicht für den Laden oder nicht |
 | Kaffeeflecken | welche Felder verdeckt sind; höchstens ein Schritt rückwärts |
@@ -77,10 +81,10 @@ So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt sein
 | Angebot | 150 000 € sofort und 300 000 € in 5 Jahren bei 4 %: 396 578,13 € | addiert: 450 000 € |
 | Restzahlung | Klub A zahlt 350 000 € sofort, Rest in 3 Jahren bei 4 %: 52 394,06 € | 46 578,13 € |
 | Sparrate | 600 000 € in 10 Jahren bei 3 %: 52 338,30 € zu Silvester, 50 813,89 € zu Neujahr | durch 10 geteilt: 60 000 € |
-| Karriere endet früher | nach 8 statt 10 Einzahlungen (Silvester): 465 409,75 € | 8 · 52 338,30 € = 418 706,40 € |
+| Sparen bis zum Vertragsende | nach 8 statt 10 Einzahlungen (Silvester): 465 409,75 € | 8 · 52 338,30 € = 418 706,40 € |
 | Jahresrente | aus 600 000 € über 40 Jahre bei 3 %: 25 957,43 € zu Silvester, 25 201,39 € zu Neujahr | durch 40 geteilt: 15 000 € |
 | Wunschrente (Frage) | 600 000 € bei 3 %, jedes Jahr 40 000 €: reicht 20,2 Jahre zu Silvester, 19,4 Jahre zu Neujahr | durch 40 000 geteilt: 15 Jahre |
-| Werbevertrag | 8 Jahre lang 12 000 € bei 3 %: 84 236,31 € (Silvester) | addiert: 96 000 € |
+| Ablösung des Vertrags | 8 Jahre lang 12 000 € bei 3 %: 84 236,31 € (Silvester) | addiert: 96 000 € |
 | Restguthaben | 500 000 € bei 3 %, 20 Jahre lang 25 000 € zu Silvester entnommen: 231 296,26 € | „nichts mehr übrig“: 0 € |
 | Trainervertrag | nach 5 Jahren sind 446 908,64 € da, 15 Jahre lang 10 000 € zu Silvester eingezahlt: 882 258,24 € | nur addiert: 596 908,64 € |
 | Höchster Kredit | 30 000 € im Jahr, 15 Jahre, 5 %: 311 389,74 € | 15 · 30 000 € = 450 000 € |
@@ -94,7 +98,7 @@ So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt sein
 
 Bedingungen für die Ziehung:
 
-- „Sehr gut“ höchstens 1 %, „brauchbar“ höchstens 5 % neben der Lösung; in „Kaffeeflecken“ 0,2 % und 2 %, weil sich eine Restschuld genau angeben lässt, in „Gute Jahre, schlechte Jahre“ 0,5 % und 2 %, weil die Fehler dort dichter an der Lösung liegen. Ralles Wert muss mehr als 5 % danebenliegen, sonst neu ziehen; im Beispiel „Sehr gutes Jahr“ (4,1 %) ist das noch nicht der Fall.
+- „Sehr gut“ höchstens 0,2 % neben der Lösung (Autor, 2026-12-27: +100 nur für einen sehr genauen Wert), „brauchbar“ höchstens 5 %; in „Kaffeeflecken“ und „Gute Jahre, schlechte Jahre“ höchstens 2 %, weil die Fehler dort dichter an der Lösung liegen. Ralles Wert muss mehr als 5 % danebenliegen, sonst neu ziehen; im Beispiel „Sehr gutes Jahr“ (4,1 %) ist das noch nicht der Fall.
 - Neujahr und Silvester liegen nur 2 bis 5 % auseinander: Wer nur den Zahltag verwechselt, bekommt „brauchbar“.
 - Die letzte Restschuld steht auf dem Kontoauszug, weil Formel und gerundeter Plan sonst um ein bis zwei Cent abweichen.
 
@@ -133,6 +137,7 @@ Stand 2026-12-27, gelten auch für die übrigen Kapitel:
 - **Onkel Ralle:** Erst erklärt jemand die Lage und stellt die Frage, dann antwortet Ralle darauf direkt über der Aufgabe. Er sagt, was er ausrechnet, nicht nur „das ist leicht“.
 - **Sprechblasen:** kein Fettdruck, keine Anspielung, die man erst enträtseln muss.
 - **Begriffe:** In Plan, Formelblatt, Aufgabe und Vertrag heißt es Annuität, in der Sprechblase darf umschrieben werden („Die Bank bekommt jährlich …“).
+- **Einstieg:** Man klickt schnell eine Person an. Die erste Sprechblase sagt deshalb, wer spricht, worum es der Person geht und was gesucht ist.
 - **Blättern** (`blaettern: true`) und **„→ Antwort“** (`antwort: true` am Taschenrechner) gehören in jedes Kapitel.
 - **Kulisse:** hochwertig, aber im Hintergrund.
 

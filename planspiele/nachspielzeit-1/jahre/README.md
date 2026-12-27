@@ -44,7 +44,7 @@ Fünf kleine und zwei große.
 
 ## Wertung
 
-Entscheidungen: höchstens 0,5 % neben der Lösung sehr gut, höchstens 2 % brauchbar, sonst daneben. Das ist enger als in den meisten Kapiteln, weil naheliegende Fehler hier nur einige Prozent ausmachen. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 2 % brauchbar, sonst daneben. „Brauchbar“ ist enger als in den meisten Kapiteln, weil naheliegende Fehler hier nur einige Prozent ausmachen. Höchstens 650 Punkte, schlechtester Durchgang −450.
 
 - 0 Punkte bringen nach der Sondertilgung: Ralles Rat (Sondertilgung gleichmäßig auf die Zahlungen verteilt), die alte Annuität, ohne Zinsen, nur die Zinsen oder nur die Sondertilgung betrachtet, ein Jahr daneben.
 - 0 Punkte bringen nach der Pause: Ralles Rat (Restschuld durch Zahl der Zahlungen), die alte Annuität, die ausgefallene Annuität gleichmäßig verteilt, die Zinsen der Pause noch einmal dazu, ein Jahr daneben.

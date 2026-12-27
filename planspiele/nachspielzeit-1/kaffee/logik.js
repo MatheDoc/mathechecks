@@ -5,12 +5,12 @@
    In m Jahren wird der Laden verkauft, dann ist E2 offen. */
 const Kaffee = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { LEBEN, jahre, jahren, pz, fak, qt, kurz } = Klienten;
-  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
+  const LEUTE = { beraterin: 'Beraterin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
   /* unten: Lesbar ist die oberste Zeile, es geht zwei Zeilen vorwärts. oben: Lesbar ist die mittlere, es geht einen Schritt rückwärts und einen vorwärts. */
   const FAELLE = { fleck: ['unten', 'oben'] };
   /* K0 als [von, bis, Schritt], Laufzeit, a: Schritt für runde Zahlungen, z: Schritt für runde Restschulden */
   const ZAHLEN = { cafe: { K: [48000, 78000, 1000], n: [9, 13], a: 500, z: 1000 }, fitness: { K: [240000, 390000, 10000], n: [11, 17], a: 1000, z: 5000 }, hotel: { K: [2400000, 3900000, 100000], n: [13, 20], a: 10000, z: 50000 } };
-  const SEHR = .002, NOCH = .02;   /* sehr gut und brauchbar, enger als in den anderen Kapiteln: Eine Restschuld lässt sich genau angeben, und eine Zeile zu viel oder zu wenig soll auffallen */
+  const SEHR = .002, NOCH = .02;   /* sehr gut und brauchbar, dieses enger als sonst: Eine Zeile zu viel oder zu wenig soll auffallen */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + .01 ? 'gut' : d <= NOCH * soll + .01 ? 'brauchbar' : 'daneben'; };
   const fern = (v, soll, um = 1.08 * NOCH) => Math.abs(v - soll) > um * soll, cent = x => Math.round(x * 100 + 1e-7) / 100, rund = (x, s) => Math.round(x / s) * s;
   const faktor = (q, n) => q ** n * (q - 1) / (q ** n - 1), rest = (K, q, A, k) => K * q ** k - A * (q ** k - 1) / (q - 1);
@@ -84,9 +84,9 @@ const Kaffee = (() => {
         tipp: `Gezahlt wird einmal im Jahr. Zieh die Jahre bis zum Verkauf ab.`, weg: `$${offen + m}-${m}=${offen}$`, merke: `Nach dem Verkauf entfallen ${offen}${NB}Zahlungen` })][wahl[4]]();
     /* 5: groß, Restschuldformel */
     const Y = `${Q}^{${m}}`, auf = E * q ** m;
-    [() => v2({ id: 'noetig', wert: GROSS, wer: 'chefin', frage: `Der Verkauf klappt nur, wenn dann höchstens ${eur(ziel)} Schulden übrig sind. Wie viel müsste ${wn} dafür ab jetzt jedes Jahr zahlen?`, soll: AZ, bekannt: [[(E - ziel) / m, 'der Betrag ganz ohne Zinsen'], [A, 'die Zahlung bisher'], [E * faktor(q, m), 'der Betrag, wenn gar nichts übrig bleiben darf'], [(E - ziel) * faktor(q, m), 'der Betrag, wenn auf die übrigen Schulden keine Zinsen anfallen']],
+    [() => v2({ id: 'noetig', wert: GROSS, wer: 'beraterin', frage: `Der Verkauf klappt nur, wenn dann höchstens ${eur(ziel)} Schulden übrig sind. Wie viel müsste ${wn} dafür ab jetzt jedes Jahr zahlen?`, soll: AZ, bekannt: [[(E - ziel) / m, 'der Betrag ganz ohne Zinsen'], [A, 'die Zahlung bisher'], [E * faktor(q, m), 'der Betrag, wenn gar nichts übrig bleiben darf'], [(E - ziel) * faktor(q, m), 'der Betrag, wenn auf die übrigen Schulden keine Zinsen anfallen']],
         tipp: `Hier hilft die Restschuldformel. Heute sind ${eur(E)} offen, das ist $K_0$. Gesucht ist $A$.`, weg: `$${t(E)}\\cdot ${Y}-${t(ziel)}\\approx ${t(cent(auf - ziel))}$. $A=\\frac{${t(cent(auf - ziel))}\\cdot ${t(i)}}{${Y}-1}\\approx ${t(cent(AZ))}$`, merke: `Für ${eur(ziel)} Rest: ${eur(cent(AZ))} im Jahr` }),
-     () => v2({ id: 'mehrzahlen', wert: GROSS, wer: 'chefin', frage: `Vielleicht zahlt ${wn} bis dahin etwas mehr, nämlich ${eur(B)} im Jahr. Wie viel wäre beim Verkauf in ${jahren(m)} dann noch offen?`, soll: EB, bekannt: [[E - m * B, 'der Betrag ganz ohne Zinsen'], [E2, 'der Betrag mit der alten Zahlung'], [auf, 'der Betrag, wenn gar nichts gezahlt wird'], [E - B * (q ** m - 1) / (q - 1), 'der Betrag, wenn auf die Restschuld von heute keine Zinsen anfallen'], [rest(E, q, B, m - 1), 'der Betrag nach einem Jahr weniger'], [rest(E, q, B, m + 1), 'der Betrag nach einem Jahr mehr']],
+     () => v2({ id: 'mehrzahlen', wert: GROSS, wer: 'beraterin', frage: `Vielleicht zahlt ${wn} bis dahin etwas mehr, nämlich ${eur(B)} im Jahr. Wie viel wäre beim Verkauf in ${jahren(m)} dann noch offen?`, soll: EB, bekannt: [[E - m * B, 'der Betrag ganz ohne Zinsen'], [E2, 'der Betrag mit der alten Zahlung'], [auf, 'der Betrag, wenn gar nichts gezahlt wird'], [E - B * (q ** m - 1) / (q - 1), 'der Betrag, wenn auf die Restschuld von heute keine Zinsen anfallen'], [rest(E, q, B, m - 1), 'der Betrag nach einem Jahr weniger'], [rest(E, q, B, m + 1), 'der Betrag nach einem Jahr mehr']],
         tipp: `Hier hilft die Restschuldformel. Heute sind ${eur(E)} offen, das ist $K_0$.`, weg: `$${t(E)}\\cdot ${Y}-\\frac{${t(B)}\\cdot (${Y}-1)}{${t(i)}}\\approx ${t(cent(EB))}$`, merke: `Mit ${eur(B)} im Jahr: Rest ${eur(cent(EB))}` })][wahl[5]]();
     /* 6: leicht */
     const zn = E * i;

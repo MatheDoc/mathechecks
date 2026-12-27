@@ -41,7 +41,7 @@ Fünf kleine und zwei große; die kleinen haben zwei Fassungen.
 
 ## Wertung
 
-Entscheidungen: höchstens 1 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 650 Punkte, schlechtester Durchgang −450.
 
 - 0 Punkte bringen: Ralles Rat, Endwert statt Barwert, einfache Zinsen, „was fehlt“ (Entscheidung 1); ohne Zinsen, alte Laufzeit, die höchste Zahlung oder die Zahlung aus Frage 6 (Entscheidung 2).
 - Ein Jahr zu viel gerechnet bringt je nach Laden im Mittel 0 bis 50 Punkte, weil es bei langer Laufzeit wenig ausmacht.

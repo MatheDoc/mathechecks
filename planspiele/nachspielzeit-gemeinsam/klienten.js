@@ -27,5 +27,7 @@ const Klienten = (() => {
   const jahre = n => `${zahl(n)}${NB}${n === 1 ? 'Jahr' : 'Jahre'}`, jahren = n => `${zahl(n)}${NB}${n === 1 ? 'Jahr' : 'Jahren'}`;
   /* p in Prozent (3.25): im Text und als Zinsfaktor in Formeln */
   const kurz = (x, n) => { const t = zahl(x, n); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; }, pz = p => kurz(p, 2) + NB + '%', fak = p => +(1 + p / 100).toFixed(10), qt = p => tz(fak(p));
-  return { ANPFIFF, ABPFIFF, LEBEN, jahre, jahren, pz, fak, qt, kurz };
+  /* Namensschild der Beraterin: „Henks Beraterin“ */
+  const nenne = (wer, s) => wer === 'beraterin' && `${s.laden ? s.laden.person : s.wer.name}s Beraterin`;
+  return { nenne, ANPFIFF, ABPFIFF, LEBEN, jahre, jahren, pz, fak, qt, kurz };
 })();

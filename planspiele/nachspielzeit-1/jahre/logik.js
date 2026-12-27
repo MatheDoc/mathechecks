@@ -5,12 +5,12 @@
    Zwischen beiden liegen j Zahlungen von T[0].soll. Am Anfang des letzten Jahres sind schluss offen, letzte ist die letzte Zahlung. */
 const Jahre = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { LEBEN, jahre, jahren, pz, fak, qt, kurz } = Klienten;
-  const LEUTE = { chefin: 'Die Chefin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
+  const LEUTE = { beraterin: 'Beraterin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
   /* welches Jahr zuerst kommt */
   const FAELLE = { zuerst: ['gut', 'schlecht'] };
   /* K0 als [von, bis, Schritt], Laufzeit, s: Schritt für die Sondertilgung */
   const ZAHLEN = { cafe: { K: [48000, 78000, 1000], n: [13, 19], s: 1000 }, fitness: { K: [240000, 390000, 10000], n: [14, 20], s: 5000 }, hotel: { K: [2400000, 3900000, 100000], n: [15, 22], s: 50000 } };
-  const SEHR = .005, NOCH = .02;   /* sehr gut und brauchbar, enger als sonst: Die naheliegenden Fehler liegen hier dichter an der Lösung */
+  const SEHR = .002, NOCH = .02;   /* sehr gut und brauchbar, dieses enger als sonst: Die naheliegenden Fehler liegen hier dichter an der Lösung */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + .01 ? 'gut' : d <= NOCH * soll + .01 ? 'brauchbar' : 'daneben'; };
   const fern = (v, soll, um = 1.08 * NOCH) => Math.abs(v - soll) > um * soll, cent = x => Math.round(x * 100 + 1e-7) / 100;
   const faktor = (q, n) => q ** n * (q - 1) / (q ** n - 1), rest = (K, q, A, k) => K * q ** k - A * (q ** k - 1) / (q - 1), dauer = (K, q, A) => A > K * (q - 1) ? Math.log(A / (A - K * (q - 1))) / Math.log(q) : Infinity;
@@ -88,7 +88,7 @@ const Jahre = (() => {
       tipp: gut ? `Gezahlt wird einmal im Jahr. Im Pausenjahr fällt die Annuität aus.` : `Gezahlt wird einmal im Jahr. Zieh ab, was schon vorbei ist.`, weg: gut ? `$${m - j}-1=${M}$` : `$${a.n}-${j}=${M}$`, merke: gut ? `Nach der Pause bleiben ${M}${NB}Zahlungen` : `Es bleiben noch ${M}${NB}Zahlungen` });
     /* 5: groß, Restschuldformel */
     const F5 = [[a.offen - j * c - (gut ? 0 : S), 'der Betrag ganz ohne Zinsen'], [a.offen * q ** j, 'der Betrag, wenn gar nichts gezahlt worden wäre'], [rest(a.offen, q, A, j) - (gut ? 0 : S), 'der Betrag mit der Annuität von ganz am Anfang'], [rest(a.offen, q, c, j - 1), 'der Betrag ein Jahr früher'], [rest(a.offen, q, c, j + 1), 'der Betrag ein Jahr später'], [a.offen - c * (q ** j - 1) / (q - 1), 'der Betrag, wenn auf die Restschuld keine Zinsen anfallen']], start = `${gut ? 'Nach der Sondertilgung' : 'Nach der Pause'} waren ${eur(a.offen)} offen, das ist $K_0$.`;
-    v2({ id: 'heute', wert: GROSS, wer: 'chefin', frage: gut ? `Nach der Sondertilgung waren ${eur(a.offen)} offen, seitdem hat ${wn} ${j}-mal ${eur(c)} gezahlt. Wie viel ist heute noch offen?` : `Seit der Pause hat ${wn} ${j}-mal ${eur(c)} gezahlt, heute kommen ${eur(S)} Sondertilgung dazu. Wie viel ist danach noch offen?`, soll: b.offen,
+    v2({ id: 'heute', wert: GROSS, wer: 'beraterin', frage: gut ? `Nach der Sondertilgung waren ${eur(a.offen)} offen, seitdem hat ${wn} ${j}-mal ${eur(c)} gezahlt. Wie viel ist heute noch offen?` : `Seit der Pause hat ${wn} ${j}-mal ${eur(c)} gezahlt, heute kommen ${eur(S)} Sondertilgung dazu. Wie viel ist danach noch offen?`, soll: b.offen,
       bekannt: gut ? F5 : [[voll, 'die Restschuld vor der Sondertilgung'], [rest(a.offen - S, q, c, j), 'der Betrag, wenn die Sondertilgung gleich nach der Pause gekommen wäre'], ...F5],
       tipp: gut ? `Hier hilft die Restschuldformel. ${start}` : `Hier hilft die Restschuldformel. ${start} Die Sondertilgung geht erst heute ab.`, weg: gut ? `$${t(a.offen)}\\cdot ${Y}-\\frac{${t(c)}\\cdot (${Y}-1)}{${t(i)}}\\approx ${t(b.offen)}$` : `$${t(a.offen)}\\cdot ${Y}-\\frac{${t(c)}\\cdot (${Y}-1)}{${t(i)}}\\approx ${t(b.vor)}$. Sondertilgung: $${t(b.vor)}-${t(S)}=${t(b.offen)}$.`, merke: gut ? `Heute sind noch ${eur(b.offen)} offen` : `Nach der Sondertilgung sind ${eur(b.offen)} offen` });
     /* 6: leicht, die letzte Zahlung des Spiels, nach dem zweiten Lauf */

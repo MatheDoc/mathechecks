@@ -43,10 +43,10 @@
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const meldung = (was, s) => { const { wer, N, M } = s;
-    return was === 0 ? ['chefin', `${wer.name} ist ${P.ALTER} und hat ${eur(s.K)} auf dem Konto. Davon wird jetzt gelebt: ${jahre(N)} lang geht jedes Jahr ${P.wann(s.vor)} derselbe Betrag ab. Am Ende soll noch etwas übrig sein, denn da ist dieser Traum: ${wer.traum[2]} für ${eur(s.Z)}.`]
-      : was === 'rest' ? ['chefin', `${jahre(s.N)} lang werden ${P.wann(s.vor)} ${eur(s.R)} abgehoben, die Bank gibt ${pz(s.p)} Zinsen im Jahr. ${s.wer.name} will jetzt schon wissen: Wie viel ist am Ende noch übrig?`]
+    return was === 0 ? ['beraterin', `${wer.name} ist ${P.ALTER} und die Karriere ist vorbei. Auf dem Konto sind ${eur(s.K)}, und davon wird jetzt gelebt: ${jahre(N)} lang geht jedes Jahr ${P.wann(s.vor)} derselbe Betrag ab. Am Ende soll noch etwas übrig sein, denn da ist dieser Traum: ${wer.traum[2]} für ${eur(s.Z)}.`]
+      : was === 'rest' ? ['beraterin', `${jahre(s.N)} lang werden ${P.wann(s.vor)} ${eur(s.R)} abgehoben, die Bank gibt ${pz(s.p)} Zinsen im Jahr. ${s.wer.name} will jetzt schon wissen: Wie viel ist am Ende noch übrig?`]
       : was === 4 ? [wer.key, `${jahre(s.k)} sind um, und es gibt Neuigkeiten. ${BERUF[wer.key]} Ab heute hebe ich nichts mehr ab. Stattdessen zahle ich ${jahre(M)} lang ${P.wann(s.vor2)} ${eur(s.A)} ein. Dafür darf der Traum größer werden: ${eur(s.Z2)}.`]
-      : was === 'guthaben' ? ['chefin', `${eur(s.G)} sind da, ${jahre(s.M)} lang kommen ${P.wann(s.vor2)} ${eur(s.A)} dazu, bei ${pz(s.p)} Zinsen. Wie viel wird daraus? Mit der Zahl geht ${s.wer.name} später zur Bank, sie muss also stimmen.`] : null; };
+      : was === 'guthaben' ? ['beraterin', `${eur(s.G)} sind da, ${jahre(s.M)} lang kommen ${P.wann(s.vor2)} ${eur(s.A)} dazu, bei ${pz(s.p)} Zinsen. Wie viel wird daraus? Mit der Zahl geht ${s.wer.name} später zur Bank, sie muss also stimmen.`] : null; };
 
   /* ================= Lauf: Kontostand Jahr für Jahr. Unten, was ohne Zinsen da wäre, darüber die Zinsen. Rechts das Ende neben der Zusage. ================= */
   function lauf(s, e, { G, r, n, vor, bericht, titel, warten }) {
@@ -86,7 +86,7 @@
       start: { titel: 'Wer hat einen Traum?', text: 'Vom Ersparten leben und trotzdem einen Traum haben: Geht das? Such dir jemanden aus und finde heraus, was am Ende übrig bleibt.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
       tipp: { von: 'Tipp aus der Buchhaltung', knopf: 'Buchhaltung fragen' }, kauf: { wer: 'Buchhaltung' },
     },
-    blaettern: true, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
+    blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => ({ ...Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor'), rate: null }), bild: (x, W, H, m) => morgenbild(x, W, H, m.key), kulisse: tribuene, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: { ...Formelblatt.aktionen, ...Zeitstrahl.aktionen }, meldung,
     pruefeAntwort: () => '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {

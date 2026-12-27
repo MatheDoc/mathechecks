@@ -38,7 +38,7 @@ Säulen zeigen den Kontostand Jahr für Jahr, unten der Teil ohne Zinsen, darüb
 
 ## Wertung
 
-Entscheidungen: höchstens 1 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 650 Punkte, schlechtester Durchgang −450.
 
 - 0 Punkte bringen: Ralles Rat, Aufbau und Abbau verwechselt, Zahlungen ohne ihre Zinsen, nur das Startkapital, der Preis des Traums.
 - Den Zahltag verwechselt: 50 Punkte, weil der Unterschied nur ein Jahr Zinsen auf die Zahlungen ist. Der Bericht nennt den Fehler.

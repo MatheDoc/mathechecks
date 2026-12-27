@@ -4,15 +4,15 @@
 const ZZ = n => 'finanzmathematik__zinseszinsrechnung__0' + n, RR = n => 'finanzmathematik__rentenrechnung__0' + n, TR = n => 'finanzmathematik__tilgungsrechnung__0' + n;
 const SPIEL = Spiel({
   key: 'nachspielzeit-1', marke: 'Nachspiel<i>zeit</i>', titel: 'Nachspiel<i>zeit</i>', gebiet: 'Finanzmathematik', guthaben: 500,
-  text: 'Du fängst in einer Agentur an, die sich um das Geld von Leuten mit kurzer Karriere kümmert. Mit 20 kommt viel auf einmal, mit 34 ist Schluss, und danach sind noch 50 Jahre zu bezahlen. Du rechnest aus, was heute weggelegt werden muss, damit es dann reicht.',
+  text: 'Wer mit 20 berühmt wird, verdient viel auf einmal. Mit 34 ist Schluss, und danach sind noch 50 Jahre zu bezahlen. Deshalb haben diese Leute eine Beraterin, und bei ihr fängst du an. Du rechnest aus, was heute weggelegt werden muss, damit es dann reicht.',
   stufen: [
     { name: 'Anpfiff', thema: 'Ein Betrag und viele Jahre: Was machen die Zinsen daraus?', kapitel: [
       { key: 'handgeld', title: 'Das Handgeld', kurz: 'So viel Geld auf einmal gab es noch nie. Wie viel davon darf heute weg?', checks: [ZZ(1), ZZ(2), ZZ(3)] },
       { key: 'vertraege', title: 'Zwei Verträge', kurz: 'Der eine zahlt sofort, der andere später mehr. Welcher ist besser?', checks: [ZZ(4), ZZ(3), ZZ(2)] },
     ] },
     { name: 'Abpfiff', thema: 'Jedes Jahr eine Zahlung: Wie lange trägt das Ersparte?', kapitel: [
-      { key: 'laeuft', title: 'Solange es läuft', kurz: 'Jedes gute Jahr geht etwas aufs Konto. Wie viel muss es sein?', checks: [RR(1), RR(3)] },
-      { key: 'rente34', title: 'Rente mit 34', kurz: 'Das Ersparte wird zur Rente. Welchen Betrag gibt es jedes Jahr?', checks: [RR(2), RR(3), RR(6)] },
+      { key: 'laeuft', title: 'Solange es läuft', kurz: 'Jedes gute Jahr geht etwas aufs Konto. Wie viel muss es sein?', checks: [RR(1), RR(3), RR(6)] },
+      { key: 'rente34', title: 'Rente mit 34', kurz: 'Das Ersparte wird zur Rente. Welchen Betrag gibt es jedes Jahr?', checks: [RR(2), RR(3), RR(1)] },
       { key: 'reichen', title: 'Das muss reichen', kurz: 'Es wird entnommen, und trotzdem gibt es Zinsen. Was bleibt übrig?', checks: [RR(4), RR(5)] },
     ] },
     { name: 'Das zweite Leben', thema: 'Ein Laden auf Kredit: Wann gehört er dir ganz?', kapitel: [

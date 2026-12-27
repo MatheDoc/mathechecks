@@ -28,6 +28,13 @@ def sparplan(r, jahre, p, vor):
         k = (k + r) * z if vor else k * z + r
     return k
 
+def rest(g, r, jahre, p, vor):
+    """Guthaben g, jedes Jahr wird r entnommen, vor: am Jahresanfang, sonst am Jahresende"""
+    k, r, z = D(repr(g)), D(repr(r)), 1 + D(str(p)) / 100
+    for _ in range(jahre):
+        k = (k - r) * z if vor else k * z - r
+    return k
+
 def suche(f, lo, hi):
     """Nullstelle der wachsenden Funktion f"""
     for _ in range(200):
@@ -56,20 +63,22 @@ def wege(wo, text):
                 gleich(f'{wo} {formel}', eval(l), eval(r), 1e-9, 0.015 if teile[i] != '=' and stellen <= 2 else 0.51 * 10 ** -stellen if teile[i] != '=' else 1e-7)
 
 for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
-    wo = f"{s['key']}/{s['zahltag']}/{s['ende']}/{nr}"
-    S, n, p, E, R, m, X, k, G = (s[v] for v in ['S', 'n', 'p', 'E', 'R', 'm', 'X', 'k', 'G'])
-    vor, i = s['zahltag'] == 'neujahr', p / 100
+    wo = f"{s['key']}/{s['zahltag']}/{s['vertrag']}/{nr}"
+    S, n, p, E, M, A, X = (s[v] for v in ['S', 'n', 'p', 'E', 'M', 'A', 'X'])
+    vor, vorw, i = s['zahltag'] == 'neujahr', s['vertrag'] == 'neujahr', p / 100
     q = 1 + i
     gleich(wo + ' Zahlung', sparplan(s['r1'], n, p, vor), S)
-    gleich(wo + ' Zusage', s['soll'], sparplan(R, m, p, vor))
-    gleich(wo + ' Kontostand', G, sparplan(R, k, p, vor), fest=0.00501)
-    # jede Zahlung einzeln aufgezinst: Nummer 1 liegt am längsten
+    # jede Zahlung aus dem Vertrag einzeln auf heute bezogen, dazu die Probe am Konto
+    gleich(wo + ' Ablösung', s['B'], sum(D(A) / D(repr(q)) ** (j - 1 if vorw else j) for j in range(1, M + 1)))
+    gleich(wo + ' Konto Ablösung', S + rest(s['B'], A, M, p, vorw), S, 1e-6)
+    gleich(wo + ' Vertragsende', s['V'], sparplan(A, M, p, vorw))
+    # jede Zahlung im Sparplan einzeln aufgezinst: Nummer 1 liegt am längsten
     einzeln = lambda nr: konto(E, (n - nr + (1 if vor else 0), p))
-    gleich(wo + ' einzeln', sum(einzeln(j) for j in range(1, n + 1)), sparplan(E, n, p, vor))
-    EW, naechstes = sparplan(E, n, p, vor), (D(repr(G)) + R) * D(repr(q)) if vor else D(repr(G)) * D(repr(q)) + R
-    soll = {'eingezahlt': n * E, 'luecke': S - n * E, 'erste': einzeln(1), 'zweite': einzeln(2), 'endwert': EW, 'fehlt': S - EW, 'zinsen': EW - n * E, 'unterschied': abs(n - m) * R, 'zweijahre': k * R,
-            'dauer': suche(lambda v: R * (q ** v - 1) / i * (q if vor else 1) - X, 0, 100), 'neuezahlung': suche(lambda v: float(sparplan(v, m, p, vor)) - S, 0, S),
-            'naechstes': naechstes, 'jahreszinsen': naechstes - D(repr(G)) - R}
+    EW = sparplan(E, n, p, vor)
+    gleich(wo + ' einzeln', sum(einzeln(j) for j in range(1, n + 1)), EW)
+    soll = {'eingezahlt': n * E, 'luecke': S - n * E, 'erste': einzeln(1), 'zweite': einzeln(2), 'endwert': EW, 'fehlt': S - EW, 'zinsen': EW - n * E, 'vertragssumme': M * A, 'abstand': M * A - X,
+            'dauer': suche(lambda v: A * (q ** v - 1) / i * (q if vorw else 1) - S, 0, 100), 'vertragsende': sparplan(A, M, p, vorw),
+            'naechstewert': D(A) / D(repr(q)), 'letztewert': D(A) / D(repr(q)) ** (M - 1 if vorw else M)}
     for i_, v, weg in s['fragen']:
         gleich(f'{wo} {i_}', v, soll[i_], 1e-8)
         wege(f'{wo} {i_}', weg)
