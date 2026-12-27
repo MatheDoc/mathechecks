@@ -125,7 +125,7 @@ Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scr
 
 ### Anzeige
 
-Die Quoten je Modul und Check zeigen die Übersicht eines Lernbereichs und Meine Checks (Bewertungsfarben: `lernformate.md`, „Vorhaben: Meine Checks“). Auf Modulseiten werden Karten von Checks außerhalb der Auswahl abgeschwächt (`ui/session-card-scope.js`).
+Die Quoten je Modul und Check zeigen die Übersicht eines Lernbereichs und Meine Checks (Bewertungsfarben: `lernformate.md`, „Vorhaben: Meine Checks“).
 
 ## Systemwerte
 

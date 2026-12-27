@@ -35,19 +35,6 @@
     z-index: 90;
 }
 
-/* Check außerhalb der eigenen Auswahl (session-card-scope.js): grau statt Systemfarbe; Grün und Rot bleiben */
-.check-card[data-session-scope="outside"] {
-    --accent: #a8a8b4;
-    --accent-dark: #7e7e8b;
-    --accent-soft: rgba(168, 168, 180, .14);
-}
-
-html.light .check-card[data-session-scope="outside"] {
-    --accent: #6b6b7b;
-    --accent-dark: #4b4b59;
-    --accent-soft: rgba(107, 107, 123, .12);
-}
-
 /* ─── Kopf ────────────────────────────────────────────────── */
 
 .check-card__header {

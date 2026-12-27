@@ -10,7 +10,6 @@ import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-umbau";
 import { initWarmupModule } from "./modules/warmup.js?v=20261227-umbau";
 import { initVideoModule } from "./modules/video.js?v=20261227-umbau";
 import "./modules/ui/tool-panel.js?v=20261227-umbau"; // Werkzeugleiste aller Modulseiten
-import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -346,7 +345,6 @@ async function bootstrap() {
   const context = getPageContext();
   // Arbeitsblatt baut, setzt Formeln und meldet den Check selbst (assets/js/arbeitsblatt.js).
   if (context.moduleKey === "arbeitsblatt") return;
-  initSessionCardScope();
   const pageKey = getScrollPageKey();
   const explicitTargetId = resolveScrollTargetId(context);
   // Suppress scroll restore when a check_id is present – the module scrolls to
