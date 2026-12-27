@@ -519,7 +519,7 @@ html.leiste-auf .leiste-schleier {
     }
 }
 
-@media (max-width: 389px) {
+@media (max-width: 419.98px) {
     html.leiste-oben .marke__name {
         display: none;
     }
@@ -543,7 +543,7 @@ html.leiste-auf .leiste-schleier {
 
 .modulkopf {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template: minmax(44px, auto) auto / minmax(0, 1fr);
     gap: 4px 16px;
     padding: 8px var(--seitenrand) 12px;
 }
@@ -554,24 +554,31 @@ html.leiste-auf .leiste-schleier {
     gap: 4px 14px;
     align-self: center;
     min-width: 0;
+    /* Platz für .kopf-rechts: Vollbild, Stufe, Menü */
+    padding-right: 152px;
+}
+
+html.gast .modulkopf__text {
+    padding-right: 220px;
 }
 
 /* Oben rechts auf allen Seiten: Vollbild (nur Module), Stufe, Anmelden, Menü */
+/* Fest in der Ecke des Fensters, damit das Menü auf jeder Seite an derselben Stelle steht */
 .kopf-rechts {
+    position: absolute;
+    top: 8px;
+    right: var(--seitenrand);
+    z-index: 67;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 2px;
 }
 
-/* Seiten ohne Modulkopf: eigene Zeile, bündig mit dem Inhalt (.seite) */
+/* Seiten ohne Modulkopf: Zeile, die den Platz dafür freihält */
 .kopf-seite {
     grid-area: kopf;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: calc(1040px + 2 * clamp(12px, 2.2vw, 24px));
-    margin: 0 auto;
-    padding: 8px clamp(12px, 2.2vw, 24px) 0;
+    height: 52px;
 }
 
 html:not(.leiste-oben) .kopf-seite ~ .mitte {
@@ -725,11 +732,13 @@ html:not(.gast) .anmelden {
 
 /* Schmal: Titel unter dem Weg zurück, Module über die ganze Breite */
 html.leiste-oben .modulkopf {
+    grid-template-rows: auto;
     padding-top: 6px;
 }
 
 html.leiste-oben .modulkopf__text {
     display: block;
+    padding-right: 0;
 }
 
 html.leiste-oben .modulkopf__titel {
@@ -1167,7 +1176,7 @@ html.leiste-oben .pen-kasten {
 
 /* ─── Vollbild ────────────────────────────────────────────── */
 
-body.module-fullscreen :is(.leiste, .modulkopf) {
+body.module-fullscreen :is(.leiste, .modulkopf, .kopf-rechts) {
     display: none;
 }
 

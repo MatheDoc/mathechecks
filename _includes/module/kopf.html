@@ -16,9 +16,6 @@ stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
         <p class="modulkopf__pfad"><a href="{{ kopf_base | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>{{ kopf_lb.name }}</a><span id="modulCheck">{{ kopf_mt.name }}</span></p>
         {% if page.module_key == 'arbeitsblatt' %}<p class="modulkopf__titel" id="modulTitel">{{ page.title }}</p>{% elsif page.module_key != 'skript' %}<h1 class="modulkopf__titel" id="modulTitel">{{ kopf_lb.name }}: {{ kopf_mt.name }}</h1>{% endif %}
     </div>
-    <div class="kopf-rechts">
-        <button class="mehr__knopf" id="fullscreenEnterBtn" data-fullscreen-enter="true" type="button" aria-label="Vollbild: Leisten ausblenden" title="Vollbild"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
-    </div>
     <nav class="modulwahl" aria-label="Module">
         {% for mt in site.data.moduletypen %}
         {% if mt.key == 'arbeitsblatt' or mt.key == 'skript' %}<span class="modulwahl__strich" aria-hidden="true"></span>{% endif %}
@@ -26,6 +23,9 @@ stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
         {% endfor %}
     </nav>
 </header>
+</div>
+<div class="kopf-rechts">
+    <button class="mehr__knopf" id="fullscreenEnterBtn" data-fullscreen-enter="true" type="button" aria-label="Vollbild: Leisten ausblenden" title="Vollbild"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
 </div>
 <script>
     (function () {
