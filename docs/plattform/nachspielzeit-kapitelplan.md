@@ -1,6 +1,6 @@
 # Kapitelplan Nachspielzeit (Finanzmathematik)
 
-Stand 2026-12-27. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, „Die Eröffnung“, gesichtet und überarbeitet, sowie „Solange es läuft“, „Rente mit 34“, „Das muss reichen“, „Kaffeeflecken“ und „Verlängerung“, noch nicht gesichtet (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
+Stand 2026-12-27. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, „Die Eröffnung“, gesichtet und überarbeitet, sowie „Solange es läuft“, „Rente mit 34“, „Das muss reichen“, „Kaffeeflecken“, „Verlängerung“ und „Gute Jahre, schlechte Jahre“, noch nicht gesichtet. Damit sind alle neun Kapitel gebaut (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -66,7 +66,7 @@ So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt sein
 | Die Eröffnung | Kredit reicht für den Laden oder nicht |
 | Kaffeeflecken | welche Felder verdeckt sind; höchstens ein Schritt rückwärts |
 | Verlängerung | neuer Zinssatz höher oder niedriger |
-| Gute Jahre, schlechte Jahre | Reihenfolge der Jahre; nach der Sondertilgung bleibt die Laufzeit oder die Jahreszahlung; letzte Zahlung etwas höher oder niedriger |
+| Gute Jahre, schlechte Jahre | Reihenfolge der Jahre; letzte Zahlung etwas höher oder niedriger. Das geplante Ende bleibt immer; was geschieht, wenn die Annuität bleibt, ist eine Frage, keine eigene Lage |
 
 ## Beispielzahlen (in Python nachgerechnet)
 
@@ -90,11 +90,11 @@ So gebaut (Autor hat den Ablauf am 2026-12-26 bestätigt): Der Klient nennt sein
 | Zinsbindung | 223 178,86 € über 10 Jahre bei 3,5 %: 26 835,33 € | Dreisatz mit den Zinssätzen: 20 231,88 € |
 | Abbezahlt | 28 902,69 € weiterzahlen: 9,16 Jahre | 223 178,86 : 28 902,69 = 7,7 Jahre |
 | Sehr gutes Jahr | nach weiteren 3 Jahren 164 085,82 €, davon 40 000 € getilgt, 7 Jahre: 20 293,55 € | 40 000 : 7 weniger: 21 121,04 € |
-| Schlechtes Jahr | im Jahr darauf 108 135,27 € Restschuld, ein Jahr nur Zinsen, dann 5 statt 6 Jahre: 23 949,95 € | weiter 20 293,55 € |
+| Schlechtes Jahr | im Jahr darauf 108 135,27 € Restschuld, ein Jahr nur Zinsen, dann 5 statt 6 Jahre: 23 949,95 € | Restschuld durch 5 Zahlungen: 21 627,05 € |
 
 Bedingungen für die Ziehung:
 
-- „Sehr gut“ höchstens 1 %, „brauchbar“ höchstens 5 % neben der Lösung; in „Kaffeeflecken“ 0,2 % und 2 %, weil sich eine Restschuld genau angeben lässt. Ralles Wert muss mehr als 5 % danebenliegen, sonst neu ziehen; im Beispiel „Sehr gutes Jahr“ (4,1 %) ist das noch nicht der Fall.
+- „Sehr gut“ höchstens 1 %, „brauchbar“ höchstens 5 % neben der Lösung; in „Kaffeeflecken“ 0,2 % und 2 %, weil sich eine Restschuld genau angeben lässt, in „Gute Jahre, schlechte Jahre“ 0,5 % und 2 %, weil die Fehler dort dichter an der Lösung liegen. Ralles Wert muss mehr als 5 % danebenliegen, sonst neu ziehen; im Beispiel „Sehr gutes Jahr“ (4,1 %) ist das noch nicht der Fall.
 - Neujahr und Silvester liegen nur 2 bis 5 % auseinander: Wer nur den Zahltag verwechselt, bekommt „brauchbar“.
 - Die letzte Restschuld steht auf dem Kontoauszug, weil Formel und gerundeter Plan sonst um ein bis zwei Cent abweichen.
 
@@ -146,7 +146,7 @@ Stand 2026-12-27, gelten auch für die übrigen Kapitel:
 6. **Das muss reichen** (gebaut am 2026-12-26). Damit ist die Stufe Abpfiff vollständig.
 7. **Kaffeeflecken** (gebaut am 2026-12-26).
 8. **Verlängerung** (gebaut am 2026-12-27).
-9. „Gute Jahre, schlechte Jahre“, erst auf Wunsch des Autors.
+9. **Gute Jahre, schlechte Jahre** (gebaut am 2026-12-27). Damit ist das Spiel vollständig.
 
 ## Offen
 

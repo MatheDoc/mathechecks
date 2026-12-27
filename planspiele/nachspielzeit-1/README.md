@@ -12,7 +12,7 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | Das zweite Leben | Die Eröffnung (`eroeffnung/`) | gebaut und vom Autor gesichtet am 2026-12-26, danach überarbeitet |
 | | Kaffeeflecken (`kaffee/`) | gebaut am 2026-12-26, vom Autor noch nicht gesichtet |
 | | Verlängerung (`verlaengerung/`) | gebaut am 2026-12-27, vom Autor noch nicht gesichtet |
-| | Gute Jahre, schlechte Jahre (`jahre`) | angekündigt |
+| | Gute Jahre, schlechte Jahre (`jahre/`) | gebaut am 2026-12-27, vom Autor noch nicht gesichtet |
 
 - `plan.js`: Stufen, Kapitel, Checks und Texte. Kommt ein Kapitel dazu: Ordner mit dem `key` anlegen, `folgt` streichen und in `../index.html` Merkmal, Kapitelliste und Lernbereiche nachziehen.
 - `index.html`: Startseite. Oben die Arena bei Nacht, darunter die leere Tribüne am Morgen, zuletzt die Ladenstraße am Abend, dazwischen LED-Banden mit Laufschrift. Keine Lichterketten oder Marktstände, das ist die Bude.
@@ -46,7 +46,7 @@ Antwort auf die Frage, wie man ohne Zettel spielen kann und das Umformen trotzde
 - Rentenendwert: `Formelblatt.neu('endwertNach', 'endwertVor')` mit den Umschaltern „nachschüssig“ und „vorschüssig“. Welche Zahlungsweise vorliegt, entscheidet man selbst. Nach $n$ braucht es vier bis fünf Schritte, deshalb hat die Formel eine eigene Grenze (`tiefe`).
 - Rentenbarwert: `Formelblatt.neu('barwertNach', 'barwertVor')`. Für die Laufzeit gibt es zwei eigene Schritte: „$q^n$ ausklammern“ bringt alle Glieder mit $q^n$ auf eine Seite, danach teilt „: ( … )“ durch die Klammer daneben. Beide sind nur wählbar, wenn sie gehen. Der Weg entspricht Skript und Beispiel zu Check 02.
 - Kapitalaufbau und Kapitalabbau: `Formelblatt.neu('aufNach', 'aufVor', 'abNach', 'abVor')`. Oben stehen zwei Schalter, Aufbau/Abbau und nachschüssig/vorschüssig (`paar`). „+ Bruch“ und „− Bruch“ meinen den Rentenendwert in der Formel. „$q^n$ ausklammern“ fasst auch hier alle Glieder mit $q^n$ zusammen.
-- Restschuld: `Formelblatt.neu('restschuld')`, umstellbar nach $RK_k$, $K_0$ und $A$. Die Jahre heißen hier $k$ wie im Skript (`namen`, `sagt`). Neben anderen Formeln heißt der Umschalter „mit $RK_k$“ („Verlängerung“).
+- Restschuld: `Formelblatt.neu('restschuld')`, umstellbar nach $RK_k$, $K_0$ und $A$. Die Jahre heißen hier $k$ wie im Skript (`namen`, `sagt`). Neben anderen Formeln heißt der Umschalter „mit $RK_k$“ („Verlängerung“, „Gute Jahre, schlechte Jahre“).
 - Weitere Formeln kommen als Eintrag in `FORMELN` dazu, mit Werten in `pruefe_formelblatt.js`.
 
 ### Tilgungsplan
