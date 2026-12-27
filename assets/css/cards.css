@@ -781,6 +781,8 @@ html:not(.leiste-oben) .mod-main:has(.check-stage) {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    /* hier scrollt nur die Karte: kein Platz für einen Balken, sonst ist der Abstand zu den Werkzeugen größer */
+    scrollbar-gutter: auto;
 }
 
 /* Die Karte misst sich an der Resthöhe unter dem Modulkopf (100cqh) */
