@@ -1,15 +1,12 @@
 ---
-layout: shell
-title: ""
+layout: info
+title: "Impressum"
+einleitung: "Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV"
 description: "Impressum von mathechecks.de"
 permalink: /impressum.html
-body_class: page-legal
 show_footer: true
+page_css: /assets/css/info-pages.css?v=20261227-info
 ---
-
-## Impressum
-
-Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV
 
 ### Diensteanbieter
 

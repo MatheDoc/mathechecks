@@ -9,7 +9,7 @@
   margin-inline: auto;
   padding: 18px 20px;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--panel-solid);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
@@ -27,10 +27,8 @@
 .privacy-banner__title,
 .privacy-settings__eyebrow {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text-dim);
 }
 
@@ -74,7 +72,7 @@
   margin: min(12vh, 72px) auto 0;
   padding: 24px;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 14px;
   background: var(--panel-solid);
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
 }
@@ -83,10 +81,10 @@
   position: absolute;
   inset-inline-end: 16px;
   inset-block-start: 14px;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--knopf-radius);
   background: var(--surface-hi);
   color: var(--text, #f3f4f6);
   font-size: 1.4rem;
@@ -106,7 +104,7 @@
   margin: 22px 0 18px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--surface);
 }
 
@@ -136,7 +134,7 @@
     inset-inline: 12px;
     inset-block-end: 12px;
     padding: 16px;
-    border-radius: 16px;
+    border-radius: 10px;
   }
 
   .privacy-banner__actions,
@@ -152,6 +150,6 @@
     width: calc(100vw - 24px);
     margin-top: 20px;
     padding: 22px 18px 18px;
-    border-radius: 18px;
+    border-radius: 12px;
   }
 }

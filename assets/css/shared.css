@@ -480,14 +480,6 @@ img{
   fill: var(--text) !important;
 }
 
-body.page-legal .shell-main mjx-container[display="true"] {
-  color: var(--text-body);
-  display: block;
-  padding: 12px 14px;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
 /* Sidebar-Layout */
 
 .mod-main {
@@ -630,9 +622,8 @@ body.page-home .shell-main {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  font-size: 0.74rem;
+  font-size: 0.88rem;
   color: var(--text-dim);
-  letter-spacing: 0.02em;
 }
 
 .site-home__copyright {
@@ -644,6 +635,8 @@ body.page-home .shell-main {
 }
 
 .site-home__legal a {
+  display: inline-block;
+  padding: 8px 2px;
   color: var(--text-dim);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -660,62 +653,6 @@ body.page-home .shell-main {
     justify-content: center;
     text-align: center;
   }
-}
-
-/* ===== Legal-/Statikseiten (Impressum, Datenschutz) ===== */
-body.page-legal .shell-main {
-  padding: 2.5rem 1.5rem 0;
-  line-height: 1.65;
-  color: var(--text);
-}
-
-body.page-legal .shell-main h2 {
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin: 0 0 1.5rem;
-}
-
-body.page-legal .shell-main h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 2rem 0 0.5rem;
-  color: var(--text);
-}
-
-body.page-legal .shell-main p {
-  margin: 0 0 1rem;
-  color: var(--text-dim);
-}
-
-body.page-legal .shell-main ul {
-  list-style: disc;
-}
-
-body.page-legal .shell-main ol {
-  list-style: decimal;
-}
-
-body.page-legal .shell-main ul,
-body.page-legal .shell-main ol {
-  margin: 0 0 1rem;
-  padding-left: 20px;
-  color: var(--text-dim);
-}
-
-body.page-legal .shell-main li {
-  margin: 0.2rem 0;
-}
-
-body.page-legal .shell-main a {
-  color: var(--text);
-  text-decoration: none;
-  border-bottom: 1px solid var(--border);
-  transition: border-color 160ms;
-}
-
-body.page-legal .shell-main a:hover {
-  border-bottom-color: var(--text);
 }
 
 /* ─────────────────────── Animations ─────────────────────────── */

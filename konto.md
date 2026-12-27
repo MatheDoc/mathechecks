@@ -8,7 +8,7 @@ published: true
 noindex: true
 permalink: /konto.html
 module_script: /assets/js/modules/konto.js?v=20261227-seite
-page_css: /assets/css/konto.css?v=20261227-seite
+page_css: /assets/css/konto.css?v=20261227-hinweis
 ---
 
 <div class="seite konto">
@@ -23,9 +23,9 @@ page_css: /assets/css/konto.css?v=20261227-seite
             <button type="button" data-konto-auth-mode="login" aria-pressed="true">Anmelden</button>
             <button type="button" data-konto-auth-mode="register" aria-pressed="false">Registrieren</button>
         </div>
-        <p class="konto-hinweis" data-konto-register-only hidden>Mit der Registrierung bestätigst du, dass du mindestens 16 Jahre alt bist und die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> akzeptierst.</p>
 
         <div class="konto-extern" data-konto-oauth-options hidden></div>
+        <p class="konto-hinweis konto-hinweis--klein">Mit der Registrierung, auch bei der ersten Anmeldung mit Google, bestätigst du, dass du mindestens 16 Jahre alt bist und die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> akzeptierst.</p>
         <div class="konto-oder" data-konto-email-divider hidden><span>oder mit E-Mail-Adresse</span></div>
 
         <form class="konto-form" data-konto-email-auth>

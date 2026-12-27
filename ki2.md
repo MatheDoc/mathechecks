@@ -1,10 +1,10 @@
 ---
-layout: shell
+layout: info
 title: Regression und neuronale Netze
 description: Arbeitsnotizen zu Regression, Bildungsplanbezug und neuronalen Netzen.
-body_class: page-legal
 published: true
 permalink: /ki2.html
+page_css: /assets/css/info-pages.css?v=20261227-info
 ---
 
 # Regression

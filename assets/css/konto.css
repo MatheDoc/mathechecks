@@ -96,8 +96,10 @@
     min-height: 42px;
 }
 
-.konto-wahl + .konto-hinweis {
-    margin-top: 14px;
+.konto-hinweis--klein {
+    margin-top: 12px;
+    color: var(--text-dim);
+    font-size: .88rem;
 }
 
 .konto-extern {

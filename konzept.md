@@ -1,14 +1,13 @@
 ---
-layout: shell
+layout: info
 title: "Konzept"
 description: "Die Lernarchitektur von MatheChecks: Checks mit Training, Recall, Feynman und Test, Erfolgsquoten, KI-Rückmeldung mit vorbereitetem Kontext und eigene Check-Auswahl."
 permalink: /konzept.html
-body_class: page-legal page-static-narrow page-konzept
-page_css: /assets/css/info-pages.css?v=20261221-strang-e
 show_footer: true
+page_css: /assets/css/info-pages.css?v=20261227-info
 ---
 
-# Idee
+## Idee
 
 Mit MatheChecks entwickle ich eine Lernplattform für den systematischen Aufbau von Mathematik-Kompetenzen in der Sekundarstufe II. Dabei orientiere ich mich an Befunden der Bildungsforschung zum nachhaltigen Lernen:
 
@@ -22,7 +21,7 @@ Auch für die Motivation gibt es gut belegte Zusammenhänge: Sie wird unter ande
 
 
 
-# Inhalt
+## Inhalt
 
 MatheChecks deckt aktuell Teile des Mathematikstoffs der Sekundarstufe II ab, von der Analysis über die Stochastik bis zur Linearen Algebra. Dazu kommen Inhalte mit wirtschaftlichem Anwendungsbezug.
 
@@ -63,13 +62,13 @@ Zwei weitere Seiten ergänzen die Checks in jedem Lernbereich:
 </div>
 
 
-# Meine Checks
+## Meine Checks
 
 Nach der Anmeldung stellst du dir unter [Meine Checks]({{ '/meine-checks/' | relative_url }}) eine eigene Auswahl aus Lernbereichen und Checks zusammen, zum Beispiel für die nächste Klausur, auf Wunsch mit Namen und Zieltermin. Zu jedem Check siehst du dort deine Erfolgsquoten in Warm-Up, Training, Test, Recall und Feynman und springst direkt in jedes Modul. Die Quoten stützen sich auf deine letzten Durchgänge, jüngere zählen stärker. So erkennst du jederzeit, wo du sicher bist und wo sich eine Wiederholung lohnt.
 
 
 
-# Freies Lernen
+## Freies Lernen
 
 Du kannst MatheChecks auch ohne eigene Auswahl nutzen, zum Beispiel um gezielt einzelne Aufgaben zu bearbeiten oder im Skript etwas nachzulesen.
 
