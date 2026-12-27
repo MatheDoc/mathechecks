@@ -1,6 +1,6 @@
 # Kapitelplan Nachspielzeit (Finanzmathematik)
 
-Stand 2026-12-27. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, „Die Eröffnung“, gesichtet und überarbeitet, sowie „Solange es läuft“, „Rente mit 34“, „Das muss reichen“, „Kaffeeflecken“, „Verlängerung“ und „Gute Jahre, schlechte Jahre“, noch nicht gesichtet. Damit sind alle neun Kapitel gebaut (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik auf erhöhtem Niveau ist zurückgestellt: `nachtschalter-kapitelplan.md`.
+Stand 2026-12-27. Szenario und Grad an Realismus hat der Autor bestätigt; ebenso die Aufteilung auf 2, 3 und 4 Kapitel und den Logarithmus im Taschenrechner. Figuren und Zahlen sind ein Entwurf von Claude. Gebaut sind „Das Handgeld“ und „Zwei Verträge“, vom Autor gesichtet, „Die Eröffnung“, gesichtet und überarbeitet, sowie „Solange es läuft“, „Rente mit 34“, „Das muss reichen“, „Kaffeeflecken“, „Verlängerung“ und „Gute Jahre, schlechte Jahre“, noch nicht gesichtet. Damit sind alle neun Kapitel gebaut (`planspiele/nachspielzeit-1/`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Das zweite Spiel zur Finanzmathematik ist seit 2026-12-27 auf demselben Niveau gebaut: `nachtschalter-kapitelplan.md`.
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -127,7 +127,7 @@ Bedingungen für die Ziehung:
 - **Zeitstrahl** (gebaut, in allen Kapiteln gleich): Linie mit Jahreszahlen, Ring für heute, Punkt je Zahlung, bei Krediten ein Strich je Jahr. In „Zwei Verträge“ wählt man darauf den Stichtag und sieht, wie viele Jahre jede Zahlung wandert; sonst ist er nur zum Ansehen.
 - **Tilgungsplan** (gebaut, Stufe 3): zeigt nur Werte, die man selbst gerechnet hat; Aufbau ebenfalls dort.
 
-Alle werden so gebaut, dass Nachtschalter sie später nutzen kann.
+Taschenrechner, Formelblatt und Zeitstrahl nutzt auch Nachtschalter; Änderungen daran wirken in beiden Spielen.
 
 ## Bauregeln aus den Rückmeldungen des Autors
 
