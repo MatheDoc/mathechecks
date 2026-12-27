@@ -1,8 +1,8 @@
 import { baumBlaetter, baumTiefe, buildAbBaum, buildBaum } from "../../assets/js/visuals/baumdiagramm.js?v=20261214-baum9";
-import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js?v=20261226-legende2";
-import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261226-legende2";
+import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js?v=20261227-umbau";
+import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261227-umbau";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20261226-legende2";
+import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20261227-umbau";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 function toNumber(value, fallback) {

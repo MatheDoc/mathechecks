@@ -6,7 +6,7 @@ import {
     parseGermanCardinalWord,
     parseGermanNumberPhrase,
     stopActiveSpeechInput,
-} from "../modules/ui/speech-input.js?v=20261212-spalten";
+} from "../modules/ui/speech-input.js?v=20261227-umbau";
 
 // Abschließendes Signalwort führt die Eingabe aus (wie EXE).
 // "exe" wird von der Erkennung uneinheitlich geschrieben; Varianten nach Tests ergänzen.

@@ -2,18 +2,18 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/aufgabe.css?v=20261226-aufgabe";
-@import "../../../aufgaben/runtime/feld.css?v=20261226-aufgabe";
-@import "../../../aufgaben/runtime/baum.css?v=20261214-baum9";
-@import "./modul-abschluss.css?v=20261214-abschluss2";
-@import "./knopf.css?v=20261213-aufraeumen";
-@import "./cards.css?v=20261221-strang-e";
-@import "./seite.css?v=20261227-seite";
-@import "./test.css?v=20261226-test";
-@import "./recall.css?v=20261226-recall";
-@import "./feynman.css?v=20261226-feynman";
-@import "./skript.css?v=20261226-skript";
-@import "./widgets.css?v=20261226-skript";
+@import "../../../aufgaben/runtime/aufgabe.css?v=20261227-umbau";
+@import "../../../aufgaben/runtime/feld.css?v=20261227-umbau";
+@import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
+@import "./modul-abschluss.css?v=20261227-umbau";
+@import "./knopf.css?v=20261227-umbau";
+@import "./cards.css?v=20261227-umbau";
+@import "./seite.css?v=20261227-umbau";
+@import "./test.css?v=20261227-umbau";
+@import "./recall.css?v=20261227-umbau";
+@import "./feynman.css?v=20261227-umbau";
+@import "./skript.css?v=20261227-umbau";
+@import "./widgets.css?v=20261227-umbau";
 @import "./speech-input.css?v=20261213-aufraeumen";
 
 /* ─────────────────────── Global scrollbar ──────────────────── */
@@ -527,7 +527,7 @@ body.page-home .shell-main {
   align-items: center;
   text-align: center;
   gap: 1rem;
-  width: min(100%, 820px);
+  width: min(100%, 920px);
 }
 
 .site-home__title {
@@ -556,24 +556,27 @@ body.page-home .shell-main {
 .site-home__weg {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
+  gap: 5px;
+  padding: 15px 16px;
   border: 1px solid var(--border);
-  border-radius: var(--r);
-  background: var(--surface);
-  color: var(--text-dim);
+  border-radius: 12px;
+  background: var(--panel-solid);
+  color: var(--text-body);
   text-align: left;
   text-decoration: none;
-  transition: border-color 150ms ease, background 150ms ease;
+  transition: border-color 150ms ease;
 }
 
 .site-home__weg:hover {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  background: var(--surface-hi);
+  border-color: var(--accent);
+}
+
+.site-home__weg:active {
+  background: var(--accent-soft);
 }
 
 .site-home__weg:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -581,32 +584,28 @@ body.page-home .shell-main {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text);
 }
 
 .site-home__weg-icon {
-  font-size: 0.95rem;
-  color: var(--text-dim);
-}
-
-.site-home__weg:hover .site-home__weg-icon {
+  font-size: 1rem;
   color: var(--accent);
 }
 
 .site-home__weg-text {
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   line-height: 1.4;
 }
 
-@media (max-width: 860px) {
+@container mitte (max-width: 860px) {
   .site-home__wege {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 460px) {
+@container mitte (max-width: 460px) {
   .site-home__wege {
     grid-template-columns: 1fr;
   }

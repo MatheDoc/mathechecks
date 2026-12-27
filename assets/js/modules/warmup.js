@@ -6,20 +6,20 @@
 // die Reiter, #check-<Nummer> oder ?check_id=.
 // Format und Leitlinien: _data/warmup/README.md
 
-import { buildGraphFigure } from "../visuals/graph.js?v=20261226-legende2";
+import { buildGraphFigure } from "../visuals/graph.js?v=20261227-umbau";
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
-import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20261226-legende2";
-import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261226-legende2";
+import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20261227-umbau";
+import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261227-umbau";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261226-legende2";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261227-umbau";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { initCheckStage } from "./ui/check-stage.js?v=20261226-legende";
+import { initCheckStage } from "./ui/check-stage.js?v=20261227-umbau";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
-import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261226-kopf2";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-video";
-import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
+import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261227-umbau";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-umbau";
+import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { zahlDe } from "../utils/zahlformat.js";
-import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261226-legende2";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261227-umbau";
 
 
 const PHASES = [

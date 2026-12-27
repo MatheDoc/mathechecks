@@ -1,5 +1,5 @@
-import { buildGraphFigure } from "./graph.js?v=20261226-legende2";
-import { plotlyRender } from "./plotly-defaults.js?v=20261226-legende2";
+import { buildGraphFigure } from "./graph.js?v=20261227-umbau";
+import { plotlyRender } from "./plotly-defaults.js?v=20261227-umbau";
 
 export function renderCalculatorGraph(container, funktionen, optionen = {}) {
     const figure = buildGraphFigure({

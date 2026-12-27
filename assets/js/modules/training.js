@@ -10,19 +10,19 @@ import {
 } from "../state/check-state-store.js?v=20261221-blatt";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261221-blatt";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261226-legende2";
-import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261226-feynman";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261227-umbau";
+import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261227-umbau";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
-import { initCheckStage } from "./ui/check-stage.js?v=20261226-legende";
-import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261226-aufgabe";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261226-legende2";
-import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
-import { vennKontext } from "../visuals/venn.js?v=20261226-legende2";
+import { initCheckStage } from "./ui/check-stage.js?v=20261227-umbau";
+import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261227-umbau";
+import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261227-umbau";
+import { vennKontext } from "../visuals/venn.js?v=20261227-umbau";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
-import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261226-kopf2";
-import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261226-kopf2";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-video";
+import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261227-umbau";
+import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-umbau";
 
 const TR_BEISPIEL_CACHE = new Map();
 

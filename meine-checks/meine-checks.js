@@ -20,7 +20,7 @@ import {
   getUserRecallProficiency,
   getUserTestProficiency,
   getUserWarmupProficiency,
-} from "/assets/js/platform/progress-client.js?v=20261226-kopf2";
+} from "/assets/js/platform/progress-client.js?v=20261227-umbau";
 
 const NBSP = "\u00a0";
 const SEITE = "/meine-checks/";

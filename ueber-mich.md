@@ -4,7 +4,7 @@ title: "Über mich"
 description: "Wer hinter MatheChecks steht: Mathematiklehrer am Beruflichen Gymnasium, promoviert, in der Lehrerfortbildung tätig – und Entwickler der Plattform."
 permalink: /ueber-mich.html
 show_footer: true
-page_css: /assets/css/info-pages.css?v=20261227-info
+page_css: /assets/css/info-pages.css?v=20261227-umbau
 ---
 
 <div class="ueber-mich-intro">

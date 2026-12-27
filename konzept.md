@@ -4,7 +4,7 @@ title: "Konzept"
 description: "Die Lernarchitektur von MatheChecks: Checks mit Training, Recall, Feynman und Test, Erfolgsquoten, KI-Rückmeldung mit vorbereitetem Kontext und eigene Check-Auswahl."
 permalink: /konzept.html
 show_footer: true
-page_css: /assets/css/info-pages.css?v=20261227-info
+page_css: /assets/css/info-pages.css?v=20261227-umbau
 ---
 
 ## Idee

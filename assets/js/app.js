@@ -1,15 +1,15 @@
-import { initTrainingModule } from "./modules/training.js?v=20261227-video";
-import { initRecallModule } from "./modules/recall.js?v=20261227-video";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261227-video";
-import { initTestModule } from "./modules/test.js?v=20261227-video";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261227-video";
-import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261226-skript";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261226-legende";
-import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261226-legende2";
-import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-seiten";
-import { initWarmupModule } from "./modules/warmup.js?v=20261227-video";
-import { initVideoModule } from "./modules/video.js?v=20261227-video";
-import "./modules/ui/tool-panel.js?v=20261226-legende2"; // Werkzeugleiste aller Modulseiten
+import { initTrainingModule } from "./modules/training.js?v=20261227-umbau";
+import { initRecallModule } from "./modules/recall.js?v=20261227-umbau";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261227-umbau";
+import { initTestModule } from "./modules/test.js?v=20261227-umbau";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261227-umbau";
+import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261227-umbau";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261227-umbau";
+import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261227-umbau";
+import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-umbau";
+import { initWarmupModule } from "./modules/warmup.js?v=20261227-umbau";
+import { initVideoModule } from "./modules/video.js?v=20261227-umbau";
+import "./modules/ui/tool-panel.js?v=20261227-umbau"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";

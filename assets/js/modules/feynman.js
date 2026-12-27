@@ -4,21 +4,21 @@
 // Beide nutzen dieselben Felder, dieselbe KI-Auswertung und dieselbe Quote; jede behält ihren Zustand beim Wechsel.
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { getAufgabenSammlung } from "../data/sammlungen-repo.js?v=20260614-expression-curves-b";
-import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261226-kopf2";
-import { createRunXpTracker } from "../platform/xp-awards.js?v=20261226-kopf2";
+import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261227-umbau";
+import { createRunXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
-import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261226-feynman";
-import { alsFormelreihe, haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261226-legende2";
-import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261226-legende2";
+import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261227-umbau";
+import { alsFormelreihe, haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261227-umbau";
+import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261227-umbau";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
-import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261226-aufgabe";
-import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261226-recall";
-import { initCheckStage } from "./ui/check-stage.js?v=20261226-legende";
-import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
-import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-video";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261226-legende2";
-import { vennKontext } from "../visuals/venn.js?v=20261226-legende2";
+import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
+import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261227-umbau";
+import { initCheckStage } from "./ui/check-stage.js?v=20261227-umbau";
+import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-umbau";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261227-umbau";
+import { vennKontext } from "../visuals/venn.js?v=20261227-umbau";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 
 const FY_BEISPIEL_CACHE = new Map();

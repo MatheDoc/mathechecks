@@ -1,7 +1,7 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261226-feynman";
-import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261226-unter";
-import { renderVisual } from "./task-visuals.js?v=20261226-legende2";
-import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261227-umbau";
+import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261227-umbau";
+import { renderVisual } from "./task-visuals.js?v=20261227-umbau";
+import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261227-umbau";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 const TASK_UI_STATE_PREFIX = "task-ui-state-v1::";

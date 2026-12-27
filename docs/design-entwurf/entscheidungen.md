@@ -32,6 +32,8 @@ Reihenfolge: Farben, Schrift und Knöpfe zentral auf eigenem Branch, dann der Ra
 
 **Infoseiten** (2026-12-27): Konzept, Über mich, Impressum und Datenschutz nutzen das Layout `info` (`_layouts/info.html`): derselbe Seitenkopf wie überall, der Text in Lesebreite auf einer weißen Karte, keine farbigen Kanten. Texte unverändert. Auf der Kontoseite steht der Hinweis zu Mindestalter und Datenschutz in beiden Ansichten unter dem Google-Knopf, weil auch die erste Anmeldung mit Google ein Konto anlegt.
 
+**Übernahme nach main** (2026-12-27): Das neue Design ist vollständig übernommen. Die Startseite hat vorerst nur die neue Optik, Aufbau und Inhalt sind unverändert; ihre Überarbeitung folgt zusammen mit den Lernformaten. Der Text der Konzeptseite wird gesondert inhaltlich überarbeitet.
+
 **Vorgehen beim Umbau:** Teil für Teil ersetzen statt überschreiben. Ein Teil ist erst fertig, wenn sein altes CSS gelöscht ist. `shared.css` löst sich dabei auf, jeder Teil bekommt eine eigene Datei. Die Logik (Aufgaben, Auswertung, Fortschritt) bleibt.
 
 **Vor dem Zusammenführen mit `main`:** die Versionsnummern `?v=…` aller geänderten CSS-Dateien einmal hochsetzen (auch `page_css` in den `warmup.md` und `video.md` der Lernbereiche), sonst zeigen Browser alte Farben. Erst am Schluss, damit parallel bearbeitete Inhaltsdateien nicht unnötig kollidieren.

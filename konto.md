@@ -7,8 +7,8 @@ body_class: page-konto
 published: true
 noindex: true
 permalink: /konto.html
-module_script: /assets/js/modules/konto.js?v=20261227-seite
-page_css: /assets/css/konto.css?v=20261227-hinweis
+module_script: /assets/js/modules/konto.js?v=20261227-umbau
+page_css: /assets/css/konto.css?v=20261227-umbau
 ---
 
 <div class="seite konto">
