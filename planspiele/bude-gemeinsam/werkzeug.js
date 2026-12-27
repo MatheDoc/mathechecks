@@ -1,6 +1,7 @@
 'use strict';
 /* Werkzeuge der Bude, ergänzen den Taschenrechner aus kapitel.js. Braucht kapitel.js, die Verteilungstabelle dazu glueck.js, Binomial-Rechner und Diagramm binomial.js.
    Verteilungstabelle: Der Schüler trägt Werte und Wahrscheinlichkeiten ein, sie liefert Summe, Erwartungswert und Standardabweichung. Dass ein Wert Einsatz minus Auszahlung ist, sagt sie nicht.
+   Gleichungslöser: zwei Gleichungen mit den Unbekannten x und y; aufstellen muss sie der Schüler, auch was x und y bedeuten.
    Binomial-Rechner: n, p und beide Grenzen wählt der Schüler. Säulendiagramm: Rahmen und Säulen einer Verteilung. */
 const BudeWerkzeug = (() => {
   const K = Kapitel, { zahl, ganz, NB } = Kern, SPALTEN = [0, 1, 2, 3];
@@ -15,6 +16,15 @@ const BudeWerkzeug = (() => {
     const { summe, E, sd } = Glueck.kennzahlen(V);
     if (Math.abs(summe - 1) > 0.0015) return `<span class="loss">Die Wahrscheinlichkeiten ergeben zusammen ${K.kurz(summe)}, es muss aber 1 sein.</span>`;
     return `<span>Summe ${zahl(1)}</span>${K.wertknopf('E(X)', E)}${K.wertknopf('σ(X)', sd)}`;
+  }
+
+  /* Gleichungslöser: je Zeile Zahl vor x, Zahl vor y und rechte Seite, auch als Term; ein leeres Feld vor x oder y zählt 0 */
+  const gleichungen = () => `<div class="panel"><h3>Zwei Gleichungen lösen</h3><div class="gs">${[1, 2].map(i => ['a', 'b', 'c'].map((s, j) => K.rechenfeld(`g${i}${s}`, `aria-label="Gleichung ${i}, ${['Zahl vor x', 'Zahl vor y', 'rechte Seite'][j]}"`) + ['<span><em>x</em> +</span>', '<span><em>y</em> =</span>', ''][j]).join('')).join('')}</div><div class="vt-aus" id="gs-aus"></div></div>`;
+  function loesen() {
+    const text = t => `<span class="dim">${t}</span>`, T = [1, 2].map(i => ['a', 'b', 'c'].map(s => K.feld(`g${i}${s}`).trim())); if (T.flat().every(t => !t)) return text('Trag zwei Gleichungen ein, Terme sind erlaubt.');
+    const W = T.map(z => z.map((t, j) => t || j === 2 ? Kern.rechne(t) : 0)); if (T.some(z => !z[2] || !z[0] && !z[1]) || W.flat().some(v => v == null)) return text('Eine Gleichung ist noch unvollständig.');
+    const [[a, b, c], [d, e, f]] = W, D = a * e - b * d; if (Math.abs(D) < 1e-9) return text('Dafür gibt es keine eindeutige Lösung.');
+    return K.wertknopf('x', (c * e - b * f) / D) + K.wertknopf('y', (a * f - c * d) / D);
   }
 
   /* Binomial-Rechner; aus: Text, solange er außer Betrieb ist */
@@ -33,14 +43,14 @@ const BudeWerkzeug = (() => {
   }
   const bereich = (...V) => ({ lo: Math.max(0, Math.floor(Math.min(...V.map(v => v.mu - 3.8 * v.sd)))), hi: Math.ceil(Math.max(...V.map(v => v.mu + 4.2 * v.sd))), max: Math.max(...V.flatMap(v => v.pm)) * 1.12 });
 
-  /* nach jeder Eingabe: beide Werkzeuge, soweit sie auf dem Bildschirm sind */
-  const rechner = () => { const t = K.el('vt-aus'), b = K.el('aus-b'); if (t) t.innerHTML = auswerten(); if (b && K.el('r-n')) b.innerHTML = intervall(); };
+  /* nach jeder Eingabe: die Werkzeuge, soweit sie auf dem Bildschirm sind */
+  const rechner = () => { const t = K.el('vt-aus'), b = K.el('aus-b'), g = K.el('gs-aus'); if (g) g.innerHTML = loesen(); if (t) t.innerHTML = auswerten(); if (b && K.el('r-n')) b.innerHTML = intervall(); };
   /* Ein Ergebnis gehört nie in das Werkzeug, aus dem es kommt: War dessen Feld zuletzt benutzt, geht es in die Antwort, bei einer Entscheidung in den Taschenrechner.
      Ist nach Prozent gefragt, wird aus 0,5312 dabei 53,1. */
   K.app.addEventListener('click', e => {
-    const b = e.target.closest('#vt-aus .wert, #aus-b .wert'); if (!b) return; const q = K.frageJetzt(), feld = q && K.el('ein-0');
-    if (/^r-([wp]\d|[npab])$/.test(K.S.letzt)) K.S.letzt = feld ? 'ein-0' : 'r-t';
+    const b = e.target.closest('#vt-aus .wert, #gs-aus .wert, #aus-b .wert'); if (!b) return; const q = K.frageJetzt(), feld = q && K.el('ein-0');
+    if (/^r-([wp]\d|g\d[abc]|[npab])$/.test(K.S.letzt)) K.S.letzt = feld ? 'ein-0' : 'r-t';
     if (feld && K.S.letzt === 'ein-0' && q.einheit === '%' && b.closest('#aus-b')) { e.stopPropagation(); K.setzeFeld(feld, K.kurz(Math.round(1000 * b.dataset.v) / 10)); }
   }, true);
-  return { tabelle, binomial, saeulen, bereich, rechner };
+  return { tabelle, gleichungen, binomial, saeulen, bereich, rechner };
 })();

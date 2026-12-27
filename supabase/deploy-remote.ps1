@@ -24,7 +24,7 @@ try {
 
   foreach ($functionName in $FunctionNames) {
     Write-Host "Deploye Edge Function: $functionName"
-    & $SupabaseExe functions deploy $functionName
+    & $SupabaseExe functions deploy $functionName --yes
     if ($LASTEXITCODE -ne 0) {
       exit $LASTEXITCODE
     }

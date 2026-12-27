@@ -9,6 +9,9 @@ input.gross { width: 124px; }
 .vt input { width: 100%; min-width: 0; padding: 6px 5px; font-size: 14px; text-align: right; }
 .vt-aus { display: flex; gap: 8px; align-items: center; min-height: 46px; margin-top: 8px; font-size: 14px; line-height: 1.35; } .vt-aus .wert { flex: none; }
 
+/* Gleichungslöser (werkzeug.js) */
+.gs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.5fr); gap: 6px; align-items: center; margin-top: 9px; font-size: 15px; color: var(--text); } .gs em { font: italic 600 17px Cambria, Georgia, serif; } .gs input { width: 100%; min-width: 0; padding: 6px 7px; text-align: right; }
+
 /* Der Satz unter den Auswahlkarten steht vor den Fenstern der Schule */
 .modelle + p { width: fit-content; padding: 5px 12px; border-radius: 8px; background: rgba(21,18,43,.82); color: var(--body); }
 

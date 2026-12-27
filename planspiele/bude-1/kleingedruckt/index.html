@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Bude: Das Kleingedruckte</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../bude-gemeinsam/bude.css">
+<link rel="stylesheet" href="../../bude-gemeinsam/vegas.css">
+<style>
+  .police { background: #f6f0e4; color: #33283f; border-color: #cdbfa6; } .police h3 { color: #7a2a62; } .police p { color: #33283f; font-size: 13.5px; line-height: 1.35; margin-top: 4px; } .police b { color: #1f1530; }
+  .buero > .stack:first-child { gap: 10px; } .buero > .stack:first-child .panel { padding-top: 11px; padding-bottom: 11px; }
+  .fleck { display: inline-block; width: 62px; height: 17px; border-radius: 48% 52% 60% 40% / 55% 45% 55% 45%; background: radial-gradient(circle at 40% 45%, #6a4220, #8a5c30 70%, #a87a48); vertical-align: -3px; }
+  .tafel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 7px; } .tafel .kachel { font-size: 13px; line-height: 1.4; padding: 3px 7px 4px; text-align: left; } .tafel b { display: block; font-size: 14px; } .tafel em { font-style: normal; } .tafel span { display: flex; justify-content: space-between; white-space: nowrap; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../bude-gemeinsam/binomial.js"></script>
+<script src="../../bude-gemeinsam/testen.js"></script>
+<script src="../../bude-gemeinsam/werkzeug.js"></script>
+<script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="../../bude-gemeinsam/vegas.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Kleingedruckt, V = BudeVegas, { zahl, ganz, GROSS } = Kern, { pct } = Binomial, { regelDativ, trifft, proz } = Testen, { RAEDER, PROBE } = P, { set, fit, anteil: teil } = K, W = BudeWerkzeug;
+  const F = { ...K.farben(), ...V.FARBEN }, neu = () => K.ab(4);   /* neu: ab hier gelten die schwächeren Magnete und die neue Zahl an Drehs */
+
+  /* ================= Links Lage, Police und Unterlagen, rechts Bild und Rechner ================= */
+  const police = s => `<div class="panel police"><h3>Versicherung gegen gezinkte Räder</h3><p><b>§1</b> Ein ehrliches Rad steht nach dem Probelauf mit einer Wahrscheinlichkeit von höchstens <b>${proz(s.level)}</b> still.</p>
+    <p><b>§2</b> Ein gezinktes Rad läuft mit einer Wahrscheinlichkeit von höchstens <b>${proz(s.max2)}</b> weiter.</p>${neu() ? '' : `<p><b>§3</b> Gedreht wird nur in vollen Zehnerserien.</p>`}</div>`;
+  const zettel = s => { const { t } = s, f = '<span class="fleck" role="img" aria-label="Kaffeefleck"></span>', chance = t.was === 'chance';
+    return `<div class="panel police"><h3>Protokoll, Casino Mirador</h3><p>Rad ${s.rad.name}, ehrlich 1/${s.rad.q}. ${chance ? `<b>${t.n}</b> Drehs` : `${f} Drehs`} je Rad, still bei ${regelDativ(t.k, s.re)}.</p><p>${chance ? `Gezinktes Rad: Trefferchance ${f}, rutscht mit einer Wahrscheinlichkeit von <b>${P.proz2(t.P)}</b> durch.` : `Ein ehrliches Rad steht mit einer Wahrscheinlichkeit von <b>${P.proz2(t.P)}</b> still.`}</p></div>`; };
+  function links(s) {
+    const z = neu(), m = s.rad, q = K.frageJetzt(), oft = s.re ? 'oft' : 'selten';
+    const lage = !z ? `<h2>Der Vertrag</h2><p style="margin-top:5px">Der Magnet ist gefunden: Gezinkte Räder treffen zu ${oft}. Eine Versicherung zahlt den Schaden, wenn der Probelauf gut genug ist.</p>`
+      : `<h2>Schwächere Magnete</h2><p style="margin-top:5px">Gezinkte Räder treffen weiter zu ${oft}, aber weniger auffällig. Jeder neue Magnet ist anders stark.</p>`;
+    const zeilen = [['Trefferchance, ehrlich', `1/${m.q}`], ...(z ? [['mit altem Magneten', proz(s.p1)], ['mit dem ersten neuen', proz(s.ps)], ['Alter Probelauf', `${s.n1} Drehs, still ${P.abbis(s.k1, s.re)}`], ['Neuer Probelauf', `${s.n2} Drehs`]] : [['Trefferchance, gezinkt', proz(s.p1)], ['Angebot des Versicherers', `${s.na} Drehs`]])];
+    const notiz = K.S.notiz.filter(o => !z || o.zwei).map(o => ({ t: o.merke, wichtig: o.wert === GROSS }));
+    return `<div class="panel">${zeigtRad() ? '' : '<canvas id="radklein" style="float:right;width:64px;height:64px;margin:-6px -6px 0 6px"></canvas>'}${lage}<div class="dl" style="margin-top:8px;clear:both">${zeilen.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div></div>
+      ${q && q.protokoll ? zettel(s) : police(s)}
+      ${q && q.antippen ? `<div class="panel"><h3>Angebote der Prüffirmen</h3><div class="tafel">${s.tafel.map(([a, b], i) => K.kachel(i + 1, `<b>Firma ${i + 1}</b><span>§1 <em>${zahl(a, 1)} %</em></span><span>§2 <em>${zahl(b, 1)} %</em></span>`, `Firma ${i + 1}: ehrliches Rad steht still ${zahl(a, 1)} %, gezinktes Rad rutscht durch ${zahl(b, 1)} %`)).join('')}</div></div>` : `<div class="panel">${K.notizblock(notiz)}</div>`}`;
+  }
+  /* Bis zur Lösung der ersten Frage jedes Teils steht rechts das Rad: So lässt sich der Durchschnitt nicht an der höchsten Säule ablesen. */
+  const zeigtRad = () => !K.geloest(0) || (neu() && !K.geloest(4));
+  function rechts(s) {
+    const lg = (f, t, e) => `<span style="white-space:nowrap"><i class="lg${e ? ' e' : ''}" style="background:${f}"></i>${t}</span> `;
+    return `<div class="panel"><h3 id="bildtitel">${zeigtRad() ? `Das Rad ${s.rad.name}` : ''}</h3><canvas id="bild" class="bild" style="height:212px;margin-top:8px"></canvas>
+        <p class="small dim" style="margin-top:6px">${zeigtRad() ? `${s.rad.treffer} von 20 Feldern ${s.rad.treffer === 1 ? 'trifft' : 'treffen'}` : lg(F.fehler1, 'ehrlich still', true) + lg(F.fehler2, 'gezinkt läuft') + `<span style="white-space:nowrap">· ${neu() ? 'n und p' : 'n'} wie im Rechner</span>`}</p></div>
+      <div class="panel">${W.binomial()}
+        <div class="werk"><h3>Taschenrechner</h3>${K.taschenrechner('Drei hoch vier: 3^4')}</div></div>`;
+  }
+  /* Das Diagramm folgt dem Binomial-Rechner: Steht dort eine Zahl an Drehs, gilt sie auch hier; nach dem Ereignis ebenso die Trefferchance des gezinkten Rads. */
+  function gezeigt(s) {
+    const n = Kern.rechne(K.feld('n')), p = Kern.rechne(K.feld('p')), z = neu();
+    return { n: ganz(n) && n >= 20 && n <= P.MAXN ? n : z ? s.n2 : s.na, p: !z ? s.p1 : p > 0 && p < 1 && (p - s.p0) * s.d > 1e-9 ? p : s.ps };
+  }
+  function maleBild() {
+    const c = K.el('bild'); if (!c) return; const x = fit(c), { s, maus } = K.S, B = c.clientWidth, H = c.clientHeight, kl = K.el('radklein'), q = K.frageJetzt();
+    if (kl) V.rad(fit(kl), 32, 34, 29, s.rad);
+    if (zeigtRad()) return V.rad(x, B / 2, H / 2 + 3, 96, s.rad);
+    const { n, p } = gezeigt(s), k = q && q.alteGrenze && n === s.n2 ? s.k1 : !neu() && K.geloest(2) && n === s.na ? s.ka : null;
+    K.el('bildtitel').textContent = `${zahl(n)} Drehs, gezinkt mit ${zahl(100 * p, ganz(Math.round(1e6 * p) / 1e4) ? 0 : 1)} %`;
+    V.zweiHistogramme(x, { B, H, ehrlich: P.vert(n, s.p0), gezinkt: P.vert(n, p), k, re: s.re, maus });
+  }
+  const meldung = (was, s) => was === 4 ? ['direktorin', `Schlechte Nachrichten: Die Fälscher nehmen jetzt schwächere Magnete, und jeder ist anders stark. Das erste Rad damit trifft mit einer Wahrscheinlichkeit von ${proz(s.ps)}, ein ehrliches mit ${proz(s.p0)}. ${s.drehs === 'kurz' ? `Und am Wochenende ist der Saal voll, da bleibt Zeit für nur <b>${s.n2} Drehs</b> je Rad.` : `Dafür bezahle ich jetzt längere Probeläufe: <b>${s.n2} Drehs</b> je Rad.`}`] : null;
+
+  /* ================= Läufe ================= */
+  /* Abnahme: Jeder Punkt ist ein Rad und wandert mit seinen Treffern */
+  function laufAbnahme(s, e) {
+    const { n, k } = e, { re } = s, v0 = P.vert(n, s.p0), v1 = P.vert(n, s.p1), E = P.raeder(s.seed, PROBE, n, s.p0), G = P.raeder(s.seed + 1, PROBE, n, s.p1), h = E.filter(l => trifft(l[n], k, re)).length, g = G.filter(l => !trifft(l[n], k, re)).length, { lo, hi } = V.bereich(v0, v1), regel = e.offen ? 'keine' : regelDativ(k, re);
+    return { zaehler: ['Probelauf', 'Beste erlaubte Grenze', 'Ehrlich, steht still', 'Gezinkt, läuft weiter'], warten: 'Der Versicherer hat 30 ehrliche und 30 gezinkte Räder aufgebaut. Reichen deine Drehs?', hoehe: 246, dauer: 8, titel: 'Die Abnahme', bericht: P.bericht1(s, e, h, g), male(u, x, B, H) {
+      const i = Math.min(n, Math.floor(teil(u, 0, .9) * n)), aus = u > .95, X = 400, w = (B - X - 14) / (hi - lo + 1), hoch = (H - 70) / 2, dreh = 9 * teil(u, 0, .9);
+      [[E, F.ehrlich, F.fehler1, 'ehrlich', v0], [G, F.gezinkt, F.fehler2, 'gezinkt', v1]].forEach(([L, f, fehler, name, v], j) => {
+        const st = L.map(l => l[i]), Y = 26 + j * (hoch + 6), falsch = q => trifft(q, k, re) === !j;
+        V.radwand(x, { X: 6, Y: 17 + j * 121, n: 10, zahl: PROBE, R: 13, m: s.rad, dreh, aus: aus ? q => trifft(st[q], k, re) : null });
+        x.textAlign = 'left'; x.font = '600 14px system-ui'; x.fillStyle = f; x.fillText(`${PROBE} ${name}e Räder`, 8, 14 + j * 121);
+        V.punkte(x, { X, Y, B: B - X - 14, H: hoch, lo, hi, stand: st, farbe: q => aus && falsch(q) ? fehler : f, v });
+        const L_ = v.mu > (lo + hi) / 2; x.font = '600 14px system-ui'; x.fillStyle = f; x.textAlign = L_ ? 'left' : 'right'; x.fillText(name, L_ ? X + 4 : B - 18, Y + 16);
+      });
+      if (!e.offen && k >= lo && k <= hi) V.grenzlinie(x, { x: X + (re ? k - lo : k - lo + 1) * w, y0: 3, y1: H - 38, text: `still ${P.abbis(k, re)}`, re, links: X, rechts: B });
+      V.achse(x, { x0: X, w, lo, hi, y: H - 21 }); x.fillText('Treffer bis jetzt, jeder Punkt ist ein Rad', X + (B - X) / 2, H - 4);
+      set('z1', `${i} von ${n}`); set('z2', regel); set('z3', aus ? `${h} von ${PROBE}` : 'offen', ''); set('z4', aus ? `${g} von ${PROBE}` : 'offen', aus ? (e.genug ? 'gain' : 'loss') : '');
+    } };
+  }
+  /* Härtetest: je Magnetstärke 40 Räder. Die Säule zeigt, welcher Anteil gerade stillstünde, am Ende kommt die berechnete Kurve dazu. */
+  function laufHaerte(s, e) {
+    const { n2: n, k2: k, re, d } = s, ST = P.staerken(s, e.p), R = ST.map((p, i) => P.raeder(s.seed + 10 + i, P.JE, n, p)), G = P.raeder(s.seed + 2, PROBE, n, e.p), g = G.filter(l => !trifft(l[n], k, re)).length, ziel = 1 - s.max2;
+    const lo = Math.min(...ST), hi = Math.max(...ST), rand = (hi - lo) / (ST.length - 1) * .75, a = lo - rand, b = hi + rand, fund = p => 1 - P.lage(s, n, p).beta;
+    return { zaehler: ['Probelauf', 'Neue Grenze, still bei', 'Deine Zusage', 'Davon laufen weiter'], warten: 'Die Technikerin baut Magnete in allen Stärken ein. Hält deine Zusage?', hoehe: 246, dauer: 8, titel: 'Der Härtetest', bericht: P.bericht2(s, e, g), male(u, x, B, H) {
+      const i = Math.min(n, Math.floor(teil(u, 0, .9) * n)), aus = u > .95, X = 446, BB = B - X - 14, y0 = 26, y1 = H - 40, Y = v => y1 - v * (y1 - y0), px = p => X + (p - a) / (b - a) * BB, w = Math.min(46, BB / ST.length * .62);
+      x.textAlign = 'left'; x.font = '600 14px system-ui'; x.fillStyle = F.gezinkt; x.fillText(`${PROBE} Räder mit genau ${proz(e.p)}`, 8, 16);
+      V.radwand(x, { X: 6, Y: 24, n: 8, zahl: PROBE, R: 19, m: s.rad, dreh: 9 * teil(u, 0, .9), aus: aus ? q => trifft(G[q][n], k, re) : null });
+      ST.forEach((p, j) => { const v = R[j].filter(l => trifft(l[i], k, re)).length / P.JE, ehrlich = !j; x.fillStyle = ehrlich ? 'rgba(95,200,255,.25)' : aus ? 'rgba(255,160,60,.75)' : 'rgba(199,146,255,.16)'; x.fillRect(px(p) - w / 2, Y(1), w, Y(0) - Y(1)); x.fillStyle = ehrlich ? F.fehler1 : F.gezinkt; x.fillRect(px(p) - w / 2, Y(v), w, Y(0) - Y(v));
+        x.font = '13px system-ui'; x.fillStyle = ehrlich ? F.ehrlich : F.dim; x.textAlign = 'center'; x.fillText(proz(p), px(p), H - 23); });
+      x.strokeStyle = F.gain; x.lineWidth = 1.5; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(X - 6, Y(ziel)); x.lineTo(B - 8, Y(ziel)); x.stroke(); x.setLineDash([]); x.font = '600 13px system-ui'; x.fillStyle = F.gain; x.textAlign = 'right'; x.fillText(proz(ziel), X - 9, Y(ziel) + 5);
+      if (aus) { x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); for (let j = 0; j <= 60; j++) { const p = P.nur(lo + (hi - lo) * j / 60), y = Y((p - s.p0) * d <= 0 ? s.a2 : fund(p)); j ? x.lineTo(px(p), y) : x.moveTo(px(p), y); } x.stroke(); }
+      if (e.p > a && e.p < b) V.grenzlinie(x, { x: px(e.p), y0: 3, y1: y1, text: `Zusage ${P.abbis(proz(e.p), re)}`, re: !re, links: X, rechts: B });
+      x.font = '13px system-ui'; x.fillStyle = F.dim; x.textAlign = 'center'; x.fillText(`Trefferchance; Säulenhöhe: so viele von je ${P.JE} Rädern stünden still`, X + BB / 2, H - 5);
+      set('z1', `${i} von ${n}`); set('z2', regelDativ(k, re)); set('z3', P.abbis(proz(e.p), re)); set('z4', aus ? `${g} von ${PROBE}` : 'offen', aus ? (e.genug ? 'gain' : 'loss') : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const drehzahl = {
+    id: 'drehzahl', werte: (s, [n]) => P.werte1(s, n), lauf: laufAbnahme,
+    pruefe: (s, [n]) => !ganz(n) || n < P.SERIE || n % P.SERIE ? 'Nur volle Zehnerserien: 10, 20, 30 und so weiter.' : n > P.MAXN ? `Mehr als ${zahl(P.MAXN)} Drehs schafft hier kein Rad.` : '',
+    stelle: s => ({ rede: ['versicherung', `Ich unterschreibe, sobald §1 und §2 <b>beide zugleich</b> eingehalten sind. Zu deiner Zahl an Drehs nehme ich die beste Grenze, die §1 erlaubt. Dann rechne ich mit dem Binomial-Rechner nach, eine Näherung genügt mir nicht.`],
+      auftrag: 'Wie viele Probedrehs je Rad reichen gerade?', ziel: `Gesucht ist die kleinste Zahl in Zehnerschritten, mit der sich beide Paragrafen einhalten lassen. Die Direktorin bezahlt jeden Dreh.`, einheit: 'Drehs', knopf: 'Unterschreiben', leer: 'Trage eine Zahl an Drehs ein.' }),
+    text: (s, { n }) => `Vertrag: ${zahl(n)} Drehs je Rad`, beste: s => s.n1, schlecht: s => s.knapp ? s.na : 20,
+  };
+  const zusage = {
+    id: 'zusage', werte: (s, [v]) => P.werte2(s, v), lauf: laufHaerte,
+    pruefe: (s, [v]) => Math.abs(10 * v - Math.round(10 * v)) > 1e-6 ? 'Trage die Trefferchance in Prozent ein, höchstens eine Nachkommastelle. 0,25 wären 25.' : v <= 0 || v >= 100 ? 'Die Trefferchance liegt zwischen 0 und 100 %.' : (v / 100 - s.p0) * s.d < 1e-9 ? `Gezinkte Räder treffen zu ${s.re ? 'oft' : 'selten'}: Ihre Trefferchance liegt ${s.re ? 'über' : 'unter'} ${proz(s.p0)}.` : '',
+    stelle: s => ({ rede: ['versicherung', `Neue Magnete, neuer Vertrag! Jedes Rad dreht jetzt <b>${s.n2}-mal</b>. §1 gilt weiter, die Grenze legst du dafür neu fest. In §2 schreibe ich, welche Räder du mit einer Wahrscheinlichkeit von mindestens <b>${proz(1 - s.max2)}</b> findest. Versprichst du zu viel, zahle ich nicht.`],
+      auftrag: `${s.re ? 'Ab' : 'Bis zu'} welcher Trefferchance garantierst du, ein gezinktes Rad zu finden?`, ziel: `Gesucht ist die ${s.re ? 'kleinste' : 'größte'} Trefferchance in Prozent mit einer Nachkommastelle, für die du das zusagen kannst. Je schwächer die Magnete, die du noch findest, desto besser der Vertrag.`, einheit: '%', knopf: 'Zusagen', leer: 'Trage eine Trefferchance in Prozent ein.' }),
+    text: (s, { p }) => `Zusage: ${P.abbis(proz(p), s.re)} Trefferchance`, beste: s => P.nur(100 * s.pg), schlecht: s => P.nur(100 * s.p0 + s.d * s.st),
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('kleingedruckt'), logik: P, auswahl: RAEDER, ablauf: [0, 1, 2, 3, drehzahl, 4, 5, 6, 7, zusage],
+    texte: {
+      teil: () => neu() ? 'Las Vegas, schwächere Magnete' : 'Las Vegas, der Vertrag',
+      start: { titel: 'Welches Rad willst du versichern?', text: 'Das Casino Silver Dune kennt jetzt den Trick mit dem Magneten. Eine Versicherung will für gezinkte Räder zahlen, doch sie hat Bedingungen, und die stehen klein gedruckt. Such dir ein Rad aus.' },
+      tipp: { von: 'Von der Bar', knopf: 'An der Bar nachfragen' }, kauf: { wer: 'Statistikerin' },
+    },
+    leute: V.LEUTE, bild: V.radkarte, kulisse: V.kasino, links, rechts, male: maleBild, meldung,
+    rechner: () => { W.rechner(); if (!zeigtRad()) maleBild(); },
+    /* 0,137 statt 13,7 ist ein Versehen bei der Schreibweise, kein falscher Versuch; beim Protokoll kann die Trefferchance unter 1 % liegen */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 && !(q.protokoll && q.tol && Math.abs(10 * v - Math.round(10 * v)) < 1e-6) ? 'Trage die Zahl in Prozent ein: 0,5 wären 50.' : '',
+    wertText: q => q.einheit === '%' ? q.protokoll ? proz(q.soll / 100) : pct(q.soll / 100) : `${zahl(q.soll, ganz(q.soll) ? 0 : q.einheit !== 'Dollar' && ganz(Math.round(1e7 * q.soll) / 1e6) ? 1 : 2)} ${q.einheit}`,
+    bilanz(s) {
+      const m = s.rad, [a, b] = RAEDER.filter(p => p.key !== m.key);
+      return { titel: `Die Räder vom Typ ${m.name} sind versichert`, name: m.name, knopf: 'Anderes Rad wählen', bild: (x, B, H) => V.rad(x, B / 2, H / 2 + 2, 37, m),
+        saetze: ['Vom Schulfest bis nach Las Vegas: Das war das letzte Kapitel. Deine Bude ist angekommen.', `Mit ${a.name} oder ${b.name} steht anderes im Kleingedruckten: andere Vorgaben, andere Magnete.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

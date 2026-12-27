@@ -1,6 +1,6 @@
 # Kapitelplan Deadstock (Umbau auf das Kapitelmuster)
 
-Stand 2026-12-25, mit dem Autor abgestimmt („Gut so“). Gilt für den Umbau von `planspiele/deadstock/`; bis dahin bleibt das alte Spiel mit neun Kapiteln und 21 Entscheidungen online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Wer beim Bauen etwas Besseres findet, schlägt es vor. Gebaut sind seit 2026-12-25 der Spielrahmen und „Der Scanner piept“ in `planspiele/deadstock-1/`, vom Autor gesichtet und überarbeitet am 2026-12-26.
+Stand 2026-12-25, mit dem Autor abgestimmt („Gut so“). Galt für den Umbau von `planspiele/deadstock/` (neun Kapitel, 21 Entscheidungen); seit 2026-12-26 sind alle sechs Kapitel in `planspiele/deadstock-1/` gebaut und das alte Spiel ist ersetzt. Regeln der Kapitel: `spiele-kapitelmuster.md`. Wer beim Bauen etwas Besseres findet, schlägt es vor. Gebaut sind seit 2026-12-25 der Spielrahmen und „Der Scanner piept“ in `planspiele/deadstock-1/`, vom Autor gesichtet und überarbeitet am 2026-12-26.
 
 ZE = `stochastik__zufallsexperimente-und-wahrscheinlichkeiten__NN`, MZE = `stochastik__mehrstufige-zufallsexperimente__NN`, BW = `stochastik__bedingte-wahrscheinlichkeiten__NN`. Aufteilung der Stochastik und Grenzen zur Bude: `bude-kapitelplan.md`, „Aufteilung der Stochastik“. Das Wort Erwartungswert kommt nicht vor, weil das Spiel im Stoff davor liegt; gerechnet wird Anteil mal Betrag oder Anzahl.
 

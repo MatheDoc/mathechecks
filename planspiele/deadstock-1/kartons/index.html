@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadstock: Nasse Kartons</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/deadstock.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/flohmarkt.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/lager.css">
+<style>
+  .buero { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1.36fr) minmax(0, 1.05fr); }   /* breite linke Spalte: 25 Kacheln */
+  .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.9fr); } .bericht td { padding-block: 1.5px; line-height: 1.3; } .antwort .wahl { flex-basis: 120px; font-size: 14px; }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../deadstock-gemeinsam/ware.js"></script>
+<script src="../../deadstock-gemeinsam/bilder.js"></script>
+<script src="../../deadstock-gemeinsam/bilder-flohmarkt.js"></script>
+<script src="../../deadstock-gemeinsam/lager.js"></script>
+<script src="../../deadstock-gemeinsam/venn.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Kartons, { zahl, eur, ganz, NB, GROSS } = Kern, { paare } = Ware, { set, anteil, wirr } = K, { proz } = P, { FARBEN, LEUTE, schuh, deck, decke, schrift, regen, garage, werkbank, tasche, kartonzeichen, senkelzeichen } = DeadBilder;
+  const F = { ...K.farben(), ...FARBEN }, weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); };
+
+  /* ================= Links die Lagerliste, nach dem Regen drei Zettel; rechts erst der Filter, dann das Venn-Diagramm ================= */
+  function links(s) {
+    const zwei = K.ab(4), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    if (!zwei) return `<div class="panel eng"><h3>Lagerliste: 25 Paare ${s.sneaker.name}</h3>${Lager.liste(s.L)}<p style="margin-top:7px">Du verkaufst jedes Paar für <b class="hell">${eur(s.V)}</b>.</p></div>${notiz}`;
+    const q = K.frageJetzt(), z = (wer, t) => `<div class="zettel"><small>${wer}</small>${t}</div>`;
+    return `<div class="panel eng"><h3>In der Garage</h3><h2 style="margin-top:3px">${paare(s.N)} ${s.sneaker.name}</h2><p style="margin-top:4px">Ein heiles Paar verkaufst du für <b class="hell">${eur(s.V)}</b>, ein beschädigtes nur für <b class="hell">${eur(s.rest)}</b>.</p></div>
+      <div>${z('Mia', `${proz(s.g.F)} haben Flecken.`)}${z('Ben', `Bei ${proz(s.g.S)} ist die Sohle lose.`)}${z('Buchhalter', `${proz(s.g.h)} sind ganz heil.`)}${q && q.id === 'grau' ? z('Händlerin von nebenan', `Ich nehme alle grauen:${Venn.zettel(q.aus)}`) : ''}</div>${notiz}`;
+  }
+  const rechts = () => (K.ab(4) ? Venn.karte() : Lager.karte()) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(K.ab(4) ? 'z. B. 200*0,15' : 'z. B. 3/25*100')}</div>`;
+
+  /* falscher Rat vor beiden Entscheidungen; er nennt auch, worum es gleich geht */
+  const RICO = {
+    und: s => `Er sucht Paare ab Größe 42 mit Karton und Ersatzsenkeln. Beides dabei ist bei ${s.c.beide} Paaren. Sag ihm ${s.rat1} zu!`,
+    oder: s => `Er sucht Paare ab Größe 42 mit Karton oder Ersatzsenkeln. Ab Größe 42 haben ${s.c.GK} Paare einen Karton und ${s.c.GE} Ersatzsenkel. Sag ihm ${s.rat1} zu!`,
+    weder: s => `Er sucht Paare ab Größe 42 ohne Karton und ohne Ersatzsenkel. Ab Größe 42 fehlt bei ${s.c.G - s.c.GK} Paaren der Karton, bei ${s.c.G - s.c.GE} fehlen die Senkel. Sag ihm ${s.rat1} zu!`,
+  };
+  const meldung = (was, s) => was === 0 ? ['mia', 'Hallo, ich bin Mia und helfe dir heute. Unsere 25 Paare stehen auf der Decke. In der Liste siehst du zu jedem Paar die Größe und ob Originalkarton und Ersatzsenkel dabei sind. Der Filter rechts zählt für dich.']
+    : was === 'trainer' ? ['rico', `Da kommt ein Fußballtrainer. ${RICO[s.auftrag](s)}`]
+    : was === 4 ? ['mia', `Das Garagendach war undicht! Dort stehen unsere übrigen ${zahl(s.N)} Paare. Das Tablet mit Liste und Filter ist hinüber. Ben, der Buchhalter und ich haben alle Paare durchgesehen, aber jeder hat nur seine eigene Zahl aufgeschrieben.`]
+    : was === 'werkstatt' ? ['mia', s.annahme === 'genau' ? `Die Schuhmacherin repariert Paare mit genau einem Schaden. ${proz(s.g.F)} und ${proz(s.g.S)} sind ${proz(s.g.F + s.g.S)}. Melde ${paare(s.rat2)} an!` : `Die Schuhmacherin repariert Paare, die beide Schäden haben. ${proz(s.g.S)} von den ${proz(s.g.F)} sind ${proz(s.g.mal)}. Melde ${paare(s.rat2)} an!`] : null;
+
+  /* ================= Lauf 1: Der Trainer geht die 25 Paare durch. Was passt, wandert in seine Tasche, bis alle zugesagten Plätze voll sind; was fehlt, kommt als Ersatz dazu. ================= */
+  function laufTrainer(s, e) {
+    const M = P.passende(s), SP = 9, ZB = 74, ZH = 78, bx = 712, plaetze = e.g, sp = plaetze > 18 ? 9 : plaetze > 10 ? 7 : 5, zl = Math.max(1, Math.ceil(plaetze / sp));
+    return { zaehler: ['Durchgesehen', 'Passende in der Tasche', 'Ersatz gekauft', 'Es bleiben'], warten: 'Der Trainer geht deine Paare durch. Passt alles, was du zugesagt hast?', hoehe: 244, dauer: 7, titel: 'Der Auftrag', bericht: P.berichtTrainer(s, e), male(u, x, W, H) {
+      x.clearRect(0, 0, W, H); const p = anteil(u, .03, .72) * 26.6, aus = u >= 1, tb = W - bx - 12, B = tb - 28, sb = B / sp, sh = (H - 74) / zl, g = Math.min(sb * .86, sh * 1.15, 92), platz = i => [bx + 14 + sb * (i % sp + .5), 58 + sh * (Math.floor(i / sp) + 1) - 4];
+      x.fillStyle = 'rgba(122,79,176,.22)'; x.strokeStyle = 'rgba(200,170,255,.35)'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(2, 2, SP * ZB + 8, H - 4, 8); x.fill(); x.stroke();
+      tasche(x, bx, 38, tb, H - 42); for (let i = 0; i < plaetze; i++) { const [X, Y] = platz(i); x.strokeStyle = 'rgba(255,255,255,.4)'; x.setLineDash([4, 4]); x.lineWidth = 1.2; x.beginPath(); x.roundRect(X - sb * .46, Y - sh + 7, sb * .92, sh - 5, 6); x.stroke(); x.setLineDash([]); } if (!plaetze) schrift(x, 'Du hast nichts zugesagt.', bx + tb / 2, 140, F.text, '600 16px system-ui', 'center');
+      let drin = 0, geprueft = 0; const flug = [];
+      s.L.forEach((q, i) => {
+        const cx = 6 + ZB * (i % SP + .5), y0 = 4 + ZH * Math.floor(i / SP) + 2, da = p >= i + .6, jetzt = !da && p > i - .2, r = M.indexOf(q.n), passt = r >= 0, geht = passt && r < plaetze, w = geht ? weich(p, i + .6, i + 2.4) : 0; if (da) geprueft++;
+        x.globalAlpha = da && !passt ? .33 : 1; if (jetzt || da && passt) { x.fillStyle = jetzt ? 'rgba(255,177,59,.25)' : geht ? 'rgba(95,227,154,.13)' : 'rgba(255,177,59,.3)'; x.beginPath(); x.roundRect(cx - ZB / 2 + 2, y0, ZB - 4, ZH - 4, 6); x.fill(); }
+        schrift(x, `Nr. ${q.n}`, cx - 33, y0 + 13, F.dim, '11px system-ui'); schrift(x, String(q.gr), cx + 33, y0 + 15, q.G ? F.text : F.dim, '700 15px system-ui', 'right'); if (q.K) kartonzeichen(x, cx - 32, y0 + 59, 14); if (q.E) senkelzeichen(x, cx - 13, y0 + 59, 14);
+        if (w >= 1) drin++; if (w > 0) { const [X, Y] = platz(r); flug.push([cx + (X - cx) * w, y0 + 56 + (Y - y0 - 56) * w - 46 * Math.sin(Math.PI * w), 50 + (g - 50) * w, q.n, w]); } else schuh(x, cx, y0 + 56, 50, s.sneaker.key); if (da && passt && !geht) schrift(x, 'passt', cx + 33, y0 + 71, F.akzent, '700 11px system-ui', 'right'); x.globalAlpha = 1;
+      });
+      let ersatz = 0; for (let i = 0; i < e.fehlt; i++) { const w = weich(u, .74 + .14 * i / e.fehlt, .82 + .14 * i / e.fehlt); if (w >= 1) ersatz++; if (w > 0) { const [X, Y] = platz(s.soll1 + i); flug.push([W + 60 + (X - W - 60) * w, Y, g, 0, w]); } }
+      flug.forEach(([X, Y, b, n, w]) => { schuh(x, X, Y, b, s.sneaker.key); if (w >= 1) { x.font = '700 11px system-ui'; const t = n ? `Nr. ${n}` : 'Ersatz', br = x.measureText(t).width + 8; x.fillStyle = n ? F.echt : F.orange; x.beginPath(); x.roundRect(X - br / 2, Y - 11, br, 14, 4); x.fill(); schrift(x, t, X, Y, '#10131c', '700 11px system-ui', 'center'); } });
+      if (aus && e.stehen) schrift(x, `${e.stehen === 1 ? 'Ein passendes Paar bleibt' : `${e.stehen} passende Paare bleiben`} stehen.`, bx + tb / 2, 18, F.akzent, '600 15px system-ui', 'center');
+      set('z1', `${geprueft} von 25`); set('z2', `${drin} von ${plaetze}`); set('z3', ersatz ? `${paare(ersatz)}, ${eur(ersatz * s.ersatz)}` : u > .72 ? 'nichts' : '…'); set('z4', aus ? eur(e.bleibt) : '…', aus ? e.stufe === 'gut' ? 'gain' : e.stufe === 'daneben' ? 'loss' : '' : '');
+    } };
+  }
+
+  /* ================= Lauf 2: Jedes Paar aus der Garage läuft in sein Feld des Venn-Diagramms, die passenden danach auf die angemeldeten Plätze. ================= */
+  const VENN = { x: 150, b: 540, fx: 358, lx: 478, y: 111, r: 91 }, FELD = { nurF: [F.orange, 300], b: ['#ffe9a8', 420], nurS: [F.tuerkis, 540], h: ['#7fae93', 0] };
+  /* Punkte je Feld auf einem gemeinsamen Raster, so eng, dass alle Paare hineinpassen */
+  function felder(s, H) {
+    const V = VENN, wo = (X, Y, rand) => { const a = Math.hypot(X - V.fx, Y - V.y), b = Math.hypot(X - V.lx, Y - V.y); if (Math.abs(a - V.r) < rand || Math.abs(b - V.r) < rand) return ''; return a < V.r ? b < V.r ? 'b' : 'nurF' : b < V.r ? 'nurS' : 'h'; };
+    for (let g = 17; g > 4; g -= .25) {
+      const P = { nurF: [], b: [], nurS: [], h: [] }; let i = 0; for (let Y = 10 + g * .6; Y < H - 6 - g * .5; Y += g * .87) { i++; for (let X = V.x + g * (i % 2 ? .6 : 1.1); X < V.x + V.b - g * .5; X += g) { const f = wo(X, Y, g * .42); if (f && !(f === 'h' && Y < 32 && (X < V.x + 90 || X > V.x + V.b - 110))) P[f].push([X, Y]); } }
+      if (Object.keys(P).every(f => P[f].length >= s.n[f])) return { g, P: Object.fromEntries(Object.entries(P).map(([f, L]) => [f, L.map((q, j) => [wirr(j + 31), q]).sort((a, b) => a[0] - b[0]).slice(0, s.n[f]).map(q => q[1])])) };
+    }
+    throw new Error('Kein Raster');
+  }
+  function laufWerkstatt(s, e) {
+    const H0 = 212, { g, P: PF } = felder(s, H0), nimmt = s.annahme === 'genau' ? ['nurF', 'nurS'] : ['b'], L = Object.entries(PF).flatMap(([f, O]) => O.map(o => ({ f, o }))).map((q, i) => [wirr(i * 3 + 5), q]).sort((a, b) => a[0] - b[0]).map(q => q[1]); let nr = 0; L.forEach(q => { q.nr = nimmt.includes(q.f) ? nr++ : -1; });
+    return { zaehler: ['Aus der Garage geholt', 'Repariert', 'Leere Plätze', 'Paare ohne Platz'], warten: 'Mia und Ben sortieren alle Paare aus der Garage. Wer passt zur Schuhmacherin?', hoehe: H0, dauer: 7, titel: 'Die Werkstatt', bericht: P.berichtWerkstatt(s, e), male(u, x, W, H) {
+      const V = VENN, aus = u >= 1, d = Math.max(2, g * .36), wx = 716, wb = W - wx - 150, hoch = H - 64, bew = L.length; x.clearRect(0, 0, W, H); garage(x, 4, H - 10, 126, 146, u < .55 ? u : .5); schrift(x, 'Garage', 67, H - 166, F.text, '600 14px system-ui', 'center');
+      x.fillStyle = 'rgba(255,255,255,.04)'; x.strokeStyle = 'rgba(220,225,245,.4)'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(V.x, 6, V.b, H - 12, 8); x.fill(); x.stroke(); [[V.fx, F.orange], [V.lx, F.tuerkis]].forEach(([X, f]) => { x.globalAlpha = .1; x.fillStyle = f; x.beginPath(); x.arc(X, V.y, V.r, 0, 7); x.fill(); x.globalAlpha = 1; x.strokeStyle = f; x.lineWidth = 2; x.stroke(); });
+      schrift(x, 'Flecken', V.x + 12, 25, F.orange, '600 15px system-ui'); schrift(x, 'Sohle lose', V.x + V.b - 12, 25, F.tuerkis, '600 15px system-ui', 'right');
+      /* Plätze der Werkstatt: so groß, dass alle angemeldeten hineinpassen */
+      let q = 17; while (q > 3 && Math.floor(wb / q) * Math.floor(hoch / q) < e.k) q -= .25; const sp = Math.floor(wb / q), platz = i => [wx + q * (i % sp + .5), 38 + q * (Math.floor(i / sp) + .5)]; schrift(x, `Werkstatt: ${zahl(e.k)} ${e.k === 1 ? 'Platz' : 'Plätze'}`, wx, 22, F.text, '600 15px system-ui');
+      x.lineWidth = 1; x.strokeStyle = aus ? F.falsch : 'rgba(220,225,245,.4)'; x.beginPath(); for (let i = aus ? e.fertig : 0; i < e.k; i++) { const [X, Y] = platz(i); x.rect(X - q * .4, Y - q * .4, q * .8, q * .8); } x.stroke(); werkbank(x, W - 134, H - 14, 128, s.sneaker.key);
+      let da = 0, fertig = 0; const a = u / .54, je = { nurF: 0, b: 0, nurS: 0, h: 0 }; L.forEach((t, i) => {
+        const w = weich(a, .02 + .78 * i / bew, .2 + .78 * i / bew); if (!w) return; if (w >= 1) { da++; je[t.f]++; } let X = 67 + (t.o[0] - 67) * w, Y = H - 60 + (t.o[1] - H + 60) * w - 30 * Math.sin(Math.PI * w), gr = d;
+        if (t.nr >= 0 && t.nr < e.k) { const v = weich(u, .58 + .28 * t.nr / Math.max(1, e.fertig), .68 + .28 * t.nr / Math.max(1, e.fertig)); if (v) { x.globalAlpha = .28; x.fillStyle = FELD[t.f][0]; x.beginPath(); x.arc(X, Y, d, 0, 7); x.fill(); x.globalAlpha = 1; const [A, B] = platz(t.nr); X += (A - X) * v; Y += (B - Y) * v - 26 * Math.sin(Math.PI * v); gr = d + (q * .36 - d) * v; if (v >= 1) fertig++; } }
+        x.fillStyle = FELD[t.f][0]; x.beginPath(); x.arc(X, Y, gr, 0, 7); x.fill(); if (aus && t.nr >= e.k) { x.strokeStyle = '#fff'; x.lineWidth = 1.3; x.stroke(); }
+      });
+      if (u > .54) { const zz = [['nurF', V.fx - 52, V.y], ['b', (V.fx + V.lx) / 2, V.y], ['nurS', V.lx + 52, V.y], ['h', V.x + 58, H - 26]]; zz.forEach(([f, X, Y]) => { const t = (f === 'h' ? 'heil: ' : '') + zahl(s.n[f]); x.font = '700 17px system-ui'; const br = x.measureText(t).width + 14; x.fillStyle = 'rgba(11,12,17,.86)'; x.beginPath(); x.roundRect(X - br / 2, Y - 13, br, 26, 6); x.fill(); schrift(x, t, X, Y + 6, FELD[f][0], '700 17px system-ui', 'center'); }); }
+      if (aus) schrift(x, e.leer ? `rot umrandet: ${e.leer === 1 ? 'ein leerer Platz' : `${zahl(e.leer)} leere Plätze`}` : e.warten ? `weiß umrandet im Diagramm: ${paare(e.warten)} ohne Platz` : 'Alle Plätze sind besetzt.', wx, H - 6, e.d === 0 ? F.gain : F.text, '600 14px system-ui');
+      set('z1', `${zahl(da)} von ${zahl(s.N)}`); set('z2', zahl(fertig)); set('z3', aus ? zahl(e.leer) : '…', aus && e.leer && e.stufe === 'daneben' ? 'loss' : ''); set('z4', aus ? zahl(e.warten) : '…', aus && e.warten && e.stufe === 'daneben' ? 'loss' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const WUNSCH = {
+    und: 'Davon nehme ich jedes Paar, bei dem beides dabei ist, Karton und Ersatzsenkel.', oder: 'Davon nehme ich jedes Paar, bei dem Karton oder Ersatzsenkel dabei sind. Eins von beidem reicht, beides ist auch recht.',
+    weder: 'Davon nehme ich jedes Paar, bei dem weder Karton noch Ersatzsenkel dabei sind. Für Extras zahle ich nicht.',
+  };
+  const trainer = {
+    id: 'trainer', werte: (s, [g]) => P.werteTrainer(s, Math.round(g)), lauf: laufTrainer,
+    stelle: s => ({ rede: ['trainer', `Meine Leute tragen Größe 42 oder größer. ${WUNSCH[s.auftrag]}`], auftrag: 'Wie viele Paare sagst du ihm zu?', ziel: `Ziel: genau so viele, wie zu seinem Wunsch passen. Für jedes zugesagte Paar, das dir fehlt, kaufst du bei einem anderen Händler Ersatz für ${eur(s.ersatz)}.`, einheit: 'Paare', knopf: 'Zusagen', leer: 'Trage eine Anzahl ein.' }),
+    pruefe: (s, [g]) => !ganz(g) ? 'Gesucht ist eine ganze Zahl ab 0.' : g > 25 ? 'Auf der Decke stehen nur 25 Paare.' : '', text: (s, { g }) => `Dem Trainer zugesagt: ${paare(g)}`, beste: s => s.soll1, schlecht: s => s.rat1,
+  };
+  const werkstatt = {
+    id: 'werkstatt', werte: (s, [k]) => P.werteWerkstatt(s, Math.round(k)), lauf: laufWerkstatt,
+    stelle: s => ({ rede: ['schuster', `${s.annahme === 'genau' ? 'Ich schaffe pro Paar nur eine Reparatur: Flecken raus oder Sohle kleben. Paare mit beiden Schäden nehme ich nicht.' : 'Ich nehme nur Paare, die Flecken haben und deren Sohle lose ist. Paare mit nur einem der beiden Schäden nehme ich nicht.'} Jeder angemeldete Platz kostet ${eur(s.platz)}, auch wenn er leer bleibt.`],
+      auftrag: 'Wie viele Paare meldest du an?', ziel: 'Ziel: für jedes passende Paar ein Platz, und keiner bleibt leer.', einheit: 'Paare', knopf: 'Anmelden', leer: 'Trage eine Anzahl ein.' }),
+    pruefe: (s, [k]) => !ganz(k) ? 'Gesucht ist eine ganze Zahl ab 0.' : k > s.N ? `In der Garage stehen nur ${paare(s.N)}.` : '', text: (s, { k }) => `Zur Reparatur angemeldet: ${paare(k)}`, beste: s => s.soll2, schlecht: s => s.rat2,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('kartons'), logik: P, auswahl: P.SNEAKER,
+    ablauf: [0, 1, 2, 3, trainer, 4, 5, 6, 7, werkstatt],
+    texte: {
+      teil: s => s.sneaker.name,
+      start: { titel: 'Was steht auf der Decke?', text: 'Flohmarkt oben auf dem Parkhaus, und am Himmel ziehen Wolken auf. Such dir ein Modell aus, das du heute verkaufst. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },
+      tipp: { von: 'Von Mia', knopf: 'Bei Mia nachfragen' }, kauf: { wer: 'Statistikerin' },
+    },
+    leute: LEUTE, neu: () => ({ filter: [] }), bild: (x, W, H, m) => decke(x, W, H, m.key), kulisse: (c, W, H, t) => { deck(c, W, H); if (K.S && K.ab(4)) regen(c, W, H, t); },
+    links, rechts, male() {}, meldung, rechner() { Lager.male(); Venn.male(); }, aktionen: { ...Lager.aktionen, ...Venn.aktionen },
+    /* Dezimalzahl statt Prozent oder ein halbes Paar ist kein falscher Versuch */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : q.einheit === 'Paare' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Zahl.' : '',
+    wertText: q => q.einheit === '%' ? proz(q.soll) : zahl(q.soll) + NB + q.einheit,
+    bilanz(s) {
+      return { titel: `Nasse Kartons, ${s.sneaker.name}`, name: s.sneaker.name, knopf: 'Anderen Sneaker wählen', saetze: ['Nächstes Mal wünschen sich Trainer und Schuhmacherin vielleicht etwas anderes.'], bild: (x, W, H) => schuh(x, W / 2, H - 8, s.sneaker.key === 'retro' ? 84 : 104, s.sneaker.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>

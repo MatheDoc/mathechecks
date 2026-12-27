@@ -3,12 +3,12 @@
    Aufruf Zeitbild(F) mit den Farben des Kapitels, dazu F.gitter und F.grund. t in Monaten, senkrecht Stück pro Monat. */
 const Zeitbild = F => {
   const K = Kapitel, { zahl } = Kern, { schritt, kurve } = VeloWerkzeug(F);
-  /* o: xM, lo, hi, name (Beschriftung oben links), ny. Eine Gitterlinie je Monat; liegt 0 im Bild, ist die t-Achse hervorgehoben. */
+  /* o: xM, lo, hi, name (Beschriftung oben links), ny. Eine Gitterlinie je Monat, mit sx und sy (waagerechte Linien) andere Abstände; liegt 0 im Bild, ist die t-Achse hervorgehoben. */
   function achsen(x, W, H, o) {
-    const L = 52, R = 14, T = 24, B = 26, X = v => L + (W - L - R) * v / o.xM, Y = v => T + (H - T - B) * (1 - (v - o.lo) / (o.hi - o.lo)), sy = schritt((o.hi - o.lo) / (o.ny || 6)), strich = (a, b, c, d) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };
+    const L = 52, R = 14, T = 24, B = 26, X = v => L + (W - L - R) * v / o.xM, Y = v => T + (H - T - B) * (1 - (v - o.lo) / (o.hi - o.lo)), sy = o.sy || schritt((o.hi - o.lo) / (o.ny || 6)), strich = (a, b, c, d) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };
     x.font = '13px system-ui'; x.fillStyle = F.dim; x.strokeStyle = F.gitter; x.lineWidth = 1; x.textAlign = 'right';
     for (let v = Math.ceil(o.lo / sy - 1e-9) * sy; v <= o.hi + 1e-6; v += sy) { strich(L, Y(v), W - R, Y(v)); x.fillText(zahl(Math.round(v), 0), L - 6, Y(v) + 4); }
-    x.textAlign = 'center'; for (let v = 0; v <= o.xM + 1e-9; v++) { strich(X(v), T, X(v), H - B); if (v % 2 === 0 && X(v) < W - 66) x.fillText(zahl(v), X(v), H - 8); }
+    x.textAlign = 'center'; for (let v = 0; v <= o.xM + 1e-9; v += o.sx || 1) { strich(X(v), T, X(v), H - B); if (v % 2 === 0 && X(v) < W - 66) x.fillText(zahl(v), X(v), H - 8); }
     if (o.lo <= 0) { x.strokeStyle = F.achse; x.lineWidth = 1.6; strich(L, Y(0), W - R, Y(0)); }
     x.textAlign = 'left'; x.fillText(o.name, 5, 14); x.textAlign = 'right'; x.fillText('Monate', W - 6, H - 8); return { X, Y, L, R, T, B, o };
   }

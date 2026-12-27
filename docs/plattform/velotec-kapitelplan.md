@@ -1,6 +1,6 @@
 # Kapitelplan Velotec (Umbau auf das Kapitelmuster)
 
-Stand 2026-12-23, im Gespräch mit dem Autor entwickelt. Gilt für den Umbau von `planspiele/velotec/`; bis dahin bleibt das alte Spiel mit neun Kapiteln und 26 Quartalen online. Regeln der Kapitel: `spiele-kapitelmuster.md`. Der Autor versteht seine Bemerkungen als Hinweise, nicht als endgültige Festlegungen: Wer beim Bauen etwas Besseres findet, schlägt es vor.
+Stand 2026-12-23, im Gespräch mit dem Autor entwickelt. Galt für den Umbau von `planspiele/velotec/` (neun Kapitel, 26 Quartale); seit 2026-12-26 sind alle neun Kapitel in `planspiele/velotec-1/` und `planspiele/velotec-2/` gebaut und das alte Spiel ist ersetzt (Code in der Git-Historie, Commit `ed3a3922`). Regeln der Kapitel: `spiele-kapitelmuster.md`. Der Autor versteht seine Bemerkungen als Hinweise, nicht als endgültige Festlegungen: Wer beim Bauen etwas Besseres findet, schlägt es vor.
 
 OF = `analysis__ganzrationale-oekonomische-funktionen__NN`, EK = `analysis__ertragsgesetzliche-kostenfunktionen__NN`, PLZ = `analysis__produktlebenszyklus__NN`, MGG/MGV = `analysis__marktgleichgewicht-grundlagen__NN` bzw. `-vertiefung__NN`.
 
@@ -12,11 +12,11 @@ OF = `analysis__ganzrationale-oekonomische-funktionen__NN`, EK = `analysis__ertr
 | | | Preiskampf (im Spiel) | Stückzahl oder Stillstand | Miete oder Material teurer → Mindestpreis vor dem Umschlag | OF 04; EK 04 |
 | | Betrieb | Das Patent (im Spiel) | Preis setzen | Miete, Material oder Nachfrage ändert sich → neuer Preis, oder bleibt er? | OF 01, 04, 05 |
 | | | Eigenbau (im Spiel) | Bis zu welchem Aluminiumpreis selbst fertigen? Lauf über zwölf Wochen | ein Konkurrent unterbietet → wie weit modernisieren, oder gar nicht? | OF 06; EK 06 |
-| **2** (mit Integralrechnung ab Kapitel 2) | Fabrik | Der Hype | Sonderschicht terminieren, nur mit dem Graphen von $a'$ | Terme liegen vor → Kapazität der Linie | PLZ 01, 02, 03 |
-| | | Die letzte Auflage | Kupplungen für die ersten Monate, am Graphen geschätzt | Zulieferer steigt aus → Schlussauflage berechnen | PLZ 04, 05 |
-| | Konzern | Die Preisfrage | Katalogpreis setzen | Preisdeckel → Importmenge; liegt er über dem Gleichgewichtspreis, ist 0 richtig | MGG 03; MGV 01, 02 |
-| | | Sonderedition | Pauschale für die Händler (Konsumentenrente) | neues Modell → Edition auflegen, und zu welchem Preis? | MGV 03, 04, 05 |
-| | | Rohstoffpoker | Kunststoffpreis per Sammeleinkauf senken, oder reicht der heutige? | neuer Kunststoffpreis angekündigt → Mindestpreis für einen Jahresvertrag, dann Umschlag | MGV 06 |
+| **2** (mit Integralrechnung ab Kapitel 2) | Fabrik | Der Hype (im Spiel) | Sonderschicht terminieren, nur mit dem Graphen von $a'$ | Terme liegen vor → Kapazität der Linie | PLZ 01, 02, 03 |
+| | | Die letzte Auflage (im Spiel) | Kupplungen für die ersten Monate, am Graphen geschätzt | Zulieferer steigt aus → Schlussauflage berechnen | PLZ 04, 05 |
+| | Konzern | Die Preisfrage (im Spiel) | Katalogpreis setzen | Preisdeckel → Importmenge; liegt er über dem Gleichgewichtspreis, ist 0 richtig | MGG 03; MGV 01, 02 |
+| | | Sonderedition (im Spiel) | Pauschale für die Händler (Konsumentenrente) | neues Modell → Edition auflegen, und zu welchem Preis? | MGV 03, 04, 05 |
+| | | Rohstoffpoker (im Spiel) | Kunststoffpreis per Sammeleinkauf senken, oder reicht der heutige? | neuer Kunststoffpreis angekündigt → Mindestpreis für einen Jahresvertrag, dann Umschlag | MGV 06 |
 
 Gewinnmaximale Menge: abgelesen im Lehrjahr, berechnet im Preiskampf. Gewinnmaximaler Preis: beide Entscheidungen im Patent. Beides hält der Autor für unverzichtbar.
 
@@ -57,8 +57,8 @@ Sie sollen vorkommen (Autor). Ein Integralwerkzeug und ein numerischer Gleichung
 1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`planspiele/velotec-1/patent/`), vom Autor gesichtet. Gemeinsame Teile mit dem Preiskampf liegen in `planspiele/velotec-gemeinsam/`.
 2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`: gebaut am 2026-12-23 mit Preiskampf und Patent (`planspiele/velotec-1/`), vom Autor gesichtet.
 3. Grafik: gebaut am 2026-12-23 (Stil „Abendlicht“, `planspiele/velotec-1/README.md`), Sichtung offen. Für Spiel 2 wünschte sich der Autor etwas Spektakuläreres, an dem man das Wachstum der Firma sieht: Startseite, Kulissen, Helme und Kartenbilder gebaut am 2026-12-23 (Stil „Blaue Stunde“, `planspiele/velotec-2/README.md`), vom Autor am selben Tag gesichtet: „sieht ganz ordentlich aus“.
-4. Lehrjahr: gebaut am 2026-12-23 (`planspiele/velotec-1/lehrjahr/`), gesichtet und überarbeitet am 2026-12-24 (Blatt mit Grenzerlös und Grenzkosten ergänzt, das beim Neubau gefehlt hatte). Eigenbau: gebaut am 2026-12-24 (`planspiele/velotec-1/eigenbau/`), Sichtung offen. Damit ist Spiel 1 vollständig.
-5. Spiel 2: Der Hype gebaut am 2026-12-25 (`planspiele/velotec-2/ansturm/`), Konzept vom Autor freigegeben, Sichtung offen. Als Nächstes Die letzte Auflage.
+4. Lehrjahr: gebaut am 2026-12-23 (`planspiele/velotec-1/lehrjahr/`), gesichtet und überarbeitet am 2026-12-24 (Blatt mit Grenzerlös und Grenzkosten ergänzt, das beim Neubau gefehlt hatte). Eigenbau: gebaut am 2026-12-24 (`planspiele/velotec-1/eigenbau/`), gesichtet und überarbeitet am 2026-12-25. Damit ist Spiel 1 vollständig.
+5. Spiel 2: Der Hype gebaut am 2026-12-25 (`planspiele/velotec-2/ansturm/`), Konzept vom Autor freigegeben, Sichtung offen. Die letzte Auflage gebaut am 2026-12-26 (`planspiele/velotec-2/auflage/`), Sichtung offen. Die Preisfrage gebaut am selben Tag (`planspiele/velotec-2/preisfrage/`), Sichtung offen. Sonderedition gebaut am selben Tag (`planspiele/velotec-2/sonderedition/`), Sichtung offen. Rohstoffpoker gebaut am selben Tag (`planspiele/velotec-2/rohstoffpoker/`), Sichtung offen. Damit ist Spiel 2 vollständig.
 
 ## Offen
 

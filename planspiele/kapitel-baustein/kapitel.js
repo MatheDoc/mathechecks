@@ -103,7 +103,7 @@ const Kapitel = (() => {
     const f = el('r-t'); f.focus(); f.select(); S.frisch = v;
   }
   function setzeWert(b) {
-    const v = +b.dataset.v, f = el(S.letzt) || el('r-t'); if (!f) return;
+    const v = +b.dataset.v, z = el(S.letzt), eigen = b.closest('.werk'), f = z && !(eigen && eigen.contains(z)) ? z : el('r-t'); if (!f) return;   /* nie in das Werkzeug, das es gerade berechnet hat */
     if (!/^r-/.test(f.id)) return setzeFeld(f, alsText(v, 2)); if (f.id === 'r-x') return setzeFeld(f, alsText(v, 10));
     const a = f.selectionStart, t = imTerm(v); setzeFeld(f, f.value.slice(0, a) + t + f.value.slice(f.selectionEnd), a + t.length);
   }

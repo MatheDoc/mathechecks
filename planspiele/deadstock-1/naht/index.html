@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadstock: Die krumme Naht</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../deadstock-gemeinsam/deadstock.css">
+<style>
+  /* Vier-Felder-Tafel im Bericht (Naht.berichtListe): Spans, weil sie in einem Absatz steht */
+  .vft { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; margin-top: 8px; font-size: 14.5px; } .vft span { padding: 1px 6px; text-align: right; border-top: 1px solid var(--border); color: var(--text); font-weight: 650; }
+  .vft span:nth-child(-n+4) { border-top: 0; } .vft span:nth-child(-n+4), .vft span:nth-child(4n+1) { font-weight: 600; color: var(--dim); font-size: 13px; } .vft span:nth-child(4n+1) { text-align: left; padding-left: 0; }
+  .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.75fr); } .bericht .treffer { color: var(--akzent); }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../deadstock-gemeinsam/ware.js"></script>
+<script src="../../deadstock-gemeinsam/blatt.js"></script>
+<script src="../../deadstock-gemeinsam/bilder.js"></script>
+<script src="../../deadstock-gemeinsam/bilder-pruefzentrum.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Naht, { zahl, eur, ganz, NB, GROSS } = Kern, { paare } = Ware, { pz } = P, { set, anteil, wirr } = K, { FARBEN, LEUTE, schuh, schuhchen, labortisch, kassentisch, ersatz, zentrum, vitrine } = DeadBilder;
+  const F = { ...K.farben(), ...FARBEN }, weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); };
+
+  /* ================= Links Lieferung, Labor und nach dem Anruf die Liste, im zweiten Teil die Lieferung an die Liga; rechts Blatt und Taschenrechner.
+     Neues steht erst links, wenn die Meldung dazu gelesen ist. ================= */
+  const da = i => K.ab(i + 1) || (K.ab(i) && K.S.gelesen.includes(i)), teil2 = () => da(5), hell = t => `<b class="hell">${t}</b>`, block = (h, t) => `<div class="panel eng"><h3>${h}</h3>${t.map(x => `<p style="margin-top:4px">${x}</p>`).join('')}</div>`;
+  function links(s) {
+    const zwei = teil2(), name = s.paar.name, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    if (!zwei) return block('Lieferung und Labor', [`${hell(paare(s.N))} ${name}. Laut Stichproben sind ${hell(pz(s.f))} davon gefälscht.`, `Die Prüfung im Labor kostet ${hell(eur(s.c) + ' je Paar')} und erkennt jede Fälschung.`, `Jede verkaufte Fälschung kostet dich ${hell(eur(s.S))}: Geld zurück, Porto, Ärger.`])
+      + (da(2) ? block('Die Liste', [`Darauf stehen alle Paare mit krummer Naht unter der Sohle: ${hell(zahl(s.drauf))} von ${zahl(s.N)}.`, `Von den Fälschungen, die das Labor früher aufgeschnitten hat, hatten ${hell(pz(s.q))} eine krumme Naht.`, `Nachsehen geht nicht: Dafür müsste die Sohle ab, und das Paar wäre kaputt.`]) : '') + notiz;
+    return block('Lieferung an die Liga', [`${hell(paare(s.M))} ${name} aus derselben Quelle, wieder ${hell(pz(s.f))} gefälscht. Alle gehen ins Labor. Der Ersatz muss bestellt werden, bevor das Labor fertig ist.`])
+      + block('Aus den Stichproben', [`${hell('Übergröße')} haben ${hell(pz(s.u))} aller Paare. Bei den echten Paaren sind es ${hell(pz(s.e))}.`, `${hell('Ersatzsenkel:')} ${hell(pz(s.f * s.se))} aller Paare sind gefälscht und ohne Ersatzsenkel. Sie fehlen bei echten und gefälschten Paaren gleich oft.`, `${hell('Krumme Naht')} haben ${hell(pz(s.k))} aller Paare. Bei den Fälschungen sind es ${hell(pz(s.q))}.`]) + notiz;
+  }
+  /* im zweiten Teil andere Kennungen, damit das Blatt leer beginnt */
+  const [bF, bK, bU, bS] = ['F', 'K', 'Ü', 'S'].map(Blatt.paar), M = { K: [bK, 'K: krumme Naht'], U: [bU, 'Ü: Übergröße'], S: [bS, 'S: Ersatzsenkel fehlen'] };
+  const tafel = m => ({ name: 'Vier-Felder-Tafel', spalten: bF, zeilen: M[m][0], hinweis: `F: gefälscht, ${M[m][1]}. Mit Anteilen oder Anzahlen. Ergänzt werden nur Summen, teilen musst du selbst.` });
+  const baum = m => ({ name: 'Baum', aeste: Blatt.zwei(bF, M[m][0]), summen: M[m][0], hinweis: `F: gefälscht, ${M[m][1]}. Ergänzt werden Gegenwahrscheinlichkeiten, Produkte und Summen. Teilen musst du selbst.` });
+  /* Das Blatt merkt sich den Aufbau eines Baums am Objekt, deshalb jede Form nur einmal anlegen */
+  const formen = Object.fromEntries(Object.keys(M).map(m => [m, { tafel: tafel(m), baum: baum(m) }]));
+  const rechts = () => (teil2() ? Blatt.karte({ tafel2: m => formen[m].tafel, baum2: m => formen[m].baum }, { K: 'Naht', U: 'Übergröße', S: 'Senkel' }) : Blatt.karte({ tafel: formen.K.tafel, baum: formen.K.baum })) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 0,3*0,2')}</div>`;
+
+  const meldung = (was, s) => was === 2 ? ['fremder', `Ich habe die Schuhe verpackt. Bei manchen ist die Naht unter der Sohle krumm, und ich habe mir diese Paare notiert. Die Liste könnt ihr kaufen.`]
+    : was === 'liste' ? ['fremder', `Ihr prüft nur noch die ${paare(s.drauf)} auf der Liste und spart ${zahl(s.rest)}-mal das Labor. Das sind ${eur(s.vorschlag)}. So viel ist sie wert!`]
+    : was === 5 ? ['liga', `Wir nehmen ${paare(s.M)}. Jedes ist schon einer Person in ihrer Größe zugeteilt. Ist eins gefälscht, brauchen wir Ersatz in derselben Größe!`]
+    : was === 'uebergroesse' ? ['nord', `${pz(s.u)} aller Paare haben Übergröße, also auch ${pz(s.u)} eurer ${zahl(s.mf)}${NB}Fälschungen. Ich schicke euch ${zahl(s.rat)}.`] : null;
+
+  /* ================= Bausteine der Läufe ================= */
+  const text = (x, t, X, Y, f = F.text, font = '14px system-ui', a = 'left') => { x.textAlign = a; x.textBaseline = 'alphabetic'; x.fillStyle = f; x.font = font; x.fillText(t, X, Y); };
+  const FETT = '600 15px system-ui', ZAHL = '700 19px Consolas, monospace', feld = (x, X, Y, b, h) => { x.fillStyle = 'rgba(255,255,255,.05)'; x.beginPath(); x.roundRect(X, Y, b, h, 8); x.fill(); };
+  /* Größe, bei der n Zeichen in b × h passen; dx und dy: Platz je Zeichen als Vielfaches der Größe */
+  const groesse = (n, b, h, hoechst, dx = 1.15, dy = .8) => { let g = hoechst; while (g > 3 && Math.floor(b / (g * dx)) * Math.floor(h / (g * dy)) < n) g -= .25; return g; };
+  const stelle = (i, X, Y, b, g, dx = 1.15, dy = .8) => { const s = Math.floor(b / (g * dx)); return [X + (i % s) * g * dx, Y - Math.floor(i / s) * g * dy]; };
+  /* welche k von n Paaren die gefälschten sind, gleichmäßig verstreut und in jedem Bild dieselben */
+  const verstreut = (n, k, salz) => new Set(Array.from({ length: n }, (_, i) => i).sort((a, b) => wirr(a * 7 + salz) - wirr(b * 7 + salz)).slice(0, k));
+
+  /* ================= Lauf 1: Paare von der Liste ins Labor, die anderen in den Verkauf. Dort tauchen die übersehenen Fälschungen auf, daneben wachsen die Kosten mit und ohne Liste. ================= */
+  function laufListe(s, e) {
+    const { drauf, rest, durch, treffer, alle, c, S, mit } = s, gesamt = mit + e.p, max = Math.max(alle, gesamt), d = Math.round(gesamt - alle), y = 192, h = 136, L = { X: 118, b: 168 }, V = { X: 408, b: 356 };
+    const gl = Math.min(groesse(drauf, L.b, h, 24), 24), gv = groesse(rest, V.b, h, 24), g = Math.min(gl, gv), rotL = verstreut(drauf, treffer, 3), rotV = verstreut(rest, durch, 11);
+    return { zaehler: ['Im Labor', 'Ungeprüft verkauft', 'Übersehene Fälschungen', 'Mit Liste im Vergleich'], warten: 'Die Paare von der Liste gehen ins Labor, die anderen in den Verkauf.', hoehe: 216, dauer: 6, titel: 'Die Lieferung', bericht: P.berichtListe(s, e), male(u, x, W, H) {
+      const p = anteil(u, .02, .42), o = anteil(u, .46, .68), a = weich(u, .72, .94), nL = Math.round(drauf * p), nV = Math.round(rest * p), aus = u >= 1; x.clearRect(0, 0, W, H);
+      labortisch(x, 2, y + 8, 104, s.paar.key, .75 + .25 * Math.sin(u * 60)); kassentisch(x, 306, y + 8, 88);
+      [[L, 'Von der Liste: Labor', drauf, nL, rotL], [V, 'Nicht auf der Liste: Verkauf', rest, nV, rotV]].forEach(([Q, name, von, n, rot], j) => {
+        feld(x, Q.X - 6, 34, Q.b + 12, y - 26); text(x, name, Q.X - 4, 22, F.text, FETT); text(x, zahl(n), Q.X + Q.b + 4, 23, F.text, ZAHL, 'right');
+        const auf = Math.round(von * o); for (let i = 0; i < n; i++) { const [X, Y] = stelle(i, Q.X, y, Q.b, g), zeigt = i < auf; schuhchen(x, X, Y, g, zeigt && rot.has(i) ? F.falsch : zeigt && !j ? F.echt : '#bfaedb'); }
+      });
+      if (o >= 1) { x.fillStyle = F.falsch; x.beginPath(); x.roundRect(L.X - 6, y + 12, 9, 9, 2); x.fill(); text(x, 'gefälscht', L.X + 8, y + 21, F.dim, '13px system-ui'); }
+      /* Kosten */
+      const bx = 800, bw = W - bx - 10, balken = (Y, teile) => { x.fillStyle = 'rgba(255,255,255,.06)'; x.beginPath(); x.roundRect(bx, Y, bw, 32, 6); x.fill(); let X = bx; teile.forEach(([v, f]) => { const b = bw * v / max * a; x.fillStyle = f; x.fillRect(X, Y, b, 32); X += b; }); };
+      if (a) {
+        text(x, `Ohne Liste, alle ins Labor: ${eur(alle)}`, bx, 24, F.text, FETT); balken(34, [[alle, F.uv]]); text(x, `Mit Liste: ${eur(gesamt)}`, bx, 96, F.text, FETT); balken(106, [[drauf * c, F.uv], [durch * S, F.falsch], [e.p, F.akzent]]);
+        let X = bx; [['Labor', F.uv], ['Schaden durch Fälschungen', F.falsch], ['dein Preis', F.akzent]].forEach(([t, f]) => { x.fillStyle = f; x.beginPath(); x.roundRect(X, 148, 11, 11, 2); x.fill(); text(x, t, X + 16, 158, F.dim, '13px system-ui'); X += 34 + x.measureText(t).width; });
+      }
+      if (aus) { const X = bx + bw * alle / max; x.strokeStyle = F.text; x.setLineDash([5, 4]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(X, 30); x.lineTo(X, 70); x.moveTo(X, 102); x.lineTo(X, 142); x.stroke(); x.setLineDash([]);
+        text(x, !s.wert ? e.stufe === 'gut' ? 'Die Liste landet im Müll. Alle Paare gehen ins Labor.' : `Mit Liste zahlst du ${eur(d)} mehr.` : d === 0 ? 'Beides kostet gleich viel.' : d > 0 ? `Mit Liste zahlst du ${eur(d)} mehr.` : `Die Liste wäre noch ${eur(-d)} mehr wert.`, bx, 198, e.stufe === 'gut' ? F.gain : F.text, '600 16px system-ui'); }
+      set('z1', paare(nL)); set('z2', paare(nV)); set('z3', o ? zahl(Math.round(durch * o)) : '…'); set('z4', aus ? d === 0 ? 'gleich teuer' : `${eur(Math.abs(d))} ${d > 0 ? 'teurer' : 'billiger'}` : '…', aus && s.wert ? e.stufe === 'gut' ? 'gain' : e.stufe === 'daneben' ? 'loss' : '' : '');
+    } };
+  }
+
+  /* ================= Lauf 2: Das Labor sortiert die Fälschungen aus, sie stapeln sich nach Größe. Dann kommt der bestellte Ersatz: Karton für Karton auf die Plätze, übrig oder zu wenig. ================= */
+  function laufGroesse(s, e) {
+    const { M: alle, mf, soll } = s, klein = mf - soll, { n, d } = e, plaetze = Math.max(soll, n), y = 214, h = 172, A = { X: 206, b: 270 }, B = { X: 510, b: 270 }, C = { X: 814 }, g = groesse(Math.max(klein, soll), 270, h, 28);
+    return { zaehler: ['Geprüft', 'Fälschungen', 'davon in Übergröße', 'Dein Ersatz'], warten: 'Das Labor prüft alle Paare. Welche Fälschungen haben Übergröße?', hoehe: 230, dauer: 6, titel: 'Die Prüfung', bericht: P.berichtGroesse(s, e), male(u, x, W, H) {
+      const p = anteil(u, .02, .56), o = anteil(u, .62, .96), nA = Math.round(klein * p), nB = Math.round(soll * p), aus = u >= 1; x.clearRect(0, 0, W, H); C.b = W - C.X - 10;
+      labortisch(x, 4, y, 176, s.paar.key, .75 + .25 * Math.sin(u * 60));
+      [[A, 'Gefälscht, andere Größe', nA, '#d98a98'], [B, 'Gefälscht, Übergröße', nB, F.falsch]].forEach(([Q, name, k, f]) => { feld(x, Q.X - 7, 34, Q.b + 14, y - 26); text(x, name, Q.X - 4, 22, F.text, FETT); text(x, zahl(k), Q.X + Q.b + 4, 23, f, ZAHL, 'right'); for (let i = 0; i < k; i++) schuhchen(x, ...stelle(i, Q.X, y, Q.b, g), g, f); });
+      feld(x, C.X - 7, 34, C.b + 14, y - 26); text(x, 'Ersatz in Übergröße', C.X - 4, 22, F.text, FETT); const gc = groesse(plaetze, C.b, h - 4, 54, 1.16, .8), kommt = Math.round(n * o);
+      for (let i = 0; i < plaetze; i++) { const [X, Y] = stelle(i, C.X, y, C.b, gc, 1.16, .8); if (i < kommt) ersatz(x, X, Y, gc, i < soll ? 'da' : 'übrig'); else if (aus && i < soll) ersatz(x, X, Y, gc, 'fehlt'); }
+      if (o) text(x, !aus ? zahl(kommt) : d === 0 ? 'passt genau' : `${zahl(Math.abs(d))} ${d > 0 ? 'übrig' : d === -1 ? 'fehlt' : 'fehlen'}`, C.X + C.b + 4, 23, !aus ? F.text : d === 0 ? F.gain : d > 0 ? F.orange : F.falsch, aus ? '700 16px system-ui' : ZAHL, 'right');
+      set('z1', paare(Math.round(alle * p))); set('z2', zahl(nA + nB)); set('z3', zahl(nB)); set('z4', o ? paare(kommt) : '…', aus ? e.stufe === 'gut' ? 'gain' : e.stufe === 'daneben' ? 'loss' : '' : '');
+    } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const liste = {
+    id: 'liste', werte: (s, [p]) => P.werteListe(s, p), lauf: laufListe,
+    stelle: () => ({ rede: ['labor', 'Mit der Liste würden wir nur noch die Paare prüfen, die darauf stehen. Alle anderen verkaufst du ungeprüft. Ohne Liste prüfen wir weiter alle.'],
+      auftrag: 'Wie viel ist dir die Liste höchstens wert?', ziel: 'Ziel: der höchste Preis, bei dem dich die Lieferung mit Liste nicht mehr kostet als ohne. Nützt sie dir nichts, trage 0 ein.', einheit: '€', knopf: 'Preis festlegen', leer: 'Trage einen Betrag ein.' }),
+    pruefe: (s, [p]) => p < 0 ? 'Trage einen Betrag ab 0 ein.' : p > s.alle ? 'So viel kostet nicht einmal das Labor für alle Paare.' : '',
+    text: (s, { p }) => `Liste: höchstens ${eur(p)}`, beste: s => s.wert, schlecht: s => s.vorschlag,
+  };
+  const uebergroesse = {
+    id: 'uebergroesse', werte: (s, [n]) => P.werteGroesse(s, n), lauf: laufGroesse,
+    stelle: () => ({ rede: ['lager', 'Für die anderen Größen habe ich genug Ersatz im Lager. Nur Übergrößen muss ich bestellen, und zwar heute. Welche Paare gefälscht sind, erfahren wir erst später aus dem Labor.'],
+      auftrag: 'Wie viele Ersatzpaare in Übergröße bestellst du?', ziel: 'Ziel: genau so viele, wie du brauchst. Sind es zu wenige, stehen Leute ohne Schuhe da. Sind es zu viele, bleibst du auf Riesenschuhen sitzen.', einheit: 'Paare', knopf: 'Bestellen' }),
+    pruefe: (s, [n]) => !ganz(n) ? 'Gesucht ist eine ganze Zahl ab 0.' : n > s.mf ? 'So viele Fälschungen gibt es gar nicht.' : '',
+    text: (s, { n }) => `Ersatz in Übergröße: ${paare(n)}`, beste: s => s.soll, schlecht: s => s.groesse === 'mehr' ? s.rat : s.mf,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('naht'), logik: P, auswahl: P.SNEAKER,
+    ablauf: [0, 1, 2, 3, 4, liste, 5, 6, 7, 8, uebergroesse],
+    texte: {
+      teil: s => s.paar.name,
+      start: { titel: 'Was wird geprüft?', text: 'Seit dem Ärger mit dem Kaufhaus geht jedes Paar ins Labor. Das ist sicher, aber teuer. Such dir einen Sneaker aus. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },
+      tipp: { von: 'Vom Prüftisch', knopf: 'Am Prüftisch nachfragen' }, kauf: { wer: 'Statistikerin' },
+    },
+    leute: LEUTE, neu: () => ({ blatt: 'tafel', merkmal: 'K' }), bild: (x, W, H, m) => vitrine(x, W, H, m.key), kulisse: zentrum, links, rechts, male() {}, rechner: Blatt.rechner, aktionen: Blatt.aktionen, meldung,
+    /* Dezimalzahl statt Prozent oder ein halbes Paar ist kein falscher Versuch */
+    pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : q.einheit === 'Paare' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Zahl.' : '',
+    wertText: q => q.einheit === '%' ? zahl(q.soll, ganz(q.soll) ? 0 : 1) + NB + '%' : zahl(q.soll) + NB + (q.feld || (q.soll === 1 ? 'Paar' : q.einheit)),
+    bilanz(s) {
+      const [a, b] = P.SNEAKER.filter(m => m !== s.paar);
+      return { titel: `Die krumme Naht, ${s.paar.name}`, name: s.paar.name, knopf: 'Anderen Sneaker wählen', saetze: [`Mit ${a.name} oder ${b.name} sieht es anders aus: Mal spart die Liste Geld, mal nicht. Und auch der Großhändler liegt nicht immer falsch.`], bild: (x, W, H) => schuh(x, W / 2, H - 8, 84, s.paar.key) };
+    },
+  });
+})();
+</script>
+</body>
+</html>
