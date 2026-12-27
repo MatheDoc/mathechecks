@@ -1,0 +1,16 @@
+---
+layout: shell
+---
+{%- comment -%}
+  Infoseiten (Konzept, Über mich, Impressum, Datenschutz): Seitenkopf aus title und optional einleitung,
+  der Text darunter auf einer weißen Karte. Gestaltung: assets/css/info-pages.css.
+{%- endcomment -%}
+<div class="seite info">
+    <header class="seitenkopf">
+        <h1>{{ page.title }}</h1>
+        {% if page.einleitung %}<p>{{ page.einleitung }}</p>{% endif %}
+    </header>
+    <div class="info-text">
+{{ content }}
+    </div>
+</div>

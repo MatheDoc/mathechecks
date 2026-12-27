@@ -10,20 +10,19 @@ import {
 } from "../state/check-state-store.js?v=20261221-blatt";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261221-blatt";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261223-tabellen";
-import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261223-komma";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261227-umbau";
+import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261227-umbau";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
-import { createCheckMetaRowNode, formatCheckNumber, updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
-import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261223-tabellen";
-import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
-import { vennKontext } from "../visuals/venn.js?v=20261223-tabellen";
+import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
+import { initCheckStage } from "./ui/check-stage.js?v=20261227-umbau";
+import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261227-umbau";
+import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261227-umbau";
+import { vennKontext } from "../visuals/venn.js?v=20261227-umbau";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
-import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261221-blatt";
-import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261221-blatt";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261225-behauptung";
+import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261227-umbau";
+import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-umbau";
 
 const TR_BEISPIEL_CACHE = new Map();
 
@@ -1033,38 +1032,21 @@ Wenn keine Fragen mehr gestellt werden oder du denkst, dass der Lernende dazu be
 `;
 }
 
-function createTrainingCardHeader(check, titleText = check.Schlagwort || check["Ich kann"] || `Check ${check.Nummer}`) {
+// Kopf der Aufgabenkarte: links die Aufgabenwahl, rechts die Quote; den Check nennt der Modulkopf.
+function createTrainingCardHeader() {
   const header = document.createElement("div");
   header.className = "check-card__header";
-
-  const headerLeft = createCheckMetaRowNode(
-    {
-      numberText: formatCheckNumber(check?.Nummer),
-      titleText,
-      prefix: "Aufgabe",
-      tone: "training",
-      rowClass: "check-card__header-left",
-      titleTag: "span",
-    }
-  );
-
-  const headerRight = document.createElement("div");
-  headerRight.className = "check-card__header-actions";
-
-  // Trainingsquote-Badge (wird asynchron befüllt)
+  const actions = document.createElement("div");
+  actions.className = "check-card__header-actions";
+  // Trainingsquote (wird asynchron befüllt)
   const rateBadge = document.createElement("span");
   rateBadge.className = "check-card__rate-badge";
   rateBadge.dataset.rateName = "Trainingsquote";
-  headerRight.appendChild(rateBadge);
+  actions.appendChild(rateBadge);
   updateRateBadge(rateBadge, null);
-
-  // Tipps, Beispiel und KI stehen in der Werkzeugleiste (ui/tool-panel.js), die Aufgabenwahl am Abzeichen „#n“.
-  header.appendChild(headerLeft);
-  header.appendChild(headerRight);
-  return { header, rateBadge };
+  header.appendChild(actions);
+  return header;
 }
-
-
 
 function createTaskCardNode(
   check,
@@ -1077,11 +1059,10 @@ function createTaskCardNode(
   totalTasks = 0,
   onSelectTask = null
 ) {
-  const titel = check.Schlagwort || check["Ich kann"] || `Check ${check.Nummer}`;
   const card = document.createElement("article");
   card.className = "check-card check-card--training";
 
-  const { header, rateBadge } = createTrainingCardHeader(check, titel);
+  const header = createTrainingCardHeader();
   card.appendChild(header);
 
   const body = document.createElement("div");
@@ -1113,49 +1094,28 @@ function createTaskCardNode(
   });
 
   runtimeTaskNode = renderRuntimeTask(effectiveAufgabe, {
-    index: 0,
     showSolution: false,
-    showTaskHeading: false,
     containerClass: "check-card__runtime-task",
     interaction: {
-      enableReload: true,
       enableSolutionToggle: true,
-      enableScriptInfoLink: false,
       statePersistenceKey: taskUiStateKey,
       readPersistedState,
-      onReload: onReloadTask,
     },
   });
   body.appendChild(runtimeTaskNode);
 
-  const runtimeToolbar = runtimeTaskNode.querySelector(".task-toolbar");
-  const runtimeActionButtons = runtimeTaskNode.querySelectorAll(".task-toolbar__actions .task-toolbar-btn");
-  const runtimeReloadBtn = Array.from(runtimeActionButtons).find((button) => {
-    const label = `${button.getAttribute("aria-label") || ""} ${button.title || ""}`.toLowerCase();
-    return label.includes("neue aufgabe");
-  });
-
-  // Aufgabenwahl im Kartenkopf: „#n“ öffnet „Zufällige Aufgabe“ und das Nummernraster
   if (typeof onSelectTask === "function" && totalTasks > 1) {
-    const chooser = createCardTaskChooser({
+    header.prepend(createAufgabenwahl({
       total: totalTasks,
       current: taskIndex,
       onSelect: onSelectTask,
-      onRandom: runtimeReloadBtn ? () => runtimeReloadBtn.click() : null,
-    });
-    rateBadge.before(chooser.element);
-  }
-
-  if (runtimeToolbar) {
-    runtimeToolbar.remove();
+      onRandom: onReloadTask,
+    }).element);
   }
 
   // Prüfzeile als Kartenfuß: bleibt fest stehen, während der Kartenkörper scrollt (wie im Warm-Up)
-  const runtimeActions = runtimeTaskNode.querySelector(".task-actions");
-  if (runtimeActions) {
-    runtimeActions.classList.add("check-card__fuss");
-    card.appendChild(runtimeActions);
-  }
+  const fuss = runtimeTaskNode.querySelector(":scope > .check-card__fuss");
+  if (fuss) card.appendChild(fuss);
 
   return card;
 }
@@ -1371,26 +1331,9 @@ function renderInfoFallback(root, text) {
 function bindShell(root) {
   return {
     taskHost: root.querySelector("#training-task"),
-    jumpNav: document.getElementById("training-jump-nav"),
   };
 }
 
-
-function renderTrainingJumpNav(navNode, checks, activeCheckId = "") {
-  if (!navNode) return;
-
-  navNode.innerHTML = checks
-    .map((check) => {
-      const checkId = getCheckId(check);
-      const label = `${check.Nummer}. ${check.Schlagwort || "Check"}`;
-      const href = `#${getTrainingCheckAnchorId(check)}`;
-      const activeClass = checkId === activeCheckId ? " active" : "";
-      return `<a class="check-jump-tab${activeClass}" href="${href}" data-check-id="${checkId}">${label}</a>`;
-    })
-    .join("");
-
-  enhanceCheckJumpNav(navNode);
-}
 
 function setTaskMessage(taskHost, message, isError = false) {
   if (!taskHost) return;
@@ -1474,7 +1417,6 @@ export async function initTrainingModule({
       state.selectedCheckId = activeCheckId;
       persist();
     }
-    renderTrainingJumpNav(shell.jumpNav, checks, activeCheckId);
 
     const cards = await Promise.all(
       checks.map(async (check) => {
@@ -1532,7 +1474,6 @@ export async function initTrainingModule({
 
     initCheckStage({
       root: shell.taskHost,
-      navNode: shell.jumpNav,
       sections: shell.taskHost.querySelectorAll(".check-viewport-item[data-check-id]"),
       checks,
       preferredCheckId: preferredId,

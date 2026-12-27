@@ -1,49 +1,58 @@
-/* ════════════════════════════════════════════════════════════
-   Video – Erklärvideo pro Check im Hochformat (Präfix vid-)
-   Nur über page_css eingebunden: lernbereiche/<gebiet>/<lb>/video.md
-   Abspieler: assets/js/modules/video.js, Einbindung: videos/README.md
-   ════════════════════════════════════════════════════════════ */
+/* ═══ Video (modules/video.js) ═══
+   Erklärvideo im Hochformat, mittig in der Karte. Im Kopf rechts „Auf YouTube“, kein Kartenfuß. Eingebunden über page_css (lernbereiche/<gebiet>/<lb>/video.md).
+   Vorschaubild, Datenschutz und Abspielen: videos/README.md */
 
-.vid-root {
-    /* Allgemeiner Akzent (keine Modulfarben mehr) */
-    --vid-accent: var(--accent);
-    --vid-accent-rgb: 124, 106, 255;
+.check-card--video {
     /* Hintergrund der Videos (videos/mcvideo/theme.py), in beiden Farbschemata gleich */
-    --vid-screen-bg: #0f0f14;
-    --vid-on-screen: #f2f2f5;
-    color: var(--text-body);
+    --video-grund: #0f0f14;
+    --video-schrift: #f2f2f5;
 }
 
-.vid-body.check-card__body {
-    display: grid;
-    gap: 14px;
-    justify-items: center;
-}
-
-/* In fester Bühne (.check-stage): so hoch wie der Kartenkörper */
-.check-stage .vid-body.check-card__body {
-    overflow: hidden;
+.check-card--video > .check-card__body {
     display: flex;
     justify-content: center;
-    align-items: stretch;
+    overflow: hidden;
 }
 
-.check-stage .vid-frame {
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-}
-
-/* ─── Video im Hochformat ─────────────────────────────────── */
+/* ─── Rahmen ──────────────────────────────────────────────── */
 
 .vid-frame {
     position: relative;
-    aspect-ratio: 9 / 16;
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--vid-screen-bg);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07);
     isolation: isolate;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--video-grund);
+}
+
+/* Leiste oben (Handy, halber Bildschirm): so hoch, dass das ganze Video ohne Scrollen zu sehen ist */
+html.leiste-oben .vid-frame {
+    height: clamp(440px, 100dvh - 345px, 720px);
+}
+
+.vid-extern {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-right: -8px;
+    padding: 0 8px;
+    border-radius: var(--knopf-radius);
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.vid-extern:focus-visible {
+    outline: 3px solid var(--accent);
+}
+
+@media (hover: hover) {
+    .vid-extern:hover {
+        background: var(--accent-soft);
+    }
 }
 
 .vid-player,
@@ -55,30 +64,33 @@
     border: 0;
 }
 
-/* ─── Vorschaubild mit Play-Knopf ─────────────────────────── */
+/* ─── Vorschaubild mit Abspielknopf ───────────────────────── */
 
 .vid-poster {
     position: absolute;
     inset: 0;
     z-index: 2;
-    display: block;
     width: 100%;
     height: 100%;
     padding: 0;
     border: 0;
-    background: var(--vid-screen-bg);
-    color: var(--vid-on-screen);
+    background: var(--video-grund);
+    color: var(--video-schrift);
     font: inherit;
     cursor: pointer;
-    transition: opacity 260ms ease, visibility 0s linear 0s;
 }
 
-.vid-poster::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .35));
-    pointer-events: none;
+.vid-poster:disabled {
+    cursor: progress;
+}
+
+.vid-frame.is-active .vid-poster {
+    display: none;
+}
+
+.vid-poster:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
 }
 
 .vid-poster__img {
@@ -87,50 +99,54 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 400ms ease, filter 260ms ease;
 }
 
-.vid-poster:hover .vid-poster__img {
-    transform: scale(1.02);
-    filter: brightness(.9);
-}
-
+/* Untere Bildhälfte: Im Vorschaubild ist dort Platz (Bild und Frage stehen oben) */
 .vid-poster__play {
     position: absolute;
+    top: 74%;
     left: 50%;
-    /* untere Bildhälfte: Im Vorschaubild steht dort nichts (Bild und Frage oben) */
-    top: 72%;
-    z-index: 1;
     display: grid;
     place-items: center;
-    width: 78px;
-    height: 78px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, .3);
-    background: rgba(255, 255, 255, .14);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 14px 40px rgba(var(--vid-accent-rgb), .45), inset 0 1px 0 rgba(255, 255, 255, .25);
-    transform: translate(-50%, -50%);
-    transition: transform 200ms ease, background 200ms ease;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #fff;
+    color: #4b43c4;
+    translate: -50% -50%;
 }
 
 .vid-poster__play svg {
-    width: 32px;
-    height: 32px;
-    margin-left: 1px;
-    fill: #fff;
+    width: 36px;
+    height: 36px;
+    fill: currentColor;
 }
 
-.vid-poster:hover .vid-poster__play,
-.vid-poster:focus-visible .vid-poster__play {
-    background: rgba(var(--vid-accent-rgb), .75);
-    transform: translate(-50%, -50%) scale(1.07);
+@media (hover: hover) {
+    .vid-poster:not(:disabled):hover .vid-poster__play {
+        background: #e4e3fb;
+    }
 }
 
-.vid-poster:focus-visible {
-    outline: 3px solid rgba(var(--vid-accent-rgb), .8);
-    outline-offset: -3px;
+/* Laden: Der Knopf wird zum Ladekreis */
+.vid-frame.is-loading .vid-poster__play svg {
+    display: none;
+}
+
+.vid-frame.is-loading .vid-poster__play::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    border: 4px solid #d5d3f3;
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: vid-drehen 800ms linear infinite;
+}
+
+@keyframes vid-drehen {
+    to {
+        rotate: 360deg;
+    }
 }
 
 /* Ohne Vorschaubild: Kompetenz als Titelbild */
@@ -141,209 +157,45 @@
 .vid-poster--text .vid-poster__text {
     position: absolute;
     inset: 16% 10% auto;
-    display: grid;
-    gap: 10px;
-    text-align: center;
-}
-
-.vid-poster--text {
-    background:
-        radial-gradient(80% 45% at 50% 30%, rgba(var(--vid-accent-rgb), .3), transparent 70%),
-        var(--vid-screen-bg);
-}
-
-.vid-poster__kicker {
-    color: rgba(var(--vid-accent-rgb), 1);
-    font-size: .74rem;
-    font-weight: 800;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-}
-
-.vid-poster__kompetenz {
+    display: block;
     font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.35;
+    font-weight: 650;
+    line-height: 1.4;
 }
 
-/* Laden: Knopf wird zum Ladekreis */
-.vid-frame.is-loading .vid-poster__play svg {
-    display: none;
-}
+/* ─── Ende und Meldung ────────────────────────────────────── */
 
-.vid-frame.is-loading .vid-poster__play::before {
-    content: "";
-    width: 30px;
-    height: 30px;
-    border-radius: 999px;
-    border: 3px solid rgba(255, 255, 255, .3);
-    border-top-color: #fff;
-    animation: vidSpin 800ms linear infinite;
-}
-
-.vid-poster:disabled {
-    cursor: progress;
-}
-
-.vid-frame.is-active .vid-poster {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 260ms ease, visibility 0s linear 260ms;
-}
-
-@keyframes vidSpin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* ─── Ende: eigene Abschlussfläche statt YouTube-Vorschlägen ─ */
-
+/* Eigene Fläche statt der YouTube-Vorschläge */
 .vid-end {
     position: absolute;
     inset: 0;
     z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 24px;
-    background:
-        radial-gradient(80% 50% at 50% 40%, rgba(var(--vid-accent-rgb), .28), transparent 70%),
-        rgba(15, 15, 20, .9);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    color: var(--vid-on-screen);
-    animation: vidFadeIn 240ms ease;
+    display: grid;
+    place-items: center;
+    background: var(--video-grund);
 }
 
-.vid-end[hidden] {
-    display: none;
-}
-
-.vid-end .vid-btn {
-    justify-content: center;
-}
-
-.vid-end .vid-btn:not(.vid-btn--primary) {
-    border-color: rgba(255, 255, 255, .22);
-    background: rgba(255, 255, 255, .07);
-    color: var(--vid-on-screen);
-}
-
-@keyframes vidFadeIn {
-    from {
-        opacity: 0;
-    }
-}
-
-.vid-status {
-    position: absolute;
-    inset: auto 12px 12px;
-    z-index: 4;
-    margin: 0;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: rgba(0, 0, 0, .72);
-    color: var(--vid-on-screen);
-    font-size: .8rem;
-    line-height: 1.4;
-    text-align: center;
-}
-
+.vid-end[hidden],
 .vid-status[hidden] {
     display: none;
 }
 
-/* ─── Knöpfe der Abschlussfläche ──────────────────────────── */
-
-.vid-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-    font-size: .88rem;
-    font-weight: 650;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 160ms ease, background 160ms ease, filter 160ms ease;
-}
-
-.vid-btn:hover {
-    transform: translateY(-1px);
-}
-
-.vid-btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(var(--vid-accent-rgb), .35);
-}
-
-.vid-btn svg {
-    width: 16px;
-    height: 16px;
+.vid-end svg {
+    width: 18px;
+    height: 18px;
     fill: currentColor;
 }
 
-.vid-btn--primary {
-    border-color: transparent;
-    background: var(--vid-accent);
-    color: #fff;
-}
-
-.vid-btn--primary:hover {
-    filter: brightness(1.08);
-}
-
-.vid-btn--ghost {
-    background: transparent;
-}
-
-/* ─── Link zu YouTube im Kartenkopf ───────────────────────── */
-
-.vid-card .check-card__header-left {
-    grid-template-columns: auto minmax(0, max-content) auto;
-    justify-content: start;
-}
-
-.vid-youtube-link {
-    margin-left: 4px;
-    color: var(--text-muted);
-    font-size: .74rem;
-    font-weight: 500;
-    white-space: nowrap;
-    text-decoration: none;
-}
-
-.vid-youtube-link:hover,
-.vid-youtube-link:focus-visible {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-/* ─── Handy: Video so groß wie möglich ────────────────────── */
-
-@media (max-width: 680px) {
-    .vid-frame {
-        border-radius: 14px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .vid-poster,
-    .vid-poster__img,
-    .vid-poster__play,
-    .vid-btn,
-    .vid-end {
-        transition: none;
-        animation: none;
-    }
+/* Oben, damit der Abspielknopf für den nächsten Versuch frei bleibt */
+.vid-status {
+    position: absolute;
+    inset: 10px 10px auto;
+    z-index: 4;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #2b2b36;
+    color: var(--video-schrift);
+    font-size: .95rem;
+    line-height: 1.4;
 }

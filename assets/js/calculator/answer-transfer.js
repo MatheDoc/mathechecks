@@ -1,11 +1,11 @@
 // Übernahme von Rechner-Ergebnissen in Antwortfelder.
-// Ziel ist das zuletzt angeklickte Antwortfeld; bei offenem Rechner trägt es oben links ein kleines 🧮-Abzeichen.
+// Ziel ist das zuletzt angeklickte Antwortfeld; bei offenem Rechner trägt es oben links ein kleines Rechner-Abzeichen.
 // Die Wert-Chips im Verlauf (history.js) schreiben über window.CalculatorAnswerTarget in dieses Feld.
 (() => {
     const TARGET_SELECTOR = [
         '.check-card__runtime-task .answer-input:not(select)',
         '.check-card__runtime-task .answer-numopt-input',
-        '.cw-input',
+        '.cw-fields .answer-input',
     ].join(', ');
     // Freitextfelder: Wert an der Cursorposition einfügen statt den Inhalt zu ersetzen.
     const FREE_TEXT_SELECTOR = '.recall-input-slot, .fy-explain-input';
@@ -16,7 +16,7 @@
     badge.className = 'calc-target-badge';
     badge.setAttribute('aria-hidden', 'true');
     badge.title = 'Ziel für Werte aus dem Taschenrechner';
-    badge.textContent = '🧮';
+    badge.innerHTML = '<i class="fa-solid fa-calculator"></i>';
 
     function isUsable(field) {
         return Boolean(field && field.isConnected && !field.disabled && !field.readOnly);

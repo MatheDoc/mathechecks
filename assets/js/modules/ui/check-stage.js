@@ -1,21 +1,10 @@
-// Bühne der Bibliotheksmodule: ein Check zur Zeit in fester Kartenhöhe, Wechsel über die Reiterleiste.
-// Ersetzt das frühere Scrollen durch alle Checks mit Scroll-Abgleich der Reiter (Training, Test, Recall,
-// Feynman, Video). Kartenmaß wie im Player: docs/plattform/lernformate.md, CSS in cards.css (.check-stage).
-// Links mit #check-<N> wählen den Check; der Wechsel meldet sich als Ereignis „check-stage:change“
-// (detail: checkId, check), dem z. B. die Werkzeugspalte folgt.
-
-function findTab(navNode, checkId) {
-  return navNode ? Array.from(navNode.querySelectorAll(".check-jump-tab")).find((tab) => tab.dataset.checkId === checkId) : null;
-}
-
-function revealTab(navNode, tab) {
-  if (!navNode || !tab || navNode.scrollWidth <= navNode.clientWidth) return;
-  const left = tab.offsetLeft - (navNode.clientWidth - tab.offsetWidth) / 2;
-  navNode.scrollTo({ left: Math.max(0, left), behavior: "auto" });
-}
+// Bühne der Bibliotheksmodule: ein Check zur Zeit, Wechsel über die Check-Liste der Leiste (ui/check-liste.js).
+// Kartenmaß: cards.css (.check-stage). Links mit #check-<N> wählen den Check; der Wechsel meldet sich als Ereignis
+// „check-stage:change“ (detail: checkId, check), dem z. B. die Werkzeugspalte folgt.
+import { bindeCheckListe, markiereCheck } from "./check-liste.js?v=20261227-umbau";
 
 // Startcheck: ausdrücklich gewünschter Check (z. B. ?check_id=), sonst #check-<N>, sonst der zuletzt gewählte.
-export function initCheckStage({ root, navNode = null, sections = [], checks = [], preferredCheckId = "", lastCheckId = "", onChange = null } = {}) {
+export function initCheckStage({ root, sections = [], checks = [], preferredCheckId = "", lastCheckId = "", onChange = null } = {}) {
   const items = Array.from(sections).filter((section) => section?.dataset?.checkId);
   if (!root || !items.length) return null;
   root.classList.add("check-stage");
@@ -30,15 +19,7 @@ export function initCheckStage({ root, navNode = null, sections = [], checks = [
     items.forEach((section) => {
       section.hidden = section !== target;
     });
-    if (navNode) {
-      navNode.querySelectorAll(".check-jump-tab").forEach((tab) => {
-        const active = tab.dataset.checkId === id;
-        tab.classList.toggle("active", active);
-        if (active) tab.setAttribute("aria-current", "true");
-        else tab.removeAttribute("aria-current");
-      });
-      revealTab(navNode, findTab(navNode, id));
-    }
+    markiereCheck(id);
     if (updateHash && target.id && window.location.hash !== `#${target.id}`) {
       window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${target.id}`);
     }
@@ -50,19 +31,22 @@ export function initCheckStage({ root, navNode = null, sections = [], checks = [
     window.dispatchEvent(new CustomEvent("check-stage:change", { detail: { checkId: id, check: checkById.get(id) || null } }));
   };
 
-  if (navNode && navNode.dataset.checkStageBound !== "true") {
-    navNode.dataset.checkStageBound = "true";
-    navNode.addEventListener("click", (event) => {
-      const tab = event.target.closest(".check-jump-tab");
-      if (!tab?.dataset.checkId) return;
-      event.preventDefault();
-      activate(tab.dataset.checkId);
-    });
-  }
+  bindeCheckListe({
+    ziele: new Map(items.map((section) => [section.dataset.checkId, `#${section.id}`])),
+    onWahl: (checkId) => {
+      activate(checkId);
+      document.querySelector(".mod-main")?.scrollTo({ top: 0, behavior: "auto" });
+    },
+  });
 
   const fromHash = () => {
     const id = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
-    return id ? items.find((section) => section.id === id)?.dataset.checkId || "" : "";
+    if (!id) return "";
+    // Test, Recall und Feynman haben eigene Karten-IDs; #check-<N> gilt trotzdem in jedem Modul
+    const nummer = /^check-0*(\d+)$/.exec(id)?.[1];
+    const perNummer = (section) => Number(checkById.get(section.dataset.checkId)?.Nummer) === Number(nummer);
+    const treffer = items.find((section) => section.id === id) || (nummer && items.find(perNummer));
+    return treffer?.dataset.checkId || "";
   };
   window.addEventListener("hashchange", () => {
     const id = fromHash();

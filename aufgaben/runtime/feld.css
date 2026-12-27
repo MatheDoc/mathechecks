@@ -1,0 +1,640 @@
+/* ═══ Eingabefeld und Auswahl ═══
+   Ein Baustein für Teilaufgaben, Darstellungen (Tabelle, Baum) und Freitext (Recall, Feynman), dazu das Warm-Up
+   (.feld-bereich). Zustände über data-feld-zustand an .answer-field-group (task-render.js, feynman.js, recall.js):
+     offen    Mikrofon im Feld
+     falsch   roter Rand, Auge zum Abrufen der Lösung
+     fertig   richtig (grün mit Haken) oder aufgedeckt (Lösung als grünes Schild)
+   Alle Maße stehen von Anfang an fest: Prüfen und Lösungen verschieben nichts. */
+
+:is(.check-card__runtime-task, .feld-bereich) {
+    --feld-breite: 106px;
+    --feld-hoehe: 44px;
+    --feld-richtig: var(--green);
+    --feld-falsch: var(--rose);
+    --feld-teilweise: var(--amber);
+}
+
+/* Der Baum rechnet seine Abstände aus der Feldhöhe (baum.css) */
+.baum {
+    --feld-hoehe: 42px;
+}
+
+.answer-field-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* ─── Grundform ───────────────────────────────────────────── */
+
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input),
+.auswahl--klapp,
+.auswahl__mass,
+.auswahl__option {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: var(--feld-hoehe);
+    border: 2px solid var(--field-border);
+    border-radius: var(--knopf-radius);
+    background: var(--field-bg);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 120ms, background-color 120ms, box-shadow 120ms;
+}
+
+/* Kurzes Feld: eine Zeile, feste Breite (fünf Ziffern mit Komma), Längeres läuft seitlich weiter;
+   rechts Platz für Mikrofon oder Auge */
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input[data-answer-part], .answer-numopt-input) {
+    width: var(--feld-breite);
+    height: var(--feld-hoehe);
+    padding: 7px 30px 7px 10px;
+    overflow: hidden;
+    resize: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    white-space: pre;
+}
+
+/* Ein leeres Kästchen erklärt sich selbst; der Platzhalter bleibt als Name für Vorleseprogramme */
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input[data-answer-part], .answer-numopt-input)::placeholder {
+    color: transparent;
+}
+
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input):focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    outline: none;
+}
+
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input):read-only:focus {
+    box-shadow: none;
+}
+
+/* ─── Auswahl (auswahl.js) ────────────────────────────────── */
+
+.answer-field-group--auswahl {
+    white-space: normal;
+}
+
+.auswahl:focus-visible,
+.auswahl__option:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: 1px;
+}
+
+.auswahl-platz {
+    display: inline-grid;
+    grid-template-columns: minmax(0, max-content);
+    min-width: 0;
+    max-width: 100%;
+}
+
+.auswahl-platz > * {
+    grid-area: 1 / 1;
+}
+
+.auswahl-platz > .answer-field-group {
+    display: flex;
+    align-self: start;
+}
+
+.auswahl__mass {
+    visibility: hidden;
+}
+
+.auswahl--klapp {
+    justify-content: space-between;
+    width: 100%;
+}
+
+:is(.auswahl--klapp, .auswahl__mass) {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 14px;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+}
+
+.auswahl--klapp > i,
+.auswahl__mass > i {
+    flex: none;
+    color: var(--accent);
+    font-size: .8em;
+}
+
+.auswahl__texte {
+    display: grid;
+}
+
+.auswahl__texte > * {
+    grid-area: 1 / 1;
+}
+
+:is(.auswahl__text, .auswahl__texte) {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Formeln brechen nicht um: sehr lange scrollen im Feld, statt aus der Karte zu ragen */
+.auswahl__text {
+    margin-block: -5px;
+    padding-block: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Lange Gleichungen passen auf dem Handy so ins Feld */
+@container card-body (max-width: 480px) {
+    :is(.auswahl--klapp, .auswahl__mass) {
+        gap: 8px;
+        padding-inline: 11px;
+    }
+}
+
+/* Dasselbe in der schmalen rechten Spalte */
+@container card-body (max-width: 900px) {
+    :is(.auswahl__text, .auswahl__texte) mjx-container {
+        font-size: 100% !important;
+    }
+}
+
+/* Unsichtbare Vorlesefassung der Formeln: sonst zählt ihre Breite mit */
+.auswahl-liste mjx-assistive-mml {
+    width: 1px !important;
+}
+
+.auswahl__text.ist-leer {
+    color: var(--text-dim);
+    font-weight: 400;
+}
+
+.auswahl--offen {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.auswahl__option {
+    position: relative;
+    padding: 7px 18px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.auswahl__option[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+@media (hover: hover) {
+    :is(.auswahl--klapp, .auswahl__option):not(:disabled):hover {
+        border-color: var(--accent);
+    }
+}
+
+:is(.auswahl--klapp, .auswahl__option):disabled {
+    cursor: default;
+}
+
+.auswahl--klapp:disabled > i {
+    visibility: hidden;
+}
+
+.auswahl-liste {
+    position: fixed;
+    z-index: 200;
+    display: grid;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(calc(100vw - 24px), 36rem);
+    padding: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-solid);
+    box-shadow: var(--dropdown-shadow);
+}
+
+.auswahl-liste__option {
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: var(--text);
+    font: 1.03rem/1.4 var(--font-ui);
+    text-align: left;
+    cursor: pointer;
+}
+
+.auswahl-liste__option:is(:hover, :focus) {
+    background: var(--accent-soft);
+    outline: none;
+}
+
+.auswahl-liste__option:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.auswahl-liste__option[aria-selected="true"] {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ─── Rückmeldung ─────────────────────────────────────────── */
+
+:is(.check-card__runtime-task, .feld-bereich) .answer-input.is-correct,
+.answer-numopt-group.is-correct .answer-numopt-input,
+.answer-select.is-correct ~ .auswahl--klapp,
+.answer-select.is-correct ~ .auswahl--offen > [aria-pressed="true"] {
+    border-color: var(--feld-richtig);
+    background: color-mix(in srgb, var(--feld-richtig) 10%, var(--field-bg));
+    color: var(--feld-richtig);
+}
+
+:is(.check-card__runtime-task, .feld-bereich) .answer-input.is-incorrect,
+.answer-numopt-group.is-incorrect .answer-numopt-input,
+.answer-select.is-incorrect ~ .auswahl--klapp,
+.answer-select.is-incorrect ~ .auswahl--offen > [aria-pressed="true"] {
+    border-color: var(--feld-falsch);
+    background: color-mix(in srgb, var(--feld-falsch) 9%, var(--field-bg));
+    color: var(--feld-falsch);
+}
+
+/* Teilweise richtig (Recall, Feynman) */
+:is(.check-card__runtime-task, .feld-bereich) .answer-input.is-partial {
+    border-color: var(--feld-teilweise);
+    background: color-mix(in srgb, var(--feld-teilweise) 10%, var(--field-bg));
+}
+
+/* Offene Auswahl: die richtige Möglichkeit wird an ihrem Platz grün */
+.auswahl__option.ist-loesung {
+    border-color: var(--feld-richtig);
+    background: var(--feld-richtig);
+    color: var(--panel-solid);
+}
+
+/* Haken an der Ecke, damit richtig und falsch nicht nur an der Farbe hängen */
+.answer-field-group:has(> .is-correct, > .speech-input-wrap > .is-correct):not(.answer-field-group--text, :has(> .auswahl--offen))::after,
+.answer-select.is-correct ~ .auswahl--offen > [aria-pressed="true"]::after {
+    content: "✓";
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--feld-richtig);
+    color: var(--panel-solid);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.answer-field-group:not([data-feld-zustand="offen"]) .speech-mic {
+    visibility: hidden;
+}
+
+.feld-auge {
+    display: none;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--feld-falsch);
+    cursor: pointer;
+}
+
+.feld-auge svg {
+    width: 18px;
+    height: 18px;
+}
+
+.answer-field-group[data-feld-zustand="falsch"] > .feld-auge {
+    display: grid;
+}
+
+.answer-field-group--input > .feld-auge {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 32px;
+    translate: 0 -50%;
+}
+
+/* Zahl oder „existiert nicht“: im Feld, links vom Häkchen */
+.answer-field-group:has(> .answer-numopt-group) > .feld-auge {
+    position: absolute;
+    top: 0;
+    left: calc(var(--feld-breite) - 32px);
+    width: 32px;
+}
+
+/* Klappfeld: an der Stelle des Pfeils, der Rest des Felds öffnet weiter die Liste */
+.answer-field-group--auswahl > .feld-auge {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 40px;
+    translate: 0 -50%;
+}
+
+.answer-field-group--auswahl[data-feld-zustand="falsch"] .auswahl--klapp > i {
+    visibility: hidden;
+}
+
+/* Zwei offene Möglichkeiten: Ist die eine falsch, bleibt nur die andere */
+.answer-field-group--auswahl:has(> .auswahl--offen) > .feld-auge {
+    display: none;
+}
+
+/* Lösungsschild: hängt über dem unteren Feldrand, die eigene Eingabe bleibt stehen */
+.feld-loesung {
+    position: absolute;
+    top: calc(100% - 9px);
+    left: 7px;
+    z-index: 2;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100% + 12px);
+    padding: 0 8px;
+    border-radius: 5px;
+    background: var(--feld-richtig);
+    color: var(--panel-solid);
+    font-size: .9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+    white-space: normal;
+    pointer-events: none;
+}
+
+/* Lange Lösung unter einem Klappfeld: im Fluss, sonst läge sie über der nächsten Teilaufgabe */
+.answer-field-group--auswahl:has(> .feld-loesung--lang) {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.answer-field-group--auswahl > .feld-loesung--lang {
+    position: static;
+    max-width: calc(100% - 14px);
+    margin: -13px 0 0 7px;
+    padding-block: 2px;
+}
+
+/* ─── Zahl oder „existiert nicht“ (NUMERICAL_OPT, INTERVAL_BOUND) ─ */
+
+.answer-numopt-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+}
+
+.answer-numopt-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    margin-right: 10px;
+    color: var(--text-dim);
+    font-size: .92rem;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+
+.answer-numopt-none {
+    flex: none;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: inherit;
+}
+
+html:not(.light) .answer-numopt-none {
+    color-scheme: dark;
+}
+
+.answer-numopt-input:disabled {
+    opacity: .45;
+}
+
+.answer-numopt-group:is(.is-correct, .is-incorrect) .answer-numopt-input:disabled {
+    opacity: 1;
+}
+
+/* Eingabegruppe (Punkt, Intervall): ein Häkchen neben der Klammer statt je Feld (verbindeEingabeGruppe) */
+.eingabe-gruppe .answer-numopt-label {
+    display: none;
+}
+
+:is(.answer-numopt-group.is-correct .answer-numopt-label,
+    .eingabe-gruppe:has(.answer-numopt-group.is-correct):not(:has(.answer-numopt-group:not(.is-correct))) + .eingabe-gruppe__none) {
+    color: var(--feld-richtig);
+}
+
+:is(.answer-numopt-group.is-incorrect .answer-numopt-label,
+    .eingabe-gruppe:has(.answer-numopt-group.is-incorrect) + .eingabe-gruppe__none) {
+    color: var(--feld-falsch);
+}
+
+/* ─── Matrix und Potenz ───────────────────────────────────── */
+
+/* Felder zeilenweise in runden Klammern (matrix_eingabe); der Zeilenabstand lässt Platz für das Lösungsschild */
+.matrix-eingabe {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 6px;
+    padding: 6px 14px;
+    vertical-align: middle;
+}
+
+.matrix-zeile {
+    display: flex;
+    gap: 8px;
+}
+
+.matrix-eingabe::before,
+.matrix-eingabe::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: 9px;
+    border: 1.5px solid currentColor;
+}
+
+.matrix-eingabe::before {
+    left: 0;
+    border-right: 0;
+    border-radius: 10px 0 0 10px / 50% 0 0 50%;
+}
+
+.matrix-eingabe::after {
+    right: 0;
+    border-left: 0;
+    border-radius: 0 10px 10px 0 / 0 50% 50% 0;
+}
+
+/* Schmale Karte oder schmale rechte Spalte: breite Matrizen mit schmaleren Feldern (Einträge höchstens dreistellig) */
+@container card-body (max-width: 900px) {
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(3)) {
+        --feld-breite: 70px;
+        padding-inline: 10px;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(3)) > .matrix-zeile {
+        gap: 4px;
+    }
+}
+
+@container card-body (max-width: 1150px) {
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) {
+        --feld-breite: 64px;
+        padding-inline: 10px;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) > .matrix-zeile {
+        gap: 4px;
+    }
+
+    /* Drei Ziffern und das Auge nebeneinander */
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) .answer-input[data-answer-part] {
+        padding-inline: 5px;
+        font-size: .98rem;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) .speech-mic {
+        display: none;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) .feld-auge {
+        width: 20px;
+    }
+
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) .feld-auge svg {
+        width: 14px;
+    }
+}
+
+@container card-body (max-width: 480px) {
+    .matrix-eingabe:has(> .matrix-zeile > :nth-child(4)) {
+        --feld-breite: 56px;
+    }
+}
+
+/* Vier-Felder-Tafel am Handy: ganz sichtbar statt seitlich zu scrollen. Diktieren geht dort über die Tastatur */
+@container card-body (max-width: 480px) {
+    .check-card__runtime-task .table-scroll:has(.vft-table .feld-host) {
+        --feld-breite: 84px;
+        padding-right: 0;
+    }
+
+    .check-card__runtime-task .table-scroll > table.vft-table:has(.feld-host) {
+        --table-col-width: 92px;
+        --table-cell-padding: 3px;
+    }
+
+    .check-card__runtime-task .vft-table:has(.feld-host) > colgroup > col:first-child {
+        width: 42px;
+    }
+
+    .check-card__runtime-task .vft-table .answer-input[data-answer-part] {
+        padding-inline: 5px;
+        font-size: .98rem;
+    }
+
+    .vft-table .speech-mic {
+        display: none;
+    }
+
+    .vft-table .answer-field-group > .feld-auge {
+        width: 24px;
+    }
+}
+
+/* Feld als Basis einer Potenz (potenz_eingabe) */
+.potenz-eingabe {
+    display: inline-flex;
+    align-items: flex-start;
+    margin: 0 4px;
+    vertical-align: middle;
+}
+
+.potenz-eingabe sup {
+    margin-left: 5px;
+    font-size: .85em;
+    line-height: 1;
+}
+
+/* ─── Freitext (Recall, Feynman): volle Breite, wächst mit ── */
+
+.answer-field-group--text {
+    display: flex;
+    width: 100%;
+    white-space: normal;
+}
+
+.answer-field-group--text > .speech-input-wrap {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+:is(.check-card__runtime-task, .feld-bereich) textarea.answer-input[data-answer-text] {
+    display: block;
+    width: 100%;
+    padding: 11px 48px 11px 13px;
+    overflow: hidden;
+    resize: none;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+:is(.check-card__runtime-task, .feld-bereich) textarea.answer-input[data-answer-text]::placeholder {
+    color: var(--field-placeholder);
+    font-size: .92rem;
+}
+
+/* Diktieren sitzt oben rechts im Feld, groß genug für den Finger */
+.answer-field-group.answer-field-group--text > .speech-input-wrap {
+    --speech-mic-space: 48px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.answer-field-group--text > .speech-input-wrap > .speech-mic {
+    top: 4px;
+    right: 4px;
+    width: 40px;
+    height: 40px;
+    transform: none;
+}
+
+.answer-field-group--text .speech-mic svg {
+    width: 19px;
+    height: 19px;
+}

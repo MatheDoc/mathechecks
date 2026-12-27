@@ -3,90 +3,93 @@ layout: shell
 title: Konto
 description: Anmeldung, Registrierung, externe Anmeldung und Kontoverwaltung.
 page_context: Konto
-topbar_status: true
 body_class: page-konto
 published: true
 noindex: true
 permalink: /konto.html
-module_script: /assets/js/modules/konto.js?v=20261221-teilen
-page_css: /assets/css/konto.css?v=20261007-password-toggle
+module_script: /assets/js/modules/konto.js?v=20261227-umbau
+page_css: /assets/css/konto.css?v=20261227-umbau
 ---
 
-<div class="bento konto-grid">
-    <article class="card konto-card konto-auth-card" data-requires-supabase data-auth-view="signed-out" hidden>
-        <div class="card-header">
-            <span class="card-title" data-konto-auth-card-title></span>
-        </div>
-        <p class="konto-card__hint konto-consent-note" data-konto-register-only hidden>Mit der Registrierung bestätigst du, dass du mindestens 16 Jahre alt bist und die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> akzeptierst.</p>
-        <p class="konto-card__hint" data-konto-auth-card-copy hidden></p>
-        <p class="konto-card__notice" data-konto-notice data-tone="neutral" hidden></p>
+<div class="seite konto">
+    <header class="seitenkopf">
+        <h1 data-konto-title>Konto</h1>
+        <p data-konto-intro hidden></p>
+    </header>
+    <p class="konto-meldung" role="status" data-konto-notice data-tone="neutral" hidden></p>
 
-        <div class="konto-oauth" data-konto-oauth-options hidden></div>
-        <div class="konto-divider" data-konto-email-divider hidden><span>oder</span></div>
-
-        <div class="konto-auth-mode-switch" data-konto-auth-mode-switch>
-            <button class="konto-auth-mode-button" type="button" data-konto-auth-mode="login" aria-pressed="true">Anmelden</button>
-            <button class="konto-auth-mode-button" type="button" data-konto-auth-mode="register" aria-pressed="false">Registrieren</button>
+    <section class="konto-karte" aria-label="Anmelden oder registrieren" data-requires-supabase data-auth-view="signed-out" hidden>
+        <div class="umschalter konto-wahl" role="group" aria-label="Anmelden oder registrieren" data-konto-auth-mode-switch>
+            <button type="button" data-konto-auth-mode="login" aria-pressed="true">Anmelden</button>
+            <button type="button" data-konto-auth-mode="register" aria-pressed="false">Registrieren</button>
         </div>
 
-        <form class="konto-form konto-email-auth" data-konto-email-auth>
-            <label>
-                <span class="visually-hidden">E-Mail-Adresse</span>
-                <input type="email" name="email" autocomplete="email" required placeholder="E-Mail-Adresse" />
-            </label>
-            <label>
-                <span class="visually-hidden">Passwort</span>
-                <input type="password" name="password" autocomplete="current-password" required minlength="6" placeholder="Passwort" data-konto-auth-password-input />
-            </label>
-            <label data-konto-register-only hidden>
-                <span class="visually-hidden">Benutzername</span>
-                <input type="text" name="display_name" autocomplete="nickname" maxlength="80" placeholder="Benutzername (optional)" data-konto-auth-display-name-input disabled />
-            </label>
-            <button class="konto-link-button" type="button" data-konto-password-forgot>Passwort vergessen?</button>
-            <button class="btn-primary" type="submit" data-konto-auth-submit>Anmelden</button>
-        </form>
-    </article>
+        <div class="konto-extern" data-konto-oauth-options hidden></div>
+        <p class="konto-hinweis konto-hinweis--klein">Mit der Registrierung, auch bei der ersten Anmeldung mit Google, bestätigst du, dass du mindestens 16 Jahre alt bist und die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> akzeptierst.</p>
+        <div class="konto-oder" data-konto-email-divider hidden><span>oder mit E-Mail-Adresse</span></div>
 
-    <article class="card konto-card konto-account-card" data-requires-supabase data-auth-view="signed-in recovery" hidden>
-        <div class="card-header">
-            <span class="card-title" data-konto-account-card-title></span>
+        <form class="konto-form" data-konto-email-auth>
+            <label class="feld">
+                <span>E-Mail-Adresse</span>
+                <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label class="feld">
+                <span>Passwort</span>
+                <input type="password" name="password" autocomplete="current-password" required minlength="6" data-konto-auth-password-input />
+            </label>
+            <label class="feld" data-konto-register-only hidden>
+                <span>Benutzername (freiwillig)</span>
+                <input type="text" name="display_name" autocomplete="nickname" maxlength="80" data-konto-auth-display-name-input disabled />
+            </label>
+            <button class="knopf knopf--haupt" type="submit" data-konto-auth-submit>Anmelden</button>
+            <button class="konto-link" type="button" data-konto-password-forgot>Passwort vergessen?</button>
+        </form>
+    </section>
+
+    <div class="konto-karten" data-requires-supabase data-auth-view="signed-in recovery" hidden>
+        <div class="konto-aktionen" data-konto-normal-only>
+            <a class="knopf knopf--haupt" href="/meine-checks/">Zu Meine Checks</a>
+            <button class="knopf" type="button" data-konto-signout>Abmelden</button>
         </div>
-        <p class="konto-card__hint" data-konto-profile-summary></p>
-        <p class="konto-card__notice" data-konto-notice data-tone="neutral" hidden></p>
 
-        <div class="konto-card__actions" data-konto-normal-only>
-            <button class="btn-primary" type="button" data-konto-signout>Abmelden</button>
-        </div>
+        <section class="konto-karte" data-konto-normal-only>
+            <h2>Anzeigename</h2>
+            <p class="konto-hinweis">Mit diesem Namen begrüßt dich MatheChecks.</p>
+            <form class="konto-form" data-konto-profile-update>
+                <label class="feld">
+                    <span>Name (freiwillig)</span>
+                    <input type="text" name="display_name" autocomplete="nickname" maxlength="80" data-konto-display-name-input />
+                </label>
+                <button class="knopf" type="submit">Name speichern</button>
+            </form>
+        </section>
 
-        <p class="konto-card__hint" data-konto-profile-card-copy data-konto-normal-only></p>
-        <form class="konto-form" data-konto-profile-update data-konto-normal-only>
-            <label>
-                <span>Anzeigename</span>
-                <input type="text" name="display_name" autocomplete="nickname" maxlength="80" placeholder="Wie sollen wir dich anzeigen?" data-konto-display-name-input />
-            </label>
-            <button class="btn-ghost" type="submit">Anzeigenamen speichern</button>
-        </form>
+        <section class="konto-karte">
+            <h2 data-konto-normal-only>Passwort ändern</h2>
+            <p class="konto-hinweis" data-konto-password-card-copy></p>
+            <form class="konto-form" data-konto-password-update>
+                <label class="feld">
+                    <span>Neues Passwort</span>
+                    <input type="password" name="password" autocomplete="new-password" required minlength="6" />
+                </label>
+                <label class="feld">
+                    <span>Neues Passwort wiederholen</span>
+                    <input type="password" name="password_confirm" autocomplete="new-password" required minlength="6" />
+                </label>
+                <button class="knopf" type="submit">Passwort speichern</button>
+            </form>
+        </section>
 
-        <p class="konto-card__hint" data-konto-password-card-copy></p>
-        <form class="konto-form" data-konto-password-update>
-            <label>
-                <span>Neues Passwort</span>
-                <input type="password" name="password" autocomplete="new-password" required minlength="6" />
-            </label>
-            <label>
-                <span>Neues Passwort wiederholen</span>
-                <input type="password" name="password_confirm" autocomplete="new-password" required minlength="6" />
-            </label>
-            <button class="btn-primary" type="submit">Passwort aktualisieren</button>
-        </form>
-
-        <form class="konto-form konto-delete-form" data-konto-delete data-konto-normal-only>
-            <p class="konto-card__hint">Diese Aktion löscht dein Konto und die damit verbundenen MatheChecks-Daten dauerhaft.</p>
-            <label>
-                <span>Zur Bestätigung LÖSCHEN eingeben</span>
-                <input type="text" name="confirmation" autocomplete="off" required />
-            </label>
-            <button class="btn-ghost konto-danger-button" type="submit">Konto löschen</button>
-        </form>
-    </article>
+        <details class="konto-karte" data-konto-normal-only>
+            <summary>Konto löschen</summary>
+            <p class="konto-hinweis">Dein Konto und alle damit verbundenen MatheChecks-Daten werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.</p>
+            <form class="konto-form" data-konto-delete>
+                <label class="feld">
+                    <span>Zur Bestätigung LÖSCHEN eingeben</span>
+                    <input type="text" name="confirmation" autocomplete="off" required />
+                </label>
+                <button class="knopf knopf--gefahr" type="submit">Konto löschen</button>
+            </form>
+        </details>
+    </div>
 </div>

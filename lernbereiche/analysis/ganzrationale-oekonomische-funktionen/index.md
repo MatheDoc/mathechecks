@@ -5,7 +5,7 @@ description: "Ökonomische Funktionen üben: interaktive Aufgaben mit Lösungen 
 page_context: Lernbereich
 body_class: page-module
 module_key: uebersicht
-page_css: /assets/css/uebersicht.css?v=20261221-container
+page_css: /assets/css/uebersicht.css?v=20261227-umbau
 published: true
 lernbereich: ganzrationale-oekonomische-funktionen
 gebiet: analysis

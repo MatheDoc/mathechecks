@@ -45,7 +45,6 @@
         const output = document.querySelector('.calculator-output');
         if (!output) return;
         output.classList.toggle('is-stale', Boolean(isStale));
-        output.style.opacity = isStale ? '0.68' : '1';
     }
 
     function syncResultStaleState() {
@@ -224,12 +223,12 @@
 
     function getModeDefinitions() {
         return {
-            history: { icon: 'fa-clock-rotate-left', label: 'Verlauf' },
-            basic: { icon: 'fa-square-root-variable', label: 'Operationen' },
-            lgs: { icon: 'fa-table-cells', label: 'Gleichungssystem' },
-            binom: { icon: 'fa-chart-column', label: 'Binomialverteilung' },
-            graph: { icon: 'fa-chart-line', label: 'Graph' },
-            mat: { icon: 'fa-border-all', label: 'Matrizen' },
+            history: { label: 'Verlauf' },
+            basic: { label: 'Operationen' },
+            lgs: { label: 'Gleichungssystem' },
+            binom: { label: 'Binomialverteilung' },
+            graph: { label: 'Graph' },
+            mat: { label: 'Matrizen' },
         };
     }
 
@@ -238,11 +237,10 @@
     }
 
     function updateModePicker(mode = state.activeMode) {
-        const { icon, label } = getModeDefinition(mode);
+        const { label } = getModeDefinition(mode);
         const picker = byId('calculatorModePicker');
         if (!picker) return;
         picker.dataset.mode = mode;
-        byId('calculatorModeIcon').className = `topbar-picker__icon fa-solid ${icon}`;
         byId('calculatorModeLabel').textContent = label;
         byId('calculatorModeTrigger').setAttribute('aria-label', `Eingabehilfe wählen (aktuell: ${label})`);
         picker.querySelectorAll('[data-calculator-mode]').forEach((item) => {
@@ -527,6 +525,9 @@
         document.querySelectorAll('.calculator-panel').forEach((panel) => {
             panel.classList.toggle('is-active', panel.dataset.panel === state.activeMode);
         });
+        // Eingabehilfen beginnen oben, der Verlauf unten bei der neuesten Rechnung.
+        const fenster = document.querySelector('.calculator-menu-window');
+        if (fenster) fenster.scrollTop = state.activeMode === 'history' ? fenster.scrollHeight : 0;
 
         if (!focus) return;
 
@@ -756,6 +757,7 @@
             outputRoot?.classList.toggle('has-secondary-content', Boolean(detailText));
             if (resultDisplay) {
                 resultDisplay.classList.remove('has-matrix');
+                resultDisplay.classList.toggle('ist-zahl', /^[\u2212-]?\d/.test(String(text)));
                 resultDisplay.textContent = text;
             }
             state.ans = text;
@@ -776,6 +778,7 @@
             if (resultDisplay) {
                 resultDisplay.innerHTML = '';
                 resultDisplay.classList.add('has-matrix');
+                resultDisplay.classList.remove('ist-zahl');
                 resultDisplay.appendChild(CalculatorCommands.renderMatrixGrid(matrix));
             }
             state.ans = CalculatorCommands.matSerialize(matrix);

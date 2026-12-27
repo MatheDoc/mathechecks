@@ -9,7 +9,7 @@ Widgets werden per `{% include widgets/widget-*.html %}` eingebunden und über S
 | Schicht | Pfad | Rolle |
 |---|---|---|
 | **HTML** | `_includes/widgets/widget-*.html` | Markup (Slider, Labels, Plot-Container) |
-| **CSS** | `assets/css/shared.css` → Abschnitt *Skript-Widget System* | Layout, Panel-Styling, Dark-Mode |
+| **CSS** | `assets/css/widgets.css` | Layout, Panel-Styling, Dark-Mode |
 | **JS – Logik** | `assets/js/modules/skript-visuals.js` | Event-Handling, Slider → Figure-Builder → Plotly-Render |
 | **JS – Visuals** | `assets/js/visuals/*.js` | Figure-Builder (Daten + Layout für Plotly) |
 | **JS – Plotly** | `assets/js/visuals/plotly-defaults.js` | `plotlyRender()`, `themeTextColor()`, shared Defaults |
@@ -67,14 +67,15 @@ Jedes Widget folgt demselben Aufbau:
 | Klasse | Funktion |
 |---|---|
 | `.skript-widget` | Flex-Container (column), Margin, Gap |
-| `.skript-widget--aside` | Ab 900 px: Controls links, Outputs rechts (row) |
-| `.widget-controls` | Panel mit Rand, Hintergrund `--panel-solid`, Schatten |
+| `.skript-widget--aside` | Ab 820 px Breite der Inhaltsspalte: Controls links, Outputs rechts (row) |
+| `.widget-controls` | Panel mit Rand auf `--bg`, höchstens 35rem breit |
 | `.widget-row` | Zeile: Label + Slider, space-between |
 | `.widget-row--center` | Zentrierter Inhalt (z. B. Formelausgabe) |
-| `.widget-row--label` | Reine Textzeile, kleiner, `--text-dim` |
+| `.widget-row--label` | Reine Textzeile, `--text-dim` |
 | `.widget-info` | Info-Block unter den Slidern |
 | `.widget-outputs` | Flex-Wrap für Diagramme/Tabellen |
-| `.diagramm` | Plotly-Container (flex: 1 1 420px, max-width: 600px) |
+| `.widget-actions` | Reihe der Knöpfe; Knöpfe selbst sind `.knopf` (`knopf.css`) |
+| `.diagramm` | Plotly-Container (max-width: 600px) |
 
 ### Modifier-Konventionen
 
@@ -121,11 +122,17 @@ Einstiegspunkt: `initSkriptVisuals(root)`.
 - Theme-Toggle löst `location.reload()` aus, damit Plotly-Farben neu berechnet werden.
 
 
+## Zahlen in Widgets
+
+- Text: `zahlText(wert, stellen)`; Formeln: `zahlFormel(wert, stellen)` (setzt `{,}` und `\,`); gerundete Ergebnisse: `gleichFormel(wert)` liefert `=` oder `\approx` dazu. Alle in `skript-visuals.js`, kein eigenes `toFixed(…).replace(…)`.
+- Geraden: `geradengleichung(m, b)` lässt Koeffizient 1 und „+ 0“ weg.
+- Diagramme: Komma, Tausendergruppen und ausgeschriebene Zahlen (50 000 statt 50k) setzt `plotlyRender()`; keine eigenen `separators`.
+
 ## Neues Widget anlegen
 
 1. HTML-Include in `_includes/widgets/widget-<name>.html` mit Standard-Markup (s. o.)
 2. Figure-Builder in `assets/js/visuals/<name>.js` – exportiert eine `build*Figure()`-Funktion
 3. Handler-Block in `skript-visuals.js`: Container suchen, Slider-Events binden, Builder + `plotlyRender()` aufrufen
-4. Falls nötig: Widget-spezifisches CSS in `shared.css` unterhalb des Widget-System-Blocks
+4. Falls nötig: Widget-spezifisches CSS in `widgets.css` unter den gemeinsamen Teilen
 5. In `skript.md` einbinden: `{% include widgets/widget-<name>.html %}`
 

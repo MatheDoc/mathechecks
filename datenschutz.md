@@ -1,13 +1,11 @@
 ---
-layout: shell
-title: ""
+layout: info
+title: "Datenschutzerklärung"
 description: "Datenschutzerklärung von mathechecks.de"
 permalink: /datenschutz.html
-body_class: page-legal
 show_footer: true
+page_css: /assets/css/info-pages.css?v=20261227-umbau
 ---
-
-## Datenschutzerklärung
 
 Der Schutz Ihrer personenbezogenen Daten ist mir ein wichtiges Anliegen. Nachfolgend informiere ich Sie darüber, welche Daten beim Besuch dieser Website verarbeitet werden und zu welchem Zweck dies geschieht.
 

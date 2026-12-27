@@ -1,5 +1,5 @@
-import { buildGraphFigure } from "./graph.js?v=20261223-tabellen";
-import { plotlyRender } from "./plotly-defaults.js?v=20261223-tabellen";
+import { buildGraphFigure } from "./graph.js?v=20261227-umbau";
+import { plotlyRender } from "./plotly-defaults.js?v=20261227-umbau";
 
 export function renderCalculatorGraph(container, funktionen, optionen = {}) {
     const figure = buildGraphFigure({
@@ -15,6 +15,8 @@ export function renderCalculatorGraph(container, funktionen, optionen = {}) {
         yMax: typeof optionen.yMax === "number" ? optionen.yMax : null,
     });
 
+    // Ohne Titel und Achsennamen: Platz im schmalen Rechner für den Graphen nutzen
+    figure.layout.margin = { l: 34, r: 10, t: 8, b: 26 };
     return plotlyRender(container, figure.data, figure.layout);
 }
 

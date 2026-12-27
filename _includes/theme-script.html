@@ -1,25 +1,11 @@
 <script>
     (function () {
-        const root = document.documentElement;
-        const topbar = document.querySelector('.topbar');
-        if (!root || !topbar) return;
-
-        function syncModuleStickyTop() {
-            root.style.setProperty('--module-sticky-top', `${topbar.offsetHeight}px`);
-        }
-
-        syncModuleStickyTop();
-        window.addEventListener('resize', syncModuleStickyTop);
-    })();
-
-    (function () {
         const THEME_KEY = 'mathechecks-theme';
         const toggles = Array.from(document.querySelectorAll('[data-theme-toggle="true"]'));
         if (!toggles.length) return;
 
         function applyThemeState(isLight) {
             document.documentElement.classList.toggle('light', isLight);
-            toggles.forEach((toggle) => toggle.classList.toggle('is-active', isLight));
         }
 
         applyThemeState(localStorage.getItem(THEME_KEY) === 'light');
@@ -41,67 +27,19 @@
         if (!enterButtons.length && !exitButtons.length) return;
 
         function applyFullscreenState(isFullscreen) {
-            document.body.classList.toggle('nav-hidden', isFullscreen);
             document.body.classList.toggle('module-fullscreen', isFullscreen);
         }
 
         function setFullscreen(isFullscreen) {
             localStorage.setItem(FULLSCREEN_KEY, isFullscreen ? 'on' : 'off');
             applyFullscreenState(isFullscreen);
-            document.querySelector('.topbar-actions-menu')?.removeAttribute('open');
+            window.dispatchEvent(new Event('resize'));
         }
 
         applyFullscreenState(localStorage.getItem(FULLSCREEN_KEY) === 'on');
 
         enterButtons.forEach((btn) => btn.addEventListener('click', () => setFullscreen(true)));
         exitButtons.forEach((btn) => btn.addEventListener('click', () => setFullscreen(false)));
-    })();
-
-    (function () {
-        const actionsMenu = document.querySelector('.topbar-actions-menu');
-        const pickers = Array.from(document.querySelectorAll('details[data-topbar-picker]'));
-        const menus = actionsMenu ? [...pickers, actionsMenu] : pickers;
-        if (!menus.length) return;
-
-        const closeAll = (except) => {
-            menus.forEach((menu) => {
-                if (menu !== except) menu.removeAttribute('open');
-            });
-        };
-
-        menus.forEach((menu) => {
-            menu.addEventListener('toggle', () => {
-                if (!menu.open) return;
-                closeAll(menu);
-                const activeItem = menu.querySelector('.menu__item.is-active');
-                const popover = activeItem && activeItem.closest('.menu');
-                if (popover) {
-                    popover.scrollTop = activeItem.offsetTop - (popover.clientHeight - activeItem.offsetHeight) / 2;
-                }
-            });
-        });
-
-        if (actionsMenu) {
-            actionsMenu.querySelectorAll('.menu__item').forEach((item) => {
-                item.addEventListener('click', () => {
-                    window.setTimeout(() => actionsMenu.removeAttribute('open'), 0);
-                });
-            });
-        }
-
-        document.addEventListener('click', (event) => {
-            const openMenu = menus.find((menu) => menu.open);
-            if (!openMenu || openMenu.contains(event.target)) return;
-            openMenu.removeAttribute('open');
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key !== 'Escape') return;
-            const openMenu = menus.find((menu) => menu.open);
-            if (!openMenu) return;
-            openMenu.removeAttribute('open');
-            openMenu.querySelector('summary')?.focus();
-        });
     })();
 
     (function () {
@@ -191,9 +129,9 @@
                     <p class="privacy-banner__text">Diese Website kann Google Analytics zur anonymisierten Nutzungsanalyse laden. Analytics wird erst nach deiner Einwilligung aktiviert. Details findest du in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
                 </div>
                 <div class="privacy-banner__actions">
-                    <button type="button" class="privacy-button privacy-button--ghost" data-privacy-action="essential">Nur erforderlich</button>
-                    <button type="button" class="privacy-button privacy-button--ghost" data-privacy-action="settings">Einstellungen</button>
-                    <button type="button" class="privacy-button privacy-button--primary" data-privacy-action="accept">Alle akzeptieren</button>
+                    <button type="button" class="knopf" data-privacy-action="essential">Nur erforderlich</button>
+                    <button type="button" class="knopf" data-privacy-action="settings">Einstellungen</button>
+                    <button type="button" class="knopf knopf--haupt" data-privacy-action="accept">Alle akzeptieren</button>
                 </div>
             `;
 
@@ -237,9 +175,9 @@
                     </label>
                     <p class="privacy-settings__hint" id="privacy-settings-hint"></p>
                     <div class="privacy-settings__actions">
-                        <button type="button" class="privacy-button privacy-button--ghost" data-privacy-save="essential">Nur erforderlich</button>
-                        <button type="button" class="privacy-button privacy-button--ghost" data-privacy-close="true">Abbrechen</button>
-                        <button type="button" class="privacy-button privacy-button--primary" data-privacy-save="custom">Speichern</button>
+                        <button type="button" class="knopf" data-privacy-save="essential">Nur erforderlich</button>
+                        <button type="button" class="knopf" data-privacy-close="true">Abbrechen</button>
+                        <button type="button" class="knopf knopf--haupt" data-privacy-save="custom">Speichern</button>
                     </div>
                 </div>
             `;

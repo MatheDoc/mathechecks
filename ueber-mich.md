@@ -1,14 +1,11 @@
 ---
-layout: shell
+layout: info
 title: "Über mich"
 description: "Wer hinter MatheChecks steht: Mathematiklehrer am Beruflichen Gymnasium, promoviert, in der Lehrerfortbildung tätig – und Entwickler der Plattform."
 permalink: /ueber-mich.html
-body_class: page-legal page-static-narrow
-page_css: /assets/css/info-pages.css?v=20261221-strang-e
 show_footer: true
+page_css: /assets/css/info-pages.css?v=20261227-umbau
 ---
-
-# Über mich
 
 <div class="ueber-mich-intro">
     <img class="ueber-mich-portrait" src="{{ '/assets/img/sven.jpg' | relative_url }}" alt="Porträtfoto von Sven Führing" width="128" height="128" loading="lazy">

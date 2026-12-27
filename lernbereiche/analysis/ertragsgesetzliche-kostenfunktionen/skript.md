@@ -338,9 +338,9 @@ Für $a=6$ liefert das wieder $x_{BM}=6$ ME und $KPU=12$ GE/ME.
     {"name":"k<sub>v,6</sub>(x)", "term":"0.5*x^2-6*x+30", "beschreibung":"a = 6"}
    ]'
     punkte='[
-     {"x":4,"y":22,"text":"BM 4 ME, KPU 22 GE/ME"},
-     {"x":5,"y":17.5,"text":"BM 5 ME, KPU 17,5 GE/ME"},
-     {"x":6,"y":12,"text":"BM 6 ME, KPU 12 GE/ME"}
+     {"x":4,"y":22,"text":"BM 4 ME, KPU 22 GE/ME"},
+     {"x":5,"y":17.5,"text":"BM 5 ME, KPU 17,5 GE/ME"},
+     {"x":6,"y":12,"text":"BM 6 ME, KPU 12 GE/ME"}
    ]'
    titel="Variable Stückkosten für verschiedene Werte von a"
    xachse="Menge x in ME"

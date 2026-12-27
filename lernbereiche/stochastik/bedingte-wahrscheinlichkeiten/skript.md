@@ -125,7 +125,7 @@ $$
 P_A(B)=\frac{P(A\cap B)}{P(A)}.
 $$
 
-Entsprechend gilt die Formel für andere Konstellationen, z. B. $P_B(A)=\frac{P(A\cap B)}{P(B)}$ oder $P_{\overline{A}}(B)=\frac{P(\overline{A}\cap B)}{P(\overline{A})}$.
+Entsprechend gilt die Formel für andere Konstellationen, z. B. $P_B(A)=\frac{P(A\cap B)}{P(B)}$ oder $P_{\overline{A}}(B)=\frac{P(\overline{A}\cap B)}{P(\overline{A})}$.
 
 Die Formel lässt sich auch mit Anteilen lesen:
 

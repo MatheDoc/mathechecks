@@ -10,7 +10,7 @@
     const emptyHint = document.getElementById('calculatorHistoryEmpty');
     const clearButton = document.getElementById('calculatorHistoryClear');
     const mainInput = document.getElementById('mainInput');
-    const scroller = document.querySelector('.calculator-panels');
+    const scroller = document.querySelector('.calculator-menu-window');
     const modePicker = document.getElementById('calculatorModePicker');
     if (!section || !list || !mainInput) return;
 
@@ -35,6 +35,12 @@
     // Position beim Blättern mit ↑/↓; -1 = aktueller Entwurf.
     let historyIndex = -1;
     let draft = '';
+
+    // Nur Anzeige: Minuszeichen und Tausendergruppen; übernommen wird der reine Wert.
+    function zeigeWert(value) {
+        const [ganz, rest] = String(value).replace('-', '\u2212').split(',');
+        return ganz.replace(/\B(?=(\d{3})+$)/g, '\u00a0') + (rest === undefined ? '' : `,${rest}`);
+    }
 
     function createChip(text, title, onClick) {
         const button = document.createElement('button');
@@ -72,7 +78,7 @@
             if (values.length) {
                 values.forEach(({ label, value }) => {
                     const chip = createChip(
-                        label ? `${label}=${value}` : value,
+                        label ? `${label} = ${zeigeWert(value)}` : zeigeWert(value),
                         'In Antwortfeld übernehmen',
                         () => {
                             if (window.CalculatorAnswerTarget?.transfer(value, chip)) return;

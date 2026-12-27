@@ -1,14 +1,15 @@
 # Spielhalle
 
-Einstieg der Arcade-Spiele unter `/spielhalle/`, verlinkt im Drei-Punkte-Menü der Kopfzeile. Man wählt ein Spiel und den Stoff (Checks aus allen Gebieten), dann startet das Spiel. Idee und Entscheidungen stehen in `docs/plattform/spiele.md` (Abschnitt „Spielhalle“); diese Datei beschreibt den Aufbau. Die Planspiele (Bude, Velotec) gehören nicht hierher, sie haben eine eigene Startseite unter `/planspiele/` (`planspiele/README.md`).
+Einstieg der Arcade-Spiele unter `/spielhalle/`, verlinkt im Drei-Punkte-Menü der Kopfzeile. Ein Klick auf ein Spiel öffnet ein Fenster mit kurzer Info, dem Stoff (Checks aus allen Gebieten) und „Spielen“. Der zuletzt gewählte Stoff ist schon eingetragen, die Liste klappt mit „Ändern“ auf und mit „Fertig“ wieder zu. Idee und Entscheidungen stehen in `docs/plattform/spiele.md` (Abschnitt „Spielhalle“); diese Datei beschreibt den Aufbau. Die Planspiele (Bude, Velotec) gehören nicht hierher, sie haben eine eigene Startseite unter `/planspiele/` (`planspiele/README.md`).
 
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite (Jekyll, Layout `shell`): Spielkacheln, Stoffauswahl aus `_data/checks.json` (Gebiet, Lernbereich, Checks), Leiste mit „Los“. |
+| `index.html` | Startseite (Jekyll, Layout `shell`): Spielkacheln und ein Fenster (`<dialog>`) mit der Stoffauswahl aus `_data/checks.json` (Gebiet, Lernbereich, Checks) und „Spielen“. |
 | `spielhalle.js` | Logik der Startseite: Auswahl, Hinweise je Spiel, Abgleich mit URL und Browser, Start. |
-| `spielhalle.css` | Gestaltung der Startseite (Graustufen; Farbe nur in den Vorschaubildern der Spiele). |
+| `spielhalle.css` | Gestaltung der Startseite: Kacheln, Stoffauswahl (auch in Meine Checks), Fenster (auch in den Planspielen). |
+| `fenster.js` | Fenster zu einem Spiel öffnen und schließen, gemeinsam mit den Planspielen. |
 | `stoff.js` | Gemeinsam für Startseite und Spiele: Format der Stoffauswahl, Speichern, Laden der Fragen. |
 | `<spiel>/index.html` | Je Spiel eine eigenständige Seite ohne Jekyll-Kopf (`spurt`, `revier`, `rotstift`), Aufbau in `<spiel>/README.md`. |
 
@@ -18,8 +19,8 @@ Eine Auswahl ist Text: je Lernbereich (Slug) die Nummern der Checks, Bereiche mi
 
 - **Reihenfolge der Fragen:** in allen Spielen gleich über `Stoff.reihum(checks)`: jeder Check einmal je Runde in zufälliger Reihenfolge, dann neu gemischt, nie derselbe Check zweimal direkt hintereinander. Ein neues Spiel nimmt seine Checks darüber.
 
-- **URL:** Startseite `/spielhalle/?spiel=revier&stoff=…`, Spiel `/spielhalle/revier/?stoff=…`. Beides ist teilbar.
-- **Browser:** `localStorage` `spielhalle-stoff` (letzte Auswahl) und `spielhalle-spiel`. Ein Spiel ohne `?stoff=` nimmt die letzte Auswahl; gibt es keine, geht es zur Startseite.
+- **URL:** Startseite `/spielhalle/?spiel=revier&stoff=…`, Spiel `/spielhalle/revier/?stoff=…`. Beides ist teilbar; der erste Link öffnet das Fenster des Spiels. Kommt man aus einem Spiel zurück (nur `?spiel=…`), bleibt das Fenster zu und der Fokus liegt auf der Kachel.
+- **Browser:** `localStorage` `spielhalle-stoff` (letzte Auswahl). Ein Spiel ohne `?stoff=` nimmt die letzte Auswahl; gibt es keine, geht es zur Startseite.
 - **Laden:** `Stoff.lade()` holt `/checks.json` und je Check `/test/<gebiet>/<lernbereich>/<check_id>.json` und liefert `{ text, lernbereiche: [{ gebiet, lernbereich, titel, url, checks: [{ id, nr, kurz, kann, fragen }] }] }`. Fragen mit `"kurz": false` und Checks ohne Fragen fallen weg. Scheitert ein Abruf am Netz oder Server, folgen bis zu zwei weitere Versuche; danach erscheint eine Meldung mit Link zum Neuladen, statt dass ein Check still fehlt. Es gibt keinen Erzeugungsschritt: Änderungen an den Testfragen sind nach dem Jekyll-Build im Spiel.
 
 ## Ein Spiel aufnehmen
@@ -30,7 +31,7 @@ Eine Auswahl ist Text: je Lernbereich (Slug) die Nummern der Checks, Bereiche mi
 3. Ausgänge zur Spielhalle (`../?spiel=<name>`): im Startbild oben links „← Spielhalle“, während des Spiels ein ✕ in der Kopfzeile, in der Auswertung ein Knopf „Zur Spielhalle“ (Spurt zusätzlich in der Pause).
    Während einer Partie fragt der Browser beim Verlassen nach (`Stoff.schuetze(() => <Partie läuft>)`, Ereignis `beforeunload`); Startbild und Auswertung lassen sich ohne Rückfrage verlassen.
 4. Am Ende einer Partie das Ergebnis festhalten: `Spielstand.melde('arcade:<name>', { checks, result })` mit den gefragten Checks (`check_id`s) und in `result` den Punkten sowie `treffer` als Paaren [richtig, gesamt] parallel zu `checks`. Bestwerte nicht selbst speichern, sondern aus `Spielstand.laeufe('arcade:<name>')` berechnen; das Menü über `Spielstand.beiAenderung` neu zeichnen. Im Browser bleiben nur Einstellungen und `gesehen`. Regeln: `docs/plattform/spiele.md`, „Speicherung: Browser und Konto“.
-5. Kachel in `index.html` ergänzen: `data-spiel` (Ordnername), `data-min` (Mindestzahl an Checks, darunter ist „Los“ gesperrt), optional `data-gut-ab` (darunter erscheint ein Hinweis), Vorschaubild als SVG in der Optik des Spiels, ein Satz zum Spiel, ein Merkmal.
+5. Kachel in `index.html` ergänzen: `data-spiel` (Ordnername), `data-min` (Mindestzahl an Checks, darunter ist „Spielen“ gesperrt), optional `data-gut-ab` (darunter erscheint ein Hinweis), Vorschaubild als SVG in der Optik des Spiels, ein Satz zum Spiel, ein Merkmal.
 
 ## Prüfen
 

@@ -9,23 +9,10 @@
     <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
     <script type="module"
-        src="{{ '/assets/js/visuals/calculator-graph-bridge.js?v=20261223-tabellen' | relative_url }}"></script>
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ '/assets/css/pen-overlay.css?v=20261221-blatt' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/tool-rail.css?v=20261221-blatt' | relative_url }}">
-    <style>
-        .check-card__runtime-task ol.qa-list,
-        .check-card__runtime-task ul.qa-list {
-            padding: 0 !important;
-            padding-inline: 0 !important;
-            padding-block: 0 !important;
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-            padding-bottom: 0 !important;
-            padding-inline-start: 0 !important;
-            padding-inline-end: 0 !important;
-        }
-    </style>
+        src="{{ '/assets/js/visuals/calculator-graph-bridge.js?v=20261227-umbau' | relative_url }}"></script>
+{% assign ist_modul = false %}{% if page.module_key != 'uebersicht' %}{% assign ist_modul = true %}
+    <link rel="stylesheet" href="{{ '/assets/css/pen-overlay.css?v=20261227-umbau' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/tool-rail.css?v=20261227-umbau' | relative_url }}">{% endif %}
 </head>
 
 <body
@@ -34,33 +21,34 @@
     data-module-key="{{ page.module_key | default: '' | escape }}"
     data-checks-url="{{ '/checks.json' | relative_url }}">
     <div class="shell">
-        {% include topbar.html %}
-        <div class="designs-body">
-            <div class="mod-main mod-main-shell">
-                <main class="mod-content mod-content-stage">
-                    {{ content }}
-                </main>
-            </div>
+        {% include leiste.html %}
+        {% if ist_modul %}{% include module/kopf.html %}{% endif %}
+        <div class="mitte mod-main">
+            {% if ist_modul %}<script>window.mcKopf();</script>{% endif %}
+            <main class="mod-content">
+                {% if page.module_key == "skript" %}<div class="mod-script-content">
+{{ content }}
+                </div>{% else %}{{ content }}{% endif %}
+            </main>
         </div>
         {% include calculator.html %}
-        {% include tool-rail.html %}
+        {% if ist_modul %}{% include tool-rail.html %}{% endif %}
     </div>
-    {% include pen-overlay.html %}
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    {% if ist_modul %}{% include pen-overlay.html %}{% endif %}
     <script
         src="{{ '/assets/js/calculator/utils.js?v=20261215-zahlformat' | relative_url }}"></script>
     <script
-        src="{{ '/assets/js/calculator/commands.js?v=20260512-calculator-integral-t-variable' | relative_url }}"></script>
+        src="{{ '/assets/js/calculator/commands.js?v=20261227-umbau' | relative_url }}"></script>
     <script
-        src="{{ '/assets/js/calculator/app.js?v=20261215-zahlformat' | relative_url }}"></script>
-    <script src="{{ '/assets/js/calculator/dock.js?v=20261112-close-btn' | relative_url }}"></script>
-    <script src="{{ '/assets/js/calculator/history.js?v=20261214-menue' | relative_url }}"></script>
-    <script src="{{ '/assets/js/calculator/answer-transfer.js?v=20261109-calculator-ux5' | relative_url }}"></script>
-    <script type="module" src="{{ '/assets/js/calculator/speech.js?v=20261201-tab-skip' | relative_url }}"></script>
-    <script type="module" src="{{ '/assets/js/app.js?v=20261225-behauptung' | relative_url }}"></script>
+        src="{{ '/assets/js/calculator/app.js?v=20261227-umbau' | relative_url }}"></script>
+    <script src="{{ '/assets/js/calculator/dock.js?v=20261227-umbau' | relative_url }}"></script>
+    <script src="{{ '/assets/js/calculator/history.js?v=20261227-umbau' | relative_url }}"></script>
+    <script src="{{ '/assets/js/calculator/answer-transfer.js?v=20261227-umbau' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/calculator/speech.js?v=20261227-umbau' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/app.js?v=20261227-umbau' | relative_url }}"></script>
+    <script src="{{ '/assets/js/rahmen.js?v=20261227-umbau' | relative_url }}"></script>
     {% include theme-script.html %}
-    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261221-blatt' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261227-umbau' | relative_url }}"></script>
     {{ page.after_scripts }}
 </body>
 

@@ -1,14 +1,15 @@
-import { initTrainingModule } from "./modules/training.js?v=20261225-behauptung";
-import { initRecallModule } from "./modules/recall.js?v=20261225-behauptung";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261225-behauptung";
-import { initTestModule } from "./modules/test.js?v=20261225-behauptung";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261223-tabellen";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261221-blatt";
-import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261223-tabellen";
-import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
-import { initWarmupModule } from "./modules/warmup.js?v=20261225-behauptung";
-import { initVideoModule } from "./modules/video.js?v=20261225-behauptung";
-import "./modules/ui/tool-panel.js?v=20261223-tabellen"; // Werkzeugleiste aller Modulseiten
+import { initTrainingModule } from "./modules/training.js?v=20261227-umbau";
+import { initRecallModule } from "./modules/recall.js?v=20261227-umbau";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261227-umbau";
+import { initTestModule } from "./modules/test.js?v=20261227-umbau";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261227-umbau";
+import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261227-umbau";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261227-umbau";
+import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261227-umbau";
+import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-umbau";
+import { initWarmupModule } from "./modules/warmup.js?v=20261227-umbau";
+import { initVideoModule } from "./modules/video.js?v=20261227-umbau";
+import "./modules/ui/tool-panel.js?v=20261227-umbau"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
@@ -262,6 +263,8 @@ function scrollToTargetId(targetId, retries = 8) {
   if (!targetId) return;
 
   const target = document.getElementById(targetId);
+  // Karten der Bühne: Der Check ist schon gewählt (ui/check-stage.js), der Modulkopf soll sichtbar bleiben
+  if (target?.closest(".check-stage")) return;
   if (target) {
     requestAnimationFrame(() => {
       suppressScrollSaveFor(900);
@@ -286,11 +289,7 @@ function scrollToSkriptTargetId(targetId, retries = 8, behavior = "auto") {
       suppressScrollSaveFor(900);
 
       const scrollContainer = document.querySelector(".mod-main");
-      const navWrap = document
-        .querySelector("#skript-h2-jump-nav")
-        ?.closest(".check-jump-nav-wrap");
-      const navWrapH = navWrap ? navWrap.offsetHeight : 0;
-      const offset = navWrapH + 12;
+      const offset = 12;
 
       if (scrollContainer) {
         const containerRect = scrollContainer.getBoundingClientRect();
@@ -313,21 +312,19 @@ function scrollToSkriptTargetId(targetId, retries = 8, behavior = "auto") {
   setTimeout(() => scrollToSkriptTargetId(targetId, retries - 1, behavior), 120);
 }
 
-function scheduleSkriptTargetAlignment(targetId) {
-  if (!targetId) return;
-
-  const passesMs = [160, 420, 860, 1300];
-  passesMs.forEach((delay) => {
-    window.setTimeout(() => {
-      if (userInteractedSinceBootstrap) return;
-      scrollToSkriptTargetId(targetId, 0, "auto");
-    }, delay);
-  });
-
-  window.addEventListener("load", () => {
-    if (userInteractedSinceBootstrap) return;
+// Beispiele, Formeln und Diagramme kommen nach und nach und verschieben das Ziel: bei jeder Höhenänderung neu
+// ausrichten, bis der Nutzer selbst scrollt oder tippt.
+function haltSkriptZiel(targetId) {
+  const inhalt = document.querySelector(".mod-script-content");
+  if (!targetId || !inhalt) return;
+  const beobachter = new ResizeObserver(() => {
+    if (userInteractedSinceBootstrap) {
+      beobachter.disconnect();
+      return;
+    }
     scrollToSkriptTargetId(targetId, 0, "auto");
-  }, { once: true });
+  });
+  beobachter.observe(inhalt);
 }
 
 function setManualScrollRestoration() {
@@ -483,15 +480,12 @@ async function bootstrap() {
 
   // Static pages such as skript rely on markdown content already in the DOM.
   if (context.moduleKey === "skript") {
-    await initSkriptHeadingNav({
-      root: contentRoot,
-      lernbereich: context.lernbereich,
-    });
-    scriptContentRoot = contentRoot.querySelector(":scope > .mod-script-content") || contentRoot;
+    initSkriptHeadingNav({ root: contentRoot });
+    scriptContentRoot = contentRoot.querySelector(".mod-script-content") || contentRoot;
 
     if (explicitTargetId) {
       scrollToSkriptTargetId(explicitTargetId, 2, "auto");
-      scheduleSkriptTargetAlignment(explicitTargetId);
+      haltSkriptZiel(explicitTargetId);
       handledSkriptTargetEarly = true;
     }
 
@@ -503,13 +497,14 @@ async function bootstrap() {
 
   if (context.moduleKey === "skript" && scriptContentRoot) {
     refreshSkriptTables(scriptContentRoot);
+    initSkriptFormeln(scriptContentRoot);
   }
 
   if (explicitTargetId) {
     if (context.moduleKey === "skript") {
       if (!handledSkriptTargetEarly) {
         scrollToSkriptTargetId(explicitTargetId, 10, "auto");
-        scheduleSkriptTargetAlignment(explicitTargetId);
+        haltSkriptZiel(explicitTargetId);
       }
     } else {
       scrollToTargetId(explicitTargetId);

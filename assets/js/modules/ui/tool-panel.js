@@ -3,8 +3,7 @@
 // flüchtige Markierung auf dem Seiteninhalt und wirkt nie in Leiste oder Spalte.
 // Oben die Werkzeuge zum sichtbaren Check (Tipps, Beispiel, KI, Notizen), darunter die allgemeinen (Rechner, Blatt;
 // Stift und Vollbild steuern pen-overlay.js bzw. theme-script). Alle außer Stift und Vollbild öffnen die Spalte
-// neben der Leiste; erneuter Klick schließt sie. Schmal (≤ 680 px): dieselben Werkzeuge im ⋮-Menü der Kopfzeile,
-// ohne Blatt (dort ist der Stift aus).
+// neben der Leiste; erneuter Klick schließt sie. Schmal (< 700 px) steht die Leiste unten, ohne Blatt.
 // Blatt: kariert, ohne Check-Bezug, nur zum Schreiben mit dem Stift; nichts wird gespeichert, die Striche
 // bleiben bis zum Neuladen der Seite (das Blatt bleibt im DOM, pen-overlay.js zeichnet in der Spalte).
 //
@@ -14,7 +13,7 @@
 // Öffnen/Andocken der Spalte: assets/js/calculator/dock.js (window.toggleCalculatorOverlay).
 
 import { fetchBeispielHtml } from "../beispiel-loader.js?v=20261127-venn";
-import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261223-tabellen";
+import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261227-umbau";
 import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261221-blatt";
 
 // Sperren je Modul mit Grund (Tooltip). Test und Recall: Abruf ohne Hilfen; der Rechner bleibt frei.
@@ -32,9 +31,9 @@ const MODULE_LOCKS = {
   },
 };
 const CHECK_TOOLS = new Set(["tipps", "beispiel", "ki", "notizen"]);
-const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", notizen: "Meine Notizen", rechner: "Taschenrechner", blatt: "Blatt" };
-// Schmal ist der Stift aus (pen-overlay.css), ein Blatt hätte dort keinen Zweck
-const SCHMAL = window.matchMedia("(max-width: 680px)");
+const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", notizen: "Meine Notizen", rechner: "Rechner", blatt: "Blatt" };
+// Schmal fehlt der Platz für ein Blatt zum Schreiben
+const SCHMAL = window.matchMedia("(max-width: 699.98px)");
 const BEISPIEL_CACHE = new Map();
 const kiPrompts = new Map();
 
@@ -64,23 +63,19 @@ function getTipps(check) {
   return Array.isArray(check?.Tipps) ? check.Tipps.map(normalizeTipp).filter((tipp) => tipp.response) : [];
 }
 
-// Tipps als Liste im gleichen Markup wie im Recall (recall-list, recall-tipp__cue/__response).
 function buildTippsList(check) {
   const tipps = getTipps(check);
   if (!tipps.length) return null;
   const list = document.createElement("ul");
-  list.className = "recall-list recall-list--tips tool-tipps";
+  list.className = "tool-tipps";
   tipps.forEach((tipp) => {
     const item = document.createElement("li");
-    item.className = "recall-list__item";
     if (tipp.cue) {
-      const cue = document.createElement("span");
-      cue.className = "recall-tipp__cue";
+      const cue = document.createElement("b");
       cue.textContent = tipp.cue;
       item.appendChild(cue);
     }
     const response = document.createElement("span");
-    response.className = "recall-tipp__response";
     response.textContent = tipp.response;
     item.appendChild(response);
     list.appendChild(item);
@@ -119,11 +114,6 @@ function sync() {
     button.title = reason ? `${label}: ${reason}` : label;
     button.setAttribute("aria-pressed", open && activeTool === tool ? "true" : "false");
   });
-  document.querySelectorAll("[data-tool-menu]").forEach((item) => {
-    const reason = lockReason(item.dataset.toolMenu);
-    item.disabled = Boolean(reason);
-    item.title = reason;
-  });
 }
 
 /* ───────────────────────── Spalte ───────────────────────── */
@@ -136,7 +126,7 @@ async function typeset(node) {
   }
 }
 
-// Nur das Werkzeug: der Check steht schon in Reiterleiste und Kartenkopf.
+// Nur das Werkzeug: der Check steht schon im Modulkopf.
 function setTitle(tool) {
   const title = $("toolRefTitle");
   if (title) title.textContent = TOOL_LABELS[tool] || "";
@@ -150,7 +140,7 @@ function renderKi(body, token) {
   intro.textContent = entry?.intro || "";
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "tool-ki__btn";
+  button.className = "knopf knopf--haupt";
   button.textContent = "Auftrag kopieren";
   const status = document.createElement("p");
   status.className = "tool-ki__status";
@@ -344,23 +334,11 @@ function bind() {
   document.querySelectorAll("#toolRail [data-tool]").forEach((button) => {
     button.addEventListener("click", () => selectTool(button.dataset.tool));
   });
-  document.querySelectorAll("[data-tool-menu]").forEach((item) => {
-    item.addEventListener("click", () => {
-      item.closest("details")?.removeAttribute("open");
-      selectTool(item.dataset.toolMenu);
-    });
-  });
-  // „Taschenrechner“ im ⋮-Menü (schmal) verhält sich wie der Rechner-Knopf der Leiste.
-  $("calculatorToggleMenu")?.addEventListener("click", (event) => {
-    event.stopImmediatePropagation();
-    $("calculatorToggleMenu").closest("details")?.removeAttribute("open");
-    selectTool("rechner");
-  }, { capture: true });
   $("toolRefClose")?.addEventListener("click", closeColumn);
   $("toolRefLeeren")?.addEventListener("click", () => {
     window.dispatchEvent(new CustomEvent("pen:leeren", { detail: { root: $("toolRefBlatt") } }));
   });
-  // Fenster wird schmal, während das Blatt offen ist: schließen (Stift ist dort aus)
+  // Fenster wird schmal, während das Blatt offen ist: schließen
   SCHMAL.addEventListener("change", () => {
     if (SCHMAL.matches && isOpen() && activeTool === "blatt") closeColumn();
     sync();

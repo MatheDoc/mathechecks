@@ -3,7 +3,7 @@ layout: null
 permalink: /lernbereiche/analysis/quadratische-funktionen/beispiele/11-boegen-flugbahnen.html
 ---
 
-Das Tor einer Lagerhalle hat die Form eines Parabelbogens. Es ist am Boden 10 m breit und in der Mitte 5 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter, der Ursprung liegt am linken Rand des Tors auf dem Boden.
+Das Tor einer Lagerhalle hat die Form eines Parabelbogens. Es ist am Boden 10 m breit und in der Mitte 5 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter, der Ursprung liegt am linken Rand des Tors auf dem Boden.
 
 **a)** Bestimme die Gleichung der Funktion $f$, die das Tor beschreibt, in Normalform.
 
@@ -31,13 +31,13 @@ Das Tor einer Lagerhalle hat die Form eines Parabelbogens. Es ist am Boden 10 m 
 
     $$f(x)=-0{,}2(x^2-10x+25)+5=-0{,}2x^2+2x$$
 
-**b)** Berechne die Höhe des Tors 2 m vom linken Rand entfernt.
+**b)** Berechne die Höhe des Tors 2 m vom linken Rand entfernt.
 
 $$f(2)=-0{,}2\cdot 4+4=3{,}2$$
 
-Das Tor ist dort 3,2 m hoch.
+Das Tor ist dort 3,2 m hoch.
 
-**c)** Bestimme, wie breit das Tor in 1,8 m Höhe ist.
+**c)** Bestimme, wie breit das Tor in 1,8 m Höhe ist.
 
 $$\begin{align*}
 -0{,}2x^2+2x &= 1{,}8 \\
@@ -45,9 +45,9 @@ x^2-10x+9 &= 0 \\
 x_{1,2} &= 5\pm\sqrt{25-9}=5\pm 4
 \end{align*}$$
 
-Die Stellen sind $1$ und $9$. In 1,8 m Höhe ist das Tor $9-1=8$ m breit.
+Die Stellen sind $1$ und $9$. In 1,8 m Höhe ist das Tor $9-1=8$ m breit.
 
-**d)** Ein Lkw ist 2,5 m breit und 4,5 m hoch. Passt er genau in der Mitte durch das Tor?
+**d)** Ein Lkw ist 2,5 m breit und 4,5 m hoch. Passt er genau in der Mitte durch das Tor?
 
 Der Lkw reicht von $5-1{,}25=3{,}75$ bis $6{,}25$. Am Rand des Lkws ist das Tor
 

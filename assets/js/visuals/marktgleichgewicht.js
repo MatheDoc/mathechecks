@@ -12,7 +12,7 @@
  * No DOM access apart from theme colors, no Plotly call.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261223-tabellen";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261227-umbau";
 
 const FARBE_NACHFRAGE = "#1f77b4";
 const FARBE_ANGEBOT = "#d62728";
@@ -123,7 +123,7 @@ export function buildMarktgleichgewichtFigure({
             mode: "lines",
             name: "p<sub>N</sub>(x)",
             line: { width: 2.5, color: FARBE_NACHFRAGE },
-            hovertemplate: `x = %{x:.2f} ${einheitX}<br>p<sub>N</sub>(x) = %{y:.2f} ${einheitP}<extra></extra>`,
+            hovertemplate: `x = %{x:,.2f} ${einheitX}<br>p<sub>N</sub>(x) = %{y:,.2f} ${einheitP}<extra></extra>`,
         },
         {
             x: [0, xEndeA],
@@ -132,7 +132,7 @@ export function buildMarktgleichgewichtFigure({
             mode: "lines",
             name: "p<sub>A</sub>(x)",
             line: { width: 2.5, color: FARBE_ANGEBOT },
-            hovertemplate: `x = %{x:.2f} ${einheitX}<br>p<sub>A</sub>(x) = %{y:.2f} ${einheitP}<extra></extra>`,
+            hovertemplate: `x = %{x:,.2f} ${einheitX}<br>p<sub>A</sub>(x) = %{y:,.2f} ${einheitP}<extra></extra>`,
         }
     );
 
@@ -144,7 +144,7 @@ export function buildMarktgleichgewichtFigure({
             mode: "markers",
             name: "Marktgleichgewicht",
             marker: { color: textFarbe, size: 9, line: { color: "white", width: 1 } },
-            hovertemplate: `x<sub>G</sub> = %{x:.2f} ${einheitX}<br>p<sub>G</sub> = %{y:.2f} ${einheitP}<extra></extra>`,
+            hovertemplate: `x<sub>G</sub> = %{x:,.2f} ${einheitX}<br>p<sub>G</sub> = %{y:,.2f} ${einheitP}<extra></extra>`,
             cliponaxis: false,
         });
         shapes.push(...hilfslinie(markt.xG, markt.pG, linie));
@@ -169,7 +169,7 @@ export function buildMarktgleichgewichtFigure({
             mode: "lines",
             name: "festgelegter Preis P",
             line: { width: 2, color: FARBE_PREIS, dash: "dash" },
-            hovertemplate: `P = %{y:.2f} ${einheitP}<extra></extra>`,
+            hovertemplate: `P = %{y:,.2f} ${einheitP}<extra></extra>`,
         });
         const links = Math.min(xN, xA);
         const rechts = Math.max(xN, xA);
@@ -206,7 +206,6 @@ export function buildMarktgleichgewichtFigure({
         ...(titel
             ? { title: { text: titel, x: 0.5, xanchor: "center", font: { color: textFarbe, size: 16 } } }
             : {}),
-        separators: ",.",
         xaxis: {
             ...(xAchse ? { title: { text: xAchse } } : {}),
             range: [0, xMax],

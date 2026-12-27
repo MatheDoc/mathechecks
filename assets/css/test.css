@@ -1,0 +1,41 @@
+/* ═══ Test (modules/test.js) ═══
+   Eine Frage zur Zeit in zentrierter Spalte, Antworten immer untereinander. Antippen wählt, gewertet wird mit
+   „Antworten“ im Kartenfuß. Karte, Kopf, Kreise und Fuß: cards.css. */
+
+/* Platz reserviert: Eine Fehlermeldung schiebt nichts */
+.test-load-error {
+    min-height: 1.5em;
+    margin: 10px 0 0;
+    color: var(--rose);
+    font-size: .92rem;
+}
+
+/* Bis die Formeln gesetzt sind, bleibt die Frage unsichtbar: kein Aufblitzen von LaTeX, kein Nachrutschen */
+.test-lauf.setzt-formeln {
+    visibility: hidden;
+}
+
+/* Zwei Zeilen reserviert: Auswerten verschiebt nichts. Außenabstand für den stehenden Kartenfuß (scrollIntoView) */
+.test-feedback {
+    min-height: 3.1em;
+    margin: 20px 0 0;
+    scroll-margin-bottom: 96px;
+    color: var(--text-body);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.test-feedback.is-correct strong {
+    color: var(--green);
+}
+
+.test-feedback.is-incorrect strong {
+    color: var(--rose);
+}
+
+@media (max-width: 480px) {
+    /* Fragenzähler und zehn Kreise füllen den Kopf; die Quote zeigt der Abschluss */
+    .check-card--test:has(.check-card__kreis) .check-card__rate-badge {
+        display: none;
+    }
+}

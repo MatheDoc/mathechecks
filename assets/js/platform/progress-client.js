@@ -35,9 +35,11 @@ async function getAuthenticatedSupabaseClient() {
   }
 
   if (!sessionData?.session?.user) {
+    document.documentElement.classList.remove("mit-konto");
     return { supabase, ok: false, skipped: true, reason: "signed-out" };
   }
 
+  document.documentElement.classList.add("mit-konto"); // Quoten im Kartenkopf zeigen (cards.css)
   return { supabase, ok: true };
 }
 

@@ -25,7 +25,7 @@ Die Quote ist ein didaktisches Instrument für Kompetenzerleben, keine Zeugnisno
 Jedes logische Antwortfeld einer Trainingsaufgabe endet in genau einem von zwei Zuständen. Zusammengesetzte Controls wie Zahl plus „existiert nicht“ (`NUMERICAL_OPT`) zählen als ein Feld. Es ist gleich, ob das Feld unter einer Teilaufgabe oder in einer Darstellung (Vier-Felder-Tafel, Tabelle …) steht:
 
 - **beantwortet:** Der Nutzer hat das Feld über `n >= 1` Versuche schließlich korrekt gelöst. „Prüfen“ prüft alle ausgefüllten, noch offenen Felder; ein Versuch zählt nur, wenn der Wert des Felds seit der letzten Prüfung **neu** ist. Ein stehengelassener falscher Wert kostet also beim Prüfen anderer Felder nichts zusätzlich.
-- **aufgelöst:** Der Nutzer hat die Lösung dieses Felds abgerufen (Auge im rot markierten Feld) oder „Alle Lösungen zeigen“ gewählt, bevor das Feld korrekt geprüft war. Die Lösung erscheint als Schild am Feldrand, die eigene Eingabe bleibt stehen.
+- **aufgelöst:** Der Nutzer hat die Lösung dieses Felds abgerufen (Auge im rot markierten Feld) oder „Lösungen zeigen“ gewählt, bevor das Feld korrekt geprüft war. Die Lösung erscheint als Schild am Feldrand, die eigene Eingabe bleibt stehen.
 
 Der Feldscore ist:
 
@@ -36,7 +36,7 @@ Der Feldscore ist:
 
 `p = 0.5` ergibt: 1. Versuch `1.0`, 2. Versuch `0.5`, 3. Versuch `0.0`. Kleinere `p` machen das Weiterprobieren milder.
 
-Bereits korrekt geprüfte Felder behalten ihren Score (und sind gesperrt), auch wenn anschließend „Alle Lösungen zeigen“ gewählt wird; nur noch offene Felder werden aufgelöst. Bloß eingetragene, ungeprüfte Werte zählen nicht als korrekt beantwortet.
+Bereits korrekt geprüfte Felder behalten ihren Score (und sind gesperrt), auch wenn anschließend „Lösungen zeigen“ gewählt wird; nur noch offene Felder werden aufgelöst. Bloß eingetragene, ungeprüfte Werte zählen nicht als korrekt beantwortet.
 
 ### Taskscore
 
@@ -51,8 +51,8 @@ Technisch meldet `task-render.js` alle Felder als **eine** Gruppe in `question_f
 ### Gate-Regeln
 
 - Das Falsch-/Richtig-Styling nach dem Prüfen beeinflusst die Wertung nicht.
-- Die Lösung eines Felds (Auge) setzt nur dieses Feld auf `0`. „Alle Lösungen zeigen“ setzt alle **noch nicht korrekt geprüften Felder** auf `0`; bereits erzielte Feldscores bleiben erhalten.
-- „Alle Lösungen zeigen“ **vor dem ersten Prüfen** macht den Durchgang ungewertet (`solutionsRevealedGlobally`, Quote bleibt unverändert, siehe Modulabschluss).
+- Die Lösung eines Felds (Auge) setzt nur dieses Feld auf `0`. „Lösungen zeigen“ setzt alle **noch nicht korrekt geprüften Felder** auf `0`; bereits erzielte Feldscores bleiben erhalten.
+- „Lösungen zeigen“ **vor dem ersten Prüfen** macht den Durchgang ungewertet (`solutionsRevealedGlobally`, Quote bleibt unverändert, siehe Modulabschluss).
 
 ### Wertungszeitpunkt
 
@@ -103,20 +103,20 @@ Seit 2026-12-14 ersetzt der **Modulabschluss** das Abschluss-Popup (`assets/js/m
 
 - **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Fragen sitzen (oder mit dem Klick auf „Zum Abschluss“, wenn Lücken offen bleiben), Feynman wenn die KI-Auswertung vollständig vorliegt (gespeichert wird dort erst, wenn alles gut erklärt oder aufgelöst ist, sonst mit dem Klick auf „Zum Abschluss“). Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote), unabhängig davon, ob der Abschluss geöffnet wird.
 - Dann wird der **Hauptknopf unten rechts** im Kartenfuß zu „Zum Abschluss →“. Erst der Klick zeigt die **Abschlussansicht in derselben Karte** (Kopf und Kartenmaß bleiben, kein Overlay): Ergebnis dieses Durchgangs in Prozent (ohne Konto lokal nach derselben Formel wie auf dem Server; Recall und Feynman ohne Konto ohne Zahl), mit Konto die Modulquote mit Tendenz („Trainings-Quote für diesen Check: 72 % → 85 % +13“, Zuwachs grün, Rückgang sachlich), eine Empfehlung mit Hauptknopf und höchstens einer Alternative, im Fuß „← Zurück“ (zur Karte, etwa um Lösungen zu lesen), „Wiederholen“ und „Zur Übersicht“.
-- **Ohne KI-Auswertung** (kein Konto, Tageslimit) zeigen Recall („Lösungen ansehen“) und Feynman („Auflösung ansehen“) die Lösungen zum Selbstvergleich und führen dann ohne Wertung zum Abschluss; nur „Lösungsweg erklären“ in Feynman führt direkt dorthin. Der Anmelde- bzw. Limit-Hinweis steht von Anfang an im Kartenfuß.
+- **Ohne KI-Auswertung** (kein Konto, Tageslimit) zeigen Recall („Lösungen ansehen“) und Feynman („Auflösung ansehen“) die Lösungen zum Selbstvergleich und führen dann ohne Wertung zum Abschluss; nur „Lösungsweg erklären“ in Feynman führt direkt dorthin. Der Anmelde- bzw. Limit-Hinweis steht in Recall unter dem Startknopf, in Feynman von Anfang an im Kartenfuß.
 - **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
-- **Ungewerteter Durchgang:** Wurde „Alle Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis.
-- Eine neue Trainingsaufgabe wählt man auch am Abzeichen „#n“ im Kartenkopf („Zufällige Aufgabe“ oder Nummer).
+- **Ungewerteter Durchgang:** Wurde „Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis.
+- Eine neue Trainingsaufgabe wählt man auch links im Kartenkopf („Aufgabe 4 von 20“: zufällige Aufgabe oder Nummer).
 
 ### Ablauf im Training
 
-Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scrollenden Kartenkörper, wie die Navigation im Warm-Up): „Alle Lösungen zeigen“, ein Hinweisplatz (nur „Lösungen eingeblendet, nicht gewertet“; richtig und falsch zeigen die Felder selbst) und „Prüfen“. Eingabefelder stehen unter den Teilaufgaben oder direkt in einer Darstellung (z. B. Zellen der Vier-Felder-Tafel, `visual.spec.felder`). Enter in einem Feld prüft ebenfalls. Nichts verschiebt sich dabei (feste Feldbreiten, Lösungsschild über dem Feldrand, fester Platz für den Hinweis).
+Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scrollenden Kartenkörper, wie die Navigation im Warm-Up): „Lösungen zeigen“, ein Hinweisplatz (nach dem Prüfen z. B. „2 Felder stimmen noch nicht“, am Ende „3 von 4 richtig“ oder „Lösungen eingeblendet, nicht gewertet“) und „Prüfen“. Eingabefelder stehen unter den Teilaufgaben oder direkt in einer Darstellung (z. B. Zellen der Vier-Felder-Tafel, `visual.spec.felder`). Enter in einem Feld prüft ebenfalls. Nichts verschiebt sich dabei (feste Feldbreiten, Lösungsschild über dem Feldrand, fester Platz für den Hinweis).
 
 1. Eintragen, so viel man will, und prüfen. Leere Felder bleiben neutral; so lassen sich Zwischenergebnisse einzeln prüfen (Folgefehler vermeiden), ohne Haken an jedem Feld.
 2. Richtig: grün und gesperrt. Falsch: rot; im Feld erscheint statt des Mikrofons ein Auge.
 3. Neue Eingabe im roten Feld: Markierung weg, Mikrofon wieder da; erneutes Prüfen zählt einen Versuch.
 4. Auge: Lösung dieses Felds als grünes Schild am Feldrand, die eigene Eingabe bleibt rot stehen; Feld gesperrt, Score `0`.
-5. „Alle Lösungen zeigen“: Schilder an allen offenen Feldern; vor dem ersten Prüfen ungewertet.
+5. „Lösungen zeigen“: Schilder an allen offenen Feldern; vor dem ersten Prüfen ungewertet.
 6. Fertig ist die Aufgabe, wenn jedes Feld richtig oder aufgelöst ist.
 
 **Versuchszählung bei mehreren Feldern:** Jede Prüfung erhöht `n` für jedes ausgefüllte, noch offene Feld, dessen Wert seit der letzten Prüfung neu ist. Leere, unveränderte, bereits korrekt beantwortete oder aufgelöste Felder erhalten keinen weiteren Versuch. Schrittweises Ausfüllen bleibt möglich; Fehlversuche eines Felds zählen dabei auch dann, wenn andere Felder noch leer sind. Nach korrekter Prüfung oder Auflösung ist dessen Score für diesen Durchgang festgeschrieben.
@@ -146,14 +146,14 @@ Namen sind teils Platzhalter; maßgeblich ist die Trennung zwischen Rohversuch (
 
 1. Erste korrekte Beantwortung aller Fragen einer Aufgabe ergibt Taskscore `1.0`.
 2. Ein im zweiten Versuch gelöstes Feld trägt bei `p = 0.5` den Feldscore `0.5`.
-3. Die Lösung eines Felds setzt nur dieses Feld auf `0`; „Alle Lösungen zeigen“ nur die noch offenen. Bereits korrekt geprüfte Felder behalten ihre Scores.
+3. Die Lösung eines Felds setzt nur dieses Feld auf `0`; „Lösungen zeigen“ nur die noch offenen. Bereits korrekt geprüfte Felder behalten ihre Scores.
 4. Drei aufeinanderfolgende perfekte Varianten heben die Check-Quote auf `100 %`, auch nach schwachem Start.
 5. Ein alter schwacher Taskscore verliert mit jeder neuen Variante an Gewicht und fällt nach `N` Varianten aus dem Fenster.
 6. Training eines Checks der Auswahl hebt die Auswahl-Quote.
 7. Die Lernbereichs-Quote berücksichtigt nur trainierte Checks.
 8. Der Modulabschluss zeigt nach jedem Training mit Konto die Tendenz der Quote; aufwärts motivierend, abwärts sachlich.
 9. `recall`/`feynman` erzeugen keine Quote und kein Delta **in diesem Training-Quote-Modell**. Beide haben eigene, separate Read-Models und ändern nichts am Training-Quote-Verhalten.
-10. „Alle Lösungen zeigen“ vor dem ersten Prüfen macht den Durchgang ungewertet; danach wird gewertet.
+10. „Lösungen zeigen“ vor dem ersten Prüfen macht den Durchgang ungewertet; danach wird gewertet.
 11. Zwei Felder, eines sofort richtig und eines aufgelöst, ergeben Taskscore `0.5`.
 12. Zwei Felder, eines sofort richtig und eines im zweiten Versuch richtig, ergeben Taskscore `0.75`.
 13. Jede Eingabe zählt gleich viel, egal ob sie unter einer Teilaufgabe oder in einer Darstellung steht.
@@ -170,9 +170,9 @@ Die Recall-Quote ist **kein Teil** der obigen Trainings-Quote und beeinflusst si
 
 **Ablauf** (seit 2026-12-25): Recall fragt zuerst ab und zeigt Lösungen erst danach.
 
-1. **Fragen:** alle Fragen des Checks, einzeln nacheinander (zum Vergleich mit `?fragen=alle` auf einer Seite). Leere Felder sind erlaubt und zählen ohne KI-Anfrage als nicht gewusst.
+1. **Fragen:** alle Fragen des Checks, einzeln nacheinander. Leere Felder sind erlaubt und zählen ohne KI-Anfrage als nicht gewusst.
 2. **Auswertung:** am Ende einmal gebündelt mit KI. Der serverseitige Proxy `supabase/functions/recall-evaluate` hält den Gemini-API-Key und liefert je Item einen Score `0.0–1.0` und einen kurzen Hinweis. Alle Antworten gehen als Kontext mit, bewertet werden nur die ausgefüllten Fragen der Runde.
-3. **Lücken einprägen:** Falsches und Leeres zeigt die Lösung, teilweise Richtiges in der ersten Runde nur den Hinweis (Lösung über das Auge). Der Hauptknopf „Lücken abfragen“ wird nach einer kurzen Lesezeit frei (3 s je Lücke, höchstens 12 s).
+3. **Lücken einprägen:** Die Auswertung ist eine Liste (Frage, eigene Antwort, Hinweis, Lösung), Lücken zuerst. Falsches und Leeres zeigt die Lösung, teilweise Richtiges in der ersten Runde nur den Hinweis (Lösung über „Lösung zeigen“). Der Hauptknopf „Lücken abfragen“ wird nach einer kurzen Lesezeit frei (3 s je Lücke, höchstens 12 s).
 4. **Lücken abfragen:** nur die Lücken, beliebig viele Runden. „Zum Abschluss“ geht jederzeit nach einer Auswertung.
 
 Die Lösung erscheint immer erst nach dem ersten Versuch. Eine Lücke, die danach sitzt, zählt deshalb wie ein richtiger zweiter Versuch im Training, nicht als aufgelöst.
@@ -204,7 +204,7 @@ Die Bewertung erscheint inline am jeweiligen Feld: grün, gelb (teilweise) oder 
 Die Feynman-Quote ist **kein Teil** der Trainingsquote und beeinflusst sie nicht. Sie misst, ob jemand fachlich tragfähig erklären kann. Zwei Aktivitäten in derselben Karte (seit 2026-12-25), beide zählen gleich für dieselbe Quote:
 
 - **Behauptungen** (Einstieg): zwei falsche Behauptungen je Check aus `_data/behauptungen/`. Aufgabe: „Erkläre, was daran falsch ist und wie es richtig geht.“
-- **Lösungsweg erklären** (anspruchsvoller): zufällig gezogene Aufgabe aus derselben Sammlung wie im Training, je Teilfrage ein Erklärfeld. Erreichbar unten links im Kartenfuß und im Abschluss. Beim Wechsel behält jede Aktivität ihren Stand.
+- **Lösungsweg erklären** (anspruchsvoller): zufällig gezogene Aufgabe aus derselben Sammlung wie im Training, je Teilfrage ein Erklärfeld. Umschalter „Behauptungen | Lösungsweg“ links im Kartenkopf, daneben beim Lösungsweg die Aufgabenwahl; dazu der Weg über den Abschluss. Beim Wechsel behält jede Aktivität ihren Stand.
 
 ### Bewertung
 
@@ -219,7 +219,7 @@ Score-Skala:
 
 ### Taskscore und Aggregation
 
-`task_score = Summe der Item-Scores / checkableCount`. Für jedes Item gilt wie bei Recall `s = s_1 + (s_best - s_1) · w` mit `w = 0,5`.  Wer über das Auge die Lösung aufdeckt, bekommt für dieses Feld `0` (`itemRevealed`).
+`task_score = Summe der Item-Scores / checkableCount`. Für jedes Item gilt wie bei Recall `s = s_1 + (s_best - s_1) · w` mit `w = 0,5`.  Wer die Lösung aufdeckt („Lösung zeigen“), bekommt für dieses Feld `0` (`itemRevealed`).
 
 **Ein Ereignis je Durchgang:** gespeichert wird, sobald alle Felder gut erklärt oder aufgelöst sind, sonst mit „Zum Abschluss“. Nachbessern verbessert so denselben Durchgang und erzeugt keinen zweiten. Mit dem Abschluss erscheinen alle Auflösungen; das ändert den Score nicht. Fällt die KI aus, bleiben die Erklärungen stehen („Erneut versuchen“ oder „Selbst vergleichen“); ohne jede Bewertung wird nichts gespeichert.
 
@@ -237,7 +237,7 @@ mit eigenen Parametern `feynman_proficiency.window_size` (Default `3`), `feynman
 
 ### UI
 
-Behauptungen: je Zeile links die Behauptung, rechts das Erklärfeld, darunter Auflösung und Rückmeldung; auf schmalen Karten untereinander. Der Lösungsweg nutzt das breite Aufgabenlayout aus dem Training: links Einleitung/Visualisierung, rechts Teilfragen mit freien Erklärungstextfeldern und Mikrofon. Die Bewertung erscheint inline am jeweiligen Feld: grün `gut erklärt`, orange `nachbessern`, rot `noch unklar`. Der freie Abschluss und der Feed-Abschluss werden erst nach einer vollständigen KI-Auswertung aktiv. Dashboard und Kartenheader zeigen die Feynman-Quote als dritte eigenständige Quote neben Training und Recall.
+Behauptungen: eine zentrierte Spalte, je Behauptung darunter das Erklärfeld. Der Lösungsweg nutzt das breite Aufgabenlayout aus dem Training: links Einleitung/Visualisierung, rechts Teilfragen mit freien Erklärungstextfeldern und Mikrofon. Die Bewertung erscheint unter dem jeweiligen Feld: grün „Gut erklärt.“, gelb „Da fehlt noch etwas.“, rot „Das stimmt noch nicht.“, dazu der Hinweis der KI; er bleibt beim Nachbessern lesbar. Bei Gelb und Rot wartet die Lösung hinter „Lösung zeigen“ bzw. „Auflösung zeigen“. Der freie Abschluss und der Feed-Abschluss werden erst nach einer vollständigen KI-Auswertung aktiv. Dashboard und Kartenheader zeigen die Feynman-Quote als dritte eigenständige Quote neben Training und Recall.
 
 ## Warm-Up-Quote (separates, paralleles Read-Model)
 
