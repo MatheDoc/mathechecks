@@ -19,7 +19,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     ok(Math.abs(tb - s.tBest) < 1e-9, `${wo} bester Ausbau ${s.tBest} statt ${tb}`); ok(l.umbau === 'lohnt' ? tb > s.b && best > 0 : tb === s.b && (l.umbau === 'zuteuer' ? best === 0 : best === s.B), wo + ' Aussage');
     ok(P.werteUmbau(s, 0).G === P.werteUmbau(s, s.b).G && s.tBest <= s.tMax && s.P > s.aFest, wo + ' Rahmen');
     /* Fragen */
-    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 3 && F.filter(q => q.zwei).length === 3, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 9 && F.filter(q => q.wert === Kern.GROSS).length === 3 && F.filter(q => q.zwei).length === 4, wo + ' Fragen');
     for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; ok(isFinite(q.soll) && Kern.stimmt(q, q.soll) && Kern.stimmt(q, Math.round(q.soll * 100) / 100), wo + ' ' + q.id + ' ' + q.soll); if (q.einheit === 'Stück') ok(Number.isInteger(q.soll), wo + ' ganze ' + q.id);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id)); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
     [P.fertiger, P.jahr, P.angebot].forEach(f => textOk(f(s)[1], wo)); textOk([P.KaTex(s), P.KtTex(s)], wo + ' Terme');
@@ -30,7 +30,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     const w1 = v => pkt[P.werteGrenze(s, v).stufe], w2 = v => pkt[P.werteUmbau(s, v).stufe]; ok(w2(s.tBest) === 100, wo + ' beste Entscheidung 2');
     plus('E1 mittlere Kurve', w1(s.kurven[1])); plus('E1 Mitte aus a1 und a2', w1((s.a1 + s.a2) / 2)); plus('E1 Hälfte von q', w1(s.q / 2)); plus('E1 feste Kosten falsch', w1(s.aFix)); plus('E1 ohne Verlust', w1(s.aNull));
     plus('E2 nichts', w2(s.b)); plus('E2 größter', w2(s.tMax)); plus('E2 Mitte', w2((s.b + s.tMax) / 2)); plus('E2 abgerundet', w2(Math.max(s.b, Math.floor(s.tGrenz * 100) / 100))); if (l.umbau === 'lohnt') plus('E2 eine Nachkommastelle auf', w2(Math.ceil(s.tGrenz * 10) / 10));
-    roh.push({ key: m.key, ...l, ...Object.fromEntries(['A', 'b', 'l', 'd', 'x0', 'q', 'p', 'pfad', 'kurven', 'a1', 'a2', 'aFest', 'P', 'B', 'rate', 'tMax', 'x1', 'x2', 't1', 'v2', 'aGrenz', 'aNull', 'aBeste', 'aFix', 'tGrenz', 'tBest'].map(k => [k, s[k]])), wochen: g.wochen.map(w => [w.eigen, w.G]), G2: best, fragen: F.map(q => [q.id, q.soll]) });
+    roh.push({ key: m.key, ...l, ...Object.fromEntries(['A', 'b', 'l', 'd', 'x0', 'q', 'p', 'pfad', 'kurven', 'a1', 'a2', 'aFest', 'P', 'B', 'rate', 'tMax', 'x1', 'x2', 'x3', 't1', 'v2', 'v3', 'aGrenz', 'aNull', 'aBeste', 'aFix', 'tGrenz', 'tBest'].map(k => [k, s[k]])), wochen: g.wochen.map(w => [w.eigen, w.G]), G2: best, fragen: F.map(q => [q.id, q.soll]) });
   }
   console.log(`${m.key} ${l.halle} ${l.umbau}, ${Math.round((performance.now() - t0) / JE)} ms je Partie\n   ` + Object.entries(sp).map(([k, v]) => `${k} ${v.map(x => +x.toFixed(1)).join('–')}`).join(', ') + '\n   ' + Object.entries(summe).map(([k, v]) => `${k} ${Math.round(v / JE)}`).join(', '));
 }

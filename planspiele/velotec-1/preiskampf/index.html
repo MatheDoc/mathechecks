@@ -44,7 +44,7 @@
       <div class="panel">${K.notizblock(notiz)}</div>`;
   }
   function rechts(s) {
-    return `<div class="panel"><div class="row"><h3>${zweit() ? 'Kosten' : 'Einnahmen und Kosten'}</h3></div><canvas id="bild" class="bild" style="height:200px;margin-top:8px"></canvas>
+    return `<div class="panel"><div class="row"><h3>${zweit() ? 'Kosten' : 'Einnahmen und Kosten'}</h3></div><canvas id="bild" class="bild" style="height:250px;margin-top:8px"></canvas>
         <p class="small dim" style="margin-top:6px">${zweit() ? (neuBekannt() ? `<i class="lg e" style="background:${F.kosten}"></i>Kosten neu, gestrichelt vorher` : `<i class="lg e" style="background:${F.kosten}"></i>Kosten vor der Erhöhung`) : `<i class="lg e" style="background:${F.erloes}"></i>Einnahmen bei ${eur(s.p)} je Stück<i class="lg" style="background:${F.kosten}"></i>Kosten`}</p></div>
       ${rechnerkarte('<button class="btn ghost klein" data-act="kx" title="Kostenfunktion in den Rechner übernehmen">K(x) übernehmen</button>')}`;
   }

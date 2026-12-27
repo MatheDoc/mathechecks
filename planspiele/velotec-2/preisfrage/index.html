@@ -54,7 +54,7 @@
   function rechts() {
     const f = phase(), L = [['Nachfrage' + (f === 1 ? ' heute' : ''), F.nachfrage], ...(f === 1 ? [['neue Saison', F.akzent, 1]] : []), ['Angebot', F.angebot], ...(f === 3 ? [['Preisdeckel', F.akzent, 1]] : [])];
     return `<div class="panel"><h3 style="text-transform:none;letter-spacing:.02em">Der Markt für ${K.S.s.modell.mz}</h3>${legende(L)}<canvas id="bild" class="bild" style="height:${f < 2 ? 330 : 236}px;margin-top:8px"></canvas></div>
-      ${f < 2 ? `<div class="panel"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 120-45')}</div>` : rechnerkarte(`<span class="row" style="gap:6px">${KNOPF.map(([k, t, n]) => `<button class="btn ghost klein" data-act="${k}" title="${n}: Term in den Rechner übernehmen">p<sub>${t[1]}</sub>(x)</button>`).join('')}</span>`, K.S.s.form === 'e' ? 'z. B. ln(0,5)/(-0,03)' : undefined)}`;
+      ${f < 2 ? `<div class="panel"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 120-45')}</div>` : rechnerkarte(`<span class="row" style="gap:6px">${KNOPF.map(([k, t, n]) => `<button class="btn ghost klein" data-act="${k}" title="${n}: Term in den Rechner übernehmen">p<sub>${t[1]}</sub>(x)</button>`).join('')}</span>`, { platz: K.S.s.form === 'e' ? 'z. B. ln(0,5)/(-0,03)' : undefined })}`;
   }
   function maleBild() {
     const c = K.el('bild'), x = fit(c), { s } = K.S, f = phase(), q = f < 2 ? s.h : s.m, A = achsen(x, c.clientWidth, c.clientHeight, f < 2 ? { xM: s.xM, hi: s.hi } : { xM: s.xM2, hi: s.hi2, ny: 5 });

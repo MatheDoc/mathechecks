@@ -28,7 +28,7 @@
 <script>
 'use strict';
 (() => {
-  const K = Kapitel, P = Patent, { zahl, eur, ganz, GROSS } = Kern, { sgn } = Velotec, { MODELLE } = P, { set, fit } = K, { anhaenger, konstruktion, mensch, karte, LEUTE } = VeloBilder;
+  const K = Kapitel, P = Patent, { zahl, eur, ganz, GROSS } = Kern, { sgn } = Velotec, { MODELLE } = P, { set, fit } = K, { anhaenger, werkstatt, strecke, mensch, karte, LEUTE } = VeloBilder;
   const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' };
   const { rechnerkarte, rechner, uebernimm, achsen, kurve, ablesen } = VeloWerkzeug(F);
 
@@ -46,7 +46,7 @@
   }
   function rechts(s) {
     const z = zweit(), neu = z && neuBekannt(), lg = (col, t, e) => `<i class="lg ${e ? 'e' : ''}" style="background:${col}"></i>${t}`, knopf = (a, t, was) => `<button class="btn ghost klein" data-act="${a}" title="${was} in den Rechner übernehmen">${t}</button>`;
-    return `<div class="panel"><h3>${pBekannt() ? 'Einnahmen und Kosten' : 'Kosten'}</h3><canvas id="bild" class="bild" style="height:200px;margin-top:8px"></canvas>
+    return `<div class="panel"><h3>${pBekannt() ? 'Einnahmen und Kosten' : 'Kosten'}</h3><canvas id="bild" class="bild" style="height:250px;margin-top:8px"></canvas>
         <p class="small dim" style="margin-top:6px">${pBekannt() ? lg(F.erloes, 'Einnahmen', 1) + lg(F.kosten, 'Kosten') : lg(F.kosten, 'Kosten', 1)}${neu ? '<span style="margin-left:12px">gestrichelt: vorher</span>' : z ? '<span style="margin-left:12px">(vor der Änderung)</span>' : ''}</p></div>
       ${rechnerkarte(`<span class="row" style="gap:6px">${knopf('kx', 'K(x)', 'Kostenfunktion')}${pBekannt() ? knopf('px', 'p(x)', 'Preis-Absatz-Funktion') : ''}</span>`)}`;
   }
@@ -110,11 +110,11 @@
     ablauf: [0, 1, 2, 3, 4, 5, preis, 6, 7, 8, neuerPreis],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
-      start: { titel: 'Welche Neuheit bringst du heraus?', text: 'Drei Erfindungen sind patentiert, niemand sonst darf sie bauen. Such dir eine aus. Danach kommen deine Leute mit Fragen, und du legst den Preis fest.' },
+      start: { titel: 'Welche Neuheit wählst du?', text: 'Drei Erfindungen sind patentiert, niemand sonst darf sie bauen. Such dir eine aus. Danach kommen deine Leute mit Fragen, und du legst den Preis fest.' },
       tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
     },
     leute: LEUTE,
-    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => konstruktion(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => K.S ? strecke(c, W, H, t, K.S.s.modell.key) : werkstatt(c, W, H, t, { x: W - 580, s: 1, text: true, neubau: true }),
     links, rechts, rechner, male: maleBild, meldung,
     pruefeAntwort: (q, [v]) => q.einheit === 'Stück' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Stückzahl.' : '',
     wertText: q => zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (Math.abs(q.soll - Math.round(q.soll)) > .005 && !q.fein && q.id !== 'term' ? ' (gerundet)' : ''),

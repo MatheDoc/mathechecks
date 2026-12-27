@@ -10,8 +10,8 @@
   :root { --bg: #0d0906; --panel: #1e1711; --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
     --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
     --rand: rgba(255,220,180,.35); --kopf: #6b4026; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
-  .buero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.52fr) minmax(0, 1fr); }
-  .akte mjx-container { font-size: 96% !important; } .par { display: inline-flex; align-items: center; gap: 5px; } .par input { width: 62px; padding: 5px 7px; text-align: right; }
+  .buero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.46fr) minmax(0, 1.18fr); } input.gross { width: 150px; }
+  .akte mjx-container { font-size: 96% !important; }
 </style>
 </head>
 <body>
@@ -29,41 +29,36 @@
 <script>
 'use strict';
 (() => {
-  const K = Kapitel, P = Eigenbau, { zahl, eur, tz, ganz } = Kern, { sgn } = Velotec, { MODELLE } = P, { set, fit } = K, { anhaenger, markiert, konstruktion, karte, LEUTE } = VeloBilder;
+  const K = Kapitel, P = Eigenbau, { zahl, eur, tz, ganz } = Kern, { sgn } = Velotec, { MODELLE } = P, { set, fit } = K, { anhaenger, markiert, werkstatt, strecke, karte, LEUTE } = VeloBilder;
   const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' }, SCHAR = ['#ffd9a8', '#ff9a3c', '#d9552b'];
-  const { rechnerkarte, rechner, uebernimm, achsen, kurve, ablesen } = VeloWerkzeug(F);
+  const { rechnerkarte, rechner, funktionsrechner, rechneFunktion, waehle, achsen, kurve, ablesen } = VeloWerkzeug(F);
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
   /* Eine neue Lage gilt links und rechts erst, wenn ihre Meldung gelesen ist */
   const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was));
   const tText = t => zahl(t, ganz(t) ? 0 : ganz(+(10 * t).toFixed(6)) ? 1 : 2);
-  const phase = () => da(6) ? 3 : da(5) ? 2 : da('grenze') ? 1 : 0;
+  const phase = () => da(7) ? 3 : da(5) ? 2 : da('grenze') ? 1 : 0;
   function links(s) {
     const f = phase(), { name, mz } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
     const auftrag = `Eine Handelskette nimmt zwölf Wochen lang jede Woche ${H(`${zahl(s.x0)} ${mz}`)} ab und bezahlt ${H(eur(s.p))} je Stück.${f ? '' : ' Das Aluminium kauft Velotec jede Woche neu, und sein Preis schwankt stark.'}`;
     const lage = f < 2 ? h('Der Großauftrag', auftrag) + (f ? `<p style="margin-top:8px"><b class="hell">Auftragsfertiger:</b> ${eur(s.q)} je Stück, fertig geliefert. Unsere festen Kosten ${s.halle === 'bleibt' ? 'laufen in so einer Woche weiter' : 'entfallen in so einer Woche'}.</p>` : '')
       : f === 2 ? h('Aluminium zum Festpreis', `Der Einkäufer hat einen Jahresvertrag: Das Aluminium für einen ${name} kostet ab jetzt fest ${H(eur(s.aFest))}.`)
       : h('Ein Konkurrent bietet mit', `Die Handelskette vergibt einen Jahresauftrag, wenn Material und Lohn je Stück im günstigsten Fall ${H(`höchstens ${eur(s.P)}`)} betragen. Sie bezahlt dann beides und dazu einmalig ${H(eur(s.B))}. Die Stückzahl bestimmt Velotec.`);
-    const akte = f < 2 ? `Kosten in einer Woche:<br>$K_a(x)=${P.KaTex(s)}$<br><span class="small dim">$x$: Zahl der ${mz}<br>$a$: Aluminium für einen ${name} in €</span>`
+    const akte = f < 2 ? `Kosten in einer Woche:<br>$K_a(x)=${P.KaTex(s)}$<br><span class="small dim">$x$: Zahl der ${mz}<br>$a$: Aluminiumpreis je ${name} in €</span>`
       : f === 2 ? `Kosten in einer Woche:<br>$K(x)=${P.Kt(s, s.b).tex}$<br><span class="small dim">$x$: Zahl der ${mz}, Beträge in €</span>`
       : `Kosten in einer Woche:<br>$K_t(x)=${P.KtTex(s)}$<br><span class="small dim">$x$: Zahl der ${mz}, Beträge in €<br>$t$: Ausbau der Fertigung</span><br>Heute $t=${tz(s.b)}$, möglich bis $t=${tz(s.tMax)}$<br>Umbau: ${eur(s.rate)} je 1, um das $t$ steigt`;
     return `<div class="panel">${lage}</div><div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">${akte}</div></div>
       <div class="panel">${K.notizblock(K.S.notiz.filter(q => f > 1 ? q.zwei : !f || q.wert === Kern.GROSS).map(q => ({ t: q.merke, wichtig: q.wert === Kern.GROSS })))}</div>`;
   }
   function rechts(s) {
-    const f = phase(), lg = (col, t, e) => `<span style="white-space:nowrap"><i class="lg ${e ? 'e' : ''}" style="background:${col}"></i>${t}</span> `, knopf = '<button class="btn ghost klein" data-act="kx" title="Kostenfunktion in den Rechner übernehmen">K(x)</button>', par = (id, n) => `<label class="par small">${n} = ${K.rechenfeld(id, `title="Wert für ${n}, mit dem K(x) übernommen wird"`)}</label>`;
+    const f = phase(), lg = (col, t, e) => `<span style="white-space:nowrap"><i class="lg ${e ? 'e' : ''}" style="background:${col}"></i>${t}</span> `;
     const titel = f < 2 ? 'Einnahmen und Kosten einer Woche' : f === 2 ? 'Kosten einer Woche' : 'Material und Lohn je Stück';
-    const legende = f < 2 ? lg(F.erloes, 'Einnahmen', 1) + '<br>Kosten für $a=$' + s.kurven.map((a, i) => lg(SCHAR[i], zahl(a))).join('') : f === 2 ? lg(F.kosten, 'Kosten', 1) : '$t=$' + s.schar.map((t, i) => lg(SCHAR[i], tText(t))).join('') + lg(F.akzent, 'Vorgabe');
-    return `<div class="panel"><h3>${titel}</h3><canvas id="bild" class="bild" style="height:200px;margin-top:8px"></canvas><p class="small dim" style="margin-top:6px">${legende}</p></div>
-      ${rechnerkarte(`<span class="row" style="gap:8px">${f < 2 ? par('pa', 'a') : f === 3 ? par('pt', 't') : ''}${knopf}</span>`)}`;
+    const legende = f < 2 ? lg(F.erloes, 'Einnahmen', 1) + '<span style="margin:0 6px 0 9px">Kosten, $a=$</span>' + s.kurven.map((a, i) => lg(SCHAR[i], zahl(a), !i)).join('') : f === 2 ? lg(F.kosten, 'Kosten', 1) : '$t=$' + s.schar.map((t, i) => lg(SCHAR[i], tText(t))).join('') + lg(F.akzent, 'Vorgabe');
+    return `<div class="panel"><h3>${titel}</h3><canvas id="bild" class="bild" style="height:244px;margin-top:8px"></canvas><p class="small dim" style="margin-top:6px">${legende}</p></div>
+      ${rechnerkarte('', { mitte: funktionsrechner(par()), kurz: true })}`;
   }
-  /* Term für K mit dem eingetragenen Wert von a bzw. t. Ergebnisse heißen danach K₂₄₀(45). */
-  const tiefer = v => zahl(v).replace(/\u00a0/g, '').replace(/\d/g, z => '₀₁₂₃₄₅₆₇₈₉'[z]);
-  function nimmK() {
-    const { s } = K.S, f = phase(); if (f === 2) return uebernimm(P.Kt(s, s.b).text, 'K');
-    const id = f < 2 ? 'pa' : 'pt', v = Kern.parse(K.feld(id)); if (v == null) return K.el('r-' + id).focus();
-    uebernimm((f < 2 ? P.Ka(s, v) : P.Kt(s, v)).text, 'K' + tiefer(v));
-  }
+  /* Funktionsrechner: in Teil 1 mit dem Parameter a, nach dem Festpreis ohne, beim Umbau mit t */
+  const par = () => ['a', 'a', '', 't'][phase()], alles = () => { const { s } = K.S; rechner(); rechneFunktion(par(), v => par() === 'a' ? P.Ka(s, v) : P.Kt(s, par() ? v : s.b)); };
   /* Die variablen Stückkosten für drei Werte von t, dazu die Vorgabe; auch im Lauf */
   const kvAchsen = (x, W, H, s, o) => achsen(x, W, H, { xM: s.xM2, lo: .85 * Math.min(s.P, P.tief(s, s.tMax)), hi: 1.04 * s.c, je: true, ...o });
   function vorgabe(x, A, W, P_) { x.strokeStyle = F.akzent; x.lineWidth = 2; x.setLineDash([7, 5]); x.beginPath(); x.moveTo(A.L, A.Y(P_)); x.lineTo(W - A.R, A.Y(P_)); x.stroke(); x.setLineDash([]); }
@@ -78,7 +73,7 @@
     const hi = 1.04 * Math.max(...L.map(l => l[1](s.xM))), A = achsen(x, W, H, { xM: s.xM, lo: 0, hi });
     rahmen(x, A, W, H, () => L.forEach(([, g, col]) => kurve(x, A, g, s.xM, col))); ablesen(x, A, W, H, s.xM, L);
   }
-  const meldung = (was, s) => was === 'grenze' ? P.fertiger(s) : was === 5 ? P.jahr(s) : was === 6 ? P.angebot(s) : null;
+  const meldung = (was, s) => was === 'grenze' ? P.fertiger(s) : was === 5 ? P.jahr(s) : was === 7 ? P.angebot(s) : null;
 
   /* ---------- Lauf 1: zwölf Wochen, oben der Aluminiumpreis gegen die Grenze, darunter, wer gebaut hat ---------- */
   function lkw(x, px, y, s, farbe) {
@@ -118,8 +113,8 @@
   /* ================= Entscheidungen ================= */
   const grenze = {
     id: 'grenze', werte: (s, [v]) => P.werteGrenze(s, v), lauf: laufGrenze, beste: s => Math.round(s.aGrenz), schlecht: s => Math.round(s.aFix),
-    stelle: s => ({ rede: ['meister', `Montags erfahre ich, was das Aluminium für einen ${s.modell.name} diese Woche kostet. Dann muss es schnell gehen: selbst bauen oder abgeben? Gib mir eine feste Grenze, dann brauche ich dich nicht jedes Mal zu fragen.`],
-      auftrag: 'Bis zu welchem Aluminiumpreis baut Velotec selbst?', ziel: 'Liegt der Preis darüber, baut in dieser Woche der Auftragsfertiger. Ziel: das beste Ergebnis nach zwölf Wochen.', einheit: '€', knopf: 'Grenze festlegen', leer: 'Trage eine Grenze ein.' }),
+    stelle: s => ({ rede: ['meister', `Jeden Montag erfahre ich den neuen Aluminiumpreis. Ist er niedrig, bauen wir selbst. Ist er zu hoch, geben wir die Woche an den Auftragsfertiger ab. Aber was heißt zu hoch? Nenn mir den Preis, bis zu dem sich der Eigenbau lohnt.`],
+      auftrag: `Bis zu welchem Aluminiumpreis je ${s.modell.name} ist der Eigenbau besser als der Auftragsfertiger?`, ziel: 'Bis zu deiner Grenze baut Velotec selbst, darüber der Auftragsfertiger. Ziel: das beste Ergebnis nach zwölf Wochen.', einheit: '€', knopf: 'Grenze festlegen', leer: 'Trage eine Grenze ein.' }),
     pruefe: (s, [v]) => v >= 0 ? '' : 'Die Grenze kann nicht negativ sein.', text: (s, e) => `Grenze für Aluminium: ${eur(e.v)}`,
   };
   const umbau = {
@@ -132,18 +127,18 @@
 
   K.starte({
     spiel: SPIEL.kapitel('eigenbau'), logik: P, auswahl: MODELLE,
-    ablauf: [0, 1, 2, 3, 4, grenze, 5, 6, 7, umbau],
+    ablauf: [0, 1, 2, 3, 4, grenze, 5, 6, 7, 8, umbau],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
       start: { titel: 'Womit gehst du in Serie?', text: 'Eine Handelskette bestellt im großen Stil, aber der Aluminiumpreis fährt Achterbahn. Such dir einen Anhänger aus. Danach entscheidest du, wann Velotec selbst baut und wie weit ihr die Fertigung ausbaut.' },
       tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
     },
     leute: LEUTE,
-    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => konstruktion(c, W, H, t, { modell: K.S && K.S.s.modell.key }),
-    links, rechts, rechner, male: maleBild, meldung,
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => K.S ? strecke(c, W, H, t, K.S.s.modell.key) : werkstatt(c, W, H, t, { x: W - 580, s: 1, text: true, neubau: true }),
+    links, rechts, rechner: alles, male: maleBild, meldung,
     pruefeAntwort: (q, [v]) => q.einheit === 'Stück' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Stückzahl.' : '',
     wertText: q => (q.einheit ? '' : 't = ') + zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (ganz(+(Math.abs(q.soll) * 100).toFixed(6)) ? '' : ' (gerundet)'),
-    aktionen: { kx: nimmK },
+    aktionen: { fw: b => { waehle(b); alles(); } },
     bilanz(s) {
       const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
       return { titel: `Der ${m.name} geht in Serie`, name: m.name, knopf: 'Anderen Anhänger wählen', bild: (x, W, H) => anhaenger(x, 58, H - 4, 1.25, m.key), saetze: [`Beim ${a.name} und beim ${b.name} sind die Zahlen ganz andere. Beim nächsten Mal laufen die festen Kosten vielleicht anders weiter, oder der Umbau lohnt sich nicht.`] };

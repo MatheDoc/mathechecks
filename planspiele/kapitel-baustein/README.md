@@ -7,7 +7,7 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `planspiele/velotec-1/preiskampf/` | Kurven, Taschenrechner mit x, Tabelle mit mehreren Größen im Bericht |
 | `planspiele/velotec-1/patent/` | Entscheidung mit Rat, der in die Irre führt, Figuren und Diagramm nebeneinander im Lauf, Gegenrechnung in Python |
 | `planspiele/velotec-1/lehrjahr/` | nur Ablesen: großes Diagramm ohne Terme, Prüfung der Ablesbarkeit, Wechsel des Diagramms im Kapitel |
-| `planspiele/velotec-1/eigenbau/` | Funktionen mit Parameter: Kurvenschar, K(x) mit eingesetztem Parameter in den Rechner, mehrere neue Lagen nacheinander |
+| `planspiele/velotec-1/eigenbau/` | Funktionen mit Parameter: Kurvenschar, Funktionsrechner, der x und Parameter einsetzt, mehrere neue Lagen nacheinander |
 | `planspiele/velotec-2/ansturm/` | Funktionen der Zeit: Diagramm mit negativen Werten, erst nur Ablesen, dann Terme mit $e$, Taschenrechner mit t |
 | `planspiele/velotec-2/auflage/` | Fläche unter dem Graphen: Gitter mit festen Kästchen, erst schätzen, dann mit gegebener Stammfunktion rechnen, Vorrat im Lauf |
 | `planspiele/velotec-2/preisfrage/` | Marktdiagramm mit Angebot und Nachfrage, neue Kurve als Ereignis, Funktionen mit $\ln$ oder Gleichungslöser |
@@ -25,7 +25,7 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `planspiele/bude-1/kleingedruckt/` | Diagramm, das den Eingaben im Rechner folgt, Entscheidung nur in Zehnerschritten, Unterlage mit unleserlicher Stelle, berechnete Kurve über ausgelosten Säulen im Lauf |
 | `docs/prototypen/aussenposten-funksprueche/` | dasselbe Kapitel als Prototyp, vor dem Umzug ins Spiel |
 
-Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`).
+Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser, Funktionsrechner und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
@@ -200,7 +200,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Bericht:** `kopf`, `wahl` (deine Entscheidung), `satz` (Szenario), `titel`, `spalten`, `zeilen`, `rechnung`. Der letzte Eintrag jeder Zeile ist ihre Klasse: `deine`, `sgut`, `sschlecht` oder `''`.
 
-**Taschenrechner und Zwischenergebnisse:** Er kennt Grundrechenarten, `^`, Klammern, `e` und `ln( )`; ein Exponent mit mehreren Faktoren braucht Klammern (`e^(-0,3*5)`). Der Platzhalter heißt x, mit der Angabe `variable: 't'` in `Kapitel.starte` anders. `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
+**Taschenrechner und Zwischenergebnisse:** Er kennt Grundrechenarten, `^`, Klammern, `e` und `ln( )`; ein Exponent mit mehreren Faktoren braucht Klammern (`e^(-0,3*5)`). Der Platzhalter heißt x, mit der Angabe `variable: 't'` in `Kapitel.starte` anders. `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Liegt das im selben Werkzeug (Klasse `werk`), landet das Ergebnis im Taschenrechner. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
 
 **Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `kachel`, `setzeWert(knopf)`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
 

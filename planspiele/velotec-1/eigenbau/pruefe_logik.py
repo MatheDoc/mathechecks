@@ -54,7 +54,8 @@ for datei in sys.argv[1:]:
         t1 = b_(s['t1'])
         soll = {'teurer': K(a2, x0) - K(a1, x0), 'woche': K(a1, x0), 'ablesen': K(am, x0), 'ergebnis': p * x0 - K(a2, x0), 'schnitt': K(a2, x0) / x0, 'guenstig': xm,
                 'weiterer': ab(lambda x: K(a2, x), x0), 'beste': null(lambda a: ab(lambda x: p * x - K(a, x), x0)), 'null': null(lambda a: p * x0 - K(a, x0)),
-                'grenze': kv(b, xm), 'linie': x_1, 'nachher': kv(t1, x_1),
+                'fest': kv(b, s['x3']) * s['x3'] + d, 'budget': max((x for x in range(1, 200) if kv(b, x) * x + d <= s['v3']), default=0),
+                'zurueck': max((x for x in range(1, 200) if kv(b, x) == s['v3']), default=0), 'grenze': kv(b, xm), 'linie': x_1, 'nachher': kv(t1, x_1),
                 'auslegung': null(lambda t: ab(lambda x: kv(t, x), x2)), 'vorgabe': null(lambda t: kv(t, x2) - s['v2'])}
         for k, v in s['fragen']:
             gleich(f'{wo} {k}', v, soll[k])

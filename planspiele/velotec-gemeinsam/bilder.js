@@ -1,5 +1,5 @@
 'use strict';
-/* Alles Gezeichnete von Velotec im Stil „Abendlicht“: Anhänger, Gespann, Werkstatt, Konstruktionsbüro und die Personen für den Baustein (../kapitel-baustein/leute.js).
+/* Alles Gezeichnete von Velotec im Stil „Abendlicht“: Anhänger, Gespann, Werkstatt mit Anbau und die Personen für den Baustein (../kapitel-baustein/leute.js).
    Licht von links oben, warm; Schatten braun, nicht schwarz. Unbewegtes liegt in speicher(). Braucht nichts anderes. */
 const VeloBilder = (() => {
   const TAU = 2 * Math.PI;
@@ -210,28 +210,42 @@ const VeloBilder = (() => {
     c.fillStyle = '#160e0f'; c.beginPath(); c.roundRect(tx + 18, dach + 14, tb - 36, 40, 7); c.fill(); c.strokeStyle = 'rgba(255,200,120,.55)'; c.lineWidth = 1.5; c.stroke();
     c.font = '800 31px Bahnschrift, "Arial Narrow", system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = '#ffb52e'; c.fillStyle = '#ffe9ac'; [26, 12, 4].forEach(b => { c.shadowBlur = b; c.fillText('V E L O T E C', tx + tb / 2, dach + 36); }); c.shadowBlur = 0; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
   }
-  const strasse = speicher((c, W, H, G, X, s, text, ohneHaus) => {
+  /* Anbau der Stufe Betrieb, links an der Werkstatt: flaches Dach, Glasfront, dahinter die drei Neuheiten */
+  const ANBAU = 244;
+  function anbau(c) {
+    const x0 = -ANBAU, h = 90, y0 = -h + 17, n = 3, z = (ANBAU - 12) / n;
+    c.fillStyle = '#1b1212'; c.fillRect(x0, -h, ANBAU, h);
+    c.fillStyle = lin(c, 0, y0, 0, 0, [0, '#a85f28'], [.45, '#f2b25c'], [.78, '#d98c3e'], [.785, '#8a5028'], [1, '#c98242']); c.fillRect(x0 + 6, y0, ANBAU - 12, -y0);
+    ['taucher', 'sieben', 'barista'].forEach((m, i) => { const X = x0 + 6 + z * (i + .5);
+      c.fillStyle = lin(c, 0, y0, 0, 0, [0, 'rgba(255,244,205,.6)'], [1, 'rgba(255,225,150,0)']); zug(c, [X - 7, y0], [X + 7, y0], [X + 34, -4], [X - 34, -4]); c.fill();
+      c.fillStyle = '#5d3218'; c.fillRect(X - 32, -7, 64, 7); anhaenger(c, X, -7, .86, m, .4); });
+    c.fillStyle = 'rgba(255,240,215,.1)'; for (let i = 0; i < n; i++) { const a = x0 + 6 + z * i; zug(c, [a + 8, y0], [a + 24, y0], [a + 4, 0], [a, 0], [a, -34]); c.fill(); }
+    c.fillStyle = '#1b1212'; for (let i = 1; i < n; i++) c.fillRect(x0 + 5 + z * i, y0, 3, -y0);
+    c.fillStyle = '#2a1a17'; c.fillRect(x0 - 5, -h - 3, ANBAU + 5, 6); c.fillStyle = 'rgba(255,190,120,.6)'; c.fillRect(x0 - 5, -h - 3, ANBAU + 5, 1.2);
+    c.font = '700 11px Bahnschrift, "Arial Narrow", system-ui'; c.textAlign = 'center'; c.fillStyle = '#ffd98a'; c.fillText('N E U H E I T E N', x0 + ANBAU / 2, y0 - 3); c.textAlign = 'left';
+  }
+  const strasse = speicher((c, W, H, G, X, s, text, ohneHaus, neubau) => {
     const setze = () => { c.translate(X, G); c.scale(s, s); }, tx = X + 158 * s, tb = 292 * s; c.fillStyle = lin(c, 0, 0, 0, G, [0, '#0a0d1c'], [.4, '#241a33'], [.75, '#7a3a34'], [1, '#e08a3e']); c.fillRect(0, 0, W, G);
     for (let k = 0; k < 90; k++) { c.fillStyle = `rgba(255,240,220,${(.15 + wirr(k) * .6).toFixed(2)})`; const r = wirr(k + 500) > .9 ? 1.4 : .7; kreis(c, wirr(k + 100) * W, wirr(k + 200) * G * .5, r); c.fill(); }
     for (let k = 0; k < 26; k++) { c.save(); c.translate(wirr(k + 60) * W * 1.1, G * (.42 + wirr(k + 90) * .34)); c.scale(150 + wirr(k) * 150, 9 + wirr(k + 30) * 10); c.fillStyle = rad(c, 0, 0, 1, [0, k % 3 ? 'rgba(240,140,90,.2)' : 'rgba(40,24,50,.45)'], [1, 'rgba(0,0,0,0)']); kreis(c, 0, 0, 1); c.fill(); c.restore(); }
     [['#3c2230', 40, 74, 0], ['#1d1219', 22, 64, 300]].forEach(([f, h0, dh, sd], e) => { for (let x = -20, k = 0; x < W; k++) { const b = 34 + wirr(k + sd) * 52, h = h0 + wirr(k + sd + 40) * dh * (x > X - 100 ? 1 : .75); c.fillStyle = f; c.fillRect(x, G - h, b, h); if (wirr(k + sd + 9) > .6) { zug(c, [x, G - h], [x + b / 2, G - h - 14], [x + b, G - h]); c.fill(); } if (e) for (let i = 0; i < 12; i++) if (wirr(k * 13 + i) > .66) { c.fillStyle = `rgba(255,206,120,${(.25 + wirr(k + i) * .55).toFixed(2)})`; c.fillRect(x + 7 + (i % 3) * 13, G - h + 9 + Math.floor(i / 3) * 14, 5, 7); } x += b; } });
-    if (!ohneHaus) { c.save(); setze(); bau(c); c.restore(); }
+    if (!ohneHaus) { c.save(); setze(); bau(c); if (neubau) anbau(c); c.restore(); }
     /* nasse Straße mit Spiegelung */
     c.fillStyle = lin(c, 0, G, 0, H, [0, '#2a1c1c'], [.25, '#171014'], [1, '#0a0709']); c.fillRect(0, G, W, H - G);
-    if (!ohneHaus) { c.save(); c.beginPath(); c.rect(0, G, W, H - G); c.clip(); c.globalAlpha = .34; c.translate(0, 2 * G + 6); c.scale(1, -1); setze(); bau(c); c.restore(); }
+    if (!ohneHaus) { c.save(); c.beginPath(); c.rect(0, G, W, H - G); c.clip(); c.globalAlpha = .34; c.translate(0, 2 * G + 6); c.scale(1, -1); setze(); bau(c); if (neubau) anbau(c); c.restore(); }
     c.fillStyle = lin(c, 0, G, 0, G + Math.max(190, (H - G) * .95), [0, 'rgba(14,9,12,.15)'], [1, 'rgba(10,7,9,1)']); c.fillRect(0, G, W, H - G);
     if (!ohneHaus) { c.fillStyle = lin(c, 0, G, 0, G + 150, [0, 'rgba(255,186,96,.42)'], [1, 'rgba(255,170,80,0)']); zug(c, [tx, G], [tx + tb, G], [tx + tb + 70, G + 150], [tx - 70, G + 150]); c.fill(); }
     for (let k = 0; k < 60; k++) { c.fillStyle = 'rgba(12,8,10,.35)'; c.fillRect((text ? X - 170 : 0) + wirr(k) * (text ? W - X + 170 : W), G + 4 + wirr(k + 70) * 110, 40 + wirr(k + 9) * 90, 1.5); }
     c.fillStyle = '#4d3830'; c.fillRect(0, G - 1, W, 4); c.fillStyle = 'rgba(255,200,130,.35)'; c.fillRect(text ? X - 190 : 0, G - 1, W, 1);
     if (ohneHaus) { c.fillStyle = 'rgba(12,8,10,.42)'; c.fillRect(0, 0, W, G - 1); }   /* in der Partie tritt der Hintergrund zurück */
     /* links dunkel, damit der Text lesbar bleibt */
-    if (text) { c.fillStyle = lin(c, 0, 0, X + 20, 0, [0, 'rgba(10,8,14,.9)'], [.72, 'rgba(10,8,14,.74)'], [1, 'rgba(10,8,14,0)']); c.fillRect(0, 0, X + 20, H); }
+    if (text) { const bis = X + 20 - (neubau ? ANBAU * s : 0); c.fillStyle = lin(c, 0, 0, bis, 0, [0, 'rgba(10,8,14,.9)'], [.72, 'rgba(10,8,14,.74)'], [1, 'rgba(10,8,14,0)']); c.fillRect(0, 0, bis, H); }
   });
 /* Straße vor der Werkstatt. G: Höhe des Bodens, x: linke Hauskante, s: Größe. Das Gespann fährt immer von ganz links durch das Bild.
-     text: links steht Text, dort bleibt es dunkel, und auch das Gespann ist gedämpft, bis es das Haus erreicht. modell: gezogener Anhänger, sonst bei jeder Fahrt ein anderer */
-  function werkstatt(c, W, H, t, { G = H - 44, x = Math.max(16, W / 2 - 640), s = 1.12, text = false, modell } = {}) {
-    strasse(c, W, H, G, x, s, text, false); c.save(); c.translate(x, G); c.scale(s, s); haus(c, t); c.restore();
-    fahrt(c, W, G, t, 1.18 * s, modell, X => text ? .38 + .62 * Math.min(1, Math.max(0, (X - x + 220) / 200)) : 1);
+     text: links steht Text, dort bleibt es dunkel, und auch das Gespann ist gedämpft, bis es das Haus erreicht. modell: gezogener Anhänger, sonst bei jeder Fahrt ein anderer. neubau: mit dem Anbau der Stufe Betrieb */
+  function werkstatt(c, W, H, t, { G = H - 44, x = Math.max(16, W / 2 - 640), s = 1.12, text = false, neubau = false, modell } = {}) {
+    strasse(c, W, H, G, x, s, text, false, neubau); c.save(); c.translate(x, G); c.scale(s, s); haus(c, t); c.restore();
+    fahrt(c, W, G, t, 1.18 * s, modell, X => text ? .38 + .62 * Math.min(1, Math.max(0, (X - x + (neubau ? ANBAU * s : 0) + 220) / 200)) : 1);
   }
   /* Hintergrund während der Partie: nur die Straße, ohne Haus und dunkler, mit einem kleineren Gespann am unteren Rand */
   function strecke(c, W, H, t, modell) { const G = H - 30; strasse(c, W, H, G, 0, 1, false, true); fahrt(c, W, G, t, .86, modell, () => 1); }
@@ -262,19 +276,6 @@ const VeloBilder = (() => {
     [[x + 6, y - 3], [x + b - 30, y - 3]].forEach(([a, d]) => { c.fillStyle = lin(c, 0, d, 0, d + 9, [0, '#ffe08a'], [1, '#a86c14']); c.fillRect(a, d, 24, 9); });
   }
   function regal(c, x, y, b, L) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x + 5, y + 6, b, 10); c.fillStyle = lin(c, 0, y, 0, y + 9, [0, '#c98a4e'], [1, '#6a3f20']); c.fillRect(x, y, b, 9); L.forEach((m, i) => anhaenger(c, x + b * (i + .5) / L.length, y, .95, m, .4)); }
-  /* Konstruktionsbüro (konstruktion): Bauplan mit laufendem Getriebe, davor das Modell unter der Lampe, rechts ein Regal mit Miniaturen */
-  const buero = speicher((c, W, H, wahl) => {
-    const F = H - 46, M = W / 2; c.fillStyle = lin(c, 0, 0, 0, F, [0, '#100b0b'], [.45, '#21150f'], [1, '#5a3620']); c.fillRect(0, 0, W, F);
-    bretter(c, W, F, M);
-    c.fillStyle = lin(c, 0, F, 0, H, [0, '#7a4a2a'], [1, '#28170f']); c.fillRect(0, F, W, H - F); c.fillStyle = '#1c110c'; c.fillRect(0, F - 9, W, 9); c.fillStyle = 'rgba(255,205,140,.4)'; c.fillRect(0, F - 9, W, 1); c.fillStyle = 'rgba(0,0,0,.28)'; for (let k = -9; k < 10; k++) { zug(c, [M + k * 90, F], [M + k * 90 + 2, F], [M + k * 150 + 3, H], [M + k * 150, H]); c.fill(); }
-    plan(c, ...PLAN(W, H, wahl));
-    /* Regal */
-    [F - 176, F - 98].forEach((y, r) => regal(c, M + 300, y, 330, MODELLE.slice(r * 3, r * 3 + 3)));
-    /* Podest */
-    if (wahl) return;
-    const px = PODEST(W); c.fillStyle = lin(c, px - 130, 0, px + 130, 0, [0, '#a86f3e'], [.4, '#d9a062'], [1, '#5e3a20']); c.beginPath(); c.roundRect(px - 134, F - 24, 268, 34, 4); c.fill(); c.fillStyle = 'rgba(255,238,205,.7)'; c.fillRect(px - 132, F - 24, 264, 1.6);
-  });
-  const PLAN = (W, H, wahl) => wahl ? [W / 2 + 206, 46, 430, 212] : [W / 2 - 250, H - 292, 470, 212], PODEST = W => W / 2 - 440;
   function zahnrad(c, x, y, r, n, a) {
     const z = Math.min(9, r * .16), p = TAU / n; c.beginPath();
     for (let k = 0; k < n; k++) [[-.25, r + z], [.25, r + z], [.34, r - z], [.66, r - z]].forEach(([u, q]) => c.lineTo(x + q * Math.cos(a + (k + u) * p), y + q * Math.sin(a + (k + u) * p)));
@@ -294,15 +295,6 @@ const VeloBilder = (() => {
     plan(c, x + 6, y + 6, b - 12, 212); regal(c, x + 6, y + h - 22, b - 12, MODELLE.slice(3));
   });
   function betrieb(c, W, H, t, x, y, b, h) { wand(c, W, H, x, y, b, h); getriebe(c, x + 6, y + 6, b - 12, 212, t); }
-  function konstruktion(c, W, H, t, { modell } = {}) {
-    buero(c, W, H, !modell); const F = H - 46, [x, y, b, h] = PLAN(W, H, !modell), px = PODEST(W);
-    getriebe(c, x, y, b, h, t);
-    if (!modell) return;   /* auf der Auswahl hängt der Plan oben rechts, das Podest bleibt weg */
-    /* Lampe über dem Modell */
-    const oben = F - 330; c.save(); c.translate(px, oben); c.rotate(Math.sin(t * .6) * .015); c.fillStyle = lin(c, 0, 20, 0, 330, [0, 'rgba(255,232,170,.5)'], [1, 'rgba(255,205,120,.06)']); zug(c, [-24, 20], [24, 20], [150, 308], [-150, 308]); c.fill(); c.fillStyle = '#120b09'; c.fillRect(-1.5, -oben, 3, oben + 6); c.fillStyle = lin(c, -32, 0, 32, 0, [0, '#3f7a74'], [1, '#153634']); c.beginPath(); c.moveTo(-34, 22); c.quadraticCurveTo(0, -14, 34, 22); c.fill(); c.fillStyle = '#fff6d6'; c.beginPath(); c.ellipse(0, 22, 24, 4.6, 0, 0, TAU); c.fill(); c.restore();
-    anhaenger(c, px - 6, F - 24, 2.7, modell, t * .25);
-    for (let k = 0; k < 16; k++) { const u = (wirr(k) + t * .012 * (1 + wirr(k + 5))) % 1; c.fillStyle = `rgba(255,246,214,${(.5 * Math.sin(u * Math.PI)).toFixed(2)})`; c.fillRect(px - 110 + wirr(k + 20) * 220, F - 30 - u * 250, 1.7, 1.7); }
-  }
 
   /* ================= Für die Läufe ================= */
   /* Anhänger mit Farbe am Boden: Lichtschein und Balken sagen, was er bringt. (x, y): Aufstandspunkt */
@@ -344,5 +336,5 @@ const VeloBilder = (() => {
     zulieferer: { haut: '#e0ab86', haar: '#c9c4bc', kleid: '#5a6f4a', augen: '#4f6a7a', gesicht: 'rund', alt: true, frisur: 'kranz', bart: 'schnurr', tracht: 'latz' },
   };
   /* stift: Werkzeug für die Bilder von Spiel 2 (../velotec-2/bilder.js) */
-  return { anhaenger, markiert, karte, werkstatt, strecke, betrieb, konstruktion, mensch, LEUTE, stift: { lin, rad, kreis, zug, wirr, speicher, flaeche, gespann, bau, FAHR, ALLE } };
+  return { anhaenger, markiert, karte, werkstatt, strecke, betrieb, mensch, LEUTE, stift: { lin, rad, kreis, zug, wirr, speicher, flaeche, gespann, bau, FAHR, ALLE } };
 })();

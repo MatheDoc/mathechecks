@@ -14,7 +14,7 @@ const Velotec = (() => {
     const f = x => ((a * x + b) * x + c) * x + d, out = [];
     if (Math.abs(a) < 1e-14) {
       if (Math.abs(b) < 1e-14) return Math.abs(c) < 1e-14 ? [] : [-d / c];
-      const D = c * c - 4 * b * d; if (D < 0) return []; if (D === 0) return [-c / (2 * b)];
+      const D = c * c - 4 * b * d; if (Math.abs(D) < 1e-12 * c * c) return [-c / (2 * b)]; if (D < 0) return [];
       return [(-c - Math.sqrt(D)) / (2 * b), (-c + Math.sqrt(D)) / (2 * b)].sort((u, v) => u - v);
     }
     const R = 1 + Math.max(Math.abs(b), Math.abs(c), Math.abs(d)) / Math.abs(a), D = 4 * b * b - 12 * a * c;
