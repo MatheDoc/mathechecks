@@ -63,28 +63,28 @@ def wege(wo, text):
                 gleich(f'{wo} {formel}', eval(l), eval(r), 1e-9, 0.015 if teile[i] != '=' and stellen <= 2 else 0.51 * 10 ** -stellen if teile[i] != '=' else 1e-7)
 
 for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
-    wo = f"{s['key']}/{s['rente']}/{s['werbung']}/{nr}"
-    K, W, p, N, M, A, V, Z, k, G = (s[v] for v in ['K', 'W', 'p', 'N', 'M', 'A', 'V', 'Z', 'k', 'G'])
+    wo = f"{s['key']}/{s['rente']}/{s['werbung']}/{s['bestes']}/{nr}"
+    K, W, p, N, M, d, b, a, c1, e, c2 = (s[v] for v in ['K', 'W', 'p', 'N', 'M', 'd', 'b', 'a', 'c1', 'e', 'c2'])
     vor, vorw, i = s['rente'] == 'neujahr', s['werbung'] == 'neujahr', p / 100
     q = 1 + i
     # jede Zahlung einzeln auf heute bezogen
     heute = lambda r, n, v: sum(D(repr(r)) / D(repr(q)) ** (j - 1 if v else j) for j in range(1, n + 1))
     gleich(wo + ' Rente', heute(s['r1'], N, vor), K)
-    gleich(wo + ' Endwert', V, sparplan(A, M, p, vorw))
-    gleich(wo + ' Forderung', sparplan(s['rn'], M, p, vorw), Z)
-    gleich(wo + ' Kontostand', G, sparplan(A, k, p, vorw), fest=0.00501)
+    # Angebote: Pause, dann jährlich; zwei einzelne Zahlungen, jede Jahr für Jahr verzinst
+    WB, WC = sparplan(b, M - d, p, vorw), konto(c1, (M - a, p)) + konto(c2, (M - e, p))
+    gleich(wo + ' jährlich', s['WB'], WB)
+    gleich(wo + ' einzeln', s['WC'], WC)
+    gleich(wo + ' hält mit', sparplan(s['rn'], M, p, vorw), max(WB, WC))
     # Konto Jahr für Jahr: am Ende leer
     gleich(wo + ' Konto Rente', K + rest(K, s['r1'], N, p, vor), K, 1e-6)
-    naechstes = (D(repr(G)) + A) * D(repr(q)) if vorw else D(repr(G)) * D(repr(q)) + A
     # Laufzeit: Endwert der Entnahmen gleich verzinstes Guthaben
     dauer = lambda g, r, v: suche(lambda n: r * (q ** n - 1) / i * (q if v else 1) - g * q ** n, 0, 200)
     t = dauer(K, W, vor)
     gleich(wo + ' Laufzeit', s['t'], t, 1e-8)
     eins = rest(K, W, 1, p, vor)
     # höchste Rente, bei der nach N Jahren nichts fehlt
-    rente, E = suche(lambda v: -float(rest(K, v, N, p, vor)), 0, K), float(sparplan(A, M, p, vorw))
-    soll = {'monat': W / 12, 'nurzinsen': konto(K, (1, p)) - K, 'zinsen1': eins + W - K, 'stand1': eins, 'rente': rente, 'weniger': W - rente, 'anteil': 100 * rente / W, 'endwert': E, 'fehlt': Z - E, 'zinsanteil': E - M * A,
-            'naechstes': naechstes, 'jahreszinsen': naechstes - D(repr(G)) - A}
+    rente = suche(lambda v: -float(rest(K, v, N, p, vor)), 0, K)
+    soll = {'monat': W / 12, 'nurzinsen': konto(K, (1, p)) - K, 'zinsen1': eins + W - K, 'stand1': eins, 'rente': rente, 'weniger': W - rente, 'anteil': 100 * rente / W, 'einzeln': WC, 'spaeter': WB, 'vorsprung': abs(WB - WC)}
     for i_, v, weg in s['fragen']:
         gleich(f'{wo} {i_}', v, soll[i_], 1e-8)
         wege(f'{wo} {i_}', weg)

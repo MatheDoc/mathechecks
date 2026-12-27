@@ -1,26 +1,29 @@
 # Rente mit 34 (Nachspielzeit, Stufe „Abpfiff“)
 
-Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, zweiter Teil am 2026-12-27 neu, vom Autor noch nicht gesichtet. Checks: Rentenrechnung 02, 03, 01. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Zahlungsleiste und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
+Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/nachspielzeit-kapitelplan.md`, gebaut am 2026-12-26, zweiter Teil am 2026-12-27 neu (Angebotsvergleich, Wunsch des Autors), vom Autor noch nicht gesichtet. Checks: Rentenrechnung 02, 06, 01. Läuft auf dem Baustein `../../kapitel-baustein/`, Formelblatt, Zahlungsleiste und Bilder kommen aus `../../nachspielzeit-gemeinsam/`.
 
 ## Ablauf
 
 1. Person wählen (Turnerin Mila, Schlagersänger Rudi, Torwart Henk; Schlüssel `mila`, `rudi`, `henk`). Alle sind 34 und hören auf.
 2. **Rente (Barwert):** Aus dem Ersparten wird eine Rente. Vier Fragen: Welche Rente reicht für die ganze Zeit? Sie ist der Person zu niedrig, sie bleibt beim Wunsch und arbeitet lieber später wieder. Onkel Ralle rät falsch, dann **Entscheidung 1**: Nach wie vielen Jahren ist das Konto leer?
-3. **Ereignis:** Eine Firma bietet einen Werbevertrag, das Geld wird für einen Traum gespart (Weltreise, Wohnmobil, Boot). Drei Fragen: Das Angebot reicht nicht. Dann **Entscheidung 2 (Endwert)**: Wie viel muss die Firma im Jahr zahlen?
+3. **Ereignis:** Drei Firmen wollen mit der Person werben, das Geld wird bis zum Jahr M gespart. Zwei Angebote liegen auf dem Tisch: eine jährliche Zahlung, die erst nach zwei bis fünf Jahren beginnt, und zwei einzelne Zahlungen (Zinseszins). Drei Fragen vergleichen sie am Ende von Jahr M. Die Person möchte aber zur dritten Firma, die noch keinen Betrag nennt. Dann **Entscheidung 2 (Endwert)**: Wie viel muss diese im Jahr zahlen, damit sie mit dem besseren Angebot mithält?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
 |---|---|
 | `rente` | Rente zu `neujahr` (vorschüssig, erste Zahlung heute) oder `silvester` (nachschüssig) |
-| `werbung` | Werbegeld zu `neujahr` oder `silvester`, unabhängig von der Rente |
+| `werbung` | jährliche Zahlungen der Firmen zu `neujahr` oder `silvester`, unabhängig von der Rente |
+| `bestes` | das bessere der beiden Angebote: `jaehrlich` oder `einzeln` |
 
 Nach der Rentenhöhe und nach der Laufzeit wird in **jeder** Partie umgestellt (Vorgabe des Autors): Frage 3 und Entscheidung 1. Die längste Umformung ist seit 2026-12-27 die Entscheidung, damit sie nicht wie in „Solange es läuft“ wieder nach der Zahlung fragt. Auch Entscheidung 2 verlangt ein Umstellen.
+
+Verglichen wird am Ende und nicht heute: Die später beginnende Rente braucht so nur die richtige Zahl der Zahlungen, kein zusätzliches Abzinsen, und „Zwei Verträge“ vergleicht schon Werte von heute.
 
 End- und Barwert sind gemischt (Autor, 2026-12-27): Das Formelblatt zeigt immer beide Formeln, welche passt, entscheidet man selbst.
 
 ## Fragen
 
-Fünf kleine und zwei große. Die kleinen haben zwei Fassungen.
+Fünf kleine und zwei große. Die Fragen 1, 2 und 4 haben zwei Fassungen.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -28,25 +31,28 @@ Fünf kleine und zwei große. Die kleinen haben zwei Fassungen.
 | 2 | klein | Zinsen im ersten Jahr mit Auszahlung oder Kontostand danach |
 | 3 | groß | welche Rente für die ganze Zeit reicht (Barwert, nach $r$) |
 | 4 | klein | was zum Wunsch fehlt oder wie viel Prozent vom Wunsch es sind |
-| 5 | klein | Stand des neuen Kontos ein Jahr später oder die Zinsen in diesem Jahr |
-| 6 | groß | was das Angebot am Vertragsende bringt (Endwert) |
-| 7 | klein | was zum Preis fehlt oder wie viel davon Zinsen sind |
+| 5 | klein | was die zwei einzelnen Zahlungen am Ende wert sind (Zinseszins) |
+| 6 | groß | was die später beginnende jährliche Zahlung am Ende wert ist (Endwert, Zahlungen zählen) |
+| 7 | klein | um wie viel das bessere Angebot besser ist |
+
+Links stehen alle drei Angebote mit ihren Zahlungen als Punkte auf einer gemeinsamen Jahresleiste. Eine Zahlung zu Neujahr „ab Jahr 3“ liegt dort bei 2, dem Beginn von Jahr 3.
 
 ## Lauf
 
-Im ersten Lauf zeigen Säulen den Kontostand Jahr für Jahr, bis das Konto leer ist, eine Marke zeigt die eigene Antwort. Rechts wächst, was ausgezahlt wurde, unten das eingesetzte Geld, darüber die Zinsen. Im zweiten ist jede Zahlung der Firma eine eigene Säule und wächst für sich weiter, rechts liegen alle zusammen neben dem Preis. Beide Läufe kommen aus `../../nachspielzeit-gemeinsam/rentenlauf.js`.
+Im ersten Lauf zeigen Säulen den Kontostand Jahr für Jahr, bis das Konto leer ist, eine Marke zeigt die eigene Antwort. Rechts wächst, was ausgezahlt wurde, unten das eingesetzte Geld, darüber die Zinsen. Im zweiten ist jede Zahlung der Lieblingsfirma eine eigene Säule und wächst für sich weiter, rechts liegen alle zusammen neben dem besten Angebot. Der Bericht stellt alle drei gegenüber, nur addiert und mit Zinsen. Beide Läufe kommen aus `../../nachspielzeit-gemeinsam/rentenlauf.js`.
 
 ## Wertung
 
 Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. In Entscheidung 1 genügt für sehr gut eine Nachkommastelle. Höchstens 650 Punkte, schlechtester Durchgang −450.
 
-- 0 Punkte bringen: Ralles Rat, die geplante Zeit, das Alter statt der Zeit, die Endwertformel (Entscheidung 1); Ralles Rat, das alte Angebot, die Barwertformel, ein Jahr zu wenig (Entscheidung 2).
+- 0 Punkte bringen: Ralles Rat, die geplante Zeit, das Alter statt der Zeit, die Endwertformel (Entscheidung 1); Ralles Rat, das schlechtere Angebot, die jährliche Zahlung der anderen Firma, die Barwertformel, ein Jahr zu wenig (Entscheidung 2).
+- Ralle addiert nur. In 12 bis 42 % der Partien (je Fall) wählt er damit auch das schlechtere Angebot, sonst stimmt nur sein Betrag nicht.
 - Den Zahltag verwechselt: im Mittel 22 bis 28 Punkte in Entscheidung 1, 50 in Entscheidung 2, weil der Unterschied nur ein Jahr Zinsen ist. Der Bericht nennt den Fehler.
-- Schätzen: Der beste feste Anteil an einer naheliegenden Größe bringt im Mittel höchstens 40 Punkte.
+- Schätzen: Der beste feste Anteil an einer naheliegenden Größe bringt im Mittel höchstens 55 Punkte.
 
 ## Zahlen
 
-`ziehe` verwirft, bis die naheliegenden Fehler außerhalb der Wertung liegen. Je Person und Fall ergaben 500 Partien mindestens 500 verschiedene Zahlensätze. Vereinfacht: ohne Steuern, eine Bank, ein Zinssatz.
+`ziehe` verwirft, bis die naheliegenden Fehler außerhalb der Wertung liegen. Je Person und Fall ergaben 250 Partien 250 verschiedene Zahlensätze. Vereinfacht: ohne Steuern, eine Bank, ein Zinssatz.
 
 ## Prüfen
 

@@ -37,7 +37,7 @@ Die Zahl der Kapitel folgt dem Stoffumfang (Autor, 2026-12-26: Rente und Tilgung
 | Anpfiff | Das Handgeld | Wie viel davon muss heute weggelegt werden, damit am Karriereende genug da ist? | Die Bank ändert den Zinssatz → Welche Summe sagst du jetzt für das Karriereende zu? | ZZ 01, 02, 03 |
 | | Zwei Verträge | Klub B zahlt später mehr: Wie viel muss Klub A sofort mindestens bieten? | Klub A kann nur einen Teil sofort zahlen → Welche Restzahlung verlangst du? | ZZ 04, 03, 02 |
 | Abpfiff | Solange es läuft | Wie viel muss jedes Jahr gespart werden (Endwert)? | Der Verein will den Vertrag sofort beenden → Ab welchem Betrag nimmst du an (Barwert)? | RR 01, 03, 06 |
-| | Rente mit 34 | Das Ersparte wird zur Rente, höher als geplant: Nach wie vielen Jahren ist das Konto leer (Barwert)? | Werbegeld wird für einen Traum gespart, das Angebot reicht nicht → Wie viel muss die Firma im Jahr zahlen (Endwert)? | RR 02, 03, 01 |
+| | Rente mit 34 | Das Ersparte wird zur Rente, höher als geplant: Nach wie vielen Jahren ist das Konto leer (Barwert)? | Angebotsvergleich: später beginnende Rente gegen zwei Einzelzahlungen → Wie viel muss die Lieblingsfirma im Jahr zahlen, um mitzuhalten (Endwert)? | RR 02, 06, 01 |
 | | Das muss reichen | Jedes Jahr wird ein fester Betrag entnommen: Welches Restguthaben sagst du für das Ende zu (Kapitalabbau)? | Ein Trainervertrag, jetzt wird eingezahlt statt entnommen → Welches Guthaben sagst du zu (Kapitalaufbau)? | RR 04, 05 |
 | Das zweite Leben | Die Eröffnung | Diese Jahreszahlung ist drin: Welchen Kredit nimmst du höchstens auf? | Der Kredit steht fest, die Bank legt den Vertrag vor → Welche Jahreszahlung unterschreibst du? | TR 01, 02, 04 |
 | | Kaffeeflecken | Der Tilgungsplan ist halb unlesbar: Welche Restschuld meldest du dem Steuerbüro? | Jemand will den Laden in einigen Jahren kaufen → Welche Ablösesumme nennst du? | TR 05, 01, 03 |
@@ -58,6 +58,8 @@ So gebaut (seit 2026-12-27 in dieser Reihenfolge, auf Anregung des Autors): Gro�
 
 „Solange es läuft“ und „Rente mit 34“ bleiben zwei Kapitel, jedes hat aber einen Teil mit Endwert und einen mit Barwert. So muss man selbst erkennen, welche Formel passt. In „Solange es läuft“ kommt der Barwert zuerst ohne Umstellen, die langen Umformungen stehen in „Rente mit 34“.
 
+Der Angebotsvergleich mit Renten (Rentenrechnung 06) ist der zweite Teil von „Rente mit 34“ (Autor, 2026-12-27): drei Angebote, darunter eine Rente, die erst nach einigen Jahren beginnt, und eines mit zwei einzelnen Zahlungen als Bezug zur Zinseszinsrechnung. Verglichen wird am Ende.
+
 ## Wechselnde Fälle
 
 | Kapitel | Was wechselt |
@@ -65,7 +67,7 @@ So gebaut (seit 2026-12-27 in dieser Reihenfolge, auf Anregung des Autors): Gro�
 | Das Handgeld | Zinssatz steigt oder fällt |
 | Zwei Verträge | der Vertrag mit der höheren Summe ist heute mehr oder weniger wert |
 | Solange es läuft | Sparen zu Neujahr (vorschüssig) oder zu Silvester (nachschüssig); der Vertrag ebenso, unabhängig davon |
-| Rente mit 34 | Rente und Werbegeld vor- oder nachschüssig, unabhängig voneinander |
+| Rente mit 34 | Rente und Werbegeld vor- oder nachschüssig, unabhängig voneinander; welches Angebot besser ist |
 | Das muss reichen | Entnahme größer oder kleiner als die Zinsen; Entnahme und Einzahlung vor- oder nachschüssig, unabhängig voneinander |
 | Die Eröffnung | Kredit reicht für den Laden oder nicht |
 | Kaffeeflecken | welche Felder verdeckt sind; höchstens ein Schritt rückwärts |

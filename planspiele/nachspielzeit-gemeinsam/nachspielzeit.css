@@ -46,3 +46,7 @@ a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 3
 /* Rentenbarwert: Schritte in zwei Reihen */
 .fkn.viele { display: flex; flex-wrap: wrap; gap: 5px; } .fkn.viele button { flex: 1 0 auto; padding-left: 9px; padding-right: 9px; } .fkn.viele .zur { flex: 0 0 34px; }
 .fpaar { display: inline-flex; gap: 4px; } .fpaar .reiter { padding: 1px 7px; }
+/* Angebotsvergleich (rente34): je Angebot eine Zeile und seine Zahlungen als Punkte, darunter eine gemeinsame Jahresleiste */
+.ang { margin-top: 6px; } .ang-t { font-size: 14.5px; line-height: 1.3; margin-top: 6px; } .ang-t b { display: block; color: var(--text); } .ang-t span { color: var(--dim); white-space: nowrap; }
+.ang-p, .ang-j { display: flex; } .ang-p > i, .ang-j > span { flex: 1; min-width: 0; text-align: center; } .ang-p { height: 13px; align-items: center; } .ang-p > i.z::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--akzent); vertical-align: top; box-sizing: border-box; } .ang-p.offen > i.z::before { background: none; border: 2px solid var(--akzent); }
+.ang-p > i { line-height: 9px; font-size: 9px; } .ang-j { border-top: 2px solid var(--rand); margin: 3px 0 2px; font-size: 13px; color: var(--text); }

@@ -29,26 +29,29 @@
 (() => {
   const K = Kapitel, P = Rente34, { NB, eur, zahl, GROSS } = Kern, { jahre, jahren, pz, kurz } = Klienten, { LEUTE, tribuene, morgenbild } = NachBilder, { ansparen, auszahlen } = RentenLauf;
 
-  /* wofür geworben wird */
-  const FIRMA = { mila: 'Die Firma, für die ich in jeden Müsliriegel beiße, will mich behalten.', rudi: 'Die Firma, für die ich im Treppenlift singe, will mich behalten.', henk: 'Die Firma, die mit meinen Händen für Handcreme wirbt, will mich behalten.' };
-
-  /* ================= Links Rente, dann das Konto für den Traum, je mit Zahlungsleiste, rechts Formelblatt und Taschenrechner ================= */
+  /* ================= Links Rente mit Zahlungsleiste, dann die drei Angebote mit ihren Zahlungen als Punkte, rechts Formelblatt und Taschenrechner ================= */
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, tag = (was, vor) => `<p class="zahltag">${was} immer <b>${P.wann(vor)}</b>.</p>`;
+  /* Zahlungen in Jahr j, 0 ist heute; offen: Betrag noch unbekannt */
+  function angebote(s) {
+    const { M, d, vorW, b, a, c1, e, c2 } = s, ab = vorW ? 0 : 1, reihe = (name, text, kommt, offen) => `<p class="ang-t"><b>${name}</b><span>${text}</span></p><div class="ang-p${offen ? ' offen' : ''}">${Array.from({ length: M + 1 }, (_, j) => `<i${kommt(j) ? ' class="z"' : ''}></i>`).join('')}</div>`;
+    return `<div class="ang">${reihe(s.lieb, 'jedes Jahr, Betrag noch offen', j => j >= ab && j < M + ab, true)}${reihe(s.jaehrlich, `${eur(b)} im Jahr, aber erst ab Jahr ${d + 1}`, j => j >= d + ab && j < M + ab)}${reihe(s.einzeln, `${eur(c1)} nach ${a}, ${eur(c2)} nach ${jahren(e)}`, j => j === a || j === e)}
+      <div class="ang-j">${Array.from({ length: M + 1 }, (_, j) => `<span>${j}</span>`).join('')}</div></div><p class="small dim">0 ist heute, 1 das Ende von Jahr 1. Jährlich gezahlt wird immer ${P.wann(vorW)}.</p>`;
+  }
   function links(s) {
-    const { wer, vor, vorW, N, traum: [, das] } = s, zwei = K.ab(4), dauer = K.ab('dauer'), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
-    if (zwei) return `<div class="panel eng"><h3>Konto für ${das}</h3>${dl([['Angebot im Jahr', eur(s.A)], ['Der Vertrag läuft', jahre(s.M)], ['Preis', eur(s.Z)]])}${tag('Gezahlt wird', vorW)}${Zeitstrahl.raten({ n: s.M, vor: vorW })}</div>
-      <div class="panel eng"><h3>Rente für ${wer.name}</h3>${dl([['Auszahlung im Jahr', eur(s.W)], ['Zinssatz im Jahr', pz(s.p)]])}</div>${notiz}`;
+    const { wer, vor, N } = s, zwei = K.ab(4), dauer = K.ab('dauer'), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    if (zwei) return `<div class="panel eng"><h3>Drei Angebote für ${wer.name}</h3>${angebote(s)}</div>
+      <div class="panel eng"><h3>Das neue Konto</h3>${dl([['Zinssatz im Jahr', pz(s.p)], ['Verglichen wird', `nach ${jahren(s.M)}`]])}</div>${notiz}`;
     return `<div class="panel eng"><h3>Rente für ${wer.name}</h3>${dl([['Erspartes', eur(s.K)], ['Wunsch im Jahr', eur(s.W)], ...(dauer ? [] : [['Soll reichen', `${jahre(N)}, bis ${P.ALTER + N}`]])])}${tag('Ausgezahlt wird', vor)}${dauer ? '' : Zeitstrahl.raten({ n: N, vor, satz: `0 ist heute, ${wer.name} ist ${P.ALTER}. Jeder Punkt ist eine Auszahlung.` })}</div>
       <div class="panel eng"><h3>Bei der Bank</h3>${dl([['Zinssatz im Jahr', pz(s.p)]])}<p class="small dim" style="margin-top:4px">Zinsen gibt es zu Silvester. Vereinfacht: ohne Steuern.</p></div>${notiz}`;
   }
   const rechts = () => Formelblatt.karte() + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,03^12', { zeile: true, antwort: true })}</div>`;
 
   const absatz = t => `<p style="margin-top:8px">${t}</p>`;
-  const meldung = (was, s) => { const { wer, N, traum: [ein, das] } = s, wn = wer.name;
+  const meldung = (was, s) => { const { wer, N } = s, wn = wer.name;
     return was === 0 ? ['beraterin', `${wn} ist ${P.ALTER}, und die Karriere ist vorbei. Gehalt kommt jetzt keins mehr, aber ${eur(s.K)} sind gespart. Daraus wird eine Rente: jedes Jahr ${P.wann(s.vor)} derselbe Betrag.${absatz(`Heute ist Neujahr, die erste Rente gibt es also ${s.vor ? 'sofort' : 'in einem Jahr'}. Reichen soll das Geld ${jahre(N)}. Mal hören, was ${wn} sich vorstellt.`)}`]
       : was === 'dauer' ? ['beraterin', `${wn} möchte trotzdem ${eur(s.W)} im Jahr, auch wenn das Geld dann nicht so lange reicht. Danach wird eben wieder gearbeitet.${absatz(`Dann müssen wir wissen, wann das ist. Ausgezahlt wird immer ${P.wann(s.vor)}, die Bank gibt ${pz(s.p)} Zinsen im Jahr. Nach wie vielen Jahren ist das Konto leer?`)}`]
-      : was === 4 ? [wer.key, `So machen wir das. Und es gibt gute Nachrichten! ${FIRMA[wer.key]}${absatz(`Sie bietet mir ${jahre(s.M)} lang ${P.wann(s.vorW)} ${eur(s.A)}. Das Geld gebe ich nicht aus, es kommt auf ein neues Konto. Am Ende möchte ich mir davon ${ein} für ${eur(s.Z)} gönnen.`)}`]
-      : was === 'forderung' ? ['beraterin', `Mit ${eur(s.A)} im Jahr reicht es also nicht für ${das}. Aber die Firma will ${wn} unbedingt, da geht noch was. Wir verhandeln!${absatz(`Am Ende sollen genau ${eur(s.Z)} da sein. Gezahlt wird ${jahre(s.M)} lang immer ${P.wann(s.vorW)}, bei ${pz(s.p)} Zinsen. Wie viel muss die Firma jedes Jahr zahlen?`)}`] : null; };
+      : was === 4 ? [wer.key, `So machen wir das. Und es gibt gute Nachrichten! Drei Firmen wollen mit mir werben: für ${s.was}. Ich darf nur eine nehmen.${absatz(`Das Geld kommt auf ein neues Konto. In ${jahren(s.M)} gönne ich mir davon ${s.traum}. Am liebsten mag ich die ${s.lieb}, aber die nennt noch keinen Betrag.`)}`]
+      : was === 'forderung' ? ['beraterin', `Von den beiden Angeboten ist das der ${s.bestes === 'einzeln' ? s.einzeln : s.jaehrlich} besser. ${wn} möchte aber lieber zur ${s.lieb}. Dann muss die mithalten!${absatz(`Sie würde ${jahre(s.M)} lang zahlen, jedes Jahr ${P.wann(s.vorW)} und von Anfang an, bei ${pz(s.p)} Zinsen. Wie viel muss es im Jahr sein, damit am Ende genauso viel da ist?`)}`] : null; };
 
   /* ================= Entscheidungen ================= */
   const dauer = {
@@ -59,11 +62,11 @@
     text: (s, { x }) => `Konto leer nach ${x === 1 ? jahren(1) : `${kurz(x, 2)}${NB}Jahren`}`, beste: s => Math.round(s.t * 10) / 10, schlecht: s => Math.round(s.K / s.W * 10) / 10,
   };
   const forderung = {
-    id: 'forderung', werte: (s, [x]) => P.werteForderung(s, x), lauf: (s, e) => ansparen(e, { q: s.q, vor: s.vorW, r: e.x, n: s.M, linie: s.Z, linienText: 'Preis', hoehe: 212, bericht: P.berichtForderung(s, e), titel: 'Der Vertrag ist zu Ende', warten: `Jahr für Jahr kommt Werbegeld dazu. Reicht es für ${s.traum[1]}?` }),
-    stelle: s => ({ rede: ['ralle', `Lass mich verhandeln! ${eur(s.Z)} durch ${jahre(s.M)}, das sind ${eur(P.cent(s.Z / s.M))}. Das forderst du, jedes Jahr, und keinen Cent weniger.`],
-      auftrag: 'Wie viel forderst du von der Firma im Jahr?', ziel: `Ziel: Am Ende von Jahr ${s.M} ist genau der Preis auf dem Konto.`, einheit: '€', knopf: 'Fordern', leer: 'Trage einen Betrag ein.' }),
-    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.Z ? 'Das ist in einem Jahr mehr als der ganze Preis. Prüfe die Stellen.' : '',
-    text: (s, { x }) => `Forderung: ${eur(x)} im Jahr`, beste: s => P.cent(s.rn), schlecht: s => P.cent(s.Z / s.M),
+    id: 'forderung', werte: (s, [x]) => P.werteForderung(s, x), lauf: (s, e) => ansparen(e, { q: s.q, vor: s.vorW, r: e.x, n: s.M, linie: s.best, linienText: 'bestes Angebot', hoehe: 212, bericht: P.berichtForderung(s, e), titel: `Nach ${jahren(s.M)}`, warten: `Jahr für Jahr zahlt die ${s.lieb}. Hält sie mit dem besten Angebot mit?` }),
+    stelle: s => { const L = [[s.jaehrlich, s.sB], [s.einzeln, s.sC]].sort((x, y) => y[1] - x[1]); return { rede: ['ralle', `Ich zähle einfach zusammen: ${L[0][0]} ${eur(L[0][1])}, ${L[1][0]} ${eur(L[1][1])}. Also zählt die ${L[0][0]}. Geteilt durch ${jahre(s.M)}, das sind ${eur(P.cent(s.S / s.M))} im Jahr.`],
+      auftrag: `Wie viel muss die ${s.lieb} im Jahr zahlen?`, ziel: `Ziel: Nach ${jahren(s.M)} ist genau so viel da wie beim besten Angebot.`, einheit: '€', knopf: 'Verlangen', leer: 'Trage einen Betrag ein.' }; },
+    pruefe: (s, [x]) => x <= 0 ? 'Trage einen Betrag über 0 ein.' : x > s.best ? 'Das ist in einem Jahr mehr als beim besten Angebot insgesamt. Prüfe die Stellen.' : '',
+    text: (s, { x }) => `${s.lieb}: ${eur(x)} im Jahr`, beste: s => P.cent(s.rn), schlecht: s => P.cent(s.S / s.M),
   };
 
   K.starte({
