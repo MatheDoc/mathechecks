@@ -1,0 +1,10 @@
+/* Farben der Stufe „Kurhaus Nebelbad“, nach nachtschalter.css laden: als einzige Stufe hell, wie ein Seebad im Nebel */
+:root { --bg: #cfe6e4; --panel: rgba(250,253,251,.96); --panel-hi: #d3ebe8; --border: rgba(22,92,96,.24); --tief: #eaf5f3;
+  --text: #0d3237; --body: #234a4e; --dim: #4a7074; --gain: #0f7a4a; --loss: #b93a2a; --akzent: #0f7479;
+  --rand: rgba(15,100,104,.5); --kopf: #5fb1b3; --blase: #0f4f56; --blase-text: #f4fbf9; --blase-wer: #a5e4de; }
+.panel { box-shadow: 0 16px 38px -22px rgba(10,60,64,.75); } .btn { color: #fff; } .btn.ghost { color: var(--text); }
+.schritte i { background: rgba(13,50,55,.26); } .punkte { background: rgba(250,253,251,.92); border-color: var(--border); }
+.hero h1, .hero p, .hero .sub, .hero .zurueck, .modelle + p { text-shadow: 0 0 16px rgba(240,250,248,.95), 0 0 4px rgba(240,250,248,.9); } .hero p { color: var(--text); font-weight: 500; } .hero .zurueck, .modelle + p { color: var(--text); }
+a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(15,116,121,.5); }
+.top { background: rgba(250,253,251,.8); margin: -10px -24px 14px; padding: 12px 24px 9px; }
+.zl-l.hell { background: var(--akzent); }

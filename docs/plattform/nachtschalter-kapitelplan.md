@@ -1,6 +1,18 @@
 # Kapitelplan Nachtschalter (Finanzmathematik)
 
-Stand 2026-12-26. **Zurückgestellt** (Autor, 2026-12-26): Die Idee gefällt, zuerst kommt das realistischere Spiel auf FHR-Niveau (`nachspielzeit-kapitelplan.md`). Nachtschalter ist als zweites Spiel auf erhöhtem Niveau gedacht. Entwurf von Claude, im Einzelnen nicht abgestimmt, nichts gebaut. Regeln der Kapitel: `spiele-kapitelmuster.md`.
+Stand 2026-12-27: **vollständig gebaut**, vom Autor noch nicht gesichtet. Der Autor wollte das Niveau von Nachspielzeit (nicht mehr das erhöhte) und je Lernbereich eine Stufe; Zahl der Kapitel, Inhalte und Fragenarten hat er freigestellt. Gebaut sind zwei Kapitel je Stufe. Was tatsächlich gespielt wird, steht in `planspiele/nachtschalter-1/README.md` und den READMEs der Kapitel. Dieser Plan ist der Entwurf davor, Abweichungen stehen im nächsten Abschnitt. Regeln der Kapitel: `spiele-kapitelmuster.md`.
+
+## Was anders gebaut wurde
+
+| Kapitel | Entwurf | Gebaut |
+|---|---|---|
+| Das Porträt | zweite Entscheidung: Schlusszahlung des Museums | zweite Entscheidung: Phisto verspricht für das Geld einen späteren Betrag; welcher Zinssatz steckt dahinter? |
+| Rente mit 867 | erst Einzahlung, dann Rente | erst Rente aus dem Ersparten, dann der Betrag, der nach Preiserhöhung und neuem Zahltag im Topf sein muss. Die Einzahlung ist eine Frage |
+| Ewig ist lang | Reserve oder nicht, ewig oder befristet | die Reserve bleibt immer; befristet oder ewig ist der Rentenvertrag, den Phisto kaufen will |
+| Der Pakt | Tilgungsplan aus den Zinsen des 6. Jahres | im Plan ist je nach Fall die Tilgung oder der Zinsbetrag noch lesbar |
+| Auf den Cent | erst Zinsbindung, dann Schatz oder Spukverbot | erst der Schatz (Sondertilgung), dann das Ende der Zinsbindung, zuletzt die letzte Zahlung auf den Cent. Die Tilgungspause ist eine kleine Frage |
+
+Weggefallen: der Zeitstrahl zum Eintragen und „Akte ziehen lassen“. Hinzugekommen sind Fragen zum Prüfen und Auswählen (Sparbücher, Gebote, Tilgungsplan mit Fehlern).
 
 ZZ = `finanzmathematik__zinseszinsrechnung__NN`, RR = `finanzmathematik__rentenrechnung__NN`, TR = `finanzmathematik__tilgungsrechnung__NN`.
 
@@ -112,7 +124,7 @@ Der Rechner wertet aus, der Ansatz liegt beim Schüler.
 2. **Der Pakt** als Prüfstein der dritten Stufe (Tilgungsplan mit Brandlöchern).
 3. Das Porträt, Rente mit 867, Ewig ist lang, Auf den Cent.
 
-## Offen
+## Offen (Stand des Entwurfs)
 
 - Trägt der Ton bei 16- bis 19-Jährigen? In Deadstock fand der Autor Scherznamen zu kurios; hier heißen die Figuren deshalb schlicht, nur M. Phisto ist ein Wortspiel.
 - **Ewige Rente:** gehört zu keinem Check, eine Testfrage in RR 03 sagt ausdrücklich, sie werde nicht behandelt. Vorschlag: trotzdem aufnehmen, weil sie ohne Formel geht (nur die Zinsen entnehmen). Sie wird in einer leichten Frage vorbereitet.

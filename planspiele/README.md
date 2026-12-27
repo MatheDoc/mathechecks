@@ -22,6 +22,8 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `deadstock-gemeinsam/` | Sneaker, Baum- und Tafelblatt, Lagerfilter, Venn-Blatt, Bilder und Aussehen für die Kapitel von Deadstock. |
 | `nachspielzeit-1/` | „Nachspielzeit“ auf dem Baustein, vollständig mit neun Kapiteln: „Das Handgeld“, „Zwei Verträge“, „Solange es läuft“, „Rente mit 34“, „Das muss reichen“, „Die Eröffnung“, „Kaffeeflecken“, „Verlängerung“ und „Gute Jahre, schlechte Jahre“. |
 | `nachspielzeit-gemeinsam/` | Klienten, Formelblatt, Zeitstrahl, Tilgungsplan, Bilder und Aussehen für die Kapitel der Nachspielzeit. |
+| `nachtschalter-1/` | „Nachtschalter“ auf dem Baustein, vollständig mit sechs Kapiteln: „Bitte wecken“, „Das Porträt“, „Rente mit 867“, „Ewig ist lang“, „Der Pakt“ und „Auf den Cent“. |
+| `nachtschalter-gemeinsam/` | Kundschaft, Köpfe, Kulissen, Läufe und Aussehen für die Kapitel von Nachtschalter. Formelblatt, Zeitstrahl und Rentenrechnung kommen aus `nachspielzeit-gemeinsam/`. |
 
 ## Ein Planspiel aufnehmen
 

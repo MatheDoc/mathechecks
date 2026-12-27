@@ -1,0 +1,14 @@
+/* Farben der Stufe „Untergeschoss“, nach nachtschalter.css laden: Büroteppich und Lava, dazu das Aussehen des Tilgungsplans */
+:root { --bg: #240d0d; --panel: rgba(40,18,17,.96); --panel-hi: #5a2a22; --border: rgba(255,186,140,.26); --tief: #1a0a09;
+  --text: #fff5ea; --body: #ecd9cb; --dim: #cba896; --gain: #86dd9b; --loss: #ff9aa6; --akzent: #ffa85a;
+  --rand: rgba(255,196,150,.42); --kopf: #8a3a28; --blase: #fdf3e6; --blase-text: #2a1410; --blase-wer: #a23c17; }
+.hero h1 { text-shadow: 0 0 34px rgba(255,150,80,.5), 0 2px 0 #1a0706; }
+a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(255,168,90,.6); }
+.top { background: rgba(40,18,17,.88); margin: -10px -24px 14px; padding: 12px 24px 9px; }
+/* Tilgungsplan auf altem Papier. Jede Zeile ist eine Kachel mit vier Werten */
+.panel.blatt { --text: #2b1c12; --body: #3b291b; --dim: #6b5140; --border: rgba(96,58,28,.32); --akzent: #a8380f; --panel-hi: #f1d9b0; --loss: #b3261e; --tief: #fff6e2; --rand: rgba(96,58,28,.5); color: var(--body); border-color: #d9bd90; background: linear-gradient(#f9ecd0, #ecd5a8); }
+.blatt h3 { color: #6b4326; } .blatt .kopf, .blatt .kachel { display: grid; grid-template-columns: 34px 1fr .8fr .8fr 1fr; gap: 6px; width: 100%; align-items: center; text-align: right; } .blatt .kopf { padding: 0 7px 3px; margin-top: 7px; font-size: 13px; line-height: 1.2; color: var(--dim); font-weight: 600; } .blatt .kopf > :first-child, .blatt .kachel > :first-child { text-align: left; }
+.blatt .kachel { padding: 6px 7px; margin-top: 4px; font-size: 14.5px; font-variant-numeric: tabular-nums; white-space: nowrap; } .blatt .kachel.gewaehlt::after { left: 22px; right: auto; top: 6px; }
+.buero:has(.blatt) { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1.3fr) minmax(0, 1.12fr); }
+.loch { display: inline-block; width: 74%; height: 20px; border-radius: 48% 52% 55% 45% / 55% 46% 54% 45%; background: radial-gradient(ellipse at 50% 50%, #7a2412 0, #43170c 55%, #1c0a06 78%, #7a4a20 90%, rgba(150,96,44,.5) 100%); box-shadow: 0 0 6px rgba(90,40,10,.6); vertical-align: middle; } .loch.l1 { transform: rotate(-4deg); width: 82%; } .loch.l2 { transform: rotate(3deg); border-radius: 40% 60% 46% 54% / 60% 42% 58% 40%; }
+.blatt .fund { color: #1c5a92; font-weight: 650; }

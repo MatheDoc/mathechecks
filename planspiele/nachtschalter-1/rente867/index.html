@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtschalter: Rente mit 867</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachtschalter-gemeinsam/nachtschalter.css">
+<link rel="stylesheet" href="../../nachtschalter-gemeinsam/kurhaus.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/renten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachtschalter-gemeinsam/bank.js"></script>
+<script src="../../nachtschalter-gemeinsam/bilder.js"></script>
+<script src="../../nachtschalter-gemeinsam/wesen.js"></script>
+<script src="../../nachtschalter-gemeinsam/laeufe.js"></script>
+<script src="../../nachtschalter-gemeinsam/schalter.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, S_ = Schalter, B = Bank, { zahl, eur, NB } = Kern, { jahre, jahren, pz, kurz } = Klienten, { dl, vorher, offen, karte, notiz, entscheidung } = S_, { cent, d0, gross } = B, { set, anteil } = K, Lauf = NachtLauf, F = Lauf.F(), GRUND = '#fafdfb';
+  const L = Rente867, R = Renten;
+
+  /* ================= Links der Topf ================= */
+  const zahltag = vor => vor ? 'Ausgezahlt wird jedes Jahr zu Neujahr, zum ersten Mal heute.' : 'Ausgezahlt wird jedes Jahr zu Silvester, zum ersten Mal in einem Jahr.';
+  function links(s) {
+    const { wer } = s;
+    if (K.ab(4)) return karte(`Topf für ${wer.den}`, dl([['Heute im Topf', K.geloest(4) ? eur(cent(s.K)) : offen], ['Kurhaus im Jahr', vorher(eur(s.rc)) + eur(s.P)], ['Noch geplant', jahre(s.m)], ['Zinssatz im Jahr', pz(s.p)]]) + Zeitstrahl.raten({ n: s.m, vor: !s.vor }), `Ab jetzt: gezahlt wird jedes Jahr ${R.wann(!s.vor)}. Bisher war es ${R.wann(s.vor)}.`) + notiz();
+    if (K.ab(2)) return karte(`Topf für ${wer.den}`, dl([['Heute im Topf', eur(s.G)], ['Zinssatz im Jahr', pz(s.p)], ['Kurhaus', jahre(s.n)]]) + Zeitstrahl.raten({ n: s.n, vor: s.vor }), zahltag(s.vor)) + notiz();
+    return karte(`Topf für ${wer.den}`, dl([['Einzahlung im Jahr', eur(s.S)], ['Zahl der Einzahlungen', String(s.n0)], ['Zinssatz im Jahr', pz(s.p)], ['Heute im Topf', K.geloest(1) ? eur(s.G) : offen]]) + Zeitstrahl.linie({ n: s.n0, heute: s.n0, punkte: Array.from({ length: s.n0 }, (_, j) => j + 1), sagt: `${s.n0} Einzahlungen, die letzte ist heute` }), 'Eingezahlt wurde jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.') + notiz();
+  }
+
+  const meldung = (was, s) => { const { wer, vor } = s, Er = gross(wer.er);
+    return was === 0 ? ['ewig', `Willkommen im Kurhaus Nebelbad! Ich bin Frau Ewig, das Haus gehört zu unserer Bank. ${gross(wer.der)} ist heute 867 geworden und geht in Rente.<p style="margin-top:8px">${Er} hat ${s.n0}-mal zu Silvester ${eur(s.S)} eingezahlt, das Konto brachte ${pz(s.p)} im Jahr. Wir rechnen aus, wie viel da ist und welche Rente das gibt.</p>`]
+      : was === 2 ? ['moder', `Moder, Abteilung Verträge. Hier ist der Antrag: ${gross(wer.der)} möchte ${jahre(s.n)} im Kurhaus bleiben, mit derselben Rente in jedem Jahr. ${zahltag(vor)} Bevor wir die Rente festlegen, sind noch zwei Fragen offen.`]
+      : was === 'rente' ? ['ewig', `Jetzt legen wir die Rente fest. Im Topf sind ${eur(s.G)}, und er bringt weiter ${pz(s.p)} im Jahr. Es gibt ${s.n} gleiche Zahlungen, jedes Jahr ${R.wann(vor)}. Nach der letzten soll der Topf genau leer sein. Wie viel gibt es im Jahr?`]
+      : was === 4 ? ['moder', `${jahre(s.k)} sind vorbei, und das Kurhaus hat geschrieben. Es kostet ab jetzt ${eur(s.P)} im Jahr statt ${eur(s.rc)}. Außerdem will es das Geld ${R.wann(!vor)} und nicht mehr ${R.wann(vor)}. Geplant sind noch ${jahre(s.m)}. Zuerst sehen wir nach, wie viel noch im Topf ist.`]
+      : was === 'topf' ? ['ewig', `Niemand wird hier vor die Tür gesetzt. Das Haus legt heute etwas dazu, und zwar so viel, dass der Topf genau reicht: für ${s.m} Zahlungen zu ${eur(s.P)}, jedes Jahr ${R.wann(!vor)}. Wie viel muss dafür heute insgesamt im Topf sein?`] : null; };
+
+  /* ================= Lauf: Der Topf wird Jahr für Jahr kleiner, darunter jede Zahlung ================= */
+  function lauf(s, e, { G, r, n, vor, unten }) {
+    const k = e.k, max = Math.max(...k.stand, G) * 1.04, gut = e.stufe === 'gut', reicht = k.leer == null;
+    return { zaehler: ['Zahlungen', 'Im Topf', 'Ausgezahlt', 'Zinsen bisher'], titel: 'So geht es aus', warten: unten, male(u, x, W, H) {
+      const jahr = n * anteil(u, .04, .9), j = Math.floor(jahr + 1e-9), aus = u >= .9, zahlt = j => vor ? j < n : j > 0, wie = j => zahlt(j) ? k.leer == null || j < k.leer : null, fertig = Array.from({ length: j + 1 }, (_, i) => i).filter(i => wie(i) === true).length, weg = !reicht && j >= k.leer;
+      Lauf.turm(x, W, H, { n, jahr, stand: j => k.stand[j], max, grund: GRUND, zahlung: wie });
+      Lauf.seite(x, W, { key: s.wer.key, z: {}, satz: weg ? 'Das Zimmer wird geräumt' : aus ? gut ? 'Kur bis zum letzten Tag' : 'Es ist noch Geld übrig' : 'Zu Gast im Nebelbad', farbe: weg ? F.loss : aus && gut ? F.gain : F.text, legende: [[F.muenze, 'im Topf, nach der Zahlung'], [F.gain, 'Zahlung ist da'], [F.loss, 'Zahlung fehlt']] });
+      set('z1', `${fertig} von ${n}`, weg ? 'loss' : aus && reicht ? 'gain' : ''); set('z2', d0(k.stand[j]), aus && !gut && reicht ? 'loss' : ''); set('z3', d0(k.aus[j])); set('z4', d0(k.stand[j] + k.aus[j] - G));
+    } };
+  }
+  const rente = entscheidung(L.E1, { grenze: s => s.G, zuviel: 'So viel ist nicht einmal im ganzen Topf. Prüfe die Stellen.', text: (s, { x }) => `Rente: ${eur(x)} im Jahr`, lauf: (s, e) => lauf(s, e, { G: s.G, r: e.x, n: s.n, vor: s.vor, unten: 'Die Rente läuft. Reicht der Topf bis zur letzten Zahlung?' }),
+    stelle: s => ({ rede: ['phisto', `Phisto, Vermögensberatung im Untergeschoss. Im Topf sind ${eur(s.G)}, geteilt durch ${jahre(s.n)} macht das ${eur(cent(s.G / s.n))} im Jahr. Sagen Sie das ruhig zu.`],
+      auftrag: 'Welche Rente sagst du zu?', ziel: `Ziel: ${s.n} gleiche Zahlungen ${R.wann(s.vor)}, danach ist der Topf genau leer.`, einheit: '€', knopf: 'Zusagen', leer: 'Trage einen Betrag ein.' }) });
+  const topf = entscheidung(L.E2, { grenze: s => 20 * s.T, text: (s, { x }) => `Im Topf sollen ${eur(x)} sein`, lauf: (s, e) => lauf(s, e, { G: e.x, r: s.P, n: s.m, vor: !s.vor, unten: 'Neuer Preis, neuer Zahltag. Reicht der Topf jetzt?' }),
+    stelle: s => ({ rede: ['phisto', `${s.m} Zahlungen zu je ${eur(s.P)}, das sind zusammen ${eur(s.m * s.P)}. So viel muss in den Topf. Weniger wäre leichtsinnig.`],
+      auftrag: 'Wie viel muss heute insgesamt im Topf sein?', ziel: `Ziel: genau genug für ${s.m} Zahlungen ${R.wann(!s.vor)}, danach ist der Topf leer.`, einheit: '€', knopf: 'Auffüllen', leer: 'Trage einen Betrag ein.' }) });
+
+  S_.starte({ key: 'rente867', titel: 'Rente mit 867', logik: L, ablauf: [0, 1, 2, 3, rente, 4, 5, 6, topf], formeln: ['barwertNach', 'barwertVor', 'endwertNach', 'endwertVor'], links, meldung, kulisse: NachtBilder.kurhaus,
+    start: { titel: 'Wer geht in Rente?', text: 'Alle drei haben jahrzehntelang gespart, jedes Jahr denselben Betrag. Jetzt wollen sie ins Kurhaus und jedes Jahr dieselbe Rente. Such dir jemanden aus und rechne nach, was der Topf hergibt.' },
+    saetze: s => [`Beim nächsten Mal kann zuerst ${s.vor ? 'zu Silvester' : 'zu Neujahr'} ausgezahlt werden.`] });
+})();
+</script>
+</body>
+</html>

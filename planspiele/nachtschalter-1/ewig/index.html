@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtschalter: Ewig ist lang</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachtschalter-gemeinsam/nachtschalter.css">
+<link rel="stylesheet" href="../../nachtschalter-gemeinsam/kurhaus.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/renten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachtschalter-gemeinsam/bank.js"></script>
+<script src="../../nachtschalter-gemeinsam/bilder.js"></script>
+<script src="../../nachtschalter-gemeinsam/wesen.js"></script>
+<script src="../../nachtschalter-gemeinsam/laeufe.js"></script>
+<script src="../../nachtschalter-gemeinsam/schalter.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, S_ = Schalter, B = Bank, { zahl, eur, NB } = Kern, { jahre, jahren, pz, kurz } = Klienten, { dl, vorher, offen, karte, notiz, entscheidung } = S_, { cent, d0, gross } = B, { set, anteil } = K, Lauf = NachtLauf, F = Lauf.F(), GRUND = '#fafdfb';
+  const L = Ewig, R = Renten, SILVESTER = 'Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.';
+
+  /* ================= Links erst der Topf, dann der Rentenvertrag ================= */
+  function links(s) {
+    const { wer } = s;
+    if (K.ab(4)) return karte('Der alte Rentenvertrag', dl([['Rente im Jahr', eur(s.P)], ['Läuft', s.ewig ? 'für immer' : `noch ${jahre(s.N)}`], ['Phisto bietet heute', eur(s.A)], ['Zinssatz bei uns', pz(s.p)]]) + (s.ewig ? Zeitstrahl.linie({ n: 13, punkte: Array.from({ length: 12 }, (_, j) => j + 1), zahlen: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], sagt: 'jedes Jahr eine Zahlung, ohne Ende' }).replace('</div>', '<span class="zl-o re" style="top:14px;font-size:20px">…</span></div>') : Zeitstrahl.raten({ n: s.N })), SILVESTER) + notiz();
+    return karte(`Topf für ${wer.den}`, dl([['Heute im Topf', eur(s.G)], ['Zinssatz im Jahr', pz(s.p)], ['Rente', `${jahre(s.n)} lang`], ['Danach übrig', eur(s.Z)]]) + Zeitstrahl.raten({ n: s.n }), SILVESTER) + notiz();
+  }
+
+  const meldung = (was, s) => { const { wer } = s;
+    return was === 0 ? ['ewig', `Willkommen im Kurhaus Nebelbad! Ich bin Frau Ewig, das Haus gehört zu unserer Bank. ${gross(wer.der)} hat ${eur(s.G)} im Topf und möchte daraus ${jahre(s.n)} lang eine Rente, jedes Jahr zu Silvester.<p style="margin-top:8px">Danach soll der Topf aber nicht leer sein: ${eur(s.Z)} sollen übrig bleiben, für ${s.wofuer}. Wir suchen die passende Rente.</p>`]
+      : was === 'entnahme' ? ['ewig', `Jetzt legen wir die Rente fest. Heute sind ${eur(s.G)} im Topf, er bringt ${pz(s.p)} im Jahr. ${s.n}-mal wird zu Silvester derselbe Betrag entnommen, und danach sollen noch genau ${eur(s.Z)} da sein. Wie viel darf ${wer.der} jedes Jahr entnehmen?`]
+      : was === 4 ? ['moder', `Moder, Abteilung Verträge. ${gross(wer.der)} hat noch einen alten Rentenvertrag: ${eur(s.P)} im Jahr, immer zu Silvester, ${s.ewig ? 'und zwar für immer' : `noch ${jahre(s.N)} lang`}. Herr Phisto will diesen Vertrag kaufen und bietet dafür heute ${eur(s.A)}. Wir prüfen, ob das ein gutes Geschäft ist.`]
+      : was === 'verkauf' ? ['ewig', `Verkaufen heißt: Phisto zahlt einmal, und ${wer.der} bekommt nie wieder etwas aus dem Vertrag. ${s.ewig ? `Sonst kämen jedes Jahr ${eur(s.P)}, ohne Ende.` : `Sonst kämen noch ${s.N} Zahlungen zu ${eur(s.P)}.`} Geld bringt bei uns ${pz(s.p)} im Jahr. Ab welchem Betrag lohnt sich der Verkauf?`] : null; };
+
+  /* ================= Läufe ================= */
+  function abbau(s, e) {
+    const { n, Z, G, q } = s, leer = e.V.findIndex(v => v < -.5), V = e.V.map(v => Math.max(0, v)), max = Math.max(...V) * 1.06, gut = e.stufe === 'gut', aus = e.V.map((_, j) => leer < 0 || j < leer ? j * e.x : (leer - 1) * e.x + V[leer - 1] * q);
+    return { zaehler: ['Jahr', 'Im Topf', 'Ausgezahlt', 'Soll übrig bleiben'], titel: 'So geht es aus', warten: `Jedes Jahr kommen Zinsen dazu, und die Rente geht ab. Was ist am Ende übrig?`, male(u, x, W, H) {
+      const jahr = n * anteil(u, .04, .9), j = Math.floor(jahr + 1e-9), fertig = u >= .9, weg = leer > 0 && j >= leer;
+      Lauf.turm(x, W, H, { n, jahr, stand: j => V[j], max, grund: GRUND, zahlung: j => j ? leer < 0 || j < leer : null, ziel: { w: Z, t: `soll übrig bleiben: ${eur(Z)}` } });
+      Lauf.seite(x, W, { key: s.wer.key, z: {}, satz: weg ? 'Der Topf ist leer' : fertig ? gut ? `Es reicht für ${s.wofuer}` : e.x > s.r ? 'Es ist zu wenig übrig' : 'Es ist zu viel übrig' : 'Zu Gast im Nebelbad', farbe: weg || fertig && !gut ? F.loss : fertig ? F.gain : F.text, legende: [[F.muenze, 'im Topf, nach der Entnahme'], [F.gain, 'Rente ist da'], [F.loss, 'Rente fehlt']] });
+      set('z1', `${j} von ${n}`); set('z2', d0(V[j]), fertig ? gut ? 'gain' : 'loss' : ''); set('z3', d0(aus[j])); set('z4', d0(Z));
+    } };
+  }
+  function verkauft(s, e) {
+    const { ewig, P, N, V, A, q } = s, n = ewig ? 60 : N, k = R.konto(e.x, P, q, n), a = R.konto(A, P, q, n), gut = e.stufe === 'gut', ruhig = gut && ewig, stand = j => ruhig ? V : k.stand[j], max = Math.max(V, ...k.stand.map(v => Math.min(v, 1.7 * Math.max(V, e.x)))) * 1.08;
+    return { zaehler: ['Jahr', 'Rest von deinem Betrag', 'Rest von Phistos Geld', 'Selbst ausgezahlt'], titel: 'So geht es aus', warten: `Statt der Rente liegt jetzt der Betrag auf dem Konto, und jedes Jahr gehen ${eur(P)} ab. Wie lange reicht das?`, male(u, x, W, H) {
+      const jahr = n * anteil(u, .04, .9), j = Math.floor(jahr + 1e-9), fertig = u >= .9, weg = !ruhig && !gut && k.leer != null && j >= k.leer;
+      Lauf.turm(x, W, H, { n, jahr, stand: j => Math.min(max, stand(j)), max, grund: GRUND, blass: j => a.stand[j], zahlung: j => j ? ruhig || gut || k.leer == null || j < k.leer : null });
+      Lauf.seite(x, W, { key: s.wer.key, z: {}, satz: weg ? 'Weg ist das Geld' : fertig ? gut ? ewig ? 'Das geht ewig so weiter' : 'Reicht genauso lange' : e.d > 0 ? 'Mehr als der Vertrag wert ist' : 'Weniger als die Rente' : ewig ? 'Und das für immer?' : `Und das ${jahre(N)} lang?`, farbe: weg || fertig && !gut ? F.loss : fertig ? F.gain : F.text, legende: [[F.muenze, 'dein Betrag auf dem Konto'], [F.text, 'Phistos Geld', true], [F.gain, 'Rente selbst ausgezahlt'], [F.loss, 'es reicht nicht mehr']] });
+      set('z1', ewig ? String(j) : `${j} von ${n}`); set('z2', d0(stand(j)), fertig ? gut ? 'gain' : 'loss' : ''); set('z3', d0(a.stand[j]), a.leer != null && j >= a.leer ? 'loss' : ''); set('z4', d0(ruhig ? j * P : k.aus[j]));
+    } };
+  }
+  const entnahme = entscheidung(L.E1, { grenze: s => s.G, zuviel: 'So viel ist nicht einmal im ganzen Topf. Prüfe die Stellen.', text: (s, { x }) => `Rente: ${eur(x)} im Jahr`, lauf: abbau,
+    stelle: s => ({ rede: ['phisto', `Phisto, Vermögensberatung im Untergeschoss. ${eur(s.G)} minus ${eur(s.Z)} sind ${eur(s.G - s.Z)}. Verteilt auf ${jahre(s.n)} macht das ${eur(cent((s.G - s.Z) / s.n))} im Jahr. So einfach ist das.`],
+      auftrag: 'Wie viel darf jedes Jahr entnommen werden?', ziel: `Ziel: nach ${s.n} Entnahmen zu Silvester sind noch genau ${eur(s.Z)} im Topf.`, einheit: '€', knopf: 'Festlegen', leer: 'Trage einen Betrag ein.' }) });
+  const verkauf = entscheidung(L.E2, { grenze: s => 20 * s.V, text: (s, { x }) => `Verkauft wird erst ab ${eur(x)}`, lauf: verkauft,
+    stelle: s => ({ rede: ['phisto', `Ich zahle ${eur(s.A)}, und zwar sofort. Das ist die Rente für ${jahre(s.a)}, alles auf einmal! Wer weiß schon, was danach kommt?`],
+      auftrag: 'Ab welchem Betrag soll der Vertrag verkauft werden?', ziel: 'Ziel: genau so viel, wie alle Zahlungen aus dem Vertrag heute wert sind.', einheit: '€', knopf: 'Grenze nennen', leer: 'Trage einen Betrag ein.' }) });
+
+  S_.starte({ key: 'ewig', titel: 'Ewig ist lang', logik: L, ablauf: [0, 1, 2, 3, entnahme, 4, 5, 6, verkauf], formeln: ['abNach', 'aufNach', 'barwertNach', 'endwertNach'], links, meldung, kulisse: NachtBilder.kurhaus,
+    start: { titel: 'Wer plant für die Ewigkeit?', text: 'Alle drei haben einen gut gefüllten Topf. Daraus soll jedes Jahr eine Rente kommen, und am Ende soll noch etwas da sein. Such dir jemanden aus und finde heraus, wie viel jedes Jahr drin ist.' },
+    saetze: s => [`Beim nächsten Mal kann der alte Vertrag auch ${s.ewig ? 'nach ein paar Jahrzehnten enden' : 'für immer laufen'}.`] });
+})();
+</script>
+</body>
+</html>

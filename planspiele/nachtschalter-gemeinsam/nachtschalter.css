@@ -1,0 +1,22 @@
+/* Aussehen von Nachtschalter, nach kapitel.css und ../nachspielzeit-gemeinsam/nachspielzeit.css laden (von dort kommen Formelblatt und Zeitstrahl).
+   Hier stehen die Farben der Schalterhalle: schwarzer Marmor, Messing, grüne Leuchten. Kurhaus und Untergeschoss setzen in kurhaus.css und keller.css eigene. */
+:root { --bg: #0a1110; --panel: rgba(13,21,20,.96); --panel-hi: #1f3a31; --border: rgba(227,189,104,.26); --tief: #060b0a;
+  --text: #fbf6e9; --body: #dcd8c9; --dim: #a9ac9c; --gain: #74dda3; --loss: #ff8b80; --akzent: #e8c270;
+  --rand: rgba(232,206,140,.42); --kopf: #1f5a47; --blase: #f8f2e2; --blase-text: #1c1a14; --blase-wer: #79581a; }
+h1, .modell h2, .karten .modell h3 { letter-spacing: .01em; }
+.zl-l.hell { background: var(--gain); }
+/* Startseite und Auswahl */
+.hero h1 { text-shadow: 0 0 34px rgba(232,194,112,.45), 0 2px 0 #050807; }
+a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(232,194,112,.6); }
+.start .stufe + .stufe { margin-top: 34px; }
+/* gibt es im Formelblatt nur einen Zahltag, braucht er keinen Schalter */
+.fkopf .fpaar:last-child:has(> button:only-child) { display: none; }
+.modelle + p { color: var(--text); text-shadow: 0 0 8px var(--bg), 0 0 3px var(--bg), 0 0 16px var(--bg); }
+/* Millionen mit Cent */
+input.gross { width: 152px; font-size: 20px; } .ferg { font-size: 14px; white-space: nowrap; } .faus { gap: 6px; }
+/* großer Bruch im Bericht in eigener Zeile */
+.rweg { display: block; margin-top: 7px; }
+/* Unterlagen zum Antippen: Sparbücher, Gebote */
+.zettel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.zettel .kachel { padding: 8px 10px 9px; font-size: 14px; line-height: 1.4; } .zettel .kachel b { display: block; color: var(--text); font-size: 15px; } .zettel .kachel .nr1 { color: var(--akzent); font-weight: 700; } .zettel .kachel.vorn { border-color: var(--rand); }
+.zahltag { margin-top: 7px; }

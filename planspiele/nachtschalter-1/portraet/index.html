@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtschalter: Das Porträt</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachtschalter-gemeinsam/nachtschalter.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/renten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachtschalter-gemeinsam/bank.js"></script>
+<script src="../../nachtschalter-gemeinsam/bilder.js"></script>
+<script src="../../nachtschalter-gemeinsam/wesen.js"></script>
+<script src="../../nachtschalter-gemeinsam/laeufe.js"></script>
+<script src="../../nachtschalter-gemeinsam/schalter.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, S_ = Schalter, B = Bank, { zahl, eur, NB } = Kern, { jahre, jahren, pz, kurz } = Klienten, { dl, vorher, offen, karte, notiz, entscheidung } = S_, { cent, d0, gross } = B, { set, anteil } = K, Lauf = NachtLauf, F = Lauf.F(), GRUND = '#0d1514';
+  const L = Portraet, P2 = v => kurz(v, 2) + NB + '%', KONTO = 'Verglichen wird mit einem Konto bei uns. Vereinfacht: ohne Steuern und Gebühren.';
+
+  /* ================= Links die Gebote, dann der Sammler, dann Phistos Versprechen ================= */
+  const gebote = s => `<div class="zettel">${s.gebote.map(g => K.kachel(g.nr, `<span class="nr1">Gebot ${g.nr}</span><b>${eur(g.W)}</b>in ${jahren(g.n)}`, `Gebot ${g.nr}: ${eur(g.W)} in ${jahren(g.n)}`)).join('')}</div>`;
+  function links(s) {
+    const { wer } = s;
+    if (K.ab(4)) return karte('Phistos Versprechen', dl([['Angelegt werden', eur(s.G)], [`Bei ihm nach ${jahren(s.t)}`, eur(s.X)], ['Zinssatz bei uns', pz(s.p)]]) + Zeitstrahl.linie({ n: s.t, punkte: [s.t], sagt: `Phisto zahlt im Jahr ${s.t}` }), 'Zinsen kommen jedes Jahr dazu. Vereinfacht: ohne Steuern und Gebühren.') + notiz();
+    if (K.ab(3)) return karte('Gebot des Sammlers', dl([['Erste Zahlung', eur(s.W1)], ['Zweite Zahlung', eur(s.W2)], ['Zinssatz auf dem Konto', pz(s.p)]]) + Zeitstrahl.linie({ n: s.n2, punkte: [s.n1, s.n2], sagt: `Zahlungen im Jahr ${s.n1} und im Jahr ${s.n2}` }), KONTO) + notiz();
+    return karte('Gebote für das Porträt', dl([['Museum, zahlt heute', eur(s.M)], ['Zinssatz auf dem Konto', pz(s.p)]]) + gebote(s), KONTO) + notiz();
+  }
+
+  const meldung = (was, s) => { const { wer } = s;
+    return was === 0 ? ['ewig', `Guten Abend! Ich bin Frau Ewig und leite diese Bank. ${gross(wer.der)} verkauft ${wer.ihr} Porträt, und wir beraten dabei.<p style="margin-top:8px">Das Museum zahlt ${eur(s.M)}, und zwar heute. Vier andere bieten mehr, zahlen aber erst in vielen Jahren. Geld auf unserem Konto bringt ${pz(s.p)} im Jahr. Wir suchen heraus, welches Gebot wirklich das beste ist.</p>`]
+      : was === 3 ? ['moder', `Moder, Abteilung Verträge. Hier kommt noch ein Umschlag, von einem Sammler. Er bietet zwei Zahlungen: ${eur(s.W1)} in ${jahren(s.n1)} und ${eur(s.W2)} in ${jahren(s.n2)}. Gesucht ist, was das zusammen heute wert ist.`]
+      : was === 'grenze' ? ['ewig', `Das Museum möchte das Porträt unbedingt haben und fragt nach dem Preis. Es würde sofort zahlen, der Sammler erst in ${s.n1} und in ${jahren(s.n2)}. Wie viel muss das Museum heute mindestens zahlen, damit es für ${wer.den} nicht schlechter ist als das Gebot des Sammlers?`]
+      : was === 4 ? ['ewig', `Verkauft! ${gross(wer.der)} hat jetzt ${eur(s.G)} und will sie anlegen. Bei uns gibt es dafür ${pz(s.p)} im Jahr. Herr Phisto aus dem Untergeschoss verspricht mehr: In ${jahren(s.t)} will er dafür ${eur(s.X)} auszahlen. Das rechnen wir nach.`]
+      : was === 'zinssatz' ? ['ewig', `Ich möchte ${wer.den} als Kundschaft behalten. Also bieten wir dasselbe wie Phisto: Aus ${eur(s.G)} sollen auch bei uns in ${jahren(s.t)} genau ${eur(s.X)} werden, mit Zinsen auf die Zinsen. Welcher Zinssatz im Jahr ist dafür nötig?`] : null; };
+
+  /* ================= Läufe ================= */
+  function heute(s, e) {
+    const { W1, W2, n1, n2, q, H } = s, summe = W1 + W2, max = Math.max(summe, H, Math.min(e.x, 1.4 * summe)) * 1.06, gut = e.stufe === 'gut';
+    return { zaehler: ['Erste Zahlung', 'Zweite Zahlung', 'Zusammen heute', 'Dein Preis fürs Museum'], titel: 'So geht es aus', warten: 'Beide Zahlungen wandern zurück nach heute. Mit jedem Jahr verlieren sie an Wert.', male(u, x, W, h) {
+      const a = n1 * (1 - anteil(u, .05, .38)), b = n2 * (1 - anteil(u, .42, .88)), aus = u >= .9, w = z => z.w / q ** (z.n - z.jetzt), A = { n: n1, w: W1, q, jetzt: a }, Z = { n: n2, w: W2, q, jetzt: b };
+      Lauf.rueckwaerts(x, W, h, { n: n2, Z: [A, Z], wert: w, max, schreib: d0, linien: aus ? [[e.x, `dein Preis: ${d0(e.x)}`, gut ? F.gain : F.loss], ...gut ? [] : [[H, `heute wert: ${d0(H)}`, F.text]]] : [] });
+      Lauf.seite(x, W, { key: s.wer.key, z: { wach: true }, satz: aus ? gut ? 'Ein fairer Preis' : e.d > 0 ? 'Zu teuer für das Museum' : 'Zu billig verkauft' : 'Was ist das heute wert?', farbe: aus ? gut ? F.gain : F.loss : F.text, legende: [[F.muenze, `${d0(W1)} in ${jahren(n1)}`], ['#7fd0b4', `${d0(W2)} in ${jahren(n2)}`]] });
+      set('z1', d0(w(A))); set('z2', d0(w(Z))); set('z3', u >= .88 ? d0(H) : '…'); set('z4', eur(e.x), aus ? gut ? 'gain' : 'loss' : '');
+    } };
+  }
+  function wachsen(s, e) {
+    const { G, X, t, p, q } = s, c = 1 + e.x / 100, stand = j => G * c ** j, max = Math.max(X * 1.1, Math.min(stand(t), 2.2 * X)), gut = e.stufe === 'gut';
+    return { zaehler: ['Jahr', 'Bei deinem Zinssatz', `Bei ${pz(p)} wie bisher`, 'Phistos Versprechen'], titel: 'So geht es aus', warten: 'Das Geld liegt bei uns und wächst. Reicht dein Zinssatz, um Phisto einzuholen?', male(u, x, W, H) {
+      const jahr = t * anteil(u, .04, .9), j = Math.floor(jahr + 1e-9), aus = u >= .9;
+      Lauf.turm(x, W, H, { n: t, jahr, stand: j => Math.min(max, stand(j)), max, grund: GRUND, blass: j => G * q ** j, ziel: { w: X, t: `Phisto in ${jahren(t)}: ${eur(X)}` } });
+      Lauf.seite(x, W, { key: s.wer.key, z: { wach: true }, satz: aus ? gut ? 'Genau gleichauf mit Phisto' : e.d > 0 ? 'Mehr als nötig versprochen' : 'Phisto bietet mehr' : `${P2(e.x)} im Jahr`, farbe: aus ? gut ? F.gain : F.loss : F.text, legende: [[F.muenze, 'dein Zinssatz'], [F.text, 'Zinssatz wie bisher', true]] });
+      set('z1', `${j} von ${t}`); set('z2', d0(stand(j)), aus ? gut ? 'gain' : 'loss' : ''); set('z3', d0(G * q ** j)); set('z4', d0(X));
+    } };
+  }
+  const grenze = entscheidung(L.E1, { grenze: s => 20 * s.H, lauf: heute, text: (s, { x }) => `Mindestpreis fürs Museum: ${eur(x)}`,
+    stelle: s => ({ rede: ['phisto', `Phisto, Vermögensberatung im Untergeschoss. ${eur(s.W1)} und ${eur(s.W2)}, das sind zusammen ${eur(s.W1 + s.W2)}. Darunter würde ich dem Museum nichts geben.`],
+      auftrag: 'Wie viel muss das Museum heute mindestens zahlen?', ziel: 'Ziel: genau so viel, wie das Gebot des Sammlers heute wert ist.', einheit: '€', knopf: 'Preis nennen', leer: 'Trage einen Betrag ein.' }) });
+  const zinssatz = entscheidung(L.E2, { grenze: () => 40, zuviel: 'So viel zahlt keine Bank. Prüfe die Stellen.', lauf: wachsen, text: (s, { x }) => `Das Haus bietet ${P2(x)} im Jahr`,
+    stelle: s => ({ rede: ['phisto', `Das verrate ich Ihnen gern. Bei mir wächst das Geld insgesamt um ${P2(100 * (s.X / s.G - 1))}. Geteilt durch ${jahre(s.t)} sind das ${P2(s.lin)} im Jahr. Trauen Sie sich das zu?`],
+      auftrag: 'Welchen Zinssatz bietet das Haus?', ziel: `Ziel: nach ${jahren(s.t)} derselbe Betrag wie bei Phisto. Zwei Nachkommastellen genügen.`, einheit: '%', knopf: 'Anbieten', leer: 'Trage einen Zinssatz ein.' }) });
+
+  S_.starte({ key: 'portraet', titel: 'Das Porträt', logik: L, ablauf: [0, 1, 2, 3, grenze, 4, 5, 6, zinssatz], formeln: ['zinseszins'], links, meldung, kulisse: NachtBilder.halle, z: { wach: true },
+    start: { titel: 'Wessen Porträt wird verkauft?', text: 'Im Tresor hängen drei alte Porträts, und für jedes gibt es mehrere Gebote. Die einen zahlen sofort, die anderen viel mehr, aber erst in Jahrzehnten. Such dir ein Porträt aus und finde heraus, welches Gebot wirklich das beste ist.' },
+    saetze: s => ['Beim nächsten Verkauf kann das höchste Gebot auch das ' + (s.hoch === 'bestes' ? 'schlechteste' : 'beste') + ' sein.'], knopf: 'Anderes Porträt wählen' });
+})();
+</script>
+</body>
+</html>

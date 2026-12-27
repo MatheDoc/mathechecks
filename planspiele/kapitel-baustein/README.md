@@ -25,7 +25,7 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `planspiele/bude-1/kleingedruckt/` | Diagramm, das den Eingaben im Rechner folgt, Entscheidung nur in Zehnerschritten, Unterlage mit unleserlicher Stelle, berechnete Kurve über ausgelosten Säulen im Lauf |
 | `docs/prototypen/aussenposten-funksprueche/` | dasselbe Kapitel als Prototyp, vor dem Umzug ins Spiel |
 
-Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser, Funktionsrechner und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`), für die Nachspielzeit mit `planspiele/nachspielzeit-gemeinsam/` (`planspiele/nachspielzeit-1/README.md`).
+Die Velotec-Kapitel teilen sich `planspiele/velotec-gemeinsam/`: Kostenfunktion, Gleichungen und die Anhänger beider Stufen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser, Funktionsrechner und Diagramm mit Ablesen (`werkzeug.js`), alles Gezeichnete samt den Personen (`bilder.js`), Aussehen (`velotec.css`). Für den Außenposten gilt dasselbe mit `planspiele/aussenposten-gemeinsam/` (Aufbau in `planspiele/aussenposten-1/README.md`), für die Bude mit `planspiele/bude-gemeinsam/` (`planspiele/bude-1/README.md`), für die Nachspielzeit mit `planspiele/nachspielzeit-gemeinsam/` (`planspiele/nachspielzeit-1/README.md`), für Nachtschalter mit `planspiele/nachtschalter-gemeinsam/` (`planspiele/nachtschalter-1/README.md`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
@@ -186,7 +186,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 | `bild(x, W, H, m)`, `kulisse(c, W, H, t)` | zeichnen Auswahlkarte und Hintergrund (`t` in Sekunden) |
 | `links(s)`, `rechts(s)`, `male()` | HTML der Seitenspalten; `male` zeichnet danach die Bilder darin |
 | `meldung(was, s)` | `[wer, text]`, wenn sich vor dieser Frage (Nummer) oder Entscheidung (`id`) die Lage ändert, sonst `null` |
-| `blaettern` | `true`: Unter dem Bild der Person führen Pfeile zu den früheren Karten der Mitte und zurück, nur innerhalb der Phase (bis zum letzten Bericht) und nur zum Ansehen: Frage, falsche Versuche, Antwort, Punkte, Rechenweg. Die Seitenspalten bleiben auf dem heutigen Stand, Eingaben bleiben erhalten. Bisher nur in Nachspielzeit |
+| `blaettern` | `true`: Unter dem Bild der Person führen Pfeile zu den früheren Karten der Mitte und zurück, nur innerhalb der Phase (bis zum letzten Bericht) und nur zum Ansehen: Frage, falsche Versuche, Antwort, Punkte, Rechenweg. Die Seitenspalten bleiben auf dem heutigen Stand, Eingaben bleiben erhalten. Bisher in Nachspielzeit und Nachtschalter |
 | `nenne(wer, s)` | Name über der Sprechblase, wenn er von der Partie abhängt („Henks Beraterin“); sonst gilt `logik.LEUTE` |
 | `bilanz(s)` | `titel`, `name`, `knopf`, `saetze`, auf Wunsch `bild(x, W, H)` |
 | nur bei Bedarf | `neu(s)`: eigener Stand, landet in `Kapitel.S`, läuft vor `fragen`. `rechner()`: eigene Rechner nach jeder Eingabe. `pruefeAntwort(q, v)`: Hinweis, der nicht als Fehlversuch zählt, sonst `''`. `wertText(q)`: Schreibweise der Lösung. `aktionen`: Knöpfe mit eigenem `data-act`. |
@@ -222,6 +222,7 @@ Jede Person ist eine Beschreibung aus Farben und Merkmalen, `leute.js` zeichnet 
 | `tracht` | `hemd`, `bluse`, `pulli`, `blazer`, `anzug` (mit `krawatte`), `latz`, `weste`, `uniform` (mit `besatz`) |
 | `brille`, `schmuck` | `true` oder Farbe des Gestells; `perlen`, `ohrringe` |
 | `weich`, `alt` | schmalere Brauen und vollere Lippen; Falten |
+| `eigen` | Funktion `(name, laune, p)`, die ein ganzes SVG liefert, wenn der Kopf nicht aus dem Baukasten kommt (Vorbild `nachtschalter-gemeinsam/wesen.js`); die übrigen Angaben entfallen dann |
 
 Der Ausdruck folgt der Antwort: vorher und nach einer gekauften Lösung neutral, nach einer falschen Antwort besorgt, nach einer richtigen erfreut. Vor der Antwort verrät er nichts.
 

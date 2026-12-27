@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtschalter: Bitte wecken</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachtschalter-gemeinsam/nachtschalter.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/renten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachtschalter-gemeinsam/bank.js"></script>
+<script src="../../nachtschalter-gemeinsam/bilder.js"></script>
+<script src="../../nachtschalter-gemeinsam/wesen.js"></script>
+<script src="../../nachtschalter-gemeinsam/laeufe.js"></script>
+<script src="../../nachtschalter-gemeinsam/schalter.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, S_ = Schalter, B = Bank, { zahl, eur, NB } = Kern, { jahre, jahren, pz, kurz } = Klienten, { dl, vorher, offen, karte, notiz, entscheidung } = S_, { cent, d0, gross } = B, { set, anteil } = K, Lauf = NachtLauf, F = Lauf.F(), GRUND = '#0d1514';
+  const L = Wecken, SILVESTER = 'Zinsen kommen jedes Jahr zu Silvester dazu. Vereinfacht: ohne Steuern und Gebühren.', NEU = '#7fd0b4';
+
+  /* ================= Links das Konto, bei der Prüfung die vier Sparbücher ================= */
+  /* Jahreszahlen des Zeitstrahls: Anfang, Ende, besondere und dazwischen runde, die nicht zu dicht stehen */
+  const zahlen = (n, ...fest) => { const f = [0, n, ...fest]; return [...f, ...[10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110].filter(j => j < n && f.every(x => Math.abs(x - j) > n / 9))]; };
+  const buecher = s => `<div class="zettel">${s.buch.map(b => K.kachel(b.nr, `<span class="nr1">Nr.${NB}${b.nr}</span><br>Eingezahlt ${eur(b.K)}<br>${pz(b.p)} im Jahr<br>${jahre(b.n)} lang<b>${eur(b.da)}</b>`, `Sparbuch ${b.nr}: eingezahlt ${eur(b.K)}, ${pz(b.p)} im Jahr, ${jahre(b.n)}, eingetragen ${eur(b.da)}`)).join('')}</div>`;
+  function links(s) {
+    const { wer } = s, zwei = K.ab(4), was = K.schritt.was;
+    if (was === 2) return karte('Phistos Einträge', buecher(s), 'Fett steht, was heute im Sparbuch eingetragen ist.') + notiz();
+    const Z = zwei ? [['Heute auf dem Konto', K.geloest(4) ? eur(cent(s.Km)) : offen], ['Zinssatz im Jahr', vorher(pz(s.p)) + pz(s.p2)], ['Am Anfang waren es', eur(s.K0)], ['Gebraucht werden', eur(s.Z)]] : [['Heute auf dem Konto', eur(s.K0)], ['Zinssatz im Jahr', pz(s.p)], ['Gebraucht werden', eur(s.Z)]];
+    const strahl = zwei ? Zeitstrahl.linie({ n: s.N, heute: s.m, hell: [s.m, s.N], oben: [[s.N, 'alter Wecker']], zahlen: zahlen(s.N, s.m), sagt: `eingeschlafen im Jahr 0, der alte Wecker klingelt im Jahr ${s.N}` }) : was === 1 ? Zeitstrahl.linie({ n: s.s0, punkte: [s.s0], oben: [[s.s0, 'die Aufsicht']], sagt: `Die Aufsicht kommt im Jahr ${s.s0}` }) : '';
+    return karte(`Konto für ${wer.den}`, dl(Z) + strahl, SILVESTER) + notiz();
+  }
+
+  const meldung = (was, s) => { const { wer } = s;
+    return was === 0 ? ['ewig', `Guten Abend! Ich bin Frau Ewig und leite diese Bank. Unsere Kundschaft lebt etwas länger als andere und spart gern im Schlaf.<p style="margin-top:8px">Heute kommt ${wer.der}. ${gross(wer.er)} braucht ${eur(s.Z)} für ${wer.sanierung} und hat erst ${eur(s.K0)}. Also legt ${wer.er} sich hin, bis die Zinsen den Rest gebracht haben. Wir stellen den Wecker.</p>`]
+      : was === 'wecker' ? ['ewig', `Jetzt wird der Wecker gestellt. ${eur(s.K0)} liegen auf dem Konto, jedes Jahr zu Silvester kommen ${pz(s.p)} Zinsen dazu. Geweckt wird am ersten Silvester, an dem ${eur(s.Z)} da sind. Nach wie vielen Jahren ist das?`]
+      : was === 4 ? ['ewig', `Psst, leise. ${gross(wer.der)} schläft jetzt seit ${jahren(s.m)}. Heute hat sich der Zinssatz geändert: Ab jetzt gibt es ${pz(s.p2)} im Jahr statt ${pz(s.p)}. Der Wecker steht noch auf ${jahre(s.N)}. Wir prüfen, ob das noch passt.`]
+      : was === 'umstellen' ? ['ewig', `Wir stellen den Wecker neu. Heute, nach ${jahren(s.m)} Schlaf, sind ${eur(cent(s.Km))} auf dem Konto, und ab jetzt gibt es ${pz(s.p2)} im Jahr. Gebraucht werden weiter ${eur(s.Z)}. Nach wie vielen Jahren klingelt er, gezählt ab dem Einschlafen?`] : null; };
+
+  /* ================= Lauf: Das Guthaben wächst zum Münzturm, bis der Wecker klingelt ================= */
+  function lauf(s, e, zwei) {
+    const N = zwei ? s.N2 : s.N, ende = Math.min(e.x, Math.max(2 * N, 60)), n = Math.max(N, ende) + 1, stand = j => zwei ? L.stand2(s, j) : L.stand1(s, j), max = Math.max(s.Z * 1.08, stand(ende)), los = zwei ? Math.min(s.m, ende) : 0, gut = e.stufe === 'gut', { key } = s.wer;
+    const blass = zwei ? j => L.stand1(s, j) : j => s.K0 * (1 + j * s.p / 100);
+    return { zaehler: ['Jahre geschlafen', 'Auf dem Konto', 'davon Zinsen', 'Es fehlen noch'], titel: gut ? 'So geht es weiter' : 'So geht es aus', warten: zwei ? 'Der Schlaf geht weiter, jetzt mit dem neuen Zinssatz.' : 'Deckel zu, Licht aus. Jedes Jahr zu Silvester kommen Zinsen dazu.', male(u, x, W, H) {
+      const jahr = los + (ende - los) * anteil(u, .03, .9), j = Math.floor(jahr + 1e-9), v = stand(j), wach = u >= .9;
+      Lauf.turm(x, W, H, { n, jahr, stand, max, grund: GRUND, blass, farbe: zwei ? j => j > s.m ? NEU : undefined : null, ziel: { w: s.Z, t: `Gebraucht: ${eur(s.Z)}` }, marken: [...zwei ? [[Math.min(s.m, n), 'neuer Zinssatz', F.dim, 0]] : [], [ende, 'dein Wecker', wach ? gut ? F.gain : F.loss : F.text, zwei ? 1 : 0]] });
+      Lauf.seite(x, W, { key, z: { wach }, satz: wach ? 'Der Wecker klingelt!' : 'Bitte nicht stören', farbe: wach ? gut ? F.gain : F.loss : F.dim, legende: [[F.muenze, zwei ? 'Konto mit altem Zinssatz' : 'Konto mit Zinsen'], ...zwei ? [[NEU, 'Konto mit neuem Zinssatz'], [F.text, 'ohne den Wechsel', true]] : [[F.text, 'ohne Zinsen auf die Zinsen', true]]] });
+      set('z1', String(j)); set('z2', d0(v), wach ? v >= s.Z ? 'gain' : 'loss' : ''); set('z3', d0(v - s.K0)); set('z4', d0(Math.max(0, s.Z - v)));
+    } };
+  }
+  const wecker = entscheidung(L.E1, { ganz: true, grenze: () => 1000, zuviel: 'So lange schläft hier niemand. Prüfe die Zahl.', lauf: (s, e) => lauf(s, e, false), text: (s, { x }) => `Der Wecker klingelt nach ${jahren(x)}`,
+    stelle: s => ({ rede: ['phisto', `Phisto, Vermögensberatung im Untergeschoss. Im ersten Jahr gibt es ${eur(cent(s.K0 * s.p / 100))} Zinsen, es fehlen ${eur(s.Z - s.K0)}. Geteilt macht das ${kurz(s.lin, 1)}. Also ${jahre(Math.ceil(s.lin))}, gute Nacht!`],
+      auftrag: 'Nach wie vielen Jahren soll der Wecker klingeln?', ziel: 'Ziel: das erste Silvester, an dem das Geld reicht, als ganze Zahl.', einheit: 'Jahre', knopf: 'Wecker stellen', leer: 'Trage eine Anzahl Jahre ein.' }) });
+  const umstellen = entscheidung(L.E2, { ganz: true, grenze: () => 1000, zuviel: 'So lange schläft hier niemand. Prüfe die Zahl.', lauf: (s, e) => lauf(s, e, true), text: (s, { x }) => `Der Wecker klingelt jetzt nach ${jahren(x)}`,
+    stelle: s => ({ rede: ['phisto', `Erst ${pz(s.p)}, dann ${pz(s.p2)}, das sind im Schnitt ${kurz((s.p + s.p2) / 2, 3)}${NB}%. Damit werden aus ${eur(s.K0)} nach ${kurz(s.mittel, 1)}${NB}Jahren ${eur(s.Z)}. Aufgerundet also ${Math.ceil(s.mittel)}.`],
+      auftrag: 'Nach wie vielen Jahren soll der Wecker jetzt klingeln?', ziel: `Ziel: das erste Silvester, an dem das Geld reicht. Die ${jahre(s.m)} Schlaf bis heute zählen mit.`, einheit: 'Jahre', knopf: 'Wecker umstellen', leer: 'Trage eine Anzahl Jahre ein.' }) });
+
+  S_.starte({ key: 'wecken', titel: 'Bitte wecken', logik: L, ablauf: [0, 1, 2, 3, wecker, 4, 5, 6, umstellen], formeln: ['zinseszins'], links, meldung, kulisse: NachtBilder.halle, z: { wach: true },
+    start: { titel: 'Wen bringst du ins Bett?', text: 'Alle drei brauchen Geld und haben noch zu wenig davon. Zeit haben sie dafür genug: Sie schlafen, und das Konto arbeitet. Such dir jemanden aus und stell den Wecker auf das richtige Jahr.' },
+    saetze: s => [`Beim nächsten Mal kann der Zinssatz auch ${s.zins === 'steigt' ? 'fallen' : 'steigen'}.`] });
+})();
+</script>
+</body>
+</html>

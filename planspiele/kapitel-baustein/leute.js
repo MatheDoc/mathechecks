@@ -18,6 +18,7 @@ const Leute = (() => {
   };
   let nr = 0;
   function kopf(p, name, laune = 'neutral') {
+    if (p.eigen) return p.eigen(name, laune, p);   /* ganz eigener Kopf, etwa ein Drache */
     const l = LAUNE[laune], g = 'kopf' + ++nr, K = GESICHT[p.gesicht || 'oval'], S = dunkel(p.haut, .42), SS = dunkel(p.haut, .62), L = hell(p.haut, .28), HD = dunkel(p.haar, .15), iris = p.augen || '#4a2f1c', lippe = p.weich ? misch(p.haut, '#b03040', .55) : misch(p.haut, '#8a3028', .4), froh = laune === 'erfreut', sorge = laune === 'besorgt';
     const spiegel = f => f + `<g transform="matrix(-1 0 0 1 200 0)">${f}</g>`, strich = (d, f, b, mehr = '') => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${b}" stroke-linecap="round" ${mehr}/>`;
     const verlauf = (n, f, a = .25, b = .5) => `<linearGradient id="${g}${n}" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="${hell(f, a)}"/><stop offset=".45" stop-color="${f}"/><stop offset="1" stop-color="${dunkel(f, b)}"/></linearGradient>`;

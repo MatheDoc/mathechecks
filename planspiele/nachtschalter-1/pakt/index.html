@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtschalter: Der Pakt</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../../nachtschalter-gemeinsam/nachtschalter.css">
+<link rel="stylesheet" href="../../nachtschalter-gemeinsam/keller.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../nachspielzeit-gemeinsam/klienten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/renten.js"></script>
+<script src="../../nachspielzeit-gemeinsam/zeitstrahl.js"></script>
+<script src="../../nachspielzeit-gemeinsam/formelblatt.js"></script>
+<script src="../../nachtschalter-gemeinsam/bank.js"></script>
+<script src="../../nachtschalter-gemeinsam/bilder.js"></script>
+<script src="../../nachtschalter-gemeinsam/wesen.js"></script>
+<script src="../../nachtschalter-gemeinsam/laeufe.js"></script>
+<script src="../../nachtschalter-gemeinsam/schalter.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, S_ = Schalter, B = Bank, { zahl, eur, NB } = Kern, { jahre, jahren, pz, kurz } = Klienten, { dl, vorher, offen, karte, notiz, entscheidung } = S_, { cent, d0, gross } = B, { set, anteil } = K, Lauf = NachtLauf, F = Lauf.F(), GRUND = '#281211';
+  const L = Pakt, SILVESTER = 'Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.', ganz = v => zahl(v, 0);
+
+  /* Verlauf eines Kredits: je Jahr Restschuld am Ende, Zinsen, Tilgung; die letzte Zahlung ist höchstens der Rest */
+  const verlauf = (R0, q, A, n) => { const V = [{ r: R0, z: 0, t: 0 }]; for (let j = 1, r = R0; j <= n; j++) { const z = r * (q - 1), a = Math.min(A, r + z); r = r + z - a; if (r < .005) r = 0; V.push({ r, z: Math.min(z, a), t: Math.max(0, a - z) }); } return V; };
+
+  /* ================= Links erst der Pakt, zum Prüfen Phistos alter Plan, dann der eigene Plan mit Brandlöchern ================= */
+  const kopf = '<div class="kopf"><span>Jahr</span><span>Restschuld Anfang</span><span>Zinsen</span><span>Tilgung</span><span>Restschuld Ende</span></div>', loch = i => `<span><span class="loch l${i % 3}" role="img" aria-label="Brandloch"></span></span>`;
+  const muster = s => { const { M } = s; return `<div class="panel eng blatt"><h3>Phistos alter Tilgungsplan</h3><p class="small">Kredit ${eur(M.K)}, Zinssatz ${pz(M.p)}, Annuität ${eur(M.A)}</p>${kopf}${M.Z.map(c => K.kachel(c.nr, `<span>${c.nr}</span><span>${ganz(c.a)}</span><span>${ganz(c.z)}</span><span>${ganz(c.t)}</span><span>${ganz(c.e)}</span>`, `Jahr ${c.nr}: Restschuld am Anfang ${c.a}, Zinsen ${c.z}, Tilgung ${c.t}, Restschuld am Ende ${c.e} Euro`)).join('')}<p class="small dim zahltag">In Euro, auf ganze Euro gerundet.</p></div>`; };
+  function plan(s) {
+    const { k, lesbar } = s, zins = lesbar === 'zinsen', c = v => zahl(v, 2), fund = v => `<span class="fund">${c(v)}</span>`, a = K.geloest(4), b = K.geloest(5), zeile = (j, ...z) => `<div class="kachel"><span>${j}</span>${z.join('')}</div>`;
+    return `<div class="panel eng blatt"><h3>Tilgungsplan mit Brandlöchern</h3>${kopf}${zeile(k - 1, loch(1), loch(2), loch(0), b ? fund(cent(s.Ra)) : loch(1))}${zeile(k, b ? fund(cent(s.Ra)) : loch(2), zins ? `<span>${c(s.Zk)}</span>` : a ? fund(s.Zk) : loch(1), zins ? a ? fund(s.Tk) : loch(0) : `<span>${c(s.Tk)}</span>`, '<span class="loss">?</span>')}<p class="small dim zahltag">In Euro. Blau ist, was du herausgefunden hast.</p></div>`;
+  }
+  function links(s) {
+    const { wer } = s;
+    if (K.ab(4)) return plan(s) + karte(`Pakt für ${wer.ort}`, dl([['Annuität', eur(s.A)], ['Zinssatz im Jahr', pz(s.p)], ['Kredit am Anfang', eur(s.K0)]]) + Zeitstrahl.linie({ n: s.n, heute: s.k, striche: true, sagt: `Der Pakt läuft ${jahre(s.n)}, ${jahre(s.k)} sind vorbei` })) + notiz();
+    if (K.schritt.was === 2) return muster(s) + notiz();
+    return karte(`Pakt für ${wer.ort}`, dl([['Kredit', eur(s.K0)], ['Zinssatz im Jahr', pz(s.p)], ['Laufzeit', jahre(s.n)], ['Annuität', offen]]) + Zeitstrahl.linie({ n: s.n, striche: true, sagt: `${s.n} Zahlungen, jedes Jahr eine` }), SILVESTER) + notiz();
+  }
+
+  const meldung = (was, s) => { const { wer } = s;
+    return was === 0 ? ['moder', `Willkommen im Untergeschoss! Ich bin Herr Moder, Abteilung Verträge. ${gross(wer.der)} braucht ${eur(s.K0)} für ${wer.ort}, und Herr Phisto leiht das Geld: für ${pz(s.p)} Zinsen im Jahr, zurückgezahlt in ${jahren(s.n)}, immer zu Silvester.<p style="margin-top:8px">Geht das schief, will er die Seele. Deshalb rechnen wir alles nach, bevor jemand unterschreibt.</p>`]
+      : was === 'annuitaet' ? ['moder', `Eine Zeile im Pakt ist noch leer: die Annuität. Das ist der Betrag, den ${wer.der} jedes Jahr zu Silvester zahlt, Zinsen und Tilgung zusammen. Er ist jedes Mal gleich, und nach ${jahren(s.n)} sollen die ${eur(s.K0)} genau abbezahlt sein. Was tragen wir ein?`]
+      : was === 4 ? [wer.wer, `So ein Pech, der Tilgungsplan lag zu nah an der Lava! ${jahre(s.k)} sind vorbei, und ich will aus dem Pakt heraus. Dafür muss ich wissen, was noch offen ist.<p style="margin-top:8px">Die Annuität weiß ich noch: ${eur(s.A)}. In der Zeile für Jahr ${s.k} kann man aber nur noch die ${s.lesbar === 'zinsen' ? `Zinsen lesen, ${eur(s.Zk)}` : `Tilgung lesen, ${eur(s.Tk)}`}.</p>`]
+      : was === 'abloese' ? ['klamm', `Im Pakt steht: ${gross(wer.der)} darf jederzeit alles auf einmal zurückzahlen und ist dann frei. Fällig ist, was nach der Zahlung in Jahr ${s.k} noch offen ist, kein Cent mehr. Wie viel ist das?`] : null; };
+
+  /* ================= Läufe ================= */
+  function laufzeit(s, e) {
+    const { K0, n, q } = s, V = verlauf(K0, q, e.x, n), W0 = verlauf(K0, q, s.Aw, n), max = Math.max(K0, V[n].r), gut = e.stufe === 'gut', fertig = V.findIndex((v, j) => j && v.r < .002 * K0);
+    return { zaehler: ['Jahr', 'Restschuld', 'Zinsen bisher', 'Gezahlt bisher'], titel: 'So geht es aus', warten: 'Jedes Jahr eine Zahlung. Erst gehen die Zinsen ab, der Rest senkt die Schulden.', male(u, x, W, H) {
+      const jahr = n * anteil(u, .04, .9), j = Math.floor(jahr + 1e-9), aus = u >= .9, c = V[j].r, frei = c < .003 * K0 ? 1 : 1 - Math.min(1, c / K0);
+      Lauf.schuld(x, W, H, { V, jahr, max, blass: j => W0[j].r, rot: aus });
+      Lauf.seite(x, W, { key: s.wer.key, z: { frei }, satz: frei === 1 ? 'Frei! Die Kette ist weg' : aus ? 'Die Kette hält noch' : `Zu ${Math.floor(100 * frei)}${NB}% bezahlt`, farbe: frei === 1 ? F.gain : aus ? F.loss : F.text, legende: [[F.zins, 'Zinsen für Phisto'], [F.akzent, 'Tilgung, senkt die Schulden'], [F.text, 'genau passend', true]] });
+      set('z1', `${j} von ${n}`); set('z2', d0(c), aus ? frei === 1 ? 'gain' : 'loss' : ''); set('z3', d0(V.slice(1, j + 1).reduce((a, v) => a + v.z, 0))); set('z4', d0(V.slice(1, j + 1).reduce((a, v) => a + v.z + v.t, 0)), aus && gut ? 'gain' : aus && fertig > 0 && fertig < n ? 'loss' : '');
+    } };
+  }
+  function freikauf(s, e) {
+    const { K0, n, q, A, k, E, offen: o } = s, V = verlauf(K0, q, A, n), gut = e.stufe === 'gut', zins = o * A - E;
+    return { zaehler: ['Offen', 'Auf den Tisch gelegt', 'Noch zu zahlen', 'Künftige Zinsen gespart'], titel: 'So geht es aus', warten: `${o} Zahlungen stünden noch aus. In ihnen stecken Zinsen, die jetzt gar nicht mehr anfallen.`, male(u, x, W, H) {
+      const jahr = k * anteil(u, .03, .4), da = u > .4, b = anteil(u, .5, .85), aus = u >= .9, rest = Math.max(0, E - e.x), stand = E - (E - rest) * b, frei = aus && rest < .003 * E ? 1 : (1 - E / K0) * anteil(u, .03, .4) + (aus ? .3 : 0) * (rest > 0 ? 1 : 0), W1 = V.map((v, j) => j === k ? { ...v, r: stand } : v);
+      const G = Lauf.schuld(x, W, H, { V: W1, jahr, max: K0, geist: j => j > k, nebel: aus ? .16 : .5 - .34 * b, unten: 'Zahlungen' });
+      if (da) { const X = G.l + (k + .5) * G.w, y = G.Y(E); Lauf.strecke(x, X - G.w * .5, y, X + G.w * 1.6, y, F.text, 2, [5, 4]); Lauf.text(x, `offen: ${d0(E)}`, X + G.w * .7, y - 8, F.text, '600 14px'); }
+      if (aus && e.d > .003 * E) Lauf.text(x, `${d0(e.d)} zu viel`, G.l + (k + 1.2) * G.w, G.g1 - 12, F.loss, '600 14px');
+      Lauf.seite(x, W, { key: s.wer.key, z: { frei }, satz: aus ? rest < .003 * E ? 'Frei! Die Kette ist weg' : 'Die Kette hält noch' : `Nach ${jahren(k)}`, farbe: aus ? rest < .003 * E ? gut ? F.gain : F.loss : F.loss : F.text, legende: [[F.zins, 'Zinsen'], [F.akzent, 'Tilgung'], [F.dim, 'blass: fällt weg']] });
+      set('z1', da ? d0(E) : d0(V[Math.floor(jahr + 1e-9)].r)); set('z2', d0(e.x * b), aus ? gut ? 'gain' : 'loss' : ''); set('z3', aus ? d0(gut ? 0 : rest) : '…', aus && !gut && rest ? 'loss' : ''); set('z4', aus && rest < .003 * E ? d0(Math.max(0, zins)) : '…');
+    } };
+  }
+  const annuitaet = entscheidung(L.E1, { grenze: s => s.K0 * s.q, zuviel: 'Damit wäre schon nach einem Jahr alles zurückgezahlt. Prüfe die Stellen.', text: (s, { x }) => `Annuität im Pakt: ${eur(x)}`, lauf: laufzeit,
+    stelle: s => ({ rede: ['phisto', `${eur(s.K0)} durch ${jahre(s.n)} sind ${eur(cent(s.K0 / s.n))} Tilgung. Dazu die Zinsen, ${pz(s.p)} von ${eur(s.K0)}, also ${eur(cent(s.K0 * s.p / 100))}. Macht zusammen ${eur(cent(s.rat))} im Jahr. Hier unterschreiben, bitte.`],
+      auftrag: 'Welche Annuität kommt in den Pakt?', ziel: `Ziel: jedes Jahr dieselbe Zahlung, und nach ${jahren(s.n)} ist genau alles abbezahlt.`, einheit: '€', knopf: 'Eintragen', leer: 'Trage einen Betrag ein.' }) });
+  const abloese = entscheidung(L.E2, { grenze: s => 20 * s.K0, text: (s, { x }) => `Auf einmal zurückgezahlt: ${eur(x)}`, lauf: freikauf,
+    stelle: s => ({ rede: ['phisto', `Schade, wo es gerade so schön war! ${s.offen} Zahlungen stehen noch aus, jede über ${eur(s.A)}. Das sind zusammen ${eur(cent(s.rat2))}. Dann sind wir quitt.`],
+      auftrag: 'Wie viel ist heute noch offen?', ziel: `Ziel: genau die Restschuld am Ende von Jahr ${s.k}.`, einheit: '€', knopf: 'Bezahlen', leer: 'Trage einen Betrag ein.' }) });
+
+  S_.starte({ key: 'pakt', titel: 'Der Pakt', logik: L, ablauf: [0, 1, 2, 3, annuitaet, 4, 5, 6, abloese], formeln: ['annuitaet', 'restschuld'], links, meldung, kulisse: NachtBilder.keller, z: { frei: 1 },
+    start: { titel: 'Wer schließt einen Pakt?', text: 'Alle drei brauchen viel Geld, und Herr Phisto hat es. Er will jedes Jahr eine Zahlung und als Pfand die Seele. Such dir jemanden aus, rechne den Pakt nach und sorge dafür, dass die Schulden rechtzeitig weg sind.' },
+    saetze: s => [`Beim nächsten Brand kann auch nur die ${s.lesbar === 'zinsen' ? 'Tilgung' : 'Zeile mit den Zinsen'} lesbar bleiben.`], knopf: 'Anderen Pakt wählen' });
+})();
+</script>
+</body>
+</html>

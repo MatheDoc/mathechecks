@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtschalter</title>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../nachspielzeit-gemeinsam/nachspielzeit.css">
+<link rel="stylesheet" href="../nachtschalter-gemeinsam/nachtschalter.css">
+</head>
+<body class="start">
+<script src="../../assets/js/spielstand.js"></script>
+<script src="../kasse.js"></script>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/leute.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
+<script src="../kapitel-baustein/spiel.js"></script>
+<script src="plan.js"></script>
+<script src="../nachtschalter-gemeinsam/bilder.js"></script>
+<script>
+'use strict';
+/* das Bankhaus im Querschnitt: oben die Straße, darunter die drei Stockwerke, rechts fährt der Aufzug */
+SPIEL.startseite({ lang: true, kulisse: NachtBilder.haus, bilder: Object.fromEntries(SPIEL.plan.stufen.flatMap(s => s.kapitel).map(k => [k.key, NachtBilder.karte(k.key)])) });
+</script>
+</body>
+</html>
