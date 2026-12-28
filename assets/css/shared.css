@@ -5,14 +5,14 @@
 @import "../../../aufgaben/runtime/aufgabe.css?v=20261228-achsen";
 @import "../../../aufgaben/runtime/feld.css?v=20261227-umbau";
 @import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
-@import "./modul-abschluss.css?v=20261227-umbau";
+@import "./modul-abschluss.css?v=20261228-titel";
 @import "./knopf.css?v=20261228-blau";
-@import "./cards.css?v=20261228-kante";
-@import "./seite.css?v=20261227-menue";
+@import "./cards.css?v=20261228-titel";
+@import "./seite.css?v=20261228-titel";
 @import "./test.css?v=20261227-umbau";
 @import "./recall.css?v=20261227-umbau";
 @import "./feynman.css?v=20261227-umbau";
-@import "./skript.css?v=20261227-links";
+@import "./skript.css?v=20261228-titel";
 @import "./widgets.css?v=20261227-umbau";
 @import "./speech-input.css?v=20261213-aufraeumen";
 
@@ -71,6 +71,8 @@
   --field-placeholder: color-mix(in srgb, var(--text-muted) 78%, var(--text) 22%);
   /* Schrift der Oberfläche und aller Eingaben */
   --font-ui: "Geist", system-ui, -apple-system, sans-serif;
+  /* Stärke aller Titel und Namen: Begrüßung, Seitentitel, Checks, Lernbereiche. Nicht einzeln fetter setzen. */
+  --schrift-titel: 600;
   /* Knöpfe (knopf.css): eckiger als Karten, mit Kante nach unten */
   --knopf-radius: 7px;
   --dropdown-bg: #20222d;

@@ -36,7 +36,7 @@
 .mod-script-content :is(h1, h2, h3) {
     margin-block: 0;
     color: var(--text);
-    font-weight: 700;
+    font-weight: var(--schrift-titel);
     line-height: 1.25;
     letter-spacing: -.015em;
     text-wrap: balance;
@@ -172,7 +172,7 @@
     margin: 0;
     color: var(--text);
     font-size: 1.0625rem;
-    font-weight: 700;
+    font-weight: var(--schrift-titel);
     line-height: 1.35;
 }
 

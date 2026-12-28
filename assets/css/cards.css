@@ -453,7 +453,7 @@ html:not(.mit-konto) .check-card__rate-badge {
     scroll-margin-top: 20px;
     color: var(--text);
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: var(--schrift-titel);
     line-height: 1.3;
 }
 

@@ -5,7 +5,7 @@ description: "Produktlebenszyklus üben: Aufgaben mit Lösungen zu Kennzahlen un
 page_context: Lernbereich
 body_class: page-module
 module_key: uebersicht
-page_css: /assets/css/uebersicht.css?v=20261227-umbau
+page_css: /assets/css/uebersicht.css?v=20261228-titel
 published: true
 lernbereich: produktlebenszyklus
 gebiet: analysis

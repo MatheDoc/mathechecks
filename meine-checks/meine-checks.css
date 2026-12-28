@@ -86,7 +86,7 @@
 
 .mc-stand__zahl strong {
     color: var(--text);
-    font-weight: 800;
+    font-weight: var(--schrift-titel);
     font-variant-numeric: tabular-nums;
 }
 

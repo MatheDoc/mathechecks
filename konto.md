@@ -8,7 +8,7 @@ published: true
 noindex: true
 permalink: /konto.html
 module_script: /assets/js/modules/konto.js?v=20261227-bestaetigung
-page_css: /assets/css/konto.css?v=20261227-umbau
+page_css: /assets/css/konto.css?v=20261228-titel
 ---
 
 <div class="seite konto">

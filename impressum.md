@@ -5,7 +5,7 @@ einleitung: "Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV"
 description: "Impressum von mathechecks.de"
 permalink: /impressum.html
 show_footer: true
-page_css: /assets/css/info-pages.css?v=20261227-umbau
+page_css: /assets/css/info-pages.css?v=20261228-titel
 ---
 
 ### Diensteanbieter

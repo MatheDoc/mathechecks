@@ -21,7 +21,7 @@
     margin: 0 0 6px;
     color: var(--text);
     font-size: clamp(1.6rem, 3vw, 2.1rem);
-    font-weight: 800;
+    font-weight: var(--schrift-titel);
     line-height: 1.15;
 }
 
@@ -80,7 +80,7 @@ html:not(.light) .feld input {
     margin: 0 0 10px;
     color: var(--text);
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: var(--schrift-titel);
 }
 
 .lb-gebiet__titel i {
@@ -130,7 +130,7 @@ html:not(.light) .feld input {
 
 .lb-kachel__name {
     display: block;
-    font-weight: 700;
+    font-weight: var(--schrift-titel);
     line-height: 1.3;
 }
 

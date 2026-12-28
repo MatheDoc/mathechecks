@@ -5,7 +5,7 @@ description: "Rentenrechnung für die Oberstufe: vor- und nachschüssige Renten,
 page_context: Lernbereich
 body_class: page-module
 module_key: uebersicht
-page_css: /assets/css/uebersicht.css?v=20261227-umbau
+page_css: /assets/css/uebersicht.css?v=20261228-titel
 published: true
 lernbereich: rentenrechnung
 gebiet: finanzmathematik

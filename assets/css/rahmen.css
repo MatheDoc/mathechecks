@@ -165,7 +165,7 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
     border-radius: var(--knopf-radius);
     color: inherit;
     font-size: 1.12rem;
-    font-weight: 700;
+    font-weight: var(--schrift-titel);
     letter-spacing: -.02em;
     text-decoration: none;
 }
@@ -635,7 +635,7 @@ html:not(.gast) .anmelden {
     overflow: hidden;
     color: var(--text);
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: var(--schrift-titel);
     line-height: 1.25;
     letter-spacing: -.02em;
     text-overflow: ellipsis;
@@ -1338,7 +1338,7 @@ html.leiste-oben .xp-anzeige-popover {
     display: flex;
     justify-content: space-between;
     margin: 0 0 4px;
-    font-weight: 700;
+    font-weight: var(--schrift-titel);
     color: var(--text);
 }
 
