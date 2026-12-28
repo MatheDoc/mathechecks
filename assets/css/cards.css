@@ -583,8 +583,8 @@ html:not(.mit-konto) .check-card__rate-badge {
     gap: 10px 14px;
     flex: none;
     box-sizing: border-box;
-    min-height: 60px;
-    padding: 6px var(--karte-rand) 9px;
+    min-height: 72px;
+    padding: 12px var(--karte-rand) 15px;
     border-top: 1px solid var(--border);
     border-radius: 0 0 calc(var(--karte-radius) - 1px) calc(var(--karte-radius) - 1px);
     background: var(--card-surface-1);
@@ -636,8 +636,8 @@ html:not(.mit-konto) .check-card__rate-badge {
 
     .check-card__fuss {
         gap: 8px;
-        min-height: 58px;
-        padding-block: 5px 8px;
+        min-height: 66px;
+        padding-block: 9px 13px;
     }
 
     .check-card__fuss > .knopf {
@@ -653,8 +653,8 @@ html:not(.mit-konto) .check-card__rate-badge {
 @media (max-width: 480px) {
     .check-card:is(.check-card--training, .check-card--feynman) > .check-card__fuss {
         flex-wrap: wrap;
-        gap: 2px 8px;
-        padding-block: 4px 8px;
+        gap: 4px 8px;
+        padding-block: 6px 13px;
     }
 
     .check-card:is(.check-card--training, .check-card--feynman) > .check-card__fuss > .check-card__fuss-status {

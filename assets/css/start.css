@@ -17,7 +17,6 @@ body.page-home .shell-inhalt,
 }
 
 .start [hidden],
-html:not(.gast) .start .nur-gast,
 html.gast .start .nur-konto {
     display: none;
 }
@@ -423,7 +422,7 @@ html.gast .start .nur-konto {
     }
 
     /* Thema gewählt: der Kopf macht Platz, damit alle vier Antworten zu sehen sind */
-    .start.ist-gewaehlt :is(.start-gruss, .start-zurueck) {
+    .start.ist-gewaehlt .start-gruss {
         display: none;
     }
 
