@@ -8,7 +8,7 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 |---|---|
 | `index.html` | Startseite (Jekyll, Layout `shell`): Kacheln und ein Fenster (`<dialog>`), darin je Spiel ein Abschnitt `data-detail` mit der Erläuterung. Lädt `spielhalle/spielhalle.css` und `spielhalle/fenster.js` mit (Kacheln `.sh-spiel` und Fenster `.sh-fenster` wie in der Spielhalle). |
 | `planspiele.js` | Klick auf eine Kachel: Erläuterung im Fenster zeigen, „Spielen“ verlinken, abgeschlossene Kapitel aus `assets/js/spielstand.js` nennen. Die Spiele verlinken mit `?spiel=bude-1` zurück; dann liegt der Fokus auf ihrer Kachel. |
-| `planspiele.css` | Nur der Prototyp-Hinweis und die Erläuterung; alles andere aus `spielhalle.css`. |
+| `planspiele.css` | Nur die Erläuterung; alles andere aus `spielhalle.css`. |
 | `kasse.js` | Gemeinsamer Baustein aller Planspiele: Punktestand, Stand je Kapitel, Schlösser (siehe „Punkte und Schlösser“). |
 | `kapitel-baustein/` | Baustein für Spiele nach dem Kapitelmuster: Oberfläche der Kapitel, Rahmen des Spiels, Prüfskripte. Aufbau in dessen `README.md`. |
 | `velotec-1/` | „Velotec: Gründerjahre“, das erste Spiel auf dem Baustein: Startseite, `plan.js` und je Kapitel ein Ordner. |
