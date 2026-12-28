@@ -9,7 +9,7 @@ page_css: /assets/css/uebersicht.css?v=20261227-umbau
 page_css_extra:
   - /spielhalle/spielhalle.css
   - /meine-checks/meine-checks.css?v=20261228-start
-module_script: /meine-checks/meine-checks.js?v=20261228-start
+module_script: /meine-checks/meine-checks.js?v=20261228-gruss
 noindex: true
 sitemap: false
 permalink: /meine-checks/
@@ -17,7 +17,7 @@ permalink: /meine-checks/
 {% comment %}
   Meine Checks: die Seite zur eigenen Check-Auswahl (Konzept: docs/plattform/lernformate.md, „Vorhaben: Meine Checks“).
   Inhalt und Daten kommen aus meine-checks.js: Auswahl = aktive Session des Kontos (Supabase), Quoten je Modul wie in
-  der Übersicht. Die Begrüßung mit Streak steht auf der Startseite. Ohne Anmeldung nur die Einladung zum Anmelden; ?demo=1 zeigt Beispieldaten.
+  der Übersicht. Die Begrüßung mit Streak steht auf der Startseite, „Weiter“ (zuletzt geöffnete Stelle) hier. Ohne Anmeldung nur die Einladung zum Anmelden; ?demo=1 zeigt Beispieldaten.
   Bausteine: Raster der Übersicht (.ub-*, uebersicht.css), Stoffauswahl und Fenster der Spielhalle (.sh-*, spielhalle.css).
 {% endcomment %}
 <div class="seite ub mc" id="mc" style="--ub-cols: 8;">

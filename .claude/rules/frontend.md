@@ -35,7 +35,7 @@ Alles zum Rahmen steht in `assets/css/rahmen.css` (Kopfkommentar: Breiten), `ass
 - **Oben links** steht auf jeder Seite und in jeder Breite derselbe Knopf zum Ein- und Ausklappen der Leiste, daneben „MatheChecks“ als Link zur Startseite (kein Logo; eingeklappt nur der Knopf). Unter 1000 px klappt die Leiste von links auf. „Check 2“ im Modulkopf ist nur Text, kein zweiter Weg zur Liste.
 - **Menü „…“:** Hell/Dunkel und Konto; auf Modulseiten dazu Startseite und die übrigen Wege (links stehen dort die Checks), sonst Taschenrechner und Blatt, denn eine Werkzeugleiste gibt es nur auf Modulseiten.
 - **Modulkopf:** Lernbereich, Check, rechts Vollbild, Stufe und Menü, darunter die Modulleiste: sechs Lernmodule, dann, je durch einen Strich getrennt, Arbeitsblatt und Skript. Der Titel des Checks steht nur hier, nicht noch einmal in der Karte.
-- **Startseite** (`home.html`, `start.css`, `start.js`, `start-suche.js`): Suchfeld, dann vier Antworten zur eigenen Lage. Neue Schülerwörter für die Suche in `WOERTER` (`start-suche.js`) ergänzen, auch bei neuen Lernbereichen und Checks.
+- **Startseite** (`home.html`, `start.css`, `start.js`, `start-suche.js`): Begrüßung, Suchfeld, dann vier Antworten zur eigenen Lage. Begrüßungen (`GRUSS` in `start.js`) nie als Frage und so, dass sie auch ohne Namen stimmen. Neue Schülerwörter für die Suche in `WOERTER` (`start-suche.js`) ergänzen, auch bei neuen Lernbereichen und Checks.
 - **Typische Nutzung:** iPad mit MatheChecks auf der einen und einer Notiz-App auf der anderen Bildschirmhälfte. Breiten um 500 bis 680 px sind deshalb eine Hauptgröße, kein Randfall. Bedienflächen mindestens 40 px hoch, nichts nur per Hover erreichbar.
 - Geprüft wird bei 390, 590, 820, 1080 und 1680 px, hell und dunkel.
 

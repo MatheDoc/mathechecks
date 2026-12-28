@@ -277,6 +277,15 @@ function terminText(termin = stand.termin) {
   return ` · ${t.getDate()}.${NBSP}${monat}, ${rest}`;
 }
 
+/* Zuletzt geöffnete Stelle, im Browser gemerkt von ui/check-stage.js („Training: Mittlere Änderungsrate“) */
+function weiterKnopf(haupt = false) {
+  let zuletzt = null;
+  try { zuletzt = JSON.parse(localStorage.getItem("mathechecks-zuletzt")); } catch { /* dann ohne „Weiter“ */ }
+  const [, modul, check] = /^([^:]+): (.+)$/.exec(zuletzt?.text || "") || [];
+  if (!check || !/^\/lernbereiche\/[\w/.-]+#check-\d+$/.test(zuletzt.url || "")) return "";
+  return `<a class="knopf${haupt ? " knopf--haupt" : ""} mc-weiter" href="${esc(zuletzt.url)}"><span>Weiter: ${esc(check)} (${esc(modul)})</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`;
+}
+
 /* Die Auswahl geht als Stoff an die Spielhalle (?stoff=…). Weitere Formate über die Auswahl (Diagnose, Karteikarten,
    Probeklausur) kommen hier dazu, sobald es sie gibt: docs/plattform/lernformate.md. */
 function spielhalleKnopf(auswahl) {
@@ -332,6 +341,7 @@ function ansichtAuswahl() {
     </header>
     <section class="mc-auswahl">
       <div class="mc-knoepfe">
+        ${weiterKnopf(true)}
         ${spielhalleKnopf(stand.auswahl)}
         <button class="knopf" type="button" data-aktion="teilen" title="Link zu dieser Auswahl kopieren, etwa für deine Klasse"><i class="fa-solid fa-link" aria-hidden="true"></i> <span data-teilen-text>Link teilen</span></button>
         <button class="knopf" type="button" data-aktion="bearbeiten"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Bearbeiten</button>
@@ -380,6 +390,7 @@ function ansichtLeer() {
       <p>Wähl die Checks, die du gerade brauchst, etwa den Stoff der nächsten Klausur. Hier siehst du dann auf einen Blick, wie weit du bist, und kommst direkt in jedes Modul.</p>
       <div class="mc-knoepfe">
         <button class="knopf knopf--haupt" type="button" data-aktion="bearbeiten">Checks auswählen</button>
+        ${weiterKnopf()}
         <a class="knopf" href="/material.html">Lernbereiche ansehen</a>
       </div>
     </header>`;
@@ -391,6 +402,7 @@ function ansichtGast() {
       <p>Mit einem Konto stellst du dir die Checks zusammen, die du gerade brauchst, und siehst zu jedem Modul deine Quote. Alle Lernbereiche kannst du auch ohne Konto nutzen.</p>
       <div class="mc-knoepfe">
         <a class="knopf knopf--haupt" href="${esc(buildAccountUrl(SEITE))}">Anmelden</a>
+        ${weiterKnopf()}
         <a class="knopf" href="/material.html">Lernbereiche ansehen</a>
       </div>
     </header>`;

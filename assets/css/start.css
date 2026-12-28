@@ -62,92 +62,19 @@ html.gast .start .nur-konto {
     text-wrap: balance;
 }
 
-.start-gruss .start-gruss__tag {
-    position: relative;
-    width: fit-content;
-    margin-inline: auto;
-}
-
-/* neben dem Datum, ohne es beim Nachladen zu verschieben */
+/* Zeile immer freihalten, damit beim Nachladen nichts springt */
 .start-streak {
-    position: absolute;
-    left: 100%;
-    margin-left: 12px;
-    color: var(--text);
-    font-weight: 700;
-    white-space: nowrap;
+    min-height: 1.6em;
 }
 
 .start-streak i {
+    margin-right: 4px;
     color: var(--amber);
 }
 
 /* Streak läuft noch, heute aber noch nichts gemacht */
-.start-streak.ist-offen,
 .start-streak.ist-offen i {
     color: var(--text-dim);
-}
-
-/* ── Wiederkommen: Weiter und Meine Checks ── */
-
-.start-zurueck {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 34px;
-}
-
-.start-weiter,
-.start-meine {
-    display: flex;
-    flex: 1 1 260px;
-    align-items: center;
-    gap: 14px;
-    box-sizing: border-box;
-    min-width: 0;
-    min-height: 60px;
-    padding: 8px 18px;
-    border: 1.5px solid var(--border);
-    border-radius: var(--knopf-radius);
-    background: var(--panel-solid);
-    box-shadow: 0 3px 0 var(--border);
-}
-
-.start .start-weiter {
-    border-color: transparent;
-    background: var(--weiter);
-    box-shadow: 0 3px 0 var(--weiter-dark);
-    color: var(--on-weiter);
-}
-
-.start-meine:hover {
-    border-color: var(--field-border);
-}
-
-.start-weiter:hover {
-    filter: brightness(1.04);
-}
-
-.start-meine > i {
-    color: var(--accent);
-}
-
-/* je eine Zeile, damit beim Nachladen nichts springt */
-:is(.start-weiter, .start-meine) span {
-    flex: 1;
-    min-width: 0;
-}
-
-:is(.start-weiter, .start-meine) :is(b, small) {
-    display: block;
-    overflow: hidden;
-    line-height: 1.35;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-:is(.start-weiter, .start-meine) small {
-    font-size: .92rem;
 }
 
 /* ── Suchfeld ── */

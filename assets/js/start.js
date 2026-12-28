@@ -1,7 +1,7 @@
 /* Startseite (_includes/home.html): Thema suchen, dann eine von vier Antworten zur eigenen Lage.
    Ein ganzes Thema klappt bei Verstehen, Üben und Prüfen die Liste seiner Checks auf, ein einzelner Check führt
    direkt ins Modul. Die Wahl steht in der Adresse (?thema=<lernbereich>[:<nr>]&lage=…), damit „Zurück“ sie wiederfindet.
-   „Weiter“: zuletzt geöffnete Stelle, gemerkt in ui/check-stage.js. „Meine Checks“: aktive Auswahl des Kontos. */
+   Darüber nur die Begrüßung; „Weiter“ mit der zuletzt geöffneten Stelle steht auf Meine Checks. */
 (function () {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -127,35 +127,36 @@ bereich.addEventListener('click', e => {
 });
 breit.addEventListener('change', () => { if (offen) zeichne(); });
 
-/* ── Wiederkommen ── */
+/* ── Begrüßung ── */
 const angemeldet = !document.documentElement.classList.contains('gast');
-let zuletzt = null;
-try { zuletzt = JSON.parse(localStorage.getItem('mathechecks-zuletzt')); } catch { /* dann ohne „Weiter“ */ }
-if (/^\/lernbereiche\/[\w/.-]+#check-\d+$/.test(zuletzt?.url || '') && zuletzt.text) {
-  $('startWeiter').href = zuletzt.url;
-  $('startWeiter').querySelector('small').textContent = zuletzt.text;
-  $('startWeiter').hidden = false;
+/* Begrüßungen, Vorrat zum Ergänzen. Nie als Frage, denn darunter steht schon „Wobei brauchst du Hilfe?“. Jeder Satz muss
+   auch ohne „, {name}“ stimmen (Gäste). Zur Tageszeit passende und allgemeine wechseln sich ab, jeden Tag und zu jeder
+   Tageszeit kommt eine andere. */
+const GRUSS = {
+  morgens: ['Guten Morgen, {name}.', 'Grüß dich, {name}!', 'Frisch ans Werk, {name}.', 'Guter Start in den Tag, {name}.', 'Ein guter Morgen für Mathe, {name}.'],
+  tags: ['Guten Tag, {name}.', 'Grüß dich, {name}!', 'Eine Runde Mathe geht immer, {name}.', 'Ein guter Moment für Mathe, {name}.', 'Weiter geht’s mit Mathe, {name}.'],
+  abends: ['Guten Abend, {name}.', 'Mathe am Abend, stark, {name}.', 'Noch eine Runde Mathe, {name}.', 'Ein guter Abend für Mathe, {name}.', 'Endspurt für heute, {name}.'],
+  nachts: ['Die Nachteule ist unterwegs.', 'Mathe um diese Zeit, Respekt, {name}.', 'Nachtschicht, {name}. Respekt!', 'Eine letzte Runde Mathe, {name}.', 'Der Mond rechnet mit, {name}.'],
+  immer: ['Hallo, {name}!', 'Zeit für eine Runde Mathe, {name}.', 'Lass uns Mathe checken, {name}.', 'Schön, dass du da bist, {name}.', 'Zeit für den nächsten Schritt, {name}.', 'Auf geht’s, {name}!', 'Ein Check nach dem anderen, {name}.', 'Dranbleiben lohnt sich, {name}.', 'Heute wird gecheckt, {name}.', 'Schritt für Schritt zum Ziel, {name}.', 'Mathe checken, los geht’s, {name}!']
+};
+function gruss(jetzt) {
+  const h = jetzt.getHours(), zeit = h >= 4 && h < 12 ? 0 : h >= 12 && h < 18 ? 1 : h >= 18 && h < 23 ? 2 : 3;
+  const nr = Math.round(Date.UTC(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate()) / 864e5) + zeit, runde = Math.floor(nr / 2);
+  const liste = nr % 2 ? GRUSS.immer : GRUSS[['morgens', 'tags', 'abends', 'nachts'][zeit]];
+  return liste[runde % liste.length];
 }
-$('startMeine').hidden = !angemeldet;
-$('startZurueck').hidden = !angemeldet && $('startWeiter').hidden;
 
-/* Begrüßung nach Tageszeit, für Gäste ohne Namen; er steht in der gespeicherten Anmeldung und ist deshalb sofort da */
+/* Der Name steht in der gespeicherten Anmeldung und ist deshalb sofort da */
 function begruesse() {
   let nutzer = null;
   try { nutzer = JSON.parse(localStorage.getItem(window.MatheChecksSupabase?.authStorageKey))?.user; } catch { /* dann ohne Namen */ }
   const daten = nutzer?.user_metadata || {};
   const name = [daten.display_name, daten.full_name, String(nutzer?.email || '').split('@')[0]].map(n => String(n || '').trim()).find(Boolean)?.split(/\s+/)[0] || '';
-  const jetzt = new Date(), h = jetzt.getHours();
-  const texte = h >= 4 && h < 12 ? ['Grüß dich, {name}!', 'Guten Morgen, {name}.', 'Was steht heute an, {name}?']
-    : h >= 12 && h < 18 ? ['Eine Runde Mathe checken, {name}?', 'Guten Tag, {name}.', 'Zeit für den nächsten Schritt, {name}.']
-      : h >= 18 && h < 23 ? ['Guten Abend, {name}.', 'Mathe am Abend, {name}?', 'Heute Abend Mathe checken, {name}?']
-        : ['Die Nachteule ist unterwegs.', 'Nachts Mathe checken, {name}? Respekt.', 'Spätschicht, {name}?'];
-  const text = texte[jetzt.getDate() % texte.length];
+  const text = gruss(new Date());
   $('startGruss').textContent = name ? text.replace('{name}', () => name) : text.replace(', {name}', '');
-  $('startDatum').textContent = jetzt.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-/* Streak: aufeinanderfolgende aktive Tage; zählt, wenn der letzte aktive Tag heute oder gestern ist */
+/* Streak: aufeinanderfolgende aktive Tage, gezeigt ab zwei; zählt, wenn der letzte aktive Tag heute oder gestern ist */
 async function ladeStreak(db) {
   const { data, error } = await db.rpc('get_user_activity_overview');
   const letzter = String(data?.lastActivityDate || '').slice(0, 10);
@@ -169,36 +170,20 @@ async function ladeStreak(db) {
   let n = 0;
   for (const z = new Date(`${letzter}T00:00:00`); aktiv.has(tag(z)); z.setDate(z.getDate() - 1)) n++;
   if (String(data.longestStreak?.endDate || '').slice(0, 10) === letzter) n = Math.max(n, Number(data.longestStreak.length) || 0);
-  if (!n) return;
-  const tage = n === 1 ? 'Tag' : 'Tage', el = $('startStreak');
-  el.innerHTML = `${symbol('fa-fire')} ${n}<span class="visually-hidden"> ${tage} in Folge aktiv${heute ? '' : ', heute noch offen'}</span>`;
-  el.title = `${n}\u00a0${tage} in Folge aktiv${heute ? '' : ', heute noch offen'}`;
+  if (n < 2) return;
+  const el = $('startStreak');
+  el.innerHTML = `${symbol('fa-fire')} ${n}\u00a0Tage in Folge aktiv${heute ? '' : ', heute noch offen'}`;
   el.classList.toggle('ist-offen', !heute);
-  el.hidden = false;
 }
 
-async function ladeMeine() {
+async function ladeKonto() {
   const { getCurrentAuthState, getSupabaseClient } = await import("/assets/js/platform/supabase-client.js?v=20261221-blatt");
   if (!(await getCurrentAuthState())?.user) return;
   const db = await getSupabaseClient();
-  ladeStreak(db).catch(() => {});
-  const hole = async anfrage => { const { data, error } = await anfrage; if (error) throw error; return data || []; };
-  const [session] = await hole(db.from('learning_sessions').select('id, name, target_date').eq('status', 'active').order('started_at', { ascending: false }).limit(1));
-  const [lbs, aus] = session ? await Promise.all([
-    hole(db.from('session_lernbereiche').select('lernbereich_slug').eq('session_id', session.id)),
-    hole(db.from('session_check_exclusions').select('check_id').eq('session_id', session.id))
-  ]) : [[], []];
-  const gewaehlt = new Set(lbs.map(z => z.lernbereich_slug)), ohne = new Set(aus.map(z => z.check_id));
-  const n = LERNBEREICHE.filter(l => gewaehlt.has(l.slug)).flatMap(l => l.checks).filter(c => !ohne.has(c.id)).length;
-  const [name, text] = $('startMeine').querySelectorAll('b, small');
-  if (!n) { text.textContent = 'Stell dir deinen Stoff zusammen'; return; }
-  const termin = session.target_date ? new Date(`${session.target_date.slice(0, 10)}T23:59:59`) : null;
-  const tag = termin && termin >= new Date() ? `, ${termin.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }).replace(' ', '\u00a0')}` : '';
-  name.textContent = session.name?.trim() || 'Meine Checks';
-  text.textContent = `${n} ${n === 1 ? 'Check' : 'Checks'}${tag}`;
+  await ladeStreak(db);
 }
 begruesse();
-if (angemeldet) ladeMeine().catch(f => console.warn('MatheChecks: Meine Checks konnte nicht geladen werden.', f));
+if (angemeldet) ladeKonto().catch(f => console.warn('MatheChecks: Der Streak konnte nicht geladen werden.', f));
 
 /* ── Wahl aus der Adresse ── */
 const p = new URLSearchParams(location.search), [slug, nr] = (p.get('thema') || '').split(':');

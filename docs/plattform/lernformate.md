@@ -264,7 +264,7 @@ Eigene Seite mit kontoweiten Daten: Durchschnittsquoten, XP, Stufe, Aktivität �
 
 - **Startseite** (umgesetzt 2026-12-28, Aufbau: `docs/design-entwurf/entscheidungen.md`, „Startseite“):
   - **Meine Checks** (umgesetzt 2026-12-20, ersetzt das Dashboard): die eigene aktuelle Situation, mit „Weiterlernen“.
-  - **Suchfeld** „Womit brauchst du Hilfe?“: trifft Lernbereiche und Checks; danach vier Antworten zur eigenen Lage (verstehen, üben, prüfen, Herausforderung), die ins passende Modul oder in die Spielhalle führen.
+  - **Suchfeld** „Wobei brauchst du Hilfe?“: trifft Lernbereiche und Checks; danach vier Antworten zur eigenen Lage (verstehen, üben, prüfen, Herausforderung), die ins passende Modul oder in die Spielhalle führen.
 - **Übersicht:** Checks mit allen Modulen, später Formate über den Lernbereich und „zu Meine Checks hinzufügen“ (siehe Bibliothek).
 - **Einzelne Module und Formate sind immer direkt aufrufbar**, ohne Konto und ohne Meine Checks: aus der Suche, der Übersicht, Links von Lehrkräften.
 - Gestaltung und Namen sollen Fremde auf Anhieb überzeugen: motivierend, nicht kindisch oder oberflächlich (Strang D).

@@ -5,7 +5,7 @@ import { bindeCheckListe, markiereCheck } from "./check-liste.js?v=20261228-chec
 
 const MODULNAME = { video: "Video", warmup: "Warm-Up", training: "Training", test: "Test", recall: "Recall", feynman: "Feynman" };
 
-// Zuletzt geöffnete Stelle für „Weiter“ auf der Startseite (assets/js/start.js); bleibt im Browser.
+// Zuletzt geöffnete Stelle für „Weiter“ auf Meine Checks (meine-checks/meine-checks.js); bleibt im Browser.
 function merkeStelle(check) {
   const modul = MODULNAME[document.body.dataset.moduleKey];
   if (!modul || !check) return;

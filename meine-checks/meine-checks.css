@@ -30,6 +30,17 @@
     gap: 10px;
 }
 
+/* Lange Namen kürzen statt aus der Karte laufen */
+.mc-weiter {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.mc-weiter span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .seitenkopf .mc-knoepfe {
     margin-top: 18px;
 }
