@@ -5,8 +5,8 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, aus dem Prototyp `docs/pr
 ## Ablauf
 
 1. Station wählen, die zuerst funkt: Farside (2 bis 6 Module je Sorte), Tycho (7 bis 16), Kepler (28 bis 70). Jede Partie zieht Baupläne, Zahlen und Lage neu.
-2. Erster Funkspruch: fünf Fragen, dann **Entscheidung 1**: Wie viel Erz, Eis und Silikat wird nachbestellt?
-3. Zweiter Funkspruch: Eine andere Station will so viele vollständige Pakete (Module im festen Verhältnis) wie möglich. Zwei Fragen, dann das **Ereignis**, noch eine Frage, dann **Entscheidung 2**: Wie viele Pakete sagst du zu?
+2. Erster Funkspruch: vier Fragen, dann **Entscheidung 1**: Wie viel Erz, Eis und Silikat wird nachbestellt?
+3. Zweiter Funkspruch: Eine andere Station will so viele vollständige Pakete (Module im festen Verhältnis) wie möglich. Drei Fragen, dann das **Ereignis**, noch eine Frage, dann **Entscheidung 2**: Wie viele Pakete sagst du zu?
 4. Bilanz.
 
 18 Fälle je Station. Beim Neustart wird der letzte Fall nicht wiederholt.
@@ -40,7 +40,7 @@ Vier Varianten, gleich häufig: Ersatzteile (`ersatz`), Probestücke (`probe`), 
 
 ## Besonderheiten
 
-- **Drei Zahlen als Antwort** gibt es bei der fehlenden Spalte, bei Frage 4 (Träger, Zellen, Paneele) und bei der Bestellung. Stimmt bei einer Frage nur ein Teil, heißt es „Zwei der drei Zahlen stimmen“, aber nicht, welche. Bei der Bestellung gilt der erste Versuch, dort zeigt der Bericht jede Zeile einzeln.
+- **Drei Zahlen als Antwort** gibt es bei der fehlenden Spalte, bei Frage 3 (Träger, Zellen, Paneele) und bei der Bestellung. Stimmt bei einer Frage nur ein Teil, heißt es „Zwei der drei Zahlen stimmen“, aber nicht, welche. Bei der Bestellung gilt der erste Versuch, dort zeigt der Bericht jede Zeile einzeln.
 - **Alle Antworten sind ganze Zahlen.** Ein leeres Feld oder eine Kommazahl zählt nicht als Fehlversuch.
 - **$RE$ ist nirgends vorgegeben.** Der Rechenweg zeigt den Weg über die Bauteile.
 - **Matrizenrechner:** meldet nur unpassende Formate. Ergebnisse heißen wie ihre Rechnung, etwa „RZ·ZE“, die Bedeutung nennt er nicht.
@@ -54,4 +54,4 @@ Vier Varianten, gleich häufig: Ersatzteile (`ersatz`), Probestücke (`probe`), 
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig nach, die Antworten aus Rohdaten und Fragetext, dazu die Gleichungen in den Rechenwegen.
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/aussenposten-1/funksprueche`. Prüft auch, dass die fehlende Spalte bis zur Lösung nicht zu sehen ist.
 
-Einzelne Stelle: `?seed=7&wahl=tycho&lage=A&ereignis=leck&engpass=anders#schritt=5`. Schritt 0 bis 12: 5 ist die Bestellung, 6 der erste Lauf, 9 Ereignis und Frage danach, 10 die Zusage, 11 der zweite Lauf, 12 die Bilanz. `?luecke=0` (Wohnmodul) oder `1` (Labormodul) stellt als erste Frage die nach der fehlenden Spalte, `?ausfall=teile` (oder `bedarf`, `saetze`) legt den Ausfall fest.
+Einzelne Stelle: `?seed=7&wahl=tycho&lage=A&ereignis=leck&engpass=anders#schritt=5`. Schritt 0 bis 12: 4 ist die Bestellung, 5 der erste Lauf, 9 Ereignis und Frage danach, 10 die Zusage, 11 der zweite Lauf, 12 die Bilanz. `?luecke=0` (Wohnmodul) oder `1` (Labormodul) stellt als erste Frage die nach der fehlenden Spalte, `?ausfall=teile` (oder `bedarf`, `saetze`) legt den Ausfall fest.

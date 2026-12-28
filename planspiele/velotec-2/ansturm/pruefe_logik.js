@@ -15,7 +15,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     /* Entscheidung 2 gegen Durchprobieren aller Kapazitäten; nötig ist der größte Absatz ab tP */
     let max = 0; for (let t = s.tP; t <= 60; t += .002) max = Math.max(max, g.a(t)); let G = -1e99, v2 = 0; for (let v = s.K0; v <= Math.ceil(s.hoch * 1.2); v++) { const x = (v >= max ? s.B : 0) - s.rate * (v - s.K0); if (x > G) { G = x; v2 = v; } }
     ok(v2 === s.best && G > 0, `${wo} Kapazität ${s.best} statt ${v2}`); ok(P.werteLinie(s, s.best).stufe === 'gut' && P.werteLinie(s, 0).v === s.K0, wo + ' Stufe'); if (l.programm !== 'reicht') ok(P.werteLinie(s, s.best - 1).stufe === 'brauchbar', wo + ' abgerundet');
-    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2 && F.filter(q => q.zwei).length === 5, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2 && F.filter(q => q.zwei).length === 4, wo + ' Fragen');
     for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; ok(isFinite(q.soll) && Kern.stimmt(q, Math.round(q.soll * (q.einheit === 'Monate' ? 10 : 1)) / (q.einheit === 'Monate' ? 10 : 1)), wo + ' gerundet ' + q.id + ' ' + q.soll);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id)); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
     /* mit auf zwei Stellen gerundetem Zeitpunkt noch richtig */
@@ -29,7 +29,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     const w1 = v => pkt[P.werteSchicht(s, v).stufe], w2 = v => pkt[P.werteLinie(s, Math.max(s.K0, v)).stufe]; plus('E1 Monat 7', w1(7)); plus('E1 stärkster Anstieg', w1(f.tW1)); plus('E1 erste Nullstelle', w1(f.tT ?? f.tH)); plus('E1 letzte Frage 2', w1(s.t1));
     plus('E2 nichts', w2(s.K0)); plus('E2 immer Spitze', w2(Math.ceil(s.hoch))); plus('E2 immer Programmstart', w2(Math.ceil(g.a(s.tP)))); plus('E2 Spitze grob abgelesen', w2(Math.ceil(s.hoch / m.rund) * m.rund)); plus('E2 K0 mal 1,5', w2(Math.round(s.K0 * 1.5)));
     const teil = h => ({ u: h.u, v: h.v, w: h.w, c: h.c, d: h.d, tH: h.tH, tT: h.tT, tW1: h.tW1, tW2: h.tW2, k1: h.k1, k2: h.k2 });
-    roh.push({ key: m.key, ...l, f: teil(f), g: teil(g), ...Object.fromEntries(['t0', 'y1', 'tP', 'K0', 'rate', 'B', 'noetig', 'best', 'n', 'S'].map(k => [k, s[k]])), G2: G, fragen: F.map(q => [q.id, q.soll]) });
+    roh.push({ key: m.key, ...l, f: teil(f), g: teil(g), ...Object.fromEntries(['t0', 'y1', 'tP', 'K0', 'rate', 'B', 'noetig', 'best', 'n'].map(k => [k, s[k]])), G2: G, fragen: F.map(q => [q.id, q.soll]) });
   }
   ok(seen.size > .97 * JE, [m.key, l.start, l.programm, 'zu wenig Abwechslung', seen.size].join(' '));
   console.log(`${m.key} ${l.start} ${l.programm}, ${Math.round((performance.now() - t0) / JE)} ms je Partie\n   ` + Object.entries(sp).map(([k, v]) => `${k} ${v.map(x => +x.toFixed(1)).join('–')}`).join(', ') + '\n   ' + Object.entries(summe).map(([k, v]) => `${k} ${Math.round(v / JE)}`).join(', '));

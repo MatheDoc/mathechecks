@@ -38,7 +38,7 @@
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
   /* Eine neue Lage gilt erst, wenn ihre Meldung gelesen ist: 0 Markt heute, 1 Angebot des Verbands, 2 ein Jahr später, 3 Idee der Sonderedition */
-  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('edition') ? 3 : da(3) ? 2 : da('pauschale') ? 1 : 0, markt = s => phase() < 2 ? s.h : s.m;
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('edition') ? 3 : da(4) ? 2 : da('pauschale') ? 1 : 0, markt = s => phase() < 2 ? s.h : s.m;
   function links(s) {
     const f = phase(), { mz } = s.modell, m = markt(s), h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
     const lage = f === 0 ? h('Alle zahlen dasselbe', `Jeder zahlt für ${mz} den Marktpreis. Manchen wäre der Helm mehr wert.`)
@@ -56,7 +56,7 @@
     const c = K.el('bild'), x = fit(c), { s } = K.S, m = markt(s), A = achsen(x, c.clientWidth, c.clientHeight, { ...(m === s.h ? { xM: s.xM, hi: s.hi } : { xM: s.xM2, hi: s.hi2 }), ny: 5 });
     kurve(x, A, m.A, F.angebot); kurve(x, A, m.N, F.nachfrage); ablesen(x, A, [['Nachfrage', m.N, F.nachfrage], ['Angebot', m.A, F.angebot]]);
   }
-  const meldung = (was, s) => was === 'pauschale' ? P.verband(s) : was === 3 ? P.jahr(s) : was === 'edition' ? P.gold(s) : null;
+  const meldung = (was, s) => was === 'pauschale' ? P.verband(s) : was === 4 ? P.jahr(s) : was === 'edition' ? P.gold(s) : null;
 
   /* ---------- Läufe ---------- */
   const FARBE = { gut: F.gain, brauchbar: F.akzent, daneben: F.loss };
@@ -102,7 +102,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('sonderedition'), logik: P, auswahl: MODELLE,
-    ablauf: [0, 1, 2, pauschale, 3, 4, 5, 6, 7, edition],
+    ablauf: [0, 1, 2, 3, pauschale, 4, 5, 6, 7, edition],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
       start: { titel: 'Welcher Helm wird vergoldet?', text: 'Alle zahlen denselben Preis, aber manche würden mehr ausgeben. Such dir einen Helm aus und finde heraus, wie viel Geld da noch liegt.' },

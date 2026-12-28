@@ -36,7 +36,7 @@
 
   /* ================= Links die Lage, rechts Baupläne und Rechner ================= */
   function links(s) {
-    const zwei = K.ab(5), aurora = K.ab(7), o = s.st.kurz, D = cr(Math.abs(s.d));
+    const zwei = K.ab(4), aurora = K.ab(7), o = s.st.kurz, D = cr(Math.abs(s.d));
     const lage = !zwei ? `<h2>Auftrag aus ${o}</h2><p style="margin-top:5px"><b class="hell">${module(s.m)}</b>, nur zusammen. Preis je Wohnmodul: <b class="hell">${cr(s.p0)}</b>, je Labormodul noch offen.</p>
         <p style="margin-top:5px">${s.halle === 'auftrag' ? `Eine zweite Halle müsst ihr nur dafür mieten: <b class="hell">${cr(s.F)}</b>.` : `Die zweite Halle kostet <b class="hell">${cr(s.F)}</b> Miete, mit und ohne diesen Auftrag.`}</p>`
       : `<h2>Neuer Auftrag aus ${o}</h2><p style="margin-top:5px"><b class="hell">${module(s.m2)}</b>, der Vertrag ist unterschrieben.</p><p style="margin-top:5px">Jede Tonne Rohstoff kostet jetzt <b class="hell">${D} ${s.d > 0 ? 'mehr' : 'weniger'}</b> Fracht.</p>`;
@@ -49,7 +49,7 @@
   const rechts = s => W.bauplaene(s) + W.rechnerkarte();
 
   const meldung = (was, s) => was === 0 ? ['funk', `${s.st.name} funkt: „Wir brauchen ${module(s.m)}. Für ein Wohnmodul zahlen wir ${cr(s.p0)}. Über die Labormodule reden wir noch.“`]
-    : was === 5 ? ['pilot', `Der Treibstoff wird ${s.d > 0 ? 'teurer, das muss ich weitergeben' : 'billiger, das gebe ich an euch weiter'}: Jede Tonne Rohstoff kostet ab heute ${cr(Math.abs(s.d))} ${s.d > 0 ? 'mehr' : 'weniger'} Fracht.<br>Und ${s.st.kurz} hat schon wieder bestellt: ${module(s.m2)}, fest vereinbart.`]
+    : was === 4 ? ['pilot', `Der Treibstoff wird ${s.d > 0 ? 'teurer, das muss ich weitergeben' : 'billiger, das gebe ich an euch weiter'}: Jede Tonne Rohstoff kostet ab heute ${cr(Math.abs(s.d))} ${s.d > 0 ? 'mehr' : 'weniger'} Fracht.<br>Und ${s.st.kurz} hat schon wieder bestellt: ${module(s.m2)}, fest vereinbart.`]
     : was === 7 ? ['funk', `Station Aurora hat Bauteile übrig: „Ihr bekommt ${und(TEILE.map((x, k) => `${['einen Träger', 'eine Zelle', 'ein Paneel'][k]} für ${cr(s.A[k])}`))}. Wir liefern bis an eure Werft, Fracht inbegriffen.“`] : null;
 
   /* ================= Lauf 1: Der Umschlag geht auf, der Auftrag wird abgerechnet ================= */
@@ -114,7 +114,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('tonne'), logik: P, auswahl: STATIONEN,
-    ablauf: [0, 1, 2, 3, 4, preis, 5, 6, 7, zukauf],
+    ablauf: [0, 1, 2, 3, preis, 4, 5, 6, 7, zukauf],
     texte: {
       teil: s => `Auftrag aus ${s.st.kurz}`,
       start: { titel: 'Wer bestellt diesmal?', text: 'Du leitest die Mondwerft. Jede Tonne Rohstoff kommt mit dem Frachter und kostet Geld, und das steckt am Ende in jedem Modul. Such dir aus, für welche Station du baust. Danach kommt deine Crew mit Fragen, und du entscheidest.' },

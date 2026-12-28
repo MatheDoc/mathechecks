@@ -47,16 +47,18 @@ const Sonderedition = (() => {
   /* „teuer“ kommt halb so oft vor wie „lohnt“ */
   const partie = (key, seed, wunsch, letzte) => { const v = Kern.fall(FAELLE, seed, wunsch, letzte, f => f.edition === 'lohnt' ? 2 : 1); return ziehe(key, v.markt, v.edition, seed); };
 
-  /* ---------- Acht Fragen: drei zu Teil 1, fünf zu Teil 2 (zwei: true) ---------- */
+  /* ---------- Acht Fragen: vier zu Teil 1, vier zu Teil 2 (zwei: true) ---------- */
   function fragen(s) {
     const { h, m, x0, x1, W1, PR, PR2, P2, xP, M2, modell: { name, mz } } = s, F = [], G = 'Tsd. €', T = 'Tausend Stück', E = '€', b = (art, wert, na) => ({ wert, name: na, art });
     const bek = [b(E, h.pG, 'der Marktpreis'), b(E, h.N.p(0), 'der Höchstpreis'), b(E, h.A.p(x0), 'der Preis der Hersteller, nicht der Käufer'), b(G, h.U, 'der Umsatz zum Marktpreis'), b(G, s.KR, 'die Fläche über dem Marktpreis, also der Vorteil der Käufer'), b(G, 2 * s.dreieckP, 'das ganze Rechteck'), ...(h.N.E ? [b(G, h.N.S(x1), 'nur der Wert der Stammfunktion an der oberen Grenze')] : []), b(G, x1 * h.N.p(x1), 'Menge mal Preis. So viel kommt zusammen, wenn alle denselben Preis zahlen'), b(G, s.W, 'der Wert für alle Helme, die zum Marktpreis verkauft werden')];
     const bek2 = [b(E, m.xG, 'die Menge, nicht der Preis'), b(E, m.A.p(0), 'der Preis, bis zu dem kein Hersteller anbietet'), b(E, m.N.p(0), 'der Preis, ab dem niemand mehr kauft'), b(G, m.U, 'der Umsatz zum Marktpreis'), b(G, m.A.S(m.xG), 'der Betrag, den die Hersteller mindestens gebraucht hätten'), b(G, m.N.S(m.xG) - m.U, 'der Vorteil der Käufer, nicht der Hersteller'), b(G, xP * P2, 'die ganze Einnahme, nicht das, was dazukommt'), b(T, m.xG, 'die Menge zum Marktpreis'), b(T, m.A.menge(P2), 'die angebotene Menge')];
-    const neu = (id, einheit, o) => { const zwei = F.length > 2; F.push({ id, zwei, wert: KLEIN, einheit, bekannt: (zwei ? bek2 : bek).filter(q => q.art === einheit && q.wert !== o.soll), ...o }); }, cent = 'Auf ganze Cent gerundet.', klammer = x => x < 0 ? `(${tz(x, 1)})` : tz(x, 1);
+    const neu = (id, einheit, o) => { const zwei = F.length > 3; F.push({ id, zwei, wert: KLEIN, einheit, bekannt: (zwei ? bek2 : bek).filter(q => q.art === einheit && q.wert !== o.soll), ...o }); }, cent = 'Auf ganze Cent gerundet.', klammer = x => x < 0 ? `(${tz(x, 1)})` : tz(x, 1);
 
     /* ----- Teil 1 ----- */
     neu('bereit', E, { wer: 'vertrieb', soll: h.N.p(x0), tol: .05, hinweis: cent, frage: `Zum Einstieg etwas Leichtes: Welchen Preis könnten wir höchstens verlangen, wenn wir ${tsd(x0)} ${mz} verkaufen wollen?`,
       tipp: 'Die Menge ist gegeben, gesucht ist der Preis der Käufer. Setz die Menge in $p_N$ ein.', weg: `$p_N(${tz(x0)})\\approx ${tz(h.N.p(x0), 2)}$`, merke: `${tsd(x0)} gehen für höchstens ${preis(h.N.p(x0))} weg` });
+    neu('spitze', E, { wer: 'trend', soll: h.N.p(0), tol: .01, frage: `Und der allergrößte Fan? Ab welchem Preis winkt sogar der beim ${name} ab?`,
+      tipp: 'Sie sucht den Höchstpreis $p_N(0)$.', weg: h.N.E ? `$p_N(0)=${tz(h.N.E)}\\cdot e^0-${tz(-h.N.c)}=${tz(h.N.p(0))}$` : `$p_N(0)=${tz(h.N.p(0))}$`, merke: `Ab ${preis(h.N.p(0))} kauft niemand mehr` });
     neu('grob', G, { wer: 'controller', soll: PR, tol: .2 * PR, hinweis: 'Eine grobe Schätzung genügt.', frage: `Über den Daumen: Viele Helme hätten die Hersteller auch billiger verkauft. Wie viel bringt ihnen der Marktpreis insgesamt zusätzlich ein?`,
       tipp: 'Er meint die Produzentenrente: die Fläche zwischen Marktpreis und Graph von $p_A$. Welches Dreieck passt ungefähr?', weg: `Dreieck: $\\frac{1}{2}\\cdot x_G\\cdot (p_G-p_A(0))\\approx \\frac{1}{2}\\cdot ${tz(h.xG, 0)}\\cdot ${tz(Math.round(h.pG) - Math.round(h.A.p(0)))}\\approx ${tz(Math.round(h.xG) * (Math.round(h.pG) - Math.round(h.A.p(0))) / 2, 0)}$. Genau: $${tz(PR, 0)}$.`, merke: `Vorteil der Hersteller: ungefähr ${geld(PR)}` });
     neu('wert', G, { wer: 'markt', soll: W1, tol: Math.max(1, .003 * W1), hinweis: 'Auf ganze Tausend € gerundet.', frage: `Der größte Fan zuerst, und jeder zahlt, was ihm der Helm höchstens wert ist: Wie viel Geld kommt so bei den ersten ${tsd(x1)} zusammen?`,
@@ -71,8 +73,6 @@ const Sonderedition = (() => {
       tipp: 'Der Preis ist gegeben, gesucht ist die nachgefragte Menge: Löse $p_N(x)=p$ mit diesem Preis.', weg: `$${m.N.formel}=${tz(P2)}$ hat die positive Lösung $x\\approx ${tz(xP, 2)}$.`, merke: `${preis(P2)} würden ${tsd(xP)} bezahlen` });
     neu('extra', G, { wer: 'controller', soll: M2, tol: Math.max(1, .02 * M2), hinweis: 'Tausend Stück mal € ergibt Tausend €.', frage: `Nur mal angenommen, genau diese Leute zahlen wirklich ${preis(P2)}, alle anderen weiter den Marktpreis. Wie viel nehmen wir dadurch zusätzlich ein?`,
       tipp: 'Er sucht, was von der Konsumentenrente abgeschöpft wird: Menge mal Aufschlag. Der Aufschlag ist der Unterschied zum Marktpreis.', weg: `$${tz(xP, 2)}\\cdot (${tz(P2)}-${tz(m.pG, 2)})\\approx ${tz(M2, 0)}$`, merke: `Das brächte ${geld(M2)} zusätzlich` });
-    neu('spitze', E, { wer: 'trend', soll: m.N.p(0), tol: .01, frage: `Und der allergrößte Fan? Ab welchem Preis winkt sogar der beim ${name} ab?`,
-      tipp: 'Sie sucht den Höchstpreis $p_N(0)$.', weg: `$p_N(0)=${tz(m.N.p(0))}$`, merke: `Ab ${preis(m.N.p(0))} kauft niemand mehr` });
     return F;
   }
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe: x => zahl(x), nah: (q, x, w) => Math.abs(w) * (q.id === 'grob' ? .06 : .003) + .01,

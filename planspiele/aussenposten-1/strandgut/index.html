@@ -30,7 +30,7 @@
 'use strict';
 (() => {
   const K = Kapitel, P = Strandgut, { zahl, und, ganz, GROSS } = Kern, { sum } = Matrizen, { ROH, TEILE, MODULE, teil, t } = Posten, { ASTEROIDEN, FREMD, HECK, fremd } = P, { set, anteil } = K, { FARBEN, LEUTE, bauteil, fremdteil, wrack, sterne, fels, bergung, asteroid } = PostenBilder;
-  const F = { ...K.farben(), ...FARBEN }, zwei = () => K.ab(5), leer = (n, m) => Array.from({ length: n }, () => Array(m).fill(null));
+  const F = { ...K.farben(), ...FARBEN }, zwei = () => K.ab(4), leer = (n, m) => Array.from({ length: n }, () => Array(m).fill(null));
   /* Bekannt sind erst RZ und RE, nach dem Ereignis ZE und ein neues RE */
   const W = PostenWerkzeug({ matrizen: () => { const s = K.S.s; return zwei() ? { ZE: s.ZE2, RE: s.RE2 } : { RZ: s.RZ, RE: s.RE }; }, ops: ['mal', 'inv'], eigene: ['v2', 'v3'], brueche: true });
   const weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); };
@@ -53,7 +53,7 @@
   function male() { const S = K.S; if (zwei() && !S.mr.zwei) S.mr = { ...W.neu().mr, zwei: true }; W.male(); }
 
   const meldung = (was, s) => was === 0 ? ['chefin', `Ein Meteorit hat unsere Station getroffen. Für die Reparatur brauchen wir <b>${teile(s.bedarf)}</b>. Ein Teil davon liegt im Depot. Und draußen treibt ein altes Wrack vorbei …`]
-    : was === 5 ? ['lager', `Schlechte Nachricht: Der Wassertank ist leck, es sind nur noch ${t(s.tank)} Eis übrig. Wir brauchen ${t(s.eisSoll)}.<br>Im Heck des Wracks lagen Module aus fremden Bauteilen, <b>Kernen und Ringen</b>. Darin steckt Eis.`] : null;
+    : was === 4 ? ['lager', `Schlechte Nachricht: Der Wassertank ist leck, es sind nur noch ${t(s.tank)} Eis übrig. Wir brauchen ${t(s.eisSoll)}.<br>Im Heck des Wracks lagen Module aus fremden Bauteilen, <b>Kernen und Ringen</b>. Darin steckt Eis.`] : null;
   const teile = v => und(v.map((x, k) => teil(x, k)));
 
   /* ================= Lauf 1: Modul für Modul wird geöffnet, die Regale füllen sich ================= */
@@ -108,7 +108,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('strandgut'), logik: P, auswahl: ASTEROIDEN,
-    ablauf: [0, 1, 2, 3, 4, oeffnen, 5, 6, 7, schmelzen],
+    ablauf: [0, 1, 2, 3, oeffnen, 4, 5, 6, 7, schmelzen],
     texte: {
       teil: s => `Station auf ${s.st.kurz}`,
       start: { titel: 'Wo ist deine Station?', text: 'Du leitest jetzt eine Station im Asteroidengürtel. Nachschub ist weit weg, also lebst du von dem, was vorbeitreibt. Such dir einen Asteroiden aus. Danach kommt deine Crew mit Fragen, und du entscheidest.' },

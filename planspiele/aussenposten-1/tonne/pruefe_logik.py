@@ -31,10 +31,6 @@ def soll(s, fid, frage):
     k = next((i for i, x in enumerate(TEILE) if x[0] in frage), None)
     teil = lambda preise: sum(s['RZ'][i][k] * preise[i] for i in range(3))
     return {
-        'fuhre': lambda: n[0] * s['kR'][r],
-        'schicht': lambda: n[0] * s['kZ'][k],
-        'festpreis': lambda: n[0] * p0,
-        'montage': lambda: s['kE'][0] * m[0] + s['kE'][1] * m[1],
         'material': lambda: teil(s['kR']),
         'bauteil': lambda: teil(s['kR']) + s['kZ'][k],
         'stueck': lambda: kv[0],

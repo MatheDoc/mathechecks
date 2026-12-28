@@ -5,8 +5,8 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/a
 ## Ablauf
 
 1. Asteroiden wählen (Gaspra, Ida, Vesta). Er bestimmt, wie viele Module und Teile im Spiel sind.
-2. Ein Wrack mit Wohn- und Labormodulen treibt vorbei. Der Scanner zeigt nur $RE$, die Bauteile sind bekannt ($RZ$), gesucht ist $ZE=RZ^{-1}\cdot RE$. Fünf Fragen, dann **Entscheidung 1**: Wie viele Module welcher Sorte öffnen? Der Rover erreicht nur eine Sorte, das Depot zählt mit.
-3. **Ereignis:** Der Wassertank ist leck. Es gibt neue Module aus fremden Bauteilen. Bekannt sind $ZE$ und $RE$, gesucht ist $RZ=RE\cdot ZE^{-1}$. Drei Fragen, dann **Entscheidung 2**: Wie viele Kerne und Ringe einschmelzen? Es sollen möglichst wenige sein.
+2. Ein Wrack mit Wohn- und Labormodulen treibt vorbei. Der Scanner zeigt nur $RE$, die Bauteile sind bekannt ($RZ$), gesucht ist $ZE=RZ^{-1}\cdot RE$. Vier Fragen, dann **Entscheidung 1**: Wie viele Module welcher Sorte öffnen? Der Rover erreicht nur eine Sorte, das Depot zählt mit.
+3. **Ereignis:** Der Wassertank ist leck. Es gibt neue Module aus fremden Bauteilen. Bekannt sind $ZE$ und $RE$, gesucht ist $RZ=RE\cdot ZE^{-1}$. Vier Fragen, dann **Entscheidung 2**: Wie viele Kerne und Ringe einschmelzen? Es sollen möglichst wenige sein.
 4. Bilanz.
 
 9 Fälle je Asteroid, Nichtstun ist halb so häufig. Beim Neustart wird der letzte Fall nicht wiederholt.
@@ -42,4 +42,4 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/a
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig mit exakten Brüchen nach, dazu die Gleichungen in den Rechenwegen.
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/aussenposten-1/strandgut`.
 
-Einzelne Stelle: `?seed=5&wahl=ida&beute=labor&wasser=beide#schritt=5`. Schritt 0 bis 12: 5 ist das Öffnen, 6 der erste Lauf, 7 das Ereignis mit der Frage danach, 10 das Einschmelzen, 11 der zweite Lauf, 12 die Bilanz.
+Einzelne Stelle: `?seed=5&wahl=ida&beute=labor&wasser=beide#schritt=5`. Schritt 0 bis 12: 4 ist das Öffnen, 5 der erste Lauf, 6 das Ereignis mit der Frage danach, 10 das Einschmelzen, 11 der zweite Lauf, 12 die Bilanz.

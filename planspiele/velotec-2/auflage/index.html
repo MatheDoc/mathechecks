@@ -39,7 +39,7 @@
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
   /* Eine neue Lage gilt links und rechts erst, wenn ihre Meldung gelesen ist */
-  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('auflage') ? 2 : da(3) ? 1 : 0;
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('auflage') ? 2 : da(4) ? 1 : 0;
   const zeitraum = s => s.t1 ? `die Zeit von ${s.t1} bis ${s.t2}${Kern.NB}Monaten nach dem Verkaufsstart` : `die ersten ${s.t2}${Kern.NB}Monate`;
   function links(s) {
     const f = phase(), { name } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
@@ -63,7 +63,7 @@
     const c = K.el('bild'), x = fit(c), { s } = K.S, W = c.clientWidth, H = c.clientHeight, h = absatz(s), { xM, sx, sy } = s;
     const A = achsen(x, W, H, { xM, lo: 0, hi: 1.1 * s.f.spitze, sx, sy, name: 'a(t) in Stück pro Monat' }); kurve(x, A, h, xM, F.kurve); ablesen(x, A, W, H, h, 'a(t)', F.kurve);
   }
-  const meldung = (was, s) => was === 3 ? P.terme(s) : was === 'auflage' ? P.abschied(s) : null;
+  const meldung = (was, s) => was === 4 ? P.terme(s) : was === 'auflage' ? P.abschied(s) : null;
 
   /* ---------- Beide Läufe: Die verkauften Anhänger füllen die Fläche unter dem Graphen, die Kupplungen im Lager nehmen ab ---------- */
   const streifen = (x, A, h, a, b, col) => { if (b <= a) return; x.beginPath(); x.moveTo(A.X(a), A.Y(0)); for (let i = 0; i <= 100; i++) x.lineTo(A.X(a + (b - a) * i / 100), A.Y(h(a + (b - a) * i / 100))); x.lineTo(A.X(b), A.Y(0)); x.closePath(); x.fillStyle = col; x.fill(); };
@@ -104,7 +104,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('auflage'), logik: P, auswahl: MODELLE, variable: 't',
-    ablauf: [0, 1, 2, lieferung, 3, 4, 5, 6, 7, auflage],
+    ablauf: [0, 1, 2, 3, lieferung, 4, 5, 6, 7, auflage],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
       start: { titel: 'Wessen Kupplung wird knapp?', text: 'Ohne Kupplung rollt kein Anhänger vom Hof. Such dir ein Modell aus. Du bestellst die Kupplungen für den Verkaufsstart, und später musst du entscheiden, wie viele es bis zum Schluss noch sein sollen.' },

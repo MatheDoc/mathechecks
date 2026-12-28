@@ -39,7 +39,7 @@
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
   /* Eine neue Lage gilt links und rechts erst, wenn ihre Meldung gelesen ist */
-  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('linie') ? 2 : da(3) ? 1 : 0;
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('linie') ? 2 : da(4) ? 1 : 0;
   function links(s) {
     const f = phase(), { name } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
     const lage = f === 0 ? h('Das Trendblatt', `Der ${name} kommt weltweit in die Läden. Die Trendforscherin hat vorausgesagt, wie sich der Absatz ändert. Mehr als diesen Graphen gibt es noch nicht.`)
@@ -61,7 +61,7 @@
     const c = K.el('bild'), x = fit(c), { s } = K.S, W = c.clientWidth, H = c.clientHeight, f = phase(), h = f ? t => s.g.a(t) : t => s.f.a1(t), xM = f ? s.xM2 : s.xM, name = f ? 'a(t)' : 'a′(t)';
     const A = achsen(x, W, H, { ...spanne(h, xM), name: f ? 'a(t) in Stück pro Monat' : 'a′(t)' }); kurve(x, A, h, xM, F.kurve); ablesen(x, A, W, H, h, name, F.kurve);
   }
-  const meldung = (was, s) => was === 3 ? P.video(s) : was === 'linie' ? P.angebot(s) : null;
+  const meldung = (was, s) => was === 4 ? P.video(s) : was === 'linie' ? P.angebot(s) : null;
 
   /* ---------- Beide Läufe: links wächst die Absatzkurve Monat für Monat, rechts der Anhänger ---------- */
   function verlauf(x, A, h, t, col) {
@@ -114,7 +114,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('ansturm'), logik: P, auswahl: MODELLE, variable: 't',
-    ablauf: [0, 1, 2, schicht, 3, 4, 5, 6, 7, linie],
+    ablauf: [0, 1, 2, 3, schicht, 4, 5, 6, 7, linie],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
       start: { titel: 'Was geht um die Welt?', text: 'Velotec bringt einen neuen Anhänger in alle Länder zugleich. Such dir einen aus. Danach entscheidest du, wann das Werk eine Sonderschicht fährt und wie groß die Linie werden muss.' },

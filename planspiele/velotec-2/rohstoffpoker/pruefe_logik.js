@@ -18,7 +18,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     /* Entscheidung 2: wer die Grenze ungefähr kennt, liegt bei jedem Umschlag richtig */
     ok((s.pU > p2) === (l.umschlag === 'ueber') && (s.w2 > w0) === (l.kunststoff === 'steigt'), wo + ' Fall'); [.97, .985, 1, 1.015, 1.03].forEach(f => { const e = P.werteVertrag(s, f * p2); ok(e.an === e.sollAn && e.stufe !== 'daneben', wo + ' Vertrag'); }); const xr = +s.m.xG.toFixed(2); ok(P.werteVertrag(s, Math.round(N.p(xr))).stufe !== 'daneben' && P.werteVertrag(s, +N.p(xr).toFixed(2)).stufe === 'gut', wo + ' Vertrag gerundet');
     ok(P.werteVertrag(s, l.umschlag === 'ueber' ? Math.max(h.pG, s.voll) : Math.min(h.pG, s.voll)).D * 1 <= 0, wo + ' Falle');
-    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2 && F.filter(q => q.zwei).length === 5, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2 && F.filter(q => q.zwei).length === 4, wo + ' Fragen');
     for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; const st = q.einheit === 'Tsd. €' || q.einheit === '%' ? 1 : 100; ok(isFinite(q.soll) && q.soll > 0 && Kern.stimmt(q, Math.round(q.soll * st) / st), wo + ' gerundet ' + q.id + ' ' + q.soll);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => { textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id); ok(!Kern.stimmt(q, b.wert), `${wo} ${q.id} nimmt „${b.name}“ an`); }); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
     /* mit gerundeten Zwischenwerten weitergerechnet noch richtig */

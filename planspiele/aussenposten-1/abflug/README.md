@@ -5,8 +5,8 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/a
 ## Ablauf
 
 1. Asteroiden wählen (Gaspra, Ida, Vesta). Er bestimmt, wie viele Module es werden.
-2. Die Station wird abgebaut, die Tanks fliegen nur leer mit. Aus Erz, Eis und Silikat entstehen vier Modulsorten: $RE\cdot\vec m=\vec r$ hat die Lösungen $\vec m(t)=\vec m_0+t\cdot\vec d$, $t$ ist die Zahl der Dockmodule. Fünf Fragen, dann **Entscheidung 1**: Welches Bauprogramm leert die Tanks und bringt den höchsten Deckungsbeitrag? Der Lauf ist ein Probelauf im Leitstand, gebaut wird erst danach.
-3. **Ereignis:** Die Kolonie Ceres nimmt die ganze Ladung, stellt aber eine Bedingung. Drei Fragen, dann **Entscheidung 2**: zusagen (vier Zahlen) oder absagen. Lager und $\vec m(t)$ bleiben dieselben.
+2. Die Station wird abgebaut, die Tanks fliegen nur leer mit. Aus Erz, Eis und Silikat entstehen vier Modulsorten: $RE\cdot\vec m=\vec r$ hat die Lösungen $\vec m(t)=\vec m_0+t\cdot\vec d$, $t$ ist die Zahl der Dockmodule. Vier Fragen, dann **Entscheidung 1**: Welches Bauprogramm leert die Tanks und bringt den höchsten Deckungsbeitrag? Der Lauf ist ein Probelauf im Leitstand, gebaut wird erst danach.
+3. **Ereignis:** Die Kolonie Ceres nimmt die ganze Ladung, stellt aber eine Bedingung. Vier Fragen, dann **Entscheidung 2**: zusagen (vier Zahlen) oder absagen. Lager und $\vec m(t)$ bleiben dieselben.
 4. Bilanz.
 
 9 Fälle je Asteroid. Beim Neustart wird der letzte Fall nicht wiederholt.
@@ -16,7 +16,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/a
 | `dock` | `ja` (doppelt so häufig): so viele Dockmodule wie möglich, `nein`: keins, `muss`: so wenige wie möglich, aber ohne wäre eine Menge negativ |
 | `wunsch` | `erfuellbar` (dreimal so häufig), `negativ`: Es wäre eine negative Menge nötig, `bruch`: Es kämen keine ganzen Module heraus |
 
-Die Bedingung ist ein Mengenverhältnis, eine Gesamtzahl oder ein Betrag für die Baukosten, unabhängig vom Fall. Der Händler in Frage 7 stellt eine Bedingung anderer Art, die immer erfüllbar ist.
+Die Bedingung ist ein Mengenverhältnis, eine Gesamtzahl oder ein Betrag für die Baukosten, unabhängig vom Fall. Der Händler in Frage 6 stellt eine Bedingung anderer Art, die immer erfüllbar ist.
 
 ## Wertung
 
@@ -43,4 +43,4 @@ Die Bedingung ist ein Mengenverhältnis, eine Gesamtzahl oder ein Betrag für di
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig nach und liest dabei die Fragen aus dem Text, dazu jede Formel in Rechenwegen und Berichten. Dauert etwa eine halbe Minute.
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/aussenposten-1/abflug`.
 
-Einzelne Stelle: `?seed=5&wahl=ida&dock=muss&wunsch=bruch#schritt=5`. Schritt 0 bis 12: 5 ist das Bauprogramm, 6 der Probelauf, 7 das Ereignis mit der Frage danach, 10 die Zusage, 11 der Abflug, 12 die Bilanz.
+Einzelne Stelle: `?seed=5&wahl=ida&dock=muss&wunsch=bruch#schritt=5`. Schritt 0 bis 12: 4 ist das Bauprogramm, 5 der Probelauf, 6 das Ereignis mit der Frage danach, 10 die Zusage, 11 der Abflug, 12 die Bilanz.

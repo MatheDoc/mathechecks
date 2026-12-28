@@ -7,9 +7,9 @@ Check: Marktgleichgewicht, Vertiefung 6 (Parameter bestimmen und ihren Einfluss 
 ## Ablauf
 
 1. Helm wählen (Stadthelm, Kinderhelm, Rennradhelm).
-2. **Markt heute.** $w$ ist der Preis des Kunststoffs für einen Helm und steckt im Angebot. Drei Fragen: Angebotspreis zu einer Menge (klein), Gleichgewichtsmenge (groß), Gleichgewichtspreis (klein).
+2. **Markt heute.** $w$ ist der Preis des Kunststoffs für einen Helm und steckt im Angebot. Vier Fragen: Angebotspreis zu einer Menge (klein), Gleichgewichtsmenge (groß), Gleichgewichtspreis (klein), ab welchem $w$ es keinen Markt mehr gibt (klein).
 3. Die Ministerin verspricht eine Prämie, wenn genug Helme verkauft werden. Der Zulieferer macht den Kunststoff gegen Geld billiger. **Entscheidung 1:** Wie viel soll er kosten, oder reicht der heutige Preis?
-4. Ein Jahr später, wieder mit dem Preis vom Anfang. Fünf Fragen: ab welchem $w$ es keinen Markt mehr gibt (klein), $w$ zu einem vorgegebenen Marktpreis (groß), Rückgang der Menge, Umsatz und welcher Anteil des Aufschlags beim Helmpreis ankommt (klein).
+4. Ein Jahr später, wieder mit dem Preis vom Anfang. Vier Fragen: $w$ zu einem vorgegebenen Marktpreis (groß), Rückgang der Menge, Umsatz und welcher Anteil des Aufschlags beim Helmpreis ankommt (klein).
 5. Der Einkäufer nennt den neuen Kunststoffpreis, die Großkundin hat einen Jahresvertrag im Umschlag. **Entscheidung 2, ohne Hilfe:** Welchen Mindestpreis nennst du? Richtig ist der neue Marktpreis, denn zu dem gehen die Helme auch ohne Vertrag weg.
 6. Bilanz.
 

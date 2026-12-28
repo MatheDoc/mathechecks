@@ -38,7 +38,7 @@
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
   /* Eine neue Lage gilt links und rechts erst, wenn ihre Meldung gelesen ist: 0 Markt heute, 1 dazu die neue Saison, 2 ein Jahr später mit Termen, 3 Preisdeckel */
-  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('import') ? 3 : da(3) ? 2 : da('katalog') ? 1 : 0;
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('import') ? 3 : da(4) ? 2 : da('katalog') ? 1 : 0;
   function links(s) {
     const f = phase(), { name, mz } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
     const lage = f === 0 ? h('Der Markt heute', `Viele Hersteller bieten ${mz} an, Velotec ist der größte. Das Diagramm zeigt, wie viele Helme die Leute zu welchem Preis kaufen und die Hersteller anbieten.`)
@@ -61,7 +61,7 @@
     kurve(x, A, q.A, F.angebot); kurve(x, A, q.N, F.nachfrage); if (f === 1) kurve(x, A, s.n.N, F.akzent, [8, 5]); if (f === 3) linie(x, A, s.D, 0, s.xM2, F.akzent, 2, [8, 5]);
     ablesen(x, A, [['Nachfrage' + (f === 1 ? ' heute' : ''), q.N, F.nachfrage], ...(f === 1 ? [['neue Saison', s.n.N, F.akzent]] : []), ['Angebot', q.A, F.angebot]]);
   }
-  const meldung = (was, s) => was === 'katalog' ? P.saison(s) : was === 3 ? P.jahr(s) : was === 'import' ? P.deckel(s) : null;
+  const meldung = (was, s) => was === 'katalog' ? P.saison(s) : was === 4 ? P.jahr(s) : was === 'import' ? P.deckel(s) : null;
 
   /* ---------- Läufe: Auf der Höhe des Preises füllt sich das Regal, Helm für Helm ---------- */
   const FARBE = { gut: F.gain, brauchbar: F.akzent, daneben: F.loss };
@@ -104,7 +104,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('preisfrage'), logik: P, auswahl: MODELLE,
-    ablauf: [0, 1, 2, katalog, 3, 4, 5, 6, 7, einfuhr],
+    ablauf: [0, 1, 2, 3, katalog, 4, 5, 6, 7, einfuhr],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
       start: { titel: 'Welcher Helm kommt in den Katalog?', text: 'Velotec verkauft jetzt auch Helme, und die halbe Branche schaut auf deinen Preis. Such dir einen Helm aus. Du setzt seinen Katalogpreis, und später redet auch noch die Politik mit.' },

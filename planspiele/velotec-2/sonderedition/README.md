@@ -7,9 +7,9 @@ Checks: Marktgleichgewicht, Vertiefung 3 (Renten graphisch abschätzen), 4 (Rent
 ## Ablauf
 
 1. Helm wählen (Stadthelm, Kinderhelm, Rennradhelm).
-2. **Markt heute, mit Termen und Stammfunktionen.** Drei kleine Fragen: höchster Preis zu einer Menge, Produzentenrente als Dreieck schätzen, Zahlungsbereitschaft bis zu einer Menge.
+2. **Markt heute, mit Termen und Stammfunktionen.** Vier kleine Fragen: höchster Preis zu einer Menge, Höchstpreis, Produzentenrente als Dreieck schätzen, Zahlungsbereitschaft bis zu einer Menge.
 3. Der Händlerverband will alle Helme zum Marktpreis kaufen und dazu eine Pauschale zahlen. **Entscheidung 1:** Wie hoch? Er springt ab, sobald sie über seiner Ersparnis liegt (Konsumentenrente).
-4. Ein Jahr später, neue Terme. Zwei große Fragen (Gleichgewichtspreis, Produzentenrente) und drei kleine (Menge zu einem höheren Preis, was dieser Aufschlag bringt, Höchstpreis).
+4. Ein Jahr später, neue Terme. Zwei große Fragen (Gleichgewichtspreis, Produzentenrente) und zwei kleine (Menge zu einem höheren Preis, was dieser Aufschlag bringt).
 5. Die Trendforscherin schlägt eine vergoldete Edition vor, mit einmaligen Kosten. **Entscheidung 2, ohne Hilfe:** Zu welchem Preis, oder gar nicht (0)?
 6. Bilanz.
 

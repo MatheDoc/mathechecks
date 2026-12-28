@@ -5,8 +5,8 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/a
 ## Ablauf
 
 1. Station wählen, die den Auftrag gibt (Farside, Tycho, Kepler; wie in „Zwei Funksprüche“).
-2. Auftrag: Wohnmodule zum festen Preis, Labormodule zu einem noch offenen Preis, nur zusammen. Fünf Fragen, dann **Entscheidung 1**: Mindestpreis je Labormodul nennen, danach öffnet sich der Umschlag. Liegt das Angebot nicht unter dem Mindestpreis, gilt das Angebot.
-3. **Ereignis:** Die Fracht je Tonne wird teurer oder billiger, dieselbe Station bestellt neu. Der neue Auftrag kommt immer, unabhängig vom Ausgang des ersten. Zwei Fragen, dann das Angebot von Station Aurora, noch eine Frage, dann **Entscheidung 2**: Wie viele Träger, Zellen und Paneele werden zugekauft?
+2. Auftrag: Wohnmodule zum festen Preis, Labormodule zu einem noch offenen Preis, nur zusammen. Vier Fragen, dann **Entscheidung 1**: Mindestpreis je Labormodul nennen, danach öffnet sich der Umschlag. Liegt das Angebot nicht unter dem Mindestpreis, gilt das Angebot.
+3. **Ereignis:** Die Fracht je Tonne wird teurer oder billiger, dieselbe Station bestellt neu. Der neue Auftrag kommt immer, unabhängig vom Ausgang des ersten. Drei Fragen, dann das Angebot von Station Aurora, noch eine Frage, dann **Entscheidung 2**: Wie viele Träger, Zellen und Paneele werden zugekauft?
 4. Bilanz.
 
 16 Fälle je Station. Beim Neustart wird der letzte Fall nicht wiederholt.
@@ -45,4 +45,4 @@ Beim Zukauf lohnen sich null bis drei Sorten.
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig nach, dazu die Gleichungen in den Rechenwegen.
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/aussenposten-1/tonne`.
 
-Einzelne Stelle: `?seed=7&wahl=tycho&wohn=minus&halle=auftrag&umschlag=ueber&fracht=teurer#schritt=5`. Schritt 0 bis 12: 5 ist der Mindestpreis, 6 der erste Lauf, 7 das Ereignis mit der Frage danach, 9 das Angebot von Aurora, 10 der Zukauf, 11 der zweite Lauf, 12 die Bilanz.
+Einzelne Stelle: `?seed=7&wahl=tycho&wohn=minus&halle=auftrag&umschlag=ueber&fracht=teurer#schritt=5`. Schritt 0 bis 12: 4 ist der Mindestpreis, 5 der erste Lauf, 6 das Ereignis mit der Frage danach, 9 das Angebot von Aurora, 10 der Zukauf, 11 der zweite Lauf, 12 die Bilanz.

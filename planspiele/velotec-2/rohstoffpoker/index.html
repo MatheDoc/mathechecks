@@ -38,7 +38,7 @@
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
   /* Eine neue Lage gilt erst, wenn ihre Meldung gelesen ist: 0 heute, 1 Prämie, 2 ein Jahr später, 3 neuer Kunststoffpreis */
-  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('vertrag') ? 3 : da(3) ? 2 : da('einkauf') ? 1 : 0, wJetzt = s => phase() === 3 ? s.w2 : s.w0;
+  const da = was => K.ab(was) && (K.schritt.was !== was || K.S.gelesen.includes(was)), phase = () => da('vertrag') ? 3 : da(4) ? 2 : da('einkauf') ? 1 : 0, wJetzt = s => phase() === 3 ? s.w2 : s.w0;
   function links(s) {
     const f = phase(), { mz } = s.modell, h = (t, x) => `<h2>${t}</h2><p style="margin-top:7px">${x}</p>`, H = t => `<b class="hell">${t}</b>`;
     const lage = f === 0 ? h('Kunststoff macht den Preis', `Alle Hersteller brauchen für ${mz} denselben Kunststoff. Sein Preis steckt im Angebot.`)
@@ -57,7 +57,7 @@
     const c = K.el('bild'), x = fit(c), { s } = K.S, A = achsen(x, c.clientWidth, c.clientHeight, { xM: s.xM, hi: s.hi, ny: 5 });
     s.schar.forEach(w => kurve(x, A, s.angebot(w), F.schar, [6, 5])); kurve(x, A, s.h.A, F.angebot); kurve(x, A, s.N, F.nachfrage); ablesen(x, A, [['Nachfrage', s.N, F.nachfrage], ['Angebot', s.h.A, F.angebot]]);
   }
-  const meldung = (was, s) => was === 'einkauf' ? P.praemie(s) : was === 3 ? P.boerse(s) : was === 'vertrag' ? P.ansage(s) : null;
+  const meldung = (was, s) => was === 'einkauf' ? P.praemie(s) : was === 4 ? P.boerse(s) : was === 'vertrag' ? P.ansage(s) : null;
 
   /* ---------- Läufe ---------- */
   const FARBE = { gut: F.gain, brauchbar: F.akzent, daneben: F.loss }, weich = v => v * v * (3 - 2 * v);
@@ -107,7 +107,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('rohstoffpoker'), logik: P, auswahl: MODELLE,
-    ablauf: [0, 1, 2, einkauf, 3, 4, 5, 6, 7, vertrag],
+    ablauf: [0, 1, 2, 3, einkauf, 4, 5, 6, 7, vertrag],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
       start: { titel: 'Mit welchem Helm pokerst du?', text: 'Jeder Helm braucht Kunststoff, und dessen Preis spielt verrückt. Such dir einen Helm aus und finde heraus, was das für den ganzen Markt bedeutet.' },

@@ -7,9 +7,9 @@ Checks: Marktgleichgewicht, Grundlagen 3 (Überschuss berechnen); Vertiefung 1 u
 ## Ablauf
 
 1. Helm wählen (Stadthelm, Kinderhelm, Rennradhelm).
-2. **Markt heute, nur Graphen.** Drei kleine Fragen: Höchstpreis oder Mindestangebotspreis, Sättigungsmenge, Überschuss zu einem festen Preis.
+2. **Markt heute, nur Graphen.** Vier kleine Fragen: Höchstpreis, Mindestangebotspreis, Sättigungsmenge, Überschuss zu einem festen Preis.
 3. Die Marktforscherin zeichnet die Nachfrage der neuen Saison ein, das Angebot bleibt. **Entscheidung 1:** Welcher Preis kommt in den Katalog?
-4. Ein Jahr später: neuer Markt mit Termen. Drei kleine Fragen (Höchst- oder Mindestangebotspreis, Preis zu einer Menge, Umsatz im Gleichgewicht) und zwei große (Gleichgewichtspreis, Angebotsüberschuss).
+4. Ein Jahr später: neuer Markt mit Termen. Zwei kleine Fragen (Preis zu einer Menge, Umsatz im Gleichgewicht) und zwei große (Gleichgewichtspreis, Angebotsüberschuss).
 5. Die Ministerin deckelt den Preis. **Entscheidung 2, ohne Hilfe:** Wie viele Helme importieren?
 6. Bilanz.
 

@@ -21,7 +21,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     let b1 = 0, d1 = 1e9; for (let p = 1; p <= Math.ceil(s.n.N.p(0)); p++) { const d = Math.abs(P.werteKatalog(s, p).luecke); if (p > s.n.A.p(0) && d < d1) { d1 = d; b1 = p; } } ok(P.werteKatalog(s, b1).stufe === 'gut' && P.werteKatalog(s, Math.round(s.n.pG)).stufe === 'gut', wo + ' Katalog');
     /* Entscheidung 2 gegen Durchprobieren */
     let b2 = 0, G = -1e9; for (let v = 0; v <= 1.3 * s.m.xS; v += .05) { const g = P.werteImport(s, v).G; if (g > G + 1e-9) { G = g; b2 = v; } } ok(Math.abs(b2 - s.fehlt) < .06, `${wo} Import ${s.fehlt} statt ${b2}`); ok(P.werteImport(s, Math.round(s.fehlt * 100) / 100).stufe === 'gut', wo + ' Stufe');
-    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2 && F.filter(q => q.zwei).length === 5, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2 && F.filter(q => q.zwei).length === 4, wo + ' Fragen');
     for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; const st = q.zwei ? 100 : 1; ok(isFinite(q.soll) && q.soll > 0 && Kern.stimmt(q, Math.round(q.soll * st) / st), wo + ' gerundet ' + q.id + ' ' + q.soll);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => { textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id); }); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
     /* mit der gerundeten Menge weitergerechnet noch richtig */

@@ -35,9 +35,9 @@
 
   /* ================= Links Lage, rechts Baupläne und Rechner ================= */
   /* Angaben über einzelne Bauteile und Module gelten auch beim zweiten Funkspruch weiter */
-  const BLEIBT = ['ersatz', 'probe', 'gewicht', 'spalte', 'steckt', 'mehr', 'masse'];
+  const BLEIBT = ['ersatz', 'probe', 'gewicht', 'spalte'];
   function links(s) {
-    const z = K.ab(5), nach = K.ab(7), O = s.st.kurz, K2 = s.st.zwei.kurz, v = nach ? s.v1 : s.v0, T = nach ? s.T1 : s.T0;
+    const z = K.ab(4), nach = K.ab(7), O = s.st.kurz, K2 = s.st.zwei.kurz, v = nach ? s.v1 : s.v0, T = nach ? s.T1 : s.T0;
     const lage = !z ? `<h2>Auftrag aus ${O}</h2><p style="margin-top:5px"><b class="hell">${module(s.m)}</b>. Gebaut wird mit dem, was im Lager liegt. Was fehlt, kommt mit der Kapsel von der Erde.</p>`
       : nach && s.leck >= 0 ? `<h2>Einschlag im ${ROH[s.leck].lager}</h2><p style="margin-top:5px">Ein Teil ist weg. ${K2} will weiter so viele vollständige Pakete wie möglich.</p>`
       : nach ? `<h2>${K2} plant um</h2><p style="margin-top:5px">Ein Paket besteht jetzt aus <b class="hell">${moduleD(v)}</b>. Am Lager ändert sich nichts.</p>`
@@ -56,7 +56,7 @@
   /* Funkspruch und Alarm, danach steht der Inhalt links */
   function meldung(was, s) {
     return was === 0 ? ['funk', `${s.st.name} funkt: „Wir brauchen ${module(s.m)}.“<br>Das ist ab jetzt unser Auftrag. Die Crew hat gleich ein paar Fragen dazu.`]
-      : was === 5 ? ['funk', `Der nächste Funkspruch, diesmal von ${s.st.zwei.name}: „Wir nehmen Module nur im Paket. Ein Paket besteht aus ${moduleD(s.v0)}. Schickt so viele vollständige Pakete, wie ihr könnt!“`]
+      : was === 4 ? ['funk', `Der nächste Funkspruch, diesmal von ${s.st.zwei.name}: „Wir nehmen Module nur im Paket. Ein Paket besteht aus ${moduleD(s.v0)}. Schickt so viele vollständige Pakete, wie ihr könnt!“`]
       : was !== 7 ? null : s.leck >= 0 ? ['chefin', `Alarm! Ein Meteorit hat das ${ROH[s.leck].lager} getroffen. Statt ${t(s.T0[s.leck])} sind nur noch ${t(s.T1[s.leck])} da.`] : ['funk', `${s.st.zwei.kurz} funkt noch einmal: „Wir haben umgeplant. Ein Paket soll jetzt aus ${moduleD(s.v1)} bestehen.“`];
   }
 
@@ -128,9 +128,9 @@
 
   K.starte({
     spiel: SPIEL.kapitel('funksprueche'), logik: P, auswahl: STATIONEN,
-    ablauf: [0, 1, 2, 3, 4, bestellung, 5, 6, 7, zusage],
+    ablauf: [0, 1, 2, 3, bestellung, 4, 5, 6, 7, zusage],
     texte: {
-      teil: () => K.ab(5) ? 'der zweite' : 'der erste',
+      teil: () => K.ab(4) ? 'der zweite' : 'der erste',
       start: { titel: 'Wer funkt zuerst?', text: 'Du leitest die Mondwerft. Aus Erz, Eis und Silikat werden Bauteile, aus den Bauteilen Module. Such dir aus, welche Station den ersten Auftrag schickt. Danach kommt deine Crew mit Fragen, und du entscheidest.' },
       tipp: { von: 'Aus dem Leitstand', knopf: 'Im Leitstand nachfragen' }, kauf: { wer: 'Ingenieurin' },
     },

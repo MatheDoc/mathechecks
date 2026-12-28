@@ -32,7 +32,7 @@
 'use strict';
 (() => {
   const K = Kapitel, P = Abflug, { zahl, ganz, GROSS } = Kern, { sum } = Matrizen, { ROH, MODULE4: MOD, t, cr } = Posten, { ASTEROIDEN, programm, verlangt } = P, { set, anteil } = K, { FARBEN, LEUTE, modul, frachter, sterne, fels, bergung, asteroid } = PostenBilder;
-  const F = { ...K.farben(), ...FARBEN }, zwei = () => K.ab(5), SORTE = [F.wohn, F.labor, F.solar, F.dock], KURZ = MOD.map(x => x.k);
+  const F = { ...K.farben(), ...FARBEN }, zwei = () => K.ab(4), SORTE = [F.wohn, F.labor, F.solar, F.dock], KURZ = MOD.map(x => x.k);
   /* r: Tanks als Spalte, d und k: Deckungsbeitrag und Baukosten je Stück als Zeile */
   const W = PostenWerkzeug({ matrizen: () => { const s = K.S.s; return { RE: s.RE, r: s.r.map(x => [x]), d: [s.g], k: [s.k] }; }, ops: ['mal', 'lgs'], eigene: ['v4'], brueche: true });
   const weich = (u, a, b) => { const w = anteil(u, a, b); return w * w * (3 - 2 * w); };
@@ -51,7 +51,7 @@
     MOD.forEach((m, j) => { const X = B * (j + .5) / 4; modul(x, X, 28, 38, j); x.fillStyle = F.text; x.fillText(m.e, X, 65); });
   }
   const meldung = (was, s) => was === 0 ? ['chefin', 'Das war’s, unsere Station wird abgebaut. Der Frachter nimmt alles mit, aber die drei Tanks nur <b>leer</b>.<br>Also verbauen wir den Rest an Erz, Eis und Silikat restlos zu Modulen. Dafür gibt es viele Möglichkeiten. Hilf uns, die beste zu finden.']
-    : was === 5 ? ['funk', `Die Kolonie Ceres will uns die ganze Ladung abnehmen, aber sie stellt eine Bedingung:<br><b>${verlangt(s.bed)[0].toUpperCase() + verlangt(s.bed).slice(1)}</b>.${s.bed.art === 'kosten' ? '<br>So viel erstattet sie, keinen Credit mehr und keinen weniger.' : ''}<br>Die Tanks müssen trotzdem leer werden.`] : null;
+    : was === 4 ? ['funk', `Die Kolonie Ceres will uns die ganze Ladung abnehmen, aber sie stellt eine Bedingung:<br><b>${verlangt(s.bed)[0].toUpperCase() + verlangt(s.bed).slice(1)}</b>.${s.bed.art === 'kosten' ? '<br>So viel erstattet sie, keinen Credit mehr und keinen weniger.' : ''}<br>Die Tanks müssen trotzdem leer werden.`] : null;
 
   /* ================= Bild beider Läufe: Tanks leeren sich, Module entstehen, der Frachter wartet ================= */
   /* v: Programm, u: Fortschritt, flug: 0 am Boden bis 1 weg. Geht ein Rohstoff aus, bleibt der Bau stehen. */
@@ -95,7 +95,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('abflug'), logik: P, auswahl: ASTEROIDEN,
-    ablauf: [0, 1, 2, 3, 4, bauen, 5, 6, 7, zusagen],
+    ablauf: [0, 1, 2, 3, bauen, 4, 5, 6, 7, zusagen],
     texte: {
       teil: s => `Station auf ${s.st.kurz}`,
       start: { titel: 'Welche Station wird abgebaut?', text: 'Der letzte Frachter steht bereit, und die Tanks sind noch nicht leer. Such dir einen Asteroiden aus. Danach kommt deine Crew ein letztes Mal mit Fragen, und du entscheidest.' },

@@ -43,7 +43,7 @@ for datei in sys.argv[1:]:
         gleich(wo + ' fehlt', s['fehlt'], fehlt, 1e-5)
         gleich(wo + ' Preis', s['P'], min(s['D'], pG))
         soll = {'oben': lambda: N0(0), 'unten': lambda: A0(0), 'satt': lambda: menge(N0, 0), 'fehlen': lambda: menge(N0, s['P0']) - menge(A0, s['P0']), 'liegen': lambda: menge(A0, s['P0']) - menge(N0, s['P0']),
-                'hoechst': lambda: N(0), 'mindest': lambda: A(0), 'bereit': lambda: N(s['x0']), 'gleich': lambda: pG, 'umsatz': lambda: xG * pG, 'rest': lambda: menge(A, s['P1']) - menge(N, s['P1'])}
+                'bereit': lambda: N(s['x0']), 'gleich': lambda: pG, 'umsatz': lambda: xG * pG, 'rest': lambda: menge(A, s['P1']) - menge(N, s['P1'])}
         for k, v in s['fragen']:
             gleich(f'{wo} {k}', v, soll[k](), 1e-5)
 print(zahl, 'Werte nachgerechnet,', len(fehler), 'Abweichungen')

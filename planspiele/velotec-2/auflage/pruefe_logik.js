@@ -21,7 +21,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     let best = 0, S = 1e99; for (let v = 0; v <= Math.ceil(s.n2 * 1.3); v++) { const w = P.werteAuflage(s, v).schaden; if (w < S - 1e-9) { S = w; best = v; } } ok(best === s.best && S === 0, `${wo} Auflage ${s.best} statt ${best}`); ok(P.werteAuflage(s, s.best).stufe === 'gut', wo + ' Stufe');
     /* mit auf zwei Stellen gerundetem Marktaustritt und abgelesenem Ende noch richtig */
     if (l.schluss === 'markt') [2, 1].forEach(k => ok(P.werteAuflage(s, Math.ceil(P.summe(f, tA, +f.tN.toFixed(k))) - s.R).stufe === 'gut', wo + ' Ende gerundet'));
-    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2 && F.filter(q => q.zwei).length === 5, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2 && F.filter(q => q.zwei).length === 4, wo + ' Fragen');
     for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; const st = q.einheit === 'Monate' ? 10 : 1; ok(isFinite(q.soll) && Kern.stimmt(q, Math.round(q.soll * st) / st), wo + ' gerundet ' + q.id + ' ' + q.soll);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id)); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
     [P.terme, P.abschied].forEach(h => textOk(h(s)[1], wo)); textOk(P.bisWann(s), wo); textOk([f.tex(0), f.S.tex(0)], wo + ' Terme');
@@ -33,7 +33,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     /* Punkte ohne Verständnis */
     const w1 = v => pkt[P.werteLiefer(s, v).stufe], w2 = v => pkt[P.werteAuflage(s, Math.max(0, Math.ceil(v))).stufe]; plus('E1 halbe Spitze mal Dauer', w1(f.spitze * L / 2)); plus('E1 Mitte mal Dauer', w1(f.a((s.t1 + s.t2) / 2) * L)); plus('E1 Anfang und Ende gemittelt', w1((f.a(s.t1) + f.a(s.t2)) / 2 * L)); plus('E1 letzte Frage', w1((s.q0 - s.p0) * s.m0));
     plus('E2 nichts', w2(0)); plus('E2 Vorrat vergessen', w2(s.bed2)); plus('E2 immer bis zum Ende', w2(s.voll - s.R)); plus('E2 Dreieck', w2(f.a(tA) * (tE - tA) / 2 - s.R)); plus('E2 Trapez', w2((f.a(tA) + f.a(tE)) * (tE - tA) / 2 - s.R));
-    roh.push({ key: m.key, ...l, ende: s.ende, ...Object.fromEntries(['u', 'v', 'w', 'c', 'tH', 'tN'].map(k => [k, f[k]])), S: f.S.k0, ...Object.fromEntries(['t0', 'p0', 'q0', 'm0', 'unten', 'sy', 'sx', 'S', 'n', 'p', 'q', 't1', 't2', 'n1', 'tA', 'tE', 'R', 'n2', 'best', 'preis', 'gewinn'].map(k => [k === 'S' ? 'Sw' : k, s[k]])), e1: F[3].id === 'beginn' ? 0 : s.t0, fragen: F.map(q => [q.id, q.soll]) });
+    roh.push({ key: m.key, ...l, ende: s.ende, ...Object.fromEntries(['u', 'v', 'w', 'c', 'tH', 'tN'].map(k => [k, f[k]])), S: f.S.k0, ...Object.fromEntries(['t0', 'p0', 'q0', 'm0', 'unten', 'sy', 'sx', 'S', 'n', 'p', 'q', 't1', 't2', 'n1', 'tA', 'tE', 'R', 'n2', 'best', 'preis', 'gewinn'].map(k => [k === 'S' ? 'Sw' : k, s[k]])), e1: F[4].id === 'beginn' ? 0 : s.t0, fragen: F.map(q => [q.id, q.soll]) });
   }
   ok(seen.size > .97 * JE, [m.key, l.lieferung, l.schluss, 'zu wenig Abwechslung', seen.size].join(' '));
   console.log(`${m.key} ${l.lieferung} ${l.schluss}, ${Math.round((performance.now() - t0) / JE)} ms je Partie, Ende ${JSON.stringify(enden)}\n   ` + Object.entries(sp).map(([k, v]) => `${k} ${v.map(x => +x.toFixed(1)).join('–')}`).join(', ') + '\n   ' + Object.entries(summe).map(([k, v]) => `${k} ${Math.round(v / JE)}`).join(', '));

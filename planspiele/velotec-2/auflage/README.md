@@ -7,9 +7,9 @@ Checks: Produktlebenszyklus 4 und 5 (Gesamtabsatz als Fläche schätzen, Kennzah
 ## Ablauf
 
 1. Anhänger wählen (Falter, Pinguin, Sonnenkönig). Jeder braucht eine Kupplung von einem einzigen Zulieferer.
-2. Bekannt ist nur der Graph von $a$. Drei kleine Fragen: Absatz ablesen, Wert eines Kästchens, Rechteck als Unter- oder Obergrenze.
+2. Bekannt ist nur der Graph von $a$. Vier kleine Fragen: Absatz ablesen, Zeitpunkt im Rückgang ablesen, Wert eines Kästchens, Rechteck als Unter- oder Obergrenze.
 3. **Entscheidung 1:** Wie viele Kupplungen für einen Zeitraum bestellen? Geschätzt am Diagramm.
-4. Das Controlling liefert den Term von $a$ und eine Stammfunktion $A$. Drei kleine Fragen (einsetzen, Zeitpunkt im Rückgang ablesen, Kosten der Kupplungen) und zwei große (Gesamtabsatz, durchschnittlicher Absatz).
+4. Das Controlling liefert den Term von $a$ und eine Stammfunktion $A$. Zwei kleine Fragen (einsetzen, Kosten der Kupplungen) und zwei große (Gesamtabsatz, durchschnittlicher Absatz).
 5. Der Zulieferer geht in Rente. **Entscheidung 2, ohne Hilfe:** Wie viele Kupplungen als letzte Auflage?
 6. Bilanz.
 

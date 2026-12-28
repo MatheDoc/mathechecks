@@ -56,7 +56,7 @@ const Auflage = (() => {
       const R = rund(schluss === 'reicht' ? zw(1.03, ende === 'neu' ? Math.min(1.3, .97 * voll / bed2) : 1.3) * n2 : zw(.12, .5) * n2); if (schluss === 'reicht' ? R < n2 + 1 || ende === 'neu' && R > .98 * voll : R < .08 * n2 || R > .6 * n2) continue;
       const preis = z.aus(...modell.preis), gewinn = z.aus(...modell.gewinn), best = Math.max(0, n2 - R);
       const s = { modell, lieferung, schluss, seed, f, sx, sy, xM, t1, t2, bed1, n1, ende, tA, tE, bed2, voll, n2, R, preis, gewinn, best };
-      /* Fragen: Ablesen, Rechteck unter oder über dem Graphen, Zeitpunkt im Rückgang, Gesamtabsatz, Durchschnitt */
+      /* Fragen: Ablesen, Zeitpunkt im Rückgang, Rechteck unter oder über dem Graphen, Gesamtabsatz, Durchschnitt */
       const t0 = z.aus(1, Math.floor(tN - 3)), unten = z.einer([true, false]), p0 = unten ? z.aus(1, 4) : 0, q0 = unten ? p0 + z.aus(3, 6) : z.aus(2, Math.floor(tH)), rand = unten ? Math.min(f.a(p0), f.a(q0)) : f.a(q0), m0 = (unten ? Math.floor : Math.ceil)(rand / sy) * sy;
       if (Math.abs(rand - m0) < .12 * sy || m0 < 2 * sy || q0 > tN - 2 || p0 === t1 && q0 === t2) continue;
       const S = rund(zw(.25, .75) * hoch), n = z.aus(3, tA), p = z.aus(1, 4), q = p + z.aus(4, 7); if (n === t2 || q > tA || p === t1 && q === t2 || p === p0 && q === q0 || t0 === n) continue;
@@ -75,19 +75,21 @@ const Auflage = (() => {
   }
   const partie = (key, seed, wunsch, letzte) => { const v = Kern.fall(FAELLE, seed, wunsch, letzte); return ziehe(key, v.lieferung, v.schluss, seed); };
 
-  /* ---------- Acht Fragen: drei zum Graphen von a, fünf zu den Termen (zwei: true) ---------- */
+  /* ---------- Acht Fragen: vier zum Graphen von a, vier zu den Termen (zwei: true) ---------- */
   function fragen(s) {
     const { f, sx, sy, t0, unten, p0, q0, m0, S, tS, n, p, q, g1, g2, modell: { name, mz, st }, preis } = s, F = [], klein = st < 3, dauer = q0 - p0;
     const X = (wert, na) => ({ wert, name: na, art: 'x' }), T = (wert, na) => ({ wert, name: na, art: 't' });
-    const bek = [X(f.a(0), 'der Absatz beim Verkaufsstart'), X(f.spitze, 'der höchste Absatz'), X(sy, 'nur die Höhe eines Kästchens'), X(m0, 'der Absatz in einem einzigen Monat')];
-    const bek2 = [T(f.tH, 'der Zeitpunkt des höchsten Absatzes'), T(f.tN, 'der Zeitpunkt, zu dem niemand mehr kauft'), X(f.a(n), 'der Absatz pro Monat zu diesem Zeitpunkt, nicht die Summe'), X(f.S.a(n), 'nur der Wert der Stammfunktion an der oberen Grenze'), X(f.S.a(0), 'der Wert der Stammfunktion bei $t=0$'), X(f.w, 'der Absatz beim Verkaufsstart'),
+    const bek = [T(f.tH, 'der Zeitpunkt des höchsten Absatzes'), T(f.tN, 'der Zeitpunkt, zu dem niemand mehr kauft'), X(f.a(0), 'der Absatz beim Verkaufsstart'), X(f.spitze, 'der höchste Absatz'), X(sy, 'nur die Höhe eines Kästchens'), X(m0, 'der Absatz in einem einzigen Monat')];
+    const bek2 = [X(f.a(n), 'der Absatz pro Monat zu diesem Zeitpunkt, nicht die Summe'), X(f.S.a(n), 'nur der Wert der Stammfunktion an der oberen Grenze'), X(f.S.a(0), 'der Wert der Stammfunktion bei $t=0$'), X(f.w, 'der Absatz beim Verkaufsstart'),
       X(g1, 'die Zahl der verkauften Anhänger aus einer anderen Frage'), X(g2, 'der Gesamtabsatz in diesem Zeitraum'), X(g2 / q, 'der Gesamtabsatz, geteilt durch die falsche Zahl an Monaten'), X((f.a(p) + f.a(q)) / 2, 'nur der Mittelwert aus Anfang und Ende'), X(f.a(p), 'der Absatz am Anfang des Zeitraums'), X(f.a(q), 'der Absatz am Ende des Zeitraums')];
-    const neu = (id, einheit, o) => { const zwei = F.length > 2; F.push({ id, zwei, wert: KLEIN, einheit, bekannt: (zwei ? bek2 : bek).filter(b => b.art === (einheit === 'Monate' ? 't' : 'x')), ...o }); };
+    const neu = (id, einheit, o) => { const zwei = F.length > 3; F.push({ id, zwei, wert: KLEIN, einheit, bekannt: (zwei ? bek2 : bek).filter(b => b.art === (einheit === 'Monate' ? 't' : 'x')), ...o }); };
     const wo = (t, g = f) => tz(g.a(t), klein ? 2 : 1), minus = t => (f.S.a(t) < 0 ? `(${wo(t, f.S)})` : wo(t, f.S)), gerundet = 'Auf ganze Stück gerundet genügt.', grob = Math.round(f.a(t0) / (sy / 10)) * sy / 10;
 
     /* ----- Teil 1 ----- */
     neu('ablesen', 'Stück pro Monat', { wer: 'vertrieb', soll: f.a(t0), tol: .06 * f.spitze, hinweis: 'So genau, wie es das Diagramm zulässt.', frage: `Nur damit ich das Diagramm richtig lese: Wie viele ${mz} pro Monat verkaufen wir ${nach(t0)}?`,
       tipp: 'Sie fragt nach dem Absatz zu diesem Zeitpunkt. Lies die Höhe des Graphen ab.', weg: `Am Graphen liest man $a(${t0})\\approx ${tz(grob)}$ ab.`, merke: `${gross(nach(t0))}: etwa ${je(grob)}` });
+    neu('schicht', 'Monate', { wer: 'werk', soll: tS, tol: .4, hinweis: 'Ablesen genügt, eine Nachkommastelle reicht.', frage: `Unter ${je(S)} lohnt sich die zweite Schicht nicht mehr. Zu welchem Zeitpunkt nach der Spitze sinkt der Absatz auf diesen Wert?`,
+      tipp: 'Der Absatz ist vorgegeben, also ein $y$-Wert. Such ihn im Diagramm auf dem fallenden Teil.', weg: `Der Graph von $a$ hat die Höhe $${tz(S)}$ nach dem Hochpunkt bei $t\\approx ${tz(tS, 1)}$.`, merke: `Nur noch ${je(S)} ${nach(tS)}` });
     neu('kaestchen', 'Stück', { wer: 'controller', soll: sx * sy, tol: 0, frage: 'Ich zähle bei solchen Bildern gern Kästchen. Wie viele verkaufte Anhänger stecken in einem einzigen Kästchen des Gitters?',
       tipp: 'Er fragt nach dem Absatz, den ein Kästchen darstellt. Wie viele Monate ist es breit, wie viele Stück pro Monat ist es hoch?', weg: `Breite mal Höhe: $${sx}\\cdot ${tz(sy)}=${tz(sx * sy)}$. Das sind Monate mal Stück pro Monat, also Stück.`, merke: `Ein Kästchen: ${N(sx * sy)} Stück` });
     neu(unten ? 'mindestens' : 'hoechstens', 'Stück', { wer: 'logistik', soll: dauer * m0, tol: 0, frage: `${gross(raum(p0, q0))} liegt der Absatz laut Diagramm immer ${unten ? 'über' : 'unter'} ${je(m0)}. Wie viele Anhänger muss ich dann ${unten ? 'auf jeden Fall' : 'höchstens'} verladen?`,
@@ -97,8 +99,6 @@ const Auflage = (() => {
     const e1 = s.wahl ? t0 : 0, terme = `(${Velotec.poly([[f.u, `\\cdot ${e1}^2`], [f.v, `\\cdot ${e1}`], [f.w, '']])})\\cdot e^{-${tz(f.c)}\\cdot ${e1}}`;
     neu(e1 ? 'einsetzen' : 'beginn', 'Stück pro Monat', { wer: 'controller', soll: f.a(e1), tol: klein ? .6 : 1, hinweis: gerundet, frage: e1 ? `Endlich Terme! Zum Warmwerden: Wie viele ${mz} pro Monat sind es ${nach(e1)} genau?` : `Endlich Terme! Zum Warmwerden: Wie viele ${mz} pro Monat waren es gleich beim Verkaufsstart?`,
       tipp: `Er fragt nach dem Absatz zu einem Zeitpunkt, nicht nach einer Summe. Setz $t=${e1}$ in $a$ ein.`, weg: e1 ? `$a(${e1})=${terme}\\approx ${wo(e1)}$` : `$a(0)=${tz(f.w)}\\cdot e^0=${tz(f.w)}$`, merke: `${e1 ? gross(nach(e1)) : 'Beim Verkaufsstart'}: ${je(f.a(e1))}` });
-    neu('schicht', 'Monate', { wer: 'werk', soll: tS, tol: .4, hinweis: 'Ablesen genügt, eine Nachkommastelle reicht.', frage: `Unter ${je(S)} lohnt sich die zweite Schicht nicht mehr. Zu welchem Zeitpunkt nach der Spitze sinkt der Absatz auf diesen Wert?`,
-      tipp: 'Der Absatz ist vorgegeben, also ein $y$-Wert. Such ihn im Diagramm auf dem fallenden Teil.', weg: `Der Graph von $a$ hat die Höhe $${tz(S)}$ nach dem Hochpunkt bei $t\\approx ${tz(tS, 1)}$.`, merke: `Nur noch ${je(S)} ${nach(tS)}` });
     neu('gesamt', 'Stück', { wert: GROSS, wer: 'vertrieb', soll: g1, tol: Math.max(1, .002 * g1), hinweis: gerundet, frage: `Für die Messe hätte ich gern eine große Zahl: Wie viele ${mz} verkaufen wir ${raum(0, n)} insgesamt?`,
       tipp: 'Sie sucht den Gesamtabsatz, also ein Integral über $a$. Die Stammfunktion $A$ steht in den Unterlagen. Vorsicht: $A(0)$ ist nicht 0.', weg: `$\\int_0^{${n}} a(t)\\,dt=A(${n})-A(0)\\approx ${wo(n, f.S)}-${minus(0)}\\approx ${tz(g1, 0)}$`, merke: `${kurzRaum(0, n)}: insgesamt ${N(g1)} Stück` });
     neu('kosten', '€', { wer: 'controller', soll: Math.round(g1) * preis, tol: Math.max(2 * preis, .003 * g1 * preis), hinweis: 'Rechne mit ganzen Anhängern.', bekannt: [...bek2.filter(b => b.art === 'x'), X(f.a(n) * preis, 'der Betrag für einen einzigen Monat')], frage: `Jeder dieser Anhänger braucht eine Kupplung, und die kostet uns ${eur(preis)}. Wie viel Geld geben wir ${raum(0, n)} für Kupplungen aus?`,

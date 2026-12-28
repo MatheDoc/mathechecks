@@ -56,9 +56,8 @@ for datei in sys.argv[1:]:
         G, v = max(((B if v >= noetig else 0) - rate * (v - K0), -v) for v in range(K0, int(1.3 * g.a(g.hoch[0]))))
         gleich(wo + ' beste Kapazität', s['best'], -v); gleich(wo + ' bestes Ergebnis', s['G2'], G)
         letzte = lambda y: max(t for t, ab in wechsel(lambda x: f.a1(x) - y) if ab)
-        erste = lambda y: min(t for t, ab in wechsel(lambda x: g.a(x) - y) if not ab)
         soll = {'tempo': lambda: f.a1(s['t0']), 'zuletzt': lambda: letzte(s['y1']), 'zuwachs': lambda: f.auf[0], 'einbruch': lambda: f.ab[0], 'beginn': lambda: g.a(0.0), 'einsetzen': lambda: g.a(float(s['n'])),
-                'lager': lambda: erste(s['S']), 'lang': lambda: g.lang, 'rabatt': lambda: g.ab[0], 'schwung': lambda: g.a(g.auf[0])}
+                'lang': lambda: g.lang, 'rabatt': lambda: g.ab[0], 'schwung': lambda: g.a(g.auf[0])}
         for k, v in s['fragen']:
             gleich(f'{wo} {k}', v, soll[k](), 1e-5)
 print(zahl, 'Werte nachgerechnet,', len(fehler), 'Abweichungen')

@@ -54,7 +54,7 @@ for datei in sys.argv[1:]:
         if (s['F'] < mehr(x2)) != (s['edition'] == 'lohnt'): fehler.append(wo + ' Kosten passen nicht zum Fall')
         xP = null(lambda x: N2(x) - s['P2'])
         soll = {'bereit': lambda: N(s['x0']), 'grob': lambda: xG * pG - flaeche(A, xG), 'wert': lambda: flaeche(N, s['x1']), 'gleich': lambda: qG,
-                'hersteller': lambda: yG * qG - flaeche(A2, yG), 'fans': lambda: xP, 'extra': lambda: xP * (s['P2'] - qG), 'spitze': lambda: N2(0)}
+                'hersteller': lambda: yG * qG - flaeche(A2, yG), 'fans': lambda: xP, 'extra': lambda: xP * (s['P2'] - qG), 'spitze': lambda: N(0)}
         for k, v in s['fragen']:
             gleich(f'{wo} {k}', v, soll[k](), 1e-5)
 print(zahl, 'Werte nachgerechnet,', len(fehler), 'Abweichungen')

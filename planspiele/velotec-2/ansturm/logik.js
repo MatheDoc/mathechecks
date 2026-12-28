@@ -63,13 +63,12 @@ const Ansturm = (() => {
       const B = programm === 'spitze' ? rund(kosten * zw(1.6, 2.6), 1000) : programm === 'rand' ? rund(kosten + (kSpitze - kosten) * zw(1.15, 1.7), 1000) : rund(kSpitze * zw(1.2, 3), 1000);
       if (B < 10000 || programm !== 'reicht' && (kosten < 5000 || kosten > .7 * B)) continue;
       const s = { modell, start, programm, seed, f, g, t0, y1, t1, tP, K0, rate, B, noetig, best, hoch };
-      /* einsetzen, runde Vorgabe S im Anstieg */
-      const n = z.einer([1, 2, 3, 4].filter(t => t < g.tH - 1 && t !== tP)), S = rund(zw(1.25 * g.a(0), .9 * hoch), 5 * modell.rund); if (n == null || S < 1.15 * g.a(0) || S > .92 * hoch) continue;
-      const tS = stelle(x => g.a(x), S, 0, g.tH); if (tS < 1 || g.tH - tS < 1 || Math.abs(tS - n) < .3 || tS >= tP && programm === 'spitze' && Math.abs(tS - tP) < .3) continue;
-      Object.assign(s, { n, S, tS, xM: Math.ceil(f.tW2 + 4), xM2: Math.ceil(Math.max(g.tW2 + 4, tP + 3)), wahl: [z.aus(0, 1), z.aus(0, 1)] });
+      /* einsetzen */
+      const n = z.einer([1, 2, 3, 4].filter(t => t < g.tH - 1 && t !== tP)); if (n == null) continue;
+      Object.assign(s, { n, xM: Math.ceil(f.tW2 + 4), xM2: Math.ceil(Math.max(g.tW2 + 4, tP + 3)), wahl: z.aus(0, 1) });
       /* naheliegende falsche Werte bringen keine Punkte */
       if ([f.tW1, f.tT, f.tW2, t0, t1, 0].some(t => t != null && werteSchicht(s, t).stufe !== 'daneben')) continue;
-      const falsch = [g.a(g.tW1), g.a(g.tW2), g.d, S, g.a(n), g.a(0), programm === 'spitze' ? rand : hoch, g.tH].map(Math.ceil); if (programm !== 'reicht') falsch.push(K0);
+      const falsch = [g.a(g.tW1), g.a(g.tW2), g.d, g.a(n), g.a(0), programm === 'spitze' ? rand : hoch, g.tH].map(Math.ceil); if (programm !== 'reicht') falsch.push(K0);
       if (falsch.some(v => v >= K0 && !(v === K0 && programm === 'reicht') && werteLinie(s, v).stufe !== 'daneben')) continue;
       return s;
     }
@@ -77,41 +76,39 @@ const Ansturm = (() => {
   }
   const partie = (key, seed, wunsch, letzte) => { const v = Kern.fall(FAELLE, seed, wunsch, letzte); return ziehe(key, v.start, v.programm, seed); };
 
-  /* ---------- Acht Fragen: drei zum Graphen von a', fünf zu den Termen (zwei: true) ---------- */
+  /* ---------- Acht Fragen: vier zum Graphen von a', vier zu den Termen (zwei: true) ---------- */
   const G1 = ' $a\'$ ';
   function fragen(s) {
-    const { f, g, t0, y1, t1, n, S, tS, modell: { name, st } } = s, F = [], mehr = f.a1(f.tW1), klein = st < 10;
+    const { f, g, t0, y1, t1, n, modell: { name, st } } = s, F = [], mehr = f.a1(f.tW1), klein = st < 10;
     const T = (wert, na) => ({ wert, name: na, art: 't' }), X = (wert, na) => ({ wert, name: na, art: 'x' });
     const bek = [T(f.tH, 'der Zeitpunkt, zu dem der Absatz nicht mehr wächst'), T(f.tW1, 'der Zeitpunkt, zu dem der Absatz am schnellsten wächst'), T(f.tW2, 'der Zeitpunkt, zu dem der Absatz am schnellsten sinkt'), T(t0, 'der Zeitpunkt aus einer anderen Frage'), T(t1, 'der Zeitpunkt aus einer anderen Frage'), ...(f.tT ? [T(f.tT, 'der Zeitpunkt, zu dem der Absatz nicht mehr sinkt')] : []),
       X(y1, 'der Zuwachs aus einer anderen Frage'), X(mehr, 'der größte Zuwachs'), X(f.a1(0), 'der Wert ganz am Anfang')];
-    const bek2 = [T(g.tH, 'der Zeitpunkt des höchsten Absatzes'), T(g.tW1, 'der Zeitpunkt, zu dem der Absatz am schnellsten wächst'), T(g.tW2, 'der Zeitpunkt, zu dem der Absatz am schnellsten sinkt'), T(tS, 'der Zeitpunkt aus einer anderen Frage'),
+    const bek2 = [T(g.tH, 'der Zeitpunkt des höchsten Absatzes'), T(g.tW1, 'der Zeitpunkt, zu dem der Absatz am schnellsten wächst'), T(g.tW2, 'der Zeitpunkt, zu dem der Absatz am schnellsten sinkt'),
       X(g.a(g.tH), 'der höchste Absatz'), X(g.a(g.tW2), 'der Absatz zu dem Zeitpunkt, zu dem er am schnellsten sinkt'), X(g.a(0), 'der Absatz beim Verkaufsstart'), X(g.d, 'der Wert, dem sich der Absatz auf lange Sicht nähert'), X(g.w, 'nur die Zahl ohne $t$ in der Klammer'), X(g.a(n) - g.d, 'der Wert ohne die Zahl hinter der Klammer'), X(g.a1(g.tW1), 'die Änderungsrate, nicht der Absatz'), X(g.a(n), 'ein Absatz aus einer anderen Frage')];
-    const neu = (id, wann, o) => { const zwei = F.length > 2; F.push({ id, zwei, wert: KLEIN, einheit: wann ? 'Monate' : 'Stück pro Monat', bekannt: (zwei ? bek2 : bek).filter(b => b.art === (wann ? 't' : 'x')), ...o }); };
+    const neu = (id, wann, o) => { const zwei = F.length > 3; F.push({ id, zwei, wert: KLEIN, einheit: wann ? 'Monate' : 'Stück pro Monat', bekannt: (zwei ? bek2 : bek).filter(b => b.art === (wann ? 't' : 'x')), ...o }); };
     const grob = 'Ablesen genügt, eine Nachkommastelle reicht.', etwa = t => zahl(t, 1);
 
     /* ----- Teil 1 ----- */
     neu('tempo', false, { wer: 'vertrieb', soll: f.a1(t0), tol: .06 * mehr, hinweis: 'So genau, wie es das Diagramm zulässt.', frage: `Ein Blick aufs Trendblatt genügt: Um wie viele Stück pro Monat wächst der Absatz gerade, wenn der ${name} ${mon(t0)} auf dem Markt ist?`,
       tipp: `Sie fragt nach der Änderungsrate des Absatzes. Lies den Wert von${G1}zu diesem Zeitpunkt ab.`, weg: `Am Graphen liest man $a'(${t0})\\approx ${tz(Math.round(f.a1(t0)))}$ ab.`, merke: `${nach(t0)[0].toUpperCase() + nach(t0).slice(1)} wächst der Absatz um etwa ${je(Math.round(f.a1(t0)))}` });
+    neu('zuwachs', true, { wer: 'werk', soll: f.tW1, tol: .5, hinweis: grob, frage: 'Neue Leute muss ich rechtzeitig einarbeiten. Zu welchem Zeitpunkt legt der Absatz am schnellsten zu?',
+      tipp: `Er sucht den Zeitpunkt des stärksten Anstiegs. Dort ist${G1}am größten.`, weg: `Der Absatz wächst am schnellsten, wo${G1}am größten ist: am Hochpunkt des Graphen bei $t\\approx ${tz(f.tW1, 1)}$.`, merke: `Stärkster Anstieg ${nach(f.tW1)}` });
     neu('zuletzt', true, { wer: 'logistik', soll: t1, tol: .4, hinweis: grob, frage: `Wächst der Absatz gerade um ${je(y1)} oder mehr, muss ich zusätzliche Lkw mieten. Zu welchem Zeitpunkt ist das zum letzten Mal so?`,
       tipp: `Der Zuwachs ist vorgegeben, also ein $y$-Wert im Diagramm. Wann hat${G1}diesen Wert zum letzten Mal?`, weg: `Der Graph von${G1}hat die Höhe $${tz(y1)}$ zum letzten Mal bei $t\\approx ${tz(t1, 1)}$. Danach bleibt er darunter.`, merke: `Zuwachs von mindestens ${je(y1)}: zuletzt ${nach(t1)}` });
-    [() => neu('zuwachs', true, { wer: 'werk', soll: f.tW1, tol: .5, hinweis: grob, frage: 'Neue Leute muss ich rechtzeitig einarbeiten. Zu welchem Zeitpunkt legt der Absatz am schnellsten zu?',
-        tipp: `Er sucht den Zeitpunkt des stärksten Anstiegs. Dort ist${G1}am größten.`, weg: `Der Absatz wächst am schnellsten, wo${G1}am größten ist: am Hochpunkt des Graphen bei $t\\approx ${tz(f.tW1, 1)}$.`, merke: `Stärkster Anstieg ${nach(f.tW1)}` }),
-     () => neu('einbruch', true, { wer: 'werk', soll: f.tW2, tol: .7, hinweis: grob, frage: `Irgendwann lässt die Begeisterung nach, dann brauche ich Ersatzarbeit für meine Leute. Zu welchem Zeitpunkt ${f.tT ? 'nach dem großen Ansturm ' : ''}sinkt der Absatz am schnellsten?`,
-        tipp: `Er sucht den Zeitpunkt des stärksten Rückgangs. Dort ist${G1}negativ und am kleinsten.`, weg: `Der Absatz sinkt am schnellsten, wo${G1}am kleinsten ist: am Tiefpunkt des Graphen bei $t\\approx ${tz(f.tW2, 1)}$.`, merke: `Stärkster Rückgang ${nach(f.tW2)}` })][s.wahl[0]]();
+    neu('einbruch', true, { wer: 'werk', soll: f.tW2, tol: .7, hinweis: grob, frage: `Irgendwann lässt die Begeisterung nach, dann brauche ich Ersatzarbeit für meine Leute. Zu welchem Zeitpunkt ${f.tT ? 'nach dem großen Ansturm ' : ''}sinkt der Absatz am schnellsten?`,
+      tipp: `Er sucht den Zeitpunkt des stärksten Rückgangs. Dort ist${G1}negativ und am kleinsten.`, weg: `Der Absatz sinkt am schnellsten, wo${G1}am kleinsten ist: am Tiefpunkt des Graphen bei $t\\approx ${tz(f.tW2, 1)}$.`, merke: `Stärkster Rückgang ${nach(f.tW2)}` });
 
     /* ----- Teil 2 ----- */
     const stk = { tol: klein ? .6 : 1, hinweis: 'Auf ganze Stück gerundet genügt.' }, ein = t => `(${Velotec.poly([[g.u, `\\cdot ${tz(t, 2)}^2`], [g.v, `\\cdot ${tz(t, 2)}`], [g.w, '']]).replace(/(^|[+-])\\cdot /g, '$1')})\\cdot e^{-${tz(g.c)}\\cdot ${tz(t, 2)}}+${tz(g.d)}`;
     [() => neu('beginn', false, { wer: 'controller', ...stk, soll: g.a(0), frage: `Ich fange die neue Tabelle ganz links an: Wie viele ${s.modell.mz} pro Monat verkaufen wir gleich beim Verkaufsstart?`,
         tipp: 'Er fragt nach dem Absatz zum Zeitpunkt $t=0$.', weg: `$a(0)=${tz(g.w)}\\cdot e^0+${tz(g.d)}=${tz(g.a(0))}$`, merke: `Beim Verkaufsstart: ${je(g.a(0))}` }),
      () => neu('einsetzen', false, { wer: 'controller', ...stk, soll: g.a(n), frage: `Für meine Tabelle brauche ich einen Wert: Wie viele ${s.modell.mz} pro Monat verkaufen wir ${n === 1 ? 'einen Monat' : `${['', '', 'zwei', 'drei', 'vier'][n]} Monate`} nach dem Verkaufsstart?`,
-        tipp: 'Er fragt nach dem Absatz zu diesem Zeitpunkt. Setz ihn in $a$ ein.', weg: `$a(${n})=${ein(n)}\\approx ${tz(g.a(n), 1)}$`, merke: `${nach(n)[0].toUpperCase() + nach(n).slice(1)}: etwa ${je(g.a(n))}` })][s.wahl[1]]();
-    neu('lager', true, { wer: 'logistik', soll: tS, tol: .4, hinweis: grob, frage: `Ab ${je(S)} wird mir das Lager zu klein. Zu welchem Zeitpunkt sind wir zum ersten Mal so weit?`,
-      tipp: 'Der Absatz ist vorgegeben, also ein $y$-Wert. Such ihn im Diagramm auf dem ansteigenden Teil.', weg: `Der Graph von $a$ erreicht die Höhe $${tz(S)}$ zum ersten Mal bei $t\\approx ${tz(tS, 1)}$.`, merke: `${je(S)} zum ersten Mal ${nach(tS)}` });
-    neu('lang', false, { wer: 'controller', ...stk, soll: g.d, frage: `Jeder Hype geht vorbei. Auf welchen Absatz pro Monat pendelt sich der ${name} ein, wenn er schon jahrelang auf dem Markt ist?`,
-      tipp: 'Er meint den langfristigen Absatz. Was wird aus der $e$-Funktion, wenn $t$ immer größer wird?', weg: `Für große $t$ geht $${g.hoch}$ so schnell gegen $0$, dass das ganze Produkt gegen $0$ geht. Also nähert sich $a(t)$ dem Wert $${tz(g.d)}$.`, merke: `Auf lange Sicht: ${je(g.d)}` });
+        tipp: 'Er fragt nach dem Absatz zu diesem Zeitpunkt. Setz ihn in $a$ ein.', weg: `$a(${n})=${ein(n)}\\approx ${tz(g.a(n), 1)}$`, merke: `${nach(n)[0].toUpperCase() + nach(n).slice(1)}: etwa ${je(g.a(n))}` })][s.wahl]();
     const beide = `$t_1\\approx ${tz(g.tW1, 2)}$ und $t_2\\approx ${tz(g.tW2, 2)}$`, null2 = `Weil $${g.hoch}$ nie 0 wird, genügt $${g.klammer(g.k2)}=0$, also ${beide}.`;
     neu('rabatt', true, { wert: GROSS, wer: 'vertrieb', soll: g.tW2, tol: .06, hinweis: 'Auf eine Nachkommastelle gerundet.', frage: 'Gegen den Rückgang plane ich eine Rabattaktion. Sie soll genau dann starten, wenn der Absatz am schnellsten sinkt. Zu welchem Zeitpunkt ist das?',
       tipp: 'Sie sucht den Zeitpunkt des stärksten Rückgangs, also eine Wendestelle von $a$. Welche Ableitung ist dort 0?', weg: `Wendestellen: $a^{\\prime\\prime}(t)=0$. ${null2} Bei $t_1$ wächst der Absatz am schnellsten, bei $t_2$ sinkt er am schnellsten, denn $a'(${tz(g.tW2, 2)})\\approx ${tz(g.a1(g.tW2), klein ? 1 : 0)}<0$.`, merke: `Stärkster Rückgang ${nach(g.tW2)}` });
+    neu('lang', false, { wer: 'controller', ...stk, soll: g.d, frage: `Jeder Hype geht vorbei. Auf welchen Absatz pro Monat pendelt sich der ${name} ein, wenn er schon jahrelang auf dem Markt ist?`,
+      tipp: 'Er meint den langfristigen Absatz. Was wird aus der $e$-Funktion, wenn $t$ immer größer wird?', weg: `Für große $t$ geht $${g.hoch}$ so schnell gegen $0$, dass das ganze Produkt gegen $0$ geht. Also nähert sich $a(t)$ dem Wert $${tz(g.d)}$.`, merke: `Auf lange Sicht: ${je(g.d)}` });
     neu('schwung', false, { wert: GROSS, wer: 'werk', soll: g.a(g.tW1), tol: +(.006 * g.a1(g.tW1) + (klein ? .6 : 1)).toFixed(2), hinweis: 'Rechne mit dem Zeitpunkt auf zwei Nachkommastellen genau.', frage: 'Am härtesten wird es für uns, wenn der Absatz am schnellsten wächst. Wie viele Stück pro Monat verkaufen wir zu diesem Zeitpunkt?',
       tipp: 'Zwei Schritte: erst der Zeitpunkt des stärksten Anstiegs, dann der Absatz zu diesem Zeitpunkt.', weg: `Stärkster Anstieg: $a^{\\prime\\prime}(t)=0$. ${null2} Der Anstieg liegt bei $t_1$. Absatz dort: $a(${tz(g.tW1, 2)})\\approx ${tz(g.a(g.tW1), klein ? 1 : 0)}$.`, merke: `Beim stärksten Anstieg ${nach(g.tW1)}: etwa ${je(g.a(g.tW1))}` });
     return F;

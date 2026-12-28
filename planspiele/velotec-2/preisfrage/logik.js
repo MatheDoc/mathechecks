@@ -40,7 +40,7 @@ const Preisfrage = (() => {
       const u0 = h.N.menge(P0) - h.A.menge(P0); if (runter !== u0 > 0 || Math.abs(u0) < .15 * h.xS) continue;
       const sx = modell.satt[0] > 200 ? 20 : modell.satt[0] > 100 ? 10 : 2, x0 = Math.round(zw(.2, .8) * m.xS / sx) * sx, P1 = Math.round(m.pG * zw(1.1, 1.4)); if (Math.abs(x0 / m.xG - 1) < .12 || x0 <= 0) continue;
       if (P1 > .92 * m.N.p(0) || P1 === D || Math.abs(P1 / D - 1) < .05) continue; const u1 = m.A.menge(P1) - m.N.menge(P1); if (u1 < .15 * m.xG || deckel === 'hoch' && Math.abs(u1 / (xA - xN) - 1) < .06) continue;
-      Object.assign(s, { P0, u0, runter, x0, P1, u1, xM: 1.06 * breite, hi: 1.08 * hoehe, xM2: 1.06 * m.xS, hi2: 1.08 * m.N.p(0), wahl: [z.aus(0, 1), z.aus(0, 1)] });
+      Object.assign(s, { P0, u0, runter, x0, P1, u1, xM: 1.06 * breite, hi: 1.08 * hoehe, xM2: 1.06 * m.xS, hi2: 1.08 * m.N.p(0) });
       /* naheliegende falsche Werte bringen keine Punkte */
       if ([h.pG, n.N.p(0) / 2, (n.N.p(0) + n.A.p(0)) / 2, P0, n.N.p(0), n.A.p(0)].some((x, k) => (k !== 1 && k !== 2) && werteKatalog(s, x).stufe !== 'daneben')) continue;
       if ([xN, xA, Math.abs(m.xG - xA), Math.abs(xN - m.xG), m.xG, u1, xN + xA, ...(deckel === 'hoch' ? [xA - xN] : [0])].some(x => werteImport(s, x).stufe !== 'daneben')) continue;
@@ -56,20 +56,20 @@ const Preisfrage = (() => {
   const wegMenge = (p, P, x, name) => p.E ? `$${p.formel}=${tz(P, 2)}$, also $e^{-${tz(p.k)}x}=${tz((P - p.c) / p.E, 4)}$ und $${name}=\\frac{\\ln(${tz((P - p.c) / p.E, 4)})}{-${tz(p.k)}}\\approx ${tz(x, 2)}$` : `$${p.formel}=${tz(P, 2)}$, also $${name}\\approx ${tz(x, 2)}$`;
   const wegG = m => { const { N, A, xG, pG } = m; return `Gleichsetzen: $${N.formel}=${A.formel}$. ${N.E ? `Die Terme mit $e$ zusammenfassen: $${tz(N.E - A.E)}e^{-${tz(N.k)}x}=${tz(A.c - N.c)}$, also $x_G=\\frac{\\ln(${tz((A.c - N.c) / (N.E - A.E), 4)})}{-${tz(N.k)}}\\approx ${tz(xG, 2)}$.` : `Lösung mit $x>0$: $x_G\\approx ${tz(xG, 2)}$.`} Einsetzen: $p_N(${tz(xG, 2)})\\approx ${tz(pG, 2)}$.`; };
 
-  /* ---------- Acht Fragen: drei zu den Graphen von heute, fünf zu den Termen (zwei: true) ---------- */
+  /* ---------- Acht Fragen: vier zu den Graphen von heute, vier zu den Termen (zwei: true) ---------- */
   function fragen(s) {
     const { h, m, P0, u0, runter, x0, P1, u1, modell: { name, mz } } = s, F = [], Pr = (wert, na) => ({ wert, name: na, art: 'p' }), X = (wert, na) => ({ wert, name: na, art: 'x' }), T = 'Tausend Stück', E = '€';
     const H = h.N.p(0), xn0 = h.N.menge(P0), xa0 = h.A.menge(P0), xn1 = m.N.menge(P1), xa1 = m.A.menge(P1);
     const bek = [Pr(H, 'der Preis, ab dem niemand mehr kauft'), Pr(h.A.p(0), 'der Preis, bis zu dem kein Hersteller anbietet'), Pr(h.pG, 'der heutige Marktpreis'), X(h.xS, 'die Menge, die beim Verschenken weggeht'), X(h.xG, 'die Menge, die heute verkauft wird'), X(xn0, 'nur die nachgefragte Menge'), X(xa0, 'nur die angebotene Menge')];
     const bek2 = [Pr(m.N.p(0), 'der Preis, ab dem niemand mehr kauft'), Pr(m.A.c, m.A.E ? 'nur die Zahl ohne $e$-Funktion' : 'der Preis, bis zu dem kein Hersteller anbietet'), Pr(m.A.p(0), 'der Preis, bis zu dem kein Hersteller anbietet'), Pr(m.N.p(x0), 'der Preis aus einer anderen Frage'), Pr(m.A.p(x0), 'der Preis der Hersteller, nicht der Käufer'), Pr(m.xG, 'die Menge, nicht der Preis'),
       X(xn1, 'nur die nachgefragte Menge'), X(xa1, 'nur die angebotene Menge'), X(xa1 - m.xG, 'nur der Abstand zur Menge auf dem ausgeglichenen Markt'), X(m.xG, 'die Menge auf dem ausgeglichenen Markt')];
-    const neu = (id, einheit, o) => { const zwei = F.length > 2; F.push({ id, zwei, wert: KLEIN, einheit, bekannt: (zwei ? bek2 : bek).filter(b => b.art === (einheit === T ? 'x' : 'p')), ...o }); }, grob = 'So genau, wie es das Diagramm zulässt.';
+    const neu = (id, einheit, o) => { const zwei = F.length > 3; F.push({ id, zwei, wert: KLEIN, einheit, bekannt: (zwei ? bek2 : bek).filter(b => b.art === (einheit === T ? 'x' : 'p')), ...o }); }, grob = 'So genau, wie es das Diagramm zulässt.';
 
     /* ----- Teil 1 ----- */
-    [() => neu('oben', E, { wer: 'vertrieb', soll: H, tol: .035 * s.hi, hinweis: grob, frage: `Wie weit können wir es heute treiben? Ab welchem Preis kauft überhaupt niemand mehr einen ${name}?`,
-        tipp: 'Sie sucht den Höchstpreis. Das ist der $y$-Achsenabschnitt der Nachfrage.', weg: `Bei der Menge 0 liegt der Graph der Nachfrage auf der Höhe $${tz(H)}$.`, merke: `Ab ${preis(H)} kauft heute niemand mehr` }),
-     () => neu('unten', E, { wer: 'vertrieb', soll: h.A.p(0), tol: .035 * s.hi, hinweis: grob, frage: `Billig geht auch nur bis zu einer Grenze. Unter welchem Preis bietet überhaupt kein Hersteller mehr einen ${name} an?`,
-        tipp: 'Sie sucht den Mindestangebotspreis. Das ist der $y$-Achsenabschnitt des Angebots.', weg: `Bei der Menge 0 liegt der Graph des Angebots auf der Höhe $${tz(h.A.p(0))}$.`, merke: `Unter ${preis(h.A.p(0))} bietet niemand an` })][s.wahl[0]]();
+    neu('oben', E, { wer: 'vertrieb', soll: H, tol: .035 * s.hi, hinweis: grob, frage: `Wie weit können wir es heute treiben? Ab welchem Preis kauft überhaupt niemand mehr einen ${name}?`,
+      tipp: 'Sie sucht den Höchstpreis. Das ist der $y$-Achsenabschnitt der Nachfrage.', weg: `Bei der Menge 0 liegt der Graph der Nachfrage auf der Höhe $${tz(H)}$.`, merke: `Ab ${preis(H)} kauft heute niemand mehr` });
+    neu('unten', E, { wer: 'markt', soll: h.A.p(0), tol: .035 * s.hi, hinweis: grob, frage: `Billig geht auch nur bis zu einer Grenze. Unter welchem Preis bietet überhaupt kein Hersteller mehr einen ${name} an?`,
+      tipp: 'Sie sucht den Mindestangebotspreis. Das ist der $y$-Achsenabschnitt des Angebots.', weg: `Bei der Menge 0 liegt der Graph des Angebots auf der Höhe $${tz(h.A.p(0))}$.`, merke: `Unter ${preis(h.A.p(0))} bietet heute niemand an` });
     neu('satt', T, { wer: 'logistik', soll: h.xS, tol: .035 * s.xM, hinweis: grob, frage: `Mal angenommen, wir verschenken sie: Wie viele ${mz} würden uns die Leute heute höchstens abnehmen?`,
       tipp: 'Sie sucht die Sättigungsmenge. Beim Verschenken ist der Preis 0.', weg: `Der Graph der Nachfrage trifft die $x$-Achse bei $x\\approx ${tz(h.xS, 0)}$.`, merke: `Verschenkt gingen etwa ${tsd(h.xS, 0)} weg` });
     neu(runter ? 'fehlen' : 'liegen', T, { wer: 'controller', soll: Math.abs(u0), tol: .05 * s.xM, hinweis: grob, frage: runter ? `Eine Kette will den ${name} schon heute für ${preis(P0)} verkaufen. Wie viele Helme würden zu diesem Preis fehlen?` : `Eine Kette will schon heute ${preis(P0)} für den ${name} verlangen. Wie viele Helme würden zu diesem Preis liegen bleiben?`,
@@ -77,11 +77,7 @@ const Preisfrage = (() => {
 
     /* ----- Teil 2 ----- */
     const cent = 'Auf ganze Cent gerundet.';
-    [() => neu('hoechst', E, { wer: 'controller', soll: m.N.p(0), tol: .01, frage: `Mit Termen rechnet es sich leichter. Fangen wir an: Ab welchem Preis kauft jetzt niemand mehr einen ${name}?`,
-        tipp: 'Er sucht den Höchstpreis $p_N(0)$.', weg: m.N.E ? `$p_N(0)=${tz(m.N.E)}\\cdot e^0-${tz(-m.N.c)}=${tz(m.N.p(0))}$` : `$p_N(0)=${tz(m.N.p(0))}$`, merke: `Ab ${preis(m.N.p(0))} kauft niemand mehr` }),
-     () => neu('mindest', E, { wer: 'controller', soll: m.A.p(0), tol: .01, frage: `Mit Termen rechnet es sich leichter. Fangen wir an: Unter welchem Preis bietet jetzt kein Hersteller mehr einen ${name} an?`,
-        tipp: 'Er sucht den Mindestangebotspreis $p_A(0)$.', weg: m.A.E ? `$p_A(0)=${tz(m.A.c)}-${tz(-m.A.E)}\\cdot e^0=${tz(m.A.p(0))}$` : `$p_A(0)=${tz(m.A.p(0))}$`, merke: `Unter ${preis(m.A.p(0))} bietet niemand an` })][s.wahl[1]]();
-    neu('bereit', E, { wer: 'vertrieb', soll: m.N.p(x0), tol: .05, hinweis: cent, frage: `Ich will genau ${tsd(x0)} ${mz} unter die Leute bringen. Wie hoch darf der Preis dafür höchstens sein?`,
+    neu('bereit', E, { wer: 'vertrieb', soll: m.N.p(x0), tol: .05, hinweis: cent, frage: `Mit Termen rechnet es sich leichter. Fangen wir an: Ich will genau ${tsd(x0)} ${mz} unter die Leute bringen. Wie hoch darf der Preis dafür höchstens sein?`,
       tipp: 'Die Menge ist gegeben, gesucht ist der Preis der Käufer. Setz die Menge in $p_N$ ein.', weg: `$p_N(${tz(x0)})\\approx ${tz(m.N.p(x0), 2)}$`, merke: `${tsd(x0)} gehen für höchstens ${preis(m.N.p(x0), 2)} weg` });
     neu('gleich', E, { wert: GROSS, wer: 'markt', soll: m.pG, tol: +(.05 + .004 * m.pG).toFixed(3), hinweis: 'Rechne mit der Menge auf zwei Nachkommastellen genau.', frage: 'Bei welchem Preis geht die Rechnung für alle auf? Dann bleibt kein Helm liegen, und jeder, der zu diesem Preis kaufen will, bekommt einen.',
       tipp: `Sie sucht den Gleichgewichtspreis. Zwei Schritte: erst die Menge, bei der $p_N(x)=p_A(x)$ ist, dann der Preis dazu.${m.N.E ? ' Bring dafür beide Terme mit $e$ auf eine Seite.' : ''}`, weg: wegG(m), merke: `Ausgeglichener Markt: ${preis(m.pG, 2)} bei ${tsd(m.xG)}` });

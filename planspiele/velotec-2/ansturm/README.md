@@ -7,9 +7,9 @@ Checks: Produktlebenszyklus 1 bis 3 (Graph von $a$, Graph von $a'$, Kennzahlen o
 ## Ablauf
 
 1. Anhänger wählen (Falter, Pinguin, Sonnenkönig).
-2. **Trendblatt:** Bekannt ist nur der Graph von $a'$. Drei kleine Fragen: $a'$ ablesen, Zeitpunkt zu gegebenem Zuwachs, stärkster Anstieg oder stärkster Rückgang.
+2. **Trendblatt:** Bekannt ist nur der Graph von $a'$. Vier kleine Fragen: $a'$ ablesen, stärkster Anstieg, letzter Zeitpunkt zu gegebenem Zuwachs, stärkster Rückgang.
 3. **Entscheidung 1:** Wann läuft die einzige Sonderschicht? Der Lauf zeigt zum ersten Mal den Absatz selbst.
-4. Ein Video geht um die Welt, das Controlling liefert eine **neue** Prognose mit Termen. Es ist eine andere Funktion, damit Teil 1 nichts verrät. Drei kleine Fragen (einsetzen, Zeitpunkt zu gegebenem Absatz am Graphen, langfristiger Absatz) und zwei große (stärkster Rückgang; Absatz beim stärksten Anstieg).
+4. Ein Video geht um die Welt, das Controlling liefert eine **neue** Prognose mit Termen. Es ist eine andere Funktion, damit Teil 1 nichts verrät. Zwei kleine Fragen (einsetzen, langfristiger Absatz) und zwei große (stärkster Rückgang; Absatz beim stärksten Anstieg).
 5. **Entscheidung 2, ohne Hilfe:** Eine Großkundin zahlt einmalig, wenn die Linie ab dem Programmstart nach `tP` Monaten jeden Monat den ganzen Absatz schafft. Auf welche Kapazität wird ausgebaut?
 6. Bilanz.
 

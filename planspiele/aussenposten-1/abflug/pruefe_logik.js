@@ -20,7 +20,7 @@ for (const st of P.ASTEROIDEN) for (const l of Kern.alleFaelle(P.FAELLE)) for (l
   const q = v => P.werteZusage(s, v).stufe; ok(q(P.besteZusage(s)) === 'gut' && (l.wunsch !== 'erfuellbar' || q(P.ABSAGE) === 'daneben') && q(best[0]) === 'daneben', wo + ' Stufen Kolonie');
   /* Rechner: Gleichungssystem */
   const X = OPS.lgs.rechne(s.RE, s.r.map(x => [x])).L; ok(X[3] === null && [0, 1, 2].every(k => X[k].c === s.m0[k] && X[k].f.length === 1 && X[k].f[0].join() === [3, s.d[k]].join()), wo + ' Gleichungssystem');
-  const F = P.fragen(s); ok(F.length === 8 && F.reduce((a, f) => a + f.wert, 0) === 550 && [2, 4, 6].every(k => F[k].wert === 100), wo + ' Zahl der Fragen');
+  const F = P.fragen(s); ok(F.length === 8 && F.reduce((a, f) => a + f.wert, 0) === 550 && [2, 3, 5].every(k => F[k].wert === 100), wo + ' Zahl der Fragen');
   for (const f of F) { ids[f.id] = (ids[f.id] || 0) + 1; ok(f.soll.every(v => Number.isInteger(v) && v >= 0) && sum(f.soll) > 0 && (f.felder || [0]).length === f.soll.length, wo + ' ' + f.id + ' Sollwert ' + f.soll);
     ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(f[k], wo + ' ' + f.id + ' ' + k)); ok(!/Gleichung|Matrix|Deckungsbeitrag|\$/.test(f.frage), wo + ' ' + f.id + ' Fachbegriff in der Frage');
     [...f.bekannt.map(x => x.wert), f.soll.map(v => v + 1), f.soll.map(v => 3 * v + 9)].forEach(x => { if (!Kern.stimmt(f, x)) textOk(P.rueckmeldung(f, x), wo + ' ' + f.id); }); }

@@ -60,13 +60,13 @@ const Rohstoffpoker = (() => {
   }
   const wegMenge = (p, P, x) => p.E ? `$${p.formel}=${tz(P)}$, also $x=\\frac{\\ln(${tz((P - p.c) / p.E, 4)})}{-${tz(p.k)}}\\approx ${tz(x, 2)}$` : `$${p.formel}=${tz(P)}$, also $x\\approx ${tz(x, 2)}$`;
 
-  /* ---------- Acht Fragen: drei zu heute, fünf zu anderen Kunststoffpreisen (zwei: true) ---------- */
+  /* ---------- Acht Fragen: vier zu heute, vier zu anderen Kunststoffpreisen (zwei: true) ---------- */
   function fragen(s) {
     const { h, N, g, w0, x0, x1, P1, y1, w1, teil, modell: { name, mz } } = s, { xG, pG, A } = h, F = [], G = 'Tsd. €', T = 'Tausend Stück', E = '€', PZ = '%', b = (art, wert, na) => ({ art, wert, name: na }), cent = 'Auf ganze Cent gerundet.', zweit = 'Auf zwei Nachkommastellen gerundet.';
     const bek = [b(E, w0, 'der Kunststoffpreis, zu dem gerade der erste Helm angeboten wird'), b(E, g(x1), 'der Preis ohne den Kunststoff'), b(E, N.p(x1), 'der Preis der Käufer, nicht der Hersteller'), b(E, N.p(0), 'der Preis, ab dem niemand mehr kauft'), b(E, xG, 'die Menge, nicht der Preis'), b(T, h.xS, 'die Menge, die beim Verschenken weggeht'), b(T, pG, 'der Preis, nicht die Menge')];
     const bek2 = [b(E, w0, 'der heutige Kunststoffpreis'), b(E, pG, 'der heutige Marktpreis'), b(E, h.xS, 'eine Menge, kein Preis'), b(E, y1, 'die Menge zu diesem Marktpreis. Es fehlt noch ein Schritt'), b(E, g(y1), 'der Teil des Angebotspreises ohne den Kunststoff'), b(E, w0 + P1 - pG, 'das Ergebnis, wenn der Helm genau so viel teurer wird wie der Kunststoff. So ist es aber nicht'),
       b(T, y1, 'die Menge, die dann noch verkauft wird'), b(T, xG, 'die Menge von heute'), b(G, h.U, 'der Umsatz von heute'), b(G, xG * P1, 'die Menge von heute mal der neue Preis'), b(G, y1 * w1, 'nur das Geld für den Kunststoff'), b(PZ, 100 * (P1 / pG - 1), 'die Steigerung des Helmpreises. Vergleiche beide Aufschläge in €'), b(PZ, 100 * (w1 / w0 - 1), 'die Steigerung des Kunststoffpreises. Vergleiche beide Aufschläge in €'), b(PZ, 100 * w1 / P1, 'der Anteil des Kunststoffs am Helmpreis'), b(PZ, 100 - teil, 'der Teil, der nicht beim Helmpreis ankommt')];
-    const neu = (id, einheit, o) => { const zwei = F.length > 2; F.push({ id, zwei, wert: KLEIN, einheit, bekannt: (zwei ? bek2 : bek).filter(q => q.art === einheit && q.wert !== o.soll), ...o }); };
+    const neu = (id, einheit, o) => { const zwei = F.length > 3; F.push({ id, zwei, wert: KLEIN, einheit, bekannt: (zwei ? bek2 : bek).filter(q => q.art === einheit && q.wert !== o.soll), ...o }); };
 
     /* ----- heute ----- */
     neu('anbieten', E, { wer: 'controller', soll: A.p(x1), tol: .05, hinweis: cent, frage: `Zum Einstieg etwas Leichtes: Welchen Preis müssen die Hersteller heute bekommen, damit sie ${tsd(x1)} ${mz} anbieten?`,
@@ -75,10 +75,10 @@ const Rohstoffpoker = (() => {
       tipp: 'Sie sucht die Gleichgewichtsmenge: Setz den heutigen Kunststoffpreis für $w$ ein und löse $p_N(x)=p_{A,w}(x)$.', weg: 'Gleichsetzen: ' + wegG(s, h), merke: `Heute werden ${tsd(xG)} verkauft` });
     neu('preis', E, { wer: 'vertrieb', soll: pG, tol: +(.05 + .004 * pG).toFixed(3), hinweis: cent, frage: `Und welcher Preis steht dann heute am ${name}?`,
       tipp: 'Sie sucht den Gleichgewichtspreis. Setz die Gleichgewichtsmenge in $p_N$ ein.', weg: `$p_N(${tz(xG, 2)})\\approx ${tz(pG, 2)}$`, merke: `Marktpreis heute: ${preis(pG)}` });
-
-    /* ----- andere Kunststoffpreise ----- */
     neu('grenze', E, { wer: 'zulieferer', soll: N.p(0), tol: .01, frage: `Bei uns wird schon gewettet: Ab welchem Kunststoffpreis je Helm wird auf dem ganzen Markt kein einziger ${name} mehr verkauft?`,
       tipp: 'Er sucht den Wert von $w$, ab dem es kein Marktgleichgewicht mehr gibt. Dort ist der Mindestangebotspreis so hoch wie der Höchstpreis.', weg: `$p_{A,w}(0)=w$ und $p_N(0)=${tz(N.p(0))}$, also $w=${tz(N.p(0))}$.`, merke: `Kunststoff ab ${preis(N.p(0))}: kein Markt mehr` });
+
+    /* ----- andere Kunststoffpreise ----- */
     neu('ziel', E, { wert: GROSS, wer: 'vertrieb', soll: w1, tol: +(.05 + .006 * w1).toFixed(3), hinweis: 'Rechne mit der Menge auf zwei Nachkommastellen genau.', frage: `${preis(P1)} für einen ${name}: Dann laufen bei mir die Telefone heiß. Wie teuer muss der Kunststoff für einen Helm werden, damit der Marktpreis genau dort landet?`,
       tipp: 'Der Gleichgewichtspreis ist gegeben, gesucht ist $w$. Erst die Menge aus $p_N(x)=p$ berechnen, dann mit ihr $p_{A,w}(x)=p$ nach $w$ auflösen.', weg: `Menge: ${wegMenge(N, P1, y1)}. Eingesetzt: $w+${tz(g(y1), 2)}\\approx ${tz(P1)}$, also $w\\approx ${tz(w1, 2)}$.`, merke: `Kunststoff ${preis(w1)}: Marktpreis ${preis(P1)}` });
     neu('weniger', T, { wer: 'logistik', soll: xG - y1, tol: +(.05 + .015 * (xG - y1)).toFixed(3), hinweis: zweit, frage: `Und wenn der ${name} wirklich ${preis(P1)} kostet: Wie viele ${mz} werden dann weniger verkauft als heute?`,
