@@ -106,7 +106,7 @@ body[data-module-key="uebersicht"] .mod-content {
 }
 
 .leiste :focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--leiste-akzent);
     outline-offset: -2px;
 }
 
@@ -575,7 +575,7 @@ html:not(.gast) .anmelden {
 .leiste .anmelden {
     margin: 0;
     padding-inline: 14px;
-    border-color: rgba(255, 255, 255, .28);
+    border-color: var(--leiste-rand);
     background: none;
     color: inherit;
 }

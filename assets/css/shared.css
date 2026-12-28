@@ -85,7 +85,7 @@
   /* Inhaltsbreiten: Lesen/Abfragen (eine Spalte) und Arbeiten (mehrspaltig, Widgets) */
   --w-read: 720px;
   --w-work: 1280px;
-  /* Leiste links bzw. oben (rahmen.css), in Hell und Dunkel dunkel */
+  /* Leiste links bzw. oben (rahmen.css); hell blasses Indigo, dunkel dunkles */
   --leiste: #18193c;
   --leiste-hoch: #34376f;
   /* Knopf ohne Rahmen direkt auf dem Seitengrund, beim Überfahren und offen (.mehr__knopf) */
@@ -95,6 +95,7 @@
   --leiste-akzent: #bac2ff;
   --leiste-wahl: #ffffff;
   --leiste-wahl-text: #272663;
+  --leiste-rand: rgba(255, 255, 255, .28);
   --page-pad-inline: clamp(16px, 2.2vw, 28px);
   --page-pad-top: 12px;
   --scrollbar-thumb: rgba(255, 255, 255, 0.14);
@@ -143,8 +144,13 @@ html.light {
   /* Menüschrift etwas heller als Fließtext; Überfahren/aktiv dunkler */
   --menu-text: #4a4a54;
   --menu-text-strong: var(--text-body);
-  --leiste: #272663;
-  --leiste-hoch: #434298;
+  --leiste: #dfe3f7;
+  --leiste-hoch: #cdd4f3;
+  --leiste-text: #1a1b33;
+  --leiste-dim: #50536f;
+  --leiste-akzent: #4b43c1;
+  --leiste-wahl-text: #4b43c1;
+  --leiste-rand: rgba(75, 67, 193, .4);
   --grund-hover: #d6daf6;
   --scrollbar-thumb: #b8c3d3;
   --scrollbar-track: #e7edf4;
