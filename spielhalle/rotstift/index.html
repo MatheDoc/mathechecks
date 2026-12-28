@@ -82,9 +82,9 @@
   .aufgabe { font-size: 1.06rem; margin: 10px 0 14px; }
   .antwortfeld { position: relative; display: inline-block; min-width: 150px; max-width: calc(100% + 8px); padding: 6px 12px 10px; margin: 0 -4px; }
   .antwortfeld .lbl { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blass); }
-  .tinte { font-family: var(--hand); color: var(--tinte); font-weight: 700; font-size: 1.3rem; line-height: 1.35; padding-right: 34px; }
+  .tinte { font-family: var(--hand); color: var(--tinte); font-weight: 500; font-size: 1.3rem; line-height: 1.35; margin-top: 6px; padding: 0 34px 0 14px; hyphens: auto; overflow-wrap: anywhere; }
   .kringel, .haken { position: absolute; pointer-events: none; overflow: visible; }
-  .kringel { inset: 17px -2px -4px -10px; width: calc(100% + 12px); height: calc(100% - 13px); }
+  .kringel { inset: 22px -2px -4px -6px; width: calc(100% + 8px); height: calc(100% - 18px); }   /* läuft außen um den Text, Platz schafft der Innenabstand von .tinte */
   .haken { right: 0; top: 50%; width: 40px; height: 40px; margin-top: -18px; }
   .kringel path, .haken path { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   .kringel path { stroke: var(--rot); } .haken path { stroke: var(--gruen); stroke-width: 4.5; }
@@ -92,9 +92,9 @@
   .kringel, .haken { clip-path: inset(-12px 112% -12px -12px); }
   .an .kringel, .ab .haken { animation: zeichne .5s ease-out forwards; }
   @keyframes zeichne { to { clip-path: inset(-12px -12px -12px -12px); } }
-  .tinte mjx-container, .randnotiz mjx-container, .fall .rot mjx-container, .fall .gruen mjx-container { -webkit-text-stroke: .5px currentColor; }   /* Formeln so kräftig wie der Text */
+  .tinte mjx-container, .randnotiz mjx-container, .fall .rot mjx-container, .fall .gruen mjx-container { -webkit-text-stroke: .2px currentColor; }   /* Formeln etwas kräftiger, passend zum Text */
   .randnotiz { margin-top: 10px; display: grid; gap: 6px; }
-  .randnotiz p { font-family: var(--hand); font-weight: 700; font-size: 1.12rem; line-height: 1.4; animation: schreib .35s ease-out; }
+  .randnotiz p { font-family: var(--hand); font-weight: 500; font-size: 1.12rem; line-height: 1.4; animation: schreib .35s ease-out; }
   .randnotiz .rot { color: var(--rot); } .randnotiz .gruen { color: var(--gruen); }
   .randnotiz small { display: block; font-family: system-ui, sans-serif; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
   @keyframes schreib { from { opacity: 0; transform: translateX(-8px); } }
@@ -121,12 +121,12 @@
   @keyframes hoch { from { transform: translateY(22px); opacity: 0; } }
   .opt {
     text-align: left; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--linie); background: rgba(20, 12, 8, .72);
-    display: flex; gap: 10px; align-items: baseline; color: var(--creme); font-weight: 600; font-size: 1.05rem;
+    display: flex; gap: 10px; align-items: baseline; color: var(--creme); font-weight: 500; font-size: 1.05rem;
   }
   .opt .nr { color: var(--leise); font-weight: 700; font-size: .85rem; }
   .opt:not(:disabled):hover { border-color: var(--rot-hell); }
   .ergebnis { display: flex; align-items: center; gap: 12px; }
-  .ergebnis .text { flex: 1; font-weight: 700; font-size: 1.1rem; }
+  .ergebnis .text { flex: 1; font-weight: 600; font-size: 1.1rem; }
   .ergebnis .text small { display: block; font-weight: 400; color: var(--leise); }
   .ergebnis .text.gut { color: var(--gruen-hell); } .ergebnis .text.schlecht { color: var(--rot-hell); } .ergebnis .text.halb { color: #e9b949; }
   .haupt { background: var(--creme); color: #24160c; border: 0; border-radius: 14px; padding: 13px 22px; font-weight: 800; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
@@ -177,14 +177,14 @@
   .balken .spur i { display: block; height: 100%; width: 0; border-radius: 7px; transition: width 1s cubic-bezier(.2, .8, .3, 1) .3s; }
   .balken.gut .spur i { background: var(--gruen); } .balken.schlecht .spur i { background: var(--rot); }
   .balken b { font-variant-numeric: tabular-nums; }
-  .abstand { margin-top: 10px; font-family: var(--hand); font-weight: 700; color: var(--rot); }
+  .abstand { margin-top: 10px; font-family: var(--hand); font-weight: 500; color: var(--rot); }
   .klein { font-size: .88rem; color: var(--blass); }
   .fall { border-top: 1.5px dashed rgba(29, 34, 51, .25); padding-top: 10px; margin-top: 10px; }
   .fall:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
   .fall .wo { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blass); }
   .fall .tinte { font-size: 1.1rem; padding: 0; display: inline; }
   .fall .durch { text-decoration: line-through; text-decoration-color: var(--rot); text-decoration-thickness: 2px; }
-  .fall .rot, .fall .gruen { font-family: var(--hand); font-weight: 700; }
+  .fall .rot, .fall .gruen { font-family: var(--hand); font-weight: 500; }
   .fall .rot { color: var(--rot); } .fall .gruen { color: var(--gruen); }
   .nachlegen { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
   .nachlegen li { display: flex; gap: 10px; align-items: baseline; }
@@ -450,6 +450,7 @@ function urteile(angestrichen) {
   G.zuege.push(zg); G.serie = u.serie; G.punkte = Math.max(0, G.punkte + u.punkte);
   const el = $('zettel'); el.style.transform = ''; el.classList.remove('zieht');
   el.querySelectorAll('.stempel').forEach(s => { s.style.opacity = 0; });
+  if (z.istFalsch) zeichneKringel(el);
   el.querySelector('.antwortfeld').classList.add(z.istFalsch ? 'an' : 'ab');   // gezeichnet wird die Wahrheit
   if (!u.ok) { el.classList.remove('ruettel'); void el.offsetWidth; el.classList.add('ruettel'); }
   if (z.istFalsch && angestrichen) {
@@ -500,7 +501,14 @@ function beende() {
 /* =====================================================================
    Teil 3: Darstellung
    ===================================================================== */
-const KRINGEL = 'M9,24 C4,8 34,2 62,3 C92,4 99,18 94,27 C88,38 44,40 20,36 C4,33 3,20 14,11';
+/* Der Kringel wird in Pixeln zur Größe der Antwort gezeichnet: Eine gedehnte Ellipse schnitte bei mehreren Zeilen in den Text. */
+function zeichneKringel(el) {
+  const svg = el.querySelector('.kringel'), w = svg.clientWidth, h = svg.clientHeight;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.querySelector('path').setAttribute('d', `M22,3 C9,5 3,12 3,${h * .45} C2,${h * .55} 2,${h * .6} 4,${h - 16} C6,${h - 5} 18,${h - 3} 34,${h - 2}`
+    + ` C${w * .4},${h} ${w * .7},${h - 1} ${w - 24},${h - 3} C${w - 8},${h - 5} ${w - 3},${h - 14} ${w - 3},${h * .55} C${w - 1},${h * .45} ${w - 2},${h * .35} ${w - 5},16`
+    + ` C${w - 9},5 ${w - 22},3 ${w - 40},2 C${w * .6},0 ${w * .35},1 9,8`);
+}
 function zeigeZettel(neu) {
   const z = G.stapel[G.i], el = $('zettel');
   el.className = neu ? 'rein' : ''; el.style.transform = ''; el.scrollTop = 0;
@@ -508,7 +516,7 @@ function zeigeZettel(neu) {
     `<div class="kopf"><span>${esc(z.check.lb.titel)}</span><span>Check ${z.check.nr}: ${esc(z.check.kurz)}</span></div>
      <p class="aufgabe">${esc(z.text)}</p>
      <div class="antwortfeld"><span class="lbl">Antwort</span><div class="tinte">${esc(z.gezeigt)}</div>
-       <svg class="kringel" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${KRINGEL}"/></svg>
+       <svg class="kringel" preserveAspectRatio="none"><path/></svg>
        <svg class="haken" viewBox="0 0 40 40"><path d="M5,22 L15,33 L36,6"/></svg>
      </div>
      <div class="randnotiz" id="rand"></div>
