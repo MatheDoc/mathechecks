@@ -97,7 +97,7 @@ body[data-module-key="uebersicht"] .mod-content {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: 268px;
+    width: 292px;
     min-height: 0;
     padding: 14px 12px;
     box-sizing: border-box;
@@ -202,6 +202,11 @@ body[data-module-key="uebersicht"] .mod-content {
     text-align: center;
 }
 
+.leiste .weg > i:first-child {
+    width: 20px;
+    font-size: 1.05rem;
+}
+
 .leiste__inhalt {
     flex: 1 1 auto;
     min-height: 0;
@@ -245,7 +250,7 @@ body[data-module-key="uebersicht"] .mod-content {
 }
 
 .gebiet .wege .weg {
-    padding-left: 42px;
+    padding-left: 44px;
 }
 
 .check-wahl {
@@ -254,7 +259,7 @@ body[data-module-key="uebersicht"] .mod-content {
     gap: 8px;
     align-items: center;
     min-height: 44px;
-    padding: 6px 10px;
+    padding: 3px 10px;
     border-radius: var(--knopf-radius);
     box-sizing: border-box;
     color: inherit;
@@ -351,13 +356,13 @@ body[data-module-key="uebersicht"] .mod-content {
     }
 }
 
-/* Nur Nummern bzw. Symbole */
+/* Eingeklappt nur Nummern bzw. Symbole, überall gleich breit. Knopf, Nummern und Symbole stehen dabei in beiden
+   Zuständen an derselben Stelle (Mitte 34 px): Abstände, Höhen und Schriftgrößen hier nicht ändern. */
 html.leiste-schmal .leiste {
-    width: 72px;
-    padding-inline: 9px;
+    width: 68px;
 }
 
-html.leiste-schmal .check-wahl span {
+html.leiste-schmal :is(.check-wahl, .weg) span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -365,49 +370,13 @@ html.leiste-schmal .check-wahl span {
     clip-path: inset(50%);
 }
 
-/* Zur Startseite geht es dann über die Wege bzw. im Modul über das Menü „…“ */
-html.leiste-schmal .marke {
+/* Zur Startseite geht es dann über die Wege bzw. im Modul über das Menü „…“, zu den Gebieten über „Lernbereiche“ */
+html.leiste-schmal :is(.marke, .gebiete) {
     display: none;
-}
-
-html.leiste-schmal .leiste__kopf {
-    justify-content: center;
 }
 
 html.leiste-schmal .leiste__inhalt {
     scrollbar-width: none;
-}
-
-html.leiste-schmal .check-wahl {
-    grid-template-columns: 1fr;
-    min-height: 42px;
-    padding: 0;
-    font-size: .98rem;
-}
-
-/* Wege als Symbol mit kleiner Beschriftung; die Gebiete stehen dann auf der Seite „Lernbereiche“ */
-html.leiste-schmal .leiste--wege {
-    width: 96px;
-    padding-inline: 8px;
-}
-
-html.leiste-schmal .leiste--wege .weg {
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    min-height: 56px;
-    padding: 7px 0;
-    font-size: .76rem;
-    line-height: 1.2;
-    text-align: center;
-}
-
-html.leiste-schmal .leiste--wege .weg i {
-    font-size: 1.1rem;
-}
-
-html.leiste-schmal .gebiete {
-    display: none;
 }
 
 .leiste-tipp {

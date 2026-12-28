@@ -12,7 +12,7 @@
  * No DOM access apart from theme colors, no Plotly call.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261227-umbau";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261228-ruhig";
 import { zahlDe } from "../utils/zahlformat.js";
 
 const FARBE_GRAPH = "#4363d8";

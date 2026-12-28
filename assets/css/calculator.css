@@ -120,10 +120,6 @@
     font-weight: 400;
 }
 
-.rechner-wahl__popover .menu__item:is(:hover, :focus-visible) {
-    background: var(--accent-soft);
-}
-
 .rechner-wahl__popover .menu__item.is-active {
     background: none;
     color: var(--accent);

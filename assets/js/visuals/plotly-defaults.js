@@ -128,6 +128,8 @@ function wrappedTitleLayout(el, title, marginTop) {
 }
 
 function applyTitleWrap(el, layout) {
+    // Als Objekt, auch wenn der Graph noch verborgen ist: Plotly kann „title.text“ sonst später nicht setzen
+    if (typeof layout.title === "string") layout.title = { text: layout.title };
     const title = layout.title;
     if (!title) return;
     const marginTop = layout.margin?.t ?? 100; // Plotly-Standard
@@ -135,9 +137,7 @@ function applyTitleWrap(el, layout) {
     const wrapped = wrappedTitleLayout(el, title, marginTop);
     if (!wrapped) return;
     el._mcTitle.text = wrapped.text;
-    layout.title = typeof title === "string"
-        ? { text: wrapped.text }
-        : { ...title, text: wrapped.text };
+    layout.title = { ...title, text: wrapped.text };
     layout.margin = { ...(layout.margin || {}), t: wrapped.marginTop };
 }
 

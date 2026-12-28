@@ -46,13 +46,13 @@
         else if (link.closest('.leiste__inhalt')) zu();
     }, true);
 
-    // Schmale Leiste: Name des Checks neben der Nummer (Maus und Tastatur)
+    // Schmale Leiste: Name neben der Nummer bzw. dem Symbol (Maus und Tastatur)
     const tipp = document.createElement('div');
     tipp.className = 'leiste-tipp';
     tipp.setAttribute('aria-hidden', 'true');
     document.body.appendChild(tipp);
     const zeigeTipp = (event) => {
-        const wahl = event.target.closest?.('.check-wahl');
+        const wahl = event.target.closest?.('.check-wahl, .weg');
         const an = Boolean(wahl) && form() === 'schmal';
         tipp.classList.toggle('ist-an', an);
         if (!an) return;

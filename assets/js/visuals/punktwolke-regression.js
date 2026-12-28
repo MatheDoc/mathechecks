@@ -1,4 +1,4 @@
-import { themeTextColor } from "./plotly-defaults.js?v=20261227-umbau";
+import { themeTextColor } from "./plotly-defaults.js?v=20261228-ruhig";
 
 const REGRESSION_TYPES = [
     {
