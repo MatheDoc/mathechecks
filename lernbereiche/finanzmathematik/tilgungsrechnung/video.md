@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: tilgungsrechnung
 gebiet: finanzmathematik
-page_css: /assets/css/video.css?v=20261227-umbau
+page_css: /assets/css/video.css?v=20261228-start
 permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/video.html
 ---
 

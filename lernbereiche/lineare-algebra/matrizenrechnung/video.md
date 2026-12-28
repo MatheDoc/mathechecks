@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: matrizenrechnung
 gebiet: lineare-algebra
-page_css: /assets/css/video.css?v=20261227-umbau
+page_css: /assets/css/video.css?v=20261228-start
 permalink: /lernbereiche/lineare-algebra/matrizenrechnung/video.html
 ---
 

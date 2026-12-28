@@ -171,7 +171,9 @@ html.leiste-oben .vid-frame {
     inset: 0;
     z-index: 3;
     display: grid;
-    place-items: center;
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
     background: var(--video-grund);
 }
 

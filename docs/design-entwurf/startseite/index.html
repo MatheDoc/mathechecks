@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf Startseite MatheChecks</title>
+<meta name="claude:search" content="Anklickbarer Entwurf der neuen Startseite von MatheChecks, einer Lernplattform für Mathe in der Oberstufe. Oben ein Suchfeld für das Thema, danach vier Antworten zur eigenen Lage: verstehen, üben, prüfen, herausfordern. Indigofarbene Leiste links, umschaltbar zwischen neuem und wiederkehrendem Besuch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="start.css">
+</head>
+<body>
+<div class="entwurf" role="group" aria-label="Ansicht des Entwurfs">
+  <span>Entwurf</span>
+  <button type="button" id="neu" aria-pressed="true">Zum ersten Mal hier</button>
+  <button type="button" id="wieder" aria-pressed="false">Wiederkehrend</button>
+</div>
+<div class="rahmen">
+  <aside class="leiste">
+    <a class="marke" href="https://www.mathechecks.de/"><img src="logo.svg" alt="" width="30" height="30"><b>MatheChecks</b></a>
+    <nav id="wege" aria-label="Bereiche"></nav>
+  </aside>
+  <div class="ecke">
+    <a class="knopf nur-neu" href="https://www.mathechecks.de/konto.html">Anmelden</a>
+    <span class="stufe nur-wieder" title="Deine Stufe">12</span>
+    <span class="punkte" aria-hidden="true"><i class="fa-solid fa-ellipsis"></i></span>
+  </div>
+  <main>
+    <div class="mitte">
+      <section class="zurueck nur-wieder" aria-label="Weitermachen">
+        <a class="weiter" href="https://www.mathechecks.de/lernbereiche/stochastik/binomialverteilung/training.html#check-2"><span><b>Weiter</b> Training: Bernoulli-Parameter</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="meine" href="https://www.mathechecks.de/meine-checks/"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span><b>Klausur 14. Januar</b> 9 Checks</span></a>
+      </section>
+      <h1>Mathe <em>checken.</em></h1>
+      <p class="worum">Videos, Aufgaben und Tests für die Oberstufe.<span class="nur-neu"> Zum Loslegen brauchst du kein Konto.</span></p>
+
+      <div class="suche">
+        <label for="feld">Womit brauchst du Hilfe?</label>
+        <div class="feld">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="feld" type="text" role="combobox" aria-expanded="false" aria-controls="treffer" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="z. B. Binomialverteilung">
+          <button type="button" id="leeren" aria-label="Eingabe löschen" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div id="treffer" role="listbox" aria-label="Passende Themen" hidden></div>
+      </div>
+
+      <section id="beispiele" aria-label="Beliebte Themen"></section>
+      <section id="lage" aria-live="polite" hidden></section>
+    </div>
+    <footer><span>© 2026 Dr. Sven Führing</span><span>Konzept · Über mich · Impressum · Datenschutz</span></footer>
+  </main>
+</div>
+<script src="daten.js"></script>
+<script src="suche.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 @import "../../../aufgaben/runtime/feld.css?v=20261227-umbau";
 @import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
 @import "./modul-abschluss.css?v=20261227-umbau";
-@import "./knopf.css?v=20261227-umbau";
+@import "./knopf.css?v=20261228-start";
 @import "./cards.css?v=20261227-rand";
 @import "./seite.css?v=20261227-menue";
 @import "./test.css?v=20261227-umbau";
@@ -91,6 +91,10 @@
   --leiste-akzent: #bac2ff;
   --leiste-wahl: #ffffff;
   --leiste-wahl-text: #272663;
+  /* Gelb hat nur eine Bedeutung: „hier geht es für dich weiter“ (Startseite, Ende des Videos) */
+  --weiter: #ffd257;
+  --weiter-dark: #c99a1c;
+  --on-weiter: #231c00;
   --page-pad-inline: clamp(16px, 2.2vw, 28px);
   --page-pad-top: 12px;
   --scrollbar-thumb: rgba(255, 255, 255, 0.14);
@@ -494,123 +498,7 @@ img{
 }
 
 
-/* ===== Startseite (page-home) ===== */
-body.page-home .shell-main {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  position: relative;
-}
-
-.site-home {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.site-home__hero {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 3rem 1.5rem;
-}
-
-.site-home__hero-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-  width: min(100%, 920px);
-}
-
-.site-home__title {
-  font-size: clamp(2.6rem, 6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: var(--text);
-  margin: 0;
-}
-
-.site-home__title em {
-  font-style: italic;
-  font-weight: 500;
-  color: var(--text-dim);
-}
-
-.site-home__wege {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-  margin-top: 1.5rem;
-}
-
-.site-home__weg {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 15px 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel-solid);
-  color: var(--text-body);
-  text-align: left;
-  text-decoration: none;
-  transition: border-color 150ms ease;
-}
-
-.site-home__weg:hover {
-  border-color: var(--accent);
-}
-
-.site-home__weg:active {
-  background: var(--accent-soft);
-}
-
-.site-home__weg:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.site-home__weg-name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.site-home__weg-icon {
-  font-size: 1rem;
-  color: var(--accent);
-}
-
-.site-home__weg-text {
-  font-size: 0.92rem;
-  line-height: 1.4;
-}
-
-@container mitte (max-width: 860px) {
-  .site-home__wege {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@container mitte (max-width: 460px) {
-  .site-home__wege {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* ===== Fußzeile (site-footer.html) ===== */
 .site-home__footer {
   position: relative;
   z-index: 1;

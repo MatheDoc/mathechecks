@@ -1,0 +1,112 @@
+/* Farben und Maße aus assets/css/shared.css und knopf.css übernommen */
+:root{color-scheme:light dark;--bg:light-dark(#eff0f6,#111218);--panel:light-dark(#fff,#1a1b24);--border:light-dark(#dbddea,#323442);--text:light-dark(#1a1b33,#e9eaf3);--dim:light-dark(#585b77,#a6a9c1);--rand:light-dark(#8b8fa9,#6c7089);--accent:light-dark(#4b43c1,#abb3ff);--on:light-dark(#fff,#151636);--soft:light-dark(#e6eaff,#292b53);--gelb:#ffd257;--gelb-kante:#c99a1c;--leiste:light-dark(#242660,#18193c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body:not(.w) .nur-wieder,body.w .nur-neu{display:none!important}
+
+.entwurf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:52px;padding:4px 12px;background:#0b0b10;color:#c9cbe0;font-size:14px}
+.entwurf button{min-height:44px;padding:0 14px;border:0;border-radius:7px;background:none}
+.entwurf button[aria-pressed=true]{background:#33354a;color:#fff;font-weight:600}
+
+.rahmen{position:relative;display:grid;grid-template-columns:268px minmax(0,1fr);min-height:calc(100dvh - 52px)}
+.leiste{padding:20px 12px;background:var(--leiste);color:#f0f3ff}
+.marke{display:flex;align-items:center;gap:12px;min-height:44px;margin-bottom:12px;padding:0 10px;font-size:18px}
+.marke img{flex:none}
+.leiste nav{display:grid;gap:2px}
+.leiste nav a,.leiste nav span{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:15px}
+.leiste nav a:hover{background:#ffffff14}
+.leiste nav i{width:20px;text-align:center;color:#bac2ff}
+.leiste nav .hier,.leiste nav .hier:hover{background:#fff;color:#272663;font-weight:600}
+.leiste nav .hier i{color:inherit}
+.leiste nav span{min-height:34px;margin-top:10px;font-size:14px;color:#b5bae5}
+
+.ecke{position:absolute;top:8px;right:20px;display:flex;align-items:center;gap:10px}
+.knopf{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1.5px solid var(--border);border-radius:7px;background:var(--panel);font-size:15px;font-weight:600}
+.punkte{display:grid;place-items:center;width:44px;height:44px;font-size:18px}
+.stufe{display:grid;place-items:center;width:38px;height:38px;border:3px solid var(--accent);border-radius:50%;font-size:14px;font-weight:700}
+
+main{display:flex;flex-direction:column}
+.mitte{flex:1;width:100%;max-width:808px;margin:0 auto;padding:84px 24px 40px}
+h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+h1 em{color:var(--dim);font-weight:600}
+.worum{margin:10px 0 0;font-size:17px;color:var(--dim)}
+
+.zurueck{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.weiter,.meine{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 18px;border-radius:7px}
+.weiter{flex:1 1 340px;justify-content:space-between;background:var(--gelb);box-shadow:0 3px 0 var(--gelb-kante);color:#231c00}
+.weiter b{margin-right:8px}
+.meine{flex:1 1 240px;border:1.5px solid var(--border);background:var(--panel)}
+.meine i{color:var(--accent)}.meine b{margin-right:8px}
+
+.suche{position:relative;margin-top:32px}
+.suche label{display:block;margin-bottom:10px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.feld{position:relative}
+.feld>i{position:absolute;left:20px;top:50%;translate:0 -50%;font-size:18px;color:var(--accent);pointer-events:none}
+.feld input{width:100%;height:64px;padding:0 60px 0 54px;border:2px solid var(--rand);border-radius:12px;background:var(--panel);color:inherit;font:inherit;font-size:20px}
+.feld input::placeholder{color:var(--dim);opacity:1}
+.feld input:focus{border-color:var(--accent);outline:3px solid color-mix(in srgb,var(--accent) 28%,transparent);outline-offset:0}
+#leeren{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:8px;background:none;font-size:18px;color:var(--dim)}
+#treffer{position:absolute;z-index:5;inset:calc(100% + 6px) 0 auto;max-height:min(420px,52dvh);overflow-y:auto;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--panel);box-shadow:0 14px 34px #0b0c2433}
+.t{display:flex;align-items:center;gap:14px;min-height:54px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.t>i{width:22px;text-align:center;color:var(--accent)}
+.t b{display:block;font-weight:600;line-height:1.3}
+.t small{font-size:14px;color:var(--dim)}
+.t[aria-selected=true],.t:hover{background:var(--soft)}
+.nichts{padding:12px}
+.nichts a,.alle{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+#beispiele{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.chip{min-height:44px;padding:0 16px;border:1.5px solid var(--border);border-radius:7px;background:var(--panel);font-size:15px;font-weight:500}
+.chip:hover{border-color:var(--rand)}
+.alle{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+
+#lage{margin-top:28px}
+#lage h2{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+#lage .ort{margin:2px 0 0;color:var(--dim);font-size:15px}
+.antworten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.a{display:flex;align-items:center;gap:16px;min-height:84px;padding:12px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--panel);text-align:left;width:100%}
+.a:hover{border-color:var(--rand)}
+.a>i:first-child{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:var(--soft);color:var(--accent);font-size:19px}
+.a span{flex:1}
+.a b{display:block;font-size:17px;line-height:1.3}
+.a small{display:block;font-size:14px;line-height:1.35;color:var(--dim)}
+.a.passt,.a[aria-expanded=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.a>i:last-child{color:var(--dim)}
+.teile{grid-column:1/-1;padding:16px 18px;border:1.5px solid var(--accent);border-radius:12px;background:var(--panel)}
+.teile h3{margin:0 0 8px;font-size:17px}
+.teile div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+.teile a{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;margin-inline:-10px;border-radius:8px;line-height:1.3}
+.teile a:hover{background:var(--soft)}
+.teile a b{flex:none;width:24px;text-align:right;color:var(--accent)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:18px 24px;border-top:1px solid var(--border);font-size:14px;color:var(--dim)}
+
+@media(max-width:1199.98px){
+  .rahmen{grid-template-columns:96px minmax(0,1fr)}
+  .leiste{padding-inline:6px}.marke{justify-content:center;padding-inline:0}.marke b,.leiste nav .g{display:none}
+  .leiste nav a{flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:4px;font-size:12.5px;text-align:center;line-height:1.15}
+}
+@media(max-width:999.98px){
+  .rahmen{display:block}
+  .leiste{display:flex;align-items:center;height:56px;padding:0 12px}
+  .marke{margin:0;padding:0}.marke b{display:inline}.leiste nav{display:none}
+  .ecke{top:6px;right:8px;color:#f0f3ff}.ecke .knopf{background:none;border-color:#ffffff4d;min-height:44px}.stufe{border-color:#bac2ff}
+  main{min-height:calc(100dvh - 108px)}.mitte{padding-top:40px}
+}
+@media(max-width:599.98px){
+  .mitte{padding:24px 16px 32px}.worum{font-size:16px}
+  .zurueck{gap:10px;margin-bottom:24px}
+  .suche{margin-top:22px}.suche label,#lage h2{font-size:20px}
+  .feld input{height:58px;font-size:18px;padding-left:48px}.feld>i{left:17px}#leeren{top:7px}
+  .antworten,.teile div{grid-template-columns:minmax(0,1fr)}.antworten{gap:10px}
+  .a{min-height:68px;padding:9px 14px;gap:14px}
+  footer{padding:16px}
+}
+@media(max-width:419.98px){.marke b{display:none}}
+/* Thema gewählt: Kopf rückt auf schmalen Bildschirmen weg, damit alle vier Antworten ohne Scrollen passen */
+@media(max-width:599.98px){body.gewaehlt h1,body.gewaehlt .worum,body.gewaehlt .zurueck{display:none}body.gewaehlt .suche{margin-top:0}#lage{margin-top:20px}}

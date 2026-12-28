@@ -1,0 +1,519 @@
+/* ═══ Startseite (_includes/home.html, assets/js/start.js) ═══
+   Umbruch: ab 700 px Fensterbreite Antworten und Checks zweispaltig (derselbe Wert in start.js). */
+
+body.page-home .shell-main {
+    padding: 0;
+}
+
+body.page-home .shell-inhalt,
+.start {
+    display: flex;
+    flex-direction: column;
+}
+
+.start {
+    flex: 1;
+    color: var(--text);
+}
+
+.start [hidden],
+html:not(.gast) .start .nur-gast,
+html.gast .start .nur-konto {
+    display: none;
+}
+
+.start a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.start :is(a, button):focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.start__spalte {
+    flex: 1;
+    box-sizing: border-box;
+    width: min(100%, 808px);
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+}
+
+.start__titel {
+    margin: 0;
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+}
+
+.start__titel em {
+    color: var(--text-dim);
+    font-style: italic;
+    font-weight: 600;
+}
+
+.start__worum {
+    margin: 10px 0 0;
+    color: var(--text-dim);
+    font-size: 1.06rem;
+}
+
+/* ── Begrüßung ── */
+
+.start-gruss {
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.start-gruss h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.start-gruss p {
+    position: relative;
+    width: fit-content;
+    margin: 6px auto 0;
+    color: var(--text-dim);
+}
+
+/* neben dem Datum, ohne es beim Nachladen zu verschieben */
+.start-streak {
+    position: absolute;
+    left: 100%;
+    margin-left: 12px;
+    color: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.start-streak i {
+    color: var(--amber);
+}
+
+/* Streak läuft noch, heute aber noch nichts gemacht */
+.start-streak.ist-offen,
+.start-streak.ist-offen i {
+    color: var(--text-dim);
+}
+
+/* ── Wiederkommen: Weiter und Meine Checks ── */
+
+.start-zurueck {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 34px;
+}
+
+.start-weiter,
+.start-meine {
+    display: flex;
+    flex: 1 1 260px;
+    align-items: center;
+    gap: 14px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 60px;
+    padding: 8px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
+    box-shadow: 0 3px 0 var(--border);
+}
+
+.start .start-weiter {
+    border-color: transparent;
+    background: var(--weiter);
+    box-shadow: 0 3px 0 var(--weiter-dark);
+    color: var(--on-weiter);
+}
+
+.start-meine:hover {
+    border-color: var(--field-border);
+}
+
+.start-weiter:hover {
+    filter: brightness(1.04);
+}
+
+.start-meine > i {
+    color: var(--accent);
+}
+
+/* je eine Zeile, damit beim Nachladen nichts springt */
+:is(.start-weiter, .start-meine) span {
+    flex: 1;
+    min-width: 0;
+}
+
+:is(.start-weiter, .start-meine) :is(b, small) {
+    display: block;
+    overflow: hidden;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:is(.start-weiter, .start-meine) small {
+    font-size: .92rem;
+}
+
+/* ── Suchfeld ── */
+
+.start-suche {
+    position: relative;
+    margin-top: 32px;
+}
+
+.start-suche label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+.start-feld {
+    position: relative;
+}
+
+.start-feld > i {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    translate: 0 -50%;
+    color: var(--accent);
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.start-feld input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 64px;
+    padding: 0 60px 0 54px;
+    border: 2px solid var(--field-border);
+    border-radius: 12px;
+    background: var(--panel-solid);
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+}
+
+.start-feld input::placeholder {
+    color: var(--text-dim);
+    opacity: 1;
+}
+
+.start-feld input:focus {
+    border-color: var(--accent);
+    outline: 3px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.start-feld button {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    translate: 0 -50%;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.start-treffer {
+    position: absolute;
+    z-index: 5;
+    inset: calc(100% + 6px) 0 auto;
+    max-height: min(420px, 52dvh);
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--dropdown-bg);
+    box-shadow: var(--dropdown-shadow);
+}
+
+.start-treffer p {
+    margin: 0;
+    padding: 10px 12px;
+    line-height: 1.45;
+}
+
+.start-t {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 54px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.start-t > i {
+    width: 22px;
+    color: var(--accent);
+    text-align: center;
+}
+
+.start-t b {
+    display: block;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.start-t small {
+    color: var(--text-dim);
+    font-size: .88rem;
+}
+
+.start-t:hover,
+.start-t[aria-selected="true"] {
+    background: var(--accent-soft);
+}
+
+.start .start-treffer a,
+.start .start-alle {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ── Beispiele ── */
+
+.start-beispiele {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.start-chip {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--knopf-radius);
+    background: var(--panel-solid);
+    color: inherit;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.start-chip:hover {
+    border-color: var(--field-border);
+}
+
+.start-alle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+}
+
+/* ── Lage: vier Antworten ── */
+
+.start-lage {
+    margin-top: 28px;
+}
+
+.start-lage h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+}
+
+.start-lage__ort {
+    margin: 2px 0 0;
+    color: var(--text-dim);
+    font-size: .95rem;
+}
+
+.start-antworten,
+.start-checks > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.start-antworten {
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.start-a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 84px;
+    padding: 12px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-solid);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.start-a:hover {
+    border-color: var(--field-border);
+}
+
+.start-a > i:first-child {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.15rem;
+}
+
+.start-a > i:last-child {
+    color: var(--text-dim);
+}
+
+.start-a span {
+    flex: 1;
+    min-width: 0;
+}
+
+.start-a b {
+    display: block;
+    font-size: 1.06rem;
+    line-height: 1.3;
+}
+
+.start-a small {
+    display: block;
+    color: var(--text-dim);
+    font-size: .88rem;
+    line-height: 1.35;
+}
+
+.start-a.ist-passend,
+.start-a[aria-expanded="true"] {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.start-checks {
+    grid-column: 1 / -1;
+    padding: 16px 18px;
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    background: var(--panel-solid);
+    scroll-margin: 12px;
+}
+
+.start-checks h3 {
+    margin: 0 0 8px;
+    font-size: 1.06rem;
+    font-weight: 700;
+}
+
+.start-checks > div {
+    gap: 2px 14px;
+}
+
+.start-checks a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-inline: -10px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    line-height: 1.3;
+}
+
+.start-checks a:hover {
+    background: var(--accent-soft);
+}
+
+.start-checks a b {
+    flex: none;
+    width: 24px;
+    color: var(--accent);
+    text-align: right;
+}
+
+@media (min-width: 1000px) and (min-height: 700px) {
+    .start__spalte {
+        padding-top: 60px;
+    }
+}
+
+@media (max-width: 699.98px) {
+    .start__spalte {
+        padding: 18px 16px 32px;
+    }
+
+    .start-antworten,
+    .start-checks > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .start-antworten {
+        gap: 10px;
+    }
+
+    .start-a {
+        gap: 14px;
+        min-height: 68px;
+        padding: 9px 14px;
+    }
+
+    .start-zurueck {
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    .start-suche {
+        margin-top: 22px;
+    }
+
+    .start-feld input {
+        height: 58px;
+        padding-left: 48px;
+        font-size: 1.12rem;
+    }
+
+    .start-feld > i {
+        left: 17px;
+    }
+
+    /* Thema gewählt: der Kopf macht Platz, damit alle vier Antworten zu sehen sind */
+    .start.ist-gewaehlt :is(.start-gruss, .start__titel, .start__worum, .start-zurueck) {
+        display: none;
+    }
+
+    .start.ist-gewaehlt .start-suche {
+        margin-top: 0;
+    }
+
+    .start-lage {
+        margin-top: 20px;
+    }
+}
