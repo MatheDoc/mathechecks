@@ -28,7 +28,7 @@ Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 
 ## Wertung
 
-Höchstens 0,2 % neben der Lösung ist sehr gut, höchstens 5 % brauchbar. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Höchstens 0,2 % neben der Lösung ist sehr gut, höchstens 5 % brauchbar. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 - 0 Punkte bringen in Entscheidung 1 die Summe der Zahlungen, nur eine der Zahlungen, eine falsche Zeit; in Entscheidung 2 Phistos Zuwachs geteilt durch die Jahre und der Zinssatz des Bankhauses. `ziehe` verwirft Zahlensätze, bei denen einer dieser Werte in die Wertung fiele.
 - Schätzen: Ein fester Anteil an einer naheliegenden Größe bringt im Mittel höchstens 22 von 100 Punkten.

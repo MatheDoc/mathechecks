@@ -38,7 +38,7 @@ Nach dem Anfangskapital fragt niemand vorher, das wäre die Entscheidung.
 
 ## Wertung
 
-Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 Punkte im Mittel (von 100), wenn man falsch rechnet:
 

@@ -39,7 +39,6 @@
   /* ================= Links der Pakt, wie er gerade steht ================= */
   function links(s) {
     const { wer } = s, ort = wer.ort;
-    if (K.ab(7)) return karte('Kontoauszug zum Pakt', dl([['Offen seit Silvester', eur(s.L)], ['Zinsen für dieses Jahr', offen], ['Letzte Zahlung', offen], ['Zinssatz im Jahr', pz(s.p2)], ['Annuität im Vertrag', eur(s.Av)]]) + Zeitstrahl.linie({ n: s.l, heute: s.l, striche: true, sagt: 'heute ist die letzte Zahlung' }), SILVESTER) + notiz();
     if (K.ab(4)) return karte(`Pakt für ${ort}`, dl([['Heute offen', K.geloest(4) ? eur(s.F) : offen], ['Zinssatz im Jahr', vorher(pz(s.p)) + pz(s.p2)], ['Annuität bisher', eur(s.A)], ['Noch', jahre(s.l)]]) + Zeitstrahl.linie({ n: s.w, heute: s.j, hell: [s.j, s.w], striche: true, sagt: `Jahre seit der Sondertilgung, heute ist Jahr ${s.j}, Ende im Jahr ${s.w}` }), `Der Zeitstrahl beginnt beim Schatz. ${SILVESTER}`) + notiz();
     const ziel = K.ab(2); return karte(`Pakt für ${ort}`, dl([['Heute offen', eur(s.R)], ['Zinssatz im Jahr', pz(s.p)], ['Annuität', eur(s.A)], ['Läuft noch', jahre(s.m)]]) + Zeitstrahl.linie({ n: s.m, striche: true, ...ziel ? { oben: [[s.w, 'Wunsch-Ende']], hell: [0, s.w] } : {}, sagt: `noch ${s.m} Zahlungen` }), SILVESTER) + notiz();
   }
@@ -48,8 +47,7 @@
     return was === 0 ? ['moder', `Willkommen im Untergeschoss! Ich bin Herr Moder, Abteilung Verträge. ${gross(wer.der)} hat einen Pakt mit Herrn Phisto: ${eur(s.R)} sind noch offen, jedes Jahr werden ${eur(s.A)} gezahlt, noch ${jahre(s.m)} lang.<p style="margin-top:8px">Jetzt hat ${wer.er} eine alte Schatzkiste gefunden und will damit schneller fertig werden. Wir rechnen aus, wie viel davon in den Pakt muss.</p>`]
       : was === 'schatz' ? ['moder', `Jetzt öffnen wir die Kiste. Der Pakt soll schon in ${jahren(s.w)} enden statt in ${s.m}. Die Annuität bleibt bei ${eur(s.A)}. Dafür wird heute ein Teil der ${eur(s.R)} auf einen Schlag getilgt, das heißt Sondertilgung. Wie viel muss aus der Kiste?`]
       : was === 4 ? ['moder', `${jahre(s.j)} sind vergangen. So lange war der Zinssatz fest, das heißt Zinsbindung, und die endet heute. Ab jetzt verlangt Herr Phisto ${pz(s.p2)} im Jahr statt ${pz(s.p)}. In ${jahren(s.l)} soll trotzdem Schluss sein. Zuerst sehen wir nach, was noch offen ist.`]
-      : was === 'neueannuitaet' ? ['moder', `Wir brauchen eine neue Annuität. Offen sind ${eur(s.F)}, dafür gelten ab heute ${pz(s.p2)} im Jahr. Gezahlt wird jedes Jahr zu Silvester derselbe Betrag, und in ${jahren(s.l)} soll alles abbezahlt sein. Was tragen wir ein?`]
-      : was === 7 ? ['phisto', `So, der letzte Tag! Im Vertrag stand am Ende eine glatte Annuität von ${eur(s.Av)}. Deshalb geht die letzte Zahlung nicht genau auf, sie muss einzeln berechnet werden.<p style="margin-top:8px">Stimmt sie auf den Cent, ist der Pakt erledigt. Fehlt auch nur einer, gehört die Seele mir.</p>`] : null; };
+      : was === 'neueannuitaet' ? ['moder', `Wir brauchen eine neue Annuität. Offen sind ${eur(s.F)}, dafür gelten ab heute ${pz(s.p2)} im Jahr. Gezahlt wird jedes Jahr zu Silvester derselbe Betrag, und in ${jahren(s.l)} soll alles abbezahlt sein. Was tragen wir ein?`] : null; };
 
   /* ================= Lauf: erst die Sondertilgung, dann Jahr für Jahr ================= */
   function lauf(s, e, { von, start, q, A, n, bis, blass, warten, schatz }) {
@@ -70,9 +68,9 @@
     stelle: s => ({ rede: ['phisto', `Ich nehme die ${eur(s.F)} und schlage ${pz(s.p2)} Zinsen auf, das sind ${eur(cent(s.F * s.q2))}. Verteilt auf ${jahre(s.l)} macht das ${eur(cent(s.rat2))} im Jahr. Ein Preis unter Freunden!`],
       auftrag: 'Welche Annuität kommt jetzt in den Pakt?', ziel: `Ziel: jedes Jahr dieselbe Zahlung, und in ${jahren(s.l)} ist genau alles abbezahlt.`, einheit: '€', knopf: 'Eintragen', leer: 'Trage einen Betrag ein.' }) });
 
-  S_.starte({ key: 'cent', titel: 'Auf den Cent', logik: L, ablauf: [0, 1, 2, 3, schatz, 4, 5, 6, neueannuitaet, 7], formeln: ['annuitaet', 'laufzeit', 'restschuld'], links, meldung, kulisse: NachtBilder.keller, z: { frei: 1 },
+  S_.starte({ key: 'cent', titel: 'Auf den Cent', logik: L, ablauf: [0, 1, 2, 3, schatz, 4, 5, 6, 7, neueannuitaet], formeln: ['annuitaet', 'laufzeit', 'restschuld'], links, meldung, kulisse: NachtBilder.keller, z: { frei: 1 },
     start: { titel: 'Wer will den Pakt loswerden?', text: 'Der Pakt läuft seit ein paar Jahren, und Herr Phisto freut sich über jedes weitere. Dann taucht eine Schatzkiste auf. Such dir jemanden aus und bring den Pakt zu Ende, bis auf den letzten Cent.' },
-    saetze: s => ['Der Pakt ist erledigt, die Seele bleibt, wo sie ist.', `Beim nächsten Mal kann der Zinssatz auch ${s.zins === 'steigt' ? 'fallen' : 'steigen'}.`], knopf: 'Anderen Pakt wählen' });
+    saetze: s => [`Die letzte Zahlung: ${eur(s.letzte)}. Herr Phisto hat dreimal nachgezählt, es fehlt kein Cent. Die Seele bleibt, wo sie ist.`, `Beim nächsten Mal kann der Zinssatz auch ${s.zins === 'steigt' ? 'fallen' : 'steigen'}.`], knopf: 'Anderen Pakt wählen' });
 })();
 </script>
 </body>

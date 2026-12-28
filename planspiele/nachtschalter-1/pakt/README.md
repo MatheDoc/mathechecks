@@ -28,7 +28,7 @@ Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 
 ## Wertung
 
-Höchstens 0,2 % neben der Lösung ist sehr gut. Brauchbar ist in Entscheidung 1 höchstens 5 %, in Entscheidung 2 höchstens 2 % daneben, weil die typischen Fehler dort dicht liegen. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Höchstens 0,2 % neben der Lösung ist sehr gut. Brauchbar ist in Entscheidung 1 höchstens 5 %, in Entscheidung 2 höchstens 2 % daneben, weil die typischen Fehler dort dicht liegen. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 - 0 Punkte bringen in Entscheidung 1 Phistos Rat, der Kredit ohne Zinsen verteilt, nur Zinsen und einmal Zinsen; in Entscheidung 2 alle offenen Zahlungen, Anfang statt Ende, ganze Annuität getilgt und gleichmäßige Tilgung. `ziehe` verwirft Zahlensätze, bei denen einer dieser Werte in die Wertung fiele.
 - Schätzen: Ein fester Anteil an einer naheliegenden Größe bringt im Mittel höchstens 53 von 100 Punkten.

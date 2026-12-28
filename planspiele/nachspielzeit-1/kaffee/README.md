@@ -38,7 +38,7 @@ Sechs kleine und zwei große.
 
 ## Wertung
 
-Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 2 % brauchbar, sonst daneben. „Brauchbar“ ist enger als in den meisten Kapiteln, damit eine Zeile zu viel oder zu wenig auffällt. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 2 % brauchbar, sonst daneben. „Brauchbar“ ist enger als in den meisten Kapiteln, damit eine Zeile zu viel oder zu wenig auffällt. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 - 0 Punkte bringen: Ralles Rat (gleichmäßig getilgt; offene Zahlungen addiert), Zahlung ohne Zinsen abgezogen, eine Zeile oder ein Jahr daneben, der Stand von heute.
 - Die Tilgung vom Vorjahr bringt 50 Punkte, der Bericht nennt den Fehler.

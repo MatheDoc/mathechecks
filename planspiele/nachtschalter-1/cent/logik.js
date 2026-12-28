@@ -2,7 +2,7 @@
 /* Auf den Cent, Spiellogik ohne Oberfläche (README.md). Braucht kern.js, klienten.js, renten.js und bank.js.
    Heute sind R offen, Annuität A, noch m Jahre. Der Pakt soll schon in w Jahren enden: D ist dafür heute höchstens offen, X = R − D wird sofort getilgt.
    Nach j Jahren endet die Zinsbindung, dann ist F offen, es bleiben l Jahre zu p2 %. A2: neue Annuität, im Vertrag steht Av (auf 10 € gerundet).
-   Am letzten Silvester steht die Restschuld L auf dem Auszug, fällig ist L · q2. */
+   Am letzten Silvester steht die Restschuld L auf dem Auszug, fällig ist L · q2: Diese letzte Zahlung nennt die Bilanz. */
 const Cent = (() => {
   const { NB, zufall, eur, tz, GROSS } = Kern, { jahre, jahren, pz, fak, qt, kurz } = Klienten, B = Bank, { cent, rund, d0, fern, faktor, rest } = B, R_ = Renten;
   const LEUTE = { ...B.PERSONAL, schausteller: 'Der Schausteller', kapitaenin: 'Die Kapitänin', graefin: 'Die Gräfin' };
@@ -23,7 +23,7 @@ const Cent = (() => {
   }
 
   function fragen(s) {
-    const { wer, p, q, A, R, m, w, D, v, Rv, S, nS, j, l, F, p2, q2, A2, N2, Av, L: Lz, letzte, wahl } = s, L = [], neu = o => L.push(B.frage(o)), ich = wer.wer, i = p / 100, i2 = p2 / 100, t = x => tz(x), Q = qt(p), Q2 = qt(p2), zi = R * i;
+    const { wer, p, q, A, R, m, w, D, v, Rv, S, nS, j, l, F, p2, q2, A2, N2, wahl } = s, L = [], neu = o => L.push(B.frage(o)), ich = wer.wer, i = p / 100, i2 = p2 / 100, t = x => tz(x), Q = qt(p), Q2 = qt(p2), zi = R * i;
     [() => neu({ id: 'pause', wer: ich, frage: `Und wenn ich dieses Jahr einfach nichts zahle? Auf welchen Betrag wachsen die ${eur(R)} dann bis Silvester?`, soll: R * q, bekannt: [[zi, 'nur der Betrag der Zinsen'], [R * q - A, 'der Betrag nach der normalen Zahlung'], [R + A, 'der Betrag mit der Annuität obendrauf']],
         tipp: 'Bei einer Tilgungspause kommen die Zinsen einfach dazu.', weg: `$${t(R)}\\cdot ${Q}\\approx ${t(cent(R * q))}$`, merke: `Mit einer Pause wären es ${eur(cent(R * q))}` }),
      () => neu({ id: 'tilgung', wer: ich, frage: `Ich zahle ${eur(A)} im Jahr. Wie viel davon senkt beim nächsten Mal wirklich die Schulden?`, soll: A - zi, bekannt: [[A, 'die ganze Annuität'], [zi, 'der Betrag der Zinsen'], [R * q - A, 'die Restschuld nach einem Jahr']],
@@ -41,13 +41,12 @@ const Cent = (() => {
     const v2 = o => neu({ zwei: true, ...o });
     v2({ id: 'restf', wer: 'ewig', frage: `Nach dem Schatz waren noch ${eur(cent(D))} offen. Seitdem sind ${jahre(j)} vergangen, mit ${eur(A)} jedes Jahr zu Silvester. Wie viel ist heute offen?`, soll: F, bekannt: [[D - j * A, 'der Betrag ohne Zinsen'], [D * q ** j, 'der Betrag ganz ohne Zahlungen'], [rest(D, q2, A, j), 'der Betrag mit dem neuen Zinssatz'], [rest(R, q, A, j), 'der Betrag ohne den Schatz'], [rest(D, q, A, j - 1), 'der Betrag ein Jahr früher'], [rest(D, q, A, j + 1), 'der Betrag ein Jahr später']],
       tipp: `Hier hilft die Restschuldformel. Bis heute galten noch ${pz(p)}.`, weg: `$${t(cent(D))}\\cdot ${Q}^{${j}}-\\frac{${t(A)}\\cdot (${Q}^{${j}}-1)}{${t(i)}}\\approx ${t(F)}$`, merke: `Heute sind noch ${eur(F)} offen` });
+    v2({ id: 'zinsbisher', wer: ich, frage: `Seit dem Schatz habe ich ${j}-mal ${eur(A)} gezahlt, und die Schuld ist nur von ${eur(cent(D))} auf ${eur(F)} gesunken. Wie viel von meinem Geld waren Zinsen?`, soll: j * A - cent(D) + F, bekannt: [[j * A, 'die Summe aller Zahlungen'], [cent(D) - F, 'der Betrag, der getilgt wurde'], [j * D * i, 'der Betrag, wenn die Schuld nie gesunken wäre'], [j * F * i, 'der Betrag, wenn die Schuld immer so hoch gewesen wäre wie heute']],
+      tipp: 'Jede Zahlung besteht aus Zinsen und Tilgung. Getilgt ist, was heute weniger offen ist.', weg: `Gezahlt: $${j}\\cdot ${t(A)}=${t(cent(j * A))}$. Getilgt: $${t(cent(D))}-${t(F)}=${t(cent(cent(D) - F))}$. Zinsen: $${t(cent(j * A))}-${t(cent(cent(D) - F))}=${t(cent(j * A - cent(D) + F))}$.`, merke: `Zinsen seit dem Schatz: ${eur(cent(j * A - cent(D) + F))}` });
     v2({ id: 'zinsneu', wer: 'klamm', frage: `Noch einmal Klamm, Bankenaufsicht. Ich prüfe den neuen Zinssatz. Wie viele Euro Zinsen verlangt Herr Phisto damit im nächsten Jahr?`, soll: F * i2, bekannt: [[F * i, 'der Betrag mit dem alten Zinssatz'], [F * q2, 'die Restschuld mit den Zinsen zusammen'], [D * i2, 'der Betrag für die Schuld gleich nach dem Schatz'], [A - F * i2, 'die Tilgung, wenn die Annuität bleibt']],
       tipp: `Verzinst wird, was heute noch offen ist, und zwar mit ${pz(p2)}.`, weg: `$${t(F)}\\cdot ${t(i2)}\\approx ${t(cent(F * i2))}$`, merke: `Im nächsten Jahr fallen ${eur(cent(F * i2))} Zinsen an` });
     v2({ id: 'altebleibt', wert: GROSS, ...B.JAHRE, wer: ich, frage: `Und wenn ich einfach weiter ${eur(A)} im Jahr zahle? Wie viele Jahre dauert es mit ${pz(p2)} dann noch?`, soll: N2, bekannt: [[F / A, 'die Zeit ohne Zinsen'], [l, 'die Zeit beim alten Zinssatz'], [w, 'die Zeit ab dem Schatz'], [F / (A - F * i2), 'die Zeit, wenn die Tilgung nie wächst']],
       tipp: `Rechne zuerst die Tilgung im nächsten Jahr aus, mit ${pz(p2)}. Dann gilt $A=T_1\\cdot q^{n-1}\\cdot q$.`.replace('$A=T_1\\cdot q^{n-1}\\cdot q$', '$A=T_1\\cdot q^n$'), weg: `$T_1=${t(A)}-${t(F)}\\cdot ${t(i2)}\\approx ${t(cent(A - F * i2))}$. $n=\\log_{${Q2}}\\left(\\frac{${t(A)}}{${t(cent(A - F * i2))}}\\right)\\approx ${tz(N2, 2)}$`, merke: `Mit der alten Annuität dauert es noch ${kurz(N2, 1)}${NB}Jahre` });
-    /* nach der letzten Entscheidung: das Finale */
-    v2({ id: 'letzte', finale: true, tol: .0051, hinweis: 'Auf den Cent genau.', wer: 'moder', frage: `Auf dem Auszug stehen noch ${eur(Lz)} vom letzten Silvester. Dazu kommen die Zinsen für dieses Jahr. Wie hoch ist die letzte Zahlung?`, soll: letzte, bekannt: [[Lz, 'der Betrag ohne die Zinsen für dieses Jahr'], [Av, 'die gewöhnliche Annuität'], [cent(Lz * i2), 'nur der Betrag der Zinsen'], [cent(Lz * q), 'der Betrag mit dem alten Zinssatz'], [cent(Lz + Av), 'die Summe aus Restschuld und Annuität']],
-      tipp: `Der Zinssatz ist ${pz(p2)}. Danach soll genau nichts mehr offen sein.`, weg: `$${t(Lz)}\\cdot ${Q2}\\approx ${t(letzte)}$`, merke: `Die letzte Zahlung: ${eur(letzte)}` });
     return L;
   }
 

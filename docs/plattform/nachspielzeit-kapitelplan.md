@@ -44,7 +44,7 @@ Die Zahl der Kapitel folgt dem Stoffumfang (Autor, 2026-12-26: Rente und Tilgung
 | | Verlängerung | Die Zinsbindung endet: Welche neue Jahreszahlung hält das Vertragsende? | Die alte Jahreszahlung soll bleiben → Nach wie vielen Jahren ist der Laden abbezahlt? | TR 06, 02 |
 | | Gute Jahre, schlechte Jahre | Ein sehr gutes Jahr, Sondertilgung → Wie viel ist ab jetzt zu zahlen? | Ein schlechtes Jahr, Tilgungspause → Wie viel ist danach zu zahlen? | TR 07, 03 |
 
-Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Letzte Frage des Spiels: Wie hoch ist die letzte Zahlung auf den Cent (Rundungsdifferenz, TR 03)?
+Alle 17 Checks kommen vor. Alle Entscheidungen verlangen eine Zahl. Die letzte Zahlung auf den Cent (Rundungsdifferenz, TR 03) nennt seit 2026-12-29 die Bilanz von „Gute Jahre, schlechte Jahre“, gefragt wird danach in „Die Eröffnung“.
 
 ### Vorgaben für „Rente mit 34“ (Autor, 2026-12-26)
 

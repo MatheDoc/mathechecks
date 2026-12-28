@@ -6,10 +6,8 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Laden wählen (Junas Café, Bos Fitnessstudio, Viktors Hotel; Schlüssel `cafe`, `fitness`, `hotel`).
 2. **Das erste besondere Jahr:** vier Fragen, Onkel Ralle rät falsch, **Entscheidung 1**: Welche Annuität gilt ab jetzt?
-3. **Ereignis:** Zwei bis vier Jahre später kommt das andere Jahr. Drei Fragen, dann **Entscheidung 2**: Welche Annuität gilt danach?
-4. **Das letzte Jahr:** eine Frage, die letzte des Spiels: Wie hoch ist die letzte Zahlung auf den Cent? Dann die Bilanz.
-
-Die achte Frage steht anders als in den übrigen Kapiteln erst nach der zweiten Entscheidung, weil es die letzte Zahlung vorher noch nicht gibt.
+3. **Ereignis:** Zwei bis vier Jahre später kommt das andere Jahr. Vier Fragen, dann **Entscheidung 2**: Welche Annuität gilt danach?
+4. **Bilanz.** Sie nennt die letzte Zahlung auf den Cent; gefragt wird nicht danach, damit es bei 4 + 4 Fragen bleibt. Die Frage danach gibt es in „Die Eröffnung“.
 
 | Merkmal | Möglichkeiten |
 |---|---|
@@ -41,11 +39,11 @@ Sechs kleine und zwei große.
 | 5 | klein | Zahl der Annuitäten nach der Pause | Zahl der Zahlungen, die noch bleiben |
 | 6 | groß | Restschuld heute | Restschuld heute nach der Sondertilgung |
 | 7 | klein | Zahlung im Pausenjahr | gesparte Zinsen im nächsten Jahr |
-| 8 | klein | letzte Zahlung | letzte Zahlung |
+| 8 | klein | ausgefallene Tilgung oder Restschuld in einem Jahr ohne Pause | Summe der Zahlungen ohne Sondertilgung oder verbleibende Zinsen im nächsten Jahr |
 
 ## Wertung
 
-Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 2 % brauchbar, sonst daneben. „Brauchbar“ ist enger als in den meisten Kapiteln, weil naheliegende Fehler hier nur einige Prozent ausmachen. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 2 % brauchbar, sonst daneben. „Brauchbar“ ist enger als in den meisten Kapiteln, weil naheliegende Fehler hier nur einige Prozent ausmachen. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 - 0 Punkte bringen nach der Sondertilgung: Ralles Rat (Sondertilgung gleichmäßig auf die Zahlungen verteilt), die alte Annuität, ohne Zinsen, nur die Zinsen oder nur die Sondertilgung betrachtet, ein Jahr daneben.
 - 0 Punkte bringen nach der Pause: Ralles Rat (Restschuld durch Zahl der Zahlungen), die alte Annuität, die ausgefallene Annuität gleichmäßig verteilt, die Zinsen der Pause noch einmal dazu, ein Jahr daneben.

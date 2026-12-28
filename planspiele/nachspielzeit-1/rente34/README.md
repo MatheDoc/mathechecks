@@ -44,7 +44,7 @@ Im ersten Lauf zeigen Säulen den Kontostand Jahr für Jahr, bis das Konto leer 
 
 ## Wertung
 
-Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. In Entscheidung 1 genügt für sehr gut eine Nachkommastelle. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. In Entscheidung 1 genügt für sehr gut eine Nachkommastelle. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 - 0 Punkte bringen: Ralles Rat, die geplante Zeit, das Alter statt der Zeit, die Endwertformel (Entscheidung 1); Ralles Rat, das schlechtere Angebot, die jährliche Zahlung der anderen Firma, die Barwertformel, ein Jahr zu wenig (Entscheidung 2).
 - Ralle addiert nur. In 12 bis 42 % der Partien (je Fall) wählt er damit auch das schlechtere Angebot, sonst stimmt nur sein Betrag nicht.

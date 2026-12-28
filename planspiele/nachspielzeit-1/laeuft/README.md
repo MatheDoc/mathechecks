@@ -37,7 +37,7 @@ Im ersten Lauf ist jede Zahlung eine eigene Säule und wächst für sich weiter,
 
 ## Wertung
 
-Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 - 0 Punkte bringen: Ralles Rat, die erste Idee, die Barwertformel, ein Jahr zu viel oder zu wenig (Entscheidung 1); Ralles Rat, das Angebot, der Endwert, das Sparziel, ein Jahr zu wenig (Entscheidung 2).
 - Den Zahltag verwechselt: im Mittel rund 30 Punkte, weil der Unterschied nur ein Jahr Zinsen ist (3 bis 6 %). Der Bericht nennt den Fehler.

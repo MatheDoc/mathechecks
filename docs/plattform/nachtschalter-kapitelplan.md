@@ -10,7 +10,7 @@ Stand 2026-12-27: **vollständig gebaut**, vom Autor noch nicht gesichtet. Der A
 | Rente mit 867 | erst Einzahlung, dann Rente | erst Rente aus dem Ersparten, dann der Betrag, der nach Preiserhöhung und neuem Zahltag im Topf sein muss. Die Einzahlung ist eine Frage |
 | Ewig ist lang | Reserve oder nicht, ewig oder befristet | die Reserve bleibt immer; befristet oder ewig ist der Rentenvertrag, den Phisto kaufen will |
 | Der Pakt | Tilgungsplan aus den Zinsen des 6. Jahres | im Plan ist je nach Fall die Tilgung oder der Zinsbetrag noch lesbar |
-| Auf den Cent | erst Zinsbindung, dann Schatz oder Spukverbot | erst der Schatz (Sondertilgung), dann das Ende der Zinsbindung, zuletzt die letzte Zahlung auf den Cent. Die Tilgungspause ist eine kleine Frage |
+| Auf den Cent | erst Zinsbindung, dann Schatz oder Spukverbot | erst der Schatz (Sondertilgung), dann das Ende der Zinsbindung. Die letzte Zahlung auf den Cent steht seit 2026-12-29 in der Bilanz statt in einer Frage nach Entscheidung 2 (4 + 4 Fragen). Die Tilgungspause ist eine kleine Frage |
 
 Weggefallen: der Zeitstrahl zum Eintragen und „Akte ziehen lassen“. Hinzugekommen sind Fragen zum Prüfen und Auswählen (Sparbücher, Gebote, Tilgungsplan mit Fehlern).
 
@@ -52,7 +52,7 @@ Alle 17 Checks der Finanzmathematik kommen vor. Alle Entscheidungen verlangen ei
 
 **Warum drei Stufen:** nicht nur, weil es drei Lernbereiche sind. Jede Stufe bringt neue Mathematik, einen neuen Ort und ein neues Verhältnis zur Zeit. Die Formeln der ersten kehren in jeder weiteren zurück.
 
-**Finale:** Nach dem letzten Jahr meldet Phisto, es fehlten 14 Cent, laut Vertrag gehöre ihm damit die Seele. Letzte große Frage: Wie hoch ist die letzte Zahlung auf den Cent? Das ist die Rundungsdifferenz aus TR 03. Hat man zu viel gezahlt, schuldet Phisto die Cent, und Frau Klamm besteht auf der Auszahlung.
+**Finale** (Entwurf, seit 2026-12-29 nur noch in der Bilanz genannt): Nach dem letzten Jahr meldet Phisto, es fehlten 14 Cent, laut Vertrag gehöre ihm damit die Seele. Letzte große Frage: Wie hoch ist die letzte Zahlung auf den Cent? Das ist die Rundungsdifferenz aus TR 03. Hat man zu viel gezahlt, schuldet Phisto die Cent, und Frau Klamm besteht auf der Auszahlung.
 
 ## Wechselnde Fälle
 

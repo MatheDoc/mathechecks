@@ -70,14 +70,15 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     zins = D(str(p)) / 100
     letzte = D(repr(s['schluss'])) + cent(D(repr(s['schluss'])) * zins)
     r1, z0 = R - S, R * p / 100
-    soll = {'letzte': letzte, 'nochzahlungen': M, 'heute': b['offen']}
+    gleich(wo + ' letzte Zahlung', s['letzte'], letzte, 1e-12)
+    soll = {'nochzahlungen': M, 'heute': b['offen']}
     if g:
         N = suche(lambda x: (1 + p / 100) ** x - A / (A - r1 * p / 100), 0, 200)
-        soll |= {'nachsonder': r1, 'gespart': z0 - r1 * p / 100, 'zinsen': r1 * p / 100, 'dauer': N, 'frueher': m - N, 'ohnesonder': sum([A] * m), 'pausenzins': b['offen'] * p / 100}
+        soll |= {'nachsonder': r1, 'gespart': z0 - r1 * p / 100, 'zinsen': r1 * p / 100, 'dauer': N, 'frueher': m - N, 'ohnesonder': sum([A] * m), 'pausenzins': b['offen'] * p / 100, 'ohnepause': rest(b['offen'], a['soll'], p, 1), 'ausfall': b['offen'] - float(rest(b['offen'], a['soll'], p, 1))}
     else:
-        soll |= {'nachpause': m - 1, 'pausenzins': z0, 'endestand': rest(R, A, p, m - 1), 'ausfall': R - float(rest(R, A, p, 1)), 'mitalter': sum([A] * (m - 1)), 'gespart': S * p / 100}
+        soll |= {'nachpause': m - 1, 'pausenzins': z0, 'endestand': rest(R, A, p, m - 1), 'ausfall': R - float(rest(R, A, p, 1)), 'mitalter': sum([A] * (m - 1)), 'gespart': S * p / 100, 'ohnesonder': sum([a['soll']] * M), 'zinsen': b['offen'] * p / 100}
     for i_, v, weg in s['fragen']:
-        gleich(f'{wo} {i_}', v, soll[i_], 1e-7 if i_ != 'letzte' else 1e-12)
+        gleich(f'{wo} {i_}', v, soll[i_], 1e-7)
         wege(f'{wo} {i_}', weg)
     for t_ in s['rechnung']:
         wege(wo + ' Bericht', t_)

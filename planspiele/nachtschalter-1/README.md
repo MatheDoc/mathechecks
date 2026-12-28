@@ -11,7 +11,7 @@ Das Bankhaus Ewig & Erben führt nachts Konten für Unsterbliche, man selbst ist
 | Kurhaus Nebelbad | Rente mit 867 (`rente867/`) | Welche Rente gibt der Topf her? | Neuer Preis, anderer Zahltag: Was muss im Topf sein? |
 | | Ewig ist lang (`ewig/`) | Welche Entnahme lässt einen Rest übrig? | Was ist ein Rentenvertrag heute wert? |
 | Untergeschoss | Der Pakt (`pakt/`) | Welche Annuität tilgt den Kredit genau? | Was ist laut verbranntem Tilgungsplan noch offen? |
-| | Auf den Cent (`cent/`) | Welche Sondertilgung verkürzt die Laufzeit wie gewünscht? | Zinsbindung endet: neue Annuität; danach die letzte Zahlung |
+| | Auf den Cent (`cent/`) | Welche Sondertilgung verkürzt die Laufzeit wie gewünscht? | Zinsbindung endet: neue Annuität |
 
 Alle Kapitel gebaut am 2026-12-27, vom Autor noch nicht gesichtet.
 

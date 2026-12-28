@@ -28,7 +28,7 @@ Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 
 ## Wertung
 
-Genau das erste Jahr, in dem das Geld reicht, ist sehr gut; höchstens 5 % daneben ist brauchbar. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Genau das erste Jahr, in dem das Geld reicht, ist sehr gut; höchstens 5 % daneben ist brauchbar. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 - 0 Punkte bringen in Entscheidung 1 Phistos Rat (ohne Zinseszins) und das Verwechseln der Größen; in Entscheidung 2 Phistos Mittelwert der Zinssätze, der neue Zinssatz von Anfang an, vergessene Schlafjahre und der alte Wecker. `ziehe` verwirft Zahlensätze, bei denen einer dieser Werte in die Wertung fiele.
 - Schätzen: Ein fester Anteil an einer naheliegenden Größe bringt im Mittel höchstens 42 von 100 Punkten.

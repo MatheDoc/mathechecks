@@ -12,7 +12,7 @@ Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokum
 3. **Ereignis**, das eine Größe ändert, dann wieder Fragen, Entscheidung und Lauf.
 4. **Bilanz:** jede Frage und Entscheidung mit Punkten und Lösungsweg-Stufe (allein, Tipp, Beratung).
 
-**Standard: acht Fragen und zwei Entscheidungen, aufgeteilt in vier Fragen, Entscheidung, vier Fragen, Entscheidung** (Autor, 2026-12-28). Er gilt für neue und umgebaute Kapitel. Begründete Ausnahme: „Gute Jahre, schlechte Jahre“ und „Auf den Cent“ stellen die achte Frage erst nach der zweiten Entscheidung, weil die letzte Zahlung deren Ergebnis braucht (4, 3 und 1).
+**Standard: acht Fragen und zwei Entscheidungen, aufgeteilt in vier Fragen, Entscheidung, vier Fragen, Entscheidung** (Autor, 2026-12-28). Er gilt für neue und umgebaute Kapitel.
 
 **Ziel der Entscheidung** (Feld `ziel`): ein vollständiger Satz, der sagt, was erreicht werden soll und welche Bedingung dabei gilt, danach die Rundung. Nicht länger als nötig (Autor, 2026-12-28).
 

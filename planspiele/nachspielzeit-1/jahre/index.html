@@ -35,14 +35,13 @@
   const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
   /* Zeitleiste vom heutigen Tag bis zum geplanten Ende: ein Strich je Jahr, das Pausenjahr ist hell */
   const zeitleiste = (n, pause) => Zeitstrahl.linie({ n, striche: true, ...pause ? { hell: [0, 1], oben: [[0, 'Pause']] } : {}, sagt: `geplantes Ende in ${jahren(n)}${pause ? ', das erste Jahr ist die Tilgungspause' : ''}` });
-  /* Fehlt im letzten Jahr, und solange nach der Zahl der Zahlungen gefragt ist, die sich hier ablesen ließe */
+  /* Fehlt, solange nach der Zahl der Zahlungen gefragt ist, die sich hier ablesen ließe */
   const silvester = '<p class="small dim" style="margin-top:4px">Gezahlt wird jedes Jahr zu Silvester. Vereinfacht: ohne Steuern und Gebühren.</p>';
   function links(s) {
-    const { laden, gut, p, S, j, m, T: [a, b] } = s, zwei = K.ab(4), drei = K.ab(7), zins = ['Zinssatz im Jahr', pz(p)], sonder = ['Sondertilgung heute', eur(S)], fertig = i => K.geloest(i), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => drei ? q.drei : !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
-    const L = drei ? [['Am Jahresanfang offen', eur(s.schluss)], zins, ['Annuität bisher', eur(b.soll)]]
-      : zwei ? [...fertig(5) ? [[gut ? 'Heute noch offen' : 'Mit Sondertilgung offen', eur(b.offen)]] : [[gut ? 'Nach Sondertilgung offen' : 'Nach der Pause offen', eur(a.offen)], ['Seitdem vorbei', jahre(j)]], ['Annuität bisher', eur(a.soll)], zins, ...gut || fertig(5) ? [] : [sonder]]
+    const { laden, gut, p, S, j, m, T: [a, b] } = s, zwei = K.ab(4), zins = ['Zinssatz im Jahr', pz(p)], sonder = ['Sondertilgung heute', eur(S)], fertig = i => K.geloest(i), notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
+    const L = zwei ? [...fertig(5) ? [[gut ? 'Heute noch offen' : 'Mit Sondertilgung offen', eur(b.offen)]] : [[gut ? 'Nach Sondertilgung offen' : 'Nach der Pause offen', eur(a.offen)], ['Seitdem vorbei', jahre(j)]], ['Annuität bisher', eur(a.soll)], zins, ...gut || fertig(5) ? [] : [sonder]]
       : [...gut && fertig(0) ? [['Mit Sondertilgung offen', eur(a.offen)]] : [['Heute noch offen', eur(s.R)]], ['Annuität bisher', eur(s.A)], zins, ...gut && !fertig(0) ? [sonder] : []];
-    return `<div class="panel eng"><h3>${drei ? 'Das letzte Jahr' : `Kredit für ${laden.der}`}</h3>${dl(L)}${drei || (zwei && !gut && !fertig(4)) ? '' : zeitleiste(zwei ? b.n + (gut ? 1 : 0) : m, zwei ? gut : !gut)}${silvester}</div>${notiz}`;
+    return `<div class="panel eng"><h3>Kredit für ${laden.der}</h3>${dl(L)}${zwei && !gut && !fertig(4) ? '' : zeitleiste(zwei ? b.n + (gut ? 1 : 0) : m, zwei ? gut : !gut)}${silvester}</div>${notiz}`;
   }
   const rechts = () => `${Formelblatt.karte()}<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 1,05^12', { zeile: true, antwort: true })}</div>`;
 
@@ -53,8 +52,7 @@
     return was === 0 ? ['beraterin', gut ? sonder : pause]
       : was === 'erste' ? ['beraterin', gut ? `Früher fertig wäre schön. ${wn} will aber lieber ab jetzt jedes Jahr weniger zahlen, und das geplante Ende bleibt.${absatz(`Offen sind noch ${eur(a.offen)}, und es kommen ${a.n} Zahlungen. Wie hoch muss jede sein?`)}` : `Mit der alten Annuität bleibt am Ende also etwas offen. ${wn} will aber zum geplanten Ende fertig sein.${absatz(`Nach der Pause sind immer noch ${eur(a.offen)} offen, und es kommen ${a.n} Zahlungen. Wie hoch muss jede sein?`)}`]
       : was === 4 ? ['bank', `Seit der ${gut ? 'Sondertilgung' : 'Pause'} sind ${jahre(j)} vorbei, und jedes Mal kamen pünktlich ${eur(a.soll)}. ${gut ? pause : sonder}`]
-      : was === 'zweite' ? ['bank', gut ? `Heute sind ${eur(b.offen)} offen. In der Pause zahlt ${wn} nur ${eur(z2)} Zinsen, die Restschuld bleibt also gleich.${absatz(`Danach kommen noch ${M} Zahlungen bis zum geplanten Ende. Wie hoch muss jede sein?`)}` : `Die Sondertilgung ist angekommen, jetzt sind noch ${eur(b.offen)} offen. Das geplante Ende bleibt auch diesmal.${absatz(`Es kommen noch ${M} Zahlungen. Wie hoch muss jede sein?`)}`]
-      : was === 7 ? ['bank', `Mit ${eur(b.soll)} im Jahr ging es auf das geplante Ende zu, und jetzt ist es fast da. Am Anfang des letzten Jahres stehen noch ${eur(s.schluss)} auf dem Kontoauszug.${absatz(`Zu Silvester kommt die letzte Zahlung. Dann gehört ${laden.der} ganz ${wn}.`)}`] : null; };
+      : was === 'zweite' ? ['bank', gut ? `Heute sind ${eur(b.offen)} offen. In der Pause zahlt ${wn} nur ${eur(z2)} Zinsen, die Restschuld bleibt also gleich.${absatz(`Danach kommen noch ${M} Zahlungen bis zum geplanten Ende. Wie hoch muss jede sein?`)}` : `Die Sondertilgung ist angekommen, jetzt sind noch ${eur(b.offen)} offen. Das geplante Ende bleibt auch diesmal.${absatz(`Es kommen noch ${M} Zahlungen. Wie hoch muss jede sein?`)}`] : null; };
 
   /* ================= Lauf: oben die Restschuld, darunter jede Zahlung geteilt in Zinsen und Tilgung ================= */
   function lauf(s, e, { bericht, titel, warten }) {
@@ -91,7 +89,7 @@
   });
 
   K.starte({
-    spiel: SPIEL.kapitel('jahre'), logik: P, auswahl: P.LAEDEN, ablauf: [0, 1, 2, 3, entscheidung('erste', 0), 4, 5, 6, entscheidung('zweite', 1), 7],
+    spiel: SPIEL.kapitel('jahre'), logik: P, auswahl: P.LAEDEN, ablauf: [0, 1, 2, 3, entscheidung('erste', 0), 4, 5, 6, 7, entscheidung('zweite', 1)],
     texte: {
       teil: s => s.laden.name,
       start: { titel: 'Wen begleitest du bis zum Schluss?', text: 'Mal ist Geld übrig, mal fehlt es. Der Kredit läuft trotzdem weiter. Such dir einen Laden aus und bring ihn durch ein gutes und ein schlechtes Jahr, bis zur allerletzten Zahlung.', hilfe: 'Formelblatt und Taschenrechner sind eingebaut.' },
@@ -100,7 +98,7 @@
     blaettern: true, nenne: Klienten.nenne, leute: LEUTE, neu: () => Formelblatt.neu('annuitaet', 'laufzeit', 'restschuld'), bild: (x, W, H, m) => geschaeft(x, W, H, m.key), kulisse: ecke, links, rechts, male() {}, rechner: Formelblatt.rechner, aktionen: Formelblatt.aktionen, meldung,
     wertText: q => q.einheit === '€' ? eur(q.soll) : kurz(q.soll, 2) + NB + q.einheit,
     bilanz(s) {
-      return { titel: `Abbezahlt: ${s.laden.name}`, name: s.laden.name, knopf: 'Anderen Laden wählen', saetze: [`Die letzte Zahlung ist raus, ${s.laden.der} gehört ganz ${s.laden.person}. Beim nächsten Mal kommt vielleicht das ${s.gut ? 'schlechte' : 'gute'} Jahr zuerst.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.laden.key, 1) };
+      return { titel: `Abbezahlt: ${s.laden.name}`, name: s.laden.name, knopf: 'Anderen Laden wählen', saetze: [`Die letzte Zahlung ist raus, ${s.laden.der} gehört ganz ${s.laden.person}. Es waren ${eur(s.letzte, 2)}, ${Math.abs(s.abstand)}${NB}Cent ${s.abstand > 0 ? 'mehr' : 'weniger'} als sonst, weil die Annuität auf Cent gerundet ist.`, `Beim nächsten Mal kommt vielleicht das ${s.gut ? 'schlechte' : 'gute'} Jahr zuerst.`], bild: (x, W, H) => ziel(x, W / 2, H - 3, 118, s.laden.key, 1) };
     },
   });
 })();

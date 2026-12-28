@@ -38,7 +38,7 @@ Sechs kleine und zwei große.
 
 ## Wertung
 
-Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. In Entscheidung 2 genügt für sehr gut eine Nachkommastelle, und es ist auch die auf ganze Jahre aufgerundete Zeit mindestens brauchbar, denn in diesem Jahr kommt die letzte Zahlung. Höchstens 650 Punkte, schlechtester Durchgang −450.
+Entscheidungen: höchstens 0,2 % neben der Lösung sehr gut, höchstens 5 % brauchbar, sonst daneben. In Entscheidung 2 genügt für sehr gut eine Nachkommastelle, und es ist auch die auf ganze Jahre aufgerundete Zeit mindestens brauchbar, denn in diesem Jahr kommt die letzte Zahlung. Höchstens 700 Punkte, schlechtester Durchgang −500.
 
 - 0 Punkte bringen in Entscheidung 1: Ralles Rat (Dreisatz mit den Zinssätzen), die alte Annuität, der Zinsunterschied vom nächsten Jahr einfach dazu, ohne Zinsen, neuer Zinssatz von Anfang an, ganze Laufzeit, ganzer Kredit.
 - 0 Punkte bringen in Entscheidung 2: Ralles Rat (Restschuld durch Annuität, auch aufgerundet), das alte Ende, die ganze Laufzeit, gleichbleibende Tilgung, der alte Zinssatz an einer der beiden Stellen, geteilt durch die neue Annuität.

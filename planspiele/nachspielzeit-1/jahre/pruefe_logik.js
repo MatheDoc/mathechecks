@@ -11,7 +11,7 @@ for (const w of P.LAEDEN) for (const l of Kern.alleFaelle(P.FAELLE)) {
     let r = s.R, jahr = 0; for (const [nr, t] of T.entries()) { ok(Math.abs(r - t.vor) < .02, wo + ' Anschluss'); if (t.art === 'gut') r -= S; else { r = r * q - r * (q - 1); jahr++; } ok(Math.abs(r - t.offen) < .02, wo + ' offen'); for (let j = 0; j < (nr ? M : s.j); j++) { r = r * q - t.soll; jahr++; } }
     ok(jahr === s.m && Math.abs(r) < .5, wo + ' geplantes Ende ' + r); ok(Math.abs(s.letzte - T[1].soll) < .5 && s.abstand && T[1].n === M, wo + ' letzte Zahlung');
     ok(T.every(t => t.art === 'gut' ? t.soll < t.alt : t.soll > t.alt) && S > 0 && S < .5 * T.find(t => t.art === 'gut').vor, wo + ' Bereich');
-    const F = P.fragen(s); ok(F.length === 8 && F.every((f, i) => (f.wert === Kern.GROSS) === (i === 2 || i === 5)), wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.every((f, i) => (f.wert === Kern.GROSS) === (i === 2 || i === 5) && !!f.zwei === i > 3), wo + ' Fragen');
     F.forEach((f, j) => { ids[f.id] = (ids[f.id] || 0) + 1; if (f.zusammen) zusammen[f.id] = (zusammen[f.id] || 0) + 1; ok(P.LEUTE[f.wer], wo + ' Person'); ok(!j || F[j - 1].wer !== f.wer, wo + ' zweimal dieselbe Person');
       ok(isFinite(f.soll) && f.soll > 0 && Kern.stimmt(f, f.soll) && Kern.stimmt(f, r2(f.soll)), `${wo} ${f.id} ${f.soll}`);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(f[k], `${wo} ${f.id} ${k}`)); f.bekannt.forEach(b => textOk(P.rueckmeldung(f, b.wert), wo + ' ' + f.id)); textOk(P.rueckmeldung(f, f.soll * 2 + 9), wo); });

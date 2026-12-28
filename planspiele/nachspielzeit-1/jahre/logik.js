@@ -2,7 +2,7 @@
 /* Gute Jahre, schlechte Jahre, Spiellogik ohne Oberfläche (README.md). Braucht ../../kapitel-baustein/kern.js und ../../nachspielzeit-gemeinsam/klienten.js.
    Heute sind R offen, geplant sind noch m Zahlungen von A. Es kommen ein gutes Jahr (Sondertilgung S) und ein schlechtes (Tilgungspause: ein Jahr nur Zinsen), das geplante Ende bleibt immer.
    T[0] und T[1] sind die beiden Teile in Spielreihenfolge: { art, alt: Annuität bisher, vor: Restschuld vor dem Ereignis, offen: danach, n: Zahlungen bis zum Ende, soll: neue Annuität, rat: Ralles Wert }.
-   Zwischen beiden liegen j Zahlungen von T[0].soll. Am Anfang des letzten Jahres sind schluss offen, letzte ist die letzte Zahlung. */
+   Zwischen beiden liegen j Zahlungen von T[0].soll. Am Anfang des letzten Jahres sind schluss offen, letzte ist die letzte Zahlung. Beides braucht nur die Bilanz. */
 const Jahre = (() => {
   const { NB, zufall, zahl, eur, tz, KLEIN, GROSS } = Kern, { LEBEN, jahre, jahren, pz, fak, qt, kurz } = Klienten;
   const LEUTE = { beraterin: 'Beraterin', bank: 'Bankberater', juna: 'Juna', bo: 'Bo', viktor: 'Viktor', ralle: 'Onkel Ralle', praktikantin: 'Praktikantin' };
@@ -42,12 +42,12 @@ const Jahre = (() => {
   }
 
   const schreibe = (v, f) => f.einheit === '€' ? eur(v) : kurz(v, 2) + NB + f.einheit;
-  const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe, nah: (q, w, x) => q.id === 'letzte' ? .005 : q.einheit === '€' ? Math.max(.06, q.tol, 2e-5 * Math.abs(x)) : .06,
-    knapp: (q, w) => q.id === 'letzte' && Math.abs(w - q.soll) < 1 ? 'Es geht um Cent. Rechne genau mit der Restschuld vom Kontoauszug.' : Math.abs(w - q.soll) <= .01 * q.soll ? 'Das ist knapp daneben. Rechne mit ungerundeten Zwischenwerten.' : '' });
+  const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe, nah: (q, w, x) => q.einheit === '€' ? Math.max(.06, q.tol, 2e-5 * Math.abs(x)) : .06,
+    knapp: (q, w) => Math.abs(w - q.soll) <= .01 * q.soll ? 'Das ist knapp daneben. Rechne mit ungerundeten Zwischenwerten.' : '' });
 
-  /* Die acht Fragen: vier zum ersten Jahr, drei zum zweiten, die letzte nach dem zweiten Lauf */
+  /* Die acht Fragen: vier zum ersten Jahr, vier zum zweiten */
   function fragen(s) {
-    const { laden, gut, m, p, q, A, R, S, j, M, T: [a, b], N, schluss, letzte, abstand, wahl } = s, L = [], ich = laden.wer, wn = laden.person, i = p / 100, t = v => tz(v), Q = qt(p);
+    const { laden, gut, m, p, q, A, R, S, j, M, T: [a, b], N, wahl } = s, L = [], ich = laden.wer, wn = laden.person, i = p / 100, t = v => tz(v), Q = qt(p);
     /* Fällt ein Fehlerwert zufällig mit der Lösung zusammen, gilt er als richtig und bekommt keine eigene Rückmeldung */
     const neu = o => { const f = { wert: KLEIN, einheit: '€', tol: 1, hinweis: 'Auf den Euro genau genügt.', ...o }, F = o.bekannt.map(([wert, name]) => ({ wert, name })); f.bekannt = F.filter(b => !Kern.stimmt(f, b.wert)); f.zusammen = F.length - f.bekannt.length; L.push(f); };
     const z0 = R * i;
@@ -97,10 +97,15 @@ const Jahre = (() => {
       tipp: `In der Tilgungspause fallen nur die Zinsen auf die Restschuld an.`, weg: `$${t(b.offen)}\\cdot ${t(i)}\\approx ${t(cent(zb))}$`, merke: `Im Pausenjahr: ${eur(cent(zb))}, nur Zinsen` });
     else v2({ id: 'gespart', wer: 'praktikantin', frage: `Und das spart auch noch Zinsen. Wie viele Euro Zinsen fallen im nächsten Jahr weg, weil die ${eur(S)} schon getilgt sind?`, soll: S * i, bekannt: [[zb, 'der Betrag, der trotzdem anfällt'], [b.vor * i, 'der Betrag ohne die Sondertilgung'], [S * q, 'die Sondertilgung mit den Zinsen zusammen']],
       tipp: `Auf diesen Teil der Schulden verlangt die Bank keine Zinsen mehr.`, weg: `$${t(S)}\\cdot ${t(i)}=${t(cent(S * i))}$`, merke: `Die Sondertilgung spart im nächsten Jahr ${eur(cent(S * i))} Zinsen` });
-    /* 7: leicht, die letzte Zahlung des Spiels, nach dem zweiten Lauf */
-    const zl = cent(schluss * i), ct = Math.abs(abstand);
-    neu({ id: 'letzte', drei: true, wer: ich, tol: .005, hinweis: 'Auf den Cent genau.', frage: `Die allerletzte Zahlung! Sie muss alles wegräumen, was noch offen ist, samt Zinsen für dieses Jahr. Wie hoch ist sie?`, soll: letzte, bekannt: [[b.soll, 'die Annuität der Jahre davor'], [schluss, 'nur die Restschuld, noch ohne Zinsen'], [zl, 'nur der Betrag der Zinsen']],
-      tipp: `Im letzten Jahr wird die ganze Restschuld getilgt. Dazu kommen die Zinsen für dieses Jahr.`, weg: `Zinsen: $${t(schluss)}\\cdot ${t(i)}\\approx ${t(zl)}$. Letzte Zahlung: $${t(schluss)}+${t(zl)}=${t(letzte)}$. Das sind ${ct}${NB}Cent ${abstand > 0 ? 'mehr' : 'weniger'} als sonst, weil die Annuität auf Cent gerundet ist.`, merke: `Letzte Zahlung: ${eur(letzte, 2)}, ${ct}${NB}Cent ${abstand > 0 ? 'mehr' : 'weniger'} als sonst` });
+    /* 7: leicht, eine Rückfrage aus dem Laden, führt auf die Entscheidung zu */
+    if (gut) [() => v2({ id: 'ausfall', wer: ich, frage: `Mehr zahle ich in der Pause also nicht. Wie viel Tilgung fällt in dem Jahr dadurch aus?`, soll: c - zb, bekannt: [[c, 'die ganze Annuität'], [zb, 'nur der Betrag der Zinsen'], [A - zb, 'der Betrag mit der Annuität von ganz am Anfang']],
+        tipp: `Normalerweise zahlst du die Annuität. Zieh ab, was auch in der Pause gezahlt wird.`, weg: `$${t(c)}-${t(cent(zb))}=${t(cent(c - cent(zb)))}$`, merke: `Durch die Pause fallen ${eur(cent(c - cent(zb)))} Tilgung aus` }),
+      () => v2({ id: 'ohnepause', wer: ich, frage: `Und wenn ich auf die Pause verzichte und ganz normal weiterzahle? Wie viel wäre dann in einem Jahr noch offen?`, soll: b.offen * q - c, bekannt: [[b.offen, 'der Betrag mit der Pause'], [b.offen - c, 'der Betrag ganz ohne Zinsen'], [b.offen * q, 'die Restschuld mit den Zinsen, noch ohne Zahlung'], [c - zb, 'nur der Betrag der Tilgung']],
+        tipp: `Zur Restschuld kommen die Zinsen dazu, dann geht die Annuität ab.`, weg: `$${t(b.offen)}+${t(cent(zb))}-${t(c)}=${t(cent(b.offen + cent(zb) - c))}$`, merke: `Ohne Pause wären in einem Jahr ${eur(cent(b.offen + cent(zb) - c))} offen` })][wahl[4]]();
+    else [() => v2({ id: 'ohnesonder', wer: ich, frage: `Und wenn ich die Sondertilgung lasse? Wie viel überweise ich der Bank dann mit den ${M} Zahlungen bis zum geplanten Ende noch?`, soll: M * c, bekannt: [[c, 'der Betrag für ein Jahr'], [b.vor, 'die Restschuld ohne die Sondertilgung'], [M * c - b.vor, 'nur der Betrag der Zinsen'], [M * A, 'der Betrag mit der Annuität von ganz am Anfang']],
+        tipp: `Es ist jedes Jahr dieselbe Annuität.`, weg: `$${M}\\cdot ${t(c)}=${t(cent(M * c))}$`, merke: `Ohne Sondertilgung: noch ${eur(cent(M * c))} an die Bank` }),
+      () => v2({ id: 'zinsen', wer: ich, frage: `Auf den Rest verlangt die Bank aber weiter Zinsen. Wie viele Euro sind das im nächsten Jahr?`, soll: zb, bekannt: [[b.vor * i, 'der Betrag ohne die Sondertilgung'], [S * i, 'der Betrag, der durch die Sondertilgung wegfällt'], [b.offen * q, 'die Restschuld mit den Zinsen zusammen']],
+        tipp: `Verzinst wird, was nach der Sondertilgung noch offen ist.`, weg: `$${t(b.offen)}\\cdot ${t(i)}\\approx ${t(cent(zb))}$`, merke: `Nächstes Jahr: ${eur(cent(zb))} Zinsen` })][wahl[4]]();
     return L;
   }
 
