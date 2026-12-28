@@ -39,7 +39,7 @@ Pro Check eine Datei `lernbereiche/<gebiet>/<lernbereich>/beispiele/<NN>-<sammlu
 - Front Matter nur `layout: null` und `permalink` (gleicher Pfad mit `.html`); die Zuordnung zum Check ergibt sich aus dem Dateinamen
 - Inhaltliche Regeln: `inhalte.md`
 
-Das Bild für die Materialkarte eines Lernbereichs steht im Feld `bild` in `_data/lernbereiche.yml` (Datei in `assets/img/start/`).
+Das Bild eines Lernbereichs auf der Lernbereichsseite steht im Feld `bild` in `_data/lernbereiche.yml` (SVG in `_includes/bilder/`, nur Formen mit den Klassen aus `seite.css`, `.lb-bild`; Farbe kommt aus den Tokens, Kurven sind berechnet).
 
 
 ## Modulübersicht (Inhaltsquelle pro Modul)

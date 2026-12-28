@@ -49,11 +49,19 @@
 	}
 </script>
 <meta name="theme-color" content="#eff0f6">
+<script>
+	// Hell ist der Standard; vor dem ersten Zeichnen setzen, damit nichts aufblitzt (Umschalten: theme-script.html)
+	(function () {
+		var dunkel = false;
+		try { dunkel = localStorage.getItem('mathechecks-theme') === 'dark'; } catch (e) { /* dann hell */ }
+		document.documentElement.classList.toggle('light', !dunkel);
+	})();
+</script>
 <meta name="apple-mobile-web-app-title" content="MatheChecks">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="{{ '/assets/css/shared.css?v=20261228-fuss' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/shared.css?v=20261228-bilder' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/calculator.css?v=20261228-ruhig' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/rahmen.css?v=20261228-vollbild2' | relative_url }}">
 <script>

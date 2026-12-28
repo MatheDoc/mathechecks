@@ -121,11 +121,31 @@ html:not(.light) .feld input {
     outline-offset: 2px;
 }
 
-.lb-kachel__bild {
+/* Bild des Lernbereichs (_includes/bilder/): .d Hilfslinie, .f1 Fläche, .f2 blasse Fläche, .g Punkt */
+.lb-bild {
     display: block;
     width: 96px;
-    height: 64px;
-    object-fit: contain;
+    height: 50px;
+    margin-block: 7px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lb-bild .d {
+    stroke-width: 1.5;
+    opacity: .55;
+}
+
+.lb-bild :is(.f1, .f2, .g) {
+    fill: var(--accent);
+    stroke: none;
+}
+
+.lb-bild .f2 {
+    opacity: .28;
 }
 
 .lb-kachel__name {

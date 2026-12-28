@@ -1,6 +1,6 @@
 {% comment %}
   Lernbereichsseite: Lernbereiche nach Gebiet gruppiert, in didaktischer Reihenfolge, mit Zahl der Checks.
-  Farbe tragen nur die Bilder. Gestaltung: seite.css (.lb-*).
+  Bilder als SVG in der Akzentfarbe: _includes/bilder/. Gestaltung: seite.css (.lb-*).
 {% endcomment %}
 {% assign page_urls_joined = site.pages | map: 'url' | join: '|' %}
 {% assign page_urls_index = '|' | append: page_urls_joined | append: '|' %}
@@ -24,9 +24,7 @@
             {% if page_urls_index contains start_key %}
             {% assign lb_checks = site.data.checks | where: "Lernbereich", lb.slug %}
             <a class="lb-kachel" href="{{ start_url | relative_url }}">
-                {% if lb.bild %}
-                <img class="lb-kachel__bild" width="96" height="64" src="{{ '/assets/img/start/' | append: lb.bild | relative_url }}" alt="" loading="lazy">
-                {% endif %}
+                {% if lb.bild %}{% include bilder/{{ lb.bild }} %}{% endif %}
                 <span class="lb-kachel__text">
                     <span class="lb-kachel__name">{{ lb.name }}</span>
                     <span class="lb-kachel__zahl">{{ lb_checks.size }} Check{% if lb_checks.size != 1 %}s{% endif %}</span>

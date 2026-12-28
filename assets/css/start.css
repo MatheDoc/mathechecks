@@ -16,8 +16,7 @@ body.page-home .shell-inhalt,
     color: var(--text);
 }
 
-.start [hidden],
-html.gast .start .nur-konto {
+.start [hidden] {
     display: none;
 }
 
@@ -61,7 +60,7 @@ html.gast .start .nur-konto {
     text-wrap: balance;
 }
 
-/* Zeile immer freihalten, damit beim Nachladen nichts springt */
+/* Zeile immer freihalten, auch für Gäste: gleiche Abstände mit und ohne Konto, kein Sprung beim Nachladen */
 .start-streak {
     min-height: 1.6em;
 }

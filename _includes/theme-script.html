@@ -8,7 +8,8 @@
             document.documentElement.classList.toggle('light', isLight);
         }
 
-        applyThemeState(localStorage.getItem(THEME_KEY) === 'light');
+        // Ohne eigene Wahl hell
+        applyThemeState(localStorage.getItem(THEME_KEY) !== 'dark');
 
         toggles.forEach((toggle) => {
             toggle.addEventListener('click', () => {
