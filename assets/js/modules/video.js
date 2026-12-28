@@ -111,7 +111,7 @@ function renderCard(entry, { vorschauBase }) {
   replay.type = "button";
   // Nächster Schritt: das Warm-Up, wo es keins gibt, das Training (die Check-Liste der Leiste weiß, was fehlt)
   const ohneWarmup = document.querySelector(`.check-wahl[data-check-id="${CSS.escape(entry.check_id)}"]`)?.dataset.ohne?.includes("warmup");
-  const weiter = el("a", "knopf knopf--weiter", `Weiter zum ${ohneWarmup ? "Training" : "Warm-Up"} <span aria-hidden="true">→</span>`);
+  const weiter = el("a", "knopf knopf--haupt", `Weiter zum ${ohneWarmup ? "Training" : "Warm-Up"} <span aria-hidden="true">→</span>`);
   weiter.href = `${ohneWarmup ? "training" : "warmup"}.html#check-${entry.nummer}`;
   ende.append(weiter, replay);
 

@@ -1,7 +1,6 @@
 /* ═══ Knopf: ein Baustein für alle Module (docs/design-entwurf/entscheidungen.md, „Neue Richtung“) ═══
    .knopf          normal (Nebenaktion mit Rahmen, z. B. „Zurück“)
-   .knopf--haupt   Hauptknopf (Prüfen, Weiter, Antworten …), eine Farbe für alle Module
-   .knopf--weiter  gelb: führt zum nächsten Schritt (Ende des Videos, Empfehlung im Modulabschluss; gleiche Farbe wie „Weiter“ auf der Startseite)
+   .knopf--haupt   Hauptknopf (Prüfen, Weiter, Antworten, empfohlener nächster Schritt …), eine Farbe für alle Module
    .knopf--still   Nebenaktion im Kartenfuß; sieht aus wie .knopf
    .knopf--gefahr  löscht endgültig (Konto): Schrift und Rand rot
    Eingebunden über shared.css. */
@@ -71,21 +70,6 @@
     background: var(--border);
     box-shadow: none;
     color: var(--text-dim);
-}
-
-.knopf--weiter {
-    border: 0;
-    background: var(--weiter);
-    box-shadow: 0 3px 0 var(--weiter-dark);
-    color: var(--on-weiter);
-}
-
-.knopf--weiter:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--weiter) 85%, white);
-}
-
-.knopf--weiter:active:not(:disabled) {
-    box-shadow: 0 1px 0 var(--weiter-dark);
 }
 
 .knopf--gefahr {
