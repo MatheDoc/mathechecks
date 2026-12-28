@@ -240,6 +240,13 @@ function legendeSetzen(plotEl) {
     window.Plotly.relayout(plotEl, { "legend.y": legend.y - (LEGENDE_LUFT - luft) / _size.h });
 }
 
+/** Plotly 3 zeigt Achsennamen nur noch als { text }, eine Zeichenkette übergeht es stillschweigend. Mit automargin
+ * wächst der Rand, wenn Zahlen und Name sonst nicht hineinpassen. */
+function mitAchsenname(achse) {
+    const title = typeof achse.title === "string" ? { text: achse.title } : achse.title;
+    return title?.text ? { automargin: true, ...achse, title: { standoff: 8, ...title } } : { ...achse, title };
+}
+
 export function plotlyRender(container, data, layout = {}, config = {}) {
     const textColor = themeTextColor();
     const surfaceColor = themeSurfaceColor();
@@ -250,7 +257,6 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
 
     const axisDefaults = {
         tickfont: { color: textColor },
-        titlefont: { color: textColor },
         gridcolor: gridColor,
         zeroline: true,
         zerolinecolor: zeroLineColor,
@@ -289,8 +295,8 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
                 ...((layout.legend && layout.legend.font) || {}),
             },
         },
-        xaxis: { ...axisDefaults, hoverformat: ",.2f", ...layout.xaxis },
-        yaxis: { ...axisDefaults, hoverformat: ",.2f", ...layout.yaxis },
+        xaxis: mitAchsenname({ ...axisDefaults, hoverformat: ",.2f", ...layout.xaxis }),
+        yaxis: mitAchsenname({ ...axisDefaults, hoverformat: ",.2f", ...layout.yaxis }),
     };
 
     // Ensure title font inherits theme color

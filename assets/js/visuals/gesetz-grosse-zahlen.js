@@ -5,7 +5,7 @@
  * buildGgzFigure          – Verlaufslinien mehrerer Versuchsreihen + Wahrscheinlichkeit als Linie
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261228-ruhig";
+import { themeTextColor } from "./plotly-defaults.js?v=20261228-achsen";
 
 export const GGZ_MAX_N = 10000;
 export const GGZ_MAX_REIHEN = 5;
@@ -74,7 +74,7 @@ export function buildGgzFigure({ reihen, p, treffer }) {
             margin: { l: 55, r: 15, t: 15, b: 50 },
             showlegend: false,
             xaxis: {
-                title: "Anzahl n der Durchführungen (logarithmische Skala)",
+                title: "Durchführungen n (logarithmische Skala)",
                 type: "log",
                 range: [0, Math.log10(nMax)],
                 tickvals: [1, 10, 100, 1000, 10000],

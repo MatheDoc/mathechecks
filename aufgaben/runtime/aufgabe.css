@@ -137,20 +137,18 @@
 }
 
 /* Mit der Maus zeigen, um welche Teilaufgabe es geht (Besprechung am Beamer). Es ist immer nur eine getönt:
-   Die unter der Maus geht der mit dem Cursor vor. */
-@media (hover: hover) {
-    .qa-list:has(> .qa-item:hover) > .qa-item:not(:hover) {
-        background: none;
-    }
+   Die unter der Maus geht der mit dem Cursor vor. Auf Touchgeräten gilt es für die angetippte. */
+.qa-list:has(> .qa-item:hover) > .qa-item:not(:hover) {
+    background: none;
+}
 
-    .qa-item:hover {
-        background: color-mix(in srgb, var(--accent) 9%, transparent);
-    }
+.qa-item:hover {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
 
-    .qa-item:hover::before {
-        background: var(--accent);
-        color: var(--on-accent);
-    }
+.qa-item:hover::before {
+    background: var(--accent);
+    color: var(--on-accent);
 }
 
 /* Nur eine Teilaufgabe: kein Buchstabe */
@@ -361,17 +359,15 @@
 }
 
 @container card-body (max-width: 480px) {
-    .qa-item {
-        padding: 10px 0 14px 40px;
+    /* Die Tönung reicht in den Kartenrand, der Text behält die volle Breite */
+    .qa-item:not(:only-child) {
+        margin-inline: -8px;
+        padding: 10px 8px 14px 48px;
     }
 
     .qa-item::before {
         top: 9px;
-        left: 0;
-    }
-
-    .qa-item:is(:hover, :focus-within) {
-        background: none;
+        left: 8px;
     }
 
     /* Intervall oder Punkt in einer Zeile */

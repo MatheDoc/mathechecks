@@ -13,7 +13,7 @@
  * nutzt dieselben Schlüssel.
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261228-ruhig";
+import { themeTextColor } from "./plotly-defaults.js?v=20261228-achsen";
 
 export const VENN_REGIONEN = ["a", "ab", "b", "n"];
 

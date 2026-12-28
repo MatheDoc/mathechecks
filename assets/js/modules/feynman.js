@@ -8,8 +8,8 @@ import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficienc
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
 import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261227-umbau";
-import { alsFormelreihe, haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261228-ruhig";
-import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261228-ruhig";
+import { alsFormelreihe, haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261228-achsen";
+import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261228-achsen";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
@@ -17,8 +17,8 @@ import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluatio
 import { initCheckStage } from "./ui/check-stage.js?v=20261228-leiste";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261228-gelb";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261228-ruhig";
-import { vennKontext } from "../visuals/venn.js?v=20261228-ruhig";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261228-achsen";
+import { vennKontext } from "../visuals/venn.js?v=20261228-achsen";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 
 const FY_BEISPIEL_CACHE = new Map();

@@ -1,5 +1,5 @@
-import { buildGraphFigure } from "./graph.js?v=20261228-ruhig";
-import { plotlyRender } from "./plotly-defaults.js?v=20261228-ruhig";
+import { buildGraphFigure } from "./graph.js?v=20261228-achsen";
+import { plotlyRender } from "./plotly-defaults.js?v=20261228-achsen";
 
 export function renderCalculatorGraph(container, funktionen, optionen = {}) {
     const figure = buildGraphFigure({

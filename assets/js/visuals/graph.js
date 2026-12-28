@@ -6,7 +6,7 @@
  * optional points and optional shaded areas.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261228-ruhig";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261228-achsen";
 
 // Beschriftungen aus den Inhalten: Bindestrich vor einer Zahl als echtes Minuszeichen, „(-2 | 5)“ -> „(−2 | 5)“
 function mitMinus(text) {
