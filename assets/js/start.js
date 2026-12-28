@@ -1,5 +1,6 @@
 /* Startseite (_includes/home.html): Thema suchen, dann eine von vier Antworten zur eigenen Lage.
-   Ein ganzes Thema klappt bei Verstehen, Üben und Prüfen die Liste seiner Checks auf, ein einzelner Check führt
+   Vier Module, die ohne KI-Auswertung gehen: Video (sonst Skript), Warm-Up, Training, Test.
+   Ein ganzes Thema klappt die Liste seiner Checks auf, ein einzelner Check führt
    direkt ins Modul. Die Wahl steht in der Adresse (?thema=<lernbereich>[:<nr>]&lage=…), damit „Zurück“ sie wiederfindet.
    Darüber nur die Begrüßung; „Weiter“ mit der zuletzt geöffneten Stelle steht auf Meine Checks. */
 (function () {
@@ -9,13 +10,13 @@ const LERNBEREICHE = JSON.parse($('startDaten').textContent);
 const deute = StartSuche(LERNBEREICHE);
 const esc = t => String(t).replace(/[&<>"]/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]));
 const symbol = i => `<i class="fa-solid ${i}" aria-hidden="true"></i>`;
-const EINSTIEG = { video: 'Erklärvideo', warmup: 'Warm-Up: Schritt für Schritt', skript: 'Erklärung im Skript' };
-const FRAGE = { verstehen: 'Was verstehst du noch nicht?', ueben: 'Was willst du üben?', pruefen: 'Was willst du prüfen?' };
+const EINSTIEG = { video: 'Kurzes Erklärvideo', skript: 'Erklärung im Skript' };
+const FRAGE = { verstehen: 'Was verstehst du noch nicht?', unsicher: 'Wobei bist du noch unsicher?', ueben: 'Was willst du üben?', pruefen: 'Was willst du prüfen?' };
 const seite = $('start'), feld = $('startFeld'), box = $('startTreffer'), listbox = $('startListe'), hinweis = $('startHinweis'), bereich = $('startLage');
 const breit = matchMedia('(min-width: 700px)');
 let liste = [], aktiv = -1, wahl = null, lage = null, offen = null;
 
-const ziel = (lb, check, m) => `/lernbereiche/${lb.gebiet}/${lb.slug}/${{ verstehen: check.start, ueben: 'training', pruefen: 'test' }[m]}.html#check-${check.nr}`;
+const ziel = (lb, check, m) => `/lernbereiche/${lb.gebiet}/${lb.slug}/${{ verstehen: check.start, unsicher: 'warmup', ueben: 'training', pruefen: 'test' }[m]}.html#check-${check.nr}`;
 
 /* ── Suchfeld ── */
 function klappe(auf) {
@@ -68,16 +69,15 @@ function zeichne() {
   if (!wahl) return;
   const { lb, check } = wahl;
   const nurVideos = lb.checks.every(c => c.start === 'video');
-  const stoff = `${lb.slug}:${check ? check.nr : `1-${lb.checks.at(-1).nr}`}`;
   const antworten = [
     ['verstehen', 'fa-lightbulb', 'Ich verstehe es noch nicht', check ? EINSTIEG[check.start] : nurVideos ? 'Kurze Erklärvideos' : 'Kurz erklärt, Check für Check'],
+    ['unsicher', 'fa-fire', 'Ich bin noch unsicher', 'Warm-Up: Schritt für Schritt'],
     ['ueben', 'fa-dumbbell', 'Ich will üben', 'Aufgaben mit Tipps und Lösungen'],
-    ['pruefen', 'fa-bullseye', 'Ich will mich prüfen', 'Test mit 10 Fragen'],
-    ['spielen', 'fa-gamepad', 'Ich will eine Herausforderung', 'Spiele mit Fragen aus diesem Thema']
+    ['pruefen', 'fa-bullseye', 'Ich will mich prüfen', 'Test mit 10 Fragen']
   ];
   const karte = ([k, i, titel, text]) => {
     const innen = `${symbol(i)}<span><b>${titel}</b><small>${text}</small></span>`;
-    const href = k === 'spielen' ? `/spielhalle/?stoff=${stoff}` : check && ziel(lb, check, k);
+    const href = check && ziel(lb, check, k);
     const passt = !offen && k === lage ? ' ist-passend' : '';
     return href ? `<a class="start-a${passt}" href="${href}">${innen}${symbol('fa-arrow-right')}</a>`
       : `<button type="button" class="start-a${passt}" data-lage="${k}" aria-expanded="${offen === k}">${innen}${symbol(offen === k ? 'fa-chevron-up' : 'fa-chevron-down')}</button>`;
@@ -189,7 +189,7 @@ if (angemeldet) ladeKonto().catch(f => console.warn('MatheChecks: Der Streak kon
 const p = new URLSearchParams(location.search), [slug, nr] = (p.get('thema') || '').split(':');
 const lb = LERNBEREICHE.find(l => l.slug === slug);
 if (lb) {
-  lage = ['verstehen', 'ueben', 'pruefen', 'spielen'].includes(p.get('lage')) ? p.get('lage') : null;
+  lage = FRAGE[p.get('lage')] ? p.get('lage') : null;
   waehle({ lb, check: lb.checks.find(c => c.nr === Number(nr)) });
 }
 })();

@@ -2,7 +2,7 @@
   Startseite: erst das Thema (Suchfeld), dann die Lage (vier Antworten). Suche: assets/js/start-suche.js,
   Begrüßung für alle: Gäste ohne Namen, Angemeldete mit Namen, darunter ab zwei Tagen der Streak.
   Ablauf: assets/js/start.js, Gestaltung: assets/css/start.css.
-  #startDaten: alle Lernbereiche mit ihren Checks; start = erstes Modul zum Verstehen (Video, sonst Warm-Up, sonst Skript).
+  #startDaten: alle Lernbereiche mit ihren Checks; start = erstes Modul zum Verstehen (Video, sonst Skript).
 {% endcomment %}
 <div class="start" id="start">
     <div class="start__spalte">
@@ -38,6 +38,6 @@
 </div>
 {% assign gebiete = site.data.gebiete | sort: "order" %}{% assign erster = true %}
 <script id="startDaten" type="application/json">[{% for g in gebiete %}{% assign lbs = site.data.lernbereiche | where: "gebiet", g.key | sort: "didactic_order" %}{% for lb in lbs %}{% assign checks = site.data.checks | where: "Lernbereich", lb.slug | sort: "Nummer" %}{% if checks.size > 0 %}{% unless erster %},{% endunless %}{% assign erster = false %}
-{"gebiet":{{ g.key | jsonify }},"gebietName":{{ g.name | jsonify }},"icon":{{ g.fa_icon | jsonify }},"slug":{{ lb.slug | jsonify }},"name":{{ lb.name | jsonify }},"checks":[{% assign warmups = site.data.warmup[g.key][lb.slug] %}{% for c in checks %}{% assign einstieg = "skript" %}{% assign wanfang = c.Nummer | prepend: '00' | slice: -2, 2 | append: '-' %}{% for w in warmups %}{% assign wkey = w[0] | slice: 0, 3 %}{% if wkey == wanfang %}{% assign einstieg = "warmup" %}{% endif %}{% endfor %}{% if c.video and c.video != "" %}{% assign einstieg = "video" %}{% endif %}{"id":{{ c.check_id | jsonify }},"nr":{{ c.Nummer }},"name":{{ c.Schlagwort | jsonify }},"kann":{{ c["Ich kann"] | jsonify }},"start":"{{ einstieg }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% endif %}{% endfor %}{% endfor %}]</script>
-<script src="{{ '/assets/js/start-suche.js?v=20261228-start' | relative_url }}"></script>
-<script src="{{ '/assets/js/start.js?v=20261228-gruss' | relative_url }}"></script>
+{"gebiet":{{ g.key | jsonify }},"gebietName":{{ g.name | jsonify }},"icon":{{ g.fa_icon | jsonify }},"slug":{{ lb.slug | jsonify }},"name":{{ lb.name | jsonify }},"checks":[{% for c in checks %}{% assign einstieg = "skript" %}{% if c.video and c.video != "" %}{% assign einstieg = "video" %}{% endif %}{"id":{{ c.check_id | jsonify }},"nr":{{ c.Nummer }},"name":{{ c.Schlagwort | jsonify }},"kann":{{ c["Ich kann"] | jsonify }},"start":"{{ einstieg }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% endif %}{% endfor %}{% endfor %}]</script>
+<script src="{{ '/assets/js/start-suche.js?v=20261228-vier' | relative_url }}"></script>
+<script src="{{ '/assets/js/start.js?v=20261228-vier' | relative_url }}"></script>

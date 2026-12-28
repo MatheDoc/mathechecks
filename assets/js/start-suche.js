@@ -43,9 +43,11 @@ const WOERTER = {
 };
 const LAGEN = [
   ['verstehen', /^(versteh\w*|verstanden|erklär\w*|kapier\w*|ahnung|lernen|video\w*|anfänger\w*|neu|grundlagen)$/],
+  ['unsicher', /^(unsicher\w*|warm-?up\w*|aufwärm\w*|anleitung)$/],
   ['ueben', /^(üb(en|e|ung|ungen|ungsaufgaben?)|aufgaben?|train\w*|beispielaufgaben?)$/],
   ['pruefen', /^(tests?|prüf\w*|testen|\w*klausur\w*|klassenarbeit|abi|abitur|selbsttest)$/],
-  ['spielen', /^(spiel\w*|challenge\w*|herausforder\w*|quiz|schwer\w*)$/]
+  // Wörter ohne eigene Antwort: gelten nicht als Thema
+  [null, /^(spiel\w*|challenge\w*|herausforder\w*|quiz|schwer\w*)$/]
 ];
 const FUELL = new Set('ich du wir habe hab hat haben brauche brauch bräuchte will möchte möcht kann nicht nichts gar garnicht überhaupt noch mal einmal mich mir mein meine zu zum zur für fuer mit bei beim das der die den dem des ein eine einen einer und oder im in ist sind wie was man bitte hilfe thema mathe gut kein keine keinen zwei auf von über es geht nochmal'.split(' '));
 
@@ -87,7 +89,7 @@ function deute(text) {
   const rest = [];
   for (const roh of text.toLowerCase().split(/[^a-zäöüß0-9σ²'-]+/).filter(Boolean)) {
     const l = LAGEN.find(([, muster]) => muster.test(roh));
-    if (l) { if (!lage || lage === 'verstehen') lage = l[0]; continue; }
+    if (l) { if (l[0] && (!lage || lage === 'verstehen')) lage = l[0]; continue; }
     if (!FUELL.has(roh) && /[^'-]/.test(roh)) rest.push(roh);
   }
   // „prüfen, ob ich es verstanden habe“: jede andere Lage geht vor „verstehen“
