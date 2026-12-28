@@ -848,13 +848,9 @@ html.leiste-oben .modulwahl__modul {
 
 .tool-rail__btn:is([aria-pressed="true"], [aria-current], .active) {
     border-color: var(--accent);
-    background: var(--accent);
-    box-shadow: 0 2px 0 var(--accent-dark);
-    color: var(--on-accent);
-}
-
-.tool-rail__btn:is([aria-pressed="true"], [aria-current], .active) > :is(svg, i) {
-    color: inherit;
+    background: var(--leiste-hoch);
+    box-shadow: 0 2px 0 var(--accent);
+    color: var(--accent);
 }
 
 body:not(.module-fullscreen) #fullscreenExitBtn {
