@@ -4,7 +4,6 @@
    - Auswahl = die aktive Session des Kontos (learning_sessions mit Name und Zieldatum, session_lernbereiche,
      session_check_exclusions); gespeichert wird über save_active_learning_session.
    - Quoten je Modul aus denselben Abfragen wie die Übersicht eines Lernbereichs (progress-client.js).
-   - Streak aus get_user_activity_overview, Name aus dem Konto.
    Ohne Anmeldung zeigt die Seite nur die Einladung zum Anmelden.
 
    ?demo=1 zeigt die Seite ohne Konto mit erfundenen, je Check festen Quoten (zum Prüfen des Layouts; speichert nichts).
@@ -13,7 +12,7 @@
    Teilen: „Link teilen“ kopiert /meine-checks/?stoff=…&name=…&termin=… (die Auswahl steckt ganz im Link, nichts in der
    Datenbank). Wer den Link öffnet, sieht die geteilte Auswahl auch ohne Konto mit allen Modulen; mit Konto lässt sie
    sich als eigene Auswahl übernehmen (ersetzt die bisherige). */
-import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient } from "/assets/js/platform/supabase-client.js?v=20261221-blatt";
+import { buildAccountUrl, getCurrentAuthState, getSupabaseClient } from "/assets/js/platform/supabase-client.js?v=20261221-blatt";
 import {
   getUserCheckProficiency,
   getUserFeynmanProficiency,
@@ -35,8 +34,6 @@ const MODULE = [
   { key: "skript", name: "Skript", icon: "fa-book-open", quote: false },
 ];
 const DEMO = {
-  vorname: "Sven",
-  streak: { tage: 5, heute: true },
   name: "Klausur Stochastik",
   termin: "2027-01-14",
   stoff: "bedingte-wahrscheinlichkeiten:1-7;zufallsgroessen:1-5",
@@ -52,7 +49,7 @@ const fenster = document.getElementById("mcFenster");
 let alleChecks = [], lernbereiche = [], gebiete = [], warmups = new Set(), blaetter = {};
 let supabase = null, nutzer = null;
 /* auswahl: Map Lernbereich-Slug → Set der Check-Nummern */
-const stand = { name: "", termin: "", auswahl: new Map(), quoten: {}, streak: { tage: 0, heute: false }, vorname: "" };
+const stand = { name: "", termin: "", auswahl: new Map(), quoten: {} };
 let entwurf = null; // beim Bearbeiten: { name, termin, auswahl }, sonst null
 let geteilt = null; // geöffneter Teilen-Link: { name, termin, auswahl }, sonst null
 let meldung = "", speichert = false;
@@ -185,28 +182,6 @@ async function ladeQuoten() {
   });
 }
 
-/* Streak: aufeinanderfolgende aktive Tage bis zum letzten aktiven Tag;
-   er zählt, wenn dieser Tag heute oder gestern ist. */
-async function ladeStreak() {
-  stand.streak = { tage: 0, heute: false };
-  const { data, error } = await supabase.rpc("get_user_activity_overview");
-  if (error || !data) return;
-  const letzter = String(data.lastActivityDate || "").slice(0, 10);
-  if (!letzter) return;
-  const tage = new Map((data.activityMap?.days || []).map((e) => [String(e?.date || "").slice(0, 10), Number(e?.count) || 0]));
-  let laenge = 0;
-  const zeiger = new Date(`${letzter}T00:00:00`);
-  while (!Number.isNaN(zeiger.getTime()) && (tage.get(datumText(zeiger)) || 0) > 0) {
-    laenge++;
-    zeiger.setDate(zeiger.getDate() - 1);
-  }
-  if (String(data.longestStreak?.endDate || "").slice(0, 10) === letzter) laenge = Math.max(laenge, Number(data.longestStreak?.length) || 0);
-  const heute = new Date(), gestern = new Date();
-  gestern.setDate(gestern.getDate() - 1);
-  if (letzter === datumText(heute)) stand.streak = { tage: laenge, heute: true };
-  else if (letzter === datumText(gestern)) stand.streak = { tage: laenge, heute: false };
-}
-
 async function speichere(quelle) {
   const karte = quelle.auswahl;
   const gr = gruppen(karte);
@@ -230,7 +205,7 @@ function zufall(text) {
 }
 
 function fuelleDemo() {
-  Object.assign(stand, { name: DEMO.name, termin: DEMO.termin, auswahl: ausStoff(DEMO.stoff), streak: DEMO.streak, vorname: DEMO.vorname });
+  Object.assign(stand, { name: DEMO.name, termin: DEMO.termin, auswahl: ausStoff(DEMO.stoff) });
   demoQuoten();
 }
 
@@ -289,25 +264,6 @@ function zeile(check, spalten) {
     </div>
     <div class="ub-raster">${zellen}</div>
   </li>`;
-}
-
-/* Begrüßung: Satz nach Tageszeit, Datum, Streak */
-function begruessung() {
-  const jetzt = new Date(), h = jetzt.getHours();
-  const texte = h >= 4 && h < 12 ? ["Grüß dich, {name}!", "Guten Morgen, {name}.", "Was steht heute an, {name}?"]
-    : h >= 12 && h < 18 ? ["Eine Runde Mathe checken, {name}?", "Guten Tag, {name}.", "Zeit für den nächsten Schritt."]
-      : h >= 18 && h < 23 ? ["Guten Abend, {name}.", "Mathe am Abend, {name}?", "Heute Abend Mathe checken, {name}?"]
-        : ["Die Nachteule ist unterwegs.", "Nachts Mathe checken, {name}? Respekt.", "Spätschicht, {name}?"];
-  let text = texte[jetzt.getDate() % texte.length];
-  text = stand.vorname ? text.replace("{name}", esc(stand.vorname)) : text.replace(", {name}", "");
-  const datum = new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(jetzt);
-  const s = stand.streak;
-  const flamme = s.tage > 0
-    ? `<span class="mc-streak${s.heute ? "" : " mc-streak--offen"}" title="Streak: ${s.tage}${NBSP}${s.tage === 1 ? "Tag" : "Tage"}, ${s.heute ? "heute aktiv" : "heute noch offen"}"><i class="fa-solid fa-fire" aria-hidden="true"></i> ${s.tage}<span class="visually-hidden"> ${s.tage === 1 ? "Tag" : "Tage"} in Folge aktiv${s.heute ? "" : ", heute noch offen"}</span></span>` : "";
-  return `<header class="seitenkopf mc-gruss">
-    <h1>${text}</h1>
-    <p class="mc-gruss__zeile"><span>${datum}</span>${flamme}</p>
-  </header>`;
 }
 
 function terminText(termin = stand.termin) {
@@ -370,18 +326,15 @@ function checkBloecke(auswahl) {
 
 function ansichtAuswahl() {
   const { checks, bloecke, umfang } = checkBloecke(stand.auswahl);
-  return `${begruessung()}
+  return `<header class="seitenkopf">
+      <h1>${esc(stand.name || STANDARDNAME)}</h1>
+      <p>${umfang}${terminText()}</p>
+    </header>
     <section class="mc-auswahl">
-      <div class="mc-kopf">
-        <div>
-          <h2 class="mc-kopf__titel">${esc(stand.name || STANDARDNAME)}</h2>
-          <p class="mc-kopf__meta">${umfang}${terminText()}</p>
-        </div>
-        <div class="mc-knoepfe">
-          ${spielhalleKnopf(stand.auswahl)}
-          <button class="knopf" type="button" data-aktion="teilen" title="Link zu dieser Auswahl kopieren, etwa für deine Klasse"><i class="fa-solid fa-link" aria-hidden="true"></i> <span data-teilen-text>Link teilen</span></button>
-          <button class="knopf" type="button" data-aktion="bearbeiten"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Bearbeiten</button>
-        </div>
+      <div class="mc-knoepfe">
+        ${spielhalleKnopf(stand.auswahl)}
+        <button class="knopf" type="button" data-aktion="teilen" title="Link zu dieser Auswahl kopieren, etwa für deine Klasse"><i class="fa-solid fa-link" aria-hidden="true"></i> <span data-teilen-text>Link teilen</span></button>
+        <button class="knopf" type="button" data-aktion="bearbeiten"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Bearbeiten</button>
       </div>
       ${fortschritt(checks)}
     </section>
@@ -422,15 +375,14 @@ function ansichtGeteilt() {
 }
 
 function ansichtLeer() {
-  return `${begruessung()}
-    <section class="mc-auswahl">
-      <h2 class="mc-kopf__titel">Stell dir deinen Stoff zusammen</h2>
+  return `<header class="seitenkopf">
+      <h1>Stell dir deinen Stoff zusammen</h1>
       <p>Wähl die Checks, die du gerade brauchst, etwa den Stoff der nächsten Klausur. Hier siehst du dann auf einen Blick, wie weit du bist, und kommst direkt in jedes Modul.</p>
       <div class="mc-knoepfe">
         <button class="knopf knopf--haupt" type="button" data-aktion="bearbeiten">Checks auswählen</button>
         <a class="knopf" href="/material.html">Lernbereiche ansehen</a>
       </div>
-    </section>`;
+    </header>`;
 }
 
 function ansichtGast() {
@@ -654,9 +606,7 @@ async function start() {
     } else if (auth?.user) {
       nutzer = auth.user;
       supabase = await getSupabaseClient();
-      const name = formatAuthDisplayName(nutzer).split("@")[0].trim().split(/\s+/)[0] || "";
-      stand.vorname = name === "Profil" ? "" : name;
-      await Promise.all([ladeAuswahl(), ladeQuoten(), ladeStreak().catch(() => {})]);
+      await Promise.all([ladeAuswahl(), ladeQuoten()]);
     }
   } catch (fehler) {
     console.warn("MatheChecks: Meine Checks konnte nicht geladen werden.", fehler);

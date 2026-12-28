@@ -3,6 +3,22 @@
 // „check-stage:change“ (detail: checkId, check), dem z. B. die Werkzeugspalte folgt.
 import { bindeCheckListe, markiereCheck } from "./check-liste.js?v=20261227-umbau";
 
+const MODULNAME = { video: "Video", warmup: "Warm-Up", training: "Training", test: "Test", recall: "Recall", feynman: "Feynman" };
+
+// Zuletzt geöffnete Stelle für „Weiter“ auf der Startseite (assets/js/start.js); bleibt im Browser.
+function merkeStelle(check) {
+  const modul = MODULNAME[document.body.dataset.moduleKey];
+  if (!modul || !check) return;
+  try {
+    localStorage.setItem("mathechecks-zuletzt", JSON.stringify({
+      url: `${window.location.pathname}#check-${Number(check.Nummer)}`,
+      text: `${modul}: ${check.Schlagwort}`,
+    }));
+  } catch {
+    /* dann ohne „Weiter“ */
+  }
+}
+
 // Startcheck: ausdrücklich gewünschter Check (z. B. ?check_id=), sonst #check-<N>, sonst der zuletzt gewählte.
 export function initCheckStage({ root, sections = [], checks = [], preferredCheckId = "", lastCheckId = "", onChange = null } = {}) {
   const items = Array.from(sections).filter((section) => section?.dataset?.checkId);
@@ -25,6 +41,7 @@ export function initCheckStage({ root, sections = [], checks = [], preferredChec
     }
     if (id === current) return;
     current = id;
+    merkeStelle(checkById.get(id));
     // Inhalte mit eigener Größenlogik (Plotly) nach dem Einblenden neu messen lassen
     window.requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
     if (typeof onChange === "function") onChange(id);

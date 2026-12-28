@@ -4,10 +4,10 @@ import { createRunXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261227-umbau";
-import { initCheckStage } from "./ui/check-stage.js?v=20261227-umbau";
+import { initCheckStage } from "./ui/check-stage.js?v=20261228-start";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-umbau";
+import { zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261228-gelb";
 
 const RECALL_STATE_PREFIX = "recall-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

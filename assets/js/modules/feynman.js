@@ -14,9 +14,9 @@ import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261227-umbau";
-import { initCheckStage } from "./ui/check-stage.js?v=20261227-umbau";
+import { initCheckStage } from "./ui/check-stage.js?v=20261228-start";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
-import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261227-umbau";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261228-gelb";
 import { registerKiPrompt } from "./ui/tool-panel.js?v=20261227-umbau";
 import { vennKontext } from "../visuals/venn.js?v=20261227-umbau";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";

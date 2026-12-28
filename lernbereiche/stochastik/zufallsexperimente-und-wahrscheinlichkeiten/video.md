@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: zufallsexperimente-und-wahrscheinlichkeiten
 gebiet: stochastik
-page_css: /assets/css/video.css?v=20261227-umbau
+page_css: /assets/css/video.css?v=20261228-start
 permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/video.html
 ---
 

@@ -235,8 +235,8 @@ Eine Klausur aus der Stoffauswahl, als PDF erzeugt, mit Musterlösung und Selbst
 
 Umgesetzt am 2026-12-20: `meine-checks/` (Seite `/meine-checks/`), im Menü und auf der Startseite anstelle des Dashboards verlinkt; nach dem Anmelden führt die Konto-Seite dorthin. Dashboard und Feed sind am 2026-12-21 vollständig abgebaut (Frontend und Datenbank, `supabase/migrations/20261221120000_feed_und_dashboard_entfernen.sql`).
 
-- **Daten:** allein aus der Datenbank, nichts im Browser. Die Auswahl ist die aktive Session des Kontos (`learning_sessions` mit Name und Zieldatum, `session_lernbereiche`, `session_check_exclusions`), gespeichert über `save_active_learning_session(p_name, p_target_date, p_lernbereiche, p_excluded_check_ids)`. Quoten je Modul aus denselben Abfragen wie die Übersicht, Streak aus `get_user_activity_overview`. Ohne Anmeldung nur die Einladung zum Anmelden; `?demo=1` zeigt Beispieldaten zum Prüfen des Layouts.
-- **Aufbau:** Begrüßung nach Tageszeit mit Datum und Streak (aus dem bisherigen Dashboard); darunter eine Karte mit Name, Umfang und Termin der Auswahl und den Knöpfen „Spielhalle“ (Auswahl als Stoff), „Link teilen“ und „Bearbeiten“ (Fenster). Wo stehe ich?, Karteikarten und Probeklausur kommen dort dazu, sobald es sie gibt (bis 2026-12-27 standen sie als Kacheln „geplant“); Fortschrittsbalken über alle Module der Auswahl nach Bewertungsfarbe; dann die Checks je Lernbereich mit derselben Zeile und denselben Spalten wie die Übersicht.
+- **Daten:** allein aus der Datenbank, nichts im Browser. Die Auswahl ist die aktive Session des Kontos (`learning_sessions` mit Name und Zieldatum, `session_lernbereiche`, `session_check_exclusions`), gespeichert über `save_active_learning_session(p_name, p_target_date, p_lernbereiche, p_excluded_check_ids)`. Quoten je Modul aus denselben Abfragen wie die Übersicht. Ohne Anmeldung nur die Einladung zum Anmelden; `?demo=1` zeigt Beispieldaten zum Prüfen des Layouts.
+- **Aufbau:** Name, Umfang und Termin der Auswahl als Seitenkopf (die Begrüßung mit Streak steht seit 2026-12-28 auf der Startseite); darunter eine Karte mit den Knöpfen „Spielhalle“ (Auswahl als Stoff), „Link teilen“ und „Bearbeiten“ (Fenster). Wo stehe ich?, Karteikarten und Probeklausur kommen dort dazu, sobald es sie gibt (bis 2026-12-27 standen sie als Kacheln „geplant“); Fortschrittsbalken über alle Module der Auswahl nach Bewertungsfarbe; dann die Checks je Lernbereich mit derselben Zeile und denselben Spalten wie die Übersicht.
 - **Teilen (2026-12-21):** „Link teilen“ neben „Bearbeiten“ kopiert `/meine-checks/?stoff=…&name=…&termin=…` (Stoff-Format der Spielhalle). Die Auswahl steckt ganz im Link, nichts in der Datenbank. Wer den Link öffnet, sieht die geteilte Auswahl auch ohne Konto mit allen Modulen und der Spielhalle; mit Konto „Als meine Auswahl übernehmen“ (ersetzt die bisherige), ohne Konto „Anmelden und übernehmen“ (Rücksprung auf den Link). Gedacht für Lehrkräfte, die ihrer Klasse den Stoff schicken.
 - **Quoten:** in Bewertungsfarbe (ab 80 % grün, ab 50 % orange, darunter rot), Module ohne Quote (Video, Skript, Arbeitsblatt) mit Strich; beides auch in der Übersicht.
 - **Entschieden (2026-12-20):** Die Seite gilt nur der Auswahl; eine kontoweite Statistik gehört nicht hierher (kein Filter Plattform/Auswahl). Keine Schwelle „sicher“ und keine Check-Quote (nie entschieden). „Wie geht es weiter?“ (Link oder Knopf im Kopf) ist vorerst draußen, als Idee für später vorgemerkt.
@@ -262,10 +262,9 @@ Eigene Seite mit kontoweiten Daten: Durchschnittsquoten, XP, Stufe, Aktivität �
 
 ## Zugang
 
-- **Startseite** mit drei Wegen:
+- **Startseite** (umgesetzt 2026-12-28, Aufbau: `docs/design-entwurf/entscheidungen.md`, „Startseite“):
   - **Meine Checks** (umgesetzt 2026-12-20, ersetzt das Dashboard): die eigene aktuelle Situation, mit „Weiterlernen“.
-  - **Lernbereiche**: Stöbern in der Bibliothek, gezielt anwählen.
-  - **Suchfeld** „Was willst du lernen?“: Die Eingabe wird klug verarbeitet und trifft Checks (über die Kompetenztexte) und Lernbereiche. Ein Check-Treffer führt zum Check (Zeile in der Übersicht oder erstes Modul, offen); das muss vor dem Klick erkennbar sein. Die Treffer sind Inhalte, nicht Kombinationen aus Inhalt und Modul oder Format.
+  - **Suchfeld** „Womit brauchst du Hilfe?“: trifft Lernbereiche und Checks; danach vier Antworten zur eigenen Lage (verstehen, üben, prüfen, Herausforderung), die ins passende Modul oder in die Spielhalle führen.
 - **Übersicht:** Checks mit allen Modulen, später Formate über den Lernbereich und „zu Meine Checks hinzufügen“ (siehe Bibliothek).
 - **Einzelne Module und Formate sind immer direkt aufrufbar**, ohne Konto und ohne Meine Checks: aus der Suche, der Übersicht, Links von Lehrkräften.
 - Gestaltung und Namen sollen Fremde auf Anhieb überzeugen: motivierend, nicht kindisch oder oberflächlich (Strang D).
@@ -304,7 +303,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 1. **Modulabschluss:** Empfehlungen nach Erprobung schärfen (erster Vorschlag umgesetzt 2026-12-14).
 2. **Format-Ereignisse:** Tabelle `format_runs` (Felder; die Regel für Browser und Konto samt Übernahme beim Anmelden ist für die Spiele entschieden und gilt hier mit: `spiele.md`, „Speicherung: Browser und Konto“; die Spiele nutzen dieselbe Tabelle); Regel für „fällig“; Stand je Check in Meine Checks.
 3. **Session-Ablösung:** erledigt 2026-12-21 (Strang E): Bestehende Sessions sind die Auswahl in Meine Checks; Feed, Session-Fortschritt, geteilte Sessions und Dashboard sind abgebaut.
-4. **Suche:** Wie wird die Eingabe verarbeitet (Synonyme, Tippfehler, Kompetenztexte), und welche Formatknöpfe stehen neben dem Feld?
+4. **Suche:** umgesetzt 2026-12-28 (`assets/js/start-suche.js`: Namen, Kompetenztexte, Schülerwörter, Tippfehler, Lage aus Stichwörtern). Offen: Schülerwörter nach echten Eingaben ergänzen.
 5. **Probeklausur:** Ablageformat der Teilaufgaben im öffentlichen Repo (je Lernbereich, Zuordnung zu `check_id`), Punkte je Teilaufgabe, Erzeugung des PDF (Druck-CSS im Browser oder beim Build).
 6. **Kurzfragen-Pool:** Form der Markierung in Tipps, Test- und Trainingsdaten; Darstellung einer Trainingsaufgabe als Karteikarte; Ableitung der Karteikarten-Antwort aus einer Testfrage ohne Auswahl.
 7. **Doppelnutzung:** Werden in Wo stehe ich? oder Karteikarten gesehene Fragen in einem zeitnahen Test vermieden (Tendenz: ja, nicht dauerhaft)?
