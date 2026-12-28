@@ -40,26 +40,6 @@ html.gast .start .nur-konto {
     padding: 28px 24px 40px;
 }
 
-.start__titel {
-    margin: 0;
-    font-size: clamp(2.1rem, 5vw, 3.1rem);
-    font-weight: 800;
-    letter-spacing: -.03em;
-    line-height: 1.05;
-}
-
-.start__titel em {
-    color: var(--text-dim);
-    font-style: italic;
-    font-weight: 600;
-}
-
-.start__worum {
-    margin: 10px 0 0;
-    color: var(--text-dim);
-    font-size: 1.06rem;
-}
-
 /* ── Begrüßung ── */
 
 .start-gruss {
@@ -77,10 +57,15 @@ html.gast .start .nur-konto {
 }
 
 .start-gruss p {
+    margin: 6px 0 0;
+    color: var(--text-dim);
+    text-wrap: balance;
+}
+
+.start-gruss .start-gruss__tag {
     position: relative;
     width: fit-content;
-    margin: 6px auto 0;
-    color: var(--text-dim);
+    margin-inline: auto;
 }
 
 /* neben dem Datum, ohne es beim Nachladen zu verschieben */
@@ -505,7 +490,7 @@ html.gast .start .nur-konto {
     }
 
     /* Thema gewählt: der Kopf macht Platz, damit alle vier Antworten zu sehen sind */
-    .start.ist-gewaehlt :is(.start-gruss, .start__titel, .start__worum, .start-zurueck) {
+    .start.ist-gewaehlt :is(.start-gruss, .start-zurueck) {
         display: none;
     }
 

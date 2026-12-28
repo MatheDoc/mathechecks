@@ -5,7 +5,7 @@ description: "Mathe für die Oberstufe: Videos, interaktive Aufgaben, Tests, KI-
 page_context: Start
 nav: home
 body_class: page-home
-page_css: /assets/css/start.css?v=20261228-start
+page_css: /assets/css/start.css?v=20261228-gelb
 published: true
 permalink: /index.html
 ---

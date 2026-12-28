@@ -139,7 +139,7 @@ if (/^\/lernbereiche\/[\w/.-]+#check-\d+$/.test(zuletzt?.url || '') && zuletzt.t
 $('startMeine').hidden = !angemeldet;
 $('startZurueck').hidden = !angemeldet && $('startWeiter').hidden;
 
-/* Begrüßung nach Tageszeit; der Name steht in der gespeicherten Anmeldung und ist deshalb sofort da */
+/* Begrüßung nach Tageszeit, für Gäste ohne Namen; er steht in der gespeicherten Anmeldung und ist deshalb sofort da */
 function begruesse() {
   let nutzer = null;
   try { nutzer = JSON.parse(localStorage.getItem(window.MatheChecksSupabase?.authStorageKey))?.user; } catch { /* dann ohne Namen */ }
@@ -197,7 +197,7 @@ async function ladeMeine() {
   name.textContent = session.name?.trim() || 'Meine Checks';
   text.textContent = `${n} ${n === 1 ? 'Check' : 'Checks'}${tag}`;
 }
-if (angemeldet) begruesse();
+begruesse();
 if (angemeldet) ladeMeine().catch(f => console.warn('MatheChecks: Meine Checks konnte nicht geladen werden.', f));
 
 /* ── Wahl aus der Adresse ── */

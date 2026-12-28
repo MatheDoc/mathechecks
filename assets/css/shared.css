@@ -6,7 +6,7 @@
 @import "../../../aufgaben/runtime/feld.css?v=20261227-umbau";
 @import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
 @import "./modul-abschluss.css?v=20261227-umbau";
-@import "./knopf.css?v=20261228-start";
+@import "./knopf.css?v=20261228-gelb";
 @import "./cards.css?v=20261227-rand";
 @import "./seite.css?v=20261227-menue";
 @import "./test.css?v=20261227-umbau";
@@ -91,7 +91,7 @@
   --leiste-akzent: #bac2ff;
   --leiste-wahl: #ffffff;
   --leiste-wahl-text: #272663;
-  /* Gelb hat nur eine Bedeutung: „hier geht es für dich weiter“ (Startseite, Ende des Videos) */
+  /* Gelb hat nur eine Bedeutung: „hier geht es für dich weiter“ (Startseite, Ende des Videos, Modulabschluss) */
   --weiter: #ffd257;
   --weiter-dark: #c99a1c;
   --on-weiter: #231c00;

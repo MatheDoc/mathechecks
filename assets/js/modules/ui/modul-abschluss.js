@@ -204,12 +204,12 @@ function ergebnisBlock(modul, ergebnis) {
 
 function knopfFuer(ziel, { haupt, wiederholen }) {
   if (ziel.wiederholen) {
-    const knopf = el("button", haupt ? "knopf knopf--haupt" : "knopf", ziel.label);
+    const knopf = el("button", haupt ? "knopf knopf--weiter" : "knopf", ziel.label);
     knopf.type = "button";
     knopf.addEventListener("click", wiederholen);
     return knopf;
   }
-  const link = el("a", haupt ? "knopf knopf--haupt" : "knopf", ziel.label);
+  const link = el("a", haupt ? "knopf knopf--weiter" : "knopf", ziel.label);
   link.href = ziel.href;
   return link;
 }
