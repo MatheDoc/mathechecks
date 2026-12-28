@@ -60,14 +60,14 @@ const Patent = (() => {
       let dl, g, rat;
       if (ereignis === 'miete') { dl = 1000 * Math.round((.2 + .2 * z.r()) * d / 1000); if (dl / w.x < .04 * w.p) continue; g = new Markt(new Kosten(a, b, c, d + vz * dl), n, m); rat = w.p + vz * Math.round(dl / w.x); }
       else if (ereignis === 'material') { dl = 5 * Math.round((.12 + .23 * z.r()) * w.p / 5); if (b * b >= .95 * 3 * a * (c + vz * dl)) continue; g = new Markt(new Kosten(a, b, c + vz * dl, d), n, m); rat = w.p + vz * dl; }
-      else { dl = 10 * Math.round((.12 + .23 * z.r()) * w.p / 10); if (!glatt(dl / m)) continue; g = new Markt(f.f, n + vz * dl, m); rat = w.p; }
+      else { dl = 10 * Math.round((.12 + .23 * z.r()) * w.p / 10); if (!glatt(dl / (2 * m))) continue; g = new Markt(f.f, n + vz * dl, m); rat = w.p; }
       const w2 = g.best, alt = g.bei(w.p), delta = Math.abs(w2.p - w.p);
       if (g.genau < 1.05 * xw || alt.x < .2 * w2.x || !glatt((g.n - w2.p) / m) || w2.G < .06 * w2.E || neben(rat, w2.p) < .03) continue;
       if (ereignis === 'miete' ? w2.p !== w.p : w2.p % 5 === 0 || delta < .04 * w.p || w2.G - alt.G < .03 * w2.G) continue;
       if (ereignis === 'material' && delta >= dl / 2 || ereignis === 'nachfrage' && (delta <= dl / 2 || delta >= dl)) continue;
       const s = { modell: mo, ereignis, richtung, seed, vz, dl, f, g, w, w2, alt, rat, erl: e, bestX: Math.round(x), bestX2: Math.round(g.genau) };
       /* Rat und eingetragene Stückzahl dürfen nicht zufällig Punkte bringen */
-      if (stufe2(s, rat) !== 'daneben' || stufe1(s, w.x) !== 'daneben' || stufe2(s, w2.x) !== 'daneben') continue;
+      if (stufe2(s, rat) !== 'daneben' || stufe1(s, w.x) !== 'daneben' || stufe2(s, w2.x) !== 'daneben' || stufe2(s, g.n / 2) !== 'daneben') continue;
       /* genau eine Gewinnschwelle und eine Gewinngrenze, klar neben ganzen Zahlen und nach der Änderung an anderer Stelle */
       const r = f.rand, r2 = g.rand; if (r.length !== 2 || r2.length !== 2) continue;
       if ([...r, ...r2].some(v => Math.abs(v - Math.round(v)) < .03)) continue;
@@ -79,7 +79,7 @@ const Patent = (() => {
       const xM = Math.ceil(1.08 * Math.max(r[1], r2[1], e.x, g.n / (2 * m)) / 10) * 10;
       /* Höhe des Bilds: Die Kosten dürfen oben hinauslaufen, sonst ist der Bereich mit Gewinn zu flach */
       const Em = Math.max(e.E, g.E(g.n / (2 * m))), hoch = 1.05 * Math.min(Math.max(f.f.K(xM), g.f.K(xM), Em), 1.4 * Em);
-      return Object.assign(s, { n0, n1, n2, xM, hoch, wahl: [z.aus(0, 2), z.aus(0, 2), z.aus(0, 1), z.aus(0, 1), z.aus(0, 1)] });
+      return Object.assign(s, { n0, n1, n2, xM, hoch, wahl: [z.aus(0, 2), z.aus(0, 2), z.aus(0, 1), z.aus(0, 1)] });
     }
     throw new Error('Kein Zahlensatz: ' + [modell, ereignis, richtung, seed]);
   }
@@ -87,7 +87,7 @@ const Patent = (() => {
   const LEUTE = { buch: 'Buchhalterin', meister: 'Meister', vertrieb: 'Vertriebsleiterin', chefin: 'Gesellschafterin', bank: 'Hausbank', markt: 'Marktforscherin', miete: 'Vermieterin', stahl: 'Stahlhändler', einkauf: 'Einkäufer' };
   const N = n => zahl(n, 0), E0 = x => eur(Math.round(x), 0);
 
-  /* Die neun Fragen des Kapitels. frage: Anlass im Szenario, ohne Fachbegriff. tipp: nennt, was gesucht ist. weg: vollständiger Rechenweg. merke: Zeile im Notizblock. */
+  /* Die acht Fragen des Kapitels. frage: Anlass im Szenario, ohne Fachbegriff. tipp: nennt, was gesucht ist. weg: vollständiger Rechenweg. merke: Zeile im Notizblock. */
   function fragen(s) {
     const { f, g, w, dl, vz, n0, n1, n2, alt, modell: { name, mz } } = s, h = f.f, k = g.f, m = f.m, p0 = f.p(n0), p1 = f.p(n1), p2 = f.p(n2), T = [], miete = s.ereignis === 'miete', mat = s.ereignis === 'material';
     const setze = (q, n) => `${tz(q.a)}\\cdot ${tz(n)}^3-${tz(q.b)}\\cdot ${tz(n)}^2+${tz(q.c)}\\cdot ${tz(n)}+${tz(q.d)}`, stueck = n => `${N(n)} Stück`;
@@ -118,34 +118,31 @@ const Patent = (() => {
         tipp: 'Er kennt die Stückzahl und sucht den Preis dazu. Den liefert die Preis-Absatz-Funktion.', weg: `$p(${tz(n1)})=${tz(f.n)}-${tz(m)}\\cdot ${tz(n1)}=${tz(p1)}$`, merke: `${stueck(n1)} gehen zu höchstens ${eur(p1)} weg` }),
      () => neu('einnahme', { wer: 'chefin', frage: `Nehmen wir an, wir wollen genau ${N(n1)} ${mz} loswerden und verlangen so viel, wie dafür möglich ist. Wie viel Geld kommt herein?`, soll: f.E(n1),
         tipp: 'Sie fragt nach dem Erlös: Preis mal Stückzahl. Den Preis zu dieser Stückzahl liefert die Preis-Absatz-Funktion.', weg: `$p(${tz(n1)})=${tz(f.n)}-${tz(m)}\\cdot ${tz(n1)}=${tz(p1)}$, also $E(${tz(n1)})=${tz(p1)}\\cdot ${tz(n1)}=${tz(f.E(n1))}$.`, merke: `${stueck(n1)} bringen ${eur(f.E(n1))} ein` })][s.wahl[1]]();
-    /* Kosten und Ergebnis */
-    [() => neu('schnitt', { wer: 'buch', frage: `Wenn wir ${N(n2)} ${mz} bauen: Was kostet uns einer im Schnitt, alles eingerechnet?`, soll: h.k(n2),
-        tipp: 'Sie meint die Stückkosten: die Gesamtkosten, verteilt auf alle gebauten Anhänger.', weg: `$k(${tz(n2)})=\\frac{K(${tz(n2)})}{${tz(n2)}}=\\frac{${tz(h.K(n2), 2)}}{${tz(n2)}}\\approx ${tz(h.k(n2), 2)}$`, merke: `Bei ${stueck(n2)} kostet einer im Schnitt ${eur(h.k(n2))}` }),
-     () => neu('ergebnis', { wer: 'chefin', frage: `Angenommen, wir verkaufen ${N(n2)} ${mz} zu ${eur(p2)}. Was bleibt nach Abzug aller Kosten übrig? Einen Verlust bitte mit Minus.`, soll: f.G(n2),
-        tipp: 'Sie fragt nach dem Gewinn: Erlös minus Gesamtkosten.', weg: `$G(${tz(n2)})=${tz(p2)}\\cdot ${tz(n2)}-K(${tz(n2)})=${tz(f.E(n2))}-${tz(h.K(n2), 2)}=${tz(f.G(n2), 2)}$`, merke: `Ergebnis bei ${stueck(n2)}: ${eur(f.G(n2))}` })][s.wahl[2]]();
-
     /* Gewinnschwelle und Gewinngrenze: G(x) = 0 */
     const Gtex = M => poly([[-M.f.a, 'x^3'], [M.f.b - M.m, 'x^2'], [M.n - M.f.c, 'x'], [-M.f.d, '']]);
     const wegRand = (M, unten) => { const [u, o] = M.rand; return `Der Gewinn $G(x)=p(x)\\cdot x-K(x)$, zusammengefasst $${Gtex(M)}$, hat die positiven Nullstellen $x_1\\approx ${tz(u, 2)}$ und $x_2\\approx ${tz(o, 2)}$. Dazwischen ist $G(x)>0$. ` + (unten ? `Die kleinste ganze Zahl über $x_1$ ist ${N(Math.ceil(u))}.` : `Die größte ganze Zahl unter $x_2$ ist ${N(Math.floor(o))}.`); };
     neu('schwelle', { wert: GROSS, wer: 'bank', einheit: 'Stück', rand: true, soll: s.ab, frage: `Bevor wir den Kredit für den ${name} bewilligen: Wie viele müsst ihr im Quartal mindestens verkaufen, damit überhaupt etwas übrig bleibt?`,
       tipp: 'Die Bank fragt nach der Gewinnschwelle: Ab welcher Stückzahl sind die Einnahmen größer als die Kosten? Der Preis zur Stückzahl ist $p(x)$.', weg: wegRand(f, true), merke: `Gewinn ab ${stueck(s.ab)}` });
-    neu('erloes', { wert: GROSS, wer: 'vertrieb', soll: f.n / 2, frage: 'Mein Team will vor allem Umsatz sehen. Bei welchem Preis nehmen wir am meisten ein?',
-      tipp: 'Sie sucht den Preis zum größten Erlös. Es ist $E(x)=p(x)\\cdot x$. Bestimme zuerst die Stückzahl und danach den Preis.',
-      weg: `$E(x)=${poly([[f.n, 'x'], [-m, 'x^2']])}$. Aus $E'(x)=${poly([[f.n, ''], [-2 * m, 'x']])}=0$ folgt $x=${tz(s.erl.x)}$, wegen $E^{\\prime\\prime}(x)=${tz(-2 * m)}<0$ ein Maximum. Dazu gehört der Preis $p(${tz(s.erl.x)})=${tz(f.n / 2)}$.`, merke: `Höchste Einnahmen bei ${eur(f.n / 2)}` });
 
     /* nach der Änderung */
     const [a0, a1] = miete ? [h.d, k.d] : mat ? [h.c, k.c] : [f.n, g.n], wo = s.ereignis === 'nachfrage' ? 'p(x)' : 'K(x)', op = vz > 0 ? '+' : '-';
     neu('term', { zwei: true, wer: 'buch', einheit: '', hinweis: '', tol: .5, soll: a1, frage: 'Damit stimmt eine unserer beiden Formeln nicht mehr, $K(x)$ oder $p(x)$. Genau eine Zahl darin ändert sich. Wie lautet sie jetzt?',
       tipp: 'Betrifft die Änderung die Kosten oder das, was die Leute zahlen? Und hängt sie davon ab, wie viele gebaut werden?',
       weg: `${miete ? 'Die Miete fällt in gleicher Höhe an, egal wie viele gebaut werden. Sie gehört zum festen Teil von $K(x)$' : mat ? `Das Material kostet je Anhänger ${eur(dl)} ${vz > 0 ? 'mehr' : 'weniger'}, bei $x$ Stück also $${tz(dl)}x$. Damit ändert sich in $K(x)$ die Zahl vor $x$` : `Alle würden ${eur(dl)} ${vz > 0 ? 'mehr' : 'weniger'} zahlen als bisher. Damit verschiebt sich die ganze Gerade $p(x)$, und es ändert sich die Zahl ohne $x$`}: $${tz(a0)}${op}${tz(dl)}=${tz(a1)}$.`, merke: `Neue Zahl in $${wo}$: ${zahl(a1)}` });
+    /* der Preis mit den höchsten Einnahmen hängt nur von p(x) ab */
+    const xE = g.n / (2 * m), wieder = s.ereignis === 'nachfrage';
+    neu('erloes', { zwei: true, wert: GROSS, wer: 'vertrieb', soll: g.n / 2, frage: 'Mein Team will jetzt vor allem Umsatz sehen. Bei welchem Preis nehmen wir am meisten ein?',
+      bekannt: [[xE, 'eine Stückzahl, kein Preis'], [g.E(xE), 'ein Betrag, kein Preis je Stück'], [g.n, 'der Preis, ab dem niemand mehr kauft'], ...(wieder ? [[f.n / 2, 'der Preis mit den höchsten Einnahmen vor der Änderung']] : []), [w.p, 'der Preis, der bisher am meisten Gewinn brachte'], ...bek2].map(([wert, name]) => ({ wert, name })),
+      tipp: 'Sie sucht den Preis zum größten Erlös. Es ist $E(x)=p(x)\\cdot x$. Bestimme zuerst die Stückzahl und danach den Preis.',
+      weg: `$E(x)=${poly([[g.n, 'x'], [-m, 'x^2']])}$. Aus $E'(x)=${poly([[g.n, ''], [-2 * m, 'x']])}=0$ folgt $x=${tz(xE)}$, wegen $E^{\\prime\\prime}(x)=${tz(-2 * m)}<0$ ein Maximum. Dazu gehört der Preis $p(${tz(xE)})=${tz(g.n / 2)}$.${wieder ? '' : ' Die Kosten spielen dabei keine Rolle.'}`, merke: `Höchste Einnahmen bei ${eur(g.n / 2)}` });
     const bleib = `Der beste Preis war bisher ${eur(w.p)}. Angenommen, wir lassen ihn so: `;
     [() => neu('ergebnis2', { zwei: true, wer: 'chefin', soll: alt.G, frage: bleib + 'Was bleibt jetzt im Quartal nach Abzug aller Kosten übrig?',
         tipp: 'Sie fragt nach dem Gewinn mit den neuen Zahlen. Bestimme zuerst, wie viele sich zu diesem Preis verkaufen.', weg: `Aus $${g.pTex}=${tz(w.p)}$ folgt $x=${tz(alt.x)}$. $G(${tz(alt.x)})=${tz(w.p)}\\cdot ${tz(alt.x)}-K(${tz(alt.x)})=${tz(alt.E)}-${tz(alt.K, 2)}=${tz(alt.G, 2)}$`, merke: `Bei ${eur(w.p)} bleiben jetzt ${eur(alt.G)}` }),
      () => s.ereignis === 'nachfrage' ? neu('absatz2', { zwei: true, wer: 'meister', einheit: 'Stück', soll: alt.x, frage: bleib + `Wie viele ${mz} muss ich dann bauen?`,
         tipp: 'Er sucht die Absatzmenge zu diesem Preis, jetzt mit der neuen Preis-Absatz-Funktion.', weg: `Aus $${g.pTex}=${tz(w.p)}$ folgt $x=\\frac{${tz(g.n)}-${tz(w.p)}}{${tz(m)}}=${tz(alt.x)}$.`, merke: `Zu ${eur(w.p)} verkaufen wir jetzt ${stueck(alt.x)}` })
       : neu('kosten2', { zwei: true, wer: 'buch', soll: alt.K, frage: bleib + `Was kosten uns die ${mz}, die wir dann verkaufen, jetzt zusammen?`,
-        tipp: 'Sie fragt nach den Gesamtkosten mit den neuen Zahlen. Bestimme zuerst, wie viele sich zu diesem Preis verkaufen.', weg: `Aus $${g.pTex}=${tz(w.p)}$ folgt $x=${tz(alt.x)}$. $K(${tz(alt.x)})=${setze(k, alt.x)}=${tz(alt.K, 2)}$`, merke: `${stueck(alt.x)} kosten jetzt ${eur(alt.K)}` })][s.wahl[3]]();
-    s.wahl[4] ? neu('grenze2', { zwei: true, wert: GROSS, wer: 'meister', einheit: 'Stück', rand: true, soll: s.bis2, frage: 'Mit einem niedrigen Preis könnten wir sehr viele verkaufen. Bis zu welcher Stückzahl bleibt mit den neuen Zahlen noch etwas übrig?',
+        tipp: 'Sie fragt nach den Gesamtkosten mit den neuen Zahlen. Bestimme zuerst, wie viele sich zu diesem Preis verkaufen.', weg: `Aus $${g.pTex}=${tz(w.p)}$ folgt $x=${tz(alt.x)}$. $K(${tz(alt.x)})=${setze(k, alt.x)}=${tz(alt.K, 2)}$`, merke: `${stueck(alt.x)} kosten jetzt ${eur(alt.K)}` })][s.wahl[2]]();
+    s.wahl[3] && T[T.length - 1].wer !== 'meister' ? neu('grenze2', { zwei: true, wert: GROSS, wer: 'meister', einheit: 'Stück', rand: true, soll: s.bis2, frage: 'Mit einem niedrigen Preis könnten wir sehr viele verkaufen. Bis zu welcher Stückzahl bleibt mit den neuen Zahlen noch etwas übrig?',
         tipp: 'Er sucht die Gewinngrenze: die größte Stückzahl, bei der die Einnahmen noch über den Kosten liegen.', weg: wegRand(g, false), merke: `Gewinn jetzt bis ${stueck(s.bis2)}` })
       : neu('schwelle2', { zwei: true, wert: GROSS, wer: 'bank', einheit: 'Stück', rand: true, soll: s.ab2, frage: `Unsere Zahl von damals gilt nicht mehr. Wie viele ${mz} müsst ihr jetzt im Quartal mindestens verkaufen, damit etwas übrig bleibt?`,
         tipp: 'Die Bank fragt wieder nach der Gewinnschwelle, jetzt mit den neuen Zahlen.', weg: wegRand(g, true), merke: `Gewinn jetzt ab ${stueck(s.ab2)}` });

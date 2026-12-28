@@ -6,7 +6,6 @@ from fractions import Fraction as B
 
 sys.stdout.reconfigure(encoding='utf-8')
 fehler, zahl = [], 0
-PORTO = 6
 
 def b(x): return B(str(round(x, 9)))
 def runde(x): return math.floor(x + B(1, 2))
@@ -53,7 +52,7 @@ for datei in sys.argv[1:]:
         for x, zur in s['laeufe']:
             gleich(f'{wo} Monat mit {x} %', zur, runde(sum(monat(O, (b(x) / 100, 1 - b(x) / 100 - v2, v2), quoten)[1])))
         soll = {'rechnungen': n_neu[0], 'ohnerechnung': n_neu[1] + n_neu[2], 'aufrechnung': z_alt[0], 'kartenquote': 100 * k, 'erstattet': sum(z_alt) * V, 'behalten': N - sum(z_alt),
-                'erlaubt': O * D, 'getragen': z_neu[0] * a + z_neu[1] * c, 'porto': S * PORTO, 'geblieben': M - S, 'genau': 100 * (r * (1 - k) + (1 - r) * k), 'mindestens': 100 * (1 - (1 - r) * (1 - k)), 'spart': 100 * r - 100 * k, 'dazu': 100 * r - 100 * k}
+                'erlaubt': O * D, 'getragen': z_neu[0] * a + z_neu[1] * c, 'genau': 100 * (r * (1 - k) + (1 - r) * k), 'mindestens': 100 * (1 - (1 - r) * (1 - k)), 'spart': 100 * r - 100 * k, 'dazu': 100 * r - 100 * k}
         for name, wert, _ in s['fragen']:
             gleich(f'{wo} {name}', wert, soll[name])
         # jede Gleichung: links und rechts von =

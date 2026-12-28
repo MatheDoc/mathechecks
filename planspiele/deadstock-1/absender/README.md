@@ -8,7 +8,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Bauplan in `docs/plattfor
 
 1. Sneaker wählen (Nova Lite, Wave Pro, Onyx High).
 2. Die Aktion ist vorbei. Vier Fragen, dann rät der Buchhalter falsch, dann **Entscheidung 1**: Mit wie vielen Rücksendungen planst du? Im Lauf kehrt je Zahlungsart ein Teil der Pakete um und füllt die gemieteten Fächer, der Rest stapelt sich im Flur.
-3. **Ereignis:** Der Paketdienst nennt einen Deckel für die Rücksendungen. Fünf Fragen, dann **Entscheidung 2**: Wie viel Prozent dürfen höchstens auf Rechnung kaufen? Im Lauf wachsen die Rücksendungen eines Monats gegen den Deckel.
+3. **Ereignis:** Der Paketdienst nennt einen Deckel für die Rücksendungen. Vier Fragen, dann **Entscheidung 2**: Wie viel Prozent dürfen höchstens auf Rechnung kaufen? Im Lauf wachsen die Rücksendungen eines Monats gegen den Deckel.
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -17,11 +17,11 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Bauplan in `docs/plattfor
 | `gruppen` | `zwei`: Rechnung und Karte. `drei`: dazu Vorkasse |
 | `deckel` | `verletzt`: Weniger Käufe auf Rechnung als in der Aktion. `eingehalten`: Es dürfen mehr sein. |
 
-Kein Text verrät den Fall `deckel`. Auch die Fassung von Frage 9 wird unabhängig davon gezogen.
+Kein Text verrät den Fall `deckel`. Auch die Fassung von Frage 7 wird unabhängig davon gezogen.
 
 ## Fragen
 
-Sechs kleine und drei große; Nr. 1, 4, 7, 8 und 9 haben zwei Fassungen.
+Fünf kleine und drei große; Nr. 1, 4, 7 und 8 haben zwei Fassungen.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -31,15 +31,14 @@ Sechs kleine und drei große; Nr. 1, 4, 7, 8 und 9 haben zwei Fassungen.
 | 4 | klein | erstatteter Kaufpreis oder behaltene Paare |
 | 5 | klein | erlaubte Rücksendungen im nächsten Monat |
 | 6 | groß | getragene Paare: dritte Stufe, behaltene Paare enden früher |
-| 7 | klein | Porto oder behaltene Paare der Aktion |
+| 7 | klein | Unterschied je 100 Wechsel, bereitet Entscheidung 2 vor |
 | 8 | groß | genau eine oder mindestens eine von zwei Schwestern schickt zurück |
-| 9 | klein | Unterschied je 100 Wechsel, bereitet Entscheidung 2 vor |
 
 Im Code zählen die Fragen ab 0.
 
 ## Wertung
 
-Höchstens 2 % neben der Lösung sehr gut, höchstens 10 % brauchbar. Höchstens 800 Punkte, schlechtester Durchgang −600. Kein Versuch: Anzahl mit Nachkommastellen oder über der Zahl der Bestellungen, Anteil als Dezimalzahl unter 1 oder über 100 % ohne Vorkasse.
+Höchstens 2 % neben der Lösung sehr gut, höchstens 10 % brauchbar. Höchstens 750 Punkte, schlechtester Durchgang −550. Kein Versuch: Anzahl mit Nachkommastellen oder über der Zahl der Bestellungen, Anteil als Dezimalzahl unter 1 oder über 100 % ohne Vorkasse.
 
 Raten, Punkte im Mittel (von 100): Rat des Buchhalters, nur Rechnung, gemittelte Quoten, Dreisatz, Prozentpunkte, Deckel, 50 % und „wie bisher“ je 0. Wer bei drei Gruppen nur die Vorkasse vergisst, bekommt bei Entscheidung 1 immer 50, bei Entscheidung 2 im Mittel 17 bis 46, so gut wie nie sehr gut. Immer derselbe Anteil über alle Fälle bringt bei Entscheidung 2 etwa 20, der beste passend zu Sneaker und Fall 16 bis 62.
 

@@ -21,7 +21,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     /* Im Bild der ganze Bereich mit Gewinn und alle Stückzahlen zum Ablesen */
     ok([f, g].every(M => M.f.K(M === f ? s.bis : s.bis2) < s.hoch && M.f.K(s.n2) < s.hoch), wo + ' Bildhöhe');
     /* Fragen */
-    const F = P.fragen(s); ok(F.length === 9 && F.filter(q => q.wert === Kern.GROSS).length === 3, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.every((q, i) => !!q.zwei === i > 3 && (!i || i === 4 || F[i - 1].wer !== q.wer)) && F.filter(q => q.wert === Kern.GROSS).length === 3, wo + ' Fragen');
     for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; ok(isFinite(q.soll) && Kern.stimmt(q, q.soll) && Kern.stimmt(q, Math.round(q.soll * 100) / 100), wo + ' ' + q.id + ' ' + q.soll); if (q.einheit === 'Stück') ok(Number.isInteger(q.soll), wo + ' ganze ' + q.id);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id)); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
     Object.values(P.ereignis(s)).forEach(t => textOk(t, wo)); textOk(P.rat(s), wo + ' Rat');

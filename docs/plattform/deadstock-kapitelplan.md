@@ -98,7 +98,7 @@ Das Limit gegen schwankende Preise entfällt; diese Entscheidungsform gehört nu
 
 ## Beim Bauen entschieden (Der Scanner piept, 2026-12-25)
 
-- Der Autor hat die vorgestellte Partie bestätigt, mit der Vorgabe: Zwischendurch kommen immer nicht allzu schwere Fragen. Deshalb steht zwischen zwei großen Fragen eine leichte (neun Fragen statt acht).
+- Der Autor hat die vorgestellte Partie bestätigt, mit der Vorgabe: Zwischendurch kommen immer nicht allzu schwere Fragen. Deshalb steht zwischen zwei großen Fragen eine leichte (zunächst neun Fragen, seit 2026-12-29 acht: 4 + 4, weiterhin mit einer leichten dazwischen).
 - Der Vertreter der Scannerfirma rät vor Entscheidung 1 zu dem Preis, der aus dem naheliegenden Fehler folgt.
 - Das Labor nennt keinen Preis; Lauf und Bericht rechnen mit der genannten Grenze.
 - Eine große Frage ist der zweite Durchgang durch den Scanner, unabhängig vom ersten.

@@ -1,14 +1,14 @@
 # Kapitel: Die Abendshow (Die Bude, Stufe Oktoberfest)
 
-Wie viele Preise bestellst du nach, und ab welchem Betrag nimmst du die Wette an? Am 2026-12-25 aus dem Prototyp `docs/prototypen/bude-abendshow/` ins Spiel umgezogen. Szenario, Fragen, Zahlenziehung und Wertung sind unverändert (der Autor hält sie für „sehr gut“); alle geprüften Partien liefern dieselben Werte wie im Prototyp. Regeln: `docs/plattform/spiele-kapitelmuster.md`, Hintergrund der Entscheidungen: `AUFTRAG.md` beim Prototyp.
+Wie viele Preise bestellst du nach, und ab welchem Betrag nimmst du die Wette an? Am 2026-12-25 aus dem Prototyp `docs/prototypen/bude-abendshow/` ins Spiel umgezogen. Szenario, Zahlenziehung und Wertung waren dabei unverändert (der Autor hält sie für „sehr gut“); alle geprüften Partien liefern dieselben Werte wie im Prototyp. Regeln: `docs/plattform/spiele-kapitelmuster.md`, Hintergrund der Entscheidungen: `AUFTRAG.md` beim Prototyp.
 
 Neu gegenüber dem Prototyp: Punkte und Freischaltung kommen aus dem Spiel, die Startseite knüpft an das Schulfest an, die Lichterketten hängen nur noch über der Auswahl. Ein Ergebnis des Binomial-Rechners landet beim Anklicken im Antwortfeld (bei Prozentfragen gleich in Prozent) statt im Rechner selbst.
 
 ## Ablauf
 
 1. Hauptpreis wählen: Riesenbär (1 von 12 Feldern), Plüschbär (2), Lebkuchenherz (5). Jede Partie zieht Zahlen und Lage neu.
-2. Freitag: fünf Fragen, dann **Entscheidung 1**: Wie viele werden nachbestellt? Verlangt ist, dass der Vorrat mit mindestens 90, 95 oder 99 % reicht.
-3. Samstag: mehr Gäste oder ein Gewinnfeld mehr, drei Fragen, dann **Entscheidung 2**: Ab welchem Betrag machst du bei der Wette mit, bevor der Umschlag aufgeht?
+2. Freitag: vier Fragen, dann **Entscheidung 1**: Wie viele werden nachbestellt? Verlangt ist, dass der Vorrat mit mindestens 90, 95 oder 99 % reicht.
+3. Samstag: mehr Gäste oder ein Gewinnfeld mehr, vier Fragen, dann **Entscheidung 2**: Ab welchem Betrag machst du bei der Wette mit, bevor der Umschlag aufgeht?
 4. Bilanz.
 
 Zwölf Fälle je Preis: Lage A (etwas Restbestand), B (der Vorrat reicht, richtig ist 0), C (Lieferung nur in Kartons), dazu Ereignis und Umschlag (über oder unter dem fairen Betrag). Beim Neustart wird der letzte Fall nicht wiederholt.
@@ -52,4 +52,4 @@ Gewertet wird nur die Entscheidung, nie der Abend.
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig mit Brüchen nach.
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/bude-1/abendshow`.
 
-Zum Ansehen einzelner Stellen: `?seed=7&wahl=pluesch&lage=A&ereignis=gaeste&umschlag=ueber#schritt=5`. Auswahl `riese`, `pluesch`, `herz`; Lage A, B, C; Ereignis `gaeste`, `feld`; Umschlag `ueber`, `unter`; Schritt 0 bis 12. `?ausfall=ansage-einzeln` (oder `ansage-summe`, `neuk-summe`) legt den Rechnerausfall fest; die Ansage ist Schritt 3, der neue Bedarf Schritt 9. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.
+Zum Ansehen einzelner Stellen: `?seed=7&wahl=pluesch&lage=A&ereignis=gaeste&umschlag=ueber#schritt=5`. Auswahl `riese`, `pluesch`, `herz`; Lage A, B, C; Ereignis `gaeste`, `feld`; Umschlag `ueber`, `unter`; Schritt 0 bis 12. `?ausfall=ansage-einzeln` (oder `ansage-summe`, `neuk-summe`) legt den Rechnerausfall fest; die Ansage ist Schritt 2, der neue Bedarf Schritt 9. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.

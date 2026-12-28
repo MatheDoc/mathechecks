@@ -11,7 +11,7 @@ for (const m of P.MODELLE) for (const l of Kern.alleFaelle(P.FAELLE)) for (let i
   /* Preisuntergrenzen gegen Abtasten */
   for (const h of [f, g]) { let kv = 1e99, k = 1e99; for (let x = 1; x < 3 * s.cap; x += .5) { kv = Math.min(kv, h.kv(x)); k = Math.min(k, h.k(x)); } ok(Math.abs(kv - h.BM) < .05 && Math.abs(k - h.BO) < .05, wo + ' Untergrenze'); }
   for (let x = 1; x <= s.cap; x += 7) ok(f.Ks(x) > 0, wo + ' Kosten steigen');
-  const F = P.fragen(s); ok(F.length === 8, wo + ' Zahl der Fragen');
+  const F = P.fragen(s); ok(F.length === 8 && F.every((q, i) => !!q.zwei === i > 3 && (!i || i === 4 || F[i - 1].wer !== q.wer)), wo + ' Zahl der Fragen');
   for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; ok(isFinite(q.soll) && Kern.stimmt(q, q.soll) && Kern.stimmt(q, Math.round(q.soll)), wo + ' ' + q.id + ' Sollwert ' + q.soll);
     ok(q.soll === Math.abs(q.soll) || !q.betrag, wo + ' Betrag'); ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id)); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
   for (const x of [0, b.x, b.x + 1, Math.round(f.xBO), Math.round(f.xBM), 1, 10, s.cap]) { const r = P.berichtMenge(s, P.werteMenge(s, x)); Object.values(r).forEach(t => textOk(t, wo + ' Bericht ' + x));

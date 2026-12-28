@@ -40,7 +40,7 @@ for datei in sys.argv[1:]:
         zwei = {True: fH * e * e, False: (1 - fH) * a * a}
         soll = {'echt': 100 * bedingt(Z, piep, echt), 'falsch': 100 * bedingt(Z, still, falsch), 'tisch': Z[True, True] + Z[False, True], 'karton': Z[True, False] + Z[False, False],
                 'haftung': Z[True, False], 'umsatz': (Z[False, True] + Z[False, False]) * V, 'schild': 100 * bedingt(Z, echt, still), 'einzeln': schaden / X, 'ricopaare': sum(Q[2].values()),
-                'zweimal': 100 * zwei[True] / sum(zwei.values()), 'hafenfalsch': Q[1][True, True] + Q[1][True, False], 'ricofalsch': Q[2][True, True] + Q[2][True, False], 'fehlalarm': 100 * bedingt(Q[s['H']], echt, piep)}
+                'zweimal': 100 * zwei[True] / sum(zwei.values()), 'fehlalarm': 100 * bedingt(Q[s['H']], echt, piep)}
         for k, wer, v, weg in s['fragen']:
             soll['durch'] = durch[{'nord': 0, 'hafen': 1}.get(wer, 2)]
             gleich(f'{wo} {k}', v, soll[k])

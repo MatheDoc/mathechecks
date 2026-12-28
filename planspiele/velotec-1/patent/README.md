@@ -5,8 +5,8 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23, vom Aut
 ## Ablauf
 
 1. Neuheit wählen: Haubentaucher (schwimmt), Siebenschläfer (zum Schlafen), Barista (wird zum Café).
-2. Sechs Fragen: leichter Einstieg (ablesen oder Fixkosten), Preis-Absatz-Funktion, Preis und Absatz, Stückkosten oder Ergebnis, Gewinnschwelle, Preis mit den höchsten Einnahmen. Dann **Entscheidung 1**: Welchen Preis setzt du?
-3. Ein Ereignis, drei Fragen, dann **Entscheidung 2**: Welcher Preis gilt ab jetzt?
+2. Vier Fragen: leichter Einstieg (ablesen oder Fixkosten), Preis-Absatz-Funktion, Preis und Absatz, Gewinnschwelle. Dann **Entscheidung 1**: Welchen Preis setzt du?
+3. Ein Ereignis, vier Fragen: die geänderte Zahl, Preis mit den höchsten Einnahmen (hängt nicht von den Kosten ab), Folgen beim alten Preis, neue Gewinnschwelle oder Gewinngrenze. Dann **Entscheidung 2**: Welcher Preis gilt ab jetzt?
 4. Bilanz.
 
 Fälle: `ereignis` (miete, material, nachfrage) × `richtung` (rauf, runter), 6 je Modell.
@@ -21,7 +21,7 @@ Fälle: `ereignis` (miete, material, nachfrage) × `richtung` (rauf, runter), 6 
 | Entscheidung 2, Material oder Nachfrage | höchstens 1 % neben dem neuen besten Preis | mindestens die Hälfte des Vorteils gegenüber dem alten Preis |
 | Entscheidung 2, Miete | höchstens 1 % neben dem alten besten Preis | höchstens 2,5 % daneben |
 
-1 € Abweichung ist immer erlaubt. Fragen wie im Baustein (sechs kleine, drei große), höchstens 800 Punkte.
+1 € Abweichung ist immer erlaubt. Fragen wie im Baustein (fünf kleine, drei große), höchstens 750 Punkte.
 
 ## Zahlen
 
@@ -30,7 +30,7 @@ Preise sind ganze €, verkauft werden ganze Stück. Der beste Preis ist deshalb
 - mindestens 2 € Preisunterschied je weiterem Käufer (kleinere Beträge wirkten unplausibel)
 - einfache Koeffizienten, beste Stückzahl nicht durch 10, bester Preis nicht durch 5 teilbar
 - beste Stückzahl mindestens 15 % hinter der Wendestelle von $K$ (nach dem Ereignis 5 %)
-- der Preis mit den höchsten Einnahmen bringt weniger als 90 % des größten Gewinns
+- der Preis mit den höchsten Einnahmen bringt weniger als 90 % des größten Gewinns und bei Entscheidung 2 keine Punkte, die Stückzahl dazu ist ganz
 - Material, Nachfrage: bester Preis ändert sich um mindestens 4 %, Anpassen bringt mindestens 3 % mehr; zum alten Preis verkauft sich noch mindestens ein Fünftel der neuen besten Stückzahl
 - der Vorschlag der Vertriebsleiterin liegt mindestens 3 % daneben und bringt keine Punkte
 - die beste Stückzahl, als Preis eingetragen, bringt keine Punkte. Der Bericht erkennt diesen Fehler.
@@ -51,4 +51,4 @@ Links läuft Kundschaft am Preisschild vorbei, rechts wandert die verkaufte Stü
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet alle Sollwerte unabhängig nach
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/velotec-1/patent`
 
-Einzelne Stelle: `?seed=7&wahl=taucher&ereignis=material&richtung=rauf#schritt=5`, Schritt 0 bis 13.
+Einzelne Stelle: `?seed=7&wahl=taucher&ereignis=material&richtung=rauf#schritt=5`, Schritt 0 bis 12.

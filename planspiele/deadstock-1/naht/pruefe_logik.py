@@ -62,7 +62,7 @@ for datei in sys.argv[1:]:
         # Entscheidung 2: beste Bestellung durchprobieren (zu viele plus zu wenige)
         gleich(wo + ' Ersatz', s['soll'], min(range(int(M * f) + 1), key=lambda n: abs(n - gross[True, True])))
         gleich(wo + ' Großhändler', s['rat'], summe(gross, falsch) * summe(gross, mit) / M)
-        soll = {'alle': alle, 'nichts': nichts, 'drauf': naht[True, True], 'echtdrauf': naht[False, True], 'sammlerin': 100 * bedingt(naht, mit, echt), 'blind': summe(naht, mit) * summe(naht, falsch) / N,
+        soll = {'nichts': nichts, 'drauf': naht[True, True], 'echtdrauf': naht[False, True], 'sammlerin': 100 * bedingt(naht, mit, echt), 'blind': summe(naht, mit) * summe(naht, falsch) / N,
                 'warten': summe(gross, falsch), 'regal': summe(gross, ohne), 'senkel': 100 * summe(senkel, mit) / M, 'sofort': senkel[False, False], 'beilegen': senkel[False, True], 'sohle': 100 * bedingt(naht, falsch, mit)}
         for name, v, weg in s['fragen']:
             gleich(f'{wo} {name}', v, soll[name])

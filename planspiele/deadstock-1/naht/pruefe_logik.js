@@ -14,11 +14,11 @@ for (const m of P.SNEAKER.filter(v => !nur || v.key === nur)) for (const l of Ke
     let kosten = 0, off = 0; for (let j = 0; j < s.N; j++) { const falsch = j < s.falsch, drauf = falsch ? j < s.treffer : j < s.falsch + s.fehl; kosten += drauf ? s.c : falsch ? s.S : 0; } let p = 0; while (p < s.alle && p + 1 + kosten <= s.alle) p++; ok(p === s.wert, `${wo} Höchstpreis ${s.wert} statt ${p}`);
     for (let j = 0; j < s.mu; j++) off += j < s.ue ? 0 : 1; ok(off === s.soll, wo + ' Ersatz');
     /* Fragen */
-    const F = P.fragen(s); ok(F.length === 9 && F.filter(q => q.wert === Kern.GROSS).length === 3, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 3, wo + ' Fragen');
     F.forEach((q, j) => { ids[q.id] = (ids[q.id] || 0) + 1; if (q.wert === Kern.GROSS) ok(F[j - 1].wert === Kern.KLEIN && (!F[j + 1] || F[j + 1].wert === Kern.KLEIN), wo + ' zwei große hintereinander'); ok(P.LEUTE[q.wer], wo + ' Person'); ok(j < 1 || F[j - 1].wer !== q.wer, wo + ' zweimal dieselbe Person');
       ok(isFinite(q.soll) && Kern.stimmt(q, q.soll) && Kern.stimmt(q, q.einheit === '%' ? Math.round(q.soll) : q.soll), `${wo} ${q.id} ${q.soll}`); if (q.einheit !== '%') ok(Number.isInteger(q.soll), wo + ' ganz ' + q.id);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], `${wo} ${q.id} ${k}`)); q.bekannt.forEach(b => { if (!Kern.stimmt(q, b.wert)) textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id); }); textOk(P.rueckmeldung(q, q.soll * 2 + 9), wo); });
-    ok((F[5].zwei && !F[4].zwei), wo + ' Teilung');
+    ok((F[4].zwei && !F[3].zwei), wo + ' Teilung');
     /* Wertung und Berichte */
     const w1 = v => pkt[P.werteListe(s, v).stufe], w2 = v => pkt[P.werteGroesse(s, v).stufe];
     const E1 = { Anrufer: s.vorschlag, 'Labor der Liste vergessen': s.alle - s.durch * s.S, 'ungeprüfter Verkauf': s.nichts - s.mit, 'gefundene Fälschungen': s.treffer * s.S, 'immer 0': 0, 'halbes Labor': s.alle / 2, 'ganzes Labor': s.alle, 'Kosten mit Liste': s.mit },

@@ -14,7 +14,7 @@ const Absender = (() => {
     wavepro: { V: [110, 120, 130], N: [1000, 1200, 1500, 2000], M: [2000, 2500, 3000] },
     onyxhigh: { V: [280, 300, 320], N: [200, 300, 400, 500], M: [400, 500, 600, 800] },
   };
-  const PORTO = 6, SEHR = .02, NOCH = .1;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
+  const SEHR = .02, NOCH = .1;   /* sehr gut und brauchbar: höchstens so weit neben der Lösung, als Anteil */
   const stufe = (v, soll) => { const d = Math.abs(v - soll); return d <= SEHR * soll + 1e-6 ? 'gut' : d <= NOCH * soll + 1e-6 ? 'brauchbar' : 'daneben'; };
   const r9 = x => Math.round(x * 1e9) / 1e9, ganz = x => Math.abs(x - Math.round(x)) < 1e-7, rund = x => Math.round(r9(x)), eins = x => Math.round(r9(10 * x)) / 10, neben = (v, soll, um = .105) => Math.abs(v - soll) > um * soll;
   /* Quote insgesamt in Prozent bei Anteil x auf Rechnung und v Vorkasse; höchster Anteil auf Rechnung zum Deckel D */
@@ -48,7 +48,7 @@ const Absender = (() => {
         if (![...teile(N, p, v), ...teile(M, q, v2), M * q * r * a / 1e6, M * (100 - q - v2) * k * b / 1e6, O * D / 100, O * q / 100, O * neu / 100, O * x / 100, M * alt / 100].every(ganz)) continue;
         /* auch gerundet darf kein naheliegender Fehler Punkte bringen; N · alt ist die Anzahl vom letzten Monat */
         const S = M * neu / 100; if ([N * alt / 100, M * alt / 100, M * q * r / 1e4, M * (r + k) / 200, M * r / 100, ...(drei ? [M * (r + k + w) / 300] : [])].some(e => stufe(rund(e), S) !== 'daneben' || !neben(e, S))) continue;
-        return baue({ key, aktion, gruppen, deckel, seed, V, N, M, O, p, q, v, v2, r, k, w, a, b, D, wahl: Array.from({ length: 5 }, () => z.aus(0, 1)) });
+        return baue({ key, aktion, gruppen, deckel, seed, V, N, M, O, p, q, v, v2, r, k, w, a, b, D, wahl: Array.from({ length: 4 }, () => z.aus(0, 1)) });
       }
     }
     throw new Error('Kein Zahlensatz: ' + [key, aktion, gruppen, deckel, seed]);
@@ -105,20 +105,16 @@ const Absender = (() => {
     z2({ id: 'getragen', wer: 'putzer', wert: GROSS, frage: 'Zurückgeschickte Paare, die schon getragen sind, landen bei mir. Wie viele sind das aus der Aktion?', soll: ga + gb, bekannt: aktion.concat(an(ga, 'nur die Zahl der getragenen Paare, die auf Rechnung gekauft wurden'), an(gb, 'nur die Zahl der getragenen Paare, die mit Karte gekauft wurden'), an(S - ga - gb, 'die Zahl der Rücksendungen, die nicht getragen sind'), an((neu.r.n * a + neu.k.n * b) / 100, 'das Ergebnis, wenn jedes verkaufte Paar zurückkäme'), an(S * (a + b) / 100, 'das Ergebnis, wenn man beide Prozentzahlen addiert')),
       tipp: 'Der Baum bekommt eine dritte Stufe, aber nur hinter „zurück“. Addiere die Pfade, die mit „getragen“ enden.',
       weg: `Rechnung: $${tz(M)}\\cdot ${d(q)}\\cdot ${d(r)}\\cdot ${d(a)}=${tz(ga)}$. Karte: $${tz(M)}\\cdot ${d(c2)}\\cdot ${d(k)}\\cdot ${d(b)}=${tz(gb)}$. Zusammen $${tz(ga)}+${tz(gb)}=${tz(ga + gb)}$ Paare.`, merke: `Aktion: ${zahl(ga + gb)} getragene Paare zurück` });
-    /* 6: leicht */
-    wahl[2] ? z2({ id: 'geblieben', wer: 'lager', frage: `Wie viele der ${paare(M)} aus der Aktion sind bei den Kunden geblieben?`, soll: M - S, bekannt: aktion, tipp: 'Jedes Paar wird entweder behalten oder zurückgeschickt.', weg: `$${tz(M)}-${tz(S)}=${tz(M - S)}$ Paare`, merke: `Aktion: ${zahl(M - S)} Paare behalten` })
-      : z2({ id: 'porto', wer: 'buch', einheit: '€', tol: .5, frage: `Jede Rücksendung kostet uns ${eur(PORTO)} Porto. Was macht das bei den ${zahl(S)} aus der Aktion?`, soll: S * PORTO, bekannt: [geld(M * PORTO, 'das Porto, wenn alle Paare zurückkämen'), geld(neu.r.zur * PORTO, 'nur das Porto für Käufe auf Rechnung'), geld(neu.k.zur * PORTO, 'nur das Porto für Kartenkäufe'), geld(S * V, 'der Kaufpreis der zurückgeschickten Paare')],
-        tipp: 'Rechne Anzahl mal Porto.', weg: `$${tz(S)}\\cdot ${PORTO}=${tz(S * PORTO)}$ €`, merke: `Porto für die Rücksendungen: ${eur(S * PORTO)}` });
-    /* 7: groß, zwei unabhängige Käufe */
-    const beide = r * k / 100, genau = r + k - 2 * beide, mind = r + k - beide, eine = wahl[3] ? 'mindestens eine' : 'genau eine';
-    const zwei = [pr(r, 'die Wahrscheinlichkeit, dass die Kundin zurückschickt'), pr(k, 'die Wahrscheinlichkeit, dass die Schwester zurückschickt'), pr(beide, 'die Wahrscheinlichkeit, dass beide zurückschicken'), pr(100 - mind, 'die Wahrscheinlichkeit, dass keine zurückschickt'), pr(100 - beide, 'die Wahrscheinlichkeit, dass höchstens eine zurückschickt'), pr(r + k, 'die Summe der beiden Quoten'), pr(r - beide, 'die Wahrscheinlichkeit, dass nur die Kundin zurückschickt'), pr(k - beide, 'die Wahrscheinlichkeit, dass nur die Schwester zurückschickt'), wahl[3] ? pr(genau, 'die Wahrscheinlichkeit, dass genau eine zurückschickt') : pr(mind, 'die Wahrscheinlichkeit, dass mindestens eine zurückschickt')];
-    z2({ id: wahl[3] ? 'mindestens' : 'genau', wer: 'kundin', wert: GROSS, einheit: '%', tol: .6, hinweis: 'Auf ganze Prozent gerundet genügt.', frage: `Ich kaufe auf Rechnung, meine Schwester mit Karte, und jede entscheidet für sich. Wie wahrscheinlich schickt ${eine} von uns zurück?`, bekannt: zwei,
-      ...(wahl[3] ? { soll: mind, tipp: '„Mindestens eine“ ist das Gegenteil von „keine“. Rechne mit der Gegenwahrscheinlichkeit.', weg: `Beide behalten ihr Paar: $${d(100 - r)}\\cdot ${d(100 - k)}=${d(100 - mind)}$. Mindestens eine schickt zurück: $1-${d(100 - mind)}=${d(mind)}$, also ${proz(mind)}`, merke: `Mindestens eine schickt zurück: ${proz(mind)}` }
-        : { soll: genau, tipp: '„Genau eine“ passt zu zwei Pfaden: nur die Kundin oder nur die Schwester.', weg: `Nur die Kundin: $${d(r)}\\cdot ${d(100 - k)}=${d(r - beide)}$. Nur die Schwester: $${d(100 - r)}\\cdot ${d(k)}=${d(k - beide)}$. Zusammen $${d(r - beide)}+${d(k - beide)}=${d(genau)}$, also ${proz(genau)}`, merke: `Genau eine schickt zurück: ${proz(genau)}` }) });
-    /* 8: leicht, führt an Entscheidung 2 heran; die Fassung ist unabhängig vom Deckel, sonst verriete sie den Fall */
+    /* 6: leicht, führt an Entscheidung 2 heran; die Fassung ist unabhängig vom Deckel, sonst verriete sie den Fall */
     const wechsel = [an(r, 'die Zahl der Rücksendungen bei 100 Käufen auf Rechnung'), an(k, 'die Zahl der Rücksendungen bei 100 Kartenkäufen'), an(r + k, 'die Summe der beiden Anzahlen')], tipp = 'Wie viele von 100 schicken bei jeder der beiden Zahlungsarten zurück? Vergleiche.', weg = `Von 100 Käufen kommen auf Rechnung ${zahl(r)} zurück, mit Karte ${zahl(k)}. Der Unterschied ist $${r}-${k}=${r - k}$.`;
-    wahl[4] ? z2({ id: 'dazu', wer: 'managerin', einheit: 'Rücksendungen', feld: '', frage: 'Angenommen, 100 Leute zahlen auf Rechnung statt mit Karte und schicken so oft zurück wie andere Käufer auf Rechnung. Wie viele Rücksendungen kommen im Schnitt dazu?', soll: r - k, bekannt: wechsel, tipp, weg, merke: `100-mal Rechnung statt Karte: ${r - k} mehr` })
+    wahl[3] ? z2({ id: 'dazu', wer: 'managerin', einheit: 'Rücksendungen', feld: '', frage: 'Angenommen, 100 Leute zahlen auf Rechnung statt mit Karte und schicken so oft zurück wie andere Käufer auf Rechnung. Wie viele Rücksendungen kommen im Schnitt dazu?', soll: r - k, bekannt: wechsel, tipp, weg, merke: `100-mal Rechnung statt Karte: ${r - k} mehr` })
       : z2({ id: 'spart', wer: 'managerin', einheit: 'Rücksendungen', feld: '', frage: 'Angenommen, 100 Leute zahlen mit Karte statt auf Rechnung und schicken so selten zurück wie andere Kartenkunden. Wie viele Rücksendungen spart uns das im Schnitt?', soll: r - k, bekannt: wechsel, tipp, weg, merke: `100-mal Karte statt Rechnung: ${r - k} weniger` });
+    /* 7: groß, zwei unabhängige Käufe */
+    const beide = r * k / 100, genau = r + k - 2 * beide, mind = r + k - beide, eine = wahl[2] ? 'mindestens eine' : 'genau eine';
+    const zwei = [pr(r, 'die Wahrscheinlichkeit, dass die Kundin zurückschickt'), pr(k, 'die Wahrscheinlichkeit, dass die Schwester zurückschickt'), pr(beide, 'die Wahrscheinlichkeit, dass beide zurückschicken'), pr(100 - mind, 'die Wahrscheinlichkeit, dass keine zurückschickt'), pr(100 - beide, 'die Wahrscheinlichkeit, dass höchstens eine zurückschickt'), pr(r + k, 'die Summe der beiden Quoten'), pr(r - beide, 'die Wahrscheinlichkeit, dass nur die Kundin zurückschickt'), pr(k - beide, 'die Wahrscheinlichkeit, dass nur die Schwester zurückschickt'), wahl[2] ? pr(genau, 'die Wahrscheinlichkeit, dass genau eine zurückschickt') : pr(mind, 'die Wahrscheinlichkeit, dass mindestens eine zurückschickt')];
+    z2({ id: wahl[2] ? 'mindestens' : 'genau', wer: 'kundin', wert: GROSS, einheit: '%', tol: .6, hinweis: 'Auf ganze Prozent gerundet genügt.', frage: `Ich kaufe auf Rechnung, meine Schwester mit Karte, und jede entscheidet für sich. Wie wahrscheinlich schickt ${eine} von uns zurück?`, bekannt: zwei,
+      ...(wahl[2] ? { soll: mind, tipp: '„Mindestens eine“ ist das Gegenteil von „keine“. Rechne mit der Gegenwahrscheinlichkeit.', weg: `Beide behalten ihr Paar: $${d(100 - r)}\\cdot ${d(100 - k)}=${d(100 - mind)}$. Mindestens eine schickt zurück: $1-${d(100 - mind)}=${d(mind)}$, also ${proz(mind)}`, merke: `Mindestens eine schickt zurück: ${proz(mind)}` }
+        : { soll: genau, tipp: '„Genau eine“ passt zu zwei Pfaden: nur die Kundin oder nur die Schwester.', weg: `Nur die Kundin: $${d(r)}\\cdot ${d(100 - k)}=${d(r - beide)}$. Nur die Schwester: $${d(100 - r)}\\cdot ${d(k)}=${d(k - beide)}$. Zusammen $${d(r - beide)}+${d(k - beide)}=${d(genau)}$, also ${proz(genau)}`, merke: `Genau eine schickt zurück: ${proz(genau)}` }) });
     return T;
   }
 
@@ -161,6 +157,6 @@ const Absender = (() => {
   }
 
   function partie(key, seed, wunsch, letzte) { const f = Kern.fall(FAELLE, seed, wunsch, letzte); return ziehe(key, f.aktion, f.gruppen, f.deckel, seed); }
-  return { LEUTE, FAELLE, AKTION, SNEAKER: ONLINESHOP, ZAHLEN, PORTO, anteile, quote, ziehe, baue, partie, fragen, rueckmeldung, proz, werteFaecher, berichtFaecher, monat, werteRechnung, berichtRechnung };
+  return { LEUTE, FAELLE, AKTION, SNEAKER: ONLINESHOP, ZAHLEN, anteile, quote, ziehe, baue, partie, fragen, rueckmeldung, proz, werteFaecher, berichtFaecher, monat, werteRechnung, berichtRechnung };
 })();
 if (typeof module !== 'undefined') module.exports = Absender;

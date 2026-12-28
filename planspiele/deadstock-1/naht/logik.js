@@ -57,46 +57,44 @@ const Naht = (() => {
     const neu = o => T.push({ wert: KLEIN, einheit: 'Paare', tol: .01, hinweis: '', ...o, bekannt: o.bekannt.filter(b => b.e === (o.einheit || 'Paare')) }), PROZ = { einheit: '%', tol: .6, hinweis: 'Auf ganze Prozent gerundet genügt.' }, EURO = { einheit: '€', tol: .5 };
     const bruch = (x, y) => `\\frac{${x}}{${y}}`, rund = x => (ganz(1e4 * x) ? '=' : '\\approx ') + dz(x, 4);
 
-    /* 0 und 1: beide Muster, aus denen Entscheidung 1 besteht */
-    neu({ id: 'alle', ...EURO, wer: 'buch', frage: 'Im Moment geht jedes Paar ins Labor. Was kostet uns das bei dieser Lieferung?', soll: s.alle, bekannt: [g(falsch * c, 'der Preis nur für die gefälschten Paare'), g(echt * c, 'der Preis nur für die echten Paare'), g(s.nichts, 'der Schaden, wenn alle Fälschungen verkauft werden')],
-      tipp: 'Jedes Paar der Lieferung kostet denselben Betrag.', weg: `$${tz(N)}\\cdot ${tz(c)}=${tz(s.alle)}$`, merke: `Alle Paare ins Labor: ${eur(s.alle)}` });
-    neu({ id: 'nichts', ...EURO, wer: 'verkauf', frage: 'Und wenn wir uns das Labor sparen und alles sofort verkaufen? Was kosten uns dann die Fälschungen?', soll: s.nichts, bekannt: [g(s.alle, 'der Preis des Labors für alle Paare'), g(N * S, 'der Schaden, wenn jedes Paar gefälscht wäre'), g(falsch * c, 'der Preis des Labors für die gefälschten Paare')],
+    /* 0: leicht. Den Preis des Labors für alle Paare braucht erst Entscheidung 1. */
+    neu({ id: 'nichts', ...EURO, wer: 'verkauf', frage: 'Im Moment geht jedes Paar ins Labor. Angenommen, wir sparen uns das und verkaufen alles sofort: Was kosten uns dann die Fälschungen?', soll: s.nichts, bekannt: [g(s.alle, 'der Preis des Labors für alle Paare'), g(N * S, 'der Schaden, wenn jedes Paar gefälscht wäre'), g(falsch * c, 'der Preis des Labors für die gefälschten Paare')],
       tipp: 'Bestimme zuerst, wie viele Fälschungen in der Lieferung stecken.', weg: `Gefälscht sind $${tz(N)}\\cdot ${dz(f)}=${tz(falsch)}$ Paare, der Schaden ist $${tz(falsch)}\\cdot ${tz(S)}=${tz(s.nichts)}$.`, merke: `Alles ungeprüft verkaufen: ${eur(s.nichts)} Schaden` });
 
     /* ---------- Die Liste ---------- */
     const zahlen = [st(falsch, 'die Zahl aller Fälschungen in der Lieferung'), st(echt, 'die Zahl aller echten Paare in der Lieferung'), st(drauf, 'die Zahl aller Paare auf der Liste'), st(treffer, 'die Zahl der Fälschungen auf der Liste'), st(fehl, 'die Zahl der echten Paare auf der Liste'), st(N, 'die ganze Lieferung'), st(drauf * q, 'der Anteil aus dem Labor, angewendet auf die ganze Liste. Er gilt aber nur für Fälschungen')];
     const weg3 = `Gefälscht sind $${tz(N)}\\cdot ${dz(f)}=${tz(falsch)}$ Paare, davon haben ${pz(q)} eine krumme Naht: $${tz(falsch)}\\cdot ${dz(q)}=${tz(treffer)}$.`;
-    /* 2: leicht */
+    /* 1: leicht */
     [() => neu({ id: 'drauf', wer: 'labor', frage: 'Ich gehe nach den Fälschungen, die wir früher aufgeschnitten haben. Wie viele Fälschungen stehen dann wohl auf seiner Liste?', soll: treffer, bekannt: zahlen,
         tipp: 'Gesucht sind Paare, die gefälscht sind und eine krumme Naht haben. Der Anteil aus dem Labor gilt nur für die Fälschungen.', weg: weg3, merke: `Auf der Liste: wohl ${faelsch(treffer)}` }),
      () => neu({ id: 'echtdrauf', wer: 'anwalt', frage: 'Auf der Liste stehen auch echte Paare. Wie viele sind es wohl?', soll: fehl, bekannt: zahlen,
         tipp: 'Bestimme zuerst die Paare, die gefälscht sind und eine krumme Naht haben. Der Anteil aus dem Labor gilt nur für die Fälschungen. Alles andere auf der Liste ist echt.', weg: `${weg3} Echt sind die übrigen: $${tz(drauf)}-${tz(treffer)}=${tz(fehl)}$.`, merke: `Auf der Liste: wohl ${echte(fehl)}` })][wahl[0]]();
-    /* 3: groß, bedingt mit den echten Paaren als Ganzem */
+    /* 2: groß, bedingt mit den echten Paaren als Ganzem */
     neu({ id: 'sammlerin', ...PROZ, wert: GROSS, wer: 'sammlerin', frage: 'Mein Paar ist nachweislich echt, und trotzdem ist die Naht krumm! Bei wie viel Prozent der echten Paare kommt das vor?', soll: P * s.pEcht,
       bekannt: [w(fehl / N, 'der Anteil der echten Paare mit krummer Naht an allen Paaren'), w(fehl / drauf, 'der Anteil der echten Paare an der Liste'), w(q, 'der Anteil bei den Fälschungen'), w(k, 'der Anteil bei allen Paaren zusammen'), w(1 - f, 'der Anteil der echten Paare an der Lieferung'), w(1 - q, 'der Anteil der Fälschungen ohne krumme Naht')],
       tipp: 'Gesucht ist $P_{\\overline{F}}(K)$. Das Ganze sind nur die echten Paare. Trage die Anzahlen in die Vier-Felder-Tafel ein.', weg: `Gefälscht und krumm: $${tz(N)}\\cdot ${dz(f)}\\cdot ${dz(q)}=${tz(treffer)}$. Echt und krumm: $${tz(drauf)}-${tz(treffer)}=${tz(fehl)}$. Echt insgesamt: $${tz(N)}-${tz(falsch)}=${tz(echt)}$. $P_{\\overline{F}}(K)=${bruch(tz(fehl), tz(echt))}${rund(s.pEcht)}$, also ${pz1(s.pEcht)}`, merke: `Krumme Naht bei ${pz1(s.pEcht)} der echten Paare` });
-    /* 4: leicht, Unabhängigkeit in Alltagssprache */
+    /* 3: leicht, Unabhängigkeit in Alltagssprache */
     neu({ id: 'blind', wer: 'lager', frage: `Vielleicht hat er nie einen Schuh gesehen und die ${paare(drauf)} blind ausgelost. Wie viele Fälschungen stünden dann im Schnitt auf der Liste?`, soll: blind, bekannt: zahlen.concat(st(drauf / 2, 'die Hälfte der Liste')),
       tipp: 'Beim Auslosen sind Naht und Echtheit stochastisch unabhängig: Auf der Liste ist der Anteil der Fälschungen so groß wie in der ganzen Lieferung.', weg: `$${tz(drauf)}\\cdot ${dz(f)}=${tz(blind)}$`, merke: `Ausgeloste Liste: im Schnitt ${faelsch(blind)}` });
 
     /* ---------- Die Liga ---------- */
     const z2 = o => neu({ zwei: true, ...o }), liga = [st(mf, 'die Zahl aller Fälschungen'), st(mEcht, 'die Zahl aller echten Paare'), st(mu, 'die Zahl aller Paare in Übergröße'), st(M - mu, 'die Zahl aller Paare ohne Übergröße'), st(M * k, 'die Zahl aller Paare mit krummer Naht'), st(senkelF, 'die Zahl der Fälschungen ohne Ersatzsenkel'), st(mf - senkelF, 'die Zahl der Fälschungen mit Ersatzsenkeln'), st(senkelE, 'die Zahl der echten Paare ohne Ersatzsenkel'), st(mEcht - senkelE, 'die Zahl der echten Paare mit Ersatzsenkeln'), st(M * se, 'die Zahl aller Paare ohne Ersatzsenkel'), st(M * (1 - se), 'die Zahl aller Paare mit Ersatzsenkeln'), st(M, 'die ganze Lieferung')];
     const weg7 = `Der Anteil ohne Ersatzsenkel ist bei allen Paaren $${bruch(dz(f * se), dz(f))}=${dz(se)}$, bei den echten genauso.`;
-    /* 5: leicht */
+    /* 4: leicht */
     [() => z2({ id: 'warten', feld: 'Personen', wer: 'liga', frage: 'Wie viele von uns müssen auf ein Ersatzpaar warten?', soll: mf, bekannt: liga,
         tipp: 'Warten muss, wem ein gefälschtes Paar zugeteilt ist.', weg: `$${tz(M)}\\cdot ${dz(f)}=${tz(mf)}$`, merke: `In der Lieferung an die Liga: ${faelsch(mf)}` }),
      () => z2({ id: 'regal', wer: 'verkauf', frage: 'Die Übergrößen kommen in ein eigenes Regal. Wie viele Paare haben keine Übergröße?', soll: M - mu, bekannt: liga,
         tipp: 'Gesucht ist das Gegenteil von Übergröße.', weg: `$${tz(M)}\\cdot (1-${dz(u)})=${tz(M - mu)}$`, merke: `Ohne Übergröße: ${paare(M - mu)}` })][wahl[1]]();
-    /* 6: groß, Unabhängigkeit rückwärts */
+    /* 5: groß, Unabhängigkeit rückwärts */
     z2({ id: 'senkel', ...PROZ, wert: GROSS, wer: 'lager', frage: 'Ich muss Ersatzsenkel nachbestellen. Bei wie viel Prozent aller Paare fehlen sie?', soll: P * se,
       bekannt: [w(f * se, 'der Anteil der Paare, die gefälscht sind und keine Ersatzsenkel haben'), w(1 - se, 'der Anteil der Paare mit Ersatzsenkeln'), w((1 - f) * se, 'der Anteil der Paare, die echt sind und keine Ersatzsenkel haben'), w(f, 'der Anteil der Fälschungen'), w(u, 'der Anteil der Paare in Übergröße'), w(k, 'der Anteil der Paare mit krummer Naht'), w(f * (1 - se), 'der Anteil der Paare, die gefälscht sind und Ersatzsenkel haben')],
       tipp: 'Die Merkmale sind stochastisch unabhängig: Der Anteil ohne Senkel ist bei den Fälschungen derselbe wie bei allen Paaren. Am Baum ist der Pfad gegeben, gesucht ist der zweite Ast.', weg: `Von allen Paaren sind ${pz(f)} gefälscht, und ${pz(f * se)} sind gefälscht und ohne Ersatzsenkel. Der Anteil ohne Ersatzsenkel ist bei den Fälschungen also $${bruch(dz(f * se), dz(f))}=${dz(se)}$. Bei allen Paaren ist er genauso groß: ${pz(se)}`, merke: `Ersatzsenkel fehlen bei ${pz(se)} aller Paare` });
-    /* 7: leicht */
+    /* 6: leicht */
     [() => z2({ id: 'sofort', wer: 'verkauf', frage: 'Wie viele Paare sind echt und haben Ersatzsenkel? Die gehen sofort raus.', soll: mEcht - senkelE, bekannt: liga,
         tipp: 'Bei echten Paaren fehlen die Senkel genauso oft wie bei allen. Multipliziere entlang des Pfades.', weg: `${weg7} $${tz(M)}\\cdot ${dz(1 - f)}\\cdot ${dz(1 - se)}=${tz(mEcht - senkelE)}$`, merke: `Echt und mit Ersatzsenkeln: ${paare(mEcht - senkelE)}` }),
      () => z2({ id: 'beilegen', wer: 'verkauf', frage: 'Wie viele Paare sind echt, aber ohne Ersatzsenkel? Denen lege ich welche bei.', soll: senkelE, bekannt: liga,
         tipp: 'Bei echten Paaren fehlen die Senkel genauso oft wie bei allen. Multipliziere entlang des Pfades.', weg: `${weg7} $${tz(M)}\\cdot ${dz(1 - f)}\\cdot ${dz(se)}=${tz(senkelE)}$`, merke: `Echt, aber ohne Ersatzsenkel: ${paare(senkelE)}` })][wahl[2]]();
-    /* 8: groß, bedingt vom Merkmal zurück */
+    /* 7: groß, bedingt vom Merkmal zurück */
     z2({ id: 'sohle', ...PROZ, wert: GROSS, wer: 'liga', frage: 'Bei einem Paar hat sich die Sohle gelöst, und die Naht ist krumm! Wie wahrscheinlich ist es gefälscht?', soll: P * s.pKrumm,
       bekannt: [w(f * q, 'der Anteil der Paare, die gefälscht sind und eine krumme Naht haben, an allen Paaren'), w(q, 'umgekehrt der Anteil der Fälschungen, bei denen die Naht krumm ist'), w(f, 'der Anteil der Fälschungen an allen Paaren'), w(k, 'der Anteil aller Paare mit krummer Naht'), w(1 - s.pKrumm, 'die Wahrscheinlichkeit, dass das Paar echt ist'), w(s.pEcht, 'der Anteil der echten Paare, bei denen die Naht krumm ist')],
       tipp: 'Gesucht ist $P_K(F)$. Das Ganze sind nur die Paare mit krummer Naht.', weg: `Gefälscht und krumm: $${dz(f)}\\cdot ${dz(q)}=${dz(f * q)}$. $P_K(F)=${bruch(dz(f * q), dz(k))}${rund(s.pKrumm)}$, also ${pz1(s.pKrumm)}`, merke: `Von den Paaren mit krummer Naht sind ${pz1(s.pKrumm)} gefälscht` });

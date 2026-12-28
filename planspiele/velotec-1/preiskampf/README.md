@@ -5,8 +5,8 @@ Erstes Kapitel nach dem Kapitelmuster, Stand 2026-12-23. Die allgemeinen Regeln 
 ## Ablauf
 
 1. Modell wählen (Kolibri, Streuner, Packesel). Jede Partie zieht Zahlen und Lage neu.
-2. Fünf Fragen aus dem Werk, dann **Entscheidung 1**: Wie viele Anhänger werden gebaut?
-3. Ein Ereignis (Miete oder Material wird teurer), drei Fragen, dann **Entscheidung 2**: Welchen Mindestpreis nennst du der Handelskette, bevor der Umschlag aufgeht?
+2. Vier Fragen aus dem Werk, dann **Entscheidung 1**: Wie viele Anhänger werden gebaut?
+3. Ein Ereignis (Miete oder Material wird teurer), vier Fragen, dann **Entscheidung 2**: Welchen Mindestpreis nennst du der Handelskette, bevor der Umschlag aufgeht?
 4. Bilanz.
 
 Die Lage bestimmt, was richtig ist: Der Marktpreis liegt zwischen den beiden Preisuntergrenzen (A), unter beiden (B, Stillstand) oder über beiden (C). Dazu kommen Ereignis und Umschlag (über oder unter der neuen Grenze), zusammen 12 Fälle je Modell. Beim Neustart wird der letzte Fall nicht wiederholt.
@@ -27,7 +27,7 @@ Punkte sind vom Geld im Szenario getrennt. Startguthaben und bestes Ergebnis zä
 
 - Eine Frage ist erledigt, wenn die richtige Antwort dasteht, notfalls gekauft. Der erste falsche Versuch blendet den Tipp ein, damit gilt der halbe Bonus. Weitere falsche Versuche kosten nichts.
 - Eine Entscheidung zählt beim ersten Versuch: sehr gut 100, brauchbar 50, daneben 0, nie Abzug. Danach geht es immer weiter.
-- Höchstens 750 Punkte. Wer alles kauft und beide Male danebenliegt, landet bei −50.
+- Höchstens 750 Punkte. Wer alles kauft und beide Male danebenliegt, landet bei −550.
 
 ## Rückmeldung bei falschen Antworten
 

@@ -5,8 +5,8 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/b
 ## Ablauf
 
 1. Hauptpreis wählen, dieselben drei wie in der Abendshow: Riesenbär (1 von 12 Feldern), Plüschbär (2), Lebkuchenherz (5).
-2. **Sonntag im großen Zelt:** Die Zeitung schreibt über das Rad. Fünf Fragen, dann **Entscheidung 1**: „Heute gehen 25 Bären weg, höchstens … mehr oder weniger.“ Welche Spanne sagst du zu?
-3. **Nächsten Samstag, live:** Das Fernsehen will eine Mindestzahl an Gewinnen und hat eine Zahl an Drehs geplant. Drei Fragen, dann **Entscheidung 2**: Wie viele Drehs Sendezeit buchst du dazu? 0 heißt, die geplante Zeit genügt.
+2. **Sonntag im großen Zelt:** Die Zeitung schreibt über das Rad. Vier Fragen, dann **Entscheidung 1**: „Heute gehen 25 Bären weg, höchstens … mehr oder weniger.“ Welche Spanne sagst du zu?
+3. **Nächsten Samstag, live:** Das Fernsehen will eine Mindestzahl an Gewinnen und hat eine Zahl an Drehs geplant. Vier Fragen, dann **Entscheidung 2**: Wie viele Drehs Sendezeit buchst du dazu? 0 heißt, die geplante Zeit genügt.
 4. Bilanz.
 
 Zwölf Fälle je Preis. Beim Neustart wird der letzte Fall nicht wiederholt.
@@ -24,9 +24,9 @@ Zwölf Fälle je Preis. Beim Neustart wird der letzte Fall nicht wiederholt.
 | 0 | klein | Durchschnitt: Bären, Tüten oder Bonbons für Drehs ohne Gewinn |
 | 1 | klein | Schwankung (σ) |
 | 2 | klein | gestrige Abweichung in Prozent oder kleinste Zahl, die bei höchstens r % weniger noch passt |
-| 3 | groß | Zettel vom Vorjahr mit Durchschnitt und σ: Zahl der Gewinnfelder oder der Drehs (BV 08) |
-| 4 | groß | Entwurf der Reporterin, zu eng: Wie wahrscheinlich stimmt er, oder wie wahrscheinlich muss sie berichtigen? (BV 09) |
-| 5 | klein | Sendung: Gewinne im Schnitt, Minuten Sendezeit oder Drehs im Schnitt für die verlangten Gewinne |
+| 3 | groß | Entwurf der Reporterin, zu eng: Wie wahrscheinlich stimmt er, oder wie wahrscheinlich muss sie berichtigen? (BV 09) |
+| 4 | klein | Sendung: Gewinne im Schnitt, Minuten Sendezeit oder Drehs im Schnitt für die verlangten Gewinne |
+| 5 | groß | Rückblick in der Sendung: Zettel vom Vorjahr mit Durchschnitt und σ: Zahl der Gewinnfelder oder der Drehs (BV 08) |
 | 6 | klein | Verlosung ohne Zurücklegen: Der Binomial-Rechner führt in die Irre (BV 01) |
 | 7 | groß | Wahrscheinlichkeit mit den geplanten Drehs oder nötige Gewinnfelder bei weniger Drehs (BV 06) |
 
@@ -66,4 +66,4 @@ Raten und typische Fehler, Punkte im Mittel (von 100), Fälle so häufig wie im 
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig mit Brüchen nach, beide Entscheidungen durch Durchprobieren, die Verlosung durch Aufzählen aller Ziehungen, dazu die Gleichungen und Wahrscheinlichkeiten in den Rechenwegen und Berichten.
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/bude-1/sendung`.
 
-Einzelne Stelle: `?seed=7&wahl=herz&sicherheit=99&spanne=prozent&zeit=reicht&fast&gelesen#schritt=5`. Schritt 0 bis 12: 5 ist Entscheidung 1, 6 der Sonntag, 7 der Beginn der Sendung, 10 Entscheidung 2, 11 die Sendung, 12 die Bilanz.
+Einzelne Stelle: `?seed=7&wahl=herz&sicherheit=99&spanne=prozent&zeit=reicht&fast&gelesen#schritt=5`. Schritt 0 bis 12: 4 ist Entscheidung 1, 5 der Sonntag, 6 der Beginn der Sendung, 10 Entscheidung 2, 11 die Sendung, 12 die Bilanz.

@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/d
 
 1. Sneaker wählen (Turbo Max, Viper High, Aloha Low; Schlüssel `mondfahrer`, `goldrausch`, `nullserie`).
 2. Erste Lieferung aus einer Quelle. Vier Fragen, dann rät der Vertreter der Scannerfirma falsch, dann **Entscheidung 1**: Wie viel darf die Nachprüfung im Labor je Paar mit Alarm höchstens kosten? Im Lauf stapeln sich die Fehlalarme neben den erkannten Fälschungen, danach steht die Laborrechnung gegen den Erlös.
-3. **Ereignis:** Das Kaufhaus reklamiert Fälschungen aus drei Quellen. Fünf Fragen, dann **Entscheidung 2**: Wie viel vom Schaden wird von Rico gefordert? Im Lauf stapeln sich hinter jedem Scanner die übersehenen Fälschungen.
+3. **Ereignis:** Das Kaufhaus reklamiert Fälschungen aus drei Quellen. Vier Fragen, dann **Entscheidung 2**: Wie viel vom Schaden wird von Rico gefordert? Im Lauf stapeln sich hinter jedem Scanner die übersehenen Fälschungen.
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -18,7 +18,7 @@ Die Quelle der ersten Lieferung behält im zweiten Teil ihren Anteil an Fälschu
 
 ## Fragen
 
-Sechs kleine und drei große. Vor und nach jeder großen steht eine leichte oder eine Entscheidung (Autor, 2026-12-25: zwischendurch immer nicht allzu schwere Fragen). Vier der kleinen haben zwei Fassungen, die letzten beiden wechseln Person und Quelle.
+Fünf kleine und drei große. Vor und nach jeder großen steht eine leichte oder eine Entscheidung (Autor, 2026-12-25: zwischendurch immer nicht allzu schwere Fragen). Vier der kleinen haben zwei Fassungen, die letzten beiden wechseln Person und Quelle.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -28,15 +28,14 @@ Sechs kleine und drei große. Vor und nach jeder großen steht eine leichte oder
 | 4 | groß | wie sicher ein Paar ohne Alarm echt ist |
 | 5 | klein | Schaden je Fälschung oder Zahl von Ricos Paaren |
 | 6 | groß | Alarm bei zwei unabhängigen Durchgängen |
-| 7 | klein | Fälschungen einer Quelle vor dem Scannen |
+| 7 | klein | übersehene Fälschungen von Nord oder Hafenkontor |
 | 8 | groß | Anteil der Fehlalarme bei einer anderen Quelle |
-| 9 | klein | übersehene Fälschungen von Nord oder Hafenkontor |
 
 Nach Ricos übersehenen Fälschungen fragt niemand, das wäre die halbe Entscheidung.
 
 ## Wertung
 
-Entscheidungen: höchstens 2 % neben der Lösung sehr gut, höchstens 10 % brauchbar, sonst daneben. Höchstens 800 Punkte, schlechtester Durchgang −600.
+Entscheidungen: höchstens 2 % neben der Lösung sehr gut, höchstens 10 % brauchbar, sonst daneben. Höchstens 750 Punkte, schlechtester Durchgang −550.
 
 Raten, Punkte im Mittel (von 100): Rat des Vertreters 0, Fehlalarmquote 0, Pfadende statt Quotient 0, halber oder ganzer Preis 0; Anteil an der Ware 0, Fälschungsquote 0, halber oder ganzer Schaden 0. Wer den Scanner vergisst, liegt bei `gleich` richtig (die Quote kürzt sich) und bei `schwach` immer falsch. Selbst der beste feste Prozentsatz, passend zu Sneaker und Fall, bringt im Mittel höchstens 47 (Labor) und 39 Punkte (Forderung).
 

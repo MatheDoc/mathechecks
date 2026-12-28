@@ -7,7 +7,7 @@ Checks: Parameter ökonomischer Funktionen bestimmen und beurteilen, Kostenkennz
 ## Ablauf
 
 1. Anhänger wählen (Haubentaucher, Siebenschläfer, Barista, wie im Patent).
-2. **Großauftrag:** Eine Handelskette nimmt zwölf Wochen lang jede Woche `x0` Stück zu einem festen Preis ab. Das Aluminium steckt als Parameter $a$ in $K_a(x)=Ax^3-bx^2+(l+a)x+d$. Fünf Fragen: Einstieg (Mehrkosten, Gesamtkosten oder Ablesen), Ergebnis oder Stückkosten, Betriebsminimum (hängt nicht von $a$ ab) oder Grenzkosten, Aluminiumpreis zur gewinnmaximalen Stückzahl `x0`, Aluminiumpreis ohne Gewinn und Verlust.
+2. **Großauftrag:** Eine Handelskette nimmt zwölf Wochen lang jede Woche `x0` Stück zu einem festen Preis ab. Das Aluminium steckt als Parameter $a$ in $K_a(x)=Ax^3-bx^2+(l+a)x+d$. Vier Fragen: Einstieg (Mehrkosten, Gesamtkosten oder Ablesen), Ergebnis, Stückkosten, Betriebsminimum (hängt nicht von $a$ ab) oder Grenzkosten, Aluminiumpreis zur gewinnmaximalen Stückzahl `x0`, Aluminiumpreis ohne Gewinn und Verlust.
 3. Ein Auftragsfertiger bietet an einzuspringen. **Entscheidung 1:** Bis zu welchem Aluminiumpreis baut Velotec selbst? Lauf über zwölf Wochen.
 4. Das Aluminium bekommt einen Festpreis (zwei Fragen: eine leichte zu Gesamtkosten oder zu einer Stückzahl aus vorgegebenen Kosten, dann die kurzfristige Preisuntergrenze heute). Dann bietet ein Konkurrent mit: Die Handelskette vergibt einen Jahresauftrag, wenn Material und Lohn je Stück im günstigsten Fall höchstens `P` betragen. Ein Umbau vergrößert $t$ in $K_t(x)=Ax^3-tx^2+cx+d$. Zwei Fragen: Kennzahl für ein bestimmtes $t$, dann $t$ aus einer Bedingung.
 5. **Entscheidung 2:** Auf welchen Wert von $t$ wird umgebaut, oder gar nicht?
@@ -32,7 +32,7 @@ Die Handelskette ersetzt im Jahresauftrag Material und Lohn und zahlt den Rest p
 | Entscheidung 2, lohnt sich | Auftrag bekommen, mindestens 90 % des besten Ergebnisses | mindestens die Hälfte, oder die richtige Grenze abgerundet (dann fehlen wenige Cent) |
 | Entscheidung 2, sonst | kein Umbau | entfällt |
 
-Fragen wie im Baustein (sechs kleine, drei große), höchstens 800 Punkte. Die nächsten Wochenpreise liegen 1,5 bis 3 % neben der besten Grenze, auf ganze Euro gerundet genügt also.
+Fragen wie im Baustein (fünf kleine, drei große), höchstens 750 Punkte. Die nächsten Wochenpreise liegen 1,5 bis 3 % neben der besten Grenze, auf ganze Euro gerundet genügt also.
 
 Punkte ohne Rechnung im Mittel: mittlere Kurve im Diagramm als Grenze 0 bis 1, Mitte der Aluminiumpreise aus den Fragen etwa 40, feste Kosten falsch behandelt 0, Aluminiumpreis ohne Verlust 0; größter Umbau 0, Mitte zwischen heute und größtem Umbau 12 bis 20 (wenn er sich lohnt), nie umbauen 33 (mit der Ziehung im Spiel).
 
@@ -62,4 +62,4 @@ Für Entscheidung 2 gibt es keinen fertigen Weg: Den Tiefpunkt $c-\frac{t^2}{4A}
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet alle Sollwerte unabhängig nach
 - Oberfläche, aus dem Hauptordner: `python planspiele/kapitel-baustein/pruefe_bild.py planspiele/velotec-1/eigenbau`
 
-Einzelne Stelle: `?seed=7&wahl=taucher&halle=weg&umbau=lohnt#schritt=5`, Schritt 0 bis 13.
+Einzelne Stelle: `?seed=7&wahl=taucher&halle=weg&umbau=lohnt#schritt=5`, Schritt 0 bis 12.

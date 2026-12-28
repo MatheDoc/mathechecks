@@ -20,12 +20,12 @@ for s in daten:
     q = B(round(s['level'] * 100), 100)
     k1, k2 = kleinste(n, h, q), kleinste(n2, h2, q)
     Pg = P(n2, h2, s['g'], n2)
-    niete = B(12 - h, 12) ** s['erste']
+    niete = B(12 - h2, 12) ** s['erste']
     mu, mu2 = B(n * h, 12), B(n2 * h2, 12)
     soll = {
         'mittel': mu, 'nieten': n - mu, 'einer': B(100 * h, 12), 'wert': mu * s['kosten'],
         'liefern': (s['stueck'] * s['karton'] if s['lage'] == 'C' else s['voll'] - L) * s['kosten'],
-        'gutschein': s['stueck'] * (s['gut'] - s['kosten']), 'genau': 100 * P(n, h, s['k0'], s['k0']),
+        'gutschein': s['stueck'] * (s['gut'] - s['kosten']), 'genau': 100 * P(n2, h2, s['k0'], s['k0']),
         'keiner': 100 * niete, 'einmal': 100 * (1 - niete), 'ansage': 100 * P(n, h, s['a'], s['b']),
         'vorrat': 100 * P(n, h, 0, L), 'mehr': mu2 - mu, 'mittel2': mu2, 'sicher2': 100 * P(n2, h2, 0, k1),
         'leer2': 100 * P(n2, h2, k1 + 1, n2), 'neuk': k2,

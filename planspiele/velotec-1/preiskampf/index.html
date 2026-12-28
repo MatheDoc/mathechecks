@@ -32,7 +32,7 @@
   const { rechnerkarte, rechner, uebernimm, schritt, achsen, kurve, ablesen } = VeloWerkzeug(F);
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
-  const zweit = () => K.ab(5), neuBekannt = () => K.geloest(5);   /* Frage 5 fragt nach der neuen Kostenfunktion */
+  const zweit = () => K.ab(4), neuBekannt = () => K.geloest(4);   /* Frage 4 fragt nach der neuen Kostenfunktion */
   function links(s) {
     const z = zweit(), neu = z && neuBekannt(), miete = s.ereignis === 'miete', k = neu ? s.g : s.f, name = s.modell.name;
     const lage = !z ? `<h2>Ein Importeur drückt die Preise</h2><p style="margin-top:7px">Bisher brachte ein ${name} ${eur(s.p0)}. Seit dieser Woche gibt es beim Importeur einen ähnlichen für <b class="hell">${eur(s.p)}</b>. Wer mehr verlangt, verkauft nichts.</p>`
@@ -55,7 +55,7 @@
   }
 
   /* Was neu ist, danach steht es links */
-  const meldung = (was, s) => was !== 5 ? null : s.ereignis === 'miete' ? ['miete', `Die Halle kostet ab dem nächsten Quartal ${eur(s.dl)} mehr. Tut mir leid, meine Kosten steigen auch.`] : ['stahl', `Stahl ist knapp. Rechnet ab dem nächsten Quartal bei jedem ${s.modell.name} mit ${eur(s.dl)} mehr für Material.`];
+  const meldung = (was, s) => was !== 4 ? null : s.ereignis === 'miete' ? ['miete', `Die Halle kostet ab dem nächsten Quartal ${eur(s.dl)} mehr. Tut mir leid, meine Kosten steigen auch.`] : ['stahl', `Stahl ist knapp. Rechnet ab dem nächsten Quartal bei jedem ${s.modell.name} mit ${eur(s.dl)} mehr für Material.`];
 
   /* ---------- Lauf 1: Die Anhänger rollen gruppenweise vom Hof, die Firmenkurve steigt oder fällt mit ---------- */
   function laufMenge(s, e) {
@@ -128,7 +128,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('preiskampf'), logik: P, auswahl: MODELLE,
-    ablauf: [0, 1, 2, 3, 4, menge, 5, 6, 7, vertrag],
+    ablauf: [0, 1, 2, 3, menge, 4, 5, 6, 7, vertrag],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
       start: { titel: 'Womit gehst du in den Preiskampf?', text: 'Ein Importeur drückt die Preise, und du leitest das Werk. Such dir ein Modell aus. Danach kommen deine Leute mit Fragen, und du entscheidest, was gebaut und was unterschrieben wird.' },

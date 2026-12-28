@@ -34,11 +34,11 @@
 
   /* ================= Links Lieferung, Labor und nach dem Anruf die Liste, im zweiten Teil die Lieferung an die Liga; rechts Blatt und Taschenrechner.
      Neues steht erst links, wenn die Meldung dazu gelesen ist. ================= */
-  const da = i => K.ab(i + 1) || (K.ab(i) && K.S.gelesen.includes(i)), teil2 = () => da(5), hell = t => `<b class="hell">${t}</b>`, block = (h, t) => `<div class="panel eng"><h3>${h}</h3>${t.map(x => `<p style="margin-top:4px">${x}</p>`).join('')}</div>`;
+  const da = i => K.ab(i + 1) || (K.ab(i) && K.S.gelesen.includes(i)), teil2 = () => da(4), hell = t => `<b class="hell">${t}</b>`, block = (h, t) => `<div class="panel eng"><h3>${h}</h3>${t.map(x => `<p style="margin-top:4px">${x}</p>`).join('')}</div>`;
   function links(s) {
     const zwei = teil2(), name = s.paar.name, notiz = `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`;
     if (!zwei) return block('Lieferung und Labor', [`${hell(paare(s.N))} ${name}. Laut Stichproben sind ${hell(pz(s.f))} davon gefälscht.`, `Die Prüfung im Labor kostet ${hell(eur(s.c) + ' je Paar')} und erkennt jede Fälschung.`, `Jede verkaufte Fälschung kostet dich ${hell(eur(s.S))}: Geld zurück, Porto, Ärger.`])
-      + (da(2) ? block('Die Liste', [`Darauf stehen alle Paare mit krummer Naht unter der Sohle: ${hell(zahl(s.drauf))} von ${zahl(s.N)}.`, `Von den Fälschungen, die das Labor früher aufgeschnitten hat, hatten ${hell(pz(s.q))} eine krumme Naht.`, `Nachsehen geht nicht: Dafür müsste die Sohle ab, und das Paar wäre kaputt.`]) : '') + notiz;
+      + (da(1) ? block('Die Liste', [`Darauf stehen alle Paare mit krummer Naht unter der Sohle: ${hell(zahl(s.drauf))} von ${zahl(s.N)}.`, `Von den Fälschungen, die das Labor früher aufgeschnitten hat, hatten ${hell(pz(s.q))} eine krumme Naht.`, `Nachsehen geht nicht: Dafür müsste die Sohle ab, und das Paar wäre kaputt.`]) : '') + notiz;
     return block('Lieferung an die Liga', [`${hell(paare(s.M))} ${name} aus derselben Quelle, wieder ${hell(pz(s.f))} gefälscht. Alle gehen ins Labor. Der Ersatz muss bestellt werden, bevor das Labor fertig ist.`])
       + block('Aus den Stichproben', [`${hell('Übergröße')} haben ${hell(pz(s.u))} aller Paare. Bei den echten Paaren sind es ${hell(pz(s.e))}.`, `${hell('Ersatzsenkel:')} ${hell(pz(s.f * s.se))} aller Paare sind gefälscht und ohne Ersatzsenkel. Sie fehlen bei echten und gefälschten Paaren gleich oft.`, `${hell('Krumme Naht')} haben ${hell(pz(s.k))} aller Paare. Bei den Fälschungen sind es ${hell(pz(s.q))}.`]) + notiz;
   }
@@ -50,9 +50,9 @@
   const formen = Object.fromEntries(Object.keys(M).map(m => [m, { tafel: tafel(m), baum: baum(m) }]));
   const rechts = () => (teil2() ? Blatt.karte({ tafel2: m => formen[m].tafel, baum2: m => formen[m].baum }, { K: 'Naht', U: 'Übergröße', S: 'Senkel' }) : Blatt.karte({ tafel: formen.K.tafel, baum: formen.K.baum })) + `<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 0,3*0,2')}</div>`;
 
-  const meldung = (was, s) => was === 2 ? ['fremder', `Ich habe die Schuhe verpackt. Bei manchen ist die Naht unter der Sohle krumm, und ich habe mir diese Paare notiert. Die Liste könnt ihr kaufen.`]
+  const meldung = (was, s) => was === 1 ? ['fremder', `Ich habe die Schuhe verpackt. Bei manchen ist die Naht unter der Sohle krumm, und ich habe mir diese Paare notiert. Die Liste könnt ihr kaufen.`]
     : was === 'liste' ? ['fremder', `Ihr prüft nur noch die ${paare(s.drauf)} auf der Liste und spart ${zahl(s.rest)}-mal das Labor. Das sind ${eur(s.vorschlag)}. So viel ist sie wert!`]
-    : was === 5 ? ['liga', `Wir nehmen ${paare(s.M)}. Jedes ist schon einer Person in ihrer Größe zugeteilt. Ist eins gefälscht, brauchen wir Ersatz in derselben Größe!`]
+    : was === 4 ? ['liga', `Wir nehmen ${paare(s.M)}. Jedes ist schon einer Person in ihrer Größe zugeteilt. Ist eins gefälscht, brauchen wir Ersatz in derselben Größe!`]
     : was === 'uebergroesse' ? ['nord', `${pz(s.u)} aller Paare haben Übergröße, also auch ${pz(s.u)} eurer ${zahl(s.mf)}${NB}Fälschungen. Ich schicke euch ${zahl(s.rat)}.`] : null;
 
   /* ================= Bausteine der Läufe ================= */
@@ -120,7 +120,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('naht'), logik: P, auswahl: P.SNEAKER,
-    ablauf: [0, 1, 2, 3, 4, liste, 5, 6, 7, 8, uebergroesse],
+    ablauf: [0, 1, 2, 3, liste, 4, 5, 6, 7, uebergroesse],
     texte: {
       teil: s => s.paar.name,
       start: { titel: 'Was wird geprüft?', text: 'Seit dem Ärger mit dem Kaufhaus geht jedes Paar ins Labor. Das ist sicher, aber teuer. Such dir einen Sneaker aus. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },

@@ -25,7 +25,7 @@
 (() => {
   const K = Kapitel, P = Abendshow, { NB, zahl, eur, ganz, GROSS } = Kern, { pct } = Binomial, { PREISE, EINSATZ } = P, { set, fit, anteil: teil } = K, W = BudeWerkzeug, { saeulen, bereich } = W, { preisbild, buehnenrad, winkel, stelle, festzelt, FESTLEUTE } = BudeBilder;
   const F = { ...K.farben(), blau: '#4da3ff', nacht: '#050d1f' };
-  const stk = k => `${zahl(k)} ${k === 1 ? K.S.s.preis.eins : K.S.s.preis.mz}`, samstag = () => K.ab(5), achse = () => 'gewonnene ' + K.S.s.preis.mz;
+  const stk = k => `${zahl(k)} ${k === 1 ? K.S.s.preis.eins : K.S.s.preis.mz}`, samstag = () => K.ab(4), achse = () => 'gewonnene ' + K.S.s.preis.mz;
 
   /* ================= Links Lage, rechts Bild und Rechner ================= */
   const feldwort = h => ['', 'Eines', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'][h];
@@ -42,7 +42,7 @@
       <div class="panel">${K.notizblock(notiz)}</div>`;
   }
   /* Vor der ersten Frage eines Tages steht rechts das Rad, danach die Verteilung: So lässt sich der Durchschnitt nicht am höchsten Balken ablesen. */
-  const zeigtRad = () => samstag() ? !K.geloest(5) : !K.geloest(0);
+  const zeigtRad = () => samstag() ? !K.geloest(4) : !K.geloest(0);
   /* Bei einer Frage je Partie ist der Binomial-Rechner außer Betrieb, dann hilft das Diagramm: einzeln oder summe (kumuliert) */
   const ausfall = () => (K.frageJetzt() || {}).ausfall || '';
   function rechts(s) {
@@ -67,7 +67,7 @@
 
   /* Was neu ist, danach steht es links */
   function meldung(was, s) {
-    return was === 5 ? ['wirt', s.ereignis === 'gaeste' ? `Ausverkauft! Heute hole ich ${s.n2 - s.n} Gäste mehr auf die Bühne als gestern.` : 'Mehr Gewinner, mehr Jubel! Ich habe ein Nietenfeld überklebt, es gewinnt jetzt auch.']
+    return was === 4 ? ['wirt', s.ereignis === 'gaeste' ? `Ausverkauft! Heute hole ich ${s.n2 - s.n} Gäste mehr auf die Bühne als gestern.` : 'Mehr Gewinner, mehr Jubel! Ich habe ein Nietenfeld überklebt, es gewinnt jetzt auch.']
       : was === 'bestellung' ? ['liefer', `${s.lage === 'C' ? `Ich liefere nur ganze Kartons mit je ${s.karton} ${s.preis.mz}.` : 'Du bekommst von mir so viele, wie du willst.'} Zurück nehme ich nichts. Überleg also gut, was du bestellst.`] : null;
   }
 
@@ -140,7 +140,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('abendshow'), logik: P, auswahl: PREISE,
-    ablauf: [0, 1, 2, 3, 4, bestellung, 5, 6, 7, wette],
+    ablauf: [0, 1, 2, 3, bestellung, 4, 5, 6, 7, wette],
     texte: {
       teil: () => samstag() ? 'Oktoberfest, Samstag' : 'Oktoberfest, Freitag',
       start: { titel: 'Was gibt es heute zu gewinnen?', text: 'Das Schulfest hat sich herumgesprochen: Du bist mit deinem Glücksrad für die Abendshow im Festzelt gebucht. Ausgeloste Gäste drehen auf der Bühne je einmal. Such dir den Hauptpreis aus. Danach kommen die Leute vom Zelt mit Fragen, und du entscheidest.' },

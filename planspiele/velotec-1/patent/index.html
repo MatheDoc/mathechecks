@@ -33,7 +33,7 @@
   const { rechnerkarte, rechner, uebernimm, achsen, kurve, ablesen } = VeloWerkzeug(F);
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
-  const s0 = () => K.S.s, zweit = () => K.ab(6), neuBekannt = () => K.geloest(6), pBekannt = () => K.geloest(1), jetzt = () => neuBekannt() ? K.S.s.g : K.S.s.f;   /* Frage 6 fragt nach der geänderten Zahl */
+  const s0 = () => K.S.s, zweit = () => K.ab(4), neuBekannt = () => K.geloest(4), pBekannt = () => K.geloest(1), jetzt = () => neuBekannt() ? K.S.s.g : K.S.s.f;   /* Frage 4 fragt nach der geänderten Zahl */
   function links(s) {
     const z = zweit(), neu = z && neuBekannt(), M = neu ? s.g : s.f, { name, mz } = s.modell, e = P.ereignis(s), nf = s.ereignis === 'nachfrage';
     const lage = !z ? `<h2>Das Patent ist erteilt</h2><p style="margin-top:7px">Nur Velotec darf den ${name} bauen. Kein Konkurrent drückt den Preis, <b class="hell">du legst ihn fest</b>. Gebaut wird genau, was sich zu diesem Preis verkauft.</p>`
@@ -58,7 +58,7 @@
     if (pBekannt()) kurve(x, A, v => M.E(v), xM, F.erloes); kurve(x, A, v => M.f.K(v), xM, F.kosten); x.restore();
     ablesen(x, A, W, H, xM, [...(pBekannt() ? [['Einnahmen', v => M.E(v), F.erloes]] : []), ['Kosten', v => M.f.K(v), F.kosten]]);
   }
-  const meldung = (was, s) => { if (was !== 6) return null; const e = P.ereignis(s); return [e.wer, e.rede]; };
+  const meldung = (was, s) => { if (was !== 4) return null; const e = P.ereignis(s); return [e.wer, e.rede]; };
 
   /* ---------- Lauf: Kundschaft läuft am Preisschild vorbei, im bekannten Diagramm wandert die verkaufte Stückzahl mit ---------- */
   function lauf(s, e) {
@@ -107,7 +107,7 @@
 
   K.starte({
     spiel: SPIEL.kapitel('patent'), logik: P, auswahl: MODELLE,
-    ablauf: [0, 1, 2, 3, 4, 5, preis, 6, 7, 8, neuerPreis],
+    ablauf: [0, 1, 2, 3, preis, 4, 5, 6, 7, neuerPreis],
     texte: {
       teil: s => `mit dem ${s.modell.name}`,
       start: { titel: 'Welche Neuheit wählst du?', text: 'Drei Erfindungen sind patentiert, niemand sonst darf sie bauen. Such dir eine aus. Danach kommen deine Leute mit Fragen, und du legst den Preis fest.' },

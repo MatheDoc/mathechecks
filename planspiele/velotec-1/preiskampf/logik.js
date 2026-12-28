@@ -36,7 +36,7 @@ const Preiskampf = (() => {
       const frei = reihe(Math.ceil(.55 * xm / 10) * 10, Math.floor(1.15 * xBO / 10) * 10, 10).filter(n => [xm, xBO, w.x, g.xBO].every(y => neben(n, y, .04)));
       if (frei.length < 4) continue;
       const n1 = z.einer(frei), n2 = z.einer(frei.filter(n => n !== n1)), n3 = z.einer(frei.filter(n => n !== n1 && n !== n2));
-      return { modell: m, lage, ereignis, umschlag, seed, f, g, p, p0, w, dl, pU, v, cap, n1, n2, n3, wahl: [z.aus(0, 2), z.aus(0, 2), z.aus(0, 2), z.aus(0, 1)] };
+      return { modell: m, lage, ereignis, umschlag, seed, f, g, p, p0, w, dl, pU, v, cap, n1, n2, n3, wahl: [z.aus(0, 5), z.aus(0, 2)] };
     }
     throw new Error('Kein Zahlensatz: ' + [modell, lage, ereignis, umschlag, seed]);
   }
@@ -54,32 +54,31 @@ const Preiskampf = (() => {
       [xm, 'eine Stückzahl, kein Betrag'], [xBO, 'eine Stückzahl, kein Betrag'], [f.K(xm), `das, was ${N(xm)} Stück zusammen kosten`], [f.Kv(xm), `das, was bei ${N(xm)} Stück zusammen für Material und Lohn anfällt`],
       [f.k(xm), `das, was ein Stück bei ${N(xm)} Stück insgesamt kostet`], [BM, 'die Grenze, ab der Material und Lohn gedeckt sind'], [BO, 'die Grenze, ab der auf Dauer alle Kosten gedeckt sind']];
     const bek2 = [[BM, 'die Grenze vor der Änderung'], [BM + dl / xm, `die alte Grenze, wenn man die Erhöhung auf ${N(xm)} Stück verteilt`], [g.BO, 'die Grenze, ab der auf Dauer alle Kosten gedeckt sind'], [dl, 'nur die Erhöhung'], [miete ? f.d : f.c, 'die Zahl vor der Änderung'],
-      [f.K(n3), 'der Betrag vor der Änderung'], ...bek.filter(b => b[0] !== BM)];
+      [f.K(n3), 'der Betrag vor der Änderung'], [g.K(n3), `das, was ${N(n3)} Stück jetzt insgesamt kosten`], ...bek.filter(b => b[0] !== BM)];
     const neu = (id, o) => T.push({ id, wert: KLEIN, tol: 1, einheit: '€', hinweis: { Stück: 'Ganze Stückzahl.', '': '' }[o.einheit] ?? 'Auf ganze Euro gerundet genügt.', bekannt: (o.zwei ? bek2 : bek).map(([wert, name]) => ({ wert, name })), ...o });
     const setze = (h, n) => `${tz(h.a)}\\cdot ${tz(n)}^3-${tz(h.b)}\\cdot ${tz(n)}^2+${tz(h.c)}\\cdot ${tz(n)}`;
 
-    /* Block 1: Kosten insgesamt */
+    /* 0: Kosten insgesamt oder der neue Preis */
     [() => neu('gesamt', { wer: 'buch', frage: `Letztes Quartal haben wir ${N(n1)} ${mz} gebaut. Welche Summe schreibe ich dafür als Kosten in die Bücher?`, soll: f.K(n1),
         tipp: 'Sie braucht die Gesamtkosten. Setz die Stückzahl in die Kostenfunktion ein.', weg: `$K(${tz(n1)})=${setze(f, n1)}+${tz(f.d)}=${tz(f.K(n1), 2)}$`, merke: `${N(n1)} Stück kosten ${eur(f.K(n1))}` }),
      () => neu('fest', { wer: 'miete', frage: 'Man hört, die Preise fallen. Angenommen, ihr baut ein Quartal lang nichts: Welche Kosten hättet ihr trotzdem?', soll: f.d, betrag: true,
         tipp: 'Sie fragt nach den Fixkosten. Welcher Teil der Kostenfunktion bleibt übrig, wenn die Stückzahl 0 ist?', weg: `$K(0)=${tz(f.d)}$. Dieser Teil fällt auch bei Stillstand an.`, merke: `Kosten bei Stillstand: ${eur(f.d)}` }),
      () => neu('schaetzen', { wer: 'einkauf', frage: `Nur grob, für ein Gespräch gleich: Wie viel kosten uns ${N(n1)} ${mz} ungefähr? Ein Blick ins Diagramm genügt.`, soll: f.K(n1), tol: Math.max(2000, .03 * f.K(n1)), hinweis: 'In ganzen Euro, zum Beispiel 95 000. Auf 3 % genau genügt.',
-        tipp: 'Fahr im Diagramm auf der Kurve der Kosten zu dieser Stückzahl. Die Achse zählt in Tausend Euro.', weg: `Am Graphen von $K$ liest man bei $x=${tz(n1)}$ etwa ${N(Math.round(f.K(n1) / 1000))} Tausend Euro ab.`, merke: `${N(n1)} Stück kosten etwa ${eur(Math.round(f.K(n1) / 1000) * 1000, 0)}` })][s.wahl[0]]();
-    /* Block 2: der neue Preis */
-    [() => neu('einnahme', { wer: 'vertrieb', frage: `Angenommen, wir verkaufen ${N(n1)} ${mz} zum neuen Preis. Wie viel nehmen wir ein?`, soll: p * n1,
+        tipp: 'Fahr im Diagramm auf der Kurve der Kosten zu dieser Stückzahl. Die Achse zählt in Tausend Euro.', weg: `Am Graphen von $K$ liest man bei $x=${tz(n1)}$ etwa ${N(Math.round(f.K(n1) / 1000))} Tausend Euro ab.`, merke: `${N(n1)} Stück kosten etwa ${eur(Math.round(f.K(n1) / 1000) * 1000, 0)}` }),
+     () => neu('einnahme', { wer: 'vertrieb', frage: `Angenommen, wir verkaufen ${N(n1)} ${mz} zum neuen Preis. Wie viel nehmen wir ein?`, soll: p * n1,
         tipp: 'Sie fragt nach dem Erlös: Preis mal Stückzahl.', weg: `$E(${tz(n1)})=${tz(p)}\\cdot ${tz(n1)}=${tz(p * n1)}$`, merke: `${N(n1)} Stück bringen ${eur(p * n1)} ein` }),
      () => neu('ergebnis', { wer: 'chefin', frage: `Nehmen wir an, wir bauen und verkaufen ${N(n1)} ${mz} zum neuen Preis. Was bleibt unterm Strich? Einen Verlust bitte mit Minus.`, soll: f.G(n1, p),
         tipp: 'Sie fragt nach dem Gewinn: Erlös minus Gesamtkosten. Er kann negativ sein.', weg: `$G(${tz(n1)})=${tz(p)}\\cdot ${tz(n1)}-K(${tz(n1)})=${tz(p * n1)}-${tz(f.K(n1), 2)}=${tz(f.G(n1, p), 2)}$`, merke: `Ergebnis bei ${N(n1)} Stück: ${eur(f.G(n1, p))}` }),
      () => neu('einbusse', { wer: 'vertrieb', frage: `Bei ${N(n1)} ${mzD}: Wie viel weniger nehmen wir ein als zum alten Preis?`, soll: (p0 - p) * n1, betrag: true,
-        tipp: 'Vergleiche den Erlös vorher und nachher bei derselben Stückzahl.', weg: `$(${tz(p0)}-${tz(p)})\\cdot ${tz(n1)}=${tz((p0 - p) * n1)}$`, merke: `Bei ${N(n1)} Stück fehlen ${eur((p0 - p) * n1)} Einnahmen` })][s.wahl[1]]();
-    /* Block 3: je Stück */
+        tipp: 'Vergleiche den Erlös vorher und nachher bei derselben Stückzahl.', weg: `$(${tz(p0)}-${tz(p)})\\cdot ${tz(n1)}=${tz((p0 - p) * n1)}$`, merke: `Bei ${N(n1)} Stück fehlen ${eur((p0 - p) * n1)} Einnahmen` })][s.wahl[0]]();
+    /* 1: je Stück, nie dieselbe Person wie eben */
     const extra = Math.max(Math.abs(f.K(n2 + 1) - f.K(n2) - f.Ks(n2)), Math.abs(f.K(n2) - f.K(n2 - 1) - f.Ks(n2)));
     [() => neu('schnitt', { wer: 'buch', frage: `Wenn wir ${N(n2)} ${mz} bauen: Was kostet uns einer im Schnitt, alles eingerechnet?`, soll: f.k(n2),
         tipp: 'Sie meint die Stückkosten: die Gesamtkosten, verteilt auf alle gebauten Anhänger.', weg: `$k(${tz(n2)})=\\frac{K(${tz(n2)})}{${tz(n2)}}=\\frac{${tz(f.K(n2), 2)}}{${tz(n2)}}\\approx ${tz(f.k(n2), 2)}$`, merke: `Bei ${N(n2)} Stück kostet einer im Schnitt ${eur(f.k(n2))}` }),
-     () => neu('material', { wer: 'meister', frage: `Die Halle mal außen vor: Wie viel Material und Lohn steckt im Schnitt in einem ${name}, wenn wir ${N(n2)} Stück bauen?`, soll: f.kv(n2),
+     () => neu('material', { wer: 'einkauf', frage: `Die Halle mal außen vor: Wie viel Material und Lohn steckt im Schnitt in einem ${name}, wenn wir ${N(n2)} Stück bauen?`, soll: f.kv(n2),
         tipp: 'Er meint die variablen Stückkosten: die Kosten ohne den festen Teil, verteilt auf alle gebauten Anhänger.', weg: `$k_v(x)=${kvTex(f)}$, also $k_v(${tz(n2)})\\approx ${tz(f.kv(n2), 2)}$`, merke: `Bei ${N(n2)} Stück: ${eur(f.kv(n2))} Material und Lohn je Stück` }),
      () => neu('zusatz', { wer: 'vertrieb', frage: `${N(n2)} ${mz} sind geplant. Ein Stammkunde will noch einen zusätzlich. Was kostet uns dieser eine ungefähr?`, soll: f.Ks(n2), tol: Math.max(1, extra + 0.6),
-        tipp: 'Sie fragt nach den Grenzkosten: Um wie viel steigen die Gesamtkosten durch einen Anhänger mehr?', weg: `$K'(x)=${poly([[3 * f.a, 'x^2'], [-2 * f.b, 'x'], [f.c, '']])}$, also $K'(${tz(n2)})\\approx ${tz(f.Ks(n2), 2)}$`, merke: `Bei ${N(n2)} Stück kostet ein zusätzlicher etwa ${eur(f.Ks(n2))}` })][s.wahl[2]]();
+        tipp: 'Sie fragt nach den Grenzkosten: Um wie viel steigen die Gesamtkosten durch einen Anhänger mehr?', weg: `$K'(x)=${poly([[3 * f.a, 'x^2'], [-2 * f.b, 'x'], [f.c, '']])}$, also $K'(${tz(n2)})\\approx ${tz(f.Ks(n2), 2)}$`, merke: `Bei ${N(n2)} Stück kostet ein zusätzlicher etwa ${eur(f.Ks(n2))}` })][['buch', 'einkauf', 'vertrieb'][s.wahl[1]] === T[0].wer ? (s.wahl[1] + 1) % 3 : s.wahl[1]]();
     /* die beiden Preisuntergrenzen */
     neu('kurz', { wert: GROSS, wer: 'meister', frage: 'Wie tief darf der Preis fallen, bis er nicht einmal mehr Material und Lohn deckt? Nimm an, wir bauen die Stückzahl, bei der das am günstigsten ist.', soll: BM,
       tipp: 'Er sucht die kurzfristige Preisuntergrenze: den kleinsten Wert der variablen Stückkosten.',
@@ -90,11 +89,11 @@ const Preiskampf = (() => {
     neu('term', { zwei: true, wer: 'buch', einheit: '', frage: `Wenn ${miete ? 'die Miete steigt' : 'das Material teurer wird'}, stimmt unsere Kostenfunktion nicht mehr. Genau eine Zahl darin ändert sich. Wie lautet sie jetzt?`, soll: miete ? g.d : g.c, tol: 0.5,
       tipp: 'Fällt die Erhöhung auch an, wenn nichts gebaut wird, oder nur für jeden gebauten Anhänger?',
       weg: miete ? `Die Miete fällt auch bei Stillstand an, sie gehört zum festen Teil: $${tz(f.d)}+${tz(dl)}=${tz(g.d)}$.` : `Das Material kostet je Anhänger ${eur(dl)} mehr, bei $x$ Stück also $${tz(dl)}x$. Damit ändert sich die Zahl vor $x$: $${tz(f.c)}+${tz(dl)}=${tz(g.c)}$.`, merke: `Neue Zahl in $K(x)$: ${zahl(miete ? g.d : g.c)}` });
-    [() => neu('gesamt2', { zwei: true, wer: 'chefin', frage: `Was kosten uns ${N(n3)} ${mz} ab jetzt insgesamt?`, soll: g.K(n3), tipp: 'Sie fragt nach den Gesamtkosten mit der neuen Kostenfunktion.',
-        weg: `$K(${tz(n3)})=${setze(g, n3)}+${tz(g.d)}=${tz(g.K(n3), 2)}$`, merke: `${N(n3)} Stück kosten jetzt ${eur(g.K(n3))}` }),
-     () => miete ? neu('anteil', { zwei: true, wer: 'vertrieb', frage: `Wenn wir ${N(n3)} ${mz} bauen: Um wie viel verteuert die Miete jeden einzelnen?`, soll: dl / n3, tol: 0.6, tipp: 'Verteile die Erhöhung auf alle gebauten Anhänger.',
+    neu('gesamt2', { zwei: true, wer: 'chefin', frage: `Was kosten uns ${N(n3)} ${mz} ab jetzt insgesamt?`, soll: g.K(n3), tipp: 'Sie fragt nach den Gesamtkosten mit der neuen Kostenfunktion.',
+        weg: `$K(${tz(n3)})=${setze(g, n3)}+${tz(g.d)}=${tz(g.K(n3), 2)}$`, merke: `${N(n3)} Stück kosten jetzt ${eur(g.K(n3))}` });
+    miete ? neu('anteil', { zwei: true, wer: 'vertrieb', frage: `Wenn wir ${N(n3)} ${mz} bauen: Um wie viel verteuert die Miete jeden einzelnen?`, soll: dl / n3, tol: 0.6, tipp: 'Verteile die Erhöhung auf alle gebauten Anhänger.',
         weg: `$\\frac{${tz(dl)}}{${tz(n3)}}\\approx ${tz(dl / n3, 2)}$`, merke: `Bei ${N(n3)} Stück: ${eur(dl / n3)} mehr Miete je Stück` })
-      : neu('mehr', { zwei: true, wer: 'chefin', frage: `Bei ${N(n3)} ${mzD} im Quartal: Wie viel mehr als bisher zahlen wir dann insgesamt?`, soll: dl * n3, tipp: 'Die Erhöhung fällt bei jedem Anhänger an.', weg: `$${tz(dl)}\\cdot ${tz(n3)}=${tz(dl * n3)}$`, merke: `Bei ${N(n3)} Stück: ${eur(dl * n3)} Mehrkosten im Quartal` })][s.wahl[3]]();
+      : neu('mehr', { zwei: true, wer: 'vertrieb', frage: `Und wie viel mehr als bisher zahlen wir bei ${N(n3)} ${mzD} im Quartal?`, soll: dl * n3, tipp: 'Die Erhöhung fällt bei jedem Anhänger an.', weg: `$${tz(dl)}\\cdot ${tz(n3)}=${tz(dl * n3)}$`, merke: `Bei ${N(n3)} Stück: ${eur(dl * n3)} Mehrkosten im Quartal` });
     neu('kurz2', { zwei: true, wert: GROSS, wer: 'meister', frage: 'Und meine Grenze vom letzten Mal? Ab welchem Preis lohnt es sich jetzt, wenigstens für ein Quartal weiterzubauen?', soll: g.BM,
       tipp: miete ? 'Er meint wieder die kurzfristige Preisuntergrenze. Überlege, ob die Miete zu den variablen Kosten gehört.' : 'Er meint wieder die kurzfristige Preisuntergrenze. Überlege, ob das Material zu den variablen Kosten gehört.',
       weg: miete ? `Die Miete fällt auch bei Stillstand an. $k_v(x)=${kvTex(f)}$ ändert sich nicht, also bleibt es bei ${eur(BM)}.` : `Das Material gehört zu den variablen Kosten: $k_v(x)=${kvTex(g)}$. Jeder Wert steigt um ${eur(dl)}, auch der kleinste: $${tz(BM)}+${tz(dl)}=${tz(g.BM, 2)}$.`,

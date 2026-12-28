@@ -5,10 +5,10 @@ const { Kern, P } = lade(import.meta.url, '../../deadstock-gemeinsam/ware.js'), 
 const gleich = (x, y) => Math.abs(x - y) < 1e-6, ganz = x => Math.abs(x - Math.round(x)) < 1e-6;
 
 /* die beiden Beispielpartien aus dem Bauplan */
-const B1 = P.baue({ key: 'wavepro', aktion: 'rechnung', gruppen: 'zwei', deckel: 'verletzt', V: 120, N: 1500, M: 2000, O: 2500, p: 40, q: 65, v: 0, v2: 0, r: 30, k: 10, w: 0, a: 20, b: 10, D: 16, wahl: [0, 0, 0, 0, 0] }), B1b = { ...B1, wahl: [1, 1, 1, 1, 1] };
-const B2 = P.baue({ key: 'wavepro', aktion: 'karte', gruppen: 'drei', deckel: 'eingehalten', V: 120, N: 1200, M: 2000, O: 2000, p: 55, q: 35, v: 15, v2: 20, r: 30, k: 10, w: 5, a: 30, b: 20, D: 18, wahl: [0, 0, 0, 0, 0] });
+const B1 = P.baue({ key: 'wavepro', aktion: 'rechnung', gruppen: 'zwei', deckel: 'verletzt', V: 120, N: 1500, M: 2000, O: 2500, p: 40, q: 65, v: 0, v2: 0, r: 30, k: 10, w: 0, a: 20, b: 10, D: 16, wahl: [0, 0, 0, 0] }), B1b = { ...B1, wahl: [1, 1, 1, 1] };
+const B2 = P.baue({ key: 'wavepro', aktion: 'karte', gruppen: 'drei', deckel: 'eingehalten', V: 120, N: 1200, M: 2000, O: 2000, p: 55, q: 35, v: 15, v2: 20, r: 30, k: 10, w: 5, a: 30, b: 20, D: 18, wahl: [0, 0, 0, 0] });
 const soll = (s, L, wo) => { const F = P.fragen(s).map(f => f.soll); ok(F.length === L.length && F.every((x, i) => L[i] == null || gleich(x, L[i])), `${wo}: ${F}`); };
-soll(B1, [1300, 180, 10, 32400, 400, 85, 2760, 34, 20], 'Beispiel 1'); soll(B1b, [700, 180, 10, 1230, 400, 85, 1540, 37, 20], 'Beispiel 1, zweite Fassungen'); soll(B2, [700, 198, 10, 29160, 360, 81, 1920, 34, 20], 'Beispiel 2');
+soll(B1, [1300, 180, 10, 32400, 400, 85, 20, 34], 'Beispiel 1'); soll(B1b, [700, 180, 10, 1230, 400, 85, 20, 37], 'Beispiel 1, zweite Fassungen'); soll(B2, [700, 198, 10, 29160, 360, 81, 20, 34], 'Beispiel 2');
 ok(B1.S === 460 && B1.rat === 360 && gleich(B1.neu.quote, 23) && gleich(B1.soll, 30) && B1.ohne === 575, 'Beispiel 1, Entscheidungen'); ok(B2.S === 320 && B2.rat === 405 && gleich(B2.alt.quote, 20.25) && gleich(B2.soll, 45) && B2.ohne === 320, 'Beispiel 2, Entscheidungen');
 
 for (const m of P.SNEAKER.filter(v => !nur || v.key === nur)) for (const l of Kern.alleFaelle(P.FAELLE)) {
@@ -25,7 +25,7 @@ for (const m of P.SNEAKER.filter(v => !nur || v.key === nur)) for (const l of Ke
     let x = 0; while (x < 1000 - 10 * v2 && ((x + 1) * r + (1000 - x - 1 - 10 * v2) * k + 10 * v2 * w) <= 1000 * D + 1e-6) x++; ok(gleich(x / 10, s.soll), `${wo} Anteil ${s.soll}, durchprobiert ${x / 10}`); ok(P.monat(s, s.soll).zur === s.deckelZahl, wo + ' Deckel genau');
     /* Fragen, in beiden Fassungen */
     for (const S2 of [s, { ...s, wahl: s.wahl.map(y => 1 - y) }]) {
-      const F = P.fragen(S2); ok(F.length === 9 && F.filter(f => f.wert === Kern.GROSS).length === 3, wo + ' Fragen');
+      const F = P.fragen(S2); ok(F.length === 8 && F.every((f, j) => !!f.zwei === j > 3) && F.filter(f => f.wert === Kern.GROSS).length === 3, wo + ' Fragen');
       F.forEach((f, j) => {
         ids[f.id] = (ids[f.id] || 0) + 1; ok(P.LEUTE[f.wer], wo + ' Person'); if (j && j !== 4) { ok(F[j - 1].wer !== f.wer, wo + ' zweimal dieselbe Person'); ok(f.wert === Kern.KLEIN || F[j - 1].wert === Kern.KLEIN, wo + ' zwei große hintereinander'); }
         ok(isFinite(f.soll) && Kern.stimmt(f, f.soll) && Kern.stimmt(f, f.id === 'genau' || f.id === 'mindestens' ? Math.round(f.soll) : f.soll), `${wo} ${f.id} ${f.soll}`); if (f.id !== 'genau' && f.id !== 'mindestens') ok(Number.isInteger(f.soll) && f.soll > 0, wo + ' ganz ' + f.id);

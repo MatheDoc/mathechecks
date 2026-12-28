@@ -37,11 +37,12 @@ const Abendshow = (() => {
       const kosten = z.einer(m.kosten), gut = z.einer(m.gut), mu = v.mu;
       const a = Math.ceil(mu) - z.aus(...m.rand), b = Math.floor(mu) + z.aus(...m.rand), Pab = v.zwischen(a, b);
       if (a < 1 || Pab < 0.35 || Pab > 0.85 || v.genau(a) < D || v.genau(b) < D) continue;
-      const k0 = Math.round(mu) + z.aus(-2, 2), erste = z.aus(...m.erste), voll = lager + z.aus(3, 8), stueck = z.aus(2, 5);
-      if (k0 < 1 || v.genau(k0) < 0.02 || voll === k1) continue;
+      const dk = z.aus(-2, 2), erste = z.aus(...m.erste), voll = lager + z.aus(3, 8), stueck = z.aus(2, 5);
+      if (voll === k1) continue;
       /* Samstag */
       const n2 = ereignis === 'gaeste' ? n + z.einer([12, 18, 24]) : n, hit2 = m.hit + (ereignis === 'feld' ? 1 : 0), v2 = verteilung(n2, hit2 / 12), k2 = v2.kleinste(level), Pk = v2.bis(k1);
       if (knapp(v2, k2) || Pk < 0.3 || Pk > level - 0.03 || v2.genau(k1) < D || Math.abs(Pk - (1 - Pk)) < D) continue;
+      const k0 = Math.round(v2.mu) + dk; if (k0 < 1 || v2.genau(k0) < 0.02) continue;
       const g = Math.round(v2.mu) + z.aus(-2, 3), P = v2.ab(g), f = fair(P), S = spielraum(f);
       if (P < 0.3 || P > 0.75 || Math.abs(f - EINSATZ) < 2 * S) continue;
       const alt = fair(v.ab(g)), mehr = fair(v2.ab(g + 1));
@@ -84,13 +85,6 @@ const Abendshow = (() => {
         tipp: 'Vergleiche die Kosten je Stück und nimm den Unterschied mal die Anzahl.', weg: `$${stueck}\\cdot(${gut}-${kosten})=${tz(stueck * (gut - kosten))}$`, merke: `Fehlen ${stueck} ${mz}, kostet das ${eur(stueck * (gut - kosten))} mehr` }),
      () => neu({ id: 'wert', ...EUR, wer: 'kasse', frage: `Wie viel Geld geht an so einem Abend im Schnitt in Form von ${mz} über die Bühne?`, soll: v.mu * kosten, bekannt: [{ wert: n * kosten, name: 'der Betrag, wenn jeder Dreh gewinnt', e: '€' }, { wert: v.mu * gut, name: 'der Betrag, wenn alle einen Gutschein bekommen', e: '€' }],
         tipp: `Bestimme zuerst, wie viele ${mz} im Schnitt weggehen.`, weg: `$\\mu=${n}\\cdot ${pt(hit)}=${tz(v.mu)}$, also $${tz(v.mu)}\\cdot ${kosten}=${tz(v.mu * kosten)}$`, merke: `Im Schnitt gehen ${mz} für ${eur(v.mu * kosten)} weg` })][s.wahl[1]]();
-    const qe = Math.pow(q, erste);
-    [() => neu({ id: 'genau', wer: 'kasse', frage: `Voriges Jahr gingen bei ${n} Drehs genau ${st(k0)} weg. Wie wahrscheinlich ist es, dass es heute wieder genau ${zahl(k0)} sind?`, soll: 100 * v.genau(k0), bekannt: les(v, k0),
-        tipp: 'Sie fragt nach einer Einzelwahrscheinlichkeit, also nach der Bernoulli-Formel.', weg: `$P(X=${k0})=${bern(n, hit, k0)}\\approx ${tz(100 * v.genau(k0), 1)}\\,\\%$`, merke: `Genau ${st(k0)}: ${pct(v.genau(k0))}` }),
-     () => neu({ id: 'keiner', wer: 'mod', frage: `Ein lahmer Start wäre schlimm. Wie wahrscheinlich gewinnt von den ersten ${erste} Gästen niemand?`, soll: 100 * qe, bekannt: [w(1 - qe, 'mindestens einen Gewinn'), w(q, 'eine Niete bei einem einzelnen Dreh')],
-        tipp: `Gesucht ist die Wahrscheinlichkeit für ${erste} Nieten hintereinander.`, weg: `$\\left(${pt(12 - hit)}\\right)^{${erste}}\\approx ${tz(100 * qe, 1)}\\,\\%$`, merke: `Kein Gewinn bei den ersten ${erste} Gästen: ${pct(qe)}` }),
-     () => neu({ id: 'einmal', wer: 'mod', frage: `Ich brauche früh einen Gewinn, damit Stimmung aufkommt. Wie wahrscheinlich gewinnt von den ersten ${erste} Gästen wenigstens einer?`, soll: 100 * (1 - qe), bekannt: [w(qe, 'gar keinen Gewinn'), w(hit / 12, 'einen Gewinn bei einem einzelnen Dreh')],
-        tipp: 'Denk an das Gegenereignis: Niemand gewinnt.', weg: `$1-\\left(${pt(12 - hit)}\\right)^{${erste}}\\approx ${tz(100 * (1 - qe), 1)}\\,\\%$`, merke: `Mindestens ein Gewinn bei den ersten ${erste} Gästen: ${pct(1 - qe)}` })][s.wahl[2]]();
     const aus = id => s.ausfall.frage === id ? s.ausfall.bild : '', pz = P => `${tz(100 * P, 1)}\\,\\%`, au = aus('ansage');
     neu({ id: 'ansage', ausfall: au, tol: au ? 0.85 : 0.6, wert: GROSS, wer: 'mod', frage: `Ich will ansagen: „Heute gehen ${a} bis ${b} ${mz} weg!“ Mit welcher Wahrscheinlichkeit behalte ich recht?`, soll: 100 * v.zwischen(a, b),
       bekannt: [w(v.zwischen(a + 1, b - 1), `mehr als ${a} und weniger als ${b} ${mz}`), w(v.zwischen(a + 1, b), `mehr als ${a} und höchstens ${b} ${mz}`), w(v.zwischen(a, b - 1), `mindestens ${a} und weniger als ${b} ${mz}`), w(v.bis(b), `höchstens ${st(b)}`), w(v.ab(a), `mindestens ${st(a)}`), w(1 - v.zwischen(a, b), 'eine falsche Ansage')],
@@ -103,6 +97,14 @@ const Abendshow = (() => {
         tipp: 'Vergleiche die beiden Erwartungswerte.', weg: `$${n2}\\cdot ${pt(hit2)}-${n}\\cdot ${pt(hit)}=${tz(v2.mu)}-${tz(v.mu)}=${tz(v2.mu - v.mu)}$`, merke: `Im Schnitt heute ${st(v2.mu)}, ${zahl(v2.mu - v.mu)} mehr als gestern` }),
      () => neu({ id: 'mittel2', zwei: true, ...STK, wer: 'kellner', frage: `Ich überreiche wieder die gewonnenen ${mz}. Mit wie vielen muss ich heute im Schnitt rechnen?`, soll: v2.mu, bekannt: mittel.concat({ wert: n2, name: 'die Zahl der Drehs heute', e: 'Stück' }),
         tipp: 'Sie fragt nach dem neuen Erwartungswert.', weg: `$\\mu=${n2}\\cdot ${pt(hit2)}=${tz(v2.mu)}$`, merke: `Im Schnitt gehen heute ${st(v2.mu)} weg` })][s.wahl[3]]();
+    /* leicht, mit den neuen Zahlen */
+    const q2 = 1 - hit2 / 12, qe = Math.pow(q2, erste);
+    [() => neu({ id: 'genau', zwei: true, wer: 'wirt', frage: `Voriges Jahr gingen am Samstag bei ${n2} Drehs genau ${st(k0)} weg. Wie wahrscheinlich ist es, dass es heute wieder genau ${zahl(k0)} sind?`, soll: 100 * v2.genau(k0), bekannt: les(v2, k0),
+        tipp: 'Er fragt nach einer Einzelwahrscheinlichkeit, also nach der Bernoulli-Formel.', weg: `$P(X=${k0})=${bern(n2, hit2, k0)}\\approx ${tz(100 * v2.genau(k0), 1)}\\,\\%$`, merke: `Genau ${st(k0)}: ${pct(v2.genau(k0))}` }),
+     () => neu({ id: 'keiner', zwei: true, wer: 'mod', frage: `Ein lahmer Start wäre schlimm. Wie wahrscheinlich gewinnt heute von den ersten ${erste} Gästen niemand?`, soll: 100 * qe, bekannt: [w(1 - qe, 'mindestens einen Gewinn'), w(q2, 'eine Niete bei einem einzelnen Dreh')],
+        tipp: `Gesucht ist die Wahrscheinlichkeit für ${erste} Nieten hintereinander.`, weg: `$\\left(${pt(12 - hit2)}\\right)^{${erste}}\\approx ${tz(100 * qe, 1)}\\,\\%$`, merke: `Kein Gewinn bei den ersten ${erste} Gästen: ${pct(qe)}` }),
+     () => neu({ id: 'einmal', zwei: true, wer: 'mod', frage: `Ich brauche früh einen Gewinn, damit Stimmung aufkommt. Wie wahrscheinlich gewinnt heute von den ersten ${erste} Gästen wenigstens einer?`, soll: 100 * (1 - qe), bekannt: [w(qe, 'gar keinen Gewinn'), w(hit2 / 12, 'einen Gewinn bei einem einzelnen Dreh')],
+        tipp: 'Denk an das Gegenereignis: Niemand gewinnt.', weg: `$1-\\left(${pt(12 - hit2)}\\right)^{${erste}}\\approx ${tz(100 * (1 - qe), 1)}\\,\\%$`, merke: `Mindestens ein Gewinn bei den ersten ${erste} Gästen: ${pct(1 - qe)}` })][s.wahl[2]]();
     const alt = les(v, k1, ' am Freitag');
     [() => neu({ id: 'sicher2', zwei: true, wer: 'kasse', frage: `Es liegen ${st(k1)} bereit. Wie sicher reichen sie heute?`, soll: 100 * v2.bis(k1), bekannt: les(v2, k1).concat(alt),
         tipp: `Sie reichen, wenn höchstens ${st(k1)} gewonnen werden. Achte darauf, was sich geändert hat.`, weg: `$P(X\\le ${k1})\\approx ${tz(100 * v2.bis(k1), 1)}\\,\\%$ mit $n=${n2}$ und $p=${pt(hit2)}$`, merke: `${st(k1)} reichen heute mit ${pct(v2.bis(k1))}` }),

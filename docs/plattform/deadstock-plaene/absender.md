@@ -4,6 +4,8 @@ Plan für das Kapitel `absender`. Die Beispielpartie hat der Autor am 2026-12-26
 
 Rahmen: `../deadstock-kapitelplan.md`, `../spiele-kapitelmuster.md`. Vorbild für Code und Wertung: `planspiele/deadstock-1/scanner/`.
 
+**Seit 2026-12-29 acht Fragen (4 + 4):** Porto und behaltene Paare (unten Frage 6) sind entfallen, die Frage der Shop-Managerin (unten 8) steht an ihrer Stelle vor den Schwestern. Höchstens 750 Punkte. Es gilt die README des Kapitels.
+
 ## Worum es geht
 
 - **Checks:** MZE 03 (Pfade addieren) und MZE 05 (Baum zu einem Text aufstellen und auswerten, manche Pfade enden früher).

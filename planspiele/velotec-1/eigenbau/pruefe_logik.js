@@ -19,7 +19,7 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     ok(Math.abs(tb - s.tBest) < 1e-9, `${wo} bester Ausbau ${s.tBest} statt ${tb}`); ok(l.umbau === 'lohnt' ? tb > s.b && best > 0 : tb === s.b && (l.umbau === 'zuteuer' ? best === 0 : best === s.B), wo + ' Aussage');
     ok(P.werteUmbau(s, 0).G === P.werteUmbau(s, s.b).G && s.tBest <= s.tMax && s.P > s.aFest, wo + ' Rahmen');
     /* Fragen */
-    const F = P.fragen(s); ok(F.length === 9 && F.filter(q => q.wert === Kern.GROSS).length === 3 && F.filter(q => q.zwei).length === 4, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 3 && F.every((q, i) => q.zwei === i > 3) && F.every((q, i) => !i || i === 4 || F[i - 1].wer !== q.wer), wo + ' Fragen');
     for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; ok(isFinite(q.soll) && Kern.stimmt(q, q.soll) && Kern.stimmt(q, Math.round(q.soll * 100) / 100), wo + ' ' + q.id + ' ' + q.soll); if (q.einheit === 'Stück') ok(Number.isInteger(q.soll), wo + ' ganze ' + q.id);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id)); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
     [P.fertiger, P.jahr, P.angebot].forEach(f => textOk(f(s)[1], wo)); textOk([P.KaTex(s), P.KtTex(s)], wo + ' Terme');

@@ -27,7 +27,7 @@
 'use strict';
 (() => {
   const K = Kapitel, P = Sendung, { NB, zahl, ganz, GROSS } = Kern, { pct, verteilung } = Binomial, { PREISE, MAX, proz } = P, { set, fit, anteil: teil } = K, W = BudeWerkzeug, { saeulen, bereich } = W, { preisbild, buehnenrad, winkel, stelle, stempel, festzelt, FESTLEUTE } = BudeBilder;
-  const F = { ...K.farben(), blau: '#4da3ff', papier: '#f7efdc', tinte: '#2a2015' }, stk = k => P.stueck(K.S.s, k), live = () => K.ab(5), gewinne = k => `${zahl(k)} ${k === 1 ? 'Gewinn' : 'Gewinne'}`;
+  const F = { ...K.farben(), blau: '#4da3ff', papier: '#f7efdc', tinte: '#2a2015' }, stk = k => P.stueck(K.S.s, k), live = () => K.ab(4), gewinne = k => `${zahl(k)} ${k === 1 ? 'Gewinn' : 'Gewinne'}`;
 
   /* ================= Links Lage, rechts Bild und Rechner ================= */
   const feldwort = h => ['', 'Eines', 'Zwei', '', '', 'Fünf'][h];
@@ -42,7 +42,7 @@
       <div class="panel">${K.notizblock(notiz)}</div>`;
   }
   /* Vor der ersten Frage jedes Teils steht rechts das Rad, danach die Verteilung: So lässt sich der Durchschnitt nicht am höchsten Balken ablesen. */
-  const zeigtRad = () => live() ? !K.geloest(5) : !K.geloest(0);
+  const zeigtRad = () => live() ? !K.geloest(4) : !K.geloest(0);
   function rechts(s) {
     const z = live(), was = z ? 'Gewinne' : s.preis.mz;
     return `<div class="panel"><h3>${zeigtRad() ? 'Das Bühnenrad' : z ? 'Wie oft wird live gewonnen?' : `Wie viele ${was} gehen weg?`}</h3><canvas id="bild" class="bild" style="height:196px;margin-top:8px"></canvas>
@@ -60,7 +60,7 @@
     for (let i = b.lo; i <= b.hi; i++) A.saeule(i, V.genau(i), i === k ? F.akzent : F.blau);
     if (k != null && k >= b.lo && k <= b.hi) { x.font = '600 13px system-ui'; x.fillStyle = F.akzent; x.textAlign = 'right'; x.fillText(`genau ${z ? gewinne(k) : stk(k)}: ${pct(V.genau(k))}`, B - 10, 20); }
   }
-  const meldung = (was, s) => was === 5 ? ['regie', `Ich habe über dein Rad in der Zeitung gelesen. Nächsten Samstag senden wir live aus deinem Zelt! Geplant sind ${s.n0} Drehs, und mindestens ${s.g}-mal muss jemand gewinnen. Sonst schalten die Leute um.`] : null;
+  const meldung = (was, s) => was === 4 ? ['regie', `Ich habe über dein Rad in der Zeitung gelesen. Nächsten Samstag senden wir live aus deinem Zelt! Geplant sind ${s.n0} Drehs, und mindestens ${s.g}-mal muss jemand gewinnen. Sonst schalten die Leute um.`] : null;
 
   /* ================= Läufe: rechts läuft der Tag in der bekannten Verteilung mit ================= */
   /* Die Säule zum Stand h wandert. Am Ende (aus) färbt gut(k) grün oder rot, gestrichelt die Grenzen. */
@@ -132,7 +132,7 @@
   };
 
   K.starte({
-    spiel: SPIEL.kapitel('sendung'), logik: P, auswahl: PREISE, ablauf: [0, 1, 2, 3, 4, spanne, 5, 6, 7, sendezeit],
+    spiel: SPIEL.kapitel('sendung'), logik: P, auswahl: PREISE, ablauf: [0, 1, 2, 3, spanne, 4, 5, 6, 7, sendezeit],
     texte: {
       teil: () => live() ? 'Oktoberfest, live' : 'Oktoberfest, Sonntag',
       start: { titel: 'Was ist der Hauptpreis?', text: 'Deine Abendshow war ein Erfolg, jetzt steht dein Rad den ganzen Tag im großen Zelt. Das hat sich bis zur Zeitung herumgesprochen, und das Fernsehen liest mit. Beide wollen feste Zusagen von dir. Such dir den Hauptpreis aus.' },

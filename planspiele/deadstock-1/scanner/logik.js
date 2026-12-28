@@ -44,7 +44,7 @@ const Scanner = (() => {
       const zwei = fH * s * s / (fH * s * s + (1 - fH) * a * a), eins = fH * s / (fH * s + (1 - fH) * a); if (zwei - eins < .06 || zwei > .97 || Math.abs(zwei - s) < .02 || Math.abs(zwei - s * s) < .02) continue;
       /* wer nach seinen Fehlalarmen fragt: die Quelle, deren Ware noch nicht dran war */
       const H = trueb ? 0 : 2, q = Q[H], fe = (1 - q.f) * a, tr = q.f * q.s, pH = fe / (fe + tr); if (Math.abs(pH - tr / (fe + tr)) < .03 || Math.abs(pH - a) < .02 || Math.abs(pH - (1 - q.f)) < .02 || pH < .08) continue;
-      return { paar, quelle, scanner, seed, V, N, s, a, f, L, pE, pS, grenze, rat, von: QUELLEN[trueb ? 2 : 0].von, M, sR, Q, X, an, je, schaden, soll, pR, zwei, eins, H, pH, wahl: [z.aus(0, 1), z.aus(0, 1), z.aus(0, 1), z.aus(0, 1), z.aus(0, 1), z.aus(0, 1)] };
+      return { paar, quelle, scanner, seed, V, N, s, a, f, L, pE, pS, grenze, rat, von: QUELLEN[trueb ? 2 : 0].von, M, sR, Q, X, an, je, schaden, soll, pR, zwei, eins, H, pH, wahl: [z.aus(0, 1), z.aus(0, 1), z.aus(0, 1), z.aus(0, 1), z.aus(0, 1)] };
     }
     throw new Error('Kein Zahlensatz: ' + [key, quelle, scanner, seed]);
   }
@@ -93,21 +93,15 @@ const Scanner = (() => {
     z2({ id: 'zweimal', ...PROZ, wert: GROSS, wer: 'vertreter', frage: `Lasst alles, was piept, noch einmal durch den neuen Scanner laufen! Er prüft unabhängig vom ersten Mal. Ein Paar vom Hafenkontor piept zweimal: Wie wahrscheinlich ist es gefälscht?`, soll: P * s.zwei,
       bekannt: anteile.slice(1).concat(w(s.eins, 'die Wahrscheinlichkeit nach nur einem Alarm'), w(e * e, 'der Anteil der Fälschungen, bei denen es zweimal piept'), w(e1, 'der Anteil der gefälschten Paare mit zwei Alarmen an allen Paaren'), w(1 - s.zwei, 'die Wahrscheinlichkeit, dass das Paar echt ist'), w(hafen.f, 'der Anteil der Fälschungen beim Hafenkontor')),
       tipp: 'Der Baum bekommt eine dritte Stufe. Nur die beiden Pfade mit zwei Alarmen zählen.', weg: `Gefälscht, zweimal Alarm: $${dz(hafen.f)}\\cdot ${dz(e)}^2=${dz(e1)}$. Echt, zweimal Alarm: $${dz(1 - hafen.f)}\\cdot ${dz(a)}^2=${dz(g1)}$. Zusammen $${dz(e1 + g1)}$. Gesucht: $${bruch(e1, e1 + g1)}\\approx ${dz(s.zwei, 4)}$, also ${pz(s.zwei, 1)}`, merke: `Hafenkontor, zweimal Alarm: mit ${pz(s.zwei, 1)} gefälscht` });
-    /* 6: leicht. Fragt gleich Nord nach seinen Fehlalarmen, kommt danach das Hafenkontor zu Wort, deshalb hier immer die Anwältin. */
-    const hafenHier = s.H === 2 && wahl[4];
-    hafenHier ? z2({ id: 'hafenfalsch', wer: 'hafen', frage: `Mir ist das sehr unangenehm. Wie viele Fälschungen steckten in unserer Ware, bevor ihr sie gescannt habt?`, soll: hafen.falsch, bekannt: quellen,
-        tipp: 'Sie meint alle Fälschungen, auch die vom Scanner erkannten. Bestimme zuerst, wie viele Paare vom Hafenkontor kamen.', weg: `Vom Hafenkontor kamen $${tz(M)}\\cdot ${dz(hafen.anteil)}=${tz(hafen.n)}$ Paare, davon gefälscht $${tz(hafen.n)}\\cdot ${dz(hafen.f)}=${tz(hafen.falsch)}$.`, merke: `Das Hafenkontor lieferte ${faelsch(hafen.falsch)} an` })
-      : z2({ id: 'ricofalsch', wer: 'anwalt', frage: `Rico behauptet, er habe euch kaum Fälschungen geliefert. Wie viele steckten in seiner Ware, bevor ihr sie gescannt habt?`, soll: rico.falsch, bekannt: quellen,
-        tipp: 'Sie meint alle Fälschungen, auch die vom Scanner erkannten. Bestimme zuerst, wie viele Paare von Rico kamen.', weg: `Von Rico kamen $${tz(M)}\\cdot ${dz(rico.anteil)}=${tz(rico.n)}$ Paare, davon gefälscht $${tz(rico.n)}\\cdot ${dz(rico.f)}=${tz(rico.falsch)}$.`, merke: `Rico lieferte ${faelsch(rico.falsch)} an` });
+    /* 6: leicht, führt an die Entscheidung heran. Fragt danach Nord nach seinen Fehlalarmen, spricht hier das Hafenkontor. */
+    const k = s.H === 0 || wahl[4] ? 1 : 0, u = Q[k];
+    z2({ id: 'durch', wer: k ? 'hafen' : 'nord', frage: k ? `Ihr hattet doch einen Scanner! Wie viele Fälschungen von uns sind denn überhaupt bis ins Kaufhaus gekommen?` : `Zwanzig Jahre Partnerschaft! Wie viele Fälschungen von uns sind denn überhaupt bis ins Kaufhaus gekommen?`, soll: u.durch, bekannt: quellen,
+      tipp: 'Ins Kaufhaus kamen nur Paare ohne Piepen. Gesucht sind die Fälschungen, die der Scanner übersehen hat.', weg: `Gefälscht waren $${tz(M)}\\cdot ${dz(u.anteil)}\\cdot ${dz(u.f)}=${tz(u.falsch)}$ Paare. Übersehen werden ${pz(1 - u.s)}: $${tz(u.falsch)}\\cdot ${dz(1 - u.s)}=${tz(u.durch)}$.`, merke: `${faelsch(u.durch)} ${u.von} ${u.durch === 1 ? 'kam' : 'kamen'} ins Kaufhaus` });
     /* 7: groß, bedingt für eine andere Quelle */
     const q = Q[s.H], fe = (1 - q.f) * a, tr = q.f * q.s;
     z2({ id: 'fehlalarm', ...PROZ, wert: GROSS, wer: s.H ? 'rico' : 'nord', frage: s.H ? `Bei meiner Ware piept ${s.scanner === 'schwach' ? 'eure alte Kiste' : 'euer Gerät'} doch dauernd falsch! Wie viel Prozent meiner Paare mit Alarm waren in Wahrheit echt?` : `Bei unserer guten Ware kann euer Gerät ja nur falsch piepen! Wie viel Prozent unserer Paare mit Alarm waren denn wirklich echt?`, soll: P * s.pH,
       bekannt: [w(a, 'der Anteil der echten Paare, bei denen es piept'), w(1 - q.f, 'der Anteil der echten Paare an dieser Ware'), w(q.f, 'der Anteil der Fälschungen an dieser Ware'), w(q.s, 'der Anteil der Fälschungen, die erkannt werden'), w(1 - q.s, 'der Anteil der Fälschungen, die übersehen werden'), w(fe, 'der Anteil der echten Paare mit Alarm an dieser ganzen Ware'), w(1 - s.pH, 'der Anteil der Fälschungen unter den Paaren mit Alarm'), w(fe + tr, 'der Anteil der Paare mit Alarm an dieser Ware'), w(s.pE, 'der Wert für die erste Lieferung')],
       tipp: `Gesucht ist $P_A(\\overline{F})$, nur für diese Quelle. Das Ganze sind ihre Paare mit Alarm.`, weg: `Echt mit Alarm: $${dz(1 - q.f)}\\cdot ${dz(a)}=${dz(fe)}$. Gefälscht mit Alarm: $${dz(q.f)}\\cdot ${dz(q.s)}=${dz(tr)}$. $P_A(\\overline{F})=${bruch(fe, fe + tr)}\\approx ${dz(s.pH, 4)}$, also ${pz(s.pH, 1)}`, merke: `${pz(s.pH, 1)} ${s.H ? 'von Ricos Paaren' : 'der Nord-Paare'} mit Alarm waren echt` });
-    /* 8: leicht, führt an die Entscheidung heran */
-    const k = s.H === 0 || (!hafenHier && wahl[5]) ? 1 : 0, u = Q[k];
-    z2({ id: 'durch', wer: k ? 'hafen' : 'nord', frage: k ? `Ihr hattet doch einen Scanner! Wie viele Fälschungen von uns sind denn überhaupt bis ins Kaufhaus gekommen?` : `Zwanzig Jahre Partnerschaft! Wie viele Fälschungen von uns sind denn überhaupt bis ins Kaufhaus gekommen?`, soll: u.durch, bekannt: quellen,
-      tipp: 'Ins Kaufhaus kamen nur Paare ohne Piepen. Gesucht sind die Fälschungen, die der Scanner übersehen hat.', weg: `Gefälscht waren $${tz(M)}\\cdot ${dz(u.anteil)}\\cdot ${dz(u.f)}=${tz(u.falsch)}$ Paare. Übersehen werden ${pz(1 - u.s)}: $${tz(u.falsch)}\\cdot ${dz(1 - u.s)}=${tz(u.durch)}$.`, merke: `${faelsch(u.durch)} ${u.von} ${u.durch === 1 ? 'kam' : 'kamen'} ins Kaufhaus` });
     return T;
   }
 

@@ -9,7 +9,7 @@ for (const m of P.PREISE) for (const l of Kern.alleFaelle(P.FAELLE)) for (let i 
   let x = 0; while (v.bis(s.lager + x * s.karton) < s.level) x++;
   ok(x === s.soll && P.werteBestellung(s, x).stufe === 'gut', wo + ' beste Bestellung'); ok((l.lage === 'B') === (x === 0), wo + ' Lage');
   if (x) ok(P.werteBestellung(s, x - 1).stufe === 'daneben', wo + ' zu wenig'); ok(P.werteBestellung(s, x + 1).stufe === 'brauchbar' && P.werteBestellung(s, x + 3).stufe === 'daneben', wo + ' zu viel');
-  const F = P.fragen(s); ok(F.length === 8 && F.reduce((a, q) => a + q.wert, 0) === 550, wo + ' Zahl der Fragen');
+  const F = P.fragen(s); ok(F.length === 8 && F.reduce((a, q) => a + q.wert, 0) === 550 && F.every((q, i) => !!q.zwei === i > 3), wo + ' Zahl der Fragen');
   /* Rechnerausfall: genau eine Frage, mit den auf 0,1 % gerundeten Säulen lösbar, auch auf ganze Prozent gerundet */
   const au = F.filter(q => q.ausfall), r1 = x => Math.round(1000 * x) / 10, art = au[0].id + '-' + au[0].ausfall; ok(au.length === 1, wo + ' Ausfall'); aus[art] = (aus[art] || 0) + 1;
   if (au[0].id === 'ansage') { let t = r1(v.bis(s.b)) - r1(v.bis(s.a - 1)); if (au[0].ausfall === 'einzeln') { t = 0; for (let k = s.a; k <= s.b; k++) t += r1(v.genau(k)); ok(s.b - s.a <= 5, wo + ' zu viele Säulen'); }

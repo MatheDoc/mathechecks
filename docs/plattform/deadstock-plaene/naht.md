@@ -6,6 +6,8 @@ Stand 2026-12-26. Der Autor hat die Beispielpartie im Chat bestätigt („Passt,
 
 **Idee:** Seit dem Ärger mit dem Kaufhaus geht jedes Paar ins Labor. Das ist sicher, aber teuer. Eine Liste verdächtiger Paare könnte Laborkosten sparen. Im Mittelpunkt steht die Vier-Felder-Tafel, im Scanner-Kapitel war es der Baum.
 
+**Seit 2026-12-29 acht Fragen (4 + 4):** Die Laborkosten für alle Paare (unten Frage 1) werden nicht mehr eigens gefragt, alle anderen rücken um eins vor. Höchstens 750 Punkte. Es gilt die README des Kapitels.
+
 ## Bezeichnungen
 
 F gefälscht, K krumme Naht, Ü Übergröße, S Ersatzsenkel fehlen.
