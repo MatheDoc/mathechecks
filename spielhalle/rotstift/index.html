@@ -11,12 +11,15 @@
 <script src="../../assets/js/spielstand.js"></script>
 <script src="../stoff.js"></script>
 <style>
+  /* Gut lesbare Druckschrift mit leichtem Handschriftcharakter. Rückfall nie auf cursive: auf Android ist das eine Schreibschrift. */
+  @font-face { font-family: "Shantell Sans"; font-weight: 500; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/shantell-sans@5.2.5/files/shantell-sans-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Shantell Sans"; font-weight: 700; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/shantell-sans@5.2.5/files/shantell-sans-latin-700-normal.woff2") format("woff2"); }
   :root {
     --tisch: #1a100a; --holz: #5a3819; --papier: #f7f2e4; --papier2: #ece5d0; --karo: rgba(60, 110, 190, .14);
     --schrift: #1d2233; --blass: #6a6f80; --tinte: #1b3fa8;
     --rot: #d92626; --rot-hell: #ff6a5c; --gruen: #15874a; --gruen-hell: #4fd08a;
     --creme: #f3e9d2; --leise: #b9a88c; --linie: rgba(243, 233, 210, .18);
-    --hand: "Segoe Print", "Bradley Hand", "Noteworthy", "Marker Felt", cursive;
+    --hand: "Shantell Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; margin: 0; }
@@ -31,7 +34,9 @@
   [hidden] { display: none !important; }
 
   /* ---------- Gerüst: eine Handybreite, auf großen Schirmen mittig ---------- */
-  #app { height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; }
+  /* Am Bildschirm verankert statt 100dvh: Mit eingeblendeter Adressleiste lag der Fuß auf dem Handy sonst unter dem Rand.
+     overflow: Der wegfliegende Zettel darf die Seite nicht verbreitern (Handybrowser zoomen sonst heraus). */
+  #app { position: fixed; inset: 0; overflow: hidden; padding: 0 max(0px, calc(50% - 240px)); display: flex; flex-direction: column; }
   #hud { display: flex; align-items: center; gap: 10px; padding: 10px 14px 6px; flex: none; }
   #hud .marke { font-family: var(--hand); font-weight: 700; font-size: 1.15rem; color: var(--rot-hell); transform: rotate(-3deg); }
   #pips { flex: 1; display: flex; gap: 4px; justify-content: center; }
@@ -42,6 +47,10 @@
   #punkte.puls { animation: puls .45s ease-out; }
   @keyframes puls { 40% { transform: scale(1.35); color: var(--gruen-hell); } }
   #serie { font-size: .8rem; color: var(--leise); min-width: 3.2em; text-align: right; }
+  @media (max-width: 420px) {
+    #hud { gap: 6px; } #hud .marke { font-size: 1rem; } #pips { gap: 2px; min-width: 0; }
+    #punkte { min-width: 0; } #serie { min-width: 0; font-size: .74rem; white-space: nowrap; } #serie:empty { display: none; }
+  }
   .rund { background: none; border: 1px solid var(--linie); border-radius: 999px; width: 32px; height: 32px; color: var(--leise); flex: none; padding: 0; }
   a.rund { display: inline-grid; place-items: center; text-decoration: none; font-size: .9rem; }
   a.neben { display: inline-flex; align-items: center; text-decoration: none; }
@@ -73,9 +82,9 @@
   .aufgabe { font-size: 1.06rem; margin: 10px 0 14px; }
   .antwortfeld { position: relative; display: inline-block; min-width: 150px; max-width: calc(100% + 8px); padding: 6px 12px 10px; margin: 0 -4px; }
   .antwortfeld .lbl { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blass); }
-  .tinte { font-family: var(--hand); color: var(--tinte); font-size: 1.22rem; line-height: 1.35; padding-right: 34px; }
+  .tinte { font-family: var(--hand); color: var(--tinte); font-weight: 700; font-size: 1.3rem; line-height: 1.35; padding-right: 34px; }
   .kringel, .haken { position: absolute; pointer-events: none; overflow: visible; }
-  .kringel { inset: 6px -2px -2px -4px; width: calc(100% + 6px); height: calc(100% - 4px); }
+  .kringel { inset: 17px -2px -4px -10px; width: calc(100% + 12px); height: calc(100% - 13px); }
   .haken { right: 0; top: 50%; width: 40px; height: 40px; margin-top: -18px; }
   .kringel path, .haken path { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   .kringel path { stroke: var(--rot); } .haken path { stroke: var(--gruen); stroke-width: 4.5; }
@@ -83,8 +92,9 @@
   .kringel, .haken { clip-path: inset(-12px 112% -12px -12px); }
   .an .kringel, .ab .haken { animation: zeichne .5s ease-out forwards; }
   @keyframes zeichne { to { clip-path: inset(-12px -12px -12px -12px); } }
+  .tinte mjx-container, .randnotiz mjx-container, .fall .rot mjx-container, .fall .gruen mjx-container { -webkit-text-stroke: .5px currentColor; }   /* Formeln so kräftig wie der Text */
   .randnotiz { margin-top: 10px; display: grid; gap: 6px; }
-  .randnotiz p { font-family: var(--hand); font-size: 1rem; line-height: 1.35; animation: schreib .35s ease-out; }
+  .randnotiz p { font-family: var(--hand); font-weight: 700; font-size: 1.12rem; line-height: 1.4; animation: schreib .35s ease-out; }
   .randnotiz .rot { color: var(--rot); } .randnotiz .gruen { color: var(--gruen); }
   .randnotiz small { display: block; font-family: system-ui, sans-serif; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
   @keyframes schreib { from { opacity: 0; transform: translateX(-8px); } }
@@ -111,12 +121,12 @@
   @keyframes hoch { from { transform: translateY(22px); opacity: 0; } }
   .opt {
     text-align: left; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--linie); background: rgba(20, 12, 8, .72);
-    display: flex; gap: 10px; align-items: baseline; color: var(--creme);
+    display: flex; gap: 10px; align-items: baseline; color: var(--creme); font-weight: 600; font-size: 1.05rem;
   }
   .opt .nr { color: var(--leise); font-weight: 700; font-size: .85rem; }
   .opt:not(:disabled):hover { border-color: var(--rot-hell); }
   .ergebnis { display: flex; align-items: center; gap: 12px; }
-  .ergebnis .text { flex: 1; font-weight: 700; }
+  .ergebnis .text { flex: 1; font-weight: 700; font-size: 1.1rem; }
   .ergebnis .text small { display: block; font-weight: 400; color: var(--leise); }
   .ergebnis .text.gut { color: var(--gruen-hell); } .ergebnis .text.schlecht { color: var(--rot-hell); } .ergebnis .text.halb { color: #e9b949; }
   .haupt { background: var(--creme); color: #24160c; border: 0; border-radius: 14px; padding: 13px 22px; font-weight: 800; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
@@ -167,14 +177,15 @@
   .balken .spur i { display: block; height: 100%; width: 0; border-radius: 7px; transition: width 1s cubic-bezier(.2, .8, .3, 1) .3s; }
   .balken.gut .spur i { background: var(--gruen); } .balken.schlecht .spur i { background: var(--rot); }
   .balken b { font-variant-numeric: tabular-nums; }
-  .abstand { margin-top: 10px; font-family: var(--hand); color: var(--rot); }
+  .abstand { margin-top: 10px; font-family: var(--hand); font-weight: 700; color: var(--rot); }
   .klein { font-size: .88rem; color: var(--blass); }
   .fall { border-top: 1.5px dashed rgba(29, 34, 51, .25); padding-top: 10px; margin-top: 10px; }
   .fall:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
   .fall .wo { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blass); }
-  .fall .tinte { font-size: 1.05rem; padding: 0; display: inline; }
+  .fall .tinte { font-size: 1.1rem; padding: 0; display: inline; }
   .fall .durch { text-decoration: line-through; text-decoration-color: var(--rot); text-decoration-thickness: 2px; }
-  .fall .rot { font-family: var(--hand); color: var(--rot); } .fall .gruen { font-family: var(--hand); color: var(--gruen); }
+  .fall .rot, .fall .gruen { font-family: var(--hand); font-weight: 700; }
+  .fall .rot { color: var(--rot); } .fall .gruen { color: var(--gruen); }
   .nachlegen { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
   .nachlegen li { display: flex; gap: 10px; align-items: baseline; }
   .nachlegen a { margin-left: auto; white-space: nowrap; font-weight: 700; }
