@@ -35,7 +35,7 @@ html.gast .start .nur-konto {
 .start__spalte {
     flex: 1;
     box-sizing: border-box;
-    width: min(100%, 808px);
+    width: min(100%, 848px);
     margin: 0 auto;
     padding: 28px 24px 40px;
 }
@@ -159,6 +159,7 @@ html.gast .start .nur-konto {
 
 .start-suche label {
     display: block;
+    text-align: center;
     margin-bottom: 10px;
     font-size: 1.35rem;
     font-weight: 700;
@@ -282,6 +283,7 @@ html.gast .start .nur-konto {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     margin-top: 18px;
 }
@@ -314,6 +316,10 @@ html.gast .start .nur-konto {
 
 .start-lage {
     margin-top: 28px;
+}
+
+.start-lage > :is(h2, p) {
+    text-align: center;
 }
 
 .start-lage h2 {

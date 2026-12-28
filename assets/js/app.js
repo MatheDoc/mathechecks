@@ -1,14 +1,14 @@
-import { initTrainingModule } from "./modules/training.js?v=20261228-gelb";
-import { initRecallModule } from "./modules/recall.js?v=20261228-gelb";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261228-gelb";
-import { initTestModule } from "./modules/test.js?v=20261228-gelb";
+import { initTrainingModule } from "./modules/training.js?v=20261228-leiste";
+import { initRecallModule } from "./modules/recall.js?v=20261228-leiste";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261228-leiste";
+import { initTestModule } from "./modules/test.js?v=20261228-leiste";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261228-gelb";
 import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261227-umbau";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261227-abschnitt2";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261228-leiste";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261227-umbau";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-umbau";
-import { initWarmupModule } from "./modules/warmup.js?v=20261228-gelb";
-import { initVideoModule } from "./modules/video.js?v=20261228-start";
+import { initWarmupModule } from "./modules/warmup.js?v=20261228-leiste";
+import { initVideoModule } from "./modules/video.js?v=20261228-leiste";
 import "./modules/ui/tool-panel.js?v=20261227-umbau"; // Werkzeugleiste aller Modulseiten
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";

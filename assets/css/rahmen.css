@@ -110,18 +110,33 @@ body[data-module-key="uebersicht"] .mod-content {
     outline-offset: -2px;
 }
 
+/* Oben links überall: Knopf zum Ein- und Ausklappen, daneben der Name als Link zur Startseite */
 .leiste__kopf {
-    display: grid;
-    gap: 6px;
+    display: flex;
+    align-items: center;
     flex: none;
+}
+
+.leiste__knopf {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: inherit;
+    font-size: 1.15rem;
+    cursor: pointer;
 }
 
 .marke {
     display: flex;
     align-items: center;
-    gap: 11px;
     min-height: 44px;
-    padding: 0 8px;
+    padding: 0 10px 0 4px;
     border-radius: var(--knopf-radius);
     color: inherit;
     font-size: 1.12rem;
@@ -130,16 +145,6 @@ body[data-module-key="uebersicht"] .mod-content {
     text-decoration: none;
 }
 
-.marke__logo {
-    flex: none;
-    width: 32px;
-    height: 32px;
-    background: currentColor;
-    -webkit-mask: var(--logo-mask-url) center / contain no-repeat;
-    mask: var(--logo-mask-url) center / contain no-repeat;
-}
-
-.leiste__knopf,
 .weg {
     display: flex;
     align-items: center;
@@ -352,7 +357,7 @@ html.leiste-schmal .leiste {
     padding-inline: 9px;
 }
 
-html.leiste-schmal :is(.marke__name, .check-wahl span) {
+html.leiste-schmal .check-wahl span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -360,17 +365,13 @@ html.leiste-schmal :is(.marke__name, .check-wahl span) {
     clip-path: inset(50%);
 }
 
+/* Zur Startseite geht es dann über die Wege bzw. im Modul über das Menü „…“ */
 html.leiste-schmal .marke {
-    justify-content: center;
-    padding: 0;
+    display: none;
 }
 
-html.leiste-schmal .leiste__knopf {
-    flex-direction: column;
+html.leiste-schmal .leiste__kopf {
     justify-content: center;
-    gap: 3px;
-    padding: 6px 0;
-    font-size: .78rem;
 }
 
 html.leiste-schmal .leiste__inhalt {
@@ -429,7 +430,7 @@ html.leiste-schmal .gebiete {
     visibility: visible;
 }
 
-/* Oben: Marke, Stufe, Menü, Checks; die Liste klappt darunter auf */
+/* Oben: links Knopf und Name, rechts Stufe bzw. Anmelden und Menü; der Inhalt kommt von links */
 html.leiste-oben .leiste {
     position: relative;
     flex-direction: row;
@@ -440,35 +441,27 @@ html.leiste-oben .leiste {
 }
 
 html.leiste-oben .leiste__kopf {
-    display: contents;
-}
-
-html.leiste-oben .marke {
     margin-right: auto;
 }
 
-/* Reihenfolge oben rechts: Stufe, Anmelden, Checks bzw. Wege, ganz außen das Menü */
-html.leiste-oben .leiste__fuss {
-    display: contents;
+html.leiste-auf .leiste__knopf {
+    background: var(--leiste-hoch);
 }
 
-html.leiste-oben .leiste .mehr {
-    order: 4;
-}
+/* Sehr kleine Handys */
+@media (max-width: 349.98px) {
+    html.leiste-oben .leiste {
+        gap: 2px;
+    }
 
-html.leiste-oben .leiste__knopf {
-    order: 3;
-    width: auto;
-    gap: 9px;
-    padding-inline: 14px;
-    border: 1.5px solid rgba(255, 255, 255, .28);
-    font-weight: 600;
-}
+    html.leiste-oben .marke {
+        padding-right: 0;
+        font-size: 1rem;
+    }
 
-html.leiste-auf .leiste__knopf,
-html.leiste-auf .leiste__knopf i {
-    background: var(--leiste-wahl);
-    color: var(--leiste-wahl-text);
+    html.leiste-oben .leiste .anmelden {
+        padding-inline: 9px;
+    }
 }
 
 html.leiste-oben .mehr__vollbild {
@@ -479,16 +472,24 @@ html.leiste-oben .leiste__inhalt {
     position: absolute;
     top: 100%;
     left: 0;
-    right: 0;
-    max-height: calc(100dvh - 64px);
-    padding: 4px 12px 16px;
+    width: min(330px, 88vw);
+    height: calc(100dvh - 100%);
+    padding: 4px 12px max(16px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    box-sizing: border-box;
     background: var(--leiste);
-    box-shadow: 0 18px 30px rgba(0, 0, 0, .35);
+    translate: -100%;
     visibility: hidden;
 }
 
 html.leiste-oben.leiste-auf .leiste__inhalt {
+    translate: 0;
     visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html.leiste-oben .leiste__inhalt {
+        transition: translate 180ms ease, visibility 180ms;
+    }
 }
 
 .leiste-schleier {
@@ -501,29 +502,6 @@ html.leiste-auf .leiste-schleier {
     inset: 0;
     z-index: 69;
     background: rgba(0, 0, 0, .4);
-}
-
-@media (min-width: 560px) {
-    html.leiste-oben .check-liste {
-        columns: 2;
-        column-gap: 12px;
-    }
-
-    html.leiste-oben .check-liste li {
-        break-inside: avoid;
-    }
-}
-
-@media (max-width: 419.98px) {
-    html.leiste-oben .marke__name {
-        display: none;
-    }
-}
-
-@media (max-width: 479.98px) {
-    html.leiste-oben.gast .marke__name {
-        display: none;
-    }
 }
 
 /* ─── Modulkopf ───────────────────────────────────────────── */
@@ -602,7 +580,6 @@ html:not(.gast) .anmelden {
 }
 
 .leiste .anmelden {
-    order: 2;
     margin: 0;
     padding-inline: 14px;
     border-color: rgba(255, 255, 255, .28);
@@ -627,10 +604,14 @@ html:not(.gast) .anmelden {
     gap: 8px;
     min-width: 0;
     min-height: 32px;
-    overflow: hidden;
     color: var(--accent);
     font-weight: 600;
     text-decoration: none;
+}
+
+.modulkopf__pfad a span {
+    min-width: 0;
+    overflow: hidden;
     text-overflow: ellipsis;
 }
 
@@ -643,11 +624,42 @@ html:not(.gast) .anmelden {
     font-size: .75rem;
 }
 
-.modulkopf__pfad span {
+.modulkopf__check {
+    display: flex;
     flex: none;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    margin-block: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modulkopf__check span {
     padding-left: 10px;
     border-left: 1px solid var(--field-border);
     line-height: 1.2;
+}
+
+/* Breit steht die Liste der Checks links, hier dann nur Text */
+.modulkopf__check:disabled {
+    color: inherit;
+    font-weight: inherit;
+    cursor: default;
+}
+
+.modulkopf__check:disabled i {
+    display: none;
+}
+
+.modulkopf__check:focus-visible {
+    outline: 3px solid var(--accent);
 }
 
 .modulkopf__titel {

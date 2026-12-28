@@ -14,7 +14,7 @@ import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/ta
 import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261227-umbau";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
-import { initCheckStage } from "./ui/check-stage.js?v=20261228-start";
+import { initCheckStage } from "./ui/check-stage.js?v=20261228-leiste";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
 import { registerKiPrompt } from "./ui/tool-panel.js?v=20261227-umbau";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261227-umbau";

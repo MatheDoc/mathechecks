@@ -2,13 +2,18 @@
 (() => {
     const html = document.documentElement;
     const knopf = document.querySelector('[data-leiste-knopf]');
+    const checksKnopf = document.querySelector('[data-checks-zeigen]'); // „Check 2 von 9“ im Modulkopf
     const { setze, form, schluessel } = window.mcLeiste;
     const offen = () => (form() === 'oben' ? html.classList.contains('leiste-auf') : form() === 'breit');
 
     function zeigeStand() {
-        const name = knopf.querySelector('span').textContent;
+        const text = `${knopf.dataset.leisteKnopf} ${offen() ? 'einklappen' : 'ausklappen'}`;
         knopf.setAttribute('aria-expanded', String(offen()));
-        knopf.setAttribute('aria-label', `${name} ${offen() ? 'einklappen' : 'ausklappen'}`);
+        knopf.setAttribute('aria-label', text);
+        knopf.title = text;
+        if (!checksKnopf) return;
+        checksKnopf.disabled = form() !== 'oben'; // breit steht die Liste schon da
+        checksKnopf.setAttribute('aria-expanded', String(offen()));
     }
 
     function klappe(auf) {
@@ -24,6 +29,7 @@
     }
 
     knopf.addEventListener('click', () => klappe(!offen()));
+    checksKnopf?.addEventListener('click', () => klappe(!offen()));
     window.addEventListener('leiste:form', zeigeStand);
     zeigeStand();
     // Aktuellen Eintrag in einer langen Liste zeigen
