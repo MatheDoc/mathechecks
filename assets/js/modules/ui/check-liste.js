@@ -52,7 +52,7 @@ export function markiereCheck(checkId) {
   const titel = document.getElementById("modulTitel");
   if (titel) titel.textContent = wahl.querySelector("span").textContent;
   const check = document.getElementById("modulCheck");
-  if (check) check.textContent = `Check ${nummer} von ${eintraege().length}`;
+  if (check) check.textContent = `Check ${nummer}`;
 
   const ohne = (wahl.dataset.ohne || "").split(" ");
   document.querySelectorAll("[data-modul]").forEach((link) => {

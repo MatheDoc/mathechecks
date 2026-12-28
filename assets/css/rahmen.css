@@ -594,41 +594,10 @@ html:not(.gast) .anmelden {
 }
 
 .modulkopf__check {
-    display: flex;
     flex: none;
-    align-items: center;
-    gap: 7px;
-    min-height: 40px;
-    margin-block: -4px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--knopf-radius);
-    background: none;
-    color: var(--accent);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.modulkopf__check span {
     padding-left: 10px;
     border-left: 1px solid var(--field-border);
     line-height: 1.2;
-}
-
-/* Breit steht die Liste der Checks links, hier dann nur Text */
-.modulkopf__check:disabled {
-    color: inherit;
-    font-weight: inherit;
-    cursor: default;
-}
-
-.modulkopf__check:disabled i {
-    display: none;
-}
-
-.modulkopf__check:focus-visible {
-    outline: 3px solid var(--accent);
 }
 
 .modulkopf__titel {

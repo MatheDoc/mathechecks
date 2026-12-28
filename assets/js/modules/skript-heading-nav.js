@@ -1,5 +1,5 @@
 // Skript: #check-N und die Check-Liste der Leiste springen zum Anfang des Check-Abschnitts; die Liste folgt dem Scrollen.
-import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261228-leiste";
+import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261228-check";
 
 // Der Check-Anker schließt seinen Abschnitt ab (docs/inhalte.md, „Gliederung nach Checks“), der Anfang ist die
 // ###-Überschrift davor. Fehlt sie, bleibt der Anker selbst das Ziel.
