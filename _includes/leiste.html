@@ -1,6 +1,6 @@
 {% comment %}
 Leiste links (Layouts module und shell), schmale Fenster: oben, Inhalt klappt von links auf. Oben links steht
-überall derselbe Knopf zum Ein- und Ausklappen, daneben „MatheChecks“ als Link zur Startseite. Aussehen: assets/css/rahmen.css, Verhalten: assets/js/rahmen.js.
+überall derselbe Knopf zum Ein- und Ausklappen (sein Pfeil zeigt, wohin sich die Leiste bewegt), daneben „MatheChecks“ als Link zur Startseite. Aussehen: assets/css/rahmen.css, Verhalten: assets/js/rahmen.js.
   Modulseiten: Liste der Checks. Übrige Seiten (Übersicht, Startseite, Konto …): Wege und Gebiete.
   Stufe, Anmelden und Menü „…“ (.leiste__fuss) stehen auf allen Seiten oben rechts; mcLeiste.fuss() setzt sie dorthin.
 Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Nummern bzw.
@@ -39,7 +39,7 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
 </script>
 <aside class="leiste{% unless ist_modul %} leiste--wege{% endunless %}" id="leiste">
     <div class="leiste__kopf">
-        <button class="leiste__knopf" type="button" data-leiste-knopf="{% if ist_modul %}Checks{% else %}Menü{% endif %}" aria-controls="leisteInhalt" aria-expanded="false" aria-label="{% if ist_modul %}Checks{% else %}Menü{% endif %} ausklappen"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        <button class="leiste__knopf" type="button" data-leiste-knopf="{% if ist_modul %}Checks{% else %}Menü{% endif %}" aria-controls="leisteInhalt" aria-expanded="false" aria-label="{% if ist_modul %}Checks{% else %}Menü{% endif %} ausklappen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M8.5 4v16"/><path class="leiste__pfeil" d="m13.5 9 3 3-3 3"/></svg></button>
         <a class="marke" href="{{ '/index.html' | relative_url }}" title="Zur Startseite">MatheChecks</a>
     </div>
 

@@ -127,9 +127,34 @@ body[data-module-key="uebersicht"] .mod-content {
     border: 0;
     border-radius: var(--knopf-radius);
     background: none;
-    color: inherit;
-    font-size: 1.15rem;
+    color: var(--leiste-akzent);
     cursor: pointer;
+}
+
+.leiste__knopf svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Pfeil: zu nach rechts, offen nach links */
+.leiste__pfeil {
+    transform-origin: 15px 12px;
+    transition: rotate 200ms ease;
+}
+
+html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
+    rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .leiste__pfeil {
+        transition: none;
+    }
 }
 
 .marke {
