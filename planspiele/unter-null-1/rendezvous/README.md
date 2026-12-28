@@ -1,6 +1,6 @@
 # Das Rendezvous (Unter Null, Stufe „Der Grund“)
 
-Gebaut am 2026-12-28, vom Autor noch nicht gesichtet. Checks: Lineare Funktionen 02, 05, 07, 08, 10. Aufbau und Prüfung stehen in `../README.md`.
+Gebaut am 2026-12-28, vom Autor am selben Tag gesichtet. Checks: Lineare Funktionen 02, 05, 07, 08, 10. Aufbau und Prüfung stehen in `../README.md`.
 
 ## Ablauf
 
@@ -22,7 +22,8 @@ Wechselnder Fall `fahrt`: Das U-Boot `steigt` zuerst und sinkt dann, oder es `si
 | 4 | groß | Treffpunkt von Kapsel und Drohne |
 | 5 | klein | Höhe des U-Boots nach der Wende |
 | 6 | groß | Programme antippen, die das U-Boot nie einholen (1 bis 3 richtig) |
-| 7 | klein | Zeit bis zum Einholen bei gegebenem Tempo |
+| 7 | klein | Abstand von Kapsel und U-Boot |
+| 8 | klein | Zeit bis zum Einholen bei gegebenem Tempo |
 
 ## Wertung
 

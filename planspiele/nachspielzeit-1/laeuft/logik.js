@@ -28,7 +28,7 @@ const Laeuft = (() => {
     throw new Error('Kein Zahlensatz: ' + [key, zahltag, vertrag, seed]);
   }
 
-  /* Die sieben Fragen: vier zum Sparplan, drei zum Vertrag */
+  /* Die acht Fragen: vier zum Sparplan, vier zum Vertrag */
   function fragen(s) {
     const { wer, zahler, vor, vorW, S, n, p, q, E, EW, M, A, B, V, X, t, wahl } = s, L = [], ich = wer.key, Q = qt(p), i = p / 100, neu = o => L.push(R.frage(o));
     /* 0: leichter Einstieg */
@@ -66,6 +66,9 @@ const Laeuft = (() => {
     const e = wahl[6] ? vorW ? M - 1 : M : 1, welche = wahl[6] ? 'letzte' : vorW ? 'zweite' : 'erste', H = A / q ** e;
     v2({ id: wahl[6] ? 'letztewert' : 'naechstewert', wer: 'bank', frage: `Das Angebot gibt es aber heute, und Geld von später ist heute weniger wert. Nehmen wir nur die ${welche} Zahlung, also ${eur(A)}: Wie viel ist sie bei ${pz(p)} heute wert?`, soll: H, bekannt: [[A * q ** e, 'der Wert, wenn das Geld in die Zukunft statt zurück gerechnet wird'], [A / q ** (e + 1), 'der Wert, wenn das Geld ein Jahr später kommt'], [e > 1 ? A / q ** (e - 1) : A, 'der Wert, wenn das Geld ein Jahr früher kommt'], [A * (1 - e * i), 'der Betrag, wenn die Zinsen einfach abgezogen werden'], [A - H, 'nur der Unterschied']],
       tipp: `Tippe links auf den Punkt dieser Zahlung: In so vielen Jahren kommt sie. Dann hilft $K_n=K_0\\cdot q^n$, gesucht ist $K_0$.`, weg: `$${T(A)}:${Q}^{${e}}\\approx ${T(cent(H))}$`, merke: `Die ${welche} Zahlung kommt in ${jahren(e)} und ist heute ${eur(cent(H))} wert` });
+    /* 7: leicht, das Angebot auf dem Konto */
+    v2({ id: 'angebotzins', wer: 'praktikantin', frage: `Und wenn ${wer.name} das Angebot annimmt und die ${eur(X)} zur Bank bringt? Wie viele Euro Zinsen gibt es dann im ersten Jahr?`, soll: X * i, bekannt: [[X * q, 'das Angebot mit den Zinsen zusammen'], [A * i, 'nur die Zinsen auf eine Zahlung aus dem Vertrag'], [A, 'die Zahlung aus dem Vertrag'], [M * X * i, 'der Betrag für alle Jahre ohne Zinsen auf die Zinsen']],
+      tipp: `Gesucht sind ${pz(p)} vom Angebot.`, weg: `$${T(X)}\\cdot ${T(i)}=${T(cent(X * i))}$`, merke: `Das Angebot bringt im ersten Jahr ${eur(cent(X * i))} Zinsen` });
     return L;
   }
 

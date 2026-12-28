@@ -69,7 +69,7 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     gleich(wo + ' Ralle 2', s['rat2'], D(repr(R)) / D(repr(A)))
     alt, neu, c = R * p / 100, R * p2 / 100, round(A2, 2)
     soll = {'nochjahre': n - k, 'gezahlt': sum([A] * k), 'tilgungalt': K0 - float(rest(K0, A, p, 1)), 'restschuld': R, 'zinsneu': neu, 'unterschied': abs(neu - alt),
-            'abstand': abs(A - A2), 'summeneu': sum([c] * m), 'zwischenstand': rest(R, A, p2, j), 'tilgungneu': R - float(rest(R, A, p2, 1))}
+            'abstand': abs(A - A2), 'summeneu': sum([c] * m), 'zwischenstand': rest(R, A, p2, j), 'tilgungneu': R - float(rest(R, A, p2, 1)), 'tilgungdanach': float(rest(R, A, p2, 1)) - float(rest(R, A, p2, 2))}
     for i_, v, weg in s['fragen']:
         gleich(f'{wo} {i_}', v, soll[i_], 1e-7)
         wege(f'{wo} {i_}', weg)

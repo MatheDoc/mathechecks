@@ -74,7 +74,7 @@
     stelle: s => ({ rede: ['phisto', `Das verrate ich Ihnen gern. Bei mir wächst das Geld insgesamt um ${P2(100 * (s.X / s.G - 1))}. Geteilt durch ${jahre(s.t)} sind das ${P2(s.lin)} im Jahr. Trauen Sie sich das zu?`],
       auftrag: 'Welchen Zinssatz bietet das Haus?', ziel: `Ziel: nach ${jahren(s.t)} derselbe Betrag wie bei Phisto. Zwei Nachkommastellen genügen.`, einheit: '%', knopf: 'Anbieten', leer: 'Trage einen Zinssatz ein.' }) });
 
-  S_.starte({ key: 'portraet', titel: 'Das Porträt', logik: L, ablauf: [0, 1, 2, 3, grenze, 4, 5, 6, zinssatz], formeln: ['zinseszins'], links, meldung, kulisse: NachtBilder.halle, z: { wach: true },
+  S_.starte({ key: 'portraet', titel: 'Das Porträt', logik: L, ablauf: [0, 1, 2, 3, grenze, 4, 5, 6, 7, zinssatz], formeln: ['zinseszins'], links, meldung, kulisse: NachtBilder.halle, z: { wach: true },
     start: { titel: 'Wessen Porträt wird verkauft?', text: 'Im Tresor hängen drei alte Porträts, und für jedes gibt es mehrere Gebote. Die einen zahlen sofort, die anderen viel mehr, aber erst in Jahrzehnten. Such dir ein Porträt aus und finde heraus, welches Gebot wirklich das beste ist.' },
     saetze: s => ['Beim nächsten Verkauf kann das höchste Gebot auch das ' + (s.hoch === 'bestes' ? 'schlechteste' : 'beste') + ' sein.'], knopf: 'Anderes Porträt wählen' });
 })();

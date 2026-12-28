@@ -84,7 +84,7 @@
     stelle: s => ({ rede: ['phisto', `Schade, wo es gerade so schön war! ${s.offen} Zahlungen stehen noch aus, jede über ${eur(s.A)}. Das sind zusammen ${eur(cent(s.rat2))}. Dann sind wir quitt.`],
       auftrag: 'Wie viel ist heute noch offen?', ziel: `Ziel: genau die Restschuld am Ende von Jahr ${s.k}.`, einheit: '€', knopf: 'Bezahlen', leer: 'Trage einen Betrag ein.' }) });
 
-  S_.starte({ key: 'pakt', titel: 'Der Pakt', logik: L, ablauf: [0, 1, 2, 3, annuitaet, 4, 5, 6, abloese], formeln: ['annuitaet', 'restschuld'], links, meldung, kulisse: NachtBilder.keller, z: { frei: 1 },
+  S_.starte({ key: 'pakt', titel: 'Der Pakt', logik: L, ablauf: [0, 1, 2, 3, annuitaet, 4, 5, 6, 7, abloese], formeln: ['annuitaet', 'restschuld'], links, meldung, kulisse: NachtBilder.keller, z: { frei: 1 },
     start: { titel: 'Wer schließt einen Pakt?', text: 'Alle drei brauchen viel Geld, und Herr Phisto hat es. Er will jedes Jahr eine Zahlung und als Pfand die Seele. Such dir jemanden aus, rechne den Pakt nach und sorge dafür, dass die Schulden rechtzeitig weg sind.' },
     saetze: s => [`Beim nächsten Brand kann auch nur die ${s.lesbar === 'zinsen' ? 'Tilgung' : 'Zeile mit den Zinsen'} lesbar bleiben.`], knopf: 'Anderen Pakt wählen' });
 })();

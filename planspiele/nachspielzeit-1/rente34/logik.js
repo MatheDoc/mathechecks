@@ -35,7 +35,7 @@ const Rente34 = (() => {
     throw new Error('Kein Zahlensatz: ' + [key, rente, werbung, bestes, seed]);
   }
 
-  /* Die sieben Fragen: vier zur Rente, drei zu den Angeboten */
+  /* Die acht Fragen: vier zur Rente, vier zu den Angeboten */
   function fragen(s) {
     const { wer, vor, vorW, K, W, p, q, N, r1, M, d, m, b, WB, a, c1, e, c2, WC, sB, sC, jaehrlich, einzeln, wahl } = s, L = [], ich = wer.key, Q = qt(p), i = p / 100, neu = o => L.push(Re.frage(o)), eins = EINS;
     /* 0: leichter Einstieg */
@@ -71,6 +71,10 @@ const Rente34 = (() => {
     const hoeher = Math.max(cent(WB), cent(WC)), tiefer = Math.min(cent(WB), cent(WC));
     v2({ id: 'vorsprung', wer: 'praktikantin', frage: `Dann haben wir ja einen Sieger! Um wie viel Euro ist das bessere der beiden Angebote am Ende besser?`, soll: Math.abs(WB - WC), bekannt: [[Math.abs(sB - sC), 'der Unterschied ganz ohne Zinsen'], [WB + WC, 'die Summe der beiden Beträge'], [WB, `der Betrag der ${jaehrlich}`], [WC, `der Betrag der ${einzeln}`]],
       tipp: `Was beide Angebote am Ende bringen, steht im Notizblock.`, weg: `$${T(hoeher)}-${T(tiefer)}=${T(cent(hoeher - tiefer))}$`, merke: `Die ${WB > WC ? jaehrlich : einzeln} liegt um ${eur(cent(hoeher - tiefer))} vorn` });
+    /* 7: klein, Zinsen im besseren Angebot */
+    const sieger = WB > WC ? jaehrlich : einzeln, selbst = WB > WC ? sB : sC, am = cent(Math.max(WB, WC));
+    v2({ id: 'davonzinsen', wer: ich, frage: `Bei der ${sieger} sind es am Ende also ${eur(am)}. Wie viel davon sind Zinsen von der Bank?`, soll: Math.max(WB, WC) - selbst, bekannt: [[selbst, 'der Betrag, den die Firma selbst zahlt'], [am, 'der ganze Betrag am Ende'], [Math.abs(WB - WC), 'der Vorsprung vor dem anderen Angebot'], [am - b, 'der Betrag, wenn nur eine Zahlung abgezogen wird']],
+      tipp: `Zähle zuerst zusammen, was die Firma selbst zahlt. Der Rest sind Zinsen.`, weg: WB > WC ? `$${T(am)}-${m}\\cdot ${T(b)}=${T(cent(am - selbst))}$` : `$${T(am)}-(${T(c1)}+${T(c2)})=${T(cent(am - selbst))}$`, merke: `${sieger}: Davon sind ${eur(cent(am - selbst))} Zinsen` });
     return L;
   }
 

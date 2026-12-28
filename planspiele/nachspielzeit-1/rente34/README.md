@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Person wählen (Turnerin Mila, Schlagersänger Rudi, Torwart Henk; Schlüssel `mila`, `rudi`, `henk`). Alle sind 34 und hören auf.
 2. **Rente (Barwert):** Aus dem Ersparten wird eine Rente. Vier Fragen: Welche Rente reicht für die ganze Zeit? Sie ist der Person zu niedrig, sie bleibt beim Wunsch und arbeitet lieber später wieder. Onkel Ralle rät falsch, dann **Entscheidung 1**: Nach wie vielen Jahren ist das Konto leer?
-3. **Ereignis:** Drei Firmen wollen mit der Person werben, das Geld wird bis zum Jahr M gespart. Zwei Angebote liegen auf dem Tisch: eine jährliche Zahlung, die erst nach zwei bis fünf Jahren beginnt, und zwei einzelne Zahlungen (Zinseszins). Drei Fragen vergleichen sie am Ende von Jahr M. Die Person möchte aber zur dritten Firma, die noch keinen Betrag nennt. Dann **Entscheidung 2 (Endwert)**: Wie viel muss diese im Jahr zahlen, damit sie mit dem besseren Angebot mithält?
+3. **Ereignis:** Drei Firmen wollen mit der Person werben, das Geld wird bis zum Jahr M gespart. Zwei Angebote liegen auf dem Tisch: eine jährliche Zahlung, die erst nach zwei bis fünf Jahren beginnt, und zwei einzelne Zahlungen (Zinseszins). Vier Fragen vergleichen sie am Ende von Jahr M. Die Person möchte aber zur dritten Firma, die noch keinen Betrag nennt. Dann **Entscheidung 2 (Endwert)**: Wie viel muss diese im Jahr zahlen, damit sie mit dem besseren Angebot mithält?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -23,7 +23,7 @@ End- und Barwert sind gemischt (Autor, 2026-12-27): Das Formelblatt zeigt immer 
 
 ## Fragen
 
-Fünf kleine und zwei große. Die Fragen 1, 2 und 4 haben zwei Fassungen.
+Sechs kleine und zwei große. Die Fragen 1, 2 und 4 haben zwei Fassungen.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -34,6 +34,7 @@ Fünf kleine und zwei große. Die Fragen 1, 2 und 4 haben zwei Fassungen.
 | 5 | klein | was die zwei einzelnen Zahlungen am Ende wert sind (Zinseszins) |
 | 6 | groß | was die später beginnende jährliche Zahlung am Ende wert ist (Endwert, Zahlungen zählen) |
 | 7 | klein | um wie viel das bessere Angebot besser ist |
+| 8 | klein | wie viel vom besseren Angebot am Ende Zinsen sind |
 
 Links stehen alle drei Angebote mit ihren Zahlungen als Punkte über einem gemeinsamen Zeitstrahl. Der Beginn heißt „erstmals in 3 Jahren“ statt „ab Jahr 3“, denn das liegt bei Zahlung zu Neujahr auf der 2.
 

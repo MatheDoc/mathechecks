@@ -66,7 +66,7 @@
     stelle: s => ({ rede: ['phisto', `${s.m} Zahlungen zu je ${eur(s.P)}, das sind zusammen ${eur(s.m * s.P)}. So viel muss in den Topf. Weniger wäre leichtsinnig.`],
       auftrag: 'Wie viel muss heute insgesamt im Topf sein?', ziel: `Ziel: genau genug für ${s.m} Zahlungen ${R.wann(!s.vor)}, danach ist der Topf leer.`, einheit: '€', knopf: 'Auffüllen', leer: 'Trage einen Betrag ein.' }) });
 
-  S_.starte({ key: 'rente867', titel: 'Rente mit 867', logik: L, ablauf: [0, 1, 2, 3, rente, 4, 5, 6, topf], formeln: ['barwertNach', 'barwertVor', 'endwertNach', 'endwertVor'], links, meldung, kulisse: NachtBilder.kurhaus,
+  S_.starte({ key: 'rente867', titel: 'Rente mit 867', logik: L, ablauf: [0, 1, 2, 3, rente, 4, 5, 6, 7, topf], formeln: ['barwertNach', 'barwertVor', 'endwertNach', 'endwertVor'], links, meldung, kulisse: NachtBilder.kurhaus,
     start: { titel: 'Wer geht in Rente?', text: 'Alle drei haben jahrzehntelang gespart, jedes Jahr denselben Betrag. Jetzt wollen sie ins Kurhaus und jedes Jahr dieselbe Rente. Such dir jemanden aus und rechne nach, was der Topf hergibt.' },
     saetze: s => [`Beim nächsten Mal kann zuerst ${s.vor ? 'zu Silvester' : 'zu Neujahr'} ausgezahlt werden.`] });
 })();

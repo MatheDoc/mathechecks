@@ -62,6 +62,8 @@ const Wecken = (() => {
         tipp: `Verzinst wird, was heute auf dem Konto ist, und zwar mit ${pz(p2)}.`, weg: `$${T(cent(Km))}\\cdot ${T(p2 / 100)}\\approx ${T(cent(Km * (q2 - 1)))}$`, merke: `Im nächsten Jahr gibt es ${eur(cent(Km * (q2 - 1)))} Zinsen` }),
      () => v2({ id: 'nochnoetig', wer: ich, frage: `Mmh. Fünf Minuten noch. Wie viel fehlt denn heute noch bis zu den ${eur(Z)}?`, soll: Z - Km, bekannt: [[Z - K0, 'der Betrag, der am Anfang fehlte'], [Km - K0, 'der Betrag der Zinsen bis heute'], [Km, 'das Guthaben von heute']],
         tipp: `Was heute da ist, steht im Notizblock.`, weg: `$${T(Z)}-${T(cent(Km))}${B.gl(Z - cent(Km))}${T(cent(Z - cent(Km)))}$`, merke: `Heute fehlen noch ${eur(cent(Z - Km))}` })][wahl[6]]();
+    v2({ id: 'imschlaf', wer: 'moder', frage: `Fürs Archiv: Eingeschlafen ist ${wer.der} mit ${eur(K0)}. Wie viele Euro Zinsen sind im Schlaf bis heute zusammengekommen?`, soll: Km - K0, bekannt: [[Km, 'das ganze Guthaben von heute'], [K0 * i, 'der Betrag der Zinsen im ersten Jahr'], [m * K0 * i, 'der Betrag ohne Zinsen auf die Zinsen'], [Z - Km, 'der Betrag, der noch fehlt']],
+      tipp: `Was heute da ist, steht im Notizblock.`, weg: `$${T(cent(Km))}-${T(K0)}${B.gl(cent(Km) - K0)}${T(cent(cent(Km) - K0))}$`, merke: `Im Schlaf kamen ${eur(cent(Km - K0))} Zinsen dazu` });
     return L;
   }
 

@@ -38,7 +38,7 @@ const Verlaengerung = (() => {
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe, nah: (q, w, x) => q.einheit === '€' ? Math.max(.06, q.tol, 2e-5 * Math.abs(x)) : .06,
     knapp: (q, w) => Math.abs(w - q.soll) <= .01 * q.soll ? 'Das ist knapp daneben. Rechne mit ungerundeten Zwischenwerten.' : '' });
 
-  /* Die sieben Fragen: drei zum Stand des Kredits, eine zum neuen Zinssatz, drei zur alten Annuität */
+  /* Die acht Fragen: drei zum Stand des Kredits, eine zum neuen Zinssatz, vier zur alten Annuität */
   function fragen(s) {
     const { laden, hoeher, K0, n, k, m, p, q, A, R, p2, q2, A2, zn, T1, j, Rj, wahl } = s, L = [], ich = laden.wer, wn = laden.person, i = p / 100, i2 = p2 / 100, t = v => tz(v), a2 = cent(A2);
     /* Fällt ein Fehlerwert zufällig mit der Lösung zusammen, gilt er als richtig und bekommt keine eigene Rückmeldung */
@@ -79,6 +79,10 @@ const Verlaengerung = (() => {
     /* 6: leicht, die Tilgung braucht die zweite Entscheidung */
     v2({ id: 'tilgungneu', wer: 'beraterin', frage: `Wann Schluss ist, hängt davon ab, wie viel getilgt wird. Wie viel von den ${eur(A)} senkt im nächsten Jahr wirklich die Schulden?`, soll: T1, bekannt: [[zn, 'nur der Betrag der Zinsen'], [A, 'die ganze Zahlung'], [A - alt, 'die Tilgung mit dem alten Zinssatz'], [A2 - zn, 'die Tilgung mit der Annuität für das alte Ende'], [R - T1, 'die Restschuld nach einem Jahr'], [t1, 'die Tilgung im allerersten Jahr']],
       tipp: `Gesucht ist die Tilgung $T_1$. Von der Annuität gehen zuerst die Zinsen ab, jetzt mit dem neuen Zinssatz.`, weg: `Zinsen: $${t(R)}\\cdot ${t(i2)}\\approx ${t(cent(zn))}$. Tilgung: $T_1=${t(A)}-${t(cent(zn))}=${t(cent(A - cent(zn)))}$.`, merke: `Tilgung im nächsten Jahr: ${eur(cent(A - cent(zn)))}` });
+    /* 7: leicht, die Tilgung wächst mit dem Zinsfaktor */
+    const Tc = cent(A - cent(zn));
+    v2({ id: 'tilgungdanach', wer: ich, frage: `Und im Jahr darauf? Dann sind die Schulden kleiner, also gehen weniger Zinsen ab. Wie viel von meinen ${eur(A)} tilgt dann?`, soll: T1 * q2, bekannt: [[T1, 'die Tilgung im nächsten Jahr'], [T1 * i2, 'nur der Zuwachs'], [T1 * q, 'der Betrag mit dem alten Zinssatz'], [A - T1 * q2, 'der Betrag der Zinsen im Jahr darauf'], [A, 'die ganze Zahlung']],
+      tipp: `Die Tilgung wächst jedes Jahr mit dem Zinsfaktor, hier mit $${qt(p2)}$.`, weg: `$${t(Tc)}\\cdot ${qt(p2)}\\approx ${t(cent(Tc * q2))}$`, merke: `Tilgung im Jahr darauf: ${eur(cent(Tc * q2))}` });
     return L;
   }
 

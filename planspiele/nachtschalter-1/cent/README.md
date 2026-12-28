@@ -20,8 +20,9 @@ Wechselnder Fall: `zins`: Der neue Zinssatz `steigt` oder `faellt`.
 | 3 | groß | Schuld, die in der kürzeren Zeit genau getilgt wird |
 | 4 | klein | Wirkung einer kleineren Sondertilgung |
 | 5 | klein | Restschuld am Ende der Zinsbindung |
-| 6 | groß | Restlaufzeit mit der alten Annuität |
-| 7 | klein | nach Entscheidung 2: letzte Zahlung, auf den Cent genau |
+| 6 | klein | Zinsen im nächsten Jahr mit dem neuen Zinssatz |
+| 7 | groß | Restlaufzeit mit der alten Annuität |
+| 8 | klein | nach Entscheidung 2: letzte Zahlung, auf den Cent genau |
 
 Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 

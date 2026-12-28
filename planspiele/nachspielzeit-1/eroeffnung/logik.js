@@ -45,7 +45,7 @@ const Eroeffnung = (() => {
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe, nah: (q, w, x) => q.einheit === '€' ? Math.max(.06, q.tol, 2e-5 * Math.abs(x)) : .06,
     knapp: (q, w) => Math.abs(w - q.soll) <= .01 * q.soll ? 'Das ist knapp daneben. Rechne mit ungerundeten Zwischenwerten.' : '' });
 
-  /* Die sieben Fragen: vier vor dem Kredit (drei davon am Tilgungsplan), drei zum Vertrag */
+  /* Die acht Fragen: vier vor dem Kredit (drei davon am Tilgungsplan), vier zum Vertrag */
   function fragen(s) {
     const { laden, p, q, B, E, U, P, G, pm, Am, plan, aw, t1, nw, n3, x, zg, wahl } = s, T = [], ich = laden.wer, [z1, z2, z3] = plan, D = laden.ding, zi = B * p / 100;
     const neu = o => T.push({ wert: KLEIN, einheit: '€', tol: .5, hinweis: '', ...o, bekannt: o.bekannt.map(([wert, name]) => ({ wert, name })) }), t = v => tz(v);
@@ -88,6 +88,9 @@ const Eroeffnung = (() => {
         tipp: `Zähle alle Zahlungen zusammen. Was über den Kredit hinausgeht, sind Zinsen.`, weg: `$${zahl(n3)}\\cdot ${t(x)}-${t(B)}=${t(zg)}$`, merke: `Die andere Bank nimmt insgesamt ${eur(zg)} Zinsen` }),
      () => v2({ id: 'rate', wer: 'praktikantin', frage: `Eine andere Bank wirbt so: „Derselbe Kredit, ${zahl(n3)} gleiche Zahlungen, insgesamt nur ${eur(zg)} Zinsen!“ Wie viel wäre das im Jahr?`, soll: x, bekannt: [[zg / n3, 'nur der Anteil der Zinsen'], [B / n3, 'nur der Anteil des Kredits'], [B + zg, 'die Summe aller Zahlungen']],
         tipp: `Alle Zahlungen zusammen ergeben den Kredit und sämtliche Zinsen.`, weg: `$\\frac{${t(B)}+${t(zg)}}{${zahl(n3)}}=${t(x)}$`, merke: `Die andere Bank verlangt ${eur(x)} im Jahr` })][wahl[6]]();
+    /* 7: leicht, zurück zum eigenen Wunsch */
+    v2({ id: 'monat', wer: ich, frage: `Dann lieber wieder zu uns. ${eur(aw)} im Jahr würde ich gern zahlen. Wie viel muss ich dafür jeden Monat zur Seite legen?`, soll: aw / 12, bekannt: [[aw * 12, 'der Betrag für zwölf Jahre'], [aw / 10, 'ein Zehntel davon'], [aw / 52, 'der Betrag für eine Woche'], [x / 12, 'der Betrag für das Angebot der anderen Bank']],
+      tipp: `Ein Jahr hat zwölf Monate.`, weg: `$${t(aw)}:12${Number.isInteger(aw / 12) ? '=' : '\\approx '}${t(cent(aw / 12))}$`, merke: `${eur(aw)} im Jahr sind ${eur(cent(aw / 12))} im Monat` });
     return T;
   }
 

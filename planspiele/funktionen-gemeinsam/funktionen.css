@@ -3,6 +3,10 @@
 .panel:has(> .uebern) { position: relative; } .btn.uebern { position: absolute; top: 7px; right: 14px; max-width: 62%; min-height: 30px; padding: 3px 10px; font: 600 14px/1.1 system-ui; border-color: var(--akzent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .eigen { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 14px; color: var(--text); white-space: nowrap; } .eigen input.ko { width: 66px; padding: 5px 6px; font-size: 14px; } .eigen i:not(.lg) { font-family: Georgia, serif; }
 .mess { margin-top: 5px; font-size: 15px; } .mess th { text-align: right; font-size: 13px; font-weight: 600; color: var(--dim); padding: 2px 6px; } .mess td { text-align: right; padding: 3px 6px; color: var(--text); font-weight: 600; } .mess :is(th, td):first-child { text-align: left; padding-left: 0; }
+/* Angaben links: überall gleiche Schriftstärke und Farbe, nur die Überschriften heben sich ab */
+.stack .mess :is(th, td), .stack .dl :is(span, b), .stack .notiz li, .stack .notiz li.wichtig, .stack .panel > p.hell { font-weight: 400; color: var(--text); } .stack .mess th { font-size: 15px; }
+/* Diagramm mit Umschalter */
+.dia-kopf { display: flex; align-items: center; gap: 6px; } .dia-kopf h3 { flex: 1; } .dia-kopf .btn { min-height: 28px; padding: 1px 10px; } .dia-kopf .btn[aria-pressed=true] { border-color: var(--akzent); color: var(--akzent); }
 /* Umformer */
 .um-kopf { display: flex; align-items: center; gap: 8px; } .um-kopf h3 { flex: 1; } .um-kopf .btn { min-height: 30px; padding: 2px 10px; }
 .um-ein { display: flex; align-items: center; gap: 7px; margin-top: 7px; } .um-ein input { flex: 1; min-width: 0; } .um-ein b { color: var(--text); }

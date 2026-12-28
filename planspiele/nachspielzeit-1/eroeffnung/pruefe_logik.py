@@ -77,7 +77,7 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
             gleich(f'{wo} Plan {i}{j}', s['plan'][i][j], Z[i][j])
     zi = B * p / 100
     soll = {'kosten': s['P'] + s['U'], 'fehlt': s['P'] + s['U'] - s['E'], 'zinsen': Z[0][1], 'tilgung': Z[0][2], 'zeile': [Z[1][1], Z[1][2], Z[1][4]], 'schluss': Z[2][3], 'zinssumme': sum(z[1] for z in Z),
-            'zinsen1': zi, 'tilgung1': aw - zi, 'dauer': laufzeit(B, aw, p), 'gesamt': sum([x] * n3) - B, 'rate': x}
+            'zinsen1': zi, 'tilgung1': aw - zi, 'dauer': laufzeit(B, aw, p), 'gesamt': sum([x] * n3) - B, 'rate': x, 'monat': aw / 12}
     for k, v, weg in s['fragen']:
         for a, b in zip(v, soll[k]) if isinstance(v, list) else [(v, soll[k])]:
             gleich(f'{wo} {k}', a, b)

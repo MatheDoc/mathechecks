@@ -22,6 +22,7 @@ Wechselnder Fall: `lesbar`: Von der letzten Zeile sind nur die `zinsen` oder nur
 | 5 | klein | Tilgung oder Zinsen des letzten Jahres aus der Annuität |
 | 6 | groß | Restschuld am Anfang des Jahres aus den Zinsen |
 | 7 | klein | Summe der Zahlungen oder Tilgung im nächsten Jahr |
+| 8 | klein | Zahl der Zahlungen, die wegfallen |
 
 Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 

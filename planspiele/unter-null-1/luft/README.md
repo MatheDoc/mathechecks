@@ -1,6 +1,6 @@
 # Die Luft wird knapp (Unter Null, Stufe „Der Abstieg“)
 
-Gebaut am 2026-12-28, vom Autor noch nicht gesichtet. Checks: Lineare Funktionen 03, 05, 07, 09, 10. Aufbau und Prüfung stehen in `../README.md`.
+Gebaut am 2026-12-28, vom Autor am selben Tag gesichtet. Checks: Lineare Funktionen 03, 05, 07, 09, 10. Aufbau und Prüfung stehen in `../README.md`.
 
 ## Ablauf
 
@@ -24,7 +24,8 @@ Der Kapitelplan fragte in Entscheidung 1 nach der spätesten Ankunft der Kapsel.
 | 4 | groß | Um wie viel früher ist der Akku leer? (zwei Nullstellen) |
 | 5 | klein | neuer Verbrauch aus zwei Messungen |
 | 6 | groß | neue Gleichung, b wurde nie gemessen |
-| 7 | klein | Wert am Ende, beim Leck meist negativ |
+| 7 | klein | Verbrauch in einer Schicht von 4 Stunden |
+| 8 | klein | Wert am Ende, beim Leck meist negativ |
 
 ## Wertung
 

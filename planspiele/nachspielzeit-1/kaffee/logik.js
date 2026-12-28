@@ -37,7 +37,7 @@ const Kaffee = (() => {
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe, nah: (q, w, x) => q.einheit === '€' ? Math.max(.06, q.tol, 2e-5 * Math.abs(x)) : q.einheit === '%' ? Math.max(.0006, .01 * Math.abs(x)) : .06,
     knapp: (q, w) => Math.abs(w - q.soll) <= .01 * q.soll ? 'Das ist knapp daneben. Rechne mit ungerundeten Zwischenwerten.' : '' });
 
-  /* Die sieben Fragen: vier am fleckigen Plan, drei zum Verkauf */
+  /* Die acht Fragen: vier am fleckigen Plan, vier zum Verkauf */
   function fragen(s) {
     const { laden, unten, g, n, p, q, A, k, Z, E, m, offen, E2, T, ziel, AZ, B, EB, wahl } = s, L = [], ich = laden.wer, wn = laden.person, i = p / 100, t = v => tz(v), Q = qt(p), nr = j => k - 2 + j, [R0, z0, t0, , e0] = Z[g];
     /* Fällt ein Fehlerwert zufällig mit der Lösung zusammen, gilt er als richtig und bekommt keine eigene Rückmeldung */
@@ -94,6 +94,9 @@ const Kaffee = (() => {
         tipp: `Verzinst wird, was heute noch offen ist.`, weg: `$${t(E)}\\cdot ${t(i)}\\approx ${t(cent(zn))}$`, merke: `Nächstes Jahr: ${eur(cent(zn))} Zinsen` }),
      () => v2({ id: 'tilgungneu', wer: 'bank', frage: `Ich habe die Kaffeemaschine gefunden! Und Ihren Kontoauszug: Heute sind ${eur(E)} offen. Wie viel davon tilgt die nächste Zahlung von ${eur(A)}?`, soll: T, bekannt: [[A, 'die ganze Zahlung'], [zn, 'nur der Betrag der Zinsen'], [Z[2][2], 'die Tilgung im vergangenen Jahr'], [E - T, 'die Restschuld nach einem Jahr']],
         tipp: `Von der Zahlung gehen zuerst die Zinsen für dieses Jahr ab.`, weg: `Zinsen: $${t(E)}\\cdot ${t(i)}\\approx ${t(cent(zn))}$. Tilgung: $${t(A)}-${t(cent(zn))}=${t(cent(A - cent(zn)))}$.`, merke: `Nächstes Jahr: ${eur(cent(T))} Tilgung` })][wahl[6]]();
+    /* 7: leicht */
+    v2({ id: 'geschafft', wer: 'praktikantin', frage: `Am Anfang waren es ${eur(s.K0)} Schulden, das habe ich im alten Vertrag gefunden. Wie viel davon hat ${wn} bis heute schon getilgt?`, soll: s.K0 - E, bekannt: [[E, 'der Betrag, der noch offen ist'], [k * A, 'die Summe aller Zahlungen, darin stecken auch Zinsen'], [s.K0 + E, 'die Summe der beiden Beträge']],
+      tipp: `Vergleiche den Kredit am Anfang mit dem, was heute noch offen ist.`, weg: `$${t(s.K0)}-${t(E)}=${t(cent(s.K0 - E))}$`, merke: `Bis heute sind ${eur(cent(s.K0 - E))} getilgt` });
     return L;
   }
 

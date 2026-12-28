@@ -85,7 +85,7 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     u = s['fleck'] == 'unten'
     zins = E * p / 100
     soll = {'zahlung': A, 'jahresende': Z[g][4], 'zinssatz': p, 'zeile': [Z[1][1], Z[1][2], Z[1][4]], 'rueckwaerts': Z[0][0], 'zinsen': Z[2][1] if u else Z[0][1], 'mehr': Z[1][2] - Z[0][2], 'getilgt': Z[0][2],
-            'nochzahlen': sum([A] * m), 'offen': n - k - m, 'noetig': suche(lambda a: ziel - float(rest(E, a, p, m)), 0, K0) if s['fragen'][5][0] == 'noetig' else 0, 'mehrzahlen': rest(E, B, p, m), 'zinsneu': zins, 'tilgungneu': A - zins}
+            'nochzahlen': sum([A] * m), 'offen': n - k - m, 'noetig': suche(lambda a: ziel - float(rest(E, a, p, m)), 0, K0) if s['fragen'][5][0] == 'noetig' else 0, 'mehrzahlen': rest(E, B, p, m), 'zinsneu': zins, 'tilgungneu': A - zins, 'geschafft': sum(z[2] for z in P)}
     for i_, v, weg in s['fragen']:
         for a, b in zip(v, soll[i_]) if isinstance(v, list) else [(v, soll[i_])]:
             gleich(f'{wo} {i_}', a, b, 1e-8)

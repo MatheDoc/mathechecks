@@ -55,6 +55,8 @@ const Pakt = (() => {
         tipp: 'Es war jedes Jahr dieselbe Annuität.', weg: `$${k}\\cdot ${t(A)}${B.gl(k * A)}${t(cent(k * A))}$`, merke: `Bis heute gezahlt: ${eur(cent(k * A))}` }),
      () => v2({ id: 'tilgungnaechste', wer: 'klamm', frage: `Fürs Protokoll: Die Tilgung wächst jedes Jahr mit dem Zinsfaktor. Wie hoch wäre sie dann in Jahr ${k + 1}, wenn der Pakt weiterliefe?`, soll: Tk * q, bekannt: [[Tk, `die Tilgung in Jahr ${k}`], [Tk * i, 'nur der Zuwachs'], [Zk * q, 'der Betrag der Zinsen mal dem Zinsfaktor'], [A - Tk * q, 'der Betrag der Zinsen im nächsten Jahr']],
         tipp: `Nimm die Tilgung aus Jahr ${k}. Der Zinsfaktor ist $${qt(p)}$.`, weg: `$${t(Tk)}\\cdot ${qt(p)}\\approx ${t(cent(Tk * q))}$`, merke: `Jahr ${k + 1} hätte ${eur(cent(Tk * q))} Tilgung gebracht` })][wahl[6]]();
+    v2({ id: 'gesparte', wer: ich, einheit: 'Zahlungen', tol: 0, frage: `Der Pakt sollte ${jahre(n)} laufen. Wie viele Zahlungen fallen weg, wenn ich heute alles zurückzahle?`, soll: offen, bekannt: [[k, 'die Zahl der Zahlungen, die schon vorbei sind'], [n, 'die Zahl aller Zahlungen'], [n + k, 'die Summe der beiden Zahlen']],
+      tipp: `Gezahlt wird einmal im Jahr, und die Zahlung in Jahr ${k} ist schon weg.`, weg: `$${n}-${k}=${offen}$`, merke: `Ohne den Pakt entfallen ${offen}${NB}Zahlungen` });
     return L;
   }
 

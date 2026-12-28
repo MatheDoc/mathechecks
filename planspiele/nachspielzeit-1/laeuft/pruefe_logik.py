@@ -78,7 +78,7 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     gleich(wo + ' einzeln', sum(einzeln(j) for j in range(1, n + 1)), EW)
     soll = {'eingezahlt': n * E, 'luecke': S - n * E, 'erste': einzeln(1), 'zweite': einzeln(2), 'endwert': EW, 'fehlt': S - EW, 'zinsen': EW - n * E, 'vertragssumme': M * A, 'abstand': M * A - X,
             'dauer': suche(lambda v: A * (q ** v - 1) / i * (q if vorw else 1) - S, 0, 100), 'vertragsende': sparplan(A, M, p, vorw),
-            'naechstewert': D(A) / D(repr(q)), 'letztewert': D(A) / D(repr(q)) ** (M - 1 if vorw else M)}
+            'naechstewert': D(A) / D(repr(q)), 'letztewert': D(A) / D(repr(q)) ** (M - 1 if vorw else M), 'angebotzins': konto(X, (1, p)) - X}
     for i_, v, weg in s['fragen']:
         gleich(f'{wo} {i_}', v, soll[i_], 1e-8)
         wege(f'{wo} {i_}', weg)

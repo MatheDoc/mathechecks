@@ -72,7 +72,7 @@
     stelle: s => ({ rede: ['phisto', `Ich zahle ${eur(s.A)}, und zwar sofort. Das ist die Rente für ${jahre(s.a)}, alles auf einmal! Wer weiß schon, was danach kommt?`],
       auftrag: 'Ab welchem Betrag soll der Vertrag verkauft werden?', ziel: 'Ziel: genau so viel, wie alle Zahlungen aus dem Vertrag heute wert sind.', einheit: '€', knopf: 'Grenze nennen', leer: 'Trage einen Betrag ein.' }) });
 
-  S_.starte({ key: 'ewig', titel: 'Ewig ist lang', logik: L, ablauf: [0, 1, 2, 3, entnahme, 4, 5, 6, verkauf], formeln: ['abNach', 'aufNach', 'barwertNach', 'endwertNach'], links, meldung, kulisse: NachtBilder.kurhaus,
+  S_.starte({ key: 'ewig', titel: 'Ewig ist lang', logik: L, ablauf: [0, 1, 2, 3, entnahme, 4, 5, 6, 7, verkauf], formeln: ['abNach', 'aufNach', 'barwertNach', 'endwertNach'], links, meldung, kulisse: NachtBilder.kurhaus,
     start: { titel: 'Wer plant für die Ewigkeit?', text: 'Alle drei haben einen gut gefüllten Topf. Daraus soll jedes Jahr eine Rente kommen, und am Ende soll noch etwas da sein. Such dir jemanden aus und finde heraus, wie viel jedes Jahr drin ist.' },
     saetze: s => [`Beim nächsten Mal kann der alte Vertrag auch ${s.ewig ? 'nach ein paar Jahrzehnten enden' : 'für immer laufen'}.`] });
 })();

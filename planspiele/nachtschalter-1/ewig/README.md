@@ -22,6 +22,7 @@ Wechselnder Fall: `rente`: Der Vertrag läuft für immer (`ewig`) oder einige Ja
 | 5 | klein | Vergleichsfall ohne Ende oder Summe der Auszahlungen |
 | 6 | groß | Wie lange reicht Phistos Angebot? |
 | 7 | klein | Zinsen auf das Angebot oder Abstand zur Rente |
+| 8 | klein | Wert der nächsten Zahlung heute |
 
 Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 

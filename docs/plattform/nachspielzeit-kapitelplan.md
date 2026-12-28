@@ -23,7 +23,7 @@ Der Humor kommt aus den Leuten und der Lage, nie aus dem Fachinhalt. Verträge, 
 Zielgruppe ist die Fachhochschulreife (Autor, 2026-12-26), etwas unter Deadstock und Außenposten.
 
 - **Eine Entscheidung, eine Formel.** Jeder Zwischenwert ist vorher eine eigene Frage und steht dann im Notizblock.
-- **Sechs bis sieben Fragen je Kapitel,** höchstens zwei große, dazwischen immer eine leichte.
+- **Acht Fragen je Kapitel** (seit 2026-12-28, vorher sieben): vier vor jeder Entscheidung, höchstens zwei große, dazwischen immer eine leichte.
 - **Formelblatt** rechts über dem Taschenrechner, je Stufe mit deren Formeln. Es sagt nicht, welche passt oder welcher Schritt hilft.
 - **Nach der Laufzeit** wird nur einmal in einer Entscheidung aufgelöst („Verlängerung“, über $A = T_1 \cdot q^n$), sonst in Fragen.
 - **Zahlungsweise** steht ausdrücklich da („jedes Jahr zu Silvester“).

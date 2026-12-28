@@ -25,7 +25,7 @@ Das Forschungs-U-Boot Nautika meldet sich nicht mehr. Du sitzt im Leitstand des 
 |---|---|
 | Kapitänin Brandt | leitet den Einsatz, stellt die großen Fragen |
 | Sina | Sonar und Funk, liefert Messwerte |
-| Mats | steuert Kran und Kapsel, ungeduldig. Rät vor jeder Entscheidung zu dem Wert, der aus dem naheliegenden Fehler folgt |
+| Mats | steuert Kran und Kapsel, ungeduldig. Rät vor jeder Entscheidung zu dem Wert, der aus dem naheliegenden Fehler folgt, nennt dabei aber einen richtigen ersten Schritt und was er weglässt (Autor, 2026-12-28) |
 | Dr. Okafor | an Bord des U-Boots, meldet Luft und Druck |
 
 Tipp: „Leitstand fragen“. Die gekaufte Lösung liefert die Navigatorin.
@@ -60,14 +60,14 @@ Vorgabe des Autors: Die Entscheidung ist möglichst die schwierigste Aufgabe ihr
 
 **Das Szenario führt, nicht die Checkliste** (Autor, 2026-12-28): Checks werden nicht schematisch abgearbeitet. Steigung, Nullstelle oder Schnittpunkt dürfen mehrfach und gemischt vorkommen, wo die Szene sie braucht. Die Tabelle ist ein Vorschlag, beim Bau darf sie sich ändern.
 
-Je Kapitel sieben, davon zwei oder drei große. Die erste ist immer Ablesen oder kurzes Einsetzen.
+Je Kapitel acht, vier vor jeder Entscheidung (Autor, 2026-12-28; die Tabelle nennt nur den ersten Entwurf), davon zwei oder drei große. Die erste ist immer Ablesen oder kurzes Einsetzen.
 
 | Kapitel | vor Entscheidung 1 | vor Entscheidung 2 |
 |---|---|---|
 | Funkstille | Tiefe aus dem Protokoll ablesen · **Zuordnung:** Welche Sonarspuren sinken gleichmäßig (U-Boot), welche nicht (Wal, Schwarm)? · Gleichung aus der Tabelle · Druck in einer Tiefe (1 bar an der Oberfläche, 1 bar mehr je 10 m) | Radius nach einer Stunde · **linear oder quadratisch:** Radius, Umfang, Fläche und Tiefe den beiden Arten zuordnen · Fläche nach der ersten Zeit |
 | Die Luft wird knapp | Vorrat am Anfang ablesen · Gleichung aus dem Graphen · Vorrat zu einem Zeitpunkt · Zeitpunkt zu einem Vorrat (**umformen**) | neuer Verbrauch aus zwei Messungen · neue Gleichung · Reicht es ohne Sparen? |
 | Das Rendezvous | Wann taucht die Kapsel ins Wasser ein? · **Zuordnung:** Funksprüche zu Graphen · Tiefe des U-Boots · Wann und wo treffen sie sich, wenn beide sofort starten? (**umformen**) | neue Gleichung des U-Boots · Abstand zu einem Zeitpunkt · **Welche Kapseln holen es nie ein?** (parallel oder langsamer) |
-| Auftauchen | Weg bis zum Halt · Luft bei einem Tempo · zwei Tauchpläne vergleichen: Welcher ist wann oben? (**umformen**) · Höhe zu einem Zeitpunkt | Steigung des üblichen Sinkflugs · Höhe über dem Mast · Gleichung durch zwei Punkte |
+| Auftauchen | Höhe nach einigen Minuten bei festem Tempo · Luft bei einem Tempo · zwei Tauchpläne vergleichen: Welcher ist wann oben? (**umformen**) · Höhe zu einem Zeitpunkt | Steigung des üblichen Sinkflugs · Höhe über dem Mast · Gleichung durch zwei Punkte |
 
 ## Gleichungsumformer
 

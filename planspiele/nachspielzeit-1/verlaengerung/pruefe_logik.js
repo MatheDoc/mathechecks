@@ -10,7 +10,7 @@ for (const w of P.LAEDEN) for (const l of Kern.alleFaelle(P.FAELLE)) {
     ok(k + m === s.n && R > 0 && R < K0 && T1 > 0 && s.Rj > 0 && s.Rj < R, wo + ' Bereich'); ok(l.zins === 'hoeher' ? s.p2 > s.p && A2 > A && N > m + 1 : s.p2 < s.p && A2 < A && N < m - 1, wo + ' Fall');
     /* Lösungen Jahr für Jahr nachgespielt */
     let r = R; for (let j = 0; j < m; j++) r = r * q2 - A2; ok(Math.abs(r) < .05, wo + ' neue Annuität läuft nicht auf 0'); r = R; let j = 0; while (r * q2 > A) { r = r * q2 - A; j++; } ok(j === Math.ceil(N) - 1, wo + ' letztes Jahr'); ok(Math.abs(T1 * q2 ** N - A) < .01, wo + ' A = T1 q^n');
-    const F = P.fragen(s); ok(F.length === 7 && F.every((f, i) => (f.wert === Kern.GROSS) === (i === 2 || i === 5)), wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.every((f, i) => (f.wert === Kern.GROSS) === (i === 2 || i === 5)), wo + ' Fragen');
     F.forEach((f, j) => { ids[f.id] = (ids[f.id] || 0) + 1; if (f.zusammen) zusammen[f.id] = (zusammen[f.id] || 0) + 1; ok(P.LEUTE[f.wer], wo + ' Person'); ok(!j || F[j - 1].wer !== f.wer, wo + ' zweimal dieselbe Person');
       ok(L(f.soll).every(v => isFinite(v) && v > 0) && Kern.stimmt(f, f.soll) && Kern.stimmt(f, L(f.soll).map(r2)), `${wo} ${f.id} ${f.soll}`);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(f[k], `${wo} ${f.id} ${k}`)); f.bekannt.forEach(b => textOk(P.rueckmeldung(f, b.wert), wo + ' ' + f.id)); textOk(P.rueckmeldung(f, L(f.soll).map(v => v * 2 + 9)), wo); });

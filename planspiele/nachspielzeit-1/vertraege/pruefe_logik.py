@@ -63,7 +63,7 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     gleich(wo + ' anderes Angebot bringt weniger', 1, X < konto(b0, (t + r, p)))
     soll = {'summe': b0 + b1, 'mehr': b1 - b0, 'auf': konto(b0, (n, p)), 'aufzins': konto(b0, (n, p)) - b0, 'frueher': heute(b1, 1), 'wenigerfrueher': b1 - heute(b1, 1),
             'phase2': suche(lambda v: float(konto(b0, (t, p1), (r, v))) - X, 0, 100), 'phase1': suche(lambda v: b0 * (1 + p1 / 100) ** v * (1 + p2 / 100) ** r - X, 0, 100), 'offen': off,
-            'zinssatz': suche(lambda v: off * (1 + v / 100) ** h - x, 0, 100), 'dauer': suche(lambda v: off * f ** v - x, 0, 200), 'einjahr': konto(off, (1, p)), 'entgeht': konto(off, (1, p)) - off}
+            'zinssatz': suche(lambda v: off * (1 + v / 100) ** h - x, 0, 100), 'dauer': suche(lambda v: off * f ** v - x, 0, 200), 'einjahr': konto(off, (1, p)), 'entgeht': konto(off, (1, p)) - off, 'anteil': 100 * so / G}
     for i, v, weg in s['fragen']:
         gleich(f'{wo} {i}', v, soll[i])
         wege(f'{wo} {i}', weg)

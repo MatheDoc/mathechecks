@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Laden wählen (Junas Café, Bos Fitnessstudio, Viktors Hotel; Schlüssel `cafe`, `fitness`, `hotel`).
 2. **Die Zinsbindung endet:** Drei Fragen klären, wie der Kredit steht. Dann nennt die Bank den neuen Zinssatz, eine Frage dazu. Onkel Ralle rät falsch, **Entscheidung 1**: Welche neue Annuität hält das geplante Ende?
-3. **Ereignis:** Die alte Annuität soll bleiben. Drei Fragen, dann **Entscheidung 2**: Nach wie vielen Jahren ist der Kredit abbezahlt?
+3. **Ereignis:** Die alte Annuität soll bleiben. Vier Fragen, dann **Entscheidung 2**: Nach wie vielen Jahren ist der Kredit abbezahlt?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -23,7 +23,7 @@ Im Lauf stehen oben die Restschuld und darunter jede Zahlung, geteilt in Zinsen 
 
 ## Fragen
 
-Fünf kleine und zwei große.
+Sechs kleine und zwei große.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -34,6 +34,7 @@ Fünf kleine und zwei große.
 | 5 | klein | Unterschied der beiden Annuitäten oder Summe der Zahlungen mit der neuen |
 | 6 | groß | Restschuld in 3 bis 5 Jahren mit der alten Annuität (neuer Zinssatz) |
 | 7 | klein | Tilgung im nächsten Jahr, also $T_1$ für Entscheidung 2 |
+| 8 | klein | Tilgung im Jahr darauf (wächst mit dem Zinsfaktor) |
 
 ## Wertung
 

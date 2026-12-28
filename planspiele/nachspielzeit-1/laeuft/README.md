@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Person wählen (Turnerin Mila, Schlagersänger Rudi, Torwart Henk; Schlüssel `mila`, `rudi`, `henk`).
 2. **Sparplan (Endwert):** Am Karriereende soll ein Ziel erreicht sein. Vier Fragen zur ersten Idee, Onkel Ralle rät falsch, dann **Entscheidung 1**: Welche Zahlung im Jahr ist nötig?
-3. **Ereignis:** Verband, Plattenfirma oder Verein will den Vertrag sofort beenden und bietet eine einmalige Summe. Drei Fragen, dann **Entscheidung 2 (Barwert)**: Ab welchem Betrag wird angenommen?
+3. **Ereignis:** Verband, Plattenfirma oder Verein will den Vertrag sofort beenden und bietet eine einmalige Summe. Vier Fragen, dann **Entscheidung 2 (Barwert)**: Ab welchem Betrag wird angenommen?
 4. Bilanz.
 
 End- und Barwert sind gemischt (Autor, 2026-12-27): Das Formelblatt zeigt immer beide Formeln, welche passt, entscheidet man selbst. Der Barwert kommt hier zum ersten Mal und ohne Umstellen, die langen Umformungen folgen in „Rente mit 34“.
@@ -18,7 +18,7 @@ End- und Barwert sind gemischt (Autor, 2026-12-27): Das Formelblatt zeigt immer 
 
 ## Fragen
 
-Fünf kleine und zwei große. Alle bis auf Frage 3 haben zwei Fassungen.
+Sechs kleine und zwei große. Alle bis auf die Fragen 3 und 8 haben zwei Fassungen.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -29,6 +29,7 @@ Fünf kleine und zwei große. Alle bis auf Frage 3 haben zwei Fassungen.
 | 5 | klein | Summe aller Zahlungen aus dem Vertrag oder Abstand zum Angebot |
 | 6 | groß | alles aus dem Vertrag gespart: nach wie vielen Jahren ist das Ziel erreicht oder wie viel ist am Vertragsende da (Endwert) |
 | 7 | klein | eine einzelne Zahlung auf heute bezogen |
+| 8 | klein | Zinsen auf das Angebot im ersten Jahr |
 
 ## Lauf
 

@@ -84,7 +84,7 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     eins = rest(K, W, 1, p, vor)
     # höchste Rente, bei der nach N Jahren nichts fehlt
     rente = suche(lambda v: -float(rest(K, v, N, p, vor)), 0, K)
-    soll = {'monat': W / 12, 'nurzinsen': konto(K, (1, p)) - K, 'zinsen1': eins + W - K, 'stand1': eins, 'rente': rente, 'weniger': W - rente, 'anteil': 100 * rente / W, 'einzeln': WC, 'spaeter': WB, 'vorsprung': abs(WB - WC)}
+    soll = {'monat': W / 12, 'nurzinsen': konto(K, (1, p)) - K, 'zinsen1': eins + W - K, 'stand1': eins, 'rente': rente, 'weniger': W - rente, 'anteil': 100 * rente / W, 'einzeln': WC, 'spaeter': WB, 'vorsprung': abs(WB - WC), 'davonzinsen': float(WB) - sum([b] * (M - d)) if WB > WC else float(WC) - c1 - c2}
     for i_, v, weg in s['fragen']:
         gleich(f'{wo} {i_}', v, soll[i_], 1e-8)
         wege(f'{wo} {i_}', weg)

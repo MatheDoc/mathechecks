@@ -45,7 +45,7 @@ Wie in „Unter Null“: jede mindestens zwei Schritte und die schwierigste Aufg
 
 ## Fragen
 
-**Das Szenario führt, nicht die Checkliste** (Autor, 2026-12-28): Checks werden nicht schematisch abgearbeitet. pq-Formel, Scheitelpunkt oder Schnittpunkt dürfen mehrfach und gemischt vorkommen, wo die Szene sie braucht. Die Tabelle ist ein Vorschlag, beim Bau darf sie sich ändern.
+**Das Szenario führt, nicht die Checkliste** (Autor, 2026-12-28): Checks werden nicht schematisch abgearbeitet. pq-Formel, Scheitelpunkt oder Schnittpunkt dürfen mehrfach und gemischt vorkommen, wo die Szene sie braucht. Die Tabelle ist ein Vorschlag, beim Bau darf sie sich ändern. Vor jeder Entscheidung stehen vier Fragen (Standard im Kapitelmuster); vor Entscheidung 2 kommt also jeweils noch eine leichte dazu.
 
 | Kapitel | vor Entscheidung 1 | vor Entscheidung 2 |
 |---|---|---|

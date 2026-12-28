@@ -22,6 +22,7 @@ Wechselnder Fall: `hoch`: Das Gebot mit der höchsten Summe ist heute das beste 
 | 5 | klein | Zuwachs in Prozent insgesamt |
 | 6 | groß | Dauer bis zum selben Betrag im Bankhaus |
 | 7 | klein | Guthaben im Bankhaus oder Rückstand auf Phisto |
+| 8 | klein | Zinsen im Bankhaus im ersten Jahr |
 
 Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 

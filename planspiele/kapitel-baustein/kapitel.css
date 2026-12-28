@@ -50,7 +50,7 @@ canvas { display: block; width: 100%; } .bild { background: var(--tief); border-
 .werk { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 11px; }
 .dl { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; font-size: 15px; } .dl b { color: var(--text); text-align: right; font-weight: 650; }
 details summary { cursor: pointer; color: var(--dim); font-size: 14px; } details[open] summary { color: var(--text); margin-bottom: 6px; }
-table { border-collapse: collapse; width: 100%; } td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; } td.n { text-align: right; white-space: nowrap; font: 700 16px Consolas, ui-monospace, monospace; } tr.summe td { border-bottom: 0; border-top: 2px solid var(--dim); color: var(--text); font-weight: 700; }
+table { border-collapse: collapse; width: 100%; } table.bilanz td { padding: 4px 8px; } td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; } td.n { text-align: right; white-space: nowrap; font: 700 16px Consolas, ui-monospace, monospace; } tr.summe td { border-bottom: 0; border-top: 2px solid var(--dim); color: var(--text); font-weight: 700; }
 
 /* Frage und Entscheidung */
 .person { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: start; } .person svg { width: 92px; height: 92px; display: block; }

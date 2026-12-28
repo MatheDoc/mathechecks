@@ -11,7 +11,7 @@ for (const w of P.KLIENTEN) for (const l of Kern.alleFaelle(P.FAELLE)) {
     /* Konto Jahr für Jahr */
     const konto = (g, r, m, v) => { for (let j = 0; j < m; j++) g = v ? (g + r) * q : g * q + r; return g; }; ok(Math.abs(konto(K, -R, N, vor) - E) < .01 && Math.abs(konto(G, A, M, s.vor2) - E2) < .01, wo + ' Konto'); ok(Math.abs(konto(K, -R, s.k, vor) - G) <= .5001, wo + ' Stand beim Wechsel');
     ok(l.entnahme === 'mehr' ? konto(K, -R, 1, vor) < K && E < K && Z < K : konto(K, -R, 1, vor) > K && E > K && Z > K, wo + ' Fall'); ok(Z2 > E2 && Z2 > Z && s.r2 > A && s.K2 > G, wo + ' Bereich');
-    const F = P.fragen(s); ok(F.length === 7 && F.filter(f => f.wert === Kern.GROSS).length === 2 && F[2].id === 'laufzeit', wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(f => f.wert === Kern.GROSS).length === 2 && F[2].id === 'laufzeit', wo + ' Fragen');
     F.forEach((f, j) => { ids[f.id] = (ids[f.id] || 0) + 1; if (f.zusammen) zusammen[f.id] = (zusammen[f.id] || 0) + 1; ok(P.LEUTE[f.wer], wo + ' Person'); ok(!j || F[j - 1].wer !== f.wer, wo + ' zweimal dieselbe Person'); if (f.wert === Kern.GROSS) ok(F[j - 1].wert === Kern.KLEIN && (!F[j + 1] || F[j + 1].wert === Kern.KLEIN), wo + ' zwei große hintereinander');
       ok(isFinite(f.soll) && f.soll > 0 && Kern.stimmt(f, f.soll) && Kern.stimmt(f, r2(f.soll)), `${wo} ${f.id} ${f.soll}`); if (f.einheit !== '€') ok(Kern.stimmt(f, Math.round(f.soll * 10) / 10), `${wo} ${f.id} auf eine Stelle`);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(f[k], `${wo} ${f.id} ${k}`)); f.bekannt.forEach(b => textOk(P.rueckmeldung(f, b.wert), wo + ' ' + f.id)); textOk(P.rueckmeldung(f, f.soll * 2 + 9), wo); });

@@ -10,7 +10,7 @@ for (const m of P.KLIENTEN) for (const l of Kern.alleFaelle(P.FAELLE)) {
     ok(l.besser === 'a' ? s.a0 > s.K : s.a0 < s.K, wo + ' Fall'); ok(s.a0 < s.summe && s.G < s.summe && s.G >= s.K && s.so > 0 && s.off > 0, wo + ' Bereich');
     /* Lösungen Jahr für Jahr nachgespielt: K angelegt bringt beide Zahlungen, der offene Rest wächst zur Forderung */
     let g = s.K - s.b0; for (let j = 0; j < s.n; j++) g += g * s.p / 100; ok(Math.abs(g - s.b1) < .01, wo + ' Barwert'); g = s.off; for (let j = 0; j < s.m; j++) g += g * s.p / 100; ok(Math.abs(g - s.soll) < .01, wo + ' Rest');
-    const F = P.fragen(s); ok(F.length === 7 && F.filter(q => q.wert === Kern.GROSS).length === 2, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2, wo + ' Fragen');
     F.forEach((q, j) => { ids[q.id] = (ids[q.id] || 0) + 1; ok(P.LEUTE[q.wer], wo + ' Person'); ok(!j || F[j - 1].wer !== q.wer, wo + ' zweimal dieselbe Person'); if (q.wert === Kern.GROSS) ok(F[j - 1].wert === Kern.KLEIN && (!F[j + 1] || F[j + 1].wert === Kern.KLEIN), wo + ' zwei große hintereinander');
       ok(isFinite(q.soll) && Kern.stimmt(q, q.soll) && Kern.stimmt(q, r2(q.soll)), `${wo} ${q.id} ${q.soll}`); if (q.einheit !== '€') ok(Kern.stimmt(q, Math.round(q.soll * 10) / 10), `${wo} ${q.id} auf eine Stelle`);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], `${wo} ${q.id} ${k}`)); q.bekannt.forEach(b => { ok(!Kern.stimmt(q, b.wert), `${wo} ${q.id}: „${b.name}“ gilt als richtig`); textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id); }); textOk(P.rueckmeldung(q, q.soll * 2 + 9), wo); });

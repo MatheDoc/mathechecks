@@ -73,7 +73,7 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     art = s['fragen'][5][0]
     soll = {'anteil': 100 * R / K, 'nurzinsen': konto(K, (1, p)) - K, 'stand1': eins, 'aenderung': abs(eins - K), 'laufzeit': t, 'alter': 34 + t, 'davor': N - t, 'wechsel': R + A, 'einzahlungen': M * A,
             'zahlung': suche(lambda v: float(plan(G, v, M, p, vor2)) - Z2, 0, Z2) if art == 'zahlung' else 0, 'startkapital': suche(lambda v: float(plan(v, A, M, p, vor2)) - Z2, 0, Z2) if art == 'startkapital' else 0,
-            'neuesjahr': neu, 'nurheute': konto(G, (M, p))}
+            'neuesjahr': neu, 'nurheute': konto(G, (M, p)), 'fehltnoch': Z2 - G}
     for i_, v, weg in s['fragen']:
         gleich(f'{wo} {i_}', v, soll[i_], 1e-8)
         wege(f'{wo} {i_}', weg)

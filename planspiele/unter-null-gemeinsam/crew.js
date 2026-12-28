@@ -1,7 +1,7 @@
 'use strict';
 /* Unter Null, ohne Browser: Personen und die Auswahl beider Stufen. Zu jeder Kapsel gehört ein U-Boot (boot). */
 const Crew = (() => {
-  const LEUTE = { brandt: 'Kapitänin Brandt', sina: 'Sina, Sonar', mats: 'Mats, Kran und Kapsel', okafor: 'Dr. Okafor' };
+  const LEUTE = { brandt: 'Kapitänin Brandt', sina: 'Sina, Sonar', mats: 'Mats vom Kran', okafor: 'Dr. Okafor' };
   const BOOTE = [
     { key: 'seepferd', name: 'Seepferd', unter: 'Küste, um 100 Meter', text: 'Zwei Plätze, große Scheiben. Eigentlich nur für Riffe gedacht.', die: 'die Seepferd', Die: 'Die Seepferd', der: 'der Seepferd' },
     { key: 'nautika', name: 'Nautika', unter: 'Kontinentalhang, um 700 Meter', text: 'Das Forschungsboot der Universität, fünf Leute an Bord.', die: 'die Nautika', Die: 'Die Nautika', der: 'der Nautika' },

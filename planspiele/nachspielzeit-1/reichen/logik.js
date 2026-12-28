@@ -45,7 +45,7 @@ const Reichen = (() => {
   const wann = vor => vor ? 'zu Neujahr' : 'zu Silvester', art = vor => vor ? 'am Jahresanfang, also vorschüssig' : 'am Jahresende, also nachschüssig', T = v => tz(v);
   const kapT = (p, K, n) => `${T(K)}\\cdot ${qt(p)}^{${n}}`, vorT = (p, vor) => vor ? '\\cdot ' + qt(p) : '', endT = (p, r, n, vor) => `\\dfrac{${T(r)}${vorT(p, vor)}\\cdot (${qt(p)}^{${n}}-1)}{${T(p / 100)}}`;
 
-  /* Die sieben Fragen: vier zum Entnahmeplan, drei zum neuen Beruf */
+  /* Die acht Fragen: vier zum Entnahmeplan, vier zum neuen Beruf */
   function fragen(s) {
     const { wer, mehr, vor, vor2, K, R, p, q, N, E, Z, t, G, M, A, E2, Z2, r2, K2, wahl } = s, L = [], ich = wer.key, Q = qt(p), i = p / 100, [, traum] = wer.traum, neuerTraum = wer.traum[3];
     /* Fällt ein Fehlerwert zufällig mit der Lösung zusammen, gilt er als richtig und bekommt keine eigene Rückmeldung */
@@ -90,6 +90,9 @@ const Reichen = (() => {
         tipp: vor2 ? `Zuerst kommt zu Neujahr die Einzahlung dazu. Dann gibt es auf alles ein Jahr Zinsen.` : `Zuerst gibt es ein Jahr Zinsen auf das Guthaben. Eingezahlt wird erst danach, zu Silvester.`, weg: vor2 ? `$(${T(G)}+${T(A)})\\cdot ${Q}\\approx ${T(cent(G1))}$` : `$${T(G)}\\cdot ${Q}+${T(A)}\\approx ${T(cent(G1))}$`, merke: `Nach einem Jahr sind ${eur(cent(G1))} auf dem Konto` }),
      () => v2({ id: 'nurheute', wer: 'bank', frage: `Schauen wir nur auf das Geld, das schon da ist, also ${eur(G)}. Wie viel wird daraus in ${jahren(M)}, ganz ohne die neuen Einzahlungen?`, soll: GM, bekannt: [[G * (1 + M * i), 'der Betrag ohne die Zinsen auf die Zinsen'], [GM - G, 'nur der Betrag der Zinsen'], [E2, 'der Betrag mit den Einzahlungen'], [G + M * A, 'das Geld mit den Einzahlungen, aber ohne Zinsen']],
         tipp: `Ein Betrag, viele Jahre: Hier hilft $K_n=K_0\\cdot q^n$.`, weg: `$${kapT(p, G, M)}\\approx ${T(cent(GM))}$`, merke: `Das Geld von heute wird in ${jahren(M)} zu ${eur(cent(GM))}` })][wahl[6]]();
+    /* 7: leicht */
+    v2({ id: 'fehltnoch', wer: 'praktikantin', frage: `${neuerTraum} kostet ${eur(Z2)}. Wie viel fehlt dafür heute noch?`, soll: Z2 - G, bekannt: [[Z2, 'der ganze Preis'], [G, 'das Geld, das schon da ist'], [Z2 + G, 'die Summe der beiden Beträge'], [Z2 - M * A, 'der Preis weniger alle Einzahlungen']],
+      tipp: `Vergleiche den Preis mit dem Geld, das heute auf dem Konto ist.`, weg: `$${T(Z2)}-${T(G)}=${T(Z2 - G)}$`, merke: `Zum größeren Traum fehlen heute ${eur(Z2 - G)}` });
     return L;
   }
 

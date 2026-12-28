@@ -13,7 +13,7 @@ for s, wo, f in alle():
     gleich(wo + ' E2', s['E2'], heute(p, m, P, not vor))
     gleich(wo + ' E2 läuft leer', konto(s['E2'], p, m, -P, not vor), 0, fest=1e-3)
     soll = {'eingezahlt': n0 * S, 'erste': konto(S, p, n0 - 1), 'topf': topf, 'sparrate': suche(lambda x: konto(0.0, p, n0, x) - Z, 0, Z) if 'sparrate' in f else 0, 'wunschzeit': reicht(G, p, W, vor), 'zinsjahr': G * p / 100, 'geschenkt': topf - n0 * S,
-            'nochda': heute(p, m, rc, vor), 'reichtneu': reicht(K, p, P, not vor), 'renteneu': suche(lambda x: -konto(K, p, m, -x, not vor), 0, K) if 'renteneu' in f else 0, 'mehrpreis': P - rc, 'prozent': 100 * (P - rc) / rc}
+            'nochda': heute(p, m, rc, vor), 'reichtneu': reicht(K, p, P, not vor), 'renteneu': suche(lambda x: -konto(K, p, m, -x, not vor), 0, K) if 'renteneu' in f else 0, 'mehrpreis': P - rc, 'prozent': 100 * (P - rc) / rc, 'monat': P / 12}
     # der Topf vom Anfang, k Jahre lang ausgezahlt, ist der Barwert der übrigen Zahlungen
     gleich(wo + ' nach k Jahren', K, konto(G, p, k, -rc, vor), fest=0.5)
     vergleiche(wo, f, soll)

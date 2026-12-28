@@ -52,6 +52,8 @@ const Portraet = (() => {
         tipp: `Gesucht ist $K_n$ nach ${jahren(t)}.`, weg: `$${T(G)}\\cdot ${Q}^{${t}}\\approx ${T(cent(hier))}$`, merke: `Bei uns wären es nach ${jahren(t)} ${eur(cent(hier))}` }),
      () => v2({ id: 'rueckstand', wer: 'ewig', frage: `Das ist mir zu lang. Wie viel weniger hätten wir nach denselben ${jahren(t)} zu bieten, mit unseren ${pz(p)}?`, soll: X - hier, bekannt: [[hier, 'der ganze Betrag bei uns'], [X - G, 'der ganze Zuwachs bei Phisto'], [X - G * (1 + t * i), 'der Unterschied ohne Zinsen auf die Zinsen']],
         tipp: `Rechne erst aus, was bei uns nach ${jahren(t)} da ist.`, weg: `$${T(X)}-${T(G)}\\cdot ${Q}^{${t}}\\approx ${T(cent(X - hier))}$`, merke: `Nach ${jahren(t)} fehlen bei uns ${eur(cent(X - hier))}` })][wahl[6]]();
+    v2({ id: 'zinsen1', wer: ich, frage: `Bis dahin ist es noch lange hin. Wie viele Euro Zinsen gibt es bei euch gleich im ersten Jahr?`, soll: G * i, bekannt: [[G * q, 'das Guthaben mit den Zinsen zusammen'], [hier - G, `der Betrag der Zinsen in ${jahren(t)}`], [G * p, 'das Hundertfache, denn Prozent heißt Hundertstel']],
+      tipp: `Das sind ${pz(p)} von ${eur(G)}.`, weg: `$${T(G)}\\cdot ${T(i)}${B.gl(G * i)}${T(cent(G * i))}$`, merke: `Bei uns gibt es im ersten Jahr ${eur(cent(G * i))} Zinsen` });
     return L;
   }
 

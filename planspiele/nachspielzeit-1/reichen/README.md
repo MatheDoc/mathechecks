@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Person wählen (Turnerin Mila, Schlagersänger Rudi, Torwart Henk; Schlüssel `mila`, `rudi`, `henk`). Jede hat einen Traum mit Preis: Turnhalle, Ausflugsschiff, Torwartschule.
 2. **Kapitalabbau:** Vom Ersparten wird jedes Jahr derselbe Betrag abgehoben. Vier Fragen, Onkel Ralle rät falsch, dann **Entscheidung 1**: Welche Summe ist am Ende noch da?
-3. **Ereignis:** Nach einigen Jahren kommt ein neuer Beruf, jetzt wird eingezahlt. Drei Fragen, dann **Entscheidung 2** zum **Kapitalaufbau**: Welche Summe ist danach da?
+3. **Ereignis:** Nach einigen Jahren kommt ein neuer Beruf, jetzt wird eingezahlt. Vier Fragen, dann **Entscheidung 2** zum **Kapitalaufbau**: Welche Summe ist danach da?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -18,7 +18,7 @@ Der Zahltag der Einzahlungen wird unabhängig davon gezogen (`vor2`). Der Kontos
 
 ## Fragen
 
-Fünf kleine und zwei große. Alle bis auf Frage 3 haben zwei Fassungen.
+Sechs kleine und zwei große. Alle bis auf die Fragen 3 und 8 haben zwei Fassungen.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -29,6 +29,7 @@ Fünf kleine und zwei große. Alle bis auf Frage 3 haben zwei Fassungen.
 | 5 | klein | was der Wechsel vom Abheben zum Einzahlen im Jahr ausmacht oder Summe der Einzahlungen |
 | 6 | groß | nötige Zahlung im Jahr oder nötiges Startkapital für den größeren Traum |
 | 7 | klein | Kontostand nach dem ersten Jahr oder was aus dem Geld von heute allein wird |
+| 8 | klein | was zum größeren Traum heute fehlt |
 
 Mit den Entscheidungen kommen damit alle Größen außer $q$ vor.
 

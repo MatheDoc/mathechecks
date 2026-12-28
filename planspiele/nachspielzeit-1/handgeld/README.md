@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Person wählen (Mika, E-Sportler; Dario, Rapper; Leni, Fußballerin; Schlüssel `mika`, `dario`, `leni`).
 2. Ein großer Betrag kommt auf einmal. Vier Fragen, dann rät Onkel Ralle falsch, dann **Entscheidung 1**: Wie viel muss heute aufs Konto, damit am Karriereende das Ziel erreicht ist? Im Lauf wächst das Guthaben Jahr für Jahr, daneben blass die Gerade ohne Zinsen auf die Zinsen.
-3. **Ereignis:** Einige Jahre später ändert die Bank den Zinssatz. Drei Fragen, dann **Entscheidung 2**: Welche Summe sagst du für das Karriereende zu?
+3. **Ereignis:** Einige Jahre später ändert die Bank den Zinssatz. Vier Fragen, dann **Entscheidung 2**: Welche Summe sagst du für das Karriereende zu?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -21,7 +21,7 @@ Im Konto steht eine Zeitleiste mit „heute“, Karriereende und dem Zinssatz ü
 
 ## Fragen
 
-Fünf kleine und zwei große. Vier der kleinen haben zwei Fassungen, die großen wechseln Fassung oder Person.
+Sechs kleine und zwei große. Vier der kleinen haben zwei Fassungen, die großen wechseln Fassung oder Person.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -32,6 +32,7 @@ Fünf kleine und zwei große. Vier der kleinen haben zwei Fassungen, die großen
 | 5 | klein | Guthaben beim Zinswechsel |
 | 6 | klein | Zinsen im nächsten Jahr oder Unterschied zum alten Zinssatz |
 | 7 | groß | Zinssatz aus Anfang, Ende und Laufzeit |
+| 8 | klein | Zinsen, die bis heute dazugekommen sind |
 
 Nach dem Anfangskapital fragt niemand vorher, das wäre die Entscheidung.
 

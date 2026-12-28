@@ -39,7 +39,7 @@ const Handgeld = (() => {
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe, nah: (q, w, x) => q.einheit === '€' ? Math.max(.6, 2e-5 * Math.abs(x)) : q.einheit === '%' || q.einheit === 'Jahre' ? .06 : 5e-5,
     knapp: (q, w) => q.einheit && Math.abs(w - q.soll) <= .01 * q.soll ? 'Das ist knapp daneben. Rechne mit ungerundeten Zwischenwerten.' : '' });
 
-  /* Die sieben Fragen: vier zum neuen Vertrag, drei nach dem Zinswechsel. Vor und nach jeder großen steht eine leichte oder eine Entscheidung. */
+  /* Die acht Fragen: vier zum neuen Vertrag, vier nach dem Zinswechsel. Vor und nach jeder großen steht eine leichte oder eine Entscheidung. */
   function fragen(s) {
     const { wer, n, p1, q1, A, m, rest, p2, q2, Km, X, W, pA, a, b, nb, c, d, k, pd, wahl } = s, T = [], ich = wer.key, E = tz(X * p1 / 100);
     const neu = o => T.push({ wert: KLEIN, einheit: '€', tol: 1, hinweis: '', ...o, bekannt: o.bekannt.map(([wert, name]) => ({ wert, name })) }), JZ = { einheit: 'Jahre', tol: .06, hinweis: 'Auf eine Nachkommastelle gerundet genügt.' }, PZ = { einheit: '%', tol: .06, hinweis: 'Auf eine Nachkommastelle gerundet genügt.' };
@@ -81,6 +81,9 @@ const Handgeld = (() => {
     z2({ id: 'zinssatz', ...PZ, wert: GROSS, wer: fremd ? 'praktikantin' : 'mutter', frage: fremd ? `Eine andere Bank wirbt mit einem Plakat: „Bei uns werden aus ${eur(c)} in ${jahren(k)} ganze ${eur(d)}!“ Der Zinssatz steht nirgends, nicht einmal klein gedruckt. Wie hoch ist er?` : `Mein Sparbrief war auch nicht schlecht! Aus ${eur(c)} sind in ${jahren(k)} ${eur(d)} geworden. Welcher Zinssatz war das eigentlich?`, soll: pd,
       bekannt: [[100 * (d - c) / c / k, 'der Zinssatz ohne Zinsen auf die Zinsen'], [100 * (d - c) / c, 'das Wachstum über die ganze Zeit'], [qd, 'der Zinsfaktor'], [pd / 100, 'der Zinssatz als Dezimalzahl'], [100 * qd, 'der Prozentsatz, auf den das Guthaben in einem Jahr wächst']],
       tipp: `Gegeben sind $K_0$, $K_n$ und $n$. Bestimme zuerst den Zinsfaktor $q$, daraus den Zinssatz.`, weg: `$q=\\sqrt[${k}]{\\frac{${tz(d)}}{${tz(c)}}}\\approx ${tz(qd, 4)}$, also $p\\approx ${tz(pd, 2)}$`, merke: `${fremd ? 'Die andere Bank zahlt' : 'Der Sparbrief brachte'} rund ${kurz(pd, 1)}${NB}%` });
+    /* 7: leicht */
+    z2({ id: 'bisher', wer: 'bank', frage: `${fremd ? 'Plakate kann jeder drucken.' : 'Kein schlechter Sparbrief!'} Unser Konto war aber auch fleißig: Angelegt wurden ${eur(A)}. Wie viele Euro Zinsen sind bis heute dazugekommen?`, soll: Km - A, bekannt: [[Km, 'das ganze Guthaben von heute'], [A * p1 / 100, 'nur die Zinsen im ersten Jahr'], [m * A * p1 / 100, 'der Betrag ohne Zinsen auf die Zinsen']],
+      tipp: `Wie viel heute auf dem Konto ist, steht im Notizblock.`, weg: `$${Kt}-${tz(A)}=${tz(cent(cent(Km) - A))}$`, merke: `Bis heute sind ${eur(cent(Km - A))} Zinsen dazugekommen` });
     return T;
   }
 

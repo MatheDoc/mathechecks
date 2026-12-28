@@ -2,7 +2,9 @@
 
 Planspiel zu linearen Funktionen nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`). Entwurf mit allen Kapiteln: `docs/plattform/unter-null-kapitelplan.md`. Der Rahmen kommt aus `../kapitel-baustein/`.
 
-Stand 2026-12-28: Alle vier Kapitel sind gebaut. `funkstille/` hat der Autor gesichtet, `luft/`, `rendezvous/` und `auftauchen/` noch nicht.
+Stand 2026-12-28: Alle vier Kapitel sind gebaut. `funkstille/`, `luft/` und `rendezvous/` hat der Autor gesichtet, `auftauchen/` noch nicht.
+
+Je Kapitel vier Fragen vor jeder Entscheidung. Mats vom Kran rät vor beiden Entscheidungen zu einem falschen Wert. Sein Ansatz ist aber eine Hilfe: Er nennt einen richtigen ersten Schritt und sagt selbst, was er weglässt. Der Rat soll nicht zusätzlich verunsichern (Autor, 2026-12-28).
 
 ## Gemeinsame Dateien
 

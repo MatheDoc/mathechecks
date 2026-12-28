@@ -10,7 +10,7 @@ for (const m of P.KLIENTEN) for (const l of Kern.alleFaelle(P.FAELLE)) {
     ok(l.zins === 'steigt' ? s.p2 > s.p1 : s.p2 < s.p1, wo + ' Zinswechsel'); ok(s.K0 < s.H && s.A >= s.K0 && s.A < s.H && s.m >= 4 && s.rest >= 5, wo + ' Bereich');
     /* Lösungen Jahr für Jahr nachgespielt */
     let g = s.K0; for (let j = 0; j < s.n; j++) g += g * s.p1 / 100; ok(Math.abs(g - s.Z) < .01, wo + ' Anlage'); g = s.A; for (let j = 0; j < s.n; j++) g += g * (j < s.m ? s.p1 : s.p2) / 100; ok(Math.abs(g - s.soll) < .01, wo + ' Zusage');
-    const F = P.fragen(s); ok(F.length === 7 && F.filter(q => q.wert === Kern.GROSS).length === 2, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 2, wo + ' Fragen');
     F.forEach((q, j) => { ids[q.id] = (ids[q.id] || 0) + 1; ok(P.LEUTE[q.wer], wo + ' Person'); ok(!j || F[j - 1].wer !== q.wer, wo + ' zweimal dieselbe Person'); if (q.wert === Kern.GROSS) ok(F[j - 1].wert === Kern.KLEIN && (!F[j + 1] || F[j + 1].wert === Kern.KLEIN), wo + ' zwei große hintereinander');
       ok(isFinite(q.soll) && Kern.stimmt(q, q.soll) && Kern.stimmt(q, q.einheit ? r2(q.soll) : q.soll), `${wo} ${q.id} ${q.soll}`); if (['Jahre', '%'].includes(q.einheit)) ok(Kern.stimmt(q, q.id === 'satz' ? q.soll : Math.round(q.soll * 10) / 10), `${wo} ${q.id} auf eine Stelle`);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], `${wo} ${q.id} ${k}`)); q.bekannt.forEach(b => { ok(!Kern.stimmt(q, b.wert), `${wo} ${q.id}: „${b.name}“ gilt als richtig`); textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id); }); textOk(P.rueckmeldung(q, q.soll * 2 + 9), wo); });

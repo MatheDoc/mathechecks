@@ -14,7 +14,7 @@ for (const kap of da) {
   const { Kern, P } = lade(pathToFileURL(path.join(HIER, '..', kap, 'x')).href, '../../funktionen-gemeinsam/fn.js', kap[0] === 'u' ? '../../unter-null-gemeinsam/crew.js' : '../../zenit-gemeinsam/team.js'), pkt = Kern.STUFEN, t0 = performance.now(), summe = {}, liste = roh[kap] = []; let n = 0, lang = 0;
   for (const o of P.OBJEKTE) for (const f of Kern.alleFaelle(P.FAELLE)) for (let i = 0; i < je; i++) {
     const s = P.partie(o.key, 1000 * i + 17, f), wo = [kap, o.key, ...Object.values(f), i].join('/'), F = P.fragen(s); n++;
-    ok(Object.entries(f).every(([k, v]) => s[k] === v), wo + ' Fall'); ok(F.length === 7 && F.filter(q => q.wert === Kern.GROSS).length >= 2, wo + ' Fragen');
+    ok(Object.entries(f).every(([k, v]) => s[k] === v), wo + ' Fall'); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length >= 2, wo + ' Fragen');
     F.forEach((q, j) => {
       const w = `${wo} ${q.id}`; ok(P.LEUTE[q.wer], w + ' Person'); ok(!j || F[j - 1].wer !== q.wer, w + ' zweimal dieselbe Person'); ok(L(q.soll).length && L(q.soll).every(isFinite) && Kern.stimmt(q, q.soll), w + ' Lösung ' + q.soll);
       if (!q.antippen) { const g = q.tol < .005 ? 1e6 : 100; ok(Kern.stimmt(q, L(q.soll).map(x => Math.round(x * g) / g)), w + ' gerundet'); if (q.nk != null) ok(Kern.stimmt(q, L(q.soll).map(x => +x.toFixed(q.nk))), w + ' auf nk'); }

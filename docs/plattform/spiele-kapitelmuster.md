@@ -12,7 +12,9 @@ Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokum
 3. **Ereignis**, das eine Größe ändert, dann wieder Fragen, Entscheidung und Lauf.
 4. **Bilanz:** jede Frage und Entscheidung mit Punkten und Lösungsweg-Stufe (allein, Tipp, Beratung).
 
-Richtwert aus dem Preiskampf: acht Fragen (fünf kleine, drei große) und zwei Entscheidungen. Das ist keine Grenze: Gibt das Szenario mehr her und ist es mathematisch interessant, dürfen es etwas mehr sein (Autor, 2026-12-23; Das Patent hat neun).
+**Standard: acht Fragen und zwei Entscheidungen, aufgeteilt in vier Fragen, Entscheidung, vier Fragen, Entscheidung** (Autor, 2026-12-28). Er gilt für neue und umgebaute Kapitel. Begründete Ausnahme: „Gute Jahre, schlechte Jahre“ und „Auf den Cent“ stellen die achte Frage erst nach der zweiten Entscheidung, weil die letzte Zahlung deren Ergebnis braucht (4, 3 und 1). Ältere Kapitel mit anderer Aufteilung (etwa 5 und 3) oder neun Fragen bleiben vorerst, wie sie sind.
+
+**Ziel der Entscheidung** (Feld `ziel`): ein vollständiger Satz, der sagt, was erreicht werden soll und welche Bedingung dabei gilt, danach die Rundung. Nicht länger als nötig (Autor, 2026-12-28).
 
 ## Zufall
 

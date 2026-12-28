@@ -22,6 +22,7 @@ Wechselnder Fall: `zins`: `steigt` (früher wecken) oder `faellt` (später wecke
 | 5 | klein | Guthaben beim Zinssatzwechsel |
 | 6 | groß | Guthaben beim alten Wecker oder nötiger Zinssatz |
 | 7 | klein | Zinsen im nächsten Jahr oder fehlender Betrag |
+| 8 | klein | Zinsen, die im Schlaf dazugekommen sind |
 
 Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 

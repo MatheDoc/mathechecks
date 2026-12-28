@@ -57,7 +57,7 @@ for nr, s in enumerate(json.load(open(sys.argv[1], encoding='utf-8'))):
     f = 1 + p1 / 100
     soll = {'zinsen': s['X'] * p1 / 100, 'einjahr': konto(s['X'], (1, p1)), 'faktor': f, 'satz': s['pA'], 'wunsch': W, 'wunschzins': W - s['W'],
             'doppelt': suche(lambda x: f ** x - 2, 0, 200), 'dauer': suche(lambda x: s['a'] * f ** x - s['b'], 0, 200), 'zwischen': Km, 'naechstes': Km * D(str(p2)) / 100,
-            'unterschied': abs(Km * D(str(p2)) / 100 - Km * D(str(p1)) / 100), 'zinssatz': suche(lambda x: s['c'] * (1 + x / 100) ** s['k'] - s['d'], 0, 100)}
+            'unterschied': abs(Km * D(str(p2)) / 100 - Km * D(str(p1)) / 100), 'zinssatz': suche(lambda x: s['c'] * (1 + x / 100) ** s['k'] - s['d'], 0, 100), 'bisher': Km - A}
     for k, v, weg in s['fragen']:
         gleich(f'{wo} {k}', v, soll[k])
         wege(f'{wo} {k}', weg)

@@ -50,6 +50,8 @@ const Ewig = (() => {
         tipp: `Das sind ${pz(p)} von ${eur(A)}.`, weg: `$${t(A)}\\cdot ${t(i)}${B.gl(A * i)}${t(cent(A * i))}$`, merke: `Phistos Geld bringt ${eur(cent(A * i))} Zinsen im Jahr` }),
      () => v2({ id: 'angebotluecke', wer: ich, frage: `Und wenn ich vom Angebot nur die Zinsen nehme? Wie viel weniger hätte ich dann im Jahr als mit der Rente?`, soll: P - A * i, bekannt: [[A * i, 'der Betrag der Zinsen'], [P, 'die ganze Rente'], [P + A * i, 'die Summe aus beidem']],
         tipp: `Die Zinsen sind ${pz(p)} von ${eur(A)}. Vergleiche sie mit der Rente.`, weg: `$${t(P)}-${t(A)}\\cdot ${t(i)}${B.gl(P - A * i)}${t(cent(P - A * i))}$`, merke: `Nur mit Zinsen auf Phistos Geld fehlen ${eur(cent(P - A * i))} im Jahr` })][wahl[6]]();
+    v2({ id: 'naechste', wer: 'moder', frage: `Eines noch zum Vertrag: Die nächste Zahlung von ${eur(P)} kommt erst in einem Jahr. Wie viel ist sie heute wert?`, soll: P / q, bekannt: [[P * q, 'der Wert, wenn in die Zukunft statt zurück gerechnet wird'], [P * (1 - i), 'der Betrag, wenn die Zinsen einfach abgezogen werden'], [P - P / q, 'nur der Unterschied']],
+      tipp: `Welcher Betrag wächst mit ${pz(p)} in einem Jahr auf ${eur(P)}?`, weg: `$\\frac{${t(P)}}{${Q}}\\approx ${t(cent(P / q))}$`, merke: `Die nächste Zahlung ist heute ${eur(cent(P / q))} wert` });
     return L;
   }
 

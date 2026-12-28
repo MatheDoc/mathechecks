@@ -64,7 +64,7 @@ const Vertraege = (() => {
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe, nah: (q, w, x) => q.einheit === '€' ? Math.max(.6, 2e-5 * Math.abs(x)) : .06,
     knapp: (q, w) => Math.abs(w - q.soll) <= .01 * q.soll ? 'Das ist knapp daneben. Rechne mit ungerundeten Zwischenwerten.' : '' });
 
-  /* Die sieben Fragen: vier vor dem Umschlag, drei zur Ratenzahlung */
+  /* Die acht Fragen: vier vor dem Umschlag, vier zur Ratenzahlung */
   function fragen(s) {
     const { wer, bei, b0, b1, n, p, q, summe, G, so, off, an, h, x, ps, hn, wahl } = s, T = [], ich = wer.key, t = v => tz(v), Q = `${qt(p)}`;
     const neu = o => T.push({ wert: KLEIN, einheit: '€', tol: 1, hinweis: '', ...o, bekannt: o.bekannt.map(([wert, name]) => ({ wert, name })) }), eins = { hinweis: 'Auf eine Nachkommastelle gerundet genügt.', tol: .06 };
@@ -108,6 +108,9 @@ const Vertraege = (() => {
         tipp: `Bei der Bank kämen in dem Jahr ${pz(p)} Zinsen dazu.`, weg: `$${t(off)}\\cdot ${Q}=${t(off * q)}$`, merke: `Nach einem Jahr müssten es ${eur(off * q)} sein` }),
      () => v2({ id: 'entgeht', wer: ich, frage: `Die ${eur(off)} könnten ja auch auf meinem Konto liegen. Wie viele Euro Zinsen entgehen mir im ersten Jahr?`, soll: off * p / 100, bekannt: [[off * q, 'der Betrag mit den Zinsen zusammen'], [G * p / 100, 'der Betrag für das ganze vereinbarte Geld'], [so * p / 100, 'der Betrag für den Teil, der sofort kommt']],
         tipp: `Gesucht sind die Zinsen für ein Jahr: ${pz(p)} von ${eur(off)}.`, weg: `$${t(off)}\\cdot ${t(p / 100)}=${t(off * p / 100)}$`, merke: `Im ersten Jahr entgehen ${eur(off * p / 100)} Zinsen` })][wahl[6]]();
+    /* 7: leicht */
+    v2({ id: 'anteil', ...eins, einheit: '%', wer: 'praktikantin', frage: `Mal ehrlich: Wie viel Prozent vom vereinbarten Geld kommen heute wirklich?`, soll: 100 * so / G, bekannt: [[100 * off / G, 'der Anteil, der noch fehlt'], [so / G, 'der Anteil als Dezimalzahl, nicht in Prozent'], [100 * G / so, 'das vereinbarte Geld gemessen an der Zahlung heute, nicht umgekehrt'], [100 * so / off, 'die Zahlung heute, gemessen am offenen Rest']],
+      tipp: `Das ganze vereinbarte Geld sind 100${NB}%.`, weg: `$\\frac{${t(so)}}{${t(G)}}\\cdot 100\\approx ${tz(100 * so / G, 2)}$`, merke: `Heute kommen ${kurz(100 * so / G, 1)}${NB}% vom vereinbarten Geld` });
     return T;
   }
 

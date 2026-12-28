@@ -68,7 +68,7 @@
     stelle: s => ({ rede: ['phisto', `Erst ${pz(s.p)}, dann ${pz(s.p2)}, das sind im Schnitt ${kurz((s.p + s.p2) / 2, 3)}${NB}%. Damit werden aus ${eur(s.K0)} nach ${kurz(s.mittel, 1)}${NB}Jahren ${eur(s.Z)}. Aufgerundet also ${Math.ceil(s.mittel)}.`],
       auftrag: 'Nach wie vielen Jahren soll der Wecker jetzt klingeln?', ziel: `Ziel: das erste Silvester, an dem das Geld reicht. Die ${jahre(s.m)} Schlaf bis heute zählen mit.`, einheit: 'Jahre', knopf: 'Wecker umstellen', leer: 'Trage eine Anzahl Jahre ein.' }) });
 
-  S_.starte({ key: 'wecken', titel: 'Bitte wecken', logik: L, ablauf: [0, 1, 2, 3, wecker, 4, 5, 6, umstellen], formeln: ['zinseszins'], links, meldung, kulisse: NachtBilder.halle, z: { wach: true },
+  S_.starte({ key: 'wecken', titel: 'Bitte wecken', logik: L, ablauf: [0, 1, 2, 3, wecker, 4, 5, 6, 7, umstellen], formeln: ['zinseszins'], links, meldung, kulisse: NachtBilder.halle, z: { wach: true },
     start: { titel: 'Wen bringst du ins Bett?', text: 'Alle drei brauchen Geld und haben noch zu wenig davon. Zeit haben sie dafür genug: Sie schlafen, und das Konto arbeitet. Such dir jemanden aus und stell den Wecker auf das richtige Jahr.' },
     saetze: s => [`Beim nächsten Mal kann der Zinssatz auch ${s.zins === 'steigt' ? 'fallen' : 'steigen'}.`] });
 })();

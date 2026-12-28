@@ -17,6 +17,6 @@ for s, wo, f in alle():
         r = c['e']
         if abs(c['z'] - c['a'] * M['p'] / 100) > 0.51 or c['z'] + c['t'] != M['A']: falsch.append(c['nr'])
     soll = {'zins1': K0 * p / 100, 'tilgung1': K0 - konto(K0, p, 1, -a1), 'nachjahr': konto(K0, p, 1, -a1), 'zeilen': falsch, 'nurzinsen': n * K0 * p / 100, 'nichts': konto(K0, p, n), 'tilgungk': A - Zk, 'zinsenk': A - Tk,
-            'anfangk': Zk * 100 / p, 'gezahlt': k * A, 'tilgungnaechste': Tk + Tk * p / 100}
+            'anfangk': Zk * 100 / p, 'gezahlt': k * A, 'tilgungnaechste': Tk + Tk * p / 100, 'gesparte': n - k}
     vergleiche(wo, f, soll)
 schluss()

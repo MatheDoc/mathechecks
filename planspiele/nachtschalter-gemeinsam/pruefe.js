@@ -10,7 +10,7 @@ export function pruefe(url, { rund, basis, eigen, felder, je = 1000 }) {
     const summe = {}, liste = [], t0 = performance.now(), wert = {};
     for (let i = 0; i < je; i++) {
       const s = P.partie(w.key, 1000 * i + 17, l), wo = [w.key, ...Object.values(l), i].join('/'), F = P.fragen(s); n++; liste.push(s);
-      ok(Object.entries(l).every(([k, v]) => s[k] === v), wo + ' Fall'); ok(F.length === 7 && F.filter(f => f.wert === Kern.GROSS).length === 2, wo + ' Fragen');
+      ok(Object.entries(l).every(([k, v]) => s[k] === v), wo + ' Fall'); ok(F.length === 8 && F.filter(f => f.wert === Kern.GROSS).length === 2, wo + ' Fragen');
       F.forEach((f, j) => {
         ids[f.id] = (ids[f.id] || 0) + 1; ok(P.LEUTE[f.wer], wo + ' Person'); ok(!j || F[j - 1].wer !== f.wer, wo + ' zweimal dieselbe Person ' + f.id);
         ok(L(f.soll).length && L(f.soll).every(v => isFinite(v) && v > 0) && Kern.stimmt(f, f.soll) && Kern.stimmt(f, L(f.soll).map(r2)), `${wo} ${f.id} ${f.soll}`);

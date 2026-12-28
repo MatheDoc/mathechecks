@@ -184,7 +184,7 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 | `spiel` | `SPIEL.kapitel('<key>')`, siehe „Ein Planspiel aus Kapiteln“. Im Browser bleibt daneben nur der letzte Fall (`planspiel-<spiel>-<key>`). |
 | `schluessel`, `guthaben` | nur ohne `spiel`: Schlüssel im `localStorage` und Startpunkte. Gespeichert werden der letzte Fall und das beste Ergebnis je Auswahl. |
 | `logik`, `auswahl` | Objekt aus `logik.js`; drei Karten der Auswahl mit `key`, `name`, `unter`, `text`; in allen Kapiteln einer Stufe dieselben drei (Regel in `docs/plattform/spiele-kapitelmuster.md`) |
-| `ablauf` | Nummern der Fragen und Entscheidungen, etwa `[0, 1, 2, 3, 4, menge, 5, 6, 7, vertrag]` |
+| `ablauf` | Nummern der Fragen und Entscheidungen, etwa `[0, 1, 2, 3, menge, 4, 5, 6, 7, vertrag]` |
 | `texte`, `leute` | wie im Beispiel; Personen siehe „Leute“. `texte.start.hilfe` ersetzt den Satz über Rechner und Zettel im Startbild. |
 | `bild(x, W, H, m)`, `kulisse(c, W, H, t)` | zeichnen Auswahlkarte und Hintergrund (`t` in Sekunden) |
 | `links(s)`, `rechts(s)`, `male()` | HTML der Seitenspalten; `male` zeichnet danach die Bilder darin |

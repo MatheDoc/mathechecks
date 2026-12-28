@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Laden wählen (Junas Café, Bos Fitnessstudio, Viktors Hotel; Schlüssel `cafe`, `fitness`, `hotel`).
 2. **Der fleckige Plan:** Über die letzten drei Zeilen des Tilgungsplans lief Kaffee, das Steuerbüro braucht die Restschuld. Vier Fragen, Onkel Ralle rät falsch, dann **Entscheidung 1**: Welche Restschuld meldest du?
-3. **Ereignis:** Jemand will den Laden in einigen Jahren kaufen. Drei Fragen, dann **Entscheidung 2**: Welche Ablösesumme nennst du?
+3. **Ereignis:** Jemand will den Laden in einigen Jahren kaufen. Vier Fragen, dann **Entscheidung 2**: Welche Ablösesumme nennst du?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -23,7 +23,7 @@ Im Lauf stehen oben die Restschuld mit der genannten Summe und darunter jede Zah
 
 ## Fragen
 
-Fünf kleine und zwei große.
+Sechs kleine und zwei große.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -34,6 +34,7 @@ Fünf kleine und zwei große.
 | 5 | klein | Summe der Zahlungen bis zum Verkauf oder Zahl der Zahlungen, die danach entfallen |
 | 6 | groß | nötige Zahlung für eine vorgegebene Restschuld oder Restschuld bei höherer Zahlung |
 | 7 | klein | Zinsen oder Tilgung im nächsten Jahr |
+| 8 | klein | was vom Kredit schon getilgt ist |
 
 ## Wertung
 

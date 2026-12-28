@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Laden wählen (Junas Café, Bos Fitnessstudio, Viktors Hotel; Schlüssel `cafe`, `fitness`, `hotel`).
 2. Vier Fragen: Was kostet der Laden, dann drei am Tilgungsplan eines kleinen Kredits über drei Jahre. Der Bankberater nennt die Bedingungen für den großen Kredit, Onkel Ralle rät falsch, **Entscheidung 1**: Wie hoch darf der Kredit höchstens sein, wenn jedes Jahr nur ein bestimmter Betrag drin ist?
-3. **Ereignis:** Die Bank bewilligt den Kredit, den der Laden wirklich braucht. Drei Fragen, dann der Vertrag und **Entscheidung 2**: Welche Annuität kommt in den Vertrag?
+3. **Ereignis:** Die Bank bewilligt den Kredit, den der Laden wirklich braucht. Vier Fragen, dann der Vertrag und **Entscheidung 2**: Welche Annuität kommt in den Vertrag?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -27,7 +27,7 @@ Im Lauf stehen oben die Restschuld und darunter jede Zahlung, geteilt in Zinsen 
 
 ## Fragen
 
-Fünf kleine und zwei große; die kleinen haben zwei Fassungen.
+Sechs kleine und zwei große; die kleinen haben bis auf Frage 8 zwei Fassungen.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -38,6 +38,7 @@ Fünf kleine und zwei große; die kleinen haben zwei Fassungen.
 | 5 | klein | Zinsen oder Tilgung im ersten Jahr beim großen Kredit |
 | 6 | groß | Laufzeit bei gegebener Zahlung über $A = T_1 \cdot q^n$ |
 | 7 | klein | Zinsen insgesamt oder Zahlung beim Angebot einer anderen Bank |
+| 8 | klein | die eigene Zahlung im Monat |
 
 ## Wertung
 

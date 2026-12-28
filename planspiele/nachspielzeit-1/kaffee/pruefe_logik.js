@@ -9,7 +9,7 @@ for (const w of P.LAEDEN) for (const l of Kern.alleFaelle(P.FAELLE)) {
     const s = P.ziehe(w.key, l.fleck, 1000 * i + 17), wo = [w.key, l.fleck, i].join('/'), { K0, A, q, E, E2, m, Z, davor, T } = s; n++; liste.push(s); arten.add([K0, s.n, s.p, s.k, m].join());
     ok(s.plan.every((z, j) => Math.abs(z[1] + z[2] - z[3]) < 1e-6 && Math.abs(z[0] - z[2] - z[4]) < 1e-6 && (!j || z[0] === s.plan[j - 1][4])) && s.plan.length === s.k && Z[2][4] === E, wo + ' Plan'); ok(s.offen >= 2 && s.k >= 4 && s.k + m + s.offen === s.n && E2 > 0 && E2 < E && s.ziel < E2 && s.AZ > A && s.B > A && s.EB > 0, wo + ' Bereich');
     ok(Math.abs(P.rest(K0, q, A, s.k) - E) < .1, wo + ' Formel und Plan'); ok(P.stufe(P.rest(K0, q, A, s.k + m), E2) === 'gut', wo + ' Formel von Anfang an');
-    const F = P.fragen(s); ok(F.length === 7 && F.filter(f => f.wert === Kern.GROSS).length === 2, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 8 && F.filter(f => f.wert === Kern.GROSS).length === 2, wo + ' Fragen');
     F.forEach((f, j) => { ids[f.id] = (ids[f.id] || 0) + 1; if (f.zusammen) zusammen[f.id] = (zusammen[f.id] || 0) + 1; ok(P.LEUTE[f.wer], wo + ' Person'); ok(!j || F[j - 1].wer !== f.wer, wo + ' zweimal dieselbe Person'); if (f.wert === Kern.GROSS) ok(F[j - 1].wert === Kern.KLEIN && (!F[j + 1] || F[j + 1].wert === Kern.KLEIN), wo + ' zwei große hintereinander');
       ok(L(f.soll).every(v => isFinite(v) && v > 0) && Kern.stimmt(f, f.soll) && Kern.stimmt(f, L(f.soll).map(r2)), `${wo} ${f.id} ${f.soll}`);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(f[k], `${wo} ${f.id} ${k}`)); f.bekannt.forEach(b => textOk(P.rueckmeldung(f, b.wert), wo + ' ' + f.id)); textOk(P.rueckmeldung(f, L(f.soll).map(v => v * 2 + 9)), wo); });

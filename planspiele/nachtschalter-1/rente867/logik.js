@@ -50,6 +50,8 @@ const Rente867 = (() => {
         tipp: 'Vergleiche den neuen Preis mit der alten Rente.', weg: `$${t(P)}-${t(rc)}${B.gl(P - rc)}${t(cent(P - rc))}$`, merke: `Das Kurhaus kostet ${eur(cent(P - rc))} mehr im Jahr` }),
      () => v2({ id: 'prozent', ...B.PROZENT, wer: 'klamm', frage: `Die Aufsicht hat eine Frage zur Rechnung. Um wie viel Prozent ist das Kurhaus teurer geworden?`, soll: 100 * (P / rc - 1), bekannt: [[100 * P / rc, 'der neue Preis in Prozent vom alten'], [100 * (1 - rc / P), 'der Unterschied, gemessen am neuen Preis'], [P / rc - 1, 'der Unterschied als Dezimalzahl']],
         tipp: 'Vergleiche den Unterschied mit dem alten Preis.', weg: `$\\left(\\frac{${t(P)}}{${t(rc)}}-1\\right)\\cdot 100\\approx ${tz(100 * (P / rc - 1), 2)}$`, merke: `Der Preis ist um ${kurz(100 * (P / rc - 1), 2)}${NB}% gestiegen` })][wahl[6]]();
+    v2({ id: 'monat', wer: ich, frage: `${eur(P)} im Jahr klingt nach viel, aber dafür gibt es auch Moorbäder. Wie viel ist das im Monat?`, soll: P / 12, bekannt: [[P * 12, 'der Betrag für zwölf Jahre'], [rc / 12, 'der Betrag beim alten Preis'], [P / 10, 'ein Zehntel davon'], [P / 52, 'der Betrag für eine Woche']],
+      tipp: 'Ein Jahr hat zwölf Monate.', weg: `$${t(P)}:12${B.gl(P / 12)}${t(cent(P / 12))}$`, merke: `Der neue Preis sind ${eur(cent(P / 12))} im Monat` });
     return L;
   }
 

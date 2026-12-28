@@ -12,6 +12,6 @@ for s, wo, f in alle():
     gleich(wo + ' E2', s['E2'], suche(lambda x: -konto(F, p2, l, -x), 0, F * 2), 1e-7)
     D_ = round(R - x, 2)
     gleich(wo + ' F', F, konto(D_, p, j, -A), fest=0.02); gleich(wo + ' L', L, konto(F, p2, l - 1, -Av), fest=0.0051); gleich(wo + ' letzte', letzte, L * (1 + p2 / 100), fest=0.0051)
-    soll = {'pause': konto(R, p, 1), 'tilgung': R - konto(R, p, 1, -A), 'ohneschatz': konto(R, p, v, -A), 'hoechstens': heute(p, w, A), 'halberschatz': S * p / 100, 'nachschatz': R - S, 'restf': konto(D_, p, j, -A), 'altebleibt': reicht(F, p2, A), 'letzte': L * (1 + p2 / 100)}
+    soll = {'pause': konto(R, p, 1), 'tilgung': R - konto(R, p, 1, -A), 'ohneschatz': konto(R, p, v, -A), 'hoechstens': heute(p, w, A), 'halberschatz': S * p / 100, 'nachschatz': R - S, 'restf': konto(D_, p, j, -A), 'zinsneu': konto(F, p2, 1) - F, 'altebleibt': reicht(F, p2, A), 'letzte': L * (1 + p2 / 100)}
     vergleiche(wo, f, soll, fest=0.02)
 schluss()

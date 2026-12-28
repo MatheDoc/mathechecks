@@ -22,6 +22,7 @@ Wechselnder Fall: `zahltag`: Rente zuerst zu `silvester` (nachschüssig) oder zu
 | 5 | klein | Rest im Topf (Rentenbarwert) |
 | 6 | groß | Dauer zum neuen Preis oder Rente ohne Zuschuss |
 | 7 | klein | Preiserhöhung in Euro oder Prozent |
+| 8 | klein | neuer Preis im Monat |
 
 Wo „oder“ steht, wechselt die Frage von Partie zu Partie.
 

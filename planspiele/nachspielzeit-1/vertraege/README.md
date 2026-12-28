@@ -6,7 +6,7 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Person wählen (Mika, Dario, Leni; Schlüssel `mika`, `dario`, `leni`).
 2. Vertrag B zahlt einen Teil sofort und einen größeren in einigen Jahren. Vertrag A zahlt alles sofort, der Betrag steckt im Umschlag. Vier Fragen, Onkel Ralle rät falsch, dann **Entscheidung 1**: Wie viel muss Vertrag A heute mindestens zahlen? Im Lauf wandert die spätere Zahlung zurück bis heute, dann geht der Umschlag auf.
-3. **Ereignis:** Vertrag A steht, aber es kommt heute nur ein Teil. Drei Fragen, dann **Entscheidung 2**: Welche Restzahlung verlangst du?
+3. **Ereignis:** Vertrag A steht, aber es kommt heute nur ein Teil. Vier Fragen, dann **Entscheidung 2**: Welche Restzahlung verlangst du?
 4. Bilanz.
 
 | Merkmal | Möglichkeiten |
@@ -17,7 +17,7 @@ In beiden Fällen kommt Vertrag A zustande, unabhängig von Entscheidung 1. Wann
 
 ## Fragen
 
-Fünf kleine und zwei große. Alle bis auf Frage 5 haben zwei Fassungen. Alle Beträge vor der ersten Entscheidung stammen aus Vertrag B.
+Sechs kleine und zwei große. Alle bis auf die Fragen 5 und 8 haben zwei Fassungen. Alle Beträge vor der ersten Entscheidung stammen aus Vertrag B.
 
 | Nr. | Art | Inhalt |
 |---|---|---|
@@ -28,6 +28,7 @@ Fünf kleine und zwei große. Alle bis auf Frage 5 haben zwei Fassungen. Alle Be
 | 5 | klein | was vom vereinbarten Geld heute fehlt |
 | 6 | groß | Zinssatz oder Laufzeit zum Vorschlag des Unterhändlers |
 | 7 | klein | offener Betrag nach einem Jahr oder die Zinsen dafür |
+| 8 | klein | Anteil des Geldes, das heute kommt, in Prozent |
 
 Frage 4 geht mit der späteren Zahlung ein Jahr zurück, Entscheidung 1 geht den ganzen Weg bis heute. Das andere Bankangebot bringt immer weniger als die eigene Bank, deshalb bleibt deren Zinssatz der Maßstab.
 

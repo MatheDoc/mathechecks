@@ -45,7 +45,7 @@ const Jahre = (() => {
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe, nah: (q, w, x) => q.id === 'letzte' ? .005 : q.einheit === '€' ? Math.max(.06, q.tol, 2e-5 * Math.abs(x)) : .06,
     knapp: (q, w) => q.id === 'letzte' && Math.abs(w - q.soll) < 1 ? 'Es geht um Cent. Rechne genau mit der Restschuld vom Kontoauszug.' : Math.abs(w - q.soll) <= .01 * q.soll ? 'Das ist knapp daneben. Rechne mit ungerundeten Zwischenwerten.' : '' });
 
-  /* Die sieben Fragen: vier zum ersten Jahr, zwei zum zweiten, die letzte nach dem zweiten Lauf */
+  /* Die acht Fragen: vier zum ersten Jahr, drei zum zweiten, die letzte nach dem zweiten Lauf */
   function fragen(s) {
     const { laden, gut, m, p, q, A, R, S, j, M, T: [a, b], N, schluss, letzte, abstand, wahl } = s, L = [], ich = laden.wer, wn = laden.person, i = p / 100, t = v => tz(v), Q = qt(p);
     /* Fällt ein Fehlerwert zufällig mit der Lösung zusammen, gilt er als richtig und bekommt keine eigene Rückmeldung */
@@ -91,7 +91,13 @@ const Jahre = (() => {
     v2({ id: 'heute', wert: GROSS, wer: 'beraterin', frage: gut ? `Nach der Sondertilgung waren ${eur(a.offen)} offen, seitdem hat ${wn} ${j}-mal ${eur(c)} gezahlt. Wie viel ist heute noch offen?` : `Seit der Pause hat ${wn} ${j}-mal ${eur(c)} gezahlt, heute kommen ${eur(S)} Sondertilgung dazu. Wie viel ist danach noch offen?`, soll: b.offen,
       bekannt: gut ? F5 : [[voll, 'die Restschuld vor der Sondertilgung'], [rest(a.offen - S, q, c, j), 'der Betrag, wenn die Sondertilgung gleich nach der Pause gekommen wäre'], ...F5],
       tipp: gut ? `Hier hilft die Restschuldformel. ${start}` : `Hier hilft die Restschuldformel. ${start} Die Sondertilgung geht erst heute ab.`, weg: gut ? `$${t(a.offen)}\\cdot ${Y}-\\frac{${t(c)}\\cdot (${Y}-1)}{${t(i)}}\\approx ${t(b.offen)}$` : `$${t(a.offen)}\\cdot ${Y}-\\frac{${t(c)}\\cdot (${Y}-1)}{${t(i)}}\\approx ${t(b.vor)}$. Sondertilgung: $${t(b.vor)}-${t(S)}=${t(b.offen)}$.`, merke: gut ? `Heute sind noch ${eur(b.offen)} offen` : `Nach der Sondertilgung sind ${eur(b.offen)} offen` });
-    /* 6: leicht, die letzte Zahlung des Spiels, nach dem zweiten Lauf */
+    /* 6: leicht, was das zweite besondere Jahr an Zinsen bedeutet */
+    const zb = b.offen * i;
+    if (gut) v2({ id: 'pausenzins', wer: 'praktikantin', frage: `Und in der Pause? Ganz umsonst ist die ja nicht. Wie viel zahlt ${wn} der Bank in diesem Jahr trotzdem?`, soll: zb, bekannt: [[c, 'die ganze Annuität'], [c - zb, 'die Tilgung, die ausfällt'], [b.offen * q, 'die Restschuld mit den Zinsen zusammen'], [a.offen * i, 'der Betrag für das Jahr nach der Sondertilgung']],
+      tipp: `In der Tilgungspause fallen nur die Zinsen auf die Restschuld an.`, weg: `$${t(b.offen)}\\cdot ${t(i)}\\approx ${t(cent(zb))}$`, merke: `Im Pausenjahr: ${eur(cent(zb))}, nur Zinsen` });
+    else v2({ id: 'gespart', wer: 'praktikantin', frage: `Und das spart auch noch Zinsen. Wie viele Euro Zinsen fallen im nächsten Jahr weg, weil die ${eur(S)} schon getilgt sind?`, soll: S * i, bekannt: [[zb, 'der Betrag, der trotzdem anfällt'], [b.vor * i, 'der Betrag ohne die Sondertilgung'], [S * q, 'die Sondertilgung mit den Zinsen zusammen']],
+      tipp: `Auf diesen Teil der Schulden verlangt die Bank keine Zinsen mehr.`, weg: `$${t(S)}\\cdot ${t(i)}=${t(cent(S * i))}$`, merke: `Die Sondertilgung spart im nächsten Jahr ${eur(cent(S * i))} Zinsen` });
+    /* 7: leicht, die letzte Zahlung des Spiels, nach dem zweiten Lauf */
     const zl = cent(schluss * i), ct = Math.abs(abstand);
     neu({ id: 'letzte', drei: true, wer: ich, tol: .005, hinweis: 'Auf den Cent genau.', frage: `Die allerletzte Zahlung! Sie muss alles wegräumen, was noch offen ist, samt Zinsen für dieses Jahr. Wie hoch ist sie?`, soll: letzte, bekannt: [[b.soll, 'die Annuität der Jahre davor'], [schluss, 'nur die Restschuld, noch ohne Zinsen'], [zl, 'nur der Betrag der Zinsen']],
       tipp: `Im letzten Jahr wird die ganze Restschuld getilgt. Dazu kommen die Zinsen für dieses Jahr.`, weg: `Zinsen: $${t(schluss)}\\cdot ${t(i)}\\approx ${t(zl)}$. Letzte Zahlung: $${t(schluss)}+${t(zl)}=${t(letzte)}$. Das sind ${ct}${NB}Cent ${abstand > 0 ? 'mehr' : 'weniger'} als sonst, weil die Annuität auf Cent gerundet ist.`, merke: `Letzte Zahlung: ${eur(letzte, 2)}, ${ct}${NB}Cent ${abstand > 0 ? 'mehr' : 'weniger'} als sonst` });

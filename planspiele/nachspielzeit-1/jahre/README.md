@@ -6,10 +6,10 @@ Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Plan in `docs/plattform/n
 
 1. Laden wählen (Junas Café, Bos Fitnessstudio, Viktors Hotel; Schlüssel `cafe`, `fitness`, `hotel`).
 2. **Das erste besondere Jahr:** vier Fragen, Onkel Ralle rät falsch, **Entscheidung 1**: Welche Annuität gilt ab jetzt?
-3. **Ereignis:** Zwei bis vier Jahre später kommt das andere Jahr. Zwei Fragen, dann **Entscheidung 2**: Welche Annuität gilt danach?
+3. **Ereignis:** Zwei bis vier Jahre später kommt das andere Jahr. Drei Fragen, dann **Entscheidung 2**: Welche Annuität gilt danach?
 4. **Das letzte Jahr:** eine Frage, die letzte des Spiels: Wie hoch ist die letzte Zahlung auf den Cent? Dann die Bilanz.
 
-Die siebte Frage steht anders als in den übrigen Kapiteln erst nach der zweiten Entscheidung, weil es die letzte Zahlung vorher noch nicht gibt.
+Die achte Frage steht anders als in den übrigen Kapiteln erst nach der zweiten Entscheidung, weil es die letzte Zahlung vorher noch nicht gibt.
 
 | Merkmal | Möglichkeiten |
 |---|---|
@@ -30,7 +30,7 @@ Im Lauf stehen oben die Restschuld (die Sondertilgung gelb) und darunter jede Za
 
 ## Fragen
 
-Fünf kleine und zwei große.
+Sechs kleine und zwei große.
 
 | Nr. | Art | gutes Jahr zuerst | schlechtes Jahr zuerst |
 |---|---|---|---|
@@ -40,7 +40,8 @@ Fünf kleine und zwei große.
 | 4 | klein | wie viele Jahre früher oder Summe der Zahlungen ohne Sondertilgung | ausgefallene Tilgung oder Summe der alten Annuitäten |
 | 5 | klein | Zahl der Annuitäten nach der Pause | Zahl der Zahlungen, die noch bleiben |
 | 6 | groß | Restschuld heute | Restschuld heute nach der Sondertilgung |
-| 7 | klein | letzte Zahlung | letzte Zahlung |
+| 7 | klein | Zahlung im Pausenjahr | gesparte Zinsen im nächsten Jahr |
+| 8 | klein | letzte Zahlung | letzte Zahlung |
 
 ## Wertung
 
