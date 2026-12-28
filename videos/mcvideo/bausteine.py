@@ -35,6 +35,7 @@ from manim import (
     TransformFromCopy,
     RoundedRectangle,
     SVGMobject,
+    Square,
     Text,
     Transform,
     Triangle,
@@ -186,6 +187,37 @@ def graph_im_bild(achsen: Mobject, f: object, farbe: str = t.GRAPH, breite: floa
     y0, y1 = achsen.y_range[0], achsen.y_range[1]
     stellen = [x for x in np.linspace(x0, x1, 4001) if y0 <= f(x) <= y1]
     return achsen.plot(f, x_range=[stellen[0], stellen[-1]], color=farbe, stroke_width=breite)
+
+
+def abweichungen(achsen: Mobject, punkte: Iterable[tuple[float, float]], f: object, farbe: str = t.HERVOR) -> VGroup:
+    """Abweichungen der Punkte vom Graphen von f (Regression): Gruppe aus (senkrechte Strecken, ihre Quadrate).
+
+    Die Quadrate liegen rechts der Strecken; ihre Fläche steht für die quadrierte Abweichung.
+    """
+    strecken, quadrate = VGroup(), VGroup()
+    for x, y in punkte:
+        strecke = Line(achsen.c2p(x, f(x)), achsen.c2p(x, y), color=farbe, stroke_width=5)
+        quadrat = Square(strecke.height, color=farbe, fill_opacity=0.25, stroke_width=2)
+        strecken.add(strecke)
+        quadrate.add(quadrat.next_to(strecke, RIGHT, buff=0))
+    return VGroup(strecken, quadrate)
+
+
+def zeilennamen(block: VGroup, *namen: str | None, groesse: float = 38) -> VGroup:
+    """Namen (TeX, etwa r"\\mathrm{I}") linksbündig vor den Zeilen eines Blocks aus untereinander(); None lässt eine Zeile aus.
+
+    Ergebnis ist je Zeile die Gruppe (Name, Zeile) oder (Zeile,).
+    """
+    breite = max(formel(name, groesse=groesse).width for name in namen if name)
+    links = block.get_left()[0] - 0.4 - breite
+    zeilen = VGroup()
+    for name, zeile in zip(namen, block):
+        if name is None:
+            zeilen.add(VGroup(zeile))
+            continue
+        zeichen = formel(name, groesse=groesse, farbe=t.TEXT_LEISE)
+        zeilen.add(VGroup(zeichen.move_to([links, zeile.get_y(), 0], aligned_edge=LEFT), zeile))
+    return zeilen
 
 
 def legende(*paare: tuple[Mobject, Mobject], abstand: float = 0.4) -> VGroup:

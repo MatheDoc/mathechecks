@@ -21,6 +21,7 @@ from .bausteine import (
     Zahlenstrahl,
     Zahlungsplan,
     Zeitstrahl,
+    abweichungen,
     auftritt,
     aufzaehlung,
     betrag,
@@ -49,6 +50,7 @@ from .bausteine import (
     wortlaut,
     zeichnen,
     zeile_mal_spalte,
+    zeilennamen,
 )
 from .szene import MCSzene
 
@@ -74,6 +76,7 @@ __all__ = [
     "Zahlenstrahl",
     "Zahlungsplan",
     "Zeitstrahl",
+    "abweichungen",
     "auftritt",
     "aufzaehlung",
     "betrag",
@@ -103,4 +106,5 @@ __all__ = [
     "wortlaut",
     "zeichnen",
     "zeile_mal_spalte",
+    "zeilennamen",
 ]
