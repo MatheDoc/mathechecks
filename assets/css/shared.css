@@ -7,7 +7,7 @@
 @import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
 @import "./modul-abschluss.css?v=20261227-umbau";
 @import "./knopf.css?v=20261228-blau";
-@import "./cards.css?v=20261227-rand";
+@import "./cards.css?v=20261228-kante";
 @import "./seite.css?v=20261227-menue";
 @import "./test.css?v=20261227-umbau";
 @import "./recall.css?v=20261227-umbau";
@@ -85,13 +85,14 @@
   --w-work: 1280px;
   /* Leiste links bzw. oben (rahmen.css), in Hell und Dunkel dunkel */
   --leiste: #18193c;
-  --leiste-hoch: #262855;
+  --leiste-hoch: #34376f;
+  /* Knopf ohne Rahmen direkt auf dem Seitengrund, beim Überfahren und offen (.mehr__knopf) */
+  --grund-hover: #292b53;
   --leiste-text: #f0f3ff;
   --leiste-dim: #b5bae5;
   --leiste-akzent: #bac2ff;
   --leiste-wahl: #ffffff;
   --leiste-wahl-text: #272663;
-  /* Gelb hat nur eine Bedeutung: „hier geht es für dich weiter“ (Startseite, Ende des Videos, Modulabschluss) */
   --page-pad-inline: clamp(16px, 2.2vw, 28px);
   --page-pad-top: 12px;
   --scrollbar-thumb: rgba(255, 255, 255, 0.14);
@@ -141,7 +142,8 @@ html.light {
   --menu-text: #4a4a54;
   --menu-text-strong: var(--text-body);
   --leiste: #272663;
-  --leiste-hoch: #373682;
+  --leiste-hoch: #434298;
+  --grund-hover: #d6daf6;
   --scrollbar-thumb: #b8c3d3;
   --scrollbar-track: #e7edf4;
 }

@@ -314,7 +314,7 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
 
 @media (hover: hover) {
     .mehr__knopf:hover {
-        background: var(--accent-soft);
+        background: var(--grund-hover);
     }
 
     .leiste__knopf:hover,
@@ -326,7 +326,7 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
 }
 
 .mehr[open] > .mehr__knopf {
-    background: var(--accent-soft);
+    background: var(--grund-hover);
 }
 
 .leiste .mehr[open] > .mehr__knopf {
@@ -626,6 +626,9 @@ html:not(.gast) .anmelden {
 }
 
 .modulkopf__titel {
+    /* auf einer Grundlinie mit dem Weg zurück */
+    position: relative;
+    top: 1px;
     flex: 0 1 auto;
     min-width: 0;
     margin: 0;
@@ -684,11 +687,14 @@ html:not(.gast) .anmelden {
     display: none;
 }
 
-.modulwahl__modul:hover {
-    background: var(--accent-soft);
+@media (hover: hover) {
+    .modulwahl__modul:hover {
+        background: var(--accent-soft);
+    }
 }
 
-.modulwahl__modul[aria-current] {
+.modulwahl__modul[aria-current],
+.modulwahl__modul[aria-current]:hover {
     background: var(--accent);
     color: var(--on-accent);
     font-weight: 600;
@@ -700,19 +706,30 @@ html:not(.gast) .anmelden {
     cursor: not-allowed;
 }
 
-/* Schmal: Titel unter dem Weg zurück, Module über die ganze Breite */
+/* Schmal: Titel neben dem Weg zurück, sonst darunter; Module über die ganze Breite */
 html.leiste-oben .modulkopf {
     grid-template-rows: auto;
     padding-top: 6px;
 }
 
 html.leiste-oben .modulkopf__text {
-    display: block;
+    flex-wrap: wrap;
+    row-gap: 0;
     padding-right: 0;
 }
 
+html.leiste-oben .modulkopf__pfad {
+    max-width: 100%;
+}
+
+/* Steht der Kopf über .mitte, hält er denselben Platz für den Rollbalken frei: Module und Karte schließen bündig ab */
+html.leiste-oben .shell > .kopf {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
 html.leiste-oben .modulkopf__titel {
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     font-size: 1.3rem;
     white-space: normal;
     text-wrap: balance;
@@ -845,6 +862,7 @@ html.leiste-oben .modulwahl__modul {
 @media (hover: hover) {
     .tool-rail__btn:hover {
         border-color: var(--accent);
+        background: var(--accent-soft);
     }
 }
 
@@ -1185,7 +1203,7 @@ body.module-fullscreen .mitte {
 
 .xp-anzeige__summary:hover,
 .xp-anzeige[open] .xp-anzeige__summary {
-    background: var(--accent-soft);
+    background: var(--grund-hover);
 }
 
 .leiste .xp-anzeige[open] .xp-anzeige__summary,
