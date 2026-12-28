@@ -63,7 +63,7 @@ Stand 2026-12-13: Der Prototyp (Neu lernen, Festigen, `lernen.html`) ist mit den
 - **Übergänge** im Player sind einheitlich und je Format fest (keine Nutzereinstellung). Navigation *innerhalb* einer Aktivität bleibt in deren Karte; der Übergang sitzt rechts in der Player-Zeile. „Weiter“ erscheint erst, wenn die Aktivität fertig ist; nach passiven Aktivitäten füllt er sich (Countdown, 8 s) und lässt sich anhalten. Einen Knopf „Überspringen“ gibt es nicht (entschieden 2026-12-07).
 - **Seite:** eine einzige Player-Seite, Format und Stoffauswahl als Parameter, weil Formate über mehrere Lernbereiche reichen. Während einer Einheit **entfällt die Kopfzeile der Seite** (entschieden 2026-12-07). Oben steht nur die **Player-Zeile**: links ✕ (Beenden), in der Mitte der Fortschritt in der Sprache des Formats (Wo stehe ich?: „Frage 4 von 12“; Probeklausur: Aufgabennummern), rechts „Weiter“.
 - **Kartenmaß systemweit einheitlich** (Bibliothek und alle Formate): eine Kartenhöhe (Bühne unter der Leiste, Scrollen nur in der Karte) und eine Kartenbreite. Keine format- oder modulspezifischen Maße; Unterschiede im Inhalt (z. B. größere Schrift im Test, Video mittig) regelt das Modul innerhalb der Karte. Ausnahme: das Skript als Lesetext in natürlicher Länge.
-- **Werkzeugleiste** rechts überall gleich; der Player meldet je Schritt das laufende Modul, dessen Sperren gelten (gesperrte Werkzeuge ausgegraut mit Grund).
+- **Werkzeugleiste** rechts überall gleich; die Module sperren nichts (entschieden 2026-12-28). Was ein Format nicht anbietet, blendet es aus, statt es auszugrauen.
 - Der Player trägt das Format als `context_key` in die Ereignisse ein (heute `free`). So lässt sich später zeigen, über welche Formate eine Quote entstanden ist.
 
 ### Modul und Format (bestätigt 2026-12-02)
@@ -82,7 +82,7 @@ Die Schnittstelle ist ein kleiner **Katalog von Reglern**, die jedes Modul anbie
 |---|---|---|
 | Rückmeldung | sofort / am Ende / keine | Wo stehe ich?: am Ende |
 | Lösungen | jederzeit / nach Abgabe / nie | Wo stehe ich?: nach Abgabe |
-| Hilfen | Sperren der Werkzeugleiste (umgesetzt) | Wo stehe ich?, Probeklausur: nur Rechner und Notizen |
+| Hilfen | Auswahl der Werkzeuge in der Leiste (noch zu bauen) | Wo stehe ich?, Probeklausur: nur Rechner und Notizen |
 | Aufgabe | zufällig / fest / aus vorgegebenem Pool | Wo stehe ich?: Pool; Arbeitsblatt: fest |
 | Zeit | keine / Zeitlimit | Probeklausur (optional) |
 | Abschluss | eigener Modulabschluss / meldet an das Format | jedes Format: meldet |
@@ -318,7 +318,7 @@ Noch kein Format gebaut. Der Player-Prototyp mit Neu lernen und Festigen (2026-1
 Außerdem umgesetzt:
 
 - Bühne für alle Bibliotheksmodule mit Checks (Training, Test, Recall, Feynman, Video, Warm-Up; `ui/check-stage.js`, seit 2026-11-30): ein Check zur Zeit, Wechsel über die Reiter. Die Seite scrollt nicht; alle Karten sind gleich hoch und breit und beginnen an derselben Stelle; gescrollt wird in der Karte. Navigation innerhalb einer Aktivität ist Fußzeile der Karte; unter der Karte ist keine Aktionszeile reserviert (`--stage-actions-h: 0`). Das Video skaliert auf die Kartenhöhe. Maße als Tokens `--stage-gap`, `--stage-actions-h` in `shared.css`.
-- Werkzeugleiste überall gleich (`ui/tool-panel.js`): Tipps, Beispiel, KI-Hilfe, Notizen, Rechner, Vollbild, Stift; Sperren je Modul (`MODULE_LOCKS`).
+- Werkzeugleiste überall gleich (`ui/tool-panel.js`): Tipps, Beispiel, Notizen, Rechner, Blatt, Stift, in Training und Feynman dazu der KI-Partner; keine Sperren.
 - Modulabschluss in der Karte statt Popup, mit Empfehlung (2026-12-14); Warm-Up-Quote (2026-12-14); kein Haken-Icon in Kartenköpfen.
 - Feed, Session-Fortschritt, geteilte Sessions und Dashboard abgebaut (2026-12-21, `20261221120000_feed_und_dashboard_entfernen.sql`); die Session ist nur noch die Auswahl von Meine Checks.
 - Skript als Lesetext mit Beispielen, Check-Anker nur Beispiel (2026-11-30); Notizen je Check.

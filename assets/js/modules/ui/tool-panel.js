@@ -7,31 +7,18 @@
 // Blatt: kariert, ohne Check-Bezug, nur zum Schreiben mit dem Stift; nichts wird gespeichert, die Striche
 // bleiben bis zum Neuladen der Seite (das Blatt bleibt im DOM, pen-overlay.js zeichnet in der Spalte).
 //
-// Die Leiste ist überall gleich (alle Werkzeuge, gleiche Reihenfolge). Wo ein Werkzeug didaktisch nicht passt,
-// ist es gesperrt und nennt den Grund (MODULE_LOCKS). KI-Hilfe gibt es, wo die sichtbare Karte einen Auftrag
-// registriert hat. Der sichtbare Check kommt aus der Bühne (ui/check-stage.js, Ereignis „check-stage:change“).
+// Kein Werkzeug ist gesperrt, auch nicht in Test und Recall: Ob man hineinschaut, entscheidet man selbst. Was es auf
+// einer Seite nicht gibt, fehlt in der Leiste (KI-Lernpartner nur in Training und Feynman, tool-rail.html). Seinen
+// Auftrag meldet die sichtbare Karte (registerKiPrompt). Der sichtbare Check kommt aus der Bühne (ui/check-stage.js),
+// im Skript aus dem gelesenen Abschnitt (skript-heading-nav.js), jeweils als Ereignis „check-stage:change“.
 // Öffnen/Andocken der Spalte: assets/js/calculator/dock.js (window.toggleCalculatorOverlay).
 
 import { fetchBeispielHtml } from "../beispiel-loader.js?v=20261127-venn";
 import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261228-achsen";
 import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261221-blatt";
 
-// Sperren je Modul mit Grund (Tooltip). Test und Recall: Abruf ohne Hilfen; der Rechner bleibt frei.
-const WITHOUT_HELP = (what) => ({
-  tipps: `${what} ohne Hilfen`,
-  beispiel: `${what} ohne Hilfen`,
-  ki: `${what} ohne Hilfen`,
-  notizen: `${what} ohne Hilfen`,
-});
-const MODULE_LOCKS = {
-  test: WITHOUT_HELP("Im Test"),
-  recall: WITHOUT_HELP("Im Recall"),
-  feynman: {
-    tipps: "In Feynman erklärst du selbst, ohne Tipps",
-  },
-};
 const CHECK_TOOLS = new Set(["tipps", "beispiel", "ki", "notizen"]);
-const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", notizen: "Meine Notizen", rechner: "Rechner", blatt: "Blatt" };
+const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Lernpartner", notizen: "Meine Notizen", rechner: "Rechner", blatt: "Blatt" };
 // Schmal fehlt der Platz für ein Blatt zum Schreiben
 const SCHMAL = window.matchMedia("(max-width: 699.98px)");
 const BEISPIEL_CACHE = new Map();
@@ -83,36 +70,18 @@ function buildTippsList(check) {
   return list;
 }
 
-/* ───────────────────────── Freigabe ───────────────────────── */
+/* ───────────────────────── Zustand der Leiste ───────────────────────── */
 
 function checkId(check) {
   return String(check?.check_id || "");
 }
 
-// Grund, warum ein Werkzeug gerade gesperrt ist; leer = frei.
-function lockReason(tool) {
-  const locked = MODULE_LOCKS[moduleKey]?.[tool];
-  if (locked) return locked;
-  if (tool === "blatt" && SCHMAL.matches) return "Das Blatt gibt es auf größeren Bildschirmen";
-  if (!CHECK_TOOLS.has(tool)) return "";
-  if (!currentCheck) return "Kein Check ausgewählt";
-  if (tool === "tipps" && !getTipps(currentCheck).length) return "Für diesen Check gibt es noch keine Tipps";
-  if (tool === "ki" && !kiPrompts.has(checkId(currentCheck))) return "KI-Hilfe gibt es zur Trainingsaufgabe";
-  return "";
-}
-
-const isAllowed = (tool) => !lockReason(tool);
+const isAllowed = (tool) => tool !== "blatt" || !SCHMAL.matches;
 
 function sync() {
   const open = isOpen();
   document.querySelectorAll("#toolRail [data-tool]").forEach((button) => {
-    const tool = button.dataset.tool;
-    const reason = lockReason(tool);
-    const label = button.dataset.label || (button.dataset.label = button.getAttribute("aria-label") || "");
-    // aria-disabled statt disabled: der Tooltip mit dem Grund bleibt sichtbar
-    button.setAttribute("aria-disabled", reason ? "true" : "false");
-    button.title = reason ? `${label}: ${reason}` : label;
-    button.setAttribute("aria-pressed", open && activeTool === tool ? "true" : "false");
+    button.setAttribute("aria-pressed", open && activeTool === button.dataset.tool ? "true" : "false");
   });
 }
 
@@ -126,10 +95,11 @@ async function typeset(node) {
   }
 }
 
-// Nur das Werkzeug: der Check steht schon im Modulkopf.
+// Nur das Werkzeug: der Check steht schon im Modulkopf. Das Skript zeigt alle Checks, dort steht er dabei.
 function setTitle(tool) {
   const title = $("toolRefTitle");
-  if (title) title.textContent = TOOL_LABELS[tool] || "";
+  const zusatz = moduleKey === "skript" && CHECK_TOOLS.has(tool) && currentCheck ? ` zu Check ${currentCheck.Nummer}` : "";
+  if (title) title.textContent = `${TOOL_LABELS[tool] || ""}${zusatz}`;
 }
 
 function renderKi(body, token) {
@@ -302,10 +272,9 @@ export function selectTool(tool) {
     return;
   }
   showTool(tool);
-  if (!isOpen()) {
-    pendingOpen = true;
-    window.toggleCalculatorOverlay(true);
-  }
+  if (!isOpen()) pendingOpen = true;
+  // Nur der Rechner bleibt über den Seitenwechsel offen
+  window.toggleCalculatorOverlay(true, { merken: tool === "rechner" });
 }
 
 /* ───────────────────────── Schnittstelle für Module ───────────────────────── */
@@ -315,8 +284,7 @@ function setToolCheck(check) {
   const changed = checkId(check) !== checkId(currentCheck);
   currentCheck = check || null;
   if (isOpen() && activeTool && CHECK_TOOLS.has(activeTool)) {
-    if (!isAllowed(activeTool)) closeColumn();
-    else if (changed) void renderReference(activeTool);
+    if (changed) void renderReference(activeTool);
   }
   sync();
 }
@@ -325,7 +293,8 @@ function setToolCheck(check) {
 export function registerKiPrompt(id, { build, intro = "" } = {}) {
   if (!id || typeof build !== "function") return;
   kiPrompts.set(String(id), { build, intro });
-  sync();
+  // Neue Aufgabe bei offener Spalte: Der Knopf muss den neuen Auftrag kopieren
+  if (isOpen() && activeTool === "ki" && String(id) === checkId(currentCheck)) void renderReference("ki");
 }
 
 /* ───────────────────────── Verdrahtung ───────────────────────── */
@@ -346,10 +315,9 @@ function bind() {
 
   window.addEventListener("calculator:visibility", (event) => {
     if (event.detail?.open) {
-      // Ohne Auswahl über die Leiste geöffnet (z. B. gespeicherter Zustand): Rechner, falls erlaubt
+      // Ohne Auswahl über die Leiste geöffnet (z. B. gespeicherter Zustand): Rechner
       if (!pendingOpen) {
-        if (isAllowed("rechner")) showTool("rechner");
-        else closeColumn();
+        showTool("rechner");
       }
     } else {
       flushNote();
@@ -363,10 +331,9 @@ function bind() {
     if (event.detail?.check) setToolCheck(event.detail.check);
   });
 
-  // Beim Laden schon offen (gespeicherter Zustand aus dock.js): als Rechner führen oder schließen
+  // Beim Laden schon offen (gespeicherter Zustand aus dock.js): als Rechner führen
   if (isOpen()) {
-    if (isAllowed("rechner")) showTool("rechner");
-    else closeColumn();
+    showTool("rechner");
   }
   sync();
 }

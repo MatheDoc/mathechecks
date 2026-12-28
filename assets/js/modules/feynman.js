@@ -17,7 +17,7 @@ import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluatio
 import { initCheckStage } from "./ui/check-stage.js?v=20261228-gruss";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261228-blau";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261228-achsen";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261228-vollbild2";
 import { vennKontext } from "../visuals/venn.js?v=20261228-achsen";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 
@@ -1102,7 +1102,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     }
 
     async function zeigeAbschluss() {
-      let ergebnis = { text: "Diesmal ohne KI-Auswertung. Der Durchgang zählt nicht für deine Quote. Mit dem KI-Auftrag in der Werkzeugleiste kannst du deine Erklärung von einem KI-Chat deiner Wahl prüfen lassen." };
+      let ergebnis = { text: "Diesmal ohne KI-Auswertung. Der Durchgang zählt nicht für deine Quote. Mit dem KI-Partner in der Werkzeugleiste kannst du deine Erklärung von einem KI-Chat deiner Wahl prüfen lassen." };
       if (istGewertet()) {
         // Mit dem Abschluss steht das Ergebnis fest: Offenes wird aufgelöst, zählt aber mit seinem Score.
         const record = recordOnce();
@@ -1227,7 +1227,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     vergleichBtn.addEventListener("click", zeigeVergleich);
     wechselBtns.forEach((btn) => btn.addEventListener("click", () => void wechsle(btn.dataset.fyWechsel)));
 
-    // Ersatz für eine eigene KI (z. B. ohne Konto): Auftrag über die Werkzeugleiste (Werkzeug „KI-Hilfe“).
+    // Ersatz für eine eigene KI (z. B. ohne Konto): Auftrag über die Werkzeugleiste (Werkzeug „KI-Partner“).
     registerKiPrompt(checkId, {
       intro: "Mit diesem Auftrag wird ein KI-Chat deiner Wahl zum Lernpartner nach der Feynman-Methode: Du erklärst, er fragt nach und zeigt dir, was in deiner Erklärung noch fehlt.",
       build: async () => (istWeg()

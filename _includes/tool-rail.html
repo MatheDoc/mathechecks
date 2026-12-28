@@ -2,8 +2,8 @@
 Werkzeugleiste der Modulseiten (Layout module, nicht auf der Übersicht): rechts, mit der Leiste oben als Leiste unten (rahmen.css).
 Jeder Knopf blendet etwas zur Aufgabe ein oder aus, keiner verlässt die Seite. Skript und Arbeitsblatt stehen in der
 Modulleiste, Vollbild neben dem Menü (module/kopf.html); hier steht nur „Beenden“, solange das Vollbild an ist.
-Oben, was zum sichtbaren Check gehört, darunter die allgemeinen Werkzeuge. Wo ein Werkzeug nicht passt, ist es gesperrt
-und nennt den Grund: assets/js/modules/ui/tool-panel.js. Tipps, Beispiel, KI, Notizen, Rechner und Blatt öffnen die Spalte
+Oben, was zum sichtbaren Check gehört, darunter die allgemeinen Werkzeuge. Nichts ist gesperrt; den KI-Lernpartner gibt es
+nur in Training und Feynman (assets/js/modules/ui/tool-panel.js). Tipps, Beispiel, KI, Notizen, Rechner und Blatt öffnen die Spalte
 (_includes/calculator.html). Stift = flüchtige Markierung auf dem Seiteninhalt (nicht gespeichert), Notizen = gespeicherter
 eigener Text; der Stift wirkt im Inhalt und in Beispiel, Tipps und Blatt der Spalte, nie in Leisten, Rechner, Notizen.
 {% endcomment %}
@@ -11,7 +11,9 @@ eigener Text; der Stift wirkt im Inhalt und in Beispiel, Tipps und Blatt der Spa
   <div class="tool-rail__group tool-rail__group--check" role="group" aria-label="Zum Check">
     <button type="button" class="tool-rail__btn" data-tool="tipps" aria-pressed="false" title="Tipps zum Check" aria-label="Tipps zum Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Tipps</span></button>
     <button type="button" class="tool-rail__btn" data-tool="beispiel" aria-pressed="false" title="Beispiel zum Check" aria-label="Beispiel zum Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Beispiel</span></button>
-    <button type="button" class="tool-rail__btn" data-tool="ki" aria-pressed="false" title="KI-Hilfe zur Aufgabe" aria-label="KI-Hilfe zur Aufgabe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 14.06 4 20"/><path d="m14 4 1.5 3.5L19 9l-3.5 1.5L14 14l-1.5-3.5L9 9l3.5-1.5Z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg><span>KI-Hilfe</span></button>
+{% if page.module_key == 'training' or page.module_key == 'feynman' %}
+    <button type="button" class="tool-rail__btn" data-tool="ki" aria-pressed="false" title="KI-Lernpartner: Auftrag für einen KI-Chat deiner Wahl" aria-label="KI-Lernpartner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 14.06 4 20"/><path d="m14 4 1.5 3.5L19 9l-3.5 1.5L14 14l-1.5-3.5L9 9l3.5-1.5Z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg><span>KI-Partner</span></button>
+    {% endif %}
     <button type="button" class="tool-rail__btn" data-tool="notizen" aria-pressed="false" title="Meine Notizen zum Check (werden gespeichert)" aria-label="Meine Notizen zum Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg><span>Notizen</span></button>
   </div>
   <div class="tool-rail__sep" aria-hidden="true"></div>

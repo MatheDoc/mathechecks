@@ -1,15 +1,15 @@
-import { initTrainingModule } from "./modules/training.js?v=20261228-gruss";
+import { initTrainingModule } from "./modules/training.js?v=20261228-vollbild2";
 import { initRecallModule } from "./modules/recall.js?v=20261228-gruss";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261228-gruss";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261228-vollbild2";
 import { initTestModule } from "./modules/test.js?v=20261228-gruss";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261228-blau";
 import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261227-umbau";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261228-check";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261228-vollbild2";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261228-achsen";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-umbau";
 import { initWarmupModule } from "./modules/warmup.js?v=20261228-gruss";
 import { initVideoModule } from "./modules/video.js?v=20261228-gruss";
-import "./modules/ui/tool-panel.js?v=20261228-achsen"; // Werkzeugleiste aller Modulseiten
+import "./modules/ui/tool-panel.js?v=20261228-vollbild2"; // Werkzeugleiste aller Modulseiten
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -478,7 +478,7 @@ async function bootstrap() {
 
   // Static pages such as skript rely on markdown content already in the DOM.
   if (context.moduleKey === "skript") {
-    initSkriptHeadingNav({ root: contentRoot });
+    initSkriptHeadingNav({ root: contentRoot, lernbereich: context.lernbereich });
     scriptContentRoot = contentRoot.querySelector(".mod-script-content") || contentRoot;
 
     if (explicitTargetId) {

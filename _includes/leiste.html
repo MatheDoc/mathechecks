@@ -2,7 +2,7 @@
 Leiste links (Layouts module und shell), schmale Fenster: oben, Inhalt klappt von links auf. Oben links steht
 überall derselbe Knopf zum Ein- und Ausklappen (sein Pfeil zeigt, wohin sich die Leiste bewegt), daneben „MatheChecks“ als Link zur Startseite. Aussehen: assets/css/rahmen.css, Verhalten: assets/js/rahmen.js.
   Modulseiten: Liste der Checks. Übrige Seiten (Übersicht, Startseite, Konto …): Wege und Gebiete.
-  Stufe, Anmelden und Menü „…“ (.leiste__fuss) stehen auf allen Seiten oben rechts; mcLeiste.fuss() setzt sie dorthin.
+  Vollbild (nur Module), Stufe, Anmelden und Menü „⋮“ (.leiste__fuss) stehen auf allen Seiten oben rechts; mcLeiste.fuss() setzt sie dorthin.
 Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Nummern bzw.
 Symbole), leiste-breit (aufgeklappt; ohne eigene Wahl auf Modulseiten ab 1600 px, sonst ab 1200 px). Das Skript direkt darunter setzt sie vor dem ersten Zeichnen.
 Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Modul verschieden).
@@ -88,6 +88,7 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
     </div>
 
     <div class="leiste__fuss">
+        {% if ist_modul %}<button class="mehr__knopf" id="fullscreenEnterBtn" data-fullscreen-enter="true" type="button" aria-label="Vollbild: Leisten ausblenden" title="Vollbild"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>{% endif %}
         <details class="xp-anzeige" data-xp-indicator data-menue hidden>
             <summary class="xp-anzeige__summary" aria-label="Erfahrungspunkte und Stufe">
                 <span class="xp-anzeige__ring" aria-hidden="true">
@@ -120,7 +121,7 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
         <a class="knopf anmelden" href="{{ '/konto.html' | relative_url }}">Anmelden</a>
         {% endunless %}
         <details class="mehr" data-menue>
-            <summary class="mehr__knopf" aria-label="Menü" title="Menü"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></summary>
+            <summary class="mehr__knopf" aria-label="Menü" title="Menü"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></summary>
             <div class="menu mehr__menue">
                 {% if ist_modul %}
                 <a class="menu__item" href="{{ '/index.html' | relative_url }}"><i class="menu__icon fa-solid fa-house" aria-hidden="true"></i><span>Startseite</span></a>
@@ -133,7 +134,6 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
                 <button class="menu__item" data-seitenwerkzeug="blatt" type="button"><i class="menu__icon fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Blatt zum Schreiben</span></button>
                 {% endif %}
                 <div class="menu__gruppe">
-                    {% if ist_modul %}<button class="menu__item mehr__vollbild" data-fullscreen-enter="true" type="button"><i class="menu__icon fa-solid fa-expand" aria-hidden="true"></i><span>Vollbild</span></button>{% endif %}
                     <button class="menu__item" data-theme-toggle="true" type="button"><i class="menu__icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Hell / Dunkel</span></button>
                     <a class="menu__item" id="avatarMenuBtn" href="{{ '/konto.html' | relative_url }}"><i class="menu__icon fa-solid fa-user" aria-hidden="true"></i><span data-auth-label>Konto</span></a>
                 </div>

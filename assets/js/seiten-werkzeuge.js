@@ -1,4 +1,4 @@
-// Rechner und Blatt auf Seiten ohne Werkzeugleiste: Einträge im Menü „…“ (_includes/leiste.html).
+// Rechner und Blatt auf Seiten ohne Werkzeugleiste: Einträge im Menü „⋮“ (_includes/leiste.html).
 // Beide öffnen die Werkzeug-Spalte (_includes/calculator.html, dock.js); auf Modulseiten übernimmt das ui/tool-panel.js.
 // Der Stift (pen-overlay.js) wird erst mit dem Blatt geladen und wirkt hier nur auf dem Blatt.
 (() => {

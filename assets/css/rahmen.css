@@ -303,7 +303,7 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
 .leiste__fuss {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 2px;
     flex: none;
 }
 
@@ -368,10 +368,6 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
 .mehr__menue .menu__item {
     min-height: 44px;
     font-size: .92rem;
-}
-
-.mehr__vollbild {
-    display: none;
 }
 
 /* Schmal fehlt der Platz für ein Blatt zum Schreiben */
@@ -442,8 +438,8 @@ html.leiste-auf .leiste__knopf {
     background: var(--leiste-hoch);
 }
 
-/* Sehr kleine Handys */
-@media (max-width: 349.98px) {
+/* Kleine Handys */
+@media (max-width: 389.98px) {
     html.leiste-oben .leiste {
         gap: 2px;
     }
@@ -458,8 +454,11 @@ html.leiste-auf .leiste__knopf {
     }
 }
 
-html.leiste-oben .mehr__vollbild {
-    display: flex;
+/* Sehr kleine Handys, Modulseite ohne Konto: Vollbild, „Anmelden“ und Menü gehen vor; die Startseite steht im Menü */
+@media (max-width: 349.98px) {
+    html.leiste-oben.gast .leiste:not(.leiste--wege) .marke {
+        display: none;
+    }
 }
 
 html.leiste-oben .leiste__inhalt {
@@ -516,9 +515,9 @@ html.leiste-auf .leiste-schleier {
 }
 
 .modulkopf__text {
+    position: relative;
     display: flex;
-    align-items: baseline;
-    gap: 4px 14px;
+    align-items: center;
     align-self: center;
     min-width: 0;
     /* Platz für .kopf-rechts: Vollbild, Stufe, Menü */
@@ -622,24 +621,9 @@ html:not(.gast) .anmelden {
     flex: none;
     padding-left: 10px;
     border-left: 1px solid var(--field-border);
-    line-height: 1.2;
-}
-
-.modulkopf__titel {
-    /* auf einer Grundlinie mit dem Weg zurück */
-    position: relative;
-    top: 1px;
-    flex: 0 1 auto;
-    min-width: 0;
-    margin: 0;
-    overflow: hidden;
     color: var(--text);
-    font-size: 1.4rem;
-    font-weight: var(--schrift-titel);
-    line-height: 1.25;
-    letter-spacing: -.02em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 .modulwahl {
@@ -713,8 +697,6 @@ html.leiste-oben .modulkopf {
 }
 
 html.leiste-oben .modulkopf__text {
-    flex-wrap: wrap;
-    row-gap: 0;
     padding-right: 0;
 }
 
@@ -726,13 +708,6 @@ html.leiste-oben .modulkopf__pfad {
 html.leiste-oben .shell > .kopf {
     overflow: hidden;
     scrollbar-gutter: stable;
-}
-
-html.leiste-oben .modulkopf__titel {
-    margin-bottom: 2px;
-    font-size: 1.3rem;
-    white-space: normal;
-    text-wrap: balance;
 }
 
 html.leiste-oben .modulwahl {
@@ -866,7 +841,7 @@ html.leiste-oben .modulwahl__modul {
     }
 }
 
-.tool-rail__btn:active:not([aria-disabled="true"]) {
+.tool-rail__btn:active {
     translate: 0 2px;
     box-shadow: none;
 }
@@ -879,20 +854,6 @@ html.leiste-oben .modulwahl__modul {
 }
 
 .tool-rail__btn:is([aria-pressed="true"], [aria-current], .active) > :is(svg, i) {
-    color: inherit;
-}
-
-/* Gesperrt (aria-disabled, damit der Tooltip mit dem Grund erscheint) */
-.tool-rail__btn[aria-disabled="true"] {
-    border-color: var(--border);
-    background: none;
-    box-shadow: none;
-    color: var(--text-dim);
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.tool-rail__btn[aria-disabled="true"] > :is(svg, i) {
     color: inherit;
 }
 

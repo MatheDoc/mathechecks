@@ -1,4 +1,6 @@
-// Skript: #check-N und die Check-Liste der Leiste springen zum Anfang des Check-Abschnitts; die Liste folgt dem Scrollen.
+// Skript: #check-N und die Check-Liste der Leiste springen zum Anfang des Check-Abschnitts; die Liste und die Werkzeuge
+// (Tipps, Beispiel, Notizen) folgen dem Scrollen.
+import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261228-check";
 
 // Der Check-Anker schließt seinen Abschnitt ab (docs/inhalte.md, „Gliederung nach Checks“), der Anfang ist die
@@ -17,7 +19,7 @@ function abschnittsAnfaenge(root) {
     return anfaenge;
 }
 
-export function initSkriptHeadingNav({ root }) {
+export function initSkriptHeadingNav({ root, lernbereich }) {
     if (!root) return;
     const scroller = document.querySelector(".mod-main");
     const idJeNummer = new Map(
@@ -45,11 +47,18 @@ export function initSkriptHeadingNav({ root }) {
 
     // Gewählt ist der letzte Check, dessen Abschnitt das obere Drittel erreicht hat (davor: der erste).
     let aktiv = "";
+    let checks = [];
+    const meldeCheck = () => {
+        const check = checks.find((c) => String(c.check_id) === aktiv);
+        if (check) window.dispatchEvent(new CustomEvent("check-stage:change", { detail: { checkId: aktiv, check } }));
+    };
     const folge = () => {
         const grenze = scroller.getBoundingClientRect().top + scroller.clientHeight / 3;
         const erreicht = anker.filter(({ node }) => node.getBoundingClientRect().top <= grenze);
         const { checkId } = erreicht[erreicht.length - 1] || anker[0];
-        if (checkId !== aktiv) markiereCheck((aktiv = checkId));
+        if (checkId === aktiv) return;
+        markiereCheck((aktiv = checkId));
+        meldeCheck();
     };
     let geplant = false;
     scroller.addEventListener("scroll", () => {
@@ -59,4 +68,5 @@ export function initSkriptHeadingNav({ root }) {
     }, { passive: true });
     window.addEventListener("resize", folge);
     folge();
+    getChecksByLernbereich(lernbereich).then((liste) => { checks = liste; meldeCheck(); }).catch(() => {});
 }

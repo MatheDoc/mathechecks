@@ -16,7 +16,7 @@ import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
 import { initCheckStage } from "./ui/check-stage.js?v=20261228-gruss";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261228-achsen";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261228-vollbild2";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261227-umbau";
 import { vennKontext } from "../visuals/venn.js?v=20261228-achsen";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
@@ -1080,9 +1080,9 @@ function createTaskCardNode(
 
   let runtimeTaskNode = null;
 
-  // KI-Erklärer: Auftrag mit Aufgabe, Tipps und Beispiel für die Werkzeugleiste (Werkzeug „KI-Hilfe“)
+  // KI-Lernpartner: Auftrag mit Aufgabe, Tipps und Beispiel für die Werkzeugleiste (Werkzeug „KI-Partner“)
   registerKiPrompt(getCheckId(check), {
-    intro: "Der KI-Erklärer kennt diese Aufgabe samt Tipps und Musterbeispiel. Er hilft dir mit Rückfragen und Hinweisen weiter, damit du den Lösungsweg selbst findest.",
+    intro: "Mit diesem Auftrag wird ein KI-Chat deiner Wahl zum Lernpartner für diese Aufgabe. Er kennt sie samt Tipps und Musterbeispiel und hilft dir mit Rückfragen und Hinweisen weiter, damit du den Lösungsweg selbst findest.",
     build: async () => buildTrainingKiAgentPrompt({
       check,
       task: effectiveAufgabe,
