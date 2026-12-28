@@ -513,7 +513,7 @@
     }
 
     .calculator .buttons--shared > .calc-key--op:hover {
-        background: color-mix(in srgb, var(--accent) 16%, var(--accent-soft));
+        background: var(--grund-hover);
     }
 
     .calculator .buttons--shared > .calc-key--exe:hover {

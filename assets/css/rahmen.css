@@ -679,8 +679,8 @@ html:not(.gast) .anmelden {
 
 .modulwahl__modul[aria-current],
 .modulwahl__modul[aria-current]:hover {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--leiste-hoch);
+    color: var(--accent);
     font-weight: 600;
 }
 

@@ -133,7 +133,11 @@
 
 /* Die Teilaufgabe, an der gerade gearbeitet wird */
 .qa-item:focus-within {
-    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    background: var(--accent-soft);
+}
+
+.qa-item:focus-within::before {
+    background: var(--panel-solid);
 }
 
 /* Mit der Maus zeigen, um welche Teilaufgabe es geht (Besprechung am Beamer). Es ist immer nur eine getönt:
@@ -142,8 +146,12 @@
     background: none;
 }
 
+.qa-list:has(> .qa-item:hover) > .qa-item:not(:hover)::before {
+    background: var(--accent-soft);
+}
+
 .qa-item:hover {
-    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    background: var(--accent-soft);
 }
 
 .qa-item:hover::before {

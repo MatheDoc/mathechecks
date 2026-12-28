@@ -2,12 +2,12 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/aufgabe.css?v=20261228-achsen";
+@import "../../../aufgaben/runtime/aufgabe.css?v=20261228-zwei";
 @import "../../../aufgaben/runtime/feld.css?v=20261227-umbau";
 @import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
-@import "./modul-abschluss.css?v=20261228-titel";
+@import "./modul-abschluss.css?v=20261228-zwei";
 @import "./knopf.css?v=20261228-blau";
-@import "./cards.css?v=20261228-fuss";
+@import "./cards.css?v=20261228-zwei";
 @import "./seite.css?v=20261228-bilder";
 @import "./test.css?v=20261227-umbau";
 @import "./recall.css?v=20261227-umbau";
@@ -116,7 +116,9 @@ html.light {
   --accent: #4b43c1;
   --accent-dark: #31288d;
   --on-accent: #ffffff;
-  --accent-soft: #e6eaff;
+  /* Nur zwei helle Blautöne: --accent-soft (Leiste und Hervorhebung auf Weiß), --grund-hover (eine Stufe kräftiger,
+     beim Überfahren auf dem Seitengrund und in der Leiste). Keine weiteren Mischungen anlegen. */
+  --accent-soft: #e0e5ff;
   --teal: #00b894;
   --teal-soft: rgba(0, 184, 148, 0.10);
   --amber: #875a00;
@@ -144,14 +146,14 @@ html.light {
   /* Menüschrift etwas heller als Fließtext; Überfahren/aktiv dunkler */
   --menu-text: #4a4a54;
   --menu-text-strong: var(--text-body);
-  --leiste: #dfe3f7;
-  --leiste-hoch: #cdd4f3;
+  --leiste: var(--accent-soft);
+  --leiste-hoch: var(--grund-hover);
   --leiste-text: #1a1b33;
   --leiste-dim: #50536f;
   --leiste-akzent: #4b43c1;
   --leiste-wahl-text: #4b43c1;
   --leiste-rand: rgba(75, 67, 193, .4);
-  --grund-hover: #d6daf6;
+  --grund-hover: #ced6fa;
   --scrollbar-thumb: #b8c3d3;
   --scrollbar-track: #e7edf4;
 }

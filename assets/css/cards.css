@@ -17,7 +17,7 @@
     --karte-rand: 24px;
     --karte-radius: 12px;
     /* Hinterlegte Fläche in der Systemfarbe: Warm-Up-Erklärung, Recall-Tipps, Behauptungen (Feynman) */
-    --akzent-flaeche: color-mix(in srgb, var(--accent) 11.2%, transparent);
+    --akzent-flaeche: var(--accent-soft);
     position: relative;
     isolation: isolate;
     display: flex;

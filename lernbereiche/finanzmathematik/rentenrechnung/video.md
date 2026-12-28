@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: rentenrechnung
 gebiet: finanzmathematik
-page_css: /assets/css/video.css?v=20261228-start
+page_css: /assets/css/video.css?v=20261228-zwei
 permalink: /lernbereiche/finanzmathematik/rentenrechnung/video.html
 ---
 
