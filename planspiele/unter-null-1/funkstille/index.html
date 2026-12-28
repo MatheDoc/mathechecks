@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unter Null: Funkstille</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../funktionen-gemeinsam/funktionen.css">
+<link rel="stylesheet" href="../../unter-null-gemeinsam/unter-null.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../funktionen-gemeinsam/fn.js"></script>
+<script src="../../funktionen-gemeinsam/graph.js"></script>
+<script src="../../funktionen-gemeinsam/umformer.js"></script>
+<script src="../../funktionen-gemeinsam/buehne.js"></script>
+<script src="../../unter-null-gemeinsam/crew.js"></script>
+<script src="../../unter-null-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, L = Funkstille, M = Meer, { dl, karte, notiz, messung, entscheidung } = Buehne, { met, min, std, qkm, kmh, tiefe, flaeche } = L, { mit, kurz } = Fn, { NB, zahl } = Kern, { set, anteil } = K, F = K.farben(), EIGEN = '#ffe066', TUERKIS = '#7fe3f2', TAU = 2 * Math.PI;
+  const text = (x, t, X, Y, f = F.text, g = '600 14px', a = 'left') => { x.textAlign = a; x.fillStyle = f; x.font = g + ' system-ui'; x.fillText(t, X, Y); };
+  /* Wasser unter der Nulllinie */
+  const wasser = (x, X, Y) => { const y = Y(0), H = x.canvas.clientHeight; x.fillStyle = M.lin(x, 0, y, 0, H, [0, 'rgba(27,154,165,.42)'], [1, 'rgba(4,40,58,.5)']); x.fillRect(0, y, 3000, H); };
+
+  /* ================= Links die Unterlagen: Sonde, Sonarspuren, Boot, Suchgebiet ================= */
+  const spuren = s => `<div class="zettel">${s.spur.map(p => K.kachel(p.nr, `<span class="nr1">Spur${NB}${p.nr}</span><span class="sp2"><small>Minute</small><small>Höhe in m</small>${p.t.map((t, i) => `<span>${t}</span><span>${kurz(p.h[i])}</span>`).join('')}</span>`, `Spur ${p.nr}: ${p.t.map((t, i) => `Minute ${t}, Höhe ${kurz(p.h[i])} Meter`).join('; ')}`)).join('')}</div>`;
+  const groessen = s => `<div class="zettel">${s.gr.map(g => K.kachel(g.nr, `<span class="nr1">${g.nr}</span><b>${g.name}</b>${g.text}`, `${g.nr}: ${g.name}, ${g.text}`)).join('')}</div>`;
+  function links(s) {
+    const { was } = K.schritt, sonde = karte('Messsonde am Kran', messung(['Minute', ...s.ts], [['Höhe in m', ...s.hs.map(h => kurz(h))]]), 'Höhe zum Meeresspiegel. Unter Wasser ist sie negativ.');
+    if (was === 1) return karte('Vier Sonarspuren', spuren(s), 'Höhe zum Meeresspiegel.') + notiz();
+    if (was === 3) return karte('Wasserdruck', dl([['An der Oberfläche', `1${NB}bar`], ['Je 10' + NB + 'm Tiefe', `1${NB}bar mehr`], ['Die Sonde hält aus', mit(s.P, 'bar')]])) + notiz();
+    if (was === 'notruf') return karte(`Ortungen ${s.boot.der}`, messung(['Minute', s.t1, s.t2], [['Höhe in m', kurz(s.h1), kurz(s.h2)]]) + dl([['Meeresgrund', met(-s.G)], ['Flugzeit bis hierher', min(s.w)]]), 'Die Minuten zählt die Einsatzuhr.') + notiz();
+    if (was === 5) return karte('Größen rund um das Suchgebiet', groessen(s)) + notiz();
+    if (was === 'boote') return karte('Neue Lage', dl([['Kontakt weg seit', std(s.u)], ['Anfahrt der Suchboote', mit(s.S, 'km')], ['Ihr Tempo', kmh(s.V)], ['Tempo der Strömung', kmh(s.c)], ['Ein Suchboot schafft', qkm(s.A0)]])) + notiz();
+    if (K.ab(4)) return karte('Suchgebiet, alter Plan', dl([['Tempo der Strömung', kmh(s.c)], ['Suche beginnt nach', std(s.z1)]]), 'Die Richtung kennt niemand.') + notiz();
+    return sonde + notiz();
+  }
+
+  /* ================= Rechts das Diagramm, nach dem Ereignis die Seekarte ================= */
+  const karteSuche = s => ({ titel: 'Seekarte', platz: 'z. B. pi*3^2', hoehe: 250, legende: 'Jeder Ring zeigt, wie weit das Boot nach einer weiteren Stunde gekommen sein kann.', male(x, W, H) {
+    x.fillStyle = M.lin(x, 0, 0, 0, H, [0, '#0b5063'], [1, '#063040']); x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(255,255,255,.09)'; x.lineWidth = 1; for (let i = 1; i < 14; i++) { x.beginPath(); x.moveTo(i * 30, 0); x.lineTo(i * 30, H); x.moveTo(0, i * 30); x.lineTo(W, i * 30); x.stroke(); }
+    const R = H / 2 - 12; [4, 3, 2, 1].forEach(n => { x.fillStyle = 'rgba(255,165,82,.13)'; x.strokeStyle = F.akzent; x.lineWidth = 1.6; x.beginPath(); x.arc(W / 2, H / 2, R * n / 4, 0, TAU); x.fill(); x.stroke(); text(x, `${n}${NB}h`, W / 2 + R * (n - .5) / 4, H / 2 - 5, F.text, '600 13px', 'center'); }); M.kreis(x, W / 2, H / 2, 4.5, F.text); text(x, 'letzter Kontakt', W / 2, H / 2 + 19, F.text, '600 13px', 'center');
+  } });
+  function diagramm(s) {
+    const { was } = K.schritt; if (K.ab(4)) return karteSuche(s);
+    if (was === 3) { const x1 = Math.ceil((s.P - 1) * 10 * 1.25); return { titel: 'Druck in der Tiefe', legende: 'Die gestrichelte Linie ist die Grenze der Sonde.', male: (x, W, H, e, maus) => Graph.male(x, { x: 6, y: 4, b: W - 12, h: H - 8 }, { x: [0, x1], y: [0, s.P * 1.3], xName: 'Tiefe x in m', yName: 'Druck in bar', kurven: [{ f: v => .1 * v + 1, farbe: TUERKIS }], waag: [{ y: s.P, farbe: F.loss }], maus, lies: v => .1 * v + 1 }) }; }
+    const boot = was === 'notruf', x1 = boot ? 60 : s.ts[2] * 1.2, y0 = boot ? -s.G * 1.15 : s.hs[2] * 1.12, P = boot ? [[s.t1, s.h1], [s.t2, s.h2]] : s.ts.map((t, i) => [t, s.hs[i]]);
+    return { titel: boot ? `Höhe ${s.boot.der}` : 'Höhe der Sonde', eigen: boot ? 'f(t)' : 's(t)', male: (x, W, H, e, maus) => Graph.male(x, { x: 6, y: 4, b: W - 12, h: H - 8 }, { x: [0, x1], y: [y0, Math.max(-y0 * .16, boot ? 0 : s.bs * 1.6)], xKurz: 't', xName: 't in min', yName: 'Höhe in m', hinter: wasser, waag: boot ? [{ y: -s.G, farbe: '#e0b07a', name: 'Meeresgrund', links: true, strich: [] }] : [], kurven: e ? [{ f: e, farbe: EIGEN }] : [], punkte: P.map(([a, b]) => ({ x: a, y: b, farbe: F.akzent })), maus, lies: e }) };
+  }
+
+  const meldung = (was, s) => { const { boot } = s;
+    return was === 0 ? ['brandt', `Gut, dass du da bist. ${boot.Die} sollte sich vor einer Stunde melden, seitdem ist Funkstille. Ab jetzt sitzt du im Leitstand und wertest aus, was Sonar und Tiefenmesser liefern.<p style="margin-top:8px">Eins gilt hier immer: Die Meeresoberfläche ist die Null. Darüber sind Höhen positiv, darunter negativ.</p>`]
+      : was === 'notruf' ? ['sina', `Ich habe sie! ${boot.Die} sinkt ohne Antrieb, ganz gleichmäßig. In Minute ${s.t1} war sie bei ${met(s.h1)}, in Minute ${s.t2} bei ${met(s.h2)}. Am Grund, bei ${met(-s.G)}, verliere ich sie zwischen den Felsen.<p style="margin-top:8px">Dagegen helfen nur Sonarbojen, und die wirft ein Flugzeug ab. Es muss hier sein, bevor ${boot.die} den Grund erreicht. Nach unserem Notruf braucht es ${min(s.w)} bis hierher. Zu früh darf es auch nicht kommen, denn es kann nur kurz kreisen.</p>`]
+      : was === 4 ? ['sina', `Schlechte Nachrichten. Eine Strömung hat ${boot.die} vom Grund gehoben und trägt sie fort, mit ${kmh(s.c)}. In welche Richtung, weiß niemand. Der Kontakt ist weg.<p style="margin-top:8px">Unser Suchgebiet ist also ein Kreis um die letzte Position, und er wächst. Nach Plan beginnt die Suche ${std(s.z1)} nach dem letzten Kontakt.</p>`]
+      : was === 'boote' ? ['brandt', `Der Plan ist hinfällig, die Suchboote kommen ${s.flotte === 'spaeter' ? 'später, sie mussten erst tanken' : 'früher, sie waren schon startklar'}. Der Kontakt ist jetzt seit ${std(s.u)} weg, und die Boote fahren in diesem Moment los. Sie haben ${mit(s.S, 'km')} vor sich und schaffen ${kmh(s.V)}. Jedes Boot kann ${qkm(s.A0)} absuchen.`] : null; };
+
+  /* ================= Lauf 1: links sinkt das Boot, rechts entsteht seine Gerade ================= */
+  function lauf1(s, e) {
+    const ende = Math.max(s.T, e.da) + 1.5, gut = e.stufe === 'gut', hoehe = t => Math.max(-s.G, tiefe(s, t)), B = 440;
+    return { zaehler: ['Einsatzuhr', `Höhe ${s.boot.der}`, 'Bis zum Grund', 'Flugzeug'], titel: gut ? 'So geht es weiter' : 'So geht es aus', warten: `${s.boot.Die} sinkt weiter. Hält das Flugzeug den Zeitplan?`, male(u, x, W, H) {
+      const t = ende * anteil(u, .02, .94), o = 62, g = H - 22, y = o + (g - o - 14) * -hoehe(t) / s.G, da = t >= e.da, unten = t >= s.T, ruf = t >= e.x;
+      x.clearRect(0, 0, W, H); x.save(); x.beginPath(); x.roundRect(0, 0, B, H, 10); x.clip();
+      x.fillStyle = M.lin(x, 0, 0, 0, o, [0, '#1b6d80'], [1, '#8fd0c6']); x.fillRect(0, 0, B, o + 6); x.fillStyle = M.lin(x, 0, o, 0, H, [0, '#1b9aa5'], [.4, '#07485a'], [1, '#021018']); x.fillRect(0, o + 5, B, H); M.wellen(x, B, o, t, '#38b3b8', 3, 70); M.strahlen(x, B, o + 8, 120, t, .2); M.blasen(x, B, o + 10, H, 12, t * 2);
+      M.schiff(x, 98, o - 2, .3); if (ruf) { const p = anteil(t, e.x, e.da); M.flugzeug(x, da ? 330 + 26 * Math.sin((t - e.da) * 1.2) : B + 60 - (B + 60 - 330) * p, 24, .62); if (!da) [0, 1, 2].forEach(i => { const v = (t * .5 + i / 3) % 1; x.strokeStyle = `rgba(255,224,102,${(1 - v).toFixed(2)})`; x.lineWidth = 2; x.beginPath(); x.arc(121, o - 52, 5 + 26 * v, -1, 1); x.stroke(); }); }
+      if (da) [250, 300, 350, 400].forEach((a, i) => { const v = anteil(t, e.da, e.da + 1); M.kreis(x, a, 30 + (o - 28) * v, 5, '#ffa552'); if (v >= 1 && !unten || v >= 1 && gut) { x.strokeStyle = 'rgba(255,190,110,.35)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(a, o + 6); x.lineTo(300, y - 12); x.stroke(); } });
+      M.grund(x, B, g, 40, '#6d5a3c', '#241c12', 1); M.boot(x, s.boot.key, 300, y, .26, { neig: unten ? .04 : .12, licht: .4, an: !unten || gut }); x.restore();
+      Graph.male(x, { x: B + 16, y: 0, b: W - B - 16, h: H }, { x: [0, ende * 1.04], y: [-s.G * 1.13, s.G * .13], xKurz: 't', xName: 't in min', yName: 'Höhe in m', hinter: wasser, waag: [{ y: -s.G, farbe: '#e0b07a', name: 'Meeresgrund', links: true, strich: [] }], senk: [...ruf ? [{ x: e.x, farbe: EIGEN, name: 'Notruf', zeile: 0 }] : [], ...da ? [{ x: e.da, farbe: u >= .94 ? gut ? F.gain : e.stufe === 'daneben' ? F.loss : F.akzent : F.text, name: 'Flugzeug da', zeile: 1 }] : []], kurven: [{ f: hoehe, von: 0, bis: t, farbe: TUERKIS, breit: 3 }], punkte: [{ x: t, y: hoehe(t), farbe: F.akzent, r: 6 }] });
+      set('z1', `Minute${NB}${Math.floor(t)}`); set('z2', met(Math.round(hoehe(t))), unten ? 'loss' : ''); set('z3', unten ? 'am Grund' : min(Math.max(0, Math.ceil(s.T - t))), unten && !da ? 'loss' : ''); set('z4', da ? 'ist da' : ruf ? `noch ${min(Math.ceil(e.da - t))}` : 'wartet', da ? e.da <= s.T ? 'gain' : 'loss' : '');
+    } };
+  }
+  /* ================= Lauf 2: Suchgebiet wächst, dann sucht jedes Boot sein Stück ab; rechts Fläche über Zeit ================= */
+  function lauf2(s, e) {
+    const ant = Math.min(1, e.schafft / s.A2), w = Math.min(TAU, TAU * s.A0 / s.A2), da = e.stufe !== 'daneben' || ant >= 1, fund = -Math.PI / 2 + TAU * (da ? ant * .3 : (ant + 1) / 2), B = 440, max = Math.max(s.A2 * 1.12, Math.min(e.schafft, s.A2 * 1.6) * 1.08, s.A1 * 1.16), xm = Math.max(s.z1, s.z2) * 1.08;
+    return { zaehler: ['Seit dem letzten Kontakt', 'Radius', 'Suchgebiet', 'Abgesucht'], titel: da ? 'So geht es weiter' : 'So geht es aus', warten: 'Die Boote sind unterwegs. Mit jeder Stunde wird der Kreis größer.', male(u, x, W, H) {
+      const t = s.z2 * anteil(u, .02, .45), p = anteil(u, .48, .92), fertig = u >= .92, R0 = H / 2 - 12, R = R0 * t / s.z2, X = 160, Y = H / 2, r = R0 * Math.sqrt(p), n = Math.min(e.x, Math.ceil(s.n));
+      x.clearRect(0, 0, W, H); x.save(); x.beginPath(); x.roundRect(0, 0, B, H, 10); x.clip(); x.fillStyle = M.lin(x, 0, 0, 0, H, [0, '#0b5063'], [1, '#063040']); x.fillRect(0, 0, B, H); x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 1; for (let i = 1; i < 16; i++) { x.beginPath(); x.moveTo(i * 30, 0); x.lineTo(i * 30, H); x.moveTo(0, i * 30); x.lineTo(B, i * 30); x.stroke(); }
+      x.fillStyle = 'rgba(255,165,82,.22)'; x.strokeStyle = F.akzent; x.lineWidth = 2; x.beginPath(); x.arc(X, Y, R, 0, TAU); x.fill(); x.stroke(); M.kreis(x, X, Y, 4, F.text);
+      if (p) for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * w, b = Math.min(a + w, Math.PI * 1.5), m = (a + b) / 2; x.fillStyle = 'rgba(111,230,177,.45)'; x.beginPath(); x.moveTo(X, Y); x.arc(X, Y, r, a, b); x.fill(); if (!fertig) { x.save(); x.translate(X + r * Math.cos(m), Y + r * Math.sin(m)); x.rotate(m); M.form(x, 'M-7 -4H4L9 0L4 4H-7Z', '#effcff'); x.restore(); } }
+      const fx = X + .62 * R0 * Math.cos(fund), fy = Y + .62 * R0 * Math.sin(fund); if (fertig || da && p > .39) { M.schein(x, fx, fy, 32, da ? '#6fe6b1' : '#ff8f8f', .9); M.boot(x, s.boot.key, fx, fy, .17); }
+      text(x, mit(e.x, e.x === 1 ? 'Suchboot' : 'Suchboote'), 312, 30, F.text, '700 16px'); for (let i = 0; i < Math.min(e.x, 40); i++) M.form(x, `M${312 + i % 5 * 23} ${48 + Math.floor(i / 5) * 17}h12l5 5l-5 5h-12Z`, i < s.n ? '#effcff' : '#7d9aa3'); x.restore();
+      Graph.male(x, { x: B + 16, y: 0, b: W - B - 16, h: H }, { x: [0, xm], y: [0, max], xName: 'Stunden seit dem letzten Kontakt', yName: 'Fläche in km²', kurven: [{ f: v => s.A1 / s.z1 * v, farbe: F.dim, breit: 2, strich: [3, 5] }, { f: v => flaeche(s, v), von: 0, bis: t, farbe: F.akzent, breit: 3.2 }], punkte: [{ x: s.z1, y: s.A1, farbe: F.dim, name: 'alter Plan' }, { x: t, y: flaeche(s, t), farbe: F.akzent, r: 6 }], waag: p ? [{ y: Math.min(e.schafft, max * .985), farbe: ant >= 1 ? F.gain : F.loss, name: e.schafft > max ? 'So viel schaffen deine Boote (und mehr)' : 'So viel schaffen deine Boote' }] : [] });
+      set('z1', std(Math.floor(t * 10 + 1e-6) / 10)); set('z2', mit(s.c * t, 'km', 1)); set('z3', qkm(flaeche(s, t))); set('z4', `${Math.floor(100 * ant * p + 1e-6)}${NB}%`, fertig ? ant >= 1 ? 'gain' : 'loss' : '');
+    } };
+  }
+  const notruf = entscheidung(L.E1, { ganz: true, grenze: () => 120, zuviel: 'So lange dauert das nicht. Prüfe die Zahl.', lauf: lauf1, text: (s, e) => `Der Notruf ging in Minute ${e.x} raus`,
+    stelle: s => ({ rede: ['mats', `Ganz einfach: In ${min(s.t2)} ist sie bei ${met(s.h2)}, das sind ${mit(-s.h2 / s.t2, 'm', 1)} je Minute. Dann die ${met(s.G)} bis zum Grund dadurch teilen und die Flugzeit abziehen. Minute ${s.prop}, wenn du mich fragst.`],
+      auftrag: 'In welcher Minute muss der Notruf spätestens raus?', ziel: `Ziel: die letzte volle Minute der Einsatzuhr, bei der das Flugzeug noch da ist, bevor ${s.boot.die} den Grund erreicht.`, einheit: 'Minute', knopf: 'Notruf festlegen', leer: 'Trage eine Minute ein.' }) });
+  const boote = entscheidung(L.E2, { ganz: true, grenze: () => 200, zuviel: 'So viele Boote gibt es an der ganzen Küste nicht. Prüfe die Zahl.', lauf: lauf2, text: (s, e) => `Losgeschickt: ${mit(e.x, e.x === 1 ? 'Suchboot' : 'Suchboote')}`,
+    stelle: s => ({ rede: ['mats', `Nach dem alten Plan waren es ${qkm(s.A1)}. Jetzt dauert es ${s.flotte === 'spaeter' ? 'länger, also wird die Fläche im selben Verhältnis größer' : 'kürzer, also wird die Fläche im selben Verhältnis kleiner'}. Macht ${mit(s.matsB, 'Boote')}, fertig.`],
+      auftrag: 'Wie viele Suchboote schickst du los?', ziel: 'Ziel: so wenige wie möglich, aber zusammen müssen sie das ganze Gebiet schaffen. Es zählt seine Größe bei der Ankunft der Boote.', einheit: 'Boote', knopf: 'Losschicken', leer: 'Trage eine Anzahl ein.' }) });
+
+  Buehne.starte({ key: 'funkstille', titel: 'Funkstille', logik: L, ablauf: [0, 1, 2, 3, notruf, 4, 5, 6, boote], links, diagramm, umformer: () => !K.ab(4), meldung, kulisse: M.leitstand, leute: M.LEUTE, bild: M.auswahl, wahl: s => s.boot, knopf: 'Anderes U-Boot wählen',
+    start: { titel: 'Welches Boot schweigt?', text: 'Ein U-Boot hat sich nicht gemeldet. Je größer das Boot, desto tiefer das Wasser und desto größer die Zahlen.' }, tipp: { von: 'Tipp aus dem Leitstand', knopf: 'Leitstand fragen' }, kauf: { wer: 'Navigatorin' },
+    saetze: s => [`Beim nächsten Mal können die Suchboote auch ${s.flotte === 'spaeter' ? 'früher' : 'später'} da sein als geplant.`] });
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@ Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokum
 ## Ablauf eines Kapitels
 
 1. **Auswahl im Szenario** (wie die Fahrerwahl bei Mario Kart), etwa ein Produkt. Keine Wahl ist falsch, jede bringt eine andere Größenordnung der Zahlen.
-   **Verbindlich für alle Planspiele** (Autor, 2026-12-24): Innerhalb einer Stufe stehen in jedem Kapitel dieselben drei Objekte zur Wahl, mit gleichem `key`, Namen und Bild. Eine neue Stufe bringt drei neue. Die Objekte einer Stufe stehen deshalb einmal im gemeinsamen Ordner des Spiels, nicht im Kapitel. Die Wahl bestimmt nur die Größenordnung der Zahlen; Lage und Fragevarianten wechseln unabhängig davon. `pruefe_bild.py --spiel` prüft das.
+   **Verbindlich für alle Planspiele** (Autor, 2026-12-24): Innerhalb einer Stufe stehen in jedem Kapitel dieselben drei Objekte zur Wahl, mit gleichem `key`, Namen und Bild. Eine neue Stufe bringt drei neue. Die Objekte einer Stufe stehen deshalb einmal im gemeinsamen Ordner des Spiels, nicht im Kapitel. Die Auswahlseite verrät nicht, dass bei allen dreien gleich gerechnet wird: Es soll sich nach drei Varianten anfühlen (Autor, 2026-12-28). Die Wahl bestimmt nur die Größenordnung der Zahlen; Lage und Fragevarianten wechseln unabhängig davon. `pruefe_bild.py --spiel` prüft das.
 2. **Fragen**, die Beteiligte stellen, dann eine **Entscheidung mit Folgen** und ein **Lauf**, der die Folgen zeigt.
 3. **Ereignis**, das eine Größe ändert, dann wieder Fragen, Entscheidung und Lauf.
 4. **Bilanz:** jede Frage und Entscheidung mit Punkten und Lösungsweg-Stufe (allein, Tipp, Beratung).

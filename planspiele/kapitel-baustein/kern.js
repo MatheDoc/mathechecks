@@ -40,11 +40,11 @@ const Kern = (() => {
     if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(u)) return parseFloat(u.replace(/\./g, '').replace(',', '.'));   /* 132.000 meint 132000 */
     return /^-?\d*[.,]?\d+$/.test(u) ? parseFloat(u.replace(',', '.')) : null;
   }
-  /* Term ausrechnen: + - * / ^ mit Klammern, Dezimalkomma, e (Eulersche Zahl), ln( ) und log mit Basis, x als Platzhalter; „2x“ heißt 2·x. null bei ungültigem Term.
+  /* Term ausrechnen: + - * / ^ mit Klammern, Dezimalkomma, e (Eulersche Zahl), π oder pi, ln( ) und log mit Basis, x als Platzhalter; „2x“ heißt 2·x. null bei ungültigem Term.
      Logarithmus zur Basis 1,03: log_1,03(1,5) wie im Skript oder log(1,03; 1,5). Ohne Basis bleibt er ungültig, weil unklar wäre, welche gemeint ist.
      name: anderer Buchstabe für den Platzhalter, etwa t. Ein Exponent mit mehreren Faktoren braucht Klammern: e^(-0,3*5), denn e^-0,3*5 ist (e^-0,3)·5. */
   function rechne(text, x, name = 'x') {
-    const s = String(text).replace(/[\s\u00a0]/g, '').replace(/,/g, '.').replace(/[·×]/g, '*').replace(/[:÷]/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').toLowerCase().replace(/log/g, 'G').replace(/ln/g, 'L').split(name).join('X');
+    const s = String(text).replace(/[\s\u00a0]/g, '').replace(/,/g, '.').replace(/[·×]/g, '*').replace(/[:÷]/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').toLowerCase().replace(/π|pi/g, '(3.141592653589793)').replace(/log/g, 'G').replace(/ln/g, 'L').split(name).join('X');
     if (!s || /[^0-9.+\-*/()^XeLG_;]/.test(s) || (/X/.test(s) && x == null)) return null;
     let i = 0;
     const basis = () => { if (s[i] === '(') { i++; const v = summe(); if (s[i] !== ')') throw 0; i++; return v; } if (s[i] === 'X') { i++; return x; } if (s[i] === 'e') { i++; return Math.E; } if (s[i] === 'L') { i++; if (s[i] !== '(') throw 0; return Math.log(basis()); }

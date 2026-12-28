@@ -6,6 +6,7 @@ Konzept und Ideensammlung, Stand 2026-12-20. Gebaut sind sieben Prototypen: die 
 
 - **Kapitelmuster der Planspiele** (Autor, 2026-12-22): `spiele-kapitelmuster.md`. Neue Progression mit Auswahl, Fragen von Personen, Tipp und Beratung, Punkten statt Spielgeld; gilt für neue und umgebaute Kapitel und geht den Regeln hier vor. Im Spiel „Velotec: Gründerjahre“ (`planspiele/velotec-1/`, seit 2026-12-23): Preiskampf und Das Patent. Die Abendshow läuft seit 2026-12-25 in `planspiele/bude-1/`. Prototypen von vor dem Umzug: `docs/prototypen/bude-abendshow/`, `docs/prototypen/aussenposten-funksprueche/`. Für diese Spiele gelten statt „Kasse und Aufstieg der Planspiele“ die Punkte und Schlösser aus dem Kapitelmuster.
 - **Umbau von Velotec** (2026-12-23): `velotec-kapitelplan.md`. Zwei Spiele, neun Kapitel; geht dem Abschnitt „Prototyp: Velotec führen“ vor, der das ersetzte alte Spiel beschreibt.
+- **Neue Spiele zu linearen und quadratischen Funktionen** (2026-12-28): `unter-null-kapitelplan.md` (Tiefseerettung, alle vier Kapitel gebaut), `zenit-kapitelplan.md` (Feuerwerk, Entwurf).
 - Lernformate, Player, Meine Checks: `lernformate.md`.
 - Spiele prüfen (Kriterien, Prüfer ohne Kontext, Berichte): `spiele-pruefen.md`, Skill `/spiel-pruefen`.
 - Kurzfragen-Pool (gemeinsam mit Karteikarten und Wo stehe ich?): `lernformate.md`, Abschnitt „Karteikarten“.

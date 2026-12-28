@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unter Null: Auftauchen</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../funktionen-gemeinsam/funktionen.css">
+<link rel="stylesheet" href="../../unter-null-gemeinsam/unter-null.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../funktionen-gemeinsam/fn.js"></script>
+<script src="../../funktionen-gemeinsam/graph.js"></script>
+<script src="../../funktionen-gemeinsam/umformer.js"></script>
+<script src="../../funktionen-gemeinsam/buehne.js"></script>
+<script src="../../unter-null-gemeinsam/crew.js"></script>
+<script src="../../unter-null-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, L = Auftauchen, M = Meer, { met, min, mmin, pro, fahrt, flug } = L;
+  const { dl, karte, notiz, messung, entscheidung } = Buehne, { mit, kurz } = Fn, { NB } = Kern, { set, anteil } = K, F = K.farben(), EIGEN = '#ffe066', TUERKIS = '#7fe3f2';
+  const T1 = x => +x.toFixed(1), rahmen = (W, H) => ({ x: 6, y: 4, b: W - 12, h: H - 8 });
+  const wasser = (x, X, Y) => { const y = Y(0), H = x.canvas.clientHeight; x.fillStyle = M.lin(x, 0, y, 0, H, [0, 'rgba(27,154,165,.42)'], [1, 'rgba(4,40,58,.5)']); x.fillRect(0, y, 3000, H); };
+
+  /* ================= Links die Unterlagen ================= */
+  function links(s) {
+    const { was } = K.schritt, insel = s.hindernis === 'insel';
+    if (was === 'aufstieg') return karte('Kapsel mit Crew', messung([`Vor ${min(s.n)}`, 'Jetzt'], [[pro(s.L1), pro(s.L0)]]) + dl([['Kapsel jetzt', met(-s.H)], ['Halt bei', met(-s.hh)], ['Dauer des Halts', min(s.p)], ['Luft oben noch', `mindestens ${pro(s.R)}`]]), 'Oben in der Tabelle steht der Luftvorrat. Er sinkt gleichmäßig.') + notiz();
+    if (was === 'sinkflug') return karte('Anflug', dl([['Flughöhe', met(s.H0)], ['Höhe über der Kapsel', met(s.hz)], [insel ? 'Bohrinsel, Entfernung' : 'Wolke beginnt bei', met(s.dm)], [insel ? 'Höhe der Bohrinsel' : 'Unterkante der Wolke', met(s.hm)], ['Sicherheitsabstand', met(s.ab)]]), 'Entfernungen waagerecht bis zur Kapsel.') + notiz();
+    if (K.ab(4)) return karte('Üblicher Sinkflug', dl([['Beginn, Entfernung', met(s.D0)], ['Flughöhe', met(s.H0)], ['Höhe über der Kapsel', met(s.hz)]]), 'Entfernungen waagerecht bis zur Kapsel.') + notiz();
+    if (was === 0) return karte('Kapsel mit Crew', dl([['Kapsel jetzt', met(-s.H)], ['Halt bei', met(-s.hh)]])) + notiz();
+    return karte('Plan A', messung(['Minute', s.a1, s.a2], [['Höhe in m', kurz(s.hA1), kurz(s.hA2)]])) + (was === 3 ? karte('Plan B', `<p class="hell"><i>B</i>(<i>t</i>) = ${Umformer.term([s.vB, -s.H], 't').replace('t', '<i>t</i>')}</p>`) : '') + notiz();
+  }
+  /* Bohrinsel oder Wolke im Diagramm, maßstäblich in der Höhe */
+  const hindernis = s => (x, X, Y) => { x.fillStyle = M.lin(x, 0, 0, 0, Y(0), [0, 'rgba(43,127,146,.35)'], [1, 'rgba(243,207,149,.25)']); x.fillRect(0, 0, 3000, Y(0)); x.fillStyle = 'rgba(27,154,165,.55)'; x.fillRect(0, Y(0), 3000, 400); s.hindernis === 'insel' ? M.bohrinsel(x, X(s.dm), Y(0), Y(0) - Y(s.hm)) : M.wolke(x, X(s.dm), Y(s.hm), Math.max(34, X(s.dm) - X(0)), Math.max(26, Y(s.hm) - Y(s.H0 * 1.06))); };
+  function diagramm(s) {
+    const { was } = K.schritt;
+    if (K.ab(4)) { const hin = was !== 4; return { titel: 'Höhe des Hubschraubers', eigen: 'h(x)', vari: 'x', hoehe: 200, male: (x, W, H, e, maus) => Graph.male(x, rahmen(W, H), { x: [0, s.D0 * (was === 'sinkflug' && s.hindernis === 'wolke' ? 1.7 : 1.12)], y: [0, s.H0 * 1.12], xName: 'x in m', yName: 'Höhe in m', hinter: hin ? hindernis(s) : null, waag: [{ y: s.H0, farbe: F.dim, name: 'Flughöhe', strich: [3, 5], links: true }], kurven: [...K.geloest(4) ? [{ f: v => s.m0 * v + s.hz, bis: s.D0, farbe: TUERKIS, strich: was === 'sinkflug' ? [6, 5] : [] }] : [], ...e ? [{ f: e, farbe: EIGEN }] : []], punkte: [{ x: 0, y: s.hz, farbe: F.akzent }, ...was === 'sinkflug' ? [] : [{ x: s.D0, y: s.H0, farbe: F.akzent }]], maus, lies: e }) }; }
+    if (was === 'aufstieg') return { titel: 'Luftvorrat der Kapsel', eigen: 'l(t)', hoehe: 200, male: (x, W, H, e, maus) => Graph.male(x, rahmen(W, H), { x: [-s.n, 70], y: [0, Math.ceil(s.L1 / 10) * 10 + 5], sx: 20, xKurz: 't', xName: 't in min', yName: 'Luft in %', waag: [{ y: s.R, farbe: F.loss, name: 'Reserve' }], kurven: e ? [{ f: e, farbe: EIGEN }] : [], punkte: [{ x: -s.n, y: s.L1, farbe: F.akzent }, { x: 0, y: s.L0, farbe: F.akzent }], maus, lies: e }) };
+    return { titel: 'Höhe der Kapsel', eigen: was ? 'A(t)' : '', hoehe: 200, legende: was === 0 ? '' : was === 3 ? 'Orange Plan A, türkis Plan B.' : 'Orange die Werte aus Plan A.', male: (x, W, H, e, maus) => Graph.male(x, rahmen(W, H), { x: [0, Math.ceil(Math.max(s.tA0, s.tt) * 1.2)], y: [-s.H * 1.12, s.H * .12], xKurz: 't', xName: 't in min', yName: 'Höhe in m', hinter: wasser, waag: was === 0 ? [{ y: -s.hh, farbe: F.gain, name: 'Halt' }] : [], kurven: [...was === 3 ? [{ f: t => s.vB * t - s.H, farbe: TUERKIS }] : [], ...e ? [{ f: e, farbe: EIGEN }] : []], punkte: was === 0 ? [{ x: 0, y: -s.H, farbe: F.akzent, name: 'Kapsel' }] : [[s.a1, s.hA1], [s.a2, s.hA2]].map(([a, b]) => ({ x: a, y: b, farbe: F.akzent })), maus, lies: e }) };
+  }
+  const meldung = (was, s) => { const insel = s.hindernis === 'insel';
+    return was === 0 ? ['brandt', 'Die Luke ist zu, die ganze Crew sitzt in der Kapsel. Gute Arbeit! Fehlt nur noch der Weg nach oben.<p style="margin-top:8px">Und der hat es in sich: Zu schnell ist gefährlich für den Körper, zu langsam reicht die Luft nicht.</p>']
+      : was === 'aufstieg' ? ['okafor', `Bei uns wird es stickig. Vor ${min(s.n)} zeigte der kleine Tank ${pro(s.L1)}, jetzt sind es ${pro(s.L0)}. Oben sollen noch ${pro(s.R)} übrig sein.<p style="margin-top:8px">Der Halt bei ${met(-s.hh)} ist Pflicht und dauert ${min(s.p)}. Davor und danach fahren wir gleich schnell, bitte so langsam wie möglich.</p>`]
+      : was === 4 ? ['sina', 'Die Kapsel schwimmt! Der Hubschrauber ist unterwegs und holt die Crew ab. Der Pilotin müssen wir nur noch sagen, wo ihr Sinkflug beginnt.<p style="margin-top:8px">Ab jetzt ist waagerecht nicht mehr die Zeit, sondern die Entfernung zur Kapsel. Und alle Höhen sind positiv.</p>']
+      : was === 'sinkflug' ? ['sina', insel ? `Der übliche Sinkflug geht heute nicht, die Bohrinsel ist im Weg. Sie ist ${met(s.hm)} hoch, und die Pilotin will mindestens ${met(s.ab)} darüber bleiben.<p style="margin-top:8px">Trotzdem soll es geradlinig von ${met(s.H0)} auf ${met(s.hz)} über der Kapsel gehen, nur eben steiler.</p>` : `Der übliche Sinkflug geht heute nicht, die Wolke ist im Weg. Sie reicht bis über die Kapsel, ihre Unterkante liegt bei ${met(s.hm)}, und die Pilotin will mindestens ${met(s.ab)} darunter bleiben.<p style="margin-top:8px">Trotzdem soll es geradlinig von ${met(s.H0)} auf ${met(s.hz)} über der Kapsel gehen, nur eben flacher.</p>`] : null; };
+
+  /* ================= Lauf 1: Die Kapsel steigt, hält und steigt weiter; links die Luftanzeige ================= */
+  function lauf1(s, e) {
+    const B = 440, gut = e.stufe === 'gut', ende = Math.min(e.da, s.tA * 1.7) * 1.03, f = t => fahrt(s, e.x, t), luft = t => Math.max(0, s.L0 - s.a * Math.min(t, e.da)), schnell = e.x * 10 > s.N * 1.3;
+    return { zaehler: ['Uhr', 'Höhe der Kapsel', 'Luftvorrat', 'Fahrt'], titel: gut ? 'So geht es weiter' : 'So geht es aus', warten: 'Der Kran zieht an. Reicht die Luft bis oben?', male(u, x, W, H) {
+      const t = ende * anteil(u, .02, .94), h = f(t), v = luft(t), oben = h >= 0, halt = Math.abs(h + s.hh) < 1e-6 && !oben, rot = v < s.R - .3, Y = M.szene(x, B, H, t, { tief: s.H * 1.12, schiffX: 300 }); x.strokeStyle = F.gain; x.lineWidth = 2; x.setLineDash([7, 5]); x.beginPath(); x.moveTo(110, Y(-s.hh)); x.lineTo(B, Y(-s.hh)); x.stroke(); x.setLineDash([]);
+      M.kapsel(x, s.kapsel.key, 237, Y(h) + (oben ? 6 : 0), .24, { seil: 20 }); if (schnell && !oben) M.blasen(x, B, Y(h), Math.min(H, Y(h) + 90), 14, t * 6); M.kasten(x, 26, 80, 34, H - 104, 10, 'rgba(2,16,23,.85)'); const m = H - 114, q = Math.max(0, m * v / 60); if (q > 1) M.kasten(x, 31, H - 29 - q, 24, q, Math.min(7, q / 2), rot ? F.loss : F.akzent); x.fillStyle = F.text; x.fillRect(22, H - 29 - m * s.R / 60, 42, 2); x.font = '600 13px system-ui'; x.textAlign = 'left'; x.fillText('Luft', 66, 94); x.fillText('Reserve', 68, H - 25 - m * s.R / 60); x.restore();
+      Graph.male(x, { x: B + 16, y: 0, b: W - B - 16, h: H }, { x: [0, Math.max(ende, s.tA) * 1.05], y: [-s.H * 1.1, s.H * .13], xName: 't in min', yName: 'Höhe in m', hinter: wasser, waag: [{ y: -s.hh, farbe: F.gain, name: 'Halt', links: true }], senk: [{ x: s.tA, farbe: F.loss, name: 'nur noch die Reserve' }], kurven: [{ f, von: 0, bis: t, farbe: F.akzent, breit: 3.2 }], punkte: [{ x: t, y: h, farbe: F.akzent, r: 6 }] });
+      set('z1', `Minute${NB}${Math.floor(t)}`); set('z2', met(Math.round(h)), oben ? 'gain' : ''); set('z3', pro(T1(v)), rot ? 'loss' : ''); set('z4', oben ? 'oben' : halt ? 'Halt' : mmin(e.x), oben ? 'gain' : '');
+    } };
+  }
+  /* ================= Lauf 2: Das Bild ist selbst das Diagramm, der Hubschrauber fliegt seine Gerade ab ================= */
+  function lauf2(s, e) {
+    const insel = s.hindernis === 'insel', x1 = Math.max(e.x, s.D0, s.X) * 1.12, gut = e.stufe === 'gut', weg = insel ? e.y <= s.hm : e.y >= s.hm, letzte = weg ? s.dm + x1 * .055 : 0, f = v => flug(s, e.x, v);
+    return { zaehler: ['Entfernung', 'Höhe', insel ? 'Nötig über der Bohrinsel' : 'Erlaubt unter der Wolke', 'Hubschrauber'], titel: gut ? 'So geht es weiter' : 'So geht es aus', warten: 'Die Pilotin hält sich genau an deinen Wert.', male(u, x, W, H) {
+      const v = x1 + (letzte - x1) * anteil(u, .02, .9), fertig = u >= .94, vorbei = v <= s.dm; x.clearRect(0, 0, W, H);
+      const { X, Y } = Graph.male(x, { x: 0, y: 0, b: W, h: H }, { x: [0, x1], y: [0, s.H0 * 1.22], xName: 'Entfernung zur Kapsel in m', yName: 'Höhe in m', hinter: hindernis(s), kurven: [{ f: q => s.m0 * q + s.hz, bis: s.D0, farbe: F.dim, breit: 2, strich: [3, 5] }, { f, von: v, bis: x1, farbe: EIGEN, breit: 3 }], punkte: [{ x: s.dm, y: s.hc, farbe: vorbei || fertig ? e.stufe === 'daneben' && (insel ? e.y < s.hc : e.y > s.hc) ? F.loss : F.gain : F.text, name: insel ? 'mindestens' : 'höchstens', r: 4 }] });
+      M.kapsel(x, s.kapsel.key, X(0) + 22, Y(0) - 2, .2); M.heli(x, Math.min(W - 60, X(v) + 22), Y(f(v)) - 8, .52, u * 6, fertig && !weg ? Y(0) - Y(s.hz) - 6 : 0);
+      set('z1', met(Math.round(v))); set('z2', met(Math.round(f(v)))); set('z3', met(s.hc)); set('z4', fertig ? weg ? 'dreht ab' : 'am Ziel' : v > e.x ? 'Anflug' : 'sinkt', fertig ? weg ? 'loss' : 'gain' : '');
+    } };
+  }
+  const aufstieg = entscheidung(L.E1, { grenze: s => s.N, zuviel: 'So schnell zieht kein Kran. Prüfe die Zahl.', extra: (s, x) => x * 10 < s.N * .2 ? 'So langsam kommt ihr heute nicht mehr an. Prüfe die Zahl.' : '', lauf: lauf1, text: (s, e) => `Die Kapsel stieg mit ${mmin(e.x)}`,
+    stelle: s => ({ rede: ['mats', `Ich rechne aus, wie lange die Luft bis zur Reserve reicht, und teile die ${met(s.H)} durch diese Zeit. Das macht aufgerundet ${mmin(s.mats / 10)}. Kran läuft!`], auftrag: 'Wie schnell muss die Kapsel mindestens steigen?', ziel: 'Ziel: so langsam wie möglich, aber oben muss noch die Reserve da sein. Runde auf eine Nachkommastelle auf.', einheit: 'm/min', knopf: 'Hochziehen', leer: 'Trage ein Tempo ein.' }) });
+  const sinkflug = entscheidung(L.E2, { ganz: true, grenze: s => Math.max(s.D0, s.X) * 4, zuviel: 'Da ist der Hubschrauber noch gar nicht. Prüfe die Zahl.', extra: (s, x) => x <= s.dm ? 'Dann beginnt der Sinkflug erst hinter dem Hindernis. So steil kann niemand fliegen.' : '', lauf: lauf2, text: (s, e) => `Der Sinkflug begann ${met(e.x)} vor der Kapsel`,
+    stelle: s => ({ rede: ['mats', `Dreisatz! ${met(s.dm)} vor der Kapsel muss er ${met(s.hc)} hoch sein. Dann ist er bei ${met(s.H0)} Höhe entsprechend weiter weg, nämlich ${met(s.M2)}. Da fängt er an.`], auftrag: 'Wie weit vor der Kapsel beginnt der Sinkflug?', ziel: s.hindernis === 'insel' ? 'Ziel: so sanft wie möglich, also mit genau dem Sicherheitsabstand über die Bohrinsel. Runde auf ganze Meter.' : 'Ziel: so kurz wie möglich, also mit genau dem Sicherheitsabstand unter der Wolke hindurch. Runde auf ganze Meter.', einheit: 'm', knopf: 'An die Pilotin funken', leer: 'Trage eine Entfernung ein.' }) });
+  Buehne.starte({ key: 'auftauchen', titel: 'Auftauchen', logik: L, ablauf: [0, 1, 2, 3, aufstieg, 4, 5, 6, sinkflug], links, diagramm, meldung, kulisse: M.aufstieg, leute: M.LEUTE, bild: M.auswahl, wahl: s => s.kapsel, knopf: 'Andere Kapsel wählen',
+    start: { titel: 'Welche Kapsel kommt hoch?', text: 'Die Crew ist umgestiegen. Jetzt muss sie heil nach oben, und dort wartet schon der Hubschrauber.' }, tipp: { von: 'Tipp aus dem Leitstand', knopf: 'Leitstand fragen' }, kauf: { wer: 'Navigatorin' },
+    saetze: s => [`Beim nächsten Mal kann statt der ${s.hindernis === 'insel' ? 'Bohrinsel auch eine Wolke' : 'Wolke auch eine Bohrinsel'} im Weg sein.`] });
+})();
+</script>
+</body>
+</html>

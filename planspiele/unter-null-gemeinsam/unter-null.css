@@ -1,0 +1,8 @@
+/* Farben von „Unter Null“, nach ../funktionen-gemeinsam/funktionen.css laden: dunkles Petrol, Rettungsorange. */
+:root { --bg: #031319; --panel: rgba(4,27,37,.95); --panel-hi: #0d4152; --border: rgba(140,226,240,.24); --tief: #021017;
+  --text: #effcff; --body: #cbe3e8; --dim: #92b4bc; --gain: #6fe6b1; --loss: #ff8f8f; --akzent: #ffa552;
+  --rand: rgba(150,232,245,.42); --kopf: #17687c; --blase: #eefafb; --blase-text: #08222b; --blase-wer: #0d6478; --eigen: #ffe066; }
+.hero h1 { text-shadow: 0 3px 0 rgba(3,30,42,.7), 0 0 30px rgba(3,30,42,.6); } .start .hero p, .start .stufe-kopf p, .modelle + p { color: var(--text); text-shadow: 0 0 10px #04202b, 0 0 4px #04202b; }
+.start .hero .sub, .start .zurueck { color: #fff; text-shadow: 0 0 8px #04202b, 0 0 3px #04202b; } .start .stufe + .stufe { margin-top: 90px; }
+a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(255,165,82,.6); }
+.hero .zurueck { color: #fff; text-shadow: 0 0 8px #04202b, 0 0 3px #04202b; }

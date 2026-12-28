@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unter Null: Die Luft wird knapp</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../funktionen-gemeinsam/funktionen.css">
+<link rel="stylesheet" href="../../unter-null-gemeinsam/unter-null.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../funktionen-gemeinsam/fn.js"></script>
+<script src="../../funktionen-gemeinsam/graph.js"></script>
+<script src="../../funktionen-gemeinsam/umformer.js"></script>
+<script src="../../funktionen-gemeinsam/buehne.js"></script>
+<script src="../../unter-null-gemeinsam/crew.js"></script>
+<script src="../../unter-null-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, L = Luft, M = Meer, { pro, std, jeStd, l1, l2, nach1, nach2 } = L;
+  const { dl, karte, notiz, messung, entscheidung } = Buehne, { mit, kurz } = Fn, { NB } = Kern, { set, anteil } = K, F = K.farben(), EIGEN = '#ffe066', TUERKIS = '#7fe3f2';
+  const T1 = x => +x.toFixed(1), rahmen = (W, H) => ({ x: 6, y: 4, b: W - 12, h: H - 8 });
+
+  /* ================= Links die Unterlagen ================= */
+  const FUSS = 'Alle Prozente beziehen sich auf den vollen Tank.';
+  function links(s) {
+    const { was } = K.schritt, leck = s.lage === 'leck';
+    if (was === 'regler') return karte('Plan für die Rettung', dl([['Jetzt', `Stunde${NB}${s.t0}`], ['Kapsel dockt an', `Stunde${NB}${s.A}`], ['Umsteigen dauert', std(s.w)], ['Dann noch übrig', `mindestens ${pro(s.R)}`]]), FUSS) + notiz();
+    if (K.ab(4)) return karte('Messungen von Dr. Okafor', messung(['Stunde', s.t3, s.t4], [['Vorrat in %', kurz(s.p3), kurz(s.p4)]]) + (was === 'wechsel' ? dl([['Ruhebetrieb', jeStd(leck ? s.q : s.m2)], ['Normalbetrieb', jeStd(leck ? s.m2 : s.q)], ['Alle umgestiegen', `Stunde${NB}${s.T}`], ['Dann noch übrig', `mindestens ${pro(s.R)}`]]) : ''), FUSS) + notiz();
+    return karte(`Luft an Bord ${s.boot.der}`, dl([['Frischluft ausgefallen', `Stunde${NB}0`], ['Jetzt', `Stunde${NB}${s.t0}`]]), FUSS) + notiz();
+  }
+  function diagramm(s) {
+    const zwei = K.ab(4), regler = K.schritt.was === 'regler', x1 = zwei || regler ? s.T * 1.06 : Math.max(s.t0 + s.sx, s.tg * 1.25);
+    return { titel: 'Luftvorrat', hoehe: 226, eigen: zwei ? 'n(t)' : 'l(t)', legende: zwei ? '' : 'Die Punkte liegen genau auf dem Gitter.', male: (x, W, H, e, maus) => Graph.male(x, rahmen(W, H), { x: [0, x1], y: [0, 100], ...zwei || regler ? {} : { sx: s.sx }, sy: zwei || regler ? 20 : 10, xKurz: 't', xName: 't in h', yName: 'Luft in %', kurven: [...zwei ? [] : [{ f: t => l1(s, t), von: 0, bis: s.t0, farbe: TUERKIS, breit: 3 }], ...e ? [{ f: e, farbe: EIGEN }] : []], waag: zwei || regler ? [{ y: s.R, farbe: F.loss, name: 'Reserve', links: true }] : [], senk: zwei || regler ? [{ x: s.T, farbe: F.dim, name: 'alle umgestiegen' }] : [],
+      punkte: (zwei ? [[s.t3, s.p3], [s.t4, s.p4]] : [[0, s.b], [s.tg, s.pg]]).map(([a, b]) => ({ x: a, y: b, farbe: F.akzent })), maus, lies: e || (zwei ? null : t => t <= s.t0 ? l1(s, t) : null) }) };
+  }
+  const meldung = (was, s) => { const { boot } = s, leck = s.lage === 'leck';
+    return was === 0 ? ['sina', `Klopfzeichen! ${boot.Die} liegt auf einem Felsvorsprung fest, alle an Bord sind wohlauf. Ich habe Dr. Okafor am Unterwassertelefon.<p style="margin-top:8px">Aber die Lüftung ist ausgefallen. Seitdem atmen sie nur noch, was im Tank ist, und das wird gleichmäßig weniger.</p>`]
+      : was === 'regler' ? ['okafor', `Wir können den Verbrauch senken, am Regler. Aber je weniger Luft, desto müder werden wir. Ich will ihn also so hoch lassen, wie es geht.<p style="margin-top:8px">Jetzt ist Stunde ${s.t0}. Eure Kapsel dockt in Stunde ${s.A} an, danach dauert das Umsteigen ${std(s.w)}. Dann sollen noch ${pro(s.R)} im Tank sein.</p>`]
+      : was === 4 ? leck ? ['okafor', 'Leitstand, hier zischt etwas! Eine Leitung hat ein Leck, der Vorrat fällt viel schneller als berechnet. Abdichten können wir es nicht.'] : ['okafor', 'Leitstand, gute Nachrichten! Wir haben den Ersatztank aufbekommen. Bis eben lagen wir alle still im Dunkeln, um Luft zu sparen. Und das tun wir auch noch, aber die Anzeige ist gesprungen.']
+      : was === 'wechsel' ? leck ? ['okafor', `Eins geht noch: Ruhebetrieb. Alle liegen still, Heizung und Licht sind aus. Dann sinkt der Vorrat trotz Leck nur um ${jeStd(s.q)}. Aber es wird eiskalt, also bitte erst so spät wie möglich.<p style="margin-top:8px">In Stunde ${s.T} sind alle umgestiegen. Dann müssen noch ${pro(s.R)} da sein.</p>`]
+        : ['okafor', `Wir frieren. Im Normalbetrieb, mit Heizung und Licht, würden wir ${jeStd(s.q)} verbrauchen. Wann dürfen wir zurückschalten?<p style="margin-top:8px">In Stunde ${s.T} sind alle umgestiegen. Dann müssen noch ${pro(s.R)} da sein.</p>`] : null; };
+
+  /* ================= Lauf: links das Boot mit Luftanzeige, rechts der Verlauf ================= */
+  function lauf(s, e, zwei) {
+    const von = zwei ? s.t3 : s.t0, ende = s.T + (s.T - von) * .03, f = zwei ? t => Math.max(0, nach2(s, e.x, t)) : t => Math.max(0, nach1(s, e.x, t)), gut = e.stufe === 'gut', B = 440, reicht = e.rest >= s.R - .5, farbe = v => v < s.R - .5 ? F.loss : v < 30 ? F.akzent : F.gain;
+    return { zaehler: ['Uhr', 'Luftvorrat', 'Kapsel', zwei ? 'Betrieb' : 'Regler'], titel: zwei ? gut ? 'So geht es weiter' : 'So geht es aus' : 'Vorausrechnung', warten: zwei ? 'Die Kapsel ist unterwegs. Reicht die Luft, bis alle draußen sind?' : 'Der Bordcomputer rechnet den Verlauf voraus.', male(u, x, W, H) {
+      const t = von + (ende - von) * anteil(u, .02, .94), v = f(Math.min(t, s.T)), da = t >= s.A, raus = t >= s.T, ruhe = zwei && (s.lage === 'leck' ? t >= e.x : t < e.x);
+      x.clearRect(0, 0, W, H); x.save(); x.beginPath(); x.roundRect(0, 0, B, H, 10); x.clip(); x.fillStyle = M.lin(x, 0, 0, 0, H, [0, '#07485a'], [1, '#021018']); x.fillRect(0, 0, B, H); M.strahlen(x, B, 0, 150, t * .3, .1); M.blasen(x, B, 0, H - 20, zwei && s.lage === 'leck' ? 26 : 12, t); M.grund(x, B, H - 34, 50, '#6d5a3c', '#241c12', 1);
+      M.boot(x, s.boot.key, 285, 182, .82, { an: v > 0 && !ruhe, licht: ruhe ? 0 : .35 }); const ky = da ? 92 : -30 + 122 * anteil(t, von, s.A); M.kapsel(x, 'glocke', 285, ky, .42, { seil: 0 });
+      M.kasten(x, 40, 22, 46, H - 62, 12, 'rgba(2,16,23,.85)'); const h = (H - 74) * v / 100; if (h > 1) M.kasten(x, 46, H - 46 - h, 34, h, Math.min(8, h / 2), farbe(v)); const ry = H - 46 - (H - 74) * s.R / 100; x.fillStyle = F.text; x.fillRect(36, ry - 1, 54, 2); x.font = '600 13px system-ui'; x.textAlign = 'left'; x.fillText('Reserve', 96, ry + 4); x.fillText('Luft', 96, 36); x.restore();
+      Graph.male(x, { x: B + 16, y: 0, b: W - B - 16, h: H }, { x: [0, s.T * 1.06], y: [0, 100], sy: 20, xName: 't in h', yName: 'Luft in %', waag: [{ y: s.R, farbe: F.loss, name: 'Reserve', links: true }], senk: [...zwei && t >= e.x ? [{ x: e.x, farbe: EIGEN, name: s.lage === 'leck' ? 'Ruhebetrieb' : 'Normalbetrieb', zeile: 1 }] : [], { x: s.T, farbe: raus ? reicht ? F.gain : F.loss : F.dim, name: 'alle umgestiegen' }], kurven: [...zwei ? [{ f: y => l2(s, y), von: s.t3, bis: s.T, farbe: F.dim, breit: 2, strich: [3, 5] }] : [{ f: y => l1(s, y), von: 0, bis: s.t0, farbe: F.dim, breit: 2.5 }], { f, von, bis: Math.min(t, s.T), farbe: TUERKIS, breit: 3.2 }], punkte: [{ x: Math.min(t, s.T), y: f(Math.min(t, s.T)), farbe: F.akzent, r: 6 }] });
+      set('z1', `Stunde${NB}${Math.floor(Math.min(t, s.T))}`); set('z2', pro(T1(f(Math.min(t, s.T)))), v < s.R - .5 ? 'loss' : raus ? 'gain' : ''); set('z3', raus ? 'alle an Bord' : da ? 'angedockt' : `noch ${mit(Math.ceil(s.A - t), 'h')}`, raus ? 'gain' : ''); set('z4', zwei ? ruhe ? 'Ruhe' : 'normal' : mit(e.x, '%/h'));
+    } };
+  }
+  const regler = entscheidung(L.E1, { grenze: () => 20, zuviel: 'So viel verbraucht nicht einmal ein Leck. Prüfe die Zahl.', lauf: (s, e) => lauf(s, e, false), text: (s, e) => `Der Regler steht auf ${jeStd(e.x)}`,
+    stelle: s => ({ rede: ['mats', `Schnelle Rechnung: Am Anfang waren es ${pro(s.b)}, ${pro(s.R)} sollen bleiben. Das teile ich auf alle ${std(s.T)} auf, macht ${kurz(s.mats)}${NB}% je Stunde. Passt.`], auftrag: 'Auf wie viel Prozent je Stunde stellt ihr den Regler ein?', ziel: `Ziel: so hoch wie möglich, aber die Reserve muss reichen, bis alle umgestiegen sind. Runde auf zwei Nachkommastellen, und zwar zur sicheren Seite.`, einheit: '% je Stunde', knopf: 'Einstellen', leer: 'Trage einen Verbrauch ein.' }) });
+  const wechsel = entscheidung(L.E2, { ganz: true, grenze: s => s.T, zuviel: 'Dann sind schon alle umgestiegen.', extra: (s, x) => x < s.t4 ? `Es ist schon Stunde ${s.t4}.` : '', lauf: (s, e) => lauf(s, e, true), text: (s, e) => `Umgeschaltet wird in Stunde ${e.x}`,
+    stelle: s => s.lage === 'leck' ? { rede: ['mats', `Sparen müssen die doch erst, wenn nur noch die Reserve da ist. Mit der neuen Gleichung sind die ${pro(s.R)} in Stunde ${s.M2} erreicht. Bis dahin bleibt die Heizung an.`], auftrag: 'In welcher Stunde beginnt spätestens der Ruhebetrieb?', ziel: `Ziel: die letzte volle Stunde, bei der in Stunde ${s.T} noch mindestens ${pro(s.R)} da sind.`, einheit: 'Stunde', knopf: 'Festlegen', leer: 'Trage eine Stunde ein.' }
+      : { rede: ['mats', `Von ${pro(s.p4)} bis zur Reserve sind es ${pro(+(s.p4 - s.R).toFixed(1))}. Das reicht für ${mit(T1((s.p4 - s.R) / s.q), 'h')} Normalbetrieb. Also so viele Stunden vor Schluss zurückschalten: Stunde ${s.M2}.`], auftrag: 'In welcher Stunde darf frühestens der Normalbetrieb beginnen?', ziel: `Ziel: die erste volle Stunde, bei der in Stunde ${s.T} noch mindestens ${pro(s.R)} da sind.`, einheit: 'Stunde', knopf: 'Festlegen', leer: 'Trage eine Stunde ein.' } });
+  Buehne.starte({ key: 'luft', titel: 'Die Luft wird knapp', logik: L, ablauf: [0, 1, 2, 3, regler, 4, 5, 6, wechsel], links, diagramm, meldung, kulisse: M.leitstand, leute: M.LEUTE, bild: M.auswahl, wahl: s => s.boot, knopf: 'Anderes U-Boot wählen',
+    start: { titel: 'Wem geht die Luft aus?', text: 'Das Boot ist gefunden, aber noch lange nicht oben. Je größer es ist, desto mehr Zeit bleibt, und desto weiter ist auch der Weg der Kapsel.' }, tipp: { von: 'Tipp aus dem Leitstand', knopf: 'Leitstand fragen' }, kauf: { wer: 'Navigatorin' },
+    saetze: s => [s.lage === 'leck' ? 'Beim nächsten Mal kann es statt eines Lecks auch eine gute Überraschung geben.' : 'Beim nächsten Mal kann es statt eines Ersatztanks auch zischen.'] });
+})();
+</script>
+</body>
+</html>

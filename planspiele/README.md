@@ -24,6 +24,9 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `nachspielzeit-gemeinsam/` | Klienten, Formelblatt, Zeitstrahl, Tilgungsplan, Bilder und Aussehen für die Kapitel der Nachspielzeit. |
 | `nachtschalter-1/` | „Nachtschalter“ auf dem Baustein, vollständig mit sechs Kapiteln: „Bitte wecken“, „Das Porträt“, „Rente mit 867“, „Ewig ist lang“, „Der Pakt“ und „Auf den Cent“. |
 | `nachtschalter-gemeinsam/` | Kundschaft, Köpfe, Kulissen, Läufe und Aussehen für die Kapitel von Nachtschalter. Formelblatt, Zeitstrahl und Rentenrechnung kommen aus `nachspielzeit-gemeinsam/`. |
+| `unter-null-1/` | „Unter Null“ (lineare Funktionen) auf dem Baustein: 2 Stufen, 4 Kapitel. |
+| `unter-null-gemeinsam/` | Personen, U-Boote, Kapseln, Kulissen und Aussehen für die Kapitel von Unter Null. |
+| `funktionen-gemeinsam/` | Unterbau der Spiele zu linearen und quadratischen Funktionen (Unter Null, geplant: Zenit): Schreibweisen und Fragen, Koordinatensystem, Gleichungsumformer, Seitenaufbau, Logikprüfung. |
 
 ## Ein Planspiel aufnehmen
 

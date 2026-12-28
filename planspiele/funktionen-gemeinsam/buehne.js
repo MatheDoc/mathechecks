@@ -1,0 +1,33 @@
+'use strict';
+/* Was alle Kapitel der Planspiele zu Funktionen an Oberfläche teilen: Karten links, rechts Diagramm mit eigenem Graphen, Umformer und Taschenrechner, Entscheidungen, Aufruf des Bausteins. Braucht kapitel.js, fn.js, graph.js, umformer.js. */
+const Buehne = (() => {
+  const K = Kapitel, { GROSS } = Kern; let O = null;
+  const dl = L => `<div class="dl">${L.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`, karte = (titel, inhalt, fuss = '') => `<div class="panel eng"><h3>${titel}</h3>${inhalt}${fuss ? `<p class="small dim fuss">${fuss}</p>` : ''}</div>`;
+  /* Notizblock: nach dem Ereignis (Frage ab) nur noch, was dann gilt */
+  const notiz = (ab = 4) => { const zwei = K.ab(ab); return `<div class="panel eng">${K.notizblock(K.S.notiz.filter(q => !zwei || q.zwei).map(q => ({ t: q.merke, wichtig: q.wert === GROSS })))}</div>`; };
+  const messung = (kopf, zeilen) => `<table class="mess"><tr>${kopf.map(x => `<th>${x}</th>`).join('')}</tr>${zeilen.map(z => `<tr>${z.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  /* O.diagramm(s): { titel, legende, hoehe, eigen: 'h(t)' (eigene Gerade mitzeichnen), vari: Buchstabe (sonst t), male(c, W, H, eigen, maus) } */
+  function rechts(s) {
+    const D = O.diagramm(s), f = (n, wort) => K.rechenfeld(n, `aria-label="${wort}" class="ko"`);
+    return `<div class="panel eng"><h3>${D.titel}</h3><canvas id="bild" class="bild" style="height:${D.hoehe || 190}px;margin-top:6px"></canvas>${D.eigen ? `<div class="eigen"><span><i class="lg e" style="background:var(--eigen)"></i>Dein Graph: <i>${D.eigen}</i> =</span>${f('gm', 'Steigung m')}<span>· <i>${D.vari || 't'}</i> +</span>${f('gb', 'Achsenabschnitt b')}</div>` : ''}${D.legende ? `<p class="small dim fuss">${D.legende}</p>` : ''}</div>
+      ${O.umformer(s) ? Umformer.karte() : ''}<div class="panel eng"><h3>Taschenrechner</h3>${K.taschenrechner(D.platz || 'z. B. 12*7-30', { zeile: true, antwort: true })}</div>`;
+  }
+  function male() {
+    const c = K.el('bild'); if (!c) return; const s = K.S.s, D = O.diagramm(s), x = K.fit(c), m = Kern.parse(K.feld('gm')), b = Kern.parse(K.feld('gb') || '0'); x.clearRect(0, 0, c.clientWidth, c.clientHeight);
+    D.male(x, c.clientWidth, c.clientHeight, D.eigen && m != null && b != null ? t => m * t + b : null, K.S.maus);
+  }
+  const entscheidung = (E, { stelle, grenze = () => 1000, zuviel = 'Das ist viel zu viel. Prüfe die Zahl.', ganz, extra = () => '', text, lauf }) => ({
+    id: E.id, werte: (s, [x]) => E.werte(s, x), stelle, text, lauf: (s, e) => ({ hoehe: 250, dauer: 6, bericht: E.bericht(s, e), ...lauf(s, e) }), beste: s => Math.round(E.soll(s) * 100) / 100, schlecht: E.schlecht,
+    pruefe: (s, [x]) => x <= 0 ? 'Trage eine Zahl über 0 ein.' : ganz && x !== Math.round(x) ? 'Trage eine ganze Zahl ein.' : x > grenze(s) ? zuviel : extra(s, x),
+  });
+  /* o: key, logik, ablauf, start, links, diagramm, umformer(s), meldung, saetze(s), kulisse, leute, bild(c, W, H, auswahl), tipp, kauf, knopf */
+  function starte(o) {
+    O = { umformer: () => true, ...o };
+    K.starte({
+      spiel: SPIEL.kapitel(o.key), logik: o.logik, auswahl: o.logik.OBJEKTE, ablauf: o.ablauf, texte: { teil: s => o.wahl(s).name, start: { hilfe: 'Diagramm, Umformer und Taschenrechner sind eingebaut.', ...o.start }, tipp: o.tipp, kauf: o.kauf },
+      blaettern: true, leute: o.leute, neu: () => ({ um: Umformer.neu() }), bild: (c, W, H, m) => o.bild(c, W, H, m.key), kulisse: o.kulisse, links: o.links, rechts, male, rechner: male, aktionen: { ...Umformer.aktionen, ...o.aktionen }, meldung: o.meldung, wertText: Fn.wertText,
+      bilanz: s => ({ titel: `${o.titel}, ${o.wahl(s).name}`, name: o.wahl(s).name, knopf: o.knopf, saetze: o.saetze(s), bild: (c, W, H) => o.bild(c, W, H, o.wahl(s).key) }),
+    });
+  }
+  return { dl, karte, notiz, messung, entscheidung, starte };
+})();

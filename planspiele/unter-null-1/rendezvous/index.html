@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unter Null: Das Rendezvous</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../funktionen-gemeinsam/funktionen.css">
+<link rel="stylesheet" href="../../unter-null-gemeinsam/unter-null.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../funktionen-gemeinsam/fn.js"></script>
+<script src="../../funktionen-gemeinsam/graph.js"></script>
+<script src="../../funktionen-gemeinsam/umformer.js"></script>
+<script src="../../funktionen-gemeinsam/buehne.js"></script>
+<script src="../../unter-null-gemeinsam/crew.js"></script>
+<script src="../../unter-null-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, L = Rendezvous, M = Meer, { met, min, mmin, kap, uboot, uboot2 } = L;
+  const { dl, karte, notiz, messung, entscheidung } = Buehne, { mit, kurz } = Fn, { NB } = Kern, { set, anteil } = K, F = K.farben(), EIGEN = '#ffe066', TUERKIS = '#7fe3f2';
+  const T1 = x => +x.toFixed(1), rahmen = (W, H) => ({ x: 6, y: 4, b: W - 12, h: H - 8 });
+  const wasser = (x, X, Y) => { const y = Y(0), H = x.canvas.clientHeight; x.fillStyle = M.lin(x, 0, y, 0, H, [0, 'rgba(27,154,165,.42)'], [1, 'rgba(4,40,58,.5)']); x.fillRect(0, y, 3000, H); };
+  const term = (m, b) => Umformer.term([m, b], 't').replace('t', '<i>t</i>');
+
+  /* ================= Links die Unterlagen; Graphen und Programme als Kacheln ================= */
+  function mini(g, nr) {
+    const X = t => 26 + t * 5.4, Y = h => 12 + (100 - h) * .19, L_ = (a, b, c, d, f, w) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${f}" stroke-width="${w}"/>`;
+    return `<div class="mini"><span class="nr1">Graph${NB}${nr}</span><svg viewBox="0 0 140 104" role="img" aria-label="Graph ${nr}: Höhe ${g.a} Meter am Anfang, ${g.b} Meter nach 20 Minuten"><rect x="26" y="${Y(0)}" width="108" height="${Y(-350) - Y(0)}" fill="rgba(27,154,165,.25)"/>${[0, 5, 10, 15, 20].map(t => L_(X(t), Y(100), X(t), Y(-350), 'rgba(255,255,255,.13)', 1)).join('')}${[100, -100, -200, -300].map(h => L_(26, Y(h), 134, Y(h), 'rgba(255,255,255,.13)', 1)).join('')}${L_(26, Y(0), 134, Y(0), F.text, 1.4)}${L_(26, Y(100), 26, Y(-350), F.text, 1.4)}
+      ${[0, -200].map(h => `<text x="23" y="${Y(h) + 3.5}" text-anchor="end">${String(h).replace('-', '−')}</text>`).join('')}${[10, 20].map(t => `<text x="${X(t)}" y="${Y(-350) + 4}" text-anchor="${t === 20 ? 'end' : 'middle'}">${t}</text>`).join('')}${L_(X(0), Y(g.a), X(20), Y(g.b), F.akzent, 3)}</svg></div>`;
+  }
+  const programme = s => `<div class="zettel">${s.prog.map(p => K.kachel(p.nr, `<span class="nr1">Programm${NB}${p.nr}</span><b><i>k</i>(<i>t</i>) =<br>${term(p.m, s.hk)}</b>`, `Programm ${p.nr}: k von t gleich ${p.m} t ${s.hk}`)).join('')}</div>`;
+  function links(s) {
+    const { was } = K.schritt, { boot } = s;
+    if (was === 1) return karte('Vier Graphen', `<div class="zettel">${s.gr.map((g, i) => mini(g, i + 1)).join('')}</div>`, 'Waagerecht Minuten, senkrecht die Höhe in m.') + karte('Funksprüche', s.wahl.map((n, i) => `<p style="margin-top:4px"><b>${'ABC'[i]}:</b> „${s.gr[n - 1].t}“</p>`).join(''));
+    if (was === 5) return karte('Fahrprogramme der Kapsel', programme(s), `U-Boot: <i>u</i>(<i>t</i>) = ${term(s.dir * s.s, s.hu)}`) + notiz();
+    if (was === 'start') return karte(`Ortungen ${boot.der}`, messung(['Minute', s.t1, s.t2], [['Höhe in m', kurz(s.h1), kurz(s.h2)]]) + dl([['Andocken in Höhe', met(-s.D)], ['Kapsel am Kran', met(s.h)], ['Kapsel sinkt mit', mmin(s.v)]])) + notiz();
+    if (K.ab(4)) return karte('Neue Lage, Uhr auf 0', dl([['U-Boot jetzt', met(s.hu)], [s.dir > 0 ? 'Es steigt mit' : 'Es sinkt mit', mmin(s.s)], ['Kapsel jetzt', met(s.hk)], ...was === 'tempo' ? [['Grenze', met(-s.G)]] : []])) + notiz();
+    return karte(`Kapsel „${s.kapsel.name}“`, dl([['Höhe am Kran', met(s.h)], ['Sinkt mit', mmin(s.v)]]) + (was >= 2 ? messung(['Drohne, Minute', 0, s.tn], [['Höhe in m', kurz(s.bd), kurz(s.bd + s.md * s.tn)]]) : '')) + notiz();
+  }
+  function diagramm(s) {
+    const { was } = K.schritt, g = (o, mehr) => ({ hoehe: 200, ...mehr, male: (x, W, H, e, maus) => { const O = o(e); Graph.male(x, rahmen(W, H), { xKurz: 't', xName: 't in min', yName: 'Höhe in m', hinter: wasser, maus, lies: e, ...O, kurven: [...O.kurven || [], ...e ? [{ f: e, farbe: EIGEN }] : []] }); } });
+    if (K.ab(4)) { const tief = Math.max(-s.hu, -s.hk, s.G) * 1.12; return g(() => ({ x: [0, Math.ceil(s.tm * 1.3)], y: [-tief, tief * .1], kurven: K.ab(5) ? [{ f: t => uboot2(s, t), farbe: TUERKIS }] : [], waag: was === 'tempo' ? [{ y: -s.G, farbe: F.loss, name: 'Grenze' }] : [], punkte: [{ x: 0, y: s.hu, farbe: TUERKIS, name: 'U-Boot' }, { x: 0, y: s.hk, farbe: F.akzent, name: 'Kapsel' }] }), { titel: 'Kapsel und U-Boot', eigen: 'k(t)' }); }
+    if (was === 'start') { const tief = Math.max(s.D, -s.bu) * 1.15; return g(() => ({ x: [0, Math.ceil(s.tu * 1.2)], y: [-tief, tief * .12], waag: [{ y: -s.D, farbe: F.gain, name: 'hier andocken' }], punkte: [[s.t1, s.h1], [s.t2, s.h2]].map(([a, b]) => ({ x: a, y: b, farbe: TUERKIS })) }), { titel: `Höhe ${s.boot.der}`, eigen: 'u(t)' }); }
+    const tief = Math.max(-s.bd, -s.ht) * 1.15; return g(() => ({ x: [0, Math.ceil(s.tt * 1.5)], y: [-tief, Math.max(tief * .16, s.h * 1.3)], kurven: [{ f: t => kap(s, t), farbe: F.akzent }], punkte: was >= 2 ? [[0, s.bd], [s.tn, s.bd + s.md * s.tn]].map(([a, b]) => ({ x: a, y: b, farbe: TUERKIS })) : [] }), { titel: 'Höhe der Kapsel', eigen: was >= 2 ? 'd(t)' : '', legende: was >= 2 ? 'Orange die Kapsel, türkis die Messungen der Drohne.' : '' });
+  }
+  const meldung = (was, s) => { const { boot } = s, rauf = s.sg > 0;
+    return was === 0 ? ['brandt', `${boot.Die} hat sich vom Grund gelöst und treibt. Jetzt oder nie: Wir schicken die Rettungskapsel hinunter. Sie muss genau dann am U-Boot sein, wenn es in der richtigen Tiefe ist.<p style="margin-top:8px">Mats steht am Kran. Er ist schnell, aber manchmal zu schnell.</p>`]
+      : was === 'start' ? ['sina', `${boot.Die} ${rauf ? 'steigt' : 'sinkt'} langsam und gleichmäßig. In Minute ${s.t1} war sie bei ${met(s.h1)}, in Minute ${s.t2} bei ${met(s.h2)}.<p style="margin-top:8px">Andocken geht nur bei ${met(-s.D)}, dort ist die Strömung ruhig. Beide müssen im selben Moment da sein. Die Kapsel hängt noch am Kran.</p>`]
+      : was === 4 ? ['mats', `Festhalten! Eine Strömung hat die Kapsel vom U-Boot weggerissen. Und das hat jetzt ${rauf ? 'Wasser im Heck und sinkt' : 'Ballast verloren und steigt'}. Alles auf Anfang, wir stellen die Uhr auf null.`]
+      : was === 'tempo' ? ['okafor', rauf ? `Hier Okafor. Tiefer als ${met(-s.G)} dürfen wir nicht, das hält der Rumpf nicht aus. Ihr müsst uns vorher erreichen!` : `Hier Okafor. Oberhalb von ${met(-s.G)} werden wir so durchgeschüttelt, dass niemand mehr andocken kann. Ihr müsst uns vorher erreichen!`] : null; };
+
+  /* ================= Läufe: links Kapsel und U-Boot im Wasser, rechts ihre Geraden ================= */
+  function lauf(s, e, zwei) {
+    const B = 440, gut = e.stufe === 'gut', tief = (zwei ? Math.max(-s.hu, -s.hk, s.G) : Math.max(s.D, -s.bu, -uboot(s, e.da))) * 1.12, rat = zwei && e.tc <= s.tm + 1e-9, halt = zwei ? rat ? e.tc : s.tm : e.da, ende = halt * 1.04;
+    const k = zwei ? t => s.hk + s.dir * e.x * Math.min(t, halt) : t => Math.max(-s.D, kap(s, t, e.x)), u_ = zwei ? t => uboot2(s, Math.min(t, halt)) : t => e.stufe !== 'daneben' && t >= halt ? -s.D : uboot(s, Math.min(t, halt));
+    return { zaehler: ['Einsatzuhr', 'Kapsel', 'U-Boot', 'Abstand'], titel: gut ? 'So geht es weiter' : 'So geht es aus', warten: zwei ? 'Mats gibt Seil. Holt die Kapsel das U-Boot rechtzeitig ein?' : 'Die Uhr läuft. Treffen sich die beiden?', male(p, x, W, H) {
+      const t = ende * anteil(p, .02, .94), a = k(t), b = u_(t), fertig = p >= .94, Y = M.szene(x, B, H, t, { tief, oben: 20, schiffX: 200 }), da = fertig && (zwei ? rat || e.stufe === 'brauchbar' : e.stufe !== 'daneben');
+      const grenze = zwei ? -s.G : -s.D; x.strokeStyle = zwei ? F.loss : F.gain; x.lineWidth = 2; x.setLineDash([7, 5]); x.beginPath(); x.moveTo(0, Y(grenze)); x.lineTo(B, Y(grenze)); x.stroke(); x.setLineDash([]);
+      M.boot(x, s.boot.key, 215, Y(b) + 14, .3, { neig: (zwei ? -s.dir : -s.sg) * .1, licht: .4 }); M.kapsel(x, s.kapsel.key, 137, Y(a), .2, { seil: 20 }); if (da) { M.schein(x, 170, Y(b), 46, '#6fe6b1', .8); } x.restore();
+      Graph.male(x, { x: B + 16, y: 0, b: W - B - 16, h: H }, { x: [0, ende * 1.04], y: [-tief, Math.max(tief * .13, s.h * 1.3)], xName: 't in min', yName: 'Höhe in m', hinter: wasser, waag: [{ y: grenze, farbe: zwei ? F.loss : F.gain, name: zwei ? 'Grenze' : 'hier andocken' }], senk: !zwei && t >= e.x ? [{ x: e.x, farbe: EIGEN, name: 'Start der Kapsel' }] : [], kurven: [{ f: u_, von: 0, bis: t, farbe: TUERKIS, breit: 3 }, { f: k, von: 0, bis: t, farbe: F.akzent, breit: 3 }], punkte: [{ x: t, y: b, farbe: TUERKIS, r: 6 }, { x: t, y: a, farbe: F.akzent, r: 6 }] });
+      const ab = Math.abs(a - b); set('z1', `Minute${NB}${Math.floor(t)}`); set('z2', met(Math.round(a))); set('z3', met(Math.round(b))); set('z4', da ? 'angedockt' : met(T1(ab)), fertig ? da ? 'gain' : 'loss' : '');
+    } };
+  }
+  const start = entscheidung(L.E1, { grenze: s => Math.ceil(s.tu * 2), zuviel: 'Dann ist das U-Boot längst vorbei. Prüfe die Zahl.', lauf: (s, e) => lauf(s, e, false), text: (s, e) => `Die Kapsel startete in Minute ${kurz(e.x)}`,
+    stelle: s => ({ rede: ['mats', `Easy. Ich rechne aus, wann das U-Boot bei ${met(-s.D)} ist. Das ist Minute ${kurz(T1(s.tu))}. Und genau dann lasse ich die Kapsel los.`], auftrag: 'In welcher Minute startet die Kapsel?', ziel: `Ziel: Kapsel und U-Boot sind im selben Moment bei ${met(-s.D)}. Runde auf eine Nachkommastelle.`, einheit: 'Minute', knopf: 'Start festlegen', leer: 'Trage eine Minute ein.' }) });
+  const tempo = entscheidung(L.E2, { grenze: s => s.N, zuviel: 'Da reißt das Seil. Prüfe die Zahl.', lauf: (s, e) => lauf(s, e, true), text: (s, e) => `Die Kapsel fuhr mit ${mmin(e.x)}`,
+    stelle: s => ({ rede: ['mats', `Bis zum U-Boot sind es ${met(s.gp)}. Das teile ich durch die Minuten, die uns bis zur Grenze bleiben. Macht aufgerundet ${mmin(s.mats / 10)}, das schont auch das Seil.`], auftrag: 'Wie schnell muss die Kapsel mindestens fahren?', ziel: `Ziel: so langsam wie möglich, aber sie muss das U-Boot spätestens bei ${met(-s.G)} erreichen. Runde auf eine Nachkommastelle auf.`, einheit: 'm/min', knopf: 'Losfahren', leer: 'Trage ein Tempo ein.' }) });
+  Buehne.starte({ key: 'rendezvous', titel: 'Das Rendezvous', logik: L, ablauf: [0, 1, 2, 3, start, 4, 5, 6, tempo], links, diagramm, meldung, kulisse: M.tiefsee, leute: M.LEUTE, bild: M.auswahl, wahl: s => s.kapsel, knopf: 'Andere Kapsel wählen',
+    start: { titel: 'Welche Kapsel geht runter?', text: 'Drei Rettungskapseln stehen an Deck. Jede passt zu einem anderen U-Boot und zu einer anderen Tiefe.' }, tipp: { von: 'Tipp aus dem Leitstand', knopf: 'Leitstand fragen' }, kauf: { wer: 'Navigatorin' },
+    saetze: s => [`Beim nächsten Mal kann das U-Boot am Anfang auch ${s.sg > 0 ? 'sinken' : 'steigen'}.`] });
+})();
+</script>
+</body>
+</html>
