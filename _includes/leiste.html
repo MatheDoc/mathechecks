@@ -3,7 +3,8 @@ Leiste links (Layouts module und shell), auf allen Seiten dieselbe: Wege und Geb
 von links auf. Der Knopf zum Ein- und Ausklappen steht in jeder Breite an genau derselben Stelle oben links, aufgeklappt
 daneben „MatheChecks“ als Link zur Startseite. Die Checks wählt man im Modulkopf (module/kopf.html).
 Aussehen: assets/css/rahmen.css, Verhalten: assets/js/rahmen.js.
-  Vollbild (nur Module), Stufe, Anmelden und Menü „⋮“ (.leiste__fuss) stehen auf allen Seiten oben rechts; mcLeiste.fuss() setzt sie dorthin.
+  Oben rechts steht auf allen Seiten das Menü „⋮“ (.kopf-rechts), darin Vollbild (nur Module), Stufe und Konto; für Gäste daneben
+  „Anmelden“, auf Modulseiten erst ab 1000 px.
 Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Symbole), leiste-breit
 (aufgeklappt; ohne eigene Wahl auf Modulseiten ab 1600 px, sonst ab 1200 px). Dazu kompakt (unter 500 px oder
 sehr niedrig): Die Werkzeuge stehen dann im Menü „⋮“. Das Skript direkt darunter setzt die Klassen vor dem ersten Zeichnen.
@@ -40,8 +41,7 @@ Das Logo (#mc-logo) ist hier einmal gezeichnet; andere Stellen verwenden es mit 
             setze: setze,
             schluessel: schluessel,
             form: function () { return form; },
-            kompakt: function () { return kompakt; },
-            fuss: function () { document.querySelector(form === 'oben' ? '.leiste' : '.kopf-rechts').append(document.querySelector('.leiste__fuss')); }
+            kompakt: function () { return kompakt; }
         };
     })();
 </script>
@@ -83,61 +83,53 @@ Das Logo (#mc-logo) ist hier einmal gezeichnet; andere Stellen verwenden es mit 
         </nav>
     </div>
 
-    <div class="leiste__fuss">
-        {% if ist_modul %}<button class="mehr__knopf" id="fullscreenEnterBtn" data-fullscreen-enter="true" type="button" aria-label="Vollbild: Leisten ausblenden" title="Vollbild"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>{% endif %}
-        <details class="xp-anzeige" data-xp-indicator data-menue hidden>
-            <summary class="xp-anzeige__summary" aria-label="Erfahrungspunkte und Stufe">
-                <span class="xp-anzeige__ring" aria-hidden="true">
-                    <svg viewBox="0 0 36 36" focusable="false">
-                        <circle class="xp-anzeige__track" cx="18" cy="18" r="15"></circle>
-                        <circle class="xp-anzeige__progress" data-xp-ring cx="18" cy="18" r="15" pathLength="100"></circle>
-                    </svg>
-                    <span class="xp-anzeige__level" data-xp-level>1</span>
-                </span>
-            </summary>
-            <div class="xp-anzeige-popover" data-xp-popover></div>
-        </details>
-        <script>
-            // Letzten bekannten Stand sofort zeigen (kein Flackern bei Seitenwechsel); xp-indicator.js aktualisiert danach.
-            (function () {
-                try {
-                    var cached = JSON.parse(window.localStorage.getItem("mathechecks.xpIndicator.v1") || "null");
-                    var root = document.currentScript && document.currentScript.previousElementSibling;
-                    if (!cached || !root || !root.matches("[data-xp-indicator]")) return;
-                    root.querySelector("[data-xp-level]").textContent = String(cached.level);
-                    root.querySelector("[data-xp-ring]").style.strokeDasharray = cached.dash;
-                    var summary = root.querySelector("summary");
-                    summary.setAttribute("title", cached.label);
-                    summary.setAttribute("aria-label", cached.label);
-                    root.hidden = false;
-                } catch (error) { /* ohne Cache erscheint die Anzeige nach dem Laden */ }
-            })();
-        </script>
-        {% unless page.url == '/konto.html' %}
-        <a class="knopf anmelden" href="{{ '/konto.html' | relative_url }}">Anmelden</a>
-        {% endunless %}
-        <details class="mehr" data-menue>
-            <summary class="mehr__knopf" aria-label="Menü" title="Menü"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></summary>
-            <div class="menu mehr__menue">
-                {% if ist_modul %}
-                <div class="mehr__werkzeuge" id="mehrWerkzeuge"></div>
-                {% else %}
-                <button class="menu__item" data-seitenwerkzeug="rechner" type="button"><i class="menu__icon fa-solid fa-calculator" aria-hidden="true"></i><span>Taschenrechner</span></button>
-                <button class="menu__item" data-seitenwerkzeug="blatt" type="button"><i class="menu__icon fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Blatt zum Schreiben</span></button>
-                {% endif %}
-                <div class="menu__gruppe">
-                    <button class="menu__item" data-theme-toggle="true" type="button"><i class="menu__icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Hell / Dunkel</span></button>
-                    <a class="menu__item" id="avatarMenuBtn" href="{{ '/konto.html' | relative_url }}"><i class="menu__icon fa-solid fa-user" aria-hidden="true"></i><span data-auth-label>Konto</span></a>
-                </div>
-            </div>
-        </details>
-    </div>
 </aside>
-{% unless ist_modul %}
-<div class="kopf-seite"></div>
-<div class="kopf-rechts"></div>
-<script>window.mcLeiste.fuss(); window.addEventListener('leiste:form', window.mcLeiste.fuss);</script>
-{% endunless %}
+{% unless ist_modul %}<div class="kopf-seite"></div>{% endunless %}
+<div class="kopf-rechts">
+    {% unless page.url == '/konto.html' %}
+    <a class="knopf anmelden" href="{{ '/konto.html' | relative_url }}">Anmelden</a>
+    {% endunless %}
+    <details class="mehr" data-menue>
+        <summary class="mehr__knopf" aria-label="Menü" title="Menü"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></summary>
+        <div class="menu mehr__menue">
+            {% if ist_modul %}
+            <div class="mehr__werkzeuge" id="mehrWerkzeuge"></div>
+            <button class="menu__item" id="fullscreenEnterBtn" data-fullscreen-enter="true" type="button"><i class="menu__icon fa-solid fa-expand" aria-hidden="true"></i><span>Vollbild</span></button>
+            {% else %}
+            <button class="menu__item" data-seitenwerkzeug="rechner" type="button"><i class="menu__icon fa-solid fa-calculator" aria-hidden="true"></i><span>Taschenrechner</span></button>
+            <button class="menu__item" data-seitenwerkzeug="blatt" type="button"><i class="menu__icon fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Blatt zum Schreiben</span></button>
+            {% endif %}
+            <div class="menu__gruppe">
+                <button class="menu__item" data-theme-toggle="true" type="button"><i class="menu__icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Hell / Dunkel</span></button>
+                <a class="menu__item" id="avatarMenuBtn" href="{{ '/konto.html' | relative_url }}"><i class="menu__icon fa-solid fa-user" aria-hidden="true"></i><span data-auth-label>Konto</span></a>
+                <details class="xp-anzeige" data-xp-indicator hidden>
+                    <summary class="xp-anzeige__summary">
+                        <svg class="xp-anzeige__ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+                            <circle class="xp-anzeige__track" cx="18" cy="18" r="15"></circle>
+                            <circle class="xp-anzeige__progress" data-xp-ring cx="18" cy="18" r="15" pathLength="100"></circle>
+                        </svg>
+                        <span data-xp-text>Stufe</span>
+                        <i class="xp-anzeige__pfeil fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="xp-anzeige-popover" data-xp-popover></div>
+                </details>
+                <script>
+                    // Letzten bekannten Stand sofort zeigen (kein Flackern bei Seitenwechsel); xp-indicator.js aktualisiert danach.
+                    (function () {
+                        try {
+                            var cached = JSON.parse(window.localStorage.getItem("mathechecks.xpIndicator.v1") || "null");
+                            var root = document.querySelector("[data-xp-indicator]");
+                            if (!cached || !cached.label) return;
+                            root.querySelector("[data-xp-ring]").style.strokeDasharray = cached.dash;
+                            root.querySelector("[data-xp-text]").textContent = cached.label.split(" · ").slice(0, 2).join(" · ");
+                            root.hidden = false;
+                        } catch (error) { /* ohne Cache erscheint die Anzeige nach dem Laden */ }
+                    })();
+                </script>
+            </div>
+        </div>
+    </details>
+</div>
 <div class="leiste-schleier" data-leiste-zu aria-hidden="true"></div>
 <span class="visually-hidden" data-auth-status>Auth nicht konfiguriert</span>
 <script id="gebiete-data" type="application/json">{{ site.data.gebiete | jsonify }}</script>

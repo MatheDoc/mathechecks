@@ -1,7 +1,7 @@
 // Bühne der Bibliotheksmodule: ein Check zur Zeit, Wechsel über die Check-Liste im Modulkopf (ui/check-liste.js).
 // Kartenmaß: cards.css (.check-stage). Links mit #check-<N> wählen den Check; der Wechsel meldet sich als Ereignis
 // „check-stage:change“ (detail: checkId, check), dem z. B. die Werkzeugspalte folgt.
-import { bindeCheckListe, markiereCheck } from "./check-liste.js?v=20261229-leiste";
+import { bindeCheckListe, markiereCheck } from "./check-liste.js?v=20261229-zeile";
 
 const MODULNAME = { video: "Video", warmup: "Warm-Up", training: "Training", test: "Test", recall: "Recall", feynman: "Feynman" };
 

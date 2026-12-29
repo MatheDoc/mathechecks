@@ -1,7 +1,7 @@
 // Skript: #check-N und die Check-Liste im Modulkopf springen zum Anfang des Check-Abschnitts; die Liste und die Werkzeuge
 // (Tipps, Beispiel, Notizen) folgen dem Scrollen.
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
-import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261229-leiste";
+import { bindeCheckListe, markiereCheck } from "./ui/check-liste.js?v=20261229-zeile";
 
 // Der Check-Anker schließt seinen Abschnitt ab (docs/inhalte.md, „Gliederung nach Checks“), der Anfang ist die
 // ###-Überschrift davor. Fehlt sie, bleibt der Anker selbst das Ziel.

@@ -24,7 +24,6 @@
         {% include leiste.html %}
         {% if ist_modul %}{% include module/kopf.html %}{% endif %}
         <div class="mitte mod-main">
-            {% if ist_modul %}<script>window.mcKopf();</script>{% endif %}
             <main class="mod-content">
                 {% if page.module_key == "skript" %}<div class="mod-script-content">
 {{ content }}
@@ -45,10 +44,10 @@
     <script src="{{ '/assets/js/calculator/history.js?v=20261227-umbau' | relative_url }}"></script>
     <script src="{{ '/assets/js/calculator/answer-transfer.js?v=20261227-umbau' | relative_url }}"></script>
     <script type="module" src="{{ '/assets/js/calculator/speech.js?v=20261227-umbau' | relative_url }}"></script>
-    <script type="module" src="{{ '/assets/js/app.js?v=20261229-formeln' | relative_url }}"></script>
-    <script src="{{ '/assets/js/rahmen.js?v=20261229-zeilen' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/app.js?v=20261229-zeile' | relative_url }}"></script>
+    <script src="{{ '/assets/js/rahmen.js?v=20261229-zeile' | relative_url }}"></script>
     {% include theme-script.html %}
-    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261227-menue' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261229-zeile' | relative_url }}"></script>
     {{ page.after_scripts }}
 </body>
 

@@ -1,12 +1,10 @@
 {% comment %}
-Zweite Zeile der Modulseiten, in jeder Breite gleich: Weg zurück zur Übersicht, Auswahl des Checks („Check 5“) und des Moduls,
-beide klappen als Liste auf. Ab 1000 px steht der Name des Checks dabei, auf dem Handy vom Modul nur das Symbol.
+Kopfzeile der Modulseiten, in jeder Breite in einer Zeile mit dem Knopf der Leiste (links) und dem Menü (rechts): Weg zurück zur
+Übersicht, Auswahl des Checks und des Moduls, beide klappen als Liste auf. Ab 1000 px „Check 5“ mit Namen, darunter ohne Namen,
+auf dem Handy und in sehr niedrigen Fenstern (kompakt) nur die Nummer und vom Modul nur das Symbol.
 Module: sechs Lernmodule, durch Striche getrennt Arbeitsblatt (nur in Lernbereichen mit Blättern) und Skript.
 Nummer, Name und Ziele folgen dem gewählten Check
 (assets/js/modules/ui/check-liste.js); das Skript unten setzt sie schon beim Laden aus der Adresse.
-Der Kopf steht fest über Inhalt und Werkzeugen; auf dem Handy und in sehr niedrigen Fenstern (kompakt) zieht er in den
-Scrollbereich (.mitte) um, damit er beim Scrollen Platz macht. In der ersten Zeile stehen links Knopf und „MatheChecks“,
-rechts Vollbild, Stufe und Menü (leiste.html; ab 1000 px liegen sie rechts in .kopf-rechts).
 {% endcomment %}
 {% assign kopf_lb = site.data.lernbereiche | where: "slug", page.lernbereich | first %}
 {% assign kopf_mt = site.data.moduletypen | where: "key", page.module_key | first %}
@@ -18,7 +16,7 @@ rechts Vollbild, Stufe und Menü (leiste.html; ab 1000 px liegen sie rechts in .
     <div class="modulkopf__text">
         <p class="modulkopf__pfad"><a href="{{ kopf_base | relative_url }}" title="{{ kopf_lb.name }}: Übersicht"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>{{ kopf_lb.name }}</span></a></p>
         <details class="kopfmenue checkmenue" data-menue>
-            <summary class="kopfmenue__knopf" title="Check wechseln"><span id="modulCheck">Checks</span><span class="checkmenue__name" id="modulCheckName"></span><i class="kopfmenue__pfeil fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <summary class="kopfmenue__knopf" title="Check wechseln"><span class="checkmenue__nummer"><span class="checkmenue__wort">Check </span><span id="modulCheck"></span></span><span class="checkmenue__name" id="modulCheckName"></span><i class="kopfmenue__pfeil fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
             <nav class="menu checkmenue__liste" aria-label="Checks">
                 <ol class="check-liste" id="check-liste">
                     {% for c in kopf_checks %}
@@ -45,18 +43,7 @@ rechts Vollbild, Stufe und Menü (leiste.html; ab 1000 px liegen sie rechts in .
     </div>
 </header>
 </div>
-<div class="kopf-rechts">
-</div>
 <script>
-    (function () {
-        var kopf = document.querySelector('.kopf');
-        window.mcKopf = function () {
-            var mitte = document.querySelector('.mitte');
-            if (window.mcLeiste.kompakt()) mitte.prepend(kopf); else mitte.before(kopf);
-            window.mcLeiste.fuss();
-        };
-        window.addEventListener('leiste:form', window.mcKopf);
-    })();
     // Arbeitsblatt aus dem letzten Besuch bekannt: gleich zeigen, damit die Modulliste nicht springt (check-liste.js)
     try {
         var blaetter = JSON.parse(localStorage.getItem('mathechecks-arbeitsblaetter') || '{}');
@@ -70,7 +57,7 @@ rechts Vollbild, Stufe und Menü (leiste.html; ab 1000 px liegen sie rechts in .
         if (!wahl || !titel) return;
         wahl.setAttribute('aria-current', 'true');
         titel.textContent = wahl.querySelector('span').textContent;
-        document.getElementById('modulCheck').textContent = 'Check ' + wahl.dataset.nummer;
+        document.getElementById('modulCheck').textContent = wahl.dataset.nummer;
         document.getElementById('modulCheckName').textContent = wahl.querySelector('span').textContent;
     })();
 </script>

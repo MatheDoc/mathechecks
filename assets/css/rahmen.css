@@ -4,7 +4,7 @@
    Verhalten: assets/js/rahmen.js, modules/ui/check-liste.js, modules/ui/tool-panel.js, calculator/dock.js
 
    Eine feste Ordnung: links, wohin es geht (Wege und Gebiete), Check und Module oben, Hilfen zur Aufgabe rechts,
-   Stufe, Anmelden und Menü oben rechts.
+   Menü (und für Gäste Anmelden) oben rechts. Oben steht in jeder Breite genau eine Zeile.
    Genau zwei Umbrüche, an denen etwas den Platz wechselt:
      ab 1000 px         Leiste links (Symbole, ab 1200 px bzw. auf Modulseiten ab 1600 px ausgeschrieben; einklappbar),
                         Werkzeuge rechts, ein offenes Werkzeug neben dem Inhalt
@@ -54,7 +54,6 @@ html:not(.leiste-oben) .shell:has(> .kopf) {
 html.leiste-oben .shell {
     grid-template:
         "leiste leiste" auto
-        "kopf kopf" auto
         "mitte spalte" minmax(0, 1fr)
         "werk werk" auto / minmax(0, 1fr) auto;
 }
@@ -212,7 +211,7 @@ html:not(.leiste-breit, .leiste-auf) .marke {
     list-style: none;
 }
 
-/* Knöpfe oben rechts: Vollbild, Stufe, Menü. Breit auf dem Seitengrund, schmal in der Leiste. */
+/* Menü „⋮“ oben rechts */
 .mehr__knopf {
     display: grid;
     place-items: center;
@@ -235,10 +234,6 @@ html:not(.leiste-breit, .leiste-auf) .marke {
 .mehr__knopf:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: -3px;
-}
-
-.leiste .mehr__knopf {
-    color: inherit;
 }
 
 .leiste i {
@@ -299,15 +294,7 @@ html:not(.leiste-breit, .leiste-auf) .marke {
     padding-left: 44px;
 }
 
-.leiste__fuss {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    flex: none;
-}
-
-.mehr,
-.xp-anzeige {
+.mehr {
     position: relative;
 }
 
@@ -317,7 +304,6 @@ html:not(.leiste-breit, .leiste-auf) .marke {
     }
 
     .leiste__knopf:hover,
-    .leiste .mehr__knopf:hover,
     .weg:hover {
         background: var(--leiste-hoch);
     }
@@ -325,10 +311,6 @@ html:not(.leiste-breit, .leiste-auf) .marke {
 
 .mehr[open] > .mehr__knopf {
     background: var(--grund-hover);
-}
-
-.leiste .mehr[open] > .mehr__knopf {
-    background: var(--leiste-hoch);
 }
 
 .weg[aria-current] {
@@ -341,18 +323,18 @@ html:not(.leiste-breit, .leiste-auf) .marke {
     color: inherit;
 }
 
-/* Menüs klappen aus der Leiste heraus über den Inhalt */
-.leiste .menu i {
-    color: var(--text-dim);
-}
-
-.leiste .menu :focus-visible {
-    outline-color: var(--accent);
-}
-
 .mehr__menue {
     right: 0;
     width: 230px;
+    max-height: calc(100dvh - 72px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Mit den Regeln zu den Erfahrungspunkten breiter */
+.mehr__menue:has(.xp-anzeige[open]) {
+    width: min(320px, 100vw - 24px);
 }
 
 .mehr__menue .menu__item {
@@ -362,11 +344,7 @@ html:not(.leiste-breit, .leiste-auf) .marke {
 
 /* Kompakt stehen die Werkzeuge als Raster über den Wegen der Seite (tool-rail.html setzt sie hierher) */
 html.kompakt .mehr__menue {
-    width: 264px;
-    max-height: calc(100dvh - 72px);
-    box-sizing: border-box;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    min-width: 264px;
 }
 
 .mehr__werkzeuge {
@@ -374,7 +352,7 @@ html.kompakt .mehr__menue {
 }
 
 /* Kompakt trennt schon die Linie unter den Werkzeugen, sonst steht die Gruppe allein */
-.mehr__werkzeuge + .menu__gruppe {
+html.kompakt .mehr__werkzeuge ~ .menu__gruppe {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
@@ -437,9 +415,9 @@ html.leiste-schmal .leiste__inhalt {
     visibility: visible;
 }
 
-/* Oben: links Knopf und Name, rechts Stufe bzw. Anmelden und Menü; der Inhalt kommt von links.
+/* Oben: nur der Knopf in der Kopfzeile, der Inhalt kommt von links.
    Die Zeile hat die Farbe der Seite. Aufgeklappt sieht die Navigation aus wie breit: eine Fläche in voller Höhe, ihr oberes
-   Stück hinter Knopf und Name ist ::before, den Rest der Zeile verdunkelt ::after wie der Schleier die Seite. */
+   Stück hinter Knopf und Name ist ::before. Sonst ist die Leiste durchsichtig, darunter liegt der Modulkopf. */
 html.leiste-oben .leiste {
     position: relative;
     flex-direction: row;
@@ -447,8 +425,13 @@ html.leiste-oben .leiste {
     gap: 2px;
     width: auto;
     border-right: 0;
-    background: var(--bg);
-    padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    background: none;
+    padding: 8px 12px 8px max(12px, env(safe-area-inset-left));
+    pointer-events: none;
+}
+
+html.leiste-oben .leiste > * {
+    pointer-events: auto;
 }
 
 html.leiste-oben .leiste__kopf {
@@ -461,25 +444,6 @@ html.leiste-oben .leiste::before {
     content: "";
     position: absolute;
     inset: 0 auto 0 0;
-}
-
-html.leiste-auf .leiste::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--schleier);
-}
-
-/* Kleine Handys */
-@media (max-width: 389.98px) {
-    html.leiste-oben .marke {
-        padding-right: 0;
-        font-size: 1rem;
-    }
-
-    html.leiste-oben .leiste .anmelden {
-        padding-inline: 9px;
-    }
 }
 
 html.leiste-oben .leiste::before,
@@ -528,7 +492,7 @@ html.leiste-auf .leiste-schleier {
 
 /* ─── Modulkopf ───────────────────────────────────────────── */
 
-/* Fest über Inhalt und Werkzeugen; schmal oder sehr niedrig scrollt er in .mitte mit (module/kopf.html) */
+/* Fest über Inhalt und Werkzeugen. Unter 1000 px in derselben Zeile wie der Knopf der Leiste */
 .kopf {
     grid-area: kopf;
     flex: none;
@@ -538,13 +502,22 @@ html.leiste-auf .leiste-schleier {
     z-index: 67;
 }
 
-/* Zweite Zeile. Ab 1000 px liegt die erste (.kopf-rechts, links die Leiste) über dem oberen Innenabstand. */
+html.leiste-oben .kopf {
+    grid-area: leiste;
+    margin-left: calc(max(12px, env(safe-area-inset-left)) + 44px);
+}
+
+/* Rechts bleibt Platz für .kopf-rechts */
 .modulkopf {
-    padding: 60px var(--seitenrand) 12px;
+    padding: 8px calc(var(--seitenrand) + 52px) 8px var(--seitenrand);
+}
+
+html.gast:not(.leiste-oben) .modulkopf {
+    padding-right: calc(var(--seitenrand) + 160px);
 }
 
 html.leiste-oben .modulkopf {
-    padding-block: 0 8px;
+    padding-left: 8px;
 }
 
 .modulkopf__text {
@@ -555,12 +528,12 @@ html.leiste-oben .modulkopf {
     min-height: 44px;
 }
 
-/* Oben rechts auf allen Seiten: Vollbild (nur Module), Stufe, Anmelden, Menü */
+/* Oben rechts auf allen Seiten: Menü, für Gäste davor „Anmelden“ (auf Modulseiten nur, wenn Platz ist; es steht auch im Menü) */
 /* Fest in der Ecke des Fensters, damit das Menü auf jeder Seite an derselben Stelle steht */
 .kopf-rechts {
     position: absolute;
     top: 8px;
-    right: var(--seitenrand);
+    right: max(var(--seitenrand), env(safe-area-inset-right));
     z-index: 68;
     display: flex;
     align-items: center;
@@ -583,7 +556,8 @@ html.leiste-oben .kopf-seite {
 }
 
 /* Klasse gast am <html>: leiste.html sofort, auth-shell.js nach dem Laden */
-html:not(.gast) .anmelden {
+html:not(.gast) .anmelden,
+html.leiste-oben .kopf-rechts:has(~ .kopf) .anmelden {
     display: none;
 }
 
@@ -597,11 +571,6 @@ html:not(.gast) .anmelden {
 .anmelden:active:not(:disabled) {
     translate: none;
     box-shadow: none;
-}
-
-.leiste .anmelden {
-    margin: 0;
-    padding-inline: 14px;
 }
 
 .modulkopf__pfad {
@@ -633,6 +602,20 @@ html:not(.gast) .anmelden {
     text-overflow: ellipsis;
 }
 
+/* Schmal: lange Namen in zwei Zeilen statt abgeschnitten */
+html.leiste-oben .modulkopf__pfad {
+    font-size: .8rem;
+    line-height: 1.2;
+    white-space: normal;
+}
+
+html.leiste-oben .modulkopf__pfad a span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    hyphens: auto;
+}
+
 .modulkopf__pfad a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -642,7 +625,7 @@ html:not(.gast) .anmelden {
     font-size: .75rem;
 }
 
-/* Auswahl neben dem Lernbereich: Check („Check 5“ mit Namen) und Modul */
+/* Auswahl neben dem Lernbereich: Check (Nummer, breit mit Namen) und Modul */
 .kopfmenue {
     position: relative;
     flex: none;
@@ -694,6 +677,18 @@ html:not(.gast) .anmelden {
     border-color: var(--accent);
 }
 
+.checkmenue__nummer {
+    white-space: pre;
+}
+
+html.kompakt .checkmenue__wort {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
 .checkmenue__name {
     min-width: 0;
     overflow: hidden;
@@ -712,7 +707,7 @@ html.leiste-oben .checkmenue__name {
 .checkmenue__liste {
     left: 0;
     width: min(340px, 100vw - 24px);
-    max-height: calc(100dvh - 128px);
+    max-height: calc(100dvh - 76px);
     box-sizing: border-box;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -781,12 +776,18 @@ html.leiste-oben .checkmenue__name {
     margin-left: 6px;
 }
 
-html.kompakt .modulmenue__name {
-    display: none;
+/* Handy: jeder Pixel für den Namen des Lernbereichs */
+html.kompakt .checkmenue {
+    margin-left: 6px;
 }
 
-html.leiste-oben .kopf {
-    z-index: 20;
+html.kompakt .kopfmenue__knopf {
+    gap: 6px;
+    padding-inline: 9px;
+}
+
+html.kompakt .modulmenue__name {
+    display: none;
 }
 
 .modulwahl {
@@ -796,7 +797,7 @@ html.leiste-oben .kopf {
     display: grid;
     gap: 2px;
     width: 216px;
-    max-height: calc(100dvh - 128px);
+    max-height: calc(100dvh - 76px);
     padding: 6px;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -1310,134 +1311,68 @@ html:not(.kompakt) body.module-fullscreen .mitte {
 }
 
 .xp-anzeige__summary {
-    list-style: none;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    justify-content: center;
-    min-width: 44px;
+    gap: 10px;
     min-height: 44px;
-    border-radius: 999px;
-    color: inherit;
-    cursor: pointer;
+    padding: 7px 10px;
+    border-radius: 9px;
+    box-sizing: border-box;
+    color: var(--menu-text);
+    font-size: .92rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    transition: background 180ms ease;
+    list-style: none;
+    cursor: pointer;
 }
 
 .xp-anzeige__summary::-webkit-details-marker {
     display: none;
 }
 
-.xp-anzeige__summary:hover,
-.xp-anzeige[open] .xp-anzeige__summary {
-    background: var(--grund-hover);
-}
-
-.leiste .xp-anzeige[open] .xp-anzeige__summary,
-.leiste .xp-anzeige__summary:hover {
-    background: var(--leiste-hoch);
+.xp-anzeige__summary:is(:hover, :focus-visible) {
+    outline: none;
+    background: var(--menu-hover);
 }
 
 .xp-anzeige__ring {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 2px;
+    rotate: -90deg;
 }
 
-.xp-anzeige__ring svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-}
-
-.xp-anzeige__track,
-.xp-anzeige__progress {
+.xp-anzeige :is(.xp-anzeige__track, .xp-anzeige__progress) {
     fill: none;
-    stroke-width: 3.5;
+    stroke-width: 4.5;
 }
 
 .xp-anzeige__track {
-    stroke: var(--leiste-hoch);
-}
-
-.xp-anzeige__progress {
-    stroke: var(--leiste-akzent);
-    stroke-linecap: round;
-    stroke-dasharray: 0 100;
-    transition: stroke-dasharray 700ms ease;
-}
-
-/* Rechts oben auf dem Seitengrund */
-.kopf-rechts .xp-anzeige__track {
     stroke: var(--border);
 }
 
-.kopf-rechts .xp-anzeige__progress {
+.xp-anzeige__progress {
     stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-dasharray: 0 100;
 }
 
-.xp-anzeige__level {
-    position: relative;
-    font-size: 0.74rem;
-    font-weight: 800;
-    line-height: 1;
+.xp-anzeige__pfeil {
+    margin-left: auto;
+    color: var(--text-dim);
+    font-size: .7rem;
 }
 
-.xp-anzeige.is-gaining .xp-anzeige__ring {
-    animation: xp-ring-pop 600ms ease;
-}
-
-.xp-anzeige.is-leveling .xp-anzeige__ring {
-    animation: xp-ring-level 1100ms ease;
-}
-
-@keyframes xp-ring-pop {
-    40% { transform: scale(1.18); }
-}
-
-@keyframes xp-ring-level {
-    0%, 100% { transform: scale(1); filter: none; }
-    30% { transform: scale(1.3); filter: drop-shadow(0 0 6px var(--amber)); }
-    60% { transform: scale(1.1); filter: drop-shadow(0 0 4px var(--amber)); }
+.xp-anzeige[open] .xp-anzeige__pfeil {
+    rotate: 180deg;
 }
 
 .xp-anzeige-popover {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 80;
-    width: min(300px, calc(100vw - 24px));
-    padding: 12px 14px;
-    background: var(--panel-solid);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    padding: 6px 10px 8px;
     color: var(--text-body);
-    font-size: 0.82rem;
+    font-size: .82rem;
     line-height: 1.45;
-}
-
-html.leiste-oben .xp-anzeige-popover {
-    position: fixed;
-    top: 60px;
-    right: 12px;
-    bottom: auto;
-    left: auto;
-}
-
-.xp-anzeige-popover__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-    color: var(--text);
-}
-
-.xp-anzeige-popover__head strong {
-    font-size: 1rem;
 }
 
 .xp-anzeige-popover__bar {
@@ -1510,11 +1445,6 @@ html.leiste-oben .xp-anzeige-popover {
     pointer-events: none;
 }
 
-.xp-toast-stack.is-anchored {
-    justify-items: center;
-    transform: translateX(-50%);
-}
-
 .xp-toast {
     display: inline-flex;
     align-items: baseline;
@@ -1557,12 +1487,6 @@ html.leiste-oben .xp-anzeige-popover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .xp-anzeige__progress {
-        transition: none;
-    }
-
-    .xp-anzeige.is-gaining .xp-anzeige__ring,
-    .xp-anzeige.is-leveling .xp-anzeige__ring,
     .xp-toast {
         animation: none;
     }

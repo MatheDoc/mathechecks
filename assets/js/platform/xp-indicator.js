@@ -1,4 +1,4 @@
-// XP-Anzeige in der Kopfzeile: Ring mit Stufe (XP im Tooltip), Popover mit Regeln und "+x"-Einblendung.
+// XP-Anzeige im Menü „⋮“: Ring mit Stufe und XP, darunter aufklappbar die Regeln; "+x"-Einblendung unter dem Menüknopf.
 // Berechnung serverseitig (award_xp, get_user_xp_summary); hier nur Anzeige. Nur für angemeldete Nutzer.
 import {
   XP_AWARDED_EVENT,
@@ -109,10 +109,6 @@ function renderPopover(root, data) {
   const lateAfter = Number(rules.repeatLateAfter) || 3;
 
   popover.innerHTML = `
-    <div class="xp-anzeige-popover__head">
-      <strong>Stufe ${level}</strong>
-      <span>${formatInt(data.totalXp)}\u00a0XP</span>
-    </div>
     <div class="xp-anzeige-popover__bar" aria-hidden="true"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>
     <p class="xp-anzeige-popover__hint">Noch ${formatInt(remaining)}\u00a0XP bis Stufe ${level + 1}</p>
     <p class="xp-anzeige-popover__title">So gibt es XP <span>deine XP</span></p>
@@ -132,19 +128,14 @@ function render(root, data) {
   const ring = root.querySelector("[data-xp-ring]");
   const dash = `${(ratio * 100).toFixed(2)} 100`;
   if (ring) ring.style.strokeDasharray = dash;
-  const levelNode = root.querySelector("[data-xp-level]");
-  if (levelNode) levelNode.textContent = String(level);
-
-  const summaryNode = root.querySelector("summary");
   const label = `Stufe ${level} · ${formatInt(total)}\u00a0XP · noch ${formatInt(remaining)}\u00a0XP bis Stufe ${level + 1}`;
-  summaryNode?.setAttribute("aria-label", label);
-  summaryNode?.setAttribute("title", label);
+  root.querySelector("[data-xp-text]").textContent = `Stufe ${level} · ${formatInt(total)}\u00a0XP`;
   renderPopover(root, data);
   root.hidden = false;
-  if (currentUserId) writeCache({ userId: currentUserId, level, dash, label });
+  if (currentUserId) writeCache({ userId: currentUserId, dash, label });
 }
 
-function getToastStack(root) {
+function getToastStack() {
   let stack = document.querySelector(".xp-toast-stack");
   if (!stack) {
     stack = document.createElement("div");
@@ -153,52 +144,33 @@ function getToastStack(root) {
     stack.setAttribute("aria-live", "polite");
     document.body.appendChild(stack);
   }
-  // Unter dem Ring, wenn er oben steht (Modulkopf, Leiste oben), sonst rechts daneben; ohne Ring (Vollbild) oben rechts.
-  const ringRect = root?.querySelector(".xp-anzeige__ring")?.getBoundingClientRect();
-  if (ringRect && ringRect.width > 0) {
-    const oben = ringRect.top < window.innerHeight / 2;
-    stack.style.top = `${Math.round(oben ? ringRect.bottom + 6 : ringRect.top)}px`;
-    stack.style.left = `${Math.round(oben ? Math.min(ringRect.left + ringRect.width / 2, window.innerWidth - 120) : ringRect.right + 90)}px`;
-    stack.style.right = "auto";
-    stack.classList.add("is-anchored");
-  } else {
-    stack.style.top = "";
-    stack.style.left = "";
-    stack.style.right = "";
-    stack.classList.remove("is-anchored");
-  }
+  // Unter dem Menüknopf; ohne ihn (Vollbild) oben rechts.
+  const knopf = document.querySelector(".kopf-rechts .mehr__knopf")?.getBoundingClientRect();
+  const sichtbar = Boolean(knopf?.width);
+  stack.style.top = sichtbar ? `${Math.round(knopf.bottom + 4)}px` : "";
   return stack;
 }
 
-function showToast(root, html, variant = "gain") {
+function showToast(html, variant = "gain") {
   const toast = document.createElement("div");
   toast.className = `xp-toast xp-toast--${variant}`;
   toast.innerHTML = html;
-  getToastStack(root).appendChild(toast);
+  getToastStack().appendChild(toast);
   window.setTimeout(() => toast.remove(), variant === "level" ? 3600 : 2000);
 }
 
-function pulse(root, className) {
-  root.classList.remove(className);
-  void root.offsetWidth;
-  root.classList.add(className);
-  window.setTimeout(() => root.classList.remove(className), 1200);
-}
-
-function announce(root, previous, next, gain) {
+function announce(previous, next, gain) {
   const gained = Number(gain?.xp) || 0;
   if (gained > 0) {
     const kindLabel = FACTOR_LABELS[gain.factorKind] || "";
     const factorText = kindLabel && gain.factor != null ? `${kindLabel} ${formatFactor(gain.factor)}` : "";
     const typeLabel = LABELED_TYPES.has(gain.activityType) ? TYPE_LABELS[gain.activityType] : "";
     const meta = [typeLabel, factorText].filter(Boolean).join(" · ");
-    showToast(root, `<strong>+${formatInt(gained)}</strong>${meta ? `<span>${escapeHtml(meta)}</span>` : ""}`);
-    pulse(root, "is-gaining");
+    showToast(`<strong>+${formatInt(gained)}</strong>${meta ? `<span>${escapeHtml(meta)}</span>` : ""}`);
   }
   const newLevel = Number(next?.level) || 1;
   if (previous && newLevel > (Number(previous.level) || 1)) {
-    showToast(root, `<strong>Stufe ${newLevel}!</strong>`, "level");
-    pulse(root, "is-leveling");
+    showToast(`<strong>Stufe ${newLevel}!</strong>`, "level");
   }
 }
 
@@ -208,13 +180,13 @@ function applySummary(data, gain = null) {
   const previous = summary;
   // Antworten können sich überholen; die Summe wächst nur, ein älterer Stand wird nicht angezeigt.
   if (previous && (Number(data.totalXp) || 0) < (Number(previous.totalXp) || 0)) {
-    announce(root, null, data, gain);
+    announce(null, data, gain);
     return;
   }
   summary = data;
   lastLoadedAt = Date.now();
   render(root, data);
-  if (previous) announce(root, previous, data, gain);
+  if (previous) announce(previous, data, gain);
 }
 
 async function load() {
@@ -249,16 +221,6 @@ function bindListeners() {
   window.addEventListener("focus", () => {
     if (!currentUserId || Date.now() - lastLoadedAt < REFRESH_ON_FOCUS_MS) return;
     enqueue(() => load());
-  });
-
-  document.addEventListener("click", (event) => {
-    const root = getRoot();
-    if (root?.open && !root.contains(event.target)) root.open = false;
-  });
-
-  document.addEventListener("keydown", (event) => {
-    const root = getRoot();
-    if (event.key === "Escape" && root?.open) root.open = false;
   });
 }
 

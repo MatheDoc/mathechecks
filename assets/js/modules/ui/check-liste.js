@@ -46,7 +46,7 @@ export function markiereCheck(checkId) {
     if (ziel) ziel.textContent = name;
   });
   const check = document.getElementById("modulCheck");
-  if (check) check.textContent = `Check ${nummer}`;
+  if (check) check.textContent = nummer;
 
   const ohne = (wahl.dataset.ohne || "").split(" ");
   document.querySelectorAll("[data-modul]").forEach((link) => {

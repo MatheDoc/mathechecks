@@ -32,7 +32,6 @@
 
     const zu = () => { if (form() === 'oben' && offen()) klappe(false); };
     document.querySelector('[data-leiste-zu]').addEventListener('click', zu);
-    document.getElementById('leiste').addEventListener('click', (event) => { if (event.target === event.currentTarget) zu(); }); // Schleier über der Kopfzeile
 
     // Gesperrte Einträge führen nirgendwohin; eine Wahl schließt die aufgeklappte Leiste
     document.addEventListener('click', (event) => {
