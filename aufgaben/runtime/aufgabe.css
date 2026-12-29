@@ -249,6 +249,17 @@
     margin-top: 16px;
 }
 
+/* Tabellen ohne Eingaben: gleich breite Spalten, solange Platz ist; sonst schrumpfen sie bis auf ihren Inhalt,
+   damit nichts rechts verschwindet */
+.check-card__runtime-task .table-scroll > table:not(:has(.feld-host)) {
+    table-layout: auto;
+    max-width: 100%;
+}
+
+.check-card__runtime-task .table-scroll > table:not(:has(.feld-host)) :is(th, td) {
+    padding-inline: 6px;
+}
+
 /* Mit Eingaben: Spalten so breit wie ein Feld; unten Platz, damit der Scrollbereich die Lösungsschilder
    der letzten Zeile nicht abschneidet */
 .check-card__runtime-task .table-scroll:has(.feld-host) {

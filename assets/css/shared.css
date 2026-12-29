@@ -2,7 +2,7 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/aufgabe.css?v=20261228-zwei";
+@import "../../../aufgaben/runtime/aufgabe.css?v=20261229-skript";
 @import "../../../aufgaben/runtime/feld.css?v=20261227-umbau";
 @import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
 @import "./modul-abschluss.css?v=20261229-leiste";
@@ -12,7 +12,7 @@
 @import "./test.css?v=20261227-umbau";
 @import "./recall.css?v=20261227-umbau";
 @import "./feynman.css?v=20261227-umbau";
-@import "./skript.css?v=20261228-titel";
+@import "./skript.css?v=20261229-skript";
 @import "./widgets.css?v=20261227-umbau";
 @import "./speech-input.css?v=20261213-aufraeumen";
 
@@ -199,6 +199,18 @@ table {
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
+}
+
+/* Passt eine Tabelle in Aufgabe oder Skript nicht, zeigt eine Schattierung am Rand, dass es dort weitergeht:
+   Die Abdeckungen in der Farbe des Untergrunds scrollen mit, die Schattierung bleibt stehen */
+.check-card__runtime-task .table-scroll,
+.mod-script-content .table-scroll {
+  --randton: color-mix(in srgb, var(--text) 26%, transparent);
+  background:
+    linear-gradient(to right, var(--tabellengrund, var(--card-surface-1)) 40%, transparent) left / 44px 100% no-repeat local,
+    linear-gradient(to left, var(--tabellengrund, var(--card-surface-1)) 40%, transparent) right / 44px 100% no-repeat local,
+    linear-gradient(to right, var(--randton), transparent) left / 18px 100% no-repeat scroll,
+    linear-gradient(to left, var(--randton), transparent) right / 18px 100% no-repeat scroll;
 }
 
 .table-scroll>table {
