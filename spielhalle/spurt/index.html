@@ -114,7 +114,7 @@
   table.checks .b div { background: rgba(255,255,255,.09); border-radius: 3px; }
 
   @media (max-width: 760px) {
-    #hud { gap: 12px; padding: 6px 10px; } #hud b { font-size: 16px; } #hud .bar { width: 56px; } #hud .nurBreit { display: none; }
+    #hud { gap: 12px; padding: 6px 10px; } #hud b { font-size: 16px; } #hud .bar { width: 56px; } #hud .nurBreit, #hud .best { display: none; } #bPause { margin-left: auto; }
     #frage { top: 50px; padding: 9px 12px 10px; }
     #karten { grid-template-columns: 1fr; gap: 6px; }
     .karte { min-height: 0; flex-direction: row; align-items: baseline; gap: 10px; padding: 8px 10px; border-top-width: 1px; border-left: 4px solid var(--f); font-size: 14px; }
@@ -193,7 +193,7 @@
       <li><b>Vier Spuren, vier Antworten.</b> Zur Frage schaltet der Lauf in Zeitlupe: Spur wählen, durchstarten. Niemand drängt dich.</li>
       <li><b>Treffer bringen Schwung.</b> Er macht dich schneller und vervielfacht deine Strecke. Eine Niete kostet den ganzen Schwung und einen Punkt Energie: Falsch ist teurer als langsam.</li>
       <li><b>Zwischen den Fragen</b> wird gesprintet: Funken einsammeln, roten Sperren ausweichen.</li>
-      <li><b>Zwei Extras liegen auf der Bahn.</b> Der Magnet (M) zieht eine Zeit lang alle Funken zu dir. Das Schild (S) fängt die nächste Sperre oder die nächste Niete ab.</li>
+      <li><b>Zwei Extras liegen auf der Bahn.</b> Der Magnet (M) zieht eine Zeit lang alle Funken zu dir. Der Schild (S) fängt die nächste Sperre oder die nächste Niete ab.</li>
       <li><b>Dein Gegner ist deine Bestweite.</b> Sie liegt als goldene Linie quer über der Bahn.</li>
     </ul>
     <p class="stoff" id="mStoff"></p>
@@ -211,10 +211,10 @@
     <h3>Deine Checks</h3>
     <table class="checks" id="eChecks"></table>
     <p id="eAnschluss" style="margin-top:12px"></p>
-    <div id="eNietenBlock"><h3>Deine Nieten</h3><ul class="nieten" id="eNieten"></ul></div>
     <button class="gross" id="bNeu">Noch ein Lauf</button>
     <button class="zweit" id="bMenu">Zum Start</button>
     <a class="zweit" href="../?spiel=spurt">Zur Spielhalle</a>
+    <div id="eNietenBlock"><h3>Deine Nieten</h3><ul class="nieten" id="eNieten"></ul></div>
   </div>
 </div>
 
@@ -674,7 +674,7 @@ function zeichne() {
   for (const r of G.reihen) if (r.z > zn && r.z < ZFERN && !r.weg) dinge.push({ z: r.z, f: () => zeichneReihe(r) });
   if (G.tor && G.tor.z > zn * .8) dinge.push({ z: G.tor.z, f: zeichneTor });
   const zb = ZP + (G.best - G.meter) / 5;                  // 5 m Strecke je Längeneinheit wie im Sprint
-  if (G.best > 0 && !G.ueberholt && zb > zn && zb < ZFERN) dinge.push({ z: zb, f: () => zeichneBestmarke(zb) });
+  if (G.best > 0 && !G.ueberholt && !G.tor && zb > zn && zb < ZFERN) dinge.push({ z: zb, f: () => zeichneBestmarke(zb) });
   dinge.sort((a, b) => b.z - a.z).forEach(d => d.f());
   zeichneLaeuferin();
 
@@ -691,14 +691,14 @@ function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (
 
 /* Sonne am Horizont: reine Kulisse, wechselt mit dem Sektor die Farbe. */
 function zeichneSonne() {
-  const c = cx, r = Math.min(V.w * .16, V.hy * .5), farbe = FARBEN[(G.sektor + 3) % 4];
-  c.save(); c.beginPath(); c.rect(0, 0, V.w, V.hy); c.clip();
-  const g = c.createRadialGradient(V.mx, V.hy, r * .9, V.mx, V.hy, r * 2.2);
+  const c = cx, yb = proj(0, ZFERN).y, r = Math.min(V.w * .16, V.hy * .5), farbe = FARBEN[(G.sektor + 3) % 4];
+  c.save(); c.beginPath(); c.rect(0, 0, V.w, yb); c.clip();
+  const g = c.createRadialGradient(V.mx, yb, r * .9, V.mx, yb, r * 2.2);
   g.addColorStop(0, hexA(farbe, .22)); g.addColorStop(1, hexA(farbe, 0));
-  c.fillStyle = g; c.fillRect(0, 0, V.w, V.hy);
-  const s = c.createLinearGradient(0, V.hy - r, 0, V.hy);
+  c.fillStyle = g; c.fillRect(0, 0, V.w, yb);
+  const s = c.createLinearGradient(0, yb - r, 0, yb);
   s.addColorStop(0, hexA(farbe, .75)); s.addColorStop(1, hexA(farbe, .12));
-  c.fillStyle = s; c.beginPath(); c.arc(V.mx, V.hy, r, Math.PI, 0); c.fill();
+  c.fillStyle = s; c.beginPath(); c.arc(V.mx, yb, r, Math.PI, 0); c.fill();
   c.restore();
 }
 

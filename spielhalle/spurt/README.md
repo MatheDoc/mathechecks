@@ -18,18 +18,16 @@ Das Skript ist durch Kommentarblöcke in vier Abschnitte geteilt.
 
 **1. Reine Logik (ohne DOM, am Anfang).** Konstanten und Funktionen, die sich einzeln prüfen lassen:
 
-- `binomPmf(n, p)`, `mindestens(pmf, k)`: Verteilung der Ratenden und $P(X \geq k)$.
 - `fassung(q)`: zieht bei Fragen mit Varianten eine Wertezeile und füllt die Vorlage.
 - `zieheFrage(check, benutzt, gesehen)`: wählt eine Frage des Checks (im Lauf noch nicht gestellt, bevorzugt selten gesehen), mischt die Antworten, berechnet die Lesezeit.
-- `simuliereSchwarm(n, m)`: Kantenzählungen des Galtonbretts für die Auswertung.
-- `zahl`, `tex`: deutsche Zahlschreibweise für Text und LaTeX.
+- `zahl`: deutsche Zahlschreibweise.
 
-**2. Spielzustand und Ablauf.** Ein Objekt `G` hält den ganzen Lauf (`phase`, `schwung`, `energie`, `k` Treffer, `n` Fragen, `sektor`, `spur`, `schatten`, `pfad`, `proCheck`). `merk` ist der gespeicherte Stand. Die Phasen und ihre Übergänge:
+**2. Spielzustand und Ablauf.** Ein Objekt `G` hält den ganzen Lauf (`phase`, `schwung`, `energie`, `k` Treffer, `n` Fragen, `sektor`, `spur`, `magnet` Restzeit, `schild`, `best` Bestweite vor dem Lauf, `nieten`, `proCheck`). `merk` ist der gespeicherte Stand. Die Phasen und ihre Übergänge:
 
 | `G.phase` | Was passiert | Weiter durch |
 |---|---|---|
 | `menu` | Regeln und gewählter Stoff (nur Anzeige) | `neuerLauf()` |
-| `sprint` | Funken sammeln, Sperren ausweichen; Reihen entstehen in `starteSprint()` | alle Reihen passiert → `starteFrage()` |
+| `sprint` | Funken und Extras sammeln, Sperren ausweichen; Reihen entstehen in `starteSprint()` | alle Reihen passiert → `starteFrage()` |
 | `bremsen` | Abbremsen in Zeitlupe, Tor fährt heran | nach 0,9 s → `frage` |
 | `frage` | Spur wählen; Schwung hält die Lesezeit, klingt danach ab | `durchstarten()` → `sprung` |
 | `sprung` | Anlauf durchs Tor | `werteAus()` |
@@ -37,27 +35,26 @@ Das Skript ist durch Kommentarblöcke in vier Abschnitte geteilt.
 | `rueckmeldung` | Niete: richtige Antwort und Fehlertext, das Spiel wartet | „Weiter“ → `nachFrage()` |
 | `finale` | Auswertung | `beende()` → `zeigeFinale()` |
 
-`werteAus()` ist die zentrale Stelle für Punkte, Schwung, Energie und die Treffer der Schatten. `nachFrage()` zählt Sektoren weiter (ein Sektor = `FRAGEN_JE_SEKTOR` Fragen; die Checks kommen gemischt aus `G.folge = Stoff.reihum(...)`, das Tempo steigt je Sektor). Eingabe (Tastatur, Karten, Zeiger), Ton (`klang`, Web Audio) und Kopfzeile (`hud`) stehen im selben Abschnitt.
+`werteAus()` ist die zentrale Stelle für Punkte, Schwung, Energie und den Schild bei einer Niete. `nachFrage()` zählt Sektoren weiter (ein Sektor = `FRAGEN_JE_SEKTOR` Fragen; die Checks kommen gemischt aus `G.folge = Stoff.reihum(...)`, das Tempo steigt je Sektor). Eingabe (Tastatur, Karten, Zeiger), Ton (`klang`, Web Audio) und Kopfzeile (`hud`) stehen im selben Abschnitt.
 
-**3. Darstellung (Canvas).** `schritt(dt)` rechnet einen Zeitschritt für alle Phasen, `zeichne()` malt das Bild, `bild(ms)` ist die Schleife. Pseudo-3D über `proj(x, z)`; Einzelteile: `zeichneRateberg()` (Verteilung $B(n;\,0{,}25)$ am Horizont), `zeichneReihe()`, `zeichneTor()`, `zeichneSchatten()`, `zeichneLaeuferin()`. Frage, Antwortkarten, Rückmeldung, Pause, Menü und Auswertung sind HTML-Ebenen über dem Canvas (`#frage`, `#unten`, `#feedback`, `#pause`, `#menu`, `#finale`).
+**3. Darstellung (Canvas).** `schritt(dt)` rechnet einen Zeitschritt für alle Phasen, `zeichne()` malt das Bild, `bild(ms)` ist die Schleife. Pseudo-3D über `proj(x, z)`; Einzelteile: `zeichneSonne()` (reine Kulisse, Farbe je Sektor), `zeichneBestmarke()` (goldene Linie bei der Bestweite), `zeichneReihe()` (Sperren, Funken, Extras), `zeichneTor()`, `zeichneLaeuferin()` (mit Schildring und Magnetbogen). Frage, Antwortkarten, Rückmeldung, Pause, Menü und Auswertung sind HTML-Ebenen über dem Canvas (`#frage`, `#unten`, `#feedback`, `#pause`, `#menu`, `#finale`).
 
-**4. Menü und Auswertung.** `zeigeMenu()`, `zeigeFinale()` (Kennwerte, Urteil, Tabelle je Check, Link ins Training) und `zeichneGalton()` (eigener Canvas `#galton`). Ganz am Ende: Start und die Sprungmarke zum Prüfen.
+**4. Menü und Auswertung.** `zeigeMenu()`, `zeigeFinale()` (Kennwerte, Tabelle je Check, Link ins Training, Liste der Nieten mit richtiger Antwort). Ganz am Ende: Start und die Sprungmarke zum Prüfen.
 
 ## Stellschrauben
 
 | Wo | Was |
 |---|---|
-| `P_RATEN` | Ratewahrscheinlichkeit der Schatten (0,25) |
-| `N_SCHATTEN`, `N_SCHWARM` | Schatten auf der Strecke (60) und in der Auswertung (2 000) |
+| `LESEZEIT_BASIS`, `LESEZEIT_ZEICHEN` | Lesezeit, in der der Schwung während der Frage hält: 12 s plus 1 s je 15 Zeichen von Frage und Antworten (im Mittel rund 24 s) |
+| `ABKLINGEN` | Schwungverlust je Sekunde nach der Lesezeit (0,06) |
+| `EXTRA_CHANCE`, `MAGNET_DAUER` | Wahrscheinlichkeit für ein Extra je Sprint (0,45), Dauer des Magneten in Sprintsekunden (9) |
 | `FRAGEN_JE_SEKTOR` | Fragen je Sektor (4) |
 | `ENERGIE_START`, `ENERGIE_MAX`, `SERIE_BONUS` | Energie zu Beginn (3), Obergrenze (5), Treffer in Folge für einen Punkt zurück (5) |
 | `SCHWUNG_MAX` | Obergrenze des Schwungs (×4) |
 | `tempo()` | Sprinttempo aus Sektor und Schwung |
-| `starteSprint()` | Zahl, Abstand und Art der Reihen; Anteil Sperren zu Funken; höchstens 1 gesperrte Spur je Reihe in Sektor 1–2, 2 in Sektor 3–6, danach 3 |
-| `lesezeit` in `zieheFrage()` | Sekunden, in denen der Schwung während der Frage hält (6 s plus Textlänge) |
-| `schritt()`, Zweig `frage` | Abklingen des Schwungs nach der Lesezeit |
+| `starteSprint()` | Zahl und Abstand der Reihen (0,6 s), Sperren oder Dreierketten aus Funken; der Weg rückt je Reihe höchstens eine Spur weiter. Höchstens 1 gesperrte Spur je Reihe in Sektor 1–2, 2 in Sektor 3–6, danach 3. Jeder neue Sektor beginnt mit einem Funkenregen ohne Sperren |
 | `werteAus()` | Schwunggewinn und Strecke je Treffer, Kosten einer Niete |
-| `schritt()`, Zweig `sprint` | Kosten einer Sperre, Gewinn eines Funkens |
+| `schritt()`, Zweig `sprint` | Kosten einer Sperre, Gewinn eines Funkens, Wirkung der Extras |
 | `FARBEN`, `GUT`, `SCHLECHT` | Spurfarben und Signalfarben |
 
 ## Bedienung
@@ -75,6 +72,7 @@ Ergebnis je Lauf über `assets/js/spielstand.js` (Format `arcade:spurt`: Strecke
 - Die Logik aus Abschnitt 1 lässt sich in der Browserkonsole direkt aufrufen.
 - Bisher geprüft: automatischer Durchlauf im Browser (Desktop und Handybreite) ohne Konsolenfehler. Nicht geprüft: Ton, Spiel mit Lernenden.
 - Stand 2026-12-20 (Umzug in die Spielhalle, Stoff aus der URL): Menü, `#finale` mit zwei Lernbereichen im Browser geprüft, Links ins Training zeigen auf die Seite des jeweiligen Lernbereichs.
+- Stand 2026-12-29 (Schatten entfernt, Extras und Bestweite neu, Lesezeit verdoppelt): alle Bildschirme bei 1280 und 390 px, Schild bei Niete, 36 simulierte Läufe; wer ausweicht, trifft nie zwingend auf eine Sperre.
 
 ## Bekannte Lücken
 
