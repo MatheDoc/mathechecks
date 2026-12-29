@@ -17,4 +17,5 @@
     },
   };
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+{% comment %}tex-chtml statt tex-mml-chtml: Mit MathML als Eingabe setzt jedes weitere typesetPromise die unsichtbare Vorlesefassung jeder Formel noch einmal.{% endcomment %}
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" defer></script>

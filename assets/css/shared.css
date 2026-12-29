@@ -12,7 +12,7 @@
 @import "./test.css?v=20261227-umbau";
 @import "./recall.css?v=20261227-umbau";
 @import "./feynman.css?v=20261227-umbau";
-@import "./skript.css?v=20261229-skript";
+@import "./skript.css?v=20261229-formeln";
 @import "./widgets.css?v=20261227-umbau";
 @import "./speech-input.css?v=20261213-aufraeumen";
 
@@ -201,10 +201,13 @@ table {
   overscroll-behavior-x: contain;
 }
 
-/* Passt eine Tabelle in Aufgabe oder Skript nicht, zeigt eine Schattierung am Rand, dass es dort weitergeht:
+/* Passt eine Tabelle oder Formel in Aufgabe oder Skript nicht, zeigt eine Schattierung am Rand, dass es dort weitergeht:
    Die Abdeckungen in der Farbe des Untergrunds scrollen mit, die Schattierung bleibt stehen */
 .check-card__runtime-task .table-scroll,
-.mod-script-content .table-scroll {
+.mod-script-content .table-scroll,
+.check-card__runtime-task mjx-container[display="true"],
+.mod-script-content mjx-container.MathJax[display="true"]:not(.skript-widget *),
+.mod-script-content .formel-breit {
   --randton: color-mix(in srgb, var(--text) 26%, transparent);
   background:
     linear-gradient(to right, var(--tabellengrund, var(--card-surface-1)) 40%, transparent) left / 44px 100% no-repeat local,

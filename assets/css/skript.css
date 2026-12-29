@@ -135,6 +135,31 @@
     width: 1px !important;
 }
 
+/* Lange abgesetzte Formel (modules/skript-formeln.js): Formeln nebeneinander kommen untereinander, Gleichungsketten
+   brechen vor dem Gleichheitszeichen um */
+.formel-umbruch > mjx-math:has(> .formel-gruppe) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: safe center;
+    align-items: baseline;
+    gap: 8px 2em;
+}
+
+.formel-umbruch .formel-abstand {
+    display: none;
+}
+
+.formel-umbruch .formel-gruppe {
+    white-space: normal;
+    text-align: left;
+}
+
+.formel-umbruch .formel-teil {
+    display: inline-block;
+    padding-block: .22em;
+    white-space: nowrap;
+}
+
 /* Lange Formel im Fließtext (modules/skript-formeln.js) */
 .mod-script-content .formel-breit {
     display: inline-block;
