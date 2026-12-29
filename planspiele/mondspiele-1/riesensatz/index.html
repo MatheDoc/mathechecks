@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mondspiele: Der Riesensatz</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../funktionen-gemeinsam/funktionen.css">
+<link rel="stylesheet" href="../../mondspiele-gemeinsam/mondspiele.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../funktionen-gemeinsam/fn.js"></script>
+<script src="../../funktionen-gemeinsam/graph.js"></script>
+<script src="../../funktionen-gemeinsam/umformer.js"></script>
+<script src="../../funktionen-gemeinsam/buehne.js"></script>
+<script src="../../mondspiele-gemeinsam/team.js"></script>
+<script src="../../mondspiele-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, L = Riesensatz, M = Mond, { met, wettkampf, eroeffnung, seil } = L;
+  const { dl, karte, notiz, messung, entscheidung } = Buehne, { kurz } = Fn, { NB } = Kern, { set, anteil } = K, F = K.farben(), EIGEN = '#7fe3f2';
+  const T1 = x => +x.toFixed(1), rahmen = (W, H) => ({ x: 6, y: 4, b: W - 12, h: H - 8 }), term = (...p) => Umformer.term(p, 'x').replace(/x/g, '<i>x</i>');
+  const formel = (f, ...p) => `<p class="formel"><i>${f}</i>(<i>x</i>) = ${term(...p)}</p>`, FUSS = 'x ist die Entfernung vom Absprung, dazu die Höhe über dem Mondboden, beides in m.';
+  const boden = (x, X, Y) => { x.fillStyle = 'rgba(170,165,205,.28)'; x.fillRect(0, Y(0), 3000, 900); };
+
+  /* ================= Links die Unterlagen ================= */
+  function links(s) {
+    const { was } = K.schritt, krater = s.ziel === 'krater', seilkarte = () => karte('Seil neben der Bahn', messung(['Entfernung in m', s.m1, s.m2], [['Höhe in m', kurz(s.y1), kurz(s.y2)]]));
+    if (was === 1) return karte('Radar, Höhe in m', messung(['Entfernung', ...s.X], s.reihen.map(z => [`Reihe${NB}${z.nr}`, ...z.h.map(h => kurz(h))])).replace('class="mess"', 'class="mess radar"'), 'Entfernung vom Start der Messung, in m.') + notiz();
+    if (was === 'matte') return karte('Wettkampfsprung', formel('w', s.b, s.h0, -s.k) + dl([['Rampe', `${met(s.h0)} hoch`], [krater ? 'Kraterboden' : 'Felsplateau', `Höhe ${met(s.z)}`]]), FUSS) + notiz();
+    if (K.ab(4)) return karte('Eröffnungssprung', formel('n', s.B, s.h0, -s.k) + dl([['Rampe', `${met(s.h0)} hoch`], ...was === 4 ? [['Scheinwerfer', `${met(s.hs)} hoch`]] : [], ...was === 'fackel' ? [['Fackel greifen', s.griff === 'fallen' ? 'nach dem Salto' : 'vor dem Salto']] : []]), was === 4 ? FUSS : '') + (was === 5 ? seilkarte() : '') + notiz();
+    return karte('Novas Probesprung', formel('p', s.b, 0, -s.k), FUSS) + notiz();
+  }
+  /* ================= Rechts das Diagramm: die eigene Parabel trägt man selbst ein ================= */
+  function diagramm(s) {
+    const { was } = K.schritt, g = (titel, legende, o) => ({ titel, legende, eigen: 'quad', vari: 'x', hoehe: 174, platz: 'z. B. 25+80^0,5', male: (x, W, H, e, maus) => Graph.male(x, rahmen(W, H), { xName: 'x in m', yName: 'Höhe in m', hinter: boden, maus, lies: e, ...o, kurven: [...o.kurven || [], ...e ? [{ f: e, farbe: EIGEN }] : []] }) });
+    const HILFE = 'Mit a, b und c siehst du die Flugbahn.';
+    if (K.ab(4)) return g('Eröffnung', K.geloest(5) ? 'Gold ist das Seil.' : HILFE, { x: [0, s.R2 * 1.12], y: [0, s.hs * 1.12], waag: was === 4 ? [{ y: s.hs, farbe: F.loss, name: 'Scheinwerfer' }] : [], kurven: K.geloest(5) ? [{ f: v => seil(s, v), farbe: F.akzent }] : [], punkte: [{ x: 0, y: s.h0, farbe: F.text, name: 'Rampe' }, ...was === 5 ? [[s.m1, s.y1], [s.m2, s.y2]].map(([a, b]) => ({ x: a, y: b, farbe: F.akzent })) : []] });
+    const oben = s.R * s.b / 4;
+    if (was === 'matte') return g('Wettkampf', HILFE, { x: [0, Math.max(s.L, s.R) * 1.15], y: [Math.min(0, s.z * 1.35), (oben + s.h0) * 1.2], waag: [{ y: s.z, farbe: F.akzent, name: s.ziel === 'krater' ? 'Kraterboden' : 'Felsplateau' }], punkte: [{ x: 0, y: s.h0, farbe: F.text, name: 'Rampe' }] });
+    return g('Probesprung', HILFE, { x: [0, s.R * 1.15], y: [0, oben * 1.25], waag: was === 3 ? [{ y: s.hc, farbe: F.akzent, name: 'Höhe der Kameras' }] : [], punkte: [{ x: 0, y: 0, farbe: F.text, name: 'Absprung' }] });
+  }
+  const absatz = t => `<p style="margin-top:8px">${t}</p>`;
+  const meldung = (was, s) => { const krater = s.ziel === 'krater', fallen = s.griff === 'fallen';
+    return was === 0 ? ['kasimir', `Willkommen im Mondstadion! Ich trainiere Nova, unsere beste Springerin. Auf dem Mond gibt es keine Luft, die sie bremst. Deshalb ist jede Flugbahn genau eine Parabel.${absatz('Du rechnest für uns aus, wo sie wann ist. Und noch etwas: Rudi, der Kommentator, hilft gern mit. Seine Ideen klingen gut, aber irgendetwas lässt er immer weg.')}`]
+      : was === 'matte' ? ['nova', `Genug geübt, jetzt kommt der Wettkampf! Ich springe von einer Rampe, die ist ${met(s.h0)} hoch. ${krater ? `Und ich lande in einem Krater. Sein Boden liegt ${met(-s.z)} tiefer als der Mondboden hier am Stadion, also bei Höhe ${met(s.z)}.` : `Und ich lande oben auf einem Felsplateau. Es liegt ${met(s.z)} höher als der Mondboden hier am Stadion.`}${absatz('Dort muss die Matte liegen, und zwar vorher. Im Flug kann ich nicht mehr lenken.')}`]
+      : was === 4 ? ['nova', `Gewonnen! Niemand ist heute weiter gesprungen als ich. Und weißt du, was das heißt? Ich darf heute Abend die Spiele eröffnen, mit einem Sprung durchs ganze Stadion.${absatz('Ich nehme dieselbe Rampe, aber mehr Schwung. Meine neue Flugbahn steht links.')}`]
+      : was === 'fackel' ? ['kasimir', `Jetzt kommt die Leuchtfackel ans Seil. Nova greift sie im Vorbeifliegen, also dort, wo ihre Bahn das Seil kreuzt. ${fallen ? 'Für den Salto braucht sie beide Hände. Die Fackel darf deshalb erst danach kommen, wenn sie schon wieder fällt.' : 'Beim Salto soll sie das Licht im Kreis herumwirbeln. Die Fackel muss deshalb vorher kommen, wenn sie noch steigt.'}`] : null; };
+
+  /* ================= Lauf 1: Nova springt, die Matte liegt schon ================= */
+  function lauf1(s, e) {
+    const krater = s.ziel === 'krater', gut = e.stufe === 'gut', da = e.stufe !== 'daneben', x1 = Math.max(s.L, s.R, Math.min(e.x, s.L * 1.5)) * 1.22, kante = krater ? s.R * .6 : (s.R / 2 + s.L) / 2, f = v => wettkampf(s, v), hoch = s.R * s.b / 4 + s.h0;
+    const grund = x => krater ? s.z * anteil(x, kante, kante + s.R * .1) : s.z * anteil(x, kante, kante + s.R * .03);
+    return { zaehler: ['Entfernung', 'Höhe', 'Mitte der Matte', 'Nova'], titel: gut ? 'So geht es weiter' : 'So geht es aus', warten: 'Nova läuft an. Liegt die Matte richtig?', male(u, x, W, H) {
+      const p = anteil(u, .06, .8), v = s.L * p, h = f(v), nach = anteil(u, .8, .97); x.clearRect(0, 0, W, H); x.save(); x.beginPath(); x.roundRect(0, 0, W, H, 10); x.clip();
+      const R = { x: [-x1 * .07, x1], y: [Math.min(0, s.z) - hoch * .2, hoch * 1.35] }, X = a => (a - R.x[0]) / (R.x[1] - R.x[0]) * W, Y = a => (R.y[1] - a) / (R.y[1] - R.y[0]) * H;
+      M.bahn(x, X, Y, { boden: grund, h0: s.h0, x1, t: u * 6 }); M.matte(x, X(e.x), Y(grund(e.x)), X(s.L * .06) - X(0));
+      x.strokeStyle = F.akzent; x.lineWidth = 3; x.setLineDash([2, 7]); x.lineCap = 'round'; x.beginPath(); for (let i = 0; i <= 80; i++) x.lineTo(X(v * i / 80), Y(f(v * i / 80))); x.stroke(); x.setLineDash([]);
+      M.staub(x, X(s.L), Y(s.z), da ? 0 : nach); const g = .5; M.nova(x, s.stiefel.key, X(v), Y(h) - (46 * g + (da ? 8 : 0) + (da ? 26 * Math.sin(Math.PI * nach) : 0)) + (nach && !da ? 11 : 0), g, p < 1 ? -.35 + .6 * p : 0, { haltung: p < 1 ? p ? 'flug' : 'steht' : da ? 'jubel' : 'platsch' });
+      x.font = '600 13px system-ui'; x.textAlign = 'center'; x.fillStyle = F.text; x.fillText('Matte', X(e.x), Math.min(H - 6, Y(grund(e.x)) + 17)); x.restore();
+      set('z1', met(T1(v))); set('z2', met(T1(h))); set('z3', met(e.x)); set('z4', p < 1 ? v < s.R / 2 ? 'steigt' : 'fällt' : gut ? 'Volltreffer' : da ? 'gelandet' : 'daneben', p < 1 ? '' : da ? 'gain' : 'loss');
+    } };
+  }
+  /* ================= Lauf 2: Nova fliegt am Seil vorbei, Salto am höchsten Punkt ================= */
+  function lauf2(s, e) {
+    const da = e.stufe !== 'daneben', f = v => eroeffnung(s, v), ende = s.xs + Math.sqrt(s.H / s.k), x1 = ende * 1.1, griff = e.stufe === 'gut' ? s.U : e.x;
+    return { zaehler: ['Entfernung', 'Höhe von Nova', 'Höhe des Seils', 'Nova'], titel: da ? 'So geht es weiter' : 'So geht es aus', warten: 'Das Stadion wird dunkel. Nova springt.', male(u, x, W, H) {
+      const v = ende * anteil(u, .04, .92), h = f(v), gelandet = u >= .92, hat = da && v >= griff, sal = anteil(v, s.xs - s.R2 * .1, s.xs + s.R2 * .1), X = a => (a + x1 * .06) / (x1 * 1.08) * W, oben = s.hs * 1.14, un = -s.hs * .1, Y = a => (oben - a) / (oben - un) * H;
+      x.clearRect(0, 0, W, H); x.save(); x.beginPath(); x.roundRect(0, 0, W, H, 10); x.clip(); M.bahn(x, X, Y, { boden: () => 0, h0: s.h0, x1: x1 * 1.05, t: u * 6 });
+      x.strokeStyle = '#8f8abb'; x.lineWidth = 4; for (const a of [0, s.R2]) { x.beginPath(); x.moveTo(X(a), Y(0)); x.lineTo(X(a), Y(seil(s, a))); x.stroke(); } x.strokeStyle = F.akzent; x.lineWidth = 2; x.beginPath(); x.moveTo(X(0), Y(seil(s, 0))); x.lineTo(X(s.R2), Y(seil(s, s.R2))); x.stroke();
+      for (let i = 1; i < 12; i++) { M.kasten(x, X(s.R2 * i / 12) - 9, Y(s.hs) - 4, 18, 8, 3, '#8f8abb'); M.kreis(x, X(s.R2 * i / 12), Y(s.hs) + 4, 3.500, '#fffbe6'); }
+      x.strokeStyle = EIGEN; x.lineWidth = 3; x.setLineDash([2, 7]); x.lineCap = 'round'; x.beginPath(); for (let i = 0; i <= 90; i++) x.lineTo(X(v * i / 90), Y(f(v * i / 90))); x.stroke(); x.setLineDash([]);
+      if (!hat) M.fackel(x, X(e.x), Y(seil(s, e.x)) + 10, .8); M.nova(x, s.stiefel.key, X(v), Y(h) - (gelandet ? 23 : 8), .5, gelandet ? 0 : 2 * Math.PI * sal, { haltung: gelandet ? hat ? 'jubel' : 'steht' : 'flug', fackel: hat }); x.restore();
+      set('z1', met(T1(v))); set('z2', met(T1(Math.max(0, h)))); set('z3', v <= s.R2 ? met(T1(seil(s, v))) : 'vorbei'); set('z4', hat ? 'hat die Fackel' : gelandet || v > e.x + s.R2 * .06 ? 'ohne Fackel' : sal > 0 && sal < 1 ? 'Salto' : v < s.xs ? 'steigt' : 'fällt', hat ? 'gain' : gelandet || v > e.x + s.R2 * .06 ? 'loss' : '');
+    } };
+  }
+  const matte = entscheidung(L.E1, { grenze: s => s.L * 2.5, zuviel: 'So weit fliegt niemand, auch nicht auf dem Mond. Prüfe die Zahl.', lauf: lauf1, text: (s, e) => `Die Matte lag bei ${met(e.x)}`,
+    stelle: s => ({ rede: ['rudi', `Ganz einfach: Der Probesprung ging ${met(s.R)} weit, also kommt die Matte auf ${met(s.R)}. Mit Höhe 0 habe ich da gerechnet. ${s.ziel === 'krater' ? 'Rampe und Krater lasse ich weg, das gleicht sich bestimmt aus.' : 'Rampe und Plateau lasse ich weg, das gleicht sich bestimmt aus.'}`], auftrag: 'In welcher Entfernung muss die Mitte der Matte liegen?', ziel: `Ziel: Nova soll im Fallen genau auf der Mitte der Matte ${s.ziel === 'krater' ? 'am Kraterboden' : 'auf dem Plateau'} landen. Runde auf eine Nachkommastelle.`, einheit: 'm', knopf: 'Matte auslegen', leer: 'Trage eine Entfernung ein.' }) });
+  const fackel = entscheidung(L.E2, { grenze: s => s.xs + Math.sqrt(s.H / s.k), zuviel: 'Da ist Nova schon wieder unten. Prüfe die Zahl.', lauf: lauf2, text: (s, e) => `Die Fackel hing bei ${met(e.x)} am Seil`,
+    stelle: s => ({ rede: ['rudi', `Flugbahn und Seil gleichsetzen, dann die pq-Formel. Ich habe ${met(T1(s.falsch))} heraus. ${s.griff === 'fallen' ? 'Da fliegt sie zwar noch nach oben und der Salto kommt erst noch' : 'Da fällt sie zwar schon wieder und der Salto ist vorbei'}, aber nach einer zweiten Lösung habe ich nicht gesucht.`], auftrag: 'In welcher Entfernung hängt die Fackel am Seil?', ziel: `Ziel: Nova soll die Fackel genau dort greifen, wo sie das Seil ${s.griff === 'fallen' ? 'nach dem Salto, also im Fallen,' : 'vor dem Salto, also im Steigen,'} kreuzt. Runde auf eine Nachkommastelle.`, einheit: 'm', knopf: 'Fackel aufhängen', leer: 'Trage eine Entfernung ein.' }) });
+  Buehne.starte({ key: 'riesensatz', titel: 'Der Riesensatz', quadratisch: true, logik: L, ablauf: [0, 1, 2, 3, matte, 4, 5, 6, 7, fackel], links, diagramm, meldung, kulisse: M.stadion, leute: M.LEUTE, bild: M.auswahl, wahl: s => s.stiefel, knopf: 'Andere Stiefel wählen',
+    start: { titel: 'Welche Stiefel trägt Nova?', text: 'Olympia auf dem Mond, und du gehörst zum Team. Je stärker die Stiefel, desto weiter der Sprung und desto größer die Zahlen.' }, tipp: { von: 'Tipp vom Spielfeldrand', knopf: 'Am Spielfeldrand fragen' }, kauf: { wer: 'Flugrechnerin' },
+    saetze: s => [`Beim nächsten Mal kann Nova auch ${s.ziel === 'krater' ? 'auf einem Plateau statt im Krater' : 'in einem Krater statt auf einem Plateau'} landen oder die Fackel ${s.griff === 'fallen' ? 'schon im Steigen' : 'erst im Fallen'} greifen.`] });
+})();
+</script>
+</body>
+</html>

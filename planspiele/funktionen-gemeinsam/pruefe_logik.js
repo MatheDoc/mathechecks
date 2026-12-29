@@ -1,5 +1,5 @@
-/* Prüft die Spiellogik von „Unter Null“ und „Zenit“ ohne Browser, aus dem Hauptordner:
-     node planspiele/funktionen-gemeinsam/pruefe_logik.js zahlen.json [spiel/kapitel …]     (ohne Kapitel alle acht; deno run --allow-read --allow-write geht auch)
+/* Prüft die Spiellogik von „Unter Null“ und „Mondspiele“ ohne Browser, aus dem Hauptordner:
+     node planspiele/funktionen-gemeinsam/pruefe_logik.js zahlen.json [spiel/kapitel …]     (ohne Kapitel alle; deno run --allow-read --allow-write geht auch)
    Je Auswahl und Fall 400 Partien: Fragen, Texte, Lösungen, Wertung, Berichte. Ausgegeben werden die Punkte naheliegender Fehler. zahlen.json ist die Eingabe für gegenrechnen.py. */
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -7,11 +7,11 @@ import path from 'node:path';
 import { lade, pruefer } from '../kapitel-baustein/pruefe.js';
 const ARG = globalThis.Deno ? Deno.args : process.argv.slice(2);
 globalThis.Deno ??= { readTextFileSync: u => fs.readFileSync(u, 'utf8') };
-const HIER = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/i, '$1')), ALLE = ['unter-null-1/funkstille', 'unter-null-1/luft', 'unter-null-1/rendezvous', 'unter-null-1/auftauchen', 'zenit-1/oben', 'zenit-1/sperrzone', 'zenit-1/goldregen', 'zenit-1/finale'];
-const { fehler, ok, textOk } = pruefer(/[^}\d]\d\.\d|Infinity| {2}(?!\|)|\d €|\d %|(^|[^\d\u00a0,.])1\u00a0(Protokolle|Züge|Bilder)|\d(cm|km|min|m|s)\b|(^|[^\d}])1\\cdot|\+\s*\+|[a-z]\d{4,}/), roh = {}, je = 400, L = v => [v].flat();
+const HIER = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/i, '$1')), ALLE = ['unter-null-1/funkstille', 'unter-null-1/luft', 'unter-null-1/rendezvous', 'unter-null-1/auftauchen', 'mondspiele-1/riesensatz', 'mondspiele-1/korb', 'mondspiele-1/canyon', 'mondspiele-1/doppel'];
+const { fehler, ok, textOk } = pruefer(/[^}\d]\d\.\d|Infinity| {2}(?!\|)|\d €|\d %|(^|[^\d\u00a0,.])1\u00a0(Protokolle|Züge|Bilder)|\d(cm|km|min|m|s)\b|(^|[^\d}])1\\cdot|\+\s*\+|[a-z]\d{4,}|[^\\]cdot/), roh = {}, je = 400, L = v => [v].flat();
 const da = ALLE.filter(k => (ARG.length < 2 || ARG.slice(1).includes(k)) && fs.existsSync(path.join(HIER, '..', k, 'logik.js')));
 for (const kap of da) {
-  const { Kern, P } = lade(pathToFileURL(path.join(HIER, '..', kap, 'x')).href, '../../funktionen-gemeinsam/fn.js', kap[0] === 'u' ? '../../unter-null-gemeinsam/crew.js' : '../../zenit-gemeinsam/team.js'), pkt = Kern.STUFEN, t0 = performance.now(), summe = {}, liste = roh[kap] = []; let n = 0, lang = 0;
+  const { Kern, P } = lade(pathToFileURL(path.join(HIER, '..', kap, 'x')).href, '../../funktionen-gemeinsam/fn.js', kap[0] === 'u' ? '../../unter-null-gemeinsam/crew.js' : '../../mondspiele-gemeinsam/team.js'), pkt = Kern.STUFEN, t0 = performance.now(), summe = {}, liste = roh[kap] = []; let n = 0, lang = 0;
   for (const o of P.OBJEKTE) for (const f of Kern.alleFaelle(P.FAELLE)) for (let i = 0; i < je; i++) {
     const s = P.partie(o.key, 1000 * i + 17, f), wo = [kap, o.key, ...Object.values(f), i].join('/'), F = P.fragen(s); n++;
     ok(Object.entries(f).every(([k, v]) => s[k] === v), wo + ' Fall'); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length >= 2, wo + ' Fragen');

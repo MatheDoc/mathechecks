@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mondspiele: Das Doppel</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../funktionen-gemeinsam/funktionen.css">
+<link rel="stylesheet" href="../../mondspiele-gemeinsam/mondspiele.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../funktionen-gemeinsam/fn.js"></script>
+<script src="../../funktionen-gemeinsam/graph.js"></script>
+<script src="../../funktionen-gemeinsam/umformer.js"></script>
+<script src="../../funktionen-gemeinsam/buehne.js"></script>
+<script src="../../mondspiele-gemeinsam/team.js"></script>
+<script src="../../mondspiele-gemeinsam/bilder.js"></script>
+<script src="../../mondspiele-gemeinsam/ui.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, L = Doppel, M = Mond, U = MondUI, { met, bahnN, bahnJ, finale, strahl } = L, { dl, karte, notiz, entscheidung } = Buehne, { kurz } = Fn, { set, anteil } = K, F = K.farben(), T1 = x => +x.toFixed(1);
+  const GRUND = 'x ist die Entfernung von Novas Rampe, dazu die Höhe über dem Boden, beides in m.', G = { kaefer: .56, fuchs: .5, mammut: .44 };
+
+  /* ================= Links die Unterlagen ================= */
+  function links(s) {
+    const { was } = K.schritt, nova = () => U.formel('n', [s.b, s.h0, -s.k]), juno = () => U.formel('j', [s.bj, s.cj, -s.kj]);
+    if (was === 1 || was === 2) return karte('Junos Bahn', dl([['Rampe', `bei x = ${s.D}, ${met(s.hj)} hoch`], ['Höchster Punkt', `bei x = ${s.S}, ${met(s.T)} hoch`]]), GRUND) + notiz();
+    if (was === 3 || was === 'treffen') return karte('Beide Bahnen', nova() + juno() + (was === 3 ? '' : dl([['Abstand der Rampen', met(s.D)]])), was === 3 ? 'n gehört zu Nova, j zu Juno.' : GRUND) + notiz();
+    if (K.ab(4)) return karte('Die Ehrenrunde', U.formel('f', [s.B, s.h0, -s.k2]) + U.formel('l', [s.m, s.q]), 'f ist Novas Flugbahn, l der Lichtstrahl. x zählt von ihrer Rampe aus.') + notiz();
+    return karte('Novas Bahn', nova() + dl([['Ihre Rampe', `${met(s.h0)} hoch`]]), GRUND) + notiz();
+  }
+  /* ================= Rechts das Diagramm ================= */
+  function diagramm(s) {
+    const { was } = K.schritt, HILFE = 'Mit a, b und c siehst du die Flugbahn.', rampe = { x: 0, y: s.h0, farbe: F.text, name: 'Nova' };
+    if (K.ab(4)) { const da = K.geloest(4); return U.diagramm('Ehrenrunde', da ? 'Gold ist der Lichtstrahl.' : HILFE, { hinter: U.MARS, x: [0, s.ende * 1.08], y: [0, s.H * 1.3], kurven: da ? [{ f: x => strahl(s, x), farbe: F.akzent }] : [], punkte: [rampe] }); }
+    const oben = Math.max(s.T, s.b * s.b / 4 / s.k + s.h0), da = K.geloest(2);
+    return U.diagramm('Doppel', da ? 'Gold ist Junos Bahn.' : HILFE, { hinter: U.MARS, x: [0, s.D * 1.06], y: [0, oben * 1.25], kurven: da ? [{ f: x => bahnJ(s, x), farbe: F.akzent }] : [], punkte: [rampe, ...K.ab(1) ? [{ x: s.D, y: s.hj, farbe: F.akzent, name: 'Juno' }] : [], ...was === 1 || was === 2 ? [{ x: s.S, y: s.T, farbe: F.akzent }] : []] });
+  }
+  const meldung = (was, s) => was === 0 ? ['kasimir', `Das Finale! Wir fahren das Doppel, und zwar mit Juno vom Marsteam. Zwei Buggys springen von zwei Rampen aufeinander zu.${U.absatz(`Die Rampen stehen ${met(s.D)} auseinander. Und in der Luft soll Nova den Staffelstab an Juno übergeben. Verrückt? Ja. Deshalb rechnest du vorher.`)}`]
+    : was === 'treffen' ? ['juno', `Alle Zahlen sind da, also los! Wir brauchen die Stelle, an der sich unsere Bahnen kreuzen. Dort sind wir genau gleich hoch.${U.absatz('Um die Startzeit kümmere ich mich: Ich fahre so los, dass wir gleichzeitig dort ankommen. Du sagst mir nur, wo das ist.')}`]
+    : was === 4 ? ['kasimir', `Das war das Finale der Mondspiele! Jetzt kommt noch die Ehrenrunde: Nova springt ein letztes Mal, und unter ihr leuchtet ein Lichtstrahl schräg durchs Stadion.${U.absatz('Zwischen Lichtstrahl und Flugbahn wollen wir ein Banner aufhängen. Es hängt senkrecht nach unten und soll riesig werden!')}`]
+    : was === 'banner' ? ['nova', `Das Banner nehme ich oben mit, und es reicht von meiner Flugbahn bis hinunter zum Lichtstrahl. Je mehr Platz dazwischen ist, desto länger darf es sein.${U.absatz(`Der Strahl ${s.strahl === 'steigt' ? 'steigt nach hinten an' : 'fällt nach hinten ab'}. Such mir die Stelle, an der am meisten Platz ist!`)}`] : null;
+
+  const rampe = (c, X, Y, x, h, r, links) => { c.fillStyle = '#7fe3f2'; c.beginPath(); c.moveTo(X(x) + (links ? -r : r), Y(0)); c.lineTo(X(x) + (links ? 3 : -3), Y(h)); c.lineTo(X(x) + (links ? 3 : -3), Y(0)); c.fill(); };
+  const winkel = (f, x, X, Y) => Math.atan((Y(f(x)) - Y(f(x + .01))) / (X(.01) - X(0))) * .8;
+  /* ================= Lauf 1: beide sind gleichzeitig bei e.x ================= */
+  function lauf1(s, e) {
+    const da = e.stufe !== 'daneben', x = e.stufe === 'gut' ? s.X : e.x, n = v => bahnN(s, v), j = v => bahnJ(s, v), endeN = s.b / 2 / s.k + Math.sqrt(s.b * s.b / 4 / s.k / s.k + s.h0 / s.k), endeJ = s.S - Math.sqrt(s.T / s.kj), oben = Math.max(s.T, s.b * s.b / 4 / s.k + s.h0) * 1.3;
+    const x0 = Math.min(-s.D * .1, endeJ - s.D * .06), x1 = Math.max(s.D * 1.1, endeN + s.D * .06), hN = Math.max(0, n(x)), hJ = Math.max(0, j(x));
+    return { zaehler: ['Nova', 'Juno', 'Höhenunterschied', 'Staffelstab'], titel: da ? 'So geht es weiter' : 'So geht es aus', warten: 'Zwei Buggys, ein Staffelstab. Treffen sie sich?', male(u, c, W, H) {
+      const { X, Y } = U.flaeche(c, W, H, [x0, x1], [-oben * .1, oben]), p = anteil(u, .05, .55), q = anteil(u, .6, .94), vN = p < 1 ? Math.min(x, endeN) * p : x + Math.max(0, endeN - x) * q, vJ = p < 1 ? s.D - (s.D - Math.max(x, endeJ)) * p : x - Math.max(0, x - endeJ) * q, yN = Math.max(0, n(vN)), yJ = Math.max(0, j(vJ)), g = G[s.buggy.key], vorbei = u > .575;
+      M.bahn(c, X, Y, { boden: () => 0, h0: 0, x1, x0, mars: true }); rampe(c, X, Y, 0, s.h0, 34, true); rampe(c, X, Y, s.D, s.hj, 34, false);
+      U.spur(c, X, Y, n, 0, vN, F.akzent); U.spur(c, X, Y, j, vJ, s.D, U.EIGEN); if (p === 1 && !vorbei && da) M.schein(c, X(x), Y(hN) - 20, 60, '#ffcf5c', .8);
+      M.buggy(c, s.buggy.key, X(vJ), Y(yJ), g, yJ > .01 ? winkel(j, vJ, X, Y) : 0, { rad: -u * 40 * (1 - q), links: true, wer: 'juno', stab: da && vorbei }); M.buggy(c, s.buggy.key, X(vN), Y(yN), g, yN > .01 ? winkel(n, vN, X, Y) : 0, { rad: u * 40 * (1 - q), stab: !vorbei });
+      if (vorbei && !da) { const f = anteil(u, .575, .85), y = Y(hN) - 20 + f * f * (Y(0) - Y(hN) + 14); M.form(c, `M${X(x) - 8} ${y - 4}L${X(x) + 8} ${y + 4}`, null, '#ffcf5c', 4); }
+      U.wort(c, 'Nova', X(vN), Math.max(14, Y(yN) - 56 * g - 22)); U.wort(c, 'Juno', X(vJ), Math.max(14, Y(yJ) - 56 * g - (Math.abs(X(vN) - X(vJ)) < 46 && Math.abs(Y(yN) - Y(yJ)) < 18 ? 36 : 22)), U.EIGEN); c.restore();
+      set('z1', met(T1(yN)) + ' hoch'); set('z2', met(T1(yJ)) + ' hoch'); set('z3', p === 1 ? met(T1(Math.abs(e.stufe === 'gut' ? 0 : hN - hJ))) : '…', p === 1 ? da ? 'gain' : 'loss' : ''); set('z4', !vorbei ? 'bei Nova' : da ? 'bei Juno' : 'fällt', !vorbei ? '' : da ? 'gain' : 'loss');
+    } };
+  }
+  /* ================= Lauf 2: Nova fliegt über den Strahl, an der Stelle e.x entrollt sich das Banner ================= */
+  function lauf2(s, e) {
+    const da = e.stufe !== 'daneben', f = v => finale(s, v), l = v => strahl(s, v), ende = s.ende, oben = s.H * 1.4, xl = s.m > 0 ? Math.min(ende * .85, (s.H * 1.15 - s.q) / s.m) : ende * .12, x1 = ende * 1.1, lang = Math.max(0, e.lang), T2 = x => +x.toFixed(2);
+    return { zaehler: ['Entfernung', 'Höhe von Nova', 'Länge des Banners', 'Größte Länge'], titel: da ? 'So geht es weiter' : 'So geht es aus', warten: 'Die Ehrenrunde. Wie lang wird das Banner?', male(u, c, W, H) {
+      const { X, Y } = U.flaeche(c, W, H, [-ende * .1, x1], [-oben * .1, oben]), v = ende * anteil(u, .04, .8), y = Math.max(0, f(v)), roll = anteil(v / ende, e.x / ende, e.x / ende + .22), g = G[s.buggy.key];
+      M.bahn(c, X, Y, { boden: () => 0, h0: 0, x1, x0: -ende * .1, mars: true }); rampe(c, X, Y, 0, s.h0, 34, true);
+      for (const [b, a] of [[9, .16], [3, .95]]) { c.strokeStyle = `rgba(255,240,170,${a})`; c.lineWidth = b; c.beginPath(); c.moveTo(X(0), Y(l(0))); c.lineTo(X(x1), Y(l(x1))); c.stroke(); }
+      if (roll && lang) { const o = Y(f(e.x)), h = (Y(l(e.x)) - o) * roll, b = 26; c.fillStyle = da ? '#e8573f' : '#8f5a6a'; c.fillRect(X(e.x) - b / 2, o, b, h); c.fillStyle = '#ffcf5c'; c.fillRect(X(e.x) - b / 2, o, b, 3); c.fillRect(X(e.x) - b / 2, o + h - 3, b, 3); if (h > 34) { c.save(); c.translate(X(e.x), o + h / 2); c.rotate(-Math.PI / 2); c.font = `700 ${Math.min(17, h / 7)}px system-ui`; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText(da ? 'Danke, Mars!' : 'Danke, Mar', 0, 5); c.restore(); } }
+      U.spur(c, X, Y, f, 0, v, F.akzent); M.buggy(c, s.buggy.key, X(v), Y(y), g, y > .01 ? winkel(f, v, X, Y) : 0, { rad: u * 40 * (1 - anteil(u, .8, .95)) }); U.wort(c, 'Lichtstrahl', X(xl) + (s.m > 0 ? 34 : 0), Y(l(xl)) + (s.m > 0 ? 24 : -12), '#fff0aa'); c.restore();
+      set('z1', met(T1(v))); set('z2', met(T1(y))); set('z3', roll ? lang ? met(T2(lang * roll)) : 'kein Platz' : '…', roll === 1 ? da ? 'gain' : 'loss' : ''); set('z4', u > .85 ? met(s.dm) : '…');
+    } };
+  }
+  const treffen = entscheidung(L.E1, { grenze: s => s.D, zuviel: 'So weit stehen die Rampen gar nicht auseinander. Prüfe die Zahl.', lauf: lauf1, text: (s, e) => `Die Übergabe war bei ${met(e.x)} geplant`,
+    stelle: s => ({ rede: ['rudi', `Die Rampen stehen ${met(s.D)} auseinander, also treffen sie sich in der Mitte, bei ${met(s.D / 2)}. Dass die beiden Bahnen verschieden sind, lasse ich weg.`], auftrag: 'In welcher Entfernung von Novas Rampe treffen sich die Bahnen?', ziel: 'Ziel: An dieser Stelle sollen Nova und Juno genau gleich hoch sein, damit der Staffelstab wechseln kann. Runde auf eine Nachkommastelle.', einheit: 'm', knopf: 'Startsignal geben', leer: 'Trage eine Entfernung ein.' }) });
+  const banner = entscheidung(L.E2, { grenze: s => s.ende, zuviel: 'Da ist Nova schon gelandet. Prüfe die Zahl.', lauf: lauf2, text: (s, e) => `Das Banner hing bei ${met(e.x)}`,
+    stelle: s => ({ rede: ['rudi', `Am meisten Platz ist natürlich dort, wo Nova am höchsten fliegt: bei ${met(s.xs)}. Dass der Lichtstrahl schräg verläuft, lasse ich weg.`], auftrag: 'In welcher Entfernung von der Rampe hängt das Banner?', ziel: 'Ziel: Der Platz zwischen Flugbahn und Lichtstrahl soll dort so groß wie möglich sein. Runde auf eine Nachkommastelle.', einheit: 'm', knopf: 'Banner aufhängen', leer: 'Trage eine Entfernung ein.' }) });
+  Buehne.starte({ key: 'doppel', titel: 'Das Doppel', quadratisch: true, logik: L, ablauf: [0, 1, 2, 3, treffen, 4, 5, 6, 7, banner], links, diagramm, meldung, kulisse: M.mars, leute: M.LEUTE, bild: M.auswahl, wahl: s => s.buggy, knopf: 'Anderen Buggy wählen',
+    start: { titel: 'Welchen Buggy fahren Nova und Juno?', text: 'Im Finale starten zwei gleiche Buggys. Je größer sie sind, desto weiter stehen die Rampen auseinander, und desto größer werden die Zahlen.' }, tipp: { von: 'Tipp aus der Boxengasse', knopf: 'In der Boxengasse fragen' }, kauf: { wer: 'Flugrechnerin' },
+    saetze: s => [`Beim nächsten Mal ${s.bahnen === 'gleich' ? 'sind die beiden Parabeln verschieden weit geöffnet' : 'haben beide Parabeln dieselbe Form'}, oder der Lichtstrahl ${s.strahl === 'steigt' ? 'fällt ab' : 'steigt an'}.`] });
+})();
+</script>
+</body>
+</html>

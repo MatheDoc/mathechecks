@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mondspiele: Der Canyonsprung</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../funktionen-gemeinsam/funktionen.css">
+<link rel="stylesheet" href="../../mondspiele-gemeinsam/mondspiele.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../funktionen-gemeinsam/fn.js"></script>
+<script src="../../funktionen-gemeinsam/graph.js"></script>
+<script src="../../funktionen-gemeinsam/umformer.js"></script>
+<script src="../../funktionen-gemeinsam/buehne.js"></script>
+<script src="../../mondspiele-gemeinsam/team.js"></script>
+<script src="../../mondspiele-gemeinsam/bilder.js"></script>
+<script src="../../mondspiele-gemeinsam/ui.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, L = Canyon, M = Mond, U = MondUI, { met, ms, weite } = L, { dl, karte, notiz, messung, entscheidung } = Buehne, { kurz } = Fn, { set, anteil } = K, F = K.farben(), T1 = x => +x.toFixed(1), T2 = x => +x.toFixed(2);
+
+  /* ================= Links die Unterlagen ================= */
+  function links(s) {
+    const { was } = K.schritt, tests = () => karte('Drei Testsprünge', messung(['Tempo in m/s', ...s.V], [['Weite in m', ...s.tab.map(x => kurz(x))]]));
+    if (was === 'dach') return karte('Bogen im Wettkampf', dl([['Breite am Boden', met(s.w2)], ['Höhe in der Mitte', met(s.H2)], ['Buggy', `${met(s.br)} breit`], ['Er fährt', s.spur === 'mitte' ? 'genau in der Mitte' : 'ganz rechts der Mitte'], ['Abstand zum Fels', `mindestens ${met(s.ab)}`]])) + notiz();
+    if (was === 'tempo') return karte('Der Canyon', dl([['Breite', met(s.w)], ['Mitte der Landezone', `${met(s.m)} hinter dem Rand`]])) + notiz();
+    if (was === 7) return karte('Nach der Landung', U.formel('B', [s.qb, 0, s.p], 'v') + dl([['Auslauf', `${met(s.A)} lang`]]), 'v ist das Tempo in m/s, B der Bremsweg in m.') + notiz();
+    if (K.ab(4)) return tests() + notiz();
+    return karte('Der Trainingsbogen', U.zeile('<i>y</i>', `${kurz(-s.k)} · x · (x − ${s.w1})`), 'x zählt vom linken Fuß aus, y ist die Höhe, beides in m.') + notiz();
+  }
+  /* ================= Rechts das Diagramm ================= */
+  function diagramm(s) {
+    const { was } = K.schritt, HILFE = 'Mit a, b und c siehst du den Bogen.', r = 1.15;
+    if (was === 'tempo' || K.ab(4) && was !== 7) { const vm = Math.max(s.V[2], s.v6, s.U * 1.15) * 1.1, ziel = was === 'tempo'; return U.diagramm('Sprungweite', 'Mit a siehst du die Weite zu jedem Tempo.', { vari: 'v', xName: 'v in m/s', yName: 'Weite in m', hinter: null, x: [0, vm], y: [0, Math.max(s.W0, ziel ? s.Z : 0, was === 5 ? s.y6 : 0) * 1.3], waag: ziel ? [{ y: s.Z, farbe: F.akzent, name: 'Mitte der Landezone', links: true }] : [], punkte: s.V.map((v, i) => ({ x: v, y: s.tab[i], farbe: F.akzent })) }); }
+    if (was === 7) return U.diagramm('Bremsweg', 'Mit a und b siehst du den Bremsweg.', { vari: 'v', xName: 'v in m/s', yName: 'Weg in m', hinter: null, x: [0, s.v8 * 1.3], y: [0, s.A * 1.4], waag: [{ y: s.A, farbe: F.akzent, name: 'Auslauf', links: true }] });
+    if (was === 'dach') return U.diagramm('Wettkampf', HILFE, { hinter: U.MARS, x: [-s.w2 / 2 * r, s.w2 / 2 * r], y: [0, s.H2 * 1.3], senk: [{ x: s.e, farbe: F.loss, name: 'Rand des Buggys' }], punkte: [{ x: 0, y: s.H2, farbe: F.akzent }, { x: -s.w2 / 2, y: 0, farbe: F.akzent }, { x: s.w2 / 2, y: 0, farbe: F.akzent }] });
+    const mitte = K.ab(2); return U.diagramm(mitte ? 'Von der Mitte aus' : 'Vom linken Fuß aus', HILFE, { hinter: U.MARS, x: mitte ? [-s.w1 / 2 * r, s.w1 / 2 * r] : [0, s.w1 * r], y: [0, s.H1 * 1.35], punkte: mitte ? [{ x: -s.w1 / 2, y: 0, farbe: F.akzent }, { x: s.w1 / 2, y: 0, farbe: F.akzent }] : [{ x: 0, y: 0, farbe: F.akzent, name: 'linker Fuß' }] });
+  }
+  const meldung = (was, s) => was === 0 ? ['kasimir', `Willkommen auf dem Mars! Hier wird das große Finale gefahren, und Nova sitzt am Steuer.${U.absatz('Auf der Strecke stehen Felsbögen, und die haben tatsächlich die Form von Parabeln. Wir sehen uns zuerst den Bogen auf der Trainingsstrecke an.')}`]
+    : was === 'dach' ? ['lindqvist', `Der Wettkampf beginnt! Es gibt Punkte dafür, wie hoch jemand sein Dach ausfährt. Das Dach ist flach und so breit wie der Buggy, nämlich ${met(s.br)}. Oben muss es überall mindestens ${met(s.ab)} Abstand zum Fels haben, also auch an den Ecken.${U.absatz(s.spur === 'mitte' ? 'Nova fährt genau durch die Mitte. Der Buggy steht also zur Hälfte links und zur Hälfte rechts davon.' : 'Links der Mitte liegt Geröll. Nova fährt deshalb rechts: Die linke Seite des Buggys rollt genau auf der Mittellinie.')}`]
+    : was === 4 ? ['kasimir', `Den Bogen haben wir hinter uns, jetzt wird geflogen! Am Ende der Strecke wartet ein Canyon, und Nova muss hinüberspringen.${U.absatz('Luft gibt es hier kaum, sie fliegt also wieder auf einer Parabel. Wie weit, hängt vom Tempo beim Absprung ab. Wir haben dazu drei Testsprünge gemacht.')}`]
+    : was === 'tempo' ? ['nova', `Ich stehe am Start! Der Canyon ist ${met(s.w)} breit. Die Mitte der Landezone liegt noch ${met(s.m)} hinter dem anderen Rand.${U.absatz('Genau dort will ich aufsetzen. Sag mir, wie schnell ich abspringen muss.')}`] : null;
+
+  /* ================= Lauf 1: der Buggy kommt von hinten auf den Bogen zu, bei u = .7 steht er darunter ================= */
+  function lauf1(s, e) {
+    const hin = e.luft < 0, gut = e.stufe === 'gut', halb = s.w2 / 2, bogen = x => s.H2 - s.k2 * x * x, re = s.e, li = re - s.br;
+    return { zaehler: ['Dach', 'Fels über der Ecke', 'Luft', 'Buggy'], titel: hin ? 'So geht es aus' : 'So geht es weiter', warten: 'Nova rollt auf den Felsbogen zu.', male(u, c, W, H) {
+      const oben = Math.max(s.H2, e.x) * 1.4, breit = Math.max(halb * 1.7, oben * W / H * .32), { X, Y } = U.flaeche(c, W, H, [-breit, breit], [-oben * .12, oben]), p = anteil(u, .04, .7), g = .25 + .75 * p, da = p === 1, nach = anteil(u, .7, .95);
+      M.bahn(c, X, Y, { boden: () => 0, h0: 0, x1: breit, x0: -breit, mars: true });
+      const buggy = () => { const yb = Y(0) - (1 - g) * 16, d = yb - (Y(0) - Y(e.x)) * g; M.vorn(c, s.buggy.key, X(li * g), X(re * g), yb, d, hin && nach > .05); };
+      const fels = () => { c.fillStyle = '#8a4034'; c.beginPath(); c.moveTo(X(-halb * 1.45), Y(0)); c.lineTo(X(-halb * 1.2), Y(s.H2 * 1.14)); c.lineTo(X(halb * 1.15), Y(s.H2 * 1.2)); c.lineTo(X(halb * 1.5), Y(0)); c.lineTo(X(halb), Y(0)); for (let i = 60; i >= 0; i--) { const x = halb * (i / 30 - 1); c.lineTo(X(x), Y(bogen(x))); } c.closePath(); c.fill(); c.strokeStyle = F.akzent; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 60; i++) { const x = halb * (i / 30 - 1); c.lineTo(X(x), Y(bogen(x))); } c.stroke(); };
+      if (da) { fels(); buggy(); } else { buggy(); fels(); } if (hin) M.staub(c, X(re), Y(s.rand), nach);
+      c.restore(); set('z1', met(e.x)); set('z2', met(T2(s.rand))); set('z3', da ? hin ? 'keine' : met(Math.max(.01, T2(e.luft))) : '…', da ? hin ? 'loss' : 'gain' : ''); set('z4', !da ? 'rollt an' : hin ? 'hängt fest' : 'passt durch', !da ? '' : hin ? 'loss' : 'gain');
+    } };
+  }
+  /* ================= Lauf 2: Sprung über den Canyon, Absprung bei x = 0 ================= */
+  function lauf2(s, e) {
+    const W0 = e.stufe === 'gut' ? s.Z : e.W, rein = W0 < s.w, da = e.stufe !== 'daneben', hoch = W0 * .22, tief = Math.max(s.Z, W0) * .3, f = x => 4 * hoch * x / W0 * (1 - x / W0), netz = tief * .6, xe = rein ? Math.min(s.w * .94, W0 / 2 * (1 + Math.sqrt(1 + netz / hoch))) : W0;
+    const an = s.Z * .32, x1 = Math.max(s.Z * 1.3, W0 * 1.2), tiefe = x => -tief * Math.min(anteil(x, 0, s.w * .07), 1 - anteil(x, s.w * .93, s.w));
+    return { zaehler: ['Tempo', 'Geflogene Weite', 'Mitte der Landezone', 'Buggy'], titel: da ? 'So geht es weiter' : 'So geht es aus', warten: 'Nova gibt Gas. Reicht das Tempo?', male(u, c, W, H) {
+      const { X, Y } = U.flaeche(c, W, H, [-an, x1], [-tief, Math.max(hoch * 1.9, tief * 1.5)]), rollt = anteil(u, .02, .22), p = anteil(u, .22, .78), nach = anteil(u, .78, .96), v = rollt < 1 ? -an * .8 * (1 - rollt * rollt) : xe * p, y = rollt < 1 ? 0 : f(v);
+      M.bahn(c, X, Y, { boden: tiefe, h0: 0, x1, x0: -an, mars: true }); c.strokeStyle = '#7fe3f2'; c.lineWidth = 2; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(s.w * .04), Y(-netz)); c.lineTo(X(s.w * .96), Y(-netz)); c.stroke(); c.setLineDash([]);
+      M.kasten(c, X(s.Z - s.m * .5), Y(0) - 3, X(s.m) - X(0), 6, 2, F.akzent); c.fillStyle = '#0a0919'; c.fillRect(X(s.Z) - 1.5, Y(0) - 5, 3, 10); U.wort(c, 'Landezone', X(s.Z), Math.min(H - 6, Y(0) + 20));
+      if (rollt === 1) U.spur(c, X, Y, f, 0, v, F.akzent); if (!rein) M.staub(c, X(v), Y(0), nach); const steig = 4 * hoch / W0 * (1 - 2 * v / W0) * (Y(0) - Y(1)) / (X(1) - X(0)), g = { kaefer: .62, fuchs: .55, mammut: .5 }[s.buggy.key], huepf = e.stufe === 'brauchbar' ? 12 * Math.abs(Math.sin(nach * 9)) * (1 - nach) : 0;
+      M.buggy(c, s.buggy.key, X(v) + (rein ? 0 : 0), Y(y) - huepf + (rein && nach ? 7 * Math.sin(nach * 9) * (1 - nach) : 0), g, rollt < 1 || p === 1 && !rein ? 0 : -Math.atan(steig) * .8, { rad: u * 60 * (1 - nach) }); c.restore();
+      set('z1', ms(e.x)); set('z2', rollt < 1 ? 'noch am Boden' : met(T1(Math.min(v, rein ? e.W : W0)))); set('z3', met(s.Z)); set('z4', rollt < 1 ? 'nimmt Anlauf' : p < 1 ? 'fliegt' : rein ? 'im Netz' : da ? 'gelandet' : 'im Geröll', p < 1 ? '' : da ? 'gain' : 'loss');
+    } };
+  }
+  const dach = entscheidung(L.E1, { grenze: s => s.H2 * 1.5, zuviel: 'So hoch ist nicht einmal der Bogen. Prüfe die Zahl.', lauf: lauf1, text: (s, e) => `Das Dach stand auf ${met(e.x)}`,
+    stelle: s => ({ rede: ['rudi', `Der Bogen ist ${met(s.H2)} hoch. Minus ${met(s.ab)} Abstand, macht ${met(L.E1.schlecht(s))}. Dass der Buggy ${met(s.br)} breit ist und der Bogen zur Seite hin niedriger wird, lasse ich weg.`], auftrag: 'Auf welche Höhe darf Nova das Dach höchstens ausfahren?', ziel: `Ziel: Das Dach soll so hoch wie möglich sein und auch an den Ecken mindestens ${met(s.ab)} Abstand zum Fels haben. Runde auf eine Nachkommastelle ab.`, einheit: 'm', knopf: 'Dach ausfahren', leer: 'Trage eine Höhe ein.' }) });
+  const tempo = entscheidung(L.E2, { grenze: s => Math.max(s.U, s.dreisatz) * 2.5, zuviel: 'So schnell ist kein Buggy. Prüfe die Zahl.', lauf: lauf2, text: (s, e) => `Nova sprang mit ${ms(e.x)} ab`,
+    stelle: s => ({ rede: ['rudi', `Bei ${ms(s.v0)} fliegt sie ${met(s.W0)} weit. Für ${met(s.Z)} nehme ich den Dreisatz: $${s.v0}\\cdot ${s.Z}:${Kern.tz(s.W0)}$, also ${ms(L.E2.schlecht(s))}. Dass die Weite quadratisch wächst, lasse ich weg.`], auftrag: 'Mit welchem Tempo muss Nova abspringen?', ziel: 'Ziel: Der Buggy soll genau in der Mitte der Landezone hinter dem Canyon aufsetzen. Runde auf eine Nachkommastelle.', einheit: 'm/s', knopf: 'Gas geben', leer: 'Trage ein Tempo ein.' }) });
+  Buehne.starte({ key: 'canyon', titel: 'Der Canyonsprung', quadratisch: true, logik: L, ablauf: [0, 1, 2, 3, dach, 4, 5, 6, 7, tempo], links, diagramm, meldung, kulisse: M.mars, leute: M.LEUTE, bild: M.auswahl, wahl: s => s.buggy, knopf: 'Anderen Buggy wählen',
+    start: { titel: 'Welchen Buggy fährt Nova?', text: 'Das Finale steigt auf dem Mars. Je größer der Buggy, desto größer die Bögen, die Sprünge und die Zahlen.' }, tipp: { von: 'Tipp aus der Boxengasse', knopf: 'In der Boxengasse fragen' }, kauf: { wer: 'Flugrechnerin' },
+    saetze: s => [`Beim nächsten Mal kann Nova auch ${s.spur === 'mitte' ? 'rechts der Mitte' : 'genau in der Mitte'} fahren, oder der Canyon ist ${s.weite === 'lang' ? 'schmaler' : 'viel breiter'}.`] });
+})();
+</script>
+</body>
+</html>

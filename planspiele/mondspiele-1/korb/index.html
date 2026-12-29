@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mondspiele: Der hohe Korb</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../funktionen-gemeinsam/funktionen.css">
+<link rel="stylesheet" href="../../mondspiele-gemeinsam/mondspiele.css">
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../funktionen-gemeinsam/fn.js"></script>
+<script src="../../funktionen-gemeinsam/graph.js"></script>
+<script src="../../funktionen-gemeinsam/umformer.js"></script>
+<script src="../../funktionen-gemeinsam/buehne.js"></script>
+<script src="../../mondspiele-gemeinsam/team.js"></script>
+<script src="../../mondspiele-gemeinsam/bilder.js"></script>
+<script src="../../mondspiele-gemeinsam/ui.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, L = Korb, M = Mond, U = MondUI, { met, wurf1, wurf2 } = L, { dl, karte, notiz, messung, entscheidung } = Buehne, { kurz } = Fn, { NB } = Kern, { set, anteil } = K, F = K.farben(), T1 = x => +x.toFixed(1);
+  const FUSS = U.FUSS.replace('Absprung', 'Abwurf'), ABC = ['#ffcf5c', '#ff8f9c', '#72e6a6'];
+
+  /* ================= Links die Unterlagen ================= */
+  function links(s) {
+    const { was } = K.schritt, korb = ['Korb', `${met(s.K)} weit weg, ${met(s.Hk)} hoch`];
+    if (was === 1) return karte('Die drei Gleichungen', s.gleichungen.map((g, i) => `<p class="gl"><b>${i + 1}</b> $${g}$</p>`).join('')) + notiz();
+    if (was === 3) return karte('Zweiter Wurf', dl([['Abwurf', `${met(2)} hoch`], ['Höchster Punkt', `nach ${met(s.S2)}, ${met(s.T2)} hoch`]]), FUSS) + notiz();
+    if (was === 'gipfel') return karte('Der Freiwurf', dl([['Abwurf', `${met(s.h)} hoch`], ['Höchster Punkt', `nach ${met(s.S3)}`], korb]), FUSS) + notiz();
+    if (was === 'steigung') return karte('Der letzte Wurf', dl([['Abwurf', `${met(2)} hoch`], ['Roboter', `nach ${met(s.xr)}`], ['Fingerspitzen', `${met(s.hr)} hoch`], korb]), FUSS) + notiz();
+    if (K.ab(4)) return karte('Novas Übungswurf', was === 4 ? messung(['Entfernung in m', 0, s.x1, s.x2], [['Höhe in m', 2, kurz(s.y1), kurz(s.y2)]]) : U.formel('g', [s.b5, 2, -s.k5]) + dl([['Roboter', `nach ${met(s.xq)}`], ['Fingerspitzen', `${met(s.hq)} hoch`]]), FUSS) + notiz();
+    return karte('Novas Probewurf', U.zeile('<i>p</i>(<i>x</i>)', `${kurz(-s.k)} · (x − ${s.S})² + ${kurz(s.T)}`) + (was === 2 ? dl([korb]) : ''), FUSS) + notiz();
+  }
+  /* ================= Rechts das Diagramm ================= */
+  function diagramm(s) {
+    const { was } = K.schritt, HILFE = 'Mit a, b und c siehst du die Flugbahn.', hand = h => ({ x: 0, y: h, farbe: F.text, name: 'Abwurf' }), korb = { x: s.K, y: s.Hk, farbe: F.akzent, name: 'Korb' }, B = s.K * 1.15;
+    if (was === 1) { const xm = Math.max(...s.wuerfe.map(w => w.sx)) * 1.9, ym = Math.max(...s.wuerfe.map(w => w.sy)) * 1.25; return U.diagramm('Die drei Würfe', 'Fahre über das Bild, dann kannst du ablesen.', { eigen: false, x: [0, xm], y: [0, ym], kurven: s.wuerfe.map((w, i) => ({ f: x => w.a * x * x + w.b * x + w.c, farbe: ABC[i] })), punkte: s.wuerfe.map((w, i) => ({ x: w.sx, y: w.sy, farbe: ABC[i], name: 'Wurf ' + w.name })) }); }
+    if (was === 3) return U.diagramm('Zweiter Wurf', HILFE, { x: [0, B], y: [0, s.T2 * 1.25], punkte: [hand(2), { x: s.S2, y: s.T2, farbe: F.akzent, name: 'höchster Punkt' }] });
+    if (was === 'gipfel') return U.diagramm('Freiwurf', HILFE, { x: [0, B], y: [0, Math.max(s.G * 1.15, s.Hk * 1.5)], senk: [{ x: s.S3, farbe: F.dim, name: 'höchster Punkt' }], punkte: [hand(s.h), korb] });
+    if (was === 'steigung') return U.diagramm('Letzter Wurf', HILFE, { x: [0, B], y: [0, Math.max(s.gipfel, s.hr) * 1.15], punkte: [hand(2), { x: s.xr, y: s.hr, farbe: F.loss, name: 'Fingerspitzen' }, korb] });
+    if (K.ab(4)) { const oben = s.b5 * s.b5 / 4 / s.k5 + 2, linie = K.ab(6); return U.diagramm('Übungswurf', linie ? 'Gold ist Rudis gerade Linie.' : HILFE, { x: [0, B], y: [0, Math.max(oben, s.hq, linie ? s.b5 * s.xq + 2 : 0) * 1.2], kurven: linie ? [{ f: x => s.b5 * x + 2, farbe: F.akzent }] : [], punkte: [hand(2), ...was === 4 ? [[s.x1, s.y1], [s.x2, s.y2]].map(([x, y]) => ({ x, y, farbe: F.akzent })) : [{ x: s.xq, y: s.hq, farbe: F.loss, name: 'Fingerspitzen' }]] }); }
+    return U.diagramm('Probewurf', HILFE, { x: [0, B], y: [0, Math.max(s.T, s.Hk) * 1.25], punkte: [hand(2), ...was === 2 ? [korb] : []] });
+  }
+  const meldung = (was, s) => was === 0 ? ['kasimir', `Heute ist Basketball dran! Auf dem Mond fliegt der Ball so weit, dass der Korb ganz weit oben hängt: in ${met(s.Hk)} Höhe, und ${met(s.K)} von Nova entfernt.${U.absatz('Auch der Ball fliegt genau auf einer Parabel. Du rechnest, Nova wirft. Los geht es mit einem Probewurf.')}`]
+    : was === 'gipfel' ? ['nova', `Jetzt gilt es, ich habe einen Freiwurf! ${s.abwurf === 'podest' ? `Dafür darf ich auf ein Podest, der Ball verlässt meine Hand also in ${met(s.h)} Höhe.` : `Ich werfe vom Boden aus, der Ball verlässt meine Hand also in ${met(2)} Höhe.`}${U.absatz(`Am besten fällt der Ball schön steil in den Korb. Deshalb soll er seinen höchsten Punkt schon nach ${met(s.S3)} erreichen. Sag mir nur, wie hoch dieser Punkt liegen muss.`)}`]
+    : was === 4 ? ['kasimir', `Das Spiel geht in die letzte Minute, und das andere Team wechselt einen Roboter ein. Der kann seine Arme ausfahren und Bälle abfangen!${U.absatz('Nova muss also über ihn hinwegwerfen. Wir üben das kurz in der Auszeit.')}`]
+    : was === 'steigung' ? ['nova', `Die Auszeit ist vorbei, wir haben noch einen Wurf. Der Roboter steht jetzt ${s.roboter === 'nah' ? 'dicht vor mir' : 'direkt vor dem Korb'}, nach ${met(s.xr)}. Seine Fingerspitzen sind ${met(s.hr)} hoch.${U.absatz('Ich will knapp über seine Finger werfen und trotzdem genau in den Korb treffen. Dafür muss ich wissen, wie steil ich abwerfe.')}`] : null;
+
+  /* ================= Läufe: der Ball fliegt, y(x) ist seine Bahn ================= */
+  const KORB = 13;
+  /* Ball von der Hand bis zum Korb (oder weiter); drin: er fällt danach durchs Netz */
+  function wurf(s, { f, h, oben, drin, tanzt, stopp, vorne }) {
+    let ende = s.K; if (!drin && stopp == null) { while (f(ende) > 0 && ende < s.K * 1.5) ende += s.K / 200; } if (stopp != null) ende = stopp;
+    const x1 = Math.max(ende, s.K) * 1.12, bis = stopp != null ? .6 : .78;
+    return (u, c, W, H) => {
+      const { X, Y } = U.flaeche(c, W, H, [-x1 * .08, x1], [-oben * .1, oben]), p = anteil(u, .08, bis), v = ende * p, y = Math.max(0, f(v)), nach = anteil(u, bis, .96), podest = h > 2 ? h - 2 : 0;
+      M.bahn(c, X, Y, { boden: () => 0, h0: 0, x1, t: u * 6 }); if (podest) M.kasten(c, X(0) - 20, Y(podest), 34, Y(0) - Y(podest), 3, '#e8573f');
+      M.korb(c, X(s.K), Y(s.Hk), Y(0), KORB); if (vorne) vorne(c, X, Y, p, nach);
+      U.spur(c, X, Y, f, 0, v, F.akzent); const g = .5; M.nova(c, s.stiefel.key, X(0) - 8, Y(podest) - 23, g, 0, { haltung: p > 0 && p < .15 || p === 1 && drin ? 'jubel' : 'steht' });
+      const bx = X(v) + (tanzt && nach > 0 && nach < .6 ? 9 * Math.sin(nach * 26) * (1 - nach) : 0), by = Y(y) + (nach ? drin ? tanzt ? nach < .6 ? -7 - 12 * Math.abs(Math.sin(nach * 13)) : (nach - .6) / .4 * (Y(0) - Y(s.Hk) - 8) : nach * nach * (Y(0) - Y(s.Hk) - 8) : stopp == null ? -10 * Math.sin(Math.PI * nach) - 7 : 0 : 0);
+      M.ball(c, bx, by, 8, u * 9); c.restore(); return { v, y, p, nach };
+    };
+  }
+  function lauf1(s, e) {
+    const da = e.stufe !== 'daneben', male = wurf(s, { f: x => wurf1(s, e.stufe === 'gut' ? s.G : e.x, x), h: s.h, oben: Math.max(e.x, s.Hk) * 1.25 + s.Hk * .1, drin: da, tanzt: e.stufe === 'brauchbar' });
+    return { zaehler: ['Entfernung', 'Höhe des Balls', 'Höhe des Korbs', 'Ball'], titel: da ? 'So geht es weiter' : 'So geht es aus', warten: 'Nova wirft. Steigt der Ball hoch genug?', male(u, c, W, H) { const { v, y, p, nach } = male(u, c, W, H); set('z1', met(T1(v))); set('z2', met(T1(y))); set('z3', met(s.Hk)); set('z4', p < 1 ? v < s.S3 ? 'steigt' : 'fällt' : da ? nach > .65 || e.stufe === 'gut' ? 'drin!' : 'tanzt' : 'daneben', p < 1 ? '' : da ? 'gain' : 'loss'); } };
+  }
+  function lauf2(s, e) {
+    const da = e.stufe !== 'daneben', block = !da && e.d < 0, f = x => wurf2(s, e.stufe === 'gut' ? s.B : e.x, x), a = (s.s2 - e.x) / s.K, gipfel = a < 0 ? Math.min(4 * s.Hk + s.hr, 2 - e.x * e.x / 4 / a) : s.hr;
+    const male = wurf(s, { f, h: 2, oben: Math.max(gipfel, s.hr, s.Hk) * 1.2, drin: !block, tanzt: e.stufe === 'brauchbar', stopp: block ? s.xr : null, vorne: (c, X, Y) => M.roboter(c, X(s.xr), Y(s.hr) + 8, Y(0), .9, true) });
+    return { zaehler: ['Entfernung', 'Höhe des Balls', 'Fingerspitzen', 'Ball'], titel: da ? 'So geht es weiter' : 'So geht es aus', warten: 'Der letzte Wurf. Kommt er über den Roboter?', male(u, c, W, H) { const { v, y, p, nach } = male(u, c, W, H); set('z1', met(T1(v))); set('z2', met(T1(y))); set('z3', met(s.hr)); set('z4', p < 1 ? v < s.xr ? 'unterwegs' : 'am Roboter vorbei' : block ? 'geblockt' : da ? nach > .65 || e.stufe === 'gut' ? 'drin!' : 'tanzt' : 'zu spät', p < 1 ? '' : da ? 'gain' : 'loss'); } };
+  }
+  const gipfel = entscheidung(L.E1, { grenze: s => s.Hk * 5, zuviel: 'So hoch wirft nicht einmal Nova. Prüfe die Zahl.', extra: (s, x) => x <= s.h ? 'So hoch ist schon Novas Hand. Der Ball muss noch steigen.' : '', lauf: lauf1, text: (s, e) => `Der höchste Punkt lag bei ${met(e.x)}`,
+    stelle: s => ({ rede: ['rudi', `Der Korb hängt ${met(s.Hk)} hoch, also muss der Ball ${met(s.Hk)} hoch fliegen. Fertig! Dass er vom höchsten Punkt bis zum Korb noch ${met(s.v)} fliegt und dabei wieder fällt, lasse ich weg.`], auftrag: 'Wie hoch muss der höchste Punkt der Flugbahn liegen?', ziel: `Ziel: Der Ball soll nach ${met(s.S3)} am höchsten sein und danach genau in den Korb fallen. Runde auf eine Nachkommastelle.`, einheit: 'm', knopf: 'Werfen', leer: 'Trage eine Höhe ein.' }) });
+  const steigung = entscheidung(L.E2, { grenze: () => 12, zuviel: 'So steil wirft Nova fast senkrecht nach oben. Prüfe die Zahl.', extra: (s, x) => x <= s.s2 ? 'So flach kommt der Ball gar nicht bis zum Korb. Er muss steiler abfliegen.' : '', lauf: lauf2, text: (s, e) => `Nova warf mit der Steigung ${kurz(e.x)} ab`,
+    stelle: s => ({ rede: ['rudi', `Von der Hand zu den Fingerspitzen geht es ${met(s.hr - 2)} hoch, auf ${met(s.xr)} Entfernung. Geteilt macht das die Steigung ${kurz(+s.s1.toFixed(2))}. Dass die Bahn unterwegs absackt, lasse ich weg.`], auftrag: 'Mit welcher Steigung muss Nova abwerfen?', ziel: `Ziel: Der Ball soll genau über die Fingerspitzen und dann in den Korb fliegen. Gesucht ist $b$ in $y=ax^2+bx+2$. Runde auf zwei Nachkommastellen.`, einheit: '', knopf: 'Werfen', leer: 'Trage eine Steigung ein.' }) });
+  Buehne.starte({ key: 'korb', titel: 'Der hohe Korb', quadratisch: true, logik: L, ablauf: [0, 1, 2, 3, gipfel, 4, 5, 6, 7, steigung], links, diagramm, meldung, kulisse: M.stadion, leute: M.LEUTE, bild: M.auswahl, wahl: s => s.stiefel, knopf: 'Andere Stiefel wählen',
+    start: { titel: 'Welche Stiefel trägt Nova?', text: 'Heute wird geworfen. Je stärker die Stiefel, desto weiter weg darf Nova stehen, und desto größer werden die Zahlen.' }, tipp: { von: 'Tipp vom Spielfeldrand', knopf: 'Am Spielfeldrand fragen' }, kauf: { wer: 'Flugrechnerin' },
+    saetze: s => [`Beim nächsten Mal kann Nova auch ${s.abwurf === 'boden' ? 'von einem Podest' : 'vom Boden aus'} werfen, oder der Roboter steht ${s.roboter === 'nah' ? 'direkt vor dem Korb' : 'dicht vor ihr'}.`] });
+})();
+</script>
+</body>
+</html>

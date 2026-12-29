@@ -1,0 +1,9 @@
+/* Farben der „Mondspiele“, nach ../funktionen-gemeinsam/funktionen.css laden: Nachtviolett, Mondgrau, Medaillengold. */
+:root { --bg: #0b0a1c; --panel: rgba(20,18,44,.95); --panel-hi: #2f2b5c; --border: rgba(196,190,255,.22); --tief: #0a0919;
+  --text: #f6f4ff; --body: #d5d1ee; --dim: #a49fc6; --gain: #72e6a6; --loss: #ff8f9c; --akzent: #ffcf5c;
+  --rand: rgba(206,200,255,.42); --kopf: #4a4488; --blase: #f3f1fb; --blase-text: #17142e; --blase-wer: #574bb0; --eigen: #7fe3f2; }
+.hero h1 { text-shadow: 0 3px 0 rgba(8,6,28,.7), 0 0 30px rgba(8,6,28,.6); } .start .hero p, .start .stufe-kopf p, .modelle + p { color: var(--text); text-shadow: 0 0 10px #0b0a1c, 0 0 4px #0b0a1c; }
+a.modell:hover, button.modell:hover { box-shadow: 0 0 0 1px var(--akzent), 0 0 34px -6px rgba(255,207,92,.6); }
+.formel { margin-top: 5px; font: 400 17px Georgia, serif; font-variant-numeric: lining-nums; color: var(--text); white-space: nowrap; }
+.stack .mess.radar { width: 100%; } .stack .mess.radar :is(th, td) { padding: 3px 4px; }
+.gl { margin-top: 6px; color: var(--text); } .gl b { display: inline-block; min-width: 20px; color: var(--akzent); }

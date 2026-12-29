@@ -141,6 +141,19 @@ permalink: /planspiele/
                 <span class="sh-spiel__text">Ein U-Boot schweigt. Du sitzt im Leitstand des Rettungsschiffs: Wann erreicht es den Grund, und wo müssen die Boote suchen?</span>
                 <span class="sh-spiel__merkmal">Lineare Funktionen · 2 Stufen, 4 Kapitel</span>
             </button>
+            <button class="sh-spiel" type="button" aria-haspopup="dialog" data-spiel="mondspiele-1">
+                <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <defs><linearGradient id="psMondHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a1c" /><stop offset="1" stop-color="#3d3872" /></linearGradient><linearGradient id="psMondErde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a4dcff" /><stop offset=".5" stop-color="#2f7fd0" /><stop offset="1" stop-color="#0c2a63" /></linearGradient><linearGradient id="psMondBoden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b4da" /><stop offset="1" stop-color="#5a5490" /></linearGradient></defs>
+                    <rect width="240" height="110" fill="url(#psMondHimmel)" /><g fill="#fff"><circle cx="20" cy="18" r="1" /><circle cx="52" cy="40" r=".8" /><circle cx="78" cy="12" r="1.1" /><circle cx="112" cy="8" r=".8" /><circle cx="150" cy="14" r="1" /><circle cx="172" cy="52" r=".8" /><circle cx="226" cy="58" r="1" /><circle cx="34" cy="62" r=".9" /></g>
+                    <circle cx="204" cy="28" r="17" fill="url(#psMondErde)" /><path d="M191 20Q198 12 205 17Q203 25 197 28Q191 28 191 20zM204 32Q212 29 215 36Q211 43 206 42z" fill="#4fae74" />
+                    <path d="M0 92Q60 86 120 92T240 90V110H0z" fill="url(#psMondBoden)" /><ellipse cx="196" cy="100" rx="36" ry="7" fill="#2a2656" /><ellipse cx="86" cy="103" rx="16" ry="3" fill="#6d679f" /><path d="M10 91L38 72V90z" fill="#e8573f" />
+                    <path d="M38 72Q118 0 196 97" fill="none" stroke="#ffcf5c" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" /><rect x="176" y="96" width="40" height="5" rx="2" fill="#7fe3f2" />
+                    <g transform="translate(114 51) rotate(8) scale(.8)"><g stroke="#f2f0fb" stroke-width="6" stroke-linecap="round" fill="none"><path d="M-3 8L6 15L-1 22M3 8L13 11L11 20M-5 -4L-15 -11M6 -4L17 -12" /></g><path d="M-5 21H5V26H-5zM8 19H18V24H8z" fill="#ff9a4d" /><rect x="-8" y="-9" width="16" height="20" rx="6" fill="#fff" /><rect x="-7" y="2" width="14" height="3" fill="#e8573f" /><circle cx="0" cy="-17" r="9" fill="#f6f4ff" /><circle cx="1.500" cy="-17" r="6.500" fill="#e59a2c" /></g>
+                </svg>
+                <span class="sh-spiel__name">Mondspiele</span>
+                <span class="sh-spiel__text">Olympia findet auf dem Mond statt, und jede Flugbahn ist eine Parabel. Du rechnest, Nova springt, wirft und fährt am Ende sogar auf dem Mars.</span>
+                <span class="sh-spiel__merkmal">Quadratische Funktionen · 2 Stufen, 4 Kapitel</span>
+            </button>
         </div>
     </section>
 
@@ -347,6 +360,27 @@ permalink: /planspiele/
                 <p class="ps-detail__hinweis">Zettel und Taschenrechner brauchst du nicht: Gleichungen formst du Schritt für Schritt am Bildschirm um. Jede Partie bringt neue Zahlen.</p>
                 <p class="ps-detail__lb">Aus dem Lernbereich
                     <a href="{{ '/lernbereiche/analysis/lineare-funktionen/' | relative_url }}">Lineare Funktionen</a></p>
+            </section>
+
+            <section class="ps-detail" data-detail="mondspiele-1" aria-labelledby="psMondspiele1Titel" hidden>
+                <p class="ps-detail__kenn">Planspiel · Quadratische Funktionen</p>
+                <h2 class="ps-detail__titel" id="psMondspiele1Titel">Mondspiele</h2>
+                <p>Olympia 2084 findet auf dem Mond statt. Hier wiegst du nur ein Sechstel, und ohne Luft ist jede Flugbahn genau eine Parabel. Du sorgst dafür, dass Matten, Bälle und Buggys dort landen, wo sie hingehören. Rudi, der Kommentator, hat immer schon eine Lösung. Meistens fehlt darin etwas.</p>
+                <ol class="ps-stufen">
+                    <li>
+                        <span class="ps-stufe__name">Stufe 1 · Das Stadion</span>
+                        <span class="ps-stufe__thema">Wer die Parabel kennt, weiß, wo der Sprung endet.</span>
+                        <span class="ps-stufe__kapitel">Der Riesensatz · Der hohe Korb</span>
+                    </li>
+                    <li>
+                        <span class="ps-stufe__name">Stufe 2 · Der Mars</span>
+                        <span class="ps-stufe__thema">Neuer Planet, neue Parabeln. Hier wird das Finale gefahren.</span>
+                        <span class="ps-stufe__kapitel">Der Canyonsprung · Das Doppel</span>
+                    </li>
+                </ol>
+                <p class="ps-detail__hinweis">Zettel und Taschenrechner brauchst du nicht: Gleichungen formst du Schritt für Schritt am Bildschirm um, auch mit der pq-Formel. Jede Partie bringt neue Zahlen.</p>
+                <p class="ps-detail__lb">Aus dem Lernbereich
+                    <a href="{{ '/lernbereiche/analysis/quadratische-funktionen/' | relative_url }}">Quadratische Funktionen</a></p>
             </section>
         </div>
         <footer class="sh-fenster__fuss">

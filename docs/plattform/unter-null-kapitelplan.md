@@ -1,6 +1,6 @@
 # Kapitelplan Unter Null (lineare Funktionen)
 
-Stand 2026-12-28: Name und Welt hat der Autor bestätigt. **Alle vier Kapitel sind gebaut.** „Funkstille“ hat der Autor gesichtet und für gut befunden (2026-12-28), die übrigen drei noch nicht. Was gebaut wurde, steht in den READMEs der Kapitel; wo sie von diesem Plan abweichen, gelten sie. Das Spiel bleibt linear (Autor, 2026-12-28). Schwierigkeit der Entscheidungen: erst einmal so lassen, beim ersten Mal darf man auch schätzen (Autor). Regeln der Kapitel: `spiele-kapitelmuster.md`. Schwesterspiel zu quadratischen Funktionen: `zenit-kapitelplan.md`.
+Stand 2026-12-28: Name und Welt hat der Autor bestätigt. **Alle vier Kapitel sind gebaut.** „Funkstille“ hat der Autor gesichtet und für gut befunden (2026-12-28), die übrigen drei noch nicht. Was gebaut wurde, steht in den READMEs der Kapitel; wo sie von diesem Plan abweichen, gelten sie. Das Spiel bleibt linear (Autor, 2026-12-28). Schwierigkeit der Entscheidungen: erst einmal so lassen, beim ersten Mal darf man auch schätzen (Autor). Regeln der Kapitel: `spiele-kapitelmuster.md`. Schwesterspiel zu quadratischen Funktionen: `mondspiele-kapitelplan.md`.
 
 LF = `analysis__lineare-funktionen__NN`.
 
@@ -77,7 +77,7 @@ Vorbild ist das Formelblatt der Finanzmathematik (`planspiele/nachspielzeit-geme
 - **Umformen:** Man wählt die Rechenart und tippt Zahl oder t-Glied ein (+ 14, + 4t, : (−18)). Der Umformer führt den Schritt auf beiden Seiten aus und schreibt ihn mit Strich daneben, wie im Heft.
 - **Ungünstige Schritte sind erlaubt,** auch erst durch 18 zu teilen. Zurück geht immer.
 - Steht t allein, wird der Wert zum Knopf und lässt sich in die Antwort setzen. Fällt t weg (parallele Geraden), bleibt eine falsche Aussage stehen, und man muss sie deuten.
-- In „Zenit“ kommen die quadratischen Schritte dazu.
+- In den „Mondspielen“ kommen die quadratischen Schritte dazu.
 
 Dazu Diagramm mit eigenem Graphen (m und b eintragen, er wird mitgezeichnet) und der Taschenrechner.
 
