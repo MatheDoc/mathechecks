@@ -85,7 +85,7 @@
     outline-offset: 1px;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .rechner-wahl__trigger:hover {
         border-color: var(--accent);
     }
@@ -121,7 +121,6 @@
 }
 
 .rechner-wahl__popover .menu__item.is-active {
-    background: none;
     color: var(--accent);
     font-weight: 600;
 }
@@ -416,7 +415,7 @@
     padding-right: 10px;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .calculator :is(.calculator-history__clear, .calculator-history__input):hover {
         color: var(--accent);
     }
@@ -506,7 +505,7 @@
     box-shadow: none;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .calculator .buttons--shared > button:not(.calc-key--exe, .calc-key--op):hover,
     .calculator .standard-tool-grid-button:hover {
         background: var(--border);
@@ -607,7 +606,7 @@
     font-size: 1.1rem;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .calculator .panel-adjust-group button:hover {
         background: var(--menu-hover);
     }
@@ -678,7 +677,7 @@
     height: 18px;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .calculator .copy-result:hover {
         background: var(--accent);
         color: var(--on-accent);

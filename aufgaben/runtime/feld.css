@@ -196,7 +196,7 @@
     background: var(--accent-soft);
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     :is(.auswahl--klapp, .auswahl__option):not(:disabled):hover {
         border-color: var(--accent);
     }
@@ -248,6 +248,7 @@
 }
 
 .auswahl-liste__option[aria-selected="true"] {
+    background: var(--wahl);
     color: var(--accent);
     font-weight: 600;
 }

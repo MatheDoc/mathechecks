@@ -298,7 +298,7 @@ html:not(.leiste-breit, .leiste-auf) .marke {
     position: relative;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .mehr__knopf:hover {
         background: var(--grund-hover);
     }
@@ -648,7 +648,8 @@ html.leiste-oben .modulkopf__pfad a span {
     border-radius: var(--knopf-radius);
     box-sizing: border-box;
     background: var(--panel-solid);
-    color: var(--text);
+    /* zeigt das Gewählte, deshalb blau wie der gewählte Eintrag der Liste */
+    color: var(--accent);
     font-size: .88rem;
     font-weight: 600;
     white-space: nowrap;
@@ -663,10 +664,6 @@ html.leiste-oben .modulkopf__pfad a span {
 .kopfmenue__knopf:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: -3px;
-}
-
-.kopfmenue__knopf i {
-    color: var(--accent);
 }
 
 .kopfmenue__knopf .kopfmenue__pfeil {
@@ -746,18 +743,19 @@ html.leiste-oben .checkmenue__name {
     outline-offset: -3px;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .check-wahl:hover {
         background: var(--menu-hover);
     }
 
     .kopfmenue__knopf:hover {
-        background: var(--grund-hover);
+        background: var(--menu-hover);
     }
 }
 
-.check-wahl[aria-current] {
-    background: var(--accent-soft);
+.check-wahl[aria-current],
+.check-wahl[aria-current]:hover {
+    background: var(--wahl);
     color: var(--accent);
     font-weight: 600;
 }
@@ -824,6 +822,7 @@ html.kompakt .modulmenue__name {
 
 .modulwahl__modul i {
     width: 26px;
+    color: var(--accent);
     text-align: center;
 }
 
@@ -847,7 +846,7 @@ html.kompakt .modulmenue__name {
     display: none;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .modulwahl__modul:hover {
         background: var(--menu-hover);
     }
@@ -856,7 +855,7 @@ html.kompakt .modulmenue__name {
 /* wie der gewählte Check */
 .modulwahl__modul[aria-current],
 .modulwahl__modul[aria-current]:hover {
-    background: var(--accent-soft);
+    background: var(--wahl);
     color: var(--accent);
     font-weight: 600;
 }
@@ -954,10 +953,10 @@ html.kompakt .modulmenue__name {
     line-height: 21px;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .tool-rail__btn:hover {
         border-color: var(--accent);
-        background: var(--grund-hover);
+        background: var(--menu-hover);
     }
 }
 
@@ -1068,8 +1067,8 @@ html.kompakt .tool-rail__btn {
     font-size: .77rem;
 }
 
-@media (hover: hover) {
-    html.kompakt .tool-rail__btn:hover {
+:where(html.maus) {
+    &.kompakt .tool-rail__btn:hover {
         background: var(--menu-hover);
     }
 }
@@ -1151,7 +1150,7 @@ html.kompakt .shell > .pen-kasten #pen-btn-aus {
     cursor: pointer;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .tool-ref__close:hover {
         color: var(--accent);
     }

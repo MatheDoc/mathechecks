@@ -8,7 +8,7 @@ module_key: warmup
 published: true
 lernbereich: hypothesentests
 gebiet: stochastik
-page_css: /assets/css/warmup.css?v=20261229-name
+page_css: /assets/css/warmup.css?v=20261229-blau
 permalink: /lernbereiche/stochastik/hypothesentests/warmup.html
 ---
 

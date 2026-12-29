@@ -37,6 +37,11 @@ Das Logo (#mc-logo) ist hier einmal gezeichnet; andere Stellen verwenden es mit 
             html.classList.toggle('gast', {{ page.url | jsonify }} !== '/konto.html' && Boolean(konto.configured) && !localStorage.getItem(konto.authStorageKey));
         } catch (e) { /* dann erscheint der Knopf nach dem Laden */ }
         window.addEventListener('resize', setze);
+        // Klasse maus: Überfahren färbt, solange eine Maus benutzt wird. @media (hover: hover) taugt dafür nicht: Geräte mit
+        // Touchscreen und die Vorschau in der Claude-App können dort trotz Maus „nein“ melden.
+        ['pointermove', 'pointerdown'].forEach(function (name) {
+            window.addEventListener(name, function (event) { html.classList.toggle('maus', event.pointerType === 'mouse'); }, { passive: true, capture: true });
+        });
         window.mcLeiste = {
             setze: setze,
             schluessel: schluessel,

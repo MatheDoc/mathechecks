@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: zinseszinsrechnung
 gebiet: finanzmathematik
-page_css: /assets/css/video.css?v=20261229-name
+page_css: /assets/css/video.css?v=20261229-blau
 permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/video.html
 ---
 

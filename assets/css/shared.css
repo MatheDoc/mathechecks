@@ -3,11 +3,11 @@
    ═══════════════════════════════════════════════════════════════ */
 
 @import "../../../aufgaben/runtime/aufgabe.css?v=20261229-skript";
-@import "../../../aufgaben/runtime/feld.css?v=20261227-umbau";
+@import "../../../aufgaben/runtime/feld.css?v=20261229-blau";
 @import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
 @import "./modul-abschluss.css?v=20261229-leiste";
 @import "./knopf.css?v=20261228-blau";
-@import "./cards.css?v=20261229-name";
+@import "./cards.css?v=20261229-blau";
 @import "./seite.css?v=20261228-bilder";
 @import "./test.css?v=20261227-umbau";
 @import "./recall.css?v=20261227-umbau";
@@ -69,8 +69,7 @@
   --dropdown-bg: #20222d;
   --dropdown-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   /* Menüs (Leiste, Rechner, Karten): Überfahren hellgrau, aktive Option etwas kräftiger */
-  --menu-hover: var(--surface-hi);
-  --menu-active: rgba(255, 255, 255, 0.11);
+  --menu-hover: var(--accent-soft);
   --menu-text: var(--text-body);
   --menu-text-strong: var(--text);
   /* Inhaltsbreiten: Lesen/Abfragen (eine Spalte) und Arbeiten (mehrspaltig, Widgets) */
@@ -112,8 +111,8 @@ html.light {
   --accent: #4b43c1;
   --accent-dark: #31288d;
   --on-accent: #ffffff;
-  /* Nur zwei helle Blautöne, beide für Gewähltes und Hervorgehobenes: --accent-soft und eine Stufe kräftiger --wahl.
-     Leiste und Überfahren sind grau (--leiste, --grund-hover, --menu-hover). Keine weiteren Mischungen anlegen. */
+  /* Nur zwei helle Blautöne: --accent-soft für Überfahrenes (--menu-hover) und Hervorgehobenes, eine Stufe kräftiger --wahl
+     für Gewähltes. Leiste und Seitengrund bleiben grau (--leiste, --grund-hover). Keine weiteren Mischungen anlegen. */
   --accent-soft: #e0e5ff;
   --amber: #875a00;
   --rose: #c0272d;
@@ -131,8 +130,7 @@ html.light {
   --field-placeholder: color-mix(in srgb, var(--text-muted) 78%, var(--text) 22%);
   --dropdown-bg: #ffffff;
   --dropdown-shadow: 0 8px 24px rgba(20, 24, 48, 0.08);
-  --menu-hover: var(--surface-hi);
-  --menu-active: rgba(0, 0, 0, 0.09);
+  --menu-hover: var(--accent-soft);
   /* Menüschrift etwas heller als Fließtext; Überfahren/aktiv dunkler */
   --menu-text: #4a4a54;
   --menu-text-strong: var(--text-body);
@@ -362,8 +360,8 @@ img{
 }
 
 .menu__item.is-active {
-  background: var(--menu-active);
-  color: var(--menu-text-strong);
+  background: var(--wahl);
+  color: var(--accent);
 }
 
 /* Zusammengehörige Einträge (z. B. Einstellungen im Menü der Leiste), mit Linien vom Rest abgesetzt */
@@ -388,7 +386,7 @@ img{
   flex: 0 0 26px;
   width: 26px;
   height: 26px;
-  color: var(--text-dim);
+  color: var(--accent);
   font-size: .9rem;
   line-height: 1;
 }

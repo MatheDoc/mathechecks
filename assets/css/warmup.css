@@ -302,7 +302,7 @@
     cursor: pointer;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .cw-verdeckt:not(.is-offen):hover {
         border-color: var(--accent);
         background: var(--menu-hover);
@@ -430,7 +430,7 @@
     cursor: pointer;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .cw-match__item:not(:disabled):hover {
         border-color: var(--accent);
     }

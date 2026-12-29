@@ -158,7 +158,7 @@ html:not(.mit-konto) .check-card__rate-badge {
     outline-offset: 1px;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .umschalter > button:not(:disabled, [aria-pressed="true"]):hover {
         color: var(--accent);
     }
@@ -888,7 +888,7 @@ html.leiste-oben .check-stage .check-card__body {
     transition: border-color 120ms, background-color 120ms, box-shadow 120ms;
 }
 
-@media (hover: hover) {
+:where(html.maus) {
     .antwort:not(:disabled):hover {
         border-color: var(--accent);
     }

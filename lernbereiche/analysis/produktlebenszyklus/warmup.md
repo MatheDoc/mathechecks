@@ -8,7 +8,7 @@ module_key: warmup
 published: true
 lernbereich: produktlebenszyklus
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261229-name
+page_css: /assets/css/warmup.css?v=20261229-blau
 permalink: /lernbereiche/analysis/produktlebenszyklus/warmup.html
 ---
 

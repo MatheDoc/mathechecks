@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: hypothesentests
 gebiet: stochastik
-page_css: /assets/css/video.css?v=20261229-name
+page_css: /assets/css/video.css?v=20261229-blau
 permalink: /lernbereiche/stochastik/hypothesentests/video.html
 ---
 
