@@ -3,7 +3,7 @@
 // flüchtige Markierung auf dem Seiteninhalt und wirkt nie in Leiste oder Spalte.
 // Oben die Werkzeuge zum sichtbaren Check (Tipps, Beispiel, KI, Notizen), darunter die allgemeinen (Rechner, Blatt;
 // Stift und Vollbild steuern pen-overlay.js bzw. theme-script). Alle außer Stift und Vollbild öffnen die Spalte
-// neben der Leiste; erneuter Klick schließt sie. Schmal (< 700 px) steht die Leiste unten, ohne Blatt.
+// neben der Leiste; erneuter Klick schließt sie. Unter 1000 px steht die Leiste unten, unter 500 px im Menü „⋮“, dort ohne Blatt.
 // Blatt: kariert, ohne Check-Bezug, nur zum Schreiben mit dem Stift; nichts wird gespeichert, die Striche
 // bleiben bis zum Neuladen der Seite (das Blatt bleibt im DOM, pen-overlay.js zeichnet in der Spalte).
 //
@@ -20,7 +20,7 @@ import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261221
 const CHECK_TOOLS = new Set(["tipps", "beispiel", "ki", "notizen"]);
 const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Lernpartner", notizen: "Meine Notizen", rechner: "Rechner", blatt: "Blatt" };
 // Schmal fehlt der Platz für ein Blatt zum Schreiben
-const SCHMAL = window.matchMedia("(max-width: 699.98px)");
+const SCHMAL = window.matchMedia("(max-width: 499.98px)");
 const BEISPIEL_CACHE = new Map();
 const kiPrompts = new Map();
 

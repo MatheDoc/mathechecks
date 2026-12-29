@@ -826,16 +826,36 @@ html.leiste-oben .check-stage .check-card__body {
     overflow: visible;
 }
 
-/* Die Knöpfe bleiben am unteren Rand stehen, auch wenn die Karte höher ist als der Bildschirm */
-html.leiste-oben .check-stage .check-card__fuss {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
-}
-
-@media (max-height: 480px) {
+/* Die Knöpfe bleiben unten stehen, auch wenn die Karte höher ist als der Bildschirm (Handy quer: dafür zu niedrig).
+   Der Fuß schließt die Karte dabei mit Rand und runden Ecken ab, mit demselben Abstand nach unten wie zur Seite;
+   ::after deckt darunter ab, was von der Karte noch durchscrollt. */
+@media (min-height: 480.02px) {
     html.leiste-oben .check-stage .check-card__fuss {
-        position: static;
+        position: sticky;
+        bottom: var(--seitenrand);
+        z-index: 5;
+        margin: 0 -1px -1px;
+        border: 1px solid transparent;
+        background: none;
+    }
+
+    html.leiste-oben .check-stage .check-card__fuss::after {
+        content: "";
+        position: absolute;
+        inset: calc(100% - var(--karte-radius)) -1px calc(-1px - var(--seitenrand));
+        z-index: -2;
+        background: var(--bg);
+    }
+
+    /* Fläche und Rand des Fußes, über der Abdeckung */
+    html.leiste-oben .check-stage .check-card__fuss::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        z-index: -1;
+        border: 1px solid var(--border);
+        border-radius: 0 0 var(--karte-radius) var(--karte-radius);
+        background: var(--card-surface-1);
     }
 }
 

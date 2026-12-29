@@ -4,8 +4,8 @@ Leiste links (Layouts module und shell), schmale Fenster: oben, Inhalt klappt vo
   Modulseiten: Liste der Checks. Übrige Seiten (Übersicht, Startseite, Konto …): Wege und Gebiete.
   Vollbild (nur Module), Stufe, Anmelden und Menü „⋮“ (.leiste__fuss) stehen auf allen Seiten oben rechts; mcLeiste.fuss() setzt sie dorthin.
 Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Nummern bzw.
-Symbole), leiste-breit (aufgeklappt; ohne eigene Wahl auf Modulseiten ab 1600 px, sonst ab 1200 px). Dazu kompakt (unter 700 px oder
-sehr niedrig): Modulwahl und Werkzeuge stehen dann in Menüs. Das Skript direkt darunter setzt die Klassen vor dem ersten Zeichnen.
+Symbole), leiste-breit (aufgeklappt; ohne eigene Wahl auf Modulseiten ab 1600 px, sonst ab 1200 px). Dazu kompakt (unter 500 px oder
+sehr niedrig): Die Werkzeuge stehen dann im Menü „⋮“. Das Skript direkt darunter setzt die Klassen vor dem ersten Zeichnen.
 Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Modul verschieden).
 {% endcomment %}
 {% assign ist_modul = false %}{% if page.module_key and page.module_key != 'uebersicht' %}{% assign ist_modul = true %}{% endif %}
@@ -17,7 +17,7 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
         var wahl = function () { try { return localStorage.getItem(schluessel) || ''; } catch (e) { return ''; } };
         function setze() {
             var neu = innerWidth < 1000 || innerHeight < 520 ? 'oben' : wahl() || (innerWidth >= (modul ? 1600 : 1200) ? 'breit' : 'schmal');
-            var eng = innerWidth < 700 || innerHeight < 520;
+            var eng = innerWidth < 500 || innerHeight < 520;
             if (neu === form && eng === kompakt) return;
             if (neu !== form) {
                 html.classList.remove('leiste-oben', 'leiste-schmal', 'leiste-breit', 'leiste-auf');

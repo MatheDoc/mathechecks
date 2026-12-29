@@ -16,7 +16,7 @@ import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
 import { initCheckStage } from "./ui/check-stage.js?v=20261228-gruss";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261228-vollbild2";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261229-zwei";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261227-umbau";
 import { vennKontext } from "../visuals/venn.js?v=20261228-achsen";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";

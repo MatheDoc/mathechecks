@@ -7,7 +7,7 @@
     const knoepfe = Array.from(document.querySelectorAll('[data-seitenwerkzeug]'));
     const overlay = $('calculator-overlay');
     const rechner = overlay.querySelector('.calculator-container');
-    const schmal = window.matchMedia('(max-width: 699.98px)');
+    const schmal = window.matchMedia('(max-width: 499.98px)');
     const offen = () => overlay.classList.contains('open');
     let aktiv = 'rechner';
     let stift = null;

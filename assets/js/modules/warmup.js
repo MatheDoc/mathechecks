@@ -95,7 +95,7 @@ function attachScrollHint(body, fuss) {
     frame = 0;
     const imKoerper = body.scrollHeight - body.scrollTop - body.clientHeight;
     const hinterFuss = body.getBoundingClientRect().bottom - fuss.getBoundingClientRect().top;
-    hint.style.bottom = seiteScrollt() ? `${fuss.offsetHeight}px` : "";
+    hint.style.bottom = seiteScrollt() ? `${fuss.offsetHeight + (parseFloat(getComputedStyle(fuss).bottom) || 0)}px` : "";
     hint.classList.toggle("is-sichtbar", Math.max(imKoerper, hinterFuss) > 40);
   };
   const schedule = () => {

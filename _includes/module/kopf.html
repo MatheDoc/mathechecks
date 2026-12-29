@@ -4,9 +4,9 @@ die Modulleiste: sechs Lernmodule, durch Striche getrennt Arbeitsblatt (nur in L
 Der Name des Checks steht in der Leiste, hier nur als unsichtbare Überschrift für Vorleseprogramme.
 Titel, Nummer und Ziele folgen dem gewählten Check
 (assets/js/modules/ui/check-liste.js); das Skript unten setzt sie schon beim Laden aus der Adresse.
-Der Kopf steht fest über Inhalt und Werkzeugen. Auf Handy, halbem Tablet und in sehr niedrigen Fenstern (Klasse kompakt)
-zieht mcKopf ihn in den Scrollbereich (.mitte) um, damit er beim Scrollen Platz macht, und die Modulleiste in das
-Aufklappmenü neben „Check 5“ (Knopf mit dem Symbol des Moduls). Vollbild, Stufe und Menü (.leiste__fuss aus leiste.html)
+Der Kopf steht fest über Inhalt und Werkzeugen. Unter 1000 px (leiste-oben) setzt mcKopf die Modulleiste in das Aufklappmenü
+neben „Check 5“ (Knopf mit dem Symbol des Moduls); auf dem Handy und in sehr niedrigen Fenstern (kompakt) zieht der Kopf
+in den Scrollbereich (.mitte) um, damit er beim Scrollen Platz macht. Vollbild, Stufe und Menü (.leiste__fuss aus leiste.html)
 stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
 {% endcomment %}
 {% assign kopf_lb = site.data.lernbereiche | where: "slug", page.lernbereich | first %}
@@ -35,9 +35,9 @@ stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
     (function () {
         var kopf = document.querySelector('.kopf'), module = kopf.querySelector('.modulwahl');
         window.mcKopf = function () {
-            var mitte = document.querySelector('.mitte'), kompakt = window.mcLeiste.kompakt();
-            if (kompakt) mitte.prepend(kopf); else mitte.before(kopf);
-            kopf.querySelector(kompakt ? '.modulmenue' : '.modulkopf').append(module);
+            var mitte = document.querySelector('.mitte');
+            if (window.mcLeiste.kompakt()) mitte.prepend(kopf); else mitte.before(kopf);
+            kopf.querySelector(window.mcLeiste.form() === 'oben' ? '.modulmenue' : '.modulkopf').append(module);
             window.mcLeiste.fuss();
         };
         window.addEventListener('leiste:form', window.mcKopf);

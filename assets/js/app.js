@@ -1,15 +1,15 @@
-import { initTrainingModule } from "./modules/training.js?v=20261228-vollbild2";
+import { initTrainingModule } from "./modules/training.js?v=20261229-zwei";
 import { initRecallModule } from "./modules/recall.js?v=20261228-gruss";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261228-vollbild2";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261229-zwei";
 import { initTestModule } from "./modules/test.js?v=20261228-gruss";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261228-blau";
 import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261227-umbau";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261228-vollbild2";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261228-achsen";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-umbau";
-import { initWarmupModule } from "./modules/warmup.js?v=20261228-gruss";
+import { initWarmupModule } from "./modules/warmup.js?v=20261229-fuss";
 import { initVideoModule } from "./modules/video.js?v=20261228-gruss";
-import "./modules/ui/tool-panel.js?v=20261228-vollbild2"; // Werkzeugleiste aller Modulseiten
+import "./modules/ui/tool-panel.js?v=20261229-zwei"; // Werkzeugleiste aller Modulseiten
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
