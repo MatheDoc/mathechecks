@@ -2,8 +2,8 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt"
 import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261227-umbau";
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { initCheckStage } from "./ui/check-stage.js?v=20261228-gruss";
-import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261228-blau";
+import { initCheckStage } from "./ui/check-stage.js?v=20261229-leiste";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261229-leiste";
 
 const TEST_STATE_PREFIX = "test-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

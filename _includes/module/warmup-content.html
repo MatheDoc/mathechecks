@@ -1,7 +1,7 @@
 {% comment %}
 Warm-Up pro Check (Modul-Reiter zwischen Video und Training). Daten: _data/warmup/<gebiet>/<lernbereich>/<NN>-<sammlung>.yml,
 geladen als lernbereiche/<gebiet>/<lb>/warmup-data.json. Titel, Kompetenz und Nummer ergänzt assets/js/modules/warmup.js aus checks.json.
-Ein Check zur Zeit in fester Bühne (ui/check-stage.js), Auswahl über die Check-Liste der Leiste bzw. #check-<Nummer>. Format: _data/warmup/README.md
+Ein Check zur Zeit in fester Bühne (ui/check-stage.js), Auswahl über die Check-Liste im Modulkopf bzw. #check-<Nummer>. Format: _data/warmup/README.md
 {% endcomment %}
 <div class="page-shell w-work">
     <section id="warmup-root" class="warmup-root" data-lernbereich="{{ page.lernbereich | default: '' | escape }}">

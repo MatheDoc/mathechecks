@@ -3,12 +3,12 @@
    Markup: _includes/leiste.html, module/kopf.html, tool-rail.html, calculator.html
    Verhalten: assets/js/rahmen.js, modules/ui/check-liste.js, modules/ui/tool-panel.js, calculator/dock.js
 
-   Eine feste Ordnung: links, wohin es geht (Checks bzw. Wege und Gebiete), Module oben, Hilfen zur Aufgabe rechts,
+   Eine feste Ordnung: links, wohin es geht (Wege und Gebiete), Check und Module oben, Hilfen zur Aufgabe rechts,
    Stufe, Anmelden und Menü oben rechts.
    Genau zwei Umbrüche, an denen etwas den Platz wechselt:
-     ab 1000 px         Checks links (Nummern, ab 1600 px ausgeschrieben; übrige Seiten Symbole, ab 1200 px ausgeschrieben;
-                        einklappbar), Module als Leiste, Werkzeuge rechts, ein offenes Werkzeug neben dem Inhalt
-     500 bis 1000 px    Klasse leiste-oben am <html>: Checks und Module eingeklappt (Module im Menü neben „Check 5“),
+     ab 1000 px         Leiste links (Symbole, ab 1200 px bzw. auf Modulseiten ab 1600 px ausgeschrieben; einklappbar),
+                        Werkzeuge rechts, ein offenes Werkzeug neben dem Inhalt
+     500 bis 1000 px    Klasse leiste-oben am <html>: Leiste eingeklappt,
                         Werkzeuge als Leiste unten, ein offenes Werkzeug kommt von unten
      unter 500 px       dazu Klasse kompakt: Werkzeuge im Menü „⋮“, der Rechner füllt die Fläche
    Sehr niedrige Fenster (unter 520 px, Handy quer) sind immer kompakt; ein offenes Werkzeug steht dort ab 500 px neben
@@ -26,6 +26,7 @@
 }
 
 html.leiste-oben {
+    --schleier: rgba(0, 0, 0, .4);
     --seitenrand: 12px;
 }
 
@@ -102,8 +103,9 @@ body[data-module-key="uebersicht"] .mod-content {
     gap: 10px;
     width: 292px;
     min-height: 0;
-    padding: 14px 12px;
+    padding: 8px 12px 14px;
     box-sizing: border-box;
+    border-right: 1px solid var(--border);
     background: var(--leiste);
     color: var(--leiste-text);
 }
@@ -113,7 +115,7 @@ body[data-module-key="uebersicht"] .mod-content {
     outline-offset: -2px;
 }
 
-/* Oben links überall: Knopf zum Ein- und Ausklappen, daneben der Name als Link zur Startseite */
+/* Knopf und Name: in jeder Breite und jedem Zustand an derselben Stelle (Knopf Mitte 34 | 30 px); der Name steht nur aufgeklappt da */
 .leiste__kopf {
     display: flex;
     align-items: center;
@@ -130,11 +132,12 @@ body[data-module-key="uebersicht"] .mod-content {
     border: 0;
     border-radius: var(--knopf-radius);
     background: none;
-    color: var(--leiste-akzent);
+    color: var(--leiste-dim);
     cursor: pointer;
 }
 
 .leiste__knopf svg {
+    flex: none;
     width: 24px;
     height: 24px;
     fill: none;
@@ -160,6 +163,10 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
     }
 }
 
+html:not(.leiste-breit, .leiste-auf) .marke {
+    display: none;
+}
+
 .marke {
     display: flex;
     align-items: center;
@@ -172,6 +179,17 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
     letter-spacing: -.02em;
     text-decoration: none;
 }
+
+/* Logo (leiste.html, #mc-logo); Größe über width */
+.logo {
+    flex: none;
+    width: 30px;
+    aspect-ratio: 432 / 416;
+}
+
+.logo__m { fill: var(--logo-m); }
+.logo__c { fill: var(--logo-c); }
+.logo__innen { fill: var(--logo-innen); }
 
 .weg {
     display: flex;
@@ -281,28 +299,6 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
     padding-left: 44px;
 }
 
-.check-wahl {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 8px;
-    align-items: center;
-    min-height: 44px;
-    padding: 3px 10px;
-    border-radius: var(--knopf-radius);
-    box-sizing: border-box;
-    color: inherit;
-    font-size: .9rem;
-    line-height: 1.3;
-    text-decoration: none;
-}
-
-.check-wahl b {
-    color: var(--leiste-dim);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-}
-
 .leiste__fuss {
     display: flex;
     align-items: center;
@@ -322,8 +318,7 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
 
     .leiste__knopf:hover,
     .leiste .mehr__knopf:hover,
-    .weg:hover,
-    .check-wahl:hover {
+    .weg:hover {
         background: var(--leiste-hoch);
     }
 }
@@ -336,22 +331,14 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
     background: var(--leiste-hoch);
 }
 
-.weg[aria-current],
-.check-wahl[aria-current] {
+.weg[aria-current] {
     background: var(--leiste-wahl);
     color: var(--leiste-wahl-text);
     font-weight: 600;
 }
 
-.weg[aria-current] i,
-.check-wahl[aria-current] b {
+.weg[aria-current] i {
     color: inherit;
-}
-
-.check-wahl[aria-disabled] {
-    background: none;
-    opacity: .45;
-    cursor: not-allowed;
 }
 
 /* Menüs klappen aus der Leiste heraus über den Inhalt */
@@ -386,6 +373,13 @@ html.kompakt .mehr__menue {
     display: none;
 }
 
+/* Kompakt trennt schon die Linie unter den Werkzeugen, sonst steht die Gruppe allein */
+.mehr__werkzeuge + .menu__gruppe {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
 html.kompakt .mehr__werkzeuge {
     display: block;
     margin-bottom: 3px;
@@ -400,13 +394,13 @@ html.kompakt .mehr__werkzeuge {
     }
 }
 
-/* Eingeklappt nur Nummern bzw. Symbole, überall gleich breit. Knopf, Nummern und Symbole stehen dabei in beiden
+/* Eingeklappt nur Symbole, überall gleich breit. Knopf und Symbole stehen dabei in beiden
    Zuständen an derselben Stelle (Mitte 34 px): Abstände, Höhen und Schriftgrößen hier nicht ändern. */
 html.leiste-schmal .leiste {
     width: 68px;
 }
 
-html.leiste-schmal :is(.check-wahl, .weg) span {
+html.leiste-schmal .weg span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -414,8 +408,8 @@ html.leiste-schmal :is(.check-wahl, .weg) span {
     clip-path: inset(50%);
 }
 
-/* Zur Startseite geht es dann über die Wege bzw. im Modul über das Menü „…“, zu den Gebieten über „Lernbereiche“ */
-html.leiste-schmal :is(.marke, .gebiete) {
+/* Zu den Gebieten geht es dann über „Lernbereiche“ */
+html.leiste-schmal .gebiete {
     display: none;
 }
 
@@ -429,8 +423,8 @@ html.leiste-schmal .leiste__inhalt {
     max-width: 300px;
     padding: 8px 13px;
     border-radius: var(--knopf-radius);
-    background: var(--leiste);
-    color: var(--leiste-text);
+    background: var(--dropdown-bg);
+    color: var(--text);
     font-size: .9rem;
     line-height: 1.3;
     box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
@@ -443,30 +437,41 @@ html.leiste-schmal .leiste__inhalt {
     visibility: visible;
 }
 
-/* Oben: links Knopf und Name, rechts Stufe bzw. Anmelden und Menü; der Inhalt kommt von links */
+/* Oben: links Knopf und Name, rechts Stufe bzw. Anmelden und Menü; der Inhalt kommt von links.
+   Die Zeile hat die Farbe der Seite. Aufgeklappt sieht die Navigation aus wie breit: eine Fläche in voller Höhe, ihr oberes
+   Stück hinter Knopf und Name ist ::before, den Rest der Zeile verdunkelt ::after wie der Schleier die Seite. */
 html.leiste-oben .leiste {
     position: relative;
     flex-direction: row;
     align-items: center;
-    gap: 6px;
+    gap: 2px;
     width: auto;
-    padding: 6px max(8px, env(safe-area-inset-right)) 6px max(6px, env(safe-area-inset-left));
+    border-right: 0;
+    background: var(--bg);
+    padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
 }
 
 html.leiste-oben .leiste__kopf {
+    position: relative;
+    z-index: 2;
     margin-right: auto;
 }
 
-html.leiste-auf .leiste__knopf {
-    background: var(--leiste-hoch);
+html.leiste-oben .leiste::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+}
+
+html.leiste-auf .leiste::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--schleier);
 }
 
 /* Kleine Handys */
 @media (max-width: 389.98px) {
-    html.leiste-oben .leiste {
-        gap: 2px;
-    }
-
     html.leiste-oben .marke {
         padding-right: 0;
         font-size: 1rem;
@@ -477,32 +482,33 @@ html.leiste-auf .leiste__knopf {
     }
 }
 
-/* Sehr kleine Handys, Modulseite ohne Konto: „Anmelden“ und Menü gehen vor; die Startseite steht im Menü */
-@media (max-width: 349.98px) {
-    html.leiste-oben.gast .leiste:not(.leiste--wege) .marke {
-        display: none;
-    }
-}
-
+html.leiste-oben .leiste::before,
 html.leiste-oben .leiste__inhalt {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: min(330px, 88vw);
-    height: calc(100dvh - 100%);
-    padding: 4px 12px max(16px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    z-index: 1;
+    width: min(292px, 88vw);
+    border-right: 1px solid var(--border);
     box-sizing: border-box;
     background: var(--leiste);
     translate: -100%;
     visibility: hidden;
 }
 
+html.leiste-oben .leiste__inhalt {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    height: calc(100dvh - 100%);
+    padding: 2px 12px max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+html.leiste-oben.leiste-auf .leiste::before,
 html.leiste-oben.leiste-auf .leiste__inhalt {
     translate: 0;
     visibility: visible;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    html.leiste-oben .leiste::before,
     html.leiste-oben .leiste__inhalt {
         transition: translate 180ms ease, visibility 180ms;
     }
@@ -517,7 +523,7 @@ html.leiste-auf .leiste-schleier {
     position: fixed;
     inset: 0;
     z-index: 69;
-    background: rgba(0, 0, 0, .4);
+    background: var(--schleier);
 }
 
 /* ─── Modulkopf ───────────────────────────────────────────── */
@@ -527,28 +533,26 @@ html.leiste-auf .leiste-schleier {
     grid-area: kopf;
     flex: none;
     min-width: 0;
-    container: kopf / inline-size;
+    /* Die offenen Listen liegen über Karte und Werkzeugen; .kopf-rechts bleibt darüber (68) */
+    position: relative;
+    z-index: 67;
 }
 
+/* Zweite Zeile. Ab 1000 px liegt die erste (.kopf-rechts, links die Leiste) über dem oberen Innenabstand. */
 .modulkopf {
-    display: grid;
-    grid-template: minmax(44px, auto) auto / minmax(0, 1fr);
-    gap: 4px 16px;
-    padding: 8px var(--seitenrand) 12px;
+    padding: 60px var(--seitenrand) 12px;
+}
+
+html.leiste-oben .modulkopf {
+    padding-block: 0 8px;
 }
 
 .modulkopf__text {
     position: relative;
     display: flex;
     align-items: center;
-    align-self: center;
     min-width: 0;
-    /* Platz für .kopf-rechts: Vollbild, Stufe, Menü */
-    padding-right: 152px;
-}
-
-html.gast .modulkopf__text {
-    padding-right: 220px;
+    min-height: 44px;
 }
 
 /* Oben rechts auf allen Seiten: Vollbild (nur Module), Stufe, Anmelden, Menü */
@@ -557,7 +561,7 @@ html.gast .modulkopf__text {
     position: absolute;
     top: 8px;
     right: var(--seitenrand);
-    z-index: 67;
+    z-index: 68;
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -574,7 +578,7 @@ html:not(.leiste-oben) .kopf-seite ~ .mitte {
     --page-pad-top: 0px;
 }
 
-html.leiste-oben :is(.kopf-rechts, .kopf-seite) {
+html.leiste-oben .kopf-seite {
     display: none;
 }
 
@@ -598,13 +602,11 @@ html:not(.gast) .anmelden {
 .leiste .anmelden {
     margin: 0;
     padding-inline: 14px;
-    border-color: var(--leiste-rand);
-    background: none;
-    color: inherit;
 }
 
 .modulkopf__pfad {
     flex: 0 1 auto;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -640,53 +642,203 @@ html:not(.gast) .anmelden {
     font-size: .75rem;
 }
 
-.modulkopf__check {
+/* Auswahl neben dem Lernbereich: Check („Check 5“ mit Namen) und Modul */
+.kopfmenue {
+    position: relative;
     flex: none;
-    padding-left: 10px;
-    border-left: 1px solid var(--field-border);
+    margin-left: 10px;
+}
+
+.checkmenue {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.kopfmenue__knopf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--knopf-radius);
+    box-sizing: border-box;
+    background: var(--panel-solid);
     color: var(--text);
+    font-size: .88rem;
     font-weight: 600;
-    line-height: 1.2;
+    white-space: nowrap;
+    list-style: none;
+    cursor: pointer;
+}
+
+.kopfmenue__knopf::-webkit-details-marker {
+    display: none;
+}
+
+.kopfmenue__knopf:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.kopfmenue__knopf i {
+    color: var(--accent);
+}
+
+.kopfmenue__knopf .kopfmenue__pfeil {
+    font-size: .7rem;
+}
+
+.kopfmenue[open] > .kopfmenue__knopf {
+    border-color: var(--accent);
+}
+
+.checkmenue__name {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 400;
+    text-overflow: ellipsis;
+}
+
+html.leiste-oben .checkmenue {
+    flex: none;
+}
+
+html.leiste-oben .checkmenue__name {
+    display: none;
+}
+
+.checkmenue__liste {
+    left: 0;
+    width: min(340px, 100vw - 24px);
+    max-height: calc(100dvh - 128px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.check-liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.check-wahl {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    padding: 3px 10px;
+    border-radius: var(--knopf-radius);
+    box-sizing: border-box;
+    color: var(--text);
+    font-size: .9rem;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.check-wahl b {
+    color: var(--text-dim);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.check-wahl:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+@media (hover: hover) {
+    .check-wahl:hover {
+        background: var(--menu-hover);
+    }
+
+    .kopfmenue__knopf:hover {
+        background: var(--grund-hover);
+    }
+}
+
+.check-wahl[aria-current] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.check-wahl[aria-current] b {
+    color: inherit;
+}
+
+.check-wahl[aria-disabled] {
+    background: none;
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.modulmenue {
+    margin-left: 6px;
+}
+
+html.kompakt .modulmenue__name {
+    display: none;
+}
+
+html.leiste-oben .kopf {
+    z-index: 20;
 }
 
 .modulwahl {
-    grid-column: 1 / -1;
-    justify-self: start;
-    display: flex;
-    box-sizing: border-box;
-    max-width: 100%;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    display: grid;
     gap: 2px;
-    padding: 4px;
+    width: 216px;
+    max-height: calc(100dvh - 128px);
+    padding: 6px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
+    box-sizing: border-box;
     background: var(--panel-solid);
+    box-shadow: var(--dropdown-shadow);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .modulwahl__modul {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-width: 44px;
+    gap: 10px;
     min-height: 44px;
-    padding: 0 12px;
+    padding: 0 10px;
     border-radius: var(--knopf-radius);
     box-sizing: border-box;
     color: var(--text);
-    font-size: .88rem;
+    font-size: .92rem;
     text-decoration: none;
     white-space: nowrap;
+}
+
+.modulwahl__modul i {
+    width: 26px;
+    text-align: center;
 }
 
 .modulwahl__modul[hidden] {
     display: none;
 }
 
+.modulwahl__modul:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
 /* Arbeitsblatt und Skript sind keine Übungsschritte */
 .modulwahl__strich {
-    flex: none;
-    width: 1px;
-    margin: 8px 5px;
+    height: 1px;
+    margin: 3px 0;
     background: var(--border);
 }
 
@@ -696,13 +848,14 @@ html:not(.gast) .anmelden {
 
 @media (hover: hover) {
     .modulwahl__modul:hover {
-        background: var(--accent-soft);
+        background: var(--menu-hover);
     }
 }
 
+/* wie der gewählte Check */
 .modulwahl__modul[aria-current],
 .modulwahl__modul[aria-current]:hover {
-    background: var(--leiste-hoch);
+    background: var(--accent-soft);
     color: var(--accent);
     font-weight: 600;
 }
@@ -713,133 +866,14 @@ html:not(.gast) .anmelden {
     cursor: not-allowed;
 }
 
-/* Schmal: Titel neben dem Weg zurück, sonst darunter; Module über die ganze Breite */
-html.leiste-oben .modulkopf {
-    grid-template-rows: auto;
-    padding-top: 6px;
-}
-
-html.leiste-oben .modulkopf__text {
-    padding-right: 0;
-}
-
-html.leiste-oben .modulkopf__pfad {
-    min-width: 0;
-    max-width: 100%;
-}
-
-/* Checks ausgeschrieben in schmalem Fenster, kein Platz für alle Namen: nur das aktuelle Modul ausgeschrieben */
-@container kopf (max-width: 779.98px) {
-    html:not(.leiste-oben) .modulwahl__modul:not([aria-current]) span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-    }
-
-    html:not(.leiste-oben) .modulwahl__modul i {
-        font-size: 1.08rem;
-    }
-}
-
-/* Unter 1000 px: Knopf mit dem Symbol des Moduls neben „Check 5“, die Module klappen darunter als Liste auf */
-.modulmenue {
-    display: none;
-    position: relative;
-    flex: none;
-    margin-left: 10px;
-}
-
-html.leiste-oben .modulmenue {
-    display: block;
-}
-
-.modulmenue__knopf {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-width: 60px;
-    min-height: 40px;
-    padding: 0 11px;
-    border: 0;
-    border-radius: var(--knopf-radius);
-    box-sizing: border-box;
-    background: var(--accent-soft);
-    color: var(--accent);
-    list-style: none;
-    cursor: pointer;
-}
-
-.modulmenue__knopf::-webkit-details-marker {
-    display: none;
-}
-
-.modulmenue__knopf:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: -3px;
-}
-
-.modulmenue[open] > .modulmenue__knopf {
-    background: var(--grund-hover);
-}
-
-.modulmenue__pfeil {
-    font-size: .7rem;
-}
-
-/* Die offene Liste liegt über der Karte */
-html.leiste-oben .kopf {
-    position: relative;
-    z-index: 20;
-}
-
-html.leiste-oben .modulkopf {
-    padding-bottom: 8px;
-}
-
-html.leiste-oben .modulwahl {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    display: grid;
-    width: 216px;
-    max-width: none;
-    max-height: calc(100dvh - 128px);
-    padding: 6px;
-    border-radius: 12px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    box-shadow: var(--dropdown-shadow);
-}
-
-html.leiste-oben .modulwahl__modul {
-    justify-content: flex-start;
-    gap: 10px;
-    padding: 0 10px;
-    font-size: .92rem;
-}
-
-html.leiste-oben .modulwahl__modul i {
-    width: 26px;
-    text-align: center;
-}
-
-html.leiste-oben .modulwahl__strich {
-    width: auto;
-    height: 1px;
-    margin: 3px 0;
-}
-
 /* Handy quer: zwei Spalten, damit alle Module ohne Scrollen passen */
 @media (max-height: 519.98px) {
-    html.leiste-oben .modulwahl {
+    .modulwahl {
         grid-template-columns: 1fr 1fr;
         width: 340px;
     }
 
-    html.leiste-oben .modulwahl__strich {
+    .modulwahl__strich {
         display: none;
     }
 }
@@ -922,7 +956,7 @@ html.leiste-oben .modulwahl__strich {
 @media (hover: hover) {
     .tool-rail__btn:hover {
         border-color: var(--accent);
-        background: var(--accent-soft);
+        background: var(--grund-hover);
     }
 }
 
@@ -933,7 +967,7 @@ html.leiste-oben .modulwahl__strich {
 
 .tool-rail__btn:is([aria-pressed="true"], [aria-current], .active) {
     border-color: var(--accent);
-    background: var(--leiste-hoch);
+    background: var(--wahl);
     box-shadow: 0 2px 0 var(--accent);
     color: var(--accent);
 }

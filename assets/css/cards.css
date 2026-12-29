@@ -205,7 +205,7 @@ html:not(.mit-konto) .check-card__rate-badge {
 }
 
 .aufgabenwahl:is(:hover, [open]) > .aufgabenwahl__knopf {
-    background: var(--accent-soft);
+    background: var(--menu-hover);
 }
 
 .aufgabenwahl__knopf:focus-visible {

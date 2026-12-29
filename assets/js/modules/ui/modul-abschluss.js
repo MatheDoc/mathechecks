@@ -234,7 +234,10 @@ export function zeigeModulAbschluss(card, { modul, check, ergebnis = {}, onWiede
   const spalte = el("div", "lern-spalte");
   const titel = el("h2", "modul-abschluss__titel", `${MODULE[modul]?.name || "Modul"} abgeschlossen`);
   titel.tabIndex = -1;
-  spalte.append(titel, ergebnisBlock(modul, ergebnis));
+  const kopf = el("div", "modul-abschluss__kopf");
+  kopf.innerHTML = '<svg class="logo" aria-hidden="true" focusable="false"><use href="#mc-logo"/></svg>'; // Zeichnung: _includes/leiste.html
+  kopf.appendChild(titel);
+  spalte.append(kopf, ergebnisBlock(modul, ergebnis));
 
   const weiter = el("section", "modul-abschluss__weiter");
   weiter.setAttribute("aria-label", "Wie geht es weiter?");

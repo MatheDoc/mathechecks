@@ -8,7 +8,7 @@ module_key: warmup
 published: true
 lernbereich: marktgleichgewicht-vertiefung
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261227-umbau
+page_css: /assets/css/warmup.css?v=20261229-name
 permalink: /lernbereiche/analysis/marktgleichgewicht-vertiefung/warmup.html
 ---
 

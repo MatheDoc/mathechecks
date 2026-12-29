@@ -19,7 +19,7 @@ import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261228-
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261228-achsen";
-import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261228-check";
+import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261229-leiste";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";
 
 const body = document.body;
@@ -757,7 +757,7 @@ schalter?.addEventListener("change", () => {
     body.classList.toggle("ab-ohne-loesungen", !schalter.checked);
 });
 
-// Check-Liste der Leiste: Checks mit Blatt führen zu ihrer Seite (arbeitsblaetter.json: check_id → URL), die übrigen sind
+// Check-Liste im Modulkopf: Checks mit Blatt führen zu ihrer Seite (arbeitsblaetter.json: check_id → URL), die übrigen sind
 // gesperrt. Werkzeugleiste (Tipps, Beispiel, Notizen) auf den Check des Blatts einstellen.
 async function checkListeUndWerkzeuge() {
     markiereCheck(ctx.checkId);

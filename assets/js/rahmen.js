@@ -32,22 +32,23 @@
 
     const zu = () => { if (form() === 'oben' && offen()) klappe(false); };
     document.querySelector('[data-leiste-zu]').addEventListener('click', zu);
+    document.getElementById('leiste').addEventListener('click', (event) => { if (event.target === event.currentTarget) zu(); }); // Schleier über der Kopfzeile
 
     // Gesperrte Einträge führen nirgendwohin; eine Wahl schließt die aufgeklappte Leiste
     document.addEventListener('click', (event) => {
-        const link = event.target.closest('.leiste a, .modulwahl a, .tool-rail a');
+        const link = event.target.closest('.leiste a, .kopfmenue a, .modulwahl a, .tool-rail a');
         if (!link) return;
         if (link.getAttribute('aria-disabled') === 'true') { event.preventDefault(); event.stopPropagation(); }
         else if (link.closest('.leiste__inhalt')) zu();
     }, true);
 
-    // Schmale Leiste: Name neben der Nummer bzw. dem Symbol (Maus und Tastatur)
+    // Schmale Leiste: Name neben dem Symbol (Maus und Tastatur)
     const tipp = document.createElement('div');
     tipp.className = 'leiste-tipp';
     tipp.setAttribute('aria-hidden', 'true');
     document.body.appendChild(tipp);
     const zeigeTipp = (event) => {
-        const wahl = event.target.closest?.('.check-wahl, .weg');
+        const wahl = event.target.closest?.('.weg');
         const an = Boolean(wahl) && form() === 'schmal';
         tipp.classList.toggle('ist-an', an);
         if (!an) return;
@@ -67,12 +68,14 @@
         menue.addEventListener('toggle', () => {
             if (!menue.open) return;
             menues.forEach((anderes) => { if (anderes !== menue) anderes.open = false; });
-            // Modulwahl: beginnt unter ihrem Knopf, ragt aber nie rechts aus dem Fenster
-            const liste = menue.querySelector('.modulwahl');
+            // Check- und Modulwahl: beginnen unter ihrem Knopf, ragen aber nie rechts aus dem Fenster
+            const liste = menue.querySelector('.checkmenue__liste, .modulwahl');
+            const gewaehlt = liste?.querySelector('[aria-current]');
+            if (gewaehlt) liste.scrollTop = gewaehlt.offsetTop - (liste.clientHeight - gewaehlt.offsetHeight) / 2;
             if (liste) liste.style.left = `${Math.min(0, html.clientWidth - 12 - liste.offsetWidth - menue.getBoundingClientRect().left)}px`;
         });
         menue.addEventListener('click', (event) => {
-            if (event.target.closest('.menu__item, .tool-rail__btn, .modulwahl a')) window.setTimeout(() => { menue.open = false; }, 0);
+            if (event.target.closest('.menu__item, .tool-rail__btn, .kopfmenue a:not([aria-disabled="true"])')) window.setTimeout(() => { menue.open = false; }, 0);
         });
     });
     document.addEventListener('click', (event) => {

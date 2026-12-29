@@ -5,9 +5,9 @@
 @import "../../../aufgaben/runtime/aufgabe.css?v=20261228-zwei";
 @import "../../../aufgaben/runtime/feld.css?v=20261227-umbau";
 @import "../../../aufgaben/runtime/baum.css?v=20261227-umbau";
-@import "./modul-abschluss.css?v=20261228-zwei";
+@import "./modul-abschluss.css?v=20261229-leiste";
 @import "./knopf.css?v=20261228-blau";
-@import "./cards.css?v=20261229-fuss";
+@import "./cards.css?v=20261229-name";
 @import "./seite.css?v=20261228-bilder";
 @import "./test.css?v=20261227-umbau";
 @import "./recall.css?v=20261227-umbau";
@@ -43,24 +43,15 @@
   --accent-dark: #767cd3;
   --on-accent: #151636;
   --accent-soft: #292b53;
-  --teal: #3dd6c8;
-  --teal-soft: rgba(61, 214, 200, 0.12);
   --amber: #eebf5a;
-  --amber-soft: rgba(238, 191, 90, 0.12);
   --rose: #ff938c;
   --rose-soft: rgba(255, 147, 140, 0.12);
   --blue: #4c9aff;
   --blue-soft: rgba(76, 154, 255, 0.12);
-  --lavender: #a78bfa;
-  --lavender-soft: rgba(167, 139, 250, 0.12);
   --green: #74d28f;
-  --green-soft: rgba(116, 210, 143, 0.12);
   --pink: #f472b6;
   --pink-soft: rgba(244, 114, 182, 0.10);
   --r: 16px;
-  --r-lg: 24px;
-  --radius: var(--r);
-  --card: var(--surface);
   --panel-solid: #1a1b24;
   --card-surface-1: #1a1b24;
   --card-surface-2: #181921;
@@ -78,24 +69,29 @@
   --dropdown-bg: #20222d;
   --dropdown-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   /* Menüs (Leiste, Rechner, Karten): Überfahren hellgrau, aktive Option etwas kräftiger */
-  --menu-hover: var(--accent-soft);
+  --menu-hover: var(--surface-hi);
   --menu-active: rgba(255, 255, 255, 0.11);
   --menu-text: var(--text-body);
   --menu-text-strong: var(--text);
   /* Inhaltsbreiten: Lesen/Abfragen (eine Spalte) und Arbeiten (mehrspaltig, Widgets) */
   --w-read: 720px;
   --w-work: 1280px;
-  /* Leiste links bzw. oben (rahmen.css); hell blasses Indigo, dunkel dunkles */
-  --leiste: #18193c;
-  --leiste-hoch: #34376f;
-  /* Knopf ohne Rahmen direkt auf dem Seitengrund, beim Überfahren und offen (.mehr__knopf) */
-  --grund-hover: #292b53;
-  --leiste-text: #f0f3ff;
-  --leiste-dim: #b5bae5;
-  --leiste-akzent: #bac2ff;
-  --leiste-wahl: #ffffff;
-  --leiste-wahl-text: #272663;
-  --leiste-rand: rgba(255, 255, 255, .28);
+  /* Überfahren auf dem Seitengrund und in der Leiste: neutral */
+  --grund-hover: #272933;
+  /* Gewähltes Modul und geöffnetes Werkzeug: kräftiger als --accent-soft */
+  --wahl: #34376f;
+  /* Leiste links (rahmen.css): neutral, kaum vom Seitengrund abgesetzt */
+  --leiste: var(--bg-subtle);
+  --leiste-hoch: var(--grund-hover);
+  --leiste-text: var(--text);
+  --leiste-dim: var(--text-dim);
+  --leiste-akzent: var(--accent);
+  --leiste-wahl: #30323f;
+  --leiste-wahl-text: var(--accent);
+  /* Logo (leiste.html): M vorn, C oben, Innenflächen */
+  --logo-m: #abb3ff;
+  --logo-c: #e4e7ff;
+  --logo-innen: #5a60b8;
   --page-pad-inline: clamp(16px, 2.2vw, 28px);
   --page-pad-top: 12px;
   --scrollbar-thumb: rgba(255, 255, 255, 0.14);
@@ -104,7 +100,7 @@
 
 /* ─────────────────────── Light-Mode Tokens ──────────────────── */
 html.light {
-  --bg: #eff0f6;
+  --bg: #f5f6fa;
   --bg-subtle: #e7e9f2;
   --surface: rgba(26, 27, 51, 0.03);
   --surface-hi: rgba(26, 27, 51, 0.065);
@@ -116,21 +112,15 @@ html.light {
   --accent: #4b43c1;
   --accent-dark: #31288d;
   --on-accent: #ffffff;
-  /* Nur zwei helle Blautöne: --accent-soft (Leiste und Hervorhebung auf Weiß), --grund-hover (eine Stufe kräftiger,
-     beim Überfahren auf dem Seitengrund und in der Leiste). Keine weiteren Mischungen anlegen. */
+  /* Nur zwei helle Blautöne, beide für Gewähltes und Hervorgehobenes: --accent-soft und eine Stufe kräftiger --wahl.
+     Leiste und Überfahren sind grau (--leiste, --grund-hover, --menu-hover). Keine weiteren Mischungen anlegen. */
   --accent-soft: #e0e5ff;
-  --teal: #00b894;
-  --teal-soft: rgba(0, 184, 148, 0.10);
   --amber: #875a00;
-  --amber-soft: rgba(135, 90, 0, 0.1);
   --rose: #c0272d;
   --rose-soft: rgba(192, 39, 45, 0.08);
   --blue: #3a7bd5;
   --blue-soft: rgba(58, 123, 213, 0.10);
-  --lavender: #8b6fde;
-  --lavender-soft: rgba(139, 111, 222, 0.10);
   --green: #1b7a37;
-  --green-soft: rgba(27, 122, 55, 0.09);
   --pink: #d94d93;
   --pink-soft: rgba(217, 77, 147, 0.08);
   --panel-solid: #ffffff;
@@ -141,19 +131,17 @@ html.light {
   --field-placeholder: color-mix(in srgb, var(--text-muted) 78%, var(--text) 22%);
   --dropdown-bg: #ffffff;
   --dropdown-shadow: 0 8px 24px rgba(20, 24, 48, 0.08);
-  --menu-hover: var(--accent-soft);
+  --menu-hover: var(--surface-hi);
   --menu-active: rgba(0, 0, 0, 0.09);
   /* Menüschrift etwas heller als Fließtext; Überfahren/aktiv dunkler */
   --menu-text: #4a4a54;
   --menu-text-strong: var(--text-body);
-  --leiste: var(--accent-soft);
-  --leiste-hoch: var(--grund-hover);
-  --leiste-text: #1a1b33;
-  --leiste-dim: #50536f;
-  --leiste-akzent: #4b43c1;
-  --leiste-wahl-text: #4b43c1;
-  --leiste-rand: rgba(75, 67, 193, .4);
-  --grund-hover: #ced6fa;
+  --leiste-wahl: #ffffff;
+  --grund-hover: #cfd3e2;
+  --wahl: #ced6fa;
+  --logo-m: #4b43c1;
+  --logo-c: #8e8ae8;
+  --logo-innen: #2b2380;
   --scrollbar-thumb: #b8c3d3;
   --scrollbar-track: #e7edf4;
 }

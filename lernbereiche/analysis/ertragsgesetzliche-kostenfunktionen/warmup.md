@@ -8,7 +8,7 @@ module_key: warmup
 published: true
 lernbereich: ertragsgesetzliche-kostenfunktionen
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261227-umbau
+page_css: /assets/css/warmup.css?v=20261229-name
 permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/warmup.html
 ---
 

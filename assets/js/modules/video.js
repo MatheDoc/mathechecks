@@ -3,7 +3,7 @@
 // Zunächst nur das eigene Vorschaubild; erst der Klick lädt den YouTube-Player (youtube-nocookie) und startet ihn.
 // Es läuft höchstens ein Video: Startet ein anderes oder verschwindet es aus dem Bild, pausiert es.
 // Kein Fortschritt, keine XP. Einbindung und Datenschutz: videos/README.md
-import { initCheckStage } from "./ui/check-stage.js?v=20261228-gruss";
+import { initCheckStage } from "./ui/check-stage.js?v=20261229-leiste";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -109,7 +109,7 @@ function renderCard(entry, { vorschauBase }) {
   ende.hidden = true;
   const replay = el("button", "knopf", `${REPLAY_ICON} Nochmal`);
   replay.type = "button";
-  // Nächster Schritt: das Warm-Up, wo es keins gibt, das Training (die Check-Liste der Leiste weiß, was fehlt)
+  // Nächster Schritt: das Warm-Up, wo es keins gibt, das Training (die Check-Liste im Modulkopf weiß, was fehlt)
   const ohneWarmup = document.querySelector(`.check-wahl[data-check-id="${CSS.escape(entry.check_id)}"]`)?.dataset.ohne?.includes("warmup");
   const weiter = el("a", "knopf knopf--haupt", `Weiter zum ${ohneWarmup ? "Training" : "Warm-Up"} <span aria-hidden="true">→</span>`);
   weiter.href = `${ohneWarmup ? "training" : "warmup"}.html#check-${entry.nummer}`;

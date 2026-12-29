@@ -305,7 +305,7 @@
 @media (hover: hover) {
     .cw-verdeckt:not(.is-offen):hover {
         border-color: var(--accent);
-        background: var(--accent-soft);
+        background: var(--menu-hover);
     }
 }
 

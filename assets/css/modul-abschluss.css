@@ -19,8 +19,19 @@
     overflow-y: auto;
 }
 
+.modul-abschluss__kopf {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.modul-abschluss__kopf .logo {
+    width: 40px;
+}
+
 .modul-abschluss__titel {
-    margin: 24px 0 0;
+    margin: 0;
     font-size: 1.3rem;
     font-weight: var(--schrift-titel);
     line-height: 1.3;

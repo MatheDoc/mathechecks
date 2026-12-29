@@ -1,59 +1,76 @@
 {% comment %}
-Kopf der Modulseiten: Weg zurück zur Übersicht und „Check 5“, rechts Vollbild, Stufe und Menü, darunter immer
-die Modulleiste: sechs Lernmodule, durch Striche getrennt Arbeitsblatt (nur in Lernbereichen mit Blättern) und Skript.
-Der Name des Checks steht in der Leiste, hier nur als unsichtbare Überschrift für Vorleseprogramme.
-Titel, Nummer und Ziele folgen dem gewählten Check
+Zweite Zeile der Modulseiten, in jeder Breite gleich: Weg zurück zur Übersicht, Auswahl des Checks („Check 5“) und des Moduls,
+beide klappen als Liste auf. Ab 1000 px steht der Name des Checks dabei, auf dem Handy vom Modul nur das Symbol.
+Module: sechs Lernmodule, durch Striche getrennt Arbeitsblatt (nur in Lernbereichen mit Blättern) und Skript.
+Nummer, Name und Ziele folgen dem gewählten Check
 (assets/js/modules/ui/check-liste.js); das Skript unten setzt sie schon beim Laden aus der Adresse.
-Der Kopf steht fest über Inhalt und Werkzeugen. Unter 1000 px (leiste-oben) setzt mcKopf die Modulleiste in das Aufklappmenü
-neben „Check 5“ (Knopf mit dem Symbol des Moduls); auf dem Handy und in sehr niedrigen Fenstern (kompakt) zieht der Kopf
-in den Scrollbereich (.mitte) um, damit er beim Scrollen Platz macht. Vollbild, Stufe und Menü (.leiste__fuss aus leiste.html)
-stehen breit hier und schmal in der Leiste oben, also immer oben rechts.
+Der Kopf steht fest über Inhalt und Werkzeugen; auf dem Handy und in sehr niedrigen Fenstern (kompakt) zieht er in den
+Scrollbereich (.mitte) um, damit er beim Scrollen Platz macht. In der ersten Zeile stehen links Knopf und „MatheChecks“,
+rechts Vollbild, Stufe und Menü (leiste.html; ab 1000 px liegen sie rechts in .kopf-rechts).
 {% endcomment %}
 {% assign kopf_lb = site.data.lernbereiche | where: "slug", page.lernbereich | first %}
 {% assign kopf_mt = site.data.moduletypen | where: "key", page.module_key | first %}
 {% assign kopf_base = '/lernbereiche/' | append: kopf_lb.gebiet | append: '/' | append: kopf_lb.slug | append: '/' %}
+{% assign kopf_checks = site.data.checks | where: "Lernbereich", page.lernbereich | sort: "Nummer" %}
+{% assign kopf_warmups = site.data.warmup[page.gebiet][page.lernbereich] %}
 <div class="kopf">
 <header class="modulkopf">
     <div class="modulkopf__text">
-        <p class="modulkopf__pfad"><a href="{{ kopf_base | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>{{ kopf_lb.name }}</span></a><span class="modulkopf__check" id="modulCheck">{{ kopf_mt.name }}</span></p>
-        <details class="modulmenue" data-menue>
-            <summary class="modulmenue__knopf" aria-label="Modul wechseln, jetzt {{ kopf_mt.name }}" title="Modul wechseln"><i class="fa-solid {{ kopf_mt.fa_icon }}" aria-hidden="true"></i><i class="modulmenue__pfeil fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <p class="modulkopf__pfad"><a href="{{ kopf_base | relative_url }}" title="{{ kopf_lb.name }}: Übersicht"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>{{ kopf_lb.name }}</span></a></p>
+        <details class="kopfmenue checkmenue" data-menue>
+            <summary class="kopfmenue__knopf" title="Check wechseln"><span id="modulCheck">Checks</span><span class="checkmenue__name" id="modulCheckName"></span><i class="kopfmenue__pfeil fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <nav class="menu checkmenue__liste" aria-label="Checks">
+                <ol class="check-liste" id="check-liste">
+                    {% for c in kopf_checks %}
+                    {% assign ohne = "" %}
+                    {% unless c.video and c.video != "" %}{% assign ohne = ohne | append: "video " %}{% endunless %}
+                    {% assign wanfang = c.Nummer | prepend: '00' | slice: -2, 2 | append: '-' %}{% assign mit_warmup = false %}
+                    {% for w in kopf_warmups %}{% assign wkey = w[0] | slice: 0, 3 %}{% if wkey == wanfang %}{% assign mit_warmup = true %}{% endif %}{% endfor %}
+                    {% unless mit_warmup %}{% assign ohne = ohne | append: "warmup " %}{% endunless %}
+                    <li><a class="check-wahl" href="#check-{{ c.Nummer }}" data-check-id="{{ c.check_id }}" data-nummer="{{ c.Nummer }}" data-ohne="{{ ohne | strip }}"><b>{{ c.Nummer }}</b><span>{{ c.Schlagwort }}</span></a></li>
+                    {% endfor %}
+                </ol>
+            </nav>
+        </details>
+        <details class="kopfmenue modulmenue" data-menue>
+            <summary class="kopfmenue__knopf" aria-label="Modul wechseln, jetzt {{ kopf_mt.name }}" title="Modul wechseln"><i class="fa-solid {{ kopf_mt.fa_icon }}" aria-hidden="true"></i><span class="modulmenue__name">{{ kopf_mt.name }}</span><i class="kopfmenue__pfeil fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <nav class="modulwahl" aria-label="Module">
+                {% for mt in site.data.moduletypen %}
+                {% if mt.key == 'arbeitsblatt' or mt.key == 'skript' %}<span class="modulwahl__strich" aria-hidden="true"></span>{% endif %}
+                {% if mt.key == 'arbeitsblatt' %}<a class="modulwahl__modul modulwahl__modul--ab" href="{% if page.module_key == mt.key %}{{ page.url | relative_url }}{% else %}{{ kopf_base | relative_url }}{% endif %}" data-ab-ziel="{{ '/arbeitsblaetter.json' | relative_url }}" title="Arbeitsblatt zum Check"{% if page.module_key == mt.key %} aria-current="page"{% else %} hidden{% endif %}>{% else %}<a class="modulwahl__modul" href="{{ kopf_base | append: mt.key | append: '.html' | relative_url }}" data-modul="{{ mt.key }}" title="{{ mt.name }}"{% if mt.key == page.module_key %} aria-current="page"{% endif %}>{% endif %}<i class="fa-solid {{ mt.fa_icon }}" aria-hidden="true"></i><span>{{ mt.name }}</span></a>
+                {% endfor %}
+            </nav>
         </details>
         {% if page.module_key == 'arbeitsblatt' %}<p class="visually-hidden" id="modulTitel">{{ page.title }}</p>{% elsif page.module_key != 'skript' %}<h1 class="visually-hidden" id="modulTitel">{{ kopf_lb.name }}: {{ kopf_mt.name }}</h1>{% endif %}
     </div>
-    <nav class="modulwahl" aria-label="Module">
-        {% for mt in site.data.moduletypen %}
-        {% if mt.key == 'arbeitsblatt' or mt.key == 'skript' %}<span class="modulwahl__strich" aria-hidden="true"></span>{% endif %}
-        {% if mt.key == 'arbeitsblatt' %}<a class="modulwahl__modul modulwahl__modul--ab" href="{% if page.module_key == mt.key %}{{ page.url | relative_url }}{% else %}{{ kopf_base | relative_url }}{% endif %}" data-ab-ziel="{{ '/arbeitsblaetter.json' | relative_url }}" title="Arbeitsblatt zum Check"{% if page.module_key == mt.key %} aria-current="page"{% else %} hidden{% endif %}>{% else %}<a class="modulwahl__modul" href="{{ kopf_base | append: mt.key | append: '.html' | relative_url }}" data-modul="{{ mt.key }}" title="{{ mt.name }}"{% if mt.key == page.module_key %} aria-current="page"{% endif %}>{% endif %}<i class="fa-solid {{ mt.fa_icon }}" aria-hidden="true"></i><span>{{ mt.name }}</span></a>
-        {% endfor %}
-    </nav>
 </header>
 </div>
 <div class="kopf-rechts">
 </div>
 <script>
     (function () {
-        var kopf = document.querySelector('.kopf'), module = kopf.querySelector('.modulwahl');
+        var kopf = document.querySelector('.kopf');
         window.mcKopf = function () {
             var mitte = document.querySelector('.mitte');
             if (window.mcLeiste.kompakt()) mitte.prepend(kopf); else mitte.before(kopf);
-            kopf.querySelector(window.mcLeiste.form() === 'oben' ? '.modulmenue' : '.modulkopf').append(module);
             window.mcLeiste.fuss();
         };
         window.addEventListener('leiste:form', window.mcKopf);
     })();
-    // Arbeitsblatt aus dem letzten Besuch bekannt: gleich zeigen, damit die Modulleiste nicht springt (check-liste.js)
+    // Arbeitsblatt aus dem letzten Besuch bekannt: gleich zeigen, damit die Modulliste nicht springt (check-liste.js)
     try {
         var blaetter = JSON.parse(localStorage.getItem('mathechecks-arbeitsblaetter') || '{}');
         if (Array.from(document.querySelectorAll('.check-wahl')).some(function (w) { return blaetter[w.dataset.checkId]; })) document.querySelector('[data-ab-ziel]').hidden = false;
     } catch (e) { /* dann erscheint es nach dem Laden */ }
     (function () {
         var nr = (location.hash.match(/^#check-(\d+)$/) || [])[1], id = (location.hash.match(/^#(?:test|recall|fy)-check-(.+)$/) || [])[1];
+        id = id || new URLSearchParams(location.search).get('check_id');
         var wahl = document.querySelector(nr ? '.check-wahl[data-nummer="' + nr + '"]' : id ? '.check-wahl[data-check-id="' + id.replace(/[^\w-]/g, '') + '"]' : null);
         var titel = document.getElementById('modulTitel');
         if (!wahl || !titel) return;
         wahl.setAttribute('aria-current', 'true');
         titel.textContent = wahl.querySelector('span').textContent;
         document.getElementById('modulCheck').textContent = 'Check ' + wahl.dataset.nummer;
+        document.getElementById('modulCheckName').textContent = wahl.querySelector('span').textContent;
     })();
 </script>

@@ -1,4 +1,4 @@
-// Liste der Checks in der Leiste (_includes/leiste.html) und Kopf der Modulseite (_includes/module/kopf.html).
+// Auswahl des Checks im Kopf der Modulseite (_includes/module/kopf.html).
 // Die Liste ist statisch (Liquid). Hier bekommt sie die Ziele des Moduls, und der gewählte Check wird überall
 // gleichzeitig gesetzt: in der Liste, als Überschrift und in den Links zu den anderen Modulen.
 
@@ -18,15 +18,7 @@ function sperre(link, grund) {
   }
 }
 
-function zeigeInListe(wahl) {
-  const kasten = document.getElementById("leisteInhalt");
-  if (!kasten || !wahl) return;
-  const k = kasten.getBoundingClientRect();
-  const w = wahl.getBoundingClientRect();
-  if (w.top < k.top || w.bottom > k.bottom) kasten.scrollTop += w.top - k.top - (k.height - w.height) / 2;
-}
-
-// Arbeitsblatt in der Modulleiste: nur in Lernbereichen mit Blättern, gesperrt bei Checks ohne Blatt.
+// Arbeitsblatt in der Modulliste: nur in Lernbereichen mit Blättern, gesperrt bei Checks ohne Blatt.
 let blaetter = null;
 async function setzeArbeitsblatt(checkId) {
   const link = document.querySelector("[data-ab-ziel]");
@@ -46,11 +38,13 @@ export function markiereCheck(checkId) {
     if (link === wahl) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });
-  zeigeInListe(wahl);
 
   const { nummer } = wahl.dataset;
-  const titel = document.getElementById("modulTitel");
-  if (titel) titel.textContent = wahl.querySelector("span").textContent;
+  const name = wahl.querySelector("span").textContent;
+  ["modulTitel", "modulCheckName"].forEach((id) => {
+    const ziel = document.getElementById(id);
+    if (ziel) ziel.textContent = name;
+  });
   const check = document.getElementById("modulCheck");
   if (check) check.textContent = `Check ${nummer}`;
 

@@ -13,10 +13,10 @@ import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=2026122
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261228-achsen";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { initCheckStage } from "./ui/check-stage.js?v=20261228-gruss";
+import { initCheckStage } from "./ui/check-stage.js?v=20261229-leiste";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261227-umbau";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261228-blau";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261229-leiste";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { zahlDe } from "../utils/zahlformat.js";
 import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261228-achsen";

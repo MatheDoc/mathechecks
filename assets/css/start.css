@@ -45,6 +45,11 @@ body.page-home .shell-inhalt,
     text-align: center;
 }
 
+.start-gruss .logo {
+    width: 64px;
+    margin-bottom: 14px;
+}
+
 .start-gruss h1 {
     margin: 0;
     font-size: clamp(1.7rem, 4vw, 2.4rem);
@@ -365,7 +370,7 @@ body.page-home .shell-inhalt,
 }
 
 .start-checks a:hover {
-    background: var(--accent-soft);
+    background: var(--menu-hover);
 }
 
 .start-checks a b {

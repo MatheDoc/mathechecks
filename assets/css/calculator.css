@@ -513,7 +513,7 @@
     }
 
     .calculator .buttons--shared > .calc-key--op:hover {
-        background: var(--grund-hover);
+        background: var(--wahl);
     }
 
     .calculator .buttons--shared > .calc-key--exe:hover {
@@ -609,7 +609,7 @@
 
 @media (hover: hover) {
     .calculator .panel-adjust-group button:hover {
-        background: var(--accent-soft);
+        background: var(--menu-hover);
     }
 }
 

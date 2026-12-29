@@ -1,12 +1,13 @@
 {% comment %}
-Leiste links (Layouts module und shell), schmale Fenster: oben, Inhalt klappt von links auf. Oben links steht
-überall derselbe Knopf zum Ein- und Ausklappen (sein Pfeil zeigt, wohin sich die Leiste bewegt), daneben „MatheChecks“ als Link zur Startseite. Aussehen: assets/css/rahmen.css, Verhalten: assets/js/rahmen.js.
-  Modulseiten: Liste der Checks. Übrige Seiten (Übersicht, Startseite, Konto …): Wege und Gebiete.
+Leiste links (Layouts module und shell), auf allen Seiten dieselbe: Wege und Gebiete. Schmale Fenster: oben, der Inhalt klappt
+von links auf. Der Knopf zum Ein- und Ausklappen steht in jeder Breite an genau derselben Stelle oben links, aufgeklappt
+daneben „MatheChecks“ als Link zur Startseite. Die Checks wählt man im Modulkopf (module/kopf.html).
+Aussehen: assets/css/rahmen.css, Verhalten: assets/js/rahmen.js.
   Vollbild (nur Module), Stufe, Anmelden und Menü „⋮“ (.leiste__fuss) stehen auf allen Seiten oben rechts; mcLeiste.fuss() setzt sie dorthin.
-Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Nummern bzw.
-Symbole), leiste-breit (aufgeklappt; ohne eigene Wahl auf Modulseiten ab 1600 px, sonst ab 1200 px). Dazu kompakt (unter 500 px oder
+Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Symbole), leiste-breit
+(aufgeklappt; ohne eigene Wahl auf Modulseiten ab 1600 px, sonst ab 1200 px). Dazu kompakt (unter 500 px oder
 sehr niedrig): Die Werkzeuge stehen dann im Menü „⋮“. Das Skript direkt darunter setzt die Klassen vor dem ersten Zeichnen.
-Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Modul verschieden).
+Das Logo (#mc-logo) ist hier einmal gezeichnet; andere Stellen verwenden es mit <use> (Farben: --logo-* in shared.css).
 {% endcomment %}
 {% assign ist_modul = false %}{% if page.module_key and page.module_key != 'uebersicht' %}{% assign ist_modul = true %}{% endif %}
 {% assign leiste_gebiet = nil %}{% if page.lernbereich %}{% assign leiste_lb = site.data.lernbereiche | where: "slug", page.lernbereich | first %}{% assign leiste_gebiet = site.data.gebiete | where: "key", leiste_lb.gebiet | first %}{% endif %}
@@ -44,29 +45,18 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
         };
     })();
 </script>
-<aside class="leiste{% unless ist_modul %} leiste--wege{% endunless %}" id="leiste">
+<svg class="visually-hidden" aria-hidden="true" focusable="false"><symbol id="mc-logo" viewBox="0 0 432 416">
+    <path class="logo__innen" d="M144 124.7 288 41.6v83.1l-72 41.6ZM72 249.4 144 291v83.1l-72 41.6ZM360 249.4 288 291v83.1l72 41.6Z"/>
+    <path class="logo__c" d="m216 0 72 41.6-144 83.1 72 41.6 144-83.2 72 41.6-216 124.7L0 124.7Z"/>
+    <path class="logo__m" d="m0 124.7 216 124.7 216-124.7v249.4l-72 41.6V249.4l-144 83.2-144-83.2v166.3L0 374.1Z"/>
+</symbol></svg>
+<aside class="leiste" id="leiste">
     <div class="leiste__kopf">
-        <button class="leiste__knopf" type="button" data-leiste-knopf="{% if ist_modul %}Checks{% else %}Menü{% endif %}" aria-controls="leisteInhalt" aria-expanded="false" aria-label="{% if ist_modul %}Checks{% else %}Menü{% endif %} ausklappen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M8.5 4v16"/><path class="leiste__pfeil" d="m13.5 9 3 3-3 3"/></svg></button>
+        <button class="leiste__knopf" type="button" data-leiste-knopf="Menü" aria-controls="leisteInhalt" aria-expanded="false" aria-label="Menü ausklappen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M8.5 4v16"/><path class="leiste__pfeil" d="m13.5 9 3 3-3 3"/></svg></button>
         <a class="marke" href="{{ '/index.html' | relative_url }}" title="Zur Startseite">MatheChecks</a>
     </div>
 
     <div class="leiste__inhalt" id="leisteInhalt">
-        {% if ist_modul %}
-        {% assign leiste_checks = site.data.checks | where: "Lernbereich", page.lernbereich | sort: "Nummer" %}
-        {% assign leiste_warmups = site.data.warmup[page.gebiet][page.lernbereich] %}
-        <nav aria-label="Checks">
-            <ol class="check-liste" id="check-liste">
-                {% for c in leiste_checks %}
-                {% assign ohne = "" %}
-                {% unless c.video and c.video != "" %}{% assign ohne = ohne | append: "video " %}{% endunless %}
-                {% assign wanfang = c.Nummer | prepend: '00' | slice: -2, 2 | append: '-' %}{% assign mit_warmup = false %}
-                {% for w in leiste_warmups %}{% assign wkey = w[0] | slice: 0, 3 %}{% if wkey == wanfang %}{% assign mit_warmup = true %}{% endif %}{% endfor %}
-                {% unless mit_warmup %}{% assign ohne = ohne | append: "warmup " %}{% endunless %}
-                <li><a class="check-wahl" href="#check-{{ c.Nummer }}" data-check-id="{{ c.check_id }}" data-nummer="{{ c.Nummer }}" data-ohne="{{ ohne | strip }}"><b>{{ c.Nummer }}</b><span>{{ c.Schlagwort }}</span></a></li>
-                {% endfor %}
-            </ol>
-        </nav>
-        {% else %}
         <nav aria-label="Lernen">
             <ul class="wege">
                 <li><a class="weg" href="{{ '/index.html' | relative_url }}"{% if page.nav == "home" %} aria-current="page"{% endif %}><i class="fa-solid fa-house" aria-hidden="true"></i><span>Startseite</span></a></li>
@@ -91,7 +81,6 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
             </details>
             {% endfor %}
         </nav>
-        {% endif %}
     </div>
 
     <div class="leiste__fuss">
@@ -132,11 +121,6 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
             <div class="menu mehr__menue">
                 {% if ist_modul %}
                 <div class="mehr__werkzeuge" id="mehrWerkzeuge"></div>
-                <a class="menu__item" href="{{ '/index.html' | relative_url }}"><i class="menu__icon fa-solid fa-house" aria-hidden="true"></i><span>Startseite</span></a>
-                <a class="menu__item" href="{{ '/meine-checks/' | relative_url }}"><i class="menu__icon fa-solid fa-list-check" aria-hidden="true"></i><span>Meine Checks</span></a>
-                <a class="menu__item" href="{{ '/material.html' | relative_url }}"><i class="menu__icon fa-solid fa-layer-group" aria-hidden="true"></i><span>Lernbereiche</span></a>
-                <a class="menu__item" href="{{ '/spielhalle/' | relative_url }}"><i class="menu__icon fa-solid fa-gamepad" aria-hidden="true"></i><span>Spielhalle</span></a>
-                <a class="menu__item" href="{{ '/planspiele/' | relative_url }}"><i class="menu__icon fa-solid fa-chess-knight" aria-hidden="true"></i><span>Planspiele</span></a>
                 {% else %}
                 <button class="menu__item" data-seitenwerkzeug="rechner" type="button"><i class="menu__icon fa-solid fa-calculator" aria-hidden="true"></i><span>Taschenrechner</span></button>
                 <button class="menu__item" data-seitenwerkzeug="blatt" type="button"><i class="menu__icon fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Blatt zum Schreiben</span></button>
