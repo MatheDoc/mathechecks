@@ -9,6 +9,8 @@
      ab 1000 px         Leiste links (Nummern, ab 1600 px ausgeschrieben; übrige Seiten Symbole, ab 1200 px
                         ausgeschrieben; einklappbar), Werkzeuge rechts
      darunter           Leiste oben, Werkzeuge unten; auch in sehr niedrigen Fenstern
+   Handy, halbes Tablet und sehr niedrige Fenster (unter 700 px breit oder 520 px hoch, Klasse kompakt am <html>):
+   Höhe ist knapp, darum stehen die Module im Menü neben „Check 5“ und die Werkzeuge im Menü „⋮“.
    Ein offenes Werkzeug steht neben dem Inhalt; unter 700 px kommt es von unten oder füllt die Fläche.
    Die Form der Leiste (leiste-oben, -schmal, -breit am <html>) setzt das Skript in leiste.html.
    ════════════════════════════════════════════════════════════ */
@@ -370,6 +372,26 @@ html:is(.leiste-breit, .leiste-auf) .leiste__pfeil {
     font-size: .92rem;
 }
 
+/* Kompakt stehen die Werkzeuge als Raster über den Wegen der Seite (tool-rail.html setzt sie hierher) */
+html.kompakt .mehr__menue {
+    width: 264px;
+    max-height: calc(100dvh - 72px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.mehr__werkzeuge {
+    display: none;
+}
+
+html.kompakt .mehr__werkzeuge {
+    display: block;
+    margin-bottom: 3px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+}
+
 /* Schmal fehlt der Platz für ein Blatt zum Schreiben */
 @media (max-width: 699.98px) {
     .menu__item[data-seitenwerkzeug="blatt"] {
@@ -454,7 +476,7 @@ html.leiste-auf .leiste__knopf {
     }
 }
 
-/* Sehr kleine Handys, Modulseite ohne Konto: Vollbild, „Anmelden“ und Menü gehen vor; die Startseite steht im Menü */
+/* Sehr kleine Handys, Modulseite ohne Konto: „Anmelden“ und Menü gehen vor; die Startseite steht im Menü */
 @media (max-width: 349.98px) {
     html.leiste-oben.gast .leiste:not(.leiste--wege) .marke {
         display: none;
@@ -721,7 +743,7 @@ html.leiste-oben .modulwahl__modul {
 
 /* Kein Platz für alle Namen: nur das aktuelle Modul ausgeschrieben */
 @container kopf (max-width: 779.98px) {
-    html .modulwahl__modul:not([aria-current]) span {
+    html:not(.kompakt) .modulwahl__modul:not([aria-current]) span {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -729,39 +751,130 @@ html.leiste-oben .modulwahl__modul {
         clip-path: inset(50%);
     }
 
-    html .modulwahl__modul i {
+    html:not(.kompakt) .modulwahl__modul i {
         font-size: 1.08rem;
     }
 
-    html.leiste-oben .modulwahl__modul {
+    html.leiste-oben:not(.kompakt) .modulwahl__modul {
         flex: 1 1 0;
         min-width: 0;
         padding: 0 2px;
     }
 
-    html.leiste-oben .modulwahl__modul[aria-current] {
+    html.leiste-oben:not(.kompakt) .modulwahl__modul[aria-current] {
         flex: 0 0 auto;
         padding-inline: clamp(8px, 3cqw, 16px);
     }
 }
 
-/* Handy: das Arbeitsblatt ist zum Drucken da */
-@container kopf (max-width: 479.98px) {
-    html .modulwahl {
-        gap: 0;
-        padding: 3px;
+/* Kompakt: Knopf mit dem Symbol des Moduls neben „Check 5“, die Module klappen darunter als Liste auf */
+.modulmenue {
+    display: none;
+    position: relative;
+    flex: none;
+    margin-left: 10px;
+}
+
+html.kompakt .modulmenue {
+    display: block;
+}
+
+.modulmenue__knopf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 60px;
+    min-height: 40px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--knopf-radius);
+    box-sizing: border-box;
+    background: var(--panel-solid);
+    color: var(--accent);
+    list-style: none;
+    cursor: pointer;
+}
+
+.modulmenue__knopf::-webkit-details-marker {
+    display: none;
+}
+
+.modulmenue__knopf:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.modulmenue[open] > .modulmenue__knopf {
+    background: var(--grund-hover);
+}
+
+.modulmenue__pfeil {
+    font-size: .7rem;
+}
+
+/* Die offene Liste liegt über der Karte */
+html.kompakt .kopf {
+    position: relative;
+    z-index: 20;
+}
+
+html.kompakt .modulkopf {
+    padding-bottom: 8px;
+}
+
+html.kompakt .modulkopf__pfad {
+    min-width: 0;
+}
+
+html.kompakt .modulwahl {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    display: grid;
+    width: 216px;
+    max-width: none;
+    max-height: calc(100dvh - 128px);
+    padding: 6px;
+    border-radius: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--dropdown-shadow);
+}
+
+html.kompakt .modulwahl__modul {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0 10px;
+    font-size: .92rem;
+}
+
+html.kompakt .modulwahl__modul i {
+    width: 26px;
+    text-align: center;
+}
+
+html.kompakt .modulwahl__strich {
+    width: auto;
+    height: 1px;
+    margin: 3px 0;
+}
+
+/* Handy quer: zwei Spalten, damit alle Module ohne Scrollen passen */
+@media (max-height: 519.98px) {
+    html.kompakt .modulwahl {
+        grid-template-columns: 1fr 1fr;
+        width: 340px;
     }
 
-    html .modulwahl__strich {
-        margin-inline: 1px;
-    }
-
-    /* mehr Platz zum Tippen auf die anderen */
-    html .modulwahl__modul[aria-current] i {
+    html.kompakt .modulwahl__strich {
         display: none;
     }
+}
 
-    html :is(.modulwahl__modul--ab, .modulwahl__strich:has(+ .modulwahl__modul--ab)):not([aria-current], :has(+ [aria-current])) {
+/* Handy: das Arbeitsblatt ist zum Drucken da */
+@media (max-width: 479.98px) {
+    :is(.modulwahl__modul--ab, .modulwahl__strich:has(+ .modulwahl__modul--ab)):not([aria-current], :has(+ [aria-current])) {
         display: none;
     }
 }
@@ -923,19 +1036,66 @@ html.leiste-oben .pen-kasten {
     max-width: calc(100vw - 24px);
 }
 
-/* Handy quer: nur Symbole, damit Höhe für die Aufgabe bleibt */
-@media (max-height: 519.98px) {
-    html.leiste-oben .tool-rail {
-        padding-block: 4px 5px;
-    }
+/* Kompakt: als Raster oben im Menü „⋮“ (.mehr__werkzeuge) */
+html.kompakt .tool-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
 
-    html.leiste-oben :is(.tool-rail__btn, #pen-toolbar) {
-        min-height: 40px;
-    }
+html.kompakt :is(.tool-rail__btn, #pen-toolbar) {
+    max-width: none;
+    min-height: 58px;
+}
 
-    .tool-rail__btn > span {
-        display: none;
+html.kompakt .tool-rail__btn:not([aria-pressed="true"], .active) {
+    border-color: transparent;
+    background: none;
+}
+
+html.kompakt .tool-rail__btn {
+    box-shadow: none;
+    font-size: .77rem;
+}
+
+@media (hover: hover) {
+    html.kompakt .tool-rail__btn:hover {
+        background: var(--menu-hover);
     }
+}
+
+/* Vollbild gibt es kompakt nicht: Es bliebe kaum Gewinn, und mit der Leiste verschwände auch das Menü */
+html.kompakt :is(#fullscreenEnterBtn, #fullscreenExitBtn) {
+    display: none;
+}
+
+/* Werkzeuge des Stifts: Zeile unter dem Inhalt, solange er an ist */
+#pen-btn-aus {
+    display: none;
+}
+
+html.kompakt .shell > .pen-kasten {
+    grid-area: werk;
+    position: static;
+    flex-flow: row wrap;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+    padding: 6px 8px;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+html.kompakt .shell > .pen-kasten .pen-fab-sep {
+    display: none;
+}
+
+html.kompakt .shell > .pen-kasten #pen-btn-aus {
+    display: flex;
 }
 
 @media (max-width: 699.98px) {
@@ -953,7 +1113,8 @@ html.leiste-oben .pen-kasten {
 
 /* Handy: kein Stift (Finger scrollen), sonst wird die Leiste zu eng */
 @media (max-width: 479.98px) {
-    #pen-toolbar {
+    #pen-toolbar,
+    html.kompakt .shell > .pen-kasten {
         display: none;
     }
 }
@@ -1047,7 +1208,7 @@ html.leiste-oben .pen-kasten {
         padding-block: 0 var(--seitenrand);
     }
 
-    body.module-fullscreen .calculator-overlay {
+    html:not(.kompakt) body.module-fullscreen .calculator-overlay {
         padding-top: var(--seitenrand);
     }
 
@@ -1121,7 +1282,7 @@ html.leiste-oben .pen-kasten {
 
 /* ─── Vollbild ────────────────────────────────────────────── */
 
-body.module-fullscreen :is(.leiste, .modulkopf, .kopf-rechts) {
+html:not(.kompakt) body.module-fullscreen :is(.leiste, .modulkopf, .kopf-rechts) {
     display: none;
 }
 
@@ -1129,7 +1290,7 @@ html:not(.leiste-oben) body.module-fullscreen .tool-rail {
     padding-top: var(--seitenrand);
 }
 
-body.module-fullscreen .mitte {
+html:not(.kompakt) body.module-fullscreen .mitte {
     padding-top: var(--seitenrand);
     box-sizing: border-box;
 }

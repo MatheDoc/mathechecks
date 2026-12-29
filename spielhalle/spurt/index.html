@@ -37,7 +37,7 @@
   #hEnergie { display: flex; gap: 5px; height: 22px; align-items: center; }
   #hEnergie i { width: 11px; height: 11px; transform: rotate(45deg); background: var(--gut); box-shadow: 0 0 8px var(--gut); }
   #hEnergie i.leer { background: transparent; box-shadow: none; outline: 1px solid rgba(255,255,255,.25); }
-  #hud .platz { margin-left: auto; text-align: right; }
+  #hud .best { margin-left: auto; text-align: right; }
   #hud button { background: rgba(255,255,255,.06); border: 1px solid var(--rand); border-radius: 8px; padding: 5px 10px; color: var(--body); }
   #hud button:hover { background: rgba(255,255,255,.12); }
   #hud .knopf { background: rgba(255,255,255,.06); border: 1px solid var(--rand); border-radius: 8px; padding: 5px 10px; color: var(--body); text-decoration: none; line-height: 1.2; }
@@ -101,8 +101,11 @@
   .werte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 6px; }
   .werte div { padding: 10px 12px; border: 1px solid var(--rand); border-radius: 12px; font-size: 12px; color: var(--dim); }
   .werte b { display: block; color: var(--text); font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
-  #galton { display: block; width: 100%; height: 380px; margin: 4px 0; }
-  .urteil { padding: 12px 14px; border-left: 3px solid var(--s0); background: rgba(56,225,255,.07); border-radius: 0 10px 10px 0; color: var(--text); }
+  .nieten { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .nieten li { padding: 10px 14px; border: 1px solid var(--rand); border-radius: 12px; font-size: 14px; }
+  .nieten .f { color: var(--text); font-weight: 550; margin-bottom: 6px; }
+  .nieten dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; }
+  .nieten dt { color: var(--dim); } .nieten dd { margin: 0; }
   table.checks { width: 100%; border-collapse: collapse; font-size: 14px; }
   table.checks td { padding: 5px 8px 5px 0; border-top: 1px solid rgba(255,255,255,.07); vertical-align: middle; }
   table.checks .q { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text); }
@@ -117,7 +120,7 @@
     .karte { min-height: 0; flex-direction: row; align-items: baseline; gap: 10px; padding: 8px 10px; border-top-width: 1px; border-left: 4px solid var(--f); font-size: 14px; }
     .karte.gewaehlt { transform: translateX(6px); }
     #leiste .tasten { display: none; }
-    .tafel { padding: 18px 16px; } .werte { grid-template-columns: repeat(2, 1fr); } #galton { height: 300px; }
+    .tafel { padding: 18px 16px; } .werte { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -129,7 +132,7 @@
   <div class="h"><b id="hSchwung">×1,0</b><span>Schwung</span><div class="bar"><i id="hSchwungBar"></i></div></div>
   <div class="h"><div id="hEnergie"></div><span>Energie</span></div>
   <div class="h"><b id="hTreffer">0 / 0</b><span>Treffer</span></div>
-  <div class="h platz"><b id="hPlatz">1</b><span id="hPlatzVon">von 61</span></div>
+  <div class="h best"><b id="hBest">–</b><span id="hBestText">Bestweite</span></div>
   <button id="bTon" class="nurBreit" title="Ton an/aus (M)">Ton an</button>
   <button id="bPause" title="Pause (Esc)">Pause</button>
   <a class="knopf" id="bRaus" href="../?spiel=spurt" title="Spiel verlassen, zur Spielhalle" aria-label="Spiel verlassen, zur Spielhalle">✕</a>
@@ -188,9 +191,10 @@
     <h3>So geht es</h3>
     <ul class="regeln">
       <li><b>Vier Spuren, vier Antworten.</b> Zur Frage schaltet der Lauf in Zeitlupe: Spur wählen, durchstarten. Niemand drängt dich.</li>
-      <li><b>Treffer bringen Schwung.</b> Wer lange zögert, verliert ihn nach und nach. Eine Niete kostet den ganzen Schwung und einen Punkt Energie: Falsch ist teurer als langsam.</li>
-      <li><b>60 Schatten laufen mit.</b> Sie raten jede Frage, treffen also mit \(p = 0{,}25\). Am Horizont wächst ihr Rateberg: die Binomialverteilung ihrer Trefferzahlen. Dein Lichtstrahl zeigt, wo du stehst.</li>
-      <li><b>Zwischen den Fragen</b> wird gesprintet: Funken einsammeln, Sperren ausweichen.</li>
+      <li><b>Treffer bringen Schwung.</b> Er macht dich schneller und vervielfacht deine Strecke. Eine Niete kostet den ganzen Schwung und einen Punkt Energie: Falsch ist teurer als langsam.</li>
+      <li><b>Zwischen den Fragen</b> wird gesprintet: Funken einsammeln, roten Sperren ausweichen.</li>
+      <li><b>Zwei Extras liegen auf der Bahn.</b> Der Magnet (M) zieht eine Zeit lang alle Funken zu dir. Das Schild (S) fängt die nächste Sperre oder die nächste Niete ab.</li>
+      <li><b>Dein Gegner ist deine Bestweite.</b> Sie liegt als goldene Linie quer über der Bahn.</li>
     </ul>
     <p class="stoff" id="mStoff"></p>
     <button class="gross" id="bStart">Lauf starten</button>
@@ -204,13 +208,10 @@
     <h3 style="margin-top:0">Auswertung</h3>
     <h2 id="eTitel"></h2>
     <div class="werte" id="eWerte"></div>
-    <h3>Dein Pfad gegen 2 000 ratende Schatten</h3>
-    <canvas id="galton"></canvas>
-    <p class="klein" style="margin-top:0">Jede Frage ist eine Stufe: Treffer nach rechts, Niete nach links. Helle Wege wurden von vielen Schatten gelaufen. Unten: wie viele Schatten bei \(k\) Treffern landen (Balken) und was die Bernoulli-Formel dafür vorhersagt (Punkte).</p>
-    <div class="urteil" id="eUrteil"></div>
     <h3>Deine Checks</h3>
     <table class="checks" id="eChecks"></table>
     <p id="eAnschluss" style="margin-top:12px"></p>
+    <div id="eNietenBlock"><h3>Deine Nieten</h3><ul class="nieten" id="eNieten"></ul></div>
     <button class="gross" id="bNeu">Noch ein Lauf</button>
     <button class="zweit" id="bMenu">Zum Start</button>
     <a class="zweit" href="../?spiel=spurt">Zur Spielhalle</a>
@@ -222,27 +223,13 @@
 /* =====================================================================
    Teil 1: Spiellogik ohne DOM
    ===================================================================== */
-const P_RATEN = 0.25;          // vier Antworten, eine richtig
-const N_SCHATTEN = 60;         // Verfolger auf der Strecke
-const N_SCHWARM = 2000;        // Schatten in der Auswertung
 const FRAGEN_JE_SEKTOR = 4;
 const ENERGIE_START = 3, ENERGIE_MAX = 5, SERIE_BONUS = 5;
 const SCHWUNG_MAX = 4;
+const LESEZEIT_BASIS = 12, LESEZEIT_ZEICHEN = 15;   // Sekunden fest, dazu Zeichen je Sekunde
+const ABKLINGEN = .06;         // Schwungverlust je Sekunde nach der Lesezeit
+const EXTRA_CHANCE = .45, MAGNET_DAUER = 9;         // Extra je Sprint; Magnet in Sprintsekunden
 
-function binomPmf(n, p) {
-  const a = new Array(n + 1), lp = Math.log(p), lq = Math.log(1 - p);
-  let lc = 0;
-  for (let k = 0; k <= n; k++) {
-    if (k > 0) lc += Math.log(n - k + 1) - Math.log(k);
-    a[k] = Math.exp(lc + k * lp + (n - k) * lq);
-  }
-  return a;
-}
-function mindestens(pmf, k) {           // P(X >= k)
-  let s = 0;
-  for (let i = pmf.length - 1; i >= k; i--) s += pmf[i];
-  return Math.min(1, s);
-}
 function mische(a) {
   a = a.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -270,26 +257,15 @@ function zieheFrage(check, benutzt, gesehen) {
     antworten: ordnung.map(o => q.antworten[o]),
     fehler: ordnung.map(o => o > 0 && q.fehler ? q.fehler[o - 1] : null),
     richtig: ordnung.indexOf(0),
-    lesezeit: 6 + (q.frage.length + q.antworten.join('').length) / 30,   // Sekunden, in denen der Schwung hält
+    lesezeit: LESEZEIT_BASIS + (q.frage.length + q.antworten.join('').length) / LESEZEIT_ZEICHEN,   // Sekunden, in denen der Schwung hält
   };
-}
-/* Schwarm ratender Schatten: Kantenzählungen eines Galtonbretts mit n Stufen. */
-function simuliereSchwarm(n, m) {
-  const rechts = [], links = [], faecher = new Array(n + 1).fill(0);
-  for (let l = 0; l < n; l++) { rechts.push(new Array(l + 1).fill(0)); links.push(new Array(l + 1).fill(0)); }
-  for (let i = 0; i < m; i++) {
-    let h = 0;
-    for (let l = 0; l < n; l++) { if (Math.random() < P_RATEN) { rechts[l][h]++; h++; } else links[l][h]++; }
-    faecher[h]++;
-  }
-  return { rechts, links, faecher };
 }
 function zahl(x, nks = 0) {             // deutsche Schreibweise, Tausendergruppen mit geschütztem Leerzeichen
   const [g, d] = Math.abs(x).toFixed(nks).split('.');
   const gr = g.length > 3 ? g.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : g;
   return (x < 0 ? '−' : '') + gr + (d ? ',' + d : '');
 }
-function tex(x, nks) { return zahl(x, nks).replace(',', '{,}').replace(/\u00a0/g, '\\,'); }
+
 
 /* =====================================================================
    Teil 2: Zustand und Ablauf
@@ -314,7 +290,8 @@ Spielstand.beiAenderung(() => { if (G.phase === 'menu') zeigeMenu(); });
 
 const ZP = 6, ZTOR = 12, ZFERN = 70;
 const FARBEN = ['#38e1ff', '#b28dff', '#ffc24a', '#ff6fae'];
-const GUT = '#5dffa0', SCHLECHT = '#ff4d5e';
+const GUT = '#5dffa0', SCHLECHT = '#ff4d5e', GOLD = '#ffd76a';
+const EXTRAS = { magnet: { name: 'Magnet', farbe: '#ff8a3d', bst: 'M' }, schild: { name: 'Schild', farbe: '#7fb4ff', bst: 'S' } };
 const spurX = i => i - 1.5;
 
 const G = { phase: 'menu', pausiert: false };
@@ -324,37 +301,37 @@ function neuerLauf() {
   const checks = DATEN.checks;
   Object.assign(G, {
     phase: 'sprint', pausiert: false, checks, t: 0, tp: 0, dist: 0, meter: 0, v: 4,
-    schwung: 1, energie: ENERGIE_START, serie: 0, k: 0, n: 0, sektor: 0, imSektor: 0,
+    schwung: 1, energie: ENERGIE_START, serie: 0, laengste: 0, k: 0, n: 0, sektor: 0, imSektor: 0,
     spur: 1, px: spurX(1), spurHist: new Array(18).fill(spurX(1)), histT: 0,
-    reihen: [], tor: null, frage: null, pfad: [], proCheck: {}, benutzt: new Set(), folge: Stoff.reihum(checks),
-    partikel: [], schweber: [], beben: 0, blitz: null, pmf: null,
-    schatten: Array.from({ length: N_SCHATTEN }, () => ({
-      treffer: 0, d: 0, spur: Math.floor(Math.random() * 4), x: spurX(Math.floor(Math.random() * 4)),
-      jx: (Math.random() - .5) * 1.1, jz: (Math.random() - .5) * .3, warte: 0, zuck: 0,
-    })),
+    reihen: [], tor: null, frage: null, nieten: [], magnet: 0, schild: false, best: bestwert(), ueberholt: false, proCheck: {}, benutzt: new Set(), folge: Stoff.reihum(checks),
+    partikel: [], schweber: [], beben: 0, blitz: null,
   });
   $('menu').classList.add('aus'); $('finale').classList.add('aus'); $('hud').classList.remove('aus');
   zeigeBanner(); starteSprint(); hud();
 }
-const platz = () => 1 + G.schatten.filter(s => s.treffer > G.k).length;
 function tempo() { return Math.min(24, (9 + .7 * Math.min(G.sektor, 12)) * (.6 + .4 * G.schwung)); }
 
 function starteSprint() {
   G.phase = 'sprint'; G.tp = 0; G.tor = null; G.frage = null;
   $('frage').classList.add('aus'); $('unten').classList.add('aus');
-  const v = tempo(), abstand = Math.max(7, v * .45), anzahl = Math.max(5, Math.min(10, Math.round(4.5 * v / abstand)));
+  const v = tempo(), abstand = Math.max(8, v * .6), anzahl = Math.max(6, Math.min(11, Math.round(6 * v / abstand)));
   const maxSperren = G.sektor < 2 ? 1 : G.sektor < 6 ? 2 : 3;
+  const regen = G.sektor > 0 && G.imSektor === 0;          // neuer Sektor beginnt mit Funkenregen ohne Sperren
+  const extraBei = !regen && Math.random() < EXTRA_CHANCE ? 1 + Math.floor(Math.random() * (anzahl - 2)) : -1;
   G.reihen = [];
   let frei = G.spur;
   for (let i = 0; i < anzahl; i++) {
     const z = ZP + v * 1.6 + i * abstand;
-    if (Math.random() < .55) {
-      // Sperren: eine Spur in Reichweite der zuletzt freien bleibt offen
-      frei = Math.max(0, Math.min(3, frei + Math.floor(Math.random() * 3) - 1));
+    // Der Weg bleibt immer schaffbar: je Reihe höchstens eine Spur weiter als zuvor
+    frei = Math.max(0, Math.min(3, frei + Math.floor(Math.random() * 3) - 1));
+    if (i === extraBei) {
+      const art = G.schild ? 'magnet' : G.magnet > 0 || Math.random() < .5 ? 'schild' : 'magnet';
+      G.reihen.push({ z, typ: art, spuren: [frei], durch: false, weg: false });
+    } else if (!regen && Math.random() < .5) {
       const zu = mische([0, 1, 2, 3].filter(s => s !== frei)).slice(0, 1 + Math.floor(Math.random() * maxSperren));
       G.reihen.push({ z, typ: 'sperre', spuren: zu, durch: false });
     } else {
-      G.reihen.push({ z, typ: 'funke', spuren: [Math.floor(Math.random() * 4)], durch: false, weg: false });
+      for (let j = 0; j < 3; j++) G.reihen.push({ z: z + j * abstand * .2, typ: 'funke', spuren: [frei], x: spurX(frei), durch: false, weg: false });
     }
   }
 }
@@ -363,7 +340,6 @@ function starteFrage() {
   const f = zieheFrage(G.folge.naechster(), G.benutzt, merk.gesehen); sichere();
   G.frage = f; G.phase = 'bremsen'; G.tp = 0; G.tFrage = 0;
   G.tor = { z: ZFERN, zustand: 'offen' }; G.reihen = [];
-  G.schatten.forEach(s => { s.rate = Math.floor(Math.random() * 4); s.warte = .6 + Math.random() * 5; });
   $('fSektor').textContent = 'Sektor ' + (G.sektor + 1) + ' · Frage ' + (G.imSektor + 1) + ' von ' + FRAGEN_JE_SEKTOR + ' · ' + f.check.kurz;
   $('fText').textContent = f.text;
   document.querySelectorAll('.karte').forEach((k, i) => {
@@ -382,11 +358,9 @@ function durchstarten() {
 
 function werteAus() {
   const f = G.frage, richtig = G.spur === f.richtig;
-  G.n++; G.pfad.push(richtig);
+  G.n++;
   const pc = G.proCheck[f.check.id] = G.proCheck[f.check.id] || { r: 0, n: 0 };
   pc.n++;
-  G.schatten.forEach(s => { s.spur = s.rate; if (s.rate === f.richtig) { s.treffer++; s.zuck = 1; } });
-  G.pmf = binomPmf(G.n, P_RATEN);
   G.tor.zustand = richtig ? 'richtig' : 'falsch';
   document.querySelectorAll('.karte').forEach((k, i) => {
     k.classList.remove('gewaehlt');
@@ -394,7 +368,7 @@ function werteAus() {
   });
   const p0 = proj(G.px, ZP);
   if (richtig) {
-    G.k++; pc.r++; G.serie++;
+    G.k++; pc.r++; G.serie++; G.laengste = Math.max(G.laengste, G.serie);
     G.schwung = Math.min(SCHWUNG_MAX, G.schwung + .5);
     const plus = 50 * G.schwung; G.meter += plus;
     schwebe('+' + zahl(plus) + '\u00a0m', p0.x, p0.y - 60, GUT);
@@ -404,13 +378,18 @@ function werteAus() {
     [523, 659, 784, 1047].forEach((fr, i) => klang(fr, .16, 'triangle', .07, 0, i * .06));
     G.phase = 'nach'; G.tp = 0;
   } else {
-    G.energie--; G.serie = 0; G.schwung = 1;
+    const geschuetzt = G.schild;
+    G.serie = 0; G.schild = false;
+    if (!geschuetzt) { G.energie--; G.schwung = 1; }
+    G.nieten.push({ frage: f.text, deine: f.antworten[G.spur], richtig: f.antworten[f.richtig] });
     funken(p0.x, p0.y - 30, SCHLECHT, 60); G.beben = 1; G.blitz = { farbe: SCHLECHT, a: .4 };
     klang(140, .5, 'sawtooth', .1, 40); klang(90, .5, 'square', .06, 30);
     G.phase = 'rueckmeldung'; G.tp = 0;
     $('fbRichtig').textContent = f.antworten[f.richtig];
     $('fbFehler').textContent = f.fehler[G.spur] || 'Diese Antwort passt nicht zur Frage.';
-    $('fbFolge').textContent = G.energie > 0
+    $('fbFolge').textContent = geschuetzt
+      ? 'Dein Schild hat die Niete abgefangen: Schwung und Energie bleiben.'
+      : G.energie > 0
       ? 'Schwung zurück auf ×1,0. Energie: noch ' + G.energie + '.'
       : 'Keine Energie mehr: Der Lauf endet hier.';
     $('bWeiter').textContent = G.energie > 0 ? 'Weiter' : 'Zur Auswertung';
@@ -510,8 +489,9 @@ function hud() {
   $('hSchwung').textContent = '×' + zahl(G.schwung, 1);
   $('hSchwungBar').style.width = ((G.schwung - 1) / (SCHWUNG_MAX - 1) * 100) + '%';
   $('hTreffer').textContent = G.k + ' / ' + G.n;
-  $('hPlatz').textContent = 'Platz ' + platz();
-  $('hPlatzVon').textContent = 'von ' + (N_SCHATTEN + 1);
+  const fehlt = G.best - G.meter;
+  $('hBest').textContent = !G.best ? '–' : fehlt > 0 ? 'noch ' + zahl(Math.ceil(fehlt)) + '\u00a0m' : 'geschafft';
+  $('hBestText').textContent = G.best && fehlt > 0 ? 'zur Bestweite' : 'Bestweite';
   let e = ''; for (let i = 0; i < Math.max(ENERGIE_START, G.energie); i++) e += '<i' + (i < G.energie ? '' : ' class="leer"') + '></i>';
   $('hEnergie').innerHTML = e;
 }
@@ -552,18 +532,27 @@ function schritt(dt) {
   if (G.phase === 'sprint') {
     const ziel = tempo(); G.v += (ziel - G.v) * Math.min(1, dt * 3);
     G.meter += G.v * dt * 5;
+    G.magnet = Math.max(0, G.magnet - dt);
     for (const r of G.reihen) {
       r.z -= G.v * dt;
+      if (r.typ === 'funke' && G.magnet > 0 && r.z < ZP + 14) r.x += (G.px - r.x) * Math.min(1, dt * 9);
       if (!r.durch && r.z <= ZP) {
         r.durch = true;
         const hier = Math.round(G.px + 1.5), p = proj(G.px, ZP);
-        if (r.spuren.includes(hier)) {
-          if (r.typ === 'sperre') {
+        if (r.spuren.includes(hier) || (r.typ === 'funke' && G.magnet > 0)) {
+          if (r.typ === 'sperre' && G.schild) {
+            G.schild = false; funken(p.x, p.y - 20, EXTRAS.schild.farbe, 40); schwebe('Schild verbraucht', p.x, p.y - 60, EXTRAS.schild.farbe);
+            klang(500, .25, 'triangle', .07, 200);
+          } else if (EXTRAS[r.typ]) {
+            r.weg = true; if (r.typ === 'schild') G.schild = true; else G.magnet = MAGNET_DAUER;
+            funken(p.x, p.y - 20, EXTRAS[r.typ].farbe, 36); schwebe(EXTRAS[r.typ].name, p.x, p.y - 60, EXTRAS[r.typ].farbe);
+            [660, 880, 1175].forEach((fr, i) => klang(fr, .12, 'triangle', .06, 0, i * .05));
+          } else if (r.typ === 'sperre') {
             G.schwung = Math.max(1, G.schwung - .5); G.beben = .6; G.v *= .5;
             funken(p.x, p.y - 20, SCHLECHT, 26); schwebe('−0,5 Schwung', p.x, p.y - 60, SCHLECHT);
             klang(110, .25, 'square', .07, 50);
           } else {
-            r.weg = true; const plus = 20 * G.schwung; G.meter += plus;
+            r.weg = true; const plus = 10 * G.schwung; G.meter += plus;
             funken(p.x, p.y - 20, '#fff3b0', 14); schwebe('+' + zahl(plus), p.x, p.y - 50, '#fff3b0');
             klang(1250, .09, 'sine', .05, 1900);
           }
@@ -571,7 +560,6 @@ function schritt(dt) {
       }
     }
     if (G.reihen.every(r => r.z < ZP - 1.5)) starteFrage();
-    if (Math.random() < dt * 3) { const s = G.schatten[Math.floor(Math.random() * N_SCHATTEN)]; s.spur = Math.floor(Math.random() * 4); }
   } else if (G.phase === 'bremsen') {
     const a = Math.min(1, G.tp / .9), e = 1 - Math.pow(1 - a, 3);
     G.v += (.6 - G.v) * Math.min(1, dt * 4);
@@ -586,14 +574,12 @@ function schritt(dt) {
       $('fHaltText').textContent = G.schwung > 1 ? 'Dein Schwung hält noch ' + Math.ceil(rest) + '\u00a0s.' : 'Kein Zeitdruck: Du hast keinen Schwung zu verlieren.';
     } else {
       halt.classList.add('leer'); halt.firstElementChild.style.transform = 'scaleX(' + ((G.schwung - 1) / (SCHWUNG_MAX - 1)) + ')';
-      if (G.schwung > 1) { G.schwung = Math.max(1, G.schwung - .12 * dt); $('fHaltText').textContent = 'Der Schwung klingt ab. Eine Niete wäre trotzdem teurer.'; hud(); }
+      if (G.schwung > 1) { G.schwung = Math.max(1, G.schwung - ABKLINGEN * dt); $('fHaltText').textContent = 'Der Schwung klingt ab. Eine Niete wäre trotzdem teurer.'; hud(); }
       else $('fHaltText').textContent = 'Schwung verbraucht. Nimm dir die Zeit, die du brauchst.';
     }
-    for (const s of G.schatten) { if (s.warte > 0) { s.warte -= dt; if (s.warte <= 0) s.spur = s.rate; } }
   } else if (G.phase === 'sprung') {
     const a = Math.min(1, G.tp / .42);
     G.v = 6 + 40 * a; G.tor.z = ZTOR + (ZP - ZTOR) * a * a;
-    for (const s of G.schatten) s.spur = s.rate;
     if (a >= 1) werteAus();
   } else if (G.phase === 'nach') {
     G.v += (tempo() - G.v) * Math.min(1, dt * 3); G.tor.z -= G.v * dt;
@@ -603,10 +589,12 @@ function schritt(dt) {
   }
   G.dist += G.v * dt;
 
-  for (const s of G.schatten) {
-    s.x += (spurX(s.spur) + s.jx * .5 - s.x) * Math.min(1, dt * 5);
-    s.d += (s.treffer - G.k - s.d) * Math.min(1, dt * 2.2);
-    s.zuck = Math.max(0, s.zuck - dt * 1.5);
+  if (G.best > 0 && !G.ueberholt && G.meter >= G.best) {
+    G.ueberholt = true;
+    const p = proj(G.px, ZP); funken(p.x, p.y - 30, GOLD, 70); schwebe('Neue Bestweite!', p.x, p.y - 120, GOLD);
+    G.blitz = { farbe: GOLD, a: .2 };
+    [659, 784, 988, 1319].forEach((fr, i) => klang(fr, .2, 'triangle', .07, 0, .25 + i * .08));
+    hud();
   }
   for (const p of G.partikel) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; p.l -= dt; }
   G.partikel = G.partikel.filter(p => p.l > 0);
@@ -624,7 +612,7 @@ function zeichne() {
   const hg = c.createLinearGradient(0, 0, 0, h);
   hg.addColorStop(0, '#04050b'); hg.addColorStop(hy / h, '#0a0e2a'); hg.addColorStop(Math.min(1, hy / h + .12), '#05060f'); hg.addColorStop(1, '#020308');
   c.fillStyle = hg; c.fillRect(0, 0, w, h);
-  if (G.phase === 'menu' && !G.schatten) return;
+  if (!G.reihen) return;
   c.save();
   if (G.beben > 0) c.translate((Math.random() - .5) * 22 * G.beben, (Math.random() - .5) * 16 * G.beben);
 
@@ -633,7 +621,7 @@ function zeichne() {
     c.fillStyle = '#cfd8ff'; c.fillRect(s.x * w, s.y * hy * .95, s.r, s.r);
   }
   c.globalAlpha = 1;
-  zeichneRateberg();
+  zeichneSonne();
 
   // Horizontglühen
   c.save(); c.translate(mx, hy); c.scale(1, .22);
@@ -685,7 +673,8 @@ function zeichne() {
   const dinge = [];
   for (const r of G.reihen) if (r.z > zn && r.z < ZFERN && !r.weg) dinge.push({ z: r.z, f: () => zeichneReihe(r) });
   if (G.tor && G.tor.z > zn * .8) dinge.push({ z: G.tor.z, f: zeichneTor });
-  for (const s of G.schatten) { const z = ZP * Math.exp(s.d * .2 + s.jz); if (z > zn && z < ZFERN) dinge.push({ z, f: () => zeichneSchatten(s, z) }); }
+  const zb = ZP + (G.best - G.meter) / 5;                  // 5 m Strecke je Längeneinheit wie im Sprint
+  if (G.best > 0 && !G.ueberholt && zb > zn && zb < ZFERN) dinge.push({ z: zb, f: () => zeichneBestmarke(zb) });
   dinge.sort((a, b) => b.z - a.z).forEach(d => d.f());
   zeichneLaeuferin();
 
@@ -700,44 +689,44 @@ function zeichne() {
 }
 function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
 
-/* Der Rateberg: B(n; 0,25) der Schatten über dem Horizont, dazu der eigene Lichtstrahl bei k. */
-function zeichneRateberg() {
-  const c = cx, n = G.n;
-  if (!n || !G.pmf) return;
-  const breit = Math.min(V.w * .86, 980), x0 = V.mx - breit / 2, bb = breit / (n + 1), hoch = V.hy * .62;
-  const max = Math.max(...G.pmf);
-  const anz = new Array(n + 1).fill(0); for (const s of G.schatten) anz[Math.min(n, s.treffer)]++;
-  for (let k = 0; k <= n; k++) {
-    const x = x0 + k * bb, hh = G.pmf[k] / max * hoch;
-    if (hh < .5) continue;
-    const g = c.createLinearGradient(0, V.hy - hh, 0, V.hy);
-    g.addColorStop(0, 'rgba(175,190,240,.75)'); g.addColorStop(1, 'rgba(120,135,200,.08)');
-    c.fillStyle = g; c.fillRect(x + bb * .1, V.hy - hh, bb * .8, hh);
-    // die 60 Verfolger als Punkte in ihrem Balken
-    c.fillStyle = 'rgba(8,10,24,.75)';
-    const pr = Math.min(3, bb * .18);
-    for (let i = 0; i < anz[k]; i++) { c.beginPath(); c.arc(x + bb * .5, V.hy - 5 - i * (pr * 2 + 1.5), pr, 0, 7); c.fill(); }
-  }
-  const xk = x0 + (G.k + .5) * bb, puls = .75 + .25 * Math.sin(G.t * 4);
-  const sg = c.createLinearGradient(0, 0, 0, V.hy);
-  sg.addColorStop(0, 'rgba(56,225,255,0)'); sg.addColorStop(1, 'rgba(56,225,255,' + puls + ')');
-  c.fillStyle = sg; c.fillRect(xk - Math.max(1.5, bb * .18), 0, Math.max(3, bb * .36), V.hy);
-  c.font = '600 11px system-ui, sans-serif'; c.textAlign = 'center';
-  c.fillStyle = '#38e1ff'; c.fillText('du: ' + G.k, xk, V.hy - hoch - 22);
-  const gipfel = G.pmf.indexOf(max);
-  c.fillStyle = 'rgba(190,200,240,.8)';
-  c.fillText('Rateberg  B(' + n + '; 0,25)', x0 + (gipfel + .5) * bb, V.hy - hoch - 8);
+/* Sonne am Horizont: reine Kulisse, wechselt mit dem Sektor die Farbe. */
+function zeichneSonne() {
+  const c = cx, r = Math.min(V.w * .16, V.hy * .5), farbe = FARBEN[(G.sektor + 3) % 4];
+  c.save(); c.beginPath(); c.rect(0, 0, V.w, V.hy); c.clip();
+  const g = c.createRadialGradient(V.mx, V.hy, r * .9, V.mx, V.hy, r * 2.2);
+  g.addColorStop(0, hexA(farbe, .22)); g.addColorStop(1, hexA(farbe, 0));
+  c.fillStyle = g; c.fillRect(0, 0, V.w, V.hy);
+  const s = c.createLinearGradient(0, V.hy - r, 0, V.hy);
+  s.addColorStop(0, hexA(farbe, .75)); s.addColorStop(1, hexA(farbe, .12));
+  c.fillStyle = s; c.beginPath(); c.arc(V.mx, V.hy, r, Math.PI, 0); c.fill();
+  c.restore();
+}
+
+function zeichneBestmarke(z) {
+  const c = cx, l = proj(-2, z), r = proj(2, z), hh = V.sb * l.s * .16;
+  c.save(); c.shadowColor = GOLD; c.shadowBlur = 16 * Math.min(1.5, l.s);
+  c.fillStyle = hexA(GOLD, .85); c.fillRect(l.x, l.y - hh / 2, r.x - l.x, Math.max(2, hh));
+  c.restore();
+  c.fillStyle = GOLD; c.textAlign = 'center'; c.font = '700 ' + Math.max(10, 24 * l.s) + 'px system-ui, sans-serif';
+  c.fillText('Bestweite ' + zahl(G.best) + '\u00a0m', V.mx, l.y - hh - 6 * l.s);
 }
 
 function zeichneReihe(r) {
   const c = cx;
   for (const sp of r.spuren) {
-    const p = proj(spurX(sp), r.z), b = V.sb * p.s;
+    const p = proj(r.typ === 'funke' ? r.x : spurX(sp), r.z), b = V.sb * p.s;
     if (r.typ === 'sperre') {
       const hh = b * .5;
       c.fillStyle = 'rgba(255,77,94,.16)'; c.strokeStyle = SCHLECHT; c.lineWidth = Math.max(1, 2.5 * p.s);
       c.fillRect(p.x - b * .44, p.y - hh, b * .88, hh); c.strokeRect(p.x - b * .44, p.y - hh, b * .88, hh);
       c.beginPath(); c.moveTo(p.x - b * .44, p.y - hh); c.lineTo(p.x + b * .44, p.y); c.moveTo(p.x + b * .44, p.y - hh); c.lineTo(p.x - b * .44, p.y); c.stroke();
+    } else if (EXTRAS[r.typ]) {
+      const e = EXTRAS[r.typ], q = b * .27, y = p.y - b * (.4 + .05 * Math.sin(G.t * 5));
+      c.save(); c.shadowColor = e.farbe; c.shadowBlur = 22 * p.s;
+      c.fillStyle = e.farbe; c.beginPath(); c.arc(p.x, y, q, 0, 7); c.fill(); c.restore();
+      c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, 2.5 * p.s); c.stroke();
+      c.fillStyle = '#05060d'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 ' + q * 1.3 + 'px system-ui, sans-serif';
+      c.fillText(e.bst, p.x, y + q * .06); c.textBaseline = 'alphabetic';
     } else {
       const y = p.y - b * (.35 + .06 * Math.sin(G.t * 6 + r.z)), q = b * .15;
       c.save(); c.translate(p.x, y); c.rotate(Math.PI / 4 + G.t * 2);
@@ -771,16 +760,6 @@ function zeichneTor() {
   }
 }
 
-function zeichneSchatten(s, z) {
-  const c = cx, p = proj(s.x, z), r = V.sb * Math.min(p.s, 1.5) * .075;
-  const nah = Math.min(1, 14 / z), al = .5 * nah * (z < ZP ? Math.max(.35, z / ZP) : 1);
-  c.strokeStyle = 'rgba(140,152,200,' + (al * .5) + ')'; c.lineWidth = r * .9; c.lineCap = 'round';
-  c.beginPath(); c.moveTo(p.x, p.y - r * 1.2); const q = proj(s.x, z * .86); c.lineTo(q.x, q.y - r); c.stroke();
-  c.fillStyle = s.zuck > 0 ? 'rgba(210,225,255,' + (al + .3 * s.zuck) + ')' : 'rgba(150,162,210,' + al + ')';
-  c.beginPath(); c.ellipse(p.x, p.y - r * 2, r, r * 1.9, 0, 0, 7); c.fill();
-  c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(p.x, p.y, r * 1.1, r * .3, 0, 0, 7); c.fill();
-}
-
 function zeichneLaeuferin() {
   const c = cx, farbe = FARBEN[G.spur];
   // Leuchtspur: die letzten Spurwechsel bleiben als Linie stehen
@@ -800,14 +779,22 @@ function zeichneLaeuferin() {
   c.fillStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.ellipse(p.x, p.y, r * 1.2, r * .32, 0, 0, 7); c.fill();
   c.fillStyle = '#fff'; c.beginPath();
   c.moveTo(p.x, y - r * 1.25); c.lineTo(p.x + r * .8, y + r * .7); c.lineTo(p.x, y + r * .3); c.lineTo(p.x - r * .8, y + r * .7); c.closePath(); c.fill();
+  if (G.schild) {
+    c.fillStyle = hexA(EXTRAS.schild.farbe, .14); c.strokeStyle = EXTRAS.schild.farbe; c.lineWidth = 2.5;
+    c.beginPath(); c.arc(p.x, y, r * 1.9, 0, 7); c.fill(); c.stroke();
+  }
+  if (G.magnet > 0) {                                      // Bogen läuft mit der Restzeit ab
+    c.strokeStyle = EXTRAS.magnet.farbe; c.lineWidth = 4;
+    c.beginPath(); c.arc(p.x, y, r * 2.3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * G.magnet / MAGNET_DAUER); c.stroke();
+  }
 }
 
 let zuletzt = 0;
 function bild(ms) {
   const dt = Math.min(.05, (ms - zuletzt) / 1000 || 0); zuletzt = ms;
   if (G.phase !== 'menu' && G.phase !== 'finale' && !G.pausiert) schritt(dt);
-  else if (G.schatten) { G.t += dt; G.dist += 5 * dt; }      // Kulisse läuft hinter Menü und Auswertung weiter
-  if (G.schatten) zeichne();
+  else if (G.reihen) { G.t += dt; G.dist += 5 * dt; }      // Kulisse läuft hinter Menü und Auswertung weiter
+  if (G.reihen) zeichne();
   requestAnimationFrame(bild);
 }
 
@@ -826,28 +813,14 @@ function zeigeFinale(neuBest) {
   const n = G.n, k = G.k;
   $('finale').classList.remove('aus'); $('finale').scrollTop = 0;
   $('eTitel').textContent = n === 0 ? 'Kein Lauf, keine Daten.'
-    : k === n ? 'Fehlerfrei. Kein Schatten kam mit.'
-    : 'Platz ' + platz() + ' von ' + (N_SCHATTEN + 1) + (neuBest ? ' · neue Bestweite' : '');
+    : neuBest ? 'Neue Bestweite!'
+    : k === n ? 'Fehlerfrei gelaufen.'
+    : 'Noch ' + zahl(Math.max(1, Math.ceil(G.best - G.meter))) + '\u00a0m bis zu deiner Bestweite.';
   $('eWerte').innerHTML =
     '<div><b>' + zahl(G.meter) + '\u00a0m</b>Strecke</div>' +
     '<div><b>' + k + ' / ' + n + '</b>Treffer</div>' +
-    '<div><b>' + (n ? zahl(k / n * 100) + '\u00a0%' : '–') + '</b>Trefferquote</div>' +
-    '<div><b>' + (G.sektor + 1) + '</b>Sektoren erreicht</div>';
-
-  let urteil;
-  if (n < 4) urteil = 'Für ein Urteil sind das zu wenige Fragen. Lauf weiter als vier Fragen, dann lässt sich dein Ergebnis mit dem Zufall vergleichen.';
-  else {
-    const pmf = binomPmf(n, P_RATEN), pw = mindestens(pmf, k), mu = n * P_RATEN, sigma = Math.sqrt(n * P_RATEN * (1 - P_RATEN));
-    const pTex = pw < .00005 ? '< 0{,}0001' : (Math.abs(pw - 1) < 1e-12 ? '= 1' : '\\approx ' + tex(pw, 4));
-    urteil = 'Wer jede Frage rät, trifft mit \\(p = 0{,}25\\). Die Trefferzahl \\(X\\) der Schatten ist binomialverteilt mit \\(n = ' + n + '\\): ' +
-      '\\(\\mu = n \\cdot p = ' + tex(mu, 2) + '\\), \\(\\sigma = \\sqrt{n \\cdot p \\cdot (1-p)} \\approx ' + tex(sigma, 2) + '\\).<br>' +
-      'Du hast ' + k + ' Treffer. Mindestens so viele schafft ein Schatten mit \\(P(X \\geq ' + k + ') ' + pTex + '\\). ';
-    urteil += pw < .05
-      ? '<b>Mit Raten ist dein Ergebnis kaum zu erklären.</b> Du hast den Rateberg hinter dir gelassen.'
-      : '<b>Das schafft der Zufall noch in etwa ' + zahl(pw * 100, pw < .1 ? 1 : 0) + '\u00a0% der Läufe.</b> Noch hast du dich vom Rateberg nicht abgesetzt.';
-    urteil += '<br><span class="klein">Warum die Schatten binomialverteilt sind, du aber nicht: Für sie ist jede Frage ein Versuch mit derselben Trefferwahrscheinlichkeit, unabhängig von der Frage davor. Für dich hängt die Trefferwahrscheinlichkeit von der Frage ab.</span>';
-  }
-  $('eUrteil').innerHTML = urteil;
+    '<div><b>' + G.laengste + '</b>Treffer in Folge</div>' +
+    '<div><b>' + (G.sektor + 1) + '</b>' + (G.sektor ? 'Sektoren' : 'Sektor') + ' erreicht</div>';
 
   const tb = $('eChecks'); tb.innerHTML = '';
   let schwach = null;
@@ -866,77 +839,21 @@ function zeigeFinale(neuBest) {
     const a = document.createElement('a'); a.href = schwach.c.lb.url + 'training.html'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Zum Training';
     an.append(a);
   } else if (n) an.textContent = 'Keine Niete in diesem Lauf.';
+  $('eNietenBlock').hidden = !G.nieten.length;
+  const liste = $('eNieten'); liste.textContent = '';
+  for (const x of G.nieten) {
+    const li = document.createElement('li');
+    li.innerHTML = '<div class="f"></div><dl><dt>Deine Antwort</dt><dd></dd><dt>Richtig</dt><dd></dd></dl>';
+    li.querySelector('.f').textContent = x.frage;
+    const dd = li.querySelectorAll('dd'); dd[0].textContent = x.deine; dd[1].textContent = x.richtig;
+    liste.append(li);
+  }
   setze([$('finale')]);
-  zeichneGalton(n, G.pfad.slice());
-}
-
-/* Galtonbrett: Stufen sind die Fragen des Laufs, rechts = Treffer. */
-function zeichneGalton(n, pfad) {
-  const el = $('galton'), c = el.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
-  const w = el.clientWidth, h = el.clientHeight; el.width = w * dpr; el.height = h * dpr;
-  const marke = zeichneGalton.marke = (zeichneGalton.marke || 0) + 1;
-  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
-  if (!n) return;
-  const sw = simuliereSchwarm(n, N_SCHWARM), pmf = binomPmf(n, P_RATEN);
-  const mx = w / 2, y0 = 14, yb = h - 128, dy = (yb - y0) / n, dx = Math.min(30, (w - 50) / (n + 1));
-  const X = (l, t) => mx + (t - l / 2) * dx, Y = l => y0 + l * dy;
-  const basis = h - 24, bhMax = 84, maxAnz = Math.max(...sw.faecher, N_SCHWARM * Math.max(...pmf));
-  const k = pfad.filter(Boolean).length, dauer = Math.min(4.2, 1.2 + n * .12), start = performance.now();
-
-  (function rahmen(jetzt) {
-    if (marke !== zeichneGalton.marke || G.phase !== 'finale') return;
-    const t = (jetzt - start) / 1000, stufe = Math.min(n, t / dauer * n), fb = Math.max(0, Math.min(1, (t - dauer) / .8));
-    c.clearRect(0, 0, w, h);
-    c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
-    for (let l = 0; l < Math.ceil(stufe); l++) {
-      const teil = Math.min(1, stufe - l);
-      for (let tr = 0; tr <= l; tr++) for (const [anz, ziel] of [[sw.links[l][tr], tr], [sw.rechts[l][tr], tr + 1]]) {
-        if (!anz) continue;
-        const x1 = X(l, tr), y1 = Y(l), x2 = x1 + (X(l + 1, ziel) - x1) * teil, y2 = y1 + dy * teil;
-        c.strokeStyle = 'rgba(150,165,225,' + Math.min(.95, .13 + anz / N_SCHWARM * 5) + ')';
-        c.lineWidth = Math.min(dx * .5, .6 + anz / N_SCHWARM * 9);
-        c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
-      }
-    }
-    // eigener Pfad
-    c.strokeStyle = '#38e1ff'; c.lineWidth = 2.6; c.shadowColor = '#38e1ff'; c.shadowBlur = 12; c.lineJoin = 'round';
-    c.beginPath(); c.moveTo(X(0, 0), Y(0));
-    let tr = 0, ex = X(0, 0), ey = Y(0);
-    for (let l = 0; l < Math.ceil(stufe); l++) {
-      const teil = Math.min(1, stufe - l), nt = tr + (pfad[l] ? 1 : 0);
-      ex = X(l, tr) + (X(l + 1, nt) - X(l, tr)) * teil; ey = Y(l) + dy * teil; c.lineTo(ex, ey); tr = nt;
-    }
-    c.stroke(); c.shadowBlur = 0;
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(ex, ey, 4, 0, 7); c.fill();
-    c.globalCompositeOperation = 'source-over';
-
-    // Fächer
-    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(n, 0) - dx, basis); c.lineTo(X(n, n) + dx, basis); c.stroke();
-    c.font = '11px system-ui, sans-serif'; c.textAlign = 'center';
-    const jeder = Math.ceil(26 / dx);
-    for (let i = 0; i <= n; i++) {
-      const x = X(n, i), bh = sw.faecher[i] / maxAnz * bhMax * fb;
-      c.fillStyle = i === k ? 'rgba(56,225,255,.9)' : 'rgba(150,165,225,.55)';
-      c.fillRect(x - dx * .38, basis - bh, dx * .76, bh);
-      if (fb > 0) { c.fillStyle = 'rgba(255,255,255,' + fb + ')'; c.beginPath(); c.arc(x, basis - N_SCHWARM * pmf[i] / maxAnz * bhMax, 2, 0, 7); c.fill(); }
-      if (i % jeder === 0 || i === k) { c.fillStyle = i === k ? '#38e1ff' : 'rgba(190,200,230,.7)'; c.fillText(i, x, basis + 14); }
-    }
-    if (fb >= 1) {
-      c.fillStyle = '#38e1ff'; c.font = '600 12px system-ui, sans-serif';
-      const bh = sw.faecher[k] / maxAnz * bhMax;
-      c.fillText('du', X(n, k), basis - bh - 8);
-      c.fillStyle = 'rgba(190,200,230,.8)'; c.font = '11px system-ui, sans-serif'; c.textAlign = 'left';
-      c.fillText(zahl(sw.faecher[k]) + ' von ' + zahl(N_SCHWARM) + ' Schatten mit genau ' + k + ' Treffern, ' +
-        zahl(sw.faecher.slice(k).reduce((a, b) => a + b, 0)) + ' mit mindestens ' + k, 6, 12);
-      return;
-    }
-    requestAnimationFrame(rahmen);
-  })(start);
 }
 
 /* ---------- Start ---------- */
 zeigeMenu();
-// Kulisse hinter dem Menü: ein stiller Lauf mit Schatten
+// Kulisse hinter dem Menü: ein stiller Lauf
 (function kulisse() {
   neuerLauf(); G.reihen = []; G.v = 5; G.phase = 'menu';
   $('hud').classList.add('aus'); $('banner').classList.add('aus'); $('menu').classList.remove('aus');
@@ -948,9 +865,10 @@ if (location.hash.startsWith('#finale')) {
   for (let i = 0; i < n; i++) {
     const c = G.folge.naechster(), r = Math.random() < .65;
     const pc = G.proCheck[c.id] = G.proCheck[c.id] || { r: 0, n: 0 }; pc.n++; if (r) { pc.r++; G.k++; }
-    G.n++; G.pfad.push(r); G.schatten.forEach(s => { if (Math.random() < P_RATEN) s.treffer++; });
+    G.n++; G.serie = r ? G.serie + 1 : 0; G.laengste = Math.max(G.laengste, G.serie);
+    if (!r) { const f = zieheFrage(c, G.benutzt, {}); G.nieten.push({ frage: f.text, deine: f.antworten[(f.richtig + 1) % 4], richtig: f.antworten[f.richtig] }); }
   }
-  G.sektor = Math.floor((n - 1) / FRAGEN_JE_SEKTOR); G.meter = 2400 + n * 310; G.pmf = binomPmf(n, P_RATEN);
+  G.sektor = Math.floor((n - 1) / FRAGEN_JE_SEKTOR); G.meter = 2400 + n * 310;
   beende();
 }
 requestAnimationFrame(bild);

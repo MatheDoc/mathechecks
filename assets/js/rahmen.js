@@ -65,10 +65,14 @@
     const menues = Array.from(document.querySelectorAll('details[data-menue]'));
     menues.forEach((menue) => {
         menue.addEventListener('toggle', () => {
-            if (menue.open) menues.forEach((anderes) => { if (anderes !== menue) anderes.open = false; });
+            if (!menue.open) return;
+            menues.forEach((anderes) => { if (anderes !== menue) anderes.open = false; });
+            // Modulwahl: beginnt unter ihrem Knopf, ragt aber nie rechts aus dem Fenster
+            const liste = menue.querySelector('.modulwahl');
+            if (liste) liste.style.left = `${Math.min(0, html.clientWidth - 12 - liste.offsetWidth - menue.getBoundingClientRect().left)}px`;
         });
         menue.addEventListener('click', (event) => {
-            if (event.target.closest('.menu__item')) window.setTimeout(() => { menue.open = false; }, 0);
+            if (event.target.closest('.menu__item, .tool-rail__btn, .modulwahl a')) window.setTimeout(() => { menue.open = false; }, 0);
         });
     });
     document.addEventListener('click', (event) => {

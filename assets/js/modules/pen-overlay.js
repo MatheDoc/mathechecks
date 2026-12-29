@@ -297,7 +297,7 @@ function findAnchorEl(clientX, clientY) {
 
   for (let el of stack) {
     if (!el || el === canvas) continue;
-    if (el.closest && (el.closest('#pen-toolbar') || el.closest('#pen-lasso-hint'))) continue;
+    if (el.closest && (el.closest('#pen-toolbar, .pen-kasten') || el.closest('#pen-lasso-hint'))) continue;
     if (!el.closest || !el.closest(ANCHOR_ROOT_SEL)) continue;
     // MathJax-Interna werden bei Re-Typeset ersetzt → auf stabilen Eltern-Block.
     const mjx = el.closest('mjx-container');
@@ -655,7 +655,7 @@ function onPointerProbe(e) {
 /** Liegt das Ziel in der Stift-UI (Toolbar/Hinweis)? Dann nicht zeichnen. */
 function isPenUiTarget(e) {
   const t = e.target;
-  return !!(t && t.closest && t.closest('#pen-toolbar, #pen-lasso-hint, .tool-rail'));
+  return !!(t && t.closest && t.closest('#pen-toolbar, .pen-kasten, #pen-lasso-hint, .tool-rail'));
 }
 
 /**
@@ -1263,6 +1263,7 @@ function setTool(name) {
 
 // ─── Toolbar-Verdrahtung ──────────────────────────────────────────────────────
 document.getElementById('pen-btn-toggle')?.addEventListener('click', () => setPenMode(!penMode));
+document.getElementById('pen-btn-aus')?.addEventListener('click', () => setPenMode(false));
 for (const [tool, id] of Object.entries(TOOL_BUTTONS)) {
   document.getElementById(id)?.addEventListener('click', () => setTool(tool));
 }

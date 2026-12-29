@@ -800,7 +800,12 @@ html:not(.leiste-oben) .check-stage > .check-viewport-item--scroll-card > .check
     max-height: 100%;
 }
 
-/* Die Karte reicht mindestens bis zur Werkzeugleiste */
+/* Springt der Browser beim Laden selbst zu #check-N, bleibt der mitscrollende Modulkopf trotzdem sichtbar */
+html.kompakt .check-stage > .check-viewport-item {
+    scroll-margin-top: 100vh;
+}
+
+/* Die Karte reicht mindestens bis zur Werkzeugleiste bzw. zum unteren Rand */
 html.leiste-oben :is(.mod-content, .mod-content :has(.check-stage), .check-stage):is(:has(.check-stage), .check-stage) {
     display: flex;
     flex-direction: column;

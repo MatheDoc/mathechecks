@@ -4,22 +4,28 @@ Leiste links (Layouts module und shell), schmale Fenster: oben, Inhalt klappt vo
   Modulseiten: Liste der Checks. Übrige Seiten (Übersicht, Startseite, Konto …): Wege und Gebiete.
   Vollbild (nur Module), Stufe, Anmelden und Menü „⋮“ (.leiste__fuss) stehen auf allen Seiten oben rechts; mcLeiste.fuss() setzt sie dorthin.
 Drei Formen als Klasse am <html>: leiste-oben (unter 1000 px oder sehr niedrig), leiste-schmal (nur Nummern bzw.
-Symbole), leiste-breit (aufgeklappt; ohne eigene Wahl auf Modulseiten ab 1600 px, sonst ab 1200 px). Das Skript direkt darunter setzt sie vor dem ersten Zeichnen.
+Symbole), leiste-breit (aufgeklappt; ohne eigene Wahl auf Modulseiten ab 1600 px, sonst ab 1200 px). Dazu kompakt (unter 700 px oder
+sehr niedrig): Modulwahl und Werkzeuge stehen dann in Menüs. Das Skript direkt darunter setzt die Klassen vor dem ersten Zeichnen.
 Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Modul verschieden).
 {% endcomment %}
 {% assign ist_modul = false %}{% if page.module_key and page.module_key != 'uebersicht' %}{% assign ist_modul = true %}{% endif %}
 {% assign leiste_gebiet = nil %}{% if page.lernbereich %}{% assign leiste_lb = site.data.lernbereiche | where: "slug", page.lernbereich | first %}{% assign leiste_gebiet = site.data.gebiete | where: "key", leiste_lb.gebiet | first %}{% endif %}
 <script>
     (function () {
-        var html = document.documentElement, modul = {{ ist_modul }}, form = '';
+        var html = document.documentElement, modul = {{ ist_modul }}, form = '', kompakt = false;
         var schluessel = modul ? 'mathechecks-leiste' : 'mathechecks-leiste-wege';
         var wahl = function () { try { return localStorage.getItem(schluessel) || ''; } catch (e) { return ''; } };
         function setze() {
             var neu = innerWidth < 1000 || innerHeight < 520 ? 'oben' : wahl() || (innerWidth >= (modul ? 1600 : 1200) ? 'breit' : 'schmal');
-            if (neu === form) return;
+            var eng = innerWidth < 700 || innerHeight < 520;
+            if (neu === form && eng === kompakt) return;
+            if (neu !== form) {
+                html.classList.remove('leiste-oben', 'leiste-schmal', 'leiste-breit', 'leiste-auf');
+                html.classList.add('leiste-' + neu);
+            }
             form = neu;
-            html.classList.remove('leiste-oben', 'leiste-schmal', 'leiste-breit', 'leiste-auf');
-            html.classList.add('leiste-' + form);
+            kompakt = eng;
+            html.classList.toggle('kompakt', kompakt);
             window.dispatchEvent(new Event('leiste:form'));
         }
         setze();
@@ -33,6 +39,7 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
             setze: setze,
             schluessel: schluessel,
             form: function () { return form; },
+            kompakt: function () { return kompakt; },
             fuss: function () { document.querySelector(form === 'oben' ? '.leiste' : '.kopf-rechts').append(document.querySelector('.leiste__fuss')); }
         };
     })();
@@ -124,6 +131,7 @@ Die Links der Check-Liste setzt assets/js/modules/ui/check-liste.js (Ziel je Mod
             <summary class="mehr__knopf" aria-label="Menü" title="Menü"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></summary>
             <div class="menu mehr__menue">
                 {% if ist_modul %}
+                <div class="mehr__werkzeuge" id="mehrWerkzeuge"></div>
                 <a class="menu__item" href="{{ '/index.html' | relative_url }}"><i class="menu__icon fa-solid fa-house" aria-hidden="true"></i><span>Startseite</span></a>
                 <a class="menu__item" href="{{ '/meine-checks/' | relative_url }}"><i class="menu__icon fa-solid fa-list-check" aria-hidden="true"></i><span>Meine Checks</span></a>
                 <a class="menu__item" href="{{ '/material.html' | relative_url }}"><i class="menu__icon fa-solid fa-layer-group" aria-hidden="true"></i><span>Lernbereiche</span></a>
