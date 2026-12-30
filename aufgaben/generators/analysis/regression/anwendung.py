@@ -289,9 +289,9 @@ _SZENARIEN: list[dict] = [
         "fn": "s",
         "x_label": "Zeit $ t $ (s)",
         "y_label": "Strecke (m)",
-        "x_values": [0, 0.5, 1, 1.5, 2, 2.5],
+        "x_values": [0.5, 1, 1.5, 2, 2.5],
         "coeffs": [[0], [0, 1, 2], [5]],
-        "dev_scales": [0.25, 0.5],
+        "dev_scales": [0.05, 0.1],
         "prognose_x": [3, 3.5],
         "prognose_frage": (
             "Berechne mit dem Modell die Fallstrecke (in m) nach {x} Sekunden."
@@ -344,11 +344,11 @@ _SZENARIEN: list[dict] = [
         "prognose_x": [7, 8],
         "prognose_frage": (
             "Berechne mit dem Modell die erwartete Fehlerzahl pro Stunde "
-            "bei einer Länge von {x} mal 100 m."
+            "bei der Länge $ x = {x} $."
         ),
         "umkehr_x": [6, 7, 8],
         "umkehr_frage": (
-            "Bei welcher Länge (in 100 m) treten nach dem Modell {y} Fehler "
+            "Bei welcher Länge $ x $ (in 100 m) treten nach dem Modell {y} Fehler "
             "pro Stunde auf?"
         ),
     },

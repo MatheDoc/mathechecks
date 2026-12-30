@@ -4,12 +4,12 @@ permalink: /lernbereiche/analysis/regression/beispiele/02-regression-lgs.html
 ---
 Gegeben sind folgende Werte:
 
-| x   | 0  | 1  | 2 | 3  |
-| y   | 34 | 14 | 0 | 12 |
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+| $y$ | $34$ | $14$ | $0$ | $12$ |
 
 Die quadratische Regressionsfunktion mit dem Ansatz $f(x)=ax^2+bx+c$ soll durch Aufstellen und Lösen eines linearen Gleichungssystems bestimmt werden.
 
-**Schritt 1: Abweichungssumme aufstellen**
+**Schritt 1: Summe der quadrierten Abweichungen aufstellen**
 
 Für jeden Datenpunkt wird die Abweichung zwischen gemessenem Wert $y_i$ und Funktionswert $f(x_i)$ quadriert und aufsummiert:
 
@@ -41,7 +41,7 @@ Hierbei handelt es sich um ein lineares Gleichungssystem mit 3 Gleichungen und 3
 
 **Schritt 3: LGS lösen**
 
-Das LGS kann mit dem GTR oder dem Gauß-Algorithmus gelöst werden. Die Lösung lautet
+Das LGS löst der Taschenrechner. Die Lösung lautet
 
 $$a=8, \qquad b=-32, \qquad c=35.$$
 

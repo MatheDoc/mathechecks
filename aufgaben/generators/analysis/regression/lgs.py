@@ -113,7 +113,8 @@ class RegressionLgsGenerator(TaskGenerator):
 
             fragen = [
                 f"Bestimme die {_ART[degree]} Regressionsfunktion mit dem "
-                f"Ansatz $ {_ANSATZ[degree]} $."
+                f"Ansatz $ {_ANSATZ[degree]} $ durch Aufstellen und Lösen eines "
+                f"linearen Gleichungssystems."
             ]
             antworten = [poly_function_answer(coeffs, var="x", func_name="f")]
 

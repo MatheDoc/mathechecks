@@ -44,13 +44,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die x- und y-Daten werden in Listen eingegeben.</p>]]></text>
+      <text><![CDATA[<p>Die \(x\)- und \(y\)-Daten werden in Listen eingegeben.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Daten werden zuerst nach den y-Werten sortiert.</p>]]></text>
+      <text><![CDATA[<p>Die Daten werden zuerst nach den \(y\)-Werten sortiert.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Sortierung der Daten fälschlich als Voraussetzung angesehen</p>]]></text>
       </feedback>
@@ -97,7 +97,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=mx+b\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax+b\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -156,7 +156,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=mx+b\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax+b\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Lineare statt quadratische Form gewählt</p>]]></text>
       </feedback>
@@ -215,7 +215,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=mx+b\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax+b\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Lineare statt kubische Form gewählt</p>]]></text>
       </feedback>
@@ -262,7 +262,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=mx+b\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax+b\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Lineare statt exponentielle Form gewählt</p>]]></text>
       </feedback>
@@ -285,7 +285,7 @@
       <text>analysis__regression__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die y-Werte wachsen bei gleichen x-Schritten ungefähr immer um denselben Betrag. Welcher Regressionstyp ist naheliegend?</p>]]></text>
+      <text><![CDATA[<p>Die \(y\)-Werte wachsen bei gleichen \(x\)-Schritten ungefähr immer um denselben Betrag. Welcher Regressionstyp ist naheliegend?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>analysis__regression__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die y-Werte werden bei gleichen x-Schritten ungefähr immer mit demselben Faktor multipliziert. Welcher Regressionstyp ist naheliegend?</p>]]></text>
+      <text><![CDATA[<p>Die \(y\)-Werte werden bei gleichen \(x\)-Schritten ungefähr immer mit demselben Faktor multipliziert. Welcher Regressionstyp ist naheliegend?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -527,7 +527,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur den größten x-Wert</p>]]></text>
+      <text><![CDATA[<p>nur den größten \(x\)-Wert</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einzelnen Datenwert statt Gütemaß festgehalten</p>]]></text>
       </feedback>
@@ -539,7 +539,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>den Mittelwert der y-Werte</p>]]></text>
+      <text><![CDATA[<p>den Mittelwert der \(y\)-Werte</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Mittelwert der Daten statt Gütemaß festgehalten</p>]]></text>
       </feedback>

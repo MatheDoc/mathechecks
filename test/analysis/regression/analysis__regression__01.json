@@ -2,8 +2,8 @@
     "fragen": [
         {
             "frage": "Welche Formel liefert die Steigung \\(m\\) einer linearen Regressionsgeraden?",
-            "antworten": ["\\(m=\\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{\\sum (x_i-\\bar{x})^2}\\)", "\\(m=\\frac{\\sum (x_i-\\bar{x})^2}{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}\\)", "\\(m=\\bar{y}-\\bar{x}\\)", "\\(m=\\frac{\\bar{x}}{\\bar{y}}\\)"],
-            "fehler": ["Zähler und Nenner der Regressionsformel vertauscht", "Nur die Differenz der Mittelwerte verwendet", "Quotient der Mittelwerte statt der Regressionsformel verwendet"]
+            "antworten": ["\\(m=\\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{\\sum (x_i-\\bar{x})^2}\\)", "\\(m=\\frac{\\sum (x_i-\\bar{x})^2}{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}\\)", "\\(m=\\bar{y}-\\bar{x}\\)", "\\(m=\\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{\\sum (y_i-\\bar{y})^2}\\)"],
+            "fehler": ["Zähler und Nenner der Regressionsformel vertauscht", "Nur die Differenz der Mittelwerte verwendet", "Im Nenner die y-Abweichungen statt der x-Abweichungen quadriert"]
         },
         {
             "frage": "Welche Formel liefert den y-Achsenabschnitt \\(b\\) einer linearen Regressionsgeraden, wenn \\(m\\), \\(\\bar{x}\\) und \\(\\bar{y}\\) bekannt sind?",

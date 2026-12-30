@@ -1,125 +1,101 @@
-import random
+"""Regression mit dem Taschenrechner: Funktion, Bestimmtheitsmaß, Beurteilung.
+
+Je Regressionsart streuen die Daten unterschiedlich stark: R² liegt im guten,
+akzeptablen oder schwachen Bereich, mit Abstand zu den Grenzen 0,9 und 0,7.
+Alle Lösungen werden aus den gerundeten Werten der Tabelle berechnet.
+"""
+
 import math
+import random
 
 from aufgaben.core.models import Task
+from aufgaben.core.placeholders import mc, numerical
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.analysis.shared_numbers import uniform_sig
+from aufgaben.generators.analysis.regression.shared import (
+    linear_stats,
+    make_table,
+    poly_eval,
+    poly_function_answer,
+    polyfit,
+    r_squared,
+)
+
+_ARTEN = ["linear", "quadratisch", "kubisch", "exponentiell"]
+_GRAD = {"linear": 1, "quadratisch": 2, "kubisch": 3}
+
+_STUFEN = ["gut", "akzeptabel", "schwach"]
+# Verteilung der Anpassungsgüte innerhalb einer Regressionsart.
+_STUFEN_FOLGE = ["gut", "akzeptabel", "gut", "schwach", "akzeptabel"]
+_R2_BEREICH = {
+    "gut": (0.92, 0.995),
+    "akzeptabel": (0.72, 0.88),
+    "schwach": (0.40, 0.68),
+}
 
 
-def _fmt_number(value: float, decimals: int = 2) -> str:
-    return f"{value:.{decimals}f}"
+def _wahre_werte(rng: random.Random, art: str, x_values: list[int]) -> list[float]:
+    """Funktionswerte ohne Streuung; quadratisch mit Scheitel, kubisch mit Wendestelle im Datenbereich."""
+    if art == "linear":
+        m = rng.choice([-3, -2, -1.5, 1.5, 2, 3])
+        b = rng.randint(35, 45) if m < 0 else rng.randint(2, 15)
+        return [m * x + b for x in x_values]
+    if art == "quadratisch":
+        a = rng.choice([-1.5, -1, -0.5, 0.5, 1, 1.5])
+        u, v = rng.choice([4, 5, 6]), rng.randint(40, 60) if a < 0 else rng.randint(3, 15)
+        return [a * (x - u) ** 2 + v for x in x_values]
+    if art == "kubisch":
+        a = rng.choice([-0.5, -0.3, 0.3, 0.5])
+        u, v = rng.choice([4, 5, 6]), rng.randint(50, 70)
+        return [a * (x - u) ** 3 + v for x in x_values]
+    a, b = rng.choice([2, 3, 4, 5]), rng.choice([0.2, 0.25, 0.3, 0.35])
+    return [a * math.exp(b * x) for x in x_values]
 
 
-def _lineare_regression(x_values: list[float], y_values: list[float]) -> tuple[float, float]:
-    x_mean = sum(x_values) / len(x_values)
-    y_mean = sum(y_values) / len(y_values)
-    var_x = sum((x - x_mean) ** 2 for x in x_values)
-    cov_xy = sum((x - x_mean) * (y - y_mean) for x, y in zip(x_values, y_values))
-    m = cov_xy / var_x
-    b = y_mean - m * x_mean
-    return m, b
+def _regression(art: str, x_values: list[int], y_values: list[float]) -> tuple[list[float], float]:
+    """Koeffizienten (a_0 zuerst; exponentiell: b, a) und R² wie im GTR.
+
+    Exponentiell rechnet der GTR linear mit ln(y), auch R² bezieht sich darauf.
+    """
+    xs = [float(x) for x in x_values]
+    if art == "exponentiell":
+        log_y = [math.log(y) for y in y_values]
+        *_, b, log_a = linear_stats(xs, log_y)
+        return [b, math.exp(log_a)], r_squared(xs, log_y, [log_a, b])
+    coeffs = polyfit(xs, y_values, _GRAD[art])
+    return coeffs, r_squared(xs, y_values, coeffs)
 
 
-def _r2(y_true: list[float], y_pred: list[float]) -> float:
-    y_mean = sum(y_true) / len(y_true)
-    ss_res = sum((actual - pred) ** 2 for actual, pred in zip(y_true, y_pred))
-    ss_tot = sum((actual - y_mean) ** 2 for actual in y_true)
-    if ss_tot == 0:
-        return 0.0
-    return 1 - (ss_res / ss_tot)
-
-
-def _solve_linear_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
-    n = len(matrix)
-    a = [row[:] + [vector[index]] for index, row in enumerate(matrix)]
-
-    for pivot_index in range(n):
-        pivot_row = max(range(pivot_index, n), key=lambda row: abs(a[row][pivot_index]))
-        if abs(a[pivot_row][pivot_index]) < 1e-12:
-            raise ValueError("Singuläres Gleichungssystem.")
-        a[pivot_index], a[pivot_row] = a[pivot_row], a[pivot_index]
-
-        pivot = a[pivot_index][pivot_index]
-        for col in range(pivot_index, n + 1):
-            a[pivot_index][col] /= pivot
-
-        for row in range(n):
-            if row == pivot_index:
+def _daten(rng: random.Random, art: str, stufe: str) -> tuple[list[int], list[float], list[float], float]:
+    unten, oben = _R2_BEREICH[stufe]
+    while True:
+        x_values = sorted(rng.sample(range(0, 11), 6))
+        wahr = _wahre_werte(rng, art, x_values)
+        if art == "exponentiell":
+            streuung = rng.uniform(0.05, 1.2)
+            y_values = [round(y * math.exp(rng.uniform(-streuung, streuung)), 1) for y in wahr]
+        else:
+            streuung = rng.uniform(0.05, 0.8) * (max(wahr) - min(wahr))
+            y_values = [round(y + rng.uniform(-streuung, streuung), 1) for y in wahr]
+        if min(y_values) < 0.5 or max(y_values) > 200:
+            continue
+        coeffs, r2 = _regression(art, x_values, y_values)
+        if not unten <= r2 <= oben:
+            continue
+        if any(abs(c) < 0.1 for c in coeffs):
+            continue
+        if art == "quadratisch":
+            # Hoch- oder Tiefpunkt im Datenbereich, sonst wirkt die Punktwolke wie eine Gerade.
+            scheitel = -coeffs[1] / (2 * coeffs[2])
+            if not x_values[1] <= scheitel <= x_values[-2]:
                 continue
-            factor = a[row][pivot_index]
-            for col in range(pivot_index, n + 1):
-                a[row][col] -= factor * a[pivot_index][col]
-
-    return [a[row][n] for row in range(n)]
-
-
-def _polyfit(x_values: list[float], y_values: list[float], degree: int) -> list[float]:
-    size = degree + 1
-    sums = [sum(x ** power for x in x_values) for power in range(2 * degree + 1)]
-    matrix = [[sums[row + col] for col in range(size)] for row in range(size)]
-    vector = [sum(y * (x ** row) for x, y in zip(x_values, y_values)) for row in range(size)]
-    coeffs_low_to_high = _solve_linear_system(matrix, vector)
-    return list(reversed(coeffs_low_to_high))
-
-
-def _predict_poly(coeffs: list[float], x_values: list[float]) -> list[float]:
-    degree = len(coeffs) - 1
-    predictions: list[float] = []
-    for x in x_values:
-        value = 0.0
-        for index, coeff in enumerate(coeffs):
-            power = degree - index
-            value += coeff * (x ** power)
-        predictions.append(value)
-    return predictions
-
-
-def _fit_exponential(x_values: list[float], y_values: list[float]) -> tuple[float, float]:
-    log_y = [math.log(max(y, 1e-8)) for y in y_values]
-    b, log_a = _lineare_regression(x_values, log_y)
-    a = math.exp(log_a)
-    return a, b
-
-
-def _numerical_placeholder(value: float, tolerance: float, decimals: int) -> str:
-    value_str = f"{value:.{decimals}f}"
-    tol_str = f"{tolerance:.{decimals}f}"
-    return f"{{1:NUMERICAL:={value_str}:{tol_str}}}"
+        return x_values, y_values, coeffs, r2
 
 
 def _antwort_regression(coeffs: list[float], art: str) -> str:
-    if art == "linear":
-        return (
-            f"$ y = ${_numerical_placeholder(coeffs[0], 0.01, 2)}"
-            f"$ x + ${_numerical_placeholder(coeffs[1], 0.01, 2)}"
-        )
-    if art == "quadratisch":
-        return (
-            f"$ y = ${_numerical_placeholder(coeffs[0], 0.01, 2)}"
-            f"$ x^2 + ${_numerical_placeholder(coeffs[1], 0.01, 2)}"
-            f"$ x + ${_numerical_placeholder(coeffs[2], 0.01, 2)}"
-        )
-    if art == "kubisch":
-        return (
-            f"$ y = ${_numerical_placeholder(coeffs[0], 0.01, 2)}"
-            f"$ x^3 + ${_numerical_placeholder(coeffs[1], 0.01, 2)}"
-            f"$ x^2 + ${_numerical_placeholder(coeffs[2], 0.01, 2)}"
-            f"$ x + ${_numerical_placeholder(coeffs[3], 0.01, 2)}"
-        )
-    return (
-        f"$ y = ${_numerical_placeholder(coeffs[0], 0.01, 2)}"
-        f"$ \\cdot exp( ${_numerical_placeholder(coeffs[1], 0.01, 2)}$ x) $"
-    )
-
-
-def _make_table(x_values: list[float], y_values: list[float]) -> str:
-    header = "    <tr><td>$ x $</td>" + "".join(
-        f"<td>$ {_fmt_number(x, 2)} $</td>" for x in x_values
-    ) + "</tr>"
-    row = "    <tr><td>$ y $</td>" + "".join(
-        f"<td>$ {_fmt_number(y, 2)} $</td>" for y in y_values
-    ) + "</tr>"
-    return f"<table class=\"TabelleEinleitung\">\n{header}\n{row}\n</table>"
+    if art == "exponentiell":
+        b, a = coeffs
+        return f"$ f(x) = ${numerical(a)}$ \\cdot \\exp( ${numerical(b)}$ \\,x) $"
+    return poly_function_answer(coeffs)
 
 
 class LinearRegressionGenerator(TaskGenerator):
@@ -129,75 +105,26 @@ class LinearRegressionGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
+        basis, rest = divmod(count, len(_ARTEN))
 
-        typen = ["linear", "quadratisch", "kubisch", "exponentiell"]
-        basis = count // len(typen)
-        rest = count % len(typen)
-        verteilung = {typ: basis for typ in typen}
-        for index in range(rest):
-            verteilung[typen[index]] += 1
-
-        for art in typen:
-            for _ in range(verteilung[art]):
-                x_values = sorted(rng.sample(range(1, 21), 5))
-
-                if art == "linear":
-                    y_values = [
-                        2.0 * x + 3.0 + uniform_sig(rng, -3.0, 3.0)
-                        for x in x_values
-                    ]
-                    coeffs = list(_polyfit(x_values, y_values, degree=1))
-                    y_pred = _predict_poly(coeffs, x_values)
-                    r2 = _r2(y_values, y_pred)
-                    frage_funktion = "Bestimme die lineare Regressionsfunktion."
-
-                elif art == "quadratisch":
-                    y_values = [
-                        1.0 * (x ** 2) - 2.0 * x + 5.0 + uniform_sig(rng, -5.0, 5.0)
-                        for x in x_values
-                    ]
-                    coeffs = list(_polyfit(x_values, y_values, degree=2))
-                    y_pred = _predict_poly(coeffs, x_values)
-                    r2 = _r2(y_values, y_pred)
-                    frage_funktion = "Bestimme die quadratische Regressionsfunktion."
-
-                elif art == "kubisch":
-                    y_values = [
-                        -0.5 * (x ** 3) + 2.0 * (x ** 2) - x + 4.0 + uniform_sig(rng, -7.0, 7.0)
-                        for x in x_values
-                    ]
-                    coeffs = list(_polyfit(x_values, y_values, degree=3))
-                    y_pred = _predict_poly(coeffs, x_values)
-                    r2 = _r2(y_values, y_pred)
-                    frage_funktion = "Bestimme die kubische Regressionsfunktion."
-
-                else:
-                    b_true = uniform_sig(rng, 0.08, 0.35)
-                    log_a_true = uniform_sig(rng, 0.8, 2.0)
-                    log_y = [
-                        log_a_true + b_true * x + uniform_sig(rng, -0.2, 0.2)
-                        for x in x_values
-                    ]
-                    y_values = [math.exp(value) for value in log_y]
-                    a_fit, b_fit = _fit_exponential(x_values, y_values)
-                    coeffs = [a_fit, b_fit]
-                    log_y_pred = [math.log(a_fit) + b_fit * x for x in x_values]
-                    r2 = _r2(log_y, log_y_pred)
-                    frage_funktion = "Bestimme die exponentielle Regressionsfunktion."
-
-                table = _make_table(x_values, y_values)
-                antwort_funktion = _antwort_regression(coeffs, art=art)
-
+        for art_index, art in enumerate(_ARTEN):
+            anzahl = basis + (1 if art_index < rest else 0)
+            for nummer in range(anzahl):
+                stufe = _STUFEN_FOLGE[nummer % len(_STUFEN_FOLGE)]
+                x_values, y_values, coeffs, r2 = _daten(rng, art, stufe)
                 tasks.append(
                     Task(
-                        einleitung=f"Gegeben sind die folgenden Wertepaare:{table}",
+                        einleitung=f"Gegeben sind die folgenden Wertepaare:{make_table(x_values, y_values)}",
                         fragen=[
-                            frage_funktion,
-                            "Bestimme das Bestimmtheitsmaß $ R^2 $.",
+                            f"Bestimme die {art}e Regressionsfunktion.",
+                            "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+                            "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, "
+                            "ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach.",
                         ],
                         antworten=[
-                            antwort_funktion,
-                            f"$ R^2 = ${_numerical_placeholder(r2, 0.001, 3)}",
+                            _antwort_regression(coeffs, art),
+                            f"$ R^2 = ${numerical(r2, tolerance=0.001, decimals=3)}",
+                            f"Die Anpassung ist {mc(_STUFEN, _STUFEN.index(stufe))}.",
                         ],
                     )
                 )

@@ -111,7 +111,7 @@
       "Bei welcher Geschwindigkeit (in km/h) beträgt der Anhalteweg nach dem Modell 63 m?"
     ],
     "antworten": [
-      "$ s(v) = ${1:NUMERICAL:=0,01:0,01}$ \\,v^2 + ${1:NUMERICAL:=0,20:0,01}$ \\,v + ${1:NUMERICAL:=0,00:0,01}",
+      "$ s(v) = ${1:NUMERICAL:=0,010:0,001}$ \\,v^2 + ${1:NUMERICAL:=0,20:0,01}$ \\,v + ${1:NUMERICAL:=0,00:0,01}",
       "{1:NUMERICAL:=168,00:0,01}",
       "{1:NUMERICAL:=70,00:0,01}"
     ]
@@ -130,7 +130,7 @@
     ]
   },
   {
-    "einleitung": "In einem Physikpraktikum wird die Fallstrecke einer Stahlkugel gemessen ($ t $: Zeit in Sekunden, Fallstrecke in m):<table class=\"TabelleEinleitung\">\n    <tr><td>Zeit $ t $ (s)</td><td>$ 0 $</td><td>$ 0{,}5 $</td><td>$ 1 $</td><td>$ 1{,}5 $</td></tr>\n    <tr><td>Strecke (m)</td><td>$ 0{,}5 $</td><td>$ 0{,}75 $</td><td>$ 8{,}5 $</td><td>$ 13{,}75 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ s(t) = a t^2 + b t + c $ modelliert werden.",
+    "einleitung": "In einem Physikpraktikum wird die Fallstrecke einer Stahlkugel gemessen ($ t $: Zeit in Sekunden, Fallstrecke in m):<table class=\"TabelleEinleitung\">\n    <tr><td>Zeit $ t $ (s)</td><td>$ 0{,}5 $</td><td>$ 1 $</td><td>$ 1{,}5 $</td><td>$ 2 $</td></tr>\n    <tr><td>Strecke (m)</td><td>$ 2{,}35 $</td><td>$ 6{,}7 $</td><td>$ 14{,}55 $</td><td>$ 23{,}9 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ s(t) = a t^2 + b t + c $ modelliert werden.",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Berechne mit dem Modell die Fallstrecke (in m) nach 3,5 Sekunden.",
@@ -159,8 +159,8 @@
     "einleitung": "Bei einer Datenleitung nimmt die Zahl der Übertragungsfehler mit der Kabellänge überproportional zu ($ x $: Länge in 100 m, Fehler pro Stunde):<table class=\"TabelleEinleitung\">\n    <tr><td>Länge $ x $ (100 m)</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td></tr>\n    <tr><td>Fehler/h</td><td>$ 3{,}5 $</td><td>$ 5 $</td><td>$ 7{,}5 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ F(x) = a x^2 + b x + c $ modelliert werden.",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
-      "Berechne mit dem Modell die erwartete Fehlerzahl pro Stunde bei einer Länge von 8 mal 100 m.",
-      "Bei welcher Länge (in 100 m) treten nach dem Modell 27,5 Fehler pro Stunde auf?"
+      "Berechne mit dem Modell die erwartete Fehlerzahl pro Stunde bei der Länge $ x = 8 $.",
+      "Bei welcher Länge $ x $ (in 100 m) treten nach dem Modell 27,5 Fehler pro Stunde auf?"
     ],
     "antworten": [
       "$ F(x) = ${1:NUMERICAL:=0,50:0,01}$ \\,x^2 + ${1:NUMERICAL:=0,00:0,01}$ \\,x + ${1:NUMERICAL:=3,00:0,01}",
@@ -228,7 +228,7 @@
       "Berechne zum Vergleich das Gewicht (in kg) bei einer Länge von 9 dm."
     ],
     "antworten": [
-      "$ G(L) = ${1:NUMERICAL:=0,02:0,01}$ \\,L^3 + ${1:NUMERICAL:=0,00:0,01}$ \\,L^2 + ${1:NUMERICAL:=0,00:0,01}$ \\,L + ${1:NUMERICAL:=0,00:0,01}",
+      "$ G(L) = ${1:NUMERICAL:=0,020:0,001}$ \\,L^3 + ${1:NUMERICAL:=0,00:0,01}$ \\,L^2 + ${1:NUMERICAL:=0,00:0,01}$ \\,L + ${1:NUMERICAL:=0,00:0,01}",
       "{1:NUMERICAL:=10,24:0,01}",
       "{1:NUMERICAL:=14,58:0,01}"
     ]

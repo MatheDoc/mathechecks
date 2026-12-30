@@ -20,7 +20,7 @@
       <text>analysis__regression__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was geschieht bei einer Regressionsaufgabe im Sachzusammenhang zuerst?</p>]]></text>
+      <text><![CDATA[<p>\(t\) zählt die Jahre seit 2020, für 2023 wurde der Wert \(40\) gemessen. Welcher Summand gehört in die Summe der quadrierten Abweichungen der Regressionsfunktion \(f\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Eine passende Regressionsfunktion wird bestimmt.</p>]]></text>
+      <text><![CDATA[<p>\(\big(40-f(3)\big)^2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es wird nur der Mittelwert der y-Werte verwendet.</p>]]></text>
+      <text><![CDATA[<p>\(\big(40-f(2023)\big)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mittelwert der Daten statt eines Regressionsmodells als Grundlage verwendet</p>]]></text>
+        <text><![CDATA[<p>Jahreszahl eingesetzt statt der Jahre seit 2020</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es wird zwischen zwei Messpunkten linear interpoliert.</p>]]></text>
+      <text><![CDATA[<p>\(\big(3-f(40)\big)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lineare Interpolation zwischen Messpunkten mit einer Regression verwechselt</p>]]></text>
+        <text><![CDATA[<p>Zeit und Messwert vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die gesuchte Sachgröße wird geschätzt, ohne das Modell zu nutzen.</p>]]></text>
+      <text><![CDATA[<p>\(40-f(3)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Modellbestimmung übersprungen</p>]]></text>
+        <text><![CDATA[<p>Abweichung nicht quadriert</p>]]></text>
       </feedback>
     </answer>
   </question>

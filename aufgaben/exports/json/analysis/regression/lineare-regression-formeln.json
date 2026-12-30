@@ -5,13 +5,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=3,50:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=23,50:0,01}",
       "$ m = ${1:NUMERICAL:=2,00:0,01}",
-      "$ b = ${1:NUMERICAL:=16,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ \\,x + ${1:NUMERICAL:=16,50:0,01}"
     ]
   },
   {
@@ -20,13 +20,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=3,50:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=5,00:0,01}",
       "$ m = ${1:NUMERICAL:=-1,00:0,01}",
-      "$ b = ${1:NUMERICAL:=8,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ \\,x + ${1:NUMERICAL:=8,50:0,01}"
     ]
   },
   {
@@ -35,13 +35,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=4,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=14,00:0,01}",
       "$ m = ${1:NUMERICAL:=2,50:0,01}",
-      "$ b = ${1:NUMERICAL:=4,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\,x + ${1:NUMERICAL:=4,00:0,01}"
     ]
   },
   {
@@ -50,13 +50,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=3,50:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=15,25:0,01}",
       "$ m = ${1:NUMERICAL:=2,50:0,01}",
-      "$ b = ${1:NUMERICAL:=6,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\,x + ${1:NUMERICAL:=6,50:0,01}"
     ]
   },
   {
@@ -65,13 +65,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=5,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=9,00:0,01}",
       "$ m = ${1:NUMERICAL:=-1,50:0,01}",
-      "$ b = ${1:NUMERICAL:=16,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ \\,x + ${1:NUMERICAL:=16,50:0,01}"
     ]
   },
   {
@@ -80,13 +80,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=4,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=12,00:0,01}",
       "$ m = ${1:NUMERICAL:=2,50:0,01}",
-      "$ b = ${1:NUMERICAL:=2,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\,x + ${1:NUMERICAL:=2,00:0,01}"
     ]
   },
   {
@@ -95,13 +95,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=2,50:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=14,75:0,01}",
       "$ m = ${1:NUMERICAL:=-1,50:0,01}",
-      "$ b = ${1:NUMERICAL:=18,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ \\,x + ${1:NUMERICAL:=18,50:0,01}"
     ]
   },
   {
@@ -110,13 +110,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=3,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=16,00:0,01}",
       "$ m = ${1:NUMERICAL:=3,00:0,01}",
-      "$ b = ${1:NUMERICAL:=7,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\,x + ${1:NUMERICAL:=7,00:0,01}"
     ]
   },
   {
@@ -125,13 +125,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=4,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=16,00:0,01}",
       "$ m = ${1:NUMERICAL:=2,50:0,01}",
-      "$ b = ${1:NUMERICAL:=6,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\,x + ${1:NUMERICAL:=6,00:0,01}"
     ]
   },
   {
@@ -140,13 +140,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=4,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=30,00:0,01}",
       "$ m = ${1:NUMERICAL:=3,00:0,01}",
-      "$ b = ${1:NUMERICAL:=18,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\,x + ${1:NUMERICAL:=18,00:0,01}"
     ]
   },
   {
@@ -155,13 +155,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=5,50:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=15,50:0,01}",
       "$ m = ${1:NUMERICAL:=2,00:0,01}",
-      "$ b = ${1:NUMERICAL:=4,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ \\,x + ${1:NUMERICAL:=4,50:0,01}"
     ]
   },
   {
@@ -170,13 +170,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=6,50:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=37,00:0,01}",
       "$ m = ${1:NUMERICAL:=3,00:0,01}",
-      "$ b = ${1:NUMERICAL:=17,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\,x + ${1:NUMERICAL:=17,50:0,01}"
     ]
   },
   {
@@ -185,13 +185,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=3,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=27,50:0,01}",
       "$ m = ${1:NUMERICAL:=3,00:0,01}",
-      "$ b = ${1:NUMERICAL:=18,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\,x + ${1:NUMERICAL:=18,50:0,01}"
     ]
   },
   {
@@ -200,13 +200,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=4,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=15,00:0,01}",
       "$ m = ${1:NUMERICAL:=3,00:0,01}",
-      "$ b = ${1:NUMERICAL:=3,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\,x + ${1:NUMERICAL:=3,00:0,01}"
     ]
   },
   {
@@ -215,13 +215,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=4,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=18,00:0,01}",
       "$ m = ${1:NUMERICAL:=1,50:0,01}",
-      "$ b = ${1:NUMERICAL:=12,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=1,50:0,01}$ \\,x + ${1:NUMERICAL:=12,00:0,01}"
     ]
   },
   {
@@ -230,13 +230,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=5,50:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=33,00:0,01}",
       "$ m = ${1:NUMERICAL:=3,00:0,01}",
-      "$ b = ${1:NUMERICAL:=16,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\,x + ${1:NUMERICAL:=16,50:0,01}"
     ]
   },
   {
@@ -245,13 +245,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=5,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=34,00:0,01}",
       "$ m = ${1:NUMERICAL:=3,00:0,01}",
-      "$ b = ${1:NUMERICAL:=19,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\,x + ${1:NUMERICAL:=19,00:0,01}"
     ]
   },
   {
@@ -260,13 +260,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=3,50:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=9,50:0,01}",
       "$ m = ${1:NUMERICAL:=-1,00:0,01}",
-      "$ b = ${1:NUMERICAL:=13,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ \\,x + ${1:NUMERICAL:=13,00:0,01}"
     ]
   },
   {
@@ -275,13 +275,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=4,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=4,50:0,01}",
       "$ m = ${1:NUMERICAL:=-1,50:0,01}",
-      "$ b = ${1:NUMERICAL:=10,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ \\,x + ${1:NUMERICAL:=10,50:0,01}"
     ]
   },
   {
@@ -290,13 +290,13 @@
       "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
       "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
       "Berechne die Steigung $ m $ der Regressionsgeraden.",
-      "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden."
+      "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der Regressionsgeraden an."
     ],
     "antworten": [
       "$ \\bar{x} = ${1:NUMERICAL:=4,00:0,01}",
       "$ \\bar{y} = ${1:NUMERICAL:=24,50:0,01}",
       "$ m = ${1:NUMERICAL:=2,00:0,01}",
-      "$ b = ${1:NUMERICAL:=16,50:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ \\,x + ${1:NUMERICAL:=16,50:0,01}"
     ]
   }
 ]

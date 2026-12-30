@@ -62,9 +62,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(m=\frac{\bar{x}}{\bar{y}}\)</p>]]></text>
+      <text><![CDATA[<p>\(m=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (y_i-\bar{y})^2}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quotient der Mittelwerte statt der Regressionsformel verwendet</p>]]></text>
+        <text><![CDATA[<p>Im Nenner die y-Abweichungen statt der x-Abweichungen quadriert</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -1,6 +1,6 @@
 """Lineare Regression rechnerisch mit den Regressionsformeln.
 
-Fragen: Mittelwerte, Steigung m und y-Achsenabschnitt b. Die Daten sind so
+Fragen: Mittelwerte, Steigung m, y-Achsenabschnitt b mit Geradengleichung. Die Daten sind so
 konstruiert, dass alle gesuchten Werte höchstens 2 Nachkommastellen haben
 (Abweichungen orthogonal zu 1 und x => Regression trifft die wahre Gerade).
 Annahmefilter: R² >= 0,95, damit die Punktwolke optisch linear wirkt.
@@ -16,6 +16,7 @@ from aufgaben.generators.analysis.regression.shared import (
     linear_stats,
     make_table,
     model_plausible,
+    poly_function_answer,
     triple_deviations,
 )
 
@@ -91,13 +92,14 @@ class RegressionLineareFormelnGenerator(TaskGenerator):
                         "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
                         "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
                         "Berechne die Steigung $ m $ der Regressionsgeraden.",
-                        "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden.",
+                        "Berechne den $ y $-Achsenabschnitt $ b $ und gib die Gleichung der "
+                        "Regressionsgeraden an.",
                     ],
                     antworten=[
                         f"$ \\bar{{x}} = ${numerical_analysis_calc(x_mean)}",
                         f"$ \\bar{{y}} = ${numerical_analysis_calc(y_mean)}",
                         f"$ m = ${numerical_analysis_calc(m)}",
-                        f"$ b = ${numerical_analysis_calc(b)}",
+                        poly_function_answer([b, m]),
                     ],
                 )
             )

@@ -1,222 +1,262 @@
 [
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1.00 $</td><td>$ 4.00 $</td><td>$ 8.00 $</td><td>$ 9.00 $</td><td>$ 17.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 5.00 $</td><td>$ 11.00 $</td><td>$ 21.80 $</td><td>$ 21.00 $</td><td>$ 36.99 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 0 $</td><td>$ 3 $</td><td>$ 5 $</td><td>$ 8 $</td><td>$ 9 $</td><td>$ 10 $</td></tr>\n    <tr><td>$ y $</td><td>$ 42{,}2 $</td><td>$ 30{,}4 $</td><td>$ 26{,}5 $</td><td>$ 15{,}7 $</td><td>$ 15{,}1 $</td><td>$ 16{,}8 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=2.00:0.01}$ x + ${1:NUMERICAL:=3.53:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=0.989:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=-2,71:0,01}$ \\,x + ${1:NUMERICAL:=40,24:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,950:0,001}",
+      "Die Anpassung ist {1:MC:~=gut~akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1.00 $</td><td>$ 2.00 $</td><td>$ 3.00 $</td><td>$ 7.00 $</td><td>$ 8.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 5.45 $</td><td>$ 7.00 $</td><td>$ 9.00 $</td><td>$ 14.30 $</td><td>$ 18.99 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 6 $</td><td>$ 7 $</td><td>$ 8 $</td><td>$ 10 $</td></tr>\n    <tr><td>$ y $</td><td>$ 45 $</td><td>$ 37{,}8 $</td><td>$ 32{,}4 $</td><td>$ 26{,}7 $</td><td>$ 35{,}1 $</td><td>$ 17{,}1 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=1.77:0.01}$ x + ${1:NUMERICAL:=3.53:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=0.965:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=-2,38:0,01}$ \\,x + ${1:NUMERICAL:=45,86:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,755:0,001}",
+      "Die Anpassung ist {1:MC:~gut~=akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1.00 $</td><td>$ 6.00 $</td><td>$ 8.00 $</td><td>$ 9.00 $</td><td>$ 15.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 5.01 $</td><td>$ 15.00 $</td><td>$ 19.00 $</td><td>$ 21.00 $</td><td>$ 33.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 8 $</td><td>$ 9 $</td></tr>\n    <tr><td>$ y $</td><td>$ 51{,}3 $</td><td>$ 49{,}2 $</td><td>$ 39{,}4 $</td><td>$ 34{,}7 $</td><td>$ 17{,}5 $</td><td>$ 21{,}6 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=2.00:0.01}$ x + ${1:NUMERICAL:=3.01:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=-4,12:0,01}$ \\,x + ${1:NUMERICAL:=54,17:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,937:0,001}",
+      "Die Anpassung ist {1:MC:~=gut~akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 3.00 $</td><td>$ 4.00 $</td><td>$ 11.00 $</td><td>$ 13.00 $</td><td>$ 19.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 9.00 $</td><td>$ 11.00 $</td><td>$ 25.00 $</td><td>$ 29.00 $</td><td>$ 41.05 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 5 $</td><td>$ 6 $</td><td>$ 8 $</td><td>$ 9 $</td></tr>\n    <tr><td>$ y $</td><td>$ 11{,}9 $</td><td>$ 20{,}6 $</td><td>$ 17{,}3 $</td><td>$ 31{,}4 $</td><td>$ 28 $</td><td>$ 26{,}7 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=2.00:0.01}$ x + ${1:NUMERICAL:=2.98:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=2,41:0,01}$ \\,x + ${1:NUMERICAL:=8,62:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,575:0,001}",
+      "Die Anpassung ist {1:MC:~gut~akzeptabel~=schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 3.00 $</td><td>$ 4.00 $</td><td>$ 10.00 $</td><td>$ 13.00 $</td><td>$ 18.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 9.00 $</td><td>$ 11.00 $</td><td>$ 23.00 $</td><td>$ 29.00 $</td><td>$ 39.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 5 $</td><td>$ 8 $</td><td>$ 9 $</td><td>$ 10 $</td></tr>\n    <tr><td>$ y $</td><td>$ 4{,}6 $</td><td>$ 13{,}9 $</td><td>$ 17{,}1 $</td><td>$ 15{,}9 $</td><td>$ 27{,}3 $</td><td>$ 23{,}6 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=2.00:0.01}$ x + ${1:NUMERICAL:=3.00:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=1,83:0,01}$ \\,x + ${1:NUMERICAL:=6,40:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,753:0,001}",
+      "Die Anpassung ist {1:MC:~gut~=akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 3.00 $</td><td>$ 4.00 $</td><td>$ 8.00 $</td><td>$ 10.00 $</td><td>$ 13.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 8.00 $</td><td>$ 13.04 $</td><td>$ 53.00 $</td><td>$ 85.00 $</td><td>$ 148.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 0 $</td><td>$ 2 $</td><td>$ 4 $</td><td>$ 6 $</td><td>$ 8 $</td><td>$ 9 $</td></tr>\n    <tr><td>$ y $</td><td>$ 34{,}2 $</td><td>$ 42{,}9 $</td><td>$ 45{,}2 $</td><td>$ 45 $</td><td>$ 38{,}9 $</td><td>$ 37{,}8 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=1.00:0.01}$ x^2 + ${1:NUMERICAL:=-2.00:0.01}$ x + ${1:NUMERICAL:=5.02:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=-0,49:0,01}$ \\,x^2 + ${1:NUMERICAL:=4,63:0,01}$ \\,x + ${1:NUMERICAL:=34,69:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,953:0,001}",
+      "Die Anpassung ist {1:MC:~=gut~akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 3.00 $</td><td>$ 6.00 $</td><td>$ 7.00 $</td><td>$ 9.00 $</td><td>$ 12.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 8.50 $</td><td>$ 29.00 $</td><td>$ 40.00 $</td><td>$ 68.06 $</td><td>$ 125.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 5 $</td><td>$ 6 $</td><td>$ 7 $</td><td>$ 8 $</td><td>$ 10 $</td></tr>\n    <tr><td>$ y $</td><td>$ 20{,}2 $</td><td>$ 3{,}6 $</td><td>$ 11{,}8 $</td><td>$ 8{,}8 $</td><td>$ 7{,}5 $</td><td>$ 18{,}6 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=1.01:0.01}$ x^2 + ${1:NUMERICAL:=-2.24:0.01}$ x + ${1:NUMERICAL:=6.07:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=0,60:0,01}$ \\,x^2 + ${1:NUMERICAL:=-6,76:0,01}$ \\,x + ${1:NUMERICAL:=26,15:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,791:0,001}",
+      "Die Anpassung ist {1:MC:~gut~=akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 2.00 $</td><td>$ 8.00 $</td><td>$ 9.00 $</td><td>$ 11.00 $</td><td>$ 18.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 5.00 $</td><td>$ 53.00 $</td><td>$ 68.00 $</td><td>$ 104.00 $</td><td>$ 293.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 7 $</td><td>$ 8 $</td><td>$ 9 $</td><td>$ 10 $</td></tr>\n    <tr><td>$ y $</td><td>$ 12{,}9 $</td><td>$ 8{,}5 $</td><td>$ 10 $</td><td>$ 16{,}7 $</td><td>$ 17{,}6 $</td><td>$ 28{,}3 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=1.00:0.01}$ x^2 + ${1:NUMERICAL:=-2.00:0.01}$ x + ${1:NUMERICAL:=5.00:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=0,77:0,01}$ \\,x^2 + ${1:NUMERICAL:=-7,37:0,01}$ \\,x + ${1:NUMERICAL:=24,21:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,950:0,001}",
+      "Die Anpassung ist {1:MC:~=gut~akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 3.00 $</td><td>$ 7.00 $</td><td>$ 11.00 $</td><td>$ 16.00 $</td><td>$ 19.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 8.00 $</td><td>$ 40.05 $</td><td>$ 104.00 $</td><td>$ 229.00 $</td><td>$ 328.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 6 $</td><td>$ 7 $</td><td>$ 8 $</td></tr>\n    <tr><td>$ y $</td><td>$ 30{,}1 $</td><td>$ 27{,}9 $</td><td>$ 11{,}7 $</td><td>$ 8{,}2 $</td><td>$ 19 $</td><td>$ 14{,}3 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=1.00:0.01}$ x^2 + ${1:NUMERICAL:=-2.00:0.01}$ x + ${1:NUMERICAL:=5.00:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=0,70:0,01}$ \\,x^2 + ${1:NUMERICAL:=-8,68:0,01}$ \\,x + ${1:NUMERICAL:=40,07:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,644:0,001}",
+      "Die Anpassung ist {1:MC:~gut~akzeptabel~=schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 8.00 $</td><td>$ 9.00 $</td><td>$ 14.00 $</td><td>$ 18.00 $</td><td>$ 19.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 53.00 $</td><td>$ 68.00 $</td><td>$ 173.00 $</td><td>$ 293.00 $</td><td>$ 328.54 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 4 $</td><td>$ 7 $</td><td>$ 10 $</td></tr>\n    <tr><td>$ y $</td><td>$ 39{,}8 $</td><td>$ 34{,}6 $</td><td>$ 18{,}1 $</td><td>$ 22{,}7 $</td><td>$ 11{,}2 $</td><td>$ 39{,}1 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=1.01:0.01}$ x^2 + ${1:NUMERICAL:=-2.23:0.01}$ x + ${1:NUMERICAL:=6.25:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=1,02:0,01}$ \\,x^2 + ${1:NUMERICAL:=-10,57:0,01}$ \\,x + ${1:NUMERICAL:=40,94:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,802:0,001}",
+      "Die Anpassung ist {1:MC:~gut~=akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 2.00 $</td><td>$ 3.00 $</td><td>$ 4.00 $</td><td>$ 5.00 $</td><td>$ 16.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 6.00 $</td><td>$ 5.51 $</td><td>$ -0.00 $</td><td>$ -13.50 $</td><td>$ -1548.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 0 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 5 $</td><td>$ 7 $</td><td>$ 9 $</td></tr>\n    <tr><td>$ y $</td><td>$ 124{,}5 $</td><td>$ 55{,}5 $</td><td>$ 48{,}8 $</td><td>$ 54{,}6 $</td><td>$ 48 $</td><td>$ 37{,}7 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die kubische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=-0.50:0.01}$ x^3 + ${1:NUMERICAL:=2.00:0.01}$ x^2 + ${1:NUMERICAL:=-0.98:0.01}$ x + ${1:NUMERICAL:=3.97:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=-0,44:0,01}$ \\,x^3 + ${1:NUMERICAL:=7,38:0,01}$ \\,x^2 + ${1:NUMERICAL:=-40,91:0,01}$ \\,x + ${1:NUMERICAL:=124,28:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,993:0,001}",
+      "Die Anpassung ist {1:MC:~=gut~akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1.00 $</td><td>$ 9.00 $</td><td>$ 15.00 $</td><td>$ 17.00 $</td><td>$ 20.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 4.50 $</td><td>$ -206.40 $</td><td>$ -1248.50 $</td><td>$ -1891.50 $</td><td>$ -3216.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 4 $</td><td>$ 5 $</td><td>$ 6 $</td><td>$ 7 $</td></tr>\n    <tr><td>$ y $</td><td>$ 193{,}5 $</td><td>$ 86{,}5 $</td><td>$ 64 $</td><td>$ 52{,}5 $</td><td>$ 34{,}8 $</td><td>$ 109{,}5 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die kubische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=-0.50:0.01}$ x^3 + ${1:NUMERICAL:=1.93:0.01}$ x^2 + ${1:NUMERICAL:=-0.36:0.01}$ x + ${1:NUMERICAL:=3.43:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=-0,83:0,01}$ \\,x^3 + ${1:NUMERICAL:=16,82:0,01}$ \\,x^2 + ${1:NUMERICAL:=-89,99:0,01}$ \\,x + ${1:NUMERICAL:=181,96:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,832:0,001}",
+      "Die Anpassung ist {1:MC:~gut~=akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1.00 $</td><td>$ 6.00 $</td><td>$ 10.00 $</td><td>$ 14.00 $</td><td>$ 15.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 4.50 $</td><td>$ -38.35 $</td><td>$ -306.00 $</td><td>$ -989.50 $</td><td>$ -1248.50 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 5 $</td><td>$ 7 $</td><td>$ 10 $</td></tr>\n    <tr><td>$ y $</td><td>$ 19{,}8 $</td><td>$ 37{,}7 $</td><td>$ 48{,}1 $</td><td>$ 43{,}1 $</td><td>$ 45{,}6 $</td><td>$ 81{,}3 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die kubische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=-0.50:0.01}$ x^3 + ${1:NUMERICAL:=2.07:0.01}$ x^2 + ${1:NUMERICAL:=-1.47:0.01}$ x + ${1:NUMERICAL:=4.41:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=0,45:0,01}$ \\,x^3 + ${1:NUMERICAL:=-7,18:0,01}$ \\,x^2 + ${1:NUMERICAL:=35,54:0,01}$ \\,x + ${1:NUMERICAL:=-8,37:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,990:0,001}",
+      "Die Anpassung ist {1:MC:~=gut~akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 5.00 $</td><td>$ 7.00 $</td><td>$ 10.00 $</td><td>$ 12.00 $</td><td>$ 17.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ -13.50 $</td><td>$ -74.90 $</td><td>$ -306.96 $</td><td>$ -584.00 $</td><td>$ -1891.50 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 5 $</td><td>$ 6 $</td><td>$ 8 $</td><td>$ 9 $</td></tr>\n    <tr><td>$ y $</td><td>$ 69{,}2 $</td><td>$ 72{,}3 $</td><td>$ 45{,}4 $</td><td>$ 63{,}4 $</td><td>$ 60 $</td><td>$ 57 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die kubische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=-0.49:0.01}$ x^3 + ${1:NUMERICAL:=1.66:0.01}$ x^2 + ${1:NUMERICAL:=2.18:0.01}$ x + ${1:NUMERICAL:=-4.51:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=-0,18:0,01}$ \\,x^3 + ${1:NUMERICAL:=3,71:0,01}$ \\,x^2 + ${1:NUMERICAL:=-24,27:0,01}$ \\,x + ${1:NUMERICAL:=108,11:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,429:0,001}",
+      "Die Anpassung ist {1:MC:~gut~akzeptabel~=schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1.00 $</td><td>$ 4.00 $</td><td>$ 10.00 $</td><td>$ 12.00 $</td><td>$ 16.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 4.50 $</td><td>$ 0.00 $</td><td>$ -306.00 $</td><td>$ -581.00 $</td><td>$ -1548.00 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 4 $</td><td>$ 5 $</td><td>$ 6 $</td><td>$ 8 $</td></tr>\n    <tr><td>$ y $</td><td>$ 51{,}9 $</td><td>$ 76{,}5 $</td><td>$ 44{,}6 $</td><td>$ 46{,}9 $</td><td>$ 77{,}5 $</td><td>$ 106{,}1 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die kubische Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=-0.51:0.01}$ x^3 + ${1:NUMERICAL:=2.16:0.01}$ x^2 + ${1:NUMERICAL:=-1.91:0.01}$ x + ${1:NUMERICAL:=4.95:0.01}",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=0,57:0,01}$ \\,x^3 + ${1:NUMERICAL:=-5,35:0,01}$ \\,x^2 + ${1:NUMERICAL:=13,55:0,01}$ \\,x + ${1:NUMERICAL:=50,55:0,01}",
+      "$ R^2 = ${1:NUMERICAL:=0,743:0,001}",
+      "Die Anpassung ist {1:MC:~gut~=akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 3.00 $</td><td>$ 5.00 $</td><td>$ 16.00 $</td><td>$ 17.00 $</td><td>$ 20.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 14.88 $</td><td>$ 27.11 $</td><td>$ 805.13 $</td><td>$ 993.02 $</td><td>$ 2440.60 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 5 $</td><td>$ 6 $</td><td>$ 8 $</td></tr>\n    <tr><td>$ y $</td><td>$ 4{,}2 $</td><td>$ 6{,}5 $</td><td>$ 9{,}7 $</td><td>$ 8{,}3 $</td><td>$ 17{,}7 $</td><td>$ 32{,}8 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die exponentielle Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=6.05:0.01}$ \\cdot exp( ${1:NUMERICAL:=0.30:0.01}$ x) $",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=2,23:0,01}$ \\cdot \\exp( ${1:NUMERICAL:=0,33:0,01}$ \\,x) $",
+      "$ R^2 = ${1:NUMERICAL:=0,943:0,001}",
+      "Die Anpassung ist {1:MC:~=gut~akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 7.00 $</td><td>$ 10.00 $</td><td>$ 12.00 $</td><td>$ 13.00 $</td><td>$ 18.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 8.36 $</td><td>$ 13.46 $</td><td>$ 18.54 $</td><td>$ 21.76 $</td><td>$ 48.42 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 5 $</td><td>$ 8 $</td><td>$ 9 $</td></tr>\n    <tr><td>$ y $</td><td>$ 9{,}6 $</td><td>$ 10{,}6 $</td><td>$ 8{,}1 $</td><td>$ 12{,}7 $</td><td>$ 33{,}4 $</td><td>$ 54{,}3 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die exponentielle Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=2.73:0.01}$ \\cdot exp( ${1:NUMERICAL:=0.16:0.01}$ x) $",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=5,14:0,01}$ \\cdot \\exp( ${1:NUMERICAL:=0,23:0,01}$ \\,x) $",
+      "$ R^2 = ${1:NUMERICAL:=0,827:0,001}",
+      "Die Anpassung ist {1:MC:~gut~=akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1.00 $</td><td>$ 8.00 $</td><td>$ 11.00 $</td><td>$ 17.00 $</td><td>$ 18.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 2.51 $</td><td>$ 4.39 $</td><td>$ 5.58 $</td><td>$ 9.03 $</td><td>$ 9.78 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 5 $</td><td>$ 6 $</td><td>$ 7 $</td><td>$ 8 $</td><td>$ 9 $</td></tr>\n    <tr><td>$ y $</td><td>$ 6{,}5 $</td><td>$ 20{,}8 $</td><td>$ 26{,}9 $</td><td>$ 39{,}2 $</td><td>$ 59{,}5 $</td><td>$ 69{,}1 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die exponentielle Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=2.32:0.01}$ \\cdot exp( ${1:NUMERICAL:=0.08:0.01}$ x) $",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=4,67:0,01}$ \\cdot \\exp( ${1:NUMERICAL:=0,30:0,01}$ \\,x) $",
+      "$ R^2 = ${1:NUMERICAL:=0,994:0,001}",
+      "Die Anpassung ist {1:MC:~=gut~akzeptabel~schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 3.00 $</td><td>$ 8.00 $</td><td>$ 9.00 $</td><td>$ 16.00 $</td><td>$ 17.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 9.77 $</td><td>$ 15.43 $</td><td>$ 17.06 $</td><td>$ 32.98 $</td><td>$ 35.92 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 3 $</td><td>$ 5 $</td><td>$ 6 $</td><td>$ 7 $</td></tr>\n    <tr><td>$ y $</td><td>$ 5 $</td><td>$ 4{,}9 $</td><td>$ 11{,}7 $</td><td>$ 17{,}7 $</td><td>$ 9{,}7 $</td><td>$ 11{,}2 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die exponentielle Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=7.35:0.01}$ \\cdot exp( ${1:NUMERICAL:=0.09:0.01}$ x) $",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=5,47:0,01}$ \\cdot \\exp( ${1:NUMERICAL:=0,14:0,01}$ \\,x) $",
+      "$ R^2 = ${1:NUMERICAL:=0,574:0,001}",
+      "Die Anpassung ist {1:MC:~gut~akzeptabel~=schwach}."
     ]
   },
   {
-    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 4.00 $</td><td>$ 7.00 $</td><td>$ 12.00 $</td><td>$ 14.00 $</td><td>$ 19.00 $</td></tr>\n    <tr><td>$ y $</td><td>$ 7.34 $</td><td>$ 11.59 $</td><td>$ 24.53 $</td><td>$ 33.12 $</td><td>$ 70.13 $</td></tr>\n</table>",
+    "einleitung": "Gegeben sind die folgenden Wertepaare:<table class=\"TabelleEinleitung\">\n    <tr><td>$ x $</td><td>$ 1 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 8 $</td><td>$ 9 $</td><td>$ 10 $</td></tr>\n    <tr><td>$ y $</td><td>$ 7 $</td><td>$ 8{,}8 $</td><td>$ 6{,}6 $</td><td>$ 82{,}2 $</td><td>$ 111{,}7 $</td><td>$ 65 $</td></tr>\n</table>",
     "fragen": [
       "Bestimme die exponentielle Regressionsfunktion.",
-      "Bestimme das Bestimmtheitsmaß $ R^2 $."
+      "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
+      "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach."
     ],
     "antworten": [
-      "$ y = ${1:NUMERICAL:=4.03:0.01}$ \\cdot exp( ${1:NUMERICAL:=0.15:0.01}$ x) $",
-      "$ R^2 = ${1:NUMERICAL:=1.000:0.001}"
+      "$ f(x) = ${1:NUMERICAL:=3,40:0,01}$ \\cdot \\exp( ${1:NUMERICAL:=0,34:0,01}$ \\,x) $",
+      "$ R^2 = ${1:NUMERICAL:=0,863:0,001}",
+      "Die Anpassung ist {1:MC:~gut~=akzeptabel~schwach}."
     ]
   }
 ]

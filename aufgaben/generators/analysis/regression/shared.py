@@ -9,7 +9,7 @@ Dann liefert die Regression exakt die wahren Koeffizienten zurück.
 import math
 import random
 
-from aufgaben.core.placeholders import numerical_analysis_calc
+from aufgaben.core.placeholders import numerical, numerical_analysis_calc
 
 
 def fmt_number(value: float, max_decimals: int = 2) -> str:
@@ -215,6 +215,17 @@ def model_plausible(
     return True
 
 
+def koeffizient_feld(coeff: float) -> str:
+    """Eingabefeld eines Koeffizienten.
+
+    Kleine Koeffizienten (|c| < 0,1) bekommen eine engere Toleranz, sonst
+    würde bei 0,01 auch 0 oder 0,02 als richtig gelten.
+    """
+    if 1e-9 < abs(coeff) < 0.1:
+        return numerical(coeff, tolerance=0.001, decimals=3)
+    return numerical_analysis_calc(coeff)
+
+
 def poly_function_answer(
     coeffs_low_to_high: list[float],
     var: str = "x",
@@ -225,7 +236,7 @@ def poly_function_answer(
     parts: list[str] = [f"$ {func_name}({var}) = $"]
     for index in range(degree, -1, -1):
         coeff = coeffs_low_to_high[index]
-        parts.append(numerical_analysis_calc(coeff))
+        parts.append(koeffizient_feld(coeff))
         if index >= 2:
             parts.append(f"$ \\,{var}^{index} + $")
         elif index == 1:

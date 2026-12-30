@@ -17,7 +17,7 @@ c) Die Wirkung lässt spürbar nach, sobald die Konzentration unter 25 mg/l fäl
 
 **Lösung zu a): Regressionsfunktion bestimmen**
 
-Zunächst wird die Abweichungssumme aufgestellt – für jeden Datenpunkt die quadrierte Abweichung zwischen Messwert und Funktionswert:
+Zunächst wird die Summe der quadrierten Abweichungen aufgestellt – für jeden Datenpunkt die quadrierte Abweichung zwischen Messwert und Funktionswert:
 
 $$\begin{aligned}
 S(a,b,c)=\;&\big(0-K(0)\big)^2+\big(28-K(2)\big)^2 \\
@@ -36,7 +36,7 @@ $$S'_{b,c}(a)=0, \qquad S'_{a,c}(b)=0, \qquad S'_{a,b}(c)=0$$
 56a+12b+4c &= 84
 \end{aligned}$$-->
 
-Dieses LGS kann mit dem GTR oder dem Gauß-Algorithmus gelöst werden. Die Lösung lautet $a=-2$, $b=16$ und $c=1$, also
+Diese drei Bedingungen bilden ein lineares Gleichungssystem (LGS), das der Taschenrechner löst. Die Lösung lautet $a=-2$, $b=16$ und $c=1$, also
 
 $$K(t)=-2t^2+16t+1.$$
 
