@@ -14,7 +14,8 @@ layout: module
 {% endcomment %}
 {% assign check = site.data.checks | where: "check_id", page.check_id | first %}
 <div class="ab-werkzeug">
-    <label><input type="checkbox" id="ab-loesungen-schalter"> Lösungsblatt anzeigen und mitdrucken</label>
+    <label><input type="checkbox" id="ab-inline-schalter" autocomplete="off"> Lösungen bei den Aufgaben zeigen</label>
+    <label><input type="checkbox" id="ab-loesungen-schalter"> Lösungsblatt anhängen</label>
     <button type="button" class="knopf" onclick="window.print()"><i class="fa-solid fa-print" aria-hidden="true"></i> Drucken</button>
 </div>
 
