@@ -14,12 +14,15 @@
 //                                      data-raum="n" (Summe) oder "a,b,c" (je Auftrag) Schreibzeilen
 //   [data-ab-test="i,j,…"|"auto"]      Abschlusscheck (Indizes 0-basiert, je Blatt gewählt); auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
+// Lösungen bei den Aufgaben (zweiter Schalter): modules/arbeitsblatt-loesungen.js. Antworten der Bausteine stehen dafür
+// am Feld: data-wert (Lücke, Zelle), data-richtig (Ankreuzkästchen).
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261228-achsen";
 import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261228-achsen";
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261228-achsen";
 import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261229-zeile";
+import { loesungenUmschalter } from "./modules/arbeitsblatt-loesungen.js?v=20261230-loesung";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";
 
 const body = document.body;
@@ -34,7 +37,7 @@ const ctx = {
 };
 const basis = `/lernbereiche/${ctx.gebiet}/${ctx.lernbereich}`;
 
-const loesungen = []; // { titel, el }
+const loesungen = []; // { titel, el, art, ort }: ort = Element des Blatts, zu dem die Lösung gehört
 
 function indexListe(raw) {
     return String(raw || "")
@@ -55,6 +58,11 @@ function el(tag, cls, html) {
     if (html != null) e.innerHTML = formelnMaskieren(html);
     return e;
 }
+
+// Lücke bzw. Kästchen mit hinterlegter Antwort (sichtbar erst mit „Lösungen bei den Aufgaben“)
+const attribut = (wert) => String(wert).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const lueckeMit = (wert, stil = "") => `<span class="ab-luecke" data-wert="${attribut(wert)}"${stil}></span>`;
+const kreuzMit = (text, richtig) => `<span class="ab-kreuz"${richtig ? " data-richtig" : ""}>${text}</span>`;
 
 // Darstellung einer Trainingsaufgabe. Wertetabellen (Kopfzeile ab der zweiten Spalte nur Zahlen) bekommen
 // normale statt fetter x-Werte wie die Wertetabellen im Text des Blatts (.ab-zahlenkopf).
@@ -178,7 +186,10 @@ function intervallDruck(roh) {
     };
     const teile = [...roh.matchAll(/\$(I(?:_\d)?)=([([])\$(\{[^}]*\})\$; ?\$(\{[^}]*\})\$([)\]])\$/g)];
     const html = teile
-        .map(([, name]) => `<span style="display:inline-block; margin-right:6mm">$${name}=$ <span class="ab-luecke" style="min-width:38mm"></span><span class="ab-optionen"><span class="ab-kreuz">existiert nicht</span></span></span>`)
+        .map(([, name, auf, links, rechts, zu]) => {
+            const wert = grenze(links) === null ? "–" : `$${auf}${grenze(links)};${grenze(rechts)}${zu}$`;
+            return `<span style="display:inline-block; margin-right:6mm">$${name}=$ ${lueckeMit(wert, ' style="min-width:38mm"')}<span class="ab-optionen">${kreuzMit("existiert nicht", wert === "–")}</span></span>`;
+        })
         .join("");
     const loesung = teile
         .map(([, name, auf, links, rechts, zu]) =>
@@ -202,7 +213,7 @@ function clozeDruck(text, mitDiagramm = false) {
     let formulieren = false;
     // Mehrere einzelne Felder mit „keine Lösung“ in einer Antwort (x_1 = …  x_2 = …): je Feld ein eigenes Kästchen
     const optionalEinzeln = !/eingabe-gruppe/.test(roh) && (roh.match(/NUMERICAL_OPT/g) || []).length > 1;
-    const kreuzNichtExistent = '<span class="ab-optionen"><span class="ab-kreuz">existiert nicht</span></span>';
+    const kreuzNichtExistent = (richtig) => `<span class="ab-optionen">${kreuzMit("existiert nicht", richtig)}</span>`;
     const ersetze = (druck) =>
         roh.replace(CLOZE, (m, typ, inhalt) => {
             if (typ === "MC" || typ === "MULTICHOICE") {
@@ -214,7 +225,7 @@ function clozeDruck(text, mitDiagramm = false) {
                     formulieren = true;
                     return "";
                 }
-                const kaesten = optionen.map((o) => `<span class="ab-kreuz">${o.replace(/^=/, "")}</span>`).join("");
+                const kaesten = optionen.map((o) => kreuzMit(o.replace(/^=/, ""), o.startsWith("="))).join("");
                 return `<span class="ab-optionen">${kaesten}</span>`;
             }
             // Zahl oder „existiert nicht“ (Training: Feld mit Kästchen „keine Lösung“). Auf Papier eine Lücke,
@@ -225,9 +236,10 @@ function clozeDruck(text, mitDiagramm = false) {
                 const [wert, tol = "0"] = inhalt.replace(/^=/, "").split(":");
                 if (wert === "NONE") keine = true;
                 if (!druck && wert === "NONE") return optionalEinzeln ? "existiert nicht" : "";
-                if (!druck) return `<span class="ab-wert">${zahlLoesung(wert, parseFloat(tol.replace(",", ".")) || 0, false)}</span>`;
-                if (optionalEinzeln) return `<span class="ab-luecke"></span>${kreuzNichtExistent}`;
-                return mitText ? '<span class="ab-luecke"></span>' : "";
+                const zahl = wert === "NONE" ? "–" : zahlLoesung(wert, parseFloat(tol.replace(",", ".")) || 0, false);
+                if (!druck) return `<span class="ab-wert">${zahl}</span>`;
+                if (optionalEinzeln) return `${lueckeMit(zahl)}${kreuzNichtExistent(wert === "NONE")}`;
+                return mitText ? lueckeMit(zahl) : "";
             }
             if (typ === "NUMERICAL") {
                 const [wert, tol = "0"] = inhalt.replace(/^=/, "").split(":");
@@ -235,12 +247,14 @@ function clozeDruck(text, mitDiagramm = false) {
                 const liesAb = mitDiagramm && toleranz >= 0.5;
                 if (liesAb) ablesen = true;
                 else rechnen = true;
-                if (!druck) return `<span class="ab-wert">${zahlLoesung(wert, toleranz, liesAb)}</span>`;
-                return mitText ? '<span class="ab-luecke"></span>' : "";
+                const zahl = zahlLoesung(wert, toleranz, liesAb);
+                if (!druck) return `<span class="ab-wert">${zahl}</span>`;
+                return mitText ? lueckeMit(zahl) : "";
             }
             rechnen = true;
-            if (!druck) return inhalt.replace(/^=/, "").split("~")[0];
-            return mitText ? '<span class="ab-luecke"></span>' : "";
+            const wort = inhalt.replace(/^=/, "").split("~")[0];
+            if (!druck) return wort;
+            return mitText ? lueckeMit(wort) : "";
         });
     let html = ersetze(true);
     let loesung = ersetze(false);
@@ -248,7 +262,7 @@ function clozeDruck(text, mitDiagramm = false) {
         // Gruppe aus x_1 und x_2 (Nullstellen): Das Kästchen gilt für beide Werte und nennt sie deshalb.
         const beide = /eingabe-gruppe[^]*x_1[^]*x_2/.test(roh);
         const hinweis = beide ? "$x_1$ und $x_2$ existieren nicht" : "existiert nicht";
-        html += `<span class="ab-optionen"><span class="ab-kreuz">${hinweis}</span></span>`;
+        html += `<span class="ab-optionen">${kreuzMit(hinweis, keine)}</span>`;
         if (keine) loesung = hinweis;
     }
     const raum = rechnen ? 4 : ablesen ? 1 : formulieren ? 2 : auswahl ? 0 : 2;
@@ -337,6 +351,10 @@ async function training(host) {
             const raum = raumVorgabe[Math.min(...inDarstellung)];
             if (raum !== 0) box.appendChild(rechenraum(Number.isInteger(raum) ? raum : 4));
             lsgInhalt.appendChild(darstellungMitLoesungen(a, felder));
+            felder.forEach(([feld, k]) => {
+                const zelle = box.querySelector(`.ab-training-visual [data-feld="${feld}"]`);
+                if (zelle) zelle.dataset.wert = formelnMaskieren(clozeDruck(a.antworten[k] || "").loesung);
+            });
         }
         // Eine einzige Teilaufgabe ohne Buchstaben.
         const listenklasse = teile.length > 1 ? "ab-teilaufgaben" : "ab-teilaufgaben ab-teilaufgaben--einzeln";
@@ -357,7 +375,7 @@ async function training(host) {
             // auf Papier „a = ___“ ohne Rechenraum.
             const variable = /^[a-zA-Z]$/.test(frage.trim()) ? frage.trim() : null;
             const li = variable
-                ? el("li", "ab-wertfrage", `$${variable}=$ <span class="ab-luecke"></span>`)
+                ? el("li", "ab-wertfrage", `$${variable}=$ ${lueckeMit(d.loesung)}`)
                 : el("li", null, `${gleichungssystemAbsetzen(frage)}${d.html ? `<div class="ab-antwortzeile">${d.html}</div>` : ""}`);
             const raum = Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : variable ? 0 : d.raum;
             if (raum) li.appendChild(rechenraum(raum));
@@ -369,7 +387,7 @@ async function training(host) {
             lsgInhalt.appendChild(lsg);
         }
         host.appendChild(box);
-        loesungen.push({ titel, el: eigene.get(i) || lsgInhalt });
+        loesungen.push({ titel, el: eigene.get(i) || lsgInhalt, art: "training", ort: box });
     });
 }
 
@@ -424,7 +442,7 @@ async function fehlerFinden(host) {
         ol.appendChild(li);
     });
     host.appendChild(ol);
-    loesungen.push({ titel, el: aufloesung });
+    loesungen.push({ titel, el: aufloesung, art: "fehler", ort: host });
 }
 
 /* ---- Abschlusscheck ---- */
@@ -441,7 +459,9 @@ async function test(host) {
         const li = el("li", null, `<p>${f.frage}</p>`);
         const opts = el("div", "ab-optionen ab-optionen--sc");
         reihenfolge.forEach((k, pos) => {
-            opts.appendChild(el("span", "ab-kreuz", `${"ABCD"[pos]})&nbsp;${f.antworten[k]}`));
+            const option = el("span", "ab-kreuz", `${"ABCD"[pos]})&nbsp;${f.antworten[k]}`);
+            if (k === 0) option.dataset.richtig = "";
+            opts.appendChild(option);
         });
         li.appendChild(opts);
         ol.appendChild(li);
@@ -458,12 +478,12 @@ async function test(host) {
         lsg.appendChild(eintrag);
     });
     host.appendChild(ol);
-    loesungen.push({ titel, el: lsg });
+    loesungen.push({ titel, el: lsg, art: "test", ort: host });
 }
 
 /* ---- Lösungen aus dem Text der Quelldatei ---- */
 function textLoesung(block) {
-    loesungen.push({ titel: block.dataset.titel || "", el: block });
+    loesungen.push({ titel: block.dataset.titel || "", el: block, art: "text", ort: block.parentElement, nach: block.previousElementSibling });
 }
 
 // Venn-Diagramme (Musterbeispiel, Trainingsaufgabe): Es wird nichts abgelesen, auf dem Papier genügen 52 mm Höhe.
@@ -727,7 +747,8 @@ function mitFolgendemZusammenhalten(wurzel) {
         reserve.set(e, Math.min(bedarf(folge) + Math.max(0, luecke - SICHERHEIT), 200 * MM));
     });
     // Trainingsaufgabe und Abschlusscheck dürfen umbrechen (CSS), aber nur, wenn sie nicht auf eine Seite passen.
-    wurzel.querySelectorAll(".ab-aufgabe:has([data-ab-training]), .ab-aufgabe:has([data-ab-test])").forEach((s) => {
+    const lang = ".ab-aufgabe:has([data-ab-training]), .ab-aufgabe:has([data-ab-test])";
+    [...(wurzel.matches(lang) ? [wurzel] : []), ...wurzel.querySelectorAll(lang)].forEach((s) => {
         if (s.offsetHeight < 240 * MM) s.classList.add("ab-ungeteilt");
     });
 
@@ -735,6 +756,28 @@ function mitFolgendemZusammenhalten(wurzel) {
         e.classList.add("ab-ueberleitung");
         e.style.setProperty("--ab-folge", `${Math.round(r)}px`);
     });
+}
+
+// Gelöste Fassungen der Aufgaben sind anders hoch: Umbruchhilfen in Druckgröße neu bemessen.
+function umbruchNeu(kopien) {
+    kopien.forEach((k) => {
+        k.classList.remove("ab-ungeteilt");
+        k.querySelectorAll(".ab-ueberleitung").forEach((e) => {
+            e.classList.remove("ab-ueberleitung");
+            e.style.removeProperty("--ab-folge");
+        });
+    });
+    papier.style.transform = "none";
+    // Diagramme und lange Formeln des Lösungsblatts sind für die Satzbreite gemacht; im eingerückten Kasten verkleinern
+    kopien.flatMap((k) => [...k.querySelectorAll(".ab-eingeblendet .js-plotly-plot, mjx-container")]).forEach((d) => {
+        const breite = d.querySelector(".main-svg, mjx-math")?.getBoundingClientRect().width;
+        const halter = d.parentElement.closest("p, li, td, div");
+        const stil = getComputedStyle(halter);
+        const platz = halter.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight);
+        if (breite > platz && platz > 0) d.style.zoom = (platz / breite - 0.002).toFixed(3);
+    });
+    kopien.forEach(mitFolgendemZusammenhalten);
+    papier.style.removeProperty("transform");
 }
 
 // Bildschirm: Das Papier (immer in Druckbreite gesetzt) als Ganzes auf die Modulbreite skalieren, wie ein PDF in
@@ -757,6 +800,13 @@ schalter?.addEventListener("change", () => {
     body.classList.toggle("ab-ohne-loesungen", !schalter.checked);
 });
 
+// Lösungen direkt bei den Aufgaben; bedienbar, sobald das Blatt steht
+const inlineSchalter = document.getElementById("ab-inline-schalter");
+const umschalten = loesungenUmschalter(dokument.querySelector(".ab-inhalt"), loesungen, umbruchNeu);
+inlineSchalter?.addEventListener("change", () => {
+    if (body.classList.contains("ab-bereit")) umschalten(inlineSchalter.checked);
+});
+
 // Check-Liste im Modulkopf: Checks mit Blatt führen zu ihrer Seite (arbeitsblaetter.json: check_id → URL), die übrigen sind
 // gesperrt. Werkzeugleiste (Tipps, Beispiel, Notizen) auf den Check des Blatts einstellen.
 async function checkListeUndWerkzeuge() {
@@ -772,4 +822,7 @@ async function checkListeUndWerkzeuge() {
 checkListeUndWerkzeuge().catch(() => {});
 
 // Auch nach einem Fehler im Aufbau zeigen: Das Papier ist bis ab-bereit verborgen.
-aufbauen().finally(() => body.classList.add("ab-bereit"));
+aufbauen().finally(() => {
+    body.classList.add("ab-bereit");
+    if (inlineSchalter?.checked) umschalten(true);
+});

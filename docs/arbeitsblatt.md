@@ -16,7 +16,7 @@ Ein druckfertiges Arbeitsblatt zu genau einem Check für den analogen Unterricht
 | Auswahl | Genau ein Check |
 | Nutzer | Lehrkraft (verteilt), Lernende (bearbeiten auf Papier) |
 | Umfang | Keine formale Grenze; reichhaltigere Checks ergeben längere Blätter |
-| Lösungen | Getrenntes Lösungsblatt, beim Drucken zuschaltbar |
+| Lösungen | Getrenntes Lösungsblatt und Lösungen direkt bei den Aufgaben, beides beim Drucken einzeln zuschaltbar |
 | Ausgabe | A4, druckfertig; Satzqualität ist Ziel („sehr sauber gesetzt“), Start pragmatisch über Druck-CSS |
 
 ## Didaktische Grundlage
@@ -214,6 +214,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 
 - Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Abschlusscheck (Buchstaben, dazu die Fehlvorstellung jeder falschen Antwort).
 - Lösungen der KI-Stellen stehen in der Quelldatei direkt bei der Aufgabe (`<div class="ab-loesung" data-titel="…">`) und werden beim Aufbau ins Lösungsblatt verschoben.
+- **Lösungen bei den Aufgaben** (2026-12-30): Der Schalter „Lösungen bei den Aufgaben zeigen“ gilt für das ganze Blatt. Karoflächen und Schreiblinien entfallen, dafür steht die Lösung hinter der (Teil-)Aufgabe; Lücken, Tabellen und Kreuze füllt er an Ort und Stelle, soweit sie sich eindeutig zuordnen lassen, sonst steht die Lösung darunter. Verschobene Seitenumbrüche sind dabei in Ordnung; ausgeschaltet bleibt das Blatt unverändert. Damit die Zuordnung gelingt: Lösungen mit a), b), c) wie die Aufgabe gliedern, Lückenrechnungen und Ausfülltabellen in der Lösung in derselben Form wie in der Aufgabe schreiben. Technik: `assets/js/modules/arbeitsblatt-loesungen.js`.
 - Rechnungen zeigen gerundete Zwischenergebnisse, damit Lernende einzelne Schritte nachvollziehen können; jede Zeile muss mit den angegebenen Zahlen nachrechenbar sein (Regel in `docs/inhalte.md`, entschieden 2026-12-08).
 
 ## Entschieden, nicht melden
