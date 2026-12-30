@@ -60,4 +60,6 @@ Nach `deadstock.css` die Farben der Stufe laden, nach `bilder.js` die Zeichnunge
 | Online-Shop | `Ware.ONLINESHOP` | `shop.css`, `bilder-shop.js` | `DeadBilder.angebot` | `DeadBilder.versand` |
 | Prüfzentrum | `Ware.PRUEFZENTRUM` | bei Bedarf `bilder-pruefzentrum.js` | `DeadBilder.vitrine` | `DeadBilder.zentrum` |
 
+Jede Kulisse zeichnet zwei Bilder: in der Auswahl den Betrieb der Stufe, während der Fragen (`Kapitel.S` gesetzt) ein ruhiges.
+
 Neue Personen und Bilder für die Läufe kommen in die Datei der Stufe (`Object.assign(LEUTE, { … })`), `DeadBilder.stift` enthält das Zeichenwerkzeug. Antworten durch Antippen: `../kapitel-baustein/README.md`.

@@ -17,7 +17,8 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Spi
 - `marktbild.js` (`Marktbild`): Marktdiagramm mit Ablesen und Legende; die Rechnerkarte kommt aus `../velotec-gemeinsam/werkzeug.js`.
 - `velotec-2.css`: Farben des Spiels und leuchtende Bilder auf angekündigten Karten. Auch in den Kapiteln laden, nach `../velotec-gemeinsam/velotec.css`.
 - `bilder.js` (`VeloBilder2`, braucht `../velotec-gemeinsam/bilder.js`), Stil „Blaue Stunde“: Zeichenweise und Goldton aus Spiel 1, dazu Glas, Stahl und Großstadtlicht.
-  - `zentrale`: Startseite mit Turm, Fertigungshalle, Autotransporter und Drohnen. Die Werkstatt aus Spiel 1 steht als Denkmal unter einer Glashaube.
+  - `start`: Startseite, `zentrale` mit einer drehenden Weltkugel und Lieferwegen neben Stufe 1 und der Stadt am unteren Rand.
+  - `zentrale`: oberer Teil der Startseite mit Turm, Fertigungshalle, Autotransporter und Drohnen. Die Werkstatt aus Spiel 1 steht als Denkmal unter einer Glashaube.
   - `fabrik(c, W, H, t, { modell })`: Kulisse der Stufe Fabrik: geschlossene Halle mit Hochregalen und Rolltoren, ohne Ausblick, damit sie sich vom Konzern abhebt. Ohne `modell` (Auswahl) läuft unten die Fertigungslinie mit Robotern, mit `modell` (Fragen) steht der gewählte Anhänger still auf der Hebebühne.
   - `konzern(c, W, H, t, { modell })`: Kulisse der Stufe Konzern; `modell` ist der Helm auf dem Sockel, auf der Auswahl bleibt er weg.
   - `helm(c, x, y, s, art)`: `stadt`, `kinder`, `renn`, `gold` (Sonderedition).

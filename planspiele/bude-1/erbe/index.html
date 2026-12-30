@@ -23,6 +23,7 @@
 <script src="../../bude-gemeinsam/glueck.js"></script>
 <script src="../../bude-gemeinsam/werkzeug.js"></script>
 <script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="../../bude-gemeinsam/kulissen.js"></script>
 <script src="logik.js"></script>
 <script>
 'use strict';
@@ -92,7 +93,7 @@
       start: { titel: 'Welches Rad nimmst du mit?', text: 'Herr Krause geht in Rente und schenkt deiner Klasse eines seiner Glücksräder. Beim Schulfest soll es Geld für die Klassenfahrt bringen. Such dir eins aus. Danach kommen deine Leute mit Fragen, und du entscheidest, wie hoch der Hauptgewinn ist.' },
       tipp: { von: 'Von der Losbude nebenan', knopf: 'An der Losbude fragen' }, kauf: { wer: 'Schülerfirma' },
     },
-    leute: B.LEUTE, bild: (x, w, h, m) => B.radkarte(x, w, h, m.key), kulisse: B.schulfest, links, rechts, rechner: W.rechner, male, meldung,
+    leute: B.LEUTE, bild: (x, w, h, m) => B.radkarte(x, w, h, m.key), kulisse: BudeKulissen.schulfest, links, rechts, rechner: W.rechner, male, meldung,
     wertText: q => q.einheit === '%' ? Glueck.pct(q.soll / 100) : eur(q.soll),
     bilanz(s) {
       const [a, b] = RAEDER.filter(m => m !== s.rad);

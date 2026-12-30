@@ -22,8 +22,9 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 | `binomial.js` | `Binomial`: Binomialverteilung (`verteilung(n, p)`), Prozentschreibweise, die drei Hauptpreise der Stufe Oktoberfest (`PREISE`). Ohne Browser nutzbar. |
 | `testen.js` | `Testen`: die drei Räder der Stufe Las Vegas (`RAEDER`), Regel „ab / bis k Treffern stilllegen“ für beide Seiten (`still`, `weiter`, `grenzeEhrlich`, `grenzeGezinkt`), Schreibweisen. Ohne Browser nutzbar. |
 | `werkzeug.js` | `BudeWerkzeug`: Verteilungstabelle (`tabelle()`), Gleichungslöser (`gleichungen()`), Binomial-Rechner (`binomial(ausfall)`), Säulendiagramm (`saeulen`, `bereich`); `rechner` an `Kapitel.starte` bedient alle drei |
-| `bilder.js` | `BudeBilder`: Räder, Kulissen, Kartenbilder, Schlange, Kassenlauf, Plakat (`plakat`), Auszahlungslauf (`auszahlungslauf`), Personen (`LEUTE`), Farben; für das Oktoberfest Preise (`preisbild`), Bühnenrad (`buehnenrad`, `winkel`, `stelle`), Kapitelkulisse (`festzelt`), Personen (`FESTLEUTE`) |
-| `vegas.js` | `BudeVegas`: Las Vegas im Kapitel mit Rädern (`rad`, `radkarte`), Kulisse (`kasino`), Personen (`LEUTE`), dem Werkzeug „Zwei Histogramme übereinander“ (`zweiHistogramme`) und dem Lauf vieler Probeläufe (`radwand`, `punkte`, `grenzlinie`, `achse`) |
+| `bilder.js` | `BudeBilder`: Räder, Personen in den Kulissen (`mensch`), Kartenbilder, Schlange, Kassenlauf, Plakat (`plakat`), Auszahlungslauf (`auszahlungslauf`), Personen (`LEUTE`), Farben; für das Oktoberfest Preise (`preisbild`), Bühnenrad (`buehnenrad`, `winkel`, `stelle`), Personen (`FESTLEUTE`) |
+| `kulissen.js` | `BudeKulissen`, nach `bilder.js` laden: alle Hintergründe, `schulfest`, `oktoberfest` und `vegas` für die Startseite, `schulhof`, `festwiese` und `kasino` für die Kapitel |
+| `vegas.js` | `BudeVegas`: Las Vegas im Kapitel mit Rädern (`rad`, `radkarte`), Personen (`LEUTE`), dem Werkzeug „Zwei Histogramme übereinander“ (`zweiHistogramme`) und dem Lauf vieler Probeläufe (`radwand`, `punkte`, `grenzlinie`, `achse`) |
 | `bude.css` | Farben der Stufe Schulfest, Aussehen von Verteilungstabelle und Gleichungslöser |
 | `oktoberfest.css` | Farben der Stufe Oktoberfest und Aussehen des Binomial-Rechners, nach `bude.css` laden |
 | `vegas.css` | dasselbe für die Stufe Las Vegas |
@@ -33,7 +34,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 - **Verteilungstabelle:** vier Spalten, Felder nehmen auch Terme (`2-15`, `3/12`). Ist die Summe nicht 1, erscheint nur die Summe. E(X) und σ(X) sind Knöpfe; sie landen nie in der Tabelle selbst. Dasselbe gilt für den Binomial-Rechner; ist nach Prozent gefragt, trägt der Klick Prozent ein.
 - **Gleichungslöser:** zwei Zeilen „Zahl · x + Zahl · y = Zahl“, Felder nehmen auch Terme. $x$ und $y$ sind Knöpfe wie bei der Verteilungstabelle.
 - **Zwei Histogramme:** `zweiHistogramme(c, { B, H, ehrlich, gezinkt, k, re, maus })`, `gezinkt` ist `null`, solange die Trefferchance unbekannt ist, `k` ist `null`, solange es keine Grenze gibt, `re` heißt rechtsseitig. Es zeigt keine Wahrscheinlichkeiten; unter dem Zeiger wandert die Grenze mit.
-- **Farben und Kulissen:** Das Oktoberfest hat `oktoberfest.css` und `festzelt`. Las Vegas hat `vegas.css` und `kasino`. `oktoberfest` und `vegas` sind für die Startseite gezeichnet.
+- **Farben und Kulissen:** Das Oktoberfest hat `oktoberfest.css`, Las Vegas `vegas.css`. Die Kapitelkulissen zeichnen zwei Bilder: in der Auswahl den Betrieb der Stufe, während der Fragen (`Kapitel.S` gesetzt) ein ruhiges Fernbild.
 
 ## Prüfen
 

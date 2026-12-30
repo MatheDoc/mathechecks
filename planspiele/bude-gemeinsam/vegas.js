@@ -1,11 +1,10 @@
 'use strict';
-/* Las Vegas im Kapitel, ergänzt bilder.js: die drei Räder, Kulisse, Personen, das Werkzeug „Zwei Histogramme übereinander“ und der Lauf vieler Probeläufe.
+/* Las Vegas im Kapitel, ergänzt bilder.js: die drei Räder, Personen, das Werkzeug „Zwei Histogramme übereinander“ und der Lauf vieler Probeläufe.
    Braucht kapitel.js, binomial.js, testen.js und vegas.css. */
 const BudeVegas = (() => {
   const TAU = 2 * Math.PI, { wirr } = Kapitel, { zahl } = Kern;
   /* ehrlich und gezinkt: Säulen; fehler1: ehrliches Rad steht still, fehler2: gezinktes Rad läuft weiter (Farben wie im Widget des Skripts: rot und orange) */
   const F = { ehrlich: '#5fc8ff', gezinkt: '#c792ff', fehler1: '#ff5468', fehler2: '#ffa03c', gold: '#ffcf5c', text: '#fff6fd', dim: '#b79fc0' }, NEON = ['#ffcf5c', '#ff5fd2', '#5fe0ff'];
-  const lin = (c, y0, y1, ...st) => { const g = c.createLinearGradient(0, y0, 0, y1); st.forEach(([p, f]) => g.addColorStop(p, f)); return g; };
   const kreis = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, TAU); }, zug = (c, ...p) => { c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); };
 
   /* ================= Räder: 20 Felder, die Trefferfelder gleichmäßig verteilt ================= */
@@ -34,23 +33,6 @@ const BudeVegas = (() => {
     const g = c.createRadialGradient(W / 2, H * .5, 0, W / 2, H * .5, W * .62), S = ART[m.key].schein; g.addColorStop(0, S[0]); g.addColorStop(1, S[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
     for (let i = 0; i < 40; i++) { c.globalAlpha = .15 + .5 * wirr(i + 7); c.fillStyle = NEON[i % 3]; kreis(c, wirr(i + 3) * W, wirr(i + 90) * H, 1 + 1.4 * wirr(i)); c.fill(); } c.globalAlpha = 1;
     c.fillStyle = '#1c0a2a'; zug(c, [W / 2 - 40, H], [W / 2 - 7, H * .5], [W / 2 + 7, H * .5], [W / 2 + 40, H]); c.closePath(); c.fill(); rad(c, W / 2, H * .5, H * .41, m);
-  }
-
-  /* ================= Kulisse der Kapitel: der Strip bei Nacht. Oben bleibt es ruhig, nur kleine Lichter bewegen sich. ================= */
-  let still = null, mass = '';
-  addEventListener('contextlost', () => { mass = ''; }, true);
-  function stadt(c, W, H) {
-    c.fillStyle = lin(c, 0, H, [0, '#12041d'], [.5, '#2b0c40'], [.82, '#6e1c5c'], [1, '#c04a68']); c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; for (let i = 0; i < 90; i++) { c.globalAlpha = .12 + .4 * wirr(i + 4); c.fillRect(wirr(i) * W, wirr(i + 300) * H * .55, 1.5, 1.5); } c.globalAlpha = 1;
-    const G = H - 34; c.fillStyle = '#3a1240'; c.beginPath(); c.moveTo(0, G); for (let x = 0; x <= W + 30; x += 30) c.lineTo(x, G - 70 - 26 * Math.sin(x / 210) - 12 * Math.sin(x / 67)); c.lineTo(W + 30, G); c.fill();
-    const n = Math.ceil(W / 54); for (let i = 0; i < n; i++) { const b = 38 + 34 * wirr(i + 8), x = i * 54 - 8, h = 46 + 150 * wirr(i + 41); c.fillStyle = '#1a0828'; c.fillRect(x, G - h, b, h); c.fillStyle = NEON[i % 3]; c.globalAlpha = .55; c.fillRect(x, G - h, b, 2.5); for (let r = 0; r * 14 < h - 18; r++) for (let k = 0; k * 11 < b - 12; k++) if (wirr(i * 97 + r * 13 + k) > .62) { c.globalAlpha = .18 + .32 * wirr(i + r * 7 + k * 3); c.fillRect(x + 6 + k * 11, G - h + 10 + r * 14, 5, 6); } c.globalAlpha = 1; }
-    c.fillStyle = '#10041a'; c.fillRect(0, G, W, H - G);
-    [[.03, 1], [.34, .8], [.66, .9], [.95, 1.1]].forEach(([u, s]) => { const x = W * u; c.strokeStyle = '#10041a'; c.lineCap = 'round'; c.lineWidth = 7 * s; c.beginPath(); c.moveTo(x, G + 4); c.quadraticCurveTo(x + 9 * s, G - 60 * s, x + 2, G - 118 * s); c.stroke(); c.lineWidth = 5 * s; for (let k = 0; k < 7; k++) { const a = Math.PI + k * Math.PI / 6, X = x + 2 + 44 * s * Math.cos(a), Y = G - 118 * s + 26 * s * Math.sin(a) + 12 * s; c.beginPath(); c.moveTo(x + 2, G - 118 * s); c.quadraticCurveTo((x + 2 + X) / 2, G - 118 * s + 34 * s * Math.sin(a) - 6 * s, X, Y); c.stroke(); } });
-  }
-  function kasino(c, W, H, t) {
-    const f = Math.abs(c.getTransform().a) || 1, m = [W, H, f].join(); if (m !== mass) { still = document.createElement('canvas'); still.width = Math.ceil(W * f); still.height = Math.ceil(H * f); const x = still.getContext('2d'); x.scale(f, f); stadt(x, W, H); mass = m; } c.drawImage(still, 0, 0, W, H);
-    const G = H - 34; for (let i = 0; i < 34; i++) { c.globalAlpha = .25 + .6 * (.5 + .5 * Math.sin(t * (.6 + wirr(i + 50)) + i * 2.1)); c.fillStyle = NEON[i % 3]; kreis(c, (i + .5) * W / 34, G + 7, 2.4); c.fill(); }
-    if (!Kapitel.S) { const x = W * .86, y = H - 112, n = .78 + .22 * Math.sin(t * 2.1); c.globalAlpha = 1; c.fillStyle = '#10041a'; c.fillRect(x - 5, y, 10, H - y - 30); c.beginPath(); c.roundRect(x - 118, y - 44, 236, 74, 26); c.fill(); c.save(); c.globalAlpha = n; c.shadowColor = '#ff5fd2'; c.shadowBlur = 15; c.strokeStyle = '#ff8fe0'; c.lineWidth = 3; c.stroke(); c.shadowColor = '#5fe0ff'; c.fillStyle = '#d3f7ff'; c.textAlign = 'center'; c.font = '800 28px Bahnschrift, system-ui'; c.fillText('SILVER DUNE', x, y - 2); c.fillStyle = F.gold; c.shadowColor = F.gold; c.font = '700 14px Bahnschrift, system-ui'; c.fillText('★  CASINO  ★', x, y + 19); c.restore(); }
-    c.globalAlpha = 1;
   }
 
   /* ================= Werkzeug „Zwei Histogramme übereinander“ =================
@@ -96,5 +78,5 @@ const BudeVegas = (() => {
     versicherung: { haut: '#f0cdb0', haar: '#7a5a3a', kleid: '#4c5a50', augen: '#4a5a4a', gesicht: 'oval', frisur: 'scheitel', brille: '#2a2a2a', tracht: 'anzug', krawatte: '#b08a3a' },
     gast: { haut: '#e9b58c', haar: '#cfc8c0', kleid: '#b0563a', augen: '#56707e', gesicht: 'rund', alt: true, frisur: 'kranz', bart: 'voll', tracht: 'hemd' },
   };
-  return { FARBEN: F, LEUTE, rad, radkarte, kasino, zweiHistogramme, bereich, achse, grenzlinie, radwand, punkte };
+  return { FARBEN: F, LEUTE, rad, radkarte, zweiHistogramme, bereich, achse, grenzlinie, radwand, punkte };
 })();

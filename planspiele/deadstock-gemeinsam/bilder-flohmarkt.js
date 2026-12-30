@@ -2,7 +2,7 @@
 /* Gezeichnetes der Stufe Flohmarkt: ihre drei Sneaker, Personen, Kulisse und Auswahlkarte. Nach bilder.js laden, ergänzt DeadBilder.
    Ort ist das Oberdeck eines Parkhauses: Beton, Graffiti, Fahrbahnmarkierung, Ricos Transporter. Kein Marktstand, keine Lichterkette. */
 (() => {
-  const { FARBEN: F, MODELLE, LEUTE, schuh, karton, stift } = DeadBilder, { TINTE, FETT, BOX, lin, rad, kreis, zug, kasten, speicher, raster, graffiti, beton, stapelei } = stift;
+  const { FARBEN: F, MODELLE, LEUTE, schuh, karton, blaster, stift } = DeadBilder, { TINTE, FETT, BOX, lin, rad, kreis, zug, kasten, speicher, raster, graffiti, beton, stapelei } = stift, { wirr } = Kapitel;
   Object.assign(MODELLE, {
     /* Block Low: flacher Klassiker, große Farbflächen */
     block: { form: 'halb', farben: ['#fff8e6', '#f3e6c8', '#d8c49a'], innen: '#6b2f1c', zunge: '#fff8e6', ferse: '#e4482e', leiste: '#2f5fd0', kappe: '#ffc02e', schnur: '#ffffff', naht: 'rgba(80,50,20,.55)', streif: '#2f5fd0', gummi: ['#fffaf0', '#d9ccb0'],
@@ -25,13 +25,36 @@
     karton(c, 24, -28, 72, 24, BOX[0]); karton(c, 28, -52, 64, 24, BOX[1]); karton(c, 24, -76, 70, 24, BOX[4]); graffiti(c, 'RICO', 146, -64, 38, ['#fff36b', '#ff3ea5', '#2ee6d6'], { winkel: -.08 });
     c.fillStyle = '#6d6a64'; c.fillRect(4, -26, 294, 10); [66, 238].forEach(X => { c.fillStyle = '#0b0b10'; kreis(c, X, -16, 24); c.fill(); c.fillStyle = '#9ba1b0'; kreis(c, X, -16, 11); c.fill(); }); c.fillStyle = '#ffd98a'; kasten(c, 284, -62, 11, 15, 3); c.fill(); c.restore();
   }
-  /* Kulisse der Stufe: Brüstung und Rampe des Oberdecks, unten Transporter und Kartons */
+  /* Skater, rollt nach rechts; (x, y) Boden, hoch: Höhe des Sprungs von 0 bis 1 */
+  function skater(c, x, y, s, t, hoch = 0) {
+    const h = 34 * hoch, w = .5 * hoch * (1 - hoch) * 4 * .5, stoss = Math.max(0, Math.sin(t * 1.4)) * (hoch ? 0 : 1); c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 1, 30 - 10 * hoch, 3.4, 0, 0, 7); c.fill(); c.translate(0, -h); c.lineCap = c.lineJoin = 'round';
+    c.save(); c.rotate(-w * .6); c.strokeStyle = F.pink; c.lineWidth = 3.6; c.beginPath(); c.moveTo(-28, -13); c.quadraticCurveTo(-23, -9, -17, -9); c.lineTo(17, -9); c.quadraticCurveTo(23, -9, 28, -13); c.stroke(); c.fillStyle = F.gelb; [-16, 16].forEach(d => { kreis(c, d, -4, 3.6); c.fill(); }); c.restore();
+    const knie = 3 + 5 * hoch + 2 * stoss, hy = -40 + knie, glied = (f, b, ...p) => { c.strokeStyle = f; c.lineWidth = b; zug(c, ...p); c.stroke(); }; glied('#2c3a5e', 8, [-3, hy], [-15, hy + 12], [-13, -14]); glied('#36476f', 8, [3, hy], [13, hy + 12], [11, -14]); c.fillStyle = '#ffffff'; kasten(c, -19, -15, 13, 5, 2); c.fill(); kasten(c, 6, -15, 13, 5, 2); c.fill();
+    const lehn = .1 + .06 * stoss; c.translate(0, hy); c.rotate(lehn); glied('#1b8f86', 6.5, [-4, -24], [-17, -17 - 8 * hoch], [-27, -20 - 14 * hoch]); c.fillStyle = lin(c, -9, 0, 9, 0, [0, '#1f9a90'], [1, '#2ee6d6']); kasten(c, -9, -30, 18, 33, 7); c.fill(); glied('#2ab8ac', 6.5, [5, -24], [17, -16 - 6 * hoch], [25, -20 - 10 * hoch]); c.fillStyle = '#c98f68'; kreis(c, -28, -21 - 14 * hoch, 3.2); c.fill(); kreis(c, 26, -21 - 10 * hoch, 3.2); c.fill(); kreis(c, 1, -39, 8); c.fill(); c.fillStyle = F.gelb; c.beginPath(); c.arc(1, -41, 8.4, Math.PI * .98, .05); c.closePath(); c.fill(); kasten(c, 5, -43, 12, 3, 1.5); c.fill(); c.restore();
+  }
+  /* Kulisse der Stufe in der Auswahl: Oberdeck mit Transporter, Ware und Musik */
   const deckFest = speicher((c, W, H) => {
-    beton(c, W, H, '#30323d', '#15161d'); raster(c, W * .6, 0, W * .4, H * .6, 'rgba(255,177,59,.07)', 18, true); graffiti(c, 'ALLES ECHT', W * .5, H - 150, Math.min(W * .13, 160), ['', '', ''], { umriss: 'rgba(255,177,59,.16)', winkel: -.04 });
-    const y = H - 58; c.fillStyle = lin(c, 0, y, 0, H, [0, '#23242d'], [1, '#101117']); c.fillRect(0, y, W, 58); c.fillStyle = 'rgba(255,255,255,.2)'; for (let X = -40; X < W; X += 210) { zug(c, [X + 40, y], [X + 48, y], [X + 10, H], [X, H]); c.fill(); }
-    transporter(c, -40, H - 8, 270); stapelei(c, 250, W + 10, H - 6, 46, q => .5 + 2.6 * q ** 2, 9); c.fillStyle = lin(c, 0, H - 220, 0, H, [0, 'rgba(12,13,18,0)'], [.3, 'rgba(12,13,18,.4)'], [1, 'rgba(12,13,18,.6)']); c.fillRect(0, H - 220, W, 220);
+    beton(c, W, H, '#3c3f4d', '#191a22'); raster(c, W * .56, 0, W * .44, H * .6, 'rgba(255,62,165,.13)', 18, true); c.fillStyle = rad(c, W * .5, H - 120, W * .5, [0, 'rgba(255,120,60,.26)'], [1, 'rgba(255,62,165,0)']); c.fillRect(0, 0, W, H); graffiti(c, 'ALLES ECHT', W * .5, H - 128, Math.min(W * .13, 170), ['', '', ''], { umriss: 'rgba(255,177,59,.3)', winkel: -.04 });
+    const y = H - 66; c.fillStyle = lin(c, 0, y, 0, H, [0, '#30323e'], [1, '#14151c']); c.fillRect(0, y, W, 66); c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(0, y, W, 4); c.fillStyle = 'rgba(255,255,255,.26)'; for (let X = -40; X < W; X += 210) { zug(c, [X + 40, y + 4], [X + 48, y + 4], [X + 10, H], [X, H]); c.fill(); }
+    transporter(c, -34, H - 22, 270); stapelei(c, 250, W * .42, H - 24, 44, () => .9, 9); stapelei(c, W * .62, W + 10, H - 24, 46, q => .7 + 2.2 * q ** 1.6, 12); c.fillStyle = lin(c, 0, H - 200, 0, H, [0, 'rgba(12,13,18,0)'], [1, 'rgba(12,13,18,.3)']); c.fillRect(0, H - 200, W, 200);
   });
-  const deck = (c, W, H) => deckFest(c, W, H);
+  /* Während der Fragen: Blick über die Brüstung auf die Stadt bei Nacht */
+  const dachFest = speicher((c, W, H, y) => {
+    c.fillStyle = lin(c, 0, 0, 0, y, [0, '#12131c'], [.55, '#23202f'], [1, '#5a3546']); c.fillRect(0, 0, W, H); c.fillStyle = rad(c, W * .55, y, W * .4, [0, 'rgba(255,140,80,.32)'], [1, 'rgba(255,90,120,0)']); c.fillRect(0, 0, W, H);
+    [['#31283a', 60, 150, 0], ['#201b2a', 34, 104, 60]].forEach(([f, h0, h1, i0], e) => { for (let X = -10, i = i0; X < W + 10; i++) { const b = 38 + 58 * wirr(i), h = h0 + (h1 - h0) * wirr(i + 7); c.fillStyle = f; c.fillRect(X, y - h, b, h); if (wirr(i + 3) > .7) c.fillRect(X + b * .4, y - h - 16, 2.5, 16); c.fillStyle = e ? 'rgba(255,196,120,.62)' : 'rgba(255,190,130,.24)'; for (let Y = y - h + 9; Y < y - 8; Y += 12) for (let q = X + 7; q < X + b - 8; q += 11) if (wirr(i * 31 + Math.floor(q) * 3 + Math.floor(Y - y) * 7) > .74) c.fillRect(q, Y, 4.5, 5.5); X += b + 3; } });
+    const m = H - y; c.fillStyle = lin(c, 0, y, 0, y + m * .56, [0, '#4b4d5b'], [1, '#262833']); c.fillRect(0, y, W, m * .56); c.fillStyle = '#666979'; c.fillRect(0, y - 5, W, 7); c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2; for (let X = 60; X < W; X += 230) { zug(c, [X, y + 2], [X, y + m * .56]); c.stroke(); } graffiti(c, 'EBENE 5', W * .37, y + m * .43, 34, ['', '', ''], { umriss: 'rgba(255,177,59,.38)' });
+    c.fillStyle = lin(c, 0, y + m * .56, 0, H, [0, '#262731'], [1, '#121319']); c.fillRect(0, y + m * .56, W, m); c.fillStyle = 'rgba(255,255,255,.16)'; for (let X = -40; X < W; X += 210) { zug(c, [X + 40, y + m * .58], [X + 47, y + m * .58], [X + 16, H], [X + 7, H]); c.fill(); } c.fillStyle = 'rgba(14,14,20,.3)'; c.fillRect(0, 0, W, H);
+  });
+  function deck(c, W, H, t) {
+    if (Kapitel.S) { const y = H - 116; dachFest(c, W, H, y); for (let i = 0; i < 3; i++) { c.fillStyle = `rgba(255,90,80,${(.3 + .4 * Math.sin(t * 1.4 + i * 2)).toFixed(2)})`; kreis(c, W * (.44 + .1 * i), y - 96 - 22 * wirr(i), 2.2); c.fill(); } const X = (t * 34 + W * .44) % (W + 500) - 120; return skater(c, X, H - 22, .92, t); }
+    deckFest(c, W, H); const y = H - 66;
+    /* Scheinwerfer eines Wagens auf der Rampe streifen über die Wand */
+    const u = (t + 5) % 13 / 7; if (u < 1) { const X = -200 + (W + 400) * u, a = .2 * Math.sin(u * Math.PI); [-60, 60].forEach(d => { c.fillStyle = rad(c, X + d, y - 60, 170, [0, `rgba(255,240,200,${a})`], [1, 'rgba(255,240,200,0)']); c.fillRect(X + d - 170, y - 230, 340, 230); }); }
+    blaster(c, W * .52, H - 26, .72, t); for (let i = 0; i < 4; i++) { const q = (t * .34 + i / 4) % 1; c.globalAlpha = Math.min(1, 4 * q) * (1 - q); c.fillStyle = [F.gelb, F.pink, F.tuerkis, '#ffffff'][i]; c.font = `900 ${20 + 6 * wirr(i)}px system-ui`; c.textAlign = 'center'; c.fillText(i % 2 ? '♪' : '♫', W * .52 + 70 * (wirr(i + 4) - .5) + 12 * Math.sin(q * 6 + i), H - 112 - 74 * q); } c.globalAlpha = 1;
+    /* Warnblinker am Transporter */
+    if (t % 1.1 < .55) [[-30, H - 66], [226, H - 58]].forEach(([X, Y]) => { c.fillStyle = rad(c, X, Y, 46, [0, 'rgba(255,170,50,.85)'], [.2, 'rgba(255,150,40,.4)'], [1, 'rgba(255,150,40,0)']); c.fillRect(X - 46, Y - 46, 92, 92); });
+    const weg = W + 400, X = (t * 92) % weg - 160, q = (X - W * .4) / (W * .13), hoch = q > 0 && q < 1 ? 4 * q * (1 - q) : 0; skater(c, X, H - 8, 1.18, t, hoch);
+  }
   /* Auswahlkarte: der Sneaker auf seinem Karton vor der Betonwand */
   function decke(c, W, H, key) {
     beton(c, W, H, '#6b6e7e', '#3a3c49'); raster(c, 0, 0, W, H, 'rgba(255,62,165,.45)', 15, true); c.fillStyle = rad(c, W / 2, H * .5, W * .4, [0, 'rgba(255,236,190,.35)'], [1, 'rgba(255,236,190,0)']); c.fillRect(0, 0, W, H);
@@ -77,7 +100,6 @@
     los: { haut: '#eac09c', haar: '#d8b26a', kleid: '#7a4fb0', weich: true, alt: true, frisur: 'welle', tracht: 'bluse', brille: '#d8264e', augen: '#4f7fa8' },
     trainer: { haut: '#e8b88f', haar: '#8c8279', kleid: '#2f6fb0', gesicht: 'kantig', alt: true, frisur: 'seiten', kopf: 'kappe', deck: '#1f4f86', bart: 'stoppeln', tracht: 'weste' },
   });
-  const { wirr } = Kapitel;
   /* Regen vor der Kulisse: Pfützen auf dem Oberdeck, Tropfen darüber */
   function regen(c, W, H, t) {
     c.fillStyle = 'rgba(8,12,24,.28)'; c.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { const x = W * (.12 + .19 * i), y = H - 14 - 26 * wirr(i + 4), r = 46 + 50 * wirr(i); c.fillStyle = 'rgba(140,175,215,.17)'; c.beginPath(); c.ellipse(x, y, r, r * .15, 0, 0, 7); c.fill(); const q = (t * .7 + wirr(i + 9)) % 1; c.strokeStyle = `rgba(190,215,245,${.4 * (1 - q)})`; c.lineWidth = 1; c.beginPath(); c.ellipse(x - r * .2, y, r * .5 * q, r * .075 * q, 0, 0, 7); c.stroke(); }

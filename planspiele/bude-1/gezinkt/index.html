@@ -23,6 +23,7 @@
 <script src="../../bude-gemeinsam/testen.js"></script>
 <script src="../../bude-gemeinsam/werkzeug.js"></script>
 <script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="../../bude-gemeinsam/kulissen.js"></script>
 <script src="../../bude-gemeinsam/vegas.js"></script>
 <script src="logik.js"></script>
 <script>
@@ -111,7 +112,7 @@
       start: { titel: 'Welches Rad steht im Saal?', text: 'Deine Räder haben es bis nach Las Vegas geschafft, ins Casino Silver Dune. Doch nachts soll jemand an ihnen schrauben. Kein Rad verrät, ob es gezinkt ist, du siehst nur seine Treffer. Such dir ein Rad aus.' },
       tipp: { von: 'Von der Bar', knopf: 'An der Bar nachfragen' }, kauf: { wer: 'Statistikerin' },
     },
-    leute: V.LEUTE, neu: s => ({ tag: P.erlebe(s) }), bild: V.radkarte, kulisse: V.kasino, links, rechts, rechner: W.rechner, male: maleBild, meldung,
+    leute: V.LEUTE, neu: s => ({ tag: P.erlebe(s) }), bild: V.radkarte, kulisse: BudeKulissen.kasino, links, rechts, rechner: W.rechner, male: maleBild, meldung,
     /* 0,137 statt 13,7 ist ein Versehen bei der Schreibweise, kein falscher Versuch */
     pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Trage die Zahl in Prozent ein: 0,5 wären 50.' : '',
     wertText: q => q.einheit === '%' ? pct(q.soll / 100) : q.einheit === 'mal' ? `${zahl(q.soll, 1)}-mal` : `${zahl(q.soll, ganz(q.soll) ? 0 : q.einheit === 'Räder' ? 1 : 2)} ${q.einheit}`,

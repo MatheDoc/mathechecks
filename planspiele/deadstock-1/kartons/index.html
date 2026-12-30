@@ -131,7 +131,7 @@
       start: { titel: 'Was steht auf der Decke?', text: 'Flohmarkt oben auf dem Parkhaus, und am Himmel ziehen Wolken auf. Such dir ein Modell aus, das du heute verkaufst. Danach kommen Leute mit Fragen zu dir, und du entscheidest.' },
       tipp: { von: 'Von Mia', knopf: 'Bei Mia nachfragen' }, kauf: { wer: 'Statistikerin' },
     },
-    leute: LEUTE, neu: () => ({ filter: [] }), bild: (x, W, H, m) => decke(x, W, H, m.key), kulisse: (c, W, H, t) => { deck(c, W, H); if (K.S && K.ab(4)) regen(c, W, H, t); },
+    leute: LEUTE, neu: () => ({ filter: [] }), bild: (x, W, H, m) => decke(x, W, H, m.key), kulisse: (c, W, H, t) => { deck(c, W, H, t); if (K.S && K.ab(4)) regen(c, W, H, t); },
     links, rechts, male() {}, meldung, rechner() { Lager.male(); Venn.male(); }, aktionen: { ...Lager.aktionen, ...Venn.aktionen },
     /* Dezimalzahl statt Prozent oder ein halbes Paar ist kein falscher Versuch */
     pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Gib die Antwort in Prozent an, nicht als Dezimalzahl.' : q.einheit === 'Paare' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Zahl.' : '',

@@ -53,10 +53,24 @@ const Mond = (() => {
   const stiefel = (c, key, x, y, g = 1, w = 0) => bei(c, x, y, g, w, () => STIEFEL[key](c));
 
   /* ================= Kulisse der ersten Stufe: Stadion bei Mondnacht ================= */
+  /* Je Stufe zwei Bilder: in der Auswahl der Wettkampf, während der Fragen (Kapitel.S) eine weite, ruhige Landschaft */
+  const RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mondweite(c, W, H, t) {
+    c.fillStyle = lin(c, 0, 0, 0, H, [0, '#070614'], [.6, '#151235'], [1, '#2b2560']); c.fillRect(0, 0, W, H); sterne(c, W, H * .8, 120, t); const G = H - 92, x = W * .63; huegel(c, W, H, G + 4, 70, '#2f2a5c', '#1f1b45', 2);
+    /* fern das Stadion, seine Scheinwerfer schwenken langsam */
+    schein(c, x, G - 16, 150, '#b6a2ff', .3); [-34, 0, 34].forEach((d, i) => bei(c, x + d, G - 20, 1, .3 * (i - 1) + .16 * Math.sin(t * .22 + i * 2), () => { c.fillStyle = lin(c, 0, 0, 0, -150, [0, 'rgba(235,232,255,.3)'], [1, 'rgba(235,232,255,0)']); c.beginPath(); c.moveTo(-2, 0); c.lineTo(2, 0); c.lineTo(20, -150); c.lineTo(-20, -150); c.fill(); })); form(c, `M${x - 58} ${G + 2}L${x - 46} ${G - 20}H${x + 46}L${x + 58} ${G + 2}Z`, '#4b4680'); for (let i = 0; i < 26; i++) kreis(c, x - 42 + 84 * wirr(i + 3), G - 15 + 12 * wirr(i + 40), 1.3, ['#ffcf5c', '#7fe3f2', '#ff8f9c'][i % 3]);
+    huegel(c, W, H, G + 34, 44, '#6b659f', '#3b3670', 4); huegel(c, W, H, H - 18, 26, '#8d87b6', '#4a4483', 2.4); [[.36, 34], [.55, 22], [.68, 40]].forEach(([a, r]) => krater(c, W * a, H - 12, r));
+    /* Nova hüpft in großen Bögen nach Hause */
+    const s = 118, n = Math.floor(t / 2.6 + W * .4 / s), u = RUHIG ? .4 : (t / 2.6 + W * .4 / s) % 1, X = ((n + u) * s) % (W + 240) - 120, h = 4 * u * (1 - u), Y = H - 58; oval(c, X, Y + 25, 14 - 5 * h, 2.6, 'rgba(20,16,44,.45)'); nova(c, 'kaenguru', X, Y - 34 * h, .56, .16 * (u - .5), { haltung: h > .28 ? 'flug' : 'steht' }); c.fillStyle = 'rgba(12,10,34,.2)'; c.fillRect(0, 0, W, H);
+  }
   function stadion(c, W, H, t) {
+    if (Kapitel.S) return mondweite(c, W, H, t);
     c.fillStyle = lin(c, 0, 0, 0, H, [0, '#090818'], [.6, '#1c1842'], [1, '#2b2560']); c.fillRect(0, 0, W, H); sterne(c, W, H * .75, 150, t); erde(c, W * .9, 104, 46);
-    huegel(c, W, H, H * .8, 90, '#4b4680', '#2a2656', 1); [[.06, .16], [.34, .08], [.66, -.08], [.94, -.16]].forEach(([a, w], i) => mast(c, W * a, H - 62, 1, w + .05 * Math.sin(t * .3 + i), t));
+    huegel(c, W, H, H * .8, 90, '#4b4680', '#2a2656', 1); [[.06, .16], [.34, .08], [.66, -.08], [.94, -.16]].forEach(([a, w], i) => mast(c, W * a, H - 62, .62, w + .2 * Math.sin(t * .4 + i * 1.7), t));
     tribuene(c, -20, H - 40, W * .3, 74, t); c.save(); c.translate(W, 0); c.scale(-1, 1); tribuene(c, -20, H - 40, W * .3, 74, t + 3); c.restore(); huegel(c, W, H, H - 22, 26, '#a8a3cb', '#5a5490', 2.4); [[.36, 40], [.52, 26], [.63, 48]].forEach(([a, r]) => krater(c, W * a, H - 14, r));
+    /* Konfetti über den Tribünen, ein Trainingssprung quer durchs Bild mit Spur und Aufprall */
+    for (let i = 0; i < 34; i++) { const u = (t * zw(i, .05, .1) + wirr(i)) % 1, l = i % 2; c.save(); c.translate(W * (l ? .73 + .27 * wirr(i + 9) : .27 * wirr(i + 9)) + 12 * Math.sin(u * 8 + i), H - 150 + 116 * u); c.rotate(u * 9 + i); c.globalAlpha = Math.min(1, 6 * u, 5 * (1 - u)); c.fillStyle = ['#ffcf5c', '#7fe3f2', '#ff8f9c', '#ffffff'][i % 4]; c.fillRect(-3, -1.6, 6, 3.2); c.restore(); } const T = 7, u = RUHIG ? .4 : t / T % 1, a = W * .32, b = W * .69, f = Math.min(1, u / .55), Y0 = H - 62, hoch = 60, P = q => [a + (b - a) * q, Y0 - hoch * 4 * q * (1 - q)];
+    c.setLineDash([3, 9]); c.lineCap = 'round'; c.strokeStyle = `rgba(255,207,92,${u < .8 ? .75 : (3.75 * (1 - u)).toFixed(2)})`; c.lineWidth = 3; c.beginPath(); for (let i = 0; i <= 30; i++) { const [X, Y] = P(f * i / 30); i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); c.setLineDash([]); const [X, Y] = P(f); oval(c, X, H - 34, 20, 3.500, 'rgba(20,16,44,.4)'); nova(c, 'kaenguru', X, Y - 8 + (f < 1 ? 0 : 4), .72, f < 1 ? -.45 + .9 * f : 0, { haltung: f < 1 ? 'flug' : 'jubel' }); if (f === 1) staub(c, X, H - 34, (u - .55) / .2);
   }
 
   /* ================= Lauf: Bahn im Querschnitt. boden(x) liefert die Bodenhöhe zu x, Stadion links, Erde rechts ================= */
@@ -71,7 +85,21 @@ const Mond = (() => {
   const tafelberge = (c, W, y, h, f, k) => { c.fillStyle = f; for (let i = 0, x = -40; x < W; i++) { const b = zw(i * 5 + k, 90, 230), a = h * zw(i * 7 + k, .45, 1); c.beginPath(); c.moveTo(x, y); c.lineTo(x + b * .16, y - a * .55); c.lineTo(x + b * .2, y - a); c.lineTo(x + b * .78, y - a); c.lineTo(x + b * .84, y - a * .55); c.lineTo(x + b, y); c.fill(); x += b * zw(i * 3 + k, .9, 1.7); } };
   /* Arena unter Glas mit Fahnen */
   const kuppel = (c, x, y, g, t) => bei(c, x, y, g, 0, () => { c.fillStyle = lin(c, 0, -110, 0, 0, [0, 'rgba(150,226,240,.5)'], [1, 'rgba(150,226,240,.12)']); c.beginPath(); c.ellipse(0, 0, 170, 112, 0, Math.PI, 0); c.fill(); c.strokeStyle = 'rgba(214,246,255,.7)'; c.lineWidth = 2; c.stroke(); [60, 118].forEach(a => { c.beginPath(); c.ellipse(0, 0, a, 112, 0, Math.PI, 0); c.stroke(); }); tribuene(c, -110, 0, 220, 50, t); [-90, 0, 90].forEach((a, i) => { form(c, `M${a} -50V-86`, null, '#f3e3d6', 2.5); form(c, `M${a} -86Q${a + 12} ${-90 + 3 * Math.sin(t * 2 + i)} ${a + 24} -84V-70Q${a + 12} -76 ${a} -72Z`, ['#ffcf5c', '#e8573f', '#7fe3f2'][i]); }); });
-  function mars(c, W, H, t) { marshimmel(c, W, H); monde(c, W * .87, 92, 1); tafelberge(c, W, H - 90, 150, '#8a4034', 1); huegel(c, W, H, H - 70, 60, '#b35a3c', '#7a3426', 1.3); kuppel(c, W * .13, H - 56, 1, t); kuppel(c, W * .86, H - 60, .8, t + 4); huegel(c, W, H, H - 24, 26, '#e08a58', '#9a4630', 3); [[.34, 44], [.55, 26], [.68, 52]].forEach(([a, r]) => krater(c, W * a, H - 14, r, 'rgba(70,20,16,.45)')); }
+  /* Auf dem Mars geht die Sonne bläulich unter */
+  function marsweite(c, W, H, t) {
+    const G = H - 96, x = W * .55; c.fillStyle = lin(c, 0, 0, 0, G, [0, '#1a0d1c'], [.5, '#4a2530'], [.85, '#8a5148'], [1, '#a98a86']); c.fillRect(0, 0, W, H); for (let i = 0; i < 50; i++) kreis(c, W * wirr(i + 3), H * .4 * wirr(i + 211), zw(i, .5, 1.2), 'rgba(255,236,220,.45)'); schein(c, x, G - 26, 190, '#a9d4ec', .6); kreis(c, x, G - 26, 12, '#eefaff'); tafelberge(c, W, G + 6, 92, '#5f2f33', 1); huegel(c, W, H, G + 24, 34, '#8a4636', '#56241f', 1.3); huegel(c, W, H, H - 28, 34, '#a85a3e', '#5a261d', 3); [[.4, 26], [.6, 36], [.72, 20]].forEach(([a, r]) => krater(c, W * a, H - 14, r, 'rgba(60,16,14,.45)'));
+    const b = W + 320, X = (t * 26 + W * .46) % b - 160, w = .05 * Math.sin(X / 40), Y = H - 44 + 3 * Math.sin(X / 90); for (let i = 0; i < 8; i++) { const u = (t * .6 + i / 8) % 1; kreis(c, X - 24 - 84 * u, Y - 4 - 16 * u * (.5 + wirr(i)), 3 + 9 * u, `rgba(236,170,130,${(.26 * (1 - u)).toFixed(2)})`); } buggy(c, 'fuchs', X, Y, .6, w, { rad: t * 2.4 }); c.fillStyle = 'rgba(30,8,16,.24)'; c.fillRect(0, 0, W, H);
+  }
+  function mars(c, W, H, t) {
+    if (Kapitel.S) return marsweite(c, W, H, t);
+    marshimmel(c, W, H); monde(c, W * .87, 92, 1); tafelberge(c, W, H - 90, 150, '#8a4034', 1); huegel(c, W, H, H - 70, 60, '#b35a3c', '#7a3426', 1.3);
+    /* Staubteufel wandert zwischen den Bergen */
+    const sx = W * (.5 + .16 * Math.sin(t * .09)); for (let i = 0; i < 26; i++) { const q = i / 25, r = 5 + 30 * q ** 1.4; oval(c, sx + r * .7 * Math.sin(t * 3 - q * 9) + 12 * Math.sin(t * .8 + q * 3) * q, H - 84 - 96 * q, r, 4 + 5 * q, `rgba(240,180,140,${(.2 * (1 - q * .6)).toFixed(2)})`); }
+    kuppel(c, W * .13, H - 56, 1, t); kuppel(c, W * .86, H - 60, .8, t + 4); huegel(c, W, H, H - 24, 26, '#e08a58', '#9a4630', 3); [[.34, 44], [.68, 52]].forEach(([a, r]) => krater(c, W * a, H - 14, r, 'rgba(70,20,16,.45)'));
+    /* Rampe und Sprung: der Buggy fährt an, fliegt und landet im Staub */
+    const l = W * .4, re = W * .62, Y = H - 26; form(c, `M${l - 74} ${Y}L${l} ${Y - 36}V${Y}Z`, '#7fe3f2'); form(c, `M${l - 74} ${Y}L${l} ${Y - 36}`, null, '#e8fbff', 3); for (let i = 0; i < 3; i++) form(c, `M${l - 58 + i * 20} ${Y}V${Y - 8 - i * 9.700}`, null, 'rgba(20,60,80,.45)', 3);
+    const weg = W + 360, X = (t * 128 + W * .1) % weg - 180, f = (X - l) / (re - l), auf = X > l - 74 && X <= l ? (X - l + 74) / 74 : 0, h = f > 0 && f < 1 ? 36 * (1 - f) + 190 * f * (1 - f) : 36 * auf, w = auf ? -.45 : f > 0 && f < 1 ? -.45 + .8 * f : 0; for (let i = 0; i < 12; i++) { const u = (t * 1.3 + i / 12) % 1, d = X - 40 - 130 * u; if (h && d > l - 70 && d < re) continue; kreis(c, d, Y - 4 - 26 * u * (.4 + wirr(i)), 4 + 14 * u, `rgba(240,176,132,${(.4 * (1 - u)).toFixed(2)})`); } if (f >= 1 && f < 1.5) staub(c, re, Y, (f - 1) / .5); buggy(c, 'fuchs', X, Y - h, .9, w, { rad: t * 7 });
+  }
 
   /* ================= Buggys von der Seite, Räder auf y = 0, Mitte x = 0, fahren nach rechts; stab: Staffelstab in der Hand ================= */
   const BUGGY = {

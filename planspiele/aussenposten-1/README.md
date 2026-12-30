@@ -25,7 +25,7 @@ Planspiel nach dem Kapitelmuster (`docs/plattform/spiele-kapitelmuster.md`), Pla
 
 - **Auswahl:** Die Stationen stehen in `Posten.STATIONEN`, die Asteroiden Gaspra, Ida und Vesta in `Posten.ASTEROIDEN`, ihre Zahlenbereiche im Kapitel (`ZAHLEN` in `logik.js`).
 - **Farben:** `aussenposten.css` setzt die der Mondwerft. Die Kapitel des Gürtels laden zusätzlich `guertel.css` (Violett und Rost).
-- **Kulissen:** `mond` und `guertel` für die Startseite, `werft` und `bergung` während der Kapitel der beiden Stufen. Unbewegtes liegt in `speicher`.
+- **Kulissen:** `mond` und `guertel` für die Startseite, `werft` und `bergung` für die Kapitel der beiden Stufen, jeweils ein Bild für die Auswahl und ein ruhiges für die Fragen (`Kapitel.S`). Unbewegtes liegt in `speicher`.
 
 ### Den Matrizenrechner erweitern
 

@@ -23,8 +23,8 @@
   SPIEL.startseite({
     /* oben der Mond mit der Werft, ab der zweiten Stufe der Asteroidengürtel */
     lang: true, kulisse(c, W, H, t, { boden, links, stufen: [, { y, frei }] }) {
-      const unten = Math.round(y - 30); mond(c, W, unten, t, { G: Math.round(boden), x: Math.round(Math.max(links, Math.min(W - 640, links + 40))) });
-      c.save(); c.translate(0, unten); guertel(c, W, H - unten, t, { ...frei, y: frei.y - unten }); c.restore();
+      const unten = Math.round(y - 30); if (Kapitel.sichtbar(0, unten)) mond(c, W, unten, t, { G: Math.round(boden), x: Math.round(Math.max(links, Math.min(W - 640, links + 40))) });
+      if (!Kapitel.sichtbar(unten, H)) return; c.save(); c.translate(0, unten); guertel(c, W, H - unten, t, { ...frei, y: frei.y - unten }); c.restore();
     },
     bilder: Object.fromEntries(['funksprueche', 'tonne', 'strandgut', 'abflug'].map(k => [k, karte(k)])),
   });

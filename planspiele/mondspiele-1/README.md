@@ -11,7 +11,7 @@ Rudi, der Kommentator, rät vor beiden Entscheidungen zu einem falschen Wert. Er
 | Datei | Inhalt |
 |---|---|
 | `../mondspiele-gemeinsam/team.js` | Personen und Auswahl (Sprungstiefel, Buggys). Ohne Browser nutzbar. |
-| `../mondspiele-gemeinsam/bilder.js` | `Mond`: Avatare, Nova, Stiefel, Buggys, Korb, Roboter, Kulissen und Landschaften von Mond und Mars, Startseite, Kartenbilder |
+| `../mondspiele-gemeinsam/bilder.js` | `Mond`: Avatare, Nova, Stiefel, Buggys, Korb, Roboter, Kulissen und Landschaften von Mond und Mars (je Stufe ein Bild für Auswahl und Fragen), Startseite, Kartenbilder |
 | `../mondspiele-gemeinsam/ui.js` | `MondUI`: Formeln in den Karten, Diagramm mit eigener Parabel, Zeichenfläche der Läufe (alle Kapitel außer dem Riesensatz) |
 | `../mondspiele-gemeinsam/mondspiele.css` | Farben |
 | `../funktionen-gemeinsam/` | Unterbau, geteilt mit „Unter Null“. Quadratisch: `Buehne.starte({ quadratisch: true })` schaltet im Umformer pq-Formel, Wurzel und Ausklammern frei, `diagramm` mit `eigen: 'quad'` die eigene Parabel. |

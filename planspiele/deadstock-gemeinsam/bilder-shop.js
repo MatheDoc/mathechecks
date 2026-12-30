@@ -2,7 +2,7 @@
 /* Gezeichnetes der Stufe Online-Shop: ihre drei Sneaker, Personen, Kulisse und Auswahlkarte. Nach bilder.js laden, ergänzt DeadBilder.
    Ort ist der Shop im Handy und das Lager dahinter: Blau mit Rasterpunkten, Pakete, Klebeband. */
 (() => {
-  const { FARBEN: F, MODELLE, LEUTE, schuh, paket, klebeband, stift } = DeadBilder, { TINTE, FETT, lin, rad, kasten, speicher, raster, graffiti, herz } = stift, { wirr } = Kapitel;
+  const { FARBEN: F, MODELLE, LEUTE, schuh, paket, klebeband, band, stift } = DeadBilder, { TINTE, FETT, lin, rad, kasten, speicher, raster, graffiti, herz } = stift, { wirr } = Kapitel;
   Object.assign(MODELLE, {
     /* Nova Lite: leichter Schuh aus Netz, durchscheinende Sohle */
     novalite: { form: 'halb', farben: ['#e6ff5a', '#a8ee3c', '#4fc06a'], innen: '#14432f', zunge: '#f6ffd0', ferse: '#ff3ea5', leiste: '#ffffff', kappe: '#d6ff52', schnur: '#ff3ea5', naht: 'rgba(20,80,50,.55)', heben: 3,
@@ -19,14 +19,30 @@
       deko(z) { z.flaeche('M14-46L18-51L24-51L28-46L21-38Z', '#f2cf73', 1); z.flaeche('M18-46L21-51L24-46L21-38Z', '#fff3c4', .5); } },
   });
 
-  /* Kulisse der Stufe: der Shop bei Nacht, unten Pakete */
+  /* Kulisse der Stufe: in der Auswahl der Versand in Betrieb, während der Fragen (Kapitel.S) das Lager bei Nacht */
+  const stapel = (c, x0, x1, y, hoehe, i0) => { let X = x0, i = i0; while (X < x1) { const b = 70 + 40 * wirr(i), n = Math.round(hoehe((X - x0) / (x1 - x0)) + .7 * wirr(i + 3)); let Y = y; for (let k = 0; k < n; k++) { const h = 30 + 22 * wirr(i * 7 + k); paket(c, X + 6 * (wirr(i + k * 3) - .5), Y, b, h, ['#cf9a62', '#c28a52', '#dba974'][(i + k) % 3]); Y -= h; } X += b + 8; i++; } };
   const versandFest = speicher((c, W, H) => {
-    c.fillStyle = lin(c, 0, 0, W, H, [0, '#080b2b'], [.6, '#101a66'], [1, '#22127a']); c.fillRect(0, 0, W, H); raster(c, W * .55, 0, W * .45, H, 'rgba(255,62,165,.15)', 20, true); raster(c, 0, 0, W * .4, H * .7, 'rgba(46,230,214,.06)', 20);
-    graffiti(c, 'KAUFEN', W * .5, H - 150, Math.min(W * .15, 180), ['', '', ''], { umriss: 'rgba(165,185,255,.15)', winkel: -.04 }); c.fillStyle = '#050720'; c.fillRect(0, H - 12, W, 12);
-    let X = -10, i = 0; while (X < W + 10) { const b = 70 + 46 * wirr(i), q = Math.abs(2 * X / W - 1), n = Math.round(.7 + 2.4 * q ** 1.5 + .7 * wirr(i + 3)); let y = H - 6; for (let k = 0; k < n; k++) { const h = 30 + 22 * wirr(i * 7 + k); paket(c, X + 6 * (wirr(i + k * 3) - .5), y, b, h, ['#cf9a62', '#c28a52', '#dba974'][(i + k) % 3]); y -= h; } X += b + 8; i++; }
-    c.fillStyle = lin(c, 0, H - 220, 0, H, [0, 'rgba(6,8,32,0)'], [.3, 'rgba(6,8,32,.4)'], [1, 'rgba(6,8,32,.62)']); c.fillRect(0, H - 220, W, 220);
+    c.fillStyle = lin(c, 0, 0, W, H, [0, '#0b0f3a'], [.55, '#16268c'], [1, '#3a1ea8']); c.fillRect(0, 0, W, H); raster(c, W * .55, 0, W * .45, H, 'rgba(255,62,165,.34)', 20, true); raster(c, 0, 0, W * .4, H * .7, 'rgba(46,230,214,.08)', 20); graffiti(c, 'KAUFEN', W * .5, H - 140, Math.min(W * .15, 180), ['', '', ''], { umriss: 'rgba(165,185,255,.24)', winkel: -.04 });
+    c.fillStyle = lin(c, 0, H - 46, 0, H, [0, '#0a0e36'], [1, '#04061c']); c.fillRect(0, H - 46, W, 46); stapel(c, -10, W * .17, H - 10, q => 2.7 - 1.7 * q, 0); stapel(c, W * .87, W, H - 10, q => 1.2 + 1.6 * q, 22); c.fillStyle = 'rgba(6,8,32,.22)'; c.fillRect(0, H - 200, W, 200); c.fillStyle = '#1c2352'; for (let i = 0; i < 6; i++) c.fillRect(W * (.22 + i * .12), H - 48, 12, 40);
   });
-  const versand = (c, W, H) => versandFest(c, W, H);
+  const lagerFest = speicher((c, W, H) => {
+    c.fillStyle = lin(c, 0, 0, W, H, [0, '#070a26'], [.6, '#0d1550'], [1, '#1a1160']); c.fillRect(0, 0, W, H); raster(c, W * .6, 0, W * .4, H * .8, 'rgba(255,62,165,.09)', 20, true); const y = H - 92;
+    /* ferne Regale, darin Pakete im Dunkeln */
+    for (let r = 0, X = -20; X < W; r++) { const b = 150 + 40 * wirr(r), h = 118 + 34 * wirr(r + 4); c.fillStyle = '#0a103c'; c.fillRect(X, y - h, b, h); for (let e = 0; e * 34 < h - 20; e++) { const Y = y - e * 34 - 6; for (let q = X + 6, i = 0; q < X + b - 26; i++) { const w = 18 + 16 * wirr(r * 17 + e * 5 + i), k = 13 + 11 * wirr(r * 7 + e * 3 + i); if (wirr(r * 11 + e * 13 + i * 3) > .25) { c.fillStyle = `rgba(${120 + 30 * wirr(i)},${96 + 20 * wirr(i + r)},110,.42)`; c.fillRect(q, Y - k, w, k); c.fillStyle = 'rgba(230,220,255,.16)'; c.fillRect(q + w * .4, Y - k, w * .18, k); } q += w + 4; } c.fillStyle = 'rgba(130,150,240,.38)'; c.fillRect(X, Y, b, 2.4); } c.fillStyle = 'rgba(130,150,240,.3)'; c.fillRect(X, y - h - 6, 3, h + 6); c.fillRect(X + b - 3, y - h - 6, 3, h + 6); X += b + 26; }
+    c.fillStyle = lin(c, 0, y, 0, H, [0, '#101850'], [1, '#050824']); c.fillRect(0, y, W, H - y); [.2, .5, .8].forEach(q => { c.fillStyle = lin(c, 0, 0, 0, y + 30, [0, 'rgba(150,180,255,.15)'], [1, 'rgba(150,180,255,0)']); c.beginPath(); c.moveTo(W * q - 18, 0); c.lineTo(W * q + 18, 0); c.lineTo(W * q + 170, y + 30); c.lineTo(W * q - 170, y + 30); c.fill(); });
+  });
+  /* Lieferdrohne mit Paket, Mitte (x, y) */
+  function drohne(c, x, y, s, t) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(.07 + .03 * Math.sin(t * 1.3)); c.strokeStyle = 'rgba(220,228,255,.7)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-14, 8); c.lineTo(-10, 26); c.moveTo(14, 8); c.lineTo(10, 26); c.stroke(); paket(c, -23, 56, 46, 32); c.strokeStyle = '#e8ebff'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(-44, -5); c.lineTo(44, -5); c.stroke();
+    c.fillStyle = lin(c, 0, -14, 0, 10, [0, '#ffffff'], [1, '#8f9ad0']); c.strokeStyle = TINTE; c.lineWidth = 1.6; kasten(c, -21, -13, 42, 22, 10); c.fill(); c.stroke(); c.fillStyle = F.pink; kasten(c, -9, -5, 18, 7, 3.5); c.fill(); [-44, 44].forEach((d, i) => { c.fillStyle = '#39406e'; c.fillRect(d - 3, -15, 6, 11); c.fillStyle = `rgba(220,232,255,${.32 + .16 * Math.sin(t * 23 + i)})`; c.beginPath(); c.ellipse(d, -17, 25, 3.6, 0, 0, 7); c.fill(); }); c.fillStyle = Math.sin(t * 4) > 0 ? '#72ffb0' : '#1f6b46'; c.beginPath(); c.arc(0, 13, 2.4, 0, 7); c.fill(); c.restore();
+  }
+  /* Pakete auf dem Band: x Anfang, b Länge, T Oberkante, v Pixel je Sekunde, n Stück */
+  function laufband(c, x, b, T, t, v, n, blass) { band(c, x, T, b, t * v / 40); c.save(); c.beginPath(); c.rect(x + 2, 0, b - 4, T + 2); c.clip(); c.globalAlpha = blass; for (let i = 0; i < n; i++) { const w = 48 + 26 * wirr(i + 5); paket(c, x - 90 + (t * v + i * (b + 160) / n) % (b + 160), T, w, 28 + 16 * wirr(i + 11), ['#cf9a62', '#c28a52', '#dba974'][i % 3]); } c.restore(); }
+  function versand(c, W, H, t) {
+    if (Kapitel.S) { lagerFest(c, W, H); laufband(c, -30, W + 60, H - 46, t, 15, 7, .62); c.fillStyle = 'rgba(7,10,38,.24)'; return c.fillRect(0, H - 110, W, 110); }
+    versandFest(c, W, H); laufband(c, W * .18, W * .68, H - 62, t, 38, 7, 1); const X = (t * 44 + W * .62) % (W + 260) - 130; drohne(c, X, 66 + 12 * Math.sin(t * .9), 1.05, t);
+    for (let i = 0; i < 7; i++) { const u = (t * .11 + i / 7) % 1; c.globalAlpha = .85 * Math.min(1, 5 * u, 2 * (1 - u)); herz(c, W * (.58 + .4 * wirr(i + 2)) + 14 * Math.sin(u * 7 + i * 2), H - 70 - (H - 90) * u, 7 + 4 * (i % 3), [F.pink, '#ffffff', F.gelb][i % 3]); } c.globalAlpha = 1;
+  }
   /* Auswahlkarte: der Sneaker als Angebot im Shop */
   function angebot(c, W, H, key) {
     const f = { novalite: ['#ff3ea5', '#7a1fa8'], wavepro: ['#ffe53b', '#ff8a45'], onyxhigh: ['#5f7dff', '#1a2fb8'] }[key]; c.fillStyle = lin(c, 0, 0, W, H, [0, f[0]], [1, f[1]]); c.fillRect(0, 0, W, H); raster(c, 0, 0, W, H, 'rgba(255,255,255,.3)', 15);

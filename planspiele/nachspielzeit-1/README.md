@@ -31,7 +31,7 @@ Planspiel zur Finanzmathematik (Fachhochschulreife) nach dem Kapitelmuster (`doc
 | `leben.css` | Farben der Stufe „Das zweite Leben“ und Aussehen des Tilgungsplans, nach `nachspielzeit.css` laden |
 | `abpfiff.css` | Farben der Stufe Abpfiff, nach `nachspielzeit.css` laden |
 | `pruefe_formelblatt.js` | Prüfung des Formelblatts (Deno) |
-| `bilder.js` | `NachBilder`: Kulissen der drei Stufen, Kartenbilder aller neun Kapitel, LED-Schrift, Zielbilder, Personen (`LEUTE`) |
+| `bilder.js` | `NachBilder`: Kulissen der drei Stufen (je ein Bild für Auswahl und Fragen), Kartenbilder aller neun Kapitel, LED-Schrift, Zielbilder, Personen (`LEUTE`) |
 | `nachspielzeit.css` | Farben der Stufe Anpfiff, Aussehen von Formelblatt, Zeitstrahl. |
 
 ### Formelblatt

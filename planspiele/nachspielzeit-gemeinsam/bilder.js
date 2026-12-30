@@ -49,16 +49,52 @@ const NachBilder = (() => {
   }
   const nachthimmel = (c, W, H) => { c.fillStyle = lin(c, 0, 0, 0, H, [0, '#021512'], [.55, '#0a3f3a'], [1, '#0d5a50']); c.fillRect(0, 0, W, H); };
 
-  /* Vertragszimmer während des Kapitels: Fensterfront über der Arena, davor der Tisch */
+  /* Balken auf der Bühnenwand, bewegt; Maße wie in buehne() */
+  function pegel(c, x, y, b, t) { const h = b * .42; c.save(); c.beginPath(); c.rect(x - b * .34, y - h, b * .68, h * .8); c.clip(); c.fillStyle = lin(c, 0, y - h, 0, y - h * .2, [0, '#d9fff5'], [1, '#6fcab8']); c.fillRect(x - b * .32, y - h * .97, b * .64, h * .74); c.fillStyle = 'rgba(4,60,52,.62)'; for (let i = 0; i < 12; i++) { const k = .22 + .68 * Math.abs(Math.sin(i * 1.9 + t * (1.3 + .5 * wirr(i))) * Math.cos(t * .7 + i)); c.fillRect(x - b * .3 + i * b * .05, y - h * (.26 + k * .6), b * .033, h * k * .6); } c.restore(); }
+  /* Mensch von der Seite, Füße bei (x, y), etwa 64·s hoch, Blick nach rechts; geh: Schrittphase, links: gespiegelt */
+  function mensch(c, x, y, s, geh, { hemd = '#c9785a', hose = '#22343f', haut = '#e0ae86', haar = '#3a2a22', links = false, arm = null, lang = false, steht = false } = {}) {
+    const g = steht ? 0 : Math.sin(geh), q = steht ? 0 : Math.cos(geh); c.save(); c.translate(x, y); c.scale(links ? -s : s, s); c.fillStyle = 'rgba(4,14,20,.35)'; c.beginPath(); c.ellipse(0, 0, 13, 2.6, 0, 0, TAU); c.fill(); c.translate(0, -Math.abs(q) * 1.2); c.lineCap = c.lineJoin = 'round';
+    const glied = (f, b, ...p) => { c.strokeStyle = f; c.lineWidth = b; zug(c, ...p); c.stroke(); }, bein = (k, f) => { const fx = 10 * k, hoch = Math.max(0, q * (k === g ? 1 : -1)) * 5; glied(f, 6, [0, -30], [fx * .55 + 2, -16], [fx, -3 - hoch]); glied('#15202a', 4.4, [fx - 1, -2 - hoch], [fx + 4, -2 - hoch]); };
+    glied(hemd, 5, [-1, -47], [-8 * g - 2, -38], [-9 * g + 3, -30]); bein(-g, '#1a2832'); bein(g, hose); c.fillStyle = hemd; kasten(c, -7, -52, 14, lang ? 30 : 24, 6); c.fill(); c.fillStyle = 'rgba(255,240,210,.18)'; c.fillRect(1, -50, 4, 18); if (arm) glied(hemd, 5, [1, -47], ...arm); else glied(hemd, 5, [1, -47], [8 * g + 1, -38], [10 * g + 5, -30]);
+    c.fillStyle = haut; kreis(c, 1, -59, 6.6); c.fill(); c.fillStyle = haar; c.beginPath(); c.arc(0, -60.5, 7, Math.PI * .75, Math.PI * 1.92); c.quadraticCurveTo(1, -61, -4, -54); c.closePath(); c.fill(); c.restore();
+  }
+  /* Radfahrer nach rechts, Boden y */
+  function radler(c, x, y, s, t, { hemd = '#ffb067', haut = '#c98f68', helm = '#eaf6f2', korb = true } = {}) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.lineCap = c.lineJoin = 'round'; const L = (f, b, ...p) => { c.strokeStyle = f; c.lineWidth = b; zug(c, ...p); c.stroke(); }; c.fillStyle = 'rgba(4,14,20,.35)'; c.beginPath(); c.ellipse(0, 1, 42, 3, 0, 0, TAU); c.fill(); c.fillStyle = lin(c, 38, 0, 130, 0, [0, 'rgba(255,236,190,.42)'], [1, 'rgba(255,236,190,0)']); zug(c, [36, -33], [130, -20], [130, 2], [70, 2]); c.fill();
+    [-25, 25].forEach(d => { c.strokeStyle = '#0c1a20'; c.lineWidth = 3; kreis(c, d, -14, 13); c.stroke(); c.strokeStyle = 'rgba(210,230,226,.45)'; c.lineWidth = .8; for (let i = 0; i < 4; i++) { const w = t * 4 + i * Math.PI / 4; zug(c, [d - 12 * Math.cos(w), -14 - 12 * Math.sin(w)], [d + 12 * Math.cos(w), -14 + 12 * Math.sin(w)]); c.stroke(); } });
+    const w = t * 3.4, K = [-2, -13], P = q => [K[0] + 6 * Math.cos(w + q), K[1] + 6 * Math.sin(w + q)], bein = (q, f) => { const [px, py] = P(q), hx = -10, hy = -39, dx = px - hx, dy = py - hy, d = Math.hypot(dx, dy), h = Math.sqrt(Math.max(0, 256 - d * d / 4)); L(f, 5.4, [hx, hy], [hx + dx / 2 + h * dy / d, hy + dy / 2 - h * dx / d], [px, py]); }; bein(Math.PI, '#17262f'); L('#4fb3a2', 2.8, [-25, -14], [-11, -33], [16, -33], K, [-11, -33]); L('#4fb3a2', 2.8, [-25, -14], K); L('#4fb3a2', 2.8, [25, -14], [15, -39], [21, -43]); L('#0c1a20', 4, [-16, -36], [-6, -36]); if (korb) { c.fillStyle = '#a9754a'; kasten(c, 19, -40, 15, 11, 2); c.fill(); c.fillStyle = '#7ee08a'; kreis(c, 24, -41, 4); c.fill(); c.fillStyle = '#e2556a'; kreis(c, 30, -41, 3.4); c.fill(); }
+    bein(0, '#2c4756'); L(hemd, 11, [-9, -44], [-1, -59]); L(hemd, 4.6, [0, -58], [9, -49], [19, -44]); c.fillStyle = haut; kreis(c, 4, -71, 6.8); c.fill(); c.fillStyle = helm; c.beginPath(); c.arc(3.500, -73, 7.6, Math.PI, .1); c.closePath(); c.fill(); c.restore();
+  }
+
+  /* Vertragszimmer: Fensterfront über der Arena, davor der Tisch */
+  const buehneY = H => H - 86;
   const zimmerFest = speicher((c, W, H) => {
-    nachthimmel(c, W, H); raenge(c, W, H * .4, H * .74, 60, 3); buehne(c, W / 2, H * .78, W * .3); [[.72, .5], [.95, .56]].forEach(([q, h]) => mast(c, W * q, H * .72, H * h)); c.fillStyle = 'rgba(2,16,13,.32)'; c.fillRect(0, 0, W, H);
-    /* Fensterrahmen, Spiegelung, Tisch mit Vertrag */
-    c.fillStyle = '#020d0b'; [0, .25, .5, .75, 1].forEach(q => c.fillRect(W * q - 5, 0, 10, H)); c.fillRect(0, 0, W, 9); c.fillStyle = 'rgba(200,255,243,.035)'; [.08, .56].forEach(q => { zug(c, [W * q, 0], [W * (q + .1), 0], [W * (q - .12), H], [W * (q - .22), H]); c.fill(); });
+    nachthimmel(c, W, H); const G = buehneY(H); raenge(c, W, H * .4, G, 40, 3); buehne(c, W * .73, G, W * .24); [[.95, .62], [.06, .3]].forEach(([q, h]) => mast(c, W * q, G, H * h)); c.fillStyle = 'rgba(2,16,13,.16)'; c.fillRect(0, 0, W, H);
+  });
+  /* Fensterrahmen, Spiegelung, Tisch mit Vertrag */
+  const scheibe = speicher((c, W, H) => {
+    c.fillStyle = '#020d0b'; [0, .25, .75, 1].forEach(q => c.fillRect(W * q - 5, 0, 10, H)); c.fillRect(0, 0, W, 9); c.fillStyle = 'rgba(200,255,243,.035)'; [.08, .56].forEach(q => { zug(c, [W * q, 0], [W * (q + .1), 0], [W * (q - .12), H], [W * (q - .22), H]); c.fill(); });
     const y = H - 66; c.fillStyle = lin(c, 0, y, 0, H, [0, '#0c2f2a'], [.08, '#061a17'], [1, '#020b09']); c.fillRect(0, y, W, H - y); flaeche(c, 'rgba(170,245,228,.4)', 0, y, W, 1.5); [[W * .04, -.12], [W * .93, .1]].forEach(([x, w]) => { c.save(); c.translate(x, H - 26); c.transform(1, 0, -.5, .5, 0, 0); c.rotate(w); for (let i = 2; i >= 0; i--) { kasten(c, -44 + i * 5, -40 - i * 4, 88, 96, 2); voll(c, ['#eaf6f2', '#c9ddd7', '#a9c3bc'][i]); } c.strokeStyle = 'rgba(12,33,29,.45)'; c.lineWidth = 3; for (let i = 0; i < 7; i++) { zug(c, [-32, -26 + i * 9], [i === 6 ? 0 : 30 - 12 * wirr(i), -26 + i * 9]); c.stroke(); } c.restore(); });
   });
+  /* Während der Fragen: Trainingsplatz am späten Abend, eine Laterne brennt noch */
+  const platzFest = speicher((c, W, H, G) => {
+    c.fillStyle = lin(c, 0, 0, 0, G, [0, '#020f0d'], [.6, '#06302b'], [1, '#12594e']); c.fillRect(0, 0, W, H); for (let i = 0; i < 70; i++) flaeche(c, `rgba(220,255,246,${zw(i, .15, .6)})`, wirr(i + 4) * W, wirr(i + 90) * (G - 90), 1.6, 1.6); c.fillStyle = '#062420'; for (let X = -20, i = 0; X < W + 40; i++) { const r = zw(i, 20, 44); kreis(c, X, G - 4, r); c.fill(); X += r * 1.1; } mast(c, W * .3, G + 4, 190); mast(c, W * .74, G + 4, 160);
+    c.fillStyle = lin(c, 0, G, 0, H, [0, '#1a5e44'], [1, '#062a20']); c.fillRect(0, G, W, H - G); c.fillStyle = 'rgba(180,255,220,.05)'; for (let i = -8; i < 9; i += 2) { zug(c, [W / 2 + i * W * .07, G], [W / 2 + (i + 1) * W * .07, G], [W / 2 + (i + 1) * W * .12, H], [W / 2 + i * W * .12, H]); c.fill(); } c.strokeStyle = 'rgba(235,255,248,.3)'; c.lineWidth = 2; zug(c, [0, G + 16], [W, G + 16]); c.stroke(); c.beginPath(); c.ellipse(W * .52, G + 70, 230, 30, 0, 0, TAU); c.stroke();
+    c.strokeStyle = 'rgba(240,255,250,.7)'; c.lineWidth = 3; const x = W * .37; zug(c, [x - 46, G + 18], [x - 46, G - 20], [x + 46, G - 20], [x + 46, G + 18]); c.stroke(); c.lineWidth = .8; c.globalAlpha = .4; for (let i = 1; i < 12; i++) { zug(c, [x - 46 + i * 7.7, G - 20], [x - 46 + i * 7.7, G + 16]); c.stroke(); } for (let i = 1; i < 5; i++) { zug(c, [x - 46, G - 20 + i * 7.6], [x + 46, G - 20 + i * 7.6]); c.stroke(); } c.globalAlpha = 1; c.fillStyle = rad(c, W * .52, G + 60, 340, [0, 'rgba(190,255,232,.2)'], [1, 'rgba(190,255,232,0)']); c.fillRect(0, G, W, H - G);
+  });
+  const zw = (i, a, b) => a + (b - a) * wirr(i);
   function blitze(c, W, y0, y1, t, n = 9) { for (let i = 0; i < n; i++) { const u = (t * .55 + wirr(i) * 7) % 1, k = Math.floor(t * .55 + wirr(i) * 7), a = u < .12 ? 1 - u / .12 : 0; if (!a) continue; const X = wirr(k * 13 + i) * W, Y = y0 + wirr(k * 7 + i * 3) * (y1 - y0); c.fillStyle = rad(c, X, Y, 15, [0, `rgba(255,255,255,${a})`], [1, 'rgba(255,255,255,0)']); c.fillRect(X - 15, Y - 15, 30, 30); } }
   const SPRUCH = 'ERST RECHNEN, DANN UNTERSCHREIBEN   +++   ZINSEN BRINGEN ZINSEN   +++   KEIN VERTRAG OHNE KLEINGEDRUCKTES   +++   ';
-  function zimmer(c, W, H, t) { zimmerFest(c, W, H); blitze(c, W, H * .42, H * .72, t); [[.72, .3], [.95, .7]].forEach(([q, z], i) => kegel(c, W * q, H * (i ? .2 : .26), W * (z + .16 * Math.sin(t * .4 + i * 2)), H * .86, 90, .13)); bande(c, 0, H - 84, W, 18, SPRUCH, t); }
+  function zimmer(c, W, H, t) {
+    if (Kapitel.S) {
+      /* eine Spielerin übt noch: der Ball springt von Fuß zu Fuß */
+      const G = H - 128; platzFest(c, W, H, G); const x = W * .53 + 20 * Math.sin(t * .13), y = G + 78, u = t * .75 % 1, k = 4 * u * (1 - u); mensch(c, x, y, .95, Math.floor(t * .75) % 2 ? .5 * (1 - k) : -.5 * (1 - k), { hemd: '#ffb067', hose: '#e4fff7', haar: '#8a5a30', links: Math.floor(t * .75) % 2 > 0 }); kreis(c, x + (Math.floor(t * .75) % 2 ? -1 : 1) * 14 * (1 - k * .5), y - 13 - 42 * k, 4.6); voll(c, '#f7fbfa'); return;
+    }
+    const G = buehneY(H); zimmerFest(c, W, H); pegel(c, W * .73, G, W * .24, t); blitze(c, W, H * .42, G, t, 16); [[.95, .7], [.06, .45]].forEach(([q, z], i) => kegel(c, W * q, G - H * [.58, .26][i], W * (z + .18 * Math.sin(t * .4 + i * 2)), G + 10, 90, .17));
+    /* vorn feiert das Publikum, Arme und Handylichter gehen mit */
+    for (let i = 0, n = Math.round(W / 21); i < n; i++) { const X = (i + .5) * 21 + 6 * (wirr(i) - .5), k = 4 * Math.max(0, Math.sin(t * 3.1 + (i % 2) * 1.2)), Y = G + 22 - k - 10 * wirr(i + 7); c.fillStyle = '#04201b'; kreis(c, X, Y - 20, 7); c.fill(); kasten(c, X - 10, Y - 13, 20, 40, 8); c.fill(); if (wirr(i + 30) > .45) { const w = .35 * Math.sin(t * 1.6 + X * .012); c.strokeStyle = '#04201b'; c.lineWidth = 5; c.lineCap = 'round'; const ax = X + 8 + Math.sin(w) * 26, ay = Y - 12 - Math.cos(w) * 26; zug(c, [X + 6, Y - 10], [ax, ay]); c.stroke(); if (wirr(i + 60) > .5) { c.fillStyle = rad(c, ax, ay - 3, 13, [0, 'rgba(235,255,250,.95)'], [.25, 'rgba(200,255,243,.45)'], [1, 'rgba(200,255,243,0)']); c.fillRect(ax - 13, ay - 16, 26, 26); } } }
+    scheibe(c, W, H); bande(c, 0, H - 84, W, 18, SPRUCH, t);
+  }
 
   /* ================= Startseite ================= */
   /* Stufe 1. G: Bodenkante des Platzes neben dem Text, x: linker Rand dort, frei: Fläche rechts neben den Karten */
@@ -70,7 +106,7 @@ const NachBilder = (() => {
   /* die Tafel, die sonst die Nachspielzeit anzeigt */
   function tafel(c, x, y, s, t) { c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-.03 + .012 * Math.sin(t * .9)); c.fillStyle = '#0b1f1c'; c.fillRect(-9, 74, 18, 60); kasten(c, -132, -84, 264, 160, 20); voll(c, lin(c, 0, -84, 0, 76, [0, '#24453f'], [1, '#0a1d1a'])); c.strokeStyle = '#a7eedd'; c.lineWidth = 3; c.stroke(); kasten(c, -116, -68, 232, 128, 8); voll(c, '#010706'); const { b } = punkte('34+50', 17), w = 208 / b; c.shadowColor = F.led; c.shadowBlur = 12; led(c, '34+50', -104, -44 - 0, 17, w, F.led); c.shadowBlur = 0; c.fillStyle = F.eis; c.font = '700 15px Bahnschrift, "Arial Narrow", system-ui'; c.textAlign = 'center'; c.fillText('NACHSPIELZEIT IN JAHREN', 0, 49); c.restore(); }
   function anpfiff(c, W, H, t, { G, x, frei: r }) {
-    anpfiffFest(c, W, H, G, x); const b = W - x; blitze(c, W, G * .45, G * .8, t, 7); [[x + 34, .22], [W - 44, .43]].forEach(([X, y], i) => kegel(c, X, G * y + 6, x + b * (.5 + .22 * Math.sin(t * .45 + i * 2.4)), G, 60, .16)); bande(c, 0, G - 8, W, 20, SPRUCH, t); if (r.b > 230) tafel(c, r.x + r.b * .5, r.y + r.h * .42, Math.min(1.35, r.b / 300), t);
+    anpfiffFest(c, W, H, G, x); const b = W - x; pegel(c, x + b * .5, G - 6, Math.min(420, b * .7), t); blitze(c, W, G * .45, G * .8, t, 7); [[x + 34, .22], [W - 44, .43]].forEach(([X, y], i) => kegel(c, X, G * y + 6, x + b * (.5 + .22 * Math.sin(t * .45 + i * 2.4)), G, 60, .16)); bande(c, 0, G - 8, W, 20, SPRUCH, t); if (r.b > 230) tafel(c, r.x + r.b * .5, r.y + r.h * .42, Math.min(1.35, r.b / 300), t);
   }
   /* Stufe 2: leere Tribüne am Morgen */
   const sitz = (c, x, y, b, f) => { c.fillStyle = 'rgba(8,24,30,.35)'; c.beginPath(); c.ellipse(x + b * .5, y + b * .12, b * .55, b * .12, 0, 0, TAU); c.fill(); kasten(c, x, y - b * .95, b, b * .72, b * .16); voll(c, lin(c, 0, y - b, 0, y, [0, f], [1, 'rgba(20,50,58,.9)'])); kasten(c, x + b * .04, y - b * .28, b * .92, b * .26, b * .1); voll(c, f); c.fillStyle = 'rgba(255,255,255,.2)'; c.fillRect(x + b * .14, y - b * .9, b * .72, 1.5); };
@@ -164,9 +200,27 @@ const NachBilder = (() => {
       const hs = s => { c.save(); c.translate(x + s * 40, y - 4); c.scale(s * H / 150, H / 150); c.rotate(.1); c.fillStyle = '#e2664a'; [[-23, 40, 0], [-11, 48, 0], [1, 47, 0], [13, 39, 0]].forEach(([X, h]) => { kasten(c, X, -46 - h, 11, h + 12, 5.5); c.fill(); }); c.save(); c.translate(-24, -34); c.rotate(-.65); kasten(c, -6, -32, 12, 38, 6); c.fill(); c.restore(); kasten(c, -25, -58, 50, 42, 10); c.fill(); kasten(c, -17, -51, 34, 26, 7); voll(c, '#f7fbfa'); kasten(c, -23, -18, 46, 16, 4); voll(c, '#16343c'); c.restore(); }; hs(-1); hs(1); }
     c.restore();
   }
-  /* Kulisse während der Kapitel der Stufe 2 */
+  /* Kulissen der Stufe 2: in der Auswahl wird die Tribüne gefegt, während der Fragen liegt sie fern hinter dem Rasen */
   const SPRUCH2 = 'DANKE FÜR DIE SCHÖNE ZEIT   +++   JEDES JAHR EIN BISSCHEN   +++   BITTE DIE SITZE HOCHKLAPPEN   +++   ';
-  function tribuene(c, W, H, t) { abpfiff(c, W, H, t); bande(c, 0, H - 18, W, 18, SPRUCH2, t); }
+  function taube(c, x, y, s, t, f = '#b9c9cc') { const p = Math.sin(t * 2.3) > .4 ? Math.max(0, Math.sin(t * 9)) : 0; c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = 'rgba(8,24,30,.3)'; c.beginPath(); c.ellipse(0, 1, 12, 2, 0, 0, TAU); c.fill(); c.strokeStyle = '#e2664a'; c.lineWidth = 1.4; zug(c, [-1, -6], [-1, 0]); c.stroke(); zug(c, [3, -6], [3, 0]); c.stroke(); c.fillStyle = f; c.beginPath(); c.moveTo(-17, -9); c.quadraticCurveTo(-4, -20, 8, -12); c.quadraticCurveTo(7, -3, -3, -4); c.closePath(); c.fill(); c.fillStyle = '#8fa6ab'; c.beginPath(); c.ellipse(-4, -11, 8, 3.4, .12, 0, TAU); c.fill(); c.translate(6, -12); c.rotate(p * 1.1); c.fillStyle = '#7f9aa3'; kasten(c, -3, -9, 6.5, 12, 3); c.fill(); kreis(c, 2, -10, 4.2); c.fill(); c.fillStyle = '#ffb067'; zug(c, [5.500, -11], [10, -9.500], [5.500, -8.500]); c.fill(); c.fillStyle = '#16252b'; kreis(c, 3, -11, .9); c.fill(); c.restore(); }
+  const rasenFest = speicher((c, W, H, G) => {
+    c.fillStyle = lin(c, 0, 0, 0, G, [0, '#27454f'], [.6, '#4d7079'], [1, '#a59c90']); c.fillRect(0, 0, W, H); c.fillStyle = rad(c, W * .56, G - 70, W * .36, [0, 'rgba(255,214,176,.5)'], [1, 'rgba(255,214,176,0)']); c.fillRect(0, 0, W, H);
+    /* Ränge mit Dach, davor die Bande */
+    const y0 = G - 108; c.fillStyle = '#1c3b45'; c.beginPath(); c.moveTo(0, y0 - 6); c.quadraticCurveTo(W / 2, y0 + 26, W, y0 - 6); c.lineTo(W, G); c.lineTo(0, G); c.fill(); for (let r = 0; r < 9; r++) for (let X = 2 + (r % 2) * 5; X < W; X += 11) { const u = 2 * X / W - 1, Y = y0 + 16 + (1 - u * u) * 15 * (1 - r / 9) + r * 9; c.fillStyle = wirr(r * 41 + X) > .95 ? 'rgba(217,230,230,.6)' : 'rgba(76,140,136,.55)'; c.fillRect(X, Y, 8, 5.4); }
+    c.fillStyle = '#122a32'; c.beginPath(); c.moveTo(0, y0 - 22); c.quadraticCurveTo(W / 2, y0 + 8, W, y0 - 22); c.lineTo(W, y0 - 4); c.quadraticCurveTo(W / 2, y0 + 26, 0, y0 - 4); c.fill(); for (let i = 1; i < 9; i++) c.fillRect(W * i / 9, y0, 3, 40); flaeche(c, '#0e232a', 0, G - 13, W, 13); flaeche(c, 'rgba(255,214,176,.3)', 0, G - 13, W, 1.5);
+    c.fillStyle = lin(c, 0, G, 0, H, [0, '#4d8268'], [1, '#1c4238']); c.fillRect(0, G, W, H - G); c.fillStyle = 'rgba(230,255,230,.07)'; [0, 2, 4].forEach(i => c.fillRect(0, G + (H - G) * (i / 6) ** 1.3, W, (H - G) * (((i + 1) / 6) ** 1.3 - (i / 6) ** 1.3))); c.strokeStyle = 'rgba(240,255,250,.4)'; c.lineWidth = 2.5; zug(c, [0, G + 20], [W, G + 20]); c.stroke(); c.fillStyle = 'rgba(10,30,37,.36)'; c.fillRect(0, 0, W, H);
+  });
+  /* Aufsitzmäher von der Seite, fährt nach rechts */
+  function maeher(c, x, y, s, t) { c.save(); c.translate(x, y + .4 * Math.sin(t * 14)); c.scale(s, s); c.fillStyle = 'rgba(6,24,24,.35)'; c.beginPath(); c.ellipse(0, 1, 44, 4, 0, 0, TAU); c.fill(); mensch(c, -10, -4, .82, 0, { hemd: '#ffb067', hose: '#24414b', steht: true, arm: [[8, -42], [17, -42]] }); c.strokeStyle = '#16252b'; c.lineWidth = 3; zug(c, [12, -24], [5, -40]); c.stroke(); c.fillStyle = '#d9574a'; c.beginPath(); c.moveTo(-34, -10); c.lineTo(-32, -26); c.lineTo(2, -24); c.lineTo(8, -30); c.lineTo(34, -26); c.quadraticCurveTo(41, -22, 40, -10); c.closePath(); c.fill(); c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(10, -27, 24, 3); c.fillStyle = '#24414b'; c.fillRect(-16, -9, 34, 5); [[-23, 10], [28, 7.500]].forEach(([d, r]) => { kreis(c, d, -r, r); voll(c, '#101d22'); kreis(c, d, -r, r * .45); voll(c, '#c9d6d8'); }); for (let i = 0; i < 6; i++) { const u = (t * 1.7 + i / 6) % 1; flaeche(c, `rgba(150,215,140,${(.8 * (1 - u)).toFixed(2)})`, -36 - 26 * u, -8 - 26 * u * (1 - u) * (1 + wirr(i)), 3, 2); } c.restore(); }
+  function tribuene(c, W, H, t) {
+    if (Kapitel.S) { const G = H - 122, weg = W + 300, u = t * 17 + W * .4 + 150, X = u % weg - 150; rasenFest(c, W, H, G); flaeche(c, 'rgba(214,255,206,.09)', 0, G + 46, Math.max(0, X), 28); maeher(c, X, G + 74, .92, t); taube(c, W * .56, G + 34, .7, t + 1); return; }
+    abpfiff(c, W, H, t); const y = H - 46, X = (t * 16 + W * .3) % (W + 200) - 100, f = Math.sin(t * 2.6);
+    /* Sonnenstreifen wandern über die Sitze */
+    for (let i = 0; i < 4; i++) { const x = W * (.2 + .24 * i) + 60 * Math.sin(t * .14 + i); c.fillStyle = lin(c, x, 0, x - 160, H, [0, 'rgba(255,226,184,.2)'], [1, 'rgba(255,226,184,0)']); zug(c, [x, 0], [x + 70, 0], [x - 90, H], [x - 230, H]); c.fill(); }
+    /* gefegt wird vor der untersten Reihe */
+    flaeche(c, lin(c, 0, y - 4, 0, H, [0, '#2f555e'], [1, '#17323a']), 0, y - 4, W, 60); flaeche(c, 'rgba(255,226,184,.35)', 0, y - 4, W, 1.5); mensch(c, X, H - 24, 1.24, t * 2.6, { hemd: '#ffb067', hose: '#24414b', haar: '#d9e6e6', arm: [[11, -40], [17 + 3 * f, -33]] }); c.strokeStyle = '#c9a06a'; c.lineWidth = 3; c.lineCap = 'round'; const bx = X + 44 + 9 * f; zug(c, [X + 12, H - 24 - 64], [bx, H - 32]); c.stroke(); c.fillStyle = '#e2b45c'; zug(c, [bx - 4, H - 36], [bx + 5, H - 36], [bx + 13, H - 23], [bx - 7, H - 23]); c.fill(); for (let i = 0; i < 9; i++) { const q = (t * .42 + i / 9) % 1; c.save(); c.translate(bx + 14 + 46 * q + 6 * wirr(i), H - 25 - 30 * q * (1 - q) * (1 + wirr(i + 4))); c.rotate(q * 8 + i); flaeche(c, ['#ffb067', '#e4fff7', '#ff7d8f'][i % 3], -3, -2, 6, 3.500); c.restore(); }
+    [[.62, 1.15, 0], [.655, 1, 2], [.86, 1.2, 4]].forEach(([q, s, p]) => taube(c, W * q + 10 * Math.sin(t * .3 + p), H - 26, s, t + p)); bande(c, 0, H - 18, W, 18, SPRUCH2, t);
+  }
 
   /* Auswahlkarten der Stufe 3: der Laden bei Tag */
   function geschaeft(c, W, H, key) { c.save(); tag(c, W, H); c.fillStyle = 'rgba(255,255,255,.5)'; [[.1, 34, 16], [.16, 28, 21], [.22, 35, 14], [.82, 44, 14], [.88, 37, 20], [.94, 45, 13]].forEach(([q, y, r]) => { kreis(c, W * q, y, r); c.fill(); }); c.save(); c.translate(W / 2, H - 14); ZIEL[key](c, (H - 24) / .64); c.restore(); c.restore(); }
@@ -209,14 +263,41 @@ const NachBilder = (() => {
   }
   /* Startseite: dieselbe Straße, in der Lücke unter den Karten (y, h) der eigene Laden */
   const strasseFest = speicher((c, W, H, y, h) => { strassenbild(c, W, H, Math.min(430, (H - 58) * .62), .3); if (H - y - h > 150) laden(c, W * .5, H - 46, 190, { text: 'NEU ERÖFFNET' }); });
-  function strasse(c, W, H, t, { y, h }) { strasseFest(c, W, H, Math.round(y), Math.round(h)); lichterkette(c, W, H, t); }
+  function strasse(c, W, H, t, { y, h }) { strasseFest(c, W, H, Math.round(y), Math.round(h)); lichterkette(c, W, H, t); passanten(c, W, H - 58, t); radler(c, (t * 52 + W * .3) % (W + 400) - 160, H - 12, 1, t); }
   const eckeFest = speicher((c, W, H) => strassenbild(c, W, H, Math.min(430, (H - 58) * .56), .42));
   function lichterkette(c, W, H, t) {
     const L = laternen(W), y = H - 58 - 126; L.slice(1).forEach((b, i) => { const a = L[i], P = q => [a + (b - a) * q, y + 4 * 30 * q * (1 - q)]; c.strokeStyle = 'rgba(12,26,34,.8)'; c.lineWidth = 1.4; zug(c, ...Array.from({ length: 21 }, (_, j) => P(j / 20))); c.stroke();
       for (let j = 1; j < 12; j++) { const [x, Y] = P(j / 12), h = .62 + .2 * Math.sin(t * .8 + 2.1 * j + i); c.fillStyle = `rgba(255,206,130,${.2 * h})`; kreis(c, x, Y + 5, 8); c.fill(); c.fillStyle = `rgba(255,226,170,${h})`; kreis(c, x, Y + 5, 2.6); c.fill(); } });
   }
   const SPRUCH3 = 'HEUTE KEINE AUTOGRAMME   +++   ERST DIE ZINSEN, DANN DIE TILGUNG   +++   NEU ERÖFFNET   +++   ';
-  function ecke(c, W, H, t) { eckeFest(c, W, H); lichterkette(c, W, H, t); bande(c, 0, H - 18, W, 18, SPRUCH3, t); }
+  /* Während der Fragen: Dächer bei Nacht, eine Katze geht über den First */
+  const FIRST = (W, H) => [W * .34, W * .7, H - 92];
+  const daecherFest = speicher((c, W, H) => {
+    const [l, r, y] = FIRST(W, H); c.fillStyle = lin(c, 0, 0, 0, H, [0, '#071c28'], [.5, '#14394b'], [.85, '#4b5f6d'], [1, '#8d7a72']); c.fillRect(0, 0, W, H); for (let i = 0; i < 80; i++) flaeche(c, `rgba(235,246,255,${zw(i, .15, .65)})`, wirr(i + 4) * W, wirr(i + 90) * H * .8, 1.6, 1.6); const mx = W * .6, my = H - 196; c.fillStyle = rad(c, mx, my, 150, [0, 'rgba(255,240,208,.42)'], [1, 'rgba(255,240,208,0)']); c.fillRect(mx - 150, my - 150, 300, 300); kreis(c, mx, my, 27); voll(c, '#f3ead2'); [[-8, -5, 6], [9, 7, 5], [6, -11, 3.500]].forEach(([a, b, q]) => { kreis(c, mx + a, my + b, q); voll(c, 'rgba(150,150,140,.3)'); });
+    [['#1c4152', 96, 130, 3], ['#143443', 58, 100, 40]].forEach(([f, h0, h1, z], e) => { for (let X = -30, i = z; X < W; i++) { const b = zw(i, 80, 150), h = zw(i + 7, h0, h1) + 24, Y = H - h; c.fillStyle = f; c.fillRect(X, Y, b + 1, h); zug(c, [X - 5, Y], [X + b / 2, Y - b * .36], [X + b + 6, Y]); c.fill(); if (wirr(i + 3) > .5) c.fillRect(X + b * .68, Y - b * .36, 11, b * .3); for (let q = 0; q < 3; q++) if (wirr(i * 9 + q) > .5) flaeche(c, `rgba(255,206,140,${e ? .72 : .4})`, X + b * (.2 + q * .26), Y + 14, 9, 12); X += b; } });
+    /* vorn das große Dach mit Ziegeln und Schornstein */
+    c.fillStyle = lin(c, 0, y, 0, H, [0, '#3a4c58'], [1, '#16262f']); zug(c, [l, y], [r, y], [r + 130, H], [l - 130, H]); c.fill(); c.strokeStyle = 'rgba(6,18,24,.45)'; c.lineWidth = 1.5; for (let j = 1; j < 7; j++) { const Y = y + (H - y) * j / 7, d = 130 * j / 7; c.beginPath(); for (let X = l - d; X < r + d; X += 20) c.arc(X + 10, Y - 3, 10, Math.PI, 0, true); c.stroke(); } flaeche(c, '#6f8590', l - 6, y - 5, r - l + 12, 7); const sx = l + (r - l) * .12; flaeche(c, '#5b4a48', sx, y - 46, 30, 50); flaeche(c, '#7c6660', sx - 4, y - 50, 38, 8);
+    c.fillStyle = 'rgba(6,24,33,.2)'; c.fillRect(0, 0, W, H);
+  });
+  function katze(c, x, y, s, t, links, sitzt) {
+    c.save(); c.translate(x, y); c.scale(links ? -s : s, s); c.strokeStyle = c.fillStyle = '#0a141a'; c.lineCap = c.lineJoin = 'round'; const w = Math.sin(t * 1.5);
+    if (sitzt) { c.lineWidth = 4.5; c.beginPath(); c.moveTo(-9, -4); c.quadraticCurveTo(-26, 2 + 3 * w, -24, 15 + 4 * w); c.stroke(); c.beginPath(); c.moveTo(-12, 0); c.quadraticCurveTo(-14, -21, 1, -27); c.quadraticCurveTo(10, -20, 9, 0); c.closePath(); c.fill(); c.translate(4, -33); }
+    else { c.lineWidth = 4; [[-13, 0], [-10, Math.PI], [11, Math.PI * .5], [14, Math.PI * 1.5]].forEach(([d, p]) => { const g = Math.sin(t * 4.4 + p); zug(c, [d, -13], [d + 1.500, -7], [d + 5 * g, -Math.max(0, Math.cos(t * 4.4 + p)) * 2.6]); c.stroke(); }); c.lineWidth = 3.8; c.beginPath(); c.moveTo(-16, -17); c.bezierCurveTo(-30, -18, -27, -36, -36 + 3 * w, -39); c.stroke(); c.beginPath(); c.moveTo(-18, -13); c.quadraticCurveTo(-19, -23, -6, -21); c.quadraticCurveTo(8, -19, 17, -23); c.quadraticCurveTo(21, -14, 14, -10); c.quadraticCurveTo(-4, -8, -18, -13); c.fill(); c.translate(22, -25); }
+    kreis(c, 0, 0, 7); c.fill(); zug(c, [-6, -3], [-5, -12], [0, -6]); c.fill(); zug(c, [1, -6], [6, -12], [6.500, -2]); c.fill(); if (t % 5 > .18) { c.fillStyle = '#ffd98a'; kreis(c, 3.400, -.8, 1.3); c.fill(); } c.restore();
+  }
+  function daecher(c, W, H, t) {
+    daecherFest(c, W, H); const [l, r, y] = FIRST(W, H), b = r - l - 60, sx = l + (r - l) * .12 + 15; for (let i = 0; i < 6; i++) { const u = (t * .07 + i / 6) % 1; c.fillStyle = `rgba(200,216,224,${(.2 * Math.sin(u * Math.PI)).toFixed(3)})`; kreis(c, sx + 46 * u * u + 7 * Math.sin(u * 6 + i), y - 54 - 92 * u, 6 + 17 * u); c.fill(); }
+    /* hin, sitzen, zurück, sitzen */
+    const T = 64, u = ((t + 9) % T) / T, x0 = l + 60 + b * .1, x1 = l + 30 + b; u < .38 ? katze(c, x0 + (x1 - x0) * u / .38, y - 5, 1.15, t, false) : u < .5 ? katze(c, x1, y - 5, 1.15, t, true, true) : u < .88 ? katze(c, x1 - (x1 - x0) * (u - .5) / .38, y - 5, 1.15, t, true) : katze(c, x0, y - 5, 1.15, t, false, true);
+  }
+  /* Leute auf dem Gehweg und ein Rad auf der Straße. G: Bodenlinie der Häuser */
+  function passanten(c, W, G, t) {
+    [[15, .1, { hemd: '#c9785a', haar: '#5a3426', lang: true }], [15, .127, { hemd: '#4f9a94', haut: '#8a5a3c', haar: '#17100d' }], [-19, .5, { hemd: '#e0b04f', hose: '#3a4c66', haar: '#2a1d18' }], [-13, .82, { hemd: '#7f6f9f', haar: '#d9d2c4', haut: '#efc6a2', lang: true }], [21, .66, { hemd: '#d9574a', hose: '#2c4756', haut: '#c98f68' }]].forEach(([v, q, o], i) => { const weg = W + 160, X = ((W * q + t * v) % weg + weg) % weg - 80; mensch(c, X, G + 13 + (i % 2) * 3, .98, t * Math.abs(v) * .19 + i, { ...o, links: v < 0 }); });
+  }
+  function ecke(c, W, H, t) {
+    if (Kapitel.S) return daecher(c, W, H, t);
+    eckeFest(c, W, H); lichterkette(c, W, H, t); passanten(c, W, H - 58, t); radler(c, (t * 52 + W * .3) % (W + 400) - 160, H - 21, 1.02, t); bande(c, 0, H - 18, W, 18, SPRUCH3, t);
+  }
 
   /* ================= Leute ================= */
   const LEUTE = {

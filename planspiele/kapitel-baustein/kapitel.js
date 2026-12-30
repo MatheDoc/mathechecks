@@ -45,10 +45,12 @@ const Kapitel = (() => {
   const rede = (wer, text, laune) => `<div class="person frisch"><div>${Leute.kopf(k.leute[wer], nenne(wer), laune)}${pfeile()}</div><div class="rede"><b class="wer">${nenne(wer)}</b>${text}</div></div>`;
 
   /* ================= Kulisse ================= */
-  const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0, malt = null;
+  const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0, malt = null, kLeer = true;
   /* Mit der Klasse lang (Startseite) ist die Kulisse so hoch wie die Seite */
-  const khoch = () => kul.classList.contains('lang') ? kul.clientHeight : innerHeight, maleKulisse = ms => { if (khoch() !== KH) return passe(); const r = devicePixelRatio || 1; kx.setTransform(r, 0, 0, r, 0, 0); malt(kx, KW, KH, ms / 1000); };
-  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = khoch(); kul.width = KW * r; kul.height = KH * r; maleKulisse(performance.now()); if (S && S.zeichne) S.zeichne(); }
+  const khoch = () => kul.classList.contains('lang') ? kul.clientHeight : innerHeight, maleKulisse = ms => { if (khoch() !== KH) return passe(); const r = devicePixelRatio || 1; kx.setTransform(r, 0, 0, r, 0, 0); malt(kx, KW, KH, ms / 1000); kLeer = false; };
+  /* Lange Startseite: Muss der Streifen von y0 bis y1 neu gezeichnet werden? Außerhalb des Bildschirms bleibt das letzte Bild stehen. */
+  const sichtbar = (y0, y1) => kLeer || (y1 > scrollY - 150 && y0 < scrollY + innerHeight + 150);
+  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = khoch(); kul.width = KW * r; kul.height = KH * r; kLeer = true; maleKulisse(performance.now()); if (S && S.zeichne) S.zeichne(); }
   /* Der Browser kann den Grafikspeicher jederzeit verwerfen: Dann sind alle Zeichenflächen leer und ihr Maßstab weg. Danach alles neu zeichnen, ohne Eingaben zu verlieren. */
   let stehend = null, frist = 0;
   document.addEventListener('contextrestored', () => { clearTimeout(frist); frist = setTimeout(() => { if (!malt) return; passe(); if (stehend) stehend(); else if (k && (!S || S.fertig)) render(); }, 250); }, true);
@@ -287,5 +289,5 @@ const Kapitel = (() => {
     if (k.spiel.beiAenderung) k.spiel.beiAenderung(() => { if (malt && (!S || S.fertig)) render(); });
   }
 
-  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, kulisse, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, wertknopf, setzeWert, kachel, setzeFeld, kurz };
+  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, kulisse, sichtbar, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, wertknopf, setzeWert, kachel, setzeFeld, kurz };
 })();

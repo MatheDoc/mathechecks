@@ -150,6 +150,26 @@ const VeloBilder2 = (() => {
     c.save(); c.beginPath(); c.rect(0, G + 13, W, 90); c.clip(); c.globalAlpha = .2; c.translate(0, 2 * G + 28); c.scale(1, -1); fahr(c); c.restore();
     const L = X - 330 + 330 * .92; c.save(); c.globalAlpha = blende(X - 330); flaeche(c, lin(c, L, 0, L + 190, 0, [0, 'rgba(255,246,205,.5)'], [1, 'rgba(255,240,190,0)']), [L, G - 12], [L + 190, G - 22], [L + 190, G + 24], [L, G - 4]); c.restore(); fahr(c);
   }
+  /* Startseite unter dem Platz: neben der ersten Stufe dreht sich eine Weltkugel aus Lichtpunkten mit den Lieferwegen, ganz unten liegt die Stadt */
+  const LAND = [[-100, 47, 28, 17], [-92, 24, 11, 10], [-112, 63, 34, 9], [-60, -12, 17, 21], [-68, -38, 7, 16], [20, 12, 24, 20], [25, -14, 15, 20], [14, 50, 19, 11], [24, 64, 14, 8], [92, 52, 52, 19], [48, 28, 15, 13], [79, 21, 9, 13], [108, 28, 15, 15], [106, 6, 12, 10], [134, -25, 18, 11], [-42, 73, 14, 9]], GR = Math.PI / 180;
+  const PUNKTE = Array.from({ length: 5200 }, (_, i) => { const y = 1 - 2 * (i + .5) / 5200, l = (i * 137.50776) % 360 - 180, b = Math.asin(y) / GR; return [l * GR, b * GR, LAND.some(([a, d, u, v]) => ((l - a) / u) ** 2 + ((b - d) / v) ** 2 < 1)]; }).filter(p => p[2]);
+  const ZIELE = [[-74, 41], [-58, -34], [28, -26], [139, 36], [103, 1], [151, -34], [-118, 34]], SITZ = [9, 51];
+  function globus(c, x, y, r, t) {
+    const dreh = -.1 + t * .09, neig = .36, auf = (l, b, h = 1) => { const a = l + dreh, X = Math.cos(b) * Math.sin(a), Y = Math.sin(b), Z = Math.cos(b) * Math.cos(a); return [x + r * h * X, y - r * h * (Y * Math.cos(neig) - Z * Math.sin(neig)), Y * Math.sin(neig) + Z * Math.cos(neig)]; };
+    schein(c, x, y, r * 1.7, r * 1.7, '#3fa9d6', .3); flaeche(c, lin(c, 0, y + r * 1.42, 0, y, [0, 'rgba(255,217,110,.4)'], [1, 'rgba(120,210,245,0)']), [x - r * .3, y + r * 1.42], [x + r * .3, y + r * 1.42], [x + r, y], [x - r, y]);
+    [[.62, 0], [.46, 9]].forEach(([q, d], i) => { c.beginPath(); c.ellipse(x, y + r * 1.42 - d + 8, r * q, r * q * .16, 0, 0, TAU); c.fillStyle = i ? '#2c5a72' : '#122838'; c.fill(); c.strokeStyle = i ? GOLD : 'rgba(190,230,250,.55)'; c.lineWidth = 1.4; c.stroke(); });
+    c.fillStyle = lin(c, x - r, y - r, x + r, y + r, [0, 'rgba(58,140,180,.42)'], [1, 'rgba(8,24,40,.72)']); kreis(c, x, y, r); c.fill(); c.strokeStyle = 'rgba(150,222,250,.5)'; c.lineWidth = 1.4; c.stroke();
+    PUNKTE.forEach(([l, b]) => { const [X, Y, Z] = auf(l, b); if (Z < 0) return; c.fillStyle = `rgba(168,230,252,${(.2 + .75 * Z).toFixed(2)})`; const g = r * .0075 + r * .0075 * Z; c.fillRect(X - g, Y - g, 2 * g, 2 * g); });
+    /* Lieferwege von der Zentrale in die Welt, auf jedem ist etwas unterwegs */
+    const weg = ([l, b], q) => { const d = l - SITZ[0]; return auf((SITZ[0] + d * q) * GR, (SITZ[1] + (b - SITZ[1]) * q + 16 * Math.sin(q * Math.PI)) * GR, 1 + .26 * Math.sin(q * Math.PI)); }; c.lineCap = 'round';
+    ZIELE.forEach((z, i) => { for (let k = 0; k < 24; k++) { const a = weg(z, k / 24), b = weg(z, (k + 1) / 24); if (a[2] < -.05) continue; strich(c, 1.5, `rgba(255,217,110,${Math.min(.75, .25 + a[2]).toFixed(2)})`, [a[0], a[1]], [b[0], b[1]]); } const p = weg(z, (t * .13 + i * .37) % 1), e = auf(z[0] * GR, z[1] * GR); if (e[2] > 0) { c.fillStyle = '#ffd96e'; kreis(c, e[0], e[1], r * .022); c.fill(); } if (p[2] > -.05) { schein(c, p[0], p[1], r * .1, r * .1, '#fff0b8', .9); c.fillStyle = '#ffffff'; kreis(c, p[0], p[1], r * .02); c.fill(); } });
+    const s = auf(SITZ[0] * GR, SITZ[1] * GR); if (s[2] > 0) { schein(c, s[0], s[1], r * .2, r * .2, '#ffc845', .7); c.fillStyle = '#fff'; kreis(c, s[0], s[1], r * .034); c.fill(); }
+  }
+  const nachtstadt = speicher((c, W, H, Y) => { c.fillStyle = lin(c, 0, Y - 300, 0, Y, [0, 'rgba(18,42,68,0)'], [.7, 'rgba(24,58,88,.75)'], [1, 'rgba(120,96,92,.6)']); c.fillRect(0, Y - 300, W, 300); stadt(c, -20, W, Y, 60, 130, ['#1f4260', '#132c44'], .35, 500); stadt(c, -30, W, Y, 24, 84, ['#122a40', '#08172a'], .8, 340); });
+  function start(c, W, H, t, { boden, links, stufen: [{ frei }] }) {
+    zentrale(c, W, H, t, { G: boden, x: links }); nachtstadt(c, W, H, H);
+    if (frei.b > 220) globus(c, frei.x + frei.b / 2 + 6, frei.y + frei.h * .52, Math.min(frei.b * .3, frei.h * .33), t);
+  }
   /* Ein Lichtstreif läuft über die Leuchtschrift */
   function schriftzugGlanz(c, x, y, t) { const u = (t * .22) % 2; if (u > 1) return; c.save(); c.font = SCHRIFT.replace('40', 38); c.fillStyle = lin(c, x + u * 300 - 50, 0, x + u * 300, 0, [0, 'rgba(255,255,255,0)'], [.5, '#ffffff'], [1, 'rgba(255,255,255,0)']); [...'VELOTEC'].forEach((b, i) => c.fillText(b, x + i * 38 * .86, y)); c.restore(); }
 
@@ -267,5 +287,5 @@ const VeloBilder2 = (() => {
     for (let r = 8, i = 0; r >= 0; r--) for (let k = 0, n = 25 - Math.abs(r) * 2.4; k < n; k++, i++) korn((k - (n - 1) / 2) * 5.6 + (wirr(i) - .5) * 3, -2 - r * 3.7 + Math.abs(k - n / 2) * .25, 3 + wirr(i + 50) * .9, Math.floor(wirr(i + 9) * 60)); c.translate(0, -27); c.rotate(-.1); c.scale(1.45, 1.45); helm(c, 0, 6, 1, 'stadt'); c.restore();
     c.save(); c.translate(x, y); c.scale(s, s); for (let i = 0; i < 22; i++) { const a = (i % 2 ? 1 : -1) * (58 + wirr(i) * 9), b = -20 - wirr(i + 4) * 105; korn(a, b, 2.5, Math.floor(wirr(i + 70) * 60)); } c.restore();
   }
-  return { zentrale, fabrik, konzern, karte, helm, transporter, roboter };
+  return { start, fabrik, konzern, karte, helm, transporter, roboter };
 })();

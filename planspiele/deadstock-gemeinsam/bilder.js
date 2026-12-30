@@ -128,13 +128,29 @@ const DeadBilder = (() => {
   function beton(c, W, H, hell, dunkel) { c.fillStyle = lin(c, 0, 0, 0, H, [0, dunkel], [1, hell]); c.fillRect(0, 0, W, H); for (let i = 0; i < W * H / 900; i++) { c.fillStyle = `rgba(${wirr(i) > .5 ? '255,255,255' : '0,0,0'},${.03 + .05 * wirr(i + 9)})`; const r = 1 + 2 * wirr(i + 2); c.fillRect(wirr(i + 1) * W, wirr(i + 4000) * H, r, r); } const p = 230; for (let X = 0; X < W; X += p) for (let Y = H % 156 - 156; Y < H; Y += 156) { c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = 2; c.strokeRect(X, Y, p, 156); c.strokeStyle = 'rgba(255,255,255,.05)'; c.lineWidth = 1; c.strokeRect(X + 2, Y + 2, p - 4, 152); c.fillStyle = 'rgba(0,0,0,.42)'; [[22, 24], [p - 22, 24], [22, 132], [p - 22, 132]].forEach(([a, b]) => { kreis(c, X + a, Y + b, 3.4); c.fill(); }); } }
 
   /* ================= Kulissen ================= */
-  /* Prüfzentrum während des Kapitels: dunkel, Schriftzug an der Wand, Schuhkartons am Boden, UV-Röhren, ein wandernder Scannerstrahl */
-  const zentrumFest = speicher((c, W, H) => {
+  /* Prüfzentrum: dunkel, UV-Röhren, ein wandernder Scannerstrahl. In der Auswahl läuft vorn das Band durch den Scannerbogen, während der Fragen (Kapitel.S) steht nur Ware am Boden */
+  const zentrumFest = speicher((c, W, H, partie) => {
     c.fillStyle = lin(c, 0, 0, 0, H, [0, '#1a0b33'], [.55, '#0d0620'], [1, '#05020c']); c.fillRect(0, 0, W, H); c.fillStyle = rad(c, W / 2, 30, W * .6, [0, 'rgba(150,95,255,.28)'], [1, 'rgba(90,40,170,0)']); c.fillRect(0, 0, W, H); raster(c, W * .62, 0, W * .38, H * .5, 'rgba(185,140,255,.05)', 18, true);
-    const g = Math.min(W * .16, 190); graffiti(c, 'ECHT?', W * .5, H - 150, g, ['', '', ''], { umriss: 'rgba(185,140,255,.13)', winkel: -.05 }); c.fillStyle = lin(c, 0, H - 210, 0, H, [0, 'rgba(120,70,220,0)'], [1, 'rgba(120,70,220,.3)']); c.fillRect(0, H - 210, W, 210);
-    c.fillStyle = '#080312'; c.fillRect(0, H - 12, W, 12); stapelei(c, -10, W + 10, H - 6, 46, q => 1.1 + 2.1 * Math.abs(2 * q - 1) ** 1.6, 5); c.fillStyle = lin(c, 0, H - 170, 0, H, [0, 'rgba(12,4,28,.35)'], [1, 'rgba(12,4,28,.62)']); c.fillRect(0, H - 170, W, 170); c.fillStyle = lin(c, 0, H - 210, 0, H - 170, [0, 'rgba(12,4,28,0)'], [1, 'rgba(12,4,28,.35)']); c.fillRect(0, H - 210, W, 40);
+    if (partie) {
+      /* Blick den Gang hinunter: Regale mit Kartons links und rechts, am Ende ein Tor im Licht */
+      const m = W * .5, y = H - 118; c.fillStyle = '#0a0418'; c.fillRect(0, y, W, H - y); c.fillStyle = rad(c, m, y - 6, 330, [0, 'rgba(170,115,255,.42)'], [1, 'rgba(110,60,200,0)']); c.fillRect(m - 330, y - 200, 660, 400); c.fillStyle = lin(c, 0, y - 62, 0, y, [0, '#d9c2ff'], [1, '#8d5ae0']); kasten(c, m - 40, y - 62, 80, 62, [5, 5, 0, 0]); c.fill(); c.fillStyle = 'rgba(40,16,80,.55)'; for (let i = 1; i < 6; i++) c.fillRect(m - 40, y - 62 + i * 10, 80, 2);
+      [-1, 1].forEach(q => { for (let r = 5; r >= 0; r--) { const f = 1 / (1 + r * .55), x = m + q * (70 + 590 * f * .95), b = 170 * f, h = 300 * f, u = y + 118 * f; c.fillStyle = `rgb(${18 + r * 5},${9 + r * 3},${38 + r * 9})`; c.fillRect(x - b / 2, u - h, b, h); for (let e = 0; e < 4; e++) { const Y = u - h * (.06 + e * .235), n = 3; for (let k = 0; k < n; k++) { if (wirr(r * 17 + e * 5 + k + (q + 1) * 40) < .16) continue; c.globalAlpha = .34 + .1 * f; c.fillStyle = BOX[Math.floor(wirr(r * 13 + e * 7 + k * 3 + q) * 6)]; const w = b / n - 4 * f; c.fillRect(x - b / 2 + 2 * f + k * b / n, Y - h * .15, w, h * .15); c.globalAlpha = 1; } c.fillStyle = 'rgba(170,130,240,.4)'; c.fillRect(x - b / 2, Y, b, 2.4 * f); } } });
+      c.fillStyle = lin(c, 0, y, 0, H, [0, 'rgba(170,115,255,.35)'], [1, 'rgba(170,115,255,.04)']); zug(c, [m - 40, y], [m + 40, y], [m + 190, H], [m - 190, H]); c.fill(); c.fillStyle = 'rgba(10,4,24,.3)'; c.fillRect(0, 0, W, H); return;
+    }
+    graffiti(c, 'ECHT?', W * .5, H - 150, Math.min(W * .16, 190), ['', '', ''], { umriss: 'rgba(185,140,255,.16)', winkel: -.05 }); c.fillStyle = lin(c, 0, H - 210, 0, H, [0, 'rgba(120,70,220,0)'], [1, 'rgba(120,70,220,.34)']); c.fillRect(0, H - 210, W, 210);
+    stapelei(c, -10, W * .2, H - 6, 46, q => 3.3 - 2 * q, 5); stapelei(c, W * .84, W + 10, H - 6, 46, q => 1.2 + 2.2 * q, 11); c.fillStyle = 'rgba(12,4,28,.28)'; c.fillRect(0, H - 220, W, 220); c.fillStyle = '#24173f'; for (let i = 0; i < 6; i++) c.fillRect(W * (.23 + i * .115), H - 44, 12, 44);
   });
-  function zentrum(c, W, H, t) { zentrumFest(c, W, H); for (let i = 0; i < 4; i++) roehre(c, W * (.1 + i * .22), 3, W * .13, i === 2 ? .7 + .3 * Math.sin(t * 9) * (Math.sin(t * .7) > .8) : .9); const X = W / 2 + Math.sin(t * .35) * W * .46; c.fillStyle = lin(c, X - 40, 0, X + 40, 0, [0, 'rgba(185,140,255,0)'], [.5, 'rgba(185,140,255,.16)'], [1, 'rgba(185,140,255,0)']); c.fillRect(X - 40, 0, 80, H); }
+  function zentrum(c, W, H, t) {
+    const partie = !!Kapitel.S; zentrumFest(c, W, H, partie); if (!partie) for (let i = 0; i < 4; i++) roehre(c, W * (.1 + i * .22), 3, W * .13, i === 2 ? .7 + .3 * Math.sin(t * 9) * (Math.sin(t * .7) > .8) : .9);
+    else { const u = t * .045 % 1.6; if (u < 1) for (let q = -1; q < 2; q += 2) { const f = .25 + .75 * (1 - u); c.fillStyle = `rgba(200,160,255,${(.4 * Math.sin(u * Math.PI)).toFixed(2)})`; c.fillRect(W * .5 + q * (70 + 440 * f) - 1.5, H - 118 + 118 * f - 280 * f, 3 * f, 280 * f); } }
+    if (!partie) {
+      /* Band mit Schuhen durch den Bogen; der zweite von dreien löst Alarm aus */
+      const x = W * .2, b = W * .64, T = H - 58, m = W * .6, A = ['mondfahrer', 'nullserie', 'goldrausch', 'blau'], n = 4; let alarm = 0; band(c, x, T, b, t); c.save(); c.beginPath(); c.rect(x, 0, b, H); c.clip();
+      for (let i = 0; i < n; i++) { const X = x - 60 + (t * 40 + i * (b + 120) / n) % (b + 120); schuh(c, X, T, 82, A[i], { links: false }); if (i === 1) alarm = Math.max(alarm, 1 - Math.abs(X - m - 12) / 70); } c.restore();
+      if (alarm > 0) { c.fillStyle = rad(c, m, T - 100, 200, [0, `rgba(255,80,110,${(.4 * alarm).toFixed(2)})`], [1, 'rgba(255,80,110,0)']); c.fillRect(m - 200, T - 300, 400, 360); } bogen(c, m, T, 112, alarm, t);
+    }
+    const X = W / 2 + Math.sin(t * (partie ? .22 : .35)) * W * .46, a = partie ? .1 : .18; c.fillStyle = lin(c, X - 40, 0, X + 40, 0, [0, 'rgba(185,140,255,0)'], [.5, `rgba(185,140,255,${a})`], [1, 'rgba(185,140,255,0)']); c.fillRect(X - 40, 0, 80, H);
+  }
 
   /* Startseite, Stufe 1: Verkauf auf dem Parkdeck. G: Bodenkante, x: linker Rand des freien Platzes neben dem Text, frei: Fläche rechts neben den Karten */
   const marktFest = speicher((c, W, H, G, x, fx, fy, fb, fh) => {
@@ -149,13 +165,16 @@ const DeadBilder = (() => {
     /* Skateboard auf dem Asphalt */
     if (fb > 200) { const X = fx + fb * .72, Y = fy + fh - 30, s = Math.min(1.3, fb / 330); c.save(); c.translate(X, Y); c.scale(s, s); c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 13, 78, 6, 0, 0, TAU); c.fill(); c.strokeStyle = TINTE; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(-72, -11); c.quadraticCurveTo(-60, -2, -48, -2); c.lineTo(48, -2); c.quadraticCurveTo(60, -2, 72, -11); c.stroke(); c.strokeStyle = F.pink; c.lineWidth = 6; c.stroke(); [-42, 42].forEach(u => { c.fillStyle = '#c8ccd8'; c.fillRect(u - 5, 1, 10, 5); c.fillStyle = F.gelb; kreis(c, u, 8, 6); c.fill(); c.strokeStyle = TINTE; c.lineWidth = 1.5; c.stroke(); c.fillStyle = TINTE; kreis(c, u, 8, 1.8); c.fill(); }); c.restore(); }
   });
+  /* Ghettoblaster, die Boxen schlagen im Takt; (X, B) Mitte unten */
+  function blaster(c, X, B, s, t) {
+    const p = Math.max(0, Math.sin(t * 6.2)) ** 6; c.save(); c.translate(X, B); c.scale(s, s); c.lineJoin = 'round'; c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 2, 118, 8, 0, 0, TAU); c.fill(); c.strokeStyle = '#8b90a3'; c.lineWidth = 7; c.beginPath(); c.moveTo(-78, -98); c.lineTo(-78, -118); c.lineTo(78, -118); c.lineTo(78, -98); c.stroke(); c.fillStyle = lin(c, 0, -100, 0, 0, [0, '#4a4e60'], [1, '#20222e']); c.strokeStyle = TINTE; c.lineWidth = 3; kasten(c, -110, -100, 220, 100, 8); c.fill(); c.stroke();
+      [-70, 70].forEach(u => { [[31, '#11121a'], [26, F.pink], [22, '#1b1c26'], [9 + 3 * p, F.gelb]].forEach(([a, f]) => { c.fillStyle = f; kreis(c, u, -42, a + (a === 22 ? p : 0)); c.fill(); }); }); c.fillStyle = '#c8ccd8'; kasten(c, -32, -66, 64, 40, 4); c.fill(); c.fillStyle = '#14151d'; kasten(c, -26, -58, 52, 24, 3); c.fill(); c.fillStyle = '#fff'; [-12, 12].forEach(u => { c.save(); c.translate(u, -46); c.rotate(t * 1.6); for (let k = 0; k < 3; k++) { c.rotate(TAU / 3); c.fillRect(-1.5, 2, 3, 5); } c.restore(); }); for (let k = 0; k < 9; k++) { const h = 4 + 14 * Math.abs(Math.sin(t * 5 + k * 1.7)); c.fillStyle = k < 6 ? F.tuerkis : F.pink; c.fillRect(-31 + k * 7, -74 - h, 5, h); } c.fillStyle = F.gelb; for (let k = 0; k < 4; k++) { kasten(c, -30 + k * 16, -18, 12, 8, 2); c.fill(); } c.restore();
+  }
   function markt(c, W, H, t, { G, x, frei: r }) {
     marktFest(c, W, H, G, x, ...[r.x, r.y, r.b, r.h].map(Math.round)); const b = Math.min(590, W - x - 16), Y = u => 16 + 74 * u * (1 - u);
     /* Schuhe am Kabel */
     c.strokeStyle = '#05050a'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x - 30, 8); c.quadraticCurveTo(x + b / 2, 60, W + 10, 6); c.stroke(); [[.12, 'blau'], [.42, 'gassen']].forEach(([u, art], i) => { const X = x + b * u, w = .1 * Math.sin(t * 1.1 + i * 2); c.save(); c.translate(X, Y(u)); c.rotate(w); c.strokeStyle = '#fff'; c.lineWidth = 1.5; zug(c, [-7, 20], [0, 0], [8, 26]); c.stroke(); schuh(c, -9, 40, 44, art, { winkel: 1.1 }); schuh(c, 12, 46, 44, art, { winkel: 1.25, links: false }); c.restore(); });
-    /* Ghettoblaster, die Boxen schlagen im Takt */
-    if (r.b > 200) { const s = Math.min(1.25, r.b / 330), X = r.x + r.b * .4, B = r.y + r.h - 66, p = Math.max(0, Math.sin(t * 6.2)) ** 6; c.save(); c.translate(X, B); c.scale(s, s); c.lineJoin = 'round'; c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 2, 118, 8, 0, 0, TAU); c.fill(); c.strokeStyle = '#8b90a3'; c.lineWidth = 7; c.beginPath(); c.moveTo(-78, -98); c.lineTo(-78, -118); c.lineTo(78, -118); c.lineTo(78, -98); c.stroke(); c.fillStyle = lin(c, 0, -100, 0, 0, [0, '#4a4e60'], [1, '#20222e']); c.strokeStyle = TINTE; c.lineWidth = 3; kasten(c, -110, -100, 220, 100, 8); c.fill(); c.stroke();
-      [-70, 70].forEach(u => { [[31, '#11121a'], [26, F.pink], [22, '#1b1c26'], [9 + 3 * p, F.gelb]].forEach(([a, f]) => { c.fillStyle = f; kreis(c, u, -42, a + (a === 22 ? p : 0)); c.fill(); }); }); c.fillStyle = '#c8ccd8'; kasten(c, -32, -66, 64, 40, 4); c.fill(); c.fillStyle = '#14151d'; kasten(c, -26, -58, 52, 24, 3); c.fill(); c.fillStyle = '#fff'; [-12, 12].forEach(u => { c.save(); c.translate(u, -46); c.rotate(t * 1.6); for (let k = 0; k < 3; k++) { c.rotate(TAU / 3); c.fillRect(-1.5, 2, 3, 5); } c.restore(); }); for (let k = 0; k < 9; k++) { const h = 4 + 14 * Math.abs(Math.sin(t * 5 + k * 1.7)); c.fillStyle = k < 6 ? F.tuerkis : F.pink; c.fillRect(-31 + k * 7, -74 - h, 5, h); } c.fillStyle = F.gelb; for (let k = 0; k < 4; k++) { kasten(c, -30 + k * 16, -18, 12, 8, 2); c.fill(); } c.restore(); }
+    if (r.b > 200) blaster(c, r.x + r.b * .4, r.y + r.h - 66, Math.min(1.25, r.b / 330), t);
   }
   /* Stufe 2: Der Shop im Handy. frei { x, y, b, h }: Fläche rechts neben den Karten */
   const shopFest = speicher((c, W, H, x, y, b, h) => {
@@ -214,5 +233,5 @@ const DeadBilder = (() => {
   };
   /* stift: Werkzeug für bilder-flohmarkt.js und bilder-shop.js. Sie tragen ihre Sneaker in MODELLE und ihre Personen in LEUTE ein. */
   const stift = { TAU, TINTE, FETT, BOX, lin, rad, kreis, zug, kasten, speicher, raster, graffiti, aufkleber, beton, stapelei, grund, schild, herz };
-  return { FARBEN, LEUTE, MODELLE, stift, schuh, schuhchen, karton, paket, klebeband, bogen, band, zentrum, markt, shop, labor, vitrine, karte };
+  return { FARBEN, LEUTE, MODELLE, stift, schuh, schuhchen, karton, paket, klebeband, bogen, band, blaster, zentrum, markt, shop, labor, vitrine, karte };
 })();

@@ -97,7 +97,15 @@ Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lä
 | Kapitel | innerhalb einer Stufe dieselbe Kulisse, kein merklicher Unterschied |
 | Startseite | die Welt von außen, mit einem Vorgeschmack auf alle Stufen |
 
-Während der Fragen tritt die Kulisse zurück: Vorn steht das Gewählte still, bewegt wird nur Kleines im Hintergrund, der obere Teil bleibt leer.
+Zu jeder Stufe gehören drei Bilder (Autor, 2026-12-30):
+
+| Bildschirm | Bild |
+|---|---|
+| Startseite | Blickfang neben den Karten jeder Stufe, aufwendig gezeichnet und in Bewegung |
+| Auswahl der drei Varianten | eigenes Bild vom Ort der Stufe, mit Betrieb: mehrere kleine Bewegungen |
+| Fragen | ein anderes, ruhigeres Bild derselben Welt, darin eine kleine, langsame Bewegung (Radfahrer, Segelboot, Raumgleiter); der obere Teil bleibt leer, Laufschriften entfallen |
+
+Unter den Karten der Auswahl steht eine Hinweiszeile. Dahinter nichts Helles und nichts, was sich quer durchbewegt.
 
 ## Umstellung der Planspiele
 

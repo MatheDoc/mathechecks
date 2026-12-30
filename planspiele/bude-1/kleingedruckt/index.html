@@ -26,6 +26,7 @@
 <script src="../../bude-gemeinsam/testen.js"></script>
 <script src="../../bude-gemeinsam/werkzeug.js"></script>
 <script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="../../bude-gemeinsam/kulissen.js"></script>
 <script src="../../bude-gemeinsam/vegas.js"></script>
 <script src="logik.js"></script>
 <script>
@@ -132,7 +133,7 @@
       start: { titel: 'Welches Rad willst du versichern?', text: 'Das Casino Silver Dune kennt jetzt den Trick mit dem Magneten. Eine Versicherung will für gezinkte Räder zahlen, doch sie hat Bedingungen, und die stehen klein gedruckt. Such dir ein Rad aus.' },
       tipp: { von: 'Von der Bar', knopf: 'An der Bar nachfragen' }, kauf: { wer: 'Statistikerin' },
     },
-    leute: V.LEUTE, bild: V.radkarte, kulisse: V.kasino, links, rechts, male: maleBild, meldung,
+    leute: V.LEUTE, bild: V.radkarte, kulisse: BudeKulissen.kasino, links, rechts, male: maleBild, meldung,
     rechner: () => { W.rechner(); if (!zeigtRad()) maleBild(); },
     /* 0,137 statt 13,7 ist ein Versehen bei der Schreibweise, kein falscher Versuch; beim Protokoll kann die Trefferchance unter 1 % liegen */
     pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 && !(q.protokoll && q.tol && Math.abs(10 * v - Math.round(10 * v)) < 1e-6) ? 'Trage die Zahl in Prozent ein: 0,5 wären 50.' : '',

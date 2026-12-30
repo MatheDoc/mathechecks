@@ -29,7 +29,7 @@ Geldgier, Blut und Wucher in einer Figur zu verbinden, knüpft an antisemitische
 | `bank.js` | `Bank`: Kundschaft der drei Stufen, Personal, Wertung, Fragen, Rückmeldungen, Tabellen der Berichte. Ohne Browser nutzbar. |
 | `schalter.js` | `Schalter`: gemeinsamer Aufbau der Kapitelseiten (Karten links, Notizblock, Entscheidung, Start) |
 | `laeufe.js` | `NachtLauf`: Säulen, Münztürme und Schuldenverlauf für die Läufe |
-| `bilder.js` | `NachtBilder`: Kulissen, Startseite, Bilder der Kundschaft und der Kapitelkarten |
+| `bilder.js` | `NachtBilder`: Kulissen (je Stufe ein Bild für Auswahl und Fragen: Halle und Friedhof, Kurhaus und Strand, Großraumbüro und Lavahöhle), Startseite, Bilder der Kundschaft und der Kapitelkarten |
 | `wesen.js` | `NachtLeute`: Köpfe. Skelett, Mumie, Drache, Gespenst, Werwolf und Hexe sind eigene Zeichnungen (`eigen` in `../kapitel-baustein/leute.js`) |
 | `nachtschalter.css`, `kurhaus.css`, `keller.css` | Aussehen; die beiden letzten legen die Farben ihrer Stufe darüber |
 | `pruefe.js`, `pruefe_rechnen.py` | gemeinsame Teile der Logikprüfungen und der Gegenrechnungen |

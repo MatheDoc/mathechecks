@@ -11,7 +11,7 @@ Je Kapitel vier Fragen vor jeder Entscheidung. Mats vom Kran rät vor beiden Ent
 | Datei | Inhalt |
 |---|---|
 | `../unter-null-gemeinsam/crew.js` | Personen, Auswahl beider Stufen (U-Boote, Kapseln). Ohne Browser nutzbar. |
-| `../unter-null-gemeinsam/bilder.js` | `Meer`: Avatare, U-Boote, Kapseln, Schiff, Hubschrauber, Tiere, Kulissen (Leitstand, Tiefsee, Aufstieg), Startseite, Kartenbilder |
+| `../unter-null-gemeinsam/bilder.js` | `Meer`: Avatare, U-Boote, Kapseln, Schiff, Hubschrauber, Tiere, Kulissen (Leitstand, Tiefsee, Aufstieg; während der Fragen stattdessen Riff, Schwarze Raucher, Freiwasser), Startseite, Kartenbilder |
 | `../unter-null-gemeinsam/unter-null.css` | Farben |
 | `../funktionen-gemeinsam/fn.js` | `Fn`: Terme und Zahlen schreiben, Fragen, Wertung, Tabellen. Ohne Browser nutzbar. |
 | `../funktionen-gemeinsam/graph.js` | `Graph.male`: Koordinatensystem für Diagramm und Lauf |

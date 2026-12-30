@@ -23,6 +23,7 @@
 <script src="../../bude-gemeinsam/glueck.js"></script>
 <script src="../../bude-gemeinsam/werkzeug.js"></script>
 <script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="../../bude-gemeinsam/kulissen.js"></script>
 <script src="logik.js"></script>
 <script>
 'use strict';
@@ -102,7 +103,7 @@
       start: { titel: 'Welches Rad kommt aufs Plakat?', text: 'Am Sonntag hat eure Bude eine Sponsorin: Frau Brandt von Getränke Brandt hat ein Plakat drucken lassen und darauf viel versprochen. Such dir ein Rad aus. Danach kommen deine Leute mit Fragen, und du entscheidest, wie die Felder beklebt werden.' },
       tipp: { von: 'Von der Losbude nebenan', knopf: 'An der Losbude fragen' }, kauf: { wer: 'Schülerfirma' },
     },
-    leute: B.LEUTE, bild: (x, w, h, m) => B.radkarte(x, w, h, m.key), kulisse: B.schulfest, links, rechts, rechner: W.rechner, male, meldung,
+    leute: B.LEUTE, bild: (x, w, h, m) => B.radkarte(x, w, h, m.key), kulisse: BudeKulissen.schulfest, links, rechts, rechner: W.rechner, male, meldung,
     /* 0,42 statt 42: Hinweis, kein Fehlversuch */
     pruefeAntwort: (q, [v]) => q.einheit === '%' && Math.abs(v) <= 1 && Math.abs(100 * v - q.soll) <= q.tol + .5 ? 'Gefragt ist die Angabe in Prozent.' : '',
     wertText: q => q.einheit === '%' ? pct(q.soll / 100) : q.einheit === '€' ? eur(q.soll) : zahl(q.soll, ganz(Math.round(q.soll * 1e6) / 1e6) ? 0 : 1) + Kern.NB + q.einheit,

@@ -19,11 +19,12 @@
 <script src="../../bude-gemeinsam/binomial.js"></script>
 <script src="../../bude-gemeinsam/werkzeug.js"></script>
 <script src="../../bude-gemeinsam/bilder.js"></script>
+<script src="../../bude-gemeinsam/kulissen.js"></script>
 <script src="logik.js"></script>
 <script>
 'use strict';
 (() => {
-  const K = Kapitel, P = Abendshow, { NB, zahl, eur, ganz, GROSS } = Kern, { pct } = Binomial, { PREISE, EINSATZ } = P, { set, fit, anteil: teil } = K, W = BudeWerkzeug, { saeulen, bereich } = W, { preisbild, buehnenrad, winkel, stelle, festzelt, FESTLEUTE } = BudeBilder;
+  const K = Kapitel, P = Abendshow, { NB, zahl, eur, ganz, GROSS } = Kern, { pct } = Binomial, { PREISE, EINSATZ } = P, { set, fit, anteil: teil } = K, W = BudeWerkzeug, { saeulen, bereich } = W, { preisbild, buehnenrad, winkel, stelle, FESTLEUTE } = BudeBilder;
   const F = { ...K.farben(), blau: '#4da3ff', nacht: '#050d1f' };
   const stk = k => `${zahl(k)} ${k === 1 ? K.S.s.preis.eins : K.S.s.preis.mz}`, samstag = () => K.ab(4), achse = () => 'gewonnene ' + K.S.s.preis.mz;
 
@@ -150,7 +151,7 @@
     /* ?ausfall=ansage-einzeln|ansage-summe|neuk-summe legt zum Prüfen fest, wann der Binomial-Rechner ausfällt */
     neu(s) { const au = /^(ansage|neuk)-(einzeln|summe)$/.exec(new URLSearchParams(location.search).get('ausfall') || ''); if (au) s.ausfall = { frage: au[1], bild: au[2] }; return { abend: P.erlebe(s) }; },
     bild(x, W, H, m) { buehnenrad(x, W * .3, 86, 76, m.hit, 0, m.key); preisbild(x, W * .76, 92, m.key === 'riese' ? 3.6 : m.key === 'herz' ? 2.9 : 2.7, m.key); },
-    kulisse: festzelt, links, rechts, rechner: W.rechner, male: maleBild, meldung,
+    kulisse: BudeKulissen.festwiese, links, rechts, rechner: W.rechner, male: maleBild, meldung,
     /* 0,137 statt 13,7 ist ein Versehen bei der Schreibweise, kein falscher Versuch */
     pruefeAntwort: (q, [v]) => q.einheit === '%' && v > 0 && v < 1 ? 'Trage die Wahrscheinlichkeit in Prozent ein: 0,5 wären 50.' : '',
     wertText: q => q.einheit === '€' ? eur(q.soll) : q.einheit === '%' ? pct(q.soll / 100) : q.id === 'nieten' ? `${zahl(q.soll)} Brezen` : stk(q.soll),
