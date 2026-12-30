@@ -70,21 +70,37 @@
   function suche(ks, pflicht, ziel, beides, mischung) {
     const n = ks.length, wuerfel = zufall(mischung * 7919), moeglich = new Set(ks.flatMap(k => k.checks));
     const laune = ks.map(() => (mischung > 1 ? 14 * wuerfel() : 0));   // andere Mischung: Vorlieben je Aufgabe
-    const wert = w => strafe(ks, w, moeglich, pflicht, ziel, beides, laune);
+    // Stand wird schrittweise mitgerechnet (gleiche Bewertung wie strafe), sonst dauert es bei vielen Aufgaben zu lange
+    const nr = new Map([...moeglich].map((c, i) => [c, i])), fehlt = [...moeglich].map(c => (pflicht.has(c) ? 10000 : 25));
+    const checks = ks.map(k => k.checks.map(c => nr.get(c))), anzahl = new Array(nr.size);
+    let w, summe, inA, doppelt, offen, vorliebe;
+    function drehe(i) {
+      const plus = !w[i], v = plus ? 1 : -1;
+      w[i] = plus; summe += v * ks[i].punkte; vorliebe += v * laune[i];
+      if (ks[i].teil === 'A') inA += v * ks[i].punkte;
+      for (const c of checks[i]) {
+        if (plus) { if (anzahl[c]++) doppelt++; else offen -= fehlt[c]; } else if (--anzahl[c]) doppelt--; else offen += fehlt[c];
+      }
+    }
+    const wert = () => (summe ? vorliebe + offen + 2 * Math.max(0, Math.abs(summe - ziel) - 1) + 20 * Math.max(0, summe - 1.1 * ziel)
+      + (beides ? 80 * Math.abs(inA / summe - ANTEIL_A) : 0) + 2 * doppelt : Infinity);
     let beste = null, bester = Infinity;
-    for (let start = 0; start < 30; start++) {
-      let w = ks.map(() => (start ? wuerfel() < 0.4 : false)), aktuell = wert(w);
+    for (let start = 0; start < 60; start++) {
+      w = ks.map(() => false); summe = inA = doppelt = vorliebe = 0; anzahl.fill(0); offen = fehlt.reduce((a, b) => a + b, 0);
+      if (start) ks.forEach((_, i) => { if (wuerfel() < 0.4) drehe(i); });
+      let aktuell = wert();
       for (;;) {
         let schritt = null;
-        const pruefe = v => { const x = wert(v); if (x < aktuell - 1e-9) { aktuell = x; schritt = v; } };
+        const pruefe = zug => { const x = wert(); if (x < aktuell - 1e-9) { aktuell = x; schritt = zug; } };
         for (let i = 0; i < n; i++) {
-          const v = w.slice(); v[i] = !v[i]; pruefe(v);
-          for (let j = i + 1; j < n; j++) if (w[i] !== w[j]) { const t = w.slice(); t[i] = !t[i]; t[j] = !t[j]; pruefe(t); }
+          drehe(i); pruefe([i]);
+          for (let j = i + 1; j < n; j++) if (w[i] === w[j]) { drehe(j); pruefe([i, j]); drehe(j); }   // i ist schon gedreht: Tausch
+          drehe(i);
         }
         if (!schritt) break;
-        w = schritt;
+        schritt.forEach(drehe);
       }
-      if (aktuell < bester - 1e-9) { bester = aktuell; beste = w; }
+      if (aktuell < bester - 1e-9) { bester = aktuell; beste = w.slice(); }
     }
     return beste ? ks.filter((_, i) => beste[i]) : [];
   }

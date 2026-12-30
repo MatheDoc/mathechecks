@@ -1,0 +1,32 @@
+id: waldkante-gb3-klappspaten
+kurz: Klappspaten
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH untersucht den Markt für Klappspaten. Nach einer Umfrage würden bei einem Preis von 45 GE/ME insgesamt 120 ME gekauft, bei 30 GE/ME wären es 200 ME. Die Nachfragefunktion ist linear. Für das Angebot aller Hersteller gilt $p_A(x)=0{,}15x+12$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-grundlagen__02]
+    punkte: 5
+    text: |
+      Bestimmen Sie die Nachfragefunktion und berechnen Sie damit das Marktgleichgewicht.
+    loesung: |
+      Steigung: $m=\frac{30-45}{200-120}=-0{,}1875$ (1 P)
+
+      $45=-0{,}1875\cdot120+b$, also $b=67{,}5$ und $p_N(x)=-0{,}1875x+67{,}5$ (1 P)
+
+      $-0{,}1875x+67{,}5=0{,}15x+12$ (1 P)
+
+      $x_G\approx164{,}44$ ME (1 P)
+
+      $p_G\approx36{,}67$ GE/ME (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__02]
+    punkte: 3
+    text: |
+      In einem sehr trockenen Sommer kaufen weniger Menschen Klappspaten. Dann gilt die Nachfragefunktion $q_N(x)=-0{,}2x+54$, das Angebot bleibt gleich. Berechnen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis für diesen Sommer.
+    loesung: |
+      $-0{,}2x+54=0{,}15x+12$ (1 P)
+
+      $x_G=120$ ME (1 P)
+
+      $p_G=0{,}15\cdot120+12=30$ GE/ME (1 P)

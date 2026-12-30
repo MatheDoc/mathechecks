@@ -1,0 +1,32 @@
+id: waldkante-ga5-fernglas
+kurz: Fernglas
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH lässt den Markt für Ferngläser untersuchen. Die Studie nennt nur diese Werte: Ab einem Preis von 120 GE/ME kauft niemand mehr ein Fernglas. Selbst wenn Ferngläser verschenkt würden, würden nur 40 ME nachgefragt. Die Hersteller bieten erst bei Preisen über 20 GE/ME an. Der Gleichgewichtspreis beträgt 60 GE/ME. Die Menge $x$ ist in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Nachfrage- und Angebotsfunktion sind linear.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-grundlagen__01]
+    punkte: 4
+    text: |
+      Zeichnen Sie die Graphen der Nachfrage- und der Angebotsfunktion in ein Koordinatensystem und kennzeichnen Sie das Marktgleichgewicht.
+    loesung: |
+      Achsen sinnvoll eingeteilt und beschriftet: Menge $x$ in ME, Preis in GE/ME (1 P)
+
+      Nachfragegerade durch $(0\mid120)$ und $(40\mid0)$ (1 P)
+
+      Gleichgewicht auf der Nachfragegeraden in der Höhe 60 GE/ME, bei 20 ME (1 P)
+
+      Angebotsgerade durch $(0\mid20)$ und den Gleichgewichtspunkt $(20\mid60)$ (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__02]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Funktionsgleichungen der Nachfrage- und der Angebotsfunktion.
+    loesung: |
+      Nachfrage: $p_N(x)=mx+120$ mit $m=\frac{0-120}{40-0}=-3$, also $p_N(x)=-3x+120$ (1 P)
+
+      Gleichgewichtsmenge: $-3x+120=60$, also $x_G=20$ ME (1 P)
+
+      Steigung der Angebotsfunktion: $\frac{60-20}{20-0}=2$ (1 P)
+
+      $p_A(x)=2x+20$ (1 P)

@@ -238,6 +238,10 @@ def z(*nummern):
     return {f"stochastik__mehrstufige-zufallsexperimente__{n:02d}" for n in nummern}
 
 
+def g(*nummern):
+    return {f"analysis__marktgleichgewicht-grundlagen__{n:02d}" for n in nummern}
+
+
 def q(*nummern):
     return {f"analysis__quadratische-funktionen__{n:02d}" for n in nummern}
 
@@ -248,7 +252,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__produktlebenszyklus__": "Produktlebenszyklus", "__mehrstufige-produktionsprozesse__": "Mehrstufige Produktionsprozesse",
          "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests",
          "__bedingte-wahrscheinlichkeiten__": "Bedingte Wahrscheinlichkeiten",
-         "__mehrstufige-zufallsexperimente__": "Mehrstufige Zufallsexperimente"}
+         "__mehrstufige-zufallsexperimente__": "Mehrstufige Zufallsexperimente",
+         "__marktgleichgewicht-grundlagen__": "Grundlagen des Marktgleichgewichts"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -289,6 +294,10 @@ PILOT = {
     "36-zufallsexperimente-alles": dict(gewaehlt=z(*range(1, 6)), minuten=90),
     "37-zufallsexperimente-ohne-komplexe": dict(gewaehlt=z(1, 2, 3, 4), minuten=45),
     "38-zufallsexperimente-und-bedingte-wahrscheinlichkeiten": dict(gewaehlt=z(1, 3, 5) | w(3, 5), minuten=90),
+    "39-marktgleichgewicht-alle-aufgaben": dict(gewaehlt=g(1, 2, 3)),
+    "40-marktgleichgewicht-alles": dict(gewaehlt=g(1, 2, 3), minuten=90),
+    "41-marktgleichgewicht-ohne-ueberschuss": dict(gewaehlt=g(1, 2), minuten=45),
+    "42-marktgleichgewicht-und-oekonomische-funktionen": dict(gewaehlt=g(1, 2, 3) | c(2, 3, 4), minuten=90),
 }
 
 

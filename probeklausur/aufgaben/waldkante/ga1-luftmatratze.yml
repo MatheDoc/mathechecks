@@ -1,0 +1,50 @@
+id: waldkante-ga1-luftmatratze
+kurz: Luftmatratze
+teil: A
+anspruch: 1
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH ist einer von vielen Herstellern von Luftmatratzen. Das Diagramm zeigt die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ für den gesamten Markt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+
+  ![Nachfrage- und Angebotsfunktion für Luftmatratzen](ga1-luftmatratze.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-grundlagen__01]
+    punkte: 4
+    text: |
+      Bestimmen Sie mithilfe des Diagramms den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis und das Marktgleichgewicht.
+    loesung: |
+      Höchstpreis: $p_N(0)=50$ GE/ME (1 P)
+
+      Sättigungsmenge: Nullstelle von $p_N$ bei 20 ME (1 P)
+
+      Mindestangebotspreis: $p_A(0)=5$ GE/ME (1 P)
+
+      Marktgleichgewicht: Schnittpunkt bei 10 ME und 25 GE/ME (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__01]
+    punkte: 2
+    text: |
+      Erläutern Sie im Sachzusammenhang, was die Sättigungsmenge und der Mindestangebotspreis über den Markt für Luftmatratzen aussagen.
+    loesung: |
+      Sättigungsmenge: Mehr Luftmatratzen werden nicht nachgefragt, selbst wenn sie verschenkt würden. (1 P)
+
+      Mindestangebotspreis: Erst wenn der Preis darüber liegt, bieten die Hersteller Luftmatratzen an. (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 3
+    text: |
+      Zu Beginn der Saison verlangen alle Hersteller 35 GE/ME. Bestimmen Sie mithilfe des Diagramms, welche Marktsituation dadurch entsteht, und geben Sie an, wie viele ME sie umfasst.
+    loesung: |
+      Nachgefragt werden bei 35 GE/ME 6 ME. (1 P)
+
+      Angeboten werden 15 ME. (1 P)
+
+      Es entsteht ein Angebotsüberschuss von $15-6=9$ ME. (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__01, analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 3
+    text: |
+      Prüfen Sie mithilfe des Diagramms die Aussage: „Wenn alle Hersteller 35 GE/ME verlangen, nehmen sie zusammen mehr ein als im Marktgleichgewicht.“
+    loesung: |
+      Umsatz im Marktgleichgewicht: $10\cdot25=250$ GE (1 P)
+
+      Bei 35 GE/ME werden nur die nachgefragten 6 ME verkauft: $6\cdot35=210$ GE (1 P)
+
+      Die Aussage ist falsch, die Hersteller nehmen zusammen 40 GE weniger ein. (1 P)

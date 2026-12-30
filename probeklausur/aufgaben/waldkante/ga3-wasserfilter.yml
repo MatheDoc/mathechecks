@@ -1,0 +1,32 @@
+id: waldkante-ga3-wasserfilter
+kurz: Wasserfilter
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Nach einem Hochwasser sind tragbare Wasserfilter gefragt, die auch die Waldkante GmbH herstellt. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-x+36\qquad\text{und}\qquad p_A(x)=0{,}5x+6.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Um überhöhte Preise zu verhindern, legt der Staat den Preis auf 12 GE/ME fest.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 3
+    text: |
+      Untersuchen Sie, ob bei diesem Preis ein Nachfrage- oder ein Angebotsüberschuss entsteht, und berechnen Sie seine Größe.
+    loesung: |
+      Nachgefragte Menge: $-x+36=12$, also $x=24$ ME (1 P)
+
+      Angebotene Menge: $0{,}5x+6=12$, also $x=12$ ME (1 P)
+
+      Es entsteht ein Nachfrageüberschuss von $24-12=12$ ME. (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__02, analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 3
+    text: |
+      Eine Bürgerinitiative fordert, den Preis noch weiter auf 5 GE/ME zu senken. Beurteilen Sie diese Forderung.
+    loesung: |
+      Mindestangebotspreis: $p_A(0)=6$ GE/ME (1 P)
+
+      Der geforderte Preis liegt darunter. Kein Hersteller würde dann noch Wasserfilter anbieten. (1 P)
+
+      Die Forderung ist nicht sinnvoll: Die Filter wären zwar billig, es gäbe aber keine zu kaufen. (1 P)

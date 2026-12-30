@@ -1,0 +1,44 @@
+id: waldkante-gb1-solarladegeraet
+kurz: Solarladegerät
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Mit einem Solarladegerät lässt sich das Handy unterwegs laden. Viele Hersteller bieten solche Geräte an, auch die Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-0{,}35x+84\qquad\text{und}\qquad p_A(x)=0{,}22x+18{,}5.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-grundlagen__02]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Sättigungsmenge und den Mindestangebotspreis und erläutern Sie beide Werte im Sachzusammenhang.
+    loesung: |
+      $-0{,}35x+84=0$, also $x_S=240$ ME, und $p_A(0)=18{,}5$ GE/ME (1 P)
+
+      Selbst geschenkt würden nicht mehr als 240 ME nachgefragt. (1 P)
+
+      Die Hersteller bieten erst bei Preisen über 18,50 GE/ME Solarladegeräte an. (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__02]
+    punkte: 4
+    text: |
+      Berechnen Sie das Marktgleichgewicht und den Umsatz, den alle Hersteller zusammen dabei erzielen.
+    loesung: |
+      $-0{,}35x+84=0{,}22x+18{,}5$ (1 P)
+
+      $x_G\approx114{,}91$ ME (1 P)
+
+      $p_G\approx43{,}78$ GE/ME (1 P)
+
+      Umsatz: $x_G\cdot p_G\approx5\,031$ GE (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__02]
+    punkte: 3
+    text: |
+      Die Waldkante GmbH verkauft im Marktgleichgewicht 8 % der gesamten Menge. Bei jeder ME entstehen ihr Kosten von 31 GE. Weitere Kosten werden nicht berücksichtigt. Berechnen Sie den Gewinn der Waldkante GmbH.
+    loesung: |
+      Gleichgewicht: $-0{,}35x+84=0{,}22x+18{,}5$ ergibt $x_G\approx114{,}91$ ME und $p_G\approx43{,}78$ GE/ME. (1 P)
+
+      Verkaufte Menge der Waldkante GmbH: $0{,}08\cdot114{,}91\approx9{,}19$ ME (1 P)
+
+      $9{,}19\cdot(43{,}78-31)\approx117$ GE (1 P)

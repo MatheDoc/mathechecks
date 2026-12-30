@@ -258,6 +258,30 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "marktgleichgewicht-grundlagen",
+   "titel": "Marktgleichgewicht - Grundlagen",
+   "checks": [
+    {
+     "id": "analysis__marktgleichgewicht-grundlagen__01",
+     "nr": 1,
+     "kurz": "MGG graphisch (linear)",
+     "kann": "die Kennzahlen des Marktgleichgewichts bei linearen Angebots- und Nachfragefunktionen graphisch bestimmen."
+    },
+    {
+     "id": "analysis__marktgleichgewicht-grundlagen__02",
+     "nr": 2,
+     "kurz": "MGG berechnen (linear)",
+     "kann": "die Kennzahlen des Marktgleichgewichts bei linearen Angebots- und Nachfragefunktionen berechnen."
+    },
+    {
+     "id": "analysis__marktgleichgewicht-grundlagen__03",
+     "nr": 3,
+     "kurz": "Angebots- und Nachfrageübersch.",
+     "kann": "bei einem festgelegten Preis feststellen, ob ein Nachfrage- oder Angebotsüberschuss vorliegt, und diesen Überschuss berechnen."
+    }
+   ]
+  },
+  {
    "slug": "mehrstufige-produktionsprozesse",
    "titel": "Mehrstufige Produktionsprozesse",
    "checks": [
@@ -415,6 +439,75 @@ window.PROBEKLAUSUR = {
   }
  ],
  "aufgaben": [
+  {
+   "id": "waldkante-ga1-luftmatratze",
+   "kurz": "Luftmatratze",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH ist einer von vielen Herstellern von Luftmatratzen. Das Diagramm zeigt die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ für den gesamten Markt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n\n![Nachfrage- und Angebotsfunktion für Luftmatratzen](ga1-luftmatratze.png){width=62%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__01"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie mithilfe des Diagramms den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis und das Marktgleichgewicht.\n",
+     "loesung": "Höchstpreis: $p_N(0)=50$ GE/ME (1 P)\n\nSättigungsmenge: Nullstelle von $p_N$ bei 20 ME (1 P)\n\nMindestangebotspreis: $p_A(0)=5$ GE/ME (1 P)\n\nMarktgleichgewicht: Schnittpunkt bei 10 ME und 25 GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__01"
+     ],
+     "punkte": 2,
+     "text": "Erläutern Sie im Sachzusammenhang, was die Sättigungsmenge und der Mindestangebotspreis über den Markt für Luftmatratzen aussagen.\n",
+     "loesung": "Sättigungsmenge: Mehr Luftmatratzen werden nicht nachgefragt, selbst wenn sie verschenkt würden. (1 P)\n\nMindestangebotspreis: Erst wenn der Preis darüber liegt, bieten die Hersteller Luftmatratzen an. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 3,
+     "text": "Zu Beginn der Saison verlangen alle Hersteller 35 GE/ME. Bestimmen Sie mithilfe des Diagramms, welche Marktsituation dadurch entsteht, und geben Sie an, wie viele ME sie umfasst.\n",
+     "loesung": "Nachgefragt werden bei 35 GE/ME 6 ME. (1 P)\n\nAngeboten werden 15 ME. (1 P)\n\nEs entsteht ein Angebotsüberschuss von $15-6=9$ ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__01",
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 3,
+     "text": "Prüfen Sie mithilfe des Diagramms die Aussage: „Wenn alle Hersteller 35 GE/ME verlangen, nehmen sie zusammen mehr ein als im Marktgleichgewicht.“\n",
+     "loesung": "Umsatz im Marktgleichgewicht: $10\\cdot25=250$ GE (1 P)\n\nBei 35 GE/ME werden nur die nachgefragten 6 ME verkauft: $6\\cdot35=210$ GE (1 P)\n\nDie Aussage ist falsch, die Hersteller nehmen zusammen 40 GE weniger ein. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ga2-kompass",
+   "kurz": "Kompass",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH möchte künftig auch Kompasse herstellen und untersucht vorher den Markt. Für alle Hersteller und alle Kundinnen und Kunden zusammen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-1{,}5x+60\\qquad\\text{und}\\qquad p_A(x)=0{,}5x+20.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis.\n",
+     "loesung": "$-1{,}5x+60=0{,}5x+20$ (1 P)\n\n$2x=40$, also $x_G=20$ ME (1 P)\n\n$p_G=p_A(20)=0{,}5\\cdot20+20=30$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 3,
+     "text": "Der Vertrieb rechnet mit einem Preis von 65 GE/ME. Die Produktion geht davon aus, dass auf dem gesamten Markt 45 ME verkauft werden können. Begründen Sie rechnerisch, dass beide Annahmen unrealistisch sind.\n",
+     "loesung": "Der Höchstpreis ist $p_N(0)=60$ GE/ME. Bei 65 GE/ME kauft niemand einen Kompass. (1 P)\n\nSättigungsmenge: $-1{,}5x+60=0$, also $x=40$ ME (1 P)\n\nMehr als 40 ME werden auf dem Markt nicht nachgefragt, selbst wenn die Kompasse verschenkt würden. (1 P)\n\nAuch richtig: $-1{,}5x+60=65$ hat eine negative Lösung, und $p_N(45)=-7{,}5$ wäre ein negativer Preis (Rechnungen je ein Punkt, Folgerung ein Punkt).\n"
+    }
+   ]
+  },
   {
    "id": "waldkante-ha1-stadtbuecherei",
    "kurz": "Stadtbücherei",
@@ -694,6 +787,60 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Jemand liest den Wert $0{,}3$ im Baumdiagramm so: „30 % aller Gäste leihen ein Gerät aus und besuchen das Café.“ Beurteilen Sie diese Aussage und geben Sie an, wie groß dieser Anteil tatsächlich ist.\n",
      "loesung": "Die Aussage ist falsch. (1 P)\n\nDie 30 % beziehen sich nur auf die Gäste, die ein Gerät ausleihen: Von diesen besuchen 30 % das Café. (1 P)\n\nVon allen Gästen sind es $0{,}4\\cdot0{,}3=0{,}12$, also 12 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ga3-wasserfilter",
+   "kurz": "Wasserfilter",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Nach einem Hochwasser sind tragbare Wasserfilter gefragt, die auch die Waldkante GmbH herstellt. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-x+36\\qquad\\text{und}\\qquad p_A(x)=0{,}5x+6.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Um überhöhte Preise zu verhindern, legt der Staat den Preis auf 12 GE/ME fest.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, ob bei diesem Preis ein Nachfrage- oder ein Angebotsüberschuss entsteht, und berechnen Sie seine Größe.\n",
+     "loesung": "Nachgefragte Menge: $-x+36=12$, also $x=24$ ME (1 P)\n\nAngebotene Menge: $0{,}5x+6=12$, also $x=12$ ME (1 P)\n\nEs entsteht ein Nachfrageüberschuss von $24-12=12$ ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02",
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 3,
+     "text": "Eine Bürgerinitiative fordert, den Preis noch weiter auf 5 GE/ME zu senken. Beurteilen Sie diese Forderung.\n",
+     "loesung": "Mindestangebotspreis: $p_A(0)=6$ GE/ME (1 P)\n\nDer geforderte Preis liegt darunter. Kein Hersteller würde dann noch Wasserfilter anbieten. (1 P)\n\nDie Forderung ist nicht sinnvoll: Die Filter wären zwar billig, es gäbe aber keine zu kaufen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ga4-gamaschen",
+   "kurz": "Gamaschen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Gamaschen schützen beim Wandern Schuhe und Hosenbeine vor Nässe. Auch die Waldkante GmbH stellt sie her. Durch einen beliebten Film ist Wandern plötzlich in Mode. Das Diagramm zeigt für den gesamten Markt die Angebotsfunktion $p_A$, die Nachfragefunktion $p_{N1}$ vor dem Film und die Nachfragefunktion $p_{N2}$ danach. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n\n![Angebot und Nachfrage vor und nach dem Film](ga4-gamaschen.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__01"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie mithilfe des Diagramms das Marktgleichgewicht vor und nach dem Film und beschreiben Sie die Veränderung.\n",
+     "loesung": "Vor dem Film: 20 ME und 20 GE/ME (1 P)\n\nNach dem Film: 30 ME und 25 GE/ME (1 P)\n\nEs werden 10 ME mehr verkauft, und der Preis steigt um 5 GE/ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__01",
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 4,
+     "text": "Kurz nach dem Kinostart verkaufen die Händler Gamaschen noch zum alten Gleichgewichtspreis. Untersuchen Sie mithilfe des Diagramms, welche Marktsituation dann vorliegt, und erklären Sie, wie sich der Preis anschließend entwickeln wird.\n",
+     "loesung": "Der alte Gleichgewichtspreis ist 20 GE/ME. Dazu werden weiterhin 20 ME angeboten. (1 P)\n\nNachgefragt werden jetzt 35 ME (Graph von $p_{N2}$). (1 P)\n\nEs liegt ein Nachfrageüberschuss von 15 ME vor. (1 P)\n\nViele Kundinnen und Kunden gehen leer aus und sind bereit, mehr zu bezahlen. Der Preis steigt deshalb, bis Angebot und Nachfrage wieder übereinstimmen. (1 P)\n"
     }
    ]
   },
@@ -1329,6 +1476,32 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Eine Kollegin meint: „Die Beschäftigten aus dem Büro gehen am seltensten in die Kantine. Also kommen auch die meisten, die nicht in der Kantine essen, aus dem Büro.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Nicht in der Kantine essen, bezogen auf alle Beschäftigten: Büro $0{,}2\\cdot0{,}55=0{,}11$, Lager $0{,}3\\cdot0{,}4=0{,}12$, Fertigung $0{,}5\\cdot0{,}3=0{,}15$ (1 P)\n\nDie Schlussfolgerung ist falsch: Die meisten kommen aus der Fertigung. (1 P)\n\nIm Büro ist zwar der Anteil derer, die nicht in der Kantine essen, mit 55 % am größten, dort arbeiten aber viel weniger Menschen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ga5-fernglas",
+   "kurz": "Fernglas",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH lässt den Markt für Ferngläser untersuchen. Die Studie nennt nur diese Werte: Ab einem Preis von 120 GE/ME kauft niemand mehr ein Fernglas. Selbst wenn Ferngläser verschenkt würden, würden nur 40 ME nachgefragt. Die Hersteller bieten erst bei Preisen über 20 GE/ME an. Der Gleichgewichtspreis beträgt 60 GE/ME. Die Menge $x$ ist in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Nachfrage- und Angebotsfunktion sind linear.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__01"
+     ],
+     "punkte": 4,
+     "text": "Zeichnen Sie die Graphen der Nachfrage- und der Angebotsfunktion in ein Koordinatensystem und kennzeichnen Sie das Marktgleichgewicht.\n",
+     "loesung": "Achsen sinnvoll eingeteilt und beschriftet: Menge $x$ in ME, Preis in GE/ME (1 P)\n\nNachfragegerade durch $(0\\mid120)$ und $(40\\mid0)$ (1 P)\n\nGleichgewicht auf der Nachfragegeraden in der Höhe 60 GE/ME, bei 20 ME (1 P)\n\nAngebotsgerade durch $(0\\mid20)$ und den Gleichgewichtspunkt $(20\\mid60)$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Funktionsgleichungen der Nachfrage- und der Angebotsfunktion.\n",
+     "loesung": "Nachfrage: $p_N(x)=mx+120$ mit $m=\\frac{0-120}{40-0}=-3$, also $p_N(x)=-3x+120$ (1 P)\n\nGleichgewichtsmenge: $-3x+120=60$, also $x_G=20$ ME (1 P)\n\nSteigung der Angebotsfunktion: $\\frac{60-20}{20-0}=2$ (1 P)\n\n$p_A(x)=2x+20$ (1 P)\n"
     }
    ]
   },
@@ -2558,6 +2731,66 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-gb1-solarladegeraet",
+   "kurz": "Solarladegerät",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Mit einem Solarladegerät lässt sich das Handy unterwegs laden. Viele Hersteller bieten solche Geräte an, auch die Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-0{,}35x+84\\qquad\\text{und}\\qquad p_A(x)=0{,}22x+18{,}5.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Sättigungsmenge und den Mindestangebotspreis und erläutern Sie beide Werte im Sachzusammenhang.\n",
+     "loesung": "$-0{,}35x+84=0$, also $x_S=240$ ME, und $p_A(0)=18{,}5$ GE/ME (1 P)\n\nSelbst geschenkt würden nicht mehr als 240 ME nachgefragt. (1 P)\n\nDie Hersteller bieten erst bei Preisen über 18,50 GE/ME Solarladegeräte an. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie das Marktgleichgewicht und den Umsatz, den alle Hersteller zusammen dabei erzielen.\n",
+     "loesung": "$-0{,}35x+84=0{,}22x+18{,}5$ (1 P)\n\n$x_G\\approx114{,}91$ ME (1 P)\n\n$p_G\\approx43{,}78$ GE/ME (1 P)\n\nUmsatz: $x_G\\cdot p_G\\approx5\\,031$ GE (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 3,
+     "text": "Die Waldkante GmbH verkauft im Marktgleichgewicht 8 % der gesamten Menge. Bei jeder ME entstehen ihr Kosten von 31 GE. Weitere Kosten werden nicht berücksichtigt. Berechnen Sie den Gewinn der Waldkante GmbH.\n",
+     "loesung": "Gleichgewicht: $-0{,}35x+84=0{,}22x+18{,}5$ ergibt $x_G\\approx114{,}91$ ME und $p_G\\approx43{,}78$ GE/ME. (1 P)\n\nVerkaufte Menge der Waldkante GmbH: $0{,}08\\cdot114{,}91\\approx9{,}19$ ME (1 P)\n\n$9{,}19\\cdot(43{,}78-31)\\approx117$ GE (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-gb3-klappspaten",
+   "kurz": "Klappspaten",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH untersucht den Markt für Klappspaten. Nach einer Umfrage würden bei einem Preis von 45 GE/ME insgesamt 120 ME gekauft, bei 30 GE/ME wären es 200 ME. Die Nachfragefunktion ist linear. Für das Angebot aller Hersteller gilt $p_A(x)=0{,}15x+12$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 5,
+     "text": "Bestimmen Sie die Nachfragefunktion und berechnen Sie damit das Marktgleichgewicht.\n",
+     "loesung": "Steigung: $m=\\frac{30-45}{200-120}=-0{,}1875$ (1 P)\n\n$45=-0{,}1875\\cdot120+b$, also $b=67{,}5$ und $p_N(x)=-0{,}1875x+67{,}5$ (1 P)\n\n$-0{,}1875x+67{,}5=0{,}15x+12$ (1 P)\n\n$x_G\\approx164{,}44$ ME (1 P)\n\n$p_G\\approx36{,}67$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 3,
+     "text": "In einem sehr trockenen Sommer kaufen weniger Menschen Klappspaten. Dann gilt die Nachfragefunktion $q_N(x)=-0{,}2x+54$, das Angebot bleibt gleich. Berechnen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis für diesen Sommer.\n",
+     "loesung": "$-0{,}2x+54=0{,}15x+12$ (1 P)\n\n$x_G=120$ ME (1 P)\n\n$p_G=0{,}15\\cdot120+12=30$ GE/ME (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-hb1-aufbauvideo",
    "kurz": "Aufbauvideo",
    "teil": "B",
@@ -3023,6 +3256,68 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Im nächsten Jahr sollen nur noch 60 % der Teilnehmenden einen Abendkurs besuchen. Untersuchen Sie, wie sich das auf den Anteil derjenigen auswirkt, die bis zum Ende dabeibleiben. Gehen Sie davon aus, dass dieser Anteil innerhalb der Abendkurse und innerhalb der Vormittagskurse jeweils gleich bleibt.\n",
      "loesung": "Anteil in den Abendkursen: $\\frac{0{,}594}{0{,}72}=0{,}825$ (1 P)\n\nAnteil in den Vormittagskursen: $\\frac{0{,}776-0{,}594}{0{,}28}=0{,}65$ (1 P)\n\n$0{,}6\\cdot0{,}825+0{,}4\\cdot0{,}65=0{,}755$ (1 P)\n\nDer Anteil sinkt von 77,6 % auf 75,5 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-gb2-wanderschuh",
+   "kurz": "Wanderschuh",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH verkauft Wanderschuhe in einem Land, in dem der Staat den Preis für Schuhe festlegt. Für den gesamten Markt gelten dort die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-0{,}8x+150\\qquad\\text{und}\\qquad p_A(x)=0{,}45x+32.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 3,
+     "text": "Bisher ist der Preis auf 90 GE/ME festgelegt. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.\n",
+     "loesung": "Nachgefragte Menge: $-0{,}8x+150=90$, also $x=75$ ME (1 P)\n\nAngebotene Menge: $0{,}45x+32=90$, also $x\\approx128{,}89$ ME (1 P)\n\nAngebotsüberschuss von etwa $128{,}89-75=53{,}89$ ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02",
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 4,
+     "text": "Die Regierung überlegt, die Preisvorschrift ganz aufzuheben. Untersuchen Sie, ob der Umsatz auf dem gesamten Markt dann größer ist als beim festgelegten Preis von 90 GE/ME.\n",
+     "loesung": "Bei 90 GE/ME werden nur die nachgefragten 75 ME verkauft: $75\\cdot90=6\\,750$ GE (1 P)\n\nOhne Vorschrift stellt sich das Gleichgewicht ein: $-0{,}8x+150=0{,}45x+32$, also $x_G=94{,}4$ ME (1 P)\n\n$p_G=p_A(94{,}4)=74{,}48$ GE/ME (1 P)\n\n$94{,}4\\cdot74{,}48\\approx7\\,031$ GE: Der Umsatz ist ohne Vorschrift größer. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 4,
+     "text": "Eine Partei möchte, dass Schuhe günstiger werden, und schlägt einen festen Preis unter dem Gleichgewichtspreis vor. Der Nachfrageüberschuss soll dabei aber höchstens 25 ME betragen. Bestimmen Sie den niedrigsten Preis, der diese Bedingung erfüllt.\n",
+     "loesung": "Nachgefragte Menge beim Preis $P$: $\\frac{150-P}{0{,}8}$, angebotene Menge: $\\frac{P-32}{0{,}45}$ (1 P)\n\n$\\frac{150-P}{0{,}8}-\\frac{P-32}{0{,}45}=25$ (1 P)\n\nGleichung lösen, z. B. mit dem Rechner (1 P)\n\n$P=67{,}28$ GE/ME. Bei einem noch niedrigeren Preis wäre der Überschuss größer. (1 P)\n\nAuch richtig: mit der angebotenen Menge $x$ rechnen, $-0{,}8(x+25)+150=0{,}45x+32$, also $x=78{,}4$ ME und $P=p_A(78{,}4)=67{,}28$ GE/ME (Ansatz zwei Punkte, Menge und Preis je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-gb5-fahrradtasche",
+   "kurz": "Fahrradtasche",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH stellt wie viele andere Betriebe Fahrradtaschen her. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-0{,}5x+95\\qquad\\text{und}\\qquad p_A(x)=0{,}3x+23.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02",
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 6,
+     "text": "Prüfen Sie die folgenden Aussagen.\n\n(1) „Selbst wenn die Taschen verschenkt würden, würden höchstens 95 ME nachgefragt.“\n\n(2) „Bei einem Preis von 40 GE/ME fehlen auf dem Markt mehr als 50 ME.“\n\n(3) „Im Marktgleichgewicht nehmen alle Hersteller zusammen mehr als 5 000 GE ein.“\n",
+     "loesung": "(1) Sättigungsmenge: $-0{,}5x+95=0$, also $x=190$ ME (1 P)\n\nDie Aussage ist falsch, 95 GE/ME ist der Höchstpreis. (1 P)\n\n(2) Nachgefragt werden 110 ME, angeboten etwa 56,67 ME. (1 P)\n\nEs fehlen etwa 53,33 ME, die Aussage ist richtig. (1 P)\n\n(3) $-0{,}5x+95=0{,}3x+23$, also $x_G=90$ ME und $p_G=50$ GE/ME (1 P)\n\nDer Umsatz beträgt $90\\cdot50=4\\,500$ GE, die Aussage ist falsch. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02"
+     ],
+     "punkte": 4,
+     "text": "Der Stoff für die Taschen wird teurer. Deshalb verlangen die Hersteller für jede Menge 8 GE/ME mehr als bisher. Untersuchen Sie, ob auch der Gleichgewichtspreis um 8 GE/ME steigt.\n",
+     "loesung": "Bisher: $-0{,}5x+95=0{,}3x+23$ ergibt $x_G=90$ ME und $p_G=50$ GE/ME. (1 P)\n\nNeue Angebotsfunktion: $0{,}3x+31$ (1 P)\n\n$-0{,}5x+95=0{,}3x+31$ ergibt $x_G=80$ ME und $p_G=55$ GE/ME. (1 P)\n\nDer Gleichgewichtspreis steigt nur um 5 GE/ME, weil bei höheren Preisen weniger Taschen gekauft werden. (1 P)\n"
     }
    ]
   },
@@ -3543,6 +3838,41 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Die Besprechung findet nur statt, wenn die Projektleitung und mindestens eine der beiden anderen Personen da sind. Berechnen Sie die Wahrscheinlichkeit dafür.\n",
      "loesung": "Einkauf und Vertrieb fehlen beide: $0{,}08\\cdot0{,}025=0{,}002$ (1 P)\n\nMindestens eine der beiden Personen ist da: $1-0{,}002=0{,}998$ (1 P)\n\n$0{,}94\\cdot0{,}998=0{,}93812$, also etwa 93,8 % (1 P)\n\nAuch richtig: Summe der drei passenden Pfade, $0{,}94\\cdot(0{,}92\\cdot0{,}975+0{,}92\\cdot0{,}025+0{,}08\\cdot0{,}975)=0{,}93812$ (Ansatz zwei Punkte, Ergebnis ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-gb4-schafwolle",
+   "kurz": "Schafwolle",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Für ihre Decken kauft die Waldkante GmbH Schafwolle ein. Für den gesamten Wollmarkt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-0{,}6x+96\\qquad\\text{und}\\qquad p_A(x)=0{,}25x+11.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Zum Schutz der Schafbetriebe will der Staat einen festen Preis vorschreiben. Wolle, die zu diesem Preis niemand kauft, nimmt er den Betrieben zum selben Preis ab.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__02",
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 4,
+     "text": "Zuerst war im Gespräch, dass Wolle nur zu genau 35 GE/ME verkauft werden darf. Untersuchen Sie, ob das den Schafbetrieben geholfen hätte.\n",
+     "loesung": "$-0{,}6x+96=0{,}25x+11$, also $x_G=100$ ME (1 P)\n\n$p_G=36$ GE/ME (1 P)\n\nDer vorgeschlagene Preis von 35 GE/ME liegt darunter. (1 P)\n\nDie Betriebe würden für jede ME weniger bekommen als ohne Vorschrift, der Preis hätte ihnen also geschadet. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 3,
+     "text": "Der Staat möchte wissen, was ihn ein festgelegter Preis von 45 GE/ME kostet. Berechnen Sie die Ausgaben für die abgenommene Wolle.\n",
+     "loesung": "Nachgefragt werden 85 ME ($-0{,}6x+96=45$). (1 P)\n\nAngeboten werden 136 ME ($0{,}25x+11=45$). (1 P)\n\nDer Staat nimmt 51 ME ab: $51\\cdot45=2\\,295$ GE (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-grundlagen__03"
+     ],
+     "punkte": 4,
+     "text": "Im nächsten Jahr stehen dem Staat für die Abnahme der Wolle nur 1 500 GE zur Verfügung. Bestimmen Sie, wie hoch er den Preis dann höchstens festlegen kann.\n",
+     "loesung": "Überschuss beim Preis $P$: $\\frac{P-11}{0{,}25}-\\frac{96-P}{0{,}6}$ (1 P)\n\n$P\\cdot\\left(\\frac{P-11}{0{,}25}-\\frac{96-P}{0{,}6}\\right)=1\\,500$ (1 P)\n\nLösungen: $P\\approx42{,}26$ und $P\\approx-6{,}26$, nur die positive Lösung ist sinnvoll. (1 P)\n\nDer Preis darf höchstens etwa 42,26 GE/ME betragen. (1 P)\n"
     }
    ]
   },

@@ -1,0 +1,48 @@
+id: waldkante-gb2-wanderschuh
+kurz: Wanderschuh
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH verkauft Wanderschuhe in einem Land, in dem der Staat den Preis für Schuhe festlegt. Für den gesamten Markt gelten dort die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-0{,}8x+150\qquad\text{und}\qquad p_A(x)=0{,}45x+32.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 3
+    text: |
+      Bisher ist der Preis auf 90 GE/ME festgelegt. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.
+    loesung: |
+      Nachgefragte Menge: $-0{,}8x+150=90$, also $x=75$ ME (1 P)
+
+      Angebotene Menge: $0{,}45x+32=90$, also $x\approx128{,}89$ ME (1 P)
+
+      Angebotsüberschuss von etwa $128{,}89-75=53{,}89$ ME (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__02, analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 4
+    text: |
+      Die Regierung überlegt, die Preisvorschrift ganz aufzuheben. Untersuchen Sie, ob der Umsatz auf dem gesamten Markt dann größer ist als beim festgelegten Preis von 90 GE/ME.
+    loesung: |
+      Bei 90 GE/ME werden nur die nachgefragten 75 ME verkauft: $75\cdot90=6\,750$ GE (1 P)
+
+      Ohne Vorschrift stellt sich das Gleichgewicht ein: $-0{,}8x+150=0{,}45x+32$, also $x_G=94{,}4$ ME (1 P)
+
+      $p_G=p_A(94{,}4)=74{,}48$ GE/ME (1 P)
+
+      $94{,}4\cdot74{,}48\approx7\,031$ GE: Der Umsatz ist ohne Vorschrift größer. (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 4
+    text: |
+      Eine Partei möchte, dass Schuhe günstiger werden, und schlägt einen festen Preis unter dem Gleichgewichtspreis vor. Der Nachfrageüberschuss soll dabei aber höchstens 25 ME betragen. Bestimmen Sie den niedrigsten Preis, der diese Bedingung erfüllt.
+    loesung: |
+      Nachgefragte Menge beim Preis $P$: $\frac{150-P}{0{,}8}$, angebotene Menge: $\frac{P-32}{0{,}45}$ (1 P)
+
+      $\frac{150-P}{0{,}8}-\frac{P-32}{0{,}45}=25$ (1 P)
+
+      Gleichung lösen, z. B. mit dem Rechner (1 P)
+
+      $P=67{,}28$ GE/ME. Bei einem noch niedrigeren Preis wäre der Überschuss größer. (1 P)
+
+      Auch richtig: mit der angebotenen Menge $x$ rechnen, $-0{,}8(x+25)+150=0{,}45x+32$, also $x=78{,}4$ ME und $P=p_A(78{,}4)=67{,}28$ GE/ME (Ansatz zwei Punkte, Menge und Preis je ein Punkt).

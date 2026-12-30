@@ -1,0 +1,46 @@
+id: waldkante-gb4-schafwolle
+kurz: Schafwolle
+teil: B
+anspruch: 4
+firma: kurz
+einleitung: |
+  Für ihre Decken kauft die Waldkante GmbH Schafwolle ein. Für den gesamten Wollmarkt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-0{,}6x+96\qquad\text{und}\qquad p_A(x)=0{,}25x+11.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Zum Schutz der Schafbetriebe will der Staat einen festen Preis vorschreiben. Wolle, die zu diesem Preis niemand kauft, nimmt er den Betrieben zum selben Preis ab.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-grundlagen__02, analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 4
+    text: |
+      Zuerst war im Gespräch, dass Wolle nur zu genau 35 GE/ME verkauft werden darf. Untersuchen Sie, ob das den Schafbetrieben geholfen hätte.
+    loesung: |
+      $-0{,}6x+96=0{,}25x+11$, also $x_G=100$ ME (1 P)
+
+      $p_G=36$ GE/ME (1 P)
+
+      Der vorgeschlagene Preis von 35 GE/ME liegt darunter. (1 P)
+
+      Die Betriebe würden für jede ME weniger bekommen als ohne Vorschrift, der Preis hätte ihnen also geschadet. (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 3
+    text: |
+      Der Staat möchte wissen, was ihn ein festgelegter Preis von 45 GE/ME kostet. Berechnen Sie die Ausgaben für die abgenommene Wolle.
+    loesung: |
+      Nachgefragt werden 85 ME ($-0{,}6x+96=45$). (1 P)
+
+      Angeboten werden 136 ME ($0{,}25x+11=45$). (1 P)
+
+      Der Staat nimmt 51 ME ab: $51\cdot45=2\,295$ GE (1 P)
+  - checks: [analysis__marktgleichgewicht-grundlagen__03]
+    punkte: 4
+    text: |
+      Im nächsten Jahr stehen dem Staat für die Abnahme der Wolle nur 1 500 GE zur Verfügung. Bestimmen Sie, wie hoch er den Preis dann höchstens festlegen kann.
+    loesung: |
+      Überschuss beim Preis $P$: $\frac{P-11}{0{,}25}-\frac{96-P}{0{,}6}$ (1 P)
+
+      $P\cdot\left(\frac{P-11}{0{,}25}-\frac{96-P}{0{,}6}\right)=1\,500$ (1 P)
+
+      Lösungen: $P\approx42{,}26$ und $P\approx-6{,}26$, nur die positive Lösung ist sinnvoll. (1 P)
+
+      Der Preis darf höchstens etwa 42,26 GE/ME betragen. (1 P)

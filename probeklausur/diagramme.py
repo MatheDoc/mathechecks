@@ -108,3 +108,13 @@ for name, a, b, p_a, p_b_a, p_b_na in (("za1-museum", "A", "C", "0,4", "0,3", "0
                  [(a, p_a, [(b, p_b_a), (quer(b), None)]), (quer(a), None, [(b, p_b_na), (quer(b), None)])],
                  pfadwahrscheinlichkeiten=True)
 baumdiagramm(OUT / "zb5-haustiere.png", baum_zweistufig(0.38, 0.65, 0.27, "G", "H"))
+
+# Marktgleichgewicht
+M = dict(xachse="Menge $x$ in ME", yachse="Preis in GE/ME")
+funktionsgraph(OUT / "ga1-luftmatratze.png",
+               [Kurve(lambda x: -2.5 * x + 50, "$p_N$", bis=20), Kurve(lambda x: 2 * x + 5, "$p_A$")],
+               xlim=(0, 24), ylim=(0, 60), xhaupt=2, xneben=1, yhaupt=10, yneben=5, **M)
+funktionsgraph(OUT / "ga4-gamaschen.png",
+               [Kurve(lambda x: 0.5 * x + 10, "$p_A$"), Kurve(lambda x: -x + 40, "$p_{N1}$", bis=40),
+                Kurve(lambda x: -x + 55, "$p_{N2}$", bis=55)],
+               xlim=(0, 60), ylim=(0, 60), xhaupt=10, xneben=5, yhaupt=10, yneben=5, **M)
