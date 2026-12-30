@@ -1,0 +1,35 @@
+id: waldkante-a1-polypol-ablesen
+kurz: Faltstuhl
+teil: A
+anspruch: 1
+einleitung: |
+  Der Faltstuhl „Rastplatz“ konkurriert mit vielen ähnlichen Modellen anderer Hersteller (Angebotspolypol). Vom „Rastplatz“ kann die Waldkante GmbH höchstens 16 ME herstellen. Das Diagramm zeigt die Erlösfunktion $E$, die Kostenfunktion $K$ und die Gewinnfunktion $G$.
+
+  ![Erlös-, Kosten- und Gewinnfunktion des Faltstuhls](a1-polypol-ablesen.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
+    punkte: 3
+    text: |
+      Bestimmen Sie den Marktpreis (in GE/ME) und die Fixkosten.
+    loesung: |
+      Der Marktpreis ist die Steigung der Erlösgeraden, z. B. mit $E(8)=280$ (1 P): $p=\frac{280}{8}=35$ GE/ME. (1 P)
+
+      Die Fixkosten sind der $y$-Achsenabschnitt von $K$: $K_f=140$ GE. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
+    punkte: 2
+    text: |
+      Geben Sie an, bei welchen Mengen die Waldkante GmbH mit dem Faltstuhl Gewinn erzielt.
+    loesung: |
+      Gewinnschwelle und Gewinngrenze sind die Nullstellen von $G$: $x_{GS}=5$ ME und $x_{GG}=14$ ME. (1 P)
+
+      Gewinn wird bei Mengen zwischen 5 ME und 14 ME erzielt. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
+    punkte: 3
+    text: |
+      Der Vertriebsleiter möchte die vollen 16 ME herstellen und verkaufen, weil der Erlös dann am größten ist. Beurteilen Sie diesen Vorschlag und empfehlen Sie eine Menge.
+    loesung: |
+      Bei 16 ME ist $G(16)<0$ (rund $-110$ GE): Die Waldkante GmbH macht Verlust. (1 P)
+
+      Der größte Erlös bedeutet nicht den größten Gewinn, weil auch die Kosten steigen. Der Vorschlag ist nicht sinnvoll. (1 P)
+
+      Zu empfehlen ist die gewinnmaximale Menge am Hochpunkt von $G$: 10 ME mit einem Gewinn von 80 GE. (1 P)

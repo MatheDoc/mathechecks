@@ -1,0 +1,32 @@
+id: waldkante-qa8-stahlbogen
+kurz: Stahlbogen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Über dem Eingang eines Freizeitparks steht ein Stahlbogen. Seine Form wird beschrieben durch
+  $$f(x)=-0{,}25(x-6)^2+9.$$
+  Die $x$-Achse liegt auf dem Boden, eine Einheit entspricht einem Meter.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Höhe des Bogens und seine Breite am Boden.
+    loesung: |
+      Der Scheitelpunkt ist $S(6\mid9)$, der Bogen ist 9 m hoch. (1 P)
+
+      $-0{,}25(x-6)^2+9=0$ ergibt $(x-6)^2=36$. (1 P)
+
+      $x_1=0$, $x_2=12$ (1 P)
+
+      Der Bogen ist am Boden 12 m breit. (1 P)
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 3
+    text: |
+      In 5 m Höhe soll ein waagerechtes Banner von einer Seite des Bogens zur anderen gespannt werden. Berechnen Sie, wie lang es sein muss.
+    loesung: |
+      $-0{,}25(x-6)^2+9=5$ ergibt $(x-6)^2=16$. (1 P)
+
+      $x_1=2$, $x_2=10$ (1 P)
+
+      Das Banner muss 8 m lang sein. (1 P)

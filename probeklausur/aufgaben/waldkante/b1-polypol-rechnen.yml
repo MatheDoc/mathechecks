@@ -1,0 +1,69 @@
+id: waldkante-b1-polypol-rechnen
+kurz: Kuppelzelt
+teil: B
+anspruch: 3
+einleitung: |
+  Das Kuppelzelt „Lichtung“ wird zum Marktpreis von 22 GE/ME verkauft (Angebotspolypol). Die Kapazitätsgrenze liegt bei 30 ME. Für die Kosten und den Gewinn gilt
+  $$\begin{align*}
+  K(x)&=0{,}05x^3-1{,}2x^2+15x+60\\
+  G(x)&=-0{,}05x^3+1{,}2x^2+7x-60
+  \end{align*}$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 4
+    text: |
+      Ermitteln Sie die Menge, bei der die Kosten am langsamsten steigen, und erläutern Sie, wie sich die Kosten vor und nach dieser Menge entwickeln.
+    loesung: |
+      $K'(x)=0{,}15x^2-2{,}4x+15$, $K^{\prime\prime}(x)=0{,}3x-2{,}4$, $K^{\prime\prime\prime}(x)=0{,}3$ (1 P)
+
+      $0{,}3x-2{,}4=0$ ergibt $x=8$. (1 P)
+
+      Wegen $K^{\prime\prime\prime}(8)=0{,}3>0$ ist der Kostenanstieg bei 8 ME minimal. (1 P)
+
+      Bis 8 ME steigen die Kosten immer langsamer (degressiv), danach immer schneller (progressiv). (1 P)
+
+      Auch richtig: das Minimum von $K'$ mit dem Rechner bestimmen (Ansatz, Stelle und Begründung je ein Punkt).
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Mengen, bei denen mit dem Kuppelzelt Gewinn erzielt wird.
+    loesung: |
+      Ansatz: $G(x)=0$ (1 P)
+
+      Der Rechner liefert $x_1\approx-8{,}59$, $x_2\approx5{,}08$ und $x_3\approx27{,}50$. Die negative Lösung entfällt. (1 P)
+
+      Dazwischen ist z. B. $G(10)=80>0$. Gewinn wird also bei Mengen zwischen etwa 5,08 ME (Gewinnschwelle) und 27,50 ME (Gewinngrenze) erzielt; beide liegen unter der Kapazitätsgrenze. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 4
+    text: |
+      Berechnen Sie die gewinnmaximale Menge und den maximalen Gewinn.
+    loesung: |
+      $G'(x)=-0{,}15x^2+2{,}4x+7$, $G^{\prime\prime}(x)=-0{,}3x+2{,}4$, Ansatz: $G'(x)=0$ (1 P)
+
+      Der Rechner liefert $x_1\approx18{,}52$ und $x_2\approx-2{,}52$. Die negative Lösung entfällt. (1 P)
+
+      Wegen $G^{\prime\prime}(18{,}52)\approx-3{,}16<0$ liegt ein Maximum vor. (1 P)
+
+      $G(18{,}52)\approx163{,}62$. Der maximale Gewinn beträgt etwa 163,62 GE bei 18,52 ME; diese Menge liegt unter der Kapazitätsgrenze. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 3
+    text: |
+      Nach einem Maschinenschaden können vorübergehend höchstens 15 ME hergestellt werden. Untersuchen Sie, welche Menge die Waldkante GmbH in dieser Zeit herstellen sollte.
+    loesung: |
+      Die einzige positive Nullstelle von $G'(x)=-0{,}15x^2+2{,}4x+7$ liegt bei etwa 18,52 ME, also oberhalb von 15 ME. (1 P)
+
+      Davor ist $G'(x)>0$, z. B. $G'(15)=9{,}25$. Der Gewinn steigt also bis 15 ME durchgehend. (1 P)
+
+      Es sollten die möglichen 15 ME hergestellt werden, der Gewinn beträgt dann $G(15)=146{,}25$ GE. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
+    punkte: 3
+    text: |
+      Im nächsten Jahr sinkt der Marktpreis auf 20 GE/ME, und die Fixkosten steigen um 15 GE. Die übrigen Kosten bleiben gleich. Stellen Sie die Gewinnfunktion $G_{neu}$ für das nächste Jahr auf.
+    loesung: |
+      $E_{neu}(x)=20x$ (1 P)
+
+      $K_{neu}(x)=0{,}05x^3-1{,}2x^2+15x+75$ (1 P)
+
+      $G_{neu}(x)=E_{neu}(x)-K_{neu}(x)=-0{,}05x^3+1{,}2x^2+5x-75$ (1 P)
+
+      Auch richtig: Der Gewinn ändert sich um $-2x-15$, also $G_{neu}(x)=G(x)-2x-15$ (Änderung des Erlöses, Änderung der Kosten und Ergebnis je ein Punkt).

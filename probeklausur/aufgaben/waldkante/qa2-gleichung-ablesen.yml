@@ -1,0 +1,30 @@
+id: waldkante-qa2-gleichung-ablesen
+kurz: Gleichung ablesen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Das Diagramm zeigt den Graphen einer quadratischen Funktion $f$.
+
+  ![Graph von $f$](qa2-gleichung-ablesen.png){width=66%}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__03]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Gleichung von $f$ in Scheitelpunktform und in faktorisierter Form.
+    loesung: |
+      Scheitelpunkt $S(2\mid-4)$, also $f(x)=a(x-2)^2-4$ (1 P)
+
+      Einsetzen von $(6\mid0)$: $16a-4=0$ ergibt $a=0{,}25$. (1 P)
+
+      $f(x)=0{,}25(x-2)^2-4$ (1 P)
+
+      Nullstellen $-2$ und $6$, also $f(x)=0{,}25(x+2)(x-6)$ (1 P)
+  - checks: [analysis__quadratische-funktionen__03, analysis__quadratische-funktionen__07]
+    punkte: 2
+    text: |
+      Geben Sie an, für welche Zahlen $c$ die Gleichung $f(x)=c$ genau zwei Lösungen hat. Begründen Sie mit dem Graphen.
+    loesung: |
+      Die Lösungen sind die Stellen, an denen die Parabel die Höhe $c$ hat. (1 P)
+
+      Der tiefste Punkt liegt bei $-4$ und die Parabel ist nach oben geöffnet. Zwei Lösungen gibt es deshalb für $c>-4$. (1 P)

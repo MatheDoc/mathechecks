@@ -1,0 +1,30 @@
+id: waldkante-qa10-gleichung-aufstellen
+kurz: Gleichung aufstellen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Von zwei Parabeln sind jeweils einige Punkte bekannt.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 3
+    text: |
+      Eine Parabel hat den Scheitelpunkt $S(-1\mid4)$ und verläuft durch den Punkt $P(1\mid-4)$. Bestimmen Sie ihre Gleichung in Scheitelpunktform.
+    loesung: |
+      $f(x)=a(x+1)^2+4$ (1 P)
+
+      $P$ einsetzen: $a\cdot2^2+4=-4$ (1 P)
+
+      $a=-2$, also $f(x)=-2(x+1)^2+4$ (1 P)
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 4
+    text: |
+      Eine andere Parabel verläuft durch die Punkte $A(0\mid2)$, $B(1\mid3)$ und $C(2\mid8)$. Bestimmen Sie ihre Gleichung in Normalform.
+    loesung: |
+      $g(x)=ax^2+bx+c$; aus $A$ folgt $c=2$. (1 P)
+
+      $B$: $a+b+2=3$, also $a+b=1$ (1 P)
+
+      $C$: $4a+2b+2=8$, also $2a+b=3$ (1 P)
+
+      Zweite Gleichung minus erste: $a=2$, dann $b=-1$. Es ist $g(x)=2x^2-x+2$. (1 P)

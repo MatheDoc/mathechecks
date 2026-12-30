@@ -1,0 +1,35 @@
+id: waldkante-a2-monopol-grenzfunktionen
+kurz: Stirnlampe
+teil: A
+anspruch: 2
+einleitung: |
+  Die Stirnlampe „Nachtfalter“ lädt sich beim Gehen von selbst auf. Diese Technik hat nur die Waldkante GmbH (Angebotsmonopol). Das Diagramm zeigt die Grenzerlösfunktion $E'$ und die Grenzkostenfunktion $K'$.
+
+  ![Grenzerlös- und Grenzkostenfunktion der Stirnlampe](a2-monopol-grenzfunktionen.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
+    punkte: 2
+    text: |
+      Bestimmen Sie die erlösmaximale Menge und begründen Sie Ihre Antwort.
+    loesung: |
+      Die erlösmaximale Menge ist die Nullstelle von $E'$: $x_{Emax}=12$ ME. (1 P)
+
+      Links davon ist $E'(x)>0$, der Erlös steigt; rechts davon ist $E'(x)<0$, der Erlös fällt. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
+    punkte: 3
+    text: |
+      Zurzeit werden 2 ME hergestellt und verkauft. Bestimmen Sie den Grenzgewinn bei dieser Menge und deuten Sie den Wert im Sachzusammenhang.
+    loesung: |
+      $G'(x)=E'(x)-K'(x)$ (1 P), also $G'(2)=40-10=30$ GE/ME. (1 P)
+
+      Eine zusätzliche Mengeneinheit erhöht den Gewinn um ungefähr 30 GE. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
+    punkte: 3
+    text: |
+      Die Geschäftsführung möchte die Menge so weit erhöhen, bis der Gewinn nicht mehr wächst. Ermitteln Sie diese Menge und begründen Sie Ihr Vorgehen.
+    loesung: |
+      Im Gewinnmaximum gilt $G'(x)=0$, also $E'(x)=K'(x)$. (1 P)
+
+      Die Graphen von $E'$ und $K'$ schneiden sich bei 8 ME. (1 P)
+
+      Bis dorthin ist $E'(x)>K'(x)$ und der Gewinn steigt, danach ist $E'(x)<K'(x)$ und er fällt. (1 P)

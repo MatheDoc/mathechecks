@@ -1,0 +1,32 @@
+id: waldkante-qa4-wertetabelle
+kurz: Wertetabelle
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Die Wertetabelle gehört zu einer quadratischen Funktion $f$. Zwei Werte fehlen.
+  $$\begin{array}{c|cccccc}
+  x & 0 & 1 & 2 & 3 & 4 & 5\\ \hline
+  f(x) & 3 & -3 & -5 & -3 & \phantom{-3} & \phantom{-3}
+  \end{array}$$
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie die fehlenden Werte, ohne die Gleichung von $f$ aufzustellen. Erläutern Sie Ihr Vorgehen.
+    loesung: |
+      Wegen $f(1)=f(3)$ ist die Tabelle symmetrisch zu $x=2$, also ist $f(4)=f(0)=3$. (1 P)
+
+      Die ersten Differenzen sind $-6$, $-2$, $2$, $6$. Sie wachsen immer um $4$, die nächste ist $10$. (1 P)
+
+      $f(5)=3+10=13$ (1 P)
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Gleichung von $f$ in Scheitelpunktform.
+    loesung: |
+      Aus der Symmetrie der Werte folgt der Scheitelpunkt $S(2\mid-5)$. (1 P)
+
+      Eine Einheit neben dem Scheitelpunkt steigt der Wert um $a=f(3)-f(2)=-3-(-5)=2$. (1 P)
+
+      $f(x)=2(x-2)^2-5$ (1 P)

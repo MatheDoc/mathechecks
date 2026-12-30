@@ -1,0 +1,35 @@
+id: waldkante-b4-verfahren-vergleichen
+kurz: Packsack
+teil: B
+anspruch: 1
+einleitung: |
+  Für den wasserdichten Packsack „Otter“ gibt es einen festen Marktpreis (Angebotspolypol). Die Waldkante GmbH kann ihn auf zwei Arten herstellen: genäht (Kostenfunktion $K_1$) oder mit einer neuen Schweißanlage (Kostenfunktion $K_2$). Mit beiden Verfahren sind höchstens 14 ME möglich. Das Diagramm zeigt die beiden Kostenfunktionen und die Erlösfunktion $E$.
+
+  ![Erlösfunktion und Kostenfunktionen beider Verfahren](b4-verfahren-vergleichen.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
+    punkte: 2
+    text: |
+      Bestimmen Sie, um wie viel GE die Fixkosten mit der Schweißanlage höher sind als beim Nähen.
+    loesung: |
+      Fixkosten sind die $y$-Achsenabschnitte: $K_1(0)=40$ GE und $K_2(0)=120$ GE. (1 P)
+
+      Mit der Schweißanlage sind sie um 80 GE höher. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
+    punkte: 3
+    text: |
+      Bestimmen Sie für beide Verfahren die Gewinnschwelle und erläutern Sie Ihr Vorgehen.
+    loesung: |
+      An der Gewinnschwelle sind Erlös und Kosten gleich. Abzulesen ist die erste Schnittstelle von $E$ mit der jeweiligen Kostenfunktion. (1 P)
+
+      Nähen: 5 ME (1 P), Schweißanlage: 6 ME (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
+    punkte: 3
+    text: |
+      Die Vertriebsabteilung ist unsicher, ob sich 7 ME oder 12 ME verkaufen lassen. Entscheiden Sie für beide Fälle begründet, welches Verfahren günstiger ist. Geben Sie außerdem an, ab welcher Menge die Schweißanlage günstiger ist als das Nähen.
+    loesung: |
+      7 ME: Das Nähen ist günstiger, denn $K_1$ verläuft unter $K_2$ (rund 240 GE gegenüber 250 GE). (1 P)
+
+      12 ME: Die Schweißanlage ist günstiger, denn $K_2$ verläuft unter $K_1$ (rund 315 GE gegenüber 355 GE). (1 P)
+
+      Die Kostenfunktionen schneiden sich bei 8 ME. Ab dieser Menge ist die Schweißanlage günstiger. (1 P)

@@ -1,0 +1,65 @@
+# Probeklausur
+
+Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidungen: `docs/plattform/lernformate/probeklausur.md`.
+
+Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks) und den quadratischen Funktionen (12 Checks, Dateien `q…`), Fassung `waldkante`. Dazu ein Prototyp der Oberfläche (`index.html`, im Browser direkt öffnen), noch nicht Teil der Website, und die Klausuren als PDF zum Lesen.
+
+| Pfad | Inhalt |
+|---|---|
+| `aufgaben/<fassung>/*.yml` | je Aufgabe eine Datei, Diagramme als PNG daneben |
+| `diagramme.py` | erzeugt die Diagramme (nutzt das Paket `diagramme` aus `klausuren/`) |
+| `bauen.py` | prüft alle Kürzungen, wählt Aufgaben aus, schreibt `klausur.md` |
+| `abgleich.py` | vergleicht die Aufgaben mit Musterprüfungen und privaten Klausuren |
+| `daten.js` | Aufgaben und Checks für die Oberfläche, erzeugt von `bauen.py`, nicht bearbeiten |
+| `zusammenstellen.js` | Auswahl der Aufgaben im Browser (wie `waehle` und `mindestpunkte` in `bauen.py`) |
+| `index.html`, `probeklausur.css`, `probeklausur.js` | Prototyp der Oberfläche |
+| `pdf.sh` | setzt die PDFs mit `klausuren/export-pdf.ps1` (`_S` Aufgaben, `_L` mit Lösungen) |
+| `pruefauftrag.md` | Auftrag für die unabhängige Prüfung |
+| `_pilot/` | Ergebnis, wird erzeugt, nicht bearbeiten |
+
+`diagramme.py` und `pdf.sh` brauchen das private Repo `klausuren/`, `abgleich.py` zusätzlich `muster-pruefungen/`.
+
+## Aufgabendatei
+
+| Feld | Bedeutung |
+|---|---|
+| `teil` | `A` ohne, `B` mit Hilfsmitteln |
+| `anspruch` | Reihenfolge innerhalb des Teils, 1 = leicht |
+| `firma` | `false` bei Aufgaben ohne die Firma der Fassung (innermathematisch oder eigener Kontext); sonst weglassen |
+| `kurz` | Kurztitel für die Übersicht in der Oberfläche |
+| `einleitung` | nur, was jede Teilaufgabe braucht |
+| `teilaufgaben` → `checks` | Teilaufgabe erscheint nur, wenn alle gewählt sind |
+| `teilaufgaben` → `ersatz` | tritt an die Stelle der entfallenen Teilaufgabe, wenn ihr Ergebnis später gebraucht wird |
+| `teilaufgaben` → `loesung` | Teilpunkte als `(1 P)` am Schritt, Summe gleich `punkte` |
+
+## Bauen
+
+    python diagramme.py
+    python bauen.py            # --pruefe: nur prüfen
+    python abgleich.py
+    bash pdf.sh
+
+## Eigenständigkeit
+
+Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus einer Prüfung übernommen.
+
+- **Nie übernehmen:** Firma, Produkt, Szenario, Zahlen, Funktionsterme, auch nicht leicht abgewandelt. Auffällige Kombinationen meiden, z. B. gleiche Produktgruppe mit gleicher Besonderheit oder derselbe Anlass für dieselbe Frage.
+- **Unproblematisch:** Standardfragen („Berechnen Sie die gewinnmaximale Menge“), Fachbegriffe, Aufbau und allgemeine Anlässe wie eine Werbekampagne.
+- **Musterprüfungen dienen als Hintergrund** für Formulierung, Umfang und Niveau.
+- **Prüfen:** `abgleich.py` findet gleiche Wortfolgen, Terme und Namen. Ähnliche Szenarien findet es nicht; dafür die Prüfungsaufgaben des Lernbereichs (`_themen.json`) lesen und vergleichen.
+
+## Aus der Prüfung gelernt
+
+- Teilpunkte einzeln am Schritt, nicht „(2 P)“ für mehrere Schritte. Naheliegende andere Wege als „Auch richtig“ nennen.
+- Teilpunkte nur für das vergeben, was die Aufgabe verlangt.
+- Im Monopol gehört zu jeder Menge ein Preis. Mehr Absatz „durch Werbung“ passt nicht zu $G(x_2)-G(x_1)$, eine höhere Kapazität schon.
+- Bedingungen in einer Teilaufgabe dürfen den übrigen nicht widersprechen (Mindestgewinn gegen Gewinn beim Verkaufsstart).
+- „Lohnt sich“ ist mehrdeutig (Gewinn oder günstiger), „ausgelegt auf“ klingt nach Kapazitätsgrenze.
+- Ablesewerte in der Lösung müssen auf dem Gitter liegen.
+- Der Operator muss zur Bepunktung passen: „Geben Sie an“ verlangt keinen Rechenweg, „Beschreiben Sie“ sagt nicht, was erwartet wird. Dann „Bestimmen Sie“ oder die verlangten Eigenschaften nennen.
+- Bei „Zeigen Sie“ mit gegebener Gleichung ist auch die Probe ein vollständiger Nachweis; als „Auch richtig“ mit Punkten nennen.
+- Ein Gegenbeispiel genügt zum Widerlegen. Soll eine Begründung für einen ganzen Bereich verlangt sein, muss die Bedingung erfüllt sein.
+- **Keine Kontrollergebnisse** (Fachautor): Sie verraten die Lösung. Die nächste Teilaufgabe arbeitet mit einer anderen, dort angegebenen Funktion weiter, oder der Teil wird eine eigene Aufgabe. Auch „Zeigen Sie, dass für die Gewinnfunktion … gilt“ ist nur ein verkapptes Kontrollergebnis. Was mehrere Teilaufgaben brauchen, steht in der Einleitung; das Aufstellen bekommt eine eigene Situation (neuer Preis, anderer Markt, zweiter Sprung). „Zeigen Sie, dass …“ nur, wenn die Aussage selbst interessant ist („Zeigen Sie, dass sich das Kapital bei diesem Zinssatz etwa alle 10 Jahre verdoppelt“, „… dass die Gerade die Parabel nicht schneidet“).
+- **Rechenweg offen lassen** (Fachautor): Den passenden Weg zu wählen, gehört zur Leistung. Eine Methode nur vorgeben, wenn sie selbst geprüft wird oder sonst das Verständnis umgangen würde (Tabelle fortsetzen ohne Gleichung).
+- Mehrere Formeln in einer Zeile mit `\qquad` trennen (bricht im Browser um), lange untereinander setzen.
+- Das Gewinnmaximum nicht in jeder Aufgabe gleich berechnen lassen.

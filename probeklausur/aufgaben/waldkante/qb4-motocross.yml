@@ -1,0 +1,52 @@
+id: waldkante-qb4-motocross
+kurz: Motocross-Sprung
+teil: B
+anspruch: 4
+firma: false
+einleitung: |
+  Bei einer Motocross-Show springt eine Fahrerin von einer Rampe ab und landet auf einem Hügel. Ihre Flugbahn wird annähernd durch $f(x)=-0{,}025x^2+0{,}5x+3$ beschrieben. Im Koordinatensystem entspricht eine Einheit einem Meter, die $x$-Achse liegt auf dem Boden und der Absprung erfolgt bei $x=0$. Die Skizze zeigt die Situation.
+
+  ![Skizze der Flugbahn](qb4-motocross.png){width=70%}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 3
+    text: |
+      Berechnen Sie, über welche waagerechte Strecke die Fahrerin höher als 5 m ist.
+    loesung: |
+      $-0{,}025x^2+0{,}5x+3=5$, also $x^2-20x+80=0$ (1 P)
+
+      $x_{1,2}=10\pm\sqrt{20}$, also $x_1\approx5{,}53$ und $x_2\approx14{,}47$ (1 P)
+
+      Dazwischen liegt die Bahn über 5 m, denn die Parabel ist nach unten geöffnet. Die Strecke ist $14{,}47-5{,}53=8{,}94$, also etwa 8,94 m lang. (1 P)
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 3
+    text: |
+      Unter der Flugbahn steht ein 3,4 m hoher Lkw. Er reicht von $x=2$ bis $x=12$. Prüfen Sie, ob der senkrechte Abstand zwischen Flugbahn und Lkw überall mindestens 0,5 m beträgt.
+    loesung: |
+      Die Bahn steigt bis $x=10$ und fällt danach, am niedrigsten ist sie über dem Lkw also an einem seiner Enden. (1 P)
+
+      $f(2)=3{,}9$ und $f(12)=5{,}4$ (1 P)
+
+      Der kleinste Abstand ist $3{,}9-3{,}4=0{,}5$, also genau 0,5 m bei $x=2$. Die Bedingung ist erfüllt. (1 P)
+  - checks: [analysis__quadratische-funktionen__08, analysis__quadratische-funktionen__11]
+    punkte: 4
+    text: |
+      Der Landehügel fällt gleichmäßig ab. Er wird für $15\le x\le30$ durch $g(x)=-0{,}3x+9$ beschrieben. Berechnen Sie den Punkt, in dem die Fahrerin landet.
+    loesung: |
+      $-0{,}025x^2+0{,}5x+3=-0{,}3x+9$ (1 P)
+
+      Umgeformt: $x^2-32x+240=0$ (1 P)
+
+      $x_{1,2}=16\pm\sqrt{256-240}=16\pm4$, also $x_1=12$ und $x_2=20$; $12$ liegt nicht im Bereich des Hügels. (1 P)
+
+      $g(20)=3$: Sie landet im Punkt $(20\mid3)$, also in 3 m Höhe. (1 P)
+  - checks: [analysis__quadratische-funktionen__10, analysis__quadratische-funktionen__11]
+    punkte: 3
+    text: |
+      Beim zweiten Sprung ist die Fahrerin schneller. Sie springt wieder in 3 m Höhe ab und erreicht nach 16 m, waagerecht gemessen, ihre größte Höhe von 7 m. Auch diese Flugbahn ist annähernd eine Parabel. Bestimmen Sie eine Gleichung der Flugbahn.
+    loesung: |
+      Scheitelpunkt $S(16\mid7)$, also $h(x)=a(x-16)^2+7$ (1 P)
+
+      $h(0)=3$: $256a+7=3$ (1 P)
+
+      $a=-\frac{1}{64}\approx-0{,}016$, also $h(x)=-\frac{1}{64}(x-16)^2+7$ (1 P)

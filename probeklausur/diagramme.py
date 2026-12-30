@@ -1,0 +1,48 @@
+"""Diagramme der Probeklausur-Aufgaben (Druckstil: Paket klausuren/diagramme, privates Repo)."""
+import sys
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parent / "klausuren"))
+from diagramme import Flaeche, Kurve, Punkt, funktionsgraph  # noqa: E402
+
+OUT = HIER / "aufgaben" / "waldkante"
+X = dict(xachse="Menge $x$ in ME", xhaupt=2, xneben=1)
+
+K = lambda x: 0.2 * x**3 - 1.8 * x**2 + 11 * x + 140
+funktionsgraph(OUT / "a1-polypol-ablesen.png",
+               [Kurve(lambda x: 35 * x, "$E$"), Kurve(K, "$K$"), Kurve(lambda x: 35 * x - K(x), "$G$")],
+               xlim=(0, 16), ylim=(-150, 600), yhaupt=100, yneben=20, yachse="Betrag in GE", **X)
+
+funktionsgraph(OUT / "a2-monopol-grenzfunktionen.png",
+               [Kurve(lambda x: -4 * x + 48, "$E'$"), Kurve(lambda x: 0.5 * (x - 4) ** 2 + 8, "$K'$")],
+               xlim=(0, 14), ylim=(-10, 60), yhaupt=10, yneben=2, yachse="Betrag in GE/ME", **X)
+
+K1 = lambda x: 0.2 * x**3 - 4.2 * x**2 + 48 * x + 40
+funktionsgraph(OUT / "b4-verfahren-vergleichen.png",
+               [Kurve(lambda x: 40 * x, "$E$"), Kurve(K1, "$K_1$"), Kurve(lambda x: K1(x) - 10 * x + 80, "$K_2$")],
+               xlim=(0, 14), ylim=(0, 600), yhaupt=100, yneben=20, yachse="Betrag in GE", **X)
+
+funktionsgraph(OUT / "b5-grenzgewinn.png",
+               [Kurve(lambda x: -0.5 * (x - 4) ** 2 + 18, "$G'$")],
+               xlim=(0, 12), ylim=(-15, 25), yhaupt=5, yneben=1, yachse="Grenzgewinn in GE/ME", **X)
+
+# Quadratische Funktionen, gleiche Einheiten auf beiden Achsen
+XY = dict(xachse="$x$", yachse="$y$", xhaupt=1, xneben=1, yhaupt=1, yneben=1)
+funktionsgraph(OUT / "qa1-graphen-zuordnen.png",
+               [Kurve(lambda x: -(x + 1) * (x + 5), "$A$"), Kurve(lambda x: 0.5 * x**2 + x - 3, "$B$"),
+                Kurve(lambda x: 2 * (x - 3) ** 2 - 4, "$C$")],
+               xlim=(-7, 7), ylim=(-5, 5), groesse=(9.8, 7), **XY)
+funktionsgraph(OUT / "qa2-gleichung-ablesen.png", [Kurve(lambda x: 0.25 * (x - 2) ** 2 - 4, "$f$")],
+               xlim=(-5, 9), ylim=(-5, 5), groesse=(9.8, 7), **XY)
+funktionsgraph(OUT / "qb3-rechteck.png", [Kurve(lambda x: -0.8 * x + 6, "$g$", bei_x=6.2)],
+               xlim=(0, 8), ylim=(0, 7), groesse=(8, 7), flaechen=[Flaeche(oben=4.4, von=0, bis=2)],
+               punkte=[Punkt(2, 4.4, "$P$")], **XY)
+funktionsgraph(OUT / "qb4-motocross.png",
+               [Kurve(lambda x: -0.025 * x**2 + 0.5 * x + 3, "Flugbahn", von=0, bis=20, bei_x=5),
+                Kurve(lambda x: -0.3 * x + 9, "Landehügel", von=15, bis=30, stil="-", bei_x=24)],
+               xlim=(-1, 32), ylim=(0, 8), groesse=(11, 4), skizze=True, xachse="$x$", yachse="$y$",
+               flaechen=[Flaeche(oben=3.4, von=2, bis=12, name="Lkw")])
+funktionsgraph(OUT / "qb6-parabeln-im-diagramm.png",
+               [Kurve(lambda x: -0.5 * (x + 3) * (x - 2), "$p$"), Kurve(lambda x: 0.75 * (x - 1) ** 2 - 2, "$q$")],
+               xlim=(-6, 6), ylim=(-4, 5), groesse=(9.33, 7), **XY)

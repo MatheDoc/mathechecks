@@ -1,0 +1,40 @@
+id: waldkante-a4-polypol-parameter
+kurz: Schlafsack
+teil: A
+anspruch: 4
+einleitung: |
+  Der Schlafsack „Murmeltier“ wird im Angebotspolypol verkauft. Seine Kosten hängen davon ab, wie stark die vorhandenen Nähautomaten eingesetzt werden. Das beschreibt der Parameter $a$ mit $6\le a\le 9$; je größer $a$ ist, desto mehr Arbeitsschritte übernehmen die Automaten. Es gilt
+  $$K_a(x)=x^3-ax^2+33x+36.$$
+  Mit dem Marktpreis von 38 GE/ME ergibt sich daraus die Gewinnfunktion
+  $$G_a(x)=-x^3+ax^2+5x-36.$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 3
+    text: |
+      Berechnen Sie in Abhängigkeit von $a$ die Menge, bei der das Kostenwachstum von degressiv zu progressiv übergeht. Geben Sie an, wie sich diese Menge verändert, wenn die Automaten stärker eingesetzt werden.
+    loesung: |
+      $K_a'(x)=3x^2-2ax+33$, $K_a^{\prime\prime}(x)=6x-2a$, $K_a^{\prime\prime\prime}(x)=6$ (1 P)
+
+      $6x-2a=0$ ergibt $x_w=\frac{a}{3}$; wegen $K_a^{\prime\prime\prime}(x)=6>0$ geht das Wachstum dort von degressiv zu progressiv über. (1 P)
+
+      Mit wachsendem $a$ wird $\frac{a}{3}$ größer: Der Übergang liegt bei einer größeren Menge. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 4
+    text: |
+      Die gewinnmaximale Menge soll 5 ME betragen. Berechnen Sie den zugehörigen Wert von $a$.
+    loesung: |
+      $G_a'(x)=-3x^2+2ax+5$, $G_a^{\prime\prime}(x)=-6x+2a$ (1 P)
+
+      Ansatz: $G_a'(5)=0$, also $-75+10a+5=0$ (1 P)
+
+      Daraus folgt $a=7$, das liegt im gegebenen Bereich. (1 P)
+
+      Wegen $G_7^{\prime\prime}(5)=-30+14=-16<0$ liegt ein Maximum vor. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 2
+    text: |
+      Ermitteln Sie, für welche Werte von $a$ die Waldkante GmbH schon mit 2 ME Gewinn erzielt.
+    loesung: |
+      $G_a(2)=-8+4a+10-36=4a-34$ (1 P)
+
+      $4a-34>0$ gilt für $a>8{,}5$, im gegebenen Bereich also für $8{,}5<a\le9$. (1 P)

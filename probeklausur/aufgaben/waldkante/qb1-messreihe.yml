@@ -1,0 +1,40 @@
+id: waldkante-qb1-messreihe
+kurz: Messreihe
+teil: B
+anspruch: 1
+firma: false
+einleitung: |
+  Ein kleiner Wagen rollt eine Rampe hinunter. Gemessen wird der Weg $s(t)$ in Metern, den er $t$ Sekunden nach dem Loslassen zurückgelegt hat.
+  $$\begin{array}{c|ccccc}
+  t & 0 & 1 & 2 & 3 & 4\\ \hline
+  s(t) & 0 & 0{,}3 & 1{,}2 & 2{,}7 & 4{,}8
+  \end{array}$$
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__01]
+    punkte: 3
+    text: |
+      Weisen Sie nach, dass die Messwerte zu einem quadratischen Zusammenhang passen, aber nicht zu einem linearen.
+    loesung: |
+      Erste Differenzen: $0{,}3$; $0{,}9$; $1{,}5$; $2{,}1$ (1 P)
+
+      Sie sind nicht konstant, der Zusammenhang ist nicht linear. (1 P)
+
+      Die zweiten Differenzen sind immer $0{,}6$, das passt zu einem quadratischen Zusammenhang. (1 P)
+
+      Auch richtig: Für $t\neq0$ hat $\frac{s(t)}{t^2}$ immer den Wert $0{,}3$, $\frac{s(t)}{t}$ ist dagegen nicht konstant (beide Quotienten und die Folgerung je ein Punkt).
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Zahl $a$ so, dass $s(t)=at^2$ zu allen Messwerten passt, und berechnen Sie den Weg nach 2,5 Sekunden.
+    loesung: |
+      $s(1)=0{,}3$ ergibt $a=0{,}3$; das passt auch zu den übrigen Werten, z. B. $0{,}3\cdot4^2=4{,}8$. (1 P)
+
+      $s(2{,}5)=0{,}3\cdot6{,}25=1{,}875$: Nach 2,5 Sekunden sind es 1,875 m. (1 P)
+  - checks: [analysis__quadratische-funktionen__04, analysis__quadratische-funktionen__07]
+    punkte: 2
+    text: |
+      Auf einer steileren Rampe gilt $s(t)=0{,}45t^2$. Diese Rampe ist 6 m lang. Berechnen Sie, wie lange der Wagen für die ganze Rampe braucht.
+    loesung: |
+      $0{,}45t^2=6$ ergibt $t^2\approx13{,}33$. (1 P)
+
+      $t\approx3{,}65$; die negative Lösung entfällt. Er braucht etwa 3,65 Sekunden. (1 P)

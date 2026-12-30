@@ -1,0 +1,32 @@
+id: waldkante-qa1-graphen-zuordnen
+kurz: Parabeln zuordnen
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Das Diagramm zeigt die Parabeln $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:
+  $$\begin{align*}
+  f_1(x)&=-(x-1)(x-5) & f_2(x)&=0{,}5x^2+x-3\\
+  f_3(x)&=2(x-3)^2-4 & f_4(x)&=-(x+1)(x+5)
+  \end{align*}$$
+
+  ![Parabeln $A$, $B$ und $C$](qa1-graphen-zuordnen.png){width=66%}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__02]
+    punkte: 3
+    text: |
+      Ordnen Sie jeder Parabel die passende Gleichung zu. Begründen Sie jeweils mit Eigenschaften, die nur zu dieser Gleichung passen.
+    loesung: |
+      $A$ gehört zu $f_4$: nach unten geöffnet mit den Nullstellen $-5$ und $-1$. (1 P)
+
+      $B$ gehört zu $f_2$: nach oben geöffnet und schneidet die $y$-Achse bei $-3$, $f_3$ dagegen bei $14$. (1 P)
+
+      $C$ gehört zu $f_3$: Scheitelpunkt $S(3\mid-4)$. (1 P)
+  - checks: [analysis__quadratische-funktionen__02]
+    punkte: 2
+    text: |
+      Eine Gleichung bleibt übrig. Geben Sie Öffnungsrichtung, Nullstellen und Scheitelpunkt der zugehörigen Parabel an.
+    loesung: |
+      $f_1$ bleibt übrig. Die Parabel ist nach unten geöffnet und hat die Nullstellen $1$ und $5$. (1 P)
+
+      Ihr Scheitelpunkt liegt in der Mitte bei $x=3$ mit $f_1(3)=-2\cdot(-2)=4$, also $S(3\mid4)$. (1 P)

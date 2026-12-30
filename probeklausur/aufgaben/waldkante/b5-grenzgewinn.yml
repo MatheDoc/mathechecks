@@ -1,0 +1,27 @@
+id: waldkante-b5-grenzgewinn
+kurz: Isomatte
+teil: B
+anspruch: 2
+einleitung: |
+  Das Diagramm zeigt die Grenzgewinnfunktion $G'$ der Isomatte „Moosbett“.
+
+  ![Grenzgewinnfunktion der Isomatte](b5-grenzgewinn.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Menge, bei der der Gewinn am stärksten steigt, und deuten Sie den zugehörigen Grenzgewinn im Sachzusammenhang.
+    loesung: |
+      Der Hochpunkt von $G'$ liegt bei $(4\mid18)$ (1 P): Der Gewinn steigt bei 4 ME am stärksten. (1 P)
+
+      Eine zusätzliche Mengeneinheit erhöht den Gewinn dort um ungefähr 18 GE. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
+    punkte: 3
+    text: |
+      Eine Mitarbeiterin schließt aus dem Diagramm: „Rechts vom Hochpunkt wird unser Gewinn kleiner.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Die Aussage ist falsch. Nach 4 ME fällt nur der Grenzgewinn $G'$, nicht der Gewinn $G$. (1 P)
+
+      Bis 10 ME ist $G'(x)>0$, der Gewinn steigt also weiter, nur langsamer. (1 P)
+
+      Erst ab 10 ME ist $G'(x)<0$ und der Gewinn sinkt. (1 P)

@@ -4,7 +4,7 @@
 
 Zielbild, Stand 2026-12-02 (nach dem Grundsatzgespräch zu Modul und Format, Stoffauswahl und Zugang), geändert 2026-12-13: die Formate Neu lernen, Festigen und Erklären sind gestrichen, das Arbeitsblatt ist ein Modul (siehe „Module statt Formate zu einem Check“); gelockert 2026-12-25: **Lernformate dürfen auch einen einzelnen Check umfassen**, die Zahl der Checks ist kein Ausschlusskriterium. Was davon schon gebaut ist, steht am Ende unter **Umsetzungsstand**; alles andere ist Konzept. Die Quoten stehen in `quoten.md`. Feed, Session-Fortschritt und Dashboard sind seit 2026-12-21 abgebaut.
 
-Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher keins). Das Modul Arbeitsblatt steht in `docs/arbeitsblatt.md`. Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
+Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher: `probeklausur.md`). Das Modul Arbeitsblatt steht in `docs/arbeitsblatt.md`. Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
 
 ## Ausgangslage
 
@@ -215,21 +215,12 @@ Lesen und Üben verschränkt: Skriptabschnitt eines Checks (bis zum nächsten Ch
 
 ### Probeklausur (`probeklausur`, Art Dokument)
 
-Eine Klausur aus der Stoffauswahl, als PDF erzeugt, mit Musterlösung und Selbstkorrektur.
+Eine druckfertige Klausur aus der Stoffauswahl, mit Musterlösung und Selbstkorrektur. Konzept (2026-12-30): `lernformate/probeklausur.md`. Kurz:
 
-| Angabe | Festlegung |
-|---|---|
-| Lernziel | Vollständige schriftliche Lösungen unter Klausurbedingungen; Überblick, wo man steht |
-| Auswahl | Beliebige Checks, auch über Lernbereiche hinweg |
-| Reihenfolge | Aufgaben je Lernbereich, darin Teilaufgaben in Check-Reihenfolge |
-| Ende | Selbstkorrektur abgeschlossen |
-| Abschluss | Punkte je Teilaufgabe und gesamt |
-| Anschluss | Je schwacher Teilaufgabe der zugehörige Check mit passendem Modul (Arbeitsliste) |
-
-- **Inhalte:** je Check eine Klausur-Teilaufgabe, vorab erzeugt (mit dem bestehenden Klausur-Skill), im öffentlichen Repo abgelegt und zur Laufzeit nur zusammengesetzt. In angewandten Lernbereichen (z. B. Produktlebenszyklus, Finanzmathematik) **ein Szenario je Lernbereich**; in innermathematischen (z. B. lineare Gleichungssysteme) ist das nicht nötig.
-- **Jede Teilaufgabe für sich lösbar:** Wo sie auf früheren Teilen aufbaut, nennt sie Kontrollergebnisse („Zur Kontrolle: …“), wie im Abitur. Sonst lassen sich Checks nicht frei herausgreifen.
-- **Keine Doppelung zum Training:** Das Training prüft einzelne Ergebnisse. Die Probeklausur bewertet die vollständige schriftliche Lösung. Deshalb gibt es keine Eingabeprüfung, sondern eine **Selbstkorrektur an der Musterlösung** mit Punkten je Teilaufgabe.
-- Ablauf im Player: Dokument (Aufgabe, als PDF druckbar) → Bearbeitung auf Papier → Musterlösung und Selbstkorrektur je Teilaufgabe → Abschluss mit Anschluss je Check.
+- **Baustein ist die ganze Aufgabe**, vorab geschrieben und geprüft; Teilaufgaben zu nicht gewählten Checks entfallen (ersetzt „je Check eine Teilaufgabe“). Wird ihr Ergebnis gebraucht, steht es stattdessen im Text.
+- **Einstellungen:** Umfang (45, 90, 135, 180 Minuten oder „alles“; 50 Punkte je 90 Minuten), Hilfsmittel (ohne, mit, beides), einzelne Checks als „kommt sicher dran“ angeheftet. Pflicht/Kann gibt es nur hier, nicht in Meine Checks.
+- **Je Fassung eine Firma** für alle wirtschaftlichen Lernbereiche, mehrere Fassungen.
+- **Abschluss:** Punkte je Teilaufgabe aus der Selbstkorrektur, Arbeitsliste je Check.
 
 ## Vorhaben: Meine Checks
 
@@ -304,7 +295,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 2. **Format-Ereignisse:** Tabelle `format_runs` (Felder; die Regel für Browser und Konto samt Übernahme beim Anmelden ist für die Spiele entschieden und gilt hier mit: `spiele.md`, „Speicherung: Browser und Konto“; die Spiele nutzen dieselbe Tabelle); Regel für „fällig“; Stand je Check in Meine Checks.
 3. **Session-Ablösung:** erledigt 2026-12-21 (Strang E): Bestehende Sessions sind die Auswahl in Meine Checks; Feed, Session-Fortschritt, geteilte Sessions und Dashboard sind abgebaut.
 4. **Suche:** umgesetzt 2026-12-28 (`assets/js/start-suche.js`: Namen, Kompetenztexte, Schülerwörter, Tippfehler, Lage aus Stichwörtern). Offen: Schülerwörter nach echten Eingaben ergänzen.
-5. **Probeklausur:** Ablageformat der Teilaufgaben im öffentlichen Repo (je Lernbereich, Zuordnung zu `check_id`), Punkte je Teilaufgabe, Erzeugung des PDF (Druck-CSS im Browser oder beim Build).
+5. **Probeklausur:** siehe `lernformate/probeklausur.md`, „Offene Fragen“.
 6. **Kurzfragen-Pool:** Form der Markierung in Tipps, Test- und Trainingsdaten; Darstellung einer Trainingsaufgabe als Karteikarte; Ableitung der Karteikarten-Antwort aus einer Testfrage ohne Auswahl.
 7. **Doppelnutzung:** Werden in Wo stehe ich? oder Karteikarten gesehene Fragen in einem zeitnahen Test vermieden (Tendenz: ja, nicht dauerhaft)?
 8. **Skript lernen:** Text und Aufgabe nacheinander oder nebeneinander (Aufgabe dann als Karte im Einheitsmaß)?
@@ -332,4 +323,4 @@ Außerdem umgesetzt:
 | C KI-Agent | KI-Hilfe in der Werkzeugleiste live (Edge Function wie Recall/Feynman), Limits, Kosten, Datenschutz bei Minderjährigen; später rollenspezifische Agenten je Modul | unabhängig |
 | D Design | einheitliches Farbschema statt vieler Modulfarben (Vorbild Video), Icons statt Emojis, motivierende Gestaltung der Einstiege, eigene Gestaltung der Karteikarten, Feinschliff | am Ende |
 | E Aufräumen | Feed, Session-Fortschritt und Dashboard abgebaut (2026-12-21, Frontend und Datenbank); Retention schon am 2026-12-13. Offen: Ladezeit großer Lernbereiche | mit A |
-| F Klausuraufgaben | Je Check eine Klausur-Teilaufgabe (Szenario je angewandtem Lernbereich, Kontrollergebnisse, Musterlösung mit Punkten), mit dem Klausur-Skill erzeugt, im öffentlichen Repo | Voraussetzung für Probeklausur |
+| F Klausuraufgaben | Je Lernbereich ganze Aufgaben mit weglassbaren Teilaufgaben (eine Firma je Fassung, Musterlösung mit Teilpunkten), im öffentlichen Repo; Pilot ganzrationale ökonomische Funktionen (`lernformate/probeklausur.md`) | Voraussetzung für Probeklausur |

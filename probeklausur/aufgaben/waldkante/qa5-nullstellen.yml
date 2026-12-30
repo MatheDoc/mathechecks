@@ -1,0 +1,43 @@
+id: waldkante-qa5-nullstellen
+kurz: Nullstellen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Die Nullstellen einer quadratischen Funktion lassen sich je nach Form des Terms unterschiedlich schnell bestimmen.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__06]
+    punkte: 5
+    text: |
+      Bestimmen Sie die Nullstellen der drei Funktionen.
+      $$f(x)=3(x-4)(x+7) \qquad g(x)=2x^2-14x \qquad h(x)=(x+2)^2-25$$
+    loesung: |
+      $f$: Ein Produkt ist null, wenn ein Faktor null ist: $x_1=4$, $x_2=-7$. (1 P)
+
+      $g(x)=2x(x-7)$ (1 P)
+
+      $x_1=0$, $x_2=7$ (1 P)
+
+      $h$: $(x+2)^2=25$ ergibt $x+2=5$ oder $x+2=-5$. (1 P)
+
+      $x_1=3$, $x_2=-7$ (1 P)
+
+      Auch richtig, aber länger: ausmultiplizieren und die pq-Formel anwenden (gleiche Punkte).
+  - checks: [analysis__quadratische-funktionen__05]
+    punkte: 3
+    text: |
+      Berechnen Sie die Nullstellen von $k(x)=3x^2+6x-45$.
+    loesung: |
+      $3x^2+6x-45=0$, geteilt durch $3$: $x^2+2x-15=0$ (1 P)
+
+      $x_{1,2}=-1\pm\sqrt{1+15}=-1\pm4$ (1 P)
+
+      $x_1=3$, $x_2=-5$ (1 P)
+  - checks: [analysis__quadratische-funktionen__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Zahl $q$ so, dass die Funktion $m$ mit $m(x)=x^2-6x+q$ genau eine Nullstelle hat.
+    loesung: |
+      Genau eine Nullstelle gibt es, wenn in der pq-Formel unter der Wurzel null steht: $(-3)^2-q=0$ (1 P)
+
+      $q=9$ (1 P)

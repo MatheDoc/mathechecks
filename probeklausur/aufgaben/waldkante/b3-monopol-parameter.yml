@@ -1,0 +1,58 @@
+id: waldkante-b3-monopol-parameter
+kurz: Leichtzelt
+teil: B
+anspruch: 5
+einleitung: |
+  Nur die Waldkante GmbH bietet ein Zelt ohne Gestänge an, das ultraleichte Modell „Hauch“ (Angebotsmonopol). Die Kosten hängen vom Stoffpreis ab. Er geht als Parameter $a$ (in GE/ME) mit $15\le a\le45$ in die Kostenfunktion ein:
+  $$K_a(x)=0{,}1x^3-1{,}8x^2+ax+80$$
+  Mit der Preis-Absatz-Funktion $p(x)=-2x+90$ ergibt sich daraus die Gewinnfunktion
+  $$G_a(x)=-0{,}1x^3-0{,}2x^2+(90-a)x-80.$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 4
+    text: |
+      Ermitteln Sie in Abhängigkeit von $a$ den geringsten Kostenanstieg und deuten Sie den Einfluss des Stoffpreises.
+    loesung: |
+      $K_a'(x)=0{,}3x^2-3{,}6x+a$, $K_a^{\prime\prime}(x)=0{,}6x-3{,}6$, $K_a^{\prime\prime\prime}(x)=0{,}6$ (1 P)
+
+      $0{,}6x-3{,}6=0$ ergibt $x=6$; wegen $K_a^{\prime\prime\prime}(6)=0{,}6>0$ ist der Kostenanstieg dort minimal. (1 P)
+
+      $K_a'(6)=10{,}8-21{,}6+a=a-10{,}8$ (1 P)
+
+      Steigt der Stoffpreis um 1 GE/ME, wird auch der geringste Kostenanstieg um 1 GE/ME größer. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 5
+    text: |
+      Die Waldkante GmbH möchte 14 ME herstellen und verkaufen. Berechnen Sie den Wert von $a$, für den diese Menge gewinnmaximal ist, und geben Sie den zugehörigen Preis an.
+    loesung: |
+      $G_a'(x)=-0{,}3x^2-0{,}4x+90-a$, $G_a^{\prime\prime}(x)=-0{,}6x-0{,}4$ (1 P)
+
+      $G_a'(14)=-58{,}8-5{,}6+90-a=25{,}6-a$ (1 P)
+
+      $25{,}6-a=0$ ergibt $a=25{,}6$. (1 P)
+
+      Wegen $G_a^{\prime\prime}(14)=-8{,}8<0$ liegt ein Maximum vor. (1 P)
+
+      $p(14)=62$, der Preis beträgt 62 GE/ME. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 3
+    text: |
+      Es werden 12 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $a$ der Gewinn mindestens 400 GE beträgt.
+    loesung: |
+      $G_a(12)=-172{,}8-28{,}8+12\cdot(90-a)-80=798{,}4-12a$ (1 P)
+
+      $798{,}4-12a=400$ ergibt $a=33{,}2$. (1 P)
+
+      Mit wachsendem $a$ sinkt der Gewinn, im gegebenen Bereich gilt also $15\le a\le33{,}2$. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 3
+    text: |
+      Der Einkauf rechnet mit steigenden Stoffpreisen. Untersuchen Sie, wie sich die gewinnmaximale Menge dadurch verändert.
+    loesung: |
+      $G_a'(x)=-0{,}3x^2-0{,}4x+90-a$: Wird $a$ größer, verschiebt sich der Graph von $G_a'$ nach unten. (1 P)
+
+      $G_a'$ fällt für $x>0$, denn $G_a^{\prime\prime}(x)=-0{,}6x-0{,}4<0$. Die positive Nullstelle rückt dadurch nach links. (1 P)
+
+      Die gewinnmaximale Menge wird also kleiner. (1 P)
+
+      Auch richtig: $G_a'(x)=0$ ergibt $x_{Gmax}=\frac{-0{,}4+\sqrt{0{,}16+1{,}2\cdot(90-a)}}{0{,}6}$. Mit wachsendem $a$ wird die Wurzel kleiner. Einzelne Beispielwerte für $a$ genügen nicht als Begründung.

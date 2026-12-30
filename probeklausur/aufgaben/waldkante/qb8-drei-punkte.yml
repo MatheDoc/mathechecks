@@ -1,0 +1,34 @@
+id: waldkante-qb8-drei-punkte
+kurz: Parabel durch drei Punkte
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Von zwei quadratischen Funktionen $f$ und $g$ ist bekannt, durch welche Punkte ihre Graphen verlaufen.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 5
+    text: |
+      Der Graph von $f$ verläuft durch $A(0\mid5)$, $B(2\mid1)$ und $C(5\mid2{,}5)$. Bestimmen Sie die Gleichung von $f$ in Normalform.
+    loesung: |
+      $f(x)=ax^2+bx+c$; aus $A$ folgt $c=5$. (1 P)
+
+      $B$: $4a+2b+5=1$, also $2a+b=-2$ (1 P)
+
+      $C$: $25a+5b+5=2{,}5$, also $5a+b=-0{,}5$ (1 P)
+
+      Zweite Gleichung minus erste: $3a=1{,}5$, also $a=0{,}5$ (1 P)
+
+      $1+b=-2$ ergibt $b=-3$, also $f(x)=0{,}5x^2-3x+5$. (1 P)
+
+      Auch richtig: das Gleichungssystem mit dem Rechner lösen (Ansatz, drei Gleichungen und Ergebnis je ein Punkt).
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 3
+    text: |
+      Der Graph von $g$ schneidet die $x$-Achse bei $-1{,}5$ und $4$ und verläuft durch $D(2\mid-10{,}5)$. Bestimmen Sie die Gleichung von $g$. Die Form dürfen Sie selbst wählen.
+    loesung: |
+      $g(x)=a(x+1{,}5)(x-4)$ (1 P)
+
+      $D$ einsetzen: $a\cdot3{,}5\cdot(-2)=-10{,}5$ (1 P)
+
+      $a=1{,}5$, also $g(x)=1{,}5(x+1{,}5)(x-4)$ (1 P)

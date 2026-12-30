@@ -1,0 +1,38 @@
+id: waldkante-qb3-rechteck
+kurz: Rechteck unter einer Geraden
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Im ersten Quadranten liegt ein Punkt $P$ auf der Geraden $g$ mit $g(x)=-0{,}8x+6$. Der Ursprung und $P$ sind gegenüberliegende Eckpunkte eines Rechtecks, dessen Seiten parallel zu den Achsen verlaufen. Das Diagramm zeigt ein Beispiel.
+
+  ![Gerade $g$ mit einem möglichen Rechteck](qb3-rechteck.png){width=58%}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 6
+    text: |
+      Bestimmen Sie $P$ so, dass der Flächeninhalt des Rechtecks am größten ist, und geben Sie den größten Flächeninhalt an.
+    loesung: |
+      Das Rechteck ist $x$ breit und $g(x)=-0{,}8x+6$ hoch. (1 P)
+
+      $A(x)=x\cdot(-0{,}8x+6)=-0{,}8x^2+6x$ (1 P)
+
+      Der Graph von $A$ ist wegen $-0{,}8<0$ nach unten geöffnet, der Scheitelpunkt ist der höchste Punkt, dort ist $A$ maximal. (1 P)
+
+      $x_S=-\frac{6}{2\cdot(-0{,}8)}=3{,}75$ (1 P)
+
+      $g(3{,}75)=3$, also $P(3{,}75\mid3)$ (1 P)
+
+      $A(3{,}75)=11{,}25$ Flächeneinheiten (1 P)
+
+      Auch richtig: $x_S$ als Mitte der Nullstellen $0$ und $7{,}5$ oder das Maximum von $A$ mit dem Rechner bestimmen (Begründung und Stelle je ein Punkt).
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 3
+    text: |
+      Nun liegt $P$ auf der Geraden $h$ mit $h(x)=-0{,}5x+4{,}5$. Untersuchen Sie, ob es hier Rechtecke mit dem Flächeninhalt $10$ gibt, und geben Sie gegebenenfalls die zugehörigen Punkte $P$ an.
+    loesung: |
+      $x\cdot(-0{,}5x+4{,}5)=10$, also $x^2-9x+20=0$ (1 P)
+
+      $x_{1,2}=4{,}5\pm\sqrt{0{,}25}=4{,}5\pm0{,}5$, also $x_1=4$ und $x_2=5$ (1 P)
+
+      Es gibt zwei solche Rechtecke, mit $P_1(4\mid2{,}5)$ und $P_2(5\mid2)$. (1 P)

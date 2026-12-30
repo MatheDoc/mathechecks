@@ -1,0 +1,268 @@
+"""Setzt Probeklausuren aus den Aufgaben einer Fassung zusammen (Pilot, siehe README.md).
+
+  python probeklausur/bauen.py            alle Pilot-Klausuren als klausur.md + Bilder nach probeklausur/_pilot/
+  python probeklausur/bauen.py --pruefe   nur Aufgaben und alle Kürzungen prüfen
+"""
+import itertools
+import json
+import random
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import yaml
+
+HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parent))
+from aufgaben.core.typografie import schuetze_leerzeichen  # noqa: E402
+
+LB = "analysis__ganzrationale-oekonomische-funktionen__"
+FIRMA = {
+    "waldkante": "Die **Waldkante GmbH** stellt Zelte, Schlafsäcke und weitere Ausrüstung für Touren her. In allen "
+    "Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. Mit $x$ wird die hergestellte und verkaufte Menge "
+    "in ME bezeichnet. Preise werden in GE/ME angegeben, Erlöse, Kosten und Gewinne in GE.",
+}
+PUNKTE_JE_MINUTE = 50 / 90
+ANTEIL_A = 0.25
+
+
+def lade(fassung):
+    aufgaben = []
+    for pfad in sorted((HIER / "aufgaben" / fassung).glob("*.yml")):
+        a = yaml.safe_load(pfad.read_text(encoding="utf-8"))
+        a["ordner"] = pfad.parent
+        aufgaben.append(a)
+    return sorted(aufgaben, key=lambda a: (a["teil"], a.get("firma", True), a["anspruch"]))
+
+
+def kuerze(aufgabe, gewaehlt):
+    """Aufgabe mit den zulässigen Teilaufgaben; None, wenn keine bleibt."""
+    teile = [{**t, "drin": set(t["checks"]) <= gewaehlt} for t in aufgabe["teilaufgaben"]]
+    return {**aufgabe, "teilaufgaben": teile} if any(t["drin"] for t in teile) else None
+
+
+def punkte(aufgabe):
+    return sum(t["punkte"] for t in aufgabe["teilaufgaben"] if t["drin"])
+
+
+def checks_in(aufgabe):
+    return {c for t in aufgabe["teilaufgaben"] if t["drin"] for c in t["checks"]}
+
+
+def waehle(aufgaben, gewaehlt, minuten=None, hilfsmittel="beides", pflicht=(), mischung=1):
+    """Beste Kombination ganzer Aufgaben: Pflicht, Umfang, Abdeckung, Anteil Teil A, wenig Doppelung.
+
+    minuten=None bedeutet „alles“: jeder gewählte Check mindestens einmal, sonst so kurz wie möglich.
+    Gleiche Angaben ergeben dieselbe Klausur; `mischung` entscheidet zwischen fast gleich guten.
+    """
+    teile = {"ohne": "A", "mit": "B", "beides": "AB"}[hilfsmittel]
+    kandidaten = [k for a in aufgaben if a["teil"] in teile and (k := kuerze(a, gewaehlt))]
+    moeglich = set().union(*(checks_in(k) for k in kandidaten)) if kandidaten else set()
+    ziel = minuten * PUNKTE_JE_MINUTE if minuten else None
+    bewertet = []
+    for n in range(1, len(kandidaten) + 1):
+        for kombi in itertools.combinations(kandidaten, n):
+            summe = sum(map(punkte, kombi))
+            abgedeckt = set().union(*map(checks_in, kombi))
+            strafe = 10000 * len((set(pflicht) & moeglich) - abgedeckt)
+            strafe += (1000 if ziel is None else 25) * len(moeglich - abgedeckt)
+            strafe += 0.1 * summe if ziel is None else 2 * max(0, abs(summe - ziel) - 1)
+            strafe += 0 if ziel is None else 20 * max(0, summe - 1.1 * ziel)  # Zeit geht vor Kann-Checks, Pflicht vor Zeit
+            if hilfsmittel == "beides":
+                strafe += 80 * abs(sum(punkte(k) for k in kombi if k["teil"] == "A") / summe - ANTEIL_A)
+            strafe += 2 * (sum(len(checks_in(k)) for k in kombi) - len(abgedeckt))
+            bewertet.append((round(strafe, 6), kombi))
+    if not bewertet:
+        return [], moeglich
+    beste = min(s for s, _ in bewertet)
+    gute = [k for s, k in bewertet if s <= beste + 1]
+    return list(random.Random(mischung).choice(gute)), moeglich
+
+
+
+def mindestpunkte(aufgaben, pflicht, hilfsmittel="beides"):
+    """(Punkte, nicht abdeckbare Checks) der kürzesten Klausur, in der jeder Pflichtcheck vorkommt.
+
+    Die Zeit steckt in den Punkten der Aufgaben, je Check ist keine Angabe nötig. Kann-Checks sind dafür
+    weggekürzt, der Anteil von Teil A bleibt außer Acht: Es ist eine Untergrenze für die Prüfung vorab.
+    """
+    pflicht = set(pflicht)
+    teile = {"ohne": "A", "mit": "B", "beides": "AB"}[hilfsmittel]
+    kandidaten = [k for a in aufgaben if a["teil"] in teile and (k := kuerze(a, pflicht))]
+    beste = {frozenset(): 0}  # abgedeckte Checks -> wenigste Punkte
+    for k in kandidaten:
+        for abgedeckt, summe in list(beste.items()):
+            neu = abgedeckt | checks_in(k)
+            beste[neu] = min(beste.get(neu, 10**6), summe + punkte(k))
+    alle = max(beste, key=len)
+    return beste[alle], pflicht - alle
+
+
+def eingerueckt(text):
+    """Folgeabsätze gehören zum Listenpunkt; Teilpunkte wie „(2 P)“ nicht umbrechen."""
+    # Am Absatzende rechtsbündig, sonst nur zusammenhalten
+    text = re.sub(r"[ ]\((\d+) P\)$", r" \\hspace*{\\fill}\\mbox{(\1 P)}", text.strip(), flags=re.M)
+    text = re.sub(r"\((\d+) P\)(?!\})", "(\\1\u00a0P)", text)
+    text = text.replace("\n\n$$", "\n$$")  # kein Absatzabstand vor abgesetzten Rechnungen
+    return re.sub(r"\n(?=[^\n])", "\n    ", text)
+
+
+def setze(auswahl, fassung, titel, zeit):
+    """klausur.md im Format von klausuren/templates/template.md."""
+    kopf = f"---\nfach: Probeklausur Mathematik\nklasse: ……\ndatum: ……\nthema: {titel}\nbearbeitungszeit: {zeit}\n---\n\n\\hypersetup{{hidelinks}}\n"
+    auf, loes, nr = [kopf], ["\\newpage\n\n# Lösungen\n"], 0
+    beide = len({a["teil"] for a in auswahl}) == 2
+    namen = (("A", "Teil A (ohne Hilfsmittel)"), ("B", "Teil B (mit Hilfsmitteln)")) if beide else (
+        ("A", "Aufgaben (ohne Hilfsmittel)"), ("B", "Aufgaben (mit Hilfsmitteln)"))
+    alle_firma = all(a.get("firma", True) for a in auswahl)
+    # Gemischte Klausur: Firmentext erst bei der ersten Aufgabe, die ihn braucht
+    erste_firma = None if alle_firma else next((a["id"] for a in auswahl if a.get("firma", True)), None)
+    for teil, name in namen:
+        gruppe = [a for a in auswahl if a["teil"] == teil]
+        if not gruppe:
+            continue
+        if nr:
+            auf.append("\\newpage\n")
+        auf.append(f"# {name}\n")
+        if not nr:
+            if alle_firma:
+                auf.append(FIRMA[fassung] + "\n")
+        if beide:
+            loes.append(f"## {name}\n")
+        for i, a in enumerate(gruppe):
+            nr += 1
+            if i:
+                auf.append("\\newpage\n")
+            auf.append(f"## Aufgabe {nr}\n")
+            if a["id"] == erste_firma:
+                auf.append(FIRMA[fassung].replace("In allen Aufgaben", "In den Aufgaben dazu") + "\n")
+            auf.append(a["einleitung"].strip() + "\n")
+            loes.append(f"### Aufgabe {nr}\n")
+            buchstabe = iter("abcdefgh")
+            for t in a["teilaufgaben"]:
+                if not t["drin"]:
+                    if t.get("ersatz") and any(u["drin"] for u in a["teilaufgaben"]):
+                        auf.append(t["ersatz"].strip() + "\n")
+                    continue
+                b = next(buchstabe)
+                auf.append(f"{b}) {eingerueckt(t['text'])} \\punkte{{{t['punkte']}}}\n")
+                loes.append(f"{b}) {eingerueckt(t['loesung'])}\n")
+    # Bildbreiten sind keine Prozentangaben im Text
+    return re.sub(r"(\{width=\d+)\s*%", r"\1%", schuetze_leerzeichen("\n".join(auf + loes)))
+
+
+VERWEIS = re.compile(r"\b(aus|in|siehe|von|nach) [a-h]\)|Teilaufgabe|(?<!nach )\boben\b|vorherig|Kontrollergebnis|Ihre[mnrs]? Ergebnis", re.I)
+
+
+def pruefe(aufgaben):
+    bekannt = {c["check_id"] for c in __import__("json").loads(
+        (HIER.parent / "_data" / "checks.json").read_text(encoding="utf-8"))}
+    fehler, kuerzungen = [], 0
+    for a in aufgaben:
+        for i, t in enumerate(a["teilaufgaben"], 1):
+            ort = f"{a['id']} Teil {i}"
+            fehler += [f"{ort}: unbekannter Check {c}" for c in t["checks"] if c not in bekannt]
+            summe = sum(int(n) for n in re.findall(r"\((\d+) P\)", t["loesung"]))
+            if summe != t["punkte"]:
+                fehler.append(f"{ort}: Teilpunkte {summe}, angegeben {t['punkte']}")
+            if m := VERWEIS.search(t["text"]):
+                fehler.append(f"{ort}: Verweis „{m.group()}“")
+        for bild in re.findall(r"\]\((.+?)\)", a["einleitung"]):
+            if not (a["ordner"] / bild).exists():
+                fehler.append(f"{a['id']}: Bild {bild} fehlt")
+        alle = sorted({c for t in a["teilaufgaben"] for c in t["checks"]})
+        # Jede Kürzung: verwendete Funktionsnamen müssen im sichtbaren Text eingeführt sein
+        for r in range(1, len(alle) + 1):
+            for kombi in itertools.combinations(alle, r):
+                k = kuerze(a, set(kombi))
+                if not k:
+                    continue
+                kuerzungen += 1
+                sichtbar = a["einleitung"]
+                for t in k["teilaufgaben"]:
+                    if t["drin"]:
+                        for f in re.findall(r"\b([GEKp](?:_[a-zP])?)'*\(", t["loesung"]):
+                            if not re.search(re.escape(f) + r"'?\(x\)|\$" + re.escape(f), sichtbar + t["text"] + t["loesung"]):
+                                fehler.append(f"{a['id']} {kombi}: {f} nicht eingeführt")
+                        if "$G" in t["loesung"] and "G(x)" not in sichtbar + t["text"] and "$G" not in sichtbar + t["text"] and "G_a(x)" not in sichtbar and "E'" not in sichtbar:
+                            fehler.append(f"{a['id']} {kombi}: Gewinnfunktion fehlt")
+                        sichtbar += t["text"]
+                    else:
+                        sichtbar += t.get("ersatz", "")
+    return fehler, kuerzungen
+
+
+def c(*nummern):
+    return {f"{LB}{n:02d}" for n in nummern}
+
+
+def q(*nummern):
+    return {f"analysis__quadratische-funktionen__{n:02d}" for n in nummern}
+
+
+TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
+         "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen"}
+PILOT = {
+    "0-alle-aufgaben": None,
+    "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
+    "2-ohne-parameter": dict(gewaehlt=c(1, 2, 3, 4, 5), minuten=90),
+    "3-ohne-einstieg-ohne-hilfsmittel": dict(gewaehlt=c(2, 3, 4, 5, 6), minuten=90, hilfsmittel="ohne"),
+    "4-nur-gewinnanalyse": dict(gewaehlt=c(5), minuten=45),
+    "5-quadratisch-alle-aufgaben": dict(gewaehlt=q(*range(1, 13))),
+    "6-quadratisch-alles": dict(gewaehlt=q(*range(1, 13)), minuten=90),
+    "7-quadratisch-ohne-anwendungen": dict(gewaehlt=q(*range(1, 11)), minuten=90),
+    "8-quadratisch-nullstellen-schnittpunkte": dict(gewaehlt=q(5, 6, 8), minuten=45),
+    "9-gemischt": dict(gewaehlt=q(9, 11, 12) | c(4, 5), minuten=90),
+}
+
+
+def schreibe_daten(aufgaben):
+    """daten.js für die Oberfläche (index.html): Aufgaben und die Checks aus _data/checks.json."""
+    alle = json.loads((HIER.parent / "_data" / "checks.json").read_text(encoding="utf-8"))
+    genutzt = {x for a in aufgaben for t in a["teilaufgaben"] for x in t["checks"]}
+    lernbereiche = {}
+    for x in alle:
+        if x["check_id"] in genutzt:
+            lb = lernbereiche.setdefault(x["Lernbereich"], {"slug": x["Lernbereich"],
+                                                             "titel": x["LernbereichAnzeigename"], "checks": []})
+            lb["checks"].append({"id": x["check_id"], "nr": x["Nummer"], "kurz": x["Schlagwort"], "kann": x["Ich kann"]})
+    for lb in lernbereiche.values():
+        lb["checks"].sort(key=lambda x: x["nr"])
+    daten = {"punkteJeMinute": PUNKTE_JE_MINUTE, "anteilA": ANTEIL_A, "firma": FIRMA["waldkante"],
+             "bilder": "aufgaben/waldkante/", "lernbereiche": list(lernbereiche.values()),
+             "aufgaben": [{k: v for k, v in a.items() if k != "ordner"} for a in aufgaben]}
+    (HIER / "daten.js").write_text("window.PROBEKLAUSUR = " + json.dumps(daten, ensure_ascii=False, indent=1) + ";\n",
+                                   encoding="utf-8")
+
+
+def main():
+    aufgaben = lade("waldkante")
+    fehler, n = pruefe(aufgaben)
+    print(f"{len(aufgaben)} Aufgaben, {n} Kürzungen geprüft:", "ok" if not fehler else "")
+    print("\n".join(fehler))
+    if fehler or "--pruefe" in sys.argv:
+        sys.exit(bool(fehler))
+    schreibe_daten(aufgaben)
+    for name, wahl in PILOT.items():
+        wahl = wahl or dict(gewaehlt=c(1, 2, 3, 4, 5, 6))
+        auswahl = ([k for a in aufgaben if (k := kuerze(a, wahl["gewaehlt"]))] if name.endswith("alle-aufgaben")
+                   else waehle(aufgaben, **wahl)[0])
+        titel = " und ".join(t for schluessel, t in TITEL.items() if any(schluessel in x for x in wahl["gewaehlt"]))
+        summe = sum(map(punkte, auswahl))
+        a_punkte = sum(punkte(a) for a in auswahl if a["teil"] == "A")
+        fehlt = wahl["gewaehlt"] - set().union(*map(checks_in, auswahl))
+        minuten = round(summe / PUNKTE_JE_MINUTE / 5) * 5
+        print(f"{name}: {summe} P ({a_punkte} in A), {minuten} min, {[a['id'].split('-')[1] for a in auswahl]}, "
+              f"nicht dabei: {sorted(x[-2:] for x in fehlt) or '–'}")
+        ziel = HIER / "_pilot" / name
+        ziel.mkdir(parents=True, exist_ok=True)
+        (ziel / "klausur.md").write_text(
+            setze(auswahl, "waldkante", titel, f"{minuten} Minuten"), encoding="utf-8")
+        for a in auswahl:
+            for bild in re.findall(r"\]\((.+?)\)", a["einleitung"]):
+                shutil.copy(a["ordner"] / bild, ziel / bild)
+
+
+if __name__ == "__main__":
+    main()

@@ -237,7 +237,7 @@ Gewinn ist nur möglich, solange $G_{max}>0$ gilt. Die Fixkosten dürfen also h�
 - **Mindestgewinn:** Bei welchen Mengen beträgt der Gewinn mindestens $c$ GE? Die Gleichung $G(x)=c$ liefert die Grenzen des Mengenbereichs.
 - **Grenzgewinn:** $G'(x_0)$ gibt an, wie stark der Gewinn bei $x_0$ wächst. Bei Velotec ist $G'(4)=38$: Eine zusätzliche ME bringt dort ungefähr 38 GE mehr Gewinn. Ist $G'(x_0)>0$, ist das Gewinnmaximum noch nicht erreicht, ist $G'(x_0)<0$, ist es überschritten.
 - **Grenzerlös gleich Grenzkosten:** Die Gleichung $E'(x)=K'(x)$ ist eine andere Schreibweise für $G'(x)=0$, also die notwendige Bedingung für das Gewinnmaximum.
-- **Lohnt sich eine Maßnahme?** Eine Werbekampagne soll Velotecs Absatz von 4 ME auf 6 ME steigern. Der Gewinn wächst dadurch um $G(6)-G(4)=240-200=40$ GE. Kostet die Kampagne 50 GE, lohnt sie sich nicht. Verglichen wird der Gewinnzuwachs, nicht der neue Gesamtgewinn.
+- **Lohnt sich eine Maßnahme?** Eine Werbekampagne soll Velotecs Absatz von 4 ME auf 6 ME steigern. Der Gewinn wächst dadurch um $G(6)-G(4)=240-200=40$ GE. Dass dabei auch der Preis von 76 auf 60 GE/ME sinkt, ist in $G$ schon berücksichtigt. Kostet die Kampagne 50 GE, lohnt sie sich nicht. Verglichen wird der Gewinnzuwachs, nicht der neue Gesamtgewinn.
 - **Patent läuft aus:** Kommen Konkurrenten auf den Markt, gilt wieder ein fester Marktpreis. Velotec rechnet dann wie im Polypol und verdient mit 32 GE/ME nur noch etwa 96 GE statt 240 GE.
 
 {% include check-anker.html nummer="5" %}

@@ -1,0 +1,182 @@
+# Probeklausur (`probeklausur`)
+
+## Dokumentstatus
+
+Konzept, Stand 2026-12-30 (nach dem Gespräch mit dem Fachautor). Der Pilot (Schritt 1) liegt mit Aufgaben, Werkzeug und PDFs in `probeklausur/` (Aufbau: README dort), noch ohne Oberfläche. Das Gemeinsame aller Formate (Player, Abschluss, Stoffauswahl) steht in `../lernformate.md`. Was unter **Vorschlag** oder **Offene Fragen** steht, ist nicht entschieden.
+
+Nicht zu verwechseln mit den eigenen Klausuren der Lehrkraft: Die liegen im privaten Repo `klausuren/` und entstehen dort einzeln mit dem Skill `/prompt-klausur-erstellen`. Aufgaben und Lösungen der Probeklausur sind öffentlich und taugen deshalb nur zum Üben, nicht als echte Klausur.
+
+## Zweck
+
+| Angabe | Festlegung |
+|---|---|
+| Lernziel | Vollständige schriftliche Lösungen unter Klausurbedingungen; Überblick, wo man steht |
+| Nutzer | Lernende vor der Klausur; Lehrkräfte, die ihrer Klasse einen Link geben |
+| Auswahl | Beliebige Checks, auch über Lernbereiche und Gebiete hinweg |
+| Ausgabe | Druckfertiges Dokument (A4), Musterlösung getrennt |
+| Ende | Selbstkorrektur abgeschlossen |
+| Abschluss | Punkte je Teilaufgabe und gesamt |
+| Anschluss | Je schwacher Teilaufgabe der zugehörige Check mit passendem Modul (Arbeitsliste) |
+
+Keine Doppelung zum Training: Das Training prüft einzelne Ergebnisse, die Probeklausur die vollständige schriftliche Lösung. Deshalb keine Eingabeprüfung, sondern Selbstkorrektur an der Musterlösung.
+
+## Grundidee: weglassen statt zusammenkleben
+
+Entschieden 2026-12-30, ersetzt „je Check eine Teilaufgabe“.
+
+- **Baustein ist die ganze Aufgabe**, nicht die Teilaufgabe. Sie wird als rundes Ganzes geschrieben. Ist ein Check nicht gewählt, entfällt seine Teilaufgabe.
+- **Jeder Lernbereich wird komplett abgedeckt**, meist mit mehreren Aufgaben. Eine neue Aufgabe beginnt, wo die Situation wechselt (Polypol, Monopol). Richtwert: zwei bis vier Checks je Aufgabe.
+- **Häufigster Fall:** ein ganzer Lernbereich ohne ein, zwei schwere Checks, z. B. ganzrationale ökonomische Funktionen ohne Parameter. Schwere Checks stehen deshalb am Ende einer Aufgabe oder in einer eigenen.
+- **Vorab geschrieben, nie live:** Alle Aufgaben entstehen mit Claude Code, werden geprüft und abgelegt. Zur Laufzeit wird nur ausgewählt und zusammengesetzt.
+- **Bunte Auswahlen** (Tilgung und Hypothesentests) sind erlaubt und ergeben getrennte Aufgaben.
+
+## Umfang, Pflicht und Kann
+
+Die Stoffauswahl sagt, was drankommen **kann**. Beim Erstellen der Klausur kommen drei Angaben dazu:
+
+| Angabe | Werte | Voreinstellung |
+|---|---|---|
+| Umfang | 45, 90, 135, 180 Minuten oder „alles“ | offen, siehe Offene Fragen |
+| Hilfsmittel | ohne, mit, beides | beides |
+| Pflichtchecks | einzelne Checks anheften: „kommt sicher dran“ | keine |
+
+- **Pflicht/Kann gehört nur zur Probeklausur.** Meine Checks bleibt eine einfache Liste; Karteikarten, Spiele und Diagnose kennen die Unterscheidung nicht.
+- Das Anheften ist schon in der ersten Version dabei. Wer es nicht nutzt, merkt nichts davon.
+- **„Alles“:** Jeder gewählte Check kommt mindestens einmal vor.
+- **Punkte und Zeit** (entschieden 2026-12-30): 50 Punkte entsprechen 90 Minuten, also 25 Punkte für 45, 75 für 135 und 100 für 180 Minuten. Die eigenen Klausuren im privaten Repo rechnen teils anders (50 Punkte in 135 Minuten) und sind dafür kein Maßstab.
+- **Pflicht geht vor Zeit, Zeit vor Kann** (entschieden 2026-12-30): Pflichtchecks kommen immer vor. Kann-Checks dürfen fehlen, wenn die Zeit nicht reicht.
+- **Prüfung vorab:** Beim Anheften wird die kürzeste Klausur mit allen Pflichtchecks berechnet. Eine feste Zeit je Check gibt es nicht; die Zeit ergibt sich aus den Punkten der Aufgaben, ein Hypothesentest zählt also von selbst mehr als eine Nullstelle. Teilen sich Checks eine Aufgabe, wird das berücksichtigt. Umsetzung: `mindestpunkte` in `probeklausur/bauen.py`, schnell genug für jeden Klick.
+- **Oberfläche** (im Prototyp umgesetzt): Anzeige „Deine Pflichtchecks brauchen mindestens 70 von 90 Minuten“. Reicht die Zeit nicht, gibt es zwei Auswege: mehr Zeit nehmen oder Checks von Pflicht auf Kann setzen. Checks, zu denen es mit den gewählten Hilfsmitteln keine Aufgabe gibt, lassen sich nicht anheften, mit Begründung.
+- **Nicht vorkommende Checks** werden sichtbar genannt („Nicht dabei: …“). Ergibt die Auswahl weniger als den gewünschten Umfang, wird die Klausur kürzer; es kommt nichts Abgewähltes dazu.
+
+## Zwischenergebnisse und abgewählte Grundlagen
+
+Geändert 2026-12-30: Keine Teilaufgabe braucht das Ergebnis einer anderen, und keine verrät eines („Kontrollergebnis“, „Zeigen Sie, dass für die Gewinnfunktion … gilt“).
+
+- **Was mehrere Teilaufgaben brauchen, steht in der Einleitung**, z. B. die Gewinnfunktion.
+- **Das Aufstellen wird an einer eigenen Situation geprüft**, z. B. mit neuem Marktpreis oder für einen anderen Markt. Ist der Check abgewählt, entfällt nur diese Teilaufgabe.
+- **„Zeigen Sie, dass …“** nur, wenn die Aussage selbst interessant ist, z. B. dass sich ein Kapital bei einem bestimmten Zinssatz etwa alle 10 Jahre verdoppelt.
+- **Ersatzsatz:** Notlösung, wenn es anders nicht geht. Er tritt an die Stelle einer abgewählten Teilaufgabe und nennt ihr Ergebnis. Derzeit braucht ihn keine Aufgabe.
+- Vorwissen aus anderen Lernbereichen (Ableiten, pq-Formel) wird vorausgesetzt und braucht keinen Ersatzsatz.
+
+## Mit und ohne Hilfsmittel
+
+Dieselbe Aufgabe taugt selten für beides, weil sich Zahlen und Fragestellung ändern. Deshalb gibt es je Lernbereich eigene Aufgaben für beide Teile:
+
+| Wahl | Klausur |
+|---|---|
+| ohne | nur Teil-A-Aufgaben |
+| mit | nur Teil-B-Aufgaben |
+| beides | Teil A, dann Teil B; Richtwert 25 % der Punkte in Teil A |
+
+- **Hilfsmittel** (entschieden 2026-12-30): pragmatisch, ohne Festlegung auf ein Modell oder einen Funktionsumfang. Teil B ist alles, was von Hand unzumutbar ist: Nullstellen von Funktionen 3. Grades ohne Ausklammern, krumme Zahlen mit mehreren Nachkommastellen, fast die ganze Finanzmathematik, viele, aber nicht alle Aufgaben zur Binomialverteilung. Lösungen in Teil B nennen, wo möglich, auch einen Weg mit einfachem Taschenrechner.
+- **Der Anteil von 25 % ist fest**, keine eigene Einstellung. Weil ganze Aufgaben ausgewählt werden, trifft die Klausur ihn nur ungefähr; ein Prozentregler verspräche mehr, als er hält.
+- **Teil A darf beides enthalten:** Aufgaben, die keinen Rechner brauchen (ablesen, deuten, begründen), und Rechnungen, die man von Hand können soll (pq-Formel, Ableiten, einfache Gleichungssysteme). Lehrkräfte sehen das verschieden; die Plattform legt sich nicht fest und mischt. Zahlen in Teil A sind so gewählt, dass die Rechnung von Hand gut aufgeht.
+- **Teil B darf Teilaufgaben enthalten, die auch ohne Hilfsmittel lösbar sind**, etwa eine Grafik oder einen Wert deuten.
+
+Nicht jeder Check geht ohne Hilfsmittel. Fehlt für einen gewählten Check eine Aufgabe in der gewünschten Art, steht dort „nur mit Hilfsmitteln“ bzw. „nur ohne Hilfsmittel“. Das wird aus den vorhandenen Aufgaben abgeleitet, nicht gepflegt.
+
+Orientierung geben die Musterprüfungen (`_themen.json`, Teilaufgaben ohne Hilfsmittel von allen, Stand 2026-12-30):
+
+| Lernbereich | ohne | gesamt |
+|---|---|---|
+| Ganzrationale ökonomische Funktionen | 6 | 21 |
+| Ertragsgesetzliche Kostenfunktionen | 13 | 26 |
+| Produktlebenszyklus | 10 | 30 |
+| Mehrstufige Produktionsprozesse | 8 | 41 |
+| Binomialverteilung | 33 | 98 |
+| Hypothesentests | 3 | 21 |
+| Zinseszins-, Renten-, Tilgungsrechnung | 0 | 0 |
+
+Für die Finanzmathematik fehlt damit eine Stilvorlage. Sie kommt nach den anderen Lernbereichen.
+
+## Fassungen und Firmen
+
+- **Je Fassung eine Firma** für alle wirtschaftlichen Lernbereiche. So passt jede Kombination zusammen. Die Aufgaben behandeln verschiedene Produkte oder Entscheidungen dieser Firma.
+- Innermathematische Aufgaben bleiben ohne Szenario. Stochastik nutzt die Firma, wo es natürlich ist (Ausschuss, Umfrage), sonst einen eigenen Kontext.
+- **Mehrere Fassungen** sind das Ziel, die Zahl ist offen. Eine Klausur stammt immer ganz aus einer Fassung; „Andere Klausur“ wechselt sie.
+- **Die Firma muss tragen:** Rohstoffe, Zwischenprodukte und mehrere Endprodukte (Produktionsprozesse), Massenware und etwas Patentiertes (Polypol, Monopol), Neuheiten (Lebenszyklus), Qualitätskontrolle, Kredite.
+- **Neue Namen und Branchen.** Vergeben sind u. a. Velotec, VeloNord, Radwerk, Elbrad (Fahrräder), Klangwerk (Audio), Bohnenwerk (Kaffee), Solaris, Frischwerk, Sprudelhof, Pixelforge, FitTrack, SmartHome, CleanBot, Laufwerk, Möbelwerk. Vor der Wahl die Plattform durchsuchen und prüfen, dass keine bekannte echte Firma so heißt.
+- **Fassung 1** (entschieden 2026-12-30): Waldkante GmbH, Zelte, Schlafsäcke und weitere Ausrüstung, bewusst ohne Rucksäcke, weil die in Musterprüfungen vorkommen (Stoffe und Gestänge → Bauteile → Modelle).
+
+## Regeln für Aufgaben
+
+**Eigenständigkeit** (entschieden 2026-12-30): Die Aufgaben sind öffentlich und dürfen nicht wirken, als stammten sie aus einer Prüfung. Firma, Produkt, Szenario, Zahlen und Terme der Musterprüfungen werden nie übernommen, auch nicht abgewandelt. Standardfragen und allgemeine Anlässe (Werbekampagne) sind frei. Details und Prüfskript: `probeklausur/README.md`.
+
+Es gilt der Skill `systemprompt-klausur` (Anrede „Sie“, unabhängig lösbare Teilaufgaben, Umgang mit Musterprüfungen, Punkte, Format). Zusätzlich:
+
+- **Jede Teilaufgabe nennt ihre Checks.** Sie erscheint nur, wenn alle gewählt sind. Vernetzte Teilaufgaben machen die Klausur also runder, je vollständiger die Auswahl ist.
+- **Mischungen über Lernbereiche und Gebiete sind erlaubt und erwünscht**, ohne feste Quote. Sie bereiten auf schwierige Klausuren vor.
+- **Die Einleitung enthält nur, was jede Teilaufgabe braucht.** Alles Weitere steht bei der Teilaufgabe, damit nach dem Weglassen keine unbenutzten Angaben bleiben. Auch Diagramme zeigen nichts, was nur eine weglassbare Teilaufgabe erklärt.
+- **Keine Kontrollergebnisse, Rechenweg möglichst offen** (Rückmeldung 2026-12-30, Details: `probeklausur/README.md`).
+- **Keine Verweise auf andere Teilaufgaben** („aus b)“), weil sich die Buchstaben verschieben.
+- **Musterlösung** mit Rechenweg und Teilpunkten je Schritt, sonst ist keine Selbstkorrektur möglich.
+
+## Zusammenstellung
+
+Im Pilot erprobt: `waehle` in `probeklausur/bauen.py` bewertet alle Kombinationen ganzer Aufgaben nach Pflichtchecks, Abdeckung, Umfang, Anteil Teil A und Doppelungen und nimmt eine der besten. Umfang und Anteil werden nur ungefähr getroffen. Dafür braucht jeder Lernbereich neben den großen auch kleine Aufgaben für Teil A (4 bis 6 Punkte); gewählte Checks haben Vorrang vor der Punktzahl. Einzelne Teilaufgaben entfallen bisher nur wegen abgewählter Checks, nicht wegen der Länge. Über mehrere Lernbereiche braucht die vollständige Suche ein sparsameres Verfahren.
+
+Ursprünglicher Vorschlag für den Ablauf:
+
+1. Teilaufgaben der Fassung nach Hilfsmitteln und gewählten Checks filtern.
+2. Aufgaben für die Pflichtchecks nehmen.
+3. Mit weiteren Aufgaben auffüllen, bis der Umfang erreicht ist: bevorzugt noch nicht vorkommende Checks, gestreut über die Lernbereiche. Passt eine vernetzte Aufgabe, ersetzt sie die einfachen zu denselben Checks.
+4. Ist die Klausur zu lang, entfallen zuerst ganze Aufgaben, dann einzelne Teilaufgaben; Pflichtchecks bleiben.
+5. Teil A vor Teil B, darin nach steigendem Aufwand. Aufgaben und Teilaufgaben neu nummerieren.
+
+**Derselbe Link ergibt dieselbe Klausur**, damit eine Klasse dasselbe Blatt bearbeitet. Der Link enthält Stoff (Format von `spielhalle/stoff.js`), Pflichtchecks, Umfang, Hilfsmittel, Fassung und eine Nummer für die Mischung.
+
+## Ablauf für Lernende
+
+1. Einstieg aus Meine Checks oder der Übersicht, Auswahl steht schon. Umfang und Hilfsmittel wählen, bei Bedarf Checks anheften.
+2. Klausur ansehen, drucken, auf Papier bearbeiten. Rechner und Notizen bleiben nutzbar.
+3. Musterlösung öffnen, je Teilaufgabe Punkte eintragen.
+4. Abschluss mit Punkten und Arbeitsliste je Check.
+
+Alles ohne Konto. Die Selbstkorrektur ist ein Format-Ereignis und fließt in keine Quote ein.
+
+## Ablage
+
+Die Aufgaben liegen in `probeklausur/aufgaben/<fassung>/` als YAML; Druck bisher als PDF über die Vorlage der Klausuren.
+
+- Öffentliches Repo, je Aufgabe eine Datei, je Fassung ein Ordner (nicht je Lernbereich, weil Aufgaben Lernbereiche mischen dürfen).
+- Je Aufgabe: Kennung, Fassung, Teil (A/B), Einleitung, Abbildungen. Je Teilaufgabe: `checks`, Punkte, Text, optional Ersatzsatz, Lösung mit Teilpunkten.
+- Checks über `check_id`, nicht über die Nummer.
+- Vorschlag für die Oberfläche: Druck über Druck-CSS wie beim Arbeitsblatt (`docs/arbeitsblatt.md`).
+
+## Prüfung
+
+Jede Aufgabe muss in jeder zulässigen Kürzung funktionieren. Deshalb:
+
+- **Automatisch über alle Kürzungen einer Aufgabe:** kein Verweis auf Fehlendes, Ersatzsatz vorhanden, wo ein Ergebnis gebraucht wird, Punktsummen richtig, `check_id`s gültig.
+- **Rechnungen** per Python.
+
+### Unabhängige Prüfung
+
+Bei jeder neuen Aufgabe, ohne Rückfrage, nach dem Vorbild des Arbeitsblatts (Skill `arbeitsblatt-erstellen`, Abschnitt 5):
+
+1. **Erstellungs-KI** schreibt die Aufgaben so gut sie kann, rechnet nach und setzt die Klausur als Dokument.
+2. **Prüfungs-KI**, eine frische Instanz ohne Erstellungskontext, sieht nur das gedruckte Dokument. Sie löst die Klausur zuerst selbst ohne Lösungsblatt und vergleicht dann. Sie beurteilt:
+   - **Klausur als Ganzes:** rund, abwechslungsreich, steigender Anspruch, glaubwürdige Firma? Wird jede Angabe gebraucht, fehlt keine?
+   - **Teilaufgaben:** eindeutig, für sich lösbar, verrät keine die Lösung einer anderen?
+   - **Fachlich:** Rechnungen, Einheiten, Rundung, Teilpunkte der Musterlösung.
+   - **Umfang:** Passen Punkte zum Aufwand und die Aufgaben in die Zeit? Geht Teil A wirklich ohne Rechner?
+3. **Erstellungs-KI** bewertet jeden Befund selbst, übernimmt nichts blind, überarbeitet und nennt verworfene Befunde mit Grund. Befunde zum Ganzen wiegen schwerer als Einzelstellen.
+4. Nach größeren Änderungen prüft eine **neue** Instanz noch einmal.
+
+Geprüft werden die vollständige Klausur und typische Kürzungen: ohne schwere Checks, ohne Einstiegscheck, nur ein Check, zwei Lernbereiche. Die Prüfungs-KI erfährt nicht, dass gekürzt wurde; sonst sucht sie nach Lücken, statt sie zu bemerken.
+
+## Schritte
+
+1. **Pilot:** ganzrationale ökonomische Funktionen (6 Checks), eine Fassung, Teil A und B. Nur die Aufgaben und die gekürzten Klausuren als Dokument, ohne Oberfläche. Erstellt und unabhängig geprüft 2026-12-30, Abnahme durch den Fachautor steht aus.
+2. **Weitere Lernbereiche:** quadratische Funktionen (12 Checks, innermathematisch ohne Firma, eigene Kontexte bei Anwendungen) erstellt und unabhängig geprüft 2026-12-30, Abnahme steht aus. Die Mischung mit Schritt 1 ist erprobt: Der Firmentext steht dann erst bei der ersten Aufgabe, die ihn braucht. Danach ertragsgesetzliche Kostenfunktionen und Produktlebenszyklus für die gemeinsame Firma.
+3. **Oberfläche:** Auswahl, Zusammenstellung, Druck, Selbstkorrektur, Abschluss. Prototyp für Auswahl, Prüfung der Pflichtzeit, Aufbau der Klausur und Blatt mit Lösungen liegt in `probeklausur/index.html` (2026-12-30), Rückmeldung des Fachautors steht aus. Noch nicht darin: Link zum Teilen, Punkte eintragen, Abschluss.
+4. **Übrige Lernbereiche**, danach weitere Fassungen. Dafür einen eigenen Skill aus den Erfahrungen des Pilots ableiten.
+
+## Offene Fragen
+
+1. Voreinstellung des Umfangs: fest (90 Minuten) oder nach Zahl der gewählten Checks.
+2. Zahl der Fassungen.
+3. Was ein alter Link zeigt, wenn Aufgaben dazugekommen sind oder geändert wurden.
+4. Ob es zusätzlich fertige Klausuren zu häufigen Auswahlen gibt oder die Zusammenstellung dafür gut genug ist.
+5. Kopf und Punktefelder des Dokuments: vorerst wie bei den Klausuren der Lehrkraft, später eventuell anders.

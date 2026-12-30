@@ -1,0 +1,27 @@
+id: waldkante-a5-funktionsterme
+kurz: Campinglaterne
+teil: A
+anspruch: 1
+einleitung: |
+  Die Campinglaterne „Glimmer“ wird zu einem festen Marktpreis verkauft (Angebotspolypol). Für 5 ME nimmt die Waldkante GmbH 120 GE ein. Die Kosten werden beschrieben durch
+  $$K(x)=x^3-6x^2+15x+20.$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
+    punkte: 3
+    text: |
+      Stellen Sie die Erlösfunktion $E$ und die Gewinnfunktion $G$ auf.
+    loesung: |
+      Marktpreis: $120:5=24$ GE/ME, also $E(x)=24x$ (1 P)
+
+      $$
+      \begin{align*}
+      G(x)&=E(x)-K(x)=24x-(x^3-6x^2+15x+20)&&\text{(1 P)}\\
+      &=-x^3+6x^2+9x-20&&\text{(1 P)}
+      \end{align*}
+      $$
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
+    punkte: 1
+    text: |
+      Geben Sie an, welche Bedeutung die Zahl 20 im Term von $K$ für die Waldkante GmbH hat.
+    loesung: |
+      Es sind die Fixkosten: 20 GE fallen auch dann an, wenn keine Laterne hergestellt wird. (1 P)

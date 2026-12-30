@@ -1,0 +1,74 @@
+id: waldkante-b2-monopol-entscheidungen
+kurz: Familienzelt
+teil: B
+anspruch: 4
+einleitung: |
+  Das Familienzelt „Dämmerung“ hat ein Dach, das sich auf Knopfdruck verdunkelt. Die Waldkante GmbH hält das Patent darauf und hat deshalb keine Konkurrenz (Angebotsmonopol). Die Kosten werden beschrieben durch
+  $$K(x)=0{,}08x^3-1{,}5x^2+20x+150.$$
+  Für die Preis-Absatz-Funktion gilt $p(x)=-4x+130$ und für die Gewinnfunktion
+  $$G(x)=-0{,}08x^3-2{,}5x^2+110x-150.$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 4
+    text: |
+      Die Vertriebsleitung möchte das Familienzelt für 90 GE/ME anbieten. Untersuchen Sie mithilfe des Grenzgewinns, ob ein etwas niedrigerer Preis zu mehr Gewinn führen würde.
+    loesung: |
+      $-4x+130=90$ ergibt $x=10$: Bei 90 GE/ME werden 10 ME verkauft. (1 P)
+
+      $G'(x)=-0{,}24x^2-5x+110$ (1 P)
+
+      $G'(10)=36>0$: Bei 10 ME wächst der Gewinn noch, und zwar mit etwa 36 GE je zusätzlicher ME. (1 P)
+
+      Mehr Mengeneinheiten lassen sich nur zu einem niedrigeren Preis verkaufen. Ein etwas niedrigerer Preis führt also zu mehr Gewinn. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 3
+    text: |
+      Die Geschäftsführung nimmt das Familienzelt nur ins Sortiment auf, wenn es mindestens 500 GE Gewinn einbringt. Bestimmen Sie, bei welchen Mengen das gelingt.
+    loesung: |
+      Ansatz: $G(x)=500$ (1 P)
+
+      Der Rechner liefert $x_1\approx7{,}49$ und $x_2\approx18{,}84$ (sowie eine negative Lösung, die entfällt). (1 P)
+
+      Dazwischen liegt $G$ über 500, z. B. $G(11)=651{,}02$. Bei Mengen von etwa 7,49 ME bis etwa 18,84 ME beträgt der Gewinn mindestens 500 GE. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 3
+    text: |
+      Zum Verkaufsstart können höchstens 8 ME hergestellt werden, mit einer weiteren Maschine wären es 11 ME. Bestimmen Sie, wie viel die Maschine höchstens kosten darf, damit der zusätzliche Gewinn einer Periode ihre Kosten deckt. Gehen Sie davon aus, dass jeweils die volle Menge verkauft wird.
+    loesung: |
+      $G(8)=529{,}04$ und $G(11)=651{,}02$ (1 P)
+
+      $651{,}02-529{,}04=121{,}98$ (1 P)
+
+      Der Gewinn wächst um 121,98 GE, mehr darf die Maschine nicht kosten. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 6
+    text: |
+      In einigen Jahren läuft das Patent aus. Dann rechnet die Waldkante GmbH mit vielen Anbietern und einem Marktpreis von 52 GE/ME; die Kosten bleiben gleich. Der größte Gewinn wird dann mit 19,38 ME erzielt. Vergleichen Sie diese Situation mit dem Gewinnmaximum während des Patentschutzes. Gehen Sie auf Menge, Preis und Gewinn ein.
+    loesung: |
+      Ohne Patent: $G_P(x)=52x-K(x)=-0{,}08x^3+1{,}5x^2+32x-150$ (1 P)
+
+      $G_P(19{,}38)\approx451{,}23$ (1 P)
+
+      Mit Patent: $G'(x)=-0{,}24x^2-5x+110=0$ ergibt $x\approx13{,}39$; die negative Lösung entfällt. Wegen $G^{\prime\prime}(13{,}39)=-0{,}48\cdot13{,}39-5\approx-11{,}43<0$ liegt ein Maximum vor. (1 P)
+
+      $p(13{,}39)\approx76{,}44$ (mit ungerundeter Menge 76,43) und $G(13{,}39)\approx682{,}61$ (1 P)
+
+      Ohne Patent werden rund 6 ME mehr verkauft, der Preis ist aber um etwa 24 GE/ME niedriger. (1 P)
+
+      Der maximale Gewinn sinkt um etwa 231 GE, also um rund ein Drittel: Die größere Menge gleicht den niedrigeren Preis nicht aus. (1 P)
+
+      Auch richtig: Das Gewinnmaximum mit Patent wird am Graphen von $G$ mit dem Rechner bestimmt (dafür ebenfalls ein Punkt).
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
+    punkte: 5
+    text: |
+      Die Waldkante GmbH überlegt, das Familienzelt stattdessen nur im Ausland zu verkaufen. Dort würden bei einem Preis von 95 GE/ME genau 10 ME verkauft, bei 80 GE/ME wären es 15 ME. Der Zusammenhang zwischen Menge und Preis ist linear. Für den Transport kommen Kosten von 5 GE je ME hinzu. Stellen Sie die Preis-Absatz-Funktion $p_A$ und die Gewinnfunktion $G_A$ für den Verkauf im Ausland auf.
+    loesung: |
+      Steigung: $m=\frac{80-95}{15-10}=-3$ (1 P)
+
+      $95=-3\cdot10+b$ ergibt $b=125$, also $p_A(x)=-3x+125$. (1 P)
+
+      $E_A(x)=p_A(x)\cdot x=-3x^2+125x$ (1 P)
+
+      $K_A(x)=K(x)+5x=0{,}08x^3-1{,}5x^2+25x+150$ (1 P)
+
+      $G_A(x)=E_A(x)-K_A(x)=-0{,}08x^3-1{,}5x^2+100x-150$ (1 P)

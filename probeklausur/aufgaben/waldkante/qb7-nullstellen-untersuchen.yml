@@ -1,0 +1,40 @@
+id: waldkante-qb7-nullstellen-untersuchen
+kurz: Nullstellen untersuchen
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=1{,}2(x-3{,}5)^2-10{,}8$.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__06]
+    punkte: 3
+    text: |
+      Berechnen Sie die Nullstellen von $f$.
+    loesung: |
+      $1{,}2(x-3{,}5)^2=10{,}8$, also $(x-3{,}5)^2=9$ (1 P)
+
+      $x-3{,}5=3$ oder $x-3{,}5=-3$ (1 P)
+
+      $x_1=6{,}5$, $x_2=0{,}5$ (1 P)
+
+      Auch richtig, aber länger: ausmultiplizieren und die pq-Formel anwenden (gleiche Punkte).
+  - checks: [analysis__quadratische-funktionen__07]
+    punkte: 3
+    text: |
+      Der Punkt $P(u\mid19{,}2)$ liegt auf dem Graphen von $f$. Bestimmen Sie alle möglichen Werte von $u$.
+    loesung: |
+      $1{,}2(u-3{,}5)^2-10{,}8=19{,}2$ (1 P)
+
+      $(u-3{,}5)^2=25$ (1 P)
+
+      $u_1=8{,}5$, $u_2=-1{,}5$ (1 P)
+  - checks: [analysis__quadratische-funktionen__06]
+    punkte: 3
+    text: |
+      Für eine Zahl $t>0$ ist $g(x)=0{,}5x^2-tx$. Bestimmen Sie $t$ so, dass die Nullstellen von $g$ den Abstand $7$ haben.
+    loesung: |
+      $x(0{,}5x-t)=0$ (1 P)
+
+      $x_1=0$, $x_2=2t$ (1 P)
+
+      $2t=7$, also $t=3{,}5$ (1 P)
