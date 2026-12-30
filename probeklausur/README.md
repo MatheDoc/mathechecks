@@ -2,7 +2,7 @@
 
 Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidungen: `docs/plattform/lernformate/probeklausur.md`.
 
-Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks) und den quadratischen Funktionen (12 Checks, Dateien `q…`), Fassung `waldkante`. Dazu ein Prototyp der Oberfläche (`index.html`, im Browser direkt öffnen), noch nicht Teil der Website, und die Klausuren als PDF zum Lesen.
+Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks) , den quadratischen Funktionen (12 Checks, Dateien `q…`) und den Hypothesentests (3 Checks, Dateien `h…`), Fassung `waldkante`. Dazu ein Prototyp der Oberfläche (`index.html`, im Browser direkt öffnen), noch nicht Teil der Website, und die Klausuren als PDF zum Lesen.
 
 | Pfad | Inhalt |
 |---|---|
@@ -25,7 +25,7 @@ Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks) und den 
 |---|---|
 | `teil` | `A` ohne, `B` mit Hilfsmitteln |
 | `anspruch` | Reihenfolge innerhalb des Teils, 1 = leicht |
-| `firma` | `false` bei Aufgaben ohne die Firma der Fassung (innermathematisch oder eigener Kontext); sonst weglassen |
+| `firma` | `false` bei Aufgaben ohne die Firma der Fassung (innermathematisch oder eigener Kontext), `kurz` bei Aufgaben mit Firma, aber ohne ME und GE (Stochastik); sonst weglassen |
 | `kurz` | Kurztitel für die Übersicht in der Oberfläche |
 | `einleitung` | nur, was jede Teilaufgabe braucht |
 | `teilaufgaben` → `checks` | Teilaufgabe erscheint nur, wenn alle gewählt sind |
@@ -63,3 +63,5 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Rechenweg offen lassen** (Fachautor): Den passenden Weg zu wählen, gehört zur Leistung. Eine Methode nur vorgeben, wenn sie selbst geprüft wird oder sonst das Verständnis umgangen würde (Tabelle fortsetzen ohne Gleichung).
 - Mehrere Formeln in einer Zeile mit `\qquad` trennen (bricht im Browser um), lange untereinander setzen.
 - Das Gewinnmaximum nicht in jeder Aufgabe gleich berechnen lassen.
+- **Hypothesentests:** Den Fehler 1. Art „bei unverändertem Anteil“ berechnen lassen, sonst ist er nicht eindeutig. „Wenn nur geraten wird, höchstens 5 %“ statt „die Wahrscheinlichkeit, dass geraten wird“. Stichprobenergebnis („In der Stichprobe sind …“) und wahren Anteil („Tatsächlich beträgt …“) sprachlich trennen.
+- Schlägt eine Teilaufgabe eine andere Regel oder Zahl vor, muss die nächste sagen, was bei ihr gilt.

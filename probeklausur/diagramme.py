@@ -46,3 +46,7 @@ funktionsgraph(OUT / "qb4-motocross.png",
 funktionsgraph(OUT / "qb6-parabeln-im-diagramm.png",
                [Kurve(lambda x: -0.5 * (x + 3) * (x - 2), "$p$"), Kurve(lambda x: 0.75 * (x - 1) ** 2 - 2, "$q$")],
                xlim=(-6, 6), ylim=(-4, 5), groesse=(9.33, 7), **XY)
+
+# Hypothesentests
+from diagramme import histogramm_binomial  # noqa: E402
+histogramm_binomial(OUT / "ha4-wasser-verkostung.png", 8, 0.5, yhaupt=0.05, yneben=0.01, ymax=0.3, groesse=(8, 5.5))

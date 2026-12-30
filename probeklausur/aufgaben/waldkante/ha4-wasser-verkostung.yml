@@ -1,0 +1,30 @@
+id: waldkante-ha4-wasser-verkostung
+kurz: Wasser-Verkostung
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Ben behauptet, dass er Leitungswasser und Mineralwasser am Geschmack unterscheiden kann. In einem Versuch bekommt er achtmal ein Glas und soll jeweils angeben, welches Wasser darin ist. Vor jedem Glas entscheidet ein Münzwurf, welches Wasser eingeschenkt wird. $X$ ist die Anzahl der richtigen Antworten. Wenn Ben nur rät, ist $X$ binomialverteilt mit $n=8$ und $p=0{,}5$. Das Histogramm zeigt diese Verteilung.
+
+  ![Histogramm der Binomialverteilung mit $n=8$ und $p=0{,}5$](ha4-wasser-verkostung.png){width=60%}
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 4
+    text: |
+      Wenn Ben nur rät, soll seine Behauptung höchstens mit einer Wahrscheinlichkeit von 5 % anerkannt werden. Ermitteln Sie mithilfe des Histogramms, wie viele richtige Antworten Ben dafür mindestens braucht.
+    loesung: |
+      Gesucht ist das kleinste $k$ mit $P(X\geq k)\leq0{,}05$ (rechtsseitiger Test mit $H_0\colon p\leq0{,}5$). (1 P)
+
+      Ablesen: $P(X=8)\approx0{,}00$, $P(X=7)\approx0{,}03$ und $P(X=6)\approx0{,}11$ (1 P)
+
+      $P(X\geq7)\approx0{,}03\leq0{,}05$, aber $P(X\geq6)\approx0{,}14>0{,}05$ (1 P)
+
+      Ben braucht mindestens 7 richtige Antworten. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 2
+    text: |
+      Angenommen, Ben beantwortet alle acht Gläser richtig. Erläutern Sie, warum damit trotzdem nicht bewiesen ist, dass er den Unterschied schmeckt.
+    loesung: |
+      Auch durch Raten sind acht richtige Antworten möglich, die Wahrscheinlichkeit dafür ist nur sehr klein, nicht null. (1 P)
+
+      Es kann also ein Fehler 1. Art vorliegen: Die Behauptung wird anerkannt, obwohl Ben nur rät. Das Ergebnis spricht stark für Ben, beweist es aber nicht. (1 P)

@@ -1,0 +1,44 @@
+id: waldkante-hb4-mensa
+kurz: Mensa
+teil: B
+anspruch: 4
+firma: false
+einleitung: |
+  In einer Schulmensa waren bisher 35 % der verkauften Essen vegetarisch. Die Schülervertretung vermutet, dass dieser Anteil gestiegen ist. Der Betreiber der Mensa glaubt dagegen, dass er gesunken ist. Beide wollen ihre Vermutung mit einem Hypothesentest belegen. Die Anzahl der vegetarischen Essen in einer Zufallsstichprobe wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 5
+    text: |
+      Die Schülervertretung will 250 zufällig ausgewählte Essen auswerten. Leiten Sie für ihren Test eine Entscheidungsregel auf einem Signifikanzniveau von 5 % her.
+    loesung: |
+      $H_0\colon p\leq0{,}35$ und $H_1\colon p>0{,}35$, der Test ist rechtsseitig. (1 P)
+
+      Gesucht ist das kleinste $k$ mit $P(X\geq k)\leq0{,}05$ für $n=250$ und $p=0{,}35$. (1 P)
+
+      $P(X\geq100)\approx0{,}0568>0{,}05$ (1 P)
+
+      $P(X\geq101)\approx0{,}0434\leq0{,}05$ (1 P)
+
+      Sind mindestens 101 der 250 Essen vegetarisch, geht die Schülervertretung von einem gestiegenen Anteil aus, sonst nicht. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 3
+    text: |
+      Aus Zeitgründen werden nur 120 Essen ausgewertet. Die Schülervertretung hat vorher festgelegt, dass sie ab 52 vegetarischen Essen von einem gestiegenen Anteil ausgeht. In der Stichprobe sind 48 Essen vegetarisch. Ein Schüler sagt: „48 von 120 sind 40 %, also mehr als 35 %. Damit ist der Anteil gestiegen.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $48<52$: Die Nullhypothese wird beibehalten, ein gestiegener Anteil ist mit diesem Test nicht belegt. (1 P)
+
+      Bei einem Anteil von 35 % sind im Mittel $120\cdot0{,}35=42$ vegetarische Essen zu erwarten. Die Abweichung um 6 kann zufällig sein. (1 P)
+
+      Die Aussage gilt nur für die Stichprobe, nicht sicher für alle Essen. Widerlegt ist ein Anstieg damit aber auch nicht. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 4
+    text: |
+      Beide Seiten testen auf einem Signifikanzniveau von 5 %. Sie werten gemeinsam 120 neue Essen aus: Ab 52 vegetarischen Essen sieht sich die Schülervertretung bestätigt, bei höchstens 33 der Betreiber. Der Anteil ist aber unverändert 35 %. Berechnen Sie die Wahrscheinlichkeit, dass sich trotzdem eine der beiden Seiten bestätigt sieht. Erklären Sie, warum sie über 5 % liegen kann.
+    loesung: |
+      $P(X\geq52)\approx0{,}0359$ mit $n=120$ und $p=0{,}35$ (1 P)
+
+      $P(X\leq33)\approx0{,}0499$ (1 P)
+
+      Beides kann nicht zugleich eintreten: $0{,}0359+0{,}0499=0{,}0858$ (ungerundet $0{,}0859$), also etwa 8,6 % (1 P)
+
+      Das Signifikanzniveau begrenzt den Fehler 1. Art nur für jeden Test einzeln. Bei zwei Tests gibt es zwei Möglichkeiten für einen Irrtum. (1 P)

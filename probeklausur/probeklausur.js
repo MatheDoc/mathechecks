@@ -100,14 +100,15 @@
 
   function zeichneBlatt() {
     const titel = D.lernbereiche.filter(lb => lb.checks.some(c => klausur.dabei.has(c.id))).map(lb => esc(lb.titel)).join(' und ');
-    const ersteFirma = klausur.aufgaben.find(a => a.firma !== false), nurFirma = klausur.aufgaben.every(a => a.firma !== false);
-    const firma = nurFirma ? D.firma : D.firma.replace('In allen Aufgaben', 'In den Aufgaben dazu');
+    // firma: fehlt = ökonomische Aufgabe (Firma und Einheiten), 'kurz' = nur Firma, false = ohne; wie firmentexte in bauen.py
+    const oek = a => a.firma === undefined, ersteFirma = klausur.aufgaben.find(a => a.firma !== false), ersteOek = klausur.aufgaben.find(oek);
+    const einheiten = klausur.aufgaben.every(oek) ? D.einheiten : D.einheiten.replace('In allen Aufgaben', 'In den Aufgaben zu Erlös, Kosten und Gewinn');
     let nr = 0, vorher = '';
     $('blatt').innerHTML = `<header class="blatt__kopf"><h1>Probeklausur Mathematik</h1><p>${titel}. Bearbeitungszeit: ${klausur.minuten} Minuten, ${klausur.punkte} Punkte</p><div class="blatt__name"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp; &nbsp; &nbsp; / ${klausur.punkte}</span></div></header>` +
       klausur.aufgaben.map(a => {
         const kopf = a.teil !== vorher ? `<h2>Teil ${a.teil} (${a.teil === 'A' ? 'ohne Hilfsmittel' : 'mit Hilfsmitteln'})</h2>` : '';
         vorher = a.teil; let b = 0;
-        return `<section>${kopf}<h3>Aufgabe ${++nr} (${a.punkte} Punkte)</h3>${a === ersteFirma ? text(firma) : ''}${text(a.einleitung)}` +
+        return `<section>${kopf}<h3>Aufgabe ${++nr} (${a.punkte} Punkte)</h3>${a === ersteFirma || a === ersteOek ? text([a === ersteFirma && D.firma, a === ersteOek && einheiten].filter(Boolean).join(' ')) : ''}${text(a.einleitung)}` +
           a.teilaufgaben.map(t => t.drin
             ? `<div class="ta"><span>${'abcdefgh'[b++]})</span><div>${text(t.text)}</div><span class="ta__p">/ ${t.punkte}</span>${loesungen ? `<div class="loesung">${text(t.loesung, true)}</div>` : ''}</div>`
             : t.ersatz ? text(t.ersatz) : '').join('') + '</section>';

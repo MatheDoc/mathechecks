@@ -19,10 +19,11 @@ from aufgaben.core.typografie import schuetze_leerzeichen  # noqa: E402
 
 LB = "analysis__ganzrationale-oekonomische-funktionen__"
 FIRMA = {
-    "waldkante": "Die **Waldkante GmbH** stellt Zelte, Schlafsäcke und weitere Ausrüstung für Touren her. In allen "
-    "Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. Mit $x$ wird die hergestellte und verkaufte Menge "
-    "in ME bezeichnet. Preise werden in GE/ME angegeben, Erlöse, Kosten und Gewinne in GE.",
+    "waldkante": "Die **Waldkante GmbH** stellt Zelte, Schlafsäcke und weitere Ausrüstung für Touren her.",
 }
+# Nur für die ökonomischen Aufgaben, Stochastik mit Firma (firma: kurz) braucht sie nicht
+EINHEITEN = ("In allen Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. Mit $x$ wird die hergestellte und verkaufte "
+             "Menge in ME bezeichnet. Preise werden in GE/ME angegeben, Erlöse, Kosten und Gewinne in GE.")
 PUNKTE_JE_MINUTE = 50 / 90
 ANTEIL_A = 0.25
 
@@ -33,7 +34,7 @@ def lade(fassung):
         a = yaml.safe_load(pfad.read_text(encoding="utf-8"))
         a["ordner"] = pfad.parent
         aufgaben.append(a)
-    return sorted(aufgaben, key=lambda a: (a["teil"], a.get("firma", True), a["anspruch"]))
+    return sorted(aufgaben, key=lambda a: (a["teil"], a.get("firma", True) is True, a["anspruch"]))
 
 
 def kuerze(aufgabe, gewaehlt):
@@ -108,6 +109,18 @@ def eingerueckt(text):
     return re.sub(r"\n(?=[^\n])", "\n    ", text)
 
 
+def firmentexte(auswahl, fassung):
+    """Wo die Firma und die Einheiten stehen: "" = vor der ersten Aufgabe, sonst Kennung der ersten Aufgabe, die sie braucht."""
+    art = [(a["id"], a.get("firma", True)) for a in auswahl]
+    if all(f is True for _, f in art):
+        return {"": FIRMA[fassung] + " " + EINHEITEN}
+    texte = {}
+    for marke, text in ((bool, FIRMA[fassung]), (lambda f: f is True, EINHEITEN.replace("In allen Aufgaben", "In den Aufgaben zu Erlös, Kosten und Gewinn"))):
+        if ort := next((i for i, f in art if marke(f)), None):
+            texte[ort] = f"{texte[ort]} {text}" if ort in texte else text
+    return texte
+
+
 def setze(auswahl, fassung, titel, zeit):
     """klausur.md im Format von klausuren/templates/template.md."""
     kopf = f"---\nfach: Probeklausur Mathematik\nklasse: ……\ndatum: ……\nthema: {titel}\nbearbeitungszeit: {zeit}\n---\n\n\\hypersetup{{hidelinks}}\n"
@@ -115,9 +128,7 @@ def setze(auswahl, fassung, titel, zeit):
     beide = len({a["teil"] for a in auswahl}) == 2
     namen = (("A", "Teil A (ohne Hilfsmittel)"), ("B", "Teil B (mit Hilfsmitteln)")) if beide else (
         ("A", "Aufgaben (ohne Hilfsmittel)"), ("B", "Aufgaben (mit Hilfsmitteln)"))
-    alle_firma = all(a.get("firma", True) for a in auswahl)
-    # Gemischte Klausur: Firmentext erst bei der ersten Aufgabe, die ihn braucht
-    erste_firma = None if alle_firma else next((a["id"] for a in auswahl if a.get("firma", True)), None)
+    vorspann = firmentexte(auswahl, fassung)
     for teil, name in namen:
         gruppe = [a for a in auswahl if a["teil"] == teil]
         if not gruppe:
@@ -126,8 +137,8 @@ def setze(auswahl, fassung, titel, zeit):
             auf.append("\\newpage\n")
         auf.append(f"# {name}\n")
         if not nr:
-            if alle_firma:
-                auf.append(FIRMA[fassung] + "\n")
+            if "" in vorspann:
+                auf.append(vorspann[""] + "\n")
         if beide:
             loes.append(f"## {name}\n")
         for i, a in enumerate(gruppe):
@@ -135,8 +146,8 @@ def setze(auswahl, fassung, titel, zeit):
             if i:
                 auf.append("\\newpage\n")
             auf.append(f"## Aufgabe {nr}\n")
-            if a["id"] == erste_firma:
-                auf.append(FIRMA[fassung].replace("In allen Aufgaben", "In den Aufgaben dazu") + "\n")
+            if a["id"] in vorspann:
+                auf.append(vorspann[a["id"]] + "\n")
             auf.append(a["einleitung"].strip() + "\n")
             loes.append(f"### Aufgabe {nr}\n")
             buchstabe = iter("abcdefgh")
@@ -197,12 +208,17 @@ def c(*nummern):
     return {f"{LB}{n:02d}" for n in nummern}
 
 
+def h(*nummern):
+    return {f"stochastik__hypothesentests__{n:02d}" for n in nummern}
+
+
 def q(*nummern):
     return {f"analysis__quadratische-funktionen__{n:02d}" for n in nummern}
 
 
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
-         "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen"}
+         "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
+         "__hypothesentests__": "Hypothesentests"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -214,6 +230,11 @@ PILOT = {
     "7-quadratisch-ohne-anwendungen": dict(gewaehlt=q(*range(1, 11)), minuten=90),
     "8-quadratisch-nullstellen-schnittpunkte": dict(gewaehlt=q(5, 6, 8), minuten=45),
     "9-gemischt": dict(gewaehlt=q(9, 11, 12) | c(4, 5), minuten=90),
+    "10-hypothesentests-alle-aufgaben": dict(gewaehlt=h(1, 2, 3)),
+    "11-hypothesentests-alles": dict(gewaehlt=h(1, 2, 3), minuten=90),
+    "12-hypothesentests-ohne-parameter": dict(gewaehlt=h(1, 2), minuten=45),
+    "13-hypothesentests-ohne-hilfsmittel": dict(gewaehlt=h(1, 2, 3), minuten=45, hilfsmittel="ohne"),
+    "14-gewinnanalyse-und-hypothesentests": dict(gewaehlt=c(5) | h(1, 2), minuten=90),
 }
 
 
@@ -229,7 +250,7 @@ def schreibe_daten(aufgaben):
             lb["checks"].append({"id": x["check_id"], "nr": x["Nummer"], "kurz": x["Schlagwort"], "kann": x["Ich kann"]})
     for lb in lernbereiche.values():
         lb["checks"].sort(key=lambda x: x["nr"])
-    daten = {"punkteJeMinute": PUNKTE_JE_MINUTE, "anteilA": ANTEIL_A, "firma": FIRMA["waldkante"],
+    daten = {"punkteJeMinute": PUNKTE_JE_MINUTE, "anteilA": ANTEIL_A, "firma": FIRMA["waldkante"], "einheiten": EINHEITEN,
              "bilder": "aufgaben/waldkante/", "lernbereiche": list(lernbereiche.values()),
              "aufgaben": [{k: v for k, v in a.items() if k != "ordner"} for a in aufgaben]}
     (HIER / "daten.js").write_text("window.PROBEKLAUSUR = " + json.dumps(daten, ensure_ascii=False, indent=1) + ";\n",

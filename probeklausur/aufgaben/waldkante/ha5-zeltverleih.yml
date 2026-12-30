@@ -1,0 +1,41 @@
+id: waldkante-ha5-zeltverleih
+kurz: Zeltverleih
+teil: A
+anspruch: 4
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH überlegt, Zelte auch zu verleihen. Der Verleih lohnt sich nur, wenn mehr als 15 % der Kundinnen und Kunden Interesse haben. Der Aufbau ist teuer. Deshalb soll das Unternehmen den Verleih möglichst nicht einführen, wenn das Interesse dafür nicht ausreicht. Vor der Entscheidung wird eine Zufallsstichprobe befragt und ein Hypothesentest durchgeführt.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 3
+    text: |
+      Begründen Sie, welche Nullhypothese die Waldkante GmbH wählen sollte.
+    loesung: |
+      Mit dem Signifikanzniveau wird nur die Wahrscheinlichkeit für den Fehler 1. Art begrenzt, also dafür, $H_0$ zu Unrecht zu verwerfen. (1 P)
+
+      Vermieden werden soll vor allem, den Verleih einzuführen, obwohl höchstens 15 % Interesse haben. Das muss also der Fehler 1. Art sein. (1 P)
+
+      Deshalb $H_0\colon p\leq0{,}15$ (und $H_1\colon p>0{,}15$): Der Verleih wird nur eingeführt, wenn das Ergebnis deutlich dafür spricht. (1 P)
+  - checks: [stochastik__hypothesentests__03]
+    punkte: 4
+    text: |
+      Die Tabelle zeigt für verschiedene Stichprobenumfänge $n$, ab wie vielen Interessierten der Verleih eingeführt würde. Dazu ist angegeben, mit welcher Wahrscheinlichkeit er eingeführt wird, obwohl nur 15 % Interesse haben, und mit welcher Wahrscheinlichkeit er nicht eingeführt wird, obwohl 25 % Interesse haben.
+
+      $$
+      \begin{array}{l|cccc}
+      n&50&100&150&200\\ \hline
+      \text{Einführung ab}&13&22&31&39\\
+      \text{Einführung trotz }p=0{,}15&3{,}0\,\%&3{,}9\,\%&3{,}8\,\%&5{,}0\,\%\\
+      \text{keine Einführung trotz }p=0{,}25&51{,}1\,\%&21{,}1\,\%&9{,}1\,\%&2{,}8\,\%
+      \end{array}
+      $$
+
+      Jede Befragung kostet Geld. Bestimmen Sie den kleinsten Stichprobenumfang aus der Tabelle, bei dem beide Wahrscheinlichkeiten höchstens 10 % betragen. Deuten Sie außerdem den Wert 51,1 % im Sachzusammenhang.
+    loesung: |
+      Die Wahrscheinlichkeit für eine Einführung trotz zu geringen Interesses liegt überall unter 10 %. Entscheidend ist also die letzte Zeile. (1 P)
+
+      Dort liegt der Wert erst ab $n=150$ unter 10 %. Es sollten 150 Personen befragt werden. (1 P)
+
+      Deutung: Haben tatsächlich 25 % Interesse, würde sich der Verleih lohnen. (1 P)
+
+      Bei nur 50 Befragten würde er dann trotzdem mit einer Wahrscheinlichkeit von 51,1 % nicht eingeführt. (1 P)

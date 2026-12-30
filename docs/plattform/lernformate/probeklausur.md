@@ -72,6 +72,7 @@ Dieselbe Aufgabe taugt selten für beides, weil sich Zahlen und Fragestellung ä
 - **Hilfsmittel** (entschieden 2026-12-30): pragmatisch, ohne Festlegung auf ein Modell oder einen Funktionsumfang. Teil B ist alles, was von Hand unzumutbar ist: Nullstellen von Funktionen 3. Grades ohne Ausklammern, krumme Zahlen mit mehreren Nachkommastellen, fast die ganze Finanzmathematik, viele, aber nicht alle Aufgaben zur Binomialverteilung. Lösungen in Teil B nennen, wo möglich, auch einen Weg mit einfachem Taschenrechner.
 - **Der Anteil von 25 % ist fest**, keine eigene Einstellung. Weil ganze Aufgaben ausgewählt werden, trifft die Klausur ihn nur ungefähr; ein Prozentregler verspräche mehr, als er hält.
 - **Teil A darf beides enthalten:** Aufgaben, die keinen Rechner brauchen (ablesen, deuten, begründen), und Rechnungen, die man von Hand können soll (pq-Formel, Ableiten, einfache Gleichungssysteme). Lehrkräfte sehen das verschieden; die Plattform legt sich nicht fest und mischt. Zahlen in Teil A sind so gewählt, dass die Rechnung von Hand gut aufgeht.
+- **Hypothesentests ohne Hilfsmittel** (Erfahrung 2026-12-30): gehen mit Histogramm oder Tabelle der Wahrscheinlichkeiten, mit einfachen Potenzen wie $(1-p)^3$ und mit Fragen zum Deuten und Begründen. Binomialkoeffizienten im Kopf sind zu viel (Fachautor).
 - **Teil B darf Teilaufgaben enthalten, die auch ohne Hilfsmittel lösbar sind**, etwa eine Grafik oder einen Wert deuten.
 
 Nicht jeder Check geht ohne Hilfsmittel. Fehlt für einen gewählten Check eine Aufgabe in der gewünschten Art, steht dort „nur mit Hilfsmitteln“ bzw. „nur ohne Hilfsmittel“. Das wird aus den vorhandenen Aufgaben abgeleitet, nicht gepflegt.
@@ -93,7 +94,7 @@ Für die Finanzmathematik fehlt damit eine Stilvorlage. Sie kommt nach den ander
 ## Fassungen und Firmen
 
 - **Je Fassung eine Firma** für alle wirtschaftlichen Lernbereiche. So passt jede Kombination zusammen. Die Aufgaben behandeln verschiedene Produkte oder Entscheidungen dieser Firma.
-- Innermathematische Aufgaben bleiben ohne Szenario. Stochastik nutzt die Firma, wo es natürlich ist (Ausschuss, Umfrage), sonst einen eigenen Kontext.
+- Innermathematische Aufgaben bleiben ohne Szenario. Stochastik nutzt die Firma, wo es natürlich ist (Ausschuss, Umfrage), sonst einen eigenen Kontext. ME und GE werden nur erklärt, wenn eine ökonomische Aufgabe dabei ist.
 - **Mehrere Fassungen** sind das Ziel, die Zahl ist offen. Eine Klausur stammt immer ganz aus einer Fassung; „Andere Klausur“ wechselt sie.
 - **Die Firma muss tragen:** Rohstoffe, Zwischenprodukte und mehrere Endprodukte (Produktionsprozesse), Massenware und etwas Patentiertes (Polypol, Monopol), Neuheiten (Lebenszyklus), Qualitätskontrolle, Kredite.
 - **Neue Namen und Branchen.** Vergeben sind u. a. Velotec, VeloNord, Radwerk, Elbrad (Fahrräder), Klangwerk (Audio), Bohnenwerk (Kaffee), Solaris, Frischwerk, Sprudelhof, Pixelforge, FitTrack, SmartHome, CleanBot, Laufwerk, Möbelwerk. Vor der Wahl die Plattform durchsuchen und prüfen, dass keine bekannte echte Firma so heißt.
@@ -169,7 +170,7 @@ Geprüft werden die vollständige Klausur und typische Kürzungen: ohne schwere 
 ## Schritte
 
 1. **Pilot:** ganzrationale ökonomische Funktionen (6 Checks), eine Fassung, Teil A und B. Nur die Aufgaben und die gekürzten Klausuren als Dokument, ohne Oberfläche. Erstellt und unabhängig geprüft 2026-12-30, Abnahme durch den Fachautor steht aus.
-2. **Weitere Lernbereiche:** quadratische Funktionen (12 Checks, innermathematisch ohne Firma, eigene Kontexte bei Anwendungen) erstellt und unabhängig geprüft 2026-12-30, Abnahme steht aus. Die Mischung mit Schritt 1 ist erprobt: Der Firmentext steht dann erst bei der ersten Aufgabe, die ihn braucht. Danach ertragsgesetzliche Kostenfunktionen und Produktlebenszyklus für die gemeinsame Firma.
+2. **Weitere Lernbereiche:** quadratische Funktionen (12 Checks, innermathematisch ohne Firma, eigene Kontexte bei Anwendungen) erstellt und unabhängig geprüft 2026-12-30, Abnahme steht aus. Die Mischung mit Schritt 1 ist erprobt: Der Firmentext steht dann erst bei der ersten Aufgabe, die ihn braucht. Hypothesentests (3 Checks, 10 Aufgaben, 90 Punkte) erstellt 2026-12-30, Abnahme steht aus. Danach ertragsgesetzliche Kostenfunktionen und Produktlebenszyklus für die gemeinsame Firma.
 3. **Oberfläche:** Auswahl, Zusammenstellung, Druck, Selbstkorrektur, Abschluss. Prototyp für Auswahl, Prüfung der Pflichtzeit, Aufbau der Klausur und Blatt mit Lösungen liegt in `probeklausur/index.html` (2026-12-30), Rückmeldung des Fachautors steht aus. Noch nicht darin: Link zum Teilen, Punkte eintragen, Abschluss.
 4. **Übrige Lernbereiche**, danach weitere Fassungen. Dafür einen eigenen Skill aus den Erfahrungen des Pilots ableiten.
 

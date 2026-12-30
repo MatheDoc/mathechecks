@@ -1,0 +1,32 @@
+id: waldkante-ha3-freiwuerfe
+kurz: Freiwürfe
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Eine Basketballspielerin behauptet, dass sie Freiwürfe mindestens mit der Wahrscheinlichkeit $p_0$ trifft. Ihr Trainer lässt sie dreimal werfen. Nur wenn sie kein einziges Mal trifft, verwirft er ihre Behauptung. Die Anzahl der Treffer wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__03]
+    punkte: 3
+    text: |
+      Die Wahrscheinlichkeit für den Fehler 1. Art ist am größten, wenn die Spielerin genau mit der Wahrscheinlichkeit $p_0$ trifft. Sie beträgt dann 0,027. Berechnen Sie $p_0$.
+    loesung: |
+      Der Trainer verwirft die Behauptung bei 0 Treffern: $P(X=0)=(1-p_0)^3$ (1 P)
+
+      $(1-p_0)^3=0{,}027$ ergibt $1-p_0=0{,}3$, denn $0{,}3^3=0{,}027$. (1 P)
+
+      $p_0=0{,}7$: Die Spielerin behauptet, mindestens 70 % ihrer Freiwürfe zu treffen. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 4
+    text: |
+      Tatsächlich trifft die Spielerin nur die Hälfte ihrer Freiwürfe, viel weniger als behauptet. Berechnen Sie die Wahrscheinlichkeit, dass der Trainer die Behauptung trotzdem nicht verwirft, und beurteilen Sie, ob sein Test geeignet ist.
+    loesung: |
+      Die Behauptung wird bei mindestens einem Treffer nicht verworfen, gerechnet wird mit $p=0{,}5$. (1 P)
+
+      $P(X\geq1)=1-0{,}5^3=0{,}875$ (1 P)
+
+      Der Trainer bemerkt die falsche Behauptung also nur mit einer Wahrscheinlichkeit von 12,5 %. (1 P)
+
+      Der Test ist dafür kaum geeignet. Der Trainer sollte deutlich mehr Würfe verlangen. (1 P)
+
+      Auch richtig: Die falsche Behauptung bleibt mit einer Wahrscheinlichkeit von 87,5 % unentdeckt (Deutung und Urteil je ein Punkt).

@@ -1,0 +1,52 @@
+id: waldkante-hb1-aufbauvideo
+kurz: Aufbauvideo
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Bisher wenden sich 25 % der Käuferinnen und Käufer eines Zeltes mit Fragen zum Aufbau an die Waldkante GmbH. Nun liegt jedem Zelt ein Link zu einem Aufbauvideo bei. Um zu prüfen, ob der Anteil dadurch gesunken ist, werden 150 zufällig ausgewählte Käufe untersucht. Wenn es dabei in höchstens 28 Fällen Fragen zum Aufbau gibt, geht das Unternehmen von einem gesunkenen Anteil aus. Die Anzahl $X$ der Käufe mit Fragen zum Aufbau wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 3
+    text: |
+      Geben Sie die Hypothesen an und berechnen Sie die Wahrscheinlichkeit für den Fehler 1. Art bei unverändertem Anteil.
+    loesung: |
+      $H_0\colon p\geq0{,}25$ und $H_1\colon p<0{,}25$ (1 P)
+
+      Fehler 1. Art: Ergebnis im Ablehnungsbereich $\{0,1,\ldots,28\}$ bei $n=150$ und $p=0{,}25$ (1 P)
+
+      $P(X\leq28)\approx0{,}0417$, also etwa 4,2 % (1 P)
+
+      Das ist der größtmögliche Wert: Läge der Anteil über 25 %, wäre die Wahrscheinlichkeit noch kleiner.
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 3
+    text: |
+      Tatsächlich ist der Anteil auf 18 % gesunken. Berechnen Sie die Wahrscheinlichkeit, dass das Unternehmen die Verbesserung mit diesem Test nicht erkennt.
+    loesung: |
+      Die Verbesserung wird nicht erkannt, wenn es mindestens 29 Käufe mit Fragen gibt. (1 P)
+
+      Gerechnet wird mit $n=150$ und $p=0{,}18$. (1 P)
+
+      $P(X\geq29)=1-P(X\leq28)\approx0{,}3673$, also etwa 36,7 % (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 2
+    text: |
+      Eine Mitarbeiterin schlägt vor, erst bei höchstens 24 Fällen von einem gesunkenen Anteil auszugehen. Erläutern Sie ohne Rechnung, wie sich dadurch die Wahrscheinlichkeiten für die beiden Fehler verändern.
+    loesung: |
+      Der Ablehnungsbereich wird kleiner, also sinkt die Wahrscheinlichkeit für den Fehler 1. Art. (1 P)
+
+      Der Annahmebereich wird größer, also steigt die Wahrscheinlichkeit für den Fehler 2. Art. (1 P)
+  - checks: [stochastik__hypothesentests__03]
+    punkte: 4
+    text: |
+      Es bleibt bei der Grenze von höchstens 28 Fällen. Eine Verbesserung soll mit einer Wahrscheinlichkeit von mindestens 95 % erkannt werden. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil dafür höchstens noch sein darf.
+    loesung: |
+      Die Verbesserung wird erkannt, wenn es höchstens 28 Käufe mit Fragen gibt. Gesucht ist also das größte $p$ mit $P(X\leq28)\geq0{,}95$ bei $n=150$. (1 P)
+
+      Probieren: Für $p=0{,}14$ ist $P(X\leq28)\approx0{,}9568\geq0{,}95$. (1 P)
+
+      Für $p=0{,}15$ ist $P(X\leq28)\approx0{,}9119<0{,}95$. (1 P)
+
+      Der Anteil darf höchstens noch 14 % betragen. (1 P)
+
+      Auch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.

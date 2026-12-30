@@ -1,0 +1,44 @@
+id: waldkante-hb2-fahrradhelme
+kurz: Fahrradhelme
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  In einer Stadt trugen bisher 42 % der Radfahrenden einen Helm. Mit einer Plakataktion wirbt die Stadt nun für das Tragen von Helmen. Durch Zählungen soll geprüft werden, ob der Anteil gestiegen ist. Die Gezählten gelten als Zufallsstichprobe, und die Anzahl der Radfahrenden mit Helm wird als binomialverteilt angenommen. Das Signifikanzniveau beträgt 5 %.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 5
+    text: |
+      Es sollen 400 Radfahrende gezählt werden. Leiten Sie eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.
+    loesung: |
+      $H_0\colon p\leq0{,}42$ und $H_1\colon p>0{,}42$, der Test ist rechtsseitig. (1 P)
+
+      Gesucht ist das kleinste $k$ mit $P(X\geq k)\leq0{,}05$ für $n=400$ und $p=0{,}42$. (1 P)
+
+      $P(X\geq184)\approx0{,}0586>0{,}05$ (1 P)
+
+      $P(X\geq185)\approx0{,}0477\leq0{,}05$ (1 P)
+
+      Werden mindestens 185 Radfahrende mit Helm gezählt, geht die Stadt von einem gestiegenen Anteil aus, sonst nicht. (1 P)
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 3
+    text: |
+      In einem Vorort mit demselben bisherigen Anteil werden nur 250 Radfahrende gezählt, 119 davon tragen einen Helm. Untersuchen Sie, ob dieses Ergebnis auf dem Signifikanzniveau von 5 % für einen gestiegenen Anteil spricht.
+    loesung: |
+      Bei unverändertem Anteil ($p=0{,}42$, $n=250$) ist die Wahrscheinlichkeit für ein mindestens so hohes Ergebnis zu prüfen: $P(X\geq119)$. (1 P)
+
+      $P(X\geq119)\approx0{,}0423\leq0{,}05$ (1 P)
+
+      119 liegt damit im Ablehnungsbereich. Das Ergebnis spricht für einen gestiegenen Anteil. (1 P)
+
+      Auch richtig: den Ablehnungsbereich $\{119,120,\ldots,250\}$ bestimmen und vergleichen (Ansatz, Bereich und Entscheidung je ein Punkt).
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 3
+    text: |
+      Nach einer Zählung schreibt eine Zeitung: „Der Test war erfolgreich. Damit tragen zu 95 % Wahrscheinlichkeit jetzt mehr Menschen einen Helm.“ Erläutern Sie, was das Signifikanzniveau von 5 % tatsächlich aussagt, und beurteilen Sie den Satz der Zeitung.
+    loesung: |
+      Das Signifikanzniveau begrenzt die Wahrscheinlichkeit für den Fehler 1. Art. (1 P)
+
+      Ist der Anteil nicht gestiegen, nimmt die Stadt höchstens mit einer Wahrscheinlichkeit von 5 % irrtümlich einen Anstieg an. (1 P)
+
+      Wie wahrscheinlich es ist, dass der Anteil wirklich gestiegen ist, sagt der Test nicht. Der Satz der Zeitung ist falsch. (1 P)

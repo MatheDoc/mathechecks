@@ -1,0 +1,40 @@
+id: waldkante-ha2-busspur
+kurz: Busspur
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  In einer Stadt sind bisher 20 % der Busfahrten verspätet. Nun gibt es eine eigene Busspur. Die Verkehrsbetriebe vermuten, dass der Anteil verspäteter Fahrten gesunken ist, und untersuchen 50 zufällig ausgewählte Fahrten. $X$ ist die Anzahl der verspäteten Fahrten und wird als binomialverteilt angenommen. Die Tabelle zeigt Werte von $P(X\leq k)$ für $n=50$.
+
+  $$
+  \begin{array}{c|ccccccc}
+  k&2&3&4&5&6&7&8\\ \hline
+  p=0{,}1&0{,}112&0{,}250&0{,}431&0{,}616&0{,}770&0{,}878&0{,}942\\
+  p=0{,}2&0{,}001&0{,}006&0{,}018&0{,}048&0{,}103&0{,}190&0{,}307
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 4
+    text: |
+      Leiten Sie für ein Signifikanzniveau von 5 % eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.
+    loesung: |
+      $H_0\colon p\geq0{,}2$ und $H_1\colon p<0{,}2$, der Test ist linksseitig. (1 P)
+
+      Gesucht ist das größte $k$ mit $P(X\leq k)\leq0{,}05$ für $p=0{,}2$. (1 P)
+
+      $P(X\leq5)\approx0{,}048\leq0{,}05$ und $P(X\leq6)\approx0{,}103>0{,}05$, also $k=5$ (1 P)
+
+      Sind höchstens 5 der 50 Fahrten verspätet, gehen die Verkehrsbetriebe von einem gesunkenen Anteil aus, sonst nicht. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 4
+    text: |
+      Die Nachbarstadt mit demselben bisherigen Anteil verwendet eine andere Regel: Sind höchstens 7 von 50 Fahrten verspätet, geht sie von einem gesunkenen Anteil aus. Bestimmen Sie die Wahrscheinlichkeit für den Fehler 1. Art. Bestimmen Sie außerdem die Wahrscheinlichkeit für den Fehler 2. Art, falls tatsächlich nur noch 10 % der Fahrten verspätet sind.
+    loesung: |
+      Fehler 1. Art: Ergebnis im Ablehnungsbereich $\{0,1,\ldots,7\}$ bei $p=0{,}2$ (1 P)
+
+      $P(X\leq7)\approx0{,}190$, also etwa 19 % (1 P)
+
+      Fehler 2. Art: Ergebnis im Annahmebereich $\{8,9,\ldots,50\}$ bei $p=0{,}1$ (1 P)
+
+      $P(X\geq8)=1-P(X\leq7)\approx1-0{,}878=0{,}122$, also etwa 12,2 % (1 P)

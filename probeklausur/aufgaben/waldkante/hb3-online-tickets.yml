@@ -1,0 +1,46 @@
+id: waldkante-hb3-online-tickets
+kurz: Online-Tickets
+teil: B
+anspruch: 5
+firma: false
+einleitung: |
+  Eine Kinokette vermutet, dass inzwischen mehr Gäste ihr Ticket online kaufen als früher. In mehreren Städten werden dazu zufällig ausgewählte Gäste befragt. Die Anzahl der Gäste mit Online-Ticket wird jeweils als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__03]
+    punkte: 4
+    text: |
+      In Stadt A werden 120 Gäste befragt. Haben mindestens 60 von ihnen online gekauft, geht die Kette von einem gestiegenen Anteil aus. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt bei unverändertem Anteil 0,0287. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil der Online-Tickets in Stadt A bisher war.
+    loesung: |
+      Ansatz: $P(X\geq60)=0{,}0287$ mit $n=120$ und unbekanntem $p_0$ (1 P)
+
+      Probieren: Für $p=0{,}40$ ist $P(X\geq60)\approx0{,}0167$, für $p=0{,}42$ ist $P(X\geq60)\approx0{,}0468$. (1 P)
+
+      Für $p=0{,}41$ ist $P(X\geq60)\approx0{,}0287$. (1 P)
+
+      Bisher wurden in Stadt A 41 % der Tickets online gekauft. (1 P)
+
+      Auch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.
+  - checks: [stochastik__hypothesentests__03]
+    punkte: 4
+    text: |
+      In Stadt B kauften bisher 30 % der Gäste online. Haben mindestens 40 der Befragten online gekauft, geht die Kette von einem gestiegenen Anteil aus. Tatsächlich beträgt der Anteil inzwischen 40 %. Die Wahrscheinlichkeit, dass der Anstieg nicht erkannt wird, beträgt 0,0946. Bestimmen Sie, wie viele Gäste befragt werden.
+    loesung: |
+      Der Anstieg wird nicht erkannt, wenn höchstens 39 Befragte online gekauft haben (Fehler 2. Art). (1 P)
+
+      Ansatz: $P(X\leq39)=0{,}0946$ mit $p=0{,}4$ und unbekanntem $n$ (1 P)
+
+      Probieren: $n=115$ ergibt etwa $0{,}1073$, $n=116$ etwa $0{,}0946$ und $n=117$ etwa $0{,}0831$. (1 P)
+
+      Es werden 116 Gäste befragt. (1 P)
+
+      Auch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.
+  - checks: [stochastik__hypothesentests__03]
+    punkte: 3
+    text: |
+      Für Stadt C schlägt ein Mitarbeiter vor: „Wir befragen einfach mehr Gäste und lassen die Grenze, ab der wir von einem Anstieg ausgehen, unverändert. Dann werden beide Fehler unwahrscheinlicher.“ Beurteilen Sie diesen Vorschlag.
+    loesung: |
+      Bei mehr Befragten wird es wahrscheinlicher, dass die unveränderte Grenze erreicht wird. (1 P)
+
+      Die Wahrscheinlichkeit für den Fehler 2. Art sinkt dadurch, die für den Fehler 1. Art steigt aber. Die Behauptung ist falsch. (1 P)
+
+      Damit beide Wahrscheinlichkeiten sinken können, muss mit dem Stichprobenumfang auch die Grenze passend erhöht werden. (1 P)

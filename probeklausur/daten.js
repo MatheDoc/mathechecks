@@ -1,9 +1,34 @@
 window.PROBEKLAUSUR = {
  "punkteJeMinute": 0.5555555555555556,
  "anteilA": 0.25,
- "firma": "Die **Waldkante GmbH** stellt Zelte, Schlafsäcke und weitere Ausrüstung für Touren her. In allen Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. Mit $x$ wird die hergestellte und verkaufte Menge in ME bezeichnet. Preise werden in GE/ME angegeben, Erlöse, Kosten und Gewinne in GE.",
+ "firma": "Die **Waldkante GmbH** stellt Zelte, Schlafsäcke und weitere Ausrüstung für Touren her.",
+ "einheiten": "In allen Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. Mit $x$ wird die hergestellte und verkaufte Menge in ME bezeichnet. Preise werden in GE/ME angegeben, Erlöse, Kosten und Gewinne in GE.",
  "bilder": "aufgaben/waldkante/",
  "lernbereiche": [
+  {
+   "slug": "hypothesentests",
+   "titel": "Hypothesentests",
+   "checks": [
+    {
+     "id": "stochastik__hypothesentests__01",
+     "nr": 1,
+     "kurz": "E-Regel anwenden + Fehler-Wkt",
+     "kann": "die Entscheidungsregel eines einseitigen Hypothesentests anwenden und die Wahrscheinlichkeiten für den Fehler 1. und 2. Art bestimmen."
+    },
+    {
+     "id": "stochastik__hypothesentests__02",
+     "nr": 2,
+     "kurz": "E-Regel herleiten",
+     "kann": "die Entscheidungsregel eines einseitigen Hypothesentests zu einem gegebenen Signifikanzniveau herleiten."
+    },
+    {
+     "id": "stochastik__hypothesentests__03",
+     "nr": 3,
+     "kurz": "p oder n aus Fehler-Wkt bestimmen",
+     "kann": "aus einer gegebenen Fehlerwahrscheinlichkeit einen unbekannten Parameter ($p$ oder $n$) eines Hypothesentests bestimmen."
+    }
+   ]
+  },
   {
    "slug": "ganzrationale-oekonomische-funktionen",
    "titel": "Ganzrationale ökonomische Funktionen",
@@ -127,6 +152,40 @@ window.PROBEKLAUSUR = {
  ],
  "aufgaben": [
   {
+   "id": "waldkante-ha1-stadtbuecherei",
+   "kurz": "Stadtbücherei",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "In einer Stadtbücherei werden bisher 30 % der reservierten Bücher nicht abgeholt. Seit Kurzem erinnert eine App an die Abholung. Die Leiterin vermutet, dass der Anteil dadurch gesunken ist, und prüft 40 zufällig ausgewählte Reservierungen. Werden davon höchstens 7 Bücher nicht abgeholt, geht sie von einem gesunkenen Anteil aus.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie die Nullhypothese, die Gegenhypothese und den Ablehnungsbereich dieses Tests an.\n",
+     "loesung": "$H_0\\colon p\\geq0{,}3$ und $H_1\\colon p<0{,}3$ (1 P)\n\nAblehnungsbereich: $\\{0,1,\\ldots,7\\}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "text": "Beschreiben Sie im Sachzusammenhang, worin der Fehler 1. Art und der Fehler 2. Art hier bestehen.\n",
+     "loesung": "Fehler 1. Art: Die Leiterin geht von einem gesunkenen Anteil aus, obwohl weiterhin mindestens 30 % der reservierten Bücher nicht abgeholt werden. (1 P)\n\nFehler 2. Art: Die Leiterin geht nicht von einem gesunkenen Anteil aus, obwohl tatsächlich weniger als 30 % nicht abgeholt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 3,
+     "text": "In der Stichprobe werden 9 Bücher nicht abgeholt. Ein Mitarbeiter sagt: „Damit ist bewiesen, dass die App nichts bringt.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "9 liegt nicht im Ablehnungsbereich, denn $9>7$. Die Nullhypothese wird beibehalten. (1 P)\n\nBewiesen ist sie damit nicht: Das Ergebnis reicht nur nicht aus, um sie zu verwerfen. Es kann ein Fehler 2. Art vorliegen. (1 P)\n\nBei einem Anteil von 30 % wären im Mittel $40\\cdot0{,}3=12$ nicht abgeholte Bücher zu erwarten. 9 sind weniger, das spricht sogar eher für die App. Die Aussage ist falsch. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qa1-graphen-zuordnen",
    "kurz": "Parabeln zuordnen",
    "teil": "A",
@@ -175,6 +234,58 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Jemand behauptet: „Verdoppelt man die Seitenlänge eines Quadrats, dann verdoppeln sich auch Umfang und Flächeninhalt.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Der Umfang $U(a)=4a$ verdoppelt sich, die Aussage stimmt für den Umfang. (1 P)\n\nFür den Flächeninhalt $A(a)=a^2$ gilt $A(2a)=4a^2$, er vervierfacht sich. Die Aussage ist insgesamt falsch. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ha2-busspur",
+   "kurz": "Busspur",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In einer Stadt sind bisher 20 % der Busfahrten verspätet. Nun gibt es eine eigene Busspur. Die Verkehrsbetriebe vermuten, dass der Anteil verspäteter Fahrten gesunken ist, und untersuchen 50 zufällig ausgewählte Fahrten. $X$ ist die Anzahl der verspäteten Fahrten und wird als binomialverteilt angenommen. Die Tabelle zeigt Werte von $P(X\\leq k)$ für $n=50$.\n\n$$\n\\begin{array}{c|ccccccc}\nk&2&3&4&5&6&7&8\\\\ \\hline\np=0{,}1&0{,}112&0{,}250&0{,}431&0{,}616&0{,}770&0{,}878&0{,}942\\\\\np=0{,}2&0{,}001&0{,}006&0{,}018&0{,}048&0{,}103&0{,}190&0{,}307\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 4,
+     "text": "Leiten Sie für ein Signifikanzniveau von 5 % eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.\n",
+     "loesung": "$H_0\\colon p\\geq0{,}2$ und $H_1\\colon p<0{,}2$, der Test ist linksseitig. (1 P)\n\nGesucht ist das größte $k$ mit $P(X\\leq k)\\leq0{,}05$ für $p=0{,}2$. (1 P)\n\n$P(X\\leq5)\\approx0{,}048\\leq0{,}05$ und $P(X\\leq6)\\approx0{,}103>0{,}05$, also $k=5$ (1 P)\n\nSind höchstens 5 der 50 Fahrten verspätet, gehen die Verkehrsbetriebe von einem gesunkenen Anteil aus, sonst nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 4,
+     "text": "Die Nachbarstadt mit demselben bisherigen Anteil verwendet eine andere Regel: Sind höchstens 7 von 50 Fahrten verspätet, geht sie von einem gesunkenen Anteil aus. Bestimmen Sie die Wahrscheinlichkeit für den Fehler 1. Art. Bestimmen Sie außerdem die Wahrscheinlichkeit für den Fehler 2. Art, falls tatsächlich nur noch 10 % der Fahrten verspätet sind.\n",
+     "loesung": "Fehler 1. Art: Ergebnis im Ablehnungsbereich $\\{0,1,\\ldots,7\\}$ bei $p=0{,}2$ (1 P)\n\n$P(X\\leq7)\\approx0{,}190$, also etwa 19 % (1 P)\n\nFehler 2. Art: Ergebnis im Annahmebereich $\\{8,9,\\ldots,50\\}$ bei $p=0{,}1$ (1 P)\n\n$P(X\\geq8)=1-P(X\\leq7)\\approx1-0{,}878=0{,}122$, also etwa 12,2 % (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ha4-wasser-verkostung",
+   "kurz": "Wasser-Verkostung",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Ben behauptet, dass er Leitungswasser und Mineralwasser am Geschmack unterscheiden kann. In einem Versuch bekommt er achtmal ein Glas und soll jeweils angeben, welches Wasser darin ist. Vor jedem Glas entscheidet ein Münzwurf, welches Wasser eingeschenkt wird. $X$ ist die Anzahl der richtigen Antworten. Wenn Ben nur rät, ist $X$ binomialverteilt mit $n=8$ und $p=0{,}5$. Das Histogramm zeigt diese Verteilung.\n\n![Histogramm der Binomialverteilung mit $n=8$ und $p=0{,}5$](ha4-wasser-verkostung.png){width=60%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 4,
+     "text": "Wenn Ben nur rät, soll seine Behauptung höchstens mit einer Wahrscheinlichkeit von 5 % anerkannt werden. Ermitteln Sie mithilfe des Histogramms, wie viele richtige Antworten Ben dafür mindestens braucht.\n",
+     "loesung": "Gesucht ist das kleinste $k$ mit $P(X\\geq k)\\leq0{,}05$ (rechtsseitiger Test mit $H_0\\colon p\\leq0{,}5$). (1 P)\n\nAblesen: $P(X=8)\\approx0{,}00$, $P(X=7)\\approx0{,}03$ und $P(X=6)\\approx0{,}11$ (1 P)\n\n$P(X\\geq7)\\approx0{,}03\\leq0{,}05$, aber $P(X\\geq6)\\approx0{,}14>0{,}05$ (1 P)\n\nBen braucht mindestens 7 richtige Antworten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "text": "Angenommen, Ben beantwortet alle acht Gläser richtig. Erläutern Sie, warum damit trotzdem nicht bewiesen ist, dass er den Unterschied schmeckt.\n",
+     "loesung": "Auch durch Raten sind acht richtige Antworten möglich, die Wahrscheinlichkeit dafür ist nur sehr klein, nicht null. (1 P)\n\nEs kann also ein Fehler 1. Art vorliegen: Die Behauptung wird anerkannt, obwohl Ben nur rät. Das Ergebnis spricht stark für Ben, beweist es aber nicht. (1 P)\n"
     }
    ]
   },
@@ -262,6 +373,32 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Bestimmen Sie die Zahl $q$ so, dass die Funktion $m$ mit $m(x)=x^2-6x+q$ genau eine Nullstelle hat.\n",
      "loesung": "Genau eine Nullstelle gibt es, wenn in der pq-Formel unter der Wurzel null steht: $(-3)^2-q=0$ (1 P)\n\n$q=9$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ha3-freiwuerfe",
+   "kurz": "Freiwürfe",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Eine Basketballspielerin behauptet, dass sie Freiwürfe mindestens mit der Wahrscheinlichkeit $p_0$ trifft. Ihr Trainer lässt sie dreimal werfen. Nur wenn sie kein einziges Mal trifft, verwirft er ihre Behauptung. Die Anzahl der Treffer wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__03"
+     ],
+     "punkte": 3,
+     "text": "Die Wahrscheinlichkeit für den Fehler 1. Art ist am größten, wenn die Spielerin genau mit der Wahrscheinlichkeit $p_0$ trifft. Sie beträgt dann 0,027. Berechnen Sie $p_0$.\n",
+     "loesung": "Der Trainer verwirft die Behauptung bei 0 Treffern: $P(X=0)=(1-p_0)^3$ (1 P)\n\n$(1-p_0)^3=0{,}027$ ergibt $1-p_0=0{,}3$, denn $0{,}3^3=0{,}027$. (1 P)\n\n$p_0=0{,}7$: Die Spielerin behauptet, mindestens 70 % ihrer Freiwürfe zu treffen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 4,
+     "text": "Tatsächlich trifft die Spielerin nur die Hälfte ihrer Freiwürfe, viel weniger als behauptet. Berechnen Sie die Wahrscheinlichkeit, dass der Trainer die Behauptung trotzdem nicht verwirft, und beurteilen Sie, ob sein Test geeignet ist.\n",
+     "loesung": "Die Behauptung wird bei mindestens einem Treffer nicht verworfen, gerechnet wird mit $p=0{,}5$. (1 P)\n\n$P(X\\geq1)=1-0{,}5^3=0{,}875$ (1 P)\n\nDer Trainer bemerkt die falsche Behauptung also nur mit einer Wahrscheinlichkeit von 12,5 %. (1 P)\n\nDer Test ist dafür kaum geeignet. Der Trainer sollte deutlich mehr Würfe verlangen. (1 P)\n\nAuch richtig: Die falsche Behauptung bleibt mit einer Wahrscheinlichkeit von 87,5 % unentdeckt (Deutung und Urteil je ein Punkt).\n"
     }
    ]
   },
@@ -400,6 +537,32 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Eine andere Rinne hat in der Mitte eine Trennwand. Der Flächeninhalt ihres Querschnitts (in cm²) wird durch $B(x)=-3x^2+90x$ beschrieben, dabei ist $x$ die Höhe in cm. Am Haus ist nur Platz für eine höchstens 12 cm hohe Rinne. Begründen Sie, bei welcher Höhe der Querschnitt hier am größten ist, und berechnen Sie den zugehörigen Flächeninhalt.\n",
      "loesung": "Der Scheitelpunkt liegt bei $x_S=-\\frac{90}{2\\cdot(-3)}=15$, bis dahin steigt der Graph von $B$. (1 P)\n\nFür Höhen bis 12 cm ist der Querschnitt also bei 12 cm am größten. (1 P)\n\n$B(12)=-432+1\\,080=648$, der Flächeninhalt beträgt 648 cm². (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ha5-zeltverleih",
+   "kurz": "Zeltverleih",
+   "teil": "A",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH überlegt, Zelte auch zu verleihen. Der Verleih lohnt sich nur, wenn mehr als 15 % der Kundinnen und Kunden Interesse haben. Der Aufbau ist teuer. Deshalb soll das Unternehmen den Verleih möglichst nicht einführen, wenn das Interesse dafür nicht ausreicht. Vor der Entscheidung wird eine Zufallsstichprobe befragt und ein Hypothesentest durchgeführt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 3,
+     "text": "Begründen Sie, welche Nullhypothese die Waldkante GmbH wählen sollte.\n",
+     "loesung": "Mit dem Signifikanzniveau wird nur die Wahrscheinlichkeit für den Fehler 1. Art begrenzt, also dafür, $H_0$ zu Unrecht zu verwerfen. (1 P)\n\nVermieden werden soll vor allem, den Verleih einzuführen, obwohl höchstens 15 % Interesse haben. Das muss also der Fehler 1. Art sein. (1 P)\n\nDeshalb $H_0\\colon p\\leq0{,}15$ (und $H_1\\colon p>0{,}15$): Der Verleih wird nur eingeführt, wenn das Ergebnis deutlich dafür spricht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__03"
+     ],
+     "punkte": 4,
+     "text": "Die Tabelle zeigt für verschiedene Stichprobenumfänge $n$, ab wie vielen Interessierten der Verleih eingeführt würde. Dazu ist angegeben, mit welcher Wahrscheinlichkeit er eingeführt wird, obwohl nur 15 % Interesse haben, und mit welcher Wahrscheinlichkeit er nicht eingeführt wird, obwohl 25 % Interesse haben.\n\n$$\n\\begin{array}{l|cccc}\nn&50&100&150&200\\\\ \\hline\n\\text{Einführung ab}&13&22&31&39\\\\\n\\text{Einführung trotz }p=0{,}15&3{,}0\\,\\%&3{,}9\\,\\%&3{,}8\\,\\%&5{,}0\\,\\%\\\\\n\\text{keine Einführung trotz }p=0{,}25&51{,}1\\,\\%&21{,}1\\,\\%&9{,}1\\,\\%&2{,}8\\,\\%\n\\end{array}\n$$\n\nJede Befragung kostet Geld. Bestimmen Sie den kleinsten Stichprobenumfang aus der Tabelle, bei dem beide Wahrscheinlichkeiten höchstens 10 % betragen. Deuten Sie außerdem den Wert 51,1 % im Sachzusammenhang.\n",
+     "loesung": "Die Wahrscheinlichkeit für eine Einführung trotz zu geringen Interesses liegt überall unter 10 %. Entscheidend ist also die letzte Zeile. (1 P)\n\nDort liegt der Wert erst ab $n=150$ unter 10 %. Es sollten 150 Personen befragt werden. (1 P)\n\nDeutung: Haben tatsächlich 25 % Interesse, würde sich der Verleih lohnen. (1 P)\n\nBei nur 50 Befragten würde er dann trotzdem mit einer Wahrscheinlichkeit von 51,1 % nicht eingeführt. (1 P)\n"
     }
    ]
   },
@@ -688,6 +851,48 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-hb1-aufbauvideo",
+   "kurz": "Aufbauvideo",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Bisher wenden sich 25 % der Käuferinnen und Käufer eines Zeltes mit Fragen zum Aufbau an die Waldkante GmbH. Nun liegt jedem Zelt ein Link zu einem Aufbauvideo bei. Um zu prüfen, ob der Anteil dadurch gesunken ist, werden 150 zufällig ausgewählte Käufe untersucht. Wenn es dabei in höchstens 28 Fällen Fragen zum Aufbau gibt, geht das Unternehmen von einem gesunkenen Anteil aus. Die Anzahl $X$ der Käufe mit Fragen zum Aufbau wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie die Hypothesen an und berechnen Sie die Wahrscheinlichkeit für den Fehler 1. Art bei unverändertem Anteil.\n",
+     "loesung": "$H_0\\colon p\\geq0{,}25$ und $H_1\\colon p<0{,}25$ (1 P)\n\nFehler 1. Art: Ergebnis im Ablehnungsbereich $\\{0,1,\\ldots,28\\}$ bei $n=150$ und $p=0{,}25$ (1 P)\n\n$P(X\\leq28)\\approx0{,}0417$, also etwa 4,2 % (1 P)\n\nDas ist der größtmögliche Wert: Läge der Anteil über 25 %, wäre die Wahrscheinlichkeit noch kleiner.\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 3,
+     "text": "Tatsächlich ist der Anteil auf 18 % gesunken. Berechnen Sie die Wahrscheinlichkeit, dass das Unternehmen die Verbesserung mit diesem Test nicht erkennt.\n",
+     "loesung": "Die Verbesserung wird nicht erkannt, wenn es mindestens 29 Käufe mit Fragen gibt. (1 P)\n\nGerechnet wird mit $n=150$ und $p=0{,}18$. (1 P)\n\n$P(X\\geq29)=1-P(X\\leq28)\\approx0{,}3673$, also etwa 36,7 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "text": "Eine Mitarbeiterin schlägt vor, erst bei höchstens 24 Fällen von einem gesunkenen Anteil auszugehen. Erläutern Sie ohne Rechnung, wie sich dadurch die Wahrscheinlichkeiten für die beiden Fehler verändern.\n",
+     "loesung": "Der Ablehnungsbereich wird kleiner, also sinkt die Wahrscheinlichkeit für den Fehler 1. Art. (1 P)\n\nDer Annahmebereich wird größer, also steigt die Wahrscheinlichkeit für den Fehler 2. Art. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__03"
+     ],
+     "punkte": 4,
+     "text": "Es bleibt bei der Grenze von höchstens 28 Fällen. Eine Verbesserung soll mit einer Wahrscheinlichkeit von mindestens 95 % erkannt werden. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil dafür höchstens noch sein darf.\n",
+     "loesung": "Die Verbesserung wird erkannt, wenn es höchstens 28 Käufe mit Fragen gibt. Gesucht ist also das größte $p$ mit $P(X\\leq28)\\geq0{,}95$ bei $n=150$. (1 P)\n\nProbieren: Für $p=0{,}14$ ist $P(X\\leq28)\\approx0{,}9568\\geq0{,}95$. (1 P)\n\nFür $p=0{,}15$ ist $P(X\\leq28)\\approx0{,}9119<0{,}95$. (1 P)\n\nDer Anteil darf höchstens noch 14 % betragen. (1 P)\n\nAuch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb2-parabel-und-geraden",
    "kurz": "Scheitelpunkt und Schnittpunkte",
    "teil": "B",
@@ -790,6 +995,66 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-hb2-fahrradhelme",
+   "kurz": "Fahrradhelme",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In einer Stadt trugen bisher 42 % der Radfahrenden einen Helm. Mit einer Plakataktion wirbt die Stadt nun für das Tragen von Helmen. Durch Zählungen soll geprüft werden, ob der Anteil gestiegen ist. Die Gezählten gelten als Zufallsstichprobe, und die Anzahl der Radfahrenden mit Helm wird als binomialverteilt angenommen. Das Signifikanzniveau beträgt 5 %.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 5,
+     "text": "Es sollen 400 Radfahrende gezählt werden. Leiten Sie eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.\n",
+     "loesung": "$H_0\\colon p\\leq0{,}42$ und $H_1\\colon p>0{,}42$, der Test ist rechtsseitig. (1 P)\n\nGesucht ist das kleinste $k$ mit $P(X\\geq k)\\leq0{,}05$ für $n=400$ und $p=0{,}42$. (1 P)\n\n$P(X\\geq184)\\approx0{,}0586>0{,}05$ (1 P)\n\n$P(X\\geq185)\\approx0{,}0477\\leq0{,}05$ (1 P)\n\nWerden mindestens 185 Radfahrende mit Helm gezählt, geht die Stadt von einem gestiegenen Anteil aus, sonst nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 3,
+     "text": "In einem Vorort mit demselben bisherigen Anteil werden nur 250 Radfahrende gezählt, 119 davon tragen einen Helm. Untersuchen Sie, ob dieses Ergebnis auf dem Signifikanzniveau von 5 % für einen gestiegenen Anteil spricht.\n",
+     "loesung": "Bei unverändertem Anteil ($p=0{,}42$, $n=250$) ist die Wahrscheinlichkeit für ein mindestens so hohes Ergebnis zu prüfen: $P(X\\geq119)$. (1 P)\n\n$P(X\\geq119)\\approx0{,}0423\\leq0{,}05$ (1 P)\n\n119 liegt damit im Ablehnungsbereich. Das Ergebnis spricht für einen gestiegenen Anteil. (1 P)\n\nAuch richtig: den Ablehnungsbereich $\\{119,120,\\ldots,250\\}$ bestimmen und vergleichen (Ansatz, Bereich und Entscheidung je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 3,
+     "text": "Nach einer Zählung schreibt eine Zeitung: „Der Test war erfolgreich. Damit tragen zu 95 % Wahrscheinlichkeit jetzt mehr Menschen einen Helm.“ Erläutern Sie, was das Signifikanzniveau von 5 % tatsächlich aussagt, und beurteilen Sie den Satz der Zeitung.\n",
+     "loesung": "Das Signifikanzniveau begrenzt die Wahrscheinlichkeit für den Fehler 1. Art. (1 P)\n\nIst der Anteil nicht gestiegen, nimmt die Stadt höchstens mit einer Wahrscheinlichkeit von 5 % irrtümlich einen Anstieg an. (1 P)\n\nWie wahrscheinlich es ist, dass der Anteil wirklich gestiegen ist, sagt der Test nicht. Der Satz der Zeitung ist falsch. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-hb5-naehmaschine",
+   "kurz": "Neue Nähmaschine",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Bisher müssen 12 % der Schlafsäcke der Waldkante GmbH nach dem Nähen nachgebessert werden. Eine neue Nähmaschine soll diesen Anteil senken. Sie wird nur gekauft, wenn ein Hypothesentest für einen gesunkenen Anteil spricht. Dazu werden auf einer geliehenen Maschine 250 Schlafsäcke genäht. Die Anzahl der Schlafsäcke, die nachgebessert werden müssen, wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 5,
+     "text": "Weil die Maschine teuer ist, soll das Signifikanzniveau nur 1 % betragen. Leiten Sie eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.\n",
+     "loesung": "$H_0\\colon p\\geq0{,}12$ und $H_1\\colon p<0{,}12$, der Test ist linksseitig. (1 P)\n\nGesucht ist das größte $k$ mit $P(X\\leq k)\\leq0{,}01$ für $n=250$ und $p=0{,}12$. (1 P)\n\n$P(X\\leq18)\\approx0{,}0091\\leq0{,}01$ (1 P)\n\n$P(X\\leq19)\\approx0{,}0162>0{,}01$ (1 P)\n\nMüssen höchstens 18 der 250 Schlafsäcke nachgebessert werden, wird die Maschine gekauft, sonst nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 3,
+     "text": "Der Hersteller der Maschine möchte lieber mit einem Signifikanzniveau von 10 % testen. Erläutern Sie, welches Interesse er daran hat und welches Risiko für die Waldkante GmbH dadurch steigt.\n",
+     "loesung": "Bei einem höheren Signifikanzniveau wird der Ablehnungsbereich größer. (1 P)\n\nDie Maschine wird dann schon bei einem weniger deutlichen Ergebnis gekauft. Das liegt im Interesse des Herstellers. (1 P)\n\nAuch richtig: Auch eine echte Verbesserung wird eher erkannt, die Wahrscheinlichkeit für den Fehler 2. Art sinkt (dafür ebenfalls ein Punkt).\n\nFür die Waldkante GmbH steigt das Risiko, die Maschine zu kaufen, obwohl der Anteil gar nicht gesunken ist (Fehler 1. Art). (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb3-rechteck",
    "kurz": "Rechteck unter einer Geraden",
    "teil": "B",
@@ -850,6 +1115,40 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-hb4-mensa",
+   "kurz": "Mensa",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": false,
+   "einleitung": "In einer Schulmensa waren bisher 35 % der verkauften Essen vegetarisch. Die Schülervertretung vermutet, dass dieser Anteil gestiegen ist. Der Betreiber der Mensa glaubt dagegen, dass er gesunken ist. Beide wollen ihre Vermutung mit einem Hypothesentest belegen. Die Anzahl der vegetarischen Essen in einer Zufallsstichprobe wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__02"
+     ],
+     "punkte": 5,
+     "text": "Die Schülervertretung will 250 zufällig ausgewählte Essen auswerten. Leiten Sie für ihren Test eine Entscheidungsregel auf einem Signifikanzniveau von 5 % her.\n",
+     "loesung": "$H_0\\colon p\\leq0{,}35$ und $H_1\\colon p>0{,}35$, der Test ist rechtsseitig. (1 P)\n\nGesucht ist das kleinste $k$ mit $P(X\\geq k)\\leq0{,}05$ für $n=250$ und $p=0{,}35$. (1 P)\n\n$P(X\\geq100)\\approx0{,}0568>0{,}05$ (1 P)\n\n$P(X\\geq101)\\approx0{,}0434\\leq0{,}05$ (1 P)\n\nSind mindestens 101 der 250 Essen vegetarisch, geht die Schülervertretung von einem gestiegenen Anteil aus, sonst nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 3,
+     "text": "Aus Zeitgründen werden nur 120 Essen ausgewertet. Die Schülervertretung hat vorher festgelegt, dass sie ab 52 vegetarischen Essen von einem gestiegenen Anteil ausgeht. In der Stichprobe sind 48 Essen vegetarisch. Ein Schüler sagt: „48 von 120 sind 40 %, also mehr als 35 %. Damit ist der Anteil gestiegen.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "$48<52$: Die Nullhypothese wird beibehalten, ein gestiegener Anteil ist mit diesem Test nicht belegt. (1 P)\n\nBei einem Anteil von 35 % sind im Mittel $120\\cdot0{,}35=42$ vegetarische Essen zu erwarten. Die Abweichung um 6 kann zufällig sein. (1 P)\n\nDie Aussage gilt nur für die Stichprobe, nicht sicher für alle Essen. Widerlegt ist ein Anstieg damit aber auch nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 4,
+     "text": "Beide Seiten testen auf einem Signifikanzniveau von 5 %. Sie werten gemeinsam 120 neue Essen aus: Ab 52 vegetarischen Essen sieht sich die Schülervertretung bestätigt, bei höchstens 33 der Betreiber. Der Anteil ist aber unverändert 35 %. Berechnen Sie die Wahrscheinlichkeit, dass sich trotzdem eine der beiden Seiten bestätigt sieht. Erklären Sie, warum sie über 5 % liegen kann.\n",
+     "loesung": "$P(X\\geq52)\\approx0{,}0359$ mit $n=120$ und $p=0{,}35$ (1 P)\n\n$P(X\\leq33)\\approx0{,}0499$ (1 P)\n\nBeides kann nicht zugleich eintreten: $0{,}0359+0{,}0499=0{,}0858$ (ungerundet $0{,}0859$), also etwa 8,6 % (1 P)\n\nDas Signifikanzniveau begrenzt den Fehler 1. Art nur für jeden Test einzeln. Bei zwei Tests gibt es zwei Möglichkeiten für einen Irrtum. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb4-motocross",
    "kurz": "Motocross-Sprung",
    "teil": "B",
@@ -890,6 +1189,40 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Beim zweiten Sprung ist die Fahrerin schneller. Sie springt wieder in 3 m Höhe ab und erreicht nach 16 m, waagerecht gemessen, ihre größte Höhe von 7 m. Auch diese Flugbahn ist annähernd eine Parabel. Bestimmen Sie eine Gleichung der Flugbahn.\n",
      "loesung": "Scheitelpunkt $S(16\\mid7)$, also $h(x)=a(x-16)^2+7$ (1 P)\n\n$h(0)=3$: $256a+7=3$ (1 P)\n\n$a=-\\frac{1}{64}\\approx-0{,}016$, also $h(x)=-\\frac{1}{64}(x-16)^2+7$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-hb3-online-tickets",
+   "kurz": "Online-Tickets",
+   "teil": "B",
+   "anspruch": 5,
+   "firma": false,
+   "einleitung": "Eine Kinokette vermutet, dass inzwischen mehr Gäste ihr Ticket online kaufen als früher. In mehreren Städten werden dazu zufällig ausgewählte Gäste befragt. Die Anzahl der Gäste mit Online-Ticket wird jeweils als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__03"
+     ],
+     "punkte": 4,
+     "text": "In Stadt A werden 120 Gäste befragt. Haben mindestens 60 von ihnen online gekauft, geht die Kette von einem gestiegenen Anteil aus. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt bei unverändertem Anteil 0,0287. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil der Online-Tickets in Stadt A bisher war.\n",
+     "loesung": "Ansatz: $P(X\\geq60)=0{,}0287$ mit $n=120$ und unbekanntem $p_0$ (1 P)\n\nProbieren: Für $p=0{,}40$ ist $P(X\\geq60)\\approx0{,}0167$, für $p=0{,}42$ ist $P(X\\geq60)\\approx0{,}0468$. (1 P)\n\nFür $p=0{,}41$ ist $P(X\\geq60)\\approx0{,}0287$. (1 P)\n\nBisher wurden in Stadt A 41 % der Tickets online gekauft. (1 P)\n\nAuch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__03"
+     ],
+     "punkte": 4,
+     "text": "In Stadt B kauften bisher 30 % der Gäste online. Haben mindestens 40 der Befragten online gekauft, geht die Kette von einem gestiegenen Anteil aus. Tatsächlich beträgt der Anteil inzwischen 40 %. Die Wahrscheinlichkeit, dass der Anstieg nicht erkannt wird, beträgt 0,0946. Bestimmen Sie, wie viele Gäste befragt werden.\n",
+     "loesung": "Der Anstieg wird nicht erkannt, wenn höchstens 39 Befragte online gekauft haben (Fehler 2. Art). (1 P)\n\nAnsatz: $P(X\\leq39)=0{,}0946$ mit $p=0{,}4$ und unbekanntem $n$ (1 P)\n\nProbieren: $n=115$ ergibt etwa $0{,}1073$, $n=116$ etwa $0{,}0946$ und $n=117$ etwa $0{,}0831$. (1 P)\n\nEs werden 116 Gäste befragt. (1 P)\n\nAuch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__03"
+     ],
+     "punkte": 3,
+     "text": "Für Stadt C schlägt ein Mitarbeiter vor: „Wir befragen einfach mehr Gäste und lassen die Grenze, ab der wir von einem Anstieg ausgehen, unverändert. Dann werden beide Fehler unwahrscheinlicher.“ Beurteilen Sie diesen Vorschlag.\n",
+     "loesung": "Bei mehr Befragten wird es wahrscheinlicher, dass die unveränderte Grenze erreicht wird. (1 P)\n\nDie Wahrscheinlichkeit für den Fehler 2. Art sinkt dadurch, die für den Fehler 1. Art steigt aber. Die Behauptung ist falsch. (1 P)\n\nDamit beide Wahrscheinlichkeiten sinken können, muss mit dem Stichprobenumfang auch die Grenze passend erhöht werden. (1 P)\n"
     }
    ]
   },

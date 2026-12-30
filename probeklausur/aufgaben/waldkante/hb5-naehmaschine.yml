@@ -1,0 +1,34 @@
+id: waldkante-hb5-naehmaschine
+kurz: Neue Nähmaschine
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Bisher müssen 12 % der Schlafsäcke der Waldkante GmbH nach dem Nähen nachgebessert werden. Eine neue Nähmaschine soll diesen Anteil senken. Sie wird nur gekauft, wenn ein Hypothesentest für einen gesunkenen Anteil spricht. Dazu werden auf einer geliehenen Maschine 250 Schlafsäcke genäht. Die Anzahl der Schlafsäcke, die nachgebessert werden müssen, wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__02]
+    punkte: 5
+    text: |
+      Weil die Maschine teuer ist, soll das Signifikanzniveau nur 1 % betragen. Leiten Sie eine Entscheidungsregel her und formulieren Sie sie im Sachzusammenhang.
+    loesung: |
+      $H_0\colon p\geq0{,}12$ und $H_1\colon p<0{,}12$, der Test ist linksseitig. (1 P)
+
+      Gesucht ist das größte $k$ mit $P(X\leq k)\leq0{,}01$ für $n=250$ und $p=0{,}12$. (1 P)
+
+      $P(X\leq18)\approx0{,}0091\leq0{,}01$ (1 P)
+
+      $P(X\leq19)\approx0{,}0162>0{,}01$ (1 P)
+
+      Müssen höchstens 18 der 250 Schlafsäcke nachgebessert werden, wird die Maschine gekauft, sonst nicht. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 3
+    text: |
+      Der Hersteller der Maschine möchte lieber mit einem Signifikanzniveau von 10 % testen. Erläutern Sie, welches Interesse er daran hat und welches Risiko für die Waldkante GmbH dadurch steigt.
+    loesung: |
+      Bei einem höheren Signifikanzniveau wird der Ablehnungsbereich größer. (1 P)
+
+      Die Maschine wird dann schon bei einem weniger deutlichen Ergebnis gekauft. Das liegt im Interesse des Herstellers. (1 P)
+
+      Auch richtig: Auch eine echte Verbesserung wird eher erkannt, die Wahrscheinlichkeit für den Fehler 2. Art sinkt (dafür ebenfalls ein Punkt).
+
+      Für die Waldkante GmbH steigt das Risiko, die Maschine zu kaufen, obwohl der Anteil gar nicht gesunken ist (Fehler 1. Art). (1 P)

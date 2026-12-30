@@ -1,0 +1,34 @@
+id: waldkante-ha1-stadtbuecherei
+kurz: Stadtbücherei
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  In einer Stadtbücherei werden bisher 30 % der reservierten Bücher nicht abgeholt. Seit Kurzem erinnert eine App an die Abholung. Die Leiterin vermutet, dass der Anteil dadurch gesunken ist, und prüft 40 zufällig ausgewählte Reservierungen. Werden davon höchstens 7 Bücher nicht abgeholt, geht sie von einem gesunkenen Anteil aus.
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 2
+    text: |
+      Geben Sie die Nullhypothese, die Gegenhypothese und den Ablehnungsbereich dieses Tests an.
+    loesung: |
+      $H_0\colon p\geq0{,}3$ und $H_1\colon p<0{,}3$ (1 P)
+
+      Ablehnungsbereich: $\{0,1,\ldots,7\}$ (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 2
+    text: |
+      Beschreiben Sie im Sachzusammenhang, worin der Fehler 1. Art und der Fehler 2. Art hier bestehen.
+    loesung: |
+      Fehler 1. Art: Die Leiterin geht von einem gesunkenen Anteil aus, obwohl weiterhin mindestens 30 % der reservierten Bücher nicht abgeholt werden. (1 P)
+
+      Fehler 2. Art: Die Leiterin geht nicht von einem gesunkenen Anteil aus, obwohl tatsächlich weniger als 30 % nicht abgeholt werden. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 3
+    text: |
+      In der Stichprobe werden 9 Bücher nicht abgeholt. Ein Mitarbeiter sagt: „Damit ist bewiesen, dass die App nichts bringt.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      9 liegt nicht im Ablehnungsbereich, denn $9>7$. Die Nullhypothese wird beibehalten. (1 P)
+
+      Bewiesen ist sie damit nicht: Das Ergebnis reicht nur nicht aus, um sie zu verwerfen. Es kann ein Fehler 2. Art vorliegen. (1 P)
+
+      Bei einem Anteil von 30 % wären im Mittel $40\cdot0{,}3=12$ nicht abgeholte Bücher zu erwarten. 9 sind weniger, das spricht sogar eher für die App. Die Aussage ist falsch. (1 P)
