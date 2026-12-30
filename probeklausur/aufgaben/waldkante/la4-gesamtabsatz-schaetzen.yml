@@ -1,0 +1,42 @@
+id: waldkante-la4-gesamtabsatz-schaetzen
+kurz: Moskitonetz
+teil: A
+anspruch: 4
+firma: kurz
+einleitung: |
+  Das Moskitonetz „Summstopp“ wurde 12 Monate lang verkauft. Das Diagramm zeigt den monatlichen Absatz $a(t)$ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
+
+  ![Monatlicher Absatz des Moskitonetzes mit markierter Fläche](la4-gesamtabsatz-schaetzen.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__04]
+    punkte: 2
+    text: |
+      Erläutern Sie, was der Inhalt der markierten Fläche im Sachzusammenhang angibt.
+    loesung: |
+      Der Flächeninhalt gibt den Gesamtabsatz in ME an, (1 P)
+
+      und zwar vom Ende des 4. bis zum Ende des 8. Monats. (1 P)
+  - checks: [analysis__produktlebenszyklus__04]
+    punkte: 4
+    text: |
+      Die genauen Verkaufszahlen liegen noch nicht vor. Schätzen Sie den Inhalt der markierten Fläche mit Rechtecken der Breite 2 nach unten und nach oben ab.
+    loesung: |
+      Abgelesen: $a(4)=8$, $a(6)=13{,}5$ und $a(8)=16$ (1 P)
+
+      Der Absatz steigt zwischen $t=4$ und $t=8$. Die Rechtecke unter dem Graphen haben deshalb die Höhe am linken Rand, die anderen die Höhe am rechten Rand. (1 P)
+
+      Nach unten: $2\cdot8+2\cdot13{,}5=43$ (1 P)
+
+      Nach oben: $2\cdot13{,}5+2\cdot16=59$. Es wurden zwischen 43 ME und 59 ME verkauft. (1 P)
+
+      Ablesefehler bis 0,5 ME/Monat sind in Ordnung.
+  - checks: [analysis__produktlebenszyklus__04]
+    punkte: 2
+    text: |
+      Im Jahresbericht steht: „Im markierten Zeitraum wurden durchschnittlich 16 ME pro Monat verkauft.“ Prüfen Sie diese Aussage mithilfe des Diagramms.
+    loesung: |
+      Der Absatz erreicht 16 ME/Monat erst am Ende dieses Zeitraums, vorher ist er kleiner. (1 P)
+
+      Der Durchschnitt muss also unter 16 ME/Monat liegen. Die Aussage ist falsch. (1 P)
+
+      Auch richtig: 16 ME pro Monat ergäben $4\cdot16=64$ ME (ein Punkt). Das große Rechteck der Höhe 16 ragt über den Graphen hinaus, es waren also weniger (ein Punkt). Oder mit der Abschätzung nach oben: Höchstens 59 ME in 4 Monaten sind höchstens 14,75 ME pro Monat.

@@ -1,0 +1,46 @@
+id: waldkante-la1-absatz-ablesen
+kurz: Trinkflasche
+teil: A
+anspruch: 1
+firma: kurz
+einleitung: |
+  Das Diagramm zeigt den monatlichen Absatz $a(t)$ der Trinkflasche „Durstlos“ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
+
+  ![Monatlicher Absatz der Trinkflasche](la1-absatz-ablesen.png){width=64%}
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__01]
+    punkte: 3
+    text: |
+      Die Geschäftsführung möchte sich einen Überblick über den Verkauf verschaffen. Geben Sie den Absatz bei der Markteinführung sowie den Zeitpunkt und die Höhe des höchsten monatlichen Absatzes an.
+    loesung: |
+      Bei der Markteinführung beträgt der Absatz 2 ME/Monat ($y$-Achsenabschnitt). (1 P)
+
+      Der höchste Absatz wird nach 6 Monaten erreicht (Hochpunkt). (1 P)
+
+      Er beträgt 12 ME/Monat. (1 P)
+  - checks: [analysis__produktlebenszyklus__01]
+    punkte: 2
+    text: |
+      Bestimmen Sie näherungsweise, wann der Absatz am stärksten steigt und wann er am stärksten zurückgeht.
+    loesung: |
+      Der Absatz steigt am ersten Wendepunkt am stärksten, nach etwa 1,5 Monaten. (1 P)
+
+      Er geht am zweiten Wendepunkt am stärksten zurück, nach etwa 10 Monaten. (1 P)
+
+      Abweichungen bis zu einem Monat sind in Ordnung.
+  - checks: [analysis__produktlebenszyklus__01]
+    punkte: 2
+    text: |
+      Beschreiben Sie, wie sich der Absatz von der Markteinführung bis zu seinem höchsten Wert entwickelt. Verwenden Sie dabei die Begriffe „progressiv“ und „degressiv“.
+    loesung: |
+      Bis etwa 1,5 Monate nach der Markteinführung steigt der Absatz progressiv, also immer schneller. (1 P)
+
+      Danach steigt er bis zum Hochpunkt nach 6 Monaten degressiv, also immer langsamer. (1 P)
+  - checks: [analysis__produktlebenszyklus__01]
+    punkte: 2
+    text: |
+      Für die Planung ist wichtig, ob sich die Trinkflasche auf Dauer verkauft. Beschreiben Sie, welche Entwicklung der Graph langfristig erwarten lässt.
+    loesung: |
+      Der Graph nähert sich für große $t$ einer waagerechten Geraden bei etwa 5 ME/Monat. (1 P)
+
+      Die Trinkflasche bleibt also am Markt, langfristig werden etwa 5 ME pro Monat verkauft. (1 P)

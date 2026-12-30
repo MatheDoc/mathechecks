@@ -1,0 +1,64 @@
+id: waldkante-lb1-trekkingschirm
+kurz: Trekkingschirm
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Der monatliche Absatz des Trekkingschirms „Wolkenbruch“ wird beschrieben durch
+
+  $$a(t)=(6t+3)\cdot e^{-0{,}25t}+5,\qquad t\ge0.$$
+
+  Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 3
+    text: |
+      Der Trekkingschirm soll dauerhaft im Sortiment bleiben. Bestimmen Sie den Absatz bei der Markteinführung und den Absatz, mit dem langfristig zu rechnen ist.
+    loesung: |
+      $a(0)=3+5=8$: Bei der Markteinführung beträgt der Absatz 8 ME/Monat. (1 P)
+
+      Für $t\to\infty$ gilt $(6t+3)\cdot e^{-0{,}25t}\to0$, also $a(t)\to5$. (1 P)
+
+      Langfristig ist mit etwa 5 ME/Monat zu rechnen. (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 4
+    text: |
+      Berechnen Sie, wann der monatliche Absatz am höchsten ist und wie hoch er dann ist.
+    loesung: |
+      Produkt- und Kettenregel: $a'(t)=6e^{-0{,}25t}+(6t+3)\cdot(-0{,}25)e^{-0{,}25t}$
+
+      Zusammengefasst: $a'(t)=(-1{,}5t+5{,}25)\cdot e^{-0{,}25t}$ (1 P)
+
+      $a'(t)=0$ ergibt $-1{,}5t+5{,}25=0$, also $t=3{,}5$. (1 P)
+
+      $a'$ wechselt dort das Vorzeichen von $+$ nach $-$. Der Absatz ist nach 3,5 Monaten am höchsten. (1 P)
+
+      $a(3{,}5)\approx15{,}00$: Er beträgt dann etwa 15 ME/Monat. (1 P)
+
+      Auch richtig: den Hochpunkt des Graphen von $a$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt).
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 4
+    text: |
+      Kurz bevor der Absatz am stärksten zurückgeht, soll eine neue Farbe erscheinen. Berechnen Sie, wann der Absatz am stärksten zurückgeht, und geben Sie die Änderungsrate zu diesem Zeitpunkt an.
+    loesung: |
+      Produkt- und Kettenregel: $a^{\prime\prime}(t)=-1{,}5e^{-0{,}25t}+(-1{,}5t+5{,}25)\cdot(-0{,}25)e^{-0{,}25t}$
+
+      Zusammengefasst: $a^{\prime\prime}(t)=(0{,}375t-2{,}8125)\cdot e^{-0{,}25t}$ (1 P)
+
+      $a^{\prime\prime}(t)=0$ ergibt $t=7{,}5$. (1 P)
+
+      $a^{\prime\prime}$ wechselt dort das Vorzeichen von $-$ nach $+$, $a'$ hat also ein Minimum. Der Absatz geht nach 7,5 Monaten am stärksten zurück. (1 P)
+
+      $a'(7{,}5)\approx-0{,}92$: Er sinkt dann um etwa 0,92 ME/Monat pro Monat. (1 P)
+
+      Auch richtig: den Tiefpunkt des Graphen von $a'$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Änderungsrate je ein Punkt).
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 3
+    text: |
+      Liegt der Absatz über 12 ME/Monat, braucht das Lager eine zusätzliche Aushilfe. Bestimmen Sie, wie lange die Aushilfe gebraucht wird.
+    loesung: |
+      Ansatz: $a(t)=12$ (1 P)
+
+      Der Rechner liefert $t_1\approx0{,}997$ und $t_2\approx7{,}893$. Dazwischen liegt der Absatz über 12 ME/Monat. (1 P)
+
+      $7{,}893-0{,}997\approx6{,}90$: Die Aushilfe wird knapp 7 Monate gebraucht. (1 P)

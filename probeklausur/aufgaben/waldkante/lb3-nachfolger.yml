@@ -1,0 +1,54 @@
+id: waldkante-lb3-nachfolger
+kurz: Nachfolgemodell
+teil: B
+anspruch: 4
+firma: kurz
+einleitung: |
+  Das Taschenmesser „Kerbe“ verkauft sich immer schlechter. Deshalb bringt die Waldkante GmbH das Nachfolgemodell „Kerbe Plus“ heraus, verkauft das alte Modell aber weiter. Der monatliche Absatz wird beschrieben durch
+
+  $$a(t)=12e^{-0{,}25t}\ \text{(altes Modell)}\qquad n(t)=5t\cdot e^{-0{,}25t}\ \text{(neues Modell)},\qquad t\ge0.$$
+
+  Dabei ist $t$ die Zeit in Monaten seit der Einführung des neuen Modells. Der Absatz wird in Mengeneinheiten pro Monat (ME/Monat) angegeben.
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 3
+    text: |
+      Berechnen Sie, ab wann sich das neue Modell besser verkauft als das alte.
+    loesung: |
+      Ansatz: $5t\cdot e^{-0{,}25t}=12e^{-0{,}25t}$ (1 P)
+
+      Wegen $e^{-0{,}25t}\neq0$ folgt $5t=12$, also $t=2{,}4$. (1 P)
+
+      Für $t>2{,}4$ ist $5t>12$. Nach 2,4 Monaten verkauft sich das neue Modell besser. (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 4
+    text: |
+      Beide Modelle werden auf derselben Maschine hergestellt. Berechnen Sie, wann der gemeinsame Absatz beider Modelle am höchsten ist und wie hoch er dann ist.
+    loesung: |
+      Gemeinsamer Absatz: $s(t)=(5t+12)\cdot e^{-0{,}25t}$ (1 P)
+
+      $s'(t)=5e^{-0{,}25t}+(5t+12)\cdot(-0{,}25)e^{-0{,}25t}$
+
+      Zusammengefasst und null gesetzt: $s'(t)=(2-1{,}25t)\cdot e^{-0{,}25t}=0$ ergibt $t=1{,}6$. (1 P)
+
+      $s'$ wechselt dort das Vorzeichen von $+$ nach $-$. Der gemeinsame Absatz ist nach 1,6 Monaten am höchsten. (1 P)
+
+      $s(1{,}6)\approx13{,}41$: Er beträgt dann etwa 13,41 ME/Monat. (1 P)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    text: |
+      Untersuchen Sie, von welchem Modell im ersten Jahr nach der Einführung des neuen Modells insgesamt mehr verkauft wird und wie groß der Unterschied ist.
+    loesung: |
+      Altes Modell: $\int_0^{12}a(t)\,dt\approx45{,}61$ ME (1 P)
+
+      Neues Modell: $\int_0^{12}n(t)\,dt\approx64{,}07$ ME (1 P)
+
+      Vom neuen Modell werden etwa 18,46 ME mehr verkauft. (1 P)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 2
+    text: |
+      Erläutern Sie, was $\int_3^{12}(n(t)-a(t))\,dt$ im Sachzusammenhang angibt.
+    loesung: |
+      Das Integral gibt an, wie viele ME vom neuen Modell insgesamt mehr verkauft werden als vom alten, (1 P)
+
+      und zwar vom Ende des 3. bis zum Ende des 12. Monats. (1 P)

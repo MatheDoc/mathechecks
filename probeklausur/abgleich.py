@@ -24,8 +24,8 @@ def folgen(text):
 
 
 def terme(text):
-    """Rechte Seiten mit x, ohne Leerzeichen, Malpunkte und Klammern um das Komma."""
-    roh = re.findall(r"=\s*([^$=&]*x[^$=&]*?)(?=\\q?quad|\\text|\\\\|[$=&]|$)", "$".join(re.findall(r"\$+([^$]+)\$+", text)))
+    """Rechte Seiten mit x oder t, ohne Leerzeichen, Malpunkte und Klammern um das Komma."""
+    roh = re.findall(r"=\s*([^$=&]*[xt][^$=&]*?)(?=\\q?quad|\\text|\\\\|[$=&]|$)", "$".join(re.findall(r"\$+([^$]+)\$+", text)))
     return {t for r in roh if len(t := re.sub(r"\\cdot|\\[,;!]|[\s{}.]", "", r)) > 4 and "\\" not in t}
 
 

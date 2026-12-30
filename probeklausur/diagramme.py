@@ -64,3 +64,17 @@ funktionsgraph(OUT / "ka4-graphen-zuordnen.png",
                [Kurve(lambda x: 0.25 * x**2 - 3 * x + 14, "$A$"), Kurve(lambda x: 0.25 * x**2 - 3 * x + 14 + 64 / x, "$B$", von=1.4),
                 Kurve(lambda x: 0.75 * x**2 - 6 * x + 14, "$C$")],
                xlim=(0, 12), ylim=(0, 50), yhaupt=10, yneben=2, yachse="Betrag in GE/ME", **{**X, "xhaupt": 1, "xneben": 1})
+
+# Produktlebenszyklus
+import numpy as np  # noqa: E402
+T = dict(xachse="Zeit $t$ in Monaten")
+# Start 2, Hochpunkt (6|12), langfristig 5
+funktionsgraph(OUT / "la1-absatz-ablesen.png",
+               [Kurve(lambda t: (1.6783488 * t**2 - 3) * np.exp(-0.3507487 * t) + 5, "$a$")],
+               xlim=(0, 26), ylim=(0, 14), xhaupt=2, xneben=1, yhaupt=2, yneben=1, yachse="Absatz in ME/Monat", **T)
+funktionsgraph(OUT / "la2-ableitung-deuten.png", [Kurve(lambda t: 0.12 * t * (10 - t), "$a'$", bis=15)],
+               xlim=(0, 16), ylim=(-10, 4), xhaupt=1, xneben=1, yhaupt=1, yneben=1, yachse="$a'(t)$ in ME/Monat pro Monat", **T)
+funktionsgraph(OUT / "la4-gesamtabsatz-schaetzen.png",
+               [Kurve(lambda t: (12 * t**2 - t**3) / 16, "$a$", bis=12)],
+               xlim=(0, 13), ylim=(0, 18), xhaupt=1, xneben=1, yhaupt=2, yneben=0.5, yachse="Absatz in ME/Monat",
+               flaechen=[Flaeche(oben=lambda t: (12 * t**2 - t**3) / 16, von=4, bis=8)], **T)

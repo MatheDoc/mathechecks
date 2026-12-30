@@ -216,6 +216,10 @@ def k(*nummern):
     return {f"analysis__ertragsgesetzliche-kostenfunktionen__{n:02d}" for n in nummern}
 
 
+def p(*nummern):
+    return {f"analysis__produktlebenszyklus__{n:02d}" for n in nummern}
+
+
 def v(*nummern):
     return {f"stochastik__binomialverteilung__{n:02d}" for n in nummern}
 
@@ -226,7 +230,8 @@ def q(*nummern):
 
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
-         "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests"}
+         "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
+         "__produktlebenszyklus__": "Produktlebenszyklus", "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -251,6 +256,10 @@ PILOT = {
     "20-kostenfunktionen-alles": dict(gewaehlt=k(*range(1, 7)), minuten=90),
     "21-kostenfunktionen-ohne-parameter": dict(gewaehlt=k(1, 3, 4, 5), minuten=45),
     "22-kosten-und-gewinn": dict(gewaehlt=k(3, 4) | c(4, 5), minuten=90),
+    "23-produktlebenszyklus-alle-aufgaben": dict(gewaehlt=p(*range(1, 6))),
+    "24-produktlebenszyklus-alles": dict(gewaehlt=p(*range(1, 6)), minuten=90),
+    "25-produktlebenszyklus-ohne-integral": dict(gewaehlt=p(1, 2, 3), minuten=45),
+    "26-produktlebenszyklus-und-kosten": dict(gewaehlt=p(3, 5) | k(3, 4), minuten=90),
 }
 
 

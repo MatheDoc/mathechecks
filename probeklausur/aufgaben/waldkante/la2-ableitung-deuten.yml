@@ -1,0 +1,40 @@
+id: waldkante-la2-ableitung-deuten
+kurz: Kinderzelt
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Das Kinderzelt „Fuchsbau“ wird 15 Monate lang verkauft. Die Funktion $a$ beschreibt den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat), $t$ ist die Zeit in Monaten seit der Markteinführung. Das Diagramm zeigt den Graphen der Ableitung $a'$ für $0\le t\le15$.
+
+  ![Ableitung der Absatzfunktion des Kinderzelts](la2-ableitung-deuten.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__02]
+    punkte: 3
+    text: |
+      Bestimmen Sie den Zeitraum, in dem der Absatz steigt, und den Zeitpunkt des höchsten Absatzes. Begründen Sie Ihre Angaben.
+    loesung: |
+      Für $0<t<10$ ist $a'(t)>0$, der Absatz steigt also in den ersten 10 Monaten. (1 P)
+
+      Bei $t=10$ wechselt $a'$ das Vorzeichen von $+$ nach $-$. (1 P)
+
+      Der höchste Absatz wird nach 10 Monaten erreicht. (1 P)
+  - checks: [analysis__produktlebenszyklus__02]
+    punkte: 4
+    text: |
+      Bestimmen Sie, wann der Absatz am stärksten steigt und wann er am stärksten sinkt. Geben Sie auch an, wie stark er zu diesen Zeitpunkten steigt oder sinkt.
+    loesung: |
+      Der Hochpunkt von $a'$ ist $(5\mid3)$: Nach 5 Monaten steigt der Absatz am stärksten. (1 P)
+
+      Er steigt dort um 3 ME/Monat pro Monat. (1 P)
+
+      Der kleinste Wert von $a'$ liegt am Rand bei $t=15$. Am Ende des Verkaufs sinkt der Absatz am stärksten. (1 P)
+
+      Er sinkt dort um 9 ME/Monat pro Monat. (1 P)
+  - checks: [analysis__produktlebenszyklus__02]
+    punkte: 2
+    text: |
+      Ein Praktikant sagt: „Nach dem 10. Monat ist der Graph negativ. Dann wird also kein Kinderzelt mehr verkauft.“ Nehmen Sie dazu Stellung.
+    loesung: |
+      Die Aussage ist falsch. Das Diagramm zeigt nicht den Absatz, sondern seine Änderung. (1 P)
+
+      Negative Werte von $a'$ bedeuten, dass der Absatz kleiner wird. Verkauft wird das Kinderzelt noch bis zum 15. Monat. (1 P)

@@ -1,0 +1,58 @@
+id: waldkante-lb4-umsatz
+kurz: Zeltdach
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Der jährliche Umsatz mit dem Zeltdach „Himmelweit“ wird beschrieben durch
+
+  $$u(t)=1{,}5t^2\cdot e^{-0{,}5t}+4,\qquad t\ge0.$$
+
+  Dabei ist $t$ die Zeit in Jahren seit der Markteinführung und $u(t)$ der Umsatz in Geldeinheiten pro Jahr (GE/Jahr).
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 4
+    text: |
+      Berechnen Sie, wann der jährliche Umsatz am höchsten ist und wie hoch er dann ist.
+    loesung: |
+      $u'(t)=3t\cdot e^{-0{,}5t}+1{,}5t^2\cdot(-0{,}5)e^{-0{,}5t}=(3t-0{,}75t^2)\cdot e^{-0{,}5t}$ (1 P)
+
+      $3t-0{,}75t^2=0$ ergibt $t=0$ oder $t=4$. (1 P)
+
+      Bei $t=4$ wechselt $u'$ das Vorzeichen von $+$ nach $-$, der Umsatz ist also nach 4 Jahren am höchsten. (1 P)
+
+      $u(4)\approx7{,}25$: Er beträgt dann etwa 7,25 GE/Jahr. (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 5
+    text: |
+      Die Geschäftsführung möchte wissen, wann sich der Umsatz besonders schnell verändert. Berechnen Sie, wann der Umsatz am stärksten steigt und wann er am stärksten zurückgeht.
+    loesung: |
+      $u^{\prime\prime}(t)=(3-1{,}5t)\cdot e^{-0{,}5t}+(3t-0{,}75t^2)\cdot(-0{,}5)e^{-0{,}5t}$
+
+      Zusammengefasst: $u^{\prime\prime}(t)=(0{,}375t^2-3t+3)\cdot e^{-0{,}5t}$ (1 P)
+
+      $0{,}375t^2-3t+3=0$ ergibt $t_1\approx1{,}17$ und $t_2\approx6{,}83$. (1 P)
+
+      Bei $t_1$ wechselt $u^{\prime\prime}$ von $+$ nach $-$, bei $t_2$ von $-$ nach $+$. (1 P)
+
+      Der Umsatz steigt nach etwa 1,17 Jahren am stärksten ($u'(1{,}17)\approx1{,}38>0$). (1 P)
+
+      Er geht nach etwa 6,83 Jahren am stärksten zurück ($u'(6{,}83)\approx-0{,}48<0$). (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 3
+    text: |
+      Sobald der Umsatz nach seinem höchsten Wert wieder auf 5 GE/Jahr gesunken ist, soll das Zeltdach überarbeitet werden. Bestimmen Sie diesen Zeitpunkt.
+    loesung: |
+      Ansatz: $u(t)=5$ (1 P)
+
+      Der Rechner liefert $t_1\approx1{,}07$ und $t_2\approx10{,}04$. (1 P)
+
+      Bei $t_1$ steigt der Umsatz noch. Gesucht ist $t_2$: Das Zeltdach soll nach etwa 10 Jahren überarbeitet werden. (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 2
+    text: |
+      Begründen Sie, dass der jährliche Umsatz nach diesem Modell nie unter 4 GE/Jahr sinkt.
+    loesung: |
+      Es gilt $1{,}5t^2\ge0$ und $e^{-0{,}5t}>0$, also ist auch das Produkt nie negativ. (1 P)
+
+      Damit ist $u(t)\ge4$ für alle $t\ge0$. (1 P)

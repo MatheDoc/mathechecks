@@ -174,6 +174,42 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "produktlebenszyklus",
+   "titel": "Produktlebenszyklus",
+   "checks": [
+    {
+     "id": "analysis__produktlebenszyklus__01",
+     "nr": 1,
+     "kurz": "Graph interpretieren",
+     "kann": "den Graphen einer Produktlebenszyklusfunktion im Sachzusammenhang interpretieren."
+    },
+    {
+     "id": "analysis__produktlebenszyklus__02",
+     "nr": 2,
+     "kurz": "Ableitungsgraph interpretieren",
+     "kann": "den Graphen der Ableitung einer Produktlebenszyklusfunktion interpretieren."
+    },
+    {
+     "id": "analysis__produktlebenszyklus__03",
+     "nr": 3,
+     "kurz": "Kennzahlen (ohne Integral)",
+     "kann": "Kennzahlen des Produktlebenszyklus berechnen (ohne Integration)."
+    },
+    {
+     "id": "analysis__produktlebenszyklus__04",
+     "nr": 4,
+     "kurz": "Gesamtabsatz graphisch",
+     "kann": "den Gesamtabsatz als Fläche unter dem Graphen deuten und abschätzen."
+    },
+    {
+     "id": "analysis__produktlebenszyklus__05",
+     "nr": 5,
+     "kurz": "Kennzahlen (mit Integral)",
+     "kann": "Kennzahlen des Produktlebenszyklus mit Integralen berechnen."
+    }
+   ]
+  },
+  {
    "slug": "quadratische-funktionen",
    "titel": "Quadratische Funktionen",
    "checks": [
@@ -284,6 +320,48 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "In der Stichprobe werden 9 Bücher nicht abgeholt. Ein Mitarbeiter sagt: „Damit ist bewiesen, dass die App nichts bringt.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "9 liegt nicht im Ablehnungsbereich, denn $9>7$. Die Nullhypothese wird beibehalten. (1 P)\n\nBewiesen ist sie damit nicht: Das Ergebnis reicht nur nicht aus, um sie zu verwerfen. Es kann ein Fehler 2. Art vorliegen. (1 P)\n\nBei einem Anteil von 30 % wären im Mittel $40\\cdot0{,}3=12$ nicht abgeholte Bücher zu erwarten. 9 sind weniger, das spricht sogar eher für die App. Die Aussage ist falsch. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la1-absatz-ablesen",
+   "kurz": "Trinkflasche",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Das Diagramm zeigt den monatlichen Absatz $a(t)$ der Trinkflasche „Durstlos“ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.\n\n![Monatlicher Absatz der Trinkflasche](la1-absatz-ablesen.png){width=64%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__01"
+     ],
+     "punkte": 3,
+     "text": "Die Geschäftsführung möchte sich einen Überblick über den Verkauf verschaffen. Geben Sie den Absatz bei der Markteinführung sowie den Zeitpunkt und die Höhe des höchsten monatlichen Absatzes an.\n",
+     "loesung": "Bei der Markteinführung beträgt der Absatz 2 ME/Monat ($y$-Achsenabschnitt). (1 P)\n\nDer höchste Absatz wird nach 6 Monaten erreicht (Hochpunkt). (1 P)\n\nEr beträgt 12 ME/Monat. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__01"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie näherungsweise, wann der Absatz am stärksten steigt und wann er am stärksten zurückgeht.\n",
+     "loesung": "Der Absatz steigt am ersten Wendepunkt am stärksten, nach etwa 1,5 Monaten. (1 P)\n\nEr geht am zweiten Wendepunkt am stärksten zurück, nach etwa 10 Monaten. (1 P)\n\nAbweichungen bis zu einem Monat sind in Ordnung.\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__01"
+     ],
+     "punkte": 2,
+     "text": "Beschreiben Sie, wie sich der Absatz von der Markteinführung bis zu seinem höchsten Wert entwickelt. Verwenden Sie dabei die Begriffe „progressiv“ und „degressiv“.\n",
+     "loesung": "Bis etwa 1,5 Monate nach der Markteinführung steigt der Absatz progressiv, also immer schneller. (1 P)\n\nDanach steigt er bis zum Hochpunkt nach 6 Monaten degressiv, also immer langsamer. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__01"
+     ],
+     "punkte": 2,
+     "text": "Für die Planung ist wichtig, ob sich die Trinkflasche auf Dauer verkauft. Beschreiben Sie, welche Entwicklung der Graph langfristig erwarten lässt.\n",
+     "loesung": "Der Graph nähert sich für große $t$ einer waagerechten Geraden bei etwa 5 ME/Monat. (1 P)\n\nDie Trinkflasche bleibt also am Markt, langfristig werden etwa 5 ME pro Monat verkauft. (1 P)\n"
     }
    ]
   },
@@ -406,6 +484,74 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Angenommen, Ben beantwortet alle acht Gläser richtig. Erläutern Sie, warum damit trotzdem nicht bewiesen ist, dass er den Unterschied schmeckt.\n",
      "loesung": "Auch durch Raten sind acht richtige Antworten möglich, die Wahrscheinlichkeit dafür ist nur sehr klein, nicht null. (1 P)\n\nEs kann also ein Fehler 1. Art vorliegen: Die Behauptung wird anerkannt, obwohl Ben nur rät. Das Ergebnis spricht stark für Ben, beweist es aber nicht. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la2-ableitung-deuten",
+   "kurz": "Kinderzelt",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Das Kinderzelt „Fuchsbau“ wird 15 Monate lang verkauft. Die Funktion $a$ beschreibt den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat), $t$ ist die Zeit in Monaten seit der Markteinführung. Das Diagramm zeigt den Graphen der Ableitung $a'$ für $0\\le t\\le15$.\n\n![Ableitung der Absatzfunktion des Kinderzelts](la2-ableitung-deuten.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__02"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie den Zeitraum, in dem der Absatz steigt, und den Zeitpunkt des höchsten Absatzes. Begründen Sie Ihre Angaben.\n",
+     "loesung": "Für $0<t<10$ ist $a'(t)>0$, der Absatz steigt also in den ersten 10 Monaten. (1 P)\n\nBei $t=10$ wechselt $a'$ das Vorzeichen von $+$ nach $-$. (1 P)\n\nDer höchste Absatz wird nach 10 Monaten erreicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__02"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie, wann der Absatz am stärksten steigt und wann er am stärksten sinkt. Geben Sie auch an, wie stark er zu diesen Zeitpunkten steigt oder sinkt.\n",
+     "loesung": "Der Hochpunkt von $a'$ ist $(5\\mid3)$: Nach 5 Monaten steigt der Absatz am stärksten. (1 P)\n\nEr steigt dort um 3 ME/Monat pro Monat. (1 P)\n\nDer kleinste Wert von $a'$ liegt am Rand bei $t=15$. Am Ende des Verkaufs sinkt der Absatz am stärksten. (1 P)\n\nEr sinkt dort um 9 ME/Monat pro Monat. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__02"
+     ],
+     "punkte": 2,
+     "text": "Ein Praktikant sagt: „Nach dem 10. Monat ist der Graph negativ. Dann wird also kein Kinderzelt mehr verkauft.“ Nehmen Sie dazu Stellung.\n",
+     "loesung": "Die Aussage ist falsch. Das Diagramm zeigt nicht den Absatz, sondern seine Änderung. (1 P)\n\nNegative Werte von $a'$ bedeuten, dass der Absatz kleiner wird. Verkauft wird das Kinderzelt noch bis zum 15. Monat. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la5-ausdruecke-deuten",
+   "kurz": "Campinggeschirr",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz des Campinggeschirrs „Tischlein“ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "In einem Bericht stehen drei Angaben:\n\n$$a(6)=14\\qquad \\int_0^6 a(t)\\,dt=60\\qquad \\frac16\\int_6^{12} a(t)\\,dt=11$$\n\nErläutern Sie die Bedeutung jeder Angabe im Sachzusammenhang.\n",
+     "loesung": "Nach 6 Monaten beträgt der Absatz 14 ME/Monat. (1 P)\n\nIn den ersten 6 Monaten wurden insgesamt 60 ME verkauft. (1 P)\n\nVom Ende des 6. bis zum Ende des 12. Monats wurden durchschnittlich 11 ME pro Monat verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie jeweils einen Ausdruck mit einem Integral an für den Gesamtabsatz im zweiten Jahr und für den durchschnittlichen monatlichen Absatz in den ersten 3 Monaten.\n",
+     "loesung": "Gesamtabsatz im zweiten Jahr: $\\int_{12}^{24}a(t)\\,dt$ (1 P)\n\nDurchschnittlicher Absatz in den ersten 3 Monaten: $\\frac13\\int_0^3a(t)\\,dt$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Von einem anderen Campinggeschirr wurden im ersten Halbjahr insgesamt 48 ME verkauft, im zweiten Halbjahr durchschnittlich 10 ME pro Monat. Berechnen Sie den durchschnittlichen monatlichen Absatz dieses Geschirrs im ganzen ersten Jahr.\n",
+     "loesung": "Im ganzen Jahr wurden $48+6\\cdot10=108$ ME verkauft. (1 P)\n\n$108:12=9$: Das sind durchschnittlich 9 ME pro Monat. (1 P)\n"
     }
    ]
   },
@@ -588,6 +734,75 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Tatsächlich trifft die Spielerin nur die Hälfte ihrer Freiwürfe, viel weniger als behauptet. Berechnen Sie die Wahrscheinlichkeit, dass der Trainer die Behauptung trotzdem nicht verwirft, und beurteilen Sie, ob sein Test geeignet ist.\n",
      "loesung": "Die Behauptung wird bei mindestens einem Treffer nicht verworfen, gerechnet wird mit $p=0{,}5$. (1 P)\n\n$P(X\\geq1)=1-0{,}5^3=0{,}875$ (1 P)\n\nDer Trainer bemerkt die falsche Behauptung also nur mit einer Wahrscheinlichkeit von 12,5 %. (1 P)\n\nDer Test ist dafür kaum geeignet. Der Trainer sollte deutlich mehr Würfe verlangen. (1 P)\n\nAuch richtig: Die falsche Behauptung bleibt mit einer Wahrscheinlichkeit von 87,5 % unentdeckt (Deutung und Urteil je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la3-absatz-berechnen",
+   "kurz": "Picknickdecke",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Der monatliche Absatz der Picknickdecke „Sonntag“ wird beschrieben durch\n\n$$a(t)=(4t+8)\\cdot e^{-0{,}25t},\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie den Absatz bei der Markteinführung und untersuchen Sie, wie sich der Absatz langfristig entwickelt.\n",
+     "loesung": "$a(0)=8\\cdot e^0=8$: Bei der Markteinführung beträgt der Absatz 8 ME/Monat. (1 P)\n\nFür $t\\to\\infty$ geht $e^{-0{,}25t}$ schneller gegen 0, als $4t+8$ wächst. Also gilt $a(t)\\to0$. (1 P)\n\nLangfristig wird fast nichts mehr verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 5,
+     "text": "Die Werbung soll enden, sobald der Absatz seinen höchsten Wert erreicht hat. Berechnen Sie diesen Zeitpunkt und geben Sie den höchsten Absatz exakt an.\n",
+     "loesung": "Produkt- und Kettenregel: $a'(t)=4e^{-0{,}25t}+(4t+8)\\cdot(-0{,}25)e^{-0{,}25t}$ (1 P)\n\n$a'(t)=(2-t)e^{-0{,}25t}$ (1 P)\n\nWegen $e^{-0{,}25t}\\neq0$ ergibt $a'(t)=0$ nur $t=2$. (1 P)\n\n$a'$ wechselt bei $t=2$ das Vorzeichen von $+$ nach $-$. Der höchste Absatz wird nach 2 Monaten erreicht. (1 P)\n\n$a(2)=16e^{-0{,}5}$: Er beträgt $16e^{-0{,}5}$ ME/Monat. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 2,
+     "text": "Untersuchen Sie, ob der Absatz nach diesem Modell irgendwann genau null ist.\n",
+     "loesung": "$a(t)=0$ ergibt $4t+8=0$, weil $e^{-0{,}25t}\\neq0$ ist, also $t=-2$. (1 P)\n\nDieser Wert liegt vor der Markteinführung. Der Absatz wird nach dem Modell also nie genau null. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la6-saisonartikel",
+   "kurz": "Sonnenhut",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Den Sonnenhut „Schattenspender“ verkauft die Waldkante GmbH nur im Sommer. Die Saison dauert 12 Wochen. Der wöchentliche Absatz wird beschrieben durch\n\n$$a(t)=-0{,}5t^2+6t,\\qquad 0\\le t\\le12.$$\n\nDabei ist $t$ die Zeit in Wochen seit Saisonbeginn und $a(t)$ der Absatz in Mengeneinheiten pro Woche (ME/Woche).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Rund um den Zeitpunkt des höchsten Absatzes sollen Aushilfen eingestellt werden. Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.\n",
+     "loesung": "$a'(t)=-t+6=0$ ergibt $t=6$. (1 P)\n\nWegen $a^{\\prime\\prime}(6)=-1<0$ ist der Absatz nach 6 Wochen am höchsten. (1 P)\n\n$a(6)=-18+36=18$: Er beträgt dann 18 ME/Woche. (1 P)\n\nAuch richtig: Der Graph ist eine nach unten geöffnete Parabel mit den Nullstellen 0 und 12, der Scheitelpunkt liegt also bei $t=6$ (zwei Punkte).\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Die Produktion findet schon im Winter statt. Berechnen Sie, wie viele ME für die ganze Saison gebraucht werden.\n",
+     "loesung": "Gesucht ist $\\int_0^{12}(-0{,}5t^2+6t)\\,dt$. (1 P)\n\nStammfunktion: $A(t)=-\\frac16t^3+3t^2$ (1 P)\n\n$A(12)-A(0)=-288+432=144$: Es werden 144 ME gebraucht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03",
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Zeigen Sie, dass der durchschnittliche wöchentliche Absatz genau zwei Drittel des höchsten wöchentlichen Absatzes beträgt.\n",
+     "loesung": "Durchschnittlich werden $\\frac{144}{12}=12$ ME pro Woche verkauft. (1 P)\n\nDer höchste Absatz ist 18 ME/Woche, und $\\frac{12}{18}=\\frac23$. (1 P)\n\nWer mit falschen Zwischenwerten richtig weiterrechnet, erhält den ersten Punkt.\n"
     }
    ]
   },
@@ -838,6 +1053,40 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Die Tabelle zeigt für verschiedene Stichprobenumfänge $n$, ab wie vielen Interessierten der Verleih eingeführt würde. Dazu ist angegeben, mit welcher Wahrscheinlichkeit er eingeführt wird, obwohl nur 15 % Interesse haben, und mit welcher Wahrscheinlichkeit er nicht eingeführt wird, obwohl 25 % Interesse haben.\n\n$$\n\\begin{array}{l|cccc}\nn&50&100&150&200\\\\ \\hline\n\\text{Einführung ab}&13&22&31&39\\\\\n\\text{Einführung trotz }p=0{,}15&3{,}0\\,\\%&3{,}9\\,\\%&3{,}8\\,\\%&5{,}0\\,\\%\\\\\n\\text{keine Einführung trotz }p=0{,}25&51{,}1\\,\\%&21{,}1\\,\\%&9{,}1\\,\\%&2{,}8\\,\\%\n\\end{array}\n$$\n\nJede Befragung kostet Geld. Bestimmen Sie den kleinsten Stichprobenumfang aus der Tabelle, bei dem beide Wahrscheinlichkeiten höchstens 10 % betragen. Deuten Sie außerdem den Wert 51,1 % im Sachzusammenhang.\n",
      "loesung": "Die Wahrscheinlichkeit für eine Einführung trotz zu geringen Interesses liegt überall unter 10 %. Entscheidend ist also die letzte Zeile. (1 P)\n\nDort liegt der Wert erst ab $n=150$ unter 10 %. Es sollten 150 Personen befragt werden. (1 P)\n\nDeutung: Haben tatsächlich 25 % Interesse, würde sich der Verleih lohnen. (1 P)\n\nBei nur 50 Befragten würde er dann trotzdem mit einer Wahrscheinlichkeit von 51,1 % nicht eingeführt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la4-gesamtabsatz-schaetzen",
+   "kurz": "Moskitonetz",
+   "teil": "A",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Das Moskitonetz „Summstopp“ wurde 12 Monate lang verkauft. Das Diagramm zeigt den monatlichen Absatz $a(t)$ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.\n\n![Monatlicher Absatz des Moskitonetzes mit markierter Fläche](la4-gesamtabsatz-schaetzen.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__04"
+     ],
+     "punkte": 2,
+     "text": "Erläutern Sie, was der Inhalt der markierten Fläche im Sachzusammenhang angibt.\n",
+     "loesung": "Der Flächeninhalt gibt den Gesamtabsatz in ME an, (1 P)\n\nund zwar vom Ende des 4. bis zum Ende des 8. Monats. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__04"
+     ],
+     "punkte": 4,
+     "text": "Die genauen Verkaufszahlen liegen noch nicht vor. Schätzen Sie den Inhalt der markierten Fläche mit Rechtecken der Breite 2 nach unten und nach oben ab.\n",
+     "loesung": "Abgelesen: $a(4)=8$, $a(6)=13{,}5$ und $a(8)=16$ (1 P)\n\nDer Absatz steigt zwischen $t=4$ und $t=8$. Die Rechtecke unter dem Graphen haben deshalb die Höhe am linken Rand, die anderen die Höhe am rechten Rand. (1 P)\n\nNach unten: $2\\cdot8+2\\cdot13{,}5=43$ (1 P)\n\nNach oben: $2\\cdot13{,}5+2\\cdot16=59$. Es wurden zwischen 43 ME und 59 ME verkauft. (1 P)\n\nAblesefehler bis 0,5 ME/Monat sind in Ordnung.\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__04"
+     ],
+     "punkte": 2,
+     "text": "Im Jahresbericht steht: „Im markierten Zeitraum wurden durchschnittlich 16 ME pro Monat verkauft.“ Prüfen Sie diese Aussage mithilfe des Diagramms.\n",
+     "loesung": "Der Absatz erreicht 16 ME/Monat erst am Ende dieses Zeitraums, vorher ist er kleiner. (1 P)\n\nDer Durchschnitt muss also unter 16 ME/Monat liegen. Die Aussage ist falsch. (1 P)\n\nAuch richtig: 16 ME pro Monat ergäben $4\\cdot16=64$ ME (ein Punkt). Das große Rechteck der Höhe 16 ragt über den Graphen hinaus, es waren also weniger (ein Punkt). Oder mit der Abschätzung nach oben: Höchstens 59 ME in 4 Monaten sind höchstens 14,75 ME pro Monat.\n"
     }
    ]
   },
@@ -1331,6 +1580,56 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-lb2-gesamtabsatz",
+   "kurz": "Faltschüssel",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Faltschüssel „Spülfix“ wurde genau ein Jahr lang verkauft. Der monatliche Absatz wird beschrieben durch\n\n$$a(t)=(12t-t^2)\\cdot e^{-0{,}125t},\\qquad 0\\le t\\le12.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Nach dem Verkaufsende zieht die Waldkante GmbH Bilanz. Berechnen Sie, wie viele ME insgesamt verkauft wurden.\n",
+     "loesung": "$\\int_0^{12}a(t)\\,dt$ (1 P)\n\n$\\approx143{,}85$: Insgesamt wurden etwa 143,85 ME verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie den durchschnittlichen monatlichen Absatz im zweiten Halbjahr.\n",
+     "loesung": "$\\frac16\\int_6^{12}a(t)\\,dt$ (1 P)\n\n$\\approx8{,}70$: Im zweiten Halbjahr wurden durchschnittlich etwa 8,70 ME pro Monat verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Sobald insgesamt 100 ME verkauft waren, hatte die Faltschüssel ihre Entwicklungskosten gedeckt. Bestimmen Sie, wann das der Fall war.\n",
+     "loesung": "Gesucht ist $z$ mit $\\int_0^{z}a(t)\\,dt=100$. (1 P)\n\nDer Rechner liefert im Bereich $0\\le z\\le12$ nur $z\\approx6{,}51$. (1 P)\n\nNach etwa 6,5 Monaten waren 100 ME verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Die Vertriebsleitung behauptet, dass mehr als 60 % aller Faltschüsseln schon im ersten Halbjahr verkauft wurden. Prüfen Sie diese Behauptung.\n",
+     "loesung": "Im ersten Halbjahr: $\\int_0^6a(t)\\,dt\\approx91{,}66$ ME (1 P)\n\n$\\frac{91{,}66}{143{,}85}\\approx0{,}637$, also etwa 63,7 % (1 P)\n\nDas ist mehr als 60 %, die Behauptung stimmt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Alle Faltschüsseln wurden schon vor dem Verkaufsstart hergestellt, insgesamt 150 ME. Als nur noch 20 ME im Lager waren, wurde eine neue Werbung gestartet. Bestimmen Sie, wie hoch der monatliche Absatz zu diesem Zeitpunkt war.\n",
+     "loesung": "Bis dahin waren $150-20=130$ ME verkauft. Gesucht ist also $z$ mit $\\int_0^{z}a(t)\\,dt=130$. (1 P)\n\nDer Rechner liefert im Bereich $0\\le z\\le12$ nur $z\\approx8{,}89$. (1 P)\n\n$a(8{,}89)\\approx9{,}10$: Der Absatz betrug etwa 9,10 ME/Monat. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb1-messreihe",
    "kurz": "Messreihe",
    "teil": "B",
@@ -1438,6 +1737,48 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Es bleibt bei der Grenze von höchstens 28 Fällen. Eine Verbesserung soll mit einer Wahrscheinlichkeit von mindestens 95 % erkannt werden. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil dafür höchstens noch sein darf.\n",
      "loesung": "Die Verbesserung wird erkannt, wenn es höchstens 28 Käufe mit Fragen gibt. Gesucht ist also das größte $p$ mit $P(X\\leq28)\\geq0{,}95$ bei $n=150$. (1 P)\n\nProbieren: Für $p=0{,}14$ ist $P(X\\leq28)\\approx0{,}9568\\geq0{,}95$. (1 P)\n\nFür $p=0{,}15$ ist $P(X\\leq28)\\approx0{,}9119<0{,}95$. (1 P)\n\nDer Anteil darf höchstens noch 14 % betragen. (1 P)\n\nAuch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-lb1-trekkingschirm",
+   "kurz": "Trekkingschirm",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Der monatliche Absatz des Trekkingschirms „Wolkenbruch“ wird beschrieben durch\n\n$$a(t)=(6t+3)\\cdot e^{-0{,}25t}+5,\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Der Trekkingschirm soll dauerhaft im Sortiment bleiben. Bestimmen Sie den Absatz bei der Markteinführung und den Absatz, mit dem langfristig zu rechnen ist.\n",
+     "loesung": "$a(0)=3+5=8$: Bei der Markteinführung beträgt der Absatz 8 ME/Monat. (1 P)\n\nFür $t\\to\\infty$ gilt $(6t+3)\\cdot e^{-0{,}25t}\\to0$, also $a(t)\\to5$. (1 P)\n\nLangfristig ist mit etwa 5 ME/Monat zu rechnen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie, wann der monatliche Absatz am höchsten ist und wie hoch er dann ist.\n",
+     "loesung": "Produkt- und Kettenregel: $a'(t)=6e^{-0{,}25t}+(6t+3)\\cdot(-0{,}25)e^{-0{,}25t}$\n\nZusammengefasst: $a'(t)=(-1{,}5t+5{,}25)\\cdot e^{-0{,}25t}$ (1 P)\n\n$a'(t)=0$ ergibt $-1{,}5t+5{,}25=0$, also $t=3{,}5$. (1 P)\n\n$a'$ wechselt dort das Vorzeichen von $+$ nach $-$. Der Absatz ist nach 3,5 Monaten am höchsten. (1 P)\n\n$a(3{,}5)\\approx15{,}00$: Er beträgt dann etwa 15 ME/Monat. (1 P)\n\nAuch richtig: den Hochpunkt des Graphen von $a$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Kurz bevor der Absatz am stärksten zurückgeht, soll eine neue Farbe erscheinen. Berechnen Sie, wann der Absatz am stärksten zurückgeht, und geben Sie die Änderungsrate zu diesem Zeitpunkt an.\n",
+     "loesung": "Produkt- und Kettenregel: $a^{\\prime\\prime}(t)=-1{,}5e^{-0{,}25t}+(-1{,}5t+5{,}25)\\cdot(-0{,}25)e^{-0{,}25t}$\n\nZusammengefasst: $a^{\\prime\\prime}(t)=(0{,}375t-2{,}8125)\\cdot e^{-0{,}25t}$ (1 P)\n\n$a^{\\prime\\prime}(t)=0$ ergibt $t=7{,}5$. (1 P)\n\n$a^{\\prime\\prime}$ wechselt dort das Vorzeichen von $-$ nach $+$, $a'$ hat also ein Minimum. Der Absatz geht nach 7,5 Monaten am stärksten zurück. (1 P)\n\n$a'(7{,}5)\\approx-0{,}92$: Er sinkt dann um etwa 0,92 ME/Monat pro Monat. (1 P)\n\nAuch richtig: den Tiefpunkt des Graphen von $a'$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Änderungsrate je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Liegt der Absatz über 12 ME/Monat, braucht das Lager eine zusätzliche Aushilfe. Bestimmen Sie, wie lange die Aushilfe gebraucht wird.\n",
+     "loesung": "Ansatz: $a(t)=12$ (1 P)\n\nDer Rechner liefert $t_1\\approx0{,}997$ und $t_2\\approx7{,}893$. Dazwischen liegt der Absatz über 12 ME/Monat. (1 P)\n\n$7{,}893-0{,}997\\approx6{,}90$: Die Aushilfe wird knapp 7 Monate gebraucht. (1 P)\n"
     }
    ]
   },
@@ -1646,6 +1987,48 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-lb4-umsatz",
+   "kurz": "Zeltdach",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Der jährliche Umsatz mit dem Zeltdach „Himmelweit“ wird beschrieben durch\n\n$$u(t)=1{,}5t^2\\cdot e^{-0{,}5t}+4,\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Jahren seit der Markteinführung und $u(t)$ der Umsatz in Geldeinheiten pro Jahr (GE/Jahr).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie, wann der jährliche Umsatz am höchsten ist und wie hoch er dann ist.\n",
+     "loesung": "$u'(t)=3t\\cdot e^{-0{,}5t}+1{,}5t^2\\cdot(-0{,}5)e^{-0{,}5t}=(3t-0{,}75t^2)\\cdot e^{-0{,}5t}$ (1 P)\n\n$3t-0{,}75t^2=0$ ergibt $t=0$ oder $t=4$. (1 P)\n\nBei $t=4$ wechselt $u'$ das Vorzeichen von $+$ nach $-$, der Umsatz ist also nach 4 Jahren am höchsten. (1 P)\n\n$u(4)\\approx7{,}25$: Er beträgt dann etwa 7,25 GE/Jahr. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 5,
+     "text": "Die Geschäftsführung möchte wissen, wann sich der Umsatz besonders schnell verändert. Berechnen Sie, wann der Umsatz am stärksten steigt und wann er am stärksten zurückgeht.\n",
+     "loesung": "$u^{\\prime\\prime}(t)=(3-1{,}5t)\\cdot e^{-0{,}5t}+(3t-0{,}75t^2)\\cdot(-0{,}5)e^{-0{,}5t}$\n\nZusammengefasst: $u^{\\prime\\prime}(t)=(0{,}375t^2-3t+3)\\cdot e^{-0{,}5t}$ (1 P)\n\n$0{,}375t^2-3t+3=0$ ergibt $t_1\\approx1{,}17$ und $t_2\\approx6{,}83$. (1 P)\n\nBei $t_1$ wechselt $u^{\\prime\\prime}$ von $+$ nach $-$, bei $t_2$ von $-$ nach $+$. (1 P)\n\nDer Umsatz steigt nach etwa 1,17 Jahren am stärksten ($u'(1{,}17)\\approx1{,}38>0$). (1 P)\n\nEr geht nach etwa 6,83 Jahren am stärksten zurück ($u'(6{,}83)\\approx-0{,}48<0$). (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Sobald der Umsatz nach seinem höchsten Wert wieder auf 5 GE/Jahr gesunken ist, soll das Zeltdach überarbeitet werden. Bestimmen Sie diesen Zeitpunkt.\n",
+     "loesung": "Ansatz: $u(t)=5$ (1 P)\n\nDer Rechner liefert $t_1\\approx1{,}07$ und $t_2\\approx10{,}04$. (1 P)\n\nBei $t_1$ steigt der Umsatz noch. Gesucht ist $t_2$: Das Zeltdach soll nach etwa 10 Jahren überarbeitet werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass der jährliche Umsatz nach diesem Modell nie unter 4 GE/Jahr sinkt.\n",
+     "loesung": "Es gilt $1{,}5t^2\\ge0$ und $e^{-0{,}5t}>0$, also ist auch das Produkt nie negativ. (1 P)\n\nDamit ist $u(t)\\ge4$ für alle $t\\ge0$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb3-rechteck",
    "kurz": "Rechteck unter einer Geraden",
    "teil": "B",
@@ -1788,6 +2171,48 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Beide Seiten testen auf einem Signifikanzniveau von 5 %. Sie werten gemeinsam 120 neue Essen aus: Ab 52 vegetarischen Essen sieht sich die Schülervertretung bestätigt, bei höchstens 33 der Betreiber. Der Anteil ist aber unverändert 35 %. Berechnen Sie die Wahrscheinlichkeit, dass sich trotzdem eine der beiden Seiten bestätigt sieht. Erklären Sie, warum diese Wahrscheinlichkeit über 5 % liegen kann, obwohl beide das Signifikanzniveau einhalten.\n",
      "loesung": "$P(X\\geq52)\\approx0{,}0359$ mit $n=120$ und $p=0{,}35$ (1 P)\n\n$P(X\\leq33)\\approx0{,}0499$ (1 P)\n\nBeides kann nicht zugleich eintreten: $0{,}0359+0{,}0499=0{,}0858$ (ungerundet $0{,}0859$), also etwa 8,6 % (1 P)\n\nDas Signifikanzniveau begrenzt den Fehler 1. Art nur für jeden Test einzeln. Bei zwei Tests gibt es zwei Möglichkeiten für einen Irrtum. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-lb3-nachfolger",
+   "kurz": "Nachfolgemodell",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Das Taschenmesser „Kerbe“ verkauft sich immer schlechter. Deshalb bringt die Waldkante GmbH das Nachfolgemodell „Kerbe Plus“ heraus, verkauft das alte Modell aber weiter. Der monatliche Absatz wird beschrieben durch\n\n$$a(t)=12e^{-0{,}25t}\\ \\text{(altes Modell)}\\qquad n(t)=5t\\cdot e^{-0{,}25t}\\ \\text{(neues Modell)},\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Einführung des neuen Modells. Der Absatz wird in Mengeneinheiten pro Monat (ME/Monat) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie, ab wann sich das neue Modell besser verkauft als das alte.\n",
+     "loesung": "Ansatz: $5t\\cdot e^{-0{,}25t}=12e^{-0{,}25t}$ (1 P)\n\nWegen $e^{-0{,}25t}\\neq0$ folgt $5t=12$, also $t=2{,}4$. (1 P)\n\nFür $t>2{,}4$ ist $5t>12$. Nach 2,4 Monaten verkauft sich das neue Modell besser. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Beide Modelle werden auf derselben Maschine hergestellt. Berechnen Sie, wann der gemeinsame Absatz beider Modelle am höchsten ist und wie hoch er dann ist.\n",
+     "loesung": "Gemeinsamer Absatz: $s(t)=(5t+12)\\cdot e^{-0{,}25t}$ (1 P)\n\n$s'(t)=5e^{-0{,}25t}+(5t+12)\\cdot(-0{,}25)e^{-0{,}25t}$\n\nZusammengefasst und null gesetzt: $s'(t)=(2-1{,}25t)\\cdot e^{-0{,}25t}=0$ ergibt $t=1{,}6$. (1 P)\n\n$s'$ wechselt dort das Vorzeichen von $+$ nach $-$. Der gemeinsame Absatz ist nach 1,6 Monaten am höchsten. (1 P)\n\n$s(1{,}6)\\approx13{,}41$: Er beträgt dann etwa 13,41 ME/Monat. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, von welchem Modell im ersten Jahr nach der Einführung des neuen Modells insgesamt mehr verkauft wird und wie groß der Unterschied ist.\n",
+     "loesung": "Altes Modell: $\\int_0^{12}a(t)\\,dt\\approx45{,}61$ ME (1 P)\n\nNeues Modell: $\\int_0^{12}n(t)\\,dt\\approx64{,}07$ ME (1 P)\n\nVom neuen Modell werden etwa 18,46 ME mehr verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Erläutern Sie, was $\\int_3^{12}(n(t)-a(t))\\,dt$ im Sachzusammenhang angibt.\n",
+     "loesung": "Das Integral gibt an, wie viele ME vom neuen Modell insgesamt mehr verkauft werden als vom alten, (1 P)\n\nund zwar vom Ende des 3. bis zum Ende des 12. Monats. (1 P)\n"
     }
    ]
   },
@@ -1968,6 +2393,49 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Für Stadt C schlägt ein Mitarbeiter vor: „Wir befragen einfach mehr Gäste und lassen die Grenze, ab der wir von einem Anstieg ausgehen, unverändert. Dann werden beide Fehler unwahrscheinlicher.“ Beurteilen Sie diesen Vorschlag.\n",
      "loesung": "Bei mehr Befragten wird es wahrscheinlicher, dass die unveränderte Grenze erreicht wird. (1 P)\n\nDie Wahrscheinlichkeit für den Fehler 2. Art sinkt dadurch, die für den Fehler 1. Art steigt aber. Die Behauptung ist falsch. (1 P)\n\nDamit beide Wahrscheinlichkeiten sinken können, muss mit dem Stichprobenumfang auch die Grenze passend erhöht werden. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-lb5-lagerbestand",
+   "kurz": "Regenponcho",
+   "teil": "B",
+   "anspruch": 5,
+   "firma": "kurz",
+   "einleitung": "Der Regenponcho „Platzregen“ soll 15 Monate lang verkauft werden. Für den monatlichen Absatz wird erwartet:\n\n$$a(t)=-0{,}03t^3+0{,}45t^2,\\qquad 0\\le t\\le15.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Die Produktion beginnt mit der Markteinführung. Hergestellt werden 15 Monate lang gleichmäßig 9 ME pro Monat. Was nicht sofort verkauft wird, kommt in ein Lager, das am Anfang leer ist.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, wie viele ME in den 15 Monaten insgesamt verkauft werden.\n",
+     "loesung": "$\\int_0^{15}a(t)\\,dt$ (1 P)\n\n$\\approx126{,}56$: Insgesamt werden etwa 126,56 ME verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Reste sollen am Ende im Werksverkauf angeboten werden. Berechnen Sie, wie viele ME nach 15 Monaten übrig sind.\n",
+     "loesung": "Hergestellt werden $15\\cdot9=135$ ME. (1 P)\n\n$135-126{,}56=8{,}44$: Es sind etwa 8,44 ME übrig. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Zeitweise wird mehr verkauft als hergestellt. Bestimmen Sie diesen Zeitraum.\n",
+     "loesung": "Ansatz: $a(t)=9$ (1 P)\n\nDer Rechner liefert im Bereich $0\\le t\\le15$ die Lösungen $t_1\\approx5{,}67$ und $t_2\\approx13{,}31$. (1 P)\n\nEtwa 5,67 Monate bis 13,31 Monate nach der Markteinführung wird mehr verkauft als hergestellt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03",
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 4,
+     "text": "Untersuchen Sie, ob der Vorrat im Lager jederzeit ausreicht, um alle Bestellungen sofort zu erfüllen.\n",
+     "loesung": "Bis $t\\approx5{,}67$ wächst der Vorrat von 0 an. Danach wird mehr verkauft als hergestellt, und er schrumpft bis $t\\approx13{,}31$. Anschließend wächst er wieder. Entscheidend ist also $t\\approx13{,}31$. (1 P)\n\nBis dahin hergestellt: $13{,}31\\cdot9\\approx119{,}8$ ME (1 P)\n\nBis dahin verkauft: $\\int_0^{13{,}31}a(t)\\,dt\\approx118{,}3$ ME (1 P)\n\nEs bleiben etwa 1,5 ME im Lager. Der Vorrat reicht also jederzeit aus, wenn auch knapp. (1 P)\n\nAuch richtig: das lokale Minimum der Bestandsfunktion $L(t)=9t-\\int_0^t a(s)\\,ds$ mit dem Rechner bestimmen.\n"
     }
    ]
   },

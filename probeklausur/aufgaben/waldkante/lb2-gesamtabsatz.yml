@@ -1,0 +1,58 @@
+id: waldkante-lb2-gesamtabsatz
+kurz: Faltschüssel
+teil: B
+anspruch: 1
+firma: kurz
+einleitung: |
+  Die Faltschüssel „Spülfix“ wurde genau ein Jahr lang verkauft. Der monatliche Absatz wird beschrieben durch
+
+  $$a(t)=(12t-t^2)\cdot e^{-0{,}125t},\qquad 0\le t\le12.$$
+
+  Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 2
+    text: |
+      Nach dem Verkaufsende zieht die Waldkante GmbH Bilanz. Berechnen Sie, wie viele ME insgesamt verkauft wurden.
+    loesung: |
+      $\int_0^{12}a(t)\,dt$ (1 P)
+
+      $\approx143{,}85$: Insgesamt wurden etwa 143,85 ME verkauft. (1 P)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 2
+    text: |
+      Berechnen Sie den durchschnittlichen monatlichen Absatz im zweiten Halbjahr.
+    loesung: |
+      $\frac16\int_6^{12}a(t)\,dt$ (1 P)
+
+      $\approx8{,}70$: Im zweiten Halbjahr wurden durchschnittlich etwa 8,70 ME pro Monat verkauft. (1 P)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    text: |
+      Sobald insgesamt 100 ME verkauft waren, hatte die Faltschüssel ihre Entwicklungskosten gedeckt. Bestimmen Sie, wann das der Fall war.
+    loesung: |
+      Gesucht ist $z$ mit $\int_0^{z}a(t)\,dt=100$. (1 P)
+
+      Der Rechner liefert im Bereich $0\le z\le12$ nur $z\approx6{,}51$. (1 P)
+
+      Nach etwa 6,5 Monaten waren 100 ME verkauft. (1 P)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    text: |
+      Die Vertriebsleitung behauptet, dass mehr als 60 % aller Faltschüsseln schon im ersten Halbjahr verkauft wurden. Prüfen Sie diese Behauptung.
+    loesung: |
+      Im ersten Halbjahr: $\int_0^6a(t)\,dt\approx91{,}66$ ME (1 P)
+
+      $\frac{91{,}66}{143{,}85}\approx0{,}637$, also etwa 63,7 % (1 P)
+
+      Das ist mehr als 60 %, die Behauptung stimmt. (1 P)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    text: |
+      Alle Faltschüsseln wurden schon vor dem Verkaufsstart hergestellt, insgesamt 150 ME. Als nur noch 20 ME im Lager waren, wurde eine neue Werbung gestartet. Bestimmen Sie, wie hoch der monatliche Absatz zu diesem Zeitpunkt war.
+    loesung: |
+      Bis dahin waren $150-20=130$ ME verkauft. Gesucht ist also $z$ mit $\int_0^{z}a(t)\,dt=130$. (1 P)
+
+      Der Rechner liefert im Bereich $0\le z\le12$ nur $z\approx8{,}89$. (1 P)
+
+      $a(8{,}89)\approx9{,}10$: Der Absatz betrug etwa 9,10 ME/Monat. (1 P)
