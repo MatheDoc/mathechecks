@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: zufallsgroessen
 gebiet: stochastik
-page_css: /assets/css/video.css?v=20261229-blau
+page_css: /assets/css/video.css?v=20261230-hoehe
 permalink: /lernbereiche/stochastik/zufallsgroessen/video.html
 ---
 

@@ -29,7 +29,16 @@
 
 /* Leiste oben (Handy, halber Bildschirm): so hoch, dass das ganze Video ohne Scrollen zu sehen ist */
 html.leiste-oben .vid-frame {
-    height: clamp(440px, 100dvh - 345px, 720px);
+    /* Alles über und unter dem Video: Kopf, Kartenkopf, Abstände, Werkzeugleiste */
+    --video-rest: 233px;
+    align-self: flex-start;
+    width: calc(clamp(440px, 100dvh - var(--video-rest), 720px) * 9 / 16);
+    height: auto;
+}
+
+/* Ohne Werkzeugleiste unten */
+html.leiste-oben.kompakt .vid-frame {
+    --video-rest: 167px;
 }
 
 .vid-extern {

@@ -8,7 +8,7 @@ module_key: video
 published: true
 lernbereich: ganzrationale-oekonomische-funktionen
 gebiet: analysis
-page_css: /assets/css/video.css?v=20261229-blau
+page_css: /assets/css/video.css?v=20261230-hoehe
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/video.html
 ---
 
