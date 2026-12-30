@@ -1,0 +1,48 @@
+id: waldkante-rb1-campingdusche
+kurz: Campingdusche
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Campingduschen sind Wassersäcke, die sich in der Sonne erwärmen. Die Waldkante GmbH ist einer von vielen Anbietern. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=110e^{-0{,}035x}-14\qquad\text{und}\qquad p_A(x)=0{,}01x^2+0{,}6x+17.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Sättigungsmenge, das Marktgleichgewicht und den Umsatz, den alle Hersteller zusammen im Marktgleichgewicht erzielen.
+    loesung: |
+      $110e^{-0{,}035x}-14=0$, also $x_S\approx58{,}90$ ME (1 P)
+
+      $110e^{-0{,}035x}-14=0{,}01x^2+0{,}6x+17$, also $x_G\approx22{,}67$ ME (1 P)
+
+      $p_G\approx35{,}74$ GE/ME (1 P)
+
+      Umsatz: $x_G\cdot p_G\approx810$ GE (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__04]
+    punkte: 5
+    text: |
+      Prüfen Sie die Aussage: „Im Marktgleichgewicht ist die Konsumentenrente mehr als doppelt so groß wie die Produzentenrente.“
+    loesung: |
+      Marktgleichgewicht: $p_N(x)=p_A(x)$ ergibt $x_G\approx22{,}67$ ME und $p_G\approx35{,}74$ GE/ME. (1 P)
+
+      $KR=\int_0^{x_G}p_N(x)\,dx-x_G\cdot p_G$ und $PR=x_G\cdot p_G-\int_0^{x_G}p_A(x)\,dx$ (1 P)
+
+      $KR\approx594$ GE (1 P)
+
+      $PR\approx232$ GE (1 P)
+
+      $2\cdot232=464<594$, die Aussage ist richtig. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 3
+    text: |
+      In einem heißen Sommer legt der Staat den Preis auf 28 GE/ME fest. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.
+    loesung: |
+      Nachgefragte Menge: $p_N(x)=28$, also $x\approx27{,}51$ ME (1 P)
+
+      Angebotene Menge: $p_A(x)=28$, also $x\approx14{,}72$ ME (1 P)
+
+      Nachfrageüberschuss von etwa $27{,}51-14{,}72=12{,}79$ ME (1 P)

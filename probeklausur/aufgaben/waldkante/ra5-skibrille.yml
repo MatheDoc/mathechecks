@@ -1,0 +1,36 @@
+id: waldkante-ra5-skibrille
+kurz: Skibrille
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Skibrillen mit einem neuartigen Filterglas kommen auf den Markt. Das Diagramm zeigt für alle Hersteller und alle Kundinnen und Kunden zusammen die Angebotsfunktion $p_A$ und die Nachfragefunktion $p_N$ mit $p_N(x)=-3x+60$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Vor der Saison bietet nur die Waldkante GmbH solche Brillen an und verlangt mehr als den Gleichgewichtspreis. Danach verkaufen alle Hersteller zum Gleichgewichtspreis. So schöpft die Waldkante GmbH einen Teil der Konsumentenrente ab.
+
+  ![Nachfrage- und Angebotsfunktion für Skibrillen](ra5-skibrille.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 4
+    text: |
+      Vor der Saison verlangt die Waldkante GmbH 45 GE/ME. Bestimmen Sie den Betrag, der dadurch abgeschöpft wird, und beschreiben Sie, welche Fläche im Diagramm ihm entspricht.
+    loesung: |
+      Gleichgewichtspreis: 24 GE/ME (1 P)
+
+      Beim Preis von 45 GE/ME werden 5 ME nachgefragt. (1 P)
+
+      Abgeschöpfter Betrag: $5\cdot(45-24)=105$ GE (1 P)
+
+      Rechteck von 0 bis 5 ME zwischen den Höhen 24 und 45 GE/ME (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 4
+    text: |
+      Bestimmen Sie den Preis vor der Saison, bei dem der abgeschöpfte Betrag am größten ist.
+    loesung: |
+      Der Gleichgewichtspreis ist 24 GE/ME (Diagramm). Abgeschöpfter Betrag bei der Menge $x$: $A(x)=x\cdot(-3x+60-24)=-3x^2+36x$ (1 P)
+
+      $A'(x)=-6x+36=0$ (1 P)
+
+      $x=6$, Maximum, weil der Graph von $A$ eine nach unten geöffnete Parabel ist (1 P)
+
+      Preis: $p_N(6)=42$ GE/ME (1 P)
+
+      Auch richtig: $A$ hat die Nullstellen 0 und 12, der Scheitelpunkt liegt in der Mitte bei $x=6$ (dafür zwei Punkte).

@@ -282,6 +282,48 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "marktgleichgewicht-vertiefung",
+   "titel": "Marktgleichgewicht - Vertiefung",
+   "checks": [
+    {
+     "id": "analysis__marktgleichgewicht-vertiefung__01",
+     "nr": 1,
+     "kurz": "MGG graphisch (allgemein)",
+     "kann": "die Kennzahlen des Marktgleichgewichts bei beliebigen Angebots- und Nachfragefunktionen graphisch bestimmen."
+    },
+    {
+     "id": "analysis__marktgleichgewicht-vertiefung__02",
+     "nr": 2,
+     "kurz": "MGG berechnen (allgemein)",
+     "kann": "die Kennzahlen des Marktgleichgewichts bei beliebigen Angebots- und Nachfragefunktionen berechnen."
+    },
+    {
+     "id": "analysis__marktgleichgewicht-vertiefung__03",
+     "nr": 3,
+     "kurz": "KR und PR graphisch",
+     "kann": "die Konsumenten- und Produzentenrente graphisch deuten und abschätzen."
+    },
+    {
+     "id": "analysis__marktgleichgewicht-vertiefung__04",
+     "nr": 4,
+     "kurz": "KR und PR berechnen",
+     "kann": "die Konsumenten- und Produzentenrente berechnen und im Sachzusammenhang deuten."
+    },
+    {
+     "id": "analysis__marktgleichgewicht-vertiefung__05",
+     "nr": 5,
+     "kurz": "Abschöpfung der KR",
+     "kann": "den durch einen Teilmarkt abgeschöpften Teil der Konsumentenrente berechnen und den Teilmarktpreis für eine maximale Abschöpfung bestimmen."
+    },
+    {
+     "id": "analysis__marktgleichgewicht-vertiefung__06",
+     "nr": 6,
+     "kurz": "MGG mit Parameter",
+     "kann": "den Einfluss eines Parameters in der Angebots- oder Nachfragefunktion auf das Marktgleichgewicht beurteilen, den Parameter aus einer Bedingung bestimmen und Kennzahlen in Abhängigkeit vom Parameter berechnen."
+    }
+   ]
+  },
+  {
    "slug": "mehrstufige-produktionsprozesse",
    "titel": "Mehrstufige Produktionsprozesse",
    "checks": [
@@ -1188,6 +1230,93 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ra1-schwimmweste",
+   "kurz": "Schwimmweste",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Viele Betriebe stellen Schwimmwesten her, auch die Waldkante GmbH. Das Diagramm zeigt die Nachfragefunktion $p_N$ und die lineare Angebotsfunktion $p_A$ für den gesamten Markt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n\n![Nachfrage- und Angebotsfunktion für Schwimmwesten](ra1-schwimmweste.png){width=62%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__01"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie mithilfe des Diagramms den Höchstpreis, die Sättigungsmenge, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht.\n",
+     "loesung": "Höchstpreis: $p_N(0)=36$ GE/ME (1 P)\n\nSättigungsmenge: Nullstelle von $p_N$ bei 12 ME (1 P)\n\nMarktgleichgewicht: Schnittpunkt bei 8 ME und 20 GE/ME (1 P)\n\nUmsatz: $8\\cdot20=160$ GE (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__03"
+     ],
+     "punkte": 3,
+     "text": "Schätzen Sie die Konsumentenrente mithilfe eines Dreiecks ab. Begründen Sie, ob der tatsächliche Wert größer oder kleiner ist.\n",
+     "loesung": "Dreieck mit der Breite 8 ME und der Höhe $36-20=16$ GE/ME (1 P)\n\n$\\frac{1}{2}\\cdot8\\cdot16=64$ GE (1 P)\n\nDer Graph von $p_N$ verläuft über der schrägen Dreiecksseite. Die Konsumentenrente ist deshalb größer als 64 GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__03"
+     ],
+     "punkte": 3,
+     "text": "Beurteilen Sie mithilfe des Diagramms die Aussage: „Vom Marktgleichgewicht profitieren die Kundinnen und Kunden stärker als die Hersteller.“\n",
+     "loesung": "Die Produzentenrente ist genau ein Dreieck, weil $p_A$ linear ist: $\\frac{1}{2}\\cdot8\\cdot(20-8)=48$ GE (1 P)\n\nDie Konsumentenrente ist größer als das Dreieck mit dem Inhalt $\\frac{1}{2}\\cdot8\\cdot(36-20)=64$ GE. (1 P)\n\nDie Konsumentenrente ist also größer als die Produzentenrente, die Aussage ist richtig. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ra2-kuehlbox",
+   "kurz": "Kühlbox",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH ist einer von vielen Herstellern von Kühlboxen. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-0{,}6x^2+35\\qquad\\text{und}\\qquad p_A(x)=0{,}24x^2+14.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Im Marktgleichgewicht werden 5 ME zu einem Preis von 20 GE/ME verkauft.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__04"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Konsumentenrente und erläutern Sie ihre Bedeutung im Sachzusammenhang.\n",
+     "loesung": "$KR=\\int_0^5\\left(-0{,}6x^2+35\\right)dx-5\\cdot20$ (1 P)\n\n$=\\left[-0{,}2x^3+35x\\right]_0^5-100$ (1 P)\n\n$=-25+175-100=50$ GE (1 P)\n\nSo viel sparen die Kundinnen und Kunden insgesamt, weil manche von ihnen auch mehr als 20 GE/ME bezahlt hätten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__03",
+      "analysis__marktgleichgewicht-vertiefung__04"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie $\\int_0^5 p_A(x)\\,dx$ und erläutern Sie, was dieser Wert über die Hersteller aussagt.\n",
+     "loesung": "$\\left[0{,}08x^3+14x\\right]_0^5$ (1 P)\n\n$=10+70=80$ (1 P)\n\nSo viel, nämlich 80 GE, hätten die Hersteller für die 5 ME insgesamt mindestens verlangt (Angebotsbereitschaft). (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ra3-angelrute",
+   "kurz": "Angelrute",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH möchte Angelruten verkaufen und untersucht den Markt. Für alle Hersteller und alle Kundinnen und Kunden zusammen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=-8x+68\\qquad\\text{und}\\qquad p_A(x)=x^2+2x+12.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie das Marktgleichgewicht.\n",
+     "loesung": "$-8x+68=x^2+2x+12$ (1 P)\n\n$x^2+10x-56=0$ (1 P)\n\n$x_1=4$, $x_2=-14$. Nur $x_G=4$ ME ist sinnvoll, weil Mengen nicht negativ sind. (1 P)\n\n$p_G=p_N(4)=-32+68=36$ GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 4,
+     "text": "Durch ein Gesetz wird der Preis auf 60 GE/ME festgelegt. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.\n",
+     "loesung": "Nachfrage: $-8x+68=60$, also $x=1$ ME (1 P)\n\nAngebot: $x^2+2x+12=60$, also $x^2+2x-48=0$ (1 P)\n\n$x=6$ ME ($x=-8$ entfällt) (1 P)\n\nEs entsteht ein Angebotsüberschuss von $6-1=5$ ME. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-va2-zugvoegel",
    "kurz": "Zugvögel",
    "teil": "A",
@@ -1815,6 +1944,101 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ra4-zeltstange",
+   "kurz": "Zeltstange",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Zeltstangen werden aus Aluminium hergestellt, auch bei der Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_{A,w}$ mit\n\n$$p_N(x)=-4x+60\\qquad\\text{und}\\qquad p_{A,w}(x)=w\\cdot(x+1),\\quad w>0.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Je teurer Aluminium ist, desto größer ist $w$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "text": "Beschreiben Sie, wie sich die Gleichgewichtsmenge und der Gleichgewichtspreis verändern, wenn Aluminium teurer wird. Begründen Sie mithilfe der Graphen.\n",
+     "loesung": "Wird $w$ größer, verläuft der Graph von $p_{A,w}$ höher und steiler. Der Graph von $p_N$ bleibt gleich. (1 P)\n\nDer Schnittpunkt wandert auf der fallenden Nachfragegeraden nach links oben. (1 P)\n\nDie Gleichgewichtsmenge sinkt, der Gleichgewichtspreis steigt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie den Wert von $w$, für den im Marktgleichgewicht 3 ME verkauft werden.\n",
+     "loesung": "Preis bei 3 ME: $p_N(3)=-12+60=48$ GE/ME (1 P)\n\n$w\\cdot(3+1)=48$ (1 P)\n\n$w=12$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie alle Werte von $w$, für die auf dem Markt keine Zeltstangen verkauft werden.\n",
+     "loesung": "Höchstpreis: $p_N(0)=60$, Mindestangebotspreis: $p_{A,w}(0)=w$ (1 P)\n\nFür $w\\geq60$ verlangen die Hersteller mindestens so viel, wie höchstens bezahlt wird. Es wird nichts verkauft. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ra5-skibrille",
+   "kurz": "Skibrille",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Skibrillen mit einem neuartigen Filterglas kommen auf den Markt. Das Diagramm zeigt für alle Hersteller und alle Kundinnen und Kunden zusammen die Angebotsfunktion $p_A$ und die Nachfragefunktion $p_N$ mit $p_N(x)=-3x+60$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Vor der Saison bietet nur die Waldkante GmbH solche Brillen an und verlangt mehr als den Gleichgewichtspreis. Danach verkaufen alle Hersteller zum Gleichgewichtspreis. So schöpft die Waldkante GmbH einen Teil der Konsumentenrente ab.\n\n![Nachfrage- und Angebotsfunktion für Skibrillen](ra5-skibrille.png){width=62%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__05"
+     ],
+     "punkte": 4,
+     "text": "Vor der Saison verlangt die Waldkante GmbH 45 GE/ME. Bestimmen Sie den Betrag, der dadurch abgeschöpft wird, und beschreiben Sie, welche Fläche im Diagramm ihm entspricht.\n",
+     "loesung": "Gleichgewichtspreis: 24 GE/ME (1 P)\n\nBeim Preis von 45 GE/ME werden 5 ME nachgefragt. (1 P)\n\nAbgeschöpfter Betrag: $5\\cdot(45-24)=105$ GE (1 P)\n\nRechteck von 0 bis 5 ME zwischen den Höhen 24 und 45 GE/ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__05"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie den Preis vor der Saison, bei dem der abgeschöpfte Betrag am größten ist.\n",
+     "loesung": "Der Gleichgewichtspreis ist 24 GE/ME (Diagramm). Abgeschöpfter Betrag bei der Menge $x$: $A(x)=x\\cdot(-3x+60-24)=-3x^2+36x$ (1 P)\n\n$A'(x)=-6x+36=0$ (1 P)\n\n$x=6$, Maximum, weil der Graph von $A$ eine nach unten geöffnete Parabel ist (1 P)\n\nPreis: $p_N(6)=42$ GE/ME (1 P)\n\nAuch richtig: $A$ hat die Nullstellen 0 und 12, der Scheitelpunkt liegt in der Mitte bei $x=6$ (dafür zwei Punkte).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ra6-schlitten",
+   "kurz": "Schlitten",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH stellt neben vielen anderen Betrieben Schlitten her. Das Diagramm zeigt für den gesamten Markt die Nachfragefunktion $p_N$, die Angebotsfunktion $p_A$ und das Marktgleichgewicht $P$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Drei Flächen sind mit I, II und III bezeichnet.\n\n![Markt für Schlitten mit den Flächen I, II und III](ra6-schlitten.png){width=62%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__03"
+     ],
+     "punkte": 3,
+     "text": "Erläutern Sie für jede der drei Flächen, was sie im Sachzusammenhang bedeutet.\n",
+     "loesung": "I ist die Konsumentenrente: So viel sparen die Käuferinnen und Käufer, weil manche auch mehr als 20 GE/ME bezahlt hätten. (1 P)\n\nII ist die Produzentenrente: So viel nehmen die Hersteller zusätzlich ein, weil manche auch für weniger als 20 GE/ME verkauft hätten. (1 P)\n\nIII ist die Angebotsbereitschaft: Diesen Betrag hätten die Hersteller für die 30 ME insgesamt mindestens verlangt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__03"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie für die Flächen I und II jeweils einen Term an, mit dem sich ihr Inhalt berechnen lässt.\n",
+     "loesung": "I: $\\int_0^{30}p_N(x)\\,dx-30\\cdot20$ (1 P)\n\nII: $30\\cdot20-\\int_0^{30}p_A(x)\\,dx$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__03",
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "text": "Durch neue Maschinen können alle Hersteller ihren Preis pro ME bei jeder Menge um denselben Betrag senken. Untersuchen Sie, wie sich dadurch das Marktgleichgewicht und die Konsumentenrente verändern.\n",
+     "loesung": "Der Graph von $p_A$ verschiebt sich nach unten, der von $p_N$ bleibt gleich. (1 P)\n\nDer Schnittpunkt wandert nach rechts unten: Die Gleichgewichtsmenge steigt, der Gleichgewichtspreis sinkt. (1 P)\n\nDie Fläche I wird höher und breiter, die Konsumentenrente wird also größer. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-va4-radiosendung",
    "kurz": "Radiosendung",
    "teil": "A",
@@ -2017,6 +2241,33 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Im Jahresbericht steht: „Im markierten Zeitraum wurden durchschnittlich 16 ME pro Monat verkauft.“ Prüfen Sie diese Aussage mithilfe des Diagramms.\n",
      "loesung": "Der Absatz erreicht 16 ME/Monat erst am Ende dieses Zeitraums, vorher ist er kleiner. (1 P)\n\nDer Durchschnitt muss also unter 16 ME/Monat liegen. Die Aussage ist falsch. (1 P)\n\nAuch richtig: 16 ME pro Monat ergäben $4\\cdot16=64$ ME (ein Punkt). Das große Rechteck der Höhe 16 ragt über den Graphen hinaus, es waren also weniger (ein Punkt). Oder mit der Abschätzung nach oben: Höchstens 59 ME in 4 Monaten sind höchstens 14,75 ME pro Monat.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ra7-skistoecke",
+   "kurz": "Skistöcke",
+   "teil": "A",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Wie viele Skistöcke verkauft werden, hängt vom Winter ab. Für den gesamten Markt, auf dem auch die Waldkante GmbH anbietet, gelten die Nachfragefunktion $p_{N,a}$ und die Angebotsfunktion $p_A$ mit\n\n$$p_{N,a}(x)=-2x+a,\\quad a>6,\\qquad\\text{und}\\qquad p_A(x)=x+6.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Je mehr Schnee liegt, desto größer ist $a$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis in Abhängigkeit von $a$.\n",
+     "loesung": "$-2x+a=x+6$ (1 P)\n\n$x_G=\\frac{a-6}{3}$ (1 P)\n\n$p_G=\\frac{a-6}{3}+6=\\frac{a+12}{3}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__04",
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 4,
+     "text": "Untersuchen Sie, ob die Konsumentenrente in jedem Winter doppelt so groß ist wie die Produzentenrente.\n",
+     "loesung": "Beide Renten sind Dreiecke mit der Breite $x_G$, wobei $x_G=\\frac{a-6}{3}$ ist. (1 P)\n\nDie Nachfragegerade hat die Steigung $-2$: $KR=\\frac{1}{2}\\cdot x_G\\cdot2x_G=x_G^2$ (1 P)\n\nDie Angebotsgerade hat die Steigung 1: $PR=\\frac{1}{2}\\cdot x_G\\cdot x_G=\\frac{1}{2}x_G^2$ (1 P)\n\nFür jedes $a>6$ gilt $KR=2\\cdot PR$. Die Konsumentenrente ist immer doppelt so groß. (1 P)\n\nAuch richtig: mit Integralen oder in $a$ ausgerechnet, $KR=\\frac{(a-6)^2}{9}$ und $PR=\\frac{(a-6)^2}{18}$ (Gleichgewicht, beide Renten und Vergleich je ein Punkt).\n"
     }
    ]
   },
@@ -3045,6 +3296,40 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-rb1-campingdusche",
+   "kurz": "Campingdusche",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Campingduschen sind Wassersäcke, die sich in der Sonne erwärmen. Die Waldkante GmbH ist einer von vielen Anbietern. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit\n\n$$p_N(x)=110e^{-0{,}035x}-14\\qquad\\text{und}\\qquad p_A(x)=0{,}01x^2+0{,}6x+17.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Sättigungsmenge, das Marktgleichgewicht und den Umsatz, den alle Hersteller zusammen im Marktgleichgewicht erzielen.\n",
+     "loesung": "$110e^{-0{,}035x}-14=0$, also $x_S\\approx58{,}90$ ME (1 P)\n\n$110e^{-0{,}035x}-14=0{,}01x^2+0{,}6x+17$, also $x_G\\approx22{,}67$ ME (1 P)\n\n$p_G\\approx35{,}74$ GE/ME (1 P)\n\nUmsatz: $x_G\\cdot p_G\\approx810$ GE (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__04"
+     ],
+     "punkte": 5,
+     "text": "Prüfen Sie die Aussage: „Im Marktgleichgewicht ist die Konsumentenrente mehr als doppelt so groß wie die Produzentenrente.“\n",
+     "loesung": "Marktgleichgewicht: $p_N(x)=p_A(x)$ ergibt $x_G\\approx22{,}67$ ME und $p_G\\approx35{,}74$ GE/ME. (1 P)\n\n$KR=\\int_0^{x_G}p_N(x)\\,dx-x_G\\cdot p_G$ und $PR=x_G\\cdot p_G-\\int_0^{x_G}p_A(x)\\,dx$ (1 P)\n\n$KR\\approx594$ GE (1 P)\n\n$PR\\approx232$ GE (1 P)\n\n$2\\cdot232=464<594$, die Aussage ist richtig. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 3,
+     "text": "In einem heißen Sommer legt der Staat den Preis auf 28 GE/ME fest. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.\n",
+     "loesung": "Nachgefragte Menge: $p_N(x)=28$, also $x\\approx27{,}51$ ME (1 P)\n\nAngebotene Menge: $p_A(x)=28$, also $x\\approx14{,}72$ ME (1 P)\n\nNachfrageüberschuss von etwa $27{,}51-14{,}72=12{,}79$ ME (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-vb1-geschenkverpackung",
    "kurz": "Geschenkverpackung",
    "teil": "B",
@@ -3560,6 +3845,68 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-rb2-handwaermer",
+   "kurz": "Handwärmer",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH lässt den Markt für wiederaufladbare Handwärmer untersuchen. Eine Umfrage liefert drei Angaben zur Nachfrage: Ab einem Preis von 48 GE/ME kauft niemand mehr Handwärmer. Bei 40 GE/ME werden 20 ME nachgefragt. Würden die Handwärmer verschenkt, würden 60 ME nachgefragt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Es gilt 1 ME = 1 000 Paar und 1 GE = 1 000 €.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 6,
+     "text": "Die Nachfragefunktion ist quadratisch. Für das Angebot aller Hersteller gilt $p_A(x)=6e^{0{,}04x}$. Bestimmen Sie die Nachfragefunktion und geben Sie an, wie viele Paar Handwärmer im Marktgleichgewicht zu welchem Preis pro Paar verkauft werden.\n",
+     "loesung": "$p_N(x)=ax^2+bx+c$ mit $p_N(0)=48$, also $c=48$ (1 P)\n\n$p_N(20)=40$ und $p_N(60)=0$: $400a+20b+48=40$ und $3\\,600a+60b+48=0$ (1 P)\n\n$a=-0{,}01$ und $b=-0{,}2$, also $p_N(x)=-0{,}01x^2-0{,}2x+48$ (1 P)\n\n$-0{,}01x^2-0{,}2x+48=6e^{0{,}04x}$, also $x_G\\approx37{,}276$ ME (1 P)\n\n$p_G\\approx26{,}65$ GE/ME (1 P)\n\nVerkauft werden etwa 37 300 Paar zu je 26,65 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02"
+     ],
+     "punkte": 3,
+     "text": "Eine Mitarbeiterin schlägt für die Nachfrage die Funktion $q_N$ mit $q_N(x)=48e^{-0{,}02x}$ vor. Untersuchen Sie, welche der drei Angaben aus der Umfrage zu dieser Funktion passen.\n",
+     "loesung": "$q_N(0)=48$: Der Höchstpreis passt. (1 P)\n\n$q_N(20)\\approx32{,}18$ statt 40: Die zweite Angabe passt nicht. (1 P)\n\n$q_N$ hat keine Nullstelle, es gibt also keine Sättigungsmenge. Die dritte Angabe passt nicht (auch mit $q_N(60)\\approx14{,}46\\neq0$). (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-rb5-kletterseil",
+   "kurz": "Kletterseil",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Klettern wird immer beliebter. Davon profitieren alle Hersteller von Kletterseilen, auch die Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_{N,w}$ und die Angebotsfunktion $p_A$ mit\n\n$$p_{N,w}(x)=w\\cdot e^{-0{,}05x},\\quad w>12,\\qquad\\text{und}\\qquad p_A(x)=0{,}4x+12.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Je beliebter Klettern ist, desto größer ist $w$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__02",
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "text": "Erläutern Sie, welche Bedeutung $w$ für den Markt hat, und begründen Sie, warum $w$ größer als 12 sein muss.\n",
+     "loesung": "$p_{N,w}(0)=w$: $w$ ist der Höchstpreis in GE/ME. (1 P)\n\nDer Mindestangebotspreis ist $p_A(0)=12$ GE/ME. (1 P)\n\nNur wenn der Höchstpreis darüber liegt, werden überhaupt Seile verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie den Wert von $w$, bei dem der Gleichgewichtspreis 28 GE/ME beträgt.\n",
+     "loesung": "$0{,}4x+12=28$, also $x_G=40$ ME (1 P)\n\n$w\\cdot e^{-0{,}05\\cdot40}=28$ (1 P)\n\n$w\\approx206{,}9$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__04",
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 5,
+     "text": "Der Wert von $w$ steigt von 100 auf 150, also um 50 %. Untersuchen Sie, ob auch die Produzentenrente um 50 % steigt.\n",
+     "loesung": "$w=100$: $x_G\\approx28{,}91$ ME und $p_G\\approx23{,}56$ GE/ME (1 P)\n\n$PR=x_G\\cdot p_G-\\int_0^{x_G}p_A(x)\\,dx\\approx167{,}1$ GE (1 P)\n\n$w=150$: $x_G\\approx35{,}04$ ME und $p_G\\approx26{,}02$ GE/ME (1 P)\n\n$PR\\approx245{,}5$ GE (1 P)\n\n$\\frac{245{,}5}{167{,}1}\\approx1{,}469$: Die Produzentenrente steigt nur um etwa 47 %, also nicht ganz um 50 %. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-vb2-erste-hilfe-kurs",
    "kurz": "Erste-Hilfe-Kurs",
    "teil": "B",
@@ -4027,6 +4374,75 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Beim zweiten Sprung ist die Fahrerin schneller. Sie springt wieder in 3 m Höhe ab und erreicht nach 16 m, waagerecht gemessen, ihre größte Höhe von 7 m. Auch diese Flugbahn ist annähernd eine Parabel. Bestimmen Sie eine Gleichung der Flugbahn.\n",
      "loesung": "Scheitelpunkt $S(16\\mid7)$, also $h(x)=a(x-16)^2+7$ (1 P)\n\n$h(0)=3$: $256a+7=3$ (1 P)\n\n$a=-\\frac{1}{64}\\approx-0{,}016$, also $h(x)=-\\frac{1}{64}(x-16)^2+7$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-rb3-neoprenanzug",
+   "kurz": "Neoprenanzug",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Besonders leichte Neoprenanzüge zum Surfen kommen auf den Markt. Für alle Kundinnen und Kunden zusammen gilt die Nachfragefunktion $p_N$ mit\n\n$$p_N(x)=240e^{-0{,}05x}.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Im Marktgleichgewicht werden 19,84 ME zu einem Preis von 89,02 GE/ME verkauft. Zunächst bietet aber nur die Waldkante GmbH solche Anzüge an und verlangt einen höheren Einführungspreis. Später verkaufen alle Hersteller zum Gleichgewichtspreis. So schöpft die Waldkante GmbH einen Teil der Konsumentenrente ab.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__05"
+     ],
+     "punkte": 3,
+     "text": "Geplant ist ein Einführungspreis von 200 GE/ME. Berechnen Sie den Betrag, der dadurch abgeschöpft wird.\n",
+     "loesung": "$240e^{-0{,}05x}=200$ (1 P)\n\n$x\\approx3{,}65$ ME (1 P)\n\n$3{,}65\\cdot(200-89{,}02)\\approx405$ GE (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__05"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie den Einführungspreis, bei dem der abgeschöpfte Betrag am größten ist, und geben Sie diesen Betrag an.\n",
+     "loesung": "$A(x)=x\\cdot\\left(240e^{-0{,}05x}-89{,}02\\right)$ (1 P)\n\n$A'(x)=0$ ergibt $x\\approx8{,}60$ ME, wegen $A^{\\prime\\prime}(8{,}60)<0$ liegt ein Maximum vor. (1 P)\n\nEinführungspreis: $p_N(8{,}60)\\approx156$ GE/ME (1 P)\n\nAbgeschöpfter Betrag: $A(8{,}60)\\approx577$ GE (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__04",
+      "analysis__marktgleichgewicht-vertiefung__05"
+     ],
+     "punkte": 4,
+     "text": "Der Vertriebsleiter behauptet: „Bei einem Einführungspreis von 120 GE/ME schöpfen wir mehr als ein Drittel der Konsumentenrente ab.“ Prüfen Sie diese Behauptung.\n",
+     "loesung": "$KR=\\int_0^{19{,}84}240e^{-0{,}05x}\\,dx-19{,}84\\cdot89{,}02\\approx1\\,254$ GE (1 P)\n\n$240e^{-0{,}05x}=120$, also $x\\approx13{,}86$ ME (1 P)\n\nAbgeschöpfter Betrag: $13{,}86\\cdot(120-89{,}02)\\approx429$ GE (1 P)\n\n$\\frac{429}{1\\,254}\\approx0{,}342>\\frac{1}{3}$, die Behauptung ist richtig. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-rb4-einweggrill",
+   "kurz": "Einweggrill",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Einweggrills verursachen viel Müll. Deshalb sollen alle Hersteller, auch die Waldkante GmbH, für jede verkaufte ME eine Umweltabgabe von $s$ GE an den Staat zahlen. Sie schlagen die Abgabe auf ihren Preis auf. Für den gesamten Markt gelten dann die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_{A,s}$ mit\n\n$$p_N(x)=-0{,}03x^2-0{,}4x+100\\qquad\\text{und}\\qquad p_{A,s}(x)=0{,}6x+20+s,\\quad s\\geq0.$$\n\nDabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "text": "Beschreiben Sie, wie eine höhere Umweltabgabe den Graphen der Angebotsfunktion und das Marktgleichgewicht verändert.\n",
+     "loesung": "Der Graph von $p_{A,s}$ verschiebt sich nach oben, seine Steigung bleibt gleich. (1 P)\n\nDie Gleichgewichtsmenge sinkt, (1 P)\n\nund der Gleichgewichtspreis steigt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Umweltabgabe, bei der im Marktgleichgewicht 30 ME verkauft werden, und den Preis pro ME, den die Kundinnen und Kunden dann bezahlen.\n",
+     "loesung": "$p_N(30)=61$ GE/ME bezahlen die Kundinnen und Kunden. (1 P)\n\n$0{,}6\\cdot30+20+s=61$ (1 P)\n\n$s=23$ GE pro ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__marktgleichgewicht-vertiefung__06"
+     ],
+     "punkte": 5,
+     "text": "Der Finanzminister möchte, dass der Staat durch die Umweltabgabe möglichst viel einnimmt. Bestimmen Sie die Abgabe, bei der das der Fall ist.\n",
+     "loesung": "Aus $p_N(x)=p_{A,s}(x)$ folgt $s=-0{,}03x^2-x+80$. (1 P)\n\nEinnahmen: $T(x)=x\\cdot s=-0{,}03x^3-x^2+80x$ (1 P)\n\n$T'(x)=-0{,}09x^2-2x+80=0$ ergibt $x\\approx20{,}71$ ME (negative Lösung entfällt). (1 P)\n\nMaximum wegen $T^{\\prime\\prime}(20{,}71)<0$ (1 P)\n\nDie Abgabe beträgt dann etwa 46,43 GE pro ME. (1 P)\n\nAuch richtig: die Gleichgewichtsmenge in Abhängigkeit von $s$ bestimmen und $s\\cdot x_G(s)$ maximieren (gleiche Punkte).\n"
     }
    ]
   },

@@ -1,0 +1,42 @@
+id: waldkante-ra1-schwimmweste
+kurz: Schwimmweste
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Viele Betriebe stellen Schwimmwesten her, auch die Waldkante GmbH. Das Diagramm zeigt die Nachfragefunktion $p_N$ und die lineare Angebotsfunktion $p_A$ für den gesamten Markt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+
+  ![Nachfrage- und Angebotsfunktion für Schwimmwesten](ra1-schwimmweste.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__01]
+    punkte: 4
+    text: |
+      Bestimmen Sie mithilfe des Diagramms den Höchstpreis, die Sättigungsmenge, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht.
+    loesung: |
+      Höchstpreis: $p_N(0)=36$ GE/ME (1 P)
+
+      Sättigungsmenge: Nullstelle von $p_N$ bei 12 ME (1 P)
+
+      Marktgleichgewicht: Schnittpunkt bei 8 ME und 20 GE/ME (1 P)
+
+      Umsatz: $8\cdot20=160$ GE (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__03]
+    punkte: 3
+    text: |
+      Schätzen Sie die Konsumentenrente mithilfe eines Dreiecks ab. Begründen Sie, ob der tatsächliche Wert größer oder kleiner ist.
+    loesung: |
+      Dreieck mit der Breite 8 ME und der Höhe $36-20=16$ GE/ME (1 P)
+
+      $\frac{1}{2}\cdot8\cdot16=64$ GE (1 P)
+
+      Der Graph von $p_N$ verläuft über der schrägen Dreiecksseite. Die Konsumentenrente ist deshalb größer als 64 GE. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__03]
+    punkte: 3
+    text: |
+      Beurteilen Sie mithilfe des Diagramms die Aussage: „Vom Marktgleichgewicht profitieren die Kundinnen und Kunden stärker als die Hersteller.“
+    loesung: |
+      Die Produzentenrente ist genau ein Dreieck, weil $p_A$ linear ist: $\frac{1}{2}\cdot8\cdot(20-8)=48$ GE (1 P)
+
+      Die Konsumentenrente ist größer als das Dreieck mit dem Inhalt $\frac{1}{2}\cdot8\cdot(36-20)=64$ GE. (1 P)
+
+      Die Konsumentenrente ist also größer als die Produzentenrente, die Aussage ist richtig. (1 P)

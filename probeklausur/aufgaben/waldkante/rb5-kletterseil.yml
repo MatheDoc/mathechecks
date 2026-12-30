@@ -1,0 +1,46 @@
+id: waldkante-rb5-kletterseil
+kurz: Kletterseil
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Klettern wird immer beliebter. Davon profitieren alle Hersteller von Kletterseilen, auch die Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_{N,w}$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_{N,w}(x)=w\cdot e^{-0{,}05x},\quad w>12,\qquad\text{und}\qquad p_A(x)=0{,}4x+12.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Je beliebter Klettern ist, desto größer ist $w$.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__02, analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Erläutern Sie, welche Bedeutung $w$ für den Markt hat, und begründen Sie, warum $w$ größer als 12 sein muss.
+    loesung: |
+      $p_{N,w}(0)=w$: $w$ ist der Höchstpreis in GE/ME. (1 P)
+
+      Der Mindestangebotspreis ist $p_A(0)=12$ GE/ME. (1 P)
+
+      Nur wenn der Höchstpreis darüber liegt, werden überhaupt Seile verkauft. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie den Wert von $w$, bei dem der Gleichgewichtspreis 28 GE/ME beträgt.
+    loesung: |
+      $0{,}4x+12=28$, also $x_G=40$ ME (1 P)
+
+      $w\cdot e^{-0{,}05\cdot40}=28$ (1 P)
+
+      $w\approx206{,}9$ (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 5
+    text: |
+      Der Wert von $w$ steigt von 100 auf 150, also um 50 %. Untersuchen Sie, ob auch die Produzentenrente um 50 % steigt.
+    loesung: |
+      $w=100$: $x_G\approx28{,}91$ ME und $p_G\approx23{,}56$ GE/ME (1 P)
+
+      $PR=x_G\cdot p_G-\int_0^{x_G}p_A(x)\,dx\approx167{,}1$ GE (1 P)
+
+      $w=150$: $x_G\approx35{,}04$ ME und $p_G\approx26{,}02$ GE/ME (1 P)
+
+      $PR\approx245{,}5$ GE (1 P)
+
+      $\frac{245{,}5}{167{,}1}\approx1{,}469$: Die Produzentenrente steigt nur um etwa 47 %, also nicht ganz um 50 %. (1 P)

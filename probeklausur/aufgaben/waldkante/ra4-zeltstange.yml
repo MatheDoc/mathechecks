@@ -1,0 +1,40 @@
+id: waldkante-ra4-zeltstange
+kurz: Zeltstange
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Zeltstangen werden aus Aluminium hergestellt, auch bei der Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_{A,w}$ mit
+
+  $$p_N(x)=-4x+60\qquad\text{und}\qquad p_{A,w}(x)=w\cdot(x+1),\quad w>0.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Je teurer Aluminium ist, desto größer ist $w$.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Beschreiben Sie, wie sich die Gleichgewichtsmenge und der Gleichgewichtspreis verändern, wenn Aluminium teurer wird. Begründen Sie mithilfe der Graphen.
+    loesung: |
+      Wird $w$ größer, verläuft der Graph von $p_{A,w}$ höher und steiler. Der Graph von $p_N$ bleibt gleich. (1 P)
+
+      Der Schnittpunkt wandert auf der fallenden Nachfragegeraden nach links oben. (1 P)
+
+      Die Gleichgewichtsmenge sinkt, der Gleichgewichtspreis steigt. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie den Wert von $w$, für den im Marktgleichgewicht 3 ME verkauft werden.
+    loesung: |
+      Preis bei 3 ME: $p_N(3)=-12+60=48$ GE/ME (1 P)
+
+      $w\cdot(3+1)=48$ (1 P)
+
+      $w=12$ (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 2
+    text: |
+      Bestimmen Sie alle Werte von $w$, für die auf dem Markt keine Zeltstangen verkauft werden.
+    loesung: |
+      Höchstpreis: $p_N(0)=60$, Mindestangebotspreis: $p_{A,w}(0)=w$ (1 P)
+
+      Für $w\geq60$ verlangen die Hersteller mindestens so viel, wie höchstens bezahlt wird. Es wird nichts verkauft. (1 P)

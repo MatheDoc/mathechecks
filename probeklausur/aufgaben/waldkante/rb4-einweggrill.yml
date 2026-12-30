@@ -1,0 +1,48 @@
+id: waldkante-rb4-einweggrill
+kurz: Einweggrill
+teil: B
+anspruch: 4
+firma: kurz
+einleitung: |
+  Einweggrills verursachen viel Müll. Deshalb sollen alle Hersteller, auch die Waldkante GmbH, für jede verkaufte ME eine Umweltabgabe von $s$ GE an den Staat zahlen. Sie schlagen die Abgabe auf ihren Preis auf. Für den gesamten Markt gelten dann die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_{A,s}$ mit
+
+  $$p_N(x)=-0{,}03x^2-0{,}4x+100\qquad\text{und}\qquad p_{A,s}(x)=0{,}6x+20+s,\quad s\geq0.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Beschreiben Sie, wie eine höhere Umweltabgabe den Graphen der Angebotsfunktion und das Marktgleichgewicht verändert.
+    loesung: |
+      Der Graph von $p_{A,s}$ verschiebt sich nach oben, seine Steigung bleibt gleich. (1 P)
+
+      Die Gleichgewichtsmenge sinkt, (1 P)
+
+      und der Gleichgewichtspreis steigt. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Umweltabgabe, bei der im Marktgleichgewicht 30 ME verkauft werden, und den Preis pro ME, den die Kundinnen und Kunden dann bezahlen.
+    loesung: |
+      $p_N(30)=61$ GE/ME bezahlen die Kundinnen und Kunden. (1 P)
+
+      $0{,}6\cdot30+20+s=61$ (1 P)
+
+      $s=23$ GE pro ME (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 5
+    text: |
+      Der Finanzminister möchte, dass der Staat durch die Umweltabgabe möglichst viel einnimmt. Bestimmen Sie die Abgabe, bei der das der Fall ist.
+    loesung: |
+      Aus $p_N(x)=p_{A,s}(x)$ folgt $s=-0{,}03x^2-x+80$. (1 P)
+
+      Einnahmen: $T(x)=x\cdot s=-0{,}03x^3-x^2+80x$ (1 P)
+
+      $T'(x)=-0{,}09x^2-2x+80=0$ ergibt $x\approx20{,}71$ ME (negative Lösung entfällt). (1 P)
+
+      Maximum wegen $T^{\prime\prime}(20{,}71)<0$ (1 P)
+
+      Die Abgabe beträgt dann etwa 46,43 GE pro ME. (1 P)
+
+      Auch richtig: die Gleichgewichtsmenge in Abhängigkeit von $s$ bestimmen und $s\cdot x_G(s)$ maximieren (gleiche Punkte).

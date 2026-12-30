@@ -1,0 +1,38 @@
+id: waldkante-ra6-schlitten
+kurz: Schlitten
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH stellt neben vielen anderen Betrieben Schlitten her. Das Diagramm zeigt für den gesamten Markt die Nachfragefunktion $p_N$, die Angebotsfunktion $p_A$ und das Marktgleichgewicht $P$. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Drei Flächen sind mit I, II und III bezeichnet.
+
+  ![Markt für Schlitten mit den Flächen I, II und III](ra6-schlitten.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__03]
+    punkte: 3
+    text: |
+      Erläutern Sie für jede der drei Flächen, was sie im Sachzusammenhang bedeutet.
+    loesung: |
+      I ist die Konsumentenrente: So viel sparen die Käuferinnen und Käufer, weil manche auch mehr als 20 GE/ME bezahlt hätten. (1 P)
+
+      II ist die Produzentenrente: So viel nehmen die Hersteller zusätzlich ein, weil manche auch für weniger als 20 GE/ME verkauft hätten. (1 P)
+
+      III ist die Angebotsbereitschaft: Diesen Betrag hätten die Hersteller für die 30 ME insgesamt mindestens verlangt. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__03]
+    punkte: 2
+    text: |
+      Geben Sie für die Flächen I und II jeweils einen Term an, mit dem sich ihr Inhalt berechnen lässt.
+    loesung: |
+      I: $\int_0^{30}p_N(x)\,dx-30\cdot20$ (1 P)
+
+      II: $30\cdot20-\int_0^{30}p_A(x)\,dx$ (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__03, analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Durch neue Maschinen können alle Hersteller ihren Preis pro ME bei jeder Menge um denselben Betrag senken. Untersuchen Sie, wie sich dadurch das Marktgleichgewicht und die Konsumentenrente verändern.
+    loesung: |
+      Der Graph von $p_A$ verschiebt sich nach unten, der von $p_N$ bleibt gleich. (1 P)
+
+      Der Schnittpunkt wandert nach rechts unten: Die Gleichgewichtsmenge steigt, der Gleichgewichtspreis sinkt. (1 P)
+
+      Die Fläche I wird höher und breiter, die Konsumentenrente wird also größer. (1 P)

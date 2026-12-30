@@ -242,6 +242,10 @@ def g(*nummern):
     return {f"analysis__marktgleichgewicht-grundlagen__{n:02d}" for n in nummern}
 
 
+def r(*nummern):
+    return {f"analysis__marktgleichgewicht-vertiefung__{n:02d}" for n in nummern}
+
+
 def q(*nummern):
     return {f"analysis__quadratische-funktionen__{n:02d}" for n in nummern}
 
@@ -253,7 +257,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests",
          "__bedingte-wahrscheinlichkeiten__": "Bedingte Wahrscheinlichkeiten",
          "__mehrstufige-zufallsexperimente__": "Mehrstufige Zufallsexperimente",
-         "__marktgleichgewicht-grundlagen__": "Grundlagen des Marktgleichgewichts"}
+         "__marktgleichgewicht-grundlagen__": "Grundlagen des Marktgleichgewichts",
+         "__marktgleichgewicht-vertiefung__": "Marktgleichgewicht und Renten"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -298,6 +303,10 @@ PILOT = {
     "40-marktgleichgewicht-alles": dict(gewaehlt=g(1, 2, 3), minuten=90),
     "41-marktgleichgewicht-ohne-ueberschuss": dict(gewaehlt=g(1, 2), minuten=45),
     "42-marktgleichgewicht-und-oekonomische-funktionen": dict(gewaehlt=g(1, 2, 3) | c(2, 3, 4), minuten=90),
+    "43-renten-alle-aufgaben": dict(gewaehlt=r(1, 2, 3, 4, 5, 6)),
+    "44-renten-alles": dict(gewaehlt=r(1, 2, 3, 4, 5, 6), minuten=90),
+    "45-renten-ohne-teilmarkt-und-parameter": dict(gewaehlt=r(1, 2, 3, 4), minuten=45),
+    "46-marktgleichgewicht-beide-teile": dict(gewaehlt=g(1, 2, 3) | r(2, 4, 6), minuten=90),
 }
 
 

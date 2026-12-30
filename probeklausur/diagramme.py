@@ -118,3 +118,17 @@ funktionsgraph(OUT / "ga4-gamaschen.png",
                [Kurve(lambda x: 0.5 * x + 10, "$p_A$"), Kurve(lambda x: -x + 40, "$p_{N1}$", bis=40),
                 Kurve(lambda x: -x + 55, "$p_{N2}$", bis=55)],
                xlim=(0, 60), ylim=(0, 60), xhaupt=10, xneben=5, yhaupt=10, yneben=5, **M)
+
+# Marktgleichgewicht: Vertiefung
+funktionsgraph(OUT / "ra1-schwimmweste.png",
+               [Kurve(lambda x: 36 - 0.25 * x**2, "$p_N$", bis=12), Kurve(lambda x: 1.5 * x + 8, "$p_A$", bei_x=12)],
+               xlim=(0, 14), ylim=(0, 40), xhaupt=2, xneben=1, yhaupt=4, yneben=2, **M)
+funktionsgraph(OUT / "ra5-skibrille.png",
+               [Kurve(lambda x: -3 * x + 60, "$p_N$", bis=20), Kurve(lambda x: x + 12, "$p_A$")],
+               xlim=(0, 22), ylim=(0, 66), xhaupt=2, xneben=1, yhaupt=6, yneben=3, **M)
+R_N, R_A = lambda x: 80 * np.exp(-np.log(4) / 30 * x), lambda x: 0.01 * x**2 + 11
+funktionsgraph(OUT / "ra6-schlitten.png", [Kurve(R_N, "$p_N$"), Kurve(R_A, "$p_A$", bei_x=44)],
+               xlim=(0, 50), ylim=(0, 90), xhaupt=10, xneben=5, yhaupt=10, yneben=5, punkte=[Punkt(30, 20, "$P$")],
+               flaechen=[Flaeche(oben=R_N, unten=20, von=0, bis=30, name="I"),
+                         Flaeche(oben=20, unten=R_A, von=0, bis=30, grau="0.95", name="II"),
+                         Flaeche(oben=R_A, von=0, bis=30, grau="0.75", name="III")], **M)

@@ -1,0 +1,36 @@
+id: waldkante-ra7-skistoecke
+kurz: Skistöcke
+teil: A
+anspruch: 4
+firma: kurz
+einleitung: |
+  Wie viele Skistöcke verkauft werden, hängt vom Winter ab. Für den gesamten Markt, auf dem auch die Waldkante GmbH anbietet, gelten die Nachfragefunktion $p_{N,a}$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_{N,a}(x)=-2x+a,\quad a>6,\qquad\text{und}\qquad p_A(x)=x+6.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Je mehr Schnee liegt, desto größer ist $a$.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Gleichgewichtsmenge und den Gleichgewichtspreis in Abhängigkeit von $a$.
+    loesung: |
+      $-2x+a=x+6$ (1 P)
+
+      $x_G=\frac{a-6}{3}$ (1 P)
+
+      $p_G=\frac{a-6}{3}+6=\frac{a+12}{3}$ (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 4
+    text: |
+      Untersuchen Sie, ob die Konsumentenrente in jedem Winter doppelt so groß ist wie die Produzentenrente.
+    loesung: |
+      Beide Renten sind Dreiecke mit der Breite $x_G$, wobei $x_G=\frac{a-6}{3}$ ist. (1 P)
+
+      Die Nachfragegerade hat die Steigung $-2$: $KR=\frac{1}{2}\cdot x_G\cdot2x_G=x_G^2$ (1 P)
+
+      Die Angebotsgerade hat die Steigung 1: $PR=\frac{1}{2}\cdot x_G\cdot x_G=\frac{1}{2}x_G^2$ (1 P)
+
+      Für jedes $a>6$ gilt $KR=2\cdot PR$. Die Konsumentenrente ist immer doppelt so groß. (1 P)
+
+      Auch richtig: mit Integralen oder in $a$ ausgerechnet, $KR=\frac{(a-6)^2}{9}$ und $PR=\frac{(a-6)^2}{18}$ (Gleichgewicht, beide Renten und Vergleich je ein Punkt).

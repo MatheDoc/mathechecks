@@ -1,0 +1,46 @@
+id: waldkante-rb3-neoprenanzug
+kurz: Neoprenanzug
+teil: B
+anspruch: 4
+firma: kurz
+einleitung: |
+  Besonders leichte Neoprenanzüge zum Surfen kommen auf den Markt. Für alle Kundinnen und Kunden zusammen gilt die Nachfragefunktion $p_N$ mit
+
+  $$p_N(x)=240e^{-0{,}05x}.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Im Marktgleichgewicht werden 19,84 ME zu einem Preis von 89,02 GE/ME verkauft. Zunächst bietet aber nur die Waldkante GmbH solche Anzüge an und verlangt einen höheren Einführungspreis. Später verkaufen alle Hersteller zum Gleichgewichtspreis. So schöpft die Waldkante GmbH einen Teil der Konsumentenrente ab.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 3
+    text: |
+      Geplant ist ein Einführungspreis von 200 GE/ME. Berechnen Sie den Betrag, der dadurch abgeschöpft wird.
+    loesung: |
+      $240e^{-0{,}05x}=200$ (1 P)
+
+      $x\approx3{,}65$ ME (1 P)
+
+      $3{,}65\cdot(200-89{,}02)\approx405$ GE (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 4
+    text: |
+      Bestimmen Sie den Einführungspreis, bei dem der abgeschöpfte Betrag am größten ist, und geben Sie diesen Betrag an.
+    loesung: |
+      $A(x)=x\cdot\left(240e^{-0{,}05x}-89{,}02\right)$ (1 P)
+
+      $A'(x)=0$ ergibt $x\approx8{,}60$ ME, wegen $A^{\prime\prime}(8{,}60)<0$ liegt ein Maximum vor. (1 P)
+
+      Einführungspreis: $p_N(8{,}60)\approx156$ GE/ME (1 P)
+
+      Abgeschöpfter Betrag: $A(8{,}60)\approx577$ GE (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 4
+    text: |
+      Der Vertriebsleiter behauptet: „Bei einem Einführungspreis von 120 GE/ME schöpfen wir mehr als ein Drittel der Konsumentenrente ab.“ Prüfen Sie diese Behauptung.
+    loesung: |
+      $KR=\int_0^{19{,}84}240e^{-0{,}05x}\,dx-19{,}84\cdot89{,}02\approx1\,254$ GE (1 P)
+
+      $240e^{-0{,}05x}=120$, also $x\approx13{,}86$ ME (1 P)
+
+      Abgeschöpfter Betrag: $13{,}86\cdot(120-89{,}02)\approx429$ GE (1 P)
+
+      $\frac{429}{1\,254}\approx0{,}342>\frac{1}{3}$, die Behauptung ist richtig. (1 P)

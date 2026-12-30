@@ -1,0 +1,34 @@
+id: waldkante-rb2-handwaermer
+kurz: Handwärmer
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH lässt den Markt für wiederaufladbare Handwärmer untersuchen. Eine Umfrage liefert drei Angaben zur Nachfrage: Ab einem Preis von 48 GE/ME kauft niemand mehr Handwärmer. Bei 40 GE/ME werden 20 ME nachgefragt. Würden die Handwärmer verschenkt, würden 60 ME nachgefragt. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Es gilt 1 ME = 1 000 Paar und 1 GE = 1 000 €.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 6
+    text: |
+      Die Nachfragefunktion ist quadratisch. Für das Angebot aller Hersteller gilt $p_A(x)=6e^{0{,}04x}$. Bestimmen Sie die Nachfragefunktion und geben Sie an, wie viele Paar Handwärmer im Marktgleichgewicht zu welchem Preis pro Paar verkauft werden.
+    loesung: |
+      $p_N(x)=ax^2+bx+c$ mit $p_N(0)=48$, also $c=48$ (1 P)
+
+      $p_N(20)=40$ und $p_N(60)=0$: $400a+20b+48=40$ und $3\,600a+60b+48=0$ (1 P)
+
+      $a=-0{,}01$ und $b=-0{,}2$, also $p_N(x)=-0{,}01x^2-0{,}2x+48$ (1 P)
+
+      $-0{,}01x^2-0{,}2x+48=6e^{0{,}04x}$, also $x_G\approx37{,}276$ ME (1 P)
+
+      $p_G\approx26{,}65$ GE/ME (1 P)
+
+      Verkauft werden etwa 37 300 Paar zu je 26,65 €. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 3
+    text: |
+      Eine Mitarbeiterin schlägt für die Nachfrage die Funktion $q_N$ mit $q_N(x)=48e^{-0{,}02x}$ vor. Untersuchen Sie, welche der drei Angaben aus der Umfrage zu dieser Funktion passen.
+    loesung: |
+      $q_N(0)=48$: Der Höchstpreis passt. (1 P)
+
+      $q_N(20)\approx32{,}18$ statt 40: Die zweite Angabe passt nicht. (1 P)
+
+      $q_N$ hat keine Nullstelle, es gibt also keine Sättigungsmenge. Die dritte Angabe passt nicht (auch mit $q_N(60)\approx14{,}46\neq0$). (1 P)
