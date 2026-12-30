@@ -1,0 +1,61 @@
+id: waldkante-kb1-regenjacke
+kurz: Regenjacke
+teil: B
+anspruch: 3
+einleitung: |
+  Die Kosten der Regenjacke „Nieselwetter“ werden durch die ertragsgesetzliche Funktion
+
+  $$K(x)=0{,}04x^3-1{,}2x^2+16x+150$$
+
+  beschrieben.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 3
+    text: |
+      Mit jeder zusätzlichen Jacke steigen die Kosten, aber nicht immer gleich schnell. Berechnen Sie, bei welcher Menge die Kosten am langsamsten steigen, und geben Sie die Grenzkosten bei dieser Menge an.
+    loesung: |
+      $K'(x)=0{,}12x^2-2{,}4x+16$ und $K^{\prime\prime}(x)=0{,}24x-2{,}4$ (1 P)
+
+      $0{,}24x-2{,}4=0$ ergibt $x=10$. Wegen $K^{\prime\prime\prime}(10)=0{,}24>0$ ist der Kostenanstieg bei 10 ME minimal. (1 P)
+
+      $K'(10)=4$: Die Grenzkosten betragen dort 4 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Im Frühjahr werden Regenjacken oft sehr billig angeboten. Die Waldkante GmbH möchte wissen, wie weit sie für kurze Zeit mitgehen kann. Berechnen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze.
+    loesung: |
+      $k_v(x)=0{,}04x^2-1{,}2x+16$ (1 P)
+
+      $k_v'(x)=0{,}08x-1{,}2=0$ ergibt $x=15$. (1 P)
+
+      Wegen $k_v^{\prime\prime}(15)=0{,}08>0$ liegt ein Minimum vor. Das Betriebsminimum liegt bei 15 ME. (1 P)
+
+      $k_v(15)=7$: Die kurzfristige Preisuntergrenze beträgt 7 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Für die Preisliste der nächsten Jahre wird der niedrigste Preis gesucht, bei dem auf Dauer kein Verlust entsteht. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.
+    loesung: |
+      $k(x)=0{,}04x^2-1{,}2x+16+\frac{150}{x}$ (1 P)
+
+      $k'(x)=0{,}08x-1{,}2-\frac{150}{x^2}=0$ hat laut Rechner nur die positive Lösung $x\approx19{,}79$. (1 P)
+
+      $k^{\prime\prime}(x)=0{,}08+\frac{300}{x^3}$ ist für $x>0$ positiv. Das Betriebsoptimum liegt bei etwa 19,79 ME. (1 P)
+
+      $k(19{,}79)\approx15{,}50$: Die langfristige Preisuntergrenze beträgt etwa 15,50 GE/ME. (1 P)
+
+      Auch richtig: das Minimum von $k$ mit dem Rechner bestimmen (Funktion, Stelle, Deutung und Wert je ein Punkt).
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Der Marktpreis ist auf 9 GE/ME gefallen. Zurzeit werden 18 ME hergestellt. Untersuchen Sie rechnerisch, ob es günstiger wäre, die Produktion vorübergehend einzustellen.
+    loesung: |
+      Mit Produktion: Erlös $9\cdot18=162$ GE und Kosten $K(18)=282{,}48$ GE (1 P)
+
+      Das Ergebnis ist $162-282{,}48=-120{,}48$ GE, also ein Verlust von 120,48 GE. (1 P)
+
+      Ohne Produktion fallen die Fixkosten weiter an, der Verlust beträgt 150 GE. (1 P)
+
+      Der Verlust ist mit Produktion um 29,52 GE kleiner. Es ist nicht günstiger, die Produktion einzustellen. (1 P)
+
+      Auch richtig: Preis und variable Stückkosten vergleichen. $k_v(18)=7{,}36$ GE/ME (zwei Punkte) liegt unter 9 GE/ME, jede ME trägt also zu den Fixkosten bei, die ohnehin anfallen (zwei Punkte).

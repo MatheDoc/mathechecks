@@ -1,0 +1,51 @@
+id: waldkante-ka1-kostenverlauf-pruefen
+kurz: Wanderrucksack
+teil: A
+anspruch: 2
+einleitung: |
+  Die Waldkante GmbH sucht eine Funktion, die die Kosten des Wanderrucksacks „Fernweg“ beschreibt. Der Kostenverlauf soll ertragsgesetzlich sein.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 5
+    text: |
+      Untersuchen Sie, ob $K_1(x)=x^3-6x^2+15x+40$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      $K_1$ ist ganzrational dritten Grades, und die Fixkosten $K_1(0)=40$ sind positiv. (1 P)
+
+      $K_1'(x)=3x^2-12x+15$ und $K_1^{\prime\prime}(x)=6x-12$ (1 P)
+
+      $6x-12=0$ ergibt die Wendestelle $x=2>0$. (1 P)
+
+      $3x^2-12x+15=0$, also $x^2-4x+5=0$, führt auf $x_{1,2}=2\pm\sqrt{4-5}$. Es gibt keine Nullstelle. (1 P)
+
+      Der Graph von $K_1'$ ist nach oben geöffnet, also ist $K_1'(x)>0$ und $K_1$ wächst monoton. Der Kostenverlauf ist ertragsgesetzlich. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 5
+    text: |
+      Begründen Sie jeweils, warum die Funktion nicht geeignet ist.
+
+      (1) $K_2(x)=x^3+3x^2+5x+20$
+
+      (2) $K_3(x)=x^3-9x^2+15x+50$
+    loesung: |
+      $K_2^{\prime\prime}(x)=6x+6=0$ ergibt $x=-1$. (1 P)
+
+      Die Wendestelle ist negativ. Für $x\geq0$ gibt es also keinen degressiven Kostenanstieg. (1 P)
+
+      $K_3'(x)=3x^2-18x+15=0$, also $x^2-6x+5=0$ (1 P)
+
+      $x_1=1$ und $x_2=5$ (1 P)
+
+      Dazwischen ist z. B. $K_3'(3)=-12<0$. Die Kosten würden zwischen 1 ME und 5 ME sinken, obwohl mehr hergestellt wird. (1 P)
+
+      Auch richtig: zwei Werte vergleichen, z. B. $K_3(1)=57$ und $K_3(5)=25$ (zwei Werte und Folgerung, insgesamt drei Punkte).
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 3
+    text: |
+      Für $K_4(x)=x^3-9x^2+27x+30$ gilt $K_4'(3)=0$. Eine Mitarbeiterin sagt: „Also steigen die Kosten nicht durchgehend, und $K_4$ ist nicht ertragsgesetzlich.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $K_4'(x)=3x^2-18x+27=3(x-3)^2$ (1 P)
+
+      $K_4'(x)$ ist nie negativ und nur bei $x=3$ null. $K_4$ wächst also trotzdem monoton, bei 3 ME liegt ein Sattelpunkt. (1 P)
+
+      Auch die Wendestelle $x=3$ und die Fixkosten 30 sind positiv. $K_4$ ist ertragsgesetzlich, die Aussage ist falsch. (1 P)

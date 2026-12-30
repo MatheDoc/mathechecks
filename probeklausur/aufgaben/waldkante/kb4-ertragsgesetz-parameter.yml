@@ -1,0 +1,59 @@
+id: waldkante-kb4-ertragsgesetz-parameter
+kurz: Sonnensegel
+teil: B
+anspruch: 3
+einleitung: |
+  Für das Sonnensegel „Schattenplatz“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 4
+    text: |
+      Untersuchen Sie, ob $K(x)=0{,}02x^3-0{,}9x^2+15x+200$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      $K$ ist ganzrational dritten Grades, und die Fixkosten $K(0)=200$ sind positiv. (1 P)
+
+      $K^{\prime\prime}(x)=0{,}12x-1{,}8=0$ ergibt die positive Wendestelle $x=15$. (1 P)
+
+      $K'(x)=0{,}06x^2-1{,}8x+15$ hat ein Minimum bei $x=15$ mit $K'(15)=1{,}5>0$. (1 P)
+
+      Also ist $K'(x)>0$ für alle $x$, $K$ wächst monoton und ist ertragsgesetzlich. (1 P)
+
+      Auch richtig: mit dem Rechner zeigen, dass $K'$ keine Nullstelle hat, und $K'(0)=15>0$ angeben (zusammen die letzten beiden Punkte).
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 4
+    text: |
+      Bei einem anderen Stoff hängen die Kosten vom Parameter $a$ ab:
+
+      $$K_a(x)=0{,}03x^3-0{,}9x^2+ax+200$$
+
+      Bestimmen Sie, wie groß $a$ mindestens sein muss, damit der Kostenverlauf ertragsgesetzlich ist.
+    loesung: |
+      Die Fixkosten sind mit 200 GE positiv, und $K_a^{\prime\prime}(x)=0{,}18x-1{,}8=0$ ergibt immer die positive Wendestelle $x=10$. (1 P)
+
+      $K_a'(x)=0{,}09x^2-1{,}8x+a$ hat dort sein Minimum. (1 P)
+
+      $K_a'(10)=9-18+a\geq0$ (1 P)
+
+      $a$ muss mindestens 9 sein. (1 P)
+
+      Für $a=9$ sind die Grenzkosten nur an einer Stelle null, die Funktion wächst trotzdem monoton.
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 5
+    text: |
+      Bei einer anderen Nähmaschine hängen die Kosten vom Parameter $b$ ab:
+
+      $$K_b(x)=0{,}02x^3-bx^2+24x+180$$
+
+      Bestimmen Sie alle Werte von $b$, für die der Kostenverlauf ertragsgesetzlich ist.
+    loesung: |
+      Die Fixkosten sind mit 180 GE positiv. $K_b'(x)=0{,}06x^2-2bx+24$ und $K_b^{\prime\prime}(x)=0{,}12x-2b$ (1 P)
+
+      $0{,}12x-2b=0$ ergibt $x=\frac{50}{3}b$, die Wendestelle ist nur für $b>0$ positiv. (1 P)
+
+      $K_b'\left(\frac{50}{3}b\right)=24-\frac{50}{3}b^2$ ist der kleinste Wert von $K_b'$. (1 P)
+
+      $24-\frac{50}{3}b^2\geq0$ bedeutet $b^2\leq1{,}44$. (1 P)
+
+      Zusammen mit $b>0$ ergibt sich $0<b\leq1{,}2$. (1 P)
+
+      Auch richtig: Die Nullstellen von $K_b'$ untersuchen; der Term unter der Wurzel darf nicht positiv sein.

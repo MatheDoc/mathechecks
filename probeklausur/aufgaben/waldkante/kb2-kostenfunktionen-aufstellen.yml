@@ -1,0 +1,53 @@
+id: waldkante-kb2-kostenfunktionen-aufstellen
+kurz: Bollerwagen
+teil: B
+anspruch: 4
+einleitung: |
+  Die Waldkante GmbH plant faltbare Bollerwagen. Für jedes Modell wird eine ertragsgesetzliche Kostenfunktion der Form $K(x)=ax^3+bx^2+cx+d$ gesucht.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
+    punkte: 6
+    text: |
+      Beim Modell „Lastesel“ betragen die Fixkosten 90 GE. Bei 6 ME geht der degressive in den progressiven Kostenanstieg über. Bei 8 ME betragen die variablen Stückkosten 20 GE/ME, bei 10 ME betragen die Grenzkosten 30 GE/ME. Bestimmen Sie die Kostenfunktion.
+    loesung: |
+      $K(0)=90$ ergibt $d=90$. (1 P)
+
+      $K'(x)=3ax^2+2bx+c$ und $K^{\prime\prime}(x)=6ax+2b$; $K^{\prime\prime}(6)=0$ ergibt $36a+2b=0$. (1 P)
+
+      $k_v(x)=ax^2+bx+c$; $k_v(8)=20$ ergibt $64a+8b+c=20$. (1 P)
+
+      $K'(10)=30$ ergibt $300a+20b+c=30$. (1 P)
+
+      Der Rechner liefert $a=0{,}5$, $b=-9$ und $c=60$. (1 P)
+
+      $K(x)=0{,}5x^3-9x^2+60x+90$ (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
+    punkte: 6
+    text: |
+      Beim Modell „Packtier“ betragen die Fixkosten 72 GE. Das Betriebsminimum liegt bei 4 ME, das Betriebsoptimum bei 6 ME. Die langfristige Preisuntergrenze beträgt 26 GE/ME. Bestimmen Sie die Kostenfunktion.
+    loesung: |
+      $K(0)=72$ ergibt $d=72$. (1 P)
+
+      $k_v'(x)=2ax+b$; $k_v'(4)=0$ ergibt $8a+b=0$. (1 P)
+
+      $k(x)=ax^2+bx+c+\frac{72}{x}$ und $k'(x)=2ax+b-\frac{72}{x^2}$; $k'(6)=0$ ergibt $12a+b-2=0$. (1 P)
+
+      $k(6)=26$ ergibt $36a+6b+c+12=26$. (1 P)
+
+      Der Rechner liefert $a=0{,}5$, $b=-4$ und $c=20$. (1 P)
+
+      $K(x)=0{,}5x^3-4x^2+20x+72$ (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
+    punkte: 4
+    text: |
+      Beim Modell „Karawane“ sind diese vier Angaben bekannt: Fixkosten 100 GE, Übergang vom degressiven zum progressiven Kostenanstieg bei 4 ME, Betriebsminimum bei 6 ME, kurzfristige Preisuntergrenze 15 GE/ME. Untersuchen Sie, ob die Kostenfunktion damit eindeutig bestimmt ist.
+    loesung: |
+      Übergang bei 4 ME: $K^{\prime\prime}(4)=24a+2b=0$, also $b=-12a$ (1 P)
+
+      Betriebsminimum bei 6 ME: $k_v'(6)=12a+b=0$, also ebenfalls $b=-12a$ (1 P)
+
+      Beide Angaben liefern dieselbe Gleichung. Mit $d=100$ und $36a+6b+c=15$ bleiben nur drei Gleichungen für vier Koeffizienten. (1 P)
+
+      Die Kostenfunktion ist nicht eindeutig bestimmt, es fehlt eine weitere Angabe. (1 P)
+
+      Auch richtig: zwei verschiedene passende Funktionen angeben, z. B. mit $a=0{,}5$ ($b=-6$, $c=33$) und $a=1$ ($b=-12$, $c=51$) (Gleichungen, beide Funktionen und Folgerung, insgesamt vier Punkte).

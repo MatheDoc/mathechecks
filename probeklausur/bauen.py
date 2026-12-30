@@ -212,6 +212,10 @@ def h(*nummern):
     return {f"stochastik__hypothesentests__{n:02d}" for n in nummern}
 
 
+def k(*nummern):
+    return {f"analysis__ertragsgesetzliche-kostenfunktionen__{n:02d}" for n in nummern}
+
+
 def v(*nummern):
     return {f"stochastik__binomialverteilung__{n:02d}" for n in nummern}
 
@@ -222,7 +226,7 @@ def q(*nummern):
 
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
-         "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests"}
+         "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -243,6 +247,10 @@ PILOT = {
     "16-binomialverteilung-alles": dict(gewaehlt=v(*range(1, 10)), minuten=90),
     "17-binomialverteilung-ohne-umkehrung": dict(gewaehlt=v(1, 2, 3, 4, 5, 7), minuten=45),
     "18-binomialverteilung-und-hypothesentests": dict(gewaehlt=v(3, 6, 9) | h(1, 2), minuten=90),
+    "19-kostenfunktionen-alle-aufgaben": dict(gewaehlt=k(*range(1, 7))),
+    "20-kostenfunktionen-alles": dict(gewaehlt=k(*range(1, 7)), minuten=90),
+    "21-kostenfunktionen-ohne-parameter": dict(gewaehlt=k(1, 3, 4, 5), minuten=45),
+    "22-kosten-und-gewinn": dict(gewaehlt=k(3, 4) | c(4, 5), minuten=90),
 }
 
 

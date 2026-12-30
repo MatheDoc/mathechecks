@@ -54,3 +54,13 @@ histogramm_binomial(OUT / "ha4-wasser-verkostung.png", 8, 0.5, yhaupt=0.05, yneb
 # Binomialverteilung (Ablesewerte auf zwei Nachkommastellen)
 histogramm_binomial(OUT / "va3-campingplatz.png", 12, 0.35, yhaupt=0.05, yneben=0.01, ymax=0.25, groesse=(9, 6))
 histogramm_binomial(OUT / "va4-radiosendung.png", 15, 0.4, kumuliert=True, ymax=1, yhaupt=0.1, yneben=0.02, groesse=(9, 7))
+
+# Ertragsgesetzliche Kostenfunktionen
+funktionsgraph(OUT / "ka3-kennzahlen-ablesen.png",
+               [Kurve(lambda x: 0.5 * x**2 - 3 * x + 14.5 + 50 / x, "$k$", von=1.05),
+                Kurve(lambda x: 0.5 * x**2 - 3 * x + 14.5, "$k_v$"), Kurve(lambda x: 1.5 * x**2 - 6 * x + 14.5, "$K'$")],
+               xlim=(0, 8), ylim=(0, 50), yhaupt=10, yneben=1, yachse="Betrag in GE/ME", **{**X, "xhaupt": 1, "xneben": 0.5})
+funktionsgraph(OUT / "ka4-graphen-zuordnen.png",
+               [Kurve(lambda x: 0.25 * x**2 - 3 * x + 14, "$A$"), Kurve(lambda x: 0.25 * x**2 - 3 * x + 14 + 64 / x, "$B$", von=1.4),
+                Kurve(lambda x: 0.75 * x**2 - 6 * x + 14, "$C$")],
+               xlim=(0, 12), ylim=(0, 50), yhaupt=10, yneben=2, yachse="Betrag in GE/ME", **{**X, "xhaupt": 1, "xneben": 1})

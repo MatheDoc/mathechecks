@@ -1,0 +1,39 @@
+id: waldkante-ka8-gleichungen-deuten
+kurz: Gaskartusche
+teil: A
+anspruch: 4
+einleitung: |
+  Für die Gaskartusche „Flämmchen“ ist die Gleichung der ertragsgesetzlichen Kostenfunktion $K$ nicht bekannt. Bekannt sind nur diese Gleichungen zur Stückkostenfunktion $k$ und zur variablen Stückkostenfunktion $k_v$:
+
+  $$k_v'(12)=0,\qquad k_v(12)=6,\qquad k'(16)=0,\qquad k(16)=15,\qquad k_v(16)=7$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Geben Sie an, was die ersten vier Gleichungen jeweils über die Kosten der Gaskartusche aussagen.
+    loesung: |
+      $k_v'(12)=0$: Das Betriebsminimum liegt bei 12 ME. (1 P)
+
+      $k_v(12)=6$: Die kurzfristige Preisuntergrenze beträgt 6 GE/ME. (1 P)
+
+      $k'(16)=0$: Das Betriebsoptimum liegt bei 16 ME. (1 P)
+
+      $k(16)=15$: Die langfristige Preisuntergrenze beträgt 15 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 3
+    text: |
+      Berechnen Sie die Fixkosten.
+    loesung: |
+      Die Stückkosten sind die variablen Stückkosten und die Fixkosten je ME zusammen. (1 P)
+
+      Bei 16 ME betragen die Fixkosten je ME $15-7=8$ GE/ME. (1 P)
+
+      Fixkosten: $8\cdot16=128$ GE (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 2
+    text: |
+      Geben Sie die Grenzkosten bei 16 ME an und begründen Sie Ihre Angabe.
+    loesung: |
+      Im Betriebsoptimum sind Grenzkosten und Stückkosten gleich, der Graph von $K'$ schneidet dort den Graphen von $k$. (1 P)
+
+      Also ist $K'(16)=k(16)=15$ GE/ME. (1 P)

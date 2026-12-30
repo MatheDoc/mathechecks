@@ -1,0 +1,50 @@
+id: waldkante-kb5-maschinen-vergleichen
+kurz: Fußmatte
+teil: B
+anspruch: 4
+einleitung: |
+  Die Fußmatte „Zeltdiele“ kann mit zwei Maschinen hergestellt werden. Die Kosten sind ertragsgesetzlich:
+
+  $$\begin{align*}
+  K_{alt}(x)&=0{,}05x^3-1{,}5x^2+18x+200\\
+  K_{neu}(x)&=0{,}05x^3-1{,}5x^2+15{,}5x+270
+  \end{align*}$$
+
+  Mit beiden Maschinen können höchstens 40 ME hergestellt werden.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 6
+    text: |
+      Die Fußmatte soll auf Dauer möglichst günstig angeboten werden. Vergleichen Sie dazu die langfristigen Preisuntergrenzen der beiden Maschinen.
+    loesung: |
+      $k_{alt}(x)=0{,}05x^2-1{,}5x+18+\frac{200}{x}$ und $k_{neu}(x)=0{,}05x^2-1{,}5x+15{,}5+\frac{270}{x}$ (1 P)
+
+      $k_{alt}'(x)=0{,}1x-1{,}5-\frac{200}{x^2}=0$ ergibt $x=20$. (1 P)
+
+      $k_{neu}'(x)=0{,}1x-1{,}5-\frac{270}{x^2}=0$ ergibt $x\approx21{,}08$. (1 P)
+
+      Bei beiden Funktionen ist die zweite Ableitung für $x>0$ positiv, z. B. $k_{alt}^{\prime\prime}(x)=0{,}1+\frac{400}{x^3}$, es liegen also Minima vor. (1 P)
+
+      $k_{alt}(20)=18$ und $k_{neu}(21{,}08)\approx18{,}91$ (1 P)
+
+      Die langfristige Preisuntergrenze ist mit der alten Maschine niedriger: 18 GE/ME statt etwa 18,91 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 3
+    text: |
+      Für die Hauptsaison sind größere Mengen geplant. Bestimmen Sie, bei welchen Mengen die Kosten mit der neuen Maschine niedriger sind.
+    loesung: |
+      $K_{alt}(x)-K_{neu}(x)=2{,}5x-70$ (1 P)
+
+      $2{,}5x-70>0$ bedeutet $x>28$. (1 P)
+
+      Von mehr als 28 ME bis zur Kapazitätsgrenze von 40 ME sind die Kosten mit der neuen Maschine niedriger. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 3
+    text: |
+      Begründen Sie, dass das Betriebsminimum bei beiden Maschinen gleich ist, und berechnen Sie den Unterschied der kurzfristigen Preisuntergrenzen.
+    loesung: |
+      $k_{v,alt}(x)=0{,}05x^2-1{,}5x+18$ und $k_{v,neu}(x)=0{,}05x^2-1{,}5x+15{,}5$ (1 P)
+
+      Beide unterscheiden sich nur um eine Konstante und haben dieselbe Ableitung, die Tiefpunkte liegen also an derselben Stelle $x=15$. (1 P)
+
+      Die kurzfristige Preisuntergrenze ist mit der neuen Maschine um 2,50 GE/ME niedriger. (1 P)

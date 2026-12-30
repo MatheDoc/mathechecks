@@ -1,0 +1,43 @@
+id: waldkante-ka7-kennzahlen-parameter
+kurz: Fleecedecke
+teil: A
+anspruch: 4
+einleitung: |
+  Die Kosten der Fleecedecke „Kaminfeuer“ hängen davon ab, wie gut die Zuschneidemaschine eingestellt ist. Das beschreibt der Parameter $a$ mit $4\leq a\leq10$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:
+
+  $$K_a(x)=x^3-ax^2+40x+50$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 4
+    text: |
+      Bestimmen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.
+    loesung: |
+      $k_{v,a}(x)=x^2-ax+40$ (1 P)
+
+      $k_{v,a}'(x)=2x-a=0$ ergibt $x=\frac{a}{2}$. (1 P)
+
+      Wegen $k_{v,a}^{\prime\prime}(x)=2>0$ liegt das Betriebsminimum bei $\frac{a}{2}$ ME. (1 P)
+
+      $k_{v,a}\left(\frac{a}{2}\right)=\frac{a^2}{4}-\frac{a^2}{2}+40=40-\frac{a^2}{4}$: Das ist die kurzfristige Preisuntergrenze in GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    text: |
+      Geplant ist eine Produktion von 5 ME. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den Wert von $a$, für den das Betriebsoptimum bei 5 ME liegt.
+    loesung: |
+      $k_a(x)=x^2-ax+40+\frac{50}{x}$ (1 P)
+
+      $k_a'(x)=2x-a-\frac{50}{x^2}$ (1 P)
+
+      $k_a'(5)=10-a-2=0$ ergibt $a=8$. (1 P)
+
+      Nicht verlangt: Ein Minimum liegt vor, denn $k_a^{\prime\prime}(x)=2+\frac{100}{x^3}$ ist für $x>0$ positiv.
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    text: |
+      Für eine andere Decke gilt $K_c(x)=x^3-6x^2+cx+50$ mit $c\geq12$. Untersuchen Sie, wie sich Betriebsminimum und kurzfristige Preisuntergrenze ändern, wenn $c$ um 1 größer wird.
+    loesung: |
+      $k_{v,c}(x)=x^2-6x+c$ (1 P)
+
+      $k_{v,c}'(x)=2x-6=0$ ergibt immer $x=3$. Das Betriebsminimum bleibt gleich. (1 P)
+
+      $k_{v,c}(3)=c-9$: Die kurzfristige Preisuntergrenze steigt um 1 GE/ME. (1 P)

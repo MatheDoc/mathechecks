@@ -1,0 +1,41 @@
+id: waldkante-ka6-kostenfunktion-aufstellen
+kurz: Campingtisch
+teil: A
+anspruch: 3
+einleitung: |
+  Für zwei Campingtische sollen ertragsgesetzliche Kostenfunktionen dritten Grades aufgestellt werden.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
+    punkte: 5
+    text: |
+      Für das Modell „Picknick“ hat die Kostenfunktion die Form $K(x)=x^3+bx^2+cx+d$. Die Fixkosten betragen 45 GE. Das Betriebsminimum liegt bei 4 ME, die kurzfristige Preisuntergrenze beträgt 9 GE/ME. Bestimmen Sie $b$, $c$ und $d$.
+    loesung: |
+      $K(0)=45$ ergibt $d=45$. (1 P)
+
+      $k_v(x)=x^2+bx+c$ und $k_v'(x)=2x+b$ (1 P)
+
+      $k_v'(4)=8+b=0$ ergibt $b=-8$; wegen $k_v^{\prime\prime}(x)=2>0$ liegt ein Minimum vor. (1 P)
+
+      $k_v(4)=16-32+c=9$ (1 P)
+
+      $c=25$, also $K(x)=x^3-8x^2+25x+45$ (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
+    punkte: 4
+    text: |
+      Für das größere Modell „Tafelrunde“ wurden bereits vier Gleichungen notiert. Geben Sie an, welche Information jeweils dahintersteckt.
+
+      (1) $K(0)=80$
+
+      (2) $K^{\prime\prime}(4)=0$
+
+      (3) $k_v(5)=20$
+
+      (4) $K'(10)=58$
+    loesung: |
+      (1) Die Fixkosten betragen 80 GE. (1 P)
+
+      (2) Bei 4 ME geht der degressive in den progressiven Kostenanstieg über. (1 P)
+
+      (3) Bei 5 ME betragen die variablen Stückkosten 20 GE/ME. (1 P) Das Betriebsminimum muss nicht bei 5 ME liegen, dafür bräuchte man $k_v'(5)=0$.
+
+      (4) Bei 10 ME betragen die Grenzkosten 58 GE/ME. (1 P)

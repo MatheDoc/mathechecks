@@ -1,0 +1,45 @@
+id: waldkante-ka4-graphen-zuordnen
+kurz: Kühltasche
+teil: A
+anspruch: 3
+einleitung: |
+  Die Graphen $A$, $B$ und $C$ gehören zur Kühltasche „Polarfuchs“. Dargestellt sind die Stückkostenfunktion $k$, die variable Stückkostenfunktion $k_v$ und die Grenzkostenfunktion $K'$, aber nicht unbedingt in dieser Reihenfolge. Der Kostenverlauf ist ertragsgesetzlich.
+
+  ![Drei Graphen zu den Kosten der Kühltasche](ka4-graphen-zuordnen.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
+    punkte: 4
+    text: |
+      Ordnen Sie jedem Graphen die passende Funktion zu und begründen Sie Ihre Zuordnung.
+    loesung: |
+      $B$ gehört zu $k$: Für kleine Mengen sind die Stückkosten sehr hoch, weil sich die Fixkosten auf wenige ME verteilen. (1 P)
+
+      $C$ gehört zu $K'$ und $A$ zu $k_v$. (1 P)
+
+      Der Graph der Grenzkosten schneidet die Graphen von $k$ und $k_v$ in deren Tiefpunkten. (1 P)
+
+      Das trifft nur auf $C$ zu: $C$ schneidet $A$ bei 6 ME und $B$ bei 8 ME, jeweils im Tiefpunkt. (1 P)
+
+      Auch richtig: $C$ hat den Tiefpunkt bei der kleinsten Menge (4 ME), und die Wendestelle von $K$ liegt immer vor dem Betriebsminimum (beide Schritte je ein Punkt).
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
+    punkte: 6
+    text: |
+      Beurteilen Sie die drei Aussagen.
+
+      (1) Bei 6 ME sind die Gesamtkosten am niedrigsten.
+
+      (2) Bei 8 ME betragen die Gesamtkosten 112 GE.
+
+      (3) Bei einem Marktpreis von 10 GE/ME macht die Waldkante GmbH mit der Kühltasche bei jeder Menge Verlust.
+    loesung: |
+      Aussage (1) ist falsch. (1 P)
+
+      Die Grenzkosten (Graph $C$) sind überall positiv, die Gesamtkosten steigen also mit der Menge. Bei 6 ME liegt ein Tiefpunkt der variablen Stückkosten. (1 P)
+
+      Aussage (2) ist richtig. (1 P)
+
+      Die Stückkosten (Graph $B$) betragen bei 8 ME 14 GE/ME, also $K(8)=14\cdot8=112$ GE. (1 P)
+
+      Aussage (3) ist richtig. (1 P)
+
+      Die Stückkosten betragen mindestens 14 GE/ME und liegen damit immer über dem Preis. (1 P)

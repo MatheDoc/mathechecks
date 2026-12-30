@@ -1,0 +1,45 @@
+id: waldkante-ka3-kennzahlen-ablesen
+kurz: Biwaksack
+teil: A
+anspruch: 2
+einleitung: |
+  Das Diagramm zeigt für den Biwaksack „Kokon“ die Stückkostenfunktion $k$, die variable Stückkostenfunktion $k_v$ und die Grenzkostenfunktion $K'$. Der Kostenverlauf ist ertragsgesetzlich.
+
+  ![Stückkosten, variable Stückkosten und Grenzkosten des Biwaksacks](ka3-kennzahlen-ablesen.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
+    punkte: 5
+    text: |
+      Ein Händler möchte über den Preis verhandeln. Zur Vorbereitung braucht die Waldkante GmbH einen Überblick über ihre Kosten. Bestimmen Sie mithilfe des Diagramms das Betriebsminimum, die kurzfristige Preisuntergrenze, das Betriebsoptimum, die langfristige Preisuntergrenze und die Menge, bei der der degressive in den progressiven Kostenanstieg übergeht.
+    loesung: |
+      Tiefpunkt von $k_v$: Das Betriebsminimum liegt bei 3 ME. (1 P)
+
+      Die kurzfristige Preisuntergrenze beträgt 10 GE/ME. (1 P)
+
+      Tiefpunkt von $k$: Das Betriebsoptimum liegt bei 5 ME. (1 P)
+
+      Die langfristige Preisuntergrenze beträgt 22 GE/ME. (1 P)
+
+      Tiefpunkt von $K'$: Der Übergang liegt bei 2 ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
+    punkte: 3
+    text: |
+      Der Marktpreis sinkt auf 16 GE/ME. Erläutern Sie mithilfe des Diagramms, ob die Waldkante GmbH den Biwaksack kurzfristig und ob sie ihn auf Dauer weiter herstellen sollte.
+    loesung: |
+      Bei einem Preis von 16 GE/ME sind z. B. bei 3 ME die variablen Stückkosten von 10 GE/ME gedeckt. (1 P)
+
+      Kurzfristig sollte weiter produziert werden, denn ein Teil der Fixkosten wird mitbezahlt. (1 P)
+
+      Der Graph von $k$ liegt überall über 16 GE/ME. Bei jeder Menge entsteht Verlust, auf Dauer sollte die Herstellung also eingestellt werden. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__03]
+    punkte: 3
+    text: |
+      Bestimmen Sie mithilfe des Diagramms die Gesamtkosten bei 5 ME und die Fixkosten.
+    loesung: |
+      $k(5)=22$, also $K(5)=22\cdot5=110$ GE (1 P)
+
+      $k_v(5)=12$, der Abstand $22-12=10$ GE/ME gibt die Fixkosten je ME an. (1 P)
+
+      Fixkosten: $10\cdot5=50$ GE (1 P)
+
+      Kleine Abweichungen beim Ablesen sind in Ordnung.

@@ -1,0 +1,45 @@
+id: waldkante-kb3-kennzahlen-parameter
+kurz: Schneeschuhe
+teil: B
+anspruch: 4
+einleitung: |
+  Die Kosten der Schneeschuhe „Eisvogel“ hängen davon ab, wie gut das Team eingearbeitet ist. Das beschreibt der Parameter $a$ mit $1\leq a\leq3$: Je besser das Team eingearbeitet ist, desto größer ist $a$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:
+
+  $$K_a(x)=0{,}1x^3-ax^2+30x+90$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie in Abhängigkeit von $a$, bei welcher Menge der degressive in den progressiven Kostenanstieg übergeht, und geben Sie an, wie sich diese Menge ändert, wenn $a$ größer wird.
+    loesung: |
+      $K_a'(x)=0{,}3x^2-2ax+30$ und $K_a^{\prime\prime}(x)=0{,}6x-2a$ (1 P)
+
+      $0{,}6x-2a=0$ ergibt $x=\frac{10}{3}a$. (1 P)
+
+      Je größer $a$ ist, desto größer ist die Menge, bei der die Kosten beginnen, progressiv zu steigen. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 5
+    text: |
+      Ein Konkurrent verkauft ähnliche Schneeschuhe für 20 GE/ME. Die Waldkante GmbH möchte bei diesem Preis kurzfristig mithalten können. Bestimmen Sie alle Werte von $a$, für die ihre kurzfristige Preisuntergrenze höchstens 20 GE/ME beträgt.
+    loesung: |
+      $k_{v,a}(x)=0{,}1x^2-ax+30$ (1 P)
+
+      $k_{v,a}'(x)=0{,}2x-a=0$ ergibt das Betriebsminimum $x=5a$, denn $k_{v,a}^{\prime\prime}(x)=0{,}2>0$. (1 P)
+
+      $k_{v,a}(5a)=2{,}5a^2-5a^2+30=30-2{,}5a^2$ (1 P)
+
+      $30-2{,}5a^2\leq20$ bedeutet $a^2\geq4$. (1 P)
+
+      Im angegebenen Bereich gilt das für $2\leq a\leq3$. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 4
+    text: |
+      Für die nächste Saison sind 15 ME geplant. Damit die Stückkosten dann am niedrigsten sind, soll das Betriebsoptimum bei 15 ME liegen. Bestimmen Sie den passenden Wert von $a$ und die zugehörige langfristige Preisuntergrenze.
+    loesung: |
+      $k_a(x)=0{,}1x^2-ax+30+\frac{90}{x}$ (1 P)
+
+      $k_a'(x)=0{,}2x-a-\frac{90}{x^2}$; $k_a'(15)=0$ bedeutet $3-a-0{,}4=0$. (1 P)
+
+      $a=2{,}6$, und $k_a^{\prime\prime}(x)=0{,}2+\frac{180}{x^3}$ ist für $x>0$ positiv. (1 P)
+
+      $k_{2{,}6}(15)=22{,}5-39+30+6=19{,}5$: Die langfristige Preisuntergrenze beträgt 19,50 GE/ME. (1 P)

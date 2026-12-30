@@ -1,0 +1,47 @@
+id: waldkante-ka2-parameter-ertragsgesetz
+kurz: Trekkingstöcke
+teil: A
+anspruch: 4
+einleitung: |
+  Die Kosten der Trekkingstöcke „Gipfelpaar“ hängen von Material und Fertigung ab. Deshalb enthält die Kostenfunktion einen Parameter.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 5
+    text: |
+      Der Materialpreis geht als Parameter $a$ in die Kostenfunktion ein:
+
+      $$K_a(x)=x^3-6x^2+ax+30$$
+
+      Bestimmen Sie alle Werte von $a$, für die $K_a$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      Die Fixkosten $K_a(0)=30$ sind immer positiv. (1 P)
+
+      $K_a^{\prime\prime}(x)=6x-12=0$ ergibt immer die positive Wendestelle $x=2$. (1 P)
+
+      $K_a'(x)=3x^2-12x+a=0$ führt auf $x_{1,2}=2\pm\sqrt{4-\frac{a}{3}}$. (1 P)
+
+      $K_a$ wächst monoton, wenn der Term unter der Wurzel nicht positiv ist: $4-\frac{a}{3}\leq0$. (1 P)
+
+      $K_a$ ist für $a\geq12$ ertragsgesetzlich. (1 P)
+
+      Für $a=12$ hat $K_a'$ genau eine Nullstelle, $K_a$ wächst trotzdem monoton.
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 5
+    text: |
+      Für eine andere Fertigung wird der Parameter $b$ verwendet:
+
+      $$K_b(x)=x^3-bx^2+27x+50$$
+
+      Bestimmen Sie alle Werte von $b$, für die $K_b$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      Die Fixkosten $K_b(0)=50$ sind positiv. $K_b'(x)=3x^2-2bx+27$ und $K_b^{\prime\prime}(x)=6x-2b$ (1 P)
+
+      $6x-2b=0$ ergibt $x=\frac{b}{3}$. Die Wendestelle ist nur für $b>0$ positiv. (1 P)
+
+      $3x^2-2bx+27=0$ führt auf $x_{1,2}=\frac{b}{3}\pm\sqrt{\frac{b^2}{9}-9}$. (1 P)
+
+      $K_b$ wächst monoton für $\frac{b^2}{9}-9\leq0$, also $b^2\leq81$ und damit $-9\leq b\leq9$. (1 P)
+
+      Zusammen mit $b>0$ ist $K_b$ für $0<b\leq9$ ertragsgesetzlich. (1 P)
+
+      Für $b=9$ hat $K_b'$ genau eine Nullstelle, $K_b$ wächst trotzdem monoton.

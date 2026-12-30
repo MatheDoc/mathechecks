@@ -1,0 +1,53 @@
+id: waldkante-ka5-kennzahlen-berechnen
+kurz: Thermobecher
+teil: A
+anspruch: 3
+einleitung: |
+  Der Thermobecher „Morgentau“ hat die ertragsgesetzliche Kostenfunktion
+
+  $$K(x)=2x^3-12x^2+30x+64.$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 3
+    text: |
+      Die Produktionsleitung möchte wissen, ab welcher Menge die Kosten immer schneller steigen. Berechnen Sie, bei welcher Menge der degressive in den progressiven Kostenanstieg übergeht.
+    loesung: |
+      $K'(x)=6x^2-24x+30$ und $K^{\prime\prime}(x)=12x-24$ (1 P)
+
+      Ansatz: $12x-24=0$ (1 P)
+
+      $x=2$, wegen $K^{\prime\prime\prime}(2)=12>0$ geht der Kostenanstieg bei 2 ME von degressiv in progressiv über. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Eine Kette möchte den Thermobecher für eine kurze Aktion besonders günstig einkaufen. Berechnen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze.
+    loesung: |
+      $k_v(x)=2x^2-12x+30$ (1 P)
+
+      $k_v'(x)=4x-12=0$ ergibt $x=3$. (1 P)
+
+      Wegen $k_v^{\prime\prime}(3)=4>0$ liegt ein Minimum vor. Das Betriebsminimum liegt bei 3 ME. (1 P)
+
+      $k_v(3)=18-36+30=12$: Die kurzfristige Preisuntergrenze beträgt 12 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Auf Dauer soll der Preis alle Kosten decken. Die Vertriebsleitung vermutet, dass die Stückkosten bei 4 ME am niedrigsten sind. Prüfen Sie, ob das Betriebsoptimum bei 4 ME liegt, und berechnen Sie die langfristige Preisuntergrenze.
+    loesung: |
+      $k(x)=2x^2-12x+30+\frac{64}{x}$ und $k'(x)=4x-12-\frac{64}{x^2}$ (1 P)
+
+      $k'(4)=16-12-4=0$ (1 P)
+
+      $k^{\prime\prime}(x)=4+\frac{128}{x^3}$ ist für $x>0$ positiv, also liegt das Betriebsoptimum bei 4 ME. (1 P)
+
+      $k(4)=32-48+30+16=30$: Die langfristige Preisuntergrenze beträgt 30 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 3
+    text: |
+      Die Waldkante GmbH zieht in eine günstigere Halle um. Dadurch sinken die Fixkosten, alles andere bleibt gleich. Erläutern Sie ohne Rechnung, wie sich das auf die kurzfristige und auf die langfristige Preisuntergrenze auswirkt.
+    loesung: |
+      Die kurzfristige Preisuntergrenze hängt nur von den variablen Stückkosten ab. (1 P)
+
+      In ihnen kommen die Fixkosten nicht vor, sie bleibt also gleich. (1 P)
+
+      Die Stückkosten enthalten die Fixkosten je ME und werden bei jeder Menge kleiner. Die langfristige Preisuntergrenze sinkt. (1 P)
