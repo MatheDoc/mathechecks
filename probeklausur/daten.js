@@ -66,6 +66,42 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "mehrstufige-zufallsexperimente",
+   "titel": "Mehrstufige Zufallsexperimente",
+   "checks": [
+    {
+     "id": "stochastik__mehrstufige-zufallsexperimente__01",
+     "nr": 1,
+     "kurz": "Pfadmultiplikation direkt",
+     "kann": "Baumdiagramme vervollständigen (direkte Anwendung der Pfadmultiplikationsregel)."
+    },
+    {
+     "id": "stochastik__mehrstufige-zufallsexperimente__02",
+     "nr": 2,
+     "kurz": "Pfadmultiplikation indirekt",
+     "kann": "Baumdiagramme vervollständigen (indirekte Anwendung der Pfadmultiplikationsregel)."
+    },
+    {
+     "id": "stochastik__mehrstufige-zufallsexperimente__03",
+     "nr": 3,
+     "kurz": "Pfadadditionsregel",
+     "kann": "Baumdiagramme vervollständigen (Anwendung der Pfadadditionsregel)."
+    },
+    {
+     "id": "stochastik__mehrstufige-zufallsexperimente__04",
+     "nr": 4,
+     "kurz": "Baumdiagramm interpretieren (ohne bed Wkt)",
+     "kann": "Baumdiagramme interpretieren (ohne bedingte Wahrscheinlichkeiten)."
+    },
+    {
+     "id": "stochastik__mehrstufige-zufallsexperimente__05",
+     "nr": 5,
+     "kurz": "Komplexes Baumdiagramm",
+     "kann": "Baumdiagramme zu komplexen Sachverhalten aufstellen und auswerten."
+    }
+   ]
+  },
+  {
    "slug": "bedingte-wahrscheinlichkeiten",
    "titel": "Bedingte Wahrscheinlichkeiten",
    "checks": [
@@ -628,6 +664,40 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-za1-museum",
+   "kurz": "Museum",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "In einem Museum können sich Gäste ein Gerät ausleihen, das die Bilder über Kopfhörer erklärt. $A$ ist das Ereignis, dass ein zufällig ausgewählter Gast ein solches Gerät ausleiht, $C$ das Ereignis, dass er das Museumscafé besucht.\n\n![Baumdiagramm mit Lücken](za1-museum.png){width=58%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01"
+     ],
+     "punkte": 3,
+     "text": "Ergänzen Sie im Baumdiagramm die fehlenden Wahrscheinlichkeiten an den Ästen und an den Pfadenden.\n",
+     "loesung": "Fehlende Äste: $P(\\overline{A})=0{,}6$, nach $A$ zu $\\overline{C}$: $0{,}7$, nach $\\overline{A}$ zu $\\overline{C}$: $0{,}65$ (1 P)\n\n$P(A\\cap C)=0{,}4\\cdot0{,}3=0{,}12$ und $P(A\\cap\\overline{C})=0{,}4\\cdot0{,}7=0{,}28$ (1 P)\n\n$P(\\overline{A}\\cap C)=0{,}6\\cdot0{,}35=0{,}21$ und $P(\\overline{A}\\cap\\overline{C})=0{,}6\\cdot0{,}65=0{,}39$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass ein Gast das Museumscafé besucht.\n",
+     "loesung": "$P(C)=0{,}4\\cdot0{,}3+0{,}6\\cdot0{,}35$ (1 P)\n\n$P(C)=0{,}12+0{,}21=0{,}33$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Jemand liest den Wert $0{,}3$ im Baumdiagramm so: „30 % aller Gäste leihen ein Gerät aus und besuchen das Café.“ Beurteilen Sie diese Aussage und geben Sie an, wie groß dieser Anteil tatsächlich ist.\n",
+     "loesung": "Die Aussage ist falsch. (1 P)\n\nDie 30 % beziehen sich nur auf die Gäste, die ein Gerät ausleihen: Von diesen besuchen 30 % das Café. (1 P)\n\nVon allen Gästen sind es $0{,}4\\cdot0{,}3=0{,}12$, also 12 %. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ha2-busspur",
    "kurz": "Busspur",
    "teil": "A",
@@ -1142,6 +1212,127 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-za2-parkhaus",
+   "kurz": "Parkhaus",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In einem Parkhaus wird ausgewertet, wer kurz parkt ($K$, höchstens zwei Stunden) und wer mit Karte zahlt ($Z$). 80 % der Autos parken kurz. Bei 56 % aller Autos wird kurz geparkt und mit Karte gezahlt, bei 6 % aller Autos wird länger geparkt und mit Karte gezahlt.\n\n![Baumdiagramm mit Lücken](za2-parkhaus.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02"
+     ],
+     "punkte": 4,
+     "text": "Ergänzen Sie im Baumdiagramm alle fehlenden Wahrscheinlichkeiten an den Ästen und an den Pfadenden.\n",
+     "loesung": "$P(\\overline{K})=0{,}2$, gegebene Pfadenden: $P(K\\cap Z)=0{,}56$ und $P(\\overline{K}\\cap Z)=0{,}06$ (1 P)\n\nNach $K$ zu $Z$: $\\frac{0{,}56}{0{,}8}=0{,}7$, zu $\\overline{Z}$: $0{,}3$ (1 P)\n\nNach $\\overline{K}$ zu $Z$: $\\frac{0{,}06}{0{,}2}=0{,}3$, zu $\\overline{Z}$: $0{,}7$ (1 P)\n\n$P(K\\cap\\overline{Z})=0{,}8\\cdot0{,}3=0{,}24$ und $P(\\overline{K}\\cap\\overline{Z})=0{,}2\\cdot0{,}7=0{,}14$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie, bei welchem Anteil aller Autos nicht mit Karte gezahlt wird.\n",
+     "loesung": "Mit Karte: $P(Z)=0{,}56+0{,}06=0{,}62$ (1 P)\n\nNicht mit Karte: $1-0{,}62=0{,}38$, also 38 % (1 P)\n\nAuch richtig: $(0{,}8-0{,}56)+(0{,}2-0{,}06)=0{,}24+0{,}14=0{,}38$ (Ansatz und Ergebnis je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02"
+     ],
+     "punkte": 2,
+     "text": "An einem Samstag parken 500 Autos im Parkhaus. Bestimmen Sie, wie viele Autos voraussichtlich kurz parken und nicht mit Karte zahlen.\n",
+     "loesung": "Anteil: $0{,}8-0{,}56=0{,}24$ (1 P)\n\n$500\\cdot0{,}24=120$ Autos (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za3-freibad",
+   "kurz": "Freibad",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "60 % der Gäste eines Freibads kommen mit dem Fahrrad ($F$). Von diesen kauft die Hälfte etwas am Kiosk ($K$). Insgesamt kaufen 46 % aller Gäste etwas am Kiosk.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Baumdiagramm mit $P(F)=0{,}6$ und $P(\\overline{F})=0{,}4$, nach $F$ zu $K$ und zu $\\overline{K}$ jeweils $0{,}5$ (1 P)\n\n$P(F\\cap K)=0{,}3$ und $P(F\\cap\\overline{K})=0{,}3$ (1 P)\n\n$P(\\overline{F}\\cap K)=0{,}46-0{,}3=0{,}16$ und $P(\\overline{F}\\cap\\overline{K})=0{,}4-0{,}16=0{,}24$ (1 P)\n\nNach $\\overline{F}$ zu $K$: $\\frac{0{,}16}{0{,}4}=0{,}4$, zu $\\overline{K}$: $0{,}6$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Jemand rechnet: „60 % kommen mit dem Fahrrad und 46 % kaufen am Kiosk. Also gilt für 106 % der Gäste mindestens eins von beidem. Das kann nicht stimmen.“ Erklären Sie den Denkfehler und bestimmen Sie den richtigen Anteil.\n",
+     "loesung": "Wer mit dem Fahrrad kommt und am Kiosk kauft, wird doppelt gezählt. (1 P)\n\nDas sind $0{,}6\\cdot0{,}5=0{,}3$, also 30 % der Gäste. (1 P)\n\nRichtig ist $0{,}6+0{,}46-0{,}3=0{,}76$, also 76 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za4-dosenwerfen",
+   "kurz": "Dosenwerfen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Beim Dosenwerfen auf einem Schulfest hat man höchstens drei Würfe. Sobald man trifft, ist das Spiel gewonnen und zu Ende. Jana trifft beim ersten Wurf mit einer Wahrscheinlichkeit von 40 %. Weil sie sich einwirft, trifft sie beim zweiten Wurf mit 50 % und beim dritten mit 60 %.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie das Spiel in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "$T$: Treffer, $N$: kein Treffer. Nach jedem $T$ endet der Pfad, nur nach $N$ geht es weiter. (1 P)\n\nÄste: $0{,}4$ und $0{,}6$, dann $0{,}5$ und $0{,}5$, dann $0{,}6$ und $0{,}4$ (1 P)\n\nPfadenden: $P(T)=0{,}4$ und $P(NT)=0{,}6\\cdot0{,}5=0{,}3$ (1 P)\n\n$P(NNT)=0{,}6\\cdot0{,}5\\cdot0{,}6=0{,}18$ und $P(NNN)=0{,}6\\cdot0{,}5\\cdot0{,}4=0{,}12$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass Jana gewinnt.\n",
+     "loesung": "Sie verliert nur, wenn sie dreimal nicht trifft: $0{,}6\\cdot0{,}5\\cdot0{,}4=0{,}12$ (1 P)\n\n$1-0{,}12=0{,}88$ (1 P)\n\nAuch richtig: $0{,}4+0{,}3+0{,}18=0{,}88$ (Ansatz und Ergebnis je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Janas Bruder meint: „Beim dritten Wurf triffst du am besten. Also gewinnst du am häufigsten erst mit dem dritten Wurf.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Mit dem dritten Wurf gewinnt sie nur, wenn sie vorher zweimal nicht getroffen hat: $0{,}6\\cdot0{,}5\\cdot0{,}6=0{,}18$ (1 P)\n\nMit dem ersten Wurf gewinnt sie mit der Wahrscheinlichkeit $0{,}4$. (1 P)\n\nDie Aussage ist falsch, am häufigsten gewinnt sie schon mit dem ersten Wurf (mit dem zweiten: $0{,}3$). (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za6-kantine",
+   "kurz": "Kantine",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "In der Waldkante GmbH arbeiten 20 % der Beschäftigten im Büro ($B$), 30 % im Lager ($L$) und 50 % in der Fertigung ($F$). In der Kantine essen ($K$) 45 % der Beschäftigten aus dem Büro, 60 % aus dem Lager und 70 % aus der Fertigung.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01",
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 5,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar und berechnen Sie, welcher Anteil aller Beschäftigten in der Kantine isst.\n",
+     "loesung": "Erste Stufe mit drei Ästen: $0{,}2$, $0{,}3$ und $0{,}5$ (1 P)\n\nZweite Stufe zu $K$: $0{,}45$, $0{,}6$ und $0{,}7$, zu $\\overline{K}$: $0{,}55$, $0{,}4$ und $0{,}3$ (1 P)\n\nPfadenden mit $K$: $0{,}2\\cdot0{,}45=0{,}09$, $0{,}3\\cdot0{,}6=0{,}18$ und $0{,}5\\cdot0{,}7=0{,}35$ (1 P)\n\nPfadenden mit $\\overline{K}$: $0{,}11$, $0{,}12$ und $0{,}15$ (1 P)\n\n$P(K)=0{,}09+0{,}18+0{,}35=0{,}62$, also 62 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Eine Kollegin meint: „Die Beschäftigten aus dem Büro gehen am seltensten in die Kantine. Also kommen auch die meisten, die nicht in der Kantine essen, aus dem Büro.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Nicht in der Kantine essen, bezogen auf alle Beschäftigten: Büro $0{,}2\\cdot0{,}55=0{,}11$, Lager $0{,}3\\cdot0{,}4=0{,}12$, Fertigung $0{,}5\\cdot0{,}3=0{,}15$ (1 P)\n\nDie Schlussfolgerung ist falsch: Die meisten kommen aus der Fertigung. (1 P)\n\nIm Büro ist zwar der Anteil derer, die nicht in der Kantine essen, mit 55 % am größten, dort arbeiten aber viel weniger Menschen. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ha3-freiwuerfe",
    "kurz": "Freiwürfe",
    "teil": "A",
@@ -1559,6 +1750,40 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "In der Produktentwicklung heißt es: „70 % derjenigen, die aufrecht stehen möchten, zelten mit der Familie.“ Prüfen Sie diese Aussage und geben Sie an, was die 70 % tatsächlich beschreiben.\n",
      "loesung": "$P_S(F)=\\frac{0{,}42}{0{,}5}$ (1 P)\n\n$P_S(F)=0{,}84$: Es sind 84 %, die Aussage ist falsch. (1 P)\n\n$P_F(S)=\\frac{0{,}42}{0{,}6}=0{,}7$: 70 % derjenigen, die mit der Familie zelten, möchten aufrecht stehen können. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za5-teebeutel",
+   "kurz": "Teebeutel",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In einer Dose liegen 10 Teebeutel, 6 mit Pfefferminztee und 4 mit Kamillentee. Emre nimmt nacheinander zwei Beutel heraus, ohne hinzusehen, und legt sie nicht zurück.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass Emre zwei Beutel der gleichen Sorte herausnimmt.\n",
+     "loesung": "Zweimal Pfefferminz: $\\frac{6}{10}\\cdot\\frac{5}{9}=\\frac{30}{90}$ (1 P)\n\nZweimal Kamille: $\\frac{4}{10}\\cdot\\frac{3}{9}=\\frac{12}{90}$ (1 P)\n\n$\\frac{30}{90}+\\frac{12}{90}=\\frac{42}{90}=\\frac{7}{15}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass mindestens ein Kamillentee dabei ist.\n",
+     "loesung": "Gegenereignis: zweimal Pfefferminz, $\\frac{6}{10}\\cdot\\frac{5}{9}=\\frac{1}{3}$ (1 P)\n\n$1-\\frac{1}{3}=\\frac{2}{3}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "In einer anderen Dose liegen ebenfalls 10 Teebeutel, einige davon mit Früchtetee. Nimmt man zwei Beutel ohne Zurücklegen heraus, sind es mit einer Wahrscheinlichkeit von $\\frac{1}{15}$ zwei Früchtetees. Bestimmen Sie, wie viele Beutel mit Früchtetee in dieser Dose liegen.\n",
+     "loesung": "$n$ ist die Anzahl der Früchtetees: $\\frac{n}{10}\\cdot\\frac{n-1}{9}=\\frac{1}{15}$ (1 P)\n\n$n\\cdot(n-1)=6$ (1 P)\n\nWegen $3\\cdot2=6$ liegen 3 Früchtetees in der Dose ($n=-2$ entfällt). (1 P)\n\nAuch richtig: durch Probieren, $\\frac{3}{10}\\cdot\\frac{2}{9}=\\frac{6}{90}=\\frac{1}{15}$ (Ansatz, passender Wert und Nachweis je ein Punkt).\n"
     }
    ]
   },
@@ -2299,6 +2524,40 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-zb5-haustiere",
+   "kurz": "Garten und Haustier",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "In einer Gemeinde werden alle Haushalte befragt, ob sie einen Garten haben ($G$) und ob sie ein Haustier haben ($H$). Das Baumdiagramm zeigt das Ergebnis.\n\n![Baumdiagramm zu Garten und Haustier](zb5-haustiere.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01"
+     ],
+     "punkte": 3,
+     "text": "Erläutern Sie den Wert $0{,}27$ im Baumdiagramm im Sachzusammenhang. Berechnen Sie außerdem $P(\\overline{G}\\cap H)$ und erläutern Sie auch diesen Wert.\n",
+     "loesung": "Von den Haushalten ohne Garten haben 27 % ein Haustier. (1 P)\n\n$P(\\overline{G}\\cap H)=0{,}62\\cdot0{,}27=0{,}1674$ (1 P)\n\nEtwa 16,7 % aller Haushalte haben keinen Garten, aber ein Haustier. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$E_1$: Ein zufällig ausgewählter Haushalt hat ein Haustier.\n\n$E_2$: Ein zufällig ausgewählter Haushalt hat entweder einen Garten oder ein Haustier, aber nicht beides.\n",
+     "loesung": "$P(E_1)=0{,}38\\cdot0{,}65+0{,}62\\cdot0{,}27=0{,}4144$ (1 P)\n\n$P(E_2)=0{,}38\\cdot0{,}35+0{,}62\\cdot0{,}27$ (1 P)\n\n$P(E_2)=0{,}133+0{,}1674=0{,}3004$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 2,
+     "text": "Beschreiben Sie ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit mit $1-0{,}62\\cdot0{,}73$ berechnet wird.\n",
+     "loesung": "$0{,}62\\cdot0{,}73$ ist die Wahrscheinlichkeit, dass ein Haushalt weder Garten noch Haustier hat. (1 P)\n\nGesucht ist das Gegenereignis: Der Haushalt hat einen Garten oder ein Haustier (oder beides). (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-hb1-aufbauvideo",
    "kurz": "Aufbauvideo",
    "teil": "B",
@@ -2732,6 +2991,42 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-zb3-sprachkurse",
+   "kurz": "Sprachkurse",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Eine Volkshochschule wertet ihre Sprachkurse aus. 72 % der Teilnehmenden besuchen einen Abendkurs ($A$), die übrigen einen Kurs am Vormittag. 59,4 % aller Teilnehmenden besuchen einen Abendkurs und bleiben bis zum Ende dabei ($E$). Insgesamt bleiben 77,6 % aller Teilnehmenden bis zum Ende dabei.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02",
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 5,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Erste Stufe: $P(A)=0{,}72$ und $P(\\overline{A})=0{,}28$ (1 P)\n\nNach $A$ zu $E$: $\\frac{0{,}594}{0{,}72}=0{,}825$, zu $\\overline{E}$: $0{,}175$ (1 P)\n\n$P(\\overline{A}\\cap E)=0{,}776-0{,}594=0{,}182$ (1 P)\n\nNach $\\overline{A}$ zu $E$: $\\frac{0{,}182}{0{,}28}=0{,}65$, zu $\\overline{E}$: $0{,}35$ (1 P)\n\nPfadenden: $P(A\\cap E)=0{,}594$, $P(A\\cap\\overline{E})=0{,}126$, $P(\\overline{A}\\cap E)=0{,}182$ und $P(\\overline{A}\\cap\\overline{E})=0{,}098$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person einen Abendkurs besucht oder bis zum Ende dabeibleibt, aber nicht beides.\n",
+     "loesung": "$P(A\\cap\\overline{E})=0{,}72-0{,}594=0{,}126$ und $P(\\overline{A}\\cap E)=0{,}776-0{,}594=0{,}182$ (1 P)\n\n$0{,}126+0{,}182=0{,}308$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02",
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 4,
+     "text": "Im nächsten Jahr sollen nur noch 60 % der Teilnehmenden einen Abendkurs besuchen. Untersuchen Sie, wie sich das auf den Anteil derjenigen auswirkt, die bis zum Ende dabeibleiben. Gehen Sie davon aus, dass dieser Anteil innerhalb der Abendkurse und innerhalb der Vormittagskurse jeweils gleich bleibt.\n",
+     "loesung": "Anteil in den Abendkursen: $\\frac{0{,}594}{0{,}72}=0{,}825$ (1 P)\n\nAnteil in den Vormittagskursen: $\\frac{0{,}776-0{,}594}{0{,}28}=0{,}65$ (1 P)\n\n$0{,}6\\cdot0{,}825+0{,}4\\cdot0{,}65=0{,}755$ (1 P)\n\nDer Anteil sinkt von 77,6 % auf 75,5 %. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-hb2-fahrradhelme",
    "kurz": "Fahrradhelme",
    "teil": "B",
@@ -3078,6 +3373,176 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Ein Jahr später werden 35 % der Zielgruppe durch die Zeitschrift, 30 % durch den Podcast und 54,5 % durch mindestens einen der beiden Werbewege erreicht. Untersuchen Sie, ob $Z$ und $C$ auch dann stochastisch unabhängig sind.\n",
      "loesung": "$P(Z\\cap C)=P(Z)+P(C)-P(Z\\cup C)$ (1 P)\n\n$=0{,}35+0{,}3-0{,}545=0{,}105$ (1 P)\n\n$P(Z)\\cdot P(C)=0{,}35\\cdot0{,}3=0{,}105$ (1 P)\n\nBeide Werte stimmen überein, $Z$ und $C$ sind weiterhin stochastisch unabhängig. (1 P)\n\nAuch richtig: Bei Unabhängigkeit wäre $P(Z\\cup C)=1-0{,}65\\cdot0{,}7=0{,}545$. Das stimmt mit der Angabe überein (Ansatz zwei Punkte, Wert und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb1-kundenanfragen",
+   "kurz": "Kundenanfragen",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH hat 2000 Kundenanfragen ausgewertet. Sie kommen per Telefon ($T$), per E-Mail ($M$) oder per Chat ($C$) und werden sofort ($S$) oder erst später gelöst. Ein Viertel der Anfragen kommt per Telefon, 45 % kommen per E-Mail. 390 Anfragen kommen per Telefon und werden sofort gelöst. Von den E-Mails werden 36 % sofort gelöst. Insgesamt werden 54,9 % aller Anfragen sofort gelöst.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 5,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Erste Stufe: $P(T)=0{,}25$, $P(M)=0{,}45$ und $P(C)=0{,}3$ (1 P)\n\n$P(T\\cap S)=\\frac{390}{2000}=0{,}195$, nach $T$ zu $S$: $\\frac{0{,}195}{0{,}25}=0{,}78$ (1 P)\n\n$P(M\\cap S)=0{,}45\\cdot0{,}36=0{,}162$ (1 P)\n\n$P(C\\cap S)=0{,}549-0{,}195-0{,}162=0{,}192$, nach $C$ zu $S$: $\\frac{0{,}192}{0{,}3}=0{,}64$ (1 P)\n\nÄste zu $\\overline{S}$: $0{,}22$, $0{,}64$ und $0{,}36$, Pfadenden: $0{,}055$, $0{,}288$ und $0{,}108$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie, wie viele der 2000 Anfragen nicht sofort gelöst wurden.\n",
+     "loesung": "Anteil: $1-0{,}549=0{,}451$ (1 P)\n\n$2000\\cdot0{,}451=902$ Anfragen (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 4,
+     "text": "Künftig sollen 60 % aller Anfragen sofort gelöst werden. Dafür sollen nur die E-Mails schneller bearbeitet werden, alles andere bleibt gleich. Bestimmen Sie, welcher Anteil der E-Mails dann sofort gelöst werden muss.\n",
+     "loesung": "Telefon und Chat tragen zusammen $0{,}549-0{,}45\\cdot0{,}36=0{,}387$ bei. (1 P)\n\n$x$ ist der gesuchte Anteil: $0{,}387+0{,}45x=0{,}6$ (1 P)\n\n$0{,}45x=0{,}213$ (1 P)\n\n$x\\approx0{,}4733$: Etwa 47,4 % der E-Mails müssen sofort gelöst werden (aufgerundet, damit 60 % erreicht werden). (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb2-bewerbungen",
+   "kurz": "Bewerbungen",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Bei der Waldkante GmbH gehen 800 Bewerbungen für Ausbildungsplätze ein. Zuerst werden die Unterlagen geprüft, 35 % der Bewerbungen kommen in die nächste Runde. Diese Personen machen einen Online-Test, den 40 % von ihnen bestehen. Wer den Test besteht, wird zum Gespräch eingeladen. Am Ende erhalten 14 Personen eine Zusage. Wer in einer Runde ausscheidet, nimmt nicht mehr am Verfahren teil.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 5,
+     "text": "Stellen Sie das Verfahren in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Drei Stufen (Unterlagen, Test, Gespräch), nach jedem Ausscheiden endet der Pfad. (1 P)\n\nÄste der ersten beiden Stufen: $0{,}35$ und $0{,}65$, dann $0{,}4$ und $0{,}6$ (1 P)\n\nZusage: $\\frac{14}{800}=0{,}0175$ (1 P)\n\nÄste der dritten Stufe: $\\frac{0{,}0175}{0{,}35\\cdot0{,}4}=0{,}125$ und $0{,}875$ (1 P)\n\nÜbrige Pfadenden: $0{,}65$, dann $0{,}35\\cdot0{,}6=0{,}21$ und $0{,}35\\cdot0{,}4\\cdot0{,}875=0{,}1225$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Erläutern Sie im Sachzusammenhang, was mit dem Term $800\\cdot0{,}35\\cdot0{,}6$ berechnet wird, und geben Sie den Wert an.\n",
+     "loesung": "Die Anzahl der Personen, deren Unterlagen überzeugt haben, die aber den Online-Test nicht bestehen. (1 P)\n\n$800\\cdot0{,}35\\cdot0{,}6=168$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Im nächsten Jahr werden wieder 800 Bewerbungen erwartet, es sollen aber 20 Personen eine Zusage erhalten. Bestimmen Sie, welcher Anteil der Bewerbungen dafür die Prüfung der Unterlagen überstehen muss, wenn die Anteile beim Test und beim Gespräch gleich bleiben.\n",
+     "loesung": "Anteil der Zusagen nach dem Test wie bisher: $\\frac{14}{800\\cdot0{,}35\\cdot0{,}4}=\\frac{14}{112}=0{,}125$ (1 P)\n\n$800\\cdot x\\cdot0{,}4\\cdot0{,}125=20$ (1 P)\n\n$40x=20$, also $x=0{,}5$: Die Hälfte der Bewerbungen muss in die nächste Runde kommen. (1 P)\n\nAuch richtig: Weil sich sonst nichts ändert, wächst der Anteil im gleichen Verhältnis wie die Zusagen: $0{,}35\\cdot\\frac{20}{14}=0{,}5$ (Begründung, Ansatz und Ergebnis je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb4-pfandautomat",
+   "kurz": "Pfandautomat",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Ein Pfandautomat erkennt eine Flasche beim ersten Einlegen mit einer Wahrscheinlichkeit von 88 %. Erkennt er sie nicht, gibt er sie zurück und man versucht es erneut. Beim zweiten Einlegen wird sie mit einer Wahrscheinlichkeit von 55 % erkannt, beim dritten mit 30 %. Danach gibt man auf.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass eine Flasche spätestens beim dritten Einlegen erkannt wird.\n",
+     "loesung": "Gegenereignis: Die Flasche wird dreimal nicht erkannt. (1 P)\n\n$0{,}12\\cdot0{,}45\\cdot0{,}7=0{,}0378$ (1 P)\n\n$1-0{,}0378=0{,}9622$, also etwa 96,2 % (1 P)\n\nAuch richtig: $0{,}88+0{,}12\\cdot0{,}55+0{,}12\\cdot0{,}45\\cdot0{,}3=0{,}9622$ (Ansatz zwei Punkte, Ergebnis ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "In einer Woche werden 5000 Flaschen gebracht. Bestimmen Sie, wie viele davon voraussichtlich mehr als einmal eingelegt und am Ende doch noch erkannt werden.\n",
+     "loesung": "Beim zweiten Einlegen erkannt: $0{,}12\\cdot0{,}55=0{,}066$ (1 P)\n\nBeim dritten Einlegen erkannt: $0{,}12\\cdot0{,}45\\cdot0{,}3=0{,}0162$ (1 P)\n\n$5000\\cdot(0{,}066+0{,}0162)=411$ Flaschen (1 P)\n\nAuch richtig: $0{,}12-0{,}12\\cdot0{,}45\\cdot0{,}7=0{,}0822$ und $5000\\cdot0{,}0822=411$ (Ansatz, Anteil und Ergebnis je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Ein neuer Automat soll jede Flasche bei jedem Einlegen mit derselben Wahrscheinlichkeit $p$ erkennen. Bestimmen Sie $p$ so, dass 99,9 % der Flaschen spätestens beim dritten Einlegen erkannt werden.\n",
+     "loesung": "Dreimal nicht erkannt: $(1-p)^3=0{,}001$ (1 P)\n\n$1-p=0{,}1$ (1 P)\n\n$p=0{,}9$: Der Automat muss eine Flasche bei jedem Einlegen mit einer Wahrscheinlichkeit von 90 % erkennen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb6-batterien",
+   "kurz": "Batterien",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In einer Schublade liegen 14 gleich aussehende Batterien, 5 davon sind leer. Herr Kaya braucht zwei volle Batterien für eine Taschenlampe. Er nimmt nacheinander zwei Batterien heraus, ohne sie vorher zu prüfen, und legt sie nicht zurück.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass beide Batterien voll sind.\n",
+     "loesung": "$\\frac{9}{14}\\cdot\\frac{8}{13}$ (1 P)\n\n$\\approx0{,}3956$, also etwa 39,6 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass genau eine der beiden Batterien leer ist.\n",
+     "loesung": "Es gibt zwei Pfade: erst leer, dann voll oder erst voll, dann leer. (1 P)\n\n$\\frac{5}{14}\\cdot\\frac{9}{13}+\\frac{9}{14}\\cdot\\frac{5}{13}$ (1 P)\n\n$\\approx0{,}4945$, also etwa 49,5 % (1 P)\n\nAuch richtig: $1-\\frac{9}{14}\\cdot\\frac{8}{13}-\\frac{5}{14}\\cdot\\frac{4}{13}\\approx0{,}4945$ (Idee, Ansatz und Ergebnis je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 4,
+     "text": "Für eine Wanduhr genügt eine einzige volle Batterie. Herr Kaya nimmt dafür aus der Schublade mit allen 14 Batterien gleich mehrere heraus. Bestimmen Sie, wie viele er mindestens herausnehmen muss, damit mit einer Wahrscheinlichkeit von mindestens 99 % mindestens eine volle dabei ist.\n",
+     "loesung": "Gegenereignis: Alle herausgenommenen Batterien sind leer. (1 P)\n\nDrei Batterien: $1-\\frac{5}{14}\\cdot\\frac{4}{13}\\cdot\\frac{3}{12}\\approx0{,}9725$, das reicht nicht. (1 P)\n\nVier Batterien: $1-\\frac{5}{14}\\cdot\\frac{4}{13}\\cdot\\frac{3}{12}\\cdot\\frac{2}{11}\\approx0{,}9950$, das reicht. (1 P)\n\nMit jeder weiteren Batterie steigt die Wahrscheinlichkeit. Er muss also mindestens 4 Batterien herausnehmen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb7-besprechung",
+   "kurz": "Besprechung",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Bei der Waldkante GmbH treffen sich jeden Montag drei Personen zu einer Besprechung: die Projektleitung, eine Person aus dem Einkauf und eine aus dem Vertrieb. Erfahrungsgemäß fehlt die Projektleitung mit einer Wahrscheinlichkeit von 6 %, die Person aus dem Einkauf mit 8 % und die aus dem Vertrieb mit 2,5 %. Ob eine Person fehlt, hängt nicht davon ab, ob die anderen da sind.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass alle drei da sind.\n",
+     "loesung": "$0{,}94\\cdot0{,}92\\cdot0{,}975$ (1 P)\n\n$=0{,}84318$, also etwa 84,3 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass genau eine der drei Personen fehlt.\n",
+     "loesung": "Es gibt drei passende Pfade, auf jedem fehlt genau eine Person. (1 P)\n\nNur die Projektleitung fehlt: $0{,}06\\cdot0{,}92\\cdot0{,}975=0{,}05382$ (1 P)\n\nNur der Einkauf fehlt: $0{,}94\\cdot0{,}08\\cdot0{,}975=0{,}07332$, nur der Vertrieb fehlt: $0{,}94\\cdot0{,}92\\cdot0{,}025=0{,}02162$ (1 P)\n\nSumme: $0{,}14876$, also etwa 14,9 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Die Besprechung findet nur statt, wenn die Projektleitung und mindestens eine der beiden anderen Personen da sind. Berechnen Sie die Wahrscheinlichkeit dafür.\n",
+     "loesung": "Einkauf und Vertrieb fehlen beide: $0{,}08\\cdot0{,}025=0{,}002$ (1 P)\n\nMindestens eine der beiden Personen ist da: $1-0{,}002=0{,}998$ (1 P)\n\n$0{,}94\\cdot0{,}998=0{,}93812$, also etwa 93,8 % (1 P)\n\nAuch richtig: Summe der drei passenden Pfade, $0{,}94\\cdot(0{,}92\\cdot0{,}975+0{,}92\\cdot0{,}025+0{,}08\\cdot0{,}975)=0{,}93812$ (Ansatz zwei Punkte, Ergebnis ein Punkt).\n"
     }
    ]
   },

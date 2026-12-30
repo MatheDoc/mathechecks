@@ -1,0 +1,38 @@
+id: waldkante-za1-museum
+kurz: Museum
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  In einem Museum können sich Gäste ein Gerät ausleihen, das die Bilder über Kopfhörer erklärt. $A$ ist das Ereignis, dass ein zufällig ausgewählter Gast ein solches Gerät ausleiht, $C$ das Ereignis, dass er das Museumscafé besucht.
+
+  ![Baumdiagramm mit Lücken](za1-museum.png){width=58%}
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01]
+    punkte: 3
+    text: |
+      Ergänzen Sie im Baumdiagramm die fehlenden Wahrscheinlichkeiten an den Ästen und an den Pfadenden.
+    loesung: |
+      Fehlende Äste: $P(\overline{A})=0{,}6$, nach $A$ zu $\overline{C}$: $0{,}7$, nach $\overline{A}$ zu $\overline{C}$: $0{,}65$ (1 P)
+
+      $P(A\cap C)=0{,}4\cdot0{,}3=0{,}12$ und $P(A\cap\overline{C})=0{,}4\cdot0{,}7=0{,}28$ (1 P)
+
+      $P(\overline{A}\cap C)=0{,}6\cdot0{,}35=0{,}21$ und $P(\overline{A}\cap\overline{C})=0{,}6\cdot0{,}65=0{,}39$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 2
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass ein Gast das Museumscafé besucht.
+    loesung: |
+      $P(C)=0{,}4\cdot0{,}3+0{,}6\cdot0{,}35$ (1 P)
+
+      $P(C)=0{,}12+0{,}21=0{,}33$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      Jemand liest den Wert $0{,}3$ im Baumdiagramm so: „30 % aller Gäste leihen ein Gerät aus und besuchen das Café.“ Beurteilen Sie diese Aussage und geben Sie an, wie groß dieser Anteil tatsächlich ist.
+    loesung: |
+      Die Aussage ist falsch. (1 P)
+
+      Die 30 % beziehen sich nur auf die Gäste, die ein Gerät ausleihen: Von diesen besuchen 30 % das Café. (1 P)
+
+      Von allen Gästen sind es $0{,}4\cdot0{,}3=0{,}12$, also 12 %. (1 P)

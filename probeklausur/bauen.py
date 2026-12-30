@@ -234,6 +234,10 @@ def w(*nummern):
     return {f"stochastik__bedingte-wahrscheinlichkeiten__{n:02d}" for n in nummern}
 
 
+def z(*nummern):
+    return {f"stochastik__mehrstufige-zufallsexperimente__{n:02d}" for n in nummern}
+
+
 def q(*nummern):
     return {f"analysis__quadratische-funktionen__{n:02d}" for n in nummern}
 
@@ -243,7 +247,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
          "__produktlebenszyklus__": "Produktlebenszyklus", "__mehrstufige-produktionsprozesse__": "Mehrstufige Produktionsprozesse",
          "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests",
-         "__bedingte-wahrscheinlichkeiten__": "Bedingte Wahrscheinlichkeiten"}
+         "__bedingte-wahrscheinlichkeiten__": "Bedingte Wahrscheinlichkeiten",
+         "__mehrstufige-zufallsexperimente__": "Mehrstufige Zufallsexperimente"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -280,6 +285,10 @@ PILOT = {
     "32-bedingte-wahrscheinlichkeiten-alles": dict(gewaehlt=w(*range(1, 8)), minuten=90),
     "33-bedingte-wahrscheinlichkeiten-ohne-sachtexte": dict(gewaehlt=w(1, 2, 3, 4, 5), minuten=45),
     "34-bedingte-wahrscheinlichkeiten-und-binomialverteilung": dict(gewaehlt=w(5, 6) | v(3, 7), minuten=90),
+    "35-zufallsexperimente-alle-aufgaben": dict(gewaehlt=z(*range(1, 6))),
+    "36-zufallsexperimente-alles": dict(gewaehlt=z(*range(1, 6)), minuten=90),
+    "37-zufallsexperimente-ohne-komplexe": dict(gewaehlt=z(1, 2, 3, 4), minuten=45),
+    "38-zufallsexperimente-und-bedingte-wahrscheinlichkeiten": dict(gewaehlt=z(1, 3, 5) | w(3, 5), minuten=90),
 }
 
 

@@ -1,0 +1,42 @@
+id: waldkante-zb1-kundenanfragen
+kurz: Kundenanfragen
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH hat 2000 Kundenanfragen ausgewertet. Sie kommen per Telefon ($T$), per E-Mail ($M$) oder per Chat ($C$) und werden sofort ($S$) oder erst später gelöst. Ein Viertel der Anfragen kommt per Telefon, 45 % kommen per E-Mail. 390 Anfragen kommen per Telefon und werden sofort gelöst. Von den E-Mails werden 36 % sofort gelöst. Insgesamt werden 54,9 % aller Anfragen sofort gelöst.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 5
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+    loesung: |
+      Erste Stufe: $P(T)=0{,}25$, $P(M)=0{,}45$ und $P(C)=0{,}3$ (1 P)
+
+      $P(T\cap S)=\frac{390}{2000}=0{,}195$, nach $T$ zu $S$: $\frac{0{,}195}{0{,}25}=0{,}78$ (1 P)
+
+      $P(M\cap S)=0{,}45\cdot0{,}36=0{,}162$ (1 P)
+
+      $P(C\cap S)=0{,}549-0{,}195-0{,}162=0{,}192$, nach $C$ zu $S$: $\frac{0{,}192}{0{,}3}=0{,}64$ (1 P)
+
+      Äste zu $\overline{S}$: $0{,}22$, $0{,}64$ und $0{,}36$, Pfadenden: $0{,}055$, $0{,}288$ und $0{,}108$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie, wie viele der 2000 Anfragen nicht sofort gelöst wurden.
+    loesung: |
+      Anteil: $1-0{,}549=0{,}451$ (1 P)
+
+      $2000\cdot0{,}451=902$ Anfragen (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 4
+    text: |
+      Künftig sollen 60 % aller Anfragen sofort gelöst werden. Dafür sollen nur die E-Mails schneller bearbeitet werden, alles andere bleibt gleich. Bestimmen Sie, welcher Anteil der E-Mails dann sofort gelöst werden muss.
+    loesung: |
+      Telefon und Chat tragen zusammen $0{,}549-0{,}45\cdot0{,}36=0{,}387$ bei. (1 P)
+
+      $x$ ist der gesuchte Anteil: $0{,}387+0{,}45x=0{,}6$ (1 P)
+
+      $0{,}45x=0{,}213$ (1 P)
+
+      $x\approx0{,}4733$: Etwa 47,4 % der E-Mails müssen sofort gelöst werden (aufgerundet, damit 60 % erreicht werden). (1 P)

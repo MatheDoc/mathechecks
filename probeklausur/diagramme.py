@@ -101,3 +101,10 @@ baumdiagramm(OUT / "wa2-theaterabend.png",
              pfadwahrscheinlichkeiten=True)
 baumdiagramm(OUT / "wa3-wetterbericht.png", baum_zweistufig(0.4, 0.75, 0.1, "A", "R"))
 baumdiagramm(OUT / "wb3-halbmarathon.png", baum_zweistufig(0.64, 0.55, 0.25, "T", "U"))
+
+# Mehrstufige Zufallsexperimente (Werte als Text: dann bleiben die Pfadenden leer)
+for name, a, b, p_a, p_b_a, p_b_na in (("za1-museum", "A", "C", "0,4", "0,3", "0,35"), ("za2-parkhaus", "K", "Z", 0.8, None, None)):
+    baumdiagramm(OUT / f"{name}.png",
+                 [(a, p_a, [(b, p_b_a), (quer(b), None)]), (quer(a), None, [(b, p_b_na), (quer(b), None)])],
+                 pfadwahrscheinlichkeiten=True)
+baumdiagramm(OUT / "zb5-haustiere.png", baum_zweistufig(0.38, 0.65, 0.27, "G", "H"))

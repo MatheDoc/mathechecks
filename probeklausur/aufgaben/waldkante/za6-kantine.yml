@@ -1,0 +1,32 @@
+id: waldkante-za6-kantine
+kurz: Kantine
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  In der Waldkante GmbH arbeiten 20 % der Beschäftigten im Büro ($B$), 30 % im Lager ($L$) und 50 % in der Fertigung ($F$). In der Kantine essen ($K$) 45 % der Beschäftigten aus dem Büro, 60 % aus dem Lager und 70 % aus der Fertigung.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 5
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar und berechnen Sie, welcher Anteil aller Beschäftigten in der Kantine isst.
+    loesung: |
+      Erste Stufe mit drei Ästen: $0{,}2$, $0{,}3$ und $0{,}5$ (1 P)
+
+      Zweite Stufe zu $K$: $0{,}45$, $0{,}6$ und $0{,}7$, zu $\overline{K}$: $0{,}55$, $0{,}4$ und $0{,}3$ (1 P)
+
+      Pfadenden mit $K$: $0{,}2\cdot0{,}45=0{,}09$, $0{,}3\cdot0{,}6=0{,}18$ und $0{,}5\cdot0{,}7=0{,}35$ (1 P)
+
+      Pfadenden mit $\overline{K}$: $0{,}11$, $0{,}12$ und $0{,}15$ (1 P)
+
+      $P(K)=0{,}09+0{,}18+0{,}35=0{,}62$, also 62 % (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      Eine Kollegin meint: „Die Beschäftigten aus dem Büro gehen am seltensten in die Kantine. Also kommen auch die meisten, die nicht in der Kantine essen, aus dem Büro.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Nicht in der Kantine essen, bezogen auf alle Beschäftigten: Büro $0{,}2\cdot0{,}55=0{,}11$, Lager $0{,}3\cdot0{,}4=0{,}12$, Fertigung $0{,}5\cdot0{,}3=0{,}15$ (1 P)
+
+      Die Schlussfolgerung ist falsch: Die meisten kommen aus der Fertigung. (1 P)
+
+      Im Büro ist zwar der Anteil derer, die nicht in der Kantine essen, mit 55 % am größten, dort arbeiten aber viel weniger Menschen. (1 P)

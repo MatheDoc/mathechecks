@@ -1,0 +1,40 @@
+id: waldkante-zb7-besprechung
+kurz: Besprechung
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Bei der Waldkante GmbH treffen sich jeden Montag drei Personen zu einer Besprechung: die Projektleitung, eine Person aus dem Einkauf und eine aus dem Vertrieb. Erfahrungsgemäß fehlt die Projektleitung mit einer Wahrscheinlichkeit von 6 %, die Person aus dem Einkauf mit 8 % und die aus dem Vertrieb mit 2,5 %. Ob eine Person fehlt, hängt nicht davon ab, ob die anderen da sind.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 2
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass alle drei da sind.
+    loesung: |
+      $0{,}94\cdot0{,}92\cdot0{,}975$ (1 P)
+
+      $=0{,}84318$, also etwa 84,3 % (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 4
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass genau eine der drei Personen fehlt.
+    loesung: |
+      Es gibt drei passende Pfade, auf jedem fehlt genau eine Person. (1 P)
+
+      Nur die Projektleitung fehlt: $0{,}06\cdot0{,}92\cdot0{,}975=0{,}05382$ (1 P)
+
+      Nur der Einkauf fehlt: $0{,}94\cdot0{,}08\cdot0{,}975=0{,}07332$, nur der Vertrieb fehlt: $0{,}94\cdot0{,}92\cdot0{,}025=0{,}02162$ (1 P)
+
+      Summe: $0{,}14876$, also etwa 14,9 % (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      Die Besprechung findet nur statt, wenn die Projektleitung und mindestens eine der beiden anderen Personen da sind. Berechnen Sie die Wahrscheinlichkeit dafür.
+    loesung: |
+      Einkauf und Vertrieb fehlen beide: $0{,}08\cdot0{,}025=0{,}002$ (1 P)
+
+      Mindestens eine der beiden Personen ist da: $1-0{,}002=0{,}998$ (1 P)
+
+      $0{,}94\cdot0{,}998=0{,}93812$, also etwa 93,8 % (1 P)
+
+      Auch richtig: Summe der drei passenden Pfade, $0{,}94\cdot(0{,}92\cdot0{,}975+0{,}92\cdot0{,}025+0{,}08\cdot0{,}975)=0{,}93812$ (Ansatz zwei Punkte, Ergebnis ein Punkt).

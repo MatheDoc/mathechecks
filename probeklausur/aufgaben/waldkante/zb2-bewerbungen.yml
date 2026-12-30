@@ -1,0 +1,42 @@
+id: waldkante-zb2-bewerbungen
+kurz: Bewerbungen
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Bei der Waldkante GmbH gehen 800 Bewerbungen für Ausbildungsplätze ein. Zuerst werden die Unterlagen geprüft, 35 % der Bewerbungen kommen in die nächste Runde. Diese Personen machen einen Online-Test, den 40 % von ihnen bestehen. Wer den Test besteht, wird zum Gespräch eingeladen. Am Ende erhalten 14 Personen eine Zusage. Wer in einer Runde ausscheidet, nimmt nicht mehr am Verfahren teil.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 5
+    text: |
+      Stellen Sie das Verfahren in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+    loesung: |
+      Drei Stufen (Unterlagen, Test, Gespräch), nach jedem Ausscheiden endet der Pfad. (1 P)
+
+      Äste der ersten beiden Stufen: $0{,}35$ und $0{,}65$, dann $0{,}4$ und $0{,}6$ (1 P)
+
+      Zusage: $\frac{14}{800}=0{,}0175$ (1 P)
+
+      Äste der dritten Stufe: $\frac{0{,}0175}{0{,}35\cdot0{,}4}=0{,}125$ und $0{,}875$ (1 P)
+
+      Übrige Pfadenden: $0{,}65$, dann $0{,}35\cdot0{,}6=0{,}21$ und $0{,}35\cdot0{,}4\cdot0{,}875=0{,}1225$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 2
+    text: |
+      Erläutern Sie im Sachzusammenhang, was mit dem Term $800\cdot0{,}35\cdot0{,}6$ berechnet wird, und geben Sie den Wert an.
+    loesung: |
+      Die Anzahl der Personen, deren Unterlagen überzeugt haben, die aber den Online-Test nicht bestehen. (1 P)
+
+      $800\cdot0{,}35\cdot0{,}6=168$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      Im nächsten Jahr werden wieder 800 Bewerbungen erwartet, es sollen aber 20 Personen eine Zusage erhalten. Bestimmen Sie, welcher Anteil der Bewerbungen dafür die Prüfung der Unterlagen überstehen muss, wenn die Anteile beim Test und beim Gespräch gleich bleiben.
+    loesung: |
+      Anteil der Zusagen nach dem Test wie bisher: $\frac{14}{800\cdot0{,}35\cdot0{,}4}=\frac{14}{112}=0{,}125$ (1 P)
+
+      $800\cdot x\cdot0{,}4\cdot0{,}125=20$ (1 P)
+
+      $40x=20$, also $x=0{,}5$: Die Hälfte der Bewerbungen muss in die nächste Runde kommen. (1 P)
+
+      Auch richtig: Weil sich sonst nichts ändert, wächst der Anteil im gleichen Verhältnis wie die Zusagen: $0{,}35\cdot\frac{20}{14}=0{,}5$ (Begründung, Ansatz und Ergebnis je ein Punkt).

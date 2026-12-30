@@ -1,0 +1,42 @@
+id: waldkante-zb5-haustiere
+kurz: Garten und Haustier
+teil: B
+anspruch: 1
+firma: false
+einleitung: |
+  In einer Gemeinde werden alle Haushalte befragt, ob sie einen Garten haben ($G$) und ob sie ein Haustier haben ($H$). Das Baumdiagramm zeigt das Ergebnis.
+
+  ![Baumdiagramm zu Garten und Haustier](zb5-haustiere.png){width=68%}
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01]
+    punkte: 3
+    text: |
+      Erläutern Sie den Wert $0{,}27$ im Baumdiagramm im Sachzusammenhang. Berechnen Sie außerdem $P(\overline{G}\cap H)$ und erläutern Sie auch diesen Wert.
+    loesung: |
+      Von den Haushalten ohne Garten haben 27 % ein Haustier. (1 P)
+
+      $P(\overline{G}\cap H)=0{,}62\cdot0{,}27=0{,}1674$ (1 P)
+
+      Etwa 16,7 % aller Haushalte haben keinen Garten, aber ein Haustier. (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
+
+      $E_1$: Ein zufällig ausgewählter Haushalt hat ein Haustier.
+
+      $E_2$: Ein zufällig ausgewählter Haushalt hat entweder einen Garten oder ein Haustier, aber nicht beides.
+    loesung: |
+      $P(E_1)=0{,}38\cdot0{,}65+0{,}62\cdot0{,}27=0{,}4144$ (1 P)
+
+      $P(E_2)=0{,}38\cdot0{,}35+0{,}62\cdot0{,}27$ (1 P)
+
+      $P(E_2)=0{,}133+0{,}1674=0{,}3004$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 2
+    text: |
+      Beschreiben Sie ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit mit $1-0{,}62\cdot0{,}73$ berechnet wird.
+    loesung: |
+      $0{,}62\cdot0{,}73$ ist die Wahrscheinlichkeit, dass ein Haushalt weder Garten noch Haustier hat. (1 P)
+
+      Gesucht ist das Gegenereignis: Der Haushalt hat einen Garten oder ein Haustier (oder beides). (1 P)

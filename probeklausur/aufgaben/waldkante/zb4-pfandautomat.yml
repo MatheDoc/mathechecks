@@ -1,0 +1,42 @@
+id: waldkante-zb4-pfandautomat
+kurz: Pfandautomat
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Ein Pfandautomat erkennt eine Flasche beim ersten Einlegen mit einer Wahrscheinlichkeit von 88 %. Erkennt er sie nicht, gibt er sie zurück und man versucht es erneut. Beim zweiten Einlegen wird sie mit einer Wahrscheinlichkeit von 55 % erkannt, beim dritten mit 30 %. Danach gibt man auf.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass eine Flasche spätestens beim dritten Einlegen erkannt wird.
+    loesung: |
+      Gegenereignis: Die Flasche wird dreimal nicht erkannt. (1 P)
+
+      $0{,}12\cdot0{,}45\cdot0{,}7=0{,}0378$ (1 P)
+
+      $1-0{,}0378=0{,}9622$, also etwa 96,2 % (1 P)
+
+      Auch richtig: $0{,}88+0{,}12\cdot0{,}55+0{,}12\cdot0{,}45\cdot0{,}3=0{,}9622$ (Ansatz zwei Punkte, Ergebnis ein Punkt).
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      In einer Woche werden 5000 Flaschen gebracht. Bestimmen Sie, wie viele davon voraussichtlich mehr als einmal eingelegt und am Ende doch noch erkannt werden.
+    loesung: |
+      Beim zweiten Einlegen erkannt: $0{,}12\cdot0{,}55=0{,}066$ (1 P)
+
+      Beim dritten Einlegen erkannt: $0{,}12\cdot0{,}45\cdot0{,}3=0{,}0162$ (1 P)
+
+      $5000\cdot(0{,}066+0{,}0162)=411$ Flaschen (1 P)
+
+      Auch richtig: $0{,}12-0{,}12\cdot0{,}45\cdot0{,}7=0{,}0822$ und $5000\cdot0{,}0822=411$ (Ansatz, Anteil und Ergebnis je ein Punkt).
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      Ein neuer Automat soll jede Flasche bei jedem Einlegen mit derselben Wahrscheinlichkeit $p$ erkennen. Bestimmen Sie $p$ so, dass 99,9 % der Flaschen spätestens beim dritten Einlegen erkannt werden.
+    loesung: |
+      Dreimal nicht erkannt: $(1-p)^3=0{,}001$ (1 P)
+
+      $1-p=0{,}1$ (1 P)
+
+      $p=0{,}9$: Der Automat muss eine Flasche bei jedem Einlegen mit einer Wahrscheinlichkeit von 90 % erkennen. (1 P)
