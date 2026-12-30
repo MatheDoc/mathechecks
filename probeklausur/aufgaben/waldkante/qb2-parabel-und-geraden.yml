@@ -21,7 +21,7 @@ teilaufgaben:
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 4
     text: |
-      Berechnen Sie die Schnittpunkte der Parabel mit der Geraden $g$ mit $g(x)=0{,}8x+2$.
+      Berechnen Sie die Schnittpunkte der Parabel mit der Geraden $g$ mit $g(x)=0{,}8x+2$. Runden Sie auf zwei Nachkommastellen.
     loesung: |
       $0{,}4x^2-1{,}2x-4=0{,}8x+2$, also $0{,}4x^2-2x-6=0$ (1 P)
 
@@ -33,12 +33,10 @@ teilaufgaben:
   - checks: [analysis__quadratische-funktionen__08]
     punkte: 3
     text: |
-      Die Gerade $g$ mit $g(x)=0{,}8x+2$ wird nach unten verschoben, bis sie die Parabel berührt. Berechnen Sie, um wie viele Einheiten sie dafür verschoben werden muss.
+      Eine zweite Parabel ist der Graph der Funktion $h$ mit $h(x)=-0{,}1x^2+0{,}8x-6$. Berechnen Sie alle gemeinsamen Punkte der beiden Parabeln.
     loesung: |
-      Ansatz $0{,}4x^2-1{,}2x-4=0{,}8x+n$, also $x^2-5x-10-2{,}5n=0$ (1 P)
+      $0{,}4x^2-1{,}2x-4=-0{,}1x^2+0{,}8x-6$, also $0{,}5x^2-2x+2=0$ (1 P)
 
-      Genau einen gemeinsamen Punkt gibt es, wenn in der pq-Formel unter der Wurzel null steht: $2{,}5^2+10+2{,}5n=0$, also $n=-6{,}5$ (1 P)
+      $x^2-4x+4=0$ ergibt nur $x=2$. (1 P)
 
-      Von $2$ auf $-6{,}5$ sind es $8{,}5$ Einheiten. (1 P)
-
-      Auch richtig: Der Abstand $f(x)-g(x)=0{,}4x^2-2x-6$ hat bei $x=2{,}5$ den kleinsten Wert $-8{,}5$, also $8{,}5$ Einheiten (Differenz, Stelle und Ergebnis je ein Punkt).
+      $f(2)=-4{,}8$, der einzige gemeinsame Punkt ist $P(2\mid-4{,}8)$. (1 P)

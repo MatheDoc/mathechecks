@@ -9,23 +9,23 @@ teilaufgaben:
   - checks: [stochastik__binomialverteilung__07]
     punkte: 2
     text: |
-      Für $X$ gilt $n=150$ und $p=0{,}6$. Berechnen Sie $\mu$ und $\sigma$.
+      Für $X$ gilt $n=100$ und $p=0{,}2$. Berechnen Sie $\mu$ und $\sigma$.
     loesung: |
-      $\mu=150\cdot0{,}6=90$ (1 P)
+      $\mu=100\cdot0{,}2=20$ (1 P)
 
-      $\sigma=\sqrt{150\cdot0{,}6\cdot0{,}4}=\sqrt{36}=6$ (1 P)
+      $\sigma=\sqrt{100\cdot0{,}2\cdot0{,}8}=\sqrt{16}=4$ (1 P)
   - checks: [stochastik__binomialverteilung__08]
     punkte: 4
     text: |
-      Für $Y$ gilt $\mu=45$ und $\sigma=6$. Berechnen Sie $n$ und $p$.
+      Für $Y$ gilt $\mu=12$ und $\sigma=3$. Berechnen Sie $n$ und $p$.
     loesung: |
       $\sigma^2=n\cdot p\cdot(1-p)=\mu\cdot(1-p)$ (1 P)
 
-      $36=45\cdot(1-p)$ ergibt $1-p=\frac{36}{45}=0{,}8$. (1 P)
+      $9=12\cdot(1-p)$ ergibt $1-p=\frac{9}{12}=0{,}75$. (1 P)
 
-      $p=0{,}2$ (1 P)
+      $p=0{,}25$ (1 P)
 
-      $n=\frac{\mu}{p}=\frac{45}{0{,}2}=225$ (1 P)
+      $n=\frac{\mu}{p}=\frac{12}{0{,}25}=48$ (1 P)
   - checks: [stochastik__binomialverteilung__07]
     punkte: 3
     text: |

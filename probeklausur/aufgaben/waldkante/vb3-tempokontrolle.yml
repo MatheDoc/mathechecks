@@ -31,10 +31,12 @@ teilaufgaben:
   - checks: [stochastik__binomialverteilung__03]
     punkte: 3
     text: |
-      An einer Landstraße sind 8 % der Fahrzeuge zu schnell. Berechnen Sie die Wahrscheinlichkeit, dass von 180 kontrollierten Fahrzeugen mehr als ein Zehntel zu schnell ist.
+      An einer Landstraße sind 8 % der Fahrzeuge zu schnell. Berechnen Sie die Wahrscheinlichkeit, dass sich dort von 180 kontrollierten Fahrzeugen mindestens 90 % an das Tempolimit halten.
     loesung: |
-      Ein Zehntel von 180 ist 18, gesucht ist also $P(X>18)=P(X\geq19)$. (1 P)
+      90 % von 180 sind 162. Halten sich mindestens 162 Fahrzeuge an das Tempolimit, sind höchstens 18 zu schnell. (1 P)
 
-      $P(X\geq19)=1-P(X\leq18)$ mit $n=180$ und $p=0{,}08$ (1 P)
+      Gesucht ist also $P(X\leq18)$ mit $n=180$ und $p=0{,}08$. (1 P)
 
-      $P(X\geq19)\approx0{,}1315$, also etwa 13 % (1 P)
+      $P(X\leq18)\approx0{,}8685$, also etwa 87 % (1 P)
+
+      Auch richtig: mit der Anzahl $Y$ der Fahrzeuge rechnen, die sich an das Tempolimit halten, also $P(Y\geq162)$ mit $n=180$ und $p=0{,}92$ (Anzahl 162, Ansatz und Ergebnis je ein Punkt).

@@ -35,16 +35,14 @@ teilaufgaben:
 
       $x_{1,2}=2{,}5\pm\sqrt{2{,}25}=2{,}5\pm1{,}5$, also $x_1=1$ und $x_2=4$ (1 P)
   - checks: [analysis__quadratische-funktionen__05]
-    punkte: 4
+    punkte: 3
     text: |
-      Der Graph wird nach oben verschoben, bis der Abstand der beiden Nullstellen genau $10$ beträgt. Berechnen Sie, um wie viele Einheiten er verschoben werden muss.
+      Der Graph wird nach unten verschoben, bis die Funktion nur noch eine Nullstelle hat. Berechnen Sie, um wie viele Einheiten er dafür verschoben werden muss.
     loesung: |
-      Verschiebung um $v$: $-0{,}3x^2+1{,}5x+2{,}4+v=0$, also $x^2-5x-8-\frac{v}{0{,}3}=0$ (1 P)
+      Genau eine Nullstelle gibt es, wenn der Scheitelpunkt auf der $x$-Achse liegt. (1 P)
 
-      Die Nullstellen liegen gleich weit von $2{,}5$ entfernt, der Abstand ist $10$. Also muss die Wurzel in der pq-Formel $5$ sein. (1 P)
+      $x_S=-\frac{1{,}5}{2\cdot(-0{,}3)}=2{,}5$ (1 P)
 
-      $2{,}5^2+8+\frac{v}{0{,}3}=25$ (1 P)
+      $f(2{,}5)=4{,}275$, der Graph muss also um $4{,}275$ Einheiten nach unten verschoben werden. (1 P)
 
-      $\frac{v}{0{,}3}=10{,}75$ ergibt $v=3{,}225$ Einheiten. (1 P)
-
-      Auch richtig: Die Nullstellen müssen $-2{,}5$ und $7{,}5$ sein. Aus $f(7{,}5)=-3{,}225$ folgt die Verschiebung (Symmetrie, Nullstellen, Funktionswert und Ergebnis je ein Punkt).
+      Auch richtig: In der pq-Formel für $-0{,}3x^2+1{,}5x+2{,}4-v=0$ muss unter der Wurzel null stehen (Gleichung, Bedingung und Ergebnis je ein Punkt).

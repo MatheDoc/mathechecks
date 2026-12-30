@@ -564,6 +564,40 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ha6-reissverschluesse",
+   "kurz": "Reißverschlüsse",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Ein Lieferant versichert der Waldkante GmbH, dass höchstens 10 % seiner Reißverschlüsse klemmen. Das soll mit einer Stichprobe von 20 Reißverschlüssen geprüft werden. $X$ ist die Anzahl der klemmenden Reißverschlüsse und wird als binomialverteilt angenommen. Die Diagramme zeigen die Verteilung von $X$ für $p=0{,}1$ und für $p=0{,}3$. Im ersten Diagramm ist der Ablehnungsbereich des Tests dunkel gefärbt. Für $k>12$ sind die Wahrscheinlichkeiten so klein, dass sie nicht dargestellt sind.\n\n![Verteilung von $X$ für $p=0{,}1$, Ablehnungsbereich dunkel](ha6-reissverschluesse-1.png){width=62%}\n\n![Verteilung von $X$ für $p=0{,}3$](ha6-reissverschluesse-2.png){width=62%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie die Hypothesen des Tests an und formulieren Sie die Entscheidungsregel im Sachzusammenhang.\n",
+     "loesung": "$H_0\\colon p\\leq0{,}1$ und $H_1\\colon p>0{,}1$ (1 P)\n\nDer Ablehnungsbereich beginnt bei 5. (1 P)\n\nKlemmen mindestens 5 der 20 Reißverschlüsse, wird $H_0$ verworfen und die Angabe des Lieferanten angezweifelt. Sonst wird $H_0$ beibehalten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie mithilfe des ersten Diagramms näherungsweise die Wahrscheinlichkeit für den Fehler 1. Art, wenn genau 10 % der Reißverschlüsse klemmen.\n",
+     "loesung": "Gesucht ist die Summe der dunklen Balken: $P(X\\geq5)$. (1 P)\n\n$P(X\\geq5)\\approx0{,}03+0{,}01=0{,}04$, also etwa 4 % (1 P)\n\nBeim Ablesen sind Werte von $0{,}04$ bis $0{,}045$ in Ordnung.\n"
+    },
+    {
+     "checks": [
+      "stochastik__hypothesentests__01"
+     ],
+     "punkte": 3,
+     "text": "Tatsächlich klemmen 30 % der Reißverschlüsse. Bestimmen Sie mithilfe des zweiten Diagramms näherungsweise die Wahrscheinlichkeit, dass der Test dies nicht aufdeckt.\n",
+     "loesung": "Der Test deckt es nicht auf, wenn höchstens 4 Reißverschlüsse klemmen (Fehler 2. Art). (1 P)\n\nAblesen im zweiten Diagramm: $P(X\\leq4)\\approx0{,}00+0{,}01+0{,}03+0{,}07+0{,}13$ (1 P)\n\n$P(X\\leq4)\\approx0{,}24$, also etwa 24 % (1 P)\n\nBeim Ablesen sind Werte von $0{,}23$ bis $0{,}25$ in Ordnung.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-la2-ableitung-deuten",
    "kurz": "Kinderzelt",
    "teil": "A",
@@ -807,16 +841,16 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__05"
      ],
      "punkte": 3,
-     "text": "Berechnen Sie die Nullstellen von $k(x)=3x^2+6x-45$.\n",
-     "loesung": "$3x^2+6x-45=0$, geteilt durch $3$: $x^2+2x-15=0$ (1 P)\n\n$x_{1,2}=-1\\pm\\sqrt{1+15}=-1\\pm4$ (1 P)\n\n$x_1=3$, $x_2=-5$ (1 P)\n"
+     "text": "Berechnen Sie die Nullstellen von $k(x)=3x^2+9x-30$.\n",
+     "loesung": "$3x^2+9x-30=0$, geteilt durch $3$: $x^2+3x-10=0$ (1 P)\n\n$x_{1,2}=-\\frac{3}{2}\\pm\\sqrt{\\frac{9}{4}+10}=-\\frac{3}{2}\\pm\\sqrt{\\frac{49}{4}}=-\\frac{3}{2}\\pm\\frac{7}{2}$ (1 P)\n\n$x_1=2$, $x_2=-5$ (1 P)\n"
     },
     {
      "checks": [
       "analysis__quadratische-funktionen__05"
      ],
      "punkte": 2,
-     "text": "Bestimmen Sie die Zahl $q$ so, dass die Funktion $m$ mit $m(x)=x^2-6x+q$ genau eine Nullstelle hat.\n",
-     "loesung": "Genau eine Nullstelle gibt es, wenn in der pq-Formel unter der Wurzel null steht: $(-3)^2-q=0$ (1 P)\n\n$q=9$ (1 P)\n"
+     "text": "Bestimmen Sie, für welche Zahlen $q$ die Funktion $m$ mit $m(x)=x^2-6x+q$ keine Nullstelle hat.\n",
+     "loesung": "Es gibt keine Nullstelle, wenn in der pq-Formel unter der Wurzel eine negative Zahl steht: $(-3)^2-q<0$ (1 P)\n\nDas ist für $q>9$ der Fall. (1 P)\n"
     }
    ]
   },
@@ -1237,16 +1271,16 @@ window.PROBEKLAUSUR = {
       "stochastik__binomialverteilung__07"
      ],
      "punkte": 2,
-     "text": "Für $X$ gilt $n=150$ und $p=0{,}6$. Berechnen Sie $\\mu$ und $\\sigma$.\n",
-     "loesung": "$\\mu=150\\cdot0{,}6=90$ (1 P)\n\n$\\sigma=\\sqrt{150\\cdot0{,}6\\cdot0{,}4}=\\sqrt{36}=6$ (1 P)\n"
+     "text": "Für $X$ gilt $n=100$ und $p=0{,}2$. Berechnen Sie $\\mu$ und $\\sigma$.\n",
+     "loesung": "$\\mu=100\\cdot0{,}2=20$ (1 P)\n\n$\\sigma=\\sqrt{100\\cdot0{,}2\\cdot0{,}8}=\\sqrt{16}=4$ (1 P)\n"
     },
     {
      "checks": [
       "stochastik__binomialverteilung__08"
      ],
      "punkte": 4,
-     "text": "Für $Y$ gilt $\\mu=45$ und $\\sigma=6$. Berechnen Sie $n$ und $p$.\n",
-     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)=\\mu\\cdot(1-p)$ (1 P)\n\n$36=45\\cdot(1-p)$ ergibt $1-p=\\frac{36}{45}=0{,}8$. (1 P)\n\n$p=0{,}2$ (1 P)\n\n$n=\\frac{\\mu}{p}=\\frac{45}{0{,}2}=225$ (1 P)\n"
+     "text": "Für $Y$ gilt $\\mu=12$ und $\\sigma=3$. Berechnen Sie $n$ und $p$.\n",
+     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)=\\mu\\cdot(1-p)$ (1 P)\n\n$9=12\\cdot(1-p)$ ergibt $1-p=\\frac{9}{12}=0{,}75$. (1 P)\n\n$p=0{,}25$ (1 P)\n\n$n=\\frac{\\mu}{p}=\\frac{12}{0{,}25}=48$ (1 P)\n"
     },
     {
      "checks": [
@@ -2167,7 +2201,7 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__08"
      ],
      "punkte": 4,
-     "text": "Berechnen Sie die Schnittpunkte der Parabel mit der Geraden $g$ mit $g(x)=0{,}8x+2$.\n",
+     "text": "Berechnen Sie die Schnittpunkte der Parabel mit der Geraden $g$ mit $g(x)=0{,}8x+2$. Runden Sie auf zwei Nachkommastellen.\n",
      "loesung": "$0{,}4x^2-1{,}2x-4=0{,}8x+2$, also $0{,}4x^2-2x-6=0$ (1 P)\n\nGeteilt durch $0{,}4$: $x^2-5x-15=0$, also $x_{1,2}=2{,}5\\pm\\sqrt{21{,}25}$ (1 P)\n\n$x_1\\approx-2{,}11$, $x_2\\approx7{,}11$ (1 P)\n\n$S_1(-2{,}11\\mid0{,}31)$ und $S_2(7{,}11\\mid7{,}69)$ (1 P)\n"
     },
     {
@@ -2175,8 +2209,8 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__08"
      ],
      "punkte": 3,
-     "text": "Die Gerade $g$ mit $g(x)=0{,}8x+2$ wird nach unten verschoben, bis sie die Parabel berührt. Berechnen Sie, um wie viele Einheiten sie dafür verschoben werden muss.\n",
-     "loesung": "Ansatz $0{,}4x^2-1{,}2x-4=0{,}8x+n$, also $x^2-5x-10-2{,}5n=0$ (1 P)\n\nGenau einen gemeinsamen Punkt gibt es, wenn in der pq-Formel unter der Wurzel null steht: $2{,}5^2+10+2{,}5n=0$, also $n=-6{,}5$ (1 P)\n\nVon $2$ auf $-6{,}5$ sind es $8{,}5$ Einheiten. (1 P)\n\nAuch richtig: Der Abstand $f(x)-g(x)=0{,}4x^2-2x-6$ hat bei $x=2{,}5$ den kleinsten Wert $-8{,}5$, also $8{,}5$ Einheiten (Differenz, Stelle und Ergebnis je ein Punkt).\n"
+     "text": "Eine zweite Parabel ist der Graph der Funktion $h$ mit $h(x)=-0{,}1x^2+0{,}8x-6$. Berechnen Sie alle gemeinsamen Punkte der beiden Parabeln.\n",
+     "loesung": "$0{,}4x^2-1{,}2x-4=-0{,}1x^2+0{,}8x-6$, also $0{,}5x^2-2x+2=0$ (1 P)\n\n$x^2-4x+4=0$ ergibt nur $x=2$. (1 P)\n\n$f(2)=-4{,}8$, der einzige gemeinsame Punkt ist $P(2\\mid-4{,}8)$. (1 P)\n"
     }
    ]
   },
@@ -2216,9 +2250,9 @@ window.PROBEKLAUSUR = {
      "checks": [
       "analysis__quadratische-funktionen__05"
      ],
-     "punkte": 4,
-     "text": "Der Graph wird nach oben verschoben, bis der Abstand der beiden Nullstellen genau $10$ beträgt. Berechnen Sie, um wie viele Einheiten er verschoben werden muss.\n",
-     "loesung": "Verschiebung um $v$: $-0{,}3x^2+1{,}5x+2{,}4+v=0$, also $x^2-5x-8-\\frac{v}{0{,}3}=0$ (1 P)\n\nDie Nullstellen liegen gleich weit von $2{,}5$ entfernt, der Abstand ist $10$. Also muss die Wurzel in der pq-Formel $5$ sein. (1 P)\n\n$2{,}5^2+8+\\frac{v}{0{,}3}=25$ (1 P)\n\n$\\frac{v}{0{,}3}=10{,}75$ ergibt $v=3{,}225$ Einheiten. (1 P)\n\nAuch richtig: Die Nullstellen müssen $-2{,}5$ und $7{,}5$ sein. Aus $f(7{,}5)=-3{,}225$ folgt die Verschiebung (Symmetrie, Nullstellen, Funktionswert und Ergebnis je ein Punkt).\n"
+     "punkte": 3,
+     "text": "Der Graph wird nach unten verschoben, bis die Funktion nur noch eine Nullstelle hat. Berechnen Sie, um wie viele Einheiten er dafür verschoben werden muss.\n",
+     "loesung": "Genau eine Nullstelle gibt es, wenn der Scheitelpunkt auf der $x$-Achse liegt. (1 P)\n\n$x_S=-\\frac{1{,}5}{2\\cdot(-0{,}3)}=2{,}5$ (1 P)\n\n$f(2{,}5)=4{,}275$, der Graph muss also um $4{,}275$ Einheiten nach unten verschoben werden. (1 P)\n\nAuch richtig: In der pq-Formel für $-0{,}3x^2+1{,}5x+2{,}4-v=0$ muss unter der Wurzel null stehen (Gleichung, Bedingung und Ergebnis je ein Punkt).\n"
     }
    ]
   },
@@ -2455,7 +2489,7 @@ window.PROBEKLAUSUR = {
       "lineare-algebra__mehrstufige-produktionsprozesse__06"
      ],
      "punkte": 3,
-     "text": "Ein Hotel möchte insgesamt genau 110 ME der Kissen kaufen, gemischt aus allen vier Modellen. Es soll nichts übrig bleiben. Bestimmen Sie die Mengen der vier Modelle.\n",
+     "text": "Ein Hotel möchte insgesamt genau 110 ME der Kissen kaufen, und zwar von allen vier Modellen. Die Rohstoffe sollen dabei vollständig verbraucht werden. Bestimmen Sie die Mengen der vier Modelle.\n",
      "loesung": "Gesamtmenge: $20+2t+60-3t+45-t+t=125-t$ (1 P)\n\n$125-t=110$, also $t=15$. Das liegt im zulässigen Bereich $0\\le t\\le20$. (1 P)\n\n$\\vec m(15)=\\begin{pmatrix} 50 \\\\ 15 \\\\ 30 \\\\ 15 \\end{pmatrix}$, also 50 ME von $E_1$, 15 ME von $E_2$, 30 ME von $E_3$ und 15 ME von $E_4$ (1 P)\n"
     },
     {
@@ -2763,8 +2797,8 @@ window.PROBEKLAUSUR = {
       "stochastik__binomialverteilung__03"
      ],
      "punkte": 3,
-     "text": "An einer Landstraße sind 8 % der Fahrzeuge zu schnell. Berechnen Sie die Wahrscheinlichkeit, dass von 180 kontrollierten Fahrzeugen mehr als ein Zehntel zu schnell ist.\n",
-     "loesung": "Ein Zehntel von 180 ist 18, gesucht ist also $P(X>18)=P(X\\geq19)$. (1 P)\n\n$P(X\\geq19)=1-P(X\\leq18)$ mit $n=180$ und $p=0{,}08$ (1 P)\n\n$P(X\\geq19)\\approx0{,}1315$, also etwa 13 % (1 P)\n"
+     "text": "An einer Landstraße sind 8 % der Fahrzeuge zu schnell. Berechnen Sie die Wahrscheinlichkeit, dass sich dort von 180 kontrollierten Fahrzeugen mindestens 90 % an das Tempolimit halten.\n",
+     "loesung": "90 % von 180 sind 162. Halten sich mindestens 162 Fahrzeuge an das Tempolimit, sind höchstens 18 zu schnell. (1 P)\n\nGesucht ist also $P(X\\leq18)$ mit $n=180$ und $p=0{,}08$. (1 P)\n\n$P(X\\leq18)\\approx0{,}8685$, also etwa 87 % (1 P)\n\nAuch richtig: mit der Anzahl $Y$ der Fahrzeuge rechnen, die sich an das Tempolimit halten, also $P(Y\\geq162)$ mit $n=180$ und $p=0{,}92$ (Anzahl 162, Ansatz und Ergebnis je ein Punkt).\n"
     }
    ]
   },
@@ -3122,16 +3156,16 @@ window.PROBEKLAUSUR = {
       "analysis__ganzrationale-oekonomische-funktionen__05"
      ],
      "punkte": 3,
-     "text": "Zum Verkaufsstart können höchstens 8 ME hergestellt werden, mit einer weiteren Maschine wären es 11 ME. Bestimmen Sie, wie viel die Maschine höchstens kosten darf, damit der zusätzliche Gewinn einer Periode ihre Kosten deckt. Gehen Sie davon aus, dass jeweils die volle Menge verkauft wird.\n",
-     "loesung": "$G(8)=529{,}04$ und $G(11)=651{,}02$ (1 P)\n\n$651{,}02-529{,}04=121{,}98$ (1 P)\n\nDer Gewinn wächst um 121,98 GE, mehr darf die Maschine nicht kosten. (1 P)\n"
+     "text": "Durch eine neue Versicherung steigen die Fixkosten um 40 GE. Erläutern Sie, ohne neu zu rechnen, wie sich das auf den gewinnmaximalen Preis, den maximalen Gewinn und die Gewinnzone auswirkt.\n",
+     "loesung": "Der Gewinn ist bei jeder Menge um 40 GE kleiner, der Graph von $G$ verschiebt sich also um 40 GE nach unten. Der maximale Gewinn sinkt um 40 GE. (1 P)\n\nDie gewinnmaximale Menge ändert sich nicht, denn die Fixkosten fallen beim Ableiten weg. Deshalb bleibt auch der gewinnmaximale Preis gleich. (1 P)\n\nDie Gewinnschwelle liegt weiter rechts, die Gewinngrenze weiter links. Die Gewinnzone wird kleiner. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__05"
      ],
-     "punkte": 6,
+     "punkte": 7,
      "text": "In einigen Jahren läuft das Patent aus. Dann rechnet die Waldkante GmbH mit vielen Anbietern und einem Marktpreis von 52 GE/ME; die Kosten bleiben gleich. Der größte Gewinn wird dann mit 19,38 ME erzielt. Vergleichen Sie diese Situation mit dem Gewinnmaximum während des Patentschutzes. Gehen Sie auf Menge, Preis und Gewinn ein.\n",
-     "loesung": "Ohne Patent: $G_P(x)=52x-K(x)=-0{,}08x^3+1{,}5x^2+32x-150$ (1 P)\n\n$G_P(19{,}38)\\approx451{,}23$ (1 P)\n\nMit Patent: $G'(x)=-0{,}24x^2-5x+110=0$ ergibt $x\\approx13{,}39$; die negative Lösung entfällt. Wegen $G^{\\prime\\prime}(13{,}39)=-0{,}48\\cdot13{,}39-5\\approx-11{,}43<0$ liegt ein Maximum vor. (1 P)\n\n$p(13{,}39)\\approx76{,}44$ (mit ungerundeter Menge 76,43) und $G(13{,}39)\\approx682{,}61$ (1 P)\n\nOhne Patent werden rund 6 ME mehr verkauft, der Preis ist aber um etwa 24 GE/ME niedriger. (1 P)\n\nDer maximale Gewinn sinkt um etwa 231 GE, also um rund ein Drittel: Die größere Menge gleicht den niedrigeren Preis nicht aus. (1 P)\n\nAuch richtig: Das Gewinnmaximum mit Patent wird am Graphen von $G$ mit dem Rechner bestimmt (dafür ebenfalls ein Punkt).\n"
+     "loesung": "Ohne Patent: $G_P(x)=52x-K(x)=-0{,}08x^3+1{,}5x^2+32x-150$ (1 P)\n\n$G_P(19{,}38)\\approx451{,}23$ (1 P)\n\nMit Patent: $G'(x)=-0{,}24x^2-5x+110=0$ ergibt $x\\approx13{,}39$; die negative Lösung entfällt. (1 P)\n\nWegen $G^{\\prime\\prime}(13{,}39)=-0{,}48\\cdot13{,}39-5\\approx-11{,}43<0$ liegt ein Maximum vor. (1 P)\n\n$p(13{,}39)\\approx76{,}44$ (mit ungerundeter Menge 76,43) und $G(13{,}39)\\approx682{,}61$ (1 P)\n\nOhne Patent werden rund 6 ME mehr verkauft, der Preis ist aber um etwa 24 GE/ME niedriger. (1 P)\n\nDer maximale Gewinn sinkt um etwa 231 GE, also um rund ein Drittel: Die größere Menge gleicht den niedrigeren Preis nicht aus. (1 P)\n\nAuch richtig: Das Gewinnmaximum mit Patent wird am Graphen von $G$ mit dem Rechner bestimmt (dafür ebenfalls beide Punkte).\n"
     },
     {
      "checks": [

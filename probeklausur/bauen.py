@@ -179,6 +179,8 @@ def pruefe(aufgaben):
                 fehler.append(f"{ort}: Teilpunkte {summe}, angegeben {t['punkte']}")
             if m := VERWEIS.search(t["text"]):
                 fehler.append(f"{ort}: Verweis „{m.group()}“")
+            if "](" in t["text"]:
+                fehler.append(f"{ort}: Bild gehört in die Einleitung")
         for bild in re.findall(r"\]\((.+?)\)", a["einleitung"]):
             if not (a["ordner"] / bild).exists():
                 fehler.append(f"{a['id']}: Bild {bild} fehlt")

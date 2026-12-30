@@ -26,18 +26,18 @@ teilaufgaben:
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 3
     text: |
-      Berechnen Sie die Nullstellen von $k(x)=3x^2+6x-45$.
+      Berechnen Sie die Nullstellen von $k(x)=3x^2+9x-30$.
     loesung: |
-      $3x^2+6x-45=0$, geteilt durch $3$: $x^2+2x-15=0$ (1 P)
+      $3x^2+9x-30=0$, geteilt durch $3$: $x^2+3x-10=0$ (1 P)
 
-      $x_{1,2}=-1\pm\sqrt{1+15}=-1\pm4$ (1 P)
+      $x_{1,2}=-\frac{3}{2}\pm\sqrt{\frac{9}{4}+10}=-\frac{3}{2}\pm\sqrt{\frac{49}{4}}=-\frac{3}{2}\pm\frac{7}{2}$ (1 P)
 
-      $x_1=3$, $x_2=-5$ (1 P)
+      $x_1=2$, $x_2=-5$ (1 P)
   - checks: [analysis__quadratische-funktionen__05]
     punkte: 2
     text: |
-      Bestimmen Sie die Zahl $q$ so, dass die Funktion $m$ mit $m(x)=x^2-6x+q$ genau eine Nullstelle hat.
+      Bestimmen Sie, für welche Zahlen $q$ die Funktion $m$ mit $m(x)=x^2-6x+q$ keine Nullstelle hat.
     loesung: |
-      Genau eine Nullstelle gibt es, wenn in der pq-Formel unter der Wurzel null steht: $(-3)^2-q=0$ (1 P)
+      Es gibt keine Nullstelle, wenn in der pq-Formel unter der Wurzel eine negative Zahl steht: $(-3)^2-q<0$ (1 P)
 
-      $q=9$ (1 P)
+      Das ist für $q>9$ der Fall. (1 P)

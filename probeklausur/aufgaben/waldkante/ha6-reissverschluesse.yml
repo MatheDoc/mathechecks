@@ -1,0 +1,44 @@
+id: waldkante-ha6-reissverschluesse
+kurz: Reißverschlüsse
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Ein Lieferant versichert der Waldkante GmbH, dass höchstens 10 % seiner Reißverschlüsse klemmen. Das soll mit einer Stichprobe von 20 Reißverschlüssen geprüft werden. $X$ ist die Anzahl der klemmenden Reißverschlüsse und wird als binomialverteilt angenommen. Die Diagramme zeigen die Verteilung von $X$ für $p=0{,}1$ und für $p=0{,}3$. Im ersten Diagramm ist der Ablehnungsbereich des Tests dunkel gefärbt. Für $k>12$ sind die Wahrscheinlichkeiten so klein, dass sie nicht dargestellt sind.
+
+  ![Verteilung von $X$ für $p=0{,}1$, Ablehnungsbereich dunkel](ha6-reissverschluesse-1.png){width=62%}
+
+  ![Verteilung von $X$ für $p=0{,}3$](ha6-reissverschluesse-2.png){width=62%}
+teilaufgaben:
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 3
+    text: |
+      Geben Sie die Hypothesen des Tests an und formulieren Sie die Entscheidungsregel im Sachzusammenhang.
+    loesung: |
+      $H_0\colon p\leq0{,}1$ und $H_1\colon p>0{,}1$ (1 P)
+
+      Der Ablehnungsbereich beginnt bei 5. (1 P)
+
+      Klemmen mindestens 5 der 20 Reißverschlüsse, wird $H_0$ verworfen und die Angabe des Lieferanten angezweifelt. Sonst wird $H_0$ beibehalten. (1 P)
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 2
+    text: |
+      Bestimmen Sie mithilfe des ersten Diagramms näherungsweise die Wahrscheinlichkeit für den Fehler 1. Art, wenn genau 10 % der Reißverschlüsse klemmen.
+    loesung: |
+      Gesucht ist die Summe der dunklen Balken: $P(X\geq5)$. (1 P)
+
+      $P(X\geq5)\approx0{,}03+0{,}01=0{,}04$, also etwa 4 % (1 P)
+
+      Beim Ablesen sind Werte von $0{,}04$ bis $0{,}045$ in Ordnung.
+  - checks: [stochastik__hypothesentests__01]
+    punkte: 3
+    text: |
+      Tatsächlich klemmen 30 % der Reißverschlüsse. Bestimmen Sie mithilfe des zweiten Diagramms näherungsweise die Wahrscheinlichkeit, dass der Test dies nicht aufdeckt.
+    loesung: |
+      Der Test deckt es nicht auf, wenn höchstens 4 Reißverschlüsse klemmen (Fehler 2. Art). (1 P)
+
+      Ablesen im zweiten Diagramm: $P(X\leq4)\approx0{,}00+0{,}01+0{,}03+0{,}07+0{,}13$ (1 P)
+
+      $P(X\leq4)\approx0{,}24$, also etwa 24 % (1 P)
+
+      Beim Ablesen sind Werte von $0{,}23$ bis $0{,}25$ in Ordnung.
