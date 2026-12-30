@@ -1,0 +1,40 @@
+id: waldkante-wa3-wetterbericht
+kurz: Wetterbericht
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Lea notiert viele Tage lang, ob der Wetterbericht für ihren Ort Regen ankündigt (Ereignis $A$) und ob es dort tatsächlich regnet (Ereignis $R$). Das Baumdiagramm zeigt ihre Ergebnisse als Wahrscheinlichkeiten.
+
+  ![Baumdiagramm zu Ankündigung und Regen](wa3-wetterbericht.png){width=68%}
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 2
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass der Wetterbericht an einem Tag falsch liegt.
+    loesung: |
+      Falsch liegt er, wenn er Regen ankündigt und es nicht regnet oder umgekehrt: $P(A\cap\overline{R})+P(\overline{A}\cap R)$ (1 P)
+
+      $0{,}4\cdot0{,}25+0{,}6\cdot0{,}1=0{,}1+0{,}06=0{,}16$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      An einem Tag regnet es. Bestimmen Sie die Wahrscheinlichkeit, dass der Wetterbericht dies angekündigt hatte.
+    loesung: |
+      Gesucht ist $P_R(A)=\frac{P(A\cap R)}{P(R)}$. (1 P)
+
+      $P(A\cap R)=0{,}4\cdot0{,}75=0{,}3$ und $P(R)=0{,}3+0{,}6\cdot0{,}1=0{,}36$ (1 P)
+
+      $P_R(A)=\frac{0{,}3}{0{,}36}=\frac{5}{6}$, also etwa 83 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Begründen Sie, dass die Ereignisse $A$ und $R$ stochastisch abhängig sind, und erläutern Sie, warum das bei einem Wetterbericht auch so sein sollte.
+    loesung: |
+      Bei Unabhängigkeit müsste $P_A(R)=P_{\overline{A}}(R)$ gelten. (1 P)
+
+      Es ist aber $P_A(R)=0{,}75$ und $P_{\overline{A}}(R)=0{,}1$. Die Ereignisse sind abhängig. (1 P)
+
+      Wären sie unabhängig, würde es nach einer Ankündigung genauso oft regnen wie ohne. Der Wetterbericht wäre dann nutzlos. (1 P)
+
+      Auch richtig: Vergleich von $P_A(R)$ mit $P(R)=0{,}36$ oder von $P(A\cap R)=0{,}3$ mit $P(A)\cdot P(R)=0{,}144$.

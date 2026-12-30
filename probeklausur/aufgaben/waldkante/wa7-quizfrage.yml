@@ -1,0 +1,30 @@
+id: waldkante-wa7-quizfrage
+kurz: Quizfrage
+teil: A
+anspruch: 4
+firma: false
+einleitung: |
+  In einem Online-Quiz gibt es zu jeder Frage vier Antworten, genau eine davon ist richtig. Wer die Lösung kennt, antwortet richtig. Alle anderen wählen zufällig eine der vier Antworten. Eine bestimmte Frage wird von 70 % der Teilnehmenden richtig beantwortet.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
+    punkte: 3
+    text: |
+      Bestimmen Sie, wie viel Prozent der Teilnehmenden die Lösung dieser Frage kennen.
+    loesung: |
+      $x$ ist der Anteil derjenigen, die die Lösung kennen. Wer rät, trifft mit der Wahrscheinlichkeit $\frac{1}{4}=0{,}25$. (1 P)
+
+      $x+(1-x)\cdot0{,}25=0{,}7$ (1 P)
+
+      $0{,}75x=0{,}45$, also $x=0{,}6$: 60 % kennen die Lösung. (1 P)
+
+      Auch richtig: Falsch antworten 30 %. Das sind drei Viertel derjenigen, die raten. Es raten also 40 %, und 60 % kennen die Lösung (je ein Punkt).
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
+    punkte: 3
+    text: |
+      Bei einer anderen Frage kennen 20 % die Lösung. Eine Person hat diese Frage richtig beantwortet. Berechnen Sie die Wahrscheinlichkeit, dass sie nur geraten hat.
+    loesung: |
+      Richtig geraten: $0{,}8\cdot0{,}25=0{,}2$ (1 P)
+
+      Insgesamt richtig: $0{,}2+0{,}2=0{,}4$ (1 P)
+
+      $\frac{0{,}2}{0{,}4}=0{,}5$: Mit einer Wahrscheinlichkeit von 50 % hat die Person nur geraten. (1 P)

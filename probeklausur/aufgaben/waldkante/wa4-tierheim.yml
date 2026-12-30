@@ -1,0 +1,47 @@
+id: waldkante-wa4-tierheim
+kurz: Tierheim
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  In einem Tierheim leben 120 Tiere, nur Hunde und Katzen. Die Tafel zeigt, wie viele Tiere Hunde ($H$) sind und wie viele älter als fünf Jahre sind ($A$).
+
+  $$
+  \begin{array}{c|cc|c}
+   & H & \overline{H} & \text{Summe}\\ \hline
+  A & 18 & \phantom{0{,}00000} & 36\\
+  \overline{A} & \phantom{0{,}00000} & \phantom{0{,}00000} & \phantom{0{,}00000}\\ \hline
+  \text{Summe} & 48 & \phantom{0{,}00000} & 120
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      Ergänzen Sie die fehlenden Werte in der Tafel.
+    loesung: |
+      Katzen: $120-48=72$, jüngere Tiere: $120-36=84$ (1 P)
+
+      Ältere Katzen: $36-18=18$ (1 P)
+
+      Jüngere Hunde: $48-18=30$, jüngere Katzen: $72-18=54$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      Eines der Tiere wird zufällig ausgewählt. Es ist älter als fünf Jahre. Bestimmen Sie die Wahrscheinlichkeit, dass es ein Hund ist.
+    loesung: |
+      Von den 36 älteren Tieren sind 18 Hunde. (1 P)
+
+      $P_A(H)=\frac{18}{36}=0{,}5$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Eine Mitarbeiterin sagt: „Ob ein Tier älter als fünf Jahre ist, hängt nicht davon ab, ob es ein Hund oder eine Katze ist.“ Untersuchen Sie, ob das für dieses Tierheim stimmt.
+    loesung: |
+      Hunde: $\frac{18}{48}=0{,}375$ sind älter als fünf Jahre. (1 P)
+
+      Katzen: $\frac{18}{72}=0{,}25$ sind älter als fünf Jahre. (1 P)
+
+      Die Anteile sind verschieden, die Ereignisse sind also abhängig. Die Aussage stimmt nicht: Unter den Hunden gibt es anteilig mehr ältere Tiere. (1 P)
+
+      Auch richtig: Vergleich von $P_A(H)=0{,}5$ mit $P(H)=0{,}4$ oder von $P(A\cap H)=0{,}15$ mit $P(A)\cdot P(H)=0{,}12$ (beide Werte und Folgerung je ein Punkt).

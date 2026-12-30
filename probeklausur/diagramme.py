@@ -93,3 +93,11 @@ def verflechtung(name, rz, ze):
 
 verflechtung("ma1-diagramm-lesen.png", [[2, 1], [0, 3], [1, 2]], [[1, 2], [2, 1]])
 verflechtung("mb1-diagramm-und-rezept.png", [[3, 5], [2, 4], [6, 1]], [[2, 1, 5], [3, 2, 2]])
+
+# Bedingte Wahrscheinlichkeiten
+from diagramme import baum_zweistufig, baumdiagramm, quer  # noqa: E402
+baumdiagramm(OUT / "wa2-theaterabend.png",
+             [("H", 0.3, [("J", None), (quer("J"), None)]), (quer("H"), None, [("J", None), (quer("J"), None)])],
+             pfadwahrscheinlichkeiten=True)
+baumdiagramm(OUT / "wa3-wetterbericht.png", baum_zweistufig(0.4, 0.75, 0.1, "A", "R"))
+baumdiagramm(OUT / "wb3-halbmarathon.png", baum_zweistufig(0.64, 0.55, 0.25, "T", "U"))

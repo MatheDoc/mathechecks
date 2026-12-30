@@ -1,0 +1,39 @@
+id: waldkante-wa6-stehhoehe
+kurz: Stehhöhe im Zelt
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH befragt ihre Kundschaft zum Zelten. 60 % der Befragten zelten mit der Familie ($F$). 42 % aller Befragten zelten mit der Familie und möchten im Zelt aufrecht stehen können ($S$). Insgesamt möchten 50 % der Befragten im Zelt aufrecht stehen können.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Stellen Sie die Situation in einer Vier-Felder-Tafel oder einem Baumdiagramm dar.
+    loesung: |
+      $$
+      \begin{array}{c|cc|c}
+       & F & \overline{F} & \text{Summe}\\ \hline
+      S & 0{,}42 & 0{,}08 & 0{,}5\\
+      \overline{S} & 0{,}18 & 0{,}32 & 0{,}5\\ \hline
+      \text{Summe} & 0{,}6 & 0{,}4 & 1
+      \end{array}
+      $$
+
+      Gegebene Werte richtig eingetragen (1 P)
+
+      Ränder $P(\overline{F})=0{,}4$ und $P(\overline{S})=0{,}5$ (1 P)
+
+      Übrige innere Felder $0{,}08$, $0{,}18$ und $0{,}32$ (1 P)
+
+      Auch richtig: Baumdiagramm mit $P(F)=0{,}6$, $P_F(S)=0{,}7$ und $P_{\overline{F}}(S)=0{,}2$ sowie den vier Pfadwahrscheinlichkeiten (Äste erste Stufe, Äste zweite Stufe und Pfadenden je ein Punkt).
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      In der Produktentwicklung heißt es: „70 % derjenigen, die aufrecht stehen möchten, zelten mit der Familie.“ Prüfen Sie diese Aussage und geben Sie an, was die 70 % tatsächlich beschreiben.
+    loesung: |
+      $P_S(F)=\frac{0{,}42}{0{,}5}$ (1 P)
+
+      $P_S(F)=0{,}84$: Es sind 84 %, die Aussage ist falsch. (1 P)
+
+      $P_F(S)=\frac{0{,}42}{0{,}6}=0{,}7$: 70 % derjenigen, die mit der Familie zelten, möchten aufrecht stehen können. (1 P)

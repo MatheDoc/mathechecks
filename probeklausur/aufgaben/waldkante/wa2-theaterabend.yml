@@ -1,0 +1,44 @@
+id: waldkante-wa2-theaterabend
+kurz: Theaterabend
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Vor einer Theatervorstellung kaufen manche Gäste ein Programmheft (Ereignis $H$), manche geben eine Jacke an der Garderobe ab (Ereignis $J$). Ob ein Gast ein Programmheft kauft, hat keinen Einfluss darauf, ob er eine Jacke abgibt. 30 % der Gäste kaufen ein Programmheft, 24 % kaufen ein Programmheft und geben eine Jacke ab.
+
+  ![Baumdiagramm mit Lücken](wa2-theaterabend.png){width=68%}
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
+    punkte: 4
+    text: |
+      Ergänzen Sie im Baumdiagramm die fehlenden Wahrscheinlichkeiten an den Ästen und an den Pfadenden.
+    loesung: |
+      $P(\overline{H})=0{,}7$ (1 P)
+
+      $P_H(J)=\frac{0{,}24}{0{,}3}=0{,}8$ und $P_H(\overline{J})=0{,}2$ (1 P)
+
+      Wegen der Unabhängigkeit stehen bei $\overline{H}$ dieselben Werte: $P_{\overline{H}}(J)=0{,}8$ und $P_{\overline{H}}(\overline{J})=0{,}2$. (1 P)
+
+      Pfadenden: $P(H\cap J)=0{,}24$, $P(H\cap\overline{J})=0{,}06$, $P(\overline{H}\cap J)=0{,}56$, $P(\overline{H}\cap\overline{J})=0{,}14$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass ein Gast ein Programmheft kauft oder eine Jacke abgibt (oder beides).
+    loesung: |
+      Wegen der Unabhängigkeit ist $P(J)=\frac{0{,}24}{0{,}3}=0{,}8$. (1 P)
+
+      Das Gegenereignis ist: kein Programmheft und keine Jacke, also $P(\overline{H}\cap\overline{J})=0{,}7\cdot0{,}2=0{,}14$. (1 P)
+
+      $P(H\cup J)=1-0{,}14=0{,}86$ (1 P)
+
+      Auch richtig: $P(H)+P(J)-P(H\cap J)=0{,}3+0{,}8-0{,}24=0{,}86$ (jeweils $P(J)$, Ansatz und Ergebnis je ein Punkt).
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Für ein anderes Theater gilt $P(H)=0{,}2$, $P_H(J)=0{,}9$ und $P_{\overline{H}}(J)=0{,}4$. Berechnen Sie $P_J(H)$ für dieses Theater.
+    loesung: |
+      Gesucht ist $P_J(H)=\frac{P(H\cap J)}{P(J)}$. (1 P)
+
+      $P(J)=0{,}2\cdot0{,}9+0{,}8\cdot0{,}4=0{,}18+0{,}32=0{,}5$ (1 P)
+
+      $P_J(H)=\frac{P(H\cap J)}{P(J)}=\frac{0{,}18}{0{,}5}=0{,}36$ (1 P)

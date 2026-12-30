@@ -1,0 +1,34 @@
+id: waldkante-wb6-werbewege
+kurz: Zwei Werbewege
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH wirbt in einer Zeitschrift und in einem Podcast. Eine zufällig ausgewählte Person aus der Zielgruppe wird mit einer Wahrscheinlichkeit von 35 % durch die Zeitschrift erreicht ($Z$) und mit einer Wahrscheinlichkeit von 8,4 % durch beide Werbewege. $C$ ist das Ereignis, dass sie durch den Podcast erreicht wird. $Z$ und $C$ sind stochastisch unabhängig.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einem vollständigen Baumdiagramm dar.
+    loesung: |
+      Erste Stufe: $P(Z)=0{,}35$ und $P(\overline{Z})=0{,}65$ (1 P)
+
+      $P_Z(C)=\frac{0{,}084}{0{,}35}=0{,}24$ (1 P)
+
+      Wegen der Unabhängigkeit auch $P_{\overline{Z}}(C)=0{,}24$, die Gegenwahrscheinlichkeiten sind jeweils $0{,}76$. (1 P)
+
+      Pfadenden: $P(Z\cap C)=0{,}084$, $P(Z\cap\overline{C})=0{,}266$, $P(\overline{Z}\cap C)=0{,}156$ und $P(\overline{Z}\cap\overline{C})=0{,}494$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 4
+    text: |
+      Ein Jahr später werden 35 % der Zielgruppe durch die Zeitschrift, 30 % durch den Podcast und 54,5 % durch mindestens einen der beiden Werbewege erreicht. Untersuchen Sie, ob $Z$ und $C$ auch dann stochastisch unabhängig sind.
+    loesung: |
+      $P(Z\cap C)=P(Z)+P(C)-P(Z\cup C)$ (1 P)
+
+      $=0{,}35+0{,}3-0{,}545=0{,}105$ (1 P)
+
+      $P(Z)\cdot P(C)=0{,}35\cdot0{,}3=0{,}105$ (1 P)
+
+      Beide Werte stimmen überein, $Z$ und $C$ sind weiterhin stochastisch unabhängig. (1 P)
+
+      Auch richtig: Bei Unabhängigkeit wäre $P(Z\cup C)=1-0{,}65\cdot0{,}7=0{,}545$. Das stimmt mit der Angabe überein (Ansatz zwei Punkte, Wert und Folgerung je ein Punkt).

@@ -1,0 +1,46 @@
+id: waldkante-wa1-musikfestival
+kurz: Musikfestival
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Die Besucherinnen und Besucher eines Musikfestivals werden befragt. Eine befragte Person wird zufällig ausgewählt. Betrachtet werden die Ereignisse
+
+  $Z$: Die Person übernachtet im Zelt.
+
+  $B$: Die Person ist mit der Bahn angereist.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Beschreiben Sie die Wahrscheinlichkeiten $P(Z\cap\overline{B})$ und $P_Z(B)$ im Sachzusammenhang.
+    loesung: |
+      $P(Z\cap\overline{B})$: Wahrscheinlichkeit, dass die Person im Zelt übernachtet und nicht mit der Bahn angereist ist. (1 P)
+
+      $P_Z(B)$: Wahrscheinlichkeit, dass eine Person, die im Zelt übernachtet, mit der Bahn angereist ist. (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
+    punkte: 3
+    text: |
+      Drücken Sie die drei Angaben mit den Ereignissen $Z$ und $B$ in symbolischer Schreibweise aus.
+
+      (1) Von den Personen, die mit der Bahn angereist sind, übernachten 70 % im Zelt.
+
+      (2) 12 % aller Personen sind mit der Bahn angereist und übernachten nicht im Zelt.
+
+      (3) 82 % aller Personen übernachten im Zelt oder sind mit der Bahn angereist (oder beides).
+    loesung: |
+      (1) $P_B(Z)=0{,}7$ (1 P)
+
+      (2) $P(B\cap\overline{Z})=0{,}12$ (1 P)
+
+      (3) $P(Z\cup B)=0{,}82$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Jemand sagt: „$P_Z(B)$ und $P_B(Z)$ sind gleich, nur die Reihenfolge ist vertauscht.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $P_Z(B)$ ist der Anteil der Bahnreisenden unter allen Personen im Zelt, $P_B(Z)$ der Anteil der Personen im Zelt unter allen Bahnreisenden. (1 P)
+
+      Beide Anteile beziehen sich auf verschiedene Gruppen und sind im Allgemeinen verschieden. Die Aussage ist falsch. (1 P)
+
+      Auch richtig: ein Gegenbeispiel mit Zahlen, z. B. 100 Personen im Zelt, 20 Bahnreisende, davon 10 im Zelt: $P_Z(B)=0{,}1$, aber $P_B(Z)=0{,}5$ (Beispiel und Folgerung je ein Punkt).

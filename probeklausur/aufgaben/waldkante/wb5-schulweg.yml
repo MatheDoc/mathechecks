@@ -1,0 +1,51 @@
+id: waldkante-wb5-schulweg
+kurz: Schulweg
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  An einer Schule haben 64 % der Schülerinnen und Schüler ein Monatsticket für Bus und Bahn ($M$). Insgesamt kommen 61,6 % mit Bus oder Bahn zur Schule ($B$). 28,8 % haben kein Monatsticket und kommen auch nicht mit Bus oder Bahn.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.
+    loesung: |
+      $$
+      \begin{array}{c|cc|c}
+       & M & \overline{M} & \text{Summe}\\ \hline
+      B & 0{,}544 & 0{,}072 & 0{,}616\\
+      \overline{B} & 0{,}096 & 0{,}288 & 0{,}384\\ \hline
+      \text{Summe} & 0{,}64 & 0{,}36 & 1
+      \end{array}
+      $$
+
+      Ränder: $P(\overline{M})=0{,}36$ und $P(\overline{B})=0{,}384$ (1 P)
+
+      $P(\overline{M}\cap B)=0{,}36-0{,}288=0{,}072$ (1 P)
+
+      $P(M\cap B)=0{,}616-0{,}072=0{,}544$ (1 P)
+
+      $P(M\cap\overline{B})=0{,}64-0{,}544=0{,}096$ (1 P)
+
+      Auch richtig: Baumdiagramm mit $P(M)=0{,}64$, $P_M(B)=0{,}85$ und $P_{\overline{M}}(B)=0{,}2$ sowie den vier Pfadwahrscheinlichkeiten (erste Stufe, die beiden Zweige der zweiten Stufe und Pfadenden je ein Punkt).
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Unter allen, die mit Bus oder Bahn zur Schule kommen, wird eine Person zufällig ausgewählt. Berechnen Sie die Wahrscheinlichkeit, dass sie kein Monatsticket hat.
+    loesung: |
+      Gesucht ist $P_B(\overline{M})=\frac{P(\overline{M}\cap B)}{P(B)}$. (1 P)
+
+      $P(\overline{M}\cap B)=0{,}36-0{,}288=0{,}072$ (1 P)
+
+      $P_B(\overline{M})=\frac{0{,}072}{0{,}616}\approx0{,}1169$, also etwa 11,7 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Untersuchen Sie, ob die Ereignisse $M$ und $B$ stochastisch unabhängig sind.
+    loesung: |
+      $P(M\cap B)=0{,}616-(0{,}36-0{,}288)=0{,}544$ und $P(M)\cdot P(B)=0{,}64\cdot0{,}616\approx0{,}394$ (1 P)
+
+      Die Werte sind verschieden, $M$ und $B$ sind stochastisch abhängig. (1 P)
+
+      Auch richtig: Vergleich von $P_M(B)=\frac{0{,}544}{0{,}64}=0{,}85$ mit $P(B)=0{,}616$ (Werte und Folgerung je ein Punkt).

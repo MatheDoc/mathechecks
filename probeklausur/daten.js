@@ -66,6 +66,54 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "bedingte-wahrscheinlichkeiten",
+   "titel": "Bedingte Wahrscheinlichkeiten",
+   "checks": [
+    {
+     "id": "stochastik__bedingte-wahrscheinlichkeiten__01",
+     "nr": 1,
+     "kurz": "Bedingte Wkt symbolisch",
+     "kann": "textuelle und symbolische Beschreibungen von Wahrscheinlichkeiten ineinander umwandeln (mit bedingten Wahrscheinlichkeiten)."
+    },
+    {
+     "id": "stochastik__bedingte-wahrscheinlichkeiten__02",
+     "nr": 2,
+     "kurz": "Baumdiagramm vervollständigen bei Unabhängigkeit",
+     "kann": "Baumdiagramme unter Verwendung stochastischer Unabhängigkeit vervollständigen."
+    },
+    {
+     "id": "stochastik__bedingte-wahrscheinlichkeiten__03",
+     "nr": 3,
+     "kurz": "Baumdiagramm interpretieren (mit bed Wkt)",
+     "kann": "Baumdiagramme interpretieren (mit bedingten Wahrscheinlichkeiten und Prüfung auf stochastische Unabhängigkeit)."
+    },
+    {
+     "id": "stochastik__bedingte-wahrscheinlichkeiten__04",
+     "nr": 4,
+     "kurz": "Vier-Felder-Tafel vervollständigen",
+     "kann": "Vier-Felder-Tafeln vervollständigen, auch unter Verwendung stochastischer Unabhängigkeit."
+    },
+    {
+     "id": "stochastik__bedingte-wahrscheinlichkeiten__05",
+     "nr": 5,
+     "kurz": "Vier-Felder-Tafel interpretieren",
+     "kann": "Vier-Felder-Tafeln interpretieren (mit bedingten Wahrscheinlichkeiten und Prüfung auf stochastische Unabhängigkeit)."
+    },
+    {
+     "id": "stochastik__bedingte-wahrscheinlichkeiten__06",
+     "nr": 6,
+     "kurz": "Bedingte Wkt aus Sachtext",
+     "kann": "zu einem Sachtext mit zwei Merkmalen ein Baumdiagramm oder eine Vier-Felder-Tafel aufstellen und Fragen zu bedingten Wahrscheinlichkeiten und Unabhängigkeit beantworten."
+    },
+    {
+     "id": "stochastik__bedingte-wahrscheinlichkeiten__07",
+     "nr": 7,
+     "kurz": "Komplexe Sachverhalte",
+     "kann": "bedingte Wahrscheinlichkeiten in komplexen Sachverhalten bestimmen."
+    }
+   ]
+  },
+  {
    "slug": "hypothesentests",
    "titel": "Hypothesentests",
    "checks": [
@@ -512,6 +560,74 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wa1-musikfestival",
+   "kurz": "Musikfestival",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Die Besucherinnen und Besucher eines Musikfestivals werden befragt. Eine befragte Person wird zufällig ausgewählt. Betrachtet werden die Ereignisse\n\n$Z$: Die Person übernachtet im Zelt.\n\n$B$: Die Person ist mit der Bahn angereist.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 2,
+     "text": "Beschreiben Sie die Wahrscheinlichkeiten $P(Z\\cap\\overline{B})$ und $P_Z(B)$ im Sachzusammenhang.\n",
+     "loesung": "$P(Z\\cap\\overline{B})$: Wahrscheinlichkeit, dass die Person im Zelt übernachtet und nicht mit der Bahn angereist ist. (1 P)\n\n$P_Z(B)$: Wahrscheinlichkeit, dass eine Person, die im Zelt übernachtet, mit der Bahn angereist ist. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 3,
+     "text": "Drücken Sie die drei Angaben mit den Ereignissen $Z$ und $B$ in symbolischer Schreibweise aus.\n\n(1) Von den Personen, die mit der Bahn angereist sind, übernachten 70 % im Zelt.\n\n(2) 12 % aller Personen sind mit der Bahn angereist und übernachten nicht im Zelt.\n\n(3) 82 % aller Personen übernachten im Zelt oder sind mit der Bahn angereist (oder beides).\n",
+     "loesung": "(1) $P_B(Z)=0{,}7$ (1 P)\n\n(2) $P(B\\cap\\overline{Z})=0{,}12$ (1 P)\n\n(3) $P(Z\\cup B)=0{,}82$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 2,
+     "text": "Jemand sagt: „$P_Z(B)$ und $P_B(Z)$ sind gleich, nur die Reihenfolge ist vertauscht.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "$P_Z(B)$ ist der Anteil der Bahnreisenden unter allen Personen im Zelt, $P_B(Z)$ der Anteil der Personen im Zelt unter allen Bahnreisenden. (1 P)\n\nBeide Anteile beziehen sich auf verschiedene Gruppen und sind im Allgemeinen verschieden. Die Aussage ist falsch. (1 P)\n\nAuch richtig: ein Gegenbeispiel mit Zahlen, z. B. 100 Personen im Zelt, 20 Bahnreisende, davon 10 im Zelt: $P_Z(B)=0{,}1$, aber $P_B(Z)=0{,}5$ (Beispiel und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa4-tierheim",
+   "kurz": "Tierheim",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "In einem Tierheim leben 120 Tiere, nur Hunde und Katzen. Die Tafel zeigt, wie viele Tiere Hunde ($H$) sind und wie viele älter als fünf Jahre sind ($A$).\n\n$$\n\\begin{array}{c|cc|c}\n & H & \\overline{H} & \\text{Summe}\\\\ \\hline\nA & 18 & \\phantom{0{,}00000} & 36\\\\\n\\overline{A} & \\phantom{0{,}00000} & \\phantom{0{,}00000} & \\phantom{0{,}00000}\\\\ \\hline\n\\text{Summe} & 48 & \\phantom{0{,}00000} & 120\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 3,
+     "text": "Ergänzen Sie die fehlenden Werte in der Tafel.\n",
+     "loesung": "Katzen: $120-48=72$, jüngere Tiere: $120-36=84$ (1 P)\n\nÄltere Katzen: $36-18=18$ (1 P)\n\nJüngere Hunde: $48-18=30$, jüngere Katzen: $72-18=54$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 2,
+     "text": "Eines der Tiere wird zufällig ausgewählt. Es ist älter als fünf Jahre. Bestimmen Sie die Wahrscheinlichkeit, dass es ein Hund ist.\n",
+     "loesung": "Von den 36 älteren Tieren sind 18 Hunde. (1 P)\n\n$P_A(H)=\\frac{18}{36}=0{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "text": "Eine Mitarbeiterin sagt: „Ob ein Tier älter als fünf Jahre ist, hängt nicht davon ab, ob es ein Hund oder eine Katze ist.“ Untersuchen Sie, ob das für dieses Tierheim stimmt.\n",
+     "loesung": "Hunde: $\\frac{18}{48}=0{,}375$ sind älter als fünf Jahre. (1 P)\n\nKatzen: $\\frac{18}{72}=0{,}25$ sind älter als fünf Jahre. (1 P)\n\nDie Anteile sind verschieden, die Ereignisse sind also abhängig. Die Aussage stimmt nicht: Unter den Hunden gibt es anteilig mehr ältere Tiere. (1 P)\n\nAuch richtig: Vergleich von $P_A(H)=0{,}5$ mit $P(H)=0{,}4$ oder von $P(A\\cap H)=0{,}15$ mit $P(A)\\cdot P(H)=0{,}12$ (beide Werte und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ha2-busspur",
    "kurz": "Busspur",
    "teil": "A",
@@ -924,6 +1040,108 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wa2-theaterabend",
+   "kurz": "Theaterabend",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Vor einer Theatervorstellung kaufen manche Gäste ein Programmheft (Ereignis $H$), manche geben eine Jacke an der Garderobe ab (Ereignis $J$). Ob ein Gast ein Programmheft kauft, hat keinen Einfluss darauf, ob er eine Jacke abgibt. 30 % der Gäste kaufen ein Programmheft, 24 % kaufen ein Programmheft und geben eine Jacke ab.\n\n![Baumdiagramm mit Lücken](wa2-theaterabend.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 4,
+     "text": "Ergänzen Sie im Baumdiagramm die fehlenden Wahrscheinlichkeiten an den Ästen und an den Pfadenden.\n",
+     "loesung": "$P(\\overline{H})=0{,}7$ (1 P)\n\n$P_H(J)=\\frac{0{,}24}{0{,}3}=0{,}8$ und $P_H(\\overline{J})=0{,}2$ (1 P)\n\nWegen der Unabhängigkeit stehen bei $\\overline{H}$ dieselben Werte: $P_{\\overline{H}}(J)=0{,}8$ und $P_{\\overline{H}}(\\overline{J})=0{,}2$. (1 P)\n\nPfadenden: $P(H\\cap J)=0{,}24$, $P(H\\cap\\overline{J})=0{,}06$, $P(\\overline{H}\\cap J)=0{,}56$, $P(\\overline{H}\\cap\\overline{J})=0{,}14$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass ein Gast ein Programmheft kauft oder eine Jacke abgibt (oder beides).\n",
+     "loesung": "Wegen der Unabhängigkeit ist $P(J)=\\frac{0{,}24}{0{,}3}=0{,}8$. (1 P)\n\nDas Gegenereignis ist: kein Programmheft und keine Jacke, also $P(\\overline{H}\\cap\\overline{J})=0{,}7\\cdot0{,}2=0{,}14$. (1 P)\n\n$P(H\\cup J)=1-0{,}14=0{,}86$ (1 P)\n\nAuch richtig: $P(H)+P(J)-P(H\\cap J)=0{,}3+0{,}8-0{,}24=0{,}86$ (jeweils $P(J)$, Ansatz und Ergebnis je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Für ein anderes Theater gilt $P(H)=0{,}2$, $P_H(J)=0{,}9$ und $P_{\\overline{H}}(J)=0{,}4$. Berechnen Sie $P_J(H)$ für dieses Theater.\n",
+     "loesung": "Gesucht ist $P_J(H)=\\frac{P(H\\cap J)}{P(J)}$. (1 P)\n\n$P(J)=0{,}2\\cdot0{,}9+0{,}8\\cdot0{,}4=0{,}18+0{,}32=0{,}5$ (1 P)\n\n$P_J(H)=\\frac{P(H\\cap J)}{P(J)}=\\frac{0{,}18}{0{,}5}=0{,}36$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa3-wetterbericht",
+   "kurz": "Wetterbericht",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Lea notiert viele Tage lang, ob der Wetterbericht für ihren Ort Regen ankündigt (Ereignis $A$) und ob es dort tatsächlich regnet (Ereignis $R$). Das Baumdiagramm zeigt ihre Ergebnisse als Wahrscheinlichkeiten.\n\n![Baumdiagramm zu Ankündigung und Regen](wa3-wetterbericht.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass der Wetterbericht an einem Tag falsch liegt.\n",
+     "loesung": "Falsch liegt er, wenn er Regen ankündigt und es nicht regnet oder umgekehrt: $P(A\\cap\\overline{R})+P(\\overline{A}\\cap R)$ (1 P)\n\n$0{,}4\\cdot0{,}25+0{,}6\\cdot0{,}1=0{,}1+0{,}06=0{,}16$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "An einem Tag regnet es. Bestimmen Sie die Wahrscheinlichkeit, dass der Wetterbericht dies angekündigt hatte.\n",
+     "loesung": "Gesucht ist $P_R(A)=\\frac{P(A\\cap R)}{P(R)}$. (1 P)\n\n$P(A\\cap R)=0{,}4\\cdot0{,}75=0{,}3$ und $P(R)=0{,}3+0{,}6\\cdot0{,}1=0{,}36$ (1 P)\n\n$P_R(A)=\\frac{0{,}3}{0{,}36}=\\frac{5}{6}$, also etwa 83 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Begründen Sie, dass die Ereignisse $A$ und $R$ stochastisch abhängig sind, und erläutern Sie, warum das bei einem Wetterbericht auch so sein sollte.\n",
+     "loesung": "Bei Unabhängigkeit müsste $P_A(R)=P_{\\overline{A}}(R)$ gelten. (1 P)\n\nEs ist aber $P_A(R)=0{,}75$ und $P_{\\overline{A}}(R)=0{,}1$. Die Ereignisse sind abhängig. (1 P)\n\nWären sie unabhängig, würde es nach einer Ankündigung genauso oft regnen wie ohne. Der Wetterbericht wäre dann nutzlos. (1 P)\n\nAuch richtig: Vergleich von $P_A(R)$ mit $P(R)=0{,}36$ oder von $P(A\\cap R)=0{,}3$ mit $P(A)\\cdot P(R)=0{,}144$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa5-zwei-ampeln",
+   "kurz": "Zwei Ampeln",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Auf dem Weg zur Arbeit kommt Malik an zwei Ampeln vorbei. $A$ ist das Ereignis, dass die erste Ampel rot zeigt, $B$ das Ereignis, dass die zweite Ampel rot zeigt. Es gilt $P(A)=0{,}6$ und $P(A\\cap B)=0{,}18$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 4,
+     "text": "$A$ und $B$ sind stochastisch unabhängig. Stellen Sie die Situation in einer vollständigen Vier-Felder-Tafel dar.\n",
+     "loesung": "Unabhängigkeit: $P(A)\\cdot P(B)=P(A\\cap B)$, also $P(B)=\\frac{0{,}18}{0{,}6}=0{,}3$ (1 P)\n\nRänder: $P(\\overline{A})=0{,}4$ und $P(\\overline{B})=0{,}7$ (1 P)\n\nInnere Felder: $P(\\overline{A}\\cap B)=0{,}12$, $P(A\\cap\\overline{B})=0{,}42$ und $P(\\overline{A}\\cap\\overline{B})=0{,}28$ (1 P)\n\nÜbersichtliche Tafel mit allen Werten: (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & A & \\overline{A} & \\text{Summe}\\\\ \\hline\nB & 0{,}18 & 0{,}12 & 0{,}3\\\\\n\\overline{B} & 0{,}42 & 0{,}28 & 0{,}7\\\\ \\hline\n\\text{Summe} & 0{,}6 & 0{,}4 & 1\n\\end{array}\n$$\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 2,
+     "text": "$A$ und $B$ sind stochastisch unabhängig. Bestimmen Sie die Wahrscheinlichkeit, dass genau eine der beiden Ampeln rot zeigt.\n",
+     "loesung": "Bei Unabhängigkeit ist $P(B)=\\frac{0{,}18}{0{,}6}=0{,}3$. Gesucht ist $P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$. (1 P)\n\n$0{,}6\\cdot0{,}7+0{,}4\\cdot0{,}3=0{,}42+0{,}12=0{,}54$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 2,
+     "text": "Später werden die Ampeln neu geschaltet. Nun gilt $P_A(B)=0{,}4$ und $P_{\\overline{A}}(B)=0{,}05$. Begründen Sie, dass $A$ und $B$ jetzt stochastisch abhängig sind, und deuten Sie die beiden Werte im Sachzusammenhang.\n",
+     "loesung": "Bei Unabhängigkeit müssten $P_A(B)$ und $P_{\\overline{A}}(B)$ gleich sein. Wegen $0{,}4\\neq0{,}05$ sind $A$ und $B$ abhängig. (1 P)\n\nZeigt die erste Ampel rot, ist die zweite in 40 % der Fälle ebenfalls rot. Zeigt die erste nicht rot, ist es die zweite nur in 5 % der Fälle. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ha3-freiwuerfe",
    "kurz": "Freiwürfe",
    "teil": "A",
@@ -1319,6 +1537,32 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wa6-stehhoehe",
+   "kurz": "Stehhöhe im Zelt",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH befragt ihre Kundschaft zum Zelten. 60 % der Befragten zelten mit der Familie ($F$). 42 % aller Befragten zelten mit der Familie und möchten im Zelt aufrecht stehen können ($S$). Insgesamt möchten 50 % der Befragten im Zelt aufrecht stehen können.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Stellen Sie die Situation in einer Vier-Felder-Tafel oder einem Baumdiagramm dar.\n",
+     "loesung": "$$\n\\begin{array}{c|cc|c}\n & F & \\overline{F} & \\text{Summe}\\\\ \\hline\nS & 0{,}42 & 0{,}08 & 0{,}5\\\\\n\\overline{S} & 0{,}18 & 0{,}32 & 0{,}5\\\\ \\hline\n\\text{Summe} & 0{,}6 & 0{,}4 & 1\n\\end{array}\n$$\n\nGegebene Werte richtig eingetragen (1 P)\n\nRänder $P(\\overline{F})=0{,}4$ und $P(\\overline{S})=0{,}5$ (1 P)\n\nÜbrige innere Felder $0{,}08$, $0{,}18$ und $0{,}32$ (1 P)\n\nAuch richtig: Baumdiagramm mit $P(F)=0{,}6$, $P_F(S)=0{,}7$ und $P_{\\overline{F}}(S)=0{,}2$ sowie den vier Pfadwahrscheinlichkeiten (Äste erste Stufe, Äste zweite Stufe und Pfadenden je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "In der Produktentwicklung heißt es: „70 % derjenigen, die aufrecht stehen möchten, zelten mit der Familie.“ Prüfen Sie diese Aussage und geben Sie an, was die 70 % tatsächlich beschreiben.\n",
+     "loesung": "$P_S(F)=\\frac{0{,}42}{0{,}5}$ (1 P)\n\n$P_S(F)=0{,}84$: Es sind 84 %, die Aussage ist falsch. (1 P)\n\n$P_F(S)=\\frac{0{,}42}{0{,}6}=0{,}7$: 70 % derjenigen, die mit der Familie zelten, möchten aufrecht stehen können. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ha5-zeltverleih",
    "kurz": "Zeltverleih",
    "teil": "A",
@@ -1401,6 +1645,32 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Bestimmen Sie die Wahrscheinlichkeit, dass $X$ um mehr als 25 % vom Erwartungswert abweicht.\n",
      "loesung": "$\\mu=64\\cdot0{,}5=32$, und 25 % davon sind 8. (1 P)\n\nGesucht ist die Wahrscheinlichkeit für $X<24$ oder $X>40$. (1 P)\n\n$P(X\\leq23)+1-P(X\\leq40)$ (1 P)\n\n$\\approx0{,}016+1-0{,}984=0{,}032$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa7-quizfrage",
+   "kurz": "Quizfrage",
+   "teil": "A",
+   "anspruch": 4,
+   "firma": false,
+   "einleitung": "In einem Online-Quiz gibt es zu jeder Frage vier Antworten, genau eine davon ist richtig. Wer die Lösung kennt, antwortet richtig. Alle anderen wählen zufällig eine der vier Antworten. Eine bestimmte Frage wird von 70 % der Teilnehmenden richtig beantwortet.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__07"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, wie viel Prozent der Teilnehmenden die Lösung dieser Frage kennen.\n",
+     "loesung": "$x$ ist der Anteil derjenigen, die die Lösung kennen. Wer rät, trifft mit der Wahrscheinlichkeit $\\frac{1}{4}=0{,}25$. (1 P)\n\n$x+(1-x)\\cdot0{,}25=0{,}7$ (1 P)\n\n$0{,}75x=0{,}45$, also $x=0{,}6$: 60 % kennen die Lösung. (1 P)\n\nAuch richtig: Falsch antworten 30 %. Das sind drei Viertel derjenigen, die raten. Es raten also 40 %, und 60 % kennen die Lösung (je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__07"
+     ],
+     "punkte": 3,
+     "text": "Bei einer anderen Frage kennen 20 % die Lösung. Eine Person hat diese Frage richtig beantwortet. Berechnen Sie die Wahrscheinlichkeit, dass sie nur geraten hat.\n",
+     "loesung": "Richtig geraten: $0{,}8\\cdot0{,}25=0{,}2$ (1 P)\n\nInsgesamt richtig: $0{,}2+0{,}2=0{,}4$ (1 P)\n\n$\\frac{0{,}2}{0{,}4}=0{,}5$: Mit einer Wahrscheinlichkeit von 50 % hat die Person nur geraten. (1 P)\n"
     }
    ]
   },
@@ -2325,6 +2595,143 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wb1-spamfilter",
+   "kurz": "Spamfilter",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Von den E-Mails, die in einem Postfach eingehen, sind 30 % unerwünschte Werbung ($W$). Ein Filter verschiebt E-Mails in den Spamordner ($S$). Er verschiebt 96,5 % der Werbemails, aber irrtümlich auch 1,2 % der anderen E-Mails.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.\n",
+     "loesung": "Baumdiagramm, erste Stufe: $P(W)=0{,}3$ und $P(\\overline{W})=0{,}7$ (1 P)\n\nZweite Stufe: $P_W(S)=0{,}965$, $P_W(\\overline{S})=0{,}035$, $P_{\\overline{W}}(S)=0{,}012$ und $P_{\\overline{W}}(\\overline{S})=0{,}988$ (1 P)\n\nPfadenden: $P(W\\cap S)=0{,}2895$, $P(W\\cap\\overline{S})=0{,}0105$, $P(\\overline{W}\\cap S)=0{,}0084$ und $P(\\overline{W}\\cap\\overline{S})=0{,}6916$ (1 P)\n\nAuch richtig: Vier-Felder-Tafel mit diesen vier inneren Werten und den Rändern $0{,}3$, $0{,}7$, $P(S)=0{,}2979$ und $P(\\overline{S})=0{,}7021$ (Angaben, innere Felder und Ränder je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Eine E-Mail liegt im Spamordner. Berechnen Sie die Wahrscheinlichkeit, dass sie dort irrtümlich gelandet ist.\n",
+     "loesung": "$P(S)=0{,}3\\cdot0{,}965+0{,}7\\cdot0{,}012=0{,}2979$ (1 P)\n\n$P_S(\\overline{W})=\\frac{0{,}7\\cdot0{,}012}{0{,}2979}$ (1 P)\n\n$P_S(\\overline{W})\\approx0{,}0282$, also etwa 2,8 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Der Anbieter wirbt damit, dass der Filter mehr als 98 % aller E-Mails richtig einordnet. Prüfen Sie, ob das für dieses Postfach stimmt.\n",
+     "loesung": "Richtig eingeordnet sind Werbemails im Spamordner und andere E-Mails, die nicht verschoben werden. (1 P)\n\n$0{,}3\\cdot0{,}965+0{,}7\\cdot0{,}988=0{,}2895+0{,}6916=0{,}9811$ (1 P)\n\nDas sind 98,11 %, die Werbung stimmt für dieses Postfach. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb3-halbmarathon",
+   "kurz": "Halbmarathon",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Nach einem Halbmarathon werden die Teilnehmenden befragt, ob sie nach einem Trainingsplan trainiert haben ($T$). Außerdem ist bekannt, wer weniger als zwei Stunden gebraucht hat ($U$). Das Baumdiagramm zeigt das Ergebnis.\n\n![Baumdiagramm zu Trainingsplan und Laufzeit](wb3-halbmarathon.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01",
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie $P(T\\cap\\overline{U})$ und $P_U(T)$ und erläutern Sie beide Werte im Sachzusammenhang.\n",
+     "loesung": "$P(T\\cap\\overline{U})=0{,}64\\cdot0{,}45=0{,}288$ (1 P)\n\n28,8 % der Teilnehmenden haben nach einem Plan trainiert und trotzdem mindestens zwei Stunden gebraucht. (1 P)\n\n$P_U(T)=\\frac{0{,}64\\cdot0{,}55}{0{,}64\\cdot0{,}55+0{,}36\\cdot0{,}25}=\\frac{0{,}352}{0{,}442}\\approx0{,}7964$ (1 P)\n\nVon denen, die weniger als zwei Stunden gebraucht haben, haben etwa 79,6 % nach einem Plan trainiert. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person nach einem Plan trainiert oder weniger als zwei Stunden gebraucht hat (oder beides).\n",
+     "loesung": "$P(T\\cup U)=P(T)+P(\\overline{T}\\cap U)$ (1 P)\n\n$=0{,}64+0{,}36\\cdot0{,}25=0{,}73$ (1 P)\n\nAuch richtig: $1-P(\\overline{T}\\cap\\overline{U})=1-0{,}36\\cdot0{,}75=0{,}73$ oder $P(T)+P(U)-P(T\\cap U)=0{,}64+0{,}442-0{,}352=0{,}73$\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Eine Zeitschrift schreibt: „Die Umfrage beweist: Ein Trainingsplan macht schneller.“ Untersuchen Sie, ob $T$ und $U$ stochastisch abhängig sind, und beurteilen Sie damit die Aussage der Zeitschrift.\n",
+     "loesung": "$P_T(U)=0{,}55$ und $P_{\\overline{T}}(U)=0{,}25$ sind verschieden. (1 P)\n\n$T$ und $U$ sind also stochastisch abhängig: Wer einen Plan hatte, blieb häufiger unter zwei Stunden. (1 P)\n\nBewiesen ist damit nicht, dass der Plan die Ursache ist. Vielleicht trainieren gerade diejenigen nach einem Plan, die ohnehin mehr laufen. (1 P)\n\nAuch richtig: Vergleich von $P_T(U)=0{,}55$ mit $P(U)=0{,}442$ (für die ersten beiden Punkte).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb4-carsharing",
+   "kurz": "Carsharing",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In einer Großstadt wird untersucht, wer Carsharing nutzt, also Autos, die sich viele Menschen teilen. $A$ ist das Ereignis, dass eine zufällig ausgewählte Person ein eigenes Auto besitzt, $C$ das Ereignis, dass sie Carsharing nutzt.\n\n$$\n\\begin{array}{c|cc|c}\n & A & \\overline{A} & \\text{Summe}\\\\ \\hline\nC & 0{,}036 & \\phantom{0{,}00000} & 0{,}17\\\\\n\\overline{C} & \\phantom{0{,}00000} & \\phantom{0{,}00000} & \\phantom{0{,}00000}\\\\ \\hline\n\\text{Summe} & 0{,}58 & \\phantom{0{,}00000} & 1\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 2,
+     "text": "Ergänzen Sie die fehlenden Werte in der Vier-Felder-Tafel.\n",
+     "loesung": "Ränder: $P(\\overline{A})=0{,}42$ und $P(\\overline{C})=0{,}83$ (1 P)\n\nInnere Felder: $P(\\overline{A}\\cap C)=0{,}134$, $P(A\\cap\\overline{C})=0{,}544$ und $P(\\overline{A}\\cap\\overline{C})=0{,}286$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 4,
+     "text": "Ein Mitarbeiter der Stadt behauptet: „Unter den Personen ohne eigenes Auto ist der Anteil derjenigen, die Carsharing nutzen, mehr als fünfmal so groß wie unter den Personen mit eigenem Auto.“ Prüfen Sie diese Behauptung.\n",
+     "loesung": "Zu vergleichen sind $P_{\\overline{A}}(C)$ und $P_A(C)$. (1 P)\n\n$P_{\\overline{A}}(C)=\\frac{0{,}17-0{,}036}{1-0{,}58}=\\frac{0{,}134}{0{,}42}\\approx0{,}3190$ (1 P)\n\n$P_A(C)=\\frac{0{,}036}{0{,}58}\\approx0{,}0621$ (1 P)\n\n$0{,}3190:0{,}0621\\approx5{,}14>5$: Die Behauptung stimmt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, welcher Anteil der Personen Carsharing nutzen und ein eigenes Auto besitzen würde, wenn $A$ und $C$ bei gleichen Werten für $P(A)$ und $P(C)$ stochastisch unabhängig wären. Deuten Sie den Unterschied zum tatsächlichen Wert.\n",
+     "loesung": "$P(A)\\cdot P(C)=0{,}58\\cdot0{,}17$ (1 P)\n\n$=0{,}0986$, also 9,86 % (1 P)\n\nTatsächlich sind es nur 3,6 %. Personen mit eigenem Auto nutzen also zu einem deutlich geringeren Anteil Carsharing, als es bei Unabhängigkeit zu erwarten wäre. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb5-schulweg",
+   "kurz": "Schulweg",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "An einer Schule haben 64 % der Schülerinnen und Schüler ein Monatsticket für Bus und Bahn ($M$). Insgesamt kommen 61,6 % mit Bus oder Bahn zur Schule ($B$). 28,8 % haben kein Monatsticket und kommen auch nicht mit Bus oder Bahn.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.\n",
+     "loesung": "$$\n\\begin{array}{c|cc|c}\n & M & \\overline{M} & \\text{Summe}\\\\ \\hline\nB & 0{,}544 & 0{,}072 & 0{,}616\\\\\n\\overline{B} & 0{,}096 & 0{,}288 & 0{,}384\\\\ \\hline\n\\text{Summe} & 0{,}64 & 0{,}36 & 1\n\\end{array}\n$$\n\nRänder: $P(\\overline{M})=0{,}36$ und $P(\\overline{B})=0{,}384$ (1 P)\n\n$P(\\overline{M}\\cap B)=0{,}36-0{,}288=0{,}072$ (1 P)\n\n$P(M\\cap B)=0{,}616-0{,}072=0{,}544$ (1 P)\n\n$P(M\\cap\\overline{B})=0{,}64-0{,}544=0{,}096$ (1 P)\n\nAuch richtig: Baumdiagramm mit $P(M)=0{,}64$, $P_M(B)=0{,}85$ und $P_{\\overline{M}}(B)=0{,}2$ sowie den vier Pfadwahrscheinlichkeiten (erste Stufe, die beiden Zweige der zweiten Stufe und Pfadenden je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Unter allen, die mit Bus oder Bahn zur Schule kommen, wird eine Person zufällig ausgewählt. Berechnen Sie die Wahrscheinlichkeit, dass sie kein Monatsticket hat.\n",
+     "loesung": "Gesucht ist $P_B(\\overline{M})=\\frac{P(\\overline{M}\\cap B)}{P(B)}$. (1 P)\n\n$P(\\overline{M}\\cap B)=0{,}36-0{,}288=0{,}072$ (1 P)\n\n$P_B(\\overline{M})=\\frac{0{,}072}{0{,}616}\\approx0{,}1169$, also etwa 11,7 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 2,
+     "text": "Untersuchen Sie, ob die Ereignisse $M$ und $B$ stochastisch unabhängig sind.\n",
+     "loesung": "$P(M\\cap B)=0{,}616-(0{,}36-0{,}288)=0{,}544$ und $P(M)\\cdot P(B)=0{,}64\\cdot0{,}616\\approx0{,}394$ (1 P)\n\nDie Werte sind verschieden, $M$ und $B$ sind stochastisch abhängig. (1 P)\n\nAuch richtig: Vergleich von $P_M(B)=\\frac{0{,}544}{0{,}64}=0{,}85$ mit $P(B)=0{,}616$ (Werte und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-hb2-fahrradhelme",
    "kurz": "Fahrradhelme",
    "teil": "B",
@@ -2615,6 +3022,66 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wb2-zeltunterlage",
+   "kurz": "Zeltunterlage",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH bietet beim Kauf eines Zeltes eine passende Unterlage an. Von den verkauften Zelten sind 45 % kleine, 35 % mittlere und 20 % große Zelte. Bei kleinen Zelten wird in 22 % der Fälle eine Unterlage dazugekauft, bei mittleren in 40 % und bei großen in 65 % der Fälle.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__07"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie, bei welchem Anteil aller verkauften Zelte eine Unterlage dazugekauft wird.\n",
+     "loesung": "Ansatz: Summe der drei Pfadwahrscheinlichkeiten (1 P)\n\n$0{,}45\\cdot0{,}22+0{,}35\\cdot0{,}4+0{,}2\\cdot0{,}65=0{,}099+0{,}14+0{,}13$ (1 P)\n\n$=0{,}369$: Bei 36,9 % der Zelte wird eine Unterlage dazugekauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__07"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, zu welcher Zeltgröße die meisten Unterlagen verkauft werden und welchen Anteil sie an allen verkauften Unterlagen hat.\n",
+     "loesung": "Anteile an allen Zelten: klein mit Unterlage $0{,}45\\cdot0{,}22=0{,}099$, mittel $0{,}35\\cdot0{,}4=0{,}14$, groß $0{,}2\\cdot0{,}65=0{,}13$ (1 P)\n\nDie meisten Unterlagen werden also zu mittleren Zelten verkauft. (1 P)\n\n$\\frac{0{,}14}{0{,}099+0{,}14+0{,}13}=\\frac{0{,}14}{0{,}369}\\approx0{,}3794$: Das sind etwa 38 % aller Unterlagen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__07"
+     ],
+     "punkte": 3,
+     "text": "Bei kleinen Zelten soll künftig mehr für die Unterlage geworben werden. Bestimmen Sie, bei welchem Anteil der kleinen Zelte eine Unterlage dazugekauft werden muss, damit es insgesamt 45 % sind. Alle anderen Angaben bleiben gleich.\n",
+     "loesung": "$x$ ist der gesuchte Anteil bei den kleinen Zelten: $0{,}45x+0{,}35\\cdot0{,}4+0{,}2\\cdot0{,}65=0{,}45$ (1 P)\n\n$0{,}45x=0{,}18$ (1 P)\n\n$x=0{,}4$: Bei 40 % der kleinen Zelte müsste eine Unterlage dazugekauft werden. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb6-werbewege",
+   "kurz": "Zwei Werbewege",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH wirbt in einer Zeitschrift und in einem Podcast. Eine zufällig ausgewählte Person aus der Zielgruppe wird mit einer Wahrscheinlichkeit von 35 % durch die Zeitschrift erreicht ($Z$) und mit einer Wahrscheinlichkeit von 8,4 % durch beide Werbewege. $C$ ist das Ereignis, dass sie durch den Podcast erreicht wird. $Z$ und $C$ sind stochastisch unabhängig.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem vollständigen Baumdiagramm dar.\n",
+     "loesung": "Erste Stufe: $P(Z)=0{,}35$ und $P(\\overline{Z})=0{,}65$ (1 P)\n\n$P_Z(C)=\\frac{0{,}084}{0{,}35}=0{,}24$ (1 P)\n\nWegen der Unabhängigkeit auch $P_{\\overline{Z}}(C)=0{,}24$, die Gegenwahrscheinlichkeiten sind jeweils $0{,}76$. (1 P)\n\nPfadenden: $P(Z\\cap C)=0{,}084$, $P(Z\\cap\\overline{C})=0{,}266$, $P(\\overline{Z}\\cap C)=0{,}156$ und $P(\\overline{Z}\\cap\\overline{C})=0{,}494$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 4,
+     "text": "Ein Jahr später werden 35 % der Zielgruppe durch die Zeitschrift, 30 % durch den Podcast und 54,5 % durch mindestens einen der beiden Werbewege erreicht. Untersuchen Sie, ob $Z$ und $C$ auch dann stochastisch unabhängig sind.\n",
+     "loesung": "$P(Z\\cap C)=P(Z)+P(C)-P(Z\\cup C)$ (1 P)\n\n$=0{,}35+0{,}3-0{,}545=0{,}105$ (1 P)\n\n$P(Z)\\cdot P(C)=0{,}35\\cdot0{,}3=0{,}105$ (1 P)\n\nBeide Werte stimmen überein, $Z$ und $C$ sind weiterhin stochastisch unabhängig. (1 P)\n\nAuch richtig: Bei Unabhängigkeit wäre $P(Z\\cup C)=1-0{,}65\\cdot0{,}7=0{,}545$. Das stimmt mit der Angabe überein (Ansatz zwei Punkte, Wert und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-hb4-mensa",
    "kurz": "Mensa",
    "teil": "B",
@@ -2867,6 +3334,40 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Der Parcours soll so vereinfacht werden, dass eine Gruppe mit einer Wahrscheinlichkeit von mindestens 50 % vollständig ans Ziel kommt. Bestimmen Sie, mit welcher Wahrscheinlichkeit ein einzelnes Kind den Parcours dann mindestens schaffen muss. Geben Sie das Ergebnis in ganzen Prozent an.\n",
      "loesung": "Gesucht ist das kleinste $p$ mit $p^{10}\\geq0{,}5$. (1 P)\n\n$0{,}93^{10}\\approx0{,}484<0{,}5$ und $0{,}94^{10}\\approx0{,}539\\geq0{,}5$ (1 P)\n\nEin Kind muss den Parcours mindestens mit einer Wahrscheinlichkeit von 94 % schaffen. (1 P)\n\nAuch richtig: $p\\geq\\sqrt[10]{0{,}5}\\approx0{,}933$, aufgerundet 94 % (Ansatz, Wurzel und Ergebnis je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb7-spuerhund",
+   "kurz": "Spürhund am Flughafen",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": false,
+   "einleitung": "An einem Flughafen riechen Spürhunde an den Koffern. 0,8 % der Koffer enthalten verbotene Lebensmittel ($L$). Enthält ein Koffer verbotene Lebensmittel, bellt ein Hund ($H$) mit einer Wahrscheinlichkeit von 92 %. Enthält er keine, bellt der Hund trotzdem mit einer Wahrscheinlichkeit von 4 %.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Der Hund bellt bei einem Koffer. Berechnen Sie die Wahrscheinlichkeit, dass der Koffer tatsächlich verbotene Lebensmittel enthält.\n",
+     "loesung": "$P(L\\cap H)=0{,}008\\cdot0{,}92=0{,}00736$ (1 P)\n\n$P(H)=0{,}00736+0{,}992\\cdot0{,}04=0{,}04704$ (1 P)\n\n$P_H(L)=\\frac{0{,}00736}{0{,}04704}\\approx0{,}1565$, also etwa 15,6 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 2,
+     "text": "Der Hund erkennt 92 % der Koffer mit verbotenen Lebensmitteln. Trotzdem ist es meistens ein Fehlalarm, wenn er bellt. Erklären Sie, wie das sein kann.\n",
+     "loesung": "Fast alle Koffer enthalten keine verbotenen Lebensmittel, nämlich 99,2 %. (1 P)\n\nSchon ein kleiner Anteil davon, hier 4 %, ergibt deshalb viel mehr Fehlalarme (etwa 4 % aller Koffer) als richtige Alarme (etwa 0,7 % aller Koffer). (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__07"
+     ],
+     "punkte": 4,
+     "text": "Künftig sollen zwei Hunde nacheinander an jedem Koffer riechen. Jeder Hund bellt mit den angegebenen Wahrscheinlichkeiten, unabhängig davon, wie der andere reagiert. Ein Koffer wird geöffnet, wenn mindestens einer der beiden Hunde bellt. Untersuchen Sie, welchen Vorteil und welchen Nachteil das gegenüber einem einzelnen Hund hat.\n",
+     "loesung": "Mit verbotenen Lebensmitteln bellt mindestens ein Hund mit der Wahrscheinlichkeit $1-0{,}08^2=0{,}9936$. (1 P)\n\nOhne verbotene Lebensmittel bellt mindestens ein Hund mit der Wahrscheinlichkeit $1-0{,}96^2=0{,}0784$. (1 P)\n\nVorteil: Statt 92 % werden etwa 99,4 % der Koffer mit verbotenen Lebensmitteln entdeckt. (1 P)\n\nNachteil: Statt 4 % werden etwa 7,8 % der übrigen Koffer unnötig geöffnet, also fast doppelt so viele. (1 P)\n"
     }
    ]
   },

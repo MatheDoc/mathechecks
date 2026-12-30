@@ -1,0 +1,40 @@
+id: waldkante-wb1-spamfilter
+kurz: Spamfilter
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Von den E-Mails, die in einem Postfach eingehen, sind 30 % unerwünschte Werbung ($W$). Ein Filter verschiebt E-Mails in den Spamordner ($S$). Er verschiebt 96,5 % der Werbemails, aber irrtümlich auch 1,2 % der anderen E-Mails.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.
+    loesung: |
+      Baumdiagramm, erste Stufe: $P(W)=0{,}3$ und $P(\overline{W})=0{,}7$ (1 P)
+
+      Zweite Stufe: $P_W(S)=0{,}965$, $P_W(\overline{S})=0{,}035$, $P_{\overline{W}}(S)=0{,}012$ und $P_{\overline{W}}(\overline{S})=0{,}988$ (1 P)
+
+      Pfadenden: $P(W\cap S)=0{,}2895$, $P(W\cap\overline{S})=0{,}0105$, $P(\overline{W}\cap S)=0{,}0084$ und $P(\overline{W}\cap\overline{S})=0{,}6916$ (1 P)
+
+      Auch richtig: Vier-Felder-Tafel mit diesen vier inneren Werten und den Rändern $0{,}3$, $0{,}7$, $P(S)=0{,}2979$ und $P(\overline{S})=0{,}7021$ (Angaben, innere Felder und Ränder je ein Punkt).
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Eine E-Mail liegt im Spamordner. Berechnen Sie die Wahrscheinlichkeit, dass sie dort irrtümlich gelandet ist.
+    loesung: |
+      $P(S)=0{,}3\cdot0{,}965+0{,}7\cdot0{,}012=0{,}2979$ (1 P)
+
+      $P_S(\overline{W})=\frac{0{,}7\cdot0{,}012}{0{,}2979}$ (1 P)
+
+      $P_S(\overline{W})\approx0{,}0282$, also etwa 2,8 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Der Anbieter wirbt damit, dass der Filter mehr als 98 % aller E-Mails richtig einordnet. Prüfen Sie, ob das für dieses Postfach stimmt.
+    loesung: |
+      Richtig eingeordnet sind Werbemails im Spamordner und andere E-Mails, die nicht verschoben werden. (1 P)
+
+      $0{,}3\cdot0{,}965+0{,}7\cdot0{,}988=0{,}2895+0{,}6916=0{,}9811$ (1 P)
+
+      Das sind 98,11 %, die Werbung stimmt für dieses Postfach. (1 P)

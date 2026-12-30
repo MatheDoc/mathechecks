@@ -1,0 +1,38 @@
+id: waldkante-wb7-spuerhund
+kurz: Spürhund am Flughafen
+teil: B
+anspruch: 4
+firma: false
+einleitung: |
+  An einem Flughafen riechen Spürhunde an den Koffern. 0,8 % der Koffer enthalten verbotene Lebensmittel ($L$). Enthält ein Koffer verbotene Lebensmittel, bellt ein Hund ($H$) mit einer Wahrscheinlichkeit von 92 %. Enthält er keine, bellt der Hund trotzdem mit einer Wahrscheinlichkeit von 4 %.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Der Hund bellt bei einem Koffer. Berechnen Sie die Wahrscheinlichkeit, dass der Koffer tatsächlich verbotene Lebensmittel enthält.
+    loesung: |
+      $P(L\cap H)=0{,}008\cdot0{,}92=0{,}00736$ (1 P)
+
+      $P(H)=0{,}00736+0{,}992\cdot0{,}04=0{,}04704$ (1 P)
+
+      $P_H(L)=\frac{0{,}00736}{0{,}04704}\approx0{,}1565$, also etwa 15,6 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Der Hund erkennt 92 % der Koffer mit verbotenen Lebensmitteln. Trotzdem ist es meistens ein Fehlalarm, wenn er bellt. Erklären Sie, wie das sein kann.
+    loesung: |
+      Fast alle Koffer enthalten keine verbotenen Lebensmittel, nämlich 99,2 %. (1 P)
+
+      Schon ein kleiner Anteil davon, hier 4 %, ergibt deshalb viel mehr Fehlalarme (etwa 4 % aller Koffer) als richtige Alarme (etwa 0,7 % aller Koffer). (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
+    punkte: 4
+    text: |
+      Künftig sollen zwei Hunde nacheinander an jedem Koffer riechen. Jeder Hund bellt mit den angegebenen Wahrscheinlichkeiten, unabhängig davon, wie der andere reagiert. Ein Koffer wird geöffnet, wenn mindestens einer der beiden Hunde bellt. Untersuchen Sie, welchen Vorteil und welchen Nachteil das gegenüber einem einzelnen Hund hat.
+    loesung: |
+      Mit verbotenen Lebensmitteln bellt mindestens ein Hund mit der Wahrscheinlichkeit $1-0{,}08^2=0{,}9936$. (1 P)
+
+      Ohne verbotene Lebensmittel bellt mindestens ein Hund mit der Wahrscheinlichkeit $1-0{,}96^2=0{,}0784$. (1 P)
+
+      Vorteil: Statt 92 % werden etwa 99,4 % der Koffer mit verbotenen Lebensmitteln entdeckt. (1 P)
+
+      Nachteil: Statt 4 % werden etwa 7,8 % der übrigen Koffer unnötig geöffnet, also fast doppelt so viele. (1 P)

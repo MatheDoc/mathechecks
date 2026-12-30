@@ -230,6 +230,10 @@ def v(*nummern):
     return {f"stochastik__binomialverteilung__{n:02d}" for n in nummern}
 
 
+def w(*nummern):
+    return {f"stochastik__bedingte-wahrscheinlichkeiten__{n:02d}" for n in nummern}
+
+
 def q(*nummern):
     return {f"analysis__quadratische-funktionen__{n:02d}" for n in nummern}
 
@@ -238,7 +242,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
          "__produktlebenszyklus__": "Produktlebenszyklus", "__mehrstufige-produktionsprozesse__": "Mehrstufige Produktionsprozesse",
-         "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests"}
+         "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests",
+         "__bedingte-wahrscheinlichkeiten__": "Bedingte Wahrscheinlichkeiten"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -271,6 +276,10 @@ PILOT = {
     "28-produktionsprozesse-alles": dict(gewaehlt=m(*range(1, 7)), minuten=90),
     "29-produktionsprozesse-ohne-lagerraeumung": dict(gewaehlt=m(1, 2, 3, 4), minuten=45),
     "30-produktionsprozesse-und-produktlebenszyklus": dict(gewaehlt=m(3, 4, 5) | p(3, 5), minuten=90),
+    "31-bedingte-wahrscheinlichkeiten-alle-aufgaben": dict(gewaehlt=w(*range(1, 8))),
+    "32-bedingte-wahrscheinlichkeiten-alles": dict(gewaehlt=w(*range(1, 8)), minuten=90),
+    "33-bedingte-wahrscheinlichkeiten-ohne-sachtexte": dict(gewaehlt=w(1, 2, 3, 4, 5), minuten=45),
+    "34-bedingte-wahrscheinlichkeiten-und-binomialverteilung": dict(gewaehlt=w(5, 6) | v(3, 7), minuten=90),
 }
 
 
