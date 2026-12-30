@@ -104,19 +104,29 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Bedingungen für die Binomialverteilung",
-                "frage": "Woran erkennst du, dass du mit der Binomialverteilung rechnen darfst?",
-                "response": "$n$ fest, zwei Ausgänge, $p$ in jedem Versuch gleich"
+                "cue": "mindestens $k$ Treffer",
+                "frage": "Wie berechnest du die Wahrscheinlichkeit für mindestens $k$ Treffer?",
+                "response": "$P(X\\geq k)=1-P(X\\leq k-1)$"
             },
             {
-                "cue": "\\(n\\)",
-                "frage": "Wofür steht $n$ bei einer Binomialverteilung?",
-                "response": "Anzahl der Versuche"
+                "cue": "weniger als $k$, mehr als $k$ Treffer",
+                "frage": "Wie schreibst du $P(X<k)$ und $P(X>k)$ mit $\\leq$?",
+                "response": "$P(X<k)=P(X\\leq k-1)$, $P(X>k)=1-P(X\\leq k)$"
             },
             {
-                "cue": "\\(p\\)",
-                "frage": "Wofür steht $p$ bei einer Binomialverteilung?",
-                "response": "Trefferwahrscheinlichkeit pro Versuch"
+                "cue": "von $a$ bis $b$ Treffer",
+                "frage": "Wie berechnest du $P(a\\leq X\\leq b)$ bei einer Binomialverteilung?",
+                "response": "$P(X\\leq b)-P(X\\leq a-1)$, mit dem Taschenrechner $\\operatorname{Bcd}(a;b;n;p)$"
+            },
+            {
+                "cue": "höchstens $a$ oder mindestens $b$ Treffer",
+                "frage": "Wie berechnest du die Wahrscheinlichkeit für höchstens $a$ oder mindestens $b$ Treffer ($a<b$)?",
+                "response": "beide addieren: $P(X\\leq a)+P(X\\geq b)$"
+            },
+            {
+                "cue": "Nieten statt Treffer gezählt",
+                "frage": "Mit welcher Wahrscheinlichkeit rechnest du, wenn nach der Anzahl der Nieten gefragt ist?",
+                "response": "$1-p$ statt $p$"
             },
             {
                 "cue": "Intervallgrenzen runden",

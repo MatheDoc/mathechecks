@@ -242,7 +242,7 @@ class MarketEquilibriumAbschoepfungKRGenerator(TaskGenerator):
                         f"{szenarien[index].teilmarkt} "
                         "Durch diesen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. "
                         "Auf dem übrigen Markt gilt weiterhin der Gleichgewichtspreis $ p_G $. "
-                        "Bestimme (auf 2 NKS gerundet)"
+                        "Bestimme"
                     ),
                     fragen=[
                         "den abgeschöpften Teil der Konsumentenrente, wenn auf dem Teilmarkt "

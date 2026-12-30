@@ -238,41 +238,41 @@ c) Nur die ersten beiden Stellen sind festgelegt, die übrigen drei Würfe spiel
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="15" data-raum="2,2,3,3,2,2,2" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="15" markdown="1">
-$X$ zählt die Pakete mit Gutschein ($n=46$, $p=0{,}38$), $Y$ die Pakete ohne Gutschein ($n=46$, $p=0{,}62$). Rechnest du mit gerundeten kumulierten Wahrscheinlichkeiten, kann die letzte Stelle um 1 abweichen.
+<div data-ab-training="10" data-raum="2,2,2,3,2,3,2" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="10" markdown="1">
+$X$ zählt die Samen, die in der ersten Woche keimen ($n=41$, $p=0{,}62$), $Y$ die übrigen ($n=41$, $p=0{,}38$). Rechnest du mit gerundeten kumulierten Wahrscheinlichkeiten, kann die letzte Stelle um 1 abweichen.
 
 a)
 
 $$
 \begin{aligned}
-P(16<X\leq 21)&=P(X\leq 21)-P(X\leq 16)=\operatorname{Bcd}(17;21;46;0{,}38)\\
-&\approx 0{,}5007
+P(17<X\leq 28)&=P(X\leq 28)-P(X\leq 17)=\operatorname{Bcd}(18;28;41;0{,}62)\\
+&\approx 0{,}8330
 \end{aligned}
 $$
 
-b) $P(X=14)=\operatorname{Bcd}(14;14;46;0{,}38)\approx 0{,}0714$
+b) $P(Y<14)=P(Y\leq 13)=\operatorname{Bcd}(0;13;41;0{,}38)\approx 0{,}2542$
 
-c) Zwei getrennte Bereiche, die addiert werden:
+c) $P(X\geq 21)=1-P(X\leq 20)=\operatorname{Bcd}(21;41;41;0{,}62)\approx 0{,}9417$
+
+d) Zwei getrennte Bereiche, die addiert werden:
 
 $$
 \begin{aligned}
-&\operatorname{Bcd}(0;9;46;0{,}38)+\operatorname{Bcd}(25;46;46;0{,}38)\\
-&\approx 0{,}0059+0{,}0177=0{,}0236
+&\operatorname{Bcd}(0;9;41;0{,}38)+\operatorname{Bcd}(20;41;41;0{,}38)\\
+&\approx 0{,}0222+0{,}1046\approx 0{,}1269
 \end{aligned}
 $$
 
-d) $0{,}52\cdot 46=23{,}92$, die kleinste passende Anzahl ist 24:
+e) Die Stellen sind festgelegt, die übrigen Samen spielen keine Rolle: $0{,}62^5\approx 0{,}0916$
+
+f) $0{,}73\cdot 41=29{,}93$, die größte passende Anzahl ist 29:
 
 $$
-P(Y\geq 24)=1-P(Y\leq 23)=\operatorname{Bcd}(24;46;46;0{,}62)\approx 0{,}9349
+P(X\leq 29)=\operatorname{Bcd}(0;29;41;0{,}62)\approx 0{,}9074
 $$
 
-e) $P(X<20)=P(X\leq 19)=\operatorname{Bcd}(0;19;46;0{,}38)\approx 0{,}7326$
-
-f) $P(Y\geq 23)=1-P(Y\leq 22)=\operatorname{Bcd}(23;46;46;0{,}62)\approx 0{,}9648$
-
-g) Die Stellen sind festgelegt, die übrigen Pakete spielen keine Rolle: $0{,}38^5\approx 0{,}0079$
+g) $P(Y=18)=\operatorname{Bcd}(18;18;41;0{,}38)\approx 0{,}0926$
 
 </div>
 </div>

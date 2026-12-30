@@ -417,7 +417,8 @@ const CalculatorUtils = (() => {
     }
 
     function convertBinomSyntaxForMathJS(value) {
-        let expr = value;
+        // Bcd(a;b;n;p) ist die Schreibweise in Skript und Beispielen
+        let expr = String(value).replace(/\bbcd\s*\(/gi, 'binom(');
         let idx = expr.indexOf('binom(');
         while (idx !== -1) {
             const argsParen = extractParenthesized(expr, idx + 5);

@@ -10,19 +10,19 @@ import {
 } from "../state/check-state-store.js?v=20261221-blatt";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261221-blatt";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261228-achsen";
-import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261227-umbau";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261230-prozent";
+import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261230-prozent";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
 import { initCheckStage } from "./ui/check-stage.js?v=20261229-zeile";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261229-zwei";
+import { registerKiPrompt, selectTool } from "./ui/tool-panel.js?v=20261229-zwei";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261227-umbau";
 import { vennKontext } from "../visuals/venn.js?v=20261228-achsen";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261227-umbau";
 import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261229-leiste";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261230-prozent";
 
 const TR_BEISPIEL_CACHE = new Map();
 
@@ -1100,6 +1100,7 @@ function createTaskCardNode(
       enableSolutionToggle: true,
       statePersistenceKey: taskUiStateKey,
       readPersistedState,
+      onTipps: check?.Tipps?.length ? () => selectTool("tipps") : null,
     },
   });
   body.appendChild(runtimeTaskNode);
@@ -1185,11 +1186,13 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     const lauf = Number.isFinite(Number(rates.runRate)) && rates.runRate !== null
       ? Number(rates.runRate)
       : lokalerScore(task.questionFields);
+    const spaeterRichtig = (task.questionFields || []).flat().some((feld) => feld?.correct && !feld?.revealed && Number(feld.attempts) > 1);
     zeigeModulAbschluss(cardNode, {
       modul: "training",
       check,
       ergebnis: {
         lauf,
+        text: spaeterRichtig ? "Felder, die erst im zweiten Versuch stimmten, zählen halb." : "",
         vorher: rates.previousRate ?? null,
         nachher: rates.newRate ?? null,
         ungewertet: Boolean(rates.quoteUnchanged || task.solutionsRevealedGlobally),

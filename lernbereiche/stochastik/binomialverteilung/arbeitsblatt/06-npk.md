@@ -169,18 +169,19 @@ Das kleinste $k$ ist also $k=17$. Sie kann mit höchstens 17 Fehlwürfen rechnen
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="11" data-raum="4" data-titel="Aufgabe 4">
-<div class="ab-training-loesung" data-aufgabe="11" markdown="1">
-$X$ zählt die Werkzeuge mit Akku ($n=283$, $p=0{,}29$). Gesucht ist das größte $k$ mit $P(X\geq k)\geq 0{,}8$. Startwert: $283\cdot 0{,}29\approx 82$. Mit größerem $k$ wird die Wahrscheinlichkeit kleiner.
+<div data-ab-training="8" data-raum="4" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="8" markdown="1">
+$X$ zählt die pünktlichen Züge ($n=138$, $p=0{,}71$). Gesucht ist das größte $k$ mit $P(X\geq k)\geq 0{,}68$. Startwert: $138\cdot 0{,}71\approx 98$. Mit größerem $k$ wird die Wahrscheinlichkeit kleiner.
 
 $$
 \begin{aligned}
-\text{für }k=76 \text{ gilt: } P(X\geq 76)&\approx 0{,}8046\geq 0{,}8\\
-\text{für }k=77 \text{ gilt: } P(X\geq 77)&\approx 0{,}7659<0{,}8
+\text{für }k=96 \text{ gilt: } P(X\geq 96)&\approx 0{,}6827\geq 0{,}68\\
+\text{für }k=97 \text{ gilt: } P(X\geq 97)&\approx 0{,}6139<0{,}68
 \end{aligned}
 $$
 
-Der größte Schwellenwert ist $k=76$.
+Der größte passende Wert ist $k=96$.
+
 </div>
 </div>
 </section>
@@ -188,18 +189,19 @@ Der größte Schwellenwert ist $k=76$.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="4" data-raum="4" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="4" markdown="1">
-$X$ zählt die erfolgreichen Bewerber ($n=279$). Gesucht ist das kleinste $p$ mit $P(X\leq 55)\leq 0{,}33$. Startwert: $\frac{55}{279}\approx 0{,}20$. Mit größerem $p$ wird die Wahrscheinlichkeit kleiner.
+<div data-ab-training="19" data-raum="4" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="19" markdown="1">
+$X$ zählt die beim ersten Versuch zugestellten Pakete ($n=295$). Gesucht ist das kleinste $p$ mit $P(X\leq 193)\leq 0{,}44$. Startwert: $\frac{193}{295}\approx 0{,}65$. Mit größerem $p$ wird die Wahrscheinlichkeit kleiner.
 
 $$
 \begin{aligned}
-\text{für }p=0{,}20 \text{ gilt: } P(X\leq 55)&\approx 0{,}4881>0{,}33\\
-\text{für }p=0{,}21 \text{ gilt: } P(X\leq 55)&\approx 0{,}3290\leq 0{,}33
+\text{für }p=0{,}65 \text{ gilt: } P(X\leq 193)&\approx 0{,}5823>0{,}44\\
+\text{für }p=0{,}66 \text{ gilt: } P(X\leq 193)&\approx 0{,}4389\leq 0{,}44
 \end{aligned}
 $$
 
-Der kleinste Wert ist $p=0{,}21$.
+Der kleinste passende Wert ist $p=0{,}66$.
+
 </div>
 </div>
 </section>
@@ -207,18 +209,19 @@ Der kleinste Wert ist $p=0{,}21$.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-training="12" data-raum="4" data-titel="Aufgabe 6">
-<div class="ab-training-loesung" data-aufgabe="12" markdown="1">
-$X$ zählt die Computer ohne ausreichenden Virenschutz ($p=0{,}45$). Gesucht ist das größte $n$ mit $P(X\geq 95)\leq 0{,}4$. Startwert: $\frac{95}{0{,}45}\approx 211$. Mit größerem $n$ wird die Wahrscheinlichkeit größer.
+<div data-ab-training="3" data-raum="4" data-titel="Aufgabe 6">
+<div class="ab-training-loesung" data-aufgabe="3" markdown="1">
+$X$ zählt die Gäste, die das vegetarische Gericht wählen ($p=0{,}27$). Gesucht ist das größte $n$ mit $P(X\geq 40)\leq 0{,}55$. Startwert: $\frac{40}{0{,}27}\approx 148$. Mit größerem $n$ wird die Wahrscheinlichkeit größer.
 
 $$
 \begin{aligned}
-\text{für }n=206 \text{ gilt: } P(X\geq 95)&\approx 0{,}3997\leq 0{,}4\\
-\text{für }n=207 \text{ gilt: } P(X\geq 95)&\approx 0{,}4243>0{,}4
+\text{für }n=149 \text{ gilt: } P(X\geq 40)&\approx 0{,}5480\leq 0{,}55\\
+\text{für }n=150 \text{ gilt: } P(X\geq 40)&\approx 0{,}5675>0{,}55
 \end{aligned}
 $$
 
-Es dürfen höchstens 206 Computer untersucht werden.
+Es dürfen höchstens 149 Gäste sein.
+
 </div>
 </div>
 </section>
@@ -242,7 +245,7 @@ b) Bestimme durch Umformen, wie viele Packungen man mindestens kaufen muss, um m
 
 <div class="ab-raum" style="--zeilen:5"></div>
 
-c) Der Hersteller möchte werben: „Wer 20 Packungen kauft, erhält mit einer Wahrscheinlichkeit von mindestens 95 % mindestens eine Figur.“ Bestimme durch Umformen, wie groß die Wahrscheinlichkeit $p$ für eine Figur in einer Packung dafür mindestens sein muss (auf 2 NKS).
+c) Der Hersteller möchte werben: „Wer 20 Packungen kauft, erhält mit einer Wahrscheinlichkeit von mindestens 95 % mindestens eine Figur.“ Bestimme durch Umformen, wie groß die Wahrscheinlichkeit $p$ für eine Figur in einer Packung dafür mindestens sein muss.
 
 <div class="ab-raum" style="--zeilen:6"></div>
 
@@ -267,7 +270,7 @@ p&\geq 0{,}1391
 \end{aligned}
 $$
 
-Auf 2 NKS ist $p=0{,}14$ der kleinste passende Wert, denn $0{,}13$ wäre zu klein.
+Die Wahrscheinlichkeit für eine Figur muss mindestens etwa 13,91 % betragen.
 </div>
 </section>
 

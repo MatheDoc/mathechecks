@@ -11,13 +11,14 @@ from aufgaben.generators.stochastik.binomialverteilung.shared import (
     prob_less_than,
     violates_probability_rounding_policy,
 )
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS, count_clause, count_sentence, join_sentences
-
-
-def _sample_parameters(rng: random.Random) -> tuple[int, float]:
-    n = rng.randint(10, 18)
-    p = rng.choice([x / 100 for x in range(22, 79)])
-    return n, p
+from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
+    SCENARIOS,
+    count_sentence,
+    intro_without_p,
+    join_sentences,
+    random_variable_sentence,
+    sample_p,
+)
 
 
 def _pmf_values(n: int, p: float) -> list[float]:
@@ -52,7 +53,8 @@ class BinomialHistogrammeEinzelnGenerator(TaskGenerator):
             scenario = SCENARIOS[index % len(SCENARIOS)]
 
             for _ in range(220):
-                n, p = _sample_parameters(rng)
+                n = rng.randint(10, 18)
+                p = sample_p(rng, scenario)
 
                 center = int(round(n * p))
                 exact_k = min(n - 1, max(1, center + rng.randint(-2, 2)))
@@ -88,17 +90,11 @@ class BinomialHistogrammeEinzelnGenerator(TaskGenerator):
             else:
                 raise ValueError("Konnte keine plausiblen Histogramm-Aufgabe (einzeln) erzeugen.")
 
-            p_percent = int(round(100 * p))
-            intro_base_variants = [
-                f"{scenario.intro_prefix} Es werden {n} {scenario.sample_object_plural} betrachtet.",
-                f"{scenario.intro_prefix} {n} {scenario.sample_object_plural} werden zufällig ausgewählt.",
-                f"{scenario.intro_prefix} In einer Stichprobe befinden sich {n} {scenario.sample_object_plural}.",
-            ]
             intro = join_sentences(
-                rng.choice(intro_base_variants),
-                "Das Histogramm zeigt die Verteilung der Zufallsgröße $X$.",
-                f"Dabei gibt $X$ an, {count_clause(scenario)}.",
-                "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+                intro_without_p(scenario, n),
+                random_variable_sentence(scenario, binomial=False),
+                "Das Histogramm zeigt ihre Verteilung.",
+                "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
             )
 
             questions = [

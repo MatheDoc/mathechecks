@@ -141,7 +141,7 @@ class MethodenVierfelderFolgernGenerator(TaskGenerator):
             slots = vft_slots(case)
             intro = (
                 ab_intro(scenario)
-                + "Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet"
+                + "Bestimme anhand der Vier-Felder-Tafel"
             )
 
             fragen = [_frage_text(k, scenario, rng) for k in chosen_keys]

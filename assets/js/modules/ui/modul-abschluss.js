@@ -109,7 +109,10 @@ export async function empfehlungFuer(modul, check, { lauf = null, aufgedeckt = f
       const alternative = naechster
         ? { label: `Weiter mit Check ${naechster.Nummer}`, href: modulUrl(naechster, (await einstieg(naechster)).modul) }
         : null;
-      return { text: "Rechne noch eine Aufgabe, solange der Lösungsweg frisch ist.", label: "Noch eine Aufgabe", wiederholen: true, alternative };
+      const text = wert !== null && wert < MITTEL
+        ? "Sieh dir zuerst das Beispiel an und rechne dann noch eine Aufgabe."
+        : "Rechne gleich noch eine Aufgabe, solange du im Thema bist.";
+      return { text, label: "Noch eine Aufgabe", wiederholen: true, alternative };
     }
     case "test": {
       if (wert !== null && wert >= GUT) {
@@ -232,7 +235,8 @@ export function zeigeModulAbschluss(card, { modul, check, ergebnis = {}, onWiede
   const ansicht = el("div", "modul-abschluss");
   const koerper = el("div", "check-card__body modul-abschluss__koerper");
   const spalte = el("div", "lern-spalte");
-  const titel = el("h2", "modul-abschluss__titel", `${MODULE[modul]?.name || "Modul"} abgeschlossen`);
+  // Im Training endet eine Aufgabe von vielen, nicht das Modul
+  const titel = el("h2", "modul-abschluss__titel", `${modul === "training" ? "Aufgabe" : MODULE[modul]?.name || "Modul"} abgeschlossen`);
   titel.tabIndex = -1;
   const kopf = el("div", "modul-abschluss__kopf");
   kopf.innerHTML = '<svg class="logo" aria-hidden="true" focusable="false"><use href="#mc-logo"/></svg>'; // Zeichnung: _includes/leiste.html

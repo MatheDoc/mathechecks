@@ -1033,7 +1033,7 @@ class ProduktlebenszyklusKennzahlenRechnerischGesamtGenerator(TaskGenerator):
                         f"{sz.produkt_gen} in {k.rate} "
                         f"($t$ in {k.zeit_pl} seit der Markteinführung). Gegeben sind:"
                         f"{_align_equations([_u_latex(case, f), _du_latex(case, 1, f), _du_latex(case, 2, f)])}"
-                        "Bestimme (auf 2 NKS gerundet)"
+                        "Bestimme"
                     ),
                     fragen=[q for q, _ in items],
                     antworten=[a_ for _, a_ in items],
@@ -1286,7 +1286,7 @@ class ProduktlebenszyklusIntegraleGemischtGenerator(TaskGenerator):
                         f"{sz.satz} Die Funktion"
                         f"{_display_equation(_u_latex(case, f))}"
                         f"beschreibt den {k.adj}en {k.groesse} {sz.produkt_gen} in {k.rate} ($t$ in {k.zeit_pl} "
-                        f"seit der Markteinführung).{lifecycle_text} Bestimme (auf 2 NKS gerundet)"
+                        f"seit der Markteinführung).{lifecycle_text} Bestimme"
                     ),
                     fragen=[q for q, _ in items],
                     antworten=[a_ for _, a_ in items],

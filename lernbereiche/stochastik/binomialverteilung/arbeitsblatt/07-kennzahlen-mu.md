@@ -66,7 +66,7 @@ $$
 1. **Angaben zuordnen:** Was ist ein Versuch, was ein Treffer? Formulierungen wie „im Mittel“, „im Durchschnitt“ und „zu erwarten“ gehören zu $\mu$.
 2. **Fehlende Größe berechnen:** $\mu=n\cdot p$, umgestellt $p=\frac{\mu}{n}$ oder $n=\frac{\mu}{p}$. Setze $p$ als Dezimalzahl ein.
 3. **Standardabweichung berechnen:** erst das Produkt $n\cdot p\cdot (1-p)$, dann die Wurzel.
-4. **Runden:** $\mu$ nicht auf eine ganze Zahl runden, $\sigma$ auf zwei Nachkommastellen (2 NKS).
+4. **Runden:** $\mu$ nicht auf eine ganze Zahl runden, $\sigma$ auf zwei Nachkommastellen.
 </section>
 
 <div class="ab-beispiel" markdown="1">
@@ -210,13 +210,13 @@ b) Bei Lea, denn $2{,}19>1{,}34$. Ihr Histogramm ist breiter: Mehr verschiedene 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="10" data-raum="3,3" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="10" markdown="1">
-$X$ zählt die zu trockenen Pflanzen ($n=196$, $\mu=54{,}88$).
+<div data-ab-training="13" data-raum="3,3" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="13" markdown="1">
+$X$ zählt die Fahrgäste mit Monatsticket ($n=184$, $\mu=82{,}8$).
 
-a) $54{,}88=196\cdot p$, also $p=\frac{54{,}88}{196}=0{,}28$. Die Wahrscheinlichkeit beträgt 28 %.
+a) $82{,}8=184\cdot p$, also $p=\frac{82{,}8}{184}=0{,}45$. Die Wahrscheinlichkeit beträgt 45 %.
 
-b) $\sigma=\sqrt{196\cdot 0{,}28\cdot 0{,}72}=\sqrt{39{,}5136}\approx 6{,}29$
+b) $\sigma=\sqrt{184\cdot 0{,}45\cdot 0{,}55}=\sqrt{45{,}54}\approx 6{,}75$
 
 </div>
 </div>
@@ -225,13 +225,13 @@ b) $\sigma=\sqrt{196\cdot 0{,}28\cdot 0{,}72}=\sqrt{39{,}5136}\approx 6{,}29$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-training="5" data-raum="3,3" data-titel="Aufgabe 6">
-<div class="ab-training-loesung" data-aufgabe="5" markdown="1">
-$X$ zählt die nicht bestandenen Prüfungen ($p=0{,}29$, $\mu=59{,}74$).
+<div data-ab-training="8" data-raum="3,3" data-titel="Aufgabe 6">
+<div class="ab-training-loesung" data-aufgabe="8" markdown="1">
+$X$ zählt die pünktlichen Züge ($p=0{,}72$, $\mu=136{,}08$).
 
-a) $59{,}74=n\cdot 0{,}29$, also $n=\frac{59{,}74}{0{,}29}=206$. Es werden 206 Prüfungen betrachtet.
+a) $136{,}08=n\cdot 0{,}72$, also $n=\frac{136{,}08}{0{,}72}=189$. Es sind 189 Züge.
 
-b) $\sigma=\sqrt{206\cdot 0{,}29\cdot 0{,}71}=\sqrt{42{,}4154}\approx 6{,}51$
+b) $\sigma=\sqrt{189\cdot 0{,}72\cdot 0{,}28}=\sqrt{38{,}1024}\approx 6{,}17$
 
 </div>
 </div>

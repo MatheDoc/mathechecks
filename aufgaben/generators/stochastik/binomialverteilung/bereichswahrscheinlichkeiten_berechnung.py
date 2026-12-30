@@ -1,3 +1,4 @@
+import math
 import random
 
 from aufgaben.core.models import Task
@@ -17,19 +18,10 @@ from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
     SCENARIOS,
     count_sentence,
     edge_sentence,
+    intro_with_p,
     join_sentences,
-    sample_probability_intro_variants,
+    sample_p,
 )
-
-def _round_rate_to_percent(p: float) -> int:
-    return int(round(p * 100))
-
-
-def _sample_parameters(rng: random.Random) -> tuple[int, float]:
-    n = rng.randint(22, 95)
-    p = rng.choice([x / 100 for x in range(18, 83)])
-    return n, p
-
 
 def _bounded_int(rng: random.Random, lower: int, upper: int) -> int:
     if upper <= lower:
@@ -51,9 +43,9 @@ class BinomialBereichswahrscheinlichkeitenBerechnungGenerator(TaskGenerator):
                 question_successes[rng.randrange(7)] = not question_successes[0]
 
             for _ in range(200):
-                n, p = _sample_parameters(rng)
+                n = rng.randint(22, 95)
+                p = sample_p(rng, scenario)
                 q = 1.0 - p
-                p_pct = _round_rate_to_percent(p)
 
                 rates = [p if is_success else q for is_success in question_successes]
                 exact_k = _bounded_int(rng, int(n * rates[0] * 0.75), int(n * rates[0] * 1.25))
@@ -66,10 +58,12 @@ class BinomialBereichswahrscheinlichkeitenBerechnungGenerator(TaskGenerator):
                     max(lower_open + 2, int(n * rates[3] * 1.05)),
                     int(n * rates[3] * 1.35),
                 )
-                upper_closed = min(upper_closed, n)
+                upper_closed = min(upper_closed, n - 1)
 
                 percent_direction_at_most = rng.choice([True, False])
-                percent_value = _bounded_int(rng, 35, 72)
+                # Anteil in der Nähe des erwarteten, damit die Frage nicht ohne Rechnung klar ist
+                percent_center = int(round(rates[4] * 100))
+                percent_value = _bounded_int(rng, percent_center - 12, percent_center + 12)
 
                 if percent_direction_at_most:
                     percent_question = count_sentence(
@@ -97,8 +91,18 @@ class BinomialBereichswahrscheinlichkeitenBerechnungGenerator(TaskGenerator):
                 edge_word = "ersten" if edge_is_first else "letzten"
 
                 exact_probability = prob_exactly(n=n, p=rates[0], k=exact_k)
+                # Kein Ereignis doppelt abfragen, auch nicht über das Gegenteil („höchstens 39%“ = „weniger als 36“)
                 at_least_probability = prob_at_least(n=n, p=rates[1], k=at_least_k)
+                if math.isclose(at_least_probability, percent_probability, rel_tol=1e-9):
+                    at_least_k -= 1
+                    at_least_probability = prob_at_least(n=n, p=rates[1], k=at_least_k)
                 less_than_probability = prob_less_than(n=n, p=rates[2], k=less_than_k)
+                while any(
+                    math.isclose(less_than_probability, other, rel_tol=1e-9)
+                    for other in (at_least_probability, percent_probability)
+                ):
+                    less_than_k -= 1
+                    less_than_probability = prob_less_than(n=n, p=rates[2], k=less_than_k)
                 interval_probability = prob_between_open_closed(
                     n=n,
                     p=rates[3],
@@ -128,14 +132,8 @@ class BinomialBereichswahrscheinlichkeitenBerechnungGenerator(TaskGenerator):
                 raise ValueError("Konnte keine plausiblen Wahrscheinlichkeiten erzeugen (0/1-Rundungsregel).")
 
             intro = join_sentences(
-                rng.choice(
-                    sample_probability_intro_variants(
-                        scenario=scenario,
-                        n=n,
-                        p_text=f"{p_pct}%",
-                    )
-                ),
-                "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+                intro_with_p(scenario, p, n),
+                "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
             )
 
             questions = [

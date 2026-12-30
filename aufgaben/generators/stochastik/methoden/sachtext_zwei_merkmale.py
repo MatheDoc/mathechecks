@@ -277,7 +277,6 @@ class SachtextZweiMerkmaleGenerator(TaskGenerator):
             ab_intro(scenario)
             + " ".join(satz(k) for k in gegeben)
             + " Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf."
-            " Runde Ergebnisse auf 4 NKS."
         )
 
         def bestimme(k: str) -> str:

@@ -38,4 +38,6 @@ Bei Bekanntwerden von Rechtsverletzungen werden derartige Links umgehend entfern
 
 Die auf dieser Website veröffentlichten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Jede Verwertung außerhalb der Grenzen des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung des jeweiligen Rechteinhabers.
 
+Lehrkräfte dürfen die Arbeitsblätter für ihren eigenen Unterricht ausdrucken und kopieren.
+
 Sollten Sie dennoch auf eine Urheberrechtsverletzung aufmerksam werden, wird um einen entsprechenden Hinweis gebeten. Entsprechende Inhalte werden bei Bekanntwerden umgehend entfernt.

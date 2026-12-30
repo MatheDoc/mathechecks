@@ -82,7 +82,7 @@ $$
 2. **Gleichung wählen:** diejenige für $\sigma^2$, in der nur noch eine Größe unbekannt ist.
 3. **Einsetzen und auflösen:** nach $n$ oder nach $p$.
 4. **Letzte Größe berechnen:** mit $\mu=n\cdot p$.
-5. **Runden:** $\sigma^2$ auf vier Nachkommastellen (4 NKS). $n$ ist eine ganze Zahl; weil $\sigma$ meist gerundet angegeben ist, ergibt die Rechnung sie oft nur ungefähr.
+5. **Runden:** $\sigma^2$ auf vier Nachkommastellen. $n$ ist eine ganze Zahl; weil $\sigma$ meist gerundet angegeben ist, ergibt die Rechnung sie oft nur ungefähr.
 </section>
 
 <div class="ab-beispiel" markdown="1">
@@ -229,20 +229,20 @@ Mia wirft 48-mal, auch bei ihr sind im Mittel 12 Treffer zu erwarten.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="6" data-raum="5,2" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="6" markdown="1">
-$X$ zählt die gefälschten Turnschuhe ($p=0{,}22$, $\sigma=4{,}6314$). Zuerst wird $n$ berechnet, damit dann $\mu$:
+<div data-ab-training="10" data-raum="5,2" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="10" markdown="1">
+$X$ zählt die Samen, die in der ersten Woche keimen ($p=0{,}7$, $\sigma=5{,}7966$). Zuerst wird $n$ berechnet, damit dann $\mu$:
 
 $$
 \begin{aligned}
-4{,}6314^2 &= n\cdot 0{,}22\cdot 0{,}78\\
-21{,}4499 &\approx n\cdot 0{,}1716 \quad |:0{,}1716\\
-n &\approx 125\\
-\mu &= 125\cdot 0{,}22=27{,}5
+5{,}7966^2 &= n\cdot 0{,}7\cdot 0{,}3\\
+33{,}6006 &\approx n\cdot 0{,}21 \quad |:0{,}21\\
+n &\approx 160\\
+\mu &= 160\cdot 0{,}7=112
 \end{aligned}
 $$
 
-Es werden 125 Turnschuhe betrachtet, im Mittel sind 27,5 gefälschte zu erwarten. Auch der direkte Weg ist möglich: Aus $\sigma^2=\mu\cdot (1-p)$ folgt $\mu\approx \frac{21{,}4499}{0{,}78}\approx 27{,}5$.
+Es sind 160 Samen, im Durchschnitt keimen 112 davon in der ersten Woche. Bei b) ist auch der direkte Weg möglich: Aus $\sigma^2=\mu\cdot (1-p)$ folgt $\mu\approx \frac{33{,}6006}{0{,}3}\approx 112$.
 
 </div>
 </div>
@@ -251,21 +251,21 @@ Es werden 125 Turnschuhe betrachtet, im Mittel sind 27,5 gefälschte zu erwarten
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-training="13" data-raum="5,2" data-titel="Aufgabe 6">
-<div class="ab-training-loesung" data-aufgabe="13" markdown="1">
-$X$ zählt die Krüge mit Kratzer ($\mu=70{,}5$, $\sigma=7{,}025$). Zuerst wird $p$ berechnet, damit dann $n$:
+<div data-ab-training="17" data-raum="5,2" data-titel="Aufgabe 6">
+<div class="ab-training-loesung" data-aufgabe="17" markdown="1">
+$X$ zählt die Drehungen mit Gewinn ($\mu=58{,}75$, $\sigma=6{,}638$). Zuerst wird $p$ berechnet, damit dann $n$:
 
 $$
 \begin{aligned}
-7{,}025^2 &= 70{,}5\cdot (1-p)\\
-49{,}3506 &\approx 70{,}5\cdot (1-p) \quad |:70{,}5\\
-0{,}7 &\approx 1-p\\
-p &\approx 0{,}3\\
-n &\approx \frac{70{,}5}{0{,}3}=235
+6{,}638^2 &= 58{,}75\cdot (1-p)\\
+44{,}0630 &\approx 58{,}75\cdot (1-p) \quad |:58{,}75\\
+0{,}75 &\approx 1-p\\
+p &\approx 0{,}25\\
+n &\approx \frac{58{,}75}{0{,}25}=235
 \end{aligned}
 $$
 
-Ein Krug hat mit einer Wahrscheinlichkeit von etwa 30 % Kratzer. Es werden 235 Krüge betrachtet.
+Eine Drehung bringt mit einer Wahrscheinlichkeit von etwa 25 % einen Gewinn. Das Rad wird 235-mal gedreht.
 
 </div>
 </div>

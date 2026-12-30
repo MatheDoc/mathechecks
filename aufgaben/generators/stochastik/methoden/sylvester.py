@@ -80,7 +80,7 @@ class SylvesterGenerator(TaskGenerator):
             einleitung = (
                 ab_intro(scenario)
                 + f"Es ist bekannt, dass {g0}, dass {g1} und dass {g2}. "
-                "Berechne (auf 4 NKS gerundet)"
+                "Berechne"
             )
 
             fragen = [

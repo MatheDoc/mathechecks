@@ -1,262 +1,262 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Es werden 85 Halbleiter betrachtet. $X$ zählt die defekten Halbleiter und ist binomialverteilt. Die Wahrscheinlichkeit für einen defekten Halbleiter beträgt 56 %.",
+    "einleitung": "An einem Eisstand nehmen erfahrungsgemäß 52 % der Gäste Streusel. An einem Nachmittag kommen 85 Gäste. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Gäste Streusel nehmen.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 5 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 16 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 5 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 16 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2747:0,0001}",
-      "{1:NUMERICAL:=0,0799:0,0001}",
-      "{1:NUMERICAL:=0,6731:0,0001}"
+      "{1:NUMERICAL:=0,2785:0,0001}",
+      "{1:NUMERICAL:=0,1289:0,0001}",
+      "{1:NUMERICAL:=0,6709:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. $X$ zählt die Passagiere ohne gültigen Fahrschein und ist binomialverteilt mit $n = 70$ und $p = 0{,}7$.",
+    "einleitung": "Eine Basketballerin verwandelt 63 % ihrer Freiwürfe. Im Training wirft sie 59-mal. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Freiwürfe in den Korb gehen.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 5 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 17 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 5 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 17 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2400:0,0001}",
-      "{1:NUMERICAL:=0,9743:0,0001}",
-      "{1:NUMERICAL:=0,8495:0,0001}"
+      "{1:NUMERICAL:=0,1781:0,0001}",
+      "{1:NUMERICAL:=0,9211:0,0001}",
+      "{1:NUMERICAL:=0,8622:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Es werden 104 Bestellungen betrachtet. $X$ zählt die Bestellungen mit Streuseln und ist binomialverteilt. Die Wahrscheinlichkeit für eine Bestellung mit Streuseln beträgt 43 %.",
+    "einleitung": "Bei der theoretischen Führerscheinprüfung fallen 45 % der Prüflinge durch. In einem Monat treten 104 Prüflinge an. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Prüflinge die Prüfung nicht bestehen.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 22 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 3 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 22 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4472:0,0001}",
-      "{1:NUMERICAL:=0,9527:0,0001}",
-      "{1:NUMERICAL:=0,0029:0,0001}"
+      "{1:NUMERICAL:=0,4450:0,0001}",
+      "{1:NUMERICAL:=0,9619:0,0001}",
+      "{1:NUMERICAL:=0,0021:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. $X$ zählt die Treffer und ist binomialverteilt mit $n = 69$ und $p = 0{,}55$.",
+    "einleitung": "In einer Kantine wählen 33 % der Gäste das vegetarische Gericht. Heute essen dort 38 Gäste. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Gäste das vegetarische Gericht wählen.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 6 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 16 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens eine Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6636:0,0001}",
-      "{1:NUMERICAL:=0,4712:0,0001}",
-      "{1:NUMERICAL:=0,7239:0,0001}"
+      "{1:NUMERICAL:=0,9632:0,0001}",
+      "{1:NUMERICAL:=0,5095:0,0001}",
+      "{1:NUMERICAL:=0,3001:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Personalabteilung wertet Eignungstests von Bewerbern aus. Es werden 85 Bewerber betrachtet. $X$ zählt die erfolgreichen Bewerber und ist binomialverteilt. Die Wahrscheinlichkeit für einen erfolgreichen Bewerber beträgt 57 %.",
+    "einleitung": "In einer Bäckerei zahlen 70 % der Kunden mit Karte. An einem Vormittag kommen 36 Kunden. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Kunden mit Karte zahlen.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 11 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 6 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 17 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,3809:0,0001}",
-      "{1:NUMERICAL:=0,2732:0,0001}",
-      "{1:NUMERICAL:=0,1246:0,0001}"
+      "{1:NUMERICAL:=0,9710:0,0001}",
+      "{1:NUMERICAL:=0,1006:0,0001}",
+      "{1:NUMERICAL:=0,0016:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. Die Stichprobe umfasst 107 Prüfungen. $X$ zählt die nicht bestandenen Prüfungen und ist binomialverteilt. Die Wahrscheinlichkeit für eine nicht bestandene Prüfung beträgt 71 %.",
+    "einleitung": "An einer großen Schule kommen 34 % der Jugendlichen mit dem Fahrrad. Die Schülerzeitung befragt 97 zufällig ausgewählte Jugendliche. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Jugendlichen mit dem Fahrrad kommen.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 17 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 4 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 23 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2038:0,0001}",
-      "{1:NUMERICAL:=0,9925:0,0001}",
-      "{1:NUMERICAL:=0,6625:0,0001}"
+      "{1:NUMERICAL:=0,3925:0,0001}",
+      "{1:NUMERICAL:=0,1073:0,0001}",
+      "{1:NUMERICAL:=0,9971:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. $X$ zählt die gefälschten Turnschuhe und ist binomialverteilt mit $n = 71$ und $p = 0{,}43$.",
+    "einleitung": "Auf einer Videoplattform werden 77 % der Werbeclips übersprungen. Für eine Statistik werden 74 Werbeclips zufällig ausgewählt. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Werbeclips übersprungen werden.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 23 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 2 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 8 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,1498:0,0001}",
-      "{1:NUMERICAL:=0,0926:0,0001}",
+      "{1:NUMERICAL:=0,4123:0,0001}",
+      "{1:NUMERICAL:=0,2127:0,0001}",
+      "{1:NUMERICAL:=0,1272:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Bei einem Onlineshop für Schuhe werden 42 % der Bestellungen zurückgeschickt. An einem Tag gehen 82 Bestellungen ein. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Bestellungen zurückgeschickt werden.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 5 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 16 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens eine Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,7368:0,0001}",
+      "{1:NUMERICAL:=0,7800:0,0001}",
+      "{1:NUMERICAL:=0,3157:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "An einem Bahnhof sind erfahrungsgemäß 61 % der Züge pünktlich. An einem Tag halten dort 84 Züge. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Züge pünktlich sind.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 5 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 22 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,2636:0,0001}",
+      "{1:NUMERICAL:=0,0097:0,0001}",
+      "{1:NUMERICAL:=0,6848:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Der Kundendienst eines Internetanbieters löst 63 % der Probleme gleich beim ersten Anruf. In einer Stunde werden 83 Probleme gemeldet. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Probleme beim ersten Anruf gelöst werden.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 2 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 6 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,3504:0,0001}",
+      "{1:NUMERICAL:=0,4954:0,0001}",
+      "{1:NUMERICAL:=0,8601:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "In einer Gärtnerei keimen 76 % der Paprikasamen in der ersten Woche. Heute werden 82 Samen ausgesät. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Samen in der ersten Woche keimen.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 3 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 9 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,4374:0,0001}",
+      "{1:NUMERICAL:=0,8440:0,0001}",
+      "{1:NUMERICAL:=0,0026:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "In einem Sportverein lesen 21 % der Mitglieder den Newsletter. Der Vorstand befragt 62 zufällig ausgewählte Mitglieder. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Mitglieder den Newsletter lesen.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 6 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 20 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,9383:0,0001}",
+      "{1:NUMERICAL:=0,4356:0,0001}",
+      "{1:NUMERICAL:=0,9969:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "In einer Region haben 41 % der Menschen die Blutgruppe A. Zu einem Blutspendetermin kommen 43 Personen. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Personen die Blutgruppe A haben.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 2 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 7 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,5356:0,0001}",
+      "{1:NUMERICAL:=0,2431:0,0001}",
+      "{1:NUMERICAL:=0,9983:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "In einer Regionalbahn haben 51 % der Fahrgäste ein Monatsticket. An einem Morgen zeigen 46 Fahrgäste ihren Fahrschein. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Fahrgäste ein Monatsticket haben.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 4 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 7 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,7622:0,0001}",
+      "{1:NUMERICAL:=0,4442:0,0001}",
+      "{1:NUMERICAL:=0,9972:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "In einem Kino kaufen 58 % der Besucher Popcorn. Zur Abendvorstellung kommen 82 Besucher. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Besucher Popcorn kaufen.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 6 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 15 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 2,5-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,1791:0,0001}",
+      "{1:NUMERICAL:=0,8832:0,0001}",
+      "{1:NUMERICAL:=0,9867:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "In einer Stadt tragen 36 % der Radfahrer einen Helm. Bei einer Verkehrszählung werden 97 Radfahrer erfasst. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Radfahrer einen Helm tragen.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 4 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 11 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,6015:0,0001}",
+      "{1:NUMERICAL:=0,5405:0,0001}",
+      "{1:NUMERICAL:=0,0438:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Eine Wetter-App hat ein helles und ein dunkles Design. Das dunkle verwenden 69 % der Nutzer. Für eine Auswertung werden 59 Nutzer zufällig ausgewählt. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Nutzer das dunkle Design verwenden.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 6 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 22 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,0905:0,0001}",
+      "{1:NUMERICAL:=0,9895:0,0001}",
+      "{1:NUMERICAL:=0,8787:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Auf einem Schulfest gewinnt man am Glücksrad mit einer Wahrscheinlichkeit von 39 %. Das Rad wird 98-mal gedreht. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Drehungen einen Gewinn bringen.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 4 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 13 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,5912:0,0001}",
+      "{1:NUMERICAL:=0,3016:0,0001}",
       "{1:NUMERICAL:=0,9974:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Die Stichprobe umfasst 74 Torschüsse. $X$ zählt die Fehlschüsse und ist binomialverteilt. Die Wahrscheinlichkeit für einen Fehlschuss beträgt 57 %.",
+    "einleitung": "In einem Hotel ist bei 70 % der Buchungen das Frühstück dabei. Im Mai gehen 102 Buchungen ein. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Buchungen das Frühstück enthalten.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 4 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 10 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 2,5-fache Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,3605:0,0001}",
-      "{1:NUMERICAL:=0,4120:0,0001}",
-      "{1:NUMERICAL:=0,1267:0,0001}"
+      "{1:NUMERICAL:=0,6128:0,0001}",
+      "{1:NUMERICAL:=0,8703:0,0001}",
+      "{1:NUMERICAL:=0,9875:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Die Stichprobe umfasst 83 befragte Mitarbeitende. $X$ zählt die zufriedenen Mitarbeitenden und ist binomialverteilt. Die Wahrscheinlichkeit für eine zufriedene Person beträgt 49 %.",
+    "einleitung": "Ein Paketdienst stellt 79 % der Pakete beim ersten Versuch zu. Eine Fahrerin liefert heute 73 Pakete aus. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Pakete beim ersten Versuch zugestellt werden.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 9 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 3 vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 9 % vom Erwartungswert abweicht.",
+      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 2-fache Standardabweichung vom Erwartungswert abweicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6198:0,0001}",
-      "{1:NUMERICAL:=0,5564:0,0001}",
-      "{1:NUMERICAL:=0,0029:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. $X$ zählt die vegetarischen Bestellungen und ist binomialverteilt mit $n = 41$ und $p = 0{,}46$.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,0605:0,0001}",
-      "{1:NUMERICAL:=0,3606:0,0001}",
-      "{1:NUMERICAL:=0,0405:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. $X$ zählt die zu trockenen Pflanzen und ist binomialverteilt mit $n = 68$ und $p = 0{,}29$.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 12 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,5929:0,0001}",
-      "{1:NUMERICAL:=0,4929:0,0001}",
-      "{1:NUMERICAL:=0,1421:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. $X$ zählt die Werkzeuge mit Akku und ist binomialverteilt mit $n = 63$ und $p = 0{,}29$.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 20 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,0952:0,0001}",
-      "{1:NUMERICAL:=0,6691:0,0001}",
-      "{1:NUMERICAL:=0,8738:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. $X$ zählt die Computer ohne ausreichenden Virenschutz und ist binomialverteilt mit $n = 93$ und $p = 0{,}6$.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 19 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,3267:0,0001}",
-      "{1:NUMERICAL:=0,9741:0,0001}",
-      "{1:NUMERICAL:=0,0028:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. $X$ zählt die Krüge mit Kratzern und ist binomialverteilt mit $n = 35$ und $p = 0{,}24$.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 16 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,9844:0,0001}",
-      "{1:NUMERICAL:=0,3054:0,0001}",
-      "{1:NUMERICAL:=0,3223:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. $X$ zählt die angeklickten Empfehlungen und ist binomialverteilt mit $n = 78$ und $p = 0{,}24$.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 9 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,8893:0,0001}",
-      "{1:NUMERICAL:=0,6935:0,0001}",
-      "{1:NUMERICAL:=0,2880:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. Die Stichprobe umfasst 91 Pakete. $X$ zählt die Pakete mit Gutschein und ist binomialverteilt. Die Wahrscheinlichkeit für ein Paket mit Gutschein beträgt 41 %.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 13 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 2,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,3294:0,0001}",
-      "{1:NUMERICAL:=0,2871:0,0001}",
-      "{1:NUMERICAL:=0,9899:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. $X$ zählt die Seiten mit Rechtschreibfehler und ist binomialverteilt mit $n = 102$ und $p = 0{,}35$.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 23 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,4665:0,0001}",
-      "{1:NUMERICAL:=0,9036:0,0001}",
-      "{1:NUMERICAL:=0,0483:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Die Stichprobe umfasst 62 Wasserproben. $X$ zählt die auffälligen Wasserproben und ist binomialverteilt. Die Wahrscheinlichkeit für eine auffällige Wasserprobe beträgt 62 %.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 21 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,4326:0,0001}",
-      "{1:NUMERICAL:=0,9645:0,0001}",
-      "{1:NUMERICAL:=0,9977:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Es werden 60 Serviceanfragen betrachtet. $X$ zählt die im Erstkontakt gelösten Anfragen und ist binomialverteilt. Die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage beträgt 71 %.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 25 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,0865:0,0001}",
-      "{1:NUMERICAL:=0,9984:0,0001}",
-      "{1:NUMERICAL:=0,8459:0,0001}"
-    ]
-  },
-  {
-    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. $X$ zählt die unvollständigen Hausaufgaben und ist binomialverteilt mit $n = 56$ und $p = 0{,}63$.",
-    "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um höchstens 7 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass $X$ um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,4197:0,0001}",
-      "{1:NUMERICAL:=0,5084:0,0001}",
-      "{1:NUMERICAL:=0,0521:0,0001}"
+      "{1:NUMERICAL:=0,3906:0,0001}",
+      "{1:NUMERICAL:=0,1502:0,0001}",
+      "{1:NUMERICAL:=0,9573:0,0001}"
     ]
   }
 ]

@@ -63,7 +63,7 @@ class MethodenBaumdiagrammErstellenOhneUnabhVar2Generator(TaskGenerator):
                     fragen=fragen,
                     antworten=antworten,
                     visual=visual,
-                    auftrag="Vervollständige das Baumdiagramm (auf 4 NKS gerundet).",
+                    auftrag="Vervollständige das Baumdiagramm.",
                 )
             )
 

@@ -1,4 +1,4 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261227-umbau";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261230-prozent";
 import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261227-umbau";
 import { renderVisual } from "./task-visuals.js?v=20261228-achsen";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261227-umbau";
@@ -242,7 +242,9 @@ function verbindeEingabeGruppe(field) {
         haken = document.createElement("input");
         haken.type = "checkbox";
         haken.className = "answer-numopt-none";
-        label.append(haken, "existiert nicht");
+        // Gruppe aus x_1 und x_2 (Nullstellen): Das Häkchen gilt für beide Werte und nennt sie deshalb.
+        const beide = /x_1[^]*x_2/.test(gruppe.textContent);
+        label.append(haken, beide ? "x₁ und x₂ existieren nicht" : "existiert nicht");
         gruppe.after(label);
         gruppe._gruppenNone = haken;
         // Neue Eingabe für alle Felder der Gruppe: Markierung zurücksetzen (onEdit über das input-Ereignis).
@@ -765,7 +767,18 @@ export function renderTask(task, options = {}) {
         if (checkButton.disabled) return;
         // Auf langen Aufgaben liegen die markierten Felder oft außerhalb des Bildschirms
         const falsch = wrapper.querySelectorAll('[data-feld-zustand="falsch"]').length;
-        if (falsch > 0) meldeStatus(falsch === 1 ? "1 Feld stimmt noch nicht" : `${falsch} Felder stimmen noch nicht`, "falsch");
+        if (falsch > 0) {
+            meldeStatus(falsch === 1 ? "1 Feld stimmt noch nicht" : `${falsch} Felder stimmen noch nicht`, "falsch");
+            // Hilfe im richtigen Moment; sichtbar nur, wo die Tipps sonst im Menü „⋮“ stecken (cards.css)
+            if (typeof interactionConfig.onTipps === "function") {
+                const tipps = document.createElement("button");
+                tipps.type = "button";
+                tipps.className = "check-card__fuss-tipps";
+                tipps.textContent = "Tipps ansehen";
+                tipps.addEventListener("click", interactionConfig.onTipps);
+                statusNode.append(" ", tipps);
+            }
+        }
         else meldeStatus(neuGeprueft > 0 ? "Bis hierhin richtig" : "Trag zuerst etwas ein", neuGeprueft > 0 ? "richtig" : "");
     }
 

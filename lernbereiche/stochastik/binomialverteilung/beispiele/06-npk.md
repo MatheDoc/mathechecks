@@ -17,7 +17,7 @@ $$
 
 Das kleinste $n$ ist also $n=229$.
 
-**$p$ gesucht.** Der Besitzer betrachtet 200 Bestellungen. Wie groß muss der Anteil vegetarischer Bestellungen mindestens sein, damit die Wahrscheinlichkeit für mindestens 130 vegetarische Bestellungen mindestens 50 % beträgt (auf 2 NKS)?
+**$p$ gesucht.** Der Besitzer betrachtet 200 Bestellungen. Wie groß muss der Anteil vegetarischer Bestellungen mindestens sein, damit die Wahrscheinlichkeit für mindestens 130 vegetarische Bestellungen mindestens 50 % beträgt? Gib den Anteil mit zwei Nachkommastellen an.
 
 Gegeben sind $n=200$ und $k=130$. Gesucht ist das kleinste $p$ mit $P(X\geq 130)\geq 0{,}5$. Mit größerem $p$ wird die Wahrscheinlichkeit größer. Wir probieren:
 

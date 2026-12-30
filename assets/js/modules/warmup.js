@@ -16,10 +16,10 @@ import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=2026
 import { initCheckStage } from "./ui/check-stage.js?v=20261229-zeile";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261227-umbau";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261229-leiste";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261230-prozent";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { zahlDe } from "../utils/zahlformat.js";
-import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261228-achsen";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261230-prozent";
 
 
 const PHASES = [
@@ -52,8 +52,16 @@ function parseNumber(raw) {
     .replace(/\s+/g, "")
     .replace(/−/g, "-")
     .replace(",", ".");
-  if (!cleaned || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return null;
-  return Number(cleaned);
+  const zahl = cleaned.replace(/%$/, "");
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(zahl)) return null;
+  return Number(zahl);
+}
+
+// Wahrscheinlichkeiten und Anteile auch in Prozent: „12,34 %“ zählt wie 0,1234 (wie im Training).
+function trifftLoesung(raw, value, loesung, toleranz) {
+  const passt = (wert) => Math.abs(wert - loesung) <= toleranz + 1e-12;
+  const alsAnteil = loesung >= 0 && loesung <= 1 && /%\s*$/.test(raw);
+  return passt(value) || (alsAnteil && passt(value / 100));
 }
 
 function formatNumber(value) {
@@ -1178,7 +1186,7 @@ function buildInputStep(step, ctx) {
       if (raw !== field.lastChecked) anyNew = true;
       field.lastChecked = raw;
       const tolerance = Number(field.spec.toleranz ?? 0.0001);
-      if (Math.abs(value - Number(field.spec.loesung)) <= tolerance) {
+      if (trifftLoesung(raw, value, Number(field.spec.loesung), tolerance)) {
         field.input.classList.add("is-correct");
         lock(field);
       } else {

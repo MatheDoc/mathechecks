@@ -102,6 +102,17 @@ def violates_probability_rounding_policy(probabilities: list[float], decimals: i
     return any(rounds_to_extreme_without_boundary(value=value, decimals=decimals) for value in probabilities)
 
 
+def decimal_text(value: float, decimals: int) -> str:
+    """Dezimalzahl mit Komma, Endnullen entfallen („67,5“, „54“)."""
+    text = f"{value:.{decimals}f}"
+    return text.rstrip("0").rstrip(".").replace(".", ",")
+
+
+def percent_placeholder(p: float) -> str:
+    """Eingabefeld für eine Wahrscheinlichkeit in ganzen Prozent (±1)."""
+    return f"{{1:NUMERICAL:={int(round(p * 100))}:1}} %"
+
+
 def mix_generator_tasks(generator_classes: list, count: int, seed: int | None) -> list:
     """Aufgaben mehrerer Generatoren im Wechsel mischen (Typ i % m, Aufgabe i).
 

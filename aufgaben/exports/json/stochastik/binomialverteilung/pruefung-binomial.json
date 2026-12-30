@@ -90,7 +90,7 @@
         ]
     },
     {
-        "einleitung": "Ein Server unternimmt 12 Verbindungsversuche unter gleichen Bedingungen; gezählt wird, wie oft die Verbindung klappt. Pro Versuch gelingt dies mit Wahrscheinlichkeit 0,1.",
+        "einleitung": "Ein Server unternimmt 12 Verbindungsversuche unter gleichen Bedingungen; gezählt wird, wie oft die Verbindung klappt. Pro Versuch gelingt dies mit Wahrscheinlichkeit 0,9.",
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
@@ -135,7 +135,7 @@
         ]
     },
     {
-        "einleitung": "Aus einem vollständigen Kartenspiel mit 52 Karten werden 10 Karten ohne Zurücklegen gezogen; gezählt wird, wie oft eine Herzkarte dabei ist.",
+        "einleitung": "Aus einem vollständigen Kartenspiel mit 52 Karten werden 10 Karten ohne Zurücklegen gezogen; gezählt werden die Herzkarten.",
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
@@ -165,7 +165,7 @@
         ]
     },
     {
-        "einleitung": "Aus einer Tombola mit 10 Losen, davon 3 Gewinne, werden 5 Lose ohne Zurücklegen gezogen; gezählt wird die Anzahl der Gewinne.",
+        "einleitung": "Bei einer Tombola sind 3 von 10 Losen Gewinne. Es werden 5 Lose gezogen; gezählt werden die Gewinne.",
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
@@ -180,7 +180,7 @@
         ]
     },
     {
-        "einleitung": "Ein technisches System wird 30-mal hintereinander gestartet; gezählt wird, wie oft der Start gelingt. Im kalten Zustand treten Startprobleme häufiger auf als nach dem Warmlaufen.",
+        "einleitung": "Ein Motor wird 30-mal hintereinander gestartet; gezählt wird, wie oft der Start gelingt. Im kalten Zustand treten Startprobleme häufiger auf als nach dem Warmlaufen.",
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
@@ -195,7 +195,7 @@
         ]
     },
     {
-        "einleitung": "Aus einem Kartenspiel werden 8 Karten ohne Zurücklegen gezogen; gezählt wird, wie oft dabei eine Bildkarte gezogen wird: Bube, Dame oder König.",
+        "einleitung": "Aus einem Kartenspiel werden 8 Karten ohne Zurücklegen gezogen; gezählt werden die Bildkarten (Bube, Dame, König).",
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
@@ -225,7 +225,7 @@
         ]
     },
     {
-        "einleitung": "Es wird gezählt, wie viele Kunden kommen, bis 5 Kunden etwas gekauft haben; jeder Kunde trifft unabhängig mit Wahrscheinlichkeit 0,3 eine Kaufentscheidung.",
+        "einleitung": "Es wird gezählt, wie viele Kunden kommen, bis 5 Kunden etwas gekauft haben; jeder Kunde kauft unabhängig von den anderen mit Wahrscheinlichkeit 0,3 etwas.",
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
@@ -259,12 +259,10 @@
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
-            "Ist die Trefferwahrscheinlichkeit in allen Versuchen konstant?",
             "Ist die Zufallsgröße binomialverteilt?"
         ],
         "antworten": [
             "{1:MC:~=ja~nein}",
-            "{1:MC:~ja~=nein}",
             "{1:MC:~ja~=nein}",
             "{1:MC:~ja~=nein}"
         ]
@@ -274,18 +272,16 @@
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
-            "Ist die Trefferwahrscheinlichkeit in allen Versuchen konstant?",
             "Ist die Zufallsgröße binomialverteilt?"
         ],
         "antworten": [
             "{1:MC:~=ja~nein}",
             "{1:MC:~ja~=nein}",
-            "{1:MC:~ja~=nein}",
             "{1:MC:~ja~=nein}"
         ]
     },
     {
-        "einleitung": "Es wird so lange gewürfelt, bis jede der sechs Augenzahlen mindestens einmal aufgetreten ist; gezählt wird die Anzahl der Würfe.",
+        "einleitung": "Ein Würfel wird so lange geworfen, bis jede der sechs Augenzahlen mindestens einmal aufgetreten ist. Ein Wurf ist ein Treffer, wenn er eine Augenzahl zeigt, die noch nicht da war; gezählt wird die Anzahl der Würfe.",
         "fragen": [
             "Liegt eine feste Anzahl an Versuchen vor?",
             "Gibt es pro Versuch genau zwei mögliche Ausgänge?",
@@ -294,7 +290,7 @@
         ],
         "antworten": [
             "{1:MC:~ja~=nein}",
-            "{1:MC:~ja~=nein}",
+            "{1:MC:~=ja~nein}",
             "{1:MC:~ja~=nein}",
             "{1:MC:~ja~=nein}"
         ]

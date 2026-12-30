@@ -51,13 +51,12 @@ class InterpretationContext:
 
 CONTEXTS: list[InterpretationContext] = [
     InterpretationContext(
-        "Eine Porzellanmanufaktur stellt Vasen her. Der Großteil der Vasen ist verkaufsfähig, ein kleiner Teil ist defekt.",
-        "Vasen", "eine Vase", "die letzte", Merkmal("defekt"), Merkmal("verkaufsfähig"), 3, 10,
+        "Eine Porzellanmanufaktur stellt Vasen her. Der Großteil der Vasen ist verkaufsfähig, ein kleiner Teil ist fehlerhaft.",
+        "Vasen", "eine Vase", "die letzte", Merkmal("fehlerhaft"), Merkmal("verkaufsfähig"), 3, 10,
     ),
     InterpretationContext(
-        "Ein Fahrradhersteller prüft Bremshebel aus der laufenden Produktion. Die meisten Bremshebel sind einwandfrei, "
-        "nur wenige sind fehlerhaft.",
-        "Bremshebel", "ein Bremshebel", "der letzte", Merkmal("fehlerhaft"), Merkmal("einwandfrei"), 3, 10,
+        "Ein Fahrradhersteller prüft lackierte Rahmen. Die meisten Rahmen sind makellos, einige sind zerkratzt.",
+        "Rahmen", "ein Rahmen", "der letzte", Merkmal("zerkratzt"), Merkmal("makellos"), 3, 10,
     ),
     InterpretationContext(
         "Ein Labor untersucht Blutproben auf einen bestimmten Marker. Die meisten Blutproben sind negativ, "
@@ -70,8 +69,8 @@ CONTEXTS: list[InterpretationContext] = [
         "Pakete", "ein Paket", "das letzte", Merkmal("beschädigt"), Merkmal("unbeschädigt"), 3, 10,
     ),
     InterpretationContext(
-        "Ein Prüfungsinstitut wertet Sprachtests aus. Die meisten Tests sind bestanden, einige sind nicht bestanden.",
-        "Tests", "ein Test", "der letzte", Merkmal("nicht bestanden"), Merkmal("bestanden"), 15, 35,
+        "Ein Prüfungsinstitut wertet Sprachtests aus. Die meisten Tests werden bestanden, einige nicht.",
+        "Tests", "ein Test", "der letzte", Merkmal("nicht bestanden", *WIRD), Merkmal("bestanden", *WIRD), 15, 35,
     ),
     InterpretationContext(
         "Ein Obstbetrieb kontrolliert Äpfel auf Druckstellen. Die meisten Äpfel werden verkauft, "
@@ -277,7 +276,7 @@ class BinomialInterpretationParameterGenerator(TaskGenerator):
         ergebnis = f"{_bernoulli(n, k, prozent):.4f}".replace(".", "{,}")
 
         optionen = [
-            f"Die Anzahl der untersuchten {c.plural}.",
+            f"Die Anzahl der {c.plural} in der Stichprobe.",
             f"Die Anzahl der {c.plural}, die {treffer.wort} {treffer.plural}.",
             f"Die Anzahl der {c.plural}, die {niete.wort} {niete.plural}.",
             f"Die Wahrscheinlichkeit, dass {c.artikel} {treffer.wort} {treffer.singular}.",
@@ -298,7 +297,7 @@ class BinomialInterpretationParameterGenerator(TaskGenerator):
 
         return Task(
             einleitung=(
-                f"{c.intro} Für eine Stichprobe wird die folgende Rechnung aufgestellt: "
+                f"{c.intro} Für eine Stichprobe wird Folgendes berechnet: "
                 f"$$ {_formel(n, k, prozent)}\\approx {ergebnis} $$"
             ),
             fragen=[f for f, _ in paare],

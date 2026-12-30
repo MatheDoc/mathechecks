@@ -620,7 +620,6 @@ class MarketEquilibriumParameterGenerator(TaskGenerator):
                         f"{szenarien[index].markt} {einleitung_param} ($ x $ in ME, $ p $ in GE/ME):"
                         f"{_align_equations(s['gleichungen'])}"
                         f"{s['zusatz']}"
-                        "Runde Ergebnisse auf 2 NKS."
                     ),
                     fragen=s["fragen"],
                     antworten=s["antworten"],

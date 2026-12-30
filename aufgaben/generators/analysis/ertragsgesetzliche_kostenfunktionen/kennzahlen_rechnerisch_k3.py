@@ -43,7 +43,7 @@ class ErtragsgesetzlicheKostenKennzahlenRechnerischK3Generator(TaskGenerator):
             intro = (
                 "Die Kostenfunktion eines Unternehmens lautet"
                 f"{_display_equation(_poly3_latex('K', k3, k2, k1, k0))}"
-                "(\\(x\\) in ME, \\(K(x)\\) in GE). Bestimme (auf 2 NKS gerundet)"
+                "(\\(x\\) in ME, \\(K(x)\\) in GE). Bestimme"
             )
 
             items = [

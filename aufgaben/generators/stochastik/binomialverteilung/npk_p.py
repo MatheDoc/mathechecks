@@ -3,43 +3,19 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.stochastik.binomialverteilung.shared import binom_cdf, prob_at_least
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS
+from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
+    SCENARIOS,
+    condition_sentence,
+    intro_without_p,
+    join_sentences,
+    sample_p,
+    single_clause,
+)
 
 
 def _p_placeholder(value: float) -> str:
     p_text = f"{value:.2f}".replace(".", ",")
     return "{1:NUMERICAL:=" + p_text + ":0}"
-
-
-def _build_intro(rng: random.Random, intro_prefix: str, n: int, sample_object_plural: str) -> str:
-    variants = [
-        f"{intro_prefix} Es werden insgesamt {n} {sample_object_plural} betrachtet.",
-        f"{intro_prefix} Die Stichprobe umfasst {n} {sample_object_plural}.",
-        f"{intro_prefix} {n} {sample_object_plural} werden zufällig ausgewählt und untersucht.",
-    ]
-    return rng.choice(variants)
-
-
-def _build_question(
-    rng: random.Random,
-    objective: str,
-    event_phrase: str,
-    comp_text: str,
-    alpha_percent: int,
-    success_event_accusative: str,
-) -> str:
-    threshold_text = "kleinsten" if objective == "min" else "größten"
-    variants = [
-        (
-            f"Bestimme den {threshold_text} Wert der Wahrscheinlichkeit $p$ für {success_event_accusative}, für den die "
-            f"Wahrscheinlichkeit, {event_phrase}, {comp_text} {alpha_percent}% beträgt (auf 2 NKS gerundet)."
-        ),
-        (
-            f"Bestimme den {threshold_text} Wert der Wahrscheinlichkeit $p$ für {success_event_accusative} so, dass die "
-            f"Wahrscheinlichkeit, {event_phrase}, {comp_text} {alpha_percent}% beträgt (auf 2 NKS gerundet)."
-        ),
-    ]
-    return rng.choice(variants)
 
 
 def _prob_event(kind: str, n: int, p: float, k: int) -> float:
@@ -81,7 +57,7 @@ class BinomialNpkPGenerator(TaskGenerator):
 
             for _ in range(300):
                 n = rng.randint(100, 295)
-                target_p = rng.choice([x / 100 for x in range(18, 82)])
+                target_p = sample_p(rng, scenario)
                 kind = rng.choice(["at_least", "at_most"])
 
                 center = int(round(n * target_p))
@@ -117,26 +93,17 @@ class BinomialNpkPGenerator(TaskGenerator):
                 if solved is None or abs(solved - target_p) > 1e-12:
                     continue
 
-                intro = _build_intro(
-                    rng=rng,
-                    intro_prefix=scenario.intro_prefix,
-                    n=n,
-                    sample_object_plural=scenario.sample_object_plural,
-                )
-
-                if kind == "at_least":
-                    event_phrase = f"in der Stichprobe mindestens {k} {scenario.success_plural} zu beobachten"
-                else:
-                    event_phrase = f"in der Stichprobe höchstens {k} {scenario.success_plural} zu beobachten"
-
+                event_word = "mindestens" if kind == "at_least" else "höchstens"
                 comp_text = "mindestens" if comparator == "ge" else "höchstens"
-                question = _build_question(
-                    rng=rng,
-                    objective=objective,
-                    event_phrase=event_phrase,
-                    comp_text=comp_text,
-                    alpha_percent=alpha_percent,
-                    success_event_accusative=scenario.success_event_accusative,
+                threshold_text = "kleinste" if objective == "min" else "größte"
+                intro = join_sentences(
+                    intro_without_p(scenario, n),
+                    f"$p$ ist die Wahrscheinlichkeit, {single_clause(scenario)}.",
+                )
+                # „mit zwei Nachkommastellen“ gehört zur Frage: Nur auf diesem Raster gibt es ein kleinstes p.
+                question = join_sentences(
+                    condition_sentence(scenario, f"{event_word} {k}", f"{comp_text} {alpha_percent}%"),
+                    f"Bestimme das {threshold_text} passende $p$ mit zwei Nachkommastellen.",
                 )
 
                 tasks.append(

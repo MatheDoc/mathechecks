@@ -300,6 +300,7 @@ Der `sammlung`-Name bestimmt direkt den Dateinamen der JSON-Ausgabe (z. B. `kenn
 - **Analysis:** Möglichst (Ausnahmen bei Steckbriefaufgaben) höchstens 2 zählende Stellen bei erzeugten Zufallszahlen.
   Richtig: `0,3` · `450` · `0,056` · `40` · `8`
   Falsch: `723` · `23,4` · `0,928` · `3,54`
+- **Kein Zusatz „auf 4 NKS gerundet“** (2026-12-30): Einleitungen nennen keine Rundung; in der Stochastik gelten stillschweigend 4 Nachkommastellen (Toleranz 0,0001). Ausnahme: Die Stellenzahl gehört zur Frage („das kleinste $p$ mit zwei Nachkommastellen“). Die Abkürzung „NKS“ steht in keinem Text für Lernende.
 - **Stochastik:** Gegebene Wahrscheinlichkeit mit höchstens 4 Nachkommastellen.
 - **Finanzmathematik** (`aufgaben/core/tolerances.py`, Helfer `numerical_finanz_*` in `placeholders.py`):
   - Geldbeträge: relative Toleranz 0,1 % des Werts, mindestens 0,50 € (fängt Zwischenrundung von $q^n$ ab).

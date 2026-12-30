@@ -73,3 +73,9 @@ Nach der Anmeldung stellst du dir unter [Meine Checks]({{ '/meine-checks/' | rel
 Du kannst MatheChecks auch ohne eigene Auswahl nutzen, zum Beispiel um gezielt einzelne Aufgaben zu bearbeiten oder im Skript etwas nachzulesen.
 
 Außerdem kannst du vorbereitete KI-Lernpartner in einen KI-Chat deiner Wahl übernehmen. Bei den Trainingsaufgaben hilft dir die KI, die konkrete Aufgabe Schritt für Schritt bis zur Lösung durchzurechnen. Beim Feynman-Check ist sie dein Sparringspartner, dem du das Konzept möglichst genau und kleinschrittig erklärst. In beiden Rollen ist die KI mit dem pädagogischen und fachlichen Kontext des Checks ausgestattet.
+
+## Für Lehrkräfte
+
+MatheChecks ist zurzeit kostenlos und lässt sich ohne Konto nutzen. Ein Konto brauchen Lernende nur für Meine Checks, gespeicherte Quoten und die KI-Rückmeldung in Recall und Feynman. Jeder Check und jedes Modul hat eine eigene Adresse, die du als Link weitergeben kannst.
+
+Zu vielen Checks gibt es druckfertige Arbeitsblätter mit Lösungen. Du findest sie in der Übersicht des Lernbereichs und darfst sie für deinen eigenen Unterricht kopieren.

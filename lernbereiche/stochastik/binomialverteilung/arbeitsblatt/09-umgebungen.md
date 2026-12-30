@@ -68,7 +68,7 @@ Werte in der Nähe des Erwartungswerts haben die größten Wahrscheinlichkeiten.
 2. **Grenzen berechnen:** $\mu$ minus Abweichung und $\mu$ plus Abweichung, noch nicht auf ganze Zahlen runden.
 3. **Bereich wählen:** „Höchstens“ heißt innerhalb der Grenzen, „mindestens“ heißt außerhalb. Die Grenzen selbst gehören jeweils dazu.
 4. **Ganzzahlige Werte bestimmen:** Ganzzahlige Grenzen bleiben, wie sie sind. Andere Grenzen werden für „innerhalb“ nach innen gerundet, für „außerhalb“ nach außen.
-5. **Wahrscheinlichkeit berechnen:** mit dem Rechner, auf vier Nachkommastellen (4 NKS). Außerhalb geht es schnell mit $1-{}$Wahrscheinlichkeit der übrigen Werte.
+5. **Wahrscheinlichkeit berechnen:** mit dem Rechner, auf vier Nachkommastellen. Außerhalb geht es schnell mit $1-{}$Wahrscheinlichkeit der übrigen Werte.
 </section>
 
 <div class="ab-beispiel" markdown="1">
@@ -211,31 +211,31 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="9" data-raum="5,4,5" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="9" markdown="1">
-$X$ zählt die vegetarischen Bestellungen. Es ist $\mu=41\cdot 0{,}46=18{,}86$ und $\sigma=\sqrt{41\cdot 0{,}46\cdot 0{,}54}\approx 3{,}19$.
+<div data-ab-training="10" data-raum="5,4,5" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="10" markdown="1">
+$X$ zählt die Samen, die in der ersten Woche keimen. Es ist $\mu=82\cdot 0{,}76=62{,}32$ und $\sigma=\sqrt{82\cdot 0{,}76\cdot 0{,}24}\approx 3{,}87$.
 
-a) Abweichung: 6
+a) Abweichung: 3
 
 $$
 \begin{aligned}
-P(X\leq 12{,}86 \text{ oder } X\geq 24{,}86)&=1-P(13\leq X\leq 24)\\
-&\approx 1-0{,}9395=0{,}0605
+P(X\leq 59{,}32 \text{ oder } X\geq 65{,}32)&=1-P(60\leq X\leq 65)\\
+&\approx 1-0{,}5626=0{,}4374
 \end{aligned}
 $$
 
-b) Abweichung: $0{,}08\cdot 18{,}86\approx 1{,}51$
+b) Abweichung: $0{,}09\cdot 62{,}32\approx 5{,}61$
 
 $$
-P(17{,}35\leq X\leq 20{,}37)=P(18\leq X\leq 20)\approx 0{,}3606
+P(56{,}71\leq X\leq 67{,}93)=P(57\leq X\leq 67)\approx 0{,}8440
 $$
 
-c) Abweichung: $2\cdot 3{,}19=6{,}38$
+c) Abweichung: $3\cdot 3{,}87=11{,}61$
 
 $$
 \begin{aligned}
-P(X\leq 12{,}48 \text{ oder } X\geq 25{,}24)&=1-P(13\leq X\leq 25)\\
-&\approx 1-0{,}9595=0{,}0405
+P(X\leq 50{,}71 \text{ oder } X\geq 73{,}93)&=1-P(51\leq X\leq 73)\\
+&\approx 1-0{,}9974=0{,}0026
 \end{aligned}
 $$
 

@@ -118,15 +118,15 @@ b)
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-<div data-ab-training="6" data-raum="2,2,2,1" data-titel="Aufgabe 3">
-<div class="ab-training-loesung" data-aufgabe="6" markdown="1">
-a) $P(X\geq 3)=1-P(X\leq 2)\approx 1-0{,}20=0{,}80$
+<div data-ab-training="13" data-raum="2,2,2,1" data-titel="Aufgabe 3">
+<div class="ab-training-loesung" data-aufgabe="13" markdown="1">
+a) $P(X=10)=P(X\leq 10)-P(X\leq 9)\approx 0{,}37-0{,}21=0{,}16$
 
-b) $P(2<X\leq 5)=P(X\leq 5)-P(X\leq 2)\approx 0{,}81-0{,}20=0{,}61$
+b) $P(11<X\leq 14)=P(X\leq 14)-P(X\leq 11)\approx 0{,}95-0{,}56=0{,}39$
 
-c) $P(X=5)=P(X\leq 5)-P(X\leq 4)\approx 0{,}81-0{,}63=0{,}18$
+c) $P(X\geq 12)=1-P(X\leq 11)\approx 1-0{,}56=0{,}44$
 
-d) $P(X<7)=P(X\leq 6)\approx 0{,}92$
+d) $P(X<15)=P(X\leq 14)\approx 0{,}95$
 
 </div>
 </div>

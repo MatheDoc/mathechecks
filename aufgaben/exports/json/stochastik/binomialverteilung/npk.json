@@ -1,182 +1,182 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Im betrachteten Modell beträgt die Wahrscheinlichkeit für einen defekten Halbleiter 44 %.",
+    "einleitung": "An einem Eisstand nehmen erfahrungsgemäß 39 % der Gäste Streusel.",
     "fragen": [
-      "Bestimme, wie viele Halbleiter höchstens untersucht werden dürfen, damit die Wahrscheinlichkeit, in der Stichprobe höchstens 71 defekte Halbleiter zu beobachten, mindestens 26 % beträgt."
+      "Die Wahrscheinlichkeit, dass höchstens 98 der Gäste Streusel nehmen, soll höchstens 13 % betragen. Bestimme die kleinste passende Anzahl $n$ der Gäste."
     ],
     "antworten": [
-      "{1:NUMERICAL:=172:0}"
+      "{1:NUMERICAL:=276:0}"
     ]
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Die Stichprobe umfasst 244 Passagiere.",
+    "einleitung": "Eine Basketballerin übt Freiwürfe. Im Training wirft sie 238-mal. $p$ ist die Wahrscheinlichkeit, dass ein Freiwurf in den Korb geht.",
     "fragen": [
-      "Bestimme den kleinsten Wert der Wahrscheinlichkeit $p$ für einen Passagier ohne gültigen Fahrschein, für den die Wahrscheinlichkeit, in der Stichprobe mindestens 136 Passagiere ohne gültigen Fahrschein zu beobachten, mindestens 43 % beträgt (auf 2 NKS gerundet)."
+      "Die Wahrscheinlichkeit, dass mindestens 194 der Freiwürfe in den Korb gehen, soll mindestens 31 % betragen. Bestimme das kleinste passende $p$ mit zwei Nachkommastellen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,55:0}"
+      "{1:NUMERICAL:=0,80:0}"
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. 221 Bestellungen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine Bestellung mit Streuseln beträgt jeweils 69 %.",
+    "einleitung": "Bei der theoretischen Führerscheinprüfung fallen 44 % der Prüflinge durch. In einem Monat treten 208 Prüflinge an.",
     "fragen": [
-      "Bestimme den kleinsten Schwellenwert $k$, sodass die Wahrscheinlichkeit, in der Stichprobe mindestens $k$ Bestellungen mit Streuseln zu beobachten, höchstens 45 % beträgt."
+      "Die Wahrscheinlichkeit, dass mindestens $k$ der Prüflinge die Prüfung nicht bestehen, soll höchstens 87 % betragen. Bestimme das kleinste passende $k$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=154:0}"
+      "{1:NUMERICAL:=84:0}"
     ]
   },
   {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. Die Wahrscheinlichkeit für einen Treffer beträgt 71 %.",
+    "einleitung": "In einer Kantine wählen 27 % der Gäste das vegetarische Gericht.",
     "fragen": [
-      "Bestimme, wie viele Freiwürfe mindestens untersucht werden müssen, damit die Wahrscheinlichkeit, in der Stichprobe höchstens 162 Treffer zu beobachten, höchstens 30 % beträgt."
+      "Die Wahrscheinlichkeit, dass mindestens 40 der Gäste das vegetarische Gericht wählen, soll höchstens 55 % betragen. Bestimme die größte passende Anzahl $n$ der Gäste."
     ],
     "antworten": [
-      "{1:NUMERICAL:=234:0}"
+      "{1:NUMERICAL:=149:0}"
     ]
   },
   {
-    "einleitung": "Eine Personalabteilung wertet Eignungstests von Bewerbern aus. Es werden insgesamt 279 Bewerber betrachtet.",
+    "einleitung": "In einer Bäckerei kann man bar oder mit Karte zahlen. An einem Vormittag kommen 105 Kunden. $p$ ist die Wahrscheinlichkeit, dass ein Kunde mit Karte zahlt.",
     "fragen": [
-      "Bestimme den kleinsten Wert der Wahrscheinlichkeit $p$ für einen erfolgreichen Bewerber, für den die Wahrscheinlichkeit, in der Stichprobe höchstens 55 erfolgreiche Bewerber zu beobachten, höchstens 33 % beträgt (auf 2 NKS gerundet)."
+      "Die Wahrscheinlichkeit, dass mindestens 57 der Kunden mit Karte zahlen, soll höchstens 36 % betragen. Bestimme das größte passende $p$ mit zwei Nachkommastellen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,21:0}"
+      "{1:NUMERICAL:=0,52:0}"
     ]
   },
   {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. 171 Prüfungen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine nicht bestandene Prüfung beträgt jeweils 27 %.",
+    "einleitung": "An einer großen Schule kommen 43 % der Jugendlichen mit dem Fahrrad. Die Schülerzeitung befragt 157 zufällig ausgewählte Jugendliche.",
     "fragen": [
-      "Bestimme den kleinsten Schwellenwert $k$, sodass die Wahrscheinlichkeit, in der Stichprobe höchstens $k$ nicht bestandene Prüfungen zu beobachten, mindestens 12 % beträgt."
+      "Die Wahrscheinlichkeit, dass höchstens $k$ der Jugendlichen mit dem Fahrrad kommen, soll mindestens 88 % betragen. Bestimme das kleinste passende $k$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=39:0}"
+      "{1:NUMERICAL:=75:0}"
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Im betrachteten Modell beträgt die Wahrscheinlichkeit für einen gefälschten Turnschuh 47 %.",
+    "einleitung": "Auf einer Videoplattform werden 67 % der Werbeclips übersprungen.",
     "fragen": [
-      "Bestimme, wie viele Turnschuhe höchstens untersucht werden dürfen, sodass die Wahrscheinlichkeit, in der Stichprobe höchstens 131 gefälschte Turnschuhe zu beobachten, mindestens 71 % beträgt."
+      "Die Wahrscheinlichkeit, dass mindestens 175 der Werbeclips übersprungen werden, soll mindestens 25 % betragen. Bestimme die kleinste passende Anzahl $n$ der Werbeclips."
     ],
     "antworten": [
-      "{1:NUMERICAL:=270:0}"
+      "{1:NUMERICAL:=253:0}"
     ]
   },
   {
-    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. 278 Torschüsse werden zufällig ausgewählt und untersucht.",
+    "einleitung": "Bei einem Onlineshop für Schuhe ist die Rücksendung kostenlos. An einem Tag gehen 278 Bestellungen ein. $p$ ist die Wahrscheinlichkeit, dass eine Bestellung zurückgeschickt wird.",
     "fragen": [
-      "Bestimme den größten Wert der Wahrscheinlichkeit $p$ für einen Fehlschuss so, dass die Wahrscheinlichkeit, in der Stichprobe höchstens 177 Fehlschüsse zu beobachten, mindestens 22 % beträgt (auf 2 NKS gerundet)."
+      "Die Wahrscheinlichkeit, dass höchstens 111 der Bestellungen zurückgeschickt werden, soll mindestens 26 % betragen. Bestimme das größte passende $p$ mit zwei Nachkommastellen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,66:0}"
+      "{1:NUMERICAL:=0,42:0}"
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Die Stichprobe umfasst 196 befragte Mitarbeitende. Dabei liegt die Wahrscheinlichkeit für eine zufriedene Person bei 31 %.",
+    "einleitung": "An einem Bahnhof sind erfahrungsgemäß 71 % der Züge pünktlich. An einem Tag halten dort 138 Züge.",
     "fragen": [
-      "Bestimme den kleinsten Wert von $k$, für den die Wahrscheinlichkeit, in der Stichprobe mindestens $k$ zufriedene Mitarbeitende zu beobachten, höchstens 15 % beträgt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=68:0}"
-    ]
-  },
-  {
-    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Die Wahrscheinlichkeit für eine vegetarische Bestellung liegt bei 55 %.",
-    "fragen": [
-      "Bestimme, wie viele Bestellungen höchstens untersucht werden dürfen, sodass die Wahrscheinlichkeit, in der Stichprobe höchstens 130 vegetarische Bestellungen zu beobachten, mindestens 77 % beträgt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=227:0}"
-    ]
-  },
-  {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. Die Stichprobe umfasst 156 Pflanzen.",
-    "fragen": [
-      "Bestimme den größten Wert der Wahrscheinlichkeit $p$ für eine zu trockene Pflanze, für den die Wahrscheinlichkeit, in der Stichprobe höchstens 68 zu trockene Pflanzen zu beobachten, mindestens 15 % beträgt (auf 2 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,48:0}"
-    ]
-  },
-  {
-    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. 283 Werkzeuge werden zufällig ausgewählt. Die Wahrscheinlichkeit für ein Werkzeug mit Akku beträgt jeweils 29 %.",
-    "fragen": [
-      "Bestimme den größten Schwellenwert $k$, sodass die Wahrscheinlichkeit, in der Stichprobe mindestens $k$ Werkzeuge mit Akku zu beobachten, mindestens 80 % beträgt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=76:0}"
-    ]
-  },
-  {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Die Wahrscheinlichkeit für einen Computer ohne ausreichenden Virenschutz liegt bei 45 %.",
-    "fragen": [
-      "Bestimme, wie viele Computer höchstens untersucht werden dürfen, sodass die Wahrscheinlichkeit, in der Stichprobe mindestens 95 Computer ohne ausreichenden Virenschutz zu beobachten, höchstens 40 % beträgt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=206:0}"
-    ]
-  },
-  {
-    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. Es werden insgesamt 171 Krüge betrachtet.",
-    "fragen": [
-      "Bestimme den größten Wert der Wahrscheinlichkeit $p$ für einen Krug mit Kratzer so, dass die Wahrscheinlichkeit, in der Stichprobe mindestens 52 Krüge mit Kratzern zu beobachten, höchstens 18 % beträgt (auf 2 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,27:0}"
-    ]
-  },
-  {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. Es werden 236 angezeigte Empfehlungen betrachtet. Die Wahrscheinlichkeit für eine angeklickte Empfehlung beträgt 26 %.",
-    "fragen": [
-      "Bestimme den größten Schwellenwert $k$, sodass die Wahrscheinlichkeit, in der Stichprobe mindestens $k$ angeklickte Empfehlungen zu beobachten, mindestens 18 % beträgt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=68:0}"
-    ]
-  },
-  {
-    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. Die Wahrscheinlichkeit für ein Paket mit Gutschein beträgt 38 %.",
-    "fragen": [
-      "Bestimme, wie viele Pakete höchstens untersucht werden dürfen, damit die Wahrscheinlichkeit, in der Stichprobe höchstens 76 Pakete mit Gutschein zu beobachten, mindestens 16 % beträgt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=220:0}"
-    ]
-  },
-  {
-    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. 279 gedruckte Seiten werden zufällig ausgewählt und untersucht.",
-    "fragen": [
-      "Bestimme den kleinsten Wert der Wahrscheinlichkeit $p$ für eine Seite mit Rechtschreibfehler, für den die Wahrscheinlichkeit, in der Stichprobe höchstens 61 Seiten mit Rechtschreibfehler zu beobachten, höchstens 36 % beträgt (auf 2 NKS gerundet)."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,23:0}"
-    ]
-  },
-  {
-    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Es werden 166 Wasserproben betrachtet. Die Wahrscheinlichkeit für eine auffällige Wasserprobe beträgt 61 %.",
-    "fragen": [
-      "Bestimme den größten Wert von $k$, für den die Wahrscheinlichkeit, in der Stichprobe mindestens $k$ auffällige Wasserproben zu beobachten, mindestens 82 % beträgt."
+      "Die Wahrscheinlichkeit, dass mindestens $k$ der Züge pünktlich sind, soll mindestens 68 % betragen. Bestimme das größte passende $k$."
     ],
     "antworten": [
       "{1:NUMERICAL:=96:0}"
     ]
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage beträgt 53 %.",
+    "einleitung": "Der Kundendienst eines Internetanbieters löst 59 % der Probleme gleich beim ersten Anruf.",
     "fragen": [
-      "Bestimme, wie viele Serviceanfragen höchstens untersucht werden dürfen, damit die Wahrscheinlichkeit, in der Stichprobe höchstens 91 im Erstkontakt gelöste Anfragen zu beobachten, mindestens 23 % beträgt."
+      "Die Wahrscheinlichkeit, dass höchstens 117 der Probleme beim ersten Anruf gelöst werden, soll höchstens 76 % betragen. Bestimme die kleinste passende Anzahl $n$ der Probleme."
     ],
     "antworten": [
-      "{1:NUMERICAL:=182:0}"
+      "{1:NUMERICAL:=191:0}"
     ]
   },
   {
-    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. Es werden insgesamt 209 Hausaufgaben betrachtet.",
+    "einleitung": "Eine Gärtnerei zieht Paprikapflanzen aus Samen. Heute werden 136 Samen ausgesät. $p$ ist die Wahrscheinlichkeit, dass ein Samen in der ersten Woche keimt.",
     "fragen": [
-      "Bestimme den kleinsten Wert der Wahrscheinlichkeit $p$ für eine unvollständige Hausaufgabe so, dass die Wahrscheinlichkeit, in der Stichprobe mindestens 167 unvollständige Hausaufgaben zu beobachten, mindestens 69 % beträgt (auf 2 NKS gerundet)."
+      "Die Wahrscheinlichkeit, dass mindestens 84 der Samen in der ersten Woche keimen, soll mindestens 46 % betragen. Bestimme das kleinste passende $p$ mit zwei Nachkommastellen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,81:0}"
+      "{1:NUMERICAL:=0,61:0}"
+    ]
+  },
+  {
+    "einleitung": "In einem Sportverein lesen 29 % der Mitglieder den Newsletter. Der Vorstand befragt 158 zufällig ausgewählte Mitglieder.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass mindestens $k$ der Mitglieder den Newsletter lesen, soll höchstens 45 % betragen. Bestimme das kleinste passende $k$."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=47:0}"
+    ]
+  },
+  {
+    "einleitung": "In einer Region haben 42 % der Menschen die Blutgruppe A.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass höchstens 67 der Personen die Blutgruppe A haben, soll mindestens 65 % betragen. Bestimme die größte passende Anzahl $n$ der Personen."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=155:0}"
+    ]
+  },
+  {
+    "einleitung": "In einer Regionalbahn werden die Fahrscheine kontrolliert. An einem Morgen zeigen 244 Fahrgäste ihren Fahrschein. $p$ ist die Wahrscheinlichkeit, dass ein Fahrgast ein Monatsticket hat.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass mindestens 131 der Fahrgäste ein Monatsticket haben, soll höchstens 22 % betragen. Bestimme das größte passende $p$ mit zwei Nachkommastellen."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,51:0}"
+    ]
+  },
+  {
+    "einleitung": "In einem Kino kaufen 38 % der Besucher Popcorn. Zur Abendvorstellung kommen 161 Besucher.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass höchstens $k$ der Besucher Popcorn kaufen, soll mindestens 52 % betragen. Bestimme das kleinste passende $k$."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=61:0}"
+    ]
+  },
+  {
+    "einleitung": "In einer Stadt tragen 49 % der Radfahrer einen Helm.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass mindestens 70 der Radfahrer einen Helm tragen, soll mindestens 66 % betragen. Bestimme die kleinste passende Anzahl $n$ der Radfahrer."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=147:0}"
+    ]
+  },
+  {
+    "einleitung": "Eine Wetter-App hat ein helles und ein dunkles Design. Für eine Auswertung werden 207 Nutzer zufällig ausgewählt. $p$ ist die Wahrscheinlichkeit, dass ein Nutzer das dunkle Design verwendet.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass höchstens 145 der Nutzer das dunkle Design verwenden, soll mindestens 53 % betragen. Bestimme das größte passende $p$ mit zwei Nachkommastellen."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,70:0}"
+    ]
+  },
+  {
+    "einleitung": "Auf einem Schulfest gewinnt man am Glücksrad mit einer Wahrscheinlichkeit von 23 %. Das Rad wird 280-mal gedreht.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass mindestens $k$ der Drehungen einen Gewinn bringen, soll mindestens 23 % betragen. Bestimme das größte passende $k$."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=70:0}"
+    ]
+  },
+  {
+    "einleitung": "In einem Hotel ist bei 74 % der Buchungen das Frühstück dabei.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass höchstens 141 der Buchungen das Frühstück enthalten, soll höchstens 12 % betragen. Bestimme die kleinste passende Anzahl $n$ der Buchungen."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=202:0}"
+    ]
+  },
+  {
+    "einleitung": "Ein Paketdienst trifft nicht immer jemanden zu Hause an. Eine Fahrerin liefert heute 295 Pakete aus. $p$ ist die Wahrscheinlichkeit, dass ein Paket beim ersten Versuch zugestellt wird.",
+    "fragen": [
+      "Die Wahrscheinlichkeit, dass höchstens 193 der Pakete beim ersten Versuch zugestellt werden, soll höchstens 44 % betragen. Bestimme das kleinste passende $p$ mit zwei Nachkommastellen."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,66:0}"
     ]
   }
 ]

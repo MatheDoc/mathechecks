@@ -121,7 +121,7 @@ Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scr
 
 **Versuchszählung bei mehreren Feldern:** Jede Prüfung erhöht `n` für jedes ausgefüllte, noch offene Feld, dessen Wert seit der letzten Prüfung neu ist. Leere, unveränderte, bereits korrekt beantwortete oder aufgelöste Felder erhalten keinen weiteren Versuch. Schrittweises Ausfüllen bleibt möglich; Fehlversuche eines Felds zählen dabei auch dann, wenn andere Felder noch leer sind. Nach korrekter Prüfung oder Auflösung ist dessen Score für diesen Durchgang festgeschrieben.
 
-**Numerische Eingaben:** Ein nicht-numerischer Anhang ohne weitere Ziffern oder Rechenzeichen (Einheiten wie `5 ME`, `12 %`, Sprach-Rauschen) wird toleriert, die Zahl davor gewertet. Folgen nach der Zahl weitere Ziffern oder Rechenzeichen (`2/3`, `3-4`, `5.3.2`), gilt die Eingabe als nicht interpretierbar und wird als falsch gewertet (zählt als Versuch).
+**Numerische Eingaben:** Ein nicht-numerischer Anhang ohne weitere Ziffern oder Rechenzeichen (Einheiten wie `5 ME`, Sprach-Rauschen) wird toleriert, die Zahl davor gewertet. Liegt die Lösung zwischen 0 und 1, zählt eine Eingabe in Prozent wie die Dezimalzahl (`12,34 %` = 0,1234, seit 2026-12-30); in Feldern mit Prozentangabe bleibt `46 %` die Zahl 46. Folgen nach der Zahl weitere Ziffern oder Rechenzeichen (`2/3`, `3-4`, `5.3.2`), gilt die Eingabe als nicht interpretierbar und wird als falsch gewertet (zählt als Versuch).
 
 ### Anzeige
 

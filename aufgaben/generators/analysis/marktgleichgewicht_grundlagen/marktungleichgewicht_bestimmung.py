@@ -81,7 +81,7 @@ class MarketEquilibriumUngleichgewichtBestimmungGenerator(TaskGenerator):
                     ),
                     fragen=[
                         "Gib die Marktsituation an.",
-                        "Bestimme (auf 2 NKS gerundet) den Nachfrage- oder Angebotsüberschuss.",
+                        "Bestimme den Nachfrage- oder Angebotsüberschuss.",
                     ],
                     antworten=[
                         mc_answer,

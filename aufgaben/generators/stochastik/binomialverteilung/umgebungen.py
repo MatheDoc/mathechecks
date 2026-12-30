@@ -11,7 +11,10 @@ from aufgaben.generators.stochastik.binomialverteilung.shared import (
 )
 from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
     SCENARIOS,
-    random_variable_clause,
+    intro_with_p,
+    join_sentences,
+    random_variable_sentence,
+    sample_p,
 )
 
 
@@ -54,7 +57,7 @@ class BinomialUmgebungenGenerator(TaskGenerator):
 
             for _ in range(500):
                 n = rng.randint(35, 110)
-                p = rng.choice([x / 100 for x in range(22, 79)])
+                p = sample_p(rng, scenario)
                 mu = n * p
                 sigma = math.sqrt(n * p * (1 - p))
 
@@ -77,16 +80,7 @@ class BinomialUmgebungenGenerator(TaskGenerator):
             else:
                 raise ValueError("Konnte keine plausible Umgebungen-Aufgabe erzeugen.")
 
-            clause = random_variable_clause(scenario)
-            chance = f"Die Wahrscheinlichkeit für {scenario.success_event_accusative} beträgt {int(round(100 * p))}%."
-            p_text = f"{p:.2f}".rstrip("0").replace(".", "{,}")
-            intro = rng.choice(
-                [
-                    f"{scenario.intro_prefix} Es werden {n} {scenario.sample_object_plural} betrachtet. {clause}. {chance}",
-                    f"{scenario.intro_prefix} Die Stichprobe umfasst {n} {scenario.sample_object_plural}. {clause}. {chance}",
-                    f"{scenario.intro_prefix} {clause} mit $n = {n}$ und $p = {p_text}$.",
-                ]
-            )
+            intro = join_sentences(intro_with_p(scenario, p, n), random_variable_sentence(scenario))
             phrases = [
                 f"um {qualifiers[0]} {delta_abs} vom Erwartungswert abweicht",
                 f"um {qualifiers[1]} {rel_percent}% vom Erwartungswert abweicht",
@@ -100,7 +94,7 @@ class BinomialUmgebungenGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=intro,
-                    fragen=[f"Bestimme die Wahrscheinlichkeit, dass $X$ {phrase} (auf 4 NKS gerundet)." for phrase in phrases],
+                    fragen=[f"Bestimme die Wahrscheinlichkeit, dass $X$ {phrase}." for phrase in phrases],
                     antworten=[numerical_stochastik_calc(value) for value in probabilities],
                 )
             )

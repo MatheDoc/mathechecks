@@ -132,31 +132,24 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-<div data-ab-training="11" data-raum="2,1,2,2" data-titel="Aufgabe 3">
-<div class="ab-training-loesung" data-aufgabe="11" markdown="1">
-Abgelesene Werte dürfen um etwa 0,01 abweichen; die Balken über 18 und über 8 sind kaum zu sehen.
+<div data-ab-training="13" data-raum="2,2,1,2" data-titel="Aufgabe 3">
+<div class="ab-training-loesung" data-aufgabe="13" markdown="1">
+Abgelesene Werte dürfen um etwa 0,01 abweichen; die Balken über 0, 1, 2 und 12 sind kaum zu sehen.
 
 a)
 
 $$
 \begin{aligned}
-P(X\leq 14)&=1-\big(P(X=15)+\ldots+P(X=18)\big)\\
-&\approx 1-(0{,}17+0{,}10+0{,}03+0{,}01)=1-0{,}31=0{,}69
+P(X>7)&=P(X=8)+\ldots+P(X=12)\\
+&\approx 0{,}23+0{,}16+0{,}08+0{,}02+0{,}00=0{,}49
 \end{aligned}
 $$
 
-b) $P(X=13)\approx 0{,}20$
+b) $P(5\leq X<7)=P(X=5)+P(X=6)\approx 0{,}08+0{,}16=0{,}24$
 
-c)
+c) $P(X=8)\approx 0{,}23$
 
-$$
-\begin{aligned}
-P(X>11)&=P(X=12)+\ldots+P(X=18)\\
-&\approx 0{,}14+0{,}20+0{,}21+0{,}17+0{,}10+0{,}03+0{,}01=0{,}86
-\end{aligned}
-$$
-
-d) $P(14\leq X<16)=P(X=14)+P(X=15)\approx 0{,}21+0{,}17=0{,}38$
+d) $P(X\leq 10)=1-\big(P(X=11)+P(X=12)\big)\approx 1-0{,}02=0{,}98$
 
 </div>
 </div>

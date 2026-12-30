@@ -11,13 +11,14 @@ from aufgaben.generators.stochastik.binomialverteilung.shared import (
     prob_less_than,
     violates_probability_rounding_policy,
 )
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS, count_clause, count_sentence, join_sentences
-
-
-def _sample_parameters(rng: random.Random) -> tuple[int, float]:
-    n = rng.randint(10, 18)
-    p = rng.choice([x / 100 for x in range(20, 81)])
-    return n, p
+from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
+    SCENARIOS,
+    count_sentence,
+    intro_without_p,
+    join_sentences,
+    random_variable_sentence,
+    sample_p,
+)
 
 
 def _build_visual(n: int, p: float) -> dict:
@@ -43,7 +44,8 @@ class BinomialHistogrammeKumuliertGenerator(TaskGenerator):
             scenario = SCENARIOS[index % len(SCENARIOS)]
 
             for _ in range(220):
-                n, p = _sample_parameters(rng)
+                n = rng.randint(10, 18)
+                p = sample_p(rng, scenario)
 
                 center = int(round(n * p))
                 exact_k = min(n - 1, max(1, center + rng.randint(-2, 2)))
@@ -51,7 +53,7 @@ class BinomialHistogrammeKumuliertGenerator(TaskGenerator):
                 less_than_k = min(n, max(2, center + rng.randint(0, 4)))
 
                 lower_open = min(n - 3, max(0, center + rng.randint(-3, 0)))
-                upper_closed = min(n, max(lower_open + 2, lower_open + rng.randint(2, 5)))
+                upper_closed = min(n - 1, max(lower_open + 2, lower_open + rng.randint(2, 5)))
 
                 exact_probability = prob_exactly(n=n, p=p, k=exact_k)
                 at_least_probability = prob_at_least(n=n, p=p, k=at_least_k)
@@ -76,17 +78,11 @@ class BinomialHistogrammeKumuliertGenerator(TaskGenerator):
             else:
                 raise ValueError("Konnte keine plausiblen Histogramm-Aufgabe (kumuliert) erzeugen.")
 
-            p_percent = int(round(100 * p))
-            intro_base_variants = [
-                f"{scenario.intro_prefix} Es werden {n} {scenario.sample_object_plural} betrachtet.",
-                f"{scenario.intro_prefix} {n} {scenario.sample_object_plural} werden zufällig ausgewählt.",
-                f"{scenario.intro_prefix} In einer Stichprobe befinden sich {n} {scenario.sample_object_plural}.",
-            ]
             intro = join_sentences(
-                rng.choice(intro_base_variants),
-                "Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$.",
-                f"Dabei gibt $X$ an, {count_clause(scenario)}.",
-                "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+                intro_without_p(scenario, n),
+                random_variable_sentence(scenario, binomial=False),
+                "Das Histogramm zeigt ihre kumulierte Verteilung.",
+                "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
             )
 
             questions = [

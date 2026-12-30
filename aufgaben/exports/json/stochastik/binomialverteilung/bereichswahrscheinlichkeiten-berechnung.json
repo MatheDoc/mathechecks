@@ -1,422 +1,422 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Die Stichprobe umfasst 67 Halbleiter. Dabei liegt die Wahrscheinlichkeit für einen defekten Halbleiter bei 54 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "An einem Eisstand nehmen erfahrungsgemäß 36 % der Gäste Streusel. An einem Nachmittag kommen 90 Gäste. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 28 der Halbleiter sind funktionsfähig.",
-      "Mindestens 37 der Halbleiter sind defekt.",
-      "Weniger als 42 der Halbleiter sind defekt.",
-      "Mehr als 25 und höchstens 39 der Halbleiter sind funktionsfähig.",
-      "Mindestens 53 % der Halbleiter sind defekt.",
-      "Höchstens 24 oder mindestens 41 der Halbleiter sind defekt.",
-      "Die letzten 3 Halbleiter sind defekt."
+      "Genau 59 der Gäste nehmen keine Streusel.",
+      "Mindestens 28 der Gäste nehmen Streusel.",
+      "Weniger als 31 der Gäste nehmen Streusel.",
+      "Mehr als 48 und höchstens 65 der Gäste nehmen keine Streusel.",
+      "Höchstens 26 % der Gäste nehmen Streusel.",
+      "Höchstens 20 oder mindestens 44 der Gäste nehmen Streusel.",
+      "Die letzten 3 Gäste nehmen Streusel."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0774:0,0001}",
-      "{1:NUMERICAL:=0,4701:0,0001}",
-      "{1:NUMERICAL:=0,9045:0,0001}",
-      "{1:NUMERICAL:=0,8877:0,0001}",
-      "{1:NUMERICAL:=0,5674:0,0001}",
-      "{1:NUMERICAL:=0,1468:0,0001}",
-      "{1:NUMERICAL:=0,1575:0,0001}"
+      "{1:NUMERICAL:=0,0841:0,0001}",
+      "{1:NUMERICAL:=0,8595:0,0001}",
+      "{1:NUMERICAL:=0,3415:0,0001}",
+      "{1:NUMERICAL:=0,9367:0,0001}",
+      "{1:NUMERICAL:=0,0232:0,0001}",
+      "{1:NUMERICAL:=0,0117:0,0001}",
+      "{1:NUMERICAL:=0,0467:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Es werden 65 Passagiere betrachtet. Die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein beträgt 41 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "Eine Basketballerin verwandelt 68 % ihrer Freiwürfe. Im Training wirft sie 41-mal. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 37 der Passagiere haben einen gültigen Fahrschein.",
-      "Mindestens 25 der Passagiere haben keinen gültigen Fahrschein.",
-      "Weniger als 44 der Passagiere haben einen gültigen Fahrschein.",
-      "Mehr als 23 und höchstens 46 der Passagiere haben einen gültigen Fahrschein.",
-      "Höchstens 36 % der Passagiere haben einen gültigen Fahrschein.",
-      "Höchstens 28 oder mindestens 45 der Passagiere haben einen gültigen Fahrschein.",
-      "Die ersten 4 Passagiere haben keinen gültigen Fahrschein."
+      "Genau 13 der Freiwürfe gehen daneben.",
+      "Mindestens 26 der Freiwürfe gehen in den Korb.",
+      "Weniger als 13 der Freiwürfe gehen daneben.",
+      "Mehr als 9 und höchstens 17 der Freiwürfe gehen daneben.",
+      "Mindestens 29 % der Freiwürfe gehen daneben.",
+      "Höchstens 8 oder mindestens 18 der Freiwürfe gehen daneben.",
+      "Die letzten 3 Freiwürfe gehen in den Korb."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0940:0,0001}",
-      "{1:NUMERICAL:=0,7041:0,0001}",
-      "{1:NUMERICAL:=0,9041:0,0001}",
-      "{1:NUMERICAL:=0,9816:0,0001}",
-      "{1:NUMERICAL:=0,0001:0,0001}",
-      "{1:NUMERICAL:=0,0657:0,0001}",
-      "{1:NUMERICAL:=0,0283:0,0001}"
+      "{1:NUMERICAL:=0,1328:0,0001}",
+      "{1:NUMERICAL:=0,7893:0,0001}",
+      "{1:NUMERICAL:=0,4256:0,0001}",
+      "{1:NUMERICAL:=0,8158:0,0001}",
+      "{1:NUMERICAL:=0,7009:0,0001}",
+      "{1:NUMERICAL:=0,1304:0,0001}",
+      "{1:NUMERICAL:=0,3144:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Es werden 81 Bestellungen betrachtet. Die Wahrscheinlichkeit für eine Bestellung mit Streuseln beträgt 46 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "Bei der theoretischen Führerscheinprüfung fallen 46 % der Prüflinge durch. In einem Monat treten 87 Prüflinge an. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 43 der Bestellungen enthalten Streusel.",
-      "Mindestens 39 der Bestellungen enthalten Streusel.",
-      "Weniger als 51 der Bestellungen enthalten keine Streusel.",
-      "Mehr als 34 und höchstens 50 der Bestellungen enthalten Streusel.",
-      "Mindestens 52 % der Bestellungen enthalten Streusel.",
-      "Höchstens 21 oder mindestens 52 der Bestellungen enthalten Streusel.",
-      "Die letzten 2 Bestellungen enthalten keine Streusel."
+      "Genau 48 der Prüflinge bestehen die Prüfung.",
+      "Mindestens 40 der Prüflinge bestehen die Prüfung nicht.",
+      "Weniger als 55 der Prüflinge bestehen die Prüfung.",
+      "Mehr als 34 und höchstens 53 der Prüflinge bestehen die Prüfung.",
+      "Höchstens 39 % der Prüflinge bestehen die Prüfung nicht.",
+      "Höchstens 34 oder mindestens 64 der Prüflinge bestehen die Prüfung.",
+      "Die letzten 3 Prüflinge bestehen die Prüfung nicht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0392:0,0001}",
-      "{1:NUMERICAL:=0,3901:0,0001}",
-      "{1:NUMERICAL:=0,9349:0,0001}",
-      "{1:NUMERICAL:=0,7285:0,0001}",
-      "{1:NUMERICAL:=0,1215:0,0001}",
-      "{1:NUMERICAL:=0,0009:0,0001}",
-      "{1:NUMERICAL:=0,2916:0,0001}"
+      "{1:NUMERICAL:=0,0837:0,0001}",
+      "{1:NUMERICAL:=0,5434:0,0001}",
+      "{1:NUMERICAL:=0,9479:0,0001}",
+      "{1:NUMERICAL:=0,9166:0,0001}",
+      "{1:NUMERICAL:=0,0798:0,0001}",
+      "{1:NUMERICAL:=0,0038:0,0001}",
+      "{1:NUMERICAL:=0,0973:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. Es werden 77 Freiwürfe betrachtet. Die Wahrscheinlichkeit für einen Treffer beträgt 56 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einer Kantine wählen 36 % der Gäste das vegetarische Gericht. Heute essen dort 42 Gäste. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 51 der Freiwürfe werden verwandelt.",
-      "Mindestens 43 der Freiwürfe werden verwandelt.",
-      "Weniger als 42 der Freiwürfe werden nicht verwandelt.",
-      "Mehr als 23 und höchstens 40 der Freiwürfe werden nicht verwandelt.",
-      "Höchstens 36 % der Freiwürfe werden verwandelt.",
-      "Höchstens 28 oder mindestens 42 der Freiwürfe werden nicht verwandelt.",
-      "Die ersten 3 Freiwürfe werden nicht verwandelt."
+      "Genau 13 der Gäste wählen das vegetarische Gericht.",
+      "Mindestens 12 der Gäste wählen das vegetarische Gericht.",
+      "Weniger als 27 der Gäste wählen das vegetarische Gericht nicht.",
+      "Mehr als 22 und höchstens 35 der Gäste wählen das vegetarische Gericht nicht.",
+      "Höchstens 40 % der Gäste wählen das vegetarische Gericht.",
+      "Höchstens 22 oder mindestens 36 der Gäste wählen das vegetarische Gericht nicht.",
+      "Die ersten 4 Gäste wählen das vegetarische Gericht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0179:0,0001}",
-      "{1:NUMERICAL:=0,5583:0,0001}",
-      "{1:NUMERICAL:=0,9594:0,0001}",
-      "{1:NUMERICAL:=0,9275:0,0001}",
-      "{1:NUMERICAL:=0,0002:0,0001}",
-      "{1:NUMERICAL:=0,1484:0,0001}",
-      "{1:NUMERICAL:=0,0852:0,0001}"
+      "{1:NUMERICAL:=0,1042:0,0001}",
+      "{1:NUMERICAL:=0,8791:0,0001}",
+      "{1:NUMERICAL:=0,4456:0,0001}",
+      "{1:NUMERICAL:=0,9171:0,0001}",
+      "{1:NUMERICAL:=0,6755:0,0001}",
+      "{1:NUMERICAL:=0,0829:0,0001}",
+      "{1:NUMERICAL:=0,0168:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Personalabteilung wertet Eignungstests von Bewerbern aus. 52 Bewerber werden zufällig ausgewählt. Die Wahrscheinlichkeit für einen erfolgreichen Bewerber beträgt jeweils 23 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einer Bäckerei zahlen 69 % der Kunden mit Karte. An einem Vormittag kommen 33 Kunden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 9 der Bewerber sind erfolgreich.",
-      "Mindestens 32 der Bewerber sind nicht erfolgreich.",
-      "Weniger als 49 der Bewerber sind nicht erfolgreich.",
-      "Mehr als 32 und höchstens 49 der Bewerber sind nicht erfolgreich.",
-      "Höchstens 70 % der Bewerber sind nicht erfolgreich.",
-      "Höchstens 30 oder mindestens 49 der Bewerber sind nicht erfolgreich.",
-      "Die ersten 3 Bewerber sind nicht erfolgreich."
+      "Genau 21 der Kunden zahlen mit Karte.",
+      "Mindestens 9 der Kunden zahlen bar.",
+      "Weniger als 24 der Kunden zahlen mit Karte.",
+      "Mehr als 16 und höchstens 28 der Kunden zahlen mit Karte.",
+      "Höchstens 80 % der Kunden zahlen mit Karte.",
+      "Höchstens 4 oder mindestens 13 der Kunden zahlen bar.",
+      "Die ersten 3 Kunden zahlen bar."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0872:0,0001}",
-      "{1:NUMERICAL:=0,9962:0,0001}",
-      "{1:NUMERICAL:=0,9991:0,0001}",
-      "{1:NUMERICAL:=0,9910:0,0001}",
-      "{1:NUMERICAL:=0,1233:0,0001}",
-      "{1:NUMERICAL:=0,0024:0,0001}",
-      "{1:NUMERICAL:=0,4565:0,0001}"
+      "{1:NUMERICAL:=0,1154:0,0001}",
+      "{1:NUMERICAL:=0,7376:0,0001}",
+      "{1:NUMERICAL:=0,5993:0,0001}",
+      "{1:NUMERICAL:=0,9779:0,0001}",
+      "{1:NUMERICAL:=0,9243:0,0001}",
+      "{1:NUMERICAL:=0,2057:0,0001}",
+      "{1:NUMERICAL:=0,0298:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. 42 Prüfungen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine nicht bestandene Prüfung beträgt jeweils 56 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "An einer großen Schule kommen 32 % der Jugendlichen mit dem Fahrrad. Die Schülerzeitung befragt 60 zufällig ausgewählte Jugendliche. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 22 der Prüfungen werden bestanden.",
-      "Mindestens 24 der Prüfungen werden nicht bestanden.",
-      "Weniger als 19 der Prüfungen werden bestanden.",
-      "Mehr als 16 und höchstens 20 der Prüfungen werden bestanden.",
-      "Mindestens 69 % der Prüfungen werden bestanden.",
-      "Höchstens 12 oder mindestens 32 der Prüfungen werden nicht bestanden.",
-      "Die letzten 2 Prüfungen werden bestanden."
+      "Genau 14 der Jugendlichen kommen mit dem Fahrrad.",
+      "Mindestens 16 der Jugendlichen kommen mit dem Fahrrad.",
+      "Weniger als 38 der Jugendlichen kommen nicht mit dem Fahrrad.",
+      "Mehr als 35 und höchstens 50 der Jugendlichen kommen nicht mit dem Fahrrad.",
+      "Mindestens 59 % der Jugendlichen kommen nicht mit dem Fahrrad.",
+      "Höchstens 30 oder mindestens 55 der Jugendlichen kommen nicht mit dem Fahrrad.",
+      "Die ersten 3 Jugendlichen kommen nicht mit dem Fahrrad."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0677:0,0001}",
-      "{1:NUMERICAL:=0,5050:0,0001}",
-      "{1:NUMERICAL:=0,5050:0,0001}",
-      "{1:NUMERICAL:=0,4653:0,0001}",
-      "{1:NUMERICAL:=0,0009:0,0001}",
-      "{1:NUMERICAL:=0,0058:0,0001}",
-      "{1:NUMERICAL:=0,1936:0,0001}"
+      "{1:NUMERICAL:=0,0404:0,0001}",
+      "{1:NUMERICAL:=0,8474:0,0001}",
+      "{1:NUMERICAL:=0,1798:0,0001}",
+      "{1:NUMERICAL:=0,9244:0,0001}",
+      "{1:NUMERICAL:=0,9267:0,0001}",
+      "{1:NUMERICAL:=0,0028:0,0001}",
+      "{1:NUMERICAL:=0,3144:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. 63 Turnschuhe werden zufällig ausgewählt. Die Wahrscheinlichkeit für einen gefälschten Turnschuh beträgt jeweils 20 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "Auf einer Videoplattform werden 75 % der Werbeclips übersprungen. Für eine Statistik werden 32 Werbeclips zufällig ausgewählt. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 42 der Turnschuhe sind echt.",
-      "Mindestens 12 der Turnschuhe sind gefälscht.",
-      "Weniger als 47 der Turnschuhe sind echt.",
-      "Mehr als 7 und höchstens 14 der Turnschuhe sind gefälscht.",
-      "Mindestens 61 % der Turnschuhe sind echt.",
-      "Höchstens 10 oder mindestens 18 der Turnschuhe sind gefälscht.",
-      "Die ersten 5 Turnschuhe sind echt."
+      "Genau 7 der Werbeclips werden nicht übersprungen.",
+      "Mindestens 22 der Werbeclips werden übersprungen.",
+      "Weniger als 10 der Werbeclips werden nicht übersprungen.",
+      "Mehr als 7 und höchstens 10 der Werbeclips werden nicht übersprungen.",
+      "Höchstens 26 % der Werbeclips werden nicht übersprungen.",
+      "Höchstens 14 oder mindestens 28 der Werbeclips werden übersprungen.",
+      "Die letzten 4 Werbeclips werden nicht übersprungen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0049:0,0001}",
-      "{1:NUMERICAL:=0,6246:0,0001}",
-      "{1:NUMERICAL:=0,1120:0,0001}",
-      "{1:NUMERICAL:=0,6845:0,0001}",
-      "{1:NUMERICAL:=0,9997:0,0001}",
-      "{1:NUMERICAL:=0,3259:0,0001}",
-      "{1:NUMERICAL:=0,3277:0,0001}"
+      "{1:NUMERICAL:=0,1546:0,0001}",
+      "{1:NUMERICAL:=0,8464:0,0001}",
+      "{1:NUMERICAL:=0,7367:0,0001}",
+      "{1:NUMERICAL:=0,4139:0,0001}",
+      "{1:NUMERICAL:=0,5935:0,0001}",
+      "{1:NUMERICAL:=0,0699:0,0001}",
+      "{1:NUMERICAL:=0,0039:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Es werden 23 Torschüsse betrachtet. Die Wahrscheinlichkeit für einen Fehlschuss beträgt 60 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "Bei einem Onlineshop für Schuhe werden 44 % der Bestellungen zurückgeschickt. An einem Tag gehen 44 Bestellungen ein. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 11 der Torschüsse gehen ins Tor.",
-      "Mindestens 11 der Torschüsse verfehlen das Tor.",
-      "Weniger als 17 der Torschüsse verfehlen das Tor.",
-      "Mehr als 7 und höchstens 10 der Torschüsse gehen ins Tor.",
-      "Mindestens 70 % der Torschüsse gehen ins Tor.",
-      "Höchstens 5 oder mindestens 13 der Torschüsse gehen ins Tor.",
-      "Die letzten 2 Torschüsse gehen ins Tor."
+      "Genau 23 der Bestellungen werden zurückgeschickt.",
+      "Mindestens 20 der Bestellungen werden behalten.",
+      "Weniger als 20 der Bestellungen werden zurückgeschickt.",
+      "Mehr als 23 und höchstens 26 der Bestellungen werden behalten.",
+      "Mindestens 42 % der Bestellungen werden zurückgeschickt.",
+      "Höchstens 11 oder mindestens 29 der Bestellungen werden behalten.",
+      "Die ersten 4 Bestellungen werden behalten."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,1234:0,0001}",
-      "{1:NUMERICAL:=0,9187:0,0001}",
-      "{1:NUMERICAL:=0,8760:0,0001}",
-      "{1:NUMERICAL:=0,4756:0,0001}",
-      "{1:NUMERICAL:=0,0010:0,0001}",
-      "{1:NUMERICAL:=0,1353:0,0001}",
-      "{1:NUMERICAL:=0,1600:0,0001}"
+      "{1:NUMERICAL:=0,0653:0,0001}",
+      "{1:NUMERICAL:=0,9402:0,0001}",
+      "{1:NUMERICAL:=0,5194:0,0001}",
+      "{1:NUMERICAL:=0,3494:0,0001}",
+      "{1:NUMERICAL:=0,6006:0,0001}",
+      "{1:NUMERICAL:=0,1199:0,0001}",
+      "{1:NUMERICAL:=0,0983:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Es werden 41 befragte Mitarbeitende betrachtet. Die Wahrscheinlichkeit für eine zufriedene Person beträgt 55 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "An einem Bahnhof sind erfahrungsgemäß 64 % der Züge pünktlich. An einem Tag halten dort 50 Züge. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 19 der befragten Mitarbeitenden sind zufrieden.",
-      "Mindestens 18 der befragten Mitarbeitenden sind zufrieden.",
-      "Weniger als 24 der befragten Mitarbeitenden sind zufrieden.",
-      "Mehr als 19 und höchstens 26 der befragten Mitarbeitenden sind zufrieden.",
-      "Mindestens 44 % der befragten Mitarbeitenden sind unzufrieden.",
-      "Höchstens 15 oder mindestens 21 der befragten Mitarbeitenden sind unzufrieden.",
-      "Die letzten 3 befragten Mitarbeitenden sind unzufrieden."
+      "Genau 33 der Züge sind pünktlich.",
+      "Mindestens 29 der Züge sind pünktlich.",
+      "Weniger als 19 der Züge sind verspätet.",
+      "Mehr als 17 und höchstens 19 der Züge sind verspätet.",
+      "Mindestens 44 % der Züge sind verspätet.",
+      "Höchstens 15 oder mindestens 43 der Züge sind pünktlich.",
+      "Die ersten 4 Züge sind verspätet."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0670:0,0001}",
-      "{1:NUMERICAL:=0,9432:0,0001}",
-      "{1:NUMERICAL:=0,6152:0,0001}",
-      "{1:NUMERICAL:=0,7242:0,0001}",
-      "{1:NUMERICAL:=0,4916:0,0001}",
-      "{1:NUMERICAL:=0,4367:0,0001}",
-      "{1:NUMERICAL:=0,0911:0,0001}"
+      "{1:NUMERICAL:=0,1133:0,0001}",
+      "{1:NUMERICAL:=0,8487:0,0001}",
+      "{1:NUMERICAL:=0,5638:0,0001}",
+      "{1:NUMERICAL:=0,2276:0,0001}",
+      "{1:NUMERICAL:=0,1513:0,0001}",
+      "{1:NUMERICAL:=0,0005:0,0001}",
+      "{1:NUMERICAL:=0,0168:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. 57 Bestellungen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine vegetarische Bestellung beträgt jeweils 61 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "Der Kundendienst eines Internetanbieters löst 62 % der Probleme gleich beim ersten Anruf. In einer Stunde werden 28 Probleme gemeldet. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 27 der Bestellungen sind mit Fleisch.",
-      "Mindestens 34 der Bestellungen sind vegetarisch.",
-      "Weniger als 27 der Bestellungen sind mit Fleisch.",
-      "Mehr als 28 und höchstens 40 der Bestellungen sind vegetarisch.",
-      "Mindestens 68 % der Bestellungen sind vegetarisch.",
-      "Höchstens 13 oder mindestens 32 der Bestellungen sind mit Fleisch.",
-      "Die ersten 5 Bestellungen sind vegetarisch."
+      "Genau 10 der Probleme werden nicht beim ersten Anruf gelöst.",
+      "Mindestens 17 der Probleme werden beim ersten Anruf gelöst.",
+      "Weniger als 11 der Probleme werden nicht beim ersten Anruf gelöst.",
+      "Mehr als 12 und höchstens 19 der Probleme werden beim ersten Anruf gelöst.",
+      "Mindestens 32 % der Probleme werden nicht beim ersten Anruf gelöst.",
+      "Höchstens 9 oder mindestens 23 der Probleme werden beim ersten Anruf gelöst.",
+      "Die ersten 4 Probleme werden beim ersten Anruf gelöst."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0463:0,0001}",
-      "{1:NUMERICAL:=0,6381:0,0001}",
-      "{1:NUMERICAL:=0,8763:0,0001}",
-      "{1:NUMERICAL:=0,8967:0,0001}",
-      "{1:NUMERICAL:=0,1555:0,0001}",
-      "{1:NUMERICAL:=0,0138:0,0001}",
-      "{1:NUMERICAL:=0,0845:0,0001}"
+      "{1:NUMERICAL:=0,1510:0,0001}",
+      "{1:NUMERICAL:=0,6361:0,0001}",
+      "{1:NUMERICAL:=0,4846:0,0001}",
+      "{1:NUMERICAL:=0,7651:0,0001}",
+      "{1:NUMERICAL:=0,7960:0,0001}",
+      "{1:NUMERICAL:=0,0202:0,0001}",
+      "{1:NUMERICAL:=0,1478:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. 70 Pflanzen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine zu trockene Pflanze beträgt jeweils 51 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einer Gärtnerei keimen 62 % der Paprikasamen in der ersten Woche. Heute werden 41 Samen ausgesät. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 35 der Pflanzen sind ausreichend bewässert.",
-      "Mindestens 37 der Pflanzen sind zu trocken.",
-      "Weniger als 36 der Pflanzen sind ausreichend bewässert.",
-      "Mehr als 27 und höchstens 40 der Pflanzen sind ausreichend bewässert.",
-      "Mindestens 50 % der Pflanzen sind ausreichend bewässert.",
-      "Höchstens 28 oder mindestens 48 der Pflanzen sind zu trocken.",
-      "Die letzten 2 Pflanzen sind zu trocken."
+      "Genau 18 der Samen keimen nicht in der ersten Woche.",
+      "Mindestens 21 der Samen keimen in der ersten Woche.",
+      "Weniger als 14 der Samen keimen nicht in der ersten Woche.",
+      "Mehr als 17 und höchstens 28 der Samen keimen in der ersten Woche.",
+      "Höchstens 73 % der Samen keimen in der ersten Woche.",
+      "Höchstens 9 oder mindestens 20 der Samen keimen nicht in der ersten Woche.",
+      "Die letzten 5 Samen keimen in der ersten Woche."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0937:0,0001}",
-      "{1:NUMERICAL:=0,4245:0,0001}",
-      "{1:NUMERICAL:=0,6131:0,0001}",
-      "{1:NUMERICAL:=0,8795:0,0001}",
-      "{1:NUMERICAL:=0,4806:0,0001}",
-      "{1:NUMERICAL:=0,0445:0,0001}",
-      "{1:NUMERICAL:=0,2601:0,0001}"
+      "{1:NUMERICAL:=0,0926:0,0001}",
+      "{1:NUMERICAL:=0,9417:0,0001}",
+      "{1:NUMERICAL:=0,2542:0,0001}",
+      "{1:NUMERICAL:=0,8330:0,0001}",
+      "{1:NUMERICAL:=0,9074:0,0001}",
+      "{1:NUMERICAL:=0,1269:0,0001}",
+      "{1:NUMERICAL:=0,0916:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. 87 Werkzeuge werden zufällig ausgewählt. Die Wahrscheinlichkeit für ein Werkzeug mit Akku beträgt jeweils 56 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einem Sportverein lesen 31 % der Mitglieder den Newsletter. Der Vorstand befragt 93 zufällig ausgewählte Mitglieder. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 44 der Werkzeuge werden mit Akku betrieben.",
-      "Mindestens 38 der Werkzeuge werden mit Kabel betrieben.",
-      "Weniger als 53 der Werkzeuge werden mit Akku betrieben.",
-      "Mehr als 35 und höchstens 49 der Werkzeuge werden mit Kabel betrieben.",
-      "Höchstens 65 % der Werkzeuge werden mit Akku betrieben.",
-      "Höchstens 19 oder mindestens 48 der Werkzeuge werden mit Kabel betrieben.",
-      "Die letzten 2 Werkzeuge werden mit Akku betrieben."
+      "Genau 63 der Mitglieder lesen den Newsletter nicht.",
+      "Mindestens 63 der Mitglieder lesen den Newsletter nicht.",
+      "Weniger als 71 der Mitglieder lesen den Newsletter nicht.",
+      "Mehr als 52 und höchstens 73 der Mitglieder lesen den Newsletter nicht.",
+      "Höchstens 31 % der Mitglieder lesen den Newsletter.",
+      "Höchstens 54 oder mindestens 87 der Mitglieder lesen den Newsletter nicht.",
+      "Die letzten 4 Mitglieder lesen den Newsletter."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0509:0,0001}",
-      "{1:NUMERICAL:=0,5652:0,0001}",
-      "{1:NUMERICAL:=0,7924:0,0001}",
-      "{1:NUMERICAL:=0,7169:0,0001}",
-      "{1:NUMERICAL:=0,9546:0,0001}",
-      "{1:NUMERICAL:=0,0236:0,0001}",
-      "{1:NUMERICAL:=0,3136:0,0001}"
+      "{1:NUMERICAL:=0,0853:0,0001}",
+      "{1:NUMERICAL:=0,6504:0,0001}",
+      "{1:NUMERICAL:=0,9245:0,0001}",
+      "{1:NUMERICAL:=0,9790:0,0001}",
+      "{1:NUMERICAL:=0,4762:0,0001}",
+      "{1:NUMERICAL:=0,0168:0,0001}",
+      "{1:NUMERICAL:=0,0092:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. 53 Computer werden zufällig ausgewählt. Die Wahrscheinlichkeit für einen Computer ohne ausreichenden Virenschutz beträgt jeweils 39 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einer Region haben 37 % der Menschen die Blutgruppe A. Zu einem Blutspendetermin kommen 91 Personen. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 15 der Computer haben keinen ausreichenden Virenschutz.",
-      "Mindestens 33 der Computer haben einen ausreichenden Virenschutz.",
-      "Weniger als 37 der Computer haben einen ausreichenden Virenschutz.",
-      "Mehr als 20 und höchstens 38 der Computer haben einen ausreichenden Virenschutz.",
-      "Mindestens 36 % der Computer haben keinen ausreichenden Virenschutz.",
-      "Höchstens 14 oder mindestens 29 der Computer haben keinen ausreichenden Virenschutz.",
-      "Die letzten 5 Computer haben einen ausreichenden Virenschutz."
+      "Genau 50 der Personen haben eine andere Blutgruppe als A.",
+      "Mindestens 50 der Personen haben eine andere Blutgruppe als A.",
+      "Weniger als 63 der Personen haben eine andere Blutgruppe als A.",
+      "Mehr als 37 und höchstens 68 der Personen haben eine andere Blutgruppe als A.",
+      "Höchstens 41 % der Personen haben die Blutgruppe A.",
+      "Höchstens 19 oder mindestens 41 der Personen haben die Blutgruppe A.",
+      "Die ersten 5 Personen haben eine andere Blutgruppe als A."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0319:0,0001}",
-      "{1:NUMERICAL:=0,4851:0,0001}",
-      "{1:NUMERICAL:=0,8809:0,0001}",
-      "{1:NUMERICAL:=0,9608:0,0001}",
-      "{1:NUMERICAL:=0,6254:0,0001}",
-      "{1:NUMERICAL:=0,0533:0,0001}",
-      "{1:NUMERICAL:=0,0845:0,0001}"
+      "{1:NUMERICAL:=0,0244:0,0001}",
+      "{1:NUMERICAL:=0,9541:0,0001}",
+      "{1:NUMERICAL:=0,8698:0,0001}",
+      "{1:NUMERICAL:=0,9936:0,0001}",
+      "{1:NUMERICAL:=0,7980:0,0001}",
+      "{1:NUMERICAL:=0,0710:0,0001}",
+      "{1:NUMERICAL:=0,0992:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. Die Stichprobe umfasst 59 Krüge. Dabei liegt die Wahrscheinlichkeit für einen Krug mit Kratzer bei 64 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einer Regionalbahn haben 64 % der Fahrgäste ein Monatsticket. An einem Morgen zeigen 61 Fahrgäste ihren Fahrschein. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 34 der Krüge haben Kratzer.",
-      "Mindestens 22 der Krüge haben keine Kratzer.",
-      "Weniger als 36 der Krüge haben Kratzer.",
-      "Mehr als 13 und höchstens 22 der Krüge haben keine Kratzer.",
-      "Höchstens 59 % der Krüge haben Kratzer.",
-      "Höchstens 9 oder mindestens 25 der Krüge haben keine Kratzer.",
-      "Die ersten 3 Krüge haben Kratzer."
+      "Genau 27 der Fahrgäste haben kein Monatsticket.",
+      "Mindestens 38 der Fahrgäste haben ein Monatsticket.",
+      "Weniger als 19 der Fahrgäste haben kein Monatsticket.",
+      "Mehr als 34 und höchstens 50 der Fahrgäste haben ein Monatsticket.",
+      "Höchstens 32 % der Fahrgäste haben kein Monatsticket.",
+      "Höchstens 22 oder mindestens 51 der Fahrgäste haben ein Monatsticket.",
+      "Die letzten 4 Fahrgäste haben kein Monatsticket."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0629:0,0001}",
-      "{1:NUMERICAL:=0,4669:0,0001}",
-      "{1:NUMERICAL:=0,2675:0,0001}",
-      "{1:NUMERICAL:=0,6224:0,0001}",
-      "{1:NUMERICAL:=0,1876:0,0001}",
-      "{1:NUMERICAL:=0,1879:0,0001}",
-      "{1:NUMERICAL:=0,2621:0,0001}"
+      "{1:NUMERICAL:=0,0425:0,0001}",
+      "{1:NUMERICAL:=0,6630:0,0001}",
+      "{1:NUMERICAL:=0,1785:0,0001}",
+      "{1:NUMERICAL:=0,8855:0,0001}",
+      "{1:NUMERICAL:=0,2583:0,0001}",
+      "{1:NUMERICAL:=0,0006:0,0001}",
+      "{1:NUMERICAL:=0,0168:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. Es werden 25 angezeigte Empfehlungen betrachtet. Die Wahrscheinlichkeit für eine angeklickte Empfehlung beträgt 39 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einem Kino kaufen 58 % der Besucher Popcorn. Zur Abendvorstellung kommen 94 Besucher. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 11 der angezeigten Empfehlungen werden nicht angeklickt.",
-      "Mindestens 15 der angezeigten Empfehlungen werden nicht angeklickt.",
-      "Weniger als 9 der angezeigten Empfehlungen werden angeklickt.",
-      "Mehr als 9 und höchstens 20 der angezeigten Empfehlungen werden nicht angeklickt.",
-      "Mindestens 36 % der angezeigten Empfehlungen werden nicht angeklickt.",
-      "Höchstens 12 oder mindestens 20 der angezeigten Empfehlungen werden nicht angeklickt.",
-      "Die letzten 3 angezeigten Empfehlungen werden nicht angeklickt."
+      "Genau 31 der Besucher kaufen kein Popcorn.",
+      "Mindestens 37 der Besucher kaufen kein Popcorn.",
+      "Weniger als 57 der Besucher kaufen Popcorn.",
+      "Mehr als 37 und höchstens 58 der Besucher kaufen Popcorn.",
+      "Mindestens 48 % der Besucher kaufen Popcorn.",
+      "Höchstens 34 oder mindestens 69 der Besucher kaufen Popcorn.",
+      "Die letzten 2 Besucher kaufen Popcorn."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0365:0,0001}",
-      "{1:NUMERICAL:=0,6257:0,0001}",
-      "{1:NUMERICAL:=0,3086:0,0001}",
-      "{1:NUMERICAL:=0,9777:0,0001}",
-      "{1:NUMERICAL:=0,9968:0,0001}",
-      "{1:NUMERICAL:=0,1670:0,0001}",
-      "{1:NUMERICAL:=0,2270:0,0001}"
+      "{1:NUMERICAL:=0,0174:0,0001}",
+      "{1:NUMERICAL:=0,7320:0,0001}",
+      "{1:NUMERICAL:=0,6587:0,0001}",
+      "{1:NUMERICAL:=0,7965:0,0001}",
+      "{1:NUMERICAL:=0,9696:0,0001}",
+      "{1:NUMERICAL:=0,0014:0,0001}",
+      "{1:NUMERICAL:=0,3364:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. Die Stichprobe umfasst 46 Pakete. Dabei liegt die Wahrscheinlichkeit für ein Paket mit Gutschein bei 38 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einer Stadt tragen 38 % der Radfahrer einen Helm. Bei einer Verkehrszählung werden 45 Radfahrer erfasst. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 14 der Pakete enthalten einen Gutschein.",
-      "Mindestens 23 der Pakete enthalten keinen Gutschein.",
-      "Weniger als 20 der Pakete enthalten einen Gutschein.",
-      "Mehr als 16 und höchstens 21 der Pakete enthalten einen Gutschein.",
-      "Mindestens 52 % der Pakete enthalten keinen Gutschein.",
-      "Höchstens 9 oder mindestens 25 der Pakete enthalten einen Gutschein.",
-      "Die ersten 5 Pakete enthalten einen Gutschein."
+      "Genau 31 der Radfahrer tragen keinen Helm.",
+      "Mindestens 23 der Radfahrer tragen keinen Helm.",
+      "Weniger als 30 der Radfahrer tragen keinen Helm.",
+      "Mehr als 14 und höchstens 19 der Radfahrer tragen einen Helm.",
+      "Höchstens 52 % der Radfahrer tragen keinen Helm.",
+      "Höchstens 8 oder mindestens 18 der Radfahrer tragen einen Helm.",
+      "Die letzten 3 Radfahrer tragen keinen Helm."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0714:0,0001}",
-      "{1:NUMERICAL:=0,9648:0,0001}",
-      "{1:NUMERICAL:=0,7326:0,0001}",
-      "{1:NUMERICAL:=0,5007:0,0001}",
-      "{1:NUMERICAL:=0,9349:0,0001}",
-      "{1:NUMERICAL:=0,0236:0,0001}",
-      "{1:NUMERICAL:=0,0079:0,0001}"
+      "{1:NUMERICAL:=0,0801:0,0001}",
+      "{1:NUMERICAL:=0,9498:0,0001}",
+      "{1:NUMERICAL:=0,6848:0,0001}",
+      "{1:NUMERICAL:=0,5572:0,0001}",
+      "{1:NUMERICAL:=0,0895:0,0001}",
+      "{1:NUMERICAL:=0,4493:0,0001}",
+      "{1:NUMERICAL:=0,2383:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. Es werden 58 gedruckte Seiten betrachtet. Die Wahrscheinlichkeit für eine Seite mit Rechtschreibfehler beträgt 35 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "Eine Wetter-App hat ein helles und ein dunkles Design. Das dunkle verwenden 67 % der Nutzer. Für eine Auswertung werden 39 Nutzer zufällig ausgewählt. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 33 der Seiten enthalten keine Rechtschreibfehler.",
-      "Mindestens 16 der Seiten enthalten Rechtschreibfehler.",
-      "Weniger als 25 der Seiten enthalten Rechtschreibfehler.",
-      "Mehr als 24 und höchstens 49 der Seiten enthalten keine Rechtschreibfehler.",
-      "Höchstens 53 % der Seiten enthalten Rechtschreibfehler.",
-      "Höchstens 11 oder mindestens 29 der Seiten enthalten Rechtschreibfehler.",
-      "Die letzten 4 Seiten enthalten Rechtschreibfehler."
+      "Genau 24 der Nutzer verwenden das dunkle Design.",
+      "Mindestens 25 der Nutzer verwenden das dunkle Design.",
+      "Weniger als 30 der Nutzer verwenden das dunkle Design.",
+      "Mehr als 19 und höchstens 34 der Nutzer verwenden das dunkle Design.",
+      "Mindestens 32 % der Nutzer verwenden das helle Design.",
+      "Höchstens 8 oder mindestens 17 der Nutzer verwenden das helle Design.",
+      "Die letzten 3 Nutzer verwenden das helle Design."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0467:0,0001}",
-      "{1:NUMERICAL:=0,9089:0,0001}",
-      "{1:NUMERICAL:=0,8755:0,0001}",
-      "{1:NUMERICAL:=0,9995:0,0001}",
-      "{1:NUMERICAL:=0,9970:0,0001}",
-      "{1:NUMERICAL:=0,0192:0,0001}",
-      "{1:NUMERICAL:=0,0150:0,0001}"
+      "{1:NUMERICAL:=0,1009:0,0001}",
+      "{1:NUMERICAL:=0,7149:0,0001}",
+      "{1:NUMERICAL:=0,8761:0,0001}",
+      "{1:NUMERICAL:=0,9852:0,0001}",
+      "{1:NUMERICAL:=0,5424:0,0001}",
+      "{1:NUMERICAL:=0,1740:0,0001}",
+      "{1:NUMERICAL:=0,0359:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Es werden 32 Wasserproben betrachtet. Die Wahrscheinlichkeit für eine auffällige Wasserprobe beträgt 53 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "Auf einem Schulfest gewinnt man am Glücksrad mit einer Wahrscheinlichkeit von 22 %. Das Rad wird 87-mal gedreht. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 14 der Wasserproben sind auffällig.",
-      "Mindestens 15 der Wasserproben sind unauffällig.",
-      "Weniger als 18 der Wasserproben sind auffällig.",
-      "Mehr als 13 und höchstens 19 der Wasserproben sind unauffällig.",
-      "Höchstens 38 % der Wasserproben sind auffällig.",
-      "Höchstens 6 oder mindestens 16 der Wasserproben sind unauffällig.",
-      "Die letzten 3 Wasserproben sind auffällig."
+      "Genau 66 der Drehungen bringen keinen Gewinn.",
+      "Mindestens 67 der Drehungen bringen keinen Gewinn.",
+      "Weniger als 18 der Drehungen bringen einen Gewinn.",
+      "Mehr als 60 und höchstens 86 der Drehungen bringen keinen Gewinn.",
+      "Höchstens 33 % der Drehungen bringen einen Gewinn.",
+      "Höchstens 13 oder mindestens 22 der Drehungen bringen einen Gewinn.",
+      "Die ersten 2 Drehungen bringen einen Gewinn."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0815:0,0001}",
-      "{1:NUMERICAL:=0,5743:0,0001}",
-      "{1:NUMERICAL:=0,5743:0,0001}",
-      "{1:NUMERICAL:=0,6490:0,0001}",
-      "{1:NUMERICAL:=0,0570:0,0001}",
-      "{1:NUMERICAL:=0,4349:0,0001}",
-      "{1:NUMERICAL:=0,1489:0,0001}"
+      "{1:NUMERICAL:=0,0889:0,0001}",
+      "{1:NUMERICAL:=0,6454:0,0001}",
+      "{1:NUMERICAL:=0,3431:0,0001}",
+      "{1:NUMERICAL:=0,9680:0,0001}",
+      "{1:NUMERICAL:=0,9901:0,0001}",
+      "{1:NUMERICAL:=0,3335:0,0001}",
+      "{1:NUMERICAL:=0,0484:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. 36 Serviceanfragen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage beträgt jeweils 63 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "In einem Hotel ist bei 57 % der Buchungen das Frühstück dabei. Im Mai gehen 83 Buchungen ein. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 18 der Anfragen werden im Erstkontakt gelöst.",
-      "Mindestens 22 der Anfragen werden im Erstkontakt gelöst.",
-      "Weniger als 24 der Anfragen werden im Erstkontakt gelöst.",
-      "Mehr als 20 und höchstens 24 der Anfragen werden im Erstkontakt gelöst.",
-      "Mindestens 45 % der Anfragen werden im Erstkontakt gelöst.",
-      "Höchstens 19 oder mindestens 25 der Anfragen werden im Erstkontakt gelöst.",
-      "Die ersten 4 Anfragen werden nicht im Erstkontakt gelöst."
+      "Genau 52 der Buchungen enthalten das Frühstück.",
+      "Mindestens 29 der Buchungen enthalten kein Frühstück.",
+      "Weniger als 52 der Buchungen enthalten das Frühstück.",
+      "Mehr als 33 und höchstens 51 der Buchungen enthalten das Frühstück.",
+      "Mindestens 54 % der Buchungen enthalten kein Frühstück.",
+      "Höchstens 21 oder mindestens 56 der Buchungen enthalten das Frühstück.",
+      "Die ersten 3 Buchungen enthalten das Frühstück."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0375:0,0001}",
-      "{1:NUMERICAL:=0,6624:0,0001}",
-      "{1:NUMERICAL:=0,6058:0,0001}",
-      "{1:NUMERICAL:=0,5076:0,0001}",
-      "{1:NUMERICAL:=0,9821:0,0001}",
-      "{1:NUMERICAL:=0,4049:0,0001}",
-      "{1:NUMERICAL:=0,0187:0,0001}"
+      "{1:NUMERICAL:=0,0522:0,0001}",
+      "{1:NUMERICAL:=0,9457:0,0001}",
+      "{1:NUMERICAL:=0,8233:0,0001}",
+      "{1:NUMERICAL:=0,8222:0,0001}",
+      "{1:NUMERICAL:=0,0259:0,0001}",
+      "{1:NUMERICAL:=0,0334:0,0001}",
+      "{1:NUMERICAL:=0,1852:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. Die Stichprobe umfasst 29 Hausaufgaben. Dabei liegt die Wahrscheinlichkeit für eine unvollständige Hausaufgabe bei 35 %. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+    "einleitung": "Ein Paketdienst stellt 70 % der Pakete beim ersten Versuch zu. In einer Straße liefert eine Fahrerin heute 28 Pakete aus. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 7 der Hausaufgaben sind unvollständig.",
-      "Mindestens 9 der Hausaufgaben sind unvollständig.",
-      "Weniger als 22 der Hausaufgaben sind vollständig.",
-      "Mehr als 12 und höchstens 23 der Hausaufgaben sind vollständig.",
-      "Höchstens 44 % der Hausaufgaben sind unvollständig.",
-      "Höchstens 15 oder mindestens 21 der Hausaufgaben sind vollständig.",
-      "Die letzten 2 Hausaufgaben sind vollständig."
+      "Genau 19 der Pakete werden beim ersten Versuch zugestellt.",
+      "Mindestens 16 der Pakete werden beim ersten Versuch zugestellt.",
+      "Weniger als 6 der Pakete werden nicht beim ersten Versuch zugestellt.",
+      "Mehr als 6 und höchstens 8 der Pakete werden nicht beim ersten Versuch zugestellt.",
+      "Höchstens 24 % der Pakete werden nicht beim ersten Versuch zugestellt.",
+      "Höchstens 12 oder mindestens 23 der Pakete werden beim ersten Versuch zugestellt.",
+      "Die ersten 3 Pakete werden nicht beim ersten Versuch zugestellt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0769:0,0001}",
-      "{1:NUMERICAL:=0,7355:0,0001}",
-      "{1:NUMERICAL:=0,8493:0,0001}",
-      "{1:NUMERICAL:=0,9618:0,0001}",
-      "{1:NUMERICAL:=0,8207:0,0001}",
-      "{1:NUMERICAL:=0,3623:0,0001}",
-      "{1:NUMERICAL:=0,4225:0,0001}"
+      "{1:NUMERICAL:=0,1550:0,0001}",
+      "{1:NUMERICAL:=0,9509:0,0001}",
+      "{1:NUMERICAL:=0,1128:0,0001}",
+      "{1:NUMERICAL:=0,3073:0,0001}",
+      "{1:NUMERICAL:=0,2202:0,0001}",
+      "{1:NUMERICAL:=0,1153:0,0001}",
+      "{1:NUMERICAL:=0,0270:0,0001}"
     ]
   }
 ]

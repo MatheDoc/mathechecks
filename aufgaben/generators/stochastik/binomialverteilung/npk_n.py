@@ -4,7 +4,13 @@ from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical, numerical_analysis_calc, numerical_stochastik_calc
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.stochastik.binomialverteilung.shared import binom_cdf, prob_at_least
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS
+from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
+    SCENARIOS,
+    condition_sentence,
+    intro_with_p,
+    join_sentences,
+    sample_p,
+)
 
 
 def _prob_event(kind: str, n: int, p: float, k: int) -> float:
@@ -35,51 +41,6 @@ def _search_solution(
     return min(candidates) if objective == "min" else max(candidates)
 
 
-def _random_percent_phrase(p: float) -> str:
-    pct = int(round(p * 100))
-    return f"{pct}%"
-
-
-def _build_intro(
-    rng: random.Random,
-    intro_prefix: str,
-    success_event_accusative: str,
-    p: float,
-) -> str:
-    p_text = _random_percent_phrase(p)
-    variants = [
-        f"{intro_prefix} Die Wahrscheinlichkeit für {success_event_accusative} beträgt {p_text}.",
-        f"{intro_prefix} Die Wahrscheinlichkeit für {success_event_accusative} liegt bei {p_text}.",
-        f"{intro_prefix} Im betrachteten Modell beträgt die Wahrscheinlichkeit für {success_event_accusative} {p_text}.",
-    ]
-    return rng.choice(variants)
-
-
-def _build_question(
-    rng: random.Random,
-    sample_object_plural: str,
-    objective: str,
-    event_phrase: str,
-    comp_text: str,
-) -> str:
-    if objective == "min":
-        quantity_text = "mindestens untersucht werden müssen"
-    else:
-        quantity_text = "höchstens untersucht werden dürfen"
-
-    variants = [
-        (
-            f"Bestimme, wie viele {sample_object_plural} {quantity_text}, damit die Wahrscheinlichkeit, "
-            f"{event_phrase}, {comp_text} beträgt."
-        ),
-        (
-            f"Bestimme, wie viele {sample_object_plural} {quantity_text}, sodass die Wahrscheinlichkeit, "
-            f"{event_phrase}, {comp_text} beträgt."
-        ),
-    ]
-    return rng.choice(variants)
-
-
 class BinomialNpkNGenerator(TaskGenerator):
     generator_key = "stochastik.binomialverteilung.npk_n"
 
@@ -92,7 +53,7 @@ class BinomialNpkNGenerator(TaskGenerator):
 
             for _ in range(300):
                 target_n = rng.randint(95, 290)
-                p = rng.choice([x / 100 for x in range(20, 81)])
+                p = sample_p(rng, scenario)
                 kind = rng.choice(["at_least", "at_most"])
 
                 center = int(round(target_n * p))
@@ -130,29 +91,13 @@ class BinomialNpkNGenerator(TaskGenerator):
                 if solved != target_n:
                     continue
 
-                if kind == "at_least":
-                    event_phrase = f"in der Stichprobe mindestens {k} {scenario.success_plural} zu beobachten"
-                else:
-                    event_phrase = f"in der Stichprobe höchstens {k} {scenario.success_plural} zu beobachten"
-
-                if comparator == "ge":
-                    comp_text = f"mindestens {alpha_percent}%"
-                else:
-                    comp_text = f"höchstens {alpha_percent}%"
-
-                intro = _build_intro(
-                    rng=rng,
-                    intro_prefix=scenario.intro_prefix,
-                    success_event_accusative=scenario.success_event_accusative,
-                    p=p,
-                )
-
-                question = _build_question(
-                    rng=rng,
-                    sample_object_plural=scenario.sample_object_plural,
-                    objective=objective,
-                    event_phrase=event_phrase,
-                    comp_text=comp_text,
+                event_word = "mindestens" if kind == "at_least" else "höchstens"
+                comp_text = "mindestens" if comparator == "ge" else "höchstens"
+                threshold_text = "kleinste" if objective == "min" else "größte"
+                intro = intro_with_p(scenario, p)
+                question = join_sentences(
+                    condition_sentence(scenario, f"{event_word} {k}", f"{comp_text} {alpha_percent}%"),
+                    f"Bestimme die {threshold_text} passende Anzahl $n$ der {scenario.objects}.",
                 )
 
                 tasks.append(

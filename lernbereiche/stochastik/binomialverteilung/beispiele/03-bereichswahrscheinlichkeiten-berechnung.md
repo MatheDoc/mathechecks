@@ -5,7 +5,7 @@ permalink: /lernbereiche/stochastik/binomialverteilung/beispiele/03-bereichswahr
 Wir suchen die Wahrscheinlichkeiten der angegebenen Ereignisse
 
 1. mit Hilfe kumulierter Wahrscheinlichkeiten,
-2. mit Hilfe des Taschenrechners.
+2. mit Hilfe des Taschenrechners: $\operatorname{Bcd}(a;b;n;p)$ liefert $P(a\leq X\leq b)$.
 
 Eine Basketballspielerin wirft 20-mal von der Dreierlinie und trifft jeweils mit einer Wahrscheinlichkeit von 10 % ($n=20$ und $p=0{,}1$). Sie erzielt
 

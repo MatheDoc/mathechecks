@@ -87,7 +87,7 @@ class MethodenVierfelderErstellenGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=intro,
-                    auftrag="Vervollständige die Vier-Felder-Tafel (auf 4 NKS gerundet).",
+                    auftrag="Vervollständige die Vier-Felder-Tafel.",
                     fragen=["" for _ in offen],
                     antworten=antworten,
                     visual={

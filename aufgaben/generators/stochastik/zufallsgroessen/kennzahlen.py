@@ -214,7 +214,7 @@ class KennzahlenEWSigmaGenerator(TaskGenerator):
             s = _sigma(k.x, k.p)
             fragen = [
                 "Berechne den Erwartungswert von $ X $.",
-                "Berechne die Standardabweichung von $ X $ (auf zwei Nachkommastellen gerundet).",
+                "Berechne die Standardabweichung von $ X $.",
             ]
             einheit = f" {k.einheit}" if k.einheit else ""
             antworten = [_num(e, 0.0001, 4) + einheit, _num(round(s, 2), 0.01, 2) + einheit]

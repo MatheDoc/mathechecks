@@ -1,461 +1,461 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Es werden 10 Halbleiter betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Halbleiter defekt sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "An einem Eisstand können die Gäste Streusel zu ihrem Eis nehmen. In einer halben Stunde kommen 10 Gäste. Die Zufallsgröße $X$ gibt an, wie viele der Gäste Streusel nehmen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 5 der Halbleiter sind defekt.",
-      "Mehr als 7 der Halbleiter sind defekt.",
-      "Höchstens 7 der Halbleiter sind defekt.",
-      "Mindestens 6 und weniger als 8 der Halbleiter sind defekt."
+      "Genau 5 der Gäste nehmen Streusel.",
+      "Mehr als 7 der Gäste nehmen Streusel.",
+      "Höchstens 7 der Gäste nehmen Streusel.",
+      "Mindestens 6 und weniger als 8 der Gäste nehmen Streusel."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,15:0,01}",
-      "{1:NUMERICAL:=0,26:0,01}",
-      "{1:NUMERICAL:=0,74:0,01}",
-      "{1:NUMERICAL:=0,49:0,01}"
+      "{1:NUMERICAL:=0,23:0,01}",
+      "{1:NUMERICAL:=0,11:0,01}",
+      "{1:NUMERICAL:=0,89:0,01}",
+      "{1:NUMERICAL:=0,42:0,01}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "binomial-histogramm-einzeln",
         "n": 10,
-        "p": 0.65
+        "p": 0.56
       }
     }
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Es werden 11 Passagiere betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Passagiere keinen gültigen Fahrschein haben. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Basketballerin übt Freiwürfe. Im Training wirft sie 10-mal. Die Zufallsgröße $X$ gibt an, wie viele der Freiwürfe in den Korb gehen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 2 der Passagiere haben keinen gültigen Fahrschein.",
-      "Mehr als 2 der Passagiere haben keinen gültigen Fahrschein.",
-      "Höchstens 5 der Passagiere haben keinen gültigen Fahrschein.",
-      "Mindestens 1 und weniger als 6 der Passagiere haben keinen gültigen Fahrschein."
+      "Genau 6 der Freiwürfe gehen in den Korb.",
+      "Mehr als 3 der Freiwürfe gehen in den Korb.",
+      "Höchstens 6 der Freiwürfe gehen in den Korb.",
+      "Mindestens 5 und weniger als 7 der Freiwürfe gehen in den Korb."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,11:0,01}",
-      "{1:NUMERICAL:=0,85:0,01}",
-      "{1:NUMERICAL:=0,80:0,01}",
-      "{1:NUMERICAL:=0,79:0,01}"
+      "{1:NUMERICAL:=0,25:0,01}",
+      "{1:NUMERICAL:=0,93:0,01}",
+      "{1:NUMERICAL:=0,67:0,01}",
+      "{1:NUMERICAL:=0,46:0,01}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "binomial-histogramm-einzeln",
-        "n": 11,
-        "p": 0.38
-      }
-    }
-  },
-  {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Es werden 11 Bestellungen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Bestellungen Streusel enthalten. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 4 der Bestellungen enthalten Streusel.",
-      "Mehr als 6 der Bestellungen enthalten Streusel.",
-      "Höchstens 5 der Bestellungen enthalten Streusel.",
-      "Mindestens 4 und weniger als 7 der Bestellungen enthalten Streusel."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,09:0,01}",
-      "{1:NUMERICAL:=0,48:0,01}",
-      "{1:NUMERICAL:=0,29:0,01}",
-      "{1:NUMERICAL:=0,48:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 11,
+        "n": 10,
         "p": 0.58
       }
     }
   },
   {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. 15 Freiwürfe werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Freiwürfe verwandelt werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "An einer Prüfstelle wird die theoretische Führerscheinprüfung abgenommen. An einem Vormittag treten 16 Prüflinge an. Die Zufallsgröße $X$ gibt an, wie viele der Prüflinge die Prüfung nicht bestehen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 6 der Freiwürfe werden verwandelt.",
-      "Mehr als 1 der Freiwürfe werden verwandelt.",
-      "Höchstens 3 der Freiwürfe werden verwandelt.",
-      "Mindestens 2 und weniger als 7 der Freiwürfe werden verwandelt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,15:0,01}",
-      "{1:NUMERICAL:=0,96:0,01}",
-      "{1:NUMERICAL:=0,30:0,01}",
-      "{1:NUMERICAL:=0,83:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 15,
-        "p": 0.3
-      }
-    }
-  },
-  {
-    "einleitung": "Eine Personalabteilung wertet Eignungstests von Bewerbern aus. In einer Stichprobe befinden sich 12 Bewerber. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Bewerber erfolgreich sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 9 der Bewerber sind erfolgreich.",
-      "Mehr als 8 der Bewerber sind erfolgreich.",
-      "Höchstens 8 der Bewerber sind erfolgreich.",
-      "Mindestens 4 und weniger als 8 der Bewerber sind erfolgreich."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,09:0,01}",
-      "{1:NUMERICAL:=0,13:0,01}",
-      "{1:NUMERICAL:=0,87:0,01}",
-      "{1:NUMERICAL:=0,66:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 12,
-        "p": 0.55
-      }
-    }
-  },
-  {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. In einer Stichprobe befinden sich 10 Prüfungen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Prüfungen nicht bestanden werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 7 der Prüfungen werden nicht bestanden.",
-      "Mehr als 7 der Prüfungen werden nicht bestanden.",
-      "Höchstens 9 der Prüfungen werden nicht bestanden.",
-      "Mindestens 5 und weniger als 10 der Prüfungen werden nicht bestanden."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,23:0,01}",
-      "{1:NUMERICAL:=0,20:0,01}",
-      "{1:NUMERICAL:=0,99:0,01}",
-      "{1:NUMERICAL:=0,86:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 10,
-        "p": 0.62
-      }
-    }
-  },
-  {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. 10 Turnschuhe werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Turnschuhe gefälscht sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 5 der Turnschuhe sind gefälscht.",
-      "Mehr als 3 der Turnschuhe sind gefälscht.",
-      "Höchstens 7 der Turnschuhe sind gefälscht.",
-      "Mindestens 3 und weniger als 5 der Turnschuhe sind gefälscht."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,16:0,01}",
-      "{1:NUMERICAL:=0,97:0,01}",
-      "{1:NUMERICAL:=0,76:0,01}",
-      "{1:NUMERICAL:=0,10:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 10,
-        "p": 0.64
-      }
-    }
-  },
-  {
-    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Es werden 10 Torschüsse betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Torschüsse das Tor verfehlen. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 3 der Torschüsse verfehlen das Tor.",
-      "Mehr als 4 der Torschüsse verfehlen das Tor.",
-      "Höchstens 7 der Torschüsse verfehlen das Tor.",
-      "Mindestens 2 und weniger als 7 der Torschüsse verfehlen das Tor."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,10:0,01}",
-      "{1:NUMERICAL:=0,67:0,01}",
-      "{1:NUMERICAL:=0,93:0,01}",
-      "{1:NUMERICAL:=0,79:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 10,
-        "p": 0.52
-      }
-    }
-  },
-  {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. 10 befragte Mitarbeitende werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der befragten Mitarbeitenden zufrieden sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 6 der befragten Mitarbeitenden sind zufrieden.",
-      "Mehr als 6 der befragten Mitarbeitenden sind zufrieden.",
-      "Höchstens 7 der befragten Mitarbeitenden sind zufrieden.",
-      "Mindestens 3 und weniger als 8 der befragten Mitarbeitenden sind zufrieden."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,24:0,01}",
-      "{1:NUMERICAL:=0,51:0,01}",
-      "{1:NUMERICAL:=0,74:0,01}",
-      "{1:NUMERICAL:=0,73:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 10,
-        "p": 0.65
-      }
-    }
-  },
-  {
-    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Es werden 11 Bestellungen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Bestellungen vegetarisch sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 6 der Bestellungen sind vegetarisch.",
-      "Mehr als 5 der Bestellungen sind vegetarisch.",
-      "Höchstens 3 der Bestellungen sind vegetarisch.",
-      "Mindestens 4 und weniger als 6 der Bestellungen sind vegetarisch."
+      "Genau 4 der Prüflinge bestehen die Prüfung nicht.",
+      "Mehr als 7 der Prüflinge bestehen die Prüfung nicht.",
+      "Höchstens 5 der Prüflinge bestehen die Prüfung nicht.",
+      "Mindestens 6 und weniger als 8 der Prüflinge bestehen die Prüfung nicht."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,11:0,01}",
-      "{1:NUMERICAL:=0,17:0,01}",
-      "{1:NUMERICAL:=0,40:0,01}",
-      "{1:NUMERICAL:=0,44:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 11,
-        "p": 0.36
-      }
-    }
-  },
-  {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. In einer Stichprobe befinden sich 10 Pflanzen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Pflanzen zu trocken sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 5 der Pflanzen sind zu trocken.",
-      "Mehr als 4 der Pflanzen sind zu trocken.",
-      "Höchstens 7 der Pflanzen sind zu trocken.",
-      "Mindestens 4 und weniger als 9 der Pflanzen sind zu trocken."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,08:0,01}",
-      "{1:NUMERICAL:=0,97:0,01}",
-      "{1:NUMERICAL:=0,56:0,01}",
-      "{1:NUMERICAL:=0,81:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 10,
-        "p": 0.72
-      }
-    }
-  },
-  {
-    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. In einer Stichprobe befinden sich 18 Werkzeuge. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Werkzeuge mit Akku betrieben werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 13 der Werkzeuge werden mit Akku betrieben.",
-      "Mehr als 11 der Werkzeuge werden mit Akku betrieben.",
-      "Höchstens 14 der Werkzeuge werden mit Akku betrieben.",
-      "Mindestens 14 und weniger als 16 der Werkzeuge werden mit Akku betrieben."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,20:0,01}",
-      "{1:NUMERICAL:=0,86:0,01}",
-      "{1:NUMERICAL:=0,69:0,01}",
+      "{1:NUMERICAL:=0,26:0,01}",
+      "{1:NUMERICAL:=0,36:0,01}",
       "{1:NUMERICAL:=0,38:0,01}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "binomial-histogramm-einzeln",
-        "n": 18,
-        "p": 0.75
+        "n": 16,
+        "p": 0.39
       }
     }
   },
   {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. In einer Stichprobe befinden sich 16 Computer. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Computer keinen ausreichenden Virenschutz haben. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "In einer Kantine gibt es jeden Mittag auch ein vegetarisches Gericht. In den ersten zehn Minuten kommen 12 Gäste. Die Zufallsgröße $X$ gibt an, wie viele der Gäste das vegetarische Gericht wählen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 10 der Computer haben keinen ausreichenden Virenschutz.",
-      "Mehr als 13 der Computer haben keinen ausreichenden Virenschutz.",
-      "Höchstens 14 der Computer haben keinen ausreichenden Virenschutz.",
-      "Mindestens 12 und weniger als 16 der Computer haben keinen ausreichenden Virenschutz."
+      "Genau ein Gast wählt das vegetarische Gericht.",
+      "Mehr als 2 der Gäste wählen das vegetarische Gericht.",
+      "Höchstens 3 der Gäste wählen das vegetarische Gericht.",
+      "Weniger als 2 der Gäste wählen das vegetarische Gericht."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,08:0,01}",
-      "{1:NUMERICAL:=0,28:0,01}",
-      "{1:NUMERICAL:=0,90:0,01}",
-      "{1:NUMERICAL:=0,72:0,01}"
+      "{1:NUMERICAL:=0,72:0,01}",
+      "{1:NUMERICAL:=0,52:0,01}",
+      "{1:NUMERICAL:=0,10:0,01}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "binomial-histogramm-einzeln",
-        "n": 16,
-        "p": 0.78
+        "n": 12,
+        "p": 0.29
       }
     }
   },
   {
-    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. Es werden 16 Krüge betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Krüge Kratzer haben. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "In einer Bäckerei kann man bar oder mit Karte zahlen. In der ersten halben Stunde kommen 15 Kunden. Die Zufallsgröße $X$ gibt an, wie viele der Kunden mit Karte zahlen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 6 der Krüge haben Kratzer.",
-      "Mehr als 5 der Krüge haben Kratzer.",
-      "Höchstens 8 der Krüge haben Kratzer.",
-      "Mindestens 3 und weniger als 5 der Krüge haben Kratzer."
+      "Genau 7 der Kunden zahlen mit Karte.",
+      "Mehr als 7 der Kunden zahlen mit Karte.",
+      "Höchstens 9 der Kunden zahlen mit Karte.",
+      "Mindestens 5 und weniger als 10 der Kunden zahlen mit Karte."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,16:0,01}",
-      "{1:NUMERICAL:=0,34:0,01}",
-      "{1:NUMERICAL:=0,97:0,01}",
-      "{1:NUMERICAL:=0,35:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 16,
-        "p": 0.3
-      }
-    }
-  },
-  {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. In einer Stichprobe befinden sich 10 angezeigte Empfehlungen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der angezeigten Empfehlungen angeklickt werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 7 der angezeigten Empfehlungen werden angeklickt.",
-      "Mehr als 7 der angezeigten Empfehlungen werden angeklickt.",
-      "Höchstens 8 der angezeigten Empfehlungen werden angeklickt.",
-      "Mindestens 3 und weniger als 8 der angezeigten Empfehlungen werden angeklickt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,19:0,01}",
-      "{1:NUMERICAL:=0,12:0,01}",
-      "{1:NUMERICAL:=0,97:0,01}",
-      "{1:NUMERICAL:=0,86:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 10,
-        "p": 0.57
-      }
-    }
-  },
-  {
-    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. In einer Stichprobe befinden sich 10 Pakete. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Pakete einen Gutschein enthalten. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 4 der Pakete enthalten einen Gutschein.",
-      "Mehr als 4 der Pakete enthalten einen Gutschein.",
-      "Höchstens 6 der Pakete enthalten einen Gutschein.",
-      "Mindestens 1 und weniger als 5 der Pakete enthalten einen Gutschein."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,23:0,01}",
+      "{1:NUMERICAL:=0,18:0,01}",
       "{1:NUMERICAL:=0,21:0,01}",
-      "{1:NUMERICAL:=0,98:0,01}",
-      "{1:NUMERICAL:=0,78:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "binomial-histogramm-einzeln",
-        "n": 10,
-        "p": 0.33
-      }
-    }
-  },
-  {
-    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. Es werden 15 gedruckte Seiten betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Seiten Rechtschreibfehler enthalten. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
-    "fragen": [
-      "Genau 6 der Seiten enthalten Rechtschreibfehler.",
-      "Mehr als 6 der Seiten enthalten Rechtschreibfehler.",
-      "Höchstens 9 der Seiten enthalten Rechtschreibfehler.",
-      "Mindestens 4 und weniger als 6 der Seiten enthalten Rechtschreibfehler."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=0,21:0,01}",
-      "{1:NUMERICAL:=0,42:0,01}",
-      "{1:NUMERICAL:=0,96:0,01}",
-      "{1:NUMERICAL:=0,29:0,01}"
+      "{1:NUMERICAL:=0,97:0,01}",
+      "{1:NUMERICAL:=0,75:0,01}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "binomial-histogramm-einzeln",
         "n": 15,
-        "p": 0.41
+        "p": 0.4
       }
     }
   },
   {
-    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Es werden 13 Wasserproben betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Wasserproben auffällig sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "An einer großen Schule kommen manche Jugendliche mit dem Fahrrad, andere mit dem Bus oder zu Fuß. Die Schülerzeitung befragt 10 zufällig ausgewählte Jugendliche. Die Zufallsgröße $X$ gibt an, wie viele der Jugendlichen mit dem Fahrrad kommen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 10 der Wasserproben sind auffällig.",
-      "Mehr als 10 der Wasserproben sind auffällig.",
-      "Höchstens 9 der Wasserproben sind auffällig.",
-      "Mindestens 8 und weniger als 13 der Wasserproben sind auffällig."
+      "Genau 4 der Jugendlichen kommen mit dem Fahrrad.",
+      "Mehr als 2 der Jugendlichen kommen mit dem Fahrrad.",
+      "Höchstens 6 der Jugendlichen kommen mit dem Fahrrad.",
+      "Mindestens 2 und weniger als 4 der Jugendlichen kommen mit dem Fahrrad."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,24:0,01}",
-      "{1:NUMERICAL:=0,25:0,01}",
-      "{1:NUMERICAL:=0,52:0,01}",
-      "{1:NUMERICAL:=0,86:0,01}"
+      "{1:NUMERICAL:=0,17:0,01}",
+      "{1:NUMERICAL:=0,97:0,01}",
+      "{1:NUMERICAL:=0,75:0,01}",
+      "{1:NUMERICAL:=0,11:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 10,
+        "p": 0.54
+      }
+    }
+  },
+  {
+    "einleitung": "Auf einer Videoplattform kann man Werbeclips überspringen. Für eine Statistik werden 14 Werbeclips zufällig ausgewählt. Die Zufallsgröße $X$ gibt an, wie viele der Werbeclips übersprungen werden. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 10 der Werbeclips werden übersprungen.",
+      "Mehr als 6 der Werbeclips werden übersprungen.",
+      "Höchstens 10 der Werbeclips werden übersprungen.",
+      "Mindestens 9 und weniger als 11 der Werbeclips werden übersprungen."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,17:0,01}",
+      "{1:NUMERICAL:=0,87:0,01}",
+      "{1:NUMERICAL:=0,86:0,01}",
+      "{1:NUMERICAL:=0,38:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 14,
+        "p": 0.61
+      }
+    }
+  },
+  {
+    "einleitung": "Bei einem Onlineshop für Schuhe ist die Rücksendung kostenlos. An einem Tag gehen 16 Bestellungen ein. Die Zufallsgröße $X$ gibt an, wie viele der Bestellungen zurückgeschickt werden. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 4 der Bestellungen werden zurückgeschickt.",
+      "Mehr als 5 der Bestellungen werden zurückgeschickt.",
+      "Höchstens 8 der Bestellungen werden zurückgeschickt.",
+      "Mindestens 5 und weniger als 7 der Bestellungen werden zurückgeschickt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,14:0,01}",
+      "{1:NUMERICAL:=0,54:0,01}",
+      "{1:NUMERICAL:=0,92:0,01}",
+      "{1:NUMERICAL:=0,40:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 16,
+        "p": 0.36
+      }
+    }
+  },
+  {
+    "einleitung": "An einem Bahnhof wird erfasst, ob die Züge pünktlich sind. An einem Vormittag halten dort 16 Züge. Die Zufallsgröße $X$ gibt an, wie viele der Züge pünktlich sind. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 9 der Züge sind pünktlich.",
+      "Mehr als 9 der Züge sind pünktlich.",
+      "Höchstens 14 der Züge sind pünktlich.",
+      "Mindestens 8 und weniger als 13 der Züge sind pünktlich."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,09:0,01}",
+      "{1:NUMERICAL:=0,85:0,01}",
+      "{1:NUMERICAL:=0,97:0,01}",
+      "{1:NUMERICAL:=0,71:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 16,
+        "p": 0.71
+      }
+    }
+  },
+  {
+    "einleitung": "Der Kundendienst eines Internetanbieters löst manche Probleme gleich beim ersten Anruf. In einer Stunde werden 18 Probleme gemeldet. Die Zufallsgröße $X$ gibt an, wie viele der Probleme beim ersten Anruf gelöst werden. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 9 der Probleme werden beim ersten Anruf gelöst.",
+      "Mehr als 7 der Probleme werden beim ersten Anruf gelöst.",
+      "Höchstens 9 der Probleme werden beim ersten Anruf gelöst.",
+      "Mindestens 7 und weniger als 10 der Probleme werden beim ersten Anruf gelöst."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,17:0,01}",
+      "{1:NUMERICAL:=0,87:0,01}",
+      "{1:NUMERICAL:=0,42:0,01}",
+      "{1:NUMERICAL:=0,37:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 18,
+        "p": 0.55
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Gärtnerei zieht Paprikapflanzen aus Samen. Heute werden 18 Samen ausgesät. Die Zufallsgröße $X$ gibt an, wie viele der Samen in der ersten Woche keimen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 12 der Samen keimen in der ersten Woche.",
+      "Mehr als 12 der Samen keimen in der ersten Woche.",
+      "Höchstens 14 der Samen keimen in der ersten Woche.",
+      "Mindestens 9 und weniger als 11 der Samen keimen in der ersten Woche."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,18:0,01}",
+      "{1:NUMERICAL:=0,26:0,01}",
+      "{1:NUMERICAL:=0,95:0,01}",
+      "{1:NUMERICAL:=0,27:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 18,
+        "p": 0.62
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Sportverein verschickt jeden Monat einen Newsletter. Der Vorstand befragt 13 zufällig ausgewählte Mitglieder. Die Zufallsgröße $X$ gibt an, wie viele der Mitglieder den Newsletter lesen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 7 der Mitglieder lesen den Newsletter.",
+      "Mehr als 5 der Mitglieder lesen den Newsletter.",
+      "Höchstens 8 der Mitglieder lesen den Newsletter.",
+      "Mindestens 2 und weniger als 7 der Mitglieder lesen den Newsletter."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,09:0,01}",
+      "{1:NUMERICAL:=0,31:0,01}",
+      "{1:NUMERICAL:=0,98:0,01}",
+      "{1:NUMERICAL:=0,83:0,01}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "binomial-histogramm-einzeln",
         "n": 13,
-        "p": 0.72
+        "p": 0.36
       }
     }
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Es werden 17 Serviceanfragen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Anfragen im Erstkontakt gelöst werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Bei der Blutspende wird die Blutgruppe bestimmt. In der ersten Stunde eines Blutspendetermins kommen 10 Personen. Die Zufallsgröße $X$ gibt an, wie viele der Personen die Blutgruppe A haben. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 3 der Anfragen werden im Erstkontakt gelöst.",
-      "Mehr als 2 der Anfragen werden im Erstkontakt gelöst.",
-      "Höchstens 8 der Anfragen werden im Erstkontakt gelöst.",
-      "Mindestens 4 und weniger als 8 der Anfragen werden im Erstkontakt gelöst."
+      "Genau 5 der Personen haben die Blutgruppe A.",
+      "Mehr als 4 der Personen haben die Blutgruppe A.",
+      "Höchstens 7 der Personen haben die Blutgruppe A.",
+      "Mindestens 3 und weniger als 8 der Personen haben die Blutgruppe A."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,14:0,01}",
-      "{1:NUMERICAL:=0,91:0,01}",
+      "{1:NUMERICAL:=0,23:0,01}",
+      "{1:NUMERICAL:=0,50:0,01}",
       "{1:NUMERICAL:=0,97:0,01}",
-      "{1:NUMERICAL:=0,68:0,01}"
+      "{1:NUMERICAL:=0,87:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 10,
+        "p": 0.45
+      }
+    }
+  },
+  {
+    "einleitung": "In einer Regionalbahn werden die Fahrscheine kontrolliert. An einem Morgen zeigen 12 Fahrgäste ihren Fahrschein. Die Zufallsgröße $X$ gibt an, wie viele der Fahrgäste ein Monatsticket haben. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 8 der Fahrgäste haben ein Monatsticket.",
+      "Mehr als 7 der Fahrgäste haben ein Monatsticket.",
+      "Höchstens 10 der Fahrgäste haben ein Monatsticket.",
+      "Mindestens 5 und weniger als 7 der Fahrgäste haben ein Monatsticket."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,23:0,01}",
+      "{1:NUMERICAL:=0,50:0,01}",
+      "{1:NUMERICAL:=0,97:0,01}",
+      "{1:NUMERICAL:=0,24:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 12,
+        "p": 0.62
+      }
+    }
+  },
+  {
+    "einleitung": "In einem Kino gibt es vor dem Film Popcorn zu kaufen. Zur Abendvorstellung kommen 16 Besucher. Die Zufallsgröße $X$ gibt an, wie viele der Besucher Popcorn kaufen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 11 der Besucher kaufen Popcorn.",
+      "Mehr als 6 der Besucher kaufen Popcorn.",
+      "Höchstens 9 der Besucher kaufen Popcorn.",
+      "Mindestens 9 und weniger als 12 der Besucher kaufen Popcorn."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,13:0,01}",
+      "{1:NUMERICAL:=0,91:0,01}",
+      "{1:NUMERICAL:=0,57:0,01}",
+      "{1:NUMERICAL:=0,51:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 16,
+        "p": 0.57
+      }
+    }
+  },
+  {
+    "einleitung": "In einer Stadt fahren viele ohne Helm Rad. Bei einer Verkehrszählung werden 15 Radfahrer erfasst. Die Zufallsgröße $X$ gibt an, wie viele der Radfahrer einen Helm tragen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 7 der Radfahrer tragen einen Helm.",
+      "Mehr als 6 der Radfahrer tragen einen Helm.",
+      "Höchstens 8 der Radfahrer tragen einen Helm.",
+      "Mindestens 7 und weniger als 10 der Radfahrer tragen einen Helm."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,20:0,01}",
+      "{1:NUMERICAL:=0,67:0,01}",
+      "{1:NUMERICAL:=0,72:0,01}",
+      "{1:NUMERICAL:=0,54:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 15,
+        "p": 0.49
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Wetter-App hat ein helles und ein dunkles Design. Für eine Auswertung werden 11 Nutzer zufällig ausgewählt. Die Zufallsgröße $X$ gibt an, wie viele der Nutzer das dunkle Design verwenden. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 8 der Nutzer verwenden das dunkle Design.",
+      "Mehr als 4 der Nutzer verwenden das dunkle Design.",
+      "Höchstens 8 der Nutzer verwenden das dunkle Design.",
+      "Mindestens 4 und weniger als 8 der Nutzer verwenden das dunkle Design."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,08:0,01}",
+      "{1:NUMERICAL:=0,73:0,01}",
+      "{1:NUMERICAL:=0,97:0,01}",
+      "{1:NUMERICAL:=0,77:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 11,
+        "p": 0.5
+      }
+    }
+  },
+  {
+    "einleitung": "Auf einem Schulfest kann man am Glücksrad gewinnen. Das Rad wird 17-mal gedreht. Die Zufallsgröße $X$ gibt an, wie viele der Drehungen einen Gewinn bringen. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 4 der Drehungen bringen einen Gewinn.",
+      "Mindestens eine Drehung bringt einen Gewinn.",
+      "Höchstens 2 der Drehungen bringen einen Gewinn.",
+      "Weniger als 4 der Drehungen bringen einen Gewinn."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,21:0,01}",
+      "{1:NUMERICAL:=0,98:0,01}",
+      "{1:NUMERICAL:=0,31:0,01}",
+      "{1:NUMERICAL:=0,55:0,01}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "binomial-histogramm-einzeln",
         "n": 17,
-        "p": 0.29
+        "p": 0.2
       }
     }
   },
   {
-    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. 13 Hausaufgaben werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Hausaufgaben unvollständig sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "In einem Hotel kann man das Frühstück dazubuchen. An einem Tag gehen 15 Buchungen ein. Die Zufallsgröße $X$ gibt an, wie viele der Buchungen das Frühstück enthalten. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
     "fragen": [
-      "Genau 7 der Hausaufgaben sind unvollständig.",
-      "Mehr als 7 der Hausaufgaben sind unvollständig.",
-      "Höchstens 5 der Hausaufgaben sind unvollständig.",
-      "Mindestens 3 und weniger als 8 der Hausaufgaben sind unvollständig."
+      "Genau 8 der Buchungen enthalten das Frühstück.",
+      "Mehr als 9 der Buchungen enthalten das Frühstück.",
+      "Höchstens 11 der Buchungen enthalten das Frühstück.",
+      "Mindestens 6 und weniger als 8 der Buchungen enthalten das Frühstück."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,19:0,01}",
-      "{1:NUMERICAL:=0,22:0,01}",
-      "{1:NUMERICAL:=0,37:0,01}",
-      "{1:NUMERICAL:=0,76:0,01}"
+      "{1:NUMERICAL:=0,16:0,01}",
+      "{1:NUMERICAL:=0,47:0,01}",
+      "{1:NUMERICAL:=0,88:0,01}",
+      "{1:NUMERICAL:=0,15:0,01}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "binomial-histogramm-einzeln",
-        "n": 13,
-        "p": 0.47
+        "n": 15,
+        "p": 0.62
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Paketdienst trifft nicht immer jemanden zu Hause an. In einer Straße liefert eine Fahrerin heute 16 Pakete aus. Die Zufallsgröße $X$ gibt an, wie viele der Pakete beim ersten Versuch zugestellt werden. Das Histogramm zeigt ihre Verteilung. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse.",
+    "fragen": [
+      "Genau 11 der Pakete werden beim ersten Versuch zugestellt.",
+      "Mehr als 10 der Pakete werden beim ersten Versuch zugestellt.",
+      "Höchstens 13 der Pakete werden beim ersten Versuch zugestellt.",
+      "Mindestens 10 und weniger als 13 der Pakete werden beim ersten Versuch zugestellt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,21:0,01}",
+      "{1:NUMERICAL:=0,69:0,01}",
+      "{1:NUMERICAL:=0,89:0,01}",
+      "{1:NUMERICAL:=0,57:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "binomial-histogramm-einzeln",
+        "n": 16,
+        "p": 0.71
       }
     }
   }

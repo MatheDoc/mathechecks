@@ -1,58 +1,71 @@
+"""Szenarien und Satzbausteine der Binomialverteilung.
+
+Jedes Szenario bringt seine Sätze ausformuliert mit; zusammengesetzt werden nur ganze Sätze und die
+Ereignisse („Genau 9 der Gäste nehmen Streusel.“). Dazu gehört ein Bereich für p, der zur Sache passt.
+"""
+
+import random
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class ScenarioTemplate:
-    intro_prefix: str
-    sample_object_plural: str
-    success_plural: str
-    failure_plural: str
-    success_event_accusative: str
-    # Satzaussage für Anzahlsätze („Genau 9 der Bewerber sind erfolgreich.“):
-    # Objekte nach bestimmtem Artikel im Plural, dazu je Ausgang (Ergänzung, Verb Plural, Verb Singular).
-    objects_definite_plural: str
+    # Situation mit Trefferwahrscheinlichkeit; Platzhalter {p} („46%“)
+    share_sentence: str
+    # Dieselbe Situation ohne Trefferwahrscheinlichkeit (p gesucht oder im Diagramm abzulesen)
+    setting_sentence: str
+    # Anlass und Umfang der Stichprobe; Platzhalter {n}, muss für etwa 30 bis 290 passen
+    sample_sentence: str
+    # Objekte im Plural nach „der“ („9 der Gäste“), dazu ein einzelnes im Nominativ
+    objects: str
+    single_object: str
+    # Satzaussage je Ausgang: (Ergänzung, Verb Plural, Verb Singular)
     success_predicate: tuple[str, str, str]
     failure_predicate: tuple[str, str, str]
-    success_genitive_plural: str | None = None
+    # Trefferwahrscheinlichkeit in Prozent, kleinster und größter plausibler Wert
+    p_range: tuple[int, int]
+    # Anlass für kleine Stichproben (bis 30), wenn der übliche dafür zu groß klingt
+    small_sample_sentence: str = ""
+
+    def sample(self, n: int | None) -> str:
+        if n is None:
+            return ""
+        small = self.small_sample_sentence if n <= 30 else ""
+        return (small or self.sample_sentence).format(n=n)
 
 
-def sample_probability_intro_variants(
-    scenario: ScenarioTemplate,
-    n: int,
-    p_text: str,
-) -> list[str]:
-    return [
-        (
-            f"{scenario.intro_prefix} Es werden {n} {scenario.sample_object_plural} betrachtet. "
-            f"Die Wahrscheinlichkeit für {scenario.success_event_accusative} beträgt {p_text}."
-        ),
-        (
-            f"{scenario.intro_prefix} Die Stichprobe umfasst {n} {scenario.sample_object_plural}. "
-            f"Dabei liegt die Wahrscheinlichkeit für {scenario.success_event_accusative} bei {p_text}."
-        ),
-        (
-            f"{scenario.intro_prefix} {n} {scenario.sample_object_plural} werden zufällig ausgewählt. "
-            f"Die Wahrscheinlichkeit für {scenario.success_event_accusative} beträgt jeweils {p_text}."
-        ),
-    ]
+def sample_p(rng: random.Random, scenario: ScenarioTemplate) -> float:
+    return rng.randint(*scenario.p_range) / 100
 
 
-def probability_intro_variants(
-    scenario: ScenarioTemplate,
-    p_text: str,
-) -> list[str]:
-    return [
-        f"{scenario.intro_prefix} Die Wahrscheinlichkeit für {scenario.success_event_accusative} beträgt {p_text}.",
-        f"{scenario.intro_prefix} Die Wahrscheinlichkeit für {scenario.success_event_accusative} liegt bei {p_text}.",
-        f"{scenario.intro_prefix} Im betrachteten Modell beträgt die Wahrscheinlichkeit für {scenario.success_event_accusative} {p_text}.",
-    ]
+def percent_text(p: float) -> str:
+    return f"{int(round(p * 100))}%"
 
 
-def random_variable_clause(scenario: ScenarioTemplate) -> str:
-    """„X zählt die defekten Halbleiter und ist binomialverteilt“ (ohne Satzende, für „ mit …“ oder „. …“)."""
-    # Nach „die“ steht im Akkusativ Plural dieselbe Form wie im Genitiv Plural („der defekten Halbleiter“).
-    counted = scenario.success_genitive_plural or scenario.success_plural
-    return f"$X$ zählt die {counted} und ist binomialverteilt"
+def join_sentences(*parts: str) -> str:
+    return " ".join(part.strip() for part in parts if part and part.strip())
+
+
+def intro_with_p(scenario: ScenarioTemplate, p: float, n: int | None = None) -> str:
+    return join_sentences(
+        scenario.share_sentence.format(p=percent_text(p)),
+        scenario.sample(n),
+    )
+
+
+def intro_without_p(scenario: ScenarioTemplate, n: int | None = None) -> str:
+    return join_sentences(
+        scenario.setting_sentence,
+        scenario.sample(n),
+    )
+
+
+def random_variable_sentence(scenario: ScenarioTemplate, n_unknown: bool = False, binomial: bool = True) -> str:
+    """„Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der Gäste Streusel nehmen.“"""
+    complement, verb_plural, _ = scenario.success_predicate
+    kind = "binomialverteilte Zufallsgröße" if binomial else "Zufallsgröße"
+    count = "$n$ " if n_unknown else ""
+    return f"Die {kind} $X$ gibt an, wie viele der {count}{scenario.objects} {complement} {verb_plural}."
 
 
 def _capitalize(text: str) -> str:
@@ -69,253 +82,264 @@ def _normalize_quantity(quantity: str) -> str:
 
 
 def count_sentence(scenario: ScenarioTemplate, quantity: str, success: bool = True) -> str:
-    """Ereignis als Satz: „Genau 9 der Bewerber sind erfolgreich.“ (quantity z. B. „genau 9“)."""
+    """Ereignis als Satz: „Genau 9 der Gäste nehmen Streusel.“ (quantity z. B. „genau 9“)."""
     quantity = _normalize_quantity(quantity)
     complement, verb_plural, verb_singular = (
         scenario.success_predicate if success else scenario.failure_predicate
     )
-    singular = quantity in ("genau 1", "höchstens 1", "mindestens 1")
-    verb = verb_singular if singular else verb_plural
-    return f"{_capitalize(quantity)} der {scenario.objects_definite_plural} {verb} {complement}."
+    if quantity in ("genau 1", "höchstens 1", "mindestens 1"):
+        word = _capitalize(quantity.split()[0])
+        return f"{word} {scenario.single_object} {verb_singular} {complement}."
+    return f"{_capitalize(quantity)} der {scenario.objects} {verb_plural} {complement}."
 
 
 def edge_sentence(scenario: ScenarioTemplate, edge_word: str, count: int, success: bool = True) -> str:
-    """„Die letzten 3 Halbleiter sind defekt.“"""
+    """„Die letzten 3 Gäste nehmen Streusel.“"""
     complement, verb_plural, _ = scenario.success_predicate if success else scenario.failure_predicate
-    return f"Die {edge_word} {count} {scenario.objects_definite_plural} {verb_plural} {complement}."
+    return f"Die {edge_word} {count} {scenario.objects} {verb_plural} {complement}."
 
 
-def count_clause(scenario: ScenarioTemplate, success: bool = True) -> str:
-    """Nebensatz: „wie viele der Halbleiter defekt sind“."""
-    complement, verb_plural, _ = scenario.success_predicate if success else scenario.failure_predicate
-    return f"wie viele der {scenario.objects_definite_plural} {complement} {verb_plural}"
-
-
-def join_sentences(*parts: str) -> str:
-    return " ".join(part.strip() for part in parts if part and part.strip())
-
-
-def environment_probability_question(
-    scenario: ScenarioTemplate,
-    deviation_phrase: str,
-) -> str:
-    success_genitive_plural = scenario.success_genitive_plural or scenario.success_plural
+def condition_sentence(scenario: ScenarioTemplate, quantity: str, probability: str) -> str:
+    """„Die Wahrscheinlichkeit, dass mindestens 30 der Gäste Streusel nehmen, soll mindestens 80% betragen.“"""
+    complement, verb_plural, _ = scenario.success_predicate
     return (
-        f"Bestimme die Wahrscheinlichkeit, dass die Anzahl der {success_genitive_plural} "
-        f"{deviation_phrase} (auf 4 NKS gerundet)."
+        f"Die Wahrscheinlichkeit, dass {quantity} der {scenario.objects} {complement} {verb_plural}, "
+        f"soll {probability} betragen."
     )
+
+
+def single_clause(scenario: ScenarioTemplate) -> str:
+    """„dass ein Gast Streusel nimmt“."""
+    complement, _, verb_singular = scenario.success_predicate
+    return f"dass {scenario.single_object} {complement} {verb_singular}"
+
+
+def mean_sentence(scenario: ScenarioTemplate, mean_text: str) -> str:
+    """„Im Durchschnitt nehmen 67,5 der Gäste Streusel.“"""
+    complement, verb_plural, _ = scenario.success_predicate
+    return f"Im Durchschnitt {verb_plural} {mean_text} der {scenario.objects} {complement}."
+
+
+def mean_question(scenario: ScenarioTemplate) -> str:
+    complement, verb_plural, _ = scenario.success_predicate
+    return f"Bestimme, wie viele der {scenario.objects} im Durchschnitt {complement} {verb_plural}."
+
+
+def n_question(scenario: ScenarioTemplate) -> str:
+    return f"Bestimme die Anzahl $n$ der {scenario.objects}."
+
+
+def p_question(scenario: ScenarioTemplate) -> str:
+    return f"Bestimme die Wahrscheinlichkeit, {single_clause(scenario)}."
 
 
 SCENARIOS: list[ScenarioTemplate] = [
     ScenarioTemplate(
-        intro_prefix="Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern.",
-        sample_object_plural="Halbleiter",
-        objects_definite_plural="Halbleiter",
-        success_predicate=("defekt", "sind", "ist"),
-        failure_predicate=("funktionsfähig", "sind", "ist"),
-        success_plural="defekte Halbleiter",
-        failure_plural="funktionsfähige Halbleiter",
-        success_event_accusative="einen defekten Halbleiter",
-        success_genitive_plural="defekten Halbleiter",
+        share_sentence="An einem Eisstand nehmen erfahrungsgemäß {p} der Gäste Streusel.",
+        setting_sentence="An einem Eisstand können die Gäste Streusel zu ihrem Eis nehmen.",
+        sample_sentence="An einem Nachmittag kommen {n} Gäste.",
+        objects="Gäste",
+        single_object="ein Gast",
+        success_predicate=("Streusel", "nehmen", "nimmt"),
+        failure_predicate=("keine Streusel", "nehmen", "nimmt"),
+        p_range=(35, 60),
+        small_sample_sentence="In einer halben Stunde kommen {n} Gäste.",
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn.",
-        sample_object_plural="Passagiere",
-        objects_definite_plural="Passagiere",
-        success_predicate=("keinen gültigen Fahrschein", "haben", "hat"),
-        failure_predicate=("einen gültigen Fahrschein", "haben", "hat"),
-        success_plural="Passagiere ohne gültigen Fahrschein",
-        failure_plural="Passagiere mit gültigem Fahrschein",
-        success_event_accusative="einen Passagier ohne gültigen Fahrschein",
+        share_sentence="Eine Basketballerin verwandelt {p} ihrer Freiwürfe.",
+        setting_sentence="Eine Basketballerin übt Freiwürfe.",
+        sample_sentence="Im Training wirft sie {n}-mal.",
+        objects="Freiwürfe",
+        single_object="ein Freiwurf",
+        success_predicate=("in den Korb", "gehen", "geht"),
+        failure_predicate=("daneben", "gehen", "geht"),
+        p_range=(55, 80),
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Eisstand untersucht Bestellungen mit und ohne Streusel.",
-        sample_object_plural="Bestellungen",
-        objects_definite_plural="Bestellungen",
-        success_predicate=("Streusel", "enthalten", "enthält"),
-        failure_predicate=("keine Streusel", "enthalten", "enthält"),
-        success_plural="Bestellungen mit Streuseln",
-        failure_plural="Bestellungen ohne Streusel",
-        success_event_accusative="eine Bestellung mit Streuseln",
+        share_sentence="Bei der theoretischen Führerscheinprüfung fallen {p} der Prüflinge durch.",
+        setting_sentence="An einer Prüfstelle wird die theoretische Führerscheinprüfung abgenommen.",
+        sample_sentence="In einem Monat treten {n} Prüflinge an.",
+        objects="Prüflinge",
+        single_object="ein Prüfling",
+        success_predicate=("die Prüfung nicht", "bestehen", "besteht"),
+        failure_predicate=("die Prüfung", "bestehen", "besteht"),
+        p_range=(35, 50),
+        small_sample_sentence="An einem Vormittag treten {n} Prüflinge an.",
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Trainerin protokolliert Treffer bei Freiwürfen.",
-        sample_object_plural="Freiwürfe",
-        objects_definite_plural="Freiwürfe",
-        success_predicate=("verwandelt", "werden", "wird"),
-        failure_predicate=("nicht verwandelt", "werden", "wird"),
-        success_plural="Treffer",
-        failure_plural="Fehlwürfe",
-        success_event_accusative="einen Treffer",
+        share_sentence="In einer Kantine wählen {p} der Gäste das vegetarische Gericht.",
+        setting_sentence="In einer Kantine gibt es jeden Mittag auch ein vegetarisches Gericht.",
+        sample_sentence="Heute essen dort {n} Gäste.",
+        objects="Gäste",
+        single_object="ein Gast",
+        success_predicate=("das vegetarische Gericht", "wählen", "wählt"),
+        failure_predicate=("das vegetarische Gericht nicht", "wählen", "wählt"),
+        p_range=(25, 45),
+        small_sample_sentence="In den ersten zehn Minuten kommen {n} Gäste.",
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Personalabteilung wertet Eignungstests von Bewerbern aus.",
-        sample_object_plural="Bewerber",
-        objects_definite_plural="Bewerber",
-        success_predicate=("erfolgreich", "sind", "ist"),
-        failure_predicate=("nicht erfolgreich", "sind", "ist"),
-        success_plural="erfolgreiche Bewerber",
-        failure_plural="nicht erfolgreiche Bewerber",
-        success_event_accusative="einen erfolgreichen Bewerber",
-        success_genitive_plural="erfolgreichen Bewerber",
+        share_sentence="In einer Bäckerei zahlen {p} der Kunden mit Karte.",
+        setting_sentence="In einer Bäckerei kann man bar oder mit Karte zahlen.",
+        sample_sentence="An einem Vormittag kommen {n} Kunden.",
+        objects="Kunden",
+        single_object="ein Kunde",
+        success_predicate=("mit Karte", "zahlen", "zahlt"),
+        failure_predicate=("bar", "zahlen", "zahlt"),
+        p_range=(40, 75),
+        small_sample_sentence="In der ersten halben Stunde kommen {n} Kunden.",
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus.",
-        sample_object_plural="Prüfungen",
-        objects_definite_plural="Prüfungen",
-        success_predicate=("nicht bestanden", "werden", "wird"),
-        failure_predicate=("bestanden", "werden", "wird"),
-        success_plural="nicht bestandene Prüfungen",
-        failure_plural="bestandene Prüfungen",
-        success_event_accusative="eine nicht bestandene Prüfung",
-        success_genitive_plural="nicht bestandenen Prüfungen",
+        share_sentence="An einer großen Schule kommen {p} der Jugendlichen mit dem Fahrrad.",
+        setting_sentence="An einer großen Schule kommen manche Jugendliche mit dem Fahrrad, andere mit dem Bus oder zu Fuß.",
+        sample_sentence="Die Schülerzeitung befragt {n} zufällig ausgewählte Jugendliche.",
+        objects="Jugendlichen",
+        single_object="ein Jugendlicher",
+        success_predicate=("mit dem Fahrrad", "kommen", "kommt"),
+        failure_predicate=("nicht mit dem Fahrrad", "kommen", "kommt"),
+        p_range=(25, 55),
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Zollbeamter überprüft Turnschuhe auf Fälschungen.",
-        sample_object_plural="Turnschuhe",
-        objects_definite_plural="Turnschuhe",
-        success_predicate=("gefälscht", "sind", "ist"),
-        failure_predicate=("echt", "sind", "ist"),
-        success_plural="gefälschte Turnschuhe",
-        failure_plural="nicht gefälschte Turnschuhe",
-        success_event_accusative="einen gefälschten Turnschuh",
-        success_genitive_plural="gefälschten Turnschuhe",
+        share_sentence="Auf einer Videoplattform werden {p} der Werbeclips übersprungen.",
+        setting_sentence="Auf einer Videoplattform kann man Werbeclips überspringen.",
+        sample_sentence="Für eine Statistik werden {n} Werbeclips zufällig ausgewählt.",
+        objects="Werbeclips",
+        single_object="ein Werbeclip",
+        success_predicate=("übersprungen", "werden", "wird"),
+        failure_predicate=("nicht übersprungen", "werden", "wird"),
+        p_range=(60, 85),
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Fußballspielerin dokumentiert Torschüsse im Training.",
-        sample_object_plural="Torschüsse",
-        objects_definite_plural="Torschüsse",
-        success_predicate=("das Tor", "verfehlen", "verfehlt"),
-        failure_predicate=("ins Tor", "gehen", "geht"),
-        success_plural="Fehlschüsse",
-        failure_plural="Treffer",
-        success_event_accusative="einen Fehlschuss",
+        share_sentence="Bei einem Onlineshop für Schuhe werden {p} der Bestellungen zurückgeschickt.",
+        setting_sentence="Bei einem Onlineshop für Schuhe ist die Rücksendung kostenlos.",
+        sample_sentence="An einem Tag gehen {n} Bestellungen ein.",
+        objects="Bestellungen",
+        single_object="eine Bestellung",
+        success_predicate=("zurückgeschickt", "werden", "wird"),
+        failure_predicate=("behalten", "werden", "wird"),
+        p_range=(30, 50),
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden.",
-        sample_object_plural="befragte Mitarbeitende",
-        objects_definite_plural="befragten Mitarbeitenden",
-        success_predicate=("zufrieden", "sind", "ist"),
-        failure_predicate=("unzufrieden", "sind", "ist"),
-        success_plural="zufriedene Mitarbeitende",
-        failure_plural="unzufriedene Mitarbeitende",
-        success_event_accusative="eine zufriedene Person",
-        success_genitive_plural="zufriedenen Mitarbeitenden",
+        share_sentence="An einem Bahnhof sind erfahrungsgemäß {p} der Züge pünktlich.",
+        setting_sentence="An einem Bahnhof wird erfasst, ob die Züge pünktlich sind.",
+        sample_sentence="An einem Tag halten dort {n} Züge.",
+        objects="Züge",
+        single_object="ein Zug",
+        success_predicate=("pünktlich", "sind", "ist"),
+        failure_predicate=("verspätet", "sind", "ist"),
+        p_range=(60, 80),
+        small_sample_sentence="An einem Vormittag halten dort {n} Züge.",
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden.",
-        sample_object_plural="Bestellungen",
-        objects_definite_plural="Bestellungen",
-        success_predicate=("vegetarisch", "sind", "ist"),
-        failure_predicate=("mit Fleisch", "sind", "ist"),
-        success_plural="vegetarische Bestellungen",
-        failure_plural="Bestellungen mit Fleisch",
-        success_event_accusative="eine vegetarische Bestellung",
-        success_genitive_plural="vegetarischen Bestellungen",
+        share_sentence="Der Kundendienst eines Internetanbieters löst {p} der Probleme gleich beim ersten Anruf.",
+        setting_sentence="Der Kundendienst eines Internetanbieters löst manche Probleme gleich beim ersten Anruf.",
+        sample_sentence="In einer Stunde werden {n} Probleme gemeldet.",
+        objects="Probleme",
+        single_object="ein Problem",
+        success_predicate=("beim ersten Anruf gelöst", "werden", "wird"),
+        failure_predicate=("nicht beim ersten Anruf gelöst", "werden", "wird"),
+        p_range=(55, 75),
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Gärtnerei überprüft Pflanzen auf Trockenstress.",
-        sample_object_plural="Pflanzen",
-        objects_definite_plural="Pflanzen",
-        success_predicate=("zu trocken", "sind", "ist"),
-        failure_predicate=("ausreichend bewässert", "sind", "ist"),
-        success_plural="zu trockene Pflanzen",
-        failure_plural="ausreichend bewässerte Pflanzen",
-        success_event_accusative="eine zu trockene Pflanze",
-        success_genitive_plural="zu trockenen Pflanzen",
+        share_sentence="In einer Gärtnerei keimen {p} der Paprikasamen in der ersten Woche.",
+        setting_sentence="Eine Gärtnerei zieht Paprikapflanzen aus Samen.",
+        sample_sentence="Heute werden {n} Samen ausgesät.",
+        objects="Samen",
+        single_object="ein Samen",
+        success_predicate=("in der ersten Woche", "keimen", "keimt"),
+        failure_predicate=("nicht in der ersten Woche", "keimen", "keimt"),
+        p_range=(60, 80),
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel.",
-        sample_object_plural="Werkzeuge",
-        objects_definite_plural="Werkzeuge",
-        success_predicate=("mit Akku betrieben", "werden", "wird"),
-        failure_predicate=("mit Kabel betrieben", "werden", "wird"),
-        success_plural="Werkzeuge mit Akku",
-        failure_plural="Werkzeuge mit Kabel",
-        success_event_accusative="ein Werkzeug mit Akku",
+        share_sentence="In einem Sportverein lesen {p} der Mitglieder den Newsletter.",
+        setting_sentence="Ein Sportverein verschickt jeden Monat einen Newsletter.",
+        sample_sentence="Der Vorstand befragt {n} zufällig ausgewählte Mitglieder.",
+        objects="Mitglieder",
+        single_object="ein Mitglied",
+        success_predicate=("den Newsletter", "lesen", "liest"),
+        failure_predicate=("den Newsletter nicht", "lesen", "liest"),
+        p_range=(20, 40),
     ),
     ScenarioTemplate(
-        intro_prefix="Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz.",
-        sample_object_plural="Computer",
-        objects_definite_plural="Computer",
-        success_predicate=("keinen ausreichenden Virenschutz", "haben", "hat"),
-        failure_predicate=("einen ausreichenden Virenschutz", "haben", "hat"),
-        success_plural="Computer ohne ausreichenden Virenschutz",
-        failure_plural="Computer mit ausreichendem Virenschutz",
-        success_event_accusative="einen Computer ohne ausreichenden Virenschutz",
+        share_sentence="In einer Region haben {p} der Menschen die Blutgruppe A.",
+        setting_sentence="Bei der Blutspende wird die Blutgruppe bestimmt.",
+        sample_sentence="Zu einem Blutspendetermin kommen {n} Personen.",
+        objects="Personen",
+        single_object="eine Person",
+        success_predicate=("die Blutgruppe A", "haben", "hat"),
+        failure_predicate=("eine andere Blutgruppe als A", "haben", "hat"),
+        p_range=(37, 45),
+        small_sample_sentence="In der ersten Stunde eines Blutspendetermins kommen {n} Personen.",
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Manufaktur prüft Glaskrüge auf Kratzer.",
-        sample_object_plural="Krüge",
-        objects_definite_plural="Krüge",
-        success_predicate=("Kratzer", "haben", "hat"),
-        failure_predicate=("keine Kratzer", "haben", "hat"),
-        success_plural="Krüge mit Kratzern",
-        failure_plural="Krüge ohne Kratzer",
-        success_event_accusative="einen Krug mit Kratzer",
+        share_sentence="In einer Regionalbahn haben {p} der Fahrgäste ein Monatsticket.",
+        setting_sentence="In einer Regionalbahn werden die Fahrscheine kontrolliert.",
+        sample_sentence="An einem Morgen zeigen {n} Fahrgäste ihren Fahrschein.",
+        objects="Fahrgäste",
+        single_object="ein Fahrgast",
+        success_predicate=("ein Monatsticket", "haben", "hat"),
+        failure_predicate=("kein Monatsticket", "haben", "hat"),
+        p_range=(40, 70),
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Plattform wertet Reaktionen auf Produktempfehlungen aus.",
-        sample_object_plural="angezeigte Empfehlungen",
-        objects_definite_plural="angezeigten Empfehlungen",
-        success_predicate=("angeklickt", "werden", "wird"),
-        failure_predicate=("nicht angeklickt", "werden", "wird"),
-        success_plural="angeklickte Empfehlungen",
-        failure_plural="nicht angeklickte Empfehlungen",
-        success_event_accusative="eine angeklickte Empfehlung",
-        success_genitive_plural="angeklickten Empfehlungen",
+        share_sentence="In einem Kino kaufen {p} der Besucher Popcorn.",
+        setting_sentence="In einem Kino gibt es vor dem Film Popcorn zu kaufen.",
+        sample_sentence="Zur Abendvorstellung kommen {n} Besucher.",
+        objects="Besucher",
+        single_object="ein Besucher",
+        success_predicate=("Popcorn", "kaufen", "kauft"),
+        failure_predicate=("kein Popcorn", "kaufen", "kauft"),
+        p_range=(35, 60),
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei.",
-        sample_object_plural="Pakete",
-        objects_definite_plural="Pakete",
-        success_predicate=("einen Gutschein", "enthalten", "enthält"),
-        failure_predicate=("keinen Gutschein", "enthalten", "enthält"),
-        success_plural="Pakete mit Gutschein",
-        failure_plural="Pakete ohne Gutschein",
-        success_event_accusative="ein Paket mit Gutschein",
+        share_sentence="In einer Stadt tragen {p} der Radfahrer einen Helm.",
+        setting_sentence="In einer Stadt fahren viele ohne Helm Rad.",
+        sample_sentence="Bei einer Verkehrszählung werden {n} Radfahrer erfasst.",
+        objects="Radfahrer",
+        single_object="ein Radfahrer",
+        success_predicate=("einen Helm", "tragen", "trägt"),
+        failure_predicate=("keinen Helm", "tragen", "trägt"),
+        p_range=(30, 50),
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Verlag prüft Drucke auf Rechtschreibfehler.",
-        sample_object_plural="gedruckte Seiten",
-        objects_definite_plural="Seiten",
-        success_predicate=("Rechtschreibfehler", "enthalten", "enthält"),
-        failure_predicate=("keine Rechtschreibfehler", "enthalten", "enthält"),
-        success_plural="Seiten mit Rechtschreibfehler",
-        failure_plural="fehlerfreie Seiten",
-        success_event_accusative="eine Seite mit Rechtschreibfehler",
+        share_sentence="Eine Wetter-App hat ein helles und ein dunkles Design. Das dunkle verwenden {p} der Nutzer.",
+        setting_sentence="Eine Wetter-App hat ein helles und ein dunkles Design.",
+        sample_sentence="Für eine Auswertung werden {n} Nutzer zufällig ausgewählt.",
+        objects="Nutzer",
+        single_object="ein Nutzer",
+        success_predicate=("das dunkle Design", "verwenden", "verwendet"),
+        failure_predicate=("das helle Design", "verwenden", "verwendet"),
+        p_range=(50, 80),
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten.",
-        sample_object_plural="Wasserproben",
-        objects_definite_plural="Wasserproben",
-        success_predicate=("auffällig", "sind", "ist"),
-        failure_predicate=("unauffällig", "sind", "ist"),
-        success_plural="auffällige Wasserproben",
-        failure_plural="unauffällige Wasserproben",
-        success_event_accusative="eine auffällige Wasserprobe",
-        success_genitive_plural="auffälligen Wasserproben",
+        share_sentence="Auf einem Schulfest gewinnt man am Glücksrad mit einer Wahrscheinlichkeit von {p}.",
+        setting_sentence="Auf einem Schulfest kann man am Glücksrad gewinnen.",
+        sample_sentence="Das Rad wird {n}-mal gedreht.",
+        objects="Drehungen",
+        single_object="eine Drehung",
+        success_predicate=("einen Gewinn", "bringen", "bringt"),
+        failure_predicate=("keinen Gewinn", "bringen", "bringt"),
+        p_range=(20, 40),
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden.",
-        sample_object_plural="Serviceanfragen",
-        objects_definite_plural="Anfragen",
-        success_predicate=("im Erstkontakt gelöst", "werden", "wird"),
-        failure_predicate=("nicht im Erstkontakt gelöst", "werden", "wird"),
-        success_plural="im Erstkontakt gelöste Anfragen",
-        failure_plural="nicht im Erstkontakt gelöste Anfragen",
-        success_event_accusative="eine im Erstkontakt gelöste Anfrage",
-        success_genitive_plural="im Erstkontakt gelösten Anfragen",
+        share_sentence="In einem Hotel ist bei {p} der Buchungen das Frühstück dabei.",
+        setting_sentence="In einem Hotel kann man das Frühstück dazubuchen.",
+        sample_sentence="Im Mai gehen {n} Buchungen ein.",
+        objects="Buchungen",
+        single_object="eine Buchung",
+        success_predicate=("das Frühstück", "enthalten", "enthält"),
+        failure_predicate=("kein Frühstück", "enthalten", "enthält"),
+        p_range=(55, 80),
+        small_sample_sentence="An einem Tag gehen {n} Buchungen ein.",
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind.",
-        sample_object_plural="Hausaufgaben",
-        objects_definite_plural="Hausaufgaben",
-        success_predicate=("unvollständig", "sind", "ist"),
-        failure_predicate=("vollständig", "sind", "ist"),
-        success_plural="unvollständige Hausaufgaben",
-        failure_plural="vollständige Hausaufgaben",
-        success_event_accusative="eine unvollständige Hausaufgabe",
-        success_genitive_plural="unvollständigen Hausaufgaben",
+        share_sentence="Ein Paketdienst stellt {p} der Pakete beim ersten Versuch zu.",
+        setting_sentence="Ein Paketdienst trifft nicht immer jemanden zu Hause an.",
+        sample_sentence="Eine Fahrerin liefert heute {n} Pakete aus.",
+        objects="Pakete",
+        single_object="ein Paket",
+        success_predicate=("beim ersten Versuch zugestellt", "werden", "wird"),
+        failure_predicate=("nicht beim ersten Versuch zugestellt", "werden", "wird"),
+        p_range=(60, 80),
+        small_sample_sentence="In einer Straße liefert eine Fahrerin heute {n} Pakete aus.",
     ),
 ]

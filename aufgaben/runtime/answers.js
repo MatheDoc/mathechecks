@@ -57,6 +57,7 @@ function parseNumber(raw) {
 // aber weitere Ziffern oder Rechenzeichen nach der Zahl ("2/3", "3-4", "5.3.2") nicht als Zahl werten.
 const USER_NUMBER_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i;
 const USER_NUMBER_INVALID_SUFFIX = /[\d/*+\-^:]/;
+const PROZENT_EINGABE = /\d[.,]?\s*(?:%|prozent)/i;
 
 function parseUserNumber(raw) {
     const normalized = String(raw ?? "")
@@ -159,8 +160,12 @@ function evaluateNumerical(raw, userValue) {
         return { isCorrect: false, isComplete: false, expected: null };
     }
 
+    const passt = (wert) => Math.abs(wert - expected) <= tolerance + 1e-12;
+    // Wahrscheinlichkeiten und Anteile auch in Prozent: „12,34 %“ zählt wie 0,1234.
+    const alsAnteil = expected >= 0 && expected <= 1 && PROZENT_EINGABE.test(String(userValue));
+
     return {
-        isCorrect: Math.abs(entered - expected) <= tolerance + 1e-12,
+        isCorrect: passt(entered) || (alsAnteil && passt(entered / 100)),
         isComplete: true,
         expected,
     };

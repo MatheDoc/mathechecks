@@ -1,222 +1,222 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. $X$ zählt die defekten Halbleiter und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 58 %, die Standardabweichung $\\sigma = 8{,}3322$.",
+    "einleitung": "An einem Eisstand nehmen erfahrungsgemäß 54 % der Gäste Streusel. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Gäste Streusel nehmen. Die Standardabweichung beträgt $\\sigma = 8{,}4139$.",
     "fragen": [
-      "Bestimme, wie viele defekte Halbleiter im Durchschnitt zu erwarten sind.",
-      "Bestimme, wie viele Halbleiter insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Gäste.",
+      "Bestimme, wie viele der Gäste im Durchschnitt Streusel nehmen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=165,3000:0,0001}",
-      "{1:NUMERICAL:=285:0}"
+      "{1:NUMERICAL:=285:0}",
+      "{1:NUMERICAL:=153,9000:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. $X$ zählt die Passagiere ohne gültigen Fahrschein und ist binomialverteilt. Im Durchschnitt sind 95,46 zu erwarten, die Standardabweichung beträgt $\\sigma = 7{,}3765$.",
+    "einleitung": "Eine Basketballerin übt Freiwürfe. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Freiwürfe in den Korb gehen. Der Erwartungswert beträgt $\\mu = 146{,}52$, die Standardabweichung $\\sigma = 7{,}0581$.",
     "fragen": [
-      "Bestimme, wie viele Passagiere insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass ein Freiwurf in den Korb geht.",
+      "Bestimme die Anzahl $n$ der Freiwürfe."
     ],
     "antworten": [
-      "{1:NUMERICAL:=222:0}",
-      "{1:NUMERICAL:=43:1} %"
+      "{1:NUMERICAL:=66:1} %",
+      "{1:NUMERICAL:=222:0}"
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. $X$ zählt die Bestellungen mit Streuseln und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 37 %, die Standardabweichung $\\sigma = 7{,}9626$.",
+    "einleitung": "Bei der theoretischen Führerscheinprüfung fallen 35 % der Prüflinge durch. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Prüflinge die Prüfung nicht bestehen. Die Standardabweichung beträgt $\\sigma = 8{,}0804$.",
     "fragen": [
-      "Bestimme, wie viele Bestellungen mit Streuseln im Durchschnitt zu erwarten sind.",
-      "Bestimme, wie viele Bestellungen insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Prüflinge.",
+      "Bestimme, wie viele der Prüflinge im Durchschnitt die Prüfung nicht bestehen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=100,6400:0,0001}",
-      "{1:NUMERICAL:=272:0}"
+      "{1:NUMERICAL:=287:0}",
+      "{1:NUMERICAL:=100,4500:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. $X$ zählt die Treffer und ist binomialverteilt. Im Durchschnitt sind 89,70 zu erwarten, die Standardabweichung beträgt $\\sigma = 5{,}6031$.",
+    "einleitung": "In einer Kantine gibt es jeden Mittag auch ein vegetarisches Gericht. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Gäste das vegetarische Gericht wählen. Der Erwartungswert beträgt $\\mu = 54{,}88$, die Standardabweichung $\\sigma = 6{,}286$.",
     "fragen": [
-      "Bestimme, wie viele Freiwürfe insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für einen Treffer (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass ein Gast das vegetarische Gericht wählt.",
+      "Bestimme die Anzahl $n$ der Gäste."
     ],
     "antworten": [
-      "{1:NUMERICAL:=138:0}",
-      "{1:NUMERICAL:=65:1} %"
+      "{1:NUMERICAL:=28:1} %",
+      "{1:NUMERICAL:=196:0}"
     ]
   },
   {
-    "einleitung": "Eine Personalabteilung wertet Eignungstests von Bewerbern aus. $X$ zählt die erfolgreichen Bewerber und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 20 %, die Standardabweichung $\\sigma = 6{,}4374$.",
+    "einleitung": "In einer Bäckerei zahlen 56 % der Kunden mit Karte. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Kunden mit Karte zahlen. Die Standardabweichung beträgt $\\sigma = 6{,}0184$.",
     "fragen": [
-      "Bestimme den Erwartungswert $\\mu$.",
-      "Bestimme, wie viele Bewerber insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Kunden.",
+      "Bestimme, wie viele der Kunden im Durchschnitt mit Karte zahlen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=51,8000:0,0001}",
-      "{1:NUMERICAL:=259:0}"
+      "{1:NUMERICAL:=147:0}",
+      "{1:NUMERICAL:=82,3200:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. $X$ zählt die nicht bestandenen Prüfungen und ist binomialverteilt mit $\\mu = 105{,}75$ und $\\sigma = 7{,}4865$.",
+    "einleitung": "An einer großen Schule kommen manche Jugendliche mit dem Fahrrad, andere mit dem Bus oder zu Fuß. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Jugendlichen mit dem Fahrrad kommen. Der Erwartungswert beträgt $\\mu = 69{,}96$, die Standardabweichung $\\sigma = 5{,}7342$.",
     "fragen": [
-      "Bestimme, wie viele Prüfungen insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für eine nicht bestandene Prüfung (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass ein Jugendlicher mit dem Fahrrad kommt.",
+      "Bestimme die Anzahl $n$ der Jugendlichen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=225:0}",
-      "{1:NUMERICAL:=47:1} %"
+      "{1:NUMERICAL:=53:1} %",
+      "{1:NUMERICAL:=132:0}"
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. $X$ zählt die gefälschten Turnschuhe und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 22 %, die Standardabweichung $\\sigma = 4{,}6314$.",
+    "einleitung": "Auf einer Videoplattform werden 62 % der Werbeclips übersprungen. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Werbeclips übersprungen werden. Die Standardabweichung beträgt $\\sigma = 5{,}8448$.",
     "fragen": [
-      "Bestimme den Erwartungswert $\\mu$.",
-      "Bestimme, wie viele Turnschuhe insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Werbeclips.",
+      "Bestimme, wie viele der Werbeclips im Durchschnitt übersprungen werden."
     ],
     "antworten": [
-      "{1:NUMERICAL:=27,5000:0,0001}",
-      "{1:NUMERICAL:=125:0}"
+      "{1:NUMERICAL:=145:0}",
+      "{1:NUMERICAL:=89,9000:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. $X$ zählt die Fehlschüsse und ist binomialverteilt. Im Durchschnitt sind 56,00 zu erwarten, die Standardabweichung beträgt $\\sigma = 6{,}6933$.",
+    "einleitung": "Bei einem Onlineshop für Schuhe ist die Rücksendung kostenlos. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Bestellungen zurückgeschickt werden. Der Erwartungswert beträgt $\\mu = 89{,}79$, die Standardabweichung $\\sigma = 7{,}2785$.",
     "fragen": [
-      "Bestimme, wie viele Torschüsse insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für einen Fehlschuss (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass eine Bestellung zurückgeschickt wird.",
+      "Bestimme die Anzahl $n$ der Bestellungen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=280:0}",
-      "{1:NUMERICAL:=20:1} %"
+      "{1:NUMERICAL:=41:1} %",
+      "{1:NUMERICAL:=219:0}"
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. $X$ zählt die zufriedenen Mitarbeitenden und ist binomialverteilt mit $p = 0{,}27$ und $\\sigma = 5{,}4915$.",
+    "einleitung": "An einem Bahnhof sind erfahrungsgemäß 78 % der Züge pünktlich. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Züge pünktlich sind. Die Standardabweichung beträgt $\\sigma = 5{,}1239$.",
     "fragen": [
-      "Bestimme den Erwartungswert $\\mu$.",
-      "Bestimme, wie viele befragte Mitarbeitende insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Züge.",
+      "Bestimme, wie viele der Züge im Durchschnitt pünktlich sind."
     ],
     "antworten": [
-      "{1:NUMERICAL:=41,3100:0,0001}",
-      "{1:NUMERICAL:=153:0}"
+      "{1:NUMERICAL:=153:0}",
+      "{1:NUMERICAL:=119,3400:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. $X$ zählt die vegetarischen Bestellungen und ist binomialverteilt. Der Erwartungswert liegt bei $\\mu = 34{,}73$, die Standardabweichung bei $\\sigma = 5{,}1713$.",
+    "einleitung": "Der Kundendienst eines Internetanbieters löst manche Probleme gleich beim ersten Anruf. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Probleme beim ersten Anruf gelöst werden. Der Erwartungswert beträgt $\\mu = 96{,}25$, die Standardabweichung $\\sigma = 6{,}5812$.",
     "fragen": [
-      "Bestimme, wie viele Bestellungen insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für eine vegetarische Bestellung (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass ein Problem beim ersten Anruf gelöst wird.",
+      "Bestimme die Anzahl $n$ der Probleme."
     ],
     "antworten": [
-      "{1:NUMERICAL:=151:0}",
-      "{1:NUMERICAL:=23:1} %"
+      "{1:NUMERICAL:=55:1} %",
+      "{1:NUMERICAL:=175:0}"
     ]
   },
   {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. $X$ zählt die zu trockenen Pflanzen und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 44 %, die Standardabweichung $\\sigma = 8{,}0806$.",
+    "einleitung": "In einer Gärtnerei keimen 70 % der Paprikasamen in der ersten Woche. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Samen in der ersten Woche keimen. Die Standardabweichung beträgt $\\sigma = 5{,}7966$.",
     "fragen": [
-      "Bestimme, wie viele zu trockene Pflanzen im Durchschnitt zu erwarten sind.",
-      "Bestimme, wie viele Pflanzen insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Samen.",
+      "Bestimme, wie viele der Samen im Durchschnitt in der ersten Woche keimen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=116,6000:0,0001}",
-      "{1:NUMERICAL:=265:0}"
+      "{1:NUMERICAL:=160:0}",
+      "{1:NUMERICAL:=112,0000:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. $X$ zählt die Werkzeuge mit Akku und ist binomialverteilt. Der Erwartungswert liegt bei $\\mu = 123{,}95$, die Standardabweichung bei $\\sigma = 6{,}3956$.",
+    "einleitung": "Ein Sportverein verschickt jeden Monat einen Newsletter. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Mitglieder den Newsletter lesen. Der Erwartungswert beträgt $\\mu = 60{,}5$, die Standardabweichung $\\sigma = 6{,}7361$.",
     "fragen": [
-      "Bestimme, wie viele Werkzeuge insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für ein Werkzeug mit Akku (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass ein Mitglied den Newsletter liest.",
+      "Bestimme die Anzahl $n$ der Mitglieder."
     ],
     "antworten": [
-      "{1:NUMERICAL:=185:0}",
-      "{1:NUMERICAL:=67:1} %"
+      "{1:NUMERICAL:=25:1} %",
+      "{1:NUMERICAL:=242:0}"
     ]
   },
   {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. $X$ zählt die Computer ohne ausreichenden Virenschutz und ist binomialverteilt mit $p = 0{,}61$ und $\\sigma = 6{,}7232$.",
+    "einleitung": "In einer Region haben 45 % der Menschen die Blutgruppe A. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Personen die Blutgruppe A haben. Die Standardabweichung beträgt $\\sigma = 8{,}3098$.",
     "fragen": [
-      "Bestimme, wie viele Computer ohne ausreichenden Virenschutz im Durchschnitt zu erwarten sind.",
-      "Bestimme, wie viele Computer insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Personen.",
+      "Bestimme, wie viele der Personen im Durchschnitt die Blutgruppe A haben."
     ],
     "antworten": [
-      "{1:NUMERICAL:=115,9000:0,0001}",
-      "{1:NUMERICAL:=190:0}"
+      "{1:NUMERICAL:=279:0}",
+      "{1:NUMERICAL:=125,5500:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. $X$ zählt die Krüge mit Kratzern und ist binomialverteilt mit $\\mu = 70{,}50$ und $\\sigma = 7{,}0250$.",
+    "einleitung": "In einer Regionalbahn werden die Fahrscheine kontrolliert. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Fahrgäste ein Monatsticket haben. Der Erwartungswert beträgt $\\mu = 84{,}28$, die Standardabweichung $\\sigma = 6{,}9311$.",
     "fragen": [
-      "Bestimme, wie viele Krüge insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für einen Krug mit Kratzer (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass ein Fahrgast ein Monatsticket hat.",
+      "Bestimme die Anzahl $n$ der Fahrgäste."
     ],
     "antworten": [
-      "{1:NUMERICAL:=235:0}",
-      "{1:NUMERICAL:=30:1} %"
+      "{1:NUMERICAL:=43:1} %",
+      "{1:NUMERICAL:=196:0}"
     ]
   },
   {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. $X$ zählt die angeklickten Empfehlungen und ist binomialverteilt. Die Trefferwahrscheinlichkeit beträgt 73 %, die Standardabweichung $\\sigma = 5{,}2342$.",
+    "einleitung": "In einem Kino kaufen 50 % der Besucher Popcorn. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Besucher Popcorn kaufen. Die Standardabweichung beträgt $\\sigma = 7{,}9844$.",
     "fragen": [
-      "Bestimme, wie viele angeklickte Empfehlungen im Durchschnitt zu erwarten sind.",
-      "Bestimme, wie viele angezeigte Empfehlungen insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Besucher.",
+      "Bestimme, wie viele der Besucher im Durchschnitt Popcorn kaufen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=101,4700:0,0001}",
-      "{1:NUMERICAL:=139:0}"
+      "{1:NUMERICAL:=255:0}",
+      "{1:NUMERICAL:=127,5000:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. $X$ zählt die Pakete mit Gutschein und ist binomialverteilt mit $\\mu = 150{,}28$ und $\\sigma = 8{,}4932$.",
+    "einleitung": "In einer Stadt fahren viele ohne Helm Rad. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Radfahrer einen Helm tragen. Der Erwartungswert beträgt $\\mu = 110{,}88$, die Standardabweichung $\\sigma = 8{,}0194$.",
     "fragen": [
-      "Bestimme, wie viele Pakete insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für ein Paket mit Gutschein (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass ein Radfahrer einen Helm trägt.",
+      "Bestimme die Anzahl $n$ der Radfahrer."
     ],
     "antworten": [
-      "{1:NUMERICAL:=289:0}",
-      "{1:NUMERICAL:=52:1} %"
+      "{1:NUMERICAL:=42:1} %",
+      "{1:NUMERICAL:=264:0}"
     ]
   },
   {
-    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. $X$ zählt die Seiten mit Rechtschreibfehler und ist binomialverteilt mit $p = 0{,}74$ und $\\sigma = 6{,}2803$.",
+    "einleitung": "Eine Wetter-App hat ein helles und ein dunkles Design. Das dunkle verwenden 53 % der Nutzer. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Nutzer das dunkle Design verwenden. Die Standardabweichung beträgt $\\sigma = 8{,}1094$.",
     "fragen": [
-      "Bestimme den Erwartungswert $\\mu$.",
-      "Bestimme, wie viele gedruckte Seiten insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Nutzer.",
+      "Bestimme, wie viele der Nutzer im Durchschnitt das dunkle Design verwenden."
     ],
     "antworten": [
-      "{1:NUMERICAL:=151,7000:0,0001}",
-      "{1:NUMERICAL:=205:0}"
+      "{1:NUMERICAL:=264:0}",
+      "{1:NUMERICAL:=139,9200:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. $X$ zählt die auffälligen Wasserproben und ist binomialverteilt. Der Erwartungswert liegt bei $\\mu = 109{,}35$, die Standardabweichung bei $\\sigma = 7{,}7552$.",
+    "einleitung": "Auf einem Schulfest kann man am Glücksrad gewinnen. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Drehungen einen Gewinn bringen. Der Erwartungswert beträgt $\\mu = 58{,}75$, die Standardabweichung $\\sigma = 6{,}638$.",
     "fragen": [
-      "Bestimme, wie viele Wasserproben insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für eine auffällige Wasserprobe (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass eine Drehung einen Gewinn bringt.",
+      "Bestimme die Anzahl $n$ der Drehungen."
     ],
     "antworten": [
-      "{1:NUMERICAL:=243:0}",
-      "{1:NUMERICAL:=45:1} %"
+      "{1:NUMERICAL:=25:1} %",
+      "{1:NUMERICAL:=235:0}"
     ]
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. $X$ zählt die im Erstkontakt gelösten Anfragen und ist binomialverteilt mit $p = 0{,}68$ und $\\sigma = 5{,}4799$.",
+    "einleitung": "In einem Hotel ist bei 65 % der Buchungen das Frühstück dabei. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Buchungen das Frühstück enthalten. Die Standardabweichung beträgt $\\sigma = 5{,}8805$.",
     "fragen": [
-      "Bestimme, wie viele im Erstkontakt gelöste Anfragen im Durchschnitt zu erwarten sind.",
-      "Bestimme, wie viele Serviceanfragen insgesamt betrachtet werden (als ganze Zahl)."
+      "Bestimme die Anzahl $n$ der Buchungen.",
+      "Bestimme, wie viele der Buchungen im Durchschnitt das Frühstück enthalten."
     ],
     "antworten": [
-      "{1:NUMERICAL:=93,8400:0,0001}",
-      "{1:NUMERICAL:=138:0}"
+      "{1:NUMERICAL:=152:0}",
+      "{1:NUMERICAL:=98,8000:0,0001}"
     ]
   },
   {
-    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. $X$ zählt die unvollständigen Hausaufgaben und ist binomialverteilt. Im Durchschnitt sind 161,33 zu erwarten, die Standardabweichung beträgt $\\sigma = 6{,}5999$.",
+    "einleitung": "Ein Paketdienst trifft nicht immer jemanden zu Hause an. Die binomialverteilte Zufallsgröße $X$ gibt an, wie viele der $n$ Pakete beim ersten Versuch zugestellt werden. Der Erwartungswert beträgt $\\mu = 79{,}2$, die Standardabweichung $\\sigma = 4{,}7091$.",
     "fragen": [
-      "Bestimme, wie viele Hausaufgaben insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit für eine unvollständige Hausaufgabe (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass ein Paket beim ersten Versuch zugestellt wird.",
+      "Bestimme die Anzahl $n$ der Pakete."
     ],
     "antworten": [
-      "{1:NUMERICAL:=221:0}",
-      "{1:NUMERICAL:=73:1} %"
+      "{1:NUMERICAL:=72:1} %",
+      "{1:NUMERICAL:=110:0}"
     ]
   }
 ]

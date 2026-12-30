@@ -2,13 +2,16 @@ import math
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import numerical, numerical_analysis_calc, numerical_stochastik_calc
+from aufgaben.core.placeholders import numerical, numerical_stochastik_calc
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS, sample_probability_intro_variants
-
-
-def _percent_text(value: float) -> str:
-    return f"{int(round(value * 100))}%"
+from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
+    SCENARIOS,
+    intro_with_p,
+    join_sentences,
+    mean_question,
+    random_variable_sentence,
+    sample_p,
+)
 
 
 class BinomialKennzahlenNPGegebenGenerator(TaskGenerator):
@@ -20,32 +23,17 @@ class BinomialKennzahlenNPGegebenGenerator(TaskGenerator):
 
         for index in range(count):
             scenario = SCENARIOS[index % len(SCENARIOS)]
-
             n = rng.randint(110, 290)
-            p = rng.choice([x / 100 for x in range(20, 81)])
+            p = sample_p(rng, scenario)
             mu = n * p
             sigma = math.sqrt(n * p * (1 - p))
 
-            p_text = _percent_text(p)
             tasks.append(
                 Task(
-                    einleitung=rng.choice(
-                        sample_probability_intro_variants(
-                            scenario=scenario,
-                            n=n,
-                            p_text=p_text,
-                        )
-                    ),
+                    einleitung=join_sentences(intro_with_p(scenario, p, n), random_variable_sentence(scenario)),
                     fragen=[
-                        rng.choice([
-                            f"Bestimme, wie viele {scenario.success_plural} im Durchschnitt zu erwarten sind.",
-                            "Bestimme den Erwartungswert $\\mu$.",
-                            f"Bestimme, wie viele {scenario.success_plural} im Mittel zu erwarten sind.",
-                        ]),
-                        rng.choice([
-                            "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet).",
-                            "Berechne $\\sigma$ (auf 2 NKS gerundet).",
-                        ]),
+                        mean_question(scenario),
+                        "Bestimme die Standardabweichung $\\sigma$.",
                     ],
                     antworten=[
                         numerical_stochastik_calc(mu),
@@ -55,5 +43,3 @@ class BinomialKennzahlenNPGegebenGenerator(TaskGenerator):
             )
 
         return tasks
-
-

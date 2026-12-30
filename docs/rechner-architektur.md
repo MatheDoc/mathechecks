@@ -143,6 +143,7 @@ Ausnahmen sind nur sinnvoll, wenn die Rückübertragung verlustfrei, eindeutig u
 
 - `binom(...)` im Main-Input verhält sich wie eine normale skalare Funktion, vergleichbar mit `sin(...)`.
 - Das gilt auch in größeren Ausdrücken wie `2*binom(...)`.
+- `Bcd(a;b;n;p)` (Schreibweise in Skript und Beispielen, Groß- und Kleinschreibung egal) wird als `binom(...)` gelesen.
 - Das Binom-Panel ist Eingabehilfe, nicht kanonischer Ausführungsort.
 - `Übernehmen` fügt deshalb den erzeugten `binom(...)`-Ausdruck an der Cursorposition in den Main-Input ein.
 - In der Ergebniszeile reicht der nackte Zahlenwert.

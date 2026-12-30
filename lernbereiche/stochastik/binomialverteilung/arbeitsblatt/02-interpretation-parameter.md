@@ -148,10 +148,10 @@ b) $\binom{15}{11}\cdot 0{,}7^{11}\cdot 0{,}3^4$: Es sind $11+4=15$ Würfe, davo
 
 <div data-ab-training="14" data-raum="0,0,0,0,0" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="14" markdown="1">
-- a) Anzahl der untersuchten Tests: $54=46+8$
-- b) Wahrscheinlichkeit, dass ein Test bestanden ist: Die meisten Tests sind bestanden, also gehört die größere Wahrscheinlichkeit dazu.
-- c) Von 16 Tests sind mindestens 14 bestanden: Die Summanden gehören zu 14, 15 und 16 bestandenen Tests.
-- d) Die ersten 9 Tests sind bestanden, der letzte ist nicht bestanden: Der Binomialkoeffizient fehlt, die Reihenfolge ist festgelegt.
+- a) Anzahl der Tests in der Stichprobe: $54=46+8$
+- b) Wahrscheinlichkeit, dass ein Test bestanden wird: Die meisten Tests werden bestanden, also gehört die größere Wahrscheinlichkeit dazu.
+- c) Von 16 Tests werden mindestens 14 bestanden: Die Summanden gehören zu 14, 15 und 16 bestandenen Tests.
+- d) Die ersten 9 Tests werden bestanden, der letzte wird nicht bestanden: Der Binomialkoeffizient fehlt, die Reihenfolge ist festgelegt.
 - e) $\binom{41}{34}\cdot 0{,}81^{34}\cdot 0{,}19^7$: $n=34+7=41$, $k=34$, $p=1-0{,}19=0{,}81$
 
 </div>
