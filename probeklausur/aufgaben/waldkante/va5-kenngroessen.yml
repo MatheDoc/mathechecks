@@ -1,0 +1,40 @@
+id: waldkante-va5-kenngroessen
+kurz: Kenngrößen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Die Zufallsgrößen in dieser Aufgabe sind binomialverteilt mit den Parametern $n$ und $p$. Der Erwartungswert heißt $\mu$, die Standardabweichung $\sigma$.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__07]
+    punkte: 2
+    text: |
+      Für $X$ gilt $n=150$ und $p=0{,}6$. Berechnen Sie $\mu$ und $\sigma$.
+    loesung: |
+      $\mu=150\cdot0{,}6=90$ (1 P)
+
+      $\sigma=\sqrt{150\cdot0{,}6\cdot0{,}4}=\sqrt{36}=6$ (1 P)
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 4
+    text: |
+      Für $Y$ gilt $\mu=45$ und $\sigma=6$. Berechnen Sie $n$ und $p$.
+    loesung: |
+      $\sigma^2=n\cdot p\cdot(1-p)=\mu\cdot(1-p)$ (1 P)
+
+      $36=45\cdot(1-p)$ ergibt $1-p=\frac{36}{45}=0{,}8$. (1 P)
+
+      $p=0{,}2$ (1 P)
+
+      $n=\frac{\mu}{p}=\frac{45}{0{,}2}=225$ (1 P)
+  - checks: [stochastik__binomialverteilung__07]
+    punkte: 3
+    text: |
+      Jana behauptet: „Wenn man $n$ verdoppelt und $p$ gleich lässt, verdoppeln sich $\mu$ und $\sigma$.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $\mu$: $2n\cdot p=2\cdot(n\cdot p)$, der Erwartungswert verdoppelt sich. (1 P)
+
+      $\sigma$: $\sqrt{2n\cdot p\cdot(1-p)}=\sqrt{2}\cdot\sqrt{n\cdot p\cdot(1-p)}$ (1 P)
+
+      Die Standardabweichung wächst nur auf das $\sqrt{2}$-Fache. Die Aussage stimmt für $\mu$, aber nicht für $\sigma$. (1 P)
+
+      Auch richtig: ein Gegenbeispiel, z. B. $p=0{,}5$ mit $\sigma=5$ für $n=100$ und $\sigma=\sqrt{50}\approx7$ für $n=200$. Es ersetzt die allgemeine Rechnung zu $\sigma$, der Punkt für $\mu$ kommt dazu.

@@ -50,3 +50,7 @@ funktionsgraph(OUT / "qb6-parabeln-im-diagramm.png",
 # Hypothesentests
 from diagramme import histogramm_binomial  # noqa: E402
 histogramm_binomial(OUT / "ha4-wasser-verkostung.png", 8, 0.5, yhaupt=0.05, yneben=0.01, ymax=0.3, groesse=(8, 5.5))
+
+# Binomialverteilung (Ablesewerte auf zwei Nachkommastellen)
+histogramm_binomial(OUT / "va3-campingplatz.png", 12, 0.35, yhaupt=0.05, yneben=0.01, ymax=0.25, groesse=(9, 6))
+histogramm_binomial(OUT / "va4-radiosendung.png", 15, 0.4, kumuliert=True, ymax=1, yhaupt=0.1, yneben=0.02, groesse=(9, 7))

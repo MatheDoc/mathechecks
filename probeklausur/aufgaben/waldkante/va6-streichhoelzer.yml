@@ -1,0 +1,39 @@
+id: waldkante-va6-streichhoelzer
+kurz: Feuchte Streichhölzer
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Beim Zelten sind Streichhölzer feucht geworden. Jedes zündet nur noch mit einer Wahrscheinlichkeit von 40 %, unabhängig von den anderen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 4
+    text: |
+      Mila probiert drei Streichhölzer aus. Berechnen Sie die Wahrscheinlichkeit, dass genau eines davon zündet, und die Wahrscheinlichkeit, dass mindestens eines davon zündet.
+    loesung: |
+      Genau eines: $3\cdot0{,}4\cdot0{,}6^2$ (1 P)
+
+      $=3\cdot0{,}4\cdot0{,}36=0{,}432$ (1 P)
+
+      Mindestens eines: $1-0{,}6^3$ (1 P)
+
+      $=1-0{,}216=0{,}784$ (1 P)
+  - checks: [stochastik__binomialverteilung__06]
+    punkte: 4
+    text: |
+      Mila möchte so viele Streichhölzer mitnehmen, dass mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens eines zündet. Bestimmen Sie mithilfe der Tabelle, wie viele sie mindestens braucht.
+
+      $$
+      \begin{array}{c|ccccc}
+      n&4&5&6&7&8\\ \hline
+      0{,}6^n&0{,}130&0{,}078&0{,}047&0{,}028&0{,}017
+      \end{array}
+      $$
+    loesung: |
+      $X$ ist die Anzahl der zündenden unter $n$ Streichhölzern: $P(X\geq1)=1-P(X=0)=1-0{,}6^n$ (1 P)
+
+      $1-0{,}6^n\geq0{,}95$ bedeutet $0{,}6^n\leq0{,}05$. (1 P)
+
+      $0{,}6^5\approx0{,}078>0{,}05$ und $0{,}6^6\approx0{,}047\leq0{,}05$ (1 P)
+
+      Mila braucht mindestens 6 Streichhölzer. (1 P)

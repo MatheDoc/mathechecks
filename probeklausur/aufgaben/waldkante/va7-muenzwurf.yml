@@ -1,0 +1,39 @@
+id: waldkante-va7-muenzwurf
+kurz: Münzwurf
+teil: A
+anspruch: 4
+firma: false
+einleitung: |
+  Eine Münze wird 64-mal geworfen. $X$ ist die Anzahl der Würfe mit „Kopf“ und binomialverteilt mit $p=0{,}5$. Die Tabelle zeigt gerundete Werte von $P(X\leq k)$.
+
+  $$
+  \begin{array}{c|cccccccc}
+  k&23&24&27&28&35&36&39&40\\ \hline
+  P(X\leq k)&0{,}016&0{,}030&0{,}130&0{,}191&0{,}809&0{,}870&0{,}970&0{,}984
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__09]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht.
+    loesung: |
+      $\mu=64\cdot0{,}5=32$ und $\sigma=\sqrt{64\cdot0{,}5\cdot0{,}5}=4$ (1 P)
+
+      Gesucht ist $P(28\leq X\leq36)$. (1 P)
+
+      $=P(X\leq36)-P(X\leq27)$ (1 P)
+
+      $\approx0{,}870-0{,}130=0{,}740$ (1 P)
+  - checks: [stochastik__binomialverteilung__09]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Wahrscheinlichkeit, dass $X$ um mehr als 25 % vom Erwartungswert abweicht.
+    loesung: |
+      $\mu=64\cdot0{,}5=32$, und 25 % davon sind 8. (1 P)
+
+      Gesucht ist die Wahrscheinlichkeit für $X<24$ oder $X>40$. (1 P)
+
+      $P(X\leq23)+1-P(X\leq40)$ (1 P)
+
+      $\approx0{,}016+1-0{,}984=0{,}032$ (1 P)

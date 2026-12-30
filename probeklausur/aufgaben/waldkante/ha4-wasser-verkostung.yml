@@ -11,15 +11,15 @@ teilaufgaben:
   - checks: [stochastik__hypothesentests__02]
     punkte: 4
     text: |
-      Wenn Ben nur rät, soll seine Behauptung höchstens mit einer Wahrscheinlichkeit von 5 % anerkannt werden. Ermitteln Sie mithilfe des Histogramms, wie viele richtige Antworten Ben dafür mindestens braucht.
+      Bens Behauptung soll ab einer bestimmten Anzahl richtiger Antworten anerkannt werden. Wenn er nur rät, darf das höchstens mit einer Wahrscheinlichkeit von 5 % passieren. Ermitteln Sie mithilfe des Histogramms, wie viele richtige Antworten mindestens verlangt werden müssen.
     loesung: |
       Gesucht ist das kleinste $k$ mit $P(X\geq k)\leq0{,}05$ (rechtsseitiger Test mit $H_0\colon p\leq0{,}5$). (1 P)
 
-      Ablesen: $P(X=8)\approx0{,}00$, $P(X=7)\approx0{,}03$ und $P(X=6)\approx0{,}11$ (1 P)
+      Ablesen: $P(X=6)\approx0{,}11$ und $P(X=7)\approx0{,}03$, $P(X=8)$ liegt unter $0{,}01$. (1 P)
 
-      $P(X\geq7)\approx0{,}03\leq0{,}05$, aber $P(X\geq6)\approx0{,}14>0{,}05$ (1 P)
+      $P(X\geq7)$ ist höchstens etwa $0{,}04\leq0{,}05$, aber $P(X\geq6)\approx0{,}14>0{,}05$. (1 P)
 
-      Ben braucht mindestens 7 richtige Antworten. (1 P)
+      Es müssen mindestens 7 richtige Antworten verlangt werden. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 2
     text: |

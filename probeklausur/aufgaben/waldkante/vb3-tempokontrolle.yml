@@ -1,0 +1,40 @@
+id: waldkante-vb3-tempokontrolle
+kurz: Tempokontrolle
+teil: B
+anspruch: 4
+firma: false
+einleitung: |
+  Die Polizei kontrolliert an verschiedenen Straßen die Geschwindigkeit. Gezählt wird jeweils, wie viele der kontrollierten Fahrzeuge zu schnell sind. Diese Anzahl wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 4
+    text: |
+      An der Hauptstraße werden jeden Tag gleich viele Fahrzeuge kontrolliert. Im Mittel sind 36 davon zu schnell, die Standardabweichung beträgt 5,6285. Bestimmen Sie, mit welcher Wahrscheinlichkeit ein Fahrzeug dort zu schnell ist und wie viele Fahrzeuge täglich kontrolliert werden.
+    loesung: |
+      $\sigma^2=n\cdot p\cdot(1-p)$ und $\mu=n\cdot p$, also $\sigma^2=\mu\cdot(1-p)$ und $5{,}6285^2=36\cdot(1-p)$ (1 P)
+
+      $1-p=\frac{31{,}68}{36}\approx0{,}88$ (1 P)
+
+      $p\approx0{,}12$: Ein Fahrzeug ist mit einer Wahrscheinlichkeit von etwa 12 % zu schnell. (1 P)
+
+      $n=\frac{36}{0{,}12}=300$: Täglich werden 300 Fahrzeuge kontrolliert. (1 P)
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 3
+    text: |
+      In einer Tempo-30-Zone ist jedes vierte Fahrzeug zu schnell. Für die Anzahl der zu schnellen Fahrzeuge an einem Tag gilt $\sigma=6$. Berechnen Sie, wie viele Fahrzeuge kontrolliert werden und wie viele davon im Mittel zu schnell sind.
+    loesung: |
+      $6^2=n\cdot0{,}25\cdot0{,}75$ (1 P)
+
+      $n=\frac{36}{0{,}1875}=192$ (1 P)
+
+      $\mu=192\cdot0{,}25=48$: Im Mittel sind 48 Fahrzeuge zu schnell. (1 P)
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 3
+    text: |
+      An einer Landstraße sind 8 % der Fahrzeuge zu schnell. Berechnen Sie die Wahrscheinlichkeit, dass von 180 kontrollierten Fahrzeugen mehr als ein Zehntel zu schnell ist.
+    loesung: |
+      Ein Zehntel von 180 ist 18, gesucht ist also $P(X>18)=P(X\geq19)$. (1 P)
+
+      $P(X\geq19)=1-P(X\leq18)$ mit $n=180$ und $p=0{,}08$ (1 P)
+
+      $P(X\geq19)\approx0{,}1315$, also etwa 13 % (1 P)

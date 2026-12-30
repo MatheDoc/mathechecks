@@ -1,0 +1,30 @@
+id: waldkante-vb6-reparaturschutz
+kurz: Reparaturschutz
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH bietet für ihre Zelte einen Reparaturschutz an. Er kostet einmalig 3 € je Zelt. Dafür wird ein Schaden im ersten Jahr kostenlos repariert. Erfahrungsgemäß wird bei 6 % der Zelte im ersten Jahr eine Reparatur fällig. Jede Reparatur kostet das Unternehmen 40 €. Der Reparaturschutz wird für 500 Zelte verkauft, die Anzahl $X$ der Reparaturen wird als binomialverteilt angenommen. Mehr als eine Reparatur je Zelt kommt nicht vor.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__07]
+    punkte: 3
+    text: |
+      Berechnen Sie den Gewinn, den das Unternehmen mit dem Reparaturschutz im Mittel erwarten kann.
+    loesung: |
+      Einnahmen: $500\cdot3=1\,500$ € (1 P)
+
+      Erwartete Anzahl der Reparaturen: $500\cdot0{,}06=30$, das kostet $30\cdot40=1\,200$ €. (1 P)
+
+      Zu erwarten ist ein Gewinn von $1\,500-1\,200=300$ €. (1 P)
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 4
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass das Unternehmen mit dem Reparaturschutz Verlust macht.
+    loesung: |
+      Verlust entsteht, wenn die Reparaturen mehr als $500\cdot3=1\,500$ € kosten. (1 P)
+
+      $1\,500:40=37{,}5$, das ist also ab 38 Reparaturen der Fall. (1 P)
+
+      $P(X\geq38)=1-P(X\leq37)$ mit $n=500$ und $p=0{,}06$ (1 P)
+
+      $P(X\geq38)\approx0{,}0824$, also etwa 8,2 % (1 P)

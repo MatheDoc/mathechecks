@@ -1,0 +1,42 @@
+id: waldkante-vb4-newsletter
+kurz: Newsletter
+teil: B
+anspruch: 4
+firma: kurz
+einleitung: |
+  Von den Kundinnen und Kunden der Waldkante GmbH lesen 35 % den Newsletter. $X$ ist die Anzahl der Newsletter-Leser unter 400 zufällig ausgewählten Personen aus der Kundschaft. $X$ wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__09]
+    punkte: 4
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass $X$ um höchstens zwei Standardabweichungen vom Erwartungswert abweicht.
+    loesung: |
+      $\mu=400\cdot0{,}35=140$ und $\sigma=\sqrt{400\cdot0{,}35\cdot0{,}65}\approx9{,}54$ (1 P)
+
+      $\mu-2\sigma\approx120{,}92$ und $\mu+2\sigma\approx159{,}08$ (1 P)
+
+      Ganze Anzahlen in diesem Bereich: $121\leq X\leq159$ (1 P)
+
+      $P(121\leq X\leq159)\approx0{,}9592$ (1 P)
+  - checks: [stochastik__binomialverteilung__09]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass $X$ um weniger als 10 % vom Erwartungswert abweicht.
+    loesung: |
+      $\mu=400\cdot0{,}35=140$, und 10 % davon sind 14. (1 P)
+
+      $126<X<154$, also $127\leq X\leq153$ (1 P)
+
+      $P(127\leq X\leq153)\approx0{,}8431$ (1 P)
+  - checks: [stochastik__binomialverteilung__09]
+    punkte: 3
+    text: |
+      Statt 400 werden 1 600 Personen ausgewählt. Untersuchen Sie, ob eine Abweichung von mindestens 10 % vom Erwartungswert dadurch wahrscheinlicher oder unwahrscheinlicher wird.
+    loesung: |
+      $\mu=1\,600\cdot0{,}35=560$, eine Abweichung um mindestens 10 % bedeutet $X\leq504$ oder $X\geq616$. (1 P)
+
+      $P(X\leq504)+P(X\geq616)\approx0{,}0036$ (1 P)
+
+      Bei 400 Personen sind es $P(X\leq126)+P(X\geq154)\approx0{,}1569$. Die Abweichung wird also viel unwahrscheinlicher. (1 P)
+
+      Auch richtig: mit $\sigma$ argumentieren. 10 % von $\mu$ sind bei 400 Personen etwa $1{,}5\sigma$, bei 1 600 Personen etwa $2{,}9\sigma$ (beide Vergleiche und Folgerung je ein Punkt).

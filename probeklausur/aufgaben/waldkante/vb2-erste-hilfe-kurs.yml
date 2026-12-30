@@ -1,0 +1,32 @@
+id: waldkante-vb2-erste-hilfe-kurs
+kurz: Erste-Hilfe-Kurs
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Ein Sportverein lädt Mitglieder zu Erste-Hilfe-Kursen ein. Die Anzahl der Zusagen wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__06]
+    punkte: 4
+    text: |
+      Der erste Kurs findet nur statt, wenn mindestens 12 Mitglieder zusagen. Jedes eingeladene Mitglied sagt mit einer Wahrscheinlichkeit von 30 % zu. Bestimmen Sie, wie viele Mitglieder mindestens eingeladen werden müssen, damit der Kurs mit einer Wahrscheinlichkeit von mindestens 95 % stattfindet.
+    loesung: |
+      Gesucht ist das kleinste $n$ mit $P(X\geq12)\geq0{,}95$ für $p=0{,}3$, dabei ist $P(X\geq12)=1-P(X\leq11)$. (1 P)
+
+      Für $n=56$ ist $P(X\geq12)\approx0{,}9429<0{,}95$. (1 P)
+
+      Für $n=57$ ist $P(X\geq12)\approx0{,}9514\geq0{,}95$. (1 P)
+
+      Es müssen mindestens 57 Mitglieder eingeladen werden. (1 P)
+  - checks: [stochastik__binomialverteilung__06]
+    punkte: 4
+    text: |
+      Zu einem zweiten Kurs werden 40 Mitglieder persönlich eingeladen. Hier werden mindestens 15 Zusagen gebraucht. Bestimmen Sie in ganzen Prozent, wie groß die Wahrscheinlichkeit für eine Zusage mindestens sein muss, damit dieser Kurs mit einer Wahrscheinlichkeit von mindestens 90 % stattfindet.
+    loesung: |
+      Gesucht ist das kleinste $p$ in ganzen Prozent mit $P(X\geq15)\geq0{,}9$ für $n=40$, dabei ist $P(X\geq15)=1-P(X\leq14)$. (1 P)
+
+      Für $p=0{,}46$ ist $P(X\geq15)\approx0{,}8927<0{,}9$. (1 P)
+
+      Für $p=0{,}47$ ist $P(X\geq15)\approx0{,}9143\geq0{,}9$. (1 P)
+
+      Die Wahrscheinlichkeit für eine Zusage muss mindestens 47 % betragen. (1 P)

@@ -1,0 +1,46 @@
+id: waldkante-vb5-kletterpark
+kurz: Kletterpark
+teil: B
+anspruch: 4
+firma: false
+einleitung: |
+  In einem Kletterpark schaffen Kinder den blauen Parcours jeweils mit einer Wahrscheinlichkeit von 90 %, unabhängig voneinander. Die Kinder klettern in Gruppen zu je 10 Kindern.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__02]
+    punkte: 3
+    text: |
+      Ein Betreuer berechnet
+
+      $$1-\left(0{,}9^{10}+10\cdot0{,}9^9\cdot0{,}1\right).$$
+
+      Beschreiben Sie, welches Ereignis er betrachtet, und erläutern Sie dazu die beiden Summanden in der Klammer.
+    loesung: |
+      $0{,}9^{10}$: Alle 10 Kinder einer Gruppe schaffen den Parcours. (1 P)
+
+      $10\cdot0{,}9^9\cdot0{,}1$: Genau 9 Kinder schaffen ihn; das eine Kind, das ihn nicht schafft, kann jedes der 10 Kinder sein. (1 P)
+
+      Betrachtet wird das Gegenereignis: Höchstens 8 Kinder der Gruppe schaffen den Parcours. (1 P)
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 4
+    text: |
+      Schaffen alle 10 Kinder einer Gruppe den Parcours, bekommt die Gruppe eine Urkunde. Berechnen Sie die Wahrscheinlichkeit, dass von 8 Gruppen mindestens 3 eine Urkunde bekommen.
+    loesung: |
+      Eine Gruppe bekommt die Urkunde mit der Wahrscheinlichkeit $0{,}9^{10}\approx0{,}3487$. (1 P)
+
+      Die Anzahl $Y$ der Urkunden ist binomialverteilt mit $n=8$ und $p\approx0{,}3487$. (1 P)
+
+      $P(Y\geq3)=1-P(Y\leq2)$ (1 P)
+
+      $P(Y\geq3)\approx0{,}569$, also etwa 56,9 % (1 P)
+  - checks: [stochastik__binomialverteilung__06]
+    punkte: 3
+    text: |
+      Der Parcours soll so vereinfacht werden, dass eine Gruppe mit einer Wahrscheinlichkeit von mindestens 50 % vollständig ans Ziel kommt. Bestimmen Sie, mit welcher Wahrscheinlichkeit ein einzelnes Kind den Parcours dann mindestens schaffen muss. Geben Sie das Ergebnis in ganzen Prozent an.
+    loesung: |
+      Gesucht ist das kleinste $p$ mit $p^{10}\geq0{,}5$. (1 P)
+
+      $0{,}93^{10}\approx0{,}484<0{,}5$ und $0{,}94^{10}\approx0{,}539\geq0{,}5$ (1 P)
+
+      Ein Kind muss den Parcours mindestens mit einer Wahrscheinlichkeit von 94 % schaffen. (1 P)
+
+      Auch richtig: $p\geq\sqrt[10]{0{,}5}\approx0{,}933$, aufgerundet 94 % (Ansatz, Wurzel und Ergebnis je ein Punkt).

@@ -212,13 +212,17 @@ def h(*nummern):
     return {f"stochastik__hypothesentests__{n:02d}" for n in nummern}
 
 
+def v(*nummern):
+    return {f"stochastik__binomialverteilung__{n:02d}" for n in nummern}
+
+
 def q(*nummern):
     return {f"analysis__quadratische-funktionen__{n:02d}" for n in nummern}
 
 
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
-         "__hypothesentests__": "Hypothesentests"}
+         "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -235,6 +239,10 @@ PILOT = {
     "12-hypothesentests-ohne-parameter": dict(gewaehlt=h(1, 2), minuten=45),
     "13-hypothesentests-ohne-hilfsmittel": dict(gewaehlt=h(1, 2, 3), minuten=45, hilfsmittel="ohne"),
     "14-gewinnanalyse-und-hypothesentests": dict(gewaehlt=c(5) | h(1, 2), minuten=90),
+    "15-binomialverteilung-alle-aufgaben": dict(gewaehlt=v(*range(1, 10))),
+    "16-binomialverteilung-alles": dict(gewaehlt=v(*range(1, 10)), minuten=90),
+    "17-binomialverteilung-ohne-umkehrung": dict(gewaehlt=v(1, 2, 3, 4, 5, 7), minuten=45),
+    "18-binomialverteilung-und-hypothesentests": dict(gewaehlt=v(3, 6, 9) | h(1, 2), minuten=90),
 }
 
 

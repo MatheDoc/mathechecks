@@ -1,0 +1,42 @@
+id: waldkante-va4-radiosendung
+kurz: Radiosendung
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  In einer Radiosendung rufen 15 Personen an, um sich ein Lied zu wünschen. Jede wünscht sich mit einer Wahrscheinlichkeit von 40 % ein Lied aus den letzten fünf Jahren. $X$ ist die Anzahl dieser Wünsche und wird als binomialverteilt angenommen. Das Diagramm zeigt die kumulierten Wahrscheinlichkeiten $P(X\leq k)$.
+
+  ![Histogramm der kumulierten Wahrscheinlichkeiten von $X$](va4-radiosendung.png){width=75%}
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__05]
+    punkte: 5
+    text: |
+      Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeiten der drei Ereignisse.
+
+      $A$: Höchstens 4 Personen wünschen sich ein Lied aus den letzten fünf Jahren.
+
+      $B$: Genau 6 Personen wünschen sich ein Lied aus den letzten fünf Jahren.
+
+      $C$: Mindestens 7 Personen wünschen sich ein Lied aus den letzten fünf Jahren.
+    loesung: |
+      $P(A)=P(X\leq4)\approx0{,}22$ (1 P)
+
+      $P(B)=P(X\leq6)-P(X\leq5)$ (1 P)
+
+      $P(B)\approx0{,}61-0{,}40=0{,}21$ (1 P)
+
+      $P(C)=1-P(X\leq6)$ (1 P)
+
+      $P(C)\approx1-0{,}61=0{,}39$ (1 P)
+
+      Abweichungen bis $0{,}02$ durch das Ablesen sind in Ordnung.
+  - checks: [stochastik__binomialverteilung__05]
+    punkte: 3
+    text: |
+      Die Moderatorin möchte $P(4\leq X\leq9)$ bestimmen. Sie zieht dazu die Höhe des Balkens über 4 von der Höhe des Balkens über 9 ab. Erläutern Sie ihren Fehler und bestimmen Sie die richtige Wahrscheinlichkeit.
+    loesung: |
+      Im Balken über 4 ist auch die Wahrscheinlichkeit für genau 4 Wünsche enthalten. Sie wird zu Unrecht mit abgezogen. (1 P)
+
+      Richtig ist $P(4\leq X\leq9)=P(X\leq9)-P(X\leq3)$. (1 P)
+
+      $P(4\leq X\leq9)\approx0{,}97-0{,}09=0{,}88$ (1 P)

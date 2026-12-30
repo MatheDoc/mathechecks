@@ -29,11 +29,11 @@ teilaufgaben:
 
       Bei einem Anteil von 35 % sind im Mittel $120\cdot0{,}35=42$ vegetarische Essen zu erwarten. Die Abweichung um 6 kann zufällig sein. (1 P)
 
-      Die Aussage gilt nur für die Stichprobe, nicht sicher für alle Essen. Widerlegt ist ein Anstieg damit aber auch nicht. (1 P)
+      Die 40 % gelten nur für die Stichprobe. Der Schluss auf alle Essen ist nicht zulässig, die Aussage ist also nicht haltbar. Widerlegt ist ein Anstieg damit aber auch nicht. (1 P)
   - checks: [stochastik__hypothesentests__01]
     punkte: 4
     text: |
-      Beide Seiten testen auf einem Signifikanzniveau von 5 %. Sie werten gemeinsam 120 neue Essen aus: Ab 52 vegetarischen Essen sieht sich die Schülervertretung bestätigt, bei höchstens 33 der Betreiber. Der Anteil ist aber unverändert 35 %. Berechnen Sie die Wahrscheinlichkeit, dass sich trotzdem eine der beiden Seiten bestätigt sieht. Erklären Sie, warum sie über 5 % liegen kann.
+      Beide Seiten testen auf einem Signifikanzniveau von 5 %. Sie werten gemeinsam 120 neue Essen aus: Ab 52 vegetarischen Essen sieht sich die Schülervertretung bestätigt, bei höchstens 33 der Betreiber. Der Anteil ist aber unverändert 35 %. Berechnen Sie die Wahrscheinlichkeit, dass sich trotzdem eine der beiden Seiten bestätigt sieht. Erklären Sie, warum diese Wahrscheinlichkeit über 5 % liegen kann, obwohl beide das Signifikanzniveau einhalten.
     loesung: |
       $P(X\geq52)\approx0{,}0359$ mit $n=120$ und $p=0{,}35$ (1 P)
 

@@ -6,6 +6,66 @@ window.PROBEKLAUSUR = {
  "bilder": "aufgaben/waldkante/",
  "lernbereiche": [
   {
+   "slug": "binomialverteilung",
+   "titel": "Binomialverteilung",
+   "checks": [
+    {
+     "id": "stochastik__binomialverteilung__01",
+     "nr": 1,
+     "kurz": "Eigenschaften Binomialverteilung",
+     "kann": "die Bedingungen einer binomialverteilten Zufallsgröße überprüfen."
+    },
+    {
+     "id": "stochastik__binomialverteilung__02",
+     "nr": 2,
+     "kurz": "Bernoulli-Parameter",
+     "kann": "Rechnungen mit der Bernoulli-Formel im Sachzusammenhang interpretieren."
+    },
+    {
+     "id": "stochastik__binomialverteilung__03",
+     "nr": 3,
+     "kurz": "Intervall-Wkt berechnen",
+     "kann": "Intervallwahrscheinlichkeiten der Binomialverteilung berechnen."
+    },
+    {
+     "id": "stochastik__binomialverteilung__04",
+     "nr": 4,
+     "kurz": "Histogramm Einzel-Wkt",
+     "kann": "Intervallwahrscheinlichkeiten der Binomialverteilung mithilfe eines Histogramms der Einzelwahrscheinlichkeiten bestimmen."
+    },
+    {
+     "id": "stochastik__binomialverteilung__05",
+     "nr": 5,
+     "kurz": "Histogramm Kumul-Wkt",
+     "kann": "Intervallwahrscheinlichkeiten der Binomialverteilung mithilfe eines Histogramms der kumulierten Wahrscheinlichkeiten bestimmen."
+    },
+    {
+     "id": "stochastik__binomialverteilung__06",
+     "nr": 6,
+     "kurz": "n, p oder k bestimmen",
+     "kann": "die Versuchsanzahl, die Trefferwahrscheinlichkeit oder eine Trefferanzahl so bestimmen, dass eine Intervallwahrscheinlichkeit eine vorgegebene Bedingung erfüllt."
+    },
+    {
+     "id": "stochastik__binomialverteilung__07",
+     "nr": 7,
+     "kurz": "Kenngrößen direkt berechnen",
+     "kann": "aus zwei der Größen Versuchsanzahl, Trefferwahrscheinlichkeit und Erwartungswert die übrigen Kenngrößen einer binomialverteilten Zufallsgröße berechnen."
+    },
+    {
+     "id": "stochastik__binomialverteilung__08",
+     "nr": 8,
+     "kurz": "Kenngrößen aus σ berechnen",
+     "kann": "aus der Standardabweichung und der Trefferwahrscheinlichkeit oder dem Erwartungswert die übrigen Kenngrößen einer binomialverteilten Zufallsgröße berechnen."
+    },
+    {
+     "id": "stochastik__binomialverteilung__09",
+     "nr": 9,
+     "kurz": "Umgebungen des Erwartungswerts",
+     "kann": "Wahrscheinlichkeiten für absolute, relative und Sigma-Umgebungen des Erwartungswerts einer binomialverteilten Zufallsgröße berechnen."
+    }
+   ]
+  },
+  {
    "slug": "hypothesentests",
    "titel": "Hypothesentests",
    "checks": [
@@ -238,6 +298,24 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-va1-binomialverteilt",
+   "kurz": "Binomialverteilt oder nicht?",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Nicht jede Zufallsgröße, die eine Anzahl angibt, ist binomialverteilt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__01"
+     ],
+     "punkte": 6,
+     "text": "Entscheiden Sie jeweils begründet, ob die Zufallsgröße binomialverteilt ist.\n\n(1) Ein Würfel wird 30-mal geworfen. $X$ ist die Anzahl der Würfe mit einer Augenzahl größer als 4.\n\n(2) In einem Lostopf sind 50 Lose, 10 davon sind Gewinne. Emma zieht 8 Lose, ohne sie zurückzulegen. $Y$ ist die Anzahl ihrer Gewinne.\n\n(3) Eine Bogenschützin trifft bei jedem Schuss mit der Wahrscheinlichkeit 0,8 die Scheibe. Sie schießt so lange, bis sie zum fünften Mal getroffen hat. $Z$ ist die Anzahl ihrer Schüsse.\n",
+     "loesung": "$X$ ist binomialverteilt. (1 P)\n\nDie Anzahl der Würfe ist fest ($n=30$), es gibt nur „größer als 4“ oder „nicht größer als 4“, und die Wahrscheinlichkeit $p=\\frac{1}{3}$ ist bei jedem Wurf gleich, unabhängig von den anderen Würfen. (1 P)\n\n$Y$ ist nicht binomialverteilt. (1 P)\n\nOhne Zurücklegen ändert sich die Gewinnwahrscheinlichkeit nach jedem Zug. (1 P)\n\n$Z$ ist nicht binomialverteilt. (1 P)\n\nDie Anzahl der Schüsse steht nicht vorher fest. Außerdem werden die Schüsse gezählt und nicht die Treffer. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ha2-busspur",
    "kurz": "Busspur",
    "teil": "A",
@@ -276,8 +354,8 @@ window.PROBEKLAUSUR = {
       "stochastik__hypothesentests__02"
      ],
      "punkte": 4,
-     "text": "Wenn Ben nur rät, soll seine Behauptung höchstens mit einer Wahrscheinlichkeit von 5 % anerkannt werden. Ermitteln Sie mithilfe des Histogramms, wie viele richtige Antworten Ben dafür mindestens braucht.\n",
-     "loesung": "Gesucht ist das kleinste $k$ mit $P(X\\geq k)\\leq0{,}05$ (rechtsseitiger Test mit $H_0\\colon p\\leq0{,}5$). (1 P)\n\nAblesen: $P(X=8)\\approx0{,}00$, $P(X=7)\\approx0{,}03$ und $P(X=6)\\approx0{,}11$ (1 P)\n\n$P(X\\geq7)\\approx0{,}03\\leq0{,}05$, aber $P(X\\geq6)\\approx0{,}14>0{,}05$ (1 P)\n\nBen braucht mindestens 7 richtige Antworten. (1 P)\n"
+     "text": "Bens Behauptung soll ab einer bestimmten Anzahl richtiger Antworten anerkannt werden. Wenn er nur rät, darf das höchstens mit einer Wahrscheinlichkeit von 5 % passieren. Ermitteln Sie mithilfe des Histogramms, wie viele richtige Antworten mindestens verlangt werden müssen.\n",
+     "loesung": "Gesucht ist das kleinste $k$ mit $P(X\\geq k)\\leq0{,}05$ (rechtsseitiger Test mit $H_0\\colon p\\leq0{,}5$). (1 P)\n\nAblesen: $P(X=6)\\approx0{,}11$ und $P(X=7)\\approx0{,}03$, $P(X=8)$ liegt unter $0{,}01$. (1 P)\n\n$P(X\\geq7)$ ist höchstens etwa $0{,}04\\leq0{,}05$, aber $P(X\\geq6)\\approx0{,}14>0{,}05$. (1 P)\n\nEs müssen mindestens 7 richtige Antworten verlangt werden. (1 P)\n"
     },
     {
      "checks": [
@@ -373,6 +451,75 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Bestimmen Sie die Zahl $q$ so, dass die Funktion $m$ mit $m(x)=x^2-6x+q$ genau eine Nullstelle hat.\n",
      "loesung": "Genau eine Nullstelle gibt es, wenn in der pq-Formel unter der Wurzel null steht: $(-3)^2-q=0$ (1 P)\n\n$q=9$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-va2-zugvoegel",
+   "kurz": "Zugvögel",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Auf einer Insel bekommen 12 Zugvögel einen kleinen Ring mit einer Nummer ans Bein, damit man sie wiedererkennt. Jeder dieser Vögel wird im nächsten Jahr mit einer Wahrscheinlichkeit von 15 % dort wieder gesichtet, unabhängig von den anderen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__02"
+     ],
+     "punkte": 3,
+     "text": "Eine Forscherin rechnet:\n\n$$\\binom{12}{3}\\cdot0{,}15^3\\cdot0{,}85^9\\approx0{,}17$$\n\nGeben Sie an, was die Zahlen $3$, $0{,}85$ und $0{,}17$ im Sachzusammenhang bedeuten.\n",
+     "loesung": "$3$ ist die Anzahl der Vögel, die wieder gesichtet werden. (1 P)\n\n$0{,}85$ ist die Wahrscheinlichkeit, dass ein Vogel nicht wieder gesichtet wird. (1 P)\n\n$0{,}17$ ist ungefähr die Wahrscheinlichkeit, dass genau 3 der 12 Vögel wieder gesichtet werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__02"
+     ],
+     "punkte": 2,
+     "text": "Beschreiben Sie jeweils ein Ereignis, dessen Wahrscheinlichkeit mit dem Term berechnet wird.\n\n(1) $1-0{,}85^{12}$\n\n(2) $0{,}15^2\\cdot0{,}85^{10}$\n",
+     "loesung": "(1) Mindestens einer der 12 Vögel wird wieder gesichtet. (1 P)\n\n(2) Nur zwei bestimmte Vögel werden wieder gesichtet, z. B. die mit den Nummern 1 und 2, alle anderen nicht. (1 P)\n\nFür „genau zwei Vögel“ fehlt der Faktor $\\binom{12}{2}$.\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__02"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie einen Term für die Wahrscheinlichkeit an, dass höchstens ein Vogel wieder gesichtet wird.\n",
+     "loesung": "Kein Vogel: $0{,}85^{12}$ (1 P)\n\nDazu genau ein Vogel: $0{,}85^{12}+12\\cdot0{,}15\\cdot0{,}85^{11}$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-va3-campingplatz",
+   "kurz": "Campingplatz",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Auf einem Campingplatz reisen Gruppen mit einer Wahrscheinlichkeit von 35 % mit dem Fahrrad an. $X$ ist die Anzahl der Fahrradgruppen unter 12 zufällig ausgewählten Gruppen. $X$ wird als binomialverteilt angenommen. Das Diagramm zeigt die Verteilung von $X$.\n\n![Histogramm der Einzelwahrscheinlichkeiten von $X$](va3-campingplatz.png){width=75%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$A$: Genau 5 Gruppen reisen mit dem Fahrrad an.\n\n$B$: Höchstens 2 Gruppen reisen mit dem Fahrrad an.\n",
+     "loesung": "$P(A)=P(X=5)\\approx0{,}20$ (1 P)\n\n$P(B)=P(X=0)+P(X=1)+P(X=2)$ (1 P)\n\n$P(B)\\approx0{,}01+0{,}04+0{,}11=0{,}16$ (1 P)\n\nBeim Ablesen sind für $P(B)$ Werte von $0{,}15$ bis $0{,}16$ in Ordnung.\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass mehr als 3, aber weniger als 7 Gruppen mit dem Fahrrad anreisen.\n",
+     "loesung": "Gesucht ist $P(3<X<7)=P(4\\leq X\\leq6)$. (1 P)\n\nEs gehören die Balken über 4, 5 und 6 dazu: $0{,}24$, $0{,}20$ und $0{,}13$. (1 P)\n\n$P(4\\leq X\\leq6)\\approx0{,}57$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__04",
+      "stochastik__binomialverteilung__07"
+     ],
+     "punkte": 2,
+     "text": "Auf einem anderen Campingplatz beträgt die Wahrscheinlichkeit 60 %. Begründen Sie, dass das Diagramm nicht zu 12 Gruppen dieses Platzes gehören kann.\n",
+     "loesung": "Dort wären im Mittel $12\\cdot0{,}6=7{,}2$ Fahrradgruppen zu erwarten. (1 P)\n\nDie höchsten Balken müssten also bei etwa 7 stehen, im Diagramm steht der höchste Balken über 4. (1 P)\n"
     }
    ]
   },
@@ -541,6 +688,92 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-va4-radiosendung",
+   "kurz": "Radiosendung",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In einer Radiosendung rufen 15 Personen an, um sich ein Lied zu wünschen. Jede wünscht sich mit einer Wahrscheinlichkeit von 40 % ein Lied aus den letzten fünf Jahren. $X$ ist die Anzahl dieser Wünsche und wird als binomialverteilt angenommen. Das Diagramm zeigt die kumulierten Wahrscheinlichkeiten $P(X\\leq k)$.\n\n![Histogramm der kumulierten Wahrscheinlichkeiten von $X$](va4-radiosendung.png){width=75%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__05"
+     ],
+     "punkte": 5,
+     "text": "Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeiten der drei Ereignisse.\n\n$A$: Höchstens 4 Personen wünschen sich ein Lied aus den letzten fünf Jahren.\n\n$B$: Genau 6 Personen wünschen sich ein Lied aus den letzten fünf Jahren.\n\n$C$: Mindestens 7 Personen wünschen sich ein Lied aus den letzten fünf Jahren.\n",
+     "loesung": "$P(A)=P(X\\leq4)\\approx0{,}22$ (1 P)\n\n$P(B)=P(X\\leq6)-P(X\\leq5)$ (1 P)\n\n$P(B)\\approx0{,}61-0{,}40=0{,}21$ (1 P)\n\n$P(C)=1-P(X\\leq6)$ (1 P)\n\n$P(C)\\approx1-0{,}61=0{,}39$ (1 P)\n\nAbweichungen bis $0{,}02$ durch das Ablesen sind in Ordnung.\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__05"
+     ],
+     "punkte": 3,
+     "text": "Die Moderatorin möchte $P(4\\leq X\\leq9)$ bestimmen. Sie zieht dazu die Höhe des Balkens über 4 von der Höhe des Balkens über 9 ab. Erläutern Sie ihren Fehler und bestimmen Sie die richtige Wahrscheinlichkeit.\n",
+     "loesung": "Im Balken über 4 ist auch die Wahrscheinlichkeit für genau 4 Wünsche enthalten. Sie wird zu Unrecht mit abgezogen. (1 P)\n\nRichtig ist $P(4\\leq X\\leq9)=P(X\\leq9)-P(X\\leq3)$. (1 P)\n\n$P(4\\leq X\\leq9)\\approx0{,}97-0{,}09=0{,}88$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-va5-kenngroessen",
+   "kurz": "Kenngrößen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Die Zufallsgrößen in dieser Aufgabe sind binomialverteilt mit den Parametern $n$ und $p$. Der Erwartungswert heißt $\\mu$, die Standardabweichung $\\sigma$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__07"
+     ],
+     "punkte": 2,
+     "text": "Für $X$ gilt $n=150$ und $p=0{,}6$. Berechnen Sie $\\mu$ und $\\sigma$.\n",
+     "loesung": "$\\mu=150\\cdot0{,}6=90$ (1 P)\n\n$\\sigma=\\sqrt{150\\cdot0{,}6\\cdot0{,}4}=\\sqrt{36}=6$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__08"
+     ],
+     "punkte": 4,
+     "text": "Für $Y$ gilt $\\mu=45$ und $\\sigma=6$. Berechnen Sie $n$ und $p$.\n",
+     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)=\\mu\\cdot(1-p)$ (1 P)\n\n$36=45\\cdot(1-p)$ ergibt $1-p=\\frac{36}{45}=0{,}8$. (1 P)\n\n$p=0{,}2$ (1 P)\n\n$n=\\frac{\\mu}{p}=\\frac{45}{0{,}2}=225$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__07"
+     ],
+     "punkte": 3,
+     "text": "Jana behauptet: „Wenn man $n$ verdoppelt und $p$ gleich lässt, verdoppeln sich $\\mu$ und $\\sigma$.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "$\\mu$: $2n\\cdot p=2\\cdot(n\\cdot p)$, der Erwartungswert verdoppelt sich. (1 P)\n\n$\\sigma$: $\\sqrt{2n\\cdot p\\cdot(1-p)}=\\sqrt{2}\\cdot\\sqrt{n\\cdot p\\cdot(1-p)}$ (1 P)\n\nDie Standardabweichung wächst nur auf das $\\sqrt{2}$-Fache. Die Aussage stimmt für $\\mu$, aber nicht für $\\sigma$. (1 P)\n\nAuch richtig: ein Gegenbeispiel, z. B. $p=0{,}5$ mit $\\sigma=5$ für $n=100$ und $\\sigma=\\sqrt{50}\\approx7$ für $n=200$. Es ersetzt die allgemeine Rechnung zu $\\sigma$, der Punkt für $\\mu$ kommt dazu.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-va6-streichhoelzer",
+   "kurz": "Feuchte Streichhölzer",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Beim Zelten sind Streichhölzer feucht geworden. Jedes zündet nur noch mit einer Wahrscheinlichkeit von 40 %, unabhängig von den anderen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__03"
+     ],
+     "punkte": 4,
+     "text": "Mila probiert drei Streichhölzer aus. Berechnen Sie die Wahrscheinlichkeit, dass genau eines davon zündet, und die Wahrscheinlichkeit, dass mindestens eines davon zündet.\n",
+     "loesung": "Genau eines: $3\\cdot0{,}4\\cdot0{,}6^2$ (1 P)\n\n$=3\\cdot0{,}4\\cdot0{,}36=0{,}432$ (1 P)\n\nMindestens eines: $1-0{,}6^3$ (1 P)\n\n$=1-0{,}216=0{,}784$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__06"
+     ],
+     "punkte": 4,
+     "text": "Mila möchte so viele Streichhölzer mitnehmen, dass mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens eines zündet. Bestimmen Sie mithilfe der Tabelle, wie viele sie mindestens braucht.\n\n$$\n\\begin{array}{c|ccccc}\nn&4&5&6&7&8\\\\ \\hline\n0{,}6^n&0{,}130&0{,}078&0{,}047&0{,}028&0{,}017\n\\end{array}\n$$\n",
+     "loesung": "$X$ ist die Anzahl der zündenden unter $n$ Streichhölzern: $P(X\\geq1)=1-P(X=0)=1-0{,}6^n$ (1 P)\n\n$1-0{,}6^n\\geq0{,}95$ bedeutet $0{,}6^n\\leq0{,}05$. (1 P)\n\n$0{,}6^5\\approx0{,}078>0{,}05$ und $0{,}6^6\\approx0{,}047\\leq0{,}05$ (1 P)\n\nMila braucht mindestens 6 Streichhölzer. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ha5-zeltverleih",
    "kurz": "Zeltverleih",
    "teil": "A",
@@ -563,6 +796,32 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Die Tabelle zeigt für verschiedene Stichprobenumfänge $n$, ab wie vielen Interessierten der Verleih eingeführt würde. Dazu ist angegeben, mit welcher Wahrscheinlichkeit er eingeführt wird, obwohl nur 15 % Interesse haben, und mit welcher Wahrscheinlichkeit er nicht eingeführt wird, obwohl 25 % Interesse haben.\n\n$$\n\\begin{array}{l|cccc}\nn&50&100&150&200\\\\ \\hline\n\\text{Einführung ab}&13&22&31&39\\\\\n\\text{Einführung trotz }p=0{,}15&3{,}0\\,\\%&3{,}9\\,\\%&3{,}8\\,\\%&5{,}0\\,\\%\\\\\n\\text{keine Einführung trotz }p=0{,}25&51{,}1\\,\\%&21{,}1\\,\\%&9{,}1\\,\\%&2{,}8\\,\\%\n\\end{array}\n$$\n\nJede Befragung kostet Geld. Bestimmen Sie den kleinsten Stichprobenumfang aus der Tabelle, bei dem beide Wahrscheinlichkeiten höchstens 10 % betragen. Deuten Sie außerdem den Wert 51,1 % im Sachzusammenhang.\n",
      "loesung": "Die Wahrscheinlichkeit für eine Einführung trotz zu geringen Interesses liegt überall unter 10 %. Entscheidend ist also die letzte Zeile. (1 P)\n\nDort liegt der Wert erst ab $n=150$ unter 10 %. Es sollten 150 Personen befragt werden. (1 P)\n\nDeutung: Haben tatsächlich 25 % Interesse, würde sich der Verleih lohnen. (1 P)\n\nBei nur 50 Befragten würde er dann trotzdem mit einer Wahrscheinlichkeit von 51,1 % nicht eingeführt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-va7-muenzwurf",
+   "kurz": "Münzwurf",
+   "teil": "A",
+   "anspruch": 4,
+   "firma": false,
+   "einleitung": "Eine Münze wird 64-mal geworfen. $X$ ist die Anzahl der Würfe mit „Kopf“ und binomialverteilt mit $p=0{,}5$. Die Tabelle zeigt gerundete Werte von $P(X\\leq k)$.\n\n$$\n\\begin{array}{c|cccccccc}\nk&23&24&27&28&35&36&39&40\\\\ \\hline\nP(X\\leq k)&0{,}016&0{,}030&0{,}130&0{,}191&0{,}809&0{,}870&0{,}970&0{,}984\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__09"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht.\n",
+     "loesung": "$\\mu=64\\cdot0{,}5=32$ und $\\sigma=\\sqrt{64\\cdot0{,}5\\cdot0{,}5}=4$ (1 P)\n\nGesucht ist $P(28\\leq X\\leq36)$. (1 P)\n\n$=P(X\\leq36)-P(X\\leq27)$ (1 P)\n\n$\\approx0{,}870-0{,}130=0{,}740$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__09"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Wahrscheinlichkeit, dass $X$ um mehr als 25 % vom Erwartungswert abweicht.\n",
+     "loesung": "$\\mu=64\\cdot0{,}5=32$, und 25 % davon sind 8. (1 P)\n\nGesucht ist die Wahrscheinlichkeit für $X<24$ oder $X>40$. (1 P)\n\n$P(X\\leq23)+1-P(X\\leq40)$ (1 P)\n\n$\\approx0{,}016+1-0{,}984=0{,}032$ (1 P)\n"
     }
    ]
   },
@@ -995,6 +1254,48 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-vb1-geschenkverpackung",
+   "kurz": "Geschenkverpackung",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Im Onlineshop der Waldkante GmbH kann man Bestellungen als Geschenk verpacken lassen. Erfahrungsgemäß wird das bei 15 % der Bestellungen gewünscht. $X$ ist die Anzahl der Geschenkverpackungen bei 200 Bestellungen und wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__01"
+     ],
+     "punkte": 3,
+     "text": "Erläutern Sie im Sachzusammenhang zwei Bedingungen, die für diese Annahme erfüllt sein müssen, und geben Sie an, warum eine davon kurz vor Weihnachten fraglich ist.\n",
+     "loesung": "Zwei Bedingungen, z. B.: Bei jeder Bestellung gibt es nur „mit“ oder „ohne“ Geschenkverpackung. (1 P)\n\nDie Wahrscheinlichkeit beträgt bei jeder Bestellung 15 %, unabhängig von den anderen. (1 P)\n\nVor Weihnachten werden mehr Geschenke bestellt, die Wahrscheinlichkeit bleibt dann nicht bei 15 %. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__03"
+     ],
+     "punkte": 5,
+     "text": "Berechnen Sie die Wahrscheinlichkeiten der drei Ereignisse.\n\n$A$: Bei genau 30 Bestellungen wird eine Geschenkverpackung gewünscht.\n\n$B$: Bei mindestens 36 Bestellungen wird eine Geschenkverpackung gewünscht.\n\n$C$: Bei mehr als 27, aber weniger als 35 Bestellungen wird eine Geschenkverpackung gewünscht.\n",
+     "loesung": "Mit $n=200$ und $p=0{,}15$: $P(A)=P(X=30)\\approx0{,}0788$ (1 P)\n\n$P(B)=P(X\\geq36)=1-P(X\\leq35)$ (1 P)\n\n$P(B)\\approx0{,}1387$ (1 P)\n\n$P(C)=P(28\\leq X\\leq34)$ (1 P)\n\n$P(C)\\approx0{,}4984$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__07"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie den Erwartungswert und die Standardabweichung von $X$.\n",
+     "loesung": "$\\mu=200\\cdot0{,}15=30$ (1 P)\n\n$\\sigma=\\sqrt{200\\cdot0{,}15\\cdot0{,}85}\\approx5{,}05$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__06"
+     ],
+     "punkte": 4,
+     "text": "Für die nächsten 200 Bestellungen soll genug Geschenkpapier bereitliegen. Bestimmen Sie, für wie viele Verpackungen es mindestens reichen muss, damit es mit einer Wahrscheinlichkeit von mindestens 99 % genügt.\n",
+     "loesung": "Gesucht ist das kleinste $k$ mit $P(X\\leq k)\\geq0{,}99$. (1 P)\n\n$P(X\\leq41)\\approx0{,}9860<0{,}99$ (1 P)\n\n$P(X\\leq42)\\approx0{,}9913\\geq0{,}99$ (1 P)\n\nDas Papier muss für mindestens 42 Verpackungen reichen. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-hb2-fahrradhelme",
    "kurz": "Fahrradhelme",
    "teil": "B",
@@ -1115,6 +1416,58 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-vb2-erste-hilfe-kurs",
+   "kurz": "Erste-Hilfe-Kurs",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Ein Sportverein lädt Mitglieder zu Erste-Hilfe-Kursen ein. Die Anzahl der Zusagen wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__06"
+     ],
+     "punkte": 4,
+     "text": "Der erste Kurs findet nur statt, wenn mindestens 12 Mitglieder zusagen. Jedes eingeladene Mitglied sagt mit einer Wahrscheinlichkeit von 30 % zu. Bestimmen Sie, wie viele Mitglieder mindestens eingeladen werden müssen, damit der Kurs mit einer Wahrscheinlichkeit von mindestens 95 % stattfindet.\n",
+     "loesung": "Gesucht ist das kleinste $n$ mit $P(X\\geq12)\\geq0{,}95$ für $p=0{,}3$, dabei ist $P(X\\geq12)=1-P(X\\leq11)$. (1 P)\n\nFür $n=56$ ist $P(X\\geq12)\\approx0{,}9429<0{,}95$. (1 P)\n\nFür $n=57$ ist $P(X\\geq12)\\approx0{,}9514\\geq0{,}95$. (1 P)\n\nEs müssen mindestens 57 Mitglieder eingeladen werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__06"
+     ],
+     "punkte": 4,
+     "text": "Zu einem zweiten Kurs werden 40 Mitglieder persönlich eingeladen. Hier werden mindestens 15 Zusagen gebraucht. Bestimmen Sie in ganzen Prozent, wie groß die Wahrscheinlichkeit für eine Zusage mindestens sein muss, damit dieser Kurs mit einer Wahrscheinlichkeit von mindestens 90 % stattfindet.\n",
+     "loesung": "Gesucht ist das kleinste $p$ in ganzen Prozent mit $P(X\\geq15)\\geq0{,}9$ für $n=40$, dabei ist $P(X\\geq15)=1-P(X\\leq14)$. (1 P)\n\nFür $p=0{,}46$ ist $P(X\\geq15)\\approx0{,}8927<0{,}9$. (1 P)\n\nFür $p=0{,}47$ ist $P(X\\geq15)\\approx0{,}9143\\geq0{,}9$. (1 P)\n\nDie Wahrscheinlichkeit für eine Zusage muss mindestens 47 % betragen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-vb6-reparaturschutz",
+   "kurz": "Reparaturschutz",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH bietet für ihre Zelte einen Reparaturschutz an. Er kostet einmalig 3 € je Zelt. Dafür wird ein Schaden im ersten Jahr kostenlos repariert. Erfahrungsgemäß wird bei 6 % der Zelte im ersten Jahr eine Reparatur fällig. Jede Reparatur kostet das Unternehmen 40 €. Der Reparaturschutz wird für 500 Zelte verkauft, die Anzahl $X$ der Reparaturen wird als binomialverteilt angenommen. Mehr als eine Reparatur je Zelt kommt nicht vor.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__07"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie den Gewinn, den das Unternehmen mit dem Reparaturschutz im Mittel erwarten kann.\n",
+     "loesung": "Einnahmen: $500\\cdot3=1\\,500$ € (1 P)\n\nErwartete Anzahl der Reparaturen: $500\\cdot0{,}06=30$, das kostet $30\\cdot40=1\\,200$ €. (1 P)\n\nZu erwarten ist ein Gewinn von $1\\,500-1\\,200=300$ €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__03"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass das Unternehmen mit dem Reparaturschutz Verlust macht.\n",
+     "loesung": "Verlust entsteht, wenn die Reparaturen mehr als $500\\cdot3=1\\,500$ € kosten. (1 P)\n\n$1\\,500:40=37{,}5$, das ist also ab 38 Reparaturen der Fall. (1 P)\n\n$P(X\\geq38)=1-P(X\\leq37)$ mit $n=500$ und $p=0{,}06$ (1 P)\n\n$P(X\\geq38)\\approx0{,}0824$, also etwa 8,2 % (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-hb4-mensa",
    "kurz": "Mensa",
    "teil": "B",
@@ -1136,14 +1489,14 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Aus Zeitgründen werden nur 120 Essen ausgewertet. Die Schülervertretung hat vorher festgelegt, dass sie ab 52 vegetarischen Essen von einem gestiegenen Anteil ausgeht. In der Stichprobe sind 48 Essen vegetarisch. Ein Schüler sagt: „48 von 120 sind 40 %, also mehr als 35 %. Damit ist der Anteil gestiegen.“ Beurteilen Sie diese Aussage.\n",
-     "loesung": "$48<52$: Die Nullhypothese wird beibehalten, ein gestiegener Anteil ist mit diesem Test nicht belegt. (1 P)\n\nBei einem Anteil von 35 % sind im Mittel $120\\cdot0{,}35=42$ vegetarische Essen zu erwarten. Die Abweichung um 6 kann zufällig sein. (1 P)\n\nDie Aussage gilt nur für die Stichprobe, nicht sicher für alle Essen. Widerlegt ist ein Anstieg damit aber auch nicht. (1 P)\n"
+     "loesung": "$48<52$: Die Nullhypothese wird beibehalten, ein gestiegener Anteil ist mit diesem Test nicht belegt. (1 P)\n\nBei einem Anteil von 35 % sind im Mittel $120\\cdot0{,}35=42$ vegetarische Essen zu erwarten. Die Abweichung um 6 kann zufällig sein. (1 P)\n\nDie 40 % gelten nur für die Stichprobe. Der Schluss auf alle Essen ist nicht zulässig, die Aussage ist also nicht haltbar. Widerlegt ist ein Anstieg damit aber auch nicht. (1 P)\n"
     },
     {
      "checks": [
       "stochastik__hypothesentests__01"
      ],
      "punkte": 4,
-     "text": "Beide Seiten testen auf einem Signifikanzniveau von 5 %. Sie werten gemeinsam 120 neue Essen aus: Ab 52 vegetarischen Essen sieht sich die Schülervertretung bestätigt, bei höchstens 33 der Betreiber. Der Anteil ist aber unverändert 35 %. Berechnen Sie die Wahrscheinlichkeit, dass sich trotzdem eine der beiden Seiten bestätigt sieht. Erklären Sie, warum sie über 5 % liegen kann.\n",
+     "text": "Beide Seiten testen auf einem Signifikanzniveau von 5 %. Sie werten gemeinsam 120 neue Essen aus: Ab 52 vegetarischen Essen sieht sich die Schülervertretung bestätigt, bei höchstens 33 der Betreiber. Der Anteil ist aber unverändert 35 %. Berechnen Sie die Wahrscheinlichkeit, dass sich trotzdem eine der beiden Seiten bestätigt sieht. Erklären Sie, warum diese Wahrscheinlichkeit über 5 % liegen kann, obwohl beide das Signifikanzniveau einhalten.\n",
      "loesung": "$P(X\\geq52)\\approx0{,}0359$ mit $n=120$ und $p=0{,}35$ (1 P)\n\n$P(X\\leq33)\\approx0{,}0499$ (1 P)\n\nBeides kann nicht zugleich eintreten: $0{,}0359+0{,}0499=0{,}0858$ (ungerundet $0{,}0859$), also etwa 8,6 % (1 P)\n\nDas Signifikanzniveau begrenzt den Fehler 1. Art nur für jeden Test einzeln. Bei zwei Tests gibt es zwei Möglichkeiten für einen Irrtum. (1 P)\n"
     }
    ]
@@ -1189,6 +1542,108 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Beim zweiten Sprung ist die Fahrerin schneller. Sie springt wieder in 3 m Höhe ab und erreicht nach 16 m, waagerecht gemessen, ihre größte Höhe von 7 m. Auch diese Flugbahn ist annähernd eine Parabel. Bestimmen Sie eine Gleichung der Flugbahn.\n",
      "loesung": "Scheitelpunkt $S(16\\mid7)$, also $h(x)=a(x-16)^2+7$ (1 P)\n\n$h(0)=3$: $256a+7=3$ (1 P)\n\n$a=-\\frac{1}{64}\\approx-0{,}016$, also $h(x)=-\\frac{1}{64}(x-16)^2+7$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-vb3-tempokontrolle",
+   "kurz": "Tempokontrolle",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": false,
+   "einleitung": "Die Polizei kontrolliert an verschiedenen Straßen die Geschwindigkeit. Gezählt wird jeweils, wie viele der kontrollierten Fahrzeuge zu schnell sind. Diese Anzahl wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__08"
+     ],
+     "punkte": 4,
+     "text": "An der Hauptstraße werden jeden Tag gleich viele Fahrzeuge kontrolliert. Im Mittel sind 36 davon zu schnell, die Standardabweichung beträgt 5,6285. Bestimmen Sie, mit welcher Wahrscheinlichkeit ein Fahrzeug dort zu schnell ist und wie viele Fahrzeuge täglich kontrolliert werden.\n",
+     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)$ und $\\mu=n\\cdot p$, also $\\sigma^2=\\mu\\cdot(1-p)$ und $5{,}6285^2=36\\cdot(1-p)$ (1 P)\n\n$1-p=\\frac{31{,}68}{36}\\approx0{,}88$ (1 P)\n\n$p\\approx0{,}12$: Ein Fahrzeug ist mit einer Wahrscheinlichkeit von etwa 12 % zu schnell. (1 P)\n\n$n=\\frac{36}{0{,}12}=300$: Täglich werden 300 Fahrzeuge kontrolliert. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__08"
+     ],
+     "punkte": 3,
+     "text": "In einer Tempo-30-Zone ist jedes vierte Fahrzeug zu schnell. Für die Anzahl der zu schnellen Fahrzeuge an einem Tag gilt $\\sigma=6$. Berechnen Sie, wie viele Fahrzeuge kontrolliert werden und wie viele davon im Mittel zu schnell sind.\n",
+     "loesung": "$6^2=n\\cdot0{,}25\\cdot0{,}75$ (1 P)\n\n$n=\\frac{36}{0{,}1875}=192$ (1 P)\n\n$\\mu=192\\cdot0{,}25=48$: Im Mittel sind 48 Fahrzeuge zu schnell. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__03"
+     ],
+     "punkte": 3,
+     "text": "An einer Landstraße sind 8 % der Fahrzeuge zu schnell. Berechnen Sie die Wahrscheinlichkeit, dass von 180 kontrollierten Fahrzeugen mehr als ein Zehntel zu schnell ist.\n",
+     "loesung": "Ein Zehntel von 180 ist 18, gesucht ist also $P(X>18)=P(X\\geq19)$. (1 P)\n\n$P(X\\geq19)=1-P(X\\leq18)$ mit $n=180$ und $p=0{,}08$ (1 P)\n\n$P(X\\geq19)\\approx0{,}1315$, also etwa 13 % (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-vb4-newsletter",
+   "kurz": "Newsletter",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Von den Kundinnen und Kunden der Waldkante GmbH lesen 35 % den Newsletter. $X$ ist die Anzahl der Newsletter-Leser unter 400 zufällig ausgewählten Personen aus der Kundschaft. $X$ wird als binomialverteilt angenommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__09"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass $X$ um höchstens zwei Standardabweichungen vom Erwartungswert abweicht.\n",
+     "loesung": "$\\mu=400\\cdot0{,}35=140$ und $\\sigma=\\sqrt{400\\cdot0{,}35\\cdot0{,}65}\\approx9{,}54$ (1 P)\n\n$\\mu-2\\sigma\\approx120{,}92$ und $\\mu+2\\sigma\\approx159{,}08$ (1 P)\n\nGanze Anzahlen in diesem Bereich: $121\\leq X\\leq159$ (1 P)\n\n$P(121\\leq X\\leq159)\\approx0{,}9592$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__09"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass $X$ um weniger als 10 % vom Erwartungswert abweicht.\n",
+     "loesung": "$\\mu=400\\cdot0{,}35=140$, und 10 % davon sind 14. (1 P)\n\n$126<X<154$, also $127\\leq X\\leq153$ (1 P)\n\n$P(127\\leq X\\leq153)\\approx0{,}8431$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__09"
+     ],
+     "punkte": 3,
+     "text": "Statt 400 werden 1 600 Personen ausgewählt. Untersuchen Sie, ob eine Abweichung von mindestens 10 % vom Erwartungswert dadurch wahrscheinlicher oder unwahrscheinlicher wird.\n",
+     "loesung": "$\\mu=1\\,600\\cdot0{,}35=560$, eine Abweichung um mindestens 10 % bedeutet $X\\leq504$ oder $X\\geq616$. (1 P)\n\n$P(X\\leq504)+P(X\\geq616)\\approx0{,}0036$ (1 P)\n\nBei 400 Personen sind es $P(X\\leq126)+P(X\\geq154)\\approx0{,}1569$. Die Abweichung wird also viel unwahrscheinlicher. (1 P)\n\nAuch richtig: mit $\\sigma$ argumentieren. 10 % von $\\mu$ sind bei 400 Personen etwa $1{,}5\\sigma$, bei 1 600 Personen etwa $2{,}9\\sigma$ (beide Vergleiche und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-vb5-kletterpark",
+   "kurz": "Kletterpark",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": false,
+   "einleitung": "In einem Kletterpark schaffen Kinder den blauen Parcours jeweils mit einer Wahrscheinlichkeit von 90 %, unabhängig voneinander. Die Kinder klettern in Gruppen zu je 10 Kindern.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__binomialverteilung__02"
+     ],
+     "punkte": 3,
+     "text": "Ein Betreuer berechnet\n\n$$1-\\left(0{,}9^{10}+10\\cdot0{,}9^9\\cdot0{,}1\\right).$$\n\nBeschreiben Sie, welches Ereignis er betrachtet, und erläutern Sie dazu die beiden Summanden in der Klammer.\n",
+     "loesung": "$0{,}9^{10}$: Alle 10 Kinder einer Gruppe schaffen den Parcours. (1 P)\n\n$10\\cdot0{,}9^9\\cdot0{,}1$: Genau 9 Kinder schaffen ihn; das eine Kind, das ihn nicht schafft, kann jedes der 10 Kinder sein. (1 P)\n\nBetrachtet wird das Gegenereignis: Höchstens 8 Kinder der Gruppe schaffen den Parcours. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__03"
+     ],
+     "punkte": 4,
+     "text": "Schaffen alle 10 Kinder einer Gruppe den Parcours, bekommt die Gruppe eine Urkunde. Berechnen Sie die Wahrscheinlichkeit, dass von 8 Gruppen mindestens 3 eine Urkunde bekommen.\n",
+     "loesung": "Eine Gruppe bekommt die Urkunde mit der Wahrscheinlichkeit $0{,}9^{10}\\approx0{,}3487$. (1 P)\n\nDie Anzahl $Y$ der Urkunden ist binomialverteilt mit $n=8$ und $p\\approx0{,}3487$. (1 P)\n\n$P(Y\\geq3)=1-P(Y\\leq2)$ (1 P)\n\n$P(Y\\geq3)\\approx0{,}569$, also etwa 56,9 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__binomialverteilung__06"
+     ],
+     "punkte": 3,
+     "text": "Der Parcours soll so vereinfacht werden, dass eine Gruppe mit einer Wahrscheinlichkeit von mindestens 50 % vollständig ans Ziel kommt. Bestimmen Sie, mit welcher Wahrscheinlichkeit ein einzelnes Kind den Parcours dann mindestens schaffen muss. Geben Sie das Ergebnis in ganzen Prozent an.\n",
+     "loesung": "Gesucht ist das kleinste $p$ mit $p^{10}\\geq0{,}5$. (1 P)\n\n$0{,}93^{10}\\approx0{,}484<0{,}5$ und $0{,}94^{10}\\approx0{,}539\\geq0{,}5$ (1 P)\n\nEin Kind muss den Parcours mindestens mit einer Wahrscheinlichkeit von 94 % schaffen. (1 P)\n\nAuch richtig: $p\\geq\\sqrt[10]{0{,}5}\\approx0{,}933$, aufgerundet 94 % (Ansatz, Wurzel und Ergebnis je ein Punkt).\n"
     }
    ]
   },

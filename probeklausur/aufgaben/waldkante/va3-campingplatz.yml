@@ -1,0 +1,44 @@
+id: waldkante-va3-campingplatz
+kurz: Campingplatz
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Auf einem Campingplatz reisen Gruppen mit einer Wahrscheinlichkeit von 35 % mit dem Fahrrad an. $X$ ist die Anzahl der Fahrradgruppen unter 12 zufällig ausgewählten Gruppen. $X$ wird als binomialverteilt angenommen. Das Diagramm zeigt die Verteilung von $X$.
+
+  ![Histogramm der Einzelwahrscheinlichkeiten von $X$](va3-campingplatz.png){width=75%}
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeiten der beiden Ereignisse.
+
+      $A$: Genau 5 Gruppen reisen mit dem Fahrrad an.
+
+      $B$: Höchstens 2 Gruppen reisen mit dem Fahrrad an.
+    loesung: |
+      $P(A)=P(X=5)\approx0{,}20$ (1 P)
+
+      $P(B)=P(X=0)+P(X=1)+P(X=2)$ (1 P)
+
+      $P(B)\approx0{,}01+0{,}04+0{,}11=0{,}16$ (1 P)
+
+      Beim Ablesen sind für $P(B)$ Werte von $0{,}15$ bis $0{,}16$ in Ordnung.
+  - checks: [stochastik__binomialverteilung__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass mehr als 3, aber weniger als 7 Gruppen mit dem Fahrrad anreisen.
+    loesung: |
+      Gesucht ist $P(3<X<7)=P(4\leq X\leq6)$. (1 P)
+
+      Es gehören die Balken über 4, 5 und 6 dazu: $0{,}24$, $0{,}20$ und $0{,}13$. (1 P)
+
+      $P(4\leq X\leq6)\approx0{,}57$ (1 P)
+  - checks: [stochastik__binomialverteilung__04, stochastik__binomialverteilung__07]
+    punkte: 2
+    text: |
+      Auf einem anderen Campingplatz beträgt die Wahrscheinlichkeit 60 %. Begründen Sie, dass das Diagramm nicht zu 12 Gruppen dieses Platzes gehören kann.
+    loesung: |
+      Dort wären im Mittel $12\cdot0{,}6=7{,}2$ Fahrradgruppen zu erwarten. (1 P)
+
+      Die höchsten Balken müssten also bei etwa 7 stehen, im Diagramm steht der höchste Balken über 4. (1 P)

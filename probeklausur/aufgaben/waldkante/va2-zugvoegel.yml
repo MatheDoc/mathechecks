@@ -1,0 +1,44 @@
+id: waldkante-va2-zugvoegel
+kurz: Zugvögel
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Auf einer Insel bekommen 12 Zugvögel einen kleinen Ring mit einer Nummer ans Bein, damit man sie wiedererkennt. Jeder dieser Vögel wird im nächsten Jahr mit einer Wahrscheinlichkeit von 15 % dort wieder gesichtet, unabhängig von den anderen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__02]
+    punkte: 3
+    text: |
+      Eine Forscherin rechnet:
+
+      $$\binom{12}{3}\cdot0{,}15^3\cdot0{,}85^9\approx0{,}17$$
+
+      Geben Sie an, was die Zahlen $3$, $0{,}85$ und $0{,}17$ im Sachzusammenhang bedeuten.
+    loesung: |
+      $3$ ist die Anzahl der Vögel, die wieder gesichtet werden. (1 P)
+
+      $0{,}85$ ist die Wahrscheinlichkeit, dass ein Vogel nicht wieder gesichtet wird. (1 P)
+
+      $0{,}17$ ist ungefähr die Wahrscheinlichkeit, dass genau 3 der 12 Vögel wieder gesichtet werden. (1 P)
+  - checks: [stochastik__binomialverteilung__02]
+    punkte: 2
+    text: |
+      Beschreiben Sie jeweils ein Ereignis, dessen Wahrscheinlichkeit mit dem Term berechnet wird.
+
+      (1) $1-0{,}85^{12}$
+
+      (2) $0{,}15^2\cdot0{,}85^{10}$
+    loesung: |
+      (1) Mindestens einer der 12 Vögel wird wieder gesichtet. (1 P)
+
+      (2) Nur zwei bestimmte Vögel werden wieder gesichtet, z. B. die mit den Nummern 1 und 2, alle anderen nicht. (1 P)
+
+      Für „genau zwei Vögel“ fehlt der Faktor $\binom{12}{2}$.
+  - checks: [stochastik__binomialverteilung__02]
+    punkte: 2
+    text: |
+      Geben Sie einen Term für die Wahrscheinlichkeit an, dass höchstens ein Vogel wieder gesichtet wird.
+    loesung: |
+      Kein Vogel: $0{,}85^{12}$ (1 P)
+
+      Dazu genau ein Vogel: $0{,}85^{12}+12\cdot0{,}15\cdot0{,}85^{11}$ (1 P)

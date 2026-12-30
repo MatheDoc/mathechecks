@@ -94,7 +94,12 @@ Für die Finanzmathematik fehlt damit eine Stilvorlage. Sie kommt nach den ander
 ## Fassungen und Firmen
 
 - **Je Fassung eine Firma** für alle wirtschaftlichen Lernbereiche. So passt jede Kombination zusammen. Die Aufgaben behandeln verschiedene Produkte oder Entscheidungen dieser Firma.
-- Innermathematische Aufgaben bleiben ohne Szenario. Stochastik nutzt die Firma, wo es natürlich ist (Ausschuss, Umfrage), sonst einen eigenen Kontext. ME und GE werden nur erklärt, wenn eine ökonomische Aufgabe dabei ist.
+- **Kein durchgängiges Szenario für die ganze Klausur** (entschieden 2026-12-30). Der Kontext richtet sich nach dem Lernbereich:
+  - rein wirtschaftlich (ökonomische Funktionen, Kostenfunktionen, Produktlebenszyklus, Produktionsprozesse, Marktgleichgewicht): immer die Firma der Fassung
+  - Stochastik: gemischt, teils die Firma, meist Alltag, dazu etwas Innermathematisches (Münzwurf)
+  - innermathematisch (quadratische Funktionen): ohne Firma, Kontext nur bei Anwendungsaufgaben
+- Jede Aufgabe ist für sich verständlich und beginnt auf einer neuen Seite, deshalb stört ein Wechsel des Kontexts nicht. Nur zwei verschiedene Firmen in einer Klausur gibt es nie. ME und GE werden nur erklärt, wenn eine ökonomische Aufgabe dabei ist.
+- Später denkbar: ein Schalter „wirtschaftlich / gemischt“ für die Stochastik; dafür bräuchte sie mehr Aufgaben mit Firma.
 - **Mehrere Fassungen** sind das Ziel, die Zahl ist offen. Eine Klausur stammt immer ganz aus einer Fassung; „Andere Klausur“ wechselt sie.
 - **Die Firma muss tragen:** Rohstoffe, Zwischenprodukte und mehrere Endprodukte (Produktionsprozesse), Massenware und etwas Patentiertes (Polypol, Monopol), Neuheiten (Lebenszyklus), Qualitätskontrolle, Kredite.
 - **Neue Namen und Branchen.** Vergeben sind u. a. Velotec, VeloNord, Radwerk, Elbrad (Fahrräder), Klangwerk (Audio), Bohnenwerk (Kaffee), Solaris, Frischwerk, Sprudelhof, Pixelforge, FitTrack, SmartHome, CleanBot, Laufwerk, Möbelwerk. Vor der Wahl die Plattform durchsuchen und prüfen, dass keine bekannte echte Firma so heißt.
@@ -170,7 +175,7 @@ Geprüft werden die vollständige Klausur und typische Kürzungen: ohne schwere 
 ## Schritte
 
 1. **Pilot:** ganzrationale ökonomische Funktionen (6 Checks), eine Fassung, Teil A und B. Nur die Aufgaben und die gekürzten Klausuren als Dokument, ohne Oberfläche. Erstellt und unabhängig geprüft 2026-12-30, Abnahme durch den Fachautor steht aus.
-2. **Weitere Lernbereiche:** quadratische Funktionen (12 Checks, innermathematisch ohne Firma, eigene Kontexte bei Anwendungen) erstellt und unabhängig geprüft 2026-12-30, Abnahme steht aus. Die Mischung mit Schritt 1 ist erprobt: Der Firmentext steht dann erst bei der ersten Aufgabe, die ihn braucht. Hypothesentests (3 Checks, 10 Aufgaben, 90 Punkte) erstellt 2026-12-30, Abnahme steht aus. Danach ertragsgesetzliche Kostenfunktionen und Produktlebenszyklus für die gemeinsame Firma.
+2. **Weitere Lernbereiche:** quadratische Funktionen (12 Checks, innermathematisch ohne Firma, eigene Kontexte bei Anwendungen) erstellt und unabhängig geprüft 2026-12-30, Abnahme steht aus. Die Mischung mit Schritt 1 ist erprobt: Der Firmentext steht dann erst bei der ersten Aufgabe, die ihn braucht. Hypothesentests (3 Checks, 10 Aufgaben, 89 Punkte) und Binomialverteilung (9 Checks, 13 Aufgaben, 113 Punkte) erstellt 2026-12-30, Abnahme steht aus. Danach ertragsgesetzliche Kostenfunktionen und Produktlebenszyklus für die gemeinsame Firma.
 3. **Oberfläche:** Auswahl, Zusammenstellung, Druck, Selbstkorrektur, Abschluss. Prototyp für Auswahl, Prüfung der Pflichtzeit, Aufbau der Klausur und Blatt mit Lösungen liegt in `probeklausur/index.html` (2026-12-30), Rückmeldung des Fachautors steht aus. Noch nicht darin: Link zum Teilen, Punkte eintragen, Abschluss.
 4. **Übrige Lernbereiche**, danach weitere Fassungen. Dafür einen eigenen Skill aus den Erfahrungen des Pilots ableiten.
 

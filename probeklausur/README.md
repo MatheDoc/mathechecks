@@ -2,7 +2,7 @@
 
 Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidungen: `docs/plattform/lernformate/probeklausur.md`.
 
-Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks) , den quadratischen Funktionen (12 Checks, Dateien `q…`) und den Hypothesentests (3 Checks, Dateien `h…`), Fassung `waldkante`. Dazu ein Prototyp der Oberfläche (`index.html`, im Browser direkt öffnen), noch nicht Teil der Website, und die Klausuren als PDF zum Lesen.
+Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks), den quadratischen Funktionen (12 Checks, Dateien `q…`), der Binomialverteilung (9 Checks, Dateien `v…`) und den Hypothesentests (3 Checks, Dateien `h…`), Fassung `waldkante`. Dazu ein Prototyp der Oberfläche (`index.html`, im Browser direkt öffnen), noch nicht Teil der Website, und die Klausuren als PDF zum Lesen.
 
 | Pfad | Inhalt |
 |---|---|
@@ -64,4 +64,6 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - Mehrere Formeln in einer Zeile mit `\qquad` trennen (bricht im Browser um), lange untereinander setzen.
 - Das Gewinnmaximum nicht in jeder Aufgabe gleich berechnen lassen.
 - **Hypothesentests:** Den Fehler 1. Art „bei unverändertem Anteil“ berechnen lassen, sonst ist er nicht eindeutig. „Wenn nur geraten wird, höchstens 5 %“ statt „die Wahrscheinlichkeit, dass geraten wird“. Stichprobenergebnis („In der Stichprobe sind …“) und wahren Anteil („Tatsächlich beträgt …“) sprachlich trennen.
+- **Fachwörter fremder Gebiete** beim ersten Auftreten umschreiben (nicht „beringte Vögel“, sondern „bekommen einen kleinen Ring mit einer Nummer ans Bein“).
+- **Binomialverteilung:** Tabellenwerte so genau angeben, dass das Ergebnis nicht durch Rundung kippt (drei Stellen). Bei Diagrammen die zulässige Ableseabweichung in der Lösung nennen. Ergebnisse innerhalb einer Aufgabe sollen verschieden sein, sonst fällt eine Verwechslung nicht auf. Grenzwerte beim Umkehren immer mit beiden Nachbarwerten belegen.
 - Schlägt eine Teilaufgabe eine andere Regel oder Zahl vor, muss die nächste sagen, was bei ihr gilt.

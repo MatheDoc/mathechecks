@@ -1,0 +1,30 @@
+id: waldkante-va1-binomialverteilt
+kurz: Binomialverteilt oder nicht?
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Nicht jede Zufallsgröße, die eine Anzahl angibt, ist binomialverteilt.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__01]
+    punkte: 6
+    text: |
+      Entscheiden Sie jeweils begründet, ob die Zufallsgröße binomialverteilt ist.
+
+      (1) Ein Würfel wird 30-mal geworfen. $X$ ist die Anzahl der Würfe mit einer Augenzahl größer als 4.
+
+      (2) In einem Lostopf sind 50 Lose, 10 davon sind Gewinne. Emma zieht 8 Lose, ohne sie zurückzulegen. $Y$ ist die Anzahl ihrer Gewinne.
+
+      (3) Eine Bogenschützin trifft bei jedem Schuss mit der Wahrscheinlichkeit 0,8 die Scheibe. Sie schießt so lange, bis sie zum fünften Mal getroffen hat. $Z$ ist die Anzahl ihrer Schüsse.
+    loesung: |
+      $X$ ist binomialverteilt. (1 P)
+
+      Die Anzahl der Würfe ist fest ($n=30$), es gibt nur „größer als 4“ oder „nicht größer als 4“, und die Wahrscheinlichkeit $p=\frac{1}{3}$ ist bei jedem Wurf gleich, unabhängig von den anderen Würfen. (1 P)
+
+      $Y$ ist nicht binomialverteilt. (1 P)
+
+      Ohne Zurücklegen ändert sich die Gewinnwahrscheinlichkeit nach jedem Zug. (1 P)
+
+      $Z$ ist nicht binomialverteilt. (1 P)
+
+      Die Anzahl der Schüsse steht nicht vorher fest. Außerdem werden die Schüsse gezählt und nicht die Treffer. (1 P)
