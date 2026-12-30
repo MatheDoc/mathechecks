@@ -24,7 +24,7 @@ FIRMA = {
 # Nur für die ökonomischen Aufgaben, Stochastik mit Firma (firma: kurz) braucht sie nicht
 EINHEITEN = ("In allen Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. Mit $x$ wird die hergestellte und verkaufte "
              "Menge in ME bezeichnet. Preise werden in GE/ME angegeben, Erlöse, Kosten und Gewinne in GE.")
-PUNKTE_JE_MINUTE = 50 / 90
+PUNKTE_JE_MINUTE = 40 / 90  # wie in den Originalprüfungen, siehe Konzept „Punkte und Zeit“
 ANTEIL_A = 0.25
 
 
@@ -216,6 +216,10 @@ def k(*nummern):
     return {f"analysis__ertragsgesetzliche-kostenfunktionen__{n:02d}" for n in nummern}
 
 
+def m(*nummern):
+    return {f"lineare-algebra__mehrstufige-produktionsprozesse__{n:02d}" for n in nummern}
+
+
 def p(*nummern):
     return {f"analysis__produktlebenszyklus__{n:02d}" for n in nummern}
 
@@ -231,7 +235,8 @@ def q(*nummern):
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
-         "__produktlebenszyklus__": "Produktlebenszyklus", "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests"}
+         "__produktlebenszyklus__": "Produktlebenszyklus", "__mehrstufige-produktionsprozesse__": "Mehrstufige Produktionsprozesse",
+         "__binomialverteilung__": "Binomialverteilung", "__hypothesentests__": "Hypothesentests"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -260,6 +265,10 @@ PILOT = {
     "24-produktlebenszyklus-alles": dict(gewaehlt=p(*range(1, 6)), minuten=90),
     "25-produktlebenszyklus-ohne-integral": dict(gewaehlt=p(1, 2, 3), minuten=45),
     "26-produktlebenszyklus-und-kosten": dict(gewaehlt=p(3, 5) | k(3, 4), minuten=90),
+    "27-produktionsprozesse-alle-aufgaben": dict(gewaehlt=m(*range(1, 7))),
+    "28-produktionsprozesse-alles": dict(gewaehlt=m(*range(1, 7)), minuten=90),
+    "29-produktionsprozesse-ohne-lagerraeumung": dict(gewaehlt=m(1, 2, 3, 4), minuten=45),
+    "30-produktionsprozesse-und-produktlebenszyklus": dict(gewaehlt=m(3, 4, 5) | p(3, 5), minuten=90),
 }
 
 

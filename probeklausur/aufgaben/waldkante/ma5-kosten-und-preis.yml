@@ -1,0 +1,50 @@
+id: waldkante-ma5-kosten-und-preis
+kurz: Warnweste
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Warnweste „Lichtblick“ wird in den Ausführungen $E_1$ und $E_2$ in zwei Stufen aus Rohstoffen und Zwischenprodukten hergestellt. Mengen sind in Mengeneinheiten (ME), Geldbeträge in Geldeinheiten (GE) angegeben. In diesem Jahr gelten die folgenden Werte je ME. Dazu kommen Fixkosten von 200 GE im Monat.
+
+  $$\begin{array}{c|cc} & E_1 & E_2 \\ \hline \text{variable Stückkosten} & 18 & 26 \\ \text{Verkaufspreis} & 30 & 45 \end{array}$$
+
+  Jeden Monat werden 20 ME von $E_1$ und 10 ME von $E_2$ hergestellt und verkauft.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 3
+    text: |
+      Berechnen Sie den Gewinn, den die Waldkante GmbH in diesem Jahr jeden Monat mit der Warnweste erzielt.
+    loesung: |
+      Stückdeckungsbeiträge: $30-18=12$ und $45-26=19$ (1 P)
+
+      Deckungsbeitrag: $12\cdot20+19\cdot10=430$ (1 P)
+
+      $430-200=230$: Der Gewinn beträgt 230 GE im Monat. (1 P)
+
+      Auch richtig ist der Weg über Erlös (1 050 GE), Gesamtkosten (820 GE) und Gewinn mit je einem Punkt.
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 3
+    text: |
+      Die Geschäftsführung möchte bei gleichen Mengen einen Gewinn von 330 GE im Monat erreichen. Dazu soll nur der Preis von $E_1$ erhöht werden. Bestimmen Sie den neuen Preis.
+    loesung: |
+      Mit dem neuen Preis $p$ von $E_1$: $20\cdot(p-18)+10\cdot19-200=330$ (1 P)
+
+      $20p-370=330$ (1 P)
+
+      $p=35$: Der Preis muss auf 35 GE/ME erhöht werden. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 4
+    text: |
+      Im nächsten Jahr gelten neue Kosten: 2 GE/ME für $R_1$ und 1 GE/ME für $R_2$, für die Fertigung 2 GE/ME bei $Z_1$ und 3 GE/ME bei $Z_2$ sowie 5 GE/ME bei $E_1$ und 8 GE/ME bei $E_2$. Benötigt werden je ME der Warnwesten:
+
+      $$\begin{array}{c|cc} & E_1 & E_2 \\ \hline R_1 & 3 & 4 \\ R_2 & 4 & 7 \end{array}\qquad \begin{array}{c|cc} & E_1 & E_2 \\ \hline Z_1 & 1 & 2 \\ Z_2 & 1 & 1 \end{array}$$
+
+      Berechnen Sie die variablen Stückkosten für das nächste Jahr.
+    loesung: |
+      Rohstoffe: $\begin{pmatrix} 2 & 1 \end{pmatrix}\cdot\begin{pmatrix} 3 & 4 \\ 4 & 7 \end{pmatrix}=\begin{pmatrix} 10 & 15 \end{pmatrix}$ (1 P)
+
+      Zwischenprodukte: $\begin{pmatrix} 2 & 3 \end{pmatrix}\cdot\begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}=\begin{pmatrix} 5 & 7 \end{pmatrix}$ (1 P)
+
+      $\begin{pmatrix} 10 & 15 \end{pmatrix}+\begin{pmatrix} 5 & 7 \end{pmatrix}+\begin{pmatrix} 5 & 8 \end{pmatrix}=\begin{pmatrix} 20 & 30 \end{pmatrix}$ (1 P)
+
+      Die variablen Stückkosten betragen 20 GE/ME für $E_1$ und 30 GE/ME für $E_2$. (1 P)

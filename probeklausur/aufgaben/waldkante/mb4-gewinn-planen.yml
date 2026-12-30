@@ -1,0 +1,48 @@
+id: waldkante-mb4-gewinn-planen
+kurz: Kochtopf
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Kochtöpfe für Campingkocher werden in drei Größen $E_1$, $E_2$ und $E_3$ hergestellt. Die Tabelle zeigt die monatlichen Mengen in Mengeneinheiten (ME) sowie die variablen Stückkosten und die Verkaufspreise in Geldeinheiten je ME (GE/ME). Die Fixkosten betragen 2 600 GE im Monat.
+
+  $$\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\ \hline \text{monatliche Menge} & 40 & 60 & 50 \\ \text{variable Stückkosten} & 62 & 85 & 74 \\ \text{Verkaufspreis} & 90 & 110 & 100 \end{array}$$
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 4
+    text: |
+      Für den Monatsbericht werden zwei Kennzahlen benötigt. Berechnen Sie den gesamten Deckungsbeitrag und den Gewinn im Monat.
+    loesung: |
+      Stückdeckungsbeiträge: $\begin{pmatrix} 90 & 110 & 100 \end{pmatrix}-\begin{pmatrix} 62 & 85 & 74 \end{pmatrix}=\begin{pmatrix} 28 & 25 & 26 \end{pmatrix}$ (1 P)
+
+      $\begin{pmatrix} 28 & 25 & 26 \end{pmatrix}\cdot\begin{pmatrix} 40 \\ 60 \\ 50 \end{pmatrix}$ (1 P)
+
+      $=3\,920$: Der Deckungsbeitrag beträgt 3 920 GE. (1 P)
+
+      $3\,920-2\,600=1\,320$: Der Gewinn beträgt 1 320 GE. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 4
+    text: |
+      Ein Konkurrent bietet Töpfe in der Größe $E_2$ günstiger an. Die Waldkante GmbH möchte deshalb nur den Preis von $E_2$ senken und bei gleichen Mengen noch mindestens 900 GE Gewinn im Monat erzielen. Bestimmen Sie den niedrigsten möglichen Preis für $E_2$.
+    loesung: |
+      Mit dem Preis $p$ von $E_2$ ist der Erlös $90\cdot40+p\cdot60+100\cdot50=60p+8\,600$. (1 P)
+
+      Die Gesamtkosten betragen $62\cdot40+85\cdot60+74\cdot50+2\,600=13\,880$. (1 P)
+
+      $60p+8\,600-13\,880\ge900$ (1 P)
+
+      $p\ge103$: Der Preis kann bis auf 103 GE/ME gesenkt werden. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 4
+    text: |
+      Ein Rohstoff wird teurer. Für 1 ME von $E_1$ werden 2 ME, für 1 ME von $E_2$ 3 ME und für 1 ME von $E_3$ 1 ME dieses Rohstoffs benötigt. Mengen und Preise der Kochtöpfe bleiben gleich. Ermitteln Sie, um wie viele GE/ME der Rohstoff höchstens teurer werden darf, damit kein Verlust entsteht.
+    loesung: |
+      Benötigte Menge des Rohstoffs: $2\cdot40+3\cdot60+1\cdot50=310$ ME im Monat (1 P)
+
+      Wird er um $a$ GE/ME teurer, steigen die Kosten um $310a$ GE. (1 P)
+
+      Bisheriger Gewinn: $28\cdot40+25\cdot60+26\cdot50-2\,600=1\,320$ GE. Es muss also $310a\le1\,320$ gelten. (1 P)
+
+      $a\le4{,}258\ldots$: Der Rohstoff darf höchstens um 4,25 GE/ME teurer werden. (1 P)
+
+      Hier wird abgerundet, denn bei 4,26 GE/ME entsteht schon ein kleiner Verlust.

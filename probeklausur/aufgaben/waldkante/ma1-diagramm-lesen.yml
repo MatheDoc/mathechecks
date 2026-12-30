@@ -1,0 +1,40 @@
+id: waldkante-ma1-diagramm-lesen
+kurz: Hüfttasche
+teil: A
+anspruch: 1
+firma: kurz
+einleitung: |
+  Die Hüfttasche „Pfadfix“ gibt es in den zwei Größen $E_1$ und $E_2$. Aus den Rohstoffen $R_1$ (Stoff), $R_2$ (Kunststoff) und $R_3$ (Garn) werden zuerst die Zwischenprodukte $Z_1$ (Beutel) und $Z_2$ (Gurte) hergestellt und daraus die Hüfttaschen. Das Verflechtungsdiagramm zeigt, wie viele Mengeneinheiten (ME) jeweils für 1 ME des nächsten Produkts benötigt werden.
+
+  ![Verflechtungsdiagramm der Hüfttaschen](ma1-diagramm-lesen.png){width=74%}
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01]
+    punkte: 3
+    text: |
+      Für die Materialplanung sollen die Angaben in eine Tabellenkalkulation übertragen werden. Stellen Sie dazu die Rohstoff-Zwischenprodukt-Matrix $RZ$ und die Zwischenprodukt-Endprodukt-Matrix $ZE$ auf.
+    loesung: |
+      Die Zeilen gehören zu den eingesetzten, die Spalten zu den hergestellten Produkten.
+
+      $RZ=\begin{pmatrix} 2 & 1 \\ 0 & 3 \\ 1 & 2 \end{pmatrix}$: Zahlen an den Pfeilen richtig eingetragen (1 P)
+
+      Die 0 steht an der richtigen Stelle. (1 P)
+
+      $ZE=\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01]
+    punkte: 2
+    text: |
+      Erklären Sie im Sachzusammenhang, was die Zahl 3 am Pfeil von $R_2$ nach $Z_2$ bedeutet und warum von $R_2$ kein Pfeil nach $Z_1$ führt.
+    loesung: |
+      Für 1 ME der Gurte ($Z_2$) werden 3 ME Kunststoff ($R_2$) benötigt. (1 P)
+
+      Für die Beutel ($Z_1$) wird kein Kunststoff benötigt. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
+    punkte: 3
+    text: |
+      Der Einkauf möchte wissen, wie viel von jedem Rohstoff in den fertigen Hüfttaschen steckt. Berechnen Sie die Rohstoff-Endprodukt-Matrix $RE$.
+    loesung: |
+      $RE=RZ\cdot ZE=\begin{pmatrix} 2 & 1 \\ 0 & 3 \\ 1 & 2 \end{pmatrix}\cdot\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ (1 P)
+
+      $=\begin{pmatrix} 4 & 5 \\ 6 & 3 \\ 5 & 4 \end{pmatrix}$ (2 P)
+
+      Sind ein oder zwei Einträge falsch, gibt es für die Matrix noch einen Punkt.

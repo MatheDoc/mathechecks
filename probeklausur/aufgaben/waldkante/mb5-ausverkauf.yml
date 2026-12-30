@@ -1,0 +1,58 @@
+id: waldkante-mb5-ausverkauf
+kurz: Reisekissen
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Das Reisekissen „Wolke“ bekommt einen Nachfolger. Die restlichen Rohstoffe sollen vollständig zu den vier Modellen $E_1$ bis $E_4$ verarbeitet werden. Alle Möglichkeiten dafür beschreibt der Produktionsvektor
+
+  $$\vec m(t)=\begin{pmatrix} 20+2t \\ 60-3t \\ 45-t \\ t \end{pmatrix}.$$
+
+  Die Einträge geben die Mengen von $E_1$ bis $E_4$ in Mengeneinheiten (ME) an. Die Tabelle enthält Angaben in Geldeinheiten je ME (GE/ME).
+
+  $$\begin{array}{c|cccc} & E_1 & E_2 & E_3 & E_4 \\ \hline \text{variable Stückkosten} & 24 & 30 & 20 & 35 \\ \text{Stückdeckungsbeitrag} & 30 & 18 & 25 & 42 \end{array}$$
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie alle Werte von $t$, die im Sachzusammenhang sinnvoll sind.
+    loesung: |
+      Keine Menge darf negativ sein: $20+2t\ge0$, $60-3t\ge0$, $45-t\ge0$ und $t\ge0$. (1 P)
+
+      Das ergibt $t\ge-10$, $t\le20$, $t\le45$ und $t\ge0$. (1 P)
+
+      Insgesamt gilt $0\le t\le20$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 4
+    text: |
+      Die Geschäftsführung möchte mit den Restbeständen möglichst viel verdienen. Ermitteln Sie den größtmöglichen Deckungsbeitrag und die zugehörigen Mengen.
+    loesung: |
+      $DB(t)=\begin{pmatrix} 30 & 18 & 25 & 42 \end{pmatrix}\cdot\vec m(t)=2\,805+23t$ (1 P)
+
+      Der Deckungsbeitrag steigt mit $t$. Zulässig ist $0\le t\le20$, also ist er bei $t=20$ am größten. (1 P)
+
+      $DB(20)=3\,265$: Er beträgt höchstens 3 265 GE. (1 P)
+
+      Dafür werden 60 ME von $E_1$, 0 ME von $E_2$, 25 ME von $E_3$ und 20 ME von $E_4$ hergestellt. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 3
+    text: |
+      Ein Hotel möchte insgesamt genau 110 ME der Kissen kaufen, gemischt aus allen vier Modellen. Es soll nichts übrig bleiben. Bestimmen Sie die Mengen der vier Modelle.
+    loesung: |
+      Gesamtmenge: $20+2t+60-3t+45-t+t=125-t$ (1 P)
+
+      $125-t=110$, also $t=15$. Das liegt im zulässigen Bereich $0\le t\le20$. (1 P)
+
+      $\vec m(15)=\begin{pmatrix} 50 \\ 15 \\ 30 \\ 15 \end{pmatrix}$, also 50 ME von $E_1$, 15 ME von $E_2$, 30 ME von $E_3$ und 15 ME von $E_4$ (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 4
+    text: |
+      Für die Fertigung sind variable Kosten von genau 2 910 GE eingeplant. Bestimmen Sie die Mengen, die zu diesen Kosten hergestellt werden können.
+    loesung: |
+      $K_v(t)=\begin{pmatrix} 24 & 30 & 20 & 35 \end{pmatrix}\cdot\vec m(t)$ (1 P)
+
+      $=3\,180-27t$ (1 P)
+
+      $3\,180-27t=2\,910$, also $t=10$. Das liegt im zulässigen Bereich $0\le t\le20$. (1 P)
+
+      $\vec m(10)=\begin{pmatrix} 40 \\ 30 \\ 35 \\ 10 \end{pmatrix}$, also 40 ME von $E_1$, 30 ME von $E_2$, 35 ME von $E_3$ und 10 ME von $E_4$ (1 P)

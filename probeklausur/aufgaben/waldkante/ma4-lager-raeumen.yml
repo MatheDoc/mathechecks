@@ -1,0 +1,52 @@
+id: waldkante-ma4-lager-raeumen
+kurz: Stirnband
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Das Stirnband „Windstill“ wird nicht weiter hergestellt. Die restlichen Rohstoffe sollen noch vollständig zu den drei Ausführungen $E_1$, $E_2$ und $E_3$ verarbeitet werden. Dafür gibt es mehrere Möglichkeiten, die sich mit einem Parameter $t$ beschreiben lassen:
+
+  $$\vec m(t)=\begin{pmatrix} 4+2t \\ 36-3t \\ t \end{pmatrix}$$
+
+  Die Einträge geben die Mengen von $E_1$, $E_2$ und $E_3$ in Mengeneinheiten (ME) an. Geldbeträge sind in Geldeinheiten (GE) angegeben.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie, welche Werte $t$ im Sachzusammenhang annehmen kann.
+    loesung: |
+      Keine Menge darf negativ sein: $4+2t\ge0$, $36-3t\ge0$ und $t\ge0$. (1 P)
+
+      Das ergibt $t\ge-2$, $t\le12$ und $t\ge0$. (1 P)
+
+      Insgesamt gilt $0\le t\le12$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 4
+    text: |
+      Die Stückdeckungsbeiträge betragen 6 GE/ME für $E_1$, 3 GE/ME für $E_2$ und 4 GE/ME für $E_3$. Ermitteln Sie die Mengen, bei denen der gesamte Deckungsbeitrag am größten ist.
+    loesung: |
+      $DB(t)=6\cdot(4+2t)+3\cdot(36-3t)+4t$ (1 P)
+
+      $=132+7t$ (1 P)
+
+      Der Deckungsbeitrag wächst mit $t$. Am größten ist er daher am rechten Rand des zulässigen Bereichs $0\le t\le12$, bei $t=12$. (1 P)
+
+      Dann werden 28 ME von $E_1$, 0 ME von $E_2$ und 12 ME von $E_3$ hergestellt. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 3
+    text: |
+      Ein Händler würde alle Stirnbänder abnehmen, wenn er von $E_2$ doppelt so viele ME bekommt wie von $E_1$. Bestimmen Sie die Mengen, die dann hergestellt werden.
+    loesung: |
+      $36-3t=2\cdot(4+2t)$ (1 P)
+
+      $28=7t$, also $t=4$. Das liegt im zulässigen Bereich $0\le t\le12$. (1 P)
+
+      Es werden 12 ME von $E_1$, 24 ME von $E_2$ und 4 ME von $E_3$ hergestellt. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 2
+    text: |
+      Eine Mitarbeiterin vermutet: „Je größer $t$ ist, desto mehr Stirnbänder stellen wir insgesamt her.“ Nehmen Sie dazu Stellung.
+    loesung: |
+      Gesamtmenge: $4+2t+36-3t+t=40$ (1 P)
+
+      Die Vermutung ist falsch. Es werden immer insgesamt 40 ME hergestellt, egal wie groß $t$ ist. (1 P)

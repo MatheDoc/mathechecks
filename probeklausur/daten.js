@@ -1,5 +1,5 @@
 window.PROBEKLAUSUR = {
- "punkteJeMinute": 0.5555555555555556,
+ "punkteJeMinute": 0.4444444444444444,
  "anteilA": 0.25,
  "firma": "Die **Waldkante GmbH** stellt Zelte, Schlafsäcke und weitere Ausrüstung für Touren her.",
  "einheiten": "In allen Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. Mit $x$ wird die hergestellte und verkaufte Menge in ME bezeichnet. Preise werden in GE/ME angegeben, Erlöse, Kosten und Gewinne in GE.",
@@ -170,6 +170,48 @@ window.PROBEKLAUSUR = {
      "nr": 6,
      "kurz": "Kostenkennzahlen mit Parameter",
      "kann": "Kostenkennzahlen in Abhängigkeit von einem Parameter bestimmen und Parameter aus Bedingungen berechnen."
+    }
+   ]
+  },
+  {
+   "slug": "mehrstufige-produktionsprozesse",
+   "titel": "Mehrstufige Produktionsprozesse",
+   "checks": [
+    {
+     "id": "lineare-algebra__mehrstufige-produktionsprozesse__01",
+     "nr": 1,
+     "kurz": "Diagramm ↔ Matrizen",
+     "kann": "Verflechtungsdiagramme und Produktionsmatrizen ineinander übertragen und ihre Einträge im Sachzusammenhang interpretieren."
+    },
+    {
+     "id": "lineare-algebra__mehrstufige-produktionsprozesse__02",
+     "nr": 2,
+     "kurz": "Dritte Matrix berechnen",
+     "kann": "bei einem zweistufigen Produktionsprozess aus zwei gegebenen Produktionsmatrizen die dritte berechnen."
+    },
+    {
+     "id": "lineare-algebra__mehrstufige-produktionsprozesse__03",
+     "nr": 3,
+     "kurz": "Input, Output, Lager",
+     "kann": "benötigte Inputs und herstellbare Outputs berechnen und mit dem Lagerbestand abgleichen, auch bei vorgegebenem Mengenverhältnis."
+    },
+    {
+     "id": "lineare-algebra__mehrstufige-produktionsprozesse__04",
+     "nr": 4,
+     "kurz": "MPP-Kennzahlen",
+     "kann": "Kosten, Erlös, Deckungsbeitrag und Gewinn mehrstufiger Produktionsprozesse berechnen und einen Preis für einen vorgegebenen Gewinn bestimmen."
+    },
+    {
+     "id": "lineare-algebra__mehrstufige-produktionsprozesse__05",
+     "nr": 5,
+     "kurz": "Lagerräumung optimieren",
+     "kann": "bei mehrdeutigen Produktionsvektoren den zulässigen Bereich bestimmen und Kennzahlen minimieren bzw. maximieren."
+    },
+    {
+     "id": "lineare-algebra__mehrstufige-produktionsprozesse__06",
+     "nr": 6,
+     "kurz": "Lagerräumung Parameter",
+     "kann": "bei mehrdeutigen Produktionsvektoren den Produktionsvektor zu einer Mengen-, Verhältnis- oder Kostenvorgabe bestimmen."
     }
    ]
   },
@@ -366,6 +408,40 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ma1-diagramm-lesen",
+   "kurz": "Hüfttasche",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Hüfttasche „Pfadfix“ gibt es in den zwei Größen $E_1$ und $E_2$. Aus den Rohstoffen $R_1$ (Stoff), $R_2$ (Kunststoff) und $R_3$ (Garn) werden zuerst die Zwischenprodukte $Z_1$ (Beutel) und $Z_2$ (Gurte) hergestellt und daraus die Hüfttaschen. Das Verflechtungsdiagramm zeigt, wie viele Mengeneinheiten (ME) jeweils für 1 ME des nächsten Produkts benötigt werden.\n\n![Verflechtungsdiagramm der Hüfttaschen](ma1-diagramm-lesen.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01"
+     ],
+     "punkte": 3,
+     "text": "Für die Materialplanung sollen die Angaben in eine Tabellenkalkulation übertragen werden. Stellen Sie dazu die Rohstoff-Zwischenprodukt-Matrix $RZ$ und die Zwischenprodukt-Endprodukt-Matrix $ZE$ auf.\n",
+     "loesung": "Die Zeilen gehören zu den eingesetzten, die Spalten zu den hergestellten Produkten.\n\n$RZ=\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\\\ 1 & 2 \\end{pmatrix}$: Zahlen an den Pfeilen richtig eingetragen (1 P)\n\nDie 0 steht an der richtigen Stelle. (1 P)\n\n$ZE=\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01"
+     ],
+     "punkte": 2,
+     "text": "Erklären Sie im Sachzusammenhang, was die Zahl 3 am Pfeil von $R_2$ nach $Z_2$ bedeutet und warum von $R_2$ kein Pfeil nach $Z_1$ führt.\n",
+     "loesung": "Für 1 ME der Gurte ($Z_2$) werden 3 ME Kunststoff ($R_2$) benötigt. (1 P)\n\nFür die Beutel ($Z_1$) wird kein Kunststoff benötigt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 3,
+     "text": "Der Einkauf möchte wissen, wie viel von jedem Rohstoff in den fertigen Hüfttaschen steckt. Berechnen Sie die Rohstoff-Endprodukt-Matrix $RE$.\n",
+     "loesung": "$RE=RZ\\cdot ZE=\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\\\ 1 & 2 \\end{pmatrix}\\cdot\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ (1 P)\n\n$=\\begin{pmatrix} 4 & 5 \\\\ 6 & 3 \\\\ 5 & 4 \\end{pmatrix}$ (2 P)\n\nSind ein oder zwei Einträge falsch, gibt es für die Matrix noch einen Punkt.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qa1-graphen-zuordnen",
    "kurz": "Parabeln zuordnen",
    "teil": "A",
@@ -552,6 +628,108 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Von einem anderen Campinggeschirr wurden im ersten Halbjahr insgesamt 48 ME verkauft, im zweiten Halbjahr durchschnittlich 10 ME pro Monat. Berechnen Sie den durchschnittlichen monatlichen Absatz dieses Geschirrs im ganzen ersten Jahr.\n",
      "loesung": "Im ganzen Jahr wurden $48+6\\cdot10=108$ ME verkauft. (1 P)\n\n$108:12=9$: Das sind durchschnittlich 9 ME pro Monat. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma2-matrix-bestimmen",
+   "kurz": "Sitzkissen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Das Sitzkissen „Rastplatz“ wird in den Ausführungen $E_1$ und $E_2$ angeboten. Aus den Rohstoffen $R_1$ und $R_2$ entstehen zuerst die Zwischenprodukte $Z_1$ und $Z_2$, daraus dann die Sitzkissen. Alle Mengen sind in Mengeneinheiten (ME) angegeben. Bekannt sind die Rohstoff-Zwischenprodukt-Matrix $RZ$ und die Rohstoff-Endprodukt-Matrix $RE$:\n\n$$RZ=\\begin{pmatrix} 2 & 1 \\\\ 3 & 2 \\end{pmatrix},\\qquad RE=\\begin{pmatrix} 4 & 7 \\\\ 7 & 11 \\end{pmatrix}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie die Bedeutung der Zahl 11 in der Matrix $RE$ und der Zahl 3 in der Matrix $RZ$ im Sachzusammenhang an.\n",
+     "loesung": "11: Für 1 ME von $E_2$ werden insgesamt 11 ME von $R_2$ benötigt. (1 P)\n\n3: Für 1 ME von $Z_1$ werden 3 ME von $R_2$ benötigt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 4,
+     "text": "Die Unterlagen zur zweiten Produktionsstufe sind verloren gegangen. Bestimmen Sie die Zwischenprodukt-Endprodukt-Matrix $ZE$.\n",
+     "loesung": "Ansatz: $RZ\\cdot ZE=RE$ mit $ZE=\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ (1 P)\n\n$2a+c=4$ und $3a+2c=7$ sowie $2b+d=7$ und $3b+2d=11$ (1 P)\n\nAus $c=4-2a$ folgt $3a+8-4a=7$, also $a=1$ und $c=2$. Aus $d=7-2b$ folgt $3b+14-4b=11$, also $b=3$ und $d=1$. (1 P)\n\n$ZE=\\begin{pmatrix} 1 & 3 \\\\ 2 & 1 \\end{pmatrix}$ (1 P)\n\nAuch richtig: $ZE=RZ^{-1}\\cdot RE$ mit $RZ^{-1}=\\begin{pmatrix} 2 & -1 \\\\ -3 & 2 \\end{pmatrix}$ (Ansatz und Inverse je ein Punkt, Ergebnis zwei Punkte).\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 2,
+     "text": "Geplant ist eine dritte Ausführung $E_3$. Für 1 ME davon werden 3 ME von $Z_1$ und 2 ME von $Z_2$ benötigt. Berechnen Sie, wie viele ME der beiden Rohstoffe für 1 ME von $E_3$ benötigt werden.\n",
+     "loesung": "$\\begin{pmatrix} 2 & 1 \\\\ 3 & 2 \\end{pmatrix}\\cdot\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}=\\begin{pmatrix} 8 \\\\ 13 \\end{pmatrix}$ (1 P)\n\nFür 1 ME von $E_3$ werden 8 ME von $R_1$ und 13 ME von $R_2$ benötigt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma3-lager-und-auftrag",
+   "kurz": "Mützen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Zwei Mützen, $E_1$ und $E_2$, werden aus den Rohstoffen $R_1$ (Wolle), $R_2$ (Fleece) und $R_3$ (Garn) gefertigt. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe insgesamt für je 1 ME der Mützen benötigt werden.\n\n$$\\begin{array}{c|cc} & E_1 & E_2 \\\\ \\hline R_1 & 3 & 1 \\\\ R_2 & 2 & 4 \\\\ R_3 & 1 & 2 \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 4,
+     "text": "Ein Sportgeschäft bestellt 30 ME von $E_1$ und 15 ME von $E_2$. Im Lager liegen 100 ME von $R_1$, 130 ME von $R_2$ und 70 ME von $R_3$. Prüfen Sie, ob der Vorrat ausreicht, und geben Sie gegebenenfalls an, was nachbestellt werden muss.\n",
+     "loesung": "$\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\\\ 1 & 2 \\end{pmatrix}\\cdot\\begin{pmatrix} 30 \\\\ 15 \\end{pmatrix}$ (1 P)\n\n$=\\begin{pmatrix} 105 \\\\ 120 \\\\ 60 \\end{pmatrix}$ (1 P)\n\nVon $R_2$ und $R_3$ ist genug vorhanden, von $R_1$ nicht. (1 P)\n\nEs müssen 5 ME von $R_1$ nachbestellt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 4,
+     "text": "Vor einem Umzug des Lagers sollen genau 90 ME von $R_1$ und genau 100 ME von $R_2$ verbraucht werden. $R_3$ ist ausreichend vorhanden. Bestimmen Sie, wie viele ME der beiden Mützen dafür hergestellt werden müssen.\n",
+     "loesung": "Mit $x$ ME von $E_1$ und $y$ ME von $E_2$: $3x+y=90$ und $2x+4y=100$ (1 P)\n\n$y=90-3x$ eingesetzt: $2x+360-12x=100$ (1 P)\n\n$x=26$ (1 P)\n\n$y=90-78=12$: Es müssen 26 ME von $E_1$ und 12 ME von $E_2$ hergestellt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 4,
+     "text": "Für die Wintersaison sollen $E_1$ und $E_2$ im Verhältnis $1:3$ hergestellt werden. Dafür stehen 140 ME von $R_1$, 210 ME von $R_2$ und 140 ME von $R_3$ bereit. Bestimmen Sie, wie viele ME der beiden Mützen höchstens hergestellt werden können.\n",
+     "loesung": "Bei $x$ ME von $E_1$ und $3x$ ME von $E_2$ ist der Bedarf $\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\\\ 1 & 2 \\end{pmatrix}\\cdot\\begin{pmatrix} x \\\\ 3x \\end{pmatrix}=\\begin{pmatrix} 6x \\\\ 14x \\\\ 7x \\end{pmatrix}$. (1 P)\n\n$6x\\le140$, $14x\\le210$ und $7x\\le140$ (1 P)\n\nDas ergibt $x\\le23\\tfrac13$, $x\\le15$ und $x\\le20$. Am knappsten ist $R_2$, also $x=15$. (1 P)\n\nHöchstens 15 ME von $E_1$ und 45 ME von $E_2$ können hergestellt werden. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma6-fehlende-eintraege",
+   "kurz": "Ohrenschützer",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Zwei Modelle von Ohrenschützern, $E_1$ und $E_2$, werden aus den Rohstoffen $R_1$ und $R_2$ über die Zwischenprodukte $Z_1$ und $Z_2$ hergestellt. Alle Mengen sind in Mengeneinheiten (ME) angegeben. In den Unterlagen sind drei Zahlen nicht mehr lesbar. Sie sind durch $a$, $b$ und $c$ ersetzt:\n\n$$RZ=\\begin{pmatrix} a & 2 \\\\ 1 & 3 \\end{pmatrix},\\qquad ZE=\\begin{pmatrix} 2 & 1 \\\\ b & 4 \\end{pmatrix},\\qquad RE=\\begin{pmatrix} 8 & 11 \\\\ 5 & c \\end{pmatrix}$$\n\n$RZ$ ist die Rohstoff-Zwischenprodukt-Matrix, $ZE$ die Zwischenprodukt-Endprodukt-Matrix und $RE$ die Rohstoff-Endprodukt-Matrix.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die fehlenden Zahlen $a$, $b$ und $c$.\n",
+     "loesung": "$RZ\\cdot ZE=RE$ (1 P)\n\nErste Zeile, zweite Spalte: $a\\cdot1+2\\cdot4=11$, also $a=3$ (1 P)\n\nZweite Zeile, erste Spalte: $1\\cdot2+3b=5$, also $b=1$ (1 P)\n\nZweite Zeile, zweite Spalte: $c=1\\cdot1+3\\cdot4=13$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie an, welche Bedeutung die Zahl $b$ im Sachzusammenhang hat, und begründen Sie, dass sie nicht negativ sein kann.\n",
+     "loesung": "$b$ gibt an, wie viele ME von $Z_2$ für 1 ME von $E_1$ benötigt werden. (1 P)\n\nEine benötigte Menge kann nicht negativ sein. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Ein Kunde bestellt 10 ME von $E_1$ und 5 ME von $E_2$. Berechnen Sie, wie viele ME von $R_1$ und von $Z_1$ dafür benötigt werden.\n",
+     "loesung": "$R_1$, mit der ersten Zeile von $RE$: $8\\cdot10+11\\cdot5$ (1 P)\n\n$=135$, also 135 ME von $R_1$ (1 P)\n\n$Z_1$, mit der ersten Zeile von $ZE$: $2\\cdot10+1\\cdot5=25$, also 25 ME von $Z_1$ (1 P)\n"
     }
    ]
   },
@@ -803,6 +981,82 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Zeigen Sie, dass der durchschnittliche wöchentliche Absatz genau zwei Drittel des höchsten wöchentlichen Absatzes beträgt.\n",
      "loesung": "Durchschnittlich werden $\\frac{144}{12}=12$ ME pro Woche verkauft. (1 P)\n\nDer höchste Absatz ist 18 ME/Woche, und $\\frac{12}{18}=\\frac23$. (1 P)\n\nWer mit falschen Zwischenwerten richtig weiterrechnet, erhält den ersten Punkt.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma4-lager-raeumen",
+   "kurz": "Stirnband",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Das Stirnband „Windstill“ wird nicht weiter hergestellt. Die restlichen Rohstoffe sollen noch vollständig zu den drei Ausführungen $E_1$, $E_2$ und $E_3$ verarbeitet werden. Dafür gibt es mehrere Möglichkeiten, die sich mit einem Parameter $t$ beschreiben lassen:\n\n$$\\vec m(t)=\\begin{pmatrix} 4+2t \\\\ 36-3t \\\\ t \\end{pmatrix}$$\n\nDie Einträge geben die Mengen von $E_1$, $E_2$ und $E_3$ in Mengeneinheiten (ME) an. Geldbeträge sind in Geldeinheiten (GE) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, welche Werte $t$ im Sachzusammenhang annehmen kann.\n",
+     "loesung": "Keine Menge darf negativ sein: $4+2t\\ge0$, $36-3t\\ge0$ und $t\\ge0$. (1 P)\n\nDas ergibt $t\\ge-2$, $t\\le12$ und $t\\ge0$. (1 P)\n\nInsgesamt gilt $0\\le t\\le12$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 4,
+     "text": "Die Stückdeckungsbeiträge betragen 6 GE/ME für $E_1$, 3 GE/ME für $E_2$ und 4 GE/ME für $E_3$. Ermitteln Sie die Mengen, bei denen der gesamte Deckungsbeitrag am größten ist.\n",
+     "loesung": "$DB(t)=6\\cdot(4+2t)+3\\cdot(36-3t)+4t$ (1 P)\n\n$=132+7t$ (1 P)\n\nDer Deckungsbeitrag wächst mit $t$. Am größten ist er daher am rechten Rand des zulässigen Bereichs $0\\le t\\le12$, bei $t=12$. (1 P)\n\nDann werden 28 ME von $E_1$, 0 ME von $E_2$ und 12 ME von $E_3$ hergestellt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 3,
+     "text": "Ein Händler würde alle Stirnbänder abnehmen, wenn er von $E_2$ doppelt so viele ME bekommt wie von $E_1$. Bestimmen Sie die Mengen, die dann hergestellt werden.\n",
+     "loesung": "$36-3t=2\\cdot(4+2t)$ (1 P)\n\n$28=7t$, also $t=4$. Das liegt im zulässigen Bereich $0\\le t\\le12$. (1 P)\n\nEs werden 12 ME von $E_1$, 24 ME von $E_2$ und 4 ME von $E_3$ hergestellt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 2,
+     "text": "Eine Mitarbeiterin vermutet: „Je größer $t$ ist, desto mehr Stirnbänder stellen wir insgesamt her.“ Nehmen Sie dazu Stellung.\n",
+     "loesung": "Gesamtmenge: $4+2t+36-3t+t=40$ (1 P)\n\nDie Vermutung ist falsch. Es werden immer insgesamt 40 ME hergestellt, egal wie groß $t$ ist. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma5-kosten-und-preis",
+   "kurz": "Warnweste",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Warnweste „Lichtblick“ wird in den Ausführungen $E_1$ und $E_2$ in zwei Stufen aus Rohstoffen und Zwischenprodukten hergestellt. Mengen sind in Mengeneinheiten (ME), Geldbeträge in Geldeinheiten (GE) angegeben. In diesem Jahr gelten die folgenden Werte je ME. Dazu kommen Fixkosten von 200 GE im Monat.\n\n$$\\begin{array}{c|cc} & E_1 & E_2 \\\\ \\hline \\text{variable Stückkosten} & 18 & 26 \\\\ \\text{Verkaufspreis} & 30 & 45 \\end{array}$$\n\nJeden Monat werden 20 ME von $E_1$ und 10 ME von $E_2$ hergestellt und verkauft.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie den Gewinn, den die Waldkante GmbH in diesem Jahr jeden Monat mit der Warnweste erzielt.\n",
+     "loesung": "Stückdeckungsbeiträge: $30-18=12$ und $45-26=19$ (1 P)\n\nDeckungsbeitrag: $12\\cdot20+19\\cdot10=430$ (1 P)\n\n$430-200=230$: Der Gewinn beträgt 230 GE im Monat. (1 P)\n\nAuch richtig ist der Weg über Erlös (1 050 GE), Gesamtkosten (820 GE) und Gewinn mit je einem Punkt.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 3,
+     "text": "Die Geschäftsführung möchte bei gleichen Mengen einen Gewinn von 330 GE im Monat erreichen. Dazu soll nur der Preis von $E_1$ erhöht werden. Bestimmen Sie den neuen Preis.\n",
+     "loesung": "Mit dem neuen Preis $p$ von $E_1$: $20\\cdot(p-18)+10\\cdot19-200=330$ (1 P)\n\n$20p-370=330$ (1 P)\n\n$p=35$: Der Preis muss auf 35 GE/ME erhöht werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 4,
+     "text": "Im nächsten Jahr gelten neue Kosten: 2 GE/ME für $R_1$ und 1 GE/ME für $R_2$, für die Fertigung 2 GE/ME bei $Z_1$ und 3 GE/ME bei $Z_2$ sowie 5 GE/ME bei $E_1$ und 8 GE/ME bei $E_2$. Benötigt werden je ME der Warnwesten:\n\n$$\\begin{array}{c|cc} & E_1 & E_2 \\\\ \\hline R_1 & 3 & 4 \\\\ R_2 & 4 & 7 \\end{array}\\qquad \\begin{array}{c|cc} & E_1 & E_2 \\\\ \\hline Z_1 & 1 & 2 \\\\ Z_2 & 1 & 1 \\end{array}$$\n\nBerechnen Sie die variablen Stückkosten für das nächste Jahr.\n",
+     "loesung": "Rohstoffe: $\\begin{pmatrix} 2 & 1 \\end{pmatrix}\\cdot\\begin{pmatrix} 3 & 4 \\\\ 4 & 7 \\end{pmatrix}=\\begin{pmatrix} 10 & 15 \\end{pmatrix}$ (1 P)\n\nZwischenprodukte: $\\begin{pmatrix} 2 & 3 \\end{pmatrix}\\cdot\\begin{pmatrix} 1 & 2 \\\\ 1 & 1 \\end{pmatrix}=\\begin{pmatrix} 5 & 7 \\end{pmatrix}$ (1 P)\n\n$\\begin{pmatrix} 10 & 15 \\end{pmatrix}+\\begin{pmatrix} 5 & 7 \\end{pmatrix}+\\begin{pmatrix} 5 & 8 \\end{pmatrix}=\\begin{pmatrix} 20 & 30 \\end{pmatrix}$ (1 P)\n\nDie variablen Stückkosten betragen 20 GE/ME für $E_1$ und 30 GE/ME für $E_2$. (1 P)\n"
     }
    ]
   },
@@ -1630,6 +1884,48 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-mb1-diagramm-und-rezept",
+   "kurz": "Luftpumpe",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Luftpumpe „Puste“ gibt es in drei Größen $E_1$, $E_2$ und $E_3$. Aus den Rohstoffen $R_1$ (Kunststoff), $R_2$ (Gummi) und $R_3$ (Metall) werden zuerst die Zwischenprodukte $Z_1$ (Gehäuseteile) und $Z_2$ (Ventile) hergestellt und daraus die Luftpumpen. Das Verflechtungsdiagramm zeigt, wie viele Mengeneinheiten (ME) jeweils für 1 ME des nächsten Produkts benötigt werden.\n\n![Verflechtungsdiagramm der Luftpumpen](mb1-diagramm-und-rezept.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01"
+     ],
+     "punkte": 2,
+     "text": "Stellen Sie die Rohstoff-Zwischenprodukt-Matrix und die Zwischenprodukt-Endprodukt-Matrix auf.\n",
+     "loesung": "$RZ=\\begin{pmatrix} 3 & 5 \\\\ 2 & 4 \\\\ 6 & 1 \\end{pmatrix}$ (1 P)\n\n$ZE=\\begin{pmatrix} 2 & 1 & 5 \\\\ 3 & 2 & 2 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 4,
+     "text": "Der Einkauf bestellt nur Rohstoffe und braucht deshalb den Bedarf je ME der fertigen Luftpumpen. Berechnen Sie die Rohstoff-Endprodukt-Matrix und geben Sie die Bedeutung ihrer ersten Spalte an.\n",
+     "loesung": "$RE=RZ\\cdot ZE=\\begin{pmatrix} 3 & 5 \\\\ 2 & 4 \\\\ 6 & 1 \\end{pmatrix}\\cdot\\begin{pmatrix} 2 & 1 & 5 \\\\ 3 & 2 & 2 \\end{pmatrix}$ (1 P)\n\n$=\\begin{pmatrix} 21 & 13 & 25 \\\\ 16 & 10 & 18 \\\\ 15 & 8 & 32 \\end{pmatrix}$ (1 P)\n\nDie erste Spalte gibt den Bedarf für 1 ME von $E_1$ an: (1 P)\n\n21 ME Kunststoff, 16 ME Gummi und 15 ME Metall. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Ein Baumarkt bestellt 25 ME von $E_1$, 40 ME von $E_2$ und 10 ME von $E_3$. Berechnen Sie, wie viele ME der Zwischenprodukte und der Rohstoffe dafür benötigt werden.\n",
+     "loesung": "$\\vec z=\\begin{pmatrix} 2 & 1 & 5 \\\\ 3 & 2 & 2 \\end{pmatrix}\\cdot\\begin{pmatrix} 25 \\\\ 40 \\\\ 10 \\end{pmatrix}=\\begin{pmatrix} 140 \\\\ 175 \\end{pmatrix}$ (1 P)\n\n$\\vec r=\\begin{pmatrix} 3 & 5 \\\\ 2 & 4 \\\\ 6 & 1 \\end{pmatrix}\\cdot\\begin{pmatrix} 140 \\\\ 175 \\end{pmatrix}=\\begin{pmatrix} 1295 \\\\ 980 \\\\ 1015 \\end{pmatrix}$ (1 P)\n\nBenötigt werden 140 ME von $Z_1$ und 175 ME von $Z_2$ sowie 1 295 ME von $R_1$, 980 ME von $R_2$ und 1 015 ME von $R_3$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 3,
+     "text": "Kunststoff soll gespart werden. Durch neue Ventile sollen für 1 ME von $E_3$ insgesamt höchstens 21 ME Kunststoff benötigt werden, alle anderen Mengen bleiben gleich. Bestimmen Sie, wie viele ME Kunststoff 1 ME der neuen Ventile höchstens enthalten darf.\n",
+     "loesung": "Mit $a$ ME Kunststoff je ME der Ventile werden für 1 ME von $E_3$ insgesamt $3\\cdot5+a\\cdot2$ ME Kunststoff benötigt. (1 P)\n\n$15+2a\\le21$ (1 P)\n\n$a\\le3$: Höchstens 3 ME Kunststoff dürfen in 1 ME der neuen Ventile stecken. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb1-messreihe",
    "kurz": "Messreihe",
    "teil": "B",
@@ -1779,6 +2075,74 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Liegt der Absatz über 12 ME/Monat, braucht das Lager eine zusätzliche Aushilfe. Bestimmen Sie, wie lange die Aushilfe gebraucht wird.\n",
      "loesung": "Ansatz: $a(t)=12$ (1 P)\n\nDer Rechner liefert $t_1\\approx0{,}997$ und $t_2\\approx7{,}893$. Dazwischen liegt der Absatz über 12 ME/Monat. (1 P)\n\n$7{,}893-0{,}997\\approx6{,}90$: Die Aushilfe wird knapp 7 Monate gebraucht. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-mb2-auftrag-gewinn",
+   "kurz": "Wasserkanister",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Wasserkanister werden in den Größen $E_1$, $E_2$ und $E_3$ hergestellt. Aus den Rohstoffen $R_1$, $R_2$ und $R_3$ entstehen zuerst die Zwischenprodukte $Z_1$, $Z_2$ und $Z_3$, daraus dann die Kanister. Die Tabellen geben an, wie viele Mengeneinheiten (ME) der Zwischenprodukte und der Rohstoffe für je 1 ME der Kanister benötigt werden.\n\n$$\\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\\\ \\hline Z_1 & 1 & 2 & 1 \\\\ Z_2 & 2 & 1 & 3 \\\\ Z_3 & 1 & 1 & 2 \\end{array}\\qquad \\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\\\ \\hline R_1 & 7 & 8 & 11 \\\\ R_2 & 9 & 6 & 13 \\\\ R_3 & 8 & 9 & 11 \\end{array}$$\n\nEine Hilfsorganisation bestellt 40 ME von $E_1$, 30 ME von $E_2$ und 20 ME von $E_3$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 3,
+     "text": "Für eine neue Maschine in der ersten Produktionsstufe muss bekannt sein, wie viele ME der Rohstoffe für je 1 ME der Zwischenprodukte benötigt werden. Ermitteln Sie die zugehörige Matrix.\n",
+     "loesung": "$RZ\\cdot ZE=RE$, also $RZ=RE\\cdot ZE^{-1}$ (1 P)\n\n$=\\begin{pmatrix} 7 & 8 & 11 \\\\ 9 & 6 & 13 \\\\ 8 & 9 & 11 \\end{pmatrix}\\cdot\\begin{pmatrix} 1 & 2 & 1 \\\\ 2 & 1 & 3 \\\\ 1 & 1 & 2 \\end{pmatrix}^{-1}$ (1 P)\n\n$=\\begin{pmatrix} 2 & 1 & 3 \\\\ 1 & 4 & 0 \\\\ 3 & 2 & 1 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 4,
+     "text": "Im Lager liegen 750 ME von $R_1$, 780 ME von $R_2$ und 850 ME von $R_3$. Untersuchen Sie, ob der Vorrat für die Bestellung reicht, und geben Sie an, welche Mengen übrig bleiben oder fehlen.\n",
+     "loesung": "$\\begin{pmatrix} 7 & 8 & 11 \\\\ 9 & 6 & 13 \\\\ 8 & 9 & 11 \\end{pmatrix}\\cdot\\begin{pmatrix} 40 \\\\ 30 \\\\ 20 \\end{pmatrix}=\\begin{pmatrix} 740 \\\\ 800 \\\\ 810 \\end{pmatrix}$ (1 P)\n\n$\\begin{pmatrix} 750 \\\\ 780 \\\\ 850 \\end{pmatrix}-\\begin{pmatrix} 740 \\\\ 800 \\\\ 810 \\end{pmatrix}=\\begin{pmatrix} 10 \\\\ -20 \\\\ 40 \\end{pmatrix}$ (1 P)\n\nDer Vorrat reicht nicht: Von $R_2$ fehlen 20 ME. (1 P)\n\nÜbrig bleiben 10 ME von $R_1$ und 40 ME von $R_3$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 6,
+     "text": "Die Tabelle enthält die Kosten und Preise in Geldeinheiten je ME (GE/ME), jeweils in der angegebenen Reihenfolge. Die Fixkosten für die Bestellung betragen 1 200 GE.\n\n$$\\begin{array}{c|ccc} \\text{Rohstoffkosten für }R_1,R_2,R_3 & 2 & 3 & 1 \\\\ \\text{Fertigungskosten für }Z_1,Z_2,Z_3 & 4 & 2 & 5 \\\\ \\text{Fertigungskosten für }E_1,E_2,E_3 & 12 & 15 & 10 \\\\ \\text{Verkaufspreise von }E_1,E_2,E_3 & 95 & 90 & 130 \\end{array}$$\n\nBerechnen Sie den Gewinn, den die Waldkante GmbH mit der Bestellung erzielt.\n",
+     "loesung": "Rohstoffkosten je ME der Kanister: $\\begin{pmatrix} 2 & 3 & 1 \\end{pmatrix}\\cdot RE=\\begin{pmatrix} 49 & 43 & 72 \\end{pmatrix}$ (1 P)\n\nFertigungskosten der Zwischenprodukte je ME der Kanister: $\\begin{pmatrix} 4 & 2 & 5 \\end{pmatrix}\\cdot ZE=\\begin{pmatrix} 13 & 15 & 20 \\end{pmatrix}$ (1 P)\n\nVariable Stückkosten: $\\begin{pmatrix} 49 & 43 & 72 \\end{pmatrix}+\\begin{pmatrix} 13 & 15 & 20 \\end{pmatrix}+\\begin{pmatrix} 12 & 15 & 10 \\end{pmatrix}=\\begin{pmatrix} 74 & 73 & 102 \\end{pmatrix}$ (1 P)\n\nGesamtkosten: $\\begin{pmatrix} 74 & 73 & 102 \\end{pmatrix}\\cdot\\begin{pmatrix} 40 \\\\ 30 \\\\ 20 \\end{pmatrix}+1\\,200=7\\,190+1\\,200=8\\,390$ (1 P)\n\nErlös: $\\begin{pmatrix} 95 & 90 & 130 \\end{pmatrix}\\cdot\\begin{pmatrix} 40 \\\\ 30 \\\\ 20 \\end{pmatrix}=9\\,100$ (1 P)\n\n$9\\,100-8\\,390=710$: Der Gewinn beträgt 710 GE. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-mb3-verhaeltnis-und-raeumung",
+   "kurz": "Zeltheringe",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Drei Sorten von Zeltheringen, $E_1$, $E_2$ und $E_3$, werden aus den Rohstoffen $R_1$ (Aluminium), $R_2$ (Kunststoff) und $R_3$ (Farbe) hergestellt. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe insgesamt für je 1 ME der Heringe benötigt werden.\n\n$$\\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\\\ \\hline R_1 & 4 & 2 & 3 \\\\ R_2 & 2 & 5 & 1 \\\\ R_3 & 3 & 1 & 4 \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Vor der Inventur sollen 165 ME von $R_1$, 115 ME von $R_2$ und 145 ME von $R_3$ vollständig verarbeitet werden. Bestimmen Sie, wie viele ME der drei Sorten dafür hergestellt werden müssen.\n",
+     "loesung": "$\\begin{pmatrix} 4 & 2 & 3 \\\\ 2 & 5 & 1 \\\\ 3 & 1 & 4 \\end{pmatrix}\\cdot\\vec m=\\begin{pmatrix} 165 \\\\ 115 \\\\ 145 \\end{pmatrix}$ (1 P)\n\n$\\vec m=\\begin{pmatrix} 25 \\\\ 10 \\\\ 15 \\end{pmatrix}$ (1 P)\n\nEs müssen 25 ME von $E_1$, 10 ME von $E_2$ und 15 ME von $E_3$ hergestellt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 5,
+     "text": "Zum Saisonstart werden die drei Sorten in Sets im Mengenverhältnis $E_1:E_2:E_3=2:1:1$ verkauft. Vorrätig sind 520 ME von $R_1$, 450 ME von $R_2$ und 418 ME von $R_3$. Ermitteln Sie, wie viele ME der drei Sorten höchstens hergestellt werden können.\n",
+     "loesung": "Produziert werden $2x$ ME von $E_1$ und jeweils $x$ ME von $E_2$ und $E_3$. (1 P)\n\nBedarf: $\\begin{pmatrix} 4 & 2 & 3 \\\\ 2 & 5 & 1 \\\\ 3 & 1 & 4 \\end{pmatrix}\\cdot\\begin{pmatrix} 2x \\\\ x \\\\ x \\end{pmatrix}=\\begin{pmatrix} 13x \\\\ 10x \\\\ 11x \\end{pmatrix}$ (1 P)\n\n$13x\\le520$, $10x\\le450$ und $11x\\le418$ (1 P)\n\nDas ergibt $x\\le40$, $x\\le45$ und $x\\le38$, also $x=38$. (1 P)\n\nHöchstens 76 ME von $E_1$, 38 ME von $E_2$ und 38 ME von $E_3$ können hergestellt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 4,
+     "text": "Ein Mitarbeiter schlägt vor, 120 ME von $R_1$, 80 ME von $R_2$ und 155 ME von $R_3$ vollständig zu Zeltheringen zu verarbeiten. Prüfen Sie, ob das möglich ist, und erklären Sie Ihr Ergebnis im Sachzusammenhang.\n",
+     "loesung": "Ansatz: $\\begin{pmatrix} 4 & 2 & 3 \\\\ 2 & 5 & 1 \\\\ 3 & 1 & 4 \\end{pmatrix}\\cdot\\vec m=\\begin{pmatrix} 120 \\\\ 80 \\\\ 155 \\end{pmatrix}$ (1 P)\n\nDer Rechner liefert als einzige Lösung $\\vec m=\\begin{pmatrix} -5 \\\\ 10 \\\\ 40 \\end{pmatrix}$. (1 P)\n\nEine negative Menge kann nicht hergestellt werden. (1 P)\n\nDie drei Vorräte lassen sich also nicht vollständig verarbeiten, es bleibt immer etwas übrig. (1 P)\n"
     }
    ]
   },
@@ -2029,6 +2393,82 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-mb4-gewinn-planen",
+   "kurz": "Kochtopf",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Kochtöpfe für Campingkocher werden in drei Größen $E_1$, $E_2$ und $E_3$ hergestellt. Die Tabelle zeigt die monatlichen Mengen in Mengeneinheiten (ME) sowie die variablen Stückkosten und die Verkaufspreise in Geldeinheiten je ME (GE/ME). Die Fixkosten betragen 2 600 GE im Monat.\n\n$$\\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\\\ \\hline \\text{monatliche Menge} & 40 & 60 & 50 \\\\ \\text{variable Stückkosten} & 62 & 85 & 74 \\\\ \\text{Verkaufspreis} & 90 & 110 & 100 \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 4,
+     "text": "Für den Monatsbericht werden zwei Kennzahlen benötigt. Berechnen Sie den gesamten Deckungsbeitrag und den Gewinn im Monat.\n",
+     "loesung": "Stückdeckungsbeiträge: $\\begin{pmatrix} 90 & 110 & 100 \\end{pmatrix}-\\begin{pmatrix} 62 & 85 & 74 \\end{pmatrix}=\\begin{pmatrix} 28 & 25 & 26 \\end{pmatrix}$ (1 P)\n\n$\\begin{pmatrix} 28 & 25 & 26 \\end{pmatrix}\\cdot\\begin{pmatrix} 40 \\\\ 60 \\\\ 50 \\end{pmatrix}$ (1 P)\n\n$=3\\,920$: Der Deckungsbeitrag beträgt 3 920 GE. (1 P)\n\n$3\\,920-2\\,600=1\\,320$: Der Gewinn beträgt 1 320 GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 4,
+     "text": "Ein Konkurrent bietet Töpfe in der Größe $E_2$ günstiger an. Die Waldkante GmbH möchte deshalb nur den Preis von $E_2$ senken und bei gleichen Mengen noch mindestens 900 GE Gewinn im Monat erzielen. Bestimmen Sie den niedrigsten möglichen Preis für $E_2$.\n",
+     "loesung": "Mit dem Preis $p$ von $E_2$ ist der Erlös $90\\cdot40+p\\cdot60+100\\cdot50=60p+8\\,600$. (1 P)\n\nDie Gesamtkosten betragen $62\\cdot40+85\\cdot60+74\\cdot50+2\\,600=13\\,880$. (1 P)\n\n$60p+8\\,600-13\\,880\\ge900$ (1 P)\n\n$p\\ge103$: Der Preis kann bis auf 103 GE/ME gesenkt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 4,
+     "text": "Ein Rohstoff wird teurer. Für 1 ME von $E_1$ werden 2 ME, für 1 ME von $E_2$ 3 ME und für 1 ME von $E_3$ 1 ME dieses Rohstoffs benötigt. Mengen und Preise der Kochtöpfe bleiben gleich. Ermitteln Sie, um wie viele GE/ME der Rohstoff höchstens teurer werden darf, damit kein Verlust entsteht.\n",
+     "loesung": "Benötigte Menge des Rohstoffs: $2\\cdot40+3\\cdot60+1\\cdot50=310$ ME im Monat (1 P)\n\nWird er um $a$ GE/ME teurer, steigen die Kosten um $310a$ GE. (1 P)\n\nBisheriger Gewinn: $28\\cdot40+25\\cdot60+26\\cdot50-2\\,600=1\\,320$ GE. Es muss also $310a\\le1\\,320$ gelten. (1 P)\n\n$a\\le4{,}258\\ldots$: Der Rohstoff darf höchstens um 4,25 GE/ME teurer werden. (1 P)\n\nHier wird abgerundet, denn bei 4,26 GE/ME entsteht schon ein kleiner Verlust.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-mb5-ausverkauf",
+   "kurz": "Reisekissen",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Das Reisekissen „Wolke“ bekommt einen Nachfolger. Die restlichen Rohstoffe sollen vollständig zu den vier Modellen $E_1$ bis $E_4$ verarbeitet werden. Alle Möglichkeiten dafür beschreibt der Produktionsvektor\n\n$$\\vec m(t)=\\begin{pmatrix} 20+2t \\\\ 60-3t \\\\ 45-t \\\\ t \\end{pmatrix}.$$\n\nDie Einträge geben die Mengen von $E_1$ bis $E_4$ in Mengeneinheiten (ME) an. Die Tabelle enthält Angaben in Geldeinheiten je ME (GE/ME).\n\n$$\\begin{array}{c|cccc} & E_1 & E_2 & E_3 & E_4 \\\\ \\hline \\text{variable Stückkosten} & 24 & 30 & 20 & 35 \\\\ \\text{Stückdeckungsbeitrag} & 30 & 18 & 25 & 42 \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie alle Werte von $t$, die im Sachzusammenhang sinnvoll sind.\n",
+     "loesung": "Keine Menge darf negativ sein: $20+2t\\ge0$, $60-3t\\ge0$, $45-t\\ge0$ und $t\\ge0$. (1 P)\n\nDas ergibt $t\\ge-10$, $t\\le20$, $t\\le45$ und $t\\ge0$. (1 P)\n\nInsgesamt gilt $0\\le t\\le20$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 4,
+     "text": "Die Geschäftsführung möchte mit den Restbeständen möglichst viel verdienen. Ermitteln Sie den größtmöglichen Deckungsbeitrag und die zugehörigen Mengen.\n",
+     "loesung": "$DB(t)=\\begin{pmatrix} 30 & 18 & 25 & 42 \\end{pmatrix}\\cdot\\vec m(t)=2\\,805+23t$ (1 P)\n\nDer Deckungsbeitrag steigt mit $t$. Zulässig ist $0\\le t\\le20$, also ist er bei $t=20$ am größten. (1 P)\n\n$DB(20)=3\\,265$: Er beträgt höchstens 3 265 GE. (1 P)\n\nDafür werden 60 ME von $E_1$, 0 ME von $E_2$, 25 ME von $E_3$ und 20 ME von $E_4$ hergestellt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 3,
+     "text": "Ein Hotel möchte insgesamt genau 110 ME der Kissen kaufen, gemischt aus allen vier Modellen. Es soll nichts übrig bleiben. Bestimmen Sie die Mengen der vier Modelle.\n",
+     "loesung": "Gesamtmenge: $20+2t+60-3t+45-t+t=125-t$ (1 P)\n\n$125-t=110$, also $t=15$. Das liegt im zulässigen Bereich $0\\le t\\le20$. (1 P)\n\n$\\vec m(15)=\\begin{pmatrix} 50 \\\\ 15 \\\\ 30 \\\\ 15 \\end{pmatrix}$, also 50 ME von $E_1$, 15 ME von $E_2$, 30 ME von $E_3$ und 15 ME von $E_4$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 4,
+     "text": "Für die Fertigung sind variable Kosten von genau 2 910 GE eingeplant. Bestimmen Sie die Mengen, die zu diesen Kosten hergestellt werden können.\n",
+     "loesung": "$K_v(t)=\\begin{pmatrix} 24 & 30 & 20 & 35 \\end{pmatrix}\\cdot\\vec m(t)$ (1 P)\n\n$=3\\,180-27t$ (1 P)\n\n$3\\,180-27t=2\\,910$, also $t=10$. Das liegt im zulässigen Bereich $0\\le t\\le20$. (1 P)\n\n$\\vec m(10)=\\begin{pmatrix} 40 \\\\ 30 \\\\ 35 \\\\ 10 \\end{pmatrix}$, also 40 ME von $E_1$, 30 ME von $E_2$, 35 ME von $E_3$ und 10 ME von $E_4$ (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb3-rechteck",
    "kurz": "Rechteck unter einer Geraden",
    "teil": "B",
@@ -2213,6 +2653,40 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Erläutern Sie, was $\\int_3^{12}(n(t)-a(t))\\,dt$ im Sachzusammenhang angibt.\n",
      "loesung": "Das Integral gibt an, wie viele ME vom neuen Modell insgesamt mehr verkauft werden als vom alten, (1 P)\n\nund zwar vom Ende des 3. bis zum Ende des 12. Monats. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-mb6-reste-verarbeiten",
+   "kurz": "Kulturbeutel",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": "kurz",
+   "einleitung": "Drei Modelle eines Kulturbeutels, $E_1$, $E_2$ und $E_3$, werden aus den Rohstoffen $R_1$ und $R_2$ hergestellt. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe für je 1 ME der Modelle benötigt werden.\n\n$$\\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\\\ \\hline R_1 & 2 & 1 & 4 \\\\ R_2 & 1 & 2 & 5 \\end{array}$$\n\nIm Lager liegen noch 100 ME von $R_1$ und 110 ME von $R_2$. Sie sollen vollständig verarbeitet werden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Die Maschine für $E_3$ ist zurzeit defekt. Bestimmen Sie, wie viele ME von $E_1$ und $E_2$ hergestellt werden müssen, wenn von $E_3$ nichts hergestellt wird.\n",
+     "loesung": "Mit $x$ ME von $E_1$ und $y$ ME von $E_2$: $2x+y=100$ und $x+2y=110$ (1 P)\n\n$x=30$ und $y=40$ (1 P)\n\nEs müssen 30 ME von $E_1$ und 40 ME von $E_2$ hergestellt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 5,
+     "text": "Das Modell $E_3$ verkauft sich am besten. Ermitteln Sie, wie viele ME von $E_3$ höchstens hergestellt werden können, wenn das Lager vollständig geräumt wird.\n",
+     "loesung": "Mit $x$, $y$ und $z$ ME von $E_1$, $E_2$ und $E_3$: $2x+y+4z=100$ und $x+2y+5z=110$ (1 P)\n\nZweimal die zweite minus die erste Gleichung: $3y+6z=120$, also $y=40-2z$ (1 P)\n\nEingesetzt in die zweite Gleichung: $x=110-2\\cdot(40-2z)-5z=30-z$ (1 P)\n\nKeine Menge darf negativ sein, also $z\\le30$ und $z\\le20$. (1 P)\n\nHöchstens 20 ME von $E_3$ können hergestellt werden, dazu 10 ME von $E_1$ und 0 ME von $E_2$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 4,
+     "text": "Eine Drogeriekette kauft alle Kulturbeutel, die daraus noch hergestellt werden. Sie verlangt von $E_1$ und $E_2$ gleich viele ME. Ermitteln Sie die Mengen der drei Modelle.\n",
+     "loesung": "Mit $x$ ME von $E_1$, $x$ ME von $E_2$ und $z$ ME von $E_3$: $2x+x+4z=100$ und $x+2x+5z=110$ (1 P)\n\n$3x+4z=100$ und $3x+5z=110$, die Differenz ergibt $z=10$. (1 P)\n\n$3x=60$, also $x=20$ (1 P)\n\nEs werden 20 ME von $E_1$, 20 ME von $E_2$ und 10 ME von $E_3$ hergestellt. (1 P)\n"
     }
    ]
   },
@@ -2721,9 +3195,9 @@ window.PROBEKLAUSUR = {
      "checks": [
       "analysis__ertragsgesetzliche-kostenfunktionen__06"
      ],
-     "punkte": 5,
-     "text": "Ein Konkurrent verkauft ähnliche Schneeschuhe für 20 GE/ME. Die Waldkante GmbH möchte bei diesem Preis kurzfristig mithalten können. Bestimmen Sie alle Werte von $a$, für die ihre kurzfristige Preisuntergrenze höchstens 20 GE/ME beträgt.\n",
-     "loesung": "$k_{v,a}(x)=0{,}1x^2-ax+30$ (1 P)\n\n$k_{v,a}'(x)=0{,}2x-a=0$ ergibt das Betriebsminimum $x=5a$, denn $k_{v,a}^{\\prime\\prime}(x)=0{,}2>0$. (1 P)\n\n$k_{v,a}(5a)=2{,}5a^2-5a^2+30=30-2{,}5a^2$ (1 P)\n\n$30-2{,}5a^2\\leq20$ bedeutet $a^2\\geq4$. (1 P)\n\nIm angegebenen Bereich gilt das für $2\\leq a\\leq3$. (1 P)\n"
+     "punkte": 4,
+     "text": "Zurzeit gilt $a=2$. Durch eine Schulung des Teams könnte $a$ auf 2,4 steigen. Berechnen Sie, um wie viel GE/ME die kurzfristige Preisuntergrenze dadurch sinken würde.\n",
+     "loesung": "$k_{v,a}(x)=0{,}1x^2-ax+30$ (1 P)\n\n$k_{v,a}'(x)=0{,}2x-a=0$ ergibt $x=5a$. Wegen $k_{v,a}^{\\prime\\prime}(x)=0{,}2>0$ ist das das Betriebsminimum, also 10 ME für $a=2$ und 12 ME für $a=2{,}4$. (1 P)\n\n$k_{v,2}(10)=20$ und $k_{v,2{,}4}(12)=15{,}6$ (1 P)\n\nDie kurzfristige Preisuntergrenze würde um 4,40 GE/ME sinken. (1 P)\n"
     },
     {
      "checks": [

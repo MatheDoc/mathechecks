@@ -1,0 +1,48 @@
+id: waldkante-mb6-reste-verarbeiten
+kurz: Kulturbeutel
+teil: B
+anspruch: 4
+firma: kurz
+einleitung: |
+  Drei Modelle eines Kulturbeutels, $E_1$, $E_2$ und $E_3$, werden aus den Rohstoffen $R_1$ und $R_2$ hergestellt. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe für je 1 ME der Modelle benötigt werden.
+
+  $$\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\ \hline R_1 & 2 & 1 & 4 \\ R_2 & 1 & 2 & 5 \end{array}$$
+
+  Im Lager liegen noch 100 ME von $R_1$ und 110 ME von $R_2$. Sie sollen vollständig verarbeitet werden.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 3
+    text: |
+      Die Maschine für $E_3$ ist zurzeit defekt. Bestimmen Sie, wie viele ME von $E_1$ und $E_2$ hergestellt werden müssen, wenn von $E_3$ nichts hergestellt wird.
+    loesung: |
+      Mit $x$ ME von $E_1$ und $y$ ME von $E_2$: $2x+y=100$ und $x+2y=110$ (1 P)
+
+      $x=30$ und $y=40$ (1 P)
+
+      Es müssen 30 ME von $E_1$ und 40 ME von $E_2$ hergestellt werden. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 5
+    text: |
+      Das Modell $E_3$ verkauft sich am besten. Ermitteln Sie, wie viele ME von $E_3$ höchstens hergestellt werden können, wenn das Lager vollständig geräumt wird.
+    loesung: |
+      Mit $x$, $y$ und $z$ ME von $E_1$, $E_2$ und $E_3$: $2x+y+4z=100$ und $x+2y+5z=110$ (1 P)
+
+      Zweimal die zweite minus die erste Gleichung: $3y+6z=120$, also $y=40-2z$ (1 P)
+
+      Eingesetzt in die zweite Gleichung: $x=110-2\cdot(40-2z)-5z=30-z$ (1 P)
+
+      Keine Menge darf negativ sein, also $z\le30$ und $z\le20$. (1 P)
+
+      Höchstens 20 ME von $E_3$ können hergestellt werden, dazu 10 ME von $E_1$ und 0 ME von $E_2$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 4
+    text: |
+      Eine Drogeriekette kauft alle Kulturbeutel, die daraus noch hergestellt werden. Sie verlangt von $E_1$ und $E_2$ gleich viele ME. Ermitteln Sie die Mengen der drei Modelle.
+    loesung: |
+      Mit $x$ ME von $E_1$, $x$ ME von $E_2$ und $z$ ME von $E_3$: $2x+x+4z=100$ und $x+2x+5z=110$ (1 P)
+
+      $3x+4z=100$ und $3x+5z=110$, die Differenz ergibt $z=10$. (1 P)
+
+      $3x=60$, also $x=20$ (1 P)
+
+      Es werden 20 ME von $E_1$, 20 ME von $E_2$ und 10 ME von $E_3$ hergestellt. (1 P)

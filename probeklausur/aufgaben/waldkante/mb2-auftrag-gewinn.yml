@@ -1,0 +1,54 @@
+id: waldkante-mb2-auftrag-gewinn
+kurz: Wasserkanister
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Wasserkanister werden in den Größen $E_1$, $E_2$ und $E_3$ hergestellt. Aus den Rohstoffen $R_1$, $R_2$ und $R_3$ entstehen zuerst die Zwischenprodukte $Z_1$, $Z_2$ und $Z_3$, daraus dann die Kanister. Die Tabellen geben an, wie viele Mengeneinheiten (ME) der Zwischenprodukte und der Rohstoffe für je 1 ME der Kanister benötigt werden.
+
+  $$\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\ \hline Z_1 & 1 & 2 & 1 \\ Z_2 & 2 & 1 & 3 \\ Z_3 & 1 & 1 & 2 \end{array}\qquad \begin{array}{c|ccc} & E_1 & E_2 & E_3 \\ \hline R_1 & 7 & 8 & 11 \\ R_2 & 9 & 6 & 13 \\ R_3 & 8 & 9 & 11 \end{array}$$
+
+  Eine Hilfsorganisation bestellt 40 ME von $E_1$, 30 ME von $E_2$ und 20 ME von $E_3$.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
+    punkte: 3
+    text: |
+      Für eine neue Maschine in der ersten Produktionsstufe muss bekannt sein, wie viele ME der Rohstoffe für je 1 ME der Zwischenprodukte benötigt werden. Ermitteln Sie die zugehörige Matrix.
+    loesung: |
+      $RZ\cdot ZE=RE$, also $RZ=RE\cdot ZE^{-1}$ (1 P)
+
+      $=\begin{pmatrix} 7 & 8 & 11 \\ 9 & 6 & 13 \\ 8 & 9 & 11 \end{pmatrix}\cdot\begin{pmatrix} 1 & 2 & 1 \\ 2 & 1 & 3 \\ 1 & 1 & 2 \end{pmatrix}^{-1}$ (1 P)
+
+      $=\begin{pmatrix} 2 & 1 & 3 \\ 1 & 4 & 0 \\ 3 & 2 & 1 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 4
+    text: |
+      Im Lager liegen 750 ME von $R_1$, 780 ME von $R_2$ und 850 ME von $R_3$. Untersuchen Sie, ob der Vorrat für die Bestellung reicht, und geben Sie an, welche Mengen übrig bleiben oder fehlen.
+    loesung: |
+      $\begin{pmatrix} 7 & 8 & 11 \\ 9 & 6 & 13 \\ 8 & 9 & 11 \end{pmatrix}\cdot\begin{pmatrix} 40 \\ 30 \\ 20 \end{pmatrix}=\begin{pmatrix} 740 \\ 800 \\ 810 \end{pmatrix}$ (1 P)
+
+      $\begin{pmatrix} 750 \\ 780 \\ 850 \end{pmatrix}-\begin{pmatrix} 740 \\ 800 \\ 810 \end{pmatrix}=\begin{pmatrix} 10 \\ -20 \\ 40 \end{pmatrix}$ (1 P)
+
+      Der Vorrat reicht nicht: Von $R_2$ fehlen 20 ME. (1 P)
+
+      Übrig bleiben 10 ME von $R_1$ und 40 ME von $R_3$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 6
+    text: |
+      Die Tabelle enthält die Kosten und Preise in Geldeinheiten je ME (GE/ME), jeweils in der angegebenen Reihenfolge. Die Fixkosten für die Bestellung betragen 1 200 GE.
+
+      $$\begin{array}{c|ccc} \text{Rohstoffkosten für }R_1,R_2,R_3 & 2 & 3 & 1 \\ \text{Fertigungskosten für }Z_1,Z_2,Z_3 & 4 & 2 & 5 \\ \text{Fertigungskosten für }E_1,E_2,E_3 & 12 & 15 & 10 \\ \text{Verkaufspreise von }E_1,E_2,E_3 & 95 & 90 & 130 \end{array}$$
+
+      Berechnen Sie den Gewinn, den die Waldkante GmbH mit der Bestellung erzielt.
+    loesung: |
+      Rohstoffkosten je ME der Kanister: $\begin{pmatrix} 2 & 3 & 1 \end{pmatrix}\cdot RE=\begin{pmatrix} 49 & 43 & 72 \end{pmatrix}$ (1 P)
+
+      Fertigungskosten der Zwischenprodukte je ME der Kanister: $\begin{pmatrix} 4 & 2 & 5 \end{pmatrix}\cdot ZE=\begin{pmatrix} 13 & 15 & 20 \end{pmatrix}$ (1 P)
+
+      Variable Stückkosten: $\begin{pmatrix} 49 & 43 & 72 \end{pmatrix}+\begin{pmatrix} 13 & 15 & 20 \end{pmatrix}+\begin{pmatrix} 12 & 15 & 10 \end{pmatrix}=\begin{pmatrix} 74 & 73 & 102 \end{pmatrix}$ (1 P)
+
+      Gesamtkosten: $\begin{pmatrix} 74 & 73 & 102 \end{pmatrix}\cdot\begin{pmatrix} 40 \\ 30 \\ 20 \end{pmatrix}+1\,200=7\,190+1\,200=8\,390$ (1 P)
+
+      Erlös: $\begin{pmatrix} 95 & 90 & 130 \end{pmatrix}\cdot\begin{pmatrix} 40 \\ 30 \\ 20 \end{pmatrix}=9\,100$ (1 P)
+
+      $9\,100-8\,390=710$: Der Gewinn beträgt 710 GE. (1 P)

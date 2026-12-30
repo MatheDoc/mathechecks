@@ -78,3 +78,15 @@ funktionsgraph(OUT / "la4-gesamtabsatz-schaetzen.png",
                [Kurve(lambda t: (12 * t**2 - t**3) / 16, "$a$", bis=12)],
                xlim=(0, 13), ylim=(0, 18), xhaupt=1, xneben=1, yhaupt=2, yneben=0.5, yachse="Absatz in ME/Monat",
                flaechen=[Flaeche(oben=lambda t: (12 * t**2 - t**3) / 16, von=4, bis=8)], **T)
+
+# Mehrstufige Produktionsprozesse
+from diagramme import kanten_aus_matrix, verflechtungsdiagramm  # noqa: E402
+
+
+def verflechtung(name, rz, ze):
+    r, z, e = ([f"${b}_{i + 1}$" for i in range(n)] for b, n in (("R", len(rz)), ("Z", len(ze)), ("E", len(ze[0]))))
+    verflechtungsdiagramm(OUT / name, [r, z, e], {**kanten_aus_matrix(r, z, rz), **kanten_aus_matrix(z, e, ze)})
+
+
+verflechtung("ma1-diagramm-lesen.png", [[2, 1], [0, 3], [1, 2]], [[1, 2], [2, 1]])
+verflechtung("mb1-diagramm-und-rezept.png", [[3, 5], [2, 4], [6, 1]], [[2, 1, 5], [3, 2, 2]])

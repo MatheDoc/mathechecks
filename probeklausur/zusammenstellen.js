@@ -7,7 +7,7 @@
    Entspricht waehle und mindestpunkte in bauen.py, sucht aber schrittweise statt alle Kombinationen zu bewerten. */
 (function (wurzel) {
   'use strict';
-  const JE_MINUTE = 50 / 90, ANTEIL_A = 0.25;
+  const JE_MINUTE = 40 / 90, ANTEIL_A = 0.25;
   const TEILE = { ohne: 'A', mit: 'B', beides: 'AB' };
 
   const minutenFuer = punkte => Math.round(punkte / JE_MINUTE / 5) * 5;

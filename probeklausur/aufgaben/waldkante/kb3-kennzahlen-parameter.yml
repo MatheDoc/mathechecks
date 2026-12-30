@@ -18,19 +18,17 @@ teilaufgaben:
 
       Je größer $a$ ist, desto größer ist die Menge, bei der die Kosten beginnen, progressiv zu steigen. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
-    punkte: 5
+    punkte: 4
     text: |
-      Ein Konkurrent verkauft ähnliche Schneeschuhe für 20 GE/ME. Die Waldkante GmbH möchte bei diesem Preis kurzfristig mithalten können. Bestimmen Sie alle Werte von $a$, für die ihre kurzfristige Preisuntergrenze höchstens 20 GE/ME beträgt.
+      Zurzeit gilt $a=2$. Durch eine Schulung des Teams könnte $a$ auf 2,4 steigen. Berechnen Sie, um wie viel GE/ME die kurzfristige Preisuntergrenze dadurch sinken würde.
     loesung: |
       $k_{v,a}(x)=0{,}1x^2-ax+30$ (1 P)
 
-      $k_{v,a}'(x)=0{,}2x-a=0$ ergibt das Betriebsminimum $x=5a$, denn $k_{v,a}^{\prime\prime}(x)=0{,}2>0$. (1 P)
+      $k_{v,a}'(x)=0{,}2x-a=0$ ergibt $x=5a$. Wegen $k_{v,a}^{\prime\prime}(x)=0{,}2>0$ ist das das Betriebsminimum, also 10 ME für $a=2$ und 12 ME für $a=2{,}4$. (1 P)
 
-      $k_{v,a}(5a)=2{,}5a^2-5a^2+30=30-2{,}5a^2$ (1 P)
+      $k_{v,2}(10)=20$ und $k_{v,2{,}4}(12)=15{,}6$ (1 P)
 
-      $30-2{,}5a^2\leq20$ bedeutet $a^2\geq4$. (1 P)
-
-      Im angegebenen Bereich gilt das für $2\leq a\leq3$. (1 P)
+      Die kurzfristige Preisuntergrenze würde um 4,40 GE/ME sinken. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
     text: |

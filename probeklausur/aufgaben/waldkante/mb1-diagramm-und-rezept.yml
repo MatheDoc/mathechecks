@@ -1,0 +1,50 @@
+id: waldkante-mb1-diagramm-und-rezept
+kurz: Luftpumpe
+teil: B
+anspruch: 1
+firma: kurz
+einleitung: |
+  Die Luftpumpe „Puste“ gibt es in drei Größen $E_1$, $E_2$ und $E_3$. Aus den Rohstoffen $R_1$ (Kunststoff), $R_2$ (Gummi) und $R_3$ (Metall) werden zuerst die Zwischenprodukte $Z_1$ (Gehäuseteile) und $Z_2$ (Ventile) hergestellt und daraus die Luftpumpen. Das Verflechtungsdiagramm zeigt, wie viele Mengeneinheiten (ME) jeweils für 1 ME des nächsten Produkts benötigt werden.
+
+  ![Verflechtungsdiagramm der Luftpumpen](mb1-diagramm-und-rezept.png){width=74%}
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01]
+    punkte: 2
+    text: |
+      Stellen Sie die Rohstoff-Zwischenprodukt-Matrix und die Zwischenprodukt-Endprodukt-Matrix auf.
+    loesung: |
+      $RZ=\begin{pmatrix} 3 & 5 \\ 2 & 4 \\ 6 & 1 \end{pmatrix}$ (1 P)
+
+      $ZE=\begin{pmatrix} 2 & 1 & 5 \\ 3 & 2 & 2 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
+    punkte: 4
+    text: |
+      Der Einkauf bestellt nur Rohstoffe und braucht deshalb den Bedarf je ME der fertigen Luftpumpen. Berechnen Sie die Rohstoff-Endprodukt-Matrix und geben Sie die Bedeutung ihrer ersten Spalte an.
+    loesung: |
+      $RE=RZ\cdot ZE=\begin{pmatrix} 3 & 5 \\ 2 & 4 \\ 6 & 1 \end{pmatrix}\cdot\begin{pmatrix} 2 & 1 & 5 \\ 3 & 2 & 2 \end{pmatrix}$ (1 P)
+
+      $=\begin{pmatrix} 21 & 13 & 25 \\ 16 & 10 & 18 \\ 15 & 8 & 32 \end{pmatrix}$ (1 P)
+
+      Die erste Spalte gibt den Bedarf für 1 ME von $E_1$ an: (1 P)
+
+      21 ME Kunststoff, 16 ME Gummi und 15 ME Metall. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 3
+    text: |
+      Ein Baumarkt bestellt 25 ME von $E_1$, 40 ME von $E_2$ und 10 ME von $E_3$. Berechnen Sie, wie viele ME der Zwischenprodukte und der Rohstoffe dafür benötigt werden.
+    loesung: |
+      $\vec z=\begin{pmatrix} 2 & 1 & 5 \\ 3 & 2 & 2 \end{pmatrix}\cdot\begin{pmatrix} 25 \\ 40 \\ 10 \end{pmatrix}=\begin{pmatrix} 140 \\ 175 \end{pmatrix}$ (1 P)
+
+      $\vec r=\begin{pmatrix} 3 & 5 \\ 2 & 4 \\ 6 & 1 \end{pmatrix}\cdot\begin{pmatrix} 140 \\ 175 \end{pmatrix}=\begin{pmatrix} 1295 \\ 980 \\ 1015 \end{pmatrix}$ (1 P)
+
+      Benötigt werden 140 ME von $Z_1$ und 175 ME von $Z_2$ sowie 1 295 ME von $R_1$, 980 ME von $R_2$ und 1 015 ME von $R_3$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
+    punkte: 3
+    text: |
+      Kunststoff soll gespart werden. Durch neue Ventile sollen für 1 ME von $E_3$ insgesamt höchstens 21 ME Kunststoff benötigt werden, alle anderen Mengen bleiben gleich. Bestimmen Sie, wie viele ME Kunststoff 1 ME der neuen Ventile höchstens enthalten darf.
+    loesung: |
+      Mit $a$ ME Kunststoff je ME der Ventile werden für 1 ME von $E_3$ insgesamt $3\cdot5+a\cdot2$ ME Kunststoff benötigt. (1 P)
+
+      $15+2a\le21$ (1 P)
+
+      $a\le3$: Höchstens 3 ME Kunststoff dürfen in 1 ME der neuen Ventile stecken. (1 P)
