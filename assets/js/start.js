@@ -1,4 +1,4 @@
-/* Startseite (_includes/home.html): Thema suchen, dann eine von vier Antworten zur eigenen Lage.
+/* Startseite (_includes/home.html): Thema suchen oder über sein Gebiet wählen, dann eine von vier Antworten zur eigenen Lage.
    Vier Module, die ohne KI-Auswertung gehen: Video (sonst Skript), Warm-Up, Training, Test.
    Ein ganzes Thema klappt die Liste seiner Checks auf, ein einzelner Check führt
    direkt ins Modul. Die Wahl steht in der Adresse (?thema=<lernbereich>[:<nr>]&lage=…), damit „Zurück“ sie wiederfindet.
@@ -13,10 +13,11 @@ const symbol = i => `<i class="fa-solid ${i}" aria-hidden="true"></i>`;
 const EINSTIEG = { video: 'Kurzes Erklärvideo', skript: 'Erklärung im Skript' };
 const FRAGE = { verstehen: 'Was verstehst du noch nicht?', unsicher: 'Wobei bist du noch unsicher?', ueben: 'Was willst du üben?', pruefen: 'Was willst du prüfen?' };
 const seite = $('start'), feld = $('startFeld'), box = $('startTreffer'), listbox = $('startListe'), hinweis = $('startHinweis'), bereich = $('startLage');
-const breit = matchMedia('(min-width: 700px)');
 let liste = [], aktiv = -1, wahl = null, lage = null, offen = null;
 
 const ziel = (lb, check, m) => `/lernbereiche/${lb.gebiet}/${lb.slug}/${{ verstehen: check.start, unsicher: 'warmup', ueben: 'training', pruefen: 'test' }[m]}.html#check-${check.nr}`;
+
+const zeigeGanz = el => el?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
 /* ── Suchfeld ── */
 function klappe(auf) {
@@ -63,30 +64,30 @@ function merkeAdresse() {
 }
 function zeichne() {
   bereich.hidden = !wahl;
-  $('startBeispiele').hidden = Boolean(wahl);
+  $('startGebiete').hidden = Boolean(wahl);
   seite.classList.toggle('ist-gewaehlt', Boolean(wahl));
   merkeAdresse();
   if (!wahl) return;
   const { lb, check } = wahl;
-  const nurVideos = lb.checks.every(c => c.start === 'video');
+  const nurVideos = lb.checks.every(c => c.start === 'video'), nurSkript = lb.checks.every(c => c.start === 'skript');
+  /* Je Antwort: Schlüssel, Icon, Satz, Zusatz, auf dem Handy stattdessen nur der Modulname */
   const antworten = [
-    ['verstehen', 'fa-lightbulb', 'Ich verstehe es noch nicht', check ? EINSTIEG[check.start] : nurVideos ? 'Kurze Erklärvideos' : 'Kurz erklärt, Check für Check'],
-    ['unsicher', 'fa-fire', 'Ich bin noch unsicher', 'Warm-Up: Schritt für Schritt'],
-    ['ueben', 'fa-dumbbell', 'Ich will üben', 'Aufgaben mit Tipps und Lösungen'],
-    ['pruefen', 'fa-bullseye', 'Ich will mich prüfen', 'Test mit 10 Fragen']
+    ['verstehen', 'fa-lightbulb', 'Ich verstehe es noch nicht', check ? EINSTIEG[check.start] : nurVideos ? 'Kurze Erklärvideos' : 'Kurz erklärt, Check für Check',
+      (check ? check.start === 'video' : nurVideos) ? 'Video' : check || nurSkript ? 'Skript' : 'Video oder Skript'],
+    ['unsicher', 'fa-fire', 'Ich bin noch unsicher', 'Warm-Up: Schritt für Schritt', 'Warm-Up'],
+    ['ueben', 'fa-dumbbell', 'Ich will üben', 'Aufgaben mit Tipps und Lösungen', 'Training'],
+    ['pruefen', 'fa-bullseye', 'Ich will mich prüfen', 'Test mit 10 Fragen', 'Test']
   ];
-  const karte = ([k, i, titel, text]) => {
-    const innen = `${symbol(i)}<span><b>${titel}</b><small>${text}</small></span>`;
+  const karte = ([k, i, titel, text, modul]) => {
+    const innen = `${symbol(i)}<span><b>${titel}</b><small class="start-a__lang">${text}</small><small class="start-a__kurz">${modul}</small></span>`;
     const href = check && ziel(lb, check, k);
     const passt = !offen && k === lage ? ' ist-passend' : '';
     return href ? `<a class="start-a${passt}" href="${href}">${innen}${symbol('fa-arrow-right')}</a>`
       : `<button type="button" class="start-a${passt}" data-lage="${k}" aria-expanded="${offen === k}">${innen}${symbol(offen === k ? 'fa-chevron-up' : 'fa-chevron-down')}</button>`;
   };
   const checks = m => `<div class="start-checks"><h3>${FRAGE[m]}</h3><div>${lb.checks.map(c => `<a href="${ziel(lb, c, m)}"><b>${c.nr}</b>${esc(c.name)}</a>`).join('')}</div></div>`;
-  /* Checks schmal direkt unter ihrer Antwort, zweispaltig unter deren Zeile */
-  const nach = offen ? antworten.findIndex(a => a[0] === offen) : -1;
-  const stelle = nach < 0 ? -1 : breit.matches ? nach - nach % 2 + 1 : nach;
-  bereich.innerHTML = `<h2>Wo stehst du gerade?</h2><p class="start-lage__ort">${check ? `${esc(check.name)}, Check ${check.nr} in ${esc(lb.name)}` : esc(lb.name)}</p><div class="start-antworten">${antworten.map((a, i) => karte(a) + (i === stelle ? checks(offen) : '')).join('')}</div>`;
+  /* Checks immer unter allen vier Antworten, damit beim Wechsel nichts springt */
+  bereich.innerHTML = `<h2>Wo stehst du gerade?</h2><p class="start-lage__ort">${check ? `${esc(check.name)}, Check ${check.nr} in ${esc(lb.name)}` : esc(lb.name)}</p><div class="start-antworten">${antworten.map(karte).join('')}${offen ? checks(offen) : ''}</div>`;
 }
 function vonVorn() {
   wahl = lage = offen = null;
@@ -109,11 +110,20 @@ listbox.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') e.
 listbox.addEventListener('click', e => { const t = e.target.closest('.start-t'); if (t) waehle(liste[t.dataset.i]); });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#startSuche')) klappe(false); });
 $('startLeeren').addEventListener('click', vonVorn);
-$('startBeispiele').addEventListener('click', e => {
-  const chip = e.target.closest('[data-thema]');
-  if (!chip) return;
-  lage = null;
-  waehle({ lb: LERNBEREICHE.find(l => l.slug === chip.dataset.thema) });
+/* Gebiete: höchstens eines ist offen, seine Lernbereiche stehen unter allen vier Knöpfen */
+$('startGebiete').addEventListener('click', e => {
+  const thema = e.target.closest('[data-thema]'), knopf = e.target.closest('[data-gebiet]'), themen = $('startThemen');
+  if (thema) {
+    lage = null;
+    waehle({ lb: LERNBEREICHE.find(l => l.slug === thema.dataset.thema) });
+  } else if (knopf) {
+    const auf = knopf.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('.start-gebiet').forEach(k => k.setAttribute('aria-expanded', String(auf && k === knopf)));
+    themen.hidden = !auf;
+    if (!auf) return;
+    themen.innerHTML = `<div>${LERNBEREICHE.filter(l => l.gebiet === knopf.dataset.gebiet).map(l => `<button type="button" data-thema="${l.slug}">${esc(l.name)}</button>`).join('')}</div>`;
+    zeigeGanz(themen);
+  }
 });
 bereich.addEventListener('click', e => {
   const knopf = e.target.closest('[data-lage]');
@@ -123,9 +133,8 @@ bereich.addEventListener('click', e => {
   if (!offen) lage = null;
   zeichne();
   bereich.querySelector(`[data-lage="${knopf.dataset.lage}"]`).focus({ preventScroll: true });
-  bereich.querySelector('.start-checks')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  zeigeGanz(bereich.querySelector('.start-checks'));
 });
-breit.addEventListener('change', () => { if (offen) zeichne(); });
 
 /* ── Begrüßung ── */
 const angemeldet = !document.documentElement.classList.contains('gast');

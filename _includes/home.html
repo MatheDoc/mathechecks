@@ -1,5 +1,5 @@
 {% comment %}
-  Startseite: erst das Thema (Suchfeld), dann die Lage (vier Antworten). Suche: assets/js/start-suche.js,
+  Startseite: erst das Thema (Suchfeld oder Gebiet mit seinen Lernbereichen), dann die Lage (vier Antworten). Suche: assets/js/start-suche.js,
   Begrüßung für alle: Gäste ohne Namen, Angemeldete mit Namen, darunter ab zwei Tagen der Streak.
   Ablauf: assets/js/start.js, Gestaltung: assets/css/start.css.
   #startDaten: alle Lernbereiche mit ihren Checks; start = erstes Modul zum Verstehen (Video, sonst Skript).
@@ -25,20 +25,17 @@
             </div>
         </div>
 
-        <section class="start-beispiele" id="startBeispiele" aria-label="Beliebte Themen">
-            <button type="button" class="start-chip" data-thema="binomialverteilung">Binomialverteilung</button>
-            <button type="button" class="start-chip" data-thema="quadratische-funktionen">Quadratische Funktionen</button>
-            <button type="button" class="start-chip" data-thema="differentialrechnung-ganzrationaler-funktionen">Ableitungen</button>
-            <button type="button" class="start-chip" data-thema="zinseszinsrechnung">Zinseszins</button>
-            <a class="start-alle" href="{{ '/material.html' | relative_url }}">Alle Lernbereiche</a>
+        <section class="start-gebiete" id="startGebiete" aria-label="Lernbereiche nach Gebiet">
+            {% assign gebiete = site.data.gebiete | sort: "order" %}{% for g in gebiete %}<button type="button" class="start-gebiet" data-gebiet="{{ g.key }}" aria-expanded="false" aria-controls="startThemen">{{ g.name }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            {% endfor %}<div class="start-checks" id="startThemen" hidden></div>
         </section>
         <section class="start-lage" id="startLage" aria-live="polite" hidden></section>
     </div>
 
     {% include site-footer.html %}
 </div>
-{% assign gebiete = site.data.gebiete | sort: "order" %}{% assign erster = true %}
+{% assign erster = true %}
 <script id="startDaten" type="application/json">[{% for g in gebiete %}{% assign lbs = site.data.lernbereiche | where: "gebiet", g.key | sort: "didactic_order" %}{% for lb in lbs %}{% assign checks = site.data.checks | where: "Lernbereich", lb.slug | sort: "Nummer" %}{% if checks.size > 0 %}{% unless erster %},{% endunless %}{% assign erster = false %}
 {"gebiet":{{ g.key | jsonify }},"gebietName":{{ g.name | jsonify }},"icon":{{ g.fa_icon | jsonify }},"slug":{{ lb.slug | jsonify }},"name":{{ lb.name | jsonify }},"checks":[{% for c in checks %}{% assign einstieg = "skript" %}{% if c.video and c.video != "" %}{% assign einstieg = "video" %}{% endif %}{"id":{{ c.check_id | jsonify }},"nr":{{ c.Nummer }},"name":{{ c.Schlagwort | jsonify }},"kann":{{ c["Ich kann"] | jsonify }},"start":"{{ einstieg }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% endif %}{% endfor %}{% endfor %}]</script>
 <script src="{{ '/assets/js/start-suche.js?v=20261228-vier' | relative_url }}"></script>
-<script src="{{ '/assets/js/start.js?v=20261228-vier' | relative_url }}"></script>
+<script src="{{ '/assets/js/start.js?v=20261230-lage' | relative_url }}"></script>
