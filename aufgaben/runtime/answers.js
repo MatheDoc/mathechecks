@@ -53,14 +53,12 @@ function parseNumber(raw) {
     return Number.parseFloat(normalized);
 }
 
-// Nutzereingabe: Einheiten-/Wortanhang ("5 ME", "12 %", Sprach-Rauschen) tolerieren,
-// aber weitere Ziffern oder Rechenzeichen nach der Zahl ("3-4", "5.3.2") nicht als Zahl werten.
+// Nutzereingabe: nur eine Zahl, auch mit Prozentzeichen. Einheiten und Wörter ("5 ME", "ca. 5") zählen nicht.
 // Ein einzelner Bruch ("3/10", "0,27/0,41") zählt mit seinem Wert (parseBruch).
-const USER_NUMBER_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i;
-const USER_NUMBER_INVALID_SUFFIX = /[\d/*+\-^:]/;
+const USER_NUMBER_PATTERN = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(?:%|prozent)?$/i;
 const PROZENT_EINGABE = /\d[.,]?\s*(?:%|prozent)/i;
 
-const BRUCH_EINGABE = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\/(\d+(?:\.\d*)?|\.\d+)(.*)$/;
+const BRUCH_EINGABE = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\/(\d+(?:\.\d*)?|\.\d+)$/;
 // „1 1/2“ würde ohne Leerzeichen zu 11/2: nicht als Bruch werten („1 000/3“ bleibt eine Tausendergruppe)
 const GEMISCHTE_ZAHL = /\d\s+\d{1,2}\s*\//;
 
@@ -72,7 +70,7 @@ export function parseBruch(raw) {
     }
 
     const match = text.replace(/\s+/g, "").replaceAll(",", ".").match(BRUCH_EINGABE);
-    if (!match || USER_NUMBER_INVALID_SUFFIX.test(match[3]) || /%|prozent/i.test(match[3])) {
+    if (!match) {
         return null;
     }
 
@@ -89,24 +87,11 @@ function parseUserNumber(raw) {
     const normalized = String(raw ?? "")
         .trim()
         .replace(/[−–—]/g, "-")
-        .replaceAll(" ", "")
+        .replace(/\s+/g, "")
         .replaceAll(",", ".");
 
-    if (normalized.length === 0) {
-        return Number.NaN;
-    }
-
     const match = normalized.match(USER_NUMBER_PATTERN);
-    if (!match) {
-        return Number.NaN;
-    }
-
-    const suffix = normalized.slice(match[0].length);
-    if (USER_NUMBER_INVALID_SUFFIX.test(suffix)) {
-        return Number.NaN;
-    }
-
-    return Number.parseFloat(match[0]);
+    return match ? Number.parseFloat(match[1]) : Number.NaN;
 }
 
 function normalizeInfinityInput(raw) {

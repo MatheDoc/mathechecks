@@ -8,6 +8,11 @@ from aufgaben.generators.analysis.ganzrationale_oekonomische_funktionen.shared i
 )
 
 
+# Anteil des Höchstpreises an der Höhe des Diagramms. p teilt sich die Achse mit E, K und G, und es gilt
+# p(0) : E_max = 4 : Sättigungsmenge. Ablesbar ist der Höchstpreis deshalb nur bei kleinen Mengen.
+MIN_ANTEIL_HÖCHSTPREIS = 0.12
+
+
 def _g_value(x: float, a2: float, a1: float, k3: float, k2: float, k1: float, k0: float) -> float:
     return (a2 * (x ** 2) + a1 * x) - (k3 * (x ** 3) + k2 * (x ** 2) + k1 * x + k0)
 
@@ -39,6 +44,7 @@ def _bisection_root(func, left: float, right: float, iterations: int = 80) -> fl
 
 def _sample_template_scaled_parameters(
     rng: random.Random,
+    preis_ablesbar: bool = False,
 ) -> tuple[float, float, float, float, float, float, float, float, float]:
     # Musterfunktionen (vom Nutzer vorgegeben):
     # E(x)=-0.15x^2+2x, K(x)=0.02x^3-0.25x^2+x+3
@@ -51,7 +57,7 @@ def _sample_template_scaled_parameters(
 
     for _ in range(12000):
         # Potenzbewusste Skalierung analog E1K3.
-        x_scale = rng.uniform(1.0, 45.0)
+        x_scale = rng.uniform(0.6, 2.5) if preis_ablesbar else rng.uniform(1.0, 45.0)
         y_scale = rng.uniform(1.0, 55.0)
 
         wobble_a2 = rng.randint(80, 120) / 100.0
@@ -84,6 +90,9 @@ def _sample_template_scaled_parameters(
         x_erlös_max = -a1 / (2.0 * a2)
         e_max = a2 * (x_erlös_max ** 2) + a1 * x_erlös_max
         if e_max <= 0.0 or e_max > 920.0:
+            continue
+
+        if preis_ablesbar and a1 < MIN_ANTEIL_HÖCHSTPREIS * (e_max + k0):
             continue
 
         g2 = a2 - k2
@@ -169,7 +178,7 @@ def monopol_graph_task(rng: random.Random, used_params: set, satz: str, variante
             x_break_even_low,
             x_break_even_high,
             x_gain_max,
-        ) = _sample_template_scaled_parameters(rng)
+        ) = _sample_template_scaled_parameters(rng, preis_ablesbar=True)
 
         key = ("monopol", a2, a1, k3, k2, k1, k0)
         if key in used_params:

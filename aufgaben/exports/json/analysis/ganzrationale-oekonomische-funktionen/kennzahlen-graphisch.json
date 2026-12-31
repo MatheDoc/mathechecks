@@ -14,7 +14,7 @@
       "{1:NUMERICAL:=153,1354:10}",
       "{1:NUMERICAL:=318,0815:10}",
       "{1:NUMERICAL:=51,4159:10}",
-      "{1:NUMERICAL:=0,6068:0,2}",
+      "{1:NUMERICAL:=0,6068:0,061}",
       "{1:NUMERICAL:=345,2407:10}"
     ],
     "visual": {
@@ -63,26 +63,26 @@
       "Bestimme die Sättigungsmenge."
     ],
     "antworten": [
-      "{1:NUMERICAL:=34,2473:2,5}",
-      "{1:NUMERICAL:=20,2293:2,5}",
-      "{1:NUMERICAL:=51,4568:2,5}",
-      "{1:NUMERICAL:=61,9435:5}",
-      "{1:NUMERICAL:=6,7008:5}",
-      "{1:NUMERICAL:=132,9422:2,5}"
+      "{1:NUMERICAL:=3,6145:0,25}",
+      "{1:NUMERICAL:=2,1349:0,25}",
+      "{1:NUMERICAL:=5,4307:0,25}",
+      "{1:NUMERICAL:=61,9507:5}",
+      "{1:NUMERICAL:=63,4948:5}",
+      "{1:NUMERICAL:=14,0299:0,25}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -0.050404,
-          "a1": 6.700817,
-          "k3": 0.000643,
-          "k2": -0.066063,
-          "k1": 3.204738,
+          "a2": -4.525667,
+          "a1": 63.494775,
+          "k3": 0.54703,
+          "k2": -5.9317,
+          "k1": 30.367066,
           "k0": 71.808396,
-          "capacity": 132.94216728831046,
-          "xMax": 142.54432931746575,
+          "capacity": 14.02992641747614,
+          "xMax": 15.043281543736203,
           "showCapacityLine": false
         },
         "points": 280,
@@ -92,14 +92,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              142.54432931746575
+              15.043281543736203
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -95.36949037164709,
-              240.5217063372357
+              -95.36960810288407,
+              240.5232957089349
             ]
           }
         },
@@ -124,7 +124,7 @@
       "{1:NUMERICAL:=260,7409:10}",
       "{1:NUMERICAL:=186,0556:10}",
       "{1:NUMERICAL:=47,3589:5}",
-      "{1:NUMERICAL:=0,7678:0,1}",
+      "{1:NUMERICAL:=0,7678:0,077}",
       "{1:NUMERICAL:=259,5289:5}"
     ],
     "visual": {
@@ -173,26 +173,26 @@
       "Bestimme die Sättigungsmenge."
     ],
     "antworten": [
-      "{1:NUMERICAL:=21,3447:2}",
-      "{1:NUMERICAL:=37,656:2}",
-      "{1:NUMERICAL:=28,2463:2}",
-      "{1:NUMERICAL:=19,8919:5}",
-      "{1:NUMERICAL:=9,5931:5}",
-      "{1:NUMERICAL:=69,5946:2}"
+      "{1:NUMERICAL:=3,0966:0,2}",
+      "{1:NUMERICAL:=5,4631:0,2}",
+      "{1:NUMERICAL:=4,0981:0,2}",
+      "{1:NUMERICAL:=19,8829:5}",
+      "{1:NUMERICAL:=66,1143:5}",
+      "{1:NUMERICAL:=10,098:0,2}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -0.137842,
-          "a1": 9.593057,
-          "k3": 0.002883,
-          "k2": -0.18461,
-          "k1": 5.334457,
+          "a2": -6.547255,
+          "a1": 66.114291,
+          "k3": 0.943886,
+          "k2": -8.768646,
+          "k1": 36.764489,
           "k0": 72.73938,
-          "capacity": 69.59458655562166,
-          "xMax": 73.34745188331969,
+          "capacity": 10.098016802461489,
+          "xMax": 10.642549057225041,
           "showCapacityLine": false
         },
         "points": 280,
@@ -202,14 +202,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              73.34745188331969
+              10.642549057225041
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -91.91102711439024,
-              180.2587056442683
+              -91.91099482801657,
+              180.25826977822365
             ]
           }
         },
@@ -234,7 +234,7 @@
       "{1:NUMERICAL:=70,3804:5}",
       "{1:NUMERICAL:=133,4047:5}",
       "{1:NUMERICAL:=65,7823:10}",
-      "{1:NUMERICAL:=1,8604:0,4}",
+      "{1:NUMERICAL:=1,8604:0,186}",
       "{1:NUMERICAL:=414,8799:10}"
     ],
     "visual": {
@@ -283,26 +283,26 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=26,6345:2}",
-      "{1:NUMERICAL:=23,0849:2}",
-      "{1:NUMERICAL:=40,5122:2}",
-      "{1:NUMERICAL:=60,5892:10}",
-      "{1:NUMERICAL:=51,7994:2}",
-      "{1:NUMERICAL:=386,7477:10}"
+      "{1:NUMERICAL:=6,4987:0,5}",
+      "{1:NUMERICAL:=5,1132:0,5}",
+      "{1:NUMERICAL:=9,0124:0,5}",
+      "{1:NUMERICAL:=16,7726:5}",
+      "{1:NUMERICAL:=11,5385:0,5}",
+      "{1:NUMERICAL:=119,7385:5}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -0.144138,
-          "a1": 14.932521,
-          "k3": 0.002287,
-          "k2": -0.182739,
-          "k1": 6.79963,
-          "k0": 180.182513,
-          "capacity": 103.5987803355118,
-          "xMax": 107.7486118053138,
+          "a2": -0.89936,
+          "a1": 20.754565,
+          "k3": 0.055977,
+          "k2": -1.091329,
+          "k1": 10.574945,
+          "k0": 49.586394,
+          "capacity": 23.077038115993595,
+          "xMax": 24.142843833198256,
           "showCapacityLine": false
         },
         "points": 280,
@@ -312,14 +312,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              107.7486118053138
+              24.142843833198256
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -225.53693329868833,
-              417.68755999229256
+              -63.13238327171733,
+              129.31754964818398
             ]
           }
         },
@@ -330,7 +330,7 @@
     }
   },
   {
-    "einleitung": "Die Agrargenossenschaft Elbtal verkauft Speisekartoffeln an den Großhandel, der Preis ergibt sich am Markt. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 87 ME. Lies die Werte so genau wie möglich ab.",
+    "einleitung": "Die Agrargenossenschaft Elbtal verkauft Speisekartoffeln an den Großhandel, der Preis ergibt sich am Markt. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 323 ME. Lies die Werte so genau wie möglich ab.",
     "fragen": [
       "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
       "Bestimme die Gewinngrenze.",
@@ -340,24 +340,24 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=24,1035:4}",
-      "{1:NUMERICAL:=68,8845:2}",
-      "{1:NUMERICAL:=48,3155:2}",
-      "{1:NUMERICAL:=173,6649:20}",
-      "{1:NUMERICAL:=8,0291:2}",
-      "{1:NUMERICAL:=698,534:20}"
+      "{1:NUMERICAL:=94,1316:20}",
+      "{1:NUMERICAL:=268,7509:10}",
+      "{1:NUMERICAL:=189,5558:10}",
+      "{1:NUMERICAL:=87,1024:10}",
+      "{1:NUMERICAL:=1,0708:0,107}",
+      "{1:NUMERICAL:=345,8616:10}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "k3": 0.004404,
-          "k2": -0.318456,
-          "k1": 7.959911,
-          "k0": 76.364661,
-          "price": 8.029127,
-          "capacity": 87
+          "k3": 3.8e-05,
+          "k2": -0.010731,
+          "k1": 1.042846,
+          "k0": 44.954154,
+          "price": 1.070779,
+          "capacity": 323
         },
         "layout": {
           "title": "Erlös-, Kosten- und Gewinnfunktion",
@@ -365,14 +365,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              94.54948348900957
+              354.70748552271624
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -80.94654066,
-              754.4167729200001
+              -47.954154,
+              373.53054635999996
             ]
           }
         },
@@ -393,26 +393,26 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=3,6773:0,5}",
-      "{1:NUMERICAL:=9,5344:0,5}",
-      "{1:NUMERICAL:=6,5166:0,5}",
-      "{1:NUMERICAL:=88,5779:10}",
-      "{1:NUMERICAL:=9,7998:0,5}",
-      "{1:NUMERICAL:=313,5088:10}"
+      "{1:NUMERICAL:=4,9521:0,5}",
+      "{1:NUMERICAL:=11,4644:0,5}",
+      "{1:NUMERICAL:=7,8067:0,5}",
+      "{1:NUMERICAL:=114,5859:10}",
+      "{1:NUMERICAL:=9,9364:0,5}",
+      "{1:NUMERICAL:=347,0771:10}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -3.264519,
-          "a1": 63.982985,
-          "k3": 0.560174,
-          "k2": -6.179748,
-          "k1": 30.612549,
-          "k0": 97.662797,
-          "capacity": 19.59951374153436,
-          "xMax": 20.600115678051313,
+          "a2": -3.515356,
+          "a1": 69.859849,
+          "k3": 0.413152,
+          "k2": -6.137922,
+          "k1": 35.26905,
+          "k0": 118.717465,
+          "capacity": 19.872766513547987,
+          "xMax": 20.84916350116479,
           "showCapacityLine": false
         },
         "points": 280,
@@ -422,14 +422,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              20.600115678051313
+              20.84916350116479
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -130.55652863463774,
-              338.5895563076094
+              -155.98103155697436,
+              374.843286319154
             ]
           }
         },
@@ -440,7 +440,7 @@
     }
   },
   {
-    "einleitung": "Die Velotec GmbH ist einer von vielen Herstellern von Fahrradanhängern. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 430 ME. Lies die Werte so genau wie möglich ab.",
+    "einleitung": "Die Velotec GmbH ist einer von vielen Herstellern von Fahrradanhängern. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 149 ME. Lies die Werte so genau wie möglich ab.",
     "fragen": [
       "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
       "Bestimme die Gewinnschwelle.",
@@ -450,24 +450,24 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=118,1515:20}",
-      "{1:NUMERICAL:=105,3125:10}",
-      "{1:NUMERICAL:=240,6669:10}",
-      "{1:NUMERICAL:=140,3802:20}",
-      "{1:NUMERICAL:=1,5596:0,4}",
-      "{1:NUMERICAL:=670,6314:20}"
+      "{1:NUMERICAL:=41,6732:5}",
+      "{1:NUMERICAL:=27,4706:2,5}",
+      "{1:NUMERICAL:=84,9306:2,5}",
+      "{1:NUMERICAL:=108,8699:10}",
+      "{1:NUMERICAL:=2,6918:0,269}",
+      "{1:NUMERICAL:=401,0757:10}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "k3": 3.3e-05,
-          "k2": -0.011697,
-          "k1": 1.455634,
-          "k0": 102.134187,
-          "price": 1.559608,
-          "capacity": 430
+          "k3": 0.000456,
+          "k2": -0.057009,
+          "k1": 2.50773,
+          "k0": 38.623929,
+          "price": 2.691783,
+          "capacity": 149
         },
         "layout": {
           "title": "Erlös-, Kosten- und Gewinnfunktion",
@@ -475,14 +475,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              446.27529851164553
+              166.10492178415282
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -108.26223822,
-              724.2819552
+              -41.623929,
+              433.16172036
             ]
           }
         },
@@ -503,26 +503,26 @@
       "Bestimme die Sättigungsmenge."
     ],
     "antworten": [
-      "{1:NUMERICAL:=13,9917:1}",
-      "{1:NUMERICAL:=10,4395:1}",
-      "{1:NUMERICAL:=18,2213:1}",
-      "{1:NUMERICAL:=57,92:10}",
-      "{1:NUMERICAL:=34,4364:10}",
-      "{1:NUMERICAL:=41,8713:1}"
+      "{1:NUMERICAL:=4,6877:0,25}",
+      "{1:NUMERICAL:=3,4676:0,25}",
+      "{1:NUMERICAL:=6,5891:0,25}",
+      "{1:NUMERICAL:=39,9449:5}",
+      "{1:NUMERICAL:=45,6215:4,562}",
+      "{1:NUMERICAL:=14,8745:0,25}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -0.822434,
-          "a1": 34.436414,
-          "k3": 0.027312,
-          "k2": -1.146424,
-          "k1": 19.039364,
-          "k0": 164.973084,
-          "capacity": 41.87134043582829,
-          "xMax": 44.40622053012224,
+          "a2": -3.06709,
+          "a1": 45.621471,
+          "k3": 0.399837,
+          "k2": -5.622998,
+          "k1": 27.225717,
+          "k0": 77.85156,
+          "capacity": 14.874513300881292,
+          "xMax": 15.903834452679321,
           "showCapacityLine": false
         },
         "points": 280,
@@ -532,14 +532,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              44.40622053012224
+              15.903834452679321
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -207.00890699966249,
-              389.3126797754433
+              -97.6516283439054,
+              183.22123784272293
             ]
           }
         },
@@ -550,7 +550,7 @@
     }
   },
   {
-    "einleitung": "Die Spielwaren GmbH Holzwurm verkauft Holzbausteine zum marktüblichen Preis. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 110 ME. Lies die Werte so genau wie möglich ab.",
+    "einleitung": "Die Spielwaren GmbH Holzwurm verkauft Holzbausteine zum marktüblichen Preis. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 509 ME. Lies die Werte so genau wie möglich ab.",
     "fragen": [
       "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
       "Bestimme die Gewinngrenze.",
@@ -560,24 +560,24 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=30,4716:4}",
-      "{1:NUMERICAL:=90,9096:2}",
-      "{1:NUMERICAL:=62,6615:2}",
-      "{1:NUMERICAL:=61,9504:5}",
-      "{1:NUMERICAL:=2,0092:0,5}",
-      "{1:NUMERICAL:=221,0109:5}"
+      "{1:NUMERICAL:=138,4928:20}",
+      "{1:NUMERICAL:=399,0895:10}",
+      "{1:NUMERICAL:=279,1042:10}",
+      "{1:NUMERICAL:=179,4069:20}",
+      "{1:NUMERICAL:=1,3737:0,137}",
+      "{1:NUMERICAL:=699,2001:20}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "k3": 0.000622,
-          "k2": -0.05686,
-          "k1": 1.808271,
-          "k0": 20.862509,
-          "price": 2.00919,
-          "capacity": 110
+          "k3": 2.3e-05,
+          "k2": -0.009556,
+          "k1": 1.332872,
+          "k0": 76.319889,
+          "price": 1.373674,
+          "capacity": 509
         },
         "layout": {
           "title": "Erlös-, Kosten- und Gewinnfunktion",
@@ -585,14 +585,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              115.94646553574842
+              542.9694549815396
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -23.862509,
-              238.691772
+              -80.89908234,
+              755.13607128
             ]
           }
         },
@@ -613,26 +613,26 @@
       "Bestimme die Sättigungsmenge."
     ],
     "antworten": [
-      "{1:NUMERICAL:=31,3101:2}",
-      "{1:NUMERICAL:=75,2867:2}",
-      "{1:NUMERICAL:=50,0088:2}",
-      "{1:NUMERICAL:=140,4561:10}",
-      "{1:NUMERICAL:=10,9432:10}",
-      "{1:NUMERICAL:=123,1168:2}"
+      "{1:NUMERICAL:=4,4114:0,5}",
+      "{1:NUMERICAL:=11,432:0,5}",
+      "{1:NUMERICAL:=7,9144:0,5}",
+      "{1:NUMERICAL:=92,2672:10}",
+      "{1:NUMERICAL:=67,0847:6,708}",
+      "{1:NUMERICAL:=22,3199:0,5}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -0.088885,
-          "a1": 10.943238,
-          "k3": 0.001609,
-          "k2": -0.151134,
-          "k1": 5.097491,
-          "k0": 106.328783,
-          "capacity": 123.11681386060638,
-          "xMax": 127.98439749253554,
+          "a2": -3.005598,
+          "a1": 67.084654,
+          "k3": 0.317338,
+          "k2": -4.199741,
+          "k1": 26.354686,
+          "k0": 147.567313,
+          "capacity": 22.319902395463398,
+          "xMax": 23.772461473556763,
           "showCapacityLine": false
         },
         "points": 280,
@@ -642,14 +642,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              127.98439749253554
+              23.772461473556763
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -141.7810175575663,
-              363.7700808871448
+              -189.31915663026868,
+              404.27719096862705
             ]
           }
         },
@@ -660,7 +660,7 @@
     }
   },
   {
-    "einleitung": "Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 608 ME. Lies die Werte so genau wie möglich ab.",
+    "einleitung": "Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 434 ME. Lies die Werte so genau wie möglich ab.",
     "fragen": [
       "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
       "Bestimme die Gewinnschwelle.",
@@ -670,24 +670,24 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=173,1333:20}",
-      "{1:NUMERICAL:=172,7955:10}",
-      "{1:NUMERICAL:=357,8737:10}",
-      "{1:NUMERICAL:=63,223:10}",
-      "{1:NUMERICAL:=0,6542:0,2}",
-      "{1:NUMERICAL:=397,7743:10}"
+      "{1:NUMERICAL:=129,1:20}",
+      "{1:NUMERICAL:=125,3669:10}",
+      "{1:NUMERICAL:=253,0514:10}",
+      "{1:NUMERICAL:=39,8078:5}",
+      "{1:NUMERICAL:=0,6031:0,06}",
+      "{1:NUMERICAL:=261,7254:5}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "k3": 5e-06,
-          "k2": -0.002597,
-          "k1": 0.591926,
-          "k0": 62.51164,
-          "price": 0.654234,
-          "capacity": 608
+          "k3": 1e-05,
+          "k2": -0.003873,
+          "k1": 0.64214,
+          "k0": 36.267568,
+          "price": 0.603054,
+          "capacity": 434
         },
         "layout": {
           "title": "Erlös-, Kosten- und Gewinnfunktion",
@@ -695,14 +695,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              622.7867127632402
+              444.8025972390717
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -66.2623384,
-              429.59621376
+              -39.3655429918411,
+              282.66347088
             ]
           }
         },
@@ -723,26 +723,26 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=18,2177:1}",
-      "{1:NUMERICAL:=13,8526:1}",
-      "{1:NUMERICAL:=25,9125:1}",
-      "{1:NUMERICAL:=68,9292:10}",
-      "{1:NUMERICAL:=29,8697:1}",
-      "{1:NUMERICAL:=329,1386:10}"
+      "{1:NUMERICAL:=5,135:0,25}",
+      "{1:NUMERICAL:=3,3358:0,25}",
+      "{1:NUMERICAL:=7,0166:0,25}",
+      "{1:NUMERICAL:=46,6391:5}",
+      "{1:NUMERICAL:=7,6606:0,25}",
+      "{1:NUMERICAL:=169:5}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -0.368908,
-          "a1": 22.038318,
-          "k3": 0.009527,
-          "k2": -0.520681,
-          "k1": 10.713071,
-          "k0": 160.683747,
-          "capacity": 59.73933338393312,
-          "xMax": 63.645321670461946,
+          "a2": -2.879797,
+          "a1": 44.121907,
+          "k3": 0.286389,
+          "k2": -4.41181,
+          "k1": 23.321579,
+          "k0": 75.801672,
+          "capacity": 15.321186528078195,
+          "xMax": 15.99461640271084,
           "showCapacityLine": false
         },
         "points": 280,
@@ -752,14 +752,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              63.645321670461946
+              15.99461640271084
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -199.8695352844627,
-              355.46969508024625
+              -95.38580510243038,
+              182.51999112281015
             ]
           }
         },
@@ -770,7 +770,7 @@
     }
   },
   {
-    "einleitung": "Die Textilfirma Nordfaden produziert Baumwoll-T-Shirts, wie sie auch viele andere Hersteller anbieten. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 230 ME. Lies die Werte so genau wie möglich ab.",
+    "einleitung": "Die Textilfirma Nordfaden produziert Baumwoll-T-Shirts, wie sie auch viele andere Hersteller anbieten. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 142 ME. Lies die Werte so genau wie möglich ab.",
     "fragen": [
       "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
       "Bestimme die Gewinngrenze.",
@@ -780,24 +780,24 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=70,2282:10}",
-      "{1:NUMERICAL:=183,889:5}",
-      "{1:NUMERICAL:=138,7237:5}",
-      "{1:NUMERICAL:=56,755:10}",
-      "{1:NUMERICAL:=2,3213:0,4}",
-      "{1:NUMERICAL:=533,9006:10}"
+      "{1:NUMERICAL:=48,019:5}",
+      "{1:NUMERICAL:=118,3206:2,5}",
+      "{1:NUMERICAL:=90,2841:2,5}",
+      "{1:NUMERICAL:=36,2679:10}",
+      "{1:NUMERICAL:=2,2243:0,222}",
+      "{1:NUMERICAL:=315,8549:10}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "k3": 0.000111,
-          "k2": -0.023386,
-          "k1": 2.401352,
-          "k0": 85.857651,
-          "price": 2.321307,
-          "capacity": 230
+          "k3": 0.000298,
+          "k2": -0.042929,
+          "k1": 2.68875,
+          "k0": 52.420273,
+          "price": 2.22433,
+          "capacity": 142
         },
         "layout": {
           "title": "Erlös-, Kosten- und Gewinnfunktion",
@@ -805,14 +805,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              240.72948943804528
+              147.0439085469843
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -91.08161760102465,
-              576.6126588000001
+              -56.94969649724184,
+              341.12324880000006
             ]
           }
         },
@@ -833,26 +833,26 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=13,7297:1}",
-      "{1:NUMERICAL:=32,7822:1}",
-      "{1:NUMERICAL:=21,4377:1}",
-      "{1:NUMERICAL:=66,3209:5}",
-      "{1:NUMERICAL:=25,5174:1}",
-      "{1:NUMERICAL:=138,2895:5}"
+      "{1:NUMERICAL:=4,4043:0,5}",
+      "{1:NUMERICAL:=11,6659:0,5}",
+      "{1:NUMERICAL:=7,7079:0,5}",
+      "{1:NUMERICAL:=66,0354:5}",
+      "{1:NUMERICAL:=10,0073:0,5}",
+      "{1:NUMERICAL:=172,8175:5}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -0.212381,
-          "a1": 10.838829,
-          "k3": 0.008789,
-          "k2": -0.362012,
-          "k1": 5.136663,
-          "k0": 38.095823,
-          "capacity": 51.03483362447677,
-          "xMax": 53.445599241235634,
+          "a2": -1.725643,
+          "a1": 34.538168,
+          "k3": 0.179522,
+          "k2": -2.372018,
+          "k1": 12.505199,
+          "k0": 59.984581,
+          "capacity": 20.014665837603722,
+          "xMax": 21.353011826556052,
           "showCapacityLine": false
         },
         "points": 280,
@@ -862,14 +862,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              53.445599241235634
+              21.353011826556052
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -52.20664553398308,
-              149.35261536877155
+              -78.60874530326036,
+              186.6428706140149
             ]
           }
         },
@@ -880,7 +880,7 @@
     }
   },
   {
-    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 451 ME. Lies die Werte so genau wie möglich ab.",
+    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 69 ME. Lies die Werte so genau wie möglich ab.",
     "fragen": [
       "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
       "Bestimme die Gewinnschwelle.",
@@ -890,24 +890,24 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=118,1944:20}",
-      "{1:NUMERICAL:=103,6801:10}",
-      "{1:NUMERICAL:=252,4113:10}",
-      "{1:NUMERICAL:=134,8067:20}",
-      "{1:NUMERICAL:=1,3167:0,4}",
-      "{1:NUMERICAL:=593,8146:20}"
+      "{1:NUMERICAL:=21,9565:4}",
+      "{1:NUMERICAL:=26,267:2}",
+      "{1:NUMERICAL:=42,7899:2}",
+      "{1:NUMERICAL:=50,3591:10}",
+      "{1:NUMERICAL:=6,7969:0,68}",
+      "{1:NUMERICAL:=468,9846:10}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "k3": 2.4e-05,
-          "k2": -0.00851,
-          "k1": 1.025477,
-          "k0": 94.92045,
-          "price": 1.316662,
-          "capacity": 451
+          "k3": 0.004012,
+          "k2": -0.264269,
+          "k1": 7.375336,
+          "k0": 94.429611,
+          "price": 6.796878,
+          "capacity": 69
         },
         "layout": {
           "title": "Erlös-, Kosten- und Gewinnfunktion",
@@ -915,14 +915,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              461.7544616533277
+              73.15295804443616
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -100.615677,
-              641.31972696
+              -100.43575652677714,
+              506.50334856000006
             ]
           }
         },
@@ -943,26 +943,26 @@
       "Bestimme die Sättigungsmenge."
     ],
     "antworten": [
-      "{1:NUMERICAL:=27,6696:2}",
-      "{1:NUMERICAL:=21,2784:2}",
-      "{1:NUMERICAL:=35,9508:2}",
-      "{1:NUMERICAL:=9,4219:2}",
-      "{1:NUMERICAL:=2,9266:2}",
-      "{1:NUMERICAL:=76,9964:2}"
+      "{1:NUMERICAL:=3,4115:0,25}",
+      "{1:NUMERICAL:=2,4265:0,25}",
+      "{1:NUMERICAL:=5,659:0,25}",
+      "{1:NUMERICAL:=100,1195:10}",
+      "{1:NUMERICAL:=94,1651:9,417}",
+      "{1:NUMERICAL:=14,1854:0,25}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -0.038009,
-          "a1": 2.926558,
-          "k3": 0.000566,
-          "k2": -0.046983,
-          "k1": 1.377204,
-          "k0": 31.578019,
-          "capacity": 76.99644820963456,
-          "xMax": 80.5937234196187,
+          "a2": -6.638162,
+          "a1": 94.165066,
+          "k3": 0.838724,
+          "k2": -8.58383,
+          "k1": 35.608638,
+          "k0": 141.561843,
+          "capacity": 14.18541246808981,
+          "xMax": 14.869683804814501,
           "showCapacityLine": false
         },
         "points": 280,
@@ -972,14 +972,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              80.5937234196187
+              14.869683804814501
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -38.61095194958983,
-              60.84033429946275
+              -179.602196465898,
+              360.65798134962296
             ]
           }
         },
@@ -990,7 +990,7 @@
     }
   },
   {
-    "einleitung": "Die Rösterei Bohnenwerk verkauft Espressobohnen auf einem Markt mit vielen Anbietern. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 174 ME. Lies die Werte so genau wie möglich ab.",
+    "einleitung": "Die Rösterei Bohnenwerk verkauft Espressobohnen auf einem Markt mit vielen Anbietern. Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE). Die Kapazitätsgrenze beträgt 69 ME. Lies die Werte so genau wie möglich ab.",
     "fragen": [
       "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
       "Bestimme die Gewinngrenze.",
@@ -1000,24 +1000,24 @@
       "Bestimme den maximalen Erlös."
     ],
     "antworten": [
-      "{1:NUMERICAL:=46,5039:10}",
-      "{1:NUMERICAL:=136,9877:5}",
-      "{1:NUMERICAL:=98,1924:5}",
-      "{1:NUMERICAL:=25,0927:2,5}",
-      "{1:NUMERICAL:=0,737:0,1}",
-      "{1:NUMERICAL:=128,2368:2,5}"
+      "{1:NUMERICAL:=20,9756:4}",
+      "{1:NUMERICAL:=55,961:2}",
+      "{1:NUMERICAL:=41,4086:2}",
+      "{1:NUMERICAL:=53,0885:10}",
+      "{1:NUMERICAL:=6,0143:0,601}",
+      "{1:NUMERICAL:=414,9892:10}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "k3": 8.6e-05,
-          "k2": -0.011998,
-          "k1": 0.605648,
-          "k0": 22.065907,
-          "price": 0.736993,
-          "capacity": 174
+          "k3": 0.003305,
+          "k2": -0.207973,
+          "k1": 6.237089,
+          "k0": 59.630985,
+          "price": 6.014336,
+          "capacity": 69
         },
         "layout": {
           "title": "Erlös-, Kosten- und Gewinnfunktion",
@@ -1025,14 +1025,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              192.27072873533982
+              74.93405300816862
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -25.065907,
-              138.49572456
+              -63.271655668868,
+              448.18831872000004
             ]
           }
         },
@@ -1053,26 +1053,26 @@
       "Bestimme die Sättigungsmenge."
     ],
     "antworten": [
-      "{1:NUMERICAL:=5,0411:0,25}",
-      "{1:NUMERICAL:=8,7435:0,25}",
-      "{1:NUMERICAL:=6,4891:0,25}",
-      "{1:NUMERICAL:=13,2143:2}",
-      "{1:NUMERICAL:=22,8552:2}",
-      "{1:NUMERICAL:=14,384:0,25}"
+      "{1:NUMERICAL:=3,2188:0,2}",
+      "{1:NUMERICAL:=6,8398:0,2}",
+      "{1:NUMERICAL:=4,8293:0,2}",
+      "{1:NUMERICAL:=84,5684:10}",
+      "{1:NUMERICAL:=123,4203:10}",
+      "{1:NUMERICAL:=12,7863:0,2}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "economic-curves",
         "params": {
-          "a2": -1.58894,
-          "a1": 22.855246,
-          "k3": 0.153221,
-          "k2": -2.317204,
-          "k1": 12.951306,
-          "k0": 39.852421,
-          "capacity": 14.383957858698253,
-          "xMax": 14.96005401602735,
+          "a2": -9.652578,
+          "a1": 123.420296,
+          "k3": 1.647095,
+          "k2": -15.904815,
+          "k1": 68.566831,
+          "k0": 140.639349,
+          "capacity": 12.786252128705927,
+          "xMax": 13.642815020917196,
           "showCapacityLine": false
         },
         "points": 280,
@@ -1082,14 +1082,14 @@
             "title": "Menge x",
             "range": [
               0.0,
-              14.96005401602735
+              13.642815020917196
             ]
           },
           "yaxis": {
             "title": "Wert",
             "range": [
-              -49.61559258628364,
-              88.76220173482909
+              -183.45215736911032,
+              426.0824160629891
             ]
           }
         },

@@ -158,17 +158,17 @@ Vervollständige die Tabelle.
 
 <div data-ab-training="6" data-raum="1,1,1,1,2,1" data-titel="Aufgabe 3">
 <div class="ab-training-loesung" data-aufgabe="6" markdown="1">
-a) Der Hochpunkt von $G$ liegt etwa bei $(48\mid 175)$. Die gewinnmaximale Menge beträgt etwa 48 ME.
+a) Der Hochpunkt von $G$ liegt etwa bei $(190\mid 87)$. Die gewinnmaximale Menge beträgt etwa 190 ME.
 
-b) Die zweite positive Nullstelle von $G$ ist etwa $69$. Die Gewinngrenze liegt bei etwa 69 ME.
+b) Die zweite positive Nullstelle von $G$ ist etwa $269$. Die Gewinngrenze liegt bei etwa 269 ME.
 
-c) An der Kapazitätsgrenze von 87 ME liest man an $E$ etwa $700$ ab. Der maximale Erlös beträgt etwa 700 GE.
+c) An der Kapazitätsgrenze von 323 ME liest man an $E$ etwa $345$ ab. Der maximale Erlös beträgt etwa 345 GE.
 
-d) Der Wendepunkt von $K$ liegt bei $x\approx 24$. Der Übergang liegt bei etwa 24 ME.
+d) Der Wendepunkt von $K$ liegt bei $x\approx 94$. Der Übergang liegt bei etwa 94 ME.
 
-e) Der Marktpreis ist die Steigung von $E$: $p\approx\frac{700}{87}\approx 8$ GE/ME.
+e) Der Marktpreis ist die Steigung von $E$: $p\approx\frac{345}{323}\approx 1{,}07$ GE/ME.
 
-f) Aus dem Hochpunkt in a) folgt: Der maximale Gewinn beträgt etwa 175 GE.
+f) Aus dem Hochpunkt in a) folgt: Der maximale Gewinn beträgt etwa 87 GE.
 </div>
 </div>
 </section>
@@ -178,17 +178,17 @@ f) Aus dem Hochpunkt in a) folgt: Der maximale Gewinn beträgt etwa 175 GE.
 
 <div data-ab-training="19" data-raum="1,1,1,1,1,1" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="19" markdown="1">
-a) Die zweite positive Nullstelle von $G$ ist etwa $8{,}7$. Die Gewinngrenze liegt bei etwa 8,7 ME.
+a) Die zweite positive Nullstelle von $G$ ist etwa $6{,}8$. Die Gewinngrenze liegt bei etwa 6,8 ME.
 
-b) Der Hochpunkt von $G$ liegt etwa bei $(6{,}5\mid 13)$. Der maximale Gewinn beträgt etwa 13 GE.
+b) Der Hochpunkt von $G$ liegt etwa bei $(4{,}8\mid 85)$. Der maximale Gewinn beträgt etwa 85 GE.
 
-c) Aus dem Hochpunkt in b) folgt: Die gewinnmaximale Menge beträgt etwa 6,5 ME.
+c) Aus dem Hochpunkt in b) folgt: Die gewinnmaximale Menge beträgt etwa 4,8 ME.
 
-d) Der Graph von $p$ schneidet die $x$-Achse bei etwa $14{,}4$. Die Sättigungsmenge beträgt etwa 14,4 ME.
+d) Der Graph von $p$ schneidet die $x$-Achse bei etwa $12{,}8$. Die Sättigungsmenge beträgt etwa 12,8 ME.
 
-e) Der Graph von $p$ schneidet die $y$-Achse bei etwa $23$. Der Höchstpreis beträgt etwa 23 GE/ME.
+e) Der Graph von $p$ schneidet die $y$-Achse bei etwa $123$. Der Höchstpreis beträgt etwa 123 GE/ME.
 
-f) Der Wendepunkt von $K$ liegt bei $x\approx 5$. Der Übergang liegt bei etwa 5 ME.
+f) Der Wendepunkt von $K$ liegt bei $x\approx 3{,}2$. Der Übergang liegt bei etwa 3,2 ME.
 </div>
 </div>
 </section>

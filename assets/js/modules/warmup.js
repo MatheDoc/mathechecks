@@ -9,7 +9,7 @@
 import { buildGraphFigure } from "../visuals/graph.js?v=20261228-achsen";
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20261228-achsen";
-import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20270102-omega";
+import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20270102-zahl";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261228-achsen";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
@@ -19,8 +19,8 @@ import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, record
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { zahlDe } from "../utils/zahlformat.js";
-import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20270102-omega";
-import { parseBruch } from "../../../../aufgaben/runtime/answers.js?v=20261231-haken";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20270102-zahl";
+import { parseBruch } from "../../../../aufgaben/runtime/answers.js?v=20270102-zahl";
 
 
 const PHASES = [

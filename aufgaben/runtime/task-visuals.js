@@ -2,7 +2,7 @@ import { baumBlaetter, baumTiefe, buildAbBaum, buildBaum } from "../../assets/js
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js?v=20261228-achsen";
 import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261228-achsen";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20270102-omega";
+import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20270102-zahl";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 function toNumber(value, fallback) {

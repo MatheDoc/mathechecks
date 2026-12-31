@@ -171,6 +171,10 @@ def _answers_for_p_linear(a2: float, a1: float) -> str:
     )
 
 
+# Preise sind im Diagramm klein gegenüber Erlös und Kosten: Toleranz höchstens 10 % des Werts.
+PREIS_TOL_ANTEIL = 0.1
+
+
 def _num_tol(value: float, tolerance: float = 0.1, decimals: int = 4) -> str:
     rounded_value = round(value, decimals)
     value_text = _format_number(rounded_value)
@@ -341,7 +345,7 @@ def _kennzahlen_items(
     e_max = price * capacity
 
     items = {
-        "preis": ("Bestimme den Marktpreis.", _num_tol(price, tolerance=0.2*y_tol/x_tol)),
+        "preis": ("Bestimme den Marktpreis.", _num_tol(price, tolerance=min(0.2*y_tol/x_tol, PREIS_TOL_ANTEIL*price))),
         "x_gs": ("Bestimme die Gewinnschwelle.", _num_tol(x_break_even_low, tolerance=x_tol)),
         "k_f": ("Bestimme die Fixkosten.", _num_tol(k0, tolerance=y_tol)),
         "g_max": ("Bestimme den maximalen Gewinn.", _num_tol(g_max, tolerance=y_tol)),
@@ -407,7 +411,7 @@ def _e2k3_kennzahlen_items(
             _num_tol(x_wende, tolerance=x_tol),
         ),
         "x_gmax": ("Bestimme die gewinnmaximale Menge.", _num_tol(x_gain_max, tolerance=x_tol)),
-        "p_h": ("Bestimme den Höchstpreis.", _num_tol(p_höchst, tolerance=y_tol)),
+        "p_h": ("Bestimme den Höchstpreis.", _num_tol(p_höchst, tolerance=min(y_tol, PREIS_TOL_ANTEIL*p_höchst))),
         "k_f": ("Bestimme die Fixkosten.", _num_tol(k0, tolerance=y_tol)),
     }
     return items
