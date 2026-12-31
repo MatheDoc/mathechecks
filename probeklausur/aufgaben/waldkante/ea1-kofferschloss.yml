@@ -1,0 +1,46 @@
+id: waldkante-ea1-kofferschloss
+kurz: Kofferschloss
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Ein Kofferschloss hat zwei Rädchen mit den Ziffern 1, 2 und 3. Beide Rädchen werden zufällig verdreht, alle neun Einstellungen sind gleich wahrscheinlich. Das Ergebnis $31$ bedeutet: Das linke Rädchen zeigt 3, das rechte 1. Betrachtet werden die Ereignisse
+
+  $A$: Mindestens ein Rädchen zeigt die Ziffer 3.
+
+  $B$: Die Summe der beiden Ziffern ist gerade.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Geben Sie $A$ und $B$ in aufzählender Mengenschreibweise an.
+    loesung: |
+      $A=\lbrace 13,23,31,32,33\rbrace$ (1 P)
+
+      $B=\lbrace 11,13,22,31,33\rbrace$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Beschreiben Sie das Ereignis $\overline{A}\cap\overline{B}$ in Worten und geben Sie alle zugehörigen Ergebnisse an.
+    loesung: |
+      Kein Rädchen zeigt die Ziffer 3, und die Summe der Ziffern ist ungerade. (1 P)
+
+      $\overline{A}\cap\overline{B}=\lbrace 12,21\rbrace$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 2
+    text: |
+      Berechnen Sie $P(A\cup B)$.
+    loesung: |
+      $A\cup B=\lbrace 11,13,22,23,31,32,33\rbrace$ (1 P)
+
+      $P(A\cup B)=\frac79$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 3
+    text: |
+      Für ein weiteres Ereignis $C$ gilt: $A\cap C=\lbrace 33\rbrace$, $B\cap C=\lbrace 33\rbrace$ und $A\cup B\cup C=\Omega$. Bestimmen Sie $C$.
+    loesung: |
+      $12$ und $21$ gehören weder zu $A$ noch zu $B$. Wegen $A\cup B\cup C=\Omega$ liegen sie in $C$. (1 P)
+
+      Aus $A$ und aus $B$ gehört jeweils nur $33$ zu $C$. (1 P)
+
+      $C=\lbrace 12,21,33\rbrace$ (1 P)

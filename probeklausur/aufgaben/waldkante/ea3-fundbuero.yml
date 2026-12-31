@@ -1,0 +1,47 @@
+id: waldkante-ea3-fundbuero
+kurz: Fundbüro
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  In einem Fundbüro der Bahn liegen 80 Fundstücke. 50 davon wurden in Zügen gefunden, die übrigen in Bahnhöfen. Von den Fundstücken aus Zügen werden 24 abgeholt, von denen aus Bahnhöfen 12. Eines der 80 Fundstücke wird zufällig ausgewählt.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
+
+      1. Das Fundstück wurde in einem Zug gefunden.
+      2. Das Fundstück wird nicht abgeholt.
+    loesung: |
+      Zu 1: $\frac{50}{80}=0{,}625$ (1 P)
+
+      Zu 2: Nicht abgeholt werden $80-24-12=44$ Fundstücke. (1 P)
+
+      $\frac{44}{80}=0{,}55$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 2
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass das Fundstück in einem Zug gefunden wurde oder abgeholt wird.
+    loesung: |
+      Dazu gehören alle 50 Fundstücke aus Zügen und die 12 abgeholten aus Bahnhöfen. (1 P)
+
+      $\frac{62}{80}=0{,}775$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 2
+    text: |
+      Die Wahrscheinlichkeit eines Ereignisses wird mit $\frac{26+12}{80}$ berechnet. Beschreiben Sie dieses Ereignis in Worten.
+    loesung: |
+      Das Fundstück wurde in einem Zug gefunden und wird nicht abgeholt (26 Fundstücke) (1 P)
+
+      oder es wurde in einem Bahnhof gefunden und wird abgeholt (12 Fundstücke). (1 P)
+
+      Auch richtig: Das Fundstück wurde entweder in einem Zug gefunden oder es wird abgeholt, aber nicht beides.
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 2
+    text: |
+      Es kommen weitere Fundstücke dazu, alle aus Bahnhöfen. Danach stammt ein zufällig ausgewähltes Fundstück mit der Wahrscheinlichkeit 0,5 aus einem Zug. Bestimmen Sie, wie viele Fundstücke dazugekommen sind.
+    loesung: |
+      Die 50 Fundstücke aus Zügen sind jetzt die Hälfte, insgesamt sind es also 100. (1 P)
+
+      Es sind 20 Fundstücke dazugekommen. (1 P)

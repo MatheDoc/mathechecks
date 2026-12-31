@@ -1,0 +1,44 @@
+id: waldkante-ea4-walnussschale
+kurz: Walnussschale
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Eine halbe Walnussschale bleibt nach dem Werfen auf der runden Seite oder auf dem Rand liegen. Ada, Bo und Cem werfen dieselbe Schale mehrmals und zählen, wie oft sie auf der runden Seite landet.
+
+  $$
+  \begin{array}{l|ccc}
+    & \text{Ada} & \text{Bo} & \text{Cem} \\ \hline
+  \text{Anzahl der Würfe} & 10 & 500 & 90 \\
+  \text{runde Seite} & 8 & 290 & 50
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie mithilfe aller Würfe einen Schätzwert für die Wahrscheinlichkeit, dass die Schale auf der runden Seite landet.
+    loesung: |
+      Insgesamt sind es $10+500+90=600$ Würfe. (1 P)
+
+      Die Schale landete $8+290+50=348$-mal auf der runden Seite. (1 P)
+
+      $\frac{348}{600}=0{,}58$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 2
+    text: |
+      Ada sagt: „Bei mir landete die Schale in acht von zehn Würfen auf der runden Seite. Die Wahrscheinlichkeit ist also 0,8.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Die relative Häufigkeit stimmt: $\frac{8}{10}=0{,}8$ (1 P)
+
+      Zehn Würfe sind aber sehr wenige, dabei schwankt die relative Häufigkeit stark. Als Schätzwert ist 0,8 nicht verlässlich. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      Angenommen, die Schale wird noch zehnmal geworfen und landet jedes Mal auf der runden Seite. Vergleichen Sie, wie stark sich dadurch die relative Häufigkeit bei Ada ändern würde und wie stark die aus allen Würfen zusammen. Eine Abschätzung genügt.
+    loesung: |
+      Ada: von $\frac{8}{10}=0{,}8$ auf $\frac{18}{20}=0{,}9$ (1 P)
+
+      Alle: von $\frac{348}{600}=0{,}58$ auf $\frac{358}{610}\approx0{,}59$. (1 P)
+
+      Zehn weitere Würfe fallen bei zehn Würfen stark ins Gewicht, bei 600 kaum. (1 P)

@@ -173,3 +173,40 @@ funktionsgraph(OUT / "ya3-gleichung-ablesen.png", [Kurve(lambda x: -0.75 * x + 2
 funktionsgraph(OUT / "yb1-fallschirmsprung.png", [Kurve(lambda t: -5 * t + 900, "$h$", von=0, bis=180, bei_x=60)],
                xlim=(0, 200), ylim=(0, 1000), xhaupt=20, xneben=10, yhaupt=100, yneben=50, groesse=(9, 6.5),
                xachse="Zeit $t$ in s", yachse="Höhe in m")
+
+
+# Zufallsexperimente und Wahrscheinlichkeiten
+def venn(name, bilder, namen=("A", "B"), breite=3.3):
+    """Venn-Diagramme nebeneinander: bilder = [(Titel, markierte Teilflächen, Texte je Teilfläche)].
+
+    Teilflächen: "a" nur links, "ab" Überlappung, "b" nur rechts, "o" außerhalb."""
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, Rectangle
+    fig, achsen = plt.subplots(1, len(bilder), figsize=(breite * len(bilder), breite * 0.78), squeeze=False)
+    gx, gy = np.meshgrid(np.linspace(-3, 3, 1500), np.linspace(-2, 2, 1000))
+    links, rechts = (gx + 0.75) ** 2 + gy**2 < 1.69, (gx - 0.75) ** 2 + gy**2 < 1.69
+    teile = {"a": links & ~rechts, "ab": links & rechts, "b": rechts & ~links, "o": ~links & ~rechts}
+    orte = {"a": (-1.3, 0), "ab": (0, 0), "b": (1.3, 0), "o": (2.4, -1.6)}
+    for ax, (titel, markiert, texte) in zip(achsen[0], bilder):
+        bild = np.ones(gx.shape)
+        for teil in markiert:
+            bild[teile[teil]] = 0.75
+        ax.imshow(bild, extent=(-3, 3, -2, 2), origin="lower", cmap="gray", vmin=0, vmax=1, interpolation="bilinear")
+        ax.add_patch(Rectangle((-3, -2), 6, 4, fill=False, lw=1.4, clip_on=False))
+        for mitte, text, seite in ((-0.75, namen[0], -1), (0.75, namen[1], 1)):
+            ax.add_patch(Circle((mitte, 0), 1.3, fill=False, lw=1.4))
+            ax.text(seite * 1.95, 1.2, f"${text}$", ha="center", va="center", fontsize=14)
+        ax.text(-2.7, 1.65, r"$\Omega$", ha="center", va="center", fontsize=13)
+        for teil, text in texte.items():
+            ax.text(*orte[teil], text, ha="center", va="center", fontsize=14)
+        if titel:
+            ax.set_title(titel, fontsize=14)
+        ax.set_xlim(-3.05, 3.05)
+        ax.set_ylim(-2.05, 2.05)
+        ax.axis("off")
+    fig.savefig(OUT / name, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+venn("ea6-markierte-flaechen.png", [("I", ["b"], {}), ("II", ["ab", "b", "o"], {}), ("III", ["ab", "o"], {})])
+venn("eb5-wandern-und-radfahren.png", [("", [], {"a": "148", "ab": "92", "b": "76", "o": "84"})], namen=("W", "R"), breite=4)

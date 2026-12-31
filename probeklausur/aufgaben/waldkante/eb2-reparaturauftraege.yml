@@ -1,0 +1,59 @@
+id: waldkante-eb2-reparaturauftraege
+kurz: Reparaturaufträge
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH hat 640 Reparaturaufträge für jeweils einen Artikel ausgewertet. Die Tabelle zeigt, wie viele es für Zelte, Rucksäcke und Jacken gab und wie viele davon auf Garantie waren, also kostenlos. Andere Artikel wurden nicht repariert.
+
+  $$
+  \begin{array}{l|ccc}
+    & \text{Zelte} & \text{Rucksäcke} & \text{Jacken} \\ \hline
+  \text{Aufträge} & 312 & 208 & 120 \\
+  \text{davon auf Garantie} & 18 & 22 & 30
+  \end{array}
+  $$
+
+  Einer der Aufträge wird zufällig ausgewählt. $Z$ ist das Ereignis, dass ein Zelt repariert wird, $G$ das Ereignis, dass die Reparatur auf Garantie ist.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
+
+      1. Es wird ein Rucksack repariert.
+      2. Die Reparatur ist auf Garantie.
+    loesung: |
+      Zu 1: $\frac{208}{640}=0{,}325$ (1 P)
+
+      Zu 2: $18+22+30=70$ Aufträge (1 P)
+
+      $\frac{70}{640}\approx0{,}1094$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Beschreiben Sie $P(\overline{Z}\cap G)$ im Sachzusammenhang und berechnen Sie den Wert.
+    loesung: |
+      Wahrscheinlichkeit, dass kein Zelt repariert wird und die Reparatur auf Garantie ist (1 P)
+
+      $22+30=52$ Aufträge (1 P)
+
+      $\frac{52}{640}\approx0{,}0813$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Betrachtet wird die Wahrscheinlichkeit, dass weder ein Zelt repariert wird noch die Reparatur auf Garantie ist. Geben Sie diese Wahrscheinlichkeit in symbolischer Schreibweise an und berechnen Sie sie.
+    loesung: |
+      $P(\overline{Z}\cap\overline{G})$ (1 P)
+
+      Ohne Garantie: $208-22=186$ Rucksäcke und $120-30=90$ Jacken (1 P)
+
+      $\frac{186+90}{640}=\frac{276}{640}\approx0{,}4313$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 2
+    text: |
+      Im nächsten Jahr rechnet das Unternehmen mit 900 Reparaturaufträgen. Schätzen Sie, wie viele davon auf Garantie sein werden, und nennen Sie eine Voraussetzung für diese Schätzung.
+    loesung: |
+      $900\cdot\frac{70}{640}\approx98{,}4$, also ungefähr 98 Aufträge (1 P)
+
+      Voraussetzung: Die Bedingungen bleiben gleich, zum Beispiel die Qualität der Artikel und die Anteile der Zelte, Rucksäcke und Jacken. (1 P)

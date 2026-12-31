@@ -1,0 +1,34 @@
+id: waldkante-ea7-ferienlager
+kurz: Ferienlager
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  In einem Ferienlager frühstücken 50 Kinder. 33 von ihnen essen Müsli, 25 essen Brötchen und 6 essen weder Müsli noch Brötchen. Eines dieser Kinder wird zufällig ausgewählt.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Wahrscheinlichkeit, dass das Kind Müsli und Brötchen isst.
+    loesung: |
+      Müsli oder Brötchen essen $50-6=44$ Kinder. (1 P)
+
+      $33+25-44=14$ Kinder essen beides. (1 P)
+
+      $\frac{14}{50}=0{,}28$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Wahrscheinlichkeit, dass das Kind nur eines von beidem isst.
+    loesung: |
+      Nur Müsli: $33-14=19$ Kinder, nur Brötchen: $25-14=11$ Kinder (1 P)
+
+      $\frac{19+11}{50}=0{,}6$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 2
+    text: |
+      In der nächsten Woche werden 200 andere Kinder erwartet. Geben Sie an, wie viele von ihnen ungefähr Müsli essen werden, und erläutern Sie, warum die tatsächliche Anzahl davon abweichen kann.
+    loesung: |
+      $200\cdot\frac{33}{50}=132$, also ungefähr 132 Kinder (1 P)
+
+      Der Anteil bei 50 Kindern ist nur ein Schätzwert, und auch bei 200 Kindern schwankt der Anteil zufällig. (1 P)

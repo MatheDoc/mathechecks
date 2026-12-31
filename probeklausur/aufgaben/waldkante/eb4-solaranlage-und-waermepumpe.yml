@@ -1,0 +1,46 @@
+id: waldkante-eb4-solaranlage-und-waermepumpe
+kurz: Solaranlage und Wärmepumpe
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  In einem Landkreis haben 23,5 % der Wohnhäuser eine Solaranlage ($S$) und 17,2 % eine Wärmepumpe ($W$). 68,4 % der Häuser haben weder das eine noch das andere. Ein Wohnhaus wird zufällig ausgewählt.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass das Haus eine Solaranlage und eine Wärmepumpe hat.
+    loesung: |
+      $P(S\cup W)=1-0{,}684=0{,}316$ (1 P)
+
+      $0{,}316=0{,}235+0{,}172-P(S\cap W)$ (1 P)
+
+      $P(S\cap W)=0{,}091$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      In einem Venn-Diagramm mit den Kreisen $S$ und $W$ gibt es vier Teilflächen. Geben Sie für jede Teilfläche das Ereignis in symbolischer Schreibweise und die Wahrscheinlichkeit an.
+    loesung: |
+      Überlappung: $P(S\cap W)=0{,}091$; außerhalb beider Kreise: $P(\overline{S}\cap\overline{W})=0{,}684$ (1 P)
+
+      Nur in $S$: $P(S\cap\overline{W})=0{,}235-0{,}091=0{,}144$ (1 P)
+
+      Nur in $W$: $P(\overline{S}\cap W)=0{,}172-0{,}091=0{,}081$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      Beschreiben Sie $P(\overline{S}\cup\overline{W})$ im Sachzusammenhang und berechnen Sie den Wert.
+    loesung: |
+      Wahrscheinlichkeit, dass das Haus nicht beides hat, also höchstens eine der beiden Anlagen (1 P)
+
+      $1-P(S\cap W)=1-0{,}091=0{,}909$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      In zehn Jahren sollen 40 % der Häuser eine Solaranlage und 35 % eine Wärmepumpe haben. Bestimmen Sie, wie groß der Anteil der Häuser ohne beides dann mindestens und höchstens ist.
+    loesung: |
+      Hat kein Haus beides, haben $40\,\%+35\,\%=75\,\%$ mindestens eine Anlage. (1 P)
+
+      Haben alle Häuser mit Wärmepumpe auch eine Solaranlage, haben 40 % mindestens eine Anlage. (1 P)
+
+      Der Anteil ohne beides ist mindestens $100\,\%-75\,\%=25\,\%$ und höchstens $100\,\%-40\,\%=60\,\%$. (1 P)

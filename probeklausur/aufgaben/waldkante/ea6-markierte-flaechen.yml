@@ -1,0 +1,40 @@
+id: waldkante-ea6-markierte-flaechen
+kurz: Markierte Flächen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Die drei Venn-Diagramme gehören zu denselben Ereignissen $A$ und $B$. In jedem Diagramm ist eine Fläche grau markiert. Ihr Inhalt steht für eine Wahrscheinlichkeit, das ganze Rechteck hat den Inhalt 1. Die Zeichnungen sind nicht maßstabsgetreu.
+
+  ![Drei Venn-Diagramme mit markierten Flächen](ea6-markierte-flaechen.png){width=98%}
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Geben Sie für jedes Diagramm an, welche Wahrscheinlichkeit durch den Inhalt der markierten Fläche dargestellt wird.
+    loesung: |
+      I: $P(\overline{A}\cap B)$, auch richtig: $P(B)-P(A\cap B)$ (1 P)
+
+      II: $P(\overline{A}\cup B)$, auch richtig: $1-P(A\cap\overline{B})$ (1 P)
+
+      III: $P(A\cap B)+P(\overline{A}\cap\overline{B})$, auch richtig: $P\big((A\cap B)\cup(\overline{A}\cap\overline{B})\big)$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Die markierte Fläche in Diagramm I hat den Inhalt $0{,}25$, die in Diagramm II den Inhalt $0{,}7$. Außerdem gilt $P(B)=0{,}4$. Bestimmen Sie $P(A\cap B)$ und $P(A)$.
+    loesung: |
+      $P(A\cap B)=0{,}4-0{,}25=0{,}15$ (1 P)
+
+      In Diagramm II fehlt nur $A\cap\overline{B}$, also $P(A\cap\overline{B})=1-0{,}7=0{,}3$. (1 P)
+
+      $P(A)=0{,}15+0{,}3=0{,}45$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      In einem anderen Venn-Diagramm liegt der Kreis von $C$ ganz im Kreis von $D$. Vereinfachen Sie $C\cap D$ und $C\cup D$ und nennen Sie zwei passende Ereignisse beim Werfen eines Würfels.
+    loesung: |
+      $C\cap D=C$ (1 P)
+
+      $C\cup D=D$ (1 P)
+
+      Zum Beispiel $C$: „Die Augenzahl ist 6“ und $D$: „Die Augenzahl ist gerade“ (1 P)

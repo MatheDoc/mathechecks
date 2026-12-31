@@ -1,0 +1,52 @@
+id: waldkante-eb6-zwei-wuerfel
+kurz: Zwei Würfel
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Ein roter und ein blauer Würfel werden zusammen geworfen. Das Ergebnis $(5\mid2)$ bedeutet: Der rote Würfel zeigt 5, der blaue 2. Alle 36 Ergebnisse sind gleich wahrscheinlich. Betrachtet werden die Ereignisse
+
+  $A$: Die Summe der Augenzahlen ist 5.
+
+  $B$: Der rote Würfel zeigt die größere Zahl.
+
+  $C$: Der blaue Würfel zeigt die größere Zahl.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Geben Sie $A$ und $A\cap B$ in aufzählender Mengenschreibweise an.
+    loesung: |
+      $A=\lbrace(1\mid4),(2\mid3),(3\mid2),(4\mid1)\rbrace$ (1 P)
+
+      $A\cap B=\lbrace(3\mid2),(4\mid1)\rbrace$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Beschreiben Sie das Ereignis $\lbrace(1\mid1),(2\mid2),(3\mid3),(4\mid4),(5\mid5),(6\mid6)\rbrace$ in Worten und geben Sie es mithilfe von $B$ und $C$ in symbolischer Schreibweise an.
+    loesung: |
+      Beide Würfel zeigen dieselbe Zahl. (1 P)
+
+      Keiner der beiden Würfel zeigt also die größere Zahl: $\overline{B}\cap\overline{C}$, auch richtig: $\overline{B\cup C}$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Berechnen Sie $P(A\cup B)$.
+    loesung: |
+      Bei 6 Ergebnissen sind die Zahlen gleich, bei der Hälfte der übrigen 30 ist die rote Zahl größer. $B$ hat also 15 Ergebnisse. (1 P)
+
+      Aus $A$ kommen noch $(1\mid4)$ und $(2\mid3)$ dazu, zusammen sind es 17 Ergebnisse. (1 P)
+
+      $P(A\cup B)=\frac{17}{36}\approx0{,}4722$ (1 P)
+
+      Auch richtig für die Anzahl: $4+15-2=17$
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      $D$ ist das Ereignis, dass das Produkt der Augenzahlen ungerade ist. Begründen Sie, dass $A\cap D=\emptyset$ gilt.
+    loesung: |
+      Die Summe 5 ist ungerade, also ist eine der Zahlen gerade und die andere ungerade. (1 P)
+
+      Dann ist das Produkt gerade. $A$ und $D$ können nicht zugleich eintreten. (1 P)
+
+      Auch richtig: Die Produkte der vier Ergebnisse aus $A$ sind 4, 6, 6 und 4, also alle gerade.

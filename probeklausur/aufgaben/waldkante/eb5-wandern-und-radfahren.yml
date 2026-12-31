@@ -1,0 +1,46 @@
+id: waldkante-eb5-wandern-und-radfahren
+kurz: Wandern und Radfahren
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH hat 400 Personen gefragt, ob sie im Urlaub wandern ($W$) und ob sie Rad fahren ($R$). Im Venn-Diagramm steht in jeder Teilfläche die Anzahl der Personen.
+
+  ![Venn-Diagramm mit Anzahlen](eb5-wandern-und-radfahren.png){width=52%}
+
+  Eine der befragten Personen wird zufällig ausgewählt.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Berechnen Sie $P(W)$ und $P(W\cup R)$.
+    loesung: |
+      $P(W)=\frac{148+92}{400}=0{,}6$ (1 P)
+
+      $P(W\cup R)=\frac{148+92+76}{400}=0{,}79$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Beschreiben Sie in Worten, welche Personen in der Teilfläche mit der Zahl 76 erfasst sind, und geben Sie das zugehörige Ereignis in symbolischer Schreibweise an.
+    loesung: |
+      Personen, die im Urlaub Rad fahren, aber nicht wandern (1 P)
+
+      $\overline{W}\cap R$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Ein Ereignis, das sich mit $W$ und $R$ beschreiben lässt, hat die Wahrscheinlichkeit 0,58. Bestimmen Sie dieses Ereignis.
+    loesung: |
+      $0{,}58\cdot400=232$ und $232=148+84$ (1 P)
+
+      Diese beiden Teilflächen liegen außerhalb von $R$. Das Ereignis ist $\overline{R}$: Die Person fährt im Urlaub nicht Rad. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      In einer zweiten Umfrage wandern 52 % der Befragten und 37 % fahren Rad. 61 % machen genau eines von beidem. Berechnen Sie den Anteil der Befragten, die beides machen.
+    loesung: |
+      In der Summe $0{,}52+0{,}37=0{,}89$ sind die Befragten, die beides machen, zweimal enthalten. (1 P)
+
+      $0{,}89-2\cdot P(W\cap R)=0{,}61$ (1 P)
+
+      $P(W\cap R)=0{,}14$, also 14 % (1 P)

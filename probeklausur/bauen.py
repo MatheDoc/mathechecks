@@ -274,6 +274,10 @@ def y(*nummern):
     return {f"analysis__lineare-funktionen__{i:02d}" for i in nummern}
 
 
+def e(*nummern):
+    return {f"stochastik__zufallsexperimente-und-wahrscheinlichkeiten__{i:02d}" for i in nummern}
+
+
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
@@ -287,7 +291,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__zufallsgroessen__": "Zufallsgrößen",
          "__matrizenrechnung__": "Matrizenrechnung",
          "__lineare-gleichungssysteme__": "Lineare Gleichungssysteme",
-         "__regression__": "Regression", "__lineare-funktionen__": "Lineare Funktionen"}
+         "__regression__": "Regression", "__lineare-funktionen__": "Lineare Funktionen",
+         "__zufallsexperimente-und-wahrscheinlichkeiten__": "Zufallsexperimente und Wahrscheinlichkeiten"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -360,6 +365,10 @@ PILOT = {
     "68-lineare-funktionen-alles": dict(gewaehlt=y(*range(1, 11)), minuten=90),
     "69-geraden-und-gleichungen": dict(gewaehlt=y(3, 5, 7, 8), minuten=45),
     "70-lineare-funktionen-und-regression": dict(gewaehlt=y(9, 10) | n(1, 3), minuten=90),
+    "71-zufallsexperimente-alle-aufgaben": dict(gewaehlt=e(*range(1, 7))),
+    "72-zufallsexperimente-alles": dict(gewaehlt=e(*range(1, 7)), minuten=90),
+    "73-ereignisse-und-haeufigkeiten": dict(gewaehlt=e(1, 2, 3), minuten=45),
+    "74-zufallsexperimente-und-bedingte-wahrscheinlichkeiten": dict(gewaehlt=e(3, 5, 6) | w(4, 5), minuten=90),
 }
 
 

@@ -1,0 +1,54 @@
+id: waldkante-ea2-flohmarkt
+kurz: Flohmarkt
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Auf einem Flohmarkt wird ein Stand zufällig ausgewählt. Betrachtet werden die Ereignisse
+
+  $K$: An dem Stand wird Kleidung verkauft.
+
+  $S$: An dem Stand wird Spielzeug verkauft.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
+    punkte: 3
+    text: |
+      Beschreiben Sie im Sachzusammenhang, welche Wahrscheinlichkeiten durch $P(\overline{K})$, $P(K\cap\overline{S})$ und $P(K\cup S)$ angegeben werden.
+    loesung: |
+      $P(\overline{K})$: Wahrscheinlichkeit, dass an dem Stand keine Kleidung verkauft wird (1 P)
+
+      $P(K\cap\overline{S})$: Wahrscheinlichkeit, dass dort Kleidung, aber kein Spielzeug verkauft wird (1 P)
+
+      $P(K\cup S)$: Wahrscheinlichkeit, dass dort Kleidung oder Spielzeug verkauft wird, möglicherweise auch beides (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
+    punkte: 3
+    text: |
+      Geben Sie die Wahrscheinlichkeiten in symbolischer Schreibweise an.
+
+      1. An dem Stand wird weder Kleidung noch Spielzeug verkauft.
+      2. An dem Stand wird höchstens eines von beiden verkauft.
+      3. An dem Stand wird genau eines von beiden verkauft.
+    loesung: |
+      Zu 1: $P(\overline{K}\cap\overline{S})$ (1 P)
+
+      Zu 2: $P(\overline{K}\cup\overline{S})$ (1 P)
+
+      Zu 3: $P(K\cap\overline{S})+P(\overline{K}\cap S)$ (1 P)
+
+      Auch richtig: $1-P(K\cup S)$ zu 1, $1-P(K\cap S)$ zu 2 und $P(K\cup S)-P(K\cap S)$ oder $P\big((K\cap\overline{S})\cup(\overline{K}\cap S)\big)$ zu 3
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
+    punkte: 2
+    text: |
+      Jemand behauptet: „$P(K)+P(S)$ ist die Wahrscheinlichkeit, dass an dem Stand mindestens eines von beiden verkauft wird.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Stände, an denen beides verkauft wird, zählen in der Summe doppelt. (1 P)
+
+      Die Aussage stimmt also nur, wenn es keinen Stand gibt, an dem beides verkauft wird. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
+    punkte: 2
+    text: |
+      Ordnen Sie $P(K)$, $P(K\cup S)$ und $P(K\cap S)$ der Größe nach und begründen Sie die Reihenfolge ohne Rechnung.
+    loesung: |
+      $P(K\cap S)\le P(K)\le P(K\cup S)$ (1 P)
+
+      Jeder Stand mit Kleidung und Spielzeug ist auch ein Stand mit Kleidung. Jeder Stand mit Kleidung ist auch ein Stand mit Kleidung oder Spielzeug. (1 P)

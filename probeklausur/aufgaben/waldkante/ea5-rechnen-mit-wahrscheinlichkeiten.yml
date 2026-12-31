@@ -1,0 +1,40 @@
+id: waldkante-ea5-rechnen-mit-wahrscheinlichkeiten
+kurz: Rechnen mit Wahrscheinlichkeiten
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Die folgenden Teilaufgaben gehören zu verschiedenen Zufallsexperimenten.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      Es gilt $P(A)=0{,}35$, $P(B)=0{,}55$ und $P(A\cap B)=0{,}15$. Berechnen Sie $P(A\cup B)$ und $P(\overline{A}\cap\overline{B})$.
+    loesung: |
+      $P(A\cup B)=0{,}35+0{,}55-0{,}15=0{,}75$ (1 P)
+
+      $P(\overline{A}\cap\overline{B})=1-0{,}75=0{,}25$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      $P(C)$ ist um $0{,}3$ größer als $P(\overline{C})$. Bestimmen Sie $P(C)$.
+    loesung: |
+      $P(C)+P(\overline{C})=1$, also $P(C)+P(C)-0{,}3=1$ (1 P)
+
+      $2\cdot P(C)=1{,}3$, also $P(C)=0{,}65$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      Die Ereignisse $D$ und $E$ können nicht zugleich eintreten. $D$ ist doppelt so wahrscheinlich wie $E$, und es gilt $P(D\cup E)=0{,}9$. Bestimmen Sie $P(D)$ und $P(E)$.
+    loesung: |
+      $P(D\cap E)=0$, also $P(D)+P(E)=0{,}9$ (1 P)
+
+      $2\cdot P(E)+P(E)=0{,}9$ ergibt $P(E)=0{,}3$ und $P(D)=0{,}6$. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      In einem Bericht steht: $P(F)=0{,}65$, $P(G)=0{,}55$ und $P(F\cap G)=0{,}15$. Zeigen Sie, dass diese Angaben nicht alle stimmen können.
+    loesung: |
+      Dann wäre $P(F\cup G)=0{,}65+0{,}55-0{,}15=1{,}05$. (1 P)
+
+      Eine Wahrscheinlichkeit ist aber höchstens 1. (1 P)
