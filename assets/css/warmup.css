@@ -491,15 +491,11 @@
 
 /* ─── Pfeil „weiter unten geht es weiter“ (attachScrollHint) ─ */
 
-/* Klebt über dem Kartenfuß und nimmt keinen Platz ein */
+/* Im Kartenfuß zwischen „Zurück“ und „Weiter“: verdeckt nichts, der Platz ist immer frei */
 .cw-scroll-hint {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
     display: flex;
-    justify-content: flex-end;
-    height: 0;
-    pointer-events: none;
+    flex: 1 1 auto;
+    justify-content: center;
 }
 
 .cw-scroll-hint__knopf {
@@ -516,13 +512,11 @@
     font-size: 1.2rem;
     line-height: 1;
     cursor: pointer;
-    translate: 0 calc(-100% - 8px);
     visibility: hidden;
 }
 
 .cw-scroll-hint.is-sichtbar .cw-scroll-hint__knopf {
     visibility: visible;
-    pointer-events: auto;
 }
 
 .cw-scroll-hint__knopf:focus-visible {

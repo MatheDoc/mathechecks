@@ -13,7 +13,7 @@ import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=2026122
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261228-achsen";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { initCheckStage } from "./ui/check-stage.js?v=20261229-zeile";
+import { initCheckStage } from "./ui/check-stage.js?v=20270101-verlauf";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261227-umbau";
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
@@ -88,16 +88,15 @@ async function typeset(node, retries = 20) {
 }
 
 // Kein automatisches Scrollen, wenn Inhalt erscheint (man liest gerade, was aufgedeckt wurde).
-// Stattdessen zeigt ein Pfeil über dem Kartenfuß, dass es weiter unten weitergeht; er verschwindet, sobald
-// das Ende sichtbar ist. Antippen scrollt ein Stück weiter. Breit scrollt der Kartenkörper, mit Leiste oben
+// Stattdessen zeigt ein Pfeil im Kartenfuß zwischen „Zurück“ und „Weiter“, dass es weiter unten weitergeht (dort
+// verdeckt er nichts); er verschwindet, sobald das Ende sichtbar ist. Antippen scrollt ein Stück weiter. Breit scrollt der Kartenkörper, mit Leiste oben
 // (Handy, halber Bildschirm) die Seite (.mitte) unter dem stehenden Kartenfuß.
 function attachScrollHint(body, fuss) {
-  const hint = el("div", "cw-scroll-hint");
+  const hint = fuss.querySelector(".cw-scroll-hint");
   const button = el("button", "cw-scroll-hint__knopf", '<span aria-hidden="true">↓</span>');
   button.type = "button";
   button.setAttribute("aria-label", "Weiter nach unten scrollen");
   hint.appendChild(button);
-  body.appendChild(hint);
 
   const seite = body.closest(".mitte");
   const seiteScrollt = () => Boolean(seite) && document.documentElement.classList.contains("leiste-oben");
@@ -106,7 +105,6 @@ function attachScrollHint(body, fuss) {
     frame = 0;
     const imKoerper = body.scrollHeight - body.scrollTop - body.clientHeight;
     const hinterFuss = body.getBoundingClientRect().bottom - fuss.getBoundingClientRect().top;
-    hint.style.bottom = seiteScrollt() ? `${fuss.offsetHeight + (parseFloat(getComputedStyle(fuss).bottom) || 0)}px` : "";
     hint.classList.toggle("is-sichtbar", Math.max(imKoerper, hinterFuss) > 40);
   };
   const schedule = () => {
@@ -1545,7 +1543,7 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
   backButton.type = "button";
   const nextButton = el("button", "knopf knopf--haupt", "Weiter <span aria-hidden=\"true\">→</span>");
   nextButton.type = "button";
-  nav.append(backButton, el("span", "check-card__fuss-status"), nextButton);
+  nav.append(backButton, el("span", "cw-scroll-hint"), nextButton);
   const header = el("div", "check-card__header");
   // Rechts im Kopf wie in den anderen Modulen: Phasen und Warm-Up-Quote (nur mit Konto)
   const rateBadge = el("span", "check-card__rate-badge", "–");
@@ -1590,9 +1588,7 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
       });
       const after = before.ok ? await getUserWarmupProficiency() : before;
       if (after.ok) setRate(extractWarmupProficiencyRate(after.data, data.check_id));
-      const text = summary.gradedCount
-        ? `${summary.firstTryCount} von ${summary.gradedCount} Schritten auf Anhieb gelöst${summary.revealedCount ? `, ${summary.revealedCount} mit Lösung` : ""}.`
-        : "Alle Karten durchgearbeitet.";
+      const text = summary.gradedCount ? "" : "Alle Karten durchgearbeitet.";
       return {
         lauf,
         text,

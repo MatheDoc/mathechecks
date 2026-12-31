@@ -6,7 +6,7 @@ page_context: Warm-Up
 body_class: page-module
 noindex: true
 published: true
-page_css: /assets/css/warmup.css?v=20261229-leiste
+page_css: /assets/css/warmup.css?v=20270101-verlauf
 permalink: /warmup.html
 ---
 {% comment %}

@@ -14,7 +14,7 @@ import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/ta
 import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261231-haken";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
-import { initCheckStage } from "./ui/check-stage.js?v=20261229-zeile";
+import { initCheckStage } from "./ui/check-stage.js?v=20270101-verlauf";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
 import { registerKiPrompt, selectTool } from "./ui/tool-panel.js?v=20261229-zwei";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261227-umbau";
@@ -1186,13 +1186,11 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     const lauf = Number.isFinite(Number(rates.runRate)) && rates.runRate !== null
       ? Number(rates.runRate)
       : lokalerScore(task.questionFields);
-    const spaeterRichtig = (task.questionFields || []).flat().some((feld) => feld?.correct && !feld?.revealed && Number(feld.attempts) > 1);
     zeigeModulAbschluss(cardNode, {
       modul: "training",
       check,
       ergebnis: {
         lauf,
-        text: spaeterRichtig ? "Felder, die erst im zweiten Versuch stimmten, zählen halb." : "",
         vorher: rates.previousRate ?? null,
         nachher: rates.newRate ?? null,
         ungewertet: Boolean(rates.quoteUnchanged || task.solutionsRevealedGlobally),
@@ -1255,8 +1253,19 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     );
   };
 
+  // Eine schon abgeschlossene Aufgabe wird beim Öffnen der Seite durch eine neue ersetzt („Zum Training“ aus dem
+  // Test, Rückkehr in den Tab); eine angefangene bleibt stehen.
+  let gespeicherterStandGeprueft = false;
+
   viewportNode.addEventListener("task:question-checked", (event) => {
     const isComplete = Boolean(event.detail?.isComplete);
+    if (!gespeicherterStandGeprueft) {
+      gespeicherterStandGeprueft = true;
+      if (isComplete && Number(event.detail?.totalCount) > 0) {
+        reloadCurrentTask();
+        return;
+      }
+    }
     const progressDetail = event.detail || {};
     latestTask = {
       correctCount: Number(progressDetail.correctCount) || 0,

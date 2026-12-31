@@ -16,6 +16,11 @@
     overflow-x: auto;
 }
 
+/* Haken und Auge an der Ecke des obersten Felds ragen über den Baum hinaus */
+.baum-rahmen:has(.answer-field-group) {
+    padding-top: 13px;
+}
+
 /* Titel über dem Baum (Include baumdiagramm.html, Widget) */
 .baum-titel {
     margin-bottom: 4px;
@@ -161,7 +166,7 @@
 
 /* Schmale Karte: schmalere Felder, kleinere Tinte (senkrecht mittig), steilere Äste, damit die Pfadenden trotz
    kürzerer Äste genug Abstand haben. Das Mikrofon bleibt, verschwindet aber, sobald im Feld etwas steht
-   (sonst läge es über den Ziffern). */
+   (sonst läge es über den Ziffern); das Auge sitzt aus demselben Grund wie der Haken als Punkt an der Ecke. */
 @container card-body (max-width: 480px) {
     .check-card__runtime-task .baum {
         --feld-breite: 72px;
@@ -179,5 +184,29 @@
 
     .check-card__runtime-task .baum .answer-input:not(:placeholder-shown) + .speech-mic {
         visibility: hidden;
+    }
+
+    .check-card__runtime-task .baum .answer-field-group > .feld-auge {
+        top: -12px;
+        right: -6px;
+        z-index: 1;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--feld-falsch);
+        color: var(--panel-solid);
+        translate: none;
+    }
+
+    .check-card__runtime-task .baum .feld-auge svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Tippfläche 40 px */
+    .check-card__runtime-task .baum .feld-auge::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
     }
 }

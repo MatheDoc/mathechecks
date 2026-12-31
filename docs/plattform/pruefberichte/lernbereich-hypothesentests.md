@@ -22,7 +22,7 @@ Nichts offen.
 
 ## Nicht nachgestellt
 
-Aus dem Schülerbericht, ungeprüft: `n=106` als Eingabe zählt als falsch; der Rechner nimmt `37%` nicht an; „81 %“ neben „5 von 8 auf Anhieb“ im Warm-Up-Abschluss ist nicht erklärt; markiertes Histogramm im Warm-Up zu Check 2 am Handy schon aus dem Blick.
+Aus dem Schülerbericht, ungeprüft: `n=106` als Eingabe zählt als falsch; der Rechner nimmt `37%` nicht an; markiertes Histogramm im Warm-Up zu Check 2 am Handy schon aus dem Blick.
 
 ## Nicht geprüft
 

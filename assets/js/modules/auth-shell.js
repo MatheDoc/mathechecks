@@ -4,6 +4,43 @@ import { syncXpIndicator } from "../platform/xp-indicator.js?v=20261229-zeile";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
 const TAB_USER_SESSION_KEY = "mathechecks.tabUser.v1";
 
+const TAB_LAST_USED_KEY = "mathechecks.tabZuletzt.v1";
+const TAB_MAX_ALTER_TAGE = 30;
+
+// Entfernt alle Lernstände, deren Schlüssel einen Tab-Scope enthält, für den weg(scope) gilt.
+function entferneTabStaende(weg) {
+  for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
+    const key = window.localStorage.key(index);
+    const scope = /::(tab-[^:]+)(?=::|$)/.exec(key || "")?.[1];
+    if (scope && weg(scope)) window.localStorage.removeItem(key);
+  }
+}
+
+// Geschlossene Tabs hinterlassen ihren Lernstand im Browserspeicher. Jeder Seitenaufruf merkt sich, wann der Tab
+// zuletzt benutzt wurde; Stände von Tabs, die 30 Tage nicht benutzt wurden, werden gelöscht. Tabs ohne Eintrag
+// (aus der Zeit davor) bekommen die volle Frist ab jetzt.
+function raeumeAlteTabStaendeAuf() {
+  try {
+    const jetzt = Date.now();
+    const eigener = window.sessionStorage.getItem(TAB_SCOPE_SESSION_KEY);
+    let zuletzt = {};
+    try { zuletzt = JSON.parse(window.localStorage.getItem(TAB_LAST_USED_KEY)) || {}; } catch { /* neu anlegen */ }
+    const behalten = {};
+    if (eigener) behalten[eigener] = jetzt;
+    entferneTabStaende((scope) => {
+      if (scope === eigener) return false;
+      const zeit = Number(zuletzt[scope]) || jetzt;
+      if (jetzt - zeit > TAB_MAX_ALTER_TAGE * 86400000) return true;
+      behalten[scope] = zeit;
+      return false;
+    });
+    window.localStorage.setItem(TAB_LAST_USED_KEY, JSON.stringify(behalten));
+  } catch {
+    // Storage nicht verfügbar: nichts aufzuräumen.
+  }
+}
+raeumeAlteTabStaendeAuf();
+
 // Der lokale Aufgaben-/Lösungszustand ist an einen Tab-Scope gebunden. Wechselt der Nutzer
 // (Login, Logout, Kontowechsel), wird der alte Scope samt Daten verworfen und ein neuer erzeugt.
 function syncTabScopeWithUser(userId) {
@@ -19,17 +56,7 @@ function syncTabScopeWithUser(userId) {
     window.sessionStorage.removeItem(TAB_SCOPE_SESSION_KEY);
     if (!oldScope) return;
 
-    const scopeSegment = `::${oldScope}`;
-    for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
-      const key = window.localStorage.key(index);
-      if (!key) continue;
-      const position = key.indexOf(scopeSegment);
-      if (position < 0) continue;
-      const end = position + scopeSegment.length;
-      if (end === key.length || key.startsWith("::", end)) {
-        window.localStorage.removeItem(key);
-      }
-    }
+    entferneTabStaende((scope) => scope === oldScope);
   } catch {
     // Storage nicht verfügbar: nichts zu bereinigen.
   }

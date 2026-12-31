@@ -29,7 +29,8 @@ export function initCheckStage({ root, sections = [], checks = [], preferredChec
   const checkById = new Map(Array.from(checks).map((check) => [String(check?.check_id || ""), check]));
   let current = "";
 
-  const activate = (checkId, { updateHash = true } = {}) => {
+  // verlauf: Wahl in der Check-Liste legt einen Eintrag im Browserverlauf an, „Zurück“ führt zum vorigen Check
+  const activate = (checkId, { updateHash = true, verlauf = false } = {}) => {
     const target = items.find((section) => section.dataset.checkId === checkId) || items[0];
     const id = target.dataset.checkId;
     items.forEach((section) => {
@@ -37,7 +38,7 @@ export function initCheckStage({ root, sections = [], checks = [], preferredChec
     });
     markiereCheck(id);
     if (updateHash && target.id && window.location.hash !== `#${target.id}`) {
-      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${target.id}`);
+      window.history[verlauf ? "pushState" : "replaceState"](null, "", `${window.location.pathname}${window.location.search}#${target.id}`);
     }
     if (id === current) return;
     current = id;
@@ -51,7 +52,7 @@ export function initCheckStage({ root, sections = [], checks = [], preferredChec
   bindeCheckListe({
     ziele: new Map(items.map((section) => [section.dataset.checkId, `#${section.id}`])),
     onWahl: (checkId) => {
-      activate(checkId);
+      activate(checkId, { verlauf: checkId !== current });
       document.querySelector(".mod-main")?.scrollTo({ top: 0, behavior: "auto" });
     },
   });
@@ -66,8 +67,11 @@ export function initCheckStage({ root, sections = [], checks = [], preferredChec
     return treffer?.dataset.checkId || "";
   };
   window.addEventListener("hashchange", () => {
-    const id = fromHash();
-    if (id) activate(id, { updateHash: false });
+    // Ohne Anker (Seite ohne #check-<N> geöffnet, dann „Zurück“): wieder der Startcheck
+    const id = fromHash() || (window.location.hash ? "" : start);
+    if (!id || id === current) return;
+    activate(id, { updateHash: false });
+    document.querySelector(".mod-main")?.scrollTo({ top: 0, behavior: "auto" });
   });
 
   const has = (id) => Boolean(id) && items.some((section) => section.dataset.checkId === id);
