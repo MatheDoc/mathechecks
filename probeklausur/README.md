@@ -2,7 +2,33 @@
 
 Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidungen: `docs/plattform/lernformate/probeklausur.md`.
 
-Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks), den quadratischen Funktionen (12 Checks, Dateien `q…`), den ertragsgesetzlichen Kostenfunktionen (6 Checks, Dateien `k…`), dem Produktlebenszyklus (5 Checks, Dateien `l…`), den mehrstufigen Produktionsprozessen (6 Checks, Dateien `m…`), der Binomialverteilung (9 Checks, Dateien `v…`) und den Hypothesentests (3 Checks, Dateien `h…`), Fassung `waldkante`. Dazu ein Prototyp der Oberfläche (`index.html`, im Browser direkt öffnen), noch nicht Teil der Website, und die Klausuren als PDF zum Lesen.
+## Stand
+
+2026-12-31: 139 Aufgaben der Fassung `waldkante` zu 11 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Oberfläche (`index.html`, im Browser direkt öffnen) ist ein Prototyp. Sie ist nicht Teil der Website: `probeklausur` steht in `_config.yml` unter `exclude`.
+
+| Präfix | Lernbereich | Präfix | Lernbereich |
+|---|---|---|---|
+| `a`, `b` | Ganzrationale ökonomische Funktionen (ohne Präfix davor, z. B. `a1`) | `v` | Binomialverteilung |
+| `q` | Quadratische Funktionen | `h` | Hypothesentests |
+| `k` | Ertragsgesetzliche Kostenfunktionen | `w` | Bedingte Wahrscheinlichkeiten |
+| `l` | Produktlebenszyklus | `z` | Mehrstufige Zufallsexperimente |
+| `m` | Mehrstufige Produktionsprozesse | `g` | Marktgleichgewicht, Grundlagen |
+| | | `r` | Marktgleichgewicht, Vertiefung |
+
+Dateiname: Präfix, Teil, Nummer, Kurzname (`rb3-neoprenanzug.yml` = Vertiefung, Teil B, Aufgabe 3).
+
+Offen, in vorgeschlagener Reihenfolge: Zufallsgrößen (5 Checks), Differentialrechnung ganzrationaler Funktionen (15), Matrizenrechnung (6), lineare Gleichungssysteme (5), Regression (4), lineare Funktionen (10), Zufallsexperimente und Wahrscheinlichkeiten (6). Die Finanzmathematik (17) kommt zuletzt.
+
+## Einen Lernbereich ergänzen
+
+1. **Lesen:** Checks mit Tipps (`_data/checks.json`), Skript, Beispiele, Arbeitsblätter und Training des Lernbereichs, die echten Teilaufgaben (`_themen.json`) und die eigenen Klausuren. Zahlen und Kontexte notieren, die zu meiden sind. Vergebene Kurztitel: `grep -h "^kurz" aufgaben/waldkante/*.yml`.
+2. **Schreiben:** etwa 10 bis 14 Aufgaben mit 6 bis 12 Punkten, jeder Check möglichst in Teil A und B. Regeln: „Aus der Prüfung gelernt“ unten und das Konzept. Alle Zahlen mit Python nachrechnen.
+3. **Eintragen:** in `bauen.py` die Kurzfunktion für die Checks (wie `r`), den Titel in `TITEL` (ohne Doppelpunkt, sonst scheitert das PDF) und vier Klausuren in `PILOT` (alle Aufgaben, 90 Minuten, Teilauswahl 45 Minuten, Mischung), in `diagramme.py` die Bilder.
+4. **Bauen und prüfen:** siehe unten.
+5. **Unabhängig prüfen:** zwei frische Instanzen ohne Kontext, eine für Rechnung und Verständlichkeit (`pruefauftrag.md`), eine für Niveau und Eigenständigkeit (`pruefauftrag-niveau.md`). Befunde selbst bewerten und einarbeiten.
+6. **Vorlegen:** PDFs (`_L`) an den Fachautor, danach committen. Stand hier und im Konzept („Schritte“) nachtragen, Neues unter „Aus der Prüfung gelernt“.
+
+## Dateien
 
 | Pfad | Inhalt |
 |---|---|
@@ -14,7 +40,8 @@ Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks), den qua
 | `zusammenstellen.js` | Auswahl der Aufgaben im Browser (wie `waehle` und `mindestpunkte` in `bauen.py`) |
 | `index.html`, `probeklausur.css`, `probeklausur.js` | Prototyp der Oberfläche |
 | `pdf.sh` | setzt die PDFs mit `klausuren/export-pdf.ps1` (`_S` Aufgaben, `_L` mit Lösungen) |
-| `pruefauftrag.md` | Auftrag für die unabhängige Prüfung |
+| `pruefauftrag.md`, `pruefauftrag-niveau.md` | Aufträge für die beiden unabhängigen Prüfungen |
+| `pruefen/` | Prüfskripte: Suche (`auswahl.js`), Oberfläche (`browser.py`), Seitenbilder der PDFs (`seiten.py`) |
 | `_pilot/` | Ergebnis, wird erzeugt, nicht bearbeiten |
 
 `diagramme.py` und `pdf.sh` brauchen das private Repo `klausuren/`, `abgleich.py` zusätzlich `muster-pruefungen/`.
@@ -37,7 +64,12 @@ Stand: Pilot mit den ganzrationalen ökonomischen Funktionen (6 Checks), den qua
     python diagramme.py
     python bauen.py            # --pruefe: nur prüfen
     python abgleich.py
-    bash pdf.sh
+    bash pdf.sh 43 44          # ohne Nummern: alle
+    python pruefen/seiten.py 43 44
+    node pruefen/auswahl.js
+    python pruefen/browser.py marktgleichgewicht-vertiefung
+
+Die Seitenbilder ansehen: Diagramme lesbar, kein Umbruch innerhalb einer Aufgabe.
 
 ## Eigenständigkeit
 
