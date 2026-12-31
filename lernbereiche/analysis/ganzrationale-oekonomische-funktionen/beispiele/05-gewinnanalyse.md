@@ -27,7 +27,11 @@ Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(
     \end{align*}
     $$
 
-    Der zugehörige Preis ist $p(6)=-8\cdot6+108=60$. Der Cournotsche Punkt ist $C(6\mid 60)$: Das Unternehmen verdient am meisten, wenn es 6 ME zu je 60 GE/ME anbietet. Der maximale Gewinn beträgt $G(6)=-0{,}5\cdot6^3-2\cdot6^2+78\cdot6-48=240$ GE.
+    Der zugehörige Preis ist $p(6)=-8\cdot6+108=60$. Der Cournotsche Punkt ist $C(6\mid 60)$: Das Unternehmen verdient am meisten, wenn es 6 ME zu je 60 GE/ME anbietet. Der maximale Gewinn beträgt 240 GE:
+
+    $$
+    G(6)=-0{,}5\cdot6^3-2\cdot6^2+78\cdot6-48=240
+    $$
 
 - Mengenbereich mit einem Gewinn von mindestens 200 GE
 
@@ -35,15 +39,26 @@ Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(
     \begin{align*}
     G(x)&=200\\
     -0{,}5x^3-2x^2+78x-48&=200\\
-    -0{,}5x^3-2x^2+78x-248&=0 \Rightarrow x_1\approx-15{,}83,\ x_2=4,\ x_3\approx7{,}83
+    -0{,}5x^3-2x^2+78x-248&=0
     \end{align*}
     $$
 
-    $x_1$ liegt nicht im ökonomischen Definitionsbereich. Zwischen den beiden anderen Lösungen liegt der Hochpunkt von $G$, dort ist der Gewinn größer als 200 GE. Bei Absatzmengen zwischen 4 ME und 7,83 ME beträgt der Gewinn mindestens 200 GE.
+    Die Lösungen sind $x_1\approx-15{,}83$, $x_2=4$ und $x_3\approx7{,}83$. $x_1$ liegt nicht im ökonomischen Definitionsbereich. Zwischen den beiden anderen Lösungen liegt der Hochpunkt von $G$, dort ist der Gewinn größer als 200 GE. Bei Absatzmengen zwischen 4 ME und 7,83 ME beträgt der Gewinn mindestens 200 GE.
 
 - Patent läuft aus
 
-    Nach Ablauf des Patents bieten weitere Unternehmen das Produkt an, der Marktpreis liegt dann bei 32 GE/ME. Für den Gewinn $G_P$ zu diesem festen Preis gilt $G_P(x)=32x-K(x)=-0{,}5x^3+6x^2+2x-48$ mit $G_P^{\prime}(x)=-1{,}5x^2+12x+2$ und $G_P^{\prime\prime}(x)=-3x+12$:
+    Nach Ablauf des Patents bieten weitere Unternehmen das Produkt an, der Marktpreis liegt dann bei 32 GE/ME. Für den Gewinn $G_P$ zu diesem festen Preis gilt:
+
+    $$
+    \begin{align*}
+    G_P(x)&=32x-K(x)\\
+    &=-0{,}5x^3+6x^2+2x-48\\
+    G_P^{\prime}(x)&=-1{,}5x^2+12x+2\\
+    G_P^{\prime\prime}(x)&=-3x+12
+    \end{align*}
+    $$
+
+    Daraus folgen die gewinnmaximale Menge und der maximale Gewinn:
 
     $$
     \begin{align*}

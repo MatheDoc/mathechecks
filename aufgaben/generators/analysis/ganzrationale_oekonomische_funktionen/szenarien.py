@@ -47,7 +47,7 @@ SZENARIEN: tuple[Szenario, ...] = (
     ),
     Szenario(
         polypol="Die Möbelmanufaktur Lindner verkauft Esstische zum üblichen Marktpreis.",
-        monopol="Die Möbelmanufaktur Lindner ist mit ihrem patentierten, stufenlos ausziehbaren Esstisch alleinige Anbieterin.",
+        monopol="Die Möbelmanufaktur Lindner ist alleinige Anbieterin eines patentierten, stufenlos ausziehbaren Esstischs.",
     ),
     Szenario(
         polypol="Die Agrargenossenschaft Elbtal verkauft Speisekartoffeln an den Großhandel, der Preis ergibt sich am Markt.",
@@ -59,11 +59,11 @@ SZENARIEN: tuple[Szenario, ...] = (
     ),
     Szenario(
         polypol="Die Solaris GmbH verkauft Standard-Solarmodule auf einem stark umkämpften Markt.",
-        monopol="Die Solaris GmbH ist mit ihrem patentierten, biegsamen Solarmodul alleinige Anbieterin.",
+        monopol="Die Solaris GmbH ist alleinige Anbieterin eines patentierten, biegsamen Solarmoduls.",
     ),
     Szenario(
         polypol="Die Textilfirma Nordfaden produziert Baumwoll-T-Shirts, wie sie auch viele andere Hersteller anbieten.",
-        monopol="Die Textilfirma Nordfaden ist alleinige Anbieterin von T-Shirts aus einer selbst entwickelten Algenfaser.",
+        monopol="Die Textilfirma Nordfaden ist alleinige Anbieterin von T-Shirts aus einer patentierten Algenfaser.",
     ),
     Szenario(
         polypol="Die Spielwaren GmbH Holzwurm verkauft Holzbausteine zum marktüblichen Preis.",
@@ -71,11 +71,11 @@ SZENARIEN: tuple[Szenario, ...] = (
     ),
     Szenario(
         polypol="Die Mühle Kornblume verkauft Weizenmehl auf einem Markt mit vielen Anbietern.",
-        monopol="Die Mühle Kornblume ist alleinige Anbieterin eines Mehls aus einer geschützten Urgetreidesorte.",
+        monopol="Die Mühle Kornblume ist alleinige Anbieterin eines Mehls aus einer selbst gezüchteten, geschützten Getreidesorte.",
     ),
     Szenario(
         polypol="Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften.",
-        monopol="Die Frischwerk GmbH ist mit einem Saft, der nach einem patentierten Kaltverfahren haltbar gemacht wird, alleinige Anbieterin.",
+        monopol="Die Frischwerk GmbH ist alleinige Anbieterin eines Safts, der nach einem patentierten Kaltverfahren haltbar gemacht wird.",
     ),
 )
 

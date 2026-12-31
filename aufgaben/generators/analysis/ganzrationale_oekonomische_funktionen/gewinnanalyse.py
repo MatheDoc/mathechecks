@@ -236,7 +236,7 @@ def _b_patent(m: _Modell, rng):
         return None
     verlust = m.g_max - g_p
     return [
-        (f"Nach einiger Zeit bieten auch andere Unternehmen das Produkt an. Der Marktpreis liegt dann "
+        (f"Nach einiger Zeit läuft der Schutz aus, und auch andere Unternehmen bieten das Produkt an. Der Marktpreis liegt dann "
          f"bei {_fmt(p_markt)} GE/ME, die Kosten bleiben gleich. Bestimme die neue gewinnmaximale Menge.",
          _num_tol(x_p, X_TOL)),
         ("Bestimme, um wie viel GE der maximale Gewinn gegenüber dem Monopol sinkt.",

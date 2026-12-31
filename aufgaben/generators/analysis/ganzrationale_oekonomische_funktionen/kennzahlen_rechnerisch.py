@@ -27,6 +27,9 @@ from aufgaben.generators.analysis.ganzrationale_oekonomische_funktionen.szenarie
 )
 
 
+EINHEITEN = "Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Beträge in GE angegeben. "
+
+
 def _polypol_task(rng: random.Random, used: set, satz: str, variante: int) -> Task | None:
     (
         k3,
@@ -52,7 +55,7 @@ def _polypol_task(rng: random.Random, used: set, satz: str, variante: int) -> Ta
     ])
     einleitung = (
         f"{satz} Es gilt:{gleichungen}"
-        f"Die Kapazitätsgrenze beträgt {capacity} Mengeneinheiten. "
+        f"Die Kapazitätsgrenze beträgt {capacity} ME. {EINHEITEN}"
         "Runde auf zwei Nachkommastellen."
     )
     items = _kennzahlen_items(
@@ -98,7 +101,7 @@ def _monopol_task(rng: random.Random, used: set, satz: str, variante: int) -> Ta
         _poly3_latex("K", k3, k2, k1, k0),
         _poly3_latex("G", -k3, a2 - k2, a1 - k1, -k0),
     ])
-    einleitung = f"{satz} Es gilt:{gleichungen}Runde auf zwei Nachkommastellen."
+    einleitung = f"{satz} Es gilt:{gleichungen}{EINHEITEN}Runde auf zwei Nachkommastellen."
     items = _e2k3_kennzahlen_items(
         rng=rng,
         a2=a2,

@@ -40,7 +40,11 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
     \end{align*}
     $$
 
-    Wegen $G_a^{\prime\prime}(5)=-19<0$ liegt ein Maximum vor. Der maximale Gewinn beträgt für diesen Wert $G_{50{,}5}(5)=-0{,}5\cdot 5^3-2\cdot 5^2+57{,}5\cdot 5-48=127$ GE.
+    Wegen $G_a^{\prime\prime}(5)=-19<0$ liegt ein Maximum vor. Der maximale Gewinn beträgt für diesen Wert 127 GE:
+
+    $$
+    G_{50{,}5}(5)=-0{,}5\cdot 5^3-2\cdot 5^2+57{,}5\cdot 5-48=127
+    $$
 
 - Parameterbereich für Gewinn bei 6 ME
 

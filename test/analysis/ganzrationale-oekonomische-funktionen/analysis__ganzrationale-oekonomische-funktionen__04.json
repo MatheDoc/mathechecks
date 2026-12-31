@@ -135,10 +135,10 @@
         {
             "frage": "Gegeben ist \\(p(x)=-3x+30\\). Wie hoch ist der Höchstpreis?",
             "antworten": [
-                "\\(30\\) GE",
-                "\\(-3\\) GE",
-                "\\(10\\) GE",
-                "\\(0\\) GE"
+                "\\(30\\) GE/ME",
+                "\\(-3\\) GE/ME",
+                "\\(10\\) GE/ME",
+                "\\(0\\) GE/ME"
             ],
             "fehler": [
                 "Steigung statt y-Achsenabschnitt abgelesen",
@@ -147,7 +147,7 @@
             ],
             "vorlage": {
                 "frage": "Gegeben ist \\(p(x)=[[T]]\\). Wie hoch ist der Höchstpreis?",
-                "antworten": ["\\([[c]]\\) GE","\\([[m]]\\) GE","\\([[s]]\\) GE","\\(0\\) GE"]
+                "antworten": ["\\([[c]]\\) GE/ME","\\([[m]]\\) GE/ME","\\([[s]]\\) GE/ME","\\(0\\) GE/ME"]
             },
             "rechnung": {"T": "term(m,c)", "s": "-c/m"},
             "varianten": [
