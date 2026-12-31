@@ -1094,6 +1094,11 @@
                 "response": "Auszahlung minus Einsatz"
             },
             {
+                "cue": "Deckungsbeitrag pro Stück",
+                "frage": "Wie berechnest du den Deckungsbeitrag pro Stück?",
+                "response": "Erlös minus variable Stückkosten; ohne Verkauf ist der Erlös null"
+            },
+            {
                 "cue": "Pfadwahrscheinlichkeiten",
                 "frage": "Wie berechnest du im Baumdiagramm die Wahrscheinlichkeit eines Pfades?",
                 "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren"
@@ -1223,6 +1228,11 @@
                 "cue": "Gleichung für ein faires Spiel",
                 "frage": "Welche Gleichung gilt für den Gewinn bei einem fairen Spiel?",
                 "response": "Erwartungswert des Gewinns ist null: $E(X)=0$"
+            },
+            {
+                "cue": "Gewinn des Betreibers beim Glücksspiel",
+                "frage": "Der Betreiber eines Glücksspiels macht im Mittel Gewinn. Was gilt dann für den Erwartungswert des Gewinns der Spielenden?",
+                "response": "negativ: Gewinn $c$ des Betreibers bedeutet $E(X)=-c$ für die Spielenden"
             }
         ]
     },

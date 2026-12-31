@@ -11,12 +11,7 @@ Nichts offen. Behoben am 2026-12-31: „Der Betreiber nimmt im Mittel 0,25 € e
 
 ## Klein
 
-| # | Stelle | Befund | Vorschlag | Aufwand |
-|---|---|---|---|---|
-| 3 | Tipps Check 4 | Der Tipp nennt „E(X) gleich dem vorgegebenen Wert“. Beim Gewinn des Betreibers ist das Vorzeichen umgekehrt, das steht nur im Beispiel. | Tipp ergänzen: Gewinn des Betreibers 0,25 € heißt $E(X)=-0{,}25$. Er wird zugleich eine Recall-Karte. | klein |
-| 4 | Tipps Check 1 | Tipp zum Gewinn beim Glücksspiel, keiner zum Deckungsbeitrag | „Erlös minus variable Kosten; ohne Verkauf ist der Erlös 0“, ebenfalls eine Recall-Karte | klein |
-| 5 | Warm-Up Check 2, σ | Bei `2,24` erklärt der Hinweis den ganzen Rechenweg, obwohl nur Stellen fehlen (vom Prüfer gemeldet, nicht nachgestellt). | Eigener Hinweis zur Genauigkeit | klein |
-| 6 | Warm-Up Check 2, erster Schritt | „Häufigkeiten zeigen“ deckt auf, was schon darüber steht (vom Prüfer gemeldet, nicht nachgestellt). | Häufigkeiten erst beim Aufdecken nennen | klein |
+Nichts offen.
 
 ## Verworfen
 

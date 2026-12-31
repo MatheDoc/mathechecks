@@ -18,9 +18,9 @@ karten:
       typ: liste
       titel: 'Gewinn bei 100 Spielen'
       eintraege:
-        - { id: m2, text: 'Gewinn $-2$ €: etwa 50-mal', gleichung: '$50\cdot(-2)=-100$' }
-        - { id: p1, text: 'Gewinn $1$ €: etwa 30-mal', gleichung: '$30\cdot 1=30$' }
-        - { id: p5, text: 'Gewinn $5$ €: etwa 20-mal', gleichung: '$20\cdot 5=100$' }
+        - { id: m2, text: 'Gewinn $-2$ €', gleichung: 'etwa $50$-mal: $50\cdot(-2)=-100$' }
+        - { id: p1, text: 'Gewinn $1$ €', gleichung: 'etwa $30$-mal: $30\cdot 1=30$' }
+        - { id: p5, text: 'Gewinn $5$ €', gleichung: 'etwa $20$-mal: $20\cdot 5=100$' }
         - { id: summe, text: 'Gesamtgewinn', gleichung: '$-100+30+100=30$' }
         - { id: e, text: 'Gewinn pro Spiel', gleichung: '$30:100=0{,}3$' }
     schritte:
@@ -136,7 +136,7 @@ karten:
         frage: 'Berechne $\sigma(X)$ auf 4 Nachkommastellen.'
         felder:
           - { label: '$\sigma(X)\approx$', loesung: 2.2450, toleranz: 0.0001, aria: 'Standardabweichung' }
-        hinweis: 'Quadriere die Abweichungen, gewichte sie mit $0{,}4$, $0{,}2$ und $0{,}4$ und addiere: Unter der Wurzel steht $5{,}04$.'
+        hinweis: 'Quadriere die Abweichungen, gewichte sie mit $0{,}4$, $0{,}2$ und $0{,}4$ und addiere: Unter der Wurzel steht $5{,}04$. Stimmt dein Ansatz schon, gib vier Nachkommastellen an.'
 
   - phase: mitmachen
     titel: 'Fast allein: Ansatz wählen'
