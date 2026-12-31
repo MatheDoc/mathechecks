@@ -3807,6 +3807,11 @@
                 "response": "$\\int_{t_1}^{t_2} a(t)\\,dt$"
             },
             {
+                "cue": "Gesamtabsatz bis zum Marktaustritt",
+                "frage": "Bis zu welcher oberen Grenze integrierst du die Absatzfunktion $a$ für den Gesamtabsatz bis zum Marktaustritt?",
+                "response": "bis zur positiven Nullstelle von $a$"
+            },
+            {
                 "cue": "durchschnittlicher Absatz von $t_1$ bis $t_2$",
                 "frage": "Wie berechnest du mit der Absatzfunktion $a$ den durchschnittlichen Absatz von $t_1$ bis $t_2$?",
                 "response": "$\\frac{1}{t_2-t_1}\\int_{t_1}^{t_2} a(t)\\,dt$"

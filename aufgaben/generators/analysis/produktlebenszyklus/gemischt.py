@@ -1236,6 +1236,20 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
         return tasks
 
 
+def _spaeteres_ende(case: _PLCCase) -> float:
+    """Ende des Zyklus ohne Marktaustritt: nicht nahe am Höhepunkt (über 90 % des Höchstwerts),
+    sondern erst, wenn die Kurve auf höchstens 80 % gefallen ist. Die übrigen Zahlen der Aufgabe
+    hängen weiter an ``t_end``."""
+    t_peak = _max_u_time_by_sign_change(case) or case.t_end
+    y_peak = case.u(t_peak)
+    if case.u(case.t_end) <= 0.9 * y_peak:
+        return case.t_end
+    ende = case.t_end
+    while ende < 90.0 and (ende < t_peak or case.u(ende) > 0.8 * y_peak):
+        ende += 1.0
+    return ende
+
+
 class ProduktlebenszyklusIntegraleGemischtGenerator(TaskGenerator):
     generator_key = "analysis.produktlebenszyklus.integrale_gemischt"
 
@@ -1248,11 +1262,12 @@ class ProduktlebenszyklusIntegraleGemischtGenerator(TaskGenerator):
             k = _kontext_for(len(tasks))
             sz = szenarien[len(tasks)]
             case = _plc_case_for_task(rng, len(tasks), "integrals")
-            t_lifecycle = case.t_end
+            t_lifecycle = t_ende = case.t_end
             if case.has_market_exit:
                 lifecycle_text = f" Der Produktlebenszyklus endet, sobald der {k.groesse} auf null sinkt."
             else:
-                lifecycle_text = f" Der Produktlebenszyklus endet nach {_fmt(t_lifecycle, 2)} {k.zeit_pl}."
+                t_ende = _spaeteres_ende(case)
+                lifecycle_text = f" Der Produktlebenszyklus endet nach {_fmt(t_ende, 2)} {k.zeit_pl}."
 
             a = float(rng.randint(2, max(3, int(t_lifecycle * 0.4))))
             b = float(rng.randint(max(int(a) + 1, int(t_lifecycle * 0.6)), max(int(a) + 1, int(t_lifecycle))))
@@ -1273,7 +1288,7 @@ class ProduktlebenszyklusIntegraleGemischtGenerator(TaskGenerator):
             items = [
                 (
                     f"den {k.gesamt}, der während des gesamten Produktlebenszyklus erzielt wird.",
-                    _num_tol(total, tolerance=0.1),
+                    _num_tol(_integrate_case_u_exact(case, 0.0, t_ende), tolerance=0.1),
                 ),
                 (
                     f"den {k.gesamt} vom Ende des {int(a)}. bis zum Ende des {int(b)}. {k.zeit_gen}.",
