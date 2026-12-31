@@ -150,6 +150,10 @@ Ersetze den Stub-Inhalt jeder Datei direkt mit dem Edit-Werkzeug, inklusive des 
   Originalstruktur unverändert.
 - `erwartungshorizont.status` bleibt `"keine"`, bis wirklich Lösungsinhalt in der Datei steht.
   Danach setzt du ihn auf `vollstaendig` oder `teilweise`.
+- **Prüfungen ohne amtliche Lösung:** Auf Wunsch wird eine eigene Lösung geschrieben. Dann gilt `erwartungshorizont`:
+  `status: vollstaendig`, `form: volltext`, `herkunft: eigene`, ohne `quelle.loesung`. Der Abschnitt beginnt mit
+  `*Eigene Lösung, nicht amtlich.*`, der `_index.md` nennt es ebenfalls. Schritt 3 gilt unverändert für die
+  Aufgabenstellung. Alle Ergebnisse per Python nachrechnen und von einer zweiten, unabhängigen Instanz prüfen lassen.
 - Nicht übernommen wird Boilerplate: Deckblätter, Bewertungsbögen, Notenschlüssel und
   Hinweisseiten. Die Punkteverteilung aus Bewertungsbögen übernimmst du aber.
 - Im Abschnitt „Bekannte Lücken“ der `_index.md` dokumentierst du, was bewusst ausgelassen oder

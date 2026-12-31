@@ -85,3 +85,47 @@ Ergänzung zum Skill `pruefung-pdf-zu-md-konvertieren`: bekannte Besonderheiten 
   und können nicht gelesen werden; vor der Konvertierung die Dateigröße prüfen.
 - **Einfache Baumdiagramme** im Erwartungshorizont (nur Zahlenlabels) dürfen als Text übertragen
   werden. Dieser Fall wird in „Bekannte Lücken“ vermerkt.
+- **NW Berufliches Gymnasium WuV 2020 (GK):** Aufbau wie 2021 (1.1 Analysis, 1.2 Lineare Algebra, 1.3 Stochastik; Teil B Aufgabe 2 Analysis,
+  3 Lineare Algebra, 4 Stochastik), aber Teil A 3 × 6 = 18, Teil B 3 × 24 = 72, `gesamtpunkte` 95 inkl. 5 Darstellung, 180 Min. 2.1 und 2.3
+  haben keine Unteraufgaben; 2.1.1 und 2.3.1–2.3.3 im Erwartungshorizont sind nur Bewertungspositionen.
+- **NW Berufliches Gymnasium WuV 2020 (WLK, `HT` und `NST` = Nachschreibtermin, `termin: nach`):** Aufbau wie 2021 (`gesamtpunkte` 125), aber
+  Arbeitszeit 255 Min. Im Haupttermin fehlt eine Einleitung 2.3 (auf 2.2.1 folgt 2.3.1). Im Nachschreibtermin heißt 2.1 im Erwartungshorizont
+  2.1.1 (geführt als 2.1), eine Überschrift 3.1 fehlt. Simplextableaus sind GFM-Tabellen.
+- **NI Gymnasium 2023–2025:** Je Prüfungsteil eine Aufgaben- und eine Lösungsdatei (2023 `…Lehrer`, ab 2024 `_EWH`), Rechnertyp CAS. Dateien
+  `p1` …, `q1` …, `r1` … (ohne Hilfsmittel, je 5 BE) und `b1a`–`b3c` (Block 1 Analysis, 2 Stochastik, 3 Analytische Geometrie).
+  Teil A: 2023 nur Pflicht (eA P1–P6, gA P1–P5); 2024/2025 eA P1–P4 und zwei aus Q1–Q6; 2024 gA P1–P3, eine aus Q1–Q3, eine aus R1–R3.
+  Block 1/2/3 mit je 40/25/25 BE (eA 2023, 2024), 30/20/20 (eA 2025), 35/20/20 (gA). `gesamtpunkte` 120 (eA 2023, 2024), sonst 100.
+  „Eine Aufgabe je Block“ steht nicht in den PDFs, folgt aber aus dem Bewertungsmaßstab; Termin und Bearbeitungszeit fehlen dort.
+  Abbildungen stehen neben Fließtext oder in Tabellenzeilen: immer `--clip`. Im Erwartungshorizont 2024 gA zu 3B sind die Spalten AFB und BE 1 vertauscht.
+- **Gegenprobe:** Wörter, Zahlen und Operatoren je Aufgabe zwischen `get_text()` (NFKC-normalisiert) und Markdown auszählen findet Auslassungen,
+  aber keine falsch platzierten Exponenten oder Indizes; dafür zählt nur das Seitenbild.
+- **IQB-Pool (`iqb`, 2026):** Aufgabensammlung, keine Prüfung. Je Niveau und Prüfungsteil ein Ordner (`ordner_slug: pool`, `id_zusatz: teil-a|teil-b`),
+  je PDF eine Datei; `gesamtpunkte` ist nur die Summe der Sammlung. Die Kennung steht in der Fußzeile von Seite 1
+  (`2026_M_erhoeht_A_AGLA(A1)_2_1` = Alternative, Aufgabengruppe, laufende Nummer) → `aufgabe: A AGLA(A1) 2 1`, `datei: agla-a1-2-1`.
+  A1 = Matrizen, A2 = Analytische Geometrie; Gruppe 2 enthält AFB III. MMS wird als `cas` geführt.
+  Gleiche Nummer bei WTR und MMS heißt nicht gleiche Aufgabe; wortgleiche Aufgaben unterscheiden sich oft im Erwartungshorizont. Nur bei
+  völliger Gleichheit zusammenlegen (WTR-Datei, Zuordnung im Index). „AG/LA“ ohne (A1)/(A2) in der Kurzbeschreibung: Aufgabe kommt in beiden Alternativen vor.
+  Abbildungen brauchen `--clip` (rechter Rand höchstens 501 pt); erscheinen sie als graue Fläche, hilft `--dpi 300`.
+- **SH Berufliches Gymnasium 2020–2025 (`sh berufl gym`):** Je Jahr und Niveau eine Aufgaben-PDF und eine Lösungsskizze, meist ohne Textebene. Fünf
+  Abschnitte (Wahlgebiete Analytische Geometrie, Lineare Algebra, Stochastik; Analysis 3 A und 3 B). Aufgabe 1 (ohne Hilfsmittel) beginnt in jedem Wahlgebiet
+  mit denselben Analysis-Teilaufgaben (gA a–c, eA a–d): einmal als `a1-analysis`, der Rest als `a1-<gebiet>`. 2021–2023 gibt es Aufgabe 1 in den Fassungen A
+  und B, die sich nur in der letzten Analysis-Teilaufgabe unterscheiden (`a1b-analysis`, 5 BE). `gesamtpunkte` 90 (gA) bzw. 120 (eA); `scaffold.py` trägt die
+  Summe aller Dateien ein, also von Hand ändern. `cas` ist nur aus einzelnen Hinweisen erschlossen. AFB nennt die Lösungsskizze nur in einzelnen Jahrgängen
+  (2025). Viele Abbildungen und Tabellen sind geschwärzt, die Lösungsskizzen enthalten viele Fehler: beides kommentieren.
+- **SH Gymnasium 2020–2025 (`sh allg gym`):** Eine PDF je Jahr, trotz des Namens „Pruefungsaufgaben“ die Lehrkräftefassung mit amtlicher Lösung. HMF-Aufgaben je 5 P,
+  danach Aufgaben zu 40 P (2024 auch 25 P, 2025 30 und 20 P); Analysis je mit und ohne CAS (`a1-analysis-cas`/`a1-analysis`), oft mit verschiedenem Inhalt. Der Bewertungsbogen wiederholt nur
+  die HMF-Lösungen. Einzelne Seiten sind Bilder ohne Textebene. Das PDF nennt nur „Kernfach“: `niveau: erhoeht`, `niveau_original: kernfach`. `gesamtpunkte` 200
+  (Summe je Rechnertyp, Auswahlregel fehlt); 2024 erschlossen 120, 2025 mit Auswahlbögen 150, Aufgaben dort doppelt abgedruckt (-S und -L).
+- **BY Gymnasium 2020–2026:** Nur Aufgaben. Teil A und B je Gebiet in zwei Aufgabengruppen (`a-analysis-1`, `b-geometrie-2` …), der Fachausschuss wählt; für beide
+  Gruppen gleiche Aufgaben nur einmal übertragen. `gesamtpunkte` 120 bis 2024, 100 ab 2025. 2026 einzelne Aufgaben A1–A10, B1–B6; neun davon stammen aus dem
+  IQB-Pool 2026 und haben dessen amtliche Lösung.
+- **BW Gymnasium 2020–2022:** Nur Aufgaben, ohne Hilfsmittel, Zeit und Auswahlregel. Halbe Verrechnungspunkte. Pflichtteil 2020 `p1`–`p8`, 2021/2022 zwei Sätze
+  (`p<Satz>-<Nr>`); `gesamtpunkte` 60. Vektoren und einige Formeln sind Rasterbilder und fehlen in der Textebene.
+- **ST Gymnasium 2022, 2023:** Nur Aufgaben. `oh`/`mh` = Teil 1 ohne, Teil 2 mit Hilfsmitteln, `gk`/`lk` = Niveau; Dateien mit „(1)“ = 2023. Teil 1 mit vier
+  Pflichtaufgaben und 5.1–5.3 (gA eine, eA zwei wählen), `gesamtpunkte` 100 bzw. 120. Labels `1.1a`, Abschnitte als `### 1.1` (fett hält der Validator für ein Label).
+- **HH Gymnasium 2023:** Nur Aufgaben, Scans ohne Textebene. `-2` im Dateinamen = CAS, `anageo`/`linalg` = Wahlschwerpunkt. Gleiche Seiten der Fassungen per
+  Pixelvergleich finden und nur einmal übertragen, Zusammensetzung als Tabelle im Index. `gesamtpunkte` 100 (gA) bzw. 120 (eA).
+- **Vor eigenen Lösungen** immer jede PDF auf eine amtliche Lösung durchsehen, auch am Bild: Dateinamen täuschen (SH Gymnasium).
+- **Geschützte Leerzeichen in Git Bash:** `$'\u00a0'` kann ein einzelnes Byte A0 schreiben (kein UTF-8, der Validator bricht ab). Sicher ist `\xc2\xa0`.
+- **Parallel konvertieren:** Ein Subagent je Prüfung. `_inventar.json`, `themen.yml` und diese Datei nur zentral pflegen, den Validator am Ende
+  einmal über alles laufen lassen.
