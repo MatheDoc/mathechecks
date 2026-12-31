@@ -120,7 +120,7 @@ export async function empfehlungFuer(modul, check, { lauf = null, aufgedeckt = f
       }
       if (wert !== null && wert >= MITTEL) {
         return {
-          text: "Ein paar Lücken. Frag dir im Recall ab, was du noch weißt, und mach den Test in ein paar Tagen noch einmal.",
+          text: "Ein paar Lücken. Frag dich im Recall ab, was du noch weißt, und mach den Test in ein paar Tagen noch einmal.",
           label: "Zum Recall",
           href: modulUrl(check, "recall"),
           alternative: { label: "Zum Training", href: modulUrl(check, "training") },

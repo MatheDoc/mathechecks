@@ -104,8 +104,15 @@ def _losbude(rng: random.Random) -> Kontext:
     einsatz = Fraction(rng.choice([1, 2]))
     preise = sorted(rng.sample([1, 2, 3, 5], 2))
     haupt = rng.choice([10, 20, 25, 50])
-    x = [-einsatz] + [Fraction(a) - einsatz for a in preise] + [Fraction(haupt) - einsatz]
     p = _anteile(rng, [(50, 70), (15, 30), (5, 15), (1, 4)])
+
+    def werte() -> list[Fraction]:
+        return [-einsatz] + [Fraction(a) - einsatz for a in preise] + [Fraction(haupt) - einsatz]
+
+    # Die Losbude soll im Mittel verdienen: sonst nächstkleinerer Hauptgewinn (kein weiterer Zufallszug)
+    while _ew(werte(), p) > -einsatz / 10 and haupt > 10:
+        haupt = {50: 25, 25: 20, 20: 10}[haupt]
+    x = werte()
     return Kontext(
         einleitung=(
             f"Bei einer Losbude kostet ein Los {_euro(einsatz)} €. Ein Los ist eine Niete oder zahlt "
@@ -254,9 +261,9 @@ def _fehl_hauptgewinn(rng: random.Random) -> Task:
     x_zelle = [_tex(v) for v in x[:-1]] + [None]
     p_zelle = [None] + [_p_zelle(v) for v in p[1:]]
     einleitung = (
-        f"Bei einem Glücksspiel beträgt der Einsatz {_euro(einsatz)} €. Ausgezahlt werden nichts, {preise[0]} €, "
+        f"Bei einem Glücksspiel beträgt der Einsatz {_euro(einsatz)} €. Ausgezahlt werden 0 €, {preise[0]} €, "
         f"{preise[1]} € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden "
-        "Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen."
+        "Person (Auszahlung minus Einsatz) in €. Der Wert von $ X $ beim Hauptgewinn ist in der Tabelle noch offen."
     )
     fragen = [
         "",
@@ -269,7 +276,7 @@ def _fehl_hauptgewinn(rng: random.Random) -> Task:
 
 def _fehl_preis(rng: random.Random) -> Task:
     """Produktion: Preis p steckt in zwei Werten; Wkt für A-Ware fehlt; Ziel-Deckungsbeitrag."""
-    produkt = rng.choice(["Smoothies", "Lampen", "Holzspielzeuge", "Notizbücher"])
+    produkt = rng.choice(["Trinkflaschen", "Kerzen", "Holzspielzeuge", "Notizbücher"])
     rabatt = rng.choice([20, 30, 40, 50])
     faktor = Fraction(100 - rabatt, 100)
     kosten = Fraction(rng.randint(5, 40), 10) * rng.choice([1, 2, 5])
@@ -308,9 +315,9 @@ def _fehl_einsatz(rng: random.Random) -> Task:
     einsatz = _ew(auszahl, p) + b
     x_zelle = ["-e"] + [f"{_tex(a)}-e" for a in auszahl[1:]]
     p_zelle = [None] + [_p_zelle(v) for v in p[1:]]
-    aus_txt = ", ".join(f"{_euro(a)} €" for a in auszahl[1:])
+    aus_txt = ", ".join(f"{_euro(a)} €" for a in auszahl[:-1]) + f" oder {_euro(auszahl[-1])} €"
     einleitung = (
-        f"Bei einem Glücksrad werden nichts oder {aus_txt} ausgezahlt. Der Einsatz $ e $ (in €) soll noch "
+        f"Bei einem Glücksrad werden {aus_txt} ausgezahlt. Der Einsatz $ e $ (in €) soll noch "
         "festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person "
         "(Auszahlung minus Einsatz) in €."
     )
@@ -390,7 +397,7 @@ def _zwei_nutzung(rng: random.Random):
     einleitung = (
         "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im "
         f"Durchschnitt {int(kurz)} Tage genutzt, ein privater E-Scooter {int(lang)} Tage. Die Zufallsgröße "
-        "$ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. "
+        "$ X $ ordnet jedem E-Scooter dieses Herstellers die durchschnittliche Nutzungsdauer seiner Gruppe in Tagen zu. "
         f"Die mittlere Nutzungsdauer beträgt {_txt(_ew(x, p))} Tage."
     )
     return einleitung, x, p, 0, 1

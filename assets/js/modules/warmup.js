@@ -16,7 +16,7 @@ import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=2026
 import { initCheckStage } from "./ui/check-stage.js?v=20261229-zeile";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261227-umbau";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261230-prozent";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { zahlDe } from "../utils/zahlformat.js";
 import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261231-bruch";

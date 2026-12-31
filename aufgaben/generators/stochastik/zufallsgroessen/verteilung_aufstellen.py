@@ -82,7 +82,7 @@ _PRODUKTE = [
     # (Plural, Singular mit Artikel „eine/ein …“, Fehler 1 (Label), Fehler 2 (Label), Preisbereich, Kostenanteil)
     ("Keramiktassen", "eine Tasse", ("einen Glasurfehler", "G"), ("einen Formfehler", "F"), (12, 20)),
     ("Rucksäcke", "ein Rucksack", ("einen Nahtfehler", "N"), ("einen Druckfehler", "D"), (40, 60)),
-    ("Fahrradhelme", "ein Helm", ("einen Lackfehler", "L"), ("einen Fehler am Verschluss", "V"), (50, 80)),
+    ("Fahrradhelme", "ein Helm", ("einen Lackfehler", "L"), ("einen Polsterfehler", "P"), (50, 80)),
     ("Holzspielzeuge", "ein Spielzeug", ("einen Farbfehler", "F"), ("einen Montagefehler", "M"), (20, 35)),
 ]
 
@@ -116,8 +116,8 @@ def _produktion(rng: random.Random, idx: int) -> Task:
         f"Einwandfreie Stücke werden für {_euro(preis_a)} € verkauft, Stücke mit genau einem Fehler als "
         f"B-Ware für {_euro(preis_b)} €. Stücke mit beiden Fehlern sind unverkäuflich.{entsorg_txt} "
         f"Die variablen Stückkosten betragen {_euro(kosten)} €.<br>"
-        "Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (Erlös minus variable Kosten "
-        "und gegebenenfalls Entsorgungskosten)."
+        "Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (Erlös minus variable Kosten"
+        f"{' und gegebenenfalls Entsorgungskosten' if entsorgung else ''})."
     )
     gruppen = [
         ("einwandfrei", preis_a - kosten, w_a),
@@ -138,6 +138,13 @@ def _gewinnspiel(rng: random.Random, idx: int) -> Task:
     einsatz = Fraction(rng.choice([1, 2, 2, 3, 5]))
     zwei = Fraction(rng.choice([4, 5, 6, 8, 10, 15, 20])) * einsatz
     eins = Fraction(rng.choice([5, 10, 15, 20]), 10) * einsatz
+    # Der Stand soll im Mittel verdienen: sonst die größere Gewinnwahrscheinlichkeit senken
+    stufen = [_q(h) for h in (10, 20, 25, 30, 40, 50)]
+    while zwei * q1 * q2 + eins * (q1 * (1 - q2) + (1 - q1) * q2) > einsatz * Fraction(9, 10) and max(q1, q2) > stufen[0]:
+        if q1 >= q2:
+            q1 = stufen[stufen.index(q1) - 1]
+        else:
+            q2 = stufen[stufen.index(q2) - 1]
     if (q1, q2) == (_q(30), _q(40)):
         # Baum des Musterbeispiels (0,3/0,4) meiden, ohne zusätzlichen Zufallszug (Pool bleibt sonst gleich)
         q2 = _q(25)
@@ -146,10 +153,15 @@ def _gewinnspiel(rng: random.Random, idx: int) -> Task:
         _kante("G", q1, [_kante("G", q2), _kante("G" + _STRICH, 1 - q2)]),
         _kante("G" + _STRICH, 1 - q1, [_kante("G", q2), _kante("G" + _STRICH, 1 - q2)]),
     ]
-    einleitung = (
-        f"Bei einem Spiel auf {_ORTE[idx % len(_ORTE)]} werden nacheinander zwei Glücksräder gedreht. "
+    raeder_txt = (
+        f"Bei jedem Rad landet der Zeiger mit der Wahrscheinlichkeit {_dez(q1)} auf einem Gewinnfeld ($ G $).<br>"
+        if q1 == q2 else
         f"Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit {_dez(q1)} auf einem Gewinnfeld ($ G $), "
         f"beim zweiten mit der Wahrscheinlichkeit {_dez(q2)}.<br>"
+    )
+    einleitung = (
+        f"Bei einem Spiel auf {_ORTE[idx % len(_ORTE)]} werden nacheinander zwei Glücksräder gedreht. "
+        f"{raeder_txt}"
         f"Der Einsatz beträgt {_euro(einsatz)} €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden "
         f"{_euro(zwei)} € ausgezahlt, bei genau einem Gewinnfeld {_euro(eins)} €, sonst nichts.<br>"
         "Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person in € (Auszahlung minus Einsatz)."
@@ -165,11 +177,11 @@ def _gewinnspiel(rng: random.Random, idx: int) -> Task:
 # -- 3. Fachhandel: Gewinn bei einer Produktart unabhängig von der Kategorie --------------
 
 _HANDEL = [
-    # (Einleitung, Art 1 (Text, Label), Art 2 (Text, Label), Gewinnbereich Art 1, Gewinnbereiche Art 2 je Kategorie)
+    # (Einleitung, Art 1 (Text, Label), Art 2 (Text, Label), Gewinnbereich Art 1, Gewinnbereiche Art 2 je Kategorie, Stück)
     ("Ein Elektronikfachmarkt verkauft Laptops mit Windows ($ W $) oder macOS ($ M $).",
-     ("ein Windows-Laptop", "W"), ("ein macOS-Laptop", "M"), (150, 200), ((110, 140), (190, 230), (260, 320))),
+     ("ein Windows-Laptop", "W"), ("ein macOS-Laptop", "M"), (150, 200), ((110, 140), (190, 230), (260, 320)), "Laptop"),
     ("Ein Fahrradladen verkauft Cityräder ($ C $) und E-Bikes ($ B $).",
-     ("ein Cityrad", "C"), ("ein E-Bike", "B"), (90, 130), ((150, 200), (240, 300), (350, 450))),
+     ("ein Cityrad", "C"), ("ein E-Bike", "B"), (90, 130), ((150, 200), (240, 300), (350, 450)), "Rad"),
 ]
 _KATEGORIEN = [("Einsteiger", "E"), ("Mittelklasse", "K"), ("Premium", "P")]
 
@@ -184,7 +196,7 @@ def _drei_anteile(rng: random.Random) -> list[Fraction]:
 
 
 def _fachhandel(rng: random.Random, idx: int) -> Task:
-    intro, (t1, l1), (t2, l2), (g1min, g1max), bereiche2 = _HANDEL[idx % len(_HANDEL)]
+    intro, (t1, l1), (t2, l2), (g1min, g1max), bereiche2, stueck = _HANDEL[idx % len(_HANDEL)]
     p_art1 = _q(rng.randint(35, 65))
     anteile1 = _drei_anteile(rng)
     anteile2 = _drei_anteile(rng)
@@ -202,12 +214,12 @@ def _fachhandel(rng: random.Random, idx: int) -> Task:
     ]
     kat_txt = ", ".join(f"{name} ($ {lab} $)" for name, lab in _KATEGORIEN)
     einleitung = (
-        f"{intro} Außerdem wird die Gerätekategorie erfasst: {kat_txt}. "
+        f"{intro} Außerdem wird die Preisklasse erfasst: {kat_txt}. "
         "Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>"
-        f"Der Gewinn beträgt für {t1} unabhängig von der Kategorie {_euro(g_art1)} €. "
+        f"Der Gewinn beträgt für {t1} unabhängig von der Preisklasse {_euro(g_art1)} €. "
         f"Für {t2} beträgt er {_euro(g_art2[0])} € (Einsteiger), {_euro(g_art2[1])} € (Mittelklasse) "
         f"und {_euro(g_art2[2])} € (Premium).<br>"
-        "Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät in €."
+        f"Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem {stueck} in €."
     )
     art1, art2 = t1.removeprefix("ein "), t2.removeprefix("ein ")
     gruppen = [(art1, g_art1, p_art1)] + [
@@ -225,27 +237,27 @@ def _lernapp(rng: random.Random) -> Task:
     v_pro, v_starter = _q(rng.randint(40, 80)), _q(rng.randint(30, 70))
     pkt_pro = Fraction(rng.randint(108, 122), 10)
     pkt_starter = Fraction(rng.randint(98, 107), 10)
-    pkt_unterhaltung = Fraction(rng.randint(85, 95), 10)
+    pkt_hausaufgaben = Fraction(rng.randint(85, 95), 10)
     pkt_keine = Fraction(rng.randint(68, 80), 10)
     baum = [
-        _kante("P", pro, [_kante("V", v_pro), _kante("U", 1 - v_pro)]),
-        _kante("S", starter, [_kante("V", v_starter), _kante("U", 1 - v_starter)]),
+        _kante("P", pro, [_kante("V", v_pro), _kante("H", 1 - v_pro)]),
+        _kante("S", starter, [_kante("V", v_starter), _kante("H", 1 - v_starter)]),
         _kante("K", keine),
     ]
     einleitung = (
         "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version ($ P $) oder die "
         "Starter-Version ($ S $) einer Lern-App nutzen oder keine Lern-App ($ K $). Wer eine App nutzt, wurde gefragt, "
-        "ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder zur Unterhaltung ($ U $) verwendet.<br>"
+        "ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder für die Hausaufgaben ($ H $) verwendet.<br>"
         f"In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel "
         f"{_dez(pkt_pro, 1)} Punkte, mit der Starter-Version {_dez(pkt_starter, 1)} Punkte. Wer die App "
-        f"(egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel {_dez(pkt_unterhaltung, 1)} Punkte, "
+        f"(egal welche Version) für die Hausaufgaben nutzt, erreicht im Mittel {_dez(pkt_hausaufgaben, 1)} Punkte, "
         f"wer keine App nutzt, {_dez(pkt_keine, 1)} Punkte.<br>"
         "Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu."
     )
     gruppen = [
         ("Pro-Version zur Vorbereitung", pkt_pro, pro * v_pro),
         ("Starter-Version zur Vorbereitung", pkt_starter, starter * v_starter),
-        ("zur Unterhaltung", pkt_unterhaltung, pro * (1 - v_pro) + starter * (1 - v_starter)),
+        ("für die Hausaufgaben", pkt_hausaufgaben, pro * (1 - v_pro) + starter * (1 - v_starter)),
         ("keine Lern-App", pkt_keine, keine),
     ]
     return _task(einleitung, baum, gruppen)

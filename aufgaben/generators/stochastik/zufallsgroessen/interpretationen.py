@@ -148,29 +148,29 @@ SCENARIOS: list[VarScenario] = [
     # 2) Investitionsfonds
     VarScenario(
         var_symbol="G",
-        var_text="die Rendite pro Tag in €",
+        var_text="den Gewinn pro Tag in €",
         entity_a="Fonds X",
         entity_b="Fonds Y",
         mu_center=800.0, mu_step=50.0, sigma_base=100.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welcher Fonds liefert im Durchschnitt die höhere Rendite?",
-            "Bei welchem Fonds ist die mittlere Tagesrendite größer?",
+            "Welcher Fonds erzielt im Durchschnitt den höheren Gewinn?",
+            "Bei welchem Fonds ist der mittlere Tagesgewinn größer?",
         ),
-        q1_equal_text="Beide Fonds haben im Mittel die gleiche Rendite.",
+        q1_equal_text="Beide Fonds haben den gleichen mittleren Tagesgewinn.",
         q2_variants=(
-            "Welcher Fonds weist geringere Schwankungen in der Rendite auf?",
+            "Welcher Fonds weist geringere Schwankungen beim Gewinn auf?",
             "Welcher Fonds ist die stabilere Anlage?",
         ),
         q2_equal_text="Beide Fonds haben die gleiche Streuung.",
         q3_templates=(
-            "Fonds X erzielte an einem Tag eine Rendite von {x} €."
+            "Fonds X erzielte an einem Tag einen Gewinn von {x} €."
             " Wie ist dieser Wert einzuordnen?",
             "An einem Handelstag erwirtschaftete Fonds X {x} €."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
-            "Fonds Y erzielte an einem Tag eine Rendite von {x} €."
+            "Fonds Y erzielte an einem Tag einen Gewinn von {x} €."
             " Wie ist dieser Wert einzuordnen?",
             "An einem Handelstag erwirtschaftete Fonds Y {x} €."
             " Wie ist dieser Wert einzuordnen?",
@@ -924,7 +924,7 @@ def _fair(rng: random.Random, sc: FairScenario) -> Task:
         q2_opts = [
             "Ja, im Mittel ist der Preis höher als die Zahlungen.",
             "Nein, im Mittel sind die Zahlungen höher als der Preis.",
-            "Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.",
+            "Nein, Preis und Zahlungen gleichen sich im Mittel aus.",
         ]
 
     # Q3: Hochrechnung aus Sicht des Anbieters

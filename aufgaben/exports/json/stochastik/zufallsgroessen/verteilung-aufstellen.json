@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Eine Manufaktur stellt Keramiktassen her. In der Produktion hat eine Tasse mit der Wahrscheinlichkeit 0,05 einen Glasurfehler ($ G $) und unabhängig davon mit der Wahrscheinlichkeit 0,04 einen Formfehler ($ F $).<br>Einwandfreie Stücke werden für 16 € verkauft, Stücke mit genau einem Fehler als B-Ware für 11 €. Stücke mit beiden Fehlern sind unverkäuflich. Die variablen Stückkosten betragen 4 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).",
+    "einleitung": "Eine Manufaktur stellt Keramiktassen her. In der Produktion hat eine Tasse mit der Wahrscheinlichkeit 0,05 einen Glasurfehler ($ G $) und unabhängig davon mit der Wahrscheinlichkeit 0,04 einen Formfehler ($ F $).<br>Einwandfreie Stücke werden für 16 € verkauft, Stücke mit genau einem Fehler als B-Ware für 11 €. Stücke mit beiden Fehlern sind unverkäuflich. Die variablen Stückkosten betragen 4 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (Erlös minus variable Kosten).",
     "fragen": [
       "",
       "",
@@ -166,7 +166,7 @@
     }
   },
   {
-    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows ($ W $) oder macOS ($ M $). Außerdem wird die Gerätekategorie erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 195 €. Für ein macOS-Laptop beträgt er 110 € (Einsteiger), 200 € (Mittelklasse) und 310 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät in €.",
+    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows ($ W $) oder macOS ($ M $). Außerdem wird die Preisklasse erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Preisklasse 195 €. Für ein macOS-Laptop beträgt er 110 € (Einsteiger), 200 € (Mittelklasse) und 310 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Laptop in €.",
     "fragen": [
       "",
       "",
@@ -266,7 +266,7 @@
     }
   },
   {
-    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version ($ P $) oder die Starter-Version ($ S $) einer Lern-App nutzen oder keine Lern-App ($ K $). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder zur Unterhaltung ($ U $) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 12,2 Punkte, mit der Starter-Version 10,4 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 8,8 Punkte, wer keine App nutzt, 7,3 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
+    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version ($ P $) oder die Starter-Version ($ S $) einer Lern-App nutzen oder keine Lern-App ($ K $). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder für die Hausaufgaben ($ H $) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 12,2 Punkte, mit der Starter-Version 10,4 Punkte. Wer die App (egal welche Version) für die Hausaufgaben nutzt, erreicht im Mittel 8,8 Punkte, wer keine App nutzt, 7,3 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
     "fragen": [
       "",
       "",
@@ -303,7 +303,7 @@
                   "kante": "0,69"
                 },
                 {
-                  "label": "U",
+                  "label": "H",
                   "kante": "0,31"
                 }
               ]
@@ -317,7 +317,7 @@
                   "kante": "0,31"
                 },
                 {
-                  "label": "U",
+                  "label": "H",
                   "kante": "0,69"
                 }
               ]
@@ -332,7 +332,7 @@
           "ergebnisse": [
             "Pro-Version zur Vorbereitung",
             "Starter-Version zur Vorbereitung",
-            "zur Unterhaltung",
+            "für die Hausaufgaben",
             "keine Lern-App"
           ],
           "x": [
@@ -445,7 +445,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Spiel auf einem Stadtfest werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,4 auf einem Gewinnfeld ($ G $), beim zweiten mit der Wahrscheinlichkeit 0,4.<br>Der Einsatz beträgt 1 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 6 € ausgezahlt, bei genau einem Gewinnfeld 1,50 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person in € (Auszahlung minus Einsatz).",
+    "einleitung": "Bei einem Spiel auf einem Stadtfest werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,2 auf einem Gewinnfeld ($ G $), beim zweiten mit der Wahrscheinlichkeit 0,25.<br>Der Einsatz beträgt 1 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 6 € ausgezahlt, bei genau einem Gewinnfeld 1,50 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person in € (Auszahlung minus Einsatz).",
     "fragen": [
       "",
       "",
@@ -456,11 +456,11 @@
     ],
     "antworten": [
       "{1:NUMERICAL:=5,00:0,01}",
-      "{1:NUMERICAL:=0,1600:0,0001}",
+      "{1:NUMERICAL:=0,0500:0,0001}",
       "{1:NUMERICAL:=0,50:0,01}",
-      "{1:NUMERICAL:=0,4800:0,0001}",
+      "{1:NUMERICAL:=0,3500:0,0001}",
       "{1:NUMERICAL:=-1,00:0,01}",
-      "{1:NUMERICAL:=0,3600:0,0001}"
+      "{1:NUMERICAL:=0,6000:0,0001}"
     ],
     "auftrag": "Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "visual": {
@@ -471,29 +471,29 @@
           "children": [
             {
               "label": "G",
-              "kante": "0,4",
+              "kante": "0,2",
               "children": [
                 {
                   "label": "G",
-                  "kante": "0,4"
+                  "kante": "0,25"
                 },
                 {
                   "label": "G̅",
-                  "kante": "0,6"
+                  "kante": "0,75"
                 }
               ]
             },
             {
               "label": "G̅",
-              "kante": "0,6",
+              "kante": "0,8",
               "children": [
                 {
                   "label": "G",
-                  "kante": "0,4"
+                  "kante": "0,25"
                 },
                 {
                   "label": "G̅",
-                  "kante": "0,6"
+                  "kante": "0,75"
                 }
               ]
             }
@@ -528,7 +528,7 @@
     }
   },
   {
-    "einleitung": "Ein Fahrradladen verkauft Cityräder ($ C $) und E-Bikes ($ B $). Außerdem wird die Gerätekategorie erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Cityrad unabhängig von der Kategorie 100 €. Für ein E-Bike beträgt er 195 € (Einsteiger), 260 € (Mittelklasse) und 430 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät in €.",
+    "einleitung": "Ein Fahrradladen verkauft Cityräder ($ C $) und E-Bikes ($ B $). Außerdem wird die Preisklasse erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Cityrad unabhängig von der Preisklasse 100 €. Für ein E-Bike beträgt er 195 € (Einsteiger), 260 € (Mittelklasse) und 430 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Rad in €.",
     "fragen": [
       "",
       "",
@@ -724,7 +724,7 @@
     }
   },
   {
-    "einleitung": "Eine Manufaktur stellt Fahrradhelme her. In der Produktion hat ein Helm mit der Wahrscheinlichkeit 0,08 einen Lackfehler ($ L $) und unabhängig davon mit der Wahrscheinlichkeit 0,08 einen Fehler am Verschluss ($ V $).<br>Einwandfreie Stücke werden für 65 € verkauft, Stücke mit genau einem Fehler als B-Ware für 32 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 16,90 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).",
+    "einleitung": "Eine Manufaktur stellt Fahrradhelme her. In der Produktion hat ein Helm mit der Wahrscheinlichkeit 0,08 einen Lackfehler ($ L $) und unabhängig davon mit der Wahrscheinlichkeit 0,08 einen Polsterfehler ($ P $).<br>Einwandfreie Stücke werden für 65 € verkauft, Stücke mit genau einem Fehler als B-Ware für 32 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 16,90 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).",
     "fragen": [
       "",
       "",
@@ -753,11 +753,11 @@
               "kante": "0,08",
               "children": [
                 {
-                  "label": "V",
+                  "label": "P",
                   "kante": "0,08"
                 },
                 {
-                  "label": "V̅",
+                  "label": "P̅",
                   "kante": "0,92"
                 }
               ]
@@ -767,11 +767,11 @@
               "kante": "0,92",
               "children": [
                 {
-                  "label": "V",
+                  "label": "P",
                   "kante": "0,08"
                 },
                 {
-                  "label": "V̅",
+                  "label": "P̅",
                   "kante": "0,92"
                 }
               ]
@@ -807,7 +807,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Spiel auf einem Weihnachtsmarkt werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,2 auf einem Gewinnfeld ($ G $), beim zweiten mit der Wahrscheinlichkeit 0,2.<br>Der Einsatz beträgt 2 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 10 € ausgezahlt, bei genau einem Gewinnfeld 4 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person in € (Auszahlung minus Einsatz).",
+    "einleitung": "Bei einem Spiel auf einem Weihnachtsmarkt werden nacheinander zwei Glücksräder gedreht. Bei jedem Rad landet der Zeiger mit der Wahrscheinlichkeit 0,2 auf einem Gewinnfeld ($ G $).<br>Der Einsatz beträgt 2 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 10 € ausgezahlt, bei genau einem Gewinnfeld 4 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person in € (Auszahlung minus Einsatz).",
     "fragen": [
       "",
       "",
@@ -890,7 +890,7 @@
     }
   },
   {
-    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows ($ W $) oder macOS ($ M $). Außerdem wird die Gerätekategorie erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 175 €. Für ein macOS-Laptop beträgt er 110 € (Einsteiger), 200 € (Mittelklasse) und 270 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät in €.",
+    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows ($ W $) oder macOS ($ M $). Außerdem wird die Preisklasse erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Preisklasse 175 €. Für ein macOS-Laptop beträgt er 110 € (Einsteiger), 200 € (Mittelklasse) und 270 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Laptop in €.",
     "fragen": [
       "",
       "",
@@ -990,7 +990,7 @@
     }
   },
   {
-    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version ($ P $) oder die Starter-Version ($ S $) einer Lern-App nutzen oder keine Lern-App ($ K $). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder zur Unterhaltung ($ U $) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 11,6 Punkte, mit der Starter-Version 10,3 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 8,7 Punkte, wer keine App nutzt, 8 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
+    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version ($ P $) oder die Starter-Version ($ S $) einer Lern-App nutzen oder keine Lern-App ($ K $). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder für die Hausaufgaben ($ H $) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 11,6 Punkte, mit der Starter-Version 10,3 Punkte. Wer die App (egal welche Version) für die Hausaufgaben nutzt, erreicht im Mittel 8,7 Punkte, wer keine App nutzt, 8 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
     "fragen": [
       "",
       "",
@@ -1027,7 +1027,7 @@
                   "kante": "0,66"
                 },
                 {
-                  "label": "U",
+                  "label": "H",
                   "kante": "0,34"
                 }
               ]
@@ -1041,7 +1041,7 @@
                   "kante": "0,68"
                 },
                 {
-                  "label": "U",
+                  "label": "H",
                   "kante": "0,32"
                 }
               ]
@@ -1056,7 +1056,7 @@
           "ergebnisse": [
             "Pro-Version zur Vorbereitung",
             "Starter-Version zur Vorbereitung",
-            "zur Unterhaltung",
+            "für die Hausaufgaben",
             "keine Lern-App"
           ],
           "x": [
@@ -1169,7 +1169,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Spiel auf einer Kirmes werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,3 auf einem Gewinnfeld ($ G $), beim zweiten mit der Wahrscheinlichkeit 0,25.<br>Der Einsatz beträgt 2 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 8 € ausgezahlt, bei genau einem Gewinnfeld 2 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person in € (Auszahlung minus Einsatz).",
+    "einleitung": "Bei einem Spiel auf einer Kirmes werden nacheinander zwei Glücksräder gedreht. Bei jedem Rad landet der Zeiger mit der Wahrscheinlichkeit 0,3 auf einem Gewinnfeld ($ G $).<br>Der Einsatz beträgt 2 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 8 € ausgezahlt, bei genau einem Gewinnfeld 2 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person in € (Auszahlung minus Einsatz).",
     "fragen": [
       "",
       "",
@@ -1180,11 +1180,11 @@
     ],
     "antworten": [
       "{1:NUMERICAL:=6,00:0,01}",
-      "{1:NUMERICAL:=0,0750:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}",
       "{1:NUMERICAL:=0,00:0,01}",
-      "{1:NUMERICAL:=0,4000:0,0001}",
+      "{1:NUMERICAL:=0,4200:0,0001}",
       "{1:NUMERICAL:=-2,00:0,01}",
-      "{1:NUMERICAL:=0,5250:0,0001}"
+      "{1:NUMERICAL:=0,4900:0,0001}"
     ],
     "auftrag": "Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "visual": {
@@ -1199,11 +1199,11 @@
               "children": [
                 {
                   "label": "G",
-                  "kante": "0,25"
+                  "kante": "0,3"
                 },
                 {
                   "label": "G̅",
-                  "kante": "0,75"
+                  "kante": "0,7"
                 }
               ]
             },
@@ -1213,11 +1213,11 @@
               "children": [
                 {
                   "label": "G",
-                  "kante": "0,25"
+                  "kante": "0,3"
                 },
                 {
                   "label": "G̅",
-                  "kante": "0,75"
+                  "kante": "0,7"
                 }
               ]
             }
@@ -1252,7 +1252,7 @@
     }
   },
   {
-    "einleitung": "Ein Fahrradladen verkauft Cityräder ($ C $) und E-Bikes ($ B $). Außerdem wird die Gerätekategorie erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Cityrad unabhängig von der Kategorie 90 €. Für ein E-Bike beträgt er 160 € (Einsteiger), 250 € (Mittelklasse) und 405 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät in €.",
+    "einleitung": "Ein Fahrradladen verkauft Cityräder ($ C $) und E-Bikes ($ B $). Außerdem wird die Preisklasse erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Cityrad unabhängig von der Preisklasse 90 €. Für ein E-Bike beträgt er 160 € (Einsteiger), 250 € (Mittelklasse) und 405 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Rad in €.",
     "fragen": [
       "",
       "",
@@ -1614,7 +1614,7 @@
     }
   },
   {
-    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows ($ W $) oder macOS ($ M $). Außerdem wird die Gerätekategorie erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 155 €. Für ein macOS-Laptop beträgt er 130 € (Einsteiger), 215 € (Mittelklasse) und 315 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät in €.",
+    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows ($ W $) oder macOS ($ M $). Außerdem wird die Preisklasse erfasst: Einsteiger ($ E $), Mittelklasse ($ K $), Premium ($ P $). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Preisklasse 155 €. Für ein macOS-Laptop beträgt er 130 € (Einsteiger), 215 € (Mittelklasse) und 315 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Laptop in €.",
     "fragen": [
       "",
       "",
@@ -1714,7 +1714,7 @@
     }
   },
   {
-    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version ($ P $) oder die Starter-Version ($ S $) einer Lern-App nutzen oder keine Lern-App ($ K $). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder zur Unterhaltung ($ U $) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 11,9 Punkte, mit der Starter-Version 10,4 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 9,1 Punkte, wer keine App nutzt, 6,8 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
+    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version ($ P $) oder die Starter-Version ($ S $) einer Lern-App nutzen oder keine Lern-App ($ K $). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder für die Hausaufgaben ($ H $) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 11,9 Punkte, mit der Starter-Version 10,4 Punkte. Wer die App (egal welche Version) für die Hausaufgaben nutzt, erreicht im Mittel 9,1 Punkte, wer keine App nutzt, 6,8 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
     "fragen": [
       "",
       "",
@@ -1751,7 +1751,7 @@
                   "kante": "0,54"
                 },
                 {
-                  "label": "U",
+                  "label": "H",
                   "kante": "0,46"
                 }
               ]
@@ -1765,7 +1765,7 @@
                   "kante": "0,35"
                 },
                 {
-                  "label": "U",
+                  "label": "H",
                   "kante": "0,65"
                 }
               ]
@@ -1780,7 +1780,7 @@
           "ergebnisse": [
             "Pro-Version zur Vorbereitung",
             "Starter-Version zur Vorbereitung",
-            "zur Unterhaltung",
+            "für die Hausaufgaben",
             "keine Lern-App"
           ],
           "x": [

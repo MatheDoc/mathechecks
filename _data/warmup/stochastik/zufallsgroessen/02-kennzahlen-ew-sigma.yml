@@ -140,7 +140,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Fast allein: Ansatz wählen'
-    text: '<p>Die Verteilung von $X$:</p>$$\begin{array}{c|cccc}x_i&1&2&4&6\\\hline P(X=x_i)&0{,}1&0{,}4&0{,}3&0{,}2\end{array}$$<p>Die Pünktchen stehen für die beiden mittleren Summanden.</p>'
+    text: '<p>Die Verteilung von $X$:</p>$$\begin{array}{c|cccc}x_i&1&2&4&6\\\hline P(X=x_i)&0{,}1&0{,}4&0{,}3&0{,}2\end{array}$$'
     schritte:
       - typ: eingabe
         frage: 'Berechne zuerst den Erwartungswert.'
@@ -148,7 +148,7 @@ karten:
           - { label: '$E(X)=$', loesung: 3.3, aria: 'Erwartungswert' }
         hinweis: '$1\cdot 0{,}1+2\cdot 0{,}4+4\cdot 0{,}3+6\cdot 0{,}2$'
       - typ: auswahl
-        frage: 'Welcher Ansatz liefert $\sigma(X)$?'
+        frage: 'Welcher Ansatz liefert $\sigma(X)$? Die Pünktchen stehen für die beiden mittleren Summanden.'
         optionen:
           - '$\sqrt{(1-3{,}3)^2\cdot 0{,}1+\ldots+(6-3{,}3)^2\cdot 0{,}2}$'
           - '$(1-3{,}3)^2\cdot 0{,}1+\ldots+(6-3{,}3)^2\cdot 0{,}2$'

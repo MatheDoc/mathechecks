@@ -368,16 +368,16 @@
     }
   },
   {
-    "einleitung": "Bei einer Losbude kostet ein Los 2 €. Ein Los ist eine Niete oder zahlt 3 €, 5 € oder als Hauptgewinn 50 € aus. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person pro Los (Auszahlung minus Einsatz) in €.",
+    "einleitung": "Bei einer Losbude kostet ein Los 2 €. Ein Los ist eine Niete oder zahlt 3 €, 5 € oder als Hauptgewinn 25 € aus. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person pro Los (Auszahlung minus Einsatz) in €.",
     "fragen": [
       "Berechne den Erwartungswert von $ X $.",
       "Berechne die Standardabweichung von $ X $.",
       "Bestimme den Gesamtgewinn aller Spielenden, der bei 500 verkauften Losen zu erwarten ist."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4700:0,0001} €",
-      "{1:NUMERICAL:=8,52:0,01} €",
-      "{1:NUMERICAL:=235,00:0,01} €"
+      "{1:NUMERICAL:=-0,2800:0,0001} €",
+      "{1:NUMERICAL:=4,42:0,01} €",
+      "{1:NUMERICAL:=-140,00:0,01} €"
     ],
     "visual": {
       "type": "plot",
@@ -387,7 +387,7 @@
           "-2",
           "1",
           "3",
-          "48"
+          "23"
         ],
         "p": [
           0.7,

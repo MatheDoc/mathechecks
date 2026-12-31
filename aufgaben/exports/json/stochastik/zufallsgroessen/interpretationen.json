@@ -28,15 +28,15 @@
     ]
   },
   {
-    "einleitung": "Die Zufallsgröße $ G $ beschreibt die Rendite pro Tag in €. Für Fonds X gilt $ E(G_X) = 950 $ und $ \\sigma(G_X) = 75 $, für Fonds Y gilt $ E(G_Y) = 750 $ und $ \\sigma(G_Y) = 25 $.",
+    "einleitung": "Die Zufallsgröße $ G $ beschreibt den Gewinn pro Tag in €. Für Fonds X gilt $ E(G_X) = 950 $ und $ \\sigma(G_X) = 75 $, für Fonds Y gilt $ E(G_Y) = 750 $ und $ \\sigma(G_Y) = 25 $.",
     "fragen": [
-      "Bei welchem Fonds ist die mittlere Tagesrendite größer?",
+      "Bei welchem Fonds ist der mittlere Tagesgewinn größer?",
       "Welcher Fonds ist die stabilere Anlage?",
       "An einem Handelstag erwirtschaftete Fonds X 766 €. Wie ist dieser Wert einzuordnen?",
       "An einem Handelstag erwirtschaftete Fonds Y 767 €. Wie ist dieser Wert einzuordnen?"
     ],
     "antworten": [
-      "{1:MC:~=Fonds X.~Fonds Y.~Beide Fonds haben im Mittel die gleiche Rendite.}",
+      "{1:MC:~=Fonds X.~Fonds Y.~Beide Fonds haben den gleichen mittleren Tagesgewinn.}",
       "{1:MC:~Fonds X.~=Fonds Y.~Beide Fonds haben die gleiche Streuung.}",
       "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
       "{1:MC:~=Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
@@ -79,7 +79,7 @@
     ],
     "antworten": [
       "{1:MC:~=Auf lange Sicht beträgt die Schadenzahlung im Mittel 75 € pro Vertrag.~In jedem einzelnen Fall beträgt die Schadenzahlung genau 75 €.~Die Schadenzahlung beträgt höchstens 75 €.}",
-      "{1:MC:~Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~=Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
+      "{1:MC:~Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~=Nein, Preis und Zahlungen gleichen sich im Mittel aus.}",
       "{1:NUMERICAL:=0,00:0,01} €"
     ]
   },
@@ -107,7 +107,7 @@
     ],
     "antworten": [
       "{1:MC:~=Auf lange Sicht betragen die Reparaturkosten im Mittel 77,25 € pro Garantie.~In jedem einzelnen Fall betragen die Reparaturkosten genau 77,25 €.~Die Reparaturkosten betragen höchstens 77,25 €.}",
-      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
+      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Nein, Preis und Zahlungen gleichen sich im Mittel aus.}",
       "{1:NUMERICAL:=875,00:0,01} €"
     ]
   },
@@ -191,7 +191,7 @@
     ],
     "antworten": [
       "{1:MC:~=Auf lange Sicht beträgt die Schadenzahlung im Mittel 119,40 € pro Vertrag.~In jedem einzelnen Fall beträgt die Schadenzahlung genau 119,40 €.~Die Schadenzahlung beträgt höchstens 119,40 €.}",
-      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
+      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Nein, Preis und Zahlungen gleichen sich im Mittel aus.}",
       "{1:NUMERICAL:=600,00:0,01} €"
     ]
   },
@@ -219,7 +219,7 @@
     ],
     "antworten": [
       "{1:MC:~=Auf lange Sicht betragen die Reparaturkosten im Mittel 67,20 € pro Garantie.~In jedem einzelnen Fall betragen die Reparaturkosten genau 67,20 €.~Die Reparaturkosten betragen höchstens 67,20 €.}",
-      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
+      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Nein, Preis und Zahlungen gleichen sich im Mittel aus.}",
       "{1:NUMERICAL:=900,00:0,01} €"
     ]
   },
