@@ -1,6 +1,6 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20270102-zahl";
-import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20270102-zahl";
-import { renderVisual } from "./task-visuals.js?v=20270102-zahl";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20270102-kurven";
+import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20270102-kurven";
+import { renderVisual } from "./task-visuals.js?v=20270102-kurven";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261227-umbau";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 

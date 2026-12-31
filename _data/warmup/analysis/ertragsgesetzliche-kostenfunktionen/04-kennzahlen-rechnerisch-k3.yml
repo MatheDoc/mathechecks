@@ -14,8 +14,8 @@ karten:
       typ: graph
       funktionen:
         - { term: '1.5x^2-12x+30', name: 'K′(x)', xmin: 0, xmax: 12 }
-        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
         - { term: '0.5x^2-6x+30+48/x', name: 'k(x)', xmin: 1, xmax: 12 }
+        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
       xMin: -0.3
       xMax: 12
       yMin: 0
@@ -77,7 +77,7 @@ karten:
       typ: graph
       funktionen:
         - { term: '1.5x^2-12x+30', name: 'K′(x)', xmin: 0, xmax: 12 }
-        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
+        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12, color: '#2ca02c' }
       xMin: -0.3
       xMax: 12
       yMin: 0
@@ -171,8 +171,8 @@ karten:
       typ: graph
       funktionen:
         - { term: '1.5x^2-18x+60', name: 'K′(x)', xmin: 0, xmax: 16 }
-        - { term: '0.5x^2-9x+60', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 16 }
         - { term: '0.5x^2-9x+60+100/x', name: 'k(x)', xmin: 1.5, xmax: 16 }
+        - { term: '0.5x^2-9x+60', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 16 }
       xMin: -0.3
       xMax: 16
       yMin: 0
@@ -207,8 +207,8 @@ karten:
       typ: graph
       funktionen:
         - { term: '1.5x^2-18x+60', name: 'K′(x)', xmin: 0, xmax: 16 }
-        - { term: '0.5x^2-9x+60', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 16 }
         - { term: '0.5x^2-9x+60+100/x', name: 'k(x)', xmin: 1.5, xmax: 16 }
+        - { term: '0.5x^2-9x+60', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 16 }
       xMin: -0.3
       xMax: 16
       yMin: 0

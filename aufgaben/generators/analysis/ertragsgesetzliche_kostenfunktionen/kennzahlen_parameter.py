@@ -86,6 +86,11 @@ def _zwei_nks(value: Fraction) -> bool:
     return (value * 100).denominator == 1
 
 
+def _runde2(value: float) -> float:
+    """Kaufmännisch auf zwei Nachkommastellen, wie im Aufgabentext verlangt."""
+    return math.floor(round(value * 100, 6) + 0.5) / 100
+
+
 def _p_tol(value: float) -> float:
     return max(0.01, 0.003 * abs(value))
 
@@ -438,7 +443,7 @@ def _f_kpu_wert(s: _Schar, rng, belegt):
     """F: Die kurzfristige Preisuntergrenze hängt nicht von den Fixkosten ab."""
     belegt["thema"].add(KPU)
     kpu = float(s.kpu(s.lo))
-    return ("Bestimme die kurzfristige Preisuntergrenze.", _num_tol(kpu, _y_tol(kpu)))
+    return ("Bestimme die kurzfristige Preisuntergrenze.", _num_tol(_runde2(kpu), _y_tol(kpu)))
 
 
 def _f_lpu_fest(s: _Schar, rng, belegt):
@@ -454,7 +459,7 @@ def _f_lpu_fest(s: _Schar, rng, belegt):
         lpu = s.lpu(a)
         return (
             f"Bestimme die langfristige Preisuntergrenze für ${s.sym}={_fmt(a)}$.",
-            _num_tol(lpu, _y_tol(lpu)),
+            _num_tol(_runde2(lpu), _y_tol(lpu)),
         )
     return None
 

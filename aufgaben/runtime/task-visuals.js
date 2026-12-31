@@ -2,7 +2,7 @@ import { baumBlaetter, baumTiefe, buildAbBaum, buildBaum } from "../../assets/js
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js?v=20261228-achsen";
 import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261228-achsen";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20270102-zahl";
+import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20270102-kurven";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 function toNumber(value, fallback) {
@@ -339,7 +339,7 @@ function buildPlotlyFigure(spec) {
 
         figure.data.push(
             { x, y: gk, mode: "lines", name: "K\u2032(x)", line: { color: "#1f77b4" } },
-            { x, y: k, mode: "lines", name: "k(x)", line: { color: "#d62728" } },
+            { x, y: k, mode: "lines", name: "k(x)", line: { color: "#ff7f0e" } },
             { x, y: kv, mode: "lines", name: "k<sub>v</sub>(x)", line: { color: "#2ca02c" } }
         );
 

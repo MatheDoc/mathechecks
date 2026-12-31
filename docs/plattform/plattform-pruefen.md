@@ -47,7 +47,7 @@ Schwere: **kritisch** (falsch, Sackgasse), **wichtig** (Umweg, Missverständnis,
 - **Wertung:** Ein Feld, das erst im zweiten Versuch stimmt, zählt halb (`quoten.md`).
 - **`Bcd(a;b;n;p)`** in Beispielen: erklärt im Skript und einmal im Beispiel zu Check 3, nicht jedes Mal (2026-12-30).
 - **Kosten:** „zurzeit kostenlos“ steht auf der Konzeptseite unter „Für Lehrkräfte“ (2026-12-30).
-- **Abschlusskarten:** „Wiederholen“ steht auf jeder Karte, auch im Training neben „Noch eine Aufgabe“; die empfohlene nächste Aktion wird noch grundsätzlich geklärt (2026-12-31).
+- **Abschlusskarten:** „Wiederholen“ gehört auf jede Karte (im Training entfällt es bisher, wenn „Noch eine Aufgabe“ die Hauptempfehlung ist); die empfohlene nächste Aktion wird noch grundsätzlich geklärt (2026-12-31).
 - **Gestaltung in Graustufen**, keine Farben je Modul.
 - **Schranken und Anlass:** Aufgaben müssen nicht begründen, warum gerade diese Wahrscheinlichkeit oder Größe gesucht ist; krumme Schranken wie „höchstens 13 %“ sind in Ordnung (2026-12-30).
 - **Sammlungen:** 20 Aufgaben gleicher Bauart; Umformaufgaben ohne Sachkontext; Testfragen ohne Sachkontext.

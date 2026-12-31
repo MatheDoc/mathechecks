@@ -13,7 +13,7 @@ import { buildZinseszinsZeitstrahlSvg, formatQ, formatP } from "../visuals/zinse
 import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261228-achsen";
 import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261228-achsen";
 import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?v=20261228-achsen";
-import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20270102-zahl";
+import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20270102-kurven";
 import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261228-achsen";
 import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261228-achsen";
 import { buildGgzFigure, GGZ_EXPERIMENTE, GGZ_MAX_N, GGZ_MAX_REIHEN } from "../visuals/gesetz-grosse-zahlen.js?v=20261228-achsen";

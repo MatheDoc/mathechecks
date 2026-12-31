@@ -19,18 +19,25 @@ Um die gegebenen Informationen verwerten zu können, werden wir noch weitere Fun
 
 Nun müssen wir Gleichungen finden, die den Vorgaben 1 - 4 entsprechen. Erwähnenswert ist die 2. Vorgabe. Da das Betriebsminimum eine Extremstelle der variablen Stückkostenfunktion $k_v(x)$ ist, gilt $k_v'(6)=0$.
 
-Aus den Vorgaben 1 - 4 erhalten wir folgende Gleichungen:
+Wir setzen die Vorgaben 1 - 4 ein:
+
+1. $K(2)=88$, also $a\cdot 2^3+b\cdot 2^2+c\cdot 2+d=88$
+2. $k_v'(6)=0$, also $2a\cdot 6+b=0$
+3. $K(0)=48$, also $d=48$
+4. $K'(1)=19{,}5$, also $3a\cdot 1^2+2b\cdot 1+c=19{,}5$
+
+Zusammengefasst ist das ein lineares Gleichungssystem mit vier Gleichungen und vier Unbekannten:
 
 $$
-\begin{alignat*}{5}
-&K(2)=88      \;&\Rightarrow\;&\; a\cdot 2^3 + b\cdot 2^2 + c\cdot 2 + d           = 88     \;&\Rightarrow\;&\; 8a + 4b + 2c + 1d = 88 \\
-&k_v'(6)=0      \;&\Rightarrow\;&\; 2a\cdot 6 + b                   = 0      \;&\Rightarrow\;&\; 12a + 1b +0c +0d = 0 \\
-&K(0)=48      \;&\Rightarrow\;&\; a\cdot 0^3 + b\cdot 0^2 + c\cdot 0 + 1d           = 48     \;&\Rightarrow\;&\; 0a+0b+0c+1d = 48 \\
-&K'(1)=19{,}5 \;&\Rightarrow\;&\; 3a\cdot 1^2 + 2b\cdot 1 + c                      = 19{,}5 \;&\Rightarrow\;&\; 3a + 2b + 1c +0d= 19{,}5
-\end{alignat*}
+\begin{align*}
+8a+4b+2c+d&=88\\
+12a+b&=0\\
+d&=48\\
+3a+2b+c&=19{,}5
+\end{align*}
 $$
 
-Die jeweils letzten Gleichungen bilden ein lineares Gleichungssystem mit vier Gleichungen und vier Unbekannten. Dieses kann mit Hilfe des Gauß-Algorithmus oder dem Taschenrechner eindeutig gelöst werden. Wir erhalten:
+Es kann mit Hilfe des Gauß-Algorithmus oder des Taschenrechners eindeutig gelöst werden. Wir erhalten:
 
 $$
 a=0{,}5,\quad b=-6,\quad c=30,\quad d=48

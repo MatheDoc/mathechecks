@@ -200,8 +200,8 @@ Mengen werden in ME angegeben, Preisuntergrenzen in GE/ME.
 
 {% include graph.html
    funktionen='[
-    {"name":"k(x)", "term":"0.5*x^2-6*x+30+48/x", "beschreibung":"Stückkosten"},
-    {"name":"k<sub>v</sub>(x)", "term":"0.5*x^2-6*x+30", "beschreibung":"variable Stückkosten"},
+    {"name":"k(x)", "term":"0.5*x^2-6*x+30+48/x", "beschreibung":"Stückkosten", "color":"#ff7f0e"},
+    {"name":"k<sub>v</sub>(x)", "term":"0.5*x^2-6*x+30", "beschreibung":"variable Stückkosten", "color":"#2ca02c"},
     {"name":"p = 15", "term":"15+0*x", "beschreibung":"Marktpreis", "dash":"dash", "color":"#888888"}
    ]'
    titel="Stückkosten und Marktpreis"

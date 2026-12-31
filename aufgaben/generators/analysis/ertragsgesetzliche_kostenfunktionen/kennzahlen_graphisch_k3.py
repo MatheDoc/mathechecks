@@ -4,6 +4,7 @@ from aufgaben.core.tolerances import graph_read_tolerance_from_span
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.ganzrationale_oekonomische_funktionen.shared import (
+    PREIS_TOL_ANTEIL,
     _num_tol,
     _sample_k3_cost_coefficients_from_exact_kennzahlen,
 )
@@ -74,9 +75,9 @@ class ErtragsgesetzlicheKostenKennzahlenGraphischK3Generator(TaskGenerator):
             y_tolerance = graph_read_tolerance_from_span(max(1.0, y_max - y_min))
 
             items = [
-                ("die kurzfristige Preisuntergrenze.", _num_tol(kurzfristige_preisuntergrenze, y_tolerance)),
+                ("die kurzfristige Preisuntergrenze.", _num_tol(kurzfristige_preisuntergrenze, min(y_tolerance, PREIS_TOL_ANTEIL * kurzfristige_preisuntergrenze))),
                 ("das Betriebsminimum.", _num_tol(x_betriebsminimum, x_tolerance)),
-                ("die langfristige Preisuntergrenze.", _num_tol(langfristige_preisuntergrenze, y_tolerance)),
+                ("die langfristige Preisuntergrenze.", _num_tol(langfristige_preisuntergrenze, min(y_tolerance, PREIS_TOL_ANTEIL * langfristige_preisuntergrenze))),
                 ("das Betriebsoptimum.", _num_tol(x_betriebsoptimum, x_tolerance)),
                 (
                     "die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg.",

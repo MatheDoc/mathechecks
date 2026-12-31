@@ -14,8 +14,8 @@ karten:
       typ: graph
       funktionen:
         - { term: '1.5x^2-12x+30', name: 'K′(x)', xmin: 0, xmax: 12 }
-        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
         - { term: '0.5x^2-6x+30+48/x', name: 'k(x)', xmin: 1, xmax: 12 }
+        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
       xMin: -0.3
       xMax: 12
       yMin: 0
@@ -29,7 +29,7 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Was unterscheidet $k$ und $k_v$?'
-        text: '<p>Beide geben Kosten pro ME an. $k$ enthält zusätzlich die Fixkosten pro ME. Deshalb liegt $k$ immer über $k_v$ und steigt für kleine Mengen stark an.</p>'
+        text: '<p>Beide geben Kosten pro ME an. $k$ enthält zusätzlich die Fixkosten pro ME. Deshalb liegt $k$ immer über $k_v$ und wird für sehr kleine Mengen sehr groß.</p>'
       - typ: aufdecken
         knopf: 'Zeig mir die Tiefpunkte'
         text: '<ul><li>Tiefpunkt von $k_v$: $x$-Wert = <strong>Betriebsminimum</strong> (in ME), $y$-Wert = <strong>kurzfristige Preisuntergrenze</strong> (in GE/ME)</li><li>Tiefpunkt von $k$: $x$-Wert = <strong>Betriebsoptimum</strong>, $y$-Wert = <strong>langfristige Preisuntergrenze</strong></li></ul>'
@@ -53,8 +53,8 @@ karten:
       typ: graph
       funktionen:
         - { term: '1.5x^2-12x+30', name: 'K′(x)', xmin: 0, xmax: 12 }
-        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
         - { term: '0.5x^2-6x+30+48/x', name: 'k(x)', xmin: 1, xmax: 12 }
+        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
       xMin: -0.3
       xMax: 12
       yMin: 0
@@ -115,8 +115,8 @@ karten:
       typ: graph
       funktionen:
         - { term: '0.75x^2-12x+64', name: 'K′(x)', xmin: 0, xmax: 22 }
-        - { term: '0.25x^2-6x+64', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 22 }
         - { term: '0.25x^2-6x+64+196/x', name: 'k(x)', xmin: 2.5, xmax: 22 }
+        - { term: '0.25x^2-6x+64', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 22 }
       xMin: -0.5
       xMax: 22
       yMin: 0
