@@ -42,6 +42,7 @@ const WOERTER = {
   'tilgungsrechnung': 'kredit darlehen annuität tilgung tilgungsplan'
 };
 const LAGEN = [
+  ['blatt', /^(arbeitsbl\S*|übungsbl\S*|blatt|blätter|ausdruck\S*|drucken|pdf)$/],
   ['verstehen', /^(versteh\w*|verstanden|erklär\w*|kapier\w*|ahnung|lernen|video\w*|anfänger\w*|neu|grundlagen)$/],
   ['unsicher', /^(unsicher\w*|warm-?up\w*|aufwärm\w*|anleitung)$/],
   ['ueben', /^(üb(en|e|ung|ungen|ungsaufgaben?)|aufgaben?|train\w*|beispielaufgaben?)$/],
@@ -89,10 +90,10 @@ function deute(text) {
   const rest = [];
   for (const roh of text.toLowerCase().split(/[^a-zäöüß0-9σ²'-]+/).filter(Boolean)) {
     const l = LAGEN.find(([, muster]) => muster.test(roh));
-    if (l) { if (l[0] && (!lage || lage === 'verstehen')) lage = l[0]; continue; }
+    if (l) { if (l[0] && (!lage || lage === 'verstehen' || l[0] === 'blatt')) lage = l[0]; continue; }
     if (!FUELL.has(roh) && /[^'-]/.test(roh)) rest.push(roh);
   }
-  // „prüfen, ob ich es verstanden habe“: jede andere Lage geht vor „verstehen“
+  // „prüfen, ob ich es verstanden habe“: jede andere Lage geht vor „verstehen“, „Arbeitsblatt zum Üben“: das Blatt vor allem
   const teile = rest.flatMap(r => r.includes('-') ? [worte(r).join('')] : worte(r));
   const alle = EINTRAEGE.map(e => {
     let summe = 0, treffer = 0, stark = false;

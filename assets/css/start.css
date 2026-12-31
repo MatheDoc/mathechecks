@@ -304,6 +304,11 @@ body.page-home .shell-inhalt,
     border-color: var(--field-border);
 }
 
+/* Arbeitsblatt: fünfte Antwort, nur nach einer Suche danach */
+.start-a--breit {
+    grid-column: 1 / -1;
+}
+
 .start-a > i:first-child {
     display: grid;
     flex: none;

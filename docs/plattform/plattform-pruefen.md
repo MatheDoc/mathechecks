@@ -35,7 +35,10 @@ Schwere: **kritisch** (falsch, Sackgasse), **wichtig** (Umweg, Missverständnis,
 
 ## Entschieden, nicht melden
 
-- **Test:** 10 Fragen je Check; „Ich will mich prüfen“ führt über die Liste der Checks (2026-12-30).
+- **Test:** 10 Fragen je Check; „Ich will mich prüfen“ führt über die Liste der Checks (2026-12-30). Rückmeldungen benennen den Fehler und erklären die richtige Antwort nicht (2026-12-31).
+- **Check-Name** steht am Handy nicht auf der Karte, auch nicht vor dem Teststart: Man kommt aus dem Check, und die Karten sind voll genug (2026-12-31).
+- **Training:** „Lösungen zeigen“ liefert Zahlen ohne Lösungsweg, das Beispiel lässt sich jederzeit einblenden (2026-12-31).
+- **Startseite:** Von den Antworten führt kein Link zur Übersicht des Lernbereichs; sie beantworten eine konkrete Frage, die Übersicht steht in der Navigation (2026-12-31).
 - **Handy:** Tipps, Beispiel und Rechner im Menü „⋮“, keine feste Fußleiste, weil sie Höhe kostet; nach einem Fehler führt „Tipps ansehen“ direkt hin (2026-12-30). Das Arbeitsblatt fehlt am Handy in der Modulliste, es ist zum Drucken da.
 - **Rundung:** Aufgaben nennen keine Stellenzahl. In der Stochastik gelten 4 Nachkommastellen, wer stärker rundet, merkt es beim Prüfen. Kein Prozentzeichen neben dem Feld; Prozenteingaben zählen (2026-12-30).
 - **Wertung:** Ein Feld, das erst im zweiten Versuch stimmt, zählt halb (`quoten.md`).

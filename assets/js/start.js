@@ -1,5 +1,6 @@
 /* Startseite (_includes/home.html): Thema suchen oder über sein Gebiet wählen, dann eine von vier Antworten zur eigenen Lage.
    Vier Module, die ohne KI-Auswertung gehen: Video (sonst Skript), Warm-Up, Training, Test.
+   Wer nach einem Arbeitsblatt sucht, bekommt es als zusätzliche Antwort über den vieren.
    Ein ganzes Thema klappt die Liste seiner Checks auf, ein einzelner Check führt
    direkt ins Modul. Die Wahl steht in der Adresse (?thema=<lernbereich>[:<nr>]&lage=…), damit „Zurück“ sie wiederfindet.
    Darüber nur die Begrüßung; „Weiter“ mit der zuletzt geöffneten Stelle steht auf Meine Checks. */
@@ -11,11 +12,11 @@ const deute = StartSuche(LERNBEREICHE);
 const esc = t => String(t).replace(/[&<>"]/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]));
 const symbol = i => `<i class="fa-solid ${i}" aria-hidden="true"></i>`;
 const EINSTIEG = { video: 'Kurzes Erklärvideo', skript: 'Erklärung im Skript' };
-const FRAGE = { verstehen: 'Was verstehst du noch nicht?', unsicher: 'Wobei bist du noch unsicher?', ueben: 'Was willst du üben?', pruefen: 'Was willst du prüfen?' };
+const FRAGE = { verstehen: 'Was verstehst du noch nicht?', unsicher: 'Wobei bist du noch unsicher?', ueben: 'Was willst du üben?', pruefen: 'Was willst du prüfen?', blatt: 'Welches Arbeitsblatt brauchst du?' };
 const seite = $('start'), feld = $('startFeld'), box = $('startTreffer'), listbox = $('startListe'), hinweis = $('startHinweis'), bereich = $('startLage');
-let liste = [], aktiv = -1, wahl = null, lage = null, offen = null;
+let liste = [], aktiv = -1, wahl = null, lage = null, offen = null, mitBlatt = false;
 
-const ziel = (lb, check, m) => `/lernbereiche/${lb.gebiet}/${lb.slug}/${{ verstehen: check.start, unsicher: 'warmup', ueben: 'training', pruefen: 'test' }[m]}.html#check-${check.nr}`;
+const ziel = (lb, check, m) => m === 'blatt' ? check.blatt : `/lernbereiche/${lb.gebiet}/${lb.slug}/${{ verstehen: check.start, unsicher: 'warmup', ueben: 'training', pruefen: 'test' }[m]}.html#check-${check.nr}`;
 
 const zeigeGanz = el => el?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
@@ -50,6 +51,8 @@ function markiere(i) {
 /* ── Wahl und Lage ── */
 function waehle({ lb, check }) {
   wahl = { lb, check: check || (lb.checks.length === 1 ? lb.checks[0] : null) };
+  mitBlatt = lage === 'blatt' && (wahl.check ? [wahl.check] : lb.checks).some(c => c.blatt);
+  if (lage === 'blatt' && !mitBlatt) lage = null;
   offen = !wahl.check && FRAGE[lage] ? lage : null;
   feld.value = check ? check.name : lb.name;
   $('startLeeren').hidden = false;
@@ -72,6 +75,7 @@ function zeichne() {
   const nurVideos = lb.checks.every(c => c.start === 'video'), nurSkript = lb.checks.every(c => c.start === 'skript');
   /* Je Antwort: Schlüssel, Icon, Satz, Zusatz, auf dem Handy stattdessen nur der Modulname */
   const antworten = [
+    ...(mitBlatt ? [['blatt', 'fa-file-lines', 'Ich will ein Arbeitsblatt', 'Zum Ausdrucken, mit Lösungsblatt', 'Zum Ausdrucken']] : []),
     ['verstehen', 'fa-lightbulb', 'Ich verstehe es noch nicht', check ? EINSTIEG[check.start] : nurVideos ? 'Kurze Erklärvideos' : 'Kurz erklärt, Check für Check',
       (check ? check.start === 'video' : nurVideos) ? 'Video' : check || nurSkript ? 'Skript' : 'Video oder Skript'],
     ['unsicher', 'fa-fire', 'Ich bin noch unsicher', 'Warm-Up: Schritt für Schritt', 'Warm-Up'],
@@ -81,11 +85,11 @@ function zeichne() {
   const karte = ([k, i, titel, text, modul]) => {
     const innen = `${symbol(i)}<span><b>${titel}</b><small class="start-a__lang">${text}</small><small class="start-a__kurz">${modul}</small></span>`;
     const href = check && ziel(lb, check, k);
-    const passt = !offen && k === lage ? ' ist-passend' : '';
+    const passt = (!offen && k === lage ? ' ist-passend' : '') + (k === 'blatt' ? ' start-a--breit' : '');
     return href ? `<a class="start-a${passt}" href="${href}">${innen}${symbol('fa-arrow-right')}</a>`
       : `<button type="button" class="start-a${passt}" data-lage="${k}" aria-expanded="${offen === k}">${innen}${symbol(offen === k ? 'fa-chevron-up' : 'fa-chevron-down')}</button>`;
   };
-  const checks = m => `<div class="start-checks"><h3>${FRAGE[m]}</h3><div>${lb.checks.map(c => `<a href="${ziel(lb, c, m)}"><b>${c.nr}</b>${esc(c.name)}</a>`).join('')}</div></div>`;
+  const checks = m => `<div class="start-checks"><h3>${FRAGE[m]}</h3><div>${lb.checks.filter(c => ziel(lb, c, m)).map(c => `<a href="${ziel(lb, c, m)}"><b>${c.nr}</b>${esc(c.name)}</a>`).join('')}</div></div>`;
   /* Checks immer unter allen vier Antworten, damit beim Wechsel nichts springt */
   bereich.innerHTML = `<h2>Wo stehst du gerade?</h2><p class="start-lage__ort">${check ? `${esc(check.name)}, Check ${check.nr} in ${esc(lb.name)}` : esc(lb.name)}</p><div class="start-antworten">${antworten.map(karte).join('')}${offen ? checks(offen) : ''}</div>`;
 }
