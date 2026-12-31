@@ -55,9 +55,9 @@
     ]
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Prüfer ausgeschlafen ist, 66,8 % beträgt, dass die Wahrscheinlichkeit, dass ein Prüfling besteht und ein Prüfer ausgeschlafen ist, 11,55 % beträgt und dass die Wahrscheinlichkeit, dass ein Prüfling besteht oder ein Prüfer ausgeschlafen ist, 90,25 % beträgt. Berechne",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass der Prüfer ausgeschlafen ist, 66,8 % beträgt, dass die Wahrscheinlichkeit, dass der Prüfling besteht und der Prüfer ausgeschlafen ist, 11,55 % beträgt und dass die Wahrscheinlichkeit, dass der Prüfling besteht oder der Prüfer ausgeschlafen ist, 90,25 % beträgt. Berechne",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Prüfling besteht.",
+      "die Wahrscheinlichkeit, dass der Prüfling besteht.",
       "$ P(\\overline{A}) $."
     ],
     "antworten": [
@@ -121,7 +121,7 @@
     ]
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}29 $, dass die Wahrscheinlichkeit, dass weiße, matte Farbe im Sonderangebot ist, 17,69 % beträgt und dass $ P(A\\cup B) = 0{,}6237 $. Berechne",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}29 $, dass die Wahrscheinlichkeit, dass weiße, matte Farbe im Sonderangebot ist, 17,69 % beträgt und dass $ P(A\\cup B) = 0{,}6237 $. Berechne",
     "fragen": [
       "die Wahrscheinlichkeit, dass matte Farbe im Sonderangebot ist.",
       "$ P(\\overline{A}) $."
@@ -143,14 +143,14 @@
     ]
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Glas einen Riss hat, 34 % beträgt, dass $ P(A\\cap B) = 0{,}1326 $ und dass $ P(A\\cup B) = 0{,}439 $. Berechne",
+    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Glas einen Riss hat, 4 % beträgt, dass $ P(A\\cap B) = 0{,}0036 $ und dass $ P(A\\cup B) = 0{,}0592 $. Berechne",
     "fragen": [
       "die Wahrscheinlichkeit, dass ein Glas einen Blaseneinschluss hat.",
       "$ P(\\overline{A}\\cap\\overline{B}) $."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2316:0,0001}",
-      "{1:NUMERICAL:=0,5610:0,0001}"
+      "{1:NUMERICAL:=0,0228:0,0001}",
+      "{1:NUMERICAL:=0,9408:0,0001}"
     ]
   },
   {

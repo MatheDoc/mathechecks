@@ -85,12 +85,12 @@
     ]
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. In einer Erhebung wurden insgesamt 241 Fälle beobachtet: 88 Fälle, in denen ein Prüfling besteht und ein Prüfer ausgeschlafen ist; 73 Fälle, in denen ein Prüfling besteht und ein Prüfer nicht ausgeschlafen ist; 66 Fälle, in denen ein Prüfling durchfällt und ein Prüfer ausgeschlafen ist; 14 Fälle, in denen ein Prüfling durchfällt und ein Prüfer nicht ausgeschlafen ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. In einer Erhebung wurden insgesamt 241 Fälle beobachtet: 88 Fälle, in denen der Prüfling besteht und der Prüfer ausgeschlafen ist; 73 Fälle, in denen der Prüfling besteht und der Prüfer nicht ausgeschlafen ist; 66 Fälle, in denen der Prüfling durchfällt und der Prüfer ausgeschlafen ist; 14 Fälle, in denen der Prüfling durchfällt und der Prüfer nicht ausgeschlafen ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Prüfer nicht ausgeschlafen ist.",
-      "ein Prüfling durchfällt und ein Prüfer ausgeschlafen ist.",
-      "ein Prüfling besteht oder ein Prüfer nicht ausgeschlafen ist.",
-      "entweder ein Prüfling durchfällt oder ein Prüfer nicht ausgeschlafen ist.",
+      "der Prüfer nicht ausgeschlafen ist.",
+      "der Prüfling durchfällt und der Prüfer ausgeschlafen ist.",
+      "der Prüfling besteht oder der Prüfer nicht ausgeschlafen ist.",
+      "entweder der Prüfling durchfällt oder der Prüfer nicht ausgeschlafen ist.",
       "weder der Prüfling besteht noch der Prüfer ausgeschlafen ist."
     ],
     "antworten": [
@@ -187,7 +187,7 @@
     ]
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. In einer Erhebung wurden insgesamt 179 Fälle beobachtet: 67 Fälle, in denen weiße, matte Farbe im Sonderangebot ist; 65 Fälle, in denen weiße, glänzende Farbe im Sonderangebot ist; 27 Fälle, in denen beige, matte Farbe im Sonderangebot ist; 20 Fälle, in denen beige, glänzende Farbe im Sonderangebot ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. In einer Erhebung wurden insgesamt 179 Fälle beobachtet: 67 Fälle, in denen weiße, matte Farbe im Sonderangebot ist; 65 Fälle, in denen weiße, glänzende Farbe im Sonderangebot ist; 27 Fälle, in denen beige, matte Farbe im Sonderangebot ist; 20 Fälle, in denen beige, glänzende Farbe im Sonderangebot ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "beige Farbe im Sonderangebot ist.",
       "beige, glänzende Farbe im Sonderangebot ist.",
@@ -221,7 +221,7 @@
     ]
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. In einer Erhebung wurden insgesamt 141 Fälle beobachtet: 24 Fälle, in denen ein Glas beide Fehler aufweist; 17 Fälle, in denen ein Glas einen Riss, aber keinen Blaseneinschluss hat; 16 Fälle, in denen ein Glas keinen Riss, aber einen Blaseneinschluss hat; 84 Fälle, in denen ein Glas keinen Fehler aufweist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. In einer Erhebung wurden insgesamt 3 525 Fälle beobachtet: 6 Fälle, in denen ein Glas beide Fehler aufweist; 100 Fälle, in denen ein Glas einen Riss, aber keinen Blaseneinschluss hat; 103 Fälle, in denen ein Glas keinen Riss, aber einen Blaseneinschluss hat; 3 316 Fälle, in denen ein Glas keinen Fehler aufweist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Glas einen Blaseneinschluss hat.",
       "ein Glas einen Riss, aber keinen Blaseneinschluss hat.",
@@ -230,11 +230,11 @@
       "ein Glas weder einen Riss noch einen Blaseneinschluss hat."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2837:0,0010}",
-      "{1:NUMERICAL:=0,1206:0,0010}",
-      "{1:NUMERICAL:=0,8794:0,0010}",
-      "{1:NUMERICAL:=0,2340:0,0010}",
-      "{1:NUMERICAL:=0,5957:0,0010}"
+      "{1:NUMERICAL:=0,0309:0,0010}",
+      "{1:NUMERICAL:=0,0284:0,0010}",
+      "{1:NUMERICAL:=0,9716:0,0010}",
+      "{1:NUMERICAL:=0,0576:0,0010}",
+      "{1:NUMERICAL:=0,9407:0,0010}"
     ]
   },
   {
@@ -255,12 +255,12 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. In einer Erhebung wurden insgesamt 232 Fälle beobachtet: 21 Fälle, in denen eine Smartwatch fehlerfrei ist und aussortiert wird; 185 Fälle, in denen eine Smartwatch fehlerfrei ist und nicht aussortiert wird; 24 Fälle, in denen eine Smartwatch fehlerbehaftet ist und aussortiert wird; 2 Fälle, in denen eine Smartwatch fehlerbehaftet ist und nicht aussortiert wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. In einer Erhebung wurden insgesamt 232 Fälle beobachtet: 21 Fälle, in denen eine Smartwatch fehlerfrei ist und aussortiert wird; 185 Fälle, in denen eine Smartwatch fehlerfrei ist und nicht aussortiert wird; 24 Fälle, in denen eine Smartwatch fehlerhaft ist und aussortiert wird; 2 Fälle, in denen eine Smartwatch fehlerhaft ist und nicht aussortiert wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "eine Smartwatch fehlerfrei ist.",
       "eine Smartwatch fehlerfrei ist und aussortiert wird.",
       "eine Smartwatch fehlerfrei ist oder nicht aussortiert wird.",
-      "eine Smartwatch entweder fehlerbehaftet ist oder aussortiert wird.",
+      "eine Smartwatch entweder fehlerhaft ist oder aussortiert wird.",
       "eine Smartwatch weder fehlerfrei ist noch aussortiert wird."
     ],
     "antworten": [

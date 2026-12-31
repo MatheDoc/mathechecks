@@ -180,11 +180,11 @@
     }
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(A)$.",
-      "die Wahrscheinlichkeit, dass ein Prüfling besteht und ein Prüfer ausgeschlafen ist",
-      "die Wahrscheinlichkeit, dass ein Prüfling besteht oder ein Prüfer ausgeschlafen ist",
+      "die Wahrscheinlichkeit, dass der Prüfling besteht und der Prüfer ausgeschlafen ist",
+      "die Wahrscheinlichkeit, dass der Prüfling besteht oder der Prüfer ausgeschlafen ist",
       "$P(B \\cap \\overline{B})$."
     ],
     "antworten": [
@@ -396,7 +396,7 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "die Wahrscheinlichkeit, dass glänzende Farbe im Sonderangebot ist",
       "$P(\\overline{A} \\cap B)$.",
@@ -476,18 +476,18 @@
       "$P(B \\cap \\overline{B})$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2336:0,0001}",
-      "{1:NUMERICAL:=0,6630:0,0001}",
-      "{1:NUMERICAL:=0,8966:0,0001}",
+      "{1:NUMERICAL:=0,8998:0,0001}",
+      "{1:NUMERICAL:=0,0980:0,0001}",
+      "{1:NUMERICAL:=0,9978:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.22,
-        "pba": 0.47,
-        "pbna": 0.85,
+        "pa": 0.02,
+        "pba": 0.11,
+        "pbna": 0.1,
         "givenSlots": [
           1,
           2,
@@ -543,8 +543,8 @@
     "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(\\overline{A})$.",
-      "die Wahrscheinlichkeit, dass eine Smartwatch fehlerbehaftet ist und nicht aussortiert wird",
-      "die Wahrscheinlichkeit, dass eine Smartwatch fehlerbehaftet ist oder aussortiert wird",
+      "die Wahrscheinlichkeit, dass eine Smartwatch fehlerhaft ist und nicht aussortiert wird",
+      "die Wahrscheinlichkeit, dass eine Smartwatch fehlerhaft ist oder aussortiert wird",
       "$P(A \\cap \\overline{A})$."
     ],
     "antworten": [

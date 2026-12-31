@@ -46,6 +46,9 @@ def sample_ab_case(rng: random.Random, scenario: ABScenarioTemplate) -> ABCase:
     p_a = Decimal(_in_bereich(rng.randint(20, 80), 20, 80, bereiche.get("pa"))) * _Q2
     p_b_given_a = Decimal(_in_bereich(rng.randint(15, 85), 15, 85, bereiche.get("pba"))) * _Q2
     p_b_given_not_a = Decimal(_in_bereich(rng.randint(15, 85), 15, 85, bereiche.get("pbna"))) * _Q2
+    # In engen Bereichen können beide Werte zusammenfallen; dann wären A und B unabhängig
+    if p_b_given_not_a == p_b_given_a:
+        p_b_given_not_a += Decimal("0.05") if p_b_given_a < Decimal("0.9") else Decimal("-0.05")
 
     p_not_a = _round4(Decimal("1") - p_a)
     p_not_b_given_a = _round4(Decimal("1") - p_b_given_a)
@@ -73,8 +76,9 @@ def sample_ab_case(rng: random.Random, scenario: ABScenarioTemplate) -> ABCase:
 
 def sample_ab_case_independent(rng: random.Random, scenario: ABScenarioTemplate) -> ABCase:
     """Wie sample_ab_case, aber mit P(B|A) = P(B|¬A) (stochastische Unabhängigkeit)."""
-    p_a = Decimal(rng.randint(20, 80)) * _Q2
-    p_b = Decimal(rng.randint(15, 85)) * _Q2
+    bereiche = scenario.bereiche
+    p_a = Decimal(_in_bereich(rng.randint(20, 80), 20, 80, bereiche.get("pa"))) * _Q2
+    p_b = Decimal(_in_bereich(rng.randint(15, 85), 15, 85, bereiche.get("pba"))) * _Q2
 
     # Unabhängigkeit: bedingte Wahrscheinlichkeiten gleich der Randwahrscheinlichkeit
     p_b_given_a = p_b
@@ -169,6 +173,19 @@ def ab_intro(scenario: ABScenarioTemplate) -> str:
         f"<ul><li>$A$: {scenario.event_a}</li>"
         f"<li>$B$: {scenario.event_b}</li></ul>"
     )
+
+
+def entweder_oder(pa: str, pb: str) -> str:
+    """„ein Glas entweder einen Riss hat oder einen Blaseneinschluss hat“: Das gemeinsame Subjekt steht
+    vorn, damit nicht zwei verschiedene Gläser gemeint scheinen; ohne gemeinsames Subjekt „entweder pa oder pb“."""
+    a, b = pa.split(), pb.split()
+    n = 0
+    while n < min(len(a), len(b)) and a[n] == b[n]:
+        n += 1
+    while n and not a[n - 1][0].isupper():
+        n -= 1
+    vorn = " ".join(a[:n]) + " " if n else ""
+    return f"{vorn}entweder {' '.join(a[n:])} oder {' '.join(b[n:])}"
 
 
 def baum_slots(case: ABCase) -> dict[int, float]:

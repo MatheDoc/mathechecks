@@ -71,6 +71,25 @@ _OB_SAETZE = {
 }
 
 
+# Gruppen der ersten Stufe, die im Baum enden und deshalb keinen Eintrag in gruppe_gen haben
+_GRUPPE_GEN = {
+    ("fahrpruefung", "B"): "der im ersten Versuch erfolgreichen Fahrschüler",
+    ("qualitaet", "F"): "der bei der ersten Prüfung fehlerfreien Teile",
+}
+
+# Ereignisse, die als Relativsatz zu „Besuche“ schief klingen
+_UNTER_ALLEN = {
+    ("bibliothek", "sind verspätet zurückgegebene Ausleihen"): "allen verspätet zurückgegebenen Ausleihen",
+    ("bibliothek", "sind rechtzeitig zurückgegebene Ausleihen"): "allen rechtzeitig zurückgegebenen Ausleihen",
+}
+
+
+def _dativ_plural(der_alle: str) -> str:
+    """„der Mitglieder“ -> „Mitgliedern“."""
+    nomen = der_alle.removeprefix("der ")
+    return nomen if nomen.endswith("n") else nomen + "n"
+
+
 def _ans_ende(teil: str) -> str:
     """„nimmt an Wettkämpfen teil“ -> „an Wettkämpfen teilnimmt“."""
     woerter = teil.split()
@@ -206,7 +225,8 @@ class KomplexeSachverhalteGenerator(TaskGenerator):
         for e, bl in h.ereignisse:
             a = _wkt(werte, [b for b in bl if b[0] == g1[0]]) / kanten[g1]
             b = _wkt(werte, [b for b in bl if b[0] == g2[0]]) / kanten[g2]
-            if abs(a - b) >= Fraction(1, 10):
+            # Fällt das Ereignis mit einer Gruppe zusammen, stünde der gesuchte Anteil schon im Text
+            if abs(a - b) >= Fraction(1, 10) and {a, b} != {0, 1}:
                 kand.append((e, bl))
         if not kand:
             return None
@@ -303,10 +323,11 @@ class KomplexeSachverhalteGenerator(TaskGenerator):
 
         def frage_bedingt(paar) -> str:
             e, _, g, _ = paar
-            return (
-                f"Bestimme, welcher Anteil {sz.der_alle}, die {_nebensatz(e.pl)}, "
-                f"{_nebensatz(sz.pl[g])}."
+            gruppe = _GRUPPE_GEN.get((sz.key, g)) or sz.gruppe_gen[g]
+            alle = _UNTER_ALLEN.get(
+                (sz.key, e.pl), f"allen {_dativ_plural(sz.der_alle)}, die {_nebensatz(e.pl)}"
             )
+            return f"Bestimme den Anteil {gruppe} unter {alle}."
 
         fragen = [
             "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",

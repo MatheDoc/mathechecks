@@ -98,7 +98,7 @@ SZENARIEN: list[Szenario] = [
         subjekt=("ein Mitglied", "es"),
         key="sportverein", personen=True, form="T2", baum="K(W F) J(W F) A(W F)",
         intro=(
-            "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), "
+            "Ein Sportverein hat die Daten seiner Mitglieder ausgewertet. Sie sind Kinder (K), "
             "Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied "
             "an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F)."
         ),
@@ -228,11 +228,11 @@ SZENARIEN: list[Szenario] = [
         alle_gen="aller Besuche", der_alle="der Besuche",
         gruppe_gen={"": "der Besuche", "B": "der Buchausleihen", "M": "der Ausleihen anderer Medien"},
         pl={"B": "sind Buchausleihen", "M": "sind Ausleihen anderer Medien",
-            "N": "sind Besuche ohne Ausleihe",
+            "N": "enden ohne Ausleihe",
             "B/R": "werden rechtzeitig zurückgegeben", "B/V": "werden verspätet zurückgegeben",
             "M/R": "werden rechtzeitig zurückgegeben", "M/V": "werden verspätet zurückgegeben"},
         sg={"B": "ist eine Buchausleihe", "M": "ist eine Ausleihe anderer Medien",
-            "N": "ist ein Besuch ohne Ausleihe",
+            "N": "endet ohne Ausleihe",
             "B/R": "wird rechtzeitig zurückgegeben", "B/V": "wird verspätet zurückgegeben",
             "M/R": "wird rechtzeitig zurückgegeben", "M/V": "wird verspätet zurückgegeben"},
         pfad_pl={"B/R": "sind rechtzeitig zurückgegebene Buchausleihen",
@@ -298,21 +298,21 @@ SZENARIEN: list[Szenario] = [
         alle_gen="aller Buchungen", der_alle="der Buchungen",
         gruppe_gen={"": "der Buchungen", "Z": "der Einzelzimmerbuchungen", "D": "der Doppelzimmerbuchungen"},
         pl={"Z": "sind Einzelzimmerbuchungen", "D": "sind Doppelzimmerbuchungen",
-            "Z/F": "sind mit Frühstück gebucht", "Z/N": "sind ohne Verpflegung gebucht",
-            "D/F": "sind mit Frühstück gebucht", "D/H": "sind mit Halbpension gebucht", "D/N": "sind ohne Verpflegung gebucht"},
+            "Z/F": "sind mit Frühstück", "Z/N": "sind ohne Verpflegung",
+            "D/F": "sind mit Frühstück", "D/H": "sind mit Halbpension", "D/N": "sind ohne Verpflegung"},
         sg={"Z": "ist eine Einzelzimmerbuchung", "D": "ist eine Doppelzimmerbuchung",
-            "Z/F": "ist mit Frühstück gebucht", "Z/N": "ist ohne Verpflegung gebucht",
-            "D/F": "ist mit Frühstück gebucht", "D/H": "ist mit Halbpension gebucht", "D/N": "ist ohne Verpflegung gebucht"},
-        pfad_pl={"Z/F": "sind Einzelzimmer mit Frühstück", "Z/N": "sind Einzelzimmer ohne Verpflegung",
-                 "D/F": "sind Doppelzimmer mit Frühstück", "D/H": "sind Doppelzimmer mit Halbpension",
-                 "D/N": "sind Doppelzimmer ohne Verpflegung"},
-        pfad_sg={"Z/F": "ist ein Einzelzimmer mit Frühstück", "Z/N": "ist ein Einzelzimmer ohne Verpflegung",
-                 "D/F": "ist ein Doppelzimmer mit Frühstück", "D/H": "ist ein Doppelzimmer mit Halbpension",
-                 "D/N": "ist ein Doppelzimmer ohne Verpflegung"},
+            "Z/F": "ist mit Frühstück", "Z/N": "ist ohne Verpflegung",
+            "D/F": "ist mit Frühstück", "D/H": "ist mit Halbpension", "D/N": "ist ohne Verpflegung"},
+        pfad_pl={"Z/F": "sind Einzelzimmerbuchungen mit Frühstück", "Z/N": "sind Einzelzimmerbuchungen ohne Verpflegung",
+                 "D/F": "sind Doppelzimmerbuchungen mit Frühstück", "D/H": "sind Doppelzimmerbuchungen mit Halbpension",
+                 "D/N": "sind Doppelzimmerbuchungen ohne Verpflegung"},
+        pfad_sg={"Z/F": "ist eine Einzelzimmerbuchung mit Frühstück", "Z/N": "ist eine Einzelzimmerbuchung ohne Verpflegung",
+                 "D/F": "ist eine Doppelzimmerbuchung mit Frühstück", "D/H": "ist eine Doppelzimmerbuchung mit Halbpension",
+                 "D/N": "ist eine Doppelzimmerbuchung ohne Verpflegung"},
         ereignisse=[
-            Ereignis("sind mit Frühstück gebucht", "ist mit Frühstück gebucht", ("Z/F", "D/F")),
-            Ereignis("sind ohne Verpflegung gebucht", "ist ohne Verpflegung gebucht", ("Z/N", "D/N")),
-            Ereignis("sind mit Verpflegung gebucht", "ist mit Verpflegung gebucht", ("Z/F", "D/F", "D/H")),
+            Ereignis("sind mit Frühstück", "ist mit Frühstück", ("Z/F", "D/F")),
+            Ereignis("sind ohne Verpflegung", "ist ohne Verpflegung", ("Z/N", "D/N")),
+            Ereignis("sind mit Verpflegung", "ist mit Verpflegung", ("Z/F", "D/F", "D/H")),
         ],
         n_werte=[400, 500, 800, 1000, 2000, 4000],
         bereiche={"Z": (0.2, 0.5), "D/H": (0.1, 0.3)},
@@ -327,7 +327,7 @@ SZENARIEN: list[Szenario] = [
             "Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht "
             "bestanden (N). Wer bestanden hat, tritt nicht mehr an."
         ),
-        gesamt="Ausgewertet wurden {N} Fahrschüler.",
+        gesamt="Erfasst wurden {N} Fahrschüler.",
         alle_gen="aller Fahrschüler", der_alle="der Fahrschüler",
         gruppe_gen={"": "der Fahrschüler",
                     "N": "der im ersten Versuch durchgefallenen Fahrschüler",
@@ -361,7 +361,7 @@ SZENARIEN: list[Szenario] = [
             "Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und "
             "erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert."
         ),
-        gesamt="Ausgewertet wurden {N} Bauteile.",
+        gesamt="Erfasst wurden {N} Bauteile.",
         alle_gen="aller Bauteile", der_alle="der Bauteile",
         gruppe_gen={"": "der Bauteile",
                     "M": "der bei der ersten Prüfung mangelhaften Teile",
@@ -402,7 +402,7 @@ SZENARIEN: list[Szenario] = [
             "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) "
             "oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil "
             "gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil "
-            "vorrätig (V) war oder bestellt (B) werden musste."
+            "vorrätig (V) war oder bestellt (B) werden musste. Für Wartungen sind alle Ersatzteile vorrätig."
         ),
         gesamt="Ausgewertet wurden {N} Aufträge.",
         alle_gen="aller Aufträge", der_alle="der Aufträge",
@@ -506,7 +506,7 @@ def _pfeil(pfad: Pfad) -> str:
 _PARTIKEL = {"teil", "durch", "aus", "an", "ab", "zurück", "mit"}
 _FINIT = {
     "sind", "ist", "werden", "nehmen", "trainieren", "nutzen", "fallen", "bestehen",
-    "gehen", "bleiben", "können", "müssen", "brauchen", "haben", "erreichen",
+    "gehen", "bleiben", "enden", "können", "müssen", "brauchen", "haben", "erreichen",
 }
 
 

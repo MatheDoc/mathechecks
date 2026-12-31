@@ -225,7 +225,7 @@
     }
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>",
     "fragen": [
       "",
       "",
@@ -495,7 +495,7 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>",
     "fragen": [
       "",
       "",
@@ -596,22 +596,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4300:0,0001}",
-      "{1:NUMERICAL:=0,5700:0,0001}",
-      "{1:NUMERICAL:=0,3700:0,0001}",
-      "{1:NUMERICAL:=0,6100:0,0001}",
-      "{1:NUMERICAL:=0,2709:0,0001}",
-      "{1:NUMERICAL:=0,3477:0,0001}",
-      "{1:NUMERICAL:=0,2223:0,0001}"
+      "{1:NUMERICAL:=0,0500:0,0001}",
+      "{1:NUMERICAL:=0,9500:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}",
+      "{1:NUMERICAL:=0,0700:0,0001}",
+      "{1:NUMERICAL:=0,0455:0,0001}",
+      "{1:NUMERICAL:=0,0665:0,0001}",
+      "{1:NUMERICAL:=0,8835:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.43,
-        "pba": 0.37,
-        "pbna": 0.61,
+        "pa": 0.05,
+        "pba": 0.09,
+        "pbna": 0.07,
         "givenSlots": [
           4,
           6,

@@ -19,22 +19,22 @@
     ]
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Die Wahrscheinlichkeit, dass ein Passagier ohne gültigen Fahrschein eine Maske trägt, beträgt 35 %. Die Wahrscheinlichkeit, dass ein Passagier keinen gültigen Fahrschein hat, beträgt 50 %. Die Wahrscheinlichkeit, dass ein Passagier eine Maske trägt, beträgt 45 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Die Wahrscheinlichkeit, dass ein Passagier mit gültigem Fahrschein keine Maske trägt, beträgt 8 %. Die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat und eine Maske trägt, beträgt 82,8 %. Die Wahrscheinlichkeit, dass ein Passagier eine Maske trägt, beträgt 87,1 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Passagier ohne gültigen Fahrschein eine Maske trägt, beträgt 35 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Passagier mit gültigem Fahrschein eine Maske trägt.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Passagier, der keine Maske trägt, einen gültigen Fahrschein hat.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat.",
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Passagier eine Maske trägt, beträgt 87,1 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Passagier ohne gültigen Fahrschein eine Maske trägt.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Passagier, der keine Maske trägt, auch keinen gültigen Fahrschein hat.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Passagier keinen gültigen Fahrschein hat und eine Maske trägt.",
       "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat einen Einfluss darauf, ob er eine Maske trägt.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Passagier, der eine Maske trägt, auch einen gültigen Fahrschein hat, beträgt 55,0 %."
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Passagier, der eine Maske trägt, auch einen gültigen Fahrschein hat, beträgt etwa 95,1 %."
     ],
     "antworten": [
-      "{1:MC:~$P_{B}(\\overline{A})$~$P(B)$~$P(\\overline{A}\\cap B)$~=$P_{\\overline{A}}(B)$}",
-      "{1:NUMERICAL:=0,5500:0,0001}",
-      "{1:NUMERICAL:=0,4091:0,0001}",
-      "{1:NUMERICAL:=0,5000:0,0001}",
+      "{1:MC:~$P(A\\cap B)$~$P(A)$~=$P(B)$~$P_A(B)$}",
+      "{1:NUMERICAL:=0,4300:0,0001}",
+      "{1:NUMERICAL:=0,4419:0,0001}",
+      "{1:NUMERICAL:=0,0430:0,0001}",
       "{1:MC:~=Richtig~Falsch}",
-      "{1:MC:~Richtig~=Falsch}"
+      "{1:MC:~=Richtig~Falsch}"
     ]
   },
   {
@@ -57,20 +57,20 @@
     ]
   },
   {
-    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>Die Wahrscheinlichkeit, dass ein Paket als Standardsendung verschickt und am Tag nach der Abgabe zugestellt wird, beträgt 15 %. Die Wahrscheinlichkeit, dass eine Standardsendung am Tag nach der Abgabe zugestellt wird, beträgt 50 %. Die Wahrscheinlichkeit, dass ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird, beträgt 42 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>Die Wahrscheinlichkeit, dass ein Paket als Standardsendung verschickt wird, beträgt 80 %. Die Wahrscheinlichkeit, dass eine Standardsendung nicht am Tag nach der Abgabe zugestellt wird, beträgt 36 %. Die Wahrscheinlichkeit, dass ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird, beträgt 1,6 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass eine Standardsendung am Tag nach der Abgabe zugestellt wird, beträgt 50 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass eine Expresssendung nicht am Tag nach der Abgabe zugestellt wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein am Tag nach der Abgabe zugestelltes Paket eine Expresssendung ist.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Paket als Standardsendung verschickt und nicht am Tag nach der Abgabe zugestellt wird.",
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass eine Standardsendung nicht am Tag nach der Abgabe zugestellt wird, beträgt 36 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass eine Standardsendung am Tag nach der Abgabe zugestellt wird.",
+      "Bestimme die Wahrscheinlichkeit, dass ein nicht am Tag nach der Abgabe zugestelltes Paket eine Expresssendung ist.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Paket nicht am Tag nach der Abgabe zugestellt wird.",
       "Überprüfe die folgende Behauptung: Ob ein Paket als Expresssendung verschickt wird, hat einen Einfluss darauf, ob es am Tag nach der Abgabe zugestellt wird.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein am Tag nach der Abgabe zugestelltes Paket eine Standardsendung ist, beträgt 50,0 %."
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass eine Expresssendung am Tag nach der Abgabe zugestellt wird, beträgt etwa 26,4 %."
     ],
     "antworten": [
-      "{1:MC:~$P(B)$~=$P_{\\overline{A}}(B)$~$P_{B}(\\overline{A})$~$P(\\overline{A}\\cap B)$}",
-      "{1:NUMERICAL:=0,6000:0,0001}",
-      "{1:NUMERICAL:=0,6512:0,0001}",
-      "{1:NUMERICAL:=0,1500:0,0001}",
+      "{1:MC:~$P_{\\overline{B}}(\\overline{A})$~$P(\\overline{B})$~=$P_{\\overline{A}}(\\overline{B})$~$P(\\overline{A}\\cap \\overline{B})$}",
+      "{1:NUMERICAL:=0,6400:0,0001}",
+      "{1:NUMERICAL:=0,0526:0,0001}",
+      "{1:NUMERICAL:=0,3040:0,0001}",
       "{1:MC:~=Richtig~Falsch}",
       "{1:MC:~Richtig~=Falsch}"
     ]
@@ -95,14 +95,14 @@
     ]
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Die Wahrscheinlichkeit, dass bei einem ausgeschlafenen Prüfer ein Prüfling durchfällt, beträgt 70 %. Die Wahrscheinlichkeit, dass bei einem nicht ausgeschlafenen Prüfer ein Prüfling durchfällt, beträgt 70 %. Die Wahrscheinlichkeit, dass ein Prüfer nicht ausgeschlafen ist, beträgt 15 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Die Wahrscheinlichkeit, dass der Prüfling bei einem ausgeschlafenen Prüfer durchfällt, beträgt 70 %. Die Wahrscheinlichkeit, dass der Prüfling bei einem nicht ausgeschlafenen Prüfer durchfällt, beträgt 70 %. Die Wahrscheinlichkeit, dass der Prüfer nicht ausgeschlafen ist, beträgt 15 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass bei einem ausgeschlafenen Prüfer ein Prüfling durchfällt, beträgt 70 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Prüfer nicht ausgeschlafen ist, wenn ein Prüfling durchfällt.",
-      "Bestimme die Wahrscheinlichkeit, dass bei einem nicht ausgeschlafenen Prüfer ein Prüfling besteht.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Prüfling durchfällt und ein Prüfer ausgeschlafen ist.",
-      "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen dem Bestehen einer Prüfung und der Müdigkeit eines Prüfers.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Prüfer nicht ausgeschlafen ist, wenn ein Prüfling besteht, beträgt 15,0 %."
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass der Prüfling bei einem ausgeschlafenen Prüfer durchfällt, beträgt 70 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass der Prüfer nicht ausgeschlafen ist, wenn der Prüfling durchfällt.",
+      "Bestimme die Wahrscheinlichkeit, dass der Prüfling bei einem nicht ausgeschlafenen Prüfer besteht.",
+      "Bestimme die Wahrscheinlichkeit, dass der Prüfling durchfällt und der Prüfer ausgeschlafen ist.",
+      "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen dem Bestehen der Prüfung und der Müdigkeit des Prüfers.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass der Prüfer nicht ausgeschlafen ist, wenn der Prüfling besteht, beträgt 15,0 %."
     ],
     "antworten": [
       "{1:MC:~$P(\\overline{A}\\cap B)$~$P(\\overline{A})$~$P_{\\overline{A}}(B)$~=$P_B(\\overline{A})$}",
@@ -133,29 +133,29 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel gewinnt, beträgt 90 %. Die Wahrscheinlichkeit, dass die Mannschaft ein Spiel nicht gewinnt, beträgt 17,5 %. Die Wahrscheinlichkeit, dass ein nicht gewonnenes Spiel ein Auswärtsspiel ist, beträgt 60 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt, beträgt 30 %. Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel nicht gewinnt, beträgt 40 %. Die Wahrscheinlichkeit, dass ein Spiel ein Auswärtsspiel ist und die Mannschaft es nicht gewinnt, beträgt 36,5 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel gewinnt, beträgt 90 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel nicht gewinnt.",
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel nicht gewinnt, beträgt 40 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel gewinnt.",
       "Bestimme die Wahrscheinlichkeit, dass ein gewonnenes Spiel ein Auswärtsspiel ist.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Spiel ein Auswärtsspiel ist und die Mannschaft es nicht gewinnt.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist.",
       "Überprüfe die folgende Behauptung: Ob ein Spiel ein Heimspiel ist, hat einen Einfluss darauf, ob die Mannschaft es gewinnt.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass die Mannschaft ein Auswärtsspiel nicht gewinnt, beträgt 60,0 %."
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein nicht gewonnenes Spiel ein Auswärtsspiel ist, beträgt etwa 64,6 %."
     ],
     "antworten": [
-      "{1:MC:~$P(B)$~$P(A\\cap B)$~$P_{B}(A)$~=$P_A(B)$}",
-      "{1:NUMERICAL:=0,1000:0,0001}",
-      "{1:NUMERICAL:=0,2364:0,0001}",
-      "{1:NUMERICAL:=0,1050:0,0001}",
+      "{1:MC:~$P(\\overline{B})$~$P(A\\cap \\overline{B})$~=$P_A(\\overline{B})$~$P_{\\overline{B}}(A)$}",
+      "{1:NUMERICAL:=0,6000:0,0001}",
+      "{1:NUMERICAL:=0,3103:0,0001}",
+      "{1:NUMERICAL:=0,5000:0,0001}",
       "{1:MC:~=Richtig~Falsch}",
-      "{1:MC:~Richtig~=Falsch}"
+      "{1:MC:~=Richtig~Falsch}"
     ]
   },
   {
-    "einleitung": "Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>Die Wahrscheinlichkeit, dass ein Mitarbeiter in Teilzeit und in Präsenz arbeitet, beträgt 45,5 %. Die Wahrscheinlichkeit, dass ein Mitarbeiter in Präsenz in Vollzeit arbeitet, beträgt 35 %. Die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit arbeitet, beträgt 35 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>Die Wahrscheinlichkeit, dass ein Mitarbeiter in Teilzeit und in Präsenz arbeitet, beträgt 45,5 %. Die Wahrscheinlichkeit, dass ein Mitarbeiter, der in Präsenz arbeitet, eine Vollzeitkraft ist, beträgt 35 %. Die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit arbeitet, beträgt 35 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Mitarbeiter in Präsenz in Vollzeit arbeitet, beträgt 35 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Mitarbeiter im Home-Office in Teilzeit arbeitet.",
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Mitarbeiter, der in Präsenz arbeitet, eine Vollzeitkraft ist, beträgt 35 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Mitarbeiter, der im Home-Office arbeitet, eine Teilzeitkraft ist.",
       "Bestimme die Wahrscheinlichkeit, dass eine Teilzeitkraft in Präsenz arbeitet.",
       "Bestimme die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit und im Home-Office arbeitet.",
       "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen der Arbeitsstätte und dem Umfang der Arbeitszeit.",
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Die Wahrscheinlichkeit, dass glänzende Farbe im Sonderangebot weiß ist, beträgt 50 %. Die Wahrscheinlichkeit, dass beige Farbe im Sonderangebot glänzend ist, beträgt 10 %. Die Wahrscheinlichkeit, dass beige, matte Farbe im Sonderangebot ist, beträgt 45 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Die Wahrscheinlichkeit, dass glänzende Farbe im Sonderangebot weiß ist, beträgt 50 %. Die Wahrscheinlichkeit, dass beige Farbe im Sonderangebot glänzend ist, beträgt 10 %. Die Wahrscheinlichkeit, dass beige, matte Farbe im Sonderangebot ist, beträgt 45 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
       "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass glänzende Farbe im Sonderangebot weiß ist, beträgt 50 %.“ beschrieben wird.",
       "Bestimme die Wahrscheinlichkeit, dass weiße Farbe im Sonderangebot matt ist.",
@@ -247,29 +247,29 @@
     ]
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Die Wahrscheinlichkeit, dass ein Glas mit Riss keinen Blaseneinschluss hat, beträgt 20 %. Die Wahrscheinlichkeit, dass ein Glas einen Riss, aber keinen Blaseneinschluss hat, beträgt 8 %. Die Wahrscheinlichkeit, dass ein Glas keinen Fehler aufweist, beträgt 57 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Die Wahrscheinlichkeit, dass ein Glas ohne Riss einen Blaseneinschluss hat, beträgt 2 %. Die Wahrscheinlichkeit, dass ein Glas mit Riss keinen Blaseneinschluss hat, beträgt 94 %. Die Wahrscheinlichkeit, dass ein Glas keinen Riss hat, beträgt 95 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Glas mit Riss keinen Blaseneinschluss hat, beträgt 20 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Glas ohne Riss einen Blaseneinschluss hat.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Glas ohne Blaseneinschluss einen Riss hat.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Glas keinen Riss, aber einen Blaseneinschluss hat.",
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Glas ohne Riss einen Blaseneinschluss hat, beträgt 2 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Glas ohne Riss keinen Blaseneinschluss hat.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Glas mit Blaseneinschluss einen Riss hat.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Glas beide Fehler aufweist.",
       "Überprüfe die folgende Behauptung: Die beiden Fehler hängen voneinander ab.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Glas mit Blaseneinschluss einen Riss hat, beträgt etwa 91,4 %."
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Glas mit Riss einen Blaseneinschluss hat, beträgt etwa 13,6 %."
     ],
     "antworten": [
-      "{1:MC:~$P(\\overline{B})$~$P(A\\cap \\overline{B})$~=$P_A(\\overline{B})$~$P_{\\overline{B}}(A)$}",
-      "{1:NUMERICAL:=0,0500:0,0001}",
-      "{1:NUMERICAL:=0,1231:0,0001}",
-      "{1:NUMERICAL:=0,0300:0,0001}",
+      "{1:MC:~$P(\\overline{A}\\cap B)$~$P_{B}(\\overline{A})$~=$P_{\\overline{A}}(B)$~$P(B)$}",
+      "{1:NUMERICAL:=0,9800:0,0001}",
+      "{1:NUMERICAL:=0,1364:0,0001}",
+      "{1:NUMERICAL:=0,0030:0,0001}",
       "{1:MC:~=Richtig~Falsch}",
-      "{1:MC:~=Richtig~Falsch}"
+      "{1:MC:~Richtig~=Falsch}"
     ]
   },
   {
     "einleitung": "Amalia sucht auf einer Online-Partnerbörse den Mann fürs Leben. Neben der äußerlichen Attraktivität ist es für sie wichtig, dass ihr Partner nicht raucht. Wir betrachten die Ereignisse:<ul><li>$A$: Ein vorgeschlagener Partner ist attraktiv.</li><li>$B$: Ein vorgeschlagener Partner raucht.</li></ul>Die Wahrscheinlichkeit, dass ein vorgeschlagener Partner unattraktiv ist, beträgt 30 %. Die Wahrscheinlichkeit, dass ein vorgeschlagener Partner ein unattraktiver Raucher ist, beträgt 10,5 %. Die Wahrscheinlichkeit, dass ein vorgeschlagener Nichtraucher attraktiv ist, beträgt 70 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
       "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein vorgeschlagener Nichtraucher attraktiv ist, beträgt 70 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein vorgeschlagener, attraktiver Partner raucht.",
+      "Bestimme die Wahrscheinlichkeit, dass ein vorgeschlagener attraktiver Partner raucht.",
       "Bestimme die Wahrscheinlichkeit, dass ein vorgeschlagener Raucher unattraktiv ist.",
       "Bestimme die Wahrscheinlichkeit, dass ein vorgeschlagener Partner ein unattraktiver Nichtraucher ist.",
       "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen der Attraktivität eines vorgeschlagenen Partners und seinem Rauchverhalten.",
@@ -285,33 +285,33 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Die Wahrscheinlichkeit, dass eine Smartwatch fehlerbehaftet ist und nicht aussortiert wird, beträgt 30 %. Die Wahrscheinlichkeit, dass eine aussortierte Smartwatch fehlerfrei ist, beträgt 28 %. Die Wahrscheinlichkeit, dass eine Smartwatch fehlerbehaftet ist, beträgt 75 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Die Wahrscheinlichkeit, dass eine Smartwatch fehlerfrei ist und aussortiert wird, beträgt 8,6 %. Die Wahrscheinlichkeit, dass eine fehlerfreie Smartwatch aussortiert wird, beträgt 10 %. Die Wahrscheinlichkeit, dass eine Smartwatch fehlerhaft ist und aussortiert wird, beträgt 11,9 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass eine Smartwatch fehlerbehaftet ist, beträgt 75 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass eine fehlerfreie Smartwatch nicht aussortiert wird.",
-      "Bestimme die Wahrscheinlichkeit, dass eine nicht aussortierte Smartwatch fehlerbehaftet ist.",
-      "Bestimme die Wahrscheinlichkeit, dass eine Smartwatch aussortiert wird.",
-      "Überprüfe die folgende Behauptung: Das automatisierte Testverfahren ist überflüssig.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass eine aussortierte Smartwatch fehlerbehaftet ist, beträgt 72,0 %."
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass eine fehlerfreie Smartwatch aussortiert wird, beträgt 10 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass eine fehlerhafte Smartwatch aussortiert wird.",
+      "Bestimme die Wahrscheinlichkeit, dass eine aussortierte Smartwatch fehlerfrei ist.",
+      "Bestimme die Wahrscheinlichkeit, dass eine Smartwatch fehlerhaft ist und nicht aussortiert wird.",
+      "Überprüfe die folgende Behauptung: Ob eine Smartwatch fehlerfrei ist, hat keinen Einfluss darauf, ob sie aussortiert wird.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass eine aussortierte Smartwatch fehlerhaft ist, beträgt 85,0 %."
     ],
     "antworten": [
-      "{1:MC:~$P(\\overline{A}\\cap B)$~$P_B(\\overline{A})$~$P(\\overline{B})$~=$P(\\overline{A})$}",
-      "{1:NUMERICAL:=0,3000:0,0001}",
-      "{1:NUMERICAL:=0,8000:0,0001}",
-      "{1:NUMERICAL:=0,6250:0,0001}",
+      "{1:MC:~$P_{B}(A)$~=$P_A(B)$~$P(A\\cap B)$~$P(B)$}",
+      "{1:NUMERICAL:=0,8500:0,0001}",
+      "{1:NUMERICAL:=0,4195:0,0001}",
+      "{1:NUMERICAL:=0,0210:0,0001}",
       "{1:MC:~Richtig~=Falsch}",
-      "{1:MC:~=Richtig~Falsch}"
+      "{1:MC:~Richtig~=Falsch}"
     ]
   },
   {
-    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Die Wahrscheinlichkeit, dass eine große Pommes mit Ketchup bestellt wird, beträgt 63 %. Die Wahrscheinlichkeit, dass die Bestellung einer kleinen Pommes mit Mayonnaise ist, beträgt 60 %. Die Wahrscheinlichkeit, dass die Bestellung einer Pommes mit Ketchup eine große Pommes ist, beträgt 84 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Die Wahrscheinlichkeit, dass eine große Pommes mit Ketchup bestellt wird, beträgt 63 %. Die Wahrscheinlichkeit, dass zu einer kleinen Pommes Mayonnaise gewünscht wird, beträgt 60 %. Die Wahrscheinlichkeit, dass eine bestellte Pommes mit Ketchup groß ist, beträgt 84 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass die Bestellung einer kleinen Pommes mit Mayonnaise ist, beträgt 60 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass die Bestellung einer großen Pommes mit Ketchup ist.",
-      "Bestimme die Wahrscheinlichkeit, dass die Bestellung einer Pommes mit Ketchup eine kleine Pommes ist.",
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass zu einer kleinen Pommes Mayonnaise gewünscht wird, beträgt 60 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass zu einer großen Pommes Ketchup gewünscht wird.",
+      "Bestimme die Wahrscheinlichkeit, dass eine bestellte Pommes mit Ketchup klein ist.",
       "Bestimme die Wahrscheinlichkeit, dass eine große Pommes mit Mayonnaise bestellt wird.",
-      "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen der Größe einer bestellten Pommes und dem gewünschten Dressing.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass die Bestellung einer großen Pommes mit Mayonnaise ist, beträgt 10,0 %."
+      "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen der Größe einer bestellten Pommes und der gewünschten Soße.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass zu einer großen Pommes Mayonnaise gewünscht wird, beträgt 10,0 %."
     ],
     "antworten": [
       "{1:MC:~=$P_{\\overline{A}}(\\overline{B})$~$P(\\overline{A}\\cap \\overline{B})$~$P(\\overline{B})$~$P_{\\overline{B}}(\\overline{A})$}",
@@ -323,21 +323,21 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen verkauft neue und gebrauchte Beamer. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft Neuware.</li><li>$B$: Ein Kunde reklamiert das Produkt.</li></ul>Die Wahrscheinlichkeit, dass ein Kunde Neuware nicht reklamiert, beträgt 40 %. Die Wahrscheinlichkeit, dass ein Kunde Neuware kauft und diese nicht reklamiert, beträgt 18 %. Die Wahrscheinlichkeit, dass ein Kunde ein Produkt reklamiert, beträgt 60 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Ein Unternehmen verkauft neue und gebrauchte Beamer. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft Neuware.</li><li>$B$: Ein Kunde reklamiert das Produkt.</li></ul>Die Wahrscheinlichkeit, dass eine nicht reklamierte Ware gebraucht ist, beträgt 20 %. Die Wahrscheinlichkeit, dass ein Kunde Gebrauchtware kauft, beträgt 20 %. Die Wahrscheinlichkeit, dass ein Kunde Neuware kauft und diese nicht reklamiert, beträgt 76 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Kunde Neuware nicht reklamiert, beträgt 40 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Kunde Neuware reklamiert.",
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass eine nicht reklamierte Ware gebraucht ist, beträgt 20 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass gekaufte Neuware reklamiert wird.",
       "Bestimme die Wahrscheinlichkeit, dass eine nicht reklamierte Ware neu ist.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Kunde Gebrauchtware kauft und diese nicht reklamiert.",
-      "Überprüfe die folgende Behauptung: Ob ein Produkt Neu- oder Gebrauchtware ist, hat einen Einfluss darauf, ob es reklamiert wird.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass eine reklamierte Ware neu ist, beträgt 45,0 %."
+      "Bestimme die Wahrscheinlichkeit, dass ein Kunde Neuware kauft.",
+      "Überprüfe die folgende Behauptung: Ob ein Produkt Neu- oder Gebrauchtware ist, hat keinen Einfluss darauf, ob es reklamiert wird.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass gekaufte Gebrauchtware nicht reklamiert wird, beträgt 95,0 %."
     ],
     "antworten": [
-      "{1:MC:~=$P_A(\\overline{B})$~$P(\\overline{B})$~$P(A\\cap \\overline{B})$~$P_{\\overline{B}}(A)$}",
-      "{1:NUMERICAL:=0,6000:0,0001}",
-      "{1:NUMERICAL:=0,4500:0,0001}",
-      "{1:NUMERICAL:=0,2200:0,0001}",
-      "{1:MC:~Richtig~=Falsch}",
+      "{1:MC:~$P(\\overline{A})$~$P_{\\overline{A}}(\\overline{B})$~$P(\\overline{A}\\cap \\overline{B})$~=$P_{\\overline{B}}(\\overline{A})$}",
+      "{1:NUMERICAL:=0,0500:0,0001}",
+      "{1:NUMERICAL:=0,8000:0,0001}",
+      "{1:NUMERICAL:=0,8000:0,0001}",
+      "{1:MC:~=Richtig~Falsch}",
       "{1:MC:~=Richtig~Falsch}"
     ]
   },

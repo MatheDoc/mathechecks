@@ -165,6 +165,18 @@ def _ziehe_zellen(rng: random.Random, unabhaengig: bool) -> list[Fraction]:
     return [p_a * p_ba, p_a * (1 - p_ba), (1 - p_a) * p_bna, (1 - p_a) * (1 - p_bna)]
 
 
+def _ziehe_zellen_im_bereich(rng: random.Random, unabhaengig: bool, bereiche: dict) -> list[Fraction]:
+    """Wie _ziehe_zellen, aber in den plausiblen Bereichen des Szenarios (Prozentschritte)."""
+    def zieh(key: str) -> Fraction:
+        return Fraction(rng.randint(*bereiche[key]), 100)
+
+    p_a, p_ba = zieh("pa"), zieh("pba")
+    p_bna = p_ba if unabhaengig else zieh("pbna")
+    while not unabhaengig and p_bna == p_ba:
+        p_bna = zieh("pbna")
+    return [p_a * p_ba, p_a * (1 - p_ba), (1 - p_a) * p_bna, (1 - p_a) * (1 - p_bna)]
+
+
 def _waehle_angaben(rng: random.Random, z: list[Fraction]) -> list[str] | None:
     bedingt = _BEDINGT_A + _BEDINGT_B
     einfach = list(_SUMME)
@@ -216,14 +228,23 @@ class SachtextZweiMerkmaleGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
-        return [self._aufgabe(rng, index) for index in range(count)]
+        tasks = []
+        for index in range(count):
+            task = self._aufgabe(rng, index)
+            # Szenarien mit plausiblen Bereichen ziehen aus einem eigenen Strom. Der gemeinsame läuft
+            # weiter wie zuvor, damit die übrigen Aufgaben gleich bleiben (Arbeitsblätter binden sie ein).
+            bereiche = SCENARIOS[index % len(SCENARIOS)].bereiche
+            if bereiche:
+                task = self._aufgabe(random.Random(f"{seed}-{index}"), index, bereiche)
+            tasks.append(task)
+        return tasks
 
-    def _aufgabe(self, rng: random.Random, index: int) -> Task:
+    def _aufgabe(self, rng: random.Random, index: int, bereiche: dict | None = None) -> Task:
         scenario = SCENARIOS[index % len(SCENARIOS)]
         unabhaengig = index % 3 == 2
-        for _ in range(500):
-            z = _ziehe_zellen(rng, unabhaengig)
-            if not all(_dezimalen(c, 4) and c > 0 for c in z):
+        for _ in range(5000 if bereiche else 500):
+            z = _ziehe_zellen_im_bereich(rng, unabhaengig, bereiche) if bereiche else _ziehe_zellen(rng, unabhaengig)
+            if not all(_dezimalen(c, 3 if bereiche else 4) and c > 0 for c in z):
                 continue
             gegeben = _waehle_angaben(rng, z)
             if gegeben is None:

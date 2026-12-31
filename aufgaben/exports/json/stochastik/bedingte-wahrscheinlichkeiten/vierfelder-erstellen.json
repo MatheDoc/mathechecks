@@ -56,12 +56,12 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0858:0,0001}",
-      "{1:NUMERICAL:=0,2442:0,0001}",
-      "{1:NUMERICAL:=0,1742:0,0001}",
-      "{1:NUMERICAL:=0,4958:0,0001}",
-      "{1:NUMERICAL:=0,3300:0,0001}",
-      "{1:NUMERICAL:=0,2600:0,0001}"
+      "{1:NUMERICAL:=0,6864:0,0001}",
+      "{1:NUMERICAL:=0,1936:0,0001}",
+      "{1:NUMERICAL:=0,0936:0,0001}",
+      "{1:NUMERICAL:=0,0264:0,0001}",
+      "{1:NUMERICAL:=0,8800:0,0001}",
+      "{1:NUMERICAL:=0,7800:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -69,14 +69,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.0858,
-          "2": 0.2442,
-          "3": 0.1742,
-          "4": 0.4958,
-          "5": 0.33,
-          "6": 0.67,
-          "7": 0.26,
-          "8": 0.74
+          "1": 0.6864,
+          "2": 0.1936,
+          "3": 0.0936,
+          "4": 0.0264,
+          "5": 0.88,
+          "6": 0.12,
+          "7": 0.78,
+          "8": 0.22
         },
         "givenSlots": [
           6,
@@ -150,12 +150,12 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,1586:0,0001}",
-      "{1:NUMERICAL:=0,1014:0,0001}",
-      "{1:NUMERICAL:=0,4514:0,0001}",
-      "{1:NUMERICAL:=0,2600:0,0001}",
-      "{1:NUMERICAL:=0,6100:0,0001}",
-      "{1:NUMERICAL:=0,3900:0,0001}"
+      "{1:NUMERICAL:=0,1128:0,0001}",
+      "{1:NUMERICAL:=0,0072:0,0001}",
+      "{1:NUMERICAL:=0,8272:0,0001}",
+      "{1:NUMERICAL:=0,1200:0,0001}",
+      "{1:NUMERICAL:=0,9400:0,0001}",
+      "{1:NUMERICAL:=0,0600:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -163,14 +163,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.1586,
-          "2": 0.1014,
-          "3": 0.4514,
-          "4": 0.2886,
-          "5": 0.26,
-          "6": 0.74,
-          "7": 0.61,
-          "8": 0.39
+          "1": 0.1128,
+          "2": 0.0072,
+          "3": 0.8272,
+          "4": 0.0528,
+          "5": 0.12,
+          "6": 0.88,
+          "7": 0.94,
+          "8": 0.06
         },
         "givenSlots": [
           4,
@@ -234,7 +234,7 @@
     }
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
     "fragen": [
       "",
       "",
@@ -338,12 +338,12 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0552:0,0001}",
-      "{1:NUMERICAL:=0,1848:0,0001}",
-      "{1:NUMERICAL:=0,2400:0,0001}",
-      "{1:NUMERICAL:=0,7600:0,0001}",
-      "{1:NUMERICAL:=0,2300:0,0001}",
-      "{1:NUMERICAL:=0,7700:0,0001}"
+      "{1:NUMERICAL:=0,1978:0,0001}",
+      "{1:NUMERICAL:=0,2622:0,0001}",
+      "{1:NUMERICAL:=0,4600:0,0001}",
+      "{1:NUMERICAL:=0,5400:0,0001}",
+      "{1:NUMERICAL:=0,4300:0,0001}",
+      "{1:NUMERICAL:=0,5700:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -351,14 +351,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.0552,
-          "2": 0.1848,
-          "3": 0.1748,
-          "4": 0.5852,
-          "5": 0.24,
-          "6": 0.76,
-          "7": 0.23,
-          "8": 0.77
+          "1": 0.1978,
+          "2": 0.2622,
+          "3": 0.2322,
+          "4": 0.3078,
+          "5": 0.46,
+          "6": 0.54,
+          "7": 0.43,
+          "8": 0.57
         },
         "givenSlots": [
           3,
@@ -516,7 +516,7 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
     "fragen": [
       "",
       "",
@@ -620,12 +620,12 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,1326:0,0001}",
-      "{1:NUMERICAL:=0,2074:0,0001}",
-      "{1:NUMERICAL:=0,2574:0,0001}",
-      "{1:NUMERICAL:=0,3400:0,0001}",
-      "{1:NUMERICAL:=0,3900:0,0001}",
-      "{1:NUMERICAL:=0,6100:0,0001}"
+      "{1:NUMERICAL:=0,0036:0,0001}",
+      "{1:NUMERICAL:=0,0364:0,0001}",
+      "{1:NUMERICAL:=0,0864:0,0001}",
+      "{1:NUMERICAL:=0,0400:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}",
+      "{1:NUMERICAL:=0,9100:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -633,14 +633,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.1326,
-          "2": 0.2074,
-          "3": 0.2574,
-          "4": 0.4026,
-          "5": 0.34,
-          "6": 0.66,
-          "7": 0.39,
-          "8": 0.61
+          "1": 0.0036,
+          "2": 0.0364,
+          "3": 0.0864,
+          "4": 0.8736,
+          "5": 0.04,
+          "6": 0.96,
+          "7": 0.09,
+          "8": 0.91
         },
         "givenSlots": [
           4,
@@ -714,12 +714,12 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0903:0,0001}",
-      "{1:NUMERICAL:=0,3397:0,0001}",
-      "{1:NUMERICAL:=0,1197:0,0001}",
-      "{1:NUMERICAL:=0,4503:0,0001}",
-      "{1:NUMERICAL:=0,4300:0,0001}",
-      "{1:NUMERICAL:=0,2100:0,0001}"
+      "{1:NUMERICAL:=0,0249:0,0001}",
+      "{1:NUMERICAL:=0,8051:0,0001}",
+      "{1:NUMERICAL:=0,0051:0,0001}",
+      "{1:NUMERICAL:=0,1649:0,0001}",
+      "{1:NUMERICAL:=0,8300:0,0001}",
+      "{1:NUMERICAL:=0,0300:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -727,14 +727,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.0903,
-          "2": 0.3397,
-          "3": 0.1197,
-          "4": 0.4503,
-          "5": 0.43,
-          "6": 0.57,
-          "7": 0.21,
-          "8": 0.79
+          "1": 0.0249,
+          "2": 0.8051,
+          "3": 0.0051,
+          "4": 0.1649,
+          "5": 0.83,
+          "6": 0.17,
+          "7": 0.03,
+          "8": 0.97
         },
         "givenSlots": [
           6,
@@ -808,12 +808,12 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,3952:0,0001}",
-      "{1:NUMERICAL:=0,1248:0,0001}",
-      "{1:NUMERICAL:=0,3648:0,0001}",
-      "{1:NUMERICAL:=0,1152:0,0001}",
-      "{1:NUMERICAL:=0,5200:0,0001}",
-      "{1:NUMERICAL:=0,7600:0,0001}"
+      "{1:NUMERICAL:=0,0549:0,0001}",
+      "{1:NUMERICAL:=0,5551:0,0001}",
+      "{1:NUMERICAL:=0,0351:0,0001}",
+      "{1:NUMERICAL:=0,3549:0,0001}",
+      "{1:NUMERICAL:=0,6100:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -821,14 +821,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.3952,
-          "2": 0.1248,
-          "3": 0.3648,
-          "4": 0.1152,
-          "5": 0.52,
-          "6": 0.48,
-          "7": 0.76,
-          "8": 0.24
+          "1": 0.0549,
+          "2": 0.5551,
+          "3": 0.0351,
+          "4": 0.3549,
+          "5": 0.61,
+          "6": 0.39,
+          "7": 0.09,
+          "8": 0.91
         },
         "givenSlots": [
           6,

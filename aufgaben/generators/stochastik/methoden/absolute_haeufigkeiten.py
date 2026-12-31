@@ -64,7 +64,7 @@ def _entweder_oder(erst: str, zweit: str) -> str:
 
 
 def _im_bereich(counts: dict[str, int], scenario: ABScenarioTemplate) -> dict[str, int]:
-    """Verteilt dieselbe Gesamtanzahl nach den plausiblen Bereichen des Szenarios (ohne neue Zufallszahlen)."""
+    """Verteilt die Gesamtanzahl nach den plausiblen Bereichen des Szenarios (ohne neue Zufallszahlen)."""
     b = scenario.bereiche
     if not b:
         return counts
@@ -73,10 +73,14 @@ def _im_bereich(counts: dict[str, int], scenario: ABScenarioTemplate) -> dict[st
         _in_bereich(counts[atom], 8, 95, b[key]) / 100
         for atom, key in (("ab", "pa"), ("anb", "pba"), ("nab", "pbna"))
     )
-    n_a = round(total * p_a)
-    n_ab = round(n_a * p_ba)
-    n_nab = round((total - n_a) * p_bna)
-    return {"ab": n_ab, "anb": n_a - n_ab, "nab": n_nab, "nanb": total - n_a - n_nab}
+    while True:
+        n_a = round(total * p_a)
+        n_ab = round(n_a * p_ba)
+        n_nab = round((total - n_a) * p_bna)
+        werte = {"ab": n_ab, "anb": n_a - n_ab, "nab": n_nab, "nanb": total - n_a - n_nab}
+        if min(werte.values()) >= 2:
+            return werte
+        total *= 5  # bei seltenen Merkmalen bliebe eine Gruppe (fast) leer: dieselben Anteile, größere Erhebung
 
 
 class AbsoluteHaeufigkeitenGenerator(TaskGenerator):

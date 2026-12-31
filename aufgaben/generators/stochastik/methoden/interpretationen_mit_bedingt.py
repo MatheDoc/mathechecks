@@ -16,7 +16,7 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import mc
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.stochastik.methoden.shared import ab_intro
+from aufgaben.generators.stochastik.methoden.shared import ab_intro, entweder_oder
 from aufgaben.generators.stochastik.methoden.textbausteine import SCENARIOS
 
 
@@ -74,6 +74,12 @@ _SPEZIAL_LABELS: dict[str, list[str]] = {
     "trivial_1": [r"P(A \cup \overline{A})", r"P(B \cup \overline{B})"],
 }
 
+# trivial_0_text deutet immer A∩¬A, trivial_1_text immer B∪¬B (textbausteine.py)
+_TRIVIAL_LABEL = {
+    "trivial_0": r"P(A \cap \overline{A})",
+    "trivial_1": r"P(B \cup \overline{B})",
+}
+
 
 # ── Hilfsroutinen ──────────────────────────────────────────────────────────
 
@@ -81,7 +87,7 @@ def _option_text(key: str, scenario) -> str:
     if key == "symdiff":
         pa = scenario.prob_texts["pa"]
         pb = scenario.prob_texts["pb"]
-        return f"entweder {pa} oder {pb}"
+        return entweder_oder(pa, pb)
     if key == "diag_sum":
         pab   = scenario.prob_texts["pab"]
         pnanb = scenario.prob_texts["pnanb"]
@@ -96,6 +102,7 @@ def _option_text(key: str, scenario) -> str:
 def _frage(key: str, rng: random.Random) -> str:
     if key in _SPEZIAL_LABELS:
         latex = rng.choice(_SPEZIAL_LABELS[key])
+        latex = _TRIVIAL_LABEL.get(key, latex)
         return f"${latex}$ ist die Wahrscheinlichkeit, dass"
     return f"${_LATEX[key]}$ ist die Wahrscheinlichkeit, dass"
 

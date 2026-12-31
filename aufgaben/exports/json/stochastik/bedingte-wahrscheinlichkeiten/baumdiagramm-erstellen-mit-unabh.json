@@ -59,23 +59,23 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4100:0,0001}",
-      "{1:NUMERICAL:=0,7800:0,0001}",
-      "{1:NUMERICAL:=0,2200:0,0001}",
-      "{1:NUMERICAL:=0,7800:0,0001}",
-      "{1:NUMERICAL:=0,2200:0,0001}",
-      "{1:NUMERICAL:=0,3198:0,0001}",
-      "{1:NUMERICAL:=0,4602:0,0001}",
-      "{1:NUMERICAL:=0,1298:0,0001}"
+      "{1:NUMERICAL:=0,8900:0,0001}",
+      "{1:NUMERICAL:=0,9300:0,0001}",
+      "{1:NUMERICAL:=0,0700:0,0001}",
+      "{1:NUMERICAL:=0,9300:0,0001}",
+      "{1:NUMERICAL:=0,0700:0,0001}",
+      "{1:NUMERICAL:=0,8277:0,0001}",
+      "{1:NUMERICAL:=0,1023:0,0001}",
+      "{1:NUMERICAL:=0,0077:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.41,
-        "pba": 0.78,
-        "pbna": 0.78,
+        "pa": 0.89,
+        "pba": 0.93,
+        "pbna": 0.93,
         "givenSlots": [
           2,
           8
@@ -153,23 +153,23 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6500:0,0001}",
-      "{1:NUMERICAL:=0,3500:0,0001}",
-      "{1:NUMERICAL:=0,8300:0,0001}",
-      "{1:NUMERICAL:=0,8300:0,0001}",
-      "{1:NUMERICAL:=0,1700:0,0001}",
-      "{1:NUMERICAL:=0,5395:0,0001}",
-      "{1:NUMERICAL:=0,1105:0,0001}",
-      "{1:NUMERICAL:=0,0595:0,0001}"
+      "{1:NUMERICAL:=0,2900:0,0001}",
+      "{1:NUMERICAL:=0,7100:0,0001}",
+      "{1:NUMERICAL:=0,9800:0,0001}",
+      "{1:NUMERICAL:=0,9800:0,0001}",
+      "{1:NUMERICAL:=0,0200:0,0001}",
+      "{1:NUMERICAL:=0,2842:0,0001}",
+      "{1:NUMERICAL:=0,0058:0,0001}",
+      "{1:NUMERICAL:=0,0142:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.65,
-        "pba": 0.83,
-        "pbna": 0.83,
+        "pa": 0.29,
+        "pba": 0.98,
+        "pbna": 0.98,
         "givenSlots": [
           4,
           9
@@ -235,7 +235,7 @@
     }
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Es gibt keinen Zusammenhang zwischen dem Bestehen einer Prüfung und der Müdigkeit eines Prüfers.",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Es gibt keinen Zusammenhang zwischen dem Bestehen der Prüfung und der Müdigkeit des Prüfers.",
     "fragen": [
       "",
       "",
@@ -341,23 +341,23 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6600:0,0001}",
-      "{1:NUMERICAL:=0,3400:0,0001}",
-      "{1:NUMERICAL:=0,6800:0,0001}",
-      "{1:NUMERICAL:=0,3200:0,0001}",
-      "{1:NUMERICAL:=0,6800:0,0001}",
-      "{1:NUMERICAL:=0,2112:0,0001}",
-      "{1:NUMERICAL:=0,2312:0,0001}",
-      "{1:NUMERICAL:=0,1088:0,0001}"
+      "{1:NUMERICAL:=0,5300:0,0001}",
+      "{1:NUMERICAL:=0,4700:0,0001}",
+      "{1:NUMERICAL:=0,6300:0,0001}",
+      "{1:NUMERICAL:=0,3700:0,0001}",
+      "{1:NUMERICAL:=0,6300:0,0001}",
+      "{1:NUMERICAL:=0,1961:0,0001}",
+      "{1:NUMERICAL:=0,2961:0,0001}",
+      "{1:NUMERICAL:=0,1739:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.66,
-        "pba": 0.68,
-        "pbna": 0.68,
+        "pa": 0.53,
+        "pba": 0.63,
+        "pbna": 0.63,
         "givenSlots": [
           6,
           7
@@ -517,7 +517,7 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Ob sich eine weiße oder beige Farbe im Sonderangebot befindet, hat keine Auswirkung darauf, ob die Farbe matt oder glänzend ist.",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Ob sich eine weiße oder beige Farbe im Sonderangebot befindet, hat keine Auswirkung darauf, ob die Farbe matt oder glänzend ist.",
     "fragen": [
       "",
       "",
@@ -623,23 +623,23 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,5000:0,0001}",
-      "{1:NUMERICAL:=0,5000:0,0001}",
-      "{1:NUMERICAL:=0,8300:0,0001}",
-      "{1:NUMERICAL:=0,1700:0,0001}",
-      "{1:NUMERICAL:=0,8300:0,0001}",
-      "{1:NUMERICAL:=0,4150:0,0001}",
-      "{1:NUMERICAL:=0,0850:0,0001}",
-      "{1:NUMERICAL:=0,0850:0,0001}"
+      "{1:NUMERICAL:=0,0600:0,0001}",
+      "{1:NUMERICAL:=0,9400:0,0001}",
+      "{1:NUMERICAL:=0,2000:0,0001}",
+      "{1:NUMERICAL:=0,8000:0,0001}",
+      "{1:NUMERICAL:=0,2000:0,0001}",
+      "{1:NUMERICAL:=0,0120:0,0001}",
+      "{1:NUMERICAL:=0,0480:0,0001}",
+      "{1:NUMERICAL:=0,7520:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.5,
-        "pba": 0.83,
-        "pbna": 0.83,
+        "pa": 0.06,
+        "pba": 0.2,
+        "pbna": 0.2,
         "givenSlots": [
           6,
           9
@@ -705,7 +705,7 @@
     }
   },
   {
-    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Das automatisierte Testverfahren ist überflüssig.",
+    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Ob eine Smartwatch fehlerfrei ist, hat keinen Einfluss darauf, ob sie aussortiert wird.",
     "fragen": [
       "",
       "",
@@ -717,23 +717,23 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6100:0,0001}",
-      "{1:NUMERICAL:=0,5000:0,0001}",
-      "{1:NUMERICAL:=0,5000:0,0001}",
-      "{1:NUMERICAL:=0,5000:0,0001}",
-      "{1:NUMERICAL:=0,5000:0,0001}",
-      "{1:NUMERICAL:=0,1950:0,0001}",
-      "{1:NUMERICAL:=0,3050:0,0001}",
-      "{1:NUMERICAL:=0,3050:0,0001}"
+      "{1:NUMERICAL:=0,1900:0,0001}",
+      "{1:NUMERICAL:=0,0800:0,0001}",
+      "{1:NUMERICAL:=0,9200:0,0001}",
+      "{1:NUMERICAL:=0,0800:0,0001}",
+      "{1:NUMERICAL:=0,9200:0,0001}",
+      "{1:NUMERICAL:=0,0648:0,0001}",
+      "{1:NUMERICAL:=0,0152:0,0001}",
+      "{1:NUMERICAL:=0,1748:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.39,
-        "pba": 0.5,
-        "pbna": 0.5,
+        "pa": 0.81,
+        "pba": 0.08,
+        "pbna": 0.08,
         "givenSlots": [
           1,
           8
@@ -752,7 +752,7 @@
     }
   },
   {
-    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Es gibt keinen Zusammenhang zwischen der Größe einer bestellten Pommes und dem gewünschten Dressing.",
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Es gibt keinen Zusammenhang zwischen der Größe einer bestellten Pommes und der gewünschten Soße.",
     "fragen": [
       "",
       "",
@@ -811,23 +811,23 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,5600:0,0001}",
-      "{1:NUMERICAL:=0,4400:0,0001}",
-      "{1:NUMERICAL:=0,5600:0,0001}",
-      "{1:NUMERICAL:=0,4400:0,0001}",
-      "{1:NUMERICAL:=0,2464:0,0001}",
-      "{1:NUMERICAL:=0,3136:0,0001}",
-      "{1:NUMERICAL:=0,1936:0,0001}",
-      "{1:NUMERICAL:=0,2464:0,0001}"
+      "{1:NUMERICAL:=0,6400:0,0001}",
+      "{1:NUMERICAL:=0,0500:0,0001}",
+      "{1:NUMERICAL:=0,9500:0,0001}",
+      "{1:NUMERICAL:=0,0500:0,0001}",
+      "{1:NUMERICAL:=0,0320:0,0001}",
+      "{1:NUMERICAL:=0,6080:0,0001}",
+      "{1:NUMERICAL:=0,0180:0,0001}",
+      "{1:NUMERICAL:=0,3420:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.56,
-        "pba": 0.44,
-        "pbna": 0.44,
+        "pa": 0.64,
+        "pba": 0.05,
+        "pbna": 0.05,
         "givenSlots": [
           2,
           6

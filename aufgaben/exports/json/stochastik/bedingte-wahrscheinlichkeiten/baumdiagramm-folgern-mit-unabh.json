@@ -210,15 +210,15 @@
     }
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(A)$.",
       "$P(A \\cap \\overline{B})$.",
       "$P(A \\cup \\overline{B})$.",
       "$P(A \\cap \\overline{B}) + P(\\overline{A} \\cap B)$.",
-      "die Wahrscheinlichkeit, dass ein Prüfer nicht ausgeschlafen ist, wenn ein Prüfling durchfällt",
+      "die Wahrscheinlichkeit, dass der Prüfer nicht ausgeschlafen ist, wenn der Prüfling durchfällt",
       "$P_{\\overline{B}}(A)$.",
-      "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen dem Bestehen einer Prüfung und der Müdigkeit eines Prüfers."
+      "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen dem Bestehen der Prüfung und der Müdigkeit des Prüfers."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4900:0,0001}",
@@ -462,7 +462,7 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(\\overline{A})$.",
       "die Wahrscheinlichkeit, dass weiße, matte Farbe im Sonderangebot ist",
@@ -557,21 +557,21 @@
       "Überprüfe die folgende Behauptung: Die beiden Fehler hängen nicht voneinander ab."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6200:0,0001}",
-      "{1:NUMERICAL:=0,3162:0,0001}",
-      "{1:NUMERICAL:=0,8138:0,0001}",
+      "{1:NUMERICAL:=0,9100:0,0001}",
+      "{1:NUMERICAL:=0,0546:0,0001}",
+      "{1:NUMERICAL:=0,9154:0,0001}",
       "{1:NUMERICAL:=1,0000:0,0001}",
-      "{1:NUMERICAL:=0,3800:0,0001}",
-      "{1:NUMERICAL:=0,4900:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}",
+      "{1:NUMERICAL:=0,9400:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.51,
-        "pba": 0.38,
-        "pbna": 0.38,
+        "pa": 0.06,
+        "pba": 0.09,
+        "pbna": 0.09,
         "givenSlots": [
           1,
           2,
@@ -594,7 +594,7 @@
       "die Wahrscheinlichkeit, dass ein vorgeschlagener Partner ein unattraktiver Raucher ist",
       "die Wahrscheinlichkeit, dass ein vorgeschlagener Partner attraktiv ist oder raucht",
       "$P(A \\cap \\overline{B}) + P(\\overline{A} \\cap B)$.",
-      "die Wahrscheinlichkeit, dass ein vorgeschlagener, unattraktiver Partner nicht raucht",
+      "die Wahrscheinlichkeit, dass ein vorgeschlagener unattraktiver Partner nicht raucht",
       "die Wahrscheinlichkeit, dass ein vorgeschlagener Nichtraucher unattraktiv ist",
       "Überprüfe die folgende Behauptung: Es gibt keinen Zusammenhang zwischen der Attraktivität eines vorgeschlagenen Partners und seinem Rauchverhalten."
     ],
@@ -638,7 +638,7 @@
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$.",
       "$P_A(\\overline{B})$.",
       "$P_{\\overline{B}}(A)$.",
-      "Überprüfe die folgende Behauptung: Fehlerbehaftete Smartwatches werden mit einer anderen Wahrscheinlichkeit als fehlerfreie Smartwatches aussortiert."
+      "Überprüfe die folgende Behauptung: Ob eine Smartwatch fehlerfrei ist, hat einen Einfluss darauf, ob sie aussortiert wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,1524:0,0001}",
@@ -678,9 +678,9 @@
       "die Wahrscheinlichkeit, dass eine große Pommes mit Mayonnaise bestellt wird",
       "$P(\\overline{A} \\cup B)$.",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$.",
-      "die Wahrscheinlichkeit, dass die Bestellung einer kleinen Pommes mit Mayonnaise ist",
-      "die Wahrscheinlichkeit, dass die Bestellung einer Pommes mit Mayonnaise eine große Pommes ist",
-      "Überprüfe die folgende Behauptung: Es gibt keinen Zusammenhang zwischen der Größe einer bestellten Pommes und dem gewünschten Dressing."
+      "die Wahrscheinlichkeit, dass zu einer kleinen Pommes Mayonnaise gewünscht wird",
+      "die Wahrscheinlichkeit, dass eine bestellte Pommes mit Mayonnaise groß ist",
+      "Überprüfe die folgende Behauptung: Es gibt keinen Zusammenhang zwischen der Größe einer bestellten Pommes und der gewünschten Soße."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4000:0,0001}",
@@ -728,9 +728,9 @@
       "{1:NUMERICAL:=0,8000:0,0001}",
       "{1:NUMERICAL:=0,7280:0,0001}",
       "{1:NUMERICAL:=0,2720:0,0001}",
-      "{1:NUMERICAL:=0,2540:0,0001}",
+      "{1:NUMERICAL:=0,2440:0,0001}",
       "{1:NUMERICAL:=0,0900:0,0001}",
-      "{1:NUMERICAL:=0,2000:0,0001}",
+      "{1:NUMERICAL:=0,2800:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
     "visual": {
@@ -739,7 +739,7 @@
         "type": "ab-tree",
         "pa": 0.8,
         "pba": 0.09,
-        "pbna": 0.09,
+        "pbna": 0.14,
         "givenSlots": [
           1,
           2,

@@ -58,12 +58,12 @@
       "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat keinen Einfluss darauf, ob er eine Maske trägt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2900:0,0001}",
-      "{1:NUMERICAL:=0,2001:0,0001}",
-      "{1:NUMERICAL:=0,7799:0,0001}",
-      "{1:NUMERICAL:=0,4202:0,0001}",
-      "{1:NUMERICAL:=0,3100:0,0001}",
-      "{1:NUMERICAL:=0,7100:0,0001}",
+      "{1:NUMERICAL:=0,8700:0,0001}",
+      "{1:NUMERICAL:=0,7830:0,0001}",
+      "{1:NUMERICAL:=0,9870:0,0001}",
+      "{1:NUMERICAL:=0,7960:0,0001}",
+      "{1:NUMERICAL:=0,1000:0,0001}",
+      "{1:NUMERICAL:=0,1300:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
     "visual": {
@@ -71,14 +71,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.2001,
-          "2": 0.0899,
-          "3": 0.4899,
-          "4": 0.2201,
-          "5": 0.29,
-          "6": 0.71,
-          "7": 0.69,
-          "8": 0.31
+          "1": 0.783,
+          "2": 0.087,
+          "3": 0.117,
+          "4": 0.013,
+          "5": 0.87,
+          "6": 0.13,
+          "7": 0.9,
+          "8": 0.1
         },
         "givenSlots": [
           1,
@@ -235,15 +235,15 @@
     }
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
     "fragen": [
       "$P(B)$.",
-      "die Wahrscheinlichkeit, dass ein Prüfling besteht und ein Prüfer ausgeschlafen ist",
-      "die Wahrscheinlichkeit, dass ein Prüfling durchfällt oder ein Prüfer ausgeschlafen ist",
+      "die Wahrscheinlichkeit, dass der Prüfling besteht und der Prüfer ausgeschlafen ist",
+      "die Wahrscheinlichkeit, dass der Prüfling durchfällt oder der Prüfer ausgeschlafen ist",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$.",
       "$P_{\\overline{A}}(B)$.",
-      "die Wahrscheinlichkeit, dass bei einem nicht ausgeschlafenen Prüfer ein Prüfling durchfällt",
-      "Überprüfe die folgende Behauptung: Es gibt keinen Zusammenhang zwischen dem Bestehen einer Prüfung und der Müdigkeit eines Prüfers."
+      "die Wahrscheinlichkeit, dass der Prüfling bei einem nicht ausgeschlafenen Prüfer durchfällt",
+      "Überprüfe die folgende Behauptung: Es gibt keinen Zusammenhang zwischen dem Bestehen der Prüfung und der Müdigkeit des Prüfers."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,3071:0,0001}",
@@ -340,12 +340,12 @@
       "Überprüfe die folgende Behauptung: Ob ein Spiel ein Heimspiel ist, hat einen Einfluss darauf, ob die Mannschaft es gewinnt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,7000:0,0001}",
-      "{1:NUMERICAL:=0,1380:0,0001}",
-      "{1:NUMERICAL:=0,6780:0,0001}",
+      "{1:NUMERICAL:=0,5300:0,0001}",
+      "{1:NUMERICAL:=0,2021:0,0001}",
+      "{1:NUMERICAL:=0,7721:0,0001}",
       "{1:NUMERICAL:=1,0000:0,0001}",
-      "{1:NUMERICAL:=0,4600:0,0001}",
-      "{1:NUMERICAL:=0,7000:0,0001}",
+      "{1:NUMERICAL:=0,4300:0,0001}",
+      "{1:NUMERICAL:=0,5300:0,0001}",
       "{1:MC:~Richtig~=Falsch}"
     ],
     "visual": {
@@ -353,14 +353,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.378,
-          "2": 0.322,
-          "3": 0.162,
-          "4": 0.138,
-          "5": 0.7,
-          "6": 0.3,
-          "7": 0.54,
-          "8": 0.46
+          "1": 0.3021,
+          "2": 0.2279,
+          "3": 0.2679,
+          "4": 0.2021,
+          "5": 0.53,
+          "6": 0.47,
+          "7": 0.57,
+          "8": 0.43
         },
         "givenSlots": [
           1,
@@ -382,7 +382,7 @@
       "die Wahrscheinlichkeit, dass ein Mitarbeiter in Teilzeit und in Präsenz arbeitet",
       "die Wahrscheinlichkeit, dass ein Mitarbeiter in Präsenz oder in Teilzeit arbeitet",
       "$P(A \\cup \\overline{A})$.",
-      "die Wahrscheinlichkeit, dass ein Mitarbeiter in Präsenz in Teilzeit arbeitet",
+      "die Wahrscheinlichkeit, dass ein Mitarbeiter, der in Präsenz arbeitet, eine Teilzeitkraft ist",
       "die Wahrscheinlichkeit, dass eine Teilzeitkraft in Präsenz arbeitet",
       "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen der Arbeitsstätte und dem Umfang der Arbeitszeit."
     ],
@@ -517,7 +517,7 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben weiß und beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
     "fragen": [
       "die Wahrscheinlichkeit, dass glänzende Farbe im Sonderangebot ist",
       "$P(\\overline{A} \\cap \\overline{B})$.",
@@ -622,12 +622,12 @@
       "Überprüfe die folgende Behauptung: Die beiden Fehler hängen voneinander ab."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4251:0,0001}",
-      "{1:NUMERICAL:=0,2907:0,0001}",
-      "{1:NUMERICAL:=0,7093:0,0001}",
+      "{1:NUMERICAL:=0,0530:0,0001}",
+      "{1:NUMERICAL:=0,8930:0,0001}",
+      "{1:NUMERICAL:=0,1070:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}",
-      "{1:NUMERICAL:=0,5800:0,0001}",
-      "{1:NUMERICAL:=0,4841:0,0001}",
+      "{1:NUMERICAL:=0,9000:0,0001}",
+      "{1:NUMERICAL:=0,1132:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
     "visual": {
@@ -635,14 +635,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.2058,
-          "2": 0.2842,
-          "3": 0.2193,
-          "4": 0.2907,
-          "5": 0.49,
-          "6": 0.51,
-          "7": 0.4251,
-          "8": 0.5749
+          "1": 0.006,
+          "2": 0.054,
+          "3": 0.047,
+          "4": 0.893,
+          "5": 0.06,
+          "6": 0.94,
+          "7": 0.053,
+          "8": 0.947
         },
         "givenSlots": [
           1,
@@ -713,7 +713,7 @@
       "$P(B \\cap \\overline{B})$.",
       "$P_A(\\overline{B})$.",
       "die Wahrscheinlichkeit, dass eine aussortierte Smartwatch fehlerfrei ist",
-      "Überprüfe die folgende Behauptung: Das automatisierte Testverfahren ist überflüssig."
+      "Überprüfe die folgende Behauptung: Ob eine Smartwatch fehlerfrei ist, hat keinen Einfluss darauf, ob sie aussortiert wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,7124:0,0001}",
@@ -758,9 +758,9 @@
       "$P(\\overline{A} \\cap B)$.",
       "die Wahrscheinlichkeit, dass eine große Pommes oder eine Pommes mit Mayonnaise bestellt wird",
       "$P(B \\cup \\overline{B})$.",
-      "die Wahrscheinlichkeit, dass die Bestellung einer großen Pommes mit Mayonnaise ist",
-      "die Wahrscheinlichkeit, dass die Bestellung einer Pommes mit Ketchup eine kleine Pommes ist",
-      "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen der Größe einer bestellten Pommes und dem gewünschten Dressing."
+      "die Wahrscheinlichkeit, dass zu einer großen Pommes Mayonnaise gewünscht wird",
+      "die Wahrscheinlichkeit, dass eine bestellte Pommes mit Ketchup klein ist",
+      "Überprüfe die folgende Behauptung: Es gibt einen Zusammenhang zwischen der Größe einer bestellten Pommes und der gewünschten Soße."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4600:0,0001}",
