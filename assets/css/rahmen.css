@@ -625,16 +625,30 @@ html.leiste-oben .modulkopf__pfad a span {
     font-size: .75rem;
 }
 
-/* Auswahl neben dem Lernbereich: Check (Nummer, breit mit Namen) und Modul */
+/* Auswahl neben dem Lernbereich: Check (Nummer, breit mit Namen) und Modul. Ohne Kasten direkt auf dem grauen Grund,
+   wie die Aufgabenwahl in der Karte; ein feiner Strich trennt die drei Teile */
 .kopfmenue {
     position: relative;
     flex: none;
-    margin-left: 10px;
+    margin-left: 13px;
+}
+
+.kopfmenue__knopf::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    width: 1px;
+    height: 20px;
+    translate: 0 -50%;
+    background: color-mix(in srgb, var(--text) 26%, transparent);
 }
 
 .checkmenue {
     flex: 0 1 auto;
     min-width: 0;
+    /* Der Link davor hat keinen eigenen Innenabstand */
+    margin-left: 21px;
 }
 
 .kopfmenue__knopf {
@@ -643,13 +657,10 @@ html.leiste-oben .modulkopf__pfad a span {
     justify-content: center;
     gap: 8px;
     min-height: 40px;
-    padding: 0 11px;
-    border: 1px solid var(--border);
+    padding: 0 10px;
     border-radius: var(--knopf-radius);
     box-sizing: border-box;
-    background: var(--panel-solid);
-    /* zeigt das Gewählte, deshalb blau wie der gewählte Eintrag der Liste */
-    color: var(--accent);
+    color: var(--text);
     font-size: .88rem;
     font-weight: 600;
     white-space: nowrap;
@@ -666,12 +677,16 @@ html.leiste-oben .modulkopf__pfad a span {
     outline-offset: -3px;
 }
 
+.kopfmenue__knopf i {
+    color: var(--accent);
+}
+
 .kopfmenue__knopf .kopfmenue__pfeil {
     font-size: .7rem;
 }
 
 .kopfmenue[open] > .kopfmenue__knopf {
-    border-color: var(--accent);
+    background: var(--grund-hover);
 }
 
 .checkmenue__nummer {
@@ -749,7 +764,7 @@ html.leiste-oben .checkmenue__name {
     }
 
     .kopfmenue__knopf:hover {
-        background: var(--menu-hover);
+        background: var(--grund-hover);
     }
 }
 
@@ -770,18 +785,22 @@ html.leiste-oben .checkmenue__name {
     cursor: not-allowed;
 }
 
-.modulmenue {
-    margin-left: 6px;
+/* Handy: jeder Pixel für den Namen des Lernbereichs */
+html.kompakt .kopfmenue {
+    margin-left: 9px;
 }
 
-/* Handy: jeder Pixel für den Namen des Lernbereichs */
 html.kompakt .checkmenue {
-    margin-left: 6px;
+    margin-left: 11px;
 }
 
 html.kompakt .kopfmenue__knopf {
     gap: 6px;
-    padding-inline: 9px;
+    padding-inline: 7px;
+}
+
+html.kompakt .kopfmenue__knopf::before {
+    left: -5px;
 }
 
 html.kompakt .modulmenue__name {
