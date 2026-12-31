@@ -1,0 +1,34 @@
+id: waldkante-xa3-sonnenstunden
+kurz: Sonnenstunden
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Eine Familie plant einen Urlaub im August. Für zwei Regionen beschreiben Zufallsgrößen die Anzahl der Sonnenstunden an einem Tag: $K$ für die Küste und $B$ für die Berge. Aus Wetterdaten ist bekannt: $E(K)=8$, $\sigma(K)=1{,}5$, $E(B)=8{,}5$ und $\sigma(B)=3$.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 3
+    text: |
+      Vergleichen Sie die beiden Regionen mithilfe der vier Angaben und geben Sie an, wo die Familie besser planen kann.
+    loesung: |
+      In den Bergen scheint die Sonne im Mittel eine halbe Stunde länger am Tag als an der Küste. (1 P)
+
+      Die Standardabweichung ist in den Bergen doppelt so groß, dort schwankt die Anzahl der Sonnenstunden von Tag zu Tag stärker. (1 P)
+
+      An der Küste kann die Familie besser planen, weil die Werte dort weniger schwanken. (1 P)
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 2
+    text: |
+      Ein Wert heißt ungewöhnlich, wenn er um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. An einem Tag scheint die Sonne nur 4 Stunden. Untersuchen Sie für beide Regionen, ob das ungewöhnlich ist.
+    loesung: |
+      Küste: Abstand $8-4=4$, zwei Standardabweichungen sind $3$. Der Wert ist ungewöhnlich. (1 P)
+
+      Berge: Abstand $8{,}5-4=4{,}5$, zwei Standardabweichungen sind $6$. Der Wert ist nicht ungewöhnlich. (1 P)
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 2
+    text: |
+      Jemand behauptet: „In den Bergen scheint die Sonne im August jeden Tag 8,5 Stunden.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Die Aussage ist falsch. Der Erwartungswert ist ein Durchschnitt über viele Tage. (1 P)
+
+      An einzelnen Tagen kann die Sonne deutlich länger oder kürzer scheinen, das zeigt auch die Standardabweichung von 3 Stunden. (1 P)

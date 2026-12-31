@@ -1,0 +1,47 @@
+id: waldkante-xa2-kenngroessen-einer-verteilung
+kurz: Verteilungen vergleichen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Die Diagramme zeigen die Wahrscheinlichkeitsverteilungen der Zufallsgrößen $Y$ und $Z$.
+
+  ![Verteilung von $Y$](xa2-verteilung-y.png){width=52%}
+
+  ![Verteilung von $Z$](xa2-verteilung-z.png){width=52%}
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__02]
+    punkte: 2
+    text: |
+      Geben Sie die Erwartungswerte von $Y$ und $Z$ an. Begründen Sie Ihre Angabe ohne Rechnung.
+    loesung: |
+      $E(Y)=3$ und $E(Z)=3$ (1 P)
+
+      Beide Verteilungen sind symmetrisch zu $3$. Werte links und rechts davon gleichen sich im Mittel aus. (1 P)
+  - checks: [stochastik__zufallsgroessen__02]
+    punkte: 2
+    text: |
+      Entscheiden Sie, welche der beiden Zufallsgrößen die größere Standardabweichung hat. Begründen Sie ohne Rechnung.
+    loesung: |
+      $Z$ hat die größere Standardabweichung. (1 P)
+
+      Bei $Z$ sind die Werte $1$ und $5$, die weit vom Erwartungswert entfernt liegen, am wahrscheinlichsten. Bei $Y$ sind es die Werte nahe am Erwartungswert. (1 P)
+  - checks: [stochastik__zufallsgroessen__02]
+    punkte: 3
+    text: |
+      Eine weitere Zufallsgröße $X$ hat die folgende Verteilung.
+
+      $$
+      \begin{array}{l|ccc}
+      k & -1 & 3 & 9 \\ \hline
+      P(X=k) & 0{,}4 & 0{,}5 & 0{,}1
+      \end{array}
+      $$
+
+      Berechnen Sie den Erwartungswert und die Standardabweichung von $X$.
+    loesung: |
+      $E(X)=-1\cdot0{,}4+3\cdot0{,}5+9\cdot0{,}1=2$ (1 P)
+
+      $\sigma(X)=\sqrt{(-1-2)^2\cdot0{,}4+(3-2)^2\cdot0{,}5+(9-2)^2\cdot0{,}1}$ (1 P)
+
+      $\sigma(X)=\sqrt{3{,}6+0{,}5+4{,}9}=\sqrt{9}=3$ (1 P)

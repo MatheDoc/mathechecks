@@ -1,0 +1,51 @@
+id: waldkante-xb3-rabattaktion
+kurz: Rabattaktion
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Zum Firmenjubiläum bekommt im Onlineshop der Waldkante GmbH jede Bestellung einen zufälligen Rabatt. $X$ ist der Rabatt in Prozent. Geplant sind 5 %, 10 %, 20 % und ein Höchstrabatt.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 4
+    text: |
+      Die Wahrscheinlichkeiten für 10 %, 20 % und den Höchstrabatt $a$ stehen schon fest, die für 5 % noch nicht.
+
+      $$
+      \begin{array}{l|cccc}
+      k & 5 & 10 & 20 & a \\ \hline
+      P(X=k) & p & 0{,}25 & 0{,}09 & 0{,}01
+      \end{array}
+      $$
+
+      Im Mittel soll der Rabatt 8,05 % betragen. Bestimmen Sie $p$ und $a$.
+    loesung: |
+      $p=1-0{,}25-0{,}09-0{,}01=0{,}65$ (1 P)
+
+      $5\cdot0{,}65+10\cdot0{,}25+20\cdot0{,}09+0{,}01a=8{,}05$ (1 P)
+
+      $7{,}55+0{,}01a=8{,}05$ (1 P)
+
+      $a=50$, der Höchstrabatt beträgt 50 %. (1 P)
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 3
+    text: |
+      Während der Aktion werden 1200 Bestellungen im Wert von je 80 € erwartet. Der mittlere Rabatt beträgt 8,05 %. Berechnen Sie, wie viel Rabatt die Firma insgesamt erwarten muss, und erläutern Sie, warum der tatsächliche Betrag davon abweichen kann.
+    loesung: |
+      Im Mittel je Bestellung: $80\cdot0{,}0805=6{,}44$, also 6,44 € (1 P)
+
+      Insgesamt: $1200\cdot6{,}44=7728$, also etwa 7 728 € (1 P)
+
+      Der Erwartungswert ist ein Mittelwert auf lange Sicht. Durch Zufall können hohe Rabatte häufiger oder seltener vorkommen als erwartet. (1 P)
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 4
+    text: |
+      Eine Mitarbeiterin schlägt vor, statt des Höchstrabatts einzelne Bestellungen ganz zu verschenken, also 100 % Rabatt zu geben. Die Wahrscheinlichkeiten für 10 % und 20 % bleiben bei $0{,}25$ und $0{,}09$, alle übrigen Bestellungen bekommen 5 %. Der mittlere Rabatt soll 8,05 % betragen. Bestimmen Sie, mit welcher Wahrscheinlichkeit eine Bestellung verschenkt werden darf.
+    loesung: |
+      Wahrscheinlichkeit $q$ für 100 %; für 5 % bleibt $1-0{,}25-0{,}09-q=0{,}66-q$. (1 P)
+
+      $5(0{,}66-q)+10\cdot0{,}25+20\cdot0{,}09+100q=8{,}05$ (1 P)
+
+      $7{,}6+95q=8{,}05$ (1 P)
+
+      $q\approx0{,}0047$, also etwa 0,47 % der Bestellungen (1 P)

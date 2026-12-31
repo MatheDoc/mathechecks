@@ -254,6 +254,10 @@ def d(*nummern):
     return {f"analysis__differentialrechnung-ganzrationaler-funktionen__{n:02d}" for n in nummern}
 
 
+def x(*nummern):
+    return {f"stochastik__zufallsgroessen__{n:02d}" for n in nummern}
+
+
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
@@ -263,7 +267,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__mehrstufige-zufallsexperimente__": "Mehrstufige Zufallsexperimente",
          "__marktgleichgewicht-grundlagen__": "Grundlagen des Marktgleichgewichts",
          "__marktgleichgewicht-vertiefung__": "Marktgleichgewicht und Renten",
-         "__differentialrechnung-ganzrationaler-funktionen__": "Differentialrechnung"}
+         "__differentialrechnung-ganzrationaler-funktionen__": "Differentialrechnung",
+         "__zufallsgroessen__": "Zufallsgrößen"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -316,6 +321,10 @@ PILOT = {
     "48-differentialrechnung-alles": dict(gewaehlt=d(*range(1, 16)), minuten=90),
     "49-differentialrechnung-ohne-spezialfaelle": dict(gewaehlt=d(1, 2, 3, 4, 7, 8, 10, 11), minuten=45),
     "50-differentialrechnung-und-kosten": dict(gewaehlt=d(4, 7, 10, 13, 15) | k(3, 4), minuten=90),
+    "51-zufallsgroessen-alle-aufgaben": dict(gewaehlt=x(*range(1, 6))),
+    "52-zufallsgroessen-alles": dict(gewaehlt=x(*range(1, 6)), minuten=90),
+    "53-zufallsgroessen-ohne-fehlende-werte": dict(gewaehlt=x(1, 2, 3), minuten=45),
+    "54-zufallsgroessen-und-binomialverteilung": dict(gewaehlt=x(1, 2, 4) | v(3, 7), minuten=90),
 }
 
 

@@ -1,0 +1,45 @@
+id: waldkante-xa5-kinokarten
+kurz: Kinokarten
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Ein Kino wertet seine Online-Buchungen aus. $X$ ist die Anzahl der Karten in einer Buchung. Für $x$ und $y$ sind keine Werte bekannt.
+
+  $$
+  \begin{array}{l|cccc}
+  k & 1 & 2 & 3 & 4 \\ \hline
+  P(X=k) & 0{,}15 & x & y & 0{,}25
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 4
+    text: |
+      Im Mittel werden 2,7 Karten je Buchung gekauft. Bestimmen Sie $x$ und $y$.
+    loesung: |
+      Summe der Wahrscheinlichkeiten: $0{,}15+x+y+0{,}25=1$, also $x+y=0{,}6$ (1 P)
+
+      Erwartungswert: $1\cdot0{,}15+2x+3y+4\cdot0{,}25=2{,}7$, also $2x+3y=1{,}55$ (1 P)
+
+      $x=0{,}6-y$ einsetzen: $1{,}2+y=1{,}55$, also $y=0{,}35$ (1 P)
+
+      $x=0{,}6-0{,}35=0{,}25$ (1 P)
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 2
+    text: |
+      Zeigen Sie, dass der Erwartungswert bei dieser Verteilung kleiner als $3$ ist, egal wie groß $x$ und $y$ sind.
+    loesung: |
+      Es gilt immer $x+y=0{,}6$. Der Erwartungswert ist am größten, wenn $y$ möglichst groß ist, denn $y$ wird mit $3$ multipliziert und $x$ nur mit $2$, also bei $x=0$ und $y=0{,}6$. (1 P)
+
+      Dann ist $E(X)=0{,}15+3\cdot0{,}6+4\cdot0{,}25=2{,}95<3$. (1 P)
+
+      Auch richtig: $E(X)=0{,}15+2(0{,}6-y)+3y+1=2{,}35+y$ und $y\le0{,}6$ (Term und Folgerung je ein Punkt).
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 2
+    text: |
+      Im Mittel werden 2,7 Karten je Buchung gekauft. Eine Mitarbeiterin sagt dazu: „2,7 Karten kann niemand kaufen. Da muss sich jemand verrechnet haben.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Die Schlussfolgerung ist falsch: 2,7 ist ein Durchschnitt über viele Buchungen. (1 P)
+
+      Der Erwartungswert muss kein möglicher Wert der Zufallsgröße sein. Bei 100 Buchungen sind etwa 270 Karten zu erwarten. (1 P)

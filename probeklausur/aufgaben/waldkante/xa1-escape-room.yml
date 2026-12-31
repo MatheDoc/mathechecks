@@ -1,0 +1,36 @@
+id: waldkante-xa1-escape-room
+kurz: Escape-Room
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  In einem Escape-Room löst eine Gruppe nacheinander zwei Rätsel. Beim ersten Rätsel braucht sie mit der Wahrscheinlichkeit $0{,}5$ einen Hinweis, beim zweiten mit der Wahrscheinlichkeit $0{,}4$, unabhängig davon, wie es beim ersten war. Für jedes Rätsel, bei dem sie einen Hinweis braucht, bekommt sie 5 Strafminuten. $X$ ist die Anzahl der Strafminuten am Ende.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__01]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
+    loesung: |
+      Mögliche Werte: $0$, $5$ und $10$ (1 P)
+
+      $P(X=0)=0{,}5\cdot0{,}6=0{,}3$ (1 P)
+
+      $P(X=10)=0{,}5\cdot0{,}4=0{,}2$ (1 P)
+
+      $P(X=5)=0{,}5\cdot0{,}6+0{,}5\cdot0{,}4=0{,}5$ (1 P)
+  - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__02]
+    punkte: 2
+    text: |
+      Berechnen Sie den Erwartungswert von $X$.
+    loesung: |
+      $E(X)=0\cdot0{,}3+5\cdot0{,}5+10\cdot0{,}2$ (1 P)
+
+      $E(X)=4{,}5$ (1 P)
+  - checks: [stochastik__zufallsgroessen__01]
+    punkte: 2
+    text: |
+      Begründen Sie, dass sich die Verteilung von $X$ nicht ändert, wenn die Gruppe die beiden Rätsel in umgekehrter Reihenfolge löst.
+    loesung: |
+      Im Baumdiagramm werden nur die beiden Stufen vertauscht. Beim Multiplizieren entlang der Pfade kommt es auf die Reihenfolge nicht an, die Pfadwahrscheinlichkeiten bleiben gleich. (1 P)
+
+      Auch die Strafminuten hängen nur davon ab, bei wie vielen Rätseln ein Hinweis nötig war. (1 P)

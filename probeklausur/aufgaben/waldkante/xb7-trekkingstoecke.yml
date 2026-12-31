@@ -1,0 +1,51 @@
+id: waldkante-xb7-trekkingstoecke
+kurz: Trekkingstöcke
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH stellt Trekkingstöcke her. Wie viel sie an einem Paar verdient, hängt davon ab, ob es einwandfrei ist. $X$ ist der Deckungsbeitrag für ein hergestelltes Paar in €, also der Verkaufserlös minus alle Kosten, die für dieses Paar anfallen.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__01]
+    punkte: 4
+    text: |
+      Beim Modell „Grat“ klemmt mit der Wahrscheinlichkeit $0{,}04$ der Verschluss. Unabhängig davon ist mit der Wahrscheinlichkeit $0{,}1$ der Lack zerkratzt. Einwandfreie Paare werden für 48 € verkauft, Paare mit genau einem Fehler für 36 €. Paare mit beiden Fehlern werden für 2 € entsorgt. Die variablen Kosten betragen 22 € je Paar. Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
+    loesung: |
+      Einwandfrei: $48-22=26$ mit $P(X=26)=0{,}96\cdot0{,}9=0{,}864$ (1 P)
+
+      Genau ein Fehler: $36-22=14$ (1 P)
+
+      $P(X=14)=0{,}04\cdot0{,}9+0{,}96\cdot0{,}1=0{,}132$ (1 P)
+
+      Beide Fehler: $-22-2=-24$ mit $P(X=-24)=0{,}04\cdot0{,}1=0{,}004$ (1 P)
+  - checks: [stochastik__zufallsgroessen__02]
+    punkte: 3
+    text: |
+      Beim Modell „Tal“ gilt für den Deckungsbeitrag:
+
+      $$
+      \begin{array}{l|ccc}
+      k & 31 & 16 & -18 \\ \hline
+      P(X=k) & 0{,}85 & 0{,}12 & 0{,}03
+      \end{array}
+      $$
+
+      Berechnen Sie den Erwartungswert und die Standardabweichung von $X$.
+    loesung: |
+      $E(X)=31\cdot0{,}85+16\cdot0{,}12-18\cdot0{,}03=27{,}73$ (1 P)
+
+      $\sigma(X)=\sqrt{(31-27{,}73)^2\cdot0{,}85+(16-27{,}73)^2\cdot0{,}12+(-18-27{,}73)^2\cdot0{,}03}$ (1 P)
+
+      $\sigma(X)\approx9{,}40$ (1 P)
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 4
+    text: |
+      Für ein neues Modell mit variablen Kosten von 30 € je Paar wird noch der Verkaufspreis gesucht. 90 % der Paare sind einwandfrei. 8 % haben kleine Fehler und werden 25 % billiger verkauft. Die übrigen sind unverkäuflich, ihre Entsorgung kostet nichts. Im Mittel soll der Deckungsbeitrag 18 € je Paar betragen. Bestimmen Sie den Verkaufspreis für einwandfreie Paare.
+    loesung: |
+      Unverkäuflich sind $1-0{,}9-0{,}08=0{,}02$, also 2 %. (1 P)
+
+      Mit dem Preis $p$ in € sind die Deckungsbeiträge $p-30$, $0{,}75p-30$ und $-30$. (1 P)
+
+      $0{,}9(p-30)+0{,}08(0{,}75p-30)-30\cdot0{,}02=18$ (1 P)
+
+      $0{,}96p-30=18$ ergibt $p=50$. Der Verkaufspreis beträgt 50 €. (1 P)

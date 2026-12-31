@@ -1,0 +1,48 @@
+id: waldkante-xb6-fernsehquiz
+kurz: Fernsehquiz
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  In einem Fernsehquiz werden nacheinander höchstens drei Fragen gestellt. Erfahrungsgemäß wird die erste Frage mit der Wahrscheinlichkeit $0{,}8$ richtig beantwortet. Nach einer richtigen Antwort folgt die nächste Frage; die zweite wird mit der Wahrscheinlichkeit $0{,}5$ und die dritte mit $0{,}25$ richtig beantwortet. Nach einer falschen Antwort ist das Spiel beendet. $X$ ist der Betrag in €, der am Ende ausgezahlt wird: nichts bei keiner richtigen Antwort, 200 € bei einer, 500 € bei zwei und 2000 € bei drei richtigen Antworten.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__01]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
+    loesung: |
+      $P(X=0)=0{,}2$ (1 P)
+
+      $P(X=200)=0{,}8\cdot0{,}5=0{,}4$ (1 P)
+
+      $P(X=500)=0{,}8\cdot0{,}5\cdot0{,}75=0{,}3$ (1 P)
+
+      $P(X=2000)=0{,}8\cdot0{,}5\cdot0{,}25=0{,}1$ (1 P)
+  - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__02]
+    punkte: 2
+    text: |
+      Berechnen Sie, welchen Betrag der Sender im Mittel pro Spiel auszahlen muss.
+    loesung: |
+      $E(X)=0\cdot0{,}2+200\cdot0{,}4+500\cdot0{,}3+2000\cdot0{,}1$ (1 P)
+
+      $E(X)=430$, also im Mittel 430 € (1 P)
+  - checks: [stochastik__zufallsgroessen__01, stochastik__zufallsgroessen__04]
+    punkte: 3
+    text: |
+      Der Sender möchte im Mittel nur 400 € pro Spiel auszahlen und dafür den Betrag für drei richtige Antworten senken. Bestimmen Sie den neuen Betrag.
+    loesung: |
+      $0\cdot0{,}2+200\cdot0{,}4+500\cdot0{,}3+0{,}1a=400$ (1 P)
+
+      $230+0{,}1a=400$ (1 P)
+
+      $a=1700$, für drei richtige Antworten gibt es dann 1 700 €. (1 P)
+  - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
+    punkte: 3
+    text: |
+      In einer Sondersendung darf man vor der dritten Frage aufhören und bekommt dann sicher 500 €. Wer weiterspielt, bekommt 2000 €, wenn die Antwort richtig ist, sonst nur 200 €. Beurteilen Sie, ob sich das Weiterspielen lohnt.
+    loesung: |
+      Beim Weiterspielen sind im Mittel $2000\cdot0{,}25+200\cdot0{,}75=650$, also 650 € zu erwarten. (1 P)
+
+      Das ist mehr als 500 €, im Mittel lohnt sich das Weiterspielen. (1 P)
+
+      In drei von vier Fällen bekommt man aber nur 200 €. Wer nur einmal spielt und die 500 € sicher haben möchte, hört besser auf. (1 P)

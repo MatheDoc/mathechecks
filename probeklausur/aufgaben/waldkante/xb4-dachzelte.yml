@@ -1,0 +1,51 @@
+id: waldkante-xb4-dachzelte
+kurz: Dachzelte zur Miete
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH vermietet Dachzelte für 1, 2, 3, 5 oder 7 Tage. $X$ ist die Mietdauer in Tagen.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 4
+    text: |
+      Für die Hauptsaison ist diese Verteilung bekannt:
+
+      $$
+      \begin{array}{l|ccccc}
+      k & 1 & 2 & 3 & 5 & 7 \\ \hline
+      P(X=k) & 0{,}1 & x & 0{,}3 & y & 0{,}15
+      \end{array}
+      $$
+
+      Im Mittel wird ein Dachzelt für 3,7 Tage gemietet. Bestimmen Sie $x$ und $y$.
+    loesung: |
+      $0{,}1+x+0{,}3+y+0{,}15=1$, also $x+y=0{,}45$ (1 P)
+
+      $0{,}1+2x+3\cdot0{,}3+5y+7\cdot0{,}15=3{,}7$, also $2x+5y=1{,}65$ (1 P)
+
+      $2(0{,}45-y)+5y=1{,}65$ ergibt $y=0{,}25$. (1 P)
+
+      $x=0{,}45-0{,}25=0{,}2$ (1 P)
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 2
+    text: |
+      Eine Miete kostet einmalig 40 € und zusätzlich 25 € pro Tag. In der Hauptsaison gilt $E(X)=3{,}7$. Berechnen Sie, welche Einnahmen die Firma bei 90 Vermietungen erwarten kann.
+    loesung: |
+      Im Mittel je Vermietung: $40+25\cdot3{,}7=132{,}5$, also 132,50 € (1 P)
+
+      Bei 90 Vermietungen: $90\cdot132{,}5=11\,925$, also etwa 11 925 € (1 P)
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 5
+    text: |
+      In der Nebensaison wird nur für 1, 2 oder 7 Tage gemietet, im Mittel für 2,2 Tage. Eine Mietdauer von zwei Tagen ist dabei doppelt so wahrscheinlich wie eine von einem Tag. Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$ in der Nebensaison.
+    loesung: |
+      Mit $P(X=1)=z$ ist $P(X=2)=2z$. (1 P)
+
+      $P(X=7)=1-3z$ (1 P)
+
+      $z+2\cdot2z+7(1-3z)=2{,}2$ (1 P)
+
+      $7-16z=2{,}2$ ergibt $z=0{,}3$. (1 P)
+
+      $P(X=1)=0{,}3$, $P(X=2)=0{,}6$ und $P(X=7)=0{,}1$ (1 P)

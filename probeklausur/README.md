@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2026-12-31: 158 Aufgaben der Fassung `waldkante` zu 12 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2026-12-31: 171 Aufgaben der Fassung `waldkante` zu 13 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -14,10 +14,11 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 | `l` | Produktlebenszyklus | `z` | Mehrstufige Zufallsexperimente |
 | `m` | Mehrstufige Produktionsprozesse | `g` | Marktgleichgewicht, Grundlagen |
 | `d` | Differentialrechnung ganzrationaler Funktionen | `r` | Marktgleichgewicht, Vertiefung |
+| | | `x` | Zufallsgrößen |
 
 Dateiname: Präfix, Teil, Nummer, Kurzname (`rb3-neoprenanzug.yml` = Vertiefung, Teil B, Aufgabe 3).
 
-Offen, in vorgeschlagener Reihenfolge: Zufallsgrößen (5 Checks), Matrizenrechnung (6), lineare Gleichungssysteme (5), Regression (4), lineare Funktionen (10), Zufallsexperimente und Wahrscheinlichkeiten (6). Die Finanzmathematik (17) kommt zuletzt.
+Offen, in vorgeschlagener Reihenfolge: Matrizenrechnung (6 Checks), lineare Gleichungssysteme (5), Regression (4), lineare Funktionen (10), Zufallsexperimente und Wahrscheinlichkeiten (6). Die Finanzmathematik (17) kommt zuletzt.
 
 ## Einen Lernbereich ergänzen
 
@@ -110,6 +111,7 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Bedingte Wahrscheinlichkeiten:** Dass Ereignisse unabhängig sind, steht dort, wo es gebraucht wird, nicht als Widerspruch zu einer späteren Teilaufgabe. Unabhängigkeitsprüfungen sollen auch einmal „unabhängig“ ergeben. Angaben variieren, auch „keins von beiden“. Bei zwei Prüfungen nacheinander sagen, dass die zweite nicht davon abhängt, wie die erste ausgeht. Anteile als „unter den Personen mit …“ formulieren, nicht „nutzt häufiger“.
 - **Mehrstufige Zufallsexperimente:** keine umgekehrten bedingten Wahrscheinlichkeiten und keine Unabhängigkeitsprüfung, das ist ein eigener Lernbereich. „Anteil aller …“ und „von den …“ im Text sauber trennen. Bei Lückenbäumen darf das Diagramm kein Ergebnis mitdrucken (Werte als Text übergeben). Standardzahlen wie 30 Lose oder Fehlerquoten von 2, 3 und 5 % stehen oft schon in Originalen, deshalb auch Zahlenkombinationen vergleichen. „Künftig soll …, bestimmen Sie den nötigen Anteil“ nur in wenigen Aufgaben.
 - **Differentialrechnung:** Terme auch auf Vielfache, Spiegelungen und andere Konstanten vergleichen: Funktionen dritten Grades mit glatten Extremstellen stehen fast alle schon im Training oder in einer Prüfung, und `abgleich.py` findet nur gleiche Schreibweisen. Auch Graphen vergleichen (ein Graph von $f'$ stand so auf dem Arbeitsblatt). Die Einheit der Änderungsrate muss zur Zeitachse passen (Minuten: m/min). „Nach sechs Minuten“ statt „ab der sechsten Minute“. Beim Weiterrechnen keine gerundeten Zwischenwerte.
+- **Zufallsgrößen:** Eine Empfehlung oder Deutung bekommt eigene Kennzahlen, sonst hängt sie an der Rechnung davor. Die Unbekannte soll auch einmal in mehreren Werten stecken (Preis und B-Ware). Bei zwei fehlenden Wahrscheinlichkeiten die Lücken variieren, sonst entsteht zweimal dasselbe Gleichungssystem. Kugeln, Würfel, Glücksräder, Lose und zwei Etikett- oder Verpackungsfehler kommen in Originalen oft vor.
 - **Marktgleichgewicht:** nur lineare Funktionen, keine Renten, Teilmärkte oder Parameter (Vertiefung). Markt und einzelnes Unternehmen im Text trennen: Funktionen, Gleichgewicht und Umsatz gelten für alle Hersteller zusammen. Bei einem festgelegten Preis klarstellen, ob er genau gilt oder nur eine Grenze ist. Auch mit Arbeitsblättern, Behauptungen und Fehlerlösungen auf gleiche Zahlen vergleichen, nicht nur mit Originalen und Training.
 - **Marktgleichgewicht, Vertiefung:** Beim Teilmarkt bietet zunächst nur die Firma an, sonst passt die Nachfrage des gesamten Marktes nicht zu ihr. Bei linearen und quadratischen Funktionen mit glatten Zahlen entstehen schnell Vielfache oder dieselbe Gleichung wie in einem Original, deshalb auch die Gleichung für die Gleichgewichtsmenge vergleichen. Beispiele und Warm-Ups gehören zum Abgleich dazu.
 - Schlägt eine Teilaufgabe eine andere Regel oder Zahl vor, muss die nächste sagen, was bei ihr gilt.

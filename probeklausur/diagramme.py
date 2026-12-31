@@ -150,3 +150,9 @@ funktionsgraph(OUT / "db3-gehweg.png", [Kurve(lambda x: x, von=-2, bis=0, stil="
                xlim=(-3, 7), ylim=(-3, 4), groesse=(8, 5.6), punkte=[Punkt(0, 0, "$A$", "unten rechts"), Punkt(4, 3, "$B$", "unten rechts")], **XY)
 funktionsgraph(OUT / "db6-heissluftballon.png", [Kurve(lambda t: 5 * (t - 2) * (t - 10), "$h'$", bis=12)],
                xlim=(0, 13), ylim=(-100, 140), xhaupt=1, xneben=1, yhaupt=20, yneben=10, xachse="Zeit $t$ in Minuten", yachse="$h'(t)$ in m/min")
+
+# Zufallsgrößen
+from diagramme import histogramm  # noqa: E402
+for name, werte in {"y": (0.1, 0.2, 0.4, 0.2, 0.1), "z": (0.3, 0.15, 0.1, 0.15, 0.3)}.items():
+    histogramm(OUT / f"xa2-verteilung-{name}.png", range(1, 6), werte, yachse=f"$P({name.upper()}=k)$",
+               ymax=0.5, yhaupt=0.1, yneben=0.05, groesse=(7, 3.8))

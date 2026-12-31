@@ -150,6 +150,42 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "zufallsgroessen",
+   "titel": "Zufallsgrößen",
+   "checks": [
+    {
+     "id": "stochastik__zufallsgroessen__01",
+     "nr": 1,
+     "kurz": "Verteilung aufstellen",
+     "kann": "die Wahrscheinlichkeitsverteilung einer Zufallsgröße aus einem Baumdiagramm aufstellen."
+    },
+    {
+     "id": "stochastik__zufallsgroessen__02",
+     "nr": 2,
+     "kurz": "Erwartungswert und Standardabweichung",
+     "kann": "den Erwartungswert und die Standardabweichung einer Zufallsgröße berechnen."
+    },
+    {
+     "id": "stochastik__zufallsgroessen__03",
+     "nr": 3,
+     "kurz": "E(X) und σ interpretieren",
+     "kann": "den Erwartungswert und die Standardabweichung im Sachzusammenhang interpretieren."
+    },
+    {
+     "id": "stochastik__zufallsgroessen__04",
+     "nr": 4,
+     "kurz": "Wert und Wahrscheinlichkeit bestimmen",
+     "kann": "bei gegebenem Erwartungswert einen fehlenden Wert und eine fehlende Wahrscheinlichkeit einer Wahrscheinlichkeitsverteilung bestimmen."
+    },
+    {
+     "id": "stochastik__zufallsgroessen__05",
+     "nr": 5,
+     "kurz": "Zwei Wahrscheinlichkeiten bestimmen",
+     "kann": "bei gegebenem Erwartungswert zwei fehlende Wahrscheinlichkeiten einer Wahrscheinlichkeitsverteilung bestimmen."
+    }
+   ]
+  },
+  {
    "slug": "hypothesentests",
    "titel": "Hypothesentests",
    "checks": [
@@ -962,6 +998,75 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Eine Mitarbeiterin sagt: „Ob ein Tier älter als fünf Jahre ist, hängt nicht davon ab, ob es ein Hund oder eine Katze ist.“ Untersuchen Sie, ob das für dieses Tierheim stimmt.\n",
      "loesung": "Hunde: $\\frac{18}{48}=0{,}375$ sind älter als fünf Jahre. (1 P)\n\nKatzen: $\\frac{18}{72}=0{,}25$ sind älter als fünf Jahre. (1 P)\n\nDie Anteile sind verschieden, die Ereignisse sind also abhängig. Die Aussage stimmt nicht: Unter den Hunden gibt es anteilig mehr ältere Tiere. (1 P)\n\nAuch richtig: Vergleich von $P_A(H)=0{,}5$ mit $P(H)=0{,}4$ oder von $P(A\\cap H)=0{,}15$ mit $P(A)\\cdot P(H)=0{,}12$ (beide Werte und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa1-escape-room",
+   "kurz": "Escape-Room",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "In einem Escape-Room löst eine Gruppe nacheinander zwei Rätsel. Beim ersten Rätsel braucht sie mit der Wahrscheinlichkeit $0{,}5$ einen Hinweis, beim zweiten mit der Wahrscheinlichkeit $0{,}4$, unabhängig davon, wie es beim ersten war. Für jedes Rätsel, bei dem sie einen Hinweis braucht, bekommt sie 5 Strafminuten. $X$ ist die Anzahl der Strafminuten am Ende.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.\n",
+     "loesung": "Mögliche Werte: $0$, $5$ und $10$ (1 P)\n\n$P(X=0)=0{,}5\\cdot0{,}6=0{,}3$ (1 P)\n\n$P(X=10)=0{,}5\\cdot0{,}4=0{,}2$ (1 P)\n\n$P(X=5)=0{,}5\\cdot0{,}6+0{,}5\\cdot0{,}4=0{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01",
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie den Erwartungswert von $X$.\n",
+     "loesung": "$E(X)=0\\cdot0{,}3+5\\cdot0{,}5+10\\cdot0{,}2$ (1 P)\n\n$E(X)=4{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass sich die Verteilung von $X$ nicht ändert, wenn die Gruppe die beiden Rätsel in umgekehrter Reihenfolge löst.\n",
+     "loesung": "Im Baumdiagramm werden nur die beiden Stufen vertauscht. Beim Multiplizieren entlang der Pfade kommt es auf die Reihenfolge nicht an, die Pfadwahrscheinlichkeiten bleiben gleich. (1 P)\n\nAuch die Strafminuten hängen nur davon ab, bei wie vielen Rätseln ein Hinweis nötig war. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa3-sonnenstunden",
+   "kurz": "Sonnenstunden",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Eine Familie plant einen Urlaub im August. Für zwei Regionen beschreiben Zufallsgrößen die Anzahl der Sonnenstunden an einem Tag: $K$ für die Küste und $B$ für die Berge. Aus Wetterdaten ist bekannt: $E(K)=8$, $\\sigma(K)=1{,}5$, $E(B)=8{,}5$ und $\\sigma(B)=3$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 3,
+     "text": "Vergleichen Sie die beiden Regionen mithilfe der vier Angaben und geben Sie an, wo die Familie besser planen kann.\n",
+     "loesung": "In den Bergen scheint die Sonne im Mittel eine halbe Stunde länger am Tag als an der Küste. (1 P)\n\nDie Standardabweichung ist in den Bergen doppelt so groß, dort schwankt die Anzahl der Sonnenstunden von Tag zu Tag stärker. (1 P)\n\nAn der Küste kann die Familie besser planen, weil die Werte dort weniger schwanken. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Ein Wert heißt ungewöhnlich, wenn er um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. An einem Tag scheint die Sonne nur 4 Stunden. Untersuchen Sie für beide Regionen, ob das ungewöhnlich ist.\n",
+     "loesung": "Küste: Abstand $8-4=4$, zwei Standardabweichungen sind $3$. Der Wert ist ungewöhnlich. (1 P)\n\nBerge: Abstand $8{,}5-4=4{,}5$, zwei Standardabweichungen sind $6$. Der Wert ist nicht ungewöhnlich. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „In den Bergen scheint die Sonne im August jeden Tag 8,5 Stunden.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Die Aussage ist falsch. Der Erwartungswert ist ein Durchschnitt über viele Tage. (1 P)\n\nAn einzelnen Tagen kann die Sonne deutlich länger oder kürzer scheinen, das zeigt auch die Standardabweichung von 3 Stunden. (1 P)\n"
     }
    ]
   },
@@ -1835,6 +1940,108 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-xa2-kenngroessen-einer-verteilung",
+   "kurz": "Verteilungen vergleichen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Die Diagramme zeigen die Wahrscheinlichkeitsverteilungen der Zufallsgrößen $Y$ und $Z$.\n\n![Verteilung von $Y$](xa2-verteilung-y.png){width=52%}\n\n![Verteilung von $Z$](xa2-verteilung-z.png){width=52%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie die Erwartungswerte von $Y$ und $Z$ an. Begründen Sie Ihre Angabe ohne Rechnung.\n",
+     "loesung": "$E(Y)=3$ und $E(Z)=3$ (1 P)\n\nBeide Verteilungen sind symmetrisch zu $3$. Werte links und rechts davon gleichen sich im Mittel aus. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 2,
+     "text": "Entscheiden Sie, welche der beiden Zufallsgrößen die größere Standardabweichung hat. Begründen Sie ohne Rechnung.\n",
+     "loesung": "$Z$ hat die größere Standardabweichung. (1 P)\n\nBei $Z$ sind die Werte $1$ und $5$, die weit vom Erwartungswert entfernt liegen, am wahrscheinlichsten. Bei $Y$ sind es die Werte nahe am Erwartungswert. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 3,
+     "text": "Eine weitere Zufallsgröße $X$ hat die folgende Verteilung.\n\n$$\n\\begin{array}{l|ccc}\nk & -1 & 3 & 9 \\\\ \\hline\nP(X=k) & 0{,}4 & 0{,}5 & 0{,}1\n\\end{array}\n$$\n\nBerechnen Sie den Erwartungswert und die Standardabweichung von $X$.\n",
+     "loesung": "$E(X)=-1\\cdot0{,}4+3\\cdot0{,}5+9\\cdot0{,}1=2$ (1 P)\n\n$\\sigma(X)=\\sqrt{(-1-2)^2\\cdot0{,}4+(3-2)^2\\cdot0{,}5+(9-2)^2\\cdot0{,}1}$ (1 P)\n\n$\\sigma(X)=\\sqrt{3{,}6+0{,}5+4{,}9}=\\sqrt{9}=3$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa4-entenangeln",
+   "kurz": "Entenangeln",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Auf einem Stadtteilfest kostet einmal Entenangeln 2 €. Unter jeder Ente steht, wie viel Geld ausgezahlt wird. $X$ ist der Gewinn der angelnden Person in €, also Auszahlung minus Einsatz.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 4,
+     "text": "Für $X$ ist diese Verteilung geplant:\n\n$$\n\\begin{array}{l|cccc}\nk & -2 & 1 & 3 & a \\\\ \\hline\nP(X=k) & p & 0{,}25 & 0{,}1 & 0{,}05\n\\end{array}\n$$\n\nBestimmen Sie $p$ und $a$ so, dass das Spiel fair ist. Geben Sie auch die zugehörige Auszahlung für den Hauptgewinn $a$ an.\n",
+     "loesung": "$p=1-0{,}25-0{,}1-0{,}05=0{,}6$ (1 P)\n\nFair bedeutet $E(X)=0$: $-2\\cdot0{,}6+1\\cdot0{,}25+3\\cdot0{,}1+0{,}05a=0$ (1 P)\n\n$0{,}05a=0{,}65$, also $a=13$ (1 P)\n\nAusgezahlt werden $13+2=15$, also 15 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 3,
+     "text": "Der Veranstalter beschriftet die Enten so, dass $E(X)=-0{,}3$ gilt. Deuten Sie diesen Wert für die angelnden Personen und für den Veranstalter. Geben Sie an, welchen Gewinn der Veranstalter bei 400 Spielen erwarten kann.\n",
+     "loesung": "Wer angelt, verliert auf lange Sicht im Mittel 0,30 € pro Spiel. (1 P)\n\nDer Veranstalter macht im Mittel 0,30 € Gewinn pro Spiel. (1 P)\n\nBei 400 Spielen kann er $400\\cdot0{,}3=120$, also etwa 120 € Gewinn erwarten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 2,
+     "text": "Der Einsatz und alle Auszahlungen werden verdoppelt, die Wahrscheinlichkeiten bleiben gleich. Erläutern Sie, wie sich dadurch der Erwartungswert und die Standardabweichung von $X$ ändern.\n",
+     "loesung": "Jeder Wert von $X$ verdoppelt sich, also verdoppelt sich auch der Erwartungswert. (1 P)\n\nAuch alle Abstände der Werte zum Erwartungswert verdoppeln sich, also verdoppelt sich die Standardabweichung. (1 P)\n\nAuch richtig: Ist das Spiel fair, bleibt der Erwartungswert bei $0$, denn $2\\cdot0=0$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa5-kinokarten",
+   "kurz": "Kinokarten",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Ein Kino wertet seine Online-Buchungen aus. $X$ ist die Anzahl der Karten in einer Buchung. Für $x$ und $y$ sind keine Werte bekannt.\n\n$$\n\\begin{array}{l|cccc}\nk & 1 & 2 & 3 & 4 \\\\ \\hline\nP(X=k) & 0{,}15 & x & y & 0{,}25\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 4,
+     "text": "Im Mittel werden 2,7 Karten je Buchung gekauft. Bestimmen Sie $x$ und $y$.\n",
+     "loesung": "Summe der Wahrscheinlichkeiten: $0{,}15+x+y+0{,}25=1$, also $x+y=0{,}6$ (1 P)\n\nErwartungswert: $1\\cdot0{,}15+2x+3y+4\\cdot0{,}25=2{,}7$, also $2x+3y=1{,}55$ (1 P)\n\n$x=0{,}6-y$ einsetzen: $1{,}2+y=1{,}55$, also $y=0{,}35$ (1 P)\n\n$x=0{,}6-0{,}35=0{,}25$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 2,
+     "text": "Zeigen Sie, dass der Erwartungswert bei dieser Verteilung kleiner als $3$ ist, egal wie groß $x$ und $y$ sind.\n",
+     "loesung": "Es gilt immer $x+y=0{,}6$. Der Erwartungswert ist am größten, wenn $y$ möglichst groß ist, denn $y$ wird mit $3$ multipliziert und $x$ nur mit $2$, also bei $x=0$ und $y=0{,}6$. (1 P)\n\nDann ist $E(X)=0{,}15+3\\cdot0{,}6+4\\cdot0{,}25=2{,}95<3$. (1 P)\n\nAuch richtig: $E(X)=0{,}15+2(0{,}6-y)+3y+1=2{,}35+y$ und $y\\le0{,}6$ (Term und Folgerung je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Im Mittel werden 2,7 Karten je Buchung gekauft. Eine Mitarbeiterin sagt dazu: „2,7 Karten kann niemand kaufen. Da muss sich jemand verrechnet haben.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Die Schlussfolgerung ist falsch: 2,7 ist ein Durchschnitt über viele Buchungen. (1 P)\n\nDer Erwartungswert muss kein möglicher Wert der Zufallsgröße sein. Bei 100 Buchungen sind etwa 270 Karten zu erwarten. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-za2-parkhaus",
    "kurz": "Parkhaus",
    "teil": "A",
@@ -2624,6 +2831,42 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "In der Produktentwicklung heißt es: „70 % derjenigen, die aufrecht stehen möchten, zelten mit der Familie.“ Prüfen Sie diese Aussage und geben Sie an, was die 70 % tatsächlich beschreiben.\n",
      "loesung": "$P_S(F)=\\frac{0{,}42}{0{,}5}$ (1 P)\n\n$P_S(F)=0{,}84$: Es sind 84 %, die Aussage ist falsch. (1 P)\n\n$P_F(S)=\\frac{0{,}42}{0{,}6}=0{,}7$: 70 % derjenigen, die mit der Familie zelten, möchten aufrecht stehen können. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa6-reparaturwerkstatt",
+   "kurz": "Reparaturwerkstatt",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In einer Werkstatt für Elektrogeräte können 80 % der gebrachten Geräte sofort repariert werden. Für die übrigen wird ein Ersatzteil bestellt. Damit gelingt die Reparatur in der Hälfte der Fälle, sonst bleibt das Gerät defekt. Eine sofortige Reparatur kostet 5 €, eine Reparatur mit Ersatzteil 20 €. Bleibt das Gerät defekt, wird nichts bezahlt. $X$ ist der Betrag in €, der für ein Gerät bezahlt wird.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.\n",
+     "loesung": "Mögliche Werte: $0$, $5$ und $20$ (1 P)\n\n$P(X=5)=0{,}8$ (1 P)\n\n$P(X=20)=0{,}2\\cdot0{,}5=0{,}1$ und $P(X=0)=0{,}2\\cdot0{,}5=0{,}1$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02",
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Es gilt $E(X)=6$. Deuten Sie diesen Wert im Sachzusammenhang und bestimmen Sie, welche Einnahmen die Werkstatt bei 150 Geräten erwarten kann.\n",
+     "loesung": "Auf lange Sicht nimmt die Werkstatt im Mittel 6 € je Gerät ein. (1 P)\n\n$150\\cdot6=900$, zu erwarten sind etwa 900 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01",
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 3,
+     "text": "Die Werkstatt möchte im Mittel 8,40 € je Gerät einnehmen. Nur der Preis für eine sofortige Reparatur soll sich ändern. Bestimmen Sie diesen Preis.\n",
+     "loesung": "Neuer Preis $g$ in €, die Wahrscheinlichkeiten bleiben: $0{,}8g+20\\cdot0{,}1+0\\cdot0{,}1=8{,}4$ (1 P)\n\n$0{,}8g=6{,}4$ (1 P)\n\n$g=8$, eine sofortige Reparatur müsste 8 € kosten. (1 P)\n"
     }
    ]
   },
@@ -3502,6 +3745,48 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-xb5-weg-zur-arbeit",
+   "kurz": "Zwei Wege zur Arbeit",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Frau Yilmaz kann über die Autobahn oder über die Landstraße zur Arbeit fahren. $A$ und $L$ sind die Fahrzeiten in Minuten für eine Fahrt über die Autobahn und über die Landstraße. Sie hat ihre Fahrten lange notiert und geht von $E(A)=32$, $\\sigma(A)=9$, $E(L)=36$ und $\\sigma(L)=2$ aus.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Vergleichen Sie die beiden Wege mithilfe der vier Angaben.\n",
+     "loesung": "Über die Autobahn ist sie im Mittel 4 Minuten schneller. (1 P)\n\nDie Fahrzeit schwankt dort aber viel stärker, über die Landstraße ist sie fast immer ähnlich lang. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Ein Wert heißt ungewöhnlich, wenn er um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. Bestimmen Sie für beide Wege, welche Fahrzeiten nicht ungewöhnlich sind.\n",
+     "loesung": "Autobahn: $32-2\\cdot9=14$ und $32+2\\cdot9=50$, also Fahrzeiten von 14 bis 50 Minuten (1 P)\n\nLandstraße: $36-2\\cdot2=32$ und $36+2\\cdot2=40$, also Fahrzeiten von 32 bis 40 Minuten (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 3,
+     "text": "An einem Morgen hat Frau Yilmaz einen wichtigen Termin und nur noch 42 Minuten Zeit. Empfehlen Sie einen Weg und begründen Sie mit den Angaben.\n",
+     "loesung": "Landstraße: Bis 42 Minuten sind es $42-36=6$, also drei Standardabweichungen über dem Erwartungswert. Eine längere Fahrt wäre sehr ungewöhnlich. (1 P)\n\nAutobahn: $42-32=10$ ist nur wenig mehr als eine Standardabweichung. Fahrten über 42 Minuten kommen dort durchaus vor. (1 P)\n\nSie sollte über die Landstraße fahren, obwohl die Fahrt im Mittel länger dauert. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Im Jahr fährt Frau Yilmaz an 210 Tagen zur Arbeit und zurück. Für den Rückweg gelten dieselben Werte. Berechnen Sie, wie viele Stunden sie im Jahr voraussichtlich spart, wenn sie immer über die Autobahn statt über die Landstraße fährt.\n",
+     "loesung": "$210\\cdot2=420$ Fahrten mit im Mittel 4 Minuten Ersparnis (1 P)\n\n$420\\cdot4=1680$ Minuten, also etwa 28 Stunden (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-zb5-haustiere",
    "kurz": "Garten und Haustier",
    "teil": "B",
@@ -4105,6 +4390,145 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-xb1-schlafsack-zur-probe",
+   "kurz": "Schlafsack zur Probe",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH verkauft einen Schlafsack für 140 €. Die variablen Kosten betragen 85 € je Stück. Neu ist ein Angebot: Wer den Schlafsack innerhalb von 30 Tagen zurückschickt, bekommt den vollen Preis erstattet. Die Firma rechnet damit, dass 12 % der verkauften Schlafsäcke zurückkommen. Jede Rücksendung kostet sie 8 €. Von den zurückgeschickten Schlafsäcken kann sie 75 % gebraucht für 90 € verkaufen, die übrigen gar nicht mehr. $X$ ist der Deckungsbeitrag für einen Schlafsack in €, also alle Einnahmen, die der Firma bleiben, minus variable Kosten und Kosten der Rücksendung.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01"
+     ],
+     "punkte": 5,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm dar und bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.\n",
+     "loesung": "Baumdiagramm: erste Stufe behalten $0{,}88$ und zurückgeschickt $0{,}12$; nach zurückgeschickt gebraucht verkauft $0{,}75$ und nicht verkauft $0{,}25$ (1 P)\n\nBehalten: $140-85=55$ mit $P(X=55)=0{,}88$ (1 P)\n\nGebraucht verkauft: $90-85-8=-3$ (1 P)\n\nNicht mehr verkauft: $-85-8=-93$ (1 P)\n\n$P(X=-3)=0{,}12\\cdot0{,}75=0{,}09$ und $P(X=-93)=0{,}12\\cdot0{,}25=0{,}03$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01",
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie den Erwartungswert und die Standardabweichung von $X$.\n",
+     "loesung": "$E(X)=55\\cdot0{,}88-3\\cdot0{,}09-93\\cdot0{,}03=45{,}34$ (1 P)\n\n$\\sigma(X)=\\sqrt{(55-45{,}34)^2\\cdot0{,}88+(-3-45{,}34)^2\\cdot0{,}09+(-93-45{,}34)^2\\cdot0{,}03}$ (1 P)\n\n$\\sigma(X)\\approx29{,}44$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01",
+      "stochastik__zufallsgroessen__02",
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 3,
+     "text": "Ohne das Angebot verkauft die Firma 500 Schlafsäcke im Jahr und nimmt keinen zurück. Mit dem Angebot rechnet sie mit 620 verkauften Schlafsäcken. Beurteilen Sie, ob sich das Angebot auf lange Sicht lohnt.\n",
+     "loesung": "Ohne Angebot: $500\\cdot55=27\\,500$, also 27 500 € Deckungsbeitrag im Jahr (1 P)\n\nMit Angebot sind im Mittel $55\\cdot0{,}88-3\\cdot0{,}09-93\\cdot0{,}03=45{,}34$, also 45,34 € je Schlafsack zu erwarten, zusammen $620\\cdot45{,}34=28\\,110{,}80$, also 28 110,80 €. (1 P)\n\nDas Angebot lohnt sich im Mittel, der Vorteil beträgt aber nur etwa 611 € im Jahr. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xb2-imbisswagen",
+   "kurz": "Imbisswagen",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Ein Imbisswagen kann samstags entweder am Badesee oder in der Innenstadt stehen. Der Gewinn hängt vom Wetter ab. $S$ ist der Gewinn am See und $T$ der Gewinn in der Innenstadt, jeweils in € für einen Samstag.\n\n$$\n\\begin{array}{l|ccc}\n\\text{Wetter} & \\text{sonnig} & \\text{wechselhaft} & \\text{Regen} \\\\ \\hline\n\\text{Wahrscheinlichkeit} & 0{,}5 & 0{,}3 & 0{,}2 \\\\\n\\text{Gewinn am See} & 900 & 300 & -150 \\\\\n\\text{Gewinn in der Innenstadt} & 600 & 480 & 300\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 6,
+     "text": "Berechnen Sie für beide Standorte den Erwartungswert und die Standardabweichung des Gewinns.\n",
+     "loesung": "$E(S)=900\\cdot0{,}5+300\\cdot0{,}3-150\\cdot0{,}2=510$ (1 P)\n\n$\\sigma(S)=\\sqrt{390^2\\cdot0{,}5+(-210)^2\\cdot0{,}3+(-660)^2\\cdot0{,}2}$ (1 P)\n\n$\\sigma(S)=420$ (1 P)\n\n$E(T)=600\\cdot0{,}5+480\\cdot0{,}3+300\\cdot0{,}2=504$ (1 P)\n\n$\\sigma(T)=\\sqrt{96^2\\cdot0{,}5+(-24)^2\\cdot0{,}3+(-204)^2\\cdot0{,}2}$ (1 P)\n\n$\\sigma(T)\\approx114{,}47$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 3,
+     "text": "In den Sommerferien ist das Wetter meist besser. Der Betreiber rechnet dann mit $E(S)=645$, $\\sigma(S)\\approx368$, $E(T)=540$ und $\\sigma(T)\\approx95$. Vergleichen Sie die beiden Standorte und empfehlen Sie einen davon.\n",
+     "loesung": "Am See ist der Gewinn im Mittel um 105 € höher. (1 P)\n\nEr schwankt dort aber fast viermal so stark wie in der Innenstadt. (1 P)\n\nEmpfehlung: der See, denn auf lange Sicht zählt der höhere mittlere Gewinn, und schlechte Tage werden ausgeglichen. (1 P)\n\nAuch richtig: die Innenstadt mit der Begründung, dass der Gewinn dort viel besser planbar ist.\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 4,
+     "text": "Die Wahrscheinlichkeit für wechselhaftes Wetter bleibt bei $0{,}3$, aber die Wahrscheinlichkeit $r$ für Regen ändert sich. Bestimmen Sie, für welche Werte von $r$ in der Innenstadt im Mittel mehr Gewinn zu erwarten ist als am See.\n",
+     "loesung": "Sonnig ist es dann mit der Wahrscheinlichkeit $0{,}7-r$. (1 P)\n\n$E(S)=900(0{,}7-r)+90-150r=720-1050r$ (1 P)\n\n$E(T)=600(0{,}7-r)+144+300r=564-300r$ (1 P)\n\n$564-300r>720-1050r$ ergibt $r>0{,}208$. (1 P)\n\nGenau genommen gilt $0{,}208<r\\le0{,}7$, weil es höchstens mit der Wahrscheinlichkeit $0{,}7$ regnet. Für den Punkt genügt $r>0{,}208$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xb3-rabattaktion",
+   "kurz": "Rabattaktion",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Zum Firmenjubiläum bekommt im Onlineshop der Waldkante GmbH jede Bestellung einen zufälligen Rabatt. $X$ ist der Rabatt in Prozent. Geplant sind 5 %, 10 %, 20 % und ein Höchstrabatt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 4,
+     "text": "Die Wahrscheinlichkeiten für 10 %, 20 % und den Höchstrabatt $a$ stehen schon fest, die für 5 % noch nicht.\n\n$$\n\\begin{array}{l|cccc}\nk & 5 & 10 & 20 & a \\\\ \\hline\nP(X=k) & p & 0{,}25 & 0{,}09 & 0{,}01\n\\end{array}\n$$\n\nIm Mittel soll der Rabatt 8,05 % betragen. Bestimmen Sie $p$ und $a$.\n",
+     "loesung": "$p=1-0{,}25-0{,}09-0{,}01=0{,}65$ (1 P)\n\n$5\\cdot0{,}65+10\\cdot0{,}25+20\\cdot0{,}09+0{,}01a=8{,}05$ (1 P)\n\n$7{,}55+0{,}01a=8{,}05$ (1 P)\n\n$a=50$, der Höchstrabatt beträgt 50 %. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 3,
+     "text": "Während der Aktion werden 1200 Bestellungen im Wert von je 80 € erwartet. Der mittlere Rabatt beträgt 8,05 %. Berechnen Sie, wie viel Rabatt die Firma insgesamt erwarten muss, und erläutern Sie, warum der tatsächliche Betrag davon abweichen kann.\n",
+     "loesung": "Im Mittel je Bestellung: $80\\cdot0{,}0805=6{,}44$, also 6,44 € (1 P)\n\nInsgesamt: $1200\\cdot6{,}44=7728$, also etwa 7 728 € (1 P)\n\nDer Erwartungswert ist ein Mittelwert auf lange Sicht. Durch Zufall können hohe Rabatte häufiger oder seltener vorkommen als erwartet. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 4,
+     "text": "Eine Mitarbeiterin schlägt vor, statt des Höchstrabatts einzelne Bestellungen ganz zu verschenken, also 100 % Rabatt zu geben. Die Wahrscheinlichkeiten für 10 % und 20 % bleiben bei $0{,}25$ und $0{,}09$, alle übrigen Bestellungen bekommen 5 %. Der mittlere Rabatt soll 8,05 % betragen. Bestimmen Sie, mit welcher Wahrscheinlichkeit eine Bestellung verschenkt werden darf.\n",
+     "loesung": "Wahrscheinlichkeit $q$ für 100 %; für 5 % bleibt $1-0{,}25-0{,}09-q=0{,}66-q$. (1 P)\n\n$5(0{,}66-q)+10\\cdot0{,}25+20\\cdot0{,}09+100q=8{,}05$ (1 P)\n\n$7{,}6+95q=8{,}05$ (1 P)\n\n$q\\approx0{,}0047$, also etwa 0,47 % der Bestellungen (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xb7-trekkingstoecke",
+   "kurz": "Trekkingstöcke",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH stellt Trekkingstöcke her. Wie viel sie an einem Paar verdient, hängt davon ab, ob es einwandfrei ist. $X$ ist der Deckungsbeitrag für ein hergestelltes Paar in €, also der Verkaufserlös minus alle Kosten, die für dieses Paar anfallen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01"
+     ],
+     "punkte": 4,
+     "text": "Beim Modell „Grat“ klemmt mit der Wahrscheinlichkeit $0{,}04$ der Verschluss. Unabhängig davon ist mit der Wahrscheinlichkeit $0{,}1$ der Lack zerkratzt. Einwandfreie Paare werden für 48 € verkauft, Paare mit genau einem Fehler für 36 €. Paare mit beiden Fehlern werden für 2 € entsorgt. Die variablen Kosten betragen 22 € je Paar. Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.\n",
+     "loesung": "Einwandfrei: $48-22=26$ mit $P(X=26)=0{,}96\\cdot0{,}9=0{,}864$ (1 P)\n\nGenau ein Fehler: $36-22=14$ (1 P)\n\n$P(X=14)=0{,}04\\cdot0{,}9+0{,}96\\cdot0{,}1=0{,}132$ (1 P)\n\nBeide Fehler: $-22-2=-24$ mit $P(X=-24)=0{,}04\\cdot0{,}1=0{,}004$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 3,
+     "text": "Beim Modell „Tal“ gilt für den Deckungsbeitrag:\n\n$$\n\\begin{array}{l|ccc}\nk & 31 & 16 & -18 \\\\ \\hline\nP(X=k) & 0{,}85 & 0{,}12 & 0{,}03\n\\end{array}\n$$\n\nBerechnen Sie den Erwartungswert und die Standardabweichung von $X$.\n",
+     "loesung": "$E(X)=31\\cdot0{,}85+16\\cdot0{,}12-18\\cdot0{,}03=27{,}73$ (1 P)\n\n$\\sigma(X)=\\sqrt{(31-27{,}73)^2\\cdot0{,}85+(16-27{,}73)^2\\cdot0{,}12+(-18-27{,}73)^2\\cdot0{,}03}$ (1 P)\n\n$\\sigma(X)\\approx9{,}40$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 4,
+     "text": "Für ein neues Modell mit variablen Kosten von 30 € je Paar wird noch der Verkaufspreis gesucht. 90 % der Paare sind einwandfrei. 8 % haben kleine Fehler und werden 25 % billiger verkauft. Die übrigen sind unverkäuflich, ihre Entsorgung kostet nichts. Im Mittel soll der Deckungsbeitrag 18 € je Paar betragen. Bestimmen Sie den Verkaufspreis für einwandfreie Paare.\n",
+     "loesung": "Unverkäuflich sind $1-0{,}9-0{,}08=0{,}02$, also 2 %. (1 P)\n\nMit dem Preis $p$ in € sind die Deckungsbeiträge $p-30$, $0{,}75p-30$ und $-30$. (1 P)\n\n$0{,}9(p-30)+0{,}08(0{,}75p-30)-30\\cdot0{,}02=18$ (1 P)\n\n$0{,}96p-30=18$ ergibt $p=50$. Der Verkaufspreis beträgt 50 €. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-zb3-sprachkurse",
    "kurz": "Sprachkurse",
    "teil": "B",
@@ -4687,6 +5111,85 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Ein Jahr später werden 35 % der Zielgruppe durch die Zeitschrift, 30 % durch den Podcast und 54,5 % durch mindestens einen der beiden Werbewege erreicht. Untersuchen Sie, ob $Z$ und $C$ auch dann stochastisch unabhängig sind.\n",
      "loesung": "$P(Z\\cap C)=P(Z)+P(C)-P(Z\\cup C)$ (1 P)\n\n$=0{,}35+0{,}3-0{,}545=0{,}105$ (1 P)\n\n$P(Z)\\cdot P(C)=0{,}35\\cdot0{,}3=0{,}105$ (1 P)\n\nBeide Werte stimmen überein, $Z$ und $C$ sind weiterhin stochastisch unabhängig. (1 P)\n\nAuch richtig: Bei Unabhängigkeit wäre $P(Z\\cup C)=1-0{,}65\\cdot0{,}7=0{,}545$. Das stimmt mit der Angabe überein (Ansatz zwei Punkte, Wert und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xb4-dachzelte",
+   "kurz": "Dachzelte zur Miete",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH vermietet Dachzelte für 1, 2, 3, 5 oder 7 Tage. $X$ ist die Mietdauer in Tagen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 4,
+     "text": "Für die Hauptsaison ist diese Verteilung bekannt:\n\n$$\n\\begin{array}{l|ccccc}\nk & 1 & 2 & 3 & 5 & 7 \\\\ \\hline\nP(X=k) & 0{,}1 & x & 0{,}3 & y & 0{,}15\n\\end{array}\n$$\n\nIm Mittel wird ein Dachzelt für 3,7 Tage gemietet. Bestimmen Sie $x$ und $y$.\n",
+     "loesung": "$0{,}1+x+0{,}3+y+0{,}15=1$, also $x+y=0{,}45$ (1 P)\n\n$0{,}1+2x+3\\cdot0{,}3+5y+7\\cdot0{,}15=3{,}7$, also $2x+5y=1{,}65$ (1 P)\n\n$2(0{,}45-y)+5y=1{,}65$ ergibt $y=0{,}25$. (1 P)\n\n$x=0{,}45-0{,}25=0{,}2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Eine Miete kostet einmalig 40 € und zusätzlich 25 € pro Tag. In der Hauptsaison gilt $E(X)=3{,}7$. Berechnen Sie, welche Einnahmen die Firma bei 90 Vermietungen erwarten kann.\n",
+     "loesung": "Im Mittel je Vermietung: $40+25\\cdot3{,}7=132{,}5$, also 132,50 € (1 P)\n\nBei 90 Vermietungen: $90\\cdot132{,}5=11\\,925$, also etwa 11 925 € (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 5,
+     "text": "In der Nebensaison wird nur für 1, 2 oder 7 Tage gemietet, im Mittel für 2,2 Tage. Eine Mietdauer von zwei Tagen ist dabei doppelt so wahrscheinlich wie eine von einem Tag. Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$ in der Nebensaison.\n",
+     "loesung": "Mit $P(X=1)=z$ ist $P(X=2)=2z$. (1 P)\n\n$P(X=7)=1-3z$ (1 P)\n\n$z+2\\cdot2z+7(1-3z)=2{,}2$ (1 P)\n\n$7-16z=2{,}2$ ergibt $z=0{,}3$. (1 P)\n\n$P(X=1)=0{,}3$, $P(X=2)=0{,}6$ und $P(X=7)=0{,}1$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xb6-fernsehquiz",
+   "kurz": "Fernsehquiz",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In einem Fernsehquiz werden nacheinander höchstens drei Fragen gestellt. Erfahrungsgemäß wird die erste Frage mit der Wahrscheinlichkeit $0{,}8$ richtig beantwortet. Nach einer richtigen Antwort folgt die nächste Frage; die zweite wird mit der Wahrscheinlichkeit $0{,}5$ und die dritte mit $0{,}25$ richtig beantwortet. Nach einer falschen Antwort ist das Spiel beendet. $X$ ist der Betrag in €, der am Ende ausgezahlt wird: nichts bei keiner richtigen Antwort, 200 € bei einer, 500 € bei zwei und 2000 € bei drei richtigen Antworten.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.\n",
+     "loesung": "$P(X=0)=0{,}2$ (1 P)\n\n$P(X=200)=0{,}8\\cdot0{,}5=0{,}4$ (1 P)\n\n$P(X=500)=0{,}8\\cdot0{,}5\\cdot0{,}75=0{,}3$ (1 P)\n\n$P(X=2000)=0{,}8\\cdot0{,}5\\cdot0{,}25=0{,}1$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01",
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, welchen Betrag der Sender im Mittel pro Spiel auszahlen muss.\n",
+     "loesung": "$E(X)=0\\cdot0{,}2+200\\cdot0{,}4+500\\cdot0{,}3+2000\\cdot0{,}1$ (1 P)\n\n$E(X)=430$, also im Mittel 430 € (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01",
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 3,
+     "text": "Der Sender möchte im Mittel nur 400 € pro Spiel auszahlen und dafür den Betrag für drei richtige Antworten senken. Bestimmen Sie den neuen Betrag.\n",
+     "loesung": "$0\\cdot0{,}2+200\\cdot0{,}4+500\\cdot0{,}3+0{,}1a=400$ (1 P)\n\n$230+0{,}1a=400$ (1 P)\n\n$a=1700$, für drei richtige Antworten gibt es dann 1 700 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02",
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 3,
+     "text": "In einer Sondersendung darf man vor der dritten Frage aufhören und bekommt dann sicher 500 €. Wer weiterspielt, bekommt 2000 €, wenn die Antwort richtig ist, sonst nur 200 €. Beurteilen Sie, ob sich das Weiterspielen lohnt.\n",
+     "loesung": "Beim Weiterspielen sind im Mittel $2000\\cdot0{,}25+200\\cdot0{,}75=650$, also 650 € zu erwarten. (1 P)\n\nDas ist mehr als 500 €, im Mittel lohnt sich das Weiterspielen. (1 P)\n\nIn drei von vier Fällen bekommt man aber nur 200 €. Wer nur einmal spielt und die 500 € sicher haben möchte, hört besser auf. (1 P)\n"
     }
    ]
   },

@@ -1,0 +1,49 @@
+id: waldkante-xa4-entenangeln
+kurz: Entenangeln
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Auf einem Stadtteilfest kostet einmal Entenangeln 2 €. Unter jeder Ente steht, wie viel Geld ausgezahlt wird. $X$ ist der Gewinn der angelnden Person in €, also Auszahlung minus Einsatz.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 4
+    text: |
+      Für $X$ ist diese Verteilung geplant:
+
+      $$
+      \begin{array}{l|cccc}
+      k & -2 & 1 & 3 & a \\ \hline
+      P(X=k) & p & 0{,}25 & 0{,}1 & 0{,}05
+      \end{array}
+      $$
+
+      Bestimmen Sie $p$ und $a$ so, dass das Spiel fair ist. Geben Sie auch die zugehörige Auszahlung für den Hauptgewinn $a$ an.
+    loesung: |
+      $p=1-0{,}25-0{,}1-0{,}05=0{,}6$ (1 P)
+
+      Fair bedeutet $E(X)=0$: $-2\cdot0{,}6+1\cdot0{,}25+3\cdot0{,}1+0{,}05a=0$ (1 P)
+
+      $0{,}05a=0{,}65$, also $a=13$ (1 P)
+
+      Ausgezahlt werden $13+2=15$, also 15 €. (1 P)
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 3
+    text: |
+      Der Veranstalter beschriftet die Enten so, dass $E(X)=-0{,}3$ gilt. Deuten Sie diesen Wert für die angelnden Personen und für den Veranstalter. Geben Sie an, welchen Gewinn der Veranstalter bei 400 Spielen erwarten kann.
+    loesung: |
+      Wer angelt, verliert auf lange Sicht im Mittel 0,30 € pro Spiel. (1 P)
+
+      Der Veranstalter macht im Mittel 0,30 € Gewinn pro Spiel. (1 P)
+
+      Bei 400 Spielen kann er $400\cdot0{,}3=120$, also etwa 120 € Gewinn erwarten. (1 P)
+  - checks: [stochastik__zufallsgroessen__02]
+    punkte: 2
+    text: |
+      Der Einsatz und alle Auszahlungen werden verdoppelt, die Wahrscheinlichkeiten bleiben gleich. Erläutern Sie, wie sich dadurch der Erwartungswert und die Standardabweichung von $X$ ändern.
+    loesung: |
+      Jeder Wert von $X$ verdoppelt sich, also verdoppelt sich auch der Erwartungswert. (1 P)
+
+      Auch alle Abstände der Werte zum Erwartungswert verdoppeln sich, also verdoppelt sich die Standardabweichung. (1 P)
+
+      Auch richtig: Ist das Spiel fair, bleibt der Erwartungswert bei $0$, denn $2\cdot0=0$.
