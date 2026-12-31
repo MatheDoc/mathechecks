@@ -1,0 +1,412 @@
+/* Karteikarten (karteikarten/README.md). Karte, Knöpfe und Abschluss kommen aus cards.css, knopf.css und
+   modul-abschluss.css; hier steht nur, was dazukommt. */
+
+/* ── Start ── */
+.kk-start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    padding: 18px 20px 21px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-solid);
+}
+
+.kk-start h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: var(--schrift-titel);
+    line-height: 1.3;
+}
+
+.kk-start p {
+    margin: 3px 0 0;
+    color: var(--text-dim);
+    line-height: 1.45;
+}
+
+.kk-lb {
+    margin: 28px 0 8px;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: var(--schrift-titel);
+}
+
+.kk-liste {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-solid);
+    list-style: none;
+}
+
+.kk-zeile + .kk-zeile {
+    border-top: 1px solid var(--border);
+}
+
+.kk-zeile > label {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 126px 150px;
+    align-items: center;
+    gap: 4px 14px;
+    min-height: 52px;
+    padding: 6px 18px;
+    cursor: pointer;
+}
+
+.kk-zeile input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.kk-name {
+    color: var(--text);
+    font-weight: var(--schrift-titel);
+    line-height: 1.3;
+}
+
+.kk-name span {
+    margin-right: 6px;
+    color: var(--text-dim);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.kk-wann {
+    color: var(--text-dim);
+    font-size: .92rem;
+    text-align: right;
+}
+
+.kk-wann.ist-dran {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+/* Stand: drei Abschnitte (Wissen, Anwenden, Fehler finden), darunter das Wort */
+.kk-stand {
+    display: grid;
+    gap: 4px;
+    color: var(--text-dim);
+    font-size: .84rem;
+    line-height: 1.2;
+}
+
+.kk-stand__balken {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+}
+
+.kk-stand__balken i {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+}
+
+.kk-stand__balken i.ist-voll {
+    background: var(--accent);
+}
+
+@media (max-width: 640px) {
+    .kk-zeile > label {
+        grid-template-columns: 22px minmax(0, 1fr) auto;
+        padding: 10px 14px;
+    }
+
+    .kk-name {
+        grid-column: 2 / -1;
+    }
+
+    .kk-stand {
+        grid-column: 2;
+        max-width: 126px;
+    }
+
+    .kk-start .knopf {
+        width: 100%;
+    }
+}
+
+/* ── Prototyp: Tage vorspulen ── */
+.kk-proto {
+    margin-top: 28px;
+    padding: 14px 18px 17px;
+    border: 1px dashed var(--field-border);
+    border-radius: 12px;
+}
+
+.kk-proto p {
+    margin: 0 0 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+.kk-proto b {
+    color: var(--text);
+}
+
+.kk-proto__knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ── Runde ── */
+.kk-buehne {
+    max-width: 780px;
+    margin: 0 auto;
+    perspective: 1600px;
+}
+
+.kk-buehne .check-card {
+    min-height: min(68dvh, 540px);
+    backface-visibility: hidden;
+}
+
+.kk-buehne .check-card__body {
+    flex: 1 1 auto;
+}
+
+.kk-zu {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-left: -12px;
+    border: 0;
+    border-radius: var(--knopf-radius);
+    background: none;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.kk-zu:focus-visible {
+    outline: 3px solid var(--accent);
+}
+
+:where(html.maus) {
+    .kk-zu:hover {
+        background: var(--menu-hover);
+        color: var(--accent);
+    }
+}
+
+.kk-lauf {
+    flex: 1 1 auto;
+    height: 6px;
+    max-width: 200px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--border);
+}
+
+.kk-lauf i {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: width 200ms ease;
+}
+
+.kk-art {
+    margin-left: auto;
+    color: var(--text);
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* Vorderseite mittig, Rückseite oben beginnend: Die Antwort steht immer an derselben Stelle unter der Frage */
+.kk-vorne {
+    align-content: center;
+    cursor: pointer;
+}
+
+.kk-seite {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 6px 0;
+}
+
+.kk-seite p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.kk-seite .kk-frage {
+    color: var(--text);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.kk-seite .kk-jemand {
+    margin: 0 0 8px;
+    color: var(--text-dim);
+}
+
+.kk-seite .kk-zitat {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 1.15rem;
+    line-height: 1.55;
+}
+
+.kk-seite .kk-frage + .kk-jemand {
+    margin-top: 20px;
+}
+
+.kk-seite .kk-auftrag {
+    margin-top: 20px;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.kk-hinten .kk-frage,
+.kk-hinten .kk-zitat {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.kk-hinten .kk-frage {
+    color: var(--text-dim);
+}
+
+.kk-hinten .kk-zitat {
+    padding: 10px 14px;
+}
+
+.kk-hinten .kk-frage + .kk-jemand {
+    margin-top: 12px;
+}
+
+.kk-antwort {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.kk-seite .kk-antwort__text {
+    color: var(--text);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.kk-seite .kk-antwort__text--lang {
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.kk-seite .kk-fehler {
+    margin-top: 14px;
+    line-height: 1.5;
+}
+
+.kk-fehler b {
+    font-weight: 650;
+}
+
+.kk-seite .kk-check {
+    margin-top: 20px;
+    color: var(--text-dim);
+    font-size: .92rem;
+}
+
+.kk-beispiel-knopf {
+    margin-top: 10px;
+}
+
+.kk-beispiel {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+}
+
+.kk-beispiel:focus {
+    outline: none;
+}
+
+.kk-beispiel p {
+    margin: 0 0 12px;
+}
+
+.kk-buehne .check-card__fuss {
+    justify-content: flex-end;
+}
+
+.kk-buehne .check-card__fuss > .knopf {
+    min-width: 140px;
+}
+
+@media (max-width: 480px) {
+    .kk-buehne .check-card__fuss > .knopf {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .kk-seite .kk-frage,
+    .kk-seite .kk-antwort__text {
+        font-size: 1.15rem;
+    }
+
+    .kk-hinten .kk-frage {
+        font-size: 1rem;
+    }
+}
+
+/* ── Abschluss ── */
+.kk-buehne .modul-abschluss__weiter .knopf {
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+}
+
+.kk-ergebnis {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kk-ergebnis li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 126px 150px;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+}
+
+.kk-ergebnis small {
+    display: block;
+    color: var(--text-dim);
+    font-size: .88rem;
+    font-weight: 400;
+}
+
+@media (max-width: 640px) {
+    .kk-ergebnis li {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .kk-ergebnis .kk-name {
+        grid-column: 1 / -1;
+    }
+
+    .kk-ergebnis .kk-stand {
+        max-width: 126px;
+    }
+}

@@ -1,0 +1,19 @@
+---
+layout: shell
+title: Karteikarten
+description: "Karteikarten zu deinen Checks: kurze Runden, Wiederholung mit Abstand."
+page_context: Karteikarten
+nav: karteikarten
+body_class: page-karteikarten
+page_css: /karteikarten/karteikarten.css?v=1
+module_script: /karteikarten/karteikarten.js?v=2
+noindex: true
+sitemap: false
+permalink: /karteikarten/
+---
+{% comment %}
+  Prototyp des Lernformats Karteikarten, verlinkt in der Leiste links (Aufbau: karteikarten/README.md, Konzept: docs/plattform/lernformate.md).
+  Ohne Angabe Binomialverteilung, sonst ?stoff=… im Format der Spielhalle. Stand nur im Browser.
+{% endcomment %}
+<div class="seite kk" id="kk"><p class="module-status">Karten werden geladen …</p></div>
+<script src="{{ '/spielhalle/stoff.js' | relative_url }}"></script>
