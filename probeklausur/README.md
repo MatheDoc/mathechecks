@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2026-12-31: 139 Aufgaben der Fassung `waldkante` zu 11 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Oberfläche (`index.html`, im Browser direkt öffnen) ist ein Prototyp. Sie ist nicht Teil der Website: `probeklausur` steht in `_config.yml` unter `exclude`.
+2026-12-31: 139 Aufgaben der Fassung `waldkante` zu 11 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Offen, in vorgeschlagener Reihenfolge: Zufallsgrößen (5 Checks), Differentialr
 | `abgleich.py` | vergleicht die Aufgaben mit Musterprüfungen und privaten Klausuren |
 | `daten.js` | Aufgaben und Checks für die Oberfläche, erzeugt von `bauen.py`, nicht bearbeiten |
 | `zusammenstellen.js` | Auswahl der Aufgaben im Browser (wie `waehle` und `mindestpunkte` in `bauen.py`) |
-| `index.html`, `probeklausur.css`, `probeklausur.js` | Prototyp der Oberfläche |
+| `index.html`, `probeklausur.css`, `probeklausur.js` | Seite `/probeklausur/` (Layout `shell`) |
 | `pdf.sh` | setzt die PDFs mit `klausuren/export-pdf.ps1` (`_S` Aufgaben, `_L` mit Lösungen) |
 | `pruefauftrag.md`, `pruefauftrag-niveau.md` | Aufträge für die beiden unabhängigen Prüfungen |
 | `pruefen/` | Prüfskripte: Suche (`auswahl.js`), Oberfläche (`browser.py`), Seitenbilder der PDFs (`seiten.py`) |
@@ -67,7 +67,7 @@ Offen, in vorgeschlagener Reihenfolge: Zufallsgrößen (5 Checks), Differentialr
     bash pdf.sh 43 44          # ohne Nummern: alle
     python pruefen/seiten.py 43 44
     node pruefen/auswahl.js
-    python pruefen/browser.py marktgleichgewicht-vertiefung
+    python pruefen/browser.py marktgleichgewicht-vertiefung   # vorher Website bauen: bundle exec jekyll build
 
 Die Seitenbilder ansehen: Diagramme lesbar, kein Umbruch innerhalb einer Aufgabe.
 

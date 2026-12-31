@@ -1,4 +1,4 @@
-/* Oberfläche des Prototyps: Auswahl links, Klausur rechts. Rechnen: zusammenstellen.js, Inhalte: daten.js (aus bauen.py). */
+/* Oberfläche der Probeklausur: Auswahl links, Klausur rechts. Rechnen: zusammenstellen.js, Inhalte: daten.js (aus bauen.py). */
 (function () {
   'use strict';
   const D = window.PROBEKLAUSUR, $ = id => document.getElementById(id);
@@ -44,7 +44,7 @@
       <div class="pz__auswege"><button class="knopf" type="button" data-zeit="${klausur.minuten}">Auf ${klausur.minuten} Minuten verlängern</button></div>` : ''}</div>`;
 
     const leer = !klausur.aufgaben.length;
-    $('leisteText').innerHTML = leer ? 'Noch kein Check gewählt' : `<b>${klausur.minuten} min</b>, ${klausur.punkte} Punkte${zuViel ? '<br>Pflicht passt nicht in die Zeit' : ''}`;
+    $('pkFussText').innerHTML = leer ? 'Noch kein Check gewählt' : `<b>${klausur.minuten} min</b>, ${klausur.punkte} Punkte${zuViel ? '<br>Pflicht passt nicht in die Zeit' : ''}`;
     document.querySelectorAll('[data-tut="ansehen"]').forEach(b => { b.disabled = leer; });
     if (leer) { $('aufbau').innerHTML = `<p>${z.gewaehlt.size ? 'Zu dieser Auswahl gibt es mit diesen Hilfsmitteln keine Aufgabe.' : 'Wähl mindestens einen Check.'}</p>`; return; }
 
@@ -118,9 +118,9 @@
   }
 
   function zeige(blatt) {
-    $('bau').hidden = blatt; $('leiste').hidden = blatt; $('ansicht').hidden = !blatt;
+    $('bau').hidden = blatt; $('ansicht').hidden = !blatt;
     if (blatt) zeichneBlatt();
-    scrollTo(0, 0);
+    document.querySelector('.mitte').scrollTo(0, 0);   // hier scrollt die Website, nicht das Fenster
   }
   /* Neu zeichnen, ohne dass Tastaturfokus und Schreibmarke verloren gehen */
   function alles() {
@@ -136,7 +136,7 @@
     alles();
   });
   document.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
+    const b = e.target.closest('.pk button'); if (!b) return;
     const { zeit, mittel, pin, alle: lbAlle, allepflicht, tut } = b.dataset;
     if (tut === 'ansehen') return zeige(true);
     if (tut === 'zurueck') return zeige(false);

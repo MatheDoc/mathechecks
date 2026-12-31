@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Konzept, Stand 2026-12-31 (nach dem Gespräch mit dem Fachautor). In `probeklausur/` liegen Aufgaben zu 11 Lernbereichen, das Werkzeug und ein Prototyp der Oberfläche. **Zum Weiterarbeiten:** `probeklausur/README.md` (Stand, offene Lernbereiche, Ablauf, Prüfung). Das Gemeinsame aller Formate (Player, Abschluss, Stoffauswahl) steht in `../lernformate.md`. Was unter **Vorschlag** oder **Offene Fragen** steht, ist nicht entschieden.
+Konzept, Stand 2026-12-31 (nach dem Gespräch mit dem Fachautor). In `probeklausur/` liegen Aufgaben zu 11 Lernbereichen, das Werkzeug und die Seite. Sie ist seit 2026-12-31 als Testversion online und in der Leiste verlinkt. **Zum Weiterarbeiten:** `probeklausur/README.md` (Stand, offene Lernbereiche, Ablauf, Prüfung). Das Gemeinsame aller Formate (Player, Abschluss, Stoffauswahl) steht in `../lernformate.md`. Was unter **Vorschlag** oder **Offene Fragen** steht, ist nicht entschieden.
 
 Nicht zu verwechseln mit den eigenen Klausuren der Lehrkraft: Die liegen im privaten Repo `klausuren/` und entstehen dort einzeln mit dem Skill `/prompt-klausur-erstellen`. Aufgaben und Lösungen der Probeklausur sind öffentlich und taugen deshalb nur zum Üben, nicht als echte Klausur.
 
@@ -187,7 +187,7 @@ Geprüft werden die vollständige Klausur und typische Kürzungen: ohne schwere 
 3. Was ein alter Link zeigt, wenn Aufgaben dazugekommen sind oder geändert wurden.
 4. Ob es zusätzlich fertige Klausuren zu häufigen Auswahlen gibt oder die Zusammenstellung dafür gut genug ist.
 5. Kopf und Punktefelder des Dokuments: vorerst wie bei den Klausuren der Lehrkraft, später eventuell anders.
-6. Wo und wie die Probeklausur in der Plattform verlinkt wird (Navigation, Meine Checks, Lernbereichsübersicht).
+6. Wo die Probeklausur endgültig verlinkt wird (Meine Checks, Lernbereichsübersicht). Vorläufig steht sie in der Leiste unter den Planspielen.
 
 Rückfragen zu einzelnen Aufgaben, noch ohne Antwort des Fachautors. Bis dahin bleiben sie unverändert:
 

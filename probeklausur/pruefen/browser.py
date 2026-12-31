@@ -1,9 +1,13 @@
-"""Prüft die Oberfläche im Browser: Skript- und Formelfehler, Seitenbreite, zu breite Formeln.
+"""Prüft die Seite aus _site/ im Browser: Skript- und Formelfehler, Seitenbreite, zu breite Formeln.
+Vorher: bundle exec jekyll build
 
 python pruefen/browser.py <lernbereich> [<zweiter>] [--bilder <ordner>]
 z. B. python pruefen/browser.py marktgleichgewicht-vertiefung marktgleichgewicht-grundlagen   Erwartet: überall 0
 """
 import argparse
+import functools
+import http.server
+import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -11,7 +15,17 @@ a = argparse.ArgumentParser()
 a.add_argument("lernbereiche", nargs="+")
 a.add_argument("--bilder", type=Path)
 a = a.parse_args()
-URL = (Path(__file__).resolve().parent.parent / "index.html").as_uri()
+SITE = Path(__file__).resolve().parents[2] / "_site"
+
+
+class Still(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Still, directory=str(SITE)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+URL = f"http://127.0.0.1:{server.server_port}/probeklausur/"
 ALLE = """()=>{const s=new Set(PROBEKLAUSUR.lernbereiche.flatMap(l=>l.checks.map(c=>c.id)));Klausur.erstelle=()=>{
 const l=Klausur._intern.kandidaten(PROBEKLAUSUR.aufgaben,s,'beides');return{aufgaben:l,punkte:1,minuten:5,dabei:s}}}"""
 BREIT = """()=>[...document.querySelectorAll('#blatt mjx-container')].map(m=>{const s=m.closest('section'),
@@ -42,7 +56,7 @@ with sync_playwright() as p:
             pg.click(f'[data-alle="{lb}"]')
         ansehen(pg)
         print(w, "Auswahl: Formelfehler", pg.locator("mjx-merror").count(), "Seite zu breit um",
-              pg.evaluate("document.documentElement.scrollWidth-innerWidth"))
+              pg.evaluate("(m=>m.scrollWidth-m.clientWidth)(document.querySelector('.mitte'))"))
         if a.bilder:
             pg.screenshot(path=a.bilder / f"klausur-{w}.png", full_page=True)
         pg = seite()

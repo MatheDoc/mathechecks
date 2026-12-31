@@ -1,27 +1,12 @@
-/* Prototyp Probeklausur. Tokens aus assets/css/shared.css (hell), beim Einbau in die Website entfallen sie hier. */
-:root {
-  --bg: #f5f6fa; --panel-solid: #fff; --border: #dbddea; --field-border: #898dab;
-  --text: #1a1b33; --text-dim: #585b77; --accent: #4b43c1; --accent-dark: #31288d; --on-accent: #fff;
-  --accent-soft: #e0e5ff; --wahl: #ced6fa; --amber: #875a00; --knopf-radius: 7px;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { font: 16px/1.5 "Geist", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-[hidden] { display: none !important; }
-button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-.seite { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
-.kopf { margin-bottom: 26px; }
-h1 { font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
-.kopf p, .hinweis { color: var(--text-dim); }
-h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+/* Probeklausur. Farben, Knöpfe und Seitenkopf kommen aus assets/css (shared, knopf, seite). */
+:where(.pk) :where(h2, h3, p, ul) { margin: 0; padding: 0; }
+:where(.pk) :where(button:not(.knopf)) { font: inherit; color: inherit; cursor: pointer; }
+.pk [hidden], .pk[hidden] { display: none !important; }
+.seite.pk { width: min(100%, 1180px); }
+.hinweis { color: var(--text-dim); }
+.pk h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
 .spalten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: start; }
 .angaben { display: grid; gap: 26px; }
-
-.knopf { min-height: 44px; padding: 7px 18px; border: 1.5px solid var(--border); border-radius: var(--knopf-radius); background: var(--panel-solid); box-shadow: 0 3px 0 var(--border); font-size: .95rem; font-weight: 600; }
-.knopf:hover { border-color: var(--field-border); }
-.knopf--haupt { border: 0; background: var(--accent); box-shadow: 0 3px 0 var(--accent-dark); color: var(--on-accent); }
-.knopf--haupt:disabled { background: var(--border); box-shadow: none; color: var(--text-dim); cursor: default; }
 
 .wahl { display: inline-flex; flex-wrap: wrap; border: 1.5px solid var(--border); border-radius: var(--knopf-radius); background: var(--panel-solid); overflow: hidden; }
 .wahl button { min-height: 44px; padding: 7px 16px; border: 0; background: none; }
@@ -33,19 +18,19 @@ h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
 .lb { margin-top: 18px; }
 .lb__kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 4px; }
 .lb__kopf h3 { font-size: 1rem; font-weight: 600; margin-right: auto; }
-.text-knopf { border: 0; background: none; padding: 4px 2px; color: var(--accent); font-size: .92rem; }
+.pk .text-knopf { border: 0; background: none; padding: 4px 2px; color: var(--accent); font-size: .92rem; }
 .text-knopf:hover { text-decoration: underline; }
 .check { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--border); min-height: 46px; }
 .check label { flex: 1; display: flex; align-items: center; gap: 11px; padding: 8px 0; cursor: pointer; }
 .check input { width: 19px; height: 19px; flex: none; accent-color: var(--accent); }
 .check--aus label { color: var(--text-dim); }
-.pin { min-height: 34px; padding: 3px 12px; border: 1.5px solid var(--border); border-radius: 99px; background: none; color: var(--text-dim); font-size: .88rem; }
-.pin:hover { border-color: var(--field-border); }
-.pin[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.pk .pin { min-height: 34px; padding: 3px 12px; border: 1.5px solid var(--border); border-radius: 99px; background: none; color: var(--text-dim); font-size: .88rem; }
+.pk .pin:hover { border-color: var(--field-border); }
+.pk .pin[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .check__grund { font-size: .85rem; color: var(--text-dim); text-align: right; }
 
 /* Klausur */
-.klausur { position: sticky; top: 20px; background: var(--panel-solid); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; max-height: calc(100vh - 40px); overflow-y: auto; }
+.klausur { position: sticky; top: 8px; background: var(--panel-solid); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; max-height: calc(100dvh - 76px); overflow-y: auto; }
 .balken { position: relative; height: 12px; border-radius: 6px; background: var(--accent-soft); margin: 8px 0 6px; overflow: hidden; }
 .balken span { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
 .balken--voll span { background: var(--amber); }
@@ -67,18 +52,18 @@ h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
 .aufgabe li.pf { color: var(--accent); font-weight: 600; }
 .nicht { margin-top: 16px; font-size: .95rem; }
 .aktionen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.leiste { display: none; }
+.pk-fuss { display: none; }
 
 /* Klausurblatt */
 .blattseite { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
 .werkzeuge { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .werkzeuge .knopf:first-child { margin-right: auto; }
-.blatt { background: #fff; border: 1px solid var(--border); padding: clamp(20px, 6vw, 60px); font: 17px/1.5 "Latin Modern Roman", "Cambria", Georgia, serif; color: #111; overflow-wrap: break-word; }
+.blatt { background: #fff; border: 1px solid #dbddea; padding: clamp(20px, 6vw, 60px); font: 17px/1.5 "Latin Modern Roman", "Cambria", Georgia, serif; color: #111; overflow-wrap: break-word; }
 .blatt__kopf { border-bottom: 1.5px solid #111; padding-bottom: 14px; margin-bottom: 22px; }
-.blatt__kopf h1 { font-size: 1.5rem; }
+.blatt__kopf h1 { margin: 0; font-size: 1.5rem; }
 .blatt__name { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 16px; }
 .blatt__name span { flex: 1 1 180px; border-bottom: 1px solid #777; }
-.blatt h2 { font-size: 1.3rem; margin: 26px 0 8px; }
+.pk .blatt h2 { font-size: 1.3rem; margin: 26px 0 8px; }
 .blatt h3 { font-size: 1.08rem; margin: 22px 0 6px; }
 .blatt p { margin: 0 0 9px; }
 .blatt img { display: block; width: min(100%, 460px); margin: 8px auto 14px; }
@@ -86,26 +71,31 @@ h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
 .reihe { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; margin: 10px 0; }
 .ta { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 0 6px; margin-bottom: 8px; }
 .ta__p { align-self: end; padding-bottom: 9px; white-space: nowrap; }
-.loesung { grid-column: 2 / -1; border-left: 3px solid var(--accent); padding-left: 14px; margin: 2px 0 14px; }
+.loesung { grid-column: 2 / -1; border-left: 3px solid #4b43c1; padding-left: 14px; margin: 2px 0 14px; }
 .loesung p { display: flex; justify-content: space-between; align-items: end; gap: 14px; }
 .loesung p b { font-weight: 400; white-space: nowrap; }
 
-@media (max-width: 860px) {
+/* Breite des Inhalts, nicht des Fensters: Leiste und Rechner nehmen Platz weg */
+@container mitte (max-width: 820px) {
   .spalten { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .klausur { position: static; max-height: none; padding: 18px 16px; }
-  .seite { padding: 20px 16px 110px; }
-  .leiste { position: fixed; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px 14px; background: var(--panel-solid); border-top: 1px solid var(--border); font-size: .92rem; line-height: 1.3; }
-  .leiste .knopf { flex: none; }
+  .pk-fuss { position: sticky; bottom: -24px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 10px 0 14px; background: var(--bg); border-top: 1px solid var(--border); font-size: .92rem; line-height: 1.3; }
+  .pk-fuss .knopf { flex: none; }
   .ta { grid-template-columns: 1.6em minmax(0, 1fr); }
   .ta__p { grid-column: 2; justify-self: end; }
   .loesung { grid-column: 1 / -1; }
   .wahl { display: flex; }
   .wahl button { flex: 1 1 auto; padding: 7px 8px; }
+  .blattseite { padding-inline: 0; }
 }
+@page { margin: 15mm; }
 @media print {
-  body { background: none; }
-  .werkzeuge, .leiste { display: none; }
+  /* Nur das Blatt, ohne feste Höhe und eigenen Scrollbereich der Website */
+  html, body.page-probeklausur { background: #fff !important; height: auto !important; overflow: visible !important; }
+  .page-probeklausur :is(.leiste, .kopf-seite, .kopf-rechts, .calculator-overlay, #pen-canvas, #pen-lasso-hint, .werkzeuge, .pk-fuss) { display: none !important; }
+  .page-probeklausur :is(.shell, .mitte, .shell-inhalt) { display: block !important; height: auto !important; padding: 0 !important; overflow: visible !important; container: none; }
   .blattseite, .blatt { max-width: none; padding: 0; border: 0; }
   .blatt section + section { break-before: page; }
   .ta { break-inside: avoid; }
+  .blatt mjx-assistive-mml { display: none !important; }
 }

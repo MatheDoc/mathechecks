@@ -1,21 +1,19 @@
-<!doctype html>
-<html lang="de" class="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Probeklausur zusammenstellen</title>
-<!-- Prototyp zum Vorstellen, noch nicht Teil der Website. Farben und Knöpfe wie assets/css/shared.css und knopf.css. -->
-<link rel="stylesheet" href="probeklausur.css">
-<script>
-  window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, options: { menuOptions: { settings: { inTabOrder: false } } }, startup: { typeset: false } };
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" defer></script>
-</head>
-<body>
-<main class="seite" id="bau">
-  <header class="kopf">
+---
+layout: shell
+title: Probeklausur
+page_context: Probeklausur
+nav: probeklausur
+description: Probeklausur Mathematik zum Ausdrucken selbst zusammenstellen, mit Lösungen und Punkten.
+body_class: page-probeklausur
+page_css: /probeklausur/probeklausur.css?v=20261231
+permalink: /probeklausur/
+---
+{% comment %} Aufbau: probeklausur/README.md. daten.js erzeugt bauen.py, zusammenstellen.js wählt aus, probeklausur.js zeichnet. {% endcomment %}
+<div class="seite pk" id="bau">
+  <header class="seitenkopf">
     <h1>Probeklausur</h1>
     <p>Wähl deinen Stoff und deine Zeit. Die Klausur baut sich sofort um.</p>
+    <p>Testversion: Einige Lernbereiche fehlen noch.</p>
   </header>
   <div class="spalten">
     <div class="angaben">
@@ -39,18 +37,16 @@
       <div id="aufbau" aria-live="polite"></div>
     </section>
   </div>
-</main>
-<div class="leiste" id="leiste"><span id="leisteText"></span><button class="knopf knopf--haupt" type="button" data-tut="ansehen">Klausur ansehen</button></div>
-<main class="blattseite" id="ansicht" hidden>
+  <div class="pk-fuss" id="pkFuss"><span id="pkFussText"></span><button class="knopf knopf--haupt" type="button" data-tut="ansehen">Klausur ansehen</button></div>
+</div>
+<div class="blattseite pk" id="ansicht" hidden>
   <div class="werkzeuge">
     <button class="knopf" type="button" data-tut="zurueck">Zurück zur Auswahl</button>
     <button class="knopf" type="button" data-tut="loesungen" aria-pressed="false">Lösungen zeigen</button>
     <button class="knopf knopf--haupt" type="button" data-tut="drucken">Drucken</button>
   </div>
   <article class="blatt" id="blatt"></article>
-</main>
-<script src="daten.js"></script>
-<script src="zusammenstellen.js"></script>
-<script src="probeklausur.js"></script>
-</body>
-</html>
+</div>
+<script src="daten.js?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
+<script src="zusammenstellen.js?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
+<script src="probeklausur.js?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>

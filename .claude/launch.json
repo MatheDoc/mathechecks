@@ -12,12 +12,6 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "4173", "--directory", "_site"],
       "port": 4173
-    },
-    {
-      "name": "probeklausur",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4174", "--directory", "probeklausur"],
-      "port": 4174
     }
   ]
 }
