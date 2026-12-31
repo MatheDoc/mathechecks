@@ -1,0 +1,56 @@
+id: waldkante-fb3-baudarlehen
+kurz: Baudarlehen
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH nimmt für den Bau eines neuen Werks ein Annuitätendarlehen über 1 350 000 € auf. Der Zinssatz beträgt 3,9 %, die Laufzeit 18 Jahre und die jährliche Annuität 105 776,04 €.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__01]
+    punkte: 3
+    text: |
+      Stellen Sie den Tilgungsplan für die ersten beiden Jahre auf.
+    loesung: |
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      1 & 1\,350\,000{,}00 & 52\,650{,}00 & 53\,126{,}04 & 105\,776{,}04 & 1\,296\,873{,}96 \\
+      2 & 1\,296\,873{,}96 & 50\,578{,}08 & 55\,197{,}96 & 105\,776{,}04 & 1\,241\,676{,}00
+      \end{array}
+      $$
+
+      Aufbau des Tilgungsplans mit allen Spalten (1 P)
+
+      Werte des 1. Jahres (1 P)
+
+      Werte des 2. Jahres (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__03]
+    punkte: 2
+    text: |
+      Berechnen Sie die Restschuld nach 11 Jahren.
+    loesung: |
+      $RK_{11}=1\,350\,000\cdot1{,}039^{11}-\frac{105\,776{,}04\cdot(1{,}039^{11}-1)}{0{,}039}$ (1 P)
+
+      $RK_{11}\approx637\,226{,}41$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__04]
+    punkte: 2
+    text: |
+      Angenommen, das Unternehmen kann jährlich höchstens 90 000 € aufbringen. Berechnen Sie, wie hoch das Darlehen bei gleichem Zinssatz und gleicher Laufzeit höchstens sein darf.
+    loesung: |
+      $90\,000=\frac{K_0\cdot1{,}039^{18}\cdot0{,}039}{1{,}039^{18}-1}$ (1 P)
+
+      $K_0=\frac{90\,000\cdot(1{,}039^{18}-1)}{1{,}039^{18}\cdot0{,}039}\approx1\,148\,653{,}32$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 5
+    text: |
+      Zusammen mit der 7. Annuität zahlt das Unternehmen zusätzlich 250 000 € zurück. Die Annuität bleibt danach unverändert. Untersuchen Sie, ob das Darlehen dadurch mindestens drei Jahre früher getilgt ist.
+    loesung: |
+      Restschuld nach 7 Jahren: $RK_7=1\,350\,000\cdot1{,}039^7-\frac{105\,776{,}04\cdot(1{,}039^7-1)}{0{,}039}$ (1 P)
+
+      $RK_7\approx931\,666{,}42$ €, nach der Sondertilgung $681\,666{,}42$ € (1 P)
+
+      Tilgung im 8. Jahr: $105\,776{,}04-0{,}039\cdot681\,666{,}42\approx79\,191{,}05$ € (1 P)
+
+      $A=T\cdot q^n$ ergibt $n=\log_{1{,}039}\left(\frac{105\,776{,}04}{79\,191{,}05}\right)\approx7{,}57$ (1 P)
+
+      Statt 11 dauert es noch 8 Jahre, das letzte mit einer kleineren Zahlung. Das Darlehen ist also drei Jahre früher getilgt. (1 P)

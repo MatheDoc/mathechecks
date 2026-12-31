@@ -1,0 +1,53 @@
+id: waldkante-fb2-sparplan
+kurz: Sparplan
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH plant den Bau eines neuen Werks. Bei allen Zahlungen wird mit einem Zinssatz von 3 % pro Jahr gerechnet.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__03]
+    punkte: 2
+    text: |
+      Für die Maschinen zahlt das Unternehmen 8 Jahre lang jeweils am Jahresende 60 000 € auf ein Konto ein. Berechnen Sie das Guthaben am Ende des 8. Jahres.
+    loesung: |
+      Nachschüssiger Rentenendwert: $R_8=\frac{60\,000\cdot(1{,}03^8-1)}{0{,}03}$ (1 P)
+
+      $R_8\approx533\,540{,}16$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__05]
+    punkte: 3
+    text: |
+      Für das Gebäude sind bereits 150 000 € vorhanden. In 6 Jahren sollen es 600 000 € sein. Dafür wird zusätzlich jeweils am Jahresanfang ein fester Betrag eingezahlt. Berechnen Sie diesen Betrag.
+    loesung: |
+      Vorhandenes Geld nach 6 Jahren: $150\,000\cdot1{,}03^6\approx179\,107{,}84$ € (1 P)
+
+      Die Einzahlungen müssen den Rest ergeben: $\frac{r\cdot1{,}03\cdot(1{,}03^6-1)}{0{,}03}=600\,000-179\,107{,}84=420\,892{,}16$ (1 P)
+
+      $r\approx\frac{420\,892{,}16}{6{,}662462}\approx63\,173{,}67$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__05]
+    punkte: 3
+    text: |
+      Während der Bauzeit wird eine Halle gemietet. Dafür werden 400 000 € angelegt und jeweils am Jahresanfang 75 000 € Miete entnommen. Bestimmen Sie, wie viele Jahresmieten vollständig bezahlt werden können.
+    loesung: |
+      $400\,000\cdot1{,}03^n=\frac{75\,000\cdot1{,}03\cdot(1{,}03^n-1)}{0{,}03}=2\,575\,000\cdot(1{,}03^n-1)$ (1 P)
+
+      $2\,175\,000\cdot1{,}03^n=2\,575\,000$, also $n=\log_{1{,}03}\left(\frac{2\,575\,000}{2\,175\,000}\right)\approx5{,}71$ (1 P)
+
+      Es können 5 Jahresmieten vollständig bezahlt werden. (1 P)
+
+      Auch richtig: das Guthaben Jahr für Jahr berechnen
+  - checks: [finanzmathematik__rentenrechnung__06]
+    punkte: 3
+    text: |
+      Das alte Werk soll verkauft werden. Es gibt zwei Angebote.
+
+      - Angebot A: 465 000 € sofort
+      - Angebot B: 6 Jahreszahlungen von je 95 000 €, die erste Zahlung am Ende des 3. Jahres
+
+      Entscheiden Sie, welches Angebot für die Waldkante GmbH günstiger ist.
+    loesung: |
+      Wert der Zahlungen nach 2 Jahren: $\frac{95\,000\cdot(1{,}03^6-1)}{1{,}03^6\cdot0{,}03}\approx514\,633{,}19$ € (1 P)
+
+      Barwert heute: $\frac{514\,633{,}19}{1{,}03^2}\approx485\,091{,}14$ € (1 P)
+
+      Das ist mehr als 465 000 €. Für die Waldkante GmbH als Verkäuferin ist Angebot B günstiger. (1 P)

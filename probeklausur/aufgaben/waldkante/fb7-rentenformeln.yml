@@ -1,0 +1,44 @@
+id: waldkante-fb7-rentenformeln
+kurz: End- und Barwert
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Die folgenden Teilaufgaben gehören zu verschiedenen Renten mit jährlichen Zahlungen.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__01]
+    punkte: 2
+    text: |
+      Bei einer vorschüssigen Rente werden 14 Raten von je 2 400 € gezahlt. Der Zinssatz beträgt 2,2 %. Berechnen Sie den Rentenendwert.
+    loesung: |
+      $\overline{R}_{14}=\frac{2\,400\cdot1{,}022\cdot(1{,}022^{14}-1)}{0{,}022}$ (1 P)
+
+      $\overline{R}_{14}\approx39\,709{,}16$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__01]
+    punkte: 3
+    text: |
+      Bei einer nachschüssigen Rente mit einer Rate von 6 500 € und einem Zinssatz von 3,4 % beträgt der Rentenendwert 94 400 €. Berechnen Sie die Laufzeit. Runden Sie auf ganze Jahre.
+    loesung: |
+      $94\,400=\frac{6\,500\cdot(1{,}034^n-1)}{0{,}034}$ (1 P)
+
+      $1{,}034^n=\frac{94\,400\cdot0{,}034}{6\,500}+1\approx1{,}493785$ (1 P)
+
+      $n=\log_{1{,}034}(1{,}493785)\approx12{,}00$, also etwa 12 Jahre (1 P)
+  - checks: [finanzmathematik__rentenrechnung__02]
+    punkte: 2
+    text: |
+      Der Barwert einer nachschüssigen Rente mit 12 Raten beträgt 70 000 €. Der Zinssatz beträgt 2,7 %. Berechnen Sie die Rate.
+    loesung: |
+      $70\,000=\frac{r\cdot(1{,}027^{12}-1)}{1{,}027^{12}\cdot0{,}027}$ (1 P)
+
+      $r\approx\frac{70\,000}{10{,}134644}\approx6\,907{,}00$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__02]
+    punkte: 3
+    text: |
+      Bei einer vorschüssigen Rente mit einer Rate von 4 200 € und einem Zinssatz von 3 % beträgt der Barwert 40 000 €. Berechnen Sie die Laufzeit. Runden Sie auf ganze Jahre.
+    loesung: |
+      $40\,000=\frac{4\,200\cdot1{,}03\cdot(1{,}03^n-1)}{1{,}03^n\cdot0{,}03}$ (1 P)
+
+      $40\,000\cdot1{,}03^n=144\,200\cdot(1{,}03^n-1)$, also $1{,}03^n=\frac{144\,200}{104\,200}$ (1 P)
+
+      $n=\log_{1{,}03}\left(\frac{144\,200}{104\,200}\right)\approx10{,}99$, also etwa 11 Jahre (1 P)

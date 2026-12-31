@@ -1,0 +1,50 @@
+id: waldkante-fb9-leasing-und-ruecklagen
+kurz: Leasing und Rücklagen
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH plant den Bau eines neuen Werks. Bei allen Zahlungen wird mit einem Zinssatz von 2,6 % pro Jahr gerechnet.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__03]
+    punkte: 2
+    text: |
+      Für die Gabelstapler fallen 10 Jahre lang jeweils am Jahresanfang Leasingraten von 18 000 € an. Berechnen Sie, welcher Betrag heute angelegt werden muss, damit alle Raten daraus bezahlt werden können.
+    loesung: |
+      Vorschüssiger Rentenbarwert: $\overline{R}_0=\frac{18\,000\cdot1{,}026\cdot(1{,}026^{10}-1)}{1{,}026^{10}\cdot0{,}026}$ (1 P)
+
+      $\overline{R}_0\approx160\,801{,}10$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__03]
+    punkte: 2
+    text: |
+      Für die Einrichtung der Büros sollen in 7 Jahren 250 000 € bereitstehen. Dafür wird jeweils am Jahresende derselbe Betrag eingezahlt. Berechnen Sie diesen Betrag.
+    loesung: |
+      $250\,000=\frac{r\cdot(1{,}026^7-1)}{0{,}026}$ (1 P)
+
+      $r\approx\frac{250\,000}{7{,}570285}\approx33\,023{,}86$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__03]
+    punkte: 3
+    text: |
+      Für eine spätere Erweiterung werden jeweils am Jahresende 35 000 € eingezahlt. Bestimmen Sie, nach wie vielen Jahren das Guthaben erstmals höher als 300 000 € ist.
+    loesung: |
+      $300\,000=\frac{35\,000\cdot(1{,}026^n-1)}{0{,}026}$ (1 P)
+
+      $1{,}026^n\approx1{,}222857$, also $n=\log_{1{,}026}(1{,}222857)\approx7{,}84$ (1 P)
+
+      Das Guthaben ist erstmals nach 8 Jahren höher als 300 000 €. (1 P)
+  - checks: [finanzmathematik__rentenrechnung__06]
+    punkte: 3
+    text: |
+      Für eine Produktionsanlage gibt es drei Zahlungsweisen.
+
+      - Angebot A: 4 Jahreszahlungen von je 62 000 €, die erste Zahlung sofort
+      - Angebot B: 236 000 € sofort
+      - Angebot C: 100 000 € sofort und 140 000 € in 2 Jahren
+
+      Entscheiden Sie, welches Angebot für die Waldkante GmbH am günstigsten ist.
+    loesung: |
+      Barwert von Angebot A: $\frac{62\,000\cdot1{,}026\cdot(1{,}026^4-1)}{1{,}026^4\cdot0{,}026}\approx238\,731{,}35$ € (1 P)
+
+      Barwert von Angebot C: $100\,000+\frac{140\,000}{1{,}026^2}\approx232\,994{,}39$ € (1 P)
+
+      Für die Waldkante GmbH als Käuferin ist der niedrigste Barwert am günstigsten, also Angebot C. (1 P)

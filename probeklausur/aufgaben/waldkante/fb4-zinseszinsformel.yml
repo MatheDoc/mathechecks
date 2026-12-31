@@ -1,0 +1,42 @@
+id: waldkante-fb4-zinseszinsformel
+kurz: Zinseszinsformel
+teil: B
+anspruch: 1
+firma: false
+einleitung: |
+  Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto.
+teilaufgaben:
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 2
+    text: |
+      Berechnen Sie das Endkapital für $K_0=36\,000$ €, $p=3{,}4$ und $n=9$.
+    loesung: |
+      $K_9=36\,000\cdot1{,}034^9$ (1 P)
+
+      $K_9\approx48\,639{,}30$ € (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 2
+    text: |
+      Berechnen Sie das Startkapital für $K_7=52\,000$ € und $p=2{,}6$.
+    loesung: |
+      $K_0=\frac{52\,000}{1{,}026^7}$ (1 P)
+
+      $K_0\approx43\,448{,}20$ € (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 2
+    text: |
+      Berechnen Sie den Zinssatz, bei dem aus 18 000 € in 12 Jahren 25 000 € werden.
+    loesung: |
+      $18\,000\cdot q^{12}=25\,000$ (1 P)
+
+      $q=\sqrt[12]{\frac{25\,000}{18\,000}}\approx1{,}0278$, der Zinssatz beträgt etwa 2,78 %. (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__01]
+    punkte: 3
+    text: |
+      Bestimmen Sie, wie lange es bei einem Zinssatz von 4,5 % dauert, bis sich ein Kapital verdreifacht. Runden Sie auf ganze Jahre. Begründen Sie, dass diese Zeit nicht vom Startkapital abhängt.
+    loesung: |
+      $K_0\cdot1{,}045^n=3\cdot K_0$ (1 P)
+
+      Beim Teilen durch $K_0$ fällt das Startkapital weg: $1{,}045^n=3$ (1 P)
+
+      $n=\log_{1{,}045}(3)\approx24{,}96$, also etwa 25 Jahre (1 P)

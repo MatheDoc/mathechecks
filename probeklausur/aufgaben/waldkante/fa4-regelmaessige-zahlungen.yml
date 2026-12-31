@@ -1,0 +1,38 @@
+id: waldkante-fa4-regelmaessige-zahlungen
+kurz: Regelmäßige Zahlungen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Die folgenden Teilaufgaben gehören zu verschiedenen Konten mit jährlicher Verzinsung.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__03]
+    punkte: 2
+    text: |
+      Drei Jahre lang werden jeweils am Jahresende 10 000 € eingezahlt. Der Zinssatz beträgt 10 %. Berechnen Sie das Guthaben am Ende des dritten Jahres.
+    loesung: |
+      $10\,000\cdot1{,}1^2+10\,000\cdot1{,}1+10\,000$ (1 P)
+
+      $12\,100+11\,000+10\,000=33\,100$ € (1 P)
+
+      Auch richtig: Rentenendwertformel, $\frac{10\,000\cdot(1{,}331-1)}{0{,}1}=33\,100$ €
+  - checks: [finanzmathematik__rentenrechnung__05]
+    punkte: 2
+    text: |
+      Auf einem Konto liegen 60 000 €. Der Zinssatz beträgt 5 %. Jeweils am Jahresende werden 3 000 € entnommen. Bestimmen Sie das Guthaben nach 20 Jahren.
+    loesung: |
+      Die Zinsen eines Jahres betragen $0{,}05\cdot60\,000=3\,000$ €. Genau dieser Betrag wird entnommen. (1 P)
+
+      Das Guthaben bleibt gleich, auch nach 20 Jahren sind es 60 000 €. (1 P)
+  - checks: [finanzmathematik__rentenrechnung__05]
+    punkte: 2
+    text: |
+      Das Guthaben auf einem Konto wird so berechnet:
+
+      $$65\,000\cdot1{,}02^9-\frac{4\,000\cdot(1{,}02^9-1)}{0{,}02}$$
+
+      Beschreiben Sie, was mit dem Geld auf diesem Konto geschieht.
+    loesung: |
+      65 000 € werden 9 Jahre lang zu 2 % angelegt. (1 P)
+
+      Jeweils am Jahresende werden 4 000 € entnommen. (1 P)

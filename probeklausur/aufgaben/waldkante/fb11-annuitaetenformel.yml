@@ -1,0 +1,46 @@
+id: waldkante-fb11-annuitaetenformel
+kurz: Annuitätenformel
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Die folgenden Teilaufgaben gehören zu verschiedenen Annuitätendarlehen mit jährlicher Zahlung.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__02]
+    punkte: 2
+    text: |
+      Ein Darlehen über 64 000 € wird bei einem Zinssatz von 3,6 % in 9 Jahren getilgt. Berechnen Sie die Annuität.
+    loesung: |
+      $A=\frac{64\,000\cdot1{,}036^9\cdot0{,}036}{1{,}036^9-1}$ (1 P)
+
+      $A\approx8\,451{,}37$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__02]
+    punkte: 2
+    text: |
+      Ein Darlehen mit einem Zinssatz von 4,2 % wird in 14 Jahren mit einer Annuität von 12 500 € getilgt. Berechnen Sie die Darlehenssumme.
+    loesung: |
+      $12\,500=\frac{K_0\cdot1{,}042^{14}\cdot0{,}042}{1{,}042^{14}-1}$ (1 P)
+
+      $K_0=\frac{12\,500\cdot(1{,}042^{14}-1)}{1{,}042^{14}\cdot0{,}042}\approx130\,312{,}61$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__02]
+    punkte: 3
+    text: |
+      Ein Darlehen über 85 000 € mit einem Zinssatz von 3,8 % wird mit einer Annuität von 9 000 € getilgt. Berechnen Sie die Laufzeit. Runden Sie auf ganze Jahre.
+    loesung: |
+      Tilgung im 1. Jahr: $T_1=9\,000-0{,}038\cdot85\,000=5\,770$ € (1 P)
+
+      Die Tilgung wächst jedes Jahr um den Faktor $q$, also gilt $A=T_1\cdot q^n$: $9\,000=5\,770\cdot1{,}038^n$ (1 P)
+
+      $n=\log_{1{,}038}\left(\frac{9\,000}{5\,770}\right)\approx11{,}92$, also etwa 12 Jahre (1 P)
+
+      Auch richtig: Annuitätenformel nach $n$ auflösen
+  - checks: [finanzmathematik__tilgungsrechnung__02]
+    punkte: 3
+    text: |
+      Bei einem Darlehen mit einem Zinssatz von 4 % und einer Laufzeit von 10 Jahren beträgt die Tilgung im 1. Jahr 5 000 €. Bestimmen Sie die Annuität und die Darlehenssumme.
+    loesung: |
+      $A=T_1\cdot q^n=5\,000\cdot1{,}04^{10}\approx7\,401{,}22$ € (1 P)
+
+      Zinsen im 1. Jahr: $7\,401{,}22-5\,000=2\,401{,}22$ € (1 P)
+
+      Das sind 4 % der Darlehenssumme: $K_0=\frac{2\,401{,}22}{0{,}04}=60\,030{,}50$ € (1 P)

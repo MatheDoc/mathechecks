@@ -1,0 +1,71 @@
+id: waldkante-fb13-auszug-tilgungsplan
+kurz: Auszug aus dem Tilgungsplan
+teil: B
+anspruch: 1
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH hat für den Bau eines neuen Werks Annuitätendarlehen aufgenommen. In Tilgungsplänen sind alle Beträge in € angegeben.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__05]
+    punkte: 5
+    text: |
+      Von einem Tilgungsplan ist nur ein Auszug bekannt. Der Zinssatz beträgt 4,5 %.
+
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      4 & & 11\,250{,}00 & 38\,750{,}00 & & \\
+      5 & & & & &
+      \end{array}
+      $$
+
+      Berechnen Sie die fehlenden Werte.
+    loesung: |
+      Jahr 4, Restschuld am Jahresanfang: $\frac{11\,250}{0{,}045}=250\,000$ (1 P)
+
+      Jahr 4, Annuität und Restschuld am Jahresende: $11\,250+38\,750=50\,000$ und $250\,000-38\,750=211\,250$ (1 P)
+
+      Jahr 5, Zinsen: $0{,}045\cdot211\,250=9\,506{,}25$ (1 P)
+
+      Jahr 5, Tilgung bei gleicher Annuität: $50\,000-9\,506{,}25=40\,493{,}75$ (1 P)
+
+      Jahr 5, Restschuld am Jahresende: $211\,250-40\,493{,}75=170\,756{,}25$ (1 P)
+
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      4 & 250\,000{,}00 & 11\,250{,}00 & 38\,750{,}00 & 50\,000{,}00 & 211\,250{,}00 \\
+      5 & 211\,250{,}00 & 9\,506{,}25 & 40\,493{,}75 & 50\,000{,}00 & 170\,756{,}25
+      \end{array}
+      $$
+  - checks: [finanzmathematik__tilgungsrechnung__05]
+    punkte: 2
+    text: |
+      Bei einem Darlehen beträgt der Zinssatz 4,5 % und die Annuität 30 000 €. Am Ende des 6. Jahres beträgt die Restschuld 179 000 €. Berechnen Sie die Restschuld am Anfang des 6. Jahres.
+    loesung: |
+      $RK_5\cdot1{,}045-30\,000=179\,000$ (1 P)
+
+      $RK_5=\frac{209\,000}{1{,}045}=200\,000$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__01, finanzmathematik__tilgungsrechnung__03]
+    punkte: 4
+    text: |
+      Ein Darlehen über 94 000 € wird bei einem Zinssatz von 5 % in 3 Jahren getilgt. Die Annuität beträgt 34 517,61 €. Stellen Sie den vollständigen Tilgungsplan auf. Passen Sie die letzte Annuität so an, dass die Restschuld am Ende 0 € beträgt.
+    loesung: |
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      1 & 94\,000{,}00 & 4\,700{,}00 & 29\,817{,}61 & 34\,517{,}61 & 64\,182{,}39 \\
+      2 & 64\,182{,}39 & 3\,209{,}12 & 31\,308{,}49 & 34\,517{,}61 & 32\,873{,}90 \\
+      3 & 32\,873{,}90 & 1\,643{,}70 & 32\,873{,}90 & 34\,517{,}60 & 0{,}00
+      \end{array}
+      $$
+
+      Werte des 1. Jahres (1 P)
+
+      Werte des 2. Jahres (1 P)
+
+      Zinsen des 3. Jahres, Tilgung gleich der Restschuld (1 P)
+
+      Angepasste letzte Annuität (1 P)
+
+      Auch richtig: Abweichungen von wenigen Cent durch anderes Runden

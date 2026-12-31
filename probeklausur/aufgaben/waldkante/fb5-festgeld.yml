@@ -1,0 +1,52 @@
+id: waldkante-fb5-festgeld
+kurz: Festgeld
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH plant den Bau eines neuen Werks und legt dafür Geld an. Die Zinsen bleiben jeweils auf dem Konto.
+teilaufgaben:
+  - checks: [finanzmathematik__zinseszinsrechnung__02]
+    punkte: 2
+    text: |
+      Für die Außenanlagen werden in 8 Jahren 500 000 € benötigt. Berechnen Sie, welcher Betrag dafür heute zu 2,9 % angelegt werden muss.
+    loesung: |
+      $K_0=\frac{500\,000}{1{,}029^8}$ (1 P)
+
+      $K_0\approx397\,783{,}72$ € (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__03]
+    punkte: 3
+    text: |
+      Vor 10 Jahren wurden 280 000 € angelegt, in den ersten 5 Jahren zu 2,4 %. Danach galt ein anderer Zinssatz. Heute beträgt das Guthaben 362 000 €. Berechnen Sie den Zinssatz der letzten 5 Jahre.
+    loesung: |
+      Guthaben nach 5 Jahren: $280\,000\cdot1{,}024^5\approx315\,251{,}97$ € (1 P)
+
+      $315\,251{,}97\cdot q^5=362\,000$ (1 P)
+
+      $q=\sqrt[5]{\frac{362\,000}{315\,251{,}97}}\approx1{,}0280$, der Zinssatz beträgt etwa 2,80 %. (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__03]
+    punkte: 3
+    text: |
+      320 000 € werden 3 Jahre lang zu 1,9 % verzinst, danach zu 3,1 %. Bestimmen Sie, nach wie vielen vollen Jahren insgesamt erstmals mindestens 400 000 € auf dem Konto sind.
+    loesung: |
+      Guthaben nach 3 Jahren: $320\,000\cdot1{,}019^3\approx338\,588{,}75$ € (1 P)
+
+      $338\,588{,}75\cdot1{,}031^n=400\,000$, also $n=\log_{1{,}031}\left(\frac{400\,000}{338\,588{,}75}\right)\approx5{,}46$ (1 P)
+
+      Es dauert $3+6=9$ Jahre. (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__04]
+    punkte: 3
+    text: |
+      Für eine Maschine bietet der Hersteller drei Zahlungsweisen an.
+
+      - Angebot A: 245 000 € sofort
+      - Angebot B: 130 000 € sofort und 125 000 € in 2 Jahren
+      - Angebot C: 270 000 € in 3 Jahren
+
+      Entscheiden Sie, welches Angebot für die Waldkante GmbH bei einem Zinssatz von 3,5 % am günstigsten ist.
+    loesung: |
+      Barwert von Angebot B: $130\,000+\frac{125\,000}{1{,}035^2}\approx246\,688{,}84$ € (1 P)
+
+      Barwert von Angebot C: $\frac{270\,000}{1{,}035^3}\approx243\,524{,}53$ € (1 P)
+
+      Für die Waldkante GmbH als Käuferin ist der niedrigste Barwert am günstigsten, also Angebot C. (1 P)

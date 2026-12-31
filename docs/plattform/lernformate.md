@@ -151,7 +151,7 @@ Das sind Obergrenzen: Ein Lernbereich deckt nicht jede Teilaufgabe seines Themas
 
 **Reihenfolge:**
 
-1. Beim Bestand bleiben und die Aufgaben der Probeklausur vervollständigen, zuerst Differentialrechnung ganzrationaler Funktionen, Zufallsgrößen, Matrizenrechnung, lineare Gleichungssysteme, Regression, lineare Funktionen sowie Zufallsexperimente und Wahrscheinlichkeiten (alle erstellt 2026-12-31).
+1. Beim Bestand bleiben und die Aufgaben der Probeklausur vervollständigen, zuerst Differentialrechnung ganzrationaler Funktionen, Zufallsgrößen, Matrizenrechnung, lineare Gleichungssysteme, Regression, lineare Funktionen, Zufallsexperimente und Wahrscheinlichkeiten sowie die Finanzmathematik (alle erstellt 2026-12-31).
 2. Bei einer Erweiterung zuerst e-Funktionen und Integralrechnung; das hilft auch dem Leistungskurs WuV.
 3. Danach Funktionenscharen und analytische Geometrie, erst dann Länderprofile.
 
@@ -351,7 +351,7 @@ Fertig ist noch kein Format. Drei gibt es als Prototyp, seit 2026-12-31 online u
 | Prototyp | Stand | Offen (Auswahl) | Einstieg |
 |---|---|---|---|
 | Karteikarten, `/karteikarten/` | Runden mit wachsenden Kartenarten; Stoff über `?stoff=…`; Stand nur im Browser, Tage werden gezählt | Speicherung in `format_runs`, echtes Datum, Einstieg aus Meine Checks und Übersicht, freie Stoffauswahl | `karteikarten/README.md` |
-| Probeklausur, `/probeklausur/` | 243 Aufgaben zu 18 Lernbereichen, Auswahl und Blatt mit Lösungen | Abnahme der Aufgaben, Link zum Teilen, Punkte eintragen und Abschluss, übrige Lernbereiche | `probeklausur/README.md`, Konzept: `lernformate/probeklausur.md` |
+| Probeklausur, `/probeklausur/` | 264 Aufgaben zu allen 21 Lernbereichen, Auswahl und Blatt mit Lösungen | Abnahme der Aufgaben, Link zum Teilen, Punkte eintragen und Abschluss, übrige Lernbereiche | `probeklausur/README.md`, Konzept: `lernformate/probeklausur.md` |
 | Nachhilfe, `/nachhilfe/` | vier Checks, zwei Formen, KI-Auswertung mit Konto (Edge Function `nachhilfe-erklaeren`); nichts wird gespeichert | Wahl der Form, Abgrenzung zu Feynman, weitere Checks, Erprobung | `nachhilfe/README.md` |
 
 Der Player-Prototyp mit Neu lernen und Festigen (2026-12-07) ist am 2026-12-13 entfernt (Seite `lernen.html`, `lernen.js`, `lernen.css`, Einzelkarten der Module, Knöpfe auf der Übersicht); Daten in Supabase hingen nicht daran.

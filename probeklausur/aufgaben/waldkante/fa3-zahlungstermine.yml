@@ -1,0 +1,42 @@
+id: waldkante-fa3-zahlungstermine
+kurz: Zahlungstermine
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH plant den Bau eines neuen Werks und vergleicht Zahlungen, die zu verschiedenen Zeitpunkten fällig sind.
+teilaufgaben:
+  - checks: [finanzmathematik__zinseszinsrechnung__04]
+    punkte: 2
+    text: |
+      Eine Maschine kann sofort mit 50 000 € oder in 2 Jahren mit 60 500 € bezahlt werden. Zeigen Sie, dass beide Zahlungen bei einem Zinssatz von 10 % gleichwertig sind.
+    loesung: |
+      50 000 € wachsen in 2 Jahren auf $50\,000\cdot1{,}1^2$ € an. (1 P)
+
+      $50\,000\cdot1{,}21=60\,500$ (1 P)
+
+      Auch richtig: Barwert $\frac{60\,500}{1{,}1^2}=50\,000$ €
+  - checks: [finanzmathematik__zinseszinsrechnung__04]
+    punkte: 2
+    text: |
+      Der Preis für ein Grundstück kann sofort oder mit einem Aufschlag in 5 Jahren bezahlt werden. Erläutern Sie, warum die spätere Zahlung für die Käuferin umso günstiger wird, je höher der Zinssatz ist.
+    loesung: |
+      Die Käuferin kann das Geld bis zur Zahlung anlegen. Je höher der Zinssatz ist, desto mehr Zinsen bekommt sie. (1 P)
+
+      Sie muss heute also weniger Geld für die spätere Zahlung zurücklegen, der Barwert sinkt. (1 P)
+  - checks: [finanzmathematik__rentenrechnung__06]
+    punkte: 2
+    text: |
+      Für die Heizung sind entweder 60 000 € sofort zu zahlen oder drei Raten von je 20 000 €, jeweils am Ende der nächsten drei Jahre. Entscheiden Sie ohne Rechnung, was bei einem positiven Zinssatz für die Käuferin günstiger ist.
+    loesung: |
+      Die Raten ergeben zusammen ebenfalls 60 000 €, sind aber erst später fällig. (1 P)
+
+      Der Barwert jeder Rate ist kleiner als 20 000 €, zusammen also kleiner als 60 000 €. Die Ratenzahlung ist günstiger. (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__03]
+    punkte: 2
+    text: |
+      Ein Betrag wird 2 Jahre lang zu 10 % und danach ein Jahr lang zu 5 % verzinst. Das Guthaben beträgt am Ende 127 050 €. Berechnen Sie, welcher Betrag angelegt wurde.
+    loesung: |
+      Guthaben nach 2 Jahren: $\frac{127\,050}{1{,}05}=121\,000$ € (1 P)
+
+      Angelegter Betrag: $\frac{121\,000}{1{,}21}=100\,000$ € (1 P)

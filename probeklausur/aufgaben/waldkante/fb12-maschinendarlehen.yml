@@ -1,0 +1,50 @@
+id: waldkante-fb12-maschinendarlehen
+kurz: Maschinendarlehen
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH nimmt für die Maschinen in ihrem neuen Werk ein Annuitätendarlehen über 650 000 € auf. Der Zinssatz beträgt 3,5 %, die Laufzeit 10 Jahre und die jährliche Annuität 78 156,89 €.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__03]
+    punkte: 4
+    text: |
+      Berechnen Sie die Zinsen und die Tilgung im 7. Jahr.
+    loesung: |
+      Restschuld nach 6 Jahren: $RK_6=650\,000\cdot1{,}035^6-\frac{78\,156{,}89\cdot(1{,}035^6-1)}{0{,}035}$ (1 P)
+
+      $RK_6\approx287\,076{,}44$ € (1 P)
+
+      Zinsen: $0{,}035\cdot287\,076{,}44\approx10\,047{,}68$ € (1 P)
+
+      Tilgung: $78\,156{,}89-10\,047{,}68=68\,109{,}21$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__03]
+    punkte: 3
+    text: |
+      Angenommen, das Unternehmen zahlt in den ersten 9 Jahren jeweils nur 78 000 €. Im 10. Jahr wird der gesamte Rest gezahlt. Berechnen Sie die letzte Zahlung.
+    loesung: |
+      Restschuld nach 9 Jahren: $RK_9=650\,000\cdot1{,}035^9-\frac{78\,000\cdot(1{,}035^9-1)}{0{,}035}$ (1 P)
+
+      $RK_9\approx77\,140{,}61$ € (1 P)
+
+      Im letzten Jahr werden die Restschuld und die Zinsen darauf gezahlt: $77\,140{,}61\cdot1{,}035\approx79\,840{,}53$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__04]
+    punkte: 2
+    text: |
+      Berechnen Sie, wie viel Zinsen das Unternehmen bei einer Annuität von 78 156,89 € während der gesamten Laufzeit zahlt.
+    loesung: |
+      Summe der Zahlungen: $10\cdot78\,156{,}89=781\,568{,}90$ € (1 P)
+
+      Zinsen: $781\,568{,}90-650\,000=131\,568{,}90$ € (1 P)
+
+      Abweichungen von wenigen Cent entstehen, weil die Annuität gerundet ist.
+  - checks: [finanzmathematik__tilgungsrechnung__04]
+    punkte: 3
+    text: |
+      Angenommen, das Unternehmen zahlt jedes Jahr 100 000 €. Bestimmen Sie, in welchem Jahr das Darlehen dann vollständig getilgt ist.
+    loesung: |
+      Tilgung im 1. Jahr: $100\,000-0{,}035\cdot650\,000=77\,250$ € (1 P)
+
+      $A=T_1\cdot q^n$ ergibt $100\,000=77\,250\cdot1{,}035^n$, also $n=\log_{1{,}035}\left(\frac{100\,000}{77\,250}\right)\approx7{,}50$ (1 P)
+
+      Das Darlehen ist im 8. Jahr vollständig getilgt. (1 P)

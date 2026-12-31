@@ -62,7 +62,12 @@ def waehle(aufgaben, gewaehlt, minuten=None, hilfsmittel="beides", pflicht=(), m
     moeglich = set().union(*(checks_in(k) for k in kandidaten)) if kandidaten else set()
     ziel = minuten * PUNKTE_JE_MINUTE if minuten else None
     bewertet = []
+    kleinste = sorted(map(punkte, kandidaten))
     for n in range(1, len(kandidaten) + 1):
+        if ziel and not pflicht and bewertet:  # noch mehr Aufgaben sprengen die Zeit auf jeden Fall
+            zuviel = sum(kleinste[:n])
+            if 2 * max(0, zuviel - ziel - 1) + 20 * max(0, zuviel - 1.1 * ziel) > min(b[0] for b in bewertet) + 1:
+                break
         for kombi in itertools.combinations(kandidaten, n):
             summe = sum(map(punkte, kombi))
             abgedeckt = set().union(*map(checks_in, kombi))
@@ -278,6 +283,12 @@ def e(*nummern):
     return {f"stochastik__zufallsexperimente-und-wahrscheinlichkeiten__{i:02d}" for i in nummern}
 
 
+def f(lernbereich, *nummern):
+    """Finanzmathematik: f("zinseszins", 1, 2), f("renten", 3), f("tilgungs", 7); ohne Nummern alle Checks."""
+    anzahl = {"zinseszins": 4, "renten": 6, "tilgungs": 7}[lernbereich]
+    return {f"finanzmathematik__{lernbereich}rechnung__{i:02d}" for i in nummern or range(1, anzahl + 1)}
+
+
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
@@ -292,7 +303,9 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__matrizenrechnung__": "Matrizenrechnung",
          "__lineare-gleichungssysteme__": "Lineare Gleichungssysteme",
          "__regression__": "Regression", "__lineare-funktionen__": "Lineare Funktionen",
-         "__zufallsexperimente-und-wahrscheinlichkeiten__": "Zufallsexperimente und Wahrscheinlichkeiten"}
+         "__zufallsexperimente-und-wahrscheinlichkeiten__": "Zufallsexperimente und Wahrscheinlichkeiten",
+         "__zinseszinsrechnung__": "Zinseszinsrechnung", "__rentenrechnung__": "Rentenrechnung",
+         "__tilgungsrechnung__": "Tilgungsrechnung"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -369,6 +382,10 @@ PILOT = {
     "72-zufallsexperimente-alles": dict(gewaehlt=e(*range(1, 7)), minuten=90),
     "73-ereignisse-und-haeufigkeiten": dict(gewaehlt=e(1, 2, 3), minuten=45),
     "74-zufallsexperimente-und-bedingte-wahrscheinlichkeiten": dict(gewaehlt=e(3, 5, 6) | w(4, 5), minuten=90),
+    "75-finanzmathematik-alle-aufgaben": dict(gewaehlt=f("zinseszins") | f("renten") | f("tilgungs")),
+    "76-finanzmathematik-alles": dict(gewaehlt=f("zinseszins") | f("renten") | f("tilgungs"), minuten=90),
+    "77-zinseszinsrechnung": dict(gewaehlt=f("zinseszins"), minuten=45),
+    "78-renten-und-tilgung": dict(gewaehlt=f("renten", 3, 5, 6) | f("tilgungs", 1, 3, 4, 7), minuten=90),
 }
 
 

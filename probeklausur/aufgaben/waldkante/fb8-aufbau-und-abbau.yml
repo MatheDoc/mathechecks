@@ -1,0 +1,48 @@
+id: waldkante-fb8-aufbau-und-abbau
+kurz: Kapitalaufbau und -abbau
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Auf verschiedenen Konten mit jährlicher Verzinsung liegt jeweils ein Startkapital. Zusätzlich wird jedes Jahr ein gleich hoher Betrag eingezahlt oder entnommen.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__04]
+    punkte: 2
+    text: |
+      Das Startkapital beträgt 26 000 €, der Zinssatz 2,4 %. Jeweils am Jahresende werden 1 800 € eingezahlt. Berechnen Sie das Guthaben nach 11 Jahren.
+    loesung: |
+      $E_{11}=26\,000\cdot1{,}024^{11}+\frac{1\,800\cdot(1{,}024^{11}-1)}{0{,}024}$ (1 P)
+
+      $E_{11}\approx33\,749{,}93+22\,355{,}57=56\,105{,}50$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__04]
+    punkte: 3
+    text: |
+      Jeweils am Jahresanfang werden 3 500 € entnommen. Der Zinssatz beträgt 3,2 %. Nach 9 Jahren sind noch 15 000 € vorhanden. Berechnen Sie das Startkapital.
+    loesung: |
+      $15\,000=K_0\cdot1{,}032^9-\frac{3\,500\cdot1{,}032\cdot(1{,}032^9-1)}{0{,}032}$ (1 P)
+
+      $K_0\cdot1{,}032^9\approx15\,000+36\,995{,}11=51\,995{,}11$ (1 P)
+
+      $K_0\approx39\,160{,}23$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__04]
+    punkte: 3
+    text: |
+      Das Startkapital beträgt 90 000 €, der Zinssatz 2,5 %. Durch gleich hohe Entnahmen am Jahresende soll das Guthaben in 12 Jahren auf 30 000 € sinken. Berechnen Sie die Höhe einer Entnahme.
+    loesung: |
+      $30\,000=90\,000\cdot1{,}025^{12}-\frac{r\cdot(1{,}025^{12}-1)}{0{,}025}$ (1 P)
+
+      $r\cdot13{,}795553\approx121\,039{,}99-30\,000=91\,039{,}99$ (1 P)
+
+      $r\approx6\,599{,}23$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__04]
+    punkte: 4
+    text: |
+      Das Startkapital beträgt 12 000 €, der Zinssatz 3 %. Jeweils am Jahresende werden 2 000 € eingezahlt. Bestimmen Sie, nach wie vielen Jahren das Guthaben erstmals mindestens 50 000 € beträgt.
+    loesung: |
+      $50\,000=12\,000\cdot1{,}03^n+\frac{2\,000\cdot(1{,}03^n-1)}{0{,}03}$ (1 P)
+
+      $50\,000+\frac{2\,000}{0{,}03}=\left(12\,000+\frac{2\,000}{0{,}03}\right)\cdot1{,}03^n$, also $1{,}03^n\approx1{,}483051$ (1 P)
+
+      $n=\log_{1{,}03}(1{,}483051)\approx13{,}33$ (1 P)
+
+      Das Guthaben beträgt erstmals nach 14 Jahren mindestens 50 000 €. (1 P)

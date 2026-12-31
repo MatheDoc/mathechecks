@@ -1,0 +1,44 @@
+id: waldkante-fb16-gesamtfinanzierung
+kurz: Gesamtfinanzierung
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH plant den Bau eines neuen Werks. Guthaben werden mit 3 % pro Jahr verzinst, für Darlehen gilt ein Zinssatz von 4 %.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__05, finanzmathematik__tilgungsrechnung__04]
+    punkte: 5
+    text: |
+      In 5 Jahren soll der Bau 3 000 000 € kosten. Dafür werden heute 800 000 € angelegt und zusätzlich jeweils am Jahresende 150 000 € eingezahlt. Der Rest wird mit einem Annuitätendarlehen über 20 Jahre finanziert. Berechnen Sie die Annuität.
+    loesung: |
+      Guthaben aus der Anlage: $800\,000\cdot1{,}03^5\approx927\,419{,}26$ € (1 P)
+
+      Guthaben aus den Einzahlungen: $\frac{150\,000\cdot(1{,}03^5-1)}{0{,}03}\approx796\,370{,}37$ € (1 P)
+
+      Darlehen: $3\,000\,000-927\,419{,}26-796\,370{,}37=1\,276\,210{,}37$ € (1 P)
+
+      $A=\frac{1\,276\,210{,}37\cdot1{,}04^{20}\cdot0{,}04}{1{,}04^{20}-1}$ (1 P)
+
+      $A\approx93\,905{,}79$ € (1 P)
+  - checks: [finanzmathematik__zinseszinsrechnung__02, finanzmathematik__rentenrechnung__03]
+    punkte: 3
+    text: |
+      Für die Einrichtung könnten heute einmalig 200 000 € angelegt werden. Stattdessen könnte 6 Jahre lang jeweils am Jahresende ein fester Betrag eingezahlt werden. Berechnen Sie, wie hoch dieser Betrag sein muss, damit nach 6 Jahren gleich viel Geld zur Verfügung steht.
+    loesung: |
+      Endkapital der Anlage: $200\,000\cdot1{,}03^6\approx238\,810{,}46$ € (1 P)
+
+      $\frac{r\cdot(1{,}03^6-1)}{0{,}03}=238\,810{,}46$ (1 P)
+
+      $r\approx36\,919{,}50$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__04]
+    punkte: 3
+    text: |
+      Für die Fahrzeuge ist ein Darlehen über 620 000 € mit einer Laufzeit von 12 Jahren nötig. Eine Bank verlangt dafür jeweils am Jahresende 65 000 €. Untersuchen Sie, ob dieses Angebot günstiger ist als ein Annuitätendarlehen zu 4 % mit derselben Laufzeit.
+    loesung: |
+      Annuität bei 4 %: $\frac{620\,000\cdot1{,}04^{12}\cdot0{,}04}{1{,}04^{12}-1}$ (1 P)
+
+      Das sind etwa $66\,062{,}35$ €. (1 P)
+
+      Die Raten der Bank sind mit 65 000 € niedriger. Das Angebot ist günstiger. (1 P)
+
+      Auch richtig: Barwert der Raten bei 4 % berechnen, er beträgt etwa $610\,029{,}79$ € und ist kleiner als 620 000 €

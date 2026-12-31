@@ -1,0 +1,42 @@
+id: waldkante-fb15-pause-und-sondertilgung
+kurz: Pause und Sondertilgung
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH nimmt für die Lagertechnik in ihrem neuen Werk ein Annuitätendarlehen über 480 000 € auf. Der Zinssatz beträgt 4,2 %, die Laufzeit 12 Jahre und die jährliche Annuität 51 740,31 €.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 5
+    text: |
+      Angenommen, im 7. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Die Gesamtlaufzeit von 12 Jahren soll gleich bleiben. Berechnen Sie die Zahlung im 7. Jahr und die Annuität für die Jahre danach.
+    loesung: |
+      Restschuld nach 6 Jahren: $480\,000\cdot1{,}042^6-\frac{51\,740{,}31\cdot(1{,}042^6-1)}{0{,}042}$ (1 P)
+
+      $RK_6\approx269\,472{,}70$ € (1 P)
+
+      Zahlung im 7. Jahr: $0{,}042\cdot269\,472{,}70\approx11\,317{,}85$ € (1 P)
+
+      Die Restschuld bleibt im 7. Jahr gleich, danach sind es noch 5 Jahre: $A=\frac{269\,472{,}70\cdot1{,}042^5\cdot0{,}042}{1{,}042^5-1}$ (1 P)
+
+      $A\approx60\,871{,}37$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 4
+    text: |
+      Angenommen, das Unternehmen zahlt zusammen mit der 4. Annuität 60 000 € zusätzlich zurück. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie die neue Annuität.
+    loesung: |
+      Restschuld nach 4 Jahren: $480\,000\cdot1{,}042^4-\frac{51\,740{,}31\cdot(1{,}042^4-1)}{0{,}042}$ (1 P)
+
+      $RK_4\approx345\,495{,}35$ € (1 P)
+
+      Nach der Sondertilgung sind es $285\,495{,}35$ € für 8 Jahre: $A=\frac{285\,495{,}35\cdot1{,}042^8\cdot0{,}042}{1{,}042^8-1}$ (1 P)
+
+      $A\approx42\,754{,}90$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 2
+    text: |
+      Eine Sondertilgung ist entweder am Ende des 2. oder am Ende des 8. Jahres möglich, der Betrag ist in beiden Fällen gleich. Danach wird weiter dieselbe Annuität gezahlt. Entscheiden Sie, bei welchem Zeitpunkt insgesamt weniger Zinsen gezahlt werden, und begründen Sie Ihre Entscheidung.
+    loesung: |
+      Nach der Sondertilgung ist die Restschuld kleiner, deshalb fallen in allen folgenden Jahren weniger Zinsen an. (1 P)
+
+      Am Ende des 2. Jahres wirkt sich das über mehr Jahre aus, insgesamt werden dann weniger Zinsen gezahlt. (1 P)

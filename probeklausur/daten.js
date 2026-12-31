@@ -826,6 +826,126 @@ window.PROBEKLAUSUR = {
      "kann": "in Sachsituationen eine quadratische Zielfunktion aufstellen oder verwenden und mithilfe des Scheitelpunkts einen größten oder kleinsten Wert bestimmen."
     }
    ]
+  },
+  {
+   "slug": "zinseszinsrechnung",
+   "titel": "Zinseszinsrechnung",
+   "checks": [
+    {
+     "id": "finanzmathematik__zinseszinsrechnung__01",
+     "nr": 1,
+     "kurz": "Zinseszinsformel umformen",
+     "kann": "den Zinsfaktor $q$ aus dem Zinssatz $p$ bilden und in der Zinseszinsformel jede Größe durch Einsetzen und Umformen bestimmen."
+    },
+    {
+     "id": "finanzmathematik__zinseszinsrechnung__02",
+     "nr": 2,
+     "kurz": "Zinseszins im Sachkontext",
+     "kann": "in Textaufgaben zur Zinseszinsrechnung gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen."
+    },
+    {
+     "id": "finanzmathematik__zinseszinsrechnung__03",
+     "nr": 3,
+     "kurz": "Zinssatzwechsel",
+     "kann": "Kapitalentwicklungen mit zwei Zinsphasen über den Zwischenwert $K_{n_1}$ berechnen und darin eine fehlende Größe bestimmen."
+    },
+    {
+     "id": "finanzmathematik__zinseszinsrechnung__04",
+     "nr": 4,
+     "kurz": "Kapitalvergleich",
+     "kann": "Angebote mit Einmalzahlungen zu verschiedenen Zeitpunkten über Barwerte vergleichen und die Entscheidung begründen."
+    }
+   ]
+  },
+  {
+   "slug": "rentenrechnung",
+   "titel": "Rentenrechnung",
+   "checks": [
+    {
+     "id": "finanzmathematik__rentenrechnung__01",
+     "nr": 1,
+     "kurz": "Rentenendwertformel umformen",
+     "kann": "in der vor- oder nachschüssigen Rentenendwertformel jede Größe außer $q$ durch Einsetzen und Umformen bestimmen."
+    },
+    {
+     "id": "finanzmathematik__rentenrechnung__02",
+     "nr": 2,
+     "kurz": "Rentenbarwertformel umformen",
+     "kann": "in der vor- oder nachschüssigen Rentenbarwertformel jede Größe außer $q$ durch Einsetzen und Umformen bestimmen."
+    },
+    {
+     "id": "finanzmathematik__rentenrechnung__03",
+     "nr": 3,
+     "kurz": "Rente im Sachkontext",
+     "kann": "in Textaufgaben zur Rentenrechnung Zahlungsweise, gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen."
+    },
+    {
+     "id": "finanzmathematik__rentenrechnung__04",
+     "nr": 4,
+     "kurz": "Kapitalauf- und -abbau",
+     "kann": "Zinseszins- und Rentenendwertformel zu $E_n = K_n \\pm R_n$ kombinieren und jede Größe außer $q$ bestimmen."
+    },
+    {
+     "id": "finanzmathematik__rentenrechnung__05",
+     "nr": 5,
+     "kurz": "Kapitalauf- und -abbau im Sachkontext",
+     "kann": "Sparpläne mit Startkapital und Entnahmepläne im Sachzusammenhang als Kapitalauf- oder -abbau erkennen und berechnen."
+    },
+    {
+     "id": "finanzmathematik__rentenrechnung__06",
+     "nr": 6,
+     "kurz": "Kapitalvergleich mit Renten",
+     "kann": "Angebote aus Einmalzahlungen und Renten über Barwerte vergleichen und die Entscheidung begründen."
+    }
+   ]
+  },
+  {
+   "slug": "tilgungsrechnung",
+   "titel": "Tilgungsrechnung",
+   "checks": [
+    {
+     "id": "finanzmathematik__tilgungsrechnung__01",
+     "nr": 1,
+     "kurz": "Tilgungsplan aufstellen",
+     "kann": "einen Tilgungsplan bei Annuitätentilgung zeilenweise aufstellen."
+    },
+    {
+     "id": "finanzmathematik__tilgungsrechnung__02",
+     "nr": 2,
+     "kurz": "Annuitätenformeln umformen",
+     "kann": "mit der Annuitätenformel und $A = T_1 \\cdot q^n$ Annuität, Darlehenssumme oder Laufzeit eines Annuitätendarlehens bestimmen."
+    },
+    {
+     "id": "finanzmathematik__tilgungsrechnung__03",
+     "nr": 3,
+     "kurz": "Restschuldformel und letzte Annuität",
+     "kann": "die Restschuld nach $k$ Jahren mit der Restschuldformel bestimmen und daraus Zins- und Tilgungsanteil des Folgejahres sowie die Rundungsdifferenz im letzten Jahr berechnen."
+    },
+    {
+     "id": "finanzmathematik__tilgungsrechnung__04",
+     "nr": 4,
+     "kurz": "Darlehen im Sachkontext",
+     "kann": "in Textaufgaben zu Annuitätendarlehen gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen."
+    },
+    {
+     "id": "finanzmathematik__tilgungsrechnung__05",
+     "nr": 5,
+     "kurz": "Tilgungsplan vervollständigen",
+     "kann": "einen lückenhaften Tilgungsplan aus einzelnen gegebenen Werten vervollständigen."
+    },
+    {
+     "id": "finanzmathematik__tilgungsrechnung__06",
+     "nr": 6,
+     "kurz": "Zinssatzwechsel im Darlehen",
+     "kann": "bei einem Zinssatzwechsel die Restschuld zum Zeitpunkt des Wechsels und die neue Annuität bei unveränderter Gesamtlaufzeit berechnen."
+    },
+    {
+     "id": "finanzmathematik__tilgungsrechnung__07",
+     "nr": 7,
+     "kurz": "Sondertilgung & Tilgungspause",
+     "kann": "die Auswirkungen einer Sondertilgung oder einer Tilgungspause auf Restschuld, Annuität oder Laufzeit berechnen."
+    }
+   ]
   }
  ],
  "aufgaben": [
@@ -939,6 +1059,48 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Ordnen Sie $P(K)$, $P(K\\cup S)$ und $P(K\\cap S)$ der Größe nach und begründen Sie die Reihenfolge ohne Rechnung.\n",
      "loesung": "$P(K\\cap S)\\le P(K)\\le P(K\\cup S)$ (1 P)\n\nJeder Stand mit Kleidung und Spielzeug ist auch ein Stand mit Kleidung. Jeder Stand mit Kleidung ist auch ein Stand mit Kleidung oder Spielzeug. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fa2-zinsen-im-kopf",
+   "kurz": "Zinsen ohne Rechner",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie den Zinsfaktor $q$ für die Zinssätze 4 % und 0,5 % an. Geben Sie außerdem den Zinssatz an, der zu $q=1{,}0275$ gehört.\n",
+     "loesung": "4 %: $q=1{,}04$ (1 P)\n\n0,5 %: $q=1{,}005$ (1 P)\n\n$q=1{,}0275$: 2,75 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie das Endkapital für $K_0=20\\,000$ €, $p=10$ und $n=3$.\n",
+     "loesung": "$K_3=20\\,000\\cdot1{,}1^3=20\\,000\\cdot1{,}331$ (1 P)\n\n$K_3=26\\,620$ € (1 P)\n\nAuch richtig: Jahr für Jahr $22\\,000$ €, $24\\,200$ €, $26\\,620$ €\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "50 000 € werden so angelegt, dass sich das Guthaben alle 18 Jahre verdoppelt. Bestimmen Sie das Guthaben nach 54 Jahren.\n",
+     "loesung": "In 54 Jahren verdoppelt sich das Guthaben dreimal, es wächst auf das $2^3=8$-Fache. (1 P)\n\n$8\\cdot50\\,000=400\\,000$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „Bei doppelt so hohem Zinssatz bekommt man auch über mehrere Jahre genau doppelt so viele Zinsen.“ Beurteilen Sie diese Aussage mithilfe eines Beispiels.\n",
+     "loesung": "Die Aussage ist falsch. Es sind mehr als doppelt so viele Zinsen, weil auch die höheren Zinsen mitverzinst werden. (1 P)\n\nZum Beispiel ergeben 100 € in zwei Jahren bei 10 % insgesamt 21 € Zinsen, bei 20 % aber 44 €. (1 P)\n\nAuch richtig: ein anderes Zahlenbeispiel\n"
     }
    ]
   },
@@ -2071,6 +2233,90 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "In der nächsten Woche werden 200 andere Kinder erwartet. Geben Sie an, wie viele von ihnen ungefähr Müsli essen werden, und erläutern Sie, warum die tatsächliche Anzahl davon abweichen kann.\n",
      "loesung": "$200\\cdot\\frac{33}{50}=132$, also ungefähr 132 Kinder (1 P)\n\nDer Anteil bei 50 Kindern ist nur ein Schätzwert, und auch bei 200 Kindern schwankt der Anteil zufällig. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fa1-finanzplan",
+   "kurz": "Finanzplan",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks und bereitet die Finanzierung vor.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Ein Teil des Geldes ist bereits angelegt. Das Guthaben am Ende der Laufzeit wird mit $250\\,000\\cdot1{,}025^3\\cdot1{,}035^5$ berechnet. Beschreiben Sie diese Geldanlage.\n",
+     "loesung": "250 000 € werden angelegt, zuerst 3 Jahre lang zu 2,5 %. (1 P)\n\nDanach wird das Guthaben 5 Jahre lang zu 3,5 % verzinst. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Auf ein Konto wird zehn Jahre lang jährlich derselbe Betrag eingezahlt. Der Zinssatz beträgt 2 %. Begründen Sie, dass das Guthaben am Ende des zehnten Jahres um 2 % höher ist, wenn jeweils am Jahresanfang statt am Jahresende eingezahlt wird.\n",
+     "loesung": "Jede Einzahlung liegt ein Jahr länger auf dem Konto. (1 P)\n\nJeder Betrag wird also einmal mehr mit $1{,}02$ multipliziert, damit auch das gesamte Guthaben. (1 P)\n\nAuch richtig: Vergleich der Formeln, $\\overline{R}_n=R_n\\cdot q$ mit $q=1{,}02$\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__05"
+     ],
+     "punkte": 4,
+     "text": "Für die Maschinen soll ein Annuitätendarlehen aufgenommen werden. Vom Tilgungsplan sind nur einige Werte bekannt (Beträge in €).\n\n$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n1 & 800\\,000 & 40\\,000 & & 160\\,000 & \\\\\n2 & & & & &\n\\end{array}\n$$\n\nBestimmen Sie den Zinssatz und die fehlenden Werte.\n",
+     "loesung": "Zinssatz: $\\frac{40\\,000}{800\\,000}=0{,}05=5\\,\\%$ (1 P)\n\nJahr 1: Tilgung $160\\,000-40\\,000=120\\,000$, Restschuld $800\\,000-120\\,000=680\\,000$ (1 P)\n\nJahr 2: Zinsen $0{,}05\\cdot680\\,000=34\\,000$, Tilgung $160\\,000-34\\,000=126\\,000$ bei gleicher Annuität (1 P)\n\nRestschuld am Ende des 2. Jahres: $680\\,000-126\\,000=554\\,000$ (1 P)\n\n$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n1 & 800\\,000 & 40\\,000 & 120\\,000 & 160\\,000 & 680\\,000 \\\\\n2 & 680\\,000 & 34\\,000 & 126\\,000 & 160\\,000 & 554\\,000\n\\end{array}\n$$\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Bei einem Annuitätendarlehen wird jedes Jahr derselbe Betrag gezahlt. Erläutern Sie, warum die Schulden trotzdem von Jahr zu Jahr schneller sinken.\n",
+     "loesung": "Die Restschuld wird kleiner, deshalb fallen jedes Jahr weniger Zinsen an. (1 P)\n\nVon der gleich hohen Zahlung bleibt also mehr für die Tilgung übrig. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fa3-zahlungstermine",
+   "kurz": "Zahlungstermine",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks und vergleicht Zahlungen, die zu verschiedenen Zeitpunkten fällig sind.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Eine Maschine kann sofort mit 50 000 € oder in 2 Jahren mit 60 500 € bezahlt werden. Zeigen Sie, dass beide Zahlungen bei einem Zinssatz von 10 % gleichwertig sind.\n",
+     "loesung": "50 000 € wachsen in 2 Jahren auf $50\\,000\\cdot1{,}1^2$ € an. (1 P)\n\n$50\\,000\\cdot1{,}21=60\\,500$ (1 P)\n\nAuch richtig: Barwert $\\frac{60\\,500}{1{,}1^2}=50\\,000$ €\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Der Preis für ein Grundstück kann sofort oder mit einem Aufschlag in 5 Jahren bezahlt werden. Erläutern Sie, warum die spätere Zahlung für die Käuferin umso günstiger wird, je höher der Zinssatz ist.\n",
+     "loesung": "Die Käuferin kann das Geld bis zur Zahlung anlegen. Je höher der Zinssatz ist, desto mehr Zinsen bekommt sie. (1 P)\n\nSie muss heute also weniger Geld für die spätere Zahlung zurücklegen, der Barwert sinkt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__06"
+     ],
+     "punkte": 2,
+     "text": "Für die Heizung sind entweder 60 000 € sofort zu zahlen oder drei Raten von je 20 000 €, jeweils am Ende der nächsten drei Jahre. Entscheiden Sie ohne Rechnung, was bei einem positiven Zinssatz für die Käuferin günstiger ist.\n",
+     "loesung": "Die Raten ergeben zusammen ebenfalls 60 000 €, sind aber erst später fällig. (1 P)\n\nDer Barwert jeder Rate ist kleiner als 20 000 €, zusammen also kleiner als 60 000 €. Die Ratenzahlung ist günstiger. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Ein Betrag wird 2 Jahre lang zu 10 % und danach ein Jahr lang zu 5 % verzinst. Das Guthaben beträgt am Ende 127 050 €. Berechnen Sie, welcher Betrag angelegt wurde.\n",
+     "loesung": "Guthaben nach 2 Jahren: $\\frac{127\\,050}{1{,}05}=121\\,000$ € (1 P)\n\nAngelegter Betrag: $\\frac{121\\,000}{1{,}21}=100\\,000$ € (1 P)\n"
     }
    ]
   },
@@ -3541,6 +3787,82 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Begründen Sie ohne Rechnung, dass es keine quadratische Funktion gibt, deren Graph den Tiefpunkt $(2\\mid3)$ hat und durch den Punkt $(0\\mid1)$ verläuft.\n",
      "loesung": "Der Tiefpunkt einer Parabel ist ihr tiefster Punkt, alle Funktionswerte wären also mindestens $3$. (1 P)\n\nDer Punkt $(0\\mid1)$ liegt tiefer. Beide Bedingungen widersprechen sich. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fa4-regelmaessige-zahlungen",
+   "kurz": "Regelmäßige Zahlungen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Die folgenden Teilaufgaben gehören zu verschiedenen Konten mit jährlicher Verzinsung.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Drei Jahre lang werden jeweils am Jahresende 10 000 € eingezahlt. Der Zinssatz beträgt 10 %. Berechnen Sie das Guthaben am Ende des dritten Jahres.\n",
+     "loesung": "$10\\,000\\cdot1{,}1^2+10\\,000\\cdot1{,}1+10\\,000$ (1 P)\n\n$12\\,100+11\\,000+10\\,000=33\\,100$ € (1 P)\n\nAuch richtig: Rentenendwertformel, $\\frac{10\\,000\\cdot(1{,}331-1)}{0{,}1}=33\\,100$ €\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__05"
+     ],
+     "punkte": 2,
+     "text": "Auf einem Konto liegen 60 000 €. Der Zinssatz beträgt 5 %. Jeweils am Jahresende werden 3 000 € entnommen. Bestimmen Sie das Guthaben nach 20 Jahren.\n",
+     "loesung": "Die Zinsen eines Jahres betragen $0{,}05\\cdot60\\,000=3\\,000$ €. Genau dieser Betrag wird entnommen. (1 P)\n\nDas Guthaben bleibt gleich, auch nach 20 Jahren sind es 60 000 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__05"
+     ],
+     "punkte": 2,
+     "text": "Das Guthaben auf einem Konto wird so berechnet:\n\n$$65\\,000\\cdot1{,}02^9-\\frac{4\\,000\\cdot(1{,}02^9-1)}{0{,}02}$$\n\nBeschreiben Sie, was mit dem Geld auf diesem Konto geschieht.\n",
+     "loesung": "65 000 € werden 9 Jahre lang zu 2 % angelegt. (1 P)\n\nJeweils am Jahresende werden 4 000 € entnommen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fa5-laufendes-darlehen",
+   "kurz": "Laufendes Darlehen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH hat für den Bau eines neuen Werks ein Annuitätendarlehen aufgenommen. Der Zinssatz beträgt 4 % und die jährliche Annuität 52 000 €. Nach 4 Jahren beträgt die Restschuld 300 000 €.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Zinsen und die Tilgung im 5. Jahr sowie die Restschuld am Ende dieses Jahres.\n",
+     "loesung": "Zinsen: $0{,}04\\cdot300\\,000=12\\,000$ € (1 P)\n\nTilgung: $52\\,000-12\\,000=40\\,000$ € (1 P)\n\nRestschuld: $300\\,000-40\\,000=260\\,000$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 2,
+     "text": "Angenommen, im 5. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Danach wird weiter dieselbe Annuität gezahlt. Begründen Sie, dass das Darlehen dadurch genau ein Jahr später getilgt ist.\n",
+     "loesung": "Im 5. Jahr werden nur die Zinsen gezahlt. Die Restschuld beträgt danach immer noch 300 000 €. (1 P)\n\nAb dem 6. Jahr läuft die Rückzahlung genauso ab wie sonst ab dem 5. Jahr, alles verschiebt sich um ein Jahr. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__06"
+     ],
+     "punkte": 2,
+     "text": "Angenommen, der Zinssatz steigt nach 4 Jahren auf 5 %. Begründen Sie, dass die Annuität erhöht werden muss, wenn die Gesamtlaufzeit gleich bleiben soll.\n",
+     "loesung": "Die Zinsen im 5. Jahr steigen von 12 000 € auf $0{,}05\\cdot300\\,000=15\\,000$ €. (1 P)\n\nBei gleicher Annuität bliebe weniger für die Tilgung, das Darlehen wäre am Ende der Laufzeit noch nicht getilgt. (1 P)\n\nAuch richtig: Begründung ohne Zahlen\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Ein zweites Darlehen über 500 000 € wird in 10 Jahren mit einer jährlichen Annuität von 60 000 € vollständig getilgt. Berechnen Sie, wie viel Zinsen dafür insgesamt gezahlt werden.\n",
+     "loesung": "Gezahlt werden insgesamt $10\\cdot60\\,000=600\\,000$ €. (1 P)\n\nZinsen: $600\\,000-500\\,000=100\\,000$ € (1 P)\n"
     }
    ]
   },
@@ -5153,6 +5475,175 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-fb1-ruecklage",
+   "kurz": "Rücklage",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks und legt dafür Geld an. Die Zinsen bleiben jeweils auf dem Konto.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Vor 6 Jahren hat das Unternehmen 340 000 € angelegt. Heute beträgt das Guthaben 411 900 €. Berechnen Sie den Zinssatz.\n",
+     "loesung": "$340\\,000\\cdot q^6=411\\,900$ (1 P)\n\n$q=\\sqrt[6]{\\frac{411\\,900}{340\\,000}}\\approx1{,}0325$, der Zinssatz beträgt etwa 3,25 %. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__02"
+     ],
+     "punkte": 3,
+     "text": "450 000 € werden zu 2,8 % angelegt. Bestimmen Sie, nach wie vielen vollen Jahren das Guthaben erstmals höher als 600 000 € ist.\n",
+     "loesung": "$450\\,000\\cdot1{,}028^n=600\\,000$ (1 P)\n\n$n=\\log_{1{,}028}\\left(\\frac{600\\,000}{450\\,000}\\right)\\approx10{,}42$ (1 P)\n\nDas Guthaben ist erstmals nach 11 Jahren höher als 600 000 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Die Bank bietet eine Anlage über 9 Jahre an: In den ersten 4 Jahren beträgt der Zinssatz 2,2 %, danach 3,6 %. Am Ende sollen 800 000 € zur Verfügung stehen. Berechnen Sie, welcher Betrag dafür heute angelegt werden muss.\n",
+     "loesung": "Guthaben nach 4 Jahren: $\\frac{800\\,000}{1{,}036^5}\\approx670\\,333{,}94$ € (1 P)\n\nHeutiger Betrag: $\\frac{670\\,333{,}94}{1{,}022^4}\\approx614\\,451{,}53$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 3,
+     "text": "Für das Grundstück bietet der Verkäufer zwei Zahlungsweisen an.\n\n- Angebot A: 530 000 € sofort\n- Angebot B: 180 000 € sofort und 390 000 € in 2 Jahren\n\nEntscheiden Sie, welches Angebot für die Waldkante GmbH bei einem Zinssatz von 3,7 % günstiger ist.\n",
+     "loesung": "Barwert der späteren Zahlung: $\\frac{390\\,000}{1{,}037^2}\\approx362\\,666{,}21$ € (1 P)\n\nBarwert von Angebot B: $180\\,000+362\\,666{,}21=542\\,666{,}21$ € (1 P)\n\nDas ist mehr als 530 000 €. Für die Waldkante GmbH als Käuferin ist Angebot A günstiger. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Für ein zusätzliches Grundstück sind entweder 96 000 € sofort oder 100 000 € in 2 Jahren zu zahlen. Bestimmen Sie, bei welchem Zinssatz beide Zahlungen gleichwertig sind.\n",
+     "loesung": "$96\\,000\\cdot q^2=100\\,000$ (1 P)\n\n$q=\\sqrt{\\frac{100\\,000}{96\\,000}}\\approx1{,}0206$, der Zinssatz beträgt etwa 2,06 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb13-auszug-tilgungsplan",
+   "kurz": "Auszug aus dem Tilgungsplan",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH hat für den Bau eines neuen Werks Annuitätendarlehen aufgenommen. In Tilgungsplänen sind alle Beträge in € angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__05"
+     ],
+     "punkte": 5,
+     "text": "Von einem Tilgungsplan ist nur ein Auszug bekannt. Der Zinssatz beträgt 4,5 %.\n\n$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n4 & & 11\\,250{,}00 & 38\\,750{,}00 & & \\\\\n5 & & & & &\n\\end{array}\n$$\n\nBerechnen Sie die fehlenden Werte.\n",
+     "loesung": "Jahr 4, Restschuld am Jahresanfang: $\\frac{11\\,250}{0{,}045}=250\\,000$ (1 P)\n\nJahr 4, Annuität und Restschuld am Jahresende: $11\\,250+38\\,750=50\\,000$ und $250\\,000-38\\,750=211\\,250$ (1 P)\n\nJahr 5, Zinsen: $0{,}045\\cdot211\\,250=9\\,506{,}25$ (1 P)\n\nJahr 5, Tilgung bei gleicher Annuität: $50\\,000-9\\,506{,}25=40\\,493{,}75$ (1 P)\n\nJahr 5, Restschuld am Jahresende: $211\\,250-40\\,493{,}75=170\\,756{,}25$ (1 P)\n\n$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n4 & 250\\,000{,}00 & 11\\,250{,}00 & 38\\,750{,}00 & 50\\,000{,}00 & 211\\,250{,}00 \\\\\n5 & 211\\,250{,}00 & 9\\,506{,}25 & 40\\,493{,}75 & 50\\,000{,}00 & 170\\,756{,}25\n\\end{array}\n$$\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__05"
+     ],
+     "punkte": 2,
+     "text": "Bei einem Darlehen beträgt der Zinssatz 4,5 % und die Annuität 30 000 €. Am Ende des 6. Jahres beträgt die Restschuld 179 000 €. Berechnen Sie die Restschuld am Anfang des 6. Jahres.\n",
+     "loesung": "$RK_5\\cdot1{,}045-30\\,000=179\\,000$ (1 P)\n\n$RK_5=\\frac{209\\,000}{1{,}045}=200\\,000$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__01",
+      "finanzmathematik__tilgungsrechnung__03"
+     ],
+     "punkte": 4,
+     "text": "Ein Darlehen über 94 000 € wird bei einem Zinssatz von 5 % in 3 Jahren getilgt. Die Annuität beträgt 34 517,61 €. Stellen Sie den vollständigen Tilgungsplan auf. Passen Sie die letzte Annuität so an, dass die Restschuld am Ende 0 € beträgt.\n",
+     "loesung": "$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n1 & 94\\,000{,}00 & 4\\,700{,}00 & 29\\,817{,}61 & 34\\,517{,}61 & 64\\,182{,}39 \\\\\n2 & 64\\,182{,}39 & 3\\,209{,}12 & 31\\,308{,}49 & 34\\,517{,}61 & 32\\,873{,}90 \\\\\n3 & 32\\,873{,}90 & 1\\,643{,}70 & 32\\,873{,}90 & 34\\,517{,}60 & 0{,}00\n\\end{array}\n$$\n\nWerte des 1. Jahres (1 P)\n\nWerte des 2. Jahres (1 P)\n\nZinsen des 3. Jahres, Tilgung gleich der Restschuld (1 P)\n\nAngepasste letzte Annuität (1 P)\n\nAuch richtig: Abweichungen von wenigen Cent durch anderes Runden\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb4-zinseszinsformel",
+   "kurz": "Zinseszinsformel",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Ein Kapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie das Endkapital für $K_0=36\\,000$ €, $p=3{,}4$ und $n=9$.\n",
+     "loesung": "$K_9=36\\,000\\cdot1{,}034^9$ (1 P)\n\n$K_9\\approx48\\,639{,}30$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie das Startkapital für $K_7=52\\,000$ € und $p=2{,}6$.\n",
+     "loesung": "$K_0=\\frac{52\\,000}{1{,}026^7}$ (1 P)\n\n$K_0\\approx43\\,448{,}20$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie den Zinssatz, bei dem aus 18 000 € in 12 Jahren 25 000 € werden.\n",
+     "loesung": "$18\\,000\\cdot q^{12}=25\\,000$ (1 P)\n\n$q=\\sqrt[12]{\\frac{25\\,000}{18\\,000}}\\approx1{,}0278$, der Zinssatz beträgt etwa 2,78 %. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__01"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, wie lange es bei einem Zinssatz von 4,5 % dauert, bis sich ein Kapital verdreifacht. Runden Sie auf ganze Jahre. Begründen Sie, dass diese Zeit nicht vom Startkapital abhängt.\n",
+     "loesung": "$K_0\\cdot1{,}045^n=3\\cdot K_0$ (1 P)\n\nBeim Teilen durch $K_0$ fällt das Startkapital weg: $1{,}045^n=3$ (1 P)\n\n$n=\\log_{1{,}045}(3)\\approx24{,}96$, also etwa 25 Jahre (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb6-baukosten",
+   "kurz": "Baukosten",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Heute würde der Bau 2 400 000 € kosten. Das Unternehmen rechnet damit, dass die Baukosten jedes Jahr um 3,5 % steigen. Berechnen Sie die Kosten in 5 Jahren.\n",
+     "loesung": "$2\\,400\\,000\\cdot1{,}035^5$ (1 P)\n\nDie Baukosten betragen dann etwa $2\\,850\\,447{,}13$ €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Das Unternehmen möchte 150 000 € für 8 Jahre anlegen. Die Zinsen bleiben auf dem Konto. Zwei Banken machen ein Angebot.\n\n- Bank A: 2 Jahre lang 1,9 %, danach 6 Jahre lang 3,7 %\n- Bank B: 8 Jahre lang 3,2 %\n\nEntscheiden Sie, welches Angebot besser ist.\n",
+     "loesung": "Bank A: $150\\,000\\cdot1{,}019^2\\cdot1{,}037^6\\approx193\\,692{,}21$ € (1 P)\n\nBank B: $150\\,000\\cdot1{,}032^8\\approx192\\,987{,}35$ € (1 P)\n\nDas Angebot von Bank A ist besser. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Ein Konto wurde 4 Jahre lang mit 1,8 % verzinst. Das Guthaben beträgt jetzt 215 000 €. In den nächsten 6 Jahren gilt ein Zinssatz von 3,9 %. Berechnen Sie, welcher Betrag vor 4 Jahren angelegt wurde und wie hoch das Guthaben in 6 Jahren ist.\n",
+     "loesung": "Vor 4 Jahren: $\\frac{215\\,000}{1{,}018^4}\\approx200\\,192{,}29$ € (1 P)\n\nIn 6 Jahren: $215\\,000\\cdot1{,}039^6\\approx270\\,477{,}87$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Für die alten Maschinen bietet ein Interessent 40 000 € sofort oder 44 500 € in 4 Jahren. Entscheiden Sie, welche Zahlung für die Waldkante GmbH bei einem Zinssatz von 3 % günstiger ist.\n",
+     "loesung": "40 000 € wachsen in 4 Jahren auf $40\\,000\\cdot1{,}03^4\\approx45\\,020{,}35$ € an. (1 P)\n\nDas ist mehr als 44 500 €. Für die Waldkante GmbH als Verkäuferin ist die sofortige Zahlung günstiger. (1 P)\n\nAuch richtig: Vergleich der Barwerte, $\\frac{44\\,500}{1{,}03^4}\\approx39\\,537{,}67$ €\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-lb2-gesamtabsatz",
    "kurz": "Faltschüssel",
    "teil": "B",
@@ -5782,6 +6273,258 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "$D$ ist das Ereignis, dass das Produkt der Augenzahlen ungerade ist. Begründen Sie, dass $A\\cap D=\\emptyset$ gilt.\n",
      "loesung": "Die Summe 5 ist ungerade, also ist eine der Zahlen gerade und die andere ungerade. (1 P)\n\nDann ist das Produkt gerade. $A$ und $D$ können nicht zugleich eintreten. (1 P)\n\nAuch richtig: Die Produkte der vier Ergebnisse aus $A$ sind 4, 6, 6 und 4, also alle gerade.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb11-annuitaetenformel",
+   "kurz": "Annuitätenformel",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Die folgenden Teilaufgaben gehören zu verschiedenen Annuitätendarlehen mit jährlicher Zahlung.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Ein Darlehen über 64 000 € wird bei einem Zinssatz von 3,6 % in 9 Jahren getilgt. Berechnen Sie die Annuität.\n",
+     "loesung": "$A=\\frac{64\\,000\\cdot1{,}036^9\\cdot0{,}036}{1{,}036^9-1}$ (1 P)\n\n$A\\approx8\\,451{,}37$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Ein Darlehen mit einem Zinssatz von 4,2 % wird in 14 Jahren mit einer Annuität von 12 500 € getilgt. Berechnen Sie die Darlehenssumme.\n",
+     "loesung": "$12\\,500=\\frac{K_0\\cdot1{,}042^{14}\\cdot0{,}042}{1{,}042^{14}-1}$ (1 P)\n\n$K_0=\\frac{12\\,500\\cdot(1{,}042^{14}-1)}{1{,}042^{14}\\cdot0{,}042}\\approx130\\,312{,}61$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__02"
+     ],
+     "punkte": 3,
+     "text": "Ein Darlehen über 85 000 € mit einem Zinssatz von 3,8 % wird mit einer Annuität von 9 000 € getilgt. Berechnen Sie die Laufzeit. Runden Sie auf ganze Jahre.\n",
+     "loesung": "Tilgung im 1. Jahr: $T_1=9\\,000-0{,}038\\cdot85\\,000=5\\,770$ € (1 P)\n\nDie Tilgung wächst jedes Jahr um den Faktor $q$, also gilt $A=T_1\\cdot q^n$: $9\\,000=5\\,770\\cdot1{,}038^n$ (1 P)\n\n$n=\\log_{1{,}038}\\left(\\frac{9\\,000}{5\\,770}\\right)\\approx11{,}92$, also etwa 12 Jahre (1 P)\n\nAuch richtig: Annuitätenformel nach $n$ auflösen\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__02"
+     ],
+     "punkte": 3,
+     "text": "Bei einem Darlehen mit einem Zinssatz von 4 % und einer Laufzeit von 10 Jahren beträgt die Tilgung im 1. Jahr 5 000 €. Bestimmen Sie die Annuität und die Darlehenssumme.\n",
+     "loesung": "$A=T_1\\cdot q^n=5\\,000\\cdot1{,}04^{10}\\approx7\\,401{,}22$ € (1 P)\n\nZinsen im 1. Jahr: $7\\,401{,}22-5\\,000=2\\,401{,}22$ € (1 P)\n\nDas sind 4 % der Darlehenssumme: $K_0=\\frac{2\\,401{,}22}{0{,}04}=60\\,030{,}50$ € (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb12-maschinendarlehen",
+   "kurz": "Maschinendarlehen",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH nimmt für die Maschinen in ihrem neuen Werk ein Annuitätendarlehen über 650 000 € auf. Der Zinssatz beträgt 3,5 %, die Laufzeit 10 Jahre und die jährliche Annuität 78 156,89 €.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__03"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Zinsen und die Tilgung im 7. Jahr.\n",
+     "loesung": "Restschuld nach 6 Jahren: $RK_6=650\\,000\\cdot1{,}035^6-\\frac{78\\,156{,}89\\cdot(1{,}035^6-1)}{0{,}035}$ (1 P)\n\n$RK_6\\approx287\\,076{,}44$ € (1 P)\n\nZinsen: $0{,}035\\cdot287\\,076{,}44\\approx10\\,047{,}68$ € (1 P)\n\nTilgung: $78\\,156{,}89-10\\,047{,}68=68\\,109{,}21$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Angenommen, das Unternehmen zahlt in den ersten 9 Jahren jeweils nur 78 000 €. Im 10. Jahr wird der gesamte Rest gezahlt. Berechnen Sie die letzte Zahlung.\n",
+     "loesung": "Restschuld nach 9 Jahren: $RK_9=650\\,000\\cdot1{,}035^9-\\frac{78\\,000\\cdot(1{,}035^9-1)}{0{,}035}$ (1 P)\n\n$RK_9\\approx77\\,140{,}61$ € (1 P)\n\nIm letzten Jahr werden die Restschuld und die Zinsen darauf gezahlt: $77\\,140{,}61\\cdot1{,}035\\approx79\\,840{,}53$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, wie viel Zinsen das Unternehmen bei einer Annuität von 78 156,89 € während der gesamten Laufzeit zahlt.\n",
+     "loesung": "Summe der Zahlungen: $10\\cdot78\\,156{,}89=781\\,568{,}90$ € (1 P)\n\nZinsen: $781\\,568{,}90-650\\,000=131\\,568{,}90$ € (1 P)\n\nAbweichungen von wenigen Cent entstehen, weil die Annuität gerundet ist.\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__04"
+     ],
+     "punkte": 3,
+     "text": "Angenommen, das Unternehmen zahlt jedes Jahr 100 000 €. Bestimmen Sie, in welchem Jahr das Darlehen dann vollständig getilgt ist.\n",
+     "loesung": "Tilgung im 1. Jahr: $100\\,000-0{,}035\\cdot650\\,000=77\\,250$ € (1 P)\n\n$A=T_1\\cdot q^n$ ergibt $100\\,000=77\\,250\\cdot1{,}035^n$, also $n=\\log_{1{,}035}\\left(\\frac{100\\,000}{77\\,250}\\right)\\approx7{,}50$ (1 P)\n\nDas Darlehen ist im 8. Jahr vollständig getilgt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb2-sparplan",
+   "kurz": "Sparplan",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks. Bei allen Zahlungen wird mit einem Zinssatz von 3 % pro Jahr gerechnet.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Für die Maschinen zahlt das Unternehmen 8 Jahre lang jeweils am Jahresende 60 000 € auf ein Konto ein. Berechnen Sie das Guthaben am Ende des 8. Jahres.\n",
+     "loesung": "Nachschüssiger Rentenendwert: $R_8=\\frac{60\\,000\\cdot(1{,}03^8-1)}{0{,}03}$ (1 P)\n\n$R_8\\approx533\\,540{,}16$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__05"
+     ],
+     "punkte": 3,
+     "text": "Für das Gebäude sind bereits 150 000 € vorhanden. In 6 Jahren sollen es 600 000 € sein. Dafür wird zusätzlich jeweils am Jahresanfang ein fester Betrag eingezahlt. Berechnen Sie diesen Betrag.\n",
+     "loesung": "Vorhandenes Geld nach 6 Jahren: $150\\,000\\cdot1{,}03^6\\approx179\\,107{,}84$ € (1 P)\n\nDie Einzahlungen müssen den Rest ergeben: $\\frac{r\\cdot1{,}03\\cdot(1{,}03^6-1)}{0{,}03}=600\\,000-179\\,107{,}84=420\\,892{,}16$ (1 P)\n\n$r\\approx\\frac{420\\,892{,}16}{6{,}662462}\\approx63\\,173{,}67$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__05"
+     ],
+     "punkte": 3,
+     "text": "Während der Bauzeit wird eine Halle gemietet. Dafür werden 400 000 € angelegt und jeweils am Jahresanfang 75 000 € Miete entnommen. Bestimmen Sie, wie viele Jahresmieten vollständig bezahlt werden können.\n",
+     "loesung": "$400\\,000\\cdot1{,}03^n=\\frac{75\\,000\\cdot1{,}03\\cdot(1{,}03^n-1)}{0{,}03}=2\\,575\\,000\\cdot(1{,}03^n-1)$ (1 P)\n\n$2\\,175\\,000\\cdot1{,}03^n=2\\,575\\,000$, also $n=\\log_{1{,}03}\\left(\\frac{2\\,575\\,000}{2\\,175\\,000}\\right)\\approx5{,}71$ (1 P)\n\nEs können 5 Jahresmieten vollständig bezahlt werden. (1 P)\n\nAuch richtig: das Guthaben Jahr für Jahr berechnen\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__06"
+     ],
+     "punkte": 3,
+     "text": "Das alte Werk soll verkauft werden. Es gibt zwei Angebote.\n\n- Angebot A: 465 000 € sofort\n- Angebot B: 6 Jahreszahlungen von je 95 000 €, die erste Zahlung am Ende des 3. Jahres\n\nEntscheiden Sie, welches Angebot für die Waldkante GmbH günstiger ist.\n",
+     "loesung": "Wert der Zahlungen nach 2 Jahren: $\\frac{95\\,000\\cdot(1{,}03^6-1)}{1{,}03^6\\cdot0{,}03}\\approx514\\,633{,}19$ € (1 P)\n\nBarwert heute: $\\frac{514\\,633{,}19}{1{,}03^2}\\approx485\\,091{,}14$ € (1 P)\n\nDas ist mehr als 465 000 €. Für die Waldkante GmbH als Verkäuferin ist Angebot B günstiger. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb5-festgeld",
+   "kurz": "Festgeld",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks und legt dafür Geld an. Die Zinsen bleiben jeweils auf dem Konto.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Für die Außenanlagen werden in 8 Jahren 500 000 € benötigt. Berechnen Sie, welcher Betrag dafür heute zu 2,9 % angelegt werden muss.\n",
+     "loesung": "$K_0=\\frac{500\\,000}{1{,}029^8}$ (1 P)\n\n$K_0\\approx397\\,783{,}72$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Vor 10 Jahren wurden 280 000 € angelegt, in den ersten 5 Jahren zu 2,4 %. Danach galt ein anderer Zinssatz. Heute beträgt das Guthaben 362 000 €. Berechnen Sie den Zinssatz der letzten 5 Jahre.\n",
+     "loesung": "Guthaben nach 5 Jahren: $280\\,000\\cdot1{,}024^5\\approx315\\,251{,}97$ € (1 P)\n\n$315\\,251{,}97\\cdot q^5=362\\,000$ (1 P)\n\n$q=\\sqrt[5]{\\frac{362\\,000}{315\\,251{,}97}}\\approx1{,}0280$, der Zinssatz beträgt etwa 2,80 %. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "320 000 € werden 3 Jahre lang zu 1,9 % verzinst, danach zu 3,1 %. Bestimmen Sie, nach wie vielen vollen Jahren insgesamt erstmals mindestens 400 000 € auf dem Konto sind.\n",
+     "loesung": "Guthaben nach 3 Jahren: $320\\,000\\cdot1{,}019^3\\approx338\\,588{,}75$ € (1 P)\n\n$338\\,588{,}75\\cdot1{,}031^n=400\\,000$, also $n=\\log_{1{,}031}\\left(\\frac{400\\,000}{338\\,588{,}75}\\right)\\approx5{,}46$ (1 P)\n\nEs dauert $3+6=9$ Jahre. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__04"
+     ],
+     "punkte": 3,
+     "text": "Für eine Maschine bietet der Hersteller drei Zahlungsweisen an.\n\n- Angebot A: 245 000 € sofort\n- Angebot B: 130 000 € sofort und 125 000 € in 2 Jahren\n- Angebot C: 270 000 € in 3 Jahren\n\nEntscheiden Sie, welches Angebot für die Waldkante GmbH bei einem Zinssatz von 3,5 % am günstigsten ist.\n",
+     "loesung": "Barwert von Angebot B: $130\\,000+\\frac{125\\,000}{1{,}035^2}\\approx246\\,688{,}84$ € (1 P)\n\nBarwert von Angebot C: $\\frac{270\\,000}{1{,}035^3}\\approx243\\,524{,}53$ € (1 P)\n\nFür die Waldkante GmbH als Käuferin ist der niedrigste Barwert am günstigsten, also Angebot C. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb7-rentenformeln",
+   "kurz": "End- und Barwert",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Die folgenden Teilaufgaben gehören zu verschiedenen Renten mit jährlichen Zahlungen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Bei einer vorschüssigen Rente werden 14 Raten von je 2 400 € gezahlt. Der Zinssatz beträgt 2,2 %. Berechnen Sie den Rentenendwert.\n",
+     "loesung": "$\\overline{R}_{14}=\\frac{2\\,400\\cdot1{,}022\\cdot(1{,}022^{14}-1)}{0{,}022}$ (1 P)\n\n$\\overline{R}_{14}\\approx39\\,709{,}16$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__01"
+     ],
+     "punkte": 3,
+     "text": "Bei einer nachschüssigen Rente mit einer Rate von 6 500 € und einem Zinssatz von 3,4 % beträgt der Rentenendwert 94 400 €. Berechnen Sie die Laufzeit. Runden Sie auf ganze Jahre.\n",
+     "loesung": "$94\\,400=\\frac{6\\,500\\cdot(1{,}034^n-1)}{0{,}034}$ (1 P)\n\n$1{,}034^n=\\frac{94\\,400\\cdot0{,}034}{6\\,500}+1\\approx1{,}493785$ (1 P)\n\n$n=\\log_{1{,}034}(1{,}493785)\\approx12{,}00$, also etwa 12 Jahre (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Der Barwert einer nachschüssigen Rente mit 12 Raten beträgt 70 000 €. Der Zinssatz beträgt 2,7 %. Berechnen Sie die Rate.\n",
+     "loesung": "$70\\,000=\\frac{r\\cdot(1{,}027^{12}-1)}{1{,}027^{12}\\cdot0{,}027}$ (1 P)\n\n$r\\approx\\frac{70\\,000}{10{,}134644}\\approx6\\,907{,}00$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__02"
+     ],
+     "punkte": 3,
+     "text": "Bei einer vorschüssigen Rente mit einer Rate von 4 200 € und einem Zinssatz von 3 % beträgt der Barwert 40 000 €. Berechnen Sie die Laufzeit. Runden Sie auf ganze Jahre.\n",
+     "loesung": "$40\\,000=\\frac{4\\,200\\cdot1{,}03\\cdot(1{,}03^n-1)}{1{,}03^n\\cdot0{,}03}$ (1 P)\n\n$40\\,000\\cdot1{,}03^n=144\\,200\\cdot(1{,}03^n-1)$, also $1{,}03^n=\\frac{144\\,200}{104\\,200}$ (1 P)\n\n$n=\\log_{1{,}03}\\left(\\frac{144\\,200}{104\\,200}\\right)\\approx10{,}99$, also etwa 11 Jahre (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb9-leasing-und-ruecklagen",
+   "kurz": "Leasing und Rücklagen",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks. Bei allen Zahlungen wird mit einem Zinssatz von 2,6 % pro Jahr gerechnet.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Für die Gabelstapler fallen 10 Jahre lang jeweils am Jahresanfang Leasingraten von 18 000 € an. Berechnen Sie, welcher Betrag heute angelegt werden muss, damit alle Raten daraus bezahlt werden können.\n",
+     "loesung": "Vorschüssiger Rentenbarwert: $\\overline{R}_0=\\frac{18\\,000\\cdot1{,}026\\cdot(1{,}026^{10}-1)}{1{,}026^{10}\\cdot0{,}026}$ (1 P)\n\n$\\overline{R}_0\\approx160\\,801{,}10$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Für die Einrichtung der Büros sollen in 7 Jahren 250 000 € bereitstehen. Dafür wird jeweils am Jahresende derselbe Betrag eingezahlt. Berechnen Sie diesen Betrag.\n",
+     "loesung": "$250\\,000=\\frac{r\\cdot(1{,}026^7-1)}{0{,}026}$ (1 P)\n\n$r\\approx\\frac{250\\,000}{7{,}570285}\\approx33\\,023{,}86$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Für eine spätere Erweiterung werden jeweils am Jahresende 35 000 € eingezahlt. Bestimmen Sie, nach wie vielen Jahren das Guthaben erstmals höher als 300 000 € ist.\n",
+     "loesung": "$300\\,000=\\frac{35\\,000\\cdot(1{,}026^n-1)}{0{,}026}$ (1 P)\n\n$1{,}026^n\\approx1{,}222857$, also $n=\\log_{1{,}026}(1{,}222857)\\approx7{,}84$ (1 P)\n\nDas Guthaben ist erstmals nach 8 Jahren höher als 300 000 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__06"
+     ],
+     "punkte": 3,
+     "text": "Für eine Produktionsanlage gibt es drei Zahlungsweisen.\n\n- Angebot A: 4 Jahreszahlungen von je 62 000 €, die erste Zahlung sofort\n- Angebot B: 236 000 € sofort\n- Angebot C: 100 000 € sofort und 140 000 € in 2 Jahren\n\nEntscheiden Sie, welches Angebot für die Waldkante GmbH am günstigsten ist.\n",
+     "loesung": "Barwert von Angebot A: $\\frac{62\\,000\\cdot1{,}026\\cdot(1{,}026^4-1)}{1{,}026^4\\cdot0{,}026}\\approx238\\,731{,}35$ € (1 P)\n\nBarwert von Angebot C: $100\\,000+\\frac{140\\,000}{1{,}026^2}\\approx232\\,994{,}39$ € (1 P)\n\nFür die Waldkante GmbH als Käuferin ist der niedrigste Barwert am günstigsten, also Angebot C. (1 P)\n"
     }
    ]
   },
@@ -7017,6 +7760,229 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "In zehn Jahren sollen 40 % der Häuser eine Solaranlage und 35 % eine Wärmepumpe haben. Bestimmen Sie, wie groß der Anteil der Häuser ohne beides dann mindestens und höchstens ist.\n",
      "loesung": "Hat kein Haus beides, haben $40\\,\\%+35\\,\\%=75\\,\\%$ mindestens eine Anlage. (1 P)\n\nHaben alle Häuser mit Wärmepumpe auch eine Solaranlage, haben 40 % mindestens eine Anlage. (1 P)\n\nDer Anteil ohne beides ist mindestens $100\\,\\%-75\\,\\%=25\\,\\%$ und höchstens $100\\,\\%-40\\,\\%=60\\,\\%$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb10-wartung",
+   "kurz": "Wartung",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH baut ein neues Werk. Für die Wartung der Gebäude und Maschinen wird Geld zu 3 % pro Jahr angelegt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__05"
+     ],
+     "punkte": 2,
+     "text": "Zu Beginn werden 140 000 € angelegt. Jeweils am Jahresende werden 11 500 € für die Wartung der Maschinen entnommen. Berechnen Sie, wie viel Geld nach 9 Jahren noch vorhanden ist.\n",
+     "loesung": "$E_9=140\\,000\\cdot1{,}03^9-\\frac{11\\,500\\cdot(1{,}03^9-1)}{0{,}03}$ (1 P)\n\n$E_9\\approx182\\,668{,}25-116\\,829{,}72=65\\,838{,}53$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__05"
+     ],
+     "punkte": 2,
+     "text": "140 000 € sollen angelegt und durch gleich hohe Entnahmen am Jahresende in genau 12 Jahren aufgebraucht werden. Berechnen Sie, wie viel jedes Jahr entnommen werden kann.\n",
+     "loesung": "$140\\,000=\\frac{r\\cdot(1{,}03^{12}-1)}{1{,}03^{12}\\cdot0{,}03}$ (1 P)\n\n$r\\approx\\frac{140\\,000}{9{,}954004}\\approx14\\,064{,}69$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__05"
+     ],
+     "punkte": 3,
+     "text": "Für die Gebäude sollen 10 Jahre lang jeweils am Jahresanfang 9 000 € entnommen werden. Am Ende des 10. Jahres sollen noch 50 000 € für ein neues Dach übrig sein. Berechnen Sie, welcher Betrag dafür heute angelegt werden muss.\n",
+     "loesung": "$50\\,000=K_0\\cdot1{,}03^{10}-\\frac{9\\,000\\cdot1{,}03\\cdot(1{,}03^{10}-1)}{0{,}03}$ (1 P)\n\n$K_0\\cdot1{,}03^{10}\\approx50\\,000+106\\,270{,}16=156\\,270{,}16$ (1 P)\n\n$K_0\\approx116\\,279{,}68$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__06"
+     ],
+     "punkte": 2,
+     "text": "Eine Wartungsfirma übernimmt alle Arbeiten der nächsten 6 Jahre für 100 000 €, die sofort zu zahlen sind. Stattdessen sind auch 6 gleich hohe Jahreszahlungen möglich, die erste ebenfalls sofort. Berechnen Sie, wie hoch eine Zahlung sein muss, damit beide Möglichkeiten bei einem Zinssatz von 3 % gleichwertig sind.\n",
+     "loesung": "Der Barwert der Zahlungen muss 100 000 € betragen: $100\\,000=\\frac{r\\cdot1{,}03\\cdot(1{,}03^6-1)}{1{,}03^6\\cdot0{,}03}$ (1 P)\n\n$r\\approx\\frac{100\\,000}{5{,}579707}\\approx17\\,922{,}09$ € (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb14-neuer-zinssatz",
+   "kurz": "Neuer Zinssatz",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH nimmt für ihr neues Werk ein Annuitätendarlehen über 900 000 € mit einer Laufzeit von 12 Jahren auf. Der Zinssatz beträgt in den ersten 5 Jahren 3,2 %, danach 4,4 %. Die Annuität beträgt zunächst 91 498,71 €. Damit wäre das Darlehen bei einem gleichbleibenden Zinssatz von 3,2 % nach 12 Jahren getilgt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__06"
+     ],
+     "punkte": 5,
+     "text": "Nach 5 Jahren wird die Annuität an den neuen Zinssatz angepasst. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie, um wie viel Euro die jährliche Zahlung dadurch steigt.\n",
+     "loesung": "Restschuld nach 5 Jahren: $900\\,000\\cdot1{,}032^5-\\frac{91\\,498{,}71\\cdot(1{,}032^5-1)}{0{,}032}$ (1 P)\n\n$RK_5\\approx565\\,790{,}49$ € (1 P)\n\nNeue Annuität für 7 Jahre: $\\frac{565\\,790{,}49\\cdot1{,}044^7\\cdot0{,}044}{1{,}044^7-1}$ (1 P)\n\nDas sind etwa $95\\,664{,}40$ €. (1 P)\n\nDie jährliche Zahlung steigt um etwa $4\\,165{,}69$ €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__06",
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 4,
+     "text": "Das Unternehmen möchte auch nach dem Zinssatzwechsel die ursprüngliche Annuität zahlen und trotzdem nach insgesamt 12 Jahren schuldenfrei sein. Berechnen Sie, welche Sondertilgung dafür am Ende des 5. Jahres nötig ist.\n",
+     "loesung": "Mit der ursprünglichen Annuität lässt sich in 7 Jahren bei 4,4 % diese Restschuld tilgen: $\\frac{91\\,498{,}71\\cdot(1{,}044^7-1)}{1{,}044^7\\cdot0{,}044}$ (1 P)\n\nDas sind etwa $541\\,153{,}21$ €. (1 P)\n\nRestschuld nach 5 Jahren ohne Sondertilgung: $900\\,000\\cdot1{,}032^5-\\frac{91\\,498{,}71\\cdot(1{,}032^5-1)}{0{,}032}\\approx565\\,790{,}49$ € (1 P)\n\nSondertilgung: $565\\,790{,}49-541\\,153{,}21=24\\,637{,}28$ € (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb15-pause-und-sondertilgung",
+   "kurz": "Pause und Sondertilgung",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH nimmt für die Lagertechnik in ihrem neuen Werk ein Annuitätendarlehen über 480 000 € auf. Der Zinssatz beträgt 4,2 %, die Laufzeit 12 Jahre und die jährliche Annuität 51 740,31 €.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 5,
+     "text": "Angenommen, im 7. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Die Gesamtlaufzeit von 12 Jahren soll gleich bleiben. Berechnen Sie die Zahlung im 7. Jahr und die Annuität für die Jahre danach.\n",
+     "loesung": "Restschuld nach 6 Jahren: $480\\,000\\cdot1{,}042^6-\\frac{51\\,740{,}31\\cdot(1{,}042^6-1)}{0{,}042}$ (1 P)\n\n$RK_6\\approx269\\,472{,}70$ € (1 P)\n\nZahlung im 7. Jahr: $0{,}042\\cdot269\\,472{,}70\\approx11\\,317{,}85$ € (1 P)\n\nDie Restschuld bleibt im 7. Jahr gleich, danach sind es noch 5 Jahre: $A=\\frac{269\\,472{,}70\\cdot1{,}042^5\\cdot0{,}042}{1{,}042^5-1}$ (1 P)\n\n$A\\approx60\\,871{,}37$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 4,
+     "text": "Angenommen, das Unternehmen zahlt zusammen mit der 4. Annuität 60 000 € zusätzlich zurück. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie die neue Annuität.\n",
+     "loesung": "Restschuld nach 4 Jahren: $480\\,000\\cdot1{,}042^4-\\frac{51\\,740{,}31\\cdot(1{,}042^4-1)}{0{,}042}$ (1 P)\n\n$RK_4\\approx345\\,495{,}35$ € (1 P)\n\nNach der Sondertilgung sind es $285\\,495{,}35$ € für 8 Jahre: $A=\\frac{285\\,495{,}35\\cdot1{,}042^8\\cdot0{,}042}{1{,}042^8-1}$ (1 P)\n\n$A\\approx42\\,754{,}90$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 2,
+     "text": "Eine Sondertilgung ist entweder am Ende des 2. oder am Ende des 8. Jahres möglich, der Betrag ist in beiden Fällen gleich. Danach wird weiter dieselbe Annuität gezahlt. Entscheiden Sie, bei welchem Zeitpunkt insgesamt weniger Zinsen gezahlt werden, und begründen Sie Ihre Entscheidung.\n",
+     "loesung": "Nach der Sondertilgung ist die Restschuld kleiner, deshalb fallen in allen folgenden Jahren weniger Zinsen an. (1 P)\n\nAm Ende des 2. Jahres wirkt sich das über mehr Jahre aus, insgesamt werden dann weniger Zinsen gezahlt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb16-gesamtfinanzierung",
+   "kurz": "Gesamtfinanzierung",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH plant den Bau eines neuen Werks. Guthaben werden mit 3 % pro Jahr verzinst, für Darlehen gilt ein Zinssatz von 4 %.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__05",
+      "finanzmathematik__tilgungsrechnung__04"
+     ],
+     "punkte": 5,
+     "text": "In 5 Jahren soll der Bau 3 000 000 € kosten. Dafür werden heute 800 000 € angelegt und zusätzlich jeweils am Jahresende 150 000 € eingezahlt. Der Rest wird mit einem Annuitätendarlehen über 20 Jahre finanziert. Berechnen Sie die Annuität.\n",
+     "loesung": "Guthaben aus der Anlage: $800\\,000\\cdot1{,}03^5\\approx927\\,419{,}26$ € (1 P)\n\nGuthaben aus den Einzahlungen: $\\frac{150\\,000\\cdot(1{,}03^5-1)}{0{,}03}\\approx796\\,370{,}37$ € (1 P)\n\nDarlehen: $3\\,000\\,000-927\\,419{,}26-796\\,370{,}37=1\\,276\\,210{,}37$ € (1 P)\n\n$A=\\frac{1\\,276\\,210{,}37\\cdot1{,}04^{20}\\cdot0{,}04}{1{,}04^{20}-1}$ (1 P)\n\n$A\\approx93\\,905{,}79$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__zinseszinsrechnung__02",
+      "finanzmathematik__rentenrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Für die Einrichtung könnten heute einmalig 200 000 € angelegt werden. Stattdessen könnte 6 Jahre lang jeweils am Jahresende ein fester Betrag eingezahlt werden. Berechnen Sie, wie hoch dieser Betrag sein muss, damit nach 6 Jahren gleich viel Geld zur Verfügung steht.\n",
+     "loesung": "Endkapital der Anlage: $200\\,000\\cdot1{,}03^6\\approx238\\,810{,}46$ € (1 P)\n\n$\\frac{r\\cdot(1{,}03^6-1)}{0{,}03}=238\\,810{,}46$ (1 P)\n\n$r\\approx36\\,919{,}50$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__04"
+     ],
+     "punkte": 3,
+     "text": "Für die Fahrzeuge ist ein Darlehen über 620 000 € mit einer Laufzeit von 12 Jahren nötig. Eine Bank verlangt dafür jeweils am Jahresende 65 000 €. Untersuchen Sie, ob dieses Angebot günstiger ist als ein Annuitätendarlehen zu 4 % mit derselben Laufzeit.\n",
+     "loesung": "Annuität bei 4 %: $\\frac{620\\,000\\cdot1{,}04^{12}\\cdot0{,}04}{1{,}04^{12}-1}$ (1 P)\n\nDas sind etwa $66\\,062{,}35$ €. (1 P)\n\nDie Raten der Bank sind mit 65 000 € niedriger. Das Angebot ist günstiger. (1 P)\n\nAuch richtig: Barwert der Raten bei 4 % berechnen, er beträgt etwa $610\\,029{,}79$ € und ist kleiner als 620 000 €\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb3-baudarlehen",
+   "kurz": "Baudarlehen",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH nimmt für den Bau eines neuen Werks ein Annuitätendarlehen über 1 350 000 € auf. Der Zinssatz beträgt 3,9 %, die Laufzeit 18 Jahre und die jährliche Annuität 105 776,04 €.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__01"
+     ],
+     "punkte": 3,
+     "text": "Stellen Sie den Tilgungsplan für die ersten beiden Jahre auf.\n",
+     "loesung": "$$\n\\begin{array}{c|c|c|c|c|c}\n\\text{Jahr} & \\text{Restschuld (Jahresanfang)} & \\text{Zinsen} & \\text{Tilgung} & \\text{Annuität} & \\text{Restschuld (Jahresende)} \\\\ \\hline\n1 & 1\\,350\\,000{,}00 & 52\\,650{,}00 & 53\\,126{,}04 & 105\\,776{,}04 & 1\\,296\\,873{,}96 \\\\\n2 & 1\\,296\\,873{,}96 & 50\\,578{,}08 & 55\\,197{,}96 & 105\\,776{,}04 & 1\\,241\\,676{,}00\n\\end{array}\n$$\n\nAufbau des Tilgungsplans mit allen Spalten (1 P)\n\nWerte des 1. Jahres (1 P)\n\nWerte des 2. Jahres (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Restschuld nach 11 Jahren.\n",
+     "loesung": "$RK_{11}=1\\,350\\,000\\cdot1{,}039^{11}-\\frac{105\\,776{,}04\\cdot(1{,}039^{11}-1)}{0{,}039}$ (1 P)\n\n$RK_{11}\\approx637\\,226{,}41$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Angenommen, das Unternehmen kann jährlich höchstens 90 000 € aufbringen. Berechnen Sie, wie hoch das Darlehen bei gleichem Zinssatz und gleicher Laufzeit höchstens sein darf.\n",
+     "loesung": "$90\\,000=\\frac{K_0\\cdot1{,}039^{18}\\cdot0{,}039}{1{,}039^{18}-1}$ (1 P)\n\n$K_0=\\frac{90\\,000\\cdot(1{,}039^{18}-1)}{1{,}039^{18}\\cdot0{,}039}\\approx1\\,148\\,653{,}32$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__tilgungsrechnung__07"
+     ],
+     "punkte": 5,
+     "text": "Zusammen mit der 7. Annuität zahlt das Unternehmen zusätzlich 250 000 € zurück. Die Annuität bleibt danach unverändert. Untersuchen Sie, ob das Darlehen dadurch mindestens drei Jahre früher getilgt ist.\n",
+     "loesung": "Restschuld nach 7 Jahren: $RK_7=1\\,350\\,000\\cdot1{,}039^7-\\frac{105\\,776{,}04\\cdot(1{,}039^7-1)}{0{,}039}$ (1 P)\n\n$RK_7\\approx931\\,666{,}42$ €, nach der Sondertilgung $681\\,666{,}42$ € (1 P)\n\nTilgung im 8. Jahr: $105\\,776{,}04-0{,}039\\cdot681\\,666{,}42\\approx79\\,191{,}05$ € (1 P)\n\n$A=T\\cdot q^n$ ergibt $n=\\log_{1{,}039}\\left(\\frac{105\\,776{,}04}{79\\,191{,}05}\\right)\\approx7{,}57$ (1 P)\n\nStatt 11 dauert es noch 8 Jahre, das letzte mit einer kleineren Zahlung. Das Darlehen ist also drei Jahre früher getilgt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-fb8-aufbau-und-abbau",
+   "kurz": "Kapitalaufbau und -abbau",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Auf verschiedenen Konten mit jährlicher Verzinsung liegt jeweils ein Startkapital. Zusätzlich wird jedes Jahr ein gleich hoher Betrag eingezahlt oder entnommen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Das Startkapital beträgt 26 000 €, der Zinssatz 2,4 %. Jeweils am Jahresende werden 1 800 € eingezahlt. Berechnen Sie das Guthaben nach 11 Jahren.\n",
+     "loesung": "$E_{11}=26\\,000\\cdot1{,}024^{11}+\\frac{1\\,800\\cdot(1{,}024^{11}-1)}{0{,}024}$ (1 P)\n\n$E_{11}\\approx33\\,749{,}93+22\\,355{,}57=56\\,105{,}50$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__04"
+     ],
+     "punkte": 3,
+     "text": "Jeweils am Jahresanfang werden 3 500 € entnommen. Der Zinssatz beträgt 3,2 %. Nach 9 Jahren sind noch 15 000 € vorhanden. Berechnen Sie das Startkapital.\n",
+     "loesung": "$15\\,000=K_0\\cdot1{,}032^9-\\frac{3\\,500\\cdot1{,}032\\cdot(1{,}032^9-1)}{0{,}032}$ (1 P)\n\n$K_0\\cdot1{,}032^9\\approx15\\,000+36\\,995{,}11=51\\,995{,}11$ (1 P)\n\n$K_0\\approx39\\,160{,}23$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__04"
+     ],
+     "punkte": 3,
+     "text": "Das Startkapital beträgt 90 000 €, der Zinssatz 2,5 %. Durch gleich hohe Entnahmen am Jahresende soll das Guthaben in 12 Jahren auf 30 000 € sinken. Berechnen Sie die Höhe einer Entnahme.\n",
+     "loesung": "$30\\,000=90\\,000\\cdot1{,}025^{12}-\\frac{r\\cdot(1{,}025^{12}-1)}{0{,}025}$ (1 P)\n\n$r\\cdot13{,}795553\\approx121\\,039{,}99-30\\,000=91\\,039{,}99$ (1 P)\n\n$r\\approx6\\,599{,}23$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "finanzmathematik__rentenrechnung__04"
+     ],
+     "punkte": 4,
+     "text": "Das Startkapital beträgt 12 000 €, der Zinssatz 3 %. Jeweils am Jahresende werden 2 000 € eingezahlt. Bestimmen Sie, nach wie vielen Jahren das Guthaben erstmals mindestens 50 000 € beträgt.\n",
+     "loesung": "$50\\,000=12\\,000\\cdot1{,}03^n+\\frac{2\\,000\\cdot(1{,}03^n-1)}{0{,}03}$ (1 P)\n\n$50\\,000+\\frac{2\\,000}{0{,}03}=\\left(12\\,000+\\frac{2\\,000}{0{,}03}\\right)\\cdot1{,}03^n$, also $1{,}03^n\\approx1{,}483051$ (1 P)\n\n$n=\\log_{1{,}03}(1{,}483051)\\approx13{,}33$ (1 P)\n\nDas Guthaben beträgt erstmals nach 14 Jahren mindestens 50 000 €. (1 P)\n"
     }
    ]
   },

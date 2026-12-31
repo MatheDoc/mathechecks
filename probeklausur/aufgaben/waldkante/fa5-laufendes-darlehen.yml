@@ -1,0 +1,44 @@
+id: waldkante-fa5-laufendes-darlehen
+kurz: Laufendes Darlehen
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH hat für den Bau eines neuen Werks ein Annuitätendarlehen aufgenommen. Der Zinssatz beträgt 4 % und die jährliche Annuität 52 000 €. Nach 4 Jahren beträgt die Restschuld 300 000 €.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__03]
+    punkte: 3
+    text: |
+      Berechnen Sie die Zinsen und die Tilgung im 5. Jahr sowie die Restschuld am Ende dieses Jahres.
+    loesung: |
+      Zinsen: $0{,}04\cdot300\,000=12\,000$ € (1 P)
+
+      Tilgung: $52\,000-12\,000=40\,000$ € (1 P)
+
+      Restschuld: $300\,000-40\,000=260\,000$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__07]
+    punkte: 2
+    text: |
+      Angenommen, im 5. Jahr wird die Tilgung ausgesetzt, es werden nur die Zinsen gezahlt. Danach wird weiter dieselbe Annuität gezahlt. Begründen Sie, dass das Darlehen dadurch genau ein Jahr später getilgt ist.
+    loesung: |
+      Im 5. Jahr werden nur die Zinsen gezahlt. Die Restschuld beträgt danach immer noch 300 000 €. (1 P)
+
+      Ab dem 6. Jahr läuft die Rückzahlung genauso ab wie sonst ab dem 5. Jahr, alles verschiebt sich um ein Jahr. (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__06]
+    punkte: 2
+    text: |
+      Angenommen, der Zinssatz steigt nach 4 Jahren auf 5 %. Begründen Sie, dass die Annuität erhöht werden muss, wenn die Gesamtlaufzeit gleich bleiben soll.
+    loesung: |
+      Die Zinsen im 5. Jahr steigen von 12 000 € auf $0{,}05\cdot300\,000=15\,000$ €. (1 P)
+
+      Bei gleicher Annuität bliebe weniger für die Tilgung, das Darlehen wäre am Ende der Laufzeit noch nicht getilgt. (1 P)
+
+      Auch richtig: Begründung ohne Zahlen
+  - checks: [finanzmathematik__tilgungsrechnung__04]
+    punkte: 2
+    text: |
+      Ein zweites Darlehen über 500 000 € wird in 10 Jahren mit einer jährlichen Annuität von 60 000 € vollständig getilgt. Berechnen Sie, wie viel Zinsen dafür insgesamt gezahlt werden.
+    loesung: |
+      Gezahlt werden insgesamt $10\cdot60\,000=600\,000$ €. (1 P)
+
+      Zinsen: $600\,000-500\,000=100\,000$ € (1 P)

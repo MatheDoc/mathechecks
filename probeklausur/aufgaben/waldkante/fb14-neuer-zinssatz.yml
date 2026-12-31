@@ -1,0 +1,34 @@
+id: waldkante-fb14-neuer-zinssatz
+kurz: Neuer Zinssatz
+teil: B
+anspruch: 3
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH nimmt für ihr neues Werk ein Annuitätendarlehen über 900 000 € mit einer Laufzeit von 12 Jahren auf. Der Zinssatz beträgt in den ersten 5 Jahren 3,2 %, danach 4,4 %. Die Annuität beträgt zunächst 91 498,71 €. Damit wäre das Darlehen bei einem gleichbleibenden Zinssatz von 3,2 % nach 12 Jahren getilgt.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__06]
+    punkte: 5
+    text: |
+      Nach 5 Jahren wird die Annuität an den neuen Zinssatz angepasst. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie, um wie viel Euro die jährliche Zahlung dadurch steigt.
+    loesung: |
+      Restschuld nach 5 Jahren: $900\,000\cdot1{,}032^5-\frac{91\,498{,}71\cdot(1{,}032^5-1)}{0{,}032}$ (1 P)
+
+      $RK_5\approx565\,790{,}49$ € (1 P)
+
+      Neue Annuität für 7 Jahre: $\frac{565\,790{,}49\cdot1{,}044^7\cdot0{,}044}{1{,}044^7-1}$ (1 P)
+
+      Das sind etwa $95\,664{,}40$ €. (1 P)
+
+      Die jährliche Zahlung steigt um etwa $4\,165{,}69$ €. (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__07]
+    punkte: 4
+    text: |
+      Das Unternehmen möchte auch nach dem Zinssatzwechsel die ursprüngliche Annuität zahlen und trotzdem nach insgesamt 12 Jahren schuldenfrei sein. Berechnen Sie, welche Sondertilgung dafür am Ende des 5. Jahres nötig ist.
+    loesung: |
+      Mit der ursprünglichen Annuität lässt sich in 7 Jahren bei 4,4 % diese Restschuld tilgen: $\frac{91\,498{,}71\cdot(1{,}044^7-1)}{1{,}044^7\cdot0{,}044}$ (1 P)
+
+      Das sind etwa $541\,153{,}21$ €. (1 P)
+
+      Restschuld nach 5 Jahren ohne Sondertilgung: $900\,000\cdot1{,}032^5-\frac{91\,498{,}71\cdot(1{,}032^5-1)}{0{,}032}\approx565\,790{,}49$ € (1 P)
+
+      Sondertilgung: $565\,790{,}49-541\,153{,}21=24\,637{,}28$ € (1 P)
