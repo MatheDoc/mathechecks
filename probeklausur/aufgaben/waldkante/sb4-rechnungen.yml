@@ -1,0 +1,42 @@
+id: waldkante-sb4-rechnungen
+kurz: Drei Rechnungen
+teil: B
+anspruch: 2
+firma: kurz
+einleitung: |
+  Sportgeschäfte kaufen dort Zelte, Isomatten und Lampen. Die Preise sind für alle Geschäfte gleich.
+
+  Geschäft 1 zahlt 580 € für 2 Zelte, 3 Isomatten und 4 Lampen. Geschäft 2 zahlt 335 € für 1 Zelt, 2 Isomatten und 3 Lampen.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__02]
+    punkte: 3
+    text: |
+      Geschäft 3 zahlt 630 € für 3 Zelte, 1 Isomatte und 2 Lampen. Berechnen Sie die Preise der drei Artikel.
+    loesung: |
+      Mit den Preisen $x_1$ für ein Zelt, $x_2$ für eine Isomatte und $x_3$ für eine Lampe in €: $2x_1+3x_2+4x_3=580$ und $x_1+2x_2+3x_3=335$ (1 P)
+
+      $3x_1+x_2+2x_3=630$ (1 P)
+
+      $x_1=180$, $x_2=40$, $x_3=25$. Ein Zelt kostet 180 €, eine Isomatte 40 € und eine Lampe 25 €. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 3
+    text: |
+      Geschäft 4 zahlt 915 € für 3 Zelte, 5 Isomatten und 7 Lampen. Untersuchen Sie, ob sich die Preise aus den Rechnungen der Geschäfte 1, 2 und 4 eindeutig bestimmen lassen.
+    loesung: |
+      Die dritte Zeile $3$, $5$, $7$, $915$ ist die Summe der beiden anderen: $2+1=3$, $3+2=5$, $4+3=7$, $580+335=915$ (1 P)
+
+      In der Stufenform entsteht eine Nullzeile, also ist $\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2$. (1 P)
+
+      Das ist kleiner als $n=3$. Es gibt unendlich viele Lösungen, die Preise lassen sich nicht eindeutig bestimmen. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      Jemand kennt nur die Rechnungen der Geschäfte 1 und 2 und weiß, dass eine Lampe 20 € bis 30 € kostet. Bestimmen Sie, in welchem Bereich der Preis für ein Zelt liegt.
+    loesung: |
+      Mit dem Preis $t$ für eine Lampe: $2x_1+3x_2+4t=580$ und $x_1+2x_2+3t=335$ (1 P)
+
+      $\mathrm{I}-2\cdot\mathrm{II}$: $-x_2-2t=-90$, also $x_2=90-2t$ (1 P)
+
+      $x_1=335-2\cdot(90-2t)-3t=155+t$ (1 P)
+
+      Für $20\le t\le30$ kostet ein Zelt 175 € bis 185 €. (1 P)

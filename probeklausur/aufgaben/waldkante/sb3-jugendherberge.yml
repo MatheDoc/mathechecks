@@ -1,0 +1,46 @@
+id: waldkante-sb3-jugendherberge
+kurz: Jugendherberge
+teil: B
+anspruch: 1
+firma: false
+einleitung: |
+  Eine Jugendherberge hat Zimmer mit 2, 4 und 6 Betten.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__02]
+    punkte: 4
+    text: |
+      Insgesamt sind es 26 Zimmer mit zusammen 100 Betten. Es gibt doppelt so viele Zimmer mit 4 Betten wie Zimmer mit 6 Betten. Berechnen Sie, wie viele Zimmer jeder Art es gibt.
+    loesung: |
+      $x_1$, $x_2$, $x_3$ sind die Anzahlen der Zimmer mit 2, 4 und 6 Betten: $x_1+x_2+x_3=26$ (1 P)
+
+      $2x_1+4x_2+6x_3=100$ (1 P)
+
+      $x_2=2x_3$ (1 P)
+
+      $x_1=8$, $x_2=12$, $x_3=6$, also 8 Zimmer mit 2 Betten, 12 mit 4 Betten und 6 mit 6 Betten (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__01]
+    punkte: 3
+    text: |
+      Eine Klasse mit 20 Jugendlichen und 2 Erwachsenen zahlt für eine Nacht 542 €. Eine andere mit 28 Jugendlichen und 3 Erwachsenen zahlt 765 €. Berechnen Sie den Preis pro Nacht für Jugendliche und für Erwachsene.
+    loesung: |
+      $x$ ist der Preis für Jugendliche, $y$ der für Erwachsene in €: $20x+2y=542$ (1 P)
+
+      $28x+3y=765$ (1 P)
+
+      $x=24$ und $y=31$. Jugendliche zahlen 24 €, Erwachsene 31 €. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 4
+    text: |
+      In einer anderen Herberge gibt es nur Zimmer mit 2 und mit 4 Betten. Auf der Internetseite steht: „15 Zimmer, 50 Betten, doppelt so viele Zimmer mit 4 Betten wie Zimmer mit 2 Betten.“ Untersuchen Sie mit dem Rangkriterium, ob diese Angaben zusammenpassen.
+    loesung: |
+      Mit $x$ Zimmern mit 2 Betten und $y$ Zimmern mit 4 Betten: $x+y=15$, $2x+4y=50$ und $2x-y=0$ (1 P)
+
+      $\mathrm{II}-2\cdot\mathrm{I}$ und $\mathrm{III}-2\cdot\mathrm{I}$: (1 P)
+
+      $$
+      \left(\begin{array}{cc|c} 1 & 1 & 15 \\ 0 & 2 & 20 \\ 0 & -3 & -30 \end{array}\right)
+      $$
+
+      $2\cdot\mathrm{III}+3\cdot\mathrm{II}$ ergibt eine Nullzeile, also $\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2$. (1 P)
+
+      Das ist auch die Anzahl der Unbekannten, es gibt genau eine Lösung: 5 Zimmer mit 2 Betten und 10 Zimmer mit 4 Betten. Die Angaben passen zusammen. (1 P)

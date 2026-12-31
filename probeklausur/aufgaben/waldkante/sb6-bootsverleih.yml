@@ -1,0 +1,48 @@
+id: waldkante-sb6-bootsverleih
+kurz: Bootsverleih
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Eine Gruppe von 34 Personen mietet 12 Boote. Es gibt Kajaks für eine Person, Kanus für drei Personen und Ruderboote für vier Personen. Alle Plätze sollen besetzt sein. $x_1$, $x_2$ und $x_3$ sind die Anzahlen der Kajaks, der Kanus und der Ruderboote.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      Stellen Sie ein Gleichungssystem auf und bestimmen Sie alle Lösungen des Gleichungssystems in Abhängigkeit von $x_3=t$.
+    loesung: |
+      $x_1+x_2+x_3=12$ und $x_1+3x_2+4x_3=34$ (1 P)
+
+      $\mathrm{II}-\mathrm{I}$: $2x_2+3x_3=22$ (1 P)
+
+      Mit $x_3=t$ folgt $x_2=11-1{,}5t$. (1 P)
+
+      $x_1=12-(11-1{,}5t)-t=1+0{,}5t$ mit $t\in\mathbb{R}$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      Bestimmen Sie alle Möglichkeiten, wie viele Kajaks, Kanus und Ruderboote die Gruppe mieten kann. Es müssen nicht alle drei Bootsarten vorkommen.
+    loesung: |
+      Aus $x_1+x_2+x_3=12$ und $x_1+3x_2+4x_3=34$ folgt mit $x_3=t$: $x_1=1+0{,}5t$ und $x_2=11-1{,}5t$. Die Anzahlen sind nur ganzzahlig, wenn $t$ gerade ist. (1 P)
+
+      $t\ge0$, und $11-1{,}5t\ge0$ ergibt $t\le7\frac13$. (1 P)
+
+      Also $t=0$, $t=2$, $t=4$ oder $t=6$ (1 P)
+
+      Kajaks, Kanus, Ruderboote: 1, 11, 0 oder 2, 8, 2 oder 3, 5, 4 oder 4, 2, 6 (1 P)
+
+      Auch richtig: durch systematisches Probieren, wenn begründet ist, dass es keine weiteren Möglichkeiten gibt.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 3
+    text: |
+      Jemand schlägt vor: „Wir nehmen so viele Kajaks, dass ihre doppelte Anzahl um 4 größer ist als die Anzahl der Ruderboote.“ Untersuchen Sie mit dem Rangkriterium, ob das möglich ist.
+    loesung: |
+      Zusätzliche Gleichung: $2x_1-x_3=4$ (1 P)
+
+      $\mathrm{II}-\mathrm{I}$ sowie $\mathrm{III}-2\cdot\mathrm{I}$ und dazu die neue Zeile $\mathrm{II}$ addieren: (1 P)
+
+      $$
+      \left(\begin{array}{ccc|c} 1 & 1 & 1 & 12 \\ 0 & 2 & 3 & 22 \\ 0 & 0 & 0 & 2 \end{array}\right)
+      $$
+
+      $\operatorname{rg}(A)=2$ und $\operatorname{rg}(A\mid y)=3$, es gibt keine Lösung. Der Vorschlag ist nicht möglich. (1 P)

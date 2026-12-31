@@ -1,0 +1,32 @@
+id: waldkante-sa2-zahlenraetsel
+kurz: Zahlenrätsel
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  In dieser Aufgabe geht es um Zahlenrätsel.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__01]
+    punkte: 4
+    text: |
+      Eine zweistellige Zahl hat die Quersumme 12. Vertauscht man ihre beiden Ziffern, wird die Zahl um 18 kleiner. Eine Zahl mit der Zehnerziffer $x$ und der Einerziffer $y$ hat den Wert $10x+y$. Bestimmen Sie die Zahl mithilfe eines Gleichungssystems.
+    loesung: |
+      Quersumme: $x+y=12$ (1 P)
+
+      $10x+y-(10y+x)=18$, also $9x-9y=18$ und $x-y=2$ (1 P)
+
+      Addieren: $2x=14$, also $x=7$ und $y=5$ (1 P)
+
+      Die Zahl ist 75. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__02]
+    punkte: 3
+    text: |
+      Von drei Zahlen werden immer zwei addiert. Die Summe der ersten und der zweiten Zahl ist 11, die der zweiten und der dritten ist 4, die der ersten und der dritten ist 9. Bestimmen Sie die drei Zahlen.
+    loesung: |
+      $x_1+x_2=11$, $x_2+x_3=4$, $x_1+x_3=9$ (1 P)
+
+      Erste minus zweite Gleichung: $x_1-x_3=7$. Zusammen mit der dritten: $2x_1=16$, also $x_1=8$ (1 P)
+
+      $x_2=11-8=3$ und $x_3=9-8=1$ (1 P)
+
+      Auch richtig: Alle drei Gleichungen addieren, das ergibt $x_1+x_2+x_3=12$.

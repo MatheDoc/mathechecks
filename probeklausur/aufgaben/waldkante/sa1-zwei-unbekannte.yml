@@ -1,0 +1,59 @@
+id: waldkante-sa1-zwei-unbekannte
+kurz: Zwei Unbekannte
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  In dieser Aufgabe geht es um lineare Gleichungssysteme mit den Unbekannten $x$ und $y$.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__01]
+    punkte: 3
+    text: |
+      Lösen Sie das Gleichungssystem.
+
+      $$
+      \begin{array}{rcrcr}
+      5x & + & 3y & = & 1 \\
+      4x & - & y & = & 11
+      \end{array}
+      $$
+    loesung: |
+      Zweite Gleichung nach $y$ auflösen: $y=4x-11$ (1 P)
+
+      Einsetzen: $5x+3(4x-11)=1$, also $17x=34$ und $x=2$ (1 P)
+
+      $y=4\cdot2-11=-3$ (1 P)
+
+      Auch richtig: mit dem Additions- oder Gleichsetzungsverfahren.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__01]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Zahlen $a$ und $b$ so, dass $x=2$ und $y=-1$ das Gleichungssystem löst.
+
+      $$
+      \begin{array}{rcrcr}
+      ax & + & 3y & = & 5 \\
+      4x & + & by & = & 6
+      \end{array}
+      $$
+    loesung: |
+      Einsetzen in die erste Gleichung: $2a-3=5$, also $a=4$ (1 P)
+
+      Einsetzen in die zweite Gleichung: $8-b=6$, also $b=2$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 2
+    text: |
+      Begründen Sie, dass das Gleichungssystem keine Lösung hat.
+
+      $$
+      \begin{array}{rcrcr}
+      6x & - & 4y & = & 10 \\
+      -9x & + & 6y & = & -12
+      \end{array}
+      $$
+    loesung: |
+      Die erste Gleichung mal $-1{,}5$ ergibt $-9x+6y=-15$. (1 P)
+
+      Das widerspricht der zweiten Gleichung, denn $-9x+6y$ kann nicht zugleich $-15$ und $-12$ sein. (1 P)
+
+      Auch richtig: mit dem Rangkriterium, $\operatorname{rg}(A)=1$ und $\operatorname{rg}(A\mid y)=2$.

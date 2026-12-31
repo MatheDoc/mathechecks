@@ -1,0 +1,48 @@
+id: waldkante-sa5-rang-und-loesungen
+kurz: Rang und Lösungen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  $A$ ist die Koeffizientenmatrix eines linearen Gleichungssystems, $(A\mid y)$ die erweiterte Koeffizientenmatrix.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 4
+    text: |
+      Gegeben ist
+
+      $$
+      (A\mid y)=\left(\begin{array}{ccc|c} 1 & -1 & 2 & 3 \\ 2 & -2 & 5 & 8 \\ 3 & -3 & 7 & 11 \end{array}\right).
+      $$
+
+      Bestimmen Sie mit dem Rangkriterium die Anzahl der Lösungen.
+    loesung: |
+      $\mathrm{II}-2\cdot\mathrm{I}$ und $\mathrm{III}-3\cdot\mathrm{I}$: (1 P)
+
+      $$
+      \left(\begin{array}{ccc|c} 1 & -1 & 2 & 3 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 1 & 2 \end{array}\right)
+      $$
+
+      $\mathrm{III}-\mathrm{II}$ ergibt eine Nullzeile. (1 P)
+
+      $\operatorname{rg}(A)=2$ und $\operatorname{rg}(A\mid y)=2$ (1 P)
+
+      Beide Ränge sind gleich und kleiner als die Anzahl $n=3$ der Unbekannten, also gibt es unendlich viele Lösungen. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 2
+    text: |
+      Ein Gleichungssystem besteht aus vier Gleichungen mit drei Unbekannten. Es gilt $\operatorname{rg}(A)=3$. Geben Sie an, welche Werte $\operatorname{rg}(A\mid y)$ haben kann und wie viele Lösungen es jeweils gibt.
+    loesung: |
+      $\operatorname{rg}(A\mid y)=3$: Beide Ränge stimmen mit der Anzahl der Unbekannten überein, es gibt genau eine Lösung. (1 P)
+
+      $\operatorname{rg}(A\mid y)=4$: Der Rang von $A$ ist kleiner, es gibt keine Lösung. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 2
+    text: |
+      Beurteilen Sie die Aussage: „Ein Gleichungssystem mit zwei Gleichungen und drei Unbekannten hat immer unendlich viele Lösungen.“
+    loesung: |
+      Die Aussage ist falsch. (1 P)
+
+      Gegenbeispiel: $x_1+x_2+x_3=1$ und $x_1+x_2+x_3=2$ widersprechen sich, es gibt keine Lösung. (1 P)
+
+      Auch richtig: Begründung mit $\operatorname{rg}(A)=1$ und $\operatorname{rg}(A\mid y)=2$.

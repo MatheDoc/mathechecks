@@ -1,0 +1,58 @@
+id: waldkante-sb1-proviant
+kurz: Proviantmischung
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Für eine Wanderung wird eine Mischung aus Nüssen, Rosinen und Haferflocken zusammengestellt, insgesamt 500 g. $x_1$, $x_2$ und $x_3$ sind die Mengen von Nüssen, Rosinen und Haferflocken, jeweils in 100 g. Die Tabelle zeigt, was 100 g der Zutaten enthalten.
+
+  $$
+  \begin{array}{l|ccc}
+   & \text{Nüsse} & \text{Rosinen} & \text{Haferflocken} \\ \hline
+  \text{Energie in kcal} & 600 & 300 & 350 \\
+  \text{Eiweiß in g} & 20 & 3 & 12
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__02]
+    punkte: 4
+    text: |
+      Die Mischung soll 2 175 kcal und 62,5 g Eiweiß enthalten. Berechnen Sie, wie viel Gramm von jeder Zutat gebraucht werden.
+    loesung: |
+      Gesamtmenge: $x_1+x_2+x_3=5$ (1 P)
+
+      $600x_1+300x_2+350x_3=2175$ und $20x_1+3x_2+12x_3=62{,}5$ (1 P)
+
+      $x_1=2$, $x_2=1{,}5$, $x_3=1{,}5$ (1 P)
+
+      Gebraucht werden 200 g Nüsse, 150 g Rosinen und 150 g Haferflocken. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      Jetzt soll die Mischung 2 100 kcal enthalten, das Eiweiß spielt keine Rolle. Bestimmen Sie alle Lösungen des zugehörigen Gleichungssystems.
+    loesung: |
+      $x_1+x_2+x_3=5$ und $600x_1+300x_2+350x_3=2100$ (1 P)
+
+      $\mathrm{II}-300\cdot\mathrm{I}$: $300x_1+50x_3=600$ (1 P)
+
+      Mit $x_3=t$ folgt $x_1=2-\frac16t$. (1 P)
+
+      $x_2=5-t-\left(2-\frac16t\right)=3-\frac56t$ mit $t\in\mathbb{R}$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      In einer anderen Mischung von 500 g hängen die Mengen der Zutaten so zusammen:
+
+      $$
+      \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}=\begin{pmatrix} 1{,}5 \\ 3{,}5 \\ 0 \end{pmatrix}+t\cdot\begin{pmatrix} 0{,}25 \\ -1{,}25 \\ 1 \end{pmatrix}
+      $$
+
+      Bestimmen Sie, wie viel Gramm Haferflocken höchstens enthalten sein können.
+    loesung: |
+      Wegen $x_3=t$ ist $t$ die Menge der Haferflocken in 100 g. Keine Menge darf negativ sein. (1 P)
+
+      Mit $t$ nimmt nur die Menge der Rosinen ab: $3{,}5-1{,}25t\ge0$ (1 P)
+
+      $t\le2{,}8$ (1 P)
+
+      Es sind höchstens 280 g Haferflocken enthalten. (1 P)

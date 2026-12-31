@@ -1,0 +1,56 @@
+id: waldkante-sb2-verkehrszaehlung
+kurz: Verkehrszählung
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Vier Kreuzungen A, B, C und D sind durch Einbahnstraßen zu einem Ring verbunden: von A nach B, von B nach C, von C nach D und von D zurück nach A. In einer Stunde fahren dort der Reihe nach $x_1$, $x_2$, $x_3$ und $x_4$ Autos. Außerdem fahren an jeder Kreuzung Autos von außen in den Ring hinein und aus dem Ring hinaus. Die Tabelle zeigt, wie viele es pro Stunde sind.
+
+  $$
+  \begin{array}{l|cccc}
+  \text{Kreuzung} & \text{A} & \text{B} & \text{C} & \text{D} \\ \hline
+  \text{hinein} & 300 & 150 & 500 & 250 \\
+  \text{hinaus} & 100 & 400 & 200 & 500
+  \end{array}
+  $$
+
+  An jeder Kreuzung kommen insgesamt genauso viele Autos an, wie von dort wegfahren.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      Begründen Sie, dass für Kreuzung A die Gleichung $x_1-x_4=200$ gilt, und stellen Sie die Gleichungen für die drei anderen Kreuzungen auf.
+    loesung: |
+      An A kommen $x_4+300$ Autos an, $x_1+100$ fahren weg. Aus $x_4+300=x_1+100$ folgt $x_1-x_4=200$. (1 P)
+
+      Kreuzung B: $x_1+150=x_2+400$, also $x_1-x_2=250$ (1 P)
+
+      Kreuzung C: $x_2+500=x_3+200$, also $x_3-x_2=300$ (1 P)
+
+      Kreuzung D: $x_3+250=x_4+500$, also $x_3-x_4=250$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      Bestimmen Sie alle Lösungen des Gleichungssystems, das sich aus den vier Kreuzungen ergibt.
+    loesung: |
+      Die Gleichungen sind $x_1-x_4=200$, $x_1-x_2=250$, $x_3-x_2=300$ und $x_3-x_4=250$. Mit $x_4=t$ folgt aus der ersten $x_1=200+t$. (1 P)
+
+      Aus der vierten folgt $x_3=250+t$. (1 P)
+
+      Aus der zweiten folgt $x_2=x_1-250=-50+t$. (1 P)
+
+      Die dritte passt dazu: $x_3-x_2=250+t-(-50+t)=300$. Also sind das für $t\in\mathbb{R}$ alle Lösungen. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      Eine der beiden Straßen von D nach A oder von B nach C soll gesperrt werden. An den Zahlen in der Tabelle ändert sich nichts. Untersuchen Sie für jede der beiden Straßen, ob das möglich ist.
+    loesung: |
+      Straße von D nach A gesperrt: $x_4=0$, also $x_1=200$ (1 P)
+
+      An Kreuzung B kommen dann nur $200+150=350$ Autos an, aber schon 400 verlassen dort den Ring. Diese Sperrung ist nicht möglich. (1 P)
+
+      Straße von B nach C gesperrt: $x_2=0$, also $x_1=250$, $x_3=300$ und $x_4=50$ (1 P)
+
+      Alle Gleichungen sind erfüllt und kein Wert ist negativ. Diese Sperrung ist möglich. (1 P)
+
+      Auch richtig: mit den Lösungen in Abhängigkeit von $x_4=t$, $x_2=-50+t$ wird für $t=0$ negativ und für $t=50$ null.

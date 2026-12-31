@@ -1,0 +1,56 @@
+id: waldkante-sa7-parameter-untersuchen
+kurz: Lösbarkeit mit Parameter
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Gegeben ist das folgende Gleichungssystem mit einer reellen Zahl $r$.
+
+  $$
+  \begin{array}{rcrcrcr}
+  x_1 & - & x_2 & + & 2x_3 & = & 1 \\
+  3x_1 & - & 2x_2 & + & 4x_3 & = & 5 \\
+  2x_1 & + & x_2 & + & rx_3 & = & 12
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__02]
+    punkte: 4
+    text: |
+      Lösen Sie das Gleichungssystem für $r=0$.
+    loesung: |
+      $\mathrm{II}-3\cdot\mathrm{I}$: $x_2-2x_3=2$ und $\mathrm{III}-2\cdot\mathrm{I}$: $3x_2-4x_3=10$ (1 P)
+
+      Zweite minus das Dreifache der ersten dieser Gleichungen: $2x_3=4$, also $x_3=2$ (1 P)
+
+      $x_2=2+2\cdot2=6$ (1 P)
+
+      $x_1=1+6-2\cdot2=3$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 5
+    text: |
+      Untersuchen Sie, für welche Werte von $r$ das Gleichungssystem keine, genau eine oder unendlich viele Lösungen hat.
+    loesung: |
+      $\mathrm{II}-3\cdot\mathrm{I}$ und $\mathrm{III}-2\cdot\mathrm{I}$: (1 P)
+
+      $$
+      \left(\begin{array}{ccc|c} 1 & -1 & 2 & 1 \\ 0 & 1 & -2 & 2 \\ 0 & 3 & r-4 & 10 \end{array}\right)
+      $$
+
+      $\mathrm{III}-3\cdot\mathrm{II}$ ergibt $(r+2)\cdot x_3=4$. (1 P)
+
+      $r=-2$: $0=4$, es gibt keine Lösung. (1 P)
+
+      $r\ne-2$: Es gibt genau eine Lösung. (1 P)
+
+      Unendlich viele Lösungen gibt es für kein $r$, weil rechts immer $4$ und nie $0$ steht. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 3
+    text: |
+      Auf der rechten Seite der dritten Gleichung wird die Zahl $12$ durch eine Zahl $s$ ersetzt. Bestimmen Sie $r$ und $s$ so, dass es unendlich viele Lösungen gibt.
+    loesung: |
+      $\mathrm{II}-3\cdot\mathrm{I}$: $x_2-2x_3=2$ und $\mathrm{III}-2\cdot\mathrm{I}$: $3x_2+(r-4)x_3=s-2$ (1 P)
+
+      Zweite minus das Dreifache der ersten dieser Gleichungen: $(r+2)\cdot x_3=s-8$ (1 P)
+
+      Beide Seiten müssen für jedes $x_3$ gleich $0$ sein, also $r=-2$ und $s=8$. (1 P)

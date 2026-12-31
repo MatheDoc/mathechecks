@@ -262,6 +262,10 @@ def t(*nummern):
     return {f"lineare-algebra__matrizenrechnung__{n:02d}" for n in nummern}
 
 
+def s(*nummern):
+    return {f"lineare-algebra__lineare-gleichungssysteme__{n:02d}" for n in nummern}
+
+
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
@@ -273,7 +277,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__marktgleichgewicht-vertiefung__": "Marktgleichgewicht und Renten",
          "__differentialrechnung-ganzrationaler-funktionen__": "Differentialrechnung",
          "__zufallsgroessen__": "Zufallsgrößen",
-         "__matrizenrechnung__": "Matrizenrechnung"}
+         "__matrizenrechnung__": "Matrizenrechnung",
+         "__lineare-gleichungssysteme__": "Lineare Gleichungssysteme"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -334,6 +339,10 @@ PILOT = {
     "56-matrizenrechnung-alles": dict(gewaehlt=t(*range(1, 7)), minuten=90),
     "57-matrizenrechnung-ohne-inverse": dict(gewaehlt=t(1, 2, 3), minuten=45),
     "58-matrizenrechnung-und-produktionsprozesse": dict(gewaehlt=t(3, 4, 6) | m(1, 2, 3), minuten=90),
+    "59-gleichungssysteme-alle-aufgaben": dict(gewaehlt=s(*range(1, 6))),
+    "60-gleichungssysteme-alles": dict(gewaehlt=s(*range(1, 6)), minuten=90),
+    "61-gleichungssysteme-eindeutig-loesbar": dict(gewaehlt=s(1, 2), minuten=45),
+    "62-gleichungssysteme-und-matrizenrechnung": dict(gewaehlt=s(3, 4) | t(5, 6), minuten=90),
 }
 
 
