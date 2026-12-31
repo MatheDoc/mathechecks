@@ -82,7 +82,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Abonnentenzahl (in Hundert) im Monat 8.",
-      "In welchem Monat erreicht der Podcast nach dem Modell erstmals 112 Hundert Abonnenten?"
+      "In welchem Monat erreicht der Podcast nach dem Modell erstmals 11 200 Abonnenten?"
     ],
     "antworten": [
       "$ A(t) = ${1:NUMERICAL:=8,00:0,01}$ \\,t + ${1:NUMERICAL:=40,00:0,01}",
@@ -91,11 +91,11 @@
     ]
   },
   {
-    "einleitung": "Ein Energieversorger untersucht, wie viel CO₂ durch Solaranlagen eingespart wird ($ x $: installierte Anlagen in Hundert, jährliche Einsparung in Tonnen):<table class=\"TabelleEinleitung\">\n    <tr><td>Anlagen (Hd.) $ x $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td></tr>\n    <tr><td>Einsparung (t)</td><td>$ 40 $</td><td>$ 78 $</td><td>$ 104 $</td><td>$ 148 $</td></tr>\n</table>Die Daten sollen durch eine lineare Regressionsfunktion mit dem Ansatz $ S(x) = m \\cdot x + b $ modelliert werden.",
+    "einleitung": "Ein Energieversorger untersucht, wie viel CO₂ durch Balkonkraftwerke eingespart wird ($ x $: installierte Anlagen in Hundert, jährliche Einsparung in Tonnen):<table class=\"TabelleEinleitung\">\n    <tr><td>Anlagen (Hd.) $ x $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td></tr>\n    <tr><td>Einsparung (t)</td><td>$ 40 $</td><td>$ 78 $</td><td>$ 104 $</td><td>$ 148 $</td></tr>\n</table>Die Daten sollen durch eine lineare Regressionsfunktion mit dem Ansatz $ S(x) = m \\cdot x + b $ modelliert werden.",
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
-      "Berechne mit dem Modell die jährliche Einsparung (in Tonnen) bei 8 Hundert Anlagen.",
-      "Bei wie vielen Hundert Anlagen beträgt die jährliche Einsparung nach dem Modell 215 Tonnen?"
+      "Berechne mit dem Modell die jährliche Einsparung (in Tonnen) bei 800 Anlagen.",
+      "Bei wie vielen Anlagen (in Hundert) beträgt die jährliche Einsparung nach dem Modell 215 Tonnen?"
     ],
     "antworten": [
       "$ S(x) = ${1:NUMERICAL:=35,00:0,01}$ \\,x + ${1:NUMERICAL:=5,00:0,01}",
@@ -130,7 +130,7 @@
     ]
   },
   {
-    "einleitung": "In einem Physikpraktikum wird die Fallstrecke einer Stahlkugel gemessen ($ t $: Zeit in Sekunden, Fallstrecke in m):<table class=\"TabelleEinleitung\">\n    <tr><td>Zeit $ t $ (s)</td><td>$ 0{,}5 $</td><td>$ 1 $</td><td>$ 1{,}5 $</td><td>$ 2 $</td></tr>\n    <tr><td>Strecke (m)</td><td>$ 2{,}35 $</td><td>$ 6{,}7 $</td><td>$ 14{,}55 $</td><td>$ 23{,}9 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ s(t) = a t^2 + b t + c $ modelliert werden.",
+    "einleitung": "Eine Stahlkugel wird von einem hohen Turm senkrecht nach unten geworfen. Dabei wird ihre Fallstrecke gemessen ($ t $: Zeit in Sekunden, Fallstrecke in m):<table class=\"TabelleEinleitung\">\n    <tr><td>Zeit $ t $ (s)</td><td>$ 0{,}5 $</td><td>$ 1 $</td><td>$ 1{,}5 $</td><td>$ 2 $</td></tr>\n    <tr><td>Strecke (m)</td><td>$ 2{,}35 $</td><td>$ 6{,}7 $</td><td>$ 14{,}55 $</td><td>$ 23{,}9 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ s(t) = a t^2 + b t + c $ modelliert werden.",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Berechne mit dem Modell die Fallstrecke (in m) nach 3,5 Sekunden.",
@@ -143,7 +143,7 @@
     ]
   },
   {
-    "einleitung": "Die kumulierte installierte Leistung eines wachsenden Solarparks entwickelt sich beschleunigt ($ t $: Jahre seit Baubeginn, Leistung in MW):<table class=\"TabelleEinleitung\">\n    <tr><td>Jahr $ t $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td></tr>\n    <tr><td>Leistung (MW)</td><td>$ 2 $</td><td>$ 4{,}5 $</td><td>$ 8 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ P(t) = a t^2 + b t + c $ modelliert werden.",
+    "einleitung": "Die installierte Leistung eines Solarparks steigt immer schneller ($ t $: Jahre seit Inbetriebnahme, Leistung in MW):<table class=\"TabelleEinleitung\">\n    <tr><td>Jahr $ t $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td></tr>\n    <tr><td>Leistung (MW)</td><td>$ 2 $</td><td>$ 4{,}5 $</td><td>$ 8 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ P(t) = a t^2 + b t + c $ modelliert werden.",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Prognostiziere mit dem Modell die installierte Leistung (in MW) im Jahr $ t = 8 $.",
@@ -182,11 +182,11 @@
     ]
   },
   {
-    "einleitung": "Ein neues Stadtviertel wächst zunehmend schneller ($ t $: Jahre seit Erschließung, Einwohner in Hundert):<table class=\"TabelleEinleitung\">\n    <tr><td>Jahr $ t $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td></tr>\n    <tr><td>Einwohner (Hd.)</td><td>$ 70 $</td><td>$ 73 $</td><td>$ 78 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ E(t) = a t^2 + b t + c $ modelliert werden.",
+    "einleitung": "Ein Stadtviertel wächst zunehmend schneller ($ t $: Jahre seit 2020, Einwohner in Hundert):<table class=\"TabelleEinleitung\">\n    <tr><td>Jahr $ t $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td></tr>\n    <tr><td>Einwohner (Hd.)</td><td>$ 70 $</td><td>$ 73 $</td><td>$ 78 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ E(t) = a t^2 + b t + c $ modelliert werden.",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Einwohnerzahl (in Hundert) im Jahr $ t = 10 $.",
-      "In welchem Jahr $ t $ erreicht das Viertel nach dem Modell erstmals 169 Hundert Einwohner?"
+      "In welchem Jahr $ t $ erreicht das Viertel nach dem Modell erstmals 16 900 Einwohner?"
     ],
     "antworten": [
       "$ E(t) = ${1:NUMERICAL:=1,00:0,01}$ \\,t^2 + ${1:NUMERICAL:=2,00:0,01}$ \\,t + ${1:NUMERICAL:=70,00:0,01}",
@@ -195,7 +195,7 @@
     ]
   },
   {
-    "einleitung": "Die abgegebene Leistung einer kleinen Windkraftanlage hängt stark von der Windgeschwindigkeit ab ($ v $: Windgeschwindigkeit in m/s, Leistung in kW):<table class=\"TabelleEinleitung\">\n    <tr><td>Wind $ v $ (m/s)</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 5 $</td></tr>\n    <tr><td>Leistung (kW)</td><td>$ 14 $</td><td>$ 39 $</td><td>$ 84 $</td><td>$ 155 $</td></tr>\n</table>Die Daten sollen durch eine kubische Regressionsfunktion mit dem Ansatz $ P(v) = a v^3 + b v^2 + c v + d $ modelliert werden.",
+    "einleitung": "Die abgegebene Leistung einer Windkraftanlage hängt stark von der Windgeschwindigkeit ab ($ v $: Windgeschwindigkeit in m/s, Leistung in kW):<table class=\"TabelleEinleitung\">\n    <tr><td>Wind $ v $ (m/s)</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 5 $</td></tr>\n    <tr><td>Leistung (kW)</td><td>$ 14 $</td><td>$ 39 $</td><td>$ 84 $</td><td>$ 155 $</td></tr>\n</table>Die Daten sollen durch eine kubische Regressionsfunktion mit dem Ansatz $ P(v) = a v^3 + b v^2 + c v + d $ modelliert werden.",
     "fragen": [
       "Bestimme die kubische Regressionsfunktion.",
       "Berechne mit dem Modell die Leistung (in kW) bei einer Windgeschwindigkeit von 8 m/s.",
@@ -234,7 +234,7 @@
     ]
   },
   {
-    "einleitung": "Der Absatz eines Produkts folgt einem typischen Lebenszyklus: erst wachsend, später abflachend ($ t $: Quartale seit Markteinführung, Absatz in Hundert Stück):<table class=\"TabelleEinleitung\">\n    <tr><td>Quartal $ t $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td></tr>\n    <tr><td>Absatz (Hd.)</td><td>$ 15 $</td><td>$ 24 $</td><td>$ 35 $</td><td>$ 42 $</td></tr>\n</table>Die Daten sollen durch eine kubische Regressionsfunktion mit dem Ansatz $ A(t) = a t^3 + b t^2 + c t + d $ modelliert werden.",
+    "einleitung": "Der Absatz eines Produkts folgt einem typischen Lebenszyklus: erst wachsend, später rückläufig ($ t $: Quartale seit Markteinführung, Absatz in Hundert Stück):<table class=\"TabelleEinleitung\">\n    <tr><td>Quartal $ t $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td></tr>\n    <tr><td>Absatz (Hd.)</td><td>$ 15 $</td><td>$ 24 $</td><td>$ 35 $</td><td>$ 42 $</td></tr>\n</table>Die Daten sollen durch eine kubische Regressionsfunktion mit dem Ansatz $ A(t) = a t^3 + b t^2 + c t + d $ modelliert werden.",
     "fragen": [
       "Bestimme die kubische Regressionsfunktion.",
       "Prognostiziere mit dem Modell den Absatz (in Hundert Stück) im Quartal $ t = 4 $.",

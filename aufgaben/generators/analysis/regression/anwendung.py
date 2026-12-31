@@ -200,12 +200,12 @@ _SZENARIEN: list[dict] = [
         "umkehr_x": [7, 9, 11],
         "umkehr_frage": (
             "In welchem Monat erreicht der Podcast nach dem Modell erstmals "
-            "{y} Hundert Abonnenten?"
+            "{y100} Abonnenten?"
         ),
     },
     {
         "kontext": (
-            "Ein Energieversorger untersucht, wie viel CO₂ durch Solaranlagen "
+            "Ein Energieversorger untersucht, wie viel CO₂ durch Balkonkraftwerke "
             "eingespart wird ($ x $: installierte Anlagen in Hundert, "
             "jährliche Einsparung in Tonnen):"
         ),
@@ -220,11 +220,11 @@ _SZENARIEN: list[dict] = [
         "prognose_x": [7, 8],
         "prognose_frage": (
             "Berechne mit dem Modell die jährliche Einsparung (in Tonnen) "
-            "bei {x} Hundert Anlagen."
+            "bei {x100} Anlagen."
         ),
         "umkehr_x": [6, 8, 10],
         "umkehr_frage": (
-            "Bei wie vielen Hundert Anlagen beträgt die jährliche Einsparung "
+            "Bei wie vielen Anlagen (in Hundert) beträgt die jährliche Einsparung "
             "nach dem Modell {y} Tonnen?"
         ),
     },
@@ -281,8 +281,8 @@ _SZENARIEN: list[dict] = [
     },
     {
         "kontext": (
-            "In einem Physikpraktikum wird die Fallstrecke einer Stahlkugel "
-            "gemessen ($ t $: Zeit in Sekunden, Fallstrecke in m):"
+            "Eine Stahlkugel wird von einem hohen Turm senkrecht nach unten geworfen. "
+            "Dabei wird ihre Fallstrecke gemessen ($ t $: Zeit in Sekunden, Fallstrecke in m):"
         ),
         "modell": "quadratisch",
         "var": "t",
@@ -290,7 +290,8 @@ _SZENARIEN: list[dict] = [
         "x_label": "Zeit $ t $ (s)",
         "y_label": "Strecke (m)",
         "x_values": [0.5, 1, 1.5, 2, 2.5],
-        "coeffs": [[0], [0, 1, 2], [5]],
+        # Anfangsgeschwindigkeit nicht 0, die Kugel wird geworfen
+        "coeffs": [[0], [1, 1, 2], [5]],
         "dev_scales": [0.05, 0.1],
         "prognose_x": [3, 3.5],
         "prognose_frage": (
@@ -304,8 +305,8 @@ _SZENARIEN: list[dict] = [
     },
     {
         "kontext": (
-            "Die kumulierte installierte Leistung eines wachsenden Solarparks "
-            "entwickelt sich beschleunigt ($ t $: Jahre seit Baubeginn, "
+            "Die installierte Leistung eines Solarparks "
+            "steigt immer schneller ($ t $: Jahre seit Inbetriebnahme, "
             "Leistung in MW):"
         ),
         "modell": "quadratisch",
@@ -379,8 +380,8 @@ _SZENARIEN: list[dict] = [
     },
     {
         "kontext": (
-            "Ein neues Stadtviertel wächst zunehmend schneller "
-            "($ t $: Jahre seit Erschließung, Einwohner in Hundert):"
+            "Ein Stadtviertel wächst zunehmend schneller "
+            "($ t $: Jahre seit 2020, Einwohner in Hundert):"
         ),
         "modell": "quadratisch",
         "var": "t",
@@ -398,7 +399,7 @@ _SZENARIEN: list[dict] = [
         "umkehr_x": [8, 9, 10],
         "umkehr_frage": (
             "In welchem Jahr $ t $ erreicht das Viertel nach dem Modell "
-            "erstmals {y} Hundert Einwohner?"
+            "erstmals {y100} Einwohner?"
         ),
     },
     # ------------------------------------------------------------------
@@ -406,7 +407,7 @@ _SZENARIEN: list[dict] = [
     # ------------------------------------------------------------------
     {
         "kontext": (
-            "Die abgegebene Leistung einer kleinen Windkraftanlage hängt stark "
+            "Die abgegebene Leistung einer Windkraftanlage hängt stark "
             "von der Windgeschwindigkeit ab ($ v $: Windgeschwindigkeit in m/s, "
             "Leistung in kW):"
         ),
@@ -479,7 +480,7 @@ _SZENARIEN: list[dict] = [
     {
         "kontext": (
             "Der Absatz eines Produkts folgt einem typischen Lebenszyklus: "
-            "erst wachsend, später abflachend ($ t $: Quartale seit "
+            "erst wachsend, später rückläufig ($ t $: Quartale seit "
             "Markteinführung, Absatz in Hundert Stück):"
         ),
         "modell": "kubisch",
@@ -618,7 +619,9 @@ class RegressionAnwendungGenerator(TaskGenerator):
 
         fragen = [
             f"Bestimme die {sz['modell']}e Regressionsfunktion.",
-            sz["prognose_frage"].format(x=fmt_number(prognose_x)),
+            sz["prognose_frage"].format(
+                x=fmt_number(prognose_x), x100=fmt_number(100 * prognose_x)
+            ),
         ]
         antworten = [
             poly_function_answer(coeffs, var=sz["var"], func_name=sz["fn"]),
@@ -627,7 +630,9 @@ class RegressionAnwendungGenerator(TaskGenerator):
 
         if umkehr is not None:
             x_star, y_star = umkehr
-            fragen.append(sz["umkehr_frage"].format(y=fmt_number(y_star)))
+            fragen.append(sz["umkehr_frage"].format(
+                y=fmt_number(y_star), y100=fmt_number(100 * y_star)
+            ))
             antworten.append(numerical_analysis_calc(x_star))
         else:
             fragen.append(sz["prognose2_frage"].format(x=fmt_number(zweite_x)))
