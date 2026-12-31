@@ -2,7 +2,7 @@ import { baumBlaetter, baumTiefe, buildAbBaum, buildBaum } from "../../assets/js
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js?v=20261228-achsen";
 import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261228-achsen";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20261228-achsen";
+import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20270102-omega";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 function toNumber(value, fallback) {
@@ -884,6 +884,9 @@ export function renderVisual(task, wrapper) {
             labelA: spec.labelA,
             labelB: spec.labelB,
             labelX: spec.labelX,
+            // Handy: Höhe wie das Rechteck (10 zu 6), sonst Leerraum darüber und darunter. Die Karte hängt hier noch nicht
+            // in der Seite, deshalb die Fensterbreite ohne die Ränder der Karte
+            hoehe: Math.min(280, 0.6 * (window.innerWidth - 54) + 12),
         });
         plotlyRender(plotContainer, vennFigure.data, vennFigure.layout);
         return;

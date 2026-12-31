@@ -1,6 +1,6 @@
 import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261231-haken";
-import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261227-umbau";
-import { renderVisual } from "./task-visuals.js?v=20261228-achsen";
+import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20270102-omega";
+import { renderVisual } from "./task-visuals.js?v=20270102-omega";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261227-umbau";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 

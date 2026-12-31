@@ -76,7 +76,7 @@
     ]
   },
   {
-    "einleitung": "Für das Controlling bei der Deutschen Bundesbank bewerben sich Mathematiker und Wirtschaftswissenschaftler mit Bachelor- oder Masterabschluss. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Bewerber ist Mathematiker.</li><li>$B$: Ein Bewerber hat einen Bachelor.</li></ul>Die Wahrscheinlichkeit, dass ein Bewerber einen Bachelor in Wirtschaftswissenschaft hat, beträgt 32,5 %. Die Wahrscheinlichkeit, dass ein Wirtschaftswissenschaftler einen Master hat, beträgt 50 %. Die Wahrscheinlichkeit, dass ein Bewerber einen Master hat, beträgt 64 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Für das Controlling bei der Deutschen Bundesbank bewerben sich Mathematiker und Wirtschaftswissenschaftler mit Bachelor- oder Masterabschluss. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Bewerber ist Mathematiker.</li><li>$B$: Ein Bewerber hat einen Bachelor.</li></ul>Die Wahrscheinlichkeit, dass ein Bewerber einen Bachelor in Wirtschaftswissenschaften hat, beträgt 32,5 %. Die Wahrscheinlichkeit, dass ein Wirtschaftswissenschaftler einen Master hat, beträgt 50 %. Die Wahrscheinlichkeit, dass ein Bewerber einen Master hat, beträgt 64 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
       "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Wirtschaftswissenschaftler einen Master hat, beträgt 50 %.“ beschrieben wird.",
       "Bestimme die Wahrscheinlichkeit, dass ein Mathematiker einen Master hat.",
@@ -133,7 +133,7 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt, beträgt 30 %. Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel nicht gewinnt, beträgt 40 %. Die Wahrscheinlichkeit, dass ein Spiel ein Auswärtsspiel ist und die Mannschaft es nicht gewinnt, beträgt 36,5 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Ein Spiel wird gewonnen.</li></ul>Die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist und gewonnen wird, beträgt 30 %. Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel nicht gewinnt, beträgt 40 %. Die Wahrscheinlichkeit, dass ein Spiel ein Auswärtsspiel ist und nicht gewonnen wird, beträgt 36,5 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
       "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel nicht gewinnt, beträgt 40 %.“ beschrieben wird.",
       "Bestimme die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel gewinnt.",
@@ -361,14 +361,14 @@
     ]
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Die Wahrscheinlichkeit, dass ein Produkt regional ist, beträgt 46 %. Die Wahrscheinlichkeit, dass ein Produkt nicht biologisch ist, aber aus der Region stammt, beträgt 7 %. Die Wahrscheinlichkeit, dass ein Bioprodukt nicht aus der Region stammt, beträgt 40 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Ein Hofladen verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Die Wahrscheinlichkeit, dass ein Produkt regional ist, beträgt 46 %. Die Wahrscheinlichkeit, dass ein Produkt nicht bio ist, aber aus der Region stammt, beträgt 7 %. Die Wahrscheinlichkeit, dass ein Bioprodukt nicht aus der Region stammt, beträgt 40 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
       "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Bioprodukt nicht aus der Region stammt, beträgt 40 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Produkt, das nicht biologisch ist, nicht aus der Region stammt.",
-      "Bestimme die Wahrscheinlichkeit, dass ein regionales Produkt biologisch ist.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Produkt biologisch und regional ist.",
-      "Überprüfe die folgende Behauptung: Ob ein Produkt biologisch ist, hat keinen Einfluss darauf, ob es regional ist.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein regionales Produkt nicht biologisch ist, beträgt 20,0 %."
+      "Bestimme die Wahrscheinlichkeit, dass ein Produkt, das nicht bio ist, nicht aus der Region stammt.",
+      "Bestimme die Wahrscheinlichkeit, dass ein regionales Produkt bio ist.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Produkt bio und regional ist.",
+      "Überprüfe die folgende Behauptung: Ob ein Produkt bio ist, hat keinen Einfluss darauf, ob es regional ist.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein regionales Produkt nicht bio ist, beträgt 20,0 %."
     ],
     "antworten": [
       "{1:MC:~$P_{\\overline{B}}(A)$~$P(A\\cap \\overline{B})$~=$P_A(\\overline{B})$~$P(\\overline{B})$}",

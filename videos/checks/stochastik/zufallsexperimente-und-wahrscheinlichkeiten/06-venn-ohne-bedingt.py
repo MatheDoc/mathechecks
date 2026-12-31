@@ -3,7 +3,7 @@
 Kernidee: Zwei Kreise zerlegen das Rechteck in vier Teilflächen. Erst die markierten Teilflächen benennen, dann
 zusammensetzen; Flächeninhalt = Wahrscheinlichkeit. Oft gibt es mehrere gleichwertige Schreibweisen.
 Beispiel: die beiden Fälle des Musterbeispiels (alles außer der Überlappung; nur die beiden Sicheln).
-Die Ergebnismenge heißt X wie im Diagramm des Trainings.
+Die Ergebnismenge heißt im Video noch X, sonst überall Ω: beim nächsten Rendern omega="X" streichen.
 """
 from manim import BOLD, RIGHT, UP, FadeIn, FadeOut, Write
 

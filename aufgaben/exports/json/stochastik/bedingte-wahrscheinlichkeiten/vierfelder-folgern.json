@@ -329,7 +329,7 @@
     }
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Ein Spiel wird gewonnen.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
     "fragen": [
       "$P(A)$.",
       "$P(\\overline{A} \\cap \\overline{B})$.",
@@ -893,7 +893,7 @@
     }
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
+    "einleitung": "Ein Hofladen verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
     "fragen": [
       "$P(\\overline{B})$.",
       "$P(\\overline{A} \\cap \\overline{B})$.",
@@ -901,7 +901,7 @@
       "$P(B \\cap \\overline{B})$.",
       "die Wahrscheinlichkeit, dass ein Bioprodukt nicht aus der Region stammt.",
       "$P_B(\\overline{A})$.",
-      "Überprüfe die folgende Behauptung: Ob ein Produkt biologisch ist, hat einen Einfluss darauf, ob es regional ist."
+      "Überprüfe die folgende Behauptung: Ob ein Produkt bio ist, hat einen Einfluss darauf, ob es regional ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,2480:0,0001}",

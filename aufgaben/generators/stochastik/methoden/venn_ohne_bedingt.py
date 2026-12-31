@@ -1,6 +1,6 @@
 """Venn-Diagramme interpretieren (ohne bedingte Wahrscheinlichkeiten).
 
-Die Ergebnismenge X zerfällt in vier Teilflächen:
+Die Ergebnismenge Ω zerfällt in vier Teilflächen:
   "a"  = A ∩ B̅,  "ab" = A ∩ B,  "b" = A̅ ∩ B,  "n" = A̅ ∩ B̅.
 
 Pro Aufgabe ist eine Kombination von Teilflächen markiert (Plotly-Spec ``venn``,
@@ -49,7 +49,7 @@ _ZIELE = [key for key in _FORMEN if key]
 
 _EINLEITUNG = (
     "Gegeben ist das folgende Venn-Diagramm mit den Ereignissen $A$ und $B$ "
-    "in der Ergebnismenge $X$."
+    "in der Ergebnismenge $\\Omega$."
 )
 _FRAGE = (
     "Gib an, welche Wahrscheinlichkeit durch den Inhalt "

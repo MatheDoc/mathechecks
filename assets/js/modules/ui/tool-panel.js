@@ -14,7 +14,7 @@
 // Öffnen/Andocken der Spalte: assets/js/calculator/dock.js (window.toggleCalculatorOverlay).
 
 import { fetchBeispielHtml } from "../beispiel-loader.js?v=20261127-venn";
-import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261228-achsen";
+import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20270102-omega";
 import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261221-blatt";
 
 const CHECK_TOOLS = new Set(["tipps", "beispiel", "ki", "notizen"]);

@@ -42,8 +42,8 @@ def _percent_text(value: float) -> str:
 
 def _given_text(key: str, value: float, scenario, rng: random.Random) -> str:
     if rng.random() < 0.4:
-        return f"die Wahrscheinlichkeit, dass {scenario.prob_texts[key]}, {_percent_text(value)} beträgt"
-    return f"$ {_LATEX[key]} = {_latex_decimal(value)} $"
+        return f"Die Wahrscheinlichkeit, dass {scenario.prob_texts[key]}, beträgt {_percent_text(value)}."
+    return f"$ {_LATEX[key]} = {_latex_decimal(value)} $."
 
 
 def _question_text(key: str, scenario, rng: random.Random) -> str:
@@ -79,8 +79,7 @@ class SylvesterGenerator(TaskGenerator):
 
             einleitung = (
                 ab_intro(scenario)
-                + f"Es ist bekannt, dass {g0}, dass {g1} und dass {g2}. "
-                "Berechne"
+                + f"Außerdem ist bekannt:<ul><li>{g0}</li><li>{g1}</li><li>{g2}</li></ul>Berechne"
             )
 
             fragen = [

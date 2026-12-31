@@ -78,6 +78,11 @@ def _option_text(key: str, scenario) -> str:
     if key == "diag_sum":
         pab   = scenario.prob_texts["pab"]
         pnanb = scenario.prob_texts["pnanb"]
+        # Gemeinsames Subjekt („ein Kunde“) nur einmal nennen; bei zwei Subjekten (Prüfling, Prüfer) bleibt der ganze Satz
+        w1, w2 = pab.split(), pnanb.split()
+        n = next((i for i, w in enumerate(w1) if w[0].isupper()), len(w1)) + 1
+        if w1[:n] == w2[:n] and "Prüfling" not in w1:
+            return f"{pab} oder {' '.join(w2[n:])}"
         return f"{pab} oder {pnanb}"
     if key == "trivial_1":
         return scenario.trivial_1_text

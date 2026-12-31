@@ -294,11 +294,11 @@
     }
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Ein Spiel wird gewonnen.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(A)$.",
       "$P(\\overline{A} \\cap \\overline{B})$.",
-      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist oder die Mannschaft es nicht gewinnt.",
+      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist oder nicht gewonnen wird.",
       "$P(A \\cap \\overline{A})$.",
       "die Wahrscheinlichkeit, dass die Mannschaft ein Auswärtsspiel nicht gewinnt.",
       "$P_{\\overline{B}}(A)$.",
@@ -798,15 +798,15 @@
     }
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Ein Hofladen verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(\\overline{B})$.",
-      "die Wahrscheinlichkeit, dass ein Produkt biologisch ist, aber nicht aus der Region stammt.",
-      "die Wahrscheinlichkeit, dass ein Produkt nicht biologisch oder regional ist.",
+      "die Wahrscheinlichkeit, dass ein Produkt bio ist, aber nicht aus der Region stammt.",
+      "die Wahrscheinlichkeit, dass ein Produkt nicht bio oder regional ist.",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$.",
       "die Wahrscheinlichkeit, dass ein Bioprodukt aus der Region stammt.",
       "$P_{\\overline{B}}(A)$.",
-      "Überprüfe die folgende Behauptung: Ob ein Produkt biologisch ist, hat keinen Einfluss darauf, ob es regional ist."
+      "Überprüfe die folgende Behauptung: Ob ein Produkt bio ist, hat keinen Einfluss darauf, ob es regional ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6429:0,0001}",

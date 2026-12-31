@@ -201,11 +201,11 @@ b) Gib das Ereignis „Der Chip ist gelb und trägt eine ungerade Zahl“ symbol
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
-c) Beschreibe das Ereignis $\overline{A}\cup B$ textuell und gib es in aufzählender Mengenschreibweise an.
+c) Beschreibe das Ereignis $\overline{A}\cup B$ in Worten und gib es in aufzählender Mengenschreibweise an.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
-d) Beschreibe das Ereignis $\lbrace \mathrm{R1},\mathrm{R3},\mathrm{R5},\mathrm{G2}\rbrace$ textuell und symbolisch.
+d) Beschreibe das Ereignis $\lbrace \mathrm{R1},\mathrm{R3},\mathrm{R5},\mathrm{G2}\rbrace$ in Worten und symbolisch.
 
 <div class="ab-raum" style="--zeilen:3"></div>
 

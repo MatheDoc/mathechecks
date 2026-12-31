@@ -118,7 +118,7 @@ export function vennKontext(markiert) {
     const teil = regionen.length > 0
         ? regionen.map((r) => VENN_KLARTEXT[r]).join(", ")
         : "keine";
-    return `Venn-Diagramm: Ereignisse A und B in der Ergebnismenge X. Markierte Teilflächen: ${teil}.`;
+    return `Venn-Diagramm: Ereignisse A und B in der Ergebnismenge Ω. Markierte Teilflächen: ${teil}.`;
 }
 
 /* ---------- Geometrie ---------- */
@@ -183,7 +183,7 @@ export const VENN_FARBEN = {
  * @param {boolean}  [opts.interaktiv=false] – Teilflächen reagieren auf Hover/Klick (Skript-Widget);
  *                                            sonst kein Hover, damit Aufgaben nichts verraten
  * @param {string}   [opts.hoverRegion]  – zusätzlich hervorgehobene Teilfläche (Widget)
- * @param {string}   [opts.labelA="A"], [opts.labelB="B"], [opts.labelX="X"]
+ * @param {string}   [opts.labelA="A"], [opts.labelB="B"], [opts.labelX="Ω"]
  * @param {string}   [opts.titel=""]
  * @param {number}   [opts.hoehe=280]
  * @returns {{data: object[], layout: object}}
@@ -194,7 +194,7 @@ export function buildVennFigure({
     hoverRegion = null,
     labelA = "A",
     labelB = "B",
-    labelX = "X",
+    labelX = "Ω",
     titel = "",
     hoehe = 280,
 } = {}) {
@@ -250,6 +250,7 @@ export function buildVennFigure({
         showgrid: false,
         zeroline: false,
         fixedrange: true,
+        constrain: "domain", // sonst dehnt Plotly den Bereich, und das Diagramm bleibt nach dem Einpassen klein
     };
 
     const layout = {

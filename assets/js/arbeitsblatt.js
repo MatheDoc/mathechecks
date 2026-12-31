@@ -16,8 +16,8 @@
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
 // Lösungen bei den Aufgaben (zweiter Schalter): modules/arbeitsblatt-loesungen.js. Antworten der Bausteine stehen dafür
 // am Feld: data-wert (Lücke, Zelle), data-richtig (Ankreuzkästchen).
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261228-achsen";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261228-achsen";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20270102-omega";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20270102-omega";
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261228-achsen";

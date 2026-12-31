@@ -18,7 +18,7 @@ permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/
 - $M$: Der ausgeloste Gast hat ein eigenes Spiel mitgebracht.
 - $T$: Der ausgeloste Gast nimmt am Würfelturnier teil.
 
-Das Diagramm ordnet die Gäste. Das Rechteck $X$ steht für alle Gäste, der Kreis $M$ für alle, die ein eigenes Spiel mitgebracht haben, der Kreis $T$ für alle, die am Turnier teilnehmen. Vier Gäste sind schon eingetragen.
+Das Diagramm ordnet die Gäste. Das Rechteck $\Omega$ steht für alle Gäste, der Kreis $M$ für alle, die ein eigenes Spiel mitgebracht haben, der Kreis $T$ für alle, die am Turnier teilnehmen. Vier Gäste sind schon eingetragen.
 
 <div style="margin:2mm 0" markdown="0">{% include venn-druck.html leer=true label_a="M" label_b="T" breite="105mm" schrift="4.2" text_a="Emil" text_ab="Fatma" text_b="Greta" text_n="Hasan" %}</div>
 </div>
@@ -51,7 +51,7 @@ b) Ida gehört zu Fatma in die Überlappung der beiden Kreise, Jonas zu Greta in
 </section>
 
 <div class="ab-info" markdown="1">
-Ein solches Diagramm heißt **Venn-Diagramm**. Das Rechteck stellt die Ergebnismenge dar, die hier $X$ heißt (oft auch $\Omega$ genannt), die Kreise stellen Ereignisse dar. Zwei Ereignisse $A$ und $B$ zerlegen das Rechteck in vier Teilflächen ($\cap$ bedeutet „und“, der Querstrich „nicht“):
+Ein solches Diagramm heißt **Venn-Diagramm**. Das Rechteck stellt die Ergebnismenge dar, die hier $\Omega$ heißt (manchmal auch $X$ genannt), die Kreise stellen Ereignisse dar. Zwei Ereignisse $A$ und $B$ zerlegen das Rechteck in vier Teilflächen ($\cap$ bedeutet „und“, der Querstrich „nicht“):
 
 <div style="margin:2mm 0" markdown="0">{% include venn-druck.html leer=true ereignisse=true breite="88mm" schrift="4.6" %}</div>
 
@@ -220,8 +220,8 @@ b) Welche der vier üblichen Teilflächen fehlt jeweils? Allgemein gilt $P(A\cup
 a)
 
 <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:4mm 3mm; margin:2mm 0 4mm; break-inside:avoid" markdown="0">
-<div style="text-align:center"><p style="margin:0 0 1mm">$A$ und $B$</p><svg viewBox="-0.5 -0.5 101 61" style="display:block; width:60mm; height:auto; margin:0 auto" font-family="Arial, sans-serif" font-size="6" text-anchor="middle" fill="#1a1a2e"><g fill="none" stroke="#1a1a2e" stroke-width="0.6"><rect width="100" height="60"/><circle cx="28" cy="32" r="18"/><circle cx="72" cy="32" r="18"/></g><text x="10" y="14">A</text><text x="90" y="14">B</text><text x="4.5" y="7">X</text><text x="28" y="34">6, 7, 8</text><text x="72" y="34">1, 2</text><text x="50" y="57">3, 4, 5</text></svg></div>
-<div style="text-align:center"><p style="margin:0 0 1mm">$A$ und $C$</p><svg viewBox="-0.5 -0.5 101 61" style="display:block; width:60mm; height:auto; margin:0 auto" font-family="Arial, sans-serif" font-size="6" text-anchor="middle" fill="#1a1a2e"><g fill="none" stroke="#1a1a2e" stroke-width="0.6"><rect width="100" height="60"/><circle cx="45" cy="30" r="25"/><circle cx="53" cy="30" r="12"/></g><text x="19" y="14">A</text><text x="53" y="25">C</text><text x="4.5" y="7">X</text><text x="30" y="33">6</text><text x="53" y="35">7, 8</text><text x="82" y="50">1, 2, 3, 4, 5</text></svg></div>
+<div style="text-align:center"><p style="margin:0 0 1mm">$A$ und $B$</p><svg viewBox="-0.5 -0.5 101 61" style="display:block; width:60mm; height:auto; margin:0 auto" font-family="Arial, sans-serif" font-size="6" text-anchor="middle" fill="#1a1a2e"><g fill="none" stroke="#1a1a2e" stroke-width="0.6"><rect width="100" height="60"/><circle cx="28" cy="32" r="18"/><circle cx="72" cy="32" r="18"/></g><text x="10" y="14">A</text><text x="90" y="14">B</text><text x="4.5" y="7">Ω</text><text x="28" y="34">6, 7, 8</text><text x="72" y="34">1, 2</text><text x="50" y="57">3, 4, 5</text></svg></div>
+<div style="text-align:center"><p style="margin:0 0 1mm">$A$ und $C$</p><svg viewBox="-0.5 -0.5 101 61" style="display:block; width:60mm; height:auto; margin:0 auto" font-family="Arial, sans-serif" font-size="6" text-anchor="middle" fill="#1a1a2e"><g fill="none" stroke="#1a1a2e" stroke-width="0.6"><rect width="100" height="60"/><circle cx="45" cy="30" r="25"/><circle cx="53" cy="30" r="12"/></g><text x="19" y="14">A</text><text x="53" y="25">C</text><text x="4.5" y="7">Ω</text><text x="30" y="33">6</text><text x="53" y="35">7, 8</text><text x="82" y="50">1, 2, 3, 4, 5</text></svg></div>
 </div>
 
 b) Bei $A$ und $B$ fehlt die Überlappung $A\cap B$, denn keine Zahl ist zugleich größer als 5 und kleiner als 3. Deshalb gilt $P(A\cup B)=P(A)+P(B)$.

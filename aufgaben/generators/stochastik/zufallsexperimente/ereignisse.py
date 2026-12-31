@@ -154,13 +154,13 @@ class EreignisseBeschreibenGenerator(TaskGenerator):
                     fragen.append(f"Gib das Ereignis ${symbol(key, True)}$ in aufzählender Mengenschreibweise an.")
                     antworten.append(optionen(key, lambda k: f"${menge(k)}$"))
                 elif richtung == "symbol_text":
-                    fragen.append(f"Beschreibe das Ereignis ${symbol(key, True)}$ textuell.")
+                    fragen.append(f"Beschreibe das Ereignis ${symbol(key, True)}$ in Worten.")
                     antworten.append(optionen(key, text))
                 elif richtung == "menge_symbol":
                     fragen.append(f"Gib das Ereignis ${menge(key)}$ in symbolischer Schreibweise an.")
                     antworten.append(optionen(key, lambda k: f"${symbol(k)}$"))
                 else:
-                    fragen.append(f"Beschreibe das Ereignis ${menge(key)}$ textuell.")
+                    fragen.append(f"Beschreibe das Ereignis ${menge(key)}$ in Worten.")
                     antworten.append(optionen(key, text))
 
             einleitung = (

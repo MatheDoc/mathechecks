@@ -1,12 +1,12 @@
 [
   {
-    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. In einer Erhebung wurden insgesamt 259 Fälle beobachtet: 83 Fälle, in denen ein Auftrag von einem Großkunden stammt und Premium-Qualität erfordert; 34 Fälle, in denen ein Auftrag von einem Großkunden stammt und Basis-Qualität erfordert; 85 Fälle, in denen ein Auftrag von einem Kleinkunden stammt und Premium-Qualität erfordert; 57 Fälle, in denen ein Auftrag von einem Kleinkunden stammt und Basis-Qualität erfordert. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Unter den letzten 259 Aufträgen waren 83 Premium- und 34 Basis-Aufträge von Großkunden sowie 85 Premium- und 57 Basis-Aufträge von Kleinkunden. Einer dieser Aufträge wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Auftrag von einem Kleinkunden stammt.",
-      "ein Auftrag von einem Kleinkunden stammt und Basis-Qualität erfordert.",
-      "ein Auftrag von einem Großkunden stammt oder Premium-Qualität erfordert.",
-      "ein Auftrag entweder von einem Großkunden stammt oder Premium-Qualität erfordert.",
-      "ein Auftrag weder von einem Kleinkunden stammt noch Basis-Qualität erfordert."
+      "der Auftrag von einem Kleinkunden stammt.",
+      "der Auftrag von einem Kleinkunden stammt und Basis-Qualität erfordert.",
+      "der Auftrag von einem Großkunden stammt oder Premium-Qualität erfordert.",
+      "der Auftrag entweder von einem Großkunden stammt oder Premium-Qualität erfordert.",
+      "der Auftrag weder von einem Kleinkunden stammt noch Basis-Qualität erfordert."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,5483:0,0010}",
@@ -17,13 +17,13 @@
     ]
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. In einer Erhebung wurden insgesamt 260 Fälle beobachtet: 164 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und einen Sitzplatz reserviert hat; 73 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und keinen Sitzplatz reserviert hat; 5 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und einen Sitzplatz reserviert hat; 18 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und keinen Sitzplatz reserviert hat. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Von 260 Passagieren haben 164 einen gültigen Fahrschein und einen reservierten Sitzplatz, 73 nur einen gültigen Fahrschein, 5 nur einen reservierten Sitzplatz und 18 weder das eine noch das andere. Einer dieser Passagiere wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Passagier keinen Sitzplatz reserviert hat.",
-      "ein Passagier einen gültigen Fahrschein hat und einen Sitzplatz reserviert hat.",
-      "ein Passagier keinen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat.",
-      "ein Passagier entweder einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat.",
-      "ein Passagier weder einen gültigen Fahrschein hat noch einen Sitzplatz reserviert hat."
+      "der Passagier keinen Sitzplatz reserviert hat.",
+      "der Passagier einen gültigen Fahrschein hat und einen Sitzplatz reserviert hat.",
+      "der Passagier keinen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat.",
+      "der Passagier entweder einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat.",
+      "der Passagier weder einen gültigen Fahrschein hat noch einen Sitzplatz reserviert hat."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,3500:0,0010}",
@@ -34,13 +34,13 @@
     ]
   },
   {
-    "einleitung": "Ein Eisstand bietet Getränke an: Schokolade und Kaffee, jeweils entweder heiß oder kalt zubereitet. In einer Erhebung wurden insgesamt 213 Fälle beobachtet: 49 Fälle, in denen ein Kunde eine heiße Schokolade bestellt; 78 Fälle, in denen ein Kunde eine Eisschokolade bestellt; 19 Fälle, in denen ein Kunde einen heißen Kaffee bestellt; 67 Fälle, in denen ein Kunde einen Eiskaffee bestellt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Eisstand bietet Getränke an: Schokolade und Kaffee, jeweils entweder heiß oder kalt zubereitet. An einem Sonntag bestellen 213 Kunden je ein Getränk: 49 eine heiße Schokolade, 78 eine Eisschokolade, 19 einen heißen Kaffee und 67 einen Eiskaffee. Einer dieser Kunden wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Kunde ein heißes Getränk bestellt.",
-      "ein Kunde eine Eisschokolade bestellt.",
-      "ein Kunde einen Kaffee oder ein heißes Getränk bestellt.",
-      "ein Kunde entweder einen Kaffee bestellt oder ein heißes Getränk bestellt.",
-      "ein Kunde weder eine Schokolade noch ein heißes Getränk bestellt."
+      "der Kunde ein heißes Getränk bestellt.",
+      "der Kunde eine Eisschokolade bestellt.",
+      "der Kunde einen Kaffee oder ein heißes Getränk bestellt.",
+      "der Kunde entweder einen Kaffee bestellt oder ein heißes Getränk bestellt.",
+      "der Kunde weder eine Schokolade noch ein heißes Getränk bestellt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,3192:0,0010}",
@@ -51,13 +51,13 @@
     ]
   },
   {
-    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. In einer Erhebung wurden insgesamt 207 Fälle beobachtet: 41 Fälle, in denen ein Paket als Expresssendung verschickt und am Tag nach der Abgabe zugestellt wird; 2 Fälle, in denen ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird; 100 Fälle, in denen ein Paket als Standardsendung verschickt und am Tag nach der Abgabe zugestellt wird; 64 Fälle, in denen ein Paket als Standardsendung verschickt und nicht am Tag nach der Abgabe zugestellt wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Unter 207 Paketen sind 41 Expresssendungen, die am Tag nach der Abgabe zugestellt werden, und 2, die später ankommen. Dazu kommen 100 Standardsendungen, die am Tag nach der Abgabe zugestellt werden, und 64, die später ankommen. Eines dieser Pakete wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Paket am Tag nach der Abgabe zugestellt wird.",
-      "ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird.",
-      "ein Paket als Expresssendung verschickt oder nicht am Tag nach der Abgabe zugestellt wird.",
-      "ein Paket entweder als Expresssendung verschickt wird oder am Tag nach der Abgabe zugestellt wird.",
-      "ein Paket weder als Expresssendung verschickt noch am Tag nach der Abgabe zugestellt wird."
+      "das Paket am Tag nach der Abgabe zugestellt wird.",
+      "das Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird.",
+      "das Paket als Expresssendung verschickt oder nicht am Tag nach der Abgabe zugestellt wird.",
+      "das Paket entweder als Expresssendung verschickt wird oder am Tag nach der Abgabe zugestellt wird.",
+      "das Paket weder als Expresssendung verschickt noch am Tag nach der Abgabe zugestellt wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6812:0,0010}",
@@ -68,13 +68,13 @@
     ]
   },
   {
-    "einleitung": "Für das Controlling bei der Deutschen Bundesbank bewerben sich Mathematiker und Wirtschaftswissenschaftler mit Bachelor- oder Masterabschluss. In einer Erhebung wurden insgesamt 217 Fälle beobachtet: 17 Fälle, in denen ein Bewerber einen Bachelor in Mathematik hat; 24 Fälle, in denen ein Bewerber einen Master in Mathematik hat; 88 Fälle, in denen ein Bewerber einen Bachelor in Wirtschaftswissenschaft hat; 88 Fälle, in denen ein Bewerber einen Master in Wirtschaftswissenschaften hat. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Für das Controlling bei der Deutschen Bundesbank bewerben sich Mathematiker und Wirtschaftswissenschaftler mit Bachelor- oder Masterabschluss. Von 217 Bewerbern haben 17 einen Bachelor und 24 einen Master in Mathematik, 88 einen Bachelor und 88 einen Master in Wirtschaftswissenschaften. Einer dieser Bewerber wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Bewerber Wirtschaftswissenschaftler ist.",
-      "ein Bewerber einen Bachelor in Wirtschaftswissenschaft hat.",
-      "ein Bewerber Mathematiker ist oder einen Bachelor hat.",
-      "ein Bewerber entweder Wirtschaftswissenschaftler ist oder einen Bachelor hat.",
-      "ein Bewerber weder Wirtschaftswissenschaftler ist noch einen Master hat."
+      "der Bewerber Wirtschaftswissenschaftler ist.",
+      "der Bewerber einen Bachelor in Wirtschaftswissenschaften hat.",
+      "der Bewerber Mathematiker ist oder einen Bachelor hat.",
+      "der Bewerber entweder Wirtschaftswissenschaftler ist oder einen Bachelor hat.",
+      "der Bewerber weder Wirtschaftswissenschaftler ist noch einen Master hat."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,8111:0,0010}",
@@ -85,7 +85,7 @@
     ]
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. In einer Erhebung wurden insgesamt 241 Fälle beobachtet: 149 Fälle, in denen der Prüfling besteht und der Prüfer ausgeschlafen ist; 39 Fälle, in denen der Prüfling besteht und der Prüfer nicht ausgeschlafen ist; 37 Fälle, in denen der Prüfling durchfällt und der Prüfer ausgeschlafen ist; 16 Fälle, in denen der Prüfling durchfällt und der Prüfer nicht ausgeschlafen ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Von 241 Prüflingen bestehen 149 bei einem ausgeschlafenen und 39 bei einem nicht ausgeschlafenen Prüfer, 37 fallen bei einem ausgeschlafenen und 16 bei einem nicht ausgeschlafenen Prüfer durch. Eine dieser Prüfungen wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "der Prüfer nicht ausgeschlafen ist.",
       "der Prüfling durchfällt und der Prüfer ausgeschlafen ist.",
@@ -102,13 +102,13 @@
     ]
   },
   {
-    "einleitung": "In einem Sportgeschäft werden Hanteln aus Metall und Kunststoff angeboten. Zur Schonung der Handgelenke sind einige Hanteln zudem mit einem drehbaren Griff ausgestattet. In einer Erhebung wurden insgesamt 160 Fälle beobachtet: 67 Fälle, in denen eine Hantel aus Metall ist und einen drehbaren Griff hat; 14 Fälle, in denen eine Hantel aus Metall ist und keinen drehbaren Griff hat; 32 Fälle, in denen eine Hantel aus Kunststoff ist und einen drehbaren Griff hat; 47 Fälle, in denen eine Hantel aus Kunststoff ist und keinen drehbaren Griff hat. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "In einem Sportgeschäft werden Hanteln aus Metall und Kunststoff angeboten. Zur Schonung der Handgelenke sind einige Hanteln zudem mit einem drehbaren Griff ausgestattet. Auf Lager sind 160 Hanteln: 67 aus Metall mit und 14 aus Metall ohne drehbaren Griff, 32 aus Kunststoff mit und 47 aus Kunststoff ohne drehbaren Griff. Eine dieser Hanteln wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "eine Hantel einen drehbaren Griff hat.",
-      "eine Hantel aus Metall ist und einen drehbaren Griff hat.",
-      "eine Hantel aus Kunststoff ist oder keinen drehbaren Griff hat.",
-      "eine Hantel entweder aus Metall ist oder keinen drehbaren Griff hat.",
-      "eine Hantel weder aus Metall ist noch einen drehbaren Griff hat."
+      "die Hantel einen drehbaren Griff hat.",
+      "die Hantel aus Metall ist und einen drehbaren Griff hat.",
+      "die Hantel aus Kunststoff ist oder keinen drehbaren Griff hat.",
+      "die Hantel entweder aus Metall ist oder keinen drehbaren Griff hat.",
+      "die Hantel weder aus Metall ist noch einen drehbaren Griff hat."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6188:0,0010}",
@@ -119,13 +119,13 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. In einer Erhebung wurden insgesamt 268 Fälle beobachtet: 78 Fälle, in denen ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt; 48 Fälle, in denen ein Spiel ein Heimspiel ist und die Mannschaft es nicht gewinnt; 74 Fälle, in denen ein Spiel ein Auswärtsspiel ist und die Mannschaft es gewinnt; 68 Fälle, in denen ein Spiel ein Auswärtsspiel ist und die Mannschaft es nicht gewinnt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Von ihren letzten 268 Spielen hat sie 78 Heimspiele gewonnen und 48 nicht gewonnen, dazu 74 Auswärtsspiele gewonnen und 68 nicht gewonnen. Eines dieser Spiele wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "die Mannschaft ein Spiel nicht gewinnt.",
-      "ein Spiel ein Heimspiel ist und die Mannschaft es nicht gewinnt.",
-      "ein Spiel ein Auswärtsspiel ist oder die Mannschaft es nicht gewinnt.",
-      "entweder ein Spiel ein Heimspiel ist oder die Mannschaft ein Spiel nicht gewinnt.",
-      "ein Spiel weder ein Heimspiel ist noch von der Mannschaft gewonnen wird."
+      "das Spiel nicht gewonnen wird.",
+      "das Spiel ein Heimspiel ist und nicht gewonnen wird.",
+      "das Spiel ein Auswärtsspiel ist oder nicht gewonnen wird.",
+      "das Spiel entweder ein Heimspiel ist oder nicht gewonnen wird.",
+      "das Spiel weder ein Heimspiel ist noch gewonnen wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4328:0,0010}",
@@ -136,13 +136,13 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erfasst, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. In einer Erhebung wurden insgesamt 202 Fälle beobachtet: 67 Fälle, in denen ein Mitarbeiter in Vollzeit und im Home-Office arbeitet; 28 Fälle, in denen ein Mitarbeiter in Teilzeit und im Home-Office arbeitet; 13 Fälle, in denen ein Mitarbeiter in Vollzeit und in Präsenz arbeitet; 94 Fälle, in denen ein Mitarbeiter in Teilzeit und in Präsenz arbeitet. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Unternehmen erfasst, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Von 202 Mitarbeitern arbeiten 67 in Vollzeit und 28 in Teilzeit im Home-Office, 13 in Vollzeit und 94 in Teilzeit in Präsenz. Einer dieser Mitarbeiter wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Mitarbeiter im Home-Office arbeitet.",
-      "ein Mitarbeiter in Teilzeit und im Home-Office arbeitet.",
-      "ein Mitarbeiter in Präsenz oder in Teilzeit arbeitet.",
-      "ein Mitarbeiter entweder im Home-Office arbeitet oder in Vollzeit arbeitet.",
-      "ein Mitarbeiter weder in Präsenz noch in Teilzeit arbeitet."
+      "der Mitarbeiter im Home-Office arbeitet.",
+      "der Mitarbeiter in Teilzeit und im Home-Office arbeitet.",
+      "der Mitarbeiter in Präsenz oder in Teilzeit arbeitet.",
+      "der Mitarbeiter entweder im Home-Office arbeitet oder in Vollzeit arbeitet.",
+      "der Mitarbeiter weder in Präsenz noch in Teilzeit arbeitet."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4703:0,0010}",
@@ -153,13 +153,13 @@
     ]
   },
   {
-    "einleitung": "Die Geschäftsleitung eines Restaurants interessiert sich dafür, wie kinderfreundlich die konkurrierenden Restaurants der Stadt sind. In einer Erhebung wurden insgesamt 174 Fälle beobachtet: 18 Fälle, in denen ein Restaurant über einen Biergarten und eine Spielecke verfügt; 12 Fälle, in denen ein Restaurant über einen Biergarten, aber über keine Spielecke verfügt; 63 Fälle, in denen ein Restaurant über keinen Biergarten, aber über eine Spielecke verfügt; 81 Fälle, in denen ein Restaurant weder über einen Biergarten noch über eine Spielecke verfügt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Die Geschäftsleitung eines Restaurants interessiert sich dafür, wie kinderfreundlich die konkurrierenden Restaurants der Stadt sind. Von 174 Restaurants haben 18 einen Biergarten und eine Spielecke, 12 nur einen Biergarten, 63 nur eine Spielecke und 81 keins von beidem. Eines dieser Restaurants wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Restaurant über einen Biergarten verfügt.",
-      "ein Restaurant über keinen Biergarten, aber über eine Spielecke verfügt.",
-      "ein Restaurant über einen Biergarten oder eine Spielecke verfügt.",
-      "ein Restaurant entweder über keinen Biergarten verfügt oder über keine Spielecke verfügt.",
-      "ein Restaurant weder über einen Biergarten noch über eine Spielecke verfügt."
+      "das Restaurant über einen Biergarten verfügt.",
+      "das Restaurant über keinen Biergarten, aber über eine Spielecke verfügt.",
+      "das Restaurant über einen Biergarten oder eine Spielecke verfügt.",
+      "das Restaurant entweder über keinen Biergarten verfügt oder über keine Spielecke verfügt.",
+      "das Restaurant weder über einen Biergarten noch über eine Spielecke verfügt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,1724:0,0010}",
@@ -170,13 +170,13 @@
     ]
   },
   {
-    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Markenprodukte oder günstige No-Name-Produkte erhältlich. In einer Erhebung wurden insgesamt 244 Fälle beobachtet: 55 Fälle, in denen ein Kunde ein nachhaltiges Markenprodukt kauft; 34 Fälle, in denen ein Kunde ein nachhaltiges No-Name-Produkt kauft; 94 Fälle, in denen ein Kunde ein konventionelles Markenprodukt kauft; 61 Fälle, in denen ein Kunde ein konventionelles No-Name-Produkt kauft. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Markenprodukte oder günstige No-Name-Produkte erhältlich. In einer Woche kaufen 244 Kunden Holzkohle: 55 ein nachhaltiges Markenprodukt, 34 ein nachhaltiges No-Name-Produkt, 94 ein konventionelles Markenprodukt und 61 ein konventionelles No-Name-Produkt. Einer dieser Kunden wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Kunde ein Markenprodukt kauft.",
-      "ein Kunde ein nachhaltiges Markenprodukt kauft.",
-      "ein Kunde nachhaltige Holzkohle oder ein No-Name-Produkt kauft.",
-      "ein Kunde entweder nachhaltige Holzkohle kauft oder ein No-Name-Produkt kauft.",
-      "ein Kunde weder nachhaltige Holzkohle noch ein Markenprodukt kauft."
+      "der Kunde ein Markenprodukt kauft.",
+      "der Kunde ein nachhaltiges Markenprodukt kauft.",
+      "der Kunde nachhaltige Holzkohle oder ein No-Name-Produkt kauft.",
+      "der Kunde entweder nachhaltige Holzkohle kauft oder ein No-Name-Produkt kauft.",
+      "der Kunde weder nachhaltige Holzkohle noch ein Markenprodukt kauft."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6107:0,0010}",
@@ -187,7 +187,7 @@
     ]
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. In einer Erhebung wurden insgesamt 179 Fälle beobachtet: 67 Fälle, in denen weiße, matte Farbe im Sonderangebot ist; 65 Fälle, in denen weiße, glänzende Farbe im Sonderangebot ist; 27 Fälle, in denen beige, matte Farbe im Sonderangebot ist; 20 Fälle, in denen beige, glänzende Farbe im Sonderangebot ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Das Angebot wechselt täglich. In den letzten 179 Tagen war 67-mal weiße, matte Farbe im Sonderangebot, 65-mal weiße, glänzende, 27-mal beige, matte und 20-mal beige, glänzende. Einer dieser Tage wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "beige Farbe im Sonderangebot ist.",
       "beige, glänzende Farbe im Sonderangebot ist.",
@@ -204,13 +204,13 @@
     ]
   },
   {
-    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. In einer Erhebung wurden insgesamt 144 Fälle beobachtet: 7 Fälle, in denen ein Empfänger älter als 60 Jahre ist und auf den Link klickt; 41 Fälle, in denen ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt; 7 Fälle, in denen ein Empfänger höchstens 60 Jahre alt ist und auf den Link klickt; 89 Fälle, in denen ein Empfänger höchstens 60 Jahre alt ist und nicht auf den Link klickt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. Beobachtet werden 144 Empfänger. Von denen, die älter als 60 Jahre sind, klicken 7 auf den Link und 41 nicht. Von den übrigen klicken 7 auf den Link und 89 nicht. Einer dieser Empfänger wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Empfänger auf den Link klickt.",
-      "ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt.",
-      "ein Empfänger älter als 60 Jahre ist oder nicht auf den Link klickt.",
-      "ein Empfänger entweder älter als 60 Jahre ist oder nicht auf den Link klickt.",
-      "ein Empfänger weder älter als 60 Jahre ist noch auf den Link klickt."
+      "der Empfänger auf den Link klickt.",
+      "der Empfänger älter als 60 Jahre ist und nicht auf den Link klickt.",
+      "der Empfänger älter als 60 Jahre ist oder nicht auf den Link klickt.",
+      "der Empfänger entweder älter als 60 Jahre ist oder nicht auf den Link klickt.",
+      "der Empfänger weder älter als 60 Jahre ist noch auf den Link klickt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0972:0,0010}",
@@ -221,13 +221,13 @@
     ]
   },
   {
-    "einleitung": "In einer Glashütte können bei der Herstellung hochwertiger Weingläser zwei Fehler auftreten: Risse und Blaseneinschlüsse. In einer Erhebung wurden insgesamt 3 525 Fälle beobachtet: 6 Fälle, in denen ein Glas beide Fehler aufweist; 100 Fälle, in denen ein Glas einen Riss, aber keinen Blaseneinschluss hat; 103 Fälle, in denen ein Glas keinen Riss, aber einen Blaseneinschluss hat; 3 316 Fälle, in denen ein Glas keinen Fehler aufweist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "In einer Glashütte können bei der Herstellung hochwertiger Weingläser zwei Fehler auftreten: Risse und Blaseneinschlüsse. Von 3 525 Gläsern haben 6 beide Fehler, 100 nur einen Riss, 103 nur einen Blaseneinschluss und 3 316 keinen Fehler. Eines dieser Gläser wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Glas einen Blaseneinschluss hat.",
-      "ein Glas einen Riss, aber keinen Blaseneinschluss hat.",
-      "ein Glas keinen Riss oder einen Blaseneinschluss hat.",
-      "ein Glas entweder einen Riss hat oder einen Blaseneinschluss hat.",
-      "ein Glas weder einen Riss noch einen Blaseneinschluss hat."
+      "das Glas einen Blaseneinschluss hat.",
+      "das Glas einen Riss, aber keinen Blaseneinschluss hat.",
+      "das Glas keinen Riss oder einen Blaseneinschluss hat.",
+      "das Glas entweder einen Riss hat oder einen Blaseneinschluss hat.",
+      "das Glas weder einen Riss noch einen Blaseneinschluss hat."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0309:0,0010}",
@@ -238,13 +238,13 @@
     ]
   },
   {
-    "einleitung": "Amalia sucht auf einer Online-Partnerbörse den Mann fürs Leben. Neben der äußerlichen Attraktivität ist es für sie wichtig, dass ihr Partner nicht raucht. In einer Erhebung wurden insgesamt 225 Fälle beobachtet: 26 Fälle, in denen ein vorgeschlagener Partner ein attraktiver Raucher ist; 62 Fälle, in denen ein vorgeschlagener Partner ein attraktiver Nichtraucher ist; 52 Fälle, in denen ein vorgeschlagener Partner ein unattraktiver Raucher ist; 85 Fälle, in denen ein vorgeschlagener Partner ein unattraktiver Nichtraucher ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Amalia sucht auf einer Online-Partnerbörse den Mann fürs Leben. Neben der äußerlichen Attraktivität ist es für sie wichtig, dass ihr Partner nicht raucht. Von 225 vorgeschlagenen Partnern findet sie 26 Raucher und 62 Nichtraucher attraktiv, 52 Raucher und 85 Nichtraucher unattraktiv. Einer dieser Partner wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein vorgeschlagener Partner attraktiv ist.",
-      "ein vorgeschlagener Partner ein unattraktiver Raucher ist.",
-      "ein vorgeschlagener Partner unattraktiv ist oder nicht raucht.",
-      "ein vorgeschlagener Partner entweder attraktiv ist oder nicht raucht.",
-      "ein vorgeschlagener Partner weder attraktiv ist noch raucht."
+      "der Partner attraktiv ist.",
+      "der Partner ein unattraktiver Raucher ist.",
+      "der Partner unattraktiv ist oder nicht raucht.",
+      "der Partner entweder attraktiv ist oder nicht raucht.",
+      "der Partner weder attraktiv ist noch raucht."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,3911:0,0010}",
@@ -255,13 +255,13 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. In einer Erhebung wurden insgesamt 1 160 Fälle beobachtet: 44 Fälle, in denen eine Smartwatch fehlerfrei ist und aussortiert wird; 1 046 Fälle, in denen eine Smartwatch fehlerfrei ist und nicht aussortiert wird; 66 Fälle, in denen eine Smartwatch fehlerhaft ist und aussortiert wird; 4 Fälle, in denen eine Smartwatch fehlerhaft ist und nicht aussortiert wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Getestet werden 1 160 Smartwatches. Von den fehlerfreien werden 44 aussortiert und 1 046 nicht, von den fehlerhaften werden 66 aussortiert und 4 nicht. Eine dieser Smartwatches wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "eine Smartwatch fehlerfrei ist.",
-      "eine Smartwatch fehlerfrei ist und aussortiert wird.",
-      "eine Smartwatch fehlerfrei ist oder nicht aussortiert wird.",
-      "eine Smartwatch entweder fehlerhaft ist oder aussortiert wird.",
-      "eine Smartwatch weder fehlerfrei ist noch aussortiert wird."
+      "die Smartwatch fehlerfrei ist.",
+      "die Smartwatch fehlerfrei ist und aussortiert wird.",
+      "die Smartwatch fehlerfrei ist oder nicht aussortiert wird.",
+      "die Smartwatch entweder fehlerhaft ist oder aussortiert wird.",
+      "die Smartwatch weder fehlerfrei ist noch aussortiert wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,9397:0,0010}",
@@ -272,7 +272,7 @@
     ]
   },
   {
-    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, ob große oder kleine Pommes bestellt werden und ob dazu Ketchup oder Mayonnaise gewünscht wird. In einer Erhebung wurden insgesamt 235 Fälle beobachtet: 54 Fälle, in denen eine große Pommes mit Ketchup bestellt wird; 56 Fälle, in denen eine große Pommes mit Mayonnaise bestellt wird; 75 Fälle, in denen eine kleine Pommes mit Ketchup bestellt wird; 50 Fälle, in denen eine kleine Pommes mit Mayonnaise bestellt wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, ob große oder kleine Pommes bestellt werden und ob dazu Ketchup oder Mayonnaise gewünscht wird. An einem Tag gehen 235 Bestellungen ein: 54-mal große Pommes mit Ketchup, 56-mal große mit Mayonnaise, 75-mal kleine mit Ketchup und 50-mal kleine mit Mayonnaise. Eine dieser Bestellungen wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "eine Pommes mit Ketchup bestellt wird.",
       "eine kleine Pommes mit Mayonnaise bestellt wird.",
@@ -289,13 +289,13 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen verkauft neue und gebrauchte Beamer. In einer Erhebung wurden insgesamt 226 Fälle beobachtet: 9 Fälle, in denen ein Kunde Neuware kauft und diese reklamiert; 88 Fälle, in denen ein Kunde Neuware kauft und diese nicht reklamiert; 13 Fälle, in denen ein Kunde Gebrauchtware kauft und diese reklamiert; 116 Fälle, in denen ein Kunde Gebrauchtware kauft und diese nicht reklamiert. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Unternehmen verkauft neue und gebrauchte Beamer. In einem Jahr kaufen 226 Kunden je einen Beamer. Von den Käufern der Neuware reklamieren 9 das Gerät und 88 nicht, von den Käufern der Gebrauchtware 13 und 116 nicht. Einer dieser Kunden wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Kunde ein Produkt nicht reklamiert.",
-      "ein Kunde Neuware kauft und diese nicht reklamiert.",
-      "ein Kunde Gebrauchtware kauft oder die Ware reklamiert.",
-      "ein Kunde entweder Neuware kauft oder ein Produkt reklamiert.",
-      "ein Kunde weder Neuware kauft noch ein Produkt reklamiert."
+      "der Kunde ein Produkt nicht reklamiert.",
+      "der Kunde Neuware kauft und diese nicht reklamiert.",
+      "der Kunde Gebrauchtware kauft oder die Ware reklamiert.",
+      "der Kunde entweder Neuware kauft oder ein Produkt reklamiert.",
+      "der Kunde weder Neuware kauft noch ein Produkt reklamiert."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,9027:0,0010}",
@@ -306,13 +306,13 @@
     ]
   },
   {
-    "einleitung": "Eine Influencerin stellt ihren Followern zwei neue Lippenstifte vor: Ambition und Bonny. Sie möchte wissen, wie die beiden Lippenstifte ankommen. In einer Erhebung wurden insgesamt 201 Fälle beobachtet: 18 Fälle, in denen einem Follower beide Lippenstifte gefallen; 58 Fälle, in denen einem Follower Ambition gefällt, Bonny aber nicht; 58 Fälle, in denen einem Follower Bonny gefällt, Ambition aber nicht; 67 Fälle, in denen einem Follower keiner der Lippenstifte gefällt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Influencerin stellt ihren Followern zwei neue Lippenstifte vor: Ambition und Bonny. Sie möchte wissen, wie die beiden Lippenstifte ankommen. An der Umfrage nehmen 201 Follower teil: 18 gefallen beide Lippenstifte, 58 nur Ambition, 58 nur Bonny und 67 keiner von beiden. Einer dieser Follower wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "einem Follower Bonny nicht gefällt.",
-      "einem Follower Bonny gefällt, Ambition aber nicht.",
-      "einem Follower mindestens einer der beiden Lippenstifte nicht gefällt.",
-      "einem Follower entweder Ambition nicht gefällt oder Bonny nicht gefällt.",
-      "einem Follower weder Ambition noch Bonny gefällt."
+      "dem Follower Bonny nicht gefällt.",
+      "dem Follower Bonny gefällt, Ambition aber nicht.",
+      "dem Follower mindestens einer der beiden Lippenstifte nicht gefällt.",
+      "dem Follower entweder Ambition nicht gefällt oder Bonny nicht gefällt.",
+      "dem Follower weder Ambition noch Bonny gefällt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6219:0,0010}",
@@ -323,13 +323,13 @@
     ]
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. In einer Erhebung wurden insgesamt 243 Fälle beobachtet: 74 Fälle, in denen ein Produkt biologisch und regional ist; 75 Fälle, in denen ein Produkt biologisch ist, aber nicht aus der Region stammt; 51 Fälle, in denen ein Produkt nicht biologisch ist, aber aus der Region stammt; 43 Fälle, in denen ein Produkt nicht biologisch und nicht regional ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Hofladen verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Von 243 Produkten sind 74 bio und regional, 75 nur bio, 51 nur regional und 43 weder bio noch regional. Eines dieser Produkte wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Produkt regional ist.",
-      "ein Produkt biologisch ist, aber nicht aus der Region stammt.",
-      "ein Produkt nicht biologisch oder nicht regional ist.",
-      "ein Produkt entweder nicht biologisch ist oder regional ist.",
-      "ein Produkt weder biologisch noch regional ist."
+      "das Produkt regional ist.",
+      "das Produkt bio ist, aber nicht aus der Region stammt.",
+      "das Produkt nicht bio oder nicht regional ist.",
+      "das Produkt entweder nicht bio ist oder regional ist.",
+      "das Produkt weder bio noch regional ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,5144:0,0010}",

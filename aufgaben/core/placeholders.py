@@ -1,3 +1,5 @@
+from decimal import ROUND_HALF_UP, Decimal
+
 from aufgaben.core.tolerances import (
     ANALYSIS_CALC_DECIMALS,
     ANALYSIS_CALC_TOLERANCE,
@@ -15,7 +17,9 @@ from aufgaben.core.tolerances import (
 
 
 def _format_number(value: float, decimals: int = 2, decimal_comma: bool = True) -> str:
-    text = f"{value:.{decimals}f}"
+    # Schulregel: Bei 5 wird aufgerundet (14,25 -> 14,3; das Format-Kürzel allein ergäbe 14,2)
+    genau = Decimal(repr(round(float(value), 12)))
+    text = f"{genau.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP):f}"
     if decimal_comma:
         text = text.replace(".", ",")
     return text

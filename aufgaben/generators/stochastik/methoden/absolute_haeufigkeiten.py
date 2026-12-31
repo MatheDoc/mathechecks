@@ -1,7 +1,7 @@
 """Generator für Aufgaben mit absoluten Häufigkeiten im AB-Kontext (Sammlung "absolute-haeufigkeiten").
 
-Gegeben sind die absoluten Häufigkeiten der vier Gruppen A∩B, A∩B̄, Ā∩B, Ā∩B̄. Ein Fall wird
-zufällig ausgewählt (Laplace-Experiment über die Fälle), gesucht sind relative Häufigkeiten.
+Gegeben sind die absoluten Häufigkeiten der vier Gruppen A∩B, A∩B̄, Ā∩B, Ā∩B̄, je Kontext mit eigenem Satz
+(anzahlen). Zufällig ausgewählt wird eine Person, ein Paket, … (auswahl), gesucht sind relative Häufigkeiten.
 
 Jede Aufgabe enthält genau fünf Teilfragen, je eine aus:
   1. EINFACH:        A, Ā, B, B̄
@@ -92,7 +92,12 @@ class AbsoluteHaeufigkeitenGenerator(TaskGenerator):
 
         for index in range(count):
             scenario = SCENARIOS[index % len(SCENARIOS)]
-            texte = scenario.prob_texts
+            # „ein Paket“ wird zu „das Paket“: gemeint ist das zufällig ausgewählte
+            unbestimmt, bestimmt = scenario.subjekt
+            texte, weder_noch = (
+                {k: t.replace(unbestimmt, bestimmt) if unbestimmt else t for k, t in quelle.items()}
+                for quelle in (scenario.prob_texts, scenario.weder_noch)
+            )
 
             counts = {atom: rng.randint(8, 95) for atom in ("ab", "anb", "nab", "nanb")}
             counts = _im_bereich(counts, scenario)
@@ -106,7 +111,7 @@ class AbsoluteHaeufigkeitenGenerator(TaskGenerator):
                 antworten.append(_antwort(atome, counts, total))
 
             # weder-noch zuerst wählen, damit die UND-Frage nicht dieselbe Gruppe trifft
-            wn_key = rng.choice(sorted(scenario.weder_noch))
+            wn_key = rng.choice(sorted(weder_noch))
             und_key = rng.choice([k for k in _UND if k != wn_key])
 
             k = rng.choice(_EINFACH)
@@ -116,16 +121,12 @@ class AbsoluteHaeufigkeitenGenerator(TaskGenerator):
             frage(texte[k], _ATOME[k])
             erst, zweit, atome = rng.choice(_ENTWEDER)
             frage(_entweder_oder(texte[erst], texte[zweit]), atome)
-            frage(scenario.weder_noch[wn_key], _ATOME[wn_key])
+            frage(weder_noch[wn_key], _ATOME[wn_key])
 
             einleitung = (
                 f"{scenario.intro} "
-                f"In einer Erhebung wurden insgesamt {total} Fälle beobachtet: "
-                f"{counts['ab']} Fälle, in denen {texte['pab']}; "
-                f"{counts['anb']} Fälle, in denen {texte['panb']}; "
-                f"{counts['nab']} Fälle, in denen {texte['pnab']}; "
-                f"{counts['nanb']} Fälle, in denen {texte['pnanb']}. "
-                "Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass"
+                f"{scenario.anzahlen.format(n=total, **counts)} "
+                f"{scenario.auswahl} wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass"
             )
 
             tasks.append(Task(einleitung=einleitung, fragen=fragen, antworten=antworten))

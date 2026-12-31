@@ -8,7 +8,7 @@ a)
 
 {% include venn.html markiert="a,b,n" %}
 
-Das Rechteck $X$ zerfällt in vier Teilflächen:
+Das Rechteck $\Omega$ zerfällt in vier Teilflächen:
 
 | Teilfläche | Ereignis | markiert? |
 | --- | --- | --- |

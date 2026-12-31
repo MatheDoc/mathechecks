@@ -25,9 +25,9 @@
             "fehler": ["Ausgleichsvorstellung statt Stabilisierung", "Ungefähre Stabilisierung mit exakter Gleichheit verwechselt", "Absolute statt relative Abweichung"]
         },
         {
-            "frage": "Eine Münze zeigt fünfmal hintereinander Zahl. Wie groß ist die Wahrscheinlichkeit für Kopf beim nächsten Wurf?",
+            "frage": "Eine faire Münze zeigt fünfmal hintereinander Zahl. Wie groß ist die Wahrscheinlichkeit für Kopf beim nächsten Wurf?",
             "antworten": ["\\(0{,}5\\)", "größer als \\(0{,}5\\)", "kleiner als \\(0{,}5\\)", "\\(1\\)"],
-            "fehler": ["Spielerfehlschluss: Ausgleich erwartet", "Serie als Trend gedeutet", "Ausgleich als sicher angenommen"]
+            "fehler": ["Ausgleich erwartet, aber die Münze hat kein Gedächtnis", "Serie als Trend gedeutet", "Ausgleich als sicher angenommen"]
         },
         {
             "frage": "Ein Würfel zeigt bei 6 000 Würfen 1 500 Sechsen. Was folgt daraus?",

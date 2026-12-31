@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Eine Reißzwecke wird immer wieder auf einen Tisch geworfen. Sie landet entweder auf dem Kopf oder mit der Spitze nach oben. Die Wahrscheinlichkeit für „Spitze oben“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 20 Würfen 15-mal „Spitze oben“. In Reihe 2 gab es bei 2 000 Würfen 1 254-mal „Spitze oben“.",
+    "einleitung": "Eine Reißzwecke wird immer wieder auf einen Tisch geworfen. Sie landet entweder mit der Spitze nach oben oder schräg auf der Seite. Die Wahrscheinlichkeit für „Spitze oben“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 20 Würfen 15-mal „Spitze oben“. In Reihe 2 gab es bei 2 000 Würfen 1 254-mal „Spitze oben“.",
     "fragen": [
       "Berechne die relative Häufigkeit von „Spitze oben“ in Reihe 1.",
       "Berechne die relative Häufigkeit von „Spitze oben“ in Reihe 2.",
@@ -12,8 +12,8 @@
       "{1:NUMERICAL:=0,7500:0,0010}",
       "{1:NUMERICAL:=0,6270:0,0010}",
       "{1:MC:~Reihe 1, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~=Reihe 2, weil sie deutlich mehr Durchführungen umfasst.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.}",
-      "{1:NUMERICAL:=376,2:3,0}",
-      "{1:MC:~Bei 600 weiteren Würfen tritt „Spitze oben“ genau 376-mal ein.~=Bei 600 weiteren Würfen ist ungefähr 376-mal mit „Spitze oben“ zu rechnen, die tatsächliche Anzahl kann aber davon abweichen.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~Nach fünfmal „Kopf“ hintereinander ist „Spitze oben“ beim nächsten Wurf wahrscheinlicher, damit es sich ausgleicht.}"
+      "{1:NUMERICAL:=376:3}",
+      "{1:MC:~Bei 600 weiteren Würfen tritt „Spitze oben“ genau 376-mal ein.~=Bei 600 weiteren Würfen ist ungefähr 376-mal mit „Spitze oben“ zu rechnen, die tatsächliche Anzahl kann aber davon abweichen.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~Nach fünfmal „Seitenlage“ hintereinander ist „Spitze oben“ beim nächsten Wurf wahrscheinlicher, damit es sich ausgleicht.}"
     ]
   },
   {
@@ -29,7 +29,7 @@
       "{1:NUMERICAL:=0,3980:0,0010}",
       "{1:NUMERICAL:=0,5600:0,0010}",
       "{1:MC:~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.}",
-      "{1:NUMERICAL:=79,6:1,0}",
+      "{1:NUMERICAL:=80:1}",
       "{1:MC:~Bei 200 weiteren Würfen tritt „offene Seite oben“ genau 80-mal ein.~=Die relative Häufigkeit nach 1 500 Würfen liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach 50 Würfen.~Nach fünfmal „offene Seite unten“ hintereinander ist „offene Seite oben“ beim nächsten Wurf wahrscheinlicher, damit es sich ausgleicht.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.}"
     ]
   },
@@ -46,42 +46,42 @@
       "{1:NUMERICAL:=0,3900:0,0010}",
       "{1:NUMERICAL:=0,3000:0,0010}",
       "{1:MC:~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.}",
-      "{1:NUMERICAL:=78,0:1,0}",
+      "{1:NUMERICAL:=78:1}",
       "{1:MC:~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach fünfmal „Noppen nicht oben“ hintereinander ist „Noppen oben“ beim nächsten Wurf wahrscheinlicher, damit es sich ausgleicht.~=Die relative Häufigkeit nach 1 500 Würfen liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach 50 Würfen.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.}"
     ]
   },
   {
-    "einleitung": "Eine Gärtnerei testet eine neue Samensorte. Jeder ausgesäte Samen keimt oder keimt nicht. Die Wahrscheinlichkeit für „Samen keimt“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 800 Samen 654-mal „Samen keimt“. In Reihe 2 gab es bei 25 Samen 18-mal „Samen keimt“.",
+    "einleitung": "Eine Gärtnerei testet eine neue Samensorte. Jeder ausgesäte Samen keimt oder keimt nicht. Die Wahrscheinlichkeit für „Samen keimt“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 keimten 654 von 800 Samen. In Reihe 2 keimten 18 von 25 Samen.",
     "fragen": [
       "Berechne die relative Häufigkeit von „Samen keimt“ in Reihe 1.",
       "Berechne die relative Häufigkeit von „Samen keimt“ in Reihe 2.",
       "Gib an, welche Reihe den verlässlicheren Schätzwert für die Wahrscheinlichkeit liefert.",
-      "Bestimme mithilfe des verlässlicheren Schätzwerts, wie oft bei 500 weiteren Samen ungefähr mit „Samen keimt“ zu rechnen ist.",
+      "Bestimme mithilfe des verlässlicheren Schätzwerts, wie viele von 500 weiteren Samen ungefähr keimen.",
       "Wähle die zutreffende Aussage aus."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,8175:0,0010}",
       "{1:NUMERICAL:=0,7200:0,0010}",
       "{1:MC:~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.}",
-      "{1:NUMERICAL:=408,8:2,5}",
+      "{1:NUMERICAL:=409:3}",
       "{1:MC:~=Bei 500 weiteren Samen ist ungefähr 409-mal mit „Samen keimt“ zu rechnen, die tatsächliche Anzahl kann aber davon abweichen.~Nach 25 Samen kennt man die Wahrscheinlichkeit bereits genau.~Nach fünfmal „Samen keimt nicht“ hintereinander ist „Samen keimt“ beim nächsten Samen wahrscheinlicher, damit es sich ausgleicht.~Bei 500 weiteren Samen tritt „Samen keimt“ genau 409-mal ein.}"
     ]
   },
   {
-    "einleitung": "Bei der Produktion von Schrauben wird jede Schraube auf Fehler geprüft. Die Wahrscheinlichkeit für „Schraube fehlerhaft“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 20 geprüften Schrauben 2-mal „Schraube fehlerhaft“. In Reihe 2 gab es bei 800 geprüften Schrauben 38-mal „Schraube fehlerhaft“.",
+    "einleitung": "In einem Handyspiel steckt in manchen Schatzkisten ein seltener Gegenstand. Es werden immer wieder Schatzkisten geöffnet. Die Wahrscheinlichkeit für „seltener Gegenstand“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 20 geöffneten Kisten 2-mal „seltener Gegenstand“. In Reihe 2 gab es bei 800 geöffneten Kisten 38-mal „seltener Gegenstand“.",
     "fragen": [
-      "Berechne die relative Häufigkeit von „Schraube fehlerhaft“ in Reihe 1.",
-      "Berechne die relative Häufigkeit von „Schraube fehlerhaft“ in Reihe 2.",
+      "Berechne die relative Häufigkeit von „seltener Gegenstand“ in Reihe 1.",
+      "Berechne die relative Häufigkeit von „seltener Gegenstand“ in Reihe 2.",
       "Gib an, welche Reihe den verlässlicheren Schätzwert für die Wahrscheinlichkeit liefert.",
-      "Bestimme mithilfe des verlässlicheren Schätzwerts, wie oft bei 300 weiteren geprüften Schrauben ungefähr mit „Schraube fehlerhaft“ zu rechnen ist.",
+      "Bestimme mithilfe des verlässlicheren Schätzwerts, wie oft bei 300 weiteren geöffneten Kisten ungefähr mit „seltener Gegenstand“ zu rechnen ist.",
       "Wähle die zutreffende Aussage aus."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,1000:0,0010}",
       "{1:NUMERICAL:=0,0475:0,0010}",
       "{1:MC:~Reihe 1, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~=Reihe 2, weil sie deutlich mehr Durchführungen umfasst.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.}",
-      "{1:NUMERICAL:=14,2:1,5}",
-      "{1:MC:~Bei 300 weiteren geprüften Schrauben tritt „Schraube fehlerhaft“ genau 14-mal ein.~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~=Die relative Häufigkeit nach 800 geprüften Schrauben liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach 20 geprüften Schrauben.~Nach fünfmal „Schraube fehlerfrei“ hintereinander ist „Schraube fehlerhaft“ bei der nächsten Schraube wahrscheinlicher, damit es sich ausgleicht.}"
+      "{1:NUMERICAL:=14:2}",
+      "{1:MC:~Bei 300 weiteren geöffneten Kisten tritt „seltener Gegenstand“ genau 14-mal ein.~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~=Die relative Häufigkeit nach 800 geöffneten Kisten liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach 20 geöffneten Kisten.~Nach fünfmal „kein seltener Gegenstand“ hintereinander ist „seltener Gegenstand“ bei der nächsten Kiste wahrscheinlicher, damit es sich ausgleicht.}"
     ]
   },
   {
@@ -94,10 +94,10 @@
       "Wähle die zutreffende Aussage aus."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2542:0,0010}",
+      "{1:NUMERICAL:=0,2543:0,0010}",
       "{1:NUMERICAL:=0,1750:0,0010}",
       "{1:MC:~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.}",
-      "{1:NUMERICAL:=76,3:1,5}",
+      "{1:NUMERICAL:=76:2}",
       "{1:MC:~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach 40 Würfen kennt man die Wahrscheinlichkeit bereits genau.~Nach fünfmal „keine Sechs“ hintereinander ist „Sechs“ beim nächsten Wurf wahrscheinlicher, damit es sich ausgleicht.~=Die relative Häufigkeit nach 4 000 Würfen liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach 40 Würfen.}"
     ]
   },
@@ -114,7 +114,7 @@
       "{1:NUMERICAL:=0,7830:0,0010}",
       "{1:NUMERICAL:=0,7200:0,0010}",
       "{1:MC:~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.}",
-      "{1:NUMERICAL:=313,2:2,0}",
+      "{1:NUMERICAL:=313:2}",
       "{1:MC:~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~=Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.~Nach fünfmal „kein Treffer“ hintereinander ist „Treffer“ beim nächsten Freiwurf wahrscheinlicher, damit es sich ausgleicht.~Bei 400 weiteren Freiwürfen tritt „Treffer“ genau 313-mal ein.}"
     ]
   },
@@ -131,7 +131,7 @@
       "{1:NUMERICAL:=0,6140:0,0010}",
       "{1:NUMERICAL:=0,7000:0,0010}",
       "{1:MC:~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.}",
-      "{1:NUMERICAL:=368,4:3,0}",
+      "{1:NUMERICAL:=368:3}",
       "{1:MC:~Nach fünfmal „keine große Fläche“ hintereinander ist „große Fläche“ beim nächsten Wurf wahrscheinlicher, damit es sich ausgleicht.~=Bei 600 weiteren Würfen ist ungefähr 368-mal mit „große Fläche“ zu rechnen, die tatsächliche Anzahl kann aber davon abweichen.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~Nach 20 Würfen kennt man die Wahrscheinlichkeit bereits genau.}"
     ]
   },
@@ -148,12 +148,12 @@
       "{1:NUMERICAL:=0,2800:0,0010}",
       "{1:NUMERICAL:=0,3700:0,0010}",
       "{1:MC:~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Reihe 1, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~=Reihe 2, weil sie deutlich mehr Durchführungen umfasst.}",
-      "{1:NUMERICAL:=148,0:2,0}",
+      "{1:NUMERICAL:=148:2}",
       "{1:MC:~Bei 400 weiteren Drehungen tritt „Rot“ genau 148-mal ein.~=Die relative Häufigkeit nach 1 000 Drehungen liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach 25 Drehungen.~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.}"
     ]
   },
   {
-    "einleitung": "Ein Toastbrot mit Butter rutscht beim Frühstück immer wieder vom Tisch. Es landet entweder auf der Butterseite oder auf der anderen Seite. Die Wahrscheinlichkeit für „Butterseite unten“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 5 000 Stürzen 3 010-mal „Butterseite unten“. In Reihe 2 gab es bei 40 Stürzen 26-mal „Butterseite unten“.",
+    "einleitung": "In einem Versuch wird ein Toastbrot mit Butter immer wieder vom Tisch geschoben. Es landet entweder auf der Butterseite oder auf der anderen Seite. Die Wahrscheinlichkeit für „Butterseite unten“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 5 000 Stürzen 3 010-mal „Butterseite unten“. In Reihe 2 gab es bei 40 Stürzen 26-mal „Butterseite unten“.",
     "fragen": [
       "Berechne die relative Häufigkeit von „Butterseite unten“ in Reihe 1.",
       "Berechne die relative Häufigkeit von „Butterseite unten“ in Reihe 2.",
@@ -165,12 +165,12 @@
       "{1:NUMERICAL:=0,6020:0,0010}",
       "{1:NUMERICAL:=0,6500:0,0010}",
       "{1:MC:~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.}",
-      "{1:NUMERICAL:=361,2:3,0}",
+      "{1:NUMERICAL:=361:3}",
       "{1:MC:~=Bei 600 weiteren Stürzen ist ungefähr 361-mal mit „Butterseite unten“ zu rechnen, die tatsächliche Anzahl kann aber davon abweichen.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach 40 Stürzen kennt man die Wahrscheinlichkeit bereits genau.}"
     ]
   },
   {
-    "einleitung": "Eine Reißzwecke wird immer wieder auf einen Tisch geworfen. Sie landet entweder auf dem Kopf oder mit der Spitze nach oben. Die Wahrscheinlichkeit für „Spitze oben“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 50 Würfen 31-mal „Spitze oben“. In Reihe 2 gab es bei 1 000 Würfen 578-mal „Spitze oben“.",
+    "einleitung": "Eine Reißzwecke wird immer wieder auf einen Tisch geworfen. Sie landet entweder mit der Spitze nach oben oder schräg auf der Seite. Die Wahrscheinlichkeit für „Spitze oben“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 50 Würfen 31-mal „Spitze oben“. In Reihe 2 gab es bei 1 000 Würfen 578-mal „Spitze oben“.",
     "fragen": [
       "Berechne die relative Häufigkeit von „Spitze oben“ in Reihe 1.",
       "Berechne die relative Häufigkeit von „Spitze oben“ in Reihe 2.",
@@ -182,7 +182,7 @@
       "{1:NUMERICAL:=0,6200:0,0010}",
       "{1:NUMERICAL:=0,5780:0,0010}",
       "{1:MC:~=Reihe 2, weil sie deutlich mehr Durchführungen umfasst.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Reihe 1, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.}",
-      "{1:NUMERICAL:=173,4:1,5}",
+      "{1:NUMERICAL:=173:2}",
       "{1:MC:~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~Bei 300 weiteren Würfen tritt „Spitze oben“ genau 173-mal ein.~=Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.~Nach 50 Würfen kennt man die Wahrscheinlichkeit bereits genau.}"
     ]
   },
@@ -199,7 +199,7 @@
       "{1:NUMERICAL:=0,3875:0,0010}",
       "{1:NUMERICAL:=0,2500:0,0010}",
       "{1:MC:~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.}",
-      "{1:NUMERICAL:=116,2:1,5}",
+      "{1:NUMERICAL:=116:2}",
       "{1:MC:~Nach fünfmal „offene Seite unten“ hintereinander ist „offene Seite oben“ beim nächsten Wurf wahrscheinlicher, damit es sich ausgleicht.~Bei 300 weiteren Würfen tritt „offene Seite oben“ genau 116-mal ein.~=Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.}"
     ]
   },
@@ -216,42 +216,42 @@
       "{1:NUMERICAL:=0,3200:0,0010}",
       "{1:NUMERICAL:=0,3776:0,0010}",
       "{1:MC:~=Reihe 2, weil sie deutlich mehr Durchführungen umfasst.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Reihe 1, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.}",
-      "{1:NUMERICAL:=113,3:1,5}",
+      "{1:NUMERICAL:=113:2}",
       "{1:MC:~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~=Die Wahrscheinlichkeit für „Noppen oben“ ist beim nächsten Wurf dieselbe, auch wenn zuvor mehrmals hintereinander „Noppen nicht oben“ eingetreten ist.~Nach fünfmal „Noppen nicht oben“ hintereinander ist „Noppen oben“ beim nächsten Wurf wahrscheinlicher, damit es sich ausgleicht.~Nach 25 Würfen kennt man die Wahrscheinlichkeit bereits genau.}"
     ]
   },
   {
-    "einleitung": "Eine Gärtnerei testet eine neue Samensorte. Jeder ausgesäte Samen keimt oder keimt nicht. Die Wahrscheinlichkeit für „Samen keimt“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 5 000 Samen 3 723-mal „Samen keimt“. In Reihe 2 gab es bei 50 Samen 34-mal „Samen keimt“.",
+    "einleitung": "Eine Gärtnerei testet eine neue Samensorte. Jeder ausgesäte Samen keimt oder keimt nicht. Die Wahrscheinlichkeit für „Samen keimt“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 keimten 3 723 von 5 000 Samen. In Reihe 2 keimten 34 von 50 Samen.",
     "fragen": [
       "Berechne die relative Häufigkeit von „Samen keimt“ in Reihe 1.",
       "Berechne die relative Häufigkeit von „Samen keimt“ in Reihe 2.",
       "Gib an, welche Reihe den verlässlicheren Schätzwert für die Wahrscheinlichkeit liefert.",
-      "Bestimme mithilfe des verlässlicheren Schätzwerts, wie oft bei 200 weiteren Samen ungefähr mit „Samen keimt“ zu rechnen ist.",
+      "Bestimme mithilfe des verlässlicheren Schätzwerts, wie viele von 200 weiteren Samen ungefähr keimen.",
       "Wähle die zutreffende Aussage aus."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,7446:0,0010}",
       "{1:NUMERICAL:=0,6800:0,0010}",
       "{1:MC:~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.}",
-      "{1:NUMERICAL:=148,9:1,0}",
+      "{1:NUMERICAL:=149:1}",
       "{1:MC:~Nach 50 Samen kennt man die Wahrscheinlichkeit bereits genau.~Bei 200 weiteren Samen tritt „Samen keimt“ genau 149-mal ein.~=Die Wahrscheinlichkeit für „Samen keimt“ ist beim nächsten Samen dieselbe, auch wenn zuvor mehrmals hintereinander „Samen keimt nicht“ eingetreten ist.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.}"
     ]
   },
   {
-    "einleitung": "Bei der Produktion von Schrauben wird jede Schraube auf Fehler geprüft. Die Wahrscheinlichkeit für „Schraube fehlerhaft“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 20 geprüften Schrauben 1-mal „Schraube fehlerhaft“. In Reihe 2 gab es bei 5 000 geprüften Schrauben 522-mal „Schraube fehlerhaft“.",
+    "einleitung": "In einem Handyspiel steckt in manchen Schatzkisten ein seltener Gegenstand. Es werden immer wieder Schatzkisten geöffnet. Die Wahrscheinlichkeit für „seltener Gegenstand“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 20 geöffneten Kisten 1-mal „seltener Gegenstand“. In Reihe 2 gab es bei 5 000 geöffneten Kisten 522-mal „seltener Gegenstand“.",
     "fragen": [
-      "Berechne die relative Häufigkeit von „Schraube fehlerhaft“ in Reihe 1.",
-      "Berechne die relative Häufigkeit von „Schraube fehlerhaft“ in Reihe 2.",
+      "Berechne die relative Häufigkeit von „seltener Gegenstand“ in Reihe 1.",
+      "Berechne die relative Häufigkeit von „seltener Gegenstand“ in Reihe 2.",
       "Gib an, welche Reihe den verlässlicheren Schätzwert für die Wahrscheinlichkeit liefert.",
-      "Bestimme mithilfe des verlässlicheren Schätzwerts, wie oft bei 600 weiteren geprüften Schrauben ungefähr mit „Schraube fehlerhaft“ zu rechnen ist.",
+      "Bestimme mithilfe des verlässlicheren Schätzwerts, wie oft bei 600 weiteren geöffneten Kisten ungefähr mit „seltener Gegenstand“ zu rechnen ist.",
       "Wähle die zutreffende Aussage aus."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0500:0,0010}",
       "{1:NUMERICAL:=0,1044:0,0010}",
       "{1:MC:~=Reihe 2, weil sie deutlich mehr Durchführungen umfasst.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Reihe 1, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.}",
-      "{1:NUMERICAL:=62,6:3,0}",
-      "{1:MC:~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~Nach 20 geprüften Schrauben kennt man die Wahrscheinlichkeit bereits genau.~=Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.}"
+      "{1:NUMERICAL:=63:3}",
+      "{1:MC:~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~Nach 20 geöffneten Kisten kennt man die Wahrscheinlichkeit bereits genau.~=Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.}"
     ]
   },
   {
@@ -267,7 +267,7 @@
       "{1:NUMERICAL:=0,3000:0,0010}",
       "{1:NUMERICAL:=0,2400:0,0010}",
       "{1:MC:~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.}",
-      "{1:NUMERICAL:=150,0:2,5}",
+      "{1:NUMERICAL:=150:3}",
       "{1:MC:~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~=Die Wahrscheinlichkeit für „Sechs“ ist beim nächsten Wurf dieselbe, auch wenn zuvor mehrmals hintereinander „keine Sechs“ eingetreten ist.~Nach 50 Würfen kennt man die Wahrscheinlichkeit bereits genau.~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.}"
     ]
   },
@@ -284,7 +284,7 @@
       "{1:NUMERICAL:=0,6710:0,0010}",
       "{1:NUMERICAL:=0,6000:0,0010}",
       "{1:MC:~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.}",
-      "{1:NUMERICAL:=335,5:2,5}",
+      "{1:NUMERICAL:=336:3}",
       "{1:MC:~Nach 50 Freiwürfen kennt man die Wahrscheinlichkeit bereits genau.~=Bei 500 weiteren Freiwürfen ist ungefähr 336-mal mit „Treffer“ zu rechnen, die tatsächliche Anzahl kann aber davon abweichen.~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach fünfmal „kein Treffer“ hintereinander ist „Treffer“ beim nächsten Freiwurf wahrscheinlicher, damit es sich ausgleicht.}"
     ]
   },
@@ -301,7 +301,7 @@
       "{1:NUMERICAL:=0,8000:0,0010}",
       "{1:NUMERICAL:=0,7238:0,0010}",
       "{1:MC:~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~=Reihe 2, weil sie deutlich mehr Durchführungen umfasst.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~Reihe 1, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.}",
-      "{1:NUMERICAL:=217,1:1,5}",
+      "{1:NUMERICAL:=217:2}",
       "{1:MC:~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~Nach 20 Würfen kennt man die Wahrscheinlichkeit bereits genau.~=Die Wahrscheinlichkeit für „große Fläche“ ist beim nächsten Wurf dieselbe, auch wenn zuvor mehrmals hintereinander „keine große Fläche“ eingetreten ist.}"
     ]
   },
@@ -318,12 +318,12 @@
       "{1:NUMERICAL:=0,3260:0,0010}",
       "{1:NUMERICAL:=0,4000:0,0010}",
       "{1:MC:~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.}",
-      "{1:NUMERICAL:=65,2:1,0}",
+      "{1:NUMERICAL:=65:1}",
       "{1:MC:~Nach sehr vielen Durchführungen stimmt die relative Häufigkeit genau mit der Wahrscheinlichkeit überein.~=Die relative Häufigkeit nach 5 000 Drehungen liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach 20 Drehungen.~Je mehr Durchführungen, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.~Nach fünfmal „nicht Rot“ hintereinander ist „Rot“ bei der nächsten Drehung wahrscheinlicher, damit es sich ausgleicht.}"
     ]
   },
   {
-    "einleitung": "Ein Toastbrot mit Butter rutscht beim Frühstück immer wieder vom Tisch. Es landet entweder auf der Butterseite oder auf der anderen Seite. Die Wahrscheinlichkeit für „Butterseite unten“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 2 000 Stürzen 1 154-mal „Butterseite unten“. In Reihe 2 gab es bei 25 Stürzen 13-mal „Butterseite unten“.",
+    "einleitung": "In einem Versuch wird ein Toastbrot mit Butter immer wieder vom Tisch geschoben. Es landet entweder auf der Butterseite oder auf der anderen Seite. Die Wahrscheinlichkeit für „Butterseite unten“ ist unbekannt und soll geschätzt werden. Dazu werden zwei Versuchsreihen durchgeführt. In Reihe 1 gab es bei 2 000 Stürzen 1 154-mal „Butterseite unten“. In Reihe 2 gab es bei 25 Stürzen 13-mal „Butterseite unten“.",
     "fragen": [
       "Berechne die relative Häufigkeit von „Butterseite unten“ in Reihe 1.",
       "Berechne die relative Häufigkeit von „Butterseite unten“ in Reihe 2.",
@@ -335,8 +335,8 @@
       "{1:NUMERICAL:=0,5770:0,0010}",
       "{1:NUMERICAL:=0,5200:0,0010}",
       "{1:MC:~Keine, weil man eine Wahrscheinlichkeit grundsätzlich nicht aus Daten schätzen kann.~Reihe 2, weil sie weniger Durchführungen umfasst und deshalb weniger Fehler enthält.~Beide gleich, weil in beiden Reihen dasselbe Experiment durchgeführt wurde.~=Reihe 1, weil sie deutlich mehr Durchführungen umfasst.}",
-      "{1:NUMERICAL:=288,5:2,5}",
-      "{1:MC:~Nach fünfmal „Butterseite oben“ hintereinander ist „Butterseite unten“ beim nächsten Sturz wahrscheinlicher, damit es sich ausgleicht.~=Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.~Nach 25 Stürzen kennt man die Wahrscheinlichkeit bereits genau.~Bei 500 weiteren Stürzen tritt „Butterseite unten“ genau 288-mal ein.}"
+      "{1:NUMERICAL:=289:3}",
+      "{1:MC:~Nach fünfmal „Butterseite oben“ hintereinander ist „Butterseite unten“ beim nächsten Sturz wahrscheinlicher, damit es sich ausgleicht.~=Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.~Nach 25 Stürzen kennt man die Wahrscheinlichkeit bereits genau.~Bei 500 weiteren Stürzen tritt „Butterseite unten“ genau 289-mal ein.}"
     ]
   }
 ]

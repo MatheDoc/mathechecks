@@ -36,12 +36,12 @@ karten:
 
   - phase: orientierung
     titel: 'Schätzen und vorhersagen'
-    text: '<p>Bei vielen Zufallsexperimenten kennt man die Wahrscheinlichkeit nicht, etwa bei einer Reißzwecke, die mit der Spitze nach oben oder auf den Kopf fällt.</p>'
+    text: '<p>Bei vielen Zufallsexperimenten kennt man die Wahrscheinlichkeit nicht, etwa bei einer Reißzwecke, die mit der Spitze nach oben oder schräg auf der Seite landet.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Was folgt aus dem Gesetz der großen Zahlen?'
         knopf: 'Zeigen'
-        text: '<ul><li><strong>Schätzen:</strong> Die relative Häufigkeit einer <strong>langen</strong> Versuchsreihe ist ein guter Schätzwert für die unbekannte Wahrscheinlichkeit.</li><li><strong>Vorhersagen:</strong> Bei $n$ weiteren Durchführungen rechnet man mit <strong>ungefähr</strong> $n\cdot P$ Treffern, nicht genau so vielen.</li><li><strong>Kein Gedächtnis:</strong> Nach fünfmal „Kopf“ ist „Spitze oben“ nicht wahrscheinlicher. Die Wahrscheinlichkeit ist bei jedem Wurf dieselbe, es gleicht sich nichts aus.</li></ul>'
+        text: '<ul><li><strong>Schätzen:</strong> Die relative Häufigkeit einer <strong>langen</strong> Versuchsreihe ist ein guter Schätzwert für die unbekannte Wahrscheinlichkeit.</li><li><strong>Vorhersagen:</strong> Bei $n$ weiteren Durchführungen rechnet man mit <strong>ungefähr</strong> $n\cdot P$ Treffern, nicht genau so vielen.</li><li><strong>Kein Gedächtnis:</strong> Nach fünfmal „Seitenlage“ ist „Spitze oben“ nicht wahrscheinlicher. Die Wahrscheinlichkeit ist bei jedem Wurf dieselbe, es gleicht sich nichts aus.</li></ul>'
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen

@@ -89,6 +89,20 @@ function baueKlapp(select) {
     return feld;
 }
 
+// Reicht der Platz unter dem Feld nicht für die Liste, rückt die Karte so weit hoch, wie die Frage sichtbar bleibt.
+function schaffePlatz(feld, bedarf) {
+    const fehlt = bedarf - (window.innerHeight - feld.getBoundingClientRect().bottom - RAND);
+    let rahmen = feld.parentElement;
+    while (rahmen && !(rahmen.scrollHeight > rahmen.clientHeight && /auto|scroll/.test(getComputedStyle(rahmen).overflowY))) {
+        rahmen = rahmen.parentElement;
+    }
+    rahmen ||= document.scrollingElement;
+    const kante = Math.max(0, rahmen.getBoundingClientRect().top) + RAND;
+    const frage = feld.closest(".qa-item") || feld;
+    const weg = Math.min(fehlt, frage.getBoundingClientRect().top - kante);
+    if (weg > 0) rahmen.scrollBy({ top: weg, behavior: "instant" });
+}
+
 const moeglichkeiten = (select) => select?.closest(".auswahl-platz")?.querySelectorAll(".auswahl__texte > [data-wert]") || [];
 
 let schliesse = null;
@@ -120,15 +134,20 @@ function oeffneListe(select, feld) {
 
     // Am <body>, damit keine scrollende Karte die Liste abschneidet
     document.body.appendChild(liste);
+    const bedarf = Math.min(liste.scrollHeight, 440) + 6;
+    schaffePlatz(feld, bedarf + 2);
     const f = feld.getBoundingClientRect();
     const unten = window.innerHeight - f.bottom - RAND;
-    const oben = f.top - RAND;
-    const nachUnten = unten >= Math.min(liste.scrollHeight, 260) || unten >= oben;
+    // Nach oben (letztes Feld der Karte): über der Frage, wenn die Liste dort ganz hinpasst
+    const frage = feld.closest(".qa-item")?.getBoundingClientRect().top ?? f.top;
+    const kante = frage - RAND >= bedarf ? frage : f.top;
+    const oben = kante - RAND;
+    const nachUnten = unten >= Math.min(bedarf, 260) || unten >= oben;
     liste.style.minWidth = `${f.width}px`;
     liste.style.maxHeight = `${Math.min(nachUnten ? unten : oben, 440)}px`;
     liste.style.left = `${Math.max(RAND, Math.min(f.left, document.documentElement.clientWidth - RAND - liste.offsetWidth))}px`;
     if (nachUnten) liste.style.top = `${f.bottom + 6}px`;
-    else liste.style.bottom = `${window.innerHeight - f.top + 6}px`;
+    else liste.style.bottom = `${window.innerHeight - kante + 6}px`;
     feld.setAttribute("aria-expanded", "true");
     (eintraege.find((node) => node.getAttribute("aria-selected") === "true") || eintraege[0])?.focus({ preventScroll: true });
 

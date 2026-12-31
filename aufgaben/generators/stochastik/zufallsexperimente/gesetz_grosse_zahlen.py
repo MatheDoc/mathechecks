@@ -31,19 +31,23 @@ class _Kontext:
     versuchen: str      # Dativ Plural ("Würfen")
     naechster: str      # "beim nächsten Wurf"
     p_bereich: tuple[float, float]
+    reihe: str = ""     # eigener Satz zum Ergebnis einer Reihe, sonst "gab es bei … Würfen …-mal"
+    weitere: str = ""   # eigene Frage nach der erwarteten Anzahl
 
 
 _KONTEXTE = [
-    _Kontext("Eine Reißzwecke wird immer wieder auf einen Tisch geworfen. Sie landet entweder auf dem Kopf oder mit der Spitze nach oben.",
-             "Spitze oben", "Kopf", "Würfe", "Würfen", "beim nächsten Wurf", (0.55, 0.70)),
+    _Kontext("Eine Reißzwecke wird immer wieder auf einen Tisch geworfen. Sie landet entweder mit der Spitze nach oben oder schräg auf der Seite.",
+             "Spitze oben", "Seitenlage", "Würfe", "Würfen", "beim nächsten Wurf", (0.55, 0.70)),
     _Kontext("Ein Kronkorken wird immer wieder geworfen. Er landet entweder mit der offenen Seite nach oben oder nach unten.",
              "offene Seite oben", "offene Seite unten", "Würfe", "Würfen", "beim nächsten Wurf", (0.30, 0.45)),
     _Kontext("Ein Legostein mit acht Noppen wird immer wieder geworfen. Er kann auf den Noppen, auf der Unterseite oder auf einer Seitenfläche landen.",
              "Noppen oben", "Noppen nicht oben", "Würfe", "Würfen", "beim nächsten Wurf", (0.30, 0.50)),
     _Kontext("Eine Gärtnerei testet eine neue Samensorte. Jeder ausgesäte Samen keimt oder keimt nicht.",
-             "Samen keimt", "Samen keimt nicht", "Samen", "Samen", "beim nächsten Samen", (0.72, 0.90)),
-    _Kontext("Bei der Produktion von Schrauben wird jede Schraube auf Fehler geprüft.",
-             "Schraube fehlerhaft", "Schraube fehlerfrei", "geprüfte Schrauben", "geprüften Schrauben", "bei der nächsten Schraube", (0.04, 0.10)),
+             "Samen keimt", "Samen keimt nicht", "Samen", "Samen", "beim nächsten Samen", (0.72, 0.90),
+             reihe="In Reihe {name} keimten {h} von {n} Samen.",
+             weitere="wie viele von {m} weiteren Samen ungefähr keimen"),
+    _Kontext("In einem Handyspiel steckt in manchen Schatzkisten ein seltener Gegenstand. Es werden immer wieder Schatzkisten geöffnet.",
+             "seltener Gegenstand", "kein seltener Gegenstand", "geöffnete Kisten", "geöffneten Kisten", "bei der nächsten Kiste", (0.04, 0.10)),
     _Kontext("Ein Würfel steht im Verdacht, gezinkt zu sein. Er wird immer wieder geworfen.",
              "Sechs", "keine Sechs", "Würfe", "Würfen", "beim nächsten Wurf", (0.20, 0.30)),
     _Kontext("Eine Basketballspielerin wirft im Training immer wieder Freiwürfe.",
@@ -52,7 +56,7 @@ _KONTEXTE = [
              "große Fläche", "keine große Fläche", "Würfe", "Würfen", "beim nächsten Wurf", (0.60, 0.80)),
     _Kontext("Ein Glücksrad hat Felder unterschiedlicher Größe. Ein Teil der Felder ist rot. Das Glücksrad wird immer wieder gedreht.",
              "Rot", "nicht Rot", "Drehungen", "Drehungen", "bei der nächsten Drehung", (0.25, 0.40)),
-    _Kontext("Ein Toastbrot mit Butter rutscht beim Frühstück immer wieder vom Tisch. Es landet entweder auf der Butterseite oder auf der anderen Seite.",
+    _Kontext("In einem Versuch wird ein Toastbrot mit Butter immer wieder vom Tisch geschoben. Es landet entweder auf der Butterseite oder auf der anderen Seite.",
              "Butterseite unten", "Butterseite oben", "Stürze", "Stürzen", "beim nächsten Sturz", (0.55, 0.68)),
 ]
 
@@ -94,7 +98,7 @@ class GesetzGrosseZahlenGenerator(TaskGenerator):
             reihe_kurz, reihe_lang = ("1", "2") if rng.random() < 0.5 else ("2", "1")
             reihen = sorted([(reihe_kurz, n_kurz, h_kurz), (reihe_lang, n_lang, h_lang)])
             beschreibung = " ".join(
-                f"In Reihe {name} gab es bei {n} {k.versuchen} {h}-mal „{k.treffer}“."
+                (k.reihe or f"In Reihe {{name}} gab es bei {{n}} {k.versuchen} {{h}}-mal „{k.treffer}“.").format(name=name, n=n, h=h)
                 for name, n, h in reihen
             )
 
@@ -107,8 +111,10 @@ class GesetzGrosseZahlenGenerator(TaskGenerator):
                 f"Berechne die relative Häufigkeit von „{k.treffer}“ in Reihe 1.",
                 f"Berechne die relative Häufigkeit von „{k.treffer}“ in Reihe 2.",
                 "Gib an, welche Reihe den verlässlicheren Schätzwert für die Wahrscheinlichkeit liefert.",
-                f"Bestimme mithilfe des verlässlicheren Schätzwerts, wie oft bei {m} weiteren {k.versuchen} "
-                f"ungefähr mit „{k.treffer}“ zu rechnen ist.",
+                "Bestimme mithilfe des verlässlicheren Schätzwerts, "
+                + (k.weitere.format(m=m)
+                   or f"wie oft bei {m} weiteren {k.versuchen} ungefähr mit „{k.treffer}“ zu rechnen ist")
+                + ".",
                 "Wähle die zutreffende Aussage aus.",
             ]
 
@@ -119,7 +125,7 @@ class GesetzGrosseZahlenGenerator(TaskGenerator):
                 numerical(rel["1"], tolerance=0.001, decimals=4),
                 numerical(rel["2"], tolerance=0.001, decimals=4),
                 self._verlaesslich_mc(rng, reihe_lang, reihe_kurz),
-                numerical(erwartet, tolerance=max(1.0, 0.005 * m), decimals=1),
+                numerical(erwartet, tolerance=max(1.0, 0.005 * m), decimals=0),
                 self._aussagen_mc(rng, k, n_kurz, n_lang, m, erwartet),
             ]
 
@@ -140,7 +146,7 @@ class GesetzGrosseZahlenGenerator(TaskGenerator):
 
     @staticmethod
     def _aussagen_mc(rng: random.Random, k: _Kontext, n_kurz: int, n_lang: int, m: int, erwartet: float) -> str:
-        e = round(erwartet)
+        e = int(erwartet + 0.5)  # wie die angezeigte Lösung, bei ,5 aufgerundet
         richtig = [
             "Je mehr Durchführungen, desto weniger schwankt die relative Häufigkeit.",
             f"Bei {m} weiteren {k.versuchen} ist ungefähr {e}-mal mit „{k.treffer}“ zu rechnen, die tatsächliche Anzahl kann aber davon abweichen.",
