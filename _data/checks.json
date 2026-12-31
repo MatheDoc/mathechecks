@@ -28,6 +28,11 @@
                 "cue": "Trefferwahrscheinlichkeit $p$",
                 "frage": "Was gilt bei einer Binomialverteilung für die Trefferwahrscheinlichkeit $p$?",
                 "response": "in jedem Versuch gleich"
+            },
+            {
+                "cue": "Ziehen ohne Zurücklegen",
+                "frage": "Warum ist die Trefferanzahl beim Ziehen ohne Zurücklegen nicht binomialverteilt?",
+                "response": "Trefferwahrscheinlichkeit ändert sich mit jedem Zug"
             }
         ]
     },
@@ -47,24 +52,14 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "\\(P(X=k)\\)",
-                "frage": "Was bedeutet $P(X=k)$ bei einer Binomialverteilung?",
-                "response": "Wahrscheinlichkeit für genau \\(k\\) Treffer"
+                "cue": "Bernoulli-Formel",
+                "frage": "Was berechnest du mit der Bernoulli-Formel?",
+                "response": "Wahrscheinlichkeit für genau $k$ Treffer: $P(X=k)=\\binom{n}{k}\\cdot p^k\\cdot (1-p)^{n-k}$"
             },
             {
-                "cue": "\\(k\\)",
-                "frage": "Wofür steht $k$ in der Bernoulli-Formel?",
-                "response": "Anzahl der Treffer"
-            },
-            {
-                "cue": "\\(n\\)",
-                "frage": "Wofür steht $n$ in der Bernoulli-Formel?",
-                "response": "Anzahl der Versuche"
-            },
-            {
-                "cue": "\\(p\\)",
-                "frage": "Wofür steht $p$ in der Bernoulli-Formel?",
-                "response": "Trefferwahrscheinlichkeit pro Versuch"
+                "cue": "$n$, $p$ und $k$",
+                "frage": "Wofür stehen $n$, $p$ und $k$ in der Bernoulli-Formel?",
+                "response": "$n$: Anzahl der Versuche, $p$: Trefferwahrscheinlichkeit pro Versuch, $k$: Anzahl der Treffer"
             },
             {
                 "cue": "\\(1-p\\)",
@@ -104,6 +99,11 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
+                "cue": "$P(X\\leq k)$",
+                "frage": "Was bedeutet $P(X\\leq k)$ bei einer Binomialverteilung?",
+                "response": "Wahrscheinlichkeit für höchstens $k$ Treffer"
+            },
+            {
                 "cue": "mindestens $k$ Treffer",
                 "frage": "Wie berechnest du die Wahrscheinlichkeit für mindestens $k$ Treffer?",
                 "response": "$P(X\\geq k)=1-P(X\\leq k-1)$"
@@ -117,11 +117,6 @@
                 "cue": "von $a$ bis $b$ Treffer",
                 "frage": "Wie berechnest du $P(a\\leq X\\leq b)$ bei einer Binomialverteilung?",
                 "response": "$P(X\\leq b)-P(X\\leq a-1)$, mit dem Taschenrechner $\\operatorname{Bcd}(a;b;n;p)$"
-            },
-            {
-                "cue": "höchstens $a$ oder mindestens $b$ Treffer",
-                "frage": "Wie berechnest du die Wahrscheinlichkeit für höchstens $a$ oder mindestens $b$ Treffer ($a<b$)?",
-                "response": "beide addieren: $P(X\\leq a)+P(X\\geq b)$"
             },
             {
                 "cue": "Nieten statt Treffer gezählt",
@@ -164,6 +159,11 @@
                 "cue": "Intervallwahrscheinlichkeit",
                 "frage": "Wie liest du eine Intervallwahrscheinlichkeit aus dem Histogramm der Einzelwahrscheinlichkeiten ab?",
                 "response": "Balken im Intervall addieren"
+            },
+            {
+                "cue": "alle Balken zusammen",
+                "frage": "Was ergeben alle Balken im Histogramm der Einzelwahrscheinlichkeiten zusammen?",
+                "response": "1, denn eine der Trefferanzahlen tritt sicher ein"
             }
         ]
     },
@@ -233,6 +233,11 @@
                 "cue": "kleinstes $n$ beim Probieren",
                 "frage": "Woran erkennst du beim Probieren das kleinste passende $n$?",
                 "response": "$n$ erfüllt die Bedingung, $n-1$ noch nicht"
+            },
+            {
+                "cue": "mehr Versuche bei gleichem $k$",
+                "frage": "Wie ändert sich die Wahrscheinlichkeit für mindestens $k$ Treffer bei mehr Versuchen?",
+                "response": "$P(X\\geq k)$ wächst, $P(X\\leq k)$ fällt"
             }
         ]
     },
@@ -253,13 +258,13 @@
         "Tipps": [
             {
                 "cue": "Erwartungswert",
-                "frage": "Wie berechnest du den Erwartungswert einer Binomialverteilung?",
-                "response": "\\(\\mu=n\\cdot p\\)"
+                "frage": "Was ist der Erwartungswert einer Binomialverteilung?",
+                "response": "mittlere Trefferanzahl auf lange Sicht: $\\mu=n\\cdot p$"
             },
             {
                 "cue": "Standardabweichung",
-                "frage": "Wie berechnest du die Standardabweichung einer Binomialverteilung?",
-                "response": "\\(\\sigma=\\sqrt{n\\cdot p\\cdot (1-p)}\\)"
+                "frage": "Was ist die Standardabweichung einer Binomialverteilung?",
+                "response": "Maß für die Schwankung der Trefferanzahl: $\\sigma=\\sqrt{n\\cdot p\\cdot (1-p)}$"
             },
             {
                 "cue": "$n$ oder $p$ gesucht, $\\mu$ gegeben",
@@ -322,8 +327,8 @@
         "Tipps": [
             {
                 "cue": "1. Abweichung bestimmen",
-                "frage": "Welche Abweichung von $\\mu$ gehört zur absoluten, relativen und Sigma-Umgebung?",
-                "response": "absolut: $d$, relativ: $r\\cdot\\mu$, Sigma-Umgebung: $c\\cdot\\sigma$"
+                "frage": "Was unterscheidet absolute, relative und Sigma-Umgebungen des Erwartungswerts?",
+                "response": "Abweichung von $\\mu$: absolut $d$, relativ $r\\cdot\\mu$, Sigma-Umgebung $c\\cdot\\sigma$"
             },
             {
                 "cue": "2. Grenzen berechnen",
@@ -332,8 +337,8 @@
             },
             {
                 "cue": "3. Grenzen runden",
-                "frage": "Wie rundest du die Grenzen einer Umgebung des Erwartungswerts?",
-                "response": "höchstens: nach innen, mindestens: nach außen, jeweils auf ganze Anzahlen"
+                "frage": "Welche Trefferzahlen liegen zwischen 3,2 und 7,8, welche außerhalb?",
+                "response": "zwischen 3,2 und 7,8: 4 bis 7; außerhalb: höchstens 3 oder mindestens 8"
             },
             {
                 "cue": "4. „höchstens“ oder „mindestens“",
@@ -366,6 +371,16 @@
                 "cue": "Pfadmultiplikationsregel",
                 "frage": "Wie lautet die Pfadmultiplikationsregel?",
                 "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren, ergibt die Pfadendwahrscheinlichkeit"
+            },
+            {
+                "cue": "Pfadendwahrscheinlichkeit",
+                "frage": "Was gibt die Wahrscheinlichkeit am Ende eines Pfades an?",
+                "response": "dass alle Ereignisse des Pfades eintreten, bei zwei Stufen $P(A\\cap B)$"
+            },
+            {
+                "cue": "alle Pfadenden zusammen",
+                "frage": "Was ergeben alle Pfadendwahrscheinlichkeiten eines Baumdiagramms zusammen?",
+                "response": "1, denn genau ein Pfad tritt ein"
             }
         ]
     },
@@ -428,8 +443,8 @@
             },
             {
                 "cue": "Pfadadditionsregel",
-                "frage": "Wie berechnest du $P(B)$ mit der Pfadadditionsregel, wenn $B$ in der zweiten Stufe steht?",
-                "response": "$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$"
+                "frage": "Wie lautet die Pfadadditionsregel?",
+                "response": "Pfadendwahrscheinlichkeiten aller passenden Pfade addieren: $P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$"
             }
         ]
     },
@@ -474,14 +489,9 @@
                 "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$, Summe zweier Pfadendwahrscheinlichkeiten"
             },
             {
-                "cue": "\\(P(A\\cup\\overline{A})\\)",
-                "frage": "Was bedeutet $P(A\\cup\\overline{A})$, und wie groß ist es?",
-                "response": "Ereignis tritt immer ein, Wahrscheinlichkeit $1$"
-            },
-            {
-                "cue": "\\(P(A\\cap\\overline{A})\\)",
-                "frage": "Was bedeutet $P(A\\cap\\overline{A})$, und wie groß ist es?",
-                "response": "Ereignis tritt nie ein, Wahrscheinlichkeit $0$"
+                "cue": "$P(A\\cup\\overline{A})$ und $P(A\\cap\\overline{A})$",
+                "frage": "Wie groß sind $P(A\\cup\\overline{A})$ und $P(A\\cap\\overline{A})$, und warum?",
+                "response": "$P(A\\cup\\overline{A})=1$: eines von beiden tritt immer ein, $P(A\\cap\\overline{A})=0$: beides zugleich ist unmöglich"
             }
         ]
     },
@@ -502,12 +512,12 @@
         "Tipps": [
             {
                 "cue": "1. Baumdiagramm aufstellen",
-                "frage": "Was legst du fest, wenn du ein Baumdiagramm aus einem Text aufstellst?",
-                "response": "Stufen und Ausgänge jeder Stufe, manche Pfade enden früher"
+                "frage": "Wie stellst du zu einem Text ein Baumdiagramm auf?",
+                "response": "Stufen und Ausgänge jeder Stufe festlegen, manche Pfade enden früher"
             },
             {
                 "cue": "2. Angaben eintragen",
-                "frage": "Wo trägst du „von den $A$ haben … $B$“ ein, wo „… aller haben $A$ und $B$“?",
+                "frage": "Wo steht im Baumdiagramm „von den $A$ haben … $B$“, wo „… aller haben $A$ und $B$“?",
                 "response": "von den $A$: am Ast von $A$ zu $B$, aller mit $A$ und $B$: am Pfadende"
             },
             {
@@ -533,11 +543,6 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "\\(P(A)\\)",
-                "frage": "Was bedeutet $P(A)$ in Worten?",
-                "response": "Wahrscheinlichkeit von \\(A\\)"
-            },
-            {
                 "cue": "\\(P(A\\cap B)\\)",
                 "frage": "Was bedeutet $P(A\\cap B)$ in Worten?",
                 "response": "Wahrscheinlichkeit von \\(A\\) und \\(B\\)"
@@ -558,9 +563,9 @@
                 "response": "Wahrscheinlichkeit von \\(B\\) unter Bedingung \\(A\\)"
             },
             {
-                "cue": "\\(P_B(A)\\)",
-                "frage": "Was bedeutet $P_B(A)$ in Worten?",
-                "response": "Wahrscheinlichkeit von \\(A\\) unter Bedingung \\(B\\)"
+                "cue": "$P_A(B)$ und $P_B(A)$",
+                "frage": "Was unterscheidet $P_A(B)$ von $P_B(A)$?",
+                "response": "Bedingung und Ereignis vertauscht: $P_A(B)$ Anteil innerhalb von $A$, $P_B(A)$ Anteil innerhalb von $B$"
             }
         ]
     },
@@ -591,13 +596,18 @@
             },
             {
                 "cue": "Pfadadditionsregel",
-                "frage": "Wie berechnest du $P(B)$ mit der Pfadadditionsregel, wenn $B$ in der zweiten Stufe steht?",
-                "response": "$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$"
+                "frage": "Wie lautet die Pfadadditionsregel?",
+                "response": "Pfadendwahrscheinlichkeiten aller passenden Pfade addieren: $P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$"
             },
             {
                 "cue": "Unabhängigkeit",
-                "frage": "Wann sind zwei Ereignisse $A$ und $B$ unabhängig?",
-                "response": "$P_A(B)=P_{\\overline{A}}(B)$ oder $P_A(B)=P(B)$ oder $P(A\\cap B)=P(A)\\cdot P(B)$"
+                "frage": "Was bedeutet es, dass zwei Ereignisse unabhängig sind?",
+                "response": "das eine ändert die Wahrscheinlichkeit des anderen nicht: $P_A(B)=P(B)$"
+            },
+            {
+                "cue": "Baumdiagramm bei Unabhängigkeit",
+                "frage": "Wie sieht das Baumdiagramm bei zwei unabhängigen Ereignissen aus?",
+                "response": "zweite Stufe überall gleich: $P_A(B)=P_{\\overline{A}}(B)$"
             }
         ]
     },
@@ -616,11 +626,6 @@
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
-            {
-                "cue": "\\(P(A)\\)",
-                "frage": "Wo findest du $P(A)$ im Baumdiagramm mit $A$ in der ersten Stufe?",
-                "response": "am Ast der ersten Stufe zu $A$"
-            },
             {
                 "cue": "\\(P(B)\\)",
                 "frage": "Wie berechnest du $P(B)$ im Baumdiagramm mit $B$ in der zweiten Stufe?",
@@ -642,14 +647,9 @@
                 "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$, Summe zweier Pfadendwahrscheinlichkeiten"
             },
             {
-                "cue": "\\(P(A\\cup\\overline{A})\\)",
-                "frage": "Was bedeutet $P(A\\cup\\overline{A})$, und wie groß ist es?",
-                "response": "Ereignis tritt immer ein, Wahrscheinlichkeit $1$"
-            },
-            {
-                "cue": "\\(P(A\\cap\\overline{A})\\)",
-                "frage": "Was bedeutet $P(A\\cap\\overline{A})$, und wie groß ist es?",
-                "response": "Ereignis tritt nie ein, Wahrscheinlichkeit $0$"
+                "cue": "$P(A\\cup\\overline{A})$ und $P(A\\cap\\overline{A})$",
+                "frage": "Wie groß sind $P(A\\cup\\overline{A})$ und $P(A\\cap\\overline{A})$, und warum?",
+                "response": "$P(A\\cup\\overline{A})=1$: eines von beiden tritt immer ein, $P(A\\cap\\overline{A})=0$: beides zugleich ist unmöglich"
             },
             {
                 "cue": "\\(P_A(B)\\)",
@@ -660,6 +660,11 @@
                 "cue": "\\(P_B(A)\\)",
                 "frage": "Wie bestimmst du $P_B(A)$ im Baumdiagramm mit $A$ in der ersten Stufe?",
                 "response": "berechnen: $P_B(A)=\\frac{P(A\\cap B)}{P(B)}$, nicht direkt ablesbar"
+            },
+            {
+                "cue": "Unabhängigkeit prüfen",
+                "frage": "Woran erkennst du im Baumdiagramm, dass zwei Ereignisse unabhängig sind?",
+                "response": "zweite Stufe überall gleich: $P_A(B)=P_{\\overline{A}}(B)$"
             }
         ]
     },
@@ -736,24 +741,14 @@
                 "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$, Summe zweier innerer Wahrscheinlichkeiten"
             },
             {
-                "cue": "\\(P(A\\cup\\overline{A})\\)",
-                "frage": "Was bedeutet $P(A\\cup\\overline{A})$, und wie groß ist es?",
-                "response": "Ereignis tritt immer ein, Wahrscheinlichkeit $1$"
+                "cue": "$P(A\\cup\\overline{A})$ und $P(A\\cap\\overline{A})$",
+                "frage": "Wie groß sind $P(A\\cup\\overline{A})$ und $P(A\\cap\\overline{A})$, und warum?",
+                "response": "$P(A\\cup\\overline{A})=1$: eines von beiden tritt immer ein, $P(A\\cap\\overline{A})=0$: beides zugleich ist unmöglich"
             },
             {
-                "cue": "\\(P(A\\cap\\overline{A})\\)",
-                "frage": "Was bedeutet $P(A\\cap\\overline{A})$, und wie groß ist es?",
-                "response": "Ereignis tritt nie ein, Wahrscheinlichkeit $0$"
-            },
-            {
-                "cue": "\\(P_A(B) \\)",
-                "frage": "Wie berechnest du $P_A(B)$ aus der Vier-Felder-Tafel?",
-                "response": "\\(\\frac{P(A\\cap B)}{P(A)}\\)"
-            },
-            {
-                "cue": "\\(P_B(A) \\)",
-                "frage": "Wie berechnest du $P_B(A)$ aus der Vier-Felder-Tafel?",
-                "response": "\\(\\frac{P(A\\cap B)}{P(B)}\\)"
+                "cue": "$P_A(B)$ und $P_B(A)$",
+                "frage": "Wie berechnest du bedingte Wahrscheinlichkeiten aus der Vier-Felder-Tafel?",
+                "response": "inneres Feld durch den Rand der Bedingung: $P_A(B)=\\frac{P(A\\cap B)}{P(A)}$, $P_B(A)=\\frac{P(A\\cap B)}{P(B)}$"
             },
             {
                 "cue": "Unabhängigkeit prüfen",
@@ -793,9 +788,9 @@
                 "response": "$P(B)$: Gesamtanteil, Summe zweier Pfadendwahrscheinlichkeiten"
             },
             {
-                "cue": "Bedingung gegen die Baumrichtung gegeben",
-                "frage": "Was nutzt du, wenn eine Bedingung gegen die Baumrichtung gegeben ist?",
-                "response": "Vier-Felder-Tafel oder inverses Baumdiagramm"
+                "cue": "inverses Baumdiagramm",
+                "frage": "Was ist ein inverses Baumdiagramm?",
+                "response": "Baumdiagramm mit vertauschten Stufen, z. B. zuerst $B$, dann $A$"
             },
             {
                 "cue": "\\(P_B(A)\\)",
@@ -803,8 +798,8 @@
                 "response": "\\(\\frac{P(A\\cap B)}{P(B)}\\)"
             },
             {
-                "cue": "Unabhängigkeit",
-                "frage": "Wann sind zwei Ereignisse $A$ und $B$ unabhängig?",
+                "cue": "Unabhängigkeit prüfen",
+                "frage": "Wie prüfst du, ob zwei Ereignisse $A$ und $B$ unabhängig sind?",
                 "response": "$P_A(B)=P_{\\overline{A}}(B)$ oder $P_A(B)=P(B)$ oder $P(A\\cap B)=P(A)\\cdot P(B)$"
             }
         ]
@@ -825,19 +820,19 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Anteil innerhalb eines Ereignisses",
-                "frage": "Wie berechnest du im Baumdiagramm den Anteil innerhalb eines Ereignisses?",
-                "response": "passende Pfadendwahrscheinlichkeiten geteilt durch die Wahrscheinlichkeit des Ereignisses"
+                "cue": "$P(A\\cap B)$ und $P_A(B)$",
+                "frage": "Was ist der Unterschied zwischen $P(A\\cap B)$ und $P_A(B)$?",
+                "response": "$P(A\\cap B)$: Anteil an allen, $P_A(B)$: Anteil nur innerhalb von $A$"
             },
             {
-                "cue": "mehr als zwei Ausgänge",
-                "frage": "Was gilt im Baumdiagramm bei mehr als zwei Ausgängen an einem Knoten?",
-                "response": "alle Äste am Knoten summieren sich zu 1"
+                "cue": "Fehlalarme bei seltenen Merkmalen",
+                "frage": "Warum kann ein Alarm trotz eines zuverlässigen Tests meistens falsch sein?",
+                "response": "seltenes Merkmal: viele Fälle ohne Merkmal, dort entstehen oft mehr Fehlalarme als echte Treffer"
             },
             {
-                "cue": "wiederholte Prüfung",
-                "frage": "An welche Pfade zeichnest du im Baumdiagramm die Stufe für eine wiederholte Prüfung?",
-                "response": "weitere Stufe nur an den Pfaden, die geprüft werden"
+                "cue": "Test wiederholen",
+                "frage": "Ein Test schlägt manchmal falschen Alarm. Warum hilft eine zweite Prüfung?",
+                "response": "zwei Fehlalarme hintereinander sind selten, zweiter Alarm ist aussagekräftiger"
             },
             {
                 "cue": "unbekannte Wahrscheinlichkeit",
@@ -867,9 +862,14 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
+                "cue": "Ereignis",
+                "frage": "Was ist ein Ereignis bei einem Zufallsexperiment?",
+                "response": "Menge aller Ergebnisse, für die eine Aussage zutrifft"
+            },
+            {
                 "cue": "$\\overline{A}$",
                 "frage": "Was bedeutet $\\overline{A}$ bei Ereignissen?",
-                "response": "nicht $A$, Komplement von $A$"
+                "response": "Gegenereignis: $A$ tritt nicht ein"
             },
             {
                 "cue": "$A\\cup B$",
@@ -880,6 +880,11 @@
                 "cue": "$A\\cap B$",
                 "frage": "Was bedeutet $A\\cap B$ bei Ereignissen?",
                 "response": "$A$ und $B$ zugleich"
+            },
+            {
+                "cue": "weder $A$ noch $B$",
+                "frage": "Wie schreibst du „weder $A$ noch $B$“ mit Symbolen?",
+                "response": "$\\overline{A}\\cap\\overline{B}$, Gegenereignis von $A\\cup B$"
             }
         ]
     },
@@ -901,7 +906,7 @@
             {
                 "cue": "\\(P(A)\\)",
                 "frage": "Was bedeutet $P(A)$ in Worten?",
-                "response": "Wahrscheinlichkeit von \\(A\\)"
+                "response": "Wahrscheinlichkeit, dass $A$ eintritt: Zahl zwischen 0 und 1"
             },
             {
                 "cue": "\\(P(A\\cap B)\\)",
@@ -917,6 +922,11 @@
                 "cue": "entweder $A$ oder $B$, aber nicht beides",
                 "frage": "Wie schreibst du die Wahrscheinlichkeit für „entweder $A$ oder $B$“?",
                 "response": "$P(A\\cap\\overline{B})+P(\\overline{A}\\cap B)$ oder $P(A\\cup B)-P(A\\cap B)$"
+            },
+            {
+                "cue": "$P(\\overline{A}\\cup\\overline{B})$",
+                "frage": "Was bedeutet $P(\\overline{A}\\cup\\overline{B})$ in Worten?",
+                "response": "Wahrscheinlichkeit, dass $A$ und $B$ nicht beide eintreten"
             }
         ]
     },
@@ -936,14 +946,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Gesamtanzahl berechnen",
-                "frage": "Wie erhältst du die Gesamtanzahl aus absoluten Häufigkeiten?",
-                "response": "alle absoluten Häufigkeiten addieren"
+                "cue": "absolute und relative Häufigkeit",
+                "frage": "Was unterscheidet absolute und relative Häufigkeit?",
+                "response": "absolut: Anzahl, relativ: Anteil, also absolute Häufigkeit geteilt durch Gesamtanzahl"
             },
             {
-                "cue": "2. relative Häufigkeit berechnen",
-                "frage": "Wie berechnest du eine relative Häufigkeit?",
-                "response": "absolute Häufigkeit geteilt durch Gesamtanzahl"
+                "cue": "Wahrscheinlichkeit bei zufälliger Auswahl",
+                "frage": "Eine Person wird zufällig aus einer Gruppe ausgewählt. Wie wahrscheinlich hat sie ein bestimmtes Merkmal?",
+                "response": "so wahrscheinlich wie der Anteil des Merkmals: relative Häufigkeit in der Gruppe"
+            },
+            {
+                "cue": "Häufigkeit von „$A$ oder $B$“",
+                "frage": "Welche Fälle zählst du bei „$A$ oder $B$“?",
+                "response": "alle mit mindestens einem der beiden Merkmale, niemanden doppelt"
             }
         ]
     },
@@ -968,14 +983,14 @@
                 "response": "schwankt stark, unsicherer Schätzwert"
             },
             {
-                "cue": "relative Häufigkeit bei vielen Versuchen",
-                "frage": "Wie verhält sich die relative Häufigkeit bei vielen Versuchen?",
-                "response": "stabilisiert sich in der Nähe der Wahrscheinlichkeit"
+                "cue": "Gesetz der großen Zahlen",
+                "frage": "Was besagt das empirische Gesetz der großen Zahlen?",
+                "response": "bei sehr vielen Versuchen stabilisiert sich die relative Häufigkeit in der Nähe der Wahrscheinlichkeit"
             },
             {
-                "cue": "Wahrscheinlichkeit nach einer Serie von Misserfolgen",
-                "frage": "Wie ändert eine Serie von Misserfolgen die Wahrscheinlichkeit beim nächsten unabhängigen Versuch?",
-                "response": "gar nicht, sie bleibt gleich"
+                "cue": "Treffer nach vielen Misserfolgen",
+                "frage": "Wird ein Treffer nach vielen Misserfolgen wahrscheinlicher?",
+                "response": "nicht wahrscheinlicher als vorher, bei unabhängigen Versuchen bleibt die Wahrscheinlichkeit gleich"
             }
         ]
     },
@@ -1003,6 +1018,16 @@
                 "cue": "Satz von Sylvester",
                 "frage": "Wie lautet der Satz von Sylvester für zwei Ereignisse?",
                 "response": "\\(P(A\\cup B) = P(A) + P(B) - P(A\\cap B)\\)"
+            },
+            {
+                "cue": "$-P(A\\cap B)$ im Satz von Sylvester",
+                "frage": "Warum ziehst du beim Satz von Sylvester $P(A\\cap B)$ ab?",
+                "response": "Überschneidung ist in $P(A)$ und in $P(B)$ enthalten, sonst doppelt gezählt"
+            },
+            {
+                "cue": "$P(A\\cup B)=P(A)+P(B)$",
+                "frage": "Wann gilt einfach $P(A\\cup B)=P(A)+P(B)$?",
+                "response": "wenn $A$ und $B$ nicht zugleich eintreten können"
             }
         ]
     },
@@ -1030,6 +1055,16 @@
                 "cue": "Flächeninhalte im Venn-Diagramm",
                 "frage": "Wofür stehen die Flächeninhalte in einem Venn-Diagramm?",
                 "response": "Wahrscheinlichkeiten"
+            },
+            {
+                "cue": "Überlappung der Kreise",
+                "frage": "Wofür steht im Venn-Diagramm die Überlappung der beiden Kreise?",
+                "response": "beide Ereignisse treten ein: $A\\cap B$"
+            },
+            {
+                "cue": "außerhalb beider Kreise",
+                "frage": "Wofür steht im Venn-Diagramm die Fläche außerhalb beider Kreise?",
+                "response": "weder $A$ noch $B$: $\\overline{A}\\cap\\overline{B}$"
             }
         ]
     },
@@ -1049,22 +1084,27 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Werte",
-                "frage": "Was ordnest du jedem Pfad zu, um eine Wahrscheinlichkeitsverteilung aufzustellen?",
-                "response": "den Wert der Zufallsgröße, z. B. Erlös minus Kosten"
+                "cue": "Zufallsgröße",
+                "frage": "Was ist eine Zufallsgröße?",
+                "response": "ordnet jedem Ergebnis eines Zufallsexperiments eine Zahl zu"
             },
             {
-                "cue": "2. Pfadwahrscheinlichkeiten",
-                "frage": "Wie berechnest du die Wahrscheinlichkeit eines Pfades?",
+                "cue": "Gewinn beim Glücksspiel",
+                "frage": "Wie berechnest du bei einem Glücksspiel den Gewinn der Spielenden?",
+                "response": "Auszahlung minus Einsatz"
+            },
+            {
+                "cue": "Pfadwahrscheinlichkeiten",
+                "frage": "Wie berechnest du im Baumdiagramm die Wahrscheinlichkeit eines Pfades?",
                 "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren"
             },
             {
-                "cue": "3. Gleiche Werte",
+                "cue": "mehrere Pfade mit gleichem Wert",
                 "frage": "Was tust du, wenn mehrere Pfade denselben Wert der Zufallsgröße haben?",
                 "response": "Wahrscheinlichkeiten der Pfade addieren"
             },
             {
-                "cue": "4. Kontrolle",
+                "cue": "Kontrolle der Verteilung",
                 "frage": "Wie kontrollierst du eine Wahrscheinlichkeitsverteilung?",
                 "response": "Summe aller Wahrscheinlichkeiten ist \\(1\\)"
             }
@@ -1149,7 +1189,7 @@
             },
             {
                 "cue": "Gewinn des Anbieters",
-                "frage": "Wie hängt der Gewinn des Anbieters mit dem der Spielenden zusammen?",
+                "frage": "Wie hängt bei einem Glücksspiel der Gewinn des Anbieters mit dem der Spielenden zusammen?",
                 "response": "gleicher Betrag, umgekehrtes Vorzeichen"
             }
         ]
@@ -1170,14 +1210,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Fehlende Wahrscheinlichkeit",
+                "cue": "fehlende Wahrscheinlichkeit",
                 "frage": "Wie berechnest du eine fehlende Wahrscheinlichkeit einer Verteilung?",
                 "response": "\\(1\\) minus Summe aller gegebenen Wahrscheinlichkeiten"
             },
             {
-                "cue": "2. Fehlenden Wert berechnen",
+                "cue": "fehlender Wert bei gegebenem Erwartungswert",
                 "frage": "Wie berechnest du bei gegebenem Erwartungswert einen fehlenden Wert der Zufallsgröße?",
                 "response": "Formel für $E(X)$ gleich dem vorgegebenen Wert setzen, nach dem Unbekannten auflösen"
+            },
+            {
+                "cue": "Gleichung für ein faires Spiel",
+                "frage": "Welche Gleichung gilt für den Gewinn bei einem fairen Spiel?",
+                "response": "Erwartungswert des Gewinns ist null: $E(X)=0$"
             }
         ]
     },
@@ -1208,8 +1253,8 @@
             },
             {
                 "cue": "3. Gleichungssystem lösen",
-                "frage": "Wie löst du das Gleichungssystem für zwei fehlende Wahrscheinlichkeiten?",
-                "response": "mit dem Gleichsetzungs- oder Einsetzungsverfahren"
+                "frage": "Wie löst du ein Gleichungssystem mit zwei Unbekannten?",
+                "response": "eine Unbekannte entfernen, mit dem Gleichsetzungs- oder Einsetzungsverfahren"
             }
         ]
     },
@@ -1229,14 +1274,14 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Ablehnung bei höchstens oder mindestens $k$ Treffern",
-                "frage": "Wie lautet der Ablehnungsbereich, wenn $H_0$ bei höchstens oder mindestens $k$ Treffern verworfen wird?",
-                "response": "höchstens $k$: $\\overline{A}=\\{0,\\ldots,k\\}$, mindestens $k$: $\\overline{A}=\\{k,\\ldots,n\\}$"
+                "cue": "Ablehnungsbereich $\\overline{A}$",
+                "frage": "Was ist der Ablehnungsbereich eines Hypothesentests?",
+                "response": "alle Ergebnisse, bei denen $H_0$ verworfen wird: höchstens $k$: $\\{0,\\ldots,k\\}$, mindestens $k$: $\\{k,\\ldots,n\\}$"
             },
             {
-                "cue": "$H_0$ verwerfen",
-                "frage": "Wann verwirfst du beim Hypothesentest $H_0$?",
-                "response": "falls das Stichprobenergebnis im Ablehnungsbereich $\\overline{A}$ liegt, sonst beibehalten"
+                "cue": "$H_0$ beibehalten",
+                "frage": "Ist die Nullhypothese bewiesen, wenn sie beim Test beibehalten wird?",
+                "response": "nicht bewiesen, das Ergebnis reicht nur nicht zum Verwerfen"
             },
             {
                 "cue": "Fehler 1. Art",
@@ -1246,7 +1291,7 @@
             {
                 "cue": "Wahrscheinlichkeit für den Fehler 1. Art",
                 "frage": "Wie berechnest du die Wahrscheinlichkeit für den Fehler 1. Art?",
-                "response": "Wahrscheinlichkeit des Ablehnungsbereichs mit $p_0$"
+                "response": "Wahrscheinlichkeit des Ablehnungsbereichs, berechnet mit dem Wert $p_0$ aus $H_0$"
             },
             {
                 "cue": "Fehler 2. Art",
@@ -1256,7 +1301,7 @@
             {
                 "cue": "Wahrscheinlichkeit für den Fehler 2. Art",
                 "frage": "Wie berechnest du die Wahrscheinlichkeit für den Fehler 2. Art?",
-                "response": "Wahrscheinlichkeit des Annahmebereichs mit $p_1$"
+                "response": "Wahrscheinlichkeit des Annahmebereichs, berechnet mit der tatsächlichen Wahrscheinlichkeit $p_1$"
             }
         ]
     },
@@ -1276,33 +1321,28 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Hypothese $H_1$",
-                "frage": "Wofür steht beim Hypothesentest $H_1$?",
-                "response": "neue Vermutung, die nachgewiesen werden soll (Gegenhypothese)"
-            },
-            {
-                "cue": "Hypothese $H_0$",
-                "frage": "Wofür steht beim Hypothesentest $H_0$?",
-                "response": "bisherige Annahme, Gegenteil von $H_1$"
+                "cue": "Hypothesen $H_0$ und $H_1$",
+                "frage": "Wofür stehen beim Hypothesentest $H_0$ und $H_1$?",
+                "response": "$H_0$: bisherige Annahme, $H_1$: Vermutung, die nachgewiesen werden soll"
             },
             {
                 "cue": "linksseitig oder rechtsseitig",
-                "frage": "Wie lautet $H_1$ beim linksseitigen, wie beim rechtsseitigen Hypothesentest?",
-                "response": "linksseitig: $H_1: p<p_0$, rechtsseitig: $H_1: p>p_0$"
+                "frage": "Was unterscheidet einen linksseitigen von einem rechtsseitigen Hypothesentest?",
+                "response": "linksseitig: $H_1: p<p_0$, Ablehnung bei wenigen Treffern, rechtsseitig: $H_1: p>p_0$, Ablehnung bei vielen Treffern"
             },
             {
-                "cue": "Ablehnungsbereich",
-                "frage": "Wie sieht der Ablehnungsbereich beim linksseitigen, wie beim rechtsseitigen Hypothesentest aus?",
-                "response": "linksseitig: $\\overline{A}=\\{0,\\ldots,k\\}$, rechtsseitig: $\\overline{A}=\\{k,\\ldots,n\\}$"
+                "cue": "Signifikanzniveau $\\alpha$",
+                "frage": "Was gibt das Signifikanzniveau eines Hypothesentests an?",
+                "response": "größte erlaubte Wahrscheinlichkeit für einen Fehler 1. Art"
             },
             {
                 "cue": "Grenze $k$ linksseitig",
-                "frage": "Wie bestimmst du beim linksseitigen Hypothesentest die Grenze $k$?",
+                "frage": "Wie bestimmst du beim linksseitigen Hypothesentest die Grenze $k$ des Ablehnungsbereichs?",
                 "response": "größtes $k$, für das $P(X\\leq k)$ höchstens $\\alpha$ ist (mit $p_0$)"
             },
             {
                 "cue": "Grenze $k$ rechtsseitig",
-                "frage": "Wie bestimmst du beim rechtsseitigen Hypothesentest die Grenze $k$?",
+                "frage": "Wie bestimmst du beim rechtsseitigen Hypothesentest die Grenze $k$ des Ablehnungsbereichs?",
                 "response": "kleinstes $k$, für das $P(X\\geq k)$ höchstens $\\alpha$ ist (mit $p_0$)"
             }
         ]
@@ -1325,17 +1365,27 @@
             {
                 "cue": "Wahrscheinlichkeit für den Fehler 1. Art",
                 "frage": "Wie berechnest du die Wahrscheinlichkeit für den Fehler 1. Art?",
-                "response": "Wahrscheinlichkeit des Ablehnungsbereichs mit \\( p_0 \\)"
+                "response": "Wahrscheinlichkeit des Ablehnungsbereichs, berechnet mit dem Wert $p_0$ aus $H_0$"
             },
             {
                 "cue": "Wahrscheinlichkeit für den Fehler 2. Art",
                 "frage": "Wie berechnest du die Wahrscheinlichkeit für den Fehler 2. Art?",
-                "response": "Wahrscheinlichkeit des Annahmebereichs mit \\( p_1 \\)"
+                "response": "Wahrscheinlichkeit des Annahmebereichs, berechnet mit der tatsächlichen Wahrscheinlichkeit $p_1$"
             },
             {
                 "cue": "Bestimmung von $p$ oder $n$",
                 "frage": "Wie bestimmst du $p$ oder $n$ aus einer gegebenen Fehlerwahrscheinlichkeit?",
                 "response": "Bedingung für die Fehlerwahrscheinlichkeit aufstellen, $p$ oder $n$ durch Probieren bestimmen"
+            },
+            {
+                "cue": "kleinerer Ablehnungsbereich",
+                "frage": "Was passiert mit den beiden Fehlerwahrscheinlichkeiten, wenn der Ablehnungsbereich kleiner wird?",
+                "response": "Fehler 1. Art wird unwahrscheinlicher, Fehler 2. Art wahrscheinlicher"
+            },
+            {
+                "cue": "beide Fehler verringern",
+                "frage": "Wie werden beide Fehlerwahrscheinlichkeiten eines Hypothesentests zugleich kleiner?",
+                "response": "mit einer größeren Stichprobe"
             }
         ]
     },
@@ -1355,6 +1405,11 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
+                "cue": "Polypol und Monopol",
+                "frage": "Was unterscheidet Angebotspolypol und Angebotsmonopol?",
+                "response": "Polypol: viele Anbieter, fester Marktpreis; Monopol: ein Anbieter, der Preis sinkt mit der Absatzmenge"
+            },
+            {
                 "cue": "Erlös im Angebotspolypol",
                 "frage": "Wie lautet die Erlösfunktion im Angebotspolypol?",
                 "response": "$E(x)=p\\cdot x$ (Gerade)"
@@ -1370,14 +1425,14 @@
                 "response": "$p(x)=\\frac{E(x)}{x}$"
             },
             {
+                "cue": "Fixkosten",
+                "frage": "Was sind Fixkosten, und wo stehen sie in der Kostenfunktion?",
+                "response": "Kosten, die auch ohne Produktion anfallen; konstanter Summand von $K$"
+            },
+            {
                 "cue": "Gewinn",
                 "frage": "Wie berechnest du die Gewinnfunktion aus Erlös und Kosten?",
                 "response": "$G(x)=E(x)-K(x)$"
-            },
-            {
-                "cue": "Erlös aus Gewinn und Kosten",
-                "frage": "Wie berechnest du die Erlösfunktion aus Gewinn und Kosten?",
-                "response": "$E(x)=G(x)+K(x)$"
             },
             {
                 "cue": "Kosten aus Erlös und Gewinn",
@@ -1435,6 +1490,11 @@
                 "cue": "gewinnmaximale Menge $x_{Gmax}$ und maximaler Gewinn $G_{max}$",
                 "frage": "Wo liest du am Graphen von $G$ gewinnmaximale Menge und maximalen Gewinn ab?",
                 "response": "$x$- und $y$-Wert des Hochpunkts von $G$"
+            },
+            {
+                "cue": "Break-even-Point",
+                "frage": "Was ist der Break-even-Point?",
+                "response": "Punkt, an dem Erlös und Kosten gleich sind: Schnittpunkt von $E$ und $K$ an der Gewinnschwelle"
             }
         ]
     },
@@ -1453,6 +1513,11 @@
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
+            {
+                "cue": "Grenzkosten",
+                "frage": "Was geben die Grenzkosten an?",
+                "response": "ungefährer Kostenanstieg, wenn eine ME mehr produziert wird"
+            },
             {
                 "cue": "Übergang degressiv/progressiv $x_w$",
                 "frage": "Wo liegt am Graphen von $K'$ der Übergang vom degressiven zum progressiven Anstieg?",
@@ -1511,14 +1576,9 @@
                 "response": "$G(x)=0$ lösen, erste und zweite positive Lösung"
             },
             {
-                "cue": "gewinnmaximale Menge $x_{Gmax}$",
-                "frage": "Wie berechnest du die gewinnmaximale Menge?",
-                "response": "$G'(x)=0$ lösen, $G''(x)<0$ prüfen"
-            },
-            {
-                "cue": "maximaler Gewinn $G_{max}$",
-                "frage": "Wie berechnest du den maximalen Gewinn aus der gewinnmaximalen Menge?",
-                "response": "$G(x_{Gmax})$ berechnen"
+                "cue": "gewinnmaximale Menge und maximaler Gewinn",
+                "frage": "Wie berechnest du die gewinnmaximale Menge und den maximalen Gewinn?",
+                "response": "$G'(x)=0$ lösen, $G''(x)<0$ prüfen, Lösung in $G$ einsetzen"
             },
             {
                 "cue": "maximaler Erlös $E_{max}$ (Polypol)",
@@ -1534,6 +1594,11 @@
                 "cue": "erlösmaximale Menge $x_{Emax}$ (Monopol)",
                 "frage": "Wie berechnest du im Monopol die erlösmaximale Menge?",
                 "response": "$E'(x)=0$ lösen, $E''(x)<0$ prüfen"
+            },
+            {
+                "cue": "ökonomisch sinnvolle Mengen",
+                "frage": "Welche Mengen sind ökonomisch sinnvoll?",
+                "response": "nicht negativ, im Polypol höchstens die Kapazitätsgrenze, im Monopol höchstens die Sättigungsmenge"
             }
         ]
     },
@@ -1554,8 +1619,8 @@
         "Tipps": [
             {
                 "cue": "Cournotscher Punkt",
-                "frage": "Welche Koordinaten hat der Cournotsche Punkt?",
-                "response": "$C(x_{Gmax}\\mid p(x_{Gmax}))$"
+                "frage": "Was gibt der Cournotsche Punkt an?",
+                "response": "gewinnmaximale Menge und zugehöriger Preis: $C(x_{Gmax}\\mid p(x_{Gmax}))$"
             },
             {
                 "cue": "Fixkosten ändern sich",
@@ -1563,24 +1628,24 @@
                 "response": "gleich: gewinnmaximale Menge und Preis; anders: maximaler Gewinn und Gewinnzone"
             },
             {
-                "cue": "höchstens tragbare Fixkosten",
-                "frage": "Wie hoch dürfen die Fixkosten höchstens sein, damit kein Verlust entsteht?",
-                "response": "bisherige Fixkosten plus maximaler Gewinn"
+                "cue": "Fixkosten erhöhen ohne Verlust",
+                "frage": "Ein Unternehmen macht Gewinn. Um wie viel dürfen die Fixkosten höchstens steigen, ohne dass Verlust entsteht?",
+                "response": "Erhöhung höchstens um den bisherigen maximalen Gewinn"
             },
             {
-                "cue": "Mengenbereich mit Gewinn mindestens $c$",
-                "frage": "Wie bestimmst du den Mengenbereich mit einem Gewinn von mindestens $c$?",
-                "response": "$G(x)=c$ lösen, Bereich zwischen den Lösungen"
+                "cue": "Mindestgewinn",
+                "frage": "Der Gewinn soll mindestens einen bestimmten Wert erreichen. Wie findest du die passenden Mengen?",
+                "response": "Gewinnfunktion gleich dem Mindestgewinn setzen, Bereich zwischen den Lösungen"
             },
             {
-                "cue": "Menge vor oder nach dem Gewinnmaximum",
-                "frage": "Woran erkennst du, ob eine Menge vor oder nach dem Gewinnmaximum liegt?",
-                "response": "am Grenzgewinn: $G'(x)>0$ davor, $G'(x)<0$ danach"
+                "cue": "Vorzeichen des Grenzgewinns",
+                "frage": "Was verrät das Vorzeichen des Grenzgewinns?",
+                "response": "$G'(x)>0$: Gewinn steigt noch, $G'(x)<0$: Gewinnmaximum ist überschritten"
             },
             {
-                "cue": "Lohnt sich eine Maßnahme?",
-                "frage": "Wann lohnt sich eine Maßnahme, die die Absatzmenge ändert?",
-                "response": "falls der Gewinnzuwachs $G(x_{neu})-G(x_{alt})$ größer ist als ihre Kosten"
+                "cue": "Gewinnmaximum",
+                "frage": "Was gilt im Gewinnmaximum für Grenzerlös und Grenzkosten?",
+                "response": "Grenzerlös gleich Grenzkosten: $E'(x)=K'(x)$"
             }
         ]
     },
@@ -1600,24 +1665,24 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
+                "cue": "Funktionenschar",
+                "frage": "Was ist eine Funktionenschar?",
+                "response": "alle Funktionen, die sich durch verschiedene Werte eines Parameters ergeben"
+            },
+            {
                 "cue": "Parameter beim Ableiten nach $x$",
                 "frage": "Wie behandelst du einen Parameter beim Ableiten nach $x$?",
                 "response": "wie eine feste Zahl behandeln, z. B. $(ax^2)'=2ax$ und $(ax)'=a$"
             },
             {
-                "cue": "gewinnmaximale Menge $x_0$ vorgegeben, Parameter $a$ gesucht",
-                "frage": "Wie bestimmst du den Parameter $a$, wenn die gewinnmaximale Menge $x_0$ vorgegeben ist?",
-                "response": "$G_a'(x_0)=0$ nach $a$ auflösen, $G_a''(x_0)<0$ prüfen"
+                "cue": "Parameter aus der gewinnmaximalen Menge bestimmen",
+                "frage": "Eine Gewinnfunktion enthält einen Parameter. Wie bestimmst du ihn, wenn die gewinnmaximale Menge bekannt ist?",
+                "response": "bekannte Menge für $x$ in $G'(x)=0$ einsetzen, nach dem Parameter auflösen, $G''(x)<0$ prüfen"
             },
             {
-                "cue": "weder Gewinn noch Verlust bei $x_0$, Parameter $a$ gesucht",
-                "frage": "Wie bestimmst du den Parameter $a$, wenn bei $x_0$ weder Gewinn noch Verlust entsteht?",
-                "response": "$G_a(x_0)=0$ nach $a$ auflösen"
-            },
-            {
-                "cue": "Kennzahl in Abhängigkeit vom Parameter",
-                "frage": "Wie berechnest du eine Kennzahl in Abhängigkeit von einem Parameter?",
-                "response": "wie gewohnt berechnen, der Parameter bleibt wie eine Zahl stehen"
+                "cue": "weder Gewinn noch Verlust",
+                "frage": "Bei einer Menge entsteht weder Gewinn noch Verlust. Was gilt dort für die Gewinnfunktion?",
+                "response": "Gewinnfunktion hat bei dieser Menge den Wert null: $G(x)=0$"
             },
             {
                 "cue": "Kennzahl hängt nicht vom Parameter ab",
@@ -1625,8 +1690,8 @@
                 "response": "Parameter fällt beim Rechnen weg, kommt im Ergebnis nicht vor"
             },
             {
-                "cue": "Parameter erhöht den Gewinn bei jeder Menge $x>0$",
-                "frage": "Wie ändern sich Gewinnzone und maximaler Gewinn, wenn ein Parameter den Gewinn jeder Menge erhöht?",
+                "cue": "mehr Gewinn bei jeder Menge",
+                "frage": "Was passiert mit Gewinnzone und maximalem Gewinn, wenn der Gewinn bei jeder Menge steigt?",
                 "response": "Gewinnzone wird größer, maximaler Gewinn steigt"
             }
         ]
@@ -1647,6 +1712,11 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
+                "cue": "degressiv und progressiv",
+                "frage": "Was bedeuten degressiver und progressiver Kostenanstieg?",
+                "response": "degressiv: Kosten steigen immer langsamer; progressiv: Kosten steigen immer schneller"
+            },
+            {
                 "cue": "Funktionsart",
                 "frage": "Welche Funktionsart hat eine ertragsgesetzliche Kostenfunktion?",
                 "response": "ganzrationale Funktion 3. Grades mit positivem Leitkoeffizienten"
@@ -1654,7 +1724,7 @@
             {
                 "cue": "$y$-Achsenabschnitt",
                 "frage": "Was gilt für den $y$-Achsenabschnitt einer ertragsgesetzlichen Kostenfunktion?",
-                "response": "positiv"
+                "response": "positiv, denn Fixkosten fallen auch ohne Produktion an"
             },
             {
                 "cue": "Monotonie",
@@ -1664,7 +1734,7 @@
             {
                 "cue": "Wendestelle",
                 "frage": "Was gilt für die Wendestelle einer ertragsgesetzlichen Kostenfunktion?",
-                "response": "positiv"
+                "response": "liegt bei einer positiven Menge: $x_w>0$"
             }
         ]
     },
@@ -1684,24 +1754,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Zu prüfende Eigenschaften",
-                "frage": "Was prüfst du bei $K_a$ auf einen ertragsgesetzlichen Verlauf?",
-                "response": "Fixkosten, Leitkoeffizient, Wendestelle und Monotonie"
+                "cue": "Eigenschaften einer ertragsgesetzlichen Kostenfunktion",
+                "frage": "Welche Eigenschaften hat eine ertragsgesetzliche Kostenfunktion 3. Grades?",
+                "response": "positive Fixkosten, positiver Leitkoeffizient, positive Wendestelle, monoton wachsend"
             },
             {
-                "cue": "Monotonie von $K_a$",
-                "frage": "Wann ist $K_a$ monoton wachsend, wenn der Leitkoeffizient positiv ist?",
-                "response": "Term unter der Wurzel $D(a)\\leq 0$ (Nullstellen von $K_a'$ mit der pq-Formel)"
+                "cue": "Nullstellen von $K'$ bei monoton wachsendem $K$",
+                "frage": "Wie viele Nullstellen darf $K'$ höchstens haben, damit eine Kostenfunktion 3. Grades monoton wächst?",
+                "response": "höchstens eine: Term unter der Wurzel (pq-Formel) kleiner oder gleich 0"
             },
             {
-                "cue": "Quadratische Bedingung für $a$",
-                "frage": "Worauf achtest du, wenn die Monotonie-Bedingung von $K_a$ quadratisch in $a$ ist?",
-                "response": "beide Lösungen der zugehörigen Gleichung beachten, sie begrenzen den Bereich für $a$"
-            },
-            {
-                "cue": "Parameter vor $x^2$",
-                "frage": "Warum prüfst du die Wendestelle von $K_a$, wenn der Parameter $a$ vor $x^2$ steht?",
-                "response": "Wendestelle $x_w$ hängt von $a$ ab, muss aber positiv sein"
+                "cue": "quadratische Ungleichung",
+                "frage": "Wie löst du eine quadratische Ungleichung?",
+                "response": "zugehörige Gleichung lösen, dann mit Testwerten prüfen, in welchem Bereich die Ungleichung gilt"
             }
         ]
     },
@@ -1722,33 +1787,33 @@
         "Tipps": [
             {
                 "cue": "Betriebsminimum $BM$",
-                "frage": "Wo liest du am Graphen von $k_v$ das Betriebsminimum ab?",
-                "response": "$x$-Wert des Tiefpunkts von $k_v$"
+                "frage": "Was ist das Betriebsminimum?",
+                "response": "Menge mit den geringsten variablen Stückkosten: $x$-Wert des Tiefpunkts von $k_v$"
             },
             {
                 "cue": "kurzfristige Preisuntergrenze $KPU$",
-                "frage": "Wo liest du am Graphen von $k_v$ die kurzfristige Preisuntergrenze ab?",
-                "response": "$y$-Wert des Tiefpunkts von $k_v$"
-            },
-            {
-                "cue": "Betriebsminimum $BM$ aus $K'$ und $k_v$",
-                "frage": "Wo liest du an $K'$ und $k_v$ das Betriebsminimum ab?",
-                "response": "Schnittstelle von $K'$ und $k_v$"
+                "frage": "Was ist die kurzfristige Preisuntergrenze?",
+                "response": "geringste variable Stückkosten: $y$-Wert des Tiefpunkts von $k_v$"
             },
             {
                 "cue": "Betriebsoptimum $BO$",
-                "frage": "Wo liest du am Graphen von $k$ das Betriebsoptimum ab?",
-                "response": "$x$-Wert des Tiefpunkts von $k$"
+                "frage": "Was ist das Betriebsoptimum?",
+                "response": "Menge mit den geringsten Stückkosten: $x$-Wert des Tiefpunkts von $k$"
             },
             {
                 "cue": "langfristige Preisuntergrenze $LPU$",
-                "frage": "Wo liest du am Graphen von $k$ die langfristige Preisuntergrenze ab?",
-                "response": "$y$-Wert des Tiefpunkts von $k$"
+                "frage": "Was ist die langfristige Preisuntergrenze?",
+                "response": "geringste Stückkosten: $y$-Wert des Tiefpunkts von $k$"
             },
             {
-                "cue": "Betriebsoptimum $BO$ aus $K'$ und $k$",
-                "frage": "Wo liest du an $K'$ und $k$ das Betriebsoptimum ab?",
-                "response": "Schnittstelle von $K'$ und $k$"
+                "cue": "Schnittpunkte von $K'$ mit $k_v$ und $k$",
+                "frage": "Wo schneidet der Graph von $K'$ die Graphen von $k_v$ und $k$?",
+                "response": "jeweils im Tiefpunkt: $k_v$ im Betriebsminimum, $k$ im Betriebsoptimum"
+            },
+            {
+                "cue": "Marktpreis zwischen $KPU$ und $LPU$",
+                "frage": "Der Marktpreis liegt zwischen kurzfristiger und langfristiger Preisuntergrenze. Was bedeutet das?",
+                "response": "variable Kosten sind gedeckt, Gesamtkosten nicht: kurzfristig weiterproduzieren, langfristig Verlust"
             },
             {
                 "cue": "Übergang degressiv/progressiv $x_w$",
@@ -1772,6 +1837,11 @@
         "questionOrder": "shuffle",
         "tippOrder": "fixed",
         "Tipps": [
+            {
+                "cue": "Stückkosten $k$ und variable Stückkosten $k_v$",
+                "frage": "Wie berechnest du Stückkosten und variable Stückkosten aus der Kostenfunktion?",
+                "response": "Stückkosten: $k(x)=\\frac{K(x)}{x}$; variable Stückkosten: erst die Fixkosten weglassen, dann durch $x$ teilen"
+            },
             {
                 "cue": "Betriebsminimum $BM$",
                 "frage": "Wie berechnest du das Betriebsminimum?",
@@ -1798,14 +1868,9 @@
                 "response": "$K''(x)=0$ lösen, $K'''(x)\\neq 0$ prüfen"
             },
             {
-                "cue": "Ableitung von $\\frac{1}{x}$",
-                "frage": "Wie lautet die Ableitung von $\\frac{1}{x}$?",
-                "response": "$-\\frac{1}{x^2}$"
-            },
-            {
-                "cue": "Ableitung von $\\frac{1}{x^2}$",
-                "frage": "Wie lautet die Ableitung von $\\frac{1}{x^2}$?",
-                "response": "$-\\frac{2}{x^3}$"
+                "cue": "Ableitungen von $\\frac{1}{x}$",
+                "frage": "Wie lauten die erste und die zweite Ableitung von $\\frac{1}{x}$?",
+                "response": "erste: $-\\frac{1}{x^2}$, zweite: $\\frac{2}{x^3}$"
             }
         ]
     },
@@ -1835,14 +1900,19 @@
                 "response": "vier, eine je unbekanntem Koeffizienten"
             },
             {
-                "cue": "3. Gleichungssystem lösen",
-                "frage": "Womit löst du das Gleichungssystem für eine Kostenfunktion?",
-                "response": "mit dem Taschenrechner oder dem Gauß-Algorithmus"
+                "cue": "Fixkosten bekannt",
+                "frage": "Welchen Koeffizienten der Kostenfunktion kennst du sofort, wenn die Fixkosten gegeben sind?",
+                "response": "konstanter Summand ist bekannt: $d=K(0)$"
             },
             {
                 "cue": "Übergang vom degressiven zum progressiven Kostenanstieg bei $x_0$",
                 "frage": "Welche Gleichung liefert der Übergang zum progressiven Kostenanstieg bei $x_0$?",
                 "response": "$K''(x_0)=0$"
+            },
+            {
+                "cue": "Betriebsminimum bei $x_0$",
+                "frage": "Das Betriebsminimum liegt bei $x_0$. Welche Gleichung liefert das?",
+                "response": "$k_v'(x_0)=0$, nicht $K'(x_0)=0$"
             }
         ]
     },
@@ -1867,28 +1937,18 @@
                 "response": "wie eine feste Zahl behandeln, z. B. $(ax^2)'=2ax$"
             },
             {
-                "cue": "Kennzahl in Abhängigkeit vom Parameter",
-                "frage": "Wie berechnest du eine Kostenkennzahl in Abhängigkeit von einem Parameter?",
-                "response": "wie gewohnt berechnen, der Parameter bleibt wie eine Zahl stehen"
+                "cue": "Parameter aus dem Betriebsminimum bestimmen",
+                "frage": "Eine Kostenfunktion enthält einen Parameter. Wie bestimmst du ihn, wenn das Betriebsminimum bekannt ist?",
+                "response": "bekannte Menge für $x$ in $k_v'(x)=0$ einsetzen, nach dem Parameter auflösen"
             },
             {
-                "cue": "Betriebsminimum oder Betriebsoptimum $x_0$ vorgegeben, Parameter gesucht",
-                "frage": "Welche Gleichung löst du für den Parameter, wenn Betriebsminimum oder Betriebsoptimum $x_0$ vorgegeben ist?",
-                "response": "Betriebsminimum: $k_v'(x_0)=0$, Betriebsoptimum: $k'(x_0)=0$, jeweils nach dem Parameter"
+                "cue": "quadratische Gleichung",
+                "frage": "Wie löst du eine quadratische Gleichung?",
+                "response": "auf die Form $x^2+px+q=0$ bringen, dann pq-Formel; ohne $x$-Term: nach $x^2$ auflösen, Wurzel mit $\\pm$ ziehen"
             },
             {
-                "cue": "kurzfristige Preisuntergrenze vorgegeben, Parameter gesucht",
-                "frage": "Wie bestimmst du den Parameter aus einer vorgegebenen kurzfristigen Preisuntergrenze?",
-                "response": "$k_v(x_{BM})$ mit Parameter aufstellen, gleich dem Wert setzen, auflösen"
-            },
-            {
-                "cue": "Parameterbereich",
-                "frage": "Wie bestimmst du einen Bereich für den Parameter einer Kostenfunktion?",
-                "response": "Grenze aus einer Gleichung bestimmen, Richtung mit einem Testwert prüfen"
-            },
-            {
-                "cue": "Parameter nur in den Fixkosten",
-                "frage": "Welche Kennzahlen bleiben gleich, wenn der Parameter nur in den Fixkosten steht?",
+                "cue": "von den Fixkosten unabhängige Kennzahlen",
+                "frage": "Welche Kostenkennzahlen hängen nicht von den Fixkosten ab?",
                 "response": "Betriebsminimum, kurzfristige Preisuntergrenze und Übergang $x_w$"
             }
         ]
@@ -1909,24 +1969,29 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Sättigungsmenge",
-                "frage": "Wo liest du an der Nachfragefunktion $p_N$ die Sättigungsmenge ab?",
-                "response": "Nullstelle von $p_N$"
+                "cue": "Verlauf von $p_N$ und $p_A$",
+                "frage": "Wie verlaufen Nachfrage- und Angebotsfunktion?",
+                "response": "Nachfragefunktion fällt, Angebotsfunktion steigt"
             },
             {
                 "cue": "Höchstpreis",
-                "frage": "Wo liest du an der Nachfragefunktion $p_N$ den Höchstpreis ab?",
-                "response": "$y$-Abschnitt von $p_N$"
+                "frage": "Was ist der Höchstpreis?",
+                "response": "Preis, ab dem niemand mehr kauft: $y$-Achsenabschnitt von $p_N$"
+            },
+            {
+                "cue": "Sättigungsmenge",
+                "frage": "Was ist die Sättigungsmenge?",
+                "response": "Menge, die höchstens nachgefragt wird, selbst beim Preis null: Nullstelle von $p_N$"
             },
             {
                 "cue": "Mindestangebotspreis",
-                "frage": "Wo liest du an der Angebotsfunktion $p_A$ den Mindestangebotspreis ab?",
-                "response": "$y$-Abschnitt von $p_A$"
+                "frage": "Was ist der Mindestangebotspreis?",
+                "response": "Preis, über dem die Produzenten anbieten: $y$-Achsenabschnitt von $p_A$"
             },
             {
-                "cue": "Gleichgewichtspunkt $(x_G | p_G)$",
-                "frage": "Wo liest du das Marktgleichgewicht graphisch ab?",
-                "response": "Schnittpunkt von $p_N$ und $p_A$"
+                "cue": "Marktgleichgewicht $(x_G\\mid p_G)$",
+                "frage": "Was bedeutet Marktgleichgewicht?",
+                "response": "angebotene und nachgefragte Menge sind gleich: Schnittpunkt der Graphen von $p_N$ und $p_A$"
             }
         ]
     },
@@ -1946,19 +2011,14 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Höchstpreis",
-                "frage": "Wie berechnest du den Höchstpreis aus $p_N$?",
-                "response": "$p_N(0)$ berechnen"
+                "cue": "Höchstpreis und Mindestangebotspreis",
+                "frage": "Wie berechnest du Höchstpreis und Mindestangebotspreis?",
+                "response": "Höchstpreis: $p_N(0)$, Mindestangebotspreis: $p_A(0)$"
             },
             {
                 "cue": "Sättigungsmenge",
                 "frage": "Wie berechnest du die Sättigungsmenge aus $p_N$?",
                 "response": "$p_N(x)=0$ setzen und nach $x$ auflösen"
-            },
-            {
-                "cue": "Mindestangebotspreis",
-                "frage": "Wie berechnest du den Mindestangebotspreis aus $p_A$?",
-                "response": "$p_A(0)$ berechnen"
             },
             {
                 "cue": "Gleichgewichtsmenge",
@@ -1988,24 +2048,14 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "nachgefragte Menge $x_N$ beim Preis $P$",
-                "frage": "Wie berechnest du die nachgefragte Menge beim Preis $P$?",
-                "response": "$p_N(x)=P$ nach $x$ auflösen"
+                "cue": "Mengen bei festgelegtem Preis $P$",
+                "frage": "Der Staat legt einen Preis fest. Wie berechnest du die nachgefragte und die angebotene Menge?",
+                "response": "nachgefragte Menge: $p_N(x)=P$ lösen, angebotene Menge: $p_A(x)=P$ lösen"
             },
             {
-                "cue": "angebotene Menge $x_A$ beim Preis $P$",
-                "frage": "Wie berechnest du die angebotene Menge beim Preis $P$?",
-                "response": "$p_A(x)=P$ nach $x$ auflösen"
-            },
-            {
-                "cue": "Nachfrageüberschuss",
-                "frage": "Wie berechnest du die Höhe eines Nachfrageüberschusses?",
-                "response": "nachgefragte minus angebotene Menge: $x_N-x_A$"
-            },
-            {
-                "cue": "Angebotsüberschuss",
-                "frage": "Wie berechnest du die Höhe eines Angebotsüberschusses?",
-                "response": "angebotene minus nachgefragte Menge: $x_A-x_N$"
+                "cue": "Nachfrageüberschuss und Angebotsüberschuss",
+                "frage": "Was ist ein Nachfrageüberschuss, was ein Angebotsüberschuss?",
+                "response": "Nachfrageüberschuss: mehr nachgefragt als angeboten, Angebotsüberschuss: mehr angeboten als nachgefragt; Höhe: Differenz der Mengen"
             },
             {
                 "cue": "Preis unter oder über $p_G$",
@@ -2031,28 +2081,28 @@
         "Tipps": [
             {
                 "cue": "Höchstpreis",
-                "frage": "Wo liest du an der Nachfragefunktion $p_N$ den Höchstpreis ab?",
-                "response": "$y$-Achsenabschnitt von $p_N$"
+                "frage": "Was ist der Höchstpreis?",
+                "response": "Preis, ab dem niemand mehr kauft: $y$-Achsenabschnitt von $p_N$"
             },
             {
                 "cue": "Sättigungsmenge",
-                "frage": "Wo liest du an der Nachfragefunktion $p_N$ die Sättigungsmenge ab?",
-                "response": "Nullstelle von $p_N$"
+                "frage": "Was ist die Sättigungsmenge?",
+                "response": "Menge, die höchstens nachgefragt wird, selbst beim Preis null: Nullstelle von $p_N$"
             },
             {
                 "cue": "Mindestangebotspreis",
-                "frage": "Wo liest du an der Angebotsfunktion $p_A$ den Mindestangebotspreis ab?",
-                "response": "$y$-Achsenabschnitt von $p_A$"
+                "frage": "Was ist der Mindestangebotspreis?",
+                "response": "Preis, über dem die Produzenten anbieten: $y$-Achsenabschnitt von $p_A$"
             },
             {
-                "cue": "Marktgleichgewicht $(x_G|p_G)$",
-                "frage": "Wo liest du das Marktgleichgewicht graphisch ab?",
-                "response": "Schnittpunkt der Graphen von $p_N$ und $p_A$"
+                "cue": "Marktgleichgewicht $(x_G\\mid p_G)$",
+                "frage": "Was bedeutet Marktgleichgewicht?",
+                "response": "angebotene und nachgefragte Menge sind gleich: Schnittpunkt der Graphen von $p_N$ und $p_A$"
             },
             {
                 "cue": "Umsatz im Marktgleichgewicht",
-                "frage": "Wo siehst du im Koordinatensystem den Umsatz im Marktgleichgewicht?",
-                "response": "Rechteck mit den Seiten $x_G$ und $p_G$"
+                "frage": "Was ist der Umsatz im Marktgleichgewicht?",
+                "response": "Betrag, den die Konsumenten insgesamt zahlen: $x_G\\cdot p_G$, Rechteck unter dem Gleichgewichtspunkt"
             }
         ]
     },
@@ -2087,24 +2137,14 @@
                 "response": "$p_N(x)=p_A(x)$ lösen, dann $p_G=p_N(x_G)$"
             },
             {
-                "cue": "Umsatz im Marktgleichgewicht",
-                "frage": "Wie berechnest du den Umsatz im Marktgleichgewicht?",
-                "response": "$x_G\\cdot p_G$"
-            },
-            {
                 "cue": "Überschuss bei festgelegtem Preis $P$",
-                "frage": "Wie berechnest du den Überschuss bei einem festgelegten Preis $P$?",
+                "frage": "Der Staat legt einen Preis fest. Wie berechnest du den Überschuss?",
                 "response": "$p_N(x)=P$ und $p_A(x)=P$ lösen, Differenz der beiden Mengen"
             },
             {
                 "cue": "Preis unter oder über $p_G$",
                 "frage": "Wann entsteht ein Nachfrageüberschuss, wann ein Angebotsüberschuss?",
                 "response": "Preis unter $p_G$: Nachfrageüberschuss, Preis über $p_G$: Angebotsüberschuss"
-            },
-            {
-                "cue": "Einheiten bei 1 ME = 1 000 Stück, 1 GE = 1 000 €",
-                "frage": "Welchem Stückpreis entspricht 1 GE/ME bei 1 ME = 1 000 Stück und 1 GE = 1 000 €?",
-                "response": "1 GE/ME = 1 € pro Stück, der Faktor 1 000 kürzt sich"
             }
         ]
     },
@@ -2124,24 +2164,19 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
+                "cue": "Flächen unter $p_N$ und $p_A$ bis $x_G$",
+                "frage": "Was bedeuten die Flächen unter den Graphen von $p_N$ und $p_A$ bis zur Gleichgewichtsmenge?",
+                "response": "unter $p_N$: Zahlungsbereitschaft der Konsumenten, unter $p_A$: Angebotsbereitschaft der Produzenten"
+            },
+            {
                 "cue": "Konsumentenrente graphisch",
                 "frage": "Welche Fläche stellt die Konsumentenrente dar?",
-                "response": "zwischen dem Graphen von $p_N$ und der Geraden $p=p_G$ über $[0;x_G]$"
+                "response": "Fläche zwischen dem Graphen von $p_N$ und der Geraden $p=p_G$ über $[0;x_G]$"
             },
             {
                 "cue": "Produzentenrente graphisch",
                 "frage": "Welche Fläche stellt die Produzentenrente dar?",
-                "response": "zwischen der Geraden $p=p_G$ und dem Graphen von $p_A$ über $[0;x_G]$"
-            },
-            {
-                "cue": "$\\int_0^{x_G}p_N(x)\\,dx$",
-                "frage": "Was bedeutet $\\int_0^{x_G}p_N(x)\\,dx$ im Sachzusammenhang?",
-                "response": "Zahlungsbereitschaft der Konsumenten"
-            },
-            {
-                "cue": "$x_G\\cdot p_G$",
-                "frage": "Was bedeutet $x_G\\cdot p_G$ im Sachzusammenhang?",
-                "response": "Umsatz im Marktgleichgewicht"
+                "response": "Fläche zwischen der Geraden $p=p_G$ und dem Graphen von $p_A$ über $[0;x_G]$"
             },
             {
                 "cue": "Rente abschätzen",
@@ -2177,23 +2212,18 @@
             },
             {
                 "cue": "Bedeutung der Konsumentenrente",
-                "frage": "Was bedeutet die Konsumentenrente im Sachzusammenhang?",
+                "frage": "Was ist die Konsumentenrente?",
                 "response": "Ersparnis der Konsumenten, die mehr als $p_G$ zu zahlen bereit wären"
             },
             {
                 "cue": "Bedeutung der Produzentenrente",
-                "frage": "Was bedeutet die Produzentenrente im Sachzusammenhang?",
+                "frage": "Was ist die Produzentenrente?",
                 "response": "Mehreinnahme der Produzenten, die auch unter $p_G$ anbieten würden"
             },
             {
                 "cue": "Integral ohne Taschenrechner",
                 "frage": "Wie berechnest du ein Integral ohne Taschenrechner?",
                 "response": "Stammfunktion bilden, obere minus untere Grenze einsetzen"
-            },
-            {
-                "cue": "„$KR$ ist mehr als $k$-mal so groß wie $PR$“ prüfen",
-                "frage": "Wie prüfst du, ob $KR$ mehr als $k$-mal so groß ist wie $PR$?",
-                "response": "$k\\cdot PR$ berechnen und mit $KR$ vergleichen"
             }
         ]
     },
@@ -2213,24 +2243,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Marktgleichgewicht",
-                "frage": "Wie berechnest du das Marktgleichgewicht aus $p_N$ und $p_A$?",
-                "response": "$p_N(x)=p_A(x)$ lösen, dann $p_G=p_N(x_G)$"
+                "cue": "Konsumentenrente abschöpfen",
+                "frage": "Was bedeutet es, Konsumentenrente abzuschöpfen?",
+                "response": "Käufer mit höherer Zahlungsbereitschaft zahlen auf einem Teilmarkt mehr als $p_G$"
             },
             {
-                "cue": "2. Abschöpfung bei Teilmarktpreis $p_2$",
-                "frage": "Wie berechnest du die Abschöpfung bei einem Teilmarktpreis $p_2$?",
-                "response": "$p_N(x_2)=p_2$ lösen, dann $x_2\\cdot(p_2-p_G)$"
+                "cue": "abgeschöpfter Betrag",
+                "frage": "Ein Teil der Kunden zahlt mehr als den Gleichgewichtspreis. Wie berechnest du die Mehreinnahme?",
+                "response": "Menge auf dem Teilmarkt mal Preisaufschlag: $x_2\\cdot(p_2-p_G)$"
             },
             {
-                "cue": "3. Zielfunktion für maximale Abschöpfung",
-                "frage": "Wie lautet die Zielfunktion für die maximale Abschöpfung?",
-                "response": "$A(x_2)=x_2\\cdot(p_N(x_2)-p_G)$"
-            },
-            {
-                "cue": "4. Maximum und Teilmarktpreis",
-                "frage": "Wie findest du mit der Zielfunktion $A$ den besten Teilmarktpreis?",
-                "response": "$A'(x_2)=0$ lösen, $A''(x_2)<0$ prüfen, dann $p_2=p_N(x_2)$"
+                "cue": "höchster Preis schöpft nicht am meisten ab",
+                "frage": "Einige Kunden sollen mehr als den Gleichgewichtspreis zahlen. Warum bringt der höchste Preis nicht am meisten ein?",
+                "response": "zu einem sehr hohen Preis kaufen nur wenige: großer Aufschlag, aber kleine Menge"
             }
         ]
     },
@@ -2250,29 +2275,24 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Einfluss des Parameters beurteilen",
-                "frage": "Wie beurteilst du den Einfluss eines Parameters auf das Marktgleichgewicht?",
-                "response": "prüfen, wie sich der Graph und damit der Schnittpunkt verschiebt"
+                "cue": "höhere Nachfrage",
+                "frage": "Was passiert mit Gleichgewichtsmenge und Gleichgewichtspreis, wenn die Nachfrage steigt?",
+                "response": "Menge und Preis steigen, der Graph von $p_N$ liegt höher"
             },
             {
-                "cue": "Kennzahl in Abhängigkeit vom Parameter",
-                "frage": "Wie berechnest du eine Marktkennzahl in Abhängigkeit von einem Parameter?",
-                "response": "wie gewohnt berechnen, Parameter bleibt wie eine Zahl stehen"
+                "cue": "teurere Produktion",
+                "frage": "Was passiert mit Gleichgewichtsmenge und Gleichgewichtspreis, wenn die Produktion teurer wird?",
+                "response": "Preis steigt, Menge sinkt, der Graph von $p_A$ liegt höher"
             },
             {
-                "cue": "Parameter aus einer Vorgabe",
-                "frage": "Wie bestimmst du einen Parameter aus einer Vorgabe zum Marktgleichgewicht?",
-                "response": "Vorgabe als Gleichung aufstellen, nach dem Parameter lösen"
+                "cue": "kein Marktgleichgewicht",
+                "frage": "Wann gibt es kein Marktgleichgewicht?",
+                "response": "wenn der Höchstpreis nicht über dem Mindestangebotspreis liegt"
             },
             {
-                "cue": "Grenze für ein Marktgleichgewicht",
-                "frage": "Was gilt an der Grenze, ab der es kein Marktgleichgewicht mehr gibt?",
-                "response": "Höchstpreis = Mindestangebotspreis"
-            },
-            {
-                "cue": "vorgegebene Gleichgewichtsmenge",
-                "frage": "Für welche Größe setzt du eine vorgegebene Gleichgewichtsmenge ein?",
-                "response": "für $x$ einsetzen, nicht für den Parameter"
+                "cue": "Parameter aus der Gleichgewichtsmenge bestimmen",
+                "frage": "Eine Angebots- oder Nachfragefunktion enthält einen Parameter. Wie bestimmst du ihn, wenn die Gleichgewichtsmenge bekannt ist?",
+                "response": "bekannte Menge für $x$ in $p_N(x)=p_A(x)$ einsetzen, nach dem Parameter auflösen"
             }
         ]
     },
@@ -2291,6 +2311,11 @@
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
+            {
+                "cue": "Regressionsgerade",
+                "frage": "Was ist eine Regressionsgerade?",
+                "response": "Gerade mit der kleinsten Summe der quadrierten Abweichungen von den Datenpunkten"
+            },
             {
                 "cue": "Steigung",
                 "frage": "Wie berechnest du die Steigung $m$ der Regressionsgeraden?",
@@ -2329,14 +2354,19 @@
                 "response": "Funktionstyp mit unbekannten Koeffizienten ansetzen"
             },
             {
+                "cue": "Ziel der Regression",
+                "frage": "Was soll bei einer Regression möglichst klein werden?",
+                "response": "möglichst kleine Summe der quadrierten Abweichungen von den Datenpunkten"
+            },
+            {
+                "cue": "Quadrieren der Abweichungen",
+                "frage": "Warum werden bei einer Regression die Abweichungen quadriert?",
+                "response": "positive und negative Abweichungen würden sich sonst aufheben"
+            },
+            {
                 "cue": "Gleichungssystem",
                 "frage": "Wie erhältst du bei der Regression die Gleichungen des LGS?",
                 "response": "Summe der quadrierten Abweichungen nach jedem Koeffizienten ableiten, gleich null setzen"
-            },
-            {
-                "cue": "LGS-Lösung",
-                "frage": "Womit löst du das LGS einer Regression?",
-                "response": "mit dem GTR oder dem Gauß-Algorithmus"
             }
         ]
     },
@@ -2364,6 +2394,16 @@
                 "cue": "$x$-Wert zu gegebenem $y$",
                 "frage": "Wie findest du mit einer Regressionsfunktion $f$ den $x$-Wert zu gegebenem $y$?",
                 "response": "$f(x)=y$ lösen, Lösung im Sachkontext prüfen"
+            },
+            {
+                "cue": "Prognose weit außerhalb der Daten",
+                "frage": "Warum sind Prognosen weit außerhalb der vorhandenen Daten unsicher?",
+                "response": "unsicher, denn der Zusammenhang muss dort nicht mehr gelten"
+            },
+            {
+                "cue": "Steigung im Sachzusammenhang",
+                "frage": "Was bedeutet die Steigung einer Regressionsgeraden im Sachzusammenhang?",
+                "response": "Änderung des $y$-Werts nach dem Modell, wenn $x$ um 1 wächst"
             }
         ]
     },
@@ -2388,14 +2428,19 @@
                 "response": "Daten als Listen eingeben, passenden Regressionstyp wählen"
             },
             {
-                "cue": "Ausgabe des GTR",
-                "frage": "Was liefert der GTR bei einer Regression?",
-                "response": "Funktionsgleichung und Bestimmtheitsmaß $R^2$"
+                "cue": "Regressionstyp wählen",
+                "frage": "Woran erkennst du, welcher Regressionstyp zu den Daten passt?",
+                "response": "am Verlauf der Datenpunkte im Koordinatensystem"
             },
             {
                 "cue": "Bestimmtheitsmaß $R^2$",
                 "frage": "Was verrät das Bestimmtheitsmaß $R^2$ über eine Regression?",
                 "response": "je näher an 1, desto besser passt die Regressionsfunktion zu den Daten"
+            },
+            {
+                "cue": "großes $R^2$ und Prognosen",
+                "frage": "Bedeutet ein großes Bestimmtheitsmaß automatisch gute Prognosen?",
+                "response": "keine Garantie: $R^2$ bewertet nur die vorhandenen Daten"
             }
         ]
     },
@@ -2416,23 +2461,18 @@
         "Tipps": [
             {
                 "cue": "mittlere Änderungsrate auf $[a;b]$",
-                "frage": "Wie berechnest du die mittlere Änderungsrate von $f$ auf $[a;b]$?",
-                "response": "$\\frac{f(b)-f(a)}{b-a}$"
+                "frage": "Was ist die mittlere Änderungsrate?",
+                "response": "durchschnittliche Änderung pro Einheit: $\\frac{f(b)-f(a)}{b-a}$"
             },
             {
-                "cue": "Zähler $f(b)-f(a)$",
-                "frage": "Was gibt bei der mittleren Änderungsrate der Zähler $f(b)-f(a)$ an?",
-                "response": "Änderung des Funktionswerts"
+                "cue": "mittlere Änderungsrate am Graphen",
+                "frage": "Was ist die mittlere Änderungsrate am Graphen?",
+                "response": "Steigung der Sekante durch Anfangs- und Endpunkt"
             },
             {
-                "cue": "Nenner $b-a$",
-                "frage": "Was gibt bei der mittleren Änderungsrate der Nenner $b-a$ an?",
-                "response": "Länge des Intervalls, Änderung der Stelle"
-            },
-            {
-                "cue": "Bedeutung der mittleren Änderungsrate",
-                "frage": "Was bedeutet die mittlere Änderungsrate im Sachzusammenhang?",
-                "response": "durchschnittliche Änderung pro Einheit"
+                "cue": "Vorzeichen der mittleren Änderungsrate",
+                "frage": "Was verrät das Vorzeichen der mittleren Änderungsrate?",
+                "response": "positiv: Funktionswert nimmt im Durchschnitt zu, negativ: nimmt im Durchschnitt ab"
             }
         ]
     },
@@ -2452,6 +2492,11 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
+                "cue": "Ableitung an einer Stelle",
+                "frage": "Was gibt die Ableitung an einer Stelle an?",
+                "response": "momentane Änderungsrate: Steigung der Tangente"
+            },
+            {
                 "cue": "Produktform",
                 "frage": "Was tust du vor dem Ableiten, wenn eine Funktion in Produktform steht?",
                 "response": "ausmultiplizieren"
@@ -2464,7 +2509,7 @@
             {
                 "cue": "Summenregel",
                 "frage": "Wie leitest du eine Summe ab?",
-                "response": "jeden Summanden einzeln"
+                "response": "jeden Summanden einzeln ableiten"
             },
             {
                 "cue": "konstanter Faktor und konstanter Summand",
@@ -2526,24 +2571,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Berührpunkt",
-                "frage": "Wie berechnest du den $y$-Wert des Berührpunkts einer Tangente an $f$?",
-                "response": "$y_0=f(x_0)$ berechnen"
+                "cue": "Tangente",
+                "frage": "Was ist eine Tangente?",
+                "response": "Gerade, die den Graphen in einem Punkt berührt und dort dieselbe Steigung hat"
             },
             {
-                "cue": "2. Tangentensteigung",
-                "frage": "Wie berechnest du die Steigung der Tangente an $f$ bei $x_0$?",
-                "response": "$m=f'(x_0)$ berechnen"
-            },
-            {
-                "cue": "3. Tangentengleichung",
-                "frage": "Wie stellst du die Tangentengleichung aus Steigung und Berührpunkt auf?",
-                "response": "beides in $y=mx+b$ einsetzen, nach $b$ auflösen"
+                "cue": "Tangentengleichung",
+                "frage": "Wie stellst du die Gleichung einer Tangente auf?",
+                "response": "$f(x_0)$ und Steigung $m=f'(x_0)$ berechnen, in $y=mx+b$ einsetzen, nach $b$ auflösen"
             },
             {
                 "cue": "Normale",
-                "frage": "Welche Steigung hat die Normale, wenn die Tangente die Steigung $m$ hat?",
-                "response": "$-\\frac{1}{m}$ (für $m\\neq 0$), sie steht senkrecht zur Tangente"
+                "frage": "Was ist eine Normale?",
+                "response": "Gerade durch den Berührpunkt, senkrecht zur Tangente: Steigung $-\\frac{1}{m}$ bei Tangentensteigung $m\\neq 0$"
             }
         ]
     },
@@ -2563,24 +2603,19 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Nullstelle von $f'$, Wechsel von $+$ nach $-$",
-                "frage": "Welche Stelle hat $f$ dort, wo $f'$ das Vorzeichen von $+$ nach $-$ wechselt?",
-                "response": "Maximalstelle"
+                "cue": "Vorzeichenwechsel von $f'$",
+                "frage": "Was hat $f$ dort, wo $f'$ das Vorzeichen wechselt?",
+                "response": "von $+$ nach $-$: Hochpunkt, von $-$ nach $+$: Tiefpunkt"
             },
             {
-                "cue": "Nullstelle von $f'$, Wechsel von $-$ nach $+$",
-                "frage": "Welche Stelle hat $f$ dort, wo $f'$ das Vorzeichen von $-$ nach $+$ wechselt?",
-                "response": "Minimalstelle"
+                "cue": "Hoch- und Tiefpunkte von $f'$",
+                "frage": "Was hat $f$ dort, wo $f'$ einen Hoch- oder Tiefpunkt hat?",
+                "response": "Wendestelle; Hochpunkt: Wechsel von links- nach rechtsgekrümmt, Tiefpunkt: umgekehrt"
             },
             {
-                "cue": "Hochpunkt von $f'$",
-                "frage": "Welche Stelle hat $f$ dort, wo $f'$ einen Hochpunkt hat?",
-                "response": "Wendestelle, Wechsel von links- nach rechtsgekrümmt"
-            },
-            {
-                "cue": "Tiefpunkt von $f'$",
-                "frage": "Welche Stelle hat $f$ dort, wo $f'$ einen Tiefpunkt hat?",
-                "response": "Wendestelle, Wechsel von rechts- nach linksgekrümmt"
+                "cue": "$f$ aus $f'$ nicht eindeutig",
+                "frage": "Warum legt der Graph von $f'$ die Funktion $f$ nicht eindeutig fest?",
+                "response": "$f$ kann nach oben oder unten verschoben sein, die Ableitung bleibt gleich"
             }
         ]
     },
@@ -2610,9 +2645,9 @@
                 "response": "$f'$ positiv: Graph steigt, $f'$ negativ: Graph fällt"
             },
             {
-                "cue": "gegebener Punkt bei mehreren Graphen",
-                "frage": "Wie hilft dir ein gegebener Punkt, wenn mehrere Graphen von $f$ infrage kommen?",
-                "response": "Graphen ausschließen, die nicht durch den Punkt verlaufen"
+                "cue": "Grad von $f'$",
+                "frage": "Welchen Grad hat die Ableitung einer ganzrationalen Funktion?",
+                "response": "um 1 kleiner als der Grad von $f$"
             }
         ]
     },
@@ -2632,17 +2667,22 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. notwendige Bedingung",
+                "cue": "notwendige Bedingung",
                 "frage": "Wie lautet die notwendige Bedingung für Extremstellen von $f$?",
                 "response": "$f'(x)=0$"
             },
             {
-                "cue": "2. hinreichende Bedingung",
+                "cue": "$f'(x)=0$ reicht nicht",
+                "frage": "Warum reicht $f'(x)=0$ nicht für einen Extrempunkt?",
+                "response": "auch ein Sattelpunkt hat eine waagrechte Tangente"
+            },
+            {
+                "cue": "hinreichende Bedingung",
                 "frage": "Wie lautet die hinreichende Bedingung für Hoch- und Tiefpunkte von $f$?",
                 "response": "$f'(x)=0$ und $f''(x)<0$: Hochpunkt, $f'(x)=0$ und $f''(x)>0$: Tiefpunkt"
             },
             {
-                "cue": "3. $y$-Wert des Extrempunkts",
+                "cue": "$y$-Wert des Extrempunkts",
                 "frage": "Wie berechnest du den $y$-Wert eines Extrempunkts von $f$?",
                 "response": "Extremstelle in $f$ einsetzen"
             }
@@ -2664,24 +2704,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
+                "cue": "Monotonie und Vorzeichen von $f'$",
+                "frage": "Wie erkennst du an der Ableitung, ob eine Funktion wächst oder fällt?",
+                "response": "$f'(x)>0$: streng monoton wachsend, $f'(x)<0$: streng monoton fallend"
+            },
+            {
                 "cue": "Grenzen der Monotonieintervalle",
                 "frage": "Welche Stellen begrenzen die Monotonieintervalle von $f$?",
                 "response": "die Nullstellen von $f'$"
             },
             {
-                "cue": "in jedem Intervall prüfen",
-                "frage": "Was bestimmst du in jedem Monotonieintervall von $f$?",
-                "response": "das Vorzeichen von $f'$, z. B. mit einer Teststelle"
-            },
-            {
-                "cue": "$f$ streng monoton wachsend",
-                "frage": "Woran erkennst du an $f'$, dass $f$ streng monoton wächst?",
-                "response": "$f'(x)>0$"
-            },
-            {
-                "cue": "$f$ streng monoton fallend",
-                "frage": "Woran erkennst du an $f'$, dass $f$ streng monoton fällt?",
-                "response": "$f'(x)<0$"
+                "cue": "Vorzeichen von $f'$ im Intervall",
+                "frage": "Wie findest du heraus, welches Vorzeichen $f'$ in einem Monotonieintervall hat?",
+                "response": "eine Teststelle aus dem Intervall in $f'$ einsetzen"
             }
         ]
     },
@@ -2706,14 +2741,14 @@
                 "response": "prüfen, ob $f'$ dort das Vorzeichen wechselt"
             },
             {
-                "cue": "Nullstelle von $f'$ mit Vorzeichenwechsel",
-                "frage": "Was liegt bei einer Nullstelle von $f'$ mit Vorzeichenwechsel vor?",
-                "response": "Extremstelle"
+                "cue": "Nullstelle von $f'$",
+                "frage": "Wann liegt bei einer Nullstelle von $f'$ eine Extremstelle, wann eine Sattelstelle?",
+                "response": "mit Vorzeichenwechsel von $f'$: Extremstelle, ohne: Sattelstelle"
             },
             {
-                "cue": "Nullstelle von $f'$ ohne Vorzeichenwechsel",
-                "frage": "Was liegt bei einer Nullstelle von $f'$ ohne Vorzeichenwechsel vor?",
-                "response": "Sattelstelle, keine Extremstelle"
+                "cue": "Sattelpunkt",
+                "frage": "Was ist ein Sattelpunkt?",
+                "response": "Wendepunkt mit waagrechter Tangente"
             }
         ]
     },
@@ -2733,12 +2768,17 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. notwendige Bedingung",
+                "cue": "Wendepunkt",
+                "frage": "Was ist ein Wendepunkt?",
+                "response": "Punkt, an dem die Krümmung wechselt: Steigung lokal am größten oder kleinsten"
+            },
+            {
+                "cue": "notwendige Bedingung",
                 "frage": "Wie lautet die notwendige Bedingung für Wendestellen von $f$?",
                 "response": "$f''(x)=0$"
             },
             {
-                "cue": "2. hinreichende Bedingung",
+                "cue": "hinreichende Bedingung",
                 "frage": "Wie lautet die hinreichende Bedingung für Wendestellen von $f$?",
                 "response": "$f''(x)=0$ und $f^{\\prime\\prime\\prime}(x)\\neq 0$"
             },
@@ -2746,11 +2786,6 @@
                 "cue": "Vorzeichen von $f^{\\prime\\prime\\prime}$ an der Wendestelle",
                 "frage": "Was verrät das Vorzeichen von $f^{\\prime\\prime\\prime}$ an einer Wendestelle über die Steigung?",
                 "response": "$f^{\\prime\\prime\\prime}(x)>0$: minimale Steigung, $f^{\\prime\\prime\\prime}(x)<0$: maximale Steigung"
-            },
-            {
-                "cue": "3. $y$-Wert des Wendepunkts",
-                "frage": "Wie berechnest du den $y$-Wert eines Wendepunkts von $f$?",
-                "response": "Wendestelle in $f$ einsetzen"
             }
         ]
     },
@@ -2770,24 +2805,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
+                "cue": "links- und rechtsgekrümmt",
+                "frage": "Was bedeutet linksgekrümmt, was rechtsgekrümmt?",
+                "response": "linksgekrümmt: Steigung nimmt zu, rechtsgekrümmt: Steigung nimmt ab"
+            },
+            {
+                "cue": "Krümmung und Vorzeichen von $f''$",
+                "frage": "Wie erkennst du an der zweiten Ableitung die Krümmung?",
+                "response": "$f''(x)>0$: linksgekrümmt (konvex), $f''(x)<0$: rechtsgekrümmt (konkav)"
+            },
+            {
                 "cue": "Grenzen der Krümmungsintervalle",
                 "frage": "Welche Stellen begrenzen die Krümmungsintervalle von $f$?",
                 "response": "die Nullstellen von $f''$"
             },
             {
-                "cue": "in jedem Intervall prüfen",
-                "frage": "Was bestimmst du in jedem Krümmungsintervall von $f$?",
-                "response": "das Vorzeichen von $f''$, z. B. mit einer Teststelle"
-            },
-            {
-                "cue": "$f$ linksgekrümmt (konvex)",
-                "frage": "Woran erkennst du an $f''$, dass $f$ linksgekrümmt ist?",
-                "response": "$f''(x)>0$"
-            },
-            {
-                "cue": "$f$ rechtsgekrümmt (konkav)",
-                "frage": "Woran erkennst du an $f''$, dass $f$ rechtsgekrümmt ist?",
-                "response": "$f''(x)<0$"
+                "cue": "Vorzeichen von $f''$ im Intervall",
+                "frage": "Wie findest du heraus, welches Vorzeichen $f''$ in einem Krümmungsintervall hat?",
+                "response": "eine Teststelle aus dem Intervall in $f''$ einsetzen"
             }
         ]
     },
@@ -2812,14 +2847,9 @@
                 "response": "prüfen, ob $f''$ dort das Vorzeichen wechselt"
             },
             {
-                "cue": "Nullstelle von $f''$ mit Vorzeichenwechsel",
-                "frage": "Was liegt bei einer Nullstelle von $f''$ mit Vorzeichenwechsel vor?",
-                "response": "Wendestelle"
-            },
-            {
                 "cue": "Nullstelle von $f''$ ohne Vorzeichenwechsel",
-                "frage": "Was gilt bei einer Nullstelle von $f''$ ohne Vorzeichenwechsel?",
-                "response": "keine Wendestelle"
+                "frage": "Was bedeutet es für die Krümmung, wenn $f''$ an einer Nullstelle das Vorzeichen nicht wechselt?",
+                "response": "Krümmung bleibt gleich, keine Wendestelle"
             }
         ]
     },
@@ -2839,29 +2869,19 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "globales Maximum oder Minimum",
-                "frage": "Was ist ein globales Maximum oder Minimum von $f$?",
-                "response": "der größte oder kleinste Funktionswert im ganzen Definitionsbereich"
+                "cue": "lokales und globales Maximum",
+                "frage": "Was unterscheidet ein globales von einem lokalen Maximum?",
+                "response": "lokal: größter Wert in der Umgebung, global: größter Wert im ganzen Definitionsbereich"
             },
             {
-                "cue": "Kandidaten im Inneren",
-                "frage": "Welche Stellen im Inneren kommen für globale Extrema von $f$ infrage?",
-                "response": "die lokalen Extremstellen"
+                "cue": "Kandidaten für globale Extrema",
+                "frage": "Welche Stellen kommen für ein globales Maximum oder Minimum infrage?",
+                "response": "lokale Extremstellen und Ränder des Definitionsbereichs, dann Funktionswerte vergleichen"
             },
             {
-                "cue": "Kandidaten am Rand",
-                "frage": "Welche Stellen prüfst du für globale Extrema zusätzlich zu denen im Inneren?",
-                "response": "die Ränder des Definitionsbereichs"
-            },
-            {
-                "cue": "globales Extremum bestimmen",
-                "frage": "Wie entscheidest du, welcher Kandidat ein globales Extremum von $f$ ist?",
-                "response": "Funktionswerte aller Kandidaten vergleichen"
-            },
-            {
-                "cue": "unbeschränktes Intervall",
-                "frage": "Was untersuchst du bei globalen Extrema auf einem unbeschränkten Intervall zusätzlich?",
-                "response": "Verhalten von $f(x)$ für $x\\to\\pm\\infty$"
+                "cue": "kein globales Maximum oder Minimum",
+                "frage": "Warum hat eine Funktion manchmal kein globales Maximum oder Minimum?",
+                "response": "Funktionswerte wachsen oder fallen für $x\\to\\pm\\infty$ unbegrenzt"
             }
         ]
     },
@@ -2881,29 +2901,14 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "global größte oder kleinste Steigung",
-                "frage": "Was ist die global größte oder kleinste Steigung von $f$?",
-                "response": "der größte oder kleinste Wert von $f'$ im ganzen Definitionsbereich"
+                "cue": "Kandidaten für die größte oder kleinste Steigung",
+                "frage": "An welchen Stellen kann die Steigung einer Funktion am größten oder kleinsten sein?",
+                "response": "Wendestellen und Ränder des Definitionsbereichs, dann Werte von $f'$ vergleichen"
             },
             {
-                "cue": "Kandidaten im Inneren",
-                "frage": "Welche Stellen im Inneren kommen für die global größte Steigung von $f$ infrage?",
-                "response": "die Wendestellen"
-            },
-            {
-                "cue": "Kandidaten am Rand",
-                "frage": "Welche Stellen prüfst du für die global größte Steigung zusätzlich zu denen im Inneren?",
-                "response": "die Ränder des Definitionsbereichs"
-            },
-            {
-                "cue": "Kandidaten vergleichen",
-                "frage": "Wie entscheidest du, an welchem Kandidaten die Steigung von $f$ am größten ist?",
-                "response": "Steigungen $f'(x)$ aller Kandidaten vergleichen"
-            },
-            {
-                "cue": "unbeschränktes Intervall",
-                "frage": "Was untersuchst du für die Steigung auf einem unbeschränkten Intervall zusätzlich?",
-                "response": "Verhalten von $f'(x)$ für $x\\to\\pm\\infty$"
+                "cue": "keine größte Steigung",
+                "frage": "Warum hat eine Funktion manchmal keine größte Steigung?",
+                "response": "$f'(x)$ wächst für $x\\to\\pm\\infty$ unbegrenzt"
             }
         ]
     },
@@ -2923,23 +2928,23 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Ansatz bei Symmetrie",
-                "frage": "Welche Exponenten hat der Ansatz bei Achsen-, welche bei Punktsymmetrie?",
+                "cue": "Exponenten bei Symmetrie",
+                "frage": "Welche Exponenten hat eine ganzrationale Funktion bei Achsensymmetrie, welche bei Punktsymmetrie?",
                 "response": "Achsensymmetrie zur $y$-Achse: nur gerade, Punktsymmetrie zum Ursprung: nur ungerade"
             },
             {
-                "cue": "2. Extremstelle und Wendestelle übersetzen",
-                "frage": "Welche Gleichung liefert eine Extremstelle $x_E$, welche eine Wendestelle $x_W$?",
-                "response": "Extremstelle: $f'(x_E)=0$, Wendestelle: $f^{\\prime\\prime}(x_W)=0$"
+                "cue": "Extrempunkt und Wendepunkt übersetzen",
+                "frage": "Welche Gleichungen liefert ein bekannter Extrempunkt, welche ein bekannter Wendepunkt?",
+                "response": "Extrempunkt: $f(x_E)=y_E$ und $f'(x_E)=0$, Wendepunkt: $f(x_W)=y_W$ und $f''(x_W)=0$"
             },
             {
-                "cue": "2. Punkt und Steigung übersetzen",
+                "cue": "Punkt und Steigung übersetzen",
                 "frage": "Welche Gleichung liefert ein Punkt $P(x_P\\mid y_P)$, welche die Steigung $m$ bei $x_0$?",
                 "response": "Punkt: $f(x_P)=y_P$, Steigung: $f'(x_0)=m$"
             },
             {
-                "cue": "3. Anzahl der Gleichungen",
-                "frage": "Wie viele Gleichungen brauchst du bei einer Steckbriefaufgabe?",
+                "cue": "Anzahl der Gleichungen",
+                "frage": "Du suchst eine Funktionsgleichung zu gegebenen Eigenschaften. Wie viele Gleichungen brauchst du?",
                 "response": "so viele wie unbekannte Koeffizienten"
             }
         ]
@@ -2959,6 +2964,11 @@
         "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
+            {
+                "cue": "Lösung eines linearen Gleichungssystems",
+                "frage": "Was ist die Lösung eines linearen Gleichungssystems?",
+                "response": "Werte für die Unbekannten, die alle Gleichungen zugleich erfüllen"
+            },
             {
                 "cue": "Gleichsetzungsverfahren",
                 "frage": "Wie gehst du beim Gleichsetzungsverfahren vor?",
@@ -3008,8 +3018,8 @@
             },
             {
                 "cue": "Diagonalform",
-                "frage": "Was erkennst du an der Diagonalform eines LGS?",
-                "response": "jede Zeile enthält nur noch eine Variable, nach Teilen durch ihren Faktor Lösung rechts ablesen"
+                "frage": "Wie liest du die Lösung ab, wenn der Taschenrechner ein LGS in Diagonalform ausgibt?",
+                "response": "in jeder Zeile steht nur eine Variable mit Faktor 1, ihr Wert steht rechts"
             }
         ]
     },
@@ -3029,9 +3039,9 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Gauß-Algorithmus",
-                "frage": "Auf welche Form bringst du ein LGS mit dem Gauß-Algorithmus?",
-                "response": "schrittweise auf obere Dreiecksform umformen"
+                "cue": "unendlich viele Lösungen erkennen",
+                "frage": "Woran erkennst du nach dem Gauß-Algorithmus, dass ein LGS unendlich viele Lösungen hat?",
+                "response": "weniger Zeilen ungleich null als Unbekannte, kein Widerspruch wie $0=5$"
             },
             {
                 "cue": "Parameter",
@@ -3066,14 +3076,9 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Rang $\\operatorname{rg}(A)$",
-                "frage": "Was gibt der Rang $\\operatorname{rg}(A)$ bei einem LGS in Dreiecksform an?",
-                "response": "Anzahl Nicht-Nullzeilen der Koeffizientenmatrix $A$"
-            },
-            {
-                "cue": "$\\operatorname{rg}(A\\mid y)$",
-                "frage": "Was gibt $\\operatorname{rg}(A\\mid y)$ bei einem LGS in Dreiecksform an?",
-                "response": "Anzahl Nicht-Nullzeilen der erweiterten Koeffizientenmatrix $(A\\mid y)$"
+                "cue": "Rang $\\operatorname{rg}(A)$ und $\\operatorname{rg}(A\\mid y)$",
+                "frage": "Was ist der Rang einer Matrix?",
+                "response": "Anzahl der Zeilen in Stufenform, die nicht nur aus Nullen bestehen"
             },
             {
                 "cue": "$n$",
@@ -3087,12 +3092,12 @@
             },
             {
                 "cue": "$\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) = n$",
-                "frage": "Wie viele Lösungen hat ein LGS mit $\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) = n$?",
+                "frage": "Wie viele Lösungen hat ein LGS mit $n$ Unbekannten und $\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) = n$?",
                 "response": "genau eine Lösung"
             },
             {
                 "cue": "$\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) < n$",
-                "frage": "Wie viele Lösungen hat ein LGS mit $\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) < n$?",
+                "frage": "Wie viele Lösungen hat ein LGS mit $n$ Unbekannten und $\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) < n$?",
                 "response": "unendlich viele Lösungen"
             }
         ]
@@ -3171,7 +3176,7 @@
             },
             {
                 "cue": "Bildungsvorschrift",
-                "frage": "Wie nutzt du bei einer Matrix eine Bildungsvorschrift wie $a_{ij}=i+j$?",
+                "frage": "Wie stellst du eine Matrix aus einer Bildungsvorschrift wie $a_{ij}=i+j$ auf?",
                 "response": "für jeden Eintrag Zeilennummer $i$ und Spaltennummer $j$ einsetzen"
             }
         ]
@@ -3200,11 +3205,6 @@
                 "cue": "Matrix mit einer Zahl multiplizieren",
                 "frage": "Wie multiplizierst du eine Matrix mit einer Zahl?",
                 "response": "jeden Eintrag mit der Zahl multiplizieren"
-            },
-            {
-                "cue": "$-A$",
-                "frage": "Wie erhältst du die Matrix $-A$ aus $A$?",
-                "response": "$(-1) \\cdot A$, jedes Vorzeichen ändern"
             },
             {
                 "cue": "Reihenfolge beim Rechnen",
@@ -3271,9 +3271,14 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "$B$ ist die Inverse von $A$, falls",
-                "frage": "Wie prüfst du, ob eine Matrix $B$ die Inverse von $A$ ist?",
-                "response": "$A \\cdot B = E$"
+                "cue": "Einheitsmatrix $E$ als Faktor",
+                "frage": "Was passiert, wenn du eine Matrix mit der Einheitsmatrix multiplizierst?",
+                "response": "Matrix bleibt gleich: $A\\cdot E=E\\cdot A=A$"
+            },
+            {
+                "cue": "inverse Matrix $A^{-1}$",
+                "frage": "Was ist die Inverse einer Matrix $A$?",
+                "response": "Matrix, die mit $A$ multipliziert die Einheitsmatrix ergibt: $A\\cdot A^{-1}=E$"
             },
             {
                 "cue": "Gauß-Jordan-Algorithmus",
@@ -3303,29 +3308,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Ansatz für Gauß-Jordan",
-                "frage": "Wie lautet der Ansatz beim Gauß-Jordan-Algorithmus?",
-                "response": "$(A \\mid E)$"
+                "cue": "Ziel des Gauß-Jordan-Algorithmus",
+                "frage": "Wie kommst du mit dem Gauß-Jordan-Algorithmus zur Inversen?",
+                "response": "$(A\\mid E)$ umformen, bis links $E$ steht; rechts steht dann $A^{-1}$"
             },
             {
-                "cue": "2. Erste Nullen",
-                "frage": "Wo erzeugst du beim Gauß-Jordan-Algorithmus zuerst Nullen?",
-                "response": "Spalte für Spalte unterhalb der Diagonale"
+                "cue": "Reihenfolge der Nullen beim Gauß-Jordan-Algorithmus",
+                "frage": "In welcher Reihenfolge erzeugst du beim Gauß-Jordan-Algorithmus die Nullen?",
+                "response": "erst unterhalb, dann oberhalb der Diagonale"
             },
             {
-                "cue": "3. Weitere Nullen",
-                "frage": "Wo erzeugst du beim Gauß-Jordan-Algorithmus nach den ersten Nullen weitere?",
-                "response": "oberhalb der Diagonale"
-            },
-            {
-                "cue": "4. Diagonaleinträge",
+                "cue": "Diagonaleinträge am Ende",
                 "frage": "Was machst du beim Gauß-Jordan-Algorithmus am Ende mit den Diagonaleinträgen?",
                 "response": "jede Zeile durch ihren Diagonaleintrag teilen, sodass dort 1 steht"
             },
             {
-                "cue": "5. Ergebnis und Probe",
-                "frage": "Wo steht nach dem Gauß-Jordan-Algorithmus $A^{-1}$, und wie machst du die Probe?",
-                "response": "$A^{-1}$ steht rechts, Probe $A \\cdot A^{-1} = E$"
+                "cue": "Probe für $A^{-1}$",
+                "frage": "Wie prüfst du, ob eine berechnete inverse Matrix stimmt?",
+                "response": "$A\\cdot A^{-1}$ muss die Einheitsmatrix ergeben"
             }
         ]
     },
@@ -3344,6 +3344,11 @@
         "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
+            {
+                "cue": "von links oder von rechts multiplizieren",
+                "frage": "Warum ist es bei Matrizengleichungen wichtig, von welcher Seite du multiplizierst?",
+                "response": "Reihenfolge zählt: im Allgemeinen $A\\cdot B\\neq B\\cdot A$"
+            },
             {
                 "cue": "aus $A \\cdot X = B$ folgt",
                 "frage": "Wie löst du die Matrizengleichung $A \\cdot X = B$ nach $X$ auf?",
@@ -3392,6 +3397,11 @@
                 "response": "benötigte ME von Input \\( i \\) für 1 ME von Output \\( j \\)"
             },
             {
+                "cue": "Spalte einer Produktionsmatrix",
+                "frage": "Was zeigt eine ganze Spalte einer Produktionsmatrix?",
+                "response": "alle Inputs für 1 ME eines Outputs, wie ein Rezept"
+            },
+            {
                 "cue": "kein Pfeil im Verflechtungsdiagramm",
                 "frage": "Was steht in der Produktionsmatrix, wenn im Verflechtungsdiagramm ein Pfeil fehlt?",
                 "response": "Eintrag 0 in der Produktionsmatrix"
@@ -3414,19 +3424,19 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
+                "cue": "Bedeutung von $RE$",
+                "frage": "Was gibt die Rohstoff-Endprodukt-Matrix $RE$ an?",
+                "response": "benötigte ME jedes Rohstoffs für 1 ME jedes Endprodukts"
+            },
+            {
                 "cue": "Berechnung von $RE$",
-                "frage": "Wie berechnest du $RE$ aus $RZ$ und $ZE$?",
+                "frage": "Wie berechnest du den Rohstoffbedarf je Endprodukt aus den Matrizen $RZ$ und $ZE$?",
                 "response": "$RE = RZ\\cdot ZE$"
             },
             {
-                "cue": "Berechnung von $RZ$",
-                "frage": "Wie berechnest du $RZ$ aus $RE$ und $ZE$?",
-                "response": "$RZ = RE\\cdot ZE^{-1}$"
-            },
-            {
-                "cue": "Berechnung von $ZE$",
-                "frage": "Wie berechnest du $ZE$ aus $RE$ und $RZ$?",
-                "response": "$ZE = RZ^{-1}\\cdot RE$"
+                "cue": "$RZ$ oder $ZE$ gesucht",
+                "frage": "Wie berechnest du $RZ$ oder $ZE$, wenn $RE$ und die andere Matrix bekannt sind?",
+                "response": "mit der Inversen: $RZ=RE\\cdot ZE^{-1}$, $ZE=RZ^{-1}\\cdot RE$"
             }
         ]
     },
@@ -3452,7 +3462,7 @@
             },
             {
                 "cue": "Output aus Input (Lager vollständig räumen)",
-                "frage": "Wie berechnest du den Output, der das Lager vollständig räumt?",
+                "frage": "Das Lager soll vollständig geräumt werden. Wie berechnest du die Produktionsmengen?",
                 "response": "Inverse · Inputvektor, z. B. $\\vec{m} = RE^{-1}\\cdot \\vec{r}$"
             },
             {
@@ -3462,13 +3472,13 @@
             },
             {
                 "cue": "Endprodukte im Verhältnis $2:3:1$",
-                "frage": "Wie setzt du $\\vec{m}$ bei Endprodukten im Verhältnis $2:3:1$ an?",
+                "frage": "Drei Endprodukte werden im Verhältnis $2:3:1$ produziert. Wie schreibst du den Produktionsvektor?",
                 "response": "Ansatz $\\vec{m} = \\begin{pmatrix} 2x \\\\ 3x \\\\ x \\end{pmatrix}$"
             },
             {
-                "cue": "Höchstmenge im Verhältnis",
-                "frage": "Wie findest du die Höchstmenge bei festem Verhältnis der Endprodukte?",
-                "response": "kleinste obere Grenze für $x$ aus Bedarf ≤ Lagerbestand (Engpass)"
+                "cue": "Engpass",
+                "frage": "Welcher Rohstoff bestimmt, wie viel du höchstens produzieren kannst?",
+                "response": "der Engpass: der Rohstoff, der zuerst aufgebraucht ist"
             }
         ]
     },
@@ -3493,14 +3503,14 @@
                 "response": "$\\vec{k}_v = \\vec{k}_R \\cdot RE + \\vec{k}_Z \\cdot ZE + \\vec{k}_E$"
             },
             {
-                "cue": "variable Kosten",
-                "frage": "Wie berechnest du die variablen Kosten $K_v$ aus $\\vec{k}_v$?",
-                "response": "$K_v = \\vec{k}_v \\cdot \\vec{m}$"
+                "cue": "Umrechnung auf Endprodukte",
+                "frage": "Warum kannst du Rohstoffkosten und Fertigungskosten nicht einfach addieren?",
+                "response": "Rohstoff- und Fertigungskosten gelten für verschiedene Güter, daher erst mit $RE$ und $ZE$ auf Endprodukte umrechnen"
             },
             {
-                "cue": "Erlös",
-                "frage": "Wie berechnest du den Erlös $E$ mit Vektoren?",
-                "response": "$E = \\vec{p} \\cdot \\vec{m}$"
+                "cue": "variable Kosten und Erlös",
+                "frage": "Wie berechnest du variable Kosten und Erlös aus dem Produktionsvektor?",
+                "response": "variable Kosten: $K_v=\\vec{k}_v\\cdot\\vec{m}$, Erlös: $E=\\vec{p}\\cdot\\vec{m}$"
             },
             {
                 "cue": "Vektor der Stückdeckungsbeiträge",
@@ -3536,18 +3546,18 @@
         "Tipps": [
             {
                 "cue": "1. Zulässiger Bereich für $t$",
-                "frage": "Wie bestimmst du bei $\\vec{m}(t)$ den zulässigen Bereich für $t$?",
-                "response": "alle Komponenten von $\\vec{m}(t)$ $\\geq 0$ setzen, gemeinsamen Bereich für $t$ nehmen"
+                "frage": "Ein Produktionsvektor enthält einen Parameter $t$. Welche Werte darf $t$ annehmen?",
+                "response": "alle Werte, bei denen keine Produktionsmenge negativ ist: jede Komponente $\\geq 0$"
             },
             {
                 "cue": "2. Kennzahl als Funktion von $t$",
-                "frage": "Wie hängt z. B. der Gewinn von $t$ ab, wenn $\\vec{m}(t)$ linear in $t$ ist?",
+                "frage": "Die Produktionsmengen hängen linear von $t$ ab. Wie hängt dann der Gewinn von $t$ ab?",
                 "response": "ebenfalls linear: $a + bt$"
             },
             {
-                "cue": "3. Optimum",
-                "frage": "Wo liegt bei linearem $\\vec{m}(t)$ der größte oder kleinste Wert einer Kennzahl?",
-                "response": "am Rand des zulässigen Bereichs, je nach Vorzeichen des Faktors vor $t$"
+                "cue": "3. Optimum einer linearen Kennzahl",
+                "frage": "Wo nimmt eine lineare Funktion auf einem Intervall ihren größten und kleinsten Wert an?",
+                "response": "an den Rändern des Intervalls, je nach Vorzeichen der Steigung"
             }
         ]
     },
@@ -3567,14 +3577,14 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Vorgabe übersetzen",
-                "frage": "Wie nutzt du bei $\\vec{m}(t)$ eine Vorgabe für Mengen oder Kosten?",
-                "response": "als Gleichung in $t$ schreiben, z. B. $m_4 = 2\\cdot m_1$"
+                "cue": "1. Vorgabe übersetzen: von E4 doppelt so viel wie von E3",
+                "frage": "Von E4 sollen doppelt so viele ME produziert werden wie von E3. Wie lautet die Gleichung?",
+                "response": "$m_4=2\\cdot m_3$"
             },
             {
                 "cue": "2. $t$ prüfen",
-                "frage": "Was prüfst du, wenn du bei $\\vec{m}(t)$ ein $t$ berechnet hast?",
-                "response": "$t$ muss im zulässigen Bereich liegen"
+                "frage": "Du hast den Parameter $t$ eines Produktionsvektors berechnet. Was prüfst du noch?",
+                "response": "$t$ muss im zulässigen Bereich liegen: keine Produktionsmenge negativ"
             }
         ]
     },
@@ -3609,19 +3619,19 @@
                 "response": "an Wendepunkten und Randstellen"
             },
             {
-                "cue": "progressiver bzw. degressiver Anstieg",
-                "frage": "Wie ist eine Absatzfunktion bei progressivem, wie bei degressivem Anstieg gekrümmt?",
-                "response": "progressiv: linksgekrümmt, degressiv: rechtsgekrümmt"
+                "cue": "progressiver und degressiver Anstieg",
+                "frage": "Was bedeuten progressiver und degressiver Anstieg des Absatzes?",
+                "response": "progressiv: Absatz steigt immer schneller (linksgekrümmt), degressiv: immer langsamer (rechtsgekrümmt)"
             },
             {
                 "cue": "Marktaustritt",
-                "frage": "Wo liest du am Graphen einer Absatzfunktion den Marktaustritt ab?",
-                "response": "positive Nullstelle"
+                "frage": "Was ist der Marktaustritt eines Produkts?",
+                "response": "Absatz sinkt auf null: positive Nullstelle der Absatzfunktion"
             },
             {
                 "cue": "langfristiger Absatz",
-                "frage": "Wo liest du am Graphen einer Absatzfunktion den langfristigen Absatz ab?",
-                "response": "waagrechte Asymptote"
+                "frage": "Was ist der langfristige Absatz eines Produkts?",
+                "response": "Wert, dem sich der Absatz immer mehr annähert: waagrechte Asymptote"
             }
         ]
     },
@@ -3725,19 +3735,19 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
+                "cue": "Absatz $a(t)$ und Gesamtabsatz",
+                "frage": "Was unterscheidet den Absatz zu einem Zeitpunkt vom Gesamtabsatz?",
+                "response": "Absatz $a(t)$: Menge pro Zeiteinheit, Gesamtabsatz: Menge in einem ganzen Zeitraum"
+            },
+            {
                 "cue": "Gesamtabsatz von $t_1$ bis $t_2$",
                 "frage": "Wo siehst du am Graphen den Gesamtabsatz von $t_1$ bis $t_2$?",
-                "response": "Fläche zwischen dem Graphen und der $t$-Achse über $[t_1;t_2]$"
+                "response": "Fläche zwischen Graph und $t$-Achse über $[t_1;t_2]$: $\\int_{t_1}^{t_2} a(t)\\,dt$"
             },
             {
                 "cue": "Wert eines Kästchens",
                 "frage": "Wie berechnest du, wie viel Absatz ein Kästchen unter der Absatzfunktion darstellt?",
                 "response": "Breite in Zeiteinheiten $\\cdot$ Höhe in ME pro Zeiteinheit"
-            },
-            {
-                "cue": "Gesamtabsatz als Integral",
-                "frage": "Wie schreibst du den Gesamtabsatz von $t_1$ bis $t_2$ als Integral?",
-                "response": "$\\int_{t_1}^{t_2} a(t)\\,dt$"
             },
             {
                 "cue": "durchschnittlicher Absatz",
@@ -3800,7 +3810,7 @@
         "Tipps": [
             {
                 "cue": "linearer Zusammenhang",
-                "frage": "Was gilt bei einem linearen Zusammenhang für gleiche Schritte in $x$?",
+                "frage": "Was ist ein linearer Zusammenhang?",
                 "response": "gleiche Schritte in $x$ bewirken immer dieselbe Änderung von $y$"
             },
             {
@@ -3811,7 +3821,7 @@
             {
                 "cue": "Sachsituation linear",
                 "frage": "Woran erkennst du eine lineare Sachsituation?",
-                "response": "feste Änderung je Einheit, z. B. 3 € je Stunde"
+                "response": "feste Änderung je Einheit, z. B. 3 € je Stunde"
             },
             {
                 "cue": "Sachsituation nicht linear",
@@ -3841,29 +3851,24 @@
                 "response": "$y$-Wert des Schnittpunkts mit der $y$-Achse"
             },
             {
-                "cue": "Steigung $m > 0$",
-                "frage": "Wie verläuft der Graph einer linearen Funktion bei $m>0$?",
-                "response": "Graph steigt"
+                "cue": "Steigung $m$",
+                "frage": "Was gibt die Steigung einer linearen Funktion an?",
+                "response": "Änderung des Funktionswerts, wenn $x$ um 1 wächst"
             },
             {
-                "cue": "Steigung $m < 0$",
-                "frage": "Wie verläuft der Graph einer linearen Funktion bei $m<0$?",
-                "response": "Graph fällt"
-            },
-            {
-                "cue": "Steigung $m = 0$",
-                "frage": "Wie verläuft der Graph einer linearen Funktion bei $m=0$?",
-                "response": "Graph verläuft waagerecht"
-            },
-            {
-                "cue": "Steigungsdreieck",
-                "frage": "Wie berechnest du $m$ aus einem Steigungsdreieck?",
-                "response": "Höhenänderung geteilt durch Schritt nach rechts: $m = \\frac{\\Delta y}{\\Delta x}$"
+                "cue": "Vorzeichen von $m$",
+                "frage": "Was verrät das Vorzeichen der Steigung $m$ über eine Gerade?",
+                "response": "$m>0$: steigt, $m<0$: fällt, $m=0$: waagerecht"
             },
             {
                 "cue": "größerer Betrag von $m$",
                 "frage": "Wie wirkt ein größerer Betrag von $m$ auf den Graphen einer linearen Funktion?",
                 "response": "steilerer Graph"
+            },
+            {
+                "cue": "Steigungsdreieck",
+                "frage": "Wie berechnest du $m$ aus einem Steigungsdreieck?",
+                "response": "Höhenänderung geteilt durch Schritt nach rechts: $m = \\frac{\\Delta y}{\\Delta x}$"
             }
         ]
     },
@@ -3884,8 +3889,8 @@
         "Tipps": [
             {
                 "cue": "1. $y$-Achsenabschnitt $b$",
-                "frage": "Wo liest du am Graphen einer linearen Funktion $b$ ab?",
-                "response": "Schnittpunkt mit $y$-Achse ablesen"
+                "frage": "Wo liest du am Graphen einer linearen Funktion den $y$-Achsenabschnitt ab?",
+                "response": "am Schnittpunkt der Geraden mit der $y$-Achse"
             },
             {
                 "cue": "2. Steigung $m$",
@@ -4005,23 +4010,13 @@
             },
             {
                 "cue": "Punktprobe für $P(x_0 \\mid y_0)$",
-                "frage": "Wie machst du die Punktprobe für $P(x_0\\mid y_0)$ und den Graphen von $f$?",
-                "response": "$f(x_0)$ berechnen und mit $y_0$ vergleichen"
+                "frage": "Was prüfst du mit einer Punktprobe?",
+                "response": "prüft, ob der Punkt auf dem Graphen liegt: $f(x_0)$ berechnen und mit $y_0$ vergleichen"
             },
             {
-                "cue": "$y_0 = f(x_0)$",
-                "frage": "Wo liegt $P(x_0\\mid y_0)$, wenn $y_0=f(x_0)$ ist?",
-                "response": "Punkt liegt auf dem Graphen"
-            },
-            {
-                "cue": "$y_0 > f(x_0)$",
-                "frage": "Wo liegt $P(x_0\\mid y_0)$, wenn $y_0>f(x_0)$ ist?",
-                "response": "Punkt liegt oberhalb des Graphen"
-            },
-            {
-                "cue": "$y_0 < f(x_0)$",
-                "frage": "Wo liegt $P(x_0\\mid y_0)$, wenn $y_0<f(x_0)$ ist?",
-                "response": "Punkt liegt unterhalb des Graphen"
+                "cue": "Lage von $P(x_0\\mid y_0)$ zum Graphen",
+                "frage": "Wann liegt ein Punkt $P(x_0\\mid y_0)$ auf, über oder unter dem Graphen von $f$?",
+                "response": "$y_0=f(x_0)$: auf dem Graphen, $y_0>f(x_0)$: oberhalb, $y_0<f(x_0)$: unterhalb"
             }
         ]
     },
@@ -4042,28 +4037,18 @@
         "Tipps": [
             {
                 "cue": "Nullstelle",
-                "frage": "Wie berechnest du die Nullstelle einer linearen Funktion $f$?",
-                "response": "$f(x) = 0$ setzen und nach $x$ auflösen"
+                "frage": "Was ist die Nullstelle einer Funktion?",
+                "response": "Stelle mit dem Funktionswert 0: $f(x)=0$ lösen"
             },
             {
-                "cue": "Schnittpunkt mit der $y$-Achse",
-                "frage": "In welchem Punkt schneidet der Graph von $f(x)=mx+b$ die $y$-Achse?",
-                "response": "$S_y(0 \\mid b)$"
+                "cue": "Schnittpunkte mit den Achsen",
+                "frage": "Welche Koordinaten haben die Schnittpunkte einer Geraden mit den Koordinatenachsen?",
+                "response": "$x$-Achse: $N(x_0\\mid 0)$ mit der Nullstelle $x_0$, $y$-Achse: $S_y(0\\mid b)$"
             },
             {
-                "cue": "Schnittpunkt mit der $x$-Achse",
-                "frage": "Welche Koordinaten hat der Schnittpunkt mit der $x$-Achse bei der Nullstelle $x_0$?",
-                "response": "$N(x_0 \\mid 0)$"
-            },
-            {
-                "cue": "falls $m > 0$",
-                "frage": "Wo ist eine lineare Funktion mit $m>0$ negativ, wo positiv?",
-                "response": "links der Nullstelle negativ, rechts positiv"
-            },
-            {
-                "cue": "falls $m < 0$",
-                "frage": "Wo ist eine lineare Funktion mit $m<0$ negativ, wo positiv?",
-                "response": "links der Nullstelle positiv, rechts negativ"
+                "cue": "Lage zur $x$-Achse",
+                "frage": "Auf welcher Seite der Nullstelle verläuft eine Gerade oberhalb der $x$-Achse?",
+                "response": "steigende Gerade: rechts der Nullstelle oberhalb, fallende Gerade: links der Nullstelle oberhalb"
             }
         ]
     },
@@ -4152,29 +4137,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Größen festlegen",
-                "frage": "Was legst du fest, bevor du zwei lineare Angebote vergleichst?",
-                "response": "Bedeutung von $x$ und $y$ mit Einheiten"
+                "cue": "Grundgebühr und Preis je Einheit",
+                "frage": "Ein Angebot hat eine Grundgebühr und einen festen Preis je Einheit. Wie lautet die Kostenfunktion?",
+                "response": "$f(x)=mx+b$: Preis je Einheit $m$, Grundgebühr $b$"
             },
             {
-                "cue": "2. Funktionsgleichungen",
-                "frage": "Was brauchst du für die Funktionsgleichung eines linearen Angebots?",
-                "response": "Startwert $b$ und Änderungsrate $m$"
-            },
-            {
-                "cue": "3. Stelle gleicher Werte",
-                "frage": "Wie berechnest du, wo zwei lineare Angebote denselben Wert haben?",
+                "cue": "Stelle gleicher Werte",
+                "frage": "Wie berechnest du, wann zwei lineare Angebote gleich teuer sind?",
                 "response": "Funktionsterme gleichsetzen und nach $x$ auflösen"
             },
             {
-                "cue": "4. Vergleich",
+                "cue": "Vergleich in einem Bereich",
                 "frage": "Wie prüfst du, welches von zwei linearen Angeboten in einem Bereich günstiger ist?",
                 "response": "einen Wert aus dem Bereich in beide Terme einsetzen, der kleinere Wert ist günstiger"
             },
             {
-                "cue": "größerer Wert rechts der Schnittstelle",
-                "frage": "Welches von zwei linearen Angeboten hat rechts der Schnittstelle den größeren Wert?",
-                "response": "das mit der größeren Steigung"
+                "cue": "größere Steigung beim Vergleich",
+                "frage": "Welches von zwei linearen Angeboten ist bei großen Mengen teurer?",
+                "response": "rechts der Schnittstelle ist das Angebot mit der größeren Steigung teurer"
             }
         ]
     },
@@ -4204,24 +4184,19 @@
                 "response": "erst ausmultiplizieren, dann höchste Potenz prüfen"
             },
             {
-                "cue": "Wertetabelle mit gleichen $x$-Schritten",
-                "frage": "Was berechnest du, um eine Wertetabelle auf einen quadratischen Zusammenhang zu prüfen?",
-                "response": "erste Differenzen bilden, dann zweite Differenzen"
+                "cue": "erste und zweite Differenzen",
+                "frage": "Was sind erste und zweite Differenzen in einer Wertetabelle?",
+                "response": "erste: Änderungen von Wert zu Wert, zweite: Änderungen dieser Änderungen"
             },
             {
-                "cue": "zweite Differenzen konstant, nicht 0",
-                "frage": "Welcher Zusammenhang liegt bei konstanten zweiten Differenzen ungleich 0 vor?",
-                "response": "quadratisch"
-            },
-            {
-                "cue": "erste Differenzen konstant",
-                "frage": "Welcher Zusammenhang liegt bei konstanten ersten Differenzen vor?",
-                "response": "linear"
+                "cue": "konstante Differenzen",
+                "frage": "Was verraten konstante Differenzen in einer Wertetabelle über den Zusammenhang?",
+                "response": "bei gleichen Schritten in $x$: erste Differenzen konstant: linear, erst zweite konstant: quadratisch"
             },
             {
                 "cue": "Sachsituation quadratisch",
                 "frage": "Woran erkennst du eine quadratische Sachsituation?",
-                "response": "Größe wird quadriert oder zwei linear abhängige Größen werden multipliziert, z. B. Fläche"
+                "response": "Größe wird quadriert oder zwei linear abhängige Größen werden multipliziert, z. B. Fläche"
             }
         ]
     },
@@ -4241,24 +4216,14 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "$a>0$",
-                "frage": "Wie ist die Parabel zu $f(x)=ax^2+bx+c$ bei $a>0$ geöffnet?",
-                "response": "Parabel nach oben geöffnet"
+                "cue": "Vorzeichen von $a$",
+                "frage": "Was verrät das Vorzeichen des Öffnungsfaktors $a$ über eine Parabel?",
+                "response": "$a>0$: nach oben geöffnet, $a<0$: nach unten geöffnet"
             },
             {
-                "cue": "$a<0$",
-                "frage": "Wie ist die Parabel zu $f(x)=ax^2+bx+c$ bei $a<0$ geöffnet?",
-                "response": "Parabel nach unten geöffnet"
-            },
-            {
-                "cue": "$|a|>1$",
-                "frage": "Wie sieht eine Parabel mit $|a|>1$ im Vergleich zur Normalparabel aus?",
-                "response": "Parabel schmaler als die Normalparabel"
-            },
-            {
-                "cue": "$|a|<1$",
-                "frage": "Wie sieht eine Parabel mit $|a|<1$ im Vergleich zur Normalparabel aus?",
-                "response": "Parabel breiter als die Normalparabel"
+                "cue": "Betrag von $a$",
+                "frage": "Was verrät der Betrag des Öffnungsfaktors $a$ über eine Parabel?",
+                "response": "$|a|>1$: schmaler als die Normalparabel, $|a|<1$: breiter"
             },
             {
                 "cue": "Normalform $f(x)=ax^2+bx+c$",
@@ -4334,11 +4299,6 @@
         "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
-            {
-                "cue": "$x$-Werte einsetzen",
-                "frage": "In welcher Reihenfolge rechnest du beim Einsetzen in $f(x)=ax^2+bx+c$?",
-                "response": "Potenz vor Punkt vor Strich"
-            },
             {
                 "cue": "negative Zahlen einsetzen",
                 "frage": "Wie setzt du eine negative Zahl in $x^2$ richtig ein?",
@@ -4487,18 +4447,13 @@
             },
             {
                 "cue": "Punktprobe für $P(x_0\\mid y_0)$",
-                "frage": "Wie machst du die Punktprobe für $P(x_0\\mid y_0)$ und den Graphen von $f$?",
-                "response": "$f(x_0)$ berechnen und mit $y_0$ vergleichen"
+                "frage": "Was prüfst du mit einer Punktprobe?",
+                "response": "prüft, ob der Punkt auf dem Graphen liegt: $f(x_0)$ berechnen und mit $y_0$ vergleichen"
             },
             {
-                "cue": "$y_0>f(x_0)$",
-                "frage": "Wo liegt $P(x_0\\mid y_0)$, wenn $y_0>f(x_0)$ ist?",
-                "response": "Punkt liegt oberhalb des Graphen"
-            },
-            {
-                "cue": "$y_0<f(x_0)$",
-                "frage": "Wo liegt $P(x_0\\mid y_0)$, wenn $y_0<f(x_0)$ ist?",
-                "response": "Punkt liegt unterhalb des Graphen"
+                "cue": "Lage von $P(x_0\\mid y_0)$ zum Graphen",
+                "frage": "Wann liegt ein Punkt $P(x_0\\mid y_0)$ auf, über oder unter dem Graphen von $f$?",
+                "response": "$y_0=f(x_0)$: auf dem Graphen, $y_0>f(x_0)$: oberhalb, $y_0<f(x_0)$: unterhalb"
             }
         ]
     },
@@ -4650,13 +4605,13 @@
         "Tipps": [
             {
                 "cue": "1. Koordinatensystem",
-                "frage": "Was klärst du bei einem Bogen zuerst am Koordinatensystem?",
-                "response": "Lage des Ursprungs und Koordinaten der bekannten Punkte"
+                "frage": "Warum kann derselbe Brückenbogen verschiedene Funktionsgleichungen haben?",
+                "response": "Gleichung hängt davon ab, wo der Ursprung des Koordinatensystems liegt"
             },
             {
                 "cue": "2. Ansatz",
-                "frage": "Welche Form wählst du bei bekanntem Scheitelpunkt, welche bei bekannten Fußpunkten?",
-                "response": "Scheitelpunkt: Scheitelpunktform, Fußpunkte: faktorisierte Form"
+                "frage": "Welche Parabelgleichung setzt du bei bekanntem Scheitelpunkt an, welche bei bekannten Nullstellen?",
+                "response": "Scheitelpunkt: Scheitelpunktform, Nullstellen (z. B. Fußpunkte): faktorisierte Form"
             },
             {
                 "cue": "3. Höhe an einer Stelle",
@@ -4691,24 +4646,29 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Zielfunktion",
-                "frage": "Wie stellst du bei einer Optimierung die Zielfunktion auf?",
-                "response": "gesuchte Größe mit der Nebenbedingung durch eine Variable ausdrücken"
+                "cue": "Zielfunktion",
+                "frage": "Was ist bei einer Optimierung die Zielfunktion?",
+                "response": "Funktion für die Größe, die möglichst groß oder klein werden soll"
             },
             {
-                "cue": "2. Scheitelstelle",
+                "cue": "Nebenbedingung",
+                "frage": "Wozu brauchst du bei einer Optimierung die Nebenbedingung?",
+                "response": "eine Variable ersetzen, damit die Zielfunktion nur noch von einer Variablen abhängt"
+            },
+            {
+                "cue": "Scheitelstelle",
                 "frage": "Wie berechnest du die Scheitelstelle von $f(x)=ax^2+bx+c$?",
                 "response": "$d=-\\frac{b}{2a}$ oder mit quadratischer Ergänzung"
             },
             {
-                "cue": "Scheitelpunkt der Zielfunktion bei $a<0$",
-                "frage": "Welchen Wert liefert der Scheitelpunkt einer Zielfunktion mit $a<0$?",
-                "response": "den größten Wert (Hochpunkt)"
+                "cue": "größter oder kleinster Wert",
+                "frage": "Wann liefert der Scheitelpunkt einer Parabel den größten, wann den kleinsten Wert?",
+                "response": "$a<0$: größter Wert, $a>0$: kleinster Wert"
             },
             {
-                "cue": "Scheitelpunkt der Zielfunktion bei $a>0$",
-                "frage": "Welchen Wert liefert der Scheitelpunkt einer Zielfunktion mit $a>0$?",
-                "response": "den kleinsten Wert (Tiefpunkt)"
+                "cue": "Scheitelpunkt $S(d\\mid e)$ bei einer Optimierung",
+                "frage": "Was bedeuten bei einer Optimierung die beiden Koordinaten des Scheitelpunkts?",
+                "response": "$d$: beste Wahl der Variablen, $e$: größter oder kleinster Wert der Zielgröße"
             }
         ]
     },
@@ -4727,6 +4687,11 @@
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
+            {
+                "cue": "Zinseszins",
+                "frage": "Was bedeutet Zinseszins?",
+                "response": "Zinsen werden dem Kapital zugeschlagen und danach mitverzinst"
+            },
             {
                 "cue": "Zinseszinsformel",
                 "frage": "Wie lautet die Zinseszinsformel?",
@@ -4770,24 +4735,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "$K_0$",
-                "frage": "Wofür steht $K_0$ in der Zinseszinsrechnung?",
-                "response": "Startkapital, angelegter Betrag"
-            },
-            {
-                "cue": "$K_n$",
-                "frage": "Wofür steht $K_n$ in der Zinseszinsrechnung?",
-                "response": "Endkapital, Guthaben nach $n$ Jahren"
-            },
-            {
-                "cue": "$n$",
-                "frage": "Wofür steht $n$ in der Zinseszinsrechnung?",
-                "response": "Laufzeit in Jahren"
-            },
-            {
                 "cue": "Zinseszinsformel",
                 "frage": "Wie lautet die Zinseszinsformel?",
                 "response": "$K_n = K_0 \\cdot q^n$"
+            },
+            {
+                "cue": "$K_0$, $K_n$ und $n$",
+                "frage": "Wofür stehen $K_0$, $K_n$ und $n$ in der Zinseszinsformel?",
+                "response": "$K_0$: angelegter Betrag, $K_n$: Guthaben nach $n$ Jahren, $n$: Laufzeit in Jahren"
+            },
+            {
+                "cue": "Zeit bis zur Verdopplung",
+                "frage": "Wovon hängt es ab, wie lange ein Kapital bis zur Verdopplung braucht?",
+                "response": "hängt nur vom Zinssatz ab, nicht vom Startkapital: $q^n=2$"
             }
         ]
     },
@@ -4807,19 +4767,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Zeitstrahl",
-                "frage": "Was trägst du bei zwei Zinsphasen am Zeitstrahl ein?",
-                "response": "Dauer und Zinssatz beider Phasen, am Übergang den Zwischenwert $K_{n_1}$"
+                "cue": "Zwischenwert $K_{n_1}$",
+                "frage": "Der Zinssatz wechselt während der Laufzeit. Was ist der Zwischenwert $K_{n_1}$?",
+                "response": "Kapital zum Zeitpunkt des Wechsels"
             },
             {
-                "cue": "Zwischenwert berechnen",
-                "frage": "Wie berechnest du bei zwei Zinsphasen den Zwischenwert $K_{n_1}$?",
-                "response": "Zinseszinsformel in der Phase, in der alle anderen Größen bekannt sind"
+                "cue": "Endkapital bei Zinssatzwechsel",
+                "frage": "Wie berechnest du das Endkapital, wenn der Zinssatz zwischendurch wechselt?",
+                "response": "Endkapital der ersten Phase ist Startkapital der zweiten: $K_n=K_0\\cdot q_1^{n_1}\\cdot q_2^{n_2}$"
             },
             {
-                "cue": "gesuchte Größe berechnen",
-                "frage": "Wie berechnest du bei zwei Zinsphasen die gesuchte Größe aus $K_{n_1}$?",
-                "response": "$K_{n_1}$ in die Zinseszinsformel der Phase mit der gesuchten Größe einsetzen, auflösen"
+                "cue": "$K_{n_1}$ aus dem Endkapital",
+                "frage": "Der Zinssatz wechselt einmal. Wie berechnest du aus dem Endkapital das Kapital beim Wechsel?",
+                "response": "Zinsen der zweiten Phase zurückrechnen: $K_{n_1}=\\frac{K_n}{q_2^{n_2}}$"
             }
         ]
     },
@@ -4838,6 +4798,11 @@
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
+            {
+                "cue": "Barwert",
+                "frage": "Was ist der Barwert einer Zahlung?",
+                "response": "heutiger Wert einer späteren Zahlung: $K_0=\\frac{K_n}{q^n}$"
+            },
             {
                 "cue": "Vergleich über Barwerte",
                 "frage": "Warum vergleichst du Zahlungsangebote über ihre Barwerte?",
@@ -4881,6 +4846,11 @@
                 "response": "$\\overline{R}_n = \\frac{r \\cdot q \\cdot (q^n - 1)}{q - 1}$"
             },
             {
+                "cue": "zusätzlicher Faktor $q$ bei vorschüssiger Rente",
+                "frage": "Warum ist der Endwert einer vorschüssigen Rente größer als der einer nachschüssigen?",
+                "response": "jede Rate wird ein Jahr länger verzinst"
+            },
+            {
                 "cue": "$r$ gesucht",
                 "frage": "Wie berechnest du die Rate $r$ aus dem Rentenendwert?",
                 "response": "Rentenendwert durch den Faktor vor $r$ teilen"
@@ -4918,6 +4888,11 @@
                 "response": "$\\overline{R}_0 = \\frac{r \\cdot q \\cdot (q^n - 1)}{q^n\\cdot(q - 1)}$"
             },
             {
+                "cue": "Zusammenhang von Rentenbarwert und Rentenendwert",
+                "frage": "Wie hängen Rentenbarwert und Rentenendwert zusammen?",
+                "response": "Barwert ist der auf heute abgezinste Endwert: $R_0=\\frac{R_n}{q^n}$"
+            },
+            {
                 "cue": "$r$ gesucht",
                 "frage": "Wie berechnest du die Rate $r$ aus dem Rentenbarwert?",
                 "response": "Rentenbarwert durch den Faktor vor $r$ teilen"
@@ -4945,6 +4920,11 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
+                "cue": "Rente und Rate $r$",
+                "frage": "Was ist eine Rente in der Finanzmathematik?",
+                "response": "gleich hohe Zahlungen in gleichen Abständen, eine einzelne Zahlung heißt Rate $r$"
+            },
+            {
                 "cue": "Zahlungsweise",
                 "frage": "Wann ist eine Rente vorschüssig, wann nachschüssig?",
                 "response": "vorschüssig: Zahlung am Jahresanfang, nachschüssig: am Jahresende"
@@ -4953,16 +4933,6 @@
                 "cue": "Endwert oder Barwert",
                 "frage": "Wann suchst du den Rentenendwert, wann den Rentenbarwert?",
                 "response": "Endwert: Guthaben am Ende der Laufzeit, Barwert: heutiger Wert aller Raten"
-            },
-            {
-                "cue": "$r$",
-                "frage": "Wofür steht $r$ in der Rentenrechnung?",
-                "response": "Rate, gleich hohe jährliche Zahlung"
-            },
-            {
-                "cue": "$n$",
-                "frage": "Wofür steht $n$ in der Rentenrechnung?",
-                "response": "Laufzeit in Jahren"
             }
         ]
     },
@@ -4982,14 +4952,9 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Kapitalaufbau",
-                "frage": "Wie setzt sich das Endkapital beim Kapitalaufbau zusammen?",
-                "response": "$E_n = K_0\\cdot q^n + R_n$, verzinstes Startkapital plus Rentenendwert"
-            },
-            {
-                "cue": "Kapitalabbau",
-                "frage": "Wie setzt sich das Endkapital beim Kapitalabbau zusammen?",
-                "response": "$E_n = K_0\\cdot q^n - R_n$, verzinstes Startkapital minus Rentenendwert"
+                "cue": "Kapitalaufbau und Kapitalabbau",
+                "frage": "Zu einem Startkapital kommen regelmäßige Einzahlungen oder Entnahmen. Wie berechnest du das Endkapital?",
+                "response": "$E_n=K_0\\cdot q^n\\pm R_n$: plus bei Einzahlungen, minus bei Entnahmen"
             },
             {
                 "cue": "Nachschüssiger Rentenendwert",
@@ -5029,14 +4994,19 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
+                "cue": "Kapitalaufbau und Kapitalabbau",
+                "frage": "Zu einem Startkapital kommen regelmäßige Einzahlungen oder Entnahmen. Wie berechnest du das Endkapital?",
+                "response": "$E_n=K_0\\cdot q^n\\pm R_n$: plus bei Einzahlungen, minus bei Entnahmen"
+            },
+            {
+                "cue": "Kapital aufgebraucht",
+                "frage": "Ein Kapital wird durch regelmäßige Entnahmen genau aufgebraucht. Welche Gleichung gilt?",
+                "response": "Endkapital ist null: $K_0\\cdot q^n=R_n$"
+            },
+            {
                 "cue": "Zahlungsweise",
                 "frage": "Wann ist eine Rente vorschüssig, wann nachschüssig?",
                 "response": "vorschüssig: Zahlung am Jahresanfang, nachschüssig: am Jahresende"
-            },
-            {
-                "cue": "Endkapital",
-                "frage": "Wie berechnest du das Endkapital bei Einzahlungen, wie bei Entnahmen?",
-                "response": "Einzahlungen: $E_n = K_0\\cdot q^n + R_n$, Entnahmen: $E_n = K_0\\cdot q^n - R_n$"
             },
             {
                 "cue": "Nachschüssiger Rentenendwert",
@@ -5047,21 +5017,6 @@
                 "cue": "Vorschüssiger Rentenendwert",
                 "frage": "Wie lautet die Formel für den vorschüssigen Rentenendwert?",
                 "response": "$\\overline{R}_n = \\frac{r \\cdot q \\cdot (q^n - 1)}{q - 1}$"
-            },
-            {
-                "cue": "$K_0$",
-                "frage": "Wofür steht $K_0$ bei einem Spar- oder Entnahmeplan?",
-                "response": "Startkapital, Guthaben zu Beginn"
-            },
-            {
-                "cue": "$r$",
-                "frage": "Wofür steht $r$ bei einem Spar- oder Entnahmeplan?",
-                "response": "Rate, jährliche Einzahlung oder Entnahme"
-            },
-            {
-                "cue": "$n$",
-                "frage": "Wofür steht $n$ bei einem Spar- oder Entnahmeplan?",
-                "response": "Laufzeit in Jahren"
             }
         ]
     },
@@ -5123,11 +5078,6 @@
                 "response": "Restschuld (Jahresanfang) · Zinsen · Tilgung · Annuität · Restschuld (Jahresende)"
             },
             {
-                "cue": "Restschuld am Jahresanfang",
-                "frage": "Welche Restschuld steht im Tilgungsplan am Jahresanfang?",
-                "response": "Restschuld am Ende des Vorjahres, in der ersten Zeile die Darlehenssumme"
-            },
-            {
                 "cue": "Zinsen",
                 "frage": "Wie berechnest du im Tilgungsplan die Zinsen?",
                 "response": "$p$ % der Restschuld am Jahresanfang"
@@ -5145,7 +5095,12 @@
             {
                 "cue": "Restschuld am Jahresende",
                 "frage": "Wie berechnest du im Tilgungsplan die Restschuld am Jahresende?",
-                "response": "Restschuld am Jahresanfang minus Tilgung"
+                "response": "Restschuld am Jahresanfang minus Tilgung, zugleich Restschuld zu Beginn des nächsten Jahres"
+            },
+            {
+                "cue": "wachsender Tilgungsanteil",
+                "frage": "Die Annuität bleibt gleich. Warum wird der Tilgungsanteil trotzdem jedes Jahr größer?",
+                "response": "Restschuld sinkt, also weniger Zinsen und mehr Tilgung"
             }
         ]
     },
@@ -5175,6 +5130,16 @@
                 "response": "$A$ durch den Faktor vor $K_0$ in der Annuitätenformel teilen"
             },
             {
+                "cue": "Tilgung im ersten Jahr $T_1$",
+                "frage": "Wie berechnest du die Tilgung im ersten Jahr eines Darlehens?",
+                "response": "Annuität minus Zinsen auf die Darlehenssumme: $T_1=A-K_0\\cdot\\frac{p}{100}$"
+            },
+            {
+                "cue": "Tilgung von Jahr zu Jahr",
+                "frage": "Wie wächst die Tilgung bei gleichbleibender Annuität?",
+                "response": "jedes Jahr um den Faktor $q$: $T_{k+1}=T_k\\cdot q$"
+            },
+            {
                 "cue": "Laufzeit $n$",
                 "frage": "Wie berechnest du die Laufzeit $n$ eines Annuitätendarlehens?",
                 "response": "zuerst $T_1$ berechnen, dann $A=T_1\\cdot q^n$ nach $n$ auflösen"
@@ -5197,19 +5162,14 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "$RK_k$",
-                "frage": "Was gibt $RK_k$ bei einem Darlehen an?",
-                "response": "Restschuld am Ende des $k$-ten Jahres"
+                "cue": "Restschuld $RK_k$ nach $k$ Jahren",
+                "frage": "Wie berechnest du die Restschuld eines Darlehens nach $k$ Jahren?",
+                "response": "$RK_k=K_0\\cdot q^k-\\frac{A\\cdot (q^k-1)}{q-1}$: verzinstes Darlehen minus Endwert der gezahlten Annuitäten"
             },
             {
-                "cue": "Zinsen des Folgejahres",
-                "frage": "Wie berechnest du aus der Restschuld $RK_k$ die Zinsen des Folgejahres?",
-                "response": "$Z_{k+1} = RK_k \\cdot \\frac{p}{100}$"
-            },
-            {
-                "cue": "Tilgung des Folgejahres",
-                "frage": "Wie berechnest du aus Annuität und Zinsen die Tilgung des Folgejahres?",
-                "response": "Annuität minus Zinsen: $T_{k+1} = A - Z_{k+1}$"
+                "cue": "Zinsen und Tilgung des Folgejahres",
+                "frage": "Wie berechnest du aus der Restschuld die Zinsen und die Tilgung des nächsten Jahres?",
+                "response": "Zinsen: $Z_{k+1}=RK_k\\cdot\\frac{p}{100}$, Tilgung: $T_{k+1}=A-Z_{k+1}$"
             },
             {
                 "cue": "Tilgung im letzten Jahr",
@@ -5276,39 +5236,24 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Zinssatz aus Restschuld am Jahresanfang und Zinsen",
-                "frage": "Wie berechnest du im Tilgungsplan den Zinssatz aus Zinsen und Restschuld am Jahresanfang?",
-                "response": "$p = \\frac{Z_k}{RK_{k-1}} \\cdot 100$"
+                "cue": "Annuität, Zinsen und Tilgung",
+                "frage": "Wie hängen Annuität, Zinsen und Tilgung zusammen?",
+                "response": "Annuität ist die Summe aus beiden: $A=Z_k+T_k$"
             },
             {
-                "cue": "Zinsen aus Restschuld am Jahresanfang und Zinssatz",
-                "frage": "Wie berechnest du im Tilgungsplan die Zinsen aus Restschuld am Jahresanfang und Zinssatz?",
-                "response": "$Z_k = RK_{k-1} \\cdot \\frac{p}{100}$"
+                "cue": "Zinsen, Zinssatz und Restschuld",
+                "frage": "Wie hängen im Tilgungsplan Zinsen, Zinssatz und Restschuld zusammen?",
+                "response": "$Z_k=RK_{k-1}\\cdot\\frac{p}{100}$ mit der Restschuld am Jahresanfang"
             },
             {
-                "cue": "Restschuld am Jahresanfang aus Zinsen und Zinssatz",
-                "frage": "Wie berechnest du im Tilgungsplan die Restschuld am Jahresanfang aus Zinsen und Zinssatz?",
-                "response": "$RK_{k-1} = Z_k \\cdot \\frac{100}{p}$"
+                "cue": "Restschuld am Jahresanfang und Jahresende",
+                "frage": "Wie ändert sich die Restschuld im Lauf eines Jahres?",
+                "response": "sinkt um die Tilgung: $RK_k=RK_{k-1}-T_k$"
             },
             {
-                "cue": "Zinsen aus Annuität und Tilgung",
-                "frage": "Wie berechnest du im Tilgungsplan die Zinsen aus Annuität und Tilgung?",
-                "response": "$Z_k=A-T_k$"
-            },
-            {
-                "cue": "Tilgung aus Annuität und Zinsen",
-                "frage": "Wie berechnest du im Tilgungsplan die Tilgung aus Annuität und Zinsen?",
-                "response": "$T_k=A-Z_k$"
-            },
-            {
-                "cue": "Annuität aus Zinsen und Tilgung",
-                "frage": "Wie berechnest du im Tilgungsplan die Annuität aus Zinsen und Tilgung?",
-                "response": "$A=Z_k+T_k$"
-            },
-            {
-                "cue": "Restschuld am Jahresende $RK_k$ aus Tilgung und Restschuld am Jahresanfang $RK_{k-1}$",
-                "frage": "Wie berechnest du im Tilgungsplan die Restschuld am Jahresende aus der am Jahresanfang?",
-                "response": "$RK_k=RK_{k-1}-T_k$"
+                "cue": "Restschuld ohne Zinsen und Tilgung",
+                "frage": "Wie berechnest du die neue Restschuld nur aus alter Restschuld, Zinssatz und Annuität?",
+                "response": "ein Jahr verzinsen, Annuität abziehen: $RK_k=RK_{k-1}\\cdot q-A$"
             }
         ]
     },
@@ -5334,7 +5279,7 @@
             },
             {
                 "cue": "neues $K_0$ nach dem Zinssatzwechsel",
-                "frage": "Was ist nach einem Zinssatzwechsel das neue $K_0$?",
+                "frage": "Der Zinssatz eines Darlehens wechselt. Mit welcher Darlehenssumme rechnest du weiter?",
                 "response": "die Restschuld zum Zeitpunkt des Wechsels"
             },
             {
@@ -5361,18 +5306,23 @@
         "Tipps": [
             {
                 "cue": "Sondertilgung",
+                "frage": "Was ist eine Sondertilgung?",
+                "response": "zusätzliche Zahlung neben der Annuität, geht vollständig in die Tilgung"
+            },
+            {
+                "cue": "Restschuld nach Sondertilgung",
                 "frage": "Wie wirkt eine Sondertilgung auf die Restschuld?",
                 "response": "Restschuld sinkt um den Sonderbetrag"
+            },
+            {
+                "cue": "Annuität und Laufzeit nach Sondertilgung",
+                "frage": "Wie kann sich die Rückzahlung eines Darlehens nach einer Sondertilgung ändern?",
+                "response": "gleiche Laufzeit mit kleinerer Annuität oder gleiche Annuität mit kürzerer Laufzeit"
             },
             {
                 "cue": "Tilgungspause",
                 "frage": "Wie entwickelt sich die Restschuld in einem Jahr mit Tilgungspause?",
                 "response": "bleibt gleich, nur die Zinsen werden gezahlt"
-            },
-            {
-                "cue": "nach Sondertilgung oder Tilgungspause",
-                "frage": "Was berechnest du nach Sondertilgung oder Tilgungspause neu?",
-                "response": "bei fester Laufzeit die Annuität, bei fester Annuität die Laufzeit"
             }
         ]
     }
