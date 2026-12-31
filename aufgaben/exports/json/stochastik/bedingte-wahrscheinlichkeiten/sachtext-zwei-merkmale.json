@@ -19,20 +19,20 @@
     ]
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Die Wahrscheinlichkeit, dass ein Passagier mit gültigem Fahrschein keine Maske trägt, beträgt 8 %. Die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat und eine Maske trägt, beträgt 82,8 %. Die Wahrscheinlichkeit, dass ein Passagier eine Maske trägt, beträgt 87,1 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier hat einen Sitzplatz reserviert.</li></ul>Die Wahrscheinlichkeit, dass ein Passagier mit gültigem Fahrschein keinen Sitzplatz reserviert hat, beträgt 32 %. Die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat und einen Sitzplatz reserviert hat, beträgt 61,2 %. Die Wahrscheinlichkeit, dass ein Passagier einen Sitzplatz reserviert hat, beträgt 61,8 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Passagier eine Maske trägt, beträgt 87,1 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Passagier ohne gültigen Fahrschein eine Maske trägt.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Passagier, der keine Maske trägt, auch keinen gültigen Fahrschein hat.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Passagier keinen gültigen Fahrschein hat und eine Maske trägt.",
-      "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat einen Einfluss darauf, ob er eine Maske trägt.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Passagier, der eine Maske trägt, auch einen gültigen Fahrschein hat, beträgt etwa 95,1 %."
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Passagier einen Sitzplatz reserviert hat, beträgt 61,8 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Passagier ohne gültigen Fahrschein einen Sitzplatz reserviert hat.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Passagier, der keinen Sitzplatz reserviert hat, auch keinen gültigen Fahrschein hat.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Passagier keinen gültigen Fahrschein hat und einen Sitzplatz reserviert hat.",
+      "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat einen Einfluss darauf, ob er einen Sitzplatz reserviert hat.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Passagier, der einen Sitzplatz reserviert hat, auch einen gültigen Fahrschein hat, beträgt etwa 99,0 %."
     ],
     "antworten": [
       "{1:MC:~$P(A\\cap B)$~$P(A)$~=$P(B)$~$P_A(B)$}",
-      "{1:NUMERICAL:=0,4300:0,0001}",
-      "{1:NUMERICAL:=0,4419:0,0001}",
-      "{1:NUMERICAL:=0,0430:0,0001}",
+      "{1:NUMERICAL:=0,0600:0,0001}",
+      "{1:NUMERICAL:=0,2461:0,0001}",
+      "{1:NUMERICAL:=0,0060:0,0001}",
       "{1:MC:~=Richtig~Falsch}",
       "{1:MC:~=Richtig~Falsch}"
     ]

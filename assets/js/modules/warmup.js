@@ -19,7 +19,8 @@ import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, record
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261230-prozent";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { zahlDe } from "../utils/zahlformat.js";
-import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261230-prozent";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261231-bruch";
+import { parseBruch } from "../../../../aufgaben/runtime/answers.js?v=20261231-bruch";
 
 
 const PHASES = [
@@ -47,6 +48,8 @@ function shuffle(list) {
 }
 
 function parseNumber(raw) {
+  const bruch = parseBruch(raw);
+  if (bruch !== null) return bruch;
   const cleaned = String(raw ?? "")
     .trim()
     .replace(/\s+/g, "")

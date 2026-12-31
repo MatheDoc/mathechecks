@@ -47,7 +47,7 @@
     }
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat keinen Einfluss darauf, ob er eine Maske trägt.",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier hat einen Sitzplatz reserviert.</li></ul>Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat keinen Einfluss darauf, ob er einen Sitzplatz reserviert hat.",
     "fragen": [
       "",
       "",
@@ -60,13 +60,13 @@
     ],
     "antworten": [
       "{1:NUMERICAL:=0,8900:0,0001}",
-      "{1:NUMERICAL:=0,9300:0,0001}",
-      "{1:NUMERICAL:=0,0700:0,0001}",
-      "{1:NUMERICAL:=0,9300:0,0001}",
-      "{1:NUMERICAL:=0,0700:0,0001}",
-      "{1:NUMERICAL:=0,8277:0,0001}",
-      "{1:NUMERICAL:=0,1023:0,0001}",
-      "{1:NUMERICAL:=0,0077:0,0001}"
+      "{1:NUMERICAL:=0,6700:0,0001}",
+      "{1:NUMERICAL:=0,3300:0,0001}",
+      "{1:NUMERICAL:=0,6700:0,0001}",
+      "{1:NUMERICAL:=0,3300:0,0001}",
+      "{1:NUMERICAL:=0,5963:0,0001}",
+      "{1:NUMERICAL:=0,0737:0,0001}",
+      "{1:NUMERICAL:=0,0363:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
@@ -74,8 +74,8 @@
       "spec": {
         "type": "ab-tree",
         "pa": 0.89,
-        "pba": 0.93,
-        "pbna": 0.93,
+        "pba": 0.67,
+        "pbna": 0.67,
         "givenSlots": [
           2,
           8

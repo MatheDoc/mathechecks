@@ -11,14 +11,14 @@
     ]
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat, 97 % beträgt, dass $ P(B) = 0{,}7525 $ und dass $ P(A\\cap B) = 0{,}7372 $. Berechne",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier hat einen Sitzplatz reserviert.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat, 97 % beträgt, dass $ P(B) = 0{,}4101 $ und dass $ P(A\\cap B) = 0{,}4074 $. Berechne",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder eine Maske trägt.",
+      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat.",
       "$ P(\\overline{A}\\cap\\overline{B}) $."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,9853:0,0001}",
-      "{1:NUMERICAL:=0,0147:0,0001}"
+      "{1:NUMERICAL:=0,9727:0,0001}",
+      "{1:NUMERICAL:=0,0273:0,0001}"
     ]
   },
   {

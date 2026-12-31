@@ -42,23 +42,23 @@
     }
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier hat einen Sitzplatz reserviert.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(\\overline{A})$.",
       "$P(A \\cap B)$.",
-      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder eine Maske trägt",
+      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat",
       "$P(B \\cup \\overline{B})$.",
-      "die Wahrscheinlichkeit, dass ein Passagier ohne gültigen Fahrschein eine Maske trägt",
-      "die Wahrscheinlichkeit, dass ein Passagier, der keine Maske trägt, auch keinen gültigen Fahrschein hat",
-      "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat keinen Einfluss darauf, ob er eine Maske trägt."
+      "die Wahrscheinlichkeit, dass ein Passagier ohne gültigen Fahrschein einen Sitzplatz reserviert hat",
+      "die Wahrscheinlichkeit, dass ein Passagier, der keinen Sitzplatz reserviert hat, auch keinen gültigen Fahrschein hat",
+      "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat keinen Einfluss darauf, ob er einen Sitzplatz reserviert hat."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0500:0,0001}",
-      "{1:NUMERICAL:=0,7600:0,0001}",
-      "{1:NUMERICAL:=0,9835:0,0001}",
+      "{1:NUMERICAL:=0,4465:0,0001}",
+      "{1:NUMERICAL:=0,9575:0,0001}",
       "{1:NUMERICAL:=1,0000:0,0001}",
-      "{1:NUMERICAL:=0,6700:0,0001}",
-      "{1:NUMERICAL:=0,0799:0,0001}",
+      "{1:NUMERICAL:=0,1500:0,0001}",
+      "{1:NUMERICAL:=0,0778:0,0001}",
       "{1:MC:~Richtig~=Falsch}"
     ],
     "visual": {
@@ -66,8 +66,8 @@
       "spec": {
         "type": "ab-tree",
         "pa": 0.95,
-        "pba": 0.8,
-        "pbna": 0.67,
+        "pba": 0.47,
+        "pbna": 0.15,
         "givenSlots": [
           1,
           2,

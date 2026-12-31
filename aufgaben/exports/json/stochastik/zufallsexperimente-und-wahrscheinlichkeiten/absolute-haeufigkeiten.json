@@ -17,20 +17,20 @@
     ]
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. In einer Erhebung wurden insgesamt 260 Fälle beobachtet: 223 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und eine Maske trägt; 14 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und keine Maske trägt; 18 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und eine Maske trägt; 5 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und keine Maske trägt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. In einer Erhebung wurden insgesamt 260 Fälle beobachtet: 164 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und einen Sitzplatz reserviert hat; 73 Fälle, in denen ein Passagier einen gültigen Fahrschein hat und keinen Sitzplatz reserviert hat; 5 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und einen Sitzplatz reserviert hat; 18 Fälle, in denen ein Passagier keinen gültigen Fahrschein hat und keinen Sitzplatz reserviert hat. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Passagier keine Maske trägt.",
-      "ein Passagier einen gültigen Fahrschein hat und eine Maske trägt.",
-      "ein Passagier keinen gültigen Fahrschein hat oder eine Maske trägt.",
-      "ein Passagier entweder einen gültigen Fahrschein hat oder eine Maske trägt.",
-      "ein Passagier weder einen gültigen Fahrschein hat noch eine Maske trägt."
+      "ein Passagier keinen Sitzplatz reserviert hat.",
+      "ein Passagier einen gültigen Fahrschein hat und einen Sitzplatz reserviert hat.",
+      "ein Passagier keinen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat.",
+      "ein Passagier entweder einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat.",
+      "ein Passagier weder einen gültigen Fahrschein hat noch einen Sitzplatz reserviert hat."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0731:0,0010}",
-      "{1:NUMERICAL:=0,8577:0,0010}",
-      "{1:NUMERICAL:=0,9462:0,0010}",
-      "{1:NUMERICAL:=0,1231:0,0010}",
-      "{1:NUMERICAL:=0,0192:0,0010}"
+      "{1:NUMERICAL:=0,3500:0,0010}",
+      "{1:NUMERICAL:=0,6308:0,0010}",
+      "{1:NUMERICAL:=0,7192:0,0010}",
+      "{1:NUMERICAL:=0,3000:0,0010}",
+      "{1:NUMERICAL:=0,0692:0,0010}"
     ]
   },
   {

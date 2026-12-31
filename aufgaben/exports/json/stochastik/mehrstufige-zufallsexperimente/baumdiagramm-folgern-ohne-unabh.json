@@ -36,17 +36,17 @@
     }
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier hat einen Sitzplatz reserviert.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(A)$.",
       "$P(\\overline{A} \\cap B)$.",
-      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder eine Maske trägt",
+      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat",
       "$P(A \\cap \\overline{A})$."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,9100:0,0001}",
-      "{1:NUMERICAL:=0,0585:0,0001}",
-      "{1:NUMERICAL:=0,9685:0,0001}",
+      "{1:NUMERICAL:=0,0126:0,0001}",
+      "{1:NUMERICAL:=0,9226:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}"
     ],
     "visual": {
@@ -54,8 +54,8 @@
       "spec": {
         "type": "ab-tree",
         "pa": 0.91,
-        "pba": 0.79,
-        "pbna": 0.65,
+        "pba": 0.46,
+        "pbna": 0.14,
         "givenSlots": [
           1,
           2,

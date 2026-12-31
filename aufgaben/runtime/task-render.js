@@ -1,4 +1,4 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261230-prozent";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261231-bruch";
 import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261227-umbau";
 import { renderVisual } from "./task-visuals.js?v=20261228-achsen";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261227-umbau";

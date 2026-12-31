@@ -54,12 +54,38 @@ function parseNumber(raw) {
 }
 
 // Nutzereingabe: Einheiten-/Wortanhang ("5 ME", "12 %", Sprach-Rauschen) tolerieren,
-// aber weitere Ziffern oder Rechenzeichen nach der Zahl ("2/3", "3-4", "5.3.2") nicht als Zahl werten.
+// aber weitere Ziffern oder Rechenzeichen nach der Zahl ("3-4", "5.3.2") nicht als Zahl werten.
+// Ein einzelner Bruch ("3/10", "0,27/0,41") zählt mit seinem Wert (parseBruch).
 const USER_NUMBER_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i;
 const USER_NUMBER_INVALID_SUFFIX = /[\d/*+\-^:]/;
 const PROZENT_EINGABE = /\d[.,]?\s*(?:%|prozent)/i;
 
+const BRUCH_EINGABE = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\/(\d+(?:\.\d*)?|\.\d+)(.*)$/;
+// „1 1/2“ würde ohne Leerzeichen zu 11/2: nicht als Bruch werten („1 000/3“ bleibt eine Tausendergruppe)
+const GEMISCHTE_ZAHL = /\d\s+\d{1,2}\s*\//;
+
+// Wert eines einzelnen Bruchs, sonst null. Auch für das Warm-Up. Ein Prozentzeichen dahinter ist mehrdeutig und zählt nicht.
+export function parseBruch(raw) {
+    const text = String(raw ?? "").trim().replace(/[−–—]/g, "-").replace(/\u2044/g, "/");
+    if (GEMISCHTE_ZAHL.test(text)) {
+        return null;
+    }
+
+    const match = text.replace(/\s+/g, "").replaceAll(",", ".").match(BRUCH_EINGABE);
+    if (!match || USER_NUMBER_INVALID_SUFFIX.test(match[3]) || /%|prozent/i.test(match[3])) {
+        return null;
+    }
+
+    const nenner = Number(match[2]);
+    return nenner === 0 ? null : Number(match[1]) / nenner;
+}
+
 function parseUserNumber(raw) {
+    const bruch = parseBruch(raw);
+    if (bruch !== null) {
+        return bruch;
+    }
+
     const normalized = String(raw ?? "")
         .trim()
         .replace(/[−–—]/g, "-")

@@ -47,22 +47,22 @@
     }
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier hat einen Sitzplatz reserviert.</li></ul>Bestimme anhand der Vier-Felder-Tafel",
     "fragen": [
       "$P(A)$.",
-      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat und eine Maske trägt",
+      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat und einen Sitzplatz reserviert hat",
       "$P(A \\cup B)$.",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$.",
-      "die Wahrscheinlichkeit, dass ein Passagier mit gültigem Fahrschein keine Maske trägt",
-      "die Wahrscheinlichkeit, dass ein Passagier, der keine Maske trägt, auch keinen gültigen Fahrschein hat",
-      "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat keinen Einfluss darauf, ob er eine Maske trägt."
+      "die Wahrscheinlichkeit, dass ein Passagier mit gültigem Fahrschein keinen Sitzplatz reserviert hat",
+      "die Wahrscheinlichkeit, dass ein Passagier, der keinen Sitzplatz reserviert hat, auch keinen gültigen Fahrschein hat",
+      "Überprüfe die folgende Behauptung: Ob ein Passagier einen gültigen Fahrschein besitzt oder nicht, hat keinen Einfluss darauf, ob er einen Sitzplatz reserviert hat."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,8700:0,0001}",
-      "{1:NUMERICAL:=0,7830:0,0001}",
-      "{1:NUMERICAL:=0,9870:0,0001}",
-      "{1:NUMERICAL:=0,7960:0,0001}",
-      "{1:NUMERICAL:=0,1000:0,0001}",
+      "{1:NUMERICAL:=0,5481:0,0001}",
+      "{1:NUMERICAL:=0,9519:0,0001}",
+      "{1:NUMERICAL:=0,5962:0,0001}",
+      "{1:NUMERICAL:=0,3700:0,0001}",
       "{1:NUMERICAL:=0,1300:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
@@ -71,14 +71,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.783,
-          "2": 0.087,
-          "3": 0.117,
-          "4": 0.013,
+          "1": 0.5481,
+          "2": 0.3219,
+          "3": 0.0819,
+          "4": 0.0481,
           "5": 0.87,
           "6": 0.13,
-          "7": 0.9,
-          "8": 0.1
+          "7": 0.63,
+          "8": 0.37
         },
         "givenSlots": [
           1,

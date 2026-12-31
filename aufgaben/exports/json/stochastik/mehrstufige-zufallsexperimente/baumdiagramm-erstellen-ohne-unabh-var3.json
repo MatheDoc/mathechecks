@@ -45,7 +45,7 @@
     }
   },
   {
-    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>",
+    "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier hat einen Sitzplatz reserviert.</li></ul>",
     "fragen": [
       "",
       "",
@@ -58,11 +58,11 @@
     "antworten": [
       "{1:NUMERICAL:=0,9200:0,0001}",
       "{1:NUMERICAL:=0,0800:0,0001}",
-      "{1:NUMERICAL:=0,7700:0,0001}",
       "{1:NUMERICAL:=0,4300:0,0001}",
-      "{1:NUMERICAL:=0,5700:0,0001}",
-      "{1:NUMERICAL:=0,7084:0,0001}",
-      "{1:NUMERICAL:=0,2116:0,0001}"
+      "{1:NUMERICAL:=0,0600:0,0001}",
+      "{1:NUMERICAL:=0,9400:0,0001}",
+      "{1:NUMERICAL:=0,3956:0,0001}",
+      "{1:NUMERICAL:=0,5244:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
@@ -70,8 +70,8 @@
       "spec": {
         "type": "ab-tree",
         "pa": 0.92,
-        "pba": 0.77,
-        "pbna": 0.43,
+        "pba": 0.43,
+        "pbna": 0.06,
         "givenSlots": [
           4,
           9,

@@ -7,22 +7,16 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`13cd6258`), ohne Anmeldung,
 
 ## Wichtig
 
-| # | Stelle | Befund | Vorschlag | Aufwand |
-|---|---|---|---|---|
-| 1 | Training, Warm-Up | Richtige Brüche (`3/10`) gelten im Training als falsch und kosten einen Versuch, ohne Hinweis auf das Format. Das entspricht der Regel in `quoten.md`. Im Warm-Up erscheint „Trag zuerst eine Zahl ein.“, am Handy unterhalb des Bildrands. | Brüche auswerten (`answers.js`, `warmup.js`), Regel in `quoten.md` anpassen; mindestens „Bitte als Dezimalzahl oder in Prozent“ melden, ohne den Versuch zu zählen | mittel |
-| 2 | Test | Wer den Test verlässt, verliert ohne Warnung alle Antworten: zurück steht wieder „10 Fragen, Start“. Das Training behält Eingaben. | Stand behalten oder vor dem Verlassen fragen | mittel |
+Nichts offen. Behoben am 2026-12-31: Brüche (`3/10`) zählen im Training und Warm-Up; „Wkt“ in den Check-Titeln ausgeschrieben; Szenario Maskenpflicht durch Sitzplatzreservierung ersetzt.
 
 ## Klein
 
 | # | Stelle | Befund | Vorschlag | Aufwand |
 |---|---|---|---|---|
-| 3 | Test, Kopfkreise | Der Ring um die aktuelle Frage läuft in 20 Sekunden ab und wirkt wie eine Zeitbegrenzung. Er hat keine Folge und wird nicht erklärt. | Weglassen oder auf der Startkarte erklären | klein |
 | 4 | Test, „Überspringen“ | Der Kreis wird sofort rot. Die Wertung als falsch ist Absicht, der Name lässt sie nicht erwarten. | „Weiß ich nicht“ | klein |
-| 5 | Check-Titel | „Wkt“ und „bed Wkt“ stehen unerklärt im Checkmenü und in der Übersicht (zwölf Checks der Stochastik). | Ausschreiben, soweit Platz ist | klein |
 | 6 | Abschluss Warm-Up | Der Text verweist auf die „Werkzeugleiste“, am Handy gibt es nur das Menü „⋮“. | „Tipps und Beispiel kannst du dabei einblenden.“ | klein |
 | 7 | Warm-Up Check 6, Zuordnung | Ein falsches Paar springt ohne Begründung zurück (vom Prüfer gemeldet, nicht nachgestellt). | Kurzer Hinweis wie bei der Auswahlfrage davor | klein |
 | 8 | Training Check 3 und 5 | Auf „Bestimme anhand des Baumdiagramms“ folgt als Teilaufgabe „Überprüfe die folgende Behauptung“; nur Formelteile enden mit Punkt. | Jede Teilaufgabe als ganzer Satz wie in Check 6 | mittel |
-| 9 | Szenario Maskenpflicht | Inhaltlich veraltet, steht in allen Sammlungen mit gemeinsamen Szenarien. | Durch ein anderes zweites Merkmal ersetzen, z. B. Sitzplatzreservierung | mittel |
 
 ## Verworfen
 
@@ -32,9 +26,13 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`13cd6258`), ohne Anmeldung,
 - **Kein Knopf zum Beispiel nach 14 %:** steht schon zur Diskussion in `wege-schueler-lehrkraft.md`.
 - **Lern-App, Bezahlversion zu 80 % zur Unterhaltung:** ungewöhnlich, aber nicht falsch.
 
+## Zur Diskussion
+
+- **Test verlassen löscht alle Antworten** (Befund 2, wichtig): Ohne Warnung steht danach wieder „10 Fragen, Start“; das Training behält Eingaben. Möglich wäre, den Stand zu behalten oder vor dem Verlassen zu fragen. Bleibt vorerst so, noch nicht entschieden (Autor, 2026-12-31).
+- **Ring um die aktuelle Testfrage** (Befund 3, klein): Er läuft in 20 Sekunden ab, hat keine Folge und wird nicht erklärt. Bleibt vorerst so (Autor, 2026-12-31).
+
 ## Fragen an die Erprobung
 
-- Geben Schüler am Handy Brüche ein, und verstehen sie die Rückmeldung?
 - Setzt der ablaufende Ring im Test unter Druck?
 
 ## Nicht geprüft

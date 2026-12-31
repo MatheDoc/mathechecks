@@ -126,13 +126,13 @@ Eine Intervallwahrscheinlichkeit ist eine Summe von Einzelwahrscheinlichkeiten, 
 
 | Textuelle Beschreibung | Symbolische Formulierung |
 | ---------------------- | ----------------------- |
-| Wkt für genau 3 Treffer | $P(X=3)$ |
-| Wkt für höchstens 4 Treffer | $P(X\leq 4)=P(X=0)+P(X=1)+\ldots+P(X=4)$ |
-| Wkt für mindestens 12 Treffer | $P(X\geq 12)=P(X=12)+P(X=13)+\ldots+P(X=20)$ |
-| Wkt für weniger als 10 Treffer | $P(X< 10)=P(X=0)+P(X=1)+\ldots+P(X=9)$ |
-| Wkt für mehr als 7 Treffer | $P(X> 7)=P(X=8)+P(X=9)+\ldots+P(X= 20)$ |
-| Wkt für mehr als 11 und höchstens 18 Treffer | $P(11< X\leq 18)=P(X=12)+P(X=13)+\ldots+P(X= 18)$ |
-| Wkt für zwischen einschließlich 2 und ausschließlich 9 Treffer | $P(2\leq X<9)=P(X=2)+P(X=3)+\ldots+P(X= 8)$ |
+| Wahrscheinlichkeit für genau 3 Treffer | $P(X=3)$ |
+| Wahrscheinlichkeit für höchstens 4 Treffer | $P(X\leq 4)=P(X=0)+P(X=1)+\ldots+P(X=4)$ |
+| Wahrscheinlichkeit für mindestens 12 Treffer | $P(X\geq 12)=P(X=12)+P(X=13)+\ldots+P(X=20)$ |
+| Wahrscheinlichkeit für weniger als 10 Treffer | $P(X< 10)=P(X=0)+P(X=1)+\ldots+P(X=9)$ |
+| Wahrscheinlichkeit für mehr als 7 Treffer | $P(X> 7)=P(X=8)+P(X=9)+\ldots+P(X= 20)$ |
+| Wahrscheinlichkeit für mehr als 11 und höchstens 18 Treffer | $P(11< X\leq 18)=P(X=12)+P(X=13)+\ldots+P(X= 18)$ |
+| Wahrscheinlichkeit für zwischen einschließlich 2 und ausschließlich 9 Treffer | $P(2\leq X<9)=P(X=2)+P(X=3)+\ldots+P(X= 8)$ |
 
 **Berechnen.** Bei vielen Summanden ist die Rechnung von Hand aufwendig und fehleranfällig. Intervallwahrscheinlichkeiten werden daher mit dem Taschenrechner oder einem Tafelwerk bestimmt:
 
