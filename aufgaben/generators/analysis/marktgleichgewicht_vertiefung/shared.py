@@ -426,6 +426,7 @@ def _kennzahlen_items_allgemein(
     x_tolerance: float | None = None,
     y_tolerance: float | None = None,
     revenue_tolerance: float | None = None,
+    price_tolerance_share: float = 1.0,
 ) -> list[tuple[str, str]]:
     x_tol = 0.5 if x_tolerance is None else x_tolerance
     y_tol = 0.25 if y_tolerance is None else y_tolerance
@@ -434,11 +435,14 @@ def _kennzahlen_items_allgemein(
         x_tol * eq_price + y_tol * eq_quantity if revenue_tolerance is None else revenue_tolerance
     )
 
+    def preis(value: float) -> str:
+        return _num_tol(value, tolerance=min(y_tol, price_tolerance_share * value))
+
     return [
-        ("den Mindestangebotspreis.", _num_tol(min_price, tolerance=y_tol)),
-        ("den Höchstpreis.", _num_tol(max_price, tolerance=y_tol)),
+        ("den Mindestangebotspreis.", preis(min_price)),
+        ("den Höchstpreis.", preis(max_price)),
         ("die Sättigungsmenge.", _num_tol(sat_quantity, tolerance=x_tol)),
         ("die Gleichgewichtsmenge.", _num_tol(eq_quantity, tolerance=x_tol)),
-        ("den Gleichgewichtspreis.", _num_tol(eq_price, tolerance=y_tol)),
+        ("den Gleichgewichtspreis.", preis(eq_price)),
         ("den Umsatz im Marktgleichgewicht.", _num_tol(eq_quantity * eq_price, tolerance=revenue_tol)),
     ]

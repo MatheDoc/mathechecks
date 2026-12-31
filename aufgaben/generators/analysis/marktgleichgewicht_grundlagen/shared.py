@@ -85,6 +85,13 @@ def _sample_linear_market_parameters(
         )
 
 
+# Kennzahlen aus dem Diagramm ablesen (Grundlagen und Vertiefung):
+# Mindestangebotspreis mindestens so hoch über der x-Achse (Anteil der Achsenhöhe), sonst ist er nicht ablesbar.
+MIN_ANTEIL_MINDESTPREIS = 0.08
+# Preise: Toleranz höchstens 10 % des Werts.
+PREIS_TOL_ANTEIL = 0.1
+
+
 def _kennzahlen_items(
     *,
     min_price: float,

@@ -65,7 +65,7 @@ SZENARIEN: tuple[MarktSzenario, ...] = (
     MarktSzenario(
         produkt="Weizenmehl",
         markt="Weizenmehl wird von vielen Mühlen hergestellt und von vielen Bäckereien gekauft.",
-        teilmarkt="Die Mühle Kornblume bietet einen Teil ihres Mehls in einer hochwertigen Geschenkverpackung zu einem höheren Preis an.",
+        teilmarkt="Die Mühle Kornblume verkauft einen Teil ihres Mehls als Bio-Mehl zu einem höheren Preis.",
     ),
     MarktSzenario(
         produkt="Fruchtsaft",
@@ -85,7 +85,7 @@ SZENARIEN: tuple[MarktSzenario, ...] = (
     MarktSzenario(
         produkt="Holzbausteine",
         markt="Holzbausteine werden von vielen Spielwarenherstellern angeboten.",
-        teilmarkt="Die Spielwaren GmbH Holzwurm verkauft ein neues Bausteinset zuerst als Sammleredition zu einem höheren Preis.",
+        teilmarkt="Die Holzwurm GmbH verkauft ein neues Bausteinset zuerst als Sammleredition zu einem höheren Preis.",
     ),
     MarktSzenario(
         produkt="Romane",

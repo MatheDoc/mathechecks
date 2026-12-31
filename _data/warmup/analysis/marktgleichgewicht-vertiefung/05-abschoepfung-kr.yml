@@ -22,7 +22,7 @@ karten:
       xAchse: 'x in ME'
       yAchse: 'p in GE/ME'
       punkte:
-        - { id: mg, x: 30.9, y: 25.45, label: 'Marktgleichgewicht', hilfslinie: true, sichtbar: true, ax: 50, ay: 30 }
+        - { id: mg, x: 30.9, y: 25.45, label: 'Marktgleichgewicht', hilfslinie: true, sichtbar: true, ax: -40, ay: 48 }
         - { id: t50, x: 13.12, y: 50, label: 'p<sub>2</sub> = 50', ax: 50, ay: -24 }
         - { id: t58, x: 3.51, y: 58, label: 'p<sub>2</sub> = 58', ax: 56, ay: -14 }
       flaechen:
@@ -35,13 +35,13 @@ karten:
         text: '<p>Auf dem Teilmarkt kaufen alle, die mindestens $p_2$ zu zahlen bereit sind. Die <strong>Teilmarktmenge</strong> $x_2$ ist die Lösung von $p_N(x_2)=p_2$, hier $x_2\approx 13{,}12$ ME.</p><p>Jede dieser Mengeneinheiten bringt $p_2-p_G$ mehr ein. Der <strong>abgeschöpfte Betrag</strong> ist das schraffierte Rechteck:</p>$$x_2\cdot(p_2-p_G)\approx 322$$'
         zeige: { punkte: [t50], flaechen: [kr, r50] }
       - typ: auswahl
-        frage: 'Jetzt verlangt der Anbieter $p_2=58$ GE/ME. Schau ins Bild: Warum wird dabei weniger abgeschöpft?'
+        frage: 'Jetzt verlangt der Anbieter $p_2=58$ GE/ME. Warum wird dabei weniger abgeschöpft?'
         optionen:
           - 'Kaum jemand zahlt so viel, das Rechteck ist sehr schmal.'
           - 'Der Aufschlag $p_2-p_G$ ist kleiner geworden.'
           - 'Der Gleichgewichtspreis $p_G$ steigt dadurch.'
         korrekt: 0
-        hinweis: 'Vergleiche die Breite der beiden Rechtecke.'
+        hinweis: 'Überlege, wie viele Mengeneinheiten zu diesem Preis noch gekauft werden. So breit ist das neue Rechteck.'
         danach: '<p>Genau: nur etwa $114$ GE. Ein niedriger Teilmarktpreis macht das Rechteck dagegen breit und flach. Das Maximum liegt <strong>dazwischen</strong>, nicht beim höchsten Preis.</p>'
         zeige: { punkte: [t58], flaechen: [kr, r58] }
       - typ: aufdecken
@@ -56,7 +56,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Schritt 1:</strong> Marktgleichgewicht'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}-0{,}02x^2-0{,}5x+60&=0{,}5x+10\\ x_G&\approx 30{,}90\\ p_G&=p_A(30{,}90)\approx 25{,}45\end{align*}$$<p>Die Lösung $x\approx -80{,}90$ entfällt.</p>'
+        text: '$$\begin{align*}-0{,}02x^2-0{,}5x+60&=0{,}5x+10\\ x_G&\approx 30{,}90\end{align*}$$$$p_G=p_A(30{,}90)\approx 25{,}45$$<p>Die Lösung $x\approx -80{,}90$ entfällt.</p>'
       - typ: auswahl
         frage: '<strong>Schritt 2:</strong> Wie bestimmt man die Teilmarktmenge $x_2$ zum Preis $40$ GE/ME?'
         optionen:
@@ -74,7 +74,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Schritt 1:</strong> Zielfunktion aufstellen und ableiten'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}A(x_2)&=x_2\cdot\left(-0{,}02x_2^2-0{,}5x_2+60-25{,}45\right)\\ &=-0{,}02x_2^3-0{,}5x_2^2+34{,}55x_2\\ A''(x_2)&=-0{,}06x_2^2-x_2+34{,}55\end{align*}$$'
+        text: '$$\begin{align*}A(x_2)&=x_2\cdot\left(p_N(x_2)-25{,}45\right)\\ &=-0{,}02x_2^3-0{,}5x_2^2+34{,}55x_2\\ A''(x_2)&=-0{,}06x_2^2-x_2+34{,}55\end{align*}$$'
       - typ: aufdecken
         frage: '<strong>Schritt 2:</strong> Hochpunkt bestimmen'
         knopf: 'Bedingungen prüfen'
@@ -100,8 +100,8 @@ karten:
         paare:
           - { links: 'Marktgleichgewicht', rechts: '$p_N(x)=p_A(x)$ lösen' }
           - { links: 'Teilmarktmenge zum Preis $p_2$', rechts: '$p_N(x)=p_2$ lösen' }
-          - { links: 'abgeschöpfter Betrag', rechts: '$x_2\cdot(p_2-p_G)$' }
-          - { links: 'Zielfunktion', rechts: '$x_2\cdot\left(p_N(x_2)-p_G\right)$' }
+          - { links: 'abgeschöpfter Betrag zum Preis $p_2$', rechts: '$x_2\cdot(p_2-p_G)$' }
+          - { links: 'Zielfunktion $A(x_2)$', rechts: '$x_2\cdot\left(p_N(x_2)-p_G\right)$' }
           - { links: 'Teilmarktpreis bei maximaler Abschöpfung', rechts: '$p_N(x_2)$ berechnen' }
 
   - phase: mitmachen
@@ -122,7 +122,7 @@ karten:
           - '$A(x_2)=24x_2-2x_2^2$'
         korrekt: 0
         hinweis: 'Setze $p_N(x_2)=60-2x_2$ und $p_G=24$ in $x_2\cdot\left(p_N(x_2)-p_G\right)$ ein.'
-        danach: '$$A(x_2)=x_2\cdot\left(60-2x_2-24\right)=36x_2-2x_2^2$$'
+        danach: '$$\begin{align*}A(x_2)&=x_2\cdot\left(60-2x_2-24\right)\\ &=36x_2-2x_2^2\end{align*}$$'
       - typ: eingabe
         frage: 'Jetzt ohne Vorgabe: Bestimme die Maximalstelle und den Teilmarktpreis.'
         layout: zeile

@@ -53,10 +53,10 @@ $$
 \frac{1}{2}\cdot 10\cdot 15=75 \text{ GE}
 $$
 
-Der Graph von $p_N$ liegt über der schrägen Dreieckskante – in der Mitte bei $x=5$ bei etwa $26$ statt bei $22{,}5$ –, die Fläche ist also größer. Mit den Höhen $h_0=30-15=15$ an der $p$-Achse und $h_m\approx 26-15=11$ in der Mitte ergibt sich
+Der Graph von $p_N$ liegt über der schrägen Dreieckskante – in der Mitte bei $x=5$ bei etwa $26$ statt bei $22{,}5$ –, die Fläche ist also größer. Genauer wird es, wenn du sie in der Mitte teilst: links liegt ein Trapez, rechts ein Dreieck, beide $5$ ME breit. Mit den Höhen $h_0=30-15=15$ an der $p$-Achse und $h_m\approx 26-15=11$ in der Mitte ergibt sich
 
 $$
-KR\approx\frac{10}{4}\left(15+2\cdot 11\right)=92{,}5 \text{ GE}.
+KR\approx\frac{15+11}{2}\cdot 5+\frac{1}{2}\cdot 5\cdot 11=92{,}5 \text{ GE}.
 $$
 
 Die Konsumentenrente beträgt also etwa $92{,}5$ GE (mit dem Funktionsterm berechnet sind es $100$ GE).

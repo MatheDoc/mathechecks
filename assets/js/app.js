@@ -7,7 +7,7 @@ import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261229-formel
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261229-zeile";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20270102-strich";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261227-umbau";
-import { initWarmupModule } from "./modules/warmup.js?v=20270102-strich";
+import { initWarmupModule } from "./modules/warmup.js?v=20270102-warmup";
 import { initVideoModule } from "./modules/video.js?v=20270101-verlauf";
 import "./modules/ui/tool-panel.js?v=20270102-strich"; // Werkzeugleiste aller Modulseiten
 

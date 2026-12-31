@@ -3,14 +3,14 @@
     "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Das Diagramm zeigt die Graphen der Angebotsfunktion $ p_A $ und der Nachfragefunktion $ p_N $ ($ x $ in ME, $ p $ in GE/ME). Bestimme anhand des Graphen",
     "fragen": [
       "den Ausdruck, der die Konsumentenrente angibt.",
-      "die ökonomische Bedeutung von $\\int_0^{9}p_N(x)\\,dx-9\\cdot 16$.",
+      "die ökonomische Bedeutung von $9\\cdot 16-\\int_0^{9}p_A(x)\\,dx$.",
       "einen Schätzwert für die Konsumentenrente (in GE).",
       "einen Schätzwert für die Produzentenrente (in GE).",
       "ob die Aussage „Die Konsumentenrente ist größer als die Produzentenrente.“ wahr oder falsch ist."
     ],
     "antworten": [
       "{1:MC:~$9\\cdot 16-\\int_0^{9}p_N(x)\\,dx$~$\\int_0^{9}\\left(p_N(x)-p_A(x)\\right)dx$~=$\\int_0^{9}p_N(x)\\,dx-9\\cdot 16$~$\\int_0^{9}p_N(x)\\,dx$}",
-      "{1:MC:~=Konsumentenrente~Produzentenrente~Umsatz im Marktgleichgewicht~Angebotsbereitschaft der Produzenten}",
+      "{1:MC:~Konsumentenrente~=Produzentenrente~Umsatz im Marktgleichgewicht~Angebotsbereitschaft der Produzenten}",
       "{1:NUMERICAL:=111,78:11,18}",
       "{1:NUMERICAL:=52,65:5,27}",
       "{1:MC:~=wahr~falsch}"
@@ -267,14 +267,14 @@
     "einleitung": "Fahrradanhänger werden von vielen Herstellern angeboten und von vielen Familien gekauft. Das Diagramm zeigt die Graphen der Angebotsfunktion $ p_A $ und der Nachfragefunktion $ p_N $ ($ x $ in ME, $ p $ in GE/ME). Bestimme anhand des Graphen",
     "fragen": [
       "den Ausdruck, der die Konsumentenrente angibt.",
-      "die ökonomische Bedeutung von $\\int_0^{40}p_N(x)\\,dx-40\\cdot 20$.",
+      "die ökonomische Bedeutung von $\\int_0^{40}p_A(x)\\,dx$.",
       "einen Schätzwert für die Konsumentenrente (in GE).",
       "einen Schätzwert für die Produzentenrente (in GE).",
       "ob die Aussage „Die Konsumentenrente ist größer als die Produzentenrente.“ wahr oder falsch ist."
     ],
     "antworten": [
       "{1:MC:~$40\\cdot 20-\\int_0^{40}p_N(x)\\,dx$~=$\\int_0^{40}p_N(x)\\,dx-40\\cdot 20$~$\\int_0^{40}p_N(x)\\,dx$~$\\int_0^{40}\\left(p_N(x)-p_A(x)\\right)dx$}",
-      "{1:MC:~=Konsumentenrente~Produzentenrente~Umsatz im Marktgleichgewicht~Angebotsbereitschaft der Produzenten}",
+      "{1:MC:~Konsumentenrente~Produzentenrente~Umsatz im Marktgleichgewicht~=Angebotsbereitschaft der Produzenten}",
       "{1:NUMERICAL:=464:46,4}",
       "{1:NUMERICAL:=213,3333:21,33}",
       "{1:MC:~=wahr~falsch}"
@@ -1191,14 +1191,14 @@
     "einleitung": "Auf dem Markt für Fruchtsaft konkurrieren viele Keltereien. Das Diagramm zeigt die Graphen der Angebotsfunktion $ p_A $ und der Nachfragefunktion $ p_N $ ($ x $ in ME, $ p $ in GE/ME). Bestimme anhand des Graphen",
     "fragen": [
       "den Ausdruck, der die Konsumentenrente angibt.",
-      "die ökonomische Bedeutung von $\\int_0^{16}p_N(x)\\,dx-16\\cdot 45$.",
+      "die ökonomische Bedeutung von $16\\cdot 45-\\int_0^{16}p_A(x)\\,dx$.",
       "einen Schätzwert für die Konsumentenrente (in GE).",
       "einen Schätzwert für die Produzentenrente (in GE).",
       "ob die Aussage „Die Produzentenrente ist mehr als doppelt so groß wie die Konsumentenrente.“ wahr oder falsch ist."
     ],
     "antworten": [
       "{1:MC:~$\\int_0^{16}p_N(x)\\,dx$~$\\int_0^{16}\\left(p_N(x)-p_A(x)\\right)dx$~=$\\int_0^{16}p_N(x)\\,dx-16\\cdot 45$~$16\\cdot 45-\\int_0^{16}p_N(x)\\,dx$}",
-      "{1:MC:~=Konsumentenrente~Produzentenrente~Umsatz im Marktgleichgewicht~Angebotsbereitschaft der Produzenten}",
+      "{1:MC:~Konsumentenrente~=Produzentenrente~Umsatz im Marktgleichgewicht~Angebotsbereitschaft der Produzenten}",
       "{1:NUMERICAL:=450,1333:45,01}",
       "{1:NUMERICAL:=160:16}",
       "{1:MC:~wahr~=falsch}"
@@ -1455,14 +1455,14 @@
     "einleitung": "Auf dem Markt für Espressobohnen konkurrieren viele Röstereien um zahlreiche Kundinnen und Kunden. Das Diagramm zeigt die Graphen der Angebotsfunktion $ p_A $ und der Nachfragefunktion $ p_N $ ($ x $ in ME, $ p $ in GE/ME). Bestimme anhand des Graphen",
     "fragen": [
       "den Ausdruck, der die Konsumentenrente angibt.",
-      "die ökonomische Bedeutung von $\\int_0^{60}p_N(x)\\,dx-60\\cdot 50$.",
+      "die ökonomische Bedeutung von $\\int_0^{60}p_A(x)\\,dx$.",
       "einen Schätzwert für die Konsumentenrente (in GE).",
       "einen Schätzwert für die Produzentenrente (in GE).",
       "ob die Aussage „Die Konsumentenrente ist mehr als doppelt so groß wie die Produzentenrente.“ wahr oder falsch ist."
     ],
     "antworten": [
       "{1:MC:~$\\int_0^{60}p_N(x)\\,dx$~=$\\int_0^{60}p_N(x)\\,dx-60\\cdot 50$~$60\\cdot 50-\\int_0^{60}p_N(x)\\,dx$~$\\int_0^{60}\\left(p_N(x)-p_A(x)\\right)dx$}",
-      "{1:MC:~=Konsumentenrente~Produzentenrente~Umsatz im Marktgleichgewicht~Angebotsbereitschaft der Produzenten}",
+      "{1:MC:~Konsumentenrente~Produzentenrente~Umsatz im Marktgleichgewicht~=Angebotsbereitschaft der Produzenten}",
       "{1:NUMERICAL:=621:62,1}",
       "{1:NUMERICAL:=1152:115,2}",
       "{1:MC:~wahr~=falsch}"
@@ -2379,14 +2379,14 @@
     "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Das Diagramm zeigt die Graphen der Angebotsfunktion $ p_A $ und der Nachfragefunktion $ p_N $ ($ x $ in ME, $ p $ in GE/ME). Bestimme anhand des Graphen",
     "fragen": [
       "den Ausdruck, der die Konsumentenrente angibt.",
-      "die ökonomische Bedeutung von $\\int_0^{18}p_N(x)\\,dx-18\\cdot 35$.",
+      "die ökonomische Bedeutung von $18\\cdot 35-\\int_0^{18}p_A(x)\\,dx$.",
       "einen Schätzwert für die Konsumentenrente (in GE).",
       "einen Schätzwert für die Produzentenrente (in GE).",
       "ob die Aussage „Die Konsumentenrente ist größer als die Produzentenrente.“ wahr oder falsch ist."
     ],
     "antworten": [
       "{1:MC:~$18\\cdot 35-\\int_0^{18}p_N(x)\\,dx$~=$\\int_0^{18}p_N(x)\\,dx-18\\cdot 35$~$\\int_0^{18}p_N(x)\\,dx$~$\\int_0^{18}\\left(p_N(x)-p_A(x)\\right)dx$}",
-      "{1:MC:~=Konsumentenrente~Produzentenrente~Umsatz im Marktgleichgewicht~Zahlungsbereitschaft der Konsumenten}",
+      "{1:MC:~Konsumentenrente~=Produzentenrente~Umsatz im Marktgleichgewicht~Zahlungsbereitschaft der Konsumenten}",
       "{1:NUMERICAL:=384,75:38,48}",
       "{1:NUMERICAL:=230,85:23,09}",
       "{1:MC:~=wahr~falsch}"

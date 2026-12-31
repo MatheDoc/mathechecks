@@ -265,6 +265,9 @@ class MarketEquilibriumRentenGraphischGenerator(TaskGenerator):
         # ausgewogene Verteilung der zu deutenden Terme (Angebotsbereitschaft seltener)
         meaning_pool = [_KR_TERM, _PR_TERM, _UMSATZ, _ZAHLUNG] * 2 + [_ANGEBOT]
         rng.shuffle(meaning_pool)
+        # Der Term der Konsumentenrente ist die Lösung der ersten Teilaufgabe, deshalb hier durch andere ersetzen
+        ersatz_folge = [_PR_TERM, _ANGEBOT]
+        kr_index = 0
 
         for index in range(count):
             want_true = index % 2 == 0
@@ -295,12 +298,11 @@ class MarketEquilibriumRentenGraphischGenerator(TaskGenerator):
 
             # 2) Ökonomische Bedeutung eines Terms
             meaning_key = meaning_pool[index % len(meaning_pool)]
-            if meaning_key == _ZAHLUNG:
-                fourth = _ZAHLUNG
-            elif meaning_key == _ANGEBOT:
-                fourth = _ANGEBOT
-            else:
-                fourth = rng.choice([_ZAHLUNG, _ANGEBOT])
+            fourth = meaning_key if meaning_key in (_ZAHLUNG, _ANGEBOT) else rng.choice([_ZAHLUNG, _ANGEBOT])
+            if meaning_key == _KR_TERM:
+                meaning_key = ersatz_folge[kr_index % 2]
+                kr_index += 1
+                fourth = meaning_key if meaning_key == _ANGEBOT else fourth
             meaning_options = [_MEANING[_KR_TERM], _MEANING[_PR_TERM], _MEANING[_UMSATZ], _MEANING[fourth]]
 
             def estimate_tol(value: float) -> float:

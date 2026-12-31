@@ -206,6 +206,7 @@ table {
 .mod-script-content .table-scroll,
 .check-card__runtime-task mjx-container[display="true"],
 .tool-ref__body mjx-container[display="true"],
+.cw-page mjx-container[display="true"],
 .mod-script-content mjx-container.MathJax[display="true"]:not(.skript-widget *),
 .mod-script-content .formel-breit {
   --randton: color-mix(in srgb, var(--text) 26%, transparent);
@@ -214,6 +215,11 @@ table {
     linear-gradient(to left, var(--tabellengrund, var(--card-surface-1)) 40%, transparent) right / 44px 100% no-repeat local,
     linear-gradient(to right, var(--randton), transparent) 1px center / 18px calc(100% - 2px) no-repeat scroll,
     linear-gradient(to left, var(--randton), transparent) calc(100% - 1px) center / 18px calc(100% - 2px) no-repeat scroll;
+}
+
+/* Antwortkästen im Warm-Up haben einen eigenen Untergrund */
+:is(.cw-after, .cw-finish, .cw-verdeckt.is-offen) {
+  --tabellengrund: var(--akzent-flaeche);
 }
 
 .table-scroll>table {

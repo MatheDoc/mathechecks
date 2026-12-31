@@ -5,16 +5,12 @@ from aufgaben.core.tolerances import graph_read_tolerance_from_span, nice_axis_m
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.marktgleichgewicht_grundlagen.shared import (
+    MIN_ANTEIL_MINDESTPREIS,
+    PREIS_TOL_ANTEIL,
     _build_market_visual,
     _kennzahlen_items,
     _sample_linear_market_parameters,
 )
-
-
-# Mindestangebotspreis mindestens so hoch über der x-Achse (Anteil der Achsenhöhe), sonst ist er nicht ablesbar.
-MIN_ANTEIL_MINDESTPREIS = 0.08
-# Preise: Toleranz höchstens 10 % des Werts.
-PREIS_TOL_ANTEIL = 0.1
 
 
 class MarketEquilibriumKennzahlenGraphischLinearGenerator(TaskGenerator):

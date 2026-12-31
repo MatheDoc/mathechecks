@@ -1181,11 +1181,20 @@ function buildInputStep(step, ctx) {
     if (finished) return;
     let anyNew = false;
     let anyWrong = false;
+    let keineZahl = false;
     fields.forEach((field) => {
       if (field.done) return;
       const raw = field.input.value.trim();
       const value = parseNumber(raw);
-      if (value === null) return;
+      if (value === null) {
+        // „6 ME“ oder Text: rot wie im Training, zählt aber nicht als Versuch
+        if (raw) {
+          keineZahl = true;
+          field.input.classList.add("is-incorrect");
+          field.group.dataset.feldZustand = "falsch";
+        }
+        return;
+      }
       if (raw !== field.lastChecked) anyNew = true;
       field.lastChecked = raw;
       const tolerance = Number(field.spec.toleranz ?? 0.0001);
@@ -1203,7 +1212,9 @@ function buildInputStep(step, ctx) {
       finishIfDone();
       return;
     }
-    if (anyWrong) {
+    if (keineZahl) {
+      showFeedback(feedback, "Trag nur die Zahl ein, ohne Einheit oder Text.", "wrong");
+    } else if (anyWrong) {
       showFeedback(feedback, step.hinweis || "Noch nicht ganz – schau dir den Ansatz noch einmal an.", "wrong");
     } else if (!anyNew) {
       showFeedback(feedback, "Trag zuerst eine Zahl ein.", "neutral");
