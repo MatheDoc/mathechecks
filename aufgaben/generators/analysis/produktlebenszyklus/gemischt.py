@@ -357,6 +357,19 @@ def _max_min_of_du(case: _PLCCase) -> tuple[float, float]:
     return max_t, min_t
 
 
+def _staerkster_anstieg_rueckgang(case: _PLCCase) -> tuple[float, float]:
+    """Zeitpunkte des stärksten Anstiegs und Rückgangs für die Lösungen.
+
+    Ohne Marktaustritt läuft der Zyklus über ``t_end`` hinaus (``t_end`` begrenzt dort nur
+    die Fallauswahl), deshalb wird bis weit in den auslaufenden Ast gesucht.
+    """
+    if case.has_market_exit:
+        return _max_min_of_du(case)
+    ende = case.t_end + 15.0 / case.exp_rate
+    kandidaten = [0.0, *_roots_by_scan(case.d2u, 0.0, ende)]
+    return max(kandidaten, key=case.du), min(kandidaten, key=case.du)
+
+
 def _max_of_u(case: _PLCCase) -> tuple[float, float]:
     candidates = [0.0, case.t_end]
     for root in _roots_by_scan(case.du, 0.0, case.t_end):
@@ -825,7 +838,7 @@ class ProduktlebenszyklusKennzahlenGraphischUmsatzGenerator(TaskGenerator):
             sz = szenarien[len(tasks)]
             case = _plc_case_for_task(rng, len(tasks), "graph_u")
             t_peak, y_peak = _max_of_u(case)
-            t_inc, t_dec = _max_min_of_du(case)
+            t_inc, t_dec = _staerkster_anstieg_rueckgang(case)
 
             t_limit = _effective_u_plot_limit(case, t_peak, y_peak)
             if case.has_market_exit:
@@ -910,7 +923,7 @@ class ProduktlebenszyklusKennzahlenGraphischAbleitungGenerator(TaskGenerator):
             if t_peak is None:
                 continue
 
-            t_inc, t_dec = _max_min_of_du(case)
+            t_inc, t_dec = _staerkster_anstieg_rueckgang(case)
             t_limit = _effective_du_plot_limit(case, t_peak)
             t_eval = uniform_sig(rng, 1.0, min(case.t_end * 0.9, t_limit * 0.9))
 
@@ -992,7 +1005,7 @@ class ProduktlebenszyklusKennzahlenRechnerischGesamtGenerator(TaskGenerator):
             if t_peak is None:
                 continue
 
-            t_inc, t_dec = _max_min_of_du(case)
+            t_inc, t_dec = _staerkster_anstieg_rueckgang(case)
             _, y_peak = _max_of_u(case)
             threshold = _threshold_question(rng, case, k, y_peak)
             if threshold is None:
@@ -1081,6 +1094,8 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         szenarien = _szenarien(seed, count)
+        # Eigener Zufallsstrom, damit das Mischen der Auswahllisten keine Zahlen verschiebt.
+        optionen_rng = random.Random(f"plc-optionen-{seed}")
         tasks: list[Task] = []
 
         while len(tasks) < count:
@@ -1186,11 +1201,11 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
                 ),
                 (
                     f"die Bedeutung von {integral_rs} im Sachzusammenhang.",
-                    _mc(meaning_options, meaning_options[0]),
+                    _mc(optionen_rng.sample(meaning_options, len(meaning_options)), meaning_options[0]),
                 ),
                 (
                     f"den Ausdruck, der den {k.gesamt} {_zeitraum_text(k, anzeige(v), anzeige(w))} angibt.",
-                    _mc(expr_options, expr_options[0]),
+                    _mc(optionen_rng.sample(expr_options, len(expr_options)), expr_options[0]),
                 ),
             ]
             rng.shuffle(questions)
@@ -1235,7 +1250,7 @@ class ProduktlebenszyklusIntegraleGemischtGenerator(TaskGenerator):
             case = _plc_case_for_task(rng, len(tasks), "integrals")
             t_lifecycle = case.t_end
             if case.has_market_exit:
-                lifecycle_text = " Der Produktlebenszyklus endet, wenn das Produkt vom Markt genommen wird."
+                lifecycle_text = f" Der Produktlebenszyklus endet, sobald der {k.groesse} auf null sinkt."
             else:
                 lifecycle_text = f" Der Produktlebenszyklus endet nach {_fmt(t_lifecycle, 2)} {k.zeit_pl}."
 

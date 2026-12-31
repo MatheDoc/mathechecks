@@ -43,7 +43,7 @@
         {
             "frage": "\\(a(t)\\) ist der monatliche Absatz in ME/Monat. Zu welchem Zeitpunkt \\(z\\) sind seit Markteinführung insgesamt 50 ME abgesetzt? Welcher Ansatz passt?",
             "antworten": ["\\(\\int_0^z a(t)\\,dt=50\\)", "\\(a(z)=50\\)", "\\(\\int_0^{50} a(t)\\,dt=z\\)", "\\(a'(z)=50\\)"],
-            "fehler": ["monatlichen Absatz statt Gesamtabsatz gleichgesetzt", "Zielwert und obere Grenze vertauscht", "Änderungsrate statt Gesamtabsatz gleichgesetzt"]
+            "fehler": ["Monatlichen Absatz statt Gesamtabsatz gleichgesetzt", "Zielwert und obere Grenze vertauscht", "Änderungsrate statt Gesamtabsatz gleichgesetzt"]
         },
         {
             "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Der Produktlebenszyklus endet bei \\(t=T\\). Welche Formel gibt den Gesamtumsatz des gesamten Lebenszyklus an?",

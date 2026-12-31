@@ -92,7 +92,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Fläche abschätzen</strong>'
         knopf: 'Schätzen'
-        text: '<p>Am Gitter liest man ab: Auf $[6;12]$ liegt der Graph überall zwischen $10$ und $12$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:</p>$$6\cdot 10=60 \quad&lt;\quad \int_6^{12} a(t)\,dt\quad&lt;\quad 6\cdot 12=72$$<p>Ein Schätzwert ist der Mittelwert aus Unter- und Obergrenze: $\frac{60+72}{2}=66$ ME. Genau sind es ca. $67{,}36$ ME.</p>'
+        text: '<p>Am Gitter liest man ab: Auf $[6;12]$ liegt der Graph überall zwischen $10$ und $12$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:</p>$$6\cdot 10=60 \quad&lt;\quad \int_6^{12} a(t)\,dt\quad&lt;\quad 6\cdot 12=72$$<p>Ein Schätzwert ist der Mittelwert aus Unter- und Obergrenze: $\frac{60+72}{2}=66$ ME. Der Rechner liefert ca. $67{,}36$ ME.</p>'
       - typ: eingabe
         frage: '<strong>Durchschnittlicher monatlicher Absatz</strong> im zweiten Halbjahr: Fläche geteilt durch Breite, $\frac{67{,}36}{6}$.'
         felder:
@@ -186,7 +186,7 @@ karten:
           - 'Funktionswerte darf man zum Schätzen nie verwenden.'
         korrekt: 0
         hinweis: 'Gesamtabsatz ist eine Fläche: Breite mal Höhe. Wie breit ist ein Streifen?'
-        danach: '<p>Die markierte Fläche ist etwa $125$ ME groß, also rund fünfmal so viel. Die Summe der Funktionswerte passt nur, wenn jeder Streifen genau eine Zeiteinheit breit ist.</p>'
+        danach: '<p>Die markierte Fläche ist etwa $125$ ME groß, also etwa viereinhalbmal so viel. Die Summe der Funktionswerte passt nur, wenn jeder Streifen genau eine Zeiteinheit breit ist.</p>'
         zeige: { flaechen: [f020] }
       - typ: auswahl
         frage: 'Stimmt die Aussage „In den ersten $20$ Wochen werden mindestens $100$ ME abgesetzt“?'
