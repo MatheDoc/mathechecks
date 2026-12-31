@@ -1,0 +1,38 @@
+id: waldkante-na4-eisdicke
+kurz: Eisdicke
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Auf einem See wurde nach Beginn des Frosts an fünf Tagen die Dicke der Eisschicht gemessen. Das Diagramm zeigt die Messwerte, die Regressionsgerade $g$ und die quadratische Regressionsfunktion $p$. Dabei ist $x$ die Zeit in Tagen seit Beginn des Frosts.
+
+  ![Messwerte und Regressionsfunktionen](na4-eisdicke.png){width=75%}
+teilaufgaben:
+  - checks: [analysis__regression__04]
+    punkte: 2
+    text: |
+      Die Bestimmtheitsmaße sind $0{,}999$ und $0{,}960$. Ordnen Sie sie den beiden Funktionen zu und begründen Sie Ihre Zuordnung.
+    loesung: |
+      $R^2=0{,}999$ gehört zu $p$ und $R^2=0{,}960$ zu $g$. (1 P)
+
+      Die Messwerte liegen fast genau auf dem Graphen von $p$, von der Geraden $g$ weichen sie sichtbar ab. Je näher $R^2$ an $1$ liegt, desto besser passt die Funktion. (1 P)
+  - checks: [analysis__regression__03]
+    punkte: 2
+    text: |
+      Lesen Sie ab, welche Eisdicke die beiden Funktionen für $x=14$ voraussagen.
+    loesung: |
+      $g(14)\approx22{,}5$, also etwa 22,5 cm (1 P)
+
+      $p(14)\approx14$, also etwa 14 cm (1 P)
+
+      Auch richtig: Werte, die um höchstens 0,5 cm davon abweichen.
+  - checks: [analysis__regression__03, analysis__regression__04]
+    punkte: 3
+    text: |
+      Der Frost hält noch lange an. Beurteilen Sie, ob sich die Funktionen für Vorhersagen nach dem 11. Tag eignen.
+    loesung: |
+      Der Graph von $p$ fällt ab etwa $x=11$. Bei anhaltendem Frost wird das Eis aber nicht wieder dünner, $p$ eignet sich nicht. (1 P)
+
+      Die Messwerte steigen immer langsamer, $g$ wächst dagegen gleichmäßig weiter und liegt zuletzt schon über dem Messwert. (1 P)
+
+      Die Vorhersagen mit $g$ sind also wahrscheinlich zu groß. Dass $p$ gut zu den Messwerten passt, reicht für eine Vorhersage nicht aus. (1 P)

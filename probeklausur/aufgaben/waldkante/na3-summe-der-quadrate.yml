@@ -1,0 +1,42 @@
+id: waldkante-na3-summe-der-quadrate
+kurz: Summe der Quadrate
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Zu Datenpunkten wird die Funktion gesucht, bei der die Summe $S$ der quadrierten Abweichungen am kleinsten ist.
+teilaufgaben:
+  - checks: [analysis__regression__02]
+    punkte: 6
+    text: |
+      Gegeben sind die Punkte $(0\mid2)$, $(1\mid3)$ und $(2\mid7)$. Bestimmen Sie die Regressionsgerade $f(x)=mx+b$, indem Sie $S(m,b)$ aufstellen und ein lineares Gleichungssystem lösen.
+    loesung: |
+      $S(m,b)=(2-b)^2+\big(3-(m+b)\big)^2+\big(7-(2m+b)\big)^2$ (1 P)
+
+      Ableitung nach $m$, dabei ist $b$ fest: $S'_b(m)=-2(3-m-b)-4(7-2m-b)=10m+6b-34$ (1 P)
+
+      Ableitung nach $b$, dabei ist $m$ fest: $S'_m(b)=-2(2-b)-2(3-m-b)-2(7-2m-b)=6m+6b-24$ (1 P)
+
+      $10m+6b=34$ und $6m+6b=24$ (1 P)
+
+      Subtrahieren der Gleichungen ergibt $4m=10$, also $m=2{,}5$. (1 P)
+
+      $15+6b=24$, also $b=1{,}5$ und $f(x)=2{,}5x+1{,}5$ (1 P)
+  - checks: [analysis__regression__02]
+    punkte: 3
+    text: |
+      Gegeben sind die Punkte $(1\mid2)$, $(2\mid5)$ und $(3\mid10)$. Die gesuchte Gerade soll durch den Ursprung verlaufen, also $g(x)=mx$. Bestimmen Sie $m$ so, dass $S(m)$ am kleinsten ist.
+    loesung: |
+      $S(m)=(2-m)^2+(5-2m)^2+(10-3m)^2$ (1 P)
+
+      $S'(m)=-2(2-m)-4(5-2m)-6(10-3m)=28m-84$ (1 P)
+
+      $28m-84=0$, also $m=3$ (1 P)
+  - checks: [analysis__regression__02]
+    punkte: 2
+    text: |
+      Eine Regressionsfunktion hat den Ansatz $h(x)=ax^3+cx$. Geben Sie an, welche Bedingungen für das kleinste $S(a,c)$ gelten, und begründen Sie, dass sie ein lineares Gleichungssystem bilden.
+    loesung: |
+      Die Ableitung nach $a$ (bei festem $c$) und die Ableitung nach $c$ (bei festem $a$) müssen null sein: $S'_c(a)=0$ und $S'_a(c)=0$ (1 P)
+
+      In $S(a,c)$ werden $a$ und $c$ höchstens quadriert, denn die $x$-Werte sind feste Zahlen. Nach dem Ableiten kommen $a$ und $c$ nur noch in der ersten Potenz vor. (1 P)

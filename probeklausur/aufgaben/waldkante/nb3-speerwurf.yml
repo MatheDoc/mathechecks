@@ -1,0 +1,43 @@
+id: waldkante-nb3-speerwurf
+kurz: Speerwurf
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Ein Speerwurf wurde gefilmt. Aus dem Film wurde an vier Stellen die Höhe des Speers bestimmt. Dabei ist $x$ die waagerechte Entfernung vom Abwurf.
+
+  $$
+  \begin{array}{l|cccc}
+  x \text{ in m} & 0 & 10 & 20 & 30 \\ \hline
+  \text{Höhe in m} & 1{,}8 & 10{,}2 & 12{,}8 & 9{,}4
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__regression__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie die quadratische Regressionsfunktion und beurteilen Sie mit dem Bestimmtheitsmaß, wie gut sie zu den Messwerten passt.
+    loesung: |
+      $f(x)=-0{,}0295x^2+1{,}139x+1{,}79$ (1 P)
+
+      $R^2\approx0{,}99997$ (1 P)
+
+      Der Wert liegt fast bei $1$, die Funktion passt sehr gut. (1 P)
+  - checks: [analysis__regression__03, analysis__regression__04]
+    punkte: 3
+    text: |
+      Die quadratische Regressionsfunktion beschreibt die Flugbahn. Berechnen Sie, in welcher Entfernung vom Abwurf der Speer den Boden erreicht.
+    loesung: |
+      $-0{,}0295x^2+1{,}139x+1{,}79=0$ (1 P)
+
+      $x_1\approx-1{,}51$ und $x_2\approx40{,}12$ (1 P)
+
+      Nur $x_2$ passt, denn der Speer fliegt in Richtung größerer $x$-Werte. Er erreicht den Boden nach etwa 40,1 m. (1 P)
+  - checks: [analysis__regression__02]
+    punkte: 2
+    text: |
+      Begründen Sie, dass es im Allgemeinen nicht genügt, vier Datenpunkte in $f(x)=ax^2+bx+c$ einzusetzen, um die Regressionsfunktion zu bestimmen.
+    loesung: |
+      Man erhält vier Gleichungen für nur drei Unbekannte. (1 P)
+
+      Liegen die Punkte nicht alle auf einer Parabel, hat dieses Gleichungssystem keine Lösung. (1 P)

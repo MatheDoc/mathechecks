@@ -1,0 +1,34 @@
+id: waldkante-na6-regentonne
+kurz: Regentonne
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Während eines Regens wird mehrmals gemessen, wie viel Wasser in einer Regentonne ist. Aus den Messwerten ergibt sich die Regressionsgerade $f(x)=6x+10$. Dabei ist $x$ die Zeit in Stunden und $f(x)$ die Wassermenge in Litern.
+teilaufgaben:
+  - checks: [analysis__regression__03]
+    punkte: 2
+    text: |
+      Die Zeit soll in Minuten statt in Stunden angegeben werden. Bestimmen Sie die passende Gleichung.
+    loesung: |
+      In einer Stunde kommen 6 Liter dazu, in einer Minute also $\frac{6}{60}=0{,}1$ Liter. (1 P)
+
+      Die Wassermenge zu Beginn bleibt gleich: $f_1(x)=0{,}1x+10$ mit $x$ in Minuten (1 P)
+  - checks: [analysis__regression__01]
+    punkte: 3
+    text: |
+      Die Skala wurde falsch abgelesen: Alle Wassermengen sind in Wirklichkeit doppelt so groß. Begründen Sie mit den Regressionsformeln, wie sich die Steigung und der $y$-Achsenabschnitt der Regressionsgeraden ändern, wenn die Werte korrigiert werden.
+    loesung: |
+      Alle $y_i$ und auch $\bar y$ verdoppeln sich, also auch alle Abweichungen $y_i-\bar y$. (1 P)
+
+      Damit verdoppelt sich $\sum(x_i-\bar x)(y_i-\bar y)$, während $\sum(x_i-\bar x)^2$ gleich bleibt. Also ist $m=12$. (1 P)
+
+      $b=\bar y-m\cdot\bar x$ verdoppelt sich ebenfalls, also $b=20$. (1 P)
+  - checks: [analysis__regression__04]
+    punkte: 2
+    text: |
+      Das Bestimmtheitsmaß der Regressionsgeraden ist $R^2=0{,}97$. Jemand behauptet: „Das bedeutet, dass jeder Messwert höchstens 3 % von der Geraden abweicht.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Die Aussage ist falsch. $R^2$ sagt etwas über die Anpassung insgesamt, nicht über einen einzelnen Messwert. (1 P)
+
+      $0{,}97$ liegt nahe bei $1$, die Messwerte liegen also insgesamt nahe an der Geraden. Ein einzelner Wert kann trotzdem um mehr als 3 % abweichen. (1 P)

@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2026-12-31: 199 Aufgaben der Fassung `waldkante` zu 15 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2026-12-31: 214 Aufgaben der Fassung `waldkante` zu 16 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -15,11 +15,11 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 | `m` | Mehrstufige Produktionsprozesse | `g` | Marktgleichgewicht, Grundlagen |
 | `d` | Differentialrechnung ganzrationaler Funktionen | `r` | Marktgleichgewicht, Vertiefung |
 | `t` | Matrizenrechnung | `x` | Zufallsgrößen |
-| `s` | Lineare Gleichungssysteme | | |
+| `s` | Lineare Gleichungssysteme | `n` | Regression |
 
 Dateiname: Präfix, Teil, Nummer, Kurzname (`rb3-neoprenanzug.yml` = Vertiefung, Teil B, Aufgabe 3).
 
-Offen, in vorgeschlagener Reihenfolge: Regression (4), lineare Funktionen (10), Zufallsexperimente und Wahrscheinlichkeiten (6). Die Finanzmathematik (17) kommt zuletzt.
+Offen, in vorgeschlagener Reihenfolge: lineare Funktionen (10), Zufallsexperimente und Wahrscheinlichkeiten (6). Die Finanzmathematik (17) kommt zuletzt.
 
 ## Einen Lernbereich ergänzen
 
@@ -115,6 +115,7 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Zufallsgrößen:** Eine Empfehlung oder Deutung bekommt eigene Kennzahlen, sonst hängt sie an der Rechnung davor. Die Unbekannte soll auch einmal in mehreren Werten stecken (Preis und B-Ware). Bei zwei fehlenden Wahrscheinlichkeiten die Lücken variieren, sonst entsteht zweimal dasselbe Gleichungssystem. Kugeln, Würfel, Glücksräder, Lose und zwei Etikett- oder Verpackungsfehler kommen in Originalen oft vor.
 - **Matrizenrechnung:** Kleine Matrizen mit glatten Inversen stehen schnell schon im Training, deshalb auch Transponierte, Inverse und Vielfache vergleichen, ebenso Bildungsvorschriften. Typische Fehler sind im Skript und in den Behauptungen vergeben, besser Aussagen beurteilen lassen. Neben den Zeilenumformungen auch Formel und Determinante mit Punkten nennen. Transponierte Matrizen gehören zu keinem Check, Übergangs- und Verflechtungsmatrizen zu anderen Lernbereichen.
 - **Lineare Gleichungssysteme:** Einzelne Zeilen und linke Seiten mit dem Lernmaterial vergleichen, nicht nur ganze Systeme. „Zusatzangabe, Rangkriterium, keine Lösung“ höchstens einmal, sonst eine Angabe wählen, die aufgeht. „Alle Lösungen“ bei Anzahlen eindeutig machen: entweder in Abhängigkeit von $t$ oder alle ganzzahligen Möglichkeiten. Lagerräumung und Verflechtung gehören zu den mehrstufigen Produktionsprozessen. `PILOT`-Mischungen klein halten (bis etwa 15 Aufgaben zur Auswahl), `bauen.py` bewertet alle Kombinationen.
+- **Regression:** Den Ansatz (quadratisch, exponentiell …) in jeder Teilaufgabe nennen, nicht „die beiden Funktionen“. Auch Mittelwerte, Summen und Steigung mit dem Training vergleichen, nicht nur die Datenreihe. Bei Summe der Quadrate von Hand keine $x$-Werte mit Summe null, sonst zerfällt das Gleichungssystem. Exponentielle Regression: Rechner logarithmieren oder passen direkt an, beide Ergebnisse in der Lösung nennen, wenn sie sich merklich unterscheiden.
 - **Marktgleichgewicht:** nur lineare Funktionen, keine Renten, Teilmärkte oder Parameter (Vertiefung). Markt und einzelnes Unternehmen im Text trennen: Funktionen, Gleichgewicht und Umsatz gelten für alle Hersteller zusammen. Bei einem festgelegten Preis klarstellen, ob er genau gilt oder nur eine Grenze ist. Auch mit Arbeitsblättern, Behauptungen und Fehlerlösungen auf gleiche Zahlen vergleichen, nicht nur mit Originalen und Training.
 - **Marktgleichgewicht, Vertiefung:** Beim Teilmarkt bietet zunächst nur die Firma an, sonst passt die Nachfrage des gesamten Marktes nicht zu ihr. Bei linearen und quadratischen Funktionen mit glatten Zahlen entstehen schnell Vielfache oder dieselbe Gleichung wie in einem Original, deshalb auch die Gleichung für die Gleichgewichtsmenge vergleichen. Beispiele und Warm-Ups gehören zum Abgleich dazu.
 - Schlägt eine Teilaufgabe eine andere Regel oder Zahl vor, muss die nächste sagen, was bei ihr gilt.

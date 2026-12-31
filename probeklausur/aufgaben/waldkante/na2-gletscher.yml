@@ -1,0 +1,34 @@
+id: waldkante-na2-gletscher
+kurz: Gletscher
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Die Länge eines Gletschers wurde von 2010 bis 2025 jedes Jahr gemessen. Aus den Messwerten ergibt sich die Regressionsgerade $L(t)=-0{,}04t+6{,}4$. Dabei ist $t$ die Zeit in Jahren seit 2010 und $L(t)$ die Länge in km.
+teilaufgaben:
+  - checks: [analysis__regression__03]
+    punkte: 2
+    text: |
+      Erläutern Sie die Bedeutung der Zahlen $-0{,}04$ und $6{,}4$ für den Gletscher.
+    loesung: |
+      Nach dem Modell wird der Gletscher jedes Jahr um 0,04 km kürzer, also um 40 m. (1 P)
+
+      Zu Beginn der Messungen, im Jahr 2010, war er nach dem Modell etwa 6,4 km lang. (1 P)
+  - checks: [analysis__regression__03]
+    punkte: 2
+    text: |
+      Berechnen Sie, in welchem Jahr der Gletscher nach dem Modell noch 5,6 km lang ist.
+    loesung: |
+      $-0{,}04t+6{,}4=5{,}6$, also $-0{,}04t=-0{,}8$ (1 P)
+
+      $t=20$, das ist im Jahr 2030. (1 P)
+  - checks: [analysis__regression__03]
+    punkte: 3
+    text: |
+      Beurteilen Sie, ob sich mit der Regressionsgeraden vorhersagen lässt, wann der Gletscher ganz verschwunden ist.
+    loesung: |
+      $L(t)=0$ ergibt $t=160$, also das Jahr 2170. Auch richtig: ohne Rechnung, dass es bei 40 m im Jahr weit über 100 Jahre dauert. (1 P)
+
+      Dieser Zeitpunkt liegt sehr weit außerhalb der Messwerte, die nur von 2010 bis 2025 reichen. (1 P)
+
+      Dass der Gletscher so lange gleichmäßig kürzer wird, ist nicht zu erwarten, zum Beispiel weil sich das Klima weiter ändert. Die Vorhersage ist nicht verlässlich. (1 P)

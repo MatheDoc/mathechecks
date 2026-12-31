@@ -360,6 +360,36 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "regression",
+   "titel": "Regression",
+   "checks": [
+    {
+     "id": "analysis__regression__01",
+     "nr": 1,
+     "kurz": "Regressionsgerade rechnerisch",
+     "kann": "die Gleichung einer linearen Regressionsfunktion mit den Regressionsformeln berechnen."
+    },
+    {
+     "id": "analysis__regression__02",
+     "nr": 2,
+     "kurz": "Regression via LGS",
+     "kann": "Regressionsfunktionen durch Aufstellen und Lösen eines linearen Gleichungssystems bestimmen."
+    },
+    {
+     "id": "analysis__regression__03",
+     "nr": 3,
+     "kurz": "Regression im Sachkontext",
+     "kann": "Regressionsfunktionen im Sachzusammenhang bestimmen und für Prognosen nutzen."
+    },
+    {
+     "id": "analysis__regression__04",
+     "nr": 4,
+     "kurz": "Regression + R² mit GTR",
+     "kann": "eine lineare, quadratische, kubische und exponentielle Regression mit dem GTR durchführen und das Bestimmtheitsmaß bestimmen."
+    }
+   ]
+  },
+  {
    "slug": "differentialrechnung-ganzrationaler-funktionen",
    "titel": "Differentialrechnung ganzrationaler Funktionen",
    "checks": [
@@ -938,6 +968,74 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Der Einkauf möchte wissen, wie viel von jedem Rohstoff in den fertigen Hüfttaschen steckt. Berechnen Sie die Rohstoff-Endprodukt-Matrix $RE$.\n",
      "loesung": "$RE=RZ\\cdot ZE=\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\\\ 1 & 2 \\end{pmatrix}\\cdot\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ (1 P)\n\n$=\\begin{pmatrix} 4 & 5 \\\\ 6 & 3 \\\\ 5 & 4 \\end{pmatrix}$ (2 P)\n\nSind ein oder zwei Einträge falsch, gibt es für die Matrix noch einen Punkt.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-na1-gerade-berechnen",
+   "kurz": "Regressionsgerade",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Gegeben sind vier Datenpunkte.\n\n$$\n\\begin{array}{l|cccc}\nx & 2 & 3 & 6 & 9 \\\\ \\hline\ny & 1 & 5 & 8 & 14\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 5,
+     "text": "Berechnen Sie die Gleichung der Regressionsgeraden.\n",
+     "loesung": "$\\bar x=\\frac{20}{4}=5$ und $\\bar y=\\frac{28}{4}=7$ (1 P)\n\nAbweichungen der $x$-Werte: $-3$, $-2$, $1$, $4$; der $y$-Werte: $-6$, $-2$, $1$, $7$ (1 P)\n\n$\\sum(x_i-\\bar x)(y_i-\\bar y)=18+4+1+28=51$ und $\\sum(x_i-\\bar x)^2=9+4+1+16=30$ (1 P)\n\n$m=\\frac{51}{30}=1{,}7$ (1 P)\n\n$b=7-1{,}7\\cdot5=-1{,}5$, also $f(x)=1{,}7x-1{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 2,
+     "text": "Der Punkt $(5\\mid7)$ kommt als fünfter Datenpunkt hinzu. Begründen Sie, dass sich die Regressionsgerade dadurch nicht ändert.\n",
+     "loesung": "Der neue Punkt ist der Schwerpunkt der vier Punkte, die Mittelwerte bleiben also $\\bar x=5$ und $\\bar y=7$. (1 P)\n\nSeine Abweichungen sind $0$, beide Summen in der Formel für $m$ bleiben gleich. Also ändern sich auch $m$ und $b$ nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 2,
+     "text": "Bei einer anderen Datenreihe ist $\\bar x=6$ und $\\bar y=15$. Die Regressionsgerade schneidet die $y$-Achse bei $3$. Bestimmen Sie ihre Steigung.\n",
+     "loesung": "Die Gerade verläuft durch den Schwerpunkt: $15=m\\cdot6+3$ (1 P)\n\n$m=2$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-na2-gletscher",
+   "kurz": "Gletscher",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Die Länge eines Gletschers wurde von 2010 bis 2025 jedes Jahr gemessen. Aus den Messwerten ergibt sich die Regressionsgerade $L(t)=-0{,}04t+6{,}4$. Dabei ist $t$ die Zeit in Jahren seit 2010 und $L(t)$ die Länge in km.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "text": "Erläutern Sie die Bedeutung der Zahlen $-0{,}04$ und $6{,}4$ für den Gletscher.\n",
+     "loesung": "Nach dem Modell wird der Gletscher jedes Jahr um 0,04 km kürzer, also um 40 m. (1 P)\n\nZu Beginn der Messungen, im Jahr 2010, war er nach dem Modell etwa 6,4 km lang. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, in welchem Jahr der Gletscher nach dem Modell noch 5,6 km lang ist.\n",
+     "loesung": "$-0{,}04t+6{,}4=5{,}6$, also $-0{,}04t=-0{,}8$ (1 P)\n\n$t=20$, das ist im Jahr 2030. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 3,
+     "text": "Beurteilen Sie, ob sich mit der Regressionsgeraden vorhersagen lässt, wann der Gletscher ganz verschwunden ist.\n",
+     "loesung": "$L(t)=0$ ergibt $t=160$, also das Jahr 2170. Auch richtig: ohne Rechnung, dass es bei 40 m im Jahr weit über 100 Jahre dauert. (1 P)\n\nDieser Zeitpunkt liegt sehr weit außerhalb der Messwerte, die nur von 2010 bis 2025 reichen. (1 P)\n\nDass der Gletscher so lange gleichmäßig kürzer wird, ist nicht zu erwarten, zum Beispiel weil sich das Klima weiter ändert. Die Vorhersage ist nicht verlässlich. (1 P)\n"
     }
    ]
   },
@@ -1831,6 +1929,74 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Ein Kunde bestellt 10 ME von $E_1$ und 5 ME von $E_2$. Berechnen Sie, wie viele ME von $R_1$ und von $Z_1$ dafür benötigt werden.\n",
      "loesung": "$R_1$, mit der ersten Zeile von $RE$: $8\\cdot10+11\\cdot5$ (1 P)\n\n$=135$, also 135 ME von $R_1$ (1 P)\n\n$Z_1$, mit der ersten Zeile von $ZE$: $2\\cdot10+1\\cdot5=25$, also 25 ME von $Z_1$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-na5-zwei-geraden",
+   "kurz": "Zwei Geraden vergleichen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben sind vier Datenpunkte und die Geraden $g(x)=-x+10$ und $h(x)=-x+9$.\n\n$$\n\\begin{array}{l|cccc}\nx & 1 & 3 & 5 & 7 \\\\ \\hline\ny & 9 & 6 & 7 & 2\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__02"
+     ],
+     "punkte": 4,
+     "text": "Untersuchen Sie mit der Summe der quadrierten Abweichungen, welche der beiden Geraden besser zu den Datenpunkten passt.\n",
+     "loesung": "Abweichungen von $g$: $0$, $-1$, $2$, $-1$ (1 P)\n\nSumme der Quadrate: $0+1+4+1=6$ (1 P)\n\nAbweichungen von $h$: $1$, $0$, $3$, $0$; Summe der Quadrate: $1+0+9+0=10$ (1 P)\n\n$6<10$, also passt $g$ besser. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 4,
+     "text": "Untersuchen Sie, ob $g$ die Regressionsgerade ist.\n",
+     "loesung": "$\\bar x=4$ und $\\bar y=6$ (1 P)\n\n$\\sum(x_i-\\bar x)(y_i-\\bar y)=(-3)\\cdot3+(-1)\\cdot0+1\\cdot1+3\\cdot(-4)=-20$ (1 P)\n\n$\\sum(x_i-\\bar x)^2=9+1+1+9=20$, also $m=-1$ (1 P)\n\n$b=6-(-1)\\cdot4=10$, also ist $g$ die Regressionsgerade. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 2,
+     "text": "Andere Datenreihen können dieselben Mittelwerte haben wie die vier gegebenen Punkte. Begründen Sie, dass $h$ für keine dieser Datenreihen die Regressionsgerade ist.\n",
+     "loesung": "Jede dieser Regressionsgeraden verläuft durch den Schwerpunkt $(4\\mid6)$. (1 P)\n\n$h(4)=5\\ne6$, also verläuft $h$ nicht durch diesen Punkt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-na6-regentonne",
+   "kurz": "Regentonne",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Während eines Regens wird mehrmals gemessen, wie viel Wasser in einer Regentonne ist. Aus den Messwerten ergibt sich die Regressionsgerade $f(x)=6x+10$. Dabei ist $x$ die Zeit in Stunden und $f(x)$ die Wassermenge in Litern.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "text": "Die Zeit soll in Minuten statt in Stunden angegeben werden. Bestimmen Sie die passende Gleichung.\n",
+     "loesung": "In einer Stunde kommen 6 Liter dazu, in einer Minute also $\\frac{6}{60}=0{,}1$ Liter. (1 P)\n\nDie Wassermenge zu Beginn bleibt gleich: $f_1(x)=0{,}1x+10$ mit $x$ in Minuten (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 3,
+     "text": "Die Skala wurde falsch abgelesen: Alle Wassermengen sind in Wirklichkeit doppelt so groß. Begründen Sie mit den Regressionsformeln, wie sich die Steigung und der $y$-Achsenabschnitt der Regressionsgeraden ändern, wenn die Werte korrigiert werden.\n",
+     "loesung": "Alle $y_i$ und auch $\\bar y$ verdoppeln sich, also auch alle Abweichungen $y_i-\\bar y$. (1 P)\n\nDamit verdoppelt sich $\\sum(x_i-\\bar x)(y_i-\\bar y)$, während $\\sum(x_i-\\bar x)^2$ gleich bleibt. Also ist $m=12$. (1 P)\n\n$b=\\bar y-m\\cdot\\bar x$ verdoppelt sich ebenfalls, also $b=20$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 2,
+     "text": "Das Bestimmtheitsmaß der Regressionsgeraden ist $R^2=0{,}97$. Jemand behauptet: „Das bedeutet, dass jeder Messwert höchstens 3 % von der Geraden abweicht.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Die Aussage ist falsch. $R^2$ sagt etwas über die Anpassung insgesamt, nicht über einen einzelnen Messwert. (1 P)\n\n$0{,}97$ liegt nahe bei $1$, die Messwerte liegen also insgesamt nahe an der Geraden. Ein einzelner Wert kann trotzdem um mehr als 3 % abweichen. (1 P)\n"
     }
    ]
   },
@@ -2878,6 +3044,110 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Im nächsten Jahr gelten neue Kosten: 2 GE/ME für $R_1$ und 1 GE/ME für $R_2$, für die Fertigung 2 GE/ME bei $Z_1$ und 3 GE/ME bei $Z_2$ sowie 5 GE/ME bei $E_1$ und 8 GE/ME bei $E_2$. Benötigt werden je ME der Warnwesten:\n\n$$\\begin{array}{c|cc} & E_1 & E_2 \\\\ \\hline R_1 & 3 & 4 \\\\ R_2 & 4 & 7 \\end{array}\\qquad \\begin{array}{c|cc} & E_1 & E_2 \\\\ \\hline Z_1 & 1 & 2 \\\\ Z_2 & 1 & 1 \\end{array}$$\n\nBerechnen Sie die variablen Stückkosten für das nächste Jahr.\n",
      "loesung": "Rohstoffe: $\\begin{pmatrix} 2 & 1 \\end{pmatrix}\\cdot\\begin{pmatrix} 3 & 4 \\\\ 4 & 7 \\end{pmatrix}=\\begin{pmatrix} 10 & 15 \\end{pmatrix}$ (1 P)\n\nZwischenprodukte: $\\begin{pmatrix} 2 & 3 \\end{pmatrix}\\cdot\\begin{pmatrix} 1 & 2 \\\\ 1 & 1 \\end{pmatrix}=\\begin{pmatrix} 5 & 7 \\end{pmatrix}$ (1 P)\n\n$\\begin{pmatrix} 10 & 15 \\end{pmatrix}+\\begin{pmatrix} 5 & 7 \\end{pmatrix}+\\begin{pmatrix} 5 & 8 \\end{pmatrix}=\\begin{pmatrix} 20 & 30 \\end{pmatrix}$ (1 P)\n\nDie variablen Stückkosten betragen 20 GE/ME für $E_1$ und 30 GE/ME für $E_2$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-na3-summe-der-quadrate",
+   "kurz": "Summe der Quadrate",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Zu Datenpunkten wird die Funktion gesucht, bei der die Summe $S$ der quadrierten Abweichungen am kleinsten ist.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__02"
+     ],
+     "punkte": 6,
+     "text": "Gegeben sind die Punkte $(0\\mid2)$, $(1\\mid3)$ und $(2\\mid7)$. Bestimmen Sie die Regressionsgerade $f(x)=mx+b$, indem Sie $S(m,b)$ aufstellen und ein lineares Gleichungssystem lösen.\n",
+     "loesung": "$S(m,b)=(2-b)^2+\\big(3-(m+b)\\big)^2+\\big(7-(2m+b)\\big)^2$ (1 P)\n\nAbleitung nach $m$, dabei ist $b$ fest: $S'_b(m)=-2(3-m-b)-4(7-2m-b)=10m+6b-34$ (1 P)\n\nAbleitung nach $b$, dabei ist $m$ fest: $S'_m(b)=-2(2-b)-2(3-m-b)-2(7-2m-b)=6m+6b-24$ (1 P)\n\n$10m+6b=34$ und $6m+6b=24$ (1 P)\n\nSubtrahieren der Gleichungen ergibt $4m=10$, also $m=2{,}5$. (1 P)\n\n$15+6b=24$, also $b=1{,}5$ und $f(x)=2{,}5x+1{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__02"
+     ],
+     "punkte": 3,
+     "text": "Gegeben sind die Punkte $(1\\mid2)$, $(2\\mid5)$ und $(3\\mid10)$. Die gesuchte Gerade soll durch den Ursprung verlaufen, also $g(x)=mx$. Bestimmen Sie $m$ so, dass $S(m)$ am kleinsten ist.\n",
+     "loesung": "$S(m)=(2-m)^2+(5-2m)^2+(10-3m)^2$ (1 P)\n\n$S'(m)=-2(2-m)-4(5-2m)-6(10-3m)=28m-84$ (1 P)\n\n$28m-84=0$, also $m=3$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__02"
+     ],
+     "punkte": 2,
+     "text": "Eine Regressionsfunktion hat den Ansatz $h(x)=ax^3+cx$. Geben Sie an, welche Bedingungen für das kleinste $S(a,c)$ gelten, und begründen Sie, dass sie ein lineares Gleichungssystem bilden.\n",
+     "loesung": "Die Ableitung nach $a$ (bei festem $c$) und die Ableitung nach $c$ (bei festem $a$) müssen null sein: $S'_c(a)=0$ und $S'_a(c)=0$ (1 P)\n\nIn $S(a,c)$ werden $a$ und $c$ höchstens quadriert, denn die $x$-Werte sind feste Zahlen. Nach dem Ableiten kommen $a$ und $c$ nur noch in der ersten Potenz vor. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-na4-eisdicke",
+   "kurz": "Eisdicke",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Auf einem See wurde nach Beginn des Frosts an fünf Tagen die Dicke der Eisschicht gemessen. Das Diagramm zeigt die Messwerte, die Regressionsgerade $g$ und die quadratische Regressionsfunktion $p$. Dabei ist $x$ die Zeit in Tagen seit Beginn des Frosts.\n\n![Messwerte und Regressionsfunktionen](na4-eisdicke.png){width=75%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 2,
+     "text": "Die Bestimmtheitsmaße sind $0{,}999$ und $0{,}960$. Ordnen Sie sie den beiden Funktionen zu und begründen Sie Ihre Zuordnung.\n",
+     "loesung": "$R^2=0{,}999$ gehört zu $p$ und $R^2=0{,}960$ zu $g$. (1 P)\n\nDie Messwerte liegen fast genau auf dem Graphen von $p$, von der Geraden $g$ weichen sie sichtbar ab. Je näher $R^2$ an $1$ liegt, desto besser passt die Funktion. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "text": "Lesen Sie ab, welche Eisdicke die beiden Funktionen für $x=14$ voraussagen.\n",
+     "loesung": "$g(14)\\approx22{,}5$, also etwa 22,5 cm (1 P)\n\n$p(14)\\approx14$, also etwa 14 cm (1 P)\n\nAuch richtig: Werte, die um höchstens 0,5 cm davon abweichen.\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03",
+      "analysis__regression__04"
+     ],
+     "punkte": 3,
+     "text": "Der Frost hält noch lange an. Beurteilen Sie, ob sich die Funktionen für Vorhersagen nach dem 11. Tag eignen.\n",
+     "loesung": "Der Graph von $p$ fällt ab etwa $x=11$. Bei anhaltendem Frost wird das Eis aber nicht wieder dünner, $p$ eignet sich nicht. (1 P)\n\nDie Messwerte steigen immer langsamer, $g$ wächst dagegen gleichmäßig weiter und liegt zuletzt schon über dem Messwert. (1 P)\n\nDie Vorhersagen mit $g$ sind also wahrscheinlich zu groß. Dass $p$ gut zu den Messwerten passt, reicht für eine Vorhersage nicht aus. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-na7-welche-funktion",
+   "kurz": "Welche Funktion passt?",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Zu Messwerten soll jeweils eine passende Funktion gefunden werden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 3,
+     "text": "Zur Auswahl stehen eine lineare, eine quadratische und eine exponentielle Regression. Ordnen Sie jeder Messreihe die Regression zu, die am besten passt, und begründen Sie Ihre Zuordnung.\n\n$$\n\\begin{array}{l|cccc}\nx & 0 & 1 & 2 & 3 \\\\ \\hline\n\\text{Messreihe 1} & 3 & 6{,}1 & 11{,}9 & 24{,}2 \\\\\n\\text{Messreihe 2} & 2 & 7{,}1 & 8{,}9 & 7{,}2 \\\\\n\\text{Messreihe 3} & 20 & 16{,}9 & 14{,}1 & 11\n\\end{array}\n$$\n",
+     "loesung": "Messreihe 1: exponentiell, denn die Werte verdoppeln sich jeweils ungefähr. (1 P)\n\nMessreihe 2: quadratisch, denn die Werte steigen erst und fallen dann wieder. (1 P)\n\nMessreihe 3: linear, denn die Werte nehmen jeweils um etwa $3$ ab. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 3,
+     "text": "Eine Messreihe wird durch das Modell $f(x)=5\\cdot2^x$ beschrieben. Berechnen Sie damit eine Prognose für $x=5$ und bestimmen Sie, für welche ganzzahligen $x$ der Funktionswert größer als $1\\,000$ ist.\n",
+     "loesung": "$f(5)=5\\cdot32=160$ (1 P)\n\n$f(7)=5\\cdot128=640$ und $f(8)=5\\cdot256=1\\,280$ (1 P)\n\n$f$ ist monoton steigend, also gilt es für alle ganzen Zahlen $x\\ge8$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__02",
+      "analysis__regression__04"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die quadratische Regressionsfunktion zu den drei Punkten $(0\\mid1)$, $(1\\mid2)$ und $(2\\mid7)$ und geben Sie das Bestimmtheitsmaß an. Begründen Sie Ihre Angabe.\n",
+     "loesung": "Durch drei Punkte mit verschiedenen $x$-Werten geht genau eine Funktion $f(x)=ax^2+bx+c$, dann ist jede Abweichung null. Es genügt also, die Punkte einzusetzen. (1 P)\n\n$c=1$, $a+b+1=2$ und $4a+2b+1=7$ (1 P)\n\n$a=2$ und $b=-1$, also $f(x)=2x^2-x+1$ (1 P)\n\nAlle Punkte liegen auf dem Graphen, also ist $R^2=1$. (1 P)\n"
     }
    ]
   },
@@ -4756,6 +5026,101 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-nb2-bergwacht",
+   "kurz": "Bergwacht",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Eine Bergwacht vergleicht für sechs Wochenenden, wie viele Menschen in ihrem Gebiet unterwegs waren und wie oft sie ausrücken musste.\n\n$$\n\\begin{array}{l|cccccc}\n\\text{Besucher } x \\text{ in Tausend} & 1 & 2 & 4 & 6 & 7 & 10 \\\\ \\hline\n\\text{Einsätze } y & 3 & 5 & 6 & 10 & 9 & 15\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__01"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Regressionsgerade mit den Regressionsformeln. Geben Sie die Mittelwerte und die beiden Summen an.\n",
+     "loesung": "$\\bar x=\\frac{30}{6}=5$ und $\\bar y=\\frac{48}{6}=8$ (1 P)\n\n$\\sum(x_i-\\bar x)(y_i-\\bar y)=20+9+2+2+2+35=70$ (1 P)\n\n$\\sum(x_i-\\bar x)^2=16+9+1+1+4+25=56$ (1 P)\n\n$m=\\frac{70}{56}=1{,}25$ und $b=8-1{,}25\\cdot5=1{,}75$, also $f(x)=1{,}25x+1{,}75$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__01",
+      "analysis__regression__03"
+     ],
+     "punkte": 3,
+     "text": "Erläutern Sie, was die Steigung der Regressionsgeraden für die Bergwacht bedeutet, und berechnen Sie, mit wie vielen Einsätzen sie bei 8 000 Besuchern rechnen kann.\n",
+     "loesung": "Je 1 000 Besucher mehr sind im Durchschnitt 1,25 Einsätze mehr zu erwarten, also etwa 5 Einsätze mehr bei 4 000 zusätzlichen Besuchern. (1 P)\n\n$f(8)=1{,}25\\cdot8+1{,}75=11{,}75$ (1 P)\n\nZu erwarten sind etwa 12 Einsätze. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie das Bestimmtheitsmaß für die lineare Regression und beurteilen Sie, ob sich die Zahl der Einsätze allein mit der Zahl der Besucher vorhersagen lässt.\n",
+     "loesung": "$R^2\\approx0{,}951$ (1 P)\n\nDer Wert liegt nahe bei $1$, eine Gerade beschreibt den Zusammenhang gut. Eine ungefähre Vorhersage ist möglich. (1 P)\n\nGenau lässt sich die Zahl nicht vorhersagen, denn die Punkte liegen nicht alle auf der Geraden. Zum Beispiel gab es bei 7 000 Besuchern weniger Einsätze als bei 6 000. Auch das Wetter kann eine Rolle spielen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb4-krankmeldungen",
+   "kurz": "Krankmeldungen",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Während einer Erkältungswelle hat eine Schule neun Tage lang gezählt, wie viele Jugendliche krankgemeldet waren. Eine quadratische Regression ergab $f(t)=-1{,}5t^2+18t+10$. Dabei ist $t$ der Tag der Zählung, also $t=1$ am ersten Tag und $t=9$ am letzten Tag.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie, an welchen Tagen nach dem Modell mehr als 55 Jugendliche krankgemeldet waren.\n",
+     "loesung": "$-1{,}5t^2+18t+10=55$, also $t^2-12t+30=0$ (1 P)\n\n$t_1\\approx3{,}55$ und $t_2\\approx8{,}45$ (1 P)\n\nDer Graph ist eine nach unten geöffnete Parabel, dazwischen liegen die Werte über 55. Das sind der 4. bis 8. Tag. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie, an welchem Tag nach dem Modell die meisten Jugendlichen krankgemeldet waren und wie viele es waren.\n",
+     "loesung": "$f'(t)=-3t+18=0$ ergibt $t=6$. Die Parabel ist nach unten geöffnet, dort liegt das Maximum. (1 P)\n\n$f(6)=64$, am 6. Tag waren es 64 Jugendliche. (1 P)\n\nAuch richtig: mit dem Scheitelpunkt oder durch Ablesen am Graphen des Rechners.\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 3,
+     "text": "Beurteilen Sie, ob sich die Funktion für den 11. und für den 14. Tag eignet.\n",
+     "loesung": "$f(11)=26{,}5$ und $f(14)=-32$ (1 P)\n\nDer Wert für den 11. Tag ist möglich, liegt aber schon außerhalb der gezählten Tage und ist deshalb unsicher. (1 P)\n\nEine negative Anzahl gibt es nicht, für den 14. Tag ist die Funktion ungeeignet. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb5-federwaage",
+   "kurz": "Federwaage",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "An eine Schraubenfeder werden verschiedene Massen gehängt. Gemessen wird jeweils die Länge der Feder.\n\n$$\n\\begin{array}{l|cccccc}\n\\text{Masse } x \\text{ in g} & 50 & 100 & 150 & 200 & 250 & 300 \\\\ \\hline\n\\text{Länge in cm} & 17{,}1 & 19{,}0 & 21{,}2 & 29{,}2 & 25{,}1 & 26{,}9\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 5,
+     "text": "Führen Sie eine lineare Regression durch und geben Sie das Bestimmtheitsmaß an. Bei einem der Messwerte wurden beim Aufschreiben zwei Ziffern vertauscht. Begründen Sie, welcher es ist, und berichtigen Sie ihn. Beurteilen Sie, wie sich die Berichtigung auf die Regressionsgerade und das Bestimmtheitsmaß auswirkt.\n",
+     "loesung": "$f(x)\\approx0{,}043x+15{,}55$ mit $R^2\\approx0{,}723$ (1 P)\n\nVon Messung zu Messung nimmt die Länge um etwa 2 cm zu. Nur der Wert 29,2 cm bei 200 g passt nicht dazu. (1 P)\n\nRichtig ist 22,9 cm. (1 P)\n\nMit dem richtigen Wert: $f(x)\\approx0{,}039x+15{,}13$ mit $R^2\\approx0{,}999$ (1 P)\n\nDie Gerade ändert sich nur wenig und verläuft etwas flacher. Sie passt nun aber sehr gut, denn $R^2$ liegt fast bei $1$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 2,
+     "text": "Für eine andere Feder gilt $g(x)=0{,}05x+12$ mit der Masse $x$ in g und der Länge $g(x)$ in cm. Geben Sie an, wie lang sie ohne Belastung ist, und berechnen Sie, welche Masse sie auf 21 cm dehnt.\n",
+     "loesung": "$g(0)=12$, ohne Belastung ist sie 12 cm lang. (1 P)\n\n$0{,}05x+12=21$, also $x=180$. Die Masse beträgt 180 g. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb2-parabel-und-geraden",
    "kurz": "Scheitelpunkt und Schnittpunkte",
    "teil": "B",
@@ -5771,6 +6136,147 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Für die Fertigung sind variable Kosten von genau 2 910 GE eingeplant. Bestimmen Sie die Mengen, die zu diesen Kosten hergestellt werden können.\n",
      "loesung": "$K_v(t)=\\begin{pmatrix} 24 & 30 & 20 & 35 \\end{pmatrix}\\cdot\\vec m(t)$ (1 P)\n\n$=3\\,180-27t$ (1 P)\n\n$3\\,180-27t=2\\,910$, also $t=10$. Das liegt im zulässigen Bereich $0\\le t\\le20$. (1 P)\n\n$\\vec m(10)=\\begin{pmatrix} 40 \\\\ 30 \\\\ 35 \\\\ 10 \\end{pmatrix}$, also 40 ME von $E_1$, 30 ME von $E_2$, 35 ME von $E_3$ und 10 ME von $E_4$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb1-knicklicht",
+   "kurz": "Knicklicht",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Ein Knicklicht leuchtet nach dem Knicken von selbst und wird mit der Zeit dunkler. Die Tabelle zeigt die gemessene Helligkeit.\n\n$$\n\\begin{array}{l|cccccc}\n\\text{Zeit } t \\text{ in Stunden} & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline\n\\text{Helligkeit in Lux} & 84 & 71 & 61 & 52 & 44 & 38\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie durch Regression eine quadratische Funktion $q$ und eine exponentielle Funktion $h$, die die Helligkeit beschreiben. Geben Sie jeweils das Bestimmtheitsmaß an.\n",
+     "loesung": "$q(t)\\approx0{,}768t^2-12{,}982t+83{,}75$ (1 P)\n\n$h(t)\\approx83{,}66\\cdot e^{-0{,}159t}$ (1 P)\n\n$R^2\\approx0{,}9997$ bei beiden Funktionen (1 P)\n\nAuch richtig: $h(t)\\approx83{,}66\\cdot0{,}853^t$. Je nach Rechenverfahren des Rechners weicht der Faktor $83{,}66$ etwas ab.\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03",
+      "analysis__regression__04"
+     ],
+     "punkte": 3,
+     "text": "Entscheiden Sie mithilfe von Prognosen für $t=8$ und $t=10$, ob die quadratische oder die exponentielle Regressionsfunktion besser geeignet ist, die Helligkeit auch nach mehr als 5 Stunden zu beschreiben.\n",
+     "loesung": "Quadratische Funktion $q$: $q(8)\\approx29{,}0$ und $q(10)\\approx30{,}7$ (1 P)\n\nExponentielle Funktion $h$: $h(8)\\approx23{,}5$ und $h(10)\\approx17{,}1$ (1 P)\n\nNach $q$ würde das Knicklicht später wieder heller, das passt nicht zur Beschreibung. Geeignet ist $h$, denn die Werte nehmen immer weiter ab und bleiben positiv. (1 P)\n\nAuch richtig: kleine Abweichungen durch Rundung oder ein anderes Rechenverfahren, zum Beispiel $h(8)\\approx23{,}4$ und $h(10)\\approx17{,}0$.\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 3,
+     "text": "Ein anderes Knicklicht hat nach $t$ Stunden die Helligkeit $k(t)=90\\cdot e^{-0{,}2t}$ in Lux. Berechnen Sie, nach welcher Zeit die Helligkeit auf 10 Lux gesunken ist.\n",
+     "loesung": "$90\\cdot e^{-0{,}2t}=10$, also $e^{-0{,}2t}=\\frac19$ (1 P)\n\n$-0{,}2t=\\ln\\left(\\frac19\\right)$ (1 P)\n\n$t\\approx10{,}99$, also nach etwa 11 Stunden (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb3-speerwurf",
+   "kurz": "Speerwurf",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Ein Speerwurf wurde gefilmt. Aus dem Film wurde an vier Stellen die Höhe des Speers bestimmt. Dabei ist $x$ die waagerechte Entfernung vom Abwurf.\n\n$$\n\\begin{array}{l|cccc}\nx \\text{ in m} & 0 & 10 & 20 & 30 \\\\ \\hline\n\\text{Höhe in m} & 1{,}8 & 10{,}2 & 12{,}8 & 9{,}4\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die quadratische Regressionsfunktion und beurteilen Sie mit dem Bestimmtheitsmaß, wie gut sie zu den Messwerten passt.\n",
+     "loesung": "$f(x)=-0{,}0295x^2+1{,}139x+1{,}79$ (1 P)\n\n$R^2\\approx0{,}99997$ (1 P)\n\nDer Wert liegt fast bei $1$, die Funktion passt sehr gut. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03",
+      "analysis__regression__04"
+     ],
+     "punkte": 3,
+     "text": "Die quadratische Regressionsfunktion beschreibt die Flugbahn. Berechnen Sie, in welcher Entfernung vom Abwurf der Speer den Boden erreicht.\n",
+     "loesung": "$-0{,}0295x^2+1{,}139x+1{,}79=0$ (1 P)\n\n$x_1\\approx-1{,}51$ und $x_2\\approx40{,}12$ (1 P)\n\nNur $x_2$ passt, denn der Speer fliegt in Richtung größerer $x$-Werte. Er erreicht den Boden nach etwa 40,1 m. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__02"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass es im Allgemeinen nicht genügt, vier Datenpunkte in $f(x)=ax^2+bx+c$ einzusetzen, um die Regressionsfunktion zu bestimmen.\n",
+     "loesung": "Man erhält vier Gleichungen für nur drei Unbekannte. (1 P)\n\nLiegen die Punkte nicht alle auf einer Parabel, hat dieses Gleichungssystem keine Lösung. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb7-graben",
+   "kurz": "Graben",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Der Querschnitt eines Grabens wird vermessen. Das Koordinatensystem liegt so, dass die $y$-Achse durch die Mitte des Grabens verläuft. Alle Angaben sind in m. Der Querschnitt soll durch eine quadratische Regressionsfunktion der Form $f(x)=ax^2+c$ beschrieben werden.\n\n$$\n\\begin{array}{l|cccc}\nx & -3 & -1 & 1 & 3 \\\\ \\hline\ny & 2{,}4 & 0{,}5 & 0{,}4 & 2{,}3\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__02"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass der Ansatz $f(x)=ax^2+c$ hier sinnvoll ist.\n",
+     "loesung": "Die Werte bei $-3$ und $3$ sowie bei $-1$ und $1$ sind fast gleich, der Querschnitt ist also annähernd symmetrisch zur $y$-Achse. (1 P)\n\nEr ist in der Mitte am tiefsten, das passt zu einer Parabel. Wegen der Symmetrie fällt der Summand $bx$ weg. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__02"
+     ],
+     "punkte": 5,
+     "text": "Bestimmen Sie $a$ und $c$ mit der Summe der quadrierten Abweichungen und einem linearen Gleichungssystem.\n",
+     "loesung": "Funktionswerte: $f(-3)=f(3)=9a+c$ und $f(-1)=f(1)=a+c$ (1 P)\n\n$S(a,c)=\\big(2{,}4-(9a+c)\\big)^2+\\big(0{,}5-(a+c)\\big)^2+\\big(0{,}4-(a+c)\\big)^2+\\big(2{,}3-(9a+c)\\big)^2$ (1 P)\n\nFür das kleinste $S$ müssen beide Ableitungen null sein: $S'_c(a)=0$ und $S'_a(c)=0$ (1 P)\n\nAbleiten, auch mit dem Rechner: $328a+40c=86{,}4$ und $40a+8c=11{,}2$ (1 P)\n\n$a=0{,}2375$ und $c=0{,}2125$, also $f(x)=0{,}2375x^2+0{,}2125$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__02",
+      "analysis__regression__03"
+     ],
+     "punkte": 3,
+     "text": "Im Graben steht Wasser bis zur Höhe $y=2$. Berechnen Sie mit der Regressionsfunktion, wie breit die Wasseroberfläche ist.\n",
+     "loesung": "$0{,}2375x^2+0{,}2125=2$ (1 P)\n\n$x^2\\approx7{,}526$, also $x\\approx\\pm2{,}743$ (1 P)\n\nDie Breite ist $2\\cdot2{,}743\\approx5{,}49$, also etwa 5,49 m. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb8-wanderkarte",
+   "kurz": "Wanderkarte",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH bietet eine neue Wanderkarte an. Die Tabelle zeigt, wie viele Karten in den ersten sechs Wochen verkauft wurden.\n\n$$\n\\begin{array}{l|cccccc}\n\\text{Woche } t & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline\n\\text{Verkaufte Karten} & 13 & 17 & 26 & 39 & 51 & 60\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie durch Regression eine kubische Funktion $f$ und eine exponentielle Funktion $g$, die die Verkaufszahlen beschreiben. Geben Sie jeweils das Bestimmtheitsmaß an und vergleichen Sie.\n",
+     "loesung": "$f(t)\\approx-0{,}509t^3+6{,}008t^2-10{,}769t+18{,}333$ (1 P)\n\n$g(t)\\approx9{,}55\\cdot e^{0{,}324t}$ (1 P)\n\n$R^2\\approx0{,}9999$ bei $f$ und $R^2\\approx0{,}98$ bei $g$ (1 P)\n\nBeide Funktionen passen gut, $f$ passt noch besser. (1 P)\n\nAuch richtig: Rechner, die exponentielle Funktionen mit einem anderen Verfahren anpassen, liefern $g(t)\\approx11{,}20\\cdot e^{0{,}288t}$ mit $R^2\\approx0{,}97$.\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03",
+      "analysis__regression__04"
+     ],
+     "punkte": 3,
+     "text": "In der 7. Woche wurden 64 Karten verkauft. Untersuchen Sie, ob die kubische oder die exponentielle Regressionsfunktion aus den ersten sechs Wochen diesen Wert besser vorhersagt, und erläutern Sie, woran das liegt.\n",
+     "loesung": "Kubische Funktion $f$: $f(7)\\approx62{,}7$; exponentielle Funktion $g$: $g(7)\\approx92{,}4$ (1 P)\n\n$f$ sagt den Wert viel besser voraus, die Abweichung beträgt nur etwa 1 Karte statt etwa 28 Karten. (1 P)\n\nDie Verkaufszahlen nehmen zuletzt langsamer zu. Eine exponentielle Funktion wächst dagegen immer schneller. (1 P)\n\nAuch richtig: $g(7)\\approx84{,}2$ mit einer Abweichung von etwa 20 Karten, wenn der Rechner die exponentielle Funktion mit einem anderen Verfahren anpasst.\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03",
+      "analysis__regression__04"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie mit der kubischen Regressionsfunktion, ab welcher der ersten sechs Wochen mehr als 45 Karten verkauft wurden, und vergleichen Sie mit der Tabelle.\n",
+     "loesung": "$f(t)=45$ ergibt im Bereich der ersten sechs Wochen $t\\approx4{,}49$. (1 P)\n\nNach dem Modell sind es ab der 5. Woche mehr als 45 Karten. Das stimmt mit der Tabelle überein: 39 Karten in Woche 4, 51 in Woche 5. (1 P)\n"
     }
    ]
   },
@@ -7112,6 +7618,41 @@ window.PROBEKLAUSUR = {
      "punkte": 5,
      "text": "Bei einer anderen Nähmaschine hängen die Kosten vom Parameter $b$ ab:\n\n$$K_b(x)=0{,}02x^3-bx^2+24x+180$$\n\nBestimmen Sie alle Werte von $b$, für die der Kostenverlauf ertragsgesetzlich ist.\n",
      "loesung": "Die Fixkosten sind mit 180 GE positiv. $K_b'(x)=0{,}06x^2-2bx+24$ und $K_b^{\\prime\\prime}(x)=0{,}12x-2b$ (1 P)\n\n$0{,}12x-2b=0$ ergibt $x=\\frac{50}{3}b$, die Wendestelle ist nur für $b>0$ positiv. (1 P)\n\n$K_b'\\left(\\frac{50}{3}b\\right)=24-\\frac{50}{3}b^2$ ist der kleinste Wert von $K_b'$. (1 P)\n\n$24-\\frac{50}{3}b^2\\geq0$ bedeutet $b^2\\leq1{,}44$. (1 P)\n\nZusammen mit $b>0$ ergibt sich $0<b\\leq1{,}2$. (1 P)\n\nAuch richtig: Die Nullstellen von $K_b'$ untersuchen; der Term unter der Wurzel darf nicht positiv sein.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-nb6-klapphocker",
+   "kurz": "Klapphocker",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": true,
+   "einleitung": "Die Waldkante GmbH hat für ihren Klapphocker die Gesamtkosten bei verschiedenen Mengen ermittelt.\n\n$$\n\\begin{array}{l|cccccc}\n\\text{Menge } x \\text{ in ME} & 1 & 2 & 4 & 6 & 8 & 10 \\\\ \\hline\n\\text{Kosten in GE} & 58 & 71 & 84 & 92 & 115 & 167\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__regression__04"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie durch Regression eine quadratische und eine kubische Kostenfunktion mit ihrem Bestimmtheitsmaß. Vergleichen Sie, wie gut die beiden Funktionen zu den Daten passen.\n",
+     "loesung": "$K_2(x)\\approx1{,}167x^2-2{,}035x+65{,}38$ (1 P)\n\n$K_3(x)\\approx0{,}355x^3-4{,}731x^2+24{,}753x+37{,}64$ (1 P)\n\n$R^2\\approx0{,}967$ bei $K_2$ und $R^2\\approx0{,}9999$ bei $K_3$ (1 P)\n\nBeide passen gut, die kubische Funktion passt aber deutlich besser, denn ihr Bestimmtheitsmaß liegt fast bei $1$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03",
+      "analysis__regression__04"
+     ],
+     "punkte": 2,
+     "text": "Die Fixkosten betragen 38 GE. Untersuchen Sie, ob die quadratische oder die kubische Regressionsfunktion dazu besser passt.\n",
+     "loesung": "Die Fixkosten sind der Funktionswert an der Stelle $0$: $K_2(0)\\approx65{,}4$ und $K_3(0)\\approx37{,}6$ (1 P)\n\nDie kubische Funktion $K_3$ weicht nur um etwa 0,4 GE ab, die quadratische Funktion $K_2$ um etwa 27,4 GE. Die kubische Funktion passt besser. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__regression__03"
+     ],
+     "punkte": 3,
+     "text": "Für einen Klapptisch gilt die Kostenfunktion $K(x)=0{,}5x^3-6x^2+26x+45$. Die Kosten sollen höchstens 220 GE betragen. Berechnen Sie, wie viele ME höchstens hergestellt werden können.\n",
+     "loesung": "$0{,}5x^3-6x^2+26x+45=220$ (1 P)\n\nDie Gleichung hat genau eine Lösung: $x\\approx10{,}257$ (1 P)\n\n$K'(x)=1{,}5x^2-12x+26$ hat keine Nullstelle und ist immer positiv. Die Kosten steigen also mit der Menge, und es können höchstens etwa 10,25 ME hergestellt werden (abgerundet). (1 P)\n"
     }
    ]
   },

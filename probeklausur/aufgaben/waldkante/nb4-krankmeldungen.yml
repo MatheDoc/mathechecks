@@ -1,0 +1,38 @@
+id: waldkante-nb4-krankmeldungen
+kurz: Krankmeldungen
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Während einer Erkältungswelle hat eine Schule neun Tage lang gezählt, wie viele Jugendliche krankgemeldet waren. Eine quadratische Regression ergab $f(t)=-1{,}5t^2+18t+10$. Dabei ist $t$ der Tag der Zählung, also $t=1$ am ersten Tag und $t=9$ am letzten Tag.
+teilaufgaben:
+  - checks: [analysis__regression__03]
+    punkte: 3
+    text: |
+      Berechnen Sie, an welchen Tagen nach dem Modell mehr als 55 Jugendliche krankgemeldet waren.
+    loesung: |
+      $-1{,}5t^2+18t+10=55$, also $t^2-12t+30=0$ (1 P)
+
+      $t_1\approx3{,}55$ und $t_2\approx8{,}45$ (1 P)
+
+      Der Graph ist eine nach unten geöffnete Parabel, dazwischen liegen die Werte über 55. Das sind der 4. bis 8. Tag. (1 P)
+  - checks: [analysis__regression__03]
+    punkte: 2
+    text: |
+      Bestimmen Sie, an welchem Tag nach dem Modell die meisten Jugendlichen krankgemeldet waren und wie viele es waren.
+    loesung: |
+      $f'(t)=-3t+18=0$ ergibt $t=6$. Die Parabel ist nach unten geöffnet, dort liegt das Maximum. (1 P)
+
+      $f(6)=64$, am 6. Tag waren es 64 Jugendliche. (1 P)
+
+      Auch richtig: mit dem Scheitelpunkt oder durch Ablesen am Graphen des Rechners.
+  - checks: [analysis__regression__03]
+    punkte: 3
+    text: |
+      Beurteilen Sie, ob sich die Funktion für den 11. und für den 14. Tag eignet.
+    loesung: |
+      $f(11)=26{,}5$ und $f(14)=-32$ (1 P)
+
+      Der Wert für den 11. Tag ist möglich, liegt aber schon außerhalb der gezählten Tage und ist deshalb unsicher. (1 P)
+
+      Eine negative Anzahl gibt es nicht, für den 14. Tag ist die Funktion ungeeignet. (1 P)

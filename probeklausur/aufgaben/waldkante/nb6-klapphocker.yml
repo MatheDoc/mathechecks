@@ -1,0 +1,45 @@
+id: waldkante-nb6-klapphocker
+kurz: Klapphocker
+teil: B
+anspruch: 3
+firma: true
+einleitung: |
+  Die Waldkante GmbH hat für ihren Klapphocker die Gesamtkosten bei verschiedenen Mengen ermittelt.
+
+  $$
+  \begin{array}{l|cccccc}
+  \text{Menge } x \text{ in ME} & 1 & 2 & 4 & 6 & 8 & 10 \\ \hline
+  \text{Kosten in GE} & 58 & 71 & 84 & 92 & 115 & 167
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__regression__04]
+    punkte: 4
+    text: |
+      Bestimmen Sie durch Regression eine quadratische und eine kubische Kostenfunktion mit ihrem Bestimmtheitsmaß. Vergleichen Sie, wie gut die beiden Funktionen zu den Daten passen.
+    loesung: |
+      $K_2(x)\approx1{,}167x^2-2{,}035x+65{,}38$ (1 P)
+
+      $K_3(x)\approx0{,}355x^3-4{,}731x^2+24{,}753x+37{,}64$ (1 P)
+
+      $R^2\approx0{,}967$ bei $K_2$ und $R^2\approx0{,}9999$ bei $K_3$ (1 P)
+
+      Beide passen gut, die kubische Funktion passt aber deutlich besser, denn ihr Bestimmtheitsmaß liegt fast bei $1$. (1 P)
+  - checks: [analysis__regression__03, analysis__regression__04]
+    punkte: 2
+    text: |
+      Die Fixkosten betragen 38 GE. Untersuchen Sie, ob die quadratische oder die kubische Regressionsfunktion dazu besser passt.
+    loesung: |
+      Die Fixkosten sind der Funktionswert an der Stelle $0$: $K_2(0)\approx65{,}4$ und $K_3(0)\approx37{,}6$ (1 P)
+
+      Die kubische Funktion $K_3$ weicht nur um etwa 0,4 GE ab, die quadratische Funktion $K_2$ um etwa 27,4 GE. Die kubische Funktion passt besser. (1 P)
+  - checks: [analysis__regression__03]
+    punkte: 3
+    text: |
+      Für einen Klapptisch gilt die Kostenfunktion $K(x)=0{,}5x^3-6x^2+26x+45$. Die Kosten sollen höchstens 220 GE betragen. Berechnen Sie, wie viele ME höchstens hergestellt werden können.
+    loesung: |
+      $0{,}5x^3-6x^2+26x+45=220$ (1 P)
+
+      Die Gleichung hat genau eine Lösung: $x\approx10{,}257$ (1 P)
+
+      $K'(x)=1{,}5x^2-12x+26$ hat keine Nullstelle und ist immer positiv. Die Kosten steigen also mit der Menge, und es können höchstens etwa 10,25 ME hergestellt werden (abgerundet). (1 P)

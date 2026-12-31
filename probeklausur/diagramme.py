@@ -156,3 +156,10 @@ from diagramme import histogramm  # noqa: E402
 for name, werte in {"y": (0.1, 0.2, 0.4, 0.2, 0.1), "z": (0.3, 0.15, 0.1, 0.15, 0.3)}.items():
     histogramm(OUT / f"xa2-verteilung-{name}.png", range(1, 6), werte, yachse=f"$P({name.upper()}=k)$",
                ymax=0.5, yhaupt=0.1, yneben=0.05, groesse=(7, 3.8))
+
+# Regression
+funktionsgraph(OUT / "na4-eisdicke.png",
+               [Kurve(lambda x: 1.354 * x + 3.641, "$g$", bei_x=15), Kurve(lambda x: -0.1163 * x**2 + 2.5135 * x + 1.749, "$p$", stil="-", bei_x=15)],
+               xlim=(0, 17), ylim=(0, 26), xhaupt=2, xneben=1, yhaupt=5, yneben=1, groesse=(9, 6.5),
+               punkte=[Punkt(x, y) for x, y in ((1, 4), (2, 6.5), (4, 10), (6, 12.5), (9, 15))],
+               xachse="Zeit $x$ in Tagen", yachse="Eisdicke in cm")

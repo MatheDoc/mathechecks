@@ -1,0 +1,49 @@
+id: waldkante-na7-welche-funktion
+kurz: Welche Funktion passt?
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Zu Messwerten soll jeweils eine passende Funktion gefunden werden.
+teilaufgaben:
+  - checks: [analysis__regression__04]
+    punkte: 3
+    text: |
+      Zur Auswahl stehen eine lineare, eine quadratische und eine exponentielle Regression. Ordnen Sie jeder Messreihe die Regression zu, die am besten passt, und begründen Sie Ihre Zuordnung.
+
+      $$
+      \begin{array}{l|cccc}
+      x & 0 & 1 & 2 & 3 \\ \hline
+      \text{Messreihe 1} & 3 & 6{,}1 & 11{,}9 & 24{,}2 \\
+      \text{Messreihe 2} & 2 & 7{,}1 & 8{,}9 & 7{,}2 \\
+      \text{Messreihe 3} & 20 & 16{,}9 & 14{,}1 & 11
+      \end{array}
+      $$
+    loesung: |
+      Messreihe 1: exponentiell, denn die Werte verdoppeln sich jeweils ungefähr. (1 P)
+
+      Messreihe 2: quadratisch, denn die Werte steigen erst und fallen dann wieder. (1 P)
+
+      Messreihe 3: linear, denn die Werte nehmen jeweils um etwa $3$ ab. (1 P)
+  - checks: [analysis__regression__03]
+    punkte: 3
+    text: |
+      Eine Messreihe wird durch das Modell $f(x)=5\cdot2^x$ beschrieben. Berechnen Sie damit eine Prognose für $x=5$ und bestimmen Sie, für welche ganzzahligen $x$ der Funktionswert größer als $1\,000$ ist.
+    loesung: |
+      $f(5)=5\cdot32=160$ (1 P)
+
+      $f(7)=5\cdot128=640$ und $f(8)=5\cdot256=1\,280$ (1 P)
+
+      $f$ ist monoton steigend, also gilt es für alle ganzen Zahlen $x\ge8$. (1 P)
+  - checks: [analysis__regression__02, analysis__regression__04]
+    punkte: 4
+    text: |
+      Bestimmen Sie die quadratische Regressionsfunktion zu den drei Punkten $(0\mid1)$, $(1\mid2)$ und $(2\mid7)$ und geben Sie das Bestimmtheitsmaß an. Begründen Sie Ihre Angabe.
+    loesung: |
+      Durch drei Punkte mit verschiedenen $x$-Werten geht genau eine Funktion $f(x)=ax^2+bx+c$, dann ist jede Abweichung null. Es genügt also, die Punkte einzusetzen. (1 P)
+
+      $c=1$, $a+b+1=2$ und $4a+2b+1=7$ (1 P)
+
+      $a=2$ und $b=-1$, also $f(x)=2x^2-x+1$ (1 P)
+
+      Alle Punkte liegen auf dem Graphen, also ist $R^2=1$. (1 P)

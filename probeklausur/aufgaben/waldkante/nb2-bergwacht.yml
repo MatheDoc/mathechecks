@@ -1,0 +1,47 @@
+id: waldkante-nb2-bergwacht
+kurz: Bergwacht
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Eine Bergwacht vergleicht für sechs Wochenenden, wie viele Menschen in ihrem Gebiet unterwegs waren und wie oft sie ausrücken musste.
+
+  $$
+  \begin{array}{l|cccccc}
+  \text{Besucher } x \text{ in Tausend} & 1 & 2 & 4 & 6 & 7 & 10 \\ \hline
+  \text{Einsätze } y & 3 & 5 & 6 & 10 & 9 & 15
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__regression__01]
+    punkte: 4
+    text: |
+      Berechnen Sie die Regressionsgerade mit den Regressionsformeln. Geben Sie die Mittelwerte und die beiden Summen an.
+    loesung: |
+      $\bar x=\frac{30}{6}=5$ und $\bar y=\frac{48}{6}=8$ (1 P)
+
+      $\sum(x_i-\bar x)(y_i-\bar y)=20+9+2+2+2+35=70$ (1 P)
+
+      $\sum(x_i-\bar x)^2=16+9+1+1+4+25=56$ (1 P)
+
+      $m=\frac{70}{56}=1{,}25$ und $b=8-1{,}25\cdot5=1{,}75$, also $f(x)=1{,}25x+1{,}75$ (1 P)
+  - checks: [analysis__regression__01, analysis__regression__03]
+    punkte: 3
+    text: |
+      Erläutern Sie, was die Steigung der Regressionsgeraden für die Bergwacht bedeutet, und berechnen Sie, mit wie vielen Einsätzen sie bei 8 000 Besuchern rechnen kann.
+    loesung: |
+      Je 1 000 Besucher mehr sind im Durchschnitt 1,25 Einsätze mehr zu erwarten, also etwa 5 Einsätze mehr bei 4 000 zusätzlichen Besuchern. (1 P)
+
+      $f(8)=1{,}25\cdot8+1{,}75=11{,}75$ (1 P)
+
+      Zu erwarten sind etwa 12 Einsätze. (1 P)
+  - checks: [analysis__regression__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie das Bestimmtheitsmaß für die lineare Regression und beurteilen Sie, ob sich die Zahl der Einsätze allein mit der Zahl der Besucher vorhersagen lässt.
+    loesung: |
+      $R^2\approx0{,}951$ (1 P)
+
+      Der Wert liegt nahe bei $1$, eine Gerade beschreibt den Zusammenhang gut. Eine ungefähre Vorhersage ist möglich. (1 P)
+
+      Genau lässt sich die Zahl nicht vorhersagen, denn die Punkte liegen nicht alle auf der Geraden. Zum Beispiel gab es bei 7 000 Besuchern weniger Einsätze als bei 6 000. Auch das Wetter kann eine Rolle spielen. (1 P)

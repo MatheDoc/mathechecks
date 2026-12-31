@@ -1,0 +1,49 @@
+id: waldkante-nb1-knicklicht
+kurz: Knicklicht
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Ein Knicklicht leuchtet nach dem Knicken von selbst und wird mit der Zeit dunkler. Die Tabelle zeigt die gemessene Helligkeit.
+
+  $$
+  \begin{array}{l|cccccc}
+  \text{Zeit } t \text{ in Stunden} & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+  \text{Helligkeit in Lux} & 84 & 71 & 61 & 52 & 44 & 38
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__regression__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie durch Regression eine quadratische Funktion $q$ und eine exponentielle Funktion $h$, die die Helligkeit beschreiben. Geben Sie jeweils das Bestimmtheitsmaß an.
+    loesung: |
+      $q(t)\approx0{,}768t^2-12{,}982t+83{,}75$ (1 P)
+
+      $h(t)\approx83{,}66\cdot e^{-0{,}159t}$ (1 P)
+
+      $R^2\approx0{,}9997$ bei beiden Funktionen (1 P)
+
+      Auch richtig: $h(t)\approx83{,}66\cdot0{,}853^t$. Je nach Rechenverfahren des Rechners weicht der Faktor $83{,}66$ etwas ab.
+  - checks: [analysis__regression__03, analysis__regression__04]
+    punkte: 3
+    text: |
+      Entscheiden Sie mithilfe von Prognosen für $t=8$ und $t=10$, ob die quadratische oder die exponentielle Regressionsfunktion besser geeignet ist, die Helligkeit auch nach mehr als 5 Stunden zu beschreiben.
+    loesung: |
+      Quadratische Funktion $q$: $q(8)\approx29{,}0$ und $q(10)\approx30{,}7$ (1 P)
+
+      Exponentielle Funktion $h$: $h(8)\approx23{,}5$ und $h(10)\approx17{,}1$ (1 P)
+
+      Nach $q$ würde das Knicklicht später wieder heller, das passt nicht zur Beschreibung. Geeignet ist $h$, denn die Werte nehmen immer weiter ab und bleiben positiv. (1 P)
+
+      Auch richtig: kleine Abweichungen durch Rundung oder ein anderes Rechenverfahren, zum Beispiel $h(8)\approx23{,}4$ und $h(10)\approx17{,}0$.
+  - checks: [analysis__regression__03]
+    punkte: 3
+    text: |
+      Ein anderes Knicklicht hat nach $t$ Stunden die Helligkeit $k(t)=90\cdot e^{-0{,}2t}$ in Lux. Berechnen Sie, nach welcher Zeit die Helligkeit auf 10 Lux gesunken ist.
+    loesung: |
+      $90\cdot e^{-0{,}2t}=10$, also $e^{-0{,}2t}=\frac19$ (1 P)
+
+      $-0{,}2t=\ln\left(\frac19\right)$ (1 P)
+
+      $t\approx10{,}99$, also nach etwa 11 Stunden (1 P)
