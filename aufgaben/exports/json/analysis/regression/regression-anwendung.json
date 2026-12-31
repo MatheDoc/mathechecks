@@ -13,28 +13,28 @@
     ]
   },
   {
-    "einleitung": "Ein Fahrradhändler erfasst die jährlichen E-Bike-Verkäufe ($ t $: Jahre seit 2020, Verkäufe in Stück):<table class=\"TabelleEinleitung\">\n    <tr><td>Jahr $ t $</td><td>$ 0 $</td><td>$ 1 $</td></tr>\n    <tr><td>Verkäufe</td><td>$ 550 $</td><td>$ 640 $</td></tr>\n</table>Die Daten sollen durch eine lineare Regressionsfunktion mit dem Ansatz $ V(t) = m \\cdot t + b $ modelliert werden.",
+    "einleitung": "Ein Fahrradhändler erfasst die jährlichen E-Bike-Verkäufe ($ t $: Jahre seit 2020, Verkäufe in Stück):<table class=\"TabelleEinleitung\">\n    <tr><td>Jahr $ t $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td></tr>\n    <tr><td>Verkäufe</td><td>$ 455 $</td><td>$ 500 $</td><td>$ 575 $</td></tr>\n</table>Die Daten sollen durch eine lineare Regressionsfunktion mit dem Ansatz $ V(t) = m \\cdot t + b $ modelliert werden.",
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
-      "Prognostiziere mit dem Modell die Verkaufszahl im Jahr $ t = 6 $.",
-      "In welchem Jahr $ t $ werden nach dem Modell erstmals 1 360 E-Bikes verkauft?"
+      "Prognostiziere mit dem Modell die Verkaufszahl im Jahr $ t = 7 $.",
+      "In welchem Jahr $ t $ werden nach dem Modell erstmals 930 E-Bikes verkauft?"
     ],
     "antworten": [
-      "$ V(t) = ${1:NUMERICAL:=90,00:0,01}$ \\,t + ${1:NUMERICAL:=550,00:0,01}",
-      "{1:NUMERICAL:=1090,00:0,01}",
-      "{1:NUMERICAL:=9,00:0,01}"
+      "$ V(t) = ${1:NUMERICAL:=60,00:0,01}$ \\,t + ${1:NUMERICAL:=450,00:0,01}",
+      "{1:NUMERICAL:=870,00:0,01}",
+      "{1:NUMERICAL:=8,00:0,01}"
     ]
   },
   {
-    "einleitung": "Ein Fitnessstudio dokumentiert seine Mitgliederzahlen ($ t $: Monate seit der Neueröffnung):<table class=\"TabelleEinleitung\">\n    <tr><td>Monat $ t $</td><td>$ 0 $</td><td>$ 1 $</td></tr>\n    <tr><td>Mitglieder</td><td>$ 280 $</td><td>$ 305 $</td></tr>\n</table>Die Daten sollen durch eine lineare Regressionsfunktion mit dem Ansatz $ M(t) = m \\cdot t + b $ modelliert werden.",
+    "einleitung": "Ein Fitnessstudio dokumentiert seine Mitgliederzahlen ($ t $: Monate seit der Neueröffnung):<table class=\"TabelleEinleitung\">\n    <tr><td>Monat $ t $</td><td>$ 0 $</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td></tr>\n    <tr><td>Mitglieder</td><td>$ 260 $</td><td>$ 282 $</td><td>$ 296 $</td><td>$ 322 $</td></tr>\n</table>Die Daten sollen durch eine lineare Regressionsfunktion mit dem Ansatz $ M(t) = m \\cdot t + b $ modelliert werden.",
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
-      "Prognostiziere mit dem Modell die Mitgliederzahl im Monat 9.",
-      "In welchem Monat erreicht das Studio nach dem Modell erstmals 580 Mitglieder?"
+      "Prognostiziere mit dem Modell die Mitgliederzahl im Monat 10.",
+      "In welchem Monat erreicht das Studio nach dem Modell erstmals 500 Mitglieder?"
     ],
     "antworten": [
-      "$ M(t) = ${1:NUMERICAL:=25,00:0,01}$ \\,t + ${1:NUMERICAL:=280,00:0,01}",
-      "{1:NUMERICAL:=505,00:0,01}",
+      "$ M(t) = ${1:NUMERICAL:=20,00:0,01}$ \\,t + ${1:NUMERICAL:=260,00:0,01}",
+      "{1:NUMERICAL:=460,00:0,01}",
       "{1:NUMERICAL:=12,00:0,01}"
     ]
   },

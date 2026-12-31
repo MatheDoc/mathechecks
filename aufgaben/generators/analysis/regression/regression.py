@@ -116,7 +116,7 @@ class LinearRegressionGenerator(TaskGenerator):
                     Task(
                         einleitung=f"Gegeben sind die folgenden Wertepaare:{make_table(x_values, y_values)}",
                         fragen=[
-                            f"Bestimme die {art}e Regressionsfunktion.",
+                            f"Bestimme mit einem GTR die {art}e Regressionsfunktion.",
                             "Bestimme das Bestimmtheitsmaß $ R^2 $ (auf drei Nachkommastellen gerundet).",
                             "Beurteile die Anpassung. Ab $ R^2 = 0{,}9 $ gilt sie als gut, "
                             "ab $ R^2 = 0{,}7 $ als akzeptabel, darunter als schwach.",

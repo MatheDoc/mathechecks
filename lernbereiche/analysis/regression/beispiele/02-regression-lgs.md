@@ -31,13 +31,13 @@ Gleichwertig dazu ist die Schreibweise
 
 $$\frac{\partial S(a,b,c)}{\partial a}=0, \qquad \frac{\partial S(a,b,c)}{\partial b}=0, \qquad \frac{\partial S(a,b,c)}{\partial c}=0$$
 
-Hierbei handelt es sich um ein lineares Gleichungssystem mit 3 Gleichungen und 3 Unbekannten.
+Das ergibt, jeweils durch 2 geteilt, ein lineares Gleichungssystem mit 3 Gleichungen und 3 Unbekannten:
 
-<!--$$\begin{aligned}
+$$\begin{aligned}
 98a+36b+14c &= 122 \\
 36a+14b+6c &= 50 \\
 14a+6b+4c &= 60
-\end{aligned}$$-->
+\end{aligned}$$
 
 **Schritt 3: LGS lösen**
 

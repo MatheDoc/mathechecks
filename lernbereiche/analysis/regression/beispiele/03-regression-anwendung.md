@@ -30,13 +30,15 @@ Für das Minimum wird $S$ nacheinander als Funktion jeweils eines Koeffizienten 
 
 $$S'_{b,c}(a)=0, \qquad S'_{a,c}(b)=0, \qquad S'_{a,b}(c)=0$$
 
-<!--$$\begin{aligned}
+Das ergibt, jeweils durch 2 geteilt, ein lineares Gleichungssystem (LGS):
+
+$$\begin{aligned}
 1568a+288b+56c &= 1528 \\
 288a+56b+12c &= 332 \\
 56a+12b+4c &= 84
-\end{aligned}$$-->
+\end{aligned}$$
 
-Diese drei Bedingungen bilden ein lineares Gleichungssystem (LGS), das der Taschenrechner löst. Die Lösung lautet $a=-2$, $b=16$ und $c=1$, also
+Der Taschenrechner liefert die Lösung $a=-2$, $b=16$ und $c=1$, also
 
 $$K(t)=-2t^2+16t+1.$$
 

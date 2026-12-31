@@ -1,7 +1,7 @@
 """Regression im Sachzusammenhang.
 
 20 Szenarien mit Datentabelle; der Regressionstyp (linear, quadratisch,
-kubisch) wird vorgegeben. Punktanzahl variiert: linear 2-4, quadratisch 3-4,
+kubisch) wird vorgegeben. Punktanzahl variiert: linear 3-4, quadratisch 3-4,
 kubisch genau 4 Punkte (Tabellenlänge dynamisch). Bei Minimalanzahl ist der
 Fit eine exakte Interpolation (gewollt, kein Hinweis im Text). Annahmefilter:
 R² >= 0,95 und Formtreue (siehe shared.model_plausible). Fragen:
@@ -27,7 +27,9 @@ from aufgaben.generators.analysis.regression.shared import (
 
 _DEGREE = {"linear": 1, "quadratisch": 2, "kubisch": 3}
 
-# Punktanzahl je Modellgrad (maximal 4 Datenpunkte).
+# Punktanzahl je Modellgrad (maximal 4 Datenpunkte). Zieht eine lineare Aufgabe
+# nur zwei Punkte, wird sie mit eigenem Zufall und mindestens drei Punkten neu
+# gebaut; so bleiben die übrigen Aufgaben unverändert.
 _N_CHOICES = {1: [2, 3, 4], 2: [3, 4], 3: [4]}
 
 _ANSATZ_TEMPLATE = {
@@ -549,15 +551,22 @@ class RegressionAnwendungGenerator(TaskGenerator):
 
         for index in range(count):
             szenario = _SZENARIEN[index % len(_SZENARIEN)]
-            tasks.append(self._build_task(rng, szenario))
+            n_choices = _N_CHOICES[_DEGREE[szenario["modell"]]]
+            task, n_points = self._build_task(rng, szenario, n_choices)
+            if n_points < 3:
+                ersatz_rng = random.Random(1000 + index)
+                task, _ = self._build_task(ersatz_rng, szenario, [3, 4])
+            tasks.append(task)
 
         return tasks
 
-    def _build_task(self, rng: random.Random, sz: dict) -> Task:
+    def _build_task(
+        self, rng: random.Random, sz: dict, n_choices: list[int]
+    ) -> tuple[Task, int]:
         degree = _DEGREE[sz["modell"]]
 
         while True:
-            n_points = rng.choice(_N_CHOICES[degree])
+            n_points = rng.choice(n_choices)
             x_values = [float(x) for x in sz["x_values"][:n_points]]
             coeffs = [float(rng.choice(choices)) for choices in sz["coeffs"]]
             deviations = fd_deviations(rng, len(x_values), degree, sz["dev_scales"])
@@ -638,4 +647,4 @@ class RegressionAnwendungGenerator(TaskGenerator):
             fragen.append(sz["prognose2_frage"].format(x=fmt_number(zweite_x)))
             antworten.append(numerical_analysis_calc(zweite_y))
 
-        return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
+        return Task(einleitung=einleitung, fragen=fragen, antworten=antworten), n_points
