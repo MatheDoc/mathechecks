@@ -1,0 +1,36 @@
+id: waldkante-ya5-gerade-durch-zwei-punkte
+kurz: Gerade durch zwei Punkte
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Der Graph der linearen Funktion $f$ verläuft durch die Punkte $A(-4\mid10)$ und $B(8\mid-5)$.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Funktionsgleichung von $f$.
+    loesung: |
+      $m=\frac{-5-10}{8-(-4)}=\frac{-15}{12}=-1{,}25$ (1 P)
+
+      $10=-1{,}25\cdot(-4)+b$, also $10=5+b$ und $b=5$ (1 P)
+
+      $f(x)=-1{,}25x+5$ (1 P)
+  - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__06]
+    punkte: 2
+    text: |
+      Untersuchen Sie, ob der Punkt $C(2\mid3)$ auf dem Graphen, oberhalb oder unterhalb liegt.
+    loesung: |
+      $f(2)=-1{,}25\cdot2+5=2{,}5$ (1 P)
+
+      $3>2{,}5$, also liegt $C$ oberhalb des Graphen. (1 P)
+  - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__07]
+    punkte: 3
+    text: |
+      Der Graph von $f$ schließt mit den beiden Koordinatenachsen ein Dreieck ein. Berechnen Sie den Flächeninhalt.
+    loesung: |
+      Schnittpunkt mit der $y$-Achse: $(0\mid5)$ (1 P)
+
+      $-1{,}25x+5=0$ ergibt $x=4$. (1 P)
+
+      $A=\frac12\cdot4\cdot5=10$ (1 P)

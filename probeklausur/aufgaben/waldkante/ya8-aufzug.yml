@@ -1,0 +1,34 @@
+id: waldkante-ya8-aufzug
+kurz: Aufzug
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Ein Aufzug fährt gleichmäßig abwärts, ohne anzuhalten. 4 Sekunden nach Beginn der Messung ist er 38 m über dem Erdgeschoss, nach 9 Sekunden 28 m.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Gleichung einer linearen Funktion $h$, die die Höhe über dem Erdgeschoss in m nach $t$ Sekunden beschreibt.
+    loesung: |
+      $m=\frac{28-38}{9-4}=-2$ (1 P)
+
+      $38=-2\cdot4+b$, also $b=46$ (1 P)
+
+      $h(t)=-2t+46$ (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 2
+    text: |
+      Geben Sie an, wie schnell der Aufzug fährt und wie hoch er zu Beginn der Messung war.
+    loesung: |
+      Er fährt mit 2 m pro Sekunde (1 P)
+
+      und war zu Beginn 46 m hoch. (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 2
+    text: |
+      Der Aufzug hält im zweiten Untergeschoss, 6 m unter dem Erdgeschoss. Berechnen Sie, für welche Zeiten $t$ seit Beginn der Messung die Funktion $h$ die Fahrt beschreibt.
+    loesung: |
+      $-2t+46=-6$ ergibt $t=26$. (1 P)
+
+      Die Funktion beschreibt die Fahrt für $0\le t\le26$. (1 P)

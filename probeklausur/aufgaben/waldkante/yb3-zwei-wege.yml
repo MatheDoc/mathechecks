@@ -1,0 +1,36 @@
+id: waldkante-yb3-zwei-wege
+kurz: Zwei Wege
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Auf einer Karte verlaufen zwei Wege geradlinig. Weg 1 führt durch die Punkte $A(1\mid2)$ und $B(9\mid6)$, Weg 2 durch $C(2\mid8)$ und $D(10\mid1)$. Die $y$-Achse zeigt nach Norden.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__05]
+    punkte: 4
+    text: |
+      Bestimmen Sie für beide Wege die Gleichung der zugehörigen Geraden.
+    loesung: |
+      Weg 1: $m=\frac{6-2}{9-1}=0{,}5$ (1 P)
+
+      $2=0{,}5\cdot1+b$, also $b=1{,}5$ und $w_1(x)=0{,}5x+1{,}5$ (1 P)
+
+      Weg 2: $m=\frac{1-8}{10-2}=-0{,}875$ (1 P)
+
+      $8=-0{,}875\cdot2+b$, also $b=9{,}75$ und $w_2(x)=-0{,}875x+9{,}75$ (1 P)
+  - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__08]
+    punkte: 2
+    text: |
+      Berechnen Sie, an welchem Punkt sich die Wege kreuzen.
+    loesung: |
+      $0{,}5x+1{,}5=-0{,}875x+9{,}75$ (1 P)
+
+      $x=6$ und $w_1(6)=4{,}5$, also $S(6\mid4{,}5)$ (1 P)
+  - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__06]
+    punkte: 2
+    text: |
+      Eine Hütte liegt im Punkt $H(7\mid4{,}5)$. Untersuchen Sie für jeden der beiden Wege, ob die Hütte nördlich oder südlich davon liegt.
+    loesung: |
+      $w_1(7)=5>4{,}5$, die Hütte liegt südlich von Weg 1. (1 P)
+
+      $w_2(7)=3{,}625<4{,}5$, sie liegt nördlich von Weg 2. (1 P)

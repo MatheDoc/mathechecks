@@ -1,0 +1,44 @@
+id: waldkante-ya6-nullstelle-und-vorzeichen
+kurz: Nullstelle und Vorzeichen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben sind die linearen Funktionen $f(x)=-2{,}5x-10$ und $g(x)=2x+14$.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 2
+    text: |
+      Berechnen Sie die Schnittpunkte des Graphen von $f$ mit den Koordinatenachsen.
+    loesung: |
+      $-2{,}5x-10=0$ ergibt $x=-4$, also $N(-4\mid0)$. (1 P)
+
+      $f(0)=-10$, also $S_y(0\mid-10)$ (1 P)
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 3
+    text: |
+      Bestimmen Sie alle $x$, für die beide Graphen oberhalb der $x$-Achse verlaufen.
+    loesung: |
+      $f$ hat die Nullstelle $-4$ und fällt, also ist $f(x)>0$ für $x<-4$. (1 P)
+
+      $g$ hat die Nullstelle $-7$ und steigt, also ist $g(x)>0$ für $x>-7$. (1 P)
+
+      Beides gilt für $-7<x<-4$. (1 P)
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 2
+    text: |
+      Gegeben ist außerdem $h(x)=3x+c$ mit einer Zahl $c$. Untersuchen Sie, für welche $c$ die Nullstelle von $h$ positiv ist.
+    loesung: |
+      $3x+c=0$ ergibt $x=-\frac c3$. (1 P)
+
+      Die Nullstelle ist positiv, wenn $c<0$ ist. (1 P)
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 2
+    text: |
+      Jemand behauptet: „Jede lineare Funktion hat genau eine Nullstelle.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Die Aussage ist falsch. (1 P)
+
+      Gegenbeispiel: Der Graph von $y=3$ verläuft parallel zur $x$-Achse, die Funktion hat keine Nullstelle. (1 P)
+
+      Ergänzung: Für jede Steigung $m\ne0$ stimmt die Aussage.

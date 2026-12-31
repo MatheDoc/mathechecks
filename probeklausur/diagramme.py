@@ -163,3 +163,13 @@ funktionsgraph(OUT / "na4-eisdicke.png",
                xlim=(0, 17), ylim=(0, 26), xhaupt=2, xneben=1, yhaupt=5, yneben=1, groesse=(9, 6.5),
                punkte=[Punkt(x, y) for x, y in ((1, 4), (2, 6.5), (4, 10), (6, 12.5), (9, 15))],
                xachse="Zeit $x$ in Tagen", yachse="Eisdicke in cm")
+
+# Lineare Funktionen
+funktionsgraph(OUT / "ya2-geraden-zuordnen.png",
+               [Kurve(lambda x: -2.5 * x + 2, "$A$"), Kurve(lambda x: 1.5 * x - 3, "$B$"), Kurve(lambda x: -0.25 * x + 2, "$C$")],
+               xlim=(-7, 7), ylim=(-5, 5), groesse=(9.8, 7), **XY)
+funktionsgraph(OUT / "ya3-gleichung-ablesen.png", [Kurve(lambda x: -0.75 * x + 2, "$f$"), Kurve(lambda x: 0.6 * x - 2, "$g$")],
+               xlim=(-7, 7), ylim=(-5, 5), groesse=(9.8, 7), **XY)
+funktionsgraph(OUT / "yb1-fallschirmsprung.png", [Kurve(lambda t: -5 * t + 900, "$h$", von=0, bis=180, bei_x=60)],
+               xlim=(0, 200), ylim=(0, 1000), xhaupt=20, xneben=10, yhaupt=100, yneben=50, groesse=(9, 6.5),
+               xachse="Zeit $t$ in s", yachse="Höhe in m")

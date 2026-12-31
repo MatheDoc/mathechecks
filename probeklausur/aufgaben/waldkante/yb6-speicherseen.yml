@@ -1,0 +1,38 @@
+id: waldkante-yb6-speicherseen
+kurz: Speicherseen
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Der Wasserstand zweier Speicherseen ändert sich gleichmäßig. See A steht zu Beginn bei 48,2 m und fällt jeden Tag um 0,35 m. See B steht zu Beginn bei 36,5 m und steigt jeden Tag um 0,2 m.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 3
+    text: |
+      Berechnen Sie, nach welcher Zeit beide Wasserstände gleich sind, und geben Sie diesen Wasserstand an.
+    loesung: |
+      $A(t)=-0{,}35t+48{,}2$ und $B(t)=0{,}2t+36{,}5$ mit $t$ in Tagen (1 P)
+
+      $-0{,}35t+48{,}2=0{,}2t+36{,}5$ ergibt $t\approx21{,}27$, also nach gut 21 Tagen. (1 P)
+
+      $A(21{,}27)\approx40{,}8$, der Wasserstand ist dann etwa 40,8 m. (1 P)
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 4
+    text: |
+      Bestimmen Sie den Zeitraum, in dem sich die Wasserstände um höchstens 3 m unterscheiden.
+    loesung: |
+      Unterschied: $A(t)-B(t)=-0{,}55t+11{,}7$ (1 P)
+
+      $-0{,}55t+11{,}7=3$ ergibt $t\approx15{,}8$. (1 P)
+
+      $-0{,}55t+11{,}7=-3$ ergibt $t\approx26{,}7$. (1 P)
+
+      Etwa 15,8 bis 26,7 Tage nach Beginn beträgt der Unterschied höchstens 3 m. (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 2
+    text: |
+      Nach starkem Regen steigt See B schneller: Der Wasserstand nimmt gleichmäßig zu, in 12 Stunden von 36,5 m auf 39,2 m. Berechnen Sie, wie lange es insgesamt dauert, bis er 41 m beträgt.
+    loesung: |
+      Zunahme je Stunde: $\frac{39{,}2-36{,}5}{12}=0{,}225$ m (1 P)
+
+      $36{,}5+0{,}225t=41$ ergibt $t=20$, also insgesamt 20 Stunden. (1 P)

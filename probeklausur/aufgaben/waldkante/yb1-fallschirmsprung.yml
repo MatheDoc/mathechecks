@@ -1,0 +1,38 @@
+id: waldkante-yb1-fallschirmsprung
+kurz: Fallschirmsprung
+teil: B
+anspruch: 1
+firma: false
+einleitung: |
+  Eine Springerin sinkt mit geöffnetem Fallschirm gleichmäßig. Das Diagramm zeigt ihre Höhe über dem Boden in Abhängigkeit von der Zeit $t$ seit dem Öffnen des Schirms.
+
+  ![Höhe der Springerin](yb1-fallschirmsprung.png){width=70%}
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__03]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Gleichung der dargestellten Funktion $h$ und geben Sie die Bedeutung der Steigung an.
+    loesung: |
+      $h(0)=900$ (1 P)
+
+      Von $(0\mid900)$ nach $(120\mid300)$: $m=\frac{300-900}{120}=-5$, also $h(t)=-5t+900$ (1 P)
+
+      Die Springerin sinkt um 5 m pro Sekunde. (1 P)
+  - checks: [analysis__lineare-funktionen__03, analysis__lineare-funktionen__06]
+    punkte: 2
+    text: |
+      Berechnen Sie, wie hoch die Springerin nach 75 Sekunden ist und nach welcher Zeit sie noch 140 m hoch ist.
+    loesung: |
+      $h(75)=525$, sie ist 525 m hoch. (1 P)
+
+      $-5t+900=140$ ergibt $t=152$, also nach 152 Sekunden. (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 3
+    text: |
+      Ein zweiter Springer sinkt ebenfalls gleichmäßig. 30 Sekunden nach dem Öffnen seines Schirms ist er 760 m hoch, nach 80 Sekunden 460 m. Berechnen Sie, wie lange er vom Öffnen des Schirms bis zur Landung braucht.
+    loesung: |
+      $m=\frac{460-760}{80-30}=-6$ (1 P)
+
+      $760=-6\cdot30+b$, also $b=940$ und $k(t)=-6t+940$ (1 P)
+
+      Landung: $-6t+940=0$ ergibt $t\approx156{,}7$, er braucht etwa 157 Sekunden. (1 P)

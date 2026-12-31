@@ -270,6 +270,10 @@ def n(*nummern):
     return {f"analysis__regression__{i:02d}" for i in nummern}
 
 
+def y(*nummern):
+    return {f"analysis__lineare-funktionen__{i:02d}" for i in nummern}
+
+
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
@@ -283,7 +287,7 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__zufallsgroessen__": "Zufallsgrößen",
          "__matrizenrechnung__": "Matrizenrechnung",
          "__lineare-gleichungssysteme__": "Lineare Gleichungssysteme",
-         "__regression__": "Regression"}
+         "__regression__": "Regression", "__lineare-funktionen__": "Lineare Funktionen"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -352,6 +356,10 @@ PILOT = {
     "64-regression-alles": dict(gewaehlt=n(1, 2, 3, 4), minuten=90),
     "65-regression-mit-dem-rechner": dict(gewaehlt=n(3, 4), minuten=45),
     "66-regression-und-gleichungssysteme": dict(gewaehlt=n(2, 4) | s(1), minuten=90),
+    "67-lineare-funktionen-alle-aufgaben": dict(gewaehlt=y(*range(1, 11))),
+    "68-lineare-funktionen-alles": dict(gewaehlt=y(*range(1, 11)), minuten=90),
+    "69-geraden-und-gleichungen": dict(gewaehlt=y(3, 5, 7, 8), minuten=45),
+    "70-lineare-funktionen-und-regression": dict(gewaehlt=y(9, 10) | n(1, 3), minuten=90),
 }
 
 

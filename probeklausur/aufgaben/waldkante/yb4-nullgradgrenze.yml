@@ -1,0 +1,38 @@
+id: waldkante-yb4-nullgradgrenze
+kurz: Nullgradgrenze
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  In den Bergen nimmt die Lufttemperatur mit der Höhe annähernd linear ab. An einem Herbsttag gilt $T(h)=-6{,}5h+15{,}6$. Dabei ist $T(h)$ die Temperatur in °C und $h$ die Höhe über dem Meeresspiegel in km.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__06]
+    punkte: 2
+    text: |
+      Berechnen Sie die Temperatur auf einem 4 200 m hohen Gipfel und die Höhe, in der es 5 °C warm ist.
+    loesung: |
+      4 200 m sind 4,2 km: $T(4{,}2)=-11{,}7$, also $-11{,}7$ °C (1 P)
+
+      $-6{,}5h+15{,}6=5$ ergibt $h\approx1{,}631$, also in etwa 1 630 m Höhe. (1 P)
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 2
+    text: |
+      Berechnen Sie, in welcher Höhe die Temperatur 0 °C beträgt, und geben Sie an, in welchen Höhen es friert.
+    loesung: |
+      $-6{,}5h+15{,}6=0$ ergibt $h=2{,}4$, also in 2 400 m Höhe. (1 P)
+
+      Die Temperatur nimmt mit der Höhe ab, also friert es oberhalb von 2 400 m. (1 P)
+  - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__07]
+    punkte: 4
+    text: |
+      An einem anderen Tag werden in 500 m Höhe 8 °C und in 2 000 m Höhe $-1$ °C gemessen. Der Zusammenhang ist wieder linear. Untersuchen Sie, ob die Temperatur von 0 °C an diesem Tag unterhalb von 1 800 m erreicht wird.
+    loesung: |
+      Punkte $(0{,}5\mid8)$ und $(2\mid-1)$: $m=\frac{-1-8}{2-0{,}5}=-6$ (1 P)
+
+      $8=-6\cdot0{,}5+b$, also $b=11$ und $S(h)=-6h+11$ (1 P)
+
+      $-6h+11=0$ ergibt $h\approx1{,}833$. (1 P)
+
+      0 °C werden erst in etwa 1 833 m Höhe erreicht, also nicht unterhalb von 1 800 m. (1 P)
+
+      Auch richtig: $S(1{,}8)=0{,}2>0$, und die Temperatur nimmt mit der Höhe ab.

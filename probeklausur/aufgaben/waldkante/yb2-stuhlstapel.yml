@@ -1,0 +1,41 @@
+id: waldkante-yb2-stuhlstapel
+kurz: Stuhlstapel
+teil: B
+anspruch: 1
+firma: false
+einleitung: |
+  In einer Aula werden gleiche Stühle gestapelt. Gemessen wird die Höhe des Stapels.
+
+  $$
+  \begin{array}{l|cccc}
+  \text{Anzahl } x \text{ der Stühle} & 1 & 4 & 6 & 10 \\ \hline
+  \text{Höhe in cm} & 82 & 103 & 117 & 145
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__01]
+    punkte: 2
+    text: |
+      Weisen Sie nach, dass die Höhe linear von der Anzahl der Stühle abhängt.
+    loesung: |
+      $\frac{103-82}{4-1}=7$, $\frac{117-103}{6-4}=7$ und $\frac{145-117}{10-6}=7$ (1 P)
+
+      Je Stuhl kommen immer 7 cm dazu, der Zusammenhang ist linear. (1 P)
+  - checks: [analysis__lineare-funktionen__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Gleichung der zugehörigen linearen Funktion $f$. Erläutern Sie, warum $f(0)$ für den Stapel keine Bedeutung hat.
+    loesung: |
+      $m=\frac{103-82}{4-1}=7$ (1 P)
+
+      $82=7\cdot1+b$, also $b=75$ und $f(x)=7x+75$ (1 P)
+
+      $f(0)=75$ wäre die Höhe eines Stapels ohne Stühle. Ohne Stühle ist die Höhe aber 0 cm, das Modell gilt erst ab einem Stuhl. (1 P)
+  - checks: [analysis__lineare-funktionen__04, analysis__lineare-funktionen__06]
+    punkte: 2
+    text: |
+      Der Stapel soll durch eine 2,05 m hohe Tür geschoben werden. Berechnen Sie, wie viele Stühle er höchstens haben darf.
+    loesung: |
+      $7x+75=205$ ergibt $x\approx18{,}57$. (1 P)
+
+      Der Stapel darf höchstens 18 Stühle haben. (1 P)

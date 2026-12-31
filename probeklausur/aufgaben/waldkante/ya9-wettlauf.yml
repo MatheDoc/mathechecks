@@ -1,0 +1,34 @@
+id: waldkante-ya9-wettlauf
+kurz: Wettlauf
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Mia und Ben laufen um die Wette, beide mit gleichbleibender Geschwindigkeit. Mia läuft 4 m pro Sekunde und erhält einen Vorsprung von 15 m. Ben läuft 5 m pro Sekunde. Beide starten gleichzeitig.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 2
+    text: |
+      Geben Sie für beide eine Funktion an, die den Abstand von Bens Startpunkt in m nach $t$ Sekunden beschreibt.
+    loesung: |
+      Mia: $M(t)=4t+15$ (1 P)
+
+      Ben: $B(t)=5t$ (1 P)
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 2
+    text: |
+      Berechnen Sie, nach welcher Zeit und nach welcher Strecke Ben Mia einholt.
+    loesung: |
+      $4t+15=5t$ ergibt $t=15$. (1 P)
+
+      $5\cdot15=75$: Ben holt Mia nach 15 Sekunden ein, er ist dann 75 m gelaufen. (1 P)
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 3
+    text: |
+      Das Ziel ist 100 m von Bens Startpunkt entfernt. Bestimmen Sie, wie groß Mias Vorsprung sein muss, damit beide gleichzeitig ankommen.
+    loesung: |
+      Ben braucht $100:5=20$ Sekunden. (1 P)
+
+      Mia läuft in dieser Zeit $4\cdot20=80$ m. (1 P)
+
+      Der Vorsprung muss $100-80=20$ m betragen. (1 P)

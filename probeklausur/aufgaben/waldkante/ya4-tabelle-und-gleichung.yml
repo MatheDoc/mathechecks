@@ -1,0 +1,39 @@
+id: waldkante-ya4-tabelle-und-gleichung
+kurz: Tabelle und Gleichung
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Von linearen Funktionen sind nur einige Werte bekannt.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__04]
+    punkte: 5
+    text: |
+      Die Tabelle gehört zu einer linearen Funktion $f$. Bestimmen Sie die Funktionsgleichung und die drei fehlenden Einträge.
+
+      $$
+      \begin{array}{l|ccccc}
+      x & -6 & -2 & 2 & \ldots & 10 \\ \hline
+      f(x) & 13 & 7 & \ldots & -5 & \ldots
+      \end{array}
+      $$
+    loesung: |
+      $m=\frac{7-13}{-2-(-6)}=\frac{-6}{4}=-1{,}5$ (1 P)
+
+      $7=-1{,}5\cdot(-2)+b$, also $b=4$ (1 P)
+
+      $f(x)=-1{,}5x+4$ (1 P)
+
+      $f(2)=1$ und $f(10)=-11$ (1 P)
+
+      $-1{,}5x+4=-5$ ergibt $x=6$. (1 P)
+  - checks: [analysis__lineare-funktionen__04]
+    punkte: 3
+    text: |
+      Für eine lineare Funktion $g$ gilt $g(1)=a$ und $g(3)=a+8$ mit einer Zahl $a$. Bestimmen Sie die Funktionsgleichung von $g$ in Abhängigkeit von $a$.
+    loesung: |
+      $m=\frac{(a+8)-a}{3-1}=4$ (1 P)
+
+      $a=4\cdot1+b$, also $b=a-4$ (1 P)
+
+      $g(x)=4x+a-4$ (1 P)

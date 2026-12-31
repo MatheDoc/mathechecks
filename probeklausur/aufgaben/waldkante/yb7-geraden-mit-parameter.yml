@@ -1,0 +1,40 @@
+id: waldkante-yb7-geraden-mit-parameter
+kurz: Geraden mit Parameter
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Für jede Zahl $a$ ist die Funktion $g_a(x)=ax-2a+3$ gegeben, außerdem die Funktion $f(x)=-0{,}4x+5$.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__06]
+    punkte: 2
+    text: |
+      Zeigen Sie, dass alle Graphen von $g_a$ durch den Punkt $P(2\mid3)$ verlaufen, und untersuchen Sie, wie $P$ zum Graphen von $f$ liegt.
+    loesung: |
+      $g_a(2)=2a-2a+3=3$ für jedes $a$ (1 P)
+
+      $f(2)=4{,}2>3$, also liegt $P$ unterhalb des Graphen von $f$. (1 P)
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 2
+    text: |
+      Bestimmen Sie $a$ so, dass $g_a$ die Nullstelle $-4$ hat.
+    loesung: |
+      $g_a(-4)=-4a-2a+3=0$ (1 P)
+
+      $a=0{,}5$ (1 P)
+  - checks: [analysis__lineare-funktionen__08]
+    punkte: 2
+    text: |
+      Bestimmen Sie $a$ so, dass sich die Graphen von $g_a$ und $f$ nicht schneiden.
+    loesung: |
+      Die Steigungen müssen gleich sein: $a=-0{,}4$ (1 P)
+
+      $g_{-0{,}4}(x)=-0{,}4x+3{,}8$ hat einen anderen $y$-Achsenabschnitt als $f$, die Graphen sind parallel. (1 P)
+  - checks: [analysis__lineare-funktionen__02]
+    punkte: 2
+    text: |
+      Untersuchen Sie, für welche $a$ der Graph von $g_a$ fällt und steiler ist als der Graph von $f$.
+    loesung: |
+      Der Graph fällt für $a<0$. (1 P)
+
+      Er ist steiler, wenn der Betrag der Steigung größer als $0{,}4$ ist, also für $a<-0{,}4$. (1 P)

@@ -1,0 +1,36 @@
+id: waldkante-ya3-gleichung-ablesen
+kurz: Geradengleichung ablesen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Das Diagramm zeigt die Graphen der linearen Funktionen $f$ und $g$.
+
+  ![Graphen von $f$ und $g$](ya3-gleichung-ablesen.png){width=66%}
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__03]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Funktionsgleichungen von $f$ und $g$.
+    loesung: |
+      $f$: $y$-Achsenabschnitt $2$ (1 P)
+
+      Von $(0\mid2)$ nach $(4\mid-1)$: $m=\frac{-3}{4}=-0{,}75$, also $f(x)=-0{,}75x+2$ (1 P)
+
+      $g$: $y$-Achsenabschnitt $-2$ (1 P)
+
+      Von $(0\mid-2)$ nach $(5\mid1)$: $m=\frac35=0{,}6$, also $g(x)=0{,}6x-2$ (1 P)
+  - checks: [analysis__lineare-funktionen__03, analysis__lineare-funktionen__06]
+    punkte: 2
+    text: |
+      Der Punkt $P(-20\mid16)$ liegt außerhalb des Diagramms. Untersuchen Sie, wie er zum Graphen von $f$ liegt.
+    loesung: |
+      $f(-20)=-0{,}75\cdot(-20)+2=17$ (1 P)
+
+      $16<17$, also liegt $P$ unterhalb des Graphen. (1 P)
+  - checks: [analysis__lineare-funktionen__03]
+    punkte: 1
+    text: |
+      Der Graph von $g$ wird um 3 Einheiten nach oben verschoben. Geben Sie die Gleichung der neuen Geraden an.
+    loesung: |
+      Die Steigung bleibt gleich, der $y$-Achsenabschnitt wird um $3$ größer: $y=0{,}6x+1$ (1 P)

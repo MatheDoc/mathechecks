@@ -642,6 +642,72 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "lineare-funktionen",
+   "titel": "Lineare Funktionen",
+   "checks": [
+    {
+     "id": "analysis__lineare-funktionen__01",
+     "nr": 1,
+     "kurz": "Lineare Zusammenhänge erkennen",
+     "kann": "lineare Zusammenhänge an Wertetabelle und Sachsituation erkennen."
+    },
+    {
+     "id": "analysis__lineare-funktionen__02",
+     "nr": 2,
+     "kurz": "Graphen zuordnen",
+     "kann": "Graphen linearer Funktionen den zugehörigen Funktionsgleichungen zuordnen."
+    },
+    {
+     "id": "analysis__lineare-funktionen__03",
+     "nr": 3,
+     "kurz": "Gleichung aus dem Graphen",
+     "kann": "Steigung und y-Achsenabschnitt einer linearen Funktion aus dem Graphen ablesen und die Funktionsgleichung angeben."
+    },
+    {
+     "id": "analysis__lineare-funktionen__04",
+     "nr": 4,
+     "kurz": "Wertetabelle und Gleichung",
+     "kann": "Wertetabelle und Funktionsgleichung einer linearen Funktion ineinander überführen."
+    },
+    {
+     "id": "analysis__lineare-funktionen__05",
+     "nr": 5,
+     "kurz": "Gleichung aus zwei Punkten",
+     "kann": "aus zwei gegebenen Punkten die Gleichung einer linearen Funktion bestimmen."
+    },
+    {
+     "id": "analysis__lineare-funktionen__06",
+     "nr": 6,
+     "kurz": "Funktionswerte und Punktprobe",
+     "kann": "Funktionswerte und Stellen zu gegebenen Funktionswerten berechnen und die Lage eines Punktes zum Graphen einer linearen Funktion bestimmen."
+    },
+    {
+     "id": "analysis__lineare-funktionen__07",
+     "nr": 7,
+     "kurz": "Nullstellen und Vorzeichen",
+     "kann": "Nullstellen und Achsenschnittpunkte linearer Funktionen berechnen und angeben, in welchen Bereichen der Graph ober- bzw. unterhalb der x-Achse verläuft."
+    },
+    {
+     "id": "analysis__lineare-funktionen__08",
+     "nr": 8,
+     "kurz": "Schnittpunkte zweier Geraden",
+     "kann": "Schnittpunkte zweier linearer Funktionen berechnen, parallele Geraden erkennen und angeben, in welchen Bereichen der Graph der einen Funktion ober- bzw. unterhalb des Graphen der anderen verläuft."
+    },
+    {
+     "id": "analysis__lineare-funktionen__09",
+     "nr": 9,
+     "kurz": "Sachsituation modellieren",
+     "kann": "eine Sachsituation durch eine lineare Funktion modellieren und auswerten."
+    },
+    {
+     "id": "analysis__lineare-funktionen__10",
+     "nr": 10,
+     "kurz": "Sachsituationen vergleichen",
+     "kann": "zwei lineare Zusammenhänge vergleichen und die Stelle bestimmen, an der beide denselben Wert annehmen."
+    }
+   ]
+  },
+  {
    "slug": "quadratische-funktionen",
    "titel": "Quadratische Funktionen",
    "checks": [
@@ -1405,6 +1471,76 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Jemand behauptet: „In den Bergen scheint die Sonne im August jeden Tag 8,5 Stunden.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Die Aussage ist falsch. Der Erwartungswert ist ein Durchschnitt über viele Tage. (1 P)\n\nAn einzelnen Tagen kann die Sonne deutlich länger oder kürzer scheinen, das zeigt auch die Standardabweichung von 3 Stunden. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya1-linear-oder-nicht",
+   "kurz": "Linear oder nicht?",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Bei einem linearen Zusammenhang ändert sich der Funktionswert je Einheit in $x$ immer um denselben Betrag.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, welche der beiden Wertetabellen zu einer linearen Funktion gehört.\n\n$$\n\\begin{array}{l|cccc}\nx & 2 & 5 & 6 & 10 \\\\ \\hline\nf(x) & 11 & 5 & 3 & -5\n\\end{array}\n$$\n\n$$\n\\begin{array}{l|cccc}\nx & -2 & 0 & 1 & 5 \\\\ \\hline\ng(x) & -7 & 1 & 5 & 17\n\\end{array}\n$$\n",
+     "loesung": "$f$: $\\frac{5-11}{5-2}=-2$, $\\frac{3-5}{6-5}=-2$ und $\\frac{-5-3}{10-6}=-2$ (1 P)\n\nDie Änderung je Einheit ist überall gleich, $f$ ist linear. (1 P)\n\n$g$: $\\frac{1-(-7)}{0-(-2)}=4$ und $\\frac{5-1}{1-0}=4$, aber $\\frac{17-5}{5-1}=3$. $g$ ist nicht linear. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Entscheiden Sie jeweils, ob der Zusammenhang linear ist, und begründen Sie.\n\n1. Ein Blatt Papier wird mehrmals hintereinander in der Mitte gefaltet: Dicke in Abhängigkeit von der Anzahl der Faltungen\n2. Ein Buch wird gedruckt, jedes Blatt ist gleich dick, der Einband ist 4 mm dick: Dicke des Buchs in Abhängigkeit von der Anzahl der Blätter\n",
+     "loesung": "Zu 1: nicht linear, denn die Dicke verdoppelt sich bei jeder Faltung. Die Zunahme wird also immer größer. (1 P)\n\nZu 2: linear, denn mit jedem Blatt kommt dieselbe Dicke dazu. Der Einband ist nur der Startwert. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__01",
+      "analysis__lineare-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Die folgende Wertetabelle soll zu einer linearen Funktion gehören, aber genau ein Funktionswert ist falsch. Bestimmen Sie diesen Wert und berichtigen Sie ihn.\n\n$$\n\\begin{array}{l|cccc}\nx & 0 & 2 & 3 & 7 \\\\ \\hline\nh(x) & 3 & 8 & 11 & 20{,}5\n\\end{array}\n$$\n",
+     "loesung": "Von $x=0$ zu $x=2$: $\\frac{8-3}{2}=2{,}5$; von $x=0$ zu $x=7$: $\\frac{20{,}5-3}{7}=2{,}5$ (1 P)\n\nVon $x=0$ zu $x=3$: $\\frac{11-3}{3}\\ne2{,}5$. Falsch ist also der Wert an der Stelle $3$. (1 P)\n\nRichtig ist $h(3)=3+3\\cdot2{,}5=10{,}5$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya2-geraden-zuordnen",
+   "kurz": "Geraden zuordnen",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt die Geraden $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:\n$$\\begin{align*}\nf_1(x)&=1{,}5x-3 & f_2(x)&=-0{,}25x+2\\\\\nf_3(x)&=-1{,}5x-3 & f_4(x)&=-2{,}5x+2\n\\end{align*}$$\n\n![Geraden $A$, $B$ und $C$](ya2-geraden-zuordnen.png){width=66%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__02"
+     ],
+     "punkte": 3,
+     "text": "Ordnen Sie jeder Geraden die passende Gleichung zu und begründen Sie Ihre Zuordnung.\n",
+     "loesung": "$B$ schneidet die $y$-Achse bei $-3$ und steigt, also gehört $B$ zu $f_1$. (1 P)\n\n$A$ und $C$ schneiden die $y$-Achse bei $2$ und fallen, möglich sind $f_2$ und $f_4$. (1 P)\n\n$A$ ist steiler als $C$, also gehört $A$ zu $f_4$ und $C$ zu $f_2$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__02"
+     ],
+     "punkte": 2,
+     "text": "Eine Gleichung passt zu keiner der Geraden. Beschreiben Sie den Verlauf des zugehörigen Graphen im Vergleich zu $B$.\n",
+     "loesung": "$f_3$ passt zu keiner Geraden. Der Graph schneidet die $y$-Achse wie $B$ bei $-3$. (1 P)\n\nEr ist genauso steil wie $B$, fällt aber. (1 P)\n\nAuch richtig: Er entsteht aus $B$ durch Spiegelung an der $y$-Achse.\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__02",
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie die Gleichung einer Geraden an, die keinen gemeinsamen Punkt mit $C$ hat und die $y$-Achse unterhalb von $C$ schneidet. Begründen Sie Ihre Wahl.\n",
+     "loesung": "Zum Beispiel $y=-0{,}25x-1$ (1 P)\n\nDie Steigung $-0{,}25$ ist dieselbe wie bei $C$, die Geraden sind also parallel. Der $y$-Achsenabschnitt ist kleiner als $2$. (1 P)\n"
     }
    ]
   },
@@ -2596,6 +2732,248 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Im Mittel werden 2,7 Karten je Buchung gekauft. Eine Mitarbeiterin sagt dazu: „2,7 Karten kann niemand kaufen. Da muss sich jemand verrechnet haben.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Die Schlussfolgerung ist falsch: 2,7 ist ein Durchschnitt über viele Buchungen. (1 P)\n\nDer Erwartungswert muss kein möglicher Wert der Zufallsgröße sein. Bei 100 Buchungen sind etwa 270 Karten zu erwarten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya3-gleichung-ablesen",
+   "kurz": "Geradengleichung ablesen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt die Graphen der linearen Funktionen $f$ und $g$.\n\n![Graphen von $f$ und $g$](ya3-gleichung-ablesen.png){width=66%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Funktionsgleichungen von $f$ und $g$.\n",
+     "loesung": "$f$: $y$-Achsenabschnitt $2$ (1 P)\n\nVon $(0\\mid2)$ nach $(4\\mid-1)$: $m=\\frac{-3}{4}=-0{,}75$, also $f(x)=-0{,}75x+2$ (1 P)\n\n$g$: $y$-Achsenabschnitt $-2$ (1 P)\n\nVon $(0\\mid-2)$ nach $(5\\mid1)$: $m=\\frac35=0{,}6$, also $g(x)=0{,}6x-2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03",
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Der Punkt $P(-20\\mid16)$ liegt außerhalb des Diagramms. Untersuchen Sie, wie er zum Graphen von $f$ liegt.\n",
+     "loesung": "$f(-20)=-0{,}75\\cdot(-20)+2=17$ (1 P)\n\n$16<17$, also liegt $P$ unterhalb des Graphen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03"
+     ],
+     "punkte": 1,
+     "text": "Der Graph von $g$ wird um 3 Einheiten nach oben verschoben. Geben Sie die Gleichung der neuen Geraden an.\n",
+     "loesung": "Die Steigung bleibt gleich, der $y$-Achsenabschnitt wird um $3$ größer: $y=0{,}6x+1$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya4-tabelle-und-gleichung",
+   "kurz": "Tabelle und Gleichung",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Von linearen Funktionen sind nur einige Werte bekannt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__04"
+     ],
+     "punkte": 5,
+     "text": "Die Tabelle gehört zu einer linearen Funktion $f$. Bestimmen Sie die Funktionsgleichung und die drei fehlenden Einträge.\n\n$$\n\\begin{array}{l|ccccc}\nx & -6 & -2 & 2 & \\ldots & 10 \\\\ \\hline\nf(x) & 13 & 7 & \\ldots & -5 & \\ldots\n\\end{array}\n$$\n",
+     "loesung": "$m=\\frac{7-13}{-2-(-6)}=\\frac{-6}{4}=-1{,}5$ (1 P)\n\n$7=-1{,}5\\cdot(-2)+b$, also $b=4$ (1 P)\n\n$f(x)=-1{,}5x+4$ (1 P)\n\n$f(2)=1$ und $f(10)=-11$ (1 P)\n\n$-1{,}5x+4=-5$ ergibt $x=6$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Für eine lineare Funktion $g$ gilt $g(1)=a$ und $g(3)=a+8$ mit einer Zahl $a$. Bestimmen Sie die Funktionsgleichung von $g$ in Abhängigkeit von $a$.\n",
+     "loesung": "$m=\\frac{(a+8)-a}{3-1}=4$ (1 P)\n\n$a=4\\cdot1+b$, also $b=a-4$ (1 P)\n\n$g(x)=4x+a-4$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya5-gerade-durch-zwei-punkte",
+   "kurz": "Gerade durch zwei Punkte",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Der Graph der linearen Funktion $f$ verläuft durch die Punkte $A(-4\\mid10)$ und $B(8\\mid-5)$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Funktionsgleichung von $f$.\n",
+     "loesung": "$m=\\frac{-5-10}{8-(-4)}=\\frac{-15}{12}=-1{,}25$ (1 P)\n\n$10=-1{,}25\\cdot(-4)+b$, also $10=5+b$ und $b=5$ (1 P)\n\n$f(x)=-1{,}25x+5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05",
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Untersuchen Sie, ob der Punkt $C(2\\mid3)$ auf dem Graphen, oberhalb oder unterhalb liegt.\n",
+     "loesung": "$f(2)=-1{,}25\\cdot2+5=2{,}5$ (1 P)\n\n$3>2{,}5$, also liegt $C$ oberhalb des Graphen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05",
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 3,
+     "text": "Der Graph von $f$ schließt mit den beiden Koordinatenachsen ein Dreieck ein. Berechnen Sie den Flächeninhalt.\n",
+     "loesung": "Schnittpunkt mit der $y$-Achse: $(0\\mid5)$ (1 P)\n\n$-1{,}25x+5=0$ ergibt $x=4$. (1 P)\n\n$A=\\frac12\\cdot4\\cdot5=10$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya6-nullstelle-und-vorzeichen",
+   "kurz": "Nullstelle und Vorzeichen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben sind die linearen Funktionen $f(x)=-2{,}5x-10$ und $g(x)=2x+14$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Schnittpunkte des Graphen von $f$ mit den Koordinatenachsen.\n",
+     "loesung": "$-2{,}5x-10=0$ ergibt $x=-4$, also $N(-4\\mid0)$. (1 P)\n\n$f(0)=-10$, also $S_y(0\\mid-10)$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie alle $x$, für die beide Graphen oberhalb der $x$-Achse verlaufen.\n",
+     "loesung": "$f$ hat die Nullstelle $-4$ und fällt, also ist $f(x)>0$ für $x<-4$. (1 P)\n\n$g$ hat die Nullstelle $-7$ und steigt, also ist $g(x)>0$ für $x>-7$. (1 P)\n\nBeides gilt für $-7<x<-4$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 2,
+     "text": "Gegeben ist außerdem $h(x)=3x+c$ mit einer Zahl $c$. Untersuchen Sie, für welche $c$ die Nullstelle von $h$ positiv ist.\n",
+     "loesung": "$3x+c=0$ ergibt $x=-\\frac c3$. (1 P)\n\nDie Nullstelle ist positiv, wenn $c<0$ ist. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „Jede lineare Funktion hat genau eine Nullstelle.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Die Aussage ist falsch. (1 P)\n\nGegenbeispiel: Der Graph von $y=3$ verläuft parallel zur $x$-Achse, die Funktion hat keine Nullstelle. (1 P)\n\nErgänzung: Für jede Steigung $m\\ne0$ stimmt die Aussage.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya7-schnitt-zweier-geraden",
+   "kurz": "Schnitt zweier Geraden",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben sind die linearen Funktionen $f(x)=0{,}5x-5$ und $g(x)=-1{,}5x+7$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie den Schnittpunkt der Graphen und geben Sie an, für welche $x$ der Graph von $f$ oberhalb des Graphen von $g$ verläuft.\n",
+     "loesung": "$0{,}5x-5=-1{,}5x+7$, also $2x=12$ und $x=6$ (1 P)\n\n$f(6)=-2$, also $S(6\\mid-2)$ (1 P)\n\n$f$ hat die größere Steigung, der Graph verläuft also für $x>6$ oberhalb. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 3,
+     "text": "Die Graphen von $f$ und $g$ schließen mit der $y$-Achse ein Dreieck ein. Berechnen Sie den Flächeninhalt.\n",
+     "loesung": "Die Seite auf der $y$-Achse reicht von $-5$ bis $7$ und ist $12$ lang. (1 P)\n\nDie Graphen schneiden sich an der Stelle $x=6$, die Höhe des Dreiecks ist also $6$. (1 P)\n\n$A=\\frac12\\cdot12\\cdot6=36$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05",
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 4,
+     "text": "Eine weitere Gerade verläuft parallel zum Graphen von $f$ und durch den Punkt $P(-4\\mid1)$. Bestimmen Sie ihre Gleichung und ihren Schnittpunkt mit dem Graphen von $g$.\n",
+     "loesung": "Parallel zum Graphen von $f$, also $m=0{,}5$ (1 P)\n\n$1=0{,}5\\cdot(-4)+b$, also $b=3$ und $y=0{,}5x+3$ (1 P)\n\n$0{,}5x+3=-1{,}5x+7$, also $2x=4$ und $x=2$ (1 P)\n\n$y=0{,}5\\cdot2+3=4$, der Schnittpunkt ist $(2\\mid4)$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya8-aufzug",
+   "kurz": "Aufzug",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Ein Aufzug fährt gleichmäßig abwärts, ohne anzuhalten. 4 Sekunden nach Beginn der Messung ist er 38 m über dem Erdgeschoss, nach 9 Sekunden 28 m.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Gleichung einer linearen Funktion $h$, die die Höhe über dem Erdgeschoss in m nach $t$ Sekunden beschreibt.\n",
+     "loesung": "$m=\\frac{28-38}{9-4}=-2$ (1 P)\n\n$38=-2\\cdot4+b$, also $b=46$ (1 P)\n\n$h(t)=-2t+46$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie an, wie schnell der Aufzug fährt und wie hoch er zu Beginn der Messung war.\n",
+     "loesung": "Er fährt mit 2 m pro Sekunde (1 P)\n\nund war zu Beginn 46 m hoch. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 2,
+     "text": "Der Aufzug hält im zweiten Untergeschoss, 6 m unter dem Erdgeschoss. Berechnen Sie, für welche Zeiten $t$ seit Beginn der Messung die Funktion $h$ die Fahrt beschreibt.\n",
+     "loesung": "$-2t+46=-6$ ergibt $t=26$. (1 P)\n\nDie Funktion beschreibt die Fahrt für $0\\le t\\le26$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya9-wettlauf",
+   "kurz": "Wettlauf",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Mia und Ben laufen um die Wette, beide mit gleichbleibender Geschwindigkeit. Mia läuft 4 m pro Sekunde und erhält einen Vorsprung von 15 m. Ben läuft 5 m pro Sekunde. Beide starten gleichzeitig.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie für beide eine Funktion an, die den Abstand von Bens Startpunkt in m nach $t$ Sekunden beschreibt.\n",
+     "loesung": "Mia: $M(t)=4t+15$ (1 P)\n\nBen: $B(t)=5t$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, nach welcher Zeit und nach welcher Strecke Ben Mia einholt.\n",
+     "loesung": "$4t+15=5t$ ergibt $t=15$. (1 P)\n\n$5\\cdot15=75$: Ben holt Mia nach 15 Sekunden ein, er ist dann 75 m gelaufen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 3,
+     "text": "Das Ziel ist 100 m von Bens Startpunkt entfernt. Bestimmen Sie, wie groß Mias Vorsprung sein muss, damit beide gleichzeitig ankommen.\n",
+     "loesung": "Ben braucht $100:5=20$ Sekunden. (1 P)\n\nMia läuft in dieser Zeit $4\\cdot20=80$ m. (1 P)\n\nDer Vorsprung muss $100-80=20$ m betragen. (1 P)\n"
     }
    ]
   },
@@ -4738,6 +5116,76 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-yb1-fallschirmsprung",
+   "kurz": "Fallschirmsprung",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Eine Springerin sinkt mit geöffnetem Fallschirm gleichmäßig. Das Diagramm zeigt ihre Höhe über dem Boden in Abhängigkeit von der Zeit $t$ seit dem Öffnen des Schirms.\n\n![Höhe der Springerin](yb1-fallschirmsprung.png){width=70%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Gleichung der dargestellten Funktion $h$ und geben Sie die Bedeutung der Steigung an.\n",
+     "loesung": "$h(0)=900$ (1 P)\n\nVon $(0\\mid900)$ nach $(120\\mid300)$: $m=\\frac{300-900}{120}=-5$, also $h(t)=-5t+900$ (1 P)\n\nDie Springerin sinkt um 5 m pro Sekunde. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03",
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, wie hoch die Springerin nach 75 Sekunden ist und nach welcher Zeit sie noch 140 m hoch ist.\n",
+     "loesung": "$h(75)=525$, sie ist 525 m hoch. (1 P)\n\n$-5t+900=140$ ergibt $t=152$, also nach 152 Sekunden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 3,
+     "text": "Ein zweiter Springer sinkt ebenfalls gleichmäßig. 30 Sekunden nach dem Öffnen seines Schirms ist er 760 m hoch, nach 80 Sekunden 460 m. Berechnen Sie, wie lange er vom Öffnen des Schirms bis zur Landung braucht.\n",
+     "loesung": "$m=\\frac{460-760}{80-30}=-6$ (1 P)\n\n$760=-6\\cdot30+b$, also $b=940$ und $k(t)=-6t+940$ (1 P)\n\nLandung: $-6t+940=0$ ergibt $t\\approx156{,}7$, er braucht etwa 157 Sekunden. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-yb2-stuhlstapel",
+   "kurz": "Stuhlstapel",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "In einer Aula werden gleiche Stühle gestapelt. Gemessen wird die Höhe des Stapels.\n\n$$\n\\begin{array}{l|cccc}\n\\text{Anzahl } x \\text{ der Stühle} & 1 & 4 & 6 & 10 \\\\ \\hline\n\\text{Höhe in cm} & 82 & 103 & 117 & 145\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Weisen Sie nach, dass die Höhe linear von der Anzahl der Stühle abhängt.\n",
+     "loesung": "$\\frac{103-82}{4-1}=7$, $\\frac{117-103}{6-4}=7$ und $\\frac{145-117}{10-6}=7$ (1 P)\n\nJe Stuhl kommen immer 7 cm dazu, der Zusammenhang ist linear. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Gleichung der zugehörigen linearen Funktion $f$. Erläutern Sie, warum $f(0)$ für den Stapel keine Bedeutung hat.\n",
+     "loesung": "$m=\\frac{103-82}{4-1}=7$ (1 P)\n\n$82=7\\cdot1+b$, also $b=75$ und $f(x)=7x+75$ (1 P)\n\n$f(0)=75$ wäre die Höhe eines Stapels ohne Stühle. Ohne Stühle ist die Höhe aber 0 cm, das Modell gilt erst ab einem Stuhl. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__04",
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Der Stapel soll durch eine 2,05 m hohe Tür geschoben werden. Berechnen Sie, wie viele Stühle er höchstens haben darf.\n",
+     "loesung": "$7x+75=205$ ergibt $x\\approx18{,}57$. (1 P)\n\nDer Stapel darf höchstens 18 Stühle haben. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-zb5-haustiere",
    "kurz": "Garten und Haustier",
    "teil": "B",
@@ -5788,6 +6236,111 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-yb3-zwei-wege",
+   "kurz": "Zwei Wege",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Auf einer Karte verlaufen zwei Wege geradlinig. Weg 1 führt durch die Punkte $A(1\\mid2)$ und $B(9\\mid6)$, Weg 2 durch $C(2\\mid8)$ und $D(10\\mid1)$. Die $y$-Achse zeigt nach Norden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie für beide Wege die Gleichung der zugehörigen Geraden.\n",
+     "loesung": "Weg 1: $m=\\frac{6-2}{9-1}=0{,}5$ (1 P)\n\n$2=0{,}5\\cdot1+b$, also $b=1{,}5$ und $w_1(x)=0{,}5x+1{,}5$ (1 P)\n\nWeg 2: $m=\\frac{1-8}{10-2}=-0{,}875$ (1 P)\n\n$8=-0{,}875\\cdot2+b$, also $b=9{,}75$ und $w_2(x)=-0{,}875x+9{,}75$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05",
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, an welchem Punkt sich die Wege kreuzen.\n",
+     "loesung": "$0{,}5x+1{,}5=-0{,}875x+9{,}75$ (1 P)\n\n$x=6$ und $w_1(6)=4{,}5$, also $S(6\\mid4{,}5)$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05",
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Eine Hütte liegt im Punkt $H(7\\mid4{,}5)$. Untersuchen Sie für jeden der beiden Wege, ob die Hütte nördlich oder südlich davon liegt.\n",
+     "loesung": "$w_1(7)=5>4{,}5$, die Hütte liegt südlich von Weg 1. (1 P)\n\n$w_2(7)=3{,}625<4{,}5$, sie liegt nördlich von Weg 2. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-yb4-nullgradgrenze",
+   "kurz": "Nullgradgrenze",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In den Bergen nimmt die Lufttemperatur mit der Höhe annähernd linear ab. An einem Herbsttag gilt $T(h)=-6{,}5h+15{,}6$. Dabei ist $T(h)$ die Temperatur in °C und $h$ die Höhe über dem Meeresspiegel in km.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Temperatur auf einem 4 200 m hohen Gipfel und die Höhe, in der es 5 °C warm ist.\n",
+     "loesung": "4 200 m sind 4,2 km: $T(4{,}2)=-11{,}7$, also $-11{,}7$ °C (1 P)\n\n$-6{,}5h+15{,}6=5$ ergibt $h\\approx1{,}631$, also in etwa 1 630 m Höhe. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, in welcher Höhe die Temperatur 0 °C beträgt, und geben Sie an, in welchen Höhen es friert.\n",
+     "loesung": "$-6{,}5h+15{,}6=0$ ergibt $h=2{,}4$, also in 2 400 m Höhe. (1 P)\n\nDie Temperatur nimmt mit der Höhe ab, also friert es oberhalb von 2 400 m. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05",
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 4,
+     "text": "An einem anderen Tag werden in 500 m Höhe 8 °C und in 2 000 m Höhe $-1$ °C gemessen. Der Zusammenhang ist wieder linear. Untersuchen Sie, ob die Temperatur von 0 °C an diesem Tag unterhalb von 1 800 m erreicht wird.\n",
+     "loesung": "Punkte $(0{,}5\\mid8)$ und $(2\\mid-1)$: $m=\\frac{-1-8}{2-0{,}5}=-6$ (1 P)\n\n$8=-6\\cdot0{,}5+b$, also $b=11$ und $S(h)=-6h+11$ (1 P)\n\n$-6h+11=0$ ergibt $h\\approx1{,}833$. (1 P)\n\n0 °C werden erst in etwa 1 833 m Höhe erreicht, also nicht unterhalb von 1 800 m. (1 P)\n\nAuch richtig: $S(1{,}8)=0{,}2>0$, und die Temperatur nimmt mit der Höhe ab.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-yb5-logos-sticken",
+   "kurz": "Logos sticken",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH möchte Jacken mit ihrem Logo besticken. Eine Stickerei verlangt 4,10 € je Logo. Eine eigene Stickmaschine kostet 1 680 €, dann fallen noch 1,30 € je Logo für Garn und Strom an.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 4,
+     "text": "Geben Sie für beide Möglichkeiten eine Funktion an, die die Kosten in Abhängigkeit von der Anzahl $x$ der Logos beschreibt, und berechnen Sie, ab welcher Anzahl sich die eigene Maschine lohnt.\n",
+     "loesung": "Stickerei: $K_S(x)=4{,}1x$ (1 P)\n\nEigene Maschine: $K_M(x)=1{,}3x+1\\,680$ (1 P)\n\n$4{,}1x=1{,}3x+1\\,680$ ergibt $x=600$. (1 P)\n\nBei 600 Logos sind die Kosten gleich. Die Kosten der Stickerei steigen schneller, also lohnt sich die Maschine ab 601 Logos. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 2,
+     "text": "Es werden 900 Logos gebraucht. Berechnen Sie, wie viel die Maschine höchstens kosten darf, damit sie nicht teurer ist als die Stickerei.\n",
+     "loesung": "Stickerei: $4{,}1\\cdot900=3\\,690$; Garn und Strom: $1{,}3\\cdot900=1\\,170$ (1 P)\n\n$3\\,690-1\\,170=2\\,520$, die Maschine darf höchstens 2 520 € kosten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 2,
+     "text": "Der Wert einer Stickmaschine nimmt jedes Jahr um denselben Betrag ab. Neu kostet sie 1 680 €, nach 6 Jahren ist sie noch 420 € wert. Berechnen Sie, nach wie vielen Jahren sie nur noch halb so viel wert ist wie zu Beginn.\n",
+     "loesung": "Abnahme je Jahr: $\\frac{1\\,680-420}{6}=210$, also $W(t)=-210t+1\\,680$ (1 P)\n\n$-210t+1\\,680=840$ ergibt $t=4$, also nach 4 Jahren. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-zb3-sprachkurse",
    "kurz": "Sprachkurse",
    "teil": "B",
@@ -6770,6 +7323,82 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "In einer Sondersendung darf man vor der dritten Frage aufhören und bekommt dann sicher 500 €. Wer weiterspielt, bekommt 2000 €, wenn die Antwort richtig ist, sonst nur 200 €. Beurteilen Sie, ob sich das Weiterspielen lohnt.\n",
      "loesung": "Beim Weiterspielen sind im Mittel $2000\\cdot0{,}25+200\\cdot0{,}75=650$, also 650 € zu erwarten. (1 P)\n\nDas ist mehr als 500 €, im Mittel lohnt sich das Weiterspielen. (1 P)\n\nIn drei von vier Fällen bekommt man aber nur 200 €. Wer nur einmal spielt und die 500 € sicher haben möchte, hört besser auf. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-yb6-speicherseen",
+   "kurz": "Speicherseen",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Der Wasserstand zweier Speicherseen ändert sich gleichmäßig. See A steht zu Beginn bei 48,2 m und fällt jeden Tag um 0,35 m. See B steht zu Beginn bei 36,5 m und steigt jeden Tag um 0,2 m.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie, nach welcher Zeit beide Wasserstände gleich sind, und geben Sie diesen Wasserstand an.\n",
+     "loesung": "$A(t)=-0{,}35t+48{,}2$ und $B(t)=0{,}2t+36{,}5$ mit $t$ in Tagen (1 P)\n\n$-0{,}35t+48{,}2=0{,}2t+36{,}5$ ergibt $t\\approx21{,}27$, also nach gut 21 Tagen. (1 P)\n\n$A(21{,}27)\\approx40{,}8$, der Wasserstand ist dann etwa 40,8 m. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie den Zeitraum, in dem sich die Wasserstände um höchstens 3 m unterscheiden.\n",
+     "loesung": "Unterschied: $A(t)-B(t)=-0{,}55t+11{,}7$ (1 P)\n\n$-0{,}55t+11{,}7=3$ ergibt $t\\approx15{,}8$. (1 P)\n\n$-0{,}55t+11{,}7=-3$ ergibt $t\\approx26{,}7$. (1 P)\n\nEtwa 15,8 bis 26,7 Tage nach Beginn beträgt der Unterschied höchstens 3 m. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 2,
+     "text": "Nach starkem Regen steigt See B schneller: Der Wasserstand nimmt gleichmäßig zu, in 12 Stunden von 36,5 m auf 39,2 m. Berechnen Sie, wie lange es insgesamt dauert, bis er 41 m beträgt.\n",
+     "loesung": "Zunahme je Stunde: $\\frac{39{,}2-36{,}5}{12}=0{,}225$ m (1 P)\n\n$36{,}5+0{,}225t=41$ ergibt $t=20$, also insgesamt 20 Stunden. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-yb7-geraden-mit-parameter",
+   "kurz": "Geraden mit Parameter",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Für jede Zahl $a$ ist die Funktion $g_a(x)=ax-2a+3$ gegeben, außerdem die Funktion $f(x)=-0{,}4x+5$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Zeigen Sie, dass alle Graphen von $g_a$ durch den Punkt $P(2\\mid3)$ verlaufen, und untersuchen Sie, wie $P$ zum Graphen von $f$ liegt.\n",
+     "loesung": "$g_a(2)=2a-2a+3=3$ für jedes $a$ (1 P)\n\n$f(2)=4{,}2>3$, also liegt $P$ unterhalb des Graphen von $f$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie $a$ so, dass $g_a$ die Nullstelle $-4$ hat.\n",
+     "loesung": "$g_a(-4)=-4a-2a+3=0$ (1 P)\n\n$a=0{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie $a$ so, dass sich die Graphen von $g_a$ und $f$ nicht schneiden.\n",
+     "loesung": "Die Steigungen müssen gleich sein: $a=-0{,}4$ (1 P)\n\n$g_{-0{,}4}(x)=-0{,}4x+3{,}8$ hat einen anderen $y$-Achsenabschnitt als $f$, die Graphen sind parallel. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__02"
+     ],
+     "punkte": 2,
+     "text": "Untersuchen Sie, für welche $a$ der Graph von $g_a$ fällt und steiler ist als der Graph von $f$.\n",
+     "loesung": "Der Graph fällt für $a<0$. (1 P)\n\nEr ist steiler, wenn der Betrag der Steigung größer als $0{,}4$ ist, also für $a<-0{,}4$. (1 P)\n"
     }
    ]
   },

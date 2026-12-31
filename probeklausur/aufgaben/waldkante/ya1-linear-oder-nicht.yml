@@ -1,0 +1,60 @@
+id: waldkante-ya1-linear-oder-nicht
+kurz: Linear oder nicht?
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Bei einem linearen Zusammenhang ändert sich der Funktionswert je Einheit in $x$ immer um denselben Betrag.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__01]
+    punkte: 3
+    text: |
+      Untersuchen Sie, welche der beiden Wertetabellen zu einer linearen Funktion gehört.
+
+      $$
+      \begin{array}{l|cccc}
+      x & 2 & 5 & 6 & 10 \\ \hline
+      f(x) & 11 & 5 & 3 & -5
+      \end{array}
+      $$
+
+      $$
+      \begin{array}{l|cccc}
+      x & -2 & 0 & 1 & 5 \\ \hline
+      g(x) & -7 & 1 & 5 & 17
+      \end{array}
+      $$
+    loesung: |
+      $f$: $\frac{5-11}{5-2}=-2$, $\frac{3-5}{6-5}=-2$ und $\frac{-5-3}{10-6}=-2$ (1 P)
+
+      Die Änderung je Einheit ist überall gleich, $f$ ist linear. (1 P)
+
+      $g$: $\frac{1-(-7)}{0-(-2)}=4$ und $\frac{5-1}{1-0}=4$, aber $\frac{17-5}{5-1}=3$. $g$ ist nicht linear. (1 P)
+  - checks: [analysis__lineare-funktionen__01]
+    punkte: 2
+    text: |
+      Entscheiden Sie jeweils, ob der Zusammenhang linear ist, und begründen Sie.
+
+      1. Ein Blatt Papier wird mehrmals hintereinander in der Mitte gefaltet: Dicke in Abhängigkeit von der Anzahl der Faltungen
+      2. Ein Buch wird gedruckt, jedes Blatt ist gleich dick, der Einband ist 4 mm dick: Dicke des Buchs in Abhängigkeit von der Anzahl der Blätter
+    loesung: |
+      Zu 1: nicht linear, denn die Dicke verdoppelt sich bei jeder Faltung. Die Zunahme wird also immer größer. (1 P)
+
+      Zu 2: linear, denn mit jedem Blatt kommt dieselbe Dicke dazu. Der Einband ist nur der Startwert. (1 P)
+  - checks: [analysis__lineare-funktionen__01, analysis__lineare-funktionen__04]
+    punkte: 3
+    text: |
+      Die folgende Wertetabelle soll zu einer linearen Funktion gehören, aber genau ein Funktionswert ist falsch. Bestimmen Sie diesen Wert und berichtigen Sie ihn.
+
+      $$
+      \begin{array}{l|cccc}
+      x & 0 & 2 & 3 & 7 \\ \hline
+      h(x) & 3 & 8 & 11 & 20{,}5
+      \end{array}
+      $$
+    loesung: |
+      Von $x=0$ zu $x=2$: $\frac{8-3}{2}=2{,}5$; von $x=0$ zu $x=7$: $\frac{20{,}5-3}{7}=2{,}5$ (1 P)
+
+      Von $x=0$ zu $x=3$: $\frac{11-3}{3}\ne2{,}5$. Falsch ist also der Wert an der Stelle $3$. (1 P)
+
+      Richtig ist $h(3)=3+3\cdot2{,}5=10{,}5$. (1 P)
