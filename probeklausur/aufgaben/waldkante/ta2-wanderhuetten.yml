@@ -1,0 +1,44 @@
+id: waldkante-ta2-wanderhuetten
+kurz: Wanderhütten
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Zwischen drei Berghütten gibt es Wanderwege. Der Eintrag $w_{ij}$ der Matrix $W$ gibt an, wie viele Minuten man von Hütte $i$ zu Hütte $j$ geht.
+
+  $$
+  W=\begin{pmatrix} 0 & 60 & 110 \\ 50 & 0 & 70 \\ 90 & 55 & 0 \end{pmatrix}
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__01]
+    punkte: 2
+    text: |
+      Geben Sie die Bedeutung von $w_{31}$ an. Erklären Sie auch, warum $w_{13}$ und $w_{31}$ verschieden sein können.
+    loesung: |
+      $w_{31}=90$: Von Hütte 3 zu Hütte 1 geht man 90 Minuten. (1 P)
+
+      $w_{13}$ gehört zum selben Weg in der Gegenrichtung. Bergauf dauert er länger als bergab. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__01]
+    punkte: 2
+    text: |
+      Eine Gruppe startet an Hütte 1, besucht beide anderen Hütten und kehrt zu Hütte 1 zurück. Entscheiden Sie, in welcher Reihenfolge sie am schnellsten ist.
+    loesung: |
+      Über Hütte 2, dann Hütte 3: $w_{12}+w_{23}+w_{31}=60+70+90=220$ Minuten (1 P)
+
+      Über Hütte 3, dann Hütte 2: $w_{13}+w_{32}+w_{21}=110+55+50=215$ Minuten, also ist diese Reihenfolge schneller. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__02]
+    punkte: 3
+    text: |
+      Mit schwerem Gepäck dauert jeder Weg 20 % länger. Außerdem macht die Gruppe auf jedem Weg eine Pause von 10 Minuten. Die Pausen stehen in der Matrix
+
+      $$
+      P=\begin{pmatrix} 0 & 10 & 10 \\ 10 & 0 & 10 \\ 10 & 10 & 0 \end{pmatrix}.
+      $$
+
+      Geben Sie einen Term für die Matrix $G$ der neuen Zeiten an und berechnen Sie $G$.
+    loesung: |
+      $G=1{,}2\cdot W+P$ (1 P)
+
+      $1{,}2\cdot W=\begin{pmatrix} 0 & 72 & 132 \\ 60 & 0 & 84 \\ 108 & 66 & 0 \end{pmatrix}$ (1 P)
+
+      $G=\begin{pmatrix} 0 & 82 & 142 \\ 70 & 0 & 94 \\ 118 & 76 & 0 \end{pmatrix}$ (1 P)

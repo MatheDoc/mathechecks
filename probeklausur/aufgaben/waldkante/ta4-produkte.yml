@@ -1,0 +1,54 @@
+id: waldkante-ta4-produkte
+kurz: Produkte von Matrizen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben sind
+
+  $$
+  A=\begin{pmatrix} 2 & -1 \\ 0 & 3 \\ 1 & 4 \end{pmatrix}, \qquad B=\begin{pmatrix} 1 & -2 & 0 \\ 3 & 1 & -1 \end{pmatrix} \qquad\text{und}\qquad \vec v=\begin{pmatrix} 2 \\ -1 \end{pmatrix}.
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 3
+    text: |
+      Entscheiden Sie, welche der Produkte $A\cdot\vec v$, $B\cdot\vec v$ und $A^2$ definiert sind. Begründen Sie jeweils.
+    loesung: |
+      $A\cdot\vec v$ ist definiert: $A$ hat zwei Spalten, $\vec v$ hat zwei Zeilen. (1 P)
+
+      $B\cdot\vec v$ ist nicht definiert: $B$ hat drei Spalten, $\vec v$ hat nur zwei Zeilen. (1 P)
+
+      $A^2$ ist nicht definiert: $A$ ist nicht quadratisch. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 2
+    text: |
+      Berechnen Sie $B\cdot A$.
+    loesung: |
+      Erste Zeile: $1\cdot2-2\cdot0+0\cdot1=2$ und $1\cdot(-1)-2\cdot3+0\cdot4=-7$ (1 P)
+
+      Zweite Zeile: $3\cdot2+1\cdot0-1\cdot1=5$ und $3\cdot(-1)+1\cdot3-1\cdot4=-4$, also $B\cdot A=\begin{pmatrix} 2 & -7 \\ 5 & -4 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 2
+    text: |
+      Begründen Sie, dass $A\cdot B$ und $B\cdot A$ nicht gleich sein können, ohne $A\cdot B$ zu berechnen.
+    loesung: |
+      $A\cdot B$ ist eine $3\times3$-Matrix, denn $A$ hat drei Zeilen und $B$ drei Spalten. (1 P)
+
+      $B\cdot A$ ist eine $2\times2$-Matrix. Matrizen mit verschiedenen Dimensionen sind nicht gleich. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 2
+    text: |
+      Der Eintrag in Zeile 1 und Spalte 1 des Produkts $\begin{pmatrix} 4 & k \\ 1 & 2 \end{pmatrix}\cdot\begin{pmatrix} 3 \\ 5 \end{pmatrix}$ soll $2$ sein. Bestimmen Sie $k$.
+    loesung: |
+      $4\cdot3+5k=2$ (1 P)
+
+      $5k=-10$, also $k=-2$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 2
+    text: |
+      Für eine Matrix $Y$ ist das Produkt $Y\cdot A$ definiert und eine $4\times2$-Matrix. Bestimmen Sie die Dimension von $Y$ und begründen Sie Ihre Antwort.
+    loesung: |
+      $Y$ hat drei Spalten, weil $A$ drei Zeilen hat. (1 P)
+
+      $Y$ hat so viele Zeilen wie das Produkt, also vier. $Y$ ist eine $4\times3$-Matrix. (1 P)

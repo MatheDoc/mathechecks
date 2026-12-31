@@ -1,0 +1,72 @@
+id: waldkante-ta7-inverse-dreimal-drei
+kurz: Inverse, 3×3
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  In dieser Aufgabe geht es um die Inversen von $3\times3$-Matrizen.
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__05]
+    punkte: 5
+    text: |
+      Berechnen Sie die Inverse von $A=\begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 1 \\ 0 & 1 & -2 \end{pmatrix}$.
+    loesung: |
+      $$
+      \left(\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\ 2 & 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & -2 & 0 & 0 & 1 \end{array}\right)
+      $$
+
+      Ansatz mit der erweiterten Matrix $(A\mid E)$ (1 P)
+
+      $\mathrm{II}-2\cdot\mathrm{I}$: (1 P)
+
+      $$
+      \left(\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\ 0 & 1 & -3 & -2 & 1 & 0 \\ 0 & 1 & -2 & 0 & 0 & 1 \end{array}\right)
+      $$
+
+      $\mathrm{III}-\mathrm{II}$: (1 P)
+
+      $$
+      \left(\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\ 0 & 1 & -3 & -2 & 1 & 0 \\ 0 & 0 & 1 & 2 & -1 & 1 \end{array}\right)
+      $$
+
+      $\mathrm{II}+3\cdot\mathrm{III}$: (1 P)
+
+      $$
+      \left(\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\ 0 & 1 & 0 & 4 & -2 & 3 \\ 0 & 0 & 1 & 2 & -1 & 1 \end{array}\right)
+      $$
+
+      $\mathrm{I}-2\cdot\mathrm{III}$: (1 P)
+
+      $$
+      \left(\begin{array}{ccc|ccc} 1 & 0 & 0 & -3 & 2 & -2 \\ 0 & 1 & 0 & 4 & -2 & 3 \\ 0 & 0 & 1 & 2 & -1 & 1 \end{array}\right)
+      $$
+
+      $A^{-1}=\begin{pmatrix} -3 & 2 & -2 \\ 4 & -2 & 3 \\ 2 & -1 & 1 \end{pmatrix}$
+
+      Andere Reihenfolgen der Umformungen sind ebenso richtig.
+  - checks: [lineare-algebra__matrizenrechnung__05]
+    punkte: 3
+    text: |
+      Die Matrizen
+
+      $$
+      B=\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 2 \\ 1 & 0 & -1 \end{pmatrix} \qquad\text{und}\qquad C=\begin{pmatrix} -1 & 1 & t \\ 2 & t-3 & -2 \\ -1 & 1 & 1 \end{pmatrix}
+      $$
+
+      sind für eine Zahl $t$ zueinander invers. Bestimmen Sie $t$.
+    loesung: |
+      Es muss $B\cdot C=E$ gelten. (1 P)
+
+      Zeile 1 von $B$ mal Spalte 3 von $C$ muss $0$ ergeben: $1\cdot t+1\cdot(-2)+0\cdot1=0$ (1 P)
+
+      $t=2$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__05]
+    punkte: 2
+    text: |
+      Begründen Sie, dass $S=\begin{pmatrix} 1 & -2 & 4 \\ 3 & 0 & 1 \\ 2 & 2 & -3 \end{pmatrix}$ keine Inverse hat.
+    loesung: |
+      Die dritte Zeile ist die zweite Zeile minus die erste: $3-1=2$, $0-(-2)=2$, $1-4=-3$ (1 P)
+
+      Beim Umformen entsteht deshalb links eine Nullzeile, die Einheitsmatrix lässt sich nicht erreichen. (1 P)
+
+      Auch richtig: Die Determinante ist $0$ (Rechnung und Folgerung je 1 P).

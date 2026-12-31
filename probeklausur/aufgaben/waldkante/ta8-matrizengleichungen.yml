@@ -1,0 +1,48 @@
+id: waldkante-ta8-matrizengleichungen
+kurz: Matrizengleichungen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Alle Matrizen in dieser Aufgabe sind quadratisch und haben dieselbe Dimension. Alle benötigten Inversen existieren. $E$ ist die Einheitsmatrix.
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__06]
+    punkte: 2
+    text: |
+      Lösen Sie die Gleichung $C-X\cdot A=B$ nach $X$ auf.
+    loesung: |
+      $X\cdot A=C-B$ (1 P)
+
+      $X=(C-B)\cdot A^{-1}$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__06]
+    punkte: 3
+    text: |
+      Lösen Sie die Gleichung $A\cdot X-B=3\cdot X$ nach $X$ auf.
+    loesung: |
+      $A\cdot X-3\cdot X=B$ (1 P)
+
+      $(A-3\cdot E)\cdot X=B$ (1 P)
+
+      $X=(A-3\cdot E)^{-1}\cdot B$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__06]
+    punkte: 3
+    text: |
+      Gegeben sind $A^{-1}=\begin{pmatrix} 4 & -1 \\ -7 & 2 \end{pmatrix}$ und $B=\begin{pmatrix} 2 & 1 \\ 0 & -1 \end{pmatrix}$. Bestimmen Sie die Matrix $X$, für die $X\cdot A=B$ gilt.
+    loesung: |
+      $X=B\cdot A^{-1}$ (1 P)
+
+      $X=\begin{pmatrix} 2\cdot4+1\cdot(-7) & 2\cdot(-1)+1\cdot2 \\ 0\cdot4-1\cdot(-7) & 0\cdot(-1)-1\cdot2 \end{pmatrix}$ (1 P)
+
+      $X=\begin{pmatrix} 1 & 0 \\ 7 & -2 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__06]
+    punkte: 3
+    text: |
+      Beurteilen Sie die beiden Aussagen. (1) Aus $X\cdot A=B\cdot A$ folgt immer $X=B$. (2) Aus $X\cdot A=A\cdot B$ folgt immer $X=B$.
+    loesung: |
+      Aussage (1) ist richtig: Multipliziert man beide Seiten von rechts mit $A^{-1}$, bleibt $X=B$. (1 P)
+
+      Aussage (2) ist falsch: Aus der Gleichung folgt $X=A\cdot B\cdot A^{-1}$. (1 P)
+
+      Weil es bei Matrizen auf die Reihenfolge der Faktoren ankommt, ist das im Allgemeinen nicht $B$. (1 P)
+
+      Auch richtig für Aussage (2): ein Gegenbeispiel mit Rechnung (je 1 P), etwa $A=\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $B=\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ und $X=\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$.

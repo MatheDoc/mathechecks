@@ -258,6 +258,10 @@ def x(*nummern):
     return {f"stochastik__zufallsgroessen__{n:02d}" for n in nummern}
 
 
+def t(*nummern):
+    return {f"lineare-algebra__matrizenrechnung__{n:02d}" for n in nummern}
+
+
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
@@ -268,7 +272,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__marktgleichgewicht-grundlagen__": "Grundlagen des Marktgleichgewichts",
          "__marktgleichgewicht-vertiefung__": "Marktgleichgewicht und Renten",
          "__differentialrechnung-ganzrationaler-funktionen__": "Differentialrechnung",
-         "__zufallsgroessen__": "Zufallsgrößen"}
+         "__zufallsgroessen__": "Zufallsgrößen",
+         "__matrizenrechnung__": "Matrizenrechnung"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -325,6 +330,10 @@ PILOT = {
     "52-zufallsgroessen-alles": dict(gewaehlt=x(*range(1, 6)), minuten=90),
     "53-zufallsgroessen-ohne-fehlende-werte": dict(gewaehlt=x(1, 2, 3), minuten=45),
     "54-zufallsgroessen-und-binomialverteilung": dict(gewaehlt=x(1, 2, 4) | v(3, 7), minuten=90),
+    "55-matrizenrechnung-alle-aufgaben": dict(gewaehlt=t(*range(1, 7))),
+    "56-matrizenrechnung-alles": dict(gewaehlt=t(*range(1, 7)), minuten=90),
+    "57-matrizenrechnung-ohne-inverse": dict(gewaehlt=t(1, 2, 3), minuten=45),
+    "58-matrizenrechnung-und-produktionsprozesse": dict(gewaehlt=t(3, 4, 6) | m(1, 2, 3), minuten=90),
 }
 
 

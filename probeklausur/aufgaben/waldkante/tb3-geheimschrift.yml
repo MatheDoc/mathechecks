@@ -1,0 +1,50 @@
+id: waldkante-tb3-geheimschrift
+kurz: Geheimschrift
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Zwei Freundinnen verschlüsseln Wörter mit vier Buchstaben. Jeder Buchstabe wird durch seine Nummer im Alphabet ersetzt (A = 1, B = 2, …, Z = 26). Die ersten beiden Zahlen bilden die erste Spalte einer Matrix $N$, die letzten beiden die zweite Spalte. Verschickt wird die Matrix $G=C\cdot N$ mit dem Schlüssel
+
+  $$
+  C=\begin{pmatrix} 5 & 3 \\ 3 & 2 \end{pmatrix}.
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 3
+    text: |
+      Verschlüsseln Sie das Wort WALD.
+    loesung: |
+      $N=\begin{pmatrix} 23 & 12 \\ 1 & 4 \end{pmatrix}$ (1 P)
+
+      $G=C\cdot N=\begin{pmatrix} 5\cdot23+3\cdot1 & 5\cdot12+3\cdot4 \\ 3\cdot23+2\cdot1 & 3\cdot12+2\cdot4 \end{pmatrix}$ (1 P)
+
+      $G=\begin{pmatrix} 118 & 72 \\ 71 & 44 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03, lineare-algebra__matrizenrechnung__04]
+    punkte: 4
+    text: |
+      Eine der beiden erhält die Matrix $G=\begin{pmatrix} 25 & 111 \\ 16 & 68 \end{pmatrix}$. Bestimmen Sie das Wort.
+    loesung: |
+      Aus $G=C\cdot N$ folgt $N=C^{-1}\cdot G$. (1 P)
+
+      $C^{-1}=\begin{pmatrix} 2 & -3 \\ -3 & 5 \end{pmatrix}$ (1 P)
+
+      $N=\begin{pmatrix} 2 & 18 \\ 5 & 7 \end{pmatrix}$ (1 P)
+
+      Die Zahlen $2$, $5$, $18$, $7$ ergeben das Wort BERG. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__04]
+    punkte: 2
+    text: |
+      Als neuer Schlüssel wird $\begin{pmatrix} 6 & 4 \\ 9 & 6 \end{pmatrix}$ vorgeschlagen. Beurteilen Sie diesen Vorschlag.
+    loesung: |
+      Die zweite Zeile ist das 1,5-Fache der ersten, also hat die Matrix keine Inverse. (1 P)
+
+      Damit lässt sich die Verschlüsselung nicht eindeutig rückgängig machen. Der Schlüssel ist ungeeignet. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 2
+    text: |
+      Zur Sicherheit soll jedes Wort zweimal nacheinander mit $C$ verschlüsselt werden. Bestimmen Sie eine Matrix, mit der das in einem Schritt geht.
+    loesung: |
+      Zweimal verschlüsseln heißt $C\cdot(C\cdot N)=C^2\cdot N$. (1 P)
+
+      $C^2=\begin{pmatrix} 34 & 21 \\ 21 & 13 \end{pmatrix}$ (1 P)

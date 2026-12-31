@@ -456,6 +456,48 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "slug": "matrizenrechnung",
+   "titel": "Matrizenrechnung",
+   "checks": [
+    {
+     "id": "lineare-algebra__matrizenrechnung__01",
+     "nr": 1,
+     "kurz": "Matrizen beschreiben",
+     "kann": "Matrizen mit Dimension und Einträgen beschreiben und aus einer Bildungsvorschrift aufstellen."
+    },
+    {
+     "id": "lineare-algebra__matrizenrechnung__02",
+     "nr": 2,
+     "kurz": "Addition und Vielfache",
+     "kann": "Matrizen addieren, subtrahieren und mit einer Zahl multiplizieren."
+    },
+    {
+     "id": "lineare-algebra__matrizenrechnung__03",
+     "nr": 3,
+     "kurz": "Multiplikation",
+     "kann": "entscheiden, ob ein Produkt von Matrizen definiert ist, und Produkte von Matrizen und Vektoren sowie Potenzen von Matrizen berechnen."
+    },
+    {
+     "id": "lineare-algebra__matrizenrechnung__04",
+     "nr": 4,
+     "kurz": "Inverse 2x2",
+     "kann": "prüfen, ob zwei Matrizen zueinander invers sind, und die Inverse einer 2×2-Matrix berechnen."
+    },
+    {
+     "id": "lineare-algebra__matrizenrechnung__05",
+     "nr": 5,
+     "kurz": "Inverse 3x3",
+     "kann": "die Inverse einer 3×3-Matrix berechnen."
+    },
+    {
+     "id": "lineare-algebra__matrizenrechnung__06",
+     "nr": 6,
+     "kurz": "Matrizengleichungen",
+     "kann": "lineare Matrizengleichungen nach der unbekannten Matrix auflösen und lösen."
+    }
+   ]
+  },
+  {
    "slug": "mehrstufige-produktionsprozesse",
    "titel": "Mehrstufige Produktionsprozesse",
    "checks": [
@@ -912,6 +954,108 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Jemand behauptet: „Verdoppelt man die Seitenlänge eines Quadrats, dann verdoppeln sich auch Umfang und Flächeninhalt.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Der Umfang $U(a)=4a$ verdoppelt sich, die Aussage stimmt für den Umfang. (1 P)\n\nFür den Flächeninhalt $A(a)=a^2$ gilt $A(2a)=4a^2$, er vervierfacht sich. Die Aussage ist insgesamt falsch. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ta1-bildungsvorschriften",
+   "kurz": "Bildungsvorschriften",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Eine Matrix lässt sich durch eine Vorschrift für ihre Einträge festlegen. Dabei steht $i$ für die Zeile und $j$ für die Spalte.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Die $2\\times3$-Matrix $A=(a_{ij})$ hat die Einträge $a_{ij}=4i-j^2$. Bestimmen Sie $A$.\n",
+     "loesung": "Erste Zeile: $a_{11}=4-1=3$, $a_{12}=4-4=0$, $a_{13}=4-9=-5$ (1 P)\n\nZweite Zeile: $a_{21}=8-1=7$, $a_{22}=8-4=4$, $a_{23}=8-9=-1$, also $A=\\begin{pmatrix} 3 & 0 & -5 \\\\ 7 & 4 & -1 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 3,
+     "text": "Die $3\\times3$-Matrix $B=(b_{ij})$ hat die Einträge\n\n$$\nb_{ij}=\\begin{cases} i+2j & \\text{für } i<j \\\\ 1 & \\text{für } i=j \\\\ -i & \\text{für } i>j \\end{cases}\n$$\n\nBestimmen Sie $B$.\n",
+     "loesung": "Auf der Hauptdiagonale steht überall $1$. (1 P)\n\nOberhalb: $b_{12}=1+4=5$, $b_{13}=1+6=7$, $b_{23}=2+6=8$ (1 P)\n\nUnterhalb: $b_{21}=-2$, $b_{31}=-3$, $b_{32}=-3$, also $B=\\begin{pmatrix} 1 & 5 & 7 \\\\ -2 & 1 & 8 \\\\ -3 & -3 & 1 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 3,
+     "text": "$C=(c_{ij})$ ist eine $10\\times10$-Matrix mit $c_{ij}=(i-j)^2$. Berechnen Sie $c_{29}$, also den Eintrag in Zeile 2 und Spalte 9, und begründen Sie, dass $C$ genau zehn Nullen enthält.\n",
+     "loesung": "$c_{29}=(2-9)^2=49$ (1 P)\n\n$(i-j)^2$ ist genau dann null, wenn $i=j$ gilt, also nur auf der Hauptdiagonale. (1 P)\n\nDie Hauptdiagonale einer $10\\times10$-Matrix hat zehn Einträge. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ta2-wanderhuetten",
+   "kurz": "Wanderhütten",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Zwischen drei Berghütten gibt es Wanderwege. Der Eintrag $w_{ij}$ der Matrix $W$ gibt an, wie viele Minuten man von Hütte $i$ zu Hütte $j$ geht.\n\n$$\nW=\\begin{pmatrix} 0 & 60 & 110 \\\\ 50 & 0 & 70 \\\\ 90 & 55 & 0 \\end{pmatrix}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie die Bedeutung von $w_{31}$ an. Erklären Sie auch, warum $w_{13}$ und $w_{31}$ verschieden sein können.\n",
+     "loesung": "$w_{31}=90$: Von Hütte 3 zu Hütte 1 geht man 90 Minuten. (1 P)\n\n$w_{13}$ gehört zum selben Weg in der Gegenrichtung. Bergauf dauert er länger als bergab. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 2,
+     "text": "Eine Gruppe startet an Hütte 1, besucht beide anderen Hütten und kehrt zu Hütte 1 zurück. Entscheiden Sie, in welcher Reihenfolge sie am schnellsten ist.\n",
+     "loesung": "Über Hütte 2, dann Hütte 3: $w_{12}+w_{23}+w_{31}=60+70+90=220$ Minuten (1 P)\n\nÜber Hütte 3, dann Hütte 2: $w_{13}+w_{32}+w_{21}=110+55+50=215$ Minuten, also ist diese Reihenfolge schneller. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__02"
+     ],
+     "punkte": 3,
+     "text": "Mit schwerem Gepäck dauert jeder Weg 20 % länger. Außerdem macht die Gruppe auf jedem Weg eine Pause von 10 Minuten. Die Pausen stehen in der Matrix\n\n$$\nP=\\begin{pmatrix} 0 & 10 & 10 \\\\ 10 & 0 & 10 \\\\ 10 & 10 & 0 \\end{pmatrix}.\n$$\n\nGeben Sie einen Term für die Matrix $G$ der neuen Zeiten an und berechnen Sie $G$.\n",
+     "loesung": "$G=1{,}2\\cdot W+P$ (1 P)\n\n$1{,}2\\cdot W=\\begin{pmatrix} 0 & 72 & 132 \\\\ 60 & 0 & 84 \\\\ 108 & 66 & 0 \\end{pmatrix}$ (1 P)\n\n$G=\\begin{pmatrix} 0 & 82 & 142 \\\\ 70 & 0 & 94 \\\\ 118 & 76 & 0 \\end{pmatrix}$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ta3-rechnen-mit-matrizen",
+   "kurz": "Rechnen mit Matrizen",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Gegeben sind die Matrizen $A=\\begin{pmatrix} 1 & 4 \\\\ 0 & -2 \\end{pmatrix}$ und $B=\\begin{pmatrix} 3 & 1 \\\\ 2 & 1 \\end{pmatrix}$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie $3\\cdot A-2\\cdot B$.\n",
+     "loesung": "$3\\cdot A=\\begin{pmatrix} 3 & 12 \\\\ 0 & -6 \\end{pmatrix}$ und $2\\cdot B=\\begin{pmatrix} 6 & 2 \\\\ 4 & 2 \\end{pmatrix}$ (1 P)\n\n$3\\cdot A-2\\cdot B=\\begin{pmatrix} -3 & 10 \\\\ -4 & -8 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie die Matrix $X$, für die $2\\cdot X+A=B$ gilt.\n",
+     "loesung": "$2\\cdot X=B-A=\\begin{pmatrix} 2 & -3 \\\\ 2 & 3 \\end{pmatrix}$ (1 P)\n\n$X=\\begin{pmatrix} 1 & -1{,}5 \\\\ 1 & 1{,}5 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__02"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, ob es Zahlen $r$ und $s$ gibt, für die $r\\cdot A+s\\cdot B=\\begin{pmatrix} -1 & 7 \\\\ -2 & -5 \\end{pmatrix}$ gilt.\n",
+     "loesung": "Eintrag unten links: $0\\cdot r+2s=-2$, also $s=-1$ (1 P)\n\nEintrag oben links: $r+3s=-1$, also $r=2$ (1 P)\n\nDie anderen Einträge passen: $2\\cdot4-1=7$ und $2\\cdot(-2)-1=-5$. Also gibt es solche Zahlen: $r=2$ und $s=-1$. (1 P)\n"
     }
    ]
   },
@@ -1765,6 +1909,90 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Durch ein Gesetz wird der Preis auf 60 GE/ME festgelegt. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.\n",
      "loesung": "Nachfrage: $-8x+68=60$, also $x=1$ ME (1 P)\n\nAngebot: $x^2+2x+12=60$, also $x^2+2x-48=0$ (1 P)\n\n$x=6$ ME ($x=-8$ entfällt) (1 P)\n\nEs entsteht ein Angebotsüberschuss von $6-1=5$ ME. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ta4-produkte",
+   "kurz": "Produkte von Matrizen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben sind\n\n$$\nA=\\begin{pmatrix} 2 & -1 \\\\ 0 & 3 \\\\ 1 & 4 \\end{pmatrix}, \\qquad B=\\begin{pmatrix} 1 & -2 & 0 \\\\ 3 & 1 & -1 \\end{pmatrix} \\qquad\\text{und}\\qquad \\vec v=\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}.\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Entscheiden Sie, welche der Produkte $A\\cdot\\vec v$, $B\\cdot\\vec v$ und $A^2$ definiert sind. Begründen Sie jeweils.\n",
+     "loesung": "$A\\cdot\\vec v$ ist definiert: $A$ hat zwei Spalten, $\\vec v$ hat zwei Zeilen. (1 P)\n\n$B\\cdot\\vec v$ ist nicht definiert: $B$ hat drei Spalten, $\\vec v$ hat nur zwei Zeilen. (1 P)\n\n$A^2$ ist nicht definiert: $A$ ist nicht quadratisch. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie $B\\cdot A$.\n",
+     "loesung": "Erste Zeile: $1\\cdot2-2\\cdot0+0\\cdot1=2$ und $1\\cdot(-1)-2\\cdot3+0\\cdot4=-7$ (1 P)\n\nZweite Zeile: $3\\cdot2+1\\cdot0-1\\cdot1=5$ und $3\\cdot(-1)+1\\cdot3-1\\cdot4=-4$, also $B\\cdot A=\\begin{pmatrix} 2 & -7 \\\\ 5 & -4 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass $A\\cdot B$ und $B\\cdot A$ nicht gleich sein können, ohne $A\\cdot B$ zu berechnen.\n",
+     "loesung": "$A\\cdot B$ ist eine $3\\times3$-Matrix, denn $A$ hat drei Zeilen und $B$ drei Spalten. (1 P)\n\n$B\\cdot A$ ist eine $2\\times2$-Matrix. Matrizen mit verschiedenen Dimensionen sind nicht gleich. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Der Eintrag in Zeile 1 und Spalte 1 des Produkts $\\begin{pmatrix} 4 & k \\\\ 1 & 2 \\end{pmatrix}\\cdot\\begin{pmatrix} 3 \\\\ 5 \\end{pmatrix}$ soll $2$ sein. Bestimmen Sie $k$.\n",
+     "loesung": "$4\\cdot3+5k=2$ (1 P)\n\n$5k=-10$, also $k=-2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Für eine Matrix $Y$ ist das Produkt $Y\\cdot A$ definiert und eine $4\\times2$-Matrix. Bestimmen Sie die Dimension von $Y$ und begründen Sie Ihre Antwort.\n",
+     "loesung": "$Y$ hat drei Spalten, weil $A$ drei Zeilen hat. (1 P)\n\n$Y$ hat so viele Zeilen wie das Produkt, also vier. $Y$ ist eine $4\\times3$-Matrix. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ta6-inverse-zweimal-zwei",
+   "kurz": "Inverse, 2×2",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In dieser Aufgabe geht es um die Inversen von $2\\times2$-Matrizen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Prüfen Sie, ob $P=\\begin{pmatrix} 4 & 3 \\\\ 5 & 4 \\end{pmatrix}$ und $Q=\\begin{pmatrix} 4 & -3 \\\\ -5 & 4 \\end{pmatrix}$ zueinander invers sind.\n",
+     "loesung": "$P\\cdot Q=\\begin{pmatrix} 16-15 & -12+12 \\\\ 20-20 & -15+16 \\end{pmatrix}$ (1 P)\n\n$P\\cdot Q=\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}=E$, also sind $P$ und $Q$ zueinander invers. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__04"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Inverse von $A=\\begin{pmatrix} 3 & 4 \\\\ 4 & 6 \\end{pmatrix}$.\n",
+     "loesung": "$$\n\\left(\\begin{array}{cc|cc} 3 & 4 & 1 & 0 \\\\ 4 & 6 & 0 & 1 \\end{array}\\right)\n$$\n\nAnsatz mit der erweiterten Matrix $(A\\mid E)$ (1 P)\n\n$\\mathrm{II}-\\mathrm{I}$, dann Zeilen tauschen: (1 P)\n\n$$\n\\left(\\begin{array}{cc|cc} 1 & 2 & -1 & 1 \\\\ 3 & 4 & 1 & 0 \\end{array}\\right)\n$$\n\n$\\mathrm{II}-3\\cdot\\mathrm{I}$: (1 P)\n\n$$\n\\left(\\begin{array}{cc|cc} 1 & 2 & -1 & 1 \\\\ 0 & -2 & 4 & -3 \\end{array}\\right)\n$$\n\n$\\mathrm{I}+\\mathrm{II}$, dann $\\mathrm{II}:(-2)$: (1 P)\n\n$$\n\\left(\\begin{array}{cc|cc} 1 & 0 & 3 & -2 \\\\ 0 & 1 & -2 & 1{,}5 \\end{array}\\right)\n$$\n\n$A^{-1}=\\begin{pmatrix} 3 & -2 \\\\ -2 & 1{,}5 \\end{pmatrix}$\n\nAuch richtig: andere Reihenfolgen der Umformungen oder die Formel $A^{-1}=\\frac{1}{ad-bc}\\cdot\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$ (Formel 1 P, $3\\cdot6-4\\cdot4=2$ 1 P, Einsetzen 1 P, Ergebnis 1 P).\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie die Zahl $k$, für die $\\begin{pmatrix} k & 6 \\\\ 10 & 4 \\end{pmatrix}$ keine Inverse hat.\n",
+     "loesung": "$\\mathrm{I}-1{,}5\\cdot\\mathrm{II}$ ergibt die Zeile $k-15$ und $0$. (1 P)\n\nEs gibt keine Inverse, wenn eine Nullzeile entsteht: $k-15=0$, also $k=15$ (1 P)\n\nAuch richtig: über die Determinante $4k-6\\cdot10=0$ (Ansatz und Lösung je 1 P).\n"
     }
    ]
   },
@@ -2719,6 +2947,117 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Durch neue Maschinen können alle Hersteller ihren Preis pro ME bei jeder Menge um denselben Betrag senken. Untersuchen Sie, wie sich dadurch das Marktgleichgewicht und die Konsumentenrente verändern.\n",
      "loesung": "Der Graph von $p_A$ verschiebt sich nach unten, der von $p_N$ bleibt gleich. (1 P)\n\nDer Schnittpunkt wandert nach rechts unten: Die Gleichgewichtsmenge steigt, der Gleichgewichtspreis sinkt. (1 P)\n\nDie Fläche I wird höher und breiter, die Konsumentenrente wird also größer. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ta5-potenzen",
+   "kurz": "Potenzen einer Matrix",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Gegeben ist die Matrix $M=\\begin{pmatrix} 1 & -1 \\\\ 2 & -1 \\end{pmatrix}$. $E$ ist die $2\\times2$-Einheitsmatrix.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Zeigen Sie, dass $M^2=-E$ gilt.\n",
+     "loesung": "$M^2=\\begin{pmatrix} 1 & -1 \\\\ 2 & -1 \\end{pmatrix}\\cdot\\begin{pmatrix} 1 & -1 \\\\ 2 & -1 \\end{pmatrix}=\\begin{pmatrix} 1-2 & -1+1 \\\\ 2-2 & -2+1 \\end{pmatrix}$ (1 P)\n\n$M^2=\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}=-E$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Es gilt $M^2=-E$. Bestimmen Sie damit $M^4$ und $M^{101}$.\n",
+     "loesung": "$M^4=M^2\\cdot M^2=(-E)\\cdot(-E)=E$ (1 P)\n\n$M^{100}=(M^4)^{25}=E$ (1 P)\n\n$M^{101}=M^{100}\\cdot M=M=\\begin{pmatrix} 1 & -1 \\\\ 2 & -1 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03",
+      "lineare-algebra__matrizenrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Es gilt $M^2=-E$. Begründen Sie damit, dass $-M$ die Inverse von $M$ ist.\n",
+     "loesung": "$-M$ ist die Inverse, wenn $M\\cdot(-M)=E$ gilt. (1 P)\n\n$M\\cdot(-M)=-M^2=-(-E)=E$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ta7-inverse-dreimal-drei",
+   "kurz": "Inverse, 3×3",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In dieser Aufgabe geht es um die Inversen von $3\\times3$-Matrizen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__05"
+     ],
+     "punkte": 5,
+     "text": "Berechnen Sie die Inverse von $A=\\begin{pmatrix} 1 & 0 & 2 \\\\ 2 & 1 & 1 \\\\ 0 & 1 & -2 \\end{pmatrix}$.\n",
+     "loesung": "$$\n\\left(\\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\\\ 2 & 1 & 1 & 0 & 1 & 0 \\\\ 0 & 1 & -2 & 0 & 0 & 1 \\end{array}\\right)\n$$\n\nAnsatz mit der erweiterten Matrix $(A\\mid E)$ (1 P)\n\n$\\mathrm{II}-2\\cdot\\mathrm{I}$: (1 P)\n\n$$\n\\left(\\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\\\ 0 & 1 & -3 & -2 & 1 & 0 \\\\ 0 & 1 & -2 & 0 & 0 & 1 \\end{array}\\right)\n$$\n\n$\\mathrm{III}-\\mathrm{II}$: (1 P)\n\n$$\n\\left(\\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\\\ 0 & 1 & -3 & -2 & 1 & 0 \\\\ 0 & 0 & 1 & 2 & -1 & 1 \\end{array}\\right)\n$$\n\n$\\mathrm{II}+3\\cdot\\mathrm{III}$: (1 P)\n\n$$\n\\left(\\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 4 & -2 & 3 \\\\ 0 & 0 & 1 & 2 & -1 & 1 \\end{array}\\right)\n$$\n\n$\\mathrm{I}-2\\cdot\\mathrm{III}$: (1 P)\n\n$$\n\\left(\\begin{array}{ccc|ccc} 1 & 0 & 0 & -3 & 2 & -2 \\\\ 0 & 1 & 0 & 4 & -2 & 3 \\\\ 0 & 0 & 1 & 2 & -1 & 1 \\end{array}\\right)\n$$\n\n$A^{-1}=\\begin{pmatrix} -3 & 2 & -2 \\\\ 4 & -2 & 3 \\\\ 2 & -1 & 1 \\end{pmatrix}$\n\nAndere Reihenfolgen der Umformungen sind ebenso richtig.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__05"
+     ],
+     "punkte": 3,
+     "text": "Die Matrizen\n\n$$\nB=\\begin{pmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 2 \\\\ 1 & 0 & -1 \\end{pmatrix} \\qquad\\text{und}\\qquad C=\\begin{pmatrix} -1 & 1 & t \\\\ 2 & t-3 & -2 \\\\ -1 & 1 & 1 \\end{pmatrix}\n$$\n\nsind für eine Zahl $t$ zueinander invers. Bestimmen Sie $t$.\n",
+     "loesung": "Es muss $B\\cdot C=E$ gelten. (1 P)\n\nZeile 1 von $B$ mal Spalte 3 von $C$ muss $0$ ergeben: $1\\cdot t+1\\cdot(-2)+0\\cdot1=0$ (1 P)\n\n$t=2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__05"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass $S=\\begin{pmatrix} 1 & -2 & 4 \\\\ 3 & 0 & 1 \\\\ 2 & 2 & -3 \\end{pmatrix}$ keine Inverse hat.\n",
+     "loesung": "Die dritte Zeile ist die zweite Zeile minus die erste: $3-1=2$, $0-(-2)=2$, $1-4=-3$ (1 P)\n\nBeim Umformen entsteht deshalb links eine Nullzeile, die Einheitsmatrix lässt sich nicht erreichen. (1 P)\n\nAuch richtig: Die Determinante ist $0$ (Rechnung und Folgerung je 1 P).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ta8-matrizengleichungen",
+   "kurz": "Matrizengleichungen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Alle Matrizen in dieser Aufgabe sind quadratisch und haben dieselbe Dimension. Alle benötigten Inversen existieren. $E$ ist die Einheitsmatrix.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 2,
+     "text": "Lösen Sie die Gleichung $C-X\\cdot A=B$ nach $X$ auf.\n",
+     "loesung": "$X\\cdot A=C-B$ (1 P)\n\n$X=(C-B)\\cdot A^{-1}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 3,
+     "text": "Lösen Sie die Gleichung $A\\cdot X-B=3\\cdot X$ nach $X$ auf.\n",
+     "loesung": "$A\\cdot X-3\\cdot X=B$ (1 P)\n\n$(A-3\\cdot E)\\cdot X=B$ (1 P)\n\n$X=(A-3\\cdot E)^{-1}\\cdot B$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 3,
+     "text": "Gegeben sind $A^{-1}=\\begin{pmatrix} 4 & -1 \\\\ -7 & 2 \\end{pmatrix}$ und $B=\\begin{pmatrix} 2 & 1 \\\\ 0 & -1 \\end{pmatrix}$. Bestimmen Sie die Matrix $X$, für die $X\\cdot A=B$ gilt.\n",
+     "loesung": "$X=B\\cdot A^{-1}$ (1 P)\n\n$X=\\begin{pmatrix} 2\\cdot4+1\\cdot(-7) & 2\\cdot(-1)+1\\cdot2 \\\\ 0\\cdot4-1\\cdot(-7) & 0\\cdot(-1)-1\\cdot2 \\end{pmatrix}$ (1 P)\n\n$X=\\begin{pmatrix} 1 & 0 \\\\ 7 & -2 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 3,
+     "text": "Beurteilen Sie die beiden Aussagen. (1) Aus $X\\cdot A=B\\cdot A$ folgt immer $X=B$. (2) Aus $X\\cdot A=A\\cdot B$ folgt immer $X=B$.\n",
+     "loesung": "Aussage (1) ist richtig: Multipliziert man beide Seiten von rechts mit $A^{-1}$, bleibt $X=B$. (1 P)\n\nAussage (2) ist falsch: Aus der Gleichung folgt $X=A\\cdot B\\cdot A^{-1}$. (1 P)\n\nWeil es bei Matrizen auf die Reihenfolge der Faktoren ankommt, ist das im Allgemeinen nicht $B$. (1 P)\n\nAuch richtig für Aussage (2): ein Gegenbeispiel mit Rechnung (je 1 P), etwa $A=\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$, $B=\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ und $X=\\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$.\n"
     }
    ]
   },
@@ -3745,6 +4084,48 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-tb1-handballturnier",
+   "kurz": "Handballturnier",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Bei einem Handballturnier spielen vier Teams. In der Hinrunde spielt jedes Team einmal gegen jedes andere. In der Matrix $H$ stehen die Ergebnisse der Hinrunde. Die Zeilen gehören zu den Teams 1 bis 4, die Spalten der Reihe nach zur Anzahl der Siege, der Unentschieden und der Niederlagen.\n\n$$\nH=\\begin{pmatrix} 1 & 2 & 0 \\\\ 2 & 0 & 1 \\\\ 1 & 1 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie die Dimension von $H$ und die Bedeutung von $h_{12}$ an. Erklären Sie, warum die Summe der Einträge in jeder Zeile gleich ist.\n",
+     "loesung": "$H$ ist eine $4\\times3$-Matrix. (1 P)\n\n$h_{12}=2$: Team 1 hat zweimal unentschieden gespielt. (1 P)\n\nJedes Team hat drei Spiele gemacht, jedes davon endet mit Sieg, Unentschieden oder Niederlage. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "In der Rückrunde spielt wieder jedes Team gegen jedes andere. Die Ergebnisse sind $R=\\begin{pmatrix} 2 & 0 & 1 \\\\ 1 & 1 & 1 \\\\ 2 & 1 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix}$. Bestimmen Sie die Matrix für das gesamte Turnier und geben Sie an, welche Teams dieselbe Bilanz haben.\n",
+     "loesung": "$H+R=\\begin{pmatrix} 3 & 2 & 1 \\\\ 3 & 1 & 2 \\\\ 3 & 2 & 1 \\\\ 0 & 1 & 5 \\end{pmatrix}$ (1 P)\n\nTeam 1 und Team 3 haben dieselbe Bilanz: 3 Siege, 2 Unentschieden, 1 Niederlage. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 4,
+     "text": "Für einen Sieg gibt es 2 Punkte, für ein Unentschieden 1 Punkt und für eine Niederlage 0 Punkte. Zur Diskussion steht eine zweite Regel mit 3 Punkten für einen Sieg, sonst bleibt alles gleich. Berechnen Sie mit einem einzigen Matrizenprodukt die Punkte aller Teams nach der Hinrunde für beide Regeln. Vergleichen Sie, wer jeweils vorn liegt.\n",
+     "loesung": "Punkte je Regel in den Spalten: $P=\\begin{pmatrix} 2 & 3 \\\\ 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$ (1 P)\n\n$H\\cdot P=\\begin{pmatrix} 4 & 5 \\\\ 4 & 6 \\\\ 3 & 4 \\\\ 1 & 1 \\end{pmatrix}$ (1 P)\n\nNach der ersten Regel liegen Team 1 und Team 2 mit je 4 Punkten gemeinsam vorn. (1 P)\n\nNach der zweiten Regel liegt Team 2 mit 6 Punkten allein vorn. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie $\\begin{pmatrix} 1 & 1 & 1 & 1 \\end{pmatrix}\\cdot H$ und geben Sie die Bedeutung des Ergebnisses an. Erklären Sie, warum der erste und der dritte Eintrag gleich sein müssen.\n",
+     "loesung": "$\\begin{pmatrix} 1 & 1 & 1 & 1 \\end{pmatrix}\\cdot H=\\begin{pmatrix} 4 & 4 & 4 \\end{pmatrix}$ (1 P)\n\nDas Produkt gibt an, wie viele Siege, Unentschieden und Niederlagen alle Teams zusammen haben. (1 P)\n\nZu jedem Sieg gehört eine Niederlage des Gegners, also gibt es gleich viele Siege und Niederlagen. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-xb5-weg-zur-arbeit",
    "kurz": "Zwei Wege zur Arbeit",
    "teil": "B",
@@ -4207,6 +4588,117 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "In einem heißen Sommer legt der Staat den Preis auf 28 GE/ME fest. Untersuchen Sie, welche Marktsituation dadurch entsteht, und berechnen Sie den Überschuss.\n",
      "loesung": "Nachgefragte Menge: $p_N(x)=28$, also $x\\approx27{,}51$ ME (1 P)\n\nAngebotene Menge: $p_A(x)=28$, also $x\\approx14{,}72$ ME (1 P)\n\nNachfrageüberschuss von etwa $27{,}51-14{,}72=12{,}79$ ME (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-tb3-geheimschrift",
+   "kurz": "Geheimschrift",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Zwei Freundinnen verschlüsseln Wörter mit vier Buchstaben. Jeder Buchstabe wird durch seine Nummer im Alphabet ersetzt (A = 1, B = 2, …, Z = 26). Die ersten beiden Zahlen bilden die erste Spalte einer Matrix $N$, die letzten beiden die zweite Spalte. Verschickt wird die Matrix $G=C\\cdot N$ mit dem Schlüssel\n\n$$\nC=\\begin{pmatrix} 5 & 3 \\\\ 3 & 2 \\end{pmatrix}.\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Verschlüsseln Sie das Wort WALD.\n",
+     "loesung": "$N=\\begin{pmatrix} 23 & 12 \\\\ 1 & 4 \\end{pmatrix}$ (1 P)\n\n$G=C\\cdot N=\\begin{pmatrix} 5\\cdot23+3\\cdot1 & 5\\cdot12+3\\cdot4 \\\\ 3\\cdot23+2\\cdot1 & 3\\cdot12+2\\cdot4 \\end{pmatrix}$ (1 P)\n\n$G=\\begin{pmatrix} 118 & 72 \\\\ 71 & 44 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03",
+      "lineare-algebra__matrizenrechnung__04"
+     ],
+     "punkte": 4,
+     "text": "Eine der beiden erhält die Matrix $G=\\begin{pmatrix} 25 & 111 \\\\ 16 & 68 \\end{pmatrix}$. Bestimmen Sie das Wort.\n",
+     "loesung": "Aus $G=C\\cdot N$ folgt $N=C^{-1}\\cdot G$. (1 P)\n\n$C^{-1}=\\begin{pmatrix} 2 & -3 \\\\ -3 & 5 \\end{pmatrix}$ (1 P)\n\n$N=\\begin{pmatrix} 2 & 18 \\\\ 5 & 7 \\end{pmatrix}$ (1 P)\n\nDie Zahlen $2$, $5$, $18$, $7$ ergeben das Wort BERG. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "Als neuer Schlüssel wird $\\begin{pmatrix} 6 & 4 \\\\ 9 & 6 \\end{pmatrix}$ vorgeschlagen. Beurteilen Sie diesen Vorschlag.\n",
+     "loesung": "Die zweite Zeile ist das 1,5-Fache der ersten, also hat die Matrix keine Inverse. (1 P)\n\nDamit lässt sich die Verschlüsselung nicht eindeutig rückgängig machen. Der Schlüssel ist ungeeignet. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Zur Sicherheit soll jedes Wort zweimal nacheinander mit $C$ verschlüsselt werden. Bestimmen Sie eine Matrix, mit der das in einem Schritt geht.\n",
+     "loesung": "Zweimal verschlüsseln heißt $C\\cdot(C\\cdot N)=C^2\\cdot N$. (1 P)\n\n$C^2=\\begin{pmatrix} 34 & 21 \\\\ 21 & 13 \\end{pmatrix}$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-tb6-graustufenbild",
+   "kurz": "Graustufenbild",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Ein digitales Graustufenbild besteht aus kleinen Quadraten, den Pixeln. Es lässt sich als Matrix speichern: Jeder Eintrag gibt die Helligkeit eines Pixels an, von 0 (schwarz) bis 255 (weiß). Die Matrix $B$ gehört zu einem Bildausschnitt mit $3\\times3$ Pixeln.\n\n$$\nB=\\begin{pmatrix} 200 & 120 & 40 \\\\ 160 & 80 & 0 \\\\ 240 & 100 & 60 \\end{pmatrix}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__01"
+     ],
+     "punkte": 3,
+     "text": "Ein anderes Bild hat 4 Zeilen und 6 Spalten. Für die Helligkeit in Zeile $i$ und Spalte $j$ gilt $v_{ij}=30i+20j$. Bestimmen Sie die Helligkeit des dunkelsten und des hellsten Pixels und geben Sie an, wo die beiden im Bild liegen. Begründen Sie.\n",
+     "loesung": "Die Einträge werden größer, wenn $i$ oder $j$ größer wird. (1 P)\n\nDunkelstes Pixel: $v_{11}=30+20=50$, oben links (1 P)\n\nHellstes Pixel: $v_{46}=120+120=240$, unten rechts (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Beim Negativ eines Bildes wird aus jeder Helligkeit $h$ die Helligkeit $255-h$. $J$ ist die $3\\times3$-Matrix, in der jeder Eintrag 1 ist. Geben Sie einen Term mit $J$ und $B$ für das Negativ des Bildausschnitts an und berechnen Sie es.\n",
+     "loesung": "$255\\cdot J-B$ (1 P)\n\n$255\\cdot J-B=\\begin{pmatrix} 55 & 135 & 215 \\\\ 95 & 175 & 255 \\\\ 15 & 155 & 195 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 4,
+     "text": "Gegeben ist $S=\\begin{pmatrix} 0 & 0 & 1 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\end{pmatrix}$. Berechnen Sie $B\\cdot S$ und beschreiben Sie, was mit dem Bild geschieht. Untersuchen Sie auch, was bei $S\\cdot B$ geschieht.\n",
+     "loesung": "$B\\cdot S=\\begin{pmatrix} 40 & 120 & 200 \\\\ 0 & 80 & 160 \\\\ 60 & 100 & 240 \\end{pmatrix}$ (1 P)\n\nDie Reihenfolge der Spalten wird umgekehrt. Das Bild wird gespiegelt, links und rechts sind vertauscht. (1 P)\n\n$S\\cdot B=\\begin{pmatrix} 240 & 100 & 60 \\\\ 160 & 80 & 0 \\\\ 200 & 120 & 40 \\end{pmatrix}$ (1 P)\n\nHier wird die Reihenfolge der Zeilen umgekehrt, oben und unten sind vertauscht. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-tb7-kletterhalle",
+   "kurz": "Kletterhalle",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Eine Kletterhalle verkauft Tageskarten für Erwachsene und für Jugendliche. In der Matrix $A$ steht, wie viele Karten an einem Wochenende verkauft wurden. Die erste Zeile gehört zu den Erwachsenen, die zweite zu den Jugendlichen. Die erste Spalte gehört zum Samstag, die zweite zum Sonntag.\n\n$$\nA=\\begin{pmatrix} 40 & 25 \\\\ 30 & 50 \\end{pmatrix}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 4,
+     "text": "Am Samstag wurden 830 € eingenommen, am Sonntag 800 €. Die Preise stehen im Zeilenvektor $\\vec p$. Bestimmen Sie die Preise mithilfe einer Matrizengleichung.\n",
+     "loesung": "$\\vec p\\cdot A=\\begin{pmatrix} 830 & 800 \\end{pmatrix}$ (1 P)\n\n$\\vec p=\\begin{pmatrix} 830 & 800 \\end{pmatrix}\\cdot A^{-1}$ (1 P)\n\n$\\vec p=\\begin{pmatrix} 14 & 9 \\end{pmatrix}$ (1 P)\n\nErwachsene zahlen 14 €, Jugendliche 9 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "Die Halle überlegt, von Erwachsenen 15 € und von Jugendlichen 8 € zu verlangen. Berechnen Sie mit einem Matrizenprodukt, wie viel sie damit bei gleichen Besucherzahlen am ganzen Wochenende eingenommen hätte.\n",
+     "loesung": "$\\begin{pmatrix} 15 & 8 \\end{pmatrix}\\cdot A$ (1 P)\n\n$=\\begin{pmatrix} 840 & 775 \\end{pmatrix}$ (1 P)\n\nZusammen sind das $840+775=1\\,615$, also 1 615 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__04"
+     ],
+     "punkte": 2,
+     "text": "An einem anderen Wochenende werden die Karten in der Matrix $\\begin{pmatrix} 20 & 40 \\\\ 15 & 30 \\end{pmatrix}$ festgehalten. Begründen Sie, dass sich aus den Einnahmen dieser beiden Tage die Preise nicht eindeutig bestimmen lassen.\n",
+     "loesung": "Die zweite Spalte ist das Doppelte der ersten, die Matrix hat also keine Inverse. (1 P)\n\nAm Sonntag wird doppelt so viel eingenommen wie am Samstag. Die zweite Angabe liefert nichts Neues, für zwei unbekannte Preise reicht eine Bedingung nicht. (1 P)\n"
     }
    ]
   },
@@ -4999,6 +5491,118 @@ window.PROBEKLAUSUR = {
      "punkte": 5,
      "text": "Der Wert von $w$ steigt von 100 auf 150, also um 50 %. Untersuchen Sie, ob auch die Produzentenrente um 50 % steigt.\n",
      "loesung": "$w=100$: $x_G\\approx28{,}91$ ME und $p_G\\approx23{,}56$ GE/ME (1 P)\n\n$PR=x_G\\cdot p_G-\\int_0^{x_G}p_A(x)\\,dx\\approx167{,}1$ GE (1 P)\n\n$w=150$: $x_G\\approx35{,}04$ ME und $p_G\\approx26{,}02$ GE/ME (1 P)\n\n$PR\\approx245{,}5$ GE (1 P)\n\n$\\frac{245{,}5}{167{,}1}\\approx1{,}469$: Die Produzentenrente steigt nur um etwa 47 %, also nicht ganz um 50 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-tb2-verkauf-in-drei-laeden",
+   "kurz": "Verkauf in drei Läden",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH verkauft Kocher, Brotdosen und Trinkflaschen in drei Läden. Die Matrizen $V$ und $W$ geben an, wie viel Stück in zwei Wochen verkauft wurden: $V$ in der ersten, $W$ in der zweiten Woche. Die Zeilen gehören zu den Läden 1 bis 3, die Spalten der Reihe nach zu Kochern, Brotdosen und Trinkflaschen.\n\n$$\nV=\\begin{pmatrix} 4 & 10 & 6 \\\\ 2 & 5 & 4 \\\\ 3 & 8 & 5 \\end{pmatrix} \\qquad W=\\begin{pmatrix} 5 & 8 & 6 \\\\ 3 & 4 & 5 \\\\ 2 & 6 & 3 \\end{pmatrix}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 3,
+     "text": "In der ersten Woche kostet ein Kocher 35 €, eine Brotdose 12 € und eine Trinkflasche 18 €. Berechnen Sie mit einem Matrizenprodukt, wie viel jeder Laden in dieser Woche mit den drei Produkten einnimmt.\n",
+     "loesung": "$V\\cdot\\begin{pmatrix} 35 \\\\ 12 \\\\ 18 \\end{pmatrix}$ (1 P)\n\n$=\\begin{pmatrix} 368 \\\\ 202 \\\\ 291 \\end{pmatrix}$ (1 P)\n\nLaden 1 nimmt 368 € ein, Laden 2 nimmt 202 € ein und Laden 3 nimmt 291 € ein. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__02"
+     ],
+     "punkte": 2,
+     "text": "Die Firma rechnet damit, dass in der dritten Woche jeder Laden von jedem Produkt so viel verkauft wie im Mittel der ersten beiden Wochen. Berechnen Sie die zugehörige Matrix.\n",
+     "loesung": "$\\frac12\\cdot(V+W)$ mit $V+W=\\begin{pmatrix} 9 & 18 & 12 \\\\ 5 & 9 & 9 \\\\ 5 & 14 & 8 \\end{pmatrix}$ (1 P)\n\n$\\frac12\\cdot(V+W)=\\begin{pmatrix} 4{,}5 & 9 & 6 \\\\ 2{,}5 & 4{,}5 & 4{,}5 \\\\ 2{,}5 & 7 & 4 \\end{pmatrix}$ (1 P)\n\nHalbe Stückzahlen sind als Mittelwerte zu verstehen.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__05",
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 4,
+     "text": "In der zweiten Woche gelten neue Preise, die in allen Läden gleich sind. Mit den drei Produkten nimmt Laden 1 damit 372 € ein, Laden 2 nimmt 233 € ein und Laden 3 nimmt 197 € ein. Bestimmen Sie die neuen Preise mithilfe einer Matrizengleichung.\n",
+     "loesung": "Mit den Preisen als Spaltenvektor $\\vec p$: $W\\cdot\\vec p=\\begin{pmatrix} 372 \\\\ 233 \\\\ 197 \\end{pmatrix}$ (1 P)\n\n$\\vec p=W^{-1}\\cdot\\begin{pmatrix} 372 \\\\ 233 \\\\ 197 \\end{pmatrix}$ (1 P)\n\n$\\vec p=\\begin{pmatrix} 34 \\\\ 14 \\\\ 15 \\end{pmatrix}$ (1 P)\n\nEin Kocher kostet 34 €, eine Brotdose 14 € und eine Trinkflasche 15 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__03"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie $\\begin{pmatrix} 1 & 1 & 1 \\end{pmatrix}\\cdot V$ und geben Sie die Bedeutung des Ergebnisses an.\n",
+     "loesung": "$\\begin{pmatrix} 1 & 1 & 1 \\end{pmatrix}\\cdot V=\\begin{pmatrix} 9 & 23 & 15 \\end{pmatrix}$ (1 P)\n\nIn der ersten Woche wurden in allen Läden zusammen 9 Kocher, 23 Brotdosen und 15 Trinkflaschen verkauft. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-tb4-inverse-mit-parameter",
+   "kurz": "Inverse mit Parameter",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Für jede reelle Zahl $t$ ist die Matrix $A_t=\\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 1 & t \\\\ 1 & 0 & 2 \\end{pmatrix}$ gegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__05"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie die Inverse von $A_{-2}$, also für $t=-2$.\n",
+     "loesung": "$A_{-2}=\\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 1 & -2 \\\\ 1 & 0 & 2 \\end{pmatrix}$ (1 P)\n\n$A_{-2}^{-1}=\\begin{pmatrix} -1 & 2 & 2 \\\\ 1 & -1 & -1 \\\\ 0{,}5 & -1 & -0{,}5 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__05"
+     ],
+     "punkte": 4,
+     "text": "Untersuchen Sie, für welche Werte von $t$ die Matrix $A_t$ eine Inverse hat.\n",
+     "loesung": "$\\mathrm{III}-\\mathrm{I}$ ergibt die Zeile $0$, $-2$, $2$. (1 P)\n\n$\\mathrm{III}+2\\cdot\\mathrm{II}$ ergibt die Zeile $0$, $0$, $2+2t$. (1 P)\n\nEine Nullzeile entsteht genau für $2+2t=0$, also für $t=-1$. (1 P)\n\n$A_t$ hat für alle $t\\ne-1$ eine Inverse. (1 P)\n\nAuch richtig: über die Determinante $2+2t$ (Determinante 2 P, Folgerung 2 P).\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__05",
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie den Vektor $\\vec x$, für den $A_0\\cdot\\vec x=\\begin{pmatrix} 4 \\\\ 3 \\\\ 6 \\end{pmatrix}$ gilt.\n",
+     "loesung": "$\\vec x=A_0^{-1}\\cdot\\begin{pmatrix} 4 \\\\ 3 \\\\ 6 \\end{pmatrix}$ mit $A_0=\\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 2 \\end{pmatrix}$ (1 P)\n\n$A_0^{-1}=\\begin{pmatrix} 1 & -2 & 0 \\\\ 0 & 1 & 0 \\\\ -0{,}5 & 1 & 0{,}5 \\end{pmatrix}$ (1 P)\n\n$\\vec x=\\begin{pmatrix} -2 \\\\ 3 \\\\ 4 \\end{pmatrix}$ (1 P)\n\nAuch richtig: mit einem Gleichungssystem.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-tb5-gleichungen-untersuchen",
+   "kurz": "Gleichungen untersuchen",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In allen Gleichungen steht $X$ für eine $2\\times2$-Matrix. $E$ ist die $2\\times2$-Einheitsmatrix.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 4,
+     "text": "Gegeben sind $A=\\begin{pmatrix} 7 & 2 \\\\ 7 & 5 \\end{pmatrix}$ und $B=\\begin{pmatrix} 2 & 1 \\\\ -1 & 0 \\end{pmatrix}$. Bestimmen Sie $X$ so, dass $X\\cdot A-2\\cdot X=B$ gilt.\n",
+     "loesung": "$X\\cdot(A-2\\cdot E)=B$ (1 P)\n\n$X=B\\cdot(A-2\\cdot E)^{-1}$ (1 P)\n\n$A-2\\cdot E=\\begin{pmatrix} 5 & 2 \\\\ 7 & 3 \\end{pmatrix}$ und $(A-2\\cdot E)^{-1}=\\begin{pmatrix} 3 & -2 \\\\ -7 & 5 \\end{pmatrix}$ (1 P)\n\n$X=\\begin{pmatrix} -1 & 1 \\\\ -3 & 2 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 2,
+     "text": "$F$ ist eine invertierbare $2\\times2$-Matrix und $H$ eine beliebige $2\\times2$-Matrix. Lösen Sie die Gleichung $F^{-1}\\cdot(F\\cdot X+F)=H$ nach $X$ auf und vereinfachen Sie so weit wie möglich.\n",
+     "loesung": "$F^{-1}\\cdot F\\cdot X+F^{-1}\\cdot F=X+E$ (1 P)\n\n$X+E=H$, also $X=H-E$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__matrizenrechnung__06"
+     ],
+     "punkte": 3,
+     "text": "Gegeben ist die Gleichung $S\\cdot X=T$ mit $S=\\begin{pmatrix} 1 & 3 \\\\ 2 & 6 \\end{pmatrix}$ und $T=\\begin{pmatrix} 4 & 1 \\\\ 8 & 2 \\end{pmatrix}$. Zeigen Sie, dass man sie nicht mit $S^{-1}$ lösen kann, und geben Sie trotzdem zwei verschiedene Lösungen an.\n",
+     "loesung": "Die zweite Zeile von $S$ ist das Doppelte der ersten, also gibt es $S^{-1}$ nicht. (1 P)\n\nMit $X=\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ muss $a+3c=4$ und $b+3d=1$ gelten. Die zweite Zeile liefert dieselben Bedingungen.\n\nErste Lösung, zum Beispiel $X=\\begin{pmatrix} 4 & 1 \\\\ 0 & 0 \\end{pmatrix}$ (1 P)\n\nZweite Lösung, zum Beispiel $X=\\begin{pmatrix} 1 & -2 \\\\ 1 & 1 \\end{pmatrix}$ (1 P)\n\nAndere Matrizen, die beide Bedingungen erfüllen, sind ebenso richtig.\n"
     }
    ]
   },

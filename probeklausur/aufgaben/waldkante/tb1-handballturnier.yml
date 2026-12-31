@@ -1,0 +1,52 @@
+id: waldkante-tb1-handballturnier
+kurz: Handballturnier
+teil: B
+anspruch: 1
+firma: false
+einleitung: |
+  Bei einem Handballturnier spielen vier Teams. In der Hinrunde spielt jedes Team einmal gegen jedes andere. In der Matrix $H$ stehen die Ergebnisse der Hinrunde. Die Zeilen gehören zu den Teams 1 bis 4, die Spalten der Reihe nach zur Anzahl der Siege, der Unentschieden und der Niederlagen.
+
+  $$
+  H=\begin{pmatrix} 1 & 2 & 0 \\ 2 & 0 & 1 \\ 1 & 1 & 1 \\ 0 & 1 & 2 \end{pmatrix}
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__01]
+    punkte: 3
+    text: |
+      Geben Sie die Dimension von $H$ und die Bedeutung von $h_{12}$ an. Erklären Sie, warum die Summe der Einträge in jeder Zeile gleich ist.
+    loesung: |
+      $H$ ist eine $4\times3$-Matrix. (1 P)
+
+      $h_{12}=2$: Team 1 hat zweimal unentschieden gespielt. (1 P)
+
+      Jedes Team hat drei Spiele gemacht, jedes davon endet mit Sieg, Unentschieden oder Niederlage. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__02]
+    punkte: 2
+    text: |
+      In der Rückrunde spielt wieder jedes Team gegen jedes andere. Die Ergebnisse sind $R=\begin{pmatrix} 2 & 0 & 1 \\ 1 & 1 & 1 \\ 2 & 1 & 0 \\ 0 & 0 & 3 \end{pmatrix}$. Bestimmen Sie die Matrix für das gesamte Turnier und geben Sie an, welche Teams dieselbe Bilanz haben.
+    loesung: |
+      $H+R=\begin{pmatrix} 3 & 2 & 1 \\ 3 & 1 & 2 \\ 3 & 2 & 1 \\ 0 & 1 & 5 \end{pmatrix}$ (1 P)
+
+      Team 1 und Team 3 haben dieselbe Bilanz: 3 Siege, 2 Unentschieden, 1 Niederlage. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 4
+    text: |
+      Für einen Sieg gibt es 2 Punkte, für ein Unentschieden 1 Punkt und für eine Niederlage 0 Punkte. Zur Diskussion steht eine zweite Regel mit 3 Punkten für einen Sieg, sonst bleibt alles gleich. Berechnen Sie mit einem einzigen Matrizenprodukt die Punkte aller Teams nach der Hinrunde für beide Regeln. Vergleichen Sie, wer jeweils vorn liegt.
+    loesung: |
+      Punkte je Regel in den Spalten: $P=\begin{pmatrix} 2 & 3 \\ 1 & 1 \\ 0 & 0 \end{pmatrix}$ (1 P)
+
+      $H\cdot P=\begin{pmatrix} 4 & 5 \\ 4 & 6 \\ 3 & 4 \\ 1 & 1 \end{pmatrix}$ (1 P)
+
+      Nach der ersten Regel liegen Team 1 und Team 2 mit je 4 Punkten gemeinsam vorn. (1 P)
+
+      Nach der zweiten Regel liegt Team 2 mit 6 Punkten allein vorn. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 3
+    text: |
+      Berechnen Sie $\begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}\cdot H$ und geben Sie die Bedeutung des Ergebnisses an. Erklären Sie, warum der erste und der dritte Eintrag gleich sein müssen.
+    loesung: |
+      $\begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}\cdot H=\begin{pmatrix} 4 & 4 & 4 \end{pmatrix}$ (1 P)
+
+      Das Produkt gibt an, wie viele Siege, Unentschieden und Niederlagen alle Teams zusammen haben. (1 P)
+
+      Zu jedem Sieg gehört eine Niederlage des Gegners, also gibt es gleich viele Siege und Niederlagen. (1 P)

@@ -1,0 +1,42 @@
+id: waldkante-tb4-inverse-mit-parameter
+kurz: Inverse mit Parameter
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Für jede reelle Zahl $t$ ist die Matrix $A_t=\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & t \\ 1 & 0 & 2 \end{pmatrix}$ gegeben.
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Inverse von $A_{-2}$, also für $t=-2$.
+    loesung: |
+      $A_{-2}=\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & -2 \\ 1 & 0 & 2 \end{pmatrix}$ (1 P)
+
+      $A_{-2}^{-1}=\begin{pmatrix} -1 & 2 & 2 \\ 1 & -1 & -1 \\ 0{,}5 & -1 & -0{,}5 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__05]
+    punkte: 4
+    text: |
+      Untersuchen Sie, für welche Werte von $t$ die Matrix $A_t$ eine Inverse hat.
+    loesung: |
+      $\mathrm{III}-\mathrm{I}$ ergibt die Zeile $0$, $-2$, $2$. (1 P)
+
+      $\mathrm{III}+2\cdot\mathrm{II}$ ergibt die Zeile $0$, $0$, $2+2t$. (1 P)
+
+      Eine Nullzeile entsteht genau für $2+2t=0$, also für $t=-1$. (1 P)
+
+      $A_t$ hat für alle $t\ne-1$ eine Inverse. (1 P)
+
+      Auch richtig: über die Determinante $2+2t$ (Determinante 2 P, Folgerung 2 P).
+  - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie den Vektor $\vec x$, für den $A_0\cdot\vec x=\begin{pmatrix} 4 \\ 3 \\ 6 \end{pmatrix}$ gilt.
+    loesung: |
+      $\vec x=A_0^{-1}\cdot\begin{pmatrix} 4 \\ 3 \\ 6 \end{pmatrix}$ mit $A_0=\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 2 \end{pmatrix}$ (1 P)
+
+      $A_0^{-1}=\begin{pmatrix} 1 & -2 & 0 \\ 0 & 1 & 0 \\ -0{,}5 & 1 & 0{,}5 \end{pmatrix}$ (1 P)
+
+      $\vec x=\begin{pmatrix} -2 \\ 3 \\ 4 \end{pmatrix}$ (1 P)
+
+      Auch richtig: mit einem Gleichungssystem.

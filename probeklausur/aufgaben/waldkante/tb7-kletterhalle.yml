@@ -1,0 +1,42 @@
+id: waldkante-tb7-kletterhalle
+kurz: Kletterhalle
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Eine Kletterhalle verkauft Tageskarten für Erwachsene und für Jugendliche. In der Matrix $A$ steht, wie viele Karten an einem Wochenende verkauft wurden. Die erste Zeile gehört zu den Erwachsenen, die zweite zu den Jugendlichen. Die erste Spalte gehört zum Samstag, die zweite zum Sonntag.
+
+  $$
+  A=\begin{pmatrix} 40 & 25 \\ 30 & 50 \end{pmatrix}
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__06]
+    punkte: 4
+    text: |
+      Am Samstag wurden 830 € eingenommen, am Sonntag 800 €. Die Preise stehen im Zeilenvektor $\vec p$. Bestimmen Sie die Preise mithilfe einer Matrizengleichung.
+    loesung: |
+      $\vec p\cdot A=\begin{pmatrix} 830 & 800 \end{pmatrix}$ (1 P)
+
+      $\vec p=\begin{pmatrix} 830 & 800 \end{pmatrix}\cdot A^{-1}$ (1 P)
+
+      $\vec p=\begin{pmatrix} 14 & 9 \end{pmatrix}$ (1 P)
+
+      Erwachsene zahlen 14 €, Jugendliche 9 €. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 3
+    text: |
+      Die Halle überlegt, von Erwachsenen 15 € und von Jugendlichen 8 € zu verlangen. Berechnen Sie mit einem Matrizenprodukt, wie viel sie damit bei gleichen Besucherzahlen am ganzen Wochenende eingenommen hätte.
+    loesung: |
+      $\begin{pmatrix} 15 & 8 \end{pmatrix}\cdot A$ (1 P)
+
+      $=\begin{pmatrix} 840 & 775 \end{pmatrix}$ (1 P)
+
+      Zusammen sind das $840+775=1\,615$, also 1 615 €. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__04]
+    punkte: 2
+    text: |
+      An einem anderen Wochenende werden die Karten in der Matrix $\begin{pmatrix} 20 & 40 \\ 15 & 30 \end{pmatrix}$ festgehalten. Begründen Sie, dass sich aus den Einnahmen dieser beiden Tage die Preise nicht eindeutig bestimmen lassen.
+    loesung: |
+      Die zweite Spalte ist das Doppelte der ersten, die Matrix hat also keine Inverse. (1 P)
+
+      Am Sonntag wird doppelt so viel eingenommen wie am Samstag. Die zweite Angabe liefert nichts Neues, für zwei unbekannte Preise reicht eine Bedingung nicht. (1 P)
