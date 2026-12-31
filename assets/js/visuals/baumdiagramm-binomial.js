@@ -7,7 +7,7 @@
  * Returns {data, layout} ready for plotlyRender().
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261228-achsen";
+import { themeTextColor } from "./plotly-defaults.js?v=20270102-strich";
 
 export function buildBaumdiagrammBinomialFigure({ n = 3, p = 0.5, k = null }) {
     const nodes = {};

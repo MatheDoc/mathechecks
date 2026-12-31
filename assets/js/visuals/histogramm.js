@@ -8,7 +8,7 @@
  * When omitted all bars use a neutral colour (task mode).
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261228-achsen";
+import { themeTextColor } from "./plotly-defaults.js?v=20270102-strich";
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */

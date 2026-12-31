@@ -4,7 +4,7 @@
  * squared residuals drawn as actual squares (side length = |residual|).
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261228-achsen";
+import { themeTextColor } from "./plotly-defaults.js?v=20270102-strich";
 
 /** Fixed, almost linear point cloud (least squares optimum: m = 0.85, b = 1.25). */
 export const REGRESSION_MINIMIERUNG_PUNKTE = [

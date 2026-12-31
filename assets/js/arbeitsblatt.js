@@ -16,11 +16,11 @@
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
 // Lösungen bei den Aufgaben (zweiter Schalter): modules/arbeitsblatt-loesungen.js. Antworten der Bausteine stehen dafür
 // am Feld: data-wert (Lücke, Zelle), data-richtig (Ankreuzkästchen).
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20270102-kurven";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20270102-kurven";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20270102-strich";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20270102-strich";
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
-import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261228-achsen";
+import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20270102-strich";
 import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261229-zeile";
 import { loesungenUmschalter } from "./modules/arbeitsblatt-loesungen.js?v=20261230-loesung";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";

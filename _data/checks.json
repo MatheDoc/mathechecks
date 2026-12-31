@@ -1928,6 +1928,16 @@
                 "cue": "Betriebsminimum bei $x_0$",
                 "frage": "Das Betriebsminimum liegt bei $x_0$. Welche Gleichung liefert das?",
                 "response": "$k_v'(x_0)=0$, nicht $K'(x_0)=0$"
+            },
+            {
+                "cue": "Betriebsoptimum bei $x_0$",
+                "frage": "Das Betriebsoptimum liegt bei $x_0$. Welche Gleichung liefert das?",
+                "response": "$k'(x_0)=0$ mit $k'(x)=2ax+b-\\frac{d}{x^2}$"
+            },
+            {
+                "cue": "Preisuntergrenze $P$ bei der Menge $x_0$",
+                "frage": "Zu einer Preisuntergrenze $P$ ist auch die Menge $x_0$ bekannt. Welche Gleichung liefert sie kurzfristig, welche langfristig?",
+                "response": "kurzfristig: $k_v(x_0)=P$, langfristig: $k(x_0)=P$"
             }
         ]
     },

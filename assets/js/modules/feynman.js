@@ -17,8 +17,8 @@ import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluatio
 import { initCheckStage } from "./ui/check-stage.js?v=20270101-verlauf";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20270102-kurven";
-import { vennKontext } from "../visuals/venn.js?v=20270102-kurven";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20270102-strich";
+import { vennKontext } from "../visuals/venn.js?v=20270102-strich";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 
 const FY_BEISPIEL_CACHE = new Map();

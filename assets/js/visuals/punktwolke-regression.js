@@ -1,4 +1,4 @@
-import { themeTextColor } from "./plotly-defaults.js?v=20261228-achsen";
+import { themeTextColor } from "./plotly-defaults.js?v=20270102-strich";
 
 const REGRESSION_TYPES = [
     {

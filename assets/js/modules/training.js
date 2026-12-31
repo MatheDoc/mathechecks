@@ -16,9 +16,9 @@ import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.
 import { updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
 import { initCheckStage } from "./ui/check-stage.js?v=20270101-verlauf";
 import { createAufgabenwahl } from "./ui/aufgabenwahl.js?v=20261227-umbau";
-import { registerKiPrompt, selectTool } from "./ui/tool-panel.js?v=20270102-kurven";
+import { registerKiPrompt, selectTool } from "./ui/tool-panel.js?v=20270102-strich";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261227-umbau";
-import { vennKontext } from "../visuals/venn.js?v=20270102-kurven";
+import { vennKontext } from "../visuals/venn.js?v=20270102-strich";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261227-umbau";
 import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";

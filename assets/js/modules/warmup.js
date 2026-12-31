@@ -6,12 +6,12 @@
 // die Reiter, #check-<Nummer> oder ?check_id=.
 // Format und Leitlinien: _data/warmup/README.md
 
-import { buildGraphFigure } from "../visuals/graph.js?v=20261228-achsen";
+import { buildGraphFigure } from "../visuals/graph.js?v=20270102-strich";
 import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
-import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20261228-achsen";
-import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20270102-kurven";
+import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js?v=20270102-strich";
+import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20270102-strich";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261228-achsen";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20270102-strich";
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { initCheckStage } from "./ui/check-stage.js?v=20270101-verlauf";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";

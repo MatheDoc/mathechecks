@@ -3,16 +3,15 @@
 Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`8a656d97`), ohne Anmeldung, in Edge ohne Fenster. Zwei unabhängige Prüfer ohne Projektkontext. Nur Offenes.
 
 - **Aufgabentexte:** alle 120 Aufgaben der sechs Sammlungen gelesen und nachgerechnet, Check 3 an den gezeichneten Funktionen. Keine falsche Lösung. Behoben: Preisuntergrenzen in Check 3 haben höchstens 10 % Toleranz (vorher bis 26 %); Lösungen in Check 6 auf zwei Stellen gerundet, wie verlangt; Aufgabensatz in Check 1.
-- **Schüler** (Handy): Training zu Check 1, 3 und 5, dazu Warm-Up und Test zu Check 3. Ziel erreicht, keine Sackgasse. Behoben: $k$ ist jetzt in Warm-Up, Beispiel, Training und Skript orange und $k_v$ grün (vorher wechselnd); im Beispiel zu Check 5 stand das Gleichungssystem am Handy außerhalb des Bilds; missverständlicher Satz zu $k$ im Warm-Up zu Check 3.
+- **Schüler** (Handy): Training zu Check 1, 3 und 5, dazu Warm-Up und Test zu Check 3. Ziel erreicht, keine Sackgasse. Behoben: $k$ ist jetzt in Warm-Up, Beispiel, Training und Skript orange und $k_v$ grün (vorher wechselnd); im Beispiel zu Check 5 stand das Gleichungssystem am Handy außerhalb des Bilds; missverständlicher Satz zu $k$ im Warm-Up zu Check 3; Tipps zu Check 5 nennen jetzt auch die Gleichungen zu Betriebsoptimum und Preisuntergrenzen (15 der 20 Aufgaben geben sie vor).
+- **Diagramme** (alle Lernbereiche), behoben: Beim Antippen steht jetzt `(14,93 | 45,24)` statt `(14,93, 45,24)`.
 
 ## Offen (Vorschläge)
 
 | Nr. | Wo | Schwere | Befund | Vorschlag | Aufwand |
 |---|---|---|---|---|---|
-| 1 | Tipps und Beispiel Check 5 | wichtig | 15 der 20 Aufgaben geben das Betriebsoptimum oder eine Preisuntergrenze vor. Tipps und Beispiel zeigen nur das Betriebsminimum; die Bedingungen stehen nur im Skript. | Zwei Tipps ergänzen: Betriebsoptimum bei $x_0$ ($k'(x_0)=0$) und Preisuntergrenze $P$ (Wert von $k_v$ bzw. $k$). Sie werden auch Recall-Karten. | klein |
-| 2 | Abschlusskarte Training (alle Lernbereiche) | klein | Unter 90 % oder nach „Lösungen zeigen“ fehlt „Wiederholen“, weil „Noch eine Aufgabe“ dasselbe tut. Dieselbe Aufgabe noch einmal zu rechnen geht nicht direkt. | Mit der nächsten empfohlenen Aktion klären | klein |
-| 3 | Training Check 6, Aufgaben 2, 3, 10 | klein | Der Konkurrenzpreis liegt weit unter der langfristigen Preisuntergrenze (Aufgabe 2: 4 gegen mindestens 30 GE/ME). Die Rechnung stimmt. | Kleinere Fixkosten; ändert Zahlen und die Lösung im Arbeitsblatt | mittel |
-| 4 | Diagramme im Training (alle Lernbereiche) | klein | Beim Antippen steht „(14,93, 45,24)“, das Trennkomma wirkt wie ein Dezimalkomma. | Senkrechter Strich als Trenner | klein |
+| 1 | Abschlusskarte Training (alle Lernbereiche) | klein | Unter 90 % oder nach „Lösungen zeigen“ fehlt „Wiederholen“, weil „Noch eine Aufgabe“ dasselbe tut. Dieselbe Aufgabe noch einmal zu rechnen geht nicht direkt. | Mit der nächsten empfohlenen Aktion klären | klein |
+| 2 | Training Check 6, Aufgaben 2, 3, 10 | klein | Der Konkurrenzpreis liegt weit unter der langfristigen Preisuntergrenze (Aufgabe 2: 4 gegen mindestens 30 GE/ME). Die Rechnung stimmt. | Kleinere Fixkosten; ändert Zahlen und die Lösung im Arbeitsblatt | mittel |
 
 ## Verworfen
 

@@ -247,6 +247,17 @@ function mitAchsenname(achse) {
     return title?.text ? { automargin: true, ...achse, title: { standoff: 8, ...title } } : { ...achse, title };
 }
 
+/** Hinweis beim Antippen einer Kurve oder eines Punkts als (x | y). Plotlys eigenes „(14,93, 45,24)“ trennt mit
+ * Komma und liest sich neben dem Dezimalkomma schlecht. Eigene hovertemplate und abgeschaltete Hinweise bleiben. */
+function hinweisSetzen(trace) {
+    if (!trace || trace.hovertemplate || (trace.type && trace.type !== "scatter")) return;
+    const info = trace.hoverinfo || "all";
+    if (!["all", "name+x+y", "text+x+y", "x+y"].includes(info)) return;
+    const text = trace.text && (info === "all" || info === "text+x+y") ? "<br>%{text}" : "";
+    const name = trace.name && (info === "all" || info === "name+x+y") ? "" : "<extra></extra>";
+    trace.hovertemplate = `(%{x} | %{y})${text}${name}`;
+}
+
 export function plotlyRender(container, data, layout = {}, config = {}) {
     const textColor = themeTextColor();
     const surfaceColor = themeSurfaceColor();
@@ -333,6 +344,8 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
     gitterAchsen.forEach((name) => {
         Object.assign(mergedLayout[name], gitterAchse(name, mergedLayout[name].range, el?.clientWidth || 0));
     });
+
+    if (Array.isArray(data)) data.forEach(hinweisSetzen);
 
     return window.Plotly.newPlot(el || container, data, mergedLayout, mergedConfig)
         .then((plotEl) => {
