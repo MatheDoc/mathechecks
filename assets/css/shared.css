@@ -2,7 +2,7 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/aufgabe.css?v=20261229-skript";
+@import "../../../aufgaben/runtime/aufgabe.css?v=20270102-rand";
 @import "../../../aufgaben/runtime/feld.css?v=20261229-blau";
 @import "../../../aufgaben/runtime/baum.css?v=20270101-verlauf";
 @import "./modul-abschluss.css?v=20261229-leiste";
@@ -200,7 +200,8 @@ table {
 }
 
 /* Passt eine Tabelle oder Formel in Aufgabe, Beispiel oder Skript nicht, zeigt eine Schattierung am Rand, dass es dort weitergeht:
-   Die Abdeckungen in der Farbe des Untergrunds scrollen mit, die Schattierung bleibt stehen */
+   Die Abdeckungen in der Farbe des Untergrunds scrollen mit, die Schattierung bleibt stehen. Sie liegt 1px weiter innen, sonst blitzt sie bei gebrochenen
+   Pixelmaßen am Rand der Abdeckung hervor */
 .check-card__runtime-task .table-scroll,
 .mod-script-content .table-scroll,
 .check-card__runtime-task mjx-container[display="true"],
@@ -211,8 +212,8 @@ table {
   background:
     linear-gradient(to right, var(--tabellengrund, var(--card-surface-1)) 40%, transparent) left / 44px 100% no-repeat local,
     linear-gradient(to left, var(--tabellengrund, var(--card-surface-1)) 40%, transparent) right / 44px 100% no-repeat local,
-    linear-gradient(to right, var(--randton), transparent) left / 18px 100% no-repeat scroll,
-    linear-gradient(to left, var(--randton), transparent) right / 18px 100% no-repeat scroll;
+    linear-gradient(to right, var(--randton), transparent) 1px center / 18px calc(100% - 2px) no-repeat scroll,
+    linear-gradient(to left, var(--randton), transparent) calc(100% - 1px) center / 18px calc(100% - 2px) no-repeat scroll;
 }
 
 .table-scroll>table {

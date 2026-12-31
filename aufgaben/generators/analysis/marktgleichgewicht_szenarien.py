@@ -8,6 +8,9 @@ Jedes Szenario beschreibt einen Markt mit vielen Anbietern und Nachfragern
 - ``teilmarkt``: Satz, mit dem ein Anbieter einen Teilmarkt mit höherem Preis
   bildet (Abschöpfung der Konsumentenrente).
 
+Für Aufgaben mit staatlich festgelegtem Preis gibt es die eigene Liste
+``EINGRIFF_SZENARIEN`` (ohne ``teilmarkt``).
+
 Die Sätze enthalten keine Zahlen. Einheiten bleiben abstrakt (ME, GE), wie in
 den Abiturprüfungen. Unternehmen und Produkte lehnen sich an den Szenario-Pool
 der ganzrationalen ökonomischen Funktionen an.
@@ -26,11 +29,11 @@ from dataclasses import dataclass
 class MarktSzenario:
     produkt: str
     markt: str
-    teilmarkt: str
+    teilmarkt: str = ""
 
     def preis_festgelegt(self, preis: str) -> str:
         """Satz für einen staatlich festgelegten Preis (Preis als fertiger Text)."""
-        return f"Durch einen staatlichen Eingriff wird der Preis für {self.produkt} auf {preis} GE/ME festgelegt."
+        return f"Der Staat legt den Preis für {self.produkt} auf {preis} GE/ME fest."
 
 
 SZENARIEN: tuple[MarktSzenario, ...] = (
@@ -51,7 +54,7 @@ SZENARIEN: tuple[MarktSzenario, ...] = (
     ),
     MarktSzenario(
         produkt="Bluetooth-Lautsprecher",
-        markt="Bluetooth-Lautsprecher werden von vielen Herstellern angeboten, die sich kaum voneinander unterscheiden.",
+        markt="Viele Hersteller bieten Bluetooth-Lautsprecher an, die sich kaum voneinander unterscheiden.",
         teilmarkt="Die Klangwerk AG bietet ihren neuen Lautsprecher vor dem offiziellen Verkaufsstart zu einem höheren Preis an.",
     ),
     MarktSzenario(
@@ -97,7 +100,54 @@ SZENARIEN: tuple[MarktSzenario, ...] = (
 )
 
 
-def szenario_folge(seed: int | None, count: int) -> list[MarktSzenario]:
+# Märkte, auf denen ein staatlich festgelegter Preis denkbar ist (Grundnahrungsmittel, Energie, Gesundheit).
+EINGRIFF_SZENARIEN: tuple[MarktSzenario, ...] = (
+    MarktSzenario(
+        produkt="Speisekartoffeln",
+        markt="Auf dem Markt für Speisekartoffeln treffen viele landwirtschaftliche Betriebe auf viele Großhändler.",
+    ),
+    MarktSzenario(
+        produkt="Weizenmehl",
+        markt="Weizenmehl wird von vielen Mühlen hergestellt und von vielen Bäckereien gekauft.",
+    ),
+    MarktSzenario(
+        produkt="Milch",
+        markt="Milch wird von vielen Bauernhöfen angeboten und von vielen Molkereien gekauft.",
+    ),
+    MarktSzenario(
+        produkt="Brot",
+        markt="Auf dem Markt für Brot gibt es viele Bäckereien und sehr viele Kundinnen und Kunden.",
+    ),
+    MarktSzenario(
+        produkt="Reis",
+        markt="Auf dem Markt für Reis treffen viele Anbaubetriebe auf viele Großhändler.",
+    ),
+    MarktSzenario(
+        produkt="Zucker",
+        markt="Zucker wird von vielen Herstellern angeboten und von vielen Lebensmittelbetrieben gekauft.",
+    ),
+    MarktSzenario(
+        produkt="Speiseöl",
+        markt="Auf dem Markt für Speiseöl konkurrieren viele Ölmühlen um zahlreiche Kundinnen und Kunden.",
+    ),
+    MarktSzenario(
+        produkt="Heizöl",
+        markt="Heizöl wird von vielen Händlern angeboten und von vielen Haushalten gekauft.",
+    ),
+    MarktSzenario(
+        produkt="Strom",
+        markt="Auf dem Strommarkt gibt es viele Anbieter und sehr viele Haushalte, die Strom kaufen.",
+    ),
+    MarktSzenario(
+        produkt="Atemschutzmasken",
+        markt="Atemschutzmasken werden von vielen Herstellern angeboten und von vielen Apotheken gekauft.",
+    ),
+)
+
+
+def szenario_folge(
+    seed: int | None, count: int, szenarien: tuple[MarktSzenario, ...] = SZENARIEN
+) -> list[MarktSzenario]:
     """Liefert ``count`` Szenarien, möglichst ohne Wiederholung hintereinander.
 
     Eigener Zufallsgenerator, damit die übrigen Zufallszahlen eines Generators
@@ -106,7 +156,7 @@ def szenario_folge(seed: int | None, count: int) -> list[MarktSzenario]:
     rng = random.Random(f"marktgleichgewicht-szenario-{seed}")
     folge: list[MarktSzenario] = []
     while len(folge) < count:
-        runde = list(SZENARIEN)
+        runde = list(szenarien)
         rng.shuffle(runde)
         folge.extend(runde)
     return folge[:count]

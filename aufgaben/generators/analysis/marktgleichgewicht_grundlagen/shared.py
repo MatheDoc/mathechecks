@@ -95,6 +95,7 @@ def _kennzahlen_items(
     tolerance: float | None = None,
     x_tolerance: float | None = None,
     y_tolerance: float | None = None,
+    price_tolerance_share: float = 1.0,
 ) -> list[tuple[str, str]]:
     # Backward compatibility for older callers that pass a single tolerance value.
     if tolerance is not None:
@@ -106,12 +107,15 @@ def _kennzahlen_items(
     x_tol = 0.5 if x_tolerance is None else x_tolerance
     y_tol = 0.5 if y_tolerance is None else y_tolerance
 
+    def preis(value: float) -> str:
+        return _num_tol(value, min(y_tol, price_tolerance_share * value))
+
     return [
-        ("den Mindestangebotspreis.", _num_tol(min_price, y_tol)),
-        ("den Höchstpreis.", _num_tol(max_price, y_tol)),
+        ("den Mindestangebotspreis.", preis(min_price)),
+        ("den Höchstpreis.", preis(max_price)),
         ("die Sättigungsmenge.", _num_tol(sat_quantity, x_tol)),
         ("die Gleichgewichtsmenge.", _num_tol(eq_quantity, x_tol)),
-        ("den Gleichgewichtspreis.", _num_tol(eq_price, y_tol)),
+        ("den Gleichgewichtspreis.", preis(eq_price)),
     ]
 
 

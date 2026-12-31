@@ -31,7 +31,8 @@
     margin-top: 0;
 }
 
-.task-intro-column .intro > :last-child {
+/* Nicht bei Formeln: Nach ihnen folgt meist noch Text („Bestimme“), den :last-child nicht mitzählt */
+.task-intro-column .intro > :last-child:not(mjx-container) {
     margin-bottom: 0;
 }
 

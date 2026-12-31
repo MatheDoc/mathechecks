@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Auf dem Buchmarkt konkurrieren viele Verlage mit ihren Romanen um die Leserinnen und Leser. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Buchmarkt konkurrieren viele Verlage mit ihren Romanen um die Leserinnen und Leser. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -9,7 +9,7 @@
       "den Gleichgewichtspreis."
     ],
     "antworten": [
-      "{1:NUMERICAL:=17:2}",
+      "{1:NUMERICAL:=17:1,7}",
       "{1:NUMERICAL:=110:2}",
       "{1:NUMERICAL:=35,4839:1}",
       "{1:NUMERICAL:=23,3083:1}",
@@ -51,7 +51,7 @@
     }
   },
   {
-    "einleitung": "Fahrradanhänger werden von vielen Herstellern angeboten und von vielen Familien gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Fahrradanhänger werden von vielen Herstellern angeboten und von vielen Familien gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -102,7 +102,7 @@
     }
   },
   {
-    "einleitung": "Auf dem Markt für Fruchtsaft konkurrieren viele Keltereien. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Markt für Fruchtsaft konkurrieren viele Keltereien. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -111,22 +111,22 @@
       "den Gleichgewichtspreis."
     ],
     "antworten": [
-      "{1:NUMERICAL:=1,2:0,5}",
-      "{1:NUMERICAL:=30:0,5}",
-      "{1:NUMERICAL:=150:2,5}",
-      "{1:NUMERICAL:=27,9612:2,5}",
-      "{1:NUMERICAL:=24,4078:0,5}"
+      "{1:NUMERICAL:=8:0,5}",
+      "{1:NUMERICAL:=18:0,5}",
+      "{1:NUMERICAL:=18,75:0,5}",
+      "{1:NUMERICAL:=8,6957:0,5}",
+      "{1:NUMERICAL:=9,6522:0,5}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "market-curves",
         "params": {
-          "supplySlope": 0.8300000000000001,
-          "demandSlope": 0.2,
-          "minPrice": 1.2000000000000002,
-          "maxPrice": 30.0,
-          "maxX": 175.0
+          "supplySlope": 0.19,
+          "demandSlope": 0.96,
+          "minPrice": 8.0,
+          "maxPrice": 18.0,
+          "maxX": 25.0
         },
         "points": 220,
         "layout": {
@@ -135,14 +135,14 @@
             "title": "Menge x",
             "range": [
               0,
-              175.0
+              25.0
             ]
           },
           "yaxis": {
             "title": "Preis p",
             "range": [
               0,
-              35.0
+              20.0
             ]
           }
         },
@@ -153,7 +153,7 @@
     }
   },
   {
-    "einleitung": "Auf dem Markt für Speisekartoffeln treffen viele landwirtschaftliche Betriebe auf viele Großhändler. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Markt für Speisekartoffeln treffen viele landwirtschaftliche Betriebe auf viele Großhändler. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -204,7 +204,7 @@
     }
   },
   {
-    "einleitung": "Auf dem Markt für Espressobohnen konkurrieren viele Röstereien um zahlreiche Kundinnen und Kunden. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Markt für Espressobohnen konkurrieren viele Röstereien um zahlreiche Kundinnen und Kunden. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -255,7 +255,7 @@
     }
   },
   {
-    "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -306,7 +306,7 @@
     }
   },
   {
-    "einleitung": "Bluetooth-Lautsprecher werden von vielen Herstellern angeboten, die sich kaum voneinander unterscheiden. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Viele Hersteller bieten Bluetooth-Lautsprecher an, die sich kaum voneinander unterscheiden. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -357,7 +357,7 @@
     }
   },
   {
-    "einleitung": "Standard-Solarmodule werden von vielen Herstellern angeboten und von vielen Installationsbetrieben gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Standard-Solarmodule werden von vielen Herstellern angeboten und von vielen Installationsbetrieben gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -366,21 +366,21 @@
       "den Gleichgewichtspreis."
     ],
     "antworten": [
-      "{1:NUMERICAL:=1:5}",
-      "{1:NUMERICAL:=170:5}",
-      "{1:NUMERICAL:=278,6885:5}",
-      "{1:NUMERICAL:=134,127:5}",
-      "{1:NUMERICAL:=88,1825:5}"
+      "{1:NUMERICAL:=20:2}",
+      "{1:NUMERICAL:=150:2,5}",
+      "{1:NUMERICAL:=294,1176:5}",
+      "{1:NUMERICAL:=110,1695:5}",
+      "{1:NUMERICAL:=93,8136:2,5}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "market-curves",
         "params": {
-          "supplySlope": 0.65,
-          "demandSlope": 0.61,
-          "minPrice": 1.0,
-          "maxPrice": 170.0,
+          "supplySlope": 0.67,
+          "demandSlope": 0.51,
+          "minPrice": 20.0,
+          "maxPrice": 150.0,
           "maxX": 350.0
         },
         "points": 220,
@@ -397,7 +397,7 @@
             "title": "Preis p",
             "range": [
               0,
-              200.0
+              175.0
             ]
           }
         },
@@ -408,7 +408,7 @@
     }
   },
   {
-    "einleitung": "Holzbausteine werden von vielen Spielwarenherstellern angeboten. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Holzbausteine werden von vielen Spielwarenherstellern angeboten. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -459,7 +459,7 @@
     }
   },
   {
-    "einleitung": "Auf dem Markt für Laufschuhe im mittleren Preissegment gibt es viele Anbieter und Nachfrager. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Markt für Laufschuhe im mittleren Preissegment gibt es viele Anbieter und Nachfrager. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -510,7 +510,7 @@
     }
   },
   {
-    "einleitung": "Weizenmehl wird von vielen Mühlen hergestellt und von vielen Bäckereien gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Weizenmehl wird von vielen Mühlen hergestellt und von vielen Bäckereien gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -561,7 +561,7 @@
     }
   },
   {
-    "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -612,7 +612,7 @@
     }
   },
   {
-    "einleitung": "Auf dem Buchmarkt konkurrieren viele Verlage mit ihren Romanen um die Leserinnen und Leser. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Buchmarkt konkurrieren viele Verlage mit ihren Romanen um die Leserinnen und Leser. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -621,7 +621,7 @@
       "den Gleichgewichtspreis."
     ],
     "antworten": [
-      "{1:NUMERICAL:=8,7:1}",
+      "{1:NUMERICAL:=8,7:0,87}",
       "{1:NUMERICAL:=59:1}",
       "{1:NUMERICAL:=131,1111:2,5}",
       "{1:NUMERICAL:=49,802:2,5}",
@@ -663,7 +663,7 @@
     }
   },
   {
-    "einleitung": "Auf dem Markt für Laufschuhe im mittleren Preissegment gibt es viele Anbieter und Nachfrager. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Markt für Laufschuhe im mittleren Preissegment gibt es viele Anbieter und Nachfrager. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -672,22 +672,22 @@
       "den Gleichgewichtspreis."
     ],
     "antworten": [
-      "{1:NUMERICAL:=2,6:2}",
-      "{1:NUMERICAL:=87:2}",
-      "{1:NUMERICAL:=511,7647:10}",
-      "{1:NUMERICAL:=115,6164:10}",
-      "{1:NUMERICAL:=67,3452:2}"
+      "{1:NUMERICAL:=7,5:0,75}",
+      "{1:NUMERICAL:=64:2}",
+      "{1:NUMERICAL:=70,3297:2}",
+      "{1:NUMERICAL:=14,0898:2}",
+      "{1:NUMERICAL:=51,1783:2}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "market-curves",
         "params": {
-          "supplySlope": 0.56,
-          "demandSlope": 0.17,
-          "minPrice": 2.6,
-          "maxPrice": 87.0,
-          "maxX": 600.0
+          "supplySlope": 3.1,
+          "demandSlope": 0.91,
+          "minPrice": 7.5,
+          "maxPrice": 64.0,
+          "maxX": 80.0
         },
         "points": 220,
         "layout": {
@@ -696,7 +696,58 @@
             "title": "Menge x",
             "range": [
               0,
-              600.0
+              80.0
+            ]
+          },
+          "yaxis": {
+            "title": "Preis p",
+            "range": [
+              0,
+              80.0
+            ]
+          }
+        },
+        "width": 900,
+        "height": 520,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
+    "fragen": [
+      "den Mindestangebotspreis.",
+      "den Höchstpreis.",
+      "die Sättigungsmenge.",
+      "die Gleichgewichtsmenge.",
+      "den Gleichgewichtspreis."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=9:0,9}",
+      "{1:NUMERICAL:=81:2}",
+      "{1:NUMERICAL:=40,5:1}",
+      "{1:NUMERICAL:=23,2258:1}",
+      "{1:NUMERICAL:=34,5484:2}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "market-curves",
+        "params": {
+          "supplySlope": 1.1,
+          "demandSlope": 2.0,
+          "minPrice": 9.0,
+          "maxPrice": 81.0,
+          "maxX": 50.0
+        },
+        "points": 220,
+        "layout": {
+          "title": "Angebots- und Nachfragefunktion",
+          "xaxis": {
+            "title": "Menge x",
+            "range": [
+              0,
+              50.0
             ]
           },
           "yaxis": {
@@ -714,7 +765,7 @@
     }
   },
   {
-    "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -723,58 +774,7 @@
       "den Gleichgewichtspreis."
     ],
     "antworten": [
-      "{1:NUMERICAL:=5,4:2}",
-      "{1:NUMERICAL:=89:2}",
-      "{1:NUMERICAL:=117,1053:2}",
-      "{1:NUMERICAL:=67,9675:2}",
-      "{1:NUMERICAL:=37,3447:2}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "market-curves",
-        "params": {
-          "supplySlope": 0.47000000000000003,
-          "demandSlope": 0.76,
-          "minPrice": 5.4,
-          "maxPrice": 89.0,
-          "maxX": 140.0
-        },
-        "points": 220,
-        "layout": {
-          "title": "Angebots- und Nachfragefunktion",
-          "xaxis": {
-            "title": "Menge x",
-            "range": [
-              0,
-              140.0
-            ]
-          },
-          "yaxis": {
-            "title": "Preis p",
-            "range": [
-              0,
-              100.0
-            ]
-          }
-        },
-        "width": 900,
-        "height": 520,
-        "scale": 1
-      }
-    }
-  },
-  {
-    "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
-    "fragen": [
-      "den Mindestangebotspreis.",
-      "den Höchstpreis.",
-      "die Sättigungsmenge.",
-      "die Gleichgewichtsmenge.",
-      "den Gleichgewichtspreis."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=10:2}",
+      "{1:NUMERICAL:=10:1}",
       "{1:NUMERICAL:=96:2}",
       "{1:NUMERICAL:=24:0,5}",
       "{1:NUMERICAL:=17,2691:0,5}",
@@ -816,7 +816,7 @@
     }
   },
   {
-    "einleitung": "Holzbausteine werden von vielen Spielwarenherstellern angeboten. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Holzbausteine werden von vielen Spielwarenherstellern angeboten. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -867,7 +867,7 @@
     }
   },
   {
-    "einleitung": "Standard-Solarmodule werden von vielen Herstellern angeboten und von vielen Installationsbetrieben gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Standard-Solarmodule werden von vielen Herstellern angeboten und von vielen Installationsbetrieben gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -918,7 +918,7 @@
     }
   },
   {
-    "einleitung": "Fahrradanhänger werden von vielen Herstellern angeboten und von vielen Familien gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Fahrradanhänger werden von vielen Herstellern angeboten und von vielen Familien gekauft. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",
@@ -927,7 +927,7 @@
       "den Gleichgewichtspreis."
     ],
     "antworten": [
-      "{1:NUMERICAL:=10:2}",
+      "{1:NUMERICAL:=10:1}",
       "{1:NUMERICAL:=80:2}",
       "{1:NUMERICAL:=89,8876:2}",
       "{1:NUMERICAL:=66,6667:2}",
@@ -969,7 +969,7 @@
     }
   },
   {
-    "einleitung": "Auf dem Markt für Speisekartoffeln treffen viele landwirtschaftliche Betriebe auf viele Großhändler. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme",
+    "einleitung": "Auf dem Markt für Speisekartoffeln treffen viele landwirtschaftliche Betriebe auf viele Großhändler. Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME). Bestimme näherungsweise",
     "fragen": [
       "den Mindestangebotspreis.",
       "den Höchstpreis.",

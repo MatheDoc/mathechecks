@@ -14,7 +14,7 @@ karten:
       typ: graph
       funktionen:
         - { term: '-2x+42', name: 'p<sub>N</sub>', xmin: 0, xmax: 21 }
-        - { term: '1.5x+14', name: 'p<sub>A</sub>', xmin: 0, xmax: 22 }
+        - { term: '1.5x+14', name: 'p<sub>A</sub>', xmin: 0, xmax: 22, color: '#d62728' }
       xMin: -1
       xMax: 24
       yMin: -2
@@ -44,7 +44,7 @@ karten:
       typ: graph
       funktionen:
         - { term: '-2x+42', name: 'p<sub>N</sub>', xmin: 0, xmax: 21 }
-        - { term: '1.5x+14', name: 'p<sub>A</sub>', xmin: 0, xmax: 22 }
+        - { term: '1.5x+14', name: 'p<sub>A</sub>', xmin: 0, xmax: 22, color: '#d62728' }
       xMin: -1
       xMax: 24
       yMin: -2
@@ -122,7 +122,7 @@ karten:
       typ: graph
       funktionen:
         - { term: '-3x+70', name: 'p<sub>N</sub>', xmin: 0, xmax: 23.34 }
-        - { term: 'x+20', name: 'p<sub>A</sub>', xmin: 0, xmax: 26 }
+        - { term: 'x+20', name: 'p<sub>A</sub>', xmin: 0, xmax: 26, color: '#d62728' }
       xMin: -1
       xMax: 27
       yMin: -2

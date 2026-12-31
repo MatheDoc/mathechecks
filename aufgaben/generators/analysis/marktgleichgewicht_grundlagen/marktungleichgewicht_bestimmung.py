@@ -1,6 +1,6 @@
 import random
 
-from aufgaben.generators.analysis.marktgleichgewicht_szenarien import szenario_folge
+from aufgaben.generators.analysis.marktgleichgewicht_szenarien import EINGRIFF_SZENARIEN, szenario_folge
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.marktgleichgewicht_grundlagen.shared import (
@@ -19,7 +19,7 @@ class MarketEquilibriumUngleichgewichtBestimmungGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
-        szenarien = szenario_folge(seed, count)
+        szenarien = szenario_folge(seed, count, EINGRIFF_SZENARIEN)
         tasks: list[Task] = []
         used_params: set[tuple[float, float, float, float, float]] = set()
 
