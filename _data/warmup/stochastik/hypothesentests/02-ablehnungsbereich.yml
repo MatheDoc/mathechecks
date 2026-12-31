@@ -42,7 +42,7 @@ karten:
       - typ: aufdecken
         frage: 'Wie findet man den passenden Kompromiss?'
         knopf: 'Zeigen'
-        text: '<p>Vorab legt man fest, wie groß der Fehler 1. Art höchstens sein darf: das <strong>Signifikanzniveau</strong> $\alpha$, oft $5\,\%$. Dann wählt man $\overline{A}$ so groß wie möglich, ohne $\alpha$ zu überschreiten.</p><p><strong>Merke:</strong></p><ul><li>$\overline{A}$ liegt auf der Seite der Gegenhypothese.</li><li>Linksseitig: größtes $k$ mit $P(X\leq k)\leq\alpha$, berechnet mit $p_0$.</li></ul>'
+        text: '<p>Vorab legt man fest, wie groß die Wahrscheinlichkeit für den Fehler 1. Art höchstens sein darf: das <strong>Signifikanzniveau</strong> $\alpha$, oft $5\,\%$. Dann wählt man $\overline{A}$ so groß wie möglich, ohne $\alpha$ zu überschreiten.</p><p><strong>Merke:</strong></p><ul><li>$\overline{A}$ liegt auf der Seite der Gegenhypothese.</li><li>Linksseitig: größtes $k$ mit $P(X\leq k)\leq\alpha$, berechnet mit $p_0$.</li></ul>'
 
   # ── Phase B: Zuschauen (linksseitig) ───────────────────────
   - phase: vormachen
@@ -126,7 +126,7 @@ karten:
           - 'Er wird kleiner, $k$ wird größer.'
           - 'Er bleibt gleich.'
         korrekt: 0
-        hinweis: 'Ein größerer Fehler 1. Art ist jetzt erlaubt. Darf $\overline{A}$ dann mehr oder weniger Anzahlen enthalten?'
+        hinweis: 'Der Fehler 1. Art darf jetzt wahrscheinlicher sein. Darf $\overline{A}$ dann mehr oder weniger Anzahlen enthalten?'
       - typ: eingabe
         frage: 'Bestimme den Ablehnungsbereich.'
         layout: zeile

@@ -143,23 +143,23 @@ Damit gilt $p_1=0{,}22$: Der Anteil ist tatsächlich auf 22 % gestiegen. Mit wa
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="13" data-raum="7" data-titel="Aufgabe 4">
-<div class="ab-training-loesung" data-aufgabe="13" markdown="1">
-Linksseitiger Test, $\overline{A}=\\{0,\ldots,30\\}$. Fehler 1. Art gegeben, also mit $p_0$:
+<div data-ab-training="8" data-raum="7" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="8" markdown="1">
+Linksseitiger Test, $\overline{A}=\\{0,\ldots,31\\}$. Fehler 1. Art gegeben, also mit $p_0$:
 
 $$
-P(X\leq 30)=\operatorname{Bcd}(0;30;104;p_0)=0{,}1571
+P(X\leq 31)=\operatorname{Bcd}(0;31;64;p_0)=0{,}1762
 $$
 
 $$
 \begin{align*}
-\operatorname{Bcd}(0;30;104;0{,}33)&=0{,}2142>0{,}1571\\
-\operatorname{Bcd}(0;30;104;0{,}34)&=0{,}1571\\
-\operatorname{Bcd}(0;30;104;0{,}35)&=0{,}1115<0{,}1571
+\operatorname{Bcd}(0;31;64;0{,}54)&=0{,}2211>0{,}1762\\
+\operatorname{Bcd}(0;31;64;0{,}55)&=0{,}1762\\
+\operatorname{Bcd}(0;31;64;0{,}56)&=0{,}1374<0{,}1762
 \end{align*}
 $$
 
-Damit gilt $p_0=0{,}34$: Bisher waren 34 % der Bewerber erfolgreich.
+Damit gilt $p_0=0{,}55$: Bisher enthielten 55 % der Buchungen das Frühstück.
 
 </div>
 </div>
@@ -168,23 +168,23 @@ Damit gilt $p_0=0{,}34$: Bisher waren 34 % der Bewerber erfolgreich.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="18" data-raum="7" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="18" markdown="1">
-Rechtsseitiger Test, $\overline{A}=\\{55,\ldots,n\\}$ und $A=\\{0,\ldots,54\\}$. Fehler 2. Art gegeben, also Annahmebereich mit $p_1=0{,}62$:
+<div data-ab-training="5" data-raum="7" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="5" markdown="1">
+Rechtsseitiger Test, $\overline{A}=\\{64,\ldots,n\\}$ und $A=\\{0,\ldots,63\\}$. Fehler 2. Art gegeben, also Annahmebereich mit $p_1=0{,}55$:
 
 $$
-P(X\leq 54)=\operatorname{Bcd}(0;54;n;0{,}62)=0{,}4376
+P(X\leq 63)=\operatorname{Bcd}(0;63;n;0{,}55)=0{,}2880
 $$
 
 $$
 \begin{align*}
-\operatorname{Bcd}(0;54;88;0{,}62)&=0{,}4912>0{,}4376\\
-\operatorname{Bcd}(0;54;89;0{,}62)&=0{,}4376\\
-\operatorname{Bcd}(0;54;90;0{,}62)&=0{,}3859<0{,}4376
+\operatorname{Bcd}(0;63;120;0{,}55)&=0{,}3224>0{,}2880\\
+\operatorname{Bcd}(0;63;121;0{,}55)&=0{,}2880\\
+\operatorname{Bcd}(0;63;122;0{,}55)&=0{,}2557<0{,}2880
 \end{align*}
 $$
 
-Damit gilt $n=89$: Es wurden 89 Prüfungen betrachtet.
+Damit gilt $n=121$: Es wurden 121 Jugendliche befragt.
 
 </div>
 </div>

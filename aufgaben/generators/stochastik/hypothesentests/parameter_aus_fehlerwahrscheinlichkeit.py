@@ -1,114 +1,50 @@
-import math
 import random
 
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.stochastik.binomialverteilung.shared import (
-    binom_cdf,
-    binom_sf,
-    rounds_to_extreme_without_boundary,
+from aufgaben.generators.stochastik.hypothesentests.shared import (
+    alpha_of,
+    alpha_ok,
+    balanced_sides,
+    beta_of,
+    beta_ok,
+    sample_critical,
+    sample_p0,
+    sample_p1,
 )
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS
+from aufgaben.generators.stochastik.hypothesentests.textbausteine import (
+    TestSzenario,
+    bedingung,
+    bisher_satz,
+    bisher_satz_ohne_wert,
+    stichprobe_satz,
+    szenarien_folge,
+    tatsaechlich_satz,
+    vermutung_satz,
+)
+
+# (gegebener Fehler, gesuchte Größe), gleich häufig
+_FAELLE = [(1, "p"), (1, "n"), (2, "p"), (2, "n")]
+
+_FRAGE = {
+    (1, "p"): "Bestimme den bisherigen Wert $p_0$ auf zwei Nachkommastellen.",
+    (2, "p"): "Bestimme die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen.",
+    (1, "n"): "Bestimme den Stichprobenumfang $n$.",
+    (2, "n"): "Bestimme den Stichprobenumfang $n$.",
+}
 
 
-def _alpha_left(n: int, p0: float, k: int) -> float:
-    return binom_cdf(n=n, p=p0, k=k)
-
-
-def _alpha_right(n: int, p0: float, k: int) -> float:
-    return binom_sf(n=n, p=p0, k=k)
-
-
-def _beta_left(n: int, p1: float, k: int) -> float:
-    """P(X > k | p1) = 1 - P(X <= k | p1)"""
-    return binom_sf(n=n, p=p1, k=k + 1)
-
-
-def _beta_right(n: int, p1: float, k: int) -> float:
-    """P(X < k | p1) = P(X <= k-1 | p1)"""
-    return binom_cdf(n=n, p=p1, k=k - 1)
-
-
-def _sample_k(rng: random.Random, side: str, n: int, p0: float) -> int:
-    mu = n * p0
-    sigma = math.sqrt(n * p0 * (1 - p0))
-    z = rng.uniform(0.7, 1.9)
-    if side == "links":
-        return max(1, min(n - 2, math.floor(mu - z * sigma)))
+def _ist_eindeutig(fehler: int, gesucht: str, side: str, n: int, p: float, k: int) -> bool:
+    """Nur ein Wert (n ganzzahlig bzw. p auf zwei Stellen) führt auf dieselben vier Nachkommastellen."""
+    wert = alpha_of if fehler == 1 else beta_of
+    ziel = round(wert(side, n, p, k), 4)
+    if gesucht == "n":
+        nachbarn = [(m, p) for m in (n - 1, n + 1)]
     else:
-        return max(2, min(n - 1, math.ceil(mu + z * sigma)))
-
-
-def _p_fmt(p: float, rng: random.Random) -> str:
-    if rng.random() < 0.4:
-        return f"{round(p * 100)} %"
-    return f"{p:.2f}".replace(".", ",")
-
-
-def _ep_fmt(ep: float) -> str:
-    return f"{ep:.4f}".replace(".", ",")
-
-
-def _entsch(rng: random.Random, side: str, k: int, success_plural: str) -> str:
-    if side == "links":
-        return rng.choice([
-            f"Werden in der Stichprobe höchstens {k} {success_plural} festgestellt, wird $H_0$ abgelehnt.",
-            f"Die Entscheidungsregel lautet $\\overline{{A}}=\\{{0, 1, \\ldots, {k}\\}}$.",
-            f"Finden sich in der Stichprobe höchstens {k} {success_plural}, wird $H_0$ verworfen.",
-        ])
-    else:
-        return rng.choice([
-            f"Werden in der Stichprobe mindestens {k} {success_plural} festgestellt, wird $H_0$ abgelehnt.",
-            f"Finden sich in der Stichprobe mindestens {k} {success_plural}, wird $H_0$ verworfen.",
-        ])
-
-
-_HISTORISCH = [
-    "Bisher nahm man an, dass die Wahrscheinlichkeit für {event_acc} {p0} beträgt.",
-    "Erfahrungsgemäß liegt die Wahrscheinlichkeit für {event_acc} bei {p0}.",
-    "Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für {event_acc} bei {p0} liegt.",
-    "Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für {event_acc} {p0}.",
-]
-
-_VERMUTUNG_LINKS = [
-    "Es wird vermutet, dass sich dieser Anteil verringert hat.",
-    "Man vermutet, dass die aktuelle Rate darunter liegt.",
-    "Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte.",
-]
-
-_VERMUTUNG_RECHTS = [
-    "Es wird vermutet, dass sich dieser Anteil erhöht hat.",
-    "Man vermutet, dass die aktuelle Rate darüber liegt.",
-    "Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte.",
-]
-
-_STICHPROBE_N = [
-    "Dazu werden {n} {sample_plural} untersucht.",
-    "{n} {sample_plural} werden zufällig ausgewählt und untersucht.",
-    "Es werden {n} {sample_plural} betrachtet.",
-]
-
-_P1_BEKANNT = [
-    "Angenommen, die Wahrscheinlichkeit für {event_acc} beträgt tatsächlich {p1}.",
-    "Angenommen, der tatsächliche Anteil liegt bei {p1}.",
-    "Angenommen, die tatsächliche Wahrscheinlichkeit für {event_acc} ist {p1}.",
-]
-
-_FEHLER1_GEGEBEN = [
-    "Die Wahrscheinlichkeit für den Fehler 1. Art beträgt {ep}.",
-]
-
-_FEHLER2_GEGEBEN = [
-    "Die Wahrscheinlichkeit für den Fehler 2. Art beträgt {ep}.",
-    "Es gilt $\\beta = {ep}$.",
-]
-
-_FRAGE_P0 = "Bestimme den bisherigen Wert $p_0$ auf zwei Nachkommastellen."
-
-_FRAGE_P1 = "Bestimme die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen."
-
-_FRAGE_N = "Bestimme den Stichprobenumfang $n$."
+        nachbarn = [(n, round(p + d, 2)) for d in (-0.01, 0.01)]
+    # Die Wahrscheinlichkeit ist in n und in p monoton, daher genügen die Nachbarn.
+    return all(abs(wert(side, m, q, k) - ziel) > 0.0005 for m, q in nachbarn)
 
 
 class ParameterAusFehlerwahrscheinlichkeitGenerator(TaskGenerator):
@@ -116,110 +52,42 @@ class ParameterAusFehlerwahrscheinlichkeitGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
-        tasks: list[Task] = []
-        for _ in range(count):
-            for _ in range(500):
-                task = self._try_one(rng)
-                if task is not None:
-                    tasks.append(task)
-                    break
-            else:
-                raise ValueError("Konnte keine gültige Aufgabe erzeugen.")
-        return tasks
-
-    def _try_one(self, rng: random.Random) -> Task | None:
-        side = rng.choice(["links", "rechts"])
-        error_type = rng.choice([1, 2])
-        unknown = rng.choice(["n", "p"])
-        sc = rng.choice(SCENARIOS)
-
-        n = rng.randint(50, 200)
-        p0 = rng.choice([x / 100 for x in range(12, 69)])
-
-        if error_type == 2:
-            if side == "links":
-                p1_pool = [x / 100 for x in range(5, int(p0 * 100) - 4)]
-            else:
-                p1_pool = [x / 100 for x in range(int(p0 * 100) + 5, 91)]
-            if not p1_pool:
-                return None
-            p1 = rng.choice(p1_pool)
-        else:
-            p1 = None
-
-        k = _sample_k(rng, side=side, n=n, p0=p0)
-
-        # Fehlerwahrscheinlichkeit berechnen
-        if error_type == 1:
-            ep = _alpha_left(n, p0, k) if side == "links" else _alpha_right(n, p0, k)
-        else:
-            ep = _beta_left(n, p1, k) if side == "links" else _beta_right(n, p1, k)
-
-        # Bereich prüfen
-        if error_type == 1 and not (0.005 <= ep <= 0.20):
-            return None
-        if error_type == 2 and not (0.05 <= ep <= 0.95):
-            return None
-        if rounds_to_extreme_without_boundary(ep, decimals=4):
-            return None
-
-        ep_fmt = _ep_fmt(ep)
-        p0_fmt = _p_fmt(p0, rng)
-
-        # Intro und Frage je nach Fall
-        parts = [sc.intro_prefix]
-
-        if error_type == 1 and unknown == "p":
-            # n, k, alpha gegeben → p0 gesucht
-            richtung = "gesunken" if side == "links" else "gestiegen"
-            side_phrase = (
-                f"Es wird vermutet, dass die Wahrscheinlichkeit für {sc.success_event_accusative} "
-                f"gegenüber dem bisherigen Wert $p_0$ {richtung} ist."
+        faelle = [_FAELLE[i % len(_FAELLE)] for i in range(count)]
+        rng.shuffle(faelle)
+        return [
+            self._aufgabe(rng, side, sz, fehler, gesucht)
+            for side, sz, (fehler, gesucht) in zip(
+                balanced_sides(rng, count), szenarien_folge(rng, count), faelle
             )
-            parts.append(side_phrase)
-            parts.append(rng.choice(_STICHPROBE_N).format(n=n, sample_plural=sc.sample_object_plural))
-            parts.append(_entsch(rng, side, k, sc.success_plural))
-            parts.append(rng.choice(_FEHLER1_GEGEBEN).format(ep=ep_fmt))
-            question = _FRAGE_P0
-            answer = numerical(p0, tolerance=0, decimals=2)
+        ]
 
-        elif error_type == 1 and unknown == "n":
-            # p0, k, alpha gegeben → n gesucht
-            hist = rng.choice(_HISTORISCH).format(event_acc=sc.success_event_accusative, p0=p0_fmt)
-            vermutung = rng.choice(_VERMUTUNG_LINKS if side == "links" else _VERMUTUNG_RECHTS)
-            parts.extend([hist, vermutung])
-            parts.append(_entsch(rng, side, k, sc.success_plural))
-            parts.append(rng.choice(_FEHLER1_GEGEBEN).format(ep=ep_fmt))
-            question = _FRAGE_N
-            answer = numerical(n, tolerance=0, decimals=0)
-
-        elif error_type == 2 and unknown == "p":
-            # n, p0, k, beta gegeben → p1 gesucht
-            hist = rng.choice(_HISTORISCH).format(event_acc=sc.success_event_accusative, p0=p0_fmt)
-            vermutung = rng.choice(_VERMUTUNG_LINKS if side == "links" else _VERMUTUNG_RECHTS)
-            parts.extend([hist, vermutung])
-            parts.append(rng.choice(_STICHPROBE_N).format(n=n, sample_plural=sc.sample_object_plural))
-            parts.append(_entsch(rng, side, k, sc.success_plural))
-            parts.append(rng.choice(_FEHLER2_GEGEBEN).format(ep=ep_fmt))
-            question = _FRAGE_P1
-            answer = numerical(p1, tolerance=0, decimals=2)
-
+    def _aufgabe(self, rng: random.Random, side: str, sz: TestSzenario, fehler: int, gesucht: str) -> Task:
+        for _ in range(1000):
+            n = rng.randint(50, 200)
+            p0 = sample_p0(rng, sz)
+            p1 = sample_p1(rng, side, p0)
+            k = sample_critical(rng, side, n, p0)
+            alpha, beta = alpha_of(side, n, p0, k), beta_of(side, n, p1, k)
+            if not (0.05 <= p1 <= 0.95 and alpha_ok(alpha) and beta_ok(beta)):
+                continue
+            if _ist_eindeutig(fehler, gesucht, side, n, p0 if fehler == 1 else p1, k):
+                break
         else:
-            # error_type == 2 and unknown == "n"
-            # p0, p1, k, beta gegeben → n gesucht
-            p1_fmt = _p_fmt(p1, rng)
-            hist = rng.choice(_HISTORISCH).format(event_acc=sc.success_event_accusative, p0=p0_fmt)
-            vermutung = rng.choice(_VERMUTUNG_LINKS if side == "links" else _VERMUTUNG_RECHTS)
-            p1_info = rng.choice(_P1_BEKANNT).format(event_acc=sc.success_event_accusative, p1=p1_fmt)
-            parts.extend([hist, vermutung])
-            parts.append(_entsch(rng, side, k, sc.success_plural))
-            parts.append(p1_info)
-            parts.append(rng.choice(_FEHLER2_GEGEBEN).format(ep=ep_fmt))
-            question = _FRAGE_N
-            answer = numerical(n, tolerance=0, decimals=0)
+            raise ValueError("Konnte keine gültige Aufgabe erzeugen.")
 
-        return Task(
-            einleitung=" ".join(parts),
-            fragen=[question],
-            antworten=[answer],
-        )
+        saetze = [
+            bisher_satz_ohne_wert(sz) if (fehler, gesucht) == (1, "p") else bisher_satz(sz, p0),
+            vermutung_satz(sz, side),
+            stichprobe_satz(sz, None if gesucht == "n" else n),
+            f"{bedingung(sz, side, k)}, wird $H_0$ verworfen.",
+        ]
+        if (fehler, gesucht) == (2, "n"):
+            saetze.append(tatsaechlich_satz(sz, p1))
+        wert = f"{alpha if fehler == 1 else beta:.4f}".replace(".", ",")
+        saetze.append(f"Die Wahrscheinlichkeit für den Fehler {fehler}. Art beträgt {wert}.")
+
+        if gesucht == "n":
+            antwort = numerical(n, tolerance=0, decimals=0)
+        else:
+            antwort = numerical(p0 if fehler == 1 else p1, tolerance=0, decimals=2)
+        return Task(einleitung=" ".join(saetze), fragen=[_FRAGE[(fehler, gesucht)]], antworten=[antwort])

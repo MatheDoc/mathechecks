@@ -47,9 +47,9 @@
             "fehler": ["Grenzwert \\(k\\) beiden Bereichen zugeordnet", "Ablehnungsbereich angegeben", "Annahmebereich eines linksseitigen Tests gewählt"]
         },
         {
-            "frage": "Welche Binomialwahrscheinlichkeit wird beim rechtsseitigen Test mit \\(X\\sim B(n;p_0)\\) mit \\(\\alpha\\) verglichen?",
+            "frage": "Rechtsseitiger Test, \\(X\\sim B(n;p_0)\\): Welche Wahrscheinlichkeit vergleichst du mit \\(\\alpha\\)?",
             "antworten": ["\\(P(X\\geq k)\\)", "\\(P(X\\leq k)\\)", "\\(P(X=k-1)\\)", "\\(P(X<k)\\)"],
-            "fehler": ["Linken statt rechten Verteilungsschwanz gewählt", "Nur einen Einzelwert betrachtet", "Annahme- statt Ablehnungsbereich betrachtet"]
+            "fehler": ["Linke statt rechte Seite der Verteilung gewählt", "Nur einen Einzelwert betrachtet", "Annahme- statt Ablehnungsbereich betrachtet"]
         },
         {
             "frage": "Nach welchem Kriterium wird \\(k\\) beim linksseitigen Test gewählt?",
@@ -99,7 +99,7 @@
         },
         {
             "frage": "Warum wird der Ablehnungsbereich unter Einhaltung von \\(\\alpha\\) möglichst groß gewählt?",
-            "antworten": ["Damit die Wahrscheinlichkeit für den Fehler 2. Art möglichst klein wird", "Damit der Annahmebereich möglichst groß ist", "Damit der Fehler 1. Art größer als \\(\\alpha\\) wird", "Damit stets \\(H_0\\) beibehalten wird"],
+            "antworten": ["Damit die Wahrscheinlichkeit für den Fehler 2. Art möglichst klein wird", "Damit der Annahmebereich möglichst groß ist", "Damit die Wahrscheinlichkeit für den Fehler 1. Art größer als \\(\\alpha\\) wird", "Damit stets \\(H_0\\) beibehalten wird"],
             "fehler": ["Zielrichtung des Bereichs vertauscht", "Kontrolle des Signifikanzniveaus umgekehrt", "Test durch einen leeren Ablehnungsbereich wirkungslos gemacht"]
         }
     ]

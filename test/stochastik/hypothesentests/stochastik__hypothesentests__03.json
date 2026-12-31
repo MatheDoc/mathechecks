@@ -3,12 +3,12 @@
         {
             "frage": "Bei einem linksseitigen Test ist \\(\\overline{A}=\\{0,\\ldots,k\\}\\) und der Fehler 1. Art gegeben. Welcher Ansatz bestimmt \\(p_0\\)?",
             "antworten": ["\\(P_{p_0}(X\\leq k)=\\alpha\\)", "\\(P_{p_0}(X\\geq k+1)=\\alpha\\)", "\\(P_{p_0}(X\\leq k)=\\beta\\)", "\\(P_{p_0}(X\\geq k)=\\alpha\\)"],
-            "fehler": ["Annahme- statt Ablehnungsbereich verwendet", "Fehler 1. und 2. Art vertauscht", "Grenze und Verteilungsschwanz vertauscht"]
+            "fehler": ["Annahme- statt Ablehnungsbereich verwendet", "Fehler 1. und 2. Art vertauscht", "Grenze und Seite der Verteilung vertauscht"]
         },
         {
             "frage": "Bei einem rechtsseitigen Test ist \\(\\overline{A}=\\{k,\\ldots,n\\}\\) und der Fehler 1. Art gegeben. Welcher Ansatz bestimmt \\(p_0\\)?",
             "antworten": ["\\(P_{p_0}(X\\geq k)=\\alpha\\)", "\\(P_{p_0}(X\\leq k-1)=\\alpha\\)", "\\(P_{p_0}(X\\geq k)=\\beta\\)", "\\(P_{p_0}(X\\leq k)=\\alpha\\)"],
-            "fehler": ["Annahme- statt Ablehnungsbereich verwendet", "Fehler 1. und 2. Art vertauscht", "Grenze und Verteilungsschwanz vertauscht"]
+            "fehler": ["Annahme- statt Ablehnungsbereich verwendet", "Fehler 1. und 2. Art vertauscht", "Grenze und Seite der Verteilung vertauscht"]
         },
         {
             "frage": "Bei einem linksseitigen Test ist \\(A=\\{k+1,\\ldots,n\\}\\) und der Fehler 2. Art gegeben. Welcher Ansatz bestimmt \\(p_1\\)?",

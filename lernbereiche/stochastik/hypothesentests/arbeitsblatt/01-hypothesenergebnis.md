@@ -171,13 +171,13 @@ d) Nein. Verschiebt sie die Grenze nach rechts, werden oben Balken frei, unten k
 
 <div data-ab-training="5" data-raum="3,0,3" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="5" markdown="1">
-$X$ ist die Anzahl der Werkzeuge mit Akku unter 95. Vermutet wird ein gestiegener Anteil, die Regel lautet „mindestens 29“: rechtsseitiger Test mit $H_0: p\leq 0{,}24$, $A=\\{0,\ldots,28\\}$ und $\overline{A}=\\{29,\ldots,95\\}$.
+$X$ ist die Anzahl der Mitglieder unter 111, die den Newsletter lesen. Vermutet wird ein gestiegener Anteil, die Regel lautet „mindestens 27“: rechtsseitiger Test mit $H_0: p\leq 0{,}2$, $A=\\{0,\ldots,26\\}$ und $\overline{A}=\\{27,\ldots,111\\}$.
 
-a) $P(X\geq 29)=\operatorname{Bcd}(29;95;95;0{,}24)=0{,}0879$
+a) $P(X\geq 27)=\operatorname{Bcd}(27;111;111;0{,}2)=0{,}1538$
 
-b) Da $23\in A$, wird $H_0$ beibehalten: Man geht weiterhin von einem Anteil von 24 % aus.
+b) Da $23\in A$, wird $H_0$ beibehalten: Man geht weiterhin von einem Anteil von 20 % aus.
 
-c) $P(X\leq 28)=\operatorname{Bcd}(0;28;95;0{,}32)=0{,}3422$
+c) $P(X\leq 26)=\operatorname{Bcd}(0;26;111;0{,}25)=0{,}3987$
 
 </div>
 </div>
@@ -186,15 +186,15 @@ c) $P(X\leq 28)=\operatorname{Bcd}(0;28;95;0{,}32)=0{,}3422$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="12" data-raum="3,0,3" data-titel="Aufgabe 5">
-<div class="ab-training-loesung" data-aufgabe="12" markdown="1">
-$X$ ist die Anzahl der gefälschten Turnschuhe unter 85. Vermutet wird ein gesunkener Anteil, die Regel lautet „höchstens 10“: linksseitiger Test mit $H_0: p\geq 0{,}19$, $A=\\{11,\ldots,85\\}$ und $\overline{A}=\\{0,\ldots,10\\}$.
+<div data-ab-training="14" data-raum="3,0,3" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="14" markdown="1">
+$X$ ist die Anzahl der Besucher unter 82, die Popcorn kaufen. Vermutet wird ein gesunkener Anteil, die Regel lautet „höchstens 42“: linksseitiger Test mit $H_0: p\geq 0{,}58$, $A=\\{43,\ldots,82\\}$ und $\overline{A}=\\{0,\ldots,42\\}$.
 
-a) $P(X\leq 10)=\operatorname{Bcd}(0;10;85;0{,}19)=0{,}0533$
+a) $P(X\leq 42)=\operatorname{Bcd}(0;42;82;0{,}58)=0{,}1291$
 
-b) Da $8\in\overline{A}$, wird $H_0$ verworfen: Man geht von einem gesunkenen Anteil gefälschter Turnschuhe aus.
+b) Da $39\in\overline{A}$, wird $H_0$ verworfen: Man geht davon aus, dass der Anteil der Besucher, die Popcorn kaufen, gesunken ist.
 
-c) $P(X\geq 11)=\operatorname{Bcd}(11;85;85;0{,}09)=0{,}1408$
+c) $P(X\geq 43)=\operatorname{Bcd}(43;82;82;0{,}46)=0{,}1448$
 
 </div>
 </div>

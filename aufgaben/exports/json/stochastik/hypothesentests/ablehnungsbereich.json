@@ -1,24 +1,60 @@
 [
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage 42 % beträgt. Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte. 72 Serviceanfragen werden dafür zufällig untersucht. Der Test soll ein Signifikanzniveau von 5 % einhalten.",
+    "einleitung": "Auf einer Videoplattform wurden bisher 73 % der Werbeclips übersprungen. Seit die Clips länger sind, vermutet die Betreiberin einen höheren Anteil. Sie wertet 57 zufällig ausgewählte Werbeclips aus. Das Signifikanzniveau soll 5 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=38:0}$ ,\\ldots, $ {1:NUMERICAL:=72:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=48:0}$ ,\\ldots, $ {1:NUMERICAL:=57:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,29 für einen defekten Halbleiter. Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte. Daher werden 126 Halbleiter stichprobenartig betrachtet. Als Signifikanzniveau werden 10 % festgelegt.",
+    "einleitung": "Bei einer Wetter-App verwendeten bisher 78 % der Nutzer das dunkle Design. Seit das helle Design überarbeitet ist, vermutet die Entwicklerin einen geringeren Anteil. Sie wertet die Einstellungen von 82 zufällig ausgewählten Nutzern aus. Das Signifikanzniveau soll 10 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=29:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=58:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. Bisher nahm man an, dass die Wahrscheinlichkeit für einen Krug mit Kratzer 15 % beträgt. Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte. Daher werden 121 Krüge stichprobenartig betrachtet. Als Signifikanzniveau werden 5 % festgelegt.",
+    "einleitung": "In einem Hotel enthielten bisher 59 % der Buchungen das Frühstück. Seit das Frühstück teurer ist, vermutet der Hotelleiter einen geringeren Anteil. Er wertet 125 zufällig ausgewählte Buchungen aus. Das Signifikanzniveau soll 5 % betragen.",
+    "fragen": [
+      "Bestimme den Ablehnungsbereich der Nullhypothese."
+    ],
+    "antworten": [
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=64:0}$ \\rbrace $."
+    ]
+  },
+  {
+    "einleitung": "In einer Bäckerei zahlten bisher 56 % der Kunden mit Karte. Seit es ein schnelleres Lesegerät gibt, vermutet der Inhaber einen höheren Anteil. Er wertet die Einkäufe von 47 zufällig ausgewählten Kunden aus. Das Signifikanzniveau soll 10 % betragen.",
+    "fragen": [
+      "Bestimme den Ablehnungsbereich der Nullhypothese."
+    ],
+    "antworten": [
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=32:0}$ ,\\ldots, $ {1:NUMERICAL:=47:0}$ \\rbrace $."
+    ]
+  },
+  {
+    "einleitung": "An einem Bahnhof waren bisher 79 % der Züge pünktlich. Seit an der Strecke gebaut wird, vermutet ein Fahrgastverband einen geringeren Anteil. Er erfasst 125 zufällig ausgewählte Züge. Das Signifikanzniveau soll 10 % betragen.",
+    "fragen": [
+      "Bestimme den Ablehnungsbereich der Nullhypothese."
+    ],
+    "antworten": [
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=92:0}$ \\rbrace $."
+    ]
+  },
+  {
+    "einleitung": "An einer großen Schule kamen bisher 36 % der Jugendlichen mit dem Fahrrad. Seit es einen neuen Radweg gibt, vermutet die Schülerzeitung einen höheren Anteil. Sie befragt 92 zufällig ausgewählte Jugendliche. Das Signifikanzniveau soll 10 % betragen.",
+    "fragen": [
+      "Bestimme den Ablehnungsbereich der Nullhypothese."
+    ],
+    "antworten": [
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=40:0}$ ,\\ldots, $ {1:NUMERICAL:=92:0}$ \\rbrace $."
+    ]
+  },
+  {
+    "einleitung": "In einem Sportverein lasen bisher 26 % der Mitglieder den Newsletter. Seit der Newsletter jede Woche kommt, vermutet der Vorstand einen geringeren Anteil. Er befragt 67 zufällig ausgewählte Mitglieder. Das Signifikanzniveau soll 5 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
@@ -27,43 +63,7 @@
     ]
   },
   {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für eine angeklickte Empfehlung 13 %. Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte. 60 angezeigte Empfehlungen werden dafür zufällig untersucht. Das Signifikanzniveau soll 10 % betragen.",
-    "fragen": [
-      "Bestimme den Ablehnungsbereich der Nullhypothese."
-    ],
-    "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=12:0}$ ,\\ldots, $ {1:NUMERICAL:=60:0}$ \\rbrace $."
-    ]
-  },
-  {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein 20 % beträgt. Man vermutet, dass die aktuelle Rate darunter liegt. Daher werden 70 Passagiere stichprobenartig betrachtet. Als Signifikanzniveau werden 10 % festgelegt.",
-    "fragen": [
-      "Bestimme den Ablehnungsbereich der Nullhypothese."
-    ],
-    "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=9:0}$ \\rbrace $."
-    ]
-  },
-  {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Bisherige Daten belegen eine Wahrscheinlichkeit von 48 % für einen defekten Halbleiter. Man vermutet, dass die aktuelle Rate darüber liegt. Um dies zu überprüfen, betrachtet man 112 Halbleiter. Das Signifikanzniveau soll 5 % betragen.",
-    "fragen": [
-      "Bestimme den Ablehnungsbereich der Nullhypothese."
-    ],
-    "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=63:0}$ ,\\ldots, $ {1:NUMERICAL:=112:0}$ \\rbrace $."
-    ]
-  },
-  {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,66 für einen Treffer. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Zur Überprüfung werden 47 Freiwürfe zufällig ausgewählt. Als Signifikanzniveau werden 5 % festgelegt.",
-    "fragen": [
-      "Bestimme den Ablehnungsbereich der Nullhypothese."
-    ],
-    "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=25:0}$ \\rbrace $."
-    ]
-  },
-  {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für einen gefälschten Turnschuh 0,37 beträgt. Man vermutet, dass die aktuelle Rate darunter liegt. Um dies zu überprüfen, betrachtet man 78 Turnschuhe. Der Test soll ein Signifikanzniveau von 10 % einhalten.",
+    "einleitung": "In einer Stadt trugen bisher 31 % der Radfahrer einen Helm. Seit es viele Leihräder gibt, vermutet die Stadtverwaltung einen geringeren Anteil. Sie lässt 94 zufällig ausgewählte Radfahrer erfassen. Das Signifikanzniveau soll 10 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
@@ -72,88 +72,79 @@
     ]
   },
   {
-    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für eine unvollständige Hausaufgabe 38 % beträgt. Es wird angenommen, dass der wahre Anteil heute größer ist. Um dies zu überprüfen, betrachtet man 103 Hausaufgaben. Das Signifikanzniveau soll 5 % betragen.",
+    "einleitung": "Bei einem Paketdienst wurden bisher 77 % der Pakete beim ersten Versuch zugestellt. Seit man die Uhrzeit der Lieferung wählen kann, vermutet die Leiterin einen höheren Anteil. Sie wertet 70 zufällig ausgewählte Pakete aus. Das Signifikanzniveau soll 5 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=48:0}$ ,\\ldots, $ {1:NUMERICAL:=103:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=61:0}$ ,\\ldots, $ {1:NUMERICAL:=70:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein 23 % beträgt. Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte. Daher werden 115 Passagiere stichprobenartig betrachtet. Als Signifikanzniveau werden 10 % festgelegt.",
+    "einleitung": "Bei einem Onlineshop für Schuhe wurden bisher 46 % der Bestellungen zurückgeschickt. Seit die Rücksendung kostenlos ist, vermutet die Geschäftsführerin einen höheren Anteil. Sie lässt 64 zufällig ausgewählte Bestellungen auswerten. Das Signifikanzniveau soll 5 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=33:0}$ ,\\ldots, $ {1:NUMERICAL:=115:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=37:0}$ ,\\ldots, $ {1:NUMERICAL:=64:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,58 für eine im Erstkontakt gelöste Anfrage. Es besteht nun die Vermutung, dass sich dieser Anteil erhöht hat. Daher werden 88 Serviceanfragen stichprobenartig betrachtet. Der Test soll ein Signifikanzniveau von 5 % einhalten.",
+    "einleitung": "In einem Kino kauften bisher 47 % der Besucher Popcorn. Seit es auch kleine Portionen gibt, vermutet die Betreiberin einen höheren Anteil. Sie beobachtet 45 zufällig ausgewählte Besucher. Das Signifikanzniveau soll 10 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=60:0}$ ,\\ldots, $ {1:NUMERICAL:=88:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=26:0}$ ,\\ldots, $ {1:NUMERICAL:=45:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für einen Computer ohne ausreichenden Virenschutz 0,56. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Zur Überprüfung werden 85 Computer zufällig ausgewählt. Der Test soll ein Signifikanzniveau von 10 % einhalten.",
+    "einleitung": "In einem Freibad hatten bisher 27 % der Gäste eine Saisonkarte. Seit die Saisonkarte teurer ist, vermutet der Betreiber einen geringeren Anteil. Er befragt 54 zufällig ausgewählte Gäste. Das Signifikanzniveau soll 10 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=41:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=9:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage 18 % beträgt. Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte. Zur Überprüfung werden 123 Serviceanfragen zufällig ausgewählt. Der Test soll ein Signifikanzniveau von 10 % einhalten.",
+    "einleitung": "An einem Eisstand nahmen bisher 35 % der Gäste Streusel. Seit es bunte Streusel gibt, vermutet der Besitzer einen höheren Anteil. Er beobachtet 62 zufällig ausgewählte Gäste. Das Signifikanzniveau soll 5 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=29:0}$ ,\\ldots, $ {1:NUMERICAL:=123:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=29:0}$ ,\\ldots, $ {1:NUMERICAL:=62:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Bisher nahm man an, dass die Wahrscheinlichkeit für eine Bestellung mit Streuseln 0,65 beträgt. Inzwischen wird vermutet, dass dieser Wert gestiegen ist. 78 Bestellungen werden dafür zufällig untersucht. Das Signifikanzniveau soll 10 % betragen.",
+    "einleitung": "In einer Kantine wählten bisher 39 % der Gäste das vegetarische Gericht. Seit dieses Gericht täglich wechselt, vermutet der Küchenchef einen höheren Anteil. Er notiert die Wahl von 57 zufällig ausgewählten Gästen. Das Signifikanzniveau soll 10 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=57:0}$ ,\\ldots, $ {1:NUMERICAL:=78:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=28:0}$ ,\\ldots, $ {1:NUMERICAL:=57:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. Bisher nahm man an, dass die Wahrscheinlichkeit für eine zu trockene Pflanze 0,68 beträgt. Es wird angenommen, dass der wahre Anteil heute größer ist. 78 Pflanzen werden dafür zufällig untersucht. Als Signifikanzniveau werden 5 % festgelegt.",
+    "einleitung": "In einer Stadtbibliothek wurden bisher 17 % der Bücher verspätet zurückgegeben. Seit es keine Mahngebühren mehr gibt, vermutet die Leiterin einen höheren Anteil. Sie wertet 125 zufällig ausgewählte Ausleihen aus. Das Signifikanzniveau soll 5 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=61:0}$ ,\\ldots, $ {1:NUMERICAL:=78:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=29:0}$ ,\\ldots, $ {1:NUMERICAL:=125:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Eine Manufaktur prüft Glaskrüge auf Kratzer. Bisherige Daten belegen eine Wahrscheinlichkeit von 35 % für einen Krug mit Kratzer. Man vermutet, dass die aktuelle Rate darunter liegt. Daher werden 93 Krüge stichprobenartig betrachtet. Der Test soll ein Signifikanzniveau von 10 % einhalten.",
+    "einleitung": "In einer Gärtnerei keimten bisher 68 % der Paprikasamen in der ersten Woche. Nach einem Wechsel des Lieferanten vermutet der Gärtner einen geringeren Anteil. Er sät 120 zufällig ausgewählte Samen aus. Das Signifikanzniveau soll 10 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=26:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=74:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,35 für einen Treffer. Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte. 61 Freiwürfe werden dafür zufällig untersucht. Als Signifikanzniveau werden 10 % festgelegt.",
-    "fragen": [
-      "Bestimme den Ablehnungsbereich der Nullhypothese."
-    ],
-    "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=16:0}$ \\rbrace $."
-    ]
-  },
-  {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für einen Treffer 0,54 beträgt. Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte. Daher werden 66 Freiwürfe stichprobenartig betrachtet. Als Signifikanzniveau werden 10 % festgelegt.",
+    "einleitung": "An einer Prüfstelle fielen bisher 41 % der Prüflinge durch die Theorieprüfung. Seit es eine neue Lern-App gibt, vermutet die Leiterin einen geringeren Anteil. Sie wertet die Ergebnisse von 87 zufällig ausgewählten Prüflingen aus. Das Signifikanzniveau soll 10 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
@@ -162,21 +153,30 @@
     ]
   },
   {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,54 für eine nicht bestandene Prüfung. Man vermutet, dass die aktuelle Rate darüber liegt. Zur Überprüfung werden 68 Prüfungen zufällig ausgewählt. Das Signifikanzniveau soll 5 % betragen.",
+    "einleitung": "In einer Regionalbahn hatten bisher 41 % der Fahrgäste ein Monatsticket. Seit das Ticket teurer ist, vermutet die Bahngesellschaft einen geringeren Anteil. Sie befragt 127 zufällig ausgewählte Fahrgäste. Das Signifikanzniveau soll 5 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=44:0}$ ,\\ldots, $ {1:NUMERICAL:=68:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=42:0}$ \\rbrace $."
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Bisherige Daten belegen eine Wahrscheinlichkeit von 45 % für einen gefälschten Turnschuh. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. 78 Turnschuhe werden dafür zufällig untersucht. Das Signifikanzniveau soll 5 % betragen.",
+    "einleitung": "Beim Kundendienst eines Internetanbieters wurden bisher 63 % der Probleme beim ersten Anruf gelöst. Nach einer Schulung der Mitarbeiter vermutet die Leiterin einen höheren Anteil. Sie wertet 102 zufällig ausgewählte Probleme aus. Das Signifikanzniveau soll 10 % betragen.",
     "fragen": [
       "Bestimme den Ablehnungsbereich der Nullhypothese."
     ],
     "antworten": [
-      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=27:0}$ \\rbrace $."
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=71:0}$ ,\\ldots, $ {1:NUMERICAL:=102:0}$ \\rbrace $."
+    ]
+  },
+  {
+    "einleitung": "Bei einer Basketballerin landeten bisher 56 % der Freiwürfe im Korb. Nach einer Verletzung vermutet ihre Trainerin einen geringeren Anteil. Sie lässt die Spielerin 98-mal werfen. Das Signifikanzniveau soll 10 % betragen.",
+    "fragen": [
+      "Bestimme den Ablehnungsbereich der Nullhypothese."
+    ],
+    "antworten": [
+      "Der Ablehnungsbereich lautet: $ \\overline{A}=\\lbrace $ {1:NUMERICAL:=0:0}$ ,\\ldots, $ {1:NUMERICAL:=48:0}$ \\rbrace $."
     ]
   }
 ]

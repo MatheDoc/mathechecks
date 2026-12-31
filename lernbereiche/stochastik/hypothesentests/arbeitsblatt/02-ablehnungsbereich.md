@@ -131,23 +131,23 @@ Kommen mindestens 10 von 50 Schülern zu spät, geht die Lehrerin von einem gest
 
 <div data-ab-training="4" data-raum="7" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="4" markdown="1">
-$X$ ist die Anzahl der Passagiere ohne gültigen Fahrschein unter 70, gerechnet wird mit $p_0=0{,}2$. Nachgewiesen werden soll ein gesunkener Anteil, also ein linksseitiger Test:
+$X$ ist die Anzahl der pünktlichen Züge unter 125, gerechnet wird mit $p_0=0{,}79$. Nachgewiesen werden soll ein gesunkener Anteil, also ein linksseitiger Test:
 
 | Nullhypothese | Gegenhypothese |
 |---|---|
-| $H_0: p\geq 0{,}2$ | $H_1: p<0{,}2$ |
-| $A=\\{k+1,\ldots,70\\}$ | $\overline{A}=\\{0,1,\ldots,k\\}$ |
+| $H_0: p\geq 0{,}79$ | $H_1: p<0{,}79$ |
+| $A=\\{k+1,\ldots,125\\}$ | $\overline{A}=\\{0,1,\ldots,k\\}$ |
 
 Gesucht ist das größte $k$, sodass $P(X\leq k)\leq 0{,}1$.
 
 $$
 \begin{align*}
-P(X\leq 9)&=\operatorname{Bcd}(0;9;70;0{,}2)=0{,}0845\leq 0{,}1\\
-P(X\leq 10)&=\operatorname{Bcd}(0;10;70;0{,}2)=0{,}1468>0{,}1
+P(X\leq 92)&=\operatorname{Bcd}(0;92;125;0{,}79)=0{,}0875\leq 0{,}1\\
+P(X\leq 93)&=\operatorname{Bcd}(0;93;125;0{,}79)=0{,}1256>0{,}1
 \end{align*}
 $$
 
-Damit folgt $k=9$, also $\overline{A}=\\{0,1,\ldots,9\\}$ und $A=\\{10,\ldots,70\\}$. Haben höchstens 9 der 70 Passagiere keinen gültigen Fahrschein, geht man von einem gesunkenen Anteil aus.
+Damit folgt $k=92$, also $\overline{A}=\\{0,1,\ldots,92\\}$ und $A=\\{93,\ldots,125\\}$. Sind höchstens 92 der 125 Züge pünktlich, geht man von einem gesunkenen Anteil aus.
 
 </div>
 </div>
@@ -158,23 +158,23 @@ Damit folgt $k=9$, also $\overline{A}=\\{0,1,\ldots,9\\}$ und $A=\\{10,\ldots,70
 
 <div data-ab-training="0" data-raum="7" data-titel="Aufgabe 5">
 <div class="ab-training-loesung" data-aufgabe="0" markdown="1">
-$X$ ist die Anzahl der im Erstkontakt gelösten Anfragen unter 72, gerechnet wird mit $p_0=0{,}42$. Nachgewiesen werden soll ein gestiegener Anteil, also ein rechtsseitiger Test:
+$X$ ist die Anzahl der übersprungenen Werbeclips unter 57, gerechnet wird mit $p_0=0{,}73$. Nachgewiesen werden soll ein gestiegener Anteil, also ein rechtsseitiger Test:
 
 | Nullhypothese | Gegenhypothese |
 |---|---|
-| $H_0: p\leq 0{,}42$ | $H_1: p>0{,}42$ |
-| $A=\\{0,1,\ldots,k-1\\}$ | $\overline{A}=\\{k,\ldots,72\\}$ |
+| $H_0: p\leq 0{,}73$ | $H_1: p>0{,}73$ |
+| $A=\\{0,1,\ldots,k-1\\}$ | $\overline{A}=\\{k,\ldots,57\\}$ |
 
 Gesucht ist das kleinste $k$, sodass $P(X\geq k)\leq 0{,}05$.
 
 $$
 \begin{align*}
-P(X\geq 37)&=\operatorname{Bcd}(37;72;72;0{,}42)=0{,}0682>0{,}05\\
-P(X\geq 38)&=\operatorname{Bcd}(38;72;72;0{,}42)=0{,}0423\leq 0{,}05
+P(X\geq 47)&=\operatorname{Bcd}(47;57;57;0{,}73)=0{,}0679>0{,}05\\
+P(X\geq 48)&=\operatorname{Bcd}(48;57;57;0{,}73)=0{,}0344\leq 0{,}05
 \end{align*}
 $$
 
-Damit folgt $k=38$, also $\overline{A}=\\{38,\ldots,72\\}$ und $A=\\{0,1,\ldots,37\\}$. Werden mindestens 38 der 72 Anfragen im Erstkontakt gelöst, geht man von einem gestiegenen Anteil aus.
+Damit folgt $k=48$, also $\overline{A}=\\{48,\ldots,57\\}$ und $A=\\{0,1,\ldots,47\\}$. Werden mindestens 48 der 57 Werbeclips übersprungen, geht man von einem gestiegenen Anteil aus.
 
 </div>
 </div>
