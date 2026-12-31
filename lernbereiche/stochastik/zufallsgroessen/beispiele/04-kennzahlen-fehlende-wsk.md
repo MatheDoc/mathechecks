@@ -9,7 +9,7 @@ Bei einer Losbude kostet ein Los 1&nbsp;€. Ausgezahlt werden nichts (Niete), 2
 | ------------ | ---- | ------- | -------- | -------- |
 | $P(X = x_i)$ | $y$  | $0{,}2$ | $0{,}04$ | $0{,}01$ |
 
-Bestimme die Wahrscheinlichkeit $y$ für eine Niete und den Hauptgewinn $a$ so, dass der Betreiber pro Los im Mittel 0,25&nbsp;€ einnimmt.
+Bestimme die Wahrscheinlichkeit $y$ für eine Niete und den Hauptgewinn $a$ so, dass der Betreiber pro Los im Mittel 0,25&nbsp;€ Gewinn macht.
 
 **Fehlende Wahrscheinlichkeit:** Die Summe aller Wahrscheinlichkeiten ist $1$:
 
@@ -17,7 +17,7 @@ $$
 y = 1 - (0{,}2 + 0{,}04 + 0{,}01) = 0{,}75
 $$
 
-**Bedingung als Gleichung:** Was der Betreiber einnimmt, verlieren die Spielenden. Also muss $E(X) = -0{,}25$ gelten:
+**Bedingung als Gleichung:** Was der Betreiber gewinnt, verlieren die Spielenden. Also muss $E(X) = -0{,}25$ gelten:
 
 $$
 (-1) \cdot 0{,}75 + 1 \cdot 0{,}2 + 4 \cdot 0{,}04 + (a-1) \cdot 0{,}01 = -0{,}25

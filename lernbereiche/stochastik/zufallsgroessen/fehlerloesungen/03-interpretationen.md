@@ -29,7 +29,7 @@ Der Verein macht bei 800 Losen im Mittel 280&nbsp;€ Verlust.
 
 ## Auflösung
 
-**Fehler in c):** $X$ ist der Gewinn der Person, die ein Los kauft, nicht der Gewinn des Vereins. Was die Käuferinnen und Käufer im Mittel verlieren, nimmt der Verein im Mittel ein: Sein Gewinn pro Los ist der Gewinn der Käufer mit umgekehrtem Vorzeichen. Dahinter steckt die Vorstellung, der Erwartungswert gelte unabhängig davon, aus wessen Sicht der Gewinn gezählt wird. a) und b) sind richtig.
+**Fehler in c):** $X$ ist der Gewinn der Person, die ein Los kauft, nicht der Gewinn des Vereins. Was die Käuferinnen und Käufer im Mittel verlieren, gewinnt der Verein im Mittel: Sein Gewinn pro Los ist der Gewinn der Käufer mit umgekehrtem Vorzeichen. Dahinter steckt die Vorstellung, der Erwartungswert gelte unabhängig davon, aus wessen Sicht der Gewinn gezählt wird. a) und b) sind richtig.
 
 **Richtig:** Der Gewinn des Vereins pro Los beträgt im Mittel $0{,}35$&nbsp;€.
 

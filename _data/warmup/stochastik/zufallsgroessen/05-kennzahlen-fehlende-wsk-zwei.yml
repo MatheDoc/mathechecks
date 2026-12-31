@@ -2,16 +2,16 @@
 # titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
 # Format und Leitlinien: _data/warmup/README.md
 # Kern: zwei Unbekannte → zwei Gleichungen (Summe = 1, Erwartungswert); vereinfachen, mit
-# dem Einsetzungsverfahren lösen. Fallen: nur die E-Gleichung; Einnahme des Betreibers statt
+# dem Einsetzungsverfahren lösen. Fallen: nur die E-Gleichung; Gewinn des Betreibers statt
 # mittlerer Auszahlung einsetzen.
 # Musterbeispiel: beispiele/05-kennzahlen-fehlende-wsk-zwei.md (Hotelbewertung).
-# Training: Sterne (5), Glücksrad mit Auszahlung und Einnahme (5), Notdienst (5),
+# Training: Sterne (5), Glücksrad mit Auszahlung und Gewinn (5), Notdienst (5),
 # Nutzungsdauer mit zwei Werten (5); Eingabe beider Wahrscheinlichkeiten.
 # Zahlen (per Python/sympy nachgerechnet):
 #   Idee:   Kugeln 1/2/3, P(3) = 0,2, E = 2,1 → a + b = 0,8, a + 2b = 1,5 → a = 0,1, b = 0,7;
 #           Gegenbeispiel a = b = 0,5 erfüllt E = 2,1, aber Summe 1,2
 #   Hotel:  x + y = 0,4; bekannte Summanden 2,5 → 2x + 4y = 1,4 → y = 0,3, x = 0,1
-#   Rad:    Einsatz 2, Einnahme 0,25 → E = 1,75; x + z = 0,45, x + 5z = 1,25 → z = 0,2, x = 0,25
+#   Rad:    Einsatz 2, Gewinn 0,25 → E = 1,75; x + z = 0,45, x + 5z = 1,25 → z = 0,2, x = 0,25
 
 check_id: stochastik__zufallsgroessen__05
 abschluss: '<p>Im Training bestimmst du zwei fehlende Wahrscheinlichkeiten: Summe $1$ und Erwartungswert ergeben zwei Gleichungen, die du mit dem Einsetzungsverfahren löst. Gibt es nur zwei Werte, sind beide Wahrscheinlichkeiten unbekannt, der Weg bleibt derselbe.</p>'
@@ -61,7 +61,7 @@ karten:
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Glücksrad: erst die mittlere Auszahlung'
-    text: '<p>Bei einem Glücksrad beträgt der Einsatz 2 €. $X$ ist die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,25 € ein.</p>$$\begin{array}{c|cccc}x_i&0&1&5&10\\\hline P(X=x_i)&0{,}5&x&z&0{,}05\end{array}$$<p>Gesucht sind die beiden fehlenden Wahrscheinlichkeiten $x$ und $z$.</p>'
+    text: '<p>Bei einem Glücksrad beträgt der Einsatz 2 €. $X$ ist die Auszahlung in €. Der Betreiber macht pro Spiel im Mittel 0,25 € Gewinn.</p>$$\begin{array}{c|cccc}x_i&0&1&5&10\\\hline P(X=x_i)&0{,}5&x&z&0{,}05\end{array}$$<p>Gesucht sind die beiden fehlenden Wahrscheinlichkeiten $x$ und $z$.</p>'
     schritte:
       - typ: auswahl
         frage: 'Welchen Wert hat $E(X)$?'

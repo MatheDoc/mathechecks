@@ -242,7 +242,7 @@ class KennzahlenEWSigmaGenerator(TaskGenerator):
 def _bedingung_betreiber(b: Fraction) -> str:
     if b == 0:
         return "das Spiel fair ist"
-    return f"der Betreiber pro Spiel im Mittel {_euro(b)} € einnimmt"
+    return f"der Betreiber pro Spiel im Mittel {_euro(b)} € Gewinn macht"
 
 
 def _fehl_hauptgewinn(rng: random.Random) -> Task:
@@ -373,7 +373,7 @@ def _zwei_gluecksrad(rng: random.Random):
     i, j = _zwei_aus(rng, x, p, [1, 2, 3])
     einleitung = (
         f"Bei einem Glücksrad beträgt der Einsatz {_euro(einsatz)} €. Die Zufallsgröße $ X $ beschreibt die "
-        f"Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel {_euro(b)} € ein."
+        f"Auszahlung in €. Der Betreiber macht pro Spiel im Mittel {_euro(b)} € Gewinn."
     )
     return einleitung, x, p, i, j
 

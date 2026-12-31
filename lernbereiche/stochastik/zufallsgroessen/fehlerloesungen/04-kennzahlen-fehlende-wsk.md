@@ -1,7 +1,7 @@
 ---
 layout: null
 permalink: /lernbereiche/stochastik/zufallsgroessen/fehlerloesungen/04-kennzahlen-fehlende-wsk.html
-fehlvorstellung: "Die Einnahme des Betreibers wird mit positivem Vorzeichen als Erwartungswert des Gewinns der Spielenden angesetzt."
+fehlvorstellung: "Der Gewinn des Betreibers wird mit positivem Vorzeichen als Erwartungswert des Gewinns der Spielenden angesetzt."
 ---
 ## Aufgabe
 
@@ -11,7 +11,7 @@ Beim Stadtfest bietet ein Verein ein Torwandschießen an. Ein Spiel kostet 2&nbs
 | ------------ | ---- | ------- | -------- | -------- |
 | $P(X = x_i)$ | $y$  | $0{,}3$ | $0{,}06$ | $0{,}02$ |
 
-Bestimme die Wahrscheinlichkeit $y$ für keinen Treffer und den Hauptgewinn $a$ so, dass der Verein pro Spiel im Mittel 0,50&nbsp;€ einnimmt.
+Bestimme die Wahrscheinlichkeit $y$ für keinen Treffer und den Hauptgewinn $a$ so, dass der Verein pro Spiel im Mittel 0,50&nbsp;€ Gewinn macht.
 
 ## Fehlerhafte Lösung
 
@@ -21,7 +21,7 @@ $$
 y = 1 - (0{,}3 + 0{,}06 + 0{,}02) = 0{,}62
 $$
 
-**Bedingung als Gleichung:** Der Verein soll im Mittel 0,50&nbsp;€ einnehmen, also gilt $E(X) = 0{,}5$:
+**Bedingung als Gleichung:** Der Verein soll im Mittel 0,50&nbsp;€ Gewinn machen, also gilt $E(X) = 0{,}5$:
 
 $$
 (-2) \cdot 0{,}62 + 0 \cdot 0{,}3 + 4 \cdot 0{,}06 + (a-2) \cdot 0{,}02 = 0{,}5
@@ -42,7 +42,7 @@ Der Hauptgewinn beträgt 77&nbsp;€.
 
 ## Auflösung
 
-**Fehler bei der Bedingung:** $X$ beschreibt den Gewinn der Spielenden, nicht den des Vereins. Was der Verein im Mittel einnimmt, verlieren die Spielenden im Mittel. Richtig ist deshalb $E(X) = -0{,}5$. Dahinter steckt die Vorstellung, die Vorgabe könne unabhängig von der Sicht der Zufallsgröße als Erwartungswert übernommen werden. Die fehlende Wahrscheinlichkeit $y = 0{,}62$ ist richtig.
+**Fehler bei der Bedingung:** $X$ beschreibt den Gewinn der Spielenden, nicht den des Vereins. Was der Verein im Mittel gewinnt, verlieren die Spielenden im Mittel. Richtig ist deshalb $E(X) = -0{,}5$. Dahinter steckt die Vorstellung, die Vorgabe könne unabhängig von der Sicht der Zufallsgröße als Erwartungswert übernommen werden. Die fehlende Wahrscheinlichkeit $y = 0{,}62$ ist richtig.
 
 **Richtig:**
 

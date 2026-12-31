@@ -2,7 +2,7 @@
 # titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
 # Format und Leitlinien: _data/warmup/README.md
 # Kern: fehlende Wahrscheinlichkeit = 1 − Summe der übrigen; Bedingung → Gleichung für E(X)
-# (fair: 0, Betreiber nimmt c ein: −c, Deckungsbeitrag c: c); lineare Gleichung lösen.
+# (fair: 0, Betreiber macht c Gewinn: −c, Deckungsbeitrag c: c); lineare Gleichung lösen.
 # Falle: Vorzeichen der Bedingung; Unbekannte in mehreren Werten (Einsatz e, Preis p, 0,5p).
 # Musterbeispiel: beispiele/04-kennzahlen-fehlende-wsk.md (Losbude).
 # Training: Hauptgewinn (7), Einsatz e (7), Preis p (6); je Aufgabe Wahrscheinlichkeit und Wert.
@@ -32,8 +32,8 @@ karten:
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
-    titel: 'Der Betreiber will etwas einnehmen'
-    text: '<p>Bei einer Losbude kostet ein Los 1 €. Ausgezahlt werden nichts, 2 €, 5 € oder ein Hauptgewinn $a$ (in €). $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|cccc}x_i&-1&1&4&a-1\\\hline P(X=x_i)&y&0{,}2&0{,}04&0{,}01\end{array}$$<p>Unbekannt sind die Wahrscheinlichkeit $y$ und der Hauptgewinn $a$. Der Betreiber möchte pro Los im Mittel 0,25 € einnehmen. Wie müssen $y$ und $a$ dann lauten?</p>'
+    titel: 'Der Betreiber will Gewinn machen'
+    text: '<p>Bei einer Losbude kostet ein Los 1 €. Ausgezahlt werden nichts, 2 €, 5 € oder ein Hauptgewinn $a$ (in €). $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|cccc}x_i&-1&1&4&a-1\\\hline P(X=x_i)&y&0{,}2&0{,}04&0{,}01\end{array}$$<p>Unbekannt sind die Wahrscheinlichkeit $y$ und der Hauptgewinn $a$. Der Betreiber möchte pro Los im Mittel 0,25 € Gewinn machen. Wie müssen $y$ und $a$ dann lauten?</p>'
     schritte:
       - typ: aufdecken
         frage: 'Die fehlende Wahrscheinlichkeit'
@@ -46,7 +46,7 @@ karten:
           - '$E(X)=0{,}25$'
           - '$E(X)=0$'
         korrekt: 0
-        hinweis: 'Was der Betreiber einnimmt, verlieren die Spielenden.'
+        hinweis: 'Was der Betreiber gewinnt, verlieren die Spielenden.'
         danach: '<p>Die Spielenden verlieren im Mittel 0,25 € pro Los, also ist ihr erwarteter Gewinn negativ.</p>'
       - typ: aufdecken
         frage: 'Gleichung aufstellen und nach $a$ auflösen'
@@ -64,13 +64,13 @@ karten:
         titel_rechts: 'Bedingung'
         paare:
           - { links: 'Das Spiel ist fair.', rechts: '$E(X)=0$' }
-          - { links: 'Der Betreiber nimmt pro Spiel im Mittel 0,30 € ein.', rechts: '$E(X)=-0{,}3$' }
+          - { links: 'Der Betreiber macht pro Spiel im Mittel 0,30 € Gewinn.', rechts: '$E(X)=-0{,}3$' }
           - { links: 'Der Deckungsbeitrag beträgt im Mittel 2 € pro Stück.', rechts: '$E(X)=2$' }
         hinweis: 'Gewinnt der Betreiber, verlieren die Spielenden. Der Deckungsbeitrag ist schon die gesuchte Größe.'
 
   - phase: mitmachen
     titel: 'Der Einsatz ist gesucht'
-    text: '<p>Bei einem Glücksrad werden nichts, 2 € oder 10 € ausgezahlt. Der Einsatz $e$ (in €) soll noch festgelegt werden. $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|ccc}x_i&-e&2-e&10-e\\\hline P(X=x_i)&y&0{,}3&0{,}1\end{array}$$<p>Unbekannt sind die Wahrscheinlichkeit $y$ und der Einsatz $e$, der hier in allen Werten steckt. Der Betreiber möchte pro Spiel im Mittel 0,40 € einnehmen. Bestimme $y$ und $e$.</p>'
+    text: '<p>Bei einem Glücksrad werden nichts, 2 € oder 10 € ausgezahlt. Der Einsatz $e$ (in €) soll noch festgelegt werden. $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|ccc}x_i&-e&2-e&10-e\\\hline P(X=x_i)&y&0{,}3&0{,}1\end{array}$$<p>Unbekannt sind die Wahrscheinlichkeit $y$ und der Einsatz $e$, der hier in allen Werten steckt. Der Betreiber möchte pro Spiel im Mittel 0,40 € Gewinn machen. Bestimme $y$ und $e$.</p>'
     schritte:
       - typ: eingabe
         frage: 'Bestimme die fehlende Wahrscheinlichkeit.'
@@ -84,7 +84,7 @@ karten:
           - '$-e\cdot 0{,}6+2\cdot 0{,}3$<br>$+10\cdot 0{,}1=-0{,}4$'
           - '$-e\cdot 0{,}6+(2-e)\cdot 0{,}3$<br>$+(10-e)\cdot 0{,}1=0{,}4$'
         korrekt: 0
-        hinweis: 'Der Einsatz wird bei jedem Ergebnis abgezogen. Und was der Betreiber einnimmt, verlieren die Spielenden.'
+        hinweis: 'Der Einsatz wird bei jedem Ergebnis abgezogen. Und was der Betreiber gewinnt, verlieren die Spielenden.'
       - typ: eingabe
         frage: 'Löse die Gleichung nach $e$ auf.'
         felder:

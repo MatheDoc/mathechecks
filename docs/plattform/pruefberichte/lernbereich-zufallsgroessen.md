@@ -7,10 +7,7 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`bf81c61e`), ohne Anmeldung,
 
 ## Wichtig
 
-| # | Stelle | Befund | Vorschlag | Aufwand |
-|---|---|---|---|---|
-| 1 | Warm-Up und Test Check 2, Handy | Lange Formeln in den Antwortkarten sind rechts abgeschnitten, ohne Hinweis aufs Scrollen. Betroffen ist auch die richtige Antwort, etwa die Formel der Standardabweichung. | Formel in Antwortkarten auf die Kartenbreite verkleinern, gilt dann für alle Lernbereiche | mittel |
-| 2 | Training, Zahleneingabe | `57.240` wird als 57,24 gelesen und ohne Hinweis rot, `57 240` zählt. | Hinweis „Tausender ohne Punkt schreiben“, wenn der Wert ohne Punkt stimmen würde | klein |
+Nichts offen. Behoben am 2026-12-31: „Der Betreiber nimmt im Mittel 0,25 € ein“ heißt im ganzen Lernbereich „macht im Mittel 0,25 € Gewinn“ (Videos zu Check 3 und 4 sprechen noch von „einnehmen“).
 
 ## Klein
 
@@ -24,14 +21,12 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`bf81c61e`), ohne Anmeldung,
 ## Verworfen
 
 - **Verlangte Genauigkeit steht nirgends:** entschieden (Autor, 2026-12-30).
+- **Lange Formeln in Antwortkarten am Handy abgeschnitten:** Die Karten lassen sich waagerecht wischen, ohne dass die Antwort gewählt wird (nachgemessen).
+- **`57.240` zählt nicht, `57 240` schon:** kein Hinweis auf der Trainingsseite (Autor, 2026-12-31).
 - **E-Scooter mit 30 bis 365 Tagen Nutzung:** Die Größen stammen aus der Abiturprüfung NW 2021. Nur die Beschreibung der Zufallsgröße wurde korrigiert.
 - **„Weiter mit Check 2“ führt zum Video:** Absicht.
 - **10 000 € Schaden bei einer Fahrradversicherung:** hoch, aber selten (1 bis 2 % der Verträge) und nicht falsch.
 - **„Werkzeugleiste“ im Warm-Up-Abschluss, „Überspringen“ sofort rot:** stehen im Bericht Bedingte Wahrscheinlichkeiten.
-
-## Zur Diskussion
-
-- **„Der Betreiber nimmt im Mittel 0,25 € ein“:** Beide Prüfer lesen das als Einsatz, gemeint ist der Gewinn nach der Auszahlung. Klarer wäre „macht im Mittel 0,25 € Gewinn“. Skript, Beispiel, Warm-Up, Arbeitsblätter, Fehlerlösung und Aufgaben verwenden „einnehmen“ einheitlich, eine Änderung müsste alle treffen.
 
 ## Nicht geprüft
 

@@ -13,7 +13,7 @@ permalink: /lernbereiche/stochastik/zufallsgroessen/arbeitsblatt/05-kennzahlen-f
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario.** Die Abiturstufe betreibt beim Schulfest ein Glücksrad mit 2&nbsp;€ Einsatz. Mit dem bisherigen Rad nimmt sie pro Spiel im Mittel 0,40&nbsp;€ ein. Für das nächste Fest plant sie ein neues Rad mit vier Arten von Feldern: Nieten sowie Felder, die 2&nbsp;€, 5&nbsp;€ oder 10&nbsp;€ auszahlen. Die Nieten sollen die Hälfte des Rades ausmachen, das 10-€-Feld 3&nbsp;%. Wie groß das 2-€-Feld und das 5-€-Feld werden, ist noch offen. Der Anteil eines Feldes am Rad ist die Wahrscheinlichkeit, dass der Zeiger darauf stehen bleibt. Die Zufallsgröße $X$ beschreibt die Auszahlung in € bei einem Spiel:
+**Szenario.** Die Abiturstufe betreibt beim Schulfest ein Glücksrad mit 2&nbsp;€ Einsatz. Mit dem bisherigen Rad macht sie pro Spiel im Mittel 0,40&nbsp;€ Gewinn. Für das nächste Fest plant sie ein neues Rad mit vier Arten von Feldern: Nieten sowie Felder, die 2&nbsp;€, 5&nbsp;€ oder 10&nbsp;€ auszahlen. Die Nieten sollen die Hälfte des Rades ausmachen, das 10-€-Feld 3&nbsp;%. Wie groß das 2-€-Feld und das 5-€-Feld werden, ist noch offen. Der Anteil eines Feldes am Rad ist die Wahrscheinlichkeit, dass der Zeiger darauf stehen bleibt. Die Zufallsgröße $X$ beschreibt die Auszahlung in € bei einem Spiel:
 
 | $x_i$        | $0$     | $2$ | $5$ | $10$     |
 | ------------ | ------- | --- | --- | -------- |
@@ -33,7 +33,7 @@ b) Richtig oder falsch? Kreuze an.
 <tbody>
 <tr><td>Mit dem Ergebnis aus a) liegt fest, wie groß das 2-€-Feld und das 5-€-Feld jeweils sind.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 <tr><td>Wird das 5-€-Feld größer und das 2-€-Feld um gleich viel kleiner, zahlt die Stufe im Mittel mehr aus.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
-<tr><td>Zahlt die Stufe im Mittel 1,80&nbsp;€ pro Spiel aus, nimmt sie im Mittel 0,20&nbsp;€ pro Spiel ein.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Zahlt die Stufe im Mittel 1,80&nbsp;€ pro Spiel aus, macht sie im Mittel 0,20&nbsp;€ Gewinn pro Spiel.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 <tr><td>Wer auf dem 10-€-Feld landet, hat 10&nbsp;€ gewonnen.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 </tbody>
 </table>
@@ -53,7 +53,7 @@ b)
 <div class="ab-info" markdown="1">
 Fehlen in einer Verteilung zwei Wahrscheinlichkeiten, reicht die Bedingung, dass alle Wahrscheinlichkeiten zusammen $1$ ergeben, nicht aus: Der Rest lässt sich auf viele Arten auf die beiden Unbekannten verteilen. Erst der vorgegebene Erwartungswert legt fest, welche Aufteilung passt. Beide Bedingungen zusammen ergeben ein lineares Gleichungssystem (kurz LGS) mit zwei Gleichungen und zwei Unbekannten.
 
-Beim Glücksrad rechnet man hier bequemer mit der Auszahlung als mit dem Gewinn. Die mittlere Auszahlung ist der Einsatz minus dem Betrag, den der Betreiber pro Spiel im Mittel einnimmt.
+Beim Glücksrad rechnet man hier bequemer mit der Auszahlung als mit dem Gewinn. Die mittlere Auszahlung ist der Einsatz minus dem Gewinn, den der Betreiber pro Spiel im Mittel macht.
 </div>
 
 <section class="ab-ueberblick" markdown="1">
@@ -73,7 +73,7 @@ Beim Glücksrad rechnet man hier bequemer mit der Auszahlung als mit dem Gewinn.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Beim neuen Glücksrad der Abiturstufe (Einsatz 2&nbsp;€) beschreibt $X$ die Auszahlung in €. Die Nieten machen 50&nbsp;% des Rades aus, das 10-€-Feld 3&nbsp;%. Das 2-€-Feld hat den Anteil $x$, das 5-€-Feld den Anteil $y$. Die Stufe will wie bisher pro Spiel im Mittel 0,40&nbsp;€ einnehmen. Vervollständige die Rechnung.
+Beim neuen Glücksrad der Abiturstufe (Einsatz 2&nbsp;€) beschreibt $X$ die Auszahlung in €. Die Nieten machen 50&nbsp;% des Rades aus, das 10-€-Feld 3&nbsp;%. Das 2-€-Feld hat den Anteil $x$, das 5-€-Feld den Anteil $y$. Die Stufe will wie bisher pro Spiel im Mittel 0,40&nbsp;€ Gewinn machen. Vervollständige die Rechnung.
 
 | $x_i$        | $0$     | $2$ | $5$ | $10$     |
 | ------------ | ------- | --- | --- | -------- |
@@ -162,7 +162,7 @@ Damit ist $x = 0{,}23 - 0{,}08 = 0{,}15$, also $P(X=3) = 0{,}15$ und $P(X=4) = 0
 
 <div data-ab-training="5" data-raum="11" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="5" markdown="1">
-Der Betreiber nimmt im Mittel 0,68&nbsp;€ ein, also beträgt die mittlere Auszahlung $E(X) = 2{,}5 - 0{,}68 = 1{,}82$.
+Der Betreiber macht im Mittel 0,68&nbsp;€ Gewinn, also beträgt die mittlere Auszahlung $E(X) = 2{,}5 - 0{,}68 = 1{,}82$.
 
 Mit $x = P(X=5)$ und $y = P(X=10)$:
 
@@ -212,7 +212,7 @@ y &= -0{,}08
 \end{align*}
 $$
 
-Eine Wahrscheinlichkeit kann nicht negativ sein, also gibt es kein solches Rad. Selbst ohne 5-€-Feld zahlt die Stufe im Mittel $2 \cdot 0{,}47 + 0{,}3 = 1{,}24$, also 1,24&nbsp;€ aus und nimmt höchstens 0,76&nbsp;€ ein.
+Eine Wahrscheinlichkeit kann nicht negativ sein, also gibt es kein solches Rad. Selbst ohne 5-€-Feld zahlt die Stufe im Mittel $2 \cdot 0{,}47 + 0{,}3 = 1{,}24$, also 1,24&nbsp;€ aus und macht höchstens 0,76&nbsp;€ Gewinn.
 </div>
 </section>
 

@@ -158,7 +158,7 @@ Für den Gewinn beim Glücksrad der Abiturstufe gilt $E(X_A) = E(X_B) = -0{,}4$ 
 
 **Erwartungswert:** Der Erwartungswert ist ein Durchschnitt auf lange Sicht. Bei beiden Varianten verliert man im Mittel $0{,}40$&nbsp;€ pro Spiel. „Bei jedem Spiel verliert man $0{,}40$&nbsp;€.“ Stimmt das? Nein, dieser Betrag kommt in keinem einzelnen Spiel vor; der Erwartungswert muss kein möglicher Wert der Zufallsgröße sein.
 
-Was die Spielenden im Mittel verlieren, nimmt die Stufe im Mittel ein: $0{,}40$&nbsp;€ pro Spiel. Bei $500$ Spielen erwartet die Stufe also etwa $500 \cdot 0{,}40 = 200$&nbsp;€ Einnahmen. Ein Spiel heißt **fair**, wenn der Erwartungswert des Gewinns $0$ ist, die Auszahlung also im Mittel genau dem Einsatz entspricht. Das Glücksrad ist nicht fair, es begünstigt die Stufe. Ebenso beurteilt man wirtschaftliche Entscheidungen: Eine Maßnahme lohnt sich im Mittel, wenn der Erwartungswert des Gewinns (bzw. des Deckungsbeitrags) positiv ist.
+Was die Spielenden im Mittel verlieren, gewinnt die Stufe im Mittel: $0{,}40$&nbsp;€ pro Spiel. Bei $500$ Spielen erwartet die Stufe also etwa $500 \cdot 0{,}40 = 200$&nbsp;€ Gewinn. Ein Spiel heißt **fair**, wenn der Erwartungswert des Gewinns $0$ ist, die Auszahlung also im Mittel genau dem Einsatz entspricht. Das Glücksrad ist nicht fair, es begünstigt die Stufe. Ebenso beurteilt man wirtschaftliche Entscheidungen: Eine Maßnahme lohnt sich im Mittel, wenn der Erwartungswert des Gewinns (bzw. des Deckungsbeitrags) positiv ist.
 
 **Standardabweichung:** Eine präzise Interpretation der Standardabweichung ist an dieser Stelle nicht unmittelbar möglich. Vereinfacht gesagt, liegt ein Großteil der Werte in einem Intervall von etwa einer Standardabweichung um den Erwartungswert. Dieses Intervall umfasst also die „gewöhnlichen“ Werte der Zufallsgröße. Liegt ein Wert zwischen einer und zwei Standardabweichungen vom Erwartungswert entfernt, ist das eine erhöhte, aber noch übliche Abweichung. Als ungewöhnlich gilt ein Wert erst, wenn sein Abstand zum Erwartungswert größer als zwei Standardabweichungen ist.
 
@@ -186,7 +186,7 @@ Welche Variante ist nun die „bessere“? Diese Frage lässt sich nicht pauscha
 
 - Wer vorsichtig spielt, wählt eher A: Man bekommt öfter etwas zurück und weiß ungefähr, worauf man sich einlässt.
 - Wer auf einen großen Gewinn hofft, wählt eher B: Der Jackpot ist zwar selten, aber er macht das Spiel spannend.
-- Für die Stufe ist A planbarer. B lockt vielleicht mehr Menschen an, birgt aber ein Risiko: Gibt es an einem Nachmittag zufällig mehrere Jackpots, schrumpfen die Einnahmen stark.
+- Für die Stufe ist A planbarer. B lockt vielleicht mehr Menschen an, birgt aber ein Risiko: Gibt es an einem Nachmittag zufällig mehrere Jackpots, schrumpft ihr Gewinn stark.
 
 Letztlich hängt die Entscheidung davon ab, ob der Fokus auf Planbarkeit oder auf der Chance auf einen hohen Gewinn liegt.
 
@@ -200,7 +200,7 @@ Häufig stehen wir vor der Aufgabe, eine teilweise gegebene Verteilung so zu ver
 
 ### Einen fehlenden Wert bestimmen
 
-Beim Glücksrad der Abiturstufe wird bei Variante B ein Rad mit Sternfeld zweimal gedreht; der Einsatz beträgt 2&nbsp;€, bei genau einem Stern werden 2,50&nbsp;€ ausgezahlt. Die Stufe möchte die Auszahlung $a$ für zwei Sterne neu festlegen: Pro Spiel will sie im Mittel $0{,}60$&nbsp;€ einnehmen. Für den Gewinn $X$ der Spielenden gilt dann:
+Beim Glücksrad der Abiturstufe wird bei Variante B ein Rad mit Sternfeld zweimal gedreht; der Einsatz beträgt 2&nbsp;€, bei genau einem Stern werden 2,50&nbsp;€ ausgezahlt. Die Stufe möchte die Auszahlung $a$ für zwei Sterne neu festlegen: Pro Spiel will sie im Mittel $0{,}60$&nbsp;€ Gewinn machen. Für den Gewinn $X$ der Spielenden gilt dann:
 
 | $x_i$        | $-2$     | $0{,}5$   | $a-2$     |
 | ------------ | -------- | --------- | --------- |
@@ -208,7 +208,7 @@ Beim Glücksrad der Abiturstufe wird bei Variante B ein Rad mit Sternfeld zweima
 
 Fehlt eine Wahrscheinlichkeit wie hier $y$ für „kein Stern“, folgt sie aus der Bedingung, dass die Summe aller Wahrscheinlichkeiten $1$ ist: $y = 1 - 0{,}32 - 0{,}04 = 0{,}64$.
 
-Die Bedingung an den Erwartungswert wird zu einer Gleichung. Was die Stufe einnimmt, verlieren die Spielenden, also muss $E(X) = -0{,}6$ gelten:
+Die Bedingung an den Erwartungswert wird zu einer Gleichung. Was die Stufe gewinnt, verlieren die Spielenden, also muss $E(X) = -0{,}6$ gelten:
 
 $$
 (-2) \cdot 0{,}64 + 0{,}5 \cdot 0{,}32 + (a-2) \cdot 0{,}04 = -0{,}6
@@ -225,7 +225,7 @@ Typische Fehler:
 
 ### Zwei fehlende Wahrscheinlichkeiten bestimmen
 
-Für das Glücksrad der Abiturstufe (Einsatz 2&nbsp;€) wird ein neues Rad geplant. Es soll Auszahlungen $Y$ von 0&nbsp;€, 2&nbsp;€, 5&nbsp;€ und 10&nbsp;€ geben. Die Nieten sollen $55$&nbsp;% des Rades ausmachen, das 10-€-Feld $5$&nbsp;%. Wie groß müssen die Felder für 2&nbsp;€ und 5&nbsp;€ sein, damit die Stufe weiterhin im Mittel $0{,}40$&nbsp;€ pro Spiel einnimmt?
+Für das Glücksrad der Abiturstufe (Einsatz 2&nbsp;€) wird ein neues Rad geplant. Es soll Auszahlungen $Y$ von 0&nbsp;€, 2&nbsp;€, 5&nbsp;€ und 10&nbsp;€ geben. Die Nieten sollen $55$&nbsp;% des Rades ausmachen, das 10-€-Feld $5$&nbsp;%. Wie groß müssen die Felder für 2&nbsp;€ und 5&nbsp;€ sein, damit die Stufe weiterhin im Mittel $0{,}40$&nbsp;€ Gewinn pro Spiel macht?
 
 Hier ist es bequemer, mit der Auszahlung $Y$ statt mit dem Gewinn zu rechnen. Nimmt die Stufe im Mittel $0{,}40$&nbsp;€ ein, beträgt die mittlere Auszahlung $E(Y) = 2 - 0{,}4 = 1{,}6$.
 

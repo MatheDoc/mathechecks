@@ -41,6 +41,8 @@ Schwere: **kritisch** (falsch, Sackgasse), **wichtig** (Umweg, Missverständnis,
 - **Startseite:** Von den Antworten führt kein Link zur Übersicht des Lernbereichs; sie beantworten eine konkrete Frage, die Übersicht steht in der Navigation (2026-12-31).
 - **Handy:** Tipps, Beispiel und Rechner im Menü „⋮“, keine feste Fußleiste, weil sie Höhe kostet; nach einem Fehler führt „Tipps ansehen“ direkt hin (2026-12-30). Das Arbeitsblatt fehlt am Handy in der Modulliste, es ist zum Drucken da.
 - **Rundung:** Aufgaben nennen keine Stellenzahl. In der Stochastik gelten 4 Nachkommastellen, wer stärker rundet, merkt es beim Prüfen. Kein Prozentzeichen neben dem Feld; Prozenteingaben zählen (2026-12-30).
+- **Tausenderpunkt:** `57.240` zählt nicht, `57 240` schon. Die Trainingsseite weist nicht darauf hin (2026-12-31).
+- **Lange Formeln am Handy:** Sie lassen sich in Antwortkarten waagerecht wischen (2026-12-31).
 - **Wertung:** Ein Feld, das erst im zweiten Versuch stimmt, zählt halb (`quoten.md`).
 - **`Bcd(a;b;n;p)`** in Beispielen: erklärt im Skript und einmal im Beispiel zu Check 3, nicht jedes Mal (2026-12-30).
 - **Kosten:** „zurzeit kostenlos“ steht auf der Konzeptseite unter „Für Lehrkräfte“ (2026-12-30).
