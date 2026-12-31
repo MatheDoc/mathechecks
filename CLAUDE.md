@@ -36,7 +36,7 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 | `docs/glossary.md` | Begriffe (Session, Quote, XP …) |
 | `docs/widgets.md` | Skript-Widgets |
 | `docs/rechner-architektur.md` | Taschenrechner |
-| `docs/plattform/` | Quoten, Datenbank und Benutzerverwaltung (Supabase); Zielbild Lernformate über mehrere Checks und Modulabschluss (`lernformate.md`, Konzept); Spiele und Gamification (`spiele.md`, Konzept, Planspiel-Prototypen mit Startseite in `planspiele/`, Arcade-Spiele mit Startseite in `spielhalle/`, jeweils mit README zum Aufbau) |
+| `docs/plattform/` | Quoten, Datenbank und Benutzerverwaltung (Supabase); Zielbild Lernformate über mehrere Checks und Modulabschluss (`lernformate.md`, Konzept und Umsetzungsstand; Prototypen in `karteikarten/`, `probeklausur/`, `nachhilfe/`, jeweils mit README zum Weiterarbeiten); Spiele und Gamification (`spiele.md`, Konzept, Planspiel-Prototypen mit Startseite in `planspiele/`, Arcade-Spiele mit Startseite in `spielhalle/`, jeweils mit README zum Aufbau) |
 | `docs/plattform/spiele-pruefen.md` | Spiele prüfen: Kriterien, Schwere, was nicht gemeldet wird, Berichte (Skill `/spiel-pruefen`) |
 | `docs/plattform/plattform-pruefen.md` | Website prüfen: Rollen, Kriterien, „Entschieden, nicht melden“, Berichte (Skill `/plattform-pruefen`) |
 | `docs/arbeitsblatt.md` | Modul Arbeitsblatt: Gerüst, Regeln je Baustein, Umsetzung (Skill `/arbeitsblatt-erstellen`) |

@@ -4,7 +4,7 @@
 
 Zielbild, Stand 2026-12-02 (nach dem Grundsatzgespräch zu Modul und Format, Stoffauswahl und Zugang), geändert 2026-12-13: die Formate Neu lernen, Festigen und Erklären sind gestrichen, das Arbeitsblatt ist ein Modul (siehe „Module statt Formate zu einem Check“); gelockert 2026-12-25: **Lernformate dürfen auch einen einzelnen Check umfassen**, die Zahl der Checks ist kein Ausschlusskriterium. Was davon schon gebaut ist, steht am Ende unter **Umsetzungsstand**; alles andere ist Konzept. Die Quoten stehen in `quoten.md`. Feed, Session-Fortschritt und Dashboard sind seit 2026-12-21 abgebaut.
 
-Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher: `probeklausur.md`). Das Modul Arbeitsblatt steht in `docs/arbeitsblatt.md`. Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
+Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher: `probeklausur.md`). Von drei Formaten gibt es Prototypen (Karteikarten, Probeklausur, Nachhilfe); wo man bei ihnen weiterarbeitet, steht unter **Umsetzungsstand**. Das Modul Arbeitsblatt steht in `docs/arbeitsblatt.md`. Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
 
 ## Ausgangslage
 
@@ -124,6 +124,7 @@ Das Wort „Format“ kommt in der Oberfläche nicht vor. Sie fragt „Was möch
 | `karteikarten` | Karteikarten |
 | `skript-lernen` | Skript lernen |
 | `probeklausur` | Probeklausur |
+| `nachhilfe` | Nachhilfe |
 | Vorhaben | Meine Checks |
 
 Soziale Formate (z. B. ein Duell zu zweit) sind didaktisch wertvoll, aber nicht Teil dieses Konzepts; sie brauchen eine eigene Diskussion.
@@ -225,6 +226,16 @@ Eine druckfertige Klausur aus der Stoffauswahl, mit Musterlösung und Selbstkorr
 - **Je Fassung eine Firma** für alle wirtschaftlichen Lernbereiche, mehrere Fassungen.
 - **Abschluss:** Punkte je Teilaufgabe aus der Selbstkorrektur, Arbeitsliste je Check.
 
+### Nachhilfe (`nachhilfe`)
+
+Lernende geben Nachhilfe: Mika rechnet immer mit demselben Denkfehler. Man findet ihn, erklärt, wie es richtig geht, und sieht an Mikas neuer Rechnung, ob die Erklärung wirkt. Geübt werden das Aufspüren von Fehlern und das Erklären. Prototyp seit 2026-12-31 mit vier Checks (Änderungsrate, Ableitungsgraph, Matrizen, Binomialverteilung), jeweils ein Check mit drei Denkfehlern.
+
+- **Zwei Formen zum Vergleich:** Gespräch (alle vier Checks) und Mikas Übungsblatt (bisher nur Binomialverteilung). Welche bleibt, ist offen.
+- **Mikas Ergebnisse rechnet der Code**, die KI ordnet nur freien Text einer Regel zu. Ohne Konto gibt es Antworten zur Auswahl.
+- **Offen:** Abgrenzung zum Modul Feynman, geeignete Checks, Erprobung mit Lernenden.
+
+Ablauf, Regeln, Fehler je Check und Anleitung für neue Checks: `nachhilfe/README.md`.
+
 ## Vorhaben: Meine Checks
 
 Umgesetzt am 2026-12-20: `meine-checks/` (Seite `/meine-checks/`), im Menü und auf der Startseite anstelle des Dashboards verlinkt; nach dem Anmelden führt die Konto-Seite dorthin. Dashboard und Feed sind am 2026-12-21 vollständig abgebaut (Frontend und Datenbank, `supabase/migrations/20261221120000_feed_und_dashboard_entfernen.sql`).
@@ -307,7 +318,15 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 
 ## Umsetzungsstand
 
-Karteikarten gibt es seit 2026-12-30 als Prototyp unter `/karteikarten/` (in der Leiste verlinkt, Stand nur im Browser, Aufbau: `karteikarten/README.md`); fertig ist noch kein Format. Der Player-Prototyp mit Neu lernen und Festigen (2026-12-07) ist am 2026-12-13 entfernt (Seite `lernen.html`, `lernen.js`, `lernen.css`, Einzelkarten der Module, Knöpfe auf der Übersicht); Daten in Supabase hingen nicht daran.
+Fertig ist noch kein Format. Drei gibt es als Prototyp, seit 2026-12-31 online und in der Leiste verlinkt (`_includes/leiste.html`). Zum Weiterarbeiten zuerst die README des Ordners lesen:
+
+| Prototyp | Stand | Offen (Auswahl) | Einstieg |
+|---|---|---|---|
+| Karteikarten, `/karteikarten/` | Runden mit wachsenden Kartenarten; Stoff über `?stoff=…`; Stand nur im Browser, Tage werden gezählt | Speicherung in `format_runs`, echtes Datum, Einstieg aus Meine Checks und Übersicht, freie Stoffauswahl | `karteikarten/README.md` |
+| Probeklausur, `/probeklausur/` | 139 Aufgaben zu 11 Lernbereichen, Auswahl und Blatt mit Lösungen | Abnahme der Aufgaben, Link zum Teilen, Punkte eintragen und Abschluss, übrige Lernbereiche | `probeklausur/README.md`, Konzept: `lernformate/probeklausur.md` |
+| Nachhilfe, `/nachhilfe/` | vier Checks, zwei Formen, KI-Auswertung mit Konto (Edge Function `nachhilfe-erklaeren`); nichts wird gespeichert | Wahl der Form, Abgrenzung zu Feynman, weitere Checks, Erprobung | `nachhilfe/README.md` |
+
+Der Player-Prototyp mit Neu lernen und Festigen (2026-12-07) ist am 2026-12-13 entfernt (Seite `lernen.html`, `lernen.js`, `lernen.css`, Einzelkarten der Module, Knöpfe auf der Übersicht); Daten in Supabase hingen nicht daran.
 
 Außerdem umgesetzt:
 
