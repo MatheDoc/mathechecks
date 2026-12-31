@@ -1277,12 +1277,17 @@
         "video": "A4jsYuW600s",
         "Ich kann": "die Entscheidungsregel eines einseitigen Hypothesentests anwenden und die Wahrscheinlichkeiten für den Fehler 1. und 2. Art bestimmen.",
         "Sammlung": "hypothesenergebnis",
-        "Schlagwort": "E-Regel anwenden + Fehlerwahrscheinlichkeiten",
+        "Schlagwort": "Entscheidungsregel anwenden + Fehlerwahrscheinlichkeiten",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-stochastik-hypothesentests-01",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
+            {
+                "cue": "Hypothesen $H_0$ und $H_1$",
+                "frage": "Wofür stehen beim Hypothesentest $H_0$ und $H_1$?",
+                "response": "$H_0$: bisherige Annahme, $H_1$: Vermutung, die nachgewiesen werden soll"
+            },
             {
                 "cue": "Ablehnungsbereich $\\overline{A}$",
                 "frage": "Was ist der Ablehnungsbereich eines Hypothesentests?",
@@ -1324,7 +1329,7 @@
         "video": "qmqTUgb_AuE",
         "Ich kann": "die Entscheidungsregel eines einseitigen Hypothesentests zu einem gegebenen Signifikanzniveau herleiten.",
         "Sammlung": "ablehnungsbereich",
-        "Schlagwort": "E-Regel herleiten",
+        "Schlagwort": "Entscheidungsregel herleiten",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-stochastik-hypothesentests-02",
         "questionOrder": "fixed",

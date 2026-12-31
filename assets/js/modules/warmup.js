@@ -19,8 +19,8 @@ import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, record
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { zahlDe } from "../utils/zahlformat.js";
-import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261231-bruch";
-import { parseBruch } from "../../../../aufgaben/runtime/answers.js?v=20261231-bruch";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20261231-haken";
+import { parseBruch } from "../../../../aufgaben/runtime/answers.js?v=20261231-haken";
 
 
 const PHASES = [
@@ -771,13 +771,15 @@ function createFlowVisual(spec) {
 }
 
 function createListVisual(spec) {
-  const node = el("div", "cw-brief");
+  // ohne_haken: Probierlisten, in denen ein Häkchen als „stimmt“ gelesen würde
+  const ohneHaken = Boolean(spec.ohne_haken);
+  const node = el("div", ohneHaken ? "cw-brief cw-brief--ohne-haken" : "cw-brief");
   if (spec.titel) node.appendChild(el("div", "cw-brief__title", spec.titel));
   const list = el("ol", "cw-brief__list");
   const items = new Map();
   (spec.eintraege || []).forEach((entry) => {
     const li = el("li", "cw-brief__item");
-    li.appendChild(el("span", "cw-brief__check"));
+    if (!ohneHaken) li.appendChild(el("span", "cw-brief__check"));
     const content = el("div", "cw-brief__content");
     content.appendChild(el("div", "cw-brief__text", entry.text || ""));
     const equation = el("div", "cw-brief__eq", entry.gleichung || "");
@@ -798,7 +800,7 @@ function createListVisual(spec) {
       item.equation.hidden = false;
       if (renderMath) typeset(item.equation);
     }
-    return item.entry;
+    return ohneHaken ? { ...item.entry, ohneHaken } : item.entry;
   }
 
   // Vorab erledigte Einträge setzt MathJax erst mit der angezeigten Seite.
@@ -1380,8 +1382,8 @@ const STEP_BUILDERS = {
 function buildListEcho(entries) {
   const echo = el("div", "cw-echo");
   entries.forEach((entry) => {
-    const row = el("span", "cw-echo__row");
-    row.appendChild(el("span", "cw-echo__check"));
+    const row = el("span", entry.ohneHaken ? "cw-echo__row cw-echo__row--ohne-haken" : "cw-echo__row");
+    if (!entry.ohneHaken) row.appendChild(el("span", "cw-echo__check"));
     const content = el("span", "cw-echo__content");
     content.appendChild(el("span", "cw-echo__text", entry.text || ""));
     if (entry.gleichung) content.appendChild(el("span", "cw-echo__eq", entry.gleichung));

@@ -7,14 +7,11 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`268620dd`), ohne Anmeldung,
 
 ## Wichtig
 
-1. **Training, „Lösungen zeigen“: richtige, noch nicht geprüfte Eingaben werden rot**, darunter steht grün dieselbe Lösung. Betrifft alle Lernbereiche. Dass ungeprüfte Werte nicht zählen, ist so festgelegt (`quoten.md`); die rote Anzeige behauptet aber einen Fehler, der keiner ist. Vorschlag: richtige Eingaben beim Zeigen neutral statt rot, Wertung unverändert. Aufwand klein.
-2. **Nullhypothese in zwei Schreibweisen:** Warm-Ups und Videos schreiben $H_0: p=0{,}3$; Beispiele, Arbeitsblätter und Test $H_0: p\leq 0{,}3$, das Skript überwiegend auch. Im Test zu Check 2 ist nur die Ungleichung richtig. Vorschlag: Warm-Ups auf die Ungleichung umstellen, die Videos belassen. Aufwand klein.
+Nichts offen. Die Videos zu Check 1 und 2 schreiben die Nullhypothese weiter als $H_0: p=0{,}2$, alles andere als Ungleichung; das Skript erklärt die Kurzform.
 
 ## Klein
 
-3. **Warm-Up zu Check 2, Probierliste:** Auch $k=10$ bekommt ein Häkchen, obwohl es die Bedingung verletzt; die Kästchen wirken antippbar. Vorschlag: Liste ohne Kästchen, wenn sie nur Rechenschritte zeigt. Baustein `liste`, betrifft weitere Warm-Ups.
-4. **Tipps zu Check 1:** Teil b fragt nach Null- oder Gegenhypothese, was beide bedeuten, steht erst in den Tipps zu Check 2. Vorschlag: den Tipp in Check 1 übernehmen.
-5. **„E-Regel“ in den Titeln zu Check 1 und 2** ist nirgends erklärt. Vorschlag: „Entscheidungsregel“ ausschreiben.
+Nichts offen.
 
 ## Verworfen
 

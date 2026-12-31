@@ -1,4 +1,4 @@
-# Warm-Up zu Check 02 „E-Regel herleiten“ (Hypothesentests)
+# Warm-Up zu Check 02 „Entscheidungsregel herleiten“ (Hypothesentests)
 # titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
 # Format und Leitlinien: _data/warmup/README.md
 # Kern: Ā liegt auf der Seite von H1. Fehler 1. Art (Ā mit p0) höchstens α, Ā dabei so groß wie möglich.
@@ -17,7 +17,7 @@ karten:
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Wie groß darf der Ablehnungsbereich sein?'
-    text: '<p>Bisher überspringen $30\,\%$ der Zuschauer das Intro einer Serie. Nach einem neuen Intro vermutet der Streamingdienst, dass der Anteil <strong>gesunken</strong> ist. $50$ Zuschauer werden zufällig beobachtet, $X$ zählt, wie viele das Intro überspringen.</p><p>Diesmal ist die Entscheidungsregel noch offen:</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=0{,}3$</td><td>$H_1: p&lt;0{,}3$</td></tr><tr><td>$A=\{k+1,\ldots,50\}$</td><td>$\overline{A}=\{0,\ldots,k\}$</td></tr></table>'
+    text: '<p>Bisher überspringen $30\,\%$ der Zuschauer das Intro einer Serie. Nach einem neuen Intro vermutet der Streamingdienst, dass der Anteil <strong>gesunken</strong> ist. $50$ Zuschauer werden zufällig beobachtet, $X$ zählt, wie viele das Intro überspringen.</p><p>Diesmal ist die Entscheidungsregel noch offen:</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\geq 0{,}3$</td><td>$H_1: p&lt;0{,}3$</td></tr><tr><td>$A=\{k+1,\ldots,50\}$</td><td>$\overline{A}=\{0,\ldots,k\}$</td></tr></table>'
     visual:
       typ: histogramm
       n: 50
@@ -51,6 +51,7 @@ karten:
     visual:
       typ: liste
       titel: 'Probieren (n = 50, p₀ = 0,3)'
+      ohne_haken: true
       eintraege:
         - { id: k8, text: 'k = 8', gleichung: '$\operatorname{Bcd}(0;8;50;0{,}3)$<br>$\approx 0{,}0183\leq 0{,}05$' }
         - { id: k9, text: 'k = 9', gleichung: '$\operatorname{Bcd}(0;9;50;0{,}3)$<br>$\approx 0{,}0402\leq 0{,}05$' }
@@ -97,7 +98,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Rechtsseitig: Freiwürfe'
-    text: '<p>Eine Basketballerin trifft bisher $60\,\%$ ihrer Freiwürfe. Nach einem Wurftraining wird vermutet, dass ihre Quote <strong>gestiegen</strong> ist. Sie wirft $50$ Freiwürfe, $\alpha=5\,\%$.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=0{,}6$</td><td>$H_1: p&gt;0{,}6$</td></tr><tr><td>$A=\{0,\ldots,k-1\}$</td><td>$\overline{A}=\{k,\ldots,50\}$</td></tr></table>'
+    text: '<p>Eine Basketballerin trifft bisher $60\,\%$ ihrer Freiwürfe. Nach einem Wurftraining wird vermutet, dass ihre Quote <strong>gestiegen</strong> ist. Sie wirft $50$ Freiwürfe, $\alpha=5\,\%$.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\leq 0{,}6$</td><td>$H_1: p&gt;0{,}6$</td></tr><tr><td>$A=\{0,\ldots,k-1\}$</td><td>$\overline{A}=\{k,\ldots,50\}$</td></tr></table>'
     schritte:
       - typ: eingabe
         frage: 'Die Bedingung kippt zwischen $k=36$ und $k=37$. Berechne beide Werte mit $p_0=0{,}6$ auf 4 Nachkommastellen.'

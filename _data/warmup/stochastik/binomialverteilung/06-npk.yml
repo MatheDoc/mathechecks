@@ -51,6 +51,7 @@ karten:
     visual:
       typ: liste
       titel: 'Probieren (p = 0,3)'
+      ohne_haken: true
       eintraege:
         - { id: n10, text: 'n = 10', gleichung: '$P(X\geq 3)\approx 0{,}6172$<br>$0{,}6172&lt;0{,}85$: reicht nicht' }
         - { id: n14, text: 'n = 14', gleichung: '$P(X\geq 3)\approx 0{,}8392$<br>$0{,}8392&lt;0{,}85$: reicht nicht' }
@@ -87,6 +88,7 @@ karten:
     visual:
       typ: liste
       titel: 'Probieren (n = 20)'
+      ohne_haken: true
       eintraege:
         - { id: p60, text: 'p = 0,60', gleichung: '$P(X\geq 12)\approx 0{,}5956$<br>$0{,}5956&lt;0{,}6$: reicht nicht' }
         - { id: p61, text: 'p = 0,61', gleichung: '$P(X\geq 12)\approx 0{,}6312$<br>$0{,}6312\geq 0{,}6$: reicht' }
@@ -117,6 +119,7 @@ karten:
     visual:
       typ: liste
       titel: 'Probieren (n = 20, p = 0,35)'
+      ohne_haken: true
       eintraege:
         - { id: k7, text: 'k = 7', gleichung: '$P(X\geq 7)\approx 0{,}5834$<br>$0{,}5834&lt;0{,}6$: reicht nicht' }
         - { id: k6, text: 'k = 6', gleichung: '$P(X\geq 6)\approx 0{,}7546$<br>$0{,}7546\geq 0{,}6$: reicht' }
@@ -148,6 +151,7 @@ karten:
     visual:
       typ: liste
       titel: 'Probieren (n = 25)'
+      ohne_haken: true
       eintraege:
         - { id: p37, text: 'p = 0,37', erledigt: true, gleichung: '$P(X\geq 10)\approx 0{,}4517$<br>$0{,}4517\leq 0{,}5$: gilt' }
         - { id: p38, text: 'p = 0,38', erledigt: true, gleichung: '$P(X\geq 10)\approx 0{,}4933$<br>$0{,}4933\leq 0{,}5$: gilt' }
@@ -176,6 +180,7 @@ karten:
     visual:
       typ: liste
       titel: 'Probieren (n = 30, p = 0,5)'
+      ohne_haken: true
       eintraege:
         - { id: k13, text: 'k = 13', gleichung: '$P(X\leq 13)\approx 0{,}2923$<br>$0{,}2923\leq 0{,}3$: gilt' }
         - { id: k14, text: 'k = 14', gleichung: '$P(X\leq 14)\approx 0{,}4278$<br>$0{,}4278&gt;0{,}3$: gilt nicht' }
@@ -200,6 +205,7 @@ karten:
     visual:
       typ: liste
       titel: 'Probieren (p = 0,25)'
+      ohne_haken: true
       eintraege:
         - { id: n24, text: 'n = 24', gleichung: '$P(X\leq 6)\approx 0{,}6074$<br>$0{,}6074&gt;0{,}2$: gilt nicht' }
         - { id: n30, text: 'n = 30', gleichung: '$P(X\leq 6)\approx 0{,}3481$<br>$0{,}3481&gt;0{,}2$: gilt nicht' }

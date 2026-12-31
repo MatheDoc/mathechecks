@@ -20,7 +20,7 @@ karten:
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Fehlerwahrscheinlichkeit rückwärts'
-    text: '<p>Eine Plattform testet einen neuen Bot-Filter. Vermutet wird, dass der Anteil der Fake-Accounts unter neuen Followern <strong>gesunken</strong> ist. Von $60$ neuen Followern gilt: Sind <strong>höchstens 9</strong> davon Fake-Accounts, wird $H_0$ verworfen.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=p_0$</td><td>$H_1: p&lt;p_0$</td></tr><tr><td>$A=\{10,\ldots,60\}$</td><td>$\overline{A}=\{0,\ldots,9\}$</td></tr></table><p>Bisher war $p_0$ bekannt und die Fehlerwahrscheinlichkeit gesucht. Jetzt ist es umgekehrt: Bekannt ist die Wahrscheinlichkeit für den Fehler 1. Art, nämlich $0{,}0452$. Gesucht ist $p_0$.</p>'
+    text: '<p>Eine Plattform testet einen neuen Bot-Filter. Vermutet wird, dass der Anteil der Fake-Accounts unter neuen Followern <strong>gesunken</strong> ist. Von $60$ neuen Followern gilt: Sind <strong>höchstens 9</strong> davon Fake-Accounts, wird $H_0$ verworfen.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\geq p_0$</td><td>$H_1: p&lt;p_0$</td></tr><tr><td>$A=\{10,\ldots,60\}$</td><td>$\overline{A}=\{0,\ldots,9\}$</td></tr></table><p>Bisher war $p_0$ bekannt und die Fehlerwahrscheinlichkeit gesucht. Jetzt ist es umgekehrt: Bekannt ist die Wahrscheinlichkeit für den Fehler 1. Art, nämlich $0{,}0452$. Gesucht ist $p_0$.</p>'
     visual:
       typ: liste
       titel: 'Fehlerwahrscheinlichkeit als Gleichung'
@@ -74,10 +74,11 @@ karten:
 
   - phase: vormachen
     titel: 'n aus dem Fehler 2. Art'
-    text: '<p>Der Filter wirkt: Tatsächlich sind nur noch $15\,\%$ Fake-Accounts. Ein zweiter Test mit $p_0=0{,}25$ verwirft $H_0$ bei höchstens $10$ Fake-Accounts. Es gilt $\beta=0{,}3828$. Wie viele Follower wurden untersucht?</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=0{,}25$</td><td>$H_1: p&lt;0{,}25$</td></tr><tr><td>$A=\{11,\ldots,n\}$</td><td>$\overline{A}=\{0,\ldots,10\}$</td></tr></table>'
+    text: '<p>Der Filter wirkt: Tatsächlich sind nur noch $15\,\%$ Fake-Accounts. Ein zweiter Test mit $p_0=0{,}25$ verwirft $H_0$ bei höchstens $10$ Fake-Accounts. Es gilt $\beta=0{,}3828$. Wie viele Follower wurden untersucht?</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\geq 0{,}25$</td><td>$H_1: p&lt;0{,}25$</td></tr><tr><td>$A=\{11,\ldots,n\}$</td><td>$\overline{A}=\{0,\ldots,10\}$</td></tr></table>'
     visual:
       typ: liste
       titel: 'Probieren (p₁ = 0,15)'
+      ohne_haken: true
       eintraege:
         - { id: n60, text: 'n = 60', gleichung: '$\operatorname{Bcd}(11;60;60;0{,}15)$<br>$\approx 0{,}2837$: zu klein' }
         - { id: n64, text: 'n = 64', gleichung: '$\operatorname{Bcd}(11;64;64;0{,}15)$<br>$\approx 0{,}3626$: zu klein' }
@@ -118,10 +119,11 @@ karten:
 
   - phase: mitmachen
     titel: 'Rechtsseitig: n aus dem Fehler 1. Art'
-    text: '<p>Bisher bestellen $30\,\%$ der Kunden eines Bubble-Tea-Ladens Extra-Perlen. Nach einer Werbeaktion wird vermutet, dass der Anteil <strong>gestiegen</strong> ist. Werden <strong>mindestens 22</strong> Bestellungen mit Extra-Perlen gezählt, wird $H_0$ verworfen. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0731$. Gesucht ist $n$.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=0{,}3$</td><td>$H_1: p&gt;0{,}3$</td></tr><tr><td>$A=\{0,\ldots,21\}$</td><td>$\overline{A}=\{22,\ldots,n\}$</td></tr></table><p>Gleichung: $\operatorname{Bcd}(22;n;n;0{,}3)=0{,}0731$</p>'
+    text: '<p>Bisher bestellen $30\,\%$ der Kunden eines Bubble-Tea-Ladens Extra-Perlen. Nach einer Werbeaktion wird vermutet, dass der Anteil <strong>gestiegen</strong> ist. Werden <strong>mindestens 22</strong> Bestellungen mit Extra-Perlen gezählt, wird $H_0$ verworfen. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0731$. Gesucht ist $n$.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\leq 0{,}3$</td><td>$H_1: p&gt;0{,}3$</td></tr><tr><td>$A=\{0,\ldots,21\}$</td><td>$\overline{A}=\{22,\ldots,n\}$</td></tr></table><p>Gleichung: $\operatorname{Bcd}(22;n;n;0{,}3)=0{,}0731$</p>'
     visual:
       typ: liste
       titel: 'Probieren (p₀ = 0,3)'
+      ohne_haken: true
       eintraege:
         - { id: n50, text: 'n = 50', gleichung: '$\operatorname{Bcd}(22;50;50;0{,}3)$<br>$\approx 0{,}0251$: zu klein' }
         - { id: n54, text: 'n = 54', gleichung: '$\operatorname{Bcd}(22;54;54;0{,}3)$<br>$\approx 0{,}0605$: zu klein' }
@@ -147,6 +149,7 @@ karten:
     visual:
       typ: liste
       titel: 'Probieren (n = 55)'
+      ohne_haken: true
       eintraege:
         - { id: p40, text: 'p = 0,40', gleichung: '$\operatorname{Bcd}(0;21;55;0{,}40)$<br>$\approx 0{,}4489$: zu groß' }
         - { id: p44, text: 'p = 0,44', gleichung: '$\operatorname{Bcd}(0;21;55;0{,}44)$<br>$\approx 0{,}2326$: zu groß' }

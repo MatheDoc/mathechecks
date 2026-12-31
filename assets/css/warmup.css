@@ -550,6 +550,10 @@
     gap: 10px;
 }
 
+:is(.cw-brief--ohne-haken .cw-brief__item, .cw-echo__row--ohne-haken) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .cw-brief__item {
     padding: 9px 0;
 }

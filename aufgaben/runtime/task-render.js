@@ -1,4 +1,4 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261231-bruch";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261231-haken";
 import { baueAuswahlen, istOffeneAuswahl, sichtlaenge, textDerMoeglichkeit, zeigeAuswahl } from "./auswahl.js?v=20261227-umbau";
 import { renderVisual } from "./task-visuals.js?v=20261228-achsen";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261227-umbau";
@@ -575,7 +575,9 @@ export function renderTask(task, options = {}) {
             return;
         }
         if (field.revealed) {
-            setControlMark(control, hasOwnValue(control) ? "incorrect" : null);
+            // Nur falsche Eingaben rot. Richtige, die nie geprüft wurden, bleiben neutral (zählen aber nicht).
+            const part = evaluateAnswerFields(antworten[questionIndex], questionPreviews[questionIndex]).parts[partIndex];
+            setControlMark(control, hasOwnValue(control) && !part?.isCorrect ? "incorrect" : null);
             lockControl(control);
             showSolutionBadge(control, answerPartSolutions(antworten[questionIndex])[partIndex]);
             setFieldState(control, "fertig");

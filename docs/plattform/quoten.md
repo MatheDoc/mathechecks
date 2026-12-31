@@ -25,7 +25,7 @@ Die Quote ist ein didaktisches Instrument für Kompetenzerleben, keine Zeugnisno
 Jedes logische Antwortfeld einer Trainingsaufgabe endet in genau einem von zwei Zuständen. Zusammengesetzte Controls wie Zahl plus „existiert nicht“ (`NUMERICAL_OPT`) zählen als ein Feld. Es ist gleich, ob das Feld unter einer Teilaufgabe oder in einer Darstellung (Vier-Felder-Tafel, Tabelle …) steht:
 
 - **beantwortet:** Der Nutzer hat das Feld über `n >= 1` Versuche schließlich korrekt gelöst. „Prüfen“ prüft alle ausgefüllten, noch offenen Felder; ein Versuch zählt nur, wenn der Wert des Felds seit der letzten Prüfung **neu** ist. Ein stehengelassener falscher Wert kostet also beim Prüfen anderer Felder nichts zusätzlich.
-- **aufgelöst:** Der Nutzer hat die Lösung dieses Felds abgerufen (Auge im rot markierten Feld) oder „Lösungen zeigen“ gewählt, bevor das Feld korrekt geprüft war. Die Lösung erscheint als Schild am Feldrand, die eigene Eingabe bleibt stehen.
+- **aufgelöst:** Der Nutzer hat die Lösung dieses Felds abgerufen (Auge im rot markierten Feld) oder „Lösungen zeigen“ gewählt, bevor das Feld korrekt geprüft war. Die Lösung erscheint als Schild am Feldrand, die eigene Eingabe bleibt stehen. Rot wird sie nur, wenn sie falsch ist; eine richtige, nie geprüfte Eingabe bleibt neutral und zählt trotzdem nicht.
 
 Der Feldscore ist:
 

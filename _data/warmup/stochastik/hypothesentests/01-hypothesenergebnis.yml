@@ -1,4 +1,4 @@
-# Warm-Up zu Check 01 „E-Regel anwenden + Fehler-Wkt“ (Hypothesentests)
+# Warm-Up zu Check 01 „Entscheidungsregel anwenden + Fehlerwahrscheinlichkeiten“ (Hypothesentests)
 # titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
 # Format und Leitlinien: _data/warmup/README.md
 # Kern: Die Regel teilt 0…n in A und Ā. Fehler 1. Art = Ā mit p0, Fehler 2. Art = A mit p1.
@@ -28,7 +28,7 @@ karten:
       - typ: aufdecken
         frage: 'Was bedeutet die Regel?'
         knopf: 'Zeigen'
-        text: '<p>Die Nullhypothese ist der bisherige Wert, die Gegenhypothese die Vermutung. Die Regel teilt die möglichen Anzahlen $0$ bis $50$ in den Annahmebereich $A$ und den Ablehnungsbereich $\overline{A}$:</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=0{,}2$</td><td>$H_1: p&lt;0{,}2$</td></tr><tr><td>$A=\{6,\ldots,50\}$</td><td>$\overline{A}=\{0,\ldots,5\}$</td></tr></table><p>Liegt das Ergebnis in $\overline{A}$, wird $H_0$ verworfen. Weil $\overline{A}$ links liegt, heißt der Test <strong>linksseitig</strong>.</p>'
+        text: '<p>Die Gegenhypothese ist die Vermutung, die Nullhypothese das Gegenteil. Gerechnet wird mit dem bisherigen Wert $p_0=0{,}2$. Die Regel teilt die möglichen Anzahlen $0$ bis $50$ in den Annahmebereich $A$ und den Ablehnungsbereich $\overline{A}$:</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\geq 0{,}2$</td><td>$H_1: p&lt;0{,}2$</td></tr><tr><td>$A=\{6,\ldots,50\}$</td><td>$\overline{A}=\{0,\ldots,5\}$</td></tr></table><p>Liegt das Ergebnis in $\overline{A}$, wird $H_0$ verworfen. Weil $\overline{A}$ links liegt, heißt der Test <strong>linksseitig</strong>.</p>'
         zeige: { bereiche: [[0, 5]] }
       - typ: auswahl
         frage: 'Im Bild siehst du die Verteilung für $p=0{,}2$, $\overline{A}$ ist markiert. Kann ein Ergebnis in $\overline{A}$ vorkommen, obwohl der Anteil weiterhin $20\,\%$ beträgt?'
@@ -48,7 +48,7 @@ karten:
   # ── Phase B: Zuschauen (linksseitig) ───────────────────────
   - phase: vormachen
     titel: 'Linksseitig: entscheiden und rechnen'
-    text: '<p>Weiter mit den $50$ Lootboxen:</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=0{,}2$</td><td>$H_1: p&lt;0{,}2$</td></tr><tr><td>$A=\{6,\ldots,50\}$</td><td>$\overline{A}=\{0,\ldots,5\}$</td></tr></table>'
+    text: '<p>Weiter mit den $50$ Lootboxen:</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\geq 0{,}2$</td><td>$H_1: p&lt;0{,}2$</td></tr><tr><td>$A=\{6,\ldots,50\}$</td><td>$\overline{A}=\{0,\ldots,5\}$</td></tr></table>'
     schritte:
       - typ: auswahl
         frage: 'Der Spieler findet $4$ seltene Items. Wovon ist auszugehen?'
@@ -76,7 +76,7 @@ karten:
   # ── Phase C: Mitmachen (erst linksseitig, dann rechtsseitig) ─
   - phase: mitmachen
     titel: 'Linksseitig: Dating-App'
-    text: '<p>Eine Dating-App wirbt damit, dass $40\,\%$ aller Likes zu einem Match führen. Nutzer vermuten, dass der Anteil <strong>gesunken</strong> ist. Von $60$ Likes gilt: Gibt es <strong>höchstens 17</strong> Matches, geht man von einem gesunkenen Anteil aus.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=0{,}4$</td><td>$H_1: p&lt;0{,}4$</td></tr><tr><td>$A=\{18,\ldots,60\}$</td><td>$\overline{A}=\{0,\ldots,17\}$</td></tr></table>'
+    text: '<p>Eine Dating-App wirbt damit, dass $40\,\%$ aller Likes zu einem Match führen. Nutzer vermuten, dass der Anteil <strong>gesunken</strong> ist. Von $60$ Likes gilt: Gibt es <strong>höchstens 17</strong> Matches, geht man von einem gesunkenen Anteil aus.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\geq 0{,}4$</td><td>$H_1: p&lt;0{,}4$</td></tr><tr><td>$A=\{18,\ldots,60\}$</td><td>$\overline{A}=\{0,\ldots,17\}$</td></tr></table>'
     schritte:
       - typ: zuordnen
         frage: 'Was passt zusammen?'
@@ -99,7 +99,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Rechtsseitig: Elfmeter'
-    text: '<p>Ein Torwart hält bisher $25\,\%$ aller Elfmeter. Nach einem Spezialtraining wird vermutet, dass die Quote <strong>gestiegen</strong> ist. Von den nächsten $40$ Elfmetern gilt: Hält er <strong>mindestens 15</strong>, geht man von einer gestiegenen Quote aus.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p=0{,}25$</td><td>$H_1: p&gt;0{,}25$</td></tr><tr><td>$A=\{0,\ldots,\;?\;\}$</td><td>$\overline{A}=\{15,\ldots,40\}$</td></tr></table>'
+    text: '<p>Ein Torwart hält bisher $25\,\%$ aller Elfmeter. Nach einem Spezialtraining wird vermutet, dass die Quote <strong>gestiegen</strong> ist. Von den nächsten $40$ Elfmetern gilt: Hält er <strong>mindestens 15</strong>, geht man von einer gestiegenen Quote aus.</p><table class="cw-table"><tr><th>Nullhypothese</th><th>Gegenhypothese</th></tr><tr><td>$H_0: p\leq 0{,}25$</td><td>$H_1: p&gt;0{,}25$</td></tr><tr><td>$A=\{0,\ldots,\;?\;\}$</td><td>$\overline{A}=\{15,\ldots,40\}$</td></tr></table>'
     schritte:
       - typ: eingabe
         frage: 'Wo endet der Annahmebereich?'

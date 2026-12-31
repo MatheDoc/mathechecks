@@ -8,7 +8,7 @@ module_key: warmup
 published: true
 lernbereich: binomialverteilung
 gebiet: stochastik
-page_css: /assets/css/warmup.css?v=20261229-blau
+page_css: /assets/css/warmup.css?v=20261231-haken
 permalink: /lernbereiche/stochastik/binomialverteilung/warmup.html
 ---
 
