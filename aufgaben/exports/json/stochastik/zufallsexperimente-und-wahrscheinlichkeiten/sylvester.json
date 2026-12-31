@@ -13,7 +13,7 @@
   {
     "einleitung": "Eine Zugbegleiterin kontrolliert in einem ICE von Hamburg nach München die Fahrscheine und die Sitzplatzreservierungen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier hat einen Sitzplatz reserviert.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat, 97 % beträgt, dass $ P(B) = 0{,}4101 $ und dass $ P(A\\cap B) = 0{,}4074 $. Berechne",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat.",
+      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein oder eine Sitzplatzreservierung hat.",
       "$ P(\\overline{A}\\cap\\overline{B}) $."
     ],
     "antworten": [
@@ -55,14 +55,14 @@
     ]
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass der Prüfer ausgeschlafen ist, 66,8 % beträgt, dass die Wahrscheinlichkeit, dass der Prüfling besteht und der Prüfer ausgeschlafen ist, 11,55 % beträgt und dass die Wahrscheinlichkeit, dass der Prüfling besteht oder der Prüfer ausgeschlafen ist, 90,25 % beträgt. Berechne",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass der Prüfer ausgeschlafen ist, 71,46 % beträgt, dass die Wahrscheinlichkeit, dass der Prüfling besteht und der Prüfer ausgeschlafen ist, 40,26 % beträgt und dass die Wahrscheinlichkeit, dass der Prüfling besteht oder der Prüfer ausgeschlafen ist, 92,2 % beträgt. Berechne",
     "fragen": [
       "die Wahrscheinlichkeit, dass der Prüfling besteht.",
       "$ P(\\overline{A}) $."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,3500:0,0001}",
-      "{1:NUMERICAL:=0,6500:0,0001}"
+      "{1:NUMERICAL:=0,6100:0,0001}",
+      "{1:NUMERICAL:=0,3900:0,0001}"
     ]
   },
   {
@@ -88,7 +88,7 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}62 $, dass die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit arbeitet, 41,92 % beträgt und dass die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit und im Home-Office arbeitet, 29,76 % beträgt. Berechne",
+    "einleitung": "Ein Unternehmen erfasst, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}62 $, dass die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit arbeitet, 41,92 % beträgt und dass die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit und im Home-Office arbeitet, 29,76 % beträgt. Berechne",
     "fragen": [
       "$ P(A\\cup B) $.",
       "$ P(\\overline{A}\\cap\\overline{B}) $."
@@ -110,7 +110,7 @@
     ]
   },
   {
-    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Originalprodukte oder günstige Nachahmerprodukte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Originalprodukt.</li></ul>Es ist bekannt, dass $ P(B) = 0{,}3444 $, dass die Wahrscheinlichkeit, dass ein Kunde ein nachhaltiges Originalprodukt kauft, 19,32 % beträgt und dass $ P(A\\cup B) = 0{,}4312 $. Berechne",
+    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Markenprodukte oder günstige No-Name-Produkte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Markenprodukt.</li></ul>Es ist bekannt, dass $ P(B) = 0{,}3444 $, dass die Wahrscheinlichkeit, dass ein Kunde ein nachhaltiges Markenprodukt kauft, 19,32 % beträgt und dass $ P(A\\cup B) = 0{,}4312 $. Berechne",
     "fragen": [
       "$ P(A) $.",
       "die Wahrscheinlichkeit, dass ein Kunde konventionelle Holzkohle kauft."
@@ -121,7 +121,7 @@
     ]
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}29 $, dass die Wahrscheinlichkeit, dass weiße, matte Farbe im Sonderangebot ist, 17,69 % beträgt und dass $ P(A\\cup B) = 0{,}6237 $. Berechne",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}29 $, dass die Wahrscheinlichkeit, dass weiße, matte Farbe im Sonderangebot ist, 17,69 % beträgt und dass $ P(A\\cup B) = 0{,}6237 $. Berechne",
     "fragen": [
       "die Wahrscheinlichkeit, dass matte Farbe im Sonderangebot ist.",
       "$ P(\\overline{A}) $."
@@ -132,18 +132,18 @@
     ]
   },
   {
-    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Empfänger ist älter als 60 Jahre.</li><li>$B$: Ein Empfänger klickt auf den Link in der Mail.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}46 $, dass $ P(A\\cap B) = 0{,}3174 $ und dass $ P(A\\cup B) = 0{,}5572 $. Berechne",
+    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Empfänger ist älter als 60 Jahre.</li><li>$B$: Ein Empfänger klickt auf den Link in der Mail.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}31 $, dass $ P(A\\cap B) = 0{,}0775 $ und dass $ P(A\\cup B) = 0{,}3376 $. Berechne",
     "fragen": [
       "die Wahrscheinlichkeit, dass ein Empfänger auf den Link klickt.",
       "$ P(\\overline{A}) $."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4146:0,0001}",
-      "{1:NUMERICAL:=0,5400:0,0001}"
+      "{1:NUMERICAL:=0,1051:0,0001}",
+      "{1:NUMERICAL:=0,6900:0,0001}"
     ]
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Glas einen Riss hat, 4 % beträgt, dass $ P(A\\cap B) = 0{,}0036 $ und dass $ P(A\\cup B) = 0{,}0592 $. Berechne",
+    "einleitung": "In einer Glashütte können bei der Herstellung hochwertiger Weingläser zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Glas einen Riss hat, 4 % beträgt, dass $ P(A\\cap B) = 0{,}0036 $ und dass $ P(A\\cup B) = 0{,}0592 $. Berechne",
     "fragen": [
       "die Wahrscheinlichkeit, dass ein Glas einen Blaseneinschluss hat.",
       "$ P(\\overline{A}\\cap\\overline{B}) $."
@@ -154,29 +154,29 @@
     ]
   },
   {
-    "einleitung": "Amalia sucht auf einer Online-Partnerbörse den Mann fürs Leben. Neben der äußerlichen Attraktivität ist es für sie wichtig, dass ihr Partner nicht raucht. Wir betrachten die Ereignisse:<ul><li>$A$: Ein vorgeschlagener Partner ist attraktiv.</li><li>$B$: Ein vorgeschlagener Partner raucht.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}65 $, dass $ P(B) = 0{,}56 $ und dass $ P(A\\cap B) = 0{,}455 $. Berechne",
+    "einleitung": "Amalia sucht auf einer Online-Partnerbörse den Mann fürs Leben. Neben der äußerlichen Attraktivität ist es für sie wichtig, dass ihr Partner nicht raucht. Wir betrachten die Ereignisse:<ul><li>$A$: Ein vorgeschlagener Partner ist attraktiv.</li><li>$B$: Ein vorgeschlagener Partner raucht.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}42 $, dass $ P(B) = 0{,}263 $ und dass $ P(A\\cap B) = 0{,}147 $. Berechne",
     "fragen": [
       "$ P(A\\cup B) $.",
       "die Wahrscheinlichkeit, dass ein vorgeschlagener Partner unattraktiv ist."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,7550:0,0001}",
-      "{1:NUMERICAL:=0,3500:0,0001}"
+      "{1:NUMERICAL:=0,5360:0,0001}",
+      "{1:NUMERICAL:=0,5800:0,0001}"
     ]
   },
   {
-    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass eine Smartwatch fehlerfrei ist, 85 % beträgt, dass $ P(B) = 0{,}165 $ und dass $ P(A\\cap B) = 0{,}0255 $. Berechne",
+    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass eine Smartwatch fehlerfrei ist, 92 % beträgt, dass $ P(B) = 0{,}0944 $ und dass $ P(A\\cap B) = 0{,}0184 $. Berechne",
     "fragen": [
       "die Wahrscheinlichkeit, dass eine Smartwatch fehlerfrei ist oder aussortiert wird.",
       "$ P(\\overline{B}) $."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,9895:0,0001}",
-      "{1:NUMERICAL:=0,8350:0,0001}"
+      "{1:NUMERICAL:=0,9960:0,0001}",
+      "{1:NUMERICAL:=0,9056:0,0001}"
     ]
   },
   {
-    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass eine große Pommes bestellt wird, 38 % beträgt, dass $ P(B) = 0{,}2936 $ und dass $ P(A\\cap B) = 0{,}1634 $. Berechne",
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, ob große oder kleine Pommes bestellt werden und ob dazu Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass eine große Pommes bestellt wird, 38 % beträgt, dass $ P(B) = 0{,}2936 $ und dass $ P(A\\cap B) = 0{,}1634 $. Berechne",
     "fragen": [
       "$ P(A\\cup B) $.",
       "$ P(\\overline{A}) $."
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist biologisch.</li><li>$B$: Ein Produkt ist regional.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Produkt biologisch ist, 77 % beträgt, dass die Wahrscheinlichkeit, dass ein Produkt regional ist, 24,38 % beträgt und dass die Wahrscheinlichkeit, dass ein Produkt biologisch und regional ist, 17,71 % beträgt. Berechne",
+    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Produkt biologisch ist, 77 % beträgt, dass die Wahrscheinlichkeit, dass ein Produkt regional ist, 24,38 % beträgt und dass die Wahrscheinlichkeit, dass ein Produkt biologisch und regional ist, 17,71 % beträgt. Berechne",
     "fragen": [
       "$ P(A\\cup B) $.",
       "$ P(\\overline{B}) $."

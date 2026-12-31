@@ -85,7 +85,7 @@
     ]
   },
   {
-    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. In einer Erhebung wurden insgesamt 241 Fälle beobachtet: 88 Fälle, in denen der Prüfling besteht und der Prüfer ausgeschlafen ist; 73 Fälle, in denen der Prüfling besteht und der Prüfer nicht ausgeschlafen ist; 66 Fälle, in denen der Prüfling durchfällt und der Prüfer ausgeschlafen ist; 14 Fälle, in denen der Prüfling durchfällt und der Prüfer nicht ausgeschlafen ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. In einer Erhebung wurden insgesamt 241 Fälle beobachtet: 149 Fälle, in denen der Prüfling besteht und der Prüfer ausgeschlafen ist; 39 Fälle, in denen der Prüfling besteht und der Prüfer nicht ausgeschlafen ist; 37 Fälle, in denen der Prüfling durchfällt und der Prüfer ausgeschlafen ist; 16 Fälle, in denen der Prüfling durchfällt und der Prüfer nicht ausgeschlafen ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "der Prüfer nicht ausgeschlafen ist.",
       "der Prüfling durchfällt und der Prüfer ausgeschlafen ist.",
@@ -94,11 +94,11 @@
       "weder der Prüfling besteht noch der Prüfer ausgeschlafen ist."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,3610:0,0010}",
-      "{1:NUMERICAL:=0,2739:0,0010}",
-      "{1:NUMERICAL:=0,7261:0,0010}",
-      "{1:NUMERICAL:=0,5768:0,0010}",
-      "{1:NUMERICAL:=0,0581:0,0010}"
+      "{1:NUMERICAL:=0,2282:0,0010}",
+      "{1:NUMERICAL:=0,1535:0,0010}",
+      "{1:NUMERICAL:=0,8465:0,0010}",
+      "{1:NUMERICAL:=0,3154:0,0010}",
+      "{1:NUMERICAL:=0,0664:0,0010}"
     ]
   },
   {
@@ -136,7 +136,7 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. In einer Erhebung wurden insgesamt 202 Fälle beobachtet: 67 Fälle, in denen ein Mitarbeiter in Vollzeit und im Home-Office arbeitet; 28 Fälle, in denen ein Mitarbeiter in Teilzeit und im Home-Office arbeitet; 13 Fälle, in denen ein Mitarbeiter in Vollzeit und in Präsenz arbeitet; 94 Fälle, in denen ein Mitarbeiter in Teilzeit und in Präsenz arbeitet. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Unternehmen erfasst, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. In einer Erhebung wurden insgesamt 202 Fälle beobachtet: 67 Fälle, in denen ein Mitarbeiter in Vollzeit und im Home-Office arbeitet; 28 Fälle, in denen ein Mitarbeiter in Teilzeit und im Home-Office arbeitet; 13 Fälle, in denen ein Mitarbeiter in Vollzeit und in Präsenz arbeitet; 94 Fälle, in denen ein Mitarbeiter in Teilzeit und in Präsenz arbeitet. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Mitarbeiter im Home-Office arbeitet.",
       "ein Mitarbeiter in Teilzeit und im Home-Office arbeitet.",
@@ -170,13 +170,13 @@
     ]
   },
   {
-    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Originalprodukte oder günstige Nachahmerprodukte erhältlich. In einer Erhebung wurden insgesamt 244 Fälle beobachtet: 55 Fälle, in denen ein Kunde ein nachhaltiges Originalprodukt kauft; 34 Fälle, in denen ein Kunde ein nachhaltiges Nachahmerprodukt kauft; 94 Fälle, in denen ein Kunde ein konventionelles Originalprodukt kauft; 61 Fälle, in denen ein Kunde ein konventionelles Nachahmerprodukt kauft. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Markenprodukte oder günstige No-Name-Produkte erhältlich. In einer Erhebung wurden insgesamt 244 Fälle beobachtet: 55 Fälle, in denen ein Kunde ein nachhaltiges Markenprodukt kauft; 34 Fälle, in denen ein Kunde ein nachhaltiges No-Name-Produkt kauft; 94 Fälle, in denen ein Kunde ein konventionelles Markenprodukt kauft; 61 Fälle, in denen ein Kunde ein konventionelles No-Name-Produkt kauft. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Kunde ein Originalprodukt kauft.",
-      "ein Kunde ein nachhaltiges Originalprodukt kauft.",
-      "ein Kunde nachhaltige Holzkohle oder ein Nachahmerprodukt kauft.",
-      "ein Kunde entweder nachhaltige Holzkohle kauft oder ein Nachahmerprodukt kauft.",
-      "ein Kunde weder nachhaltige Holzkohle noch ein Originalprodukt kauft."
+      "ein Kunde ein Markenprodukt kauft.",
+      "ein Kunde ein nachhaltiges Markenprodukt kauft.",
+      "ein Kunde nachhaltige Holzkohle oder ein No-Name-Produkt kauft.",
+      "ein Kunde entweder nachhaltige Holzkohle kauft oder ein No-Name-Produkt kauft.",
+      "ein Kunde weder nachhaltige Holzkohle noch ein Markenprodukt kauft."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6107:0,0010}",
@@ -187,7 +187,7 @@
     ]
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. In einer Erhebung wurden insgesamt 179 Fälle beobachtet: 67 Fälle, in denen weiße, matte Farbe im Sonderangebot ist; 65 Fälle, in denen weiße, glänzende Farbe im Sonderangebot ist; 27 Fälle, in denen beige, matte Farbe im Sonderangebot ist; 20 Fälle, in denen beige, glänzende Farbe im Sonderangebot ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. In einer Erhebung wurden insgesamt 179 Fälle beobachtet: 67 Fälle, in denen weiße, matte Farbe im Sonderangebot ist; 65 Fälle, in denen weiße, glänzende Farbe im Sonderangebot ist; 27 Fälle, in denen beige, matte Farbe im Sonderangebot ist; 20 Fälle, in denen beige, glänzende Farbe im Sonderangebot ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "beige Farbe im Sonderangebot ist.",
       "beige, glänzende Farbe im Sonderangebot ist.",
@@ -204,7 +204,7 @@
     ]
   },
   {
-    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. In einer Erhebung wurden insgesamt 144 Fälle beobachtet: 53 Fälle, in denen ein Empfänger älter als 60 Jahre ist und auf den Link klickt; 31 Fälle, in denen ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt; 40 Fälle, in denen ein Empfänger höchstens 60 Jahre alt ist und auf den Link klickt; 20 Fälle, in denen ein Empfänger höchstens 60 Jahre alt ist und nicht auf den Link klickt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. In einer Erhebung wurden insgesamt 144 Fälle beobachtet: 7 Fälle, in denen ein Empfänger älter als 60 Jahre ist und auf den Link klickt; 41 Fälle, in denen ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt; 7 Fälle, in denen ein Empfänger höchstens 60 Jahre alt ist und auf den Link klickt; 89 Fälle, in denen ein Empfänger höchstens 60 Jahre alt ist und nicht auf den Link klickt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Empfänger auf den Link klickt.",
       "ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt.",
@@ -213,15 +213,15 @@
       "ein Empfänger weder älter als 60 Jahre ist noch auf den Link klickt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6458:0,0010}",
-      "{1:NUMERICAL:=0,2153:0,0010}",
-      "{1:NUMERICAL:=0,7222:0,0010}",
-      "{1:NUMERICAL:=0,5069:0,0010}",
-      "{1:NUMERICAL:=0,1389:0,0010}"
+      "{1:NUMERICAL:=0,0972:0,0010}",
+      "{1:NUMERICAL:=0,2847:0,0010}",
+      "{1:NUMERICAL:=0,9514:0,0010}",
+      "{1:NUMERICAL:=0,6667:0,0010}",
+      "{1:NUMERICAL:=0,6181:0,0010}"
     ]
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. In einer Erhebung wurden insgesamt 3 525 Fälle beobachtet: 6 Fälle, in denen ein Glas beide Fehler aufweist; 100 Fälle, in denen ein Glas einen Riss, aber keinen Blaseneinschluss hat; 103 Fälle, in denen ein Glas keinen Riss, aber einen Blaseneinschluss hat; 3 316 Fälle, in denen ein Glas keinen Fehler aufweist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "In einer Glashütte können bei der Herstellung hochwertiger Weingläser zwei Fehler auftreten: Risse und Blaseneinschlüsse. In einer Erhebung wurden insgesamt 3 525 Fälle beobachtet: 6 Fälle, in denen ein Glas beide Fehler aufweist; 100 Fälle, in denen ein Glas einen Riss, aber keinen Blaseneinschluss hat; 103 Fälle, in denen ein Glas keinen Riss, aber einen Blaseneinschluss hat; 3 316 Fälle, in denen ein Glas keinen Fehler aufweist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Glas einen Blaseneinschluss hat.",
       "ein Glas einen Riss, aber keinen Blaseneinschluss hat.",
@@ -238,7 +238,7 @@
     ]
   },
   {
-    "einleitung": "Amalia sucht auf einer Online-Partnerbörse den Mann fürs Leben. Neben der äußerlichen Attraktivität ist es für sie wichtig, dass ihr Partner nicht raucht. In einer Erhebung wurden insgesamt 225 Fälle beobachtet: 62 Fälle, in denen ein vorgeschlagener Partner ein attraktiver Raucher ist; 59 Fälle, in denen ein vorgeschlagener Partner ein attraktiver Nichtraucher ist; 88 Fälle, in denen ein vorgeschlagener Partner ein unattraktiver Raucher ist; 16 Fälle, in denen ein vorgeschlagener Partner ein unattraktiver Nichtraucher ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Amalia sucht auf einer Online-Partnerbörse den Mann fürs Leben. Neben der äußerlichen Attraktivität ist es für sie wichtig, dass ihr Partner nicht raucht. In einer Erhebung wurden insgesamt 225 Fälle beobachtet: 26 Fälle, in denen ein vorgeschlagener Partner ein attraktiver Raucher ist; 62 Fälle, in denen ein vorgeschlagener Partner ein attraktiver Nichtraucher ist; 52 Fälle, in denen ein vorgeschlagener Partner ein unattraktiver Raucher ist; 85 Fälle, in denen ein vorgeschlagener Partner ein unattraktiver Nichtraucher ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein vorgeschlagener Partner attraktiv ist.",
       "ein vorgeschlagener Partner ein unattraktiver Raucher ist.",
@@ -247,15 +247,15 @@
       "ein vorgeschlagener Partner weder attraktiv ist noch raucht."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,5378:0,0010}",
       "{1:NUMERICAL:=0,3911:0,0010}",
-      "{1:NUMERICAL:=0,7244:0,0010}",
-      "{1:NUMERICAL:=0,3467:0,0010}",
-      "{1:NUMERICAL:=0,0711:0,0010}"
+      "{1:NUMERICAL:=0,2311:0,0010}",
+      "{1:NUMERICAL:=0,8844:0,0010}",
+      "{1:NUMERICAL:=0,4933:0,0010}",
+      "{1:NUMERICAL:=0,3778:0,0010}"
     ]
   },
   {
-    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. In einer Erhebung wurden insgesamt 232 Fälle beobachtet: 21 Fälle, in denen eine Smartwatch fehlerfrei ist und aussortiert wird; 185 Fälle, in denen eine Smartwatch fehlerfrei ist und nicht aussortiert wird; 24 Fälle, in denen eine Smartwatch fehlerhaft ist und aussortiert wird; 2 Fälle, in denen eine Smartwatch fehlerhaft ist und nicht aussortiert wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. In einer Erhebung wurden insgesamt 1 160 Fälle beobachtet: 44 Fälle, in denen eine Smartwatch fehlerfrei ist und aussortiert wird; 1 046 Fälle, in denen eine Smartwatch fehlerfrei ist und nicht aussortiert wird; 66 Fälle, in denen eine Smartwatch fehlerhaft ist und aussortiert wird; 4 Fälle, in denen eine Smartwatch fehlerhaft ist und nicht aussortiert wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "eine Smartwatch fehlerfrei ist.",
       "eine Smartwatch fehlerfrei ist und aussortiert wird.",
@@ -264,15 +264,15 @@
       "eine Smartwatch weder fehlerfrei ist noch aussortiert wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,8879:0,0010}",
-      "{1:NUMERICAL:=0,0905:0,0010}",
-      "{1:NUMERICAL:=0,8966:0,0010}",
-      "{1:NUMERICAL:=0,0991:0,0010}",
-      "{1:NUMERICAL:=0,0086:0,0010}"
+      "{1:NUMERICAL:=0,9397:0,0010}",
+      "{1:NUMERICAL:=0,0379:0,0010}",
+      "{1:NUMERICAL:=0,9431:0,0010}",
+      "{1:NUMERICAL:=0,0414:0,0010}",
+      "{1:NUMERICAL:=0,0034:0,0010}"
     ]
   },
   {
-    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. In einer Erhebung wurden insgesamt 235 Fälle beobachtet: 54 Fälle, in denen eine große Pommes mit Ketchup bestellt wird; 56 Fälle, in denen eine große Pommes mit Mayonnaise bestellt wird; 75 Fälle, in denen eine kleine Pommes mit Ketchup bestellt wird; 50 Fälle, in denen eine kleine Pommes mit Mayonnaise bestellt wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, ob große oder kleine Pommes bestellt werden und ob dazu Ketchup oder Mayonnaise gewünscht wird. In einer Erhebung wurden insgesamt 235 Fälle beobachtet: 54 Fälle, in denen eine große Pommes mit Ketchup bestellt wird; 56 Fälle, in denen eine große Pommes mit Mayonnaise bestellt wird; 75 Fälle, in denen eine kleine Pommes mit Ketchup bestellt wird; 50 Fälle, in denen eine kleine Pommes mit Mayonnaise bestellt wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "eine Pommes mit Ketchup bestellt wird.",
       "eine kleine Pommes mit Mayonnaise bestellt wird.",
@@ -323,7 +323,7 @@
     ]
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. In einer Erhebung wurden insgesamt 243 Fälle beobachtet: 74 Fälle, in denen ein Produkt biologisch und regional ist; 75 Fälle, in denen ein Produkt biologisch ist, aber nicht aus der Region stammt; 51 Fälle, in denen ein Produkt nicht biologisch ist, aber aus der Region stammt; 43 Fälle, in denen ein Produkt nicht biologisch und nicht regional ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. In einer Erhebung wurden insgesamt 243 Fälle beobachtet: 74 Fälle, in denen ein Produkt biologisch und regional ist; 75 Fälle, in denen ein Produkt biologisch ist, aber nicht aus der Region stammt; 51 Fälle, in denen ein Produkt nicht biologisch ist, aber aus der Region stammt; 43 Fälle, in denen ein Produkt nicht biologisch und nicht regional ist. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
       "ein Produkt regional ist.",
       "ein Produkt biologisch ist, aber nicht aus der Region stammt.",

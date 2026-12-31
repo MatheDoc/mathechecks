@@ -152,12 +152,12 @@ Bisher war das Baumdiagramm vorgegeben und hatte die Standardform mit zwei Ereig
 
 ### Baumdiagramme aus Sachtexten aufstellen und auswerten
 
-An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Die Auswertung liefert:
+An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem für den Unterricht (U) oder zur Prüfungsvorbereitung (V) nutzt. Die Auswertung liefert:
 
 - 240 der 1 200 Befragten nutzen keine Lern-App.
 - 70 % der Nutzer der kostenlosen Version nutzen sie vor allem zur Prüfungsvorbereitung.
-- 12 % aller Befragten nutzen die Bezahlversion vor allem zur Unterhaltung.
-- Insgesamt nutzen 27 % aller Befragten eine Lern-App vor allem zur Unterhaltung.
+- 12 % aller Befragten nutzen die Bezahlversion vor allem für den Unterricht.
+- Insgesamt nutzen 27 % aller Befragten eine Lern-App vor allem für den Unterricht.
 
 Ein Baumdiagramm ist hier nicht vorgegeben, wir müssen es aus dem Text selbst aufstellen. Es hat auch nicht die Standardform mit zwei Ereignissen $A$ und $B$ und ihren Gegenereignissen. Die Pfadregeln gelten aber genauso.
 
@@ -176,13 +176,13 @@ Bei solchen Abläufen gibt die Zeit die Reihenfolge der Stufen vor. Bei Umfragen
 **Angaben einordnen:** Der häufigste Fehler beim Aufstellen ist, eine Angabe an die falsche Stelle zu schreiben. Entscheidend ist, worauf sich ein Anteil bezieht:
 
 - **Anteil einer Gruppe** steht am Ast, der aus dieser Gruppe herausführt. „70 % der Nutzer der kostenlosen Version …“ bezieht sich nur auf G und gehört an den Ast von G nach V.
-- **Anteil aller mit zwei Merkmalen** ist ein Pfadende. „12 % aller Befragten nutzen die Bezahlversion vor allem zur Unterhaltung“ ist das Pfadende von B → U.
-- **Gesamtanteil über mehrere Gruppen** ist eine Summe von Pfadenden. „Insgesamt 27 % … zur Unterhaltung“ steht an keiner einzelnen Stelle, sondern ist die Summe der Pfadenden von G → U und B → U.
+- **Anteil aller mit zwei Merkmalen** ist ein Pfadende. „12 % aller Befragten nutzen die Bezahlversion vor allem für den Unterricht“ ist das Pfadende von B → U.
+- **Gesamtanteil über mehrere Gruppen** ist eine Summe von Pfadenden. „Insgesamt 27 % … für den Unterricht“ steht an keiner einzelnen Stelle, sondern ist die Summe der Pfadenden von G → U und B → U.
 - **Absolute Häufigkeiten** teilen wir durch die Gesamtzahl: $\frac{240}{1\,200}=0{,}2$. Der Wert steht am Ast zu K und ist zugleich das Pfadende, weil der Pfad dort endet.
 
 {% include baumdiagramm-allgemein.html baum="G(U V[0,7]) B(U[|0,12] V) K[0,2|0,2]" %}
 
-„‚12 % aller Befragten nutzen die Bezahlversion vor allem zur Unterhaltung‘ gehört an den Ast von B nach U.“ Stimmt das? Nein. Die 12 % beziehen sich auf alle Befragten, nicht nur auf die Nutzer der Bezahlversion. Am Ast von B nach U steht ein anderer Wert, nämlich der Anteil innerhalb der Gruppe B.
+„‚12 % aller Befragten nutzen die Bezahlversion vor allem für den Unterricht‘ gehört an den Ast von B nach U.“ Stimmt das? Nein. Die 12 % beziehen sich auf alle Befragten, nicht nur auf die Nutzer der Bezahlversion. Am Ast von B nach U steht ein anderer Wert, nämlich der Anteil innerhalb der Gruppe B.
 
 **Fehlende Werte bestimmen:** Sind alle Angaben eingetragen, vervollständigen wir den Baum mit den bekannten Regeln. Bei komplexen Bäumen müssen wir dabei fast immer auch rückwärts rechnen:
 

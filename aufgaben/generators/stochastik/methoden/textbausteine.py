@@ -78,7 +78,7 @@ SCENARIOS: list[ABScenarioTemplate] = [
             "panb": "ein Passagier einen gültigen Fahrschein hat und keinen Sitzplatz reserviert hat",
             "pnab": "ein Passagier keinen gültigen Fahrschein hat und einen Sitzplatz reserviert hat",
             "pnanb": "ein Passagier keinen gültigen Fahrschein hat und keinen Sitzplatz reserviert hat",
-            "paub": "ein Passagier einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat",
+            "paub": "ein Passagier einen gültigen Fahrschein oder eine Sitzplatzreservierung hat",
             "paunb": "ein Passagier einen gültigen Fahrschein hat oder keinen Sitzplatz reserviert hat",
             "pnaub": "ein Passagier keinen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat",
             "pnaunb": "ein Passagier keinen gültigen Fahrschein hat oder keinen Sitzplatz reserviert hat",
@@ -230,6 +230,7 @@ SCENARIOS: list[ABScenarioTemplate] = [
         trivial_1_text="der Prüfer ausgeschlafen ist oder nicht",
         trivial_0_text="der Prüfling weder besteht noch durchfällt",
         weder_noch={"pnanb": "weder der Prüfling besteht noch der Prüfer ausgeschlafen ist"},
+        bereiche={"pa": (55, 80), "pba": (60, 85), "pbna": (50, 80)},
     ),
     # 7) Hanteln
     ABScenarioTemplate(
@@ -300,7 +301,7 @@ SCENARIOS: list[ABScenarioTemplate] = [
     ),
     # 9) Home-Office
     ABScenarioTemplate(
-        intro="Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte.",
+        intro="Ein Unternehmen erfasst, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte.",
         event_a="Ein Mitarbeiter arbeitet im Home-Office.",
         event_b="Ein Mitarbeiter arbeitet in Vollzeit.",
         prob_texts={
@@ -366,40 +367,40 @@ SCENARIOS: list[ABScenarioTemplate] = [
     ),
     # 11) Holzkohle
     ABScenarioTemplate(
-        intro="In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Originalprodukte oder günstige Nachahmerprodukte erhältlich.",
+        intro="In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Markenprodukte oder günstige No-Name-Produkte erhältlich.",
         event_a="Ein Kunde kauft nachhaltige Holzkohle.",
-        event_b="Ein Kunde kauft ein Originalprodukt.",
+        event_b="Ein Kunde kauft ein Markenprodukt.",
         prob_texts={
             "pa": "ein Kunde nachhaltige Holzkohle kauft",
             "pna": "ein Kunde konventionelle Holzkohle kauft",
-            "pb": "ein Kunde ein Originalprodukt kauft",
-            "pnb": "ein Kunde ein Nachahmerprodukt kauft",
-            "pab": "ein Kunde ein nachhaltiges Originalprodukt kauft",
-            "panb": "ein Kunde ein nachhaltiges Nachahmerprodukt kauft",
-            "pnab": "ein Kunde ein konventionelles Originalprodukt kauft",
-            "pnanb": "ein Kunde ein konventionelles Nachahmerprodukt kauft",
-            "paub": "ein Kunde nachhaltige Holzkohle oder ein Originalprodukt kauft",
-            "paunb": "ein Kunde nachhaltige Holzkohle oder ein Nachahmerprodukt kauft",
-            "pnaub": "ein Kunde konventionelle Holzkohle oder ein Originalprodukt kauft",
-            "pnaunb": "ein Kunde konventionelle Holzkohle oder ein Nachahmerprodukt kauft",
-            "pba": "gekaufte nachhaltige Holzkohle ein Originalprodukt ist",
-            "pnba": "gekaufte nachhaltige Holzkohle ein Nachahmerprodukt ist",
-            "pbna": "gekaufte konventionelle Holzkohle ein Originalprodukt ist",
-            "pnbna": "gekaufte konventionelle Holzkohle ein Nachahmerprodukt ist",
-            "pab_c": "ein gekauftes Originalprodukt nachhaltig ist",
-            "pnab_c": "ein gekauftes Originalprodukt konventionell ist",
-            "panb_c": "ein gekauftes Nachahmerprodukt nachhaltig ist",
-            "pnanb_c": "ein gekauftes Nachahmerprodukt konventionell ist",
+            "pb": "ein Kunde ein Markenprodukt kauft",
+            "pnb": "ein Kunde ein No-Name-Produkt kauft",
+            "pab": "ein Kunde ein nachhaltiges Markenprodukt kauft",
+            "panb": "ein Kunde ein nachhaltiges No-Name-Produkt kauft",
+            "pnab": "ein Kunde ein konventionelles Markenprodukt kauft",
+            "pnanb": "ein Kunde ein konventionelles No-Name-Produkt kauft",
+            "paub": "ein Kunde nachhaltige Holzkohle oder ein Markenprodukt kauft",
+            "paunb": "ein Kunde nachhaltige Holzkohle oder ein No-Name-Produkt kauft",
+            "pnaub": "ein Kunde konventionelle Holzkohle oder ein Markenprodukt kauft",
+            "pnaunb": "ein Kunde konventionelle Holzkohle oder ein No-Name-Produkt kauft",
+            "pba": "gekaufte nachhaltige Holzkohle ein Markenprodukt ist",
+            "pnba": "gekaufte nachhaltige Holzkohle ein No-Name-Produkt ist",
+            "pbna": "gekaufte konventionelle Holzkohle ein Markenprodukt ist",
+            "pnbna": "gekaufte konventionelle Holzkohle ein No-Name-Produkt ist",
+            "pab_c": "ein gekauftes Markenprodukt nachhaltig ist",
+            "pnab_c": "ein gekauftes Markenprodukt konventionell ist",
+            "panb_c": "ein gekauftes No-Name-Produkt nachhaltig ist",
+            "pnanb_c": "ein gekauftes No-Name-Produkt konventionell ist",
         },
-        independence_claim="Die Ökobilanz der gekauften Holzkohle hat keinen Effekt darauf, ob es sich um ein Original- oder Nachahmerprodukt handelt.",
-        dependence_claim="Die Ökobilanz der gekauften Holzkohle hat einen Effekt darauf, ob es sich um ein Original- oder Nachahmerprodukt handelt.",
-        trivial_1_text="ein Kunde ein Original- oder Nachahmerprodukt kauft",
+        independence_claim="Die Ökobilanz der gekauften Holzkohle hat keinen Effekt darauf, ob es sich um ein Marken- oder No-Name-Produkt handelt.",
+        dependence_claim="Die Ökobilanz der gekauften Holzkohle hat einen Effekt darauf, ob es sich um ein Marken- oder No-Name-Produkt handelt.",
+        trivial_1_text="ein Kunde ein Marken- oder No-Name-Produkt kauft",
         trivial_0_text="ein Kunde weder nachhaltige noch konventionelle Holzkohle kauft",
-        weder_noch={"pnanb": "ein Kunde weder nachhaltige Holzkohle noch ein Originalprodukt kauft", "pab": "ein Kunde weder konventionelle Holzkohle noch ein Nachahmerprodukt kauft"},
+        weder_noch={"pnanb": "ein Kunde weder nachhaltige Holzkohle noch ein Markenprodukt kauft", "pab": "ein Kunde weder konventionelle Holzkohle noch ein No-Name-Produkt kauft"},
     ),
     # 12) Wandfarbe
     ABScenarioTemplate(
-        intro="Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot.",
+        intro="Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot.",
         event_a="Weiße Farbe ist im Sonderangebot.",
         event_b="Matte Farbe ist im Sonderangebot.",
         prob_texts={
@@ -462,10 +463,11 @@ SCENARIOS: list[ABScenarioTemplate] = [
         trivial_1_text="ein Empfänger auf den Link klickt oder nicht",
         trivial_0_text="ein Empfänger weder älter als 60 Jahre noch höchstens 60 Jahre alt ist",
         weder_noch={"pnanb": "ein Empfänger weder älter als 60 Jahre ist noch auf den Link klickt"},
+        bereiche={"pa": (20, 45), "pba": (10, 30), "pbna": (3, 15)},
     ),
-    # 14) Glaserei
+    # 14) Glashütte
     ABScenarioTemplate(
-        intro="In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse.",
+        intro="In einer Glashütte können bei der Herstellung hochwertiger Weingläser zwei Fehler auftreten: Risse und Blaseneinschlüsse.",
         event_a="Ein Glas hat einen Riss.",
         event_b="Ein Glas hat einen Blaseneinschluss.",
         prob_texts={
@@ -480,7 +482,7 @@ SCENARIOS: list[ABScenarioTemplate] = [
             "paub": "ein Glas mindestens einen Fehler aufweist",
             "paunb": "ein Glas einen Riss oder keinen Blaseneinschluss hat",
             "pnaub": "ein Glas keinen Riss oder einen Blaseneinschluss hat",
-            "pnaunb": "ein Glas zumindest einen Fehler nicht aufweist",
+            "pnaunb": "ein Glas höchstens einen der beiden Fehler hat",
             "pba": "ein Glas mit Riss einen Blaseneinschluss hat",
             "pnba": "ein Glas mit Riss keinen Blaseneinschluss hat",
             "pbna": "ein Glas ohne Riss einen Blaseneinschluss hat",
@@ -530,6 +532,7 @@ SCENARIOS: list[ABScenarioTemplate] = [
         trivial_1_text="ein vorgeschlagener Partner raucht oder nicht raucht",
         trivial_0_text="ein vorgeschlagener Partner weder attraktiv noch unattraktiv ist",
         weder_noch={"pnanb": "ein vorgeschlagener Partner weder attraktiv ist noch raucht"},
+        bereiche={"pa": (20, 50), "pba": (15, 40), "pbna": (15, 40)},
     ),
     # 16) Smartwatches
     ABScenarioTemplate(
@@ -564,11 +567,11 @@ SCENARIOS: list[ABScenarioTemplate] = [
         trivial_0_text="eine Smartwatch weder fehlerfrei noch fehlerhaft ist",
         weder_noch={"pnanb": "eine Smartwatch weder fehlerfrei ist noch aussortiert wird"},
         # Meist fehlerfrei; fehlerfreie werden selten, fehlerhafte meist aussortiert.
-        bereiche={"pa": (75, 95), "pba": (2, 15), "pbna": (75, 98)},
+        bereiche={"pa": (88, 97), "pba": (2, 6), "pbna": (85, 98)},
     ),
     # 17) Pommes
     ABScenarioTemplate(
-        intro="Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird.",
+        intro="Der Besitzer einer Imbissbude interessiert sich dafür, ob große oder kleine Pommes bestellt werden und ob dazu Ketchup oder Mayonnaise gewünscht wird.",
         event_a="Es wird eine große Pommes bestellt.",
         event_b="Es wird eine Pommes mit Ketchup bestellt.",
         prob_texts={
@@ -669,8 +672,8 @@ SCENARIOS: list[ABScenarioTemplate] = [
     ),
     # 20) Lebensmittelkonzern
     ABScenarioTemplate(
-        intro="Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind.",
-        event_a="Ein Produkt ist biologisch.",
+        intro="Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen.",
+        event_a="Ein Produkt ist ein Bioprodukt.",
         event_b="Ein Produkt ist regional.",
         prob_texts={
             "pa": "ein Produkt biologisch ist",

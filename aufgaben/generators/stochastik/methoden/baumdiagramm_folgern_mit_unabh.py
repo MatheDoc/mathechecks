@@ -149,7 +149,7 @@ def _frage_text(key: str, scenario, rng: random.Random) -> str:
         return f"${rng.choice(_SPEZIAL_LABELS[key])}$."
     prob_text = scenario.prob_texts.get(key, "")
     if prob_text and rng.random() < 0.5:
-        return f"die Wahrscheinlichkeit, dass {prob_text}"
+        return f"die Wahrscheinlichkeit, dass {prob_text}."
     return f"${_LATEX[key]}$."
 
 

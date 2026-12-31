@@ -47,7 +47,7 @@ karten:
       - typ: aufdecken
         frage: 'Drei Arten von Angaben'
         knopf: 'Erklärung zeigen'
-        text: '<ul><li><strong>Anteil einer Gruppe</strong> („60 % der Kassenkäufer …“): am Ast, der aus dieser Gruppe herausführt.</li><li><strong>Anteil aller mit zwei Merkmalen</strong> („20 % aller Besucher kaufen in der App und Snacks“): am Pfadende.</li><li><strong>Gesamtanteil</strong> („insgesamt 38 % kaufen Snacks“): an keiner einzelnen Stelle, sondern Summe von Pfadenden.</li></ul><p>Absolute Zahlen teilst du durch die Gesamtzahl.</p>'
+        text: '<ul><li><strong>Anteil einer Gruppe</strong> („60 % der Kassenkäufer …“): am Ast, der aus dieser Gruppe herausführt.</li><li><strong>Anteil aller mit zwei Merkmalen</strong> („20 % aller Besucher kaufen ihr Ticket in der App und dazu Snacks“): am Pfadende.</li><li><strong>Gesamtanteil</strong> („insgesamt 38 % kaufen Snacks“): an keiner einzelnen Stelle, sondern Summe von Pfadenden.</li></ul><p>Absolute Zahlen teilst du durch die Gesamtzahl.</p>'
         zeige: { baum: 'A(S[|0,2] N) K(S[0,6] N) G' }
         danach: '<p><strong>Merke:</strong> Gruppe → Ast, alle mit zwei Merkmalen → Pfadende, insgesamt → Summe von Pfadenden.</p>'
 
@@ -113,7 +113,7 @@ karten:
         paare:
           - { links: '100 der Befragten haben eine Freikarte.', rechts: 'am Ast zu G und am Pfadende von G' }
           - { links: '60 % der Kassenkäufer kaufen Snacks.', rechts: 'am Ast von K nach S' }
-          - { links: '20 % aller Befragten kaufen in der App und Snacks.', rechts: 'am Ende des Pfades A → S' }
+          - { links: '20 % aller Befragten kaufen ihr Ticket in der App und dazu Snacks.', rechts: 'am Ende des Pfades A → S' }
           - { links: 'Insgesamt 38 % aller Befragten kaufen Snacks.', rechts: 'Summe der Pfadenden A → S und K → S' }
         hinweis: 'Frag dich: Anteil einer Gruppe, Anteil aller mit zwei Merkmalen oder Gesamtanteil?'
 

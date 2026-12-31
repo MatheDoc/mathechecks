@@ -135,15 +135,15 @@ d) Alle Pfade außer $\overline{A}B$: $P(A\cup\overline{B})=1-0{,}2162=0{,}7838$
 
 <div data-ab-training="12" data-raum="2,2,2,2" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="12" markdown="1">
-Pfadenden: $P(A\cap B)=0{,}216$, $P(A\cap\overline{B})=0{,}054$, $P(\overline{A}\cap B)=0{,}4818$, $P(\overline{A}\cap\overline{B})=0{,}2482$.
+Pfadenden: $P(A\cap B)=0{,}0667$, $P(A\cap\overline{B})=0{,}1633$, $P(\overline{A}\cap B)=0{,}0924$, $P(\overline{A}\cap\overline{B})=0{,}6776$.
 
-a) Pfade $AB$ und $\overline{A}\,\overline{B}$: $0{,}216+0{,}2482=0{,}4642$
+a) Pfade $AB$ und $\overline{A}\,\overline{B}$: $0{,}0667+0{,}6776=0{,}7443$
 
-b) $P(A\cap\overline{B})=0{,}054$
+b) $P(A\cap\overline{B})=0{,}1633$
 
-c) $P(\overline{A}\cup\overline{B})$, alle Pfade außer $AB$: $1-0{,}216=0{,}784$
+c) $P(\overline{A}\cup\overline{B})$, alle Pfade außer $AB$: $1-0{,}0667=0{,}9333$
 
-d) $P(B)$, Pfade $AB$ und $\overline{A}B$: $0{,}216+0{,}4818=0{,}6978$
+d) $P(B)$, Pfade $AB$ und $\overline{A}B$: $0{,}0667+0{,}0924=0{,}1591$
 </div>
 </div>
 </section>

@@ -128,8 +128,8 @@ SZENARIEN: list[Szenario] = [
         ereignisse=[
             Ereignis("nehmen an Wettkämpfen teil", "nimmt an Wettkämpfen teil", ("K/W", "J/W", "A/W")),
             Ereignis("trainieren nur in der Freizeit", "trainiert nur in der Freizeit", ("K/F", "J/F", "A/F")),
-            Ereignis("sind minderjährig und nehmen an Wettkämpfen teil",
-                     "ist minderjährig und nimmt an Wettkämpfen teil", ("K/W", "J/W")),
+            Ereignis("sind Kinder oder Jugendliche und nehmen an Wettkämpfen teil",
+                     "ist ein Kind oder jugendlich und nimmt an Wettkämpfen teil", ("K/W", "J/W")),
         ],
         n_werte=[400, 500, 800, 1000, 1200, 1600, 2000],
         bereiche={"K": (0.2, 0.5), "J": (0.15, 0.4), "A": (0.2, 0.5)},
@@ -184,7 +184,7 @@ SZENARIEN: list[Szenario] = [
         intro=(
             "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen "
             "eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine "
-            "App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur "
+            "App nutzt, wurde zusätzlich gefragt, ob er sie vor allem für den Unterricht (U) oder zur "
             "Prüfungsvorbereitung (V) nutzt."
         ),
         gesamt="Befragt wurden {N} Schülerinnen und Schüler.",
@@ -193,23 +193,23 @@ SZENARIEN: list[Szenario] = [
                     "B": "der Nutzer der Bezahlversion"},
         pl={"G": "nutzen die kostenlose Version", "B": "nutzen die Bezahlversion",
             "K": "nutzen keine Lern-App",
-            "G/U": "nutzen sie vor allem zur Unterhaltung", "G/V": "nutzen sie vor allem zur Prüfungsvorbereitung",
-            "B/U": "nutzen sie vor allem zur Unterhaltung", "B/V": "nutzen sie vor allem zur Prüfungsvorbereitung"},
+            "G/U": "nutzen sie vor allem für den Unterricht", "G/V": "nutzen sie vor allem zur Prüfungsvorbereitung",
+            "B/U": "nutzen sie vor allem für den Unterricht", "B/V": "nutzen sie vor allem zur Prüfungsvorbereitung"},
         sg={"G": "nutzt die kostenlose Version", "B": "nutzt die Bezahlversion",
             "K": "nutzt keine Lern-App",
-            "G/U": "nutzt sie vor allem zur Unterhaltung", "G/V": "nutzt sie vor allem zur Prüfungsvorbereitung",
-            "B/U": "nutzt sie vor allem zur Unterhaltung", "B/V": "nutzt sie vor allem zur Prüfungsvorbereitung"},
-        pfad_pl={"G/U": "nutzen die kostenlose Version vor allem zur Unterhaltung",
+            "G/U": "nutzt sie vor allem für den Unterricht", "G/V": "nutzt sie vor allem zur Prüfungsvorbereitung",
+            "B/U": "nutzt sie vor allem für den Unterricht", "B/V": "nutzt sie vor allem zur Prüfungsvorbereitung"},
+        pfad_pl={"G/U": "nutzen die kostenlose Version vor allem für den Unterricht",
                  "G/V": "nutzen die kostenlose Version vor allem zur Prüfungsvorbereitung",
-                 "B/U": "nutzen die Bezahlversion vor allem zur Unterhaltung",
+                 "B/U": "nutzen die Bezahlversion vor allem für den Unterricht",
                  "B/V": "nutzen die Bezahlversion vor allem zur Prüfungsvorbereitung"},
-        pfad_sg={"G/U": "nutzt die kostenlose Version vor allem zur Unterhaltung",
+        pfad_sg={"G/U": "nutzt die kostenlose Version vor allem für den Unterricht",
                  "G/V": "nutzt die kostenlose Version vor allem zur Prüfungsvorbereitung",
-                 "B/U": "nutzt die Bezahlversion vor allem zur Unterhaltung",
+                 "B/U": "nutzt die Bezahlversion vor allem für den Unterricht",
                  "B/V": "nutzt die Bezahlversion vor allem zur Prüfungsvorbereitung"},
         ereignisse=[
-            Ereignis("nutzen eine Lern-App vor allem zur Unterhaltung",
-                     "nutzt eine Lern-App vor allem zur Unterhaltung", ("G/U", "B/U")),
+            Ereignis("nutzen eine Lern-App vor allem für den Unterricht",
+                     "nutzt eine Lern-App vor allem für den Unterricht", ("G/U", "B/U")),
             Ereignis("nutzen eine Lern-App vor allem zur Prüfungsvorbereitung",
                      "nutzt eine Lern-App vor allem zur Prüfungsvorbereitung", ("G/V", "B/V")),
         ],
@@ -323,7 +323,7 @@ SZENARIEN: list[Szenario] = [
         subjekt=("ein Fahrschüler", "er"),
         key="fahrpruefung", personen=True, form="T7", baum="B N(B N(B N))",
         intro=(
-            "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder "
+            "Ein Fahrschulverband hat die praktischen Prüfungen aller Fahrschüler ausgewertet. Jeder "
             "Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht "
             "bestanden (N). Wer bestanden hat, tritt nicht mehr an."
         ),
@@ -411,11 +411,11 @@ SZENARIEN: list[Szenario] = [
         pl={"W": "sind Wartungen", "R": "sind Reparaturen",
             "W/S": "sind sofort erledigt", "W/T": "brauchen ein Ersatzteil",
             "R/S": "sind sofort erledigt", "R/T": "brauchen ein Ersatzteil",
-            "R/T/V": "haben ein vorrätiges Teil", "R/T/B": "müssen auf ein bestelltes Teil warten"},
+            "R/T/V": "kommen mit einem vorrätigen Teil aus", "R/T/B": "müssen auf ein bestelltes Teil warten"},
         sg={"W": "ist eine Wartung", "R": "ist eine Reparatur",
             "W/S": "ist sofort erledigt", "W/T": "braucht ein Ersatzteil",
             "R/S": "ist sofort erledigt", "R/T": "braucht ein Ersatzteil",
-            "R/T/V": "hat ein vorrätiges Teil", "R/T/B": "muss auf ein bestelltes Teil warten"},
+            "R/T/V": "kommt mit einem vorrätigen Teil aus", "R/T/B": "muss auf ein bestelltes Teil warten"},
         pfad_pl={"W/S": "sind sofort erledigte Wartungen", "W/T": "sind Wartungen mit Ersatzteil",
                  "R/S": "sind sofort erledigte Reparaturen", "R/T": "sind Reparaturen mit Ersatzteil",
                  "R/T/V": "sind Reparaturen mit vorrätigem Ersatzteil",
@@ -499,6 +499,16 @@ def _ganz(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
+# Sächliche Gruppen: „Jedes zweite Mitglied“ statt „Jeder Zweite der Mitglieder“
+_JEDES = {"der Mitglieder": "Mitglied", "der Kinder": "Kind"}
+
+
+def _nomen(der_alle: str) -> str:
+    """Genitiv Plural mit Artikel -> Nominativ nach einer Zahl: „der Befragten“ -> „Befragte“."""
+    wort = der_alle.removeprefix("der ")
+    return "Befragte" if wort == "Befragten" else wort
+
+
 def _pfeil(pfad: Pfad) -> str:
     return " → ".join(pfad)
 
@@ -506,7 +516,7 @@ def _pfeil(pfad: Pfad) -> str:
 _PARTIKEL = {"teil", "durch", "aus", "an", "ab", "zurück", "mit"}
 _FINIT = {
     "sind", "ist", "werden", "nehmen", "trainieren", "nutzen", "fallen", "bestehen",
-    "gehen", "bleiben", "enden", "können", "müssen", "brauchen", "haben", "erreichen",
+    "gehen", "bleiben", "enden", "können", "müssen", "brauchen", "haben", "erreichen", "kommen",
 }
 
 
@@ -610,18 +620,22 @@ class _Szenariohelfer:
                 return f"{_prozent(a.wert)} {gruppe} {sz.pl[key]}."
             if a.darstellung == "bruch":
                 text, numerus = bruch_texte[p]
-                verb = sz.sg[key] if numerus == "sg" else sz.pl[key]
-                return f"{text} {gruppe} {verb}."
-            return f"{_ganz(int(a.wert * n))} {sz.der_alle} {sz.pl[key]}."
+                if text.startswith("Jeder ") and gruppe in _JEDES:
+                    return f"Jedes {text.split()[1].lower()} {_JEDES[gruppe]} {sz.sg[key]}."
+                # „Die Hälfte der Besuche sind Buchausleihen“, nicht „ist eine Buchausleihe“
+                gleichsetzung = sz.sg[key].startswith(("ist ein ", "ist eine "))
+                sg = numerus == "sg" and (text.startswith("Jeder ") or not gleichsetzung)
+                return f"{text} {gruppe} {sz.sg[key] if sg else sz.pl[key]}."
+            return f"{_ganz(int(a.wert * n))} {_nomen(sz.der_alle)} {sz.pl[key]}."
         if a.art == "knoten":
             p = a.ziel[0]
             if a.darstellung == "prozent":
                 return f"{_prozent(a.wert)} {sz.alle_gen} {self.pfad_pl(p)}."
-            return f"{_ganz(int(a.wert * n))} {sz.der_alle} {self.pfad_pl(p)}."
+            return f"{_ganz(int(a.wert * n))} {_nomen(sz.der_alle)} {self.pfad_pl(p)}."
         ereignis = self._ereignis_zu(a.ziel)
         if a.darstellung == "prozent":
             return f"Insgesamt {_prozent(a.wert)} {sz.alle_gen} {ereignis.pl}."
-        return f"Insgesamt {_ganz(int(a.wert * n))} {sz.der_alle} {ereignis.pl}."
+        return f"Insgesamt {_ganz(int(a.wert * n))} {_nomen(sz.der_alle)} {ereignis.pl}."
 
     def _ereignis_zu(self, blaetter: tuple[Pfad, ...]) -> Ereignis:
         for e, bl in self.ereignisse:

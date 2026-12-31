@@ -3,8 +3,8 @@
     "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Auftrag stammt von einem Großkunden.</li><li>$B$: Ein Auftrag erfordert Premium-Qualität.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(A)$.",
-      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt und Premium-Qualität erfordert",
-      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt oder Premium-Qualität erfordert",
+      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt und Premium-Qualität erfordert.",
+      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt oder Premium-Qualität erfordert.",
       "$P(A \\cap \\overline{B}) + P(\\overline{A} \\cap B)$."
     ],
     "antworten": [
@@ -40,7 +40,7 @@
     "fragen": [
       "$P(A)$.",
       "$P(\\overline{A} \\cap B)$.",
-      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat oder einen Sitzplatz reserviert hat",
+      "die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein oder eine Sitzplatzreservierung hat.",
       "$P(A \\cap \\overline{A})$."
     ],
     "antworten": [
@@ -75,8 +75,8 @@
     "einleitung": "Ein Eisstand bietet Getränke an: Schokolade und Kaffee, jeweils entweder heiß oder kalt zubereitet. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde bestellt eine Schokolade.</li><li>$B$: Ein Kunde bestellt ein heißes Getränk.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(B)$.",
-      "die Wahrscheinlichkeit, dass ein Kunde einen heißen Kaffee bestellt",
-      "die Wahrscheinlichkeit, dass ein Kunde eine Schokolade oder ein kaltes Getränk bestellt",
+      "die Wahrscheinlichkeit, dass ein Kunde einen heißen Kaffee bestellt.",
+      "die Wahrscheinlichkeit, dass ein Kunde eine Schokolade oder ein kaltes Getränk bestellt.",
       "$P(A \\cup B) - P(A \\cap B)$."
     ],
     "antworten": [
@@ -110,7 +110,7 @@
   {
     "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Paket als Expresssendung verschickt wird",
+      "die Wahrscheinlichkeit, dass ein Paket als Expresssendung verschickt wird.",
       "$P(A \\cap B)$.",
       "$P(\\overline{A} \\cup \\overline{B})$.",
       "$P(A \\cap \\overline{A})$."
@@ -147,7 +147,7 @@
     "einleitung": "Für das Controlling bei der Deutschen Bundesbank bewerben sich Mathematiker und Wirtschaftswissenschaftler mit Bachelor- oder Masterabschluss. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Bewerber ist Mathematiker.</li><li>$B$: Ein Bewerber hat einen Bachelor.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(A)$.",
-      "die Wahrscheinlichkeit, dass ein Bewerber einen Bachelor in Mathematik hat",
+      "die Wahrscheinlichkeit, dass ein Bewerber einen Bachelor in Mathematik hat.",
       "$P(A \\cup B)$.",
       "$P(A \\cup \\overline{A})$."
     ],
@@ -183,23 +183,23 @@
     "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob die Müdigkeit des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(A)$.",
-      "die Wahrscheinlichkeit, dass der Prüfling besteht und der Prüfer ausgeschlafen ist",
-      "die Wahrscheinlichkeit, dass der Prüfling besteht oder der Prüfer ausgeschlafen ist",
+      "die Wahrscheinlichkeit, dass der Prüfling besteht und der Prüfer ausgeschlafen ist.",
+      "die Wahrscheinlichkeit, dass der Prüfling besteht oder der Prüfer ausgeschlafen ist.",
       "$P(B \\cap \\overline{B})$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6500:0,0001}",
-      "{1:NUMERICAL:=0,4680:0,0001}",
-      "{1:NUMERICAL:=0,8285:0,0001}",
+      "{1:NUMERICAL:=0,7400:0,0001}",
+      "{1:NUMERICAL:=0,5920:0,0001}",
+      "{1:NUMERICAL:=0,9090:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.65,
-        "pba": 0.72,
-        "pbna": 0.51,
+        "pa": 0.74,
+        "pba": 0.8,
+        "pbna": 0.65,
         "givenSlots": [
           1,
           2,
@@ -254,9 +254,9 @@
   {
     "einleitung": "Eine Fußballmannschaft bestreitet Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
-      "die Wahrscheinlichkeit, dass die Mannschaft ein Spiel nicht gewinnt",
-      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt",
-      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist oder die Mannschaft es gewinnt",
+      "die Wahrscheinlichkeit, dass die Mannschaft ein Spiel nicht gewinnt.",
+      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt.",
+      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist oder die Mannschaft es gewinnt.",
       "$P(B \\cap \\overline{B})$."
     ],
     "antworten": [
@@ -288,11 +288,11 @@
     }
   },
   {
-    "einleitung": "Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Ein Unternehmen erfasst, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Mitarbeiter in Teilzeit arbeitet",
-      "die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit und in Präsenz arbeitet",
-      "die Wahrscheinlichkeit, dass ein Mitarbeiter im Home-Office oder in Teilzeit arbeitet",
+      "die Wahrscheinlichkeit, dass ein Mitarbeiter in Teilzeit arbeitet.",
+      "die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit und in Präsenz arbeitet.",
+      "die Wahrscheinlichkeit, dass ein Mitarbeiter im Home-Office oder in Teilzeit arbeitet.",
       "$P(A \\cap \\overline{A})$."
     ],
     "antworten": [
@@ -327,8 +327,8 @@
     "einleitung": "Die Geschäftsleitung eines Restaurants interessiert sich dafür, wie kinderfreundlich die konkurrierenden Restaurants der Stadt sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Restaurant hat einen Biergarten.</li><li>$B$: Ein Restaurant hat eine Spielecke.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(B)$.",
-      "die Wahrscheinlichkeit, dass ein Restaurant über keinen Biergarten, aber über eine Spielecke verfügt",
-      "die Wahrscheinlichkeit, dass ein Restaurant über einen Biergarten oder eine Spielecke verfügt",
+      "die Wahrscheinlichkeit, dass ein Restaurant über keinen Biergarten, aber über eine Spielecke verfügt.",
+      "die Wahrscheinlichkeit, dass ein Restaurant über einen Biergarten oder eine Spielecke verfügt.",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$."
     ],
     "antworten": [
@@ -360,7 +360,7 @@
     }
   },
   {
-    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Originalprodukte oder günstige Nachahmerprodukte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Originalprodukt.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Markenprodukte oder günstige No-Name-Produkte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Markenprodukt.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(B)$.",
       "$P(A \\cap B)$.",
@@ -396,11 +396,11 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
-      "die Wahrscheinlichkeit, dass glänzende Farbe im Sonderangebot ist",
+      "die Wahrscheinlichkeit, dass glänzende Farbe im Sonderangebot ist.",
       "$P(\\overline{A} \\cap B)$.",
-      "die Wahrscheinlichkeit, dass weiße oder glänzende Farbe im Sonderangebot ist",
+      "die Wahrscheinlichkeit, dass weiße oder glänzende Farbe im Sonderangebot ist.",
       "$P(A \\cup \\overline{A})$."
     ],
     "antworten": [
@@ -434,24 +434,24 @@
   {
     "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Empfänger ist älter als 60 Jahre.</li><li>$B$: Ein Empfänger klickt auf den Link in der Mail.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Empfänger auf den Link klickt",
-      "die Wahrscheinlichkeit, dass ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt",
-      "die Wahrscheinlichkeit, dass ein Empfänger höchstens 60 Jahre alt ist oder nicht auf den Link klickt",
+      "die Wahrscheinlichkeit, dass ein Empfänger auf den Link klickt.",
+      "die Wahrscheinlichkeit, dass ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt.",
+      "die Wahrscheinlichkeit, dass ein Empfänger höchstens 60 Jahre alt ist oder nicht auf den Link klickt.",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6978:0,0001}",
-      "{1:NUMERICAL:=0,0540:0,0001}",
-      "{1:NUMERICAL:=0,7840:0,0001}",
-      "{1:NUMERICAL:=0,4642:0,0001}"
+      "{1:NUMERICAL:=0,1591:0,0001}",
+      "{1:NUMERICAL:=0,1633:0,0001}",
+      "{1:NUMERICAL:=0,9333:0,0001}",
+      "{1:NUMERICAL:=0,7443:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.27,
-        "pba": 0.8,
-        "pbna": 0.66,
+        "pa": 0.23,
+        "pba": 0.29,
+        "pbna": 0.12,
         "givenSlots": [
           1,
           2,
@@ -468,11 +468,11 @@
     }
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "In einer Glashütte können bei der Herstellung hochwertiger Weingläser zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Glas keinen Blaseneinschluss hat",
-      "die Wahrscheinlichkeit, dass ein Glas keinen Riss, aber einen Blaseneinschluss hat",
-      "die Wahrscheinlichkeit, dass ein Glas zumindest einen Fehler nicht aufweist",
+      "die Wahrscheinlichkeit, dass ein Glas keinen Blaseneinschluss hat.",
+      "die Wahrscheinlichkeit, dass ein Glas keinen Riss, aber einen Blaseneinschluss hat.",
+      "die Wahrscheinlichkeit, dass ein Glas höchstens einen der beiden Fehler hat.",
       "$P(B \\cap \\overline{B})$."
     ],
     "antworten": [
@@ -507,23 +507,23 @@
     "einleitung": "Amalia sucht auf einer Online-Partnerbörse den Mann fürs Leben. Neben der äußerlichen Attraktivität ist es für sie wichtig, dass ihr Partner nicht raucht. Wir betrachten die Ereignisse:<ul><li>$A$: Ein vorgeschlagener Partner ist attraktiv.</li><li>$B$: Ein vorgeschlagener Partner raucht.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(B)$.",
-      "die Wahrscheinlichkeit, dass ein vorgeschlagener Partner ein attraktiver Nichtraucher ist",
+      "die Wahrscheinlichkeit, dass ein vorgeschlagener Partner ein attraktiver Nichtraucher ist.",
       "$P(A \\cup \\overline{B})$.",
       "$P(A \\cap \\overline{B}) + P(\\overline{A} \\cap B)$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4472:0,0001}",
-      "{1:NUMERICAL:=0,1272:0,0001}",
-      "{1:NUMERICAL:=0,6656:0,0001}",
-      "{1:NUMERICAL:=0,4616:0,0001}"
+      "{1:NUMERICAL:=0,2522:0,0001}",
+      "{1:NUMERICAL:=0,1628:0,0001}",
+      "{1:NUMERICAL:=0,8050:0,0001}",
+      "{1:NUMERICAL:=0,3578:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.24,
-        "pba": 0.47,
-        "pbna": 0.44,
+        "pa": 0.22,
+        "pba": 0.26,
+        "pbna": 0.25,
         "givenSlots": [
           1,
           2,
@@ -543,23 +543,23 @@
     "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(\\overline{A})$.",
-      "die Wahrscheinlichkeit, dass eine Smartwatch fehlerhaft ist und nicht aussortiert wird",
-      "die Wahrscheinlichkeit, dass eine Smartwatch fehlerhaft ist oder aussortiert wird",
+      "die Wahrscheinlichkeit, dass eine Smartwatch fehlerhaft ist und nicht aussortiert wird.",
+      "die Wahrscheinlichkeit, dass eine Smartwatch fehlerhaft ist oder aussortiert wird.",
       "$P(A \\cap \\overline{A})$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,1900:0,0001}",
-      "{1:NUMERICAL:=0,0076:0,0001}",
-      "{1:NUMERICAL:=0,2386:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}",
+      "{1:NUMERICAL:=0,0027:0,0001}",
+      "{1:NUMERICAL:=0,1173:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.81,
-        "pba": 0.06,
-        "pbna": 0.96,
+        "pa": 0.91,
+        "pba": 0.03,
+        "pbna": 0.97,
         "givenSlots": [
           1,
           2,
@@ -576,9 +576,9 @@
     }
   },
   {
-    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, ob große oder kleine Pommes bestellt werden und ob dazu Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
-      "die Wahrscheinlichkeit, dass eine kleine Pommes bestellt wird",
+      "die Wahrscheinlichkeit, dass eine kleine Pommes bestellt wird.",
       "$P(A \\cap \\overline{B})$.",
       "$P(\\overline{A} \\cup B)$.",
       "$P(A \\cap \\overline{B}) + P(\\overline{A} \\cap B)$."
@@ -652,7 +652,7 @@
     "fragen": [
       "$P(\\overline{B})$.",
       "$P(A \\cap B)$.",
-      "die Wahrscheinlichkeit, dass einem Follower mindestens einer der beiden Lippenstifte nicht gefällt",
+      "die Wahrscheinlichkeit, dass einem Follower mindestens einer der beiden Lippenstifte nicht gefällt.",
       "$P(A \\cap \\overline{A})$."
     ],
     "antworten": [
@@ -684,11 +684,11 @@
     }
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist biologisch.</li><li>$B$: Ein Produkt ist regional.</li></ul>Bestimme anhand des Baumdiagramms",
+    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Bestimme anhand des Baumdiagramms",
     "fragen": [
       "$P(B)$.",
-      "die Wahrscheinlichkeit, dass ein Produkt nicht biologisch und nicht regional ist",
-      "die Wahrscheinlichkeit, dass ein Produkt nicht biologisch oder nicht regional ist",
+      "die Wahrscheinlichkeit, dass ein Produkt nicht biologisch und nicht regional ist.",
+      "die Wahrscheinlichkeit, dass ein Produkt nicht biologisch oder nicht regional ist.",
       "$P(A \\cup \\overline{A})$."
     ],
     "antworten": [

@@ -236,22 +236,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,7600:0,0001}",
-      "{1:NUMERICAL:=0,2400:0,0001}",
-      "{1:NUMERICAL:=0,1500:0,0001}",
-      "{1:NUMERICAL:=0,8500:0,0001}",
+      "{1:NUMERICAL:=0,7800:0,0001}",
+      "{1:NUMERICAL:=0,2200:0,0001}",
       "{1:NUMERICAL:=0,6000:0,0001}",
       "{1:NUMERICAL:=0,4000:0,0001}",
-      "{1:NUMERICAL:=0,1140:0,0001}"
+      "{1:NUMERICAL:=0,6900:0,0001}",
+      "{1:NUMERICAL:=0,3100:0,0001}",
+      "{1:NUMERICAL:=0,4680:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.76,
-        "pba": 0.15,
-        "pbna": 0.6,
+        "pa": 0.78,
+        "pba": 0.6,
+        "pbna": 0.69,
         "givenSlots": [
           8,
           9,
@@ -360,7 +360,7 @@
     }
   },
   {
-    "einleitung": "Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>",
+    "einleitung": "Ein Unternehmen erfasst, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>",
     "fragen": [
       "",
       "",
@@ -450,7 +450,7 @@
     }
   },
   {
-    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Originalprodukte oder günstige Nachahmerprodukte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Originalprodukt.</li></ul>",
+    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Markenprodukte oder günstige No-Name-Produkte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Markenprodukt.</li></ul>",
     "fragen": [
       "",
       "",
@@ -495,7 +495,7 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>",
     "fragen": [
       "",
       "",
@@ -551,22 +551,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,7500:0,0001}",
-      "{1:NUMERICAL:=0,2500:0,0001}",
-      "{1:NUMERICAL:=0,7200:0,0001}",
-      "{1:NUMERICAL:=0,2800:0,0001}",
-      "{1:NUMERICAL:=0,5800:0,0001}",
-      "{1:NUMERICAL:=0,1450:0,0001}",
-      "{1:NUMERICAL:=0,1050:0,0001}"
+      "{1:NUMERICAL:=0,4300:0,0001}",
+      "{1:NUMERICAL:=0,5700:0,0001}",
+      "{1:NUMERICAL:=0,2600:0,0001}",
+      "{1:NUMERICAL:=0,7400:0,0001}",
+      "{1:NUMERICAL:=0,1000:0,0001}",
+      "{1:NUMERICAL:=0,0570:0,0001}",
+      "{1:NUMERICAL:=0,5130:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.75,
-        "pba": 0.72,
-        "pbna": 0.58,
+        "pa": 0.43,
+        "pba": 0.26,
+        "pbna": 0.1,
         "givenSlots": [
           6,
           7,
@@ -585,7 +585,7 @@
     }
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>",
+    "einleitung": "In einer Glashütte können bei der Herstellung hochwertiger Weingläser zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>",
     "fragen": [
       "",
       "",
@@ -641,22 +641,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2300:0,0001}",
-      "{1:NUMERICAL:=0,7700:0,0001}",
-      "{1:NUMERICAL:=0,5600:0,0001}",
-      "{1:NUMERICAL:=0,1800:0,0001}",
-      "{1:NUMERICAL:=0,8200:0,0001}",
-      "{1:NUMERICAL:=0,1288:0,0001}",
-      "{1:NUMERICAL:=0,1012:0,0001}"
+      "{1:NUMERICAL:=0,2200:0,0001}",
+      "{1:NUMERICAL:=0,7800:0,0001}",
+      "{1:NUMERICAL:=0,3000:0,0001}",
+      "{1:NUMERICAL:=0,1600:0,0001}",
+      "{1:NUMERICAL:=0,8400:0,0001}",
+      "{1:NUMERICAL:=0,0660:0,0001}",
+      "{1:NUMERICAL:=0,1540:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.23,
-        "pba": 0.56,
-        "pbna": 0.18,
+        "pa": 0.22,
+        "pba": 0.3,
+        "pbna": 0.16,
         "givenSlots": [
           4,
           9,
@@ -686,22 +686,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,9100:0,0001}",
-      "{1:NUMERICAL:=0,0900:0,0001}",
-      "{1:NUMERICAL:=0,1400:0,0001}",
-      "{1:NUMERICAL:=0,8600:0,0001}",
-      "{1:NUMERICAL:=0,7500:0,0001}",
-      "{1:NUMERICAL:=0,2500:0,0001}",
-      "{1:NUMERICAL:=0,1274:0,0001}"
+      "{1:NUMERICAL:=0,9500:0,0001}",
+      "{1:NUMERICAL:=0,0500:0,0001}",
+      "{1:NUMERICAL:=0,0600:0,0001}",
+      "{1:NUMERICAL:=0,9400:0,0001}",
+      "{1:NUMERICAL:=0,8500:0,0001}",
+      "{1:NUMERICAL:=0,1500:0,0001}",
+      "{1:NUMERICAL:=0,0570:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm.",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.91,
-        "pba": 0.14,
-        "pbna": 0.75,
+        "pa": 0.95,
+        "pba": 0.06,
+        "pbna": 0.85,
         "givenSlots": [
           8,
           9,
@@ -720,7 +720,7 @@
     }
   },
   {
-    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>",
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, ob große oder kleine Pommes bestellt werden und ob dazu Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>",
     "fragen": [
       "",
       "",
@@ -855,7 +855,7 @@
     }
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist biologisch.</li><li>$B$: Ein Produkt ist regional.</li></ul>",
+    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>",
     "fragen": [
       "",
       "",

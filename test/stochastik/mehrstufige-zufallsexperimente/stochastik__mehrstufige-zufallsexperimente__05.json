@@ -64,7 +64,7 @@
         {
             "frage": "Ein Spiel endet, sobald A oder B zwei Runden gewonnen hat. Welcher Pfad kommt im Baum vor?",
             "antworten": ["A → B → A", "A → A → B", "B → B → A", "A → B"],
-            "fehler": ["Nach zwei Siegen von A weitergespielt", "Nach zwei Siegen von B weitergespielt", "Beim Stand 1:1 schon beendet"]
+            "fehler": ["Nach zwei Siegen von A weitergespielt", "Nach zwei Siegen von B weitergespielt", "Beim Stand 1:1 aufgehört, obwohl noch niemand zwei Runden gewonnen hat"]
         },
         {
             "frage": "Es gilt \\(P(A)=0{,}4\\). Das Pfadende von A → X ist \\(0{,}1\\). Welcher Wert steht am Ast von A nach X?",

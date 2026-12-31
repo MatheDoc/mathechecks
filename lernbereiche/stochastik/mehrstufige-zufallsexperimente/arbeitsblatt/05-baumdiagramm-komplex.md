@@ -13,12 +13,12 @@ permalink: /lernbereiche/stochastik/mehrstufige-zufallsexperimente/arbeitsblatt/
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario.** An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Die Auswertung liefert:
+**Szenario.** An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem für den Unterricht (U) oder zur Prüfungsvorbereitung (V) nutzt. Die Auswertung liefert:
 
 - 240 der 1 200 Befragten nutzen keine Lern-App.
 - 70 % der Nutzer der kostenlosen Version nutzen sie vor allem zur Prüfungsvorbereitung.
-- 12 % aller Befragten nutzen die Bezahlversion vor allem zur Unterhaltung.
-- Insgesamt nutzen 27 % aller Befragten eine Lern-App vor allem zur Unterhaltung.
+- 12 % aller Befragten nutzen die Bezahlversion vor allem für den Unterricht.
+- Insgesamt nutzen 27 % aller Befragten eine Lern-App vor allem für den Unterricht.
 
 Wählen wir eine befragte Person zufällig aus, sind die Anteile zugleich Wahrscheinlichkeiten. Ein Baumdiagramm ist nicht vorgegeben: Wir stellen es aus dem Text selbst auf.
 </div>
@@ -39,7 +39,7 @@ a) Richtig oder falsch? Kreuze an.
 </tbody>
 </table>
 
-b) Berechne, wie viele der Befragten die Bezahlversion vor allem zur Unterhaltung nutzen.
+b) Berechne, wie viele der Befragten die Bezahlversion vor allem für den Unterricht nutzen.
 
 <div class="ab-raum" style="--zeilen:1"></div>
 
@@ -115,7 +115,7 @@ b) 3 Pfade: Nach N ist das Verfahren beendet.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Das Baumdiagramm zeigt die Struktur, die Kreise ①–⑫ stehen für die gesuchten Werte.
+An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem für den Unterricht (U) oder zur Prüfungsvorbereitung (V) nutzt. Das Baumdiagramm zeigt die Struktur, die Kreise ①–⑫ stehen für die gesuchten Werte.
 
 {% include baumdiagramm-allgemein.html baum="G[①](U[②|③] V[④|⑤]) B[⑥](U[⑦|⑧] V[⑨|⑩]) K[⑪|⑫]" %}
 
@@ -125,8 +125,8 @@ a) Gib zu jeder Angabe an, an welcher Stelle sie im Baumdiagramm steht oder aus 
 |---|---|---|
 | 240 der 1 200 Befragten nutzen keine Lern-App. | ⑪ und ⑫ | $0{,}2$ |
 | 70 % der Nutzer von G nutzen die App vor allem zur Prüfungsvorbereitung. | | |
-| 12 % aller Befragten nutzen B vor allem zur Unterhaltung. | | |
-| Insgesamt nutzen 27 % aller Befragten eine App vor allem zur Unterhaltung. | | |
+| 12 % aller Befragten nutzen B vor allem für den Unterricht. | | |
+| Insgesamt nutzen 27 % aller Befragten eine App vor allem für den Unterricht. | | |
 {: .ab-ausfuelltabelle .ab-ausfuelltabelle--breit}
 
 b) Vervollständige die Rechnung (erst die linke, dann die rechte Spalte):

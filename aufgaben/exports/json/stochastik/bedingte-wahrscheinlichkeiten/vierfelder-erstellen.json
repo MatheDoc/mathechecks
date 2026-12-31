@@ -244,12 +244,12 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,1276:0,0001}",
-      "{1:NUMERICAL:=0,3124:0,0001}",
-      "{1:NUMERICAL:=0,1624:0,0001}",
-      "{1:NUMERICAL:=0,5600:0,0001}",
-      "{1:NUMERICAL:=0,2900:0,0001}",
-      "{1:NUMERICAL:=0,7100:0,0001}"
+      "{1:NUMERICAL:=0,4225:0,0001}",
+      "{1:NUMERICAL:=0,2275:0,0001}",
+      "{1:NUMERICAL:=0,2275:0,0001}",
+      "{1:NUMERICAL:=0,3500:0,0001}",
+      "{1:NUMERICAL:=0,6500:0,0001}",
+      "{1:NUMERICAL:=0,3500:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -257,14 +257,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.1276,
-          "2": 0.3124,
-          "3": 0.1624,
-          "4": 0.3976,
-          "5": 0.44,
-          "6": 0.56,
-          "7": 0.29,
-          "8": 0.71
+          "1": 0.4225,
+          "2": 0.2275,
+          "3": 0.2275,
+          "4": 0.1225,
+          "5": 0.65,
+          "6": 0.35,
+          "7": 0.65,
+          "8": 0.35
         },
         "givenSlots": [
           4,
@@ -376,7 +376,7 @@
     }
   },
   {
-    "einleitung": "Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>",
+    "einleitung": "Ein Unternehmen erfasst, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>",
     "fragen": [
       "",
       "",
@@ -470,7 +470,7 @@
     }
   },
   {
-    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Originalprodukte oder günstige Nachahmerprodukte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Originalprodukt.</li></ul>",
+    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Markenprodukte oder günstige No-Name-Produkte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Markenprodukt.</li></ul>",
     "fragen": [
       "",
       "",
@@ -516,7 +516,7 @@
     }
   },
   {
-    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in den Farben Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
+    "einleitung": "Ein Geschäft für Heimwerkerbedarf bietet Wandfarbe in Weiß und Beige an, jeweils entweder matt oder glänzend. Genau ein Produkt ist im Sonderangebot. Wir betrachten die Ereignisse:<ul><li>$A$: Weiße Farbe ist im Sonderangebot.</li><li>$B$: Matte Farbe ist im Sonderangebot.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
     "fragen": [
       "",
       "",
@@ -573,11 +573,11 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2016:0,0001}",
-      "{1:NUMERICAL:=0,3584:0,0001}",
-      "{1:NUMERICAL:=0,4400:0,0001}",
-      "{1:NUMERICAL:=0,5600:0,0001}",
-      "{1:NUMERICAL:=0,4508:0,0001}"
+      "{1:NUMERICAL:=0,0490:0,0001}",
+      "{1:NUMERICAL:=0,6510:0,0001}",
+      "{1:NUMERICAL:=0,3000:0,0001}",
+      "{1:NUMERICAL:=0,7000:0,0001}",
+      "{1:NUMERICAL:=0,8670:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -585,14 +585,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.3476,
-          "2": 0.0924,
-          "3": 0.2016,
-          "4": 0.3584,
-          "5": 0.44,
-          "6": 0.56,
-          "7": 0.5492,
-          "8": 0.4508
+          "1": 0.084,
+          "2": 0.216,
+          "3": 0.049,
+          "4": 0.651,
+          "5": 0.3,
+          "6": 0.7,
+          "7": 0.133,
+          "8": 0.867
         },
         "givenSlots": [
           1,
@@ -610,7 +610,7 @@
     }
   },
   {
-    "einleitung": "In einer Glaserei können bei der Produktion von hochwertigen Weingläsern zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
+    "einleitung": "In einer Glashütte können bei der Herstellung hochwertiger Weingläser zwei Fehler auftreten: Risse und Blaseneinschlüsse. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Glas hat einen Riss.</li><li>$B$: Ein Glas hat einen Blaseneinschluss.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
     "fragen": [
       "",
       "",
@@ -667,11 +667,11 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2592:0,0001}",
-      "{1:NUMERICAL:=0,4608:0,0001}",
-      "{1:NUMERICAL:=0,1764:0,0001}",
-      "{1:NUMERICAL:=0,7200:0,0001}",
-      "{1:NUMERICAL:=0,6372:0,0001}"
+      "{1:NUMERICAL:=0,1058:0,0001}",
+      "{1:NUMERICAL:=0,3542:0,0001}",
+      "{1:NUMERICAL:=0,3888:0,0001}",
+      "{1:NUMERICAL:=0,4600:0,0001}",
+      "{1:NUMERICAL:=0,7430:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -679,14 +679,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.2592,
-          "2": 0.4608,
-          "3": 0.1036,
-          "4": 0.1764,
-          "5": 0.72,
-          "6": 0.28,
-          "7": 0.3628,
-          "8": 0.6372
+          "1": 0.1058,
+          "2": 0.3542,
+          "3": 0.1512,
+          "4": 0.3888,
+          "5": 0.46,
+          "6": 0.54,
+          "7": 0.257,
+          "8": 0.743
         },
         "givenSlots": [
           3,
@@ -714,12 +714,12 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,0249:0,0001}",
-      "{1:NUMERICAL:=0,8051:0,0001}",
-      "{1:NUMERICAL:=0,0051:0,0001}",
-      "{1:NUMERICAL:=0,1649:0,0001}",
-      "{1:NUMERICAL:=0,8300:0,0001}",
-      "{1:NUMERICAL:=0,0300:0,0001}"
+      "{1:NUMERICAL:=0,0182:0,0001}",
+      "{1:NUMERICAL:=0,8918:0,0001}",
+      "{1:NUMERICAL:=0,0018:0,0001}",
+      "{1:NUMERICAL:=0,0882:0,0001}",
+      "{1:NUMERICAL:=0,9100:0,0001}",
+      "{1:NUMERICAL:=0,0200:0,0001}"
     ],
     "auftrag": "Vervollständige die Vier-Felder-Tafel.",
     "visual": {
@@ -727,14 +727,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.0249,
-          "2": 0.8051,
-          "3": 0.0051,
-          "4": 0.1649,
-          "5": 0.83,
-          "6": 0.17,
-          "7": 0.03,
-          "8": 0.97
+          "1": 0.0182,
+          "2": 0.8918,
+          "3": 0.0018,
+          "4": 0.0882,
+          "5": 0.91,
+          "6": 0.09,
+          "7": 0.02,
+          "8": 0.98
         },
         "givenSlots": [
           6,
@@ -752,7 +752,7 @@
     }
   },
   {
-    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>",
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, ob große oder kleine Pommes bestellt werden und ob dazu Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>",
     "fragen": [
       "",
       "",
@@ -892,7 +892,7 @@
     }
   },
   {
-    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist biologisch.</li><li>$B$: Ein Produkt ist regional.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
+    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte Bioprodukte sind und welche aus der Region stammen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist ein Bioprodukt.</li><li>$B$: Ein Produkt ist regional.</li></ul>Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. ",
     "fragen": [
       "",
       "",
