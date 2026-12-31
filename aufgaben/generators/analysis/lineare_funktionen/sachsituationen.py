@@ -171,7 +171,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Fahrtkosten für eine Strecke von {x_text}.",
         "uw_frage": "Bestimme die Fahrstrecke, bei der die Fahrt {y_text} kostet.",
         "punkte": {
-            "intro": "Von einem Taxiunternehmen sind zwei abgerechnete Stadtfahrten bekannt:",
+            "intro": "Der Preis einer Taxifahrt steigt linear mit der Fahrstrecke. Zwei abgerechnete Stadtfahrten sind bekannt:",
             "satz": "Eine Fahrt über {x1_text} kostet {y1_text}, eine Fahrt über {x2_text} kostet {y2_text}.",
         },
     },
@@ -299,9 +299,9 @@ _SZENARIEN_EINZELN: list[dict] = [
     },
     {
         "kontext": (
-            "In einer Baumschule wird das Wachstum einer jungen Linde dokumentiert. "
-            "Zu Beginn der Beobachtung ist sie {b} cm hoch; in den folgenden Jahren "
-            "wächst sie näherungsweise um {m} cm pro Jahr."
+            "In einer Baumschule wird das Wachstum eines jungen Buchsbaums dokumentiert. "
+            "Zu Beginn der Beobachtung ist er {b} cm hoch; in den folgenden Jahren "
+            "wächst er näherungsweise um {m} cm pro Jahr."
         ),
         "var": "t",
         "func_name": "h",
@@ -315,11 +315,11 @@ _SZENARIEN_EINZELN: list[dict] = [
         "y_min": 0,
         "x_choices": _r(2, 12, 1),
         "inverse_choices": _r(3, 15, 1),
-        "fw_frage": "Berechne die Höhe der Linde nach {x_text}.",
-        "uw_frage": "Bestimme, nach wie vielen Jahren die Linde eine Höhe von {y_text} erreicht.",
+        "fw_frage": "Berechne die Höhe des Buchsbaums nach {x_text}.",
+        "uw_frage": "Bestimme, nach wie vielen Jahren der Buchsbaum eine Höhe von {y_text} erreicht.",
         "punkte": {
-            "intro": "In einer Baumschule wächst eine junge Linde annähernd gleichmäßig. Zwei Messungen liegen vor:",
-            "satz": "Nach {x1_text} ist sie {y1_text} hoch, nach {x2_text} bereits {y2_text}.",
+            "intro": "In einer Baumschule wächst ein junger Buchsbaum annähernd gleichmäßig. Zwei Messungen liegen vor:",
+            "satz": "Nach {x1_text} ist er {y1_text} hoch, nach {x2_text} bereits {y2_text}.",
         },
     },
     {
@@ -343,7 +343,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Gesamtkosten für {x_text}.",
         "uw_frage": "Bestimme, wie viele Vasen mit einem Budget von {y_text} produziert werden können.",
         "punkte": {
-            "intro": "Eine Manufaktur produziert handgefertigte Vasen. Für zwei Monate sind die Produktionsmengen und die Gesamtkosten bekannt:",
+            "intro": "Eine Manufaktur produziert handgefertigte Vasen. Die Gesamtkosten steigen linear mit der Produktionsmenge. Für zwei Monate sind die Produktionsmengen und die Gesamtkosten bekannt:",
             "satz": "Bei {x1_text} entstehen Gesamtkosten von {y1_text}, bei {x2_text} Gesamtkosten von {y2_text}.",
         },
     },
@@ -367,7 +367,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Druckkosten für {x_text}.",
         "uw_frage": "Bestimme die Seitenzahl, bei der die Druckkosten {y_text} betragen.",
         "punkte": {
-            "intro": "Eine Druckerei hat für eine Broschüre zwei Angebote mit unterschiedlicher Seitenzahl erstellt:",
+            "intro": "Der Preis einer Broschüre steigt bei einer Druckerei linear mit der Seitenzahl. Zwei Angebote liegen vor:",
             "satz": "Bei {x1_text} betragen die Druckkosten {y1_text}, bei {x2_text} betragen sie {y2_text}.",
         },
     },
@@ -391,7 +391,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Parkkosten für eine Parkdauer von {x_text}.",
         "uw_frage": "Bestimme die Parkdauer, bei der {y_text} zu zahlen sind.",
         "punkte": {
-            "intro": "Für die Gebühren eines Parkhauses sind zwei Parkvorgänge bekannt:",
+            "intro": "Die Gebühren eines Parkhauses steigen linear mit der Parkdauer. Zwei Parkvorgänge sind bekannt:",
             "satz": "Bei {x1_text} sind {y1_text} zu zahlen, bei {x2_text} sind es {y2_text}.",
         },
     },
@@ -415,7 +415,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Mietkosten für eine Fahrtstrecke von {x_text}.",
         "uw_frage": "Bestimme die Fahrtstrecke, bei der die Mietkosten {y_text} betragen.",
         "punkte": {
-            "intro": "Für die Kosten eines Tagesmietwagens liegen zwei Abrechnungen vor:",
+            "intro": "Die Kosten eines Tagesmietwagens steigen linear mit der gefahrenen Strecke. Zwei Abrechnungen liegen vor:",
             "satz": "Für eine Strecke von {x1_text} sind {y1_text} zu zahlen, für {x2_text} sind es {y2_text}.",
         },
     },
@@ -439,7 +439,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die monatlichen Kosten bei einem Datenvolumen von {x_text}.",
         "uw_frage": "Bestimme das Datenvolumen, bei dem monatlich {y_text} anfallen.",
         "punkte": {
-            "intro": "Für einen Mobilfunktarif liegen zwei Monatsabrechnungen mit unterschiedlichem Datenverbrauch vor:",
+            "intro": "Die monatlichen Kosten eines Mobilfunktarifs steigen linear mit dem Datenverbrauch. Zwei Monatsabrechnungen liegen vor:",
             "satz": "Bei einem Verbrauch von {x1_text} fallen {y1_text} an, bei {x2_text} sind es {y2_text}.",
         },
     },
@@ -463,7 +463,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die monatlichen Stromkosten bei einem Verbrauch von {x_text}.",
         "uw_frage": "Bestimme den Stromverbrauch, bei dem monatliche Kosten von {y_text} entstehen.",
         "punkte": {
-            "intro": "Für einen Stromtarif liegen zwei Monatsabrechnungen vor:",
+            "intro": "Die monatlichen Kosten eines Stromtarifs steigen linear mit dem Verbrauch. Zwei Monatsabrechnungen liegen vor:",
             "satz": "Bei einem Verbrauch von {x1_text} betragen die Kosten {y1_text}, bei {x2_text} betragen sie {y2_text}.",
         },
     },
@@ -478,7 +478,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "y_beschreibung": "den zu zahlenden Betrag in Euro",
         "x_unit": "$",
         "y_unit": "€",
-        "m_choices": _r(0.85, 1.10, 0.01),
+        "m_choices": _r(0.72, 0.97, 0.01),
         "b_choices": _r(3, 10, 1),
         "m_sign": 1,
         "y_min": 0,
@@ -487,7 +487,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne, wie viel Euro man für {x_text} bezahlt.",
         "uw_frage": "Bestimme, wie viele US-Dollar man für {y_text} erhält.",
         "punkte": {
-            "intro": "Eine Wechselstube verkauft US-Dollar gegen Euro. Zwei Umtauschvorgänge sind bekannt:",
+            "intro": "Eine Wechselstube verkauft US-Dollar gegen Euro. Der zu zahlende Betrag steigt linear mit dem gekauften Betrag. Zwei Umtauschvorgänge sind bekannt:",
             "satz": "Für {x1_text} bezahlt man {y1_text}, für {x2_text} sind es {y2_text}.",
         },
     },
@@ -611,7 +611,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne den Lohn für eine Arbeitszeit von {x_text}.",
         "uw_frage": "Bestimme die Arbeitszeit, für die ein Lohn von {y_text} gezahlt wird.",
         "punkte": {
-            "intro": "Für die Vergütung einer Aushilfe sind zwei Einsätze mit unterschiedlicher Dauer bekannt:",
+            "intro": "Die Vergütung einer Aushilfe steigt linear mit der Einsatzdauer. Zwei Einsätze sind bekannt:",
             "satz": "Für {x1_text} wird ein Lohn von {y1_text} gezahlt, für {x2_text} ein Lohn von {y2_text}.",
         },
     },
@@ -635,7 +635,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Versandkosten für ein Paket mit einem Gewicht von {x_text}.",
         "uw_frage": "Bestimme das Paketgewicht, bei dem Versandkosten von {y_text} entstehen.",
         "punkte": {
-            "intro": "Von einem Paketdienst sind die Versandkosten für zwei Pakete bekannt:",
+            "intro": "Die Versandkosten eines Paketdienstes steigen linear mit dem Gewicht. Von zwei Paketen sind sie bekannt:",
             "satz": "Ein Paket mit {x1_text} kostet {y1_text}, ein Paket mit {x2_text} kostet {y2_text}.",
         },
     },
@@ -659,7 +659,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die monatlichen Leasingkosten bei {x_text}.",
         "uw_frage": "Bestimme die Anzahl gedruckter Farbseiten, bei der monatlich {y_text} anfallen.",
         "punkte": {
-            "intro": "Für ein geleastes Kopiergerät liegen zwei Monatsabrechnungen vor:",
+            "intro": "Die monatlichen Kosten eines geleasten Kopiergeräts steigen linear mit der Anzahl der Farbseiten. Zwei Monatsabrechnungen liegen vor:",
             "satz": "Bei {x1_text} betragen die Kosten {y1_text}, bei {x2_text} betragen sie {y2_text}.",
         },
     },
@@ -853,7 +853,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "x_unit": "kg",
     },
     {
-        "kontext": "Für ein Schulfest werden zwei Cateringangebote verglichen:",
+        "kontext": "Für ein Klassenfest werden zwei Cateringangebote verglichen:",
         "items": [
             "Catering Klassik verlangt {b1} € Organisationspauschale und {m1} € pro Person.",
             "Catering Direkt verlangt {b2} € Organisationspauschale und {m2} € pro Person.",
@@ -868,8 +868,8 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "func_name1": "K_K",
         "func_name2": "K_D",
         "breakeven_frage": "Bestimme die Personenzahl, bei der beide Caterer gleich teuer sind.",
-        "links_frage": "Zum Schulfest werden {x_left_text} erwartet. Entscheide, welches Cateringangebot günstiger ist.",
-        "rechts_frage": "Zum Schulfest werden {x_right_text} erwartet. Entscheide, welches Cateringangebot günstiger ist.",
+        "links_frage": "Zum Klassenfest werden {x_left_text} erwartet. Entscheide, welches Cateringangebot günstiger ist.",
+        "rechts_frage": "Zum Klassenfest werden {x_right_text} erwartet. Entscheide, welches Cateringangebot günstiger ist.",
         "x_unit": "Personen",
     },
     {
@@ -956,7 +956,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
     {
         "kontext": "Zwei Nachhilfeangebote unterscheiden sich bei der Grundgebühr und beim Stundenpreis:",
         "items": [
-            "LernMobil verlangt {b1} € Anfahrtspauschale und {m1} € pro Unterrichtsstunde.",
+            "LernMobil verlangt eine einmalige Anmeldegebühr von {b1} € und {m1} € pro Unterrichtsstunde.",
             "LernStudio verlangt eine einmalige Anmeldegebühr von {b2} € und {m2} € pro Unterrichtsstunde.",
         ],
         "variants": [(28.0, 10.0, 22.0, 40.0, 3, 8)],

@@ -29,7 +29,7 @@ _SITUATIONEN: list[tuple[str, bool]] = [
     ("Eine 30 cm hohe Schneedecke taut jeden Tag um 4 cm ab: Schneehöhe in Abhängigkeit von der Zeit.", True),
     ("Ein Drucker schafft 20 Seiten je Minute: Anzahl der gedruckten Seiten in Abhängigkeit von der Druckzeit.", True),
     ("Ein Mobilfunktarif kostet 10 € Grundgebühr und 2 € je Gigabyte: Monatskosten in Abhängigkeit vom Datenvolumen.", True),
-    ("Eine Aushilfe erhält 12 € Stundenlohn: Lohn in Abhängigkeit von der Arbeitszeit.", True),
+    ("Eine Aushilfe erhält 15 € Stundenlohn: Lohn in Abhängigkeit von der Arbeitszeit.", True),
     ("In einem Kühlraum herrschen zu Beginn 20 °C, danach sinkt die Temperatur jede Stunde um 1,5 °C: Temperatur in Abhängigkeit von der Zeit.", True),
     ("Ein Kapital von 1 000 € wird jährlich mit 3 % verzinst, die Zinsen werden mitverzinst: Kapital in Abhängigkeit von der Zeit.", False),
     ("Eine Bakterienkultur verdoppelt sich jede Stunde: Anzahl der Bakterien in Abhängigkeit von der Zeit.", False),

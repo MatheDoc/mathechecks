@@ -135,7 +135,7 @@
     ]
   },
   {
-    "einleitung": "Zwei Nachhilfeangebote unterscheiden sich bei der Grundgebühr und beim Stundenpreis:\n\n<ul>\n<li>LernMobil verlangt 10 € Anfahrtspauschale und 28 € pro Unterrichtsstunde.</li>\n<li>LernStudio verlangt eine einmalige Anmeldegebühr von 40 € und 22 € pro Unterrichtsstunde.</li>\n</ul>",
+    "einleitung": "Zwei Nachhilfeangebote unterscheiden sich bei der Grundgebühr und beim Stundenpreis:\n\n<ul>\n<li>LernMobil verlangt eine einmalige Anmeldegebühr von 10 € und 28 € pro Unterrichtsstunde.</li>\n<li>LernStudio verlangt eine einmalige Anmeldegebühr von 40 € und 22 € pro Unterrichtsstunde.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_M(t)$, die die Kosten bei LernMobil in Euro in Abhängigkeit von der Unterrichtszeit $t$ in Stunden angibt.",
       "Bestimme die Gleichung der Funktion $K_S(t)$, die die Kosten bei LernStudio in Euro in Abhängigkeit von der Unterrichtszeit $t$ in Stunden angibt.",
@@ -165,12 +165,12 @@
     ]
   },
   {
-    "einleitung": "Für ein Schulfest werden zwei Cateringangebote verglichen:\n\n<ul>\n<li>Catering Klassik verlangt 120 € Organisationspauschale und 8 € pro Person.</li>\n<li>Catering Direkt verlangt 30 € Organisationspauschale und 11 € pro Person.</li>\n</ul>",
+    "einleitung": "Für ein Klassenfest werden zwei Cateringangebote verglichen:\n\n<ul>\n<li>Catering Klassik verlangt 120 € Organisationspauschale und 8 € pro Person.</li>\n<li>Catering Direkt verlangt 30 € Organisationspauschale und 11 € pro Person.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_K(x)$, die die Cateringkosten bei Catering Klassik in Euro in Abhängigkeit von der Anzahl $x$ angemeldeter Personen angibt.",
       "Bestimme die Gleichung der Funktion $K_D(x)$, die die Cateringkosten bei Catering Direkt in Euro in Abhängigkeit von der Anzahl $x$ angemeldeter Personen angibt.",
       "Bestimme die Personenzahl, bei der beide Caterer gleich teuer sind.",
-      "Zum Schulfest werden 20 Personen erwartet. Entscheide, welches Cateringangebot günstiger ist."
+      "Zum Klassenfest werden 20 Personen erwartet. Entscheide, welches Cateringangebot günstiger ist."
     ],
     "antworten": [
       "$ K_K(x) = ${1:NUMERICAL:=8,00:0,01}$ \\cdot x + ${1:NUMERICAL:=120,00:0,01}",
