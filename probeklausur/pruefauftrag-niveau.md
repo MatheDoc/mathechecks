@@ -9,7 +9,7 @@ Quellen:
 - Sammlung: `probeklausur/_pilot/<nr>-…/klausur.md`, Bilder daneben. Sie enthält alle Aufgaben, eine Klausur daraus hat etwa 40 Punkte in 90 Minuten.
 - Kompetenzen: `_data/checks.json`, `check_id` beginnt mit `<gebiet>__<slug>__`. Sie geben Inhalt und Schwierigkeit vor, die Klausur geht nur etwas darüber hinaus.
 - Lernmaterial: `lernbereiche/<gebiet>/<slug>/` (Skript, Beispiele, Arbeitsblätter, Fehlerlösungen, Behauptungen, Warm-Up) und `aufgaben/exports/json/<gebiet>/<slug>/`.
-- Originale: `muster-pruefungen/abitur/pruefungen-md/`, Index `_themen.json` → `themen` → `<slug>`.
+- Originale: `muster-pruefungen/abitur/pruefungen-md/`, Index `_themen.json` → `themen` → `<slug>`. Bei allgemeinen Lernbereichen besonders der bundesweite IQB-Pool (`iqb/`). Sie sind Orientierung für Ton, Schwierigkeit, Punkte und Zeit, keine feste Vorgabe.
 - Eigene Klausuren: `klausuren/*/klausur.md`.
 
 Beurteile:

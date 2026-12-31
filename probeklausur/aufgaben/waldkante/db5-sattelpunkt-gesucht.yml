@@ -1,0 +1,38 @@
+id: waldkante-db5-sattelpunkt-gesucht
+kurz: Sattelpunkt gesucht
+teil: B
+anspruch: 4
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=0{,}05x^5-0{,}25x^4+2x$ und für jede Zahl $k>0$ die Funktion $h_k$ mit $h_k(x)=0{,}4x^3-kx^2+2{,}7x$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
+    punkte: 5
+    text: |
+      Untersuchen Sie den Graphen von $f$ auf Wendepunkte.
+    loesung: |
+      $f'(x)=0{,}25x^4-x^3+2$ und $f^{\prime\prime}(x)=x^3-3x^2=x^2(x-3)$ (1 P)
+
+      $f^{\prime\prime}(x)=0$ ergibt $x_1=0$ und $x_2=3$. (1 P)
+
+      Bei $x=0$ gibt es keinen Vorzeichenwechsel, denn $f^{\prime\prime}(-1)=-4$ und $f^{\prime\prime}(1)=-2$. Dort liegt kein Wendepunkt. (1 P)
+
+      Bei $x=3$ wechselt das Vorzeichen, denn $f^{\prime\prime}(2)=-4$ und $f^{\prime\prime}(4)=16$. (1 P)
+
+      $f(3)=-2{,}1$, der einzige Wendepunkt ist $W(3\mid-2{,}1)$. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
+    punkte: 5
+    text: |
+      Bestimmen Sie $k$ so, dass der Graph von $h_k$ einen Sattelpunkt hat, und geben Sie dessen Koordinaten an.
+    loesung: |
+      $h_k'(x)=1{,}2x^2-2kx+2{,}7$ (1 P)
+
+      Für einen Sattelpunkt braucht $h_k'$ eine Nullstelle ohne Vorzeichenwechsel, also genau eine Nullstelle. (1 P)
+
+      $x_{1,2}=\frac{k}{1{,}2}\pm\sqrt{\frac{k^2}{1{,}44}-2{,}25}$: Der Term unter der Wurzel muss null sein, also $k^2=3{,}24$. (1 P)
+
+      Wegen $k>0$ ist $k=1{,}8$. (1 P)
+
+      $x=\frac{1{,}8}{1{,}2}=1{,}5$ und $h_{1{,}8}(1{,}5)=1{,}35$: Sattelpunkt $S(1{,}5\mid1{,}35)$ (1 P)
+
+      Auch richtig: $h_k^{\prime\prime}(x)=2{,}4x-2k=0$ ergibt $x=\frac{k}{1{,}2}$. Einsetzen in $h_k'(x)=0$ führt auf $2{,}7-\frac{k^2}{1{,}2}=0$, also ebenfalls auf $k^2=3{,}24$ (für beide Schritte zusammen zwei Punkte).

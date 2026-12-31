@@ -1,0 +1,44 @@
+id: waldkante-db3-gehweg
+kurz: Neuer Gehweg
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  In einem Park kommt ein gerader Gehweg mit der Steigung $1$ von links unten und endet im Punkt $A(0\mid0)$. Ein zweiter Gehweg beginnt im Punkt $B(4\mid3)$ und verläuft waagerecht nach rechts. Ein neues Wegstück soll $A$ und $B$ so verbinden, dass kein Knick entsteht.
+
+  ![Lage der beiden Wege](db3-gehweg.png){width=58%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 5
+    text: |
+      Das neue Wegstück soll durch eine ganzrationale Funktion $f$ dritten Grades beschrieben werden. Bestimmen Sie eine Gleichung von $f$.
+    loesung: |
+      $f(x)=ax^3+bx^2+cx+d$ und $f'(x)=3ax^2+2bx+c$ (1 P)
+
+      $f(0)=0$ und $f'(0)=1$ ergeben $d=0$ und $c=1$. (1 P)
+
+      $f(4)=3$ ergibt $64a+16b+4=3$, $f'(4)=0$ ergibt $48a+8b+1=0$. (1 P)
+
+      Das Gleichungssystem liefert $a=-\frac{1}{32}$ und $b=\frac{1}{16}$. (1 P)
+
+      $f(x)=-\frac{1}{32}x^3+\frac{1}{16}x^2+x$ (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 3
+    text: |
+      Eine Planerin möchte das neue Wegstück durch eine quadratische Funktion beschreiben. Zeigen Sie, dass keine quadratische Funktion die beiden Gehwege ohne Knick verbindet.
+    loesung: |
+      Ohne Knick in $A$ gilt $q(x)=ax^2+x$, denn $q(0)=0$ und $q'(0)=1$. (1 P)
+
+      Ohne Knick in $B$ muss $q'(4)=8a+1=0$ sein, also $a=-\frac{1}{8}$. (1 P)
+
+      Dann ist $q(4)=-2+4=2\neq3$. Das Wegstück würde nicht in $B$ enden. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
+    punkte: 3
+    text: |
+      Ein anderer Vorschlag wird durch $w$ mit $w(x)=-\frac{1}{16}x^3+\frac{3}{16}x^2+x$ beschrieben. Prüfen Sie, ob dieser Weg die beiden Gehwege ohne Knick verbindet.
+    loesung: |
+      $w(0)=0$ und $w(4)=-4+3+4=3$: Der Weg verbindet $A$ und $B$. (1 P)
+
+      $w'(x)=-\frac{3}{16}x^2+\frac{3}{8}x+1$, also $w'(0)=1$: kein Knick in $A$ (1 P)
+
+      $w'(4)=-3+1{,}5+1=-0{,}5\neq0$: In $B$ entsteht ein Knick. Der Vorschlag ist nicht geeignet. (1 P)

@@ -1,0 +1,40 @@
+id: waldkante-da10-groesste-und-kleinste-werte
+kurz: Größte und kleinste Werte
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^3-3x^2-45x+100$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
+    punkte: 4
+    text: |
+      Bestimmen Sie den größten und den kleinsten Funktionswert von $f$ auf dem Intervall $[-2;6]$.
+    loesung: |
+      $f'(x)=3x^2-6x-45$, und $f'(x)=0$ ergibt $x^2-2x-15=0$. (1 P)
+
+      Lösungen sind $-3$ und $5$. Im Intervall liegt nur $x=5$. (1 P)
+
+      $f(-2)=170$, $f(5)=-75$ und $f(6)=-62$ (1 P)
+
+      Der größte Funktionswert ist $170$ (bei $x=-2$), der kleinste ist $-75$ (bei $x=5$). (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
+    punkte: 4
+    text: |
+      Bestimmen Sie die größte und die kleinste Steigung des Graphen von $f$ auf dem Intervall $[-2;6]$.
+    loesung: |
+      $f'(x)=3x^2-6x-45$ und $f^{\prime\prime}(x)=6x-6$ (1 P)
+
+      $f^{\prime\prime}(x)=0$ ergibt $x=1$. (1 P)
+
+      $f'(-2)=-21$, $f'(1)=-48$ und $f'(6)=27$ (1 P)
+
+      Die größte Steigung ist $27$ (bei $x=6$), die kleinste ist $-48$ (bei $x=1$). (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
+    punkte: 2
+    text: |
+      Nun ist $f$ auf ganz $\mathbb{R}$ definiert. Begründen Sie, dass es dann weder einen größten noch einen kleinsten Funktionswert gibt.
+    loesung: |
+      Für $x\to+\infty$ gilt $f(x)\to+\infty$, die Funktionswerte werden beliebig groß. (1 P)
+
+      Für $x\to-\infty$ gilt $f(x)\to-\infty$, die Funktionswerte werden beliebig klein. (1 P)

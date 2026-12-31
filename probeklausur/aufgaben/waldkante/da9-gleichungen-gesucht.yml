@@ -1,0 +1,42 @@
+id: waldkante-da9-gleichungen-gesucht
+kurz: Funktionsgleichungen gesucht
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Gesucht sind ganzrationale Funktionen mit vorgegebenen Eigenschaften.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 4
+    text: |
+      Der Graph einer Funktion $f$ dritten Grades ist punktsymmetrisch zum Ursprung und hat den Hochpunkt $H(4\mid8)$. Bestimmen Sie eine Gleichung von $f$.
+    loesung: |
+      Wegen der Punktsymmetrie: $f(x)=ax^3+bx$ und $f'(x)=3ax^2+b$ (1 P)
+
+      $f(4)=8$ ergibt $64a+4b=8$, $f'(4)=0$ ergibt $48a+b=0$. (1 P)
+
+      $b=-48a$ einsetzen: $-128a=8$, also $a=-\frac{1}{16}$ und $b=3$ (1 P)
+
+      $f(x)=-\frac{1}{16}x^3+3x$; mit $f^{\prime\prime}(4)=-1{,}5<0$ ist $H$ wirklich ein Hochpunkt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 5
+    text: |
+      Der Graph einer Funktion $g$ vierten Grades ist achsensymmetrisch zur $y$-Achse. Er hat den Wendepunkt $W(2\mid1)$ und dort die Steigung $4$. Bestimmen Sie eine Gleichung von $g$.
+    loesung: |
+      Wegen der Achsensymmetrie: $g(x)=ax^4+bx^2+c$ (1 P)
+
+      $g'(x)=4ax^3+2bx$ und $g^{\prime\prime}(x)=12ax^2+2b$ (1 P)
+
+      $g(2)=1$, $g'(2)=4$ und $g^{\prime\prime}(2)=0$ ergeben $16a+4b+c=1$, $32a+4b=4$ und $48a+2b=0$. (1 P)
+
+      $b=-24a$ in die zweite Gleichung einsetzen: $-64a=4$, also $a=-\frac{1}{16}$ und $b=1{,}5$ (1 P)
+
+      $c=1+1-6=-4$, also $g(x)=-\frac{1}{16}x^4+1{,}5x^2-4$; $g^{\prime\prime}(x)=-\frac{3}{4}x^2+3$ wechselt bei $x=2$ das Vorzeichen, $W$ ist also wirklich ein Wendepunkt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 2
+    text: |
+      Begründen Sie ohne Rechnung, dass es keine quadratische Funktion gibt, deren Graph den Tiefpunkt $(2\mid3)$ hat und durch den Punkt $(0\mid1)$ verläuft.
+    loesung: |
+      Der Tiefpunkt einer Parabel ist ihr tiefster Punkt, alle Funktionswerte wären also mindestens $3$. (1 P)
+
+      Der Punkt $(0\mid1)$ liegt tiefer. Beide Bedingungen widersprechen sich. (1 P)

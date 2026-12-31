@@ -1,0 +1,56 @@
+id: waldkante-db1-hefeteig
+kurz: Hefeteig
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  Ein Hefeteig geht zuerst auf und fällt dann wieder zusammen, wenn er zu lange steht. Das Volumen eines Teigs wird in den ersten vier Stunden beschrieben durch
+
+  $$V(t)=-0{,}2t^3+0{,}9t^2+1{,}5,\qquad 0\le t\le4.$$
+
+  Dabei ist $t$ die Zeit in Stunden und $V(t)$ das Volumen in Litern.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
+    punkte: 2
+    text: |
+      Berechnen Sie die mittlere Änderungsrate des Volumens in den ersten zwei Stunden und deuten Sie das Ergebnis im Sachzusammenhang.
+    loesung: |
+      $V(0)=1{,}5$ und $V(2)=3{,}5$, also $\frac{V(2)-V(0)}{2}=\frac{3{,}5-1{,}5}{2}=1$ (1 P)
+
+      In den ersten zwei Stunden nimmt das Volumen durchschnittlich um 1 Liter pro Stunde zu. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
+    punkte: 4
+    text: |
+      Der Teig steht in einer Schüssel, die bis zum Rand 4 Liter fasst. Bestimmen Sie das größte Volumen in den vier Stunden und beurteilen Sie, ob der Teig über den Rand steigt.
+    loesung: |
+      $V'(t)=-0{,}6t^2+1{,}8t=0$ (1 P)
+
+      $t_1=0$ und $t_2=3$ (1 P)
+
+      $V(0)=1{,}5$, $V(3)=4{,}2$ und $V(4)=3{,}1$, das größte Volumen ist also 4,2 Liter. (1 P)
+
+      Der Teig steigt über den Rand, denn $4{,}2>4$. (1 P)
+
+      Auch richtig: Hochpunkt mit dem Rechner bestimmen.
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
+    punkte: 4
+    text: |
+      Bestimmen Sie den Zeitpunkt, zu dem das Volumen am schnellsten zunimmt, und die Änderungsrate zu diesem Zeitpunkt.
+    loesung: |
+      Gesucht ist das Maximum von $V'(t)=-0{,}6t^2+1{,}8t$, also eine Wendestelle von $V$. (1 P)
+
+      $V^{\prime\prime}(t)=-1{,}2t+1{,}8=0$ ergibt $t=1{,}5$. (1 P)
+
+      $V^{\prime\prime\prime}(t)=-1{,}2<0$, also ist die Änderungsrate dort am größten. (1 P)
+
+      $V'(1{,}5)=1{,}35$: Nach 1,5 Stunden wächst der Teig am schnellsten, und zwar mit 1,35 Litern pro Stunde. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
+    punkte: 3
+    text: |
+      Laut Rezept soll der Teig geknetet werden, sobald sich sein Volumen verdoppelt hat. Berechnen Sie diesen Zeitpunkt auf Minuten genau.
+    loesung: |
+      Ansatz: $V(t)=2\cdot1{,}5=3$ (1 P)
+
+      Der Rechner liefert im Bereich $0\le t\le4$ nur $t\approx1{,}611$. (1 P)
+
+      $0{,}611\cdot60\approx37$: Der Teig muss nach etwa 1 Stunde und 37 Minuten geknetet werden. (1 P)

@@ -1,0 +1,22 @@
+id: waldkante-da6-extrempunkte
+kurz: Extrempunkte
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^3-9x^2+15x+2$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__07]
+    punkte: 5
+    text: |
+      Bestimmen Sie die Koordinaten und die Art der Extrempunkte des Graphen von $f$.
+    loesung: |
+      $f'(x)=3x^2-18x+15$ und $f^{\prime\prime}(x)=6x-18$ (1 P)
+
+      $f'(x)=0$ ergibt $x^2-6x+5=0$. (1 P)
+
+      $x_1=1$ und $x_2=5$ (1 P)
+
+      $f^{\prime\prime}(1)=-12<0$ und $f(1)=9$: Hochpunkt $H(1\mid9)$ (1 P)
+
+      $f^{\prime\prime}(5)=12>0$ und $f(5)=-23$: Tiefpunkt $T(5\mid-23)$ (1 P)

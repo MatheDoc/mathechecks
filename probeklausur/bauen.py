@@ -250,6 +250,10 @@ def q(*nummern):
     return {f"analysis__quadratische-funktionen__{n:02d}" for n in nummern}
 
 
+def d(*nummern):
+    return {f"analysis__differentialrechnung-ganzrationaler-funktionen__{n:02d}" for n in nummern}
+
+
 TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__ganzrationale-oekonomische-funktionen__": "Ganzrationale ökonomische Funktionen",
          "__ertragsgesetzliche-kostenfunktionen__": "Ertragsgesetzliche Kostenfunktionen", 
@@ -258,7 +262,8 @@ TITEL = {"__quadratische-funktionen__": "Quadratische Funktionen",
          "__bedingte-wahrscheinlichkeiten__": "Bedingte Wahrscheinlichkeiten",
          "__mehrstufige-zufallsexperimente__": "Mehrstufige Zufallsexperimente",
          "__marktgleichgewicht-grundlagen__": "Grundlagen des Marktgleichgewichts",
-         "__marktgleichgewicht-vertiefung__": "Marktgleichgewicht und Renten"}
+         "__marktgleichgewicht-vertiefung__": "Marktgleichgewicht und Renten",
+         "__differentialrechnung-ganzrationaler-funktionen__": "Differentialrechnung"}
 PILOT = {
     "0-alle-aufgaben": None,
     "1-alles": dict(gewaehlt=c(1, 2, 3, 4, 5, 6), minuten=90),
@@ -307,6 +312,10 @@ PILOT = {
     "44-renten-alles": dict(gewaehlt=r(1, 2, 3, 4, 5, 6), minuten=90),
     "45-renten-ohne-teilmarkt-und-parameter": dict(gewaehlt=r(1, 2, 3, 4), minuten=45),
     "46-marktgleichgewicht-beide-teile": dict(gewaehlt=g(1, 2, 3) | r(2, 4, 6), minuten=90),
+    "47-differentialrechnung-alle-aufgaben": dict(gewaehlt=d(*range(1, 16))),
+    "48-differentialrechnung-alles": dict(gewaehlt=d(*range(1, 16)), minuten=90),
+    "49-differentialrechnung-ohne-spezialfaelle": dict(gewaehlt=d(1, 2, 3, 4, 7, 8, 10, 11), minuten=45),
+    "50-differentialrechnung-und-kosten": dict(gewaehlt=d(4, 7, 10, 13, 15) | k(3, 4), minuten=90),
 }
 
 

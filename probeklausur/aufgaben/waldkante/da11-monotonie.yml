@@ -1,0 +1,26 @@
+id: waldkante-da11-monotonie
+kurz: Monotonie
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Von einer ganzrationalen Funktion $g$ ist nur die Ableitung bekannt: $g'(x)=-3(x+1)(x-5)$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Monotonieintervalle von $g$.
+    loesung: |
+      Nullstellen von $g'$: $-1$ und $5$ (1 P)
+
+      Teststellen: $g'(-2)=-21<0$, $g'(0)=15>0$, $g'(6)=-21<0$ (1 P)
+
+      $g$ ist auf $(-\infty;-1]$ und auf $[5;\infty)$ streng monoton fallend und auf $[-1;5]$ streng monoton wachsend. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08]
+    punkte: 2
+    text: |
+      Ordnen Sie die Funktionswerte $g(1)$, $g(4)$ und $g(5)$ der Größe nach. Begründen Sie, ohne die Werte zu berechnen.
+    loesung: |
+      Auf $[-1;5]$ ist $g$ streng monoton wachsend, denn dort ist $g'(x)>0$ (nur an den Rändern null). (1 P)
+
+      Alle drei Stellen liegen in diesem Intervall, also gilt $g(1)<g(4)<g(5)$. (1 P)

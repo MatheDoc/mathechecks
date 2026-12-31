@@ -1,0 +1,63 @@
+id: waldkante-db2-rodelhang
+kurz: Rodelhang
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Ein Rodelhang wird im Querschnitt beschrieben durch
+
+  $$h(x)=0{,}000192x^3-0{,}0144x^2+12,\qquad 0\le x\le50.$$
+
+  Dabei ist $x$ die waagerechte Entfernung vom Startpunkt und $h(x)$ die Höhe, beides in Metern. Das Gefälle in Prozent ist der Betrag der Steigung: Bei der Steigung $-0{,}1$ beträgt das Gefälle 10 %.
+
+  ![Querschnitt des Rodelhangs](db2-rodelhang.png){width=72%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
+    punkte: 4
+    text: |
+      Für Kinder ist der Hang nur freigegeben, wenn das Gefälle nirgends größer als 40 % ist. Prüfen Sie, ob das der Fall ist.
+    loesung: |
+      Gesucht ist die kleinste Steigung: $h'(x)=0{,}000576x^2-0{,}0288x$ (1 P)
+
+      $h^{\prime\prime}(x)=0{,}001152x-0{,}0288=0$ ergibt $x=25$. (1 P)
+
+      $h'(25)=-0{,}36$, an den Rändern ist $h'(0)=0$ und $h'(50)=0$. (1 P)
+
+      Das größte Gefälle beträgt 36 %. Der Hang ist für Kinder freigegeben. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
+    punkte: 3
+    text: |
+      Bestimmen Sie, in welchem Abschnitt der Hang rechtsgekrümmt und in welchem er linksgekrümmt ist. Beschreiben Sie, was das für das Gefälle während der Abfahrt bedeutet.
+    loesung: |
+      $h^{\prime\prime}(x)=0{,}001152x-0{,}0288$ hat die Nullstelle $x=25$. Davor ist $h^{\prime\prime}(x)<0$, danach ist $h^{\prime\prime}(x)>0$. (1 P)
+
+      Der Hang ist für $0\le x\le25$ rechtsgekrümmt und für $25\le x\le50$ linksgekrümmt. (1 P)
+
+      In der ersten Hälfte wird der Hang immer steiler, in der zweiten immer flacher. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
+    punkte: 3
+    text: |
+      Jemand rechnet:
+      $$\begin{align*}
+      &h'(x)=-0{,}27\quad\text{ergibt}\quad x_1=12{,}5\ \text{und}\ x_2=37{,}5\\
+      &37{,}5-12{,}5=25
+      \end{align*}$$
+      Formulieren Sie eine Frage zum Rodelhang, die mit dieser Rechnung beantwortet wird, und erläutern Sie die beiden Rechenschritte.
+    loesung: |
+      Zum Beispiel: Wie lang ist, waagerecht gemessen, der Abschnitt mit einem Gefälle von mindestens 27 %? (1 P)
+
+      Zuerst werden die Stellen berechnet, an denen das Gefälle genau 27 % beträgt. (1 P)
+
+      Dazwischen ist der Hang steiler. Die Differenz ist die waagerechte Länge dieses Abschnitts, also 25 m. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__04]
+    punkte: 4
+    text: |
+      Bei einem Umbau soll der Hang nur bis $x=40$ so bleiben. Ab dort soll er ohne Knick geradlinig weitergehen, bis die Höhe 0 m erreicht ist. Berechnen Sie, an welcher Stelle der umgebaute Hang endet.
+    loesung: |
+      Die Gerade ist die Tangente an der Stelle $x=40$: $h(40)=1{,}248$ (1 P)
+
+      $h'(40)=-0{,}2304$ (1 P)
+
+      Einsetzen in $y=mx+b$: $b=1{,}248+0{,}2304\cdot40=10{,}464$, also $t(x)=-0{,}2304x+10{,}464$ (1 P)
+
+      $t(x)=0$ ergibt $x\approx45{,}4$. Der Hang endet etwa 45,4 m vom Startpunkt entfernt. (1 P)

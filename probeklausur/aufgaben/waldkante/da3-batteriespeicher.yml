@@ -1,0 +1,40 @@
+id: waldkante-da3-batteriespeicher
+kurz: Batteriespeicher
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Ein Haus mit Solaranlage hat einen Batteriespeicher. Das Diagramm zeigt für einen Zeitraum von zwölf Stunden, wie viel Energie $S(t)$ gespeichert ist. Dabei ist $t$ die Zeit in Stunden und $S(t)$ die gespeicherte Energie in Kilowattstunden (kWh).
+
+  ![Gespeicherte Energie](da3-batteriespeicher.png){width=68%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
+    punkte: 3
+    text: |
+      Berechnen Sie die mittlere Änderungsrate von $S$ auf dem Intervall $[3;9]$ und deuten Sie das Ergebnis im Sachzusammenhang.
+    loesung: |
+      Aus dem Diagramm: $S(3)=5$ und $S(9)=1$ (1 P)
+
+      $\frac{S(9)-S(3)}{9-3}=\frac{1-5}{6}=-\frac{2}{3}$ (1 P)
+
+      In diesen sechs Stunden nimmt die gespeicherte Energie durchschnittlich um $\frac{2}{3}$ kWh pro Stunde ab. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
+    punkte: 2
+    text: |
+      Geben Sie ein Intervall der Länge $9$ an, auf dem die mittlere Änderungsrate null ist, und beschreiben Sie, wie sich die gespeicherte Energie in dieser Zeit verändert.
+    loesung: |
+      Auf $[0;9]$, denn $S(0)=S(9)=1$. (1 P)
+
+      Die Energie steigt zuerst auf 5 kWh und sinkt dann wieder auf den Anfangswert von 1 kWh. (1 P)
+
+      Auch richtig: $[3;12]$, denn $S(3)=S(12)=5$. Die Energie sinkt zuerst auf 1 kWh und steigt dann wieder auf 5 kWh.
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
+    punkte: 3
+    text: |
+      Bestimmen Sie mithilfe des Diagramms alle Zeitpunkte $b$ mit $0<b\le12$, für die die mittlere Änderungsrate auf dem Intervall $[0;b]$ genau $\frac{1}{3}$ kWh pro Stunde beträgt. Beschreiben Sie Ihr Vorgehen.
+    loesung: |
+      Die mittlere Änderungsrate ist die Steigung der Sekante durch $(0\mid1)$ und $(b\mid S(b))$. (1 P)
+
+      Die Gerade durch $(0\mid1)$ mit der Steigung $\frac{1}{3}$ steigt auf 3 Stunden um 1 kWh. (1 P)
+
+      Sie schneidet den Graphen außerdem in $(6\mid3)$ und $(12\mid5)$, also $b=6$ und $b=12$. (1 P)

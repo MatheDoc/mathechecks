@@ -1,0 +1,20 @@
+id: waldkante-da7-wendepunkte
+kurz: Wendepunkte
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^4-4x^3+3x+5$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
+    punkte: 4
+    text: |
+      Berechnen Sie die Koordinaten der Wendepunkte des Graphen von $f$.
+    loesung: |
+      $f'(x)=4x^3-12x^2+3$, $f^{\prime\prime}(x)=12x^2-24x$ und $f^{\prime\prime\prime}(x)=24x-24$ (1 P)
+
+      $12x(x-2)=0$ ergibt $x_1=0$ und $x_2=2$. (1 P)
+
+      $f^{\prime\prime\prime}(0)=-24\neq0$ und $f^{\prime\prime\prime}(2)=24\neq0$ (1 P)
+
+      $f(0)=5$ und $f(2)=-5$, also $W_1(0\mid5)$ und $W_2(2\mid-5)$ (1 P)

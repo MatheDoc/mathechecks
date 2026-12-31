@@ -1,0 +1,46 @@
+id: waldkante-da4-graph-der-ableitung
+kurz: Graph der Ableitung
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Das Diagramm zeigt den Graphen der Ableitungsfunktion $f'$ einer ganzrationalen Funktion $f$ vierten Grades. Alle Nullstellen und Extremstellen von $f'$ sind ganzzahlig und im Diagramm zu sehen.
+
+  ![Graph von $f'$](da4-graph-der-ableitung.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Extremstelle von $f$ und die Art des Extrempunkts. Begründen Sie, dass es keine weitere Extremstelle gibt.
+    loesung: |
+      Bei $x=1$ wechselt $f'$ das Vorzeichen von $+$ nach $-$. (1 P)
+
+      Dort hat der Graph von $f$ einen Hochpunkt. (1 P)
+
+      Die einzige andere Nullstelle von $f'$ ist $x=-2$. Dort wechselt $f'$ das Vorzeichen nicht, also liegt keine Extremstelle vor. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Wendestellen von $f$ und geben Sie jeweils an, wie sich die Krümmung ändert.
+    loesung: |
+      Wendestellen von $f$ sind die Extremstellen von $f'$: $x=-2$ und $x=0$. (1 P)
+
+      Bei $x=-2$ hat $f'$ ein Minimum: Der Graph von $f$ wechselt von rechtsgekrümmt zu linksgekrümmt. (1 P)
+
+      Bei $x=0$ hat $f'$ ein Maximum: Der Graph wechselt von linksgekrümmt zu rechtsgekrümmt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 2
+    text: |
+      Entscheiden Sie, welcher der Werte $f(-3)$ und $f(0)$ größer ist. Begründen Sie.
+    loesung: |
+      Zwischen $-3$ und $0$ ist $f'(x)>0$, nur an der Stelle $-2$ ist $f'(x)=0$. (1 P)
+
+      Also steigt $f$ dort streng monoton und $f(0)$ ist größer. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 2
+    text: |
+      Begründen Sie, dass $f$ höchstens zwei Nullstellen hat.
+    loesung: |
+      Für $x<1$ ist $f'(x)\ge0$ (null nur bei $x=-2$), für $x>1$ ist $f'(x)<0$. (1 P)
+
+      Der Graph von $f$ steigt also bis $x=1$ und fällt danach. In jedem der beiden Bereiche kann er die $x$-Achse höchstens einmal treffen. (1 P)

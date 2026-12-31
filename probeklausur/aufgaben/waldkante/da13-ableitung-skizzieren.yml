@@ -1,0 +1,30 @@
+id: waldkante-da13-ableitung-skizzieren
+kurz: Ableitung skizzieren
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Das Diagramm zeigt den Graphen einer ganzrationalen Funktion $f$ dritten Grades mit den Extrempunkten $(-1\mid3)$ und $(3\mid-1)$.
+
+  ![Graph von $f$](da13-ableitung-skizzieren.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 3
+    text: |
+      Skizzieren Sie den Graphen der Ableitungsfunktion $f'$ in ein eigenes Koordinatensystem. Erläutern Sie, wie Sie dabei vorgehen.
+    loesung: |
+      $f$ hat bei $-1$ und $3$ Extremstellen, dort hat $f'$ Nullstellen. (1 P)
+
+      Dazwischen fällt der Graph von $f$, also verläuft der Graph von $f'$ dort unter der $x$-Achse, außerhalb darüber. (1 P)
+
+      $f'$ hat den Grad $2$. Die Skizze zeigt eine nach oben geöffnete Parabel durch $(-1\mid0)$ und $(3\mid0)$ mit dem Scheitelpunkt bei $x=1$. (1 P)
+
+      Der Scheitelpunkt liegt genau genommen bei $(1\mid-1{,}5)$. Für die Skizze genügt ein ungefährer Wert zwischen $-1$ und $-2$.
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 2
+    text: |
+      Jemand behauptet: „Es gibt genau zwei Stellen, an denen der Graph von $f$ die Steigung $5$ hat.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Gesucht sind die Stellen mit $f'(x)=5$. Der Graph von $f'$ ist eine nach oben geöffnete Parabel, deren Scheitelpunkt unter der $x$-Achse liegt. (1 P)
+
+      Sie erreicht den Wert $5$ links und rechts vom Scheitelpunkt je einmal. Die Aussage ist wahr. (1 P)

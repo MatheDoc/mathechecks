@@ -24,19 +24,19 @@ window.PROBEKLAUSUR = {
     {
      "id": "stochastik__binomialverteilung__03",
      "nr": 3,
-     "kurz": "Intervall-Wkt berechnen",
+     "kurz": "Intervallwahrscheinlichkeiten berechnen",
      "kann": "Intervallwahrscheinlichkeiten der Binomialverteilung berechnen."
     },
     {
      "id": "stochastik__binomialverteilung__04",
      "nr": 4,
-     "kurz": "Histogramm Einzel-Wkt",
+     "kurz": "Histogramm der Einzelwahrscheinlichkeiten",
      "kann": "Intervallwahrscheinlichkeiten der Binomialverteilung mithilfe eines Histogramms der Einzelwahrscheinlichkeiten bestimmen."
     },
     {
      "id": "stochastik__binomialverteilung__05",
      "nr": 5,
-     "kurz": "Histogramm Kumul-Wkt",
+     "kurz": "Histogramm der kumulierten Wahrscheinlichkeiten",
      "kann": "Intervallwahrscheinlichkeiten der Binomialverteilung mithilfe eines Histogramms der kumulierten Wahrscheinlichkeiten bestimmen."
     },
     {
@@ -90,7 +90,7 @@ window.PROBEKLAUSUR = {
     {
      "id": "stochastik__mehrstufige-zufallsexperimente__04",
      "nr": 4,
-     "kurz": "Baumdiagramm interpretieren (ohne bed Wkt)",
+     "kurz": "Baumdiagramm interpretieren (ohne bedingte Wahrscheinlichkeiten)",
      "kann": "Baumdiagramme interpretieren (ohne bedingte Wahrscheinlichkeiten)."
     },
     {
@@ -108,7 +108,7 @@ window.PROBEKLAUSUR = {
     {
      "id": "stochastik__bedingte-wahrscheinlichkeiten__01",
      "nr": 1,
-     "kurz": "Bedingte Wkt symbolisch",
+     "kurz": "Bedingte Wahrscheinlichkeiten symbolisch",
      "kann": "textuelle und symbolische Beschreibungen von Wahrscheinlichkeiten ineinander umwandeln (mit bedingten Wahrscheinlichkeiten)."
     },
     {
@@ -120,7 +120,7 @@ window.PROBEKLAUSUR = {
     {
      "id": "stochastik__bedingte-wahrscheinlichkeiten__03",
      "nr": 3,
-     "kurz": "Baumdiagramm interpretieren (mit bed Wkt)",
+     "kurz": "Baumdiagramm interpretieren (mit bedingten Wahrscheinlichkeiten)",
      "kann": "Baumdiagramme interpretieren (mit bedingten Wahrscheinlichkeiten und Prüfung auf stochastische Unabhängigkeit)."
     },
     {
@@ -138,7 +138,7 @@ window.PROBEKLAUSUR = {
     {
      "id": "stochastik__bedingte-wahrscheinlichkeiten__06",
      "nr": 6,
-     "kurz": "Bedingte Wkt aus Sachtext",
+     "kurz": "Bedingte Wahrscheinlichkeiten aus Sachtext",
      "kann": "zu einem Sachtext mit zwei Merkmalen ein Baumdiagramm oder eine Vier-Felder-Tafel aufstellen und Fragen zu bedingten Wahrscheinlichkeiten und Unabhängigkeit beantworten."
     },
     {
@@ -156,19 +156,19 @@ window.PROBEKLAUSUR = {
     {
      "id": "stochastik__hypothesentests__01",
      "nr": 1,
-     "kurz": "E-Regel anwenden + Fehler-Wkt",
+     "kurz": "Entscheidungsregel anwenden + Fehlerwahrscheinlichkeiten",
      "kann": "die Entscheidungsregel eines einseitigen Hypothesentests anwenden und die Wahrscheinlichkeiten für den Fehler 1. und 2. Art bestimmen."
     },
     {
      "id": "stochastik__hypothesentests__02",
      "nr": 2,
-     "kurz": "E-Regel herleiten",
+     "kurz": "Entscheidungsregel herleiten",
      "kann": "die Entscheidungsregel eines einseitigen Hypothesentests zu einem gegebenen Signifikanzniveau herleiten."
     },
     {
      "id": "stochastik__hypothesentests__03",
      "nr": 3,
-     "kurz": "p oder n aus Fehler-Wkt bestimmen",
+     "kurz": "p oder n aus Fehlerwahrscheinlichkeit bestimmen",
      "kann": "aus einer gegebenen Fehlerwahrscheinlichkeit einen unbekannten Parameter ($p$ oder $n$) eines Hypothesentests bestimmen."
     }
    ]
@@ -320,6 +320,102 @@ window.PROBEKLAUSUR = {
      "nr": 6,
      "kurz": "MGG mit Parameter",
      "kann": "den Einfluss eines Parameters in der Angebots- oder Nachfragefunktion auf das Marktgleichgewicht beurteilen, den Parameter aus einer Bedingung bestimmen und Kennzahlen in Abhängigkeit vom Parameter berechnen."
+    }
+   ]
+  },
+  {
+   "slug": "differentialrechnung-ganzrationaler-funktionen",
+   "titel": "Differentialrechnung ganzrationaler Funktionen",
+   "checks": [
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__01",
+     "nr": 1,
+     "kurz": "Mittlere Änderungsrate",
+     "kann": "die mittlere Änderungsrate ganzrationaler Funktionen auf einem Intervall berechnen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__02",
+     "nr": 2,
+     "kurz": "Polynome ableiten",
+     "kann": "erste Ableitungen ganzrationaler Funktionen bestimmen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__03",
+     "nr": 3,
+     "kurz": "f und f' auswerten",
+     "kann": "Funktionswerte, Stellen und Tangentensteigungen bei ganzrationalen Funktionen und ihren Ableitungen berechnen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__04",
+     "nr": 4,
+     "kurz": "Tangente und Normale",
+     "kann": "Gleichungen von Tangenten und Normalen an Graphen ganzrationaler Funktionen aufstellen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__05",
+     "nr": 5,
+     "kurz": "Aus f' folgern",
+     "kann": "aus dem Graphen einer Ableitungsfunktion Extrem- und Wendestellen der Ausgangsfunktion bestimmen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__06",
+     "nr": 6,
+     "kurz": "Graphen deuten",
+     "kann": "Zusammenhänge zwischen ganzrationalen Funktionen und ihren ersten Ableitungen graphisch deuten."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__07",
+     "nr": 7,
+     "kurz": "Einfache Extrempunkte",
+     "kann": "einfache Extrempunkte ganzrationaler Funktionen 2. und 3. Grades über notwendige und hinreichende Bedingung bestimmen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__08",
+     "nr": 8,
+     "kurz": "Einfache Monotonie",
+     "kann": "Monotonieintervalle einfacher ganzrationaler Funktionen 2. und 3. Grades mithilfe der ersten Ableitung bestimmen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__09",
+     "nr": 9,
+     "kurz": "Komplizierte Extremfälle",
+     "kann": "schwierige Fälle bei Extremstellen, Sattelstellen und Monotonie ganzrationaler Funktionen 3. und 4. Grades mithilfe der ersten Ableitung entscheiden."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__10",
+     "nr": 10,
+     "kurz": "Einfache Wendestellen",
+     "kann": "einfache Wendestellen ganzrationaler Funktionen 3. und 4. Grades über notwendige und hinreichende Bedingung bestimmen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__11",
+     "nr": 11,
+     "kurz": "Einfache Krümmung",
+     "kann": "Krümmungsintervalle einfacher ganzrationaler Funktionen 3. und 4. Grades mithilfe der zweiten Ableitung bestimmen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__12",
+     "nr": 12,
+     "kurz": "Komplizierte Wendefälle",
+     "kann": "schwierige Fälle bei Wendestellen und Krümmungsintervallen ganzrationaler Funktionen 4. und 5. Grades mithilfe der zweiten Ableitung entscheiden."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__13",
+     "nr": 13,
+     "kurz": "Globale Extrema",
+     "kann": "globale Extremwerte ganzrationaler Funktionen auf Intervallen bestimmen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__14",
+     "nr": 14,
+     "kurz": "Globale Steigungsextrema",
+     "kann": "globale Extremwerte der Steigung ganzrationaler Funktionen auf Intervallen bestimmen."
+    },
+    {
+     "id": "analysis__differentialrechnung-ganzrationaler-funktionen__15",
+     "nr": 15,
+     "kurz": "Steckbriefaufgaben",
+     "kann": "ganzrationale Funktionen bis zum 5. Grad aus Bedingungen an Punkte, Steigungen, Extrem- und Wendepunkte aufstellen und dabei Symmetrie nutzen."
     }
    ]
   },
@@ -481,6 +577,77 @@ window.PROBEKLAUSUR = {
   }
  ],
  "aufgaben": [
+  {
+   "id": "waldkante-da1-steigung-und-dreieck",
+   "kurz": "Steigung und Tangente",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=\\frac{1}{3}x^3-x^2-2x+1$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__02",
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie alle Stellen, an denen der Graph von $f$ die Steigung $1$ hat.\n",
+     "loesung": "$f'(x)=x^2-2x-2$ (1 P)\n\n$x^2-2x-2=1$, also $x^2-2x-3=0$ (1 P)\n\n$x_1=-1$ und $x_2=3$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__04"
+     ],
+     "punkte": 5,
+     "text": "Die Tangente und die Normale an den Graphen von $f$ im Punkt $P(0\\mid1)$ schließen mit der $x$-Achse ein Dreieck ein. Berechnen Sie dessen Flächeninhalt.\n",
+     "loesung": "$f'(x)=x^2-2x-2$, Steigung der Tangente: $f'(0)=-2$ (1 P)\n\nTangente: $t(x)=-2x+1$ (1 P)\n\nNormale: Steigung $\\frac{1}{2}$, also $n(x)=\\frac{1}{2}x+1$ (1 P)\n\nNullstellen: $\\frac{1}{2}$ bei der Tangente, $-2$ bei der Normalen (1 P)\n\nDie Grundseite ist $2{,}5$ lang, die Höhe ist $1$. Der Flächeninhalt beträgt $\\frac{1}{2}\\cdot2{,}5\\cdot1=1{,}25$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da11-monotonie",
+   "kurz": "Monotonie",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Von einer ganzrationalen Funktion $g$ ist nur die Ableitung bekannt: $g'(x)=-3(x+1)(x-5)$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__08"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Monotonieintervalle von $g$.\n",
+     "loesung": "Nullstellen von $g'$: $-1$ und $5$ (1 P)\n\nTeststellen: $g'(-2)=-21<0$, $g'(0)=15>0$, $g'(6)=-21<0$ (1 P)\n\n$g$ ist auf $(-\\infty;-1]$ und auf $[5;\\infty)$ streng monoton fallend und auf $[-1;5]$ streng monoton wachsend. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__08"
+     ],
+     "punkte": 2,
+     "text": "Ordnen Sie die Funktionswerte $g(1)$, $g(4)$ und $g(5)$ der Größe nach. Begründen Sie, ohne die Werte zu berechnen.\n",
+     "loesung": "Auf $[-1;5]$ ist $g$ streng monoton wachsend, denn dort ist $g'(x)>0$ (nur an den Rändern null). (1 P)\n\nAlle drei Stellen liegen in diesem Intervall, also gilt $g(1)<g(4)<g(5)$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da6-extrempunkte",
+   "kurz": "Extrempunkte",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^3-9x^2+15x+2$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__07"
+     ],
+     "punkte": 5,
+     "text": "Bestimmen Sie die Koordinaten und die Art der Extrempunkte des Graphen von $f$.\n",
+     "loesung": "$f'(x)=3x^2-18x+15$ und $f^{\\prime\\prime}(x)=6x-18$ (1 P)\n\n$f'(x)=0$ ergibt $x^2-6x+5=0$. (1 P)\n\n$x_1=1$ und $x_2=5$ (1 P)\n\n$f^{\\prime\\prime}(1)=-12<0$ und $f(1)=9$: Hochpunkt $H(1\\mid9)$ (1 P)\n\n$f^{\\prime\\prime}(5)=12>0$ und $f(5)=-23$: Tiefpunkt $T(5\\mid-23)$ (1 P)\n"
+    }
+   ]
+  },
   {
    "id": "waldkante-ga1-luftmatratze",
    "kurz": "Luftmatratze",
@@ -829,6 +996,186 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Jemand liest den Wert $0{,}3$ im Baumdiagramm so: „30 % aller Gäste leihen ein Gerät aus und besuchen das Café.“ Beurteilen Sie diese Aussage und geben Sie an, wie groß dieser Anteil tatsächlich ist.\n",
      "loesung": "Die Aussage ist falsch. (1 P)\n\nDie 30 % beziehen sich nur auf die Gäste, die ein Gerät ausleihen: Von diesen besuchen 30 % das Café. (1 P)\n\nVon allen Gästen sind es $0{,}4\\cdot0{,}3=0{,}12$, also 12 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da12-kruemmung",
+   "kurz": "Krümmung",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $h$ mit $h(x)=-\\frac{1}{6}x^3+2x^2+x$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__11"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Intervalle, in denen der Graph von $h$ linksgekrümmt bzw. rechtsgekrümmt ist.\n",
+     "loesung": "$h'(x)=-\\frac{1}{2}x^2+4x+1$ und $h^{\\prime\\prime}(x)=-x+4$ (1 P)\n\n$h^{\\prime\\prime}(x)=0$ ergibt $x=4$. (1 P)\n\nFür $x<4$ ist $h^{\\prime\\prime}(x)>0$, für $x>4$ ist $h^{\\prime\\prime}(x)<0$. Der Graph ist auf $(-\\infty;4]$ linksgekrümmt und auf $[4;\\infty)$ rechtsgekrümmt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__11"
+     ],
+     "punkte": 2,
+     "text": "Der Graph einer weiteren Funktion ist überall linksgekrümmt und hat an der Stelle $x=3$ die Steigung $0$. Begründen Sie, dass er dort einen Tiefpunkt hat.\n",
+     "loesung": "Linksgekrümmt bedeutet: Die Steigung nimmt zu. (1 P)\n\nLinks von $3$ ist sie deshalb negativ, rechts davon positiv. Der Graph fällt also zuerst und steigt dann, bei $x=3$ liegt ein Tiefpunkt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da13-ableitung-skizzieren",
+   "kurz": "Ableitung skizzieren",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt den Graphen einer ganzrationalen Funktion $f$ dritten Grades mit den Extrempunkten $(-1\\mid3)$ und $(3\\mid-1)$.\n\n![Graph von $f$](da13-ableitung-skizzieren.png){width=62%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Skizzieren Sie den Graphen der Ableitungsfunktion $f'$ in ein eigenes Koordinatensystem. Erläutern Sie, wie Sie dabei vorgehen.\n",
+     "loesung": "$f$ hat bei $-1$ und $3$ Extremstellen, dort hat $f'$ Nullstellen. (1 P)\n\nDazwischen fällt der Graph von $f$, also verläuft der Graph von $f'$ dort unter der $x$-Achse, außerhalb darüber. (1 P)\n\n$f'$ hat den Grad $2$. Die Skizze zeigt eine nach oben geöffnete Parabel durch $(-1\\mid0)$ und $(3\\mid0)$ mit dem Scheitelpunkt bei $x=1$. (1 P)\n\nDer Scheitelpunkt liegt genau genommen bei $(1\\mid-1{,}5)$. Für die Skizze genügt ein ungefährer Wert zwischen $-1$ und $-2$.\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „Es gibt genau zwei Stellen, an denen der Graph von $f$ die Steigung $5$ hat.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Gesucht sind die Stellen mit $f'(x)=5$. Der Graph von $f'$ ist eine nach oben geöffnete Parabel, deren Scheitelpunkt unter der $x$-Achse liegt. (1 P)\n\nSie erreicht den Wert $5$ links und rechts vom Scheitelpunkt je einmal. Die Aussage ist wahr. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da3-batteriespeicher",
+   "kurz": "Batteriespeicher",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Ein Haus mit Solaranlage hat einen Batteriespeicher. Das Diagramm zeigt für einen Zeitraum von zwölf Stunden, wie viel Energie $S(t)$ gespeichert ist. Dabei ist $t$ die Zeit in Stunden und $S(t)$ die gespeicherte Energie in Kilowattstunden (kWh).\n\n![Gespeicherte Energie](da3-batteriespeicher.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die mittlere Änderungsrate von $S$ auf dem Intervall $[3;9]$ und deuten Sie das Ergebnis im Sachzusammenhang.\n",
+     "loesung": "Aus dem Diagramm: $S(3)=5$ und $S(9)=1$ (1 P)\n\n$\\frac{S(9)-S(3)}{9-3}=\\frac{1-5}{6}=-\\frac{2}{3}$ (1 P)\n\nIn diesen sechs Stunden nimmt die gespeicherte Energie durchschnittlich um $\\frac{2}{3}$ kWh pro Stunde ab. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie ein Intervall der Länge $9$ an, auf dem die mittlere Änderungsrate null ist, und beschreiben Sie, wie sich die gespeicherte Energie in dieser Zeit verändert.\n",
+     "loesung": "Auf $[0;9]$, denn $S(0)=S(9)=1$. (1 P)\n\nDie Energie steigt zuerst auf 5 kWh und sinkt dann wieder auf den Anfangswert von 1 kWh. (1 P)\n\nAuch richtig: $[3;12]$, denn $S(3)=S(12)=5$. Die Energie sinkt zuerst auf 1 kWh und steigt dann wieder auf 5 kWh.\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie mithilfe des Diagramms alle Zeitpunkte $b$ mit $0<b\\le12$, für die die mittlere Änderungsrate auf dem Intervall $[0;b]$ genau $\\frac{1}{3}$ kWh pro Stunde beträgt. Beschreiben Sie Ihr Vorgehen.\n",
+     "loesung": "Die mittlere Änderungsrate ist die Steigung der Sekante durch $(0\\mid1)$ und $(b\\mid S(b))$. (1 P)\n\nDie Gerade durch $(0\\mid1)$ mit der Steigung $\\frac{1}{3}$ steigt auf 3 Stunden um 1 kWh. (1 P)\n\nSie schneidet den Graphen außerdem in $(6\\mid3)$ und $(12\\mid5)$, also $b=6$ und $b=12$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da4-graph-der-ableitung",
+   "kurz": "Graph der Ableitung",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt den Graphen der Ableitungsfunktion $f'$ einer ganzrationalen Funktion $f$ vierten Grades. Alle Nullstellen und Extremstellen von $f'$ sind ganzzahlig und im Diagramm zu sehen.\n\n![Graph von $f'$](da4-graph-der-ableitung.png){width=62%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Extremstelle von $f$ und die Art des Extrempunkts. Begründen Sie, dass es keine weitere Extremstelle gibt.\n",
+     "loesung": "Bei $x=1$ wechselt $f'$ das Vorzeichen von $+$ nach $-$. (1 P)\n\nDort hat der Graph von $f$ einen Hochpunkt. (1 P)\n\nDie einzige andere Nullstelle von $f'$ ist $x=-2$. Dort wechselt $f'$ das Vorzeichen nicht, also liegt keine Extremstelle vor. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Wendestellen von $f$ und geben Sie jeweils an, wie sich die Krümmung ändert.\n",
+     "loesung": "Wendestellen von $f$ sind die Extremstellen von $f'$: $x=-2$ und $x=0$. (1 P)\n\nBei $x=-2$ hat $f'$ ein Minimum: Der Graph von $f$ wechselt von rechtsgekrümmt zu linksgekrümmt. (1 P)\n\nBei $x=0$ hat $f'$ ein Maximum: Der Graph wechselt von linksgekrümmt zu rechtsgekrümmt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Entscheiden Sie, welcher der Werte $f(-3)$ und $f(0)$ größer ist. Begründen Sie.\n",
+     "loesung": "Zwischen $-3$ und $0$ ist $f'(x)>0$, nur an der Stelle $-2$ ist $f'(x)=0$. (1 P)\n\nAlso steigt $f$ dort streng monoton und $f(0)$ ist größer. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass $f$ höchstens zwei Nullstellen hat.\n",
+     "loesung": "Für $x<1$ ist $f'(x)\\ge0$ (null nur bei $x=-2$), für $x>1$ ist $f'(x)<0$. (1 P)\n\nDer Graph von $f$ steigt also bis $x=1$ und fällt danach. In jedem der beiden Bereiche kann er die $x$-Achse höchstens einmal treffen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da5-funktion-und-ableitung",
+   "kurz": "Funktion und Ableitung",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt den Graphen einer ganzrationalen Funktion $f$ vierten Grades und zwei weitere Graphen $A$ und $B$. Einer davon gehört zur Ableitungsfunktion $f'$.\n\n![Graphen von $f$, $A$ und $B$](da5-funktion-und-ableitung.png){width=66%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Entscheiden Sie, welcher der Graphen $A$ und $B$ zu $f'$ gehört. Begründen Sie.\n",
+     "loesung": "Zwischen $x=-1$ und $x=1$ steigt der Graph von $f$, dort muss $f'$ positiv sein. (1 P)\n\nDas gilt nur für $A$. Also gehört $A$ zu $f'$. (1 P)\n\nAuch richtig: mit einem anderen Bereich begründen, in dem $f$ steigt oder fällt.\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Gegeben sind außerdem die Funktionen $u$ und $v$ mit $u(x)=f(x)+2$ und $v(x)=-f(x)$. Geben Sie jeweils an, welcher der Graphen $A$ und $B$ zu $u'$ und welcher zu $v'$ gehört. Begründen Sie.\n",
+     "loesung": "Der Graph von $u$ ist der nach oben verschobene Graph von $f$. Die Steigungen bleiben gleich, $A$ gehört zu $u'$. (1 P)\n\nDer Graph von $v$ ist der an der $x$-Achse gespiegelte Graph von $f$. Alle Steigungen wechseln das Vorzeichen, $B$ gehört zu $v'$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Begründen Sie, dass jede ganzrationale Funktion vierten Grades mindestens eine Extremstelle hat.\n",
+     "loesung": "Die Ableitung einer solchen Funktion hat den Grad $3$. (1 P)\n\nFür $x\\to-\\infty$ und $x\\to+\\infty$ hat eine Funktion dritten Grades verschiedene Vorzeichen. (1 P)\n\nSie muss also an mindestens einer Nullstelle das Vorzeichen wechseln. Dort liegt eine Extremstelle der Funktion vierten Grades. (1 P)\n\nAuch richtig: Die Funktionswerte gehen für $x\\to-\\infty$ und $x\\to+\\infty$ beide gegen $+\\infty$ oder beide gegen $-\\infty$. Dazwischen gibt es einen kleinsten bzw. größten Wert, und dort liegt eine Extremstelle.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da7-wendepunkte",
+   "kurz": "Wendepunkte",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^4-4x^3+3x+5$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__10"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Koordinaten der Wendepunkte des Graphen von $f$.\n",
+     "loesung": "$f'(x)=4x^3-12x^2+3$, $f^{\\prime\\prime}(x)=12x^2-24x$ und $f^{\\prime\\prime\\prime}(x)=24x-24$ (1 P)\n\n$12x(x-2)=0$ ergibt $x_1=0$ und $x_2=2$. (1 P)\n\n$f^{\\prime\\prime\\prime}(0)=-24\\neq0$ und $f^{\\prime\\prime\\prime}(2)=24\\neq0$ (1 P)\n\n$f(0)=5$ und $f(2)=-5$, also $W_1(0\\mid5)$ und $W_2(2\\mid-5)$ (1 P)\n"
     }
    ]
   },
@@ -1605,6 +1952,136 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Eine Kollegin meint: „Die Beschäftigten aus dem Büro gehen am seltensten in die Kantine. Also kommen auch die meisten, die nicht in der Kantine essen, aus dem Büro.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Nicht in der Kantine essen, bezogen auf alle Beschäftigten: Büro $0{,}2\\cdot0{,}55=0{,}11$, Lager $0{,}3\\cdot0{,}4=0{,}12$, Fertigung $0{,}5\\cdot0{,}3=0{,}15$ (1 P)\n\nDie Schlussfolgerung ist falsch: Die meisten kommen aus der Fertigung. (1 P)\n\nIm Büro ist zwar der Anteil derer, die nicht in der Kantine essen, mit 55 % am größten, dort arbeiten aber viel weniger Menschen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da10-groesste-und-kleinste-werte",
+   "kurz": "Größte und kleinste Werte",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^3-3x^2-45x+100$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__13"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie den größten und den kleinsten Funktionswert von $f$ auf dem Intervall $[-2;6]$.\n",
+     "loesung": "$f'(x)=3x^2-6x-45$, und $f'(x)=0$ ergibt $x^2-2x-15=0$. (1 P)\n\nLösungen sind $-3$ und $5$. Im Intervall liegt nur $x=5$. (1 P)\n\n$f(-2)=170$, $f(5)=-75$ und $f(6)=-62$ (1 P)\n\nDer größte Funktionswert ist $170$ (bei $x=-2$), der kleinste ist $-75$ (bei $x=5$). (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__14"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die größte und die kleinste Steigung des Graphen von $f$ auf dem Intervall $[-2;6]$.\n",
+     "loesung": "$f'(x)=3x^2-6x-45$ und $f^{\\prime\\prime}(x)=6x-6$ (1 P)\n\n$f^{\\prime\\prime}(x)=0$ ergibt $x=1$. (1 P)\n\n$f'(-2)=-21$, $f'(1)=-48$ und $f'(6)=27$ (1 P)\n\nDie größte Steigung ist $27$ (bei $x=6$), die kleinste ist $-48$ (bei $x=1$). (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__13"
+     ],
+     "punkte": 2,
+     "text": "Nun ist $f$ auf ganz $\\mathbb{R}$ definiert. Begründen Sie, dass es dann weder einen größten noch einen kleinsten Funktionswert gibt.\n",
+     "loesung": "Für $x\\to+\\infty$ gilt $f(x)\\to+\\infty$, die Funktionswerte werden beliebig groß. (1 P)\n\nFür $x\\to-\\infty$ gilt $f(x)\\to-\\infty$, die Funktionswerte werden beliebig klein. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da2-steigung-mit-parameter",
+   "kurz": "Steigung mit Parameter",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Für jede reelle Zahl $k$ ist die Funktion $g_k$ mit $g_k(x)=(x-2)(x^2+k)$ gegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 1,
+     "text": "Zeigen Sie, dass alle Graphen einen gemeinsamen Punkt auf der $x$-Achse haben.\n",
+     "loesung": "$g_k(2)=0\\cdot(4+k)=0$ für jede Zahl $k$. Alle Graphen verlaufen durch $(2\\mid0)$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__02",
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie $k$ so, dass der Graph von $g_k$ an der Stelle $x=2$ die Steigung $1$ hat.\n",
+     "loesung": "$g_k(x)=x^3-2x^2+kx-2k$ (1 P)\n\n$g_k'(x)=3x^2-4x+k$ (1 P)\n\n$g_k'(2)=4+k=1$, also $k=-3$ (1 P)\n\nAuch richtig: mit der Produktregel $g_k'(x)=(x^2+k)+(x-2)\\cdot2x$ (dafür zwei Punkte).\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__02",
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie alle Zahlen $k$, für die der Graph von $g_k$ keine waagerechte Tangente hat.\n",
+     "loesung": "Ausmultipliziert ist $g_k(x)=x^3-2x^2+kx-2k$ und damit $g_k'(x)=3x^2-4x+k$.\n\nWaagerechte Tangenten gibt es an den Lösungen von $3x^2-4x+k=0$. (1 P)\n\n$x_{1,2}=\\frac{2}{3}\\pm\\sqrt{\\frac{4}{9}-\\frac{k}{3}}$ (1 P)\n\nKeine Lösung gibt es, wenn der Term unter der Wurzel negativ ist, also für $k>\\frac{4}{3}$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da8-besondere-stellen",
+   "kurz": "Besondere Stellen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Gegeben sind die Funktionen $f$ und $g$ mit $f(x)=3x^4-8x^3+2$ und $g(x)=\\frac{1}{4}x^4-4x^3+24x^2-x+1$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__09"
+     ],
+     "punkte": 5,
+     "text": "Untersuchen Sie den Graphen von $f$ auf Extrempunkte und Sattelpunkte.\n",
+     "loesung": "$f'(x)=12x^3-24x^2=12x^2(x-2)$ (1 P)\n\n$f'(x)=0$ ergibt $x_1=0$ und $x_2=2$. (1 P)\n\nBei $x=0$ wechselt $f'$ das Vorzeichen nicht, denn $f'(-1)=-36$ und $f'(1)=-12$: Sattelpunkt $S(0\\mid2)$ (1 P)\n\nBei $x=2$ wechselt $f'$ von $-$ nach $+$, denn $f'(1)=-12$ und $f'(3)=108$. (1 P)\n\n$f(2)=48-64+2=-14$: Tiefpunkt $T(2\\mid-14)$ (1 P)\n\nAuch richtig: bei $x=2$ mit $f^{\\prime\\prime}(2)=48>0$ begründen.\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__12"
+     ],
+     "punkte": 3,
+     "text": "Zeigen Sie, dass der Graph von $g$ keinen Wendepunkt hat, obwohl $g^{\\prime\\prime}$ eine Nullstelle hat.\n",
+     "loesung": "$g'(x)=x^3-12x^2+48x-1$ und $g^{\\prime\\prime}(x)=3x^2-24x+48$ (1 P)\n\n$g^{\\prime\\prime}(x)=3(x-4)^2$, die einzige Nullstelle ist $x=4$. (1 P)\n\nLinks und rechts davon ist $g^{\\prime\\prime}(x)>0$. Es gibt keinen Vorzeichenwechsel, der Graph ist überall linksgekrümmt und hat keinen Wendepunkt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-da9-gleichungen-gesucht",
+   "kurz": "Funktionsgleichungen gesucht",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Gesucht sind ganzrationale Funktionen mit vorgegebenen Eigenschaften.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__15"
+     ],
+     "punkte": 4,
+     "text": "Der Graph einer Funktion $f$ dritten Grades ist punktsymmetrisch zum Ursprung und hat den Hochpunkt $H(4\\mid8)$. Bestimmen Sie eine Gleichung von $f$.\n",
+     "loesung": "Wegen der Punktsymmetrie: $f(x)=ax^3+bx$ und $f'(x)=3ax^2+b$ (1 P)\n\n$f(4)=8$ ergibt $64a+4b=8$, $f'(4)=0$ ergibt $48a+b=0$. (1 P)\n\n$b=-48a$ einsetzen: $-128a=8$, also $a=-\\frac{1}{16}$ und $b=3$ (1 P)\n\n$f(x)=-\\frac{1}{16}x^3+3x$; mit $f^{\\prime\\prime}(4)=-1{,}5<0$ ist $H$ wirklich ein Hochpunkt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__15"
+     ],
+     "punkte": 5,
+     "text": "Der Graph einer Funktion $g$ vierten Grades ist achsensymmetrisch zur $y$-Achse. Er hat den Wendepunkt $W(2\\mid1)$ und dort die Steigung $4$. Bestimmen Sie eine Gleichung von $g$.\n",
+     "loesung": "Wegen der Achsensymmetrie: $g(x)=ax^4+bx^2+c$ (1 P)\n\n$g'(x)=4ax^3+2bx$ und $g^{\\prime\\prime}(x)=12ax^2+2b$ (1 P)\n\n$g(2)=1$, $g'(2)=4$ und $g^{\\prime\\prime}(2)=0$ ergeben $16a+4b+c=1$, $32a+4b=4$ und $48a+2b=0$. (1 P)\n\n$b=-24a$ in die zweite Gleichung einsetzen: $-64a=4$, also $a=-\\frac{1}{16}$ und $b=1{,}5$ (1 P)\n\n$c=1+1-6=-4$, also $g(x)=-\\frac{1}{16}x^4+1{,}5x^2-4$; $g^{\\prime\\prime}(x)=-\\frac{3}{4}x^2+3$ wechselt bei $x=2$ das Vorzeichen, $W$ ist also wirklich ein Wendepunkt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__15"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie ohne Rechnung, dass es keine quadratische Funktion gibt, deren Graph den Tiefpunkt $(2\\mid3)$ hat und durch den Punkt $(0\\mid1)$ verläuft.\n",
+     "loesung": "Der Tiefpunkt einer Parabel ist ihr tiefster Punkt, alle Funktionswerte wären also mindestens $3$. (1 P)\n\nDer Punkt $(0\\mid1)$ liegt tiefer. Beide Bedingungen widersprechen sich. (1 P)\n"
     }
    ]
   },
@@ -2787,6 +3264,83 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-db4-kurvenuntersuchung",
+   "kurz": "Kurvenuntersuchung",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Gegeben sind die Funktionen $f$ und $g$ mit $f(x)=0{,}3x^3-1{,}1x^2-2x+4$ und $g(x)=0{,}2x^3-0{,}9x^2+1{,}5x$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__07"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Koordinaten und die Art der Extrempunkte des Graphen von $f$. Runden Sie auf zwei Nachkommastellen.\n",
+     "loesung": "$f'(x)=0{,}9x^2-2{,}2x-2$ und $f^{\\prime\\prime}(x)=1{,}8x-2{,}2$ (1 P)\n\n$f'(x)=0$ ergibt $x_1\\approx-0{,}71$ und $x_2\\approx3{,}15$. (1 P)\n\n$f^{\\prime\\prime}(x_1)\\approx-3{,}47<0$ und $f^{\\prime\\prime}(x_2)\\approx3{,}47>0$ (1 P)\n\nHochpunkt $H(-0{,}71\\mid4{,}76)$ und Tiefpunkt $T(3{,}15\\mid-3{,}84)$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__08"
+     ],
+     "punkte": 3,
+     "text": "Zeigen Sie, dass $g$ auf ganz $\\mathbb{R}$ streng monoton wächst.\n",
+     "loesung": "$g'(x)=0{,}6x^2-1{,}8x+1{,}5$ (1 P)\n\n$g'(x)=0$ führt auf $x^2-3x+2{,}5=0$ und $x_{1,2}=1{,}5\\pm\\sqrt{2{,}25-2{,}5}$. Es gibt keine Nullstelle. (1 P)\n\n$g'$ wechselt also nie das Vorzeichen. Wegen $g'(0)=1{,}5>0$ ist $g'(x)>0$ für alle $x$ und $g$ wächst streng monoton. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__04"
+     ],
+     "punkte": 4,
+     "text": "Die Tangente an den Graphen von $f$ an der Stelle $x=1$ schneidet den Graphen in einem weiteren Punkt. Berechnen Sie die Koordinaten dieses Punkts.\n",
+     "loesung": "$f(1)=1{,}2$ und $f'(1)=0{,}9-2{,}2-2=-3{,}3$ (1 P)\n\nTangente: $t(x)=-3{,}3x+4{,}5$ (1 P)\n\n$f(x)=t(x)$ hat neben $x=1$ die Lösung $x=\\frac{5}{3}\\approx1{,}67$. (1 P)\n\n$t\\left(\\frac{5}{3}\\right)=-1$, der Punkt ist also $\\left(\\frac{5}{3}\\mid-1\\right)$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-db6-heissluftballon",
+   "kurz": "Heißluftballon",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Ein Heißluftballon ist schon in der Luft, als eine Messung beginnt. Das Diagramm zeigt für die nächsten zwölf Minuten, wie schnell sich seine Höhe $h$ ändert, also den Graphen von $h'$. Dabei ist $t$ die Zeit in Minuten seit Beginn der Messung und $h'(t)$ die Änderungsrate der Höhe in Metern pro Minute.\n\n![Änderungsrate der Höhe](db6-heissluftballon.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Zeitpunkte, zu denen der Ballon vom Steigen ins Sinken oder vom Sinken ins Steigen übergeht. Begründen Sie mit dem Diagramm.\n",
+     "loesung": "$h'$ hat die Nullstellen $t=2$ und $t=10$. (1 P)\n\nBei $t=2$ wechselt $h'$ von $+$ nach $-$: Der Ballon geht vom Steigen ins Sinken über. (1 P)\n\nBei $t=10$ wechselt $h'$ von $-$ nach $+$: Er geht vom Sinken ins Steigen über. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__05"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie an, wann der Ballon am schnellsten sinkt und wie schnell er dann sinkt. Beschreiben Sie, welche Besonderheit der Graph von $h$ zu diesem Zeitpunkt hat.\n",
+     "loesung": "Nach 6 Minuten, mit 80 Metern pro Minute (1 P)\n\n$h'$ hat dort ein Minimum, der Graph von $h$ hat also einen Wendepunkt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „Nach sechs Minuten beginnt der Ballon zu steigen, denn ab dort geht der Graph nach oben.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Der Graph zeigt die Änderungsrate und nicht die Höhe. (1 P)\n\nZwischen $t=6$ und $t=10$ ist $h'(t)<0$. Der Ballon sinkt also weiter, nur immer langsamer. Die Aussage ist falsch, er steigt erst nach zehn Minuten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__05",
+      "analysis__differentialrechnung-ganzrationaler-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Prüfen Sie, ob sich aus dem Diagramm ablesen lässt, in welcher Höhe der Ballon nach zwei Minuten ist.\n",
+     "loesung": "Nein. Das Diagramm zeigt nur, wie sich die Höhe ändert. (1 P)\n\nDie Höhe zu Beginn der Messung ist nicht bekannt. Zu demselben Graphen von $h'$ passen Graphen von $h$, die nach oben oder unten verschoben sind. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-lb2-gesamtabsatz",
    "kurz": "Faltschüssel",
    "teil": "B",
@@ -2978,6 +3532,48 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Beschreiben Sie ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit mit $1-0{,}62\\cdot0{,}73$ berechnet wird.\n",
      "loesung": "$0{,}62\\cdot0{,}73$ ist die Wahrscheinlichkeit, dass ein Haushalt weder Garten noch Haustier hat. (1 P)\n\nGesucht ist das Gegenereignis: Der Haushalt hat einen Garten oder ein Haustier (oder beides). (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-db1-hefeteig",
+   "kurz": "Hefeteig",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Ein Hefeteig geht zuerst auf und fällt dann wieder zusammen, wenn er zu lange steht. Das Volumen eines Teigs wird in den ersten vier Stunden beschrieben durch\n\n$$V(t)=-0{,}2t^3+0{,}9t^2+1{,}5,\\qquad 0\\le t\\le4.$$\n\nDabei ist $t$ die Zeit in Stunden und $V(t)$ das Volumen in Litern.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die mittlere Änderungsrate des Volumens in den ersten zwei Stunden und deuten Sie das Ergebnis im Sachzusammenhang.\n",
+     "loesung": "$V(0)=1{,}5$ und $V(2)=3{,}5$, also $\\frac{V(2)-V(0)}{2}=\\frac{3{,}5-1{,}5}{2}=1$ (1 P)\n\nIn den ersten zwei Stunden nimmt das Volumen durchschnittlich um 1 Liter pro Stunde zu. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__13"
+     ],
+     "punkte": 4,
+     "text": "Der Teig steht in einer Schüssel, die bis zum Rand 4 Liter fasst. Bestimmen Sie das größte Volumen in den vier Stunden und beurteilen Sie, ob der Teig über den Rand steigt.\n",
+     "loesung": "$V'(t)=-0{,}6t^2+1{,}8t=0$ (1 P)\n\n$t_1=0$ und $t_2=3$ (1 P)\n\n$V(0)=1{,}5$, $V(3)=4{,}2$ und $V(4)=3{,}1$, das größte Volumen ist also 4,2 Liter. (1 P)\n\nDer Teig steigt über den Rand, denn $4{,}2>4$. (1 P)\n\nAuch richtig: Hochpunkt mit dem Rechner bestimmen.\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__10"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie den Zeitpunkt, zu dem das Volumen am schnellsten zunimmt, und die Änderungsrate zu diesem Zeitpunkt.\n",
+     "loesung": "Gesucht ist das Maximum von $V'(t)=-0{,}6t^2+1{,}8t$, also eine Wendestelle von $V$. (1 P)\n\n$V^{\\prime\\prime}(t)=-1{,}2t+1{,}8=0$ ergibt $t=1{,}5$. (1 P)\n\n$V^{\\prime\\prime\\prime}(t)=-1{,}2<0$, also ist die Änderungsrate dort am größten. (1 P)\n\n$V'(1{,}5)=1{,}35$: Nach 1,5 Stunden wächst der Teig am schnellsten, und zwar mit 1,35 Litern pro Stunde. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Laut Rezept soll der Teig geknetet werden, sobald sich sein Volumen verdoppelt hat. Berechnen Sie diesen Zeitpunkt auf Minuten genau.\n",
+     "loesung": "Ansatz: $V(t)=2\\cdot1{,}5=3$ (1 P)\n\nDer Rechner liefert im Bereich $0\\le t\\le4$ nur $t\\approx1{,}611$. (1 P)\n\n$0{,}611\\cdot60\\approx37$: Der Teig muss nach etwa 1 Stunde und 37 Minuten geknetet werden. (1 P)\n"
     }
    ]
   },
@@ -3541,6 +4137,82 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Im nächsten Jahr sollen nur noch 60 % der Teilnehmenden einen Abendkurs besuchen. Untersuchen Sie, wie sich das auf den Anteil derjenigen auswirkt, die bis zum Ende dabeibleiben. Gehen Sie davon aus, dass dieser Anteil innerhalb der Abendkurse und innerhalb der Vormittagskurse jeweils gleich bleibt.\n",
      "loesung": "Anteil in den Abendkursen: $\\frac{0{,}594}{0{,}72}=0{,}825$ (1 P)\n\nAnteil in den Vormittagskursen: $\\frac{0{,}776-0{,}594}{0{,}28}=0{,}65$ (1 P)\n\n$0{,}6\\cdot0{,}825+0{,}4\\cdot0{,}65=0{,}755$ (1 P)\n\nDer Anteil sinkt von 77,6 % auf 75,5 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-db2-rodelhang",
+   "kurz": "Rodelhang",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Ein Rodelhang wird im Querschnitt beschrieben durch\n\n$$h(x)=0{,}000192x^3-0{,}0144x^2+12,\\qquad 0\\le x\\le50.$$\n\nDabei ist $x$ die waagerechte Entfernung vom Startpunkt und $h(x)$ die Höhe, beides in Metern. Das Gefälle in Prozent ist der Betrag der Steigung: Bei der Steigung $-0{,}1$ beträgt das Gefälle 10 %.\n\n![Querschnitt des Rodelhangs](db2-rodelhang.png){width=72%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__14"
+     ],
+     "punkte": 4,
+     "text": "Für Kinder ist der Hang nur freigegeben, wenn das Gefälle nirgends größer als 40 % ist. Prüfen Sie, ob das der Fall ist.\n",
+     "loesung": "Gesucht ist die kleinste Steigung: $h'(x)=0{,}000576x^2-0{,}0288x$ (1 P)\n\n$h^{\\prime\\prime}(x)=0{,}001152x-0{,}0288=0$ ergibt $x=25$. (1 P)\n\n$h'(25)=-0{,}36$, an den Rändern ist $h'(0)=0$ und $h'(50)=0$. (1 P)\n\nDas größte Gefälle beträgt 36 %. Der Hang ist für Kinder freigegeben. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__11"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, in welchem Abschnitt der Hang rechtsgekrümmt und in welchem er linksgekrümmt ist. Beschreiben Sie, was das für das Gefälle während der Abfahrt bedeutet.\n",
+     "loesung": "$h^{\\prime\\prime}(x)=0{,}001152x-0{,}0288$ hat die Nullstelle $x=25$. Davor ist $h^{\\prime\\prime}(x)<0$, danach ist $h^{\\prime\\prime}(x)>0$. (1 P)\n\nDer Hang ist für $0\\le x\\le25$ rechtsgekrümmt und für $25\\le x\\le50$ linksgekrümmt. (1 P)\n\nIn der ersten Hälfte wird der Hang immer steiler, in der zweiten immer flacher. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Jemand rechnet:\n$$\\begin{align*}\n&h'(x)=-0{,}27\\quad\\text{ergibt}\\quad x_1=12{,}5\\ \\text{und}\\ x_2=37{,}5\\\\\n&37{,}5-12{,}5=25\n\\end{align*}$$\nFormulieren Sie eine Frage zum Rodelhang, die mit dieser Rechnung beantwortet wird, und erläutern Sie die beiden Rechenschritte.\n",
+     "loesung": "Zum Beispiel: Wie lang ist, waagerecht gemessen, der Abschnitt mit einem Gefälle von mindestens 27 %? (1 P)\n\nZuerst werden die Stellen berechnet, an denen das Gefälle genau 27 % beträgt. (1 P)\n\nDazwischen ist der Hang steiler. Die Differenz ist die waagerechte Länge dieses Abschnitts, also 25 m. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__04"
+     ],
+     "punkte": 4,
+     "text": "Bei einem Umbau soll der Hang nur bis $x=40$ so bleiben. Ab dort soll er ohne Knick geradlinig weitergehen, bis die Höhe 0 m erreicht ist. Berechnen Sie, an welcher Stelle der umgebaute Hang endet.\n",
+     "loesung": "Die Gerade ist die Tangente an der Stelle $x=40$: $h(40)=1{,}248$ (1 P)\n\n$h'(40)=-0{,}2304$ (1 P)\n\nEinsetzen in $y=mx+b$: $b=1{,}248+0{,}2304\\cdot40=10{,}464$, also $t(x)=-0{,}2304x+10{,}464$ (1 P)\n\n$t(x)=0$ ergibt $x\\approx45{,}4$. Der Hang endet etwa 45,4 m vom Startpunkt entfernt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-db3-gehweg",
+   "kurz": "Neuer Gehweg",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "In einem Park kommt ein gerader Gehweg mit der Steigung $1$ von links unten und endet im Punkt $A(0\\mid0)$. Ein zweiter Gehweg beginnt im Punkt $B(4\\mid3)$ und verläuft waagerecht nach rechts. Ein neues Wegstück soll $A$ und $B$ so verbinden, dass kein Knick entsteht.\n\n![Lage der beiden Wege](db3-gehweg.png){width=58%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__15"
+     ],
+     "punkte": 5,
+     "text": "Das neue Wegstück soll durch eine ganzrationale Funktion $f$ dritten Grades beschrieben werden. Bestimmen Sie eine Gleichung von $f$.\n",
+     "loesung": "$f(x)=ax^3+bx^2+cx+d$ und $f'(x)=3ax^2+2bx+c$ (1 P)\n\n$f(0)=0$ und $f'(0)=1$ ergeben $d=0$ und $c=1$. (1 P)\n\n$f(4)=3$ ergibt $64a+16b+4=3$, $f'(4)=0$ ergibt $48a+8b+1=0$. (1 P)\n\nDas Gleichungssystem liefert $a=-\\frac{1}{32}$ und $b=\\frac{1}{16}$. (1 P)\n\n$f(x)=-\\frac{1}{32}x^3+\\frac{1}{16}x^2+x$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__15"
+     ],
+     "punkte": 3,
+     "text": "Eine Planerin möchte das neue Wegstück durch eine quadratische Funktion beschreiben. Zeigen Sie, dass keine quadratische Funktion die beiden Gehwege ohne Knick verbindet.\n",
+     "loesung": "Ohne Knick in $A$ gilt $q(x)=ax^2+x$, denn $q(0)=0$ und $q'(0)=1$. (1 P)\n\nOhne Knick in $B$ muss $q'(4)=8a+1=0$ sein, also $a=-\\frac{1}{8}$. (1 P)\n\nDann ist $q(4)=-2+4=2\\neq3$. Das Wegstück würde nicht in $B$ enden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Ein anderer Vorschlag wird durch $w$ mit $w(x)=-\\frac{1}{16}x^3+\\frac{3}{16}x^2+x$ beschrieben. Prüfen Sie, ob dieser Weg die beiden Gehwege ohne Knick verbindet.\n",
+     "loesung": "$w(0)=0$ und $w(4)=-4+3+4=3$: Der Weg verbindet $A$ und $B$. (1 P)\n\n$w'(x)=-\\frac{3}{16}x^2+\\frac{3}{8}x+1$, also $w'(0)=1$: kein Knick in $A$ (1 P)\n\n$w'(4)=-3+1{,}5+1=-0{,}5\\neq0$: In $B$ entsteht ein Knick. Der Vorschlag ist nicht geeignet. (1 P)\n"
     }
    ]
   },
@@ -4185,6 +4857,32 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Die Besprechung findet nur statt, wenn die Projektleitung und mindestens eine der beiden anderen Personen da sind. Berechnen Sie die Wahrscheinlichkeit dafür.\n",
      "loesung": "Einkauf und Vertrieb fehlen beide: $0{,}08\\cdot0{,}025=0{,}002$ (1 P)\n\nMindestens eine der beiden Personen ist da: $1-0{,}002=0{,}998$ (1 P)\n\n$0{,}94\\cdot0{,}998=0{,}93812$, also etwa 93,8 % (1 P)\n\nAuch richtig: Summe der drei passenden Pfade, $0{,}94\\cdot(0{,}92\\cdot0{,}975+0{,}92\\cdot0{,}025+0{,}08\\cdot0{,}975)=0{,}93812$ (Ansatz zwei Punkte, Ergebnis ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-db5-sattelpunkt-gesucht",
+   "kurz": "Sattelpunkt gesucht",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=0{,}05x^5-0{,}25x^4+2x$ und für jede Zahl $k>0$ die Funktion $h_k$ mit $h_k(x)=0{,}4x^3-kx^2+2{,}7x$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__12"
+     ],
+     "punkte": 5,
+     "text": "Untersuchen Sie den Graphen von $f$ auf Wendepunkte.\n",
+     "loesung": "$f'(x)=0{,}25x^4-x^3+2$ und $f^{\\prime\\prime}(x)=x^3-3x^2=x^2(x-3)$ (1 P)\n\n$f^{\\prime\\prime}(x)=0$ ergibt $x_1=0$ und $x_2=3$. (1 P)\n\nBei $x=0$ gibt es keinen Vorzeichenwechsel, denn $f^{\\prime\\prime}(-1)=-4$ und $f^{\\prime\\prime}(1)=-2$. Dort liegt kein Wendepunkt. (1 P)\n\nBei $x=3$ wechselt das Vorzeichen, denn $f^{\\prime\\prime}(2)=-4$ und $f^{\\prime\\prime}(4)=16$. (1 P)\n\n$f(3)=-2{,}1$, der einzige Wendepunkt ist $W(3\\mid-2{,}1)$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__differentialrechnung-ganzrationaler-funktionen__09"
+     ],
+     "punkte": 5,
+     "text": "Bestimmen Sie $k$ so, dass der Graph von $h_k$ einen Sattelpunkt hat, und geben Sie dessen Koordinaten an.\n",
+     "loesung": "$h_k'(x)=1{,}2x^2-2kx+2{,}7$ (1 P)\n\nFür einen Sattelpunkt braucht $h_k'$ eine Nullstelle ohne Vorzeichenwechsel, also genau eine Nullstelle. (1 P)\n\n$x_{1,2}=\\frac{k}{1{,}2}\\pm\\sqrt{\\frac{k^2}{1{,}44}-2{,}25}$: Der Term unter der Wurzel muss null sein, also $k^2=3{,}24$. (1 P)\n\nWegen $k>0$ ist $k=1{,}8$. (1 P)\n\n$x=\\frac{1{,}8}{1{,}2}=1{,}5$ und $h_{1{,}8}(1{,}5)=1{,}35$: Sattelpunkt $S(1{,}5\\mid1{,}35)$ (1 P)\n\nAuch richtig: $h_k^{\\prime\\prime}(x)=2{,}4x-2k=0$ ergibt $x=\\frac{k}{1{,}2}$. Einsetzen in $h_k'(x)=0$ führt auf $2{,}7-\\frac{k^2}{1{,}2}=0$, also ebenfalls auf $k^2=3{,}24$ (für beide Schritte zusammen zwei Punkte).\n"
     }
    ]
   },

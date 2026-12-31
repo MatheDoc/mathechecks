@@ -1,0 +1,40 @@
+id: waldkante-da5-funktion-und-ableitung
+kurz: Funktion und Ableitung
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Das Diagramm zeigt den Graphen einer ganzrationalen Funktion $f$ vierten Grades und zwei weitere Graphen $A$ und $B$. Einer davon gehört zur Ableitungsfunktion $f'$.
+
+  ![Graphen von $f$, $A$ und $B$](da5-funktion-und-ableitung.png){width=66%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 2
+    text: |
+      Entscheiden Sie, welcher der Graphen $A$ und $B$ zu $f'$ gehört. Begründen Sie.
+    loesung: |
+      Zwischen $x=-1$ und $x=1$ steigt der Graph von $f$, dort muss $f'$ positiv sein. (1 P)
+
+      Das gilt nur für $A$. Also gehört $A$ zu $f'$. (1 P)
+
+      Auch richtig: mit einem anderen Bereich begründen, in dem $f$ steigt oder fällt.
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 2
+    text: |
+      Gegeben sind außerdem die Funktionen $u$ und $v$ mit $u(x)=f(x)+2$ und $v(x)=-f(x)$. Geben Sie jeweils an, welcher der Graphen $A$ und $B$ zu $u'$ und welcher zu $v'$ gehört. Begründen Sie.
+    loesung: |
+      Der Graph von $u$ ist der nach oben verschobene Graph von $f$. Die Steigungen bleiben gleich, $A$ gehört zu $u'$. (1 P)
+
+      Der Graph von $v$ ist der an der $x$-Achse gespiegelte Graph von $f$. Alle Steigungen wechseln das Vorzeichen, $B$ gehört zu $v'$. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 3
+    text: |
+      Begründen Sie, dass jede ganzrationale Funktion vierten Grades mindestens eine Extremstelle hat.
+    loesung: |
+      Die Ableitung einer solchen Funktion hat den Grad $3$. (1 P)
+
+      Für $x\to-\infty$ und $x\to+\infty$ hat eine Funktion dritten Grades verschiedene Vorzeichen. (1 P)
+
+      Sie muss also an mindestens einer Nullstelle das Vorzeichen wechseln. Dort liegt eine Extremstelle der Funktion vierten Grades. (1 P)
+
+      Auch richtig: Die Funktionswerte gehen für $x\to-\infty$ und $x\to+\infty$ beide gegen $+\infty$ oder beide gegen $-\infty$. Dazwischen gibt es einen kleinsten bzw. größten Wert, und dort liegt eine Extremstelle.

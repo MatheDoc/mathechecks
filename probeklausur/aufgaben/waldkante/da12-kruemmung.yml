@@ -1,0 +1,26 @@
+id: waldkante-da12-kruemmung
+kurz: Krümmung
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $h$ mit $h(x)=-\frac{1}{6}x^3+2x^2+x$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Intervalle, in denen der Graph von $h$ linksgekrümmt bzw. rechtsgekrümmt ist.
+    loesung: |
+      $h'(x)=-\frac{1}{2}x^2+4x+1$ und $h^{\prime\prime}(x)=-x+4$ (1 P)
+
+      $h^{\prime\prime}(x)=0$ ergibt $x=4$. (1 P)
+
+      Für $x<4$ ist $h^{\prime\prime}(x)>0$, für $x>4$ ist $h^{\prime\prime}(x)<0$. Der Graph ist auf $(-\infty;4]$ linksgekrümmt und auf $[4;\infty)$ rechtsgekrümmt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
+    punkte: 2
+    text: |
+      Der Graph einer weiteren Funktion ist überall linksgekrümmt und hat an der Stelle $x=3$ die Steigung $0$. Begründen Sie, dass er dort einen Tiefpunkt hat.
+    loesung: |
+      Linksgekrümmt bedeutet: Die Steigung nimmt zu. (1 P)
+
+      Links von $3$ ist sie deshalb negativ, rechts davon positiv. Der Graph fällt also zuerst und steigt dann, bei $x=3$ liegt ein Tiefpunkt. (1 P)

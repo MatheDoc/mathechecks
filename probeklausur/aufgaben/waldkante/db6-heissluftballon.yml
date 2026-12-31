@@ -1,0 +1,44 @@
+id: waldkante-db6-heissluftballon
+kurz: Heißluftballon
+teil: B
+anspruch: 1
+firma: false
+einleitung: |
+  Ein Heißluftballon ist schon in der Luft, als eine Messung beginnt. Das Diagramm zeigt für die nächsten zwölf Minuten, wie schnell sich seine Höhe $h$ ändert, also den Graphen von $h'$. Dabei ist $t$ die Zeit in Minuten seit Beginn der Messung und $h'(t)$ die Änderungsrate der Höhe in Metern pro Minute.
+
+  ![Änderungsrate der Höhe](db6-heissluftballon.png){width=68%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Zeitpunkte, zu denen der Ballon vom Steigen ins Sinken oder vom Sinken ins Steigen übergeht. Begründen Sie mit dem Diagramm.
+    loesung: |
+      $h'$ hat die Nullstellen $t=2$ und $t=10$. (1 P)
+
+      Bei $t=2$ wechselt $h'$ von $+$ nach $-$: Der Ballon geht vom Steigen ins Sinken über. (1 P)
+
+      Bei $t=10$ wechselt $h'$ von $-$ nach $+$: Er geht vom Sinken ins Steigen über. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
+    punkte: 2
+    text: |
+      Geben Sie an, wann der Ballon am schnellsten sinkt und wie schnell er dann sinkt. Beschreiben Sie, welche Besonderheit der Graph von $h$ zu diesem Zeitpunkt hat.
+    loesung: |
+      Nach 6 Minuten, mit 80 Metern pro Minute (1 P)
+
+      $h'$ hat dort ein Minimum, der Graph von $h$ hat also einen Wendepunkt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 2
+    text: |
+      Jemand behauptet: „Nach sechs Minuten beginnt der Ballon zu steigen, denn ab dort geht der Graph nach oben.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Der Graph zeigt die Änderungsrate und nicht die Höhe. (1 P)
+
+      Zwischen $t=6$ und $t=10$ ist $h'(t)<0$. Der Ballon sinkt also weiter, nur immer langsamer. Die Aussage ist falsch, er steigt erst nach zehn Minuten. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05, analysis__differentialrechnung-ganzrationaler-funktionen__06]
+    punkte: 2
+    text: |
+      Prüfen Sie, ob sich aus dem Diagramm ablesen lässt, in welcher Höhe der Ballon nach zwei Minuten ist.
+    loesung: |
+      Nein. Das Diagramm zeigt nur, wie sich die Höhe ändert. (1 P)
+
+      Die Höhe zu Beginn der Messung ist nicht bekannt. Zu demselben Graphen von $h'$ passen Graphen von $h$, die nach oben oder unten verschoben sind. (1 P)

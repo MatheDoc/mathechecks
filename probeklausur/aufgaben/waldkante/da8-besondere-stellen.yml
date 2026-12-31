@@ -1,0 +1,34 @@
+id: waldkante-da8-besondere-stellen
+kurz: Besondere Stellen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Gegeben sind die Funktionen $f$ und $g$ mit $f(x)=3x^4-8x^3+2$ und $g(x)=\frac{1}{4}x^4-4x^3+24x^2-x+1$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
+    punkte: 5
+    text: |
+      Untersuchen Sie den Graphen von $f$ auf Extrempunkte und Sattelpunkte.
+    loesung: |
+      $f'(x)=12x^3-24x^2=12x^2(x-2)$ (1 P)
+
+      $f'(x)=0$ ergibt $x_1=0$ und $x_2=2$. (1 P)
+
+      Bei $x=0$ wechselt $f'$ das Vorzeichen nicht, denn $f'(-1)=-36$ und $f'(1)=-12$: Sattelpunkt $S(0\mid2)$ (1 P)
+
+      Bei $x=2$ wechselt $f'$ von $-$ nach $+$, denn $f'(1)=-12$ und $f'(3)=108$. (1 P)
+
+      $f(2)=48-64+2=-14$: Tiefpunkt $T(2\mid-14)$ (1 P)
+
+      Auch richtig: bei $x=2$ mit $f^{\prime\prime}(2)=48>0$ begründen.
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
+    punkte: 3
+    text: |
+      Zeigen Sie, dass der Graph von $g$ keinen Wendepunkt hat, obwohl $g^{\prime\prime}$ eine Nullstelle hat.
+    loesung: |
+      $g'(x)=x^3-12x^2+48x-1$ und $g^{\prime\prime}(x)=3x^2-24x+48$ (1 P)
+
+      $g^{\prime\prime}(x)=3(x-4)^2$, die einzige Nullstelle ist $x=4$. (1 P)
+
+      Links und rechts davon ist $g^{\prime\prime}(x)>0$. Es gibt keinen Vorzeichenwechsel, der Graph ist überall linksgekrümmt und hat keinen Wendepunkt. (1 P)
