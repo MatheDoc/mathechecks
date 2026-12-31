@@ -106,6 +106,16 @@ Für die Finanzmathematik fehlt damit eine Stilvorlage. Sie kommt nach den ander
 - **Neue Namen und Branchen.** Vergeben sind u. a. Velotec, VeloNord, Radwerk, Elbrad (Fahrräder), Klangwerk (Audio), Bohnenwerk (Kaffee), Solaris, Frischwerk, Sprudelhof, Pixelforge, FitTrack, SmartHome, CleanBot, Laufwerk, Möbelwerk. Vor der Wahl die Plattform durchsuchen und prüfen, dass keine bekannte echte Firma so heißt.
 - **Fassung 1** (entschieden 2026-12-30): Waldkante GmbH, Zelte, Schlafsäcke und weitere Ausrüstung, bewusst ohne Rucksäcke, weil die in Musterprüfungen vorkommen (Stoffe und Gestänge → Bauteile → Modelle).
 
+## Bundesländer, Schulformen und Niveau (Einordnung 2026-12-31)
+
+Überblick, Zahlen und Reihenfolge der Erweiterung: `../lernformate.md`, „Bundesländer und Schulformen“. Für die Probeklausur heißt das:
+
+- **Die Klausur folgt den gewählten Checks**, nicht dem Bundesland. Sie ist eine Probeklausur zu diesen Checks im Stil des Abiturs, kein Probeabitur eines bestimmten Landes.
+- **Profile** (später) stellen nur Stoffauswahl, Umfang und Hilfsmittel voreingestellt bereit. Eigene Aufgaben je Land gibt es nicht.
+- **Grundkurs oder Leistungskurs** ist für die Schwierigkeit wichtiger als das Bundesland. Ein Schalter dafür ist eine mögliche spätere Erweiterung (Vorschlag).
+- **Kontext:** Wer die ökonomischen Checks nicht wählt, begegnet der Firma höchstens in der Stochastik.
+- **Fehlende Musterprüfungen** sind kein Hindernis: Für Ton und Niveau reicht der Bestand samt den gemeinsamen Aufgaben der Länder (IQB).
+
 ## Regeln für Aufgaben
 
 **Eigenständigkeit** (entschieden 2026-12-30): Die Aufgaben sind öffentlich und dürfen nicht wirken, als stammten sie aus einer Prüfung. Firma, Produkt, Szenario, Zahlen und Terme der Musterprüfungen werden nie übernommen, auch nicht abgewandelt. Standardfragen und allgemeine Anlässe (Werbekampagne) sind frei. Details und Prüfskript: `probeklausur/README.md`.

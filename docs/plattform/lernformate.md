@@ -129,6 +129,34 @@ Das Wort „Format“ kommt in der Oberfläche nicht vor. Sie fragt „Was möch
 
 Soziale Formate (z. B. ein Duell zu zweit) sind didaktisch wertvoll, aber nicht Teil dieses Konzepts; sie brauchen eine eigene Diskussion.
 
+## Bundesländer und Schulformen (Einordnung 2026-12-31)
+
+Die Abiturvorgaben unterscheiden sich nach Bundesland, Schulform und Niveau. Aufgelöst wird das nicht in den Inhalten, sondern über die Stoffauswahl:
+
+- **Maßgeblich sind immer die Checks**, nie direkt das Bundesland. Das gilt für alle Formate, auch für die Probeklausur.
+- **Profile später:** Ein Profil („Niedersachsen, Gymnasium, Grundkurs“) ist eine fertige Stoffauswahl mit Voreinstellungen für die Probeklausur; technisch reicht der vorhandene Stoff-Link. Fehlen einem Profil Inhalte, steht das sichtbar dabei.
+- **Zeitpunkt:** Heute passt der Bestand nur zum beruflichen Gymnasium Wirtschaft und Verwaltung NRW. Weitere Profile lohnen sich erst nach der Erweiterung unten. Grundlage dafür sind die Lehrpläne, nicht allein die Musterprüfungen. Zur Fachhochschulreife liegen keine Prüfungen vor, sie bleibt vorerst ausgeklammert.
+
+Anteil der Prüfungspunkte, deren Teilaufgaben nur Themen mit vorhandenem Lernbereich betreffen (aus `_themen.json`, Stand 2026-12-31; die Spalten bauen aufeinander auf):
+
+| Prüfung | heute | + e-Funktionen, Integralrechnung | + Funktionenscharen | + analytische Geometrie |
+|---|---|---|---|---|
+| NRW berufliches Gymnasium WuV, Grundkurs | 93 % | 99 % | 99 % | 99 % |
+| NRW berufliches Gymnasium WuV, Leistungskurs | 71 % | 78 % | 82 % | 82 % |
+| NRW Gymnasium, Grundkurs / Leistungskurs | 32 / 26 % | 70 / 55 % | 73 / 73 % | 92 / 92 % |
+| Niedersachsen Gymnasium, Grundkurs / Leistungskurs | 49 / 27 % | 73 / 47 % | 73 / 59 % | 100 / 87 % |
+| Schnitt aller Prüfungsarten außer WuV | 34 % | 56 % | 65 % | 88 % |
+
+Das sind Obergrenzen: Ein Lernbereich deckt nicht jede Teilaufgabe seines Themas ab, und aus manchen Ländern liegen nur ein bis drei Jahrgänge vor. Trigonometrische Funktionen bringen nur am beruflichen Gymnasium in Schleswig-Holstein viel (rund 10 Prozentpunkte).
+
+**Reihenfolge:**
+
+1. Beim Bestand bleiben und die Aufgaben der Probeklausur vervollständigen, zuerst Differentialrechnung ganzrationaler Funktionen und Zufallsgrößen.
+2. Bei einer Erweiterung zuerst e-Funktionen und Integralrechnung; das hilft auch dem Leistungskurs WuV.
+3. Danach Funktionenscharen und analytische Geometrie, erst dann Länderprofile.
+
+**Offen:** Ob MatheChecks langfristig alle Schulformen bedient oder das Angebot für Wirtschaft und Verwaltung bleibt, das andere mitnutzen. Vorschlag: vorerst das Zweite; die Schritte 1 und 2 passen zu beidem.
+
 ## Module statt Formate zu einem Check (entschieden 2026-12-13)
 
 Gelockert 2026-12-25: Formate zu einem Check sind wieder möglich (siehe „Formate“). Der Abschnitt hält fest, warum die damaligen Prototypen entfernt wurden.
