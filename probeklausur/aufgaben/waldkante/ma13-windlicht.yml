@@ -1,0 +1,34 @@
+id: waldkante-ma13-windlicht
+kurz: Windlicht
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Ein Restlager der Waldkante GmbH soll vollständig zu den Windlichtern $E_1$, $E_2$ und $E_3$ verarbeitet werden. Dafür gibt es mehrere Möglichkeiten, die von einem Parameter $t$ abhängen. Das Diagramm zeigt die Mengen der drei Modelle in Mengeneinheiten (ME), die sich rechnerisch für die Werte von $t$ ergeben.
+
+  ![Mengen der drei Windlichter in Abhängigkeit von t](ma13-windlicht.png){width=68 %}
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie mit dem Diagramm, welche Werte $t$ im Sachzusammenhang annehmen kann.
+    loesung: |
+      Keine Menge darf negativ sein. (1 P)
+
+      Die Menge von $E_1$ ist ab $t=2$ nicht mehr negativ, die von $E_2$ nur bis $t=8$. Also gilt $2\le t\le8$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 1
+    text: |
+      Ein Händler möchte von $E_1$ und $E_2$ gleich viele ME. Geben Sie die Mengen aller drei Modelle an.
+    loesung: |
+      Die Geraden zu $E_1$ und $E_2$ schneiden sich bei $t=5$: Es sind 6 ME von $E_1$, 6 ME von $E_2$ und 11 ME von $E_3$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 2
+    text: |
+      Untersuchen Sie, für welchen Wert von $t$ insgesamt am meisten hergestellt wird.
+    loesung: |
+      Steigt $t$ um 1, kommen bei $E_1$ 2 ME dazu, bei $E_2$ fallen 2 ME weg und bei $E_3$ kommt 1 ME dazu. Die Gesamtmenge wächst also mit $t$. (1 P)
+
+      Zulässig ist $2\le t\le8$. Am meisten wird daher bei $t=8$ hergestellt, nämlich $12+0+14=26$ ME. (1 P)
+
+      Auch richtig: Gesamtmenge $(2t-4)+(16-2t)+(6+t)=18+t$, oder die Ränder vergleichen: 20 ME bei $t=2$ und 26 ME bei $t=8$. Alle Mengen verlaufen linear, also liegt der größte Wert am Rand.

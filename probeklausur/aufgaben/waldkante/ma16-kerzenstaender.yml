@@ -1,0 +1,31 @@
+id: waldkante-ma16-kerzenstaender
+kurz: Kerzenständer
+teil: A
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-ma4-lager-raeumen, waldkante-ma14-holzspiel]
+einleitung: |
+  Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Größen eines Kerzenständers, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt
+
+  $$\vec m(t)=\begin{pmatrix} 60-4t \\ 10+2t \\ t \end{pmatrix}.$$
+
+  Die Einträge geben die Mengen in Mengeneinheiten (ME) an.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie, welche Werte $t$ im Sachzusammenhang annehmen kann.
+    loesung: |
+      Keine Menge darf negativ sein: $60-4t\ge0$, $10+2t\ge0$ und $t\ge0$ (1 P)
+
+      Das ergibt $t\le15$, $t\ge-5$ und $t\ge0$, insgesamt also $0\le t\le15$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 3
+    text: |
+      Verschickt werden nur volle Kartons, und jeder Karton enthält nur eine Größe: entweder 10 ME von $E_1$ oder 20 ME von $E_2$ oder 5 ME von $E_3$. Ermitteln Sie alle Möglichkeiten für die Mengen der drei Größen, bei denen nichts übrig bleibt.
+    loesung: |
+      Wegen $E_3$ muss $t$ ein Vielfaches von 5 sein. Zulässig ist $0\le t\le15$, also kommen nur $t=0$, $t=5$, $t=10$ und $t=15$ infrage. (1 P)
+
+      Die Menge von $E_2$ ist dann 10, 20, 30 oder 40 ME. Sie ist nur für $t=5$ und $t=15$ ein Vielfaches von 20. (1 P)
+
+      Die Menge von $E_1$ ist dann 40 oder 0 ME, also ein Vielfaches von 10. Möglich sind 40, 20 und 5 ME oder 0, 40 und 15 ME von $E_1$, $E_2$ und $E_3$. (1 P)

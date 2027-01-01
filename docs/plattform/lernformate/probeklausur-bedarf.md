@@ -20,14 +20,14 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Differentialrechnung ganzrationaler Funktionen | 15 | 0 | 0 |
 | Lineare Gleichungssysteme | 5 | 5 | 2 |
 | Matrizenrechnung | 6 | 6 | 1 |
-| Mehrstufige Produktionsprozesse | 6 | 7 | 1 |
+| Mehrstufige Produktionsprozesse | 6 | 0 | 0 |
 | Produktlebenszyklus | 5 | 0 | 0 |
 | Lineare Funktionen | 10 | 0 | 0 |
 | Quadratische Funktionen | 12 | 0 | 0 |
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 27 | 26 |
+| **gesamt** | 136 | 20 | 25 |
 
 ## Binomialverteilung
 
@@ -189,12 +189,12 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Diagramm ↔ Matrizen | A | 3 | 1 | – |  |
-| 2 | Dritte Matrix berechnen | A und B | 3 | 3 | – | – |
-| 3 | Input, Output, Lager | A und B | 2 | 5 | 1 | – |
-| 4 | MPP-Kennzahlen | A und B | 1 | 3 | 2 | – |
-| 5 | Lagerräumung optimieren | A und B | 1 | 3 | 2 | – |
-| 6 | Lagerräumung Parameter | A und B | 1 | 2 | 2 | 1 |
+| 1 | Diagramm ↔ Matrizen | A | 4 | 3 | – |  |
+| 2 | Dritte Matrix berechnen | A und B | 4 | 5 | – | – |
+| 3 | Input, Output, Lager | A und B | 5 | 7 | – | – |
+| 4 | MPP-Kennzahlen | A und B | 3 | 4 | – | – |
+| 5 | Lagerräumung optimieren | A und B | 4 | 5 | – | – |
+| 6 | Lagerräumung Parameter | A und B | 4 | 4 | – | – |
 
 ## Produktlebenszyklus
 

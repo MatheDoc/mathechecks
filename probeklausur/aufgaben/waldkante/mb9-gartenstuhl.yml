@@ -1,0 +1,68 @@
+id: waldkante-mb9-gartenstuhl
+kurz: Gartenstuhl
+teil: B
+anspruch: 2
+fest: true
+firma: kurz
+aehnlich: [waldkante-mb1-diagramm-und-rezept, waldkante-mb2-auftrag-gewinn]
+einleitung: |
+  Die Waldkante GmbH stellt einen Gartenstuhl in den Ausführungen $E_1$, $E_2$ und $E_3$ her. Aus den Rohstoffen $R_1$, $R_2$ und $R_3$ entstehen zuerst die Zwischenprodukte $Z_1$ und $Z_2$, daraus dann die Gartenstühle. Das Verflechtungsdiagramm zeigt, wie viele Mengeneinheiten (ME) jeweils für 1 ME des nächsten Produkts benötigt werden. Geldbeträge sind in Geldeinheiten (GE) angegeben.
+
+  ![Verflechtungsdiagramm der Gartenstühle](mb9-gartenstuhl.png){width=74 %}
+
+  Im Lager liegen 900 ME von $R_1$, 700 ME von $R_2$ und 1 000 ME von $R_3$.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__01, lineare-algebra__mehrstufige-produktionsprozesse__02]
+    punkte: 3
+    text: |
+      Stellen Sie die Matrizen zu den beiden Produktionsstufen auf und berechnen Sie daraus die Rohstoff-Endprodukt-Matrix $RE$.
+
+      [Zur Kontrolle: $RE=\begin{pmatrix} 10 & 12 & 16 \\ 5 & 13 & 9 \\ 9 & 22 & 16 \end{pmatrix}$]
+    loesung: |
+      $RZ=\begin{pmatrix} 4 & 2 \\ 1 & 3 \\ 2 & 5 \end{pmatrix}$ (1 P)
+
+      $ZE=\begin{pmatrix} 2 & 1 & 3 \\ 1 & 4 & 2 \end{pmatrix}$ (1 P)
+
+      $RE=RZ\cdot ZE=\begin{pmatrix} 10 & 12 & 16 \\ 5 & 13 & 9 \\ 9 & 22 & 16 \end{pmatrix}$ (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 3
+    text: |
+      Ein Hotel bestellt 30 ME von $E_1$, 20 ME von $E_2$ und 25 ME von $E_3$. Fehlende Rohstoffe gibt es nur in Paketen zu je 50 ME. Ermitteln Sie, wie viele Pakete von welchem Rohstoff bestellt werden müssen.
+    loesung: |
+      Bedarf: $RE\cdot\begin{pmatrix} 30 \\ 20 \\ 25 \end{pmatrix}=\begin{pmatrix} 940 \\ 635 \\ 1\,110 \end{pmatrix}$ (1 P)
+
+      Es fehlen 40 ME von $R_1$ und 110 ME von $R_3$, von $R_2$ ist genug da. (1 P)
+
+      Bestellt werden müssen 1 Paket von $R_1$ und 3 Pakete von $R_3$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 4
+    text: |
+      Ein Café möchte nur $E_1$ und $E_3$, und zwar im Verhältnis $2:1$. Ermitteln Sie, wie viele ME davon höchstens hergestellt werden können, wenn keine Rohstoffe nachbestellt werden.
+    loesung: |
+      Mit $2x$ ME von $E_1$ und $x$ ME von $E_3$ ist der Bedarf $RE\cdot\begin{pmatrix} 2x \\ 0 \\ x \end{pmatrix}=\begin{pmatrix} 36x \\ 19x \\ 34x \end{pmatrix}$. (1 P)
+
+      $36x\le900$, $19x\le700$ und $34x\le1\,000$ (1 P)
+
+      Daraus folgt $x\le25$, $x\le36{,}8\ldots$ und $x\le29{,}4\ldots$, also $x=25$. (1 P)
+
+      Höchstens 50 ME von $E_1$ und 25 ME von $E_3$ können hergestellt werden. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__04]
+    punkte: 6
+    text: |
+      Die Tabelle enthält Kosten in GE/ME, jeweils in der angegebenen Reihenfolge.
+
+      $$\begin{array}{c|ccc} \text{Rohstoffkosten für }R_1,R_2,R_3 & 3 & 1 & 2 \\ \text{Fertigungskosten für }Z_1,Z_2 & 4 & 5 & \\ \text{Fertigungskosten für }E_1,E_2,E_3 & 10 & 12 & 15 \end{array}$$
+
+      Ein Händler kauft 30 ME von $E_1$ für 110 GE/ME, 20 ME von $E_2$ für 150 GE/ME und 25 ME von $E_3$. Dafür fallen Fixkosten von 990 GE an. Bestimmen Sie den Preis für $E_3$, bei dem der Gewinn genau 1 000 GE beträgt.
+    loesung: |
+      Rohstoffe: $\begin{pmatrix} 3 & 1 & 2 \end{pmatrix}\cdot RE=\begin{pmatrix} 53 & 93 & 89 \end{pmatrix}$ (1 P)
+
+      Zwischenprodukte: $\begin{pmatrix} 4 & 5 \end{pmatrix}\cdot ZE=\begin{pmatrix} 13 & 24 & 22 \end{pmatrix}$ (1 P)
+
+      Variable Stückkosten: $\begin{pmatrix} 53+13+10 & 93+24+12 & 89+22+15 \end{pmatrix}=\begin{pmatrix} 76 & 129 & 126 \end{pmatrix}$ (1 P)
+
+      Gesamtkosten: $76\cdot30+129\cdot20+126\cdot25+990=9\,000$ GE (1 P)
+
+      $110\cdot30+150\cdot20+25p-9\,000=1\,000$ (1 P)
+
+      $p=148$: Der Preis für $E_3$ muss 148 GE/ME betragen. (1 P)

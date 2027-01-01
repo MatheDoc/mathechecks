@@ -1,0 +1,47 @@
+id: waldkante-mb10-blumenkasten
+kurz: Blumenkasten
+teil: B
+anspruch: 3
+firma: kurz
+aehnlich: [waldkante-mb5-ausverkauf]
+einleitung: |
+  Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Modellen eines Blumenkastens, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt
+
+  $$\vec m(t)=\begin{pmatrix} 6+2t \\ 50-2t \\ 30-t \end{pmatrix}\qquad\text{mit } -3\le t\le25.$$
+
+  Die Einträge geben die Mengen in Mengeneinheiten (ME) an. Die Tabelle enthält Angaben in Geldeinheiten je ME (GE/ME).
+
+  $$\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\ \hline \text{variable Stückkosten} & 20 & 35 & 28 \\ \text{Stückdeckungsbeitrag} & 12 & 9 & 10 \end{array}$$
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 3
+    text: |
+      Ermitteln Sie die geringsten variablen Kosten und die zugehörigen Mengen der drei Modelle.
+    loesung: |
+      $K_v(t)=\begin{pmatrix} 20 & 35 & 28 \end{pmatrix}\cdot\vec m(t)=2\,710-58t$ (1 P)
+
+      Die Kosten sinken mit wachsendem $t$. Wegen $-3\le t\le25$ sind sie bei $t=25$ am geringsten. (1 P)
+
+      $K_v(25)=1\,260$ GE, dabei werden 56 ME von $E_1$, 0 ME von $E_2$ und 5 ME von $E_3$ hergestellt. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05, lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 4
+    text: |
+      Ein Gartencenter verlangt mindestens 30 ME von $E_1$ und mindestens 20 ME von $E_2$. Ermitteln Sie, bei welchen Mengen der drei Modelle es insgesamt möglichst viele Blumenkästen bekommt.
+    loesung: |
+      $6+2t\ge30$ ergibt $t\ge12$, und $50-2t\ge20$ ergibt $t\le15$. (1 P)
+
+      Gesamtmenge: $6+2t+50-2t+30-t=86-t$ (1 P)
+
+      Sie ist für das kleinste mögliche $t$ am größten, also für $t=12$. (1 P)
+
+      Das sind 30 ME von $E_1$, 26 ME von $E_2$ und 18 ME von $E_3$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 3
+    text: |
+      Jemand sagt: „Egal, für welche Mengen wir uns entscheiden: Der Deckungsbeitrag unterscheidet sich um höchstens 100 GE.“ Prüfen Sie diese Aussage für alle $t$ mit $-3\le t\le25$.
+    loesung: |
+      $DB(t)=\begin{pmatrix} 12 & 9 & 10 \end{pmatrix}\cdot\vec m(t)=822-4t$ (1 P)
+
+      Für $-3\le t\le25$ liegt der größte Wert bei $DB(-3)=834$ GE und der kleinste bei $DB(25)=722$ GE. (1 P)
+
+      Der Unterschied beträgt bis zu 112 GE. Die Aussage ist falsch. (1 P)

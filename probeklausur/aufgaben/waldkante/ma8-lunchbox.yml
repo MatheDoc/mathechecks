@@ -1,0 +1,34 @@
+id: waldkante-ma8-lunchbox
+kurz: Lunchbox
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH stellt zwei Lunchboxen, $E_1$ und $E_2$, aus den Rohstoffen $R_1$ und $R_2$ über die Zwischenprodukte $Z_1$ und $Z_2$ her. Alle Mengen sind in Mengeneinheiten (ME) angegeben. Bekannt sind die Rohstoff-Zwischenprodukt-Matrix $RZ$, die Zwischenprodukt-Endprodukt-Matrix $ZE$ und die Rohstoff-Endprodukt-Matrix $RE$:
+
+  $$RZ=\begin{pmatrix} 2 & 3 \\ 1 & 4 \end{pmatrix},\qquad ZE=\begin{pmatrix} 1 & 2 \\ 3 & 1 \end{pmatrix},\qquad RE=\begin{pmatrix} 11 & 7 \\ 13 & 6 \end{pmatrix}$$
+
+  Durch ein neues Verfahren wird für 1 ME von $Z_2$ nur noch 2 ME statt 3 ME von $R_1$ benötigt. Alles andere bleibt gleich.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02]
+    punkte: 2
+    text: |
+      Geben Sie an, welche Einträge von $RE$ sich dadurch ändern, und begründen Sie Ihre Antwort.
+    loesung: |
+      Es ändern sich die beiden Einträge in der ersten Zeile, denn nur der Bedarf an $R_1$ ändert sich. (1 P)
+
+      Beide Einträge ändern sich, weil $Z_2$ in $E_1$ und in $E_2$ steckt. (1 P)
+
+      Auch richtig: die neue Matrix $\begin{pmatrix} 8 & 6 \\ 13 & 6 \end{pmatrix}$ berechnen und mit $RE$ vergleichen
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__02, lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 3
+    text: |
+      Berechnen Sie, wie viele ME von $R_1$ durch das neue Verfahren gespart werden, wenn 10 ME von $E_1$ und 20 ME von $E_2$ hergestellt werden.
+    loesung: |
+      Für 1 ME von $E_1$ werden 3 ME von $Z_2$ benötigt, für 1 ME von $E_2$ nur 1 ME. (1 P)
+
+      Insgesamt sind es $3\cdot10+1\cdot20=50$ ME von $Z_2$. (1 P)
+
+      Je ME von $Z_2$ wird 1 ME von $R_1$ gespart, zusammen also 50 ME. (1 P)
+
+      Auch richtig: Bedarf vorher $11\cdot10+7\cdot20=250$ ME, nachher $8\cdot10+6\cdot20=200$ ME

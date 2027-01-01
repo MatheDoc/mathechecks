@@ -165,6 +165,15 @@ def verflechtung(name, rz, ze):
 verflechtung("ma1-diagramm-lesen.png", [[2, 1], [0, 3], [1, 2]], [[1, 2], [2, 1]])
 verflechtung("mb1-diagramm-und-rezept.png", [[3, 5], [2, 4], [6, 1]], [[2, 1, 5], [3, 2, 2]])
 
+# Varianten zu mehrstufigen Produktionsprozessen (ma7 absichtlich mit zwei Fehlern)
+verflechtung("ma7-sitzbank.png", [[2, 1], [3, 0], [4, 0]], [[2, 1], [5, 4]])
+verflechtung("mb9-gartenstuhl.png", [[4, 2], [1, 3], [2, 5]], [[2, 1, 3], [1, 4, 2]])
+funktionsgraph(OUT / "ma13-windlicht.png",
+               [Kurve(lambda t: 2 * t - 4, "$E_1$", bis=10, bei_x=8.6), Kurve(lambda t: 16 - 2 * t, "$E_2$", bis=10, bei_x=1),
+                Kurve(lambda t: 6 + t, "$E_3$", bis=10, bei_x=2.2)],
+               xlim=(0, 11), ylim=(-6, 18), xhaupt=1, xneben=1, yhaupt=2, yneben=1, xachse="$t$", yachse="Menge in ME")
+
+
 # Bedingte Wahrscheinlichkeiten
 from diagramme import baum_zweistufig, baumdiagramm, quer  # noqa: E402
 baumdiagramm(OUT / "wa2-theaterabend.png",

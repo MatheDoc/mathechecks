@@ -1,0 +1,35 @@
+id: waldkante-ma14-holzspiel
+kurz: Holzspiel
+teil: A
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-ma4-lager-raeumen]
+einleitung: |
+  Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Modellen eines Holzspiels, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt
+
+  $$\vec m(t)=\begin{pmatrix} 24-2t \\ 16-t \\ t \end{pmatrix}.$$
+
+  Die Einträge geben die Mengen in Mengeneinheiten (ME) an. Die Verkaufspreise betragen 15 GE/ME für $E_1$, 10 GE/ME für $E_2$ und 35 GE/ME für $E_3$ (GE: Geldeinheiten).
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie, welche Werte $t$ im Sachzusammenhang annehmen kann.
+    loesung: |
+      Keine Menge darf negativ sein: $24-2t\ge0$, $16-t\ge0$ und $t\ge0$ (1 P)
+
+      Das ergibt $t\le12$, $t\le16$ und $t\ge0$, insgesamt also $0\le t\le12$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
+    punkte: 3
+    text: |
+      Jemand sagt: „$E_3$ hat den höchsten Preis. Der Erlös ist also am größten, wenn wir möglichst viel von $E_3$ herstellen.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $E(t)=15\cdot(24-2t)+10\cdot(16-t)+35t$ (1 P)
+
+      $=520-5t$ (1 P)
+
+      Der Erlös sinkt, wenn $t$ und damit die Menge von $E_3$ wächst. Die Aussage ist falsch. (1 P)
+
+      Auch richtig: Für 1 ME mehr von $E_3$ (35 GE) fallen 2 ME von $E_1$ und 1 ME von $E_2$ weg ($2\cdot15+10=40$ GE).
+
+      Auch richtig: $E(0)=520$ GE und $E(12)=460$ GE vergleichen. Mit der größten Menge von $E_3$ ist der Erlös kleiner.

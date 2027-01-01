@@ -1,0 +1,33 @@
+id: waldkante-ma9-werkzeugtasche
+kurz: Werkzeugtasche
+teil: A
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-ma3-lager-und-auftrag]
+einleitung: |
+  Die Waldkante GmbH stellt eine Werkzeugtasche in den Größen $E_1$ und $E_2$ her. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe $R_1$, $R_2$ und $R_3$ insgesamt für je 1 ME der Taschen benötigt werden. In der letzten Spalte steht der Lagerbestand in ME.
+
+  $$\begin{array}{c|cc|c} & E_1 & E_2 & \text{Lager} \\ \hline R_1 & 2 & 3 & 72 \\ R_2 & 4 & 1 & 95 \\ R_3 & 1 & 2 & 45 \end{array}$$
+
+  Ein Baumarkt bestellt 20 ME von $E_1$ und 10 ME von $E_2$.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 3
+    text: |
+      Zeigen Sie, dass der Lagerbestand für die Bestellung ausreicht.
+    loesung: |
+      $\begin{pmatrix} 2 & 3 \\ 4 & 1 \\ 1 & 2 \end{pmatrix}\cdot\begin{pmatrix} 20 \\ 10 \end{pmatrix}$ (1 P)
+
+      $=\begin{pmatrix} 70 \\ 90 \\ 40 \end{pmatrix}$ (1 P)
+
+      $70\le72$, $90\le95$ und $40\le45$: Der Lagerbestand reicht aus. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 2
+    text: |
+      Der Baumarkt ändert die Bestellung: Er nimmt von $E_1$ 5 ME weniger und dafür von $E_2$ 5 ME mehr. Untersuchen Sie, ob der Lagerbestand auch für die geänderte Bestellung ausreicht.
+    loesung: |
+      Bestellt werden jetzt je 15 ME. Dafür werden $2\cdot15+3\cdot15=75$ ME von $R_1$ benötigt. (1 P)
+
+      Im Lager sind nur 72 ME. Der Lagerbestand reicht nicht, es fehlen 3 ME von $R_1$. (1 P)
+
+      Auch richtig: der vollständige Bedarf $\begin{pmatrix} 75 \\ 75 \\ 45 \end{pmatrix}$ im Vergleich mit dem Lager

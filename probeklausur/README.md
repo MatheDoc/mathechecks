@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 441 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 454 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -58,6 +58,7 @@ Ablauf:
 | Mehrstufige Zufallsexperimente | geschrieben 2027-01-01 (`za7` bis `za16`, `zb8` bis `zb14`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Zufallsexperimente und Wahrscheinlichkeiten | geschrieben 2027-01-01 (`ea8` bis `ea16`, `eb7` bis `eb11`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Produktlebenszyklus | geschrieben 2027-01-01 (`la7` bis `la16`, `lb7` bis `lb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Mehrstufige Produktionsprozesse | geschrieben 2027-01-01 (`ma7` bis `ma16`, `mb8` bis `mb10`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -78,6 +79,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Lineare Funktionen: neue Zahlen in `ya10` b) und `ya17` a), neue Formulierung in `ya12` b)
 - Mehrstufige Zufallsexperimente: `za15` (neuer Kontext, Zahlen und Frage b), `za14` (neuer Kontext und Zahlen), neue Zahlen in `za7`, `za8` a), `za16`, `zb14`
 - Produktlebenszyklus: neue Zahlen in `lb8`, neue Graphen in `la10`, neue Aussage in `la7` b), Punkte in `lb7` c) und e), vorgegebene Stammfunktion in `la16` a)
+- Mehrstufige Produktionsprozesse: neue Zahlen in `ma10` a), `ma15` a), `ma16` b), `mb9` d); neue Fragen in `ma11`, `mb8` e), `mb10` a); neue Punkte in `mb8` bis `mb10`
 
 ## Dateien
 
@@ -160,6 +162,7 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
   - Anforderungsbereiche I/II/III, Analysis im Pool, nach dem höchsten Bereich je Teilaufgabe: grundlegend etwa 32/45/23, erhöht etwa 21/48/31.
   - Zeit: Der Pool nennt keine. Prüfungen der Länder liegen zwischen 1,9 und 3,0 Minuten je Punkt (NRW Wirtschaft und Verwaltung 1,9 bis 2,4, Sachsen-Anhalt 2,5, Bayern und Hamburg 3,0, teils mit Auswahlzeit und Darstellungsleistung). Die 2,25 Minuten der Probeklausur liegen dazwischen.
 - **Ganzrationale ökonomische Funktionen:** Die Arbeitsblätter decken viele Pointen ab (zwei Schnittpunkte von $E'$ und $K'$, steigende Miete, neue Gewinnzone). Gleiche Schnittstellen fallen beim Vergleich der Terme nicht auf, deshalb auch Nullstellen, Extremstellen und Schnittpunkte vergleichen. Gewinnfunktionen ohne die Fixkosten vergleichen: Nur die Konstante zu ändern, ergibt dieselbe Aufgabe. Verkauft ein Händler im Monopol, sagen, ob der genannte Preis der Ladenpreis ist und wer ihn erhält.
+- **Lernplattform ist kein Ausschluss** (Fachautor 2027-01-01): Aufgaben dürfen so oder ähnlich auch im Lernmaterial der Plattform stehen (Training, Beispiele, Arbeitsblätter, Warm-Ups, Behauptungen). Entscheidend ist nur, dass sie nicht aus den Original-Abiturprüfungen stammen. Das gilt vor den Hinweisen zu einzelnen Lernbereichen weiter unten: Ein Vergleich mit dem Lernmaterial dient dort nur der Abwechslung.
 - **Eigenständigkeit nicht zu streng** (Fachautor 2027-01-01): Terme, Nullstellen und Bilder von Parabeln wiederholen sich zwangsläufig, auch gegenüber Originalen. Ändern nur, wenn Auftrag und Zahlen zusammen übernommen sind (Zwilling eines Beispiels, Vielfaches derselben Sachaufgabe), nicht wegen eines gleichen, gespiegelten oder verschobenen Terms.
 - **Aussagen zum Beurteilen** nicht immer falsch machen, sonst lässt sich das Ergebnis erraten.
 - **Mindestwerte aufrunden:** $s\ge7{,}524$ heißt „mindestens etwa 7,53“, mit 7,52 ist die Bedingung nicht erfüllt.

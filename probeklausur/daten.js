@@ -1339,6 +1339,32 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ma7-sitzbank",
+   "kurz": "Sitzbank",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH stellt eine Sitzbank in den Größen $E_1$ und $E_2$ her. Aus den Rohstoffen $R_1$, $R_2$ und $R_3$ entstehen zuerst die Zwischenprodukte $Z_1$ und $Z_2$, daraus dann die Sitzbänke. Alle Mengen sind in Mengeneinheiten (ME) angegeben. Die Rohstoff-Zwischenprodukt-Matrix $RZ$ und die Zwischenprodukt-Endprodukt-Matrix $ZE$ sind richtig:\n\n$$RZ=\\begin{pmatrix} 2 & 1 \\\\ 3 & 0 \\\\ 0 & 4 \\end{pmatrix},\\qquad ZE=\\begin{pmatrix} 2 & 1 \\\\ 3 & 4 \\end{pmatrix}$$\n\nIm Verflechtungsdiagramm dazu sind zwei Fehler: Ein Pfeil führt zum falschen Produkt, und eine Zahl ist falsch.\n\n![Fehlerhaftes Verflechtungsdiagramm der Sitzbänke](ma7-sitzbank.png){width=74 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie die beiden Fehler im Diagramm an und berichtigen Sie sie.\n",
+     "loesung": "Der Pfeil von $R_3$ führt zum falschen Zwischenprodukt $Z_1$. (1 P)\n\nEr muss mit der Zahl 4 nach $Z_2$ führen. (1 P)\n\nAm Pfeil von $Z_2$ nach $E_1$ muss 3 statt 5 stehen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie an, was die 0 in $RZ$ bei $R_2$ und $Z_2$ und was die 4 in $ZE$ im Sachzusammenhang bedeutet.\n",
+     "loesung": "0: Für die Herstellung von $Z_2$ wird kein $R_2$ benötigt. (1 P)\n\n4: Für 1 ME von $E_2$ werden 4 ME von $Z_2$ benötigt. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-na1-gerade-berechnen",
    "kurz": "Regressionsgerade",
    "teil": "A",
@@ -3491,6 +3517,209 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ma10-vogelhaus",
+   "kurz": "Vogelhaus",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-mb3-verhaeltnis-und-raeumung"
+   ],
+   "einleitung": "Die Waldkante GmbH stellt zwei Vogelhäuser, $E_1$ und $E_2$, aus den Rohstoffen $R_1$ und $R_2$ her. Die Rohstoff-Endprodukt-Matrix gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe für je 1 ME der Vogelhäuser benötigt werden:\n\n$$RE=\\begin{pmatrix} 1 & 2 \\\\ 3 & 1 \\end{pmatrix}$$\n\nIn zwei Lagern liegen noch Reste. Der Vorrat eines Lagers soll jeweils vollständig zu Vogelhäusern verarbeitet werden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Im ersten Lager liegen 70 ME von $R_1$ und 60 ME von $R_2$. Bestimmen Sie, wie viele ME von $E_1$ und $E_2$ daraus hergestellt werden.\n",
+     "loesung": "Mit $x$ ME von $E_1$ und $y$ ME von $E_2$: $x+2y=70$ und $3x+y=60$ (1 P)\n\nAus $y=60-3x$ folgt $x+120-6x=70$, also $x=10$. (1 P)\n\n$y=60-30=30$: Es werden 10 ME von $E_1$ und 30 ME von $E_2$ hergestellt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 2,
+     "text": "Im zweiten Lager liegen 20 ME von $R_1$ und 70 ME von $R_2$. Untersuchen Sie, ob sich auch dieser Vorrat vollständig verarbeiten lässt.\n",
+     "loesung": "$x+2y=20$ und $3x+y=70$ ergibt $x=24$ und $y=-2$. (1 P)\n\nEine negative Menge kann nicht hergestellt werden. Der Vorrat lässt sich also nicht vollständig verarbeiten. (1 P)\n\nAuch richtig: Aus 20 ME von $R_1$ lassen sich höchstens 20 ME von $E_1$ herstellen. Dafür werden nur 60 ME von $R_2$ verbraucht, und jede ME von $E_2$ statt $E_1$ verbraucht noch weniger $R_2$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma11-teebox",
+   "kurz": "Teebox",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH stellt eine Teebox aus den Zwischenprodukten $Z_1$ und $Z_2$ her. Diese werden aus den Rohstoffen $R_1$ und $R_2$ gefertigt. Mengen sind in Mengeneinheiten (ME), Kosten in Geldeinheiten je ME (GE/ME) angegeben. Die Tabelle zeigt, wie viele ME der Rohstoffe für je 1 ME der Zwischenprodukte benötigt werden, und dazu die Kosten.\n\n$$\\begin{array}{c|cc|c} & Z_1 & Z_2 & \\text{Rohstoffkosten} \\\\ \\hline R_1 & 2 & 1 & 4 \\\\ R_2 & 3 & 4 & 2 \\\\ \\hline \\text{Fertigungskosten} & 5 & 3 & \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 3,
+     "text": "Ein Zulieferer bietet $Z_1$ für 17 GE/ME an. Für 1 ME der Teebox werden 3 ME von $Z_1$ benötigt. Zeigen Sie, dass sich der Kauf lohnt, und berechnen Sie, wie viel dadurch je ME der Teebox gespart wird.\n",
+     "loesung": "Rohstoffkosten bei eigener Herstellung: $2\\cdot4+3\\cdot2=14$ (1 P)\n\nMit den Fertigungskosten sind es $14+5=19$ GE/ME. Der Kauf ist also günstiger. (1 P)\n\nJe ME von $Z_1$ werden 2 GE gespart, je ME der Teebox also $3\\cdot2=6$ GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 2,
+     "text": "Für $Z_2$ verlangt der Zulieferer 16 GE/ME. Untersuchen Sie, ob sich auch hier der Kauf lohnt.\n",
+     "loesung": "Eigene Herstellung: $1\\cdot4+4\\cdot2+3=15$ GE/ME (1 P)\n\n$15<16$: Der Kauf lohnt sich nicht. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma12-schneidebrett",
+   "kurz": "Schneidebrett",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH stellt Schneidebretter in den Größen $E_1$ und $E_2$ her. Sie werden nur als Set verkauft. Für 1 Set werden 2 Mengeneinheiten (ME) von $E_1$ und 1 ME von $E_2$ benötigt. Der Preis eines Sets ist die Summe der Verkaufspreise der enthaltenen Bretter. Die Tabelle enthält Angaben in Geldeinheiten je ME (GE/ME). Dazu kommen Fixkosten von 540 GE im Monat.\n\n$$\\begin{array}{c|cc} & E_1 & E_2 \\\\ \\hline \\text{variable Stückkosten} & 12 & 20 \\\\ \\text{Verkaufspreis} & 17 & 28 \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, wie viele Sets im Monat verkauft werden müssen, damit die Fixkosten gedeckt sind.\n",
+     "loesung": "Stückdeckungsbeiträge: $17-12=5$ und $28-20=8$ (1 P)\n\nDeckungsbeitrag je Set: $2\\cdot5+1\\cdot8=18$ (1 P)\n\n$540:18=30$: Es müssen 30 Sets verkauft werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 2,
+     "text": "Der Preis von $E_2$ wird um 3 GE/ME gesenkt. Bestimmen Sie, wie viele Sets dann mindestens verkauft werden müssen, damit kein Verlust entsteht.\n",
+     "loesung": "Deckungsbeitrag je Set: $2\\cdot(17-12)+(25-20)=15$ (1 P)\n\n$540:15=36$: Es müssen mindestens 36 Sets verkauft werden. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma13-windlicht",
+   "kurz": "Windlicht",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Ein Restlager der Waldkante GmbH soll vollständig zu den Windlichtern $E_1$, $E_2$ und $E_3$ verarbeitet werden. Dafür gibt es mehrere Möglichkeiten, die von einem Parameter $t$ abhängen. Das Diagramm zeigt die Mengen der drei Modelle in Mengeneinheiten (ME), die sich rechnerisch für die Werte von $t$ ergeben.\n\n![Mengen der drei Windlichter in Abhängigkeit von t](ma13-windlicht.png){width=68 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie mit dem Diagramm, welche Werte $t$ im Sachzusammenhang annehmen kann.\n",
+     "loesung": "Keine Menge darf negativ sein. (1 P)\n\nDie Menge von $E_1$ ist ab $t=2$ nicht mehr negativ, die von $E_2$ nur bis $t=8$. Also gilt $2\\le t\\le8$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 1,
+     "text": "Ein Händler möchte von $E_1$ und $E_2$ gleich viele ME. Geben Sie die Mengen aller drei Modelle an.\n",
+     "loesung": "Die Geraden zu $E_1$ und $E_2$ schneiden sich bei $t=5$: Es sind 6 ME von $E_1$, 6 ME von $E_2$ und 11 ME von $E_3$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 2,
+     "text": "Untersuchen Sie, für welchen Wert von $t$ insgesamt am meisten hergestellt wird.\n",
+     "loesung": "Steigt $t$ um 1, kommen bei $E_1$ 2 ME dazu, bei $E_2$ fallen 2 ME weg und bei $E_3$ kommt 1 ME dazu. Die Gesamtmenge wächst also mit $t$. (1 P)\n\nZulässig ist $2\\le t\\le8$. Am meisten wird daher bei $t=8$ hergestellt, nämlich $12+0+14=26$ ME. (1 P)\n\nAuch richtig: Gesamtmenge $(2t-4)+(16-2t)+(6+t)=18+t$, oder die Ränder vergleichen: 20 ME bei $t=2$ und 26 ME bei $t=8$. Alle Mengen verlaufen linear, also liegt der größte Wert am Rand.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma14-holzspiel",
+   "kurz": "Holzspiel",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-ma4-lager-raeumen"
+   ],
+   "einleitung": "Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Modellen eines Holzspiels, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt\n\n$$\\vec m(t)=\\begin{pmatrix} 24-2t \\\\ 16-t \\\\ t \\end{pmatrix}.$$\n\nDie Einträge geben die Mengen in Mengeneinheiten (ME) an. Die Verkaufspreise betragen 15 GE/ME für $E_1$, 10 GE/ME für $E_2$ und 35 GE/ME für $E_3$ (GE: Geldeinheiten).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie, welche Werte $t$ im Sachzusammenhang annehmen kann.\n",
+     "loesung": "Keine Menge darf negativ sein: $24-2t\\ge0$, $16-t\\ge0$ und $t\\ge0$ (1 P)\n\nDas ergibt $t\\le12$, $t\\le16$ und $t\\ge0$, insgesamt also $0\\le t\\le12$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 3,
+     "text": "Jemand sagt: „$E_3$ hat den höchsten Preis. Der Erlös ist also am größten, wenn wir möglichst viel von $E_3$ herstellen.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "$E(t)=15\\cdot(24-2t)+10\\cdot(16-t)+35t$ (1 P)\n\n$=520-5t$ (1 P)\n\nDer Erlös sinkt, wenn $t$ und damit die Menge von $E_3$ wächst. Die Aussage ist falsch. (1 P)\n\nAuch richtig: Für 1 ME mehr von $E_3$ (35 GE) fallen 2 ME von $E_1$ und 1 ME von $E_2$ weg ($2\\cdot15+10=40$ GE).\n\nAuch richtig: $E(0)=520$ GE und $E(12)=460$ GE vergleichen. Mit der größten Menge von $E_3$ ist der Erlös kleiner.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma15-insektenhotel",
+   "kurz": "Insektenhotel",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-ma13-windlicht"
+   ],
+   "einleitung": "Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Insektenhotels, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt\n\n$$\\vec m(t)=\\begin{pmatrix} 10+2t \\\\ 40-4t \\\\ 3+t \\end{pmatrix}\\qquad\\text{mit } -3\\le t\\le10.$$\n\nDie Einträge geben die Mengen in Mengeneinheiten (ME) an. Zwei Gärtnereien sind interessiert. Nur eine von ihnen bekommt den Zuschlag, sie kauft dann alles, was hergestellt wird.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 3,
+     "text": "Die erste Gärtnerei möchte von $E_2$ dreimal so viele ME wie von $E_1$. Bestimmen Sie die Mengen der drei Modelle.\n",
+     "loesung": "$40-4t=3\\cdot(10+2t)$ (1 P)\n\n$10=10t$, also $t=1$. Das liegt im zulässigen Bereich. (1 P)\n\nHergestellt werden 12 ME von $E_1$, 36 ME von $E_2$ und 4 ME von $E_3$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 2,
+     "text": "Die zweite Gärtnerei möchte insgesamt genau 60 ME. Untersuchen Sie, ob das möglich ist.\n",
+     "loesung": "Gesamtmenge: $10+2t+40-4t+3+t=53-t$ (1 P)\n\n$53-t=60$ ergibt $t=-7$. Das liegt nicht im zulässigen Bereich, also ist es nicht möglich. (1 P)\n\nAuch richtig: Die Gesamtmenge ist höchstens $53-(-3)=56$ ME.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma16-kerzenstaender",
+   "kurz": "Kerzenständer",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-ma4-lager-raeumen",
+    "waldkante-ma14-holzspiel"
+   ],
+   "einleitung": "Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Größen eines Kerzenständers, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt\n\n$$\\vec m(t)=\\begin{pmatrix} 60-4t \\\\ 10+2t \\\\ t \\end{pmatrix}.$$\n\nDie Einträge geben die Mengen in Mengeneinheiten (ME) an.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie, welche Werte $t$ im Sachzusammenhang annehmen kann.\n",
+     "loesung": "Keine Menge darf negativ sein: $60-4t\\ge0$, $10+2t\\ge0$ und $t\\ge0$ (1 P)\n\nDas ergibt $t\\le15$, $t\\ge-5$ und $t\\ge0$, insgesamt also $0\\le t\\le15$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 3,
+     "text": "Verschickt werden nur volle Kartons, und jeder Karton enthält nur eine Größe: entweder 10 ME von $E_1$ oder 20 ME von $E_2$ oder 5 ME von $E_3$. Ermitteln Sie alle Möglichkeiten für die Mengen der drei Größen, bei denen nichts übrig bleibt.\n",
+     "loesung": "Wegen $E_3$ muss $t$ ein Vielfaches von 5 sein. Zulässig ist $0\\le t\\le15$, also kommen nur $t=0$, $t=5$, $t=10$ und $t=15$ infrage. (1 P)\n\nDie Menge von $E_2$ ist dann 10, 20, 30 oder 40 ME. Sie ist nur für $t=5$ und $t=15$ ein Vielfaches von 20. (1 P)\n\nDie Menge von $E_1$ ist dann 40 oder 0 ME, also ein Vielfaches von 10. Möglich sind 40, 20 und 5 ME oder 0, 40 und 15 ME von $E_1$, $E_2$ und $E_3$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ma2-matrix-bestimmen",
    "kurz": "Sitzkissen",
    "teil": "A",
@@ -3589,6 +3818,62 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Ein Kunde bestellt 10 ME von $E_1$ und 5 ME von $E_2$. Berechnen Sie, wie viele ME von $R_1$ und von $Z_1$ dafür benötigt werden.\n",
      "loesung": "$R_1$, mit der ersten Zeile von $RE$: $8\\cdot10+11\\cdot5$ (1 P)\n\n$=135$, also 135 ME von $R_1$ (1 P)\n\n$Z_1$, mit der ersten Zeile von $ZE$: $2\\cdot10+1\\cdot5=25$, also 25 ME von $Z_1$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma8-lunchbox",
+   "kurz": "Lunchbox",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH stellt zwei Lunchboxen, $E_1$ und $E_2$, aus den Rohstoffen $R_1$ und $R_2$ über die Zwischenprodukte $Z_1$ und $Z_2$ her. Alle Mengen sind in Mengeneinheiten (ME) angegeben. Bekannt sind die Rohstoff-Zwischenprodukt-Matrix $RZ$, die Zwischenprodukt-Endprodukt-Matrix $ZE$ und die Rohstoff-Endprodukt-Matrix $RE$:\n\n$$RZ=\\begin{pmatrix} 2 & 3 \\\\ 1 & 4 \\end{pmatrix},\\qquad ZE=\\begin{pmatrix} 1 & 2 \\\\ 3 & 1 \\end{pmatrix},\\qquad RE=\\begin{pmatrix} 11 & 7 \\\\ 13 & 6 \\end{pmatrix}$$\n\nDurch ein neues Verfahren wird für 1 ME von $Z_2$ nur noch 2 ME statt 3 ME von $R_1$ benötigt. Alles andere bleibt gleich.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie an, welche Einträge von $RE$ sich dadurch ändern, und begründen Sie Ihre Antwort.\n",
+     "loesung": "Es ändern sich die beiden Einträge in der ersten Zeile, denn nur der Bedarf an $R_1$ ändert sich. (1 P)\n\nBeide Einträge ändern sich, weil $Z_2$ in $E_1$ und in $E_2$ steckt. (1 P)\n\nAuch richtig: die neue Matrix $\\begin{pmatrix} 8 & 6 \\\\ 13 & 6 \\end{pmatrix}$ berechnen und mit $RE$ vergleichen\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__02",
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie, wie viele ME von $R_1$ durch das neue Verfahren gespart werden, wenn 10 ME von $E_1$ und 20 ME von $E_2$ hergestellt werden.\n",
+     "loesung": "Für 1 ME von $E_1$ werden 3 ME von $Z_2$ benötigt, für 1 ME von $E_2$ nur 1 ME. (1 P)\n\nInsgesamt sind es $3\\cdot10+1\\cdot20=50$ ME von $Z_2$. (1 P)\n\nJe ME von $Z_2$ wird 1 ME von $R_1$ gespart, zusammen also 50 ME. (1 P)\n\nAuch richtig: Bedarf vorher $11\\cdot10+7\\cdot20=250$ ME, nachher $8\\cdot10+6\\cdot20=200$ ME\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ma9-werkzeugtasche",
+   "kurz": "Werkzeugtasche",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-ma3-lager-und-auftrag"
+   ],
+   "einleitung": "Die Waldkante GmbH stellt eine Werkzeugtasche in den Größen $E_1$ und $E_2$ her. Die Tabelle gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe $R_1$, $R_2$ und $R_3$ insgesamt für je 1 ME der Taschen benötigt werden. In der letzten Spalte steht der Lagerbestand in ME.\n\n$$\\begin{array}{c|cc|c} & E_1 & E_2 & \\text{Lager} \\\\ \\hline R_1 & 2 & 3 & 72 \\\\ R_2 & 4 & 1 & 95 \\\\ R_3 & 1 & 2 & 45 \\end{array}$$\n\nEin Baumarkt bestellt 20 ME von $E_1$ und 10 ME von $E_2$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Zeigen Sie, dass der Lagerbestand für die Bestellung ausreicht.\n",
+     "loesung": "$\\begin{pmatrix} 2 & 3 \\\\ 4 & 1 \\\\ 1 & 2 \\end{pmatrix}\\cdot\\begin{pmatrix} 20 \\\\ 10 \\end{pmatrix}$ (1 P)\n\n$=\\begin{pmatrix} 70 \\\\ 90 \\\\ 40 \\end{pmatrix}$ (1 P)\n\n$70\\le72$, $90\\le95$ und $40\\le45$: Der Lagerbestand reicht aus. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 2,
+     "text": "Der Baumarkt ändert die Bestellung: Er nimmt von $E_1$ 5 ME weniger und dafür von $E_2$ 5 ME mehr. Untersuchen Sie, ob der Lagerbestand auch für die geänderte Bestellung ausreicht.\n",
+     "loesung": "Bestellt werden jetzt je 15 ME. Dafür werden $2\\cdot15+3\\cdot15=75$ ME von $R_1$ benötigt. (1 P)\n\nIm Lager sind nur 72 ME. Der Lagerbestand reicht nicht, es fehlen 3 ME von $R_1$. (1 P)\n\nAuch richtig: der vollständige Bedarf $\\begin{pmatrix} 75 \\\\ 75 \\\\ 45 \\end{pmatrix}$ im Vergleich mit dem Lager\n"
     }
    ]
   },
@@ -10276,6 +10561,54 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-mb9-gartenstuhl",
+   "kurz": "Gartenstuhl",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-mb1-diagramm-und-rezept",
+    "waldkante-mb2-auftrag-gewinn"
+   ],
+   "einleitung": "Die Waldkante GmbH stellt einen Gartenstuhl in den Ausführungen $E_1$, $E_2$ und $E_3$ her. Aus den Rohstoffen $R_1$, $R_2$ und $R_3$ entstehen zuerst die Zwischenprodukte $Z_1$ und $Z_2$, daraus dann die Gartenstühle. Das Verflechtungsdiagramm zeigt, wie viele Mengeneinheiten (ME) jeweils für 1 ME des nächsten Produkts benötigt werden. Geldbeträge sind in Geldeinheiten (GE) angegeben.\n\n![Verflechtungsdiagramm der Gartenstühle](mb9-gartenstuhl.png){width=74 %}\n\nIm Lager liegen 900 ME von $R_1$, 700 ME von $R_2$ und 1 000 ME von $R_3$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01",
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 3,
+     "text": "Stellen Sie die Matrizen zu den beiden Produktionsstufen auf und berechnen Sie daraus die Rohstoff-Endprodukt-Matrix $RE$.\n\n[Zur Kontrolle: $RE=\\begin{pmatrix} 10 & 12 & 16 \\\\ 5 & 13 & 9 \\\\ 9 & 22 & 16 \\end{pmatrix}$]\n",
+     "loesung": "$RZ=\\begin{pmatrix} 4 & 2 \\\\ 1 & 3 \\\\ 2 & 5 \\end{pmatrix}$ (1 P)\n\n$ZE=\\begin{pmatrix} 2 & 1 & 3 \\\\ 1 & 4 & 2 \\end{pmatrix}$ (1 P)\n\n$RE=RZ\\cdot ZE=\\begin{pmatrix} 10 & 12 & 16 \\\\ 5 & 13 & 9 \\\\ 9 & 22 & 16 \\end{pmatrix}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 3,
+     "text": "Ein Hotel bestellt 30 ME von $E_1$, 20 ME von $E_2$ und 25 ME von $E_3$. Fehlende Rohstoffe gibt es nur in Paketen zu je 50 ME. Ermitteln Sie, wie viele Pakete von welchem Rohstoff bestellt werden müssen.\n",
+     "loesung": "Bedarf: $RE\\cdot\\begin{pmatrix} 30 \\\\ 20 \\\\ 25 \\end{pmatrix}=\\begin{pmatrix} 940 \\\\ 635 \\\\ 1\\,110 \\end{pmatrix}$ (1 P)\n\nEs fehlen 40 ME von $R_1$ und 110 ME von $R_3$, von $R_2$ ist genug da. (1 P)\n\nBestellt werden müssen 1 Paket von $R_1$ und 3 Pakete von $R_3$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03"
+     ],
+     "punkte": 4,
+     "text": "Ein Café möchte nur $E_1$ und $E_3$, und zwar im Verhältnis $2:1$. Ermitteln Sie, wie viele ME davon höchstens hergestellt werden können, wenn keine Rohstoffe nachbestellt werden.\n",
+     "loesung": "Mit $2x$ ME von $E_1$ und $x$ ME von $E_3$ ist der Bedarf $RE\\cdot\\begin{pmatrix} 2x \\\\ 0 \\\\ x \\end{pmatrix}=\\begin{pmatrix} 36x \\\\ 19x \\\\ 34x \\end{pmatrix}$. (1 P)\n\n$36x\\le900$, $19x\\le700$ und $34x\\le1\\,000$ (1 P)\n\nDaraus folgt $x\\le25$, $x\\le36{,}8\\ldots$ und $x\\le29{,}4\\ldots$, also $x=25$. (1 P)\n\nHöchstens 50 ME von $E_1$ und 25 ME von $E_3$ können hergestellt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__04"
+     ],
+     "punkte": 6,
+     "text": "Die Tabelle enthält Kosten in GE/ME, jeweils in der angegebenen Reihenfolge.\n\n$$\\begin{array}{c|ccc} \\text{Rohstoffkosten für }R_1,R_2,R_3 & 3 & 1 & 2 \\\\ \\text{Fertigungskosten für }Z_1,Z_2 & 4 & 5 & \\\\ \\text{Fertigungskosten für }E_1,E_2,E_3 & 10 & 12 & 15 \\end{array}$$\n\nEin Händler kauft 30 ME von $E_1$ für 110 GE/ME, 20 ME von $E_2$ für 150 GE/ME und 25 ME von $E_3$. Dafür fallen Fixkosten von 990 GE an. Bestimmen Sie den Preis für $E_3$, bei dem der Gewinn genau 1 000 GE beträgt.\n",
+     "loesung": "Rohstoffe: $\\begin{pmatrix} 3 & 1 & 2 \\end{pmatrix}\\cdot RE=\\begin{pmatrix} 53 & 93 & 89 \\end{pmatrix}$ (1 P)\n\nZwischenprodukte: $\\begin{pmatrix} 4 & 5 \\end{pmatrix}\\cdot ZE=\\begin{pmatrix} 13 & 24 & 22 \\end{pmatrix}$ (1 P)\n\nVariable Stückkosten: $\\begin{pmatrix} 53+13+10 & 93+24+12 & 89+22+15 \\end{pmatrix}=\\begin{pmatrix} 76 & 129 & 126 \\end{pmatrix}$ (1 P)\n\nGesamtkosten: $76\\cdot30+129\\cdot20+126\\cdot25+990=9\\,000$ GE (1 P)\n\n$110\\cdot30+150\\cdot20+25p-9\\,000=1\\,000$ (1 P)\n\n$p=148$: Der Preis für $E_3$ muss 148 GE/ME betragen. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-nb2-bergwacht",
    "kurz": "Bergwacht",
    "teil": "B",
@@ -12342,7 +12675,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "In den ersten drei Monaten wurden insgesamt 20 ME verkauft, vom Ende des 3. bis zum Ende des 6. Monats 27 ME. Jemand sagt: „Das Modell weicht in beiden Zeiträumen um weniger als 10 % vom tatsächlichen Gesamtabsatz ab.“ Prüfen Sie diese Aussage.\n",
-     "loesung": "$\\int_0^3a(t)\\,dt\\approx21{,}65$ ME und $\\int_3^6a(t)\\,dt\\approx25{,}69$ ME (1 P)\n\nAbweichungen: $\\frac{21{,}65-20}{20}\\approx8{,}3\\,\\%$ und $\\frac{25{,}69-27}{27}\\approx-4{,}9\\,\\%$ (1 P)\n\nBeide Abweichungen sind kleiner als 10 %, die Aussage stimmt. (1 P)\n"
+     "loesung": "$\\int_0^3a(t)\\,dt\\approx21{,}65$ ME und $\\int_3^6a(t)\\,dt\\approx25{,}69$ ME (1 P)\n\nAbweichungen: $\\frac{21{,}65-20}{20}\\approx8{,}3\\,\\%$ und $\\frac{25{,}69-27}{27}\\approx-4{,}8\\,\\%$ (mit ungerundeten Werten) (1 P)\n\nBeide Abweichungen sind kleiner als 10 %, die Aussage stimmt. (1 P)\n"
     },
     {
      "checks": [
@@ -12351,6 +12684,44 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Der tatsächliche Absatz nähert sich langfristig 2 ME/Monat. Zeigen Sie, dass das Modell dazu nicht passt. Ändern Sie den Funktionsterm so, dass der langfristige Absatz stimmt und der Absatz bei der Markteinführung gleich bleibt.\n",
      "loesung": "Für $t\\to\\infty$ gilt $(7t+2)\\cdot e^{-0{,}3t}\\to0$. Das Modell sagt langfristig also keinen Absatz voraus. (1 P)\n\nDamit sich der Absatz 2 ME/Monat nähert, wird 2 addiert. (1 P)\n\nBei der Markteinführung muss der Absatz $a(0)=2$ bleiben, also zum Beispiel $b(t)=7t\\cdot e^{-0{,}3t}+2$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-mb10-blumenkasten",
+   "kurz": "Blumenkasten",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-mb5-ausverkauf"
+   ],
+   "einleitung": "Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Modellen eines Blumenkastens, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt\n\n$$\\vec m(t)=\\begin{pmatrix} 6+2t \\\\ 50-2t \\\\ 30-t \\end{pmatrix}\\qquad\\text{mit } -3\\le t\\le25.$$\n\nDie Einträge geben die Mengen in Mengeneinheiten (ME) an. Die Tabelle enthält Angaben in Geldeinheiten je ME (GE/ME).\n\n$$\\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\\\ \\hline \\text{variable Stückkosten} & 20 & 35 & 28 \\\\ \\text{Stückdeckungsbeitrag} & 12 & 9 & 10 \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 3,
+     "text": "Ermitteln Sie die geringsten variablen Kosten und die zugehörigen Mengen der drei Modelle.\n",
+     "loesung": "$K_v(t)=\\begin{pmatrix} 20 & 35 & 28 \\end{pmatrix}\\cdot\\vec m(t)=2\\,710-58t$ (1 P)\n\nDie Kosten sinken mit wachsendem $t$. Wegen $-3\\le t\\le25$ sind sie bei $t=25$ am geringsten. (1 P)\n\n$K_v(25)=1\\,260$ GE, dabei werden 56 ME von $E_1$, 0 ME von $E_2$ und 5 ME von $E_3$ hergestellt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05",
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 4,
+     "text": "Ein Gartencenter verlangt mindestens 30 ME von $E_1$ und mindestens 20 ME von $E_2$. Ermitteln Sie, bei welchen Mengen der drei Modelle es insgesamt möglichst viele Blumenkästen bekommt.\n",
+     "loesung": "$6+2t\\ge30$ ergibt $t\\ge12$, und $50-2t\\ge20$ ergibt $t\\le15$. (1 P)\n\nGesamtmenge: $6+2t+50-2t+30-t=86-t$ (1 P)\n\nSie ist für das kleinste mögliche $t$ am größten, also für $t=12$. (1 P)\n\nDas sind 30 ME von $E_1$, 26 ME von $E_2$ und 18 ME von $E_3$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 3,
+     "text": "Jemand sagt: „Egal, für welche Mengen wir uns entscheiden: Der Deckungsbeitrag unterscheidet sich um höchstens 100 GE.“ Prüfen Sie diese Aussage für alle $t$ mit $-3\\le t\\le25$.\n",
+     "loesung": "$DB(t)=\\begin{pmatrix} 12 & 9 & 10 \\end{pmatrix}\\cdot\\vec m(t)=822-4t$ (1 P)\n\nFür $-3\\le t\\le25$ liegt der größte Wert bei $DB(-3)=834$ GE und der kleinste bei $DB(25)=722$ GE. (1 P)\n\nDer Unterschied beträgt bis zu 112 GE. Die Aussage ist falsch. (1 P)\n"
     }
    ]
   },
@@ -12476,6 +12847,63 @@ window.PROBEKLAUSUR = {
      "punkte": 5,
      "text": "Später sind noch 490 ME von $R_1$ und 1 070 ME von $R_2$ übrig. Sie sollen vollständig zu Kochsets verarbeitet werden. Alle Möglichkeiten dafür beschreibt der Produktionsvektor\n\n$$\\vec m(t)=\\begin{pmatrix} 28-t \\\\ 6+3t \\\\ 24-2t \\end{pmatrix}.$$\n\nErmitteln Sie die Mengen, mit denen der Deckungsbeitrag möglichst groß wird.\n",
      "loesung": "Keine Menge darf negativ sein: $28-t\\ge0$, $6+3t\\ge0$ und $24-2t\\ge0$ (1 P)\n\nDaraus folgt $-2\\le t\\le12$. (1 P)\n\n$DB(t)=\\begin{pmatrix} 35 & 35 & 45 \\end{pmatrix}\\cdot\\vec m(t)=2\\,270-20t$ (1 P)\n\nDer Deckungsbeitrag fällt mit wachsendem $t$, also ist er bei $t=-2$ am größten. (1 P)\n\n$\\vec m(-2)=\\begin{pmatrix} 30 \\\\ 0 \\\\ 28 \\end{pmatrix}$: Hergestellt werden 30 ME von $E_1$, 0 ME von $E_2$ und 28 ME von $E_3$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-mb8-fahrradkorb",
+   "kurz": "Fahrradkorb",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-mb5-ausverkauf",
+    "waldkante-mb7-kochset"
+   ],
+   "einleitung": "Die Waldkante GmbH stellt vier Modelle eines Fahrradkorbs her, $E_1$ bis $E_4$. Aus den Rohstoffen $R_1$, $R_2$ und $R_3$ entstehen zuerst die Zwischenprodukte $Z_1$, $Z_2$ und $Z_3$, daraus dann die Fahrradkörbe. Mengen sind in Mengeneinheiten (ME), Geldbeträge in Geldeinheiten (GE) angegeben. Bekannt sind die Rohstoff-Zwischenprodukt-Matrix $RZ$ und die Zwischenprodukt-Endprodukt-Matrix $ZE$:\n\n$$RZ=\\begin{pmatrix} 2 & 1 & 3 \\\\ 1 & 0 & 2 \\\\ 0 & 3 & 1 \\end{pmatrix},\\qquad ZE=\\begin{pmatrix} 1 & 2 & 2 & 2 \\\\ 1 & 0 & 1 & 1 \\\\ 0 & 1 & 0 & 1 \\end{pmatrix}$$\n\nDie Tabelle enthält die variablen Stückkosten und die Verkaufspreise in GE/ME.\n\n$$\\begin{array}{c|cccc} & E_1 & E_2 & E_3 & E_4 \\\\ \\hline \\text{variable Stückkosten} & 28 & 42 & 30 & 60 \\\\ \\text{Verkaufspreis} & 46 & 67 & 50 & 110 \\end{array}$$\n\nDie Modelle laufen aus. Die restlichen Rohstoffe sollen vollständig verarbeitet werden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__01",
+      "lineare-algebra__mehrstufige-produktionsprozesse__02"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Rohstoff-Endprodukt-Matrix $RE$ und geben Sie die Bedeutung des Eintrags in der ersten Zeile und zweiten Spalte im Sachzusammenhang an.\n\n[Zur Kontrolle: $RE=\\begin{pmatrix} 3 & 7 & 5 & 8 \\\\ 1 & 4 & 2 & 4 \\\\ 3 & 1 & 3 & 4 \\end{pmatrix}$]\n",
+     "loesung": "$RE=RZ\\cdot ZE$ (1 P)\n\n$=\\begin{pmatrix} 3 & 7 & 5 & 8 \\\\ 1 & 4 & 2 & 4 \\\\ 3 & 1 & 3 & 4 \\end{pmatrix}$ (1 P)\n\nFür 1 ME von $E_2$ werden insgesamt 7 ME von $R_1$ benötigt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__03",
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 3,
+     "text": "Im Lager liegen noch 373 ME von $R_1$, 176 ME von $R_2$ und 183 ME von $R_3$. Bestimmen Sie die Mengen von $E_1$, $E_2$ und $E_3$ in Abhängigkeit von der Menge $t$ des Modells $E_4$.\n\n[Zur Kontrolle: $\\vec m(t)=\\begin{pmatrix} 46-2t \\\\ 30-t \\\\ 5+t \\\\ t \\end{pmatrix}$]\n",
+     "loesung": "Ansatz: $RE\\cdot\\vec m=\\begin{pmatrix} 373 \\\\ 176 \\\\ 183 \\end{pmatrix}$ mit $m_4=t$ (1 P)\n\nDer Rechner liefert $m_1+2t=46$, $m_2+t=30$ und $m_3-t=5$. (1 P)\n\nAlso werden $46-2t$ ME von $E_1$, $30-t$ ME von $E_2$ und $5+t$ ME von $E_3$ hergestellt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 5,
+     "text": "Ermitteln Sie den größtmöglichen Deckungsbeitrag.\n\n[Zur Kontrolle: 1 885 GE]\n",
+     "loesung": "Keine Menge darf negativ sein: $46-2t\\ge0$, $30-t\\ge0$, $5+t\\ge0$ und $t\\ge0$ (1 P)\n\nDaraus folgt $0\\le t\\le23$. (1 P)\n\n$DB(t)=\\begin{pmatrix} 18 & 25 & 20 & 50 \\end{pmatrix}\\cdot\\vec m(t)$ (1 P)\n\n$=1\\,678+9t$ (1 P)\n\nDer Deckungsbeitrag steigt mit $t$, also ist er bei $t=23$ am größten: $DB(23)=1\\,885$ GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__06"
+     ],
+     "punkte": 3,
+     "text": "Ein Großkunde würde alle Fahrradkörbe abnehmen, verlangt aber von $E_1$ doppelt so viele ME wie von $E_3$. Bestimmen Sie die Mengen der vier Modelle und berechnen Sie, um wie viele GE der Deckungsbeitrag dann unter dem größtmöglichen Wert liegt.\n",
+     "loesung": "$46-2t=2\\cdot(5+t)$ ergibt $t=9$. Das liegt im zulässigen Bereich $0\\le t\\le23$. (1 P)\n\nHergestellt werden 28 ME von $E_1$, 21 ME von $E_2$, 14 ME von $E_3$ und 9 ME von $E_4$. (1 P)\n\nDer Deckungsbeitrag ist $DB(9)=1\\,759$ GE statt $DB(23)=1\\,885$ GE, also um 126 GE kleiner. (1 P)\n\nAuch richtig: Je Schritt von $t$ sind es 9 GE, zusammen $9\\cdot(23-9)=126$ GE.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__mehrstufige-produktionsprozesse__05"
+     ],
+     "punkte": 3,
+     "text": "Der Preis von $E_2$ soll erhöht werden. Bestimmen Sie den Preis, bei dem der Deckungsbeitrag für alle zulässigen Werte von $t$ gleich groß ist.\n",
+     "loesung": "Mit dem neuen Preis $p$ von $E_2$: $DB(t)=18\\cdot(46-2t)+(p-42)\\cdot(30-t)+20\\cdot(5+t)+50t$ (1 P)\n\nDer Vorfaktor von $t$ ist $-36-(p-42)+20+50=76-p$. (1 P)\n\nDer Deckungsbeitrag hängt nicht von $t$ ab, wenn $76-p=0$ ist. Der Preis muss 76 GE/ME betragen. (1 P)\n\nAuch richtig: Steigt $t$ um 1, wächst der Deckungsbeitrag bisher um 9 GE, und von $E_2$ wird 1 ME weniger hergestellt. Der Preis muss also um 9 GE/ME steigen.\n"
     }
    ]
   },

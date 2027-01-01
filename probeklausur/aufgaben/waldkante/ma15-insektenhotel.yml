@@ -1,0 +1,33 @@
+id: waldkante-ma15-insektenhotel
+kurz: Insektenhotel
+teil: A
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-ma13-windlicht]
+einleitung: |
+  Die Waldkante GmbH verarbeitet ein Restlager vollständig zu drei Insektenhotels, $E_1$, $E_2$ und $E_3$. Alle Möglichkeiten dafür beschreibt
+
+  $$\vec m(t)=\begin{pmatrix} 10+2t \\ 40-4t \\ 3+t \end{pmatrix}\qquad\text{mit } -3\le t\le10.$$
+
+  Die Einträge geben die Mengen in Mengeneinheiten (ME) an. Zwei Gärtnereien sind interessiert. Nur eine von ihnen bekommt den Zuschlag, sie kauft dann alles, was hergestellt wird.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 3
+    text: |
+      Die erste Gärtnerei möchte von $E_2$ dreimal so viele ME wie von $E_1$. Bestimmen Sie die Mengen der drei Modelle.
+    loesung: |
+      $40-4t=3\cdot(10+2t)$ (1 P)
+
+      $10=10t$, also $t=1$. Das liegt im zulässigen Bereich. (1 P)
+
+      Hergestellt werden 12 ME von $E_1$, 36 ME von $E_2$ und 4 ME von $E_3$. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
+    punkte: 2
+    text: |
+      Die zweite Gärtnerei möchte insgesamt genau 60 ME. Untersuchen Sie, ob das möglich ist.
+    loesung: |
+      Gesamtmenge: $10+2t+40-4t+3+t=53-t$ (1 P)
+
+      $53-t=60$ ergibt $t=-7$. Das liegt nicht im zulässigen Bereich, also ist es nicht möglich. (1 P)
+
+      Auch richtig: Die Gesamtmenge ist höchstens $53-(-3)=56$ ME.

@@ -1,0 +1,33 @@
+id: waldkante-ma10-vogelhaus
+kurz: Vogelhaus
+teil: A
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-mb3-verhaeltnis-und-raeumung]
+einleitung: |
+  Die Waldkante GmbH stellt zwei Vogelhäuser, $E_1$ und $E_2$, aus den Rohstoffen $R_1$ und $R_2$ her. Die Rohstoff-Endprodukt-Matrix gibt an, wie viele Mengeneinheiten (ME) der Rohstoffe für je 1 ME der Vogelhäuser benötigt werden:
+
+  $$RE=\begin{pmatrix} 1 & 2 \\ 3 & 1 \end{pmatrix}$$
+
+  In zwei Lagern liegen noch Reste. Der Vorrat eines Lagers soll jeweils vollständig zu Vogelhäusern verarbeitet werden.
+teilaufgaben:
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 3
+    text: |
+      Im ersten Lager liegen 70 ME von $R_1$ und 60 ME von $R_2$. Bestimmen Sie, wie viele ME von $E_1$ und $E_2$ daraus hergestellt werden.
+    loesung: |
+      Mit $x$ ME von $E_1$ und $y$ ME von $E_2$: $x+2y=70$ und $3x+y=60$ (1 P)
+
+      Aus $y=60-3x$ folgt $x+120-6x=70$, also $x=10$. (1 P)
+
+      $y=60-30=30$: Es werden 10 ME von $E_1$ und 30 ME von $E_2$ hergestellt. (1 P)
+  - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03]
+    punkte: 2
+    text: |
+      Im zweiten Lager liegen 20 ME von $R_1$ und 70 ME von $R_2$. Untersuchen Sie, ob sich auch dieser Vorrat vollständig verarbeiten lässt.
+    loesung: |
+      $x+2y=20$ und $3x+y=70$ ergibt $x=24$ und $y=-2$. (1 P)
+
+      Eine negative Menge kann nicht hergestellt werden. Der Vorrat lässt sich also nicht vollständig verarbeiten. (1 P)
+
+      Auch richtig: Aus 20 ME von $R_1$ lassen sich höchstens 20 ME von $E_1$ herstellen. Dafür werden nur 60 ME von $R_2$ verbraucht, und jede ME von $E_2$ statt $E_1$ verbraucht noch weniger $R_2$.
