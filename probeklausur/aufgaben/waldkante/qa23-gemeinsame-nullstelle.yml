@@ -1,0 +1,26 @@
+id: waldkante-qa23-gemeinsame-nullstelle
+kurz: Gemeinsame Nullstelle
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=5x^2-80$.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__06]
+    punkte: 3
+    text: |
+      Zeigen Sie, dass $f$ und die Funktion $g$ mit $g(x)=x^2+4x$ genau eine gemeinsame Nullstelle haben.
+    loesung: |
+      $f$: $5x^2=80$, also $x^2=16$ mit den Lösungen $4$ und $-4$ (1 P)
+
+      $g$: $x(x+4)=0$ mit den Lösungen $0$ und $-4$ (1 P)
+
+      Nur $-4$ kommt beide Male vor. (1 P)
+  - checks: [analysis__quadratische-funktionen__06]
+    punkte: 2
+    text: |
+      Bestimmen Sie alle Zahlen $k$, für die $f$ und die Funktion $h$ mit $h(x)=(x-k)(x-5)$ eine gemeinsame Nullstelle haben.
+    loesung: |
+      $h$ hat die Nullstellen $k$ und $5$. Wegen $f(5)=45$ ist $5$ keine Nullstelle von $f$. (1 P)
+
+      Also muss $k$ eine Nullstelle von $f$ sein: $k=4$ oder $k=-4$. (1 P)

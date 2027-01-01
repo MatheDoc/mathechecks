@@ -1,0 +1,46 @@
+id: waldkante-qb14-zwei-boote
+kurz: Zwei Boote
+teil: B
+anspruch: 4
+fest: true
+firma: false
+einleitung: |
+  Ein Boot ist 10 km östlich einer Boje und fährt mit 6 km/h genau auf die Boje zu. Zur selben Zeit startet ein zweites Boot an der Boje und fährt mit 8 km/h nach Norden. Dabei ist $t$ die Zeit in Stunden seit dem Start, $0\le t\le1{,}5$.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 3
+    text: |
+      Die Funktion $D$ gibt das Quadrat des Abstands der beiden Boote in km² an. Stellen Sie eine Gleichung von $D$ auf.
+
+      [Zur Kontrolle: $D(t)=100t^2-120t+100$]
+    loesung: |
+      Nach $t$ Stunden ist das erste Boot $(10-6t)$ km und das zweite $8t$ km von der Boje entfernt. (1 P)
+
+      Die beiden Strecken stehen senkrecht aufeinander, nach dem Satz des Pythagoras ist $D(t)=(10-6t)^2+(8t)^2$. (1 P)
+
+      $D(t)=100-120t+36t^2+64t^2=100t^2-120t+100$ (1 P)
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 4
+    text: |
+      Der Abstand ist am kleinsten, wenn sein Quadrat am kleinsten ist. Ermitteln Sie, nach wie vielen Minuten sich die Boote am nächsten sind und wie groß ihr Abstand dann ist.
+    loesung: |
+      Wegen $100>0$ ist der Graph von $D$ nach oben geöffnet, der Scheitelpunkt ist sein tiefster Punkt. (1 P)
+
+      $t_S=-\frac{-120}{2\cdot100}=0{,}6$ (1 P)
+
+      $0{,}6\cdot60=36$: Nach 36 Minuten sind sich die Boote am nächsten. (1 P)
+
+      $D(0{,}6)=36-72+100=64$, der Abstand beträgt $\sqrt{64}=8$, also 8 km. (1 P)
+  - checks: [analysis__quadratische-funktionen__07]
+    optional: true
+    punkte: 4
+    text: |
+      Die Funkgeräte der Boote reichen 9 km weit. Berechnen Sie, in welchem Zeitraum sich die Boote gegenseitig erreichen können. Geben Sie ihn in Minuten nach dem Start an.
+    loesung: |
+      Abstand 9 km bedeutet $D(t)=81$. (1 P)
+
+      $100t^2-120t+19=0$, also $t^2-1{,}2t+0{,}19=0$ (1 P)
+
+      $t_{1,2}=0{,}6\pm\sqrt{0{,}17}$, also $t_1\approx0{,}188$ und $t_2\approx1{,}012$ (1 P)
+
+      Dazwischen ist der Abstand kleiner als 9 km. Die Boote erreichen sich von etwa 11,3 Minuten bis etwa 60,7 Minuten nach dem Start. (1 P)

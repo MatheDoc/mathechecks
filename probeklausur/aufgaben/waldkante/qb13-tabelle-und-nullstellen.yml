@@ -1,0 +1,46 @@
+id: waldkante-qb13-tabelle-und-nullstellen
+kurz: Tabelle und Nullstellen
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  In dieser Aufgabe geht es um verschiedene quadratische Funktionen.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__05]
+    punkte: 3
+    text: |
+      Berechnen Sie die Nullstellen von $f$ mit $f(x)=0{,}6x^2-4{,}2x+3{,}9$. Runden Sie auf zwei Nachkommastellen.
+    loesung: |
+      $0{,}6x^2-4{,}2x+3{,}9=0$, geteilt durch $0{,}6$: $x^2-7x+6{,}5=0$ (1 P)
+
+      $x_{1,2}=3{,}5\pm\sqrt{3{,}5^2-6{,}5}=3{,}5\pm\sqrt{5{,}75}$ (1 P)
+
+      $x_1\approx1{,}10$, $x_2\approx5{,}90$ (1 P)
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 4
+    text: |
+      Die Wertetabelle gehört zu einer quadratischen Funktion $g$. Bestimmen Sie die Gleichung von $g$ in Scheitelpunktform und in faktorisierter Form.
+      $$\begin{array}{c|cccccc}
+      x & -4 & -2 & 0 & 2 & 4 & 6\\ \hline
+      g(x) & -6 & 0 & 3{,}6 & 4{,}8 & 3{,}6 & 0
+      \end{array}$$
+    loesung: |
+      Die Werte sind symmetrisch zu $x=2$, der Scheitelpunkt ist $(2\mid4{,}8)$. (1 P)
+
+      Ansatz $g(x)=a(x-2)^2+4{,}8$ mit $g(0)=3{,}6$: $4a=-1{,}2$, also $a=-0{,}3$ (1 P)
+
+      $g(x)=-0{,}3(x-2)^2+4{,}8$ (1 P)
+
+      Nullstellen $-2$ und $6$: $g(x)=-0{,}3(x+2)(x-6)$ (1 P)
+  - checks: [analysis__quadratische-funktionen__09]
+    punkte: 3
+    text: |
+      Für eine Zahl $c$ ist $h(x)=0{,}8x^2-5{,}6x+c$. Bestimmen Sie $c$ so, dass der kleinste Funktionswert von $h$ genau $2$ ist.
+    loesung: |
+      $x_S=-\frac{-5{,}6}{2\cdot0{,}8}=3{,}5$ (1 P)
+
+      $h(3{,}5)=9{,}8-19{,}6+c=c-9{,}8$ (1 P)
+
+      $c-9{,}8=2$ ergibt $c=11{,}8$. (1 P)
+
+      Auch richtig: quadratische Ergänzung $h(x)=0{,}8(x-3{,}5)^2-9{,}8+c$.

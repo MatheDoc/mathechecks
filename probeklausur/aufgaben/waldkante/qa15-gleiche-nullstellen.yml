@@ -1,0 +1,32 @@
+id: waldkante-qa15-gleiche-nullstellen
+kurz: Gleiche Nullstellen
+teil: A
+anspruch: 1
+aehnlich: [waldkante-qa1-graphen-zuordnen]
+firma: false
+einleitung: |
+  Die Parabeln $A$, $B$ und $C$ im Diagramm haben dieselben Nullstellen. Zu ihnen gehören in anderer Reihenfolge diese Gleichungen:
+  $$f_1(x)=0{,}5(x+4)^2-2 \qquad f_2(x)=-0{,}5(x+2)(x+6) \qquad f_3(x)=x^2+8x+12$$
+
+  ![Parabeln $A$, $B$ und $C$](qa15-gleiche-nullstellen.png){width=60 %}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__02]
+    punkte: 3
+    text: |
+      Ordnen Sie jeder Parabel die passende Gleichung zu und begründen Sie Ihre Zuordnung.
+    loesung: |
+      $C$ gehört zu $f_2$: Nur diese Parabel ist nach unten geöffnet. (1 P)
+
+      $A$ gehört zu $f_1$: Der Scheitelpunkt ist $(-4\mid-2)$. (1 P)
+
+      $B$ gehört zu $f_3$: Die Parabel ist nach oben geöffnet und schmaler als $A$, denn der Öffnungsfaktor ist $1$ statt $0{,}5$. (1 P)
+  - checks: [analysis__quadratische-funktionen__02]
+    punkte: 2
+    text: |
+      Geben Sie die Gleichung einer weiteren Parabel an, die dieselben Nullstellen hat und breiter ist als $A$, $B$ und $C$. Begründen Sie, dass sie breiter ist.
+    loesung: |
+      Zum Beispiel $f(x)=0{,}25(x+2)(x+6)$ mit den Nullstellen $-2$ und $-6$ (1 P)
+
+      Der Betrag des Öffnungsfaktors ist kleiner als $0{,}5$, den kleinsten Betrag bei $A$, $B$ und $C$. (1 P)
+
+      Richtig ist jede Gleichung $f(x)=a(x+2)(x+6)$ mit $-0{,}5<a<0{,}5$ und $a\neq0$.

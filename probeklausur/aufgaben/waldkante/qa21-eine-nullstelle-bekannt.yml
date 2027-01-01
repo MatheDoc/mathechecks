@@ -1,0 +1,30 @@
+id: waldkante-qa21-eine-nullstelle-bekannt
+kurz: Eine Nullstelle bekannt
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Für jede Zahl $p$ ist eine Funktion $f$ mit $f(x)=x^2+px-14$ gegeben.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__05]
+    punkte: 3
+    text: |
+      Für einen bestimmten Wert von $p$ ist $2$ eine Nullstelle von $f$. Bestimmen Sie diesen Wert und die zweite Nullstelle.
+    loesung: |
+      $f(2)=0$: $4+2p-14=0$, also $p=5$ (1 P)
+
+      $x^2+5x-14=0$ ergibt $x_{1,2}=-\frac{5}{2}\pm\sqrt{\frac{25}{4}+14}=-\frac{5}{2}\pm\frac{9}{2}$. (1 P)
+
+      Die zweite Nullstelle ist $-7$. (1 P)
+
+      Auch richtig: Aus $f(x)=(x-2)(x-x_2)$ folgt $2x_2=-14$, also $x_2=-7$, und daraus $p=5$.
+  - checks: [analysis__quadratische-funktionen__05]
+    punkte: 2
+    text: |
+      Jemand behauptet: „Egal welche Zahl man für $p$ einsetzt, $f$ hat immer zwei Nullstellen.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      In der pq-Formel steht unter der Wurzel $\left(\frac{p}{2}\right)^2+14$. (1 P)
+
+      Ein Quadrat ist nie negativ, der Wert ist also immer mindestens $14$ und damit positiv. Die Aussage ist richtig. (1 P)
+
+      Auch richtig: Es ist $f(0)=-14<0$ und die Parabel ist nach oben geöffnet, sie schneidet die $x$-Achse deshalb zweimal.

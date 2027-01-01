@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 305 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 331 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -50,6 +50,7 @@ Ablauf:
 |---|---|
 | Ganzrationale ökonomische Funktionen | geschrieben 2027-01-01 (`a8` bis `a16`, `b7` bis `b10`; `a3`, `a4`, `a7`, `b3`, `b5` überarbeitet), Muster für die übrigen; Abnahme durch den Fachautor offen |
 | Differentialrechnung ganzrationaler Funktionen | geschrieben 2027-01-01 (`da14` bis `da31`, `db7` bis `db13`), Anwendungen in Teil B vom Fachautor gewünscht, obwohl das Lernmaterial innermathematisch ist (ein eigener Check zum Anwenden ist denkbar, aber nicht geplant); Abnahme offen |
+| Quadratische Funktionen | geschrieben 2027-01-01 (`qa11` bis `qa30`, `qb9` bis `qb14`), Anwendungen in Teil B vom Fachautor gewünscht; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -59,11 +60,13 @@ Stand 2027-01-01. Nicht ohne Rückfrage umsetzen:
 - **Breite Auswahl:** Bei sehr vielen gewählten Checks fallen ganze Lernbereiche weg. Idee: jeden gewählten Lernbereich möglichst einmal berücksichtigen.
 - **Neuer Haken verwirft Handänderungen** (ausgetauschte, entfernte, hinzugefügte Aufgaben). Der Fachautor lässt das vorerst so.
 - **Schwierigkeit älterer Aufgaben**, Hinweise ohne Entscheidung: `xb2` c) und `tb5` c) vielleicht zu schwer; `ea2` „Flohmarkt“ geht schneller als seine 10 Punkte; lineare Funktionen im Schnitt etwas leichter als die IQB-Aufgaben; `da2` und `db5` rechnen mit einem Parameter; `sa2` setzt den Ansatz $10x+y$ voraus; bei der Regression fehlt der Vergleich zweier Regressionen.
+- **Ältere Aufgaben zu quadratischen Funktionen, zu nah am Lernmaterial** (Prüfung 2027-01-01): `qa10` (Zwilling von Beispiel 10), `qa9` a) (Gemüsebeet im Skript), `qa3` (Test 01), `qa6` (Term im Skript), `qb6` (Parabel $p$ im Training). Außerdem hängt `qa1` b) an der Zuordnung aus a).
 
 Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mitgeben:
 
 - Ganzrationale ökonomische Funktionen: `a3`, `a4`, `a7`, `b3`, `b5`, dazu die nach der Prüfung geänderten Fassungen von `a9`, `a10`, `b6`, `b8` und `lb6`
 - Differentialrechnung: vor allem Gegenbeispiele (`da24`), die Aussagen zur Funktion, Töpfermarkt und Strom im Rathaus
+- Quadratische Funktionen: die nach der Prüfung geänderten Fassungen von `qa11`, `qa15`, `qa24`, `qa27`, `qb9` e), `qb10` und `qb12` c)
 
 ## Dateien
 
@@ -146,6 +149,7 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
   - Anforderungsbereiche I/II/III, Analysis im Pool, nach dem höchsten Bereich je Teilaufgabe: grundlegend etwa 32/45/23, erhöht etwa 21/48/31.
   - Zeit: Der Pool nennt keine. Prüfungen der Länder liegen zwischen 1,9 und 3,0 Minuten je Punkt (NRW Wirtschaft und Verwaltung 1,9 bis 2,4, Sachsen-Anhalt 2,5, Bayern und Hamburg 3,0, teils mit Auswahlzeit und Darstellungsleistung). Die 2,25 Minuten der Probeklausur liegen dazwischen.
 - **Ganzrationale ökonomische Funktionen:** Die Arbeitsblätter decken viele Pointen ab (zwei Schnittpunkte von $E'$ und $K'$, steigende Miete, neue Gewinnzone). Gleiche Schnittstellen fallen beim Vergleich der Terme nicht auf, deshalb auch Nullstellen, Extremstellen und Schnittpunkte vergleichen. Gewinnfunktionen ohne die Fixkosten vergleichen: Nur die Konstante zu ändern, ergibt dieselbe Aufgabe. Verkauft ein Händler im Monopol, sagen, ob der genannte Preis der Ladenpreis ist und wer ihn erhält.
+- **Quadratische Funktionen:** Fast alle Terme mit kleinen ganzen Zahlen kommen im Lernmaterial vor, deshalb auch Vielfache, verschobene Parabeln und die Gleichung nach dem Gleichsetzen vergleichen. Ein Bogen $ax(x-b)$ und eine Flugbahn $ax(x-b)+c$ sind dieselbe Parabel.
 - **Aussagen zum Beurteilen** nicht immer falsch machen, sonst lässt sich das Ergebnis erraten.
 - **Mindestwerte aufrunden:** $s\ge7{,}524$ heißt „mindestens etwa 7,53“, mit 7,52 ist die Bedingung nicht erfüllt.
 - **Mehrstufige Produktionsprozesse:** `firma: kurz`, ME und GE in jeder Einleitung erklären. Matrizen als $RZ$, $ZE$, $RE$ oder als Tabelle mit Zeilen- und Spaltenköpfen. Bei Lagerräumung den zulässigen Bereich in jeder Lösung nennen, die ihn braucht, sonst ist die Teilaufgabe nicht für sich lösbar.

@@ -1,0 +1,71 @@
+id: waldkante-qb9-fahrradhalle
+kurz: Fahrradhalle
+teil: B
+anspruch: 3
+aehnlich: [waldkante-qa8-stahlbogen]
+fest: true
+firma: false
+einleitung: |
+  Am Bahnhof wird eine Halle für Fahrräder geplant. Ihr Querschnitt ist ein Parabelbogen, der am Boden 14 m breit ist. 1 m vom linken Rand entfernt ist die Halle 1,56 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter, der Ursprung liegt am linken Rand auf dem Boden.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__10, analysis__quadratische-funktionen__11]
+    punkte: 4
+    text: |
+      Bestimmen Sie eine Gleichung der Funktion $f$, die den Bogen beschreibt, in Normalform.
+
+      [Zur Kontrolle: $f(x)=-0{,}12x^2+1{,}68x$]
+    loesung: |
+      Nullstellen $0$ und $14$, also $f(x)=ax(x-14)$ (1 P)
+
+      $f(1)=1{,}56$ ergibt $-13a=1{,}56$. (1 P)
+
+      $a=-0{,}12$ (1 P)
+
+      $f(x)=-0{,}12x(x-14)=-0{,}12x^2+1{,}68x$ (1 P)
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 2
+    text: |
+      Berechnen Sie, wie hoch die Halle in der Mitte ist.
+    loesung: |
+      Die Mitte liegt bei $x=7$. (1 P)
+
+      $f(7)=-0{,}12\cdot49+1{,}68\cdot7=5{,}88$: Die Halle ist in der Mitte 5,88 m hoch. (1 P)
+  - checks: [analysis__quadratische-funktionen__08, analysis__quadratische-funktionen__11]
+    punkte: 3
+    text: |
+      In der verglasten Rückwand verläuft eine gerade Strebe. Sie beginnt am linken Rand auf dem Boden und steigt je Meter, waagerecht gemessen, um 0,6 m an. Berechnen Sie den Punkt, in dem sie den Bogen trifft.
+    loesung: |
+      Strebe: $s(x)=0{,}6x$; Ansatz $-0{,}12x^2+1{,}68x=0{,}6x$ (1 P)
+
+      $x(-0{,}12x+1{,}08)=0$ ergibt $x_1=0$ (Anfang der Strebe) und $x_2=9$. (1 P)
+
+      $s(9)=5{,}4$: Sie trifft den Bogen im Punkt $(9\mid5{,}4)$. (1 P)
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 4
+    text: |
+      Genau in der Mitte der Halle sollen drei Reihen doppelstöckiger Fahrradständer stehen. Jede Reihe ist 2 m tief, dazwischen liegen zwei Gänge von je 2,2 m Breite. Über dem gesamten Bereich muss die Halle mindestens 2,8 m hoch sein. Prüfen Sie, ob das möglich ist.
+    loesung: |
+      Breite des Bereichs: $3\cdot2+2\cdot2{,}2=10{,}4$, also 10,4 m (1 P)
+
+      Er beginnt bei $x=7-5{,}2=1{,}8$ und endet bei $x=12{,}2$. Dort ist der Bogen über dem Bereich am niedrigsten. (1 P)
+
+      $f(1{,}8)=-0{,}12\cdot1{,}8^2+1{,}68\cdot1{,}8\approx2{,}64$ (1 P)
+
+      Wegen $2{,}64<2{,}8$ ist es nicht möglich. (1 P)
+
+      Auch richtig: $f(x)=2{,}8$ hat die Lösungen $x_1\approx1{,}93$ und $x_2\approx12{,}07$. In 2,8 m Höhe ist der Bogen nur etwa 10,13 m breit, das ist weniger als 10,4 m.
+  - checks: [analysis__quadratische-funktionen__10, analysis__quadratische-funktionen__11]
+    optional: true
+    punkte: 4
+    text: |
+      Ein anderer Entwurf ist am Boden ebenfalls 14 m breit und hat auch die Form einer Parabel. Diese Halle soll über einem 9 m breiten Bereich genau in der Mitte überall mindestens 3 m hoch sein, darf aber insgesamt höchstens 5,5 m hoch werden. Untersuchen Sie, ob das möglich ist.
+    loesung: |
+      Ansatz $g(x)=ax(x-14)$. Der Bereich beginnt bei $x=7-4{,}5=2{,}5$, dort muss $g(2{,}5)=3$ sein. (1 P)
+
+      $-28{,}75a=3$, also $a\approx-0{,}1043$ (1 P)
+
+      Höhe in der Mitte: $g(7)=-49a\approx5{,}11$ (1 P)
+
+      Die Halle muss mindestens etwa 5,11 m hoch werden. Das ist weniger als 5,5 m, es ist also möglich. (1 P)
+
+      Auch richtig: Mit der größten erlaubten Höhe ist $a=-\frac{5{,}5}{49}\approx-0{,}1122$ (zwei Punkte). Dann ist $g(2{,}5)\approx3{,}23$ (ein Punkt) und $3{,}23>3$, es ist möglich (ein Punkt).

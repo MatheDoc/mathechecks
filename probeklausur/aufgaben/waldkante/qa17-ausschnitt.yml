@@ -1,0 +1,24 @@
+id: waldkante-qa17-ausschnitt
+kurz: Ausschnitt einer Parabel
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Das Diagramm zeigt einen Ausschnitt des Graphen einer quadratischen Funktion $f$. Der Scheitelpunkt ist nicht zu sehen.
+
+  ![Ausschnitt des Graphen von $f$](qa17-ausschnitt.png){width=52 %}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__03]
+    punkte: 5
+    text: |
+      Bestimmen Sie die Gleichung von $f$ in faktorisierter Form und in Scheitelpunktform.
+    loesung: |
+      Nullstellen $-5$ und $-1$, also $f(x)=a(x+5)(x+1)$ (1 P)
+
+      Einsetzen von $(0\mid-10)$: $5a=-10$, also $a=-2$ (1 P)
+
+      $f(x)=-2(x+5)(x+1)$ (1 P)
+
+      Die Scheitelstelle liegt in der Mitte der Nullstellen bei $x=-3$. (1 P)
+
+      $f(-3)=-2\cdot2\cdot(-2)=8$, also $f(x)=-2(x+3)^2+8$ (1 P)

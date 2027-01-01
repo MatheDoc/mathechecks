@@ -1,0 +1,35 @@
+id: waldkante-qa18-eine-tabelle-zwei-funktionen
+kurz: Eine Tabelle, zwei Funktionen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Die Wertetabelle gehört zu zwei quadratischen Funktionen $f$ und $g$.
+  $$\begin{array}{c|ccccc}
+  x & -1 & 0 & 1 & 2 & 3\\ \hline
+  f(x) & 6 & 3 & 2 & 3 & 6\\
+  g(x) & -8 & 1 & 4 & 1 & -8
+  \end{array}$$
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Gleichungen von $f$ und $g$ in Scheitelpunktform.
+    loesung: |
+      Beide Zeilen sind symmetrisch zu $x=1$. Die Scheitelpunkte sind $(1\mid2)$ bei $f$ und $(1\mid4)$ bei $g$. (1 P)
+
+      Öffnungsfaktoren aus dem Wert eine Einheit neben dem Scheitelpunkt: $3-2=1$ bei $f$ und $1-4=-3$ bei $g$ (1 P)
+
+      $f(x)=(x-1)^2+2$ (1 P)
+
+      $g(x)=-3(x-1)^2+4$ (1 P)
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 2
+    text: |
+      Für eine dritte Funktion gilt $h(x)=f(x)+g(x)$. Auch $h$ ist quadratisch. Bestimmen Sie den Scheitelpunkt des Graphen von $h$.
+    loesung: |
+      Werte von $h$: $-2$, $4$, $6$, $4$, $-2$ (1 P)
+
+      Sie sind symmetrisch zu $x=1$, der Scheitelpunkt ist $(1\mid6)$. (1 P)
+
+      Auch richtig: $h(x)=-2(x-1)^2+6$ aus den Gleichungen von $f$ und $g$.

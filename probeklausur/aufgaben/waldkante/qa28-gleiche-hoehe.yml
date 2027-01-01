@@ -1,0 +1,31 @@
+id: waldkante-qa28-gleiche-hoehe
+kurz: Punkte auf gleicher Höhe
+teil: A
+anspruch: 3
+aehnlich: [waldkante-qa10-gleichung-aufstellen]
+firma: false
+einleitung: |
+  Durch drei Punkte ist eine Parabel oft schon festgelegt. Die gesuchten Parabeln sind Graphen quadratischer Funktionen.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 4
+    text: |
+      Eine Parabel verläuft durch die Punkte $A(1\mid3)$, $B(7\mid3)$ und $C(4\mid-6)$. Bestimmen Sie ihre Gleichung.
+    loesung: |
+      $A$ und $B$ liegen auf gleicher Höhe, die Scheitelstelle liegt deshalb in der Mitte bei $x=4$. (1 P)
+
+      $C$ ist also der Scheitelpunkt: $f(x)=a(x-4)^2-6$ (1 P)
+
+      $A$ einsetzen: $9a-6=3$ ergibt $a=1$. (1 P)
+
+      $f(x)=(x-4)^2-6$ (1 P)
+
+      Auch richtig: ein Gleichungssystem für $f(x)=ax^2+bx+c$ lösen, $f(x)=x^2-8x+10$ (Ansatz und drei Gleichungen zwei Punkte, $a$ und Ergebnis je ein Punkt).
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 2
+    text: |
+      Untersuchen Sie, ob es auch eine Parabel durch die Punkte $P(1\mid3)$, $Q(4\mid3)$ und $R(7\mid3)$ gibt.
+    loesung: |
+      Die drei Punkte haben dieselbe $y$-Koordinate. (1 P)
+
+      Eine quadratische Funktion nimmt denselben Wert höchstens zweimal an. Es gibt keine solche Parabel. (1 P)

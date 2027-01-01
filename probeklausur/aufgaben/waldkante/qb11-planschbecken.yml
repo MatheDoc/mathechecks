@@ -1,0 +1,70 @@
+id: waldkante-qb11-planschbecken
+kurz: Planschbecken
+teil: B
+anspruch: 2
+fest: true
+firma: false
+einleitung: |
+  Aus einem Planschbecken wird der Stöpsel gezogen. Alle 10 Minuten wird gemessen, wie hoch das Wasser noch steht. Der Wasserstand $h(t)$ in Zentimetern hängt quadratisch von der Zeit $t$ in Minuten ab.
+  $$\begin{array}{c|cccc}
+  t & 0 & 10 & 20 & 30\\ \hline
+  h(t) & 40 & 25{,}6 & 14{,}4 & 6{,}4
+  \end{array}$$
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie den Wasserstand nach 40 Minuten, ohne eine Gleichung von $h$ aufzustellen.
+    loesung: |
+      Erste Differenzen: $-14{,}4$; $-11{,}2$; $-8$ (1 P)
+
+      Die zweiten Differenzen sind immer $3{,}2$, die nächste erste Differenz ist also $-4{,}8$. (1 P)
+
+      $h(40)=6{,}4-4{,}8=1{,}6$: Das Wasser steht noch 1,6 cm hoch. (1 P)
+  - checks: [analysis__quadratische-funktionen__04]
+    punkte: 4
+    text: |
+      Nach 50 Minuten ist das Becken leer. Dort hat der Graph von $h$ seinen Scheitelpunkt. Bestimmen Sie eine Gleichung von $h$ in Scheitelpunktform und prüfen Sie sie mit einem weiteren Wert aus der Tabelle.
+
+      [Zur Kontrolle: $h(t)=0{,}016(t-50)^2$]
+    loesung: |
+      Scheitelpunkt $(50\mid0)$, also $h(t)=a(t-50)^2$ (1 P)
+
+      $h(0)=40$: $2\,500a=40$ (1 P)
+
+      $a=0{,}016$, also $h(t)=0{,}016(t-50)^2$ (1 P)
+
+      Zum Beispiel $h(20)=0{,}016\cdot900=14{,}4$, das stimmt mit der Tabelle überein. (1 P)
+  - checks: [analysis__quadratische-funktionen__09]
+    punkte: 3
+    text: |
+      Wandeln Sie die Gleichung von $h$ in die Normalform um. Deuten Sie die Zahl, die darin ohne $t$ steht, im Sachzusammenhang.
+    loesung: |
+      $h(t)=0{,}016(t^2-100t+2\,500)$ (1 P)
+
+      $h(t)=0{,}016t^2-1{,}6t+40$ (1 P)
+
+      $40=h(0)$ ist der Wasserstand in Zentimetern zu Beginn. (1 P)
+  - checks: [analysis__quadratische-funktionen__05]
+    punkte: 4
+    text: |
+      Das Becken der Nachbarn wird über einen Schlauch geleert. Sein Wasserstand in Zentimetern wird durch $w(t)=0{,}01t^2-1{,}3t+36$ beschrieben, bis es leer ist. Berechnen Sie, wie lange das dauert. Erklären Sie, warum die zweite Lösung der Gleichung nicht passt.
+    loesung: |
+      $0{,}01t^2-1{,}3t+36=0$, also $t^2-130t+3\,600=0$ (1 P)
+
+      $t_{1,2}=65\pm\sqrt{65^2-3\,600}=65\pm25$ (1 P)
+
+      $t_1=40$, $t_2=90$: Es dauert 40 Minuten. (1 P)
+
+      Nach 40 Minuten ist das Becken leer, danach beschreibt $w$ den Wasserstand nicht mehr. Die Werte zwischen 40 und 90 Minuten wären sogar negativ. (1 P)
+  - checks: [analysis__quadratische-funktionen__07]
+    optional: true
+    punkte: 3
+    text: |
+      Berechnen Sie, nach wie vielen Minuten das Wasser im ersten Becken nur noch ein Viertel so hoch steht wie zu Beginn.
+    loesung: |
+      $0{,}016(t-50)^2=10$ (1 P)
+
+      $(t-50)^2=625$, also $t_1=25$ und $t_2=75$ (1 P)
+
+      Nach 50 Minuten ist das Becken schon leer, also passt nur $t=25$: Es dauert 25 Minuten. (1 P)

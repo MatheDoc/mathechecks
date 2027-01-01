@@ -1,0 +1,29 @@
+id: waldkante-qa16-parabel-ohne-nullstellen
+kurz: Parabel ohne Nullstellen
+teil: A
+anspruch: 2
+aehnlich: [waldkante-qa2-gleichung-ablesen]
+firma: false
+einleitung: |
+  Das Diagramm zeigt den Graphen einer quadratischen Funktion $f$.
+
+  ![Graph von $f$](qa16-parabel-ohne-nullstellen.png){width=60 %}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__03]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Gleichung von $f$ in Scheitelpunktform.
+    loesung: |
+      Scheitelpunkt $S(-2\mid1)$, also $f(x)=a(x+2)^2+1$ (1 P)
+
+      Einsetzen von $(0\mid3)$: $4a+1=3$ (1 P)
+
+      $a=0{,}5$, also $f(x)=0{,}5(x+2)^2+1$ (1 P)
+  - checks: [analysis__quadratische-funktionen__03]
+    punkte: 2
+    text: |
+      Begründen Sie mit dem Graphen, dass sich die Gleichung von $f$ nicht in faktorisierter Form angeben lässt.
+    loesung: |
+      Die Parabel ist nach oben geöffnet und ihr tiefster Punkt liegt oberhalb der $x$-Achse. $f$ hat also keine Nullstelle. (1 P)
+
+      Die faktorisierte Form $a(x-x_1)(x-x_2)$ enthält die Nullstellen, ohne Nullstellen gibt es sie nicht. (1 P)

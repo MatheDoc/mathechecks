@@ -23,11 +23,11 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Mehrstufige Produktionsprozesse | 6 | 7 | 1 |
 | Produktlebenszyklus | 5 | 8 | 0 |
 | Lineare Funktionen | 10 | 15 | 4 |
-| Quadratische Funktionen | 12 | 21 | 12 |
+| Quadratische Funktionen | 12 | 0 | 0 |
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 114 | 79 |
+| **gesamt** | 136 | 93 | 67 |
 
 ## Binomialverteilung
 
@@ -225,18 +225,18 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Quadratische Zusammenhänge erkennen | A | 1 | 1 | 2 |  |
-| 2 | Graphen zuordnen | A | 1 | 1 | 2 |  |
-| 3 | Gleichung aus dem Graphen | A | 1 | 1 | 2 |  |
-| 4 | Wertetabelle und Gleichung | A und B | 1 | 1 | 2 | 2 |
-| 5 | Nullstellen mit der pq-Formel | A und B | 1 | 1 | 2 | 2 |
-| 6 | Nullstellen ohne pq-Formel | A | 1 | 1 | 2 |  |
-| 7 | Funktionswerte und Punktprobe | A und B | 2 | 3 | 1 | – |
-| 8 | Schnittpunkte | A und B | 1 | 2 | 2 | 1 |
-| 9 | Scheitelpunktform und faktorisierte Form | A und B | 1 | 1 | 2 | 2 |
-| 10 | Gleichung aufstellen | A und B | 1 | 2 | 2 | 1 |
-| 11 | Bögen und Flugbahnen | B | 1 | 1 |  | 2 |
-| 12 | Optimierung | A und B | 1 | 1 | 2 | 2 |
+| 1 | Quadratische Zusammenhänge erkennen | A | 3 | 1 | – |  |
+| 2 | Graphen zuordnen | A | 3 | 1 | – |  |
+| 3 | Gleichung aus dem Graphen | A | 3 | 1 | – |  |
+| 4 | Wertetabelle und Gleichung | A und B | 3 | 3 | – | – |
+| 5 | Nullstellen mit der pq-Formel | A und B | 3 | 3 | – | – |
+| 6 | Nullstellen ohne pq-Formel | A | 3 | 1 | – |  |
+| 7 | Funktionswerte und Punktprobe | A und B | 3 | 6 | – | – |
+| 8 | Schnittpunkte | A und B | 3 | 3 | – | – |
+| 9 | Scheitelpunktform und faktorisierte Form | A und B | 3 | 3 | – | – |
+| 10 | Gleichung aufstellen | A und B | 3 | 4 | – | – |
+| 11 | Bögen und Flugbahnen | B | 1 | 3 |  | – |
+| 12 | Optimierung | A und B | 3 | 3 | – | – |
 
 ## Zinseszinsrechnung
 

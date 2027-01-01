@@ -1,0 +1,33 @@
+id: waldkante-qa13-lueckentabelle
+kurz: Lückentabelle
+teil: A
+anspruch: 2
+aehnlich: [waldkante-qa4-wertetabelle]
+firma: false
+einleitung: |
+  In der Wertetabelle einer Funktion $f$ fehlt ein Wert.
+  $$\begin{array}{c|cccc}
+  x & 0 & 1 & 2 & 3\\ \hline
+  f(x) & 4 & 6 & ? & 16
+  \end{array}$$
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__01]
+    punkte: 3
+    text: |
+      Bestimmen Sie den fehlenden Wert so, dass die Tabelle zu einer quadratischen Funktion passt.
+    loesung: |
+      Mit $m$ als fehlendem Wert sind die ersten Differenzen $2$, $m-6$ und $16-m$. (1 P)
+
+      Die zweiten Differenzen müssen gleich sein: $(m-6)-2=(16-m)-(m-6)$ (1 P)
+
+      $m-8=22-2m$ ergibt $m=10$. (1 P)
+
+      Auch richtig: $c=4$ und die Gleichungen $a+b=2$ und $9a+3b=12$ ergeben $f(x)=x^2+x+4$, also $f(2)=10$ (Ansatz, Gleichung von $f$ und Wert je ein Punkt).
+  - checks: [analysis__quadratische-funktionen__01]
+    punkte: 2
+    text: |
+      Begründen Sie, dass die Tabelle zu keiner linearen Funktion passt, egal welcher Wert in der Lücke steht.
+    loesung: |
+      Bei einer linearen Funktion müsste der Wert in jedem Schritt um $2$ wachsen, denn $f(1)-f(0)=2$. (1 P)
+
+      Dann wäre $f(3)=4+3\cdot2=10$. In der Tabelle steht aber $16$. (1 P)

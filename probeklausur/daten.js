@@ -1404,6 +1404,61 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-qa12-fliesenmuster",
+   "kurz": "Fliesenmuster",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Ein quadratisches Muster besteht innen aus $n$ Reihen mit je $n$ hellen Fliesen. Ringsherum verläuft ein Rand aus dunklen Fliesen, der überall eine Fliese breit ist. Alle Fliesen sind gleich große Quadrate.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie die Anzahl $H(n)$ der hellen und die Anzahl $D(n)$ der dunklen Fliesen jeweils als Term an. Entscheiden Sie, ob die Anzahl linear oder quadratisch von $n$ abhängt.\n",
+     "loesung": "$H(n)=n^2$, das ist ein quadratischer Zusammenhang. (1 P)\n\nMit Rand sind es $n+2$ Reihen mit je $n+2$ Fliesen: $D(n)=(n+2)^2-n^2=4n+4$ (1 P)\n\n$n^2$ fällt weg, $D$ ist linear. (1 P)\n\nAuch richtig: $D(n)=4n+4$ direkt abzählen (vier Seiten mit je $n$ Fliesen und vier Ecken).\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „Von einem Muster zum nächstgrößeren kommen immer gleich viele Fliesen dazu.“ Beurteilen Sie diese Aussage getrennt für die hellen und die dunklen Fliesen.\n",
+     "loesung": "Dunkle Fliesen: Die Aussage stimmt, es kommen immer 4 dazu, an jeder Seite eine. (1 P)\n\nHelle Fliesen: Die Aussage ist falsch. Die Anzahlen sind $1$, $4$, $9$, es kommen erst 3, dann 5 dazu. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa15-gleiche-nullstellen",
+   "kurz": "Gleiche Nullstellen",
+   "teil": "A",
+   "anspruch": 1,
+   "aehnlich": [
+    "waldkante-qa1-graphen-zuordnen"
+   ],
+   "firma": false,
+   "einleitung": "Die Parabeln $A$, $B$ und $C$ im Diagramm haben dieselben Nullstellen. Zu ihnen gehören in anderer Reihenfolge diese Gleichungen:\n$$f_1(x)=0{,}5(x+4)^2-2 \\qquad f_2(x)=-0{,}5(x+2)(x+6) \\qquad f_3(x)=x^2+8x+12$$\n\n![Parabeln $A$, $B$ und $C$](qa15-gleiche-nullstellen.png){width=60 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__02"
+     ],
+     "punkte": 3,
+     "text": "Ordnen Sie jeder Parabel die passende Gleichung zu und begründen Sie Ihre Zuordnung.\n",
+     "loesung": "$C$ gehört zu $f_2$: Nur diese Parabel ist nach unten geöffnet. (1 P)\n\n$A$ gehört zu $f_1$: Der Scheitelpunkt ist $(-4\\mid-2)$. (1 P)\n\n$B$ gehört zu $f_3$: Die Parabel ist nach oben geöffnet und schmaler als $A$, denn der Öffnungsfaktor ist $1$ statt $0{,}5$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__02"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie die Gleichung einer weiteren Parabel an, die dieselben Nullstellen hat und breiter ist als $A$, $B$ und $C$. Begründen Sie, dass sie breiter ist.\n",
+     "loesung": "Zum Beispiel $f(x)=0{,}25(x+2)(x+6)$ mit den Nullstellen $-2$ und $-6$ (1 P)\n\nDer Betrag des Öffnungsfaktors ist kleiner als $0{,}5$, den kleinsten Betrag bei $A$, $B$ und $C$. (1 P)\n\nRichtig ist jede Gleichung $f(x)=a(x+2)(x+6)$ mit $-0{,}5<a<0{,}5$ und $a\\neq0$.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qa3-zusammenhaenge",
    "kurz": "Zusammenhänge erkennen",
    "teil": "A",
@@ -2922,6 +2977,116 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-qa13-lueckentabelle",
+   "kurz": "Lückentabelle",
+   "teil": "A",
+   "anspruch": 2,
+   "aehnlich": [
+    "waldkante-qa4-wertetabelle"
+   ],
+   "firma": false,
+   "einleitung": "In der Wertetabelle einer Funktion $f$ fehlt ein Wert.\n$$\\begin{array}{c|cccc}\nx & 0 & 1 & 2 & 3\\\\ \\hline\nf(x) & 4 & 6 & ? & 16\n\\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie den fehlenden Wert so, dass die Tabelle zu einer quadratischen Funktion passt.\n",
+     "loesung": "Mit $m$ als fehlendem Wert sind die ersten Differenzen $2$, $m-6$ und $16-m$. (1 P)\n\nDie zweiten Differenzen müssen gleich sein: $(m-6)-2=(16-m)-(m-6)$ (1 P)\n\n$m-8=22-2m$ ergibt $m=10$. (1 P)\n\nAuch richtig: $c=4$ und die Gleichungen $a+b=2$ und $9a+3b=12$ ergeben $f(x)=x^2+x+4$, also $f(2)=10$ (Ansatz, Gleichung von $f$ und Wert je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass die Tabelle zu keiner linearen Funktion passt, egal welcher Wert in der Lücke steht.\n",
+     "loesung": "Bei einer linearen Funktion müsste der Wert in jedem Schritt um $2$ wachsen, denn $f(1)-f(0)=2$. (1 P)\n\nDann wäre $f(3)=4+3\\cdot2=10$. In der Tabelle steht aber $16$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa14-parabel-ohne-skala",
+   "kurz": "Parabel ohne Skala",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Die Skizze zeigt den Graphen einer quadratischen Funktion $f$ mit $f(x)=ax^2+bx+c$. Auf den Achsen sind keine Zahlen angegeben.\n\n![Skizze des Graphen von $f$](qa14-parabel-ohne-skala.png){width=50 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__02"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie an, ob $a$ und $c$ positiv oder negativ sind und wie viele positive und negative Nullstellen $f$ hat. Begründen Sie jeweils kurz mit dem Graphen.\n",
+     "loesung": "$a<0$, denn die Parabel ist nach unten geöffnet. (1 P)\n\n$c<0$, denn der Graph schneidet die $y$-Achse unterhalb der $x$-Achse. (1 P)\n\nDer Graph schneidet die $x$-Achse zweimal rechts vom Ursprung, $f$ hat also zwei positive Nullstellen und keine negative. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__02"
+     ],
+     "punkte": 2,
+     "text": "Nur eine der drei Gleichungen kann zum Graphen gehören. Entscheiden Sie, welche das ist, indem Sie die beiden anderen ausschließen.\n$$\\begin{align*}\nf_1(x)&=-(x+2)(x+6)\\\\\nf_2(x)&=-0{,}5(x-2)(x-6)\\\\\nf_3(x)&=-0{,}5(x-4)^2-2\n\\end{align*}$$\n",
+     "loesung": "$f_1$ hat die negativen Nullstellen $-2$ und $-6$, das passt nicht zum Graphen. (1 P)\n\nDer Scheitelpunkt zu $f_3$ ist $(4\\mid-2)$. Er liegt unterhalb der $x$-Achse, im Bild liegt er oberhalb. Also gehört $f_2$ zum Graphen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa16-parabel-ohne-nullstellen",
+   "kurz": "Parabel ohne Nullstellen",
+   "teil": "A",
+   "anspruch": 2,
+   "aehnlich": [
+    "waldkante-qa2-gleichung-ablesen"
+   ],
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt den Graphen einer quadratischen Funktion $f$.\n\n![Graph von $f$](qa16-parabel-ohne-nullstellen.png){width=60 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Gleichung von $f$ in Scheitelpunktform.\n",
+     "loesung": "Scheitelpunkt $S(-2\\mid1)$, also $f(x)=a(x+2)^2+1$ (1 P)\n\nEinsetzen von $(0\\mid3)$: $4a+1=3$ (1 P)\n\n$a=0{,}5$, also $f(x)=0{,}5(x+2)^2+1$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__03"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie mit dem Graphen, dass sich die Gleichung von $f$ nicht in faktorisierter Form angeben lässt.\n",
+     "loesung": "Die Parabel ist nach oben geöffnet und ihr tiefster Punkt liegt oberhalb der $x$-Achse. $f$ hat also keine Nullstelle. (1 P)\n\nDie faktorisierte Form $a(x-x_1)(x-x_2)$ enthält die Nullstellen, ohne Nullstellen gibt es sie nicht. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa18-eine-tabelle-zwei-funktionen",
+   "kurz": "Eine Tabelle, zwei Funktionen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Die Wertetabelle gehört zu zwei quadratischen Funktionen $f$ und $g$.\n$$\\begin{array}{c|ccccc}\nx & -1 & 0 & 1 & 2 & 3\\\\ \\hline\nf(x) & 6 & 3 & 2 & 3 & 6\\\\\ng(x) & -8 & 1 & 4 & 1 & -8\n\\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__04"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Gleichungen von $f$ und $g$ in Scheitelpunktform.\n",
+     "loesung": "Beide Zeilen sind symmetrisch zu $x=1$. Die Scheitelpunkte sind $(1\\mid2)$ bei $f$ und $(1\\mid4)$ bei $g$. (1 P)\n\nÖffnungsfaktoren aus dem Wert eine Einheit neben dem Scheitelpunkt: $3-2=1$ bei $f$ und $1-4=-3$ bei $g$ (1 P)\n\n$f(x)=(x-1)^2+2$ (1 P)\n\n$g(x)=-3(x-1)^2+4$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__04"
+     ],
+     "punkte": 2,
+     "text": "Für eine dritte Funktion gilt $h(x)=f(x)+g(x)$. Auch $h$ ist quadratisch. Bestimmen Sie den Scheitelpunkt des Graphen von $h$.\n",
+     "loesung": "Werte von $h$: $-2$, $4$, $6$, $4$, $-2$ (1 P)\n\nSie sind symmetrisch zu $x=1$, der Scheitelpunkt ist $(1\\mid6)$. (1 P)\n\nAuch richtig: $h(x)=-2(x-1)^2+6$ aus den Gleichungen von $f$ und $g$.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qa2-gleichung-ablesen",
    "kurz": "Gleichung ablesen",
    "teil": "A",
@@ -2945,6 +3110,110 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Geben Sie an, für welche Zahlen $c$ die Gleichung $f(x)=c$ genau zwei Lösungen hat. Begründen Sie mit dem Graphen.\n",
      "loesung": "Die Lösungen sind die Stellen, an denen die Parabel die Höhe $c$ hat. (1 P)\n\nDer tiefste Punkt liegt bei $-4$ und die Parabel ist nach oben geöffnet. Zwei Lösungen gibt es deshalb für $c>-4$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa22-anzahl-der-nullstellen",
+   "kurz": "Anzahl der Nullstellen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Wie viele Nullstellen eine quadratische Funktion hat, lässt sich oft schon am Term erkennen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie an, wie viele Nullstellen die Funktionen haben. Begründen Sie jeweils.\n$$f(x)=-2(x-4)^2-3 \\qquad g(x)=4(x+6)^2 \\qquad h(x)=x^2+7x$$\n",
+     "loesung": "$f$ hat keine Nullstelle: $-2(x-4)^2$ ist nie positiv, also ist $f(x)$ immer höchstens $-3$. (1 P)\n\n$g$ hat eine Nullstelle: Das Quadrat ist nur für $x=-6$ null. (1 P)\n\n$h$ hat zwei Nullstellen: $h(x)=x(x+7)$, jeder der beiden Faktoren kann null werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Die Funktion $k$ mit $k(x)=-2(x-4)^2+e$ hat die Nullstellen $1$ und $7$. Bestimmen Sie die Zahl $e$.\n",
+     "loesung": "$k(1)=-2\\cdot(-3)^2+e=0$ (1 P)\n\n$e=18$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa23-gemeinsame-nullstelle",
+   "kurz": "Gemeinsame Nullstelle",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=5x^2-80$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Zeigen Sie, dass $f$ und die Funktion $g$ mit $g(x)=x^2+4x$ genau eine gemeinsame Nullstelle haben.\n",
+     "loesung": "$f$: $5x^2=80$, also $x^2=16$ mit den Lösungen $4$ und $-4$ (1 P)\n\n$g$: $x(x+4)=0$ mit den Lösungen $0$ und $-4$ (1 P)\n\nNur $-4$ kommt beide Male vor. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie alle Zahlen $k$, für die $f$ und die Funktion $h$ mit $h(x)=(x-k)(x-5)$ eine gemeinsame Nullstelle haben.\n",
+     "loesung": "$h$ hat die Nullstellen $k$ und $5$. Wegen $f(5)=45$ ist $5$ keine Nullstelle von $f$. (1 P)\n\nAlso muss $k$ eine Nullstelle von $f$ sein: $k=4$ oder $k=-4$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa26-welche-form-hilft",
+   "kurz": "Welche Form hilft?",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Eine quadratische Funktion $f$ wird durch drei verschiedene Terme beschrieben:\n$$\\begin{align*}\nf(x)&=-2x^2+4x+30\\\\\nf(x)&=-2(x-1)^2+32\\\\\nf(x)&=-2(x+3)(x-5)\n\\end{align*}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__09"
+     ],
+     "punkte": 2,
+     "text": "Zeigen Sie, dass alle drei Terme dieselbe Funktion beschreiben.\n",
+     "loesung": "$-2(x-1)^2+32=-2(x^2-2x+1)+32=-2x^2+4x+30$ (1 P)\n\n$-2(x+3)(x-5)=-2(x^2-2x-15)=-2x^2+4x+30$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__09"
+     ],
+     "punkte": 3,
+     "text": "Beantworten Sie jede Frage mit dem Term, an dem sich die Antwort am schnellsten ablesen lässt. Nennen Sie jeweils diesen Term.\n\n- Wo schneidet der Graph die $y$-Achse?\n- Welches ist der größte Funktionswert?\n- Für welche $x$ sind die Funktionswerte positiv?\n",
+     "loesung": "Normalform $-2x^2+4x+30$: Der Graph schneidet die $y$-Achse bei $30$. (1 P)\n\nScheitelpunktform $-2(x-1)^2+32$: Der größte Funktionswert ist $32$. (1 P)\n\nFaktorisierte Form $-2(x+3)(x-5)$: Die Nullstellen sind $-3$ und $5$. Die Parabel ist nach unten geöffnet, also sind die Werte für $-3<x<5$ positiv. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa29-beruehrt-die-x-achse",
+   "kurz": "Parabel berührt die x-Achse",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gesucht sind quadratische Funktionen, deren Graph die $x$-Achse bei $x=-5$ berührt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10"
+     ],
+     "punkte": 3,
+     "text": "Der Graph einer solchen Funktion verläuft durch den Punkt $P(-2\\mid-18)$. Bestimmen Sie ihre Gleichung.\n",
+     "loesung": "Der Scheitelpunkt ist $(-5\\mid0)$, also $f(x)=a(x+5)^2$. (1 P)\n\n$P$ einsetzen: $9a=-18$ (1 P)\n\n$a=-2$, also $f(x)=-2(x+5)^2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass kein solcher Graph sowohl durch $Q(0\\mid5)$ als auch durch $R(3\\mid-5)$ verläuft.\n",
+     "loesung": "Weil der Graph die $x$-Achse nur berührt, liegt er bis auf den Berührpunkt ganz oberhalb oder ganz unterhalb der $x$-Achse. (1 P)\n\n$Q$ liegt oberhalb und $R$ unterhalb der $x$-Achse, beides zugleich ist nicht möglich. (1 P)\n\nAuch richtig: $25a=5$ und $64a=-5$ widersprechen sich.\n"
     }
    ]
   },
@@ -4603,6 +4872,224 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Eine andere Parabel verläuft durch die Punkte $A(0\\mid2)$, $B(1\\mid3)$ und $C(2\\mid8)$. Bestimmen Sie ihre Gleichung in Normalform.\n",
      "loesung": "$g(x)=ax^2+bx+c$; aus $A$ folgt $c=2$. (1 P)\n\n$B$: $a+b+2=3$, also $a+b=1$ (1 P)\n\n$C$: $4a+2b+2=8$, also $2a+b=3$ (1 P)\n\nZweite Gleichung minus erste: $a=2$, dann $b=-1$. Es ist $g(x)=2x^2-x+2$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa11-materialseilbahn",
+   "kurz": "Materialseilbahn",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Eine kleine Seilbahn bringt Material einen Hang hinauf. Das Seil wird annähernd durch $f(x)=0{,}1x^2-0{,}5x+4{,}5$ beschrieben, der Hang durch $h(x)=0{,}5x+1$, jeweils für $0\\le x\\le10$. Eine Einheit entspricht 4 Metern.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__07"
+     ],
+     "punkte": 2,
+     "text": "An den Stellen $x=0$ und $x=10$ ist das Seil an senkrechten Stützen befestigt, die auf dem Hang stehen. Berechnen Sie, wie hoch die beiden Stützen sind.\n",
+     "loesung": "$f(0)-h(0)=4{,}5-1=3{,}5$: Die erste Stütze ist 14 m hoch. (1 P)\n\n$f(10)-h(10)=9{,}5-6=3{,}5$: Auch die zweite Stütze ist 14 m hoch. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Stelle, an der der senkrechte Abstand zwischen Seil und Hang am kleinsten ist, und geben Sie diesen Abstand in Metern an.\n",
+     "loesung": "Abstand: $d(x)=f(x)-h(x)=0{,}1x^2-x+3{,}5$ (1 P)\n\nWegen $0{,}1>0$ ist der Graph von $d$ nach oben geöffnet, der Scheitelpunkt ist sein tiefster Punkt. (1 P)\n\n$x_S=-\\frac{-1}{2\\cdot0{,}1}=5$ (1 P)\n\n$d(5)=2{,}5-5+3{,}5=1$: Der kleinste senkrechte Abstand beträgt 4 m. (1 P)\n\nAuch richtig: $x_S$ als Mitte der Stellen $0$ und $10$ bestimmen, weil $d(0)=d(10)$ gilt.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa17-ausschnitt",
+   "kurz": "Ausschnitt einer Parabel",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt einen Ausschnitt des Graphen einer quadratischen Funktion $f$. Der Scheitelpunkt ist nicht zu sehen.\n\n![Ausschnitt des Graphen von $f$](qa17-ausschnitt.png){width=52 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__03"
+     ],
+     "punkte": 5,
+     "text": "Bestimmen Sie die Gleichung von $f$ in faktorisierter Form und in Scheitelpunktform.\n",
+     "loesung": "Nullstellen $-5$ und $-1$, also $f(x)=a(x+5)(x+1)$ (1 P)\n\nEinsetzen von $(0\\mid-10)$: $5a=-10$, also $a=-2$ (1 P)\n\n$f(x)=-2(x+5)(x+1)$ (1 P)\n\nDie Scheitelstelle liegt in der Mitte der Nullstellen bei $x=-3$. (1 P)\n\n$f(-3)=-2\\cdot2\\cdot(-2)=8$, also $f(x)=-2(x+3)^2+8$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa19-weit-ausserhalb",
+   "kurz": "Weit außerhalb der Tabelle",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $f$.\n$$\\begin{array}{c|cccccc}\nx & -2 & -1 & 0 & 1 & 2 & 3\\\\ \\hline\nf(x) & -8 & 0 & 4 & 4 & 0 & -8\n\\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__04"
+     ],
+     "punkte": 5,
+     "text": "Berechnen Sie $f(19)$.\n",
+     "loesung": "Nullstellen $-1$ und $2$ (1 P)\n\nAnsatz: $f(x)=a(x+1)(x-2)$ (1 P)\n\n$f(0)=4$: $-2a=4$, also $a=-2$ (1 P)\n\n$f(19)=-2\\cdot20\\cdot17$ (1 P)\n\n$f(19)=-680$ (1 P)\n\nAuch richtig: Normalform mit $c=4$ (ein Punkt), $a+b=0$ und $a-b=-4$ (ein Punkt), also $f(x)=-2x^2+2x+4$ (ein Punkt); Einsetzen und Ergebnis je ein Punkt.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa20-bilderrahmen",
+   "kurz": "Bilderrahmen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Ein Bild ist 30 cm breit und 50 cm hoch. Es bekommt einen Rahmen, der auf allen vier Seiten gleich breit ist und außen an das Bild anschließt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__05"
+     ],
+     "punkte": 5,
+     "text": "Bild und Rahmen bedecken zusammen eine Fläche von 2 400 cm². Berechnen Sie, wie breit der Rahmen ist.\n",
+     "loesung": "Mit $x$ als Breite des Rahmens in cm ist das Bild mit Rahmen $(30+2x)$ cm breit und $(50+2x)$ cm hoch. (1 P)\n\n$(30+2x)(50+2x)=2\\,400$ (1 P)\n\n$4x^2+160x-900=0$, also $x^2+40x-225=0$ (1 P)\n\n$x_{1,2}=-20\\pm\\sqrt{400+225}=-20\\pm25$ (1 P)\n\n$x_1=5$, $x_2=-45$; eine negative Breite gibt es nicht. Der Rahmen ist 5 cm breit. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa21-eine-nullstelle-bekannt",
+   "kurz": "Eine Nullstelle bekannt",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Für jede Zahl $p$ ist eine Funktion $f$ mit $f(x)=x^2+px-14$ gegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Für einen bestimmten Wert von $p$ ist $2$ eine Nullstelle von $f$. Bestimmen Sie diesen Wert und die zweite Nullstelle.\n",
+     "loesung": "$f(2)=0$: $4+2p-14=0$, also $p=5$ (1 P)\n\n$x^2+5x-14=0$ ergibt $x_{1,2}=-\\frac{5}{2}\\pm\\sqrt{\\frac{25}{4}+14}=-\\frac{5}{2}\\pm\\frac{9}{2}$. (1 P)\n\nDie zweite Nullstelle ist $-7$. (1 P)\n\nAuch richtig: Aus $f(x)=(x-2)(x-x_2)$ folgt $2x_2=-14$, also $x_2=-7$, und daraus $p=5$.\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__05"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „Egal welche Zahl man für $p$ einsetzt, $f$ hat immer zwei Nullstellen.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "In der pq-Formel steht unter der Wurzel $\\left(\\frac{p}{2}\\right)^2+14$. (1 P)\n\nEin Quadrat ist nie negativ, der Wert ist also immer mindestens $14$ und damit positiv. Die Aussage ist richtig. (1 P)\n\nAuch richtig: Es ist $f(0)=-14<0$ und die Parabel ist nach oben geöffnet, sie schneidet die $x$-Achse deshalb zweimal.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa24-zwei-parabeln",
+   "kurz": "Gemeinsame Punkte zweier Parabeln",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Zwei Parabeln können sich schneiden, berühren oder aneinander vorbei verlaufen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__08"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Schnittpunkte der Graphen von $f$ und $g$.\n$$f(x)=2x^2-2x-10 \\qquad g(x)=x^2+x+8$$\n",
+     "loesung": "$2x^2-2x-10=x^2+x+8$, also $x^2-3x-18=0$ (1 P)\n\n$x_{1,2}=\\frac{3}{2}\\pm\\sqrt{\\frac{9}{4}+18}=\\frac{3}{2}\\pm\\frac{9}{2}$ (1 P)\n\n$x_1=-3$, $x_2=6$ (1 P)\n\nEinsetzen in $g$: $S_1(-3\\mid14)$ und $S_2(6\\mid50)$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__08"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass zwei verschiedene Parabeln nie drei gemeinsame Punkte haben. Beide Parabeln sind Graphen quadratischer Funktionen.\n",
+     "loesung": "Beim Gleichsetzen der Terme entsteht eine Gleichung, in der höchstens $x^2$ vorkommt. (1 P)\n\nSie hat höchstens zwei Lösungen, denn beide Seiten stimmen nicht überall überein. Mehr als zwei gemeinsame Punkte gibt es also nicht. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa25-gerade-durch-den-scheitelpunkt",
+   "kurz": "Gerade durch den Scheitelpunkt",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=(x+3)^2+2$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__08"
+     ],
+     "punkte": 5,
+     "text": "Eine Gerade mit der Steigung $4$ verläuft durch den Scheitelpunkt des Graphen von $f$. Berechnen Sie, in welchem Punkt sie den Graphen ein zweites Mal schneidet.\n",
+     "loesung": "Scheitelpunkt: $S(-3\\mid2)$ (1 P)\n\nGerade: $2=4\\cdot(-3)+b$ ergibt $b=14$, also $g(x)=4x+14$. (1 P)\n\n$(x+3)^2+2=4x+14$, also $x^2+2x-3=0$ (1 P)\n\n$x_{1,2}=-1\\pm\\sqrt{1+3}=-1\\pm2$, also $x_1=-3$ und $x_2=1$ (1 P)\n\nDer zweite Schnittpunkt ist $(1\\mid18)$. (1 P)\n\nAuch richtig: Mit $g(x)=4(x+3)+2$ entsteht $(x+3)^2=4(x+3)$, also $x+3=0$ oder $x+3=4$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa27-verschobene-parabel",
+   "kurz": "Verschobene Parabel",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=x^2-6x+2$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__09"
+     ],
+     "punkte": 4,
+     "text": "Der Graph von $f$ wird um $3$ Einheiten nach rechts und um $2$ Einheiten nach oben verschoben. Bestimmen Sie die Gleichung der neuen Parabel in Normalform.\n",
+     "loesung": "$f(x)=x^2-6x+9-9+2$ (1 P)\n\n$f(x)=(x-3)^2-7$ (1 P)\n\nDer Scheitelpunkt wandert von $(3\\mid-7)$ zu $(6\\mid-5)$: $g(x)=(x-6)^2-5$ (1 P)\n\n$g(x)=x^2-12x+31$ (1 P)\n\nAuch richtig: $g(x)=f(x-3)+2=(x-3)^2-6(x-3)+2+2$ ausmultiplizieren (Ansatz zwei Punkte, Ausmultiplizieren und Ergebnis je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa28-gleiche-hoehe",
+   "kurz": "Punkte auf gleicher Höhe",
+   "teil": "A",
+   "anspruch": 3,
+   "aehnlich": [
+    "waldkante-qa10-gleichung-aufstellen"
+   ],
+   "firma": false,
+   "einleitung": "Durch drei Punkte ist eine Parabel oft schon festgelegt. Die gesuchten Parabeln sind Graphen quadratischer Funktionen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10"
+     ],
+     "punkte": 4,
+     "text": "Eine Parabel verläuft durch die Punkte $A(1\\mid3)$, $B(7\\mid3)$ und $C(4\\mid-6)$. Bestimmen Sie ihre Gleichung.\n",
+     "loesung": "$A$ und $B$ liegen auf gleicher Höhe, die Scheitelstelle liegt deshalb in der Mitte bei $x=4$. (1 P)\n\n$C$ ist also der Scheitelpunkt: $f(x)=a(x-4)^2-6$ (1 P)\n\n$A$ einsetzen: $9a-6=3$ ergibt $a=1$. (1 P)\n\n$f(x)=(x-4)^2-6$ (1 P)\n\nAuch richtig: ein Gleichungssystem für $f(x)=ax^2+bx+c$ lösen, $f(x)=x^2-8x+10$ (Ansatz und drei Gleichungen zwei Punkte, $a$ und Ergebnis je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10"
+     ],
+     "punkte": 2,
+     "text": "Untersuchen Sie, ob es auch eine Parabel durch die Punkte $P(1\\mid3)$, $Q(4\\mid3)$ und $R(7\\mid3)$ gibt.\n",
+     "loesung": "Die drei Punkte haben dieselbe $y$-Koordinate. (1 P)\n\nEine quadratische Funktion nimmt denselben Wert höchstens zweimal an. Es gibt keine solche Parabel. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qa30-mosaik",
+   "kurz": "Mosaik",
+   "teil": "A",
+   "anspruch": 3,
+   "aehnlich": [
+    "waldkante-qa9-regenrinne"
+   ],
+   "firma": false,
+   "einleitung": "Eine 12 dm breite Wand bekommt zwei Mosaikfelder, die direkt nebeneinander liegen und zusammen die ganze Breite einnehmen. Das linke Feld ist ein Quadrat mit der Seitenlänge $x$ dm, das rechte ein Rechteck mit der Höhe 6 dm.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "punkte": 5,
+     "text": "Die Mosaiksteine sind teuer, deshalb sollen beide Felder zusammen möglichst wenig Fläche haben. Bestimmen Sie die passende Seitenlänge des Quadrats und den kleinsten gesamten Flächeninhalt.\n",
+     "loesung": "Das Rechteck ist $(12-x)$ dm breit. (1 P)\n\n$A(x)=x^2+6\\cdot(12-x)=x^2-6x+72$ (1 P)\n\nWegen $1>0$ ist der Graph von $A$ nach oben geöffnet, der Scheitelpunkt ist sein tiefster Punkt. (1 P)\n\n$x_S=-\\frac{-6}{2\\cdot1}=3$: Das Quadrat muss 3 dm lange Seiten haben. (1 P)\n\n$A(3)=9-18+72=63$: Der kleinste Flächeninhalt beträgt 63 dm². (1 P)\n\nAuch richtig: quadratische Ergänzung $A(x)=(x-3)^2+63$.\n"
     }
    ]
   },
@@ -7567,6 +8054,92 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-qb11-planschbecken",
+   "kurz": "Planschbecken",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "firma": false,
+   "einleitung": "Aus einem Planschbecken wird der Stöpsel gezogen. Alle 10 Minuten wird gemessen, wie hoch das Wasser noch steht. Der Wasserstand $h(t)$ in Zentimetern hängt quadratisch von der Zeit $t$ in Minuten ab.\n$$\\begin{array}{c|cccc}\nt & 0 & 10 & 20 & 30\\\\ \\hline\nh(t) & 40 & 25{,}6 & 14{,}4 & 6{,}4\n\\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie den Wasserstand nach 40 Minuten, ohne eine Gleichung von $h$ aufzustellen.\n",
+     "loesung": "Erste Differenzen: $-14{,}4$; $-11{,}2$; $-8$ (1 P)\n\nDie zweiten Differenzen sind immer $3{,}2$, die nächste erste Differenz ist also $-4{,}8$. (1 P)\n\n$h(40)=6{,}4-4{,}8=1{,}6$: Das Wasser steht noch 1,6 cm hoch. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__04"
+     ],
+     "punkte": 4,
+     "text": "Nach 50 Minuten ist das Becken leer. Dort hat der Graph von $h$ seinen Scheitelpunkt. Bestimmen Sie eine Gleichung von $h$ in Scheitelpunktform und prüfen Sie sie mit einem weiteren Wert aus der Tabelle.\n\n[Zur Kontrolle: $h(t)=0{,}016(t-50)^2$]\n",
+     "loesung": "Scheitelpunkt $(50\\mid0)$, also $h(t)=a(t-50)^2$ (1 P)\n\n$h(0)=40$: $2\\,500a=40$ (1 P)\n\n$a=0{,}016$, also $h(t)=0{,}016(t-50)^2$ (1 P)\n\nZum Beispiel $h(20)=0{,}016\\cdot900=14{,}4$, das stimmt mit der Tabelle überein. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__09"
+     ],
+     "punkte": 3,
+     "text": "Wandeln Sie die Gleichung von $h$ in die Normalform um. Deuten Sie die Zahl, die darin ohne $t$ steht, im Sachzusammenhang.\n",
+     "loesung": "$h(t)=0{,}016(t^2-100t+2\\,500)$ (1 P)\n\n$h(t)=0{,}016t^2-1{,}6t+40$ (1 P)\n\n$40=h(0)$ ist der Wasserstand in Zentimetern zu Beginn. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__05"
+     ],
+     "punkte": 4,
+     "text": "Das Becken der Nachbarn wird über einen Schlauch geleert. Sein Wasserstand in Zentimetern wird durch $w(t)=0{,}01t^2-1{,}3t+36$ beschrieben, bis es leer ist. Berechnen Sie, wie lange das dauert. Erklären Sie, warum die zweite Lösung der Gleichung nicht passt.\n",
+     "loesung": "$0{,}01t^2-1{,}3t+36=0$, also $t^2-130t+3\\,600=0$ (1 P)\n\n$t_{1,2}=65\\pm\\sqrt{65^2-3\\,600}=65\\pm25$ (1 P)\n\n$t_1=40$, $t_2=90$: Es dauert 40 Minuten. (1 P)\n\nNach 40 Minuten ist das Becken leer, danach beschreibt $w$ den Wasserstand nicht mehr. Die Werte zwischen 40 und 90 Minuten wären sogar negativ. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__07"
+     ],
+     "optional": true,
+     "punkte": 3,
+     "text": "Berechnen Sie, nach wie vielen Minuten das Wasser im ersten Becken nur noch ein Viertel so hoch steht wie zu Beginn.\n",
+     "loesung": "$0{,}016(t-50)^2=10$ (1 P)\n\n$(t-50)^2=625$, also $t_1=25$ und $t_2=75$ (1 P)\n\nNach 50 Minuten ist das Becken schon leer, also passt nur $t=25$: Es dauert 25 Minuten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qb13-tabelle-und-nullstellen",
+   "kurz": "Tabelle und Nullstellen",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In dieser Aufgabe geht es um verschiedene quadratische Funktionen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Nullstellen von $f$ mit $f(x)=0{,}6x^2-4{,}2x+3{,}9$. Runden Sie auf zwei Nachkommastellen.\n",
+     "loesung": "$0{,}6x^2-4{,}2x+3{,}9=0$, geteilt durch $0{,}6$: $x^2-7x+6{,}5=0$ (1 P)\n\n$x_{1,2}=3{,}5\\pm\\sqrt{3{,}5^2-6{,}5}=3{,}5\\pm\\sqrt{5{,}75}$ (1 P)\n\n$x_1\\approx1{,}10$, $x_2\\approx5{,}90$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__04"
+     ],
+     "punkte": 4,
+     "text": "Die Wertetabelle gehört zu einer quadratischen Funktion $g$. Bestimmen Sie die Gleichung von $g$ in Scheitelpunktform und in faktorisierter Form.\n$$\\begin{array}{c|cccccc}\nx & -4 & -2 & 0 & 2 & 4 & 6\\\\ \\hline\ng(x) & -6 & 0 & 3{,}6 & 4{,}8 & 3{,}6 & 0\n\\end{array}$$\n",
+     "loesung": "Die Werte sind symmetrisch zu $x=2$, der Scheitelpunkt ist $(2\\mid4{,}8)$. (1 P)\n\nAnsatz $g(x)=a(x-2)^2+4{,}8$ mit $g(0)=3{,}6$: $4a=-1{,}2$, also $a=-0{,}3$ (1 P)\n\n$g(x)=-0{,}3(x-2)^2+4{,}8$ (1 P)\n\nNullstellen $-2$ und $6$: $g(x)=-0{,}3(x+2)(x-6)$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__09"
+     ],
+     "punkte": 3,
+     "text": "Für eine Zahl $c$ ist $h(x)=0{,}8x^2-5{,}6x+c$. Bestimmen Sie $c$ so, dass der kleinste Funktionswert von $h$ genau $2$ ist.\n",
+     "loesung": "$x_S=-\\frac{-5{,}6}{2\\cdot0{,}8}=3{,}5$ (1 P)\n\n$h(3{,}5)=9{,}8-19{,}6+c=c-9{,}8$ (1 P)\n\n$c-9{,}8=2$ ergibt $c=11{,}8$. (1 P)\n\nAuch richtig: quadratische Ergänzung $h(x)=0{,}8(x-3{,}5)^2-9{,}8+c$.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb2-parabel-und-geraden",
    "kurz": "Scheitelpunkt und Schnittpunkte",
    "teil": "B",
@@ -9333,6 +9906,88 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-qb10-kuerbisfeld",
+   "kurz": "Kürbisfeld",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": false,
+   "einleitung": "Ein Bauernhof kann seine Kürbisse jetzt ernten oder noch wachsen lassen. Heute würde die Ernte 360 kg bringen, mit jeder Woche kommen 40 kg dazu. Der Preis liegt heute bei 3,80 € je kg, sinkt aber mit jeder Woche um 0,20 € je kg. Der Hof erntet alle Kürbisse auf einmal und verkauft sie sofort. Dabei ist $t$ die Zeit in Wochen ab heute, $0\\le t\\le12$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie eine Funktion $E$ auf, die die Einnahmen in Euro in Abhängigkeit von $t$ beschreibt, und geben Sie sie in Normalform an.\n\n[Zur Kontrolle: $E(t)=-8t^2+80t+1\\,368$]\n",
+     "loesung": "Ernte in kg: $360+40t$ (1 P)\n\nPreis in € je kg: $3{,}8-0{,}2t$ (1 P)\n\nEinnahmen sind Menge mal Preis: $E(t)=(360+40t)(3{,}8-0{,}2t)$ (1 P)\n\n$E(t)=1\\,368-72t+152t-8t^2=-8t^2+80t+1\\,368$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "punkte": 4,
+     "text": "Ermitteln Sie, wann der Hof ernten sollte, um möglichst viel einzunehmen. Geben Sie auch die Einnahmen und den Preis zu diesem Zeitpunkt an.\n\n[Zur Kontrolle: Die größten Einnahmen betragen 1 568 €.]\n",
+     "loesung": "Wegen $-8<0$ ist der Graph nach unten geöffnet, der Scheitelpunkt ist der höchste Punkt. (1 P)\n\n$t_S=-\\frac{80}{2\\cdot(-8)}=5$: Der Hof sollte in 5 Wochen ernten. (1 P)\n\n$E(5)=-200+400+1\\,368=1\\,568$: Die Einnahmen betragen 1 568 €. (1 P)\n\n$3{,}8-0{,}2\\cdot5=2{,}8$: Der Preis beträgt dann 2,80 € je kg. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__07"
+     ],
+     "punkte": 3,
+     "text": "Der Hof möchte mindestens 1 500 € einnehmen. Berechnen Sie, in welchem Zeitraum er dafür ernten muss.\n",
+     "loesung": "$-8t^2+80t+1\\,368=1\\,500$, also $t^2-10t+16{,}5=0$ (1 P)\n\n$t_{1,2}=5\\pm\\sqrt{8{,}5}$, also $t_1\\approx2{,}08$ und $t_2\\approx7{,}92$ (1 P)\n\nDazwischen sind die Einnahmen höher, denn die Parabel ist nach unten geöffnet. Er muss etwa 2,1 bis 7,9 Wochen ab heute ernten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "optional": true,
+     "punkte": 3,
+     "text": "Ein Händler möchte die gesamte Ernte in genau 9 Wochen kaufen und bietet dafür schon heute einen festen Preis je Kilogramm an. Bestimmen Sie, wie hoch dieser Preis mindestens sein muss, damit der Hof mehr einnimmt als bei der besten Ernte ohne den Händler.\n",
+     "loesung": "Ernte in 9 Wochen: $360+40\\cdot9=720$, also 720 kg (1 P)\n\nDie Einnahmen müssen größer sein als 1 568 €: $1\\,568:720\\approx2{,}178$ (1 P)\n\nDer Händler muss mindestens 2,18 € je kg zahlen; bei 2,17 € wären es nur 1 562,40 €. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qb12-zirkus",
+   "kurz": "Im Zirkus",
+   "teil": "B",
+   "anspruch": 3,
+   "aehnlich": [
+    "waldkante-qb4-motocross"
+   ],
+   "firma": false,
+   "einleitung": "In einem Zirkus wird eine Artistin aus einem großen Rohr geschossen und landet in einem Netz. Ihre Flugbahn wird annähernd durch $f(x)=-0{,}05x^2+1{,}6x+2$ beschrieben. Eine Einheit entspricht einem Meter, die $x$-Achse liegt auf dem Boden und der Flug beginnt bei $x=0$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__11"
+     ],
+     "punkte": 4,
+     "text": "Das Netz ist in 3 m Höhe waagerecht gespannt und reicht von $x=27$ bis $x=35$. Prüfen Sie, ob die Artistin im Netz landet.\n",
+     "loesung": "$-0{,}05x^2+1{,}6x+2=3$, also $x^2-32x+20=0$ (1 P)\n\n$x_{1,2}=16\\pm\\sqrt{236}$, also $x_1\\approx0{,}64$ und $x_2\\approx31{,}36$ (1 P)\n\nBei $x_1$ steigt sie noch, sie erreicht die Höhe des Netzes von oben bei $x\\approx31{,}36$. (1 P)\n\nWegen $27<31{,}36<35$ landet sie im Netz. (1 P)\n\nAuch richtig: $f(27)=8{,}75>3$ und $f(35)=-3{,}25<3$, dazwischen fällt die Bahn. Sie trifft also zwischen $x=27$ und $x=35$ auf die Höhe 3 m (Werte je ein Punkt, Fallen und Folgerung je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__11"
+     ],
+     "punkte": 2,
+     "text": "An der Stelle $x=20$ hängt ein Scheinwerfer, seine Unterkante ist 15,5 m über dem Boden. Zwischen Flugbahn und Scheinwerfer muss senkrecht mindestens 1 m Platz sein. Prüfen Sie, ob das erfüllt ist.\n",
+     "loesung": "$f(20)=-20+32+2=14$ (1 P)\n\nDer Abstand beträgt $15{,}5-14=1{,}5$, also 1,5 m. Die Bedingung ist erfüllt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10",
+      "analysis__quadratische-funktionen__11"
+     ],
+     "punkte": 4,
+     "text": "Der Eingang des Zirkuszelts hat die Form eines Parabelbogens. Er ist am Boden 6 m breit und in der Mitte 3,6 m hoch. Der Ursprung eines neuen Koordinatensystems liegt auf dem Boden genau in der Mitte des Eingangs. Bestimmen Sie eine Gleichung des Bogens und berechnen Sie, auf welcher Breite der Eingang mindestens 2 m hoch ist.\n",
+     "loesung": "Scheitelpunkt $(0\\mid3{,}6)$, also $g(x)=ax^2+3{,}6$ (1 P)\n\n$g(3)=0$: $9a+3{,}6=0$ ergibt $a=-0{,}4$, also $g(x)=-0{,}4x^2+3{,}6$. (1 P)\n\n$-0{,}4x^2+3{,}6=2$, also $x^2=4$ mit $x_1=-2$ und $x_2=2$ (1 P)\n\nDer Eingang ist auf einer Breite von 4 m mindestens 2 m hoch. (1 P)\n\nAuch richtig: Nullstellen $-3$ und $3$, also $g(x)=a(x+3)(x-3)$ mit $g(0)=3{,}6$.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-qb3-rechteck",
    "kurz": "Rechteck unter einer Geraden",
    "teil": "B",
@@ -9389,6 +10044,64 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Für eine Zahl $t>0$ ist $g(x)=0{,}5x^2-tx$. Bestimmen Sie $t$ so, dass die Nullstellen von $g$ den Abstand $7$ haben.\n",
      "loesung": "$x(0{,}5x-t)=0$ (1 P)\n\n$x_1=0$, $x_2=2t$ (1 P)\n\n$2t=7$, also $t=3{,}5$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qb9-fahrradhalle",
+   "kurz": "Fahrradhalle",
+   "teil": "B",
+   "anspruch": 3,
+   "aehnlich": [
+    "waldkante-qa8-stahlbogen"
+   ],
+   "fest": true,
+   "firma": false,
+   "einleitung": "Am Bahnhof wird eine Halle für Fahrräder geplant. Ihr Querschnitt ist ein Parabelbogen, der am Boden 14 m breit ist. 1 m vom linken Rand entfernt ist die Halle 1,56 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter, der Ursprung liegt am linken Rand auf dem Boden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10",
+      "analysis__quadratische-funktionen__11"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie eine Gleichung der Funktion $f$, die den Bogen beschreibt, in Normalform.\n\n[Zur Kontrolle: $f(x)=-0{,}12x^2+1{,}68x$]\n",
+     "loesung": "Nullstellen $0$ und $14$, also $f(x)=ax(x-14)$ (1 P)\n\n$f(1)=1{,}56$ ergibt $-13a=1{,}56$. (1 P)\n\n$a=-0{,}12$ (1 P)\n\n$f(x)=-0{,}12x(x-14)=-0{,}12x^2+1{,}68x$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__11"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, wie hoch die Halle in der Mitte ist.\n",
+     "loesung": "Die Mitte liegt bei $x=7$. (1 P)\n\n$f(7)=-0{,}12\\cdot49+1{,}68\\cdot7=5{,}88$: Die Halle ist in der Mitte 5,88 m hoch. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__08",
+      "analysis__quadratische-funktionen__11"
+     ],
+     "punkte": 3,
+     "text": "In der verglasten Rückwand verläuft eine gerade Strebe. Sie beginnt am linken Rand auf dem Boden und steigt je Meter, waagerecht gemessen, um 0,6 m an. Berechnen Sie den Punkt, in dem sie den Bogen trifft.\n",
+     "loesung": "Strebe: $s(x)=0{,}6x$; Ansatz $-0{,}12x^2+1{,}68x=0{,}6x$ (1 P)\n\n$x(-0{,}12x+1{,}08)=0$ ergibt $x_1=0$ (Anfang der Strebe) und $x_2=9$. (1 P)\n\n$s(9)=5{,}4$: Sie trifft den Bogen im Punkt $(9\\mid5{,}4)$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__11"
+     ],
+     "punkte": 4,
+     "text": "Genau in der Mitte der Halle sollen drei Reihen doppelstöckiger Fahrradständer stehen. Jede Reihe ist 2 m tief, dazwischen liegen zwei Gänge von je 2,2 m Breite. Über dem gesamten Bereich muss die Halle mindestens 2,8 m hoch sein. Prüfen Sie, ob das möglich ist.\n",
+     "loesung": "Breite des Bereichs: $3\\cdot2+2\\cdot2{,}2=10{,}4$, also 10,4 m (1 P)\n\nEr beginnt bei $x=7-5{,}2=1{,}8$ und endet bei $x=12{,}2$. Dort ist der Bogen über dem Bereich am niedrigsten. (1 P)\n\n$f(1{,}8)=-0{,}12\\cdot1{,}8^2+1{,}68\\cdot1{,}8\\approx2{,}64$ (1 P)\n\nWegen $2{,}64<2{,}8$ ist es nicht möglich. (1 P)\n\nAuch richtig: $f(x)=2{,}8$ hat die Lösungen $x_1\\approx1{,}93$ und $x_2\\approx12{,}07$. In 2,8 m Höhe ist der Bogen nur etwa 10,13 m breit, das ist weniger als 10,4 m.\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__10",
+      "analysis__quadratische-funktionen__11"
+     ],
+     "optional": true,
+     "punkte": 4,
+     "text": "Ein anderer Entwurf ist am Boden ebenfalls 14 m breit und hat auch die Form einer Parabel. Diese Halle soll über einem 9 m breiten Bereich genau in der Mitte überall mindestens 3 m hoch sein, darf aber insgesamt höchstens 5,5 m hoch werden. Untersuchen Sie, ob das möglich ist.\n",
+     "loesung": "Ansatz $g(x)=ax(x-14)$. Der Bereich beginnt bei $x=7-4{,}5=2{,}5$, dort muss $g(2{,}5)=3$ sein. (1 P)\n\n$-28{,}75a=3$, also $a\\approx-0{,}1043$ (1 P)\n\nHöhe in der Mitte: $g(7)=-49a\\approx5{,}11$ (1 P)\n\nDie Halle muss mindestens etwa 5,11 m hoch werden. Das ist weniger als 5,5 m, es ist also möglich. (1 P)\n\nAuch richtig: Mit der größten erlaubten Höhe ist $a=-\\frac{5{,}5}{49}\\approx-0{,}1122$ (zwei Punkte). Dann ist $g(2{,}5)\\approx3{,}23$ (ein Punkt) und $3{,}23>3$, es ist möglich (ein Punkt).\n"
     }
    ]
   },
@@ -10315,6 +11028,42 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Eine Drogeriekette kauft alle Kulturbeutel, die daraus noch hergestellt werden. Sie verlangt von $E_1$ und $E_2$ gleich viele ME. Ermitteln Sie die Mengen der drei Modelle.\n",
      "loesung": "Mit $x$ ME von $E_1$, $x$ ME von $E_2$ und $z$ ME von $E_3$: $2x+x+4z=100$ und $x+2x+5z=110$ (1 P)\n\n$3x+4z=100$ und $3x+5z=110$, die Differenz ergibt $z=10$. (1 P)\n\n$3x=60$, also $x=20$ (1 P)\n\nEs werden 20 ME von $E_1$, 20 ME von $E_2$ und 10 ME von $E_3$ hergestellt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-qb14-zwei-boote",
+   "kurz": "Zwei Boote",
+   "teil": "B",
+   "anspruch": 4,
+   "fest": true,
+   "firma": false,
+   "einleitung": "Ein Boot ist 10 km östlich einer Boje und fährt mit 6 km/h genau auf die Boje zu. Zur selben Zeit startet ein zweites Boot an der Boje und fährt mit 8 km/h nach Norden. Dabei ist $t$ die Zeit in Stunden seit dem Start, $0\\le t\\le1{,}5$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "punkte": 3,
+     "text": "Die Funktion $D$ gibt das Quadrat des Abstands der beiden Boote in km² an. Stellen Sie eine Gleichung von $D$ auf.\n\n[Zur Kontrolle: $D(t)=100t^2-120t+100$]\n",
+     "loesung": "Nach $t$ Stunden ist das erste Boot $(10-6t)$ km und das zweite $8t$ km von der Boje entfernt. (1 P)\n\nDie beiden Strecken stehen senkrecht aufeinander, nach dem Satz des Pythagoras ist $D(t)=(10-6t)^2+(8t)^2$. (1 P)\n\n$D(t)=100-120t+36t^2+64t^2=100t^2-120t+100$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__12"
+     ],
+     "punkte": 4,
+     "text": "Der Abstand ist am kleinsten, wenn sein Quadrat am kleinsten ist. Ermitteln Sie, nach wie vielen Minuten sich die Boote am nächsten sind und wie groß ihr Abstand dann ist.\n",
+     "loesung": "Wegen $100>0$ ist der Graph von $D$ nach oben geöffnet, der Scheitelpunkt ist sein tiefster Punkt. (1 P)\n\n$t_S=-\\frac{-120}{2\\cdot100}=0{,}6$ (1 P)\n\n$0{,}6\\cdot60=36$: Nach 36 Minuten sind sich die Boote am nächsten. (1 P)\n\n$D(0{,}6)=36-72+100=64$, der Abstand beträgt $\\sqrt{64}=8$, also 8 km. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__quadratische-funktionen__07"
+     ],
+     "optional": true,
+     "punkte": 4,
+     "text": "Die Funkgeräte der Boote reichen 9 km weit. Berechnen Sie, in welchem Zeitraum sich die Boote gegenseitig erreichen können. Geben Sie ihn in Minuten nach dem Start an.\n",
+     "loesung": "Abstand 9 km bedeutet $D(t)=81$. (1 P)\n\n$100t^2-120t+19=0$, also $t^2-1{,}2t+0{,}19=0$ (1 P)\n\n$t_{1,2}=0{,}6\\pm\\sqrt{0{,}17}$, also $t_1\\approx0{,}188$ und $t_2\\approx1{,}012$ (1 P)\n\nDazwischen ist der Abstand kleiner als 9 km. Die Boote erreichen sich von etwa 11,3 Minuten bis etwa 60,7 Minuten nach dem Start. (1 P)\n"
     }
    ]
   },

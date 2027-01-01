@@ -1,0 +1,28 @@
+id: waldkante-qa29-beruehrt-die-x-achse
+kurz: Parabel berührt die x-Achse
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gesucht sind quadratische Funktionen, deren Graph die $x$-Achse bei $x=-5$ berührt.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 3
+    text: |
+      Der Graph einer solchen Funktion verläuft durch den Punkt $P(-2\mid-18)$. Bestimmen Sie ihre Gleichung.
+    loesung: |
+      Der Scheitelpunkt ist $(-5\mid0)$, also $f(x)=a(x+5)^2$. (1 P)
+
+      $P$ einsetzen: $9a=-18$ (1 P)
+
+      $a=-2$, also $f(x)=-2(x+5)^2$ (1 P)
+  - checks: [analysis__quadratische-funktionen__10]
+    punkte: 2
+    text: |
+      Begründen Sie, dass kein solcher Graph sowohl durch $Q(0\mid5)$ als auch durch $R(3\mid-5)$ verläuft.
+    loesung: |
+      Weil der Graph die $x$-Achse nur berührt, liegt er bis auf den Berührpunkt ganz oberhalb oder ganz unterhalb der $x$-Achse. (1 P)
+
+      $Q$ liegt oberhalb und $R$ unterhalb der $x$-Achse, beides zugleich ist nicht möglich. (1 P)
+
+      Auch richtig: $25a=5$ und $64a=-5$ widersprechen sich.

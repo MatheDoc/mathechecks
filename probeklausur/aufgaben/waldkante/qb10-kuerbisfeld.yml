@@ -1,0 +1,58 @@
+id: waldkante-qb10-kuerbisfeld
+kurz: Kürbisfeld
+teil: B
+anspruch: 3
+fest: true
+firma: false
+einleitung: |
+  Ein Bauernhof kann seine Kürbisse jetzt ernten oder noch wachsen lassen. Heute würde die Ernte 360 kg bringen, mit jeder Woche kommen 40 kg dazu. Der Preis liegt heute bei 3,80 € je kg, sinkt aber mit jeder Woche um 0,20 € je kg. Der Hof erntet alle Kürbisse auf einmal und verkauft sie sofort. Dabei ist $t$ die Zeit in Wochen ab heute, $0\le t\le12$.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 4
+    text: |
+      Stellen Sie eine Funktion $E$ auf, die die Einnahmen in Euro in Abhängigkeit von $t$ beschreibt, und geben Sie sie in Normalform an.
+
+      [Zur Kontrolle: $E(t)=-8t^2+80t+1\,368$]
+    loesung: |
+      Ernte in kg: $360+40t$ (1 P)
+
+      Preis in € je kg: $3{,}8-0{,}2t$ (1 P)
+
+      Einnahmen sind Menge mal Preis: $E(t)=(360+40t)(3{,}8-0{,}2t)$ (1 P)
+
+      $E(t)=1\,368-72t+152t-8t^2=-8t^2+80t+1\,368$ (1 P)
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 4
+    text: |
+      Ermitteln Sie, wann der Hof ernten sollte, um möglichst viel einzunehmen. Geben Sie auch die Einnahmen und den Preis zu diesem Zeitpunkt an.
+
+      [Zur Kontrolle: Die größten Einnahmen betragen 1 568 €.]
+    loesung: |
+      Wegen $-8<0$ ist der Graph nach unten geöffnet, der Scheitelpunkt ist der höchste Punkt. (1 P)
+
+      $t_S=-\frac{80}{2\cdot(-8)}=5$: Der Hof sollte in 5 Wochen ernten. (1 P)
+
+      $E(5)=-200+400+1\,368=1\,568$: Die Einnahmen betragen 1 568 €. (1 P)
+
+      $3{,}8-0{,}2\cdot5=2{,}8$: Der Preis beträgt dann 2,80 € je kg. (1 P)
+  - checks: [analysis__quadratische-funktionen__07]
+    punkte: 3
+    text: |
+      Der Hof möchte mindestens 1 500 € einnehmen. Berechnen Sie, in welchem Zeitraum er dafür ernten muss.
+    loesung: |
+      $-8t^2+80t+1\,368=1\,500$, also $t^2-10t+16{,}5=0$ (1 P)
+
+      $t_{1,2}=5\pm\sqrt{8{,}5}$, also $t_1\approx2{,}08$ und $t_2\approx7{,}92$ (1 P)
+
+      Dazwischen sind die Einnahmen höher, denn die Parabel ist nach unten geöffnet. Er muss etwa 2,1 bis 7,9 Wochen ab heute ernten. (1 P)
+  - checks: [analysis__quadratische-funktionen__12]
+    optional: true
+    punkte: 3
+    text: |
+      Ein Händler möchte die gesamte Ernte in genau 9 Wochen kaufen und bietet dafür schon heute einen festen Preis je Kilogramm an. Bestimmen Sie, wie hoch dieser Preis mindestens sein muss, damit der Hof mehr einnimmt als bei der besten Ernte ohne den Händler.
+    loesung: |
+      Ernte in 9 Wochen: $360+40\cdot9=720$, also 720 kg (1 P)
+
+      Die Einnahmen müssen größer sein als 1 568 €: $1\,568:720\approx2{,}178$ (1 P)
+
+      Der Händler muss mindestens 2,18 € je kg zahlen; bei 2,17 € wären es nur 1 562,40 €. (1 P)

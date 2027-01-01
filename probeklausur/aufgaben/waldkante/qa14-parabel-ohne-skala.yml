@@ -1,0 +1,33 @@
+id: waldkante-qa14-parabel-ohne-skala
+kurz: Parabel ohne Skala
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Die Skizze zeigt den Graphen einer quadratischen Funktion $f$ mit $f(x)=ax^2+bx+c$. Auf den Achsen sind keine Zahlen angegeben.
+
+  ![Skizze des Graphen von $f$](qa14-parabel-ohne-skala.png){width=50 %}
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__02]
+    punkte: 3
+    text: |
+      Geben Sie an, ob $a$ und $c$ positiv oder negativ sind und wie viele positive und negative Nullstellen $f$ hat. Begründen Sie jeweils kurz mit dem Graphen.
+    loesung: |
+      $a<0$, denn die Parabel ist nach unten geöffnet. (1 P)
+
+      $c<0$, denn der Graph schneidet die $y$-Achse unterhalb der $x$-Achse. (1 P)
+
+      Der Graph schneidet die $x$-Achse zweimal rechts vom Ursprung, $f$ hat also zwei positive Nullstellen und keine negative. (1 P)
+  - checks: [analysis__quadratische-funktionen__02]
+    punkte: 2
+    text: |
+      Nur eine der drei Gleichungen kann zum Graphen gehören. Entscheiden Sie, welche das ist, indem Sie die beiden anderen ausschließen.
+      $$\begin{align*}
+      f_1(x)&=-(x+2)(x+6)\\
+      f_2(x)&=-0{,}5(x-2)(x-6)\\
+      f_3(x)&=-0{,}5(x-4)^2-2
+      \end{align*}$$
+    loesung: |
+      $f_1$ hat die negativen Nullstellen $-2$ und $-6$, das passt nicht zum Graphen. (1 P)
+
+      Der Scheitelpunkt zu $f_3$ ist $(4\mid-2)$. Er liegt unterhalb der $x$-Achse, im Bild liegt er oberhalb. Also gehört $f_2$ zum Graphen. (1 P)

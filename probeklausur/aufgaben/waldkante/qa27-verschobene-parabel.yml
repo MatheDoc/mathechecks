@@ -1,0 +1,22 @@
+id: waldkante-qa27-verschobene-parabel
+kurz: Verschobene Parabel
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^2-6x+2$.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__09]
+    punkte: 4
+    text: |
+      Der Graph von $f$ wird um $3$ Einheiten nach rechts und um $2$ Einheiten nach oben verschoben. Bestimmen Sie die Gleichung der neuen Parabel in Normalform.
+    loesung: |
+      $f(x)=x^2-6x+9-9+2$ (1 P)
+
+      $f(x)=(x-3)^2-7$ (1 P)
+
+      Der Scheitelpunkt wandert von $(3\mid-7)$ zu $(6\mid-5)$: $g(x)=(x-6)^2-5$ (1 P)
+
+      $g(x)=x^2-12x+31$ (1 P)
+
+      Auch richtig: $g(x)=f(x-3)+2=(x-3)^2-6(x-3)+2+2$ ausmultiplizieren (Ansatz zwei Punkte, Ausmultiplizieren und Ergebnis je ein Punkt).

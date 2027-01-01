@@ -1,0 +1,25 @@
+id: waldkante-qa30-mosaik
+kurz: Mosaik
+teil: A
+anspruch: 3
+aehnlich: [waldkante-qa9-regenrinne]
+firma: false
+einleitung: |
+  Eine 12 dm breite Wand bekommt zwei Mosaikfelder, die direkt nebeneinander liegen und zusammen die ganze Breite einnehmen. Das linke Feld ist ein Quadrat mit der Seitenlänge $x$ dm, das rechte ein Rechteck mit der Höhe 6 dm.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 5
+    text: |
+      Die Mosaiksteine sind teuer, deshalb sollen beide Felder zusammen möglichst wenig Fläche haben. Bestimmen Sie die passende Seitenlänge des Quadrats und den kleinsten gesamten Flächeninhalt.
+    loesung: |
+      Das Rechteck ist $(12-x)$ dm breit. (1 P)
+
+      $A(x)=x^2+6\cdot(12-x)=x^2-6x+72$ (1 P)
+
+      Wegen $1>0$ ist der Graph von $A$ nach oben geöffnet, der Scheitelpunkt ist sein tiefster Punkt. (1 P)
+
+      $x_S=-\frac{-6}{2\cdot1}=3$: Das Quadrat muss 3 dm lange Seiten haben. (1 P)
+
+      $A(3)=9-18+72=63$: Der kleinste Flächeninhalt beträgt 63 dm². (1 P)
+
+      Auch richtig: quadratische Ergänzung $A(x)=(x-3)^2+63$.

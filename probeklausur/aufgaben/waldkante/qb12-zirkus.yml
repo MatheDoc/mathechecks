@@ -1,0 +1,45 @@
+id: waldkante-qb12-zirkus
+kurz: Im Zirkus
+teil: B
+anspruch: 3
+aehnlich: [waldkante-qb4-motocross]
+firma: false
+einleitung: |
+  In einem Zirkus wird eine Artistin aus einem großen Rohr geschossen und landet in einem Netz. Ihre Flugbahn wird annähernd durch $f(x)=-0{,}05x^2+1{,}6x+2$ beschrieben. Eine Einheit entspricht einem Meter, die $x$-Achse liegt auf dem Boden und der Flug beginnt bei $x=0$.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 4
+    text: |
+      Das Netz ist in 3 m Höhe waagerecht gespannt und reicht von $x=27$ bis $x=35$. Prüfen Sie, ob die Artistin im Netz landet.
+    loesung: |
+      $-0{,}05x^2+1{,}6x+2=3$, also $x^2-32x+20=0$ (1 P)
+
+      $x_{1,2}=16\pm\sqrt{236}$, also $x_1\approx0{,}64$ und $x_2\approx31{,}36$ (1 P)
+
+      Bei $x_1$ steigt sie noch, sie erreicht die Höhe des Netzes von oben bei $x\approx31{,}36$. (1 P)
+
+      Wegen $27<31{,}36<35$ landet sie im Netz. (1 P)
+
+      Auch richtig: $f(27)=8{,}75>3$ und $f(35)=-3{,}25<3$, dazwischen fällt die Bahn. Sie trifft also zwischen $x=27$ und $x=35$ auf die Höhe 3 m (Werte je ein Punkt, Fallen und Folgerung je ein Punkt).
+  - checks: [analysis__quadratische-funktionen__11]
+    punkte: 2
+    text: |
+      An der Stelle $x=20$ hängt ein Scheinwerfer, seine Unterkante ist 15,5 m über dem Boden. Zwischen Flugbahn und Scheinwerfer muss senkrecht mindestens 1 m Platz sein. Prüfen Sie, ob das erfüllt ist.
+    loesung: |
+      $f(20)=-20+32+2=14$ (1 P)
+
+      Der Abstand beträgt $15{,}5-14=1{,}5$, also 1,5 m. Die Bedingung ist erfüllt. (1 P)
+  - checks: [analysis__quadratische-funktionen__10, analysis__quadratische-funktionen__11]
+    punkte: 4
+    text: |
+      Der Eingang des Zirkuszelts hat die Form eines Parabelbogens. Er ist am Boden 6 m breit und in der Mitte 3,6 m hoch. Der Ursprung eines neuen Koordinatensystems liegt auf dem Boden genau in der Mitte des Eingangs. Bestimmen Sie eine Gleichung des Bogens und berechnen Sie, auf welcher Breite der Eingang mindestens 2 m hoch ist.
+    loesung: |
+      Scheitelpunkt $(0\mid3{,}6)$, also $g(x)=ax^2+3{,}6$ (1 P)
+
+      $g(3)=0$: $9a+3{,}6=0$ ergibt $a=-0{,}4$, also $g(x)=-0{,}4x^2+3{,}6$. (1 P)
+
+      $-0{,}4x^2+3{,}6=2$, also $x^2=4$ mit $x_1=-2$ und $x_2=2$ (1 P)
+
+      Der Eingang ist auf einer Breite von 4 m mindestens 2 m hoch. (1 P)
+
+      Auch richtig: Nullstellen $-3$ und $3$, also $g(x)=a(x+3)(x-3)$ mit $g(0)=3{,}6$.

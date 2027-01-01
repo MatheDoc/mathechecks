@@ -53,7 +53,9 @@ with sync_playwright() as p:
 
         pg = seite()
         for lb in a.lernbereiche:
-            pg.click(f'[data-alle="{lb}"]')
+            knopf = pg.locator(f'[data-alle="{lb}"]')
+            if knopf.inner_text() == "Alle wählen":   # Quadratische Funktionen sind schon vorausgewählt
+                knopf.click()
         ansehen(pg)
         print(w, "Auswahl: Formelfehler", pg.locator("mjx-merror").count(), "Seite zu breit um",
               pg.evaluate("(m=>m.scrollWidth-m.clientWidth)(document.querySelector('.mitte'))"))

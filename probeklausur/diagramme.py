@@ -59,6 +59,16 @@ funktionsgraph(OUT / "qb4-motocross.png",
 funktionsgraph(OUT / "qb6-parabeln-im-diagramm.png",
                [Kurve(lambda x: -0.5 * (x + 3) * (x - 2), "$p$"), Kurve(lambda x: 0.75 * (x - 1) ** 2 - 2, "$q$")],
                xlim=(-6, 6), ylim=(-4, 5), groesse=(9.33, 7), **XY)
+funktionsgraph(OUT / "qa14-parabel-ohne-skala.png", [Kurve(lambda x: -0.5 * (x - 2) * (x - 6), "$f$", bei_x=5.4)],
+               xlim=(-2, 9), ylim=(-8, 4), groesse=(8, 6), skizze=True, xachse="$x$", yachse="$y$")
+funktionsgraph(OUT / "qa15-gleiche-nullstellen.png",
+               [Kurve(lambda x: 0.5 * (x + 4) ** 2 - 2, "$A$"), Kurve(lambda x: (x + 2) * (x + 6), "$B$"),
+                Kurve(lambda x: -0.5 * (x + 2) * (x + 6), "$C$")],
+               xlim=(-9, 1), ylim=(-5, 5), groesse=(8, 8), **XY)
+funktionsgraph(OUT / "qa16-parabel-ohne-nullstellen.png", [Kurve(lambda x: 0.5 * (x + 2) ** 2 + 1, "$f$")],
+               xlim=(-7, 3), ylim=(-1, 7), groesse=(8.75, 7), **XY)
+funktionsgraph(OUT / "qa17-ausschnitt.png", [Kurve(lambda x: -2 * (x + 5) * (x + 1), "$f$", bei_x=-5.6)],
+               xlim=(-7, 2), ylim=(-11, 4), groesse=(7, 8), **{**XY, "yhaupt": 2})
 
 # Hypothesentests
 from diagramme import histogramm_binomial  # noqa: E402

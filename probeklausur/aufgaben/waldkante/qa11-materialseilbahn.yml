@@ -1,0 +1,30 @@
+id: waldkante-qa11-materialseilbahn
+kurz: Materialseilbahn
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Eine kleine Seilbahn bringt Material einen Hang hinauf. Das Seil wird annähernd durch $f(x)=0{,}1x^2-0{,}5x+4{,}5$ beschrieben, der Hang durch $h(x)=0{,}5x+1$, jeweils für $0\le x\le10$. Eine Einheit entspricht 4 Metern.
+teilaufgaben:
+  - checks: [analysis__quadratische-funktionen__07]
+    punkte: 2
+    text: |
+      An den Stellen $x=0$ und $x=10$ ist das Seil an senkrechten Stützen befestigt, die auf dem Hang stehen. Berechnen Sie, wie hoch die beiden Stützen sind.
+    loesung: |
+      $f(0)-h(0)=4{,}5-1=3{,}5$: Die erste Stütze ist 14 m hoch. (1 P)
+
+      $f(10)-h(10)=9{,}5-6=3{,}5$: Auch die zweite Stütze ist 14 m hoch. (1 P)
+  - checks: [analysis__quadratische-funktionen__12]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Stelle, an der der senkrechte Abstand zwischen Seil und Hang am kleinsten ist, und geben Sie diesen Abstand in Metern an.
+    loesung: |
+      Abstand: $d(x)=f(x)-h(x)=0{,}1x^2-x+3{,}5$ (1 P)
+
+      Wegen $0{,}1>0$ ist der Graph von $d$ nach oben geöffnet, der Scheitelpunkt ist sein tiefster Punkt. (1 P)
+
+      $x_S=-\frac{-1}{2\cdot0{,}1}=5$ (1 P)
+
+      $d(5)=2{,}5-5+3{,}5=1$: Der kleinste senkrechte Abstand beträgt 4 m. (1 P)
+
+      Auch richtig: $x_S$ als Mitte der Stellen $0$ und $10$ bestimmen, weil $d(0)=d(10)$ gilt.
