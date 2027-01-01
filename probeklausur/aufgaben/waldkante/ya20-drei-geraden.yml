@@ -1,0 +1,27 @@
+id: waldkante-ya20-drei-geraden
+kurz: Drei Geraden, ein Punkt
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ya7-schnitt-zweier-geraden]
+einleitung: |
+  Gegeben sind die linearen Funktionen $f(x)=0{,}5x+4$ und $g(x)=-2x-6$. Für jede Zahl $m$ ist außerdem die Funktion $h(x)=mx+8$ gegeben.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__08]
+    punkte: 4
+    text: |
+      Bestimmen Sie $m$ so, dass sich die Graphen von $f$, $g$ und $h$ in einem gemeinsamen Punkt schneiden.
+    loesung: |
+      $0{,}5x+4=-2x-6$, also $2{,}5x=-10$ und $x=-4$ (1 P)
+
+      $f(-4)=2$, die Graphen von $f$ und $g$ schneiden sich in $S(-4\mid2)$. (1 P)
+
+      Der Graph von $h$ muss durch $S$ verlaufen: $-4m+8=2$ (1 P)
+
+      $m=1{,}5$ (1 P)
+  - checks: [analysis__lineare-funktionen__08]
+    punkte: 1
+    text: |
+      Geben Sie an, für welchen Wert von $m$ sich die Graphen von $f$ und $h$ nicht schneiden.
+    loesung: |
+      Für $m=0{,}5$, dann sind die Graphen parallel. (1 P)

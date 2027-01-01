@@ -1,0 +1,30 @@
+id: waldkante-ya22-aufstieg-zum-gipfel
+kurz: Aufstieg zum Gipfel
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Eine Wandergruppe startet um 8 Uhr in einer Höhe von 900 m. Sie gewinnt in jeder Stunde 300 m an Höhe. Der Gipfel liegt 2 100 m hoch.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 3
+    text: |
+      Geben Sie die Gleichung einer linearen Funktion $h$ an, die die Höhe in m nach $t$ Stunden beschreibt, und berechnen Sie, um wie viel Uhr die Gruppe ohne Pause den Gipfel erreicht.
+    loesung: |
+      $h(t)=300t+900$ (1 P)
+
+      $300t+900=2\,100$ ergibt $t=4$. (1 P)
+
+      Die Gruppe erreicht den Gipfel um 12 Uhr. (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 3
+    text: |
+      Die Gruppe macht um 10 Uhr eine halbe Stunde Pause und steigt danach genauso schnell weiter. Bestimmen Sie die Gleichung einer linearen Funktion, die die Höhe nach der Pause beschreibt. Dabei ist $t$ weiterhin die Zeit in Stunden seit 8 Uhr.
+    loesung: |
+      Um 10 Uhr ist die Gruppe $900+2\cdot300=1\,500$ m hoch, also auch um 10.30 Uhr, das heißt bei $t=2{,}5$. (1 P)
+
+      Die Steigung ist wieder $300$: $1\,500=300\cdot2{,}5+b$, also $b=750$ (1 P)
+
+      $y=300t+750$ (1 P)
+
+      Auch richtig: In jeder Höhe ist die Gruppe eine halbe Stunde später, also 150 m niedriger als ohne Pause: $300t+900-150$.

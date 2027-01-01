@@ -227,6 +227,40 @@ funktionsgraph(OUT / "ya3-gleichung-ablesen.png", [Kurve(lambda x: -0.75 * x + 2
 funktionsgraph(OUT / "yb1-fallschirmsprung.png", [Kurve(lambda t: -5 * t + 900, "$h$", von=0, bis=180, bei_x=60)],
                xlim=(0, 200), ylim=(0, 1000), xhaupt=20, xneben=10, yhaupt=100, yneben=50, groesse=(9, 6.5),
                xachse="Zeit $t$ in s", yachse="Höhe in m")
+funktionsgraph(OUT / "ya12-geraden-ohne-skala.png",
+               [Kurve(lambda x: 0.8 * x + 2, "$A$", bei_x=3.5), Kurve(lambda x: -1.2 * x + 3, "$B$", bei_x=-1.5), Kurve(lambda x: 0.8 * x - 2.5, "$C$", bei_x=5)],
+               xlim=(-5, 6), ylim=(-5, 6), groesse=(8, 6.5), skizze=True, xachse="$x$", yachse="$y$")
+funktionsgraph(OUT / "ya13-parallelogramm.png",
+               [Kurve(lambda x: -0.5 * x + 4, "$a$", stil="-", bei_x=5), Kurve(lambda x: 1.5 * x - 4, "$b$", stil="-", bei_x=5),
+                Kurve(lambda x: -0.5 * x - 1, "$c$", stil="-", bei_x=5), Kurve(lambda x: 1.5 * x + 4, "$d$", stil="-", bei_x=-4)],
+               xlim=(-6, 6), ylim=(-5, 6), groesse=(9, 8.25), **XY)
+funktionsgraph(OUT / "ya14-ausschnitt-einer-geraden.png", [Kurve(lambda x: -1.5 * x + 16, "$f$")],
+               xlim=(4, 12), ylim=(-2, 11), groesse=(6.5, 7.5), **{**XY, "yhaupt": 2})
+funktionsgraph(OUT / "ya15-radtour.png", [Kurve(lambda t: -18 * t + 60, "$f$", von=0, bis=10 / 3, bei_x=1.5)],
+               xlim=(0, 4), ylim=(0, 70), xhaupt=1, xneben=0.5, yhaupt=10, yneben=5, groesse=(9, 6.5),
+               xachse="Zeit $t$ in h", yachse="Entfernung in km")
+
+
+def staebchen(name, muster):
+    """Quadratgitter aus Stäbchen nebeneinander: muster = [(Spalten, Zeilen)]."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 2.8))
+    links = 0
+    for spalten, zeilen in muster:
+        for x in range(spalten + 1):
+            for y in range(zeilen + 1):
+                if x < spalten:
+                    ax.plot([links + x + 0.08, links + x + 0.92], [y, y], "k", lw=4, solid_capstyle="round")
+                if y < zeilen:
+                    ax.plot([links + x] * 2, [y + 0.08, y + 0.92], "k", lw=4, solid_capstyle="round")
+        links += spalten + 1.5
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.savefig(OUT / name, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+staebchen("ya11-muster-aus-staebchen.png", [(3, 1), (3, 3)])
 
 
 # Zufallsexperimente und Wahrscheinlichkeiten

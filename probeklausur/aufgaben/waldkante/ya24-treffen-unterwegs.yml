@@ -1,0 +1,31 @@
+id: waldkante-ya24-treffen-unterwegs
+kurz: Treffen unterwegs
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ya9-wettlauf]
+einleitung: |
+  Zwei Orte $P$ und $Q$ sind durch einen 60 km langen Radweg verbunden. Jonas fährt von $P$ nach $Q$, Selma von $Q$ nach $P$. Jonas fährt mit 15 km/h, Selma mit 25 km/h.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 4
+    text: |
+      Beide fahren gleichzeitig los. Bestimmen Sie, nach welcher Zeit und wie weit von $P$ entfernt sie sich treffen.
+    loesung: |
+      Entfernung von $P$ in km nach $t$ Stunden: Jonas $J(t)=15t$ (1 P)
+
+      Selma: $S(t)=-25t+60$ (1 P)
+
+      $15t=-25t+60$ ergibt $40t=60$, also $t=1{,}5$. (1 P)
+
+      $J(1{,}5)=22{,}5$: Sie treffen sich nach 1,5 Stunden, 22,5 km von $P$ entfernt. (1 P)
+
+      Auch richtig: Beide kommen sich in jeder Stunde 40 km näher, $60:40=1{,}5$.
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 2
+    text: |
+      An einem anderen Tag möchten sich beide genau in der Mitte des Weges treffen. Berechnen Sie, wie viele Minuten später Selma dafür losfahren muss als Jonas.
+    loesung: |
+      Bis zur Mitte sind es 30 km. Jonas braucht dafür $30:15=2$ Stunden, Selma $30:25=1{,}2$ Stunden. (1 P)
+
+      Selma muss 0,8 Stunden später losfahren, das sind 48 Minuten. (1 P)

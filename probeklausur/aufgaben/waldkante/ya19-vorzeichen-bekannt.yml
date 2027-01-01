@@ -1,0 +1,29 @@
+id: waldkante-ya19-vorzeichen-bekannt
+kurz: Vorzeichen bekannt
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ya6-nullstelle-und-vorzeichen]
+einleitung: |
+  Von linearen Funktionen ist bekannt, wo ihre Funktionswerte positiv oder negativ sind.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 3
+    text: |
+      Für eine lineare Funktion $f$ gilt: $f(x)>0$ genau für $x<-5$. Der Graph schneidet die $y$-Achse bei $-2$. Bestimmen Sie die Funktionsgleichung von $f$.
+    loesung: |
+      Das Vorzeichen wechselt bei $-5$, also ist $f(-5)=0$. (1 P)
+
+      Mit $b=-2$ gilt $-5m-2=0$, also $m=-0{,}4$. (1 P)
+
+      $f(x)=-0{,}4x-2$ (1 P)
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 2
+    text: |
+      Von einer linearen Funktion $g$ ist nur bekannt: $g(2)<0$ und $g(5)>0$. Jemand behauptet: „Dann ist $g(x)>0$ für alle $x>5$.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Von $x=2$ zu $x=5$ nimmt der Funktionswert zu, also steigt der Graph überall. (1 P)
+
+      Rechts von $5$ sind die Funktionswerte deshalb größer als $g(5)>0$. Die Aussage ist richtig. (1 P)
+
+      Auch richtig: Die einzige Nullstelle liegt zwischen $2$ und $5$, rechts davon wechselt das Vorzeichen nicht mehr.

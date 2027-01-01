@@ -1,0 +1,36 @@
+id: waldkante-ya13-parallelogramm
+kurz: Parallelogramm
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ya2-geraden-zuordnen]
+einleitung: |
+  Die Geraden $a$, $b$, $c$ und $d$ im Diagramm begrenzen ein Viereck.
+
+  ![Geraden $a$, $b$, $c$ und $d$](ya13-parallelogramm.png){width=62 %}
+
+  Gegeben sind sechs Gleichungen:
+  $$\begin{align*}
+  f_1(x)&=1{,}5x+4 & f_2(x)&=-1{,}5x+4\\
+  f_3(x)&=0{,}5x-1 & f_4(x)&=-0{,}5x+4\\
+  f_5(x)&=1{,}5x-4 & f_6(x)&=-0{,}5x-1
+  \end{align*}$$
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__02]
+    punkte: 4
+    text: |
+      Ordnen Sie jeder der vier Geraden die passende Gleichung zu und begründen Sie Ihre Zuordnung.
+    loesung: |
+      $a$ fällt und schneidet die $y$-Achse bei $4$. Zwei Einheiten nach rechts geht es eine nach unten, also gehört $a$ zu $f_4$ und nicht zu $f_2$. (1 P)
+
+      $b$ schneidet die $y$-Achse bei $-4$ und gehört zu $f_5$. (1 P)
+
+      $c$ fällt und schneidet die $y$-Achse bei $-1$, also gehört $c$ zu $f_6$. (1 P)
+
+      $d$ steigt und schneidet die $y$-Achse bei $4$, also gehört $d$ zu $f_1$. (1 P)
+  - checks: [analysis__lineare-funktionen__02, analysis__lineare-funktionen__08]
+    punkte: 1
+    text: |
+      Begründen Sie mithilfe der Gleichungen, dass das Viereck ein Parallelogramm ist.
+    loesung: |
+      $a$ und $c$ haben beide die Steigung $-0{,}5$, $b$ und $d$ beide die Steigung $1{,}5$. Gegenüberliegende Seiten sind also parallel. (1 P)

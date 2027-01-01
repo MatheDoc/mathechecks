@@ -1,0 +1,28 @@
+id: waldkante-ya14-ausschnitt-einer-geraden
+kurz: Ausschnitt einer Geraden
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Das Diagramm zeigt einen Ausschnitt des Graphen einer linearen Funktion $f$. Die $y$-Achse ist nicht zu sehen.
+
+  ![Ausschnitt des Graphen von $f$](ya14-ausschnitt-einer-geraden.png){width=58 %}
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__03]
+    punkte: 2
+    text: |
+      Am linken Rand des Ausschnitts liegt der Graph auf der Höhe $10$. Jemand schließt daraus, dass der $y$-Achsenabschnitt $10$ ist. Erläutern Sie den Fehler.
+    loesung: |
+      Der $y$-Achsenabschnitt ist der Funktionswert an der Stelle $x=0$. (1 P)
+
+      Der linke Rand liegt aber bei $x=4$. Abgelesen wurde also $f(4)=10$. (1 P)
+  - checks: [analysis__lineare-funktionen__03]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Funktionsgleichung von $f$.
+    loesung: |
+      Zum Beispiel von $(6\mid7)$ nach $(10\mid1)$: $m=\frac{1-7}{10-6}=-1{,}5$ (1 P)
+
+      $7=-1{,}5\cdot6+b$, also $b=16$ (1 P)
+
+      $f(x)=-1{,}5x+16$ (1 P)

@@ -1,0 +1,31 @@
+id: waldkante-ya12-geraden-ohne-skala
+kurz: Geraden ohne Skala
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ya2-geraden-zuordnen]
+einleitung: |
+  Das Diagramm zeigt die Geraden $A$, $B$ und $C$. Die Achsen haben keine Skala. Jede Gerade hat eine Gleichung der Form $y=mx+b$.
+
+  ![Geraden $A$, $B$ und $C$ ohne Skala](ya12-geraden-ohne-skala.png){width=60 %}
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__02]
+    punkte: 3
+    text: |
+      Geben Sie für jede Gerade an, ob $m$ positiv oder negativ ist und ob $b$ positiv oder negativ ist.
+    loesung: |
+      $A$: $m>0$ und $b>0$ (1 P)
+
+      $B$: $m<0$ und $b>0$ (1 P)
+
+      $C$: $m>0$ und $b<0$ (1 P)
+  - checks: [analysis__lineare-funktionen__02]
+    punkte: 2
+    text: |
+      Eine der drei Geraden hat die Gleichung $y=cx-c$ mit einer Zahl $c\ne0$. Bestimmen Sie, welche der Geraden dafür infrage kommen.
+    loesung: |
+      Die Steigung ist $c$, der $y$-Achsenabschnitt ist $-c$. Beide haben verschiedene Vorzeichen. (1 P)
+
+      Das trifft auf $B$ und auf $C$ zu, auf $A$ nicht. (1 P)
+
+      Auch richtig: Die Nullstelle ist $1$, also positiv. Nur $B$ und $C$ schneiden die $x$-Achse rechts vom Ursprung.

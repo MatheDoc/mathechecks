@@ -1,0 +1,38 @@
+id: waldkante-ya16-summe-zweier-funktionen
+kurz: Summe zweier Funktionen
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Die Wertetabelle gehört zu den linearen Funktionen $f$ und $g$.
+
+  $$
+  \begin{array}{l|cccc}
+  x & 2 & 4 & 6 & 8 \\ \hline
+  f(x) & 4 & 7 & 10 & 13 \\
+  g(x) & 5 & 1 & -3 & -7
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Funktionsgleichungen von $f$ und $g$.
+    loesung: |
+      Die Schrittweite ist $2$: $f$ hat die Steigung $\frac32=1{,}5$, $g$ hat die Steigung $\frac{-4}{2}=-2$. (1 P)
+
+      Einen Schritt zurück: $f(0)=4-3=1$, also $f(x)=1{,}5x+1$ (1 P)
+
+      $g(0)=5+4=9$, also $g(x)=-2x+9$ (1 P)
+  - checks: [analysis__lineare-funktionen__04]
+    punkte: 3
+    text: |
+      Die Funktion $s$ entsteht, indem man an jeder Stelle die beiden Funktionswerte addiert: $s(x)=f(x)+g(x)$. Bestimmen Sie die Funktionsgleichung von $s$ und berechnen Sie $s(100)$.
+    loesung: |
+      Die Werte von $s$ sind $9$, $8$, $7$ und $6$. Bei der Schrittweite $2$ ist die Steigung $-0{,}5$. (1 P)
+
+      $s(0)=9+1=10$, also $s(x)=-0{,}5x+10$ (1 P)
+
+      $s(100)=-50+10=-40$ (1 P)
+
+      Auch richtig: die Funktionsterme addieren, $1{,}5x+1-2x+9=-0{,}5x+10$ (Ansatz und Gleichung je ein Punkt)

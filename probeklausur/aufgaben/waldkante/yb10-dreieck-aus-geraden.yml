@@ -1,0 +1,43 @@
+id: waldkante-yb10-dreieck-aus-geraden
+kurz: Dreieck aus Geraden
+teil: B
+anspruch: 2
+firma: false
+aehnlich: [waldkante-yb3-zwei-wege]
+einleitung: |
+  Ein Dreieck hat die Ecken $A(-4\mid-1)$, $B(6\mid6)$ und $C$. Die Seite $AC$ liegt auf der Geraden $g$ mit $g(x)=1{,}8x+6{,}2$, die Seite $BC$ auf der Geraden $h$ mit $h(x)=-0{,}4x+8{,}4$.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Gleichung der Geraden, auf der die Seite $AB$ liegt.
+    loesung: |
+      $m=\frac{6-(-1)}{6-(-4)}=0{,}7$ (1 P)
+
+      $6=0{,}7\cdot6+b$, also $b=1{,}8$ und $y=0{,}7x+1{,}8$ (1 P)
+  - checks: [analysis__lineare-funktionen__08]
+    punkte: 2
+    text: |
+      Berechnen Sie die Koordinaten der Ecke $C$.
+    loesung: |
+      $1{,}8x+6{,}2=-0{,}4x+8{,}4$ ergibt $x=1$. (1 P)
+
+      $g(1)=8$, also $C(1\mid8)$ (1 P)
+  - checks: [analysis__lineare-funktionen__07]
+    punkte: 2
+    text: |
+      Bestimmen Sie alle $x$, für die die Gerade $g$ unterhalb und die Gerade $h$ oberhalb der $x$-Achse verläuft.
+    loesung: |
+      $1{,}8x+6{,}2=0$ ergibt $x\approx-3{,}44$; $-0{,}4x+8{,}4=0$ ergibt $x=21$. (1 P)
+
+      $g$ steigt und $h$ fällt. Beides gilt also für $x<-3{,}44$ (gerundet). (1 P)
+  - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__07]
+    punkte: 3
+    text: |
+      Die $x$-Achse schneidet bei der Ecke $A$ ein kleines Dreieck ab. Berechnen Sie seinen Flächeninhalt.
+    loesung: |
+      $AB$ liegt auf $y=0{,}7x+1{,}8$, die Nullstelle ist $x\approx-2{,}571$. Die Nullstelle von $g$ ist $x\approx-3{,}444$. (1 P)
+
+      Die Seite auf der $x$-Achse ist etwa $0{,}873$ lang, die Höhe ist $1$, denn $A$ liegt eine Einheit unter der $x$-Achse. (1 P)
+
+      $\frac12\cdot0{,}873\cdot1\approx0{,}44$ (1 P)

@@ -1,0 +1,31 @@
+id: waldkante-ya23-zwei-buecher
+kurz: Zwei Bücher
+teil: A
+anspruch: 1
+firma: false
+aehnlich: [waldkante-ya9-wettlauf]
+einleitung: |
+  Lea und Ali beginnen am selben Tag, ein Buch zu lesen. Leas Buch hat 400 Seiten, sie liest jeden Tag 40 Seiten. Alis Buch hat 280 Seiten, er liest jeden Tag 25 Seiten.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 4
+    text: |
+      Bestimmen Sie, nach wie vielen Tagen beide noch gleich viele Seiten vor sich haben und wie viele Seiten das sind.
+    loesung: |
+      Lea: $L(t)=-40t+400$ (1 P)
+
+      Ali: $A(t)=-25t+280$ (1 P)
+
+      $-40t+400=-25t+280$ ergibt $15t=120$, also $t=8$. (1 P)
+
+      $L(8)=80$: Nach 8 Tagen haben beide noch 80 Seiten vor sich. (1 P)
+
+      Auch richtig: Lea hat zu Beginn 120 Seiten mehr vor sich und holt jeden Tag 15 Seiten auf, $120:15=8$.
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 2
+    text: |
+      Ali möchte am selben Tag fertig werden wie Lea. Berechnen Sie, wie viele Seiten er dafür jeden Tag lesen muss.
+    loesung: |
+      Lea braucht $400:40=10$ Tage. (1 P)
+
+      Ali muss jeden Tag $280:10=28$ Seiten lesen. (1 P)

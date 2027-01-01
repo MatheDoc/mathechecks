@@ -22,12 +22,12 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Matrizenrechnung | 6 | 6 | 1 |
 | Mehrstufige Produktionsprozesse | 6 | 7 | 1 |
 | Produktlebenszyklus | 5 | 8 | 0 |
-| Lineare Funktionen | 10 | 15 | 4 |
+| Lineare Funktionen | 10 | 0 | 0 |
 | Quadratische Funktionen | 12 | 0 | 0 |
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 61 | 39 |
+| **gesamt** | 136 | 46 | 35 |
 
 ## Binomialverteilung
 
@@ -210,16 +210,16 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Lineare Zusammenhänge erkennen | A | 1 | 1 | 2 |  |
-| 2 | Graphen zuordnen | A | 1 | 1 | 2 |  |
-| 3 | Gleichung aus dem Graphen | A | 1 | 1 | 2 |  |
-| 4 | Wertetabelle und Gleichung | A | 2 | 1 | 1 |  |
-| 5 | Gleichung aus zwei Punkten | A und B | 2 | 2 | 1 | 1 |
-| 6 | Funktionswerte und Punktprobe | A und B | 2 | 5 | 1 | – |
-| 7 | Nullstellen und Vorzeichen | A und B | 2 | 2 | 1 | 1 |
-| 8 | Schnittpunkte zweier Geraden | A und B | 2 | 2 | 1 | 1 |
-| 9 | Sachsituation modellieren | A und B | 1 | 3 | 2 | – |
-| 10 | Sachsituationen vergleichen | A und B | 1 | 2 | 2 | 1 |
+| 1 | Lineare Zusammenhänge erkennen | A | 3 | 1 | – |  |
+| 2 | Graphen zuordnen | A | 3 | 1 | – |  |
+| 3 | Gleichung aus dem Graphen | A | 3 | 1 | – |  |
+| 4 | Wertetabelle und Gleichung | A | 3 | 1 | – |  |
+| 5 | Gleichung aus zwei Punkten | A und B | 3 | 3 | – | – |
+| 6 | Funktionswerte und Punktprobe | A und B | 3 | 5 | – | – |
+| 7 | Nullstellen und Vorzeichen | A und B | 3 | 4 | – | – |
+| 8 | Schnittpunkte zweier Geraden | A und B | 4 | 3 | – | – |
+| 9 | Sachsituation modellieren | A und B | 3 | 5 | – | – |
+| 10 | Sachsituationen vergleichen | A und B | 3 | 4 | – | – |
 
 ## Quadratische Funktionen
 

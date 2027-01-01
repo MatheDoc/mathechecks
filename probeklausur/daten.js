@@ -1837,6 +1837,90 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ya10-gefaesse-fuellen",
+   "kurz": "Gefäße füllen",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Verschiedene Gefäße werden mit Wasser gefüllt. In jeder Sekunde fließt gleich viel Wasser hinein. Betrachtet wird die Höhe des Wasserstands in Abhängigkeit von der Zeit.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Entscheiden Sie jeweils, ob die Höhe linear von der Zeit abhängt, und begründen Sie.\n\n1. Ein Trichter, der unten zugehalten wird und nach oben immer breiter wird\n2. Ein quaderförmiges Aquarium, in dem das Wasser zu Beginn schon 6 cm hoch steht\n",
+     "loesung": "Zu 1: nicht linear, denn der Trichter wird immer breiter. Die Höhe nimmt deshalb immer langsamer zu. (1 P)\n\nZu 2: linear, denn das Aquarium ist überall gleich breit. Die Höhe nimmt in jeder Sekunde um denselben Betrag zu, die 6 cm sind nur der Startwert. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Bei einer Vase wurde die Höhe gemessen:\n\n$$\n\\begin{array}{l|cccc}\n\\text{Zeit in s} & 10 & 30 & 40 & 70 \\\\ \\hline\n\\text{Höhe in cm} & 3 & 8 & 10{,}5 & 15\n\\end{array}\n$$\n\nUntersuchen Sie, ob die Höhe linear von der Zeit abhängt, und beschreiben Sie eine Form der Vase, die zu den Messwerten passt.\n",
+     "loesung": "Zunahme je Sekunde: $\\frac{8-3}{30-10}=0{,}25$, $\\frac{10{,}5-8}{40-30}=0{,}25$ und $\\frac{15-10{,}5}{70-40}=0{,}15$ (1 P)\n\nDie Zunahme ist nicht überall gleich, der Zusammenhang ist nicht linear. (1 P)\n\nPassende Form: unten überall gleich breit, weiter oben breiter, denn dort steigt das Wasser langsamer. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya11-muster-aus-staebchen",
+   "kurz": "Muster aus Stäbchen",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya10-gefaesse-fuellen"
+   ],
+   "einleitung": "Aus gleich langen Stäbchen werden Muster gelegt. Muster 1 ist eine Reihe aus $n$ kleinen Quadraten. Muster 2 ist ein großes Quadrat aus $n$ Reihen mit je $n$ kleinen Quadraten. Die Abbildung zeigt beide Muster für $n=3$.\n\n![Muster 1 (links) und Muster 2 (rechts) für $n=3$](ya11-muster-aus-staebchen.png){width=60 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Begründen Sie, dass die Anzahl der Stäbchen bei Muster 1 linear von $n$ abhängt, und berechnen Sie die Anzahl für $n=20$.\n",
+     "loesung": "Mit jedem weiteren Quadrat kommen 3 Stäbchen dazu, denn eine Seite liegt schon. (1 P)\n\nDie Anzahl nimmt also immer um denselben Betrag zu und hängt linear von $n$ ab. (1 P)\n\nDas erste Quadrat braucht 4 Stäbchen: $4+19\\cdot3=61$ (1 P)\n\nAuch richtig: $3n+1$ mit $n=20$\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Untersuchen Sie, ob auch bei Muster 2 die Anzahl der Stäbchen linear von $n$ abhängt.\n",
+     "loesung": "Für $n=1$ sind es 4 Stäbchen, für $n=2$ sind es 12 und für $n=3$ sind es 24. (1 P)\n\nErst kommen 8, dann 12 Stäbchen dazu. Die Anzahl hängt nicht linear von $n$ ab. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya15-radtour",
+   "kurz": "Radtour",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-yb1-fallschirmsprung"
+   ],
+   "einleitung": "Nele fährt mit dem Rad nach Hause. Das Diagramm zeigt ihre Entfernung von zu Hause in Abhängigkeit von der Zeit $t$ seit der Abfahrt.\n\n![Neles Entfernung von zu Hause](ya15-radtour.png){width=66 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Gleichung der dargestellten Funktion $f$.\n",
+     "loesung": "$f(0)=60$, der $y$-Achsenabschnitt ist $60$. (1 P)\n\nZum Beispiel von $(0\\mid60)$ nach $(2{,}5\\mid15)$: $m=\\frac{15-60}{2{,}5}=-18$ (1 P)\n\n$f(t)=-18t+60$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03"
+     ],
+     "punkte": 2,
+     "text": "Neles Bruder fährt zur selben Zeit genauso schnell los, seine Strecke nach Hause ist aber 15 km kürzer. Beschreiben Sie, wie sein Graph im Vergleich zu Neles Graph verläuft, und geben Sie an, bei welchem Wert er die senkrechte Achse schneidet.\n",
+     "loesung": "Die Steigung ist dieselbe, sein Graph verläuft also parallel zu Neles Graph und darunter. (1 P)\n\nEr schneidet die senkrechte Achse bei $60-15=45$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ya2-geraden-zuordnen",
    "kurz": "Geraden zuordnen",
    "teil": "A",
@@ -1868,6 +1952,64 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Geben Sie die Gleichung einer Geraden an, die keinen gemeinsamen Punkt mit $C$ hat und die $y$-Achse unterhalb von $C$ schneidet. Begründen Sie Ihre Wahl.\n",
      "loesung": "Zum Beispiel $y=-0{,}25x-1$ (1 P)\n\nDie Steigung $-0{,}25$ ist dieselbe wie bei $C$, die Geraden sind also parallel. Der $y$-Achsenabschnitt ist kleiner als $2$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya21-sanduhr",
+   "kurz": "Sanduhr",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya8-aufzug"
+   ],
+   "einleitung": "Bei einer Sanduhr rieselt in jeder Minute gleich viel Sand nach unten. 2 Minuten nach dem Umdrehen sind noch 96 g Sand im oberen Teil, nach 5 Minuten noch 60 g.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Gleichung einer linearen Funktion $f$, die die Sandmenge im oberen Teil in g nach $t$ Minuten beschreibt.\n",
+     "loesung": "$m=\\frac{60-96}{5-2}=-12$ (1 P)\n\n$96=-12\\cdot2+b$, also $b=120$ (1 P)\n\n$f(t)=-12t+120$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 2,
+     "text": "Die Sanduhr gehört zu einem Spiel, bei dem man für jede Runde 10 Minuten Zeit hat. Untersuchen Sie, ob sie dafür geeignet ist.\n",
+     "loesung": "In 3 Minuten rieseln 36 g nach unten, in einer Minute also 12 g. Nach 5 Minuten sind noch 60 g übrig. (1 P)\n\n$60:12=5$: Nach weiteren 5 Minuten, also nach insgesamt 10 Minuten, ist der Sand durchgelaufen. Die Sanduhr ist geeignet. (1 P)\n\nAuch richtig: $-12t+120=0$ ergibt $t=10$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya23-zwei-buecher",
+   "kurz": "Zwei Bücher",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya9-wettlauf"
+   ],
+   "einleitung": "Lea und Ali beginnen am selben Tag, ein Buch zu lesen. Leas Buch hat 400 Seiten, sie liest jeden Tag 40 Seiten. Alis Buch hat 280 Seiten, er liest jeden Tag 25 Seiten.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie, nach wie vielen Tagen beide noch gleich viele Seiten vor sich haben und wie viele Seiten das sind.\n",
+     "loesung": "Lea: $L(t)=-40t+400$ (1 P)\n\nAli: $A(t)=-25t+280$ (1 P)\n\n$-40t+400=-25t+280$ ergibt $15t=120$, also $t=8$. (1 P)\n\n$L(8)=80$: Nach 8 Tagen haben beide noch 80 Seiten vor sich. (1 P)\n\nAuch richtig: Lea hat zu Beginn 120 Seiten mehr vor sich und holt jeden Tag 15 Seiten auf, $120:15=8$.\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 2,
+     "text": "Ali möchte am selben Tag fertig werden wie Lea. Berechnen Sie, wie viele Seiten er dafür jeden Tag lesen muss.\n",
+     "loesung": "Lea braucht $400:40=10$ Tage. (1 P)\n\nAli muss jeden Tag $280:10=28$ Seiten lesen. (1 P)\n"
     }
    ]
   },
@@ -4018,6 +4160,285 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Im Mittel werden 2,7 Karten je Buchung gekauft. Eine Mitarbeiterin sagt dazu: „2,7 Karten kann niemand kaufen. Da muss sich jemand verrechnet haben.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Die Schlussfolgerung ist falsch: 2,7 ist ein Durchschnitt über viele Buchungen. (1 P)\n\nDer Erwartungswert muss kein möglicher Wert der Zufallsgröße sein. Bei 100 Buchungen sind etwa 270 Karten zu erwarten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya12-geraden-ohne-skala",
+   "kurz": "Geraden ohne Skala",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya2-geraden-zuordnen"
+   ],
+   "einleitung": "Das Diagramm zeigt die Geraden $A$, $B$ und $C$. Die Achsen haben keine Skala. Jede Gerade hat eine Gleichung der Form $y=mx+b$.\n\n![Geraden $A$, $B$ und $C$ ohne Skala](ya12-geraden-ohne-skala.png){width=60 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__02"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie für jede Gerade an, ob $m$ positiv oder negativ ist und ob $b$ positiv oder negativ ist.\n",
+     "loesung": "$A$: $m>0$ und $b>0$ (1 P)\n\n$B$: $m<0$ und $b>0$ (1 P)\n\n$C$: $m>0$ und $b<0$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__02"
+     ],
+     "punkte": 2,
+     "text": "Eine der drei Geraden hat die Gleichung $y=cx-c$ mit einer Zahl $c\\ne0$. Bestimmen Sie, welche der Geraden dafür infrage kommen.\n",
+     "loesung": "Die Steigung ist $c$, der $y$-Achsenabschnitt ist $-c$. Beide haben verschiedene Vorzeichen. (1 P)\n\nDas trifft auf $B$ und auf $C$ zu, auf $A$ nicht. (1 P)\n\nAuch richtig: Die Nullstelle ist $1$, also positiv. Nur $B$ und $C$ schneiden die $x$-Achse rechts vom Ursprung.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya13-parallelogramm",
+   "kurz": "Parallelogramm",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya2-geraden-zuordnen"
+   ],
+   "einleitung": "Die Geraden $a$, $b$, $c$ und $d$ im Diagramm begrenzen ein Viereck.\n\n![Geraden $a$, $b$, $c$ und $d$](ya13-parallelogramm.png){width=62 %}\n\nGegeben sind sechs Gleichungen:\n$$\\begin{align*}\nf_1(x)&=1{,}5x+4 & f_2(x)&=-1{,}5x+4\\\\\nf_3(x)&=0{,}5x-1 & f_4(x)&=-0{,}5x+4\\\\\nf_5(x)&=1{,}5x-4 & f_6(x)&=-0{,}5x-1\n\\end{align*}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__02"
+     ],
+     "punkte": 4,
+     "text": "Ordnen Sie jeder der vier Geraden die passende Gleichung zu und begründen Sie Ihre Zuordnung.\n",
+     "loesung": "$a$ fällt und schneidet die $y$-Achse bei $4$. Zwei Einheiten nach rechts geht es eine nach unten, also gehört $a$ zu $f_4$ und nicht zu $f_2$. (1 P)\n\n$b$ schneidet die $y$-Achse bei $-4$ und gehört zu $f_5$. (1 P)\n\n$c$ fällt und schneidet die $y$-Achse bei $-1$, also gehört $c$ zu $f_6$. (1 P)\n\n$d$ steigt und schneidet die $y$-Achse bei $4$, also gehört $d$ zu $f_1$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__02",
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 1,
+     "text": "Begründen Sie mithilfe der Gleichungen, dass das Viereck ein Parallelogramm ist.\n",
+     "loesung": "$a$ und $c$ haben beide die Steigung $-0{,}5$, $b$ und $d$ beide die Steigung $1{,}5$. Gegenüberliegende Seiten sind also parallel. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya14-ausschnitt-einer-geraden",
+   "kurz": "Ausschnitt einer Geraden",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Das Diagramm zeigt einen Ausschnitt des Graphen einer linearen Funktion $f$. Die $y$-Achse ist nicht zu sehen.\n\n![Ausschnitt des Graphen von $f$](ya14-ausschnitt-einer-geraden.png){width=58 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03"
+     ],
+     "punkte": 2,
+     "text": "Am linken Rand des Ausschnitts liegt der Graph auf der Höhe $10$. Jemand schließt daraus, dass der $y$-Achsenabschnitt $10$ ist. Erläutern Sie den Fehler.\n",
+     "loesung": "Der $y$-Achsenabschnitt ist der Funktionswert an der Stelle $x=0$. (1 P)\n\nDer linke Rand liegt aber bei $x=4$. Abgelesen wurde also $f(4)=10$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Funktionsgleichung von $f$.\n",
+     "loesung": "Zum Beispiel von $(6\\mid7)$ nach $(10\\mid1)$: $m=\\frac{1-7}{10-6}=-1{,}5$ (1 P)\n\n$7=-1{,}5\\cdot6+b$, also $b=16$ (1 P)\n\n$f(x)=-1{,}5x+16$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya16-summe-zweier-funktionen",
+   "kurz": "Summe zweier Funktionen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Die Wertetabelle gehört zu den linearen Funktionen $f$ und $g$.\n\n$$\n\\begin{array}{l|cccc}\nx & 2 & 4 & 6 & 8 \\\\ \\hline\nf(x) & 4 & 7 & 10 & 13 \\\\\ng(x) & 5 & 1 & -3 & -7\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Funktionsgleichungen von $f$ und $g$.\n",
+     "loesung": "Die Schrittweite ist $2$: $f$ hat die Steigung $\\frac32=1{,}5$, $g$ hat die Steigung $\\frac{-4}{2}=-2$. (1 P)\n\nEinen Schritt zurück: $f(0)=4-3=1$, also $f(x)=1{,}5x+1$ (1 P)\n\n$g(0)=5+4=9$, also $g(x)=-2x+9$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Die Funktion $s$ entsteht, indem man an jeder Stelle die beiden Funktionswerte addiert: $s(x)=f(x)+g(x)$. Bestimmen Sie die Funktionsgleichung von $s$ und berechnen Sie $s(100)$.\n",
+     "loesung": "Die Werte von $s$ sind $9$, $8$, $7$ und $6$. Bei der Schrittweite $2$ ist die Steigung $-0{,}5$. (1 P)\n\n$s(0)=9+1=10$, also $s(x)=-0{,}5x+10$ (1 P)\n\n$s(100)=-50+10=-40$ (1 P)\n\nAuch richtig: die Funktionsterme addieren, $1{,}5x+1-2x+9=-0{,}5x+10$ (Ansatz und Gleichung je ein Punkt)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya17-drei-punkte",
+   "kurz": "Drei Punkte, eine Gerade",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya5-gerade-durch-zwei-punkte"
+   ],
+   "einleitung": "In jeder Teilaufgabe geht es um eine andere Gerade.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Eine Gerade verläuft durch die Punkte $A(-6\\mid-1)$ und $B(3\\mid5)$. Bestimmen Sie ihre Gleichung.\n",
+     "loesung": "$m=\\frac{5-(-1)}{3-(-6)}=\\frac69=\\frac23$ (1 P)\n\n$5=\\frac23\\cdot3+b$, also $b=3$ (1 P)\n\n$y=\\frac23x+3$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05"
+     ],
+     "punkte": 2,
+     "text": "Die Punkte $P(1\\mid4)$, $Q(5\\mid c)$ und $R(9\\mid-2)$ liegen auf einer Geraden. Bestimmen Sie $c$.\n",
+     "loesung": "$m=\\frac{-2-4}{9-1}=-0{,}75$ (1 P)\n\nVon $P$ zu $Q$ sind es 4 Einheiten nach rechts: $c=4+4\\cdot(-0{,}75)=1$ (1 P)\n\nAuch richtig: $Q$ liegt genau in der Mitte zwischen $P$ und $R$, also $c=\\frac{4+(-2)}{2}=1$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya18-gleiche-koordinaten",
+   "kurz": "Gleiche Koordinaten",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben ist die lineare Funktion $f(x)=-0{,}25x+10$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Auf dem Graphen von $f$ gibt es genau einen Punkt, dessen $x$- und $y$-Koordinate gleich sind. Bestimmen Sie diesen Punkt.\n",
+     "loesung": "$-0{,}25x+10=x$ (1 P)\n\n$10=1{,}25x$, also $x=8$. Der Punkt ist $(8\\mid8)$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, ob die Punkte $P(-12\\mid14)$ und $Q(20\\mid4)$ auf derselben Seite des Graphen liegen.\n",
+     "loesung": "$f(-12)=3+10=13<14$, also liegt $P$ oberhalb des Graphen. (1 P)\n\n$f(20)=-5+10=5>4$, also liegt $Q$ unterhalb des Graphen. (1 P)\n\nDie Punkte liegen auf verschiedenen Seiten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya19-vorzeichen-bekannt",
+   "kurz": "Vorzeichen bekannt",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya6-nullstelle-und-vorzeichen"
+   ],
+   "einleitung": "Von linearen Funktionen ist bekannt, wo ihre Funktionswerte positiv oder negativ sind.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 3,
+     "text": "Für eine lineare Funktion $f$ gilt: $f(x)>0$ genau für $x<-5$. Der Graph schneidet die $y$-Achse bei $-2$. Bestimmen Sie die Funktionsgleichung von $f$.\n",
+     "loesung": "Das Vorzeichen wechselt bei $-5$, also ist $f(-5)=0$. (1 P)\n\nMit $b=-2$ gilt $-5m-2=0$, also $m=-0{,}4$. (1 P)\n\n$f(x)=-0{,}4x-2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 2,
+     "text": "Von einer linearen Funktion $g$ ist nur bekannt: $g(2)<0$ und $g(5)>0$. Jemand behauptet: „Dann ist $g(x)>0$ für alle $x>5$.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Von $x=2$ zu $x=5$ nimmt der Funktionswert zu, also steigt der Graph überall. (1 P)\n\nRechts von $5$ sind die Funktionswerte deshalb größer als $g(5)>0$. Die Aussage ist richtig. (1 P)\n\nAuch richtig: Die einzige Nullstelle liegt zwischen $2$ und $5$, rechts davon wechselt das Vorzeichen nicht mehr.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya20-drei-geraden",
+   "kurz": "Drei Geraden, ein Punkt",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya7-schnitt-zweier-geraden"
+   ],
+   "einleitung": "Gegeben sind die linearen Funktionen $f(x)=0{,}5x+4$ und $g(x)=-2x-6$. Für jede Zahl $m$ ist außerdem die Funktion $h(x)=mx+8$ gegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie $m$ so, dass sich die Graphen von $f$, $g$ und $h$ in einem gemeinsamen Punkt schneiden.\n",
+     "loesung": "$0{,}5x+4=-2x-6$, also $2{,}5x=-10$ und $x=-4$ (1 P)\n\n$f(-4)=2$, die Graphen von $f$ und $g$ schneiden sich in $S(-4\\mid2)$. (1 P)\n\nDer Graph von $h$ muss durch $S$ verlaufen: $-4m+8=2$ (1 P)\n\n$m=1{,}5$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 1,
+     "text": "Geben Sie an, für welchen Wert von $m$ sich die Graphen von $f$ und $h$ nicht schneiden.\n",
+     "loesung": "Für $m=0{,}5$, dann sind die Graphen parallel. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya22-aufstieg-zum-gipfel",
+   "kurz": "Aufstieg zum Gipfel",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Eine Wandergruppe startet um 8 Uhr in einer Höhe von 900 m. Sie gewinnt in jeder Stunde 300 m an Höhe. Der Gipfel liegt 2 100 m hoch.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie die Gleichung einer linearen Funktion $h$ an, die die Höhe in m nach $t$ Stunden beschreibt, und berechnen Sie, um wie viel Uhr die Gruppe ohne Pause den Gipfel erreicht.\n",
+     "loesung": "$h(t)=300t+900$ (1 P)\n\n$300t+900=2\\,100$ ergibt $t=4$. (1 P)\n\nDie Gruppe erreicht den Gipfel um 12 Uhr. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 3,
+     "text": "Die Gruppe macht um 10 Uhr eine halbe Stunde Pause und steigt danach genauso schnell weiter. Bestimmen Sie die Gleichung einer linearen Funktion, die die Höhe nach der Pause beschreibt. Dabei ist $t$ weiterhin die Zeit in Stunden seit 8 Uhr.\n",
+     "loesung": "Um 10 Uhr ist die Gruppe $900+2\\cdot300=1\\,500$ m hoch, also auch um 10.30 Uhr, das heißt bei $t=2{,}5$. (1 P)\n\nDie Steigung ist wieder $300$: $1\\,500=300\\cdot2{,}5+b$, also $b=750$ (1 P)\n\n$y=300t+750$ (1 P)\n\nAuch richtig: In jeder Höhe ist die Gruppe eine halbe Stunde später, also 150 m niedriger als ohne Pause: $300t+900-150$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ya24-treffen-unterwegs",
+   "kurz": "Treffen unterwegs",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ya9-wettlauf"
+   ],
+   "einleitung": "Zwei Orte $P$ und $Q$ sind durch einen 60 km langen Radweg verbunden. Jonas fährt von $P$ nach $Q$, Selma von $Q$ nach $P$. Jonas fährt mit 15 km/h, Selma mit 25 km/h.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 4,
+     "text": "Beide fahren gleichzeitig los. Bestimmen Sie, nach welcher Zeit und wie weit von $P$ entfernt sie sich treffen.\n",
+     "loesung": "Entfernung von $P$ in km nach $t$ Stunden: Jonas $J(t)=15t$ (1 P)\n\nSelma: $S(t)=-25t+60$ (1 P)\n\n$15t=-25t+60$ ergibt $40t=60$, also $t=1{,}5$. (1 P)\n\n$J(1{,}5)=22{,}5$: Sie treffen sich nach 1,5 Stunden, 22,5 km von $P$ entfernt. (1 P)\n\nAuch richtig: Beide kommen sich in jeder Stunde 40 km näher, $60:40=1{,}5$.\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 2,
+     "text": "An einem anderen Tag möchten sich beide genau in der Mitte des Weges treffen. Berechnen Sie, wie viele Minuten später Selma dafür losfahren muss als Jonas.\n",
+     "loesung": "Bis zur Mitte sind es 30 km. Jonas braucht dafür $30:15=2$ Stunden, Selma $30:25=1{,}2$ Stunden. (1 P)\n\nSelma muss 0,8 Stunden später losfahren, das sind 48 Minuten. (1 P)\n"
     }
    ]
   },
@@ -9591,6 +10012,89 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-yb10-dreieck-aus-geraden",
+   "kurz": "Dreieck aus Geraden",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-yb3-zwei-wege"
+   ],
+   "einleitung": "Ein Dreieck hat die Ecken $A(-4\\mid-1)$, $B(6\\mid6)$ und $C$. Die Seite $AC$ liegt auf der Geraden $g$ mit $g(x)=1{,}8x+6{,}2$, die Seite $BC$ auf der Geraden $h$ mit $h(x)=-0{,}4x+8{,}4$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie die Gleichung der Geraden, auf der die Seite $AB$ liegt.\n",
+     "loesung": "$m=\\frac{6-(-1)}{6-(-4)}=0{,}7$ (1 P)\n\n$6=0{,}7\\cdot6+b$, also $b=1{,}8$ und $y=0{,}7x+1{,}8$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__08"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Koordinaten der Ecke $C$.\n",
+     "loesung": "$1{,}8x+6{,}2=-0{,}4x+8{,}4$ ergibt $x=1$. (1 P)\n\n$g(1)=8$, also $C(1\\mid8)$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie alle $x$, für die die Gerade $g$ unterhalb und die Gerade $h$ oberhalb der $x$-Achse verläuft.\n",
+     "loesung": "$1{,}8x+6{,}2=0$ ergibt $x\\approx-3{,}44$; $-0{,}4x+8{,}4=0$ ergibt $x=21$. (1 P)\n\n$g$ steigt und $h$ fällt. Beides gilt also für $x<-3{,}44$ (gerundet). (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__05",
+      "analysis__lineare-funktionen__07"
+     ],
+     "punkte": 3,
+     "text": "Die $x$-Achse schneidet bei der Ecke $A$ ein kleines Dreieck ab. Berechnen Sie seinen Flächeninhalt.\n",
+     "loesung": "$AB$ liegt auf $y=0{,}7x+1{,}8$, die Nullstelle ist $x\\approx-2{,}571$. Die Nullstelle von $g$ ist $x\\approx-3{,}444$. (1 P)\n\nDie Seite auf der $x$-Achse ist etwa $0{,}873$ lang, die Höhe ist $1$, denn $A$ liegt eine Einheit unter der $x$-Achse. (1 P)\n\n$\\frac12\\cdot0{,}873\\cdot1\\approx0{,}44$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-yb11-zwei-akkus",
+   "kurz": "Zwei Akkus",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-yb6-speicherseen"
+   ],
+   "einleitung": "Der Ladestand zweier Akkus ändert sich gleichmäßig. Akku A ist zu Beginn zu 92 % geladen und verliert in jeder Stunde 6,5 Prozentpunkte. Akku B ist zu Beginn zu 20 % geladen und gewinnt in jeder Stunde 12,5 Prozentpunkte.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie, nach welcher Zeit beide Akkus denselben Ladestand haben, und geben Sie diesen Ladestand an.\n",
+     "loesung": "$A(t)=-6{,}5t+92$ und $B(t)=12{,}5t+20$ mit $t$ in Stunden (1 P)\n\n$-6{,}5t+92=12{,}5t+20$ ergibt $t\\approx3{,}79$, also nach etwa 3,8 Stunden. (1 P)\n\n$A(3{,}79)\\approx67{,}4$, beide Akkus sind dann zu etwa 67 % geladen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, nach welcher Zeit der Ladestand von Akku B 1,5-mal so hoch ist wie der von Akku A. Prüfen Sie, ob Akku B dann noch nicht voll ist.\n",
+     "loesung": "$12{,}5t+20=1{,}5\\cdot(-6{,}5t+92)$ (1 P)\n\n$22{,}25t=118$ ergibt $t\\approx5{,}30$, also nach etwa 5,3 Stunden. (1 P)\n\n$B(5{,}30)\\approx86{,}3<100$, Akku B ist dann noch nicht voll. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 2,
+     "text": "Akku A soll sparsamer genutzt werden, sodass nach 5 Stunden beide Akkus denselben Ladestand haben. Berechnen Sie, wie viele Prozentpunkte er dafür in jeder Stunde verlieren darf.\n",
+     "loesung": "$B(5)=82{,}5$ (1 P)\n\n$\\frac{92-82{,}5}{5}=1{,}9$, also 1,9 Prozentpunkte in jeder Stunde (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-yb3-zwei-wege",
    "kurz": "Zwei Wege",
    "teil": "B",
@@ -9692,6 +10196,61 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Der Wert einer Stickmaschine nimmt jedes Jahr um denselben Betrag ab. Neu kostet sie 1 680 €, nach 6 Jahren ist sie noch 420 € wert. Berechnen Sie, nach wie vielen Jahren sie nur noch halb so viel wert ist wie zu Beginn.\n",
      "loesung": "Abnahme je Jahr: $\\frac{1\\,680-420}{6}=210$, also $W(t)=-210t+1\\,680$ (1 P)\n\n$-210t+1\\,680=840$ ergibt $t=4$, also nach 4 Jahren. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-yb8-zahlungsdienst",
+   "kurz": "Zahlungsdienst",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-yb5-logos-sticken"
+   ],
+   "einleitung": "Die Waldkante GmbH lässt die Zahlungen in ihrem Online-Shop von einem Zahlungsdienst abwickeln. Die monatlichen Kosten bei Dienst A hängen linear von der Anzahl $x$ der Bestellungen ab. Im März kosteten 1 200 Bestellungen 438 €, im April 1 700 Bestellungen 588 €.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Gleichung der Kostenfunktion $K_A$ und geben Sie die Bedeutung der beiden Zahlen in der Gleichung an.\n\n[Zur Kontrolle: $K_A(x)=0{,}3x+78$]\n",
+     "loesung": "$m=\\frac{588-438}{1\\,700-1\\,200}=0{,}3$ (1 P)\n\n$438=0{,}3\\cdot1\\,200+b$, also $b=78$ und $K_A(x)=0{,}3x+78$ (1 P)\n\nJede Bestellung kostet 0,30 €. (1 P)\n\nDie Grundgebühr beträgt 78 € im Monat. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Kosten für 2 500 Bestellungen und die Anzahl der Bestellungen, bei der 600 € anfallen.\n",
+     "loesung": "$K_A(2\\,500)=828$, also 828 € (1 P)\n\n$0{,}3x+78=600$ ergibt $x=1\\,740$, also bei 1 740 Bestellungen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 3,
+     "text": "Dienst B verlangt 204 € im Monat und 0,18 € je Bestellung. Bestimmen Sie, ab wie vielen Bestellungen im Monat Dienst B günstiger ist.\n",
+     "loesung": "$K_B(x)=0{,}18x+204$ (1 P)\n\n$0{,}3x+78=0{,}18x+204$ ergibt $x=1\\,050$. (1 P)\n\nDie Kosten von Dienst B steigen langsamer, also ist er ab 1 051 Bestellungen günstiger. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 3,
+     "text": "Die Waldkante GmbH rechnet im nächsten Jahr mit neun Monaten zu je 800 Bestellungen und drei Monaten zu je 2 600 Bestellungen. Sie muss sich für das ganze Jahr auf einen Dienst festlegen. Untersuchen Sie, welcher Dienst insgesamt weniger kostet.\n",
+     "loesung": "Dienst A: $9\\cdot318+3\\cdot858=5\\,436$, also 5 436 € (1 P)\n\nDienst B: $9\\cdot348+3\\cdot672=5\\,148$, also 5 148 € (1 P)\n\nDienst B kostet im Jahr 288 € weniger, obwohl Dienst A in neun der zwölf Monate günstiger ist. (1 P)\n\nAuch richtig: mit insgesamt 15 000 Bestellungen und zwölf Grundgebühren rechnen\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__10"
+     ],
+     "punkte": 3,
+     "optional": true,
+     "text": "Dienst A möchte bei 1 800 Bestellungen im Monat genauso viel kosten wie Dienst B und dafür nur den Preis je Bestellung senken. Berechnen Sie den neuen Preis je Bestellung.\n",
+     "loesung": "$K_B(1\\,800)=528$ (1 P)\n\nMit dem neuen Preis $p$ gilt $1\\,800p+78=528$. (1 P)\n\n$p=0{,}25$, der neue Preis beträgt 0,25 € je Bestellung. (1 P)\n"
     }
    ]
   },
@@ -11740,6 +12299,63 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Untersuchen Sie, für welche $a$ der Graph von $g_a$ fällt und steiler ist als der Graph von $f$.\n",
      "loesung": "Der Graph fällt für $a<0$. (1 P)\n\nEr ist steiler, wenn der Betrag der Steigung größer als $0{,}4$ ist, also für $a<-0{,}4$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-yb9-tauchboot",
+   "kurz": "Tauchboot",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-yb1-fallschirmsprung"
+   ],
+   "einleitung": "Ein Tauchboot sinkt gleichmäßig zu einem Schiffswrack. Gemessen wird die Tiefe, also der Abstand zur Wasseroberfläche. 6 Minuten nach Beginn der Messung ist das Boot 85 m tief, nach 20 Minuten 232 m. Die Zeit $t$ wird in Minuten seit Beginn der Messung angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Gleichung einer linearen Funktion $T$, die die Tiefe in m beim Sinken beschreibt. Geben Sie an, wie schnell das Boot sinkt und wie tief es zu Beginn der Messung war.\n\n[Zur Kontrolle: $T(t)=10{,}5t+22$]\n",
+     "loesung": "$m=\\frac{232-85}{20-6}=10{,}5$ (1 P)\n\n$85=10{,}5\\cdot6+b$, also $b=22$ und $T(t)=10{,}5t+22$ (1 P)\n\nDas Boot sinkt um 10,5 m pro Minute. (1 P)\n\nZu Beginn der Messung war es 22 m tief. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__07",
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 2,
+     "optional": true,
+     "text": "Das Boot ist vor Beginn der Messung genauso schnell gesunken. Berechnen Sie, wie lange vor Beginn der Messung es an der Wasseroberfläche losgefahren ist.\n",
+     "loesung": "$10{,}5t+22=0$ (1 P)\n\n$t\\approx-2{,}1$: Es ist etwa 2,1 Minuten vor Beginn der Messung losgefahren. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 2,
+     "text": "Nach 28 Minuten erreicht das Boot das Wrack. Berechnen Sie, in welcher Tiefe das Wrack liegt und nach welcher Zeit die Hälfte dieser Tiefe erreicht war.\n\n[Zur Kontrolle: Das Wrack liegt in 316 m Tiefe.]\n",
+     "loesung": "$T(28)=316$, das Wrack liegt in 316 m Tiefe. (1 P)\n\n$10{,}5t+22=158$ ergibt $t\\approx12{,}95$, also nach etwa 13 Minuten. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 4,
+     "text": "Das Boot bleibt 45 Minuten am Wrack und steigt danach gleichmäßig um 16 m pro Minute. Bestimmen Sie die Gleichung einer linearen Funktion, die die Tiefe beim Aufsteigen beschreibt, und berechnen Sie, wann das Boot wieder an der Oberfläche ist.\n",
+     "loesung": "Der Aufstieg beginnt bei $t=28+45=73$ in 316 m Tiefe. (1 P)\n\nDie Tiefe nimmt ab, also ist $m=-16$. (1 P)\n\n$316=-16\\cdot73+b$, also $b=1\\,484$ und $A(t)=-16t+1\\,484$ (1 P)\n\n$-16t+1\\,484=0$ ergibt $t=92{,}75$, also knapp 93 Minuten nach Beginn der Messung. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__lineare-funktionen__09"
+     ],
+     "punkte": 3,
+     "optional": true,
+     "text": "Der Strom an Bord reicht ab Beginn der Messung für 120 Minuten. Zur Sicherheit sollen bei der Ankunft an der Oberfläche noch 20 % davon übrig sein. Berechnen Sie, wie lange das Boot dann höchstens am Wrack bleiben darf.\n",
+     "loesung": "Das Boot muss nach höchstens $0{,}8\\cdot120=96$ Minuten an der Oberfläche sein. (1 P)\n\nDer Aufstieg dauert $316:16=19{,}75$ Minuten. (1 P)\n\n$96-28-19{,}75=48{,}25$: Das Boot darf höchstens etwa 48 Minuten am Wrack bleiben. (1 P)\n"
     }
    ]
   },

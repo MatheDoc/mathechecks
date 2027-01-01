@@ -1,0 +1,37 @@
+id: waldkante-yb11-zwei-akkus
+kurz: Zwei Akkus
+teil: B
+anspruch: 2
+firma: false
+aehnlich: [waldkante-yb6-speicherseen]
+einleitung: |
+  Der Ladestand zweier Akkus ändert sich gleichmäßig. Akku A ist zu Beginn zu 92 % geladen und verliert in jeder Stunde 6,5 Prozentpunkte. Akku B ist zu Beginn zu 20 % geladen und gewinnt in jeder Stunde 12,5 Prozentpunkte.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 3
+    text: |
+      Berechnen Sie, nach welcher Zeit beide Akkus denselben Ladestand haben, und geben Sie diesen Ladestand an.
+    loesung: |
+      $A(t)=-6{,}5t+92$ und $B(t)=12{,}5t+20$ mit $t$ in Stunden (1 P)
+
+      $-6{,}5t+92=12{,}5t+20$ ergibt $t\approx3{,}79$, also nach etwa 3,8 Stunden. (1 P)
+
+      $A(3{,}79)\approx67{,}4$, beide Akkus sind dann zu etwa 67 % geladen. (1 P)
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 3
+    text: |
+      Bestimmen Sie, nach welcher Zeit der Ladestand von Akku B 1,5-mal so hoch ist wie der von Akku A. Prüfen Sie, ob Akku B dann noch nicht voll ist.
+    loesung: |
+      $12{,}5t+20=1{,}5\cdot(-6{,}5t+92)$ (1 P)
+
+      $22{,}25t=118$ ergibt $t\approx5{,}30$, also nach etwa 5,3 Stunden. (1 P)
+
+      $B(5{,}30)\approx86{,}3<100$, Akku B ist dann noch nicht voll. (1 P)
+  - checks: [analysis__lineare-funktionen__10]
+    punkte: 2
+    text: |
+      Akku A soll sparsamer genutzt werden, sodass nach 5 Stunden beide Akkus denselben Ladestand haben. Berechnen Sie, wie viele Prozentpunkte er dafür in jeder Stunde verlieren darf.
+    loesung: |
+      $B(5)=82{,}5$ (1 P)
+
+      $\frac{92-82{,}5}{5}=1{,}9$, also 1,9 Prozentpunkte in jeder Stunde (1 P)

@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 331 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 397 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -54,6 +54,7 @@ Ablauf:
 | Binomialverteilung | geschrieben 2027-01-01 (`va8` bis `va19`, `vb7` bis `vb12`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Bedingte Wahrscheinlichkeiten | geschrieben 2027-01-01 (`wa8` bis `wa14`, `wb8` bis `wb13`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Ertragsgesetzliche Kostenfunktionen | geschrieben 2027-01-01 (`ka9` bis `ka18`, `kb6` bis `kb11`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Lineare Funktionen | geschrieben 2027-01-01 (`ya10` bis `ya24`, `yb8` bis `yb11`); unabhängige Prüfung und Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte

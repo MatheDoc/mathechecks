@@ -1,0 +1,66 @@
+id: waldkante-yb9-tauchboot
+kurz: Tauchboot
+teil: B
+anspruch: 3
+fest: true
+firma: false
+aehnlich: [waldkante-yb1-fallschirmsprung]
+einleitung: |
+  Ein Tauchboot sinkt gleichmäßig zu einem Schiffswrack. Gemessen wird die Tiefe, also der Abstand zur Wasseroberfläche. 6 Minuten nach Beginn der Messung ist das Boot 85 m tief, nach 20 Minuten 232 m. Die Zeit $t$ wird in Minuten seit Beginn der Messung angegeben.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Gleichung einer linearen Funktion $T$, die die Tiefe in m beim Sinken beschreibt. Geben Sie an, wie schnell das Boot sinkt und wie tief es zu Beginn der Messung war.
+
+      [Zur Kontrolle: $T(t)=10{,}5t+22$]
+    loesung: |
+      $m=\frac{232-85}{20-6}=10{,}5$ (1 P)
+
+      $85=10{,}5\cdot6+b$, also $b=22$ und $T(t)=10{,}5t+22$ (1 P)
+
+      Das Boot sinkt um 10,5 m pro Minute. (1 P)
+
+      Zu Beginn der Messung war es 22 m tief. (1 P)
+  - checks: [analysis__lineare-funktionen__07, analysis__lineare-funktionen__09]
+    punkte: 2
+    optional: true
+    text: |
+      Das Boot ist vor Beginn der Messung genauso schnell gesunken. Berechnen Sie, wie lange vor Beginn der Messung es an der Wasseroberfläche losgefahren ist.
+    loesung: |
+      $10{,}5t+22=0$ (1 P)
+
+      $t\approx-2{,}1$: Es ist etwa 2,1 Minuten vor Beginn der Messung losgefahren. (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 2
+    text: |
+      Nach 28 Minuten erreicht das Boot das Wrack. Berechnen Sie, in welcher Tiefe das Wrack liegt und nach welcher Zeit die Hälfte dieser Tiefe erreicht war.
+
+      [Zur Kontrolle: Das Wrack liegt in 316 m Tiefe.]
+    loesung: |
+      $T(28)=316$, das Wrack liegt in 316 m Tiefe. (1 P)
+
+      $10{,}5t+22=158$ ergibt $t\approx12{,}95$, also nach etwa 13 Minuten. (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 4
+    text: |
+      Das Boot bleibt 45 Minuten am Wrack und steigt danach gleichmäßig um 16 m pro Minute. Bestimmen Sie die Gleichung einer linearen Funktion, die die Tiefe beim Aufsteigen beschreibt, und berechnen Sie, wann das Boot wieder an der Oberfläche ist.
+    loesung: |
+      Der Aufstieg beginnt bei $t=28+45=73$ in 316 m Tiefe. (1 P)
+
+      Die Tiefe nimmt ab, also ist $m=-16$. (1 P)
+
+      $316=-16\cdot73+b$, also $b=1\,484$ und $A(t)=-16t+1\,484$ (1 P)
+
+      $-16t+1\,484=0$ ergibt $t=92{,}75$, also knapp 93 Minuten nach Beginn der Messung. (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 3
+    optional: true
+    text: |
+      Der Strom an Bord reicht ab Beginn der Messung für 120 Minuten. Zur Sicherheit sollen bei der Ankunft an der Oberfläche noch 20 % davon übrig sein. Berechnen Sie, wie lange das Boot dann höchstens am Wrack bleiben darf.
+    loesung: |
+      Das Boot muss nach höchstens $0{,}8\cdot120=96$ Minuten an der Oberfläche sein. (1 P)
+
+      Der Aufstieg dauert $316:16=19{,}75$ Minuten. (1 P)
+
+      $96-28-19{,}75=48{,}25$: Das Boot darf höchstens etwa 48 Minuten am Wrack bleiben. (1 P)

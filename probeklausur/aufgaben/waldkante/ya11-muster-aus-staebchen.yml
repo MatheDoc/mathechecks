@@ -1,0 +1,31 @@
+id: waldkante-ya11-muster-aus-staebchen
+kurz: Muster aus Stäbchen
+teil: A
+anspruch: 1
+firma: false
+aehnlich: [waldkante-ya10-gefaesse-fuellen]
+einleitung: |
+  Aus gleich langen Stäbchen werden Muster gelegt. Muster 1 ist eine Reihe aus $n$ kleinen Quadraten. Muster 2 ist ein großes Quadrat aus $n$ Reihen mit je $n$ kleinen Quadraten. Die Abbildung zeigt beide Muster für $n=3$.
+
+  ![Muster 1 (links) und Muster 2 (rechts) für $n=3$](ya11-muster-aus-staebchen.png){width=60 %}
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__01]
+    punkte: 3
+    text: |
+      Begründen Sie, dass die Anzahl der Stäbchen bei Muster 1 linear von $n$ abhängt, und berechnen Sie die Anzahl für $n=20$.
+    loesung: |
+      Mit jedem weiteren Quadrat kommen 3 Stäbchen dazu, denn eine Seite liegt schon. (1 P)
+
+      Die Anzahl nimmt also immer um denselben Betrag zu und hängt linear von $n$ ab. (1 P)
+
+      Das erste Quadrat braucht 4 Stäbchen: $4+19\cdot3=61$ (1 P)
+
+      Auch richtig: $3n+1$ mit $n=20$
+  - checks: [analysis__lineare-funktionen__01]
+    punkte: 2
+    text: |
+      Untersuchen Sie, ob auch bei Muster 2 die Anzahl der Stäbchen linear von $n$ abhängt.
+    loesung: |
+      Für $n=1$ sind es 4 Stäbchen, für $n=2$ sind es 12 und für $n=3$ sind es 24. (1 P)
+
+      Erst kommen 8, dann 12 Stäbchen dazu. Die Anzahl hängt nicht linear von $n$ ab. (1 P)

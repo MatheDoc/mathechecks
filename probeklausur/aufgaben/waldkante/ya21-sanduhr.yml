@@ -1,0 +1,29 @@
+id: waldkante-ya21-sanduhr
+kurz: Sanduhr
+teil: A
+anspruch: 1
+firma: false
+aehnlich: [waldkante-ya8-aufzug]
+einleitung: |
+  Bei einer Sanduhr rieselt in jeder Minute gleich viel Sand nach unten. 2 Minuten nach dem Umdrehen sind noch 96 g Sand im oberen Teil, nach 5 Minuten noch 60 g.
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Gleichung einer linearen Funktion $f$, die die Sandmenge im oberen Teil in g nach $t$ Minuten beschreibt.
+    loesung: |
+      $m=\frac{60-96}{5-2}=-12$ (1 P)
+
+      $96=-12\cdot2+b$, also $b=120$ (1 P)
+
+      $f(t)=-12t+120$ (1 P)
+  - checks: [analysis__lineare-funktionen__09]
+    punkte: 2
+    text: |
+      Die Sanduhr gehört zu einem Spiel, bei dem man für jede Runde 10 Minuten Zeit hat. Untersuchen Sie, ob sie dafür geeignet ist.
+    loesung: |
+      In 3 Minuten rieseln 36 g nach unten, in einer Minute also 12 g. Nach 5 Minuten sind noch 60 g übrig. (1 P)
+
+      $60:12=5$: Nach weiteren 5 Minuten, also nach insgesamt 10 Minuten, ist der Sand durchgelaufen. Die Sanduhr ist geeignet. (1 P)
+
+      Auch richtig: $-12t+120=0$ ergibt $t=10$.

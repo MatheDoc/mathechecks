@@ -1,0 +1,29 @@
+id: waldkante-ya15-radtour
+kurz: Radtour
+teil: A
+anspruch: 1
+firma: false
+aehnlich: [waldkante-yb1-fallschirmsprung]
+einleitung: |
+  Nele fährt mit dem Rad nach Hause. Das Diagramm zeigt ihre Entfernung von zu Hause in Abhängigkeit von der Zeit $t$ seit der Abfahrt.
+
+  ![Neles Entfernung von zu Hause](ya15-radtour.png){width=66 %}
+teilaufgaben:
+  - checks: [analysis__lineare-funktionen__03]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Gleichung der dargestellten Funktion $f$.
+    loesung: |
+      $f(0)=60$, der $y$-Achsenabschnitt ist $60$. (1 P)
+
+      Zum Beispiel von $(0\mid60)$ nach $(2{,}5\mid15)$: $m=\frac{15-60}{2{,}5}=-18$ (1 P)
+
+      $f(t)=-18t+60$ (1 P)
+  - checks: [analysis__lineare-funktionen__03]
+    punkte: 2
+    text: |
+      Neles Bruder fährt zur selben Zeit genauso schnell los, seine Strecke nach Hause ist aber 15 km kürzer. Beschreiben Sie, wie sein Graph im Vergleich zu Neles Graph verläuft, und geben Sie an, bei welchem Wert er die senkrechte Achse schneidet.
+    loesung: |
+      Die Steigung ist dieselbe, sein Graph verläuft also parallel zu Neles Graph und darunter. (1 P)
+
+      Er schneidet die senkrechte Achse bei $60-15=45$. (1 P)
