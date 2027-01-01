@@ -71,9 +71,11 @@ Ablauf:
 
 Stand 2027-01-01. Nicht ohne Rückfrage umsetzen:
 
+- **Sichtung durch den Fachautor** (2027-01-01): 25 Aufgaben quer durch den Bestand, Urteile kommen als Text in den Chat, je Zeile Kennung (`ea2` = Datei `ea2-….yml`), Titel, Stufe und Stichwort. Stufen: 1 zu leicht, 2 eher leicht, 3 passt, 4 eher schwer, 5 zu schwer; „gefällt nicht“ zusätzlich. Auswertung: daraus Regeln für Schwierigkeit und Stil ableiten und vorlegen, nach dem Ja die Regeln unter „Aus der Prüfung gelernt“ eintragen und den ganzen Bestand danach durchsehen. Erst dann neue Aufgaben schreiben. Seite (nur lokal): `_pilot/sichtung/sichtung.html`.
+- **Reihenfolge ändern:** Idee, ganze Aufgaben innerhalb eines Teils mit Pfeilen zu verschieben. Noch nicht entschieden.
 - **Breite Auswahl:** Bei sehr vielen gewählten Checks fallen ganze Lernbereiche weg. Idee: jeden gewählten Lernbereich möglichst einmal berücksichtigen.
 - **Neuer Haken verwirft Handänderungen** (ausgetauschte, entfernte, hinzugefügte Aufgaben). Der Fachautor lässt das vorerst so.
-- **Schwierigkeit älterer Aufgaben**, Hinweise ohne Entscheidung: `xb2` c) und `tb5` c) vielleicht zu schwer; `ea2` „Flohmarkt“ geht schneller als seine 10 Punkte; lineare Funktionen im Schnitt etwas leichter als die IQB-Aufgaben; `da2` und `db5` rechnen mit einem Parameter; `sa2` setzt den Ansatz $10x+y$ voraus; bei der Regression fehlt der Vergleich zweier Regressionen.
+- **Schwierigkeit älterer Aufgaben**, Hinweise ohne Entscheidung: `xb2` c) und `tb5` c) vielleicht zu schwer; `ea2` „Flohmarkt“ geht schneller als seine 10 Punkte; lineare Funktionen im Schnitt etwas leichter als die IQB-Aufgaben; `da2` und `db5` rechnen mit einem Parameter; bei der Regression fehlt der Vergleich zweier Regressionen.
 
 Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mitgeben:
 

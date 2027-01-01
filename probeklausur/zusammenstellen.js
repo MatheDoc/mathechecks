@@ -103,10 +103,12 @@
     }
     const wert = () => (summe ? vorliebe + offen + 2 * Math.max(0, Math.abs(summe - ziel) - 1) + 20 * Math.max(0, summe - 1.1 * ziel)
       + (anteil !== null ? 80 * Math.abs(inA / summe - anteil) : 0) + 2 * doppelt : Infinity);
+    // Anfang: 40 % der Aufgaben, bei breiter Auswahl höchstens etwa das Dreifache der Zeit, sonst dauert das Abbauen zu lange
+    const dichte = Math.min(0.4, 3 * ziel / ks.reduce((s, k) => s + k.punkte, 0));
     let beste = null, bester = Infinity;
     for (let start = 0; start < 60; start++) {
       w = ks.map(() => false); summe = inA = doppelt = vorliebe = 0; anzahl.fill(0); offen = fehlt.reduce((a, b) => a + b, 0);
-      if (start) ks.forEach((_, i) => { if (wuerfel() < 0.4) drehe(i); });
+      if (start) ks.forEach((_, i) => { if (wuerfel() < dichte) drehe(i); });
       let aktuell = wert();
       for (;;) {
         let schritt = null;
