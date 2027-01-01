@@ -228,7 +228,7 @@ class ZuordnungGraphenGenerator(TaskGenerator):
             for qi in ask_indices:
                 fm, fb = funcs[qi]
                 eq_str = f"$ {linear_latex(fm, fb)} $"
-                fragen.append(f"Welcher Graph gehört zu {eq_str}?")
+                fragen.append(f"Gib an, welcher Graph zu {eq_str} gehört.")
                 antworten.append(mc(options, qi))
 
             tasks.append(Task(

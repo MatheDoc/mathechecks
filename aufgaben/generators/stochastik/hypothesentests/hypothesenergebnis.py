@@ -42,7 +42,7 @@ class HypothesenergebnisGenerator(TaskGenerator):
             ])
             questions = [
                 "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
-                f"{beobachtung_satz(sz, case.observed_x)} Ist von der Null- oder der Gegenhypothese auszugehen?",
+                f"{beobachtung_satz(sz, case.observed_x)} Entscheide, ob von der Null- oder der Gegenhypothese auszugehen ist.",
                 f"{tatsaechlich_satz(sz, case.p1)} Berechne die Wahrscheinlichkeit für den Fehler 2. Art.",
             ]
             answers = [

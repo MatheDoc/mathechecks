@@ -2,10 +2,10 @@
   {
     "einleitung": "Die Zufallsgröße $ S $ beschreibt den Stromertrag pro Tag in kWh. Für Anlage A gilt $ E(S_A) = 440 $ und $ \\sigma(S_A) = 15 $, für Anlage B gilt $ E(S_B) = 440 $ und $ \\sigma(S_B) = 45 $.",
     "fragen": [
-      "Bei welcher Anlage ist der durchschnittliche Tagesertrag größer?",
-      "Bei welcher Anlage sind die täglichen Schwankungen im Stromertrag geringer?",
-      "Anlage A erzielte an einem Tag einen Ertrag von 462 kWh. Wie ist dieser Wert einzuordnen?",
-      "Anlage B erzielte an einem Tag einen Ertrag von 408 kWh. Wie ist dieser Wert einzuordnen?"
+      "Gib an, bei welcher Anlage der durchschnittliche Tagesertrag größer ist.",
+      "Gib an, bei welcher Anlage die täglichen Schwankungen im Stromertrag geringer sind.",
+      "Anlage A erzielte an einem Tag einen Ertrag von 462 kWh. Ordne diesen Wert ein.",
+      "Anlage B erzielte an einem Tag einen Ertrag von 408 kWh. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~Anlage A.~Anlage B.~=Beide Anlagen haben den gleichen mittleren Stromertrag.}",
@@ -30,10 +30,10 @@
   {
     "einleitung": "Die Zufallsgröße $ G $ beschreibt den Gewinn pro Tag in €. Für Fonds X gilt $ E(G_X) = 950 $ und $ \\sigma(G_X) = 75 $, für Fonds Y gilt $ E(G_Y) = 750 $ und $ \\sigma(G_Y) = 25 $.",
     "fragen": [
-      "Bei welchem Fonds ist der mittlere Tagesgewinn größer?",
-      "Welcher Fonds ist die stabilere Anlage?",
-      "An einem Handelstag erwirtschaftete Fonds X 766 €. Wie ist dieser Wert einzuordnen?",
-      "An einem Handelstag erwirtschaftete Fonds Y 767 €. Wie ist dieser Wert einzuordnen?"
+      "Gib an, bei welchem Fonds der mittlere Tagesgewinn größer ist.",
+      "Gib an, welcher Fonds die stabilere Anlage ist.",
+      "An einem Handelstag erwirtschaftete Fonds X 766 €. Ordne diesen Wert ein.",
+      "An einem Handelstag erwirtschaftete Fonds Y 767 €. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~=Fonds X.~Fonds Y.~Beide Fonds haben den gleichen mittleren Tagesgewinn.}",
@@ -58,10 +58,10 @@
   {
     "einleitung": "Die Zufallsgröße $ P $ beschreibt die Tagesproduktion in Stück. Für Linie A gilt $ E(P_A) = 2\\,200 $ und $ \\sigma(P_A) = 250 $, für Linie B gilt $ E(P_B) = 2\\,400 $ und $ \\sigma(P_B) = 500 $.",
     "fragen": [
-      "Bei welcher Linie ist die durchschnittliche Tagesproduktion höher?",
-      "Bei welcher Linie schwankt die Tagesproduktion weniger?",
-      "Linie A fertigte an einem Tag 1 607 Stück. Wie ist dieser Wert einzuordnen?",
-      "An einem Arbeitstag produzierte Linie B 3 758 Stück. Wie ist dieser Wert einzuordnen?"
+      "Gib an, bei welcher Linie die durchschnittliche Tagesproduktion höher ist.",
+      "Gib an, bei welcher Linie die Tagesproduktion weniger schwankt.",
+      "Linie A fertigte an einem Tag 1 607 Stück. Ordne diesen Wert ein.",
+      "An einem Arbeitstag produzierte Linie B 3 758 Stück. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~Linie A.~=Linie B.~Beide Linien haben die gleiche mittlere Tagesproduktion.}",
@@ -86,10 +86,10 @@
   {
     "einleitung": "Die Zufallsgröße $ L $ beschreibt die Lieferzeit in h. Für Anbieter A gilt $ E(L_A) = 50{,}0 $ und $ \\sigma(L_A) = 6{,}2 $, für Anbieter B gilt $ E(L_B) = 58{,}0 $ und $ \\sigma(L_B) = 4{,}2 $.",
     "fragen": [
-      "Welcher Anbieter liefert im Mittel schneller?",
-      "Welcher Anbieter liefert zuverlässiger (geringere Schwankungen)?",
-      "Eine Lieferung von Anbieter A traf nach 47,7 h ein. Wie ist dieser Wert einzuordnen?",
-      "Anbieter B hatte bei einer Lieferung eine Lieferzeit von 46,4 h. Wie ist dieser Wert einzuordnen?"
+      "Gib an, welcher Anbieter im Mittel schneller liefert.",
+      "Gib an, welcher Anbieter zuverlässiger liefert (geringere Schwankungen).",
+      "Eine Lieferung von Anbieter A traf nach 47,7 h ein. Ordne diesen Wert ein.",
+      "Anbieter B hatte bei einer Lieferung eine Lieferzeit von 46,4 h. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~=Anbieter A.~Anbieter B.~Beide Anbieter haben die gleiche durchschnittliche Lieferzeit.}",
@@ -114,10 +114,10 @@
   {
     "einleitung": "Die Zufallsgröße $ U $ beschreibt den Tagesumsatz in €. Für Filiale Nord gilt $ E(U_N) = 12\\,000 $ und $ \\sigma(U_N) = 1\\,200 $, für Filiale Süd gilt $ E(U_S) = 10\\,500 $ und $ \\sigma(U_S) = 600 $.",
     "fragen": [
-      "Bei welcher Filiale ist der mittlere Tagesumsatz größer?",
-      "Bei welcher Filiale schwankt der Tagesumsatz weniger?",
-      "An einem Verkaufstag erwirtschaftete Filiale Nord 9 176 €. Wie ist dieser Wert einzuordnen?",
-      "Filiale Süd erzielte an einem Tag einen Umsatz von 9 038 €. Wie ist dieser Wert einzuordnen?"
+      "Gib an, bei welcher Filiale der mittlere Tagesumsatz größer ist.",
+      "Gib an, bei welcher Filiale der Tagesumsatz weniger schwankt.",
+      "An einem Verkaufstag erwirtschaftete Filiale Nord 9 176 €. Ordne diesen Wert ein.",
+      "Filiale Süd erzielte an einem Tag einen Umsatz von 9 038 €. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~=Filiale Nord.~Filiale Süd.~Beide Filialen haben den gleichen mittleren Tagesumsatz.}",
@@ -142,10 +142,10 @@
   {
     "einleitung": "Die Zufallsgröße $ B $ beschreibt die Anzahl der Besucher pro Tag. Für Standort A gilt $ E(B_A) = 575 $ und $ \\sigma(B_A) = 45 $, für Standort B gilt $ E(B_B) = 600 $ und $ \\sigma(B_B) = 45 $.",
     "fragen": [
-      "Bei welchem Standort ist die durchschnittliche Besucherzahl größer?",
-      "Bei welchem Standort sind die Besucherzahlen stabiler?",
-      "Standort A zählte an einem Tag 645 Besucher. Wie ist dieser Wert einzuordnen?",
-      "An einem Tag besuchten 709 Personen Standort B. Wie ist dieser Wert einzuordnen?"
+      "Gib an, bei welchem Standort die durchschnittliche Besucherzahl größer ist.",
+      "Gib an, bei welchem Standort die Besucherzahlen stabiler sind.",
+      "Standort A zählte an einem Tag 645 Besucher. Ordne diesen Wert ein.",
+      "An einem Tag besuchten 709 Personen Standort B. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~Standort A.~=Standort B.~Beide Standorte haben die gleiche mittlere Besucherzahl.}",
@@ -170,10 +170,10 @@
   {
     "einleitung": "Die Zufallsgröße $ N $ beschreibt die erreichte Punktzahl in einer Prüfung. Für Gruppe A gilt $ E(N_A) = 62 $ und $ \\sigma(N_A) = 4 $, für Gruppe B gilt $ E(N_B) = 50 $ und $ \\sigma(N_B) = 4 $.",
     "fragen": [
-      "Bei welcher Gruppe ist die mittlere Prüfungspunktzahl höher?",
-      "Welche Gruppe schneidet gleichmäßiger ab?",
-      "Ein Schüler aus Gruppe A erreichte 57 Punkte. Wie ist dieser Wert einzuordnen?",
-      "Eine Schülerin aus Gruppe B erzielte 53 Punkte. Wie ist dieser Wert einzuordnen?"
+      "Gib an, bei welcher Gruppe die mittlere Prüfungspunktzahl höher ist.",
+      "Gib an, welche Gruppe gleichmäßiger abschneidet.",
+      "Ein Schüler aus Gruppe A erreichte 57 Punkte. Ordne diesen Wert ein.",
+      "Eine Schülerin aus Gruppe B erzielte 53 Punkte. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~=Gruppe A.~Gruppe B.~Beide Gruppen haben die gleiche mittlere Punktzahl.}",
@@ -198,10 +198,10 @@
   {
     "einleitung": "Die Zufallsgröße $ D $ beschreibt die Dauer eines Arbeitsvorgangs in s. Für Maschine A gilt $ E(D_A) = 27{,}0 $ und $ \\sigma(D_A) = 3{,}8 $, für Maschine B gilt $ E(D_B) = 25{,}0 $ und $ \\sigma(D_B) = 11{,}4 $.",
     "fragen": [
-      "Welche Maschine hat im Mittel eine kürzere Vorgangsdauer?",
-      "Bei welcher Maschine ist die Vorgangsdauer konstanter?",
-      "Ein Vorgang an Maschine A dauerte 35,7 s. Wie ist dieser Wert einzuordnen?",
-      "Maschine B benötigte für einen Vorgang 50,8 s. Wie ist dieser Wert einzuordnen?"
+      "Gib an, welche Maschine im Mittel eine kürzere Vorgangsdauer hat.",
+      "Gib an, bei welcher Maschine die Vorgangsdauer konstanter ist.",
+      "Ein Vorgang an Maschine A dauerte 35,7 s. Ordne diesen Wert ein.",
+      "Maschine B benötigte für einen Vorgang 50,8 s. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~Maschine A.~=Maschine B.~Beide Maschinen haben die gleiche mittlere Vorgangsdauer.}",
@@ -226,10 +226,10 @@
   {
     "einleitung": "Die Zufallsgröße $ K $ beschreibt die Anzahl der Bestellungen pro Tag. Für Shop A gilt $ E(K_A) = 810 $ und $ \\sigma(K_A) = 125 $, für Shop B gilt $ E(K_B) = 890 $ und $ \\sigma(K_B) = 188 $.",
     "fragen": [
-      "Welcher Shop erhält im Mittel mehr Bestellungen pro Tag?",
-      "Bei welchem Shop schwankt die Anzahl der Tagesbestellungen weniger?",
-      "An einem Tag gingen bei Shop A 530 Bestellungen ein. Wie ist dieser Wert einzuordnen?",
-      "An einem Tag gingen bei Shop B 645 Bestellungen ein. Wie ist dieser Wert einzuordnen?"
+      "Gib an, welcher Shop im Mittel mehr Bestellungen pro Tag erhält.",
+      "Gib an, bei welchem Shop die Anzahl der Tagesbestellungen weniger schwankt.",
+      "An einem Tag gingen bei Shop A 530 Bestellungen ein. Ordne diesen Wert ein.",
+      "An einem Tag gingen bei Shop B 645 Bestellungen ein. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~Shop A.~=Shop B.~Beide Shops haben die gleiche mittlere Anzahl an Tagesbestellungen.}",
@@ -254,10 +254,10 @@
   {
     "einleitung": "Die Zufallsgröße $ M $ beschreibt die Erntemenge pro Tag in kg. Für Betrieb A gilt $ E(M_A) = 1\\,100 $ und $ \\sigma(M_A) = 112 $, für Betrieb B gilt $ E(M_B) = 1\\,300 $ und $ \\sigma(M_B) = 37 $.",
     "fragen": [
-      "Welcher Betrieb erntet im Durchschnitt mehr?",
-      "Welcher Betrieb weist geringere Schwankungen im Ernteertrag auf?",
-      "An einem Erntetag brachte Betrieb A 1 387 kg ein. Wie ist dieser Wert einzuordnen?",
-      "An einem Erntetag brachte Betrieb B 1 364 kg ein. Wie ist dieser Wert einzuordnen?"
+      "Gib an, welcher Betrieb im Durchschnitt mehr erntet.",
+      "Gib an, welcher Betrieb geringere Schwankungen im Ernteertrag aufweist.",
+      "An einem Erntetag brachte Betrieb A 1 387 kg ein. Ordne diesen Wert ein.",
+      "An einem Erntetag brachte Betrieb B 1 364 kg ein. Ordne diesen Wert ein."
     ],
     "antworten": [
       "{1:MC:~Betrieb A.~=Betrieb B.~Beide Betriebe haben den gleichen mittleren Tagesertrag.}",

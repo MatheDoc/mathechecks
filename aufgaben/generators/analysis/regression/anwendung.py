@@ -63,7 +63,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [9, 10, 12, 14],
         "umkehr_frage": (
-            "In welchem Monat erreicht die Nutzerzahl nach dem Modell erstmals {y} Tausend?"
+            "Bestimme den Monat, in dem die Nutzerzahl "
+            "nach dem Modell erstmals {y} Tausend erreicht."
         ),
     },
     {
@@ -85,7 +86,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [6, 7, 8, 9],
         "umkehr_frage": (
-            "In welchem Jahr $ t $ werden nach dem Modell erstmals {y} E-Bikes verkauft?"
+            "Bestimme das Jahr $ t $, in dem "
+            "nach dem Modell erstmals {y} E-Bikes verkauft werden."
         ),
     },
     {
@@ -107,7 +109,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [8, 10, 12],
         "umkehr_frage": (
-            "In welchem Monat erreicht das Studio nach dem Modell erstmals {y} Mitglieder?"
+            "Bestimme den Monat, in dem das Studio "
+            "nach dem Modell erstmals {y} Mitglieder erreicht."
         ),
     },
     {
@@ -130,8 +133,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [8, 10, 12],
         "umkehr_frage": (
-            "In welchem Jahr $ t $ sinkt der Verbrauch nach dem Modell erstmals "
-            "auf {y} Tausend Kubikmeter?"
+            "Bestimme das Jahr $ t $, in dem der Verbrauch "
+            "nach dem Modell erstmals auf {y} Tausend Kubikmeter sinkt."
         ),
     },
     {
@@ -155,7 +158,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [7, 9, 11],
         "umkehr_frage": (
-            "Bei wie vielen Serverschränken beträgt der Verbrauch nach dem Modell {y} MWh?"
+            "Bestimme die Anzahl der Serverschränke, bei der der Verbrauch "
+            "nach dem Modell {y} MWh beträgt."
         ),
     },
     {
@@ -177,8 +181,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [8, 9, 10],
         "umkehr_frage": (
-            "In welcher Woche erreicht die Sonnenblume nach dem Modell erstmals "
-            "eine Höhe von {y} cm?"
+            "Bestimme die Woche, in der die Sonnenblume "
+            "nach dem Modell erstmals eine Höhe von {y} cm erreicht."
         ),
     },
     {
@@ -201,8 +205,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [7, 9, 11],
         "umkehr_frage": (
-            "In welchem Monat erreicht der Podcast nach dem Modell erstmals "
-            "{y100} Abonnenten?"
+            "Bestimme den Monat, in dem der Podcast "
+            "nach dem Modell erstmals {y100} Abonnenten erreicht."
         ),
     },
     {
@@ -226,8 +230,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [6, 8, 10],
         "umkehr_frage": (
-            "Bei wie vielen Anlagen (in Hundert) beträgt die jährliche Einsparung "
-            "nach dem Modell {y} Tonnen?"
+            "Bestimme die Anzahl der Anlagen (in Hundert), bei der die jährliche Einsparung "
+            "nach dem Modell {y} Tonnen beträgt."
         ),
     },
     # ------------------------------------------------------------------
@@ -253,8 +257,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [50, 70, 90, 110],
         "umkehr_frage": (
-            "Bei welcher Geschwindigkeit (in km/h) beträgt der Anhalteweg "
-            "nach dem Modell {y} m?"
+            "Bestimme die Geschwindigkeit (in km/h), bei der der Anhalteweg "
+            "nach dem Modell {y} m beträgt."
         ),
     },
     {
@@ -277,8 +281,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [7, 8, 9],
         "umkehr_frage": (
-            "In welchem Monat erreicht die App nach dem Modell erstmals "
-            "{y} Tausend Downloads?"
+            "Bestimme den Monat, in dem die App "
+            "nach dem Modell erstmals {y} Tausend Downloads erreicht."
         ),
     },
     {
@@ -301,8 +305,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [1.8, 2.2, 2.8],
         "umkehr_frage": (
-            "Nach welcher Zeit (in Sekunden) hat die Kugel nach dem Modell "
-            "eine Strecke von {y} m zurückgelegt?"
+            "Bestimme die Zeit (in Sekunden), nach der die Kugel "
+            "nach dem Modell eine Strecke von {y} m zurückgelegt hat."
         ),
     },
     {
@@ -326,8 +330,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [7, 8, 9],
         "umkehr_frage": (
-            "In welchem Jahr $ t $ erreicht der Solarpark nach dem Modell "
-            "erstmals eine Leistung von {y} MW?"
+            "Bestimme das Jahr $ t $, in dem der Solarpark "
+            "nach dem Modell erstmals eine Leistung von {y} MW erreicht."
         ),
     },
     {
@@ -351,8 +355,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [6, 7, 8],
         "umkehr_frage": (
-            "Bei welcher Länge $ x $ (in 100 m) treten nach dem Modell {y} Fehler "
-            "pro Stunde auf?"
+            "Bestimme die Länge $ x $ (in 100 m), bei der "
+            "nach dem Modell {y} Fehler pro Stunde auftreten."
         ),
     },
     {
@@ -376,8 +380,7 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [6, 7, 8],
         "umkehr_frage": (
-            "Welche Kantenlänge (in m) hat nach dem Modell eine Tafel, "
-            "die {y} € kostet?"
+            "Bestimme die Kantenlänge (in m), die eine Tafel für {y} € nach dem Modell hat."
         ),
     },
     {
@@ -400,8 +403,8 @@ _SZENARIEN: list[dict] = [
         ),
         "umkehr_x": [8, 9, 10],
         "umkehr_frage": (
-            "In welchem Jahr $ t $ erreicht das Viertel nach dem Modell "
-            "erstmals {y100} Einwohner?"
+            "Bestimme das Jahr $ t $, in dem das Viertel "
+            "nach dem Modell erstmals {y100} Einwohner erreicht."
         ),
     },
     # ------------------------------------------------------------------

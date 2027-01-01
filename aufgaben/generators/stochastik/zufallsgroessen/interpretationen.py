@@ -122,26 +122,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=400.0, mu_step=20.0, sigma_base=30.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welche Anlage liefert im Mittel mehr Strom?",
-            "Bei welcher Anlage ist der durchschnittliche Tagesertrag größer?",
+            "Gib an, welche Anlage im Mittel mehr Strom liefert.",
+            "Gib an, bei welcher Anlage der durchschnittliche Tagesertrag größer ist.",
         ),
         q1_equal_text="Beide Anlagen haben den gleichen mittleren Stromertrag.",
         q2_variants=(
-            "Welche Anlage arbeitet gleichmäßiger?",
-            "Bei welcher Anlage sind die täglichen Schwankungen im Stromertrag geringer?",
+            "Gib an, welche Anlage gleichmäßiger arbeitet.",
+            "Gib an, bei welcher Anlage die täglichen Schwankungen im Stromertrag geringer sind.",
         ),
         q2_equal_text="Beide Anlagen haben die gleiche Standardabweichung.",
         q3_templates=(
             "An einem Tag produzierte Anlage A {x} kWh."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Anlage A erzielte an einem Tag einen Ertrag von {x} kWh."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "An einem Tag produzierte Anlage B {x} kWh."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Anlage B erzielte an einem Tag einen Ertrag von {x} kWh."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -154,26 +154,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=800.0, mu_step=50.0, sigma_base=100.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welcher Fonds erzielt im Durchschnitt den höheren Gewinn?",
-            "Bei welchem Fonds ist der mittlere Tagesgewinn größer?",
+            "Gib an, welcher Fonds im Durchschnitt den höheren Gewinn erzielt.",
+            "Gib an, bei welchem Fonds der mittlere Tagesgewinn größer ist.",
         ),
         q1_equal_text="Beide Fonds haben den gleichen mittleren Tagesgewinn.",
         q2_variants=(
-            "Welcher Fonds weist geringere Schwankungen beim Gewinn auf?",
-            "Welcher Fonds ist die stabilere Anlage?",
+            "Gib an, welcher Fonds geringere Schwankungen beim Gewinn aufweist.",
+            "Gib an, welcher Fonds die stabilere Anlage ist.",
         ),
         q2_equal_text="Beide Fonds haben die gleiche Streuung.",
         q3_templates=(
             "Fonds X erzielte an einem Tag einen Gewinn von {x} €."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Handelstag erwirtschaftete Fonds X {x} €."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Fonds Y erzielte an einem Tag einen Gewinn von {x} €."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Handelstag erwirtschaftete Fonds Y {x} €."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -186,26 +186,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=2500.0, mu_step=100.0, sigma_base=200.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welche Produktionslinie stellt im Mittel mehr Stücke her?",
-            "Bei welcher Linie ist die durchschnittliche Tagesproduktion höher?",
+            "Gib an, welche Produktionslinie im Mittel mehr Stücke herstellt.",
+            "Gib an, bei welcher Linie die durchschnittliche Tagesproduktion höher ist.",
         ),
         q1_equal_text="Beide Linien haben die gleiche mittlere Tagesproduktion.",
         q2_variants=(
-            "Welche Linie produziert konstanter?",
-            "Bei welcher Linie schwankt die Tagesproduktion weniger?",
+            "Gib an, welche Linie konstanter produziert.",
+            "Gib an, bei welcher Linie die Tagesproduktion weniger schwankt.",
         ),
         q2_equal_text="Beide Linien haben die gleiche Standardabweichung.",
         q3_templates=(
             "Linie A fertigte an einem Tag {x} Stück."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Arbeitstag produzierte Linie A {x} Stück."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Linie B fertigte an einem Tag {x} Stück."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Arbeitstag produzierte Linie B {x} Stück."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -218,26 +218,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=48.0, mu_step=2.0, sigma_base=5.0, decimals=1,
         q1_seeks_lower=True,
         q1_variants=(
-            "Bei welchem Anbieter ist die durchschnittliche Lieferzeit kürzer?",
-            "Welcher Anbieter liefert im Mittel schneller?",
+            "Gib an, bei welchem Anbieter die durchschnittliche Lieferzeit kürzer ist.",
+            "Gib an, welcher Anbieter im Mittel schneller liefert.",
         ),
         q1_equal_text="Beide Anbieter haben die gleiche durchschnittliche Lieferzeit.",
         q2_variants=(
-            "Welcher Anbieter liefert zuverlässiger (geringere Schwankungen)?",
-            "Welcher Anbieter ist in seiner Lieferzeit konstanter?",
+            "Gib an, welcher Anbieter zuverlässiger liefert (geringere Schwankungen).",
+            "Gib an, welcher Anbieter in seiner Lieferzeit konstanter ist.",
         ),
         q2_equal_text="Beide Anbieter haben die gleiche Standardabweichung.",
         q3_templates=(
             "Eine Lieferung von Anbieter A traf nach {x} h ein."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Anbieter A hatte bei einer Lieferung eine Lieferzeit von {x} h."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Eine Lieferung von Anbieter B traf nach {x} h ein."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Anbieter B hatte bei einer Lieferung eine Lieferzeit von {x} h."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -250,26 +250,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=12000.0, mu_step=500.0, sigma_base=1200.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welche Filiale erzielt im Durchschnitt den höheren Tagesumsatz?",
-            "Bei welcher Filiale ist der mittlere Tagesumsatz größer?",
+            "Gib an, welche Filiale im Durchschnitt den höheren Tagesumsatz erzielt.",
+            "Gib an, bei welcher Filiale der mittlere Tagesumsatz größer ist.",
         ),
         q1_equal_text="Beide Filialen haben den gleichen mittleren Tagesumsatz.",
         q2_variants=(
-            "Bei welcher Filiale schwankt der Tagesumsatz weniger?",
-            "Welche Filiale weist gleichmäßigere Umsatzzahlen auf?",
+            "Gib an, bei welcher Filiale der Tagesumsatz weniger schwankt.",
+            "Gib an, welche Filiale gleichmäßigere Umsatzzahlen aufweist.",
         ),
         q2_equal_text="Beide Filialen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Filiale Nord erzielte an einem Tag einen Umsatz von {x} €."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Verkaufstag erwirtschaftete Filiale Nord {x} €."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Filiale Süd erzielte an einem Tag einen Umsatz von {x} €."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Verkaufstag erwirtschaftete Filiale Süd {x} €."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -282,26 +282,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=500.0, mu_step=25.0, sigma_base=60.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welcher Standort verzeichnet im Mittel mehr Besucher?",
-            "Bei welchem Standort ist die durchschnittliche Besucherzahl größer?",
+            "Gib an, welcher Standort im Mittel mehr Besucher verzeichnet.",
+            "Gib an, bei welchem Standort die durchschnittliche Besucherzahl größer ist.",
         ),
         q1_equal_text="Beide Standorte haben die gleiche mittlere Besucherzahl.",
         q2_variants=(
-            "Bei welchem Standort sind die Besucherzahlen stabiler?",
-            "Welcher Standort weist geringere Schwankungen in der Besucherzahl auf?",
+            "Gib an, bei welchem Standort die Besucherzahlen stabiler sind.",
+            "Gib an, welcher Standort geringere Schwankungen in der Besucherzahl aufweist.",
         ),
         q2_equal_text="Beide Standorte haben die gleiche Standardabweichung.",
         q3_templates=(
             "An einem Tag besuchten {x} Personen Standort A."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Standort A zählte an einem Tag {x} Besucher."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "An einem Tag besuchten {x} Personen Standort B."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Standort B zählte an einem Tag {x} Besucher."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -314,26 +314,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=65.0, mu_step=3.0, sigma_base=8.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welche Gruppe erzielt im Schnitt mehr Punkte?",
-            "Bei welcher Gruppe ist die mittlere Prüfungspunktzahl höher?",
+            "Gib an, welche Gruppe im Schnitt mehr Punkte erzielt.",
+            "Gib an, bei welcher Gruppe die mittlere Prüfungspunktzahl höher ist.",
         ),
         q1_equal_text="Beide Gruppen haben die gleiche mittlere Punktzahl.",
         q2_variants=(
-            "Welche Gruppe schneidet gleichmäßiger ab?",
-            "Bei welcher Gruppe sind die Prüfungsergebnisse weniger gestreut?",
+            "Gib an, welche Gruppe gleichmäßiger abschneidet.",
+            "Gib an, bei welcher Gruppe die Prüfungsergebnisse weniger gestreut sind.",
         ),
         q2_equal_text="Beide Gruppen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Eine Schülerin aus Gruppe A erzielte {x} Punkte."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Ein Schüler aus Gruppe A erreichte {x} Punkte."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Eine Schülerin aus Gruppe B erzielte {x} Punkte."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Ein Schüler aus Gruppe B erreichte {x} Punkte."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -346,26 +346,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=30.0, mu_step=1.0, sigma_base=2.5, decimals=1,
         q1_seeks_lower=True,
         q1_variants=(
-            "Welche Maschine hat im Mittel eine kürzere Vorgangsdauer?",
-            "Bei welcher Maschine liegt der durchschnittliche Vorgang zeitlich niedriger?",
+            "Gib an, welche Maschine im Mittel eine kürzere Vorgangsdauer hat.",
+            "Gib an, bei welcher Maschine ein Vorgang im Durchschnitt kürzer dauert.",
         ),
         q1_equal_text="Beide Maschinen haben die gleiche mittlere Vorgangsdauer.",
         q2_variants=(
-            "Welche Maschine arbeitet präziser (geringere Streuung)?",
-            "Bei welcher Maschine ist die Vorgangsdauer konstanter?",
+            "Gib an, welche Maschine präziser arbeitet (geringere Streuung).",
+            "Gib an, bei welcher Maschine die Vorgangsdauer konstanter ist.",
         ),
         q2_equal_text="Beide Maschinen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Ein Vorgang an Maschine A dauerte {x} s."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Maschine A benötigte für einen Vorgang {x} s."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Ein Vorgang an Maschine B dauerte {x} s."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Maschine B benötigte für einen Vorgang {x} s."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -378,26 +378,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=850.0, mu_step=40.0, sigma_base=100.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welcher Shop erhält im Mittel mehr Bestellungen pro Tag?",
-            "Bei welchem Shop ist die mittlere Anzahl an Tagesbestellungen höher?",
+            "Gib an, welcher Shop im Mittel mehr Bestellungen pro Tag erhält.",
+            "Gib an, bei welchem Shop die mittlere Anzahl an Tagesbestellungen höher ist.",
         ),
         q1_equal_text="Beide Shops haben die gleiche mittlere Anzahl an Tagesbestellungen.",
         q2_variants=(
-            "Welcher Shop weist konstantere Bestellzahlen auf?",
-            "Bei welchem Shop schwankt die Anzahl der Tagesbestellungen weniger?",
+            "Gib an, welcher Shop konstantere Bestellzahlen aufweist.",
+            "Gib an, bei welchem Shop die Anzahl der Tagesbestellungen weniger schwankt.",
         ),
         q2_equal_text="Beide Shops haben die gleiche Standardabweichung.",
         q3_templates=(
             "An einem Tag gingen bei Shop A {x} Bestellungen ein."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Shop A verzeichnete an einem Tag {x} Bestellungen."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "An einem Tag gingen bei Shop B {x} Bestellungen ein."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Shop B verzeichnete an einem Tag {x} Bestellungen."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -410,26 +410,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=1200.0, mu_step=50.0, sigma_base=150.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welcher Betrieb erntet im Durchschnitt mehr?",
-            "Bei welchem Betrieb ist der mittlere Tagesertrag größer?",
+            "Gib an, welcher Betrieb im Durchschnitt mehr erntet.",
+            "Gib an, bei welchem Betrieb der mittlere Tagesertrag größer ist.",
         ),
         q1_equal_text="Beide Betriebe haben den gleichen mittleren Tagesertrag.",
         q2_variants=(
-            "Bei welchem Betrieb ist der Tagesertrag konstanter?",
-            "Welcher Betrieb weist geringere Schwankungen im Ernteertrag auf?",
+            "Gib an, bei welchem Betrieb der Tagesertrag konstanter ist.",
+            "Gib an, welcher Betrieb geringere Schwankungen im Ernteertrag aufweist.",
         ),
         q2_equal_text="Beide Betriebe haben die gleiche Standardabweichung.",
         q3_templates=(
             "Betrieb A erntete an einem Tag {x} kg."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Erntetag brachte Betrieb A {x} kg ein."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Betrieb B erntete an einem Tag {x} kg."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Erntetag brachte Betrieb B {x} kg ein."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -442,26 +442,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=18.0, mu_step=0.5, sigma_base=2.5, decimals=1,
         q1_seeks_lower=False,
         q1_variants=(
-            "An welcher Station ist die durchschnittliche Tageshöchsttemperatur höher?",
-            "Welche Station weist im Mittel wärmere Tageshöchsttemperaturen auf?",
+            "Bestimme, an welcher Station die durchschnittliche Tageshöchsttemperatur höher ist.",
+            "Gib an, welche Station im Mittel wärmere Tageshöchsttemperaturen aufweist.",
         ),
         q1_equal_text="Beide Stationen haben die gleiche mittlere Tageshöchsttemperatur.",
         q2_variants=(
-            "Welche Station hat gleichmäßigere Temperaturen?",
-            "Bei welcher Station schwankt die Tageshöchsttemperatur weniger?",
+            "Gib an, welche Station gleichmäßigere Temperaturen hat.",
+            "Gib an, bei welcher Station die Tageshöchsttemperatur weniger schwankt.",
         ),
         q2_equal_text="Beide Stationen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Station A maß an einem Tag eine Höchsttemperatur von {x} °C."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Tag betrug die Höchsttemperatur an Station A {x} °C."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Station B maß an einem Tag eine Höchsttemperatur von {x} °C."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Tag betrug die Höchsttemperatur an Station B {x} °C."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -474,26 +474,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=8.0, mu_step=0.5, sigma_base=1.5, decimals=1,
         q1_seeks_lower=True,
         q1_variants=(
-            "An welchem Schalter ist die durchschnittliche Wartezeit kürzer?",
-            "Welcher Schalter hat im Mittel einen niedrigeren Erwartungswert der Wartezeit?",
+            "Bestimme, an welchem Schalter die durchschnittliche Wartezeit kürzer ist.",
+            "Gib an, welcher Schalter im Mittel einen niedrigeren Erwartungswert der Wartezeit hat.",
         ),
         q1_equal_text="Beide Schalter haben die gleiche mittlere Wartezeit.",
         q2_variants=(
-            "An welchem Schalter sind die Wartezeiten konstanter?",
-            "Welcher Schalter weist geringere Schwankungen in der Wartezeit auf?",
+            "Bestimme, an welchem Schalter die Wartezeiten konstanter sind.",
+            "Gib an, welcher Schalter geringere Schwankungen in der Wartezeit aufweist.",
         ),
         q2_equal_text="Beide Schalter haben die gleiche Standardabweichung.",
         q3_templates=(
             "Ein Kunde wartete an Schalter A genau {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An Schalter A betrug die Wartezeit einmal {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Ein Kunde wartete an Schalter B genau {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An Schalter B betrug die Wartezeit einmal {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -506,26 +506,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=36.0, mu_step=2.0, sigma_base=4.0, decimals=1,
         q1_seeks_lower=True,
         q1_variants=(
-            "Welche Maschine verbraucht im Mittel weniger Strom?",
-            "Bei welcher Maschine ist der durchschnittliche Tagesverbrauch geringer?",
+            "Gib an, welche Maschine im Mittel weniger Strom verbraucht.",
+            "Gib an, bei welcher Maschine der durchschnittliche Tagesverbrauch geringer ist.",
         ),
         q1_equal_text="Beide Maschinen haben den gleichen mittleren Stromverbrauch.",
         q2_variants=(
-            "Bei welcher Maschine ist der Stromverbrauch gleichmäßiger?",
-            "Welche Maschine weist geringere Schwankungen im Tagesverbrauch auf?",
+            "Gib an, bei welcher Maschine der Stromverbrauch gleichmäßiger ist.",
+            "Gib an, welche Maschine geringere Schwankungen im Tagesverbrauch aufweist.",
         ),
         q2_equal_text="Beide Maschinen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Maschine X verbrauchte an einem Tag {x} kWh."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Tag lag der Stromverbrauch von Maschine X bei {x} kWh."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Maschine Y verbrauchte an einem Tag {x} kWh."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Tag lag der Stromverbrauch von Maschine Y bei {x} kWh."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -538,26 +538,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=850.0, mu_step=30.0, sigma_base=120.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welches Produkt wird im Mittel häufiger verkauft?",
-            "Bei welchem Produkt ist die durchschnittliche wöchentliche Verkaufszahl höher?",
+            "Gib an, welches Produkt im Mittel häufiger verkauft wird.",
+            "Gib an, bei welchem Produkt die durchschnittliche wöchentliche Verkaufszahl höher ist.",
         ),
         q1_equal_text="Beide Produkte haben die gleiche mittlere Verkaufszahl.",
         q2_variants=(
-            "Bei welchem Produkt ist die Nachfrage konstanter?",
-            "Welches Produkt weist geringere Schwankungen in den Verkaufszahlen auf?",
+            "Gib an, bei welchem Produkt die Nachfrage konstanter ist.",
+            "Gib an, welches Produkt geringere Schwankungen in den Verkaufszahlen aufweist.",
         ),
         q2_equal_text="Beide Produkte haben die gleiche Standardabweichung.",
         q3_templates=(
             "In einer Woche wurden von Produkt A {x} Einheiten verkauft."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Produkt A erzielte in einer Woche {x} Verkäufe."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "In einer Woche wurden von Produkt B {x} Einheiten verkauft."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Produkt B erzielte in einer Woche {x} Verkäufe."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -570,26 +570,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=280.0, mu_step=10.0, sigma_base=35.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welcher Fahrer legt im Mittel mehr Kilometer zurück?",
-            "Bei welchem Fahrer ist die durchschnittliche Tagesstrecke länger?",
+            "Gib an, welcher Fahrer im Mittel mehr Kilometer zurücklegt.",
+            "Gib an, bei welchem Fahrer die durchschnittliche Tagesstrecke länger ist.",
         ),
         q1_equal_text="Beide Fahrer legen im Mittel die gleiche Tagesstrecke zurück.",
         q2_variants=(
-            "Bei welchem Fahrer ist die Tagesstrecke gleichmäßiger?",
-            "Welcher Fahrer weist geringere Schwankungen in der täglich gefahrenen Strecke auf?",
+            "Gib an, bei welchem Fahrer die Tagesstrecke gleichmäßiger ist.",
+            "Gib an, welcher Fahrer geringere Schwankungen in der täglich gefahrenen Strecke aufweist.",
         ),
         q2_equal_text="Beide Fahrer haben die gleiche Standardabweichung.",
         q3_templates=(
             "Fahrer A legte an einem Tag {x} km zurück."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Arbeitstag fuhr Fahrer A {x} km."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Fahrer B legte an einem Tag {x} km zurück."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Arbeitstag fuhr Fahrer B {x} km."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -602,26 +602,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=45.0, mu_step=2.0, sigma_base=8.0, decimals=0,
         q1_seeks_lower=True,
         q1_variants=(
-            "In welcher Abteilung ist die durchschnittliche Behandlungsdauer kürzer?",
-            "Welche Abteilung behandelt Patienten im Mittel schneller?",
+            "Gib an, in welcher Abteilung die durchschnittliche Behandlungsdauer kürzer ist.",
+            "Gib an, welche Abteilung Patienten im Mittel schneller behandelt.",
         ),
         q1_equal_text="Beide Abteilungen haben die gleiche mittlere Behandlungsdauer.",
         q2_variants=(
-            "In welcher Abteilung sind die Behandlungszeiten gleichmäßiger?",
-            "Welche Abteilung weist geringere Schwankungen in der Behandlungsdauer auf?",
+            "Gib an, in welcher Abteilung die Behandlungszeiten gleichmäßiger sind.",
+            "Gib an, welche Abteilung geringere Schwankungen in der Behandlungsdauer aufweist.",
         ),
         q2_equal_text="Beide Abteilungen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Eine Behandlung in Abteilung A dauerte {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "In Abteilung A betrug die Behandlungsdauer einmal {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Eine Behandlung in Abteilung B dauerte {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "In Abteilung B betrug die Behandlungsdauer einmal {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -634,26 +634,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=22.0, mu_step=1.0, sigma_base=3.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welcher Mitarbeiter bearbeitet im Mittel mehr Aufträge pro Tag?",
-            "Bei welchem Mitarbeiter ist die durchschnittliche Tagesleistung höher?",
+            "Gib an, welcher Mitarbeiter im Mittel mehr Aufträge pro Tag bearbeitet.",
+            "Gib an, bei welchem Mitarbeiter die durchschnittliche Tagesleistung höher ist.",
         ),
         q1_equal_text="Beide Mitarbeiter bearbeiten im Mittel gleich viele Aufträge.",
         q2_variants=(
-            "Welcher Mitarbeiter arbeitet gleichmäßiger?",
-            "Bei welchem Mitarbeiter schwankt die Tagesleistung weniger?",
+            "Gib an, welcher Mitarbeiter gleichmäßiger arbeitet.",
+            "Gib an, bei welchem Mitarbeiter die Tagesleistung weniger schwankt.",
         ),
         q2_equal_text="Beide Mitarbeiter haben die gleiche Standardabweichung.",
         q3_templates=(
             "Mitarbeiter A bearbeitete an einem Tag {x} Aufträge."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Arbeitstag erledigte Mitarbeiter A {x} Aufträge."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Mitarbeiter B bearbeitete an einem Tag {x} Aufträge."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Arbeitstag erledigte Mitarbeiter B {x} Aufträge."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -666,26 +666,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=38.0, mu_step=2.0, sigma_base=5.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welches Zentrum bietet im Mittel mehr Trainingseinheiten an?",
-            "Bei welchem Zentrum ist die durchschnittliche Anzahl täglicher Trainingseinheiten höher?",
+            "Gib an, welches Zentrum im Mittel mehr Trainingseinheiten anbietet.",
+            "Gib an, bei welchem Zentrum die durchschnittliche Anzahl täglicher Trainingseinheiten höher ist.",
         ),
         q1_equal_text="Beide Zentren bieten im Mittel gleich viele Trainingseinheiten an.",
         q2_variants=(
-            "Bei welchem Zentrum ist das Angebot an Trainingseinheiten gleichmäßiger?",
-            "Welches Zentrum weist geringere Schwankungen in der täglichen Anzahl von Trainingseinheiten auf?",
+            "Gib an, bei welchem Zentrum das Angebot an Trainingseinheiten gleichmäßiger ist.",
+            "Gib an, welches Zentrum geringere Schwankungen in der täglichen Anzahl von Trainingseinheiten aufweist.",
         ),
         q2_equal_text="Beide Zentren haben die gleiche Standardabweichung.",
         q3_templates=(
             "An einem Tag bot Zentrum A {x} Trainingseinheiten an."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Zentrum A verzeichnete an einem Tag {x} Trainingseinheiten."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "An einem Tag bot Zentrum B {x} Trainingseinheiten an."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Zentrum B verzeichnete an einem Tag {x} Trainingseinheiten."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -698,26 +698,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=3500.0, mu_step=100.0, sigma_base=400.0, decimals=0,
         q1_seeks_lower=False,
         q1_variants=(
-            "Welches Lager hat im Mittel einen höheren Bestand?",
-            "Bei welchem Lager ist der durchschnittliche Tagesbestand größer?",
+            "Gib an, welches Lager im Mittel einen höheren Bestand hat.",
+            "Gib an, bei welchem Lager der durchschnittliche Tagesbestand größer ist.",
         ),
         q1_equal_text="Beide Lager haben im Mittel den gleichen Bestand.",
         q2_variants=(
-            "Bei welchem Lager schwankt der Bestand weniger?",
-            "Welches Lager weist einen gleichmäßigeren Tagesbestand auf?",
+            "Gib an, bei welchem Lager der Bestand weniger schwankt.",
+            "Gib an, welches Lager einen gleichmäßigeren Tagesbestand aufweist.",
         ),
         q2_equal_text="Beide Lager haben die gleiche Standardabweichung.",
         q3_templates=(
             "Lager Nord verzeichnete an einem Tag einen Bestand von {x} Einheiten."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Tag lag der Bestand in Lager Nord bei {x} Einheiten."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Lager Süd verzeichnete an einem Tag einen Bestand von {x} Einheiten."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "An einem Tag lag der Bestand in Lager Süd bei {x} Einheiten."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 
@@ -730,26 +730,26 @@ SCENARIOS: list[VarScenario] = [
         mu_center=6.5, mu_step=0.2, sigma_base=1.0, decimals=1,
         q1_seeks_lower=True,
         q1_variants=(
-            "Welches Team hat im Mittel kürzere Gespräche?",
-            "Bei welchem Team ist die durchschnittliche Gesprächsdauer geringer?",
+            "Gib an, welches Team im Mittel kürzere Gespräche hat.",
+            "Gib an, bei welchem Team die durchschnittliche Gesprächsdauer geringer ist.",
         ),
         q1_equal_text="Beide Teams haben die gleiche mittlere Gesprächsdauer.",
         q2_variants=(
-            "Bei welchem Team sind die Gesprächsdauern gleichmäßiger?",
-            "Welches Team weist geringere Schwankungen in der Gesprächsdauer auf?",
+            "Gib an, bei welchem Team die Gesprächsdauern gleichmäßiger sind.",
+            "Gib an, welches Team geringere Schwankungen in der Gesprächsdauer aufweist.",
         ),
         q2_equal_text="Beide Teams haben die gleiche Standardabweichung.",
         q3_templates=(
             "Ein Gespräch in Team A dauerte {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Team A hatte ein Gespräch mit einer Dauer von {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
         q4_templates=(
             "Ein Gespräch in Team B dauerte {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
             "Team B hatte ein Gespräch mit einer Dauer von {x} min."
-            " Wie ist dieser Wert einzuordnen?",
+            " Ordne diesen Wert ein.",
         ),
     ),
 ]

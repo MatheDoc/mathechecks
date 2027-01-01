@@ -4,7 +4,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Nutzerzahl (in Tausend) im Monat 9.",
-      "In welchem Monat erreicht die Nutzerzahl nach dem Modell erstmals 240 Tausend?"
+      "Bestimme den Monat, in dem die Nutzerzahl nach dem Modell erstmals 240 Tausend erreicht."
     ],
     "antworten": [
       "$ N(t) = ${1:NUMERICAL:=10,00:0,01}$ \\,t + ${1:NUMERICAL:=120,00:0,01}",
@@ -17,7 +17,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Verkaufszahl im Jahr $ t = 7 $.",
-      "In welchem Jahr $ t $ werden nach dem Modell erstmals 930 E-Bikes verkauft?"
+      "Bestimme das Jahr $ t $, in dem nach dem Modell erstmals 930 E-Bikes verkauft werden."
     ],
     "antworten": [
       "$ V(t) = ${1:NUMERICAL:=60,00:0,01}$ \\,t + ${1:NUMERICAL:=450,00:0,01}",
@@ -30,7 +30,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Mitgliederzahl im Monat 10.",
-      "In welchem Monat erreicht das Studio nach dem Modell erstmals 500 Mitglieder?"
+      "Bestimme den Monat, in dem das Studio nach dem Modell erstmals 500 Mitglieder erreicht."
     ],
     "antworten": [
       "$ M(t) = ${1:NUMERICAL:=20,00:0,01}$ \\,t + ${1:NUMERICAL:=260,00:0,01}",
@@ -43,7 +43,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Prognostiziere mit dem Modell den Verbrauch (in Tausend Kubikmetern) im Jahr $ t = 8 $.",
-      "In welchem Jahr $ t $ sinkt der Verbrauch nach dem Modell erstmals auf 72 Tausend Kubikmeter?"
+      "Bestimme das Jahr $ t $, in dem der Verbrauch nach dem Modell erstmals auf 72 Tausend Kubikmeter sinkt."
     ],
     "antworten": [
       "$ W(t) = ${1:NUMERICAL:=-4,00:0,01}$ \\,t + ${1:NUMERICAL:=120,00:0,01}",
@@ -56,7 +56,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Berechne mit dem Modell den erwarteten Verbrauch (in MWh) bei 10 Serverschränken.",
-      "Bei wie vielen Serverschränken beträgt der Verbrauch nach dem Modell 470 MWh?"
+      "Bestimme die Anzahl der Serverschränke, bei der der Verbrauch nach dem Modell 470 MWh beträgt."
     ],
     "antworten": [
       "$ E(x) = ${1:NUMERICAL:=40,00:0,01}$ \\,x + ${1:NUMERICAL:=30,00:0,01}",
@@ -69,7 +69,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Höhe (in cm) in Woche 8.",
-      "In welcher Woche erreicht die Sonnenblume nach dem Modell erstmals eine Höhe von 155 cm?"
+      "Bestimme die Woche, in der die Sonnenblume nach dem Modell erstmals eine Höhe von 155 cm erreicht."
     ],
     "antworten": [
       "$ h(t) = ${1:NUMERICAL:=14,00:0,01}$ \\,t + ${1:NUMERICAL:=15,00:0,01}",
@@ -82,7 +82,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Abonnentenzahl (in Hundert) im Monat 8.",
-      "In welchem Monat erreicht der Podcast nach dem Modell erstmals 11 200 Abonnenten?"
+      "Bestimme den Monat, in dem der Podcast nach dem Modell erstmals 11 200 Abonnenten erreicht."
     ],
     "antworten": [
       "$ A(t) = ${1:NUMERICAL:=8,00:0,01}$ \\,t + ${1:NUMERICAL:=40,00:0,01}",
@@ -95,7 +95,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Berechne mit dem Modell die jährliche Einsparung (in Tonnen) bei 800 Anlagen.",
-      "Bei wie vielen Anlagen (in Hundert) beträgt die jährliche Einsparung nach dem Modell 215 Tonnen?"
+      "Bestimme die Anzahl der Anlagen (in Hundert), bei der die jährliche Einsparung nach dem Modell 215 Tonnen beträgt."
     ],
     "antworten": [
       "$ S(x) = ${1:NUMERICAL:=35,00:0,01}$ \\,x + ${1:NUMERICAL:=5,00:0,01}",
@@ -108,7 +108,7 @@
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Berechne mit dem Modell den Anhalteweg (in m) bei 120 km/h.",
-      "Bei welcher Geschwindigkeit (in km/h) beträgt der Anhalteweg nach dem Modell 63 m?"
+      "Bestimme die Geschwindigkeit (in km/h), bei der der Anhalteweg nach dem Modell 63 m beträgt."
     ],
     "antworten": [
       "$ s(v) = ${1:NUMERICAL:=0,010:0,001}$ \\,v^2 + ${1:NUMERICAL:=0,20:0,01}$ \\,v + ${1:NUMERICAL:=0,00:0,01}",
@@ -121,7 +121,7 @@
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Downloadzahl (in Tausend) im Monat 7.",
-      "In welchem Monat erreicht die App nach dem Modell erstmals 118 Tausend Downloads?"
+      "Bestimme den Monat, in dem die App nach dem Modell erstmals 118 Tausend Downloads erreicht."
     ],
     "antworten": [
       "$ D(t) = ${1:NUMERICAL:=1,00:0,01}$ \\,t^2 + ${1:NUMERICAL:=3,00:0,01}$ \\,t + ${1:NUMERICAL:=10,00:0,01}",
@@ -134,7 +134,7 @@
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Berechne mit dem Modell die Fallstrecke (in m) nach 3,5 Sekunden.",
-      "Nach welcher Zeit (in Sekunden) hat die Kugel nach dem Modell eine Strecke von 28,6 m zurückgelegt?"
+      "Bestimme die Zeit (in Sekunden), nach der die Kugel nach dem Modell eine Strecke von 28,6 m zurückgelegt hat."
     ],
     "antworten": [
       "$ s(t) = ${1:NUMERICAL:=5,00:0,01}$ \\,t^2 + ${1:NUMERICAL:=2,00:0,01}$ \\,t + ${1:NUMERICAL:=0,00:0,01}",
@@ -147,7 +147,7 @@
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Prognostiziere mit dem Modell die installierte Leistung (in MW) im Jahr $ t = 8 $.",
-      "In welchem Jahr $ t $ erreicht der Solarpark nach dem Modell erstmals eine Leistung von 40,5 MW?"
+      "Bestimme das Jahr $ t $, in dem der Solarpark nach dem Modell erstmals eine Leistung von 40,5 MW erreicht."
     ],
     "antworten": [
       "$ P(t) = ${1:NUMERICAL:=0,50:0,01}$ \\,t^2 + ${1:NUMERICAL:=2,00:0,01}$ \\,t + ${1:NUMERICAL:=2,00:0,01}",
@@ -160,7 +160,7 @@
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Berechne mit dem Modell die erwartete Fehlerzahl pro Stunde bei der Länge $ x = 8 $.",
-      "Bei welcher Länge $ x $ (in 100 m) treten nach dem Modell 27,5 Fehler pro Stunde auf?"
+      "Bestimme die Länge $ x $ (in 100 m), bei der nach dem Modell 27,5 Fehler pro Stunde auftreten."
     ],
     "antworten": [
       "$ F(x) = ${1:NUMERICAL:=0,50:0,01}$ \\,x^2 + ${1:NUMERICAL:=0,00:0,01}$ \\,x + ${1:NUMERICAL:=3,00:0,01}",
@@ -173,7 +173,7 @@
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Berechne mit dem Modell die Kosten (in €) einer Tafel mit Kantenlänge 7 m.",
-      "Welche Kantenlänge (in m) hat nach dem Modell eine Tafel, die 4 730 € kostet?"
+      "Bestimme die Kantenlänge (in m), die eine Tafel für 4 730 € nach dem Modell hat."
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=70,00:0,01}$ \\,x^2 + ${1:NUMERICAL:=25,00:0,01}$ \\,x + ${1:NUMERICAL:=50,00:0,01}",
@@ -186,7 +186,7 @@
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Einwohnerzahl (in Hundert) im Jahr $ t = 10 $.",
-      "In welchem Jahr $ t $ erreicht das Viertel nach dem Modell erstmals 16 900 Einwohner?"
+      "Bestimme das Jahr $ t $, in dem das Viertel nach dem Modell erstmals 16 900 Einwohner erreicht."
     ],
     "antworten": [
       "$ E(t) = ${1:NUMERICAL:=1,00:0,01}$ \\,t^2 + ${1:NUMERICAL:=2,00:0,01}$ \\,t + ${1:NUMERICAL:=70,00:0,01}",
