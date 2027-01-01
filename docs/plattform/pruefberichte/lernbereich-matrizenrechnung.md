@@ -15,7 +15,7 @@ Prüfung vom 2027-01-01, Arbeitsstand dieses Tages (`2b8aff60`), ohne Anmeldung,
 | 3 | Training am Handy, Matrizen mit drei Spalten | klein | In einem falschen Feld nimmt das Auge etwa ein Drittel der Breite ein. Wer zum Verbessern dort tippt, deckt die Lösung auf. | Auge in schmalen Matrixfeldern an die Ecke setzen | klein |
 | 4 | Warm-Up Check 3 am Handy | klein | Beim Berechnen von $c_{32}$ stehen die Matrizen oberhalb des Bildes, man muss zurückscrollen. | Bild beim Scrollen stehen lassen oder so lassen | mittel |
 
-Aus den Prüferberichten, klein: Im Beispiel zu Check 3 steht der Vektor $\vec v$ am Handy rechts außerhalb und muss hereingewischt werden. „Z“, „S“ und „M“ im Matrizen-Rechner sind nicht erklärt. In Check 6 (Aufgaben 9 und 18) steht $E$ nur in der Auswahl. Die Kompetenz zu Check 4 nennt das Prüfen, ob zwei Matrizen zueinander invers sind; im Training kommt das nur über die Aufgaben mit $t$ vor. „Spaltenzahl“ und „Spaltenanzahl“ wechseln. Der Hinweis auf die „Werkzeugleiste“ passt am Handy nicht, dort ist es das Menü „⋮“.
+Aus den Prüferberichten, klein: Im Beispiel zu Check 3 steht der Vektor $\vec v$ am Handy rechts außerhalb und muss hereingewischt werden. „Z“, „S“ und „M“ im Matrizen-Rechner sind nicht erklärt. In Check 6 (Aufgaben 9 und 18) steht $E$ nur in der Auswahl. Die Kompetenz zu Check 4 nennt das Prüfen, ob zwei Matrizen zueinander invers sind; im Training kommt das nur über die Aufgaben mit $t$ vor. „Spaltenzahl“ und „Spaltenanzahl“ wechseln.
 
 ## Verworfen
 

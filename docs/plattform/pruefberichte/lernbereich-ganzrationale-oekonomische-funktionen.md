@@ -20,12 +20,10 @@ Der Test beginnt nach dem Verlassen von vorn: steht im Bericht Zufallsexperiment
 
 - **Werbekampagne erhöht den Absatz, obwohl dafür der Preis sinkt:** So fragt das Abitur (NRW, berufliches Gymnasium, Grundkurs 2025), und das Skript erklärt den sinkenden Preis.
 - **`1.939,60` zählt nicht, Lösungen mit vier Nachkommastellen ohne Rechenweg, zweiter Versuch zählt halb, Blatt fehlt am Handy in der Modulliste, kein Knopf zum Beispiel:** entschieden.
-- **„Werkzeugleiste“ im Warm-Up-Abschluss:** steht im Bericht Bedingte Wahrscheinlichkeiten.
 - **Graue Linien neben Formeln:** Das ist die Schattierung, die das Wischen anzeigt.
 - **„Hochpunktstelle“, Rückmeldungen im Test ohne Punkt:** einheitliche Schreibweise der Plattform.
 - **Erledigte Aufgaben in der Auswahl nicht markiert, Rechner verdeckt am Handy die Aufgabe:** keine Fehler, Wünsche an die Bedienung.
 - **`12 ME` im Warm-Up zählt nicht:** Ins Feld gehört nur die Zahl.
-- **„Wiederholen“ öffnet im Trainingsabschluss eine andere Aufgabe:** bleibt vorerst. Der Autor will die empfohlene nächste Aktion der Abschlusskarten noch grundsätzlich klären.
 
 ## Fragen an die Erprobung
 

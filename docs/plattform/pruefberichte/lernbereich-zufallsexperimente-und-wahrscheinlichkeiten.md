@@ -17,7 +17,6 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`f554136b`), ohne Anmeldung,
 
 - **`376-mal` und `ca. 376` zählen nicht:** entschieden, ins Feld gehört nur die Zahl.
 - **`0,6` statt `0,602` zählt nicht, „Lösungen zeigen“ ohne Rechenweg:** entschieden.
-- **„Werkzeugleiste“ im Warm-Up-Abschluss, kein Knopf zum Beispiel im Trainingsabschluss:** „Werkzeugleiste“ steht im Bericht Bedingte Wahrscheinlichkeiten; der Verweis aufs Beispiel ist dem Autor nicht wichtig.
 - **Tipps zu Check 4 ohne relative Häufigkeit und Vorhersage:** Tipps sind zugleich Recall-Karten; der Rechenweg steht im Beispiel.
 - **Mikrofonsymbol über langen Eingaben:** nur bei ungewöhnlich langen Eingaben wie `597/1500`.
 - **23 von 260 ICE-Fahrgästen ohne gültigen Fahrschein, 77 % Bioprodukte:** hoch, aber nicht falsch; der Hofladen macht den Bioanteil glaubwürdig.

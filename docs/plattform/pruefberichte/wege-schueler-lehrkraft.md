@@ -25,10 +25,6 @@ Nichts offen.
 - **Lösungen ohne Lösungsweg, kein Link zur Übersicht unter den Antworten, Check-Name vor dem Teststart, Erklärungen im Test:** bleibt so (Autor, 2026-12-31).
 - **Aufgabennummer in der Adresse:** Wunsch, kein Mangel. Die Adresse führt zum richtigen Check.
 
-## Zur Diskussion
-
-- **Empfehlung nach dem Training:** Unter 50 % rät der Abschluss, zuerst das Beispiel anzusehen, bietet aber keinen Knopf dafür. Klären, was dort empfohlen wird und ob das Beispiel dazugehört (Autor, 2026-12-31: nicht dringend).
-
 ## Fragen an die Erprobung mit Lernenden
 
 - Schrecken sieben Teilaufgaben ab, wenn der Test gerade schlecht lief?

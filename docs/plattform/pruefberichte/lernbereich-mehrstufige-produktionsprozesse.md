@@ -14,7 +14,7 @@ Prüfung vom 2027-01-01, Arbeitsstand dieses Tages (`063f93a5`), ohne Anmeldung,
 | 2 | Verflechtungsdiagramm | klein | Texte und Tipps sprechen von Pfeilen, gezeichnet sind Linien ohne Spitze. | Pfeilspitzen zeichnen | mittel |
 | 3 | Training am Handy, Check 1, 3 und 4 | mittel | Matrizen, Tabelle und Antwortfelder sind nicht zusammen im Bild, in Check 4 liegen zehn Teilaufgaben darunter. | Grundsätzlich klären, ob Angaben am Handy einblendbar sein sollen, oder so lassen | groß |
 
-Aus den Prüferberichten, klein: Untereinander stehende Matrizen berühren sich am Handy fast. Im Warm-Up zu Check 3 fehlt $RE$ auf der Karte „Produktion im Verhältnis“. Im Warm-Up kann die Zeile zwischen Zahl und Einheit umbrechen. Der Hinweis auf die „Werkzeugleiste“ passt am Handy nicht, dort ist es das Menü „⋮“. In Check 6 ist die Mengenvorgabe für das vierte Gut ohne Rechnung ablesbar (Aufgaben 1, 7, 10, 13, 16). Der Tipp „Engpass“ nennt in der Antwort noch einmal den Engpass. Das Arbeitsblatt zu Check 3 hat 10 Seiten (Richtwert 6 bis 8).
+Aus den Prüferberichten, klein: Untereinander stehende Matrizen berühren sich am Handy fast. Im Warm-Up zu Check 3 fehlt $RE$ auf der Karte „Produktion im Verhältnis“. Im Warm-Up kann die Zeile zwischen Zahl und Einheit umbrechen. In Check 6 ist die Mengenvorgabe für das vierte Gut ohne Rechnung ablesbar (Aufgaben 1, 7, 10, 13, 16). Der Tipp „Engpass“ nennt in der Antwort noch einmal den Engpass. Das Arbeitsblatt zu Check 3 hat 10 Seiten (Richtwert 6 bis 8).
 
 ## Verworfen
 

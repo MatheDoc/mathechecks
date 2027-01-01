@@ -11,7 +11,6 @@ Keine offenen Befunde.
 ## Verworfen
 
 - **Gerundete Werte (`0,142` statt `0,1416`) zählen nicht, „Lösungen zeigen“ ohne Rechenweg, Arbeitsblatt fehlt in der Modulliste am Handy:** entschieden.
-- **„Werkzeugleiste“ im Warm-Up-Abschluss:** steht im Bericht Bedingte Wahrscheinlichkeiten.
 - **Buchstaben R für „pünktlich“ und Z für „Einzelzimmer“:** P und E sind im Generator gesperrt.
 - **„Ein Bewerber hat einen Bachelor“:** Der Einleitungssatz stellt Bachelor- und Masterabschluss gegenüber.
 - **40 % mangelhafte Bauteile, 15 % ausgefallene Flüge:** hoch, aber nicht falsch. Engere Bereiche würden die ganze Sammlung samt Arbeitsblatt neu würfeln.

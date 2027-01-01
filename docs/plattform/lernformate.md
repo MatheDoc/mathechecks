@@ -164,16 +164,15 @@ Gelockert 2026-12-25: Formate zu einem Check sind wieder möglich (siehe „Form
 Die Formate Neu lernen (Video → Warm-Up → Training) und Festigen (Recall → Training → Test) waren als Prototyp im Player gebaut (2026-12-07), Erklären (Feynman) geplant. Gestrichen, weil sie nur Module eines Checks nacheinander abspielten und zwei Fortschritte ineinander zeigten (Streifen des Formats, Fortschritt im Modul, etwa im Warm-Up). Stattdessen:
 
 - Die **Übersicht** zeigt die Module je Check in der empfohlenen Reihenfolge: Video, Warm-Up, Training, Test, Recall, Feynman, dazu Skript und Arbeitsblatt.
-- Der **Modulabschluss** zeigt das Ergebnis des Moduls und empfiehlt das didaktisch sinnvolle nächste Modul. Ein Fortschritt, eine Empfehlung, ein Hauptknopf (siehe „Modulabschluss“).
+- Der **Modulabschluss** zeigt das Ergebnis des Moduls und empfiehlt das nächste Modul der festen Kette. Ein Fortschritt, eine Empfehlung, ein Hauptknopf (siehe „Modulabschluss“).
 - Das **Arbeitsblatt** ist ein Modul (Dokument zu einem Check, Spalte der Übersicht), kein Format. Regeln: `docs/arbeitsblatt.md`.
 
 Aus den Prototypen bleiben als Grundlage für die Abschlussregeln:
 
 - **Fading** beim Neulernen: zuschauen (Video, Warm-Up-Phase Zuschauen), ergänzen (Warm-Up-Phase Mitmachen), selbst lösen (Training). Video zuerst als niedrigschwelligster Einstieg; Video und Warm-Up zusammen reichen als Vorbereitung auf eine typische Trainingsaufgabe (`docs/inhalte.md`, „Vorbereitung aufs Training“).
-- **Kein Test direkt nach dem ersten Training:** Er misst dann vor allem das Kurzzeitgedächtnis. Der Test gehört nach Abruf und Anwendung mit Abstand (Recall → Training → Test).
+- **Kein Test direkt nach dem ersten Training:** Er misst dann vor allem das Kurzzeitgedächtnis. Der Test gehört nach Abruf und Anwendung mit Abstand (Recall → Training → Test). Im Modulabschluss folgt er seit 2027-01-01 trotzdem auf das Training, damit die Kette einfach bleibt; Abstand gehört zu Meine Checks.
 - **Abruf vor Wiederholung:** Recall holt das Vorgehen aus dem Gedächtnis, bevor gerechnet wird.
 - **Feynman** als wirksamste und unbeliebteste Aktivität braucht Sichtbarkeit, etwa als Empfehlung nach einem guten Test.
-- **Anschlusstabellen der Prototypen** (Grenzen 80 % und 50 %): nach dem Training „Noch eine Aufgabe“, wenn eine Lösung aufgedeckt wurde oder die Quote unter 80 % liegt; nach dem Test ab 80 % Feynman, 50–79 % Training, unter 50 % zurück zu Video und Warm-Up.
 - **Ehrliche Rückmeldung** ohne Tadel; kein hartes Tor.
 - **Recall ohne Konto:** dieselben Fragen, danach „Lösungen ansehen“ und selbst vergleichen, ohne Wertung (2026-12-25).
 - **Gezielt Teilaufgaben wiederholen** (geprüft 2026-12-05, nicht umgesetzt): Nur in 48 von 145 Sammlungen hat Teilaufgabe *i* in jeder Aufgabe denselben Wortlaut bis auf Zahlen; 64 variieren den Wortlaut, 30 haben nur eine Teilaufgabe, 3 eine ungleiche Zahl. Verlässlich ginge es erst mit einer Kennung je Teilaufgabe aus dem Generator. Bis dahin „Noch eine Aufgabe“ (neue, vollständige Aufgabe).
@@ -183,24 +182,10 @@ Aus den Prototypen bleiben als Grundlage für die Abschlussregeln:
 Ersetzt das Abschluss-Popup (wirkte störend: milchiger Hintergrund, nur „OK“). Technik und Fertig-Zustände: `quoten.md`, „Modulabschluss“; Baustein `assets/js/modules/ui/modul-abschluss.js`.
 
 - **Ablauf:** Ist das Modul fertig, wird der Hauptknopf unten rechts zu „Zum Abschluss →“. Der Klick zeigt die Abschlussansicht in derselben Karte.
-- **Inhalt:** Ergebnis dieses Durchgangs; mit Konto die Modulquote mit Tendenz; „Wie geht es weiter?“ mit einer begründeten Empfehlung (Hauptknopf, höchstens eine Alternative); schlicht „Wiederholen“ und „Zur Übersicht“; „← Zurück“ zur Karte. Andere Module wählt man weiter über den Modulwähler der Kopfzeile.
+- **Inhalt:** Ergebnis dieses Durchgangs; mit Konto die Modulquote mit Tendenz; „Wie geht es weiter?“ mit dem nächsten Modul als Hauptknopf und „Wiederholen“ daneben (im Training eine andere Aufgabe; in Feynman nach den Behauptungen zusätzlich „Lösungsweg erklären“); im Fuß „← Zurück“ zur Karte und „Zur Übersicht“. Andere Module wählt man weiter über den Modulwähler der Kopfzeile.
 - **Ohne Konto:** nur das Ergebnis dieses Durchgangs, keine Tendenz. Recall und Feynman zeigen ohne KI-Auswertung die Lösungen zum Selbstvergleich und lassen sich dann abschließen.
-- **Video:** keine Abschlussansicht; das Endbild zeigt nur „Nochmal“ (seit 2026-12-27 ohne Empfehlung, die Modulliste oben genügt).
-- Empfehlungen bleiben **im selben Check**, außer beim Weitergehen zum nächsten Check (dort Einstieg über Video, sonst Warm-Up, sonst Training; nach dem letzten Check die Übersicht).
-
-**Empfehlungen** (erster Vorschlag, leicht anpassbar in `empfehlungFuer`; Grenzen 80 % und 50 %):
-
-| Modul | Ergebnis | Empfehlung | Alternative |
-|---|---|---|---|
-| Warm-Up | ab 80 % | Training | – |
-| | unter 80 % | Training, mit Hinweis auf Tipps und Beispiel in der Werkzeugleiste | – |
-| Training | ab 80 %, nichts aufgedeckt | nächster Check (Test mit Abstand) | Noch eine Aufgabe |
-| | darunter oder Lösung aufgedeckt | Noch eine Aufgabe | nächster Check |
-| Test | ab 80 % | Feynman | – |
-| | 50–79 % | Recall | Training |
-| | unter 50 % | Einstieg des Checks (Video, sonst Warm-Up) | – |
-| Recall | – | Training | – |
-| Feynman | – | nächster Check | – |
+- **Video:** keine Abschlussansicht; das Endbild zeigt „Weiter zum Warm-Up“ und „Nochmal“.
+- **Feste Kette** (entschieden 2027-01-01, ersetzt die Empfehlungen nach Ergebnis mit Grenzen bei 80 % und 50 %): Video → Warm-Up → Training → Test → Recall → Feynman → Video des nächsten Checks, nach dem letzten Check die Übersicht. Sie gilt unabhängig vom Ergebnis und folgt den Spalten der Übersicht; Module, die ein Check nicht hat, werden übersprungen. Gründe: Die eigene Quote steht auf der Karte, wer noch üben will, wählt „Wiederholen“, und jedes andere Modul ist über die Kopfzeile erreichbar. Umsetzung: `KETTE` und `empfehlungFuer`.
 
 ## Formate über mehrere Checks
 
@@ -333,7 +318,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 
 ## Offene Fragen
 
-1. **Modulabschluss:** Empfehlungen nach Erprobung schärfen (erster Vorschlag umgesetzt 2026-12-14).
+1. **Modulabschluss:** umgesetzt 2026-12-14, seit 2027-01-01 mit fester Kette.
 2. **Format-Ereignisse:** Tabelle `format_runs` (Felder; die Regel für Browser und Konto samt Übernahme beim Anmelden ist für die Spiele entschieden und gilt hier mit: `spiele.md`, „Speicherung: Browser und Konto“; die Spiele nutzen dieselbe Tabelle); Regel für „fällig“; Stand je Check in Meine Checks.
 3. **Session-Ablösung:** erledigt 2026-12-21 (Strang E): Bestehende Sessions sind die Auswahl in Meine Checks; Feed, Session-Fortschritt, geteilte Sessions und Dashboard sind abgebaut.
 4. **Suche:** umgesetzt 2026-12-28 (`assets/js/start-suche.js`: Namen, Kompetenztexte, Schülerwörter, Tippfehler, Lage aus Stichwörtern). Offen: Schülerwörter nach echten Eingaben ergänzen.
@@ -368,7 +353,7 @@ Außerdem umgesetzt:
 
 | Strang | Inhalt | Abhängigkeit |
 |---|---|---|
-| A Lernformate | Grundsatzgespräch geführt (2026-12-02). Formate zu einem Check gestrichen, Arbeitsblatt ist Modul (2026-12-13). 1. Modulabschluss (umgesetzt 2026-12-14, Empfehlungen nach Erprobung schärfen). 2. Startseite mit Suchfeld; Test mit Lernenden. 3. Format-Ereignisse, Meine Checks mit Stand je Check, Statistik. 4. Wo stehe ich?. 5. Karteikarten. 6. Probeklausur. 7. Skript lernen. Später: Zusammenhang der Formate, einheitliches Layout des Abschlusses | 6 braucht F; 7 braucht B |
+| A Lernformate | Grundsatzgespräch geführt (2026-12-02). Formate zu einem Check gestrichen, Arbeitsblatt ist Modul (2026-12-13). 1. Modulabschluss (umgesetzt, feste Kette seit 2027-01-01). 2. Startseite mit Suchfeld; Test mit Lernenden. 3. Format-Ereignisse, Meine Checks mit Stand je Check, Statistik. 4. Wo stehe ich?. 5. Karteikarten. 6. Probeklausur. 7. Skript lernen. Später: Zusammenhang der Formate, einheitliches Layout des Abschlusses | 6 braucht F; 7 braucht B |
 | B Skript | Zielstruktur festgelegt (`docs/inhalte.md`, „Gliederung nach Checks“: `##` Themenblock, `###` je Check mit Anker, `### Exkurs: …`; Prüfskript `lernbereiche/validate_skript.py`, 2026-12-01). Umgestellt: Produktlebenszyklus, Hypothesentests, Zinseszins-, Renten-, Tilgungsrechnung, Lineare Gleichungssysteme (Check 4×4 gestrichen, neuer Check „Parameterabhängige LGS“), Matrizenrechnung (Checks Inverse 4×4, Transponierte und Determinanten gestrichen, Determinante als Exkurs; Check „Matrizen beschreiben“ abgetrennt; 6 Checks). Offen: übrige Lernbereiche (Auswertung, dann Überarbeitung mit `/lernbereich-erstellen`) | Voraussetzung für Skript lernen und Arbeitsblatt (Modul) |
 | C KI-Agent | KI-Hilfe in der Werkzeugleiste live (Edge Function wie Recall/Feynman), Limits, Kosten, Datenschutz bei Minderjährigen; später rollenspezifische Agenten je Modul | unabhängig |
 | D Design | einheitliches Farbschema statt vieler Modulfarben (Vorbild Video), Icons statt Emojis, motivierende Gestaltung der Einstiege, eigene Gestaltung der Karteikarten, Feinschliff | am Ende |

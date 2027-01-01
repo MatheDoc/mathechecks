@@ -8,13 +8,9 @@ Prüfung vom 2027-01-01, Arbeitsstand dieses Tages (`6db1744f`), ohne Anmeldung,
 
 ## Offen (Vorschläge)
 
-| Nr. | Wo | Schwere | Befund | Vorschlag | Aufwand |
-|---|---|---|---|---|---|
-| 1 | Training, Abschluss (alle Lernbereiche) | klein | „Sieh dir zuerst das Beispiel an“ steht ohne Knopf dazu; am Handy liegt das Beispiel im Menü „⋮“. | Mit der offenen Frage zur empfohlenen nächsten Aktion klären | klein |
-
 Hinweise unter dem Bildrand im Warm-Up: steht im Bericht Regression.
 
-Aus dem Prüferbericht, klein: Test: Der Kreis der aktuellen Frage läuft ohne Erklärung ab, „Überspringen“ zählt ohne Vorwarnung als falsch. Training: nach „Alles richtig“ folgt „75 %“ ohne Erklärung. Check 2: Teilaufgaben und Graphen heißen beide a, b, c. Check 3: Beispiel und Tipps zeigen kein negatives $b$, vor dem Feld steht fest „+“ (`-4` zählt). Beispiel Check 9: Ein Dorf-Reservoir mit 200 Litern ist sehr klein.
+Aus dem Prüferbericht, klein: Test: Der Kreis der aktuellen Frage läuft ohne Erklärung ab, „Überspringen“ zählt ohne Vorwarnung als falsch. Check 2: Teilaufgaben und Graphen heißen beide a, b, c. Check 3: Beispiel und Tipps zeigen kein negatives $b$, vor dem Feld steht fest „+“ (`-4` zählt). Beispiel Check 9: Ein Dorf-Reservoir mit 200 Litern ist sehr klein.
 
 ## Verworfen
 

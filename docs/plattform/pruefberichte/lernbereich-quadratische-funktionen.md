@@ -13,8 +13,6 @@ Prüfung vom 2027-01-01, Arbeitsstand dieses Tages (`d67a45ca`), ohne Anmeldung,
 | 1 | Check 3, Tipp | klein | Verlangt ist $-2$ hinter „$x-$“, der Tipp zeigt für $S(-2\mid 1)$ nur $(x+2)^2$. | $(x-(-2))^2=(x+2)^2$ | klein |
 | 2 | Check 1, Training | klein | Aufgabe 13 enthält keinen quadratischen Fall, in 13 und 15 sind fünf von sechs Antworten „weder noch“. | Je Aufgabe mindestens ein quadratischer Fall (neue Aufgaben, Arbeitsblatt 1 prüfen) | klein |
 
-Abschlusstexte ohne Knopf zum Beispiel: steht im Bericht Lineare Funktionen.
-
 Aus den Prüferberichten, klein: Check 12 nennt in vier Aufgaben einen Eckpunkt und die Flächenfunktion $A$. Im Test rutscht ein Fragezeichen nach einer Formel allein in die nächste Zeile. Der ablaufende Ring im Test bleibt unerklärt. Die Texte in Check 11 sind am Handy lang, eine Skizze würde helfen.
 
 ## Verworfen

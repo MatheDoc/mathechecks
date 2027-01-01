@@ -14,8 +14,6 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`908be952`), ohne Anmeldung,
 | 2 | Check 5, Diagramm im Beispiel | klein | Am Handy stoßen „21,50“ und „x_G“ an den Achsentitel. | Abstand des Achsentitels vergrößern, wenn Hilfslinien beschriftet sind | klein |
 | 3 | Check 5, Test | klein | Frage 2 enthält fast die Antwort auf Frage 6 (Zielfunktion). Die Reihenfolge wechselt. | Eine der beiden ersetzen | klein |
 
-Prozentwert auf der Abschlusskarte im Training: steht im Bericht Marktgleichgewicht: Grundlagen.
-
 ## Verworfen
 
 - **Kein Tipp zur maximalen Abschöpfung (Check 5), keine Rente mit Parameter in Tipps und Beispiel (Check 6):** bleibt so (entschieden 2026-12-31).

@@ -1,25 +1,23 @@
 // Modulabschluss (Konzept: docs/plattform/lernformate.md, „Modulabschluss“; Quoten: docs/plattform/quoten.md).
 // Ersetzt das frühere Abschluss-Popup. Ablauf in jedem Modul: Ist die Aktivität fertig, wird der Hauptknopf
 // unten rechts zu „Zum Abschluss“ (abschlussKnopf); erst der Klick zeigt die Abschlussansicht in derselben
-// Karte (zeigeModulAbschluss): Ergebnis dieses Durchgangs, mit Konto die Modulquote mit Tendenz, eine
-// Empfehlung (Regeln in empfehlungFuer) und schlicht „Wiederholen“ und „Zur Übersicht“.
+// Karte (zeigeModulAbschluss): Ergebnis dieses Durchgangs, mit Konto die Modulquote mit Tendenz, das nächste
+// Modul der festen Kette (empfehlungFuer), daneben „Wiederholen“, im Fuß „Zur Übersicht“.
 // „Zurück“ blendet die Karte wieder ein (z. B. um Lösungen nachzulesen).
 import { getChecksByLernbereich } from "../../data/checks-repo.js?v=20261221-blatt";
 
+// zu und text: Knopf und Satz, wenn das Modul als nächstes empfohlen wird
 const MODULE = {
   video: { name: "Video", quote: null },
-  warmup: { name: "Warm-Up", quote: "Warm-Up-Quote" },
-  training: { name: "Training", quote: "Trainings-Quote" },
-  test: { name: "Test", quote: "Test-Quote" },
-  recall: { name: "Recall", quote: "Recall-Quote" },
-  feynman: { name: "Feynman", quote: "Feynman-Quote" },
+  warmup: { name: "Warm-Up", quote: "Warm-Up-Quote", zu: "zum Warm-Up", text: "Geh das Vorgehen Schritt für Schritt durch." },
+  training: { name: "Training", quote: "Trainings-Quote", zu: "zum Training", text: "Rechne jetzt eine Aufgabe selbst." },
+  test: { name: "Test", quote: "Test-Quote", zu: "zum Test", text: "Prüfe, ob du alles verstanden hast." },
+  recall: { name: "Recall", quote: "Recall-Quote", zu: "zum Recall", text: "Frag dich ab, was du noch auswendig weißt." },
+  feynman: { name: "Feynman", quote: "Feynman-Quote", zu: "zu Feynman", text: "Die beste Probe: Erkläre es selbst." },
 };
 
-// Grenzen der Empfehlungen (Prozent), aus den Prototypen der Formate übernommen; leicht anpassbar.
-const GUT = 80;
-const MITTEL = 50;
-
-const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+// Feste Kette, unabhängig vom Ergebnis; nach Feynman folgt das Video des nächsten Checks.
+const KETTE = ["video", "warmup", "training", "test", "recall", "feynman"];
 
 function el(tag, className = "", text = null) {
   const node = document.createElement(tag);
@@ -43,26 +41,11 @@ function uebersichtUrl(check) {
   return `/lernbereiche/${check.Gebiet}/${check.Lernbereich}/`;
 }
 
-const warmupCache = new Map();
-function warmupIds(check) {
-  const url = `/lernbereiche/${check.Gebiet}/${check.Lernbereich}/warmup-data.json`;
-  if (!warmupCache.has(url)) {
-    warmupCache.set(url, fetch(url)
-      .then((response) => (response.ok ? response.json() : {}))
-      .then((data) => new Set(Object.values(data && typeof data === "object" ? data : {}).map((entry) => String(entry?.check_id || ""))))
-      .catch(() => new Set()));
-  }
-  return warmupCache.get(url);
-}
-
-const hatVideo = (check) => YOUTUBE_ID.test(String(check?.video || "").trim());
-const hatWarmup = async (check) => (await warmupIds(check)).has(String(check?.check_id || ""));
-
-// Einstieg in einen Check zum Neulernen: Video, sonst Warm-Up, sonst Training.
-async function einstieg(check) {
-  if (hatVideo(check)) return { modul: "video", label: "Zum Video" };
-  if (await hatWarmup(check)) return { modul: "warmup", label: "Zum Warm-Up" };
-  return { modul: "training", label: "Zum Training" };
+// Module, die es zu einem Check nicht gibt, kennt die Check-Liste im Modulkopf (_includes/module/kopf.html).
+function erstesModul(check, module) {
+  const wahl = document.querySelector(`.check-wahl[data-check-id="${CSS.escape(String(check.check_id || ""))}"]`);
+  const ohne = (wahl?.dataset.ohne || "").split(" ");
+  return module.find((modul) => !ohne.includes(modul)) || null;
 }
 
 async function naechsterCheck(check) {
@@ -75,67 +58,21 @@ async function naechsterCheck(check) {
   }
 }
 
-async function zumNaechstenCheck(check, text) {
+/** Nächstes Glied der Kette: { text, label, href }. */
+export async function empfehlungFuer(modul, check) {
+  const weiter = erstesModul(check, KETTE.slice(KETTE.indexOf(modul) + 1));
+  if (weiter) {
+    return { text: MODULE[weiter].text, label: `Weiter ${MODULE[weiter].zu}`, href: modulUrl(check, weiter) };
+  }
   const naechster = await naechsterCheck(check);
   if (!naechster) {
     return { text: "Das war der letzte Check dieses Lernbereichs.", label: "Zur Übersicht", href: uebersichtUrl(check) };
   }
-  const ziel = await einstieg(naechster);
   return {
-    text,
+    text: "Dieser Check ist geschafft.",
     label: `Weiter mit Check ${naechster.Nummer}`,
-    href: modulUrl(naechster, ziel.modul),
+    href: modulUrl(naechster, erstesModul(naechster, KETTE) || "training"),
   };
-}
-
-/**
- * Empfehlung nach einem Modul (eine Hauptempfehlung, höchstens eine Alternative).
- * lauf: Ergebnis dieses Durchgangs in Prozent oder null; aufgedeckt: Lösungen angezeigt (Training).
- * Ergebnis: { text, label, href } oder { text, label, wiederholen: true }, optional alternative.
- */
-export async function empfehlungFuer(modul, check, { lauf = null, aufgedeckt = false } = {}) {
-  const wert = zahl(lauf);
-  switch (modul) {
-    case "warmup":
-      return wert !== null && wert < GUT
-        ? { text: "Rechne jetzt eine Aufgabe selbst. Tipps und Beispiel findest du dabei in der Werkzeugleiste.", label: "Zum Training", href: modulUrl(check, "training") }
-        : { text: "Du kennst jetzt das Vorgehen. Rechne eine Aufgabe ganz selbst.", label: "Zum Training", href: modulUrl(check, "training") };
-    case "training": {
-      if (wert !== null && wert >= GUT && !aufgedeckt) {
-        const weiter = await zumNaechstenCheck(check, "Das sitzt. Den Test machst du am besten mit etwas Abstand, zum Beispiel morgen.");
-        return { ...weiter, alternative: { label: "Noch eine Aufgabe", wiederholen: true } };
-      }
-      const naechster = await naechsterCheck(check);
-      const alternative = naechster
-        ? { label: `Weiter mit Check ${naechster.Nummer}`, href: modulUrl(naechster, (await einstieg(naechster)).modul) }
-        : null;
-      const text = wert !== null && wert < MITTEL
-        ? "Sieh dir zuerst das Beispiel an und rechne dann noch eine Aufgabe."
-        : "Rechne gleich noch eine Aufgabe, solange du im Thema bist.";
-      return { text, label: "Noch eine Aufgabe", wiederholen: true, alternative };
-    }
-    case "test": {
-      if (wert !== null && wert >= GUT) {
-        return { text: "Der Check sitzt. Die beste Probe: Erkläre ihn.", label: "Zu Feynman", href: modulUrl(check, "feynman") };
-      }
-      if (wert !== null && wert >= MITTEL) {
-        return {
-          text: "Ein paar Lücken. Frag dich im Recall ab, was du noch weißt, und mach den Test in ein paar Tagen noch einmal.",
-          label: "Zum Recall",
-          href: modulUrl(check, "recall"),
-          alternative: { label: "Zum Training", href: modulUrl(check, "training") },
-        };
-      }
-      const ziel = await einstieg(check);
-      return { text: "Arbeite den Check noch einmal von vorn durch.", label: ziel.label, href: modulUrl(check, ziel.modul) };
-    }
-    case "recall":
-      return { text: "Wende das Vorgehen jetzt an einer neuen Aufgabe an.", label: "Zum Training", href: modulUrl(check, "training") };
-    case "feynman":
-      return zumNaechstenCheck(check, "Erklären ist die stärkste Probe. Weiter mit dem nächsten Check.");
-    default:
-      return null;
-  }
 }
 
 /* ───────────────────────── Knopf „Zum Abschluss“ ───────────────────────── */
@@ -205,16 +142,11 @@ function ergebnisBlock(modul, ergebnis) {
   return block;
 }
 
-function knopfFuer(ziel, { haupt, wiederholen }) {
-  if (ziel.wiederholen) {
-    const knopf = el("button", haupt ? "knopf knopf--haupt" : "knopf", ziel.label);
-    knopf.type = "button";
-    knopf.addEventListener("click", wiederholen);
-    return knopf;
-  }
-  const link = el("a", haupt ? "knopf knopf--haupt" : "knopf", ziel.label);
-  link.href = ziel.href;
-  return link;
+function aktionsKnopf(label, aktion) {
+  const knopf = el("button", "knopf", label);
+  knopf.type = "button";
+  knopf.addEventListener("click", aktion);
+  return knopf;
 }
 
 /**
@@ -223,9 +155,9 @@ function knopfFuer(ziel, { haupt, wiederholen }) {
  * @param {object} options
  * @param {string} options.modul  video | warmup | training | test | recall | feynman
  * @param {object} options.check  Eintrag aus checks.json
- * @param {object} options.ergebnis  { lauf, text, vorher, nachher, ungewertet, aufgedeckt }
+ * @param {object} options.ergebnis  { lauf, text, vorher, nachher, ungewertet }
  * @param {function} [options.onWiederholen]  neuer Durchgang (ohne: kein Knopf „Wiederholen“)
- * @param {{ label: string, aktion: function }} [options.zusatz]  weitere Aktivität desselben Moduls, als Alternative angeboten
+ * @param {{ label: string, aktion: function }} [options.zusatz]  weitere Aktivität desselben Moduls
  * @returns {{ schliessen: () => void }}
  */
 export function zeigeModulAbschluss(card, { modul, check, ergebnis = {}, onWiederholen = null, zusatz = null } = {}) {
@@ -253,13 +185,9 @@ export function zeigeModulAbschluss(card, { modul, check, ergebnis = {}, onWiede
   const zurueck = el("button", "knopf knopf--still", "← Zurück");
   zurueck.type = "button";
   const status = el("span", "check-card__fuss-status");
-  const wiederholenKnopf = el("button", "knopf", "Wiederholen");
-  wiederholenKnopf.type = "button";
   const uebersicht = el("a", "knopf", "Zur Übersicht");
   uebersicht.href = modulUrl(check, "uebersicht");
-  fuss.append(zurueck, status);
-  if (typeof onWiederholen === "function") fuss.appendChild(wiederholenKnopf);
-  fuss.appendChild(uebersicht);
+  fuss.append(zurueck, status, uebersicht);
 
   ansicht.append(koerper, fuss);
   card.appendChild(ansicht);
@@ -269,30 +197,22 @@ export function zeigeModulAbschluss(card, { modul, check, ergebnis = {}, onWiede
     ansicht.remove();
     card.classList.remove("zeigt-abschluss");
   };
-  const wiederholen = () => {
-    schliessen();
-    onWiederholen?.();
-  };
   zurueck.addEventListener("click", () => {
     schliessen();
     card.querySelector("[data-modul-abschluss-knopf]")?.focus({ preventScroll: true });
   });
-  wiederholenKnopf.addEventListener("click", wiederholen);
 
-  empfehlungFuer(modul, check, { lauf: ergebnis.lauf, aufgedeckt: ergebnis.aufgedeckt }).then((empfehlung) => {
-    if (!empfehlung || !ansicht.isConnected) return;
-    // Wiederholen als Hauptempfehlung: nicht zusätzlich im Fuß.
-    if (empfehlung.wiederholen) wiederholenKnopf.remove();
+  empfehlungFuer(modul, check).then((empfehlung) => {
+    if (!ansicht.isConnected) return;
     weiter.appendChild(el("p", "modul-abschluss__weiter-text", empfehlung.text));
     const knoepfe = el("div", "modul-abschluss__knoepfe");
-    knoepfe.appendChild(knopfFuer(empfehlung, { haupt: true, wiederholen }));
-    if (empfehlung.alternative) knoepfe.appendChild(knopfFuer(empfehlung.alternative, { haupt: false, wiederholen }));
-    if (zusatz) {
-      knoepfe.appendChild(knopfFuer({ label: zusatz.label, wiederholen: true }, {
-        haupt: false,
-        wiederholen: () => { schliessen(); zusatz.aktion(); },
-      }));
+    const haupt = el("a", "knopf knopf--haupt", empfehlung.label);
+    haupt.href = empfehlung.href;
+    knoepfe.appendChild(haupt);
+    if (typeof onWiederholen === "function") {
+      knoepfe.appendChild(aktionsKnopf("Wiederholen", () => { schliessen(); onWiederholen(); }));
     }
+    if (zusatz) knoepfe.appendChild(aktionsKnopf(zusatz.label, () => { schliessen(); zusatz.aktion(); }));
     weiter.appendChild(knoepfe);
   });
 

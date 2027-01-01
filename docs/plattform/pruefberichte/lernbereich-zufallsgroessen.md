@@ -19,9 +19,8 @@ Nichts offen.
 - **Lange Formeln in Antwortkarten am Handy abgeschnitten:** Die Karten lassen sich waagerecht wischen, ohne dass die Antwort gewählt wird (nachgemessen).
 - **`57.240` zählt nicht, `57 240` schon:** kein Hinweis auf der Trainingsseite (Autor, 2026-12-31).
 - **E-Scooter mit 30 bis 365 Tagen Nutzung:** Die Größen stammen aus der Abiturprüfung NW 2021. Nur die Beschreibung der Zufallsgröße wurde korrigiert.
-- **„Weiter mit Check 2“ führt zum Video:** Absicht.
 - **10 000 € Schaden bei einer Fahrradversicherung:** hoch, aber selten (1 bis 2 % der Verträge) und nicht falsch.
-- **„Werkzeugleiste“ im Warm-Up-Abschluss, „Überspringen“ sofort rot:** stehen im Bericht Bedingte Wahrscheinlichkeiten.
+- **„Überspringen“ sofort rot:** steht im Bericht Bedingte Wahrscheinlichkeiten.
 
 ## Nicht geprüft
 

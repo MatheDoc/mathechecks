@@ -3,7 +3,7 @@ import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProfici
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { initCheckStage } from "./ui/check-stage.js?v=20270101-verlauf";
-import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20270102-kette";
 
 const TEST_STATE_PREFIX = "test-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

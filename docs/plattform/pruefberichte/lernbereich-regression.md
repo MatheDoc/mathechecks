@@ -13,8 +13,6 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`10ad8a88`), ohne Anmeldung,
 | 1 | Check 4, Training | klein | Die Aufgabe schreibt „exp(0,30 x)“, Beispiel, Warm-Up und Test schreiben $e^{0{,}30x}$. Ein Eingabefeld im Exponenten ist nicht vorgesehen. | Im Beispiel einmal erwähnen | klein |
 | 2 | Warm-Up (alle Lernbereiche) | klein | Am Handy liegt der Hinweis nach einer falschen Antwort teils unter dem Bildrand. | Zum Hinweis scrollen | klein |
 
-Verweis auf die „Werkzeugleiste“ am Handy: steht im Bericht Bedingte Wahrscheinlichkeiten.
-
 ## Verworfen
 
 - **`8 m` und `3.655` zählen nicht, keine Rundungsangabe (`5,5` statt 5,47):** entschieden.

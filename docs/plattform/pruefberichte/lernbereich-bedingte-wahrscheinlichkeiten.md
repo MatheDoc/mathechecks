@@ -14,7 +14,6 @@ Nichts offen. Behoben am 2026-12-31: Brüche (`3/10`) zählen im Training und Wa
 | # | Stelle | Befund | Vorschlag | Aufwand |
 |---|---|---|---|---|
 | 4 | Test, „Überspringen“ | Der Kreis wird sofort rot. Die Wertung als falsch ist Absicht, der Name lässt sie nicht erwarten. | „Weiß ich nicht“ | klein |
-| 6 | Abschluss Warm-Up | Der Text verweist auf die „Werkzeugleiste“, am Handy gibt es nur das Menü „⋮“. | „Tipps und Beispiel kannst du dabei einblenden.“ | klein |
 | 7 | Warm-Up Check 6, Zuordnung | Ein falsches Paar springt ohne Begründung zurück (vom Prüfer gemeldet, nicht nachgestellt). | Kurzer Hinweis wie bei der Auswahlfrage davor | klein |
 | 8 | Training Check 3 und 5 | Auf „Bestimme anhand des Baumdiagramms“ folgt als Teilaufgabe „Überprüfe die folgende Behauptung“; nur Formelteile enden mit Punkt. | Jede Teilaufgabe als ganzer Satz wie in Check 6 | mittel |
 
@@ -22,8 +21,6 @@ Nichts offen. Behoben am 2026-12-31: Brüche (`3/10`) zählen im Training und Wa
 
 - **Verlangte Genauigkeit steht nirgends:** entschieden (Autor, 2026-12-30).
 - **Check 6, Aufgabe 1 brauche eine Gleichung:** nein. $P(\overline{B})=0{,}41$, $P(\overline{A}\cap\overline{B})=0{,}41-0{,}14=0{,}27$, $P(\overline{A})=0{,}27:0{,}9=0{,}3$. Alle 20 Aufgaben der Sammlung sind schrittweise lösbar.
-- **„Weiter mit Check 4“ führt zum Video:** Absicht, der Einstieg eines Checks beginnt dort (`modul-abschluss.js`).
-- **Kein Knopf zum Beispiel nach 14 %:** steht schon zur Diskussion in `wege-schueler-lehrkraft.md`.
 - **Lern-App, Bezahlversion zu 80 % zur Unterhaltung:** ungewöhnlich, aber nicht falsch.
 
 ## Zur Diskussion

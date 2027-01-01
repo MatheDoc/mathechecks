@@ -48,7 +48,7 @@ Schwere: **kritisch** (falsch, Sackgasse), **wichtig** (Umweg, Missverständnis,
 - **Wertung:** Ein Feld, das erst im zweiten Versuch stimmt, zählt halb (`quoten.md`).
 - **`Bcd(a;b;n;p)`** in Beispielen: erklärt im Skript und einmal im Beispiel zu Check 3, nicht jedes Mal (2026-12-30).
 - **Kosten:** „zurzeit kostenlos“ steht auf der Konzeptseite unter „Für Lehrkräfte“ (2026-12-30).
-- **Abschlusskarten:** „Wiederholen“ gehört auf jede Karte (im Training entfällt es bisher, wenn „Noch eine Aufgabe“ die Hauptempfehlung ist); die empfohlene nächste Aktion wird noch grundsätzlich geklärt (2026-12-31).
+- **Abschlusskarten:** Empfohlen wird immer das nächste Modul der festen Kette, unabhängig vom Ergebnis, daneben steht „Wiederholen“; im Training lädt es eine andere Aufgabe. Die Karten bleiben vorerst so (2027-01-01, `lernformate.md`, „Modulabschluss“).
 - **Kästchen „existieren nicht“:** Die Beschriftung färbt sich beim Prüfen mit, auch ohne Kreuz: Angekreuzt oder nicht ist die Antwort (2027-01-01).
 - **Terme mit mehreren Feldern am Handy** brechen um, keine schmaleren Felder dafür (2027-01-01).
 - **Rechner:** versteht `sqrt(50)`, nicht `√50` (2027-01-01).

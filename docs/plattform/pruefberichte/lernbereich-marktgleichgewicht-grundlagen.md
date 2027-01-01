@@ -10,8 +10,6 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`43432b07`), ohne Anmeldung,
 
 | Nr. | Wo | Schwere | Befund | Vorschlag | Aufwand |
 |---|---|---|---|---|---|
-| 1 | Abschlusskarte Training (alle Lernbereiche) | klein | Nach „Alles richtig“ stehen 50 oder 60 %. Dass Fehlversuche weniger zählen, steht dort nicht. | Kurzer Satz auf der Karte, zusammen mit der nächsten empfohlenen Aktion klären | klein |
-| 2 | Abschlusskarte Training im letzten Check | klein | „Zur Übersicht“ steht doppelt da, der Test wird nicht vorgeschlagen. | Mit der nächsten empfohlenen Aktion klären | klein |
 | 3 | Warm-Up und Test (alle Lernbereiche) | klein | Zwischen gesetzter Zahl und Einheit bricht die Zeile trotz geschütztem Leerzeichen um („10 / ME“). | Zahl und Einheit beim Rendern zusammenhalten | mittel |
 
 Der Test beginnt nach dem Verlassen von vorn: steht im Bericht Zufallsexperimente und Wahrscheinlichkeiten.
@@ -19,7 +17,6 @@ Der Test beginnt nach dem Verlassen von vorn: steht im Bericht Zufallsexperiment
 ## Verworfen
 
 - **`17 GE/ME` zählt nicht, keine Rundungsangabe (`22` statt 22,12 ist falsch), Lösungen mit vier Nachkommastellen, kein Knopf zum Beispiel:** entschieden.
-- **„Werkzeugleiste“ im Warm-Up-Abschluss:** steht im Bericht Bedingte Wahrscheinlichkeiten.
 - **Sammlung `kennzahlen-definition` siezt:** gehört zu keinem Check und erscheint nicht im Training.
 - **Festgelegter Preis weit vom Gleichgewicht entfernt:** rechnerisch in Ordnung, macht den Überschuss deutlich.
 - **Hinweis im Warm-Up erklärt bei `37,3` den Rechenweg statt der Rundung:** Die Rundung steht in der Frage.

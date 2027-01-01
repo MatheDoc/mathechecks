@@ -22,7 +22,7 @@ import { vennKontext } from "../visuals/venn.js?v=20270102-strich";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261227-umbau";
 import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20270102-kette";
 
 const TR_BEISPIEL_CACHE = new Map();
 
@@ -1194,7 +1194,6 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
         vorher: rates.previousRate ?? null,
         nachher: rates.newRate ?? null,
         ungewertet: Boolean(rates.quoteUnchanged || task.solutionsRevealedGlobally),
-        aufgedeckt: (Number(task.revealedCount) || 0) > 0,
       },
       onWiederholen: () => reloadCurrentTask(),
     });

@@ -10,13 +10,11 @@ Prüfung vom 2026-12-31, Arbeitsstand dieses Tages (`8a656d97`), ohne Anmeldung,
 
 | Nr. | Wo | Schwere | Befund | Vorschlag | Aufwand |
 |---|---|---|---|---|---|
-| 1 | Abschlusskarte Training (alle Lernbereiche) | klein | Unter 90 % oder nach „Lösungen zeigen“ fehlt „Wiederholen“, weil „Noch eine Aufgabe“ dasselbe tut. Dieselbe Aufgabe noch einmal zu rechnen geht nicht direkt. | Mit der nächsten empfohlenen Aktion klären | klein |
 | 2 | Training Check 6, Aufgaben 2, 3, 10 | klein | Der Konkurrenzpreis liegt weit unter der langfristigen Preisuntergrenze (Aufgabe 2: 4 gegen mindestens 30 GE/ME). Die Rechnung stimmt. | Kleinere Fixkosten; ändert Zahlen und die Lösung im Arbeitsblatt | mittel |
 
 ## Verworfen
 
 - **`1.614,72` und `15 ME` zählen nicht, kein Knopf zum Beispiel:** entschieden.
-- **„Werkzeugleiste“ im Warm-Up-Abschluss:** steht im Bericht Bedingte Wahrscheinlichkeiten.
 - **Rechner verdeckt am Handy die Aufgabe, beim Gleichungssystem sind nur anderthalb Gleichungen zu sehen:** kein Fehler, Wunsch an die Bedienung.
 - **Test zu „graphisch“ ohne Diagramm, vier ähnliche Fragen:** Der Test prüft die Begriffe, das Ablesen übt das Training. Rückmeldungen ohne Punkt sind einheitliche Schreibweise.
 - **„Der Parameter beschreibt die Produktionsbedingungen“, „das Produkt“:** bewusst allgemein und in Skript, Beispiel und Warm-Up ebenso.
