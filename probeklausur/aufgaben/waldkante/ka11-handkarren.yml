@@ -1,0 +1,29 @@
+id: waldkante-ka11-handkarren
+kurz: Handkarren
+teil: A
+anspruch: 3
+einleitung: |
+  Die Kosten des Handkarrens „Lastenfreund“ hängen von einem Parameter $t$ ab. Die Kostenfunktion $K_t$ ist ganzrational dritten Grades, die Fixkosten betragen immer 50 GE. Bekannt sind die Grenzkosten:
+
+  $$K_t'(x)=3(x-t)^2+12-2t$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 4
+    text: |
+      Bestimmen Sie alle Werte von $t$, für die der Kostenverlauf ertragsgesetzlich ist.
+    loesung: |
+      Der Graph von $K_t'$ ist eine nach oben geöffnete Parabel mit dem Tiefpunkt $(t\mid12-2t)$. (1 P)
+
+      Dort liegt die Wendestelle von $K_t$. Sie ist positiv für $t>0$. (1 P)
+
+      $K_t$ wächst monoton, wenn der kleinste Wert von $K_t'$ nicht negativ ist: $12-2t\geq0$, also $t\leq6$. (1 P)
+
+      Die Fixkosten sind positiv. Der Kostenverlauf ist ertragsgesetzlich für $0<t\leq6$. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 2
+    text: |
+      Jemand behauptet: „Für $t=6$ gibt es eine Menge, bei der die Grenzkosten null sind. Deshalb gehört $t=6$ nicht dazu.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Richtig ist, dass $K_6'(6)=0$ gilt. (1 P)
+
+      Links und rechts davon ist $K_6'(x)=3(x-6)^2$ aber positiv. $K_6$ wächst also trotzdem monoton, und $t=6$ gehört dazu. Die Folgerung ist falsch. (1 P)

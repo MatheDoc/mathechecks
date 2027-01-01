@@ -1,0 +1,39 @@
+id: waldkante-kb10-grillzange
+kurz: Grillzange
+teil: B
+anspruch: 2
+einleitung: |
+  Für zwei Grillzangen werden ertragsgesetzliche Kostenfunktionen der Form $K(x)=ax^3+bx^2+cx+d$ gesucht.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
+    punkte: 6
+    text: |
+      Beim Modell „Glutgreifer“ betragen die Fixkosten 216 GE. Bei 6 ME geht der degressive in den progressiven Kostenanstieg über. Das Betriebsoptimum liegt bei 12 ME, die langfristige Preisuntergrenze beträgt 30 GE/ME. Bestimmen Sie die Kostenfunktion.
+    loesung: |
+      $d=216$, also $k(x)=ax^2+bx+c+\frac{216}{x}$ (1 P)
+
+      $K^{\prime\prime}(6)=0$ ergibt $36a+2b=0$. (1 P)
+
+      $k'(12)=0$ ergibt $24a+b-1{,}5=0$. (1 P)
+
+      $k(12)=30$ ergibt $144a+12b+c+18=30$. (1 P)
+
+      Lösung des Gleichungssystems: $a=0{,}25$, $b=-4{,}5$ und $c=30$ (1 P)
+
+      $K(x)=0{,}25x^3-4{,}5x^2+30x+216$ (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
+    punkte: 6
+    text: |
+      Beim Modell „Rostläufer“ sind nur Zahlen aus der Buchhaltung bekannt: Ohne Produktion fallen Kosten von 300 GE an, bei 10 ME sind es 370 GE und bei 20 ME 420 GE. Bei 30 ME betragen die Grenzkosten 24 GE/ME. Bestimmen Sie die Kostenfunktion.
+    loesung: |
+      $K(0)=300$ ergibt $d=300$. (1 P)
+
+      $K(10)=370$ ergibt $1\,000a+100b+10c=70$. (1 P)
+
+      $K(20)=420$ ergibt $8\,000a+400b+20c=120$. (1 P)
+
+      $K'(30)=24$ ergibt $2\,700a+60b+c=24$. (1 P)
+
+      Lösung des Gleichungssystems: $a=0{,}02$, $b=-0{,}7$ und $c=12$ (1 P)
+
+      $K(x)=0{,}02x^3-0{,}7x^2+12x+300$ (1 P)

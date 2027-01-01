@@ -1,0 +1,29 @@
+id: waldkante-ka18-sonnenschirm
+kurz: Sonnenschirm
+teil: A
+anspruch: 3
+einleitung: |
+  Beim Sonnenschirm „Schattenspender“ hängen die Kosten davon ab, wie gut die Arbeitsschritte aufeinander abgestimmt sind. Das beschreibt der Parameter $a$ mit $1\leq a\leq5$: Je besser die Abstimmung, desto größer ist $a$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:
+
+  $$K_a(x)=0{,}5x^3-ax^2+20x+75$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 4
+    text: |
+      Ein Händler möchte für eine kurze Aktion höchstens 12 GE/ME bezahlen. Bestimmen Sie den Wert von $a$, für den die kurzfristige Preisuntergrenze genau 12 GE/ME beträgt.
+    loesung: |
+      $k_v(x)=0{,}5x^2-ax+20$ (1 P)
+
+      $k_v'(x)=x-a=0$ ergibt das Betriebsminimum $x=a$, ein Minimum wegen $k_v^{\prime\prime}(x)=1>0$. (1 P)
+
+      $k_v(a)=0{,}5a^2-a^2+20=20-0{,}5a^2$ (1 P)
+
+      $20-0{,}5a^2=12$ ergibt $a^2=16$, wegen $1\leq a\leq5$ also $a=4$. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 2
+    text: |
+      Beurteilen Sie die Aussage: „Steigt $a$ um 1, sinkt die kurzfristige Preisuntergrenze immer um denselben Betrag.“
+    loesung: |
+      Die kurzfristige Preisuntergrenze beträgt $20-0{,}5a^2$. Von $a=1$ auf $a=2$ sinkt sie um $19{,}5-18=1{,}5$ GE/ME, von $a=2$ auf $a=3$ um $18-15{,}5=2{,}5$ GE/ME. (1 P)
+
+      Die Aussage ist falsch: Je größer $a$ schon ist, desto stärker sinkt sie. (1 P)

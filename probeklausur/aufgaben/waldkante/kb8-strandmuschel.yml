@@ -1,0 +1,50 @@
+id: waldkante-kb8-strandmuschel
+kurz: Strandmuschel
+teil: B
+anspruch: 3
+fest: true
+einleitung: |
+  Für die Strandmuschel „Windstille“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion $K$ dritten Grades. Aus der Buchhaltung ist bekannt: Die Fixkosten betragen 80 GE. Die Gesamtkosten betragen 200 GE bei 10 ME und 560 GE bei 30 ME. Bei 12 ME geht der degressive in den progressiven Kostenanstieg über.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__05]
+    punkte: 6
+    text: |
+      Bestimmen Sie die Gleichung der Kostenfunktion.
+
+      [Zur Kontrolle: $K(x)=0{,}05x^3-1{,}8x^2+25x+80$]
+    loesung: |
+      Ansatz: $K(x)=ax^3+bx^2+cx+d$ mit $d=80$ (1 P)
+
+      $K(10)=200$ ergibt $1\,000a+100b+10c=120$. (1 P)
+
+      $K(30)=560$ ergibt $27\,000a+900b+30c=480$. (1 P)
+
+      $K^{\prime\prime}(12)=0$ ergibt $72a+2b=0$. (1 P)
+
+      Lösung des Gleichungssystems: $a=0{,}05$, $b=-1{,}8$ und $c=25$ (1 P)
+
+      $K(x)=0{,}05x^3-1{,}8x^2+25x+80$ (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Die Strandmuschel soll auf Dauer angeboten werden. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.
+    loesung: |
+      $k(x)=0{,}05x^2-1{,}8x+25+\frac{80}{x}$ und $k'(x)=0{,}1x-1{,}8-\frac{80}{x^2}$ (1 P)
+
+      $k'(x)=0$ ergibt $x=20$. (1 P)
+
+      $k^{\prime\prime}(20)=0{,}1+\frac{160}{20^3}=0{,}12>0$, das Betriebsoptimum liegt also bei 20 ME. (1 P)
+
+      $k(20)=20-36+25+4=13$. Die langfristige Preisuntergrenze beträgt 13 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Die Waldkante GmbH denkt über eine größere Halle nach. Die Fixkosten würden dadurch auf 150 GE steigen, die variablen Kosten blieben gleich. Der Marktpreis beträgt dauerhaft 15 GE/ME. Untersuchen Sie, ob sich die Strandmuschel mit der größeren Halle auf Dauer ohne Verlust verkaufen lässt.
+    loesung: |
+      $k_{neu}(x)=0{,}05x^2-1{,}8x+25+\frac{150}{x}$ (1 P)
+
+      $k_{neu}'(x)=0{,}1x-1{,}8-\frac{150}{x^2}=0$ ergibt $x\approx21{,}30$, ein Minimum wegen $k_{neu}^{\prime\prime}(x)=0{,}1+\frac{300}{x^3}>0$. (1 P)
+
+      $k_{neu}(21{,}30)\approx16{,}39$ (1 P)
+
+      Die Stückkosten betragen immer mindestens etwa 16,39 GE/ME und liegen damit über dem Marktpreis. Auf Dauer entsteht Verlust. (1 P)

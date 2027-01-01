@@ -1,0 +1,61 @@
+id: waldkante-kb6-dachbox
+kurz: Dachbox
+teil: B
+anspruch: 3
+fest: true
+einleitung: |
+  Bei der Herstellung der Dachbox „Gipfelkoffer“ können unterschiedlich viele Arbeitsschritte automatisch ablaufen. Das beschreibt der Parameter $a$ mit $a>0$: Je mehr Schritte automatisch ablaufen, desto größer ist $a$. Die Kosten werden durch
+
+  $$K_a(x)=0{,}04x^3-ax^2+12x+45$$
+
+  beschrieben.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 4
+    text: |
+      Bestimmen Sie alle Werte von $a$, für die der Kostenverlauf ertragsgesetzlich ist.
+
+      [Zur Kontrolle: $0<a\leq1{,}2$]
+    loesung: |
+      Der Leitkoeffizient $0{,}04$ und die Fixkosten $K_a(0)=45$ sind positiv. (1 P)
+
+      $K_a^{\prime\prime}(x)=0{,}24x-2a=0$ ergibt $x_w=\frac{25}{3}a$. Für $a>0$ ist die Wendestelle positiv. (1 P)
+
+      $K_a'(x)=0{,}12x^2-2ax+12=0$, also $x^2-\frac{50}{3}ax+100=0$. Der Term unter der Wurzel ist $\left(\frac{25}{3}a\right)^2-100$. (1 P)
+
+      Er darf nicht positiv sein: $\frac{25}{3}a\leq10$, also $a\leq1{,}2$. Der Kostenverlauf ist ertragsgesetzlich für $0<a\leq1{,}2$. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 4
+    text: |
+      Bestimmen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.
+
+      [Zur Kontrolle: Die kurzfristige Preisuntergrenze beträgt $12-6{,}25a^2$.]
+    loesung: |
+      $k_v(x)=0{,}04x^2-ax+12$ (1 P)
+
+      $k_v'(x)=0{,}08x-a=0$ ergibt das Betriebsminimum $x=12{,}5a$. (1 P)
+
+      $k_v^{\prime\prime}(x)=0{,}08>0$, also liegt dort ein Minimum. (1 P)
+
+      $k_v(12{,}5a)=6{,}25a^2-12{,}5a^2+12=12-6{,}25a^2$ (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02, analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    text: |
+      Für eine kurze Aktion bietet ein Händler 8 GE/ME. Bestimmen Sie, für welche Werte von $a$ die Waldkante GmbH darauf eingehen kann, wenn mindestens die variablen Kosten gedeckt sein sollen.
+    loesung: |
+      $12-6{,}25a^2\leq8$ (1 P)
+
+      $a^2\geq0{,}64$, wegen $a>0$ also $a\geq0{,}8$ (1 P)
+
+      Der Kostenverlauf ist nur bis $a=1{,}2$ ertragsgesetzlich, also gilt $0{,}8\leq a\leq1{,}2$. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    optional: true
+    text: |
+      Auf Dauer sollen 15 ME hergestellt werden. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den passenden Wert von $a$ und die zugehörige langfristige Preisuntergrenze.
+    loesung: |
+      $k_a(x)=0{,}04x^2-ax+12+\frac{45}{x}$ und $k_a'(x)=0{,}08x-a-\frac{45}{x^2}$ (1 P)
+
+      $k_a'(15)=1{,}2-a-0{,}2=0$ ergibt $a=1$. Wegen $k_a^{\prime\prime}(x)=0{,}08+\frac{90}{x^3}>0$ ist es ein Minimum. (1 P)
+
+      $k_1(15)=9-15+12+3=9$. Die langfristige Preisuntergrenze beträgt 9 GE/ME. (1 P)

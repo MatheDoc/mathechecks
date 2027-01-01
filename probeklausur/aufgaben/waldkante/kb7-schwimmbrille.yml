@@ -1,0 +1,65 @@
+id: waldkante-kb7-schwimmbrille
+kurz: Schwimmbrille
+teil: B
+anspruch: 2
+fest: true
+einleitung: |
+  Die Waldkante GmbH nimmt die Schwimmbrille „Seepferdchen“ neu ins Programm. Die Kosten sollen durch
+
+  $$K(x)=0{,}02x^3-0{,}8x^2+14x+125$$
+
+  beschrieben werden.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 4
+    text: |
+      Prüfen Sie, ob die Funktion einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      $K$ ist ganzrational dritten Grades, der Leitkoeffizient $0{,}02$ und die Fixkosten $K(0)=125$ sind positiv. (1 P)
+
+      $K^{\prime\prime}(x)=0{,}12x-1{,}6=0$ ergibt die positive Wendestelle $x_w=\frac{40}{3}\approx13{,}33$. (1 P)
+
+      $K'(x)=0{,}06x^2-1{,}6x+14=0$ hat keine Lösung. (1 P)
+
+      Wegen des positiven Leitkoeffizienten ist $K'(x)>0$ und $K$ wächst monoton. Der Kostenverlauf ist ertragsgesetzlich. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      Zur Einführung soll die Schwimmbrille für kurze Zeit besonders billig verkauft werden. Berechnen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze.
+
+      [Zur Kontrolle: Die kurzfristige Preisuntergrenze beträgt 6 GE/ME.]
+    loesung: |
+      $k_v(x)=0{,}02x^2-0{,}8x+14$ (1 P)
+
+      $k_v'(x)=0{,}04x-0{,}8=0$ ergibt $x=20$. (1 P)
+
+      $k_v^{\prime\prime}(x)=0{,}04>0$, das Betriebsminimum liegt also bei 20 ME. (1 P)
+
+      $k_v(20)=8-16+14=6$. Die kurzfristige Preisuntergrenze beträgt 6 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    optional: true
+    text: |
+      Nach der Einführung soll der Preis alle Kosten decken. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.
+    loesung: |
+      $k(x)=0{,}02x^2-0{,}8x+14+\frac{125}{x}$ und $k'(x)=0{,}04x-0{,}8-\frac{125}{x^2}$ (1 P)
+
+      $k'(x)=0$ ergibt $x=25$. (1 P)
+
+      $k^{\prime\prime}(25)=0{,}04+\frac{250}{25^3}=0{,}056>0$, das Betriebsoptimum liegt also bei 25 ME. (1 P)
+
+      $k(25)=12{,}5-20+14+5=11{,}5$. Die langfristige Preisuntergrenze beträgt 11,50 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 4
+    text: |
+      In einem Monat liegen sonst keine Bestellungen vor. Ein Schwimmbad möchte einmalig 24 ME abnehmen und bietet 9 GE/ME. Entscheiden Sie, ob die Waldkante GmbH den Auftrag annehmen sollte, und berechnen Sie, welchen Gewinn oder Verlust sie dann macht.
+    loesung: |
+      Erlös: $24\cdot9=216$ GE (1 P)
+
+      Kosten: $K(24)=276{,}68$ GE, also ein Verlust von 60,68 GE (1 P)
+
+      Ohne den Auftrag entsteht ein Verlust in Höhe der Fixkosten von 125 GE. (1 P)
+
+      Der Auftrag verringert den Verlust, die Waldkante GmbH sollte ihn annehmen. (1 P)
+
+      Auch richtig: $k_v(24)=6{,}32<9$, der Preis deckt also die variablen Stückkosten (statt des Vergleichs mit den Fixkosten).

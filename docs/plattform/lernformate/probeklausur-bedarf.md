@@ -13,7 +13,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zufallsgrößen | 5 | 4 | 2 |
 | Hypothesentests | 3 | 0 | 1 |
 | Ganzrationale ökonomische Funktionen | 6 | 0 | 0 |
-| Ertragsgesetzliche Kostenfunktionen | 6 | 10 | 9 |
+| Ertragsgesetzliche Kostenfunktionen | 6 | 0 | 0 |
 | Marktgleichgewicht - Grundlagen | 3 | 0 | 0 |
 | Marktgleichgewicht - Vertiefung | 6 | 5 | 3 |
 | Regression | 4 | 0 | 1 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 71 | 48 |
+| **gesamt** | 136 | 61 | 39 |
 
 ## Binomialverteilung
 
@@ -109,12 +109,12 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Ertragsgesetz prüfen ohne Param | A und B | 1 | 1 | 2 | 2 |
-| 2 | Ertragsgesetz prüfen mit Param | A und B | 1 | 1 | 2 | 2 |
-| 3 | Kostenkennzahlen graphisch | A | 2 | 0 | 1 |  |
-| 4 | Kostenkennzahlen berechnen | A und B | 2 | 2 | 1 | 1 |
-| 5 | Kostenfunktion aufstellen | A und B | 1 | 1 | 2 | 2 |
-| 6 | Kostenkennzahlen mit Parameter | A und B | 1 | 1 | 2 | 2 |
+| 1 | Ertragsgesetz prüfen ohne Param | A und B | 3 | 3 | – | – |
+| 2 | Ertragsgesetz prüfen mit Param | A und B | 3 | 3 | – | – |
+| 3 | Kostenkennzahlen graphisch | A | 3 | 0 | – |  |
+| 4 | Kostenkennzahlen berechnen | A und B | 3 | 4 | – | – |
+| 5 | Kostenfunktion aufstellen | A und B | 3 | 3 | – | – |
+| 6 | Kostenkennzahlen mit Parameter | A und B | 3 | 3 | – | – |
 
 ## Marktgleichgewicht - Grundlagen
 

@@ -4827,6 +4827,32 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ka10-vorzeichen-der-koeffizienten",
+   "kurz": "Vorzeichen der Koeffizienten",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Die Funktion $K$ mit $K(x)=ax^3+bx^2+cx+d$ und $a>0$ beschreibt einen ertragsgesetzlichen Kostenverlauf.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 4,
+     "text": "Begründen Sie, dass $b$ negativ und $c$ positiv ist.\n",
+     "loesung": "$K^{\\prime\\prime}(x)=6ax+2b=0$ ergibt die Wendestelle $x_w=-\\frac{b}{3a}$. (1 P)\n\nSie muss positiv sein. Wegen $a>0$ ist das nur für $b<0$ möglich. (1 P)\n\n$K'(0)=c$ ist die Steigung bei $x=0$. Weil $K$ monoton wächst, kann sie nicht negativ sein. (1 P)\n\n$K'$ ist am kleinsten bei $x_w>0$ und dort nicht negativ. Bei $x=0$ ist $K'$ größer als an dieser Stelle, also ist $c>0$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Lena meint: „Umgekehrt gilt das auch: Ist $a>0$, $b<0$, $c>0$ und $d>0$, dann ist der Kostenverlauf immer ertragsgesetzlich.“ Untersuchen Sie diese Aussage mithilfe von $f(x)=x^3-6x^2+3x+20$.\n",
+     "loesung": "Die Vorzeichen von $f$ erfüllen alle vier Bedingungen. (1 P)\n\n$f'(x)=3x^2-12x+3$, also z. B. $f'(2)=12-24+3=-9$ (1 P)\n\n$f$ fällt in der Umgebung von $x=2$ und ist nicht monoton wachsend. Die Aussage ist falsch. (1 P)\n\nAuch richtig: zwei Werte vergleichen, z. B. $f(0)=20$ und $f(2)=10$ (Vorzeichen, Werte und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-la3-absatz-berechnen",
    "kurz": "Picknickdecke",
    "teil": "A",
@@ -6648,6 +6674,106 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ka13-waermflasche",
+   "kurz": "Wärmflasche",
+   "teil": "A",
+   "anspruch": 2,
+   "einleitung": "Das Diagramm zeigt für die Wärmflasche „Hüttenglut“ die Stückkostenfunktion $k$ und die Grenzkostenfunktion $K'$. Der Kostenverlauf ist ertragsgesetzlich.\n\n![Stückkosten und Grenzkosten der Wärmflasche](ka13-waermflasche.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie mithilfe des Diagramms das Betriebsoptimum, die langfristige Preisuntergrenze und die Menge, bei der der degressive in den progressiven Kostenanstieg übergeht.\n",
+     "loesung": "Betriebsoptimum: 5 ME (1 P)\n\nLangfristige Preisuntergrenze: 29 GE/ME (Ablesewerte von 28 bis 30 sind richtig) (1 P)\n\nÜbergang vom degressiven zum progressiven Kostenanstieg beim Tiefpunkt von $K'$: 2 ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Ein Händler bietet 20 GE/ME. Untersuchen Sie, ob die Waldkante GmbH die Wärmflasche zu diesem Preis auf Dauer verkaufen sollte. Erläutern Sie, welche Kennzahl man zusätzlich braucht, um über einen kurzfristigen Verkauf zu entscheiden.\n",
+     "loesung": "Die Stückkosten sind bei jeder Menge höher als 20 GE/ME, denn schon ihr kleinster Wert beträgt etwa 29 GE/ME. (1 P)\n\nAuf Dauer entsteht also Verlust, das Angebot lohnt sich nicht. (1 P)\n\nFür den kurzfristigen Verkauf braucht man die kurzfristige Preisuntergrenze, also den kleinsten Wert der variablen Stückkosten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka14-nackenrolle",
+   "kurz": "Nackenrolle",
+   "teil": "A",
+   "anspruch": 2,
+   "einleitung": "Die Tabelle zeigt für die Nackenrolle „Murmeltier“ die Stückkosten $k$ und die variablen Stückkosten $k_v$. Der Kostenverlauf ist ertragsgesetzlich, und $k_v$ ist eine quadratische Funktion.\n\n$$\n\\begin{array}{l|c|c|c|c}\nx \\text{ in ME} & 2 & 4 & 8 & 16\\\\ \\hline\nk(x) \\text{ in GE/ME} & 82 & 44 & 28 & 68\\\\ \\hline\nk_v(x) \\text{ in GE/ME} & 18 & 12 & 12 & 60\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie die Fixkosten.\n",
+     "loesung": "Der Unterschied $k(x)-k_v(x)$ sind die Fixkosten je ME, z. B. $44-12=32$ bei 4 ME. (1 P)\n\nDie Fixkosten betragen $32\\cdot4=128$ GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 2,
+     "text": "Begründen Sie, dass das Betriebsminimum bei 6 ME liegt.\n",
+     "loesung": "Der Graph von $k_v$ ist eine Parabel mit gleichen Werten bei 4 ME und 8 ME. (1 P)\n\nDer Tiefpunkt liegt wegen der Symmetrie genau in der Mitte, also bei 6 ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Das Betriebsoptimum liegt bei 8 ME. Der Marktpreis beträgt zurzeit nur 20 GE/ME. Untersuchen Sie, ob es kurzfristig günstiger ist, 8 ME herzustellen und zu verkaufen oder die Produktion einzustellen.\n",
+     "loesung": "Bei 8 ME fehlen $28-20=8$ GE je ME, der Verlust beträgt also $8\\cdot8=64$ GE. (1 P)\n\nOhne Produktion bleiben die Fixkosten als Verlust, das sind $(28-12)\\cdot8=128$ GE. (1 P)\n\nKurzfristig ist es günstiger, 8 ME herzustellen. (1 P)\n\nAuch richtig: Der Preis liegt mit 20 GE/ME über den variablen Stückkosten von 12 GE/ME. Jede ME trägt 8 GE zu den Fixkosten bei, also ist die Produktion günstiger (Vergleich, Deutung und Entscheidung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka16-schneeschaufel",
+   "kurz": "Schneeschaufel",
+   "teil": "A",
+   "anspruch": 2,
+   "einleitung": "Für die Schneeschaufel „Flockenschreck“ ist nur die Grenzkostenfunktion $K'$ als Graph gegeben. Der Graph ist eine Parabel. Der Kostenverlauf ist ertragsgesetzlich, die Fixkosten betragen 40 GE.\n\n![Grenzkosten der Schneeschaufel](ka16-schneeschaufel.png){width=70%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__05"
+     ],
+     "punkte": 5,
+     "text": "Bestimmen Sie die Gleichung der Kostenfunktion $K$ mit $K(x)=ax^3+bx^2+cx+d$.\n",
+     "loesung": "Der Tiefpunkt ist $(3\\mid2)$, also $K'(x)=m(x-3)^2+2$. (1 P)\n\nDer Graph verläuft durch $(5\\mid14)$: $4m+2=14$ ergibt $m=3$. (1 P)\n\n$K'(x)=3(x-3)^2+2=3x^2-18x+29$ (1 P)\n\nVergleich mit $K'(x)=3ax^2+2bx+c$ ergibt $a=1$, $b=-9$ und $c=29$. (1 P)\n\nMit $d=40$ folgt $K(x)=x^3-9x^2+29x+40$. (1 P)\n\nAuch richtig: Bedingungen $K^{\\prime\\prime}(3)=0$, $K'(3)=2$, $K'(5)=14$ und $K(0)=40$ (je Bedingung ein Punkt, für die Lösung ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka17-kuehlakku",
+   "kurz": "Kühlakku",
+   "teil": "A",
+   "anspruch": 2,
+   "einleitung": "Die Waldkante GmbH sucht eine neue Halle für die Herstellung des Kühlakkus „Eiszapfen“. Die Miete bestimmt die Höhe der Fixkosten $f$ mit $f>0$. Die Kostenfunktion ist ertragsgesetzlich:\n\n$$K_f(x)=2x^3-8x^2+15x+f$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Die Stückkosten sollen bei 3 ME am niedrigsten sein. Bestimmen Sie den passenden Wert von $f$ und die zugehörige langfristige Preisuntergrenze.\n",
+     "loesung": "$k_f(x)=2x^2-8x+15+\\frac{f}{x}$ und $k_f'(x)=4x-8-\\frac{f}{x^2}$ (1 P)\n\n$k_f'(3)=12-8-\\frac{f}{9}=0$ ergibt $f=36$. Wegen $k_f^{\\prime\\prime}(x)=4+\\frac{2f}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_{36}(3)=18-24+15+12=21$. Die langfristige Preisuntergrenze beträgt 21 GE/ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, wie sich das Betriebsminimum und die langfristige Preisuntergrenze ändern, wenn eine teurere Halle gemietet wird.\n",
+     "loesung": "Die variablen Stückkosten $k_v(x)=2x^2-8x+15$ enthalten $f$ nicht. (1 P)\n\nDas Betriebsminimum ändert sich deshalb nicht. (1 P)\n\nMit $f$ wird $\\frac{f}{x}$ bei jeder Menge größer. Damit steigen alle Stückkosten und auch ihr kleinster Wert, die langfristige Preisuntergrenze. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ka3-kennzahlen-ablesen",
    "kurz": "Biwaksack",
    "teil": "A",
@@ -6677,6 +6803,31 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Bestimmen Sie mithilfe des Diagramms die Gesamtkosten bei 5 ME und die Fixkosten.\n",
      "loesung": "$k(5)=22$, also $K(5)=22\\cdot5=110$ GE (1 P)\n\n$k_v(5)=12$, der Abstand $22-12=10$ GE/ME gibt die Fixkosten je ME an. (1 P)\n\nFixkosten: $10\\cdot5=50$ GE (1 P)\n\nKleine Abweichungen beim Ablesen sind in Ordnung.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka9-regenhose",
+   "kurz": "Regenhose",
+   "teil": "A",
+   "anspruch": 2,
+   "einleitung": "Für die Regenhose „Pfützenspringer“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion. Drei ganzrationale Funktionen dritten Grades mit positiven Fixkosten stehen zur Auswahl. Das Diagramm zeigt die zugehörigen Grenzkostenfunktionen $A$, $B$ und $C$.\n\n![Drei Grenzkostenfunktionen zur Regenhose](ka9-regenhose.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 4,
+     "text": "Begründen Sie mithilfe des Diagramms, welche der drei Funktionen zu einem ertragsgesetzlichen Kostenverlauf gehört und warum die beiden anderen nicht infrage kommen.\n",
+     "loesung": "$A$ ist überall positiv, die Kosten steigen also mit jeder Menge. (1 P)\n\nDer Tiefpunkt von $A$ liegt bei der positiven Menge 5 ME. Dort hat die Kostenfunktion ihre Wendestelle. $A$ gehört deshalb zu einem ertragsgesetzlichen Verlauf. (1 P)\n\n$B$ ist zwischen 1 ME und 5 ME negativ. Die Kosten würden dort sinken, obwohl mehr hergestellt wird. (1 P)\n\n$C$ steigt für $x\\geq0$ durchgehend. Die Kosten steigen also von Anfang an progressiv, der degressive Abschnitt fehlt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Beschreiben Sie, wie die Gesamtkosten steigen, die zum Graphen $A$ gehören. Geben Sie dabei die Menge an, bei der sich die Art des Anstiegs ändert.\n",
+     "loesung": "Bis 5 ME steigen die Kosten degressiv, also immer langsamer. (1 P)\n\nAb 5 ME steigen sie progressiv, also immer schneller. (1 P)\n"
     }
    ]
   },
@@ -6821,6 +6972,98 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Vom Gewinn mit der Feuerschale möchte die Waldkante GmbH 60 GE für die Aufforstung eines Waldes spenden. Bestimmen Sie, bei welchen Mengen danach noch Gewinn übrig bleibt, und erläutern Sie Ihr Vorgehen.\n",
      "loesung": "Nach der Spende bleibt dort etwas übrig, wo der Gewinn größer als 60 GE ist. Gesucht sind also die Stellen mit $G(x)=60$. (1 P)\n\nAbgelesen: $G(6)=60$ und $G(13)=60$ (1 P)\n\nDazwischen verläuft der Graph höher. Bei Mengen zwischen 6 ME und 13 ME bleibt Gewinn übrig. (1 P)\n\nAuch richtig: den Graphen um 60 GE nach unten verschieben und die Nullstellen ablesen\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka11-handkarren",
+   "kurz": "Handkarren",
+   "teil": "A",
+   "anspruch": 3,
+   "einleitung": "Die Kosten des Handkarrens „Lastenfreund“ hängen von einem Parameter $t$ ab. Die Kostenfunktion $K_t$ ist ganzrational dritten Grades, die Fixkosten betragen immer 50 GE. Bekannt sind die Grenzkosten:\n\n$$K_t'(x)=3(x-t)^2+12-2t$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie alle Werte von $t$, für die der Kostenverlauf ertragsgesetzlich ist.\n",
+     "loesung": "Der Graph von $K_t'$ ist eine nach oben geöffnete Parabel mit dem Tiefpunkt $(t\\mid12-2t)$. (1 P)\n\nDort liegt die Wendestelle von $K_t$. Sie ist positiv für $t>0$. (1 P)\n\n$K_t$ wächst monoton, wenn der kleinste Wert von $K_t'$ nicht negativ ist: $12-2t\\geq0$, also $t\\leq6$. (1 P)\n\nDie Fixkosten sind positiv. Der Kostenverlauf ist ertragsgesetzlich für $0<t\\leq6$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „Für $t=6$ gibt es eine Menge, bei der die Grenzkosten null sind. Deshalb gehört $t=6$ nicht dazu.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Richtig ist, dass $K_6'(6)=0$ gilt. (1 P)\n\nLinks und rechts davon ist $K_6'(x)=3(x-6)^2$ aber positiv. $K_6$ wächst also trotzdem monoton, und $t=6$ gehört dazu. Die Folgerung ist falsch. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka12-steigeisen",
+   "kurz": "Steigeisen",
+   "teil": "A",
+   "anspruch": 3,
+   "einleitung": "Die Waldkante GmbH kann für die Steigeisen „Firnbeißer“ einen Teil der Maschinen leihen. Das beschreibt der Parameter $a$: Je mehr geliehen wird, desto größer ist $a$ und desto niedriger sind die Fixkosten. Die Kosten werden durch\n\n$$K_a(x)=x^3-6ax^2+48x+60-40a$$\n\nbeschrieben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02"
+     ],
+     "punkte": 5,
+     "text": "Bestimmen Sie alle Werte von $a$, für die $K_a$ einen ertragsgesetzlichen Kostenverlauf beschreibt.\n",
+     "loesung": "Die Fixkosten $K_a(0)=60-40a$ sind positiv für $a<1{,}5$. (1 P)\n\n$K_a^{\\prime\\prime}(x)=6x-12a=0$ ergibt $x_w=2a$. Die Wendestelle ist positiv für $a>0$. (1 P)\n\n$K_a'(x)=3x^2-12ax+48=0$, also $x^2-4ax+16=0$ mit $x_{1,2}=2a\\pm\\sqrt{4a^2-16}$ (1 P)\n\n$K_a$ wächst monoton für $4a^2-16\\leq0$, also $-2\\leq a\\leq2$. (1 P)\n\nAlle Bedingungen zusammen sind erfüllt für $0<a<1{,}5$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka15-rettungsdecke",
+   "kurz": "Rettungsdecke",
+   "teil": "A",
+   "anspruch": 3,
+   "einleitung": "Die variablen Stückkosten $k_v$ der Rettungsdecke „Goldfolie“ werden durch eine quadratische Funktion beschrieben. Das Betriebsminimum liegt bei 5 ME, die kurzfristige Preisuntergrenze beträgt 10 GE/ME. Bei 7 ME betragen die variablen Stückkosten 14 GE/ME. Die Fixkosten betragen 60 GE. Der Kostenverlauf ist ertragsgesetzlich.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__05"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Gleichung der Kostenfunktion $K$.\n",
+     "loesung": "Der Tiefpunkt von $k_v$ ist $(5\\mid10)$, also $k_v(x)=a(x-5)^2+10$. (1 P)\n\n$k_v(7)=4a+10=14$ ergibt $a=1$. (1 P)\n\n$k_v(x)=(x-5)^2+10=x^2-10x+35$ (1 P)\n\n$K(x)=x^3-10x^2+35x+60$ (1 P)\n\nAuch richtig: Ansatz $K(x)=ax^3+bx^2+cx+60$ mit $10a+b=0$, $25a+5b+c=10$ und $49a+7b+c=14$ (Ansatz mit Fixkosten, Gleichungen, Lösung und Gleichung von $K$ je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__05"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie eine weitere Menge, bei der die variablen Stückkosten 14 GE/ME betragen.\n",
+     "loesung": "Der Graph von $k_v$ ist symmetrisch zur Geraden $x=5$. (1 P)\n\n7 ME liegen 2 ME über dem Betriebsminimum, die andere Menge ist also 3 ME. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ka18-sonnenschirm",
+   "kurz": "Sonnenschirm",
+   "teil": "A",
+   "anspruch": 3,
+   "einleitung": "Beim Sonnenschirm „Schattenspender“ hängen die Kosten davon ab, wie gut die Arbeitsschritte aufeinander abgestimmt sind. Das beschreibt der Parameter $a$ mit $1\\leq a\\leq5$: Je besser die Abstimmung, desto größer ist $a$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:\n\n$$K_a(x)=0{,}5x^3-ax^2+20x+75$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 4,
+     "text": "Ein Händler möchte für eine kurze Aktion höchstens 12 GE/ME bezahlen. Bestimmen Sie den Wert von $a$, für den die kurzfristige Preisuntergrenze genau 12 GE/ME beträgt.\n",
+     "loesung": "$k_v(x)=0{,}5x^2-ax+20$ (1 P)\n\n$k_v'(x)=x-a=0$ ergibt das Betriebsminimum $x=a$, ein Minimum wegen $k_v^{\\prime\\prime}(x)=1>0$. (1 P)\n\n$k_v(a)=0{,}5a^2-a^2+20=20-0{,}5a^2$ (1 P)\n\n$20-0{,}5a^2=12$ ergibt $a^2=16$, wegen $1\\leq a\\leq5$ also $a=4$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 2,
+     "text": "Beurteilen Sie die Aussage: „Steigt $a$ um 1, sinkt die kurzfristige Preisuntergrenze immer um denselben Betrag.“\n",
+     "loesung": "Die kurzfristige Preisuntergrenze beträgt $20-0{,}5a^2$. Von $a=1$ auf $a=2$ sinkt sie um $19{,}5-18=1{,}5$ GE/ME, von $a=2$ auf $a=3$ um $18-15{,}5=2{,}5$ GE/ME. (1 P)\n\nDie Aussage ist falsch: Je größer $a$ schon ist, desto stärker sinkt sie. (1 P)\n"
     }
    ]
   },
@@ -12453,6 +12696,107 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-kb10-grillzange",
+   "kurz": "Grillzange",
+   "teil": "B",
+   "anspruch": 2,
+   "einleitung": "Für zwei Grillzangen werden ertragsgesetzliche Kostenfunktionen der Form $K(x)=ax^3+bx^2+cx+d$ gesucht.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__05"
+     ],
+     "punkte": 6,
+     "text": "Beim Modell „Glutgreifer“ betragen die Fixkosten 216 GE. Bei 6 ME geht der degressive in den progressiven Kostenanstieg über. Das Betriebsoptimum liegt bei 12 ME, die langfristige Preisuntergrenze beträgt 30 GE/ME. Bestimmen Sie die Kostenfunktion.\n",
+     "loesung": "$d=216$, also $k(x)=ax^2+bx+c+\\frac{216}{x}$ (1 P)\n\n$K^{\\prime\\prime}(6)=0$ ergibt $36a+2b=0$. (1 P)\n\n$k'(12)=0$ ergibt $24a+b-1{,}5=0$. (1 P)\n\n$k(12)=30$ ergibt $144a+12b+c+18=30$. (1 P)\n\nLösung des Gleichungssystems: $a=0{,}25$, $b=-4{,}5$ und $c=30$ (1 P)\n\n$K(x)=0{,}25x^3-4{,}5x^2+30x+216$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__05"
+     ],
+     "punkte": 6,
+     "text": "Beim Modell „Rostläufer“ sind nur Zahlen aus der Buchhaltung bekannt: Ohne Produktion fallen Kosten von 300 GE an, bei 10 ME sind es 370 GE und bei 20 ME 420 GE. Bei 30 ME betragen die Grenzkosten 24 GE/ME. Bestimmen Sie die Kostenfunktion.\n",
+     "loesung": "$K(0)=300$ ergibt $d=300$. (1 P)\n\n$K(10)=370$ ergibt $1\\,000a+100b+10c=70$. (1 P)\n\n$K(20)=420$ ergibt $8\\,000a+400b+20c=120$. (1 P)\n\n$K'(30)=24$ ergibt $2\\,700a+60b+c=24$. (1 P)\n\nLösung des Gleichungssystems: $a=0{,}02$, $b=-0{,}7$ und $c=12$ (1 P)\n\n$K(x)=0{,}02x^3-0{,}7x^2+12x+300$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-kb7-schwimmbrille",
+   "kurz": "Schwimmbrille",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "einleitung": "Die Waldkante GmbH nimmt die Schwimmbrille „Seepferdchen“ neu ins Programm. Die Kosten sollen durch\n\n$$K(x)=0{,}02x^3-0{,}8x^2+14x+125$$\n\nbeschrieben werden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 4,
+     "text": "Prüfen Sie, ob die Funktion einen ertragsgesetzlichen Kostenverlauf beschreibt.\n",
+     "loesung": "$K$ ist ganzrational dritten Grades, der Leitkoeffizient $0{,}02$ und die Fixkosten $K(0)=125$ sind positiv. (1 P)\n\n$K^{\\prime\\prime}(x)=0{,}12x-1{,}6=0$ ergibt die positive Wendestelle $x_w=\\frac{40}{3}\\approx13{,}33$. (1 P)\n\n$K'(x)=0{,}06x^2-1{,}6x+14=0$ hat keine Lösung. (1 P)\n\nWegen des positiven Leitkoeffizienten ist $K'(x)>0$ und $K$ wächst monoton. Der Kostenverlauf ist ertragsgesetzlich. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 4,
+     "text": "Zur Einführung soll die Schwimmbrille für kurze Zeit besonders billig verkauft werden. Berechnen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze.\n\n[Zur Kontrolle: Die kurzfristige Preisuntergrenze beträgt 6 GE/ME.]\n",
+     "loesung": "$k_v(x)=0{,}02x^2-0{,}8x+14$ (1 P)\n\n$k_v'(x)=0{,}04x-0{,}8=0$ ergibt $x=20$. (1 P)\n\n$k_v^{\\prime\\prime}(x)=0{,}04>0$, das Betriebsminimum liegt also bei 20 ME. (1 P)\n\n$k_v(20)=8-16+14=6$. Die kurzfristige Preisuntergrenze beträgt 6 GE/ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 4,
+     "optional": true,
+     "text": "Nach der Einführung soll der Preis alle Kosten decken. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.\n",
+     "loesung": "$k(x)=0{,}02x^2-0{,}8x+14+\\frac{125}{x}$ und $k'(x)=0{,}04x-0{,}8-\\frac{125}{x^2}$ (1 P)\n\n$k'(x)=0$ ergibt $x=25$. (1 P)\n\n$k^{\\prime\\prime}(25)=0{,}04+\\frac{250}{25^3}=0{,}056>0$, das Betriebsoptimum liegt also bei 25 ME. (1 P)\n\n$k(25)=12{,}5-20+14+5=11{,}5$. Die langfristige Preisuntergrenze beträgt 11,50 GE/ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 4,
+     "text": "In einem Monat liegen sonst keine Bestellungen vor. Ein Schwimmbad möchte einmalig 24 ME abnehmen und bietet 9 GE/ME. Entscheiden Sie, ob die Waldkante GmbH den Auftrag annehmen sollte, und berechnen Sie, welchen Gewinn oder Verlust sie dann macht.\n",
+     "loesung": "Erlös: $24\\cdot9=216$ GE (1 P)\n\nKosten: $K(24)=276{,}68$ GE, also ein Verlust von 60,68 GE (1 P)\n\nOhne den Auftrag entsteht ein Verlust in Höhe der Fixkosten von 125 GE. (1 P)\n\nDer Auftrag verringert den Verlust, die Waldkante GmbH sollte ihn annehmen. (1 P)\n\nAuch richtig: $k_v(24)=6{,}32<9$, der Preis deckt also die variablen Stückkosten (statt des Vergleichs mit den Fixkosten).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-kb9-eispickel",
+   "kurz": "Eispickel",
+   "teil": "B",
+   "anspruch": 2,
+   "einleitung": "Für den Eispickel „Gletscherzahn“ werden verschiedene Kostenfunktionen untersucht. Gesucht ist ein ertragsgesetzlicher Verlauf.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__01"
+     ],
+     "punkte": 4,
+     "text": "Eine Auszubildende schlägt $K(x)=0{,}01x^3-0{,}6x^2+10x+90$ vor. Untersuchen Sie, ob diese Funktion einen ertragsgesetzlichen Kostenverlauf beschreibt.\n",
+     "loesung": "Der Leitkoeffizient $0{,}01$, die Fixkosten $K(0)=90$ und die Wendestelle $x_w=20$ sind positiv. (1 P)\n\n$K'(x)=0{,}03x^2-1{,}2x+10=0$ (1 P)\n\n$x_1\\approx11{,}84$ und $x_2\\approx28{,}16$ (1 P)\n\nDazwischen ist z. B. $K'(20)=-2<0$, die Kosten würden dort sinken. Der Kostenverlauf ist nicht ertragsgesetzlich. (1 P)\n\nAuch richtig: zwei Werte vergleichen, z. B. $K(10)=140$ und $K(20)=130$ (Werte zwei Punkte, Folgerung zwei Punkte).\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02"
+     ],
+     "punkte": 4,
+     "text": "In einem zweiten Vorschlag ist der Leitkoeffizient noch offen:\n\n$$K_a(x)=ax^3-0{,}6x^2+10x+90$$\n\nBestimmen Sie alle Werte von $a$, für die der Kostenverlauf ertragsgesetzlich ist.\n",
+     "loesung": "Die Fixkosten sind positiv, der Leitkoeffizient ist es für $a>0$. (1 P)\n\n$K_a^{\\prime\\prime}(x)=6ax-1{,}2=0$ ergibt $x_w=\\frac{0{,}2}{a}$. Für $a>0$ ist die Wendestelle positiv. (1 P)\n\n$K_a'(x)=3ax^2-1{,}2x+10=0$, also $x^2-\\frac{0{,}4}{a}x+\\frac{10}{3a}=0$. Der Term unter der Wurzel ist $\\frac{0{,}04}{a^2}-\\frac{10}{3a}$. (1 P)\n\nEr darf nicht positiv sein: $0{,}04\\leq\\frac{10}{3}a$, also $a\\geq0{,}012$. Für diese Werte ist der Kostenverlauf ertragsgesetzlich. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02"
+     ],
+     "punkte": 4,
+     "text": "Bei einem dritten Vorschlag kommt der Parameter $t$ zweimal vor:\n\n$$K_t(x)=0{,}02x^3-0{,}06tx^2+0{,}6tx+150$$\n\nBestimmen Sie alle Werte von $t$, für die der Kostenverlauf ertragsgesetzlich ist.\n",
+     "loesung": "Der Leitkoeffizient $0{,}02$ und die Fixkosten $150$ sind positiv. (1 P)\n\n$K_t^{\\prime\\prime}(x)=0{,}12x-0{,}12t=0$ ergibt $x_w=t$. Die Wendestelle ist positiv für $t>0$. (1 P)\n\n$K_t'(x)=0{,}06x^2-0{,}12tx+0{,}6t=0$, also $x^2-2tx+10t=0$. Der Term unter der Wurzel ist $t^2-10t$. (1 P)\n\n$t^2-10t=t(t-10)\\leq0$ gilt für $0\\leq t\\leq10$. Zusammen ist der Kostenverlauf ertragsgesetzlich für $0<t\\leq10$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-b1-polypol-rechnen",
    "kurz": "Kuppelzelt",
    "teil": "B",
@@ -12683,6 +13027,39 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-kb11-hundeleine",
+   "kurz": "Hundeleine",
+   "teil": "B",
+   "anspruch": 3,
+   "einleitung": "Die Kosten der Hundeleine „Spürnase“ hängen vom Materialpreis ab. Das beschreibt der Parameter $c$ mit $22\\leq c\\leq35$: Je teurer das Material, desto größer ist $c$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:\n\n$$K_c(x)=0{,}04x^3-1{,}6x^2+cx+250$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 4,
+     "text": "Zeigen Sie, dass das Betriebsoptimum nicht vom Materialpreis abhängt, und berechnen Sie es.\n",
+     "loesung": "$k_c(x)=0{,}04x^2-1{,}6x+c+\\frac{250}{x}$ (1 P)\n\n$k_c'(x)=0{,}08x-1{,}6-\\frac{250}{x^2}$ enthält $c$ nicht. Das Betriebsoptimum hängt also nicht vom Materialpreis ab. (1 P)\n\n$k_c'(x)=0$ ergibt $x=25$. (1 P)\n\n$k_c^{\\prime\\prime}(25)=0{,}08+\\frac{500}{25^3}=0{,}112>0$, das Betriebsoptimum liegt bei 25 ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Die Hundeleine wird dauerhaft für 21 GE/ME verkauft. Bestimmen Sie, für welche Werte von $c$ dabei alle Kosten gedeckt werden können.\n",
+     "loesung": "Die Stückkosten sind bei 25 ME am niedrigsten: $k_c(25)=25-40+c+10=c-5$ (1 P)\n\n$c-5\\leq21$ ergibt $c\\leq26$. (1 P)\n\nZusammen mit dem gegebenen Bereich gilt $22\\leq c\\leq26$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Für eine längere Leine gilt die ertragsgesetzliche Kostenfunktion $K_b(x)=0{,}04x^3-bx^2+30x+200$ mit $0<b\\leq1{,}8$. Geplant sind 20 ME. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den passenden Wert von $b$ und die zugehörige langfristige Preisuntergrenze.\n",
+     "loesung": "$k_b(x)=0{,}04x^2-bx+30+\\frac{200}{x}$ und $k_b'(x)=0{,}08x-b-\\frac{200}{x^2}$ (1 P)\n\n$k_b'(20)=1{,}6-b-0{,}5=0$ ergibt $b=1{,}1$. Wegen $k_b^{\\prime\\prime}(x)=0{,}08+\\frac{400}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_{1{,}1}(20)=16-22+30+10=34$. Die langfristige Preisuntergrenze beträgt 34 GE/ME. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-kb4-ertragsgesetz-parameter",
    "kurz": "Sonnensegel",
    "teil": "B",
@@ -12712,6 +13089,84 @@ window.PROBEKLAUSUR = {
      "punkte": 5,
      "text": "Bei einer anderen Nähmaschine hängen die Kosten vom Parameter $b$ ab:\n\n$$K_b(x)=0{,}02x^3-bx^2+24x+180$$\n\nBestimmen Sie alle Werte von $b$, für die der Kostenverlauf ertragsgesetzlich ist.\n",
      "loesung": "Die Fixkosten sind mit 180 GE positiv. $K_b'(x)=0{,}06x^2-2bx+24$ und $K_b^{\\prime\\prime}(x)=0{,}12x-2b$ (1 P)\n\n$0{,}12x-2b=0$ ergibt $x=\\frac{50}{3}b$, die Wendestelle ist nur für $b>0$ positiv. (1 P)\n\n$K_b'\\left(\\frac{50}{3}b\\right)=24-\\frac{50}{3}b^2$ ist der kleinste Wert von $K_b'$. (1 P)\n\n$24-\\frac{50}{3}b^2\\geq0$ bedeutet $b^2\\leq1{,}44$. (1 P)\n\nZusammen mit $b>0$ ergibt sich $0<b\\leq1{,}2$. (1 P)\n\nAuch richtig: Die Nullstellen von $K_b'$ untersuchen; der Term unter der Wurzel darf nicht positiv sein.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-kb6-dachbox",
+   "kurz": "Dachbox",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "einleitung": "Bei der Herstellung der Dachbox „Gipfelkoffer“ können unterschiedlich viele Arbeitsschritte automatisch ablaufen. Das beschreibt der Parameter $a$ mit $a>0$: Je mehr Schritte automatisch ablaufen, desto größer ist $a$. Die Kosten werden durch\n\n$$K_a(x)=0{,}04x^3-ax^2+12x+45$$\n\nbeschrieben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie alle Werte von $a$, für die der Kostenverlauf ertragsgesetzlich ist.\n\n[Zur Kontrolle: $0<a\\leq1{,}2$]\n",
+     "loesung": "Der Leitkoeffizient $0{,}04$ und die Fixkosten $K_a(0)=45$ sind positiv. (1 P)\n\n$K_a^{\\prime\\prime}(x)=0{,}24x-2a=0$ ergibt $x_w=\\frac{25}{3}a$. Für $a>0$ ist die Wendestelle positiv. (1 P)\n\n$K_a'(x)=0{,}12x^2-2ax+12=0$, also $x^2-\\frac{50}{3}ax+100=0$. Der Term unter der Wurzel ist $\\left(\\frac{25}{3}a\\right)^2-100$. (1 P)\n\nEr darf nicht positiv sein: $\\frac{25}{3}a\\leq10$, also $a\\leq1{,}2$. Der Kostenverlauf ist ertragsgesetzlich für $0<a\\leq1{,}2$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.\n\n[Zur Kontrolle: Die kurzfristige Preisuntergrenze beträgt $12-6{,}25a^2$.]\n",
+     "loesung": "$k_v(x)=0{,}04x^2-ax+12$ (1 P)\n\n$k_v'(x)=0{,}08x-a=0$ ergibt das Betriebsminimum $x=12{,}5a$. (1 P)\n\n$k_v^{\\prime\\prime}(x)=0{,}08>0$, also liegt dort ein Minimum. (1 P)\n\n$k_v(12{,}5a)=6{,}25a^2-12{,}5a^2+12=12-6{,}25a^2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__02",
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Für eine kurze Aktion bietet ein Händler 8 GE/ME. Bestimmen Sie, für welche Werte von $a$ die Waldkante GmbH darauf eingehen kann, wenn mindestens die variablen Kosten gedeckt sein sollen.\n",
+     "loesung": "$12-6{,}25a^2\\leq8$ (1 P)\n\n$a^2\\geq0{,}64$, wegen $a>0$ also $a\\geq0{,}8$ (1 P)\n\nDer Kostenverlauf ist nur bis $a=1{,}2$ ertragsgesetzlich, also gilt $0{,}8\\leq a\\leq1{,}2$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__06"
+     ],
+     "punkte": 3,
+     "optional": true,
+     "text": "Auf Dauer sollen 15 ME hergestellt werden. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den passenden Wert von $a$ und die zugehörige langfristige Preisuntergrenze.\n",
+     "loesung": "$k_a(x)=0{,}04x^2-ax+12+\\frac{45}{x}$ und $k_a'(x)=0{,}08x-a-\\frac{45}{x^2}$ (1 P)\n\n$k_a'(15)=1{,}2-a-0{,}2=0$ ergibt $a=1$. Wegen $k_a^{\\prime\\prime}(x)=0{,}08+\\frac{90}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_1(15)=9-15+12+3=9$. Die langfristige Preisuntergrenze beträgt 9 GE/ME. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-kb8-strandmuschel",
+   "kurz": "Strandmuschel",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "einleitung": "Für die Strandmuschel „Windstille“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion $K$ dritten Grades. Aus der Buchhaltung ist bekannt: Die Fixkosten betragen 80 GE. Die Gesamtkosten betragen 200 GE bei 10 ME und 560 GE bei 30 ME. Bei 12 ME geht der degressive in den progressiven Kostenanstieg über.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__05"
+     ],
+     "punkte": 6,
+     "text": "Bestimmen Sie die Gleichung der Kostenfunktion.\n\n[Zur Kontrolle: $K(x)=0{,}05x^3-1{,}8x^2+25x+80$]\n",
+     "loesung": "Ansatz: $K(x)=ax^3+bx^2+cx+d$ mit $d=80$ (1 P)\n\n$K(10)=200$ ergibt $1\\,000a+100b+10c=120$. (1 P)\n\n$K(30)=560$ ergibt $27\\,000a+900b+30c=480$. (1 P)\n\n$K^{\\prime\\prime}(12)=0$ ergibt $72a+2b=0$. (1 P)\n\nLösung des Gleichungssystems: $a=0{,}05$, $b=-1{,}8$ und $c=25$ (1 P)\n\n$K(x)=0{,}05x^3-1{,}8x^2+25x+80$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 4,
+     "text": "Die Strandmuschel soll auf Dauer angeboten werden. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.\n",
+     "loesung": "$k(x)=0{,}05x^2-1{,}8x+25+\\frac{80}{x}$ und $k'(x)=0{,}1x-1{,}8-\\frac{80}{x^2}$ (1 P)\n\n$k'(x)=0$ ergibt $x=20$. (1 P)\n\n$k^{\\prime\\prime}(20)=0{,}1+\\frac{160}{20^3}=0{,}12>0$, das Betriebsoptimum liegt also bei 20 ME. (1 P)\n\n$k(20)=20-36+25+4=13$. Die langfristige Preisuntergrenze beträgt 13 GE/ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ertragsgesetzliche-kostenfunktionen__04"
+     ],
+     "punkte": 4,
+     "text": "Die Waldkante GmbH denkt über eine größere Halle nach. Die Fixkosten würden dadurch auf 150 GE steigen, die variablen Kosten blieben gleich. Der Marktpreis beträgt dauerhaft 15 GE/ME. Untersuchen Sie, ob sich die Strandmuschel mit der größeren Halle auf Dauer ohne Verlust verkaufen lässt.\n",
+     "loesung": "$k_{neu}(x)=0{,}05x^2-1{,}8x+25+\\frac{150}{x}$ (1 P)\n\n$k_{neu}'(x)=0{,}1x-1{,}8-\\frac{150}{x^2}=0$ ergibt $x\\approx21{,}30$, ein Minimum wegen $k_{neu}^{\\prime\\prime}(x)=0{,}1+\\frac{300}{x^3}>0$. (1 P)\n\n$k_{neu}(21{,}30)\\approx16{,}39$ (1 P)\n\nDie Stückkosten betragen immer mindestens etwa 16,39 GE/ME und liegen damit über dem Marktpreis. Auf Dauer entsteht Verlust. (1 P)\n"
     }
    ]
   },

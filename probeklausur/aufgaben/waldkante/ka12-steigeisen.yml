@@ -1,0 +1,25 @@
+id: waldkante-ka12-steigeisen
+kurz: Steigeisen
+teil: A
+anspruch: 3
+einleitung: |
+  Die Waldkante GmbH kann für die Steigeisen „Firnbeißer“ einen Teil der Maschinen leihen. Das beschreibt der Parameter $a$: Je mehr geliehen wird, desto größer ist $a$ und desto niedriger sind die Fixkosten. Die Kosten werden durch
+
+  $$K_a(x)=x^3-6ax^2+48x+60-40a$$
+
+  beschrieben.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 5
+    text: |
+      Bestimmen Sie alle Werte von $a$, für die $K_a$ einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      Die Fixkosten $K_a(0)=60-40a$ sind positiv für $a<1{,}5$. (1 P)
+
+      $K_a^{\prime\prime}(x)=6x-12a=0$ ergibt $x_w=2a$. Die Wendestelle ist positiv für $a>0$. (1 P)
+
+      $K_a'(x)=3x^2-12ax+48=0$, also $x^2-4ax+16=0$ mit $x_{1,2}=2a\pm\sqrt{4a^2-16}$ (1 P)
+
+      $K_a$ wächst monoton für $4a^2-16\leq0$, also $-2\leq a\leq2$. (1 P)
+
+      Alle Bedingungen zusammen sind erfüllt für $0<a<1{,}5$. (1 P)

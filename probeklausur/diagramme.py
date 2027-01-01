@@ -98,6 +98,17 @@ funktionsgraph(OUT / "ka4-graphen-zuordnen.png",
                 Kurve(lambda x: 0.75 * x**2 - 6 * x + 14, "$C$")],
                xlim=(0, 12), ylim=(0, 50), yhaupt=10, yneben=2, yachse="Betrag in GE/ME", **{**X, "xhaupt": 1, "xneben": 1})
 
+KX = {**X, "xhaupt": 1, "xneben": 1}
+funktionsgraph(OUT / "ka9-regenhose.png",
+               [Kurve(lambda x: 0.5 * (x - 5) ** 2 + 3, "$A$", bei_x=0.7), Kurve(lambda x: 0.5 * (x - 3) ** 2 - 2, "$B$"),
+                Kurve(lambda x: 0.25 * (x + 2) ** 2 + 1, "$C$")],
+               xlim=(0, 10), ylim=(-5, 20), yhaupt=5, yneben=1, yachse="Grenzkosten in GE/ME", **KX)
+funktionsgraph(OUT / "ka13-waermflasche.png",
+               [Kurve(lambda x: x**2 - 6 * x + 14 + 100 / x, "$k$", von=1.2), Kurve(lambda x: 3 * x**2 - 12 * x + 14, "$K'$")],
+               xlim=(0, 9), ylim=(0, 80), yhaupt=10, yneben=2, yachse="Betrag in GE/ME", **KX)
+funktionsgraph(OUT / "ka16-schneeschaufel.png", [Kurve(lambda x: 3 * (x - 3) ** 2 + 2, "$K'$")],
+               xlim=(0, 7), ylim=(0, 30), yhaupt=5, yneben=1, yachse="Grenzkosten in GE/ME", **KX)
+
 # Produktlebenszyklus
 import numpy as np  # noqa: E402
 T = dict(xachse="Zeit $t$ in Monaten")

@@ -1,0 +1,41 @@
+id: waldkante-kb11-hundeleine
+kurz: Hundeleine
+teil: B
+anspruch: 3
+einleitung: |
+  Die Kosten der Hundeleine „Spürnase“ hängen vom Materialpreis ab. Das beschreibt der Parameter $c$ mit $22\leq c\leq35$: Je teurer das Material, desto größer ist $c$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:
+
+  $$K_c(x)=0{,}04x^3-1{,}6x^2+cx+250$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 4
+    text: |
+      Zeigen Sie, dass das Betriebsoptimum nicht vom Materialpreis abhängt, und berechnen Sie es.
+    loesung: |
+      $k_c(x)=0{,}04x^2-1{,}6x+c+\frac{250}{x}$ (1 P)
+
+      $k_c'(x)=0{,}08x-1{,}6-\frac{250}{x^2}$ enthält $c$ nicht. Das Betriebsoptimum hängt also nicht vom Materialpreis ab. (1 P)
+
+      $k_c'(x)=0$ ergibt $x=25$. (1 P)
+
+      $k_c^{\prime\prime}(25)=0{,}08+\frac{500}{25^3}=0{,}112>0$, das Betriebsoptimum liegt bei 25 ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    text: |
+      Die Hundeleine wird dauerhaft für 21 GE/ME verkauft. Bestimmen Sie, für welche Werte von $c$ dabei alle Kosten gedeckt werden können.
+    loesung: |
+      Die Stückkosten sind bei 25 ME am niedrigsten: $k_c(25)=25-40+c+10=c-5$ (1 P)
+
+      $c-5\leq21$ ergibt $c\leq26$. (1 P)
+
+      Zusammen mit dem gegebenen Bereich gilt $22\leq c\leq26$. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    text: |
+      Für eine längere Leine gilt die ertragsgesetzliche Kostenfunktion $K_b(x)=0{,}04x^3-bx^2+30x+200$ mit $0<b\leq1{,}8$. Geplant sind 20 ME. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den passenden Wert von $b$ und die zugehörige langfristige Preisuntergrenze.
+    loesung: |
+      $k_b(x)=0{,}04x^2-bx+30+\frac{200}{x}$ und $k_b'(x)=0{,}08x-b-\frac{200}{x^2}$ (1 P)
+
+      $k_b'(20)=1{,}6-b-0{,}5=0$ ergibt $b=1{,}1$. Wegen $k_b^{\prime\prime}(x)=0{,}08+\frac{400}{x^3}>0$ ist es ein Minimum. (1 P)
+
+      $k_{1{,}1}(20)=16-22+30+10=34$. Die langfristige Preisuntergrenze beträgt 34 GE/ME. (1 P)

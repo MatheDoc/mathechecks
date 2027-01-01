@@ -53,6 +53,7 @@ Ablauf:
 | Quadratische Funktionen | geschrieben 2027-01-01 (`qa11` bis `qa30`, `qb9` bis `qb14`), Anwendungen in Teil B vom Fachautor gewünscht; Abnahme offen |
 | Binomialverteilung | geschrieben 2027-01-01 (`va8` bis `va19`, `vb7` bis `vb12`); unabhängige Prüfung und Abnahme offen |
 | Bedingte Wahrscheinlichkeiten | geschrieben 2027-01-01 (`wa8` bis `wa14`, `wb8` bis `wb13`); unabhängige Prüfung und Abnahme offen |
+| Ertragsgesetzliche Kostenfunktionen | geschrieben 2027-01-01 (`ka9` bis `ka18`, `kb6` bis `kb11`); unabhängige Prüfung und Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -70,6 +71,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Quadratische Funktionen: neue Zahlen in `qa1`, `qa6`, `qa9`, `qa15`
 - Binomialverteilung: alle neuen Aufgaben (`va8` bis `va19`, `vb7` bis `vb12`), noch gar nicht unabhängig geprüft
 - Bedingte Wahrscheinlichkeiten: alle neuen Aufgaben (`wa8` bis `wa14`, `wb8` bis `wb13`), noch gar nicht unabhängig geprüft
+- Ertragsgesetzliche Kostenfunktionen: alle neuen Aufgaben (`ka9` bis `ka18`, `kb6` bis `kb11`), noch gar nicht unabhängig geprüft
 
 ## Dateien
 

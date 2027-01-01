@@ -1,0 +1,53 @@
+id: waldkante-kb9-eispickel
+kurz: Eispickel
+teil: B
+anspruch: 2
+einleitung: |
+  Für den Eispickel „Gletscherzahn“ werden verschiedene Kostenfunktionen untersucht. Gesucht ist ein ertragsgesetzlicher Verlauf.
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
+    punkte: 4
+    text: |
+      Eine Auszubildende schlägt $K(x)=0{,}01x^3-0{,}6x^2+10x+90$ vor. Untersuchen Sie, ob diese Funktion einen ertragsgesetzlichen Kostenverlauf beschreibt.
+    loesung: |
+      Der Leitkoeffizient $0{,}01$, die Fixkosten $K(0)=90$ und die Wendestelle $x_w=20$ sind positiv. (1 P)
+
+      $K'(x)=0{,}03x^2-1{,}2x+10=0$ (1 P)
+
+      $x_1\approx11{,}84$ und $x_2\approx28{,}16$ (1 P)
+
+      Dazwischen ist z. B. $K'(20)=-2<0$, die Kosten würden dort sinken. Der Kostenverlauf ist nicht ertragsgesetzlich. (1 P)
+
+      Auch richtig: zwei Werte vergleichen, z. B. $K(10)=140$ und $K(20)=130$ (Werte zwei Punkte, Folgerung zwei Punkte).
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 4
+    text: |
+      In einem zweiten Vorschlag ist der Leitkoeffizient noch offen:
+
+      $$K_a(x)=ax^3-0{,}6x^2+10x+90$$
+
+      Bestimmen Sie alle Werte von $a$, für die der Kostenverlauf ertragsgesetzlich ist.
+    loesung: |
+      Die Fixkosten sind positiv, der Leitkoeffizient ist es für $a>0$. (1 P)
+
+      $K_a^{\prime\prime}(x)=6ax-1{,}2=0$ ergibt $x_w=\frac{0{,}2}{a}$. Für $a>0$ ist die Wendestelle positiv. (1 P)
+
+      $K_a'(x)=3ax^2-1{,}2x+10=0$, also $x^2-\frac{0{,}4}{a}x+\frac{10}{3a}=0$. Der Term unter der Wurzel ist $\frac{0{,}04}{a^2}-\frac{10}{3a}$. (1 P)
+
+      Er darf nicht positiv sein: $0{,}04\leq\frac{10}{3}a$, also $a\geq0{,}012$. Für diese Werte ist der Kostenverlauf ertragsgesetzlich. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
+    punkte: 4
+    text: |
+      Bei einem dritten Vorschlag kommt der Parameter $t$ zweimal vor:
+
+      $$K_t(x)=0{,}02x^3-0{,}06tx^2+0{,}6tx+150$$
+
+      Bestimmen Sie alle Werte von $t$, für die der Kostenverlauf ertragsgesetzlich ist.
+    loesung: |
+      Der Leitkoeffizient $0{,}02$ und die Fixkosten $150$ sind positiv. (1 P)
+
+      $K_t^{\prime\prime}(x)=0{,}12x-0{,}12t=0$ ergibt $x_w=t$. Die Wendestelle ist positiv für $t>0$. (1 P)
+
+      $K_t'(x)=0{,}06x^2-0{,}12tx+0{,}6t=0$, also $x^2-2tx+10t=0$. Der Term unter der Wurzel ist $t^2-10t$. (1 P)
+
+      $t^2-10t=t(t-10)\leq0$ gilt für $0\leq t\leq10$. Zusammen ist der Kostenverlauf ertragsgesetzlich für $0<t\leq10$. (1 P)

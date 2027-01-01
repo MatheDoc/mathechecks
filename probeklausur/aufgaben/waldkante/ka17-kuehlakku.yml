@@ -1,0 +1,29 @@
+id: waldkante-ka17-kuehlakku
+kurz: Kühlakku
+teil: A
+anspruch: 2
+einleitung: |
+  Die Waldkante GmbH sucht eine neue Halle für die Herstellung des Kühlakkus „Eiszapfen“. Die Miete bestimmt die Höhe der Fixkosten $f$ mit $f>0$. Die Kostenfunktion ist ertragsgesetzlich:
+
+  $$K_f(x)=2x^3-8x^2+15x+f$$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    text: |
+      Die Stückkosten sollen bei 3 ME am niedrigsten sein. Bestimmen Sie den passenden Wert von $f$ und die zugehörige langfristige Preisuntergrenze.
+    loesung: |
+      $k_f(x)=2x^2-8x+15+\frac{f}{x}$ und $k_f'(x)=4x-8-\frac{f}{x^2}$ (1 P)
+
+      $k_f'(3)=12-8-\frac{f}{9}=0$ ergibt $f=36$. Wegen $k_f^{\prime\prime}(x)=4+\frac{2f}{x^3}>0$ ist es ein Minimum. (1 P)
+
+      $k_{36}(3)=18-24+15+12=21$. Die langfristige Preisuntergrenze beträgt 21 GE/ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
+    punkte: 3
+    text: |
+      Untersuchen Sie, wie sich das Betriebsminimum und die langfristige Preisuntergrenze ändern, wenn eine teurere Halle gemietet wird.
+    loesung: |
+      Die variablen Stückkosten $k_v(x)=2x^2-8x+15$ enthalten $f$ nicht. (1 P)
+
+      Das Betriebsminimum ändert sich deshalb nicht. (1 P)
+
+      Mit $f$ wird $\frac{f}{x}$ bei jeder Menge größer. Damit steigen alle Stückkosten und auch ihr kleinster Wert, die langfristige Preisuntergrenze. (1 P)

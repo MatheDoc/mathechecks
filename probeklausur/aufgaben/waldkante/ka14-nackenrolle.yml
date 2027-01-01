@@ -1,0 +1,43 @@
+id: waldkante-ka14-nackenrolle
+kurz: Nackenrolle
+teil: A
+anspruch: 2
+einleitung: |
+  Die Tabelle zeigt für die Nackenrolle „Murmeltier“ die Stückkosten $k$ und die variablen Stückkosten $k_v$. Der Kostenverlauf ist ertragsgesetzlich, und $k_v$ ist eine quadratische Funktion.
+
+  $$
+  \begin{array}{l|c|c|c|c}
+  x \text{ in ME} & 2 & 4 & 8 & 16\\ \hline
+  k(x) \text{ in GE/ME} & 82 & 44 & 28 & 68\\ \hline
+  k_v(x) \text{ in GE/ME} & 18 & 12 & 12 & 60
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Fixkosten.
+    loesung: |
+      Der Unterschied $k(x)-k_v(x)$ sind die Fixkosten je ME, z. B. $44-12=32$ bei 4 ME. (1 P)
+
+      Die Fixkosten betragen $32\cdot4=128$ GE. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 2
+    text: |
+      Begründen Sie, dass das Betriebsminimum bei 6 ME liegt.
+    loesung: |
+      Der Graph von $k_v$ ist eine Parabel mit gleichen Werten bei 4 ME und 8 ME. (1 P)
+
+      Der Tiefpunkt liegt wegen der Symmetrie genau in der Mitte, also bei 6 ME. (1 P)
+  - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
+    punkte: 3
+    text: |
+      Das Betriebsoptimum liegt bei 8 ME. Der Marktpreis beträgt zurzeit nur 20 GE/ME. Untersuchen Sie, ob es kurzfristig günstiger ist, 8 ME herzustellen und zu verkaufen oder die Produktion einzustellen.
+    loesung: |
+      Bei 8 ME fehlen $28-20=8$ GE je ME, der Verlust beträgt also $8\cdot8=64$ GE. (1 P)
+
+      Ohne Produktion bleiben die Fixkosten als Verlust, das sind $(28-12)\cdot8=128$ GE. (1 P)
+
+      Kurzfristig ist es günstiger, 8 ME herzustellen. (1 P)
+
+      Auch richtig: Der Preis liegt mit 20 GE/ME über den variablen Stückkosten von 12 GE/ME. Jede ME trägt 8 GE zu den Fixkosten bei, also ist die Produktion günstiger (Vergleich, Deutung und Entscheidung je ein Punkt).
