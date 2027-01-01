@@ -47,7 +47,7 @@ def _bildungsvorschrift_task(rng: random.Random, seen: set) -> Task | None:
     A = [[func(i + 1, j + 1) for j in range(cols)] for i in range(rows)]
     einleitung = (
         f"Die Matrix $ A = (a_{{ij}}) $ ist eine $ {rows} \\times {cols} $-Matrix mit "
-        f"$$ {vorschrift_latex} $$"
+        f"$$ {vorschrift_latex}. $$"
     )
     fragen = ["Bestimme die Matrix $ A $."]
     antworten = [matrix_antwort("A", A)]

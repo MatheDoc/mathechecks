@@ -1,16 +1,16 @@
 {
     "fragen": [
         {
-            "frage": "Wann ist das Produkt \\(AB\\) definiert?",
+            "frage": "Wann ist das Produkt \\(A\\cdot B\\) definiert?",
             "antworten": ["Spaltenzahl von \\(A\\) = Zeilenzahl von \\(B\\)", "Zeilenzahl von \\(A\\) = Spaltenzahl von \\(B\\)", "\\(A\\) und \\(B\\) haben dieselbe Dimension", "\\(A\\) und \\(B\\) sind quadratisch"],
             "fehler": ["Äußere statt innere Dimensionen verglichen", "Unnötig gleiche Dimensionen verlangt", "Unnötig quadratische Matrizen verlangt"]
         },
         {
-            "frage": "\\(A\\) hat die Dimension \\(2\\times3\\), \\(B\\) die Dimension \\(3\\times4\\). Welche Dimension hat \\(AB\\)?",
+            "frage": "\\(A\\) hat die Dimension \\(2\\times3\\), \\(B\\) die Dimension \\(3\\times4\\). Welche Dimension hat \\(A\\cdot B\\)?",
             "antworten": ["\\(2\\times4\\)", "\\(3\\times3\\)", "\\(4\\times2\\)", "\\(2\\times3\\)"],
             "fehler": ["Innere Dimensionen als Ergebnis verwendet", "Äußere Dimensionen vertauscht", "Dimension des ersten Faktors übernommen"],
             "vorlage": {
-                "frage": "\\(A\\) hat die Dimension \\([[m]]\\times[[k]]\\), \\(B\\) die Dimension \\([[k]]\\times[[n]]\\). Welche Dimension hat \\(AB\\)?",
+                "frage": "\\(A\\) hat die Dimension \\([[m]]\\times[[k]]\\), \\(B\\) die Dimension \\([[k]]\\times[[n]]\\). Welche Dimension hat \\(A\\cdot B\\)?",
                 "antworten": ["\\([[m]]\\times[[n]]\\)","\\([[k]]\\times[[k]]\\)","\\([[n]]\\times[[m]]\\)","\\([[m]]\\times[[k]]\\)"]
             },
             "varianten": [
@@ -23,16 +23,16 @@
             ]
         },
         {
-            "frage": "\\(A\\) ist eine \\(2\\times3\\)-Matrix und \\(B\\) eine \\(2\\times2\\)-Matrix. Welche Aussage zu \\(AB\\) stimmt?",
-            "antworten": ["\\(AB\\) ist nicht definiert.", "\\(AB\\) hat die Dimension \\(2\\times2\\).", "\\(AB\\) hat die Dimension \\(3\\times2\\).", "\\(AB\\) hat die Dimension \\(2\\times3\\)."],
+            "frage": "\\(A\\) ist eine \\(2\\times3\\)-Matrix und \\(B\\) eine \\(2\\times2\\)-Matrix. Welche Aussage zu \\(A\\cdot B\\) stimmt?",
+            "antworten": ["\\(A\\cdot B\\) ist nicht definiert.", "\\(A\\cdot B\\) hat die Dimension \\(2\\times2\\).", "\\(A\\cdot B\\) hat die Dimension \\(3\\times2\\).", "\\(A\\cdot B\\) hat die Dimension \\(2\\times3\\)."],
             "fehler": ["Nicht übereinstimmende innere Dimensionen übersehen", "Äußere Dimensionen trotz undefiniertem Produkt verwendet", "Dimension von \\(A\\) trotz undefiniertem Produkt übernommen"]
         },
         {
-            "frage": "Für \\(A=\\begin{pmatrix}1&2\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}3\\\\4\\end{pmatrix}\\): Wie groß ist \\(AB\\)?",
+            "frage": "Für \\(A=\\begin{pmatrix}1&2\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}3\\\\4\\end{pmatrix}\\): Wie groß ist \\(A\\cdot B\\)?",
             "antworten": ["\\(11\\)", "\\(10\\)", "\\(8\\)", "\\(\\begin{pmatrix}3&8\\end{pmatrix}\\)"],
             "fehler": ["Einträge nur addiert", "Nur zweites Produkt berücksichtigt", "Elementweise Produkte nicht zum Skalarprodukt addiert"],
             "vorlage": {
-                "frage": "Für \\(A=\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}[[c]]\\\\[[d]]\\end{pmatrix}\\): Wie groß ist \\(AB\\)?",
+                "frage": "Für \\(A=\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}[[c]]\\\\[[d]]\\end{pmatrix}\\): Wie groß ist \\(A\\cdot B\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\(\\begin{pmatrix}[[p]]&[[q]]\\end{pmatrix}\\)"]
             },
             "rechnung": {"r": "a*c+b*d", "f1": "a+b+c+d", "f2": "b*d", "p": "a*c", "q": "b*d"},
@@ -46,11 +46,11 @@
             ]
         },
         {
-            "frage": "Für \\(A=\\begin{pmatrix}2&-1\\\\0&3\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}4&1\\\\2&5\\end{pmatrix}\\): Welchen Wert hat \\((AB)_{11}\\)?",
+            "frage": "Für \\(A=\\begin{pmatrix}2&-1\\\\0&3\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}4&1\\\\2&5\\end{pmatrix}\\): Welchen Wert hat \\((A\\cdot B)_{11}\\)?",
             "antworten": ["\\(6\\)", "\\(8\\)", "\\(10\\)", "\\(7\\)"],
             "fehler": ["Nur das erste Teilprodukt verwendet", "Vorzeichen von \\(-1\\) übersehen", "Erste Zeile von \\(B\\) statt erste Spalte verwendet"],
             "vorlage": {
-                "frage": "Für \\(A=\\begin{pmatrix}[[a]]&[[b]]\\\\0&3\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}[[c]]&[[d]]\\\\[[e]]&5\\end{pmatrix}\\): Welchen Wert hat \\((AB)_{11}\\)?",
+                "frage": "Für \\(A=\\begin{pmatrix}[[a]]&[[b]]\\\\0&3\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}[[c]]&[[d]]\\\\[[e]]&5\\end{pmatrix}\\): Welchen Wert hat \\((A\\cdot B)_{11}\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Nur das erste Teilprodukt verwendet","Vorzeichen von \\([[b]]\\) übersehen","Erste Zeile von \\(B\\) statt erste Spalte verwendet"]
             },
@@ -65,18 +65,18 @@
             ]
         },
         {
-            "frage": "Der Eintrag \\((AB)_{23}\\) entsteht aus welcher Kombination?",
+            "frage": "Der Eintrag \\((A\\cdot B)_{23}\\) entsteht aus welcher Kombination?",
             "antworten": ["2. Zeile von \\(A\\) und 3. Spalte von \\(B\\)", "2. Spalte von \\(A\\) und 3. Zeile von \\(B\\)", "3. Zeile von \\(A\\) und 2. Spalte von \\(B\\)", "2. Zeile von \\(B\\) und 3. Spalte von \\(A\\)"],
-            "fehler": ["Zeile und Spalte vertauscht", "Indizes \\(i\\) und \\(j\\) vertauscht", "Reihenfolge der Faktoren vertauscht"]
+            "fehler": ["Zeile und Spalte vertauscht", "Zeilen- und Spaltennummer vertauscht", "Reihenfolge der Faktoren vertauscht"]
         },
         {
             "frage": "Welche Aussage gilt im Allgemeinen für Matrizenprodukte?",
-            "antworten": ["\\(AB\\neq BA\\)", "\\(AB=BA\\)", "\\(AB=A+B\\)", "\\(AB\\) ist immer definiert"],
+            "antworten": ["\\(A\\cdot B\\neq B\\cdot A\\)", "\\(A\\cdot B=B\\cdot A\\)", "\\(A\\cdot B=A+B\\)", "\\(A\\cdot B\\) ist immer definiert"],
             "fehler": ["Matrizenmultiplikation fälschlich als kommutativ angesehen", "Multiplikation mit Addition verwechselt", "Dimensionsbedingung übersehen"]
         },
         {
             "frage": "Was gilt für eine passende Einheitsmatrix \\(E\\)?",
-            "antworten": ["\\(AE=A\\)", "\\(AE=E\\)", "\\(AE=O\\)", "\\(AE=2A\\)"],
+            "antworten": ["\\(A\\cdot E=A\\)", "\\(A\\cdot E=E\\)", "\\(A\\cdot E=O\\)", "\\(A\\cdot E=2A\\)"],
             "fehler": ["Einheitsmatrix fälschlich als absorbierend angesehen", "Einheitsmatrix mit Nullmatrix verwechselt", "Einheitsmatrix wie die Zahl \\(2\\) behandelt"]
         },
         {

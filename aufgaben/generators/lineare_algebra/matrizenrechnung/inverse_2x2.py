@@ -102,7 +102,7 @@ def _parameter(rng: random.Random, seen: set) -> Task | None:
         f"$$ A = {matrix_to_latex(A)}, \\quad B = {B_latex}. $$"
     )
     fragen = [r"Bestimme $ t $ so, dass $ B $ die Inverse von $ A $ ist."]
-    antworten = [numerical_exact(t)]
+    antworten = [f"$ t = $ {numerical_exact(t)}"]
     return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
 
 

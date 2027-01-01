@@ -21,7 +21,11 @@ def loesung(antwort):
             return next((o[1:] for o in inhalt.split("~") if o.startswith("=")), inhalt)
         return inhalt.lstrip("=").split(":")[0]
 
-    return re.sub(r"\{\d+:([A-Z_]+):((?:[^{}]|\{[^{}]*\})*)\}", ersatz, str(antwort))
+    # Matrizen: Zeilen mit „;“, Einträge mit Leerzeichen trennen
+    text = re.sub(r"\}(?=\{\d+:)", "} ", str(antwort))
+    text = re.sub(r'</span>\s*<span class="matrix-zeile">', " ; ", text)
+    text = re.sub(r'<span class="matrix-eingabe"><span class="matrix-zeile">(.*?)</span></span>', r"(\1)", text)
+    return re.sub(r"\{\d+:([A-Z_]+):((?:[^{}]|\{[^{}]*\})*)\}", ersatz, text)
 
 
 dateien = sorted(quelle.glob("*.json"))

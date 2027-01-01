@@ -8,7 +8,7 @@ import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficienc
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261227-umbau";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-blatt";
 import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20270102-kurven";
-import { alsFormelreihe, haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20270102-kurven";
+import { alsFormelreihe, haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20270102-eingabetaste";
 import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20270102-kurven";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";

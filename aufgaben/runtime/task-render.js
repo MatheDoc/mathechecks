@@ -48,6 +48,15 @@ function saveTaskUiState(stateKey, state) {
     }
 }
 
+// Nächstes leeres Zahlenfeld nach dem aktuellen, am Ende wieder von vorn
+function naechstesLeeresFeld(root, aktuell) {
+    const felder = Array.from(root.querySelectorAll(".answer-input, .answer-numopt-input"));
+    const ab = felder.indexOf(aktuell) + 1;
+    return [...felder.slice(ab), ...felder.slice(0, ab)].find((feld) =>
+        feld !== aktuell && !feld.value.trim() && !feld.disabled && !feld.readOnly && feld.offsetParent) || null;
+}
+
+// Eingabetaste: erst durch die leeren Felder, prüfen erst, wenn alle ausgefüllt sind
 function attachTaskCheckShortcuts(root, onCheck) {
     if (!root || typeof onCheck !== "function") return;
 
@@ -74,6 +83,11 @@ function attachTaskCheckShortcuts(root, onCheck) {
 
         event.preventDefault();
         event.stopPropagation();
+        const leer = naechstesLeeresFeld(root, target);
+        if (leer) {
+            leer.focus();
+            return;
+        }
         onCheck();
     });
 }

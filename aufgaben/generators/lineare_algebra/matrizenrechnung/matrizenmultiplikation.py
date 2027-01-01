@@ -51,7 +51,7 @@ _KINDS = ["mat-mat", "mat-vec", "row-mat", "row-col", "square"]
 
 def _product_question(label: str, product: list[list[int]]) -> tuple[str, str]:
     if len(product) == 1 and len(product[0]) == 1:
-        return f"Berechne $ {label} $.", numerical_int(product[0][0])
+        return f"Berechne $ {label} $.", f"$ {label} = $ {numerical_int(product[0][0])}"
     return f"Berechne $ {label} $.", matrix_antwort(label, product)
 
 
