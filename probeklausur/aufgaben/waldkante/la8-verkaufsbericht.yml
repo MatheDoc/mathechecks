@@ -1,0 +1,37 @@
+id: waldkante-la8-verkaufsbericht
+kurz: Verkaufsbericht
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH verkauft einen Eiskratzer. Das Diagramm zeigt den monatlichen Absatz $a(t)$ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
+
+  ![Monatlicher Absatz des Eiskratzers](la8-verkaufsbericht.png){width=74 %}
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__01]
+    punkte: 4
+    text: |
+      Zwei der vier Sätze aus einem Bericht passen nicht zum Diagramm. Finden Sie diese und berichtigen Sie sie.
+
+      1. Bei der Markteinführung betrug der Absatz 8 ME/Monat.
+      2. Danach stieg der Absatz vier Monate lang immer schneller.
+      3. Der höchste Absatz betrug 14 ME/Monat.
+      4. Auf Dauer wird der Eiskratzer gar nicht mehr verkauft.
+    loesung: |
+      Satz 2 ist falsch. (1 P)
+
+      Der Absatz stieg immer langsamer (Rechtskrümmung). (1 P)
+
+      Satz 4 ist falsch. (1 P)
+
+      Der Absatz nähert sich auf Dauer etwa 3 ME/Monat. (1 P)
+
+      Werte zwischen 2,5 und 3,5 sind in Ordnung.
+  - checks: [analysis__produktlebenszyklus__01]
+    punkte: 1
+    text: |
+      Bestimmen Sie näherungsweise, wann der Absatz am stärksten zurückgeht.
+    loesung: |
+      Am Wendepunkt nach dem Hochpunkt, nach etwa 9 Monaten (1 P)
+
+      Abweichungen bis zu einem Monat sind in Ordnung.

@@ -1,0 +1,78 @@
+id: waldkante-lb7-trinkrucksack
+kurz: Trinkrucksack
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+aehnlich: [waldkante-lb6-faltkajak]
+einleitung: |
+  Die Waldkante GmbH bringt einen Trinkrucksack auf den Markt. Der monatliche Absatz wird bis zum Marktaustritt beschrieben durch
+
+  $$a(t)=(10+9t-t^2)\cdot e^{-0{,}2t}.$$
+
+  Dabei ist $t\ge0$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Geldbeträge werden in Geldeinheiten (GE) angegeben.
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 2
+    text: |
+      Der Trinkrucksack wird vom Markt genommen, sobald der Absatz auf null gesunken ist. Berechnen Sie diesen Zeitpunkt.
+
+      [Zur Kontrolle: nach 10 Monaten]
+    loesung: |
+      Wegen $e^{-0{,}2t}\neq0$ ergibt $a(t)=0$ nur $10+9t-t^2=0$. (1 P)
+
+      Die Lösungen sind $t=-1$ und $t=10$. Nur $t=10$ liegt nach der Markteinführung: Der Trinkrucksack wird nach 10 Monaten vom Markt genommen. (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 4
+    text: |
+      Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.
+
+      [Zur Kontrolle: $a'(t)=(0{,}2t^2-3{,}8t+7)\cdot e^{-0{,}2t}$]
+    loesung: |
+      $a'(t)=(9-2t)\cdot e^{-0{,}2t}+(10+9t-t^2)\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)
+
+      $=(0{,}2t^2-3{,}8t+7)\cdot e^{-0{,}2t}$ (1 P)
+
+      $0{,}2t^2-3{,}8t+7=0$ ergibt $t_1\approx2{,}07$ und $t_2\approx16{,}93$. $t_2$ liegt nach dem Marktaustritt. Bei $t_1$ wechselt $a'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)
+
+      $a(2{,}07)\approx16{,}09$: Der Absatz ist nach etwa 2,07 Monaten mit etwa 16,09 ME/Monat am höchsten. (1 P)
+
+      Auch richtig: den Hochpunkt des Graphen von $a$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 4
+    text: |
+      Wenn der Absatz am stärksten zurückgeht, soll eine Rabattaktion starten. Bestimmen Sie diesen Zeitpunkt und die Änderungsrate des Absatzes zu diesem Zeitpunkt.
+    loesung: |
+      $a^{\prime\prime}(t)=(0{,}4t-3{,}8)\cdot e^{-0{,}2t}+(0{,}2t^2-3{,}8t+7)\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)
+
+      $=(-0{,}04t^2+1{,}16t-5{,}2)\cdot e^{-0{,}2t}$ (1 P)
+
+      $a^{\prime\prime}(t)=0$ ergibt $t\approx5{,}54$ (die zweite Lösung $t\approx23{,}46$ liegt nach dem Marktaustritt). Dort wechselt $a^{\prime\prime}$ das Vorzeichen von $-$ nach $+$, die Aktion startet nach etwa 5,54 Monaten. (1 P)
+
+      $a'(5{,}54)\approx-2{,}61$: Der Absatz sinkt dann um etwa 2,61 ME/Monat pro Monat. (1 P)
+
+      Auch richtig: den Tiefpunkt des Graphen von $a'$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Änderungsrate je ein Punkt)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    text: |
+      Für die Produktionsplanung wird der gesamte Verkaufszeitraum betrachtet. Berechnen Sie den Gesamtabsatz bis zum Marktaustritt und den durchschnittlichen monatlichen Absatz.
+    loesung: |
+      Gesamtabsatz: $\int_0^{10}a(t)\,dt$ (1 P)
+
+      $\approx96{,}05$ ME (1 P)
+
+      Durchschnittlicher Absatz: $\frac{96{,}05}{10}\approx9{,}61$ ME/Monat (1 P)
+  - checks: [analysis__produktlebenszyklus__03, analysis__produktlebenszyklus__05]
+    punkte: 4
+    text: |
+      Solange der Trinkrucksack verkauft wird, kostet die Ausstellungsfläche 30 GE pro Monat. Jede verkaufte ME bringt vor Abzug dieser Kosten 5 GE ein. Der Verkauf könnte auch vor dem Marktaustritt enden. Bestimmen Sie den günstigsten Zeitpunkt dafür und berechnen Sie, wie viele GE dadurch gegenüber dem Verkauf bis zum Marktaustritt gewonnen werden.
+    loesung: |
+      Der Verkauf lohnt sich, solange $5\cdot a(t)>30$ gilt, also $a(t)>6$. (1 P)
+
+      Der Rechner liefert für $0\le t\le10$ für $a(t)=6$ nur $t\approx6{,}97$. Günstig ist es, nach etwa 6,97 Monaten aufzuhören. (1 P)
+
+      Danach kämen noch $5\cdot\int_{6{,}97}^{10}a(t)\,dt\approx41{,}85$ GE herein, die Fläche würde aber $30\cdot(10-6{,}97)\approx91{,}01$ GE kosten (mit ungerundetem $t$). (1 P)
+
+      $91{,}01-41{,}85=49{,}16$: Es werden etwa 49,16 GE gewonnen. (1 P)
+
+      Auch richtig: das Maximum von $5\cdot\int_0^za(t)\,dt-30z$ mit dem Rechner bestimmen und mit dem Wert für $z=10$ vergleichen

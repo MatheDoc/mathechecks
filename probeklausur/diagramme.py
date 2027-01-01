@@ -122,6 +122,36 @@ funktionsgraph(OUT / "la4-gesamtabsatz-schaetzen.png",
                [Kurve(lambda t: (12 * t**2 - t**3) / 16, "$a$", bis=12)],
                xlim=(0, 13), ylim=(0, 18), xhaupt=1, xneben=1, yhaupt=2, yneben=0.5, yachse="Absatz in ME/Monat",
                flaechen=[Flaeche(oben=lambda t: (12 * t**2 - t**3) / 16, von=4, bis=8)], **T)
+# Varianten zum Produktlebenszyklus
+from scipy.interpolate import CubicHermiteSpline  # noqa: E402
+LT = dict(xneben=1, yneben=1, yachse="Absatz in ME/Monat", **T)
+# A: Hochpunkt (4|12), Marktaustritt 15; B: Start 3, Hochpunkt (10|9), langfristig 5
+funktionsgraph(OUT / "la7-zwei-nachtlichter.png",
+               [Kurve(lambda t: 0.5153446660 * (15 * t - t**2) * np.exp(-7 / 44 * t), "$A$", bis=15, bei_x=7),
+                Kurve(lambda t: (0.35325491 * t**2 - 2) * np.exp(-0.21200282 * t) + 5, "$B$", bei_x=13)],
+               xlim=(0, 32), ylim=(0, 14), xhaupt=2, yhaupt=2, **LT)
+# Start 8, Hochpunkt (4|14), langfristig 3
+funktionsgraph(OUT / "la8-verkaufsbericht.png",
+               [Kurve(lambda t: (4.83768856 * t + 5) * np.exp(-0.19866689 * t) + 3, "$a$", bei_x=7)],
+               xlim=(0, 32), ylim=(0, 16), xhaupt=2, yhaupt=2, **LT)
+welle = CubicHermiteSpline([0, 3, 5, 7, 9, 11, 13], [3, 0, -2, 0, 3, 0, -1], [-0.3, -1.4, 0, 1.7, 0, -1.6, 0])
+funktionsgraph(OUT / "la9-zweite-verkaufswelle.png", [Kurve(welle, "$a'$", bis=13, bei_x=8)],
+               xlim=(0, 14), ylim=(-3, 4), xhaupt=1, xneben=1, yhaupt=1, yneben=0.5, yachse="$a'(t)$ in ME/Monat pro Monat", **T)
+funktionsgraph(OUT / "la10-welche-ableitung-passt.png",
+               [Kurve(lambda t: 5 * (t + 1) * np.exp(-0.2 * t), "$h$", bei_x=2),
+                Kurve(lambda t: 10 * np.exp(2) / 49 * t**2 * np.exp(-t / 3.5), "$s$", bei_x=10)],
+               xlim=(0, 20), ylim=(0, 14), xhaupt=2, yhaupt=2, **LT)
+funktionsgraph(OUT / "la10-drei-ableitungen.png",
+               [Kurve(lambda t: 10 * np.exp(2) / 49 * (2 * t - t**2 / 3.5) * np.exp(-t / 3.5), "I", bei_x=4.5),
+                Kurve(lambda t: 1.5 * t * (4 - t) * np.exp(-0.4 * t), "II", bei_x=1.5),
+                Kurve(lambda t: (4 - t) * np.exp(-0.2 * t), "III", bei_x=0.12)],
+               xlim=(0, 20), ylim=(-2, 5), xhaupt=2, xneben=1, yhaupt=1, yneben=0.5, yachse="Ableitung in ME/Monat pro Monat", **T)
+funktionsgraph(OUT / "la13-huettenschuhe.png",
+               [Kurve(lambda t: 12 - t, "Filz", bis=10, bei_x=1.5), Kurve(lambda t: 2 + t, "Fleece", bis=10, bei_x=8.5)],
+               xlim=(0, 11), ylim=(0, 14), xhaupt=1, yhaupt=2, **LT)
+funktionsgraph(OUT / "la14-halbe-menge.png",
+               [Kurve(lambda t: np.interp(t, [0, 2, 6, 12], [0, 12, 12, 0]), "$a$", bis=12, bei_x=9)],
+               xlim=(0, 13), ylim=(0, 14), xhaupt=1, yhaupt=2, **LT)
 
 # Mehrstufige Produktionsprozesse
 from diagramme import kanten_aus_matrix, verflechtungsdiagramm  # noqa: E402

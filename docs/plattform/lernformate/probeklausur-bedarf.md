@@ -21,13 +21,13 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Lineare Gleichungssysteme | 5 | 5 | 2 |
 | Matrizenrechnung | 6 | 6 | 1 |
 | Mehrstufige Produktionsprozesse | 6 | 7 | 1 |
-| Produktlebenszyklus | 5 | 8 | 0 |
+| Produktlebenszyklus | 5 | 0 | 0 |
 | Lineare Funktionen | 10 | 0 | 0 |
 | Quadratische Funktionen | 12 | 0 | 0 |
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 35 | 26 |
+| **gesamt** | 136 | 27 | 26 |
 
 ## Binomialverteilung
 
@@ -200,11 +200,11 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Graph interpretieren | A | 1 | 0 | 2 |  |
-| 2 | Ableitungsgraph interpretieren | A | 1 | 0 | 2 |  |
-| 3 | Kennzahlen (ohne Integral) | A und B | 2 | 5 | 1 | – |
-| 4 | Gesamtabsatz graphisch | A | 1 | 0 | 2 |  |
-| 5 | Kennzahlen (mit Integral) | A und B | 2 | 4 | 1 | – |
+| 1 | Graph interpretieren | A | 3 | 0 | – |  |
+| 2 | Ableitungsgraph interpretieren | A | 3 | 0 | – |  |
+| 3 | Kennzahlen (ohne Integral) | A und B | 4 | 8 | – | – |
+| 4 | Gesamtabsatz graphisch | A | 3 | 0 | – |  |
+| 5 | Kennzahlen (mit Integral) | A und B | 4 | 7 | – | – |
 
 ## Lineare Funktionen
 

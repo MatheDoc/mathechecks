@@ -1,0 +1,29 @@
+id: waldkante-la9-zweite-verkaufswelle
+kurz: Zweite Verkaufswelle
+teil: A
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-la2-ableitung-deuten]
+einleitung: |
+  Die Waldkante GmbH verkauft ein Reisehandtuch. Die Funktion $a$ beschreibt den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat), $t$ ist die Zeit in Monaten seit der Markteinführung. Das Diagramm zeigt den Graphen der Ableitung $a'$ für $0\le t\le13$.
+
+  ![Ableitung der Absatzfunktion des Reisehandtuchs](la9-zweite-verkaufswelle.png){width=74 %}
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__02]
+    punkte: 3
+    text: |
+      Geben Sie an, in welchen Zeiträumen der Absatz steigt. Bestimmen Sie außerdem mit Begründung die beiden Zeitpunkte, zu denen der Graph von $a$ einen Hochpunkt hat.
+    loesung: |
+      Der Absatz steigt für $0<t<3$ und für $7<t<11$, denn dort ist $a'(t)>0$. (1 P)
+
+      Der Graph von $a$ hat Hochpunkte nach 3 und nach 11 Monaten. (1 P)
+
+      Dort wechselt $a'$ das Vorzeichen von $+$ nach $-$. (1 P)
+  - checks: [analysis__produktlebenszyklus__02]
+    punkte: 2
+    text: |
+      Als der Absatz am stärksten zurückging, begann eine Werbeaktion. Bestimmen Sie, wann das war und wie viele Monate es danach noch dauerte, bis der Absatz wieder stieg.
+    loesung: |
+      Der kleinste Wert von $a'$ liegt bei $t=5$. Die Werbeaktion begann nach 5 Monaten. (1 P)
+
+      Ab $t=7$ ist $a'(t)>0$. Es dauerte also noch 2 Monate. (1 P)

@@ -1,0 +1,65 @@
+id: waldkante-lb8-wurfzelt
+kurz: Wurfzelt
+teil: B
+anspruch: 2
+fest: true
+firma: kurz
+aehnlich: [waldkante-lb3-nachfolger]
+einleitung: |
+  Die Waldkante GmbH bringt ein Wurfzelt auf den Markt und überlegt, dafür zu werben. Für den monatlichen Absatz gibt es zwei Prognosen:
+
+  $$f(t)=(5t+3)\cdot e^{-0{,}2t}\ \text{(ohne Werbung)}\qquad g(t)=(8t+3)\cdot e^{-0{,}2t}\ \text{(mit Werbung)}$$
+
+  Dabei ist $t\ge0$ die Zeit in Monaten seit der Markteinführung. Der Absatz wird in Mengeneinheiten pro Monat (ME/Monat) angegeben, Geldbeträge in Geldeinheiten (GE).
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 4
+    text: |
+      Das Lager muss für den höchsten monatlichen Absatz ausreichen. Berechnen Sie für die Prognose mit Werbung, wann der Absatz am höchsten ist und wie hoch er dann ist.
+    loesung: |
+      $g'(t)=8e^{-0{,}2t}+(8t+3)\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)
+
+      $=(7{,}4-1{,}6t)\cdot e^{-0{,}2t}$ (1 P)
+
+      $7{,}4-1{,}6t=0$ ergibt $t=4{,}625$. Dort wechselt $g'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)
+
+      $g(4{,}625)\approx15{,}86$: Der Absatz ist nach etwa 4,63 Monaten mit etwa 15,86 ME/Monat am höchsten. (1 P)
+
+      Auch richtig: den Hochpunkt des Graphen von $g$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    text: |
+      Berechnen Sie mithilfe der beiden Prognosen, wie viele ME durch die Werbung im ersten Jahr zusätzlich verkauft werden.
+
+      [Zur Kontrolle: etwa 51,87 ME]
+    loesung: |
+      Ohne Werbung: $\int_0^{12}f(t)\,dt\approx100{,}08$ ME (1 P)
+
+      Mit Werbung: $\int_0^{12}g(t)\,dt\approx151{,}95$ ME (1 P)
+
+      Zusätzlich verkauft werden etwa $151{,}95-100{,}08=51{,}87$ ME. (1 P)
+
+      Auch richtig: $\int_0^{12}(g(t)-f(t))\,dt=\int_0^{12}3t\cdot e^{-0{,}2t}\,dt\approx51{,}87$
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    text: |
+      Die Werbung kostet einmalig 135 GE. Jede zusätzlich verkaufte ME bringt vor Abzug der Werbekosten 3 GE ein. Untersuchen Sie, ob die Werbekosten im ersten Jahr wieder hereinkommen, und bestimmen Sie gegebenenfalls, nach wie vielen Monaten das der Fall ist.
+    loesung: |
+      $3\cdot51{,}87\approx155{,}6>135$: Die Werbekosten kommen im ersten Jahr wieder herein. (1 P)
+
+      Gesucht ist $z$ mit $3\cdot\int_0^z(g(t)-f(t))\,dt=135$. (1 P)
+
+      Der Rechner liefert im Bereich $0\le z\le12$ nur $z\approx10{,}11$: Das ist nach etwa 10,11 Monaten der Fall. (1 P)
+
+      Auch richtig: gleich diese Gleichung lösen. Wegen $10{,}11<12$ kommen die Kosten im ersten Jahr wieder herein.
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    optional: true
+    text: |
+      Die Waldkante GmbH hat für das Wurfzelt geworben. In den ersten 3 Monaten wurden insgesamt 29 ME verkauft. Untersuchen Sie, welche der beiden Prognosen besser dazu passt.
+    loesung: |
+      Ohne Werbung: $\int_0^3f(t)\,dt\approx22{,}01$ ME, Abweichung etwa 6,99 ME (1 P)
+
+      Mit Werbung: $\int_0^3g(t)\,dt\approx31{,}15$ ME, Abweichung etwa 2,15 ME (1 P)
+
+      Die Prognose mit Werbung passt besser. (1 P)

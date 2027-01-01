@@ -3183,6 +3183,162 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-la10-welche-ableitung-passt",
+   "kurz": "Welche Ableitung passt?",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH verkauft einen Wanderhut und Wandersocken. Das erste Diagramm zeigt den monatlichen Absatz $h(t)$ des Wanderhuts und $s(t)$ der Wandersocken in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.\n\n![Monatlicher Absatz von Wanderhut und Wandersocken](la10-welche-ableitung-passt.png){width=68 %}\n\nDas zweite Diagramm zeigt die Graphen I, II und III. Zwei davon gehören zu den Ableitungen $h'$ und $s'$.\n\n![Drei Ableitungsgraphen](la10-drei-ableitungen.png){width=68 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__02"
+     ],
+     "punkte": 4,
+     "text": "Ordnen Sie $h'$ und $s'$ jeweils den passenden Graphen zu und begründen Sie Ihre Wahl.\n",
+     "loesung": "$s$ hat den Hochpunkt bei $t=7$, also hat $s'$ dort eine Nullstelle. (1 P)\n\nDas gilt nur für Graph I. (1 P)\n\n$h$ hat den Hochpunkt bei $t=4$. Dort haben die Graphen II und III eine Nullstelle. (1 P)\n\n$h$ steigt schon bei der Markteinführung, und zwar am stärksten. Also ist $h'(0)>0$, und nur Graph III passt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__02"
+     ],
+     "punkte": 1,
+     "text": "Der übrige Graph gehört zu einem dritten Produkt. Geben Sie an, wann dessen Absatz am stärksten steigt.\n",
+     "loesung": "Am Hochpunkt von Graph II, nach etwa 1,3 Monaten (1 P)\n\nAbweichungen bis zu einem halben Monat sind in Ordnung. Wer falsch zugeordnet hat, aber den Hochpunkt des übrigen Graphen richtig abliest, erhält den Punkt.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la11-reisewecker",
+   "kurz": "Reisewecker",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Ein Reisewecker wird in neuer Verpackung noch einmal auf den Markt gebracht. Die Waldkante GmbH erwartet den monatlichen Absatz\n\n$$a(t)=(3t+20)\\cdot e^{-0{,}25t},\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Monaten seit dem Verkaufsstart und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Zeigen Sie, dass der Absatz von Anfang an sinkt.\n",
+     "loesung": "Produkt- und Kettenregel: $a'(t)=3e^{-0{,}25t}+(3t+20)\\cdot(-0{,}25)e^{-0{,}25t}$ (1 P)\n\n$a'(t)=(-2-0{,}75t)\\cdot e^{-0{,}25t}$ (1 P)\n\nFür $t\\ge0$ ist die Klammer negativ und $e^{-0{,}25t}>0$, also $a'(t)<0$. Der Absatz sinkt von Anfang an. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 2,
+     "text": "Jemand sagt: „Die Gleichung $a'(t)=0$ hat für $t\\ge0$ keine Lösung. Also gibt es keinen höchsten monatlichen Absatz.“ Der erste Satz stimmt. Beurteilen Sie die Folgerung.\n",
+     "loesung": "Die Folgerung ist falsch. Der Absatz sinkt von Anfang an, also liegt der höchste Absatz am Rand, beim Verkaufsstart. (1 P)\n\nEr beträgt $a(0)=20$ ME/Monat. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la12-vier-absatzfunktionen",
+   "kurz": "Vier Absatzfunktionen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH beschreibt den monatlichen Absatz von vier Produkten durch die Funktionen $a$, $b$, $c$ und $d$. Dabei ist $t$ die Zeit in Monaten seit der Markteinführung. Der Absatz wird in Mengeneinheiten pro Monat (ME/Monat) angegeben. Jede Funktion gilt ab $t=0$ und nur, solange der Absatz nicht negativ ist.\n\n$$\n\\begin{array}{ll}\na(t)=5t\\cdot e^{-0{,}5t} & b(t)=6-6e^{-0{,}5t} \\\\\nc(t)=(4t+3)\\cdot e^{-0{,}5t}+2 & d(t)=(8t-t^2)\\cdot e^{-0{,}1t}\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Ordnen Sie jeder Beschreibung die passende Funktion zu und begründen Sie jeweils kurz.\n\n1. Der Absatz beginnt bei 5 ME/Monat und nähert sich langfristig 2 ME/Monat.\n2. Der Absatz beginnt bei null und ist nach 8 Monaten wieder null.\n3. Der Absatz beginnt bei null und nähert sich langfristig null, ohne noch einmal genau null zu werden.\n4. Der Absatz beginnt bei null und steigt die ganze Zeit.\n",
+     "loesung": "Zu 1: $c$, denn $c(0)=3+2=5$ und der Summand mit $e^{-0{,}5t}$ geht gegen null. (1 P)\n\nZu 2: $d$, denn $8t-t^2=t\\cdot(8-t)$ ist null für $t=0$ und $t=8$. (1 P)\n\nZu 3: $a$, denn $5t=0$ gilt nur für $t=0$, und $a(t)\\to0$ für $t\\to\\infty$. (1 P)\n\nZu 4: $b$, denn $b(0)=0$, und $6e^{-0{,}5t}$ wird immer kleiner. (1 P)\n\nAuch richtig: eine Zuordnung durch Ausschließen, wenn es begründet ist\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 1,
+     "text": "Geben Sie eine Funktion an, bei der der Absatz bei der Markteinführung 4 ME/Monat beträgt und sich langfristig 1 ME/Monat nähert.\n",
+     "loesung": "Zum Beispiel $f(t)=3e^{-t}+1$ (1 P)\n\nAuch richtig: jede Funktion mit $f(0)=4$ und $f(t)\\to1$, zum Beispiel $(t+3)\\cdot e^{-0{,}2t}+1$\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la13-huettenschuhe",
+   "kurz": "Hüttenschuhe",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH verkauft Hüttenschuhe aus Filz und aus Fleece. Das Diagramm zeigt für die ersten 10 Monate den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.\n\n![Monatlicher Absatz der Hüttenschuhe](la13-huettenschuhe.png){width=64 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__04"
+     ],
+     "punkte": 2,
+     "text": "Jemand sagt: „Nach 5 Monaten wurden von beiden Modellen insgesamt gleich viele verkauft.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Nach 5 Monaten ist nur der monatliche Absatz gleich. (1 P)\n\nBis dahin lag er bei Filz immer höher, also wurden von Filz insgesamt mehr verkauft. Die Aussage ist falsch. (1 P)\n\nAuch richtig: Filz $\\frac{12+7}{2}\\cdot5=47{,}5$ ME, Fleece $\\frac{2+7}{2}\\cdot5=22{,}5$ ME\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__04"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, ob in den 10 Monaten von einem der beiden Modelle insgesamt mehr verkauft wird.\n",
+     "loesung": "Der Gesamtabsatz ist die Fläche unter dem Graphen. (1 P)\n\nFilz: $\\frac{12+2}{2}\\cdot10=70$ ME (1 P)\n\nFleece: $\\frac{2+12}{2}\\cdot10=70$ ME. Es wird also von beiden Modellen gleich viel verkauft. (1 P)\n\nAuch richtig: Die beiden Dreiecke zwischen den Graphen sind gleich groß. Der Vorsprung von Filz wird genau aufgeholt.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la14-halbe-menge",
+   "kurz": "Halbe Menge",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH verkauft einen Sitzsack 12 Monate lang. Das Diagramm zeigt eine vereinfachte Prognose für den monatlichen Absatz $a(t)$ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.\n\n![Prognose für den monatlichen Absatz des Sitzsacks](la14-halbe-menge.png){width=64 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie den Gesamtabsatz in den 12 Monaten.\n",
+     "loesung": "Der Gesamtabsatz ist die Fläche unter dem Graphen. Sie besteht aus einem Dreieck, einem Rechteck und einem weiteren Dreieck. (1 P)\n\n$\\frac12\\cdot2\\cdot12=12$, $\\ 4\\cdot12=48$ und $\\frac12\\cdot6\\cdot12=36$ (1 P)\n\n$12+48+36=96$: Insgesamt werden 96 ME verkauft. (1 P)\n\nAuch richtig: Trapez mit $\\frac{12+4}{2}\\cdot12=96$\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__04"
+     ],
+     "punkte": 2,
+     "text": "Nach einiger Zeit ist die Hälfte des Gesamtabsatzes erreicht. Bestimmen Sie diesen Zeitpunkt.\n",
+     "loesung": "Gesucht ist der Zeitpunkt, zu dem 48 ME verkauft sind. In den ersten 2 Monaten sind es 12 ME, es fehlen also noch 36 ME. (1 P)\n\nBei 12 ME pro Monat dauert das 3 Monate. Die Hälfte ist nach 5 Monaten erreicht. (1 P)\n\nWer mit einem falschen Gesamtabsatz richtig weiterrechnet, erhält beide Punkte.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la15-picknickkorb",
+   "kurz": "Picknickkorb",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH bringt einen Picknickkorb auf den Markt. In den ersten 10 Monaten wird der monatliche Absatz beschrieben durch\n\n$$a(t)=2t+4,\\qquad 0\\le t\\le10.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie, nach wie vielen Monaten insgesamt 60 ME verkauft sind.\n",
+     "loesung": "Gesucht ist $z$ mit $\\int_0^z(2t+4)\\,dt=60$. (1 P)\n\nStammfunktion: $A(t)=t^2+4t$, also $z^2+4z=60$ (1 P)\n\n$z=6$ (die zweite Lösung $z=-10$ liegt vor der Markteinführung): Nach 6 Monaten sind 60 ME verkauft. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie den durchschnittlichen monatlichen Absatz vom Ende des 2. bis zum Ende des 10. Monats.\n",
+     "loesung": "$\\frac18\\int_2^{10}(2t+4)\\,dt=\\frac18\\cdot(140-12)$ (1 P)\n\n$=\\frac{128}{8}=16$: Es werden durchschnittlich 16 ME pro Monat verkauft. (1 P)\n\nAuch richtig: Weil $a$ linear ist, ist der Durchschnitt $\\frac{a(2)+a(10)}{2}=\\frac{8+24}{2}=16$.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-la2-ableitung-deuten",
    "kurz": "Kinderzelt",
    "teil": "A",
@@ -3247,6 +3403,90 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Von einem anderen Campinggeschirr wurden im ersten Halbjahr insgesamt 48 ME verkauft, im zweiten Halbjahr durchschnittlich 10 ME pro Monat. Berechnen Sie den durchschnittlichen monatlichen Absatz dieses Geschirrs im ganzen ersten Jahr.\n",
      "loesung": "Im ganzen Jahr wurden $48+6\\cdot10=108$ ME verkauft. (1 P)\n\n$108:12=9$: Das sind durchschnittlich 9 ME pro Monat. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la7-zwei-nachtlichter",
+   "kurz": "Zwei Nachtlichter",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-la8-verkaufsbericht"
+   ],
+   "einleitung": "Die Waldkante GmbH bringt zwei Nachtlichter auf den Markt, Modell A und Modell B. Das Diagramm zeigt jeweils den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.\n\n![Monatlicher Absatz der beiden Nachtlichter](la7-zwei-nachtlichter.png){width=74 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__01"
+     ],
+     "punkte": 2,
+     "text": "Ein Modell wird nur für begrenzte Zeit verkauft, das andere soll dauerhaft im Sortiment bleiben. Ordnen Sie zu und begründen Sie mit dem Diagramm.\n",
+     "loesung": "Modell A wird nur für begrenzte Zeit verkauft: Der Absatz sinkt nach 15 Monaten auf null. (1 P)\n\nModell B bleibt dauerhaft: Der Absatz nähert sich langfristig einem festen Wert von etwa 5 ME/Monat. (1 P)\n\nWerte zwischen 4,5 und 5,5 sind in Ordnung.\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__01"
+     ],
+     "punkte": 3,
+     "text": "Beurteilen Sie die Aussagen anhand des Diagramms.\n\n1. Der Absatz von Modell B steigt bis zu seinem höchsten Wert durchgehend degressiv.\n2. Nach dem 10. Monat sinkt der Absatz von Modell B zunächst immer schneller, später immer langsamer.\n3. Der höchste monatliche Absatz ist bei Modell B niedriger als bei Modell A und wird später erreicht.\n",
+     "loesung": "Zu 1: Falsch. Bis etwa $t=2{,}5$ ist der Graph linksgekrümmt, der Absatz steigt dort progressiv, also immer schneller. (1 P)\n\nZu 2: Richtig. Der Graph ist nach dem Hochpunkt erst rechts- und ab dem Wendepunkt bei etwa $t=16{,}5$ linksgekrümmt. (1 P)\n\nZu 3: Richtig. Modell A erreicht 12 ME/Monat nach 4 Monaten, Modell B nur 9 ME/Monat nach 10 Monaten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la8-verkaufsbericht",
+   "kurz": "Verkaufsbericht",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH verkauft einen Eiskratzer. Das Diagramm zeigt den monatlichen Absatz $a(t)$ in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.\n\n![Monatlicher Absatz des Eiskratzers](la8-verkaufsbericht.png){width=74 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__01"
+     ],
+     "punkte": 4,
+     "text": "Zwei der vier Sätze aus einem Bericht passen nicht zum Diagramm. Finden Sie diese und berichtigen Sie sie.\n\n1. Bei der Markteinführung betrug der Absatz 8 ME/Monat.\n2. Danach stieg der Absatz vier Monate lang immer schneller.\n3. Der höchste Absatz betrug 14 ME/Monat.\n4. Auf Dauer wird der Eiskratzer gar nicht mehr verkauft.\n",
+     "loesung": "Satz 2 ist falsch. (1 P)\n\nDer Absatz stieg immer langsamer (Rechtskrümmung). (1 P)\n\nSatz 4 ist falsch. (1 P)\n\nDer Absatz nähert sich auf Dauer etwa 3 ME/Monat. (1 P)\n\nWerte zwischen 2,5 und 3,5 sind in Ordnung.\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__01"
+     ],
+     "punkte": 1,
+     "text": "Bestimmen Sie näherungsweise, wann der Absatz am stärksten zurückgeht.\n",
+     "loesung": "Am Wendepunkt nach dem Hochpunkt, nach etwa 9 Monaten (1 P)\n\nAbweichungen bis zu einem Monat sind in Ordnung.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la9-zweite-verkaufswelle",
+   "kurz": "Zweite Verkaufswelle",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-la2-ableitung-deuten"
+   ],
+   "einleitung": "Die Waldkante GmbH verkauft ein Reisehandtuch. Die Funktion $a$ beschreibt den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat), $t$ ist die Zeit in Monaten seit der Markteinführung. Das Diagramm zeigt den Graphen der Ableitung $a'$ für $0\\le t\\le13$.\n\n![Ableitung der Absatzfunktion des Reisehandtuchs](la9-zweite-verkaufswelle.png){width=74 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__02"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie an, in welchen Zeiträumen der Absatz steigt. Bestimmen Sie außerdem mit Begründung die beiden Zeitpunkte, zu denen der Graph von $a$ einen Hochpunkt hat.\n",
+     "loesung": "Der Absatz steigt für $0<t<3$ und für $7<t<11$, denn dort ist $a'(t)>0$. (1 P)\n\nDer Graph von $a$ hat Hochpunkte nach 3 und nach 11 Monaten. (1 P)\n\nDort wechselt $a'$ das Vorzeichen von $+$ nach $-$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__02"
+     ],
+     "punkte": 2,
+     "text": "Als der Absatz am stärksten zurückging, begann eine Werbeaktion. Bestimmen Sie, wann das war und wie viele Monate es danach noch dauerte, bis der Absatz wieder stieg.\n",
+     "loesung": "Der kleinste Wert von $a'$ liegt bei $t=5$. Die Werbeaktion begann nach 5 Monaten. (1 P)\n\nAb $t=7$ ist $a'(t)>0$. Es dauerte also noch 2 Monate. (1 P)\n"
     }
    ]
   },
@@ -5792,6 +6032,32 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Lena meint: „Umgekehrt gilt das auch: Ist $a>0$, $b<0$, $c>0$ und $d>0$, dann ist der Kostenverlauf immer ertragsgesetzlich.“ Untersuchen Sie diese Aussage mithilfe von $f(x)=x^3-6x^2+6x+20$.\n",
      "loesung": "Die Vorzeichen von $f$ erfüllen alle vier Bedingungen. (1 P)\n\n$f'(x)=3x^2-12x+6$, also z. B. $f'(2)=12-24+6=-6$ (1 P)\n\n$f$ fällt in der Umgebung von $x=2$ und ist nicht monoton wachsend. Die Aussage ist falsch. (1 P)\n\nAuch richtig: zwei Werte vergleichen, z. B. $f(0)=20$ und $f(2)=16$ (Vorzeichen, Werte und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-la16-restbestand",
+   "kurz": "Restbestand",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH stellt einen Grillrost nicht mehr her, verkauft aber noch den Restbestand von 24 Mengeneinheiten (ME). Der monatliche Absatz wird beschrieben durch\n\n$$a(t)=12e^{-0{,}5t},\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Monaten seit dem Ende der Produktion und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Zeigen Sie, dass vom Ende der Produktion bis zum Zeitpunkt $z$ insgesamt $24-24e^{-0{,}5z}$ ME verkauft werden. Eine Stammfunktion von $a$ ist $A(t)=-24e^{-0{,}5t}$.\n",
+     "loesung": "Verkauft werden $\\int_0^z12e^{-0{,}5t}\\,dt$ ME. (1 P)\n\n$=A(z)-A(0)=-24e^{-0{,}5z}-(-24e^0)$ (1 P)\n\nWegen $e^0=1$ ergibt das $24-24e^{-0{,}5z}$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 2,
+     "text": "Jemand sagt: „Nach diesem Modell ist der Restbestand nie ganz verkauft.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Für jedes $z$ ist $24e^{-0{,}5z}>0$. (1 P)\n\nEs werden also immer weniger als 24 ME verkauft. Die Aussage stimmt. (1 P)\n"
     }
    ]
   },
@@ -9416,7 +9682,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Jemand vermutet, dass sich der Korken im Lauf des Versuchs abgenutzt hat und deshalb seltener auf der Seite landet. Vergleichen Sie dazu die relative Häufigkeit in den ersten 500 Würfen mit der in den letzten 500 Würfen und beurteilen Sie die Vermutung.\n",
-     "loesung": "In den letzten 500 Würfen landete der Korken $724-365=359$-mal auf der Seite. (1 P)\n\n$\\frac{359}{500}=0{,}718$ gegenüber $0{,}73$ in den ersten 500 Würfen (1 P)\n\nDer Unterschied ist klein und kann Zufall sein. Die Vermutung wird durch die Daten nicht gestützt. (1 P)\n"
+     "loesung": "In den letzten 500 Würfen landete der Korken $724-365=359$-mal auf der Seite. (1 P)\n\n$\\frac{359}{500}=0{,}718$ gegenüber $0{,}73$ in den ersten 500 Würfen (1 P)\n\nDie relative Häufigkeit ist zwar etwas kleiner, der Unterschied kann aber Zufall sein. Die Daten belegen die Vermutung nicht. (1 P)\n"
     },
     {
      "checks": [
@@ -9484,7 +9750,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Bei einem Spiel gewinnt Jana, wenn die Zahl durch 4 teilbar oder kleiner als 9 ist, sonst gewinnt Timo. Timo möchte in der Spielregel „kleiner als 9“ die 9 durch eine andere natürliche Zahl ersetzen, sodass beide mit derselben Wahrscheinlichkeit gewinnen. Der Würfel bleibt unverändert. Bestimmen Sie diese Zahl.\n",
-     "loesung": "Jana gewinnt bisher bei 11 Zahlen. Damit das Spiel fair ist, müssen es genau 10 sein. (1 P)\n\nDie Grenze muss also kleiner werden. Mit „kleiner als 8“ ändert sich nichts, denn die 8 ist durch 4 teilbar. (1 P)\n\nMit „kleiner als 7“ gewinnt Jana bei 1 bis 6 und bei 8, 12, 16 und 20. (1 P)\n\nDas sind 10 Zahlen. Die 9 muss durch 7 ersetzt werden. (1 P)\n"
+     "loesung": "Jana gewinnt bisher bei 11 Zahlen. Damit das Spiel fair ist, müssen es genau 10 sein. (1 P)\n\nDie Grenze muss also kleiner werden. Mit „kleiner als 8“ ändert sich nichts, denn die 8 ist durch 4 teilbar. (1 P)\n\nMit „kleiner als 7“ gewinnt Jana bei 1 bis 6 und bei 8, 12, 16 und 20. (1 P)\n\nDas sind 10 Zahlen. Die 9 muss durch 7 ersetzt werden. (1 P)\n\nAuch richtig: gleich die 7 angeben und mit den 10 Zahlen begründen (volle Punktzahl)\n"
     },
     {
      "checks": [
@@ -9891,6 +10157,53 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Liegt der Absatz über 12 ME/Monat, braucht das Lager eine zusätzliche Aushilfe. Bestimmen Sie, wie lange die Aushilfe gebraucht wird.\n",
      "loesung": "Ansatz: $a(t)=12$ (1 P)\n\nDer Rechner liefert $t_1\\approx0{,}997$ und $t_2\\approx7{,}893$. Dazwischen liegt der Absatz über 12 ME/Monat. (1 P)\n\n$7{,}893-0{,}997\\approx6{,}90$: Die Aushilfe wird knapp 7 Monate gebraucht. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-lb8-wurfzelt",
+   "kurz": "Wurfzelt",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-lb3-nachfolger"
+   ],
+   "einleitung": "Die Waldkante GmbH bringt ein Wurfzelt auf den Markt und überlegt, dafür zu werben. Für den monatlichen Absatz gibt es zwei Prognosen:\n\n$$f(t)=(5t+3)\\cdot e^{-0{,}2t}\\ \\text{(ohne Werbung)}\\qquad g(t)=(8t+3)\\cdot e^{-0{,}2t}\\ \\text{(mit Werbung)}$$\n\nDabei ist $t\\ge0$ die Zeit in Monaten seit der Markteinführung. Der Absatz wird in Mengeneinheiten pro Monat (ME/Monat) angegeben, Geldbeträge in Geldeinheiten (GE).\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Das Lager muss für den höchsten monatlichen Absatz ausreichen. Berechnen Sie für die Prognose mit Werbung, wann der Absatz am höchsten ist und wie hoch er dann ist.\n",
+     "loesung": "$g'(t)=8e^{-0{,}2t}+(8t+3)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(7{,}4-1{,}6t)\\cdot e^{-0{,}2t}$ (1 P)\n\n$7{,}4-1{,}6t=0$ ergibt $t=4{,}625$. Dort wechselt $g'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)\n\n$g(4{,}625)\\approx15{,}86$: Der Absatz ist nach etwa 4,63 Monaten mit etwa 15,86 ME/Monat am höchsten. (1 P)\n\nAuch richtig: den Hochpunkt des Graphen von $g$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie mithilfe der beiden Prognosen, wie viele ME durch die Werbung im ersten Jahr zusätzlich verkauft werden.\n\n[Zur Kontrolle: etwa 51,87 ME]\n",
+     "loesung": "Ohne Werbung: $\\int_0^{12}f(t)\\,dt\\approx100{,}08$ ME (1 P)\n\nMit Werbung: $\\int_0^{12}g(t)\\,dt\\approx151{,}95$ ME (1 P)\n\nZusätzlich verkauft werden etwa $151{,}95-100{,}08=51{,}87$ ME. (1 P)\n\nAuch richtig: $\\int_0^{12}(g(t)-f(t))\\,dt=\\int_0^{12}3t\\cdot e^{-0{,}2t}\\,dt\\approx51{,}87$\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Die Werbung kostet einmalig 135 GE. Jede zusätzlich verkaufte ME bringt vor Abzug der Werbekosten 3 GE ein. Untersuchen Sie, ob die Werbekosten im ersten Jahr wieder hereinkommen, und bestimmen Sie gegebenenfalls, nach wie vielen Monaten das der Fall ist.\n",
+     "loesung": "$3\\cdot51{,}87\\approx155{,}6>135$: Die Werbekosten kommen im ersten Jahr wieder herein. (1 P)\n\nGesucht ist $z$ mit $3\\cdot\\int_0^z(g(t)-f(t))\\,dt=135$. (1 P)\n\nDer Rechner liefert im Bereich $0\\le z\\le12$ nur $z\\approx10{,}11$: Das ist nach etwa 10,11 Monaten der Fall. (1 P)\n\nAuch richtig: gleich diese Gleichung lösen. Wegen $10{,}11<12$ kommen die Kosten im ersten Jahr wieder herein.\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "optional": true,
+     "text": "Die Waldkante GmbH hat für das Wurfzelt geworben. In den ersten 3 Monaten wurden insgesamt 29 ME verkauft. Untersuchen Sie, welche der beiden Prognosen besser dazu passt.\n",
+     "loesung": "Ohne Werbung: $\\int_0^3f(t)\\,dt\\approx22{,}01$ ME, Abweichung etwa 6,99 ME (1 P)\n\nMit Werbung: $\\int_0^3g(t)\\,dt\\approx31{,}15$ ME, Abweichung etwa 2,15 ME (1 P)\n\nDie Prognose mit Werbung passt besser. (1 P)\n"
     }
    ]
   },
@@ -11946,6 +12259,98 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Die Vertriebsleiterin möchte die Produktion schon nach 9 Monaten beenden. Nehmen Sie dazu Stellung, indem Sie berechnen, wie viel Prozent des bisher geplanten Gesamtabsatzes dadurch wegfallen würden.\n",
      "loesung": "Absatz in den ersten 9 Monaten: $\\int_0^{9}f(t)\\,dt\\approx90{,}68$ ME (1 P)\n\nEs entfallen etwa $104{,}04-90{,}68=13{,}36$ ME. Das sind $\\frac{13{,}36}{104{,}04}\\approx12{,}8$ %. (1 P)\n\nZum Beispiel: Der Vorschlag ist vertretbar. Auch nach 9 Monaten sind mindestens 90 ME verkauft, und in den gut 3 Monaten danach kämen nur noch rund 13 ME hinzu. (1 P)\n\nAuch richtig: eine andere Stellungnahme, die sich auf die Rechnung stützt\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-lb7-trinkrucksack",
+   "kurz": "Trinkrucksack",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-lb6-faltkajak"
+   ],
+   "einleitung": "Die Waldkante GmbH bringt einen Trinkrucksack auf den Markt. Der monatliche Absatz wird bis zum Marktaustritt beschrieben durch\n\n$$a(t)=(10+9t-t^2)\\cdot e^{-0{,}2t}.$$\n\nDabei ist $t\\ge0$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Geldbeträge werden in Geldeinheiten (GE) angegeben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 2,
+     "text": "Der Trinkrucksack wird vom Markt genommen, sobald der Absatz auf null gesunken ist. Berechnen Sie diesen Zeitpunkt.\n\n[Zur Kontrolle: nach 10 Monaten]\n",
+     "loesung": "Wegen $e^{-0{,}2t}\\neq0$ ergibt $a(t)=0$ nur $10+9t-t^2=0$. (1 P)\n\nDie Lösungen sind $t=-1$ und $t=10$. Nur $t=10$ liegt nach der Markteinführung: Der Trinkrucksack wird nach 10 Monaten vom Markt genommen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.\n\n[Zur Kontrolle: $a'(t)=(0{,}2t^2-3{,}8t+7)\\cdot e^{-0{,}2t}$]\n",
+     "loesung": "$a'(t)=(9-2t)\\cdot e^{-0{,}2t}+(10+9t-t^2)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(0{,}2t^2-3{,}8t+7)\\cdot e^{-0{,}2t}$ (1 P)\n\n$0{,}2t^2-3{,}8t+7=0$ ergibt $t_1\\approx2{,}07$ und $t_2\\approx16{,}93$. $t_2$ liegt nach dem Marktaustritt. Bei $t_1$ wechselt $a'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)\n\n$a(2{,}07)\\approx16{,}09$: Der Absatz ist nach etwa 2,07 Monaten mit etwa 16,09 ME/Monat am höchsten. (1 P)\n\nAuch richtig: den Hochpunkt des Graphen von $a$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Höhe je ein Punkt)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 4,
+     "text": "Wenn der Absatz am stärksten zurückgeht, soll eine Rabattaktion starten. Bestimmen Sie diesen Zeitpunkt und die Änderungsrate des Absatzes zu diesem Zeitpunkt.\n",
+     "loesung": "$a^{\\prime\\prime}(t)=(0{,}4t-3{,}8)\\cdot e^{-0{,}2t}+(0{,}2t^2-3{,}8t+7)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(-0{,}04t^2+1{,}16t-5{,}2)\\cdot e^{-0{,}2t}$ (1 P)\n\n$a^{\\prime\\prime}(t)=0$ ergibt $t\\approx5{,}54$ (die zweite Lösung $t\\approx23{,}46$ liegt nach dem Marktaustritt). Dort wechselt $a^{\\prime\\prime}$ das Vorzeichen von $-$ nach $+$, die Aktion startet nach etwa 5,54 Monaten. (1 P)\n\n$a'(5{,}54)\\approx-2{,}61$: Der Absatz sinkt dann um etwa 2,61 ME/Monat pro Monat. (1 P)\n\nAuch richtig: den Tiefpunkt des Graphen von $a'$ mit dem Rechner bestimmen (Vorgehen, Stelle, Deutung und Änderungsrate je ein Punkt)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "Für die Produktionsplanung wird der gesamte Verkaufszeitraum betrachtet. Berechnen Sie den Gesamtabsatz bis zum Marktaustritt und den durchschnittlichen monatlichen Absatz.\n",
+     "loesung": "Gesamtabsatz: $\\int_0^{10}a(t)\\,dt$ (1 P)\n\n$\\approx96{,}05$ ME (1 P)\n\nDurchschnittlicher Absatz: $\\frac{96{,}05}{10}\\approx9{,}61$ ME/Monat (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03",
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 4,
+     "text": "Solange der Trinkrucksack verkauft wird, kostet die Ausstellungsfläche 30 GE pro Monat. Jede verkaufte ME bringt vor Abzug dieser Kosten 5 GE ein. Der Verkauf könnte auch vor dem Marktaustritt enden. Bestimmen Sie den günstigsten Zeitpunkt dafür und berechnen Sie, wie viele GE dadurch gegenüber dem Verkauf bis zum Marktaustritt gewonnen werden.\n",
+     "loesung": "Der Verkauf lohnt sich, solange $5\\cdot a(t)>30$ gilt, also $a(t)>6$. (1 P)\n\nDer Rechner liefert für $0\\le t\\le10$ für $a(t)=6$ nur $t\\approx6{,}97$. Günstig ist es, nach etwa 6,97 Monaten aufzuhören. (1 P)\n\nDanach kämen noch $5\\cdot\\int_{6{,}97}^{10}a(t)\\,dt\\approx41{,}85$ GE herein, die Fläche würde aber $30\\cdot(10-6{,}97)\\approx91{,}01$ GE kosten (mit ungerundetem $t$). (1 P)\n\n$91{,}01-41{,}85=49{,}16$: Es werden etwa 49,16 GE gewonnen. (1 P)\n\nAuch richtig: das Maximum von $5\\cdot\\int_0^za(t)\\,dt-30z$ mit dem Rechner bestimmen und mit dem Wert für $z=10$ vergleichen\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-lb9-regenschirm",
+   "kurz": "Regenschirm",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-lb1-trekkingschirm"
+   ],
+   "einleitung": "Vor dem Verkaufsstart eines Regenschirms hat die Waldkante GmbH für den monatlichen Absatz dieses Modell aufgestellt:\n\n$$a(t)=(7t+2)\\cdot e^{-0{,}3t},\\qquad t\\ge0.$$\n\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Inzwischen liegen echte Verkaufszahlen vor.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Die Tabelle zeigt den tatsächlichen monatlichen Absatz zu drei Zeitpunkten.\n\n$$\n\\begin{array}{l|ccc}\nt\\text{ in Monaten} & 2 & 4 & 8 \\\\ \\hline\n\\text{Absatz in ME/Monat} & 8{,}5 & 9{,}6 & 6{,}0\n\\end{array}\n$$\n\nBestimmen Sie, zu welchem dieser Zeitpunkte das Modell prozentual am stärksten vom tatsächlichen Absatz abweicht.\n",
+     "loesung": "Modell: $a(2)\\approx8{,}78$, $a(4)\\approx9{,}04$ und $a(8)\\approx5{,}26$ (1 P)\n\nAbweichungen vom tatsächlichen Absatz: etwa $+3{,}3\\,\\%$, $-5{,}9\\,\\%$ und $-12{,}3\\,\\%$ (1 P)\n\nNach 8 Monaten weicht das Modell am stärksten ab. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__05"
+     ],
+     "punkte": 3,
+     "text": "In den ersten drei Monaten wurden insgesamt 20 ME verkauft, vom Ende des 3. bis zum Ende des 6. Monats 27 ME. Jemand sagt: „Das Modell weicht in beiden Zeiträumen um weniger als 10 % vom tatsächlichen Gesamtabsatz ab.“ Prüfen Sie diese Aussage.\n",
+     "loesung": "$\\int_0^3a(t)\\,dt\\approx21{,}65$ ME und $\\int_3^6a(t)\\,dt\\approx25{,}69$ ME (1 P)\n\nAbweichungen: $\\frac{21{,}65-20}{20}\\approx8{,}3\\,\\%$ und $\\frac{25{,}69-27}{27}\\approx-4{,}9\\,\\%$ (1 P)\n\nBeide Abweichungen sind kleiner als 10 %, die Aussage stimmt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__produktlebenszyklus__03"
+     ],
+     "punkte": 3,
+     "text": "Der tatsächliche Absatz nähert sich langfristig 2 ME/Monat. Zeigen Sie, dass das Modell dazu nicht passt. Ändern Sie den Funktionsterm so, dass der langfristige Absatz stimmt und der Absatz bei der Markteinführung gleich bleibt.\n",
+     "loesung": "Für $t\\to\\infty$ gilt $(7t+2)\\cdot e^{-0{,}3t}\\to0$. Das Modell sagt langfristig also keinen Absatz voraus. (1 P)\n\nDamit sich der Absatz 2 ME/Monat nähert, wird 2 addiert. (1 P)\n\nBei der Markteinführung muss der Absatz $a(0)=2$ bleiben, also zum Beispiel $b(t)=7t\\cdot e^{-0{,}3t}+2$. (1 P)\n"
     }
    ]
   },

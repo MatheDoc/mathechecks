@@ -1,0 +1,42 @@
+id: waldkante-la12-vier-absatzfunktionen
+kurz: Vier Absatzfunktionen
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH beschreibt den monatlichen Absatz von vier Produkten durch die Funktionen $a$, $b$, $c$ und $d$. Dabei ist $t$ die Zeit in Monaten seit der Markteinführung. Der Absatz wird in Mengeneinheiten pro Monat (ME/Monat) angegeben. Jede Funktion gilt ab $t=0$ und nur, solange der Absatz nicht negativ ist.
+
+  $$
+  \begin{array}{ll}
+  a(t)=5t\cdot e^{-0{,}5t} & b(t)=6-6e^{-0{,}5t} \\
+  c(t)=(4t+3)\cdot e^{-0{,}5t}+2 & d(t)=(8t-t^2)\cdot e^{-0{,}1t}
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 4
+    text: |
+      Ordnen Sie jeder Beschreibung die passende Funktion zu und begründen Sie jeweils kurz.
+
+      1. Der Absatz beginnt bei 5 ME/Monat und nähert sich langfristig 2 ME/Monat.
+      2. Der Absatz beginnt bei null und ist nach 8 Monaten wieder null.
+      3. Der Absatz beginnt bei null und nähert sich langfristig null, ohne noch einmal genau null zu werden.
+      4. Der Absatz beginnt bei null und steigt die ganze Zeit.
+    loesung: |
+      Zu 1: $c$, denn $c(0)=3+2=5$ und der Summand mit $e^{-0{,}5t}$ geht gegen null. (1 P)
+
+      Zu 2: $d$, denn $8t-t^2=t\cdot(8-t)$ ist null für $t=0$ und $t=8$. (1 P)
+
+      Zu 3: $a$, denn $5t=0$ gilt nur für $t=0$, und $a(t)\to0$ für $t\to\infty$. (1 P)
+
+      Zu 4: $b$, denn $b(0)=0$, und $6e^{-0{,}5t}$ wird immer kleiner. (1 P)
+
+      Auch richtig: eine Zuordnung durch Ausschließen, wenn es begründet ist
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 1
+    text: |
+      Geben Sie eine Funktion an, bei der der Absatz bei der Markteinführung 4 ME/Monat beträgt und sich langfristig 1 ME/Monat nähert.
+    loesung: |
+      Zum Beispiel $f(t)=3e^{-t}+1$ (1 P)
+
+      Auch richtig: jede Funktion mit $f(0)=4$ und $f(t)\to1$, zum Beispiel $(t+3)\cdot e^{-0{,}2t}+1$

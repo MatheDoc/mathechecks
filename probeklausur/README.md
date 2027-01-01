@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 428 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 441 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -57,6 +57,7 @@ Ablauf:
 | Lineare Funktionen | geschrieben 2027-01-01 (`ya10` bis `ya24`, `yb8` bis `yb11`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Mehrstufige Zufallsexperimente | geschrieben 2027-01-01 (`za7` bis `za16`, `zb8` bis `zb14`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Zufallsexperimente und Wahrscheinlichkeiten | geschrieben 2027-01-01 (`ea8` bis `ea16`, `eb7` bis `eb11`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Produktlebenszyklus | geschrieben 2027-01-01 (`la7` bis `la16`, `lb7` bis `lb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -76,7 +77,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Ertragsgesetzliche Kostenfunktionen: neue Zahlen in `ka10`, `ka13`, `ka14`, `kb10` a); neue Fragen in `ka9` b), `ka11` b), `kb11` c)
 - Lineare Funktionen: neue Zahlen in `ya10` b) und `ya17` a), neue Formulierung in `ya12` b)
 - Mehrstufige Zufallsexperimente: `za15` (neuer Kontext, Zahlen und Frage b), `za14` (neuer Kontext und Zahlen), neue Zahlen in `za7`, `za8` a), `za16`, `zb14`
-- Zufallsexperimente und Wahrscheinlichkeiten: neue Zahlen in `ea13`, neuer Kontext in `eb8`, `eb9` a) bis c) (anderes Ereignis `B`, neue Spielregel)
+- Produktlebenszyklus: neue Zahlen in `lb8`, neue Graphen in `la10`, neue Aussage in `la7` b), Punkte in `lb7` c) und e), vorgegebene Stammfunktion in `la16` a)
 
 ## Dateien
 

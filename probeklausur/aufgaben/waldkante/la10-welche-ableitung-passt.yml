@@ -1,0 +1,34 @@
+id: waldkante-la10-welche-ableitung-passt
+kurz: Welche Ableitung passt?
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH verkauft einen Wanderhut und Wandersocken. Das erste Diagramm zeigt den monatlichen Absatz $h(t)$ des Wanderhuts und $s(t)$ der Wandersocken in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
+
+  ![Monatlicher Absatz von Wanderhut und Wandersocken](la10-welche-ableitung-passt.png){width=68 %}
+
+  Das zweite Diagramm zeigt die Graphen I, II und III. Zwei davon gehören zu den Ableitungen $h'$ und $s'$.
+
+  ![Drei Ableitungsgraphen](la10-drei-ableitungen.png){width=68 %}
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__02]
+    punkte: 4
+    text: |
+      Ordnen Sie $h'$ und $s'$ jeweils den passenden Graphen zu und begründen Sie Ihre Wahl.
+    loesung: |
+      $s$ hat den Hochpunkt bei $t=7$, also hat $s'$ dort eine Nullstelle. (1 P)
+
+      Das gilt nur für Graph I. (1 P)
+
+      $h$ hat den Hochpunkt bei $t=4$. Dort haben die Graphen II und III eine Nullstelle. (1 P)
+
+      $h$ steigt schon bei der Markteinführung, und zwar am stärksten. Also ist $h'(0)>0$, und nur Graph III passt. (1 P)
+  - checks: [analysis__produktlebenszyklus__02]
+    punkte: 1
+    text: |
+      Der übrige Graph gehört zu einem dritten Produkt. Geben Sie an, wann dessen Absatz am stärksten steigt.
+    loesung: |
+      Am Hochpunkt von Graph II, nach etwa 1,3 Monaten (1 P)
+
+      Abweichungen bis zu einem halben Monat sind in Ordnung. Wer falsch zugeordnet hat, aber den Hochpunkt des übrigen Graphen richtig abliest, erhält den Punkt.

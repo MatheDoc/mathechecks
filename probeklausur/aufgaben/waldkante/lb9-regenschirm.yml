@@ -1,0 +1,52 @@
+id: waldkante-lb9-regenschirm
+kurz: Regenschirm
+teil: B
+anspruch: 3
+firma: kurz
+aehnlich: [waldkante-lb1-trekkingschirm]
+einleitung: |
+  Vor dem Verkaufsstart eines Regenschirms hat die Waldkante GmbH für den monatlichen Absatz dieses Modell aufgestellt:
+
+  $$a(t)=(7t+2)\cdot e^{-0{,}3t},\qquad t\ge0.$$
+
+  Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat). Inzwischen liegen echte Verkaufszahlen vor.
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 3
+    text: |
+      Die Tabelle zeigt den tatsächlichen monatlichen Absatz zu drei Zeitpunkten.
+
+      $$
+      \begin{array}{l|ccc}
+      t\text{ in Monaten} & 2 & 4 & 8 \\ \hline
+      \text{Absatz in ME/Monat} & 8{,}5 & 9{,}6 & 6{,}0
+      \end{array}
+      $$
+
+      Bestimmen Sie, zu welchem dieser Zeitpunkte das Modell prozentual am stärksten vom tatsächlichen Absatz abweicht.
+    loesung: |
+      Modell: $a(2)\approx8{,}78$, $a(4)\approx9{,}04$ und $a(8)\approx5{,}26$ (1 P)
+
+      Abweichungen vom tatsächlichen Absatz: etwa $+3{,}3\,\%$, $-5{,}9\,\%$ und $-12{,}3\,\%$ (1 P)
+
+      Nach 8 Monaten weicht das Modell am stärksten ab. (1 P)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    text: |
+      In den ersten drei Monaten wurden insgesamt 20 ME verkauft, vom Ende des 3. bis zum Ende des 6. Monats 27 ME. Jemand sagt: „Das Modell weicht in beiden Zeiträumen um weniger als 10 % vom tatsächlichen Gesamtabsatz ab.“ Prüfen Sie diese Aussage.
+    loesung: |
+      $\int_0^3a(t)\,dt\approx21{,}65$ ME und $\int_3^6a(t)\,dt\approx25{,}69$ ME (1 P)
+
+      Abweichungen: $\frac{21{,}65-20}{20}\approx8{,}3\,\%$ und $\frac{25{,}69-27}{27}\approx-4{,}9\,\%$ (1 P)
+
+      Beide Abweichungen sind kleiner als 10 %, die Aussage stimmt. (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 3
+    text: |
+      Der tatsächliche Absatz nähert sich langfristig 2 ME/Monat. Zeigen Sie, dass das Modell dazu nicht passt. Ändern Sie den Funktionsterm so, dass der langfristige Absatz stimmt und der Absatz bei der Markteinführung gleich bleibt.
+    loesung: |
+      Für $t\to\infty$ gilt $(7t+2)\cdot e^{-0{,}3t}\to0$. Das Modell sagt langfristig also keinen Absatz voraus. (1 P)
+
+      Damit sich der Absatz 2 ME/Monat nähert, wird 2 addiert. (1 P)
+
+      Bei der Markteinführung muss der Absatz $a(0)=2$ bleiben, also zum Beispiel $b(t)=7t\cdot e^{-0{,}3t}+2$. (1 P)

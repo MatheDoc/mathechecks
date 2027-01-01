@@ -1,0 +1,35 @@
+id: waldkante-la7-zwei-nachtlichter
+kurz: Zwei Nachtlichter
+teil: A
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-la8-verkaufsbericht]
+einleitung: |
+  Die Waldkante GmbH bringt zwei Nachtlichter auf den Markt, Modell A und Modell B. Das Diagramm zeigt jeweils den monatlichen Absatz in Mengeneinheiten pro Monat (ME/Monat). Dabei ist $t$ die Zeit in Monaten seit der Markteinführung.
+
+  ![Monatlicher Absatz der beiden Nachtlichter](la7-zwei-nachtlichter.png){width=74 %}
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__01]
+    punkte: 2
+    text: |
+      Ein Modell wird nur für begrenzte Zeit verkauft, das andere soll dauerhaft im Sortiment bleiben. Ordnen Sie zu und begründen Sie mit dem Diagramm.
+    loesung: |
+      Modell A wird nur für begrenzte Zeit verkauft: Der Absatz sinkt nach 15 Monaten auf null. (1 P)
+
+      Modell B bleibt dauerhaft: Der Absatz nähert sich langfristig einem festen Wert von etwa 5 ME/Monat. (1 P)
+
+      Werte zwischen 4,5 und 5,5 sind in Ordnung.
+  - checks: [analysis__produktlebenszyklus__01]
+    punkte: 3
+    text: |
+      Beurteilen Sie die Aussagen anhand des Diagramms.
+
+      1. Der Absatz von Modell B steigt bis zu seinem höchsten Wert durchgehend degressiv.
+      2. Nach dem 10. Monat sinkt der Absatz von Modell B zunächst immer schneller, später immer langsamer.
+      3. Der höchste monatliche Absatz ist bei Modell B niedriger als bei Modell A und wird später erreicht.
+    loesung: |
+      Zu 1: Falsch. Bis etwa $t=2{,}5$ ist der Graph linksgekrümmt, der Absatz steigt dort progressiv, also immer schneller. (1 P)
+
+      Zu 2: Richtig. Der Graph ist nach dem Hochpunkt erst rechts- und ab dem Wendepunkt bei etwa $t=16{,}5$ linksgekrümmt. (1 P)
+
+      Zu 3: Richtig. Modell A erreicht 12 ME/Monat nach 4 Monaten, Modell B nur 9 ME/Monat nach 10 Monaten. (1 P)

@@ -1,0 +1,30 @@
+id: waldkante-la11-reisewecker
+kurz: Reisewecker
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Ein Reisewecker wird in neuer Verpackung noch einmal auf den Markt gebracht. Die Waldkante GmbH erwartet den monatlichen Absatz
+
+  $$a(t)=(3t+20)\cdot e^{-0{,}25t},\qquad t\ge0.$$
+
+  Dabei ist $t$ die Zeit in Monaten seit dem Verkaufsstart und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).
+teilaufgaben:
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 3
+    text: |
+      Zeigen Sie, dass der Absatz von Anfang an sinkt.
+    loesung: |
+      Produkt- und Kettenregel: $a'(t)=3e^{-0{,}25t}+(3t+20)\cdot(-0{,}25)e^{-0{,}25t}$ (1 P)
+
+      $a'(t)=(-2-0{,}75t)\cdot e^{-0{,}25t}$ (1 P)
+
+      Für $t\ge0$ ist die Klammer negativ und $e^{-0{,}25t}>0$, also $a'(t)<0$. Der Absatz sinkt von Anfang an. (1 P)
+  - checks: [analysis__produktlebenszyklus__03]
+    punkte: 2
+    text: |
+      Jemand sagt: „Die Gleichung $a'(t)=0$ hat für $t\ge0$ keine Lösung. Also gibt es keinen höchsten monatlichen Absatz.“ Der erste Satz stimmt. Beurteilen Sie die Folgerung.
+    loesung: |
+      Die Folgerung ist falsch. Der Absatz sinkt von Anfang an, also liegt der höchste Absatz am Rand, beim Verkaufsstart. (1 P)
+
+      Er beträgt $a(0)=20$ ME/Monat. (1 P)
