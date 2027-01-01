@@ -1,0 +1,37 @@
+id: waldkante-ea10-spielplaetze
+kurz: Spielplätze
+teil: A
+anspruch: 1
+firma: false
+aehnlich: [waldkante-ea2-flohmarkt]
+einleitung: |
+  Ein Spielplatz einer Stadt wird zufällig ausgewählt. Betrachtet werden die Ereignisse $R$: „Der Spielplatz hat eine Rutsche“ und $S$: „Der Spielplatz hat eine Schaukel“.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
+    punkte: 3
+    text: |
+      Zwei der vier Übersetzungen sind falsch. Finden Sie diese und berichtigen Sie jeweils den Term.
+
+      $$
+      \begin{array}{c|l|l}
+       & \text{Der Spielplatz hat …} & \text{Wahrscheinlichkeit} \\ \hline
+      1 & \text{weder Rutsche noch Schaukel.} & P(\overline{R}\cup\overline{S}) \\
+      2 & \text{eine Rutsche, aber keine Schaukel.} & P(R\cap\overline{S}) \\
+      3 & \text{mindestens eines von beiden.} & P(R\cap S) \\
+      4 & \text{höchstens eines von beiden.} & 1-P(R\cap S)
+      \end{array}
+      $$
+    loesung: |
+      Falsch sind 1 und 3. (1 P)
+
+      Zu 1: richtig ist $P(\overline{R}\cap\overline{S})$, auch richtig: $1-P(R\cup S)$. (1 P)
+
+      Zu 3: richtig ist $P(R\cup S)$, auch richtig: $1-P(\overline{R}\cap\overline{S})$. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02]
+    punkte: 2
+    text: |
+      Beschreiben Sie $P(\overline{R}\cup S)$ im Sachzusammenhang. Geben Sie außerdem an, auf welche Spielplätze die Beschreibung nicht zutrifft.
+    loesung: |
+      Wahrscheinlichkeit, dass der Spielplatz keine Rutsche oder eine Schaukel hat (oder beides zutrifft) (1 P)
+
+      Sie trifft nur auf Spielplätze mit Rutsche und ohne Schaukel nicht zu. (1 P)

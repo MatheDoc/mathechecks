@@ -1,0 +1,37 @@
+id: waldkante-ea8-buchstabenkarten
+kurz: Buchstabenkarten
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ea1-kofferschloss]
+einleitung: |
+  Auf acht gleichen Karten stehen die Buchstaben A, B, C, D, E, F, G und H. Eine Karte wird zufällig gezogen. Betrachtet werden die Ereignisse
+
+  $S$: Der Buchstabe ist ein Vokal.
+
+  $T$: Der Buchstabe kommt im Wort BACH vor.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 3
+    text: |
+      Geben Sie die Ereignisse mithilfe von $S$ und $T$ in symbolischer Schreibweise an.
+
+      1. $\lbrace\text{E}\rbrace$
+      2. $\lbrace\text{D},\text{F},\text{G}\rbrace$
+      3. $\lbrace\text{B},\text{C},\text{D},\text{E},\text{F},\text{G},\text{H}\rbrace$
+    loesung: |
+      Mit $S=\lbrace\text{A},\text{E}\rbrace$ und $T=\lbrace\text{A},\text{B},\text{C},\text{H}\rbrace$:
+
+      Zu 1: $S\cap\overline{T}$ (1 P)
+
+      Zu 2: $\overline{S}\cap\overline{T}$, auch richtig: $\overline{S\cup T}$ (1 P)
+
+      Zu 3: Es fehlt nur A, also $\overline{S\cap T}$, auch richtig: $\overline{S}\cup\overline{T}$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Jemand sagt: „$S$ und $\lbrace\text{B},\text{D},\text{F}\rbrace$ können nicht zugleich eintreten. Also ist $\lbrace\text{B},\text{D},\text{F}\rbrace$ das Gegenereignis von $S$.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Der erste Satz stimmt, denn A und E kommen in $\lbrace\text{B},\text{D},\text{F}\rbrace$ nicht vor. (1 P)
+
+      Zum Gegenereignis gehören aber alle Ergebnisse, die nicht in $S$ liegen: $\overline{S}=\lbrace\text{B},\text{C},\text{D},\text{F},\text{G},\text{H}\rbrace$. Die Folgerung ist falsch. (1 P)

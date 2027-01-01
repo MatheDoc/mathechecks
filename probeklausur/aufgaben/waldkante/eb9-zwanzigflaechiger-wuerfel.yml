@@ -1,0 +1,57 @@
+id: waldkante-eb9-zwanzigflaechiger-wuerfel
+kurz: Zwanzigflächiger Würfel
+teil: B
+anspruch: 2
+fest: true
+firma: false
+aehnlich: [waldkante-eb6-zwei-wuerfel, waldkante-eb1-fensterplaetze]
+einleitung: |
+  Ein Spielwürfel hat 20 gleich große Flächen mit den Zahlen 1 bis 20, alle sind gleich wahrscheinlich. Er wird einmal geworfen. Betrachtet werden die Ereignisse
+
+  $A$: Die Zahl ist durch 4 teilbar.
+
+  $B$: Die Zahl ist kleiner als 9.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 3
+    text: |
+      Geben Sie $A$ und $A\cap B$ in aufzählender Mengenschreibweise an und beschreiben Sie das Ereignis $\overline{A}\cap B$ in Worten.
+    loesung: |
+      $A=\lbrace4,8,12,16,20\rbrace$ (1 P)
+
+      $A\cap B=\lbrace4,8\rbrace$ (1 P)
+
+      Die Zahl ist kleiner als 9 und nicht durch 4 teilbar. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Zeigen Sie auf zwei Wegen, dass $P(A\cup B)=0{,}55$ gilt: durch Zählen und mit dem Satz von Sylvester.
+    loesung: |
+      Zählen: $A\cup B=\lbrace1,2,3,4,5,6,7,8,12,16,20\rbrace$ hat 11 Ergebnisse, $\frac{11}{20}=0{,}55$. (1 P)
+
+      $P(A)=\frac{5}{20}=0{,}25$, $P(B)=\frac{8}{20}=0{,}4$ und $P(A\cap B)=\frac{2}{20}=0{,}1$ (1 P)
+
+      $0{,}25+0{,}4-0{,}1=0{,}55$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 4
+    text: |
+      Bei einem Spiel gewinnt Jana, wenn die Zahl durch 4 teilbar oder kleiner als 9 ist, sonst gewinnt Timo. Timo möchte in der Spielregel „kleiner als 9“ die 9 durch eine andere natürliche Zahl ersetzen, sodass beide mit derselben Wahrscheinlichkeit gewinnen. Der Würfel bleibt unverändert. Bestimmen Sie diese Zahl.
+    loesung: |
+      Jana gewinnt bisher bei 11 Zahlen. Damit das Spiel fair ist, müssen es genau 10 sein. (1 P)
+
+      Die Grenze muss also kleiner werden. Mit „kleiner als 8“ ändert sich nichts, denn die 8 ist durch 4 teilbar. (1 P)
+
+      Mit „kleiner als 7“ gewinnt Jana bei 1 bis 6 und bei 8, 12, 16 und 20. (1 P)
+
+      Das sind 10 Zahlen. Die 9 muss durch 7 ersetzt werden. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 3
+    optional: true
+    text: |
+      $C$ ist das Ereignis, dass die Zahl durch $t$ teilbar ist. Es gilt $P(C)=0{,}15$. Bestimmen Sie die natürliche Zahl $t$ und berechnen Sie die Wahrscheinlichkeit, dass die Zahl weder durch 4 noch durch $t$ teilbar ist.
+    loesung: |
+      $0{,}15\cdot20=3$: Genau drei der Zahlen 1 bis 20 sind durch $t$ teilbar. (1 P)
+
+      Das gilt nur für $t=6$ mit 6, 12 und 18, denn für $t\le5$ sind es mindestens vier Zahlen und für $t\ge7$ höchstens zwei. (1 P)
+
+      Durch 4 oder 6 teilbar sind 4, 6, 8, 12, 16, 18 und 20, also 7 Zahlen: $1-\frac{7}{20}=0{,}65$ (1 P)

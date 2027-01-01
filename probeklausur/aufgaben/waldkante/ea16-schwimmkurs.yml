@@ -1,0 +1,27 @@
+id: waldkante-ea16-schwimmkurs
+kurz: Schwimmkurs
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ea7-ferienlager, waldkante-eb4-solaranlage-und-waermepumpe]
+einleitung: |
+  An einem Schwimmkurs nehmen 40 Kinder teil. Ein Kind wird zufällig ausgewählt. Es hat mit der Wahrscheinlichkeit 0,7 schon das Seepferdchen und mit der Wahrscheinlichkeit 0,45 eine eigene Schwimmbrille.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie, wie viele Kinder mindestens und wie viele höchstens beides haben, also Seepferdchen und Schwimmbrille.
+    loesung: |
+      Das Seepferdchen haben $0{,}7\cdot40=28$ Kinder, eine Schwimmbrille $0{,}45\cdot40=18$ Kinder. (1 P)
+
+      Höchstens 18 Kinder: Dann haben alle Kinder mit Schwimmbrille auch das Seepferdchen. (1 P)
+
+      Mindestens $28+18-40=6$ Kinder, denn es gibt nur 40 Kinder. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 2
+    text: |
+      Am Ende des Kurses soll die Wahrscheinlichkeit, dass ein zufällig ausgewähltes Kind das Seepferdchen hat, 0,9 betragen. Berechnen Sie, wie viele Kinder es dafür im Kurs noch schaffen müssen.
+    loesung: |
+      Dann haben $0{,}9\cdot40=36$ Kinder das Seepferdchen. (1 P)
+
+      $36-28=8$ Kinder müssen es noch schaffen. (1 P)

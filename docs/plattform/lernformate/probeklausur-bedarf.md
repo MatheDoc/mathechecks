@@ -9,7 +9,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Binomialverteilung | 9 | 0 | 0 |
 | Mehrstufige Zufallsexperimente | 5 | 0 | 0 |
 | Bedingte Wahrscheinlichkeiten | 7 | 0 | 0 |
-| Zufallsexperimente und Wahrscheinlichkeiten | 6 | 7 | 2 |
+| Zufallsexperimente und Wahrscheinlichkeiten | 6 | 0 | 0 |
 | Zufallsgrößen | 5 | 4 | 2 |
 | Hypothesentests | 3 | 0 | 1 |
 | Ganzrationale ökonomische Funktionen | 6 | 0 | 0 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 42 | 28 |
+| **gesamt** | 136 | 35 | 26 |
 
 ## Binomialverteilung
 
@@ -69,12 +69,12 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Ereignisse | A | 1 | 2 | 2 |  |
-| 2 | Notation von Wahrscheinlichkeiten | A | 1 | 2 | 2 |  |
-| 3 | Relative Häufigkeit | A und B | 3 | 4 | – | – |
-| 4 | Gesetz der großen Zahlen | A und B | 2 | 2 | 1 | 1 |
-| 5 | Gegenwahrscheinlichkeit + Sylvester | A und B | 3 | 2 | – | 1 |
-| 6 | Venn-Diagramm | A | 1 | 2 | 2 |  |
+| 1 | Ereignisse | A | 3 | 3 | – |  |
+| 2 | Notation von Wahrscheinlichkeiten | A | 3 | 4 | – |  |
+| 3 | Relative Häufigkeit | A und B | 4 | 8 | – | – |
+| 4 | Gesetz der großen Zahlen | A und B | 4 | 5 | – | – |
+| 5 | Gegenwahrscheinlichkeit + Sylvester | A und B | 5 | 6 | – | – |
+| 6 | Venn-Diagramm | A | 3 | 3 | – |  |
 
 ## Zufallsgrößen
 

@@ -1,0 +1,41 @@
+id: waldkante-eb11-sportverein
+kurz: Sportverein
+teil: B
+anspruch: 2
+firma: false
+aehnlich: [waldkante-eb4-solaranlage-und-waermepumpe, waldkante-ea16-schwimmkurs]
+einleitung: |
+  In einem Sportverein trainieren 64,2 % der Mitglieder jede Woche ($T$). 26,9 % der Mitglieder haben ein Ehrenamt ($E$). 48,5 % der Mitglieder trainieren jede Woche und haben kein Ehrenamt. Ein Mitglied wird zufällig ausgewählt.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass das Mitglied weder jede Woche trainiert noch ein Ehrenamt hat.
+    loesung: |
+      $P(T\cap E)=0{,}642-0{,}485=0{,}157$ (1 P)
+
+      $P(T\cup E)=0{,}642+0{,}269-0{,}157=0{,}754$ (1 P)
+
+      $P(\overline{T}\cap\overline{E})=1-0{,}754=0{,}246$ (1 P)
+
+      Auch richtig: $P(T\cup E)=0{,}485+0{,}269=0{,}754$ (zwei Punkte für diesen Schritt)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      Betrachtet wird die Wahrscheinlichkeit, dass höchstens eines von beidem zutrifft. Geben Sie diese Wahrscheinlichkeit in symbolischer Schreibweise an und berechnen Sie sie.
+    loesung: |
+      $P(\overline{T}\cup\overline{E})$, auch richtig: $1-P(T\cap E)$ (1 P)
+
+      $1-(0{,}642-0{,}485)=1-0{,}157=0{,}843$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 4
+    text: |
+      In einem anderen Verein trainieren 71 % der Mitglieder jede Woche und 38 % haben ein Ehrenamt. Begründen Sie, dass dort auf mindestens 9 % der Mitglieder beides zutrifft. Bestimmen Sie außerdem, wie groß der Anteil der Mitglieder höchstens sein kann, auf die keines von beidem zutrifft.
+    loesung: |
+      $0{,}71+0{,}38=1{,}09$, und $P(T\cup E)$ ist höchstens 1. (1 P)
+
+      $P(T\cap E)=1{,}09-P(T\cup E)\ge0{,}09$ (1 P)
+
+      Am meisten Mitglieder ohne beides gibt es, wenn alle mit Ehrenamt auch jede Woche trainieren. (1 P)
+
+      Dann ist $P(T\cup E)=0{,}71$, der Anteil beträgt höchstens 29 %. (1 P)

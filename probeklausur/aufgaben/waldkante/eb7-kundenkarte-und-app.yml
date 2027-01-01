@@ -1,0 +1,67 @@
+id: waldkante-eb7-kundenkarte-und-app
+kurz: Kundenkarte und App
+teil: B
+anspruch: 2
+fest: true
+firma: kurz
+aehnlich: [waldkante-eb5-wandern-und-radfahren, waldkante-eb4-solaranlage-und-waermepumpe]
+einleitung: |
+  Die Waldkante GmbH hat 1 250 Personen aus ihrer Kundschaft befragt. 575 haben eine Kundenkarte ($K$), 330 von ihnen nutzen die App ($A$) nicht. 760 Personen haben eine Kundenkarte oder nutzen die App (oder beides). Eine der befragten Personen wird zufällig ausgewählt.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einem Venn-Diagramm dar und geben Sie zu jeder der vier Teilflächen die Wahrscheinlichkeit an.
+
+      [Zur Kontrolle: $P(K\cap A)=0{,}196$]
+    loesung: |
+      Nur Kundenkarte: $\frac{330}{1\,250}=0{,}264$ (1 P)
+
+      Beides: $\frac{575-330}{1\,250}=\frac{245}{1\,250}=0{,}196$ (1 P)
+
+      Nur App: $\frac{760-575}{1\,250}=0{,}148$; keines von beiden: $\frac{1\,250-760}{1\,250}=0{,}392$ (1 P)
+
+      Venn-Diagramm mit beschrifteten Kreisen und den vier Werten an der richtigen Stelle (1 P)
+
+      ![Venn-Diagramm zur Lösung](eb7-kundenkarte-und-app-loesung.png){width=45 %}\ 
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Berechnen Sie $P(A)$. Beschreiben Sie $P(\overline{K}\cup\overline{A})$ im Sachzusammenhang und berechnen Sie den Wert.
+    loesung: |
+      $P(A)=0{,}196+0{,}148=0{,}344$ (1 P)
+
+      Wahrscheinlichkeit, dass die Person nicht beides hat, also höchstens eines von beidem. Auch richtig: dass sie keine Kundenkarte hat oder die App nicht nutzt (oder beides). (1 P)
+
+      $1-P(K\cap A)=1-0{,}196=0{,}804$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Zur Wahl stehen zwei Aktionen: Entweder erhalten alle Personen, auf die genau eines von beidem zutrifft, einen Gutschein über 5 €, oder alle Personen mit App erhalten einen Gutschein über 4 €. Berechnen Sie, welche Aktion bei 8 000 Personen mit denselben Anteilen teurer ist und um wie viel.
+    loesung: |
+      Genau eines: $0{,}264+0{,}148=0{,}412$, Kosten $0{,}412\cdot8\,000\cdot5=16\,480$ € (1 P)
+
+      App: $0{,}344\cdot8\,000\cdot4=11\,008$ € (1 P)
+
+      Die erste Aktion ist um 5 472 € teurer. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Ein Jahr später steht in einem Bericht: „50 % haben eine Kundenkarte, 45 % nutzen die App, auf 30 % trifft beides zu und auf 30 % keines von beiden.“ Prüfen Sie, ob diese Angaben zusammenpassen.
+    loesung: |
+      $P(K\cup A)=0{,}5+0{,}45-0{,}3=0{,}65$ (1 P)
+
+      Keines von beiden: $1-0{,}65=0{,}35$ (1 P)
+
+      Im Bericht stehen 30 %, die Angaben passen nicht zusammen. (1 P)
+
+      Auch richtig: Nur Kundenkarte 20 %, nur App 15 %, beides 30 % und keines 30 % ergeben zusammen 95 % statt 100 %.
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 2
+    optional: true
+    text: |
+      In einer Filiale nutzen 18 von 40 Befragten die App. Beurteilen Sie, ob man daraus schließen kann, dass die App dort beliebter ist als insgesamt.
+    loesung: |
+      $\frac{18}{40}=0{,}45$ ist größer als $0{,}344$. (1 P)
+
+      Bei nur 40 Personen kann eine solche Abweichung aber Zufall sein, der Schluss ist nicht sicher. (1 P)

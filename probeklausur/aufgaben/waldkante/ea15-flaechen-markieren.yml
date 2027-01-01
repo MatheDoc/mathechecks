@@ -1,0 +1,33 @@
+id: waldkante-ea15-flaechen-markieren
+kurz: Flächen markieren
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ea6-markierte-flaechen]
+einleitung: |
+  Ein Venn-Diagramm besteht aus einem Rechteck für die Ergebnismenge und zwei Kreisen für die Ereignisse $A$ und $B$, die sich überlappen.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Skizzieren Sie drei solche Venn-Diagramme und markieren Sie darin jeweils die Fläche zu dem Ereignis.
+
+      1. $A\cup\overline{B}$
+      2. $\overline{A}\cap\overline{B}$
+      3. Genau eines der Ereignisse $A$ und $B$ tritt ein.
+    loesung: |
+      Zu 1: alles außer dem Teil von $B$, der nicht zu $A$ gehört (1 P)
+
+      Zu 2: die Fläche außerhalb beider Kreise (1 P)
+
+      Zu 3: beide Kreise ohne die Überlappung (1 P)
+
+      ![Drei Venn-Diagramme zur Lösung](ea15-flaechen-markieren-loesung.png){width=95 %}\ 
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Die Flächen zu 2 und 3 werden zusammengefasst. Beschreiben Sie das zugehörige Ereignis in Worten und geben Sie es in symbolischer Schreibweise an.
+    loesung: |
+      Höchstens eines der beiden Ereignisse tritt ein. (1 P)
+
+      $\overline{A\cap B}$, auch richtig: $\overline{A}\cup\overline{B}$ (1 P)

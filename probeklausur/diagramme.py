@@ -316,3 +316,37 @@ def venn(name, bilder, namen=("A", "B"), breite=3.3):
 
 venn("ea6-markierte-flaechen.png", [("I", ["b"], {}), ("II", ["ab", "b", "o"], {}), ("III", ["ab", "o"], {})])
 venn("eb5-wandern-und-radfahren.png", [("", [], {"a": "148", "ab": "92", "b": "76", "o": "84"})], namen=("W", "R"), breite=4)
+
+
+def drei_kurven(name):
+    """Relative Häufigkeiten dreier Glücksräder; Kurve III springt absichtlich nach 400 Drehungen."""
+    import matplotlib.pyplot as plt
+    zufall = np.random.default_rng(7)
+    n = np.arange(1, 601)
+    kurven = []
+    for titel, p in (("I", 0.7), ("II", 0.2), ("III", 0.4)):
+        treffer = zufall.permutation(np.arange(600) < 600 * p)
+        kurven.append((titel, np.cumsum(treffer) / n))
+    h = kurven[2][1]
+    h[410:] += 0.6 - h[410]
+    h[400:411] = np.linspace(h[400], 0.6, 11)
+    fig, ax = plt.subplots(figsize=(9, 5))
+    for titel, werte in kurven:
+        ax.plot(n[9:], werte[9:], "k", lw=1.6)
+        ax.text(608, werte[-1], titel, va="center", fontsize=14)
+    ax.set(xlim=(0, 600), ylim=(0, 1), xlabel="Anzahl $n$ der Drehungen", ylabel="relative Häufigkeit")
+    ax.set_xticks(range(0, 601, 100))
+    ax.set_yticks(np.arange(0, 1.01, 0.1), [f"{y:.1f}".replace(".", ",") for y in np.arange(0, 1.01, 0.1)])
+    ax.xaxis.label.set_size(13)
+    ax.yaxis.label.set_size(13)
+    ax.tick_params(labelsize=12)
+    ax.grid(color="0.85", lw=0.8)
+    fig.savefig(OUT / name, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+drei_kurven("ea12-drei-kurven.png")
+venn("ea14-venn-mit-unbekannter.png", [("", [], {"a": "$2x$", "ab": "$x$", "b": "0,2", "o": "0,35"})], breite=4)
+venn("ea15-flaechen-markieren-loesung.png", [("1", ["a", "ab", "o"], {}), ("2", ["o"], {}), ("3", ["a", "b"], {})])
+venn("eb7-kundenkarte-und-app-loesung.png", [("", [], {"a": "0,264", "ab": "0,196", "b": "0,148", "o": "0,392"})],
+     namen=("K", "A"), breite=5.4)

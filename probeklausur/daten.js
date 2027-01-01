@@ -1047,6 +1047,35 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ea10-spielplaetze",
+   "kurz": "Spielplätze",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ea2-flohmarkt"
+   ],
+   "einleitung": "Ein Spielplatz einer Stadt wird zufällig ausgewählt. Betrachtet werden die Ereignisse $R$: „Der Spielplatz hat eine Rutsche“ und $S$: „Der Spielplatz hat eine Schaukel“.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "text": "Zwei der vier Übersetzungen sind falsch. Finden Sie diese und berichtigen Sie jeweils den Term.\n\n$$\n\\begin{array}{c|l|l}\n & \\text{Der Spielplatz hat …} & \\text{Wahrscheinlichkeit} \\\\ \\hline\n1 & \\text{weder Rutsche noch Schaukel.} & P(\\overline{R}\\cup\\overline{S}) \\\\\n2 & \\text{eine Rutsche, aber keine Schaukel.} & P(R\\cap\\overline{S}) \\\\\n3 & \\text{mindestens eines von beiden.} & P(R\\cap S) \\\\\n4 & \\text{höchstens eines von beiden.} & 1-P(R\\cap S)\n\\end{array}\n$$\n",
+     "loesung": "Falsch sind 1 und 3. (1 P)\n\nZu 1: richtig ist $P(\\overline{R}\\cap\\overline{S})$, auch richtig: $1-P(R\\cup S)$. (1 P)\n\nZu 3: richtig ist $P(R\\cup S)$, auch richtig: $1-P(\\overline{R}\\cap\\overline{S})$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 2,
+     "text": "Beschreiben Sie $P(\\overline{R}\\cup S)$ im Sachzusammenhang. Geben Sie außerdem an, auf welche Spielplätze die Beschreibung nicht zutrifft.\n",
+     "loesung": "Wahrscheinlichkeit, dass der Spielplatz keine Rutsche oder eine Schaukel hat (oder beides zutrifft) (1 P)\n\nSie trifft nur auf Spielplätze mit Rutsche und ohne Schaukel nicht zu. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ea2-flohmarkt",
    "kurz": "Flohmarkt",
    "teil": "A",
@@ -2520,6 +2549,172 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-ea11-gleich-oder-verschieden",
+   "kurz": "Gleich oder verschieden?",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "$A$ und $B$ sind zwei Ereignisse eines Zufallsexperiments.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "text": "Je zwei der sechs Terme geben immer dieselbe Wahrscheinlichkeit an. Ordnen Sie die Terme einander zu.\n\n$$\n\\begin{array}{ll}\n\\text{I: } P(\\overline{A\\cup B}) & \\text{IV: } P(\\overline{A}\\cup\\overline{B}) \\\\\n\\text{II: } 1-P(A\\cap B) & \\text{V: } P(\\overline{A}\\cap\\overline{B}) \\\\\n\\text{III: } P(A)-P(A\\cap B) & \\text{VI: } P(A\\cap\\overline{B})\n\\end{array}\n$$\n",
+     "loesung": "I und V: keines der beiden Ereignisse tritt ein. (1 P)\n\nII und IV: nicht beide Ereignisse treten ein. (1 P)\n\nIII und VI: $A$ tritt ein, $B$ nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 2,
+     "text": "Jemand behauptet: „Auch $P(A)-P(B)$ gibt immer die Wahrscheinlichkeit an, dass $A$ eintritt und $B$ nicht.“ Widerlegen Sie diese Aussage.\n",
+     "loesung": "Ist $B$ wahrscheinlicher als $A$, zum Beispiel $P(A)=0{,}3$ und $P(B)=0{,}5$, dann ist die Differenz negativ. (1 P)\n\nEine Wahrscheinlichkeit kann aber nicht negativ sein. (1 P)\n\nAuch richtig: Mit $P(B)$ wird auch der Teil von $B$ abgezogen, der gar nicht zu $A$ gehört. Abziehen darf man nur $P(A\\cap B)$ (je Gedanke ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ea12-drei-kurven",
+   "kurz": "Drei Kurven",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Drei verschiedene Glücksräder werden je 600-mal gedreht. Das Diagramm soll die relative Häufigkeit von „Rot“ nach $n$ Drehungen zeigen. Eine der drei Kurven ist aber falsch gezeichnet.\n\n![Relative Häufigkeit von „Rot“ bei drei Glücksrädern](ea12-drei-kurven.png){width=72 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie an, welche Kurve falsch ist, und begründen Sie Ihre Wahl.\n",
+     "loesung": "Kurve III ist falsch. Dort springt die relative Häufigkeit nach 400 Drehungen plötzlich von etwa $0{,}4$ auf etwa $0{,}6$. (1 P)\n\nNach so vielen Drehungen ändern wenige weitere die relative Häufigkeit kaum: Aus 160 von 400 werden nach 10 weiteren Drehungen höchstens 170 von 410, also nur etwa $0{,}41$. (1 P)\n\nFür den zweiten Punkt genügt die Begründung in Worten.\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie für die beiden anderen Glücksräder einen Schätzwert für die Wahrscheinlichkeit von „Rot“ an. Begründen Sie, warum sich dafür der rechte Rand des Diagramms besser eignet als der linke.\n",
+     "loesung": "Kurve I: etwa $0{,}7$ (1 P)\n\nKurve II: etwa $0{,}2$ (1 P)\n\nBei wenigen Drehungen schwankt die relative Häufigkeit stark, bei vielen bleibt sie in der Nähe der Wahrscheinlichkeit. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ea13-abstand-zur-haelfte",
+   "kurz": "Abstand zur Hälfte",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Eine faire Münze wird 200-mal geworfen, dabei fällt 108-mal Kopf. Bei 1 800 weiteren Würfen fällt 912-mal Kopf.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die relative Häufigkeit von Kopf nach 200 Würfen und nach allen 2 000 Würfen. Geben Sie jeweils auch an, um wie viel die Anzahl von Kopf von der Hälfte der Würfe abweicht.\n",
+     "loesung": "Nach 200 Würfen: $\\frac{108}{200}=0{,}54$ (1 P)\n\nNach 2 000 Würfen: $\\frac{108+912}{2\\,000}=\\frac{1\\,020}{2\\,000}=0{,}51$ (1 P)\n\nAbweichungen: $108-100=8$ und $1\\,020-1\\,000=20$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 2,
+     "text": "Jemand sagt: „Je öfter man wirft, desto näher liegt die Anzahl von Kopf an der Hälfte der Würfe.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Hier ist die Abweichung der Anzahl von 8 auf 20 gewachsen, die Aussage stimmt also nicht. (1 P)\n\nNur die relative Häufigkeit liegt bei sehr vielen Würfen meist nahe bei $0{,}5$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ea14-venn-mit-unbekannter",
+   "kurz": "Venn-Diagramm mit Unbekannter",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In jeder Teilfläche des Venn-Diagramms steht die zugehörige Wahrscheinlichkeit. $x$ ist eine Zahl.\n\n![Venn-Diagramm mit einer Unbekannten](ea14-venn-mit-unbekannter.png){width=45 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie $x$ sowie $P(A)$ und $P(B)$.\n",
+     "loesung": "Alle Teilflächen ergeben zusammen 1: $2x+x+0{,}2+0{,}35=1$ (1 P)\n\n$3x=0{,}45$, also $x=0{,}15$ (1 P)\n\n$P(A)=3x=0{,}45$ und $P(B)=0{,}15+0{,}2=0{,}35$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 2,
+     "text": "Für zwei andere Ereignisse $C$ und $D$ gilt $P(C)=0{,}6$ und $P(C\\cup D)=0{,}7$. Außerdem ist $P(C\\cap D)$ doppelt so groß wie $P(C\\cap\\overline{D})$. Bestimmen Sie $P(D)$.\n",
+     "loesung": "$P(C)=0{,}6$ teilt sich im Verhältnis 2 zu 1 auf, also ist $P(C\\cap D)=0{,}4$. (1 P)\n\nNur in $D$ liegen $0{,}7-0{,}6=0{,}1$, also ist $P(D)=0{,}4+0{,}1=0{,}5$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ea15-flaechen-markieren",
+   "kurz": "Flächen markieren",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ea6-markierte-flaechen"
+   ],
+   "einleitung": "Ein Venn-Diagramm besteht aus einem Rechteck für die Ergebnismenge und zwei Kreisen für die Ereignisse $A$ und $B$, die sich überlappen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Skizzieren Sie drei solche Venn-Diagramme und markieren Sie darin jeweils die Fläche zu dem Ereignis.\n\n1. $A\\cup\\overline{B}$\n2. $\\overline{A}\\cap\\overline{B}$\n3. Genau eines der Ereignisse $A$ und $B$ tritt ein.\n",
+     "loesung": "Zu 1: alles außer dem Teil von $B$, der nicht zu $A$ gehört (1 P)\n\nZu 2: die Fläche außerhalb beider Kreise (1 P)\n\nZu 3: beide Kreise ohne die Überlappung (1 P)\n\n![Drei Venn-Diagramme zur Lösung](ea15-flaechen-markieren-loesung.png){width=95 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 2,
+     "text": "Die Flächen zu 2 und 3 werden zusammengefasst. Beschreiben Sie das zugehörige Ereignis in Worten und geben Sie es in symbolischer Schreibweise an.\n",
+     "loesung": "Höchstens eines der beiden Ereignisse tritt ein. (1 P)\n\n$\\overline{A\\cap B}$, auch richtig: $\\overline{A}\\cup\\overline{B}$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ea16-schwimmkurs",
+   "kurz": "Schwimmkurs",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ea7-ferienlager",
+    "waldkante-eb4-solaranlage-und-waermepumpe"
+   ],
+   "einleitung": "An einem Schwimmkurs nehmen 40 Kinder teil. Ein Kind wird zufällig ausgewählt. Es hat mit der Wahrscheinlichkeit 0,7 schon das Seepferdchen und mit der Wahrscheinlichkeit 0,45 eine eigene Schwimmbrille.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, wie viele Kinder mindestens und wie viele höchstens beides haben, also Seepferdchen und Schwimmbrille.\n",
+     "loesung": "Das Seepferdchen haben $0{,}7\\cdot40=28$ Kinder, eine Schwimmbrille $0{,}45\\cdot40=18$ Kinder. (1 P)\n\nHöchstens 18 Kinder: Dann haben alle Kinder mit Schwimmbrille auch das Seepferdchen. (1 P)\n\nMindestens $28+18-40=6$ Kinder, denn es gibt nur 40 Kinder. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 2,
+     "text": "Am Ende des Kurses soll die Wahrscheinlichkeit, dass ein zufällig ausgewähltes Kind das Seepferdchen hat, 0,9 betragen. Berechnen Sie, wie viele Kinder es dafür im Kurs noch schaffen müssen.\n",
+     "loesung": "Dann haben $0{,}9\\cdot40=36$ Kinder das Seepferdchen. (1 P)\n\n$36-28=8$ Kinder müssen es noch schaffen. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ea3-fundbuero",
    "kurz": "Fundbüro",
    "teil": "A",
@@ -2705,6 +2900,61 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "In der nächsten Woche werden 200 andere Kinder erwartet. Geben Sie an, wie viele von ihnen ungefähr Müsli essen werden, und erläutern Sie, warum die tatsächliche Anzahl davon abweichen kann.\n",
      "loesung": "$200\\cdot\\frac{33}{50}=132$, also ungefähr 132 Kinder (1 P)\n\nDer Anteil bei 50 Kindern ist nur ein Schätzwert, und auch bei 200 Kindern schwankt der Anteil zufällig. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ea8-buchstabenkarten",
+   "kurz": "Buchstabenkarten",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ea1-kofferschloss"
+   ],
+   "einleitung": "Auf acht gleichen Karten stehen die Buchstaben A, B, C, D, E, F, G und H. Eine Karte wird zufällig gezogen. Betrachtet werden die Ereignisse\n\n$S$: Der Buchstabe ist ein Vokal.\n\n$T$: Der Buchstabe kommt im Wort BACH vor.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie die Ereignisse mithilfe von $S$ und $T$ in symbolischer Schreibweise an.\n\n1. $\\lbrace\\text{E}\\rbrace$\n2. $\\lbrace\\text{D},\\text{F},\\text{G}\\rbrace$\n3. $\\lbrace\\text{B},\\text{C},\\text{D},\\text{E},\\text{F},\\text{G},\\text{H}\\rbrace$\n",
+     "loesung": "Mit $S=\\lbrace\\text{A},\\text{E}\\rbrace$ und $T=\\lbrace\\text{A},\\text{B},\\text{C},\\text{H}\\rbrace$:\n\nZu 1: $S\\cap\\overline{T}$ (1 P)\n\nZu 2: $\\overline{S}\\cap\\overline{T}$, auch richtig: $\\overline{S\\cup T}$ (1 P)\n\nZu 3: Es fehlt nur A, also $\\overline{S\\cap T}$, auch richtig: $\\overline{S}\\cup\\overline{T}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 2,
+     "text": "Jemand sagt: „$S$ und $\\lbrace\\text{B},\\text{D},\\text{F}\\rbrace$ können nicht zugleich eintreten. Also ist $\\lbrace\\text{B},\\text{D},\\text{F}\\rbrace$ das Gegenereignis von $S$.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Der erste Satz stimmt, denn A und E kommen in $\\lbrace\\text{B},\\text{D},\\text{F}\\rbrace$ nicht vor. (1 P)\n\nZum Gegenereignis gehören aber alle Ergebnisse, die nicht in $S$ liegen: $\\overline{S}=\\lbrace\\text{B},\\text{C},\\text{D},\\text{F},\\text{G},\\text{H}\\rbrace$. Die Folgerung ist falsch. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-ea9-gegenteil-gesucht",
+   "kurz": "Gegenteil gesucht",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Drei Würfel werden geworfen. Zu drei Ereignissen hat jemand das Gegenereignis aufgeschrieben, jedes Mal falsch:\n\n$$\n\\begin{array}{l|l}\n\\text{Ereignis} & \\text{falsches Gegenereignis} \\\\ \\hline\nA\\text{: Alle Würfel zeigen eine 6.} & \\text{Kein Würfel zeigt eine 6.} \\\\\nB\\text{: Mindestens zwei Würfel zeigen eine 1.} & \\text{Höchstens zwei Würfel zeigen eine 1.} \\\\\nC\\text{: Die Summe der Zahlen ist größer als 10.} & \\text{Die Summe der Zahlen ist kleiner als 10.}\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie für $A$ und für $C$ jeweils drei gewürfelte Zahlen an, bei denen weder das Ereignis noch das falsche Gegenereignis eintritt.\n",
+     "loesung": "Zu $A$: zum Beispiel 6, 6 und 2, also ein oder zwei Sechsen (1 P)\n\nZu $C$: zum Beispiel 5, 3 und 2, also die Summe 10 (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie zu $A$, $B$ und $C$ das richtige Gegenereignis in Worten an.\n",
+     "loesung": "$\\overline{A}$: Mindestens ein Würfel zeigt keine 6. (1 P)\n\n$\\overline{B}$: Höchstens ein Würfel zeigt eine 1. (1 P)\n\n$\\overline{C}$: Die Summe der Zahlen ist höchstens 10. (1 P)\n"
     }
    ]
   },
@@ -8838,6 +9088,84 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-eb10-paketdienste",
+   "kurz": "Paketdienste",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ea4-walnussschale",
+    "waldkante-eb3-zufallsgenerator"
+   ],
+   "einleitung": "Ein Verbrauchermagazin untersucht, wie viele Pakete verschiedene Paketdienste pünktlich zustellen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 3,
+     "text": "Bei Dienst P waren in der Stadt 1 674 von 1 800 Paketen pünktlich, auf dem Land 498 von 600. Schätzen Sie, wie viele von 5 000 Paketen dieses Dienstes pünktlich ankommen, wenn sich die Pakete genauso auf Stadt und Land verteilen.\n",
+     "loesung": "Insgesamt waren $1\\,674+498=2\\,172$ von 2 400 Paketen pünktlich. (1 P)\n\n$\\frac{2\\,172}{2\\,400}=0{,}905$ (1 P)\n\n$5\\,000\\cdot0{,}905=4\\,525$, also ungefähr 4 525 Pakete (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 2,
+     "text": "Bei Dienst P waren in der Stadt 93 % von 1 800 Paketen pünktlich, auf dem Land 83 % von 600. Jemand bildet den Mittelwert und sagt: „Insgesamt waren 88 % pünktlich.“ Erläutern Sie den Fehler und geben Sie an, unter welcher Bedingung die Rechnung richtig wäre.\n",
+     "loesung": "In der Stadt wurden dreimal so viele Pakete untersucht. Der Wert 93 % muss deshalb stärker zählen. (1 P)\n\nDer Mittelwert wäre richtig, wenn in der Stadt und auf dem Land gleich viele Pakete untersucht worden wären. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 4,
+     "text": "Bei Dienst Q waren alle 12 untersuchten Pakete pünktlich, bei Dienst R 1 425 von 1 500. Berechnen Sie für beide Dienste, wie groß die relative Häufigkeit wäre, wenn zwei weitere Pakete untersucht würden und beide zu spät kämen. Beurteilen Sie damit die Aussage: „Dienst Q ist zuverlässiger, denn er liefert immer pünktlich.“\n",
+     "loesung": "Dienst Q: von $1$ auf $\\frac{12}{14}\\approx0{,}857$ (1 P)\n\nDienst R: von $0{,}95$ auf $\\frac{1\\,425}{1\\,502}\\approx0{,}949$ (1 P)\n\nBei Q ändern schon zwei Pakete das Ergebnis stark, 12 Pakete sind zu wenige für einen verlässlichen Schätzwert. (1 P)\n\nDie Aussage lässt sich nicht begründen. Verlässlich ist nur der Wert für Dienst R. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-eb11-sportverein",
+   "kurz": "Sportverein",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-eb4-solaranlage-und-waermepumpe",
+    "waldkante-ea16-schwimmkurs"
+   ],
+   "einleitung": "In einem Sportverein trainieren 64,2 % der Mitglieder jede Woche ($T$). 26,9 % der Mitglieder haben ein Ehrenamt ($E$). 48,5 % der Mitglieder trainieren jede Woche und haben kein Ehrenamt. Ein Mitglied wird zufällig ausgewählt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass das Mitglied weder jede Woche trainiert noch ein Ehrenamt hat.\n",
+     "loesung": "$P(T\\cap E)=0{,}642-0{,}485=0{,}157$ (1 P)\n\n$P(T\\cup E)=0{,}642+0{,}269-0{,}157=0{,}754$ (1 P)\n\n$P(\\overline{T}\\cap\\overline{E})=1-0{,}754=0{,}246$ (1 P)\n\nAuch richtig: $P(T\\cup E)=0{,}485+0{,}269=0{,}754$ (zwei Punkte für diesen Schritt)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 2,
+     "text": "Betrachtet wird die Wahrscheinlichkeit, dass höchstens eines von beidem zutrifft. Geben Sie diese Wahrscheinlichkeit in symbolischer Schreibweise an und berechnen Sie sie.\n",
+     "loesung": "$P(\\overline{T}\\cup\\overline{E})$, auch richtig: $1-P(T\\cap E)$ (1 P)\n\n$1-(0{,}642-0{,}485)=1-0{,}157=0{,}843$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 4,
+     "text": "In einem anderen Verein trainieren 71 % der Mitglieder jede Woche und 38 % haben ein Ehrenamt. Begründen Sie, dass dort auf mindestens 9 % der Mitglieder beides zutrifft. Bestimmen Sie außerdem, wie groß der Anteil der Mitglieder höchstens sein kann, auf die keines von beidem zutrifft.\n",
+     "loesung": "$0{,}71+0{,}38=1{,}09$, und $P(T\\cup E)$ ist höchstens 1. (1 P)\n\n$P(T\\cap E)=1{,}09-P(T\\cup E)\\ge0{,}09$ (1 P)\n\nAm meisten Mitglieder ohne beides gibt es, wenn alle mit Ehrenamt auch jede Woche trainieren. (1 P)\n\nDann ist $P(T\\cup E)=0{,}71$, der Anteil beträgt höchstens 29 %. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-eb2-reparaturauftraege",
    "kurz": "Reparaturaufträge",
    "teil": "B",
@@ -8999,6 +9327,174 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "$D$ ist das Ereignis, dass das Produkt der Augenzahlen ungerade ist. Begründen Sie, dass $A\\cap D=\\emptyset$ gilt.\n",
      "loesung": "Die Summe 5 ist ungerade, also ist eine der Zahlen gerade und die andere ungerade. (1 P)\n\nDann ist das Produkt gerade. $A$ und $D$ können nicht zugleich eintreten. (1 P)\n\nAuch richtig: Die Produkte der vier Ergebnisse aus $A$ sind 4, 6, 6 und 4, also alle gerade.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-eb7-kundenkarte-und-app",
+   "kurz": "Kundenkarte und App",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-eb5-wandern-und-radfahren",
+    "waldkante-eb4-solaranlage-und-waermepumpe"
+   ],
+   "einleitung": "Die Waldkante GmbH hat 1 250 Personen aus ihrer Kundschaft befragt. 575 haben eine Kundenkarte ($K$), 330 von ihnen nutzen die App ($A$) nicht. 760 Personen haben eine Kundenkarte oder nutzen die App (oder beides). Eine der befragten Personen wird zufällig ausgewählt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem Venn-Diagramm dar und geben Sie zu jeder der vier Teilflächen die Wahrscheinlichkeit an.\n\n[Zur Kontrolle: $P(K\\cap A)=0{,}196$]\n",
+     "loesung": "Nur Kundenkarte: $\\frac{330}{1\\,250}=0{,}264$ (1 P)\n\nBeides: $\\frac{575-330}{1\\,250}=\\frac{245}{1\\,250}=0{,}196$ (1 P)\n\nNur App: $\\frac{760-575}{1\\,250}=0{,}148$; keines von beiden: $\\frac{1\\,250-760}{1\\,250}=0{,}392$ (1 P)\n\nVenn-Diagramm mit beschrifteten Kreisen und den vier Werten an der richtigen Stelle (1 P)\n\n![Venn-Diagramm zur Lösung](eb7-kundenkarte-und-app-loesung.png){width=45 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie $P(A)$. Beschreiben Sie $P(\\overline{K}\\cup\\overline{A})$ im Sachzusammenhang und berechnen Sie den Wert.\n",
+     "loesung": "$P(A)=0{,}196+0{,}148=0{,}344$ (1 P)\n\nWahrscheinlichkeit, dass die Person nicht beides hat, also höchstens eines von beidem. Auch richtig: dass sie keine Kundenkarte hat oder die App nicht nutzt (oder beides). (1 P)\n\n$1-P(K\\cap A)=1-0{,}196=0{,}804$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Zur Wahl stehen zwei Aktionen: Entweder erhalten alle Personen, auf die genau eines von beidem zutrifft, einen Gutschein über 5 €, oder alle Personen mit App erhalten einen Gutschein über 4 €. Berechnen Sie, welche Aktion bei 8 000 Personen mit denselben Anteilen teurer ist und um wie viel.\n",
+     "loesung": "Genau eines: $0{,}264+0{,}148=0{,}412$, Kosten $0{,}412\\cdot8\\,000\\cdot5=16\\,480$ € (1 P)\n\nApp: $0{,}344\\cdot8\\,000\\cdot4=11\\,008$ € (1 P)\n\nDie erste Aktion ist um 5 472 € teurer. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "text": "Ein Jahr später steht in einem Bericht: „50 % haben eine Kundenkarte, 45 % nutzen die App, auf 30 % trifft beides zu und auf 30 % keines von beiden.“ Prüfen Sie, ob diese Angaben zusammenpassen.\n",
+     "loesung": "$P(K\\cup A)=0{,}5+0{,}45-0{,}3=0{,}65$ (1 P)\n\nKeines von beiden: $1-0{,}65=0{,}35$ (1 P)\n\nIm Bericht stehen 30 %, die Angaben passen nicht zusammen. (1 P)\n\nAuch richtig: Nur Kundenkarte 20 %, nur App 15 %, beides 30 % und keines 30 % ergeben zusammen 95 % statt 100 %.\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 2,
+     "optional": true,
+     "text": "In einer Filiale nutzen 18 von 40 Befragten die App. Beurteilen Sie, ob man daraus schließen kann, dass die App dort beliebter ist als insgesamt.\n",
+     "loesung": "$\\frac{18}{40}=0{,}45$ ist größer als $0{,}344$. (1 P)\n\nBei nur 40 Personen kann eine solche Abweichung aber Zufall sein, der Schluss ist nicht sicher. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-eb8-sektkorken",
+   "kurz": "Sektkorken",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-ea4-walnussschale"
+   ],
+   "einleitung": "Ein Sektkorken landet nach dem Werfen auf der Seite, auf dem dicken Ende oder auf dem dünnen Ende. Die Tabelle zeigt, wie oft er nach $n$ Würfen insgesamt auf der Seite gelandet ist.\n\n$$\n\\begin{array}{l|cccc}\n\\text{Anzahl } n \\text{ der Würfe} & 50 & 200 & 500 & 1\\,000 \\\\ \\hline\n\\text{auf der Seite} & 39 & 142 & 365 & 724\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die vier relativen Häufigkeiten und beschreiben Sie, wie sie sich entwickeln. Geben Sie einen Schätzwert für die Wahrscheinlichkeit an, dass der Korken auf der Seite landet.\n\n[Zur Kontrolle: Der Schätzwert ist 0,724.]\n",
+     "loesung": "$\\frac{39}{50}=0{,}78$ und $\\frac{142}{200}=0{,}71$ (1 P)\n\n$\\frac{365}{500}=0{,}73$ und $\\frac{724}{1\\,000}=0{,}724$ (1 P)\n\nZuerst schwanken die Werte stärker, dann ändern sie sich immer weniger. (1 P)\n\nAm verlässlichsten ist der Wert nach den meisten Würfen: $0{,}724$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 3,
+     "text": "Jemand vermutet, dass sich der Korken im Lauf des Versuchs abgenutzt hat und deshalb seltener auf der Seite landet. Vergleichen Sie dazu die relative Häufigkeit in den ersten 500 Würfen mit der in den letzten 500 Würfen und beurteilen Sie die Vermutung.\n",
+     "loesung": "In den letzten 500 Würfen landete der Korken $724-365=359$-mal auf der Seite. (1 P)\n\n$\\frac{359}{500}=0{,}718$ gegenüber $0{,}73$ in den ersten 500 Würfen (1 P)\n\nDer Unterschied ist klein und kann Zufall sein. Die Vermutung wird durch die Daten nicht gestützt. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 2,
+     "text": "Bei den 1 000 Würfen landete der Korken 195-mal auf dem dicken Ende. Schätzen Sie die Wahrscheinlichkeit, dass er auf dem dünnen Ende landet, und geben Sie an, wie oft das bei 3 000 Würfen ungefähr zu erwarten ist.\n\n[Zur Kontrolle: Der Korken landete 81-mal auf dem dünnen Ende.]\n",
+     "loesung": "$1-0{,}724-0{,}195=0{,}081$ (1 P)\n\n$3\\,000\\cdot0{,}081=243$, also ungefähr 243-mal (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 3,
+     "text": "Auf einem Schulfest kostet ein Wurf 2 €. Landet der Korken auf dem dicken Ende, werden 5 € ausgezahlt, auf dem dünnen Ende 12 €, auf der Seite nichts. Untersuchen Sie mithilfe der 1 000 Würfe aus dem Versuch, ob die Schule mit diesem Spiel auf lange Sicht Geld einnimmt.\n",
+     "loesung": "Einnahmen bei 1 000 Würfen: $1\\,000\\cdot2=2\\,000$ € (1 P)\n\nAuszahlungen: $195\\cdot5+81\\cdot12=1\\,947$ € (1 P)\n\nEs bleiben ungefähr 53 € je 1 000 Würfe. Die Schule nimmt also etwas ein. (1 P)\n\nAuch richtig, je Wurf gerechnet: $2-(0{,}195\\cdot5+0{,}081\\cdot12)=0{,}053$ €\n\nErgänzung: Der Betrag ist so klein, dass das Ergebnis unsicher ist, denn die Wahrscheinlichkeiten sind nur geschätzt.\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 2,
+     "optional": true,
+     "text": "Es wird noch 1 000-mal geworfen. Berechnen Sie, wie oft der Korken dabei auf der Seite landen müsste, damit die relative Häufigkeit nach allen 2 000 Würfen genau 0,7 beträgt.\n",
+     "loesung": "Insgesamt müsste er $0{,}7\\cdot2\\,000=1\\,400$-mal auf der Seite landen. (1 P)\n\n$1\\,400-724=676$, also bei den weiteren Würfen 676-mal (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-eb9-zwanzigflaechiger-wuerfel",
+   "kurz": "Zwanzigflächiger Würfel",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-eb6-zwei-wuerfel",
+    "waldkante-eb1-fensterplaetze"
+   ],
+   "einleitung": "Ein Spielwürfel hat 20 gleich große Flächen mit den Zahlen 1 bis 20, alle sind gleich wahrscheinlich. Er wird einmal geworfen. Betrachtet werden die Ereignisse\n\n$A$: Die Zahl ist durch 4 teilbar.\n\n$B$: Die Zahl ist kleiner als 9.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie $A$ und $A\\cap B$ in aufzählender Mengenschreibweise an und beschreiben Sie das Ereignis $\\overline{A}\\cap B$ in Worten.\n",
+     "loesung": "$A=\\lbrace4,8,12,16,20\\rbrace$ (1 P)\n\n$A\\cap B=\\lbrace4,8\\rbrace$ (1 P)\n\nDie Zahl ist kleiner als 9 und nicht durch 4 teilbar. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "text": "Zeigen Sie auf zwei Wegen, dass $P(A\\cup B)=0{,}55$ gilt: durch Zählen und mit dem Satz von Sylvester.\n",
+     "loesung": "Zählen: $A\\cup B=\\lbrace1,2,3,4,5,6,7,8,12,16,20\\rbrace$ hat 11 Ergebnisse, $\\frac{11}{20}=0{,}55$. (1 P)\n\n$P(A)=\\frac{5}{20}=0{,}25$, $P(B)=\\frac{8}{20}=0{,}4$ und $P(A\\cap B)=\\frac{2}{20}=0{,}1$ (1 P)\n\n$0{,}25+0{,}4-0{,}1=0{,}55$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 4,
+     "text": "Bei einem Spiel gewinnt Jana, wenn die Zahl durch 4 teilbar oder kleiner als 9 ist, sonst gewinnt Timo. Timo möchte in der Spielregel „kleiner als 9“ die 9 durch eine andere natürliche Zahl ersetzen, sodass beide mit derselben Wahrscheinlichkeit gewinnen. Der Würfel bleibt unverändert. Bestimmen Sie diese Zahl.\n",
+     "loesung": "Jana gewinnt bisher bei 11 Zahlen. Damit das Spiel fair ist, müssen es genau 10 sein. (1 P)\n\nDie Grenze muss also kleiner werden. Mit „kleiner als 8“ ändert sich nichts, denn die 8 ist durch 4 teilbar. (1 P)\n\nMit „kleiner als 7“ gewinnt Jana bei 1 bis 6 und bei 8, 12, 16 und 20. (1 P)\n\nDas sind 10 Zahlen. Die 9 muss durch 7 ersetzt werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01",
+      "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "optional": true,
+     "text": "$C$ ist das Ereignis, dass die Zahl durch $t$ teilbar ist. Es gilt $P(C)=0{,}15$. Bestimmen Sie die natürliche Zahl $t$ und berechnen Sie die Wahrscheinlichkeit, dass die Zahl weder durch 4 noch durch $t$ teilbar ist.\n",
+     "loesung": "$0{,}15\\cdot20=3$: Genau drei der Zahlen 1 bis 20 sind durch $t$ teilbar. (1 P)\n\nDas gilt nur für $t=6$ mit 6, 12 und 18, denn für $t\\le5$ sind es mindestens vier Zahlen und für $t\\ge7$ höchstens zwei. (1 P)\n\nDurch 4 oder 6 teilbar sind 4, 6, 8, 12, 16, 18 und 20, also 7 Zahlen: $1-\\frac{7}{20}=0{,}65$ (1 P)\n"
     }
    ]
   },

@@ -1,0 +1,28 @@
+id: waldkante-ea14-venn-mit-unbekannter
+kurz: Venn-Diagramm mit Unbekannter
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  In jeder Teilfläche des Venn-Diagramms steht die zugehörige Wahrscheinlichkeit. $x$ ist eine Zahl.
+
+  ![Venn-Diagramm mit einer Unbekannten](ea14-venn-mit-unbekannter.png){width=45 %}
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie $x$ sowie $P(A)$ und $P(B)$.
+    loesung: |
+      Alle Teilflächen ergeben zusammen 1: $2x+x+0{,}2+0{,}35=1$ (1 P)
+
+      $3x=0{,}45$, also $x=0{,}15$ (1 P)
+
+      $P(A)=3x=0{,}45$ und $P(B)=0{,}15+0{,}2=0{,}35$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Für zwei andere Ereignisse $C$ und $D$ gilt $P(C)=0{,}6$ und $P(C\cup D)=0{,}7$. Außerdem ist $P(C\cap D)$ doppelt so groß wie $P(C\cap\overline{D})$. Bestimmen Sie $P(D)$.
+    loesung: |
+      $P(C)=0{,}6$ teilt sich im Verhältnis 2 zu 1 auf, also ist $P(C\cap D)=0{,}4$. (1 P)
+
+      Nur in $D$ liegen $0{,}7-0{,}6=0{,}1$, also ist $P(D)=0{,}4+0{,}1=0{,}5$. (1 P)

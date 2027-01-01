@@ -1,0 +1,35 @@
+id: waldkante-ea9-gegenteil-gesucht
+kurz: Gegenteil gesucht
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Drei Würfel werden geworfen. Zu drei Ereignissen hat jemand das Gegenereignis aufgeschrieben, jedes Mal falsch:
+
+  $$
+  \begin{array}{l|l}
+  \text{Ereignis} & \text{falsches Gegenereignis} \\ \hline
+  A\text{: Alle Würfel zeigen eine 6.} & \text{Kein Würfel zeigt eine 6.} \\
+  B\text{: Mindestens zwei Würfel zeigen eine 1.} & \text{Höchstens zwei Würfel zeigen eine 1.} \\
+  C\text{: Die Summe der Zahlen ist größer als 10.} & \text{Die Summe der Zahlen ist kleiner als 10.}
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Geben Sie für $A$ und für $C$ jeweils drei gewürfelte Zahlen an, bei denen weder das Ereignis noch das falsche Gegenereignis eintritt.
+    loesung: |
+      Zu $A$: zum Beispiel 6, 6 und 2, also ein oder zwei Sechsen (1 P)
+
+      Zu $C$: zum Beispiel 5, 3 und 2, also die Summe 10 (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01]
+    punkte: 3
+    text: |
+      Geben Sie zu $A$, $B$ und $C$ das richtige Gegenereignis in Worten an.
+    loesung: |
+      $\overline{A}$: Mindestens ein Würfel zeigt keine 6. (1 P)
+
+      $\overline{B}$: Höchstens ein Würfel zeigt eine 1. (1 P)
+
+      $\overline{C}$: Die Summe der Zahlen ist höchstens 10. (1 P)

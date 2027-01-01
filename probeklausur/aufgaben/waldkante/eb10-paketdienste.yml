@@ -1,0 +1,39 @@
+id: waldkante-eb10-paketdienste
+kurz: Paketdienste
+teil: B
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ea4-walnussschale, waldkante-eb3-zufallsgenerator]
+einleitung: |
+  Ein Verbrauchermagazin untersucht, wie viele Pakete verschiedene Paketdienste pünktlich zustellen.
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      Bei Dienst P waren in der Stadt 1 674 von 1 800 Paketen pünktlich, auf dem Land 498 von 600. Schätzen Sie, wie viele von 5 000 Paketen dieses Dienstes pünktlich ankommen, wenn sich die Pakete genauso auf Stadt und Land verteilen.
+    loesung: |
+      Insgesamt waren $1\,674+498=2\,172$ von 2 400 Paketen pünktlich. (1 P)
+
+      $\frac{2\,172}{2\,400}=0{,}905$ (1 P)
+
+      $5\,000\cdot0{,}905=4\,525$, also ungefähr 4 525 Pakete (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03]
+    punkte: 2
+    text: |
+      Bei Dienst P waren in der Stadt 93 % von 1 800 Paketen pünktlich, auf dem Land 83 % von 600. Jemand bildet den Mittelwert und sagt: „Insgesamt waren 88 % pünktlich.“ Erläutern Sie den Fehler und geben Sie an, unter welcher Bedingung die Rechnung richtig wäre.
+    loesung: |
+      In der Stadt wurden dreimal so viele Pakete untersucht. Der Wert 93 % muss deshalb stärker zählen. (1 P)
+
+      Der Mittelwert wäre richtig, wenn in der Stadt und auf dem Land gleich viele Pakete untersucht worden wären. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 4
+    text: |
+      Bei Dienst Q waren alle 12 untersuchten Pakete pünktlich, bei Dienst R 1 425 von 1 500. Berechnen Sie für beide Dienste, wie groß die relative Häufigkeit wäre, wenn zwei weitere Pakete untersucht würden und beide zu spät kämen. Beurteilen Sie damit die Aussage: „Dienst Q ist zuverlässiger, denn er liefert immer pünktlich.“
+    loesung: |
+      Dienst Q: von $1$ auf $\frac{12}{14}\approx0{,}857$ (1 P)
+
+      Dienst R: von $0{,}95$ auf $\frac{1\,425}{1\,502}\approx0{,}949$ (1 P)
+
+      Bei Q ändern schon zwei Pakete das Ergebnis stark, 12 Pakete sind zu wenige für einen verlässlichen Schätzwert. (1 P)
+
+      Die Aussage lässt sich nicht begründen. Verlässlich ist nur der Wert für Dienst R. (1 P)

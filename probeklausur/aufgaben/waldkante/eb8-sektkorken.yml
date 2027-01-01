@@ -1,0 +1,74 @@
+id: waldkante-eb8-sektkorken
+kurz: Sektkorken
+teil: B
+anspruch: 2
+fest: true
+firma: false
+aehnlich: [waldkante-ea4-walnussschale]
+einleitung: |
+  Ein Sektkorken landet nach dem Werfen auf der Seite, auf dem dicken Ende oder auf dem dünnen Ende. Die Tabelle zeigt, wie oft er nach $n$ Würfen insgesamt auf der Seite gelandet ist.
+
+  $$
+  \begin{array}{l|cccc}
+  \text{Anzahl } n \text{ der Würfe} & 50 & 200 & 500 & 1\,000 \\ \hline
+  \text{auf der Seite} & 39 & 142 & 365 & 724
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 4
+    text: |
+      Berechnen Sie die vier relativen Häufigkeiten und beschreiben Sie, wie sie sich entwickeln. Geben Sie einen Schätzwert für die Wahrscheinlichkeit an, dass der Korken auf der Seite landet.
+
+      [Zur Kontrolle: Der Schätzwert ist 0,724.]
+    loesung: |
+      $\frac{39}{50}=0{,}78$ und $\frac{142}{200}=0{,}71$ (1 P)
+
+      $\frac{365}{500}=0{,}73$ und $\frac{724}{1\,000}=0{,}724$ (1 P)
+
+      Zuerst schwanken die Werte stärker, dann ändern sie sich immer weniger. (1 P)
+
+      Am verlässlichsten ist der Wert nach den meisten Würfen: $0{,}724$ (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      Jemand vermutet, dass sich der Korken im Lauf des Versuchs abgenutzt hat und deshalb seltener auf der Seite landet. Vergleichen Sie dazu die relative Häufigkeit in den ersten 500 Würfen mit der in den letzten 500 Würfen und beurteilen Sie die Vermutung.
+    loesung: |
+      In den letzten 500 Würfen landete der Korken $724-365=359$-mal auf der Seite. (1 P)
+
+      $\frac{359}{500}=0{,}718$ gegenüber $0{,}73$ in den ersten 500 Würfen (1 P)
+
+      Der Unterschied ist klein und kann Zufall sein. Die Vermutung wird durch die Daten nicht gestützt. (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05]
+    punkte: 2
+    text: |
+      Bei den 1 000 Würfen landete der Korken 195-mal auf dem dicken Ende. Schätzen Sie die Wahrscheinlichkeit, dass er auf dem dünnen Ende landet, und geben Sie an, wie oft das bei 3 000 Würfen ungefähr zu erwarten ist.
+
+      [Zur Kontrolle: Der Korken landete 81-mal auf dem dünnen Ende.]
+    loesung: |
+      $1-0{,}724-0{,}195=0{,}081$ (1 P)
+
+      $3\,000\cdot0{,}081=243$, also ungefähr 243-mal (1 P)
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      Auf einem Schulfest kostet ein Wurf 2 €. Landet der Korken auf dem dicken Ende, werden 5 € ausgezahlt, auf dem dünnen Ende 12 €, auf der Seite nichts. Untersuchen Sie mithilfe der 1 000 Würfe aus dem Versuch, ob die Schule mit diesem Spiel auf lange Sicht Geld einnimmt.
+    loesung: |
+      Einnahmen bei 1 000 Würfen: $1\,000\cdot2=2\,000$ € (1 P)
+
+      Auszahlungen: $195\cdot5+81\cdot12=1\,947$ € (1 P)
+
+      Es bleiben ungefähr 53 € je 1 000 Würfe. Die Schule nimmt also etwas ein. (1 P)
+
+      Auch richtig, je Wurf gerechnet: $2-(0{,}195\cdot5+0{,}081\cdot12)=0{,}053$ €
+
+      Ergänzung: Der Betrag ist so klein, dass das Ergebnis unsicher ist, denn die Wahrscheinlichkeiten sind nur geschätzt.
+  - checks: [stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03, stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04]
+    punkte: 2
+    optional: true
+    text: |
+      Es wird noch 1 000-mal geworfen. Berechnen Sie, wie oft der Korken dabei auf der Seite landen müsste, damit die relative Häufigkeit nach allen 2 000 Würfen genau 0,7 beträgt.
+    loesung: |
+      Insgesamt müsste er $0{,}7\cdot2\,000=1\,400$-mal auf der Seite landen. (1 P)
+
+      $1\,400-724=676$, also bei den weiteren Würfen 676-mal (1 P)
