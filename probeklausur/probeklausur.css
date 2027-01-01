@@ -27,6 +27,9 @@
 .pk .pin { min-height: 34px; padding: 3px 12px; border: 1.5px solid var(--border); border-radius: 99px; background: none; color: var(--text-dim); font-size: .88rem; }
 .pk .pin:hover { border-color: var(--field-border); }
 .pk .pin[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.pk .teilwahl { min-height: 34px; padding: 3px 8px; border: 1.5px solid var(--border); border-radius: var(--knopf-radius); background: var(--panel-solid); color: var(--text-dim); font: inherit; font-size: .88rem; cursor: pointer; }
+.pk .teilwahl:hover { border-color: var(--field-border); }
+.pk .teilwahl--an { border-color: var(--accent); color: var(--text, inherit); font-weight: 600; }
 .check__grund { font-size: .85rem; color: var(--text-dim); text-align: right; }
 
 /* Klausur */
@@ -94,6 +97,12 @@
   .wahl { display: flex; }
   .wahl button { flex: 1 1 auto; padding: 7px 8px; }
   .blattseite { padding-inline: 0; }
+}
+/* Handy: Teil und Pflicht unter dem Namen des Checks */
+@container mitte (max-width: 480px) {
+  .check:has(.teilwahl) { flex-wrap: wrap; gap: 0 10px; padding-bottom: 8px; }
+  .check:has(.teilwahl) label { flex: 1 0 100%; }
+  .teilwahl { margin-left: 30px; }
 }
 @page { margin: 15mm; }
 @media print {

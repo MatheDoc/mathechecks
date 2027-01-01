@@ -6,8 +6,13 @@
   const nurB = new Set(alle.filter(c => c.nurB).map(c => c.id));
   const ZEITEN = [45, 90, 135, 180], MITTEL = [['ohne', 'ohne'], ['beides', 'Teil A ohne, Teil B mit'], ['mit', 'mit']];
 
+  // In welchen Teilen es Aufgaben zu einem Check gibt: 'A', 'B' oder 'AB'
+  const teileVon = id => ['A', 'B'].filter(t => D.aufgaben.some(a => a.teil === t && a.teilaufgaben.some(x => x.checks.includes(id)))).join('');
+  const inTeilen = new Map(alle.map(c => [c.id, teileVon(c.id)]));
+  const WO = [['', 'Teil egal'], ['A', 'nur Teil A'], ['B', 'nur Teil B'], ['AB', 'Teil A und B']];
+
   // Anfang: ein ganzer Lernbereich, nichts angeheftet
-  const z = { gewaehlt: new Set(D.lernbereiche.find(l => l.slug === 'quadratische-funktionen').checks.map(c => c.id)), pflicht: new Set(), minuten: 90, hilfsmittel: 'beides', mischung: 1 };
+  const z = { gewaehlt: new Set(D.lernbereiche.find(l => l.slug === 'quadratische-funktionen').checks.map(c => c.id)), pflicht: new Set(), wo: new Map(), minuten: 90, hilfsmittel: 'beides', mischung: 1 };   // wo: Check → Teil, fehlt = egal
   // Stand dieses Tabs: überlebt Neuladen, endet mit dem Schließen. Unbekannte Kennungen (geänderter Bestand) fallen weg.
   const MERKE = 'probeklausur';
   let liste = null, gesehen = {}, blattOffen = false;   // liste: von Hand geänderte Klausur (Kennungen); gesehen: was an einer Stelle schon getauscht wurde
@@ -15,17 +20,24 @@
     const m = JSON.parse(sessionStorage.getItem(MERKE));
     if (m) {
       z.gewaehlt = new Set(m.gewaehlt.filter(c => check.has(c))); z.pflicht = new Set(m.pflicht.filter(c => z.gewaehlt.has(c)));
+      z.wo = new Map((m.wo || []).filter(([c, w]) => z.gewaehlt.has(c) && teileVon(c).includes(w)));
       z.minuten = m.minuten; z.hilfsmittel = m.hilfsmittel; z.mischung = m.mischung;
       liste = m.liste && m.liste.filter(i => D.aufgaben.some(a => a.id === i)); blattOffen = m.blattOffen;
     }
   } catch { /* kein Speicher oder unlesbar: Voreinstellung */ }
-  const merke = () => { try { sessionStorage.setItem(MERKE, JSON.stringify({ ...z, gewaehlt: [...z.gewaehlt], pflicht: [...z.pflicht], liste, blattOffen })); } catch { /* ohne Speicher geht es auch */ } };
+  const merke = () => { try { sessionStorage.setItem(MERKE, JSON.stringify({ ...z, gewaehlt: [...z.gewaehlt], pflicht: [...z.pflicht], wo: [...z.wo], liste, blattOffen })); } catch { /* ohne Speicher geht es auch */ } };
   D.lernbereiche.sort((a, b) => b.checks.some(c => z.gewaehlt.has(c.id)) - a.checks.some(c => z.gewaehlt.has(c.id)));   // Gewähltes zuerst
   let klausur = null, loesungen = false;
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const namen = ids => [...ids].map(id => esc(check.get(id).kurz)).join(', ');
+  /* Ziel aus Klausur.zieleVon: Check oder Check@Teil */
+  const zielName = ziel => { const [id, t] = ziel.split('@'), w = t || (z.hilfsmittel === 'beides' && z.wo.get(id)); return esc(check.get(id).kurz) + (w ? ` (Teil ${w})` : ''); };
   const gibtEs = id => D.aufgaben.some(a => (z.hilfsmittel === 'beides' || a.teil === (z.hilfsmittel === 'ohne' ? 'A' : 'B')) && a.teilaufgaben.some(t => t.checks.includes(id)));
+
+  /* Teil je Check: nur, wenn die Klausur beide Teile hat und es den Check in beiden gibt */
+  const teilwahl = c => (z.hilfsmittel !== 'beides' ? '' : inTeilen.get(c.id) === 'AB'
+    ? `<select class="teilwahl${z.wo.has(c.id) ? ' teilwahl--an' : ''}" data-wo="${c.id}" aria-label="Teil: ${esc(c.kurz)}">${WO.map(([w, t]) => `<option value="${w}"${(z.wo.get(c.id) || '') === w ? ' selected' : ''}>${t}</option>`).join('')}</select>`
+    : `<span class="check__grund">nur Teil ${inTeilen.get(c.id)}</span>`);
 
   function zeichneAngaben() {
     const zeiten = ZEITEN.includes(z.minuten) ? ZEITEN : [...ZEITEN, z.minuten].sort((a, b) => a - b);
@@ -40,18 +52,18 @@
           const da = z.gewaehlt.has(c.id), geht = gibtEs(c.id);
           return `<div class="check${da ? '' : ' check--aus'}"><label title="Ich kann ${esc(c.kann).replace(/"/g, '&quot;')}"><input type="checkbox" data-check="${c.id}"${da ? ' checked' : ''}><span>${esc(c.kurz)}</span></label>
           ${!geht ? `<span class="check__grund">nur ${z.hilfsmittel === 'ohne' ? 'mit' : 'ohne'} Hilfsmittel</span>`
-            : da ? `<button class="pin" type="button" data-pin="${c.id}" aria-pressed="${z.pflicht.has(c.id)}" aria-label="Pflicht: ${esc(c.kurz)}">Pflicht</button>` : ''}</div>`;
+            : da ? `${teilwahl(c)}<button class="pin" type="button" data-pin="${c.id}" aria-pressed="${z.pflicht.has(c.id)}" aria-label="Pflicht: ${esc(c.kurz)}">Pflicht</button>` : ''}</div>`;
         }).join('')}</div>`;
     }).join('');
   }
 
   let dazu = null, dazuAnzahl = 0;   // offene Vorschlagsliste: Teil und Zahl der gezeigten Aufgaben
   const SEITE = 6;
-  const angaben = () => ({ aufgaben: D.aufgaben, gewaehlt: z.gewaehlt, hilfsmittel: z.hilfsmittel, nurB });
+  const angaben = () => ({ aufgaben: D.aufgaben, gewaehlt: z.gewaehlt, hilfsmittel: z.hilfsmittel, nurB, wo: z.wo });
 
   function zeichneKlausur() {
     const pflicht = new Set([...z.pflicht].filter(gibtEs));
-    const min = Klausur.mindestens({ aufgaben: D.aufgaben, pflicht, hilfsmittel: z.hilfsmittel });
+    const min = Klausur.mindestens({ aufgaben: D.aufgaben, pflicht, hilfsmittel: z.hilfsmittel, wo: z.wo });
     const zuViel = min.minuten > z.minuten;
     klausur = liste ? Klausur.ausListe(angaben(), liste)
       : Klausur.erstelle({ ...angaben(), pflicht, minuten: z.minuten, mischung: z.mischung });
@@ -73,18 +85,18 @@
       if (!liste.length && !mehr.length) return '';
       const offen = dazu === t && mehr.length, zeige = mehr.slice(0, dazuAnzahl);
       const wahl = !mehr.length ? '' : `<button class="text-knopf dazu" type="button" data-dazu="${t}" aria-expanded="${!!offen}">${offen ? 'Liste schließen' : `Aufgabe zu Teil ${t} hinzufügen`}</button>` + (offen ? `<ul class="vorschlaege">${zeige.map(a =>
-        `<li><button type="button" data-nimm="${a.id}"><span class="aufgabe__kopf"><b>${esc(a.kurz)}</b><span>${a.punkte} P, ${Math.round(a.punkte / D.punkteJeMinute)} min</span></span><span class="vorschlaege__checks">${a.checks.map(c => klausur.dabei.has(c) ? esc(check.get(c).kurz) : `<b>${esc(check.get(c).kurz)} (fehlt noch)</b>`).join(', ')}</span></button></li>`).join('')}</ul>${mehr.length > zeige.length ? `<button class="text-knopf" type="button" data-tut="mehr">Weitere zeigen (${mehr.length - zeige.length})</button>` : ''}` : '');
+        `<li><button type="button" data-nimm="${a.id}"><span class="aufgabe__kopf"><b>${esc(a.kurz)}</b><span>${a.punkte} P, ${Math.round(a.punkte / D.punkteJeMinute)} min</span></span><span class="vorschlaege__checks">${a.checks.map(c => klausur.ziele.has(z.hilfsmittel === 'beides' && z.wo.get(c) === 'AB' ? `${c}@${t}` : c) ? esc(check.get(c).kurz) : `<b>${esc(check.get(c).kurz)} (fehlt noch)</b>`).join(', ')}</span></button></li>`).join('')}</ul>${mehr.length > zeige.length ? `<button class="text-knopf" type="button" data-tut="mehr">Weitere zeigen (${mehr.length - zeige.length})</button>` : ''}` : '');
       const p = liste.reduce((s, a) => s + a.punkte, 0);
       return `<h3 class="teil">Teil ${t}, ${name} <span>${p} Punkte</span></h3>` + liste.map(a => `<div class="aufgabe"><div class="aufgabe__kopf"><b>${++nr}. ${esc(a.kurz)}</b><span>${a.punkte} P, ${Math.round(a.punkte / D.punkteJeMinute)} min</span></div>
         <ul>${a.checks.map(c => `<li${pflicht.has(c) ? ' class="pf"' : ''}>${esc(check.get(c).kurz)}</li>`).join('')}</ul>
         <div class="aufgabe__tun">${Klausur.ersatz(angaben(), klausur.aufgaben, a.id) ? `<button class="text-knopf" type="button" data-tausch="${a.id}" aria-label="${esc(a.kurz)} austauschen">Austauschen</button>` : ''}<button class="text-knopf" type="button" data-weg="${a.id}" aria-label="${esc(a.kurz)} entfernen">Entfernen</button></div></div>`).join('') + wahl;
     };
-    const fehlt = [...z.gewaehlt].filter(c => !klausur.dabei.has(c));
+    const fehlt = [...Klausur.zieleVon(z.gewaehlt, z.hilfsmittel === 'beides' ? z.wo : new Map())].filter(c => !klausur.ziele.has(c));
     const abstand = klausur.minuten - z.minuten, kurz = !liste && klausur.minuten < 0.85 * z.minuten;
     $('aufbau').innerHTML = `<p class="summe">${klausur.minuten} Minuten, ${klausur.punkte} Punkte</p>
       <p>${kurz ? 'Mehr Aufgaben gibt es zu dieser Auswahl nicht.' : `${klausur.aufgaben.length} ${klausur.aufgaben.length === 1 ? 'Aufgabe' : 'Aufgaben'}${abstand ? `, ${Math.abs(abstand)} Minuten ${abstand > 0 ? 'länger' : 'kürzer'} als gewünscht` : ''}`}</p>
       ${teil('A', 'ohne Hilfsmittel')}${teil('B', 'mit Hilfsmitteln')}
-      ${fehlt.length ? `<p class="nicht"><b>Nicht dabei:</b> ${namen(fehlt)}</p>` : '<p class="nicht">Alle gewählten Checks kommen vor.</p>'}
+      ${fehlt.length ? `<p class="nicht"><b>Nicht dabei:</b> ${fehlt.map(zielName).join(', ')}</p>` : '<p class="nicht">Alle gewählten Checks kommen vor.</p>'}
       <div class="aktionen"><button class="knopf knopf--haupt" type="button" data-tut="ansehen"${leer ? ' disabled' : ''}>Klausur ansehen</button><button class="knopf" type="button" data-tut="mischen">Andere Aufgaben</button></div>`;
   }
 
@@ -153,11 +165,13 @@
     if (d) { const neu = document.querySelector(`[data-${d[0]}="${d[1]}"]`); if (neu) neu.focus({ preventScroll: true }); }
   }
 
+  const weg = id => { z.gewaehlt.delete(id); z.pflicht.delete(id); z.wo.delete(id); };
   document.addEventListener('change', e => {
-    const id = e.target.dataset.check;
-    if (!id) return;
+    const { check: id, wo } = e.target.dataset;
+    if (!id && !wo) return;
     liste = null; gesehen = {};
-    if (e.target.checked) z.gewaehlt.add(id); else { z.gewaehlt.delete(id); z.pflicht.delete(id); }
+    if (wo) { dazu = null; if (e.target.value) z.wo.set(wo, e.target.value); else z.wo.delete(wo); return alles(); }
+    if (e.target.checked) z.gewaehlt.add(id); else weg(id);
     alles();
   });
   document.addEventListener('click', e => {
@@ -193,7 +207,7 @@
     if (pin) z.pflicht.has(pin) ? z.pflicht.delete(pin) : z.pflicht.add(pin);
     if (lbAlle || allepflicht) {
       const ids = D.lernbereiche.find(l => l.slug === (lbAlle || allepflicht)).checks.map(c => c.id);
-      if (lbAlle) { const weg = ids.every(i => z.gewaehlt.has(i)); ids.forEach(i => { if (weg) { z.gewaehlt.delete(i); z.pflicht.delete(i); } else z.gewaehlt.add(i); }); }
+      if (lbAlle) { const raus = ids.every(i => z.gewaehlt.has(i)); ids.forEach(i => { if (raus) weg(i); else z.gewaehlt.add(i); }); }
       else { const da = ids.filter(i => z.gewaehlt.has(i)), weg = da.every(i => z.pflicht.has(i)); da.forEach(i => weg ? z.pflicht.delete(i) : z.pflicht.add(i)); }
     }
     alles();
