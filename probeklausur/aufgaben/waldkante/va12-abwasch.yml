@@ -11,7 +11,7 @@ teilaufgaben:
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass Mia an genau 4 der 5 Abende abwaschen muss.
     loesung: |
-      $P(X=4)=\binom{5}{4}\cdot0{,}5^5$ (1 P)
+      $X$ ist die Anzahl der Abende, an denen Mia abwaschen muss. $P(X=4)=\binom{5}{4}\cdot0{,}5^5$ (1 P)
 
       $=5\cdot\frac{1}{32}=\frac{5}{32}$ (1 P)
   - checks: [stochastik__binomialverteilung__03]
@@ -19,7 +19,7 @@ teilaufgaben:
     text: |
       Berechnen Sie die Wahrscheinlichkeit, dass Mia an mindestens 2 der 5 Abende abwaschen muss.
     loesung: |
-      $P(X\geq2)=1-P(X=0)-P(X=1)$ (1 P)
+      $X$ ist die Anzahl der Abende, an denen Mia abwaschen muss. $P(X\geq2)=1-P(X=0)-P(X=1)$ (1 P)
 
       $P(X=0)=\frac{1}{32}$ und $P(X=1)=5\cdot\frac{1}{32}=\frac{5}{32}$ (1 P)
 

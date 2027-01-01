@@ -1,0 +1,64 @@
+id: waldkante-wb9-gaertnerei
+kurz: Gärtnerei
+teil: B
+anspruch: 3
+fest: true
+firma: false
+aehnlich: [waldkante-wb4-carsharing]
+einleitung: |
+  Eine Gärtnerei zieht junge Pflanzen im Gewächshaus oder im Freien auf. Manche gehen ein. $G$ ist das Ereignis, dass eine zufällig ausgewählte Pflanze im Gewächshaus steht, $E$ das Ereignis, dass sie eingeht.
+
+  $$
+  \begin{array}{c|cc|c}
+   & G & \overline{G} & \text{Summe}\\ \hline
+  E & 0{,}028 & \phantom{0{,}0000} & 0{,}075\\
+  \overline{E} & \phantom{0{,}0000} & \phantom{0{,}0000} & \phantom{0{,}0000}\\ \hline
+  \text{Summe} & 0{,}56 & \phantom{0{,}0000} & 1
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      Ergänzen Sie die fehlenden Werte in der Vier-Felder-Tafel.
+    loesung: |
+      Ränder: $P(\overline{G})=0{,}44$ und $P(\overline{E})=0{,}925$ (1 P)
+
+      $P(\overline{G}\cap E)=0{,}047$ und $P(G\cap\overline{E})=0{,}532$ (1 P)
+
+      $P(\overline{G}\cap\overline{E})=0{,}393$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 4
+    text: |
+      Eine Gärtnerin sagt: „Von den Pflanzen im Freien geht ein mehr als doppelt so großer Anteil ein wie von den Pflanzen im Gewächshaus.“ Prüfen Sie diese Aussage.
+
+      [Zur Kontrolle: $P_G(E)=0{,}05$]
+    loesung: |
+      Zu vergleichen sind $P_{\overline{G}}(E)$ und $P_G(E)$. (1 P)
+
+      $P_G(E)=\frac{0{,}028}{0{,}56}=0{,}05$ (1 P)
+
+      $P_{\overline{G}}(E)=\frac{0{,}047}{0{,}44}\approx0{,}1068$ (1 P)
+
+      Das Doppelte von $0{,}05$ ist $0{,}1<0{,}1068$. Die Aussage stimmt. (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 2
+    optional: true
+    text: |
+      Eine Pflanze ist nicht eingegangen. Berechnen Sie die Wahrscheinlichkeit, dass sie im Gewächshaus steht.
+    loesung: |
+      $P_{\overline{E}}(G)=\frac{0{,}56-0{,}028}{1-0{,}075}=\frac{0{,}532}{0{,}925}$ (1 P)
+
+      $\approx0{,}5751$, also etwa 58 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__04, stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 4
+    text: |
+      Die Gärtnerei schützt nun alle Pflanzen im Freien mit einem Vlies. Danach sind $G$ und $E$ stochastisch unabhängig. $P(G)$ und $P_G(E)$ haben sich nicht geändert. Bestimmen Sie, wie viele von 2 000 Pflanzen im Mittel weniger eingehen als vorher.
+    loesung: |
+      Wegen der Unabhängigkeit ist nun $P(E)=P_G(E)=0{,}05$. (1 P)
+
+      Vorher: $2\,000\cdot0{,}075=150$ eingegangene Pflanzen (1 P)
+
+      Jetzt: $2\,000\cdot0{,}05=100$ eingegangene Pflanzen (1 P)
+
+      Im Mittel gehen 50 Pflanzen weniger ein. (1 P)

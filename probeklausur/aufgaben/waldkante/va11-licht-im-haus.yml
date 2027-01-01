@@ -4,15 +4,15 @@ teil: A
 anspruch: 2
 firma: false
 einleitung: |
-  In einem Haus gibt es 9 Wohnungen. Um 22 Uhr brennt in jeder Wohnung mit einer Wahrscheinlichkeit von 70 % Licht, unabhängig von den anderen Wohnungen. Gegeben sind vier Terme:
+  In einem Haus gibt es 9 Wohnungen. Um 22 Uhr brennt in jeder Wohnung mit einer Wahrscheinlichkeit von 60 % Licht, unabhängig von den anderen Wohnungen. Gegeben sind vier Terme:
 
-  (1) $\binom{9}{2}\cdot0{,}7^7\cdot0{,}3^2$
+  (1) $\binom{9}{2}\cdot0{,}6^7\cdot0{,}4^2$
 
-  (2) $1-0{,}7^9$
+  (2) $1-0{,}6^9$
 
-  (3) $1-0{,}3^9$
+  (3) $1-0{,}4^9$
 
-  (4) $\binom{9}{2}\cdot0{,}7^2\cdot0{,}3^7$
+  (4) $\binom{9}{2}\cdot0{,}6^2\cdot0{,}4^7$
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__02]
     punkte: 3
@@ -35,6 +35,6 @@ teilaufgaben:
     text: |
       Erläutern Sie, welches Ereignis zu Term (2) gehört.
     loesung: |
-      $0{,}7^9$ ist die Wahrscheinlichkeit, dass in allen 9 Wohnungen Licht brennt. (1 P)
+      $0{,}6^9$ ist die Wahrscheinlichkeit, dass in allen 9 Wohnungen Licht brennt. (1 P)
 
       Term (2) gehört zum Gegenereignis: In mindestens einer Wohnung brennt kein Licht. (1 P)

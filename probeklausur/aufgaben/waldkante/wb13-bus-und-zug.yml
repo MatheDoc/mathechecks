@@ -3,7 +3,7 @@ kurz: Bus und Zug
 teil: B
 anspruch: 3
 firma: false
-aehnlich: [waldkante-wa5-zwei-ampeln]
+aehnlich: [waldkante-wa5-zwei-ampeln, waldkante-wb10-tag-der-offenen-tuer]
 einleitung: |
   Yasmin fährt morgens mit dem Bus zum Bahnhof und von dort mit dem Zug zur Arbeit. $B$ ist das Ereignis, dass der Bus verspätet ist, $Z$ das Ereignis, dass der Zug verspätet ist.
 teilaufgaben:
@@ -17,6 +17,8 @@ teilaufgaben:
       Zweite Stufe an beiden Zweigen gleich: $0{,}25$ für $Z$ und $0{,}75$ für $\overline{Z}$ (1 P)
 
       Pfadenden: $P(B\cap Z)=0{,}03$, $P(B\cap\overline{Z})=0{,}09$, $P(\overline{B}\cap Z)=0{,}22$ und $P(\overline{B}\cap\overline{Z})=0{,}66$ (1 P)
+
+      ![Baumdiagramm zur Lösung](wb13-bus-und-zug-loesung.png){width=60 %}\ 
 
       Auch richtig: Baumdiagramm, das mit $Z$ beginnt.
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
@@ -36,10 +38,10 @@ teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 3
     text: |
-      Auf einer anderen Strecke sind Verspätungen von Bus und Zug tatsächlich unabhängig voneinander. Der Bus ist dort mit einer Wahrscheinlichkeit von 20 % verspätet, und mit einer Wahrscheinlichkeit von 68 % sind beide pünktlich. Berechnen Sie die Wahrscheinlichkeit, dass auf dieser Strecke beide verspätet sind.
+      Auf einer anderen Strecke sind Verspätungen von Bus und Zug tatsächlich unabhängig voneinander. Der Bus ist dort mit einer Wahrscheinlichkeit von 20 % verspätet, und mit einer Wahrscheinlichkeit von 72 % sind beide pünktlich. Berechnen Sie die Wahrscheinlichkeit, dass auf dieser Strecke beide verspätet sind.
     loesung: |
-      Wegen der Unabhängigkeit ist $P(\overline{B})\cdot P(\overline{Z})=0{,}8\cdot P(\overline{Z})=0{,}68$. (1 P)
+      Wegen der Unabhängigkeit ist $P(\overline{B})\cdot P(\overline{Z})=0{,}8\cdot P(\overline{Z})=0{,}72$. (1 P)
 
-      $P(\overline{Z})=0{,}85$, also $P(Z)=0{,}15$ (1 P)
+      $P(\overline{Z})=0{,}9$, also $P(Z)=0{,}1$ (1 P)
 
-      $P(B\cap Z)=0{,}2\cdot0{,}15=0{,}03$, also 3 % (1 P)
+      $P(B\cap Z)=0{,}2\cdot0{,}1=0{,}02$, also 2 % (1 P)

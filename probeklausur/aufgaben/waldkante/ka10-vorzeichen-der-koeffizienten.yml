@@ -21,12 +21,12 @@ teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 3
     text: |
-      Lena meint: „Umgekehrt gilt das auch: Ist $a>0$, $b<0$, $c>0$ und $d>0$, dann ist der Kostenverlauf immer ertragsgesetzlich.“ Untersuchen Sie diese Aussage mithilfe von $f(x)=x^3-6x^2+3x+20$.
+      Lena meint: „Umgekehrt gilt das auch: Ist $a>0$, $b<0$, $c>0$ und $d>0$, dann ist der Kostenverlauf immer ertragsgesetzlich.“ Untersuchen Sie diese Aussage mithilfe von $f(x)=x^3-6x^2+6x+20$.
     loesung: |
       Die Vorzeichen von $f$ erfüllen alle vier Bedingungen. (1 P)
 
-      $f'(x)=3x^2-12x+3$, also z. B. $f'(2)=12-24+3=-9$ (1 P)
+      $f'(x)=3x^2-12x+6$, also z. B. $f'(2)=12-24+6=-6$ (1 P)
 
       $f$ fällt in der Umgebung von $x=2$ und ist nicht monoton wachsend. Die Aussage ist falsch. (1 P)
 
-      Auch richtig: zwei Werte vergleichen, z. B. $f(0)=20$ und $f(2)=10$ (Vorzeichen, Werte und Folgerung je ein Punkt).
+      Auch richtig: zwei Werte vergleichen, z. B. $f(0)=20$ und $f(2)=16$ (Vorzeichen, Werte und Folgerung je ein Punkt).

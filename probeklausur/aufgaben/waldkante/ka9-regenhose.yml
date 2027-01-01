@@ -5,7 +5,7 @@ anspruch: 2
 einleitung: |
   Für die Regenhose „Pfützenspringer“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion. Drei ganzrationale Funktionen dritten Grades mit positiven Fixkosten stehen zur Auswahl. Das Diagramm zeigt die zugehörigen Grenzkostenfunktionen $A$, $B$ und $C$.
 
-  ![Drei Grenzkostenfunktionen zur Regenhose](ka9-regenhose.png){width=74%}
+  ![Drei Grenzkostenfunktionen zur Regenhose](ka9-regenhose.png){width=74 %}
 teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 4
@@ -22,8 +22,8 @@ teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__01]
     punkte: 2
     text: |
-      Beschreiben Sie, wie die Gesamtkosten steigen, die zum Graphen $A$ gehören. Geben Sie dabei die Menge an, bei der sich die Art des Anstiegs ändert.
+      Jemand behauptet: „Bei 5 ME sind die Gesamtkosten, die zum Graphen $A$ gehören, am niedrigsten.“ Beurteilen Sie diese Aussage.
     loesung: |
-      Bis 5 ME steigen die Kosten degressiv, also immer langsamer. (1 P)
+      Der Tiefpunkt von $A$ zeigt, dass bei 5 ME die Grenzkosten am niedrigsten sind, nicht die Gesamtkosten. (1 P)
 
-      Ab 5 ME steigen sie progressiv, also immer schneller. (1 P)
+      Die Grenzkosten sind überall positiv, die Gesamtkosten steigen also mit jeder Menge. Die Aussage ist falsch. (1 P)

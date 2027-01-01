@@ -3,15 +3,16 @@ kurz: Chorprobe
 teil: B
 anspruch: 3
 firma: false
+aehnlich: [waldkante-va9-erkaeltungszeit]
 einleitung: |
-  Ein Chor hat 40 Mitglieder, darunter 10 Bässe. Jedes Mitglied fehlt bei einer Probe mit einer Wahrscheinlichkeit von 12 %. Die Anzahl $X$ der fehlenden Mitglieder wird zunächst als binomialverteilt angenommen.
+  Ein Chor hat 40 Mitglieder, darunter 8 Bässe. Jedes Mitglied fehlt bei einer Probe mit einer Wahrscheinlichkeit von 12 %. Die Anzahl $X$ der fehlenden Mitglieder wird zunächst als binomialverteilt angenommen.
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__01]
     punkte: 4
     text: |
       Später stellt sich heraus:
 
-      (1) Acht Mitglieder kommen immer gemeinsam in einem Kleinbus.
+      (1) Sechs Mitglieder kommen immer gemeinsam in einem Kleinbus.
 
       (2) Die Jüngeren fehlen viel öfter als die Älteren.
 
@@ -19,7 +20,7 @@ teilaufgaben:
     loesung: |
       (1) Die Mitglieder müssten unabhängig voneinander fehlen. (1 P)
 
-      Fällt der Kleinbus aus, fehlen aber gleich alle acht. (1 P)
+      Fällt der Kleinbus aus, fehlen aber gleich alle sechs. (1 P)
 
       (2) Die Wahrscheinlichkeit zu fehlen müsste bei jedem Mitglied gleich sein. (1 P)
 
@@ -37,10 +38,10 @@ teilaufgaben:
   - checks: [stochastik__binomialverteilung__02]
     punkte: 3
     text: |
-      Auch hier gilt die ursprüngliche Annahme. Geben Sie einen Term für die Wahrscheinlichkeit an, dass alle 10 Bässe da sind und von den übrigen Mitgliedern genau 3 fehlen. Berechnen Sie diese Wahrscheinlichkeit.
+      Auch hier gilt die ursprüngliche Annahme. Geben Sie einen Term für die Wahrscheinlichkeit an, dass alle 8 Bässe da sind und von den übrigen Mitgliedern genau 4 fehlen. Berechnen Sie diese Wahrscheinlichkeit.
     loesung: |
-      Alle Bässe sind da: $0{,}88^{10}$ (1 P)
+      Alle Bässe sind da: $0{,}88^8$ (1 P)
 
-      Von den übrigen 30 fehlen genau 3: $\binom{30}{3}\cdot0{,}12^3\cdot0{,}88^{27}$ (1 P)
+      Von den übrigen 32 fehlen genau 4: $\binom{32}{4}\cdot0{,}12^4\cdot0{,}88^{28}$ (1 P)
 
-      $0{,}88^{10}\cdot\binom{30}{3}\cdot0{,}12^3\cdot0{,}88^{27}\approx0{,}0619$ (1 P)
+      $0{,}88^8\cdot\binom{32}{4}\cdot0{,}12^4\cdot0{,}88^{28}\approx0{,}0748$ (1 P)

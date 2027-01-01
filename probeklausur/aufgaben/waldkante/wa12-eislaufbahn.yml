@@ -27,13 +27,15 @@ teilaufgaben:
       \text{Summe} & 80 & 120 & 200
       \end{array}
       $$
+
+      Auch richtig: $\frac{80}{200}\cdot\frac{50}{200}=0{,}4\cdot0{,}25=0{,}1$, und $0{,}1\cdot200=20$ Kinder (Ansatz und Ergebnis je ein Punkt).
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
     punkte: 3
     text: |
-      Tatsächlich haben 32 Kinder eigene Schlittschuhe. Untersuchen Sie, ob eigene Schlittschuhe unter den Kindern oder unter den Erwachsenen verbreiteter sind, und geben Sie an, was daraus für $K$ und $E$ folgt.
+      Tatsächlich haben 32 Kinder eigene Schlittschuhe. Untersuchen Sie, ob eigene Schlittschuhe unter den Kindern oder unter den übrigen Personen verbreiteter sind, und geben Sie an, was daraus für $K$ und $E$ folgt.
     loesung: |
       Kinder: $\frac{32}{80}=0{,}4$ (1 P)
 
-      Erwachsene: $\frac{50-32}{200-80}=\frac{18}{120}=0{,}15$ (1 P)
+      Übrige Personen: $\frac{50-32}{200-80}=\frac{18}{120}=0{,}15$ (1 P)
 
       Eigene Schlittschuhe sind unter den Kindern verbreiteter. Die Anteile sind verschieden, also sind $K$ und $E$ stochastisch abhängig. (1 P)

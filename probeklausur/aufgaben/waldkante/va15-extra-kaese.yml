@@ -4,27 +4,27 @@ teil: A
 anspruch: 3
 firma: false
 einleitung: |
-  In einer Pizzeria wird bei jeder Bestellung mit einer Wahrscheinlichkeit von 20 % extra Käse gewünscht, unabhängig von den anderen. $X$ ist die Anzahl dieser Bestellungen an einem Abend. Das Diagramm zeigt einen Ausschnitt der Verteilung von $X$.
+  In einer Pizzeria wird bei jeder Bestellung mit einer Wahrscheinlichkeit von 25 % extra Käse gewünscht, unabhängig von den anderen. $X$ ist die Anzahl dieser Bestellungen in einer Stunde. Das Diagramm zeigt einen Ausschnitt der Verteilung von $X$.
 
-  ![Histogramm der Einzelwahrscheinlichkeiten von $X$ für $k$ von 0 bis 9](va15-extra-kaese.png){width=70%}
+  ![Histogramm der Einzelwahrscheinlichkeiten von $X$ für $k$ von 0 bis 10](va15-extra-kaese.png){width=70 %}
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__04, stochastik__binomialverteilung__07]
     punkte: 3
     text: |
-      An diesem Abend ist der Erwartungswert von $X$ eine ganze Zahl. Bestimmen Sie mithilfe des Diagramms, wie viele Bestellungen eingehen.
+      In dieser Stunde ist der Erwartungswert von $X$ eine ganze Zahl. Bestimmen Sie mithilfe des Diagramms, wie viele Bestellungen eingehen.
     loesung: |
       Ist der Erwartungswert eine ganze Zahl, steht dort der höchste Balken. (1 P)
 
-      Der höchste Balken steht über 3, also ist $\mu=3$. (1 P)
+      Der höchste Balken steht über 4, also ist $\mu=4$. (1 P)
 
-      $n=\frac{\mu}{p}=\frac{3}{0{,}2}=15$: Es gehen 15 Bestellungen ein. (1 P)
+      $n=\frac{\mu}{p}=\frac{4}{0{,}25}=16$: Es gehen 16 Bestellungen ein. (1 P)
   - checks: [stochastik__binomialverteilung__04]
     punkte: 2
     text: |
-      Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass bei mehr als einer, aber weniger als 5 Bestellungen extra Käse gewünscht wird.
+      Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass bei mehr als 2, aber weniger als 6 Bestellungen extra Käse gewünscht wird.
     loesung: |
-      Es gehören die Balken über 2, 3 und 4 dazu: etwa $0{,}23$, $0{,}25$ und $0{,}19$. (1 P)
+      Es gehören die Balken über 3, 4 und 5 dazu: etwa $0{,}21$, $0{,}23$ und $0{,}18$. (1 P)
 
-      $P(2\leq X\leq4)\approx0{,}67$ (1 P)
+      $P(3\leq X\leq5)\approx0{,}62$ (1 P)
 
-      Beim Ablesen sind Werte von $0{,}65$ bis $0{,}69$ in Ordnung.
+      Beim Ablesen sind Werte von $0{,}59$ bis $0{,}64$ in Ordnung.

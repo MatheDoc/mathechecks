@@ -19,7 +19,7 @@ teilaufgaben:
 
       $K^{\prime\prime}(x)=0{,}12x-1{,}6=0$ ergibt die positive Wendestelle $x_w=\frac{40}{3}\approx13{,}33$. (1 P)
 
-      $K'(x)=0{,}06x^2-1{,}6x+14=0$ hat keine Lösung. (1 P)
+      $K'(x)=0{,}06x^2-1{,}6x+14=0$ hat laut Rechner keine Lösung. (1 P)
 
       Wegen des positiven Leitkoeffizienten ist $K'(x)>0$ und $K$ wächst monoton. Der Kostenverlauf ist ertragsgesetzlich. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__04]
@@ -44,7 +44,7 @@ teilaufgaben:
     loesung: |
       $k(x)=0{,}02x^2-0{,}8x+14+\frac{125}{x}$ und $k'(x)=0{,}04x-0{,}8-\frac{125}{x^2}$ (1 P)
 
-      $k'(x)=0$ ergibt $x=25$. (1 P)
+      $k'(x)=0$ ergibt laut Rechner $x=25$. (1 P)
 
       $k^{\prime\prime}(25)=0{,}04+\frac{250}{25^3}=0{,}056>0$, das Betriebsoptimum liegt also bei 25 ME. (1 P)
 

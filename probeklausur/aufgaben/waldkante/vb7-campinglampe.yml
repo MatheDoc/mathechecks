@@ -25,7 +25,7 @@ teilaufgaben:
 
       $B$: Es gehen mindestens 35 und höchstens 45 Bewertungen ein.
     loesung: |
-      Mit $n=250$ und $p=0{,}16$: $P(A)=P(X\geq45)=1-P(X\leq44)$ (1 P)
+      $X$ ist die Anzahl der Bewertungen. Mit $n=250$ und $p=0{,}16$: $P(A)=P(X\geq45)=1-P(X\leq44)$ (1 P)
 
       $P(A)\approx0{,}2165$ (1 P)
 
@@ -39,7 +39,7 @@ teilaufgaben:
 
       [Zur Kontrolle: 382 Personen]
     loesung: |
-      Gesucht ist das kleinste $n$ mit $P(X\geq50)\geq0{,}95$ für $p=0{,}16$. (1 P)
+      $X$ ist die Anzahl der Bewertungen. Gesucht ist das kleinste $n$ mit $P(X\geq50)\geq0{,}95$ für $p=0{,}16$. (1 P)
 
       Für $n=381$ ist $P(X\geq50)\approx0{,}9484<0{,}95$. (1 P)
 
@@ -54,7 +54,7 @@ teilaufgaben:
 
       Untersuchen Sie, ob das Unternehmen auch so mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhält und welcher der beiden Wege im Mittel weniger kostet.
     loesung: |
-      Mit $n=250$ und $p=0{,}25$ ist $P(X\geq50)\approx0{,}9735\geq0{,}95$, das Ziel wird erreicht. (1 P)
+      $X$ ist die Anzahl der Bewertungen. Mit $n=250$ und $p=0{,}25$ ist $P(X\geq50)\approx0{,}9735\geq0{,}95$, das Ziel wird erreicht. (1 P)
 
       Mehr Briefe: $382\cdot0{,}90=343{,}80$ € (1 P)
 

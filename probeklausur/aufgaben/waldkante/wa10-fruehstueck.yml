@@ -3,28 +3,31 @@ kurz: Frühstück
 teil: A
 anspruch: 2
 firma: false
+aehnlich: [waldkante-wa2-theaterabend]
 einleitung: |
-  Jonas entscheidet jeden Morgen, ob er Tee trinkt (Ereignis $T$) und ob er Obst isst (Ereignis $O$). Die beiden Ereignisse sind stochastisch unabhängig. Es gilt $P(T\cap O)=0{,}14$ und $P(T\cap\overline{O})=0{,}06$.
+  Jonas entscheidet jeden Morgen, ob er Tee trinkt (Ereignis $T$) und ob er Obst isst (Ereignis $O$). Die beiden Ereignisse sind stochastisch unabhängig. Es gilt $P(T\cap O)=0{,}54$ und $P(T\cap\overline{O})=0{,}06$.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 4
     text: |
       Stellen Sie die Situation in einem vollständigen Baumdiagramm dar. Beginnen Sie mit $T$.
     loesung: |
-      Erste Stufe: $P(T)=0{,}14+0{,}06=0{,}2$ und $P(\overline{T})=0{,}8$ (1 P)
+      Erste Stufe: $P(T)=0{,}54+0{,}06=0{,}6$ und $P(\overline{T})=0{,}4$ (1 P)
 
-      $P_T(O)=\frac{0{,}14}{0{,}2}=0{,}7$ und $P_T(\overline{O})=0{,}3$ (1 P)
+      $P_T(O)=\frac{0{,}54}{0{,}6}=0{,}9$ und $P_T(\overline{O})=0{,}1$ (1 P)
 
-      Wegen der Unabhängigkeit auch $P_{\overline{T}}(O)=0{,}7$ und $P_{\overline{T}}(\overline{O})=0{,}3$ (1 P)
+      Wegen der Unabhängigkeit auch $P_{\overline{T}}(O)=0{,}9$ und $P_{\overline{T}}(\overline{O})=0{,}1$ (1 P)
 
-      Pfadenden: $P(T\cap O)=0{,}14$, $P(T\cap\overline{O})=0{,}06$, $P(\overline{T}\cap O)=0{,}56$ und $P(\overline{T}\cap\overline{O})=0{,}24$ (1 P)
+      Pfadenden: $P(T\cap O)=0{,}54$, $P(T\cap\overline{O})=0{,}06$, $P(\overline{T}\cap O)=0{,}36$ und $P(\overline{T}\cap\overline{O})=0{,}04$ (1 P)
+
+      ![Baumdiagramm zur Lösung](wa10-fruehstueck-loesung.png){width=60 %}\ 
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
     text: |
-      Berechnen Sie die Wahrscheinlichkeit, dass Jonas entweder Tee trinkt oder Obst isst, aber nicht beides.
+      Heute hat Jonas entweder Tee getrunken oder Obst gegessen, aber nicht beides. Berechnen Sie die Wahrscheinlichkeit, dass er Tee getrunken hat.
     loesung: |
-      Gesucht ist $P(T\cap\overline{O})+P(\overline{T}\cap O)$. (1 P)
+      $P(T)=0{,}6$ und wegen der Unabhängigkeit $P(O)=\frac{0{,}54}{0{,}6}=0{,}9$, also $P(\overline{T}\cap O)=0{,}4\cdot0{,}9=0{,}36$ (1 P)
 
-      $P(T)=0{,}2$ und wegen der Unabhängigkeit $P(O)=\frac{0{,}14}{0{,}2}=0{,}7$, also $P(\overline{T}\cap O)=0{,}8\cdot0{,}7=0{,}56$ (1 P)
+      Genau eines von beiden: $P(T\cap\overline{O})+P(\overline{T}\cap O)=0{,}06+0{,}36=0{,}42$ (1 P)
 
-      $0{,}06+0{,}56=0{,}62$ (1 P)
+      $\frac{0{,}06}{0{,}42}=\frac{1}{7}$ (1 P)

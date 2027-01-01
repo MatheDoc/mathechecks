@@ -197,6 +197,11 @@ def setze(auswahl, fassung, titel, zeit):
 VERWEIS = re.compile(r"\b(aus|in|siehe|von|nach) [a-h]\)|Teilaufgabe|(?<!nach )\boben\b|vorherig|Kontrollergebnis|Ihre[mnrs]? Ergebnis", re.I)
 
 
+def bilder(a):
+    """Bilder der Einleitung und der Lösungen"""
+    return re.findall(r"\]\((.+?\.png)\)", "\n".join([a["einleitung"]] + [t["loesung"] for t in a["teilaufgaben"]]))
+
+
 def pruefe(aufgaben):
     bekannt = {c["check_id"] for c in __import__("json").loads(
         (HIER.parent / "_data" / "checks.json").read_text(encoding="utf-8"))}
@@ -213,7 +218,7 @@ def pruefe(aufgaben):
                 fehler.append(f"{ort}: Verweis „{m.group()}“")
             if "](" in t["text"]:
                 fehler.append(f"{ort}: Bild gehört in die Einleitung")
-        for bild in re.findall(r"\]\((.+?)\)", a["einleitung"]):
+        for bild in bilder(a):
             if not (a["ordner"] / bild).exists():
                 fehler.append(f"{a['id']}: Bild {bild} fehlt")
         alle = sorted({c for t in a["teilaufgaben"] for c in t["checks"]})
@@ -461,7 +466,7 @@ def main():
         (ziel / "klausur.md").write_text(
             setze(auswahl, "waldkante", titel, f"{minuten} Minuten"), encoding="utf-8")
         for a in auswahl:
-            for bild in re.findall(r"\]\((.+?)\)", a["einleitung"]):
+            for bild in bilder(a):
                 shutil.copy(a["ordner"] / bild, ziel / bild)
 
 

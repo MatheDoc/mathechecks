@@ -4,8 +4,9 @@ teil: B
 anspruch: 3
 fest: true
 firma: kurz
+aehnlich: [waldkante-wb6-werbewege]
 einleitung: |
-  Die Waldkante GmbH lädt an mehreren Tagen zum Tag der offenen Tür ein. $K$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Publikum einen Katalog mitnimmt, $F$ das Ereignis, dass sie an einer Führung teilnimmt.
+  Die Waldkante GmbH veranstaltet drei Tage der offenen Tür. $K$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Publikum einen Katalog mitnimmt, $F$ das Ereignis, dass sie an einer Führung teilnimmt.
 teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
     punkte: 4
@@ -21,6 +22,8 @@ teilaufgaben:
       Wegen der Unabhängigkeit auch $P_K(F)=0{,}32$ und $P_K(\overline{F})=0{,}68$ (1 P)
 
       Pfadenden: $P(K\cap F)=0{,}144$, $P(K\cap\overline{F})=0{,}306$, $P(\overline{K}\cap F)=0{,}176$ und $P(\overline{K}\cap\overline{F})=0{,}374$ (1 P)
+
+      ![Baumdiagramm zur Lösung](wb10-tag-der-offenen-tuer-loesung.png){width=60 %}\ 
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
     punkte: 3
     text: |

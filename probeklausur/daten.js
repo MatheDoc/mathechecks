@@ -1383,7 +1383,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 1,
    "firma": false,
-   "einleitung": "Das Diagramm zeigt die Parabeln $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:\n$$\\begin{align*}\nf_1(x)&=-2(x-5)(x-7) & f_2(x)&=0{,}5x^2+x-3\\\\\nf_3(x)&=1{,}5(x-3)^2-4 & f_4(x)&=-2(x+5)(x+7)\n\\end{align*}$$\n\n![Parabeln $A$, $B$ und $C$](qa1-graphen-zuordnen.png){width=66%}\n",
+   "einleitung": "Das Diagramm zeigt die Parabeln $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:\n$$\\begin{align*}\nf_1(x)&=-2(x-5)(x-7) & f_2(x)&=0{,}5x^2+x-3\\\\\nf_3(x)&=1{,}5(x-3)^2-4 & f_4(x)&=-2(x+5)(x+7)\n\\end{align*}$$\n\n![Parabeln $A$, $B$ und $C$](qa1-graphen-zuordnen.png){width=66 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -1398,7 +1398,7 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__02"
      ],
      "punkte": 2,
-     "text": "Eine weitere Parabel ist nicht eingezeichnet. Sie hat die Gleichung $f_5(x)=-3x(x-4)$. Geben Sie ihre Öffnungsrichtung, ihre Nullstellen und ihren Scheitelpunkt an.\n",
+     "text": "Eine weitere Parabel ist nicht eingezeichnet. Sie hat die Gleichung $f_5(x)=-3x(x-4)$. Geben Sie ihre Öffnungsrichtung und ihre Nullstellen an und bestimmen Sie ihren Scheitelpunkt.\n",
      "loesung": "Die Parabel ist wegen $-3<0$ nach unten geöffnet und hat die Nullstellen $0$ und $4$. (1 P)\n\nIhr Scheitelpunkt liegt in der Mitte bei $x=2$ mit $f_5(2)=-6\\cdot(-2)=12$, also $S(2\\mid12)$. (1 P)\n"
     }
    ]
@@ -3522,7 +3522,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 2,
    "firma": false,
-   "einleitung": "In einem Haus gibt es 9 Wohnungen. Um 22 Uhr brennt in jeder Wohnung mit einer Wahrscheinlichkeit von 70 % Licht, unabhängig von den anderen Wohnungen. Gegeben sind vier Terme:\n\n(1) $\\binom{9}{2}\\cdot0{,}7^7\\cdot0{,}3^2$\n\n(2) $1-0{,}7^9$\n\n(3) $1-0{,}3^9$\n\n(4) $\\binom{9}{2}\\cdot0{,}7^2\\cdot0{,}3^7$\n",
+   "einleitung": "In einem Haus gibt es 9 Wohnungen. Um 22 Uhr brennt in jeder Wohnung mit einer Wahrscheinlichkeit von 60 % Licht, unabhängig von den anderen Wohnungen. Gegeben sind vier Terme:\n\n(1) $\\binom{9}{2}\\cdot0{,}6^7\\cdot0{,}4^2$\n\n(2) $1-0{,}6^9$\n\n(3) $1-0{,}4^9$\n\n(4) $\\binom{9}{2}\\cdot0{,}6^2\\cdot0{,}4^7$\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -3538,7 +3538,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Erläutern Sie, welches Ereignis zu Term (2) gehört.\n",
-     "loesung": "$0{,}7^9$ ist die Wahrscheinlichkeit, dass in allen 9 Wohnungen Licht brennt. (1 P)\n\nTerm (2) gehört zum Gegenereignis: In mindestens einer Wohnung brennt kein Licht. (1 P)\n"
+     "loesung": "$0{,}6^9$ ist die Wahrscheinlichkeit, dass in allen 9 Wohnungen Licht brennt. (1 P)\n\nTerm (2) gehört zum Gegenereignis: In mindestens einer Wohnung brennt kein Licht. (1 P)\n"
     }
    ]
   },
@@ -3556,7 +3556,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Berechnen Sie die Wahrscheinlichkeit, dass Mia an genau 4 der 5 Abende abwaschen muss.\n",
-     "loesung": "$P(X=4)=\\binom{5}{4}\\cdot0{,}5^5$ (1 P)\n\n$=5\\cdot\\frac{1}{32}=\\frac{5}{32}$ (1 P)\n"
+     "loesung": "$X$ ist die Anzahl der Abende, an denen Mia abwaschen muss. $P(X=4)=\\binom{5}{4}\\cdot0{,}5^5$ (1 P)\n\n$=5\\cdot\\frac{1}{32}=\\frac{5}{32}$ (1 P)\n"
     },
     {
      "checks": [
@@ -3564,7 +3564,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Berechnen Sie die Wahrscheinlichkeit, dass Mia an mindestens 2 der 5 Abende abwaschen muss.\n",
-     "loesung": "$P(X\\geq2)=1-P(X=0)-P(X=1)$ (1 P)\n\n$P(X=0)=\\frac{1}{32}$ und $P(X=1)=5\\cdot\\frac{1}{32}=\\frac{5}{32}$ (1 P)\n\n$P(X\\geq2)=1-\\frac{6}{32}=\\frac{26}{32}=\\frac{13}{16}$ (1 P)\n"
+     "loesung": "$X$ ist die Anzahl der Abende, an denen Mia abwaschen muss. $P(X\\geq2)=1-P(X=0)-P(X=1)$ (1 P)\n\n$P(X=0)=\\frac{1}{32}$ und $P(X=1)=5\\cdot\\frac{1}{32}=\\frac{5}{32}$ (1 P)\n\n$P(X\\geq2)=1-\\frac{6}{32}=\\frac{26}{32}=\\frac{13}{16}$ (1 P)\n"
     }
    ]
   },
@@ -3580,9 +3580,9 @@ window.PROBEKLAUSUR = {
      "checks": [
       "stochastik__binomialverteilung__03"
      ],
-     "punkte": 6,
+     "punkte": 5,
      "text": "Bestimmen Sie mithilfe der Tabelle die Wahrscheinlichkeiten der drei Ereignisse.\n\n$A$: Genau 10 Teilnehmende kommen aus dem Ausland.\n\n$B$: Mindestens 12 Teilnehmende kommen aus dem Ausland.\n\n$C$: Mehr als 7, aber weniger als 13 Teilnehmende kommen aus dem Ausland.\n",
-     "loesung": "$P(A)=P(X\\leq10)-P(X\\leq9)$ (1 P)\n\n$P(A)\\approx0{,}586-0{,}425=0{,}161$ (1 P)\n\n$P(B)=1-P(X\\leq11)$ (1 P)\n\n$P(B)\\approx1-0{,}732=0{,}268$ (1 P)\n\n$P(C)=P(8\\leq X\\leq12)=P(X\\leq12)-P(X\\leq7)$ (1 P)\n\n$P(C)\\approx0{,}846-0{,}154=0{,}692$ (1 P)\n"
+     "loesung": "$P(A)=P(X\\leq10)-P(X\\leq9)\\approx0{,}586-0{,}425=0{,}161$ (1 P)\n\n$P(B)=1-P(X\\leq11)$ (1 P)\n\n$P(B)\\approx1-0{,}732=0{,}268$ (1 P)\n\n$P(C)=P(8\\leq X\\leq12)=P(X\\leq12)-P(X\\leq7)$ (1 P)\n\n$P(C)\\approx0{,}846-0{,}154=0{,}692$ (1 P)\n"
     }
    ]
   },
@@ -3687,6 +3687,9 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 2,
    "firma": false,
+   "aehnlich": [
+    "waldkante-va1-binomialverteilt"
+   ],
    "einleitung": "Zwei Zufallsgrößen sollen untersucht werden.\n\n$X$: In einer Schachtel liegen 12 Pralinen, 5 davon enthalten Nüsse. Tom nimmt nacheinander 4 Pralinen heraus und isst sie. $X$ ist die Anzahl der Pralinen mit Nüssen, die er isst.\n\n$Y$: Lea würfelt eine Minute lang so oft, wie sie es schafft. $Y$ ist die Anzahl der Sechsen, die sie dabei würfelt.\n",
    "teilaufgaben": [
     {
@@ -3713,7 +3716,10 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 2,
    "firma": false,
-   "einleitung": "Jonas entscheidet jeden Morgen, ob er Tee trinkt (Ereignis $T$) und ob er Obst isst (Ereignis $O$). Die beiden Ereignisse sind stochastisch unabhängig. Es gilt $P(T\\cap O)=0{,}14$ und $P(T\\cap\\overline{O})=0{,}06$.\n",
+   "aehnlich": [
+    "waldkante-wa2-theaterabend"
+   ],
+   "einleitung": "Jonas entscheidet jeden Morgen, ob er Tee trinkt (Ereignis $T$) und ob er Obst isst (Ereignis $O$). Die beiden Ereignisse sind stochastisch unabhängig. Es gilt $P(T\\cap O)=0{,}54$ und $P(T\\cap\\overline{O})=0{,}06$.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -3721,15 +3727,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Stellen Sie die Situation in einem vollständigen Baumdiagramm dar. Beginnen Sie mit $T$.\n",
-     "loesung": "Erste Stufe: $P(T)=0{,}14+0{,}06=0{,}2$ und $P(\\overline{T})=0{,}8$ (1 P)\n\n$P_T(O)=\\frac{0{,}14}{0{,}2}=0{,}7$ und $P_T(\\overline{O})=0{,}3$ (1 P)\n\nWegen der Unabhängigkeit auch $P_{\\overline{T}}(O)=0{,}7$ und $P_{\\overline{T}}(\\overline{O})=0{,}3$ (1 P)\n\nPfadenden: $P(T\\cap O)=0{,}14$, $P(T\\cap\\overline{O})=0{,}06$, $P(\\overline{T}\\cap O)=0{,}56$ und $P(\\overline{T}\\cap\\overline{O})=0{,}24$ (1 P)\n"
+     "loesung": "Erste Stufe: $P(T)=0{,}54+0{,}06=0{,}6$ und $P(\\overline{T})=0{,}4$ (1 P)\n\n$P_T(O)=\\frac{0{,}54}{0{,}6}=0{,}9$ und $P_T(\\overline{O})=0{,}1$ (1 P)\n\nWegen der Unabhängigkeit auch $P_{\\overline{T}}(O)=0{,}9$ und $P_{\\overline{T}}(\\overline{O})=0{,}1$ (1 P)\n\nPfadenden: $P(T\\cap O)=0{,}54$, $P(T\\cap\\overline{O})=0{,}06$, $P(\\overline{T}\\cap O)=0{,}36$ und $P(\\overline{T}\\cap\\overline{O})=0{,}04$ (1 P)\n\n![Baumdiagramm zur Lösung](wa10-fruehstueck-loesung.png){width=60 %}\\ \n"
     },
     {
      "checks": [
       "stochastik__bedingte-wahrscheinlichkeiten__03"
      ],
      "punkte": 3,
-     "text": "Berechnen Sie die Wahrscheinlichkeit, dass Jonas entweder Tee trinkt oder Obst isst, aber nicht beides.\n",
-     "loesung": "Gesucht ist $P(T\\cap\\overline{O})+P(\\overline{T}\\cap O)$. (1 P)\n\n$P(T)=0{,}2$ und wegen der Unabhängigkeit $P(O)=\\frac{0{,}14}{0{,}2}=0{,}7$, also $P(\\overline{T}\\cap O)=0{,}8\\cdot0{,}7=0{,}56$ (1 P)\n\n$0{,}06+0{,}56=0{,}62$ (1 P)\n"
+     "text": "Heute hat Jonas entweder Tee getrunken oder Obst gegessen, aber nicht beides. Berechnen Sie die Wahrscheinlichkeit, dass er Tee getrunken hat.\n",
+     "loesung": "$P(T)=0{,}6$ und wegen der Unabhängigkeit $P(O)=\\frac{0{,}54}{0{,}6}=0{,}9$, also $P(\\overline{T}\\cap O)=0{,}4\\cdot0{,}9=0{,}36$ (1 P)\n\nGenau eines von beiden: $P(T\\cap\\overline{O})+P(\\overline{T}\\cap O)=0{,}06+0{,}36=0{,}42$ (1 P)\n\n$\\frac{0{,}06}{0{,}42}=\\frac{1}{7}$ (1 P)\n"
     }
    ]
   },
@@ -3747,15 +3753,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Bestimmen Sie, wie viele Kinder eigene Schlittschuhe haben müssten, damit $K$ und $E$ stochastisch unabhängig sind. Geben Sie für diesen Fall eine vollständige Vier-Felder-Tafel mit Anzahlen an.\n",
-     "loesung": "Unter den Kindern müsste der Anteil mit eigenen Schlittschuhen so groß sein wie insgesamt, also $\\frac{50}{200}=\\frac{1}{4}$. (1 P)\n\nEin Viertel von 80 sind 20 Kinder. (1 P)\n\nRänder $120$ und $150$ (1 P)\n\nInnere Felder $30$, $60$ und $90$ (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & K & \\overline{K} & \\text{Summe}\\\\ \\hline\nE & 20 & 30 & 50\\\\\n\\overline{E} & 60 & 90 & 150\\\\ \\hline\n\\text{Summe} & 80 & 120 & 200\n\\end{array}\n$$\n"
+     "loesung": "Unter den Kindern müsste der Anteil mit eigenen Schlittschuhen so groß sein wie insgesamt, also $\\frac{50}{200}=\\frac{1}{4}$. (1 P)\n\nEin Viertel von 80 sind 20 Kinder. (1 P)\n\nRänder $120$ und $150$ (1 P)\n\nInnere Felder $30$, $60$ und $90$ (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & K & \\overline{K} & \\text{Summe}\\\\ \\hline\nE & 20 & 30 & 50\\\\\n\\overline{E} & 60 & 90 & 150\\\\ \\hline\n\\text{Summe} & 80 & 120 & 200\n\\end{array}\n$$\n\nAuch richtig: $\\frac{80}{200}\\cdot\\frac{50}{200}=0{,}4\\cdot0{,}25=0{,}1$, und $0{,}1\\cdot200=20$ Kinder (Ansatz und Ergebnis je ein Punkt).\n"
     },
     {
      "checks": [
       "stochastik__bedingte-wahrscheinlichkeiten__05"
      ],
      "punkte": 3,
-     "text": "Tatsächlich haben 32 Kinder eigene Schlittschuhe. Untersuchen Sie, ob eigene Schlittschuhe unter den Kindern oder unter den Erwachsenen verbreiteter sind, und geben Sie an, was daraus für $K$ und $E$ folgt.\n",
-     "loesung": "Kinder: $\\frac{32}{80}=0{,}4$ (1 P)\n\nErwachsene: $\\frac{50-32}{200-80}=\\frac{18}{120}=0{,}15$ (1 P)\n\nEigene Schlittschuhe sind unter den Kindern verbreiteter. Die Anteile sind verschieden, also sind $K$ und $E$ stochastisch abhängig. (1 P)\n"
+     "text": "Tatsächlich haben 32 Kinder eigene Schlittschuhe. Untersuchen Sie, ob eigene Schlittschuhe unter den Kindern oder unter den übrigen Personen verbreiteter sind, und geben Sie an, was daraus für $K$ und $E$ folgt.\n",
+     "loesung": "Kinder: $\\frac{32}{80}=0{,}4$ (1 P)\n\nÜbrige Personen: $\\frac{50-32}{200-80}=\\frac{18}{120}=0{,}15$ (1 P)\n\nEigene Schlittschuhe sind unter den Kindern verbreiteter. Die Anteile sind verschieden, also sind $K$ und $E$ stochastisch abhängig. (1 P)\n"
     }
    ]
   },
@@ -4847,8 +4853,8 @@ window.PROBEKLAUSUR = {
       "analysis__ertragsgesetzliche-kostenfunktionen__01"
      ],
      "punkte": 3,
-     "text": "Lena meint: „Umgekehrt gilt das auch: Ist $a>0$, $b<0$, $c>0$ und $d>0$, dann ist der Kostenverlauf immer ertragsgesetzlich.“ Untersuchen Sie diese Aussage mithilfe von $f(x)=x^3-6x^2+3x+20$.\n",
-     "loesung": "Die Vorzeichen von $f$ erfüllen alle vier Bedingungen. (1 P)\n\n$f'(x)=3x^2-12x+3$, also z. B. $f'(2)=12-24+3=-9$ (1 P)\n\n$f$ fällt in der Umgebung von $x=2$ und ist nicht monoton wachsend. Die Aussage ist falsch. (1 P)\n\nAuch richtig: zwei Werte vergleichen, z. B. $f(0)=20$ und $f(2)=10$ (Vorzeichen, Werte und Folgerung je ein Punkt).\n"
+     "text": "Lena meint: „Umgekehrt gilt das auch: Ist $a>0$, $b<0$, $c>0$ und $d>0$, dann ist der Kostenverlauf immer ertragsgesetzlich.“ Untersuchen Sie diese Aussage mithilfe von $f(x)=x^3-6x^2+6x+20$.\n",
+     "loesung": "Die Vorzeichen von $f$ erfüllen alle vier Bedingungen. (1 P)\n\n$f'(x)=3x^2-12x+6$, also z. B. $f'(2)=12-24+6=-6$ (1 P)\n\n$f$ fällt in der Umgebung von $x=2$ und ist nicht monoton wachsend. Die Aussage ist falsch. (1 P)\n\nAuch richtig: zwei Werte vergleichen, z. B. $f(0)=20$ und $f(2)=16$ (Vorzeichen, Werte und Folgerung je ein Punkt).\n"
     }
    ]
   },
@@ -5797,7 +5803,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 3,
    "firma": false,
-   "einleitung": "In einer Pizzeria wird bei jeder Bestellung mit einer Wahrscheinlichkeit von 20 % extra Käse gewünscht, unabhängig von den anderen. $X$ ist die Anzahl dieser Bestellungen an einem Abend. Das Diagramm zeigt einen Ausschnitt der Verteilung von $X$.\n\n![Histogramm der Einzelwahrscheinlichkeiten von $X$ für $k$ von 0 bis 9](va15-extra-kaese.png){width=70%}\n",
+   "einleitung": "In einer Pizzeria wird bei jeder Bestellung mit einer Wahrscheinlichkeit von 25 % extra Käse gewünscht, unabhängig von den anderen. $X$ ist die Anzahl dieser Bestellungen in einer Stunde. Das Diagramm zeigt einen Ausschnitt der Verteilung von $X$.\n\n![Histogramm der Einzelwahrscheinlichkeiten von $X$ für $k$ von 0 bis 10](va15-extra-kaese.png){width=70 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -5805,16 +5811,16 @@ window.PROBEKLAUSUR = {
       "stochastik__binomialverteilung__07"
      ],
      "punkte": 3,
-     "text": "An diesem Abend ist der Erwartungswert von $X$ eine ganze Zahl. Bestimmen Sie mithilfe des Diagramms, wie viele Bestellungen eingehen.\n",
-     "loesung": "Ist der Erwartungswert eine ganze Zahl, steht dort der höchste Balken. (1 P)\n\nDer höchste Balken steht über 3, also ist $\\mu=3$. (1 P)\n\n$n=\\frac{\\mu}{p}=\\frac{3}{0{,}2}=15$: Es gehen 15 Bestellungen ein. (1 P)\n"
+     "text": "In dieser Stunde ist der Erwartungswert von $X$ eine ganze Zahl. Bestimmen Sie mithilfe des Diagramms, wie viele Bestellungen eingehen.\n",
+     "loesung": "Ist der Erwartungswert eine ganze Zahl, steht dort der höchste Balken. (1 P)\n\nDer höchste Balken steht über 4, also ist $\\mu=4$. (1 P)\n\n$n=\\frac{\\mu}{p}=\\frac{4}{0{,}25}=16$: Es gehen 16 Bestellungen ein. (1 P)\n"
     },
     {
      "checks": [
       "stochastik__binomialverteilung__04"
      ],
      "punkte": 2,
-     "text": "Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass bei mehr als einer, aber weniger als 5 Bestellungen extra Käse gewünscht wird.\n",
-     "loesung": "Es gehören die Balken über 2, 3 und 4 dazu: etwa $0{,}23$, $0{,}25$ und $0{,}19$. (1 P)\n\n$P(2\\leq X\\leq4)\\approx0{,}67$ (1 P)\n\nBeim Ablesen sind Werte von $0{,}65$ bis $0{,}69$ in Ordnung.\n"
+     "text": "Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass bei mehr als 2, aber weniger als 6 Bestellungen extra Käse gewünscht wird.\n",
+     "loesung": "Es gehören die Balken über 3, 4 und 5 dazu: etwa $0{,}21$, $0{,}23$ und $0{,}18$. (1 P)\n\n$P(3\\leq X\\leq5)\\approx0{,}62$ (1 P)\n\nBeim Ablesen sind Werte von $0{,}59$ bis $0{,}64$ in Ordnung.\n"
     }
    ]
   },
@@ -5877,6 +5883,9 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 3,
    "firma": false,
+   "aehnlich": [
+    "waldkante-va19-kann-das-sein"
+   ],
    "einleitung": "Die Zufallsgrößen in dieser Aufgabe sind binomialverteilt. Der Erwartungswert heißt $\\mu$, die Standardabweichung $\\sigma$.\n",
    "teilaufgaben": [
     {
@@ -5892,8 +5901,8 @@ window.PROBEKLAUSUR = {
       "stochastik__binomialverteilung__08"
      ],
      "punkte": 3,
-     "text": "$Y$ und $Z$ haben beide den Erwartungswert 30. Für $Y$ gilt $\\sigma=5$, für $Z$ gilt $\\sigma=3$. Untersuchen Sie, welche der beiden Zufallsgrößen die größere Trefferwahrscheinlichkeit hat.\n",
-     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)=\\mu\\cdot(1-p)$ (1 P)\n\n$Y$: $1-p=\\frac{25}{30}$, also $p=\\frac{1}{6}$; $Z$: $1-p=\\frac{9}{30}$, also $p=\\frac{7}{10}$ (1 P)\n\n$Z$ hat die größere Trefferwahrscheinlichkeit. (1 P)\n\nAuch richtig: ohne Ausrechnen begründen. Bei gleichem $\\mu$ gehört zum kleineren $\\sigma$ das kleinere $1-p$, also das größere $p$.\n"
+     "text": "$Y$ und $Z$ haben beide den Erwartungswert 20. Für $Y$ gilt $\\sigma=4$, für $Z$ gilt $\\sigma=2$. Untersuchen Sie, welche der beiden Zufallsgrößen die größere Trefferwahrscheinlichkeit hat.\n",
+     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)=\\mu\\cdot(1-p)$ (1 P)\n\n$Y$: $1-p=\\frac{16}{20}=0{,}8$, also $p=0{,}2$; $Z$: $1-p=\\frac{4}{20}=0{,}2$, also $p=0{,}8$ (1 P)\n\n$Z$ hat die größere Trefferwahrscheinlichkeit. (1 P)\n\nAuch richtig: ohne Ausrechnen begründen. Bei gleichem $\\mu$ gehört zum kleineren $\\sigma$ das kleinere $1-p$, also das größere $p$.\n"
     }
    ]
   },
@@ -5997,7 +6006,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Die 20 Personen stammen aus 5 Familien mit je 4 Mitgliedern. Erläutern Sie, warum die Anzahl der Erkälteten nicht als binomialverteilt angenommen werden sollte. Beschreiben Sie außerdem, wie man 20 Personen auswählen könnte, damit die Annahme besser passt.\n",
-     "loesung": "Bei einer Binomialverteilung darf es keinen Einfluss auf die anderen Personen haben, ob eine Person erkältet ist. (1 P)\n\nFamilienmitglieder stecken sich aber leicht gegenseitig an. (1 P)\n\nBesser: 20 Personen zufällig aus der ganzen Stadt auswählen, (1 P)\n\nsodass sie aus verschiedenen Haushalten kommen und nichts miteinander zu tun haben. (1 P)\n"
+     "loesung": "Bei einer Binomialverteilung darf es keinen Einfluss auf die anderen Personen haben, ob eine Person erkältet ist. (1 P)\n\nFamilienmitglieder stecken sich aber leicht gegenseitig an. (1 P)\n\nBesser: 20 Personen zufällig aus der ganzen Stadt auswählen (1 P)\n\nDann haben sie meist nichts miteinander zu tun und stecken sich kaum gegenseitig an. (1 P)\n\nAuch richtig: 20 Personen aus verschiedenen Haushalten, mit derselben Begründung\n"
     },
     {
      "checks": [
@@ -6065,7 +6074,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Eine Nutzerin meint: „Wenn die App nicht warnt, kann ich den Pilz bedenkenlos essen.“ Beurteilen Sie diese Aussage.\n",
-     "loesung": "Von 1 000 Pilzen sind 10 giftig, obwohl die App nicht warnt. (1 P)\n\nDas ist zwar ein kleiner Anteil, aber jeder dieser Pilze kann gefährlich sein. Die Aussage ist falsch. (1 P)\n"
+     "loesung": "Die App warnt bei 730 von 1 000 Pilzen nicht. Davon sind 10 giftig, also gut 1 %. (1 P)\n\nDas ist zwar ein kleiner Anteil, aber jeder dieser Pilze kann gefährlich sein. Die Aussage ist falsch. (1 P)\n"
     }
    ]
   },
@@ -6109,7 +6118,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Ordnen Sie $P(T)$, $P(T\\cup K)$ und $P(T\\cap K)$ der Größe nach. Beginnen Sie mit dem kleinsten Wert und begründen Sie Ihre Reihenfolge im Sachzusammenhang.\n",
-     "loesung": "$P(T\\cap K)\\leq P(T)\\leq P(T\\cup K)$ (1 P)\n\nWer eine Tasche dabeihat und mit Karte bezahlt, gehört auch zu allen, die eine Tasche dabeihaben. (1 P)\n\nWer eine Tasche dabeihat, gehört auch zu allen, die eine Tasche dabeihaben oder mit Karte bezahlen. (1 P)\n"
+     "loesung": "$P(T\\cap K)\\leq P(T)\\leq P(T\\cup K)$ (1 P)\n\nWer eine Tasche dabeihat und mit Karte bezahlt, gehört auch zu allen, die eine Tasche dabeihaben. (1 P)\n\nWer eine Tasche dabeihat, gehört auch zu allen, die eine Tasche dabeihaben oder mit Karte bezahlen. (1 P)\n\nAuch richtig: dieselbe Reihenfolge mit „<“. Gleich sind zwei Werte nur in Sonderfällen, z. B. wenn alle mit Tasche auch mit Karte bezahlen.\n"
     },
     {
      "checks": [
@@ -6343,7 +6352,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 5,
      "text": "Prüfen Sie jeweils, ob es eine solche Zufallsgröße gibt, und geben Sie gegebenenfalls $n$ und $p$ an.\n\n(1) $\\mu=36$ und $\\sigma=3$\n\n(2) $\\mu=16$ und $\\sigma=5$\n",
-     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)=\\mu\\cdot(1-p)$ (1 P)\n\n(1) $9=36\\cdot(1-p)$ ergibt $1-p=0{,}25$, also $p=0{,}75$. (1 P)\n\n$n=\\frac{36}{0{,}75}=48$: Diese Zufallsgröße gibt es. (1 P)\n\n(2) $25=16\\cdot(1-p)$ ergibt $1-p=\\frac{25}{16}$. (1 P)\n\nDas ist größer als 1, $p$ wäre also negativ. Diese Zufallsgröße gibt es nicht. (1 P)\n"
+     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)=\\mu\\cdot(1-p)$ (1 P)\n\n(1) $9=36\\cdot(1-p)$ ergibt $1-p=0{,}25$, also $p=0{,}75$. (1 P)\n\n$n=\\frac{36}{0{,}75}=48$ ist eine natürliche Zahl, und $p$ liegt zwischen 0 und 1. Diese Zufallsgröße gibt es. (1 P)\n\n(2) $25=16\\cdot(1-p)$ ergibt $1-p=\\frac{25}{16}$. (1 P)\n\nDas ist größer als 1, $p$ wäre also negativ. Diese Zufallsgröße gibt es nicht. (1 P)\n"
     }
    ]
   },
@@ -6678,7 +6687,10 @@ window.PROBEKLAUSUR = {
    "kurz": "Wärmflasche",
    "teil": "A",
    "anspruch": 2,
-   "einleitung": "Das Diagramm zeigt für die Wärmflasche „Hüttenglut“ die Stückkostenfunktion $k$ und die Grenzkostenfunktion $K'$. Der Kostenverlauf ist ertragsgesetzlich.\n\n![Stückkosten und Grenzkosten der Wärmflasche](ka13-waermflasche.png){width=74%}\n",
+   "aehnlich": [
+    "waldkante-ka3-kennzahlen-ablesen"
+   ],
+   "einleitung": "Das Diagramm zeigt für die Wärmflasche „Hüttenglut“ der Waldkante GmbH die Stückkostenfunktion $k$ und die Grenzkostenfunktion $K'$. Der Kostenverlauf ist ertragsgesetzlich.\n\n![Stückkosten und Grenzkosten der Wärmflasche](ka13-waermflasche.png){width=74 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -6686,15 +6698,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Bestimmen Sie mithilfe des Diagramms das Betriebsoptimum, die langfristige Preisuntergrenze und die Menge, bei der der degressive in den progressiven Kostenanstieg übergeht.\n",
-     "loesung": "Betriebsoptimum: 5 ME (1 P)\n\nLangfristige Preisuntergrenze: 29 GE/ME (Ablesewerte von 28 bis 30 sind richtig) (1 P)\n\nÜbergang vom degressiven zum progressiven Kostenanstieg beim Tiefpunkt von $K'$: 2 ME (1 P)\n"
+     "loesung": "Betriebsoptimum: 8 ME (1 P)\n\nLangfristige Preisuntergrenze: 16 GE/ME (1 P)\n\nÜbergang vom degressiven zum progressiven Kostenanstieg beim Tiefpunkt von $K'$: 4 ME (1 P)\n"
     },
     {
      "checks": [
       "analysis__ertragsgesetzliche-kostenfunktionen__03"
      ],
      "punkte": 3,
-     "text": "Ein Händler bietet 20 GE/ME. Untersuchen Sie, ob die Waldkante GmbH die Wärmflasche zu diesem Preis auf Dauer verkaufen sollte. Erläutern Sie, welche Kennzahl man zusätzlich braucht, um über einen kurzfristigen Verkauf zu entscheiden.\n",
-     "loesung": "Die Stückkosten sind bei jeder Menge höher als 20 GE/ME, denn schon ihr kleinster Wert beträgt etwa 29 GE/ME. (1 P)\n\nAuf Dauer entsteht also Verlust, das Angebot lohnt sich nicht. (1 P)\n\nFür den kurzfristigen Verkauf braucht man die kurzfristige Preisuntergrenze, also den kleinsten Wert der variablen Stückkosten. (1 P)\n"
+     "text": "Ein Händler bietet 12 GE/ME. Untersuchen Sie, ob die Waldkante GmbH die Wärmflasche zu diesem Preis auf Dauer verkaufen sollte. Erläutern Sie, welche Kennzahl man zusätzlich braucht, um über einen kurzfristigen Verkauf zu entscheiden.\n",
+     "loesung": "Die Stückkosten sind bei jeder Menge höher als 12 GE/ME, denn schon ihr kleinster Wert beträgt 16 GE/ME. (1 P)\n\nAuf Dauer entsteht also Verlust, das Angebot lohnt sich nicht. (1 P)\n\nFür den kurzfristigen Verkauf braucht man die kurzfristige Preisuntergrenze, also den kleinsten Wert der variablen Stückkosten. (1 P)\n"
     }
    ]
   },
@@ -6703,7 +6715,7 @@ window.PROBEKLAUSUR = {
    "kurz": "Nackenrolle",
    "teil": "A",
    "anspruch": 2,
-   "einleitung": "Die Tabelle zeigt für die Nackenrolle „Murmeltier“ die Stückkosten $k$ und die variablen Stückkosten $k_v$. Der Kostenverlauf ist ertragsgesetzlich, und $k_v$ ist eine quadratische Funktion.\n\n$$\n\\begin{array}{l|c|c|c|c}\nx \\text{ in ME} & 2 & 4 & 8 & 16\\\\ \\hline\nk(x) \\text{ in GE/ME} & 82 & 44 & 28 & 68\\\\ \\hline\nk_v(x) \\text{ in GE/ME} & 18 & 12 & 12 & 60\n\\end{array}\n$$\n",
+   "einleitung": "Die Tabelle zeigt für die Nackenrolle „Murmeltier“ die Stückkosten $k$ und die variablen Stückkosten $k_v$. Der Kostenverlauf ist ertragsgesetzlich, und $k_v$ ist eine quadratische Funktion.\n\n$$\n\\begin{array}{l|c|c|c|c|c}\nx \\text{ in ME} & 2 & 4 & 6 & 8 & 12\\\\ \\hline\nk(x) \\text{ in GE/ME} & 108 & 56 & 40 & 36 & 48\\\\ \\hline\nk_v(x) \\text{ in GE/ME} & 12 & 8 & 8 & 12 & 32\n\\end{array}\n$$\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -6711,23 +6723,23 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Bestimmen Sie die Fixkosten.\n",
-     "loesung": "Der Unterschied $k(x)-k_v(x)$ sind die Fixkosten je ME, z. B. $44-12=32$ bei 4 ME. (1 P)\n\nDie Fixkosten betragen $32\\cdot4=128$ GE. (1 P)\n"
+     "loesung": "Der Unterschied $k(x)-k_v(x)$ sind die Fixkosten je ME, z. B. $56-8=48$ bei 4 ME. (1 P)\n\nDie Fixkosten betragen $48\\cdot4=192$ GE. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ertragsgesetzliche-kostenfunktionen__04"
      ],
      "punkte": 2,
-     "text": "Begründen Sie, dass das Betriebsminimum bei 6 ME liegt.\n",
-     "loesung": "Der Graph von $k_v$ ist eine Parabel mit gleichen Werten bei 4 ME und 8 ME. (1 P)\n\nDer Tiefpunkt liegt wegen der Symmetrie genau in der Mitte, also bei 6 ME. (1 P)\n"
+     "text": "Begründen Sie, dass das Betriebsminimum bei 5 ME liegt.\n",
+     "loesung": "Der Graph von $k_v$ ist eine Parabel mit gleichen Werten bei 4 ME und 6 ME. (1 P)\n\nDer Tiefpunkt liegt wegen der Symmetrie genau in der Mitte, also bei 5 ME. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ertragsgesetzliche-kostenfunktionen__04"
      ],
      "punkte": 3,
-     "text": "Das Betriebsoptimum liegt bei 8 ME. Der Marktpreis beträgt zurzeit nur 20 GE/ME. Untersuchen Sie, ob es kurzfristig günstiger ist, 8 ME herzustellen und zu verkaufen oder die Produktion einzustellen.\n",
-     "loesung": "Bei 8 ME fehlen $28-20=8$ GE je ME, der Verlust beträgt also $8\\cdot8=64$ GE. (1 P)\n\nOhne Produktion bleiben die Fixkosten als Verlust, das sind $(28-12)\\cdot8=128$ GE. (1 P)\n\nKurzfristig ist es günstiger, 8 ME herzustellen. (1 P)\n\nAuch richtig: Der Preis liegt mit 20 GE/ME über den variablen Stückkosten von 12 GE/ME. Jede ME trägt 8 GE zu den Fixkosten bei, also ist die Produktion günstiger (Vergleich, Deutung und Entscheidung je ein Punkt).\n"
+     "text": "Der Marktpreis beträgt zurzeit nur 30 GE/ME. Untersuchen Sie, ob es kurzfristig günstiger ist, 8 ME herzustellen und zu verkaufen oder die Produktion einzustellen.\n",
+     "loesung": "Bei 8 ME fehlen $36-30=6$ GE je ME, der Verlust beträgt also $6\\cdot8=48$ GE. (1 P)\n\nOhne Produktion bleiben die Fixkosten als Verlust, das sind $(36-12)\\cdot8=192$ GE. (1 P)\n\nKurzfristig ist es günstiger, 8 ME herzustellen. (1 P)\n\nAuch richtig: Der Preis liegt mit 30 GE/ME über den variablen Stückkosten von 12 GE/ME. Jede ME trägt 18 GE zu den Fixkosten bei, also ist die Produktion günstiger (Vergleich, Deutung und Entscheidung je ein Punkt).\n"
     }
    ]
   },
@@ -6753,15 +6765,18 @@ window.PROBEKLAUSUR = {
    "kurz": "Kühlakku",
    "teil": "A",
    "anspruch": 2,
+   "aehnlich": [
+    "waldkante-kb6-dachbox"
+   ],
    "einleitung": "Die Waldkante GmbH sucht eine neue Halle für die Herstellung des Kühlakkus „Eiszapfen“. Die Miete bestimmt die Höhe der Fixkosten $f$ mit $f>0$. Die Kostenfunktion ist ertragsgesetzlich:\n\n$$K_f(x)=2x^3-8x^2+15x+f$$\n",
    "teilaufgaben": [
     {
      "checks": [
       "analysis__ertragsgesetzliche-kostenfunktionen__06"
      ],
-     "punkte": 3,
+     "punkte": 4,
      "text": "Die Stückkosten sollen bei 3 ME am niedrigsten sein. Bestimmen Sie den passenden Wert von $f$ und die zugehörige langfristige Preisuntergrenze.\n",
-     "loesung": "$k_f(x)=2x^2-8x+15+\\frac{f}{x}$ und $k_f'(x)=4x-8-\\frac{f}{x^2}$ (1 P)\n\n$k_f'(3)=12-8-\\frac{f}{9}=0$ ergibt $f=36$. Wegen $k_f^{\\prime\\prime}(x)=4+\\frac{2f}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_{36}(3)=18-24+15+12=21$. Die langfristige Preisuntergrenze beträgt 21 GE/ME. (1 P)\n"
+     "loesung": "$k_f(x)=2x^2-8x+15+\\frac{f}{x}$ und $k_f'(x)=4x-8-\\frac{f}{x^2}$ (1 P)\n\n$k_f'(3)=12-8-\\frac{f}{9}=0$ ergibt $f=36$. (1 P)\n\nWegen $k_f^{\\prime\\prime}(x)=4+\\frac{2f}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_{36}(3)=18-24+15+12=21$. Die langfristige Preisuntergrenze beträgt 21 GE/ME. (1 P)\n"
     },
     {
      "checks": [
@@ -6811,7 +6826,7 @@ window.PROBEKLAUSUR = {
    "kurz": "Regenhose",
    "teil": "A",
    "anspruch": 2,
-   "einleitung": "Für die Regenhose „Pfützenspringer“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion. Drei ganzrationale Funktionen dritten Grades mit positiven Fixkosten stehen zur Auswahl. Das Diagramm zeigt die zugehörigen Grenzkostenfunktionen $A$, $B$ und $C$.\n\n![Drei Grenzkostenfunktionen zur Regenhose](ka9-regenhose.png){width=74%}\n",
+   "einleitung": "Für die Regenhose „Pfützenspringer“ sucht die Waldkante GmbH eine ertragsgesetzliche Kostenfunktion. Drei ganzrationale Funktionen dritten Grades mit positiven Fixkosten stehen zur Auswahl. Das Diagramm zeigt die zugehörigen Grenzkostenfunktionen $A$, $B$ und $C$.\n\n![Drei Grenzkostenfunktionen zur Regenhose](ka9-regenhose.png){width=74 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -6826,8 +6841,8 @@ window.PROBEKLAUSUR = {
       "analysis__ertragsgesetzliche-kostenfunktionen__01"
      ],
      "punkte": 2,
-     "text": "Beschreiben Sie, wie die Gesamtkosten steigen, die zum Graphen $A$ gehören. Geben Sie dabei die Menge an, bei der sich die Art des Anstiegs ändert.\n",
-     "loesung": "Bis 5 ME steigen die Kosten degressiv, also immer langsamer. (1 P)\n\nAb 5 ME steigen sie progressiv, also immer schneller. (1 P)\n"
+     "text": "Jemand behauptet: „Bei 5 ME sind die Gesamtkosten, die zum Graphen $A$ gehören, am niedrigsten.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Der Tiefpunkt von $A$ zeigt, dass bei 5 ME die Grenzkosten am niedrigsten sind, nicht die Gesamtkosten. (1 P)\n\nDie Grenzkosten sind überall positiv, die Gesamtkosten steigen also mit jeder Menge. Die Aussage ist falsch. (1 P)\n"
     }
    ]
   },
@@ -6995,8 +7010,8 @@ window.PROBEKLAUSUR = {
       "analysis__ertragsgesetzliche-kostenfunktionen__02"
      ],
      "punkte": 2,
-     "text": "Jemand behauptet: „Für $t=6$ gibt es eine Menge, bei der die Grenzkosten null sind. Deshalb gehört $t=6$ nicht dazu.“ Beurteilen Sie diese Aussage.\n",
-     "loesung": "Richtig ist, dass $K_6'(6)=0$ gilt. (1 P)\n\nLinks und rechts davon ist $K_6'(x)=3(x-6)^2$ aber positiv. $K_6$ wächst also trotzdem monoton, und $t=6$ gehört dazu. Die Folgerung ist falsch. (1 P)\n"
+     "text": "Jemand behauptet: „Für $t=0$ sind die Grenzkosten überall positiv. Deshalb ist der Kostenverlauf für $t=0$ ertragsgesetzlich.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Richtig ist, dass $K_0'(x)=3x^2+12$ überall positiv ist. (1 P)\n\nDer Tiefpunkt von $K_0'$ liegt aber bei $x=0$. Die Kosten steigen also von Anfang an progressiv, der degressive Abschnitt fehlt. Die Folgerung ist falsch. (1 P)\n"
     }
    ]
   },
@@ -7005,7 +7020,7 @@ window.PROBEKLAUSUR = {
    "kurz": "Steigeisen",
    "teil": "A",
    "anspruch": 3,
-   "einleitung": "Die Waldkante GmbH kann für die Steigeisen „Firnbeißer“ einen Teil der Maschinen leihen. Das beschreibt der Parameter $a$: Je mehr geliehen wird, desto größer ist $a$ und desto niedriger sind die Fixkosten. Die Kosten werden durch\n\n$$K_a(x)=x^3-6ax^2+48x+60-40a$$\n\nbeschrieben.\n",
+   "einleitung": "Die Waldkante GmbH möchte für die Steigeisen „Firnbeißer“ in eine kompaktere Halle umziehen. Das beschreibt der Parameter $a$: Je kompakter die Halle, desto größer ist $a$, desto niedriger ist die Miete und desto kürzer sind die Wege. Die Kosten werden durch\n\n$$K_a(x)=x^3-6ax^2+48x+60-40a$$\n\nbeschrieben.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -7054,8 +7069,8 @@ window.PROBEKLAUSUR = {
       "analysis__ertragsgesetzliche-kostenfunktionen__06"
      ],
      "punkte": 4,
-     "text": "Ein Händler möchte für eine kurze Aktion höchstens 12 GE/ME bezahlen. Bestimmen Sie den Wert von $a$, für den die kurzfristige Preisuntergrenze genau 12 GE/ME beträgt.\n",
-     "loesung": "$k_v(x)=0{,}5x^2-ax+20$ (1 P)\n\n$k_v'(x)=x-a=0$ ergibt das Betriebsminimum $x=a$, ein Minimum wegen $k_v^{\\prime\\prime}(x)=1>0$. (1 P)\n\n$k_v(a)=0{,}5a^2-a^2+20=20-0{,}5a^2$ (1 P)\n\n$20-0{,}5a^2=12$ ergibt $a^2=16$, wegen $1\\leq a\\leq5$ also $a=4$. (1 P)\n"
+     "text": "Ein Händler bietet für eine kurze Aktion 12 GE/ME. Bestimmen Sie den Wert von $a$, für den die kurzfristige Preisuntergrenze genau so hoch ist wie dieser Preis.\n",
+     "loesung": "$k_{v,a}(x)=0{,}5x^2-ax+20$ (1 P)\n\n$k_{v,a}'(x)=x-a=0$ ergibt das Betriebsminimum $x=a$, ein Minimum wegen $k_{v,a}^{\\prime\\prime}(x)=1>0$. (1 P)\n\n$k_{v,a}(a)=0{,}5a^2-a^2+20=20-0{,}5a^2$ (1 P)\n\n$20-0{,}5a^2=12$ ergibt $a^2=16$, wegen $1\\leq a\\leq5$ also $a=4$. (1 P)\n"
     },
     {
      "checks": [
@@ -9304,14 +9319,14 @@ window.PROBEKLAUSUR = {
    "teil": "B",
    "anspruch": 2,
    "firma": false,
-   "einleitung": "In einem Ferienort am Meer wird eine Ferienwohnung zufällig ausgewählt. Betrachtet werden die Ereignisse\n\n$M$: Die Wohnung hat Meerblick.\n\n$B$: Die Wohnung hat einen Balkon.\n",
+   "einleitung": "In einem Ferienort am Meer wird eine Ferienwohnung zufällig ausgewählt. Betrachtet werden die Ereignisse\n\n$M$: Die Wohnung hat Meerblick.\n\n$B$: Die Wohnung hat einen Balkon.\n\nFür diesen Ort ist bekannt:\n\n(1) 37 % der Wohnungen haben Meerblick.\n\n(2) Von den Wohnungen mit Meerblick haben 80 % einen Balkon.\n\n(3) 29 % der Wohnungen haben weder Meerblick noch einen Balkon.\n",
    "teilaufgaben": [
     {
      "checks": [
       "stochastik__bedingte-wahrscheinlichkeiten__01"
      ],
      "punkte": 3,
-     "text": "Drücken Sie die drei Angaben in symbolischer Schreibweise aus.\n\n(1) 37 % der Wohnungen haben Meerblick.\n\n(2) Von den Wohnungen mit Meerblick haben 80 % einen Balkon.\n\n(3) 29 % der Wohnungen haben weder Meerblick noch einen Balkon.\n",
+     "text": "Drücken Sie die Angaben (1) bis (3) in symbolischer Schreibweise aus.\n",
      "loesung": "(1) $P(M)=0{,}37$ (1 P)\n\n(2) $P_M(B)=0{,}8$ (1 P)\n\n(3) $P(\\overline{M}\\cap\\overline{B})=0{,}29$ (1 P)\n"
     },
     {
@@ -9320,7 +9335,7 @@ window.PROBEKLAUSUR = {
       "stochastik__bedingte-wahrscheinlichkeiten__04"
      ],
      "punkte": 3,
-     "text": "In diesem Ort gilt $P(M)=0{,}37$, $P_M(B)=0{,}8$ und $P(\\overline{M}\\cap\\overline{B})=0{,}29$. Stellen Sie dazu eine vollständige Vier-Felder-Tafel auf.\n",
+     "text": "Stellen Sie für diesen Ort eine vollständige Vier-Felder-Tafel auf.\n",
      "loesung": "$P(M\\cap B)=0{,}37\\cdot0{,}8=0{,}296$ (1 P)\n\n$P(\\overline{M})=0{,}63$ und $P(\\overline{M}\\cap B)=0{,}63-0{,}29=0{,}34$ (1 P)\n\n$P(M\\cap\\overline{B})=0{,}074$, $P(B)=0{,}636$ und $P(\\overline{B})=0{,}364$ (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & M & \\overline{M} & \\text{Summe}\\\\ \\hline\nB & 0{,}296 & 0{,}34 & 0{,}636\\\\\n\\overline{B} & 0{,}074 & 0{,}29 & 0{,}364\\\\ \\hline\n\\text{Summe} & 0{,}37 & 0{,}63 & 1\n\\end{array}\n$$\n"
     },
     {
@@ -11122,15 +11137,18 @@ window.PROBEKLAUSUR = {
    "teil": "B",
    "anspruch": 3,
    "firma": false,
-   "einleitung": "Ein Chor hat 40 Mitglieder, darunter 10 Bässe. Jedes Mitglied fehlt bei einer Probe mit einer Wahrscheinlichkeit von 12 %. Die Anzahl $X$ der fehlenden Mitglieder wird zunächst als binomialverteilt angenommen.\n",
+   "aehnlich": [
+    "waldkante-va9-erkaeltungszeit"
+   ],
+   "einleitung": "Ein Chor hat 40 Mitglieder, darunter 8 Bässe. Jedes Mitglied fehlt bei einer Probe mit einer Wahrscheinlichkeit von 12 %. Die Anzahl $X$ der fehlenden Mitglieder wird zunächst als binomialverteilt angenommen.\n",
    "teilaufgaben": [
     {
      "checks": [
       "stochastik__binomialverteilung__01"
      ],
      "punkte": 4,
-     "text": "Später stellt sich heraus:\n\n(1) Acht Mitglieder kommen immer gemeinsam in einem Kleinbus.\n\n(2) Die Jüngeren fehlen viel öfter als die Älteren.\n\nErläutern Sie für (1) und für (2), welche Bedingung der Binomialverteilung jeweils verletzt ist.\n",
-     "loesung": "(1) Die Mitglieder müssten unabhängig voneinander fehlen. (1 P)\n\nFällt der Kleinbus aus, fehlen aber gleich alle acht. (1 P)\n\n(2) Die Wahrscheinlichkeit zu fehlen müsste bei jedem Mitglied gleich sein. (1 P)\n\nHier ist sie bei den Jüngeren größer als bei den Älteren. (1 P)\n"
+     "text": "Später stellt sich heraus:\n\n(1) Sechs Mitglieder kommen immer gemeinsam in einem Kleinbus.\n\n(2) Die Jüngeren fehlen viel öfter als die Älteren.\n\nErläutern Sie für (1) und für (2), welche Bedingung der Binomialverteilung jeweils verletzt ist.\n",
+     "loesung": "(1) Die Mitglieder müssten unabhängig voneinander fehlen. (1 P)\n\nFällt der Kleinbus aus, fehlen aber gleich alle sechs. (1 P)\n\n(2) Die Wahrscheinlichkeit zu fehlen müsste bei jedem Mitglied gleich sein. (1 P)\n\nHier ist sie bei den Jüngeren größer als bei den Älteren. (1 P)\n"
     },
     {
      "checks": [
@@ -11145,8 +11163,8 @@ window.PROBEKLAUSUR = {
       "stochastik__binomialverteilung__02"
      ],
      "punkte": 3,
-     "text": "Auch hier gilt die ursprüngliche Annahme. Geben Sie einen Term für die Wahrscheinlichkeit an, dass alle 10 Bässe da sind und von den übrigen Mitgliedern genau 3 fehlen. Berechnen Sie diese Wahrscheinlichkeit.\n",
-     "loesung": "Alle Bässe sind da: $0{,}88^{10}$ (1 P)\n\nVon den übrigen 30 fehlen genau 3: $\\binom{30}{3}\\cdot0{,}12^3\\cdot0{,}88^{27}$ (1 P)\n\n$0{,}88^{10}\\cdot\\binom{30}{3}\\cdot0{,}12^3\\cdot0{,}88^{27}\\approx0{,}0619$ (1 P)\n"
+     "text": "Auch hier gilt die ursprüngliche Annahme. Geben Sie einen Term für die Wahrscheinlichkeit an, dass alle 8 Bässe da sind und von den übrigen Mitgliedern genau 4 fehlen. Berechnen Sie diese Wahrscheinlichkeit.\n",
+     "loesung": "Alle Bässe sind da: $0{,}88^8$ (1 P)\n\nVon den übrigen 32 fehlen genau 4: $\\binom{32}{4}\\cdot0{,}12^4\\cdot0{,}88^{28}$ (1 P)\n\n$0{,}88^8\\cdot\\binom{32}{4}\\cdot0{,}12^4\\cdot0{,}88^{28}\\approx0{,}0748$ (1 P)\n"
     }
    ]
   },
@@ -11226,7 +11244,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Berechnen Sie für 250 Briefe die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$A$: Es gehen mindestens 45 Bewertungen ein.\n\n$B$: Es gehen mindestens 35 und höchstens 45 Bewertungen ein.\n",
-     "loesung": "Mit $n=250$ und $p=0{,}16$: $P(A)=P(X\\geq45)=1-P(X\\leq44)$ (1 P)\n\n$P(A)\\approx0{,}2165$ (1 P)\n\n$P(B)=P(35\\leq X\\leq45)=P(X\\leq45)-P(X\\leq34)$ (1 P)\n\n$P(B)\\approx0{,}6575$ (1 P)\n"
+     "loesung": "$X$ ist die Anzahl der Bewertungen. Mit $n=250$ und $p=0{,}16$: $P(A)=P(X\\geq45)=1-P(X\\leq44)$ (1 P)\n\n$P(A)\\approx0{,}2165$ (1 P)\n\n$P(B)=P(35\\leq X\\leq45)=P(X\\leq45)-P(X\\leq34)$ (1 P)\n\n$P(B)\\approx0{,}6575$ (1 P)\n"
     },
     {
      "checks": [
@@ -11234,7 +11252,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Das Unternehmen möchte mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhalten. Bestimmen Sie, wie viele Personen es dafür mindestens anschreiben muss.\n\n[Zur Kontrolle: 382 Personen]\n",
-     "loesung": "Gesucht ist das kleinste $n$ mit $P(X\\geq50)\\geq0{,}95$ für $p=0{,}16$. (1 P)\n\nFür $n=381$ ist $P(X\\geq50)\\approx0{,}9484<0{,}95$. (1 P)\n\nFür $n=382$ ist $P(X\\geq50)\\approx0{,}9506\\geq0{,}95$. (1 P)\n\nEs müssen mindestens 382 Personen angeschrieben werden. (1 P)\n"
+     "loesung": "$X$ ist die Anzahl der Bewertungen. Gesucht ist das kleinste $n$ mit $P(X\\geq50)\\geq0{,}95$ für $p=0{,}16$. (1 P)\n\nFür $n=381$ ist $P(X\\geq50)\\approx0{,}9484<0{,}95$. (1 P)\n\nFür $n=382$ ist $P(X\\geq50)\\approx0{,}9506\\geq0{,}95$. (1 P)\n\nEs müssen mindestens 382 Personen angeschrieben werden. (1 P)\n"
     },
     {
      "checks": [
@@ -11244,7 +11262,7 @@ window.PROBEKLAUSUR = {
      "punkte": 5,
      "optional": true,
      "text": "Alternativ bleibt es bei 250 Briefen, und jede Person, die eine Bewertung abgibt, erhält als Dank einen Aufnäher. Dadurch steigt der Anteil voraussichtlich auf 25 %. Ein Brief kostet 0,90 €, ein Aufnäher 1,50 €.\n\nUntersuchen Sie, ob das Unternehmen auch so mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens 50 Bewertungen erhält und welcher der beiden Wege im Mittel weniger kostet.\n",
-     "loesung": "Mit $n=250$ und $p=0{,}25$ ist $P(X\\geq50)\\approx0{,}9735\\geq0{,}95$, das Ziel wird erreicht. (1 P)\n\nMehr Briefe: $382\\cdot0{,}90=343{,}80$ € (1 P)\n\nMit Aufnäher sind $250\\cdot0{,}25=62{,}5$ Bewertungen zu erwarten. (1 P)\n\nDas kostet im Mittel $250\\cdot0{,}90+62{,}5\\cdot1{,}50=318{,}75$ €. (1 P)\n\nDer Weg mit dem Aufnäher kostet im Mittel weniger. (1 P)\n"
+     "loesung": "$X$ ist die Anzahl der Bewertungen. Mit $n=250$ und $p=0{,}25$ ist $P(X\\geq50)\\approx0{,}9735\\geq0{,}95$, das Ziel wird erreicht. (1 P)\n\nMehr Briefe: $382\\cdot0{,}90=343{,}80$ € (1 P)\n\nMit Aufnäher sind $250\\cdot0{,}25=62{,}5$ Bewertungen zu erwarten. (1 P)\n\nDas kostet im Mittel $250\\cdot0{,}90+62{,}5\\cdot1{,}50=318{,}75$ €. (1 P)\n\nDer Weg mit dem Aufnäher kostet im Mittel weniger. (1 P)\n"
     }
    ]
   },
@@ -11255,31 +11273,34 @@ window.PROBEKLAUSUR = {
    "anspruch": 3,
    "fest": true,
    "firma": "kurz",
-   "einleitung": "Ein Zulieferer schickt der Waldkante GmbH Karabiner in großen Kartons, in jedem Karton sind gleich viele. Die Anzahl $X$ der zerkratzten Karabiner in einem Karton wird als binomialverteilt angenommen. Langfristig hat sich der Erwartungswert $\\mu=18$ und die Standardabweichung $\\sigma=4{,}157$ ergeben.\n",
+   "aehnlich": [
+    "waldkante-vb3-tempokontrolle"
+   ],
+   "einleitung": "Ein Zulieferer schickt der Waldkante GmbH Karabiner in großen Kartons, in jedem Karton sind gleich viele. Die Anzahl $X$ der zerkratzten Karabiner in einem Karton wird als binomialverteilt angenommen. Langfristig hat sich der Erwartungswert $\\mu=21$ und die Standardabweichung $\\sigma=4{,}443$ ergeben.\n",
    "teilaufgaben": [
     {
      "checks": [
       "stochastik__binomialverteilung__08"
      ],
      "punkte": 4,
-     "text": "Bestimmen Sie, mit welcher Wahrscheinlichkeit ein Karabiner zerkratzt ist und wie viele Karabiner in einem Karton sind.\n\n[Zur Kontrolle: $p=0{,}04$ und $n=450$]\n",
-     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)$ und $\\mu=n\\cdot p$, also $4{,}157^2=18\\cdot(1-p)$ (1 P)\n\n$1-p\\approx\\frac{17{,}28}{18}=0{,}96$ (1 P)\n\n$p\\approx0{,}04$: Ein Karabiner ist mit einer Wahrscheinlichkeit von etwa 4 % zerkratzt. (1 P)\n\n$n=\\frac{18}{0{,}04}=450$: In einem Karton sind 450 Karabiner. (1 P)\n"
+     "text": "Bestimmen Sie, mit welcher Wahrscheinlichkeit ein Karabiner zerkratzt ist und wie viele Karabiner in einem Karton sind.\n\n[Zur Kontrolle: $p=0{,}06$ und $n=350$]\n",
+     "loesung": "$\\sigma^2=n\\cdot p\\cdot(1-p)$ und $\\mu=n\\cdot p$, also $4{,}443^2=21\\cdot(1-p)$ (1 P)\n\n$1-p\\approx\\frac{19{,}74}{21}=0{,}94$ (1 P)\n\n$p\\approx0{,}06$: Ein Karabiner ist mit einer Wahrscheinlichkeit von etwa 6 % zerkratzt. (1 P)\n\n$n=\\frac{21}{0{,}06}=350$: In einem Karton sind 350 Karabiner. (1 P)\n"
     },
     {
      "checks": [
       "stochastik__binomialverteilung__03"
      ],
      "punkte": 4,
-     "text": "Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$A$: In einem Karton sind mindestens 25 zerkratzte Karabiner.\n\n$B$: In einem Karton sind mehr als 11, aber höchstens 20 zerkratzte Karabiner.\n",
-     "loesung": "Mit $n=450$ und $p=0{,}04$: $P(A)=P(X\\geq25)=1-P(X\\leq24)$ (1 P)\n\n$P(A)\\approx0{,}0643$ (1 P)\n\n$P(B)=P(12\\leq X\\leq20)=P(X\\leq20)-P(X\\leq11)$ (1 P)\n\n$P(B)\\approx0{,}6826$ (1 P)\n"
+     "text": "Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$A$: In einem Karton sind mindestens 30 zerkratzte Karabiner.\n\n$B$: In einem Karton sind mehr als 15, aber höchstens 25 zerkratzte Karabiner.\n",
+     "loesung": "Mit $n=350$ und $p=0{,}06$: $P(A)=P(X\\geq30)=1-P(X\\leq29)$ (1 P)\n\n$P(A)\\approx0{,}0329$ (1 P)\n\n$P(B)=P(16\\leq X\\leq25)=P(X\\leq25)-P(X\\leq15)$ (1 P)\n\n$P(B)\\approx0{,}7408$ (1 P)\n"
     },
     {
      "checks": [
       "stochastik__binomialverteilung__03"
      ],
      "punkte": 3,
-     "text": "Sind mehr als 5 % der Karabiner in einem Karton zerkratzt, schickt die Waldkante GmbH den Karton zurück. Berechnen Sie die Wahrscheinlichkeit dafür.\n\n[Zur Kontrolle: etwa 14 %]\n",
-     "loesung": "5 % von 450 sind $22{,}5$. (1 P)\n\nDer Karton geht also ab 23 zerkratzten Karabinern zurück: $P(X\\geq23)=1-P(X\\leq22)$ (1 P)\n\n$P(X\\geq23)\\approx0{,}1403$, also etwa 14 % (1 P)\n"
+     "text": "Sind mehr als 7,5 % der Karabiner in einem Karton zerkratzt, verlangt die Waldkante GmbH für diesen Karton einen Preisnachlass. Berechnen Sie die Wahrscheinlichkeit dafür.\n\n[Zur Kontrolle: etwa 11 %]\n",
+     "loesung": "7,5 % von 350 sind $26{,}25$. (1 P)\n\nDen Preisnachlass gibt es also ab 27 zerkratzten Karabinern: $P(X\\geq27)=1-P(X\\leq26)$ (1 P)\n\n$P(X\\geq27)\\approx0{,}1105$, also etwa 11 % (1 P)\n"
     },
     {
      "checks": [
@@ -11287,8 +11308,8 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "optional": true,
-     "text": "Mit einer Lieferung kommen 12 Kartons. Berechnen Sie die Wahrscheinlichkeit, dass mindestens einer davon zurückgeschickt wird.\n",
-     "loesung": "Die Wahrscheinlichkeit, dass ein Karton bleibt, ist etwa $1-0{,}14=0{,}86$. (1 P)\n\nMindestens ein Karton geht zurück: $1-0{,}86^{12}$ (1 P)\n\n$\\approx0{,}836$, also etwa 84 % (1 P)\n\nMit dem genaueren Wert $0{,}1403$ ergibt sich $0{,}837$.\n"
+     "text": "Mit einer Lieferung kommen 12 Kartons. Berechnen Sie die Wahrscheinlichkeit, dass es für mindestens einen davon einen Preisnachlass gibt. Nehmen Sie dabei an, dass die Kartons voneinander unabhängig sind.\n",
+     "loesung": "Die Wahrscheinlichkeit, dass es für einen Karton keinen Preisnachlass gibt, ist etwa $1-0{,}11=0{,}89$. (1 P)\n\nMindestens ein Preisnachlass: $1-0{,}89^{12}$ (1 P)\n\n$\\approx0{,}753$, also etwa 75 % (1 P)\n\nMit dem genaueren Wert $0{,}1105$ ergibt sich $0{,}755$.\n"
     }
    ]
   },
@@ -11299,7 +11320,10 @@ window.PROBEKLAUSUR = {
    "anspruch": 3,
    "fest": true,
    "firma": "kurz",
-   "einleitung": "Die Waldkante GmbH lädt an mehreren Tagen zum Tag der offenen Tür ein. $K$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Publikum einen Katalog mitnimmt, $F$ das Ereignis, dass sie an einer Führung teilnimmt.\n",
+   "aehnlich": [
+    "waldkante-wb6-werbewege"
+   ],
+   "einleitung": "Die Waldkante GmbH veranstaltet drei Tage der offenen Tür. $K$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Publikum einen Katalog mitnimmt, $F$ das Ereignis, dass sie an einer Führung teilnimmt.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -11307,7 +11331,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Am ersten Tag sind $K$ und $F$ stochastisch unabhängig. 45 % der Personen nehmen einen Katalog mit. 17,6 % nehmen keinen Katalog mit, aber an einer Führung teil. Stellen Sie die Situation in einem vollständigen Baumdiagramm dar, das mit $K$ beginnt.\n\n[Zur Kontrolle: $P(F)=0{,}32$]\n",
-     "loesung": "Erste Stufe: $P(K)=0{,}45$ und $P(\\overline{K})=0{,}55$ (1 P)\n\n$P_{\\overline{K}}(F)=\\frac{0{,}176}{0{,}55}=0{,}32$ und $P_{\\overline{K}}(\\overline{F})=0{,}68$ (1 P)\n\nWegen der Unabhängigkeit auch $P_K(F)=0{,}32$ und $P_K(\\overline{F})=0{,}68$ (1 P)\n\nPfadenden: $P(K\\cap F)=0{,}144$, $P(K\\cap\\overline{F})=0{,}306$, $P(\\overline{K}\\cap F)=0{,}176$ und $P(\\overline{K}\\cap\\overline{F})=0{,}374$ (1 P)\n"
+     "loesung": "Erste Stufe: $P(K)=0{,}45$ und $P(\\overline{K})=0{,}55$ (1 P)\n\n$P_{\\overline{K}}(F)=\\frac{0{,}176}{0{,}55}=0{,}32$ und $P_{\\overline{K}}(\\overline{F})=0{,}68$ (1 P)\n\nWegen der Unabhängigkeit auch $P_K(F)=0{,}32$ und $P_K(\\overline{F})=0{,}68$ (1 P)\n\nPfadenden: $P(K\\cap F)=0{,}144$, $P(K\\cap\\overline{F})=0{,}306$, $P(\\overline{K}\\cap F)=0{,}176$ und $P(\\overline{K}\\cap\\overline{F})=0{,}374$ (1 P)\n\n![Baumdiagramm zur Lösung](wb10-tag-der-offenen-tuer-loesung.png){width=60 %}\\ \n"
     },
     {
      "checks": [
@@ -11342,7 +11366,10 @@ window.PROBEKLAUSUR = {
    "teil": "B",
    "anspruch": 3,
    "firma": false,
-   "einleitung": "Zu einem Online-Kurs gehören Videos und ein Abschlusstest. $V$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Kurs alle Videos angesehen hat, $B$ das Ereignis, dass sie den Test besteht. Das Baumdiagramm zeigt die Ergebnisse.\n\n![Baumdiagramm zu Videos und Test](wb11-online-kurs.png){width=68%}\n",
+   "aehnlich": [
+    "waldkante-wb3-halbmarathon"
+   ],
+   "einleitung": "Zu einem Online-Kurs gehören Videos und ein Abschlusstest. $V$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Kurs alle Videos angesehen hat, $B$ das Ereignis, dass sie den Test besteht. Das Baumdiagramm zeigt die Ergebnisse.\n\n![Baumdiagramm zu Videos und Test](wb11-online-kurs.png){width=68 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -11366,7 +11393,7 @@ window.PROBEKLAUSUR = {
       "stochastik__bedingte-wahrscheinlichkeiten__03"
      ],
      "punkte": 3,
-     "text": "Ein Teilnehmer sagt: „Die meisten, die bestehen, haben gar nicht alle Videos angesehen. Die Videos bringen also nichts.“ Beurteilen Sie seine Schlussfolgerung.\n",
+     "text": "Ein Teilnehmer sagt: „Die meisten, die bestehen, haben gar nicht alle Videos angesehen. Die Videos bringen also nichts.“ Beurteilen Sie seine Schlussfolgerung und erklären Sie, wie es zu dieser Mehrheit kommt.\n",
      "loesung": "Aussagekräftig ist der Vergleich der beiden Gruppen: Mit allen Videos bestehen 88 %, sonst nur 56 %. (1 P)\n\nDie Mehrheit unter denen, die bestehen, entsteht nur, weil 65 % nicht alle Videos ansehen. Diese Gruppe ist viel größer. (1 P)\n\nDie Schlussfolgerung ist also falsch: Wer alle Videos ansieht, besteht deutlich häufiger. Ob die Videos die Ursache sind, lässt sich damit allerdings nicht beweisen. (1 P)\n"
     }
    ]
@@ -11378,7 +11405,8 @@ window.PROBEKLAUSUR = {
    "anspruch": 3,
    "firma": false,
    "aehnlich": [
-    "waldkante-wa5-zwei-ampeln"
+    "waldkante-wa5-zwei-ampeln",
+    "waldkante-wb10-tag-der-offenen-tuer"
    ],
    "einleitung": "Yasmin fährt morgens mit dem Bus zum Bahnhof und von dort mit dem Zug zur Arbeit. $B$ ist das Ereignis, dass der Bus verspätet ist, $Z$ das Ereignis, dass der Zug verspätet ist.\n",
    "teilaufgaben": [
@@ -11388,7 +11416,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Yasmin nimmt an, dass $B$ und $Z$ stochastisch unabhängig sind, und rechnet mit $P(B)=0{,}12$ und $P(Z)=0{,}25$. Stellen Sie die Situation unter dieser Annahme in einem vollständigen Baumdiagramm dar.\n",
-     "loesung": "Erste Stufe: $P(B)=0{,}12$ und $P(\\overline{B})=0{,}88$ (1 P)\n\nZweite Stufe an beiden Zweigen gleich: $0{,}25$ für $Z$ und $0{,}75$ für $\\overline{Z}$ (1 P)\n\nPfadenden: $P(B\\cap Z)=0{,}03$, $P(B\\cap\\overline{Z})=0{,}09$, $P(\\overline{B}\\cap Z)=0{,}22$ und $P(\\overline{B}\\cap\\overline{Z})=0{,}66$ (1 P)\n\nAuch richtig: Baumdiagramm, das mit $Z$ beginnt.\n"
+     "loesung": "Erste Stufe: $P(B)=0{,}12$ und $P(\\overline{B})=0{,}88$ (1 P)\n\nZweite Stufe an beiden Zweigen gleich: $0{,}25$ für $Z$ und $0{,}75$ für $\\overline{Z}$ (1 P)\n\nPfadenden: $P(B\\cap Z)=0{,}03$, $P(B\\cap\\overline{Z})=0{,}09$, $P(\\overline{B}\\cap Z)=0{,}22$ und $P(\\overline{B}\\cap\\overline{Z})=0{,}66$ (1 P)\n\n![Baumdiagramm zur Lösung](wb13-bus-und-zug-loesung.png){width=60 %}\\ \n\nAuch richtig: Baumdiagramm, das mit $Z$ beginnt.\n"
     },
     {
      "checks": [
@@ -11403,8 +11431,8 @@ window.PROBEKLAUSUR = {
       "stochastik__bedingte-wahrscheinlichkeiten__02"
      ],
      "punkte": 3,
-     "text": "Auf einer anderen Strecke sind Verspätungen von Bus und Zug tatsächlich unabhängig voneinander. Der Bus ist dort mit einer Wahrscheinlichkeit von 20 % verspätet, und mit einer Wahrscheinlichkeit von 68 % sind beide pünktlich. Berechnen Sie die Wahrscheinlichkeit, dass auf dieser Strecke beide verspätet sind.\n",
-     "loesung": "Wegen der Unabhängigkeit ist $P(\\overline{B})\\cdot P(\\overline{Z})=0{,}8\\cdot P(\\overline{Z})=0{,}68$. (1 P)\n\n$P(\\overline{Z})=0{,}85$, also $P(Z)=0{,}15$ (1 P)\n\n$P(B\\cap Z)=0{,}2\\cdot0{,}15=0{,}03$, also 3 % (1 P)\n"
+     "text": "Auf einer anderen Strecke sind Verspätungen von Bus und Zug tatsächlich unabhängig voneinander. Der Bus ist dort mit einer Wahrscheinlichkeit von 20 % verspätet, und mit einer Wahrscheinlichkeit von 72 % sind beide pünktlich. Berechnen Sie die Wahrscheinlichkeit, dass auf dieser Strecke beide verspätet sind.\n",
+     "loesung": "Wegen der Unabhängigkeit ist $P(\\overline{B})\\cdot P(\\overline{Z})=0{,}8\\cdot P(\\overline{Z})=0{,}72$. (1 P)\n\n$P(\\overline{Z})=0{,}9$, also $P(Z)=0{,}1$ (1 P)\n\n$P(B\\cap Z)=0{,}2\\cdot0{,}1=0{,}02$, also 2 % (1 P)\n"
     }
    ]
   },
@@ -11483,7 +11511,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.\n",
-     "loesung": "Baumdiagramm, erste Stufe: $P(E)=0{,}55$ und $P(\\overline{E})=0{,}45$ (1 P)\n\nZweite Stufe bei $E$: $P_E(S)=0{,}72$ und $P_E(\\overline{S})=0{,}28$ (1 P)\n\nZweite Stufe bei $\\overline{E}$: $P_{\\overline{E}}(S)=0{,}4$ und $P_{\\overline{E}}(\\overline{S})=0{,}6$ (1 P)\n\nPfadenden: $P(E\\cap S)=0{,}396$, $P(E\\cap\\overline{S})=0{,}154$, $P(\\overline{E}\\cap S)=0{,}18$ und $P(\\overline{E}\\cap\\overline{S})=0{,}27$ (1 P)\n\nAuch richtig: Vier-Felder-Tafel mit diesen vier inneren Werten und den Rändern $0{,}55$, $0{,}45$, $P(S)=0{,}576$ und $P(\\overline{S})=0{,}424$ (Ränder zu $E$, innere Felder zu $E$, innere Felder zu $\\overline{E}$ und Ränder zu $S$ je ein Punkt).\n"
+     "loesung": "Baumdiagramm, erste Stufe: $P(E)=0{,}55$ und $P(\\overline{E})=0{,}45$ (1 P)\n\nZweite Stufe bei $E$: $P_E(S)=0{,}72$ und $P_E(\\overline{S})=0{,}28$ (1 P)\n\nZweite Stufe bei $\\overline{E}$: $P_{\\overline{E}}(S)=0{,}4$ und $P_{\\overline{E}}(\\overline{S})=0{,}6$ (1 P)\n\nPfadenden: $P(E\\cap S)=0{,}396$, $P(E\\cap\\overline{S})=0{,}154$, $P(\\overline{E}\\cap S)=0{,}18$ und $P(\\overline{E}\\cap\\overline{S})=0{,}27$ (1 P)\n\n![Baumdiagramm zur Lösung](wb8-kindertragen-loesung.png){width=60 %}\\ \n\nAuch richtig: Vier-Felder-Tafel mit diesen vier inneren Werten und den Rändern $0{,}55$, $0{,}45$, $P(S)=0{,}576$ und $P(\\overline{S})=0{,}424$ (Ränder zu $E$, innere Felder zu $E$, innere Felder zu $\\overline{E}$ und Ränder zu $S$ je ein Punkt).\n"
     },
     {
      "checks": [
@@ -11513,13 +11541,16 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-wb9-arzttermine",
-   "kurz": "Arzttermine",
+   "id": "waldkante-wb9-gaertnerei",
+   "kurz": "Gärtnerei",
    "teil": "B",
    "anspruch": 3,
    "fest": true,
    "firma": false,
-   "einleitung": "In einer Arztpraxis werden Termine online oder am Telefon vereinbart. Manche Patientinnen und Patienten erscheinen nicht zu ihrem Termin. $O$ ist das Ereignis, dass ein zufällig ausgewählter Termin online vereinbart wurde, $N$ das Ereignis, dass zu diesem Termin niemand erscheint.\n\n$$\n\\begin{array}{c|cc|c}\n & O & \\overline{O} & \\text{Summe}\\\\ \\hline\nN & 0{,}0248 & \\phantom{0{,}00000} & 0{,}055\\\\\n\\overline{N} & \\phantom{0{,}00000} & \\phantom{0{,}00000} & \\phantom{0{,}00000}\\\\ \\hline\n\\text{Summe} & 0{,}62 & \\phantom{0{,}00000} & 1\n\\end{array}\n$$\n",
+   "aehnlich": [
+    "waldkante-wb4-carsharing"
+   ],
+   "einleitung": "Eine Gärtnerei zieht junge Pflanzen im Gewächshaus oder im Freien auf. Manche gehen ein. $G$ ist das Ereignis, dass eine zufällig ausgewählte Pflanze im Gewächshaus steht, $E$ das Ereignis, dass sie eingeht.\n\n$$\n\\begin{array}{c|cc|c}\n & G & \\overline{G} & \\text{Summe}\\\\ \\hline\nE & 0{,}028 & \\phantom{0{,}0000} & 0{,}075\\\\\n\\overline{E} & \\phantom{0{,}0000} & \\phantom{0{,}0000} & \\phantom{0{,}0000}\\\\ \\hline\n\\text{Summe} & 0{,}56 & \\phantom{0{,}0000} & 1\n\\end{array}\n$$\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -11527,15 +11558,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Ergänzen Sie die fehlenden Werte in der Vier-Felder-Tafel.\n",
-     "loesung": "Ränder: $P(\\overline{O})=0{,}38$ und $P(\\overline{N})=0{,}945$ (1 P)\n\n$P(\\overline{O}\\cap N)=0{,}0302$ und $P(O\\cap\\overline{N})=0{,}5952$ (1 P)\n\n$P(\\overline{O}\\cap\\overline{N})=0{,}3498$ (1 P)\n"
+     "loesung": "Ränder: $P(\\overline{G})=0{,}44$ und $P(\\overline{E})=0{,}925$ (1 P)\n\n$P(\\overline{G}\\cap E)=0{,}047$ und $P(G\\cap\\overline{E})=0{,}532$ (1 P)\n\n$P(\\overline{G}\\cap\\overline{E})=0{,}393$ (1 P)\n"
     },
     {
      "checks": [
       "stochastik__bedingte-wahrscheinlichkeiten__05"
      ],
      "punkte": 4,
-     "text": "Eine Arzthelferin sagt: „Am Telefon vereinbarte Termine werden mehr als doppelt so häufig versäumt wie online vereinbarte.“ Prüfen Sie diese Aussage, indem Sie die Anteile innerhalb der beiden Gruppen vergleichen.\n\n[Zur Kontrolle: $P_O(N)=0{,}04$]\n",
-     "loesung": "Zu vergleichen sind $P_{\\overline{O}}(N)$ und $P_O(N)$. (1 P)\n\n$P_O(N)=\\frac{0{,}0248}{0{,}62}=0{,}04$ (1 P)\n\n$P_{\\overline{O}}(N)=\\frac{0{,}0302}{0{,}38}\\approx0{,}0795$ (1 P)\n\nDas Doppelte von $0{,}04$ ist $0{,}08>0{,}0795$. Die Aussage stimmt knapp nicht, es ist nur fast das Doppelte. (1 P)\n"
+     "text": "Eine Gärtnerin sagt: „Von den Pflanzen im Freien geht ein mehr als doppelt so großer Anteil ein wie von den Pflanzen im Gewächshaus.“ Prüfen Sie diese Aussage.\n\n[Zur Kontrolle: $P_G(E)=0{,}05$]\n",
+     "loesung": "Zu vergleichen sind $P_{\\overline{G}}(E)$ und $P_G(E)$. (1 P)\n\n$P_G(E)=\\frac{0{,}028}{0{,}56}=0{,}05$ (1 P)\n\n$P_{\\overline{G}}(E)=\\frac{0{,}047}{0{,}44}\\approx0{,}1068$ (1 P)\n\nDas Doppelte von $0{,}05$ ist $0{,}1<0{,}1068$. Die Aussage stimmt. (1 P)\n"
     },
     {
      "checks": [
@@ -11543,8 +11574,8 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "optional": true,
-     "text": "Ein Termin wurde versäumt. Berechnen Sie die Wahrscheinlichkeit, dass er online vereinbart war.\n",
-     "loesung": "$P_N(O)=\\frac{0{,}0248}{0{,}055}$ (1 P)\n\n$\\approx0{,}4509$, also etwa 45 % (1 P)\n"
+     "text": "Eine Pflanze ist nicht eingegangen. Berechnen Sie die Wahrscheinlichkeit, dass sie im Gewächshaus steht.\n",
+     "loesung": "$P_{\\overline{E}}(G)=\\frac{0{,}56-0{,}028}{1-0{,}075}=\\frac{0{,}532}{0{,}925}$ (1 P)\n\n$\\approx0{,}5751$, also etwa 58 % (1 P)\n"
     },
     {
      "checks": [
@@ -11552,8 +11583,8 @@ window.PROBEKLAUSUR = {
       "stochastik__bedingte-wahrscheinlichkeiten__05"
      ],
      "punkte": 4,
-     "text": "Die Praxis erinnert nun alle, die am Telefon einen Termin vereinbart haben, am Vortag mit einer Nachricht. Danach sind $O$ und $N$ stochastisch unabhängig. $P(O)$ und $P_O(N)$ haben sich nicht geändert. Bestimmen Sie, wie viele versäumte Termine die Praxis bei 2 000 Terminen im Mittel weniger hat als vorher.\n",
-     "loesung": "Wegen der Unabhängigkeit ist nun $P(N)=P_O(N)=0{,}04$. (1 P)\n\nVorher: $2\\,000\\cdot0{,}055=110$ versäumte Termine (1 P)\n\nJetzt: $2\\,000\\cdot0{,}04=80$ versäumte Termine (1 P)\n\nIm Mittel sind es 30 versäumte Termine weniger. (1 P)\n"
+     "text": "Die Gärtnerei schützt nun alle Pflanzen im Freien mit einem Vlies. Danach sind $G$ und $E$ stochastisch unabhängig. $P(G)$ und $P_G(E)$ haben sich nicht geändert. Bestimmen Sie, wie viele von 2 000 Pflanzen im Mittel weniger eingehen als vorher.\n",
+     "loesung": "Wegen der Unabhängigkeit ist nun $P(E)=P_G(E)=0{,}05$. (1 P)\n\nVorher: $2\\,000\\cdot0{,}075=150$ eingegangene Pflanzen (1 P)\n\nJetzt: $2\\,000\\cdot0{,}05=100$ eingegangene Pflanzen (1 P)\n\nIm Mittel gehen 50 Pflanzen weniger ein. (1 P)\n"
     }
    ]
   },
@@ -12307,7 +12338,7 @@ window.PROBEKLAUSUR = {
       "stochastik__binomialverteilung__02"
      ],
      "punkte": 4,
-     "text": "Rechnen Sie hier mit einer Binomialverteilung mit $n=5$ und $p=0{,}2$. Beschreiben Sie jeweils ein Ereignis, dessen Wahrscheinlichkeit mit dem Term berechnet wird.\n\n(1) $0{,}8^3\\cdot0{,}2$\n\n(2) $0{,}8^2\\cdot3\\cdot0{,}2\\cdot0{,}8^2$\n",
+     "text": "Gehen Sie hier von einer Binomialverteilung mit $n=5$ und $p=0{,}2$ aus. Beschreiben Sie jeweils ein Ereignis, dessen Wahrscheinlichkeit mit dem Term berechnet wird.\n\n(1) $0{,}8^3\\cdot0{,}2$\n\n(2) $0{,}8^2\\cdot3\\cdot0{,}2\\cdot0{,}8^2$\n",
      "loesung": "(1) Die ersten drei Stühle sind in Ordnung, (1 P)\n\nerst der vierte hat eine lockere Schraube. (1 P)\n\n(2) Die ersten beiden Stühle sind in Ordnung, (1 P)\n\nund von den drei folgenden hat genau einer eine lockere Schraube. (1 P)\n\nAuch richtig: dieselben Ereignisse mit anderen festgelegten Plätzen, z. B. „nur der erste der ersten vier Stühle hat eine lockere Schraube“.\n"
     }
    ]
@@ -12329,7 +12360,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Mit einer Wahrscheinlichkeit von 30 % hat ein Gast eine Jahreskarte. An Werktagen kommen immer gleich viele Gäste. Für die Anzahl der Gäste mit Jahreskarte an einem Werktag gilt $\\sigma=7{,}668$. Bestimmen Sie, wie viele Gäste an einem Werktag kommen und wie viele davon im Mittel eine Jahreskarte haben.\n",
-     "loesung": "$7{,}668^2=n\\cdot0{,}3\\cdot0{,}7$ (1 P)\n\n$n\\approx\\frac{58{,}80}{0{,}21}=280$: An einem Werktag kommen 280 Gäste. (1 P)\n\n$\\mu=280\\cdot0{,}3=84$: Im Mittel haben 84 davon eine Jahreskarte. (1 P)\n"
+     "loesung": "Für die Anzahl der Gäste mit Jahreskarte gilt $7{,}668^2=n\\cdot0{,}3\\cdot0{,}7$ (1 P)\n\n$n\\approx\\frac{58{,}80}{0{,}21}=280$: An einem Werktag kommen 280 Gäste. (1 P)\n\n$\\mu=280\\cdot0{,}3=84$: Im Mittel haben 84 davon eine Jahreskarte. (1 P)\n"
     },
     {
      "checks": [
@@ -12337,7 +12368,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Die Fütterung der Pinguine besucht ein Gast mit einer Wahrscheinlichkeit von 45 %. Berechnen Sie die Wahrscheinlichkeit, dass die Anzahl dieser Personen unter 200 Gästen um mehr als 10 % vom Erwartungswert abweicht.\n",
-     "loesung": "$\\mu=200\\cdot0{,}45=90$, und 10 % davon sind 9. (1 P)\n\nGesucht ist $P(X<81)+P(X>99)=P(X\\leq80)+P(X\\geq100)$. (1 P)\n\n$\\approx0{,}1768$ (1 P)\n"
+     "loesung": "$X$ ist die Anzahl der Gäste bei der Fütterung. $\\mu=200\\cdot0{,}45=90$, und 10 % davon sind 9. (1 P)\n\nGesucht ist $P(X<81)+P(X>99)=P(X\\leq80)+P(X\\geq100)$. (1 P)\n\n$\\approx0{,}1768$ (1 P)\n"
     },
     {
      "checks": [
@@ -12346,7 +12377,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Jeder zweite Gast kauft eine Tüte Tierfutter. Für die Anzahl dieser Personen an einem Sonntag gilt $\\sigma=8$. Berechnen Sie die Wahrscheinlichkeit, dass diese Anzahl um höchstens eine Standardabweichung vom Erwartungswert abweicht.\n",
-     "loesung": "$8^2=n\\cdot0{,}5\\cdot0{,}5$ ergibt $n=256$. (1 P)\n\n$\\mu=256\\cdot0{,}5=128$ (1 P)\n\nGesucht ist $P(120\\leq X\\leq136)$. (1 P)\n\n$\\approx0{,}7120$ (1 P)\n"
+     "loesung": "$X$ ist die Anzahl der Gäste, die Tierfutter kaufen. $8^2=n\\cdot0{,}5\\cdot0{,}5$ ergibt $n=256$. (1 P)\n\n$\\mu=256\\cdot0{,}5=128$ (1 P)\n\nGesucht ist $P(120\\leq X\\leq136)$. (1 P)\n\n$\\approx0{,}7120$ (1 P)\n"
     }
    ]
   },
@@ -12459,6 +12490,9 @@ window.PROBEKLAUSUR = {
    "anspruch": 4,
    "fest": true,
    "firma": false,
+   "aehnlich": [
+    "waldkante-vb12-tierpark"
+   ],
    "einleitung": "Eine Autofähre befördert täglich 300 Fahrzeuge. Erfahrungsgemäß haben 22 % der Fahrzeuge einen Anhänger. $X$ ist die Anzahl der Fahrzeuge mit Anhänger an einem Tag und wird als binomialverteilt angenommen.\n",
    "teilaufgaben": [
     {
@@ -12700,6 +12734,9 @@ window.PROBEKLAUSUR = {
    "kurz": "Grillzange",
    "teil": "B",
    "anspruch": 2,
+   "aehnlich": [
+    "waldkante-kb2-kostenfunktionen-aufstellen"
+   ],
    "einleitung": "Für zwei Grillzangen werden ertragsgesetzliche Kostenfunktionen der Form $K(x)=ax^3+bx^2+cx+d$ gesucht.\n",
    "teilaufgaben": [
     {
@@ -12707,8 +12744,8 @@ window.PROBEKLAUSUR = {
       "analysis__ertragsgesetzliche-kostenfunktionen__05"
      ],
      "punkte": 6,
-     "text": "Beim Modell „Glutgreifer“ betragen die Fixkosten 216 GE. Bei 6 ME geht der degressive in den progressiven Kostenanstieg über. Das Betriebsoptimum liegt bei 12 ME, die langfristige Preisuntergrenze beträgt 30 GE/ME. Bestimmen Sie die Kostenfunktion.\n",
-     "loesung": "$d=216$, also $k(x)=ax^2+bx+c+\\frac{216}{x}$ (1 P)\n\n$K^{\\prime\\prime}(6)=0$ ergibt $36a+2b=0$. (1 P)\n\n$k'(12)=0$ ergibt $24a+b-1{,}5=0$. (1 P)\n\n$k(12)=30$ ergibt $144a+12b+c+18=30$. (1 P)\n\nLösung des Gleichungssystems: $a=0{,}25$, $b=-4{,}5$ und $c=30$ (1 P)\n\n$K(x)=0{,}25x^3-4{,}5x^2+30x+216$ (1 P)\n"
+     "text": "Beim Modell „Glutgreifer“ betragen die Fixkosten 135 GE. Bei 8 ME geht der degressive in den progressiven Kostenanstieg über. Das Betriebsoptimum liegt bei 15 ME, die langfristige Preisuntergrenze beträgt 18 GE/ME. Bestimmen Sie die Kostenfunktion.\n",
+     "loesung": "$d=135$, also $k(x)=ax^2+bx+c+\\frac{135}{x}$ (1 P)\n\n$K^{\\prime\\prime}(8)=0$ ergibt $48a+2b=0$. (1 P)\n\n$k'(15)=0$ ergibt $30a+b-0{,}6=0$. (1 P)\n\n$k(15)=18$ ergibt $225a+15b+c+9=18$. (1 P)\n\nLösung des Gleichungssystems: $a=0{,}1$, $b=-2{,}4$ und $c=22{,}5$ (1 P)\n\n$K(x)=0{,}1x^3-2{,}4x^2+22{,}5x+135$ (1 P)\n"
     },
     {
      "checks": [
@@ -12734,7 +12771,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Prüfen Sie, ob die Funktion einen ertragsgesetzlichen Kostenverlauf beschreibt.\n",
-     "loesung": "$K$ ist ganzrational dritten Grades, der Leitkoeffizient $0{,}02$ und die Fixkosten $K(0)=125$ sind positiv. (1 P)\n\n$K^{\\prime\\prime}(x)=0{,}12x-1{,}6=0$ ergibt die positive Wendestelle $x_w=\\frac{40}{3}\\approx13{,}33$. (1 P)\n\n$K'(x)=0{,}06x^2-1{,}6x+14=0$ hat keine Lösung. (1 P)\n\nWegen des positiven Leitkoeffizienten ist $K'(x)>0$ und $K$ wächst monoton. Der Kostenverlauf ist ertragsgesetzlich. (1 P)\n"
+     "loesung": "$K$ ist ganzrational dritten Grades, der Leitkoeffizient $0{,}02$ und die Fixkosten $K(0)=125$ sind positiv. (1 P)\n\n$K^{\\prime\\prime}(x)=0{,}12x-1{,}6=0$ ergibt die positive Wendestelle $x_w=\\frac{40}{3}\\approx13{,}33$. (1 P)\n\n$K'(x)=0{,}06x^2-1{,}6x+14=0$ hat laut Rechner keine Lösung. (1 P)\n\nWegen des positiven Leitkoeffizienten ist $K'(x)>0$ und $K$ wächst monoton. Der Kostenverlauf ist ertragsgesetzlich. (1 P)\n"
     },
     {
      "checks": [
@@ -12751,7 +12788,7 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "optional": true,
      "text": "Nach der Einführung soll der Preis alle Kosten decken. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.\n",
-     "loesung": "$k(x)=0{,}02x^2-0{,}8x+14+\\frac{125}{x}$ und $k'(x)=0{,}04x-0{,}8-\\frac{125}{x^2}$ (1 P)\n\n$k'(x)=0$ ergibt $x=25$. (1 P)\n\n$k^{\\prime\\prime}(25)=0{,}04+\\frac{250}{25^3}=0{,}056>0$, das Betriebsoptimum liegt also bei 25 ME. (1 P)\n\n$k(25)=12{,}5-20+14+5=11{,}5$. Die langfristige Preisuntergrenze beträgt 11,50 GE/ME. (1 P)\n"
+     "loesung": "$k(x)=0{,}02x^2-0{,}8x+14+\\frac{125}{x}$ und $k'(x)=0{,}04x-0{,}8-\\frac{125}{x^2}$ (1 P)\n\n$k'(x)=0$ ergibt laut Rechner $x=25$. (1 P)\n\n$k^{\\prime\\prime}(25)=0{,}04+\\frac{250}{25^3}=0{,}056>0$, das Betriebsoptimum liegt also bei 25 ME. (1 P)\n\n$k(25)=12{,}5-20+14+5=11{,}5$. Die langfristige Preisuntergrenze beträgt 11,50 GE/ME. (1 P)\n"
     },
     {
      "checks": [
@@ -13031,6 +13068,7 @@ window.PROBEKLAUSUR = {
    "kurz": "Hundeleine",
    "teil": "B",
    "anspruch": 3,
+   "fest": true,
    "einleitung": "Die Kosten der Hundeleine „Spürnase“ hängen vom Materialpreis ab. Das beschreibt der Parameter $c$ mit $22\\leq c\\leq35$: Je teurer das Material, desto größer ist $c$. Die Kostenfunktion ist für diese Werte ertragsgesetzlich:\n\n$$K_c(x)=0{,}04x^3-1{,}6x^2+cx+250$$\n",
    "teilaufgaben": [
     {
@@ -13038,8 +13076,8 @@ window.PROBEKLAUSUR = {
       "analysis__ertragsgesetzliche-kostenfunktionen__06"
      ],
      "punkte": 4,
-     "text": "Zeigen Sie, dass das Betriebsoptimum nicht vom Materialpreis abhängt, und berechnen Sie es.\n",
-     "loesung": "$k_c(x)=0{,}04x^2-1{,}6x+c+\\frac{250}{x}$ (1 P)\n\n$k_c'(x)=0{,}08x-1{,}6-\\frac{250}{x^2}$ enthält $c$ nicht. Das Betriebsoptimum hängt also nicht vom Materialpreis ab. (1 P)\n\n$k_c'(x)=0$ ergibt $x=25$. (1 P)\n\n$k_c^{\\prime\\prime}(25)=0{,}08+\\frac{500}{25^3}=0{,}112>0$, das Betriebsoptimum liegt bei 25 ME. (1 P)\n"
+     "text": "Zeigen Sie, dass das Betriebsoptimum nicht vom Materialpreis abhängt, und berechnen Sie es.\n\n[Zur Kontrolle: Das Betriebsoptimum liegt bei 25 ME.]\n",
+     "loesung": "$k_c(x)=0{,}04x^2-1{,}6x+c+\\frac{250}{x}$ (1 P)\n\n$k_c'(x)=0{,}08x-1{,}6-\\frac{250}{x^2}$ enthält $c$ nicht. Das Betriebsoptimum hängt also nicht vom Materialpreis ab. (1 P)\n\n$k_c'(x)=0$ ergibt laut Rechner $x=25$. (1 P)\n\n$k_c^{\\prime\\prime}(25)=0{,}08+\\frac{500}{25^3}=0{,}112>0$, das Betriebsoptimum liegt bei 25 ME. (1 P)\n"
     },
     {
      "checks": [
@@ -13053,9 +13091,9 @@ window.PROBEKLAUSUR = {
      "checks": [
       "analysis__ertragsgesetzliche-kostenfunktionen__06"
      ],
-     "punkte": 3,
-     "text": "Für eine längere Leine gilt die ertragsgesetzliche Kostenfunktion $K_b(x)=0{,}04x^3-bx^2+30x+200$ mit $0<b\\leq1{,}8$. Geplant sind 20 ME. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den passenden Wert von $b$ und die zugehörige langfristige Preisuntergrenze.\n",
-     "loesung": "$k_b(x)=0{,}04x^2-bx+30+\\frac{200}{x}$ und $k_b'(x)=0{,}08x-b-\\frac{200}{x^2}$ (1 P)\n\n$k_b'(20)=1{,}6-b-0{,}5=0$ ergibt $b=1{,}1$. Wegen $k_b^{\\prime\\prime}(x)=0{,}08+\\frac{400}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_{1{,}1}(20)=16-22+30+10=34$. Die langfristige Preisuntergrenze beträgt 34 GE/ME. (1 P)\n"
+     "punkte": 4,
+     "text": "Beurteilen Sie die Aussage: „Je teurer das Material wird, desto weiter liegen die kurzfristige und die langfristige Preisuntergrenze auseinander.“\n",
+     "loesung": "$k_{v,c}(x)=0{,}04x^2-1{,}6x+c$ und $k_{v,c}'(x)=0{,}08x-1{,}6=0$ ergibt $x=20$. (1 P)\n\nWegen $k_{v,c}^{\\prime\\prime}(x)=0{,}08>0$ ist es ein Minimum. Kurzfristige Preisuntergrenze: $k_{v,c}(20)=c-16$ (1 P)\n\nLangfristige Preisuntergrenze: $k_c(25)=c-5$ (1 P)\n\nDer Abstand beträgt immer 11 GE/ME, die Aussage ist falsch. (1 P)\n"
     }
    ]
   },
@@ -13098,7 +13136,10 @@ window.PROBEKLAUSUR = {
    "teil": "B",
    "anspruch": 3,
    "fest": true,
-   "einleitung": "Bei der Herstellung der Dachbox „Gipfelkoffer“ können unterschiedlich viele Arbeitsschritte automatisch ablaufen. Das beschreibt der Parameter $a$ mit $a>0$: Je mehr Schritte automatisch ablaufen, desto größer ist $a$. Die Kosten werden durch\n\n$$K_a(x)=0{,}04x^3-ax^2+12x+45$$\n\nbeschrieben.\n",
+   "aehnlich": [
+    "waldkante-kb3-kennzahlen-parameter"
+   ],
+   "einleitung": "Bei der Herstellung der Dachbox „Gipfelkoffer“ kann die Waldkante GmbH unterschiedlich viele Arbeitsschritte automatisch ablaufen lassen. Die Maschinen dafür sind schon vorhanden. Der Parameter $a$ mit $a>0$ beschreibt, wie viele Schritte es sind: Je mehr Schritte automatisch ablaufen, desto größer ist $a$. Die Kosten werden durch\n\n$$K_a(x)=0{,}04x^3-ax^2+12x+45$$\n\nbeschrieben.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -13114,7 +13155,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Bestimmen Sie das Betriebsminimum und die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.\n\n[Zur Kontrolle: Die kurzfristige Preisuntergrenze beträgt $12-6{,}25a^2$.]\n",
-     "loesung": "$k_v(x)=0{,}04x^2-ax+12$ (1 P)\n\n$k_v'(x)=0{,}08x-a=0$ ergibt das Betriebsminimum $x=12{,}5a$. (1 P)\n\n$k_v^{\\prime\\prime}(x)=0{,}08>0$, also liegt dort ein Minimum. (1 P)\n\n$k_v(12{,}5a)=6{,}25a^2-12{,}5a^2+12=12-6{,}25a^2$ (1 P)\n"
+     "loesung": "$k_{v,a}(x)=0{,}04x^2-ax+12$ (1 P)\n\n$k_{v,a}'(x)=0{,}08x-a=0$ ergibt das Betriebsminimum $x=12{,}5a$. (1 P)\n\n$k_{v,a}^{\\prime\\prime}(x)=0{,}08>0$, also liegt dort ein Minimum. (1 P)\n\n$k_{v,a}(12{,}5a)=6{,}25a^2-12{,}5a^2+12=12-6{,}25a^2$ (1 P)\n"
     },
     {
      "checks": [
@@ -13129,10 +13170,10 @@ window.PROBEKLAUSUR = {
      "checks": [
       "analysis__ertragsgesetzliche-kostenfunktionen__06"
      ],
-     "punkte": 3,
+     "punkte": 4,
      "optional": true,
      "text": "Auf Dauer sollen 15 ME hergestellt werden. Bei dieser Menge sollen die Stückkosten am niedrigsten sein. Bestimmen Sie den passenden Wert von $a$ und die zugehörige langfristige Preisuntergrenze.\n",
-     "loesung": "$k_a(x)=0{,}04x^2-ax+12+\\frac{45}{x}$ und $k_a'(x)=0{,}08x-a-\\frac{45}{x^2}$ (1 P)\n\n$k_a'(15)=1{,}2-a-0{,}2=0$ ergibt $a=1$. Wegen $k_a^{\\prime\\prime}(x)=0{,}08+\\frac{90}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_1(15)=9-15+12+3=9$. Die langfristige Preisuntergrenze beträgt 9 GE/ME. (1 P)\n"
+     "loesung": "$k_a(x)=0{,}04x^2-ax+12+\\frac{45}{x}$ und $k_a'(x)=0{,}08x-a-\\frac{45}{x^2}$ (1 P)\n\n$k_a'(15)=1{,}2-a-0{,}2=0$ ergibt $a=1$. (1 P)\n\nWegen $k_a^{\\prime\\prime}(x)=0{,}08+\\frac{90}{x^3}>0$ ist es ein Minimum. (1 P)\n\n$k_1(15)=9-15+12+3=9$. Die langfristige Preisuntergrenze beträgt 9 GE/ME. (1 P)\n"
     }
    ]
   },
@@ -13158,7 +13199,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Die Strandmuschel soll auf Dauer angeboten werden. Berechnen Sie das Betriebsoptimum und die langfristige Preisuntergrenze.\n",
-     "loesung": "$k(x)=0{,}05x^2-1{,}8x+25+\\frac{80}{x}$ und $k'(x)=0{,}1x-1{,}8-\\frac{80}{x^2}$ (1 P)\n\n$k'(x)=0$ ergibt $x=20$. (1 P)\n\n$k^{\\prime\\prime}(20)=0{,}1+\\frac{160}{20^3}=0{,}12>0$, das Betriebsoptimum liegt also bei 20 ME. (1 P)\n\n$k(20)=20-36+25+4=13$. Die langfristige Preisuntergrenze beträgt 13 GE/ME. (1 P)\n"
+     "loesung": "$k(x)=0{,}05x^2-1{,}8x+25+\\frac{80}{x}$ und $k'(x)=0{,}1x-1{,}8-\\frac{80}{x^2}$ (1 P)\n\n$k'(x)=0$ ergibt laut Rechner $x=20$. (1 P)\n\n$k^{\\prime\\prime}(20)=0{,}1+\\frac{160}{20^3}=0{,}12>0$, das Betriebsoptimum liegt also bei 20 ME. (1 P)\n\n$k(20)=20-36+25+4=13$. Die langfristige Preisuntergrenze beträgt 13 GE/ME. (1 P)\n"
     },
     {
      "checks": [
@@ -13166,7 +13207,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Die Waldkante GmbH denkt über eine größere Halle nach. Die Fixkosten würden dadurch auf 150 GE steigen, die variablen Kosten blieben gleich. Der Marktpreis beträgt dauerhaft 15 GE/ME. Untersuchen Sie, ob sich die Strandmuschel mit der größeren Halle auf Dauer ohne Verlust verkaufen lässt.\n",
-     "loesung": "$k_{neu}(x)=0{,}05x^2-1{,}8x+25+\\frac{150}{x}$ (1 P)\n\n$k_{neu}'(x)=0{,}1x-1{,}8-\\frac{150}{x^2}=0$ ergibt $x\\approx21{,}30$, ein Minimum wegen $k_{neu}^{\\prime\\prime}(x)=0{,}1+\\frac{300}{x^3}>0$. (1 P)\n\n$k_{neu}(21{,}30)\\approx16{,}39$ (1 P)\n\nDie Stückkosten betragen immer mindestens etwa 16,39 GE/ME und liegen damit über dem Marktpreis. Auf Dauer entsteht Verlust. (1 P)\n"
+     "loesung": "$k_{neu}(x)=0{,}05x^2-1{,}8x+25+\\frac{150}{x}$ (1 P)\n\n$k_{neu}'(x)=0{,}1x-1{,}8-\\frac{150}{x^2}=0$ ergibt $x\\approx21{,}30$, ein Minimum wegen $k_{neu}^{\\prime\\prime}(x)=0{,}1+\\frac{300}{x^3}>0$. (1 P)\n\n$k_{neu}(21{,}30)\\approx16{,}39$ (1 P)\n\nDie Stückkosten betragen immer mindestens etwa 16,39 GE/ME und liegen damit über dem Marktpreis. Auf Dauer entsteht Verlust. (1 P)\n\nAuch richtig: Die Gleichung $K_{neu}(x)=15x$ hat laut Rechner keine positive Lösung. Die Kosten liegen bei jeder Menge über dem Erlös (Ansatz, Gleichung, Lösung und Folgerung je ein Punkt).\n"
     }
    ]
   },

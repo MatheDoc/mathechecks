@@ -51,9 +51,9 @@ Ablauf:
 | Ganzrationale ökonomische Funktionen | geschrieben 2027-01-01 (`a8` bis `a16`, `b7` bis `b10`; `a3`, `a4`, `a7`, `b3`, `b5` überarbeitet), Muster für die übrigen; Abnahme durch den Fachautor offen |
 | Differentialrechnung ganzrationaler Funktionen | geschrieben 2027-01-01 (`da14` bis `da31`, `db7` bis `db13`), Anwendungen in Teil B vom Fachautor gewünscht, obwohl das Lernmaterial innermathematisch ist (ein eigener Check zum Anwenden ist denkbar, aber nicht geplant); Abnahme offen |
 | Quadratische Funktionen | geschrieben 2027-01-01 (`qa11` bis `qa30`, `qb9` bis `qb14`), Anwendungen in Teil B vom Fachautor gewünscht; Abnahme offen |
-| Binomialverteilung | geschrieben 2027-01-01 (`va8` bis `va19`, `vb7` bis `vb12`); unabhängige Prüfung und Abnahme offen |
-| Bedingte Wahrscheinlichkeiten | geschrieben 2027-01-01 (`wa8` bis `wa14`, `wb8` bis `wb13`); unabhängige Prüfung und Abnahme offen |
-| Ertragsgesetzliche Kostenfunktionen | geschrieben 2027-01-01 (`ka9` bis `ka18`, `kb6` bis `kb11`); unabhängige Prüfung und Abnahme offen |
+| Binomialverteilung | geschrieben 2027-01-01 (`va8` bis `va19`, `vb7` bis `vb12`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Bedingte Wahrscheinlichkeiten | geschrieben 2027-01-01 (`wa8` bis `wa14`, `wb8` bis `wb13`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Ertragsgesetzliche Kostenfunktionen | geschrieben 2027-01-01 (`ka9` bis `ka18`, `kb6` bis `kb11`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -68,10 +68,9 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 
 - Ganzrationale ökonomische Funktionen: `a3`, `a4`, `a7`, `b3`, `b5`, dazu die nach der Prüfung geänderten Fassungen von `a9`, `a10`, `b6`, `b8` und `lb6`
 - Differentialrechnung: vor allem Gegenbeispiele (`da24`), die Aussagen zur Funktion, Töpfermarkt und Strom im Rathaus
-- Quadratische Funktionen: neue Zahlen in `qa1`, `qa6`, `qa9`, `qa15`
-- Binomialverteilung: alle neuen Aufgaben (`va8` bis `va19`, `vb7` bis `vb12`), noch gar nicht unabhängig geprüft
-- Bedingte Wahrscheinlichkeiten: alle neuen Aufgaben (`wa8` bis `wa14`, `wb8` bis `wb13`), noch gar nicht unabhängig geprüft
-- Ertragsgesetzliche Kostenfunktionen: alle neuen Aufgaben (`ka9` bis `ka18`, `kb6` bis `kb11`), noch gar nicht unabhängig geprüft
+- Binomialverteilung: neue Zahlen in `va11`, `va15`, `va18`, `vb9`, `vb10`
+- Bedingte Wahrscheinlichkeiten: `wa10` (Zahlen und Frage b), `wb9` (neuer Kontext und Zahlen), `wb13` c), Baumdiagramme in den Lösungen
+- Ertragsgesetzliche Kostenfunktionen: neue Zahlen in `ka10`, `ka13`, `ka14`, `kb10` a); neue Fragen in `ka9` b), `ka11` b), `kb11` c)
 
 ## Dateien
 
@@ -106,7 +105,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 | `teilaufgaben` → `optional` | nur bei `fest`: darf entfallen, nichts Späteres braucht sie |
 | `teilaufgaben` → `checks` | Teilaufgabe erscheint nur, wenn alle gewählt sind |
 | `teilaufgaben` → `ersatz` | tritt an die Stelle der entfallenen Teilaufgabe, wenn ihr Ergebnis später gebraucht wird |
-| `teilaufgaben` → `loesung` | Teilpunkte als `(1 P)` am Schritt, Summe gleich `punkte` |
+| `teilaufgaben` → `loesung` | Teilpunkte als `(1 P)` am Schritt, Summe gleich `punkte`. Bilder als eigener Absatz mit `\ ` am Ende, dann ohne Nummer und Unterschrift |
 
 ## Bauen
 
@@ -158,10 +157,10 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Aussagen zum Beurteilen** nicht immer falsch machen, sonst lässt sich das Ergebnis erraten.
 - **Mindestwerte aufrunden:** $s\ge7{,}524$ heißt „mindestens etwa 7,53“, mit 7,52 ist die Bedingung nicht erfüllt.
 - **Mehrstufige Produktionsprozesse:** `firma: kurz`, ME und GE in jeder Einleitung erklären. Matrizen als $RZ$, $ZE$, $RE$ oder als Tabelle mit Zeilen- und Spaltenköpfen. Bei Lagerräumung den zulässigen Bereich in jeder Lösung nennen, die ihn braucht, sonst ist die Teilaufgabe nicht für sich lösbar.
-- **Kostenfunktionen:** Immer angeben, dass der Verlauf ertragsgesetzlich ist, bei Parametern mit Bereich. Eine genannte Menge darf nicht zufällig eine gesuchte Kennzahl sein (Betriebsminimum). Zahlen zweier Aufgaben nicht auf dieselben Kennzahlen führen lassen.
+- **Kostenfunktionen:** Immer angeben, dass der Verlauf ertragsgesetzlich ist, bei Parametern mit Bereich. Eine genannte Menge darf nicht zufällig eine gesuchte Kennzahl sein (Betriebsminimum). Zahlen zweier Aufgaben nicht auf dieselben Kennzahlen führen lassen. Koeffizienten bei $x^3$, $x^2$ und $x$ samt Vielfachen mit Prüfungen, Klausuren und Lernmaterial vergleichen, auch wenn der Term nur hinter einem Diagramm oder einer Tabelle steckt; `abgleich.py` sieht ihn dort nicht.
 - **Produktlebenszyklus:** `firma: kurz`, die Einheiten (ME/Monat, GE/Jahr) und die Bedeutung von $t$ stehen in jeder Einleitung. Absatz im Zeitpunkt, Gesamtabsatz und Durchschnitt sprachlich sauber trennen. Zeiträume als „vom Ende des 4. bis zum Ende des 8. Monats“ angeben.
 - **Fachwörter fremder Gebiete** beim ersten Auftreten umschreiben (nicht „beringte Vögel“, sondern „bekommen einen kleinen Ring mit einer Nummer ans Bein“).
-- **Binomialverteilung:** Tabellenwerte so genau angeben, dass das Ergebnis nicht durch Rundung kippt (drei Stellen). Bei Diagrammen die zulässige Ableseabweichung in der Lösung nennen. Ergebnisse innerhalb einer Aufgabe sollen verschieden sein, sonst fällt eine Verwechslung nicht auf. Grenzwerte beim Umkehren immer mit beiden Nachbarwerten belegen.
+- **Binomialverteilung:** Tabellenwerte so genau angeben, dass das Ergebnis nicht durch Rundung kippt (drei Stellen). Bei Diagrammen die zulässige Ableseabweichung in der Lösung nennen. Ergebnisse innerhalb einer Aufgabe sollen verschieden sein, sonst fällt eine Verwechslung nicht auf. Grenzwerte beim Umkehren immer mit beiden Nachbarwerten belegen. Zu vorgegebenem $\mu$ und $\sigma$ immer prüfen, ob $n$ ganzzahlig ist, auch wenn nur nach $p$ gefragt ist.
 - **Bedingte Wahrscheinlichkeiten:** Dass Ereignisse unabhängig sind, steht dort, wo es gebraucht wird, nicht als Widerspruch zu einer späteren Teilaufgabe. Unabhängigkeitsprüfungen sollen auch einmal „unabhängig“ ergeben. Angaben variieren, auch „keins von beiden“. Bei zwei Prüfungen nacheinander sagen, dass die zweite nicht davon abhängt, wie die erste ausgeht. Anteile als „unter den Personen mit …“ formulieren, nicht „nutzt häufiger“.
 - **Mehrstufige Zufallsexperimente:** keine umgekehrten bedingten Wahrscheinlichkeiten und keine Unabhängigkeitsprüfung, das ist ein eigener Lernbereich. „Anteil aller …“ und „von den …“ im Text sauber trennen. Bei Lückenbäumen darf das Diagramm kein Ergebnis mitdrucken (Werte als Text übergeben). Standardzahlen wie 30 Lose oder Fehlerquoten von 2, 3 und 5 % stehen oft schon in Originalen, deshalb auch Zahlenkombinationen vergleichen. „Künftig soll …, bestimmen Sie den nötigen Anteil“ nur in wenigen Aufgaben.
 - **Differentialrechnung:** Terme auch auf Vielfache, Spiegelungen und andere Konstanten vergleichen: Funktionen dritten Grades mit glatten Extremstellen stehen fast alle schon im Training oder in einer Prüfung, und `abgleich.py` findet nur gleiche Schreibweisen. Auch Graphen vergleichen (ein Graph von $f'$ stand so auf dem Arbeitsblatt). Die Einheit der Änderungsrate muss zur Zeitachse passen (Minuten: m/min). „Nach sechs Minuten“ statt „ab der sechsten Minute“. Beim Weiterrechnen keine gerundeten Zwischenwerte.

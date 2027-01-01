@@ -10,13 +10,13 @@ teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]
     punkte: 4
     text: |
-      Ein Händler möchte für eine kurze Aktion höchstens 12 GE/ME bezahlen. Bestimmen Sie den Wert von $a$, für den die kurzfristige Preisuntergrenze genau 12 GE/ME beträgt.
+      Ein Händler bietet für eine kurze Aktion 12 GE/ME. Bestimmen Sie den Wert von $a$, für den die kurzfristige Preisuntergrenze genau so hoch ist wie dieser Preis.
     loesung: |
-      $k_v(x)=0{,}5x^2-ax+20$ (1 P)
+      $k_{v,a}(x)=0{,}5x^2-ax+20$ (1 P)
 
-      $k_v'(x)=x-a=0$ ergibt das Betriebsminimum $x=a$, ein Minimum wegen $k_v^{\prime\prime}(x)=1>0$. (1 P)
+      $k_{v,a}'(x)=x-a=0$ ergibt das Betriebsminimum $x=a$, ein Minimum wegen $k_{v,a}^{\prime\prime}(x)=1>0$. (1 P)
 
-      $k_v(a)=0{,}5a^2-a^2+20=20-0{,}5a^2$ (1 P)
+      $k_{v,a}(a)=0{,}5a^2-a^2+20=20-0{,}5a^2$ (1 P)
 
       $20-0{,}5a^2=12$ ergibt $a^2=16$, wegen $1\leq a\leq5$ also $a=4$. (1 P)
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__06]

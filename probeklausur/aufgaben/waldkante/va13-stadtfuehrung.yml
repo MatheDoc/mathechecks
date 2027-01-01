@@ -14,7 +14,7 @@ einleitung: |
   $$
 teilaufgaben:
   - checks: [stochastik__binomialverteilung__03]
-    punkte: 6
+    punkte: 5
     text: |
       Bestimmen Sie mithilfe der Tabelle die Wahrscheinlichkeiten der drei Ereignisse.
 
@@ -24,9 +24,7 @@ teilaufgaben:
 
       $C$: Mehr als 7, aber weniger als 13 Teilnehmende kommen aus dem Ausland.
     loesung: |
-      $P(A)=P(X\leq10)-P(X\leq9)$ (1 P)
-
-      $P(A)\approx0{,}586-0{,}425=0{,}161$ (1 P)
+      $P(A)=P(X\leq10)-P(X\leq9)\approx0{,}586-0{,}425=0{,}161$ (1 P)
 
       $P(B)=1-P(X\leq11)$ (1 P)
 

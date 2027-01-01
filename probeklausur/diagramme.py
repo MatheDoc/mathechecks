@@ -84,7 +84,7 @@ histogramm_binomial(OUT / "va4-radiosendung.png", 15, 0.4, kumuliert=True, ymax=
 from diagramme import histogramm  # noqa: E402
 histogramm(OUT / "va14-kartentrick.png", range(6), [0.07776, 0.2592, 0, 0.2304, 0.0768, 0.01024], yachse=r"$P(X=k)$",
            yhaupt=0.05, yneben=0.01, ymax=0.4, groesse=(7, 6))
-histogramm_binomial(OUT / "va15-extra-kaese.png", 15, 0.2, kmin=0, kmax=9, yhaupt=0.05, yneben=0.01, ymax=0.3, groesse=(9, 6))
+histogramm_binomial(OUT / "va15-extra-kaese.png", 16, 0.25, kmin=0, kmax=10, yhaupt=0.05, yneben=0.01, ymax=0.3, groesse=(9, 6))
 histogramm_binomial(OUT / "va16-abkuerzung.png", 11, 0.3, kumuliert=True, ymax=1, yhaupt=0.1, yneben=0.02, groesse=(8.5, 7))
 histogramm_binomial(OUT / "va17-allergikerkissen.png", 18, 0.2, kumuliert=True, ymax=1, yhaupt=0.1, yneben=0.02, kmin=0, kmax=12, groesse=(9, 7))
 
@@ -104,8 +104,8 @@ funktionsgraph(OUT / "ka9-regenhose.png",
                 Kurve(lambda x: 0.25 * (x + 2) ** 2 + 1, "$C$")],
                xlim=(0, 10), ylim=(-5, 20), yhaupt=5, yneben=1, yachse="Grenzkosten in GE/ME", **KX)
 funktionsgraph(OUT / "ka13-waermflasche.png",
-               [Kurve(lambda x: x**2 - 6 * x + 14 + 100 / x, "$k$", von=1.2), Kurve(lambda x: 3 * x**2 - 12 * x + 14, "$K'$")],
-               xlim=(0, 9), ylim=(0, 80), yhaupt=10, yneben=2, yachse="Betrag in GE/ME", **KX)
+               [Kurve(lambda x: 0.25 * x**2 - 3 * x + 16 + 64 / x, "$k$", von=1.1), Kurve(lambda x: 0.75 * x**2 - 6 * x + 16, "$K'$")],
+               xlim=(0, 12), ylim=(0, 60), yhaupt=10, yneben=2, yachse="Betrag in GE/ME", **KX)
 funktionsgraph(OUT / "ka16-schneeschaufel.png", [Kurve(lambda x: 3 * (x - 3) ** 2 + 2, "$K'$")],
                xlim=(0, 7), ylim=(0, 30), yhaupt=5, yneben=1, yachse="Grenzkosten in GE/ME", **KX)
 
@@ -144,6 +144,10 @@ baumdiagramm(OUT / "wa3-wetterbericht.png", baum_zweistufig(0.4, 0.75, 0.1, "A",
 baumdiagramm(OUT / "wb3-halbmarathon.png", baum_zweistufig(0.64, 0.55, 0.25, "T", "U"))
 baumdiagramm(OUT / "wa11-kaffee-und-schlaf.png", baum_zweistufig(0.3, 0.5, 0.2, "K", "S"))
 baumdiagramm(OUT / "wb11-online-kurs.png", baum_zweistufig(0.35, 0.88, 0.56, "V", "B"))
+# Baumdiagramme in den Lösungen
+for name, *werte in (("wa10-fruehstueck", 0.6, 0.9, 0.9, "T", "O"), ("wb8-kindertragen", 0.55, 0.72, 0.4, "E", "S"),
+                     ("wb10-tag-der-offenen-tuer", 0.45, 0.32, 0.32, "K", "F"), ("wb13-bus-und-zug", 0.12, 0.25, 0.25, "B", "Z")):
+    baumdiagramm(OUT / f"{name}-loesung.png", baum_zweistufig(*werte))
 
 # Mehrstufige Zufallsexperimente (Werte als Text: dann bleiben die Pfadenden leer)
 for name, a, b, p_a, p_b_a, p_b_na in (("za1-museum", "A", "C", "0,4", "0,3", "0,35"), ("za2-parkhaus", "K", "Z", 0.8, None, None)):

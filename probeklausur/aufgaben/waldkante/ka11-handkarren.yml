@@ -22,8 +22,8 @@ teilaufgaben:
   - checks: [analysis__ertragsgesetzliche-kostenfunktionen__02]
     punkte: 2
     text: |
-      Jemand behauptet: „Für $t=6$ gibt es eine Menge, bei der die Grenzkosten null sind. Deshalb gehört $t=6$ nicht dazu.“ Beurteilen Sie diese Aussage.
+      Jemand behauptet: „Für $t=0$ sind die Grenzkosten überall positiv. Deshalb ist der Kostenverlauf für $t=0$ ertragsgesetzlich.“ Beurteilen Sie diese Aussage.
     loesung: |
-      Richtig ist, dass $K_6'(6)=0$ gilt. (1 P)
+      Richtig ist, dass $K_0'(x)=3x^2+12$ überall positiv ist. (1 P)
 
-      Links und rechts davon ist $K_6'(x)=3(x-6)^2$ aber positiv. $K_6$ wächst also trotzdem monoton, und $t=6$ gehört dazu. Die Folgerung ist falsch. (1 P)
+      Der Tiefpunkt von $K_0'$ liegt aber bei $x=0$. Die Kosten steigen also von Anfang an progressiv, der degressive Abschnitt fehlt. Die Folgerung ist falsch. (1 P)
