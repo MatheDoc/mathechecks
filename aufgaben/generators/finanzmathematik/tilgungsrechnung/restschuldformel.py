@@ -51,7 +51,7 @@ class RestschuldformelGenerator(TaskGenerator):
                 f"Berechne die Restschuld nach {k} Jahren.",
                 f"Berechne die Zinsen im {k + 1}. Jahr.",
                 f"Berechne die Tilgung im {k + 1}. Jahr.",
-                "Berechne die Rundungsdifferenz, also den Betrag, um den die letzte Annuität von der vereinbarten Annuität abweicht.",
+                "Berechne mit der Restschuldformel, um welchen Betrag die letzte Annuität von der vereinbarten Annuität abweicht (Rundungsdifferenz).",
             ]
             antworten = [
                 numerical_finanz_geld(rk),

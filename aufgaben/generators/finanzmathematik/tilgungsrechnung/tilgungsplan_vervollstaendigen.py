@@ -62,10 +62,10 @@ class TilgungsplanVervollstaendigenGenerator(TaskGenerator):
                     euro=False,
                 )
                 intro = (
-                    f"{sz.subjekt} zahlt {sz.zweck_darlehen} ein Annuitätendarlehen zurück. "
+                    f"{sz.subjekt} zahlt ein Annuitätendarlehen {sz.zweck_darlehen} zurück. "
                     f"Vom Tilgungsplan ist nur der folgende Auszug bekannt (Beträge in €, auf Cent gerundet)."
                 )
-                auftrag = "Vervollständige die fehlenden Werte des Tilgungsplans."
+                auftrag = "Ergänze die fehlenden Werte des Tilgungsplans."
             else:
                 # Gegeben: Restschuld zu Beginn und Annuität im Jahr k+1; Jahr k rückwärts, Jahr k+1 vorwärts.
                 def antwort(zeile, spalte):
@@ -79,10 +79,10 @@ class TilgungsplanVervollstaendigenGenerator(TaskGenerator):
                     euro=False,
                 )
                 intro = (
-                    f"{sz.subjekt} zahlt {sz.zweck_darlehen} ein Annuitätendarlehen mit einem Zinssatz von {prozent(p)} zurück. "
+                    f"{sz.subjekt} zahlt ein Annuitätendarlehen {sz.zweck_darlehen} zurück. Der Zinssatz beträgt {prozent(p)}. "
                     f"Vom Tilgungsplan ist nur der folgende Auszug bekannt (Beträge in €, auf Cent gerundet)."
                 )
-                auftrag = "Vervollständige die fehlenden Werte des Tilgungsplans, auch rückwärts."
+                auftrag = "Ergänze die fehlenden Werte des Tilgungsplans, auch die des Vorjahres."
 
             tasks.append(Task(einleitung=intro, fragen=[""] * len(antworten), antworten=antworten, visual=visual,
                               auftrag=auftrag))

@@ -22,7 +22,7 @@ from aufgaben.generators.finanzmathematik.shared import (
 )
 
 _INTRO = (
-    "Ein Darlehen $K_0$ wird bei einem Zinssatz $p$ durch Annuitätentilgung mit der jährlichen Annuität $A$ "
+    "Ein Darlehen $K_0$ wird bei einem Zinssatz $p$ ($q = 1 + \\frac{p}{100}$) durch Annuitätentilgung mit der jährlichen Annuität $A$ "
     "in $n$ Jahren zurückgezahlt. Es gilt $A = \\frac{K_0 \\cdot q^n \\cdot (q-1)}{q^n - 1}$ und $A = T_1 \\cdot q^n$ "
     "mit der Tilgung $T_1$ des ersten Jahres. Bestimme jeweils die gesuchte Größe."
 )

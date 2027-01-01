@@ -40,7 +40,7 @@ karten:
         text: '<p>Gegeben: $K_0=80\,000$ €, $q=1{,}04$, $n=10$. „gleich hohe Jahresraten“ → Annuität $A$ gesucht:</p>$$\begin{align*}A&=\frac{80\,000\cdot 1{,}04^{10}\cdot 0{,}04}{1{,}04^{10}-1}\\ &\approx 9\,863{,}28\,\text{€}\end{align*}$$'
 
   - phase: vormachen
-    titel: 'b) Gesucht: die Laufzeit'
+    titel: 'b) Ein größeres Darlehen'
     text: '<p><em>„Der Betrieb nimmt ein Darlehen über $120\,000$ € zu $3\,\%$ auf und zahlt <strong>jährlich eine Annuität</strong> von $10\,000$ €. <strong>Nach wie vielen Jahren</strong> ist das Darlehen getilgt?“</em></p>'
     schritte:
       - typ: auswahl
@@ -65,7 +65,7 @@ karten:
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Was ist gesucht?'
-    text: '<p>Ordne jeder Frage aus dem Training die gesuchte Größe zu.</p>'
+    text: '<p>Ordne jeder Frage die gesuchte Größe zu.</p>'
     schritte:
       - typ: zuordnen
         titel_links: 'Frage im Text'
@@ -77,7 +77,7 @@ karten:
           - { links: '„Wie hoch ist die Restschuld nach der 2. Zahlung?“', rechts: 'Restschuld $RK_k$' }
 
   - phase: mitmachen
-    titel: 'Gärtnerei 1: Darlehenssumme'
+    titel: 'Gärtnerei 1: Neues Gewächshaus'
     text: '<p><em>„Die Gärtnerei möchte für ein neues Gewächshaus ein Darlehen aufnehmen und dafür $10$ Jahre lang jährlich $6\,000$ € zahlen. Welchen Betrag kann die Bank bei einem Zinssatz von $4\,\%$ auszahlen?“</em></p>'
     schritte:
       - typ: eingabe
@@ -88,7 +88,7 @@ karten:
         danach: '$$\begin{align*}K_0&=\frac{6\,000\cdot(1{,}04^{10}-1)}{1{,}04^{10}\cdot 0{,}04}\\ &\approx 48\,665{,}37\,\text{€}\end{align*}$$'
 
   - phase: mitmachen
-    titel: 'Gärtnerei 2: Restschuld'
+    titel: 'Gärtnerei 2: Laufendes Darlehen'
     text: '<p><em>„Die Gärtnerei hat ein Darlehen über $50\,000$ € aufgenommen ($4\,\%$) und zahlt jährlich $6\,000$ €. Wie hoch ist die Restschuld nach der 5. Zahlung?“</em></p>'
     schritte:
       - typ: eingabe
