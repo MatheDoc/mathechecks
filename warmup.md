@@ -6,7 +6,7 @@ page_context: Warm-Up
 body_class: page-module
 noindex: true
 published: true
-page_css: /assets/css/warmup.css?v=20270102-rueckmeldung
+page_css: /assets/css/warmup.css?v=20270102-punkte
 permalink: /warmup.html
 ---
 {% comment %}

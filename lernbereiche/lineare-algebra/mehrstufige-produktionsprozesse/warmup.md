@@ -8,7 +8,7 @@ module_key: warmup
 published: true
 lernbereich: mehrstufige-produktionsprozesse
 gebiet: lineare-algebra
-page_css: /assets/css/warmup.css?v=20270102-rueckmeldung
+page_css: /assets/css/warmup.css?v=20270102-punkte
 permalink: /lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/warmup.html
 ---
 

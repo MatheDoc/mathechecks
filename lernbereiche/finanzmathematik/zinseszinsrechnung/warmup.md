@@ -8,7 +8,7 @@ module_key: warmup
 published: true
 lernbereich: zinseszinsrechnung
 gebiet: finanzmathematik
-page_css: /assets/css/warmup.css?v=20270102-rueckmeldung
+page_css: /assets/css/warmup.css?v=20270102-punkte
 permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/warmup.html
 ---
 

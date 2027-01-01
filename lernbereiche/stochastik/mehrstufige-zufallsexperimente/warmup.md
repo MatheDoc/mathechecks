@@ -8,7 +8,7 @@ module_key: warmup
 published: true
 lernbereich: mehrstufige-zufallsexperimente
 gebiet: stochastik
-page_css: /assets/css/warmup.css?v=20270102-rueckmeldung
+page_css: /assets/css/warmup.css?v=20270102-punkte
 permalink: /lernbereiche/stochastik/mehrstufige-zufallsexperimente/warmup.html
 ---
 

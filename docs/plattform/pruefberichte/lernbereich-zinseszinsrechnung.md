@@ -11,8 +11,7 @@ Prüfung vom 2027-01-01, Arbeitsstand dieses Tages (`b20f3f3f`), ohne Anmeldung,
 | Nr. | Wo | Schwere | Befund | Vorschlag | Aufwand |
 |---|---|---|---|---|---|
 | 1 | Training am Handy, alle Lernbereiche | klein | Nach einem Fehler verdeckt das Auge das Ende langer Eingaben wie 19080,30. | Zurückgestellt, die Felder sollen nicht breiter werden | klein |
-| 2 | Warm-Up, Listen, alle Lernbereiche | mittel | Die leeren Kästchen sehen antippbar aus, füllen sich aber von selbst. | Systemweit anders darstellen: kleiner Punkt, der beim Abhaken zum Häkchen ohne Kästchen wird | klein |
-| 3 | Warm-Up Check 2, erste Karte | klein | „Celik“ steht in der Liste vor der eigenen Frage. | Zeile erst mit der Frage zeigen | klein |
+| 2 | Warm-Up Check 2, erste Karte | klein | „Celik“ steht in der Liste vor der eigenen Frage. | Zeile erst mit der Frage zeigen | klein |
 
 Aus den Prüferberichten, klein: In Check 4 (Aufgabe 4) wird ein Motorrad für 1 000 € erst nach sechs Jahren bezahlt. Der Abschluss des Trainings empfiehlt das Beispiel, hat aber keinen Knopf dafür (Abschlusskarten werden noch grundsätzlich geklärt).
 
