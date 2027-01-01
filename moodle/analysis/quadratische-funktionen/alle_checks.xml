@@ -964,13 +964,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=-(x-2)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die doppelte Nullstelle \(2\) statt der beiden gegebenen Nullstellen verwendet</p>]]></text>
+        <text><![CDATA[<p>Nur die Nullstelle \(2\) statt der beiden gegebenen Nullstellen verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=-(x+2)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die doppelte Nullstelle \(-2\) statt der beiden gegebenen Nullstellen verwendet</p>]]></text>
+        <text><![CDATA[<p>Nur die Nullstelle \(-2\) statt der beiden gegebenen Nullstellen verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2522,7 +2522,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>unendlich viele</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine doppelte Nullstelle fälschlich als unendlich viele Lösungen gedeutet</p>]]></text>
+        <text><![CDATA[<p>Eine einzige Nullstelle fälschlich als unendlich viele Lösungen gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2695,7 +2695,7 @@
       <text>analysis__quadratische-funktionen__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage ist der Satz vom Nullprodukt?</p>]]></text>
+      <text><![CDATA[<p>Was besagt der Satz vom Nullprodukt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2931,13 +2931,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=2\) ist eine doppelte Nullstelle.</p>]]></text>
+      <text><![CDATA[<p>\(x=2\) ist die einzige Nullstelle.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-2\) ist eine doppelte Nullstelle.</p>]]></text>
+      <text><![CDATA[<p>\(x=-2\) ist die einzige Nullstelle.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors nicht gewechselt</p>]]></text>
       </feedback>
@@ -3066,7 +3066,7 @@
       <text>analysis__quadratische-funktionen__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Besitzt \(f(x)=(x+1)^2+4\) reelle Nullstellen?</p>]]></text>
+      <text><![CDATA[<p>Hat \(f(x)=(x+1)^2+4\) Nullstellen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3090,7 +3090,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Nein, denn \((x+1)^2=-4\) ist reell nicht lösbar.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \((x+1)^2=-4\) ist nicht lösbar.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -4801,7 +4801,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wenn sie mindestens eine reelle Nullstelle hat.</p>]]></text>
+      <text><![CDATA[<p>Wenn sie mindestens eine Nullstelle hat.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>

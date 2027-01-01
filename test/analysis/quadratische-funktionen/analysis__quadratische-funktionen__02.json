@@ -81,7 +81,7 @@
         {
             "frage": "Eine Parabel ist nach unten geöffnet und hat die Nullstellen \\(-2\\) und \\(2\\). Welche Gleichung passt?",
             "antworten": ["\\(f(x)=-(x+2)(x-2)\\)", "\\(f(x)=(x+2)(x-2)\\)", "\\(f(x)=-(x-2)^2\\)", "\\(f(x)=-(x+2)^2\\)"],
-            "fehler": ["Positives \\(a\\) öffnet die Parabel nach oben", "Die doppelte Nullstelle \\(2\\) statt der beiden gegebenen Nullstellen verwendet", "Die doppelte Nullstelle \\(-2\\) statt der beiden gegebenen Nullstellen verwendet"]
+            "fehler": ["Positives \\(a\\) öffnet die Parabel nach oben", "Nur die Nullstelle \\(2\\) statt der beiden gegebenen Nullstellen verwendet", "Nur die Nullstelle \\(-2\\) statt der beiden gegebenen Nullstellen verwendet"]
         },
         {
             "frage": "Eine nach oben geöffnete Parabel berührt die \\(x\\)-Achse im Punkt \\((3\\mid 0)\\). Welche Gleichung passt?",

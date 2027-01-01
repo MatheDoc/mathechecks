@@ -51,9 +51,9 @@ Die Stellen sind $1$ und $9$. In 1,8 m Höhe ist das Tor $9-1=8$ m breit.
 
 Der Lkw reicht von $5-1{,}25=3{,}75$ bis $6{,}25$. Am Rand des Lkws ist das Tor
 
-$$f(3{,}75)=-0{,}2\cdot 14{,}0625+7{,}5=4{,}6875\approx 4{,}69$$
+$$f(3{,}75)=-0{,}2\cdot 14{,}0625+7{,}5=4{,}6875$$
 
-Meter hoch. Wegen $4{,}69>4{,}5$ passt der Lkw durch.
+Meter hoch. Wegen $4{,}6875>4{,}5$ passt der Lkw durch.
 
 {% include graph.html
    funktionen='[{"name":"f(x)", "term":"-0.2*x^2+2*x"}]'

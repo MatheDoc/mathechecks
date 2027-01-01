@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Welche Aussage ist der Satz vom Nullprodukt?",
+            "frage": "Was besagt der Satz vom Nullprodukt?",
             "antworten": ["Ein Produkt ist null, wenn mindestens ein Faktor null ist.", "Ein Produkt ist null, wenn alle Faktoren gleich sind.", "Ein Produkt ist null, wenn die Faktoren addiert null ergeben.", "Ein Produkt ist null, wenn kein Faktor null ist."],
             "fehler": ["Gleichheit der Faktoren fälschlich als Bedingung verwendet", "Summe statt Produkt betrachtet", "Bedingung des Satzes vom Nullprodukt ins Gegenteil verkehrt"]
         },
@@ -50,7 +50,7 @@
         },
         {
             "frage": "Welche Nullstellen hat \\(f(x)=(x-2)^2\\)?",
-            "antworten": ["\\(x=2\\) ist eine doppelte Nullstelle.", "\\(x=-2\\) ist eine doppelte Nullstelle.", "\\(x=2\\) und \\(x=-2\\) sind Nullstellen.", "\\(x=0\\) ist die einzige Nullstelle."],
+            "antworten": ["\\(x=2\\) ist die einzige Nullstelle.", "\\(x=-2\\) ist die einzige Nullstelle.", "\\(x=2\\) und \\(x=-2\\) sind Nullstellen.", "\\(x=0\\) ist die einzige Nullstelle."],
             "fehler": ["Vorzeichen beim Nullsetzen des Faktors nicht gewechselt", "Quadrat fälschlich als Plus-minus-Zeichen vor der Nullstelle gedeutet", "Variable statt Faktor \\(x-2\\) null gesetzt"]
         },
         {
@@ -79,8 +79,8 @@
             ]
         },
         {
-            "frage": "Besitzt \\(f(x)=(x+1)^2+4\\) reelle Nullstellen?",
-            "antworten": ["Nein, denn \\((x+1)^2=-4\\) ist reell nicht lösbar.", "Ja, bei \\(x=-3\\) und \\(x=1\\).", "Ja, bei \\(x=-5\\) und \\(x=3\\).", "Ja, bei \\(x=-1\\)."],
+            "frage": "Hat \\(f(x)=(x+1)^2+4\\) Nullstellen?",
+            "antworten": ["Nein, denn \\((x+1)^2=-4\\) ist nicht lösbar.", "Ja, bei \\(x=-3\\) und \\(x=1\\).", "Ja, bei \\(x=-5\\) und \\(x=3\\).", "Ja, bei \\(x=-1\\)."],
             "fehler": ["Trotz negativer rechter Seite die Wurzel aus \\(4\\) verwendet", "Konstanten Term \\(4\\) statt seiner Wurzel als Abstand verwendet", "Scheitelstelle trotz Funktionswert \\(4\\) als Nullstelle gedeutet"]
         },
         {

@@ -102,12 +102,12 @@
     "einleitung": "Die Anzahl der Gäste in einem Freibad an einem Sommertag wird näherungsweise beschrieben durch$$ G(t)=-20t^2+580t-3\\,305 $$mit der Uhrzeit $ t $ in Stunden ($ 8 \\le t \\le 20 $, z. B. $ t=9{,}5 $ für 9:30 Uhr) und der Anzahl der Gäste $ G(t) $.",
     "fragen": [
       "Gib an, ob $ G $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
-      "Bestimme die Uhrzeit, zu der die Anzahl der Gäste diesen Wert annimmt.",
+      "Bestimme den Wert von $ t $, für den die Anzahl der Gäste diesen Wert annimmt.",
       "Bestimme die Anzahl der Gäste zu dieser Uhrzeit."
     ],
     "antworten": [
       "{1:MC:~=größten Wert~kleinsten Wert}",
-      "{1:NUMERICAL:=14,50:0,01} Uhr",
+      "{1:NUMERICAL:=14,50:0,01}",
       "{1:NUMERICAL:=900,00:0,01}"
     ]
   },

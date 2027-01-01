@@ -138,7 +138,7 @@ class WertetabelleGleichungQuadGenerator(TaskGenerator):
             einleitung="Die Wertetabelle gehört zu einer quadratischen Funktion $ f $.",
             fragen=[
                 "Gib die Nullstellen von $ f $ in aufsteigender Reihenfolge an.",
-                "Bestimme die Gleichung von $ f $ in faktorisierter Form.",
+                "Bestimme die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $.",
             ],
             antworten=[
                 f"$ x_1 = ${numerical_analysis_calc(x1)}$ \\quad x_2 = ${numerical_analysis_calc(x2)}",

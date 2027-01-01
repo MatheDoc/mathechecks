@@ -61,9 +61,9 @@ _GEGEBEN = [
         "a": [-20, -25, -30, -40], "d": [14, 14.5], "e": [900, 1200, 1500, 1800], "c_min": None,
         # morgens und abends höchstens 40 % der größten Gästezahl
         "plausibel": lambda f, e: 50 <= f(8) <= 0.4 * e and 50 <= f(20) <= 0.4 * e,
-        "frage_stelle": "Bestimme die Uhrzeit, zu der die Anzahl der Gäste diesen Wert annimmt.",
+        "frage_stelle": "Bestimme den Wert von $ t $, für den die Anzahl der Gäste diesen Wert annimmt.",
         "frage_wert": "Bestimme die Anzahl der Gäste zu dieser Uhrzeit.",
-        "e_stelle": "Uhr", "e_wert": "",
+        "e_stelle": "", "e_wert": "",
     },
     {
         "max": True,
@@ -165,10 +165,7 @@ class OptimierungQuadGenerator(TaskGenerator):
             return None, None
         eq = nf_latex(a, b, c, name=g["fn"], var=g["var"])
         stelle = num(d)
-        if g["e_stelle"] == "Uhr":
-            stelle_ant = f"{stelle}\u00a0Uhr"
-        else:
-            stelle_ant = _einheit(stelle, g["e_stelle"])
+        stelle_ant = _einheit(stelle, g["e_stelle"])
         return Task(
             einleitung=f"{g['text']}{display_eq(eq)}{g['bed']}",
             fragen=[

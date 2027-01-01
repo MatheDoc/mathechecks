@@ -67,11 +67,11 @@ class GraphZuGleichungQuadGenerator(TaskGenerator):
             tasks.append(Task(
                 einleitung=(
                     "Bestimme die Gleichung der quadratischen Funktion "
-                    "$ f $ in der angegebenen Form."
+                    "$ f $ in den angegebenen Formen."
                 ),
                 fragen=[
                     "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
-                    "Gib die Gleichung von $ f $ in faktorisierter Form an.",
+                    "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an.",
                 ],
                 antworten=[
                     (

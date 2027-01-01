@@ -64,6 +64,8 @@ def ff_latex(a: float, x1: float, x2: float, name: str = "f") -> str:
             return f"(x-{fmt(xn)})"
         return f"(x+{fmt(abs(xn))})"
 
+    if x2 == 0:
+        x1, x2 = x2, x1  # x(x-1) statt (x-1)x
     return f"{name}(x)={a_str}{_factor(x1)}{_factor(x2)}"
 
 

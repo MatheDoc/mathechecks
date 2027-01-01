@@ -47,9 +47,11 @@ def _nf(a: float, b: float, c: float) -> str:
 # Kontexte
 # ---------------------------------------------------------------------------
 
+_TOR_BEISPIEL = "am Boden 10 m breit und in der Mitte 5 m hoch"
+
 _BOGEN = [
     {
-        "text": "Eine Brücke überspannt einen Fluss mit einem parabelförmigen Bogen. Die beiden Fußpunkte des Bogens liegen an den Ufern {B} m auseinander, der höchste Punkt liegt {H} m über dem Wasser.",
+        "text": "Eine Brücke überspannt einen Fluss mit einem parabelförmigen Bogen. Die beiden Fußpunkte des Bogens liegen auf Höhe des Wassers {B} m auseinander, der höchste Punkt liegt {H} m über dem Wasser.",
         "nom": "der Bogen", "akk": "den Bogen", "gen": "des Bogens",
         "auf": "auf Höhe der Wasseroberfläche", "ueber": "über dem Wasser",
         "links": "im linken Fußpunkt des Bogens", "vom_links": "vom linken Fußpunkt",
@@ -118,7 +120,7 @@ _FLUG = [
 
 _SEIL = [
     {
-        "text": "Eine Fußgänger-Hängebrücke hängt an zwei Tragseilen. Die Seile sind an zwei {P} m hohen Pfeilern befestigt, die {B} m voneinander entfernt stehen. In der Mitte hängt das Seil bis auf {t} m über dem Brückenweg durch.",
+        "text": "Eine Fußgänger-Hängebrücke hängt an zwei Tragseilen. Die Seile sind an zwei Pfeilern {P} m über dem Brückenweg befestigt. Die Pfeiler stehen {B} m voneinander entfernt. In der Mitte hängt das Seil bis auf {t} m über dem Brückenweg durch.",
         "mast": "Pfeiler", "boden": "Brückenweg", "objekt": "das Seil",
         "B": [40, 20], "P": [4, 5, 6, 10], "t": [1, 2],
     },
@@ -164,6 +166,7 @@ class BoegenFlugbahnenGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        ersatz_rng = random.Random(f"tor-{seed}")
         tasks: list[Task] = []
         kontexte = {
             "bogen": zyklus(rng, list(range(len(_BOGEN))), count),
@@ -182,6 +185,10 @@ class BoegenFlugbahnenGenerator(TaskGenerator):
                 task = getattr(self, "_" + typ)(rng, idx)
                 versuche += 1
             gleichungen.add(task.antworten[0])
+            # Das Tor mit 10 m und 5 m gehört dem Beispiel, dem Warm-Up und dem Video.
+            # Eigener Zufallsstrom, damit die übrigen Aufgaben gleich bleiben.
+            while task is None or _TOR_BEISPIEL in task.einleitung:
+                task = self._bogen(ersatz_rng, idx)
             tasks.append(task)
         return tasks
 
@@ -252,7 +259,7 @@ class BoegenFlugbahnenGenerator(TaskGenerator):
             return None
         lage = rng.choice(["start", "start", "scheitel"])
         if lage == "start":
-            ursprung = f"Der Ursprung liegt auf dem Boden senkrecht {k['unter']}"
+            ursprung = f"Der Ursprung liegt auf dem Boden senkrecht {k['unter']}, die Bahn verläuft in positive $ x $-Richtung"
             x0 = 0.0
             coef = (a, -2 * a * d, a * d * d + H)
         else:
@@ -370,7 +377,7 @@ class BoegenFlugbahnenGenerator(TaskGenerator):
             ursprung = "Der Ursprung liegt im tiefsten Punkt, die $ x $-Achse verläuft waagerecht"
             coef, y_tief = (a, 0.0, 0.0), 0.0
         else:
-            ursprung = "Der Ursprung liegt in der Mitte der Verbindungslinie der beiden oberen Kanten"
+            ursprung = "Der Ursprung liegt in der Mitte der Verbindungslinie der beiden oberen Kanten, die $ x $-Achse verläuft waagerecht"
             coef, y_tief = (a, 0.0, -float(T)), -float(T)
         if not all(ist_glatt(v) for v in coef):
             return None

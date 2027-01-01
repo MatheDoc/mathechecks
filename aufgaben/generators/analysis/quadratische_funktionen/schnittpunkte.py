@@ -53,11 +53,11 @@ def _differenz(rng: random.Random, fall: str) -> tuple[float, float] | None:
     return p, (p / 2) ** 2 + rng.choice([1, 2, 3])
 
 
-def _y_feld(g, a2: float, b2: float, x: float) -> str:
-    """y-Feld; ist x gerundet, darf y mit dem gerundeten x berechnet sein (Toleranz nach Steigung)."""
+def _y_feld(g, steigung: float, x: float) -> str:
+    """y-Feld; ist x gerundet, darf y mit dem gerundeten x berechnet sein (Toleranz nach ``steigung``, dem größeren Betrag beider Steigungen an der Stelle)."""
     if ist_glatt(x, 2):
         return numerical_opt_analysis(g(x))
-    tol = max(0.01, math.ceil(abs(2 * a2 * x + b2) * 0.005 * 100 + 1) / 100)
+    tol = max(0.01, math.ceil(steigung * 0.005 * 100 + 1) / 100)
     return numerical_opt(g(x), tolerance=tol)
 
 
@@ -114,15 +114,20 @@ class SchnittpunkteQuadGenerator(TaskGenerator):
             g = lambda x: a2 * x * x + b2 * x + c2  # noqa: E731
             if abs(g(lo)) > 60 or abs(g(hi)) > 60:
                 return None
+            steigung = lambda x: max(abs(2 * a1 * x + b1), abs(2 * a2 * x + b2))  # noqa: E731
             antworten = [
-                punkt_eingabe("S_1", numerical_opt_analysis(lo), _y_feld(g, a2, b2, lo)),
-                punkt_eingabe("S_2", numerical_opt_analysis(hi), _y_feld(g, a2, b2, hi)),
+                punkt_eingabe("S_1", numerical_opt_analysis(lo), _y_feld(g, steigung(lo), lo)),
+                punkt_eingabe("S_2", numerical_opt_analysis(hi), _y_feld(g, steigung(hi), hi)),
             ]
 
-        art = "die Gerade $ g $" if variante == "pg" else "die Parabel $ g $"
+        arten = (
+            "die quadratische Funktion $ f $ und die lineare Funktion $ g $"
+            if variante == "pg"
+            else "die quadratischen Funktionen $ f $ und $ g $"
+        )
         return Task(
             einleitung=(
-                f"Gegeben sind die Parabel $ f $ und {art} mit"
+                f"Gegeben sind {arten} mit"
                 f"{display_eq(eq_f)}{display_eq(eq_g)}"
                 + _FRAGE
             ),
