@@ -1,0 +1,45 @@
+id: waldkante-wa14-pilz-app
+kurz: Pilz-App
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Eine App soll auf Fotos giftige Pilze erkennen. In einem Wald sind 10 % der Pilze giftig ($G$). Ist ein Pilz giftig, warnt die App ($W$) in 90 % der Fälle. Ist er nicht giftig, warnt sie trotzdem in 20 % der Fälle.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
+      Betrachten Sie 1 000 Pilze aus diesem Wald. Geben Sie in einer Vier-Felder-Tafel an, welche Anzahlen im Mittel zu erwarten sind.
+    loesung: |
+      $100$ giftige und $900$ nicht giftige Pilze (1 P)
+
+      Giftige Pilze: bei $90$ warnt die App, bei $10$ nicht. (1 P)
+
+      Nicht giftige Pilze: bei $180$ warnt die App, bei $720$ nicht. (1 P)
+
+      $$
+      \begin{array}{c|cc|c}
+       & G & \overline{G} & \text{Summe}\\ \hline
+      W & 90 & 180 & 270\\
+      \overline{W} & 10 & 720 & 730\\ \hline
+      \text{Summe} & 100 & 900 & 1\,000
+      \end{array}
+      $$
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Die App warnt vor einem Pilz. Bestimmen Sie die Wahrscheinlichkeit, dass er tatsächlich giftig ist.
+    loesung: |
+      Die App warnt bei $90+180=270$ von 1 000 Pilzen. (1 P)
+
+      $P_W(G)=\frac{90}{270}=\frac{1}{3}$ (1 P)
+
+      Auch richtig: $\frac{0{,}1\cdot0{,}9}{0{,}1\cdot0{,}9+0{,}9\cdot0{,}2}=\frac{0{,}09}{0{,}27}=\frac{1}{3}$
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Eine Nutzerin meint: „Wenn die App nicht warnt, kann ich den Pilz bedenkenlos essen.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Von 1 000 Pilzen sind 10 giftig, obwohl die App nicht warnt. (1 P)
+
+      Das ist zwar ein kleiner Anteil, aber jeder dieser Pilze kann gefährlich sein. Die Aussage ist falsch. (1 P)

@@ -1,0 +1,63 @@
+id: waldkante-wb9-arzttermine
+kurz: Arzttermine
+teil: B
+anspruch: 3
+fest: true
+firma: false
+einleitung: |
+  In einer Arztpraxis werden Termine online oder am Telefon vereinbart. Manche Patientinnen und Patienten erscheinen nicht zu ihrem Termin. $O$ ist das Ereignis, dass ein zufällig ausgewählter Termin online vereinbart wurde, $N$ das Ereignis, dass zu diesem Termin niemand erscheint.
+
+  $$
+  \begin{array}{c|cc|c}
+   & O & \overline{O} & \text{Summe}\\ \hline
+  N & 0{,}0248 & \phantom{0{,}00000} & 0{,}055\\
+  \overline{N} & \phantom{0{,}00000} & \phantom{0{,}00000} & \phantom{0{,}00000}\\ \hline
+  \text{Summe} & 0{,}62 & \phantom{0{,}00000} & 1
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      Ergänzen Sie die fehlenden Werte in der Vier-Felder-Tafel.
+    loesung: |
+      Ränder: $P(\overline{O})=0{,}38$ und $P(\overline{N})=0{,}945$ (1 P)
+
+      $P(\overline{O}\cap N)=0{,}0302$ und $P(O\cap\overline{N})=0{,}5952$ (1 P)
+
+      $P(\overline{O}\cap\overline{N})=0{,}3498$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 4
+    text: |
+      Eine Arzthelferin sagt: „Am Telefon vereinbarte Termine werden mehr als doppelt so häufig versäumt wie online vereinbarte.“ Prüfen Sie diese Aussage, indem Sie die Anteile innerhalb der beiden Gruppen vergleichen.
+
+      [Zur Kontrolle: $P_O(N)=0{,}04$]
+    loesung: |
+      Zu vergleichen sind $P_{\overline{O}}(N)$ und $P_O(N)$. (1 P)
+
+      $P_O(N)=\frac{0{,}0248}{0{,}62}=0{,}04$ (1 P)
+
+      $P_{\overline{O}}(N)=\frac{0{,}0302}{0{,}38}\approx0{,}0795$ (1 P)
+
+      Das Doppelte von $0{,}04$ ist $0{,}08>0{,}0795$. Die Aussage stimmt knapp nicht, es ist nur fast das Doppelte. (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 2
+    optional: true
+    text: |
+      Ein Termin wurde versäumt. Berechnen Sie die Wahrscheinlichkeit, dass er online vereinbart war.
+    loesung: |
+      $P_N(O)=\frac{0{,}0248}{0{,}055}$ (1 P)
+
+      $\approx0{,}4509$, also etwa 45 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__04, stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 4
+    text: |
+      Die Praxis erinnert nun alle, die am Telefon einen Termin vereinbart haben, am Vortag mit einer Nachricht. Danach sind $O$ und $N$ stochastisch unabhängig. $P(O)$ und $P_O(N)$ haben sich nicht geändert. Bestimmen Sie, wie viele versäumte Termine die Praxis bei 2 000 Terminen im Mittel weniger hat als vorher.
+    loesung: |
+      Wegen der Unabhängigkeit ist nun $P(N)=P_O(N)=0{,}04$. (1 P)
+
+      Vorher: $2\,000\cdot0{,}055=110$ versäumte Termine (1 P)
+
+      Jetzt: $2\,000\cdot0{,}04=80$ versäumte Termine (1 P)
+
+      Im Mittel sind es 30 versäumte Termine weniger. (1 P)

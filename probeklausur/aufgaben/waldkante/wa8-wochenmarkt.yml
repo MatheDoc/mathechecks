@@ -1,0 +1,32 @@
+id: waldkante-wa8-wochenmarkt
+kurz: Wochenmarkt
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Auf einem Wochenmarkt wird eine Person zufällig ausgewählt, die dort einkauft. Betrachtet werden die Ereignisse
+
+  $T$: Die Person hat eine eigene Tasche dabei.
+
+  $K$: Die Person bezahlt mit Karte.
+
+  Beide Ereignisse haben eine positive Wahrscheinlichkeit.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
+    punkte: 3
+    text: |
+      Ordnen Sie $P(T)$, $P(T\cup K)$ und $P(T\cap K)$ der Größe nach. Beginnen Sie mit dem kleinsten Wert und begründen Sie Ihre Reihenfolge im Sachzusammenhang.
+    loesung: |
+      $P(T\cap K)\leq P(T)\leq P(T\cup K)$ (1 P)
+
+      Wer eine Tasche dabeihat und mit Karte bezahlt, gehört auch zu allen, die eine Tasche dabeihaben. (1 P)
+
+      Wer eine Tasche dabeihat, gehört auch zu allen, die eine Tasche dabeihaben oder mit Karte bezahlen. (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Untersuchen Sie, ob $P_T(K)$ kleiner als $P(T\cap K)$ sein kann.
+    loesung: |
+      $P_T(K)=\frac{P(T\cap K)}{P(T)}$ (1 P)
+
+      Weil $P(T)$ höchstens 1 ist, wird der Wert beim Teilen nicht kleiner. $P_T(K)$ kann also nicht kleiner als $P(T\cap K)$ sein. (1 P)

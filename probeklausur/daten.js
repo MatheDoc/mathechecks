@@ -3708,6 +3708,84 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wa10-fruehstueck",
+   "kurz": "Frühstück",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Jonas entscheidet jeden Morgen, ob er Tee trinkt (Ereignis $T$) und ob er Obst isst (Ereignis $O$). Die beiden Ereignisse sind stochastisch unabhängig. Es gilt $P(T\\cap O)=0{,}14$ und $P(T\\cap\\overline{O})=0{,}06$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem vollständigen Baumdiagramm dar. Beginnen Sie mit $T$.\n",
+     "loesung": "Erste Stufe: $P(T)=0{,}14+0{,}06=0{,}2$ und $P(\\overline{T})=0{,}8$ (1 P)\n\n$P_T(O)=\\frac{0{,}14}{0{,}2}=0{,}7$ und $P_T(\\overline{O})=0{,}3$ (1 P)\n\nWegen der Unabhängigkeit auch $P_{\\overline{T}}(O)=0{,}7$ und $P_{\\overline{T}}(\\overline{O})=0{,}3$ (1 P)\n\nPfadenden: $P(T\\cap O)=0{,}14$, $P(T\\cap\\overline{O})=0{,}06$, $P(\\overline{T}\\cap O)=0{,}56$ und $P(\\overline{T}\\cap\\overline{O})=0{,}24$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass Jonas entweder Tee trinkt oder Obst isst, aber nicht beides.\n",
+     "loesung": "Gesucht ist $P(T\\cap\\overline{O})+P(\\overline{T}\\cap O)$. (1 P)\n\n$P(T)=0{,}2$ und wegen der Unabhängigkeit $P(O)=\\frac{0{,}14}{0{,}2}=0{,}7$, also $P(\\overline{T}\\cap O)=0{,}8\\cdot0{,}7=0{,}56$ (1 P)\n\n$0{,}06+0{,}56=0{,}62$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa12-eislaufbahn",
+   "kurz": "Eislaufbahn",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Auf einer Eislaufbahn sind 200 Personen, darunter 80 Kinder ($K$). Insgesamt haben 50 Personen eigene Schlittschuhe ($E$), die übrigen leihen welche aus.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie, wie viele Kinder eigene Schlittschuhe haben müssten, damit $K$ und $E$ stochastisch unabhängig sind. Geben Sie für diesen Fall eine vollständige Vier-Felder-Tafel mit Anzahlen an.\n",
+     "loesung": "Unter den Kindern müsste der Anteil mit eigenen Schlittschuhen so groß sein wie insgesamt, also $\\frac{50}{200}=\\frac{1}{4}$. (1 P)\n\nEin Viertel von 80 sind 20 Kinder. (1 P)\n\nRänder $120$ und $150$ (1 P)\n\nInnere Felder $30$, $60$ und $90$ (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & K & \\overline{K} & \\text{Summe}\\\\ \\hline\nE & 20 & 30 & 50\\\\\n\\overline{E} & 60 & 90 & 150\\\\ \\hline\n\\text{Summe} & 80 & 120 & 200\n\\end{array}\n$$\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 3,
+     "text": "Tatsächlich haben 32 Kinder eigene Schlittschuhe. Untersuchen Sie, ob eigene Schlittschuhe unter den Kindern oder unter den Erwachsenen verbreiteter sind, und geben Sie an, was daraus für $K$ und $E$ folgt.\n",
+     "loesung": "Kinder: $\\frac{32}{80}=0{,}4$ (1 P)\n\nErwachsene: $\\frac{50-32}{200-80}=\\frac{18}{120}=0{,}15$ (1 P)\n\nEigene Schlittschuhe sind unter den Kindern verbreiteter. Die Anteile sind verschieden, also sind $K$ und $E$ stochastisch abhängig. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa13-spielenachmittag",
+   "kurz": "Spielenachmittag",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In einem Seniorenheim werden alle gefragt, womit sie sich gern beschäftigen. 70 % spielen gern Karten ($K$), 50 % lösen gern Kreuzworträtsel ($R$). 20 % mögen keines von beiden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einer vollständigen Vier-Felder-Tafel oder einem Baumdiagramm dar.\n",
+     "loesung": "Ränder: $P(\\overline{K})=0{,}3$ und $P(\\overline{R})=0{,}5$ (1 P)\n\n$P(\\overline{K}\\cap R)=0{,}3-0{,}2=0{,}1$ (1 P)\n\n$P(K\\cap R)=0{,}5-0{,}1=0{,}4$ (1 P)\n\n$P(K\\cap\\overline{R})=0{,}7-0{,}4=0{,}3$ (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & K & \\overline{K} & \\text{Summe}\\\\ \\hline\nR & 0{,}4 & 0{,}1 & 0{,}5\\\\\n\\overline{R} & 0{,}3 & 0{,}2 & 0{,}5\\\\ \\hline\n\\text{Summe} & 0{,}7 & 0{,}3 & 1\n\\end{array}\n$$\n\nAuch richtig: Baumdiagramm mit $P(R)=0{,}5$, $P_R(K)=0{,}8$ und $P_{\\overline{R}}(K)=0{,}6$ oder mit $P(K)=0{,}7$, $P_K(R)=\\frac{4}{7}$ und $P_{\\overline{K}}(R)=\\frac{1}{3}$, jeweils mit den vier Pfadenden (erste Stufe, beide Zweige der zweiten Stufe und Pfadenden je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie, wie viel Prozent derjenigen, die gern Kreuzworträtsel lösen, auch gern Karten spielen.\n",
+     "loesung": "$P_R(K)=\\frac{P(K\\cap R)}{P(R)}=\\frac{0{,}4}{0{,}5}$ (1 P)\n\n$=0{,}8$, also 80 % (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-wa2-theaterabend",
    "kurz": "Theaterabend",
    "teil": "A",
@@ -3806,6 +3884,32 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Später werden die Ampeln neu geschaltet. Nun gilt $P_A(B)=0{,}4$ und $P_{\\overline{A}}(B)=0{,}05$. Begründen Sie, dass $A$ und $B$ jetzt stochastisch abhängig sind, und deuten Sie die beiden Werte im Sachzusammenhang.\n",
      "loesung": "Bei Unabhängigkeit müssten $P_A(B)$ und $P_{\\overline{A}}(B)$ gleich sein. Wegen $0{,}4\\neq0{,}05$ sind $A$ und $B$ abhängig. (1 P)\n\nZeigt die erste Ampel rot, ist die zweite in 40 % der Fälle ebenfalls rot. Zeigt die erste nicht rot, ist es die zweite nur in 5 % der Fälle. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa9-mittagsschlaf",
+   "kurz": "Mittagsschlaf",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Bei einer Umfrage wurde nach Schlafgewohnheiten gefragt. Eine befragte Person wird zufällig ausgewählt. Betrachtet werden die Ereignisse\n\n$M$: Die Person macht regelmäßig einen Mittagsschlaf.\n\n$S$: Die Person schnarcht.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 3,
+     "text": "Die Auswertung ergibt $P_M(S)=0{,}6$. Geben Sie an, welche der drei Schlagzeilen dazu passt, und drücken Sie die beiden anderen in symbolischer Schreibweise aus.\n\n(1) „60 % der Befragten machen Mittagsschlaf und schnarchen.“\n\n(2) „60 % aller Schnarchenden machen Mittagsschlaf.“\n\n(3) „Wer Mittagsschlaf macht, schnarcht mit einer Wahrscheinlichkeit von 60 %.“\n",
+     "loesung": "Schlagzeile (3) passt. (1 P)\n\nSchlagzeile (1): $P(M\\cap S)=0{,}6$ (1 P)\n\nSchlagzeile (2): $P_S(M)=0{,}6$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 2,
+     "text": "Drücken Sie die Wahrscheinlichkeit, dass auf die Person genau eine der beiden Gewohnheiten zutrifft, in symbolischer Schreibweise aus.\n",
+     "loesung": "Die Person macht Mittagsschlaf und schnarcht nicht oder umgekehrt. (1 P)\n\n$P(M\\cap\\overline{S})+P(\\overline{M}\\cap S)$ (1 P)\n\nAuch richtig: $P(M\\cup S)-P(M\\cap S)$\n"
     }
    ]
   },
@@ -5880,6 +5984,66 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wa11-kaffee-und-schlaf",
+   "kurz": "Kaffee und Schlaf",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Greta schreibt auf, ob sie nachmittags Kaffee trinkt (Ereignis $K$) und ob sie in der folgenden Nacht schlecht schläft (Ereignis $S$). Das Baumdiagramm zeigt ihre Ergebnisse als Wahrscheinlichkeiten.\n\n![Baumdiagramm zu Kaffee und Schlaf](wa11-kaffee-und-schlaf.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "text": "Für Gretas Bruder gelten dieselben Werte für $P(K)$ und $P_K(S)$. Bei ihm sind $K$ und $S$ aber stochastisch unabhängig. Geben Sie alle Wahrscheinlichkeiten auf der zweiten Stufe und an den Pfadenden an, die sich dadurch von Gretas Werten unterscheiden.\n",
+     "loesung": "$P_{\\overline{K}}(S)=P_K(S)=0{,}5$ (1 P)\n\n$P_{\\overline{K}}(\\overline{S})=0{,}5$ (1 P)\n\nPfadenden: $P(\\overline{K}\\cap S)=P(\\overline{K}\\cap\\overline{S})=0{,}7\\cdot0{,}5=0{,}35$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "text": "Gretas Schwester trinkt genauso oft Kaffee wie Greta und schläft insgesamt genauso oft schlecht. Bei ihr sind $K$ und $S$ ebenfalls stochastisch unabhängig. Bestimmen Sie die vier Wahrscheinlichkeiten auf der zweiten Stufe ihres Baumdiagramms.\n",
+     "loesung": "Greta schläft insgesamt mit der Wahrscheinlichkeit $P(S)=0{,}3\\cdot0{,}5+0{,}7\\cdot0{,}2$ schlecht. (1 P)\n\n$P(S)=0{,}15+0{,}14=0{,}29$ (1 P)\n\nBei Unabhängigkeit ist $P_K(S)=P_{\\overline{K}}(S)=0{,}29$ und $P_K(\\overline{S})=P_{\\overline{K}}(\\overline{S})=0{,}71$. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa14-pilz-app",
+   "kurz": "Pilz-App",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Eine App soll auf Fotos giftige Pilze erkennen. In einem Wald sind 10 % der Pilze giftig ($G$). Ist ein Pilz giftig, warnt die App ($W$) in 90 % der Fälle. Ist er nicht giftig, warnt sie trotzdem in 20 % der Fälle.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "text": "Betrachten Sie 1 000 Pilze aus diesem Wald. Geben Sie in einer Vier-Felder-Tafel an, welche Anzahlen im Mittel zu erwarten sind.\n",
+     "loesung": "$100$ giftige und $900$ nicht giftige Pilze (1 P)\n\nGiftige Pilze: bei $90$ warnt die App, bei $10$ nicht. (1 P)\n\nNicht giftige Pilze: bei $180$ warnt die App, bei $720$ nicht. (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & G & \\overline{G} & \\text{Summe}\\\\ \\hline\nW & 90 & 180 & 270\\\\\n\\overline{W} & 10 & 720 & 730\\\\ \\hline\n\\text{Summe} & 100 & 900 & 1\\,000\n\\end{array}\n$$\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 2,
+     "text": "Die App warnt vor einem Pilz. Bestimmen Sie die Wahrscheinlichkeit, dass er tatsächlich giftig ist.\n",
+     "loesung": "Die App warnt bei $90+180=270$ von 1 000 Pilzen. (1 P)\n\n$P_W(G)=\\frac{90}{270}=\\frac{1}{3}$ (1 P)\n\nAuch richtig: $\\frac{0{,}1\\cdot0{,}9}{0{,}1\\cdot0{,}9+0{,}9\\cdot0{,}2}=\\frac{0{,}09}{0{,}27}=\\frac{1}{3}$\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 2,
+     "text": "Eine Nutzerin meint: „Wenn die App nicht warnt, kann ich den Pilz bedenkenlos essen.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Von 1 000 Pilzen sind 10 giftig, obwohl die App nicht warnt. (1 P)\n\nDas ist zwar ein kleiner Anteil, aber jeder dieser Pilze kann gefährlich sein. Die Aussage ist falsch. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-wa6-stehhoehe",
    "kurz": "Stehhöhe im Zelt",
    "teil": "A",
@@ -5902,6 +6066,32 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "In der Produktentwicklung heißt es: „70 % derjenigen, die aufrecht stehen möchten, zelten mit der Familie.“ Prüfen Sie diese Aussage und geben Sie an, was die 70 % tatsächlich beschreiben.\n",
      "loesung": "$P_S(F)=\\frac{0{,}42}{0{,}5}$ (1 P)\n\n$P_S(F)=0{,}84$: Es sind 84 %, die Aussage ist falsch. (1 P)\n\n$P_F(S)=\\frac{0{,}42}{0{,}6}=0{,}7$: 70 % derjenigen, die mit der Familie zelten, möchten aufrecht stehen können. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wa8-wochenmarkt",
+   "kurz": "Wochenmarkt",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Auf einem Wochenmarkt wird eine Person zufällig ausgewählt, die dort einkauft. Betrachtet werden die Ereignisse\n\n$T$: Die Person hat eine eigene Tasche dabei.\n\n$K$: Die Person bezahlt mit Karte.\n\nBeide Ereignisse haben eine positive Wahrscheinlichkeit.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 3,
+     "text": "Ordnen Sie $P(T)$, $P(T\\cup K)$ und $P(T\\cap K)$ der Größe nach. Beginnen Sie mit dem kleinsten Wert und begründen Sie Ihre Reihenfolge im Sachzusammenhang.\n",
+     "loesung": "$P(T\\cap K)\\leq P(T)\\leq P(T\\cup K)$ (1 P)\n\nWer eine Tasche dabeihat und mit Karte bezahlt, gehört auch zu allen, die eine Tasche dabeihaben. (1 P)\n\nWer eine Tasche dabeihat, gehört auch zu allen, die eine Tasche dabeihaben oder mit Karte bezahlen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 2,
+     "text": "Untersuchen Sie, ob $P_T(K)$ kleiner als $P(T\\cap K)$ sein kann.\n",
+     "loesung": "$P_T(K)=\\frac{P(T\\cap K)}{P(T)}$ (1 P)\n\nWeil $P(T)$ höchstens 1 ist, wird der Wert beim Teilen nicht kleiner. $P_T(K)$ kann also nicht kleiner als $P(T\\cap K)$ sein. (1 P)\n"
     }
    ]
   },
@@ -8866,6 +9056,41 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wb12-ferienwohnungen",
+   "kurz": "Ferienwohnungen",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "In einem Ferienort am Meer wird eine Ferienwohnung zufällig ausgewählt. Betrachtet werden die Ereignisse\n\n$M$: Die Wohnung hat Meerblick.\n\n$B$: Die Wohnung hat einen Balkon.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 3,
+     "text": "Drücken Sie die drei Angaben in symbolischer Schreibweise aus.\n\n(1) 37 % der Wohnungen haben Meerblick.\n\n(2) Von den Wohnungen mit Meerblick haben 80 % einen Balkon.\n\n(3) 29 % der Wohnungen haben weder Meerblick noch einen Balkon.\n",
+     "loesung": "(1) $P(M)=0{,}37$ (1 P)\n\n(2) $P_M(B)=0{,}8$ (1 P)\n\n(3) $P(\\overline{M}\\cap\\overline{B})=0{,}29$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01",
+      "stochastik__bedingte-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 3,
+     "text": "In diesem Ort gilt $P(M)=0{,}37$, $P_M(B)=0{,}8$ und $P(\\overline{M}\\cap\\overline{B})=0{,}29$. Stellen Sie dazu eine vollständige Vier-Felder-Tafel auf.\n",
+     "loesung": "$P(M\\cap B)=0{,}37\\cdot0{,}8=0{,}296$ (1 P)\n\n$P(\\overline{M})=0{,}63$ und $P(\\overline{M}\\cap B)=0{,}63-0{,}29=0{,}34$ (1 P)\n\n$P(M\\cap\\overline{B})=0{,}074$, $P(B)=0{,}636$ und $P(\\overline{B})=0{,}364$ (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & M & \\overline{M} & \\text{Summe}\\\\ \\hline\nB & 0{,}296 & 0{,}34 & 0{,}636\\\\\n\\overline{B} & 0{,}074 & 0{,}29 & 0{,}364\\\\ \\hline\n\\text{Summe} & 0{,}37 & 0{,}63 & 1\n\\end{array}\n$$\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 4,
+     "text": "Im Nachbarort sind $M$ und $B$ stochastisch unabhängig. Dort gilt $P(B)=0{,}6$ und $P(\\overline{M}\\cap B)=0{,}45$. Stellen Sie für diesen Ort eine vollständige Vier-Felder-Tafel auf.\n",
+     "loesung": "Wegen der Unabhängigkeit ist $P(\\overline{M})=\\frac{0{,}45}{0{,}6}=0{,}75$. (1 P)\n\nRänder: $P(M)=0{,}25$ und $P(\\overline{B})=0{,}4$ (1 P)\n\n$P(M\\cap B)=0{,}6-0{,}45=0{,}15$ (1 P)\n\n$P(M\\cap\\overline{B})=0{,}1$ und $P(\\overline{M}\\cap\\overline{B})=0{,}3$ (1 P)\n\n$$\n\\begin{array}{c|cc|c}\n & M & \\overline{M} & \\text{Summe}\\\\ \\hline\nB & 0{,}15 & 0{,}45 & 0{,}6\\\\\n\\overline{B} & 0{,}1 & 0{,}3 & 0{,}4\\\\ \\hline\n\\text{Summe} & 0{,}25 & 0{,}75 & 1\n\\end{array}\n$$\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-wb3-halbmarathon",
    "kurz": "Halbmarathon",
    "teil": "B",
@@ -10825,6 +11050,122 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-wb10-tag-der-offenen-tuer",
+   "kurz": "Tag der offenen Tür",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH lädt an mehreren Tagen zum Tag der offenen Tür ein. $K$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Publikum einen Katalog mitnimmt, $F$ das Ereignis, dass sie an einer Führung teilnimmt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 4,
+     "text": "Am ersten Tag sind $K$ und $F$ stochastisch unabhängig. 45 % der Personen nehmen einen Katalog mit. 17,6 % nehmen keinen Katalog mit, aber an einer Führung teil. Stellen Sie die Situation in einem vollständigen Baumdiagramm dar, das mit $K$ beginnt.\n\n[Zur Kontrolle: $P(F)=0{,}32$]\n",
+     "loesung": "Erste Stufe: $P(K)=0{,}45$ und $P(\\overline{K})=0{,}55$ (1 P)\n\n$P_{\\overline{K}}(F)=\\frac{0{,}176}{0{,}55}=0{,}32$ und $P_{\\overline{K}}(\\overline{F})=0{,}68$ (1 P)\n\nWegen der Unabhängigkeit auch $P_K(F)=0{,}32$ und $P_K(\\overline{F})=0{,}68$ (1 P)\n\nPfadenden: $P(K\\cap F)=0{,}144$, $P(K\\cap\\overline{F})=0{,}306$, $P(\\overline{K}\\cap F)=0{,}176$ und $P(\\overline{K}\\cap\\overline{F})=0{,}374$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Eine Person hat am ersten Tag mindestens eines der beiden Angebote genutzt, also einen Katalog mitgenommen oder an einer Führung teilgenommen. Berechnen Sie die Wahrscheinlichkeit, dass sie beide genutzt hat.\n",
+     "loesung": "Mindestens eines: $P(K\\cup F)=1-0{,}55\\cdot0{,}68=0{,}626$ (1 P)\n\nBeide: $P(K\\cap F)=0{,}45\\cdot0{,}32=0{,}144$ (1 P)\n\n$\\frac{0{,}144}{0{,}626}\\approx0{,}2300$, also etwa 23 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 4,
+     "text": "Am zweiten Tag werden Kataloge vor allem am Ende der Führung verteilt. 50 % der Personen nehmen an einer Führung teil. Von ihnen nehmen 60 % einen Katalog mit, von den übrigen nur 15 %.\n\nBerechnen Sie, welcher Anteil derjenigen mit Katalog an einer Führung teilgenommen hat. Untersuchen Sie außerdem, ob $K$ und $F$ auch am zweiten Tag stochastisch unabhängig sind.\n",
+     "loesung": "$P(K)=0{,}5\\cdot0{,}6+0{,}5\\cdot0{,}15=0{,}375$ (1 P)\n\n$P_K(F)=\\frac{0{,}5\\cdot0{,}6}{0{,}375}=0{,}8$, also 80 % (1 P)\n\n$P_F(K)=0{,}6$ und $P_{\\overline{F}}(K)=0{,}15$ sind verschieden. (1 P)\n\n$K$ und $F$ sind am zweiten Tag also stochastisch abhängig. (1 P)\n\nAuch richtig: Vergleich von $P_K(F)=0{,}8$ mit $P(F)=0{,}5$ oder von $P(K\\cap F)=0{,}3$ mit $P(K)\\cdot P(F)=0{,}1875$.\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "optional": true,
+     "text": "Am dritten Tag sind $K$ und $F$ wieder stochastisch unabhängig. 50 % der Personen nehmen einen Katalog mit, und 70 % nutzen mindestens eines der beiden Angebote. Bestimmen Sie $P(F)$ für diesen Tag.\n",
+     "loesung": "Keines der beiden Angebote nutzen $1-0{,}7=0{,}3$. (1 P)\n\nWegen der Unabhängigkeit ist $0{,}5\\cdot P(\\overline{F})=0{,}3$, also $P(\\overline{F})=0{,}6$. (1 P)\n\n$P(F)=0{,}4$ (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb11-online-kurs",
+   "kurz": "Online-Kurs",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Zu einem Online-Kurs gehören Videos und ein Abschlusstest. $V$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Kurs alle Videos angesehen hat, $B$ das Ereignis, dass sie den Test besteht. Das Baumdiagramm zeigt die Ergebnisse.\n\n![Baumdiagramm zu Videos und Test](wb11-online-kurs.png){width=68%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01",
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Gesucht ist die Wahrscheinlichkeit, dass eine Person, die den Test bestanden hat, nicht alle Videos angesehen hat. Drücken Sie diese Wahrscheinlichkeit in symbolischer Schreibweise aus und berechnen Sie sie.\n",
+     "loesung": "$P_B(\\overline{V})$ (1 P)\n\n$P(B)=0{,}35\\cdot0{,}88+0{,}65\\cdot0{,}56=0{,}308+0{,}364=0{,}672$ (1 P)\n\n$P_B(\\overline{V})=\\frac{0{,}364}{0{,}672}\\approx0{,}5417$, also etwa 54 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__01"
+     ],
+     "punkte": 2,
+     "text": "Beschreiben Sie im Sachzusammenhang, welche Wahrscheinlichkeiten mit $1-P(\\overline{V}\\cap\\overline{B})$ und mit $P_{\\overline{B}}(V)$ angegeben werden.\n",
+     "loesung": "$1-P(\\overline{V}\\cap\\overline{B})$: Wahrscheinlichkeit, dass eine Person alle Videos angesehen hat oder den Test besteht (oder beides). (1 P)\n\n$P_{\\overline{B}}(V)$: Wahrscheinlichkeit, dass eine Person, die den Test nicht besteht, alle Videos angesehen hat. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__03"
+     ],
+     "punkte": 3,
+     "text": "Ein Teilnehmer sagt: „Die meisten, die bestehen, haben gar nicht alle Videos angesehen. Die Videos bringen also nichts.“ Beurteilen Sie seine Schlussfolgerung.\n",
+     "loesung": "Aussagekräftig ist der Vergleich der beiden Gruppen: Mit allen Videos bestehen 88 %, sonst nur 56 %. (1 P)\n\nDie Mehrheit unter denen, die bestehen, entsteht nur, weil 65 % nicht alle Videos ansehen. Diese Gruppe ist viel größer. (1 P)\n\nDie Schlussfolgerung ist also falsch: Wer alle Videos ansieht, besteht deutlich häufiger. Ob die Videos die Ursache sind, lässt sich damit allerdings nicht beweisen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb13-bus-und-zug",
+   "kurz": "Bus und Zug",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-wa5-zwei-ampeln"
+   ],
+   "einleitung": "Yasmin fährt morgens mit dem Bus zum Bahnhof und von dort mit dem Zug zur Arbeit. $B$ ist das Ereignis, dass der Bus verspätet ist, $Z$ das Ereignis, dass der Zug verspätet ist.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "text": "Yasmin nimmt an, dass $B$ und $Z$ stochastisch unabhängig sind, und rechnet mit $P(B)=0{,}12$ und $P(Z)=0{,}25$. Stellen Sie die Situation unter dieser Annahme in einem vollständigen Baumdiagramm dar.\n",
+     "loesung": "Erste Stufe: $P(B)=0{,}12$ und $P(\\overline{B})=0{,}88$ (1 P)\n\nZweite Stufe an beiden Zweigen gleich: $0{,}25$ für $Z$ und $0{,}75$ für $\\overline{Z}$ (1 P)\n\nPfadenden: $P(B\\cap Z)=0{,}03$, $P(B\\cap\\overline{Z})=0{,}09$, $P(\\overline{B}\\cap Z)=0{,}22$ und $P(\\overline{B}\\cap\\overline{Z})=0{,}66$ (1 P)\n\nAuch richtig: Baumdiagramm, das mit $Z$ beginnt.\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 4,
+     "text": "Ein Jahr lang schreibt Yasmin mit: An 200 Arbeitstagen war der Bus 24-mal verspätet und der Zug 50-mal. An 15 Tagen waren beide verspätet. Untersuchen Sie, ob die Annahme der Unabhängigkeit zu diesen Daten passt, und nennen Sie einen möglichen Grund für das Ergebnis.\n",
+     "loesung": "Anteile: $\\frac{24}{200}=0{,}12$ und $\\frac{50}{200}=0{,}25$ (1 P)\n\nBei Unabhängigkeit wären beide an etwa $200\\cdot0{,}12\\cdot0{,}25=6$ Tagen verspätet. (1 P)\n\nTatsächlich waren es 15 Tage, also viel mehr. Die Annahme passt nicht zu den Daten. (1 P)\n\nMöglicher Grund: Schnee oder Sturm behindern Bus und Zug gleichzeitig. (1 P)\n\nAuch richtig: Vergleich von $\\frac{15}{24}=0{,}625$ mit $0{,}25$ (Anteile, Vergleich und Folgerung je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__02"
+     ],
+     "punkte": 3,
+     "text": "Auf einer anderen Strecke sind Verspätungen von Bus und Zug tatsächlich unabhängig voneinander. Der Bus ist dort mit einer Wahrscheinlichkeit von 20 % verspätet, und mit einer Wahrscheinlichkeit von 68 % sind beide pünktlich. Berechnen Sie die Wahrscheinlichkeit, dass auf dieser Strecke beide verspätet sind.\n",
+     "loesung": "Wegen der Unabhängigkeit ist $P(\\overline{B})\\cdot P(\\overline{Z})=0{,}8\\cdot P(\\overline{Z})=0{,}68$. (1 P)\n\n$P(\\overline{Z})=0{,}85$, also $P(Z)=0{,}15$ (1 P)\n\n$P(B\\cap Z)=0{,}2\\cdot0{,}15=0{,}03$, also 3 % (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-wb2-zeltunterlage",
    "kurz": "Zeltunterlage",
    "teil": "B",
@@ -10881,6 +11222,95 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Ein Jahr später werden 35 % der Zielgruppe durch die Zeitschrift, 30 % durch den Podcast und 54,5 % durch mindestens einen der beiden Werbewege erreicht. Untersuchen Sie, ob $Z$ und $C$ auch dann stochastisch unabhängig sind.\n",
      "loesung": "$P(Z\\cap C)=P(Z)+P(C)-P(Z\\cup C)$ (1 P)\n\n$=0{,}35+0{,}3-0{,}545=0{,}105$ (1 P)\n\n$P(Z)\\cdot P(C)=0{,}35\\cdot0{,}3=0{,}105$ (1 P)\n\nBeide Werte stimmen überein, $Z$ und $C$ sind weiterhin stochastisch unabhängig. (1 P)\n\nAuch richtig: Bei Unabhängigkeit wäre $P(Z\\cup C)=1-0{,}65\\cdot0{,}7=0{,}545$. Das stimmt mit der Angabe überein (Ansatz zwei Punkte, Wert und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb8-kindertragen",
+   "kurz": "Kindertragen",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": "kurz",
+   "einleitung": "Die Waldkante GmbH kauft gebrauchte Kindertragen zurück und verkauft sie weiter. 55 % der zurückgekauften Tragen stammen aus eigener Herstellung ($E$), die übrigen von anderen Marken. Von den eigenen Tragen lassen sich 72 % sofort weiterverkaufen ($S$), von den Tragen anderer Marken 40 %.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.\n",
+     "loesung": "Baumdiagramm, erste Stufe: $P(E)=0{,}55$ und $P(\\overline{E})=0{,}45$ (1 P)\n\nZweite Stufe bei $E$: $P_E(S)=0{,}72$ und $P_E(\\overline{S})=0{,}28$ (1 P)\n\nZweite Stufe bei $\\overline{E}$: $P_{\\overline{E}}(S)=0{,}4$ und $P_{\\overline{E}}(\\overline{S})=0{,}6$ (1 P)\n\nPfadenden: $P(E\\cap S)=0{,}396$, $P(E\\cap\\overline{S})=0{,}154$, $P(\\overline{E}\\cap S)=0{,}18$ und $P(\\overline{E}\\cap\\overline{S})=0{,}27$ (1 P)\n\nAuch richtig: Vier-Felder-Tafel mit diesen vier inneren Werten und den Rändern $0{,}55$, $0{,}45$, $P(S)=0{,}576$ und $P(\\overline{S})=0{,}424$ (Ränder zu $E$, innere Felder zu $E$, innere Felder zu $\\overline{E}$ und Ränder zu $S$ je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__06"
+     ],
+     "punkte": 3,
+     "optional": true,
+     "text": "Eine zurückgekaufte Trage lässt sich sofort weiterverkaufen. Berechnen Sie die Wahrscheinlichkeit, dass sie aus eigener Herstellung stammt.\n",
+     "loesung": "$P(S)=0{,}396+0{,}18=0{,}576$ (1 P)\n\n$P_S(E)=\\frac{0{,}396}{0{,}576}$ (1 P)\n\n$=0{,}6875$, also etwa 69 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__07"
+     ],
+     "punkte": 3,
+     "text": "Jede Trage, die sich nicht sofort weiterverkaufen lässt, kommt in die Werkstatt. Dort gelingt die Reparatur unabhängig von der Marke in 60 % der Fälle, danach wird auch diese Trage verkauft. Berechnen Sie, welcher Anteil aller zurückgekauften Tragen insgesamt verkauft wird.\n\n[Zur Kontrolle: 83,04 %]\n",
+     "loesung": "In die Werkstatt kommen $0{,}154+0{,}27=0{,}424$ aller Tragen. (1 P)\n\nErfolgreich repariert werden $0{,}424\\cdot0{,}6=0{,}2544$. (1 P)\n\nInsgesamt verkauft: $0{,}576+0{,}2544=0{,}8304$, also 83,04 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__07"
+     ],
+     "punkte": 3,
+     "text": "Im Onlineshop soll stehen: „Mehr als 30 % unserer gebrauchten Tragen haben wir vor dem Verkauf repariert.“ Prüfen Sie, ob das für die verkauften Tragen stimmt.\n",
+     "loesung": "Gesucht ist der Anteil der reparierten Tragen unter den verkauften. (1 P)\n\n$\\frac{0{,}424\\cdot0{,}6}{0{,}8304}=\\frac{0{,}2544}{0{,}8304}\\approx0{,}3064$ (1 P)\n\nDas sind etwa 30,6 %, die Aussage stimmt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-wb9-arzttermine",
+   "kurz": "Arzttermine",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": false,
+   "einleitung": "In einer Arztpraxis werden Termine online oder am Telefon vereinbart. Manche Patientinnen und Patienten erscheinen nicht zu ihrem Termin. $O$ ist das Ereignis, dass ein zufällig ausgewählter Termin online vereinbart wurde, $N$ das Ereignis, dass zu diesem Termin niemand erscheint.\n\n$$\n\\begin{array}{c|cc|c}\n & O & \\overline{O} & \\text{Summe}\\\\ \\hline\nN & 0{,}0248 & \\phantom{0{,}00000} & 0{,}055\\\\\n\\overline{N} & \\phantom{0{,}00000} & \\phantom{0{,}00000} & \\phantom{0{,}00000}\\\\ \\hline\n\\text{Summe} & 0{,}62 & \\phantom{0{,}00000} & 1\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__04"
+     ],
+     "punkte": 3,
+     "text": "Ergänzen Sie die fehlenden Werte in der Vier-Felder-Tafel.\n",
+     "loesung": "Ränder: $P(\\overline{O})=0{,}38$ und $P(\\overline{N})=0{,}945$ (1 P)\n\n$P(\\overline{O}\\cap N)=0{,}0302$ und $P(O\\cap\\overline{N})=0{,}5952$ (1 P)\n\n$P(\\overline{O}\\cap\\overline{N})=0{,}3498$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 4,
+     "text": "Eine Arzthelferin sagt: „Am Telefon vereinbarte Termine werden mehr als doppelt so häufig versäumt wie online vereinbarte.“ Prüfen Sie diese Aussage, indem Sie die Anteile innerhalb der beiden Gruppen vergleichen.\n\n[Zur Kontrolle: $P_O(N)=0{,}04$]\n",
+     "loesung": "Zu vergleichen sind $P_{\\overline{O}}(N)$ und $P_O(N)$. (1 P)\n\n$P_O(N)=\\frac{0{,}0248}{0{,}62}=0{,}04$ (1 P)\n\n$P_{\\overline{O}}(N)=\\frac{0{,}0302}{0{,}38}\\approx0{,}0795$ (1 P)\n\nDas Doppelte von $0{,}04$ ist $0{,}08>0{,}0795$. Die Aussage stimmt knapp nicht, es ist nur fast das Doppelte. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 2,
+     "optional": true,
+     "text": "Ein Termin wurde versäumt. Berechnen Sie die Wahrscheinlichkeit, dass er online vereinbart war.\n",
+     "loesung": "$P_N(O)=\\frac{0{,}0248}{0{,}055}$ (1 P)\n\n$\\approx0{,}4509$, also etwa 45 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__bedingte-wahrscheinlichkeiten__04",
+      "stochastik__bedingte-wahrscheinlichkeiten__05"
+     ],
+     "punkte": 4,
+     "text": "Die Praxis erinnert nun alle, die am Telefon einen Termin vereinbart haben, am Vortag mit einer Nachricht. Danach sind $O$ und $N$ stochastisch unabhängig. $P(O)$ und $P_O(N)$ haben sich nicht geändert. Bestimmen Sie, wie viele versäumte Termine die Praxis bei 2 000 Terminen im Mittel weniger hat als vorher.\n",
+     "loesung": "Wegen der Unabhängigkeit ist nun $P(N)=P_O(N)=0{,}04$. (1 P)\n\nVorher: $2\\,000\\cdot0{,}055=110$ versäumte Termine (1 P)\n\nJetzt: $2\\,000\\cdot0{,}04=80$ versäumte Termine (1 P)\n\nIm Mittel sind es 30 versäumte Termine weniger. (1 P)\n"
     }
    ]
   },

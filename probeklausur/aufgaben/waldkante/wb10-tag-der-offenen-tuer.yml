@@ -1,0 +1,60 @@
+id: waldkante-wb10-tag-der-offenen-tuer
+kurz: Tag der offenen Tür
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH lädt an mehreren Tagen zum Tag der offenen Tür ein. $K$ ist das Ereignis, dass eine zufällig ausgewählte Person aus dem Publikum einen Katalog mitnimmt, $F$ das Ereignis, dass sie an einer Führung teilnimmt.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
+    punkte: 4
+    text: |
+      Am ersten Tag sind $K$ und $F$ stochastisch unabhängig. 45 % der Personen nehmen einen Katalog mit. 17,6 % nehmen keinen Katalog mit, aber an einer Führung teil. Stellen Sie die Situation in einem vollständigen Baumdiagramm dar, das mit $K$ beginnt.
+
+      [Zur Kontrolle: $P(F)=0{,}32$]
+    loesung: |
+      Erste Stufe: $P(K)=0{,}45$ und $P(\overline{K})=0{,}55$ (1 P)
+
+      $P_{\overline{K}}(F)=\frac{0{,}176}{0{,}55}=0{,}32$ und $P_{\overline{K}}(\overline{F})=0{,}68$ (1 P)
+
+      Wegen der Unabhängigkeit auch $P_K(F)=0{,}32$ und $P_K(\overline{F})=0{,}68$ (1 P)
+
+      Pfadenden: $P(K\cap F)=0{,}144$, $P(K\cap\overline{F})=0{,}306$, $P(\overline{K}\cap F)=0{,}176$ und $P(\overline{K}\cap\overline{F})=0{,}374$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 3
+    text: |
+      Eine Person hat am ersten Tag mindestens eines der beiden Angebote genutzt, also einen Katalog mitgenommen oder an einer Führung teilgenommen. Berechnen Sie die Wahrscheinlichkeit, dass sie beide genutzt hat.
+    loesung: |
+      Mindestens eines: $P(K\cup F)=1-0{,}55\cdot0{,}68=0{,}626$ (1 P)
+
+      Beide: $P(K\cap F)=0{,}45\cdot0{,}32=0{,}144$ (1 P)
+
+      $\frac{0{,}144}{0{,}626}\approx0{,}2300$, also etwa 23 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__03]
+    punkte: 4
+    text: |
+      Am zweiten Tag werden Kataloge vor allem am Ende der Führung verteilt. 50 % der Personen nehmen an einer Führung teil. Von ihnen nehmen 60 % einen Katalog mit, von den übrigen nur 15 %.
+
+      Berechnen Sie, welcher Anteil derjenigen mit Katalog an einer Führung teilgenommen hat. Untersuchen Sie außerdem, ob $K$ und $F$ auch am zweiten Tag stochastisch unabhängig sind.
+    loesung: |
+      $P(K)=0{,}5\cdot0{,}6+0{,}5\cdot0{,}15=0{,}375$ (1 P)
+
+      $P_K(F)=\frac{0{,}5\cdot0{,}6}{0{,}375}=0{,}8$, also 80 % (1 P)
+
+      $P_F(K)=0{,}6$ und $P_{\overline{F}}(K)=0{,}15$ sind verschieden. (1 P)
+
+      $K$ und $F$ sind am zweiten Tag also stochastisch abhängig. (1 P)
+
+      Auch richtig: Vergleich von $P_K(F)=0{,}8$ mit $P(F)=0{,}5$ oder von $P(K\cap F)=0{,}3$ mit $P(K)\cdot P(F)=0{,}1875$.
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__02]
+    punkte: 3
+    optional: true
+    text: |
+      Am dritten Tag sind $K$ und $F$ wieder stochastisch unabhängig. 50 % der Personen nehmen einen Katalog mit, und 70 % nutzen mindestens eines der beiden Angebote. Bestimmen Sie $P(F)$ für diesen Tag.
+    loesung: |
+      Keines der beiden Angebote nutzen $1-0{,}7=0{,}3$. (1 P)
+
+      Wegen der Unabhängigkeit ist $0{,}5\cdot P(\overline{F})=0{,}3$, also $P(\overline{F})=0{,}6$. (1 P)
+
+      $P(F)=0{,}4$ (1 P)

@@ -1,0 +1,39 @@
+id: waldkante-wa12-eislaufbahn
+kurz: Eislaufbahn
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Auf einer Eislaufbahn sind 200 Personen, darunter 80 Kinder ($K$). Insgesamt haben 50 Personen eigene Schlittschuhe ($E$), die übrigen leihen welche aus.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
+    punkte: 4
+    text: |
+      Bestimmen Sie, wie viele Kinder eigene Schlittschuhe haben müssten, damit $K$ und $E$ stochastisch unabhängig sind. Geben Sie für diesen Fall eine vollständige Vier-Felder-Tafel mit Anzahlen an.
+    loesung: |
+      Unter den Kindern müsste der Anteil mit eigenen Schlittschuhen so groß sein wie insgesamt, also $\frac{50}{200}=\frac{1}{4}$. (1 P)
+
+      Ein Viertel von 80 sind 20 Kinder. (1 P)
+
+      Ränder $120$ und $150$ (1 P)
+
+      Innere Felder $30$, $60$ und $90$ (1 P)
+
+      $$
+      \begin{array}{c|cc|c}
+       & K & \overline{K} & \text{Summe}\\ \hline
+      E & 20 & 30 & 50\\
+      \overline{E} & 60 & 90 & 150\\ \hline
+      \text{Summe} & 80 & 120 & 200
+      \end{array}
+      $$
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__05]
+    punkte: 3
+    text: |
+      Tatsächlich haben 32 Kinder eigene Schlittschuhe. Untersuchen Sie, ob eigene Schlittschuhe unter den Kindern oder unter den Erwachsenen verbreiteter sind, und geben Sie an, was daraus für $K$ und $E$ folgt.
+    loesung: |
+      Kinder: $\frac{32}{80}=0{,}4$ (1 P)
+
+      Erwachsene: $\frac{50-32}{200-80}=\frac{18}{120}=0{,}15$ (1 P)
+
+      Eigene Schlittschuhe sind unter den Kindern verbreiteter. Die Anteile sind verschieden, also sind $K$ und $E$ stochastisch abhängig. (1 P)

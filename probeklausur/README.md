@@ -52,6 +52,7 @@ Ablauf:
 | Differentialrechnung ganzrationaler Funktionen | geschrieben 2027-01-01 (`da14` bis `da31`, `db7` bis `db13`), Anwendungen in Teil B vom Fachautor gewünscht, obwohl das Lernmaterial innermathematisch ist (ein eigener Check zum Anwenden ist denkbar, aber nicht geplant); Abnahme offen |
 | Quadratische Funktionen | geschrieben 2027-01-01 (`qa11` bis `qa30`, `qb9` bis `qb14`), Anwendungen in Teil B vom Fachautor gewünscht; Abnahme offen |
 | Binomialverteilung | geschrieben 2027-01-01 (`va8` bis `va19`, `vb7` bis `vb12`); unabhängige Prüfung und Abnahme offen |
+| Bedingte Wahrscheinlichkeiten | geschrieben 2027-01-01 (`wa8` bis `wa14`, `wb8` bis `wb13`); unabhängige Prüfung und Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -68,6 +69,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Differentialrechnung: vor allem Gegenbeispiele (`da24`), die Aussagen zur Funktion, Töpfermarkt und Strom im Rathaus
 - Quadratische Funktionen: neue Zahlen in `qa1`, `qa6`, `qa9`, `qa15`
 - Binomialverteilung: alle neuen Aufgaben (`va8` bis `va19`, `vb7` bis `vb12`), noch gar nicht unabhängig geprüft
+- Bedingte Wahrscheinlichkeiten: alle neuen Aufgaben (`wa8` bis `wa14`, `wb8` bis `wb13`), noch gar nicht unabhängig geprüft
 
 ## Dateien
 

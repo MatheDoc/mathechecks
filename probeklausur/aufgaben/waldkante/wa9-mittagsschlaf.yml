@@ -1,0 +1,38 @@
+id: waldkante-wa9-mittagsschlaf
+kurz: Mittagsschlaf
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Bei einer Umfrage wurde nach Schlafgewohnheiten gefragt. Eine befragte Person wird zufällig ausgewählt. Betrachtet werden die Ereignisse
+
+  $M$: Die Person macht regelmäßig einen Mittagsschlaf.
+
+  $S$: Die Person schnarcht.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
+    punkte: 3
+    text: |
+      Die Auswertung ergibt $P_M(S)=0{,}6$. Geben Sie an, welche der drei Schlagzeilen dazu passt, und drücken Sie die beiden anderen in symbolischer Schreibweise aus.
+
+      (1) „60 % der Befragten machen Mittagsschlaf und schnarchen.“
+
+      (2) „60 % aller Schnarchenden machen Mittagsschlaf.“
+
+      (3) „Wer Mittagsschlaf macht, schnarcht mit einer Wahrscheinlichkeit von 60 %.“
+    loesung: |
+      Schlagzeile (3) passt. (1 P)
+
+      Schlagzeile (1): $P(M\cap S)=0{,}6$ (1 P)
+
+      Schlagzeile (2): $P_S(M)=0{,}6$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
+    punkte: 2
+    text: |
+      Drücken Sie die Wahrscheinlichkeit, dass auf die Person genau eine der beiden Gewohnheiten zutrifft, in symbolischer Schreibweise aus.
+    loesung: |
+      Die Person macht Mittagsschlaf und schnarcht nicht oder umgekehrt. (1 P)
+
+      $P(M\cap\overline{S})+P(\overline{M}\cap S)$ (1 P)
+
+      Auch richtig: $P(M\cup S)-P(M\cap S)$

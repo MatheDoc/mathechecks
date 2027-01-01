@@ -1,0 +1,39 @@
+id: waldkante-wa13-spielenachmittag
+kurz: Spielenachmittag
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  In einem Seniorenheim werden alle gefragt, womit sie sich gern beschäftigen. 70 % spielen gern Karten ($K$), 50 % lösen gern Kreuzworträtsel ($R$). 20 % mögen keines von beiden.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einer vollständigen Vier-Felder-Tafel oder einem Baumdiagramm dar.
+    loesung: |
+      Ränder: $P(\overline{K})=0{,}3$ und $P(\overline{R})=0{,}5$ (1 P)
+
+      $P(\overline{K}\cap R)=0{,}3-0{,}2=0{,}1$ (1 P)
+
+      $P(K\cap R)=0{,}5-0{,}1=0{,}4$ (1 P)
+
+      $P(K\cap\overline{R})=0{,}7-0{,}4=0{,}3$ (1 P)
+
+      $$
+      \begin{array}{c|cc|c}
+       & K & \overline{K} & \text{Summe}\\ \hline
+      R & 0{,}4 & 0{,}1 & 0{,}5\\
+      \overline{R} & 0{,}3 & 0{,}2 & 0{,}5\\ \hline
+      \text{Summe} & 0{,}7 & 0{,}3 & 1
+      \end{array}
+      $$
+
+      Auch richtig: Baumdiagramm mit $P(R)=0{,}5$, $P_R(K)=0{,}8$ und $P_{\overline{R}}(K)=0{,}6$ oder mit $P(K)=0{,}7$, $P_K(R)=\frac{4}{7}$ und $P_{\overline{K}}(R)=\frac{1}{3}$, jeweils mit den vier Pfadenden (erste Stufe, beide Zweige der zweiten Stufe und Pfadenden je ein Punkt).
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 2
+    text: |
+      Bestimmen Sie, wie viel Prozent derjenigen, die gern Kreuzworträtsel lösen, auch gern Karten spielen.
+    loesung: |
+      $P_R(K)=\frac{P(K\cap R)}{P(R)}=\frac{0{,}4}{0{,}5}$ (1 P)
+
+      $=0{,}8$, also 80 % (1 P)

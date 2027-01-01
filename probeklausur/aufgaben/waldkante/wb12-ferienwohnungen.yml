@@ -1,0 +1,68 @@
+id: waldkante-wb12-ferienwohnungen
+kurz: Ferienwohnungen
+teil: B
+anspruch: 2
+firma: false
+einleitung: |
+  In einem Ferienort am Meer wird eine Ferienwohnung zufällig ausgewählt. Betrachtet werden die Ereignisse
+
+  $M$: Die Wohnung hat Meerblick.
+
+  $B$: Die Wohnung hat einen Balkon.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01]
+    punkte: 3
+    text: |
+      Drücken Sie die drei Angaben in symbolischer Schreibweise aus.
+
+      (1) 37 % der Wohnungen haben Meerblick.
+
+      (2) Von den Wohnungen mit Meerblick haben 80 % einen Balkon.
+
+      (3) 29 % der Wohnungen haben weder Meerblick noch einen Balkon.
+    loesung: |
+      (1) $P(M)=0{,}37$ (1 P)
+
+      (2) $P_M(B)=0{,}8$ (1 P)
+
+      (3) $P(\overline{M}\cap\overline{B})=0{,}29$ (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__01, stochastik__bedingte-wahrscheinlichkeiten__04]
+    punkte: 3
+    text: |
+      In diesem Ort gilt $P(M)=0{,}37$, $P_M(B)=0{,}8$ und $P(\overline{M}\cap\overline{B})=0{,}29$. Stellen Sie dazu eine vollständige Vier-Felder-Tafel auf.
+    loesung: |
+      $P(M\cap B)=0{,}37\cdot0{,}8=0{,}296$ (1 P)
+
+      $P(\overline{M})=0{,}63$ und $P(\overline{M}\cap B)=0{,}63-0{,}29=0{,}34$ (1 P)
+
+      $P(M\cap\overline{B})=0{,}074$, $P(B)=0{,}636$ und $P(\overline{B})=0{,}364$ (1 P)
+
+      $$
+      \begin{array}{c|cc|c}
+       & M & \overline{M} & \text{Summe}\\ \hline
+      B & 0{,}296 & 0{,}34 & 0{,}636\\
+      \overline{B} & 0{,}074 & 0{,}29 & 0{,}364\\ \hline
+      \text{Summe} & 0{,}37 & 0{,}63 & 1
+      \end{array}
+      $$
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__04]
+    punkte: 4
+    text: |
+      Im Nachbarort sind $M$ und $B$ stochastisch unabhängig. Dort gilt $P(B)=0{,}6$ und $P(\overline{M}\cap B)=0{,}45$. Stellen Sie für diesen Ort eine vollständige Vier-Felder-Tafel auf.
+    loesung: |
+      Wegen der Unabhängigkeit ist $P(\overline{M})=\frac{0{,}45}{0{,}6}=0{,}75$. (1 P)
+
+      Ränder: $P(M)=0{,}25$ und $P(\overline{B})=0{,}4$ (1 P)
+
+      $P(M\cap B)=0{,}6-0{,}45=0{,}15$ (1 P)
+
+      $P(M\cap\overline{B})=0{,}1$ und $P(\overline{M}\cap\overline{B})=0{,}3$ (1 P)
+
+      $$
+      \begin{array}{c|cc|c}
+       & M & \overline{M} & \text{Summe}\\ \hline
+      B & 0{,}15 & 0{,}45 & 0{,}6\\
+      \overline{B} & 0{,}1 & 0{,}3 & 0{,}4\\ \hline
+      \text{Summe} & 0{,}25 & 0{,}75 & 1
+      \end{array}
+      $$

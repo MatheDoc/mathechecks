@@ -1,0 +1,56 @@
+id: waldkante-wb8-kindertragen
+kurz: Kindertragen
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH kauft gebrauchte Kindertragen zurück und verkauft sie weiter. 55 % der zurückgekauften Tragen stammen aus eigener Herstellung ($E$), die übrigen von anderen Marken. Von den eigenen Tragen lassen sich 72 % sofort weiterverkaufen ($S$), von den Tragen anderer Marken 40 %.
+teilaufgaben:
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.
+    loesung: |
+      Baumdiagramm, erste Stufe: $P(E)=0{,}55$ und $P(\overline{E})=0{,}45$ (1 P)
+
+      Zweite Stufe bei $E$: $P_E(S)=0{,}72$ und $P_E(\overline{S})=0{,}28$ (1 P)
+
+      Zweite Stufe bei $\overline{E}$: $P_{\overline{E}}(S)=0{,}4$ und $P_{\overline{E}}(\overline{S})=0{,}6$ (1 P)
+
+      Pfadenden: $P(E\cap S)=0{,}396$, $P(E\cap\overline{S})=0{,}154$, $P(\overline{E}\cap S)=0{,}18$ und $P(\overline{E}\cap\overline{S})=0{,}27$ (1 P)
+
+      Auch richtig: Vier-Felder-Tafel mit diesen vier inneren Werten und den Rändern $0{,}55$, $0{,}45$, $P(S)=0{,}576$ und $P(\overline{S})=0{,}424$ (Ränder zu $E$, innere Felder zu $E$, innere Felder zu $\overline{E}$ und Ränder zu $S$ je ein Punkt).
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    optional: true
+    text: |
+      Eine zurückgekaufte Trage lässt sich sofort weiterverkaufen. Berechnen Sie die Wahrscheinlichkeit, dass sie aus eigener Herstellung stammt.
+    loesung: |
+      $P(S)=0{,}396+0{,}18=0{,}576$ (1 P)
+
+      $P_S(E)=\frac{0{,}396}{0{,}576}$ (1 P)
+
+      $=0{,}6875$, also etwa 69 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
+    punkte: 3
+    text: |
+      Jede Trage, die sich nicht sofort weiterverkaufen lässt, kommt in die Werkstatt. Dort gelingt die Reparatur unabhängig von der Marke in 60 % der Fälle, danach wird auch diese Trage verkauft. Berechnen Sie, welcher Anteil aller zurückgekauften Tragen insgesamt verkauft wird.
+
+      [Zur Kontrolle: 83,04 %]
+    loesung: |
+      In die Werkstatt kommen $0{,}154+0{,}27=0{,}424$ aller Tragen. (1 P)
+
+      Erfolgreich repariert werden $0{,}424\cdot0{,}6=0{,}2544$. (1 P)
+
+      Insgesamt verkauft: $0{,}576+0{,}2544=0{,}8304$, also 83,04 % (1 P)
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
+    punkte: 3
+    text: |
+      Im Onlineshop soll stehen: „Mehr als 30 % unserer gebrauchten Tragen haben wir vor dem Verkauf repariert.“ Prüfen Sie, ob das für die verkauften Tragen stimmt.
+    loesung: |
+      Gesucht ist der Anteil der reparierten Tragen unter den verkauften. (1 P)
+
+      $\frac{0{,}424\cdot0{,}6}{0{,}8304}=\frac{0{,}2544}{0{,}8304}\approx0{,}3064$ (1 P)
+
+      Das sind etwa 30,6 %, die Aussage stimmt. (1 P)

@@ -8,7 +8,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 |---|---|---|---|
 | Binomialverteilung | 9 | 0 | 0 |
 | Mehrstufige Zufallsexperimente | 5 | 4 | 7 |
-| Bedingte Wahrscheinlichkeiten | 7 | 9 | 10 |
+| Bedingte Wahrscheinlichkeiten | 7 | 0 | 0 |
 | Zufallsexperimente und Wahrscheinlichkeiten | 6 | 7 | 2 |
 | Zufallsgrößen | 5 | 4 | 2 |
 | Hypothesentests | 3 | 0 | 1 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 80 | 58 |
+| **gesamt** | 136 | 71 | 48 |
 
 ## Binomialverteilung
 
@@ -57,13 +57,13 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Bedingte Wahrscheinlichkeiten symbolisch | A und B | 1 | 1 | 2 | 2 |
-| 2 | Baumdiagramm vervollständigen bei Unabhängigkeit | A und B | 1 | 1 | 2 | 2 |
-| 3 | Baumdiagramm interpretieren (mit bedingten Wahrscheinlichkeiten) | A und B | 2 | 1 | 1 | 2 |
-| 4 | Vier-Felder-Tafel vervollständigen | A und B | 2 | 1 | 1 | 2 |
-| 5 | Vier-Felder-Tafel interpretieren | A und B | 2 | 2 | 1 | 1 |
-| 6 | Bedingte Wahrscheinlichkeiten aus Sachtext | A und B | 1 | 3 | 2 | – |
-| 7 | Komplexe Sachverhalte | B | 1 | 2 |  | 1 |
+| 1 | Bedingte Wahrscheinlichkeiten symbolisch | A und B | 3 | 3 | – | – |
+| 2 | Baumdiagramm vervollständigen bei Unabhängigkeit | A und B | 3 | 3 | – | – |
+| 3 | Baumdiagramm interpretieren (mit bedingten Wahrscheinlichkeiten) | A und B | 3 | 3 | – | – |
+| 4 | Vier-Felder-Tafel vervollständigen | A und B | 3 | 3 | – | – |
+| 5 | Vier-Felder-Tafel interpretieren | A und B | 3 | 3 | – | – |
+| 6 | Bedingte Wahrscheinlichkeiten aus Sachtext | A und B | 3 | 4 | – | – |
+| 7 | Komplexe Sachverhalte | B | 1 | 3 |  | – |
 
 ## Zufallsexperimente und Wahrscheinlichkeiten
 
