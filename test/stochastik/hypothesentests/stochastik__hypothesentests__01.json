@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Bei einem linksseitigen Test gilt \\(A=\\{21,\\ldots,50\\}\\). Beobachtet wird \\(X=18\\). Wie wird entschieden?",
+            "frage": "Ein linksseitiger Hypothesentest hat den Annahmebereich \\(A=\\{21,\\ldots,50\\}\\). Beobachtet werden \\(18\\) Treffer. Wie wird über die Nullhypothese \\(H_0\\) entschieden?",
             "antworten": ["\\(H_0\\) wird verworfen", "\\(H_0\\) wird beibehalten", "Der Test ist nicht auswertbar", "\\(H_1\\) wird verworfen, weil \\(18<21\\) gilt"],
             "fehler": ["Zugehörigkeit zum Ablehnungsbereich übersehen", "Vorliegendes Ergebnis fälschlich als unzureichend angesehen", "Richtung der Entscheidungsregel vertauscht"],
             "vorlage": {
-                "frage": "Bei einem linksseitigen Test gilt \\(A=\\{[[g]],\\ldots,[[n]]\\}\\). Beobachtet wird \\(X=[[x]]\\). Wie wird entschieden?",
+                "frage": "Ein linksseitiger Hypothesentest hat den Annahmebereich \\(A=\\{[[g]],\\ldots,[[n]]\\}\\). Beobachtet werden \\([[x]]\\) Treffer. Wie wird über die Nullhypothese \\(H_0\\) entschieden?",
                 "antworten": ["\\(H_0\\) wird verworfen","\\(H_0\\) wird beibehalten","Der Test ist nicht auswertbar","\\(H_1\\) wird verworfen, weil \\([[x]]<[[g]]\\) gilt"]
             },
             "varianten": [
@@ -18,11 +18,11 @@
             ]
         },
         {
-            "frage": "Bei einem rechtsseitigen Test gilt \\(\\overline{A}=\\{13,\\ldots,50\\}\\). Beobachtet wird \\(X=13\\). Wie wird entschieden?",
+            "frage": "Ein rechtsseitiger Hypothesentest hat den Ablehnungsbereich \\(\\overline{A}=\\{13,\\ldots,50\\}\\). Beobachtet werden \\(13\\) Treffer. Wie wird über die Nullhypothese \\(H_0\\) entschieden?",
             "antworten": ["\\(H_0\\) wird verworfen", "\\(H_0\\) wird beibehalten", "Nur bei \\(X>13\\) wird \\(H_0\\) verworfen", "Ohne \\(p_1\\) ist keine Entscheidung möglich"],
             "fehler": ["Randwert 13 fälschlich dem Annahmebereich zugeordnet", "Inklusive Grenze als strenge Grenze gelesen", "Entscheidungsregel unnötig von einem konkreten Wert unter \\(H_1\\) abhängig gemacht"],
             "vorlage": {
-                "frage": "Bei einem rechtsseitigen Test gilt \\(\\overline{A}=\\{[[k]],\\ldots,[[n]]\\}\\). Beobachtet wird \\(X=[[k]]\\). Wie wird entschieden?",
+                "frage": "Ein rechtsseitiger Hypothesentest hat den Ablehnungsbereich \\(\\overline{A}=\\{[[k]],\\ldots,[[n]]\\}\\). Beobachtet werden \\([[k]]\\) Treffer. Wie wird über die Nullhypothese \\(H_0\\) entschieden?",
                 "antworten": ["\\(H_0\\) wird verworfen","\\(H_0\\) wird beibehalten","Nur bei \\(X>[[k]]\\) wird \\(H_0\\) verworfen","Ohne \\(p_1\\) ist keine Entscheidung möglich"],
                 "fehler": ["Randwert [[k]] fälschlich dem Annahmebereich zugeordnet","Inklusive Grenze als strenge Grenze gelesen","Entscheidungsregel unnötig von einem konkreten Wert unter \\(H_1\\) abhängig gemacht"]
             },
@@ -36,11 +36,11 @@
             ]
         },
         {
-            "frage": "Eine Entscheidungsregel lautet: Treten mindestens 30 Treffer auf, wird \\(H_0\\) verworfen. Um welchen Test handelt es sich?",
+            "frage": "Die Entscheidungsregel eines Hypothesentests lautet: Treten mindestens 30 Treffer auf, wird die Nullhypothese \\(H_0\\) verworfen. Um welchen Test handelt es sich?",
             "antworten": ["Rechtsseitiger Test mit \\(\\overline{A}=\\{30,\\ldots,n\\}\\)", "Linksseitiger Test mit \\(\\overline{A}=\\{0,\\ldots,30\\}\\)", "Rechtsseitiger Test mit \\(\\overline{A}=\\{31,\\ldots,n\\}\\)", "Linksseitiger Test mit \\(\\overline{A}=\\{30,\\ldots,n\\}\\)"],
             "fehler": ["Testrichtung vertauscht", "Grenzwert 30 fälschlich ausgeschlossen", "Lage des Ablehnungsbereichs nicht mit der Testrichtung verknüpft"],
             "vorlage": {
-                "frage": "Eine Entscheidungsregel lautet: Treten mindestens [[k]] Treffer auf, wird \\(H_0\\) verworfen. Um welchen Test handelt es sich?",
+                "frage": "Die Entscheidungsregel eines Hypothesentests lautet: Treten mindestens [[k]] Treffer auf, wird die Nullhypothese \\(H_0\\) verworfen. Um welchen Test handelt es sich?",
                 "antworten": ["Rechtsseitiger Test mit \\(\\overline{A}=\\{[[k]],\\ldots,n\\}\\)","Linksseitiger Test mit \\(\\overline{A}=\\{0,\\ldots,[[k]]\\}\\)","Rechtsseitiger Test mit \\(\\overline{A}=\\{[[k1]],\\ldots,n\\}\\)","Linksseitiger Test mit \\(\\overline{A}=\\{[[k]],\\ldots,n\\}\\)"],
                 "fehler": ["Testrichtung vertauscht","Grenzwert [[k]] fälschlich ausgeschlossen","Lage des Ablehnungsbereichs nicht mit der Testrichtung verknüpft"]
             },
@@ -55,31 +55,31 @@
             ]
         },
         {
-            "frage": "Welches Ereignis beschreibt beim linksseitigen Test mit \\(\\overline{A}=\\{0,\\ldots,k\\}\\) den Fehler 1. Art?",
+            "frage": "Welches Ereignis beschreibt beim linksseitigen Hypothesentest mit dem Ablehnungsbereich \\(\\overline{A}=\\{0,\\ldots,k\\}\\) den Fehler 1. Art?",
             "antworten": ["\\(X\\leq k\\) unter \\(H_0\\)", "\\(X\\geq k+1\\) unter \\(H_0\\)", "\\(X\\leq k\\) unter \\(H_1\\)", "\\(X\\geq k+1\\) unter \\(H_1\\)"],
             "fehler": ["Annahme- statt Ablehnungsbereich gewählt", "Fehlerereignis unter der Gegenhypothese berechnet", "Fehler 1. und 2. Art vertauscht"]
         },
         {
-            "frage": "Welches Ereignis beschreibt beim rechtsseitigen Test mit \\(A=\\{0,\\ldots,k-1\\}\\) den Fehler 2. Art?",
+            "frage": "Welches Ereignis beschreibt beim rechtsseitigen Hypothesentest mit dem Annahmebereich \\(A=\\{0,\\ldots,k-1\\}\\) den Fehler 2. Art?",
             "antworten": ["\\(X\\leq k-1\\) unter \\(H_1\\)", "\\(X\\geq k\\) unter \\(H_1\\)", "\\(X\\leq k-1\\) unter \\(H_0\\)", "\\(X\\geq k\\) unter \\(H_0\\)"],
             "fehler": ["Ablehnungs- statt Annahmebereich gewählt", "Fehlerwahrscheinlichkeit unter der Nullhypothese berechnet", "Fehler 2. und 1. Art vertauscht"]
         },
         {
-            "frage": "Was ist ein Fehler 1. Art?",
+            "frage": "Was ist bei einem Hypothesentest ein Fehler 1. Art?",
             "antworten": ["\\(H_0\\) ist wahr und wird verworfen", "\\(H_1\\) ist wahr und \\(H_0\\) wird beibehalten", "\\(H_0\\) ist wahr und wird beibehalten", "\\(H_1\\) ist wahr und \\(H_0\\) wird verworfen"],
             "fehler": ["Fehler 1. und 2. Art vertauscht", "Eine richtige Entscheidung als Fehler bezeichnet", "Eine richtige Entscheidung als Fehler bezeichnet"]
         },
         {
-            "frage": "Was ist ein Fehler 2. Art?",
+            "frage": "Was ist bei einem Hypothesentest ein Fehler 2. Art?",
             "antworten": ["\\(H_1\\) ist wahr und \\(H_0\\) wird beibehalten", "\\(H_0\\) ist wahr und wird verworfen", "\\(H_0\\) ist wahr und wird beibehalten", "\\(H_1\\) ist wahr und \\(H_0\\) wird verworfen"],
             "fehler": ["Fehler 2. und 1. Art vertauscht", "Eine richtige Entscheidung als Fehler bezeichnet", "Eine richtige Entscheidung als Fehler bezeichnet"]
         },
         {
-            "frage": "Es gilt \\(H_0:p\\leq 0{,}4\\) und \\(H_1:p>0{,}4\\). Welcher Wert für \\(p\\) wird verwendet, um \\(P(\\text{Fehler 1. Art})\\) zu berechnen?",
+            "frage": "Ein Hypothesentest hat die Hypothesen \\(H_0:p\\leq 0{,}4\\) und \\(H_1:p>0{,}4\\). Welcher Wert für \\(p\\) wird verwendet, um \\(P(\\text{Fehler 1. Art})\\) zu berechnen?",
             "antworten": ["\\(p=0{,}4\\)", "Ein beliebiger Wert \\(p>0{,}4\\)", "\\(p=0{,}6\\)", "Der beobachtete Anteil"],
             "fehler": ["Fehler 1. Art unter der Gegenhypothese berechnet", "Gegenwahrscheinlichkeit verwendet", "Stichprobenergebnis als Populationsparameter eingesetzt"],
             "vorlage": {
-                "frage": "Es gilt \\(H_0:p\\leq [[p]]\\) und \\(H_1:p>[[p]]\\). Welcher Wert für \\(p\\) wird verwendet, um \\(P(\\text{Fehler 1. Art})\\) zu berechnen?",
+                "frage": "Ein Hypothesentest hat die Hypothesen \\(H_0:p\\leq [[p]]\\) und \\(H_1:p>[[p]]\\). Welcher Wert für \\(p\\) wird verwendet, um \\(P(\\text{Fehler 1. Art})\\) zu berechnen?",
                 "antworten": ["\\(p=[[p]]\\)","Ein beliebiger Wert \\(p>[[p]]\\)","\\(p=[[q]]\\)","Der beobachtete Anteil"]
             },
             "rechnung": {"q": "1-p"},
@@ -93,11 +93,11 @@
             ]
         },
         {
-            "frage": "Es gilt \\(H_0:p\\geq 0{,}25\\) und tatsächlich \\(p_1=0{,}15\\). Welcher Wert für \\(p\\) wird verwendet, um \\(P(\\text{Fehler 2. Art})\\) zu berechnen?",
+            "frage": "Die Nullhypothese ist \\(H_0:p\\geq 0{,}25\\), tatsächlich gilt \\(p=0{,}15\\). Welcher Wert für \\(p\\) wird verwendet, um \\(P(\\text{Fehler 2. Art})\\) zu berechnen?",
             "antworten": ["\\(p=0{,}15\\)", "\\(p=0{,}25\\)", "\\(p=0{,}85\\)", "\\(p=0{,}1\\)"],
             "fehler": ["Fehler 2. Art unter der Nullhypothese berechnet", "Gegenwahrscheinlichkeit verwendet", "Differenz der beiden Parameterwerte verwendet"],
             "vorlage": {
-                "frage": "Es gilt \\(H_0:p\\geq [[p0]]\\) und tatsächlich \\(p_1=[[p1]]\\). Welcher Wert für \\(p\\) wird verwendet, um \\(P(\\text{Fehler 2. Art})\\) zu berechnen?",
+                "frage": "Die Nullhypothese ist \\(H_0:p\\geq [[p0]]\\), tatsächlich gilt \\(p=[[p1]]\\). Welcher Wert für \\(p\\) wird verwendet, um \\(P(\\text{Fehler 2. Art})\\) zu berechnen?",
                 "antworten": ["\\(p=[[p1]]\\)","\\(p=[[p0]]\\)","\\(p=[[q]]\\)","\\(p=[[d]]\\)"]
             },
             "rechnung": {"q": "1-p1", "d": "p0-p1"},
@@ -111,7 +111,7 @@
             ]
         },
         {
-            "frage": "Warum ist die Wahrscheinlichkeit für den Fehler 2. Art oft nicht eindeutig bestimmbar?",
+            "frage": "Warum ist bei Hypothesentests die Wahrscheinlichkeit für den Fehler 2. Art oft nicht eindeutig bestimmbar?",
             "antworten": ["Unter \\(H_1\\) ist häufig kein konkreter Wert von \\(p\\) angegeben", "Der Stichprobenumfang ist grundsätzlich unbekannt", "Der Annahmebereich darf nicht verwendet werden", "Fehler 2. Art tritt nur bei zweiseitigen Tests auf"],
             "fehler": ["Fehlenden Parameter fälschlich beim Stichprobenumfang vermutet", "Fehlerereignis fälschlich vom Annahmebereich getrennt", "Fehler 2. Art fälschlich auf zweiseitige Tests beschränkt"]
         }

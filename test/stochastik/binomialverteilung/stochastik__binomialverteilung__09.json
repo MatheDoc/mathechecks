@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Es ist \\(\\mu=10{,}5\\). Welche noch ungerundeten Grenzen gehören zu „Abweichung höchstens 4“?",
+            "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=10{,}5\\). \\(X\\) soll höchstens \\(4\\) davon abweichen. Welche ungerundeten Grenzen ergeben sich?",
             "antworten": ["\\(6{,}5\\leq X\\leq14{,}5\\)","\\(6\\leq X\\leq15\\)","\\(4\\leq X\\leq10{,}5\\)","\\(10{,}5\\leq X\\leq14{,}5\\)"],
             "fehler": ["Grenzen bereits nach außen gerundet","Abweichung 4 als untere Grenze verwendet","Nur die obere Hälfte der Umgebung betrachtet"],
             "vorlage": {
-                "frage": "Es ist \\(\\mu=[[mu]]\\). Welche noch ungerundeten Grenzen gehören zu „Abweichung höchstens [[d]]“?",
+                "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=[[mu]]\\). \\(X\\) soll höchstens \\([[d]]\\) davon abweichen. Welche ungerundeten Grenzen ergeben sich?",
                 "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[fa]]\\leq X\\leq[[fb]]\\)","\\([[d]]\\leq X\\leq[[mu]]\\)","\\([[mu]]\\leq X\\leq[[b]]\\)"],
                 "fehler": ["Grenzen bereits nach außen gerundet","Abweichung [[d]] als untere Grenze verwendet","Nur die obere Hälfte der Umgebung betrachtet"]
             },
@@ -20,11 +20,11 @@
             ]
         },
         {
-            "frage": "Es ist \\(\\mu=8{,}2\\). Welche ganzzahlige Umgebung gehört zur absoluten Abweichung höchstens \\(1{,}5\\)?",
+            "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=8{,}2\\). Welche ganzzahligen Werte weichen höchstens \\(1{,}5\\) davon ab?",
             "antworten": ["\\(7\\leq X\\leq9\\)","\\(6\\leq X\\leq10\\)","\\(7\\leq X\\leq10\\)","\\(6\\leq X\\leq9\\)"],
             "fehler": ["Beide reellen Grenzen nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"],
             "vorlage": {
-                "frage": "Es ist \\(\\mu=[[mu]]\\). Welche ganzzahlige Umgebung gehört zur absoluten Abweichung höchstens \\([[d]]\\)?",
+                "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=[[mu]]\\). Welche ganzzahligen Werte weichen höchstens \\([[d]]\\) davon ab?",
                 "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[am]]\\leq X\\leq[[bp]]\\)","\\([[a]]\\leq X\\leq[[bp]]\\)","\\([[am]]\\leq X\\leq[[b]]\\)"]
             },
             "rechnung": {"a": "ceil(mu-d)", "b": "floor(mu+d)", "am": "ceil(mu-d)-1", "bp": "floor(mu+d)+1"},
@@ -38,11 +38,11 @@
             ]
         },
         {
-            "frage": "Es ist \\(\\mu=12\\). Wie weit sind die Grenzen einer relativen \\(20\\,\\%\\)-Umgebung von \\(\\mu\\) entfernt?",
+            "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=12\\). Wie weit sind die Grenzen einer relativen \\(20\\,\\%\\)-Umgebung von \\(\\mu\\) entfernt?",
             "antworten": ["\\(2{,}4\\)","\\(0{,}20\\)","\\(12\\)","\\(240\\)"],
             "fehler": ["Prozentsatz ohne Multiplikation mit \\(\\mu\\) übernommen","Erwartungswert statt Anteil gewählt","Prozentangabe ohne Division durch 100 multipliziert"],
             "vorlage": {
-                "frage": "Es ist \\(\\mu=[[mu]]\\). Wie weit sind die Grenzen einer relativen \\([[pr]]\\,\\%\\)-Umgebung von \\(\\mu\\) entfernt?",
+                "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=[[mu]]\\). Wie weit sind die Grenzen einer relativen \\([[pr]]\\,\\%\\)-Umgebung von \\(\\mu\\) entfernt?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[mu]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "mu*pr/100", "f1": "pr/100", "f3": "mu*pr"},
@@ -56,11 +56,11 @@
             ]
         },
         {
-            "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen bei \\(\\mu=15\\) und höchstens \\(10\\,\\%\\) Abweichung?",
+            "frage": "Eine ganzzahlige Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=15\\) und soll höchstens \\(10\\,\\%\\) davon abweichen. Welche Grenzen ergeben sich?",
             "antworten": ["\\(14\\leq X\\leq16\\)","\\(13\\leq X\\leq17\\)","\\(14\\leq X\\leq17\\)","\\(13\\leq X\\leq16\\)"],
             "fehler": ["Reelle Grenzen 13,5 und 16,5 nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"],
             "vorlage": {
-                "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen bei \\(\\mu=[[mu]]\\) und höchstens \\([[pr]]\\,\\%\\) Abweichung?",
+                "frage": "Eine ganzzahlige Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=[[mu]]\\) und soll höchstens \\([[pr]]\\,\\%\\) davon abweichen. Welche Grenzen ergeben sich?",
                 "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[am]]\\leq X\\leq[[bp]]\\)","\\([[a]]\\leq X\\leq[[bp]]\\)","\\([[am]]\\leq X\\leq[[b]]\\)"],
                 "fehler": ["Reelle Grenzen [[ra]] und [[rb]] nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
             },
@@ -75,16 +75,16 @@
             ]
         },
         {
-            "frage": "Welche Grenzen hat eine relative \\(r\\)-Umgebung von \\(\\mu\\)?",
+            "frage": "Welche Grenzen hat eine relative \\(r\\)-Umgebung des Erwartungswerts \\(\\mu\\)?",
             "antworten": ["\\((1-r)\\mu\\) und \\((1+r)\\mu\\)","\\(\\mu-r\\) und \\(\\mu+r\\)","\\(\\mu-r\\sigma\\) und \\(\\mu+r\\sigma\\)","\\(r\\mu\\) und \\(\\mu\\)"],
             "fehler": ["Absolute statt relative Umgebung gebildet","Sigma- statt relative Umgebung gebildet","Nur Abweichung und Erwartungswert statt beider Grenzen angegeben"]
         },
         {
-            "frage": "Es ist \\(\\mu=10\\) und \\(\\sigma=2\\). Welche Grenzen hat die \\(2\\sigma\\)-Umgebung?",
+            "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=10\\) und die Standardabweichung \\(\\sigma=2\\). Welche Grenzen hat die \\(2\\sigma\\)-Umgebung?",
             "antworten": ["\\(6\\leq X\\leq14\\)","\\(8\\leq X\\leq12\\)","\\(4\\leq X\\leq16\\)","\\(2\\leq X\\leq20\\)"],
             "fehler": ["Nur eine Standardabweichung verwendet","Drei statt zwei Standardabweichungen verwendet","Faktoren und Kennzahlen als Grenzen verwendet"],
             "vorlage": {
-                "frage": "Es ist \\(\\mu=[[mu]]\\) und \\(\\sigma=[[sigma]]\\). Welche Grenzen hat die \\(2\\sigma\\)-Umgebung?",
+                "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=[[mu]]\\) und die Standardabweichung \\(\\sigma=[[sigma]]\\). Welche Grenzen hat die \\(2\\sigma\\)-Umgebung?",
                 "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[a1]]\\leq X\\leq[[b1]]\\)","\\([[a3]]\\leq X\\leq[[b3]]\\)","\\(2\\leq X\\leq[[m2]]\\)"]
             },
             "rechnung": {"a": "mu-2*sigma", "b": "mu+2*sigma", "a1": "mu-sigma", "b1": "mu+sigma", "a3": "mu-3*sigma", "b3": "mu+3*sigma", "m2": "2*mu"},
@@ -98,11 +98,11 @@
             ]
         },
         {
-            "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen aus \\(4{,}37\\leq X\\leq15{,}63\\)?",
+            "frage": "Eine Zufallsgröße \\(X\\) nimmt nur ganze Zahlen an, und es gilt \\(4{,}37\\leq X\\leq15{,}63\\). Welche ganzzahligen Grenzen ergeben sich?",
             "antworten": ["\\(5\\leq X\\leq15\\)","\\(4\\leq X\\leq16\\)","\\(5\\leq X\\leq16\\)","\\(4\\leq X\\leq15\\)"],
             "fehler": ["Beide Grenzen nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"],
             "vorlage": {
-                "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen aus \\([[x]]\\leq X\\leq[[y]]\\)?",
+                "frage": "Eine Zufallsgröße \\(X\\) nimmt nur ganze Zahlen an, und es gilt \\([[x]]\\leq X\\leq[[y]]\\). Welche ganzzahligen Grenzen ergeben sich?",
                 "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[am]]\\leq X\\leq[[bp]]\\)","\\([[a]]\\leq X\\leq[[bp]]\\)","\\([[am]]\\leq X\\leq[[b]]\\)"]
             },
             "rechnung": {"a": "ceil(x)", "b": "floor(y)", "am": "floor(x)", "bp": "ceil(y)"},
@@ -116,11 +116,11 @@
             ]
         },
         {
-            "frage": "Es ist \\(\\mu=12{,}5\\) und \\(\\sigma=1{,}5\\). Welche ganzzahligen Grenzen hat die \\(2\\sigma\\)-Umgebung?",
+            "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=12{,}5\\) und die Standardabweichung \\(\\sigma=1{,}5\\). Welche ganzzahligen Grenzen hat die \\(2\\sigma\\)-Umgebung?",
             "antworten": ["\\(10\\leq X\\leq15\\)","\\(9\\leq X\\leq16\\)","\\(10\\leq X\\leq16\\)","\\(9\\leq X\\leq15\\)"],
             "fehler": ["Reelle Grenzen 9,5 und 15,5 nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"],
             "vorlage": {
-                "frage": "Es ist \\(\\mu=[[mu]]\\) und \\(\\sigma=[[sigma]]\\). Welche ganzzahligen Grenzen hat die \\(2\\sigma\\)-Umgebung?",
+                "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=[[mu]]\\) und die Standardabweichung \\(\\sigma=[[sigma]]\\). Welche ganzzahligen Grenzen hat die \\(2\\sigma\\)-Umgebung?",
                 "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[am]]\\leq X\\leq[[bp]]\\)","\\([[a]]\\leq X\\leq[[bp]]\\)","\\([[am]]\\leq X\\leq[[b]]\\)"],
                 "fehler": ["Reelle Grenzen [[ra]] und [[rb]] nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
             },
@@ -135,11 +135,11 @@
             ]
         },
         {
-            "frage": "Es ist \\(\\mu=10\\). Welche ganzzahligen Werte gehören zu „um mindestens 3 vom Erwartungswert abweichen“?",
+            "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=10\\). Welche ganzzahligen Werte weichen mindestens \\(3\\) davon ab?",
             "antworten": ["\\(X\\leq7\\) oder \\(X\\geq13\\)","\\(7\\leq X\\leq13\\)","\\(X\\leq6\\) oder \\(X\\geq14\\)","\\(X\\geq13\\)"],
             "fehler": ["innerhalb statt außerhalb der Grenzen","Grenzen fälschlich ausgeschlossen","nur eine Seite betrachtet"],
             "vorlage": {
-                "frage": "Es ist \\(\\mu=[[mu]]\\). Welche ganzzahligen Werte gehören zu „um mindestens [[d]] vom Erwartungswert abweichen“?",
+                "frage": "Eine Zufallsgröße \\(X\\) hat den Erwartungswert \\(\\mu=[[mu]]\\). Welche ganzzahligen Werte weichen mindestens \\([[d]]\\) davon ab?",
                 "antworten": ["\\(X\\leq[[a]]\\) oder \\(X\\geq[[b]]\\)","\\([[a]]\\leq X\\leq[[b]]\\)","\\(X\\leq[[am]]\\) oder \\(X\\geq[[bp]]\\)","\\(X\\geq[[b]]\\)"]
             },
             "rechnung": {"a": "mu-d", "b": "mu+d", "am": "mu-d-1", "bp": "mu+d+1"},
@@ -153,11 +153,11 @@
             ]
         },
         {
-            "frage": "Welches Ereignis ist das Gegenereignis zu \\(|X-\\mu|\\leq4\\)?",
+            "frage": "\\(X\\) ist eine Zufallsgröße mit dem Erwartungswert \\(\\mu\\). Welches Ereignis ist das Gegenereignis zu \\(|X-\\mu|\\leq4\\)?",
             "antworten": ["\\(|X-\\mu|>4\\)","\\(|X-\\mu|\\geq4\\)","\\(|X-\\mu|<4\\)","\\(|X-\\mu|=4\\)"],
             "fehler": ["Randwerte 4 fälschlich beiden Ereignissen zugeordnet","Inneres Ereignis nur streng formuliert","Nur die Randwerte statt des gesamten Gegenereignisses gewählt"],
             "vorlage": {
-                "frage": "Welches Ereignis ist das Gegenereignis zu \\(|X-\\mu|\\leq[[d]]\\)?",
+                "frage": "\\(X\\) ist eine Zufallsgröße mit dem Erwartungswert \\(\\mu\\). Welches Ereignis ist das Gegenereignis zu \\(|X-\\mu|\\leq[[d]]\\)?",
                 "antworten": ["\\(|X-\\mu|>[[d]]\\)","\\(|X-\\mu|\\geq[[d]]\\)","\\(|X-\\mu|<[[d]]\\)","\\(|X-\\mu|=[[d]]\\)"],
                 "fehler": ["Randwerte [[d]] fälschlich beiden Ereignissen zugeordnet","Inneres Ereignis nur streng formuliert","Nur die Randwerte statt des gesamten Gegenereignisses gewählt"]
             },

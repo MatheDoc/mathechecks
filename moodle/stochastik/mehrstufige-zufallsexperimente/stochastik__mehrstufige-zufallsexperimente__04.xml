@@ -20,7 +20,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Ergebnismenge gehört zu einem zweistufigen Baum mit \(A,\overline{A}\) und danach \(B,\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in \(A\) und \(\overline{A}\), danach in \(B\) und \(\overline{B}\). Gib die Ergebnismenge an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum steht am ersten Ast zu \(A\) die Wahrscheinlichkeit \(0{,}5\). Wie groß ist \(P(A)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm gilt \(P(A)=0{,}5\). Am Ast von \(A\) nach \(B\) steht \(0{,}4\), am Ast von \(\overline{A}\) nach \(B\) steht \(0{,}2\). Wie groß ist \(P(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Astwahrscheinlichkeit unnötig quadriert</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeiten der zweiten Stufe addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ereignis und Gegenereignis addiert</p>]]></text>
+        <text><![CDATA[<p>Nur den Pfad über \(A\) berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ohne zweite Stufe nicht bestimmbar</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit der ersten Stufe übersehen</p>]]></text>
+        <text><![CDATA[<p>Nur den Pfad über \(\overline{A}\) berücksichtigt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Pfade gehören zu \(A\cup B\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in \(A\) und \(\overline{A}\), danach in \(B\) und \(\overline{B}\). Welche Pfade gehören zu \(A\cup B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Am zweiten Ast von \(A\) zu \(B\) steht \(0{,}8\), insgesamt gilt aber \(P(B)=0{,}35\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm steht am Ast von \(A\) nach \(B\) der Wert \(0{,}8\), insgesamt gilt \(P(B)=0{,}35\). Ist das ein Widerspruch? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Astwahrscheinlichkeit \(0{,}8\) ist nicht automatisch \(P(B)\)</p>]]></text>
+      <text><![CDATA[<p>Nein, \(0{,}8\) gilt nur unter der Bedingung \(A\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es muss \(P(B)=0{,}8\) gelten</p>]]></text>
+      <text><![CDATA[<p>Ja, am Ast nach \(B\) muss \(P(B)\) stehen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweite Astwahrscheinlichkeit mit Gesamtwahrscheinlichkeit von B verwechselt</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeit mit Gesamtwahrscheinlichkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es muss \(P(B)=0{,}28\) gelten</p>]]></text>
+      <text><![CDATA[<p>Ja, \(P(B)\) muss mindestens \(0{,}8\) sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast- und Gesamtwahrscheinlichkeit ohne passende Regel multipliziert</p>]]></text>
+        <text><![CDATA[<p>Multiplikation mit der Wahrscheinlichkeit des ersten Astes übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die zweite Stufe darf keine Wahrscheinlichkeiten enthalten</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}8\) ist \(P(A\cap B)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Baumstruktur fälschlich als unzulässig angesehen</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeit als Endwahrscheinlichkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

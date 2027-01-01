@@ -126,7 +126,7 @@
       <text>stochastik__zufallsgroessen__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein unbekannter Wert \(x\) hat die Wahrscheinlichkeit \(0{,}39\). Welcher Term gehört in die Erwartungswertgleichung?</p>]]></text>
+      <text><![CDATA[<p>Ein Wert \(x\) einer Zufallsgröße hat die Wahrscheinlichkeit \(0{,}39\). Welchen Summanden liefert er zum Erwartungswert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>stochastik__zufallsgroessen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie groß ist \((-5)\cdot0{,}05+1\cdot0{,}09+4\cdot0{,}1\)?</p>]]></text>
+      <text><![CDATA[<p>Berechne \((-5)\cdot0{,}05+1\cdot0{,}09+4\cdot0{,}1\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>stochastik__zufallsgroessen__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(E(X)=-0{,}93\), der unbekannte Beitrag ist \(0{,}39x\), die bekannten Beiträge ergeben \(0{,}24\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Bei der Berechnung des Erwartungswerts \(E(X)=-0{,}93\) ergeben die bekannten Werte zusammen \(0{,}24\). Der fehlende Wert \(x\) hat die Wahrscheinlichkeit \(0{,}39\). Welche Gleichung gilt für \(x\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__zufallsgroessen__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(-0{,}93=0{,}39x+0{,}24\) folgt welcher Zwischenschritt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Gleichung \(-0{,}93=0{,}39x+0{,}24\). Welche Gleichung entsteht, wenn du auf beiden Seiten \(0{,}24\) subtrahierst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>stochastik__zufallsgroessen__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Verteilung fehlen eine Wahrscheinlichkeit und ein Wert \(x\), \(E(X)\) ist gegeben. Warum wird zuerst die fehlende Wahrscheinlichkeit bestimmt?</p>]]></text>
+      <text><![CDATA[<p>In einer Wahrscheinlichkeitsverteilung fehlen eine Wahrscheinlichkeit und ein Wert \(x\), der Erwartungswert ist gegeben. Was bestimmst du zuerst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie wird für den zugehörigen Term der Erwartungswertgleichung benötigt</p>]]></text>
+      <text><![CDATA[<p>die fehlende Wahrscheinlichkeit</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Erwartungswert darf vorher nicht bekannt sein</p>]]></text>
+      <text><![CDATA[<p>den fehlenden Wert \(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegebenen Erwartungswert fälschlich als Hindernis angesehen</p>]]></text>
+        <text><![CDATA[<p>Übersehen, dass für \(x\) alle Wahrscheinlichkeiten nötig sein können</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeiten müssen ganzzahlig sein</p>]]></text>
+      <text><![CDATA[<p>die Standardabweichung</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeiten fälschlich auf ganze Zahlen beschränkt</p>]]></text>
+        <text><![CDATA[<p>Nicht benötigte Kennzahl gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der fehlende Wert ist immer gleich der Wahrscheinlichkeit</p>]]></text>
+      <text><![CDATA[<p>Die Reihenfolge ist egal.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert und Wahrscheinlichkeit gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Abhängigkeit der beiden Schritte nicht erkannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__zufallsgroessen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Betreiber eines Glücksspiels nimmt pro Spiel im Mittel \(0{,}35\) € ein. Welche Gleichung gilt für den Gewinn \(X\) der Spielenden in €?</p>]]></text>
+      <text><![CDATA[<p>Der Betreiber eines Glücksspiels macht pro Spiel im Mittel \(0{,}35\) € Gewinn. Welche Gleichung gilt für den Gewinn \(X\) der Spielenden in €?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -476,7 +476,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E(X)=0{,}35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einnahme des Betreibers als Gewinn der Spielenden übernommen</p>]]></text>
+        <text><![CDATA[<p>Gewinn des Betreibers als Gewinn der Spielenden übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -488,7 +488,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E(X)=0{,}65\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einnahme wie eine Gegenwahrscheinlichkeit von 1 abgezogen</p>]]></text>
+        <text><![CDATA[<p>Gewinn wie eine Gegenwahrscheinlichkeit von 1 abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -20,7 +20,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f^{\prime\prime}(x_0)=0\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f^{\prime\prime}(x_0)=0\). Hat \(f\) bei \(x_0\) eine Extremstelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Test mit der zweiten Ableitung entscheidet nicht über eine Extremstelle.</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich daraus noch nicht entscheiden.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_0\) liegt sicher ein Hochpunkt.</p>]]></text>
+      <text><![CDATA[<p>Ja, dort liegt eine Hochstelle.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unentschiedenen Fall ohne weitere Prüfung als Hochpunkt gewertet</p>]]></text>
+        <text><![CDATA[<p>Unentschiedenen Fall ohne weitere Prüfung als Hochstelle gewertet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_0\) liegt sicher ein Tiefpunkt.</p>]]></text>
+      <text><![CDATA[<p>Ja, dort liegt eine Tiefstelle.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unentschiedenen Fall ohne weitere Prüfung als Tiefpunkt gewertet</p>]]></text>
+        <text><![CDATA[<p>Unentschiedenen Fall ohne weitere Prüfung als Tiefstelle gewertet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_0\) liegt keine waagrechte Tangente.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(f^{\prime\prime}(x_0)=0\) schließt das aus.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus \(f'(x_0)=0\) folgende waagrechte Tangente verneint</p>]]></text>
+        <text><![CDATA[<p>\(f^{\prime\prime}(x_0)=0\) als Ausschluss einer Extremstelle gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -1,18 +1,9 @@
 {
     "fragen": [
         {
-            "frage": "Für eine Funktion \\(K\\) dritten Grades ergibt \\(K'(x)=0\\) die Lösungen \\(x_{1,2}=8\\pm\\sqrt{3}\\). Was folgt daraus?",
-            "antworten": [
-                "\\(K\\) fällt in einem Bereich.",
-                "\\(K\\) wächst monoton.",
-                "\\(K\\) hat keine Extremstellen.",
-                "\\(K\\) hat zwei Wendestellen."
-            ],
-            "fehler": [
-                "Positive Nullstellen von \\(K'\\) fälschlich als erfülltes Monotoniekriterium gedeutet",
-                "Positiven Term unter der Wurzel wie einen negativen gedeutet",
-                "Nullstellen von \\(K'\\) mit Wendestellen verwechselt"
-            ]
+            "frage": "Für eine Kostenfunktion \\(K\\) dritten Grades hat die Gleichung \\(K'(x)=0\\) die Lösungen \\(x_{1,2}=8\\pm\\sqrt{3}\\). Ist \\(K\\) überall monoton wachsend? Begründe.",
+            "antworten": ["Nein, \\(K\\) fällt in einem Bereich.","Ja, denn beide Lösungen sind positiv.","Ja, denn der Term unter der Wurzel ist positiv.","Nein, denn \\(K\\) hat zwei Wendestellen."],
+            "fehler": ["Positive Nullstellen von \\(K'\\) fälschlich als erfülltes Monotoniekriterium gedeutet","Positiven Term unter der Wurzel wie einen negativen gedeutet","Nullstellen von \\(K'\\) mit Wendestellen verwechselt"]
         },
         {
             "frage": "Welche Bedingung müssen die Fixkosten einer ertragsgesetzlichen Kostenfunktion erfüllen?",
@@ -29,7 +20,7 @@
             ]
         },
         {
-            "frage": "Welche Bedingung muss für alle \\(x\\) gelten, damit \\(K\\) monoton wachsend ist?",
+            "frage": "Welche Bedingung muss für alle \\(x\\) gelten, damit eine Kostenfunktion \\(K\\) monoton wachsend ist?",
             "antworten": [
                 "\\(K'(x)\\geq 0\\)",
                 "\\(K'(x)\\leq 0\\)",
@@ -57,7 +48,7 @@
             ]
         },
         {
-            "frage": "Warum ist \\(K(x)=2x^2+5x+8\\) nicht ertragsgesetzlich?",
+            "frage": "Warum ist die Kostenfunktion \\(K(x)=2x^2+5x+8\\) nicht ertragsgesetzlich?",
             "antworten": [
                 "\\(K\\) ist nicht dritten Grades.",
                 "\\(K(0)\\) ist negativ.",
@@ -71,7 +62,7 @@
             ]
         },
         {
-            "frage": "An welchem Kriterium scheitert \\(K(x)=x^3-3x^2+5x-4\\) sofort?",
+            "frage": "Welches Kriterium einer ertragsgesetzlichen Kostenfunktion verletzt \\(K(x)=x^3-3x^2+5x-4\\)?",
             "antworten": [
                 "positiver \\(y\\)-Achsenabschnitt",
                 "ganzrationale Funktion dritten Grades",
@@ -85,7 +76,7 @@
             ]
         },
         {
-            "frage": "Für eine Kostenfunktion gilt \\(K'(2)=-1\\). Welches Kriterium ist damit verletzt?",
+            "frage": "Für eine Kostenfunktion \\(K\\) gilt \\(K'(2)=-1\\). Welches Kriterium einer ertragsgesetzlichen Kostenfunktion ist verletzt?",
             "antworten": [
                 "monoton wachsender Verlauf",
                 "positiver \\(y\\)-Achsenabschnitt",
@@ -99,7 +90,7 @@
             ]
         },
         {
-            "frage": "Eine Kostenfunktion hat die Wendestelle \\(x_w=-2\\). Welches Kriterium ist verletzt?",
+            "frage": "Eine Kostenfunktion hat die Wendestelle \\(x_w=-2\\). Welches Kriterium einer ertragsgesetzlichen Kostenfunktion ist verletzt?",
             "antworten": [
                 "positive Wendestelle",
                 "positiver \\(y\\)-Achsenabschnitt",
@@ -113,7 +104,7 @@
             ]
         },
         {
-            "frage": "Bei \\(K(x)=ax^3+bx^2+cx+d\\) entspricht welcher Koeffizient dem \\(y\\)-Achsenabschnitt?",
+            "frage": "Welcher Koeffizient der Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\) gibt den \\(y\\)-Achsenabschnitt an?",
             "antworten": [
                 "\\(d\\)",
                 "\\(a\\)",
@@ -127,18 +118,9 @@
             ]
         },
         {
-            "frage": "Eine Funktion ist kubisch, hat positive Fixkosten, ist monoton wachsend und besitzt eine positive Wendestelle. Welche Aussage passt?",
-            "antworten": [
-                "Die Funktion hat einen ertragsgesetzlichen Kostenverlauf.",
-                "Die Funktion scheitert am Grad.",
-                "Die Funktion scheitert an den Fixkosten.",
-                "Die Funktion scheitert an der Wendestelle."
-            ],
-            "fehler": [
-                "Kubischen Grad trotz Angabe verneint",
-                "Positive Fixkosten trotz Angabe verneint",
-                "Positive Wendestelle trotz Angabe verneint"
-            ]
+            "frage": "Eine Kostenfunktion dritten Grades hat positive Fixkosten, ist monoton wachsend und hat eine positive Wendestelle. Ist sie ertragsgesetzlich? Begründe.",
+            "antworten": ["Ja, alle Kriterien sind erfüllt.","Nein, sie müsste vierten Grades sein.","Nein, die Fixkosten müssten null sein.","Nein, die Wendestelle müsste negativ sein."],
+            "fehler": ["Grad des Kriteriums verwechselt","Bedingung \\(K(0)>0\\) verwechselt","Vorzeichen der Wendestelle verwechselt"]
         }
     ]
 }

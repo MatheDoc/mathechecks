@@ -1,16 +1,16 @@
 {
     "fragen": [
         {
-            "frage": "Welche Formel liefert den Rohstoffbedarf aus einem gegebenen Endproduktvektor?",
+            "frage": "Welche Formel liefert den Rohstoffbedarf \\(\\vec{r}\\) aus der Rohstoff-Endprodukt-Matrix \\(RE\\) und dem Produktionsvektor \\(\\vec{m}\\)?",
             "antworten": ["\\(\\vec{r}=RE\\cdot\\vec{m}\\)", "\\(\\vec{r}=\\vec{m}\\cdot RE\\)", "\\(\\vec{r}=RE^{-1}\\cdot\\vec{m}\\)", "\\(\\vec{m}=RE\\cdot\\vec{r}\\)"],
             "fehler": ["Vektor und Matrix in falscher Reihenfolge multipliziert", "Inverse trotz Richtung Output → Input verwendet", "Input und Output in der Gleichung vertauscht"]
         },
         {
-            "frage": "Gegeben sind \\(RE=\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}\\) und der Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}2\\\\1\\end{pmatrix}\\). Wie groß ist der Rohstoffbedarf \\(\\vec{r}\\)?",
+            "frage": "Gegeben sind die Rohstoff-Endprodukt-Matrix \\(RE=\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}\\) und der Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}2\\\\1\\end{pmatrix}\\). Berechne den Rohstoffbedarf \\(\\vec{r}\\).",
             "antworten": ["\\(\\begin{pmatrix}5\\\\3\\end{pmatrix}\\)", "\\(\\begin{pmatrix}4\\\\5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}3\\\\3\\end{pmatrix}\\)", "\\(\\begin{pmatrix}4\\\\3\\end{pmatrix}\\)"],
             "fehler": ["Spaltenweise statt zeilenweise skalar multipliziert", "Nur die Zeilensummen gebildet", "Beitrag des zweiten Endprodukts zur ersten Rohstoffmenge übersehen"],
             "vorlage": {
-                "frage": "Gegeben sind \\(RE=\\begin{pmatrix}[[a]]&[[b]]\\\\0&[[c]]\\end{pmatrix}\\) und der Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}[[x]]\\\\[[y]]\\end{pmatrix}\\). Wie groß ist der Rohstoffbedarf \\(\\vec{r}\\)?",
+                "frage": "Gegeben sind die Rohstoff-Endprodukt-Matrix \\(RE=\\begin{pmatrix}[[a]]&[[b]]\\\\0&[[c]]\\end{pmatrix}\\) und der Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}[[x]]\\\\[[y]]\\end{pmatrix}\\). Berechne den Rohstoffbedarf \\(\\vec{r}\\).",
                 "antworten": ["\\(\\begin{pmatrix}[[r1]]\\\\[[r2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[ax]]\\\\[[f1]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[s]]\\\\[[c]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[ax]]\\\\[[r2]]\\end{pmatrix}\\)"]
             },
             "rechnung": {"r1": "a*x+b*y", "r2": "c*y", "f1": "b*x+c*y", "s": "a+b", "ax": "a*x"},
@@ -25,21 +25,21 @@
             ]
         },
         {
-            "frage": "\\(RE\\) ist quadratisch und invertierbar. Welche Formel liefert bei vollständiger Lagerräumung den Produktionsvektor \\(\\vec{m}\\) aus dem Rohstoffbestand \\(\\vec{r}\\)?",
+            "frage": "Die Rohstoff-Endprodukt-Matrix \\(RE\\) ist quadratisch und invertierbar. Welche Formel liefert bei vollständiger Lagerräumung den Produktionsvektor \\(\\vec{m}\\) aus dem Rohstoffbestand \\(\\vec{r}\\)?",
             "antworten": ["\\(\\vec{m}=RE^{-1}\\cdot\\vec{r}\\)", "\\(\\vec{m}=RE\\cdot\\vec{r}\\)", "\\(\\vec{m}=\\vec{r}\\cdot RE^{-1}\\)", "\\(\\vec{r}=RE^{-1}\\cdot\\vec{m}\\)"],
             "fehler": ["Ohne Inverse multipliziert", "Matrix und Vektor in falscher Reihenfolge multipliziert", "Input und Output vertauscht"]
         },
         {
-            "frage": "\\(ZE\\) ist quadratisch und invertierbar. Welche Formel liefert die Endproduktmengen \\(\\vec{m}\\) aus den Zwischenproduktmengen \\(\\vec{z}\\)?",
+            "frage": "Die Zwischenprodukt-Endprodukt-Matrix \\(ZE\\) ist quadratisch und invertierbar. Welche Formel liefert die Endproduktmengen \\(\\vec{m}\\) aus den Zwischenproduktmengen \\(\\vec{z}\\)?",
             "antworten": ["\\(\\vec{m}=ZE^{-1}\\cdot\\vec{z}\\)", "\\(\\vec{m}=ZE\\cdot\\vec{z}\\)", "\\(\\vec{z}=ZE^{-1}\\cdot\\vec{m}\\)", "\\(\\vec{m}=RZ^{-1}\\cdot\\vec{z}\\)"],
             "fehler": ["Ohne Inverse multipliziert", "Input und Output vertauscht", "Falsche Produktionsmatrix gewählt"]
         },
         {
-            "frage": "Gegeben sind \\(RE=\\begin{pmatrix}2&0\\\\0&4\\end{pmatrix}\\) und der Rohstoffbestand \\(\\vec{r}=\\begin{pmatrix}6\\\\8\\end{pmatrix}\\). Welcher Produktionsvektor räumt das Lager vollständig?",
+            "frage": "Gegeben sind die Rohstoff-Endprodukt-Matrix \\(RE=\\begin{pmatrix}2&0\\\\0&4\\end{pmatrix}\\) und der Rohstoffbestand \\(\\vec{r}=\\begin{pmatrix}6\\\\8\\end{pmatrix}\\). Welcher Produktionsvektor räumt das Lager vollständig?",
             "antworten": ["\\(\\vec{m}=\\begin{pmatrix}3\\\\2\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}12\\\\32\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}4\\\\4\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}2\\\\3\\end{pmatrix}\\)"],
             "fehler": ["Mit RE statt mit der Inversen multipliziert", "Diagonaleinträge abgezogen statt durch sie geteilt", "Ergebniskomponenten vertauscht"],
             "vorlage": {
-                "frage": "Gegeben sind \\(RE=\\begin{pmatrix}[[a]]&0\\\\0&[[b]]\\end{pmatrix}\\) und der Rohstoffbestand \\(\\vec{r}=\\begin{pmatrix}[[r1]]\\\\[[r2]]\\end{pmatrix}\\). Welcher Produktionsvektor räumt das Lager vollständig?",
+                "frage": "Gegeben sind die Rohstoff-Endprodukt-Matrix \\(RE=\\begin{pmatrix}[[a]]&0\\\\0&[[b]]\\end{pmatrix}\\) und der Rohstoffbestand \\(\\vec{r}=\\begin{pmatrix}[[r1]]\\\\[[r2]]\\end{pmatrix}\\). Welcher Produktionsvektor räumt das Lager vollständig?",
                 "antworten": ["\\(\\vec{m}=\\begin{pmatrix}[[x]]\\\\[[y]]\\end{pmatrix}\\)","\\(\\vec{m}=\\begin{pmatrix}[[g1]]\\\\[[g2]]\\end{pmatrix}\\)","\\(\\vec{m}=\\begin{pmatrix}[[h1]]\\\\[[h2]]\\end{pmatrix}\\)","\\(\\vec{m}=\\begin{pmatrix}[[y]]\\\\[[x]]\\end{pmatrix}\\)"]
             },
             "rechnung": {"r1": "a*x", "r2": "b*y", "g1": "a*a*x", "g2": "b*b*y", "h1": "a*x-a", "h2": "b*y-b"},
@@ -72,12 +72,12 @@
             ]
         },
         {
-            "frage": "Wie prüft man, ob der Lagerbestand \\(\\vec{r}_L\\) für einen Auftrag \\(\\vec{m}\\) reicht?",
+            "frage": "Gegeben ist die Rohstoff-Endprodukt-Matrix \\(RE\\). Wie prüft man, ob der Lagerbestand \\(\\vec{r}_L\\) an Rohstoffen für den Produktionsvektor \\(\\vec{m}\\) reicht?",
             "antworten": ["\\(RE\\cdot\\vec{m}\\) komponentenweise mit \\(\\vec{r}_L\\) vergleichen", "Summe von \\(RE\\cdot\\vec{m}\\) mit Summe von \\(\\vec{r}_L\\) vergleichen", "Prüfen, ob \\(RE\\) invertierbar ist", "\\(\\vec{m}\\) komponentenweise mit \\(\\vec{r}_L\\) vergleichen"],
             "fehler": ["Engpass einzelner Rohstoffe übersehen", "Invertierbarkeit statt Bedarf geprüft", "Endprodukte direkt mit Rohstoffen verglichen"]
         },
         {
-            "frage": "Die Endprodukte E1, E2, E3 sollen im Verhältnis \\(2:3:1\\) hergestellt werden. Welcher Ansatz passt?",
+            "frage": "Die Endprodukte E1, E2, E3 sollen im Verhältnis \\(2:3:1\\) hergestellt werden. Gib den Produktionsvektor \\(\\vec{m}\\) mit einer Variablen \\(x\\) an.",
             "antworten": ["\\(\\vec{m}=\\begin{pmatrix}2x\\\\3x\\\\x\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}2\\\\3\\\\1\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}x\\\\3x\\\\2x\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}2+x\\\\3+x\\\\1+x\\end{pmatrix}\\)"],
             "fehler": ["nur eine Verhältniseinheit statt Vielfaches", "Reihenfolge der Verhältniszahlen vertauscht", "Verhältnis additiv statt multiplikativ gedeutet"]
         },
@@ -101,24 +101,24 @@
             ]
         },
         {
-            "frage": "Für 1 ME E1 und 1 ME E2 werden 3 bzw. 1 ME Z1 benötigt. Vorrätige 120 ME Z1 sollen vollständig verbraucht werden, E1 und E2 im Verhältnis \\(1:1\\). Wie groß ist \\(x\\) in \\(\\vec{m}=\\begin{pmatrix}x\\\\x\\end{pmatrix}\\)?",
+            "frage": "Für den Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}x\\\\x\\end{pmatrix}\\) werden \\(3x+x\\) ME des Zwischenprodukts Z1 benötigt. Für welches \\(x\\) werden genau 120 ME Z1 verbraucht?",
             "antworten": ["\\(30\\)", "\\(40\\)", "\\(480\\)", "\\(60\\)"],
-            "fehler": ["nur den Bedarf von E1 berücksichtigt", "multipliziert statt dividiert", "durch 2 statt durch 4 geteilt"],
+            "fehler": ["nur den ersten Summanden berücksichtigt", "multipliziert statt dividiert", "durch 2 statt durch 4 geteilt"],
             "vorlage": {
-                "frage": "Für 1 ME E1 und 1 ME E2 werden [[a]] bzw. [[b]] ME Z1 benötigt. Vorrätige [[L]] ME Z1 sollen vollständig verbraucht werden, E1 und E2 im Verhältnis \\(1:1\\). Wie groß ist \\(x\\) in \\(\\vec{m}=\\begin{pmatrix}x\\\\x\\end{pmatrix}\\)?",
+                "frage": "Für den Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}x\\\\x\\end{pmatrix}\\) werden \\([[A]]+[[B]]\\) ME des Zwischenprodukts Z1 benötigt. Für welches \\(x\\) werden genau [[L]] ME Z1 verbraucht?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
-                "fehler": ["nur den Bedarf von E1 berücksichtigt","multipliziert statt dividiert","durch 2 statt durch [[s]] geteilt"]
+                "fehler": ["nur den ersten Summanden berücksichtigt","multipliziert statt dividiert","durch 2 statt durch [[s]] geteilt"]
             },
             "rechnung": {"s": "a+b", "r": "L/(a+b)", "f1": "L/a", "f2": "L*(a+b)", "f3": "L/2"},
             "varianten": [
-                {"a": "3", "b": "1", "L": "120", "s": "4", "r": "30", "f1": "40", "f2": "480", "f3": "60"},
-                {"a": "3", "b": "2", "L": "150", "s": "5", "r": "30", "f1": "50", "f2": "750", "f3": "75"},
-                {"a": "4", "b": "1", "L": "100", "s": "5", "r": "20", "f1": "25", "f2": "500", "f3": "50"},
-                {"a": "3", "b": "3", "L": "120", "s": "6", "r": "20", "f1": "40", "f2": "720", "f3": "60"},
-                {"a": "4", "b": "2", "L": "120", "s": "6", "r": "20", "f1": "30", "f2": "720", "f3": "60"},
-                {"a": "5", "b": "1", "L": "120", "s": "6", "r": "20", "f1": "24", "f2": "720", "f3": "60"},
-                {"a": "1", "b": "3", "L": "80", "s": "4", "r": "20", "f1": "80", "f2": "320", "f3": "40"},
-                {"a": "5", "b": "3", "L": "160", "s": "8", "r": "20", "f1": "32", "f2": "1\\,280", "f3": "80"}
+                {"a": "3", "b": "1", "L": "120", "A": "3x", "B": "x", "s": "4", "r": "30", "f1": "40", "f2": "480", "f3": "60"},
+                {"a": "3", "b": "2", "L": "150", "A": "3x", "B": "2x", "s": "5", "r": "30", "f1": "50", "f2": "750", "f3": "75"},
+                {"a": "4", "b": "1", "L": "100", "A": "4x", "B": "x", "s": "5", "r": "20", "f1": "25", "f2": "500", "f3": "50"},
+                {"a": "3", "b": "3", "L": "120", "A": "3x", "B": "3x", "s": "6", "r": "20", "f1": "40", "f2": "720", "f3": "60"},
+                {"a": "4", "b": "2", "L": "120", "A": "4x", "B": "2x", "s": "6", "r": "20", "f1": "30", "f2": "720", "f3": "60"},
+                {"a": "5", "b": "1", "L": "120", "A": "5x", "B": "x", "s": "6", "r": "20", "f1": "24", "f2": "720", "f3": "60"},
+                {"a": "1", "b": "3", "L": "80", "A": "x", "B": "3x", "s": "4", "r": "20", "f1": "80", "f2": "320", "f3": "40"},
+                {"a": "5", "b": "3", "L": "160", "A": "5x", "B": "3x", "s": "8", "r": "20", "f1": "32", "f2": "1\\,280", "f3": "80"}
             ]
         }
     ]

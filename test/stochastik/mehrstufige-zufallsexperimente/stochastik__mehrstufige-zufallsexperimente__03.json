@@ -1,16 +1,16 @@
 {
     "fragen": [
         {
-            "frage": "Welche Rechnung gehört zur Pfadadditionsregel?",
+            "frage": "Was besagt die Pfadadditionsregel?",
             "antworten": ["Endwahrscheinlichkeiten eines Ereignisses addieren", "Astwahrscheinlichkeiten entlang eines Pfades addieren", "Alle Astwahrscheinlichkeiten multiplizieren", "Eine Endwahrscheinlichkeit durch eine andere teilen"],
             "fehler": ["Addition fälschlich innerhalb eines Pfades ausgeführt", "Pfadmultiplikation statt Pfadaddition gewählt", "Ohne passende Pfadgleichung einen Quotienten gebildet"]
         },
         {
-            "frage": "Zwei vollständige Pfade eines Ereignisses haben die Wahrscheinlichkeiten \\(0{,}18\\) und \\(0{,}42\\). Wie groß ist die Ereigniswahrscheinlichkeit?",
+            "frage": "Zu einem Ereignis gehören im Baumdiagramm zwei Pfade. Sie haben die Wahrscheinlichkeiten \\(0{,}18\\) und \\(0{,}42\\). Wie groß ist die Ereigniswahrscheinlichkeit?",
             "antworten": ["\\(0{,}6\\)", "\\(0{,}0756\\)", "\\(0{,}24\\)", "\\(0{,}3\\)"],
             "fehler": ["Endwahrscheinlichkeiten multipliziert", "Differenz der Endwahrscheinlichkeiten gebildet", "Mittelwert der Endwahrscheinlichkeiten gebildet"],
             "vorlage": {
-                "frage": "Zwei vollständige Pfade eines Ereignisses haben die Wahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Wie groß ist die Ereigniswahrscheinlichkeit?",
+                "frage": "Zu einem Ereignis gehören im Baumdiagramm zwei Pfade. Sie haben die Wahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Wie groß ist die Ereigniswahrscheinlichkeit?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a+b", "f1": "a*b", "f2": "b-a", "f3": "(a+b)/2"},

@@ -11,9 +11,9 @@
             "fehler": ["Das negative Vorzeichen von \\(a\\) wurde als Öffnung nach oben gedeutet", "Eine quadratische Funktion wurde mit einer seitlich geöffneten Parabel verwechselt", "Die Öffnungsrichtung wurde fälschlich vom konstanten Term statt von \\(a\\) abhängig gemacht"]
         },
         {
-            "frage": "Welche Parabel ist breiter als die Normalparabel?",
-            "antworten": ["\\(f(x)=-0{,}5x^2\\)", "\\(f(x)=-2x^2\\)", "\\(f(x)=3x^2\\)", "\\(f(x)=x^2-3\\)"],
-            "fehler": ["\\(-2\\) statt des Betrags \\(2\\) mit \\(1\\) verglichen", "Ein großer Öffnungsfaktor wurde als breite Parabel gedeutet", "Die Verschiebung nach unten wurde als Verbreiterung gedeutet"]
+            "frage": "Gegeben sind \\(f(x)=-0{,}5x^2\\), \\(g(x)=-2x^2\\), \\(h(x)=3x^2\\) und \\(k(x)=x^2-3\\). Welche Parabel ist breiter als die Normalparabel?",
+            "antworten": ["die Parabel zu \\(f\\)","die Parabel zu \\(g\\)","die Parabel zu \\(h\\)","die Parabel zu \\(k\\)"],
+            "fehler": ["\\(-2\\) statt des Betrags \\(2\\) mit \\(1\\) verglichen","Ein großer Öffnungsfaktor wurde als breite Parabel gedeutet","Die Verschiebung nach unten wurde als Verbreiterung gedeutet"]
         },
         {
             "frage": "Welchen Scheitelpunkt hat die Parabel zu \\(f(x)=(x-2)^2-3\\)?",
@@ -60,11 +60,11 @@
             "fehler": ["Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt", "Beim Faktor \\(x-4\\) wurde das Vorzeichen nicht umgekehrt", "Beim Faktor \\(x+1\\) wurde das Vorzeichen nicht umgekehrt"]
         },
         {
-            "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitelpunkt \\(S(1\\mid -2)\\). Welche Gleichung passt?",
+            "frage": "Eine verschobene, nach oben geöffnete Normalparabel hat den Scheitelpunkt \\(S(1\\mid -2)\\). Gib ihre Gleichung in Scheitelpunktform an.",
             "antworten": ["\\(f(x)=(x-1)^2-2\\)", "\\(f(x)=-(x-1)^2-2\\)", "\\(f(x)=(x+1)^2-2\\)", "\\(f(x)=(x-1)^2+2\\)"],
             "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen der Scheitelstelle in der Klammer verwechselt", "Vorzeichen der Scheitelhöhe verwechselt"],
             "vorlage": {
-                "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitelpunkt \\(S([[d]]\\mid [[e]])\\). Welche Gleichung passt?",
+                "frage": "Eine verschobene, nach oben geöffnete Normalparabel hat den Scheitelpunkt \\(S([[d]]\\mid [[e]])\\). Gib ihre Gleichung in Scheitelpunktform an.",
                 "antworten": ["\\(f(x)=([[A]])^2[[ve]]\\)","\\(f(x)=-([[A]])^2[[ve]]\\)","\\(f(x)=([[B]])^2[[ve]]\\)","\\(f(x)=([[A]])^2[[vn]]\\)"]
             },
             "rechnung": {"A": "term(1,-d)", "B": "term(1,d)", "ve": "vz(e)", "vn": "vz(-e)"},
@@ -79,21 +79,21 @@
             ]
         },
         {
-            "frage": "Eine Parabel ist nach unten geöffnet und hat die Nullstellen \\(-2\\) und \\(2\\). Welche Gleichung passt?",
+            "frage": "Eine verschobene, nach unten geöffnete Normalparabel hat die Nullstellen \\(-2\\) und \\(2\\). Gib ihre Gleichung in faktorisierter Form an.",
             "antworten": ["\\(f(x)=-(x+2)(x-2)\\)", "\\(f(x)=(x+2)(x-2)\\)", "\\(f(x)=-(x-2)^2\\)", "\\(f(x)=-(x+2)^2\\)"],
             "fehler": ["Positives \\(a\\) öffnet die Parabel nach oben", "Nur die Nullstelle \\(2\\) statt der beiden gegebenen Nullstellen verwendet", "Nur die Nullstelle \\(-2\\) statt der beiden gegebenen Nullstellen verwendet"]
         },
         {
-            "frage": "Eine nach oben geöffnete Parabel berührt die \\(x\\)-Achse im Punkt \\((3\\mid 0)\\). Welche Gleichung passt?",
+            "frage": "Eine verschobene, nach oben geöffnete Normalparabel berührt die \\(x\\)-Achse im Punkt \\((3\\mid 0)\\). Gib ihre Gleichung in Scheitelpunktform an.",
             "antworten": ["\\(f(x)=(x-3)^2\\)", "\\(f(x)=-(x-3)^2\\)", "\\(f(x)=(x+3)^2\\)", "\\(f(x)=x^2-3\\)"],
             "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen der Berührstelle in der Klammer verwechselt", "Die Berührstelle wurde als Verschiebung nach unten gedeutet"]
         },
         {
-            "frage": "Eine Parabel ist nach oben geöffnet und hat die Nullstellen \\(-1\\) und \\(3\\). Welche Gleichung passt?",
+            "frage": "Eine verschobene, nach oben geöffnete Normalparabel hat die Nullstellen \\(-1\\) und \\(3\\). Gib ihre Gleichung in faktorisierter Form an.",
             "antworten": ["\\(f(x)=(x+1)(x-3)\\)", "\\(f(x)=-(x+1)(x-3)\\)", "\\(f(x)=(x-1)(x+3)\\)", "\\(f(x)=(x+1)(x+3)\\)"],
             "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen beider Nullstellen in den Faktoren verwechselt", "Beim Faktor zur Nullstelle \\(3\\) wurde das Vorzeichen verwechselt"],
             "vorlage": {
-                "frage": "Eine Parabel ist nach oben geöffnet und hat die Nullstellen \\([[a]]\\) und \\([[b]]\\). Welche Gleichung passt?",
+                "frage": "Eine verschobene, nach oben geöffnete Normalparabel hat die Nullstellen \\([[a]]\\) und \\([[b]]\\). Gib ihre Gleichung in faktorisierter Form an.",
                 "antworten": ["\\(f(x)=([[A]])([[B]])\\)","\\(f(x)=-([[A]])([[B]])\\)","\\(f(x)=([[An]])([[Bn]])\\)","\\(f(x)=([[A]])([[Bn]])\\)"],
                 "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten","Vorzeichen beider Nullstellen in den Faktoren verwechselt","Beim Faktor zur Nullstelle \\([[b]]\\) wurde das Vorzeichen verwechselt"]
             },

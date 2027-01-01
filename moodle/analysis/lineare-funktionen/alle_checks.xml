@@ -285,7 +285,7 @@
       <text>analysis__lineare-funktionen__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Zusammenhang ist linear?</p>]]></text>
+      <text><![CDATA[<p>Der Flächeninhalt eines Quadrats hängt von der Seitenlänge ab. Ist dieser Zusammenhang linear? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Preis in Abhängigkeit von der Menge bei \(3\) € je Kilogramm</p>]]></text>
+      <text><![CDATA[<p>Nein, doppelte Seitenlänge ergibt vierfachen Flächeninhalt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kapital mit \(3\,\%\) Zinseszins in Abhängigkeit von der Zeit</p>]]></text>
+      <text><![CDATA[<p>Ja, denn der Flächeninhalt wächst mit der Seitenlänge.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Prozentuales Wachstum für linear gehalten</p>]]></text>
+        <text><![CDATA[<p>Jedes Wachstum für linear gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Flächeninhalt eines Quadrats in Abhängigkeit von der Seitenlänge</p>]]></text>
+      <text><![CDATA[<p>Ja, doppelte Seitenlänge ergibt doppelten Flächeninhalt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadratischen Zusammenhang für linear gehalten</p>]]></text>
+        <text><![CDATA[<p>Flächeninhalt mit Umfang verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Anzahl von Bakterien, die sich stündlich verdoppeln</p>]]></text>
+      <text><![CDATA[<p>Nein, denn alle vier Seiten sind gleich lang.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Verdoppeln für linear gehalten</p>]]></text>
+        <text><![CDATA[<p>Eigenschaft des Quadrats statt des Zusammenhangs beurteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Zusammenhang ist nicht linear?</p>]]></text>
+      <text><![CDATA[<p>Eine Kerze ist \(20\) cm lang und brennt stündlich \(2\) cm ab. Hängt ihre Länge linear von der Zeit ab? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wert eines Autos, das jährlich \(15\,\%\) seines Werts verliert</p>]]></text>
+      <text><![CDATA[<p>Ja, sie nimmt stündlich um denselben Betrag ab.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Höhe einer Kerze, die stündlich \(2\) cm abbrennt</p>]]></text>
+      <text><![CDATA[<p>Nein, denn die Länge nimmt ab.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleichmäßige Abnahme für nicht linear gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kosten bei \(4\) € Grundgebühr und \(3\) € je Stunde</p>]]></text>
+      <text><![CDATA[<p>Nein, denn sie beginnt nicht bei \(0\) cm.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grundgebühr als Hindernis für Linearität gedeutet</p>]]></text>
+        <text><![CDATA[<p>Anfangswert als Hindernis für Linearität gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Umfang eines Quadrats in Abhängigkeit von der Seitenlänge</p>]]></text>
+      <text><![CDATA[<p>Ja, sie nimmt stündlich um \(10\,\%\) ab.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umfang mit Flächeninhalt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Festen Betrag mit festem Prozentsatz verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -555,7 +555,7 @@
       <text>analysis__lineare-funktionen__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade steigt mit Steigung \(2\) und schneidet die y-Achse bei \(3\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade hat die Steigung \(2\) und schneidet die y-Achse bei \(3\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -608,7 +608,7 @@
       <text>analysis__lineare-funktionen__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade fällt mit Steigung \(-3\) und schneidet die y-Achse bei \(1\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade hat die Steigung \(-3\) und schneidet die y-Achse bei \(1\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -661,7 +661,7 @@
       <text>analysis__lineare-funktionen__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Beschreibung passt zum Graphen von \(f(x)=-2x+3\)?</p>]]></text>
+      <text><![CDATA[<p>Steigt oder fällt der Graph von \(f(x)=-2x+3\), und wo schneidet er die y-Achse?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -685,25 +685,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>fällt, schneidet die y-Achse bei \(3\)</p>]]></text>
+      <text><![CDATA[<p>Er fällt und schneidet die y-Achse bei \(3\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>steigt, schneidet die y-Achse bei \(3\)</p>]]></text>
+      <text><![CDATA[<p>Er steigt und schneidet die y-Achse bei \(3\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der Steigung nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>fällt, schneidet die y-Achse bei \(-2\)</p>]]></text>
+      <text><![CDATA[<p>Er fällt und schneidet die y-Achse bei \(-2\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>steigt, schneidet die y-Achse bei \(-2\)</p>]]></text>
+      <text><![CDATA[<p>Er steigt und schneidet die y-Achse bei \(-2\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht und Vorzeichen falsch gedeutet</p>]]></text>
       </feedback>
@@ -714,7 +714,7 @@
       <text>analysis__lineare-funktionen__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher der vier Graphen verläuft am steilsten?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=-4x+1\), \(g(x)=3x+5\), \(h(x)=0{,}5x+8\) und \(k(x)=x-9\). Welcher Graph verläuft am steilsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -738,25 +738,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=-4x+1\)</p>]]></text>
+      <text><![CDATA[<p>der Graph von \(f\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x+5\)</p>]]></text>
+      <text><![CDATA[<p>der Graph von \(g\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur positive Steigungen verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0{,}5x+8\)</p>]]></text>
+      <text><![CDATA[<p>der Graph von \(h\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Größten y-Achsenabschnitt gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x-9\)</p>]]></text>
+      <text><![CDATA[<p>der Graph von \(k\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Betragsmäßig größten y-Achsenabschnitt gewählt</p>]]></text>
       </feedback>
@@ -767,7 +767,7 @@
       <text>analysis__lineare-funktionen__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade ist horizontal und schneidet die y-Achse bei \(-4\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade ist waagrecht und schneidet die y-Achse bei \(-4\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -820,7 +820,7 @@
       <text>analysis__lineare-funktionen__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade steigt mit Steigung \(1\) und verläuft durch den Ursprung. Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade hat die Steigung \(1\) und verläuft durch den Ursprung. Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -873,7 +873,7 @@
       <text>analysis__lineare-funktionen__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade fällt mit Steigung \(-1\) und schneidet die y-Achse bei \(-3\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade hat die Steigung \(-1\) und schneidet die y-Achse bei \(-3\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -926,7 +926,7 @@
       <text>analysis__lineare-funktionen__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade steigt mit Steigung \(3\) und schneidet die y-Achse im Ursprung. Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade hat die Steigung \(3\) und schneidet die y-Achse im Ursprung. Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -979,7 +979,7 @@
       <text>analysis__lineare-funktionen__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade fällt mit Steigung \(-4\) und schneidet die y-Achse bei \(2\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade hat die Steigung \(-4\) und schneidet die y-Achse bei \(2\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1032,7 +1032,7 @@
       <text>analysis__lineare-funktionen__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage über die Graphen von \(f(x)=2x+1\) und \(g(x)=2x-4\) stimmt?</p>]]></text>
+      <text><![CDATA[<p>Wie liegen die Graphen von \(f(x)=2x+1\) und \(g(x)=2x-4\) zueinander?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1068,7 +1068,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(g\) ist steiler.</p>]]></text>
+      <text><![CDATA[<p>Sie schneiden sich, denn \(g\) ist steiler.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>y-Achsenabschnitt als Maß für die Steilheit gedeutet</p>]]></text>
       </feedback>
@@ -1302,7 +1302,7 @@
       <text>analysis__lineare-funktionen__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph schneidet die y-Achse bei \(1\) und steigt pro Einheit nach rechts um \(3\). Welche Gleichung gehört zum Graphen?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade schneidet die y-Achse bei \(1\) und steigt pro Einheit nach rechts um \(3\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1355,7 +1355,7 @@
       <text>analysis__lineare-funktionen__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph schneidet die y-Achse bei \(5\) und fällt pro Einheit nach rechts um \(2\). Welche Gleichung gehört zum Graphen?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade schneidet die y-Achse bei \(5\) und fällt pro Einheit nach rechts um \(2\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1408,7 +1408,7 @@
       <text>analysis__lineare-funktionen__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein horizontaler Graph verläuft durch \((0\mid 3)\). Welche Gleichung gehört zum Graphen?</p>]]></text>
+      <text><![CDATA[<p>Eine waagrechte Gerade verläuft durch \((0\mid 3)\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1461,7 +1461,7 @@
       <text>analysis__lineare-funktionen__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph verläuft durch den Ursprung und fällt pro Einheit nach rechts um \(4\). Welche Gleichung gehört zum Graphen?</p>]]></text>
+      <text><![CDATA[<p>Eine Gerade verläuft durch den Ursprung und fällt pro Einheit nach rechts um \(4\). Gib ihre Gleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1625,7 +1625,7 @@
       <text>analysis__lineare-funktionen__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=2x+1\) steht in einer Wertetabelle \(x=3\). Welcher Wert gehört in die Zeile für \(f(x)\)?</p>]]></text>
+      <text><![CDATA[<p>In einer Wertetabelle zu \(f(x)=2x+1\) steht \(x=3\). Berechne den zugehörigen Funktionswert.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2049,7 +2049,7 @@
       <text>analysis__lineare-funktionen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zu \(x=0;\,1;\,2\) gehören die Werte \(3;\,1;\,-1\) einer linearen Funktion. Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2\) gehören die Werte \(3;\,1;\,-1\) einer linearen Funktion. Gib die Funktionsgleichung an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>analysis__lineare-funktionen__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid 2)\) und \(P_2(1\mid 5)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Gleichung der Geraden durch \(P_1(0\mid 2)\) und \(P_2(1\mid 5)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2531,7 +2531,7 @@
       <text>analysis__lineare-funktionen__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid -1)\) und \(P_2(1\mid 1)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Gleichung der Geraden durch \(P_1(0\mid -1)\) und \(P_2(1\mid 1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2584,7 +2584,7 @@
       <text>analysis__lineare-funktionen__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid 4)\) und \(P_2(2\mid 0)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Gleichung der Geraden durch \(P_1(0\mid 4)\) und \(P_2(2\mid 0)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>analysis__lineare-funktionen__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für die lineare Funktion \(k(x)=mx+b\) gilt \(m=-1\) und \(b=3\). Welche Funktionsgleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Zwei Punkte einer Geraden haben dieselbe y-Koordinate, aber verschiedene x-Koordinaten. Welche Steigung hat die Gerade?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2661,27 +2661,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(k(x)=-x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(m=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(m=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Gleiche y-Koordinaten als Steigung eins gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=-3x+1\)</p>]]></text>
+      <text><![CDATA[<p>Die Steigung ist nicht definiert.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Zähler null mit Nenner null verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=-x-3\)</p>]]></text>
+      <text><![CDATA[<p>\(m\) ist gleich der y-Koordinate.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Steigung mit y-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2960,7 +2960,7 @@
       <text>analysis__lineare-funktionen__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=2x-1\), gesucht ist die Stelle \(x\) mit \(f(x)=7\). Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=2x-1\), gesucht ist die Stelle \(x\) mit \(f(x)=7\). Welche Gleichung löst du dafür?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4083,7 +4083,7 @@
       <text>analysis__lineare-funktionen__08-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=2\). Die Steigung von \(f\) ist \(1\), die von \(g\) ist \(-1\). Welche Aussage stimmt für \(x&gt;2\)?</p>]]></text>
+      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=2\). Die Steigung von \(f\) ist \(1\), die von \(g\) ist \(-1\). Vergleiche \(f(x)\) und \(g(x)\) für \(x&gt;2\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4125,9 +4125,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Funktionswerte sind negativ.</p>]]></text>
+      <text><![CDATA[<p>Ohne die Funktionsgleichungen nicht entscheidbar</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet</p>]]></text>
+        <text><![CDATA[<p>Nicht erkannt, dass Schnittstelle und Steigungen genügen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4136,7 +4136,7 @@
       <text>analysis__lineare-funktionen__08-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=2\). Die Steigung von \(f\) ist \(1\), die von \(g\) ist \(-1\). Welche Aussage stimmt für \(x&lt;2\)?</p>]]></text>
+      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=2\). Die Steigung von \(f\) ist \(1\), die von \(g\) ist \(-1\). Vergleiche \(f(x)\) und \(g(x)\) für \(x&lt;2\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4178,9 +4178,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Funktionswerte sind positiv.</p>]]></text>
+      <text><![CDATA[<p>Ohne die Funktionsgleichungen nicht entscheidbar</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet</p>]]></text>
+        <text><![CDATA[<p>Nicht erkannt, dass Schnittstelle und Steigungen genügen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4300,7 +4300,7 @@
       <text>analysis__lineare-funktionen__09-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Taxikosten in Euro werden durch \(K(x)=2x+4\) beschrieben, wobei \(x\) die gefahrenen Kilometer angibt. Was bedeutet \(m=2\)?</p>]]></text>
+      <text><![CDATA[<p>Taxikosten in Euro werden durch \(K(x)=2x+4\) beschrieben, wobei \(x\) die gefahrenen Kilometer angibt. Was bedeutet die Steigung \(m=2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4406,7 +4406,7 @@
       <text>analysis__lineare-funktionen__09-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Wasservorrat in Litern ist \(V(t)=-5t+40\), mit \(t\) in Stunden. Was bedeutet \(m=-5\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Wasservorrat in Litern ist \(V(t)=-5t+40\), mit \(t\) in Stunden. Was bedeutet die Steigung \(m=-5\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4459,7 +4459,7 @@
       <text>analysis__lineare-funktionen__09-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Wasservorrat in Litern ist \(V(t)=-5t+40\), mit \(t\) in Stunden. Was bedeutet \(b=40\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Wasservorrat in Litern ist \(V(t)=-5t+40\), mit \(t\) in Stunden. Was bedeutet der y-Achsenabschnitt \(b=40\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4512,7 +4512,7 @@
       <text>analysis__lineare-funktionen__09-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Größe startet bei \(3\) und wächst pro Zeiteinheit um \(2\). Welches Modell passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Größe \(y\) startet bei \(3\) und wächst pro Zeiteinheit um \(2\). Gib die Gleichung für \(y\) nach \(x\) Zeiteinheiten an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4565,7 +4565,7 @@
       <text>analysis__lineare-funktionen__09-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Vorrat beträgt anfangs \(20\) Liter und sinkt pro Stunde um \(4\) Liter. Welches Modell passt?</p>]]></text>
+      <text><![CDATA[<p>Ein Vorrat beträgt anfangs \(20\) Liter und sinkt pro Stunde um \(4\) Liter. Gib die Gleichung für den Vorrat \(V(t)\) nach \(t\) Stunden an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4835,7 +4835,7 @@
       <text>analysis__lineare-funktionen__10-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(K_A(x)=2x+4\) und \(K_B(x)=x+8\). Welcher Ansatz bestimmt die Stelle gleicher Kosten?</p>]]></text>
+      <text><![CDATA[<p>Zwei Optionen A und B kosten \(K_A(x)=2x+4\) und \(K_B(x)=x+8\). Welche Gleichung bestimmt die Stelle gleicher Kosten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4994,7 +4994,7 @@
       <text>analysis__lineare-funktionen__10-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) sind die Kosten bei \(x=4\) gleich. Welche Option ist für \(x&lt;4\) günstiger?</p>]]></text>
+      <text><![CDATA[<p>Zwei Optionen A und B kosten \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) (in €). Bei \(x=4\) sind die Kosten gleich. Welche Option ist für \(x&lt;4\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5047,7 +5047,7 @@
       <text>analysis__lineare-funktionen__10-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) sind die Kosten bei \(x=4\) gleich. Welche Option ist für \(x&gt;4\) günstiger?</p>]]></text>
+      <text><![CDATA[<p>Zwei Optionen A und B kosten \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) (in €). Bei \(x=4\) sind die Kosten gleich. Welche Option ist für \(x&gt;4\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5100,7 +5100,7 @@
       <text>analysis__lineare-funktionen__10-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für einen Vergleich gilt \(K_A(x)=x+6\) und \(K_B(x)=2x+2\). Bei welchem \(x\) sind die Kosten gleich?</p>]]></text>
+      <text><![CDATA[<p>Zwei Optionen A und B kosten \(K_A(x)=x+6\) und \(K_B(x)=2x+2\). Bei welchem \(x\) sind die Kosten gleich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5153,7 +5153,7 @@
       <text>analysis__lineare-funktionen__10-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_A(x)=x+6\) und \(K_B(x)=2x+2\) sind die Kosten bei \(x=4\) gleich. Welche Option ist für \(x&lt;4\) günstiger?</p>]]></text>
+      <text><![CDATA[<p>Zwei Optionen A und B kosten \(K_A(x)=x+6\) und \(K_B(x)=2x+2\) (in €). Bei \(x=4\) sind die Kosten gleich. Welche Option ist für \(x&lt;4\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5206,7 +5206,7 @@
       <text>analysis__lineare-funktionen__10-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_A(x)=x+6\) und \(K_B(x)=2x+2\) sind die Kosten bei \(x=4\) gleich. Welche Option ist für \(x&gt;4\) günstiger?</p>]]></text>
+      <text><![CDATA[<p>Zwei Optionen A und B kosten \(K_A(x)=x+6\) und \(K_B(x)=2x+2\) (in €). Bei \(x=4\) sind die Kosten gleich. Welche Option ist für \(x&gt;4\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

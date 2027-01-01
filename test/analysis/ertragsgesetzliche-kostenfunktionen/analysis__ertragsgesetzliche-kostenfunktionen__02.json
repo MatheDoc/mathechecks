@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Für \\(K_a(x)=x^3-ax^2+12x+50\\) gilt \\(x_{1,2}=\\frac{a}{3}\\pm\\sqrt{\\frac{a^2}{9}-4}\\). Wann ist der Wurzelterm nicht positiv?",
+            "frage": "Löse die Ungleichung \\(\\frac{a^2}{9}-4\\leq0\\) nach \\(a\\) auf.",
             "antworten": [
                 "\\(-6\\leq a\\leq 6\\)",
                 "\\(a\\leq -6\\) oder \\(a\\geq 6\\)",
@@ -15,7 +15,7 @@
             ]
         },
         {
-            "frage": "Die Wendestelle liegt bei \\(x_w=a-1\\). Für welche Parameter ist sie positiv?",
+            "frage": "Die Wendestelle einer Kostenfunktion \\(K_a\\) liegt bei \\(x_w=a-1\\). Für welche \\(a\\) ist sie positiv?",
             "antworten": [
                 "\\(a>1\\)",
                 "\\(a<1\\)",
@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Das Minimum von \\(K_a'\\) beträgt \\(a-6\\). Für welche Parameter gilt \\(K_a'(x)\\geq0\\) für alle \\(x\\)?",
+            "frage": "Die Ableitung \\(K_a'\\) einer Kostenfunktion hat als kleinsten Wert \\(a-6\\). Für welche \\(a\\) ist \\(K_a\\) monoton wachsend?",
             "antworten": [
                 "\\(a\\geq6\\)",
                 "\\(a>6\\)",
@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Für eine Kostenfunktion \\(K_a\\) liefert die Monotoniebedingung \\(6-\\frac{a}{3}\\leq0\\). Welcher Parameterbereich folgt?",
+            "frage": "Für eine Kostenfunktion \\(K_a\\) lautet die Monotoniebedingung \\(6-\\frac{a}{3}\\leq0\\). Für welche \\(a\\) ist sie erfüllt?",
             "antworten": [
                 "\\(a\\geq18\\)",
                 "\\(a\\leq18\\)",
@@ -56,7 +56,7 @@
                 "Grenzwert und Ungleichungsrichtung falsch bestimmt"
             ],
             "vorlage": {
-                "frage": "Für eine Kostenfunktion \\(K_a\\) liefert die Monotoniebedingung \\([[c]]-\\frac{a}{[[d]]}\\leq0\\). Welcher Parameterbereich folgt?",
+                "frage": "Für eine Kostenfunktion \\(K_a\\) lautet die Monotoniebedingung \\([[c]]-\\frac{a}{[[d]]}\\leq0\\). Für welche \\(a\\) ist sie erfüllt?",
                 "antworten": ["\\(a\\geq[[g]]\\)","\\(a\\leq[[g]]\\)","\\(a\\geq[[g2]]\\)","\\(a\\leq[[g2]]\\)"],
                 "fehler": ["Ungleichungsrichtung beim Umstellen vertauscht","\\([[c]]\\) durch \\([[d]]\\) dividiert statt mit \\([[d]]\\) multipliziert","Grenzwert und Ungleichungsrichtung falsch bestimmt"]
             },
@@ -72,7 +72,7 @@
             ]
         },
         {
-            "frage": "Für \\(K_a(x)=x^3-ax^2+12x+50\\) gilt \\(K_a'\\geq 0\\) genau für \\(-6\\leq a\\leq 6\\) und \\(x_w=\\frac{a}{3}\\). Wann ist \\(K_a\\) ertragsgesetzlich?",
+            "frage": "Eine Kostenfunktion \\(K_a\\) ist genau für \\(-6\\leq a\\leq6\\) monoton wachsend und hat genau für \\(a>0\\) eine positive Wendestelle. Für welche \\(a\\) gilt beides?",
             "antworten": [
                 "\\(0<a\\leq 6\\)",
                 "\\(-6\\leq a\\leq 6\\)",
@@ -86,7 +86,7 @@
             ]
         },
         {
-            "frage": "Die Monotoniebedingung lautet \\(a^2\\geq 16\\). Welcher Parameterbereich folgt?",
+            "frage": "Die Monotoniebedingung einer Kostenfunktion \\(K_a\\) lautet \\(a^2\\geq 16\\). Für welche \\(a\\) ist sie erfüllt?",
             "antworten": [
                 "\\(a\\leq -4\\) oder \\(a\\geq 4\\)",
                 "\\(a\\geq 4\\)",
@@ -100,21 +100,12 @@
             ]
         },
         {
-            "frage": "Für eine Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\) mit \\(a>0\\) erfordert eine positive Wendestelle \\(b<0\\). Was folgt für \\(t\\), wenn \\(b=-t\\) gilt?",
-            "antworten": [
-                "\\(t>0\\)",
-                "\\(t<0\\)",
-                "\\(t=0\\)",
-                "\\(t\\leq0\\)"
-            ],
-            "fehler": [
-                "Ungleichungsrichtung beim Multiplizieren mit \\(-1\\) nicht gewechselt",
-                "Strenge Bedingung fälschlich als Gleichung gedeutet",
-                "Negative und null als zulässige Parameterwerte übernommen"
-            ]
+            "frage": "Die Wendestelle einer Kostenfunktion \\(K_t\\) liegt bei \\(x_w=\\frac{t}{3}\\). Für welche \\(t\\) ist sie positiv?",
+            "antworten": ["\\(t>0\\)","\\(t<0\\)","\\(t>3\\)","\\(t\\geq0\\)"],
+            "fehler": ["Ungleichungsrichtung vertauscht","Nenner \\(3\\) als Grenze übernommen","Wendestelle null als positiv zugelassen"]
         },
         {
-            "frage": "Die Monotoniebedingung einer Kostenfunktion \\(K_t\\) lautet \\(9\\leq3t\\). Welcher Parameterbereich folgt?",
+            "frage": "Die Monotoniebedingung einer Kostenfunktion \\(K_t\\) lautet \\(9\\leq3t\\). Für welche \\(t\\) ist sie erfüllt?",
             "antworten": [
                 "\\(t\\geq3\\)",
                 "\\(t\\leq3\\)",
@@ -128,7 +119,7 @@
             ]
         },
         {
-            "frage": "In \\(K_t(x)=x^3-6x^2+tx+5\\) verändert \\(t\\) nur den linearen Term. Welches Kriterium kann dadurch betroffen sein?",
+            "frage": "In der Kostenfunktion \\(K_t(x)=x^3-6x^2+tx+5\\) steht \\(t\\) nur im linearen Term. Welches Kriterium einer ertragsgesetzlichen Kostenfunktion hängt von \\(t\\) ab?",
             "antworten": [
                 "die Monotonie",
                 "der Grad",
@@ -142,30 +133,21 @@
             ]
         },
         {
-            "frage": "Eine Kostenfunktion \\(K_a\\) ist genau für \\(a\\geq18\\) ertragsgesetzlich. Welcher Wert ist zulässig?",
-            "antworten": [
-                "\\(a=20\\)",
-                "\\(a=15\\)",
-                "\\(a=10\\)",
-                "\\(a=0\\)"
-            ],
-            "fehler": [
-                "Parameterwert unterhalb der Grenze \\(18\\) gewählt",
-                "Parameterwert unterhalb der Grenze \\(18\\) gewählt",
-                "Parameterwert unterhalb der Grenze \\(18\\) gewählt"
-            ],
+            "frage": "Eine Kostenfunktion \\(K_a\\) ist genau für \\(a>18\\) ertragsgesetzlich. Wie groß ist \\(a\\) mindestens, wenn \\(a\\) ganzzahlig ist?",
+            "antworten": ["\\(a=19\\)","\\(a=18\\)","\\(a=17\\)","\\(a=0\\)"],
+            "fehler": ["Ausgeschlossene Grenze als zulässig angesehen","Richtung der Ungleichung vertauscht","Bedingung nicht beachtet"],
             "vorlage": {
-                "frage": "Eine Kostenfunktion \\(K_a\\) ist genau für \\(a\\geq[[g]]\\) ertragsgesetzlich. Welcher Wert ist zulässig?",
-                "antworten": ["\\(a=[[r]]\\)","\\(a=[[f1]]\\)","\\(a=[[f2]]\\)","\\(a=[[f3]]\\)"],
-                "fehler": ["Parameterwert unterhalb der Grenze \\([[g]]\\) gewählt","Parameterwert unterhalb der Grenze \\([[g]]\\) gewählt","Parameterwert unterhalb der Grenze \\([[g]]\\) gewählt"]
+                "frage": "Eine Kostenfunktion \\(K_a\\) ist genau für \\(a>[[g]]\\) ertragsgesetzlich. Wie groß ist \\(a\\) mindestens, wenn \\(a\\) ganzzahlig ist?",
+                "antworten": ["\\(a=[[r]]\\)","\\(a=[[g]]\\)","\\(a=[[f2]]\\)","\\(a=0\\)"]
             },
+            "rechnung": {"r": "g+1", "f2": "g-1"},
             "varianten": [
-                {"g": "18", "r": "20", "f1": "15", "f2": "10", "f3": "0"},
-                {"g": "27", "r": "30", "f1": "20", "f2": "10", "f3": "0"},
-                {"g": "12", "r": "15", "f1": "10", "f2": "4", "f3": "0"},
-                {"g": "36", "r": "40", "f1": "30", "f2": "20", "f3": "0"},
-                {"g": "24", "r": "25", "f1": "20", "f2": "8", "f3": "0"},
-                {"g": "45", "r": "50", "f1": "40", "f2": "30", "f3": "0"}
+                {"g": "18", "r": "19", "f2": "17"},
+                {"g": "27", "r": "28", "f2": "26"},
+                {"g": "12", "r": "13", "f2": "11"},
+                {"g": "36", "r": "37", "f2": "35"},
+                {"g": "24", "r": "25", "f2": "23"},
+                {"g": "45", "r": "46", "f2": "44"}
             ]
         }
     ]

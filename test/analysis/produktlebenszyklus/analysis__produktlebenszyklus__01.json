@@ -5,10 +5,22 @@
         {"frage": "Der Umsatz steigt bis \\(t=5\\) und fällt danach. Welche Kennzahl liegt bei \\(t=5\\)?", "antworten": ["Zeitpunkt des höchsten Umsatzes", "Höhe des höchsten Umsatzes", "Zeitpunkt des stärksten Umsatzanstiegs", "Marktaustritt"], "fehler": ["Extremstelle mit Extremwert verwechselt", "Wendestelle statt Hochpunktstelle gedeutet", "Extremstelle mit positiver Nullstelle verwechselt"]},
         {"frage": "Der Umsatz \\(u(t)\\) fällt bis \\(t=7\\) und steigt danach. Was besitzt \\(u\\) bei \\(t=7\\)?", "antworten": ["Ein lokales Minimum", "Ein lokales Maximum", "Eine Nullstelle", "Eine waagrechte Asymptote"], "fehler": ["Wechsel von Fallen zu Steigen falsch gedeutet", "Aus dem Extremum fälschlich eine Nullstelle gemacht", "Lokale Richtungsänderung mit Grenzverhalten verwechselt"]},
         {"frage": "Bis \\(t=3\\) wird der Umsatzgraph immer steiler, danach bis \\(t=6\\) immer flacher; bei \\(t=3\\) wechselt die Krümmung. Welche Stelle liegt bei \\(t=3\\)?", "antworten": ["Eine Wendestelle von \\(u\\)", "Eine Nullstelle von \\(u\\)", "Eine Extremstelle von \\(u\\)", "Der Marktaustritt"], "fehler": ["Krümmungswechsel mit Achsenschnitt verwechselt", "Krümmungswechsel mit Wechsel zwischen Steigen und Fallen verwechselt", "Wendestelle als positive Nullstelle gedeutet"]},
-        {"frage": "Der Umsatzgraph wechselt bei \\(t=4\\) und \\(t=10\\) jeweils seine Krümmung. Welche Zeitpunkte sind Wendestellen?", "antworten": ["\\(t=4\\) und \\(t=10\\)", "Nur \\(t=4\\)", "Nur \\(t=10\\)", "Alle Zeitpunkte zwischen \\(4\\) und \\(10\\)"], "fehler": ["Zweiten Krümmungswechsel übersehen", "Ersten Krümmungswechsel übersehen", "Krümmungswechsel mit einem Intervall verwechselt"]},
+        {
+            "frage": "Ein Umsatzgraph ist bis \\(t=4\\) linksgekrümmt, dann bis \\(t=10\\) rechtsgekrümmt und danach wieder linksgekrümmt. Wie viele Wendestellen hat er?",
+            "antworten": ["zwei","eine","drei","keine"],
+            "fehler": ["Zweiten Krümmungswechsel übersehen","Krümmungsabschnitte statt Krümmungswechsel gezählt","Krümmungswechsel nicht als Wendestellen erkannt"]
+        },
         {"frage": "Im Definitionsbereich \\(t\\geq 0\\) gilt: \\(u(0)=12\\), und für alle \\(t>0\\) fällt der Umsatz. Wo liegt das globale Maximum?", "antworten": ["Am Rand bei \\(t=0\\)", "An einer positiven Nullstelle", "Erst für \\(t\\to\\infty\\)", "Es gibt kein Maximum"], "fehler": ["Marktaustritt statt Randmaximum gewählt", "Grenzverhalten statt größten Randwert gewählt", "Rand nicht als möglichen Extremort beachtet"]},
         {"frage": "Für große \\(t\\) nähert sich der Umsatzgraph der Geraden \\(y=4\\). Welcher Umsatz ist langfristig zu erwarten?", "antworten": ["\\(4\\) GE/Jahr", "\\(0\\) GE/Jahr", "\\(t=4\\)", "Unbegrenzt wachsender Umsatz"], "fehler": ["t-Achse statt waagrechter Asymptote gewählt", "Umsatzwert als Zeitpunkt gedeutet", "Annäherung an festen Wert als unbegrenztes Wachstum gedeutet"]},
-        {"frage": "Der Umsatzgraph hat Nullstellen bei \\(t=0\\) und \\(t=11\\). Welche Aussage ist richtig?", "antworten": ["\\(t=11\\) beschreibt den Marktaustritt", "\\(t=0\\) beschreibt den Marktaustritt", "Beide Nullstellen beschreiben einen Marktaustritt", "Keine Nullstelle beschreibt einen Marktaustritt"], "fehler": ["Produkteinführung mit Marktaustritt verwechselt", "Bedingung \\(t>0\\) nicht beachtet", "Positive Nullstelle als Marktaustritt übersehen"]},
-        {"frage": "Der Umsatzgraph nähert sich für \\(t\\to\\infty\\) der Geraden \\(y=6\\), ohne die t-Achse zu schneiden. Welche Aussage passt?", "antworten": ["Der langfristige Umsatz beträgt \\(6\\) GE/Jahr", "Der Marktaustritt erfolgt nach \\(6\\) Jahren", "Der Umsatz steigt langfristig unbegrenzt", "Der Umsatz ist bei der Einführung \\(6\\) GE/Jahr"], "fehler": ["Asymptotenwert als Marktaustrittszeit gedeutet", "Annäherung an festen Wert als unbegrenztes Wachstum gedeutet", "Grenzwert mit Anfangswert verwechselt"]}
+        {
+            "frage": "Der Umsatzgraph eines Produkts hat genau die Nullstellen \\(t=0\\) und \\(t=11\\). Was beschreibt die Nullstelle \\(t=0\\)?",
+            "antworten": ["die Produkteinführung","den Marktaustritt","den Zeitpunkt des höchsten Umsatzes","den Zeitpunkt des stärksten Umsatzanstiegs"],
+            "fehler": ["Produkteinführung mit Marktaustritt verwechselt","Nullstelle mit Hochpunkt verwechselt","Nullstelle mit Wendepunkt verwechselt"]
+        },
+        {
+            "frage": "Der Umsatzgraph eines Produkts (\\(t\\) in Jahren) nähert sich für \\(t\\to\\infty\\) der Geraden \\(y=6\\) und schneidet die t-Achse für \\(t>0\\) nicht. Gibt es einen Marktaustritt? Begründe.",
+            "antworten": ["Nein, der Umsatz wird für \\(t>0\\) nie null.","Ja, nach \\(6\\) Jahren.","Ja, sobald der Umsatz \\(6\\) GE/Jahr beträgt.","Nein, der Umsatz steigt unbegrenzt."],
+            "fehler": ["Asymptotenwert als Marktaustrittszeit gedeutet","Langfristigen Umsatz mit Marktaustritt verwechselt","Annäherung an festen Wert als unbegrenztes Wachstum gedeutet"]
+        }
     ]
 }

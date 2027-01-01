@@ -126,7 +126,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was beschreibt der Term \(x_G\cdot p_G\)?</p>]]></text>
+      <text><![CDATA[<p>Was beschreibt das Produkt \(x_G\cdot p_G\) aus Gleichgewichtsmenge \(x_G\) und Gleichgewichtspreis \(p_G\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was beschreibt der Term \(\int_0^{x_G}p_N(x)\,dx\)?</p>]]></text>
+      <text><![CDATA[<p>\(p_N\) ist die Nachfragefunktion, \(x_G\) die Gleichgewichtsmenge. Was beschreibt der Term \(\int_0^{x_G}p_N(x)\,dx\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das Marktgleichgewicht liegt bei \((2\mid 5)\). Was berechnet \(\int_0^{2}p_N(x)\,dx-2\cdot 5\)?</p>]]></text>
+      <text><![CDATA[<p>\(p_N\) ist die Nachfragefunktion, das Marktgleichgewicht liegt bei \((2\mid 5)\). Was berechnet \(\int_0^{2}p_N(x)\,dx-2\cdot 5\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das Marktgleichgewicht liegt bei \((4\mid 10)\). Was berechnet \(4\cdot 10-\int_0^{4}p_A(x)\,dx\)?</p>]]></text>
+      <text><![CDATA[<p>\(p_A\) ist die Angebotsfunktion, das Marktgleichgewicht liegt bei \((4\mid 10)\). Was berechnet \(4\cdot 10-\int_0^{4}p_A(x)\,dx\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Konsumentenrente wird durch ein Dreieck mit dem Flächeninhalt \(80\) GE angenähert. Der Graph von \(p_N\) verläuft über der schrägen Dreieckskante. Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Die Konsumentenrente wird durch ein Dreieck mit dem Flächeninhalt \(80\) GE angenähert. Der Graph der Nachfragefunktion \(p_N\) verläuft über der schrägen Dreieckskante. Wie groß ist die Konsumentenrente im Vergleich zum Dreieck?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Konsumentenrente ist größer als \(80\) GE.</p>]]></text>
+      <text><![CDATA[<p>größer als \(80\) GE</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Konsumentenrente ist kleiner als \(80\) GE.</p>]]></text>
+      <text><![CDATA[<p>kleiner als \(80\) GE</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Krümmungsrichtung verwechselt</p>]]></text>
+        <text><![CDATA[<p>Lage des Graphen zur Dreieckskante falsch gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Konsumentenrente beträgt \(80\) GE.</p>]]></text>
+      <text><![CDATA[<p>genau \(80\) GE</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Krümmung ignoriert</p>]]></text>
+        <text><![CDATA[<p>Näherung als exakten Wert angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Produzentenrente ist größer als \(80\) GE.</p>]]></text>
+      <text><![CDATA[<p>halb so groß, also \(40\) GE</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>auf die falsche Rente bezogen</p>]]></text>
+        <text><![CDATA[<p>Dreiecksfläche ein zweites Mal halbiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für die Konsumentenrente gilt \(KR\approx 90\) GE, für die Produzentenrente \(PR\approx 40\) GE. Welche Aussage stimmt?</p>]]></text>
+      <text><![CDATA[<p>Die Konsumentenrente beträgt etwa \(90\) GE, die Produzentenrente etwa \(40\) GE. Ist die Konsumentenrente mehr als doppelt so groß wie die Produzentenrente? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(KR\) ist mehr als doppelt so groß wie \(PR\).</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(2\cdot 40=80&lt;90\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(KR\) ist kleiner als \(PR\).</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(90-40=50&lt;80\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größenvergleich umgekehrt</p>]]></text>
+        <text><![CDATA[<p>Differenz statt Verhältnis betrachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(KR\) und \(PR\) sind etwa gleich groß.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(3\cdot 40=120&gt;90\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unterschied unterschätzt</p>]]></text>
+        <text><![CDATA[<p>Mit dem Dreifachen statt dem Doppelten verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(PR\) ist mehr als doppelt so groß wie \(KR\).</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(90&gt;40\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rollen von \(KR\) und \(PR\) vertauscht</p>]]></text>
+        <text><![CDATA[<p>Nur geprüft, welche Rente größer ist</p>]]></text>
       </feedback>
     </answer>
   </question>

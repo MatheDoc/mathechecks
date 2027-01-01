@@ -73,7 +73,7 @@
       <text>analysis__quadratische-funktionen__12-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welche Zielfunktion liefert der Scheitelpunkt einen kleinsten Wert?</p>]]></text>
+      <text><![CDATA[<p>Liefert der Scheitelpunkt der Zielfunktion \(V(v)=0{,}01v^2-v+40\) den größten oder den kleinsten Wert? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(V(v)=0{,}01v^2-v+40\)</p>]]></text>
+      <text><![CDATA[<p>den kleinsten, denn \(0{,}01&gt;0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x)=-3x^2+48x\)</p>]]></text>
+      <text><![CDATA[<p>den größten, denn \(0{,}01&gt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
+        <text><![CDATA[<p>Positives \(a\) als nach unten geöffnet gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(t)=-5t^2+30t\)</p>]]></text>
+      <text><![CDATA[<p>den kleinsten, denn \(-1&lt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
+        <text><![CDATA[<p>Koeffizienten von \(v\) statt von \(v^2\) verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(E(p)=-50p^2+600p\)</p>]]></text>
+      <text><![CDATA[<p>den größten, denn \(-1&lt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
+        <text><![CDATA[<p>Koeffizienten von \(v\) statt von \(v^2\) verwendet und Öffnung danach beurteilt</p>]]></text>
       </feedback>
     </answer>
   </question>

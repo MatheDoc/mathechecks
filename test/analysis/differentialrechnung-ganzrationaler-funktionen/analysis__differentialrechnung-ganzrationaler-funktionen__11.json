@@ -6,9 +6,9 @@
             "fehler": ["Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet", "Krümmung mit Monotonie verwechselt", "Positive zweite Ableitung fälschlich als fallenden Verlauf gedeutet"]
         },
         {
-            "frage": "\\(f\\) ist auf \\([0;5]\\) streng monoton wachsend. Was folgt daraus für die Krümmung auf \\([0;5]\\)?",
-            "antworten": ["Nichts, beide Krümmungen sind möglich.", "\\(f\\) ist dort linksgekrümmt.", "\\(f\\) ist dort rechtsgekrümmt.", "\\(f\\) ist dort nicht gekrümmt."],
-            "fehler": ["Wachsend mit linksgekrümmt gleichgesetzt", "Monotonie als Aussage über das Vorzeichen der zweiten Ableitung gedeutet", "Streng monotones Wachstum mit linearem Wachstum verwechselt"]
+            "frage": "\\(f\\) ist auf \\([0;5]\\) streng monoton wachsend. Wie ist der Graph von \\(f\\) dort gekrümmt?",
+            "antworten": ["Das lässt sich daraus nicht entscheiden.","linksgekrümmt","rechtsgekrümmt","gar nicht gekrümmt"],
+            "fehler": ["Wachsend mit linksgekrümmt gleichgesetzt","Monotonie als Aussage über das Vorzeichen der zweiten Ableitung gedeutet","Streng monotones Wachstum mit linearem Wachstum verwechselt"]
         },
         {
             "frage": "Wozu bestimmt man bei einer Krümmungsuntersuchung zuerst die Nullstellen von \\(f^{\\prime\\prime}\\)?",
@@ -51,13 +51,12 @@
             "fehler": ["Vorzeichen der Funktion statt ihrer zweiten Ableitung geprüft", "Krümmungstest mit globaler Extremwertsuche verwechselt", "Testwert fälschlich zur Bestimmung der Intervalllänge verwendet"]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=x-2\\). Welche Aussage ist richtig?",
-            "antworten": ["Für \\(x<2\\) ist \\(f\\) rechtsgekrümmt.", "Für \\(x<2\\) ist \\(f\\) linksgekrümmt.", "Für \\(x>2\\) ist \\(f\\) rechtsgekrümmt.", "Auf beiden Seiten von \\(2\\) ist die Krümmung gleich."],
-            "fehler": ["Negatives Vorzeichen von \\(x-2\\) links von \\(2\\) falsch zugeordnet", "Positives Vorzeichen von \\(x-2\\) rechts von \\(2\\) falsch zugeordnet", "Vorzeichenwechsel von \\(x-2\\) bei \\(2\\) übersehen"],
+            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=x-2\\). Wie ist der Graph von \\(f\\) für \\(x<2\\) gekrümmt?",
+            "antworten": ["rechtsgekrümmt","linksgekrümmt","gar nicht gekrümmt","Die Krümmung wechselt dort."],
+            "fehler": ["Negatives Vorzeichen der zweiten Ableitung falsch zugeordnet","Krümmung nur an der Nullstelle von \\(f^{\\prime\\prime}\\) betrachtet","Krümmungswechsel an der Nullstelle auf das ganze Intervall übertragen"],
             "vorlage": {
-                "frage": "Es gilt \\(f^{\\prime\\prime}(x)=[[T]]\\). Welche Aussage ist richtig?",
-                "antworten": ["Für \\(x<[[k]]\\) ist \\(f\\) rechtsgekrümmt.","Für \\(x<[[k]]\\) ist \\(f\\) linksgekrümmt.","Für \\(x>[[k]]\\) ist \\(f\\) rechtsgekrümmt.","Auf beiden Seiten von \\([[k]]\\) ist die Krümmung gleich."],
-                "fehler": ["Negatives Vorzeichen von \\([[T]]\\) links von \\([[k]]\\) falsch zugeordnet","Positives Vorzeichen von \\([[T]]\\) rechts von \\([[k]]\\) falsch zugeordnet","Vorzeichenwechsel von \\([[T]]\\) bei \\([[k]]\\) übersehen"]
+                "frage": "Es gilt \\(f^{\\prime\\prime}(x)=[[T]]\\). Wie ist der Graph von \\(f\\) für \\(x<[[k]]\\) gekrümmt?",
+                "antworten": ["rechtsgekrümmt","linksgekrümmt","gar nicht gekrümmt","Die Krümmung wechselt dort."]
             },
             "rechnung": {"T": "term(1,-k)"},
             "varianten": [
@@ -71,9 +70,9 @@
             ]
         },
         {
-            "frage": "Es gilt für alle \\(x\\): \\(f^{\\prime\\prime}(x)=4\\). Welche Aussage folgt?",
-            "antworten": ["\\(f\\) ist auf \\(\\mathbb{R}\\) linksgekrümmt.", "\\(f\\) ist auf \\(\\mathbb{R}\\) rechtsgekrümmt.", "\\(f\\) wechselt bei \\(x=4\\) die Krümmung.", "\\(f\\) besitzt keine Krümmung."],
-            "fehler": ["Positives Vorzeichen der zweiten Ableitung falsch zugeordnet", "Ableitungswert \\(4\\) als Stelle eines Krümmungswechsels gedeutet", "Konstante positive zweite Ableitung fälschlich als fehlende Krümmung gedeutet"]
+            "frage": "Für alle \\(x\\) gilt \\(f^{\\prime\\prime}(x)=4\\). Wie ist der Graph von \\(f\\) gekrümmt?",
+            "antworten": ["überall linksgekrümmt","überall rechtsgekrümmt","Die Krümmung wechselt bei \\(x=4\\).","gar nicht gekrümmt"],
+            "fehler": ["Positives Vorzeichen der zweiten Ableitung falsch zugeordnet","Ableitungswert \\(4\\) als Stelle eines Krümmungswechsels gedeutet","Konstante positive zweite Ableitung fälschlich als fehlende Krümmung gedeutet"]
         },
         {
             "frage": "Bei einer Krümmungsuntersuchung sind die Nullstellen von \\(f^{\\prime\\prime}\\) bestimmt. Welcher Schritt folgt direkt?",

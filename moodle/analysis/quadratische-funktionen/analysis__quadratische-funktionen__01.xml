@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Funktion ist quadratisch?</p>]]></text>
+      <text><![CDATA[<p>Ist \(f(x)=x(4-x)\) eine quadratische Funktion? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=x(4-x)\)</p>]]></text>
+      <text><![CDATA[<p>Ja, ausmultipliziert ergibt sich \(-x^2+4x\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=(x+3)^2-x^2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn es kommt kein \(x^2\) vor.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadrat in der Klammer gesehen, \(x^2\) hebt sich aber weg</p>]]></text>
+        <text><![CDATA[<p>Term nicht ausmultipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=2^x\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(f(x)\) ist ein Produkt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponentialfunktion mit Potenz verwechselt</p>]]></text>
+        <text><![CDATA[<p>Faktorisierte Form nicht als quadratisch erkannt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x+9\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn der Term enthält eine Klammer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>lineare Funktion</p>]]></text>
+        <text><![CDATA[<p>Klammer statt der höchsten Potenz als Merkmal verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Zusammenhang ist quadratisch?</p>]]></text>
+      <text><![CDATA[<p>Der Flächeninhalt eines Kreises hängt vom Radius \(r\) ab. Ist dieser Zusammenhang quadratisch? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Flächeninhalt eines Kreises in Abhängigkeit vom Radius</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(A(r)=\pi r^2\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Umfang eines Kreises in Abhängigkeit vom Radius</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(A(r)=2\pi r\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umfang wächst linear mit dem Radius</p>]]></text>
+        <text><![CDATA[<p>Flächeninhalt mit Umfang verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Preis in Abhängigkeit von der Menge bei festem Stückpreis</p>]]></text>
+      <text><![CDATA[<p>Nein, denn ein Kreis ist kein Quadrat.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>proportionaler, also linearer Zusammenhang</p>]]></text>
+        <text><![CDATA[<p>Quadratisch auf die Form der Figur bezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kontostand bei jährlich 3 % Zinsen in Abhängigkeit von der Zeit</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(A(r)=2\pi r\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>exponentielles Wachstum</p>]]></text>
+        <text><![CDATA[<p>Faktor \(2\) mit dem Exponenten \(2\) verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

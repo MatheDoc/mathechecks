@@ -126,7 +126,7 @@
       <text>analysis__quadratische-funktionen__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei welcher Funktion ist die pq-Formel der schnellste Weg zu den Nullstellen?</p>]]></text>
+      <text><![CDATA[<p>Die Nullstellen von \(f(x)=x^2+6x-2\) sind gesucht. Welches Verfahren führt direkt zum Ziel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2+6x-2\)</p>]]></text>
+      <text><![CDATA[<p>pq-Formel</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x^2+11x\)</p>]]></text>
+      <text><![CDATA[<p>\(x\) ausklammern</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehlendes Absolutglied nicht erkannt: \(x\) ausklammern ist schneller</p>]]></text>
+        <text><![CDATA[<p>Absolutglied \(-2\) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=4x^2-28\)</p>]]></text>
+      <text><![CDATA[<p>nach \(x^2\) auflösen und Wurzel ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehlendes \(x\)-Glied nicht erkannt: nach \(x^2\) auflösen ist schneller</p>]]></text>
+        <text><![CDATA[<p>\(x\)-Glied \(6x\) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0{,}5(x-7)^2-3\)</p>]]></text>
+      <text><![CDATA[<p>Satz vom Nullprodukt direkt anwenden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelpunktform nicht genutzt: nach dem Quadrat auflösen ist schneller</p>]]></text>
+        <text><![CDATA[<p>Summe für ein Produkt gehalten</p>]]></text>
       </feedback>
     </answer>
   </question>

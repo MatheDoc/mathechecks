@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Bei Preisdifferenzierung wird ein Teilmarkt zum höheren Preis \\(p_2\\) bedient. Welche Gleichung bestimmt die zugehörige Menge \\(x_2\\)?",
+            "frage": "Bei Preisdifferenzierung wird ein Teilmarkt zum höheren Preis \\(p_2\\) bedient. Welche Gleichung mit der Nachfragefunktion \\(p_N\\) bestimmt die zugehörige Menge \\(x_2\\)?",
             "antworten": [
                 "\\(p_N(x_2)=p_2\\)",
                 "\\(p_A(x_2)=p_2\\)",
@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Für \\(x_2\\) Einheiten wird statt \\(p_G\\) der Preis \\(p_N(x_2)\\) verlangt. Welche Zielfunktion beschreibt den zusätzlichen Erlös?",
+            "frage": "Für \\(x_2\\) Einheiten wird statt des Gleichgewichtspreises \\(p_G\\) der Preis \\(p_N(x_2)\\) aus der Nachfragefunktion \\(p_N\\) verlangt. Welche Zielfunktion beschreibt den zusätzlichen Erlös?",
             "antworten": [
                 "\\(A(x_2)=x_2\\cdot(p_N(x_2)-p_G)\\)",
                 "\\(A(x_2)=x_2\\cdot(p_G-p_N(x_2))\\)",
@@ -71,7 +71,7 @@
             ]
         },
         {
-            "frage": "Warum ersetzt man in \\(A=x_2(p_2-p_G)\\) bei festem \\(p_G\\) den Preis \\(p_2\\) durch \\(p_N(x_2)\\)?",
+            "frage": "Der zusätzliche Erlös bei Preisdifferenzierung ist \\(A=x_2(p_2-p_G)\\) mit festem Gleichgewichtspreis \\(p_G\\). Warum ersetzt man den Preis \\(p_2\\) durch den Wert \\(p_N(x_2)\\) der Nachfragefunktion?",
             "antworten": [
                 "Damit \\(A\\) nur von \\(x_2\\) abhängt.",
                 "Damit \\(A\\) nur von \\(x_G\\) abhängt.",
@@ -99,21 +99,12 @@
             ]
         },
         {
-            "frage": "Es gilt \\(A'(3)=0\\) und \\(A^{\\prime\\prime}(3)=-4\\). Welche Aussage folgt?",
-            "antworten": [
-                "Bei \\(x_2=3\\) hat \\(A\\) ein lokales Maximum.",
-                "Bei \\(x_2=3\\) hat \\(A\\) ein lokales Minimum.",
-                "Bei \\(x_2=-4\\) hat \\(A\\) ein lokales Maximum.",
-                "\\(A(3)=0\\)"
-            ],
-            "fehler": [
-                "Negative zweite Ableitung als Tiefpunktbedingung gedeutet",
-                "Wert der zweiten Ableitung als Teilmarktmenge verwendet",
-                "Notwendige Bedingung mit dem Funktionswert null verwechselt"
-            ]
+            "frage": "\\(A(x_2)\\) ist der zusätzliche Erlös bei Preisdifferenzierung. Es gilt \\(A'(3)=0\\) und \\(A^{\\prime\\prime}(3)=-4\\). Was hat \\(A\\) bei \\(x_2=3\\)?",
+            "antworten": ["ein lokales Maximum","ein lokales Minimum","eine Wendestelle","eine Nullstelle"],
+            "fehler": ["Negative zweite Ableitung als Tiefpunktbedingung gedeutet","Bedingungen für Extrem- und Wendestelle verwechselt","Notwendige Bedingung mit dem Funktionswert null verwechselt"]
         },
         {
-            "frage": "Bei Preisdifferenzierung ist die optimale Teilmarktmenge \\(x_2\\) bestimmt. Wie erhält man danach den Teilmarktpreis?",
+            "frage": "Bei Preisdifferenzierung ist die optimale Teilmarktmenge \\(x_2\\) bestimmt. Wie erhält man danach mit der Nachfragefunktion \\(p_N\\) den Teilmarktpreis \\(p_2\\)?",
             "antworten": [
                 "\\(p_2=p_N(x_2)\\)",
                 "\\(p_2=p_A(x_2)\\)",
@@ -127,21 +118,12 @@
             ]
         },
         {
-            "frage": "Setze \\(p_N(x_2)=10-x_2\\) und \\(p_G=4\\) in \\(A(x_2)=x_2(p_N(x_2)-p_G)\\) ein. Welche Zielfunktion folgt?",
-            "antworten": [
-                "\\(A(x_2)=x_2\\cdot(6-x_2)\\)",
-                "\\(A(x_2)=x_2\\cdot(14-x_2)\\)",
-                "\\(A(x_2)=x_2\\cdot(x_2-6)\\)",
-                "\\(A(x_2)=6-x_2\\)"
-            ],
-            "fehler": [
-                "Gleichgewichtspreis addiert statt subtrahiert",
-                "Preisdifferenz in falscher Reihenfolge gebildet",
-                "Faktor \\(x_2\\) aus der Flächenformel weggelassen"
-            ],
+            "frage": "Die Nachfragefunktion ist \\(p_N(x)=10-x\\), der Gleichgewichtspreis \\(4\\) GE/ME. Um wie viel GE/ME liegt der Preis \\(p_N(x_2)\\) über dem Gleichgewichtspreis?",
+            "antworten": ["\\(6-x_2\\)","\\(14-x_2\\)","\\(x_2-6\\)","\\(6+x_2\\)"],
+            "fehler": ["Gleichgewichtspreis addiert statt subtrahiert","Preisdifferenz in falscher Reihenfolge gebildet","Vorzeichen von \\(x_2\\) verloren"],
             "vorlage": {
-                "frage": "Setze \\(p_N(x_2)=[[c]]-x_2\\) und \\(p_G=[[g]]\\) in \\(A(x_2)=x_2(p_N(x_2)-p_G)\\) ein. Welche Zielfunktion folgt?",
-                "antworten": ["\\(A(x_2)=x_2\\cdot([[d]]-x_2)\\)","\\(A(x_2)=x_2\\cdot([[s]]-x_2)\\)","\\(A(x_2)=x_2\\cdot(x_2-[[d]])\\)","\\(A(x_2)=[[d]]-x_2\\)"]
+                "frage": "Die Nachfragefunktion ist \\(p_N(x)=[[c]]-x\\), der Gleichgewichtspreis \\([[g]]\\) GE/ME. Um wie viel GE/ME liegt der Preis \\(p_N(x_2)\\) über dem Gleichgewichtspreis?",
+                "antworten": ["\\([[d]]-x_2\\)","\\([[s]]-x_2\\)","\\(x_2-[[d]]\\)","\\([[d]]+x_2\\)"]
             },
             "rechnung": {"d": "c-g", "s": "c+g"},
             "varianten": [

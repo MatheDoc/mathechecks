@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(p_{A,w}(x)=x^2+w\\). Was bewirkt ein größeres \\(w\\) am Graphen von \\(p_{A,w}\\)?",
+            "frage": "Die Angebotsfunktion ist \\(p_{A,w}(x)=x^2+w\\). Was bewirkt ein größeres \\(w\\) an ihrem Graphen?",
             "antworten": [
                 "Verschiebung nach oben",
                 "Verschiebung nach rechts",
@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(p_{A,w}(x)=w\\cdot e^{0{,}1x}\\) mit \\(w>0\\). Welche ökonomische Bedeutung hat \\(w\\)?",
+            "frage": "Die Angebotsfunktion ist \\(p_{A,w}(x)=w\\cdot e^{0{,}1x}\\) mit \\(w>0\\). Welche ökonomische Bedeutung hat \\(w\\)?",
             "antworten": [
                 "Mindestangebotspreis",
                 "Höchstpreis",
@@ -71,7 +71,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(p_{A,w}(x)=2x+w\\). Bei einem Preis von \\(10\\) GE/ME werden \\(3\\) ME angeboten. Wie groß ist \\(w\\)?",
+            "frage": "Die Angebotsfunktion ist \\(p_{A,w}(x)=2x+w\\). Bei einem Preis von \\(10\\) GE/ME werden \\(3\\) ME angeboten. Wie groß ist \\(w\\)?",
             "antworten": [
                 "\\(4\\)",
                 "\\(16\\)",
@@ -84,7 +84,7 @@
                 "durch \\(2\\) statt mit \\(2\\cdot 3\\) gerechnet: \\((10-3)/2\\)"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(p_{A,w}(x)=2x+w\\). Bei einem Preis von \\([[p]]\\) GE/ME werden \\([[x]]\\) ME angeboten. Wie groß ist \\(w\\)?",
+                "frage": "Die Angebotsfunktion ist \\(p_{A,w}(x)=2x+w\\). Bei einem Preis von \\([[p]]\\) GE/ME werden \\([[x]]\\) ME angeboten. Wie groß ist \\(w\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
                 "fehler": ["\\(2\\cdot [[x]]\\) addiert statt subtrahiert","Faktor \\(2\\) vergessen","durch \\(2\\) statt mit \\(2\\cdot [[x]]\\) gerechnet: \\(([[p]]-[[x]])/2\\)"]
             },
@@ -100,7 +100,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(p_{A,w}(x)=w\\cdot x+1\\). Bei einem Preis von \\(9\\) GE/ME werden \\(4\\) ME angeboten. Wie groß ist \\(w\\)?",
+            "frage": "Die Angebotsfunktion ist \\(p_{A,w}(x)=w\\cdot x+1\\). Bei einem Preis von \\(9\\) GE/ME werden \\(4\\) ME angeboten. Wie groß ist \\(w\\)?",
             "antworten": [
                 "\\(2\\)",
                 "\\(2{,}25\\)",
@@ -113,7 +113,7 @@
                 "multipliziert statt dividiert"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(p_{A,w}(x)=w\\cdot x+[[c]]\\). Bei einem Preis von \\([[p]]\\) GE/ME werden \\([[x]]\\) ME angeboten. Wie groß ist \\(w\\)?",
+                "frage": "Die Angebotsfunktion ist \\(p_{A,w}(x)=w\\cdot x+[[c]]\\). Bei einem Preis von \\([[p]]\\) GE/ME werden \\([[x]]\\) ME angeboten. Wie groß ist \\(w\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Summand \\([[c]]\\) nicht berücksichtigt","\\([[c]]\\) addiert statt subtrahiert","multipliziert statt dividiert"]
             },
@@ -129,7 +129,7 @@
             ]
         },
         {
-            "frage": "Gegeben sind \\(p_N\\) und \\(p_{A,w}\\). Gesucht ist der Wert von \\(w\\), für den die Gleichgewichtsmenge \\(5\\) ME beträgt. Welcher Ansatz passt?",
+            "frage": "Gegeben sind die Nachfragefunktion \\(p_N\\) und die Angebotsfunktion \\(p_{A,w}\\) mit dem Parameter \\(w\\). Welche Gleichung löst man, damit die Gleichgewichtsmenge \\(5\\) ME beträgt?",
             "antworten": [
                 "\\(p_N(5)=p_{A,w}(5)\\)",
                 "\\(p_{A,w}(5)=0\\)",
@@ -143,7 +143,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(p_N(x)=-x+20\\) und \\(p_{A,w}(x)=x+w\\). Für welches \\(w\\) liegt die Gleichgewichtsmenge bei \\(6\\) ME?",
+            "frage": "Die Nachfragefunktion ist \\(p_N(x)=-x+20\\), die Angebotsfunktion ist \\(p_{A,w}(x)=x+w\\). Für welches \\(w\\) liegt die Gleichgewichtsmenge bei \\(6\\) ME?",
             "antworten": [
                 "\\(8\\)",
                 "\\(14\\)",
@@ -156,7 +156,7 @@
                 "Gleichgewichtsmenge doppelt abgezogen"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(p_N(x)=-x+[[c]]\\) und \\(p_{A,w}(x)=x+w\\). Für welches \\(w\\) liegt die Gleichgewichtsmenge bei \\([[x]]\\) ME?",
+                "frage": "Die Nachfragefunktion ist \\(p_N(x)=-x+[[c]]\\), die Angebotsfunktion ist \\(p_{A,w}(x)=x+w\\). Für welches \\(w\\) liegt die Gleichgewichtsmenge bei \\([[x]]\\) ME?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[c]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "c-2*x", "f1": "c-x", "f3": "c-3*x"},
@@ -171,18 +171,9 @@
             ]
         },
         {
-            "frage": "Es gilt \\(p_N(x)=-ax+4a^2\\) mit \\(x_G=a\\) und \\(p_G=3a^2\\). Welcher Term liefert die Konsumentenrente?",
-            "antworten": [
-                "\\(\\int_0^{a}(-ax+4a^2)\\,dx-3a^3\\)",
-                "\\(\\int_0^{a}(-ax+4a^2)\\,dx\\)",
-                "\\(3a^3-\\int_0^{a}(-ax+4a^2)\\,dx\\)",
-                "\\(\\int_0^{4a}(-ax+4a^2)\\,dx-3a^3\\)"
-            ],
-            "fehler": [
-                "Umsatz nicht abgezogen",
-                "Differenz in falscher Reihenfolge",
-                "bis zur Sättigungsmenge statt bis \\(x_G\\) integriert"
-            ]
+            "frage": "Die Nachfragefunktion ist \\(p_N(x)=-x+8\\), die Gleichgewichtsmenge \\(x_G=2\\) und der Gleichgewichtspreis \\(p_G=6\\). Gib einen Term für die Konsumentenrente an.",
+            "antworten": ["\\(\\int_0^{2}(-x+8)\\,dx-12\\)","\\(\\int_0^{2}(-x+8)\\,dx\\)","\\(12-\\int_0^{2}(-x+8)\\,dx\\)","\\(\\int_0^{8}(-x+8)\\,dx-12\\)"],
+            "fehler": ["Umsatz nicht abgezogen","Differenz in falscher Reihenfolge","bis zur Sättigungsmenge statt bis \\(x_G\\) integriert"]
         }
     ]
 }

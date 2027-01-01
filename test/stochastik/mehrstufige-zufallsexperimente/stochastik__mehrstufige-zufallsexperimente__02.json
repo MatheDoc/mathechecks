@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Ein Pfad beginnt mit Wahrscheinlichkeit \\(0{,}4\\) und hat Endwahrscheinlichkeit \\(0{,}36\\). Wie groß ist die zweite Astwahrscheinlichkeit?",
+            "frage": "Der erste Ast eines zweistufigen Pfades hat die Wahrscheinlichkeit \\(0{,}4\\), die Endwahrscheinlichkeit des Pfades beträgt \\(0{,}36\\). Wie groß ist die Wahrscheinlichkeit des zweiten Astes?",
             "antworten": ["\\(0{,}9\\)", "\\(0{,}144\\)", "\\(0{,}76\\)", "\\(0{,}04\\)"],
             "fehler": ["Gegebene Wahrscheinlichkeiten nochmals multipliziert", "Gegebene Wahrscheinlichkeiten addiert", "Endwahrscheinlichkeit von der ersten Astwahrscheinlichkeit abgezogen"],
             "vorlage": {
-                "frage": "Ein Pfad beginnt mit Wahrscheinlichkeit \\([[a]]\\) und hat Endwahrscheinlichkeit \\([[e]]\\). Wie groß ist die zweite Astwahrscheinlichkeit?",
+                "frage": "Der erste Ast eines zweistufigen Pfades hat die Wahrscheinlichkeit \\([[a]]\\), die Endwahrscheinlichkeit des Pfades beträgt \\([[e]]\\). Wie groß ist die Wahrscheinlichkeit des zweiten Astes?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "e/a", "f1": "a*e", "f2": "a+e", "f3": "a-e"},
@@ -25,11 +25,11 @@
             "fehler": ["Pfadmultiplikation erneut angewendet statt umgeformt", "Wahrscheinlichkeiten addiert", "Differenz statt Quotient gebildet"]
         },
         {
-            "frage": "Ein Pfad beginnt mit \\(0{,}6\\) und endet mit \\(0{,}12\\). Welche Wahrscheinlichkeit steht am zweiten Ast?",
+            "frage": "Ein zweistufiger Pfad im Baumdiagramm beginnt mit einem Ast der Wahrscheinlichkeit \\(0{,}6\\) und hat die Endwahrscheinlichkeit \\(0{,}12\\). Welche Wahrscheinlichkeit steht am zweiten Ast?",
             "antworten": ["\\(0{,}2\\)", "\\(0{,}072\\)", "\\(0{,}48\\)", "\\(0{,}72\\)"],
             "fehler": ["Ast- und Endwahrscheinlichkeit multipliziert", "Endwahrscheinlichkeit von der ersten Astwahrscheinlichkeit abgezogen", "Ast- und Endwahrscheinlichkeit addiert"],
             "vorlage": {
-                "frage": "Ein Pfad beginnt mit \\([[a]]\\) und endet mit \\([[e]]\\). Welche Wahrscheinlichkeit steht am zweiten Ast?",
+                "frage": "Ein zweistufiger Pfad im Baumdiagramm beginnt mit einem Ast der Wahrscheinlichkeit \\([[a]]\\) und hat die Endwahrscheinlichkeit \\([[e]]\\). Welche Wahrscheinlichkeit steht am zweiten Ast?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "e/a", "f1": "a*e", "f2": "a-e", "f3": "a+e"},
@@ -61,11 +61,11 @@
             ]
         },
         {
-            "frage": "An einem Knoten wurde eine Astwahrscheinlichkeit mit \\(0{,}9\\) berechnet. Wie groß ist die Wahrscheinlichkeit des Gegenastes?",
+            "frage": "An einem Knoten mit zwei Ästen wurde eine Astwahrscheinlichkeit mit \\(0{,}9\\) berechnet. Wie groß ist die Wahrscheinlichkeit des Gegenastes?",
             "antworten": ["\\(0{,}1\\)", "\\(0{,}9\\)", "\\(1{,}9\\)", "\\(0{,}81\\)"],
             "fehler": ["Berechneten Wert für beide Äste verwendet", "Wert zu 1 addiert", "Wert quadriert"],
             "vorlage": {
-                "frage": "An einem Knoten wurde eine Astwahrscheinlichkeit mit \\([[q]]\\) berechnet. Wie groß ist die Wahrscheinlichkeit des Gegenastes?",
+                "frage": "An einem Knoten mit zwei Ästen wurde eine Astwahrscheinlichkeit mit \\([[q]]\\) berechnet. Wie groß ist die Wahrscheinlichkeit des Gegenastes?",
                 "antworten": ["\\([[r]]\\)","\\([[q]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "1-q", "f2": "1+q", "f3": "q*q"},
@@ -95,16 +95,16 @@
             ]
         },
         {
-            "frage": "Ein erster Ast hat Wahrscheinlichkeit \\(0{,}3\\). Welche Endwahrscheinlichkeit ist auf einem anschließenden Pfad unmöglich?",
-            "antworten": ["\\(0{,}4\\)", "\\(0{,}3\\)", "\\(0{,}15\\)", "\\(0{,}03\\)"],
-            "fehler": ["Übersehen, dass das Pfadende bei einem zweiten Ast von 1 gleich der ersten Astwahrscheinlichkeit ist", "Mögliche zweite Astwahrscheinlichkeit \\(0{,}5\\) übersehen", "Mögliche zweite Astwahrscheinlichkeit \\(0{,}1\\) übersehen"]
+            "frage": "Der erste Ast eines Pfades im Baumdiagramm hat die Wahrscheinlichkeit \\(0{,}3\\). Kann die Endwahrscheinlichkeit des Pfades \\(0{,}4\\) betragen? Begründe.",
+            "antworten": ["Nein, sie ist höchstens \\(0{,}3\\).","Ja, wenn am zweiten Ast \\(0{,}1\\) steht.","Ja, denn \\(0{,}4\\) ist kleiner als \\(1\\).","Nein, sie muss genau \\(0{,}3\\) sein."],
+            "fehler": ["Astwahrscheinlichkeiten addiert statt multipliziert","Nur geprüft, ob der Wert eine Wahrscheinlichkeit sein kann","Übersehen, dass der zweite Ast die Wahrscheinlichkeit verkleinern kann"]
         },
         {
-            "frage": "Ein Pfad beginnt mit \\(0{,}4\\) und endet mit \\(0{,}04\\). Wie groß ist die zweite Astwahrscheinlichkeit?",
+            "frage": "In einem Baumdiagramm gilt \\(P(A)=0{,}4\\) am ersten Ast, der Pfad \\(A\\)–\\(B\\) hat die Endwahrscheinlichkeit \\(0{,}04\\). Wie groß ist die Wahrscheinlichkeit am Ast von \\(A\\) nach \\(B\\)?",
             "antworten": ["\\(0{,}1\\)", "\\(0{,}016\\)", "\\(0{,}36\\)", "\\(0{,}44\\)"],
             "fehler": ["Gegebene Werte multipliziert", "Endwahrscheinlichkeit subtrahiert", "Gegebene Werte addiert"],
             "vorlage": {
-                "frage": "Ein Pfad beginnt mit \\([[a]]\\) und endet mit \\([[e]]\\). Wie groß ist die zweite Astwahrscheinlichkeit?",
+                "frage": "In einem Baumdiagramm gilt \\(P(A)=[[a]]\\) am ersten Ast, der Pfad \\(A\\)–\\(B\\) hat die Endwahrscheinlichkeit \\([[e]]\\). Wie groß ist die Wahrscheinlichkeit am Ast von \\(A\\) nach \\(B\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "e/a", "f1": "a*e", "f2": "a-e", "f3": "a+e"},

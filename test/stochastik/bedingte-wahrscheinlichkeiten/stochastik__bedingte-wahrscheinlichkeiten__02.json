@@ -37,11 +37,11 @@
             ]
         },
         {
-            "frage": "Nach \\(A\\) gilt \\(P_A(B)=0{,}2\\). Welcher Wert ergänzt den zweiten Ast dieses Knotens?",
+            "frage": "In einem Baumdiagramm mit \\(A\\) auf der ersten und \\(B\\) auf der zweiten Stufe gilt \\(P_A(B)=0{,}2\\). Welcher Wert steht am Ast von \\(A\\) nach \\(\\overline{B}\\)?",
             "antworten": ["\\(P_A(\\overline{B})=0{,}8\\)", "\\(P_A(\\overline{B})=0{,}2\\)", "\\(P_A(\\overline{B})=1{,}2\\)", "\\(P_A(\\overline{B})=0{,}04\\)"],
             "fehler": ["Wert des B-Astes übernommen", "Zu 1 addiert statt von 1 abgezogen", "Den Wert des B-Astes mit sich selbst multipliziert"],
             "vorlage": {
-                "frage": "Nach \\(A\\) gilt \\(P_A(B)=[[q]]\\). Welcher Wert ergänzt den zweiten Ast dieses Knotens?",
+                "frage": "In einem Baumdiagramm mit \\(A\\) auf der ersten und \\(B\\) auf der zweiten Stufe gilt \\(P_A(B)=[[q]]\\). Welcher Wert steht am Ast von \\(A\\) nach \\(\\overline{B}\\)?",
                 "antworten": ["\\(P_A(\\overline{B})=[[r]]\\)","\\(P_A(\\overline{B})=[[f1]]\\)","\\(P_A(\\overline{B})=[[f2]]\\)","\\(P_A(\\overline{B})=[[f3]]\\)"]
             },
             "rechnung": {"r": "1-q", "f1": "q", "f2": "1+q", "f3": "q*q"},
@@ -145,11 +145,11 @@
             ]
         },
         {
-            "frage": "Unter \\(A\\) enden zwei Pfade. Es gilt \\(P(A)=0{,}8\\) und \\(P(A\\cap B)=0{,}24\\). Welche zweite Endwahrscheinlichkeit fehlt?",
+            "frage": "In einem Baumdiagramm mit \\(A\\) auf der ersten und \\(B\\) auf der zweiten Stufe gilt \\(P(A)=0{,}8\\) und \\(P(A\\cap B)=0{,}24\\). Welche Wahrscheinlichkeit steht am Ende des Pfades \\(A\\)–\\(\\overline{B}\\)?",
             "antworten": ["\\(P(A\\cap\\overline{B})=0{,}56\\)", "\\(P(A\\cap\\overline{B})=1{,}04\\)", "\\(P(A\\cap\\overline{B})=0{,}192\\)", "\\(P(A\\cap\\overline{B})=0{,}3\\)"],
             "fehler": ["Endwahrscheinlichkeit zum A-Ast addiert", "A-Ast und bekannten Endwert multipliziert", "Bedingten Astwert statt Endwahrscheinlichkeit angegeben"],
             "vorlage": {
-                "frage": "Unter \\(A\\) enden zwei Pfade. Es gilt \\(P(A)=[[a]]\\) und \\(P(A\\cap B)=[[e]]\\). Welche zweite Endwahrscheinlichkeit fehlt?",
+                "frage": "In einem Baumdiagramm mit \\(A\\) auf der ersten und \\(B\\) auf der zweiten Stufe gilt \\(P(A)=[[a]]\\) und \\(P(A\\cap B)=[[e]]\\). Welche Wahrscheinlichkeit steht am Ende des Pfades \\(A\\)–\\(\\overline{B}\\)?",
                 "antworten": ["\\(P(A\\cap\\overline{B})=[[r]]\\)","\\(P(A\\cap\\overline{B})=[[f1]]\\)","\\(P(A\\cap\\overline{B})=[[f2]]\\)","\\(P(A\\cap\\overline{B})=[[f3]]\\)"]
             },
             "rechnung": {"r": "a-e", "f1": "a+e", "f2": "a*e", "f3": "e/a"},

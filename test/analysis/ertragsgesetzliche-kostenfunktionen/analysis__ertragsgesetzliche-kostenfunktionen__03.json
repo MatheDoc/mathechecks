@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Welche Koordinate des Tiefpunkts von \\(k_v\\) ist das Betriebsminimum \\(BM\\)?",
+            "frage": "Welche Koordinate des Tiefpunkts der variablen Stückkostenfunktion \\(k_v\\) ist das Betriebsminimum (BM)?",
             "antworten": [
                 "die \\(x\\)-Koordinate",
                 "die \\(y\\)-Koordinate",
@@ -15,7 +15,7 @@
             ]
         },
         {
-            "frage": "Welche Koordinate des Tiefpunkts von \\(k_v\\) ist die kurzfristige Preisuntergrenze \\(KPU\\)?",
+            "frage": "Welche Koordinate des Tiefpunkts der variablen Stückkostenfunktion \\(k_v\\) ist die kurzfristige Preisuntergrenze (KPU)?",
             "antworten": [
                 "die \\(y\\)-Koordinate",
                 "die \\(x\\)-Koordinate",
@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Welche Koordinate des Tiefpunkts von \\(k\\) ist das Betriebsoptimum \\(BO\\)?",
+            "frage": "Welche Koordinate des Tiefpunkts der Stückkostenfunktion \\(k\\) ist das Betriebsoptimum (BO)?",
             "antworten": [
                 "die \\(x\\)-Koordinate",
                 "die \\(y\\)-Koordinate",
@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Welche Koordinate des Tiefpunkts von \\(k\\) ist die langfristige Preisuntergrenze \\(LPU\\)?",
+            "frage": "Welche Koordinate des Tiefpunkts der Stückkostenfunktion \\(k\\) ist die langfristige Preisuntergrenze (LPU)?",
             "antworten": [
                 "die \\(y\\)-Koordinate",
                 "die \\(x\\)-Koordinate",
@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Welche Kennzahl ist die positive \\(x\\)-Koordinate eines Schnittpunkts von \\(K'\\) und \\(k_v\\)?",
+            "frage": "Die Graphen der Grenzkosten \\(K'\\) und der variablen Stückkosten \\(k_v\\) schneiden sich bei einer positiven Menge. Wie heißt diese Menge?",
             "antworten": [
                 "das Betriebsminimum \\(BM\\)",
                 "das Betriebsoptimum \\(BO\\)",
@@ -71,7 +71,7 @@
             ]
         },
         {
-            "frage": "Welche Kennzahl ist die \\(x\\)-Koordinate des Schnittpunkts von \\(K'\\) und \\(k\\)?",
+            "frage": "Die Graphen der Grenzkosten \\(K'\\) und der Stückkosten \\(k\\) schneiden sich bei einer positiven Menge. Wie heißt diese Menge?",
             "antworten": [
                 "das Betriebsoptimum \\(BO\\)",
                 "das Betriebsminimum \\(BM\\)",
@@ -85,7 +85,7 @@
             ]
         },
         {
-            "frage": "Woran erkennt man den Übergang vom degressiven zum progressiven Kostenanstieg am Graphen von \\(K'\\)?",
+            "frage": "Woran erkennt man den Übergang vom degressiven zum progressiven Kostenanstieg am Graphen der Grenzkosten \\(K'\\)?",
             "antworten": [
                 "am Tiefpunkt von \\(K'\\)",
                 "am Hochpunkt von \\(K'\\)",
@@ -127,7 +127,7 @@
             ]
         },
         {
-            "frage": "Der Tiefpunkt von \\(k_v\\) ist \\(T(5\\mid8)\\). Wie groß ist die kurzfristige Preisuntergrenze?",
+            "frage": "Der Tiefpunkt der variablen Stückkostenfunktion \\(k_v\\) ist \\(T(5\\mid8)\\). Wie groß ist die kurzfristige Preisuntergrenze?",
             "antworten": [
                 "\\(KPU=8\\)",
                 "\\(KPU=5\\)",
@@ -140,7 +140,7 @@
                 "Minimum von \\(k_v\\) der langfristigen statt der kurzfristigen Preisuntergrenze zugeordnet"
             ],
             "vorlage": {
-                "frage": "Der Tiefpunkt von \\(k_v\\) ist \\(T([[x]]\\mid[[y]])\\). Wie groß ist die kurzfristige Preisuntergrenze?",
+                "frage": "Der Tiefpunkt der variablen Stückkostenfunktion \\(k_v\\) ist \\(T([[x]]\\mid[[y]])\\). Wie groß ist die kurzfristige Preisuntergrenze?",
                 "antworten": ["\\(KPU=[[y]]\\)","\\(KPU=[[x]]\\)","\\(BM=[[y]]\\)","\\(LPU=[[y]]\\)"]
             },
             "varianten": [

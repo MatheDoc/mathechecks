@@ -179,7 +179,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(K_v(t)=50+4t\). Für welchen Wert von \(t\) betragen die gesamten variablen Kosten 70 GE?</p>]]></text>
+      <text><![CDATA[<p>Die gesamten variablen Kosten sind \(K_v(t)=50+4t\). Für welchen Wert von \(t\) betragen sie 70 GE?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus einer Bedingung folgt \(t=7\), zulässig ist aber nur \(0\le t\le5\). Was ist das Ergebnis?</p>]]></text>
+      <text><![CDATA[<p>Eine Bedingung an die Produktion führt auf \(t=7\), zulässig ist aber nur \(0\le t\le5\). Ist die Bedingung erfüllbar? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,25 +256,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Bedingung ist im zulässigen Bereich nicht erfüllbar.</p>]]></text>
+      <text><![CDATA[<p>Nein, \(7\) liegt nicht im zulässigen Bereich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=7\) ist die gesuchte zulässige Lösung.</p>]]></text>
+      <text><![CDATA[<p>Ja, mit \(t=7\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Definitionsbereich nicht geprüft</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Man setzt stattdessen \(t=5\).</p>]]></text>
+      <text><![CDATA[<p>Ja, mit \(t=5\), dem größten zulässigen Wert.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Unzulässige Lösung eigenmächtig auf obere Grenze geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Man setzt stattdessen \(t=0\).</p>]]></text>
+      <text><![CDATA[<p>Ja, mit \(t=0\), dem kleinsten zulässigen Wert.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Unzulässige Lösung eigenmächtig auf untere Grenze geändert</p>]]></text>
       </feedback>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gleichung liefert \(t=2{,}5\), eine Produktionsmenge ist \(m_3=t\), und alle Produktionsmengen müssen ganzzahlig sein. Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Eine Bedingung führt auf die Produktionsmenge \(t=2{,}5\), alle Mengen müssen aber ganzzahlig sein. Ist die Bedingung erfüllbar? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,25 +309,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Bedingung ist nicht exakt mit ganzzahligen Produktionsmengen erfüllbar.</p>]]></text>
+      <text><![CDATA[<p>Nein, \(2{,}5\) ist keine ganze Zahl.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=2{,}5\) ist ohne weitere Prüfung zulässig.</p>]]></text>
+      <text><![CDATA[<p>Ja, mit \(t=2{,}5\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ganzzahligkeitsbedingung nicht geprüft</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Man rundet immer auf \(t=3\).</p>]]></text>
+      <text><![CDATA[<p>Ja, aufgerundet mit \(t=3\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nicht exakte Lösung durch Aufrunden erzwungen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Man rundet immer auf \(t=2\).</p>]]></text>
+      <text><![CDATA[<p>Ja, abgerundet mit \(t=2\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nicht exakte Lösung durch Abrunden erzwungen</p>]]></text>
       </feedback>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(m_1=10+t\) und \(m_2=8-t\). Für welches \(t\) gilt \(m_1=2m_2\)?</p>]]></text>
+      <text><![CDATA[<p>Für die Produktionsmengen zweier Endprodukte gilt \(m_1=10+t\) und \(m_2=8-t\). Für welches \(t\) gilt \(m_1=2m_2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für den Produktionsvektor gilt \(\vec{m}=\begin{pmatrix}5+t\\9-2t\\t\end{pmatrix}\). Für welche zulässigen \(t\) beträgt die Gesamtmenge 14 ME?</p>]]></text>
+      <text><![CDATA[<p>Für die Produktionsmengen zweier Endprodukte gilt \(m_1=5+t\) und \(m_2=9-t\). Für welche zulässigen \(t\) beträgt die Gesamtmenge 14 ME?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(E(t)=100+5t\) und \(0\le t\le8\). Für welchen zulässigen Wert beträgt der Erlös 130 GE?</p>]]></text>
+      <text><![CDATA[<p>Für den Erlös gilt \(E(t)=100+5t\) und \(0\le t\le8\). Für welchen zulässigen Wert beträgt er 130 GE?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(\vec{m}=\begin{pmatrix}2+t\\10-t\end{pmatrix}\) wurde \(t=4\) bestimmt. Welcher Produktionsvektor folgt?</p>]]></text>
+      <text><![CDATA[<p>Für den Produktionsvektor \(\vec{m}=\begin{pmatrix}2+t\\10-t\end{pmatrix}\) wurde \(t=4\) bestimmt. Wie lautet der Produktionsvektor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

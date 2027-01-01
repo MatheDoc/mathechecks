@@ -20,7 +20,7 @@
       <text>analysis__produktlebenszyklus__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(u(t)=(2t+5)\cdot e^{-t}+3\). Welchem Wert nähert sich der Umsatz langfristig?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Umsatzfunktion \(u(t)=(2t+5)\cdot e^{-t}+3\). Welchem Wert nähert sich der Umsatz langfristig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>analysis__produktlebenszyklus__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(u(t)=(t+3)\cdot e^{-t}\). Wie hoch ist der Umsatz bei der Produkteinführung?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Umsatzfunktion \(u(t)=(t+3)\cdot e^{-t}\). Wie hoch ist der Umsatz bei der Produkteinführung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>analysis__produktlebenszyklus__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(u(t)=p(t)\cdot e^{-ct}+d\) mit einem Polynom \(p\), \(c&gt;0\) und \(d&gt;0\): Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Der Umsatz ist \(u(t)=p(t)\cdot e^{-ct}+d\) mit einem Polynom \(p\), \(c&gt;0\) und \(d&gt;0\). Welchem Wert nähert er sich langfristig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Langfristig nähert sich \(u(t)\) dem Wert \(d\).</p>]]></text>
+      <text><![CDATA[<p>\(d\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ist \(p\) vom Grad 2, wächst \(u(t)\) unbegrenzt.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Angenommen, das Polynom wachse schneller, als \(e^{-ct}\) abnimmt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Langfristig nähert sich \(u(t)\) dem Wert \(p(0)+d\).</p>]]></text>
+      <text><![CDATA[<p>\(p(0)+d\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Grenzwert mit dem Anfangswert \(u(0)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Hat \(p\) eine positive Nullstelle \(T\), endet der Zyklus bei \(T\).</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle von \(p\) trotz \(d&gt;0\) als Marktaustritt gedeutet</p>]]></text>
+        <text><![CDATA[<p>Summanden \(d\) vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Er wächst unbegrenzt.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Angenommen, das Polynom wachse schneller, als \(e^{-ct}\) abnimmt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__produktlebenszyklus__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(u(t)=t(8-t)\cdot e^{-t}\). Wann erfolgt der Marktaustritt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Umsatzfunktion \(u(t)=t(8-t)\cdot e^{-t}\). Wann erfolgt der Marktaustritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>analysis__produktlebenszyklus__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(u'(4)=0\) und \(u^{\prime\prime}(4)=-3\). Was besitzt \(u\) bei \(t=4\)?</p>]]></text>
+      <text><![CDATA[<p>Für eine Umsatzfunktion \(u\) gilt \(u'(4)=0\) und \(u^{\prime\prime}(4)=-3\). Was besitzt \(u\) bei \(t=4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

@@ -20,7 +20,7 @@
       <text>lineare-algebra__matrizenrechnung__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(A\cdot X=B\) folgt für invertierbares \(A\):</p>]]></text>
+      <text><![CDATA[<p>Löse \(A\cdot X=B\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__matrizenrechnung__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(X\cdot A=B\) folgt für invertierbares \(A\):</p>]]></text>
+      <text><![CDATA[<p>Löse \(X\cdot A=B\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__matrizenrechnung__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösung gehört zu \(A\cdot X+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
+      <text><![CDATA[<p>Löse \(A\cdot X+C=B\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__matrizenrechnung__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösung gehört zu \(X\cdot A+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
+      <text><![CDATA[<p>Löse \(X\cdot A+C=B\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__matrizenrechnung__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Probe passt zur Lösung von \(X\cdot A=B\)?</p>]]></text>
+      <text><![CDATA[<p>Du hast \(X\cdot A=B\) nach \(X\) aufgelöst und die Matrix \(X\) berechnet. Wie kontrollierst du dein Ergebnis?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,13 +362,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Den berechneten Wert für \(X\) in \(X\cdot A\) einsetzen und mit \(B\) vergleichen</p>]]></text>
+      <text><![CDATA[<p>\(X\cdot A\) berechnen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(A^{-1}\cdot A\) berechnen</p>]]></text>
+      <text><![CDATA[<p>\(A^{-1}\cdot A\) berechnen und mit \(E\) vergleichen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur die Inverse, nicht die Gleichung kontrolliert</p>]]></text>
       </feedback>

@@ -338,7 +338,7 @@
       <text>lineare-algebra__matrizenrechnung__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Matrix ist quadratisch?</p>]]></text>
+      <text><![CDATA[<p>Ist eine \(2\times3\)-Matrix quadratisch? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>eine \(3\times3\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>Nein, sie hat verschieden viele Zeilen und Spalten.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine \(2\times3\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>Ja, denn sie hat mehrere Zeilen und Spalten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadratisch mit „mehrere Zeilen“ verwechselt</p>]]></text>
+        <text><![CDATA[<p>Quadratisch mit „mehrere Zeilen und Spalten“ verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine \(3\times1\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>Nein, denn sie hat keinen Eintrag null.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenvektor für quadratisch gehalten</p>]]></text>
+        <text><![CDATA[<p>Form der Matrix an ihren Einträgen festgemacht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine \(1\times3\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>Ja, denn alle Zeilen sind gleich lang.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenvektor für quadratisch gehalten</p>]]></text>
+        <text><![CDATA[<p>Eigenschaft jeder Matrix für quadratisch gehalten</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1032,7 +1032,7 @@
       <text>lineare-algebra__matrizenrechnung__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welche Matrizen ist \(A+B\) nicht definiert?</p>]]></text>
+      <text><![CDATA[<p>\(A\) ist eine \(2\times3\)-Matrix und \(B\) eine \(3\times2\)-Matrix. Ist \(A+B\) definiert? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1056,27 +1056,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\): \(2\times3\), \(B\): \(3\times2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, die Dimensionen sind verschieden.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\): \(2\times3\), \(B\): \(2\times3\)</p>]]></text>
+      <text><![CDATA[<p>Ja, beide Matrizen haben sechs Einträge.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Dimension für unpassend gehalten</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Einträge statt der Dimension verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\): \(3\times3\), \(B\): \(3\times3\)</p>]]></text>
+      <text><![CDATA[<p>Ja, \(A\) hat so viele Spalten wie \(B\) Zeilen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadratische Matrizen für unpassend gehalten</p>]]></text>
+        <text><![CDATA[<p>Bedingung der Multiplikation auf die Addition übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\): \(1\times2\), \(B\): \(1\times2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, keine der Matrizen ist quadratisch.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenvektoren für nicht addierbar gehalten</p>]]></text>
+        <text><![CDATA[<p>Quadratische Form fälschlich für die Addition verlangt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1196,7 +1196,7 @@
       <text>lineare-algebra__matrizenrechnung__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) ist eine \(2\times3\)-Matrix und \(B\) eine \(2\times2\)-Matrix. Welche Aussage zu \(A\cdot B\) stimmt?</p>]]></text>
+      <text><![CDATA[<p>\(A\) ist eine \(2\times3\)-Matrix und \(B\) eine \(2\times2\)-Matrix. Welche Dimension hat \(A\cdot B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1220,25 +1220,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) ist nicht definiert.</p>]]></text>
+      <text><![CDATA[<p>keine, das Produkt ist nicht definiert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) hat die Dimension \(2\times2\).</p>]]></text>
+      <text><![CDATA[<p>\(2\times2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nicht übereinstimmende innere Dimensionen übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) hat die Dimension \(3\times2\).</p>]]></text>
+      <text><![CDATA[<p>\(3\times2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Äußere Dimensionen trotz undefiniertem Produkt verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) hat die Dimension \(2\times3\).</p>]]></text>
+      <text><![CDATA[<p>\(2\times3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Dimension von \(A\) trotz undefiniertem Produkt übernommen</p>]]></text>
       </feedback>
@@ -1249,7 +1249,7 @@
       <text>lineare-algebra__matrizenrechnung__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A=\begin{pmatrix}1&2\end{pmatrix}\) und \(B=\begin{pmatrix}3\\4\end{pmatrix}\): Wie groß ist \(A\cdot B\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(A=\begin{pmatrix}1&2\end{pmatrix}\) und \(B=\begin{pmatrix}3\\4\end{pmatrix}\). Berechne \(A\cdot B\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1355,7 +1355,7 @@
       <text>lineare-algebra__matrizenrechnung__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Eintrag \((A\cdot B)_{23}\) entsteht aus welcher Kombination?</p>]]></text>
+      <text><![CDATA[<p>Aus welcher Zeile und welcher Spalte der Matrizen \(A\) und \(B\) entsteht der Eintrag \((A\cdot B)_{23}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1408,7 +1408,7 @@
       <text>lineare-algebra__matrizenrechnung__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage gilt im Allgemeinen für Matrizenprodukte?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind zwei \(2\times2\)-Matrizen. Gilt immer \(A\cdot B=B\cdot A\)? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1432,27 +1432,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\cdot B\neq B\cdot A\)</p>]]></text>
+      <text><![CDATA[<p>Nein, meist ändert die Reihenfolge das Ergebnis.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B=B\cdot A\)</p>]]></text>
+      <text><![CDATA[<p>Ja, wie bei der Multiplikation von Zahlen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Matrizenmultiplikation fälschlich als kommutativ angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B=A+B\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn beide haben dieselbe Dimension.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Multiplikation mit Addition verwechselt</p>]]></text>
+        <text><![CDATA[<p>Von gleicher Dimension auf Vertauschbarkeit geschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) ist immer definiert</p>]]></text>
+      <text><![CDATA[<p>Nein, eines der Produkte ist nicht definiert.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Dimensionsbedingung übersehen</p>]]></text>
+        <text><![CDATA[<p>Dimensionsbedingung falsch angewendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1461,7 +1461,7 @@
       <text>lineare-algebra__matrizenrechnung__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was gilt für eine passende Einheitsmatrix \(E\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\) ist eine Matrix, \(E\) die passende Einheitsmatrix. Wie lautet das Produkt \(A\cdot E\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1485,25 +1485,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\cdot E=A\)</p>]]></text>
+      <text><![CDATA[<p>\(A\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot E=E\)</p>]]></text>
+      <text><![CDATA[<p>\(E\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einheitsmatrix fälschlich als absorbierend angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot E=O\)</p>]]></text>
+      <text><![CDATA[<p>die Nullmatrix</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einheitsmatrix mit Nullmatrix verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot E=2A\)</p>]]></text>
+      <text><![CDATA[<p>\(2A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einheitsmatrix wie die Zahl \(2\) behandelt</p>]]></text>
       </feedback>
@@ -1678,7 +1678,7 @@
       <text>lineare-algebra__matrizenrechnung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\) und \(B=\begin{pmatrix}1&t-1\\-1&2-t\end{pmatrix}\): Für welches \(t\) ist \(B\) die Inverse von \(A\)?</p>]]></text>
+      <text><![CDATA[<p>Für zwei \(2\times2\)-Matrizen \(A\) und \(B\) gilt \(A\cdot B=\begin{pmatrix}1&t\\0&1\end{pmatrix}\). Für welches \(t\) ist \(B\) die Inverse von \(A\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1710,19 +1710,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>für jedes \(t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Diagonale von \(A\cdot B=\begin{pmatrix}1&t\\0&1\end{pmatrix}\) mit \(E_2\) verglichen</p>]]></text>
+        <text><![CDATA[<p>Nur die Diagonale von \(A\cdot B\) mit \(E_2\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(t=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(B\) selbst statt \(A\cdot B\) mit \(E_2\) verglichen</p>]]></text>
+        <text><![CDATA[<p>Eintrag oben rechts mit \(1\) statt mit \(0\) gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=2\)</p>]]></text>
+      <text><![CDATA[<p>für kein \(t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintrag \(t-1\) mit \(1\) statt \(0\) gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Übersehen, dass für \(t=0\) die Einheitsmatrix entsteht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2049,7 +2049,7 @@
       <text>lineare-algebra__matrizenrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Umformen von \((A\mid E_2)\) entsteht links eine Nullzeile. Welche Folgerung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Umformen von \((A\mid E_2)\) entsteht links eine Nullzeile. Ist \(A\) invertierbar? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2073,25 +2073,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die linke Hälfte kann nicht zu \(E_2\) werden; \(A\) ist nicht invertierbar.</p>]]></text>
+      <text><![CDATA[<p>Nein, links kann \(E_2\) nicht mehr entstehen.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die rechte Hälfte ist automatisch \(E_2\).</p>]]></text>
+      <text><![CDATA[<p>Ja, rechts steht dann schon die Inverse.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte ohne Begründung als Einheitsmatrix angesehen</p>]]></text>
+        <text><![CDATA[<p>Rechte Hälfte ohne Einheitsmatrix links als Inverse abgelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Man tauscht die Nullzeile nach oben und rechnet weiter.</p>]]></text>
+      <text><![CDATA[<p>Ja, man muss nur die Zeilen vertauschen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zeilentausch beseitigt die Nullzeile nicht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Inverse ist die Nullmatrix.</p>]]></text>
+      <text><![CDATA[<p>Ja, die Inverse ist dann die Nullmatrix.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nichtinvertierbarkeit mit Nullmatrix als Inverse verwechselt</p>]]></text>
       </feedback>
@@ -2102,7 +2102,7 @@
       <text>lineare-algebra__matrizenrechnung__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Eigenschaft verhindert sicher, dass eine Matrix eine Inverse besitzt?</p>]]></text>
+      <text><![CDATA[<p>Kann eine \(2\times3\)-Matrix eine Inverse haben? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2126,25 +2126,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie ist nicht quadratisch.</p>]]></text>
+      <text><![CDATA[<p>Nein, nur quadratische Matrizen können eine haben.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie enthält eine Null.</p>]]></text>
+      <text><![CDATA[<p>Ja, wenn kein Eintrag null ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelne Nulleinträge mit Nullzeile verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nulleinträge für das entscheidende Kriterium gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie hat negative Einträge.</p>]]></text>
+      <text><![CDATA[<p>Ja, ihre Inverse ist eine \(3\times2\)-Matrix.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen für Invertierbarkeit gehalten</p>]]></text>
+        <text><![CDATA[<p>Vertauschte Dimension für die der Inversen gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ihre Inverse enthielte Brüche.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn die Inverse enthielte Brüche.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Brüche in der Inversen sind erlaubt</p>]]></text>
       </feedback>
@@ -2266,7 +2266,7 @@
       <text>lineare-algebra__matrizenrechnung__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) für eine \(3\times3\)-Matrix: Wie viele Spalten müssen links nacheinander bearbeitet werden, damit \(E_3\) entsteht?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) steht links \(\begin{pmatrix}1&0&2\\0&1&3\\0&0&1\end{pmatrix}\). Welche Umformung macht die \(2\) oben rechts zu null?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2290,27 +2290,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-2\cdot\mathrm{III}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}+2\cdot\mathrm{III}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Spalte ausgelassen</p>]]></text>
+        <text><![CDATA[<p>Addiert statt abgezogen: oben rechts entsteht \(4\) statt \(0\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Trennspalte mitgezählt</p>]]></text>
+        <text><![CDATA[<p>Falsche Zeile verwendet: oben rechts entsteht \(-4\), und die Null daneben geht verloren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{III}-2\cdot\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spalten beider Hälften gezählt</p>]]></text>
+        <text><![CDATA[<p>Falsche Zeile verändert: die Nullen in \(\mathrm{III}\) gehen verloren</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2695,7 +2695,7 @@
       <text>lineare-algebra__matrizenrechnung__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(A\cdot X=B\) folgt für invertierbares \(A\):</p>]]></text>
+      <text><![CDATA[<p>Löse \(A\cdot X=B\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2748,7 +2748,7 @@
       <text>lineare-algebra__matrizenrechnung__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(X\cdot A=B\) folgt für invertierbares \(A\):</p>]]></text>
+      <text><![CDATA[<p>Löse \(X\cdot A=B\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2854,7 +2854,7 @@
       <text>lineare-algebra__matrizenrechnung__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösung gehört zu \(A\cdot X+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
+      <text><![CDATA[<p>Löse \(A\cdot X+C=B\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2907,7 +2907,7 @@
       <text>lineare-algebra__matrizenrechnung__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösung gehört zu \(X\cdot A+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
+      <text><![CDATA[<p>Löse \(X\cdot A+C=B\) nach \(X\) auf. Die Matrix \(A\) ist invertierbar.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3013,7 +3013,7 @@
       <text>lineare-algebra__matrizenrechnung__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Probe passt zur Lösung von \(X\cdot A=B\)?</p>]]></text>
+      <text><![CDATA[<p>Du hast \(X\cdot A=B\) nach \(X\) aufgelöst und die Matrix \(X\) berechnet. Wie kontrollierst du dein Ergebnis?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3037,13 +3037,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Den berechneten Wert für \(X\) in \(X\cdot A\) einsetzen und mit \(B\) vergleichen</p>]]></text>
+      <text><![CDATA[<p>\(X\cdot A\) berechnen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(A^{-1}\cdot A\) berechnen</p>]]></text>
+      <text><![CDATA[<p>\(A^{-1}\cdot A\) berechnen und mit \(E\) vergleichen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur die Inverse, nicht die Gleichung kontrolliert</p>]]></text>
       </feedback>

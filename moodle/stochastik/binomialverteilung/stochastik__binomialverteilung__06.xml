@@ -20,7 +20,7 @@
       <text>stochastik__binomialverteilung__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz passt zur Frage: Wie oft muss bei Trefferchance \(0{,}4\) mindestens versucht werden, damit mindestens 6 Treffer mit Wahrscheinlichkeit mindestens \(0{,}5\) auftreten?</p>]]></text>
+      <text><![CDATA[<p>Bei der Trefferwahrscheinlichkeit \(0{,}4\) sollen mit einer Wahrscheinlichkeit von mindestens \(0{,}5\) mindestens 6 Treffer auftreten. Welche Versuchsanzahl \(n\) ist gesucht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Kleinstes \(n\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>das kleinste \(n\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(p\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>das größte \(n\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchtes \(n\) durch \(p\) ersetzt</p>]]></text>
+        <text><![CDATA[<p>Mindestanzahl mit Höchstanzahl verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Größtes \(k\) mit \(P(X\geq k)\geq0{,}5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gegebene Grenze 6 als gesucht behandelt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(n\) mit \(P(X\leq6)\geq0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>das kleinste \(n\) mit \(P(X\leq6)\geq0{,}5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Mindestens 6 mit höchstens 6 verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>das kleinste \(n\) mit \(P(X\geq6)\leq0{,}5\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Mindestwahrscheinlichkeit mit Höchstwahrscheinlichkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>stochastik__binomialverteilung__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz bestimmt den Mindestanteil \(p\), sodass höchstens 12 Treffer mit Wahrscheinlichkeit höchstens \(0{,}2\) auftreten?</p>]]></text>
+      <text><![CDATA[<p>Höchstens 12 Treffer sollen mit einer Wahrscheinlichkeit von höchstens \(0{,}2\) auftreten. Schreibe diese Bedingung als Ungleichung für die Trefferzahl \(X\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Kleinstes \(p\) mit \(P(X\leq12)\leq0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\leq12)\leq0{,}2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(n\) mit \(P(X\leq12)\leq0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\geq12)\leq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchtes \(p\) durch \(n\) ersetzt</p>]]></text>
+        <text><![CDATA[<p>Höchstens 12 Treffer mit mindestens 12 Treffern verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Größtes \(k\) mit \(P(X\leq k)\leq0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\leq12)\geq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegebene Grenze als gesucht behandelt</p>]]></text>
+        <text><![CDATA[<p>Höchstwahrscheinlichkeit mit Mindestwahrscheinlichkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(p\) mit \(P(X\geq12)\leq0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X&lt;12)\leq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höchstens mit mindestens verwechselt</p>]]></text>
+        <text><![CDATA[<p>Den Wert 12 ausgeschlossen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>stochastik__binomialverteilung__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz passt zu „höchstens wie viele Treffer mit Wahrscheinlichkeit mindestens \(0{,}75\)“?</p>]]></text>
+      <text><![CDATA[<p>Mit einer Wahrscheinlichkeit von mindestens \(0{,}75\) sollen höchstens \(k\) Treffer auftreten. Schreibe diese Bedingung als Ungleichung für die Trefferzahl \(X\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Kleinstes \(k\) mit \(P(X\leq k)\geq0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\leq k)\geq0{,}75\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(n\) mit \(P(X\leq k)\geq0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\geq k)\geq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchte Grenze durch Versuchsanzahl ersetzt</p>]]></text>
+        <text><![CDATA[<p>Höchstens \(k\) Treffer mit mindestens \(k\) Treffern verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(p\) mit \(P(X\leq k)\geq0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\leq k)\leq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchte Grenze durch Trefferwahrscheinlichkeit ersetzt</p>]]></text>
+        <text><![CDATA[<p>Mindestwahrscheinlichkeit mit Höchstwahrscheinlichkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Größtes \(k\) mit \(P(X\geq k)\geq0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X=k)\geq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höchstens-Ereignis mit Mindestens-Ereignis vertauscht</p>]]></text>
+        <text><![CDATA[<p>Höchstens \(k\) Treffer mit genau \(k\) Treffern verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>stochastik__binomialverteilung__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei festem \(p\) und festem \(k\): Wie verändert sich \(P(X\geq k)\) typischerweise, wenn \(n\) wächst?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Wie verändert sich \(P(X\geq k)\) bei fester Trefferwahrscheinlichkeit \(p\) und festem \(k\), wenn die Versuchsanzahl \(n\) wächst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>stochastik__binomialverteilung__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei festem \(n,k\): Wie verändert sich \(P(X\leq k)\), wenn \(p\) wächst?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Wie verändert sich \(P(X\leq k)\) bei fester Versuchsanzahl \(n\) und festem \(k\), wenn die Trefferwahrscheinlichkeit \(p\) wächst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__binomialverteilung__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei festem \(n,p\): Wie verändert sich \(P(X\geq k)\), wenn \(k\) wächst?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Wie verändert sich \(P(X\geq k)\) bei fester Versuchsanzahl \(n\) und Trefferwahrscheinlichkeit \(p\), wenn \(k\) wächst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>stochastik__binomialverteilung__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das kleinste \(n\) mit \(P(X\geq12)\geq0{,}30\). Für \(n=23\) gilt \(0{,}28\), für \(n=24\) gilt \(0{,}35\). Welches \(n\) passt?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Gesucht ist die kleinste Versuchsanzahl \(n\) mit \(P(X\geq12)\geq0{,}30\). Für \(n=23\) gilt \(0{,}28\), für \(n=24\) gilt \(0{,}35\). Wie groß ist \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>stochastik__binomialverteilung__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das kleinste \(p\) in Hundertstelschritten mit \(P(X\leq10)\leq0{,}30\). Für \(p=0{,}16\) gilt \(0{,}33\), für \(p=0{,}17\) gilt \(0{,}25\). Welches \(p\) passt?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Gesucht ist die kleinste Trefferwahrscheinlichkeit \(p\) in Hundertstelschritten mit \(P(X\leq10)\leq0{,}30\). Für \(p=0{,}16\) gilt \(0{,}33\), für \(p=0{,}17\) gilt \(0{,}25\). Wie groß ist \(p\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>stochastik__binomialverteilung__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das größte \(k\) mit \(P(X\geq k)\geq0{,}80\). Für \(k=4\) gilt \(0{,}89\), für \(k=5\) gilt \(0{,}77\). Welches \(k\) passt?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Gesucht ist das größte \(k\) mit \(P(X\geq k)\geq0{,}80\). Für \(k=4\) gilt \(0{,}89\), für \(k=5\) gilt \(0{,}77\). Wie groß ist \(k\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>stochastik__binomialverteilung__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das größte \(n\) mit \(P(X\leq5)\geq0{,}70\). Für \(n=17\) gilt \(0{,}73\), für \(n=18\) gilt \(0{,}68\). Welches \(n\) passt?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Gesucht ist die größte Versuchsanzahl \(n\) mit \(P(X\leq5)\geq0{,}70\). Für \(n=17\) gilt \(0{,}73\), für \(n=18\) gilt \(0{,}68\). Wie groß ist \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

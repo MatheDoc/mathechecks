@@ -31,13 +31,12 @@
             "fehler": ["Die Restschuldformel setzt \\(k\\) voraus", "Die Annuitätenformel ist nach \\(n\\) schwer aufzulösen", "Es geht um ein Darlehen"]
         },
         {
-            "frage": "Ein Darlehen von 50 000 € zu 4 % soll mit 2 000 € jährlich getilgt werden. Was ist das Problem?",
-            "antworten": ["Die Annuität deckt genau die Zinsen, die Schuld sinkt nie", "Die Annuität ist zu hoch", "Es gibt kein Problem", "Der Zinssatz ist zu niedrig"],
-            "fehler": ["Die Annuität ist zu niedrig", "Die Zinsen im ersten Jahr betragen 2 000 €, es bleibt nichts zur Tilgung", "Der Zinssatz ist nicht das Problem"],
+            "frage": "Ein Darlehen von 50 000 € wird mit 4 % verzinst, jährlich werden 2 000 € gezahlt. Wie entwickelt sich die Schuld?",
+            "antworten": ["Sie bleibt gleich, die Zahlung deckt nur die Zinsen.","Sie sinkt jedes Jahr um 2 000 €.","Sie wächst jedes Jahr.","Sie sinkt, aber jedes Jahr langsamer."],
+            "fehler": ["Zahlung vollständig als Tilgung gedeutet","Zinsen höher als die Zahlung eingeschätzt","Nicht erkannt, dass keine Tilgung übrig bleibt"],
             "vorlage": {
-                "frage": "Ein Darlehen von [[kt]] € zu [[pt]] % soll mit [[at]] € jährlich getilgt werden. Was ist das Problem?",
-                "antworten": ["Die Annuität deckt genau die Zinsen, die Schuld sinkt nie","Die Annuität ist zu hoch","Es gibt kein Problem","Der Zinssatz ist zu niedrig"],
-                "fehler": ["Die Annuität ist zu niedrig","Die Zinsen im ersten Jahr betragen [[at]] €, es bleibt nichts zur Tilgung","Der Zinssatz ist nicht das Problem"]
+                "frage": "Ein Darlehen von [[kt]] € wird mit [[pt]] % verzinst, jährlich werden [[at]] € gezahlt. Wie entwickelt sich die Schuld?",
+                "antworten": ["Sie bleibt gleich, die Zahlung deckt nur die Zinsen.","Sie sinkt jedes Jahr um [[at]] €.","Sie wächst jedes Jahr.","Sie sinkt, aber jedes Jahr langsamer."]
             },
             "varianten": [
                 {"kt": "50 000", "pt": "4", "at": "2 000"},
@@ -49,9 +48,9 @@
             ]
         },
         {
-            "frage": "Was ist ein Signalwort für die Annuität im Aufgabentext?",
-            "antworten": ["„gleich hohe Jahresraten“", "„Restschuld“", "„Laufzeit“", "„Zinssatz“"],
-            "fehler": ["Das deutet auf \\(RK_k\\) hin", "Das deutet auf \\(n\\) hin", "Das deutet auf \\(p\\) hin"]
+            "frage": "In einer Darlehensaufgabe ist von „gleich hohen Jahresraten“ die Rede. Welche Größe ist gemeint?",
+            "antworten": ["die Annuität","die Restschuld","die Tilgung","die Zinsen"],
+            "fehler": ["Jährliche Zahlung mit der verbleibenden Schuld verwechselt","Jahresrate mit ihrem Tilgungsanteil verwechselt","Jahresrate mit ihrem Zinsanteil verwechselt"]
         },
         {
             "frage": "Ein Annuitätendarlehen über 100 000 € zu 5 % wird mit einer Annuität von 10 000 € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \\(n\\)?",

@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "\\(\\vec{k}_R\\), \\(\\vec{k}_Z\\), \\(\\vec{k}_E\\) sind die variablen Kosten je ME der Rohstoffe, Zwischen- und Endprodukte. Welche Formel beschreibt den Vektor der variablen Stückkosten?",
+            "frage": "\\(\\vec{k}_R\\), \\(\\vec{k}_Z\\), \\(\\vec{k}_E\\) sind die variablen Kosten je ME der Rohstoffe, Zwischen- und Endprodukte. Dazu sind \\(RE\\) (Rohstoff-Endprodukt) und \\(ZE\\) (Zwischenprodukt-Endprodukt) bekannt. Welche Formel beschreibt den Vektor der variablen Stückkosten?",
             "antworten": ["\\(\\vec{k}_v=\\vec{k}_R\\cdot RE+\\vec{k}_Z\\cdot ZE+\\vec{k}_E\\)", "\\(K_v=\\vec{k}_R\\cdot RE+\\vec{k}_Z\\cdot ZE+\\vec{k}_E\\)", "\\(\\vec{k}_v=\\vec{k}_R+\\vec{k}_Z+\\vec{k}_E\\)", "\\(\\vec{k}_v=\\vec{k}_R\\cdot RZ+\\vec{k}_Z\\cdot RE+\\vec{k}_E\\)"],
             "fehler": ["Vektor der Stückkosten mit gesamten variablen Kosten verwechselt", "Produktionsbedarf der Kostenanteile ignoriert", "RE und ZE den falschen Kostenstufen zugeordnet"]
         },
@@ -122,16 +122,16 @@
             ]
         },
         {
-            "frage": "Welche Zuordnung ist fachlich richtig?",
+            "frage": "Wofür stehen bei Produktionsprozessen die Abkürzungen \\(\\vec{k}_v\\) und \\(K_v\\)?",
             "antworten": ["\\(\\vec{k}_v\\): variable Stückkosten; \\(K_v\\): gesamte variable Kosten", "\\(\\vec{k}_v\\): gesamte variable Kosten; \\(K_v\\): variable Stückkosten", "\\(\\vec{k}_v\\): Fixkosten; \\(K_v\\): Gesamtkosten", "\\(\\vec{k}_v\\): Verkaufspreise; \\(K_v\\): Erlös"],
             "fehler": ["Stückgröße und Gesamtgröße vertauscht", "Variable Kosten mit Fix- und Gesamtkosten verwechselt", "Kosten mit Preisen und Erlös verwechselt"]
         },
         {
-            "frage": "Es gelten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}4&6\\end{pmatrix}\\), \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}3&2\\end{pmatrix}\\) und \\(\\vec{k}_E=\\begin{pmatrix}1&5\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{k}_v\\) der variablen Stückkosten?",
+            "frage": "Je ME der Endprodukte betragen die Rohstoffkosten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}4&6\\end{pmatrix}\\), die Kosten der Zwischenprodukte \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}3&2\\end{pmatrix}\\) und die Kosten der Endproduktfertigung \\(\\vec{k}_E=\\begin{pmatrix}1&5\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{k}_v\\) der variablen Stückkosten?",
             "antworten": ["\\(\\begin{pmatrix}8&13\\end{pmatrix}\\)", "\\(\\begin{pmatrix}7&8\\end{pmatrix}\\)", "\\(\\begin{pmatrix}12&60\\end{pmatrix}\\)", "\\(\\begin{pmatrix}13&8\\end{pmatrix}\\)"],
             "fehler": ["Kosten \\(\\vec{k}_E\\) der Endprodukte nicht addiert", "Alle Komponenten miteinander multipliziert", "Komponenten vertauscht"],
             "vorlage": {
-                "frage": "Es gelten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}[[a1]]&[[a2]]\\end{pmatrix}\\), \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}[[b1]]&[[b2]]\\end{pmatrix}\\) und \\(\\vec{k}_E=\\begin{pmatrix}[[c1]]&[[c2]]\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{k}_v\\) der variablen Stückkosten?",
+                "frage": "Je ME der Endprodukte betragen die Rohstoffkosten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}[[a1]]&[[a2]]\\end{pmatrix}\\), die Kosten der Zwischenprodukte \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}[[b1]]&[[b2]]\\end{pmatrix}\\) und die Kosten der Endproduktfertigung \\(\\vec{k}_E=\\begin{pmatrix}[[c1]]&[[c2]]\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{k}_v\\) der variablen Stückkosten?",
                 "antworten": ["\\(\\begin{pmatrix}[[r1]]&[[r2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[s1]]&[[s2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[p1]]&[[p2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[r2]]&[[r1]]\\end{pmatrix}\\)"]
             },
             "rechnung": {"r1": "a1+b1+c1", "r2": "a2+b2+c2", "s1": "a1+b1", "s2": "a2+b2", "p1": "a1*b1*c1", "p2": "a2*b2*c2"},

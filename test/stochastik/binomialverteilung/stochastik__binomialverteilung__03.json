@@ -100,7 +100,7 @@
             ]
         },
         {
-            "frage": "Ein Würfel wird 20-mal geworfen, Treffer bedeutet „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Welcher Ansatz passt?",
+            "frage": "Ein Würfel wird 20-mal geworfen, Treffer bedeutet „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Gib den Ansatz mit \\(n\\) und \\(p\\) an.",
             "antworten": ["\\(P(X\\leq3)\\) mit \\(n=20\\) und \\(p=\\frac{1}{6}\\)","\\(P(X\\leq3)\\) mit \\(n=3\\) und \\(p=\\frac{1}{6}\\)","\\(P(X\\geq3)\\) mit \\(n=20\\) und \\(p=\\frac{1}{6}\\)","\\(P(X\\leq3)\\) mit \\(n=20\\) und \\(p=\\frac{5}{6}\\)"],
             "fehler": ["Intervallgrenze als Versuchsanzahl eingesetzt","Höchstens mit mindestens verwechselt","Nietenwahrscheinlichkeit statt Trefferwahrscheinlichkeit verwendet"]
         },

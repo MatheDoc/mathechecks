@@ -126,7 +126,7 @@
       <text>lineare-algebra__matrizenrechnung__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) ist eine \(2\times3\)-Matrix und \(B\) eine \(2\times2\)-Matrix. Welche Aussage zu \(A\cdot B\) stimmt?</p>]]></text>
+      <text><![CDATA[<p>\(A\) ist eine \(2\times3\)-Matrix und \(B\) eine \(2\times2\)-Matrix. Welche Dimension hat \(A\cdot B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,25 +150,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) ist nicht definiert.</p>]]></text>
+      <text><![CDATA[<p>keine, das Produkt ist nicht definiert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) hat die Dimension \(2\times2\).</p>]]></text>
+      <text><![CDATA[<p>\(2\times2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nicht übereinstimmende innere Dimensionen übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) hat die Dimension \(3\times2\).</p>]]></text>
+      <text><![CDATA[<p>\(3\times2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Äußere Dimensionen trotz undefiniertem Produkt verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) hat die Dimension \(2\times3\).</p>]]></text>
+      <text><![CDATA[<p>\(2\times3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Dimension von \(A\) trotz undefiniertem Produkt übernommen</p>]]></text>
       </feedback>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__matrizenrechnung__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A=\begin{pmatrix}1&2\end{pmatrix}\) und \(B=\begin{pmatrix}3\\4\end{pmatrix}\): Wie groß ist \(A\cdot B\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(A=\begin{pmatrix}1&2\end{pmatrix}\) und \(B=\begin{pmatrix}3\\4\end{pmatrix}\). Berechne \(A\cdot B\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__matrizenrechnung__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Eintrag \((A\cdot B)_{23}\) entsteht aus welcher Kombination?</p>]]></text>
+      <text><![CDATA[<p>Aus welcher Zeile und welcher Spalte der Matrizen \(A\) und \(B\) entsteht der Eintrag \((A\cdot B)_{23}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__matrizenrechnung__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage gilt im Allgemeinen für Matrizenprodukte?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind zwei \(2\times2\)-Matrizen. Gilt immer \(A\cdot B=B\cdot A\)? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\cdot B\neq B\cdot A\)</p>]]></text>
+      <text><![CDATA[<p>Nein, meist ändert die Reihenfolge das Ergebnis.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B=B\cdot A\)</p>]]></text>
+      <text><![CDATA[<p>Ja, wie bei der Multiplikation von Zahlen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Matrizenmultiplikation fälschlich als kommutativ angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B=A+B\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn beide haben dieselbe Dimension.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Multiplikation mit Addition verwechselt</p>]]></text>
+        <text><![CDATA[<p>Von gleicher Dimension auf Vertauschbarkeit geschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot B\) ist immer definiert</p>]]></text>
+      <text><![CDATA[<p>Nein, eines der Produkte ist nicht definiert.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Dimensionsbedingung übersehen</p>]]></text>
+        <text><![CDATA[<p>Dimensionsbedingung falsch angewendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__matrizenrechnung__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was gilt für eine passende Einheitsmatrix \(E\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\) ist eine Matrix, \(E\) die passende Einheitsmatrix. Wie lautet das Produkt \(A\cdot E\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\cdot E=A\)</p>]]></text>
+      <text><![CDATA[<p>\(A\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot E=E\)</p>]]></text>
+      <text><![CDATA[<p>\(E\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einheitsmatrix fälschlich als absorbierend angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot E=O\)</p>]]></text>
+      <text><![CDATA[<p>die Nullmatrix</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einheitsmatrix mit Nullmatrix verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\cdot E=2A\)</p>]]></text>
+      <text><![CDATA[<p>\(2A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einheitsmatrix wie die Zahl \(2\) behandelt</p>]]></text>
       </feedback>

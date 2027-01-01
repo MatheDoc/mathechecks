@@ -142,18 +142,9 @@
             ]
         },
         {
-            "frage": "Die mittlere Änderungsrate auf einem Intervall ist negativ. Welche Aussage folgt daraus?",
-            "antworten": [
-                "Der Funktionswert nimmt im Intervall insgesamt ab.",
-                "Der Funktionswert ist überall im Intervall negativ.",
-                "Der Graph fällt an jeder Stelle des Intervalls.",
-                "Die Intervallgrenzen sind beide negativ."
-            ],
-            "fehler": [
-                "Vorzeichen der Änderungsrate mit Vorzeichen der Funktionswerte verwechselt",
-                "Negative mittlere Änderung fälschlich als durchgehend fallenden Verlauf gedeutet",
-                "Vorzeichen der Änderungsrate auf die Intervallgrenzen übertragen"
-            ]
+            "frage": "Die mittlere Änderungsrate von \\(f\\) auf \\([a;b]\\) ist negativ. Fällt der Graph von \\(f\\) dann im ganzen Intervall? Begründe.",
+            "antworten": ["Nicht unbedingt, sicher ist nur \\(f(b)<f(a)\\).","Ja, denn alle Funktionswerte sind negativ.","Ja, denn die Steigung ist überall negativ.","Nein, denn \\(a\\) und \\(b\\) sind negativ."],
+            "fehler": ["Vorzeichen der Änderungsrate mit Vorzeichen der Funktionswerte verwechselt","Negative mittlere Änderung fälschlich als durchgehend fallenden Verlauf gedeutet","Vorzeichen der Änderungsrate auf die Intervallgrenzen übertragen"]
         },
         {
             "frage": "Für den Weg \\(s(t)\\) gilt \\(s(2)=6\\,\\mathrm{m}\\) und \\(s(5)=18\\,\\mathrm{m}\\), mit \\(t\\) in Sekunden. Wie groß ist die durchschnittliche Geschwindigkeit zwischen diesen Zeitpunkten?",

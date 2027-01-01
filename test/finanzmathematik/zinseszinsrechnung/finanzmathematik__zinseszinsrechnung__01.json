@@ -26,11 +26,11 @@
             "fehler": ["Das wäre lineare Verzinsung ohne Zinseszins", "Zinsfaktor wird multipliziert, nicht addiert", "Basis und Exponent vertauscht"]
         },
         {
-            "frage": "Ein Kapital von \\(1\\,000\\) € wird 2 Jahre lang mit \\(10\\,\\%\\) pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Wie hoch ist \\(K_2\\)?",
+            "frage": "Ein Kapital von \\(1\\,000\\) € wird 2 Jahre lang mit \\(10\\,\\%\\) pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Wie hoch ist das Kapital danach?",
             "antworten": ["\\(1\\,210\\) €", "\\(1\\,200\\) €", "\\(1\\,100\\) €", "\\(1\\,020{,}10\\) €"],
             "fehler": ["Zinseszins im zweiten Jahr nicht berücksichtigt", "Nur ein Jahr verzinst", "Zinssatz durch 1 000 statt durch 100 geteilt"],
             "vorlage": {
-                "frage": "Ein Kapital von \\([[k]]\\) € wird 2 Jahre lang mit \\([[p]]\\,\\%\\) pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Wie hoch ist \\(K_2\\)?",
+                "frage": "Ein Kapital von \\([[k]]\\) € wird 2 Jahre lang mit \\([[p]]\\,\\%\\) pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Wie hoch ist das Kapital danach?",
                 "antworten": ["\\([[r]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"r": "k*(1+p/100)**2", "f1": "k*(1+2*p/100)", "f2": "k*(1+p/100)", "f3": "k*(1+p/1000)**2"},
@@ -45,17 +45,17 @@
             ]
         },
         {
-            "frage": "Gesucht ist \\(K_0\\) bei bekanntem \\(K_n\\), \\(q\\) und \\(n\\). Welche Umformung ist richtig?",
+            "frage": "Löse \\(K_n=K_0\\cdot q^n\\) nach dem Anfangskapital \\(K_0\\) auf.",
             "antworten": ["\\(K_0 = \\dfrac{K_n}{q^n}\\)", "\\(K_0 = K_n \\cdot q^n\\)", "\\(K_0 = K_n - q^n\\)", "\\(K_0 = \\dfrac{q^n}{K_n}\\)"],
             "fehler": ["Aufgezinst statt abgezinst", "Zinsfaktor wird dividiert, nicht subtrahiert", "Zähler und Nenner vertauscht"]
         },
         {
-            "frage": "Aus \\(K_0 \\cdot q^n = K_n\\) soll der Zinsfaktor \\(q\\) bestimmt werden. Welcher Rechenschritt führt zum Ziel?",
+            "frage": "Löse \\(K_0\\cdot q^n=K_n\\) nach dem Zinsfaktor \\(q\\) auf.",
             "antworten": ["\\(q = \\sqrt[n]{\\dfrac{K_n}{K_0}}\\)", "\\(q = \\dfrac{K_n}{K_0 \\cdot n}\\)", "\\(q = \\log_n(K_n / K_0)\\)", "\\(q = \\left(\\dfrac{K_n}{K_0}\\right)^n\\)"],
             "fehler": ["Division durch n löst keine Potenz auf", "Der Logarithmus wird gebraucht, wenn n gesucht ist", "Potenzieren statt Wurzelziehen"]
         },
         {
-            "frage": "Aus \\(q^n = 2\\) soll \\(n\\) bestimmt werden. Welcher Ausdruck ist richtig?",
+            "frage": "Löse \\(q^n=2\\) nach \\(n\\) auf.",
             "antworten": ["\\(n = \\log_q(2)\\)", "\\(n = \\log_2(q)\\)", "\\(n = \\dfrac{2}{q}\\)", "\\(n = \\sqrt[q]{2}\\)"],
             "fehler": ["Basis und Argument des Logarithmus vertauscht", "Division löst keine Potenz auf", "Wurzelziehen löst nach der Basis auf, nicht nach dem Exponenten"]
         },
@@ -78,11 +78,11 @@
             ]
         },
         {
-            "frage": "Aus \\(q = 1{,}0425\\) ergibt sich welcher Zinssatz \\(p\\)?",
+            "frage": "Der Zinsfaktor ist \\(q=1{,}0425\\). Wie groß ist der Zinssatz \\(p\\)?",
             "antworten": ["\\(4{,}25\\,\\%\\)", "\\(1{,}0425\\,\\%\\)", "\\(42{,}5\\,\\%\\)", "\\(0{,}0425\\,\\%\\)"],
             "fehler": ["Zinsfaktor direkt als Zinssatz gelesen", "Um eine Stelle zu viel verschoben", "Nicht mit 100 multipliziert"],
             "vorlage": {
-                "frage": "Aus \\(q = [[q]]\\) ergibt sich welcher Zinssatz \\(p\\)?",
+                "frage": "Der Zinsfaktor ist \\(q=[[q]]\\). Wie groß ist der Zinssatz \\(p\\)?",
                 "antworten": ["\\([[p]]\\,\\%\\)","\\([[q]]\\,\\%\\)","\\([[f2]]\\,\\%\\)","\\([[f3]]\\,\\%\\)"]
             },
             "rechnung": {"p": "(q-1)*100", "f2": "(q-1)*1000", "f3": "q-1"},
@@ -98,12 +98,12 @@
             ]
         },
         {
-            "frage": "\\(K_0 = 5\\,000\\) €, \\(q = 1{,}04\\), \\(n = 8\\). Welche Größe ist gesucht, wenn gefragt wird: „Über welchen Betrag kann man nach 8 Jahren verfügen?“",
+            "frage": "Anfangskapital \\(K_0=5\\,000\\) €, Zinsfaktor \\(q=1{,}04\\) und Laufzeit \\(n=8\\) Jahre sind bekannt. Gefragt ist: „Über welchen Betrag kann man nach 8 Jahren verfügen?“ Welche Größe ist gesucht?",
             "antworten": ["\\(K_n\\)", "\\(K_0\\)", "\\(n\\)", "\\(p\\)"],
             "fehler": ["Das Anfangskapital ist bereits gegeben", "Die Laufzeit ist bereits gegeben", "Der Zinssatz ist bereits gegeben"]
         },
         {
-            "frage": "Ein Kapital \\(K_0\\) wird \\(n\\) Jahre mit Zinseszins angelegt. Was gibt \\(K_0 \\cdot q^n - K_0\\) an?",
+            "frage": "Ein Kapital \\(K_0\\) wird \\(n\\) Jahre mit Zinseszins angelegt. Der Zinsfaktor ist \\(q\\). Was gibt \\(K_0 \\cdot q^n - K_0\\) an?",
             "antworten": ["die gesamten Zinsen in \\(n\\) Jahren", "die Zinsen im \\(n\\)-ten Jahr", "das Endkapital \\(K_n\\)", "den Zinsfaktor \\(q\\)"],
             "fehler": ["Gesamtzinsen mit den Zinsen eines einzelnen Jahres verwechselt", "Das Startkapital ist bereits abgezogen", "Der Zinsfaktor ist keine Geldgröße"]
         }

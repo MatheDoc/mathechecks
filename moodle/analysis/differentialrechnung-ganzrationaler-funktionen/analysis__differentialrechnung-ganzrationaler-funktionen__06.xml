@@ -20,7 +20,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f'\) liegt bei \(x=2\) oberhalb der x-Achse. Welche Aussage über \(f\) gilt dort?</p>]]></text>
+      <text><![CDATA[<p>Der Graph der Ableitung \(f'\) liegt bei \(x=2\) oberhalb der x-Achse. Wie verläuft der Graph von \(f\) dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f\) steigt bei \(x=2\).</p>]]></text>
+      <text><![CDATA[<p>Er steigt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) fällt bei \(x=2\).</p>]]></text>
+      <text><![CDATA[<p>Er fällt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positives Vorzeichen von \(f'\) als fallenden Verlauf gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) hat bei \(x=2\) eine waagrechte Tangente.</p>]]></text>
+      <text><![CDATA[<p>Er hat eine waagrechte Tangente.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positive Ableitung mit einer Ableitung gleich null verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(2)\) ist positiv.</p>]]></text>
+      <text><![CDATA[<p>Er liegt oberhalb der x-Achse.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der Ableitung auf den Funktionswert übertragen</p>]]></text>
       </feedback>
@@ -73,7 +73,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f'\) liegt bei \(x=-1\) unterhalb der x-Achse. Welche Aussage über \(f\) gilt dort?</p>]]></text>
+      <text><![CDATA[<p>Der Graph der Ableitung \(f'\) liegt bei \(x=-1\) unterhalb der x-Achse. Wie verläuft der Graph von \(f\) dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,25 +97,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f\) fällt bei \(x=-1\).</p>]]></text>
+      <text><![CDATA[<p>Er fällt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) steigt bei \(x=-1\).</p>]]></text>
+      <text><![CDATA[<p>Er steigt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negatives Vorzeichen von \(f'\) als steigenden Verlauf gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(-1)\) ist negativ.</p>]]></text>
+      <text><![CDATA[<p>Er liegt unterhalb der x-Achse.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der Ableitung auf den Funktionswert übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) hat bei \(x=-1\) eine waagrechte Tangente.</p>]]></text>
+      <text><![CDATA[<p>Er hat eine waagrechte Tangente.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negative Ableitung mit einer Ableitung gleich null verwechselt</p>]]></text>
       </feedback>
@@ -179,7 +179,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>An welcher Stelle verläuft der Graph von \(f\) am steilsten?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(0)=0\), \(f'(1)=3\), \(f'(2)=-2\) und \(f'(4)=-5\). An welcher dieser vier Stellen verläuft der Graph von \(f\) am steilsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,25 +203,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(x=4\) mit \(f'(4)=-5\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=1\) mit \(f'(1)=3\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur die größte positive Ableitung statt des größten Betrags gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=2\) mit \(f'(2)=-2\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negative Steigung mit kleinerem Betrag gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=0\) mit \(f'(0)=0\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Waagrechte Tangente als besonders steil gedeutet</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage beschreibt \(f'(x)=0\) graphisch richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\). Was bedeutet das für den Graphen von \(f\) an der Stelle \(x_0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Graph von \(f\) hat bei \(x\) eine waagrechte Tangente.</p>]]></text>
+      <text><![CDATA[<p>Er hat dort eine waagrechte Tangente.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(f\) schneidet bei \(x\) die x-Achse.</p>]]></text>
+      <text><![CDATA[<p>Er schneidet dort die x-Achse.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle der Ableitung mit Nullstelle der Funktion verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(f\) hat bei \(x\) die Steigung \(1\).</p>]]></text>
+      <text><![CDATA[<p>Er hat dort die Steigung \(1\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ableitungswert null als Steigung eins gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(f'\) hat bei \(x\) einen Extrempunkt.</p>]]></text>
+      <text><![CDATA[<p>Er hat dort sicher einen Hoch- oder Tiefpunkt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle von \(f'\) ohne Grundlage als Extrempunkt von \(f'\) gedeutet</p>]]></text>
+        <text><![CDATA[<p>Möglichkeit eines Sattelpunkts übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>

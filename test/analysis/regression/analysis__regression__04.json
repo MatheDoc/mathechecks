@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Was muss vor der Regression mit dem GTR geschehen?",
+            "frage": "Was muss vor einer Regression mit dem grafikfähigen Taschenrechner (GTR) geschehen?",
             "antworten": ["Die \\(x\\)- und \\(y\\)-Daten werden in Listen eingegeben.", "Die Daten werden zuerst nach den \\(y\\)-Werten sortiert.", "Die Regressionsfunktion wird vorher erraten.", "Das Bestimmtheitsmaß wird als Datenwert eingegeben."],
             "fehler": ["Sortierung der Daten fälschlich als Voraussetzung angesehen", "Berechnungsergebnis statt Datengrundlage vorausgesetzt", "Ausgabewert des GTR fälschlich als Eingabedatum behandelt"]
         },
@@ -11,7 +11,7 @@
             "fehler": ["Koeffizienten \\(a\\) und \\(c\\) vertauscht", "Minuszeichen von \\(b\\) nicht übernommen", "Koeffizienten \\(a\\) und \\(b\\) vertauscht"]
         },
         {
-            "frage": "Welche Funktionsform gehört zur quadratischen Regression?",
+            "frage": "Welche Form hat die Funktionsgleichung bei einer quadratischen Regression?",
             "antworten": ["\\(f(x)=ax^2+bx+c\\)", "\\(f(x)=ax+b\\)", "\\(f(x)=ax^3+bx^2+cx+d\\)", "\\(f(x)=a\\cdot e^{bx}\\)"],
             "fehler": ["Lineare statt quadratische Form gewählt", "Kubische statt quadratische Form gewählt", "Exponentielle statt quadratische Form gewählt"]
         },
@@ -21,7 +21,7 @@
             "fehler": ["Niedriges Bestimmtheitsmaß als gute Anpassung gedeutet", "Bestimmtheitsmaß fälschlich als Anteil getroffener Punkte gedeutet", "Bedeutung von \\(R^2=1\\) auf einen kleineren Wert übertragen"]
         },
         {
-            "frage": "Welche Funktionsform gehört zur exponentiellen Regression?",
+            "frage": "Welche Form hat die Funktionsgleichung bei einer exponentiellen Regression?",
             "antworten": ["\\(f(x)=a\\cdot e^{bx}\\)", "\\(f(x)=ax+b\\)", "\\(f(x)=ax^2+bx+c\\)", "\\(f(x)=ax^3+bx^2+cx+d\\)"],
             "fehler": ["Lineare statt exponentielle Form gewählt", "Quadratische statt exponentielle Form gewählt", "Kubische statt exponentielle Form gewählt"]
         },

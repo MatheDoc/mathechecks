@@ -338,7 +338,7 @@
       <text>lineare-algebra__matrizenrechnung__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Matrix ist quadratisch?</p>]]></text>
+      <text><![CDATA[<p>Ist eine \(2\times3\)-Matrix quadratisch? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>eine \(3\times3\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>Nein, sie hat verschieden viele Zeilen und Spalten.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine \(2\times3\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>Ja, denn sie hat mehrere Zeilen und Spalten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadratisch mit „mehrere Zeilen“ verwechselt</p>]]></text>
+        <text><![CDATA[<p>Quadratisch mit „mehrere Zeilen und Spalten“ verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine \(3\times1\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>Nein, denn sie hat keinen Eintrag null.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenvektor für quadratisch gehalten</p>]]></text>
+        <text><![CDATA[<p>Form der Matrix an ihren Einträgen festgemacht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine \(1\times3\)-Matrix</p>]]></text>
+      <text><![CDATA[<p>Ja, denn alle Zeilen sind gleich lang.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenvektor für quadratisch gehalten</p>]]></text>
+        <text><![CDATA[<p>Eigenschaft jeder Matrix für quadratisch gehalten</p>]]></text>
       </feedback>
     </answer>
   </question>

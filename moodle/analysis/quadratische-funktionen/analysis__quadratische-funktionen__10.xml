@@ -20,7 +20,7 @@
       <text>analysis__quadratische-funktionen__10-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind der Scheitelpunkt \(S(2\mid3)\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?</p>]]></text>
+      <text><![CDATA[<p>Von einer Parabel sind der Scheitelpunkt \(S(2\mid3)\) und ein weiterer Punkt gegeben. Welche Ansatzform ist am günstigsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>analysis__quadratische-funktionen__10-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind die Nullstellen \(x_1=-1\) und \(x_2=4\). Welche Ansatzform ist am günstigsten?</p>]]></text>
+      <text><![CDATA[<p>Von einer Parabel sind die Nullstellen \(x_1=-1\) und \(x_2=4\) sowie ein weiterer Punkt gegeben. Welche Ansatzform ist am günstigsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>analysis__quadratische-funktionen__10-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind drei Punkte einer Parabel. Welche Ansatzform liefert beim Einsetzen direkt drei lineare Gleichungen für \(a,b,c\)?</p>]]></text>
+      <text><![CDATA[<p>Von einer Parabel sind drei beliebige Punkte gegeben, gesucht sind die Koeffizienten \(a\), \(b\) und \(c\). Mit welchem Ansatz für \(f(x)\) beginnst du?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>analysis__quadratische-funktionen__10-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Scheitelpunkt ist \(S(-2\mid5)\). Welcher Scheitelpunktansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(-2\mid5)\). Der Öffnungsfaktor \(a\) ist unbekannt. Wie lautet der Ansatz in Scheitelpunktform?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>analysis__quadratische-funktionen__10-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Angabe reicht allein noch nicht aus, um eine quadratische Funktion eindeutig zu bestimmen?</p>]]></text>
+      <text><![CDATA[<p>Von einer quadratischen Funktion sind nur die beiden Nullstellen bekannt. Ist sie damit eindeutig bestimmt? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>zwei Nullstellen</p>]]></text>
+      <text><![CDATA[<p>Nein, der Öffnungsfaktor \(a\) ist noch unbekannt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Scheitelpunkt und ein weiterer Punkt</p>]]></text>
+      <text><![CDATA[<p>Ja, denn der Scheitelpunkt liegt genau dazwischen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit Scheitelpunkt und weiterem Punkt den bestimmbaren Öffnungsfaktor übersehen</p>]]></text>
+        <text><![CDATA[<p>Aus der Scheitelstelle auf den ganzen Scheitelpunkt geschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>zwei Nullstellen und ein weiterer Punkt</p>]]></text>
+      <text><![CDATA[<p>Ja, denn durch zwei Punkte ist der Graph festgelegt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den zusätzlichen Punkt zur Bestimmung des Öffnungsfaktors nicht berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Eigenschaft einer Geraden auf Parabeln übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>drei geeignete Punkte</p>]]></text>
+      <text><![CDATA[<p>Nein, eine dritte Nullstelle fehlt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die drei unabhängigen Punktbedingungen für \(a,b,c\) unterschätzt</p>]]></text>
+        <text><![CDATA[<p>Höchstzahl der Nullstellen nicht beachtet</p>]]></text>
       </feedback>
     </answer>
   </question>

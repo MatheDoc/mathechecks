@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Ein Einzelwahrscheinlichkeits-Histogramm hat bei \\(k=3\\) die Balkenhöhe \\(0{,}24\\). Was ist \\(P(X=3)\\)?",
+            "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) hat der Balken bei \\(k=3\\) die Höhe \\(0{,}24\\). Wie groß ist \\(P(X=3)\\)?",
             "antworten": ["\\(0{,}24\\)","\\(0{,}76\\)","\\(0{,}48\\)","\\(0{,}08\\)"],
             "fehler": ["Gegenwahrscheinlichkeit gebildet","Balkenhöhe verdoppelt","Balkenhöhe durch Trefferzahl geteilt"],
             "vorlage": {
-                "frage": "Ein Einzelwahrscheinlichkeits-Histogramm hat bei \\(k=[[k]]\\) die Balkenhöhe \\([[h]]\\). Was ist \\(P(X=[[k]])\\)?",
+                "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) hat der Balken bei \\(k=[[k]]\\) die Höhe \\([[h]]\\). Wie groß ist \\(P(X=[[k]])\\)?",
                 "antworten": ["\\([[h]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"f1": "1-h", "f2": "2*h", "f3": "h/k"},
@@ -19,11 +19,11 @@
             ]
         },
         {
-            "frage": "Die Einzelbalken bei \\(k=2,3,4\\) haben die Höhen \\(0{,}15;0{,}25;0{,}20\\). Wie groß ist \\(P(2\\leq X\\leq4)\\)?",
+            "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=2,3,4\\) die Höhen \\(0{,}15;0{,}25;0{,}20\\). Wie groß ist \\(P(2\\leq X\\leq4)\\)?",
             "antworten": ["\\(0{,}60\\)","\\(0{,}25\\)","\\(0{,}40\\)","\\(0{,}10\\)"],
             "fehler": ["Nur den mittleren Balken verwendet","Balken bei 4 vergessen","Größten und kleinsten Balken subtrahiert"],
             "vorlage": {
-                "frage": "Die Einzelbalken bei \\(k=[[k1]],[[k2]],[[k3]]\\) haben die Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P([[k1]]\\leq X\\leq[[k3]])\\)?",
+                "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=[[k1]],[[k2]],[[k3]]\\) die Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P([[k1]]\\leq X\\leq[[k3]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Nur den mittleren Balken verwendet","Balken bei [[k3]] vergessen","Größten und kleinsten Balken subtrahiert"]
             },
@@ -37,11 +37,11 @@
             ]
         },
         {
-            "frage": "Die Einzelbalken bei \\(k=5,6,7\\) sind \\(0{,}18;0{,}12;0{,}05\\). Wie groß ist \\(P(X\\geq6)\\), wenn für größere \\(k\\) keine Balkenhöhe mehr positiv ist?",
+            "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=5,6,7\\) die Höhen \\(0{,}18;0{,}12;0{,}05\\). Wie groß ist \\(P(X\\geq6)\\), wenn es für größere \\(k\\) keine Balken gibt?",
             "antworten": ["\\(0{,}17\\)","\\(0{,}30\\)","\\(0{,}12\\)","\\(0{,}95\\)"],
             "fehler": ["Balken bei 5 statt bei 7 einbezogen","Nur den Balken bei 6 verwendet","Gegenwahrscheinlichkeit zum Balken bei 7 gebildet"],
             "vorlage": {
-                "frage": "Die Einzelbalken bei \\(k=[[k1]],[[k2]],[[k3]]\\) sind \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X\\geq[[k2]])\\), wenn für größere \\(k\\) keine Balkenhöhe mehr positiv ist?",
+                "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=[[k1]],[[k2]],[[k3]]\\) die Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X\\geq[[k2]])\\), wenn es für größere \\(k\\) keine Balken gibt?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Balken bei [[k1]] statt bei [[k3]] einbezogen","Nur den Balken bei [[k2]] verwendet","Gegenwahrscheinlichkeit zum Balken bei [[k3]] gebildet"]
             },
@@ -55,11 +55,11 @@
             ]
         },
         {
-            "frage": "Die Einzelbalken bei \\(k=0,1,2\\) sind \\(0{,}10;0{,}30;0{,}40\\). Wie groß ist \\(P(X<2)\\)?",
+            "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=0,1,2\\) die Höhen \\(0{,}10;0{,}30;0{,}40\\). Wie groß ist \\(P(X<2)\\)?",
             "antworten": ["\\(0{,}40\\)","\\(0{,}80\\)","\\(0{,}30\\)","\\(0{,}20\\)"],
             "fehler": ["Balken bei 2 trotz strenger Grenze einbezogen","Nur den Balken bei 1 verwendet","Restwahrscheinlichkeit statt Balkensumme gebildet"],
             "vorlage": {
-                "frage": "Die Einzelbalken bei \\(k=0,1,2\\) sind \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X<2)\\)?",
+                "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=0,1,2\\) die Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X<2)\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a+b", "f1": "a+b+c", "f3": "1-(a+b+c)"},
@@ -77,11 +77,11 @@
             "fehler": ["Einzel- mit kumulierter Wahrscheinlichkeit verwechselt","Balken als obere Restwahrscheinlichkeit gedeutet","Wert \\(k\\) fälschlich ausgeschlossen"]
         },
         {
-            "frage": "Einzelbalken: bei \\(k=1\\) Höhe \\(0{,}2\\), bei \\(k=2\\) Höhe \\(0{,}3\\). Wie groß ist \\(P(1\\leq X<3)\\)?",
+            "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) hat der Balken bei \\(k=1\\) die Höhe \\(0{,}2\\) und der bei \\(k=2\\) die Höhe \\(0{,}3\\). Wie groß ist \\(P(1\\leq X<3)\\)?",
             "antworten": ["\\(0{,}5\\)","\\(0{,}3\\)","\\(0{,}1\\)","\\(0{,}06\\)"],
             "fehler": ["Nur den Balken bei 2 verwendet","Balkenhöhen subtrahiert","Balkenhöhen multipliziert"],
             "vorlage": {
-                "frage": "Einzelbalken: bei \\(k=1\\) Höhe \\([[a]]\\), bei \\(k=2\\) Höhe \\([[b]]\\). Wie groß ist \\(P(1\\leq X<3)\\)?",
+                "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) hat der Balken bei \\(k=1\\) die Höhe \\([[a]]\\) und der bei \\(k=2\\) die Höhe \\([[b]]\\). Wie groß ist \\(P(1\\leq X<3)\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a+b", "f2": "b-a", "f3": "a*b"},
@@ -95,11 +95,11 @@
             ]
         },
         {
-            "frage": "Einzelbalken: \\(P(X=0)=0{,}1\\), \\(P(X=1)=0{,}4\\), \\(P(X=2)=0{,}3\\). Wie groß ist \\(P(X\\leq1)\\)?",
+            "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=0,1,2\\) die Höhen \\(0{,}1;0{,}4;0{,}3\\). Wie groß ist \\(P(X\\leq1)\\)?",
             "antworten": ["\\(0{,}5\\)","\\(0{,}4\\)","\\(0{,}8\\)","\\(0{,}3\\)"],
             "fehler": ["Nur den Balken bei 1 verwendet","Balken bei 2 zusätzlich einbezogen","Nur den Balken bei 2 verwendet"],
             "vorlage": {
-                "frage": "Einzelbalken: \\(P(X=0)=[[a]]\\), \\(P(X=1)=[[b]]\\), \\(P(X=2)=[[c]]\\). Wie groß ist \\(P(X\\leq1)\\)?",
+                "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=0,1,2\\) die Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X\\leq1)\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[f2]]\\)","\\([[c]]\\)"]
             },
             "rechnung": {"r": "a+b", "f2": "a+b+c"},
@@ -112,28 +112,29 @@
             ]
         },
         {
-            "frage": "Einzelbalken bei \\(k=3\\) und \\(k=4\\) haben die Höhen \\(0{,}22\\) und \\(0{,}18\\). Welche Summe liefert \\(P(3\\leq X\\leq4)\\)?",
-            "antworten": ["\\(0{,}22+0{,}18\\)","\\(0{,}22-0{,}18\\)","\\(1-0{,}22\\)","\\(0{,}22\\cdot0{,}18\\)"],
-            "fehler": ["Einzelbalken subtrahiert","Gegenwahrscheinlichkeit eines Balkens gebildet","Einzelbalken multipliziert"],
+            "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=4\\) und \\(k=5\\) die Höhen \\(0{,}22\\) und \\(0{,}18\\). Wie groß ist die Wahrscheinlichkeit, dass \\(X\\) weder \\(4\\) noch \\(5\\) ist?",
+            "antworten": ["\\(0{,}6\\)","\\(0{,}4\\)","\\(0{,}78\\)","\\(0{,}82\\)"],
+            "fehler": ["Wahrscheinlichkeit des Gegenereignisses angegeben","Nur den ersten Balken abgezogen","Nur den zweiten Balken abgezogen"],
             "vorlage": {
-                "frage": "Einzelbalken bei \\(k=[[k]]\\) und \\(k=[[kp]]\\) haben die Höhen \\([[a]]\\) und \\([[b]]\\). Welche Summe liefert \\(P([[k]]\\leq X\\leq[[kp]])\\)?",
-                "antworten": ["\\([[a]]+[[b]]\\)","\\([[a]]-[[b]]\\)","\\(1-[[a]]\\)","\\([[a]]\\cdot[[b]]\\)"]
+                "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) haben die Balken bei \\(k=[[k]]\\) und \\(k=[[kp]]\\) die Höhen \\([[a]]\\) und \\([[b]]\\). Wie groß ist die Wahrscheinlichkeit, dass \\(X\\) weder \\([[k]]\\) noch \\([[kp]]\\) ist?",
+                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[t]]\\)","\\([[u]]\\)"]
             },
-            "rechnung": {"kp": "k+1"},
+            "rechnung": {"kp": "k+1", "r": "1-a-b", "s": "a+b", "t": "1-a", "u": "1-b"},
             "varianten": [
-                {"k": "3", "a": "0{,}22", "b": "0{,}18", "kp": "4"},
-                {"k": "2", "a": "0{,}25", "b": "0{,}15", "kp": "3"},
-                {"k": "5", "a": "0{,}12", "b": "0{,}08", "kp": "6"},
-                {"k": "4", "a": "0{,}20", "b": "0{,}16", "kp": "5"},
-                {"k": "6", "a": "0{,}14", "b": "0{,}09", "kp": "7"}
+                {"k": "4", "a": "0{,}22", "b": "0{,}18", "kp": "5", "r": "0{,}6", "s": "0{,}4", "t": "0{,}78", "u": "0{,}82"},
+                {"k": "2", "a": "0{,}25", "b": "0{,}15", "kp": "3", "r": "0{,}6", "s": "0{,}4", "t": "0{,}75", "u": "0{,}85"},
+                {"k": "3", "a": "0{,}2", "b": "0{,}1", "kp": "4", "r": "0{,}7", "s": "0{,}3", "t": "0{,}8", "u": "0{,}9"},
+                {"k": "5", "a": "0{,}3", "b": "0{,}25", "kp": "6", "r": "0{,}45", "s": "0{,}55", "t": "0{,}7", "u": "0{,}75"},
+                {"k": "6", "a": "0{,}15", "b": "0{,}1", "kp": "7", "r": "0{,}75", "s": "0{,}25", "t": "0{,}85", "u": "0{,}9"},
+                {"k": "1", "a": "0{,}35", "b": "0{,}25", "kp": "2", "r": "0{,}4", "s": "0{,}6", "t": "0{,}65", "u": "0{,}75"}
             ]
         },
         {
-            "frage": "Die einzigen positiven Einzelbalken liegen bei \\(k=0,1,2\\) mit Höhen \\(0{,}25;0{,}50;0{,}25\\). Wie groß ist \\(P(X>0)\\)?",
+            "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) gibt es nur Balken bei \\(k=0,1,2\\) mit den Höhen \\(0{,}25;0{,}50;0{,}25\\). Wie groß ist \\(P(X>0)\\)?",
             "antworten": ["\\(0{,}75\\)","\\(0{,}25\\)","\\(0{,}50\\)","\\(1\\)"],
             "fehler": ["Nur den ausgeschlossenen Balken bei 0 gewählt","Nur den Balken bei 1 gewählt","Balken bei 0 trotz strenger Grenze einbezogen"],
             "vorlage": {
-                "frage": "Die einzigen positiven Einzelbalken liegen bei \\(k=0,1,2\\) mit Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X>0)\\)?",
+                "frage": "In einem Histogramm der Einzelwahrscheinlichkeiten \\(P(X=k)\\) gibt es nur Balken bei \\(k=0,1,2\\) mit den Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X>0)\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[a]]\\)","\\([[b]]\\)","\\(1\\)"]
             },
             "rechnung": {"r": "b+c"},
@@ -147,11 +148,11 @@
             ]
         },
         {
-            "frage": "Welche Balken werden für \\(P(2<X\\leq5)\\) in einer Einzeldarstellung addiert?",
+            "frage": "Welche Balken addierst du für \\(P(2<X\\leq5)\\) in einem Histogramm der Einzelwahrscheinlichkeiten?",
             "antworten": ["Die Balken bei \\(3,4,5\\)","Die Balken bei \\(2,3,4,5\\)","Die Balken bei \\(3,4\\)","Nur der Balken bei \\(5\\)"],
             "fehler": ["Ausgeschlossene Untergrenze 2 einbezogen","Eingeschlossene Obergrenze 5 ausgelassen","Intervallwahrscheinlichkeit auf einen Einzelbalken reduziert"],
             "vorlage": {
-                "frage": "Welche Balken werden für \\(P([[a]]<X\\leq[[b]])\\) in einer Einzeldarstellung addiert?",
+                "frage": "Welche Balken addierst du für \\(P([[a]]<X\\leq[[b]])\\) in einem Histogramm der Einzelwahrscheinlichkeiten?",
                 "antworten": ["Die Balken bei \\([[a1]],[[a2]],[[b]]\\)","Die Balken bei \\([[a]],[[a1]],[[a2]],[[b]]\\)","Die Balken bei \\([[a1]],[[a2]]\\)","Nur der Balken bei \\([[b]]\\)"],
                 "fehler": ["Ausgeschlossene Untergrenze [[a]] einbezogen","Eingeschlossene Obergrenze [[b]] ausgelassen","Intervallwahrscheinlichkeit auf einen Einzelbalken reduziert"]
             },

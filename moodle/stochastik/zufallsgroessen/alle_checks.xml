@@ -391,7 +391,7 @@
       <text>stochastik__zufallsgroessen__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Verteilungstabelle stehen die Wahrscheinlichkeiten \(0{,}5\), \(0{,}3\) und \(0{,}1\). Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße hat vier mögliche Werte. Drei der Wahrscheinlichkeiten sind \(0{,}5\), \(0{,}3\) und \(0{,}1\). Wie groß ist die vierte?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Es fehlt eine Wahrscheinlichkeit von \(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Tabelle ist vollständig</p>]]></text>
+      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summenbedingung nicht geprüft</p>]]></text>
+        <text><![CDATA[<p>Nur die bekannten Wahrscheinlichkeiten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es fehlt eine Wahrscheinlichkeit von \(0{,}9\)</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe statt Ergänzung zu 1</p>]]></text>
+        <text><![CDATA[<p>Angenommen, die bekannten Wahrscheinlichkeiten ergäben schon \(1\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Werte müssen addiert \(0\) ergeben</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich nicht bestimmen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeiten mit Werten verwechselt</p>]]></text>
+        <text><![CDATA[<p>Summe aller Wahrscheinlichkeiten nicht verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -646,7 +646,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der negativen Ausprägung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Die beiden Wahrscheinlichkeiten vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1408,7 +1408,7 @@
       <text>stochastik__zufallsgroessen__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Spiel kostet 1 € Einsatz, die Auszahlung \(A\) hat \(E(A)=1\). Was gilt?</p>]]></text>
+      <text><![CDATA[<p>Ein Spiel kostet 1 € Einsatz, der Erwartungswert der Auszahlung beträgt 1 €. Ist das Spiel fair? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1432,25 +1432,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Das Spiel ist fair</p>]]></text>
+      <text><![CDATA[<p>Ja, Einsatz und erwartete Auszahlung sind gleich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Spiel begünstigt den Betreiber</p>]]></text>
+      <text><![CDATA[<p>Nein, der Betreiber behält den Einsatz.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fairness falsch eingeschätzt</p>]]></text>
+        <text><![CDATA[<p>Erwartete Auszahlung nicht gegengerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Spiel begünstigt die Spielenden</p>]]></text>
+      <text><![CDATA[<p>Nein, die Spielenden gewinnen im Mittel 1 €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fairness falsch eingeschätzt</p>]]></text>
+        <text><![CDATA[<p>Einsatz nicht abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei jedem Spiel wird 1 € ausgezahlt</p>]]></text>
+      <text><![CDATA[<p>Ja, denn bei jedem Spiel wird 1 € ausgezahlt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erwartungswert als sicherer Wert gedeutet</p>]]></text>
       </feedback>
@@ -1567,7 +1567,7 @@
       <text>stochastik__zufallsgroessen__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Zufallsgrößen haben denselben Erwartungswert, aber unterschiedliche Standardabweichungen. Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Zwei Zufallsgrößen haben denselben Erwartungswert, aber unterschiedliche Standardabweichungen. Worin unterscheiden sie sich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1591,25 +1591,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie haben denselben langfristigen Mittelwert, aber unterschiedlich starke Schwankungen</p>]]></text>
+      <text><![CDATA[<p>in der Streuung um den Erwartungswert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie haben unterschiedliche Mittelwerte</p>]]></text>
+      <text><![CDATA[<p>im langfristigen Mittelwert</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleiche Erwartungswerte ignoriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie besitzen dieselbe Verteilung</p>]]></text>
+      <text><![CDATA[<p>gar nicht, sie haben dieselbe Verteilung</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleiche Lage und gleiche Verteilung verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die mit größerer Standardabweichung hat sicher größere Einzelwerte</p>]]></text>
+      <text><![CDATA[<p>darin, welche sicher die größeren Werte liefert</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Stärkere Streuung als sichere Größenordnung jedes Einzelwerts gedeutet</p>]]></text>
       </feedback>
@@ -1731,7 +1731,7 @@
       <text>stochastik__zufallsgroessen__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein unbekannter Wert \(x\) hat die Wahrscheinlichkeit \(0{,}39\). Welcher Term gehört in die Erwartungswertgleichung?</p>]]></text>
+      <text><![CDATA[<p>Ein Wert \(x\) einer Zufallsgröße hat die Wahrscheinlichkeit \(0{,}39\). Welchen Summanden liefert er zum Erwartungswert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1784,7 +1784,7 @@
       <text>stochastik__zufallsgroessen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie groß ist \((-5)\cdot0{,}05+1\cdot0{,}09+4\cdot0{,}1\)?</p>]]></text>
+      <text><![CDATA[<p>Berechne \((-5)\cdot0{,}05+1\cdot0{,}09+4\cdot0{,}1\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1837,7 +1837,7 @@
       <text>stochastik__zufallsgroessen__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(E(X)=-0{,}93\), der unbekannte Beitrag ist \(0{,}39x\), die bekannten Beiträge ergeben \(0{,}24\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Bei der Berechnung des Erwartungswerts \(E(X)=-0{,}93\) ergeben die bekannten Werte zusammen \(0{,}24\). Der fehlende Wert \(x\) hat die Wahrscheinlichkeit \(0{,}39\). Welche Gleichung gilt für \(x\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1890,7 +1890,7 @@
       <text>stochastik__zufallsgroessen__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(-0{,}93=0{,}39x+0{,}24\) folgt welcher Zwischenschritt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Gleichung \(-0{,}93=0{,}39x+0{,}24\). Welche Gleichung entsteht, wenn du auf beiden Seiten \(0{,}24\) subtrahierst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>stochastik__zufallsgroessen__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Verteilung fehlen eine Wahrscheinlichkeit und ein Wert \(x\), \(E(X)\) ist gegeben. Warum wird zuerst die fehlende Wahrscheinlichkeit bestimmt?</p>]]></text>
+      <text><![CDATA[<p>In einer Wahrscheinlichkeitsverteilung fehlen eine Wahrscheinlichkeit und ein Wert \(x\), der Erwartungswert ist gegeben. Was bestimmst du zuerst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2020,27 +2020,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie wird für den zugehörigen Term der Erwartungswertgleichung benötigt</p>]]></text>
+      <text><![CDATA[<p>die fehlende Wahrscheinlichkeit</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Erwartungswert darf vorher nicht bekannt sein</p>]]></text>
+      <text><![CDATA[<p>den fehlenden Wert \(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegebenen Erwartungswert fälschlich als Hindernis angesehen</p>]]></text>
+        <text><![CDATA[<p>Übersehen, dass für \(x\) alle Wahrscheinlichkeiten nötig sein können</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeiten müssen ganzzahlig sein</p>]]></text>
+      <text><![CDATA[<p>die Standardabweichung</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeiten fälschlich auf ganze Zahlen beschränkt</p>]]></text>
+        <text><![CDATA[<p>Nicht benötigte Kennzahl gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der fehlende Wert ist immer gleich der Wahrscheinlichkeit</p>]]></text>
+      <text><![CDATA[<p>Die Reihenfolge ist egal.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert und Wahrscheinlichkeit gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Abhängigkeit der beiden Schritte nicht erkannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2049,7 +2049,7 @@
       <text>stochastik__zufallsgroessen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Betreiber eines Glücksspiels nimmt pro Spiel im Mittel \(0{,}35\) € ein. Welche Gleichung gilt für den Gewinn \(X\) der Spielenden in €?</p>]]></text>
+      <text><![CDATA[<p>Der Betreiber eines Glücksspiels macht pro Spiel im Mittel \(0{,}35\) € Gewinn. Welche Gleichung gilt für den Gewinn \(X\) der Spielenden in €?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2081,7 +2081,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E(X)=0{,}35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einnahme des Betreibers als Gewinn der Spielenden übernommen</p>]]></text>
+        <text><![CDATA[<p>Gewinn des Betreibers als Gewinn der Spielenden übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2093,7 +2093,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E(X)=0{,}65\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einnahme wie eine Gegenwahrscheinlichkeit von 1 abgezogen</p>]]></text>
+        <text><![CDATA[<p>Gewinn wie eine Gegenwahrscheinlichkeit von 1 abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2266,7 +2266,7 @@
       <text>stochastik__zufallsgroessen__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die fehlende Wahrscheinlichkeit \(x\) gehört zum Wert \(-1\), die fehlende Wahrscheinlichkeit \(y\) zum Wert \(4\). Welche Terme stehen in der Erwartungswertgleichung?</p>]]></text>
+      <text><![CDATA[<p>In einer Wahrscheinlichkeitsverteilung gehört die fehlende Wahrscheinlichkeit \(x\) zum Wert \(-1\), die fehlende Wahrscheinlichkeit \(y\) zum Wert \(4\). Welche Terme stehen in der Erwartungswertgleichung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>stochastik__zufallsgroessen__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie groß ist \((-4)\cdot0{,}15+(-2)\cdot0{,}27+1\cdot0{,}08\)?</p>]]></text>
+      <text><![CDATA[<p>Berechne \((-4)\cdot0{,}15+(-2)\cdot0{,}27+1\cdot0{,}08\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2372,7 +2372,7 @@
       <text>stochastik__zufallsgroessen__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Erwartungswertgleichung lautet \(0{,}29=-1{,}06-x+4y\). Welche Gleichung entsteht nach Zusammenfassen der Zahlen?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Gleichung \(0{,}29=-1{,}06-x+4y\). Bringe \(-1{,}06\) auf die andere Seite und fasse zusammen.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

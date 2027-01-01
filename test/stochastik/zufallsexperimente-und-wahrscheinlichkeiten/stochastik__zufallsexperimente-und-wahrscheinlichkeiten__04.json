@@ -30,9 +30,9 @@
             "fehler": ["Ausgleich erwartet, aber die Münze hat kein Gedächtnis", "Serie als Trend gedeutet", "Ausgleich als sicher angenommen"]
         },
         {
-            "frage": "Ein Würfel zeigt bei 6 000 Würfen 1 500 Sechsen. Was folgt daraus?",
-            "antworten": ["Er ist vermutlich nicht fair.", "Nichts, das kann immer Zufall sein.", "Er ist fair, Abweichungen sind normal.", "Jetzt kommen weniger Sechsen."],
-            "fehler": ["Lange Reihe wie eine kurze beurteilt", "Deutliche Abweichung trotz vieler Würfe übersehen", "Ausgleichsvorstellung"]
+            "frage": "Ein Würfel zeigt bei 6 000 Würfen 1 500 Sechsen. Ist er vermutlich fair? Begründe.",
+            "antworten": ["Nein, zu erwarten wären etwa 1 000 Sechsen.","Ja, solche Abweichungen sind auch dann normal.","Ja, das gleicht sich bei weiteren Würfen aus.","Nein, ein fairer Würfel zeigt genau 1 000 Sechsen."],
+            "fehler": ["Deutliche Abweichung trotz vieler Würfe übersehen","Ausgleichsvorstellung: Abweichung werde später durch weniger Sechsen ausgeglichen","Erwarteten Wert als sicher angenommen"]
         },
         {
             "frage": "Ein fairer Würfel wird 600-mal geworfen. Mit wie vielen Sechsen ist ungefähr zu rechnen?",
@@ -52,14 +52,14 @@
             ]
         },
         {
-            "frage": "Ein fairer Würfel wird 600-mal geworfen. Welche Aussage über die Anzahl der Sechsen ist richtig?",
-            "antworten": ["Sie liegt ungefähr bei 100, aber selten genau bei 100.", "Sie beträgt genau 100.", "Sie beträgt mindestens 100.", "Sie kann nicht vorhergesagt werden, auch nicht ungefähr."],
-            "fehler": ["Erwarteten Wert als sicher angenommen", "Erwarteten Wert als Untergrenze gedeutet", "Gesetz der großen Zahlen ignoriert"]
+            "frage": "Ein fairer Würfel wird 600-mal geworfen. Wie viele Sechsen treten dabei auf?",
+            "antworten": ["ungefähr 100, aber selten genau 100","genau 100","mindestens 100","Das ist auch ungefähr nicht vorhersagbar."],
+            "fehler": ["Erwarteten Wert als sicher angenommen","Erwarteten Wert als Untergrenze gedeutet","Gesetz der großen Zahlen ignoriert"]
         },
         {
-            "frage": "Ein Würfel zeigt bei 10 Würfen 4 Sechsen. Was folgt daraus?",
-            "antworten": ["Nichts Sicheres, 10 Würfe sind zu wenige.", "Der Würfel ist sicher gezinkt.", "\\(P(\\text{Sechs})=0{,}4\\)", "Jetzt kommen weniger Sechsen."],
-            "fehler": ["Kurze Reihe überbewertet", "Relative Häufigkeit einer kurzen Reihe als Wahrscheinlichkeit", "Ausgleichsvorstellung"]
+            "frage": "Ein Würfel zeigt bei 10 Würfen 4 Sechsen. Ist er deshalb gezinkt? Begründe.",
+            "antworten": ["Das ist offen, 10 Würfe sind zu wenige.","Ja, denn fair wären höchstens 2 Sechsen.","Ja, denn es gilt \\(P(\\text{Sechs})=0{,}4\\).","Nein, denn jetzt kommen weniger Sechsen."],
+            "fehler": ["Kurze Reihe überbewertet","Relative Häufigkeit einer kurzen Reihe als Wahrscheinlichkeit","Ausgleichsvorstellung"]
         },
         {
             "frage": "Bei 1 000 Würfen tritt ein Ereignis 350-mal ein. Mit wie vielen Treffern ist bei 200 weiteren Würfen etwa zu rechnen?",

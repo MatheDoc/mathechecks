@@ -338,7 +338,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Darlehen von 50 000 € zu 4 % soll mit 2 000 € jährlich getilgt werden. Was ist das Problem?</p>]]></text>
+      <text><![CDATA[<p>Ein Darlehen von 50 000 € wird mit 4 % verzinst, jährlich werden 2 000 € gezahlt. Wie entwickelt sich die Schuld?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Annuität deckt genau die Zinsen, die Schuld sinkt nie</p>]]></text>
+      <text><![CDATA[<p>Sie bleibt gleich, die Zahlung deckt nur die Zinsen.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Annuität ist zu hoch</p>]]></text>
+      <text><![CDATA[<p>Sie sinkt jedes Jahr um 2 000 €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Annuität ist zu niedrig</p>]]></text>
+        <text><![CDATA[<p>Zahlung vollständig als Tilgung gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt kein Problem</p>]]></text>
+      <text><![CDATA[<p>Sie wächst jedes Jahr.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Zinsen im ersten Jahr betragen 2 000 €, es bleibt nichts zur Tilgung</p>]]></text>
+        <text><![CDATA[<p>Zinsen höher als die Zahlung eingeschätzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Zinssatz ist zu niedrig</p>]]></text>
+      <text><![CDATA[<p>Sie sinkt, aber jedes Jahr langsamer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Zinssatz ist nicht das Problem</p>]]></text>
+        <text><![CDATA[<p>Nicht erkannt, dass keine Tilgung übrig bleibt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was ist ein Signalwort für die Annuität im Aufgabentext?</p>]]></text>
+      <text><![CDATA[<p>In einer Darlehensaufgabe ist von „gleich hohen Jahresraten“ die Rede. Welche Größe ist gemeint?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>„gleich hohe Jahresraten“</p>]]></text>
+      <text><![CDATA[<p>die Annuität</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Restschuld“</p>]]></text>
+      <text><![CDATA[<p>die Restschuld</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das deutet auf \(RK_k\) hin</p>]]></text>
+        <text><![CDATA[<p>Jährliche Zahlung mit der verbleibenden Schuld verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Laufzeit“</p>]]></text>
+      <text><![CDATA[<p>die Tilgung</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das deutet auf \(n\) hin</p>]]></text>
+        <text><![CDATA[<p>Jahresrate mit ihrem Tilgungsanteil verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Zinssatz“</p>]]></text>
+      <text><![CDATA[<p>die Zinsen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das deutet auf \(p\) hin</p>]]></text>
+        <text><![CDATA[<p>Jahresrate mit ihrem Zinsanteil verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

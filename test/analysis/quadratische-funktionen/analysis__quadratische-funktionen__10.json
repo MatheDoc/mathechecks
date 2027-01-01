@@ -1,26 +1,26 @@
 {
     "fragen": [
         {
-            "frage": "Gegeben sind der Scheitelpunkt \\(S(2\\mid3)\\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?",
+            "frage": "Von einer Parabel sind der Scheitelpunkt \\(S(2\\mid3)\\) und ein weiterer Punkt gegeben. Welche Ansatzform ist am günstigsten?",
             "antworten": ["\\(f(x)=a(x-2)^2+3\\)", "\\(f(x)=ax^2+2x+3\\)", "\\(f(x)=a(x-2)(x-3)\\)", "\\(f(x)=a(x+2)^2-3\\)"],
             "fehler": ["Scheitelkoordinaten fälschlich als Koeffizienten der Normalform eingesetzt", "Scheitelkoordinaten fälschlich als Nullstellen verwendet", "Vorzeichenregel der Scheitelpunktform bei beiden Koordinaten vertauscht"]
         },
         {
-            "frage": "Gegeben sind die Nullstellen \\(x_1=-1\\) und \\(x_2=4\\). Welche Ansatzform ist am günstigsten?",
+            "frage": "Von einer Parabel sind die Nullstellen \\(x_1=-1\\) und \\(x_2=4\\) sowie ein weiterer Punkt gegeben. Welche Ansatzform ist am günstigsten?",
             "antworten": ["\\(f(x)=a(x+1)(x-4)\\)", "\\(f(x)=a(x-1)(x+4)\\)", "\\(f(x)=a(x+1)^2+4\\)", "\\(f(x)=ax^2-x+4\\)"],
             "fehler": ["Vorzeichen in beiden Nullstellenfaktoren vertauscht", "Nullstellenangaben fälschlich als Scheitelkoordinaten eingesetzt", "Nullstellen fälschlich direkt als Koeffizienten der Normalform verwendet"]
         },
         {
-            "frage": "Gegeben sind drei Punkte einer Parabel. Welche Ansatzform liefert beim Einsetzen direkt drei lineare Gleichungen für \\(a,b,c\\)?",
+            "frage": "Von einer Parabel sind drei beliebige Punkte gegeben, gesucht sind die Koeffizienten \\(a\\), \\(b\\) und \\(c\\). Mit welchem Ansatz für \\(f(x)\\) beginnst du?",
             "antworten": ["\\(f(x)=ax^2+bx+c\\)", "\\(f(x)=a(x-d)^2+e\\)", "\\(f(x)=a(x-x_1)(x-x_2)\\)", "\\(f(x)=mx+n\\)"],
             "fehler": ["Eine Form mit den drei anderen Unbekannten \\(a,d,e\\) statt der verlangten Normalform gewählt", "Eine Form mit unbekannten Nullstellen statt der verlangten Koeffizienten gewählt", "Eine lineare statt einer quadratischen Ansatzfunktion gewählt"]
         },
         {
-            "frage": "Der Scheitelpunkt ist \\(S(-2\\mid5)\\). Welcher Scheitelpunktansatz passt?",
+            "frage": "Eine Parabel hat den Scheitelpunkt \\(S(-2\\mid5)\\). Der Öffnungsfaktor \\(a\\) ist unbekannt. Wie lautet der Ansatz in Scheitelpunktform?",
             "antworten": ["\\(f(x)=a(x+2)^2+5\\)", "\\(f(x)=a(x-2)^2+5\\)", "\\(f(x)=a(x+2)^2-5\\)", "\\(f(x)=a(x-2)(x-5)\\)"],
             "fehler": ["Vorzeichen der x-Koordinate in der Klammer nicht gewechselt", "Vorzeichen der y-Koordinate außerhalb der Klammer gewechselt", "Scheitelkoordinaten fälschlich als Nullstellen verwendet"],
             "vorlage": {
-                "frage": "Der Scheitelpunkt ist \\(S(-[[k]]\\mid[[e]])\\). Welcher Scheitelpunktansatz passt?",
+                "frage": "Eine Parabel hat den Scheitelpunkt \\(S(-[[k]]\\mid[[e]])\\). Der Öffnungsfaktor \\(a\\) ist unbekannt. Wie lautet der Ansatz in Scheitelpunktform?",
                 "antworten": ["\\(f(x)=a(x+[[k]])^2+[[e]]\\)","\\(f(x)=a(x-[[k]])^2+[[e]]\\)","\\(f(x)=a(x+[[k]])^2-[[e]]\\)","\\(f(x)=a(x-[[k]])(x-[[e]])\\)"]
             },
             "varianten": [
@@ -98,9 +98,9 @@
             ]
         },
         {
-            "frage": "Welche Angabe reicht allein noch nicht aus, um eine quadratische Funktion eindeutig zu bestimmen?",
-            "antworten": ["zwei Nullstellen", "ein Scheitelpunkt und ein weiterer Punkt", "zwei Nullstellen und ein weiterer Punkt", "drei geeignete Punkte"],
-            "fehler": ["Mit Scheitelpunkt und weiterem Punkt den bestimmbaren Öffnungsfaktor übersehen", "Den zusätzlichen Punkt zur Bestimmung des Öffnungsfaktors nicht berücksichtigt", "Die drei unabhängigen Punktbedingungen für \\(a,b,c\\) unterschätzt"]
+            "frage": "Von einer quadratischen Funktion sind nur die beiden Nullstellen bekannt. Ist sie damit eindeutig bestimmt? Begründe.",
+            "antworten": ["Nein, der Öffnungsfaktor \\(a\\) ist noch unbekannt.","Ja, denn der Scheitelpunkt liegt genau dazwischen.","Ja, denn durch zwei Punkte ist der Graph festgelegt.","Nein, eine dritte Nullstelle fehlt."],
+            "fehler": ["Aus der Scheitelstelle auf den ganzen Scheitelpunkt geschlossen","Eigenschaft einer Geraden auf Parabeln übertragen","Höchstzahl der Nullstellen nicht beachtet"]
         },
         {
             "frage": "Die Punkte \\(A(0\\mid1)\\), \\(B(1\\mid3)\\) und \\(C(-1\\mid1)\\) liegen auf \\(f(x)=ax^2+bx+c\\). Welche Gleichung stammt von \\(A\\)?",

@@ -338,7 +338,7 @@
       <text>stochastik__zufallsgroessen__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Spiel kostet 1 € Einsatz, die Auszahlung \(A\) hat \(E(A)=1\). Was gilt?</p>]]></text>
+      <text><![CDATA[<p>Ein Spiel kostet 1 € Einsatz, der Erwartungswert der Auszahlung beträgt 1 €. Ist das Spiel fair? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Das Spiel ist fair</p>]]></text>
+      <text><![CDATA[<p>Ja, Einsatz und erwartete Auszahlung sind gleich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Spiel begünstigt den Betreiber</p>]]></text>
+      <text><![CDATA[<p>Nein, der Betreiber behält den Einsatz.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fairness falsch eingeschätzt</p>]]></text>
+        <text><![CDATA[<p>Erwartete Auszahlung nicht gegengerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Spiel begünstigt die Spielenden</p>]]></text>
+      <text><![CDATA[<p>Nein, die Spielenden gewinnen im Mittel 1 €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fairness falsch eingeschätzt</p>]]></text>
+        <text><![CDATA[<p>Einsatz nicht abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei jedem Spiel wird 1 € ausgezahlt</p>]]></text>
+      <text><![CDATA[<p>Ja, denn bei jedem Spiel wird 1 € ausgezahlt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erwartungswert als sicherer Wert gedeutet</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>stochastik__zufallsgroessen__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Zufallsgrößen haben denselben Erwartungswert, aber unterschiedliche Standardabweichungen. Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Zwei Zufallsgrößen haben denselben Erwartungswert, aber unterschiedliche Standardabweichungen. Worin unterscheiden sie sich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie haben denselben langfristigen Mittelwert, aber unterschiedlich starke Schwankungen</p>]]></text>
+      <text><![CDATA[<p>in der Streuung um den Erwartungswert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie haben unterschiedliche Mittelwerte</p>]]></text>
+      <text><![CDATA[<p>im langfristigen Mittelwert</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleiche Erwartungswerte ignoriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie besitzen dieselbe Verteilung</p>]]></text>
+      <text><![CDATA[<p>gar nicht, sie haben dieselbe Verteilung</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleiche Lage und gleiche Verteilung verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die mit größerer Standardabweichung hat sicher größere Einzelwerte</p>]]></text>
+      <text><![CDATA[<p>darin, welche sicher die größeren Werte liefert</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Stärkere Streuung als sichere Größenordnung jedes Einzelwerts gedeutet</p>]]></text>
       </feedback>

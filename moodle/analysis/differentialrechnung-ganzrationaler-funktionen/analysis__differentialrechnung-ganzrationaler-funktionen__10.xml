@@ -179,7 +179,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(3)=0\) und \(f^{\prime\prime\prime}(3)=-4\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(3)=0\) und \(f^{\prime\prime\prime}(3)=-4\). Hat \(f\) bei \(x=3\) eine Wendestelle? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei \(x=3\) liegt eine Wendestelle vor.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(f^{\prime\prime\prime}(3)\neq0\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=3\) liegt keine Wendestelle vor.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(f^{\prime\prime\prime}(3)&lt;0\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Von \(f^{\prime\prime\prime}(3)&lt;0\) fälschlich auf das Fehlen einer Wendestelle geschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Bedingungen erlauben keine Entscheidung.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(f^{\prime\prime}(3)=0\) genügt schon.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den von null verschiedenen Wert der dritten Ableitung nicht als hinreichend erkannt</p>]]></text>
+        <text><![CDATA[<p>Notwendige Bedingung für ausreichend gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=-4\) liegt eine Wendestelle vor.</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich daraus nicht entscheiden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableitungswert \(-4\) mit der Wendestelle verwechselt</p>]]></text>
+        <text><![CDATA[<p>Den von null verschiedenen Wert der dritten Ableitung nicht als hinreichend erkannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(0)=0\) und \(f^{\prime\prime\prime}(0)=0\). Was folgt aus diesem Test?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(0)=0\) und \(f^{\prime\prime\prime}(0)=0\). Hat \(f\) bei \(x=0\) eine Wendestelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,25 +468,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Test erlaubt noch keine Entscheidung über eine Wendestelle.</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich daraus noch nicht entscheiden.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=0\) liegt sicher eine Wendestelle vor.</p>]]></text>
+      <text><![CDATA[<p>Ja, dort liegt sicher eine Wendestelle.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Das Versagen des hinreichenden Tests fälschlich als Bestätigung gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=0\) liegt sicher keine Wendestelle vor.</p>]]></text>
+      <text><![CDATA[<p>Nein, dort liegt sicher keine Wendestelle.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Das Versagen des hinreichenden Tests fälschlich als Ausschluss gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=0\) liegt sicher ein Hochpunkt vor.</p>]]></text>
+      <text><![CDATA[<p>Nein, dort liegt sicher ein Hochpunkt.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingungen an zweite und dritte Ableitung fälschlich als Hochpunktkriterium gedeutet</p>]]></text>
       </feedback>

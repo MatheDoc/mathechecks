@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Für \\(K_a(x)=x^3-ax^2+64x+100\\): Wie lautet die variable Stückkostenfunktion?",
+            "frage": "Wie lautet die variable Stückkostenfunktion zur Kostenfunktion \\(K_a(x)=x^3-ax^2+64x+100\\)?",
             "antworten": [
                 "\\(k_v(x)=x^2-ax+64\\)",
                 "\\(k_v(x)=x^2-ax+64+\\frac{100}{x}\\)",
@@ -15,7 +15,7 @@
             ]
         },
         {
-            "frage": "Für \\(k_v(x)=2x^2-ax+64\\) mit \\(a>0\\): Wo liegt das Betriebsminimum?",
+            "frage": "Die variable Stückkostenfunktion ist \\(k_v(x)=2x^2-ax+64\\) mit \\(a>0\\). Wo liegt das Betriebsminimum?",
             "antworten": [
                 "\\(x_{BM}=\\frac{a}{4}\\)",
                 "\\(x_{BM}=\\frac{a}{2}\\)",
@@ -56,30 +56,21 @@
             ]
         },
         {
-            "frage": "Für welche \\(a>0\\) gilt \\(64-\\frac{a^2}{4}<48\\)?",
-            "antworten": [
-                "\\(a>8\\)",
-                "\\(a<8\\)",
-                "\\(a>4\\)",
-                "\\(a>64\\)"
-            ],
-            "fehler": [
-                "Beim Multiplizieren mit einer negativen Zahl das Ungleichheitszeichen nicht umgedreht",
-                "Faktor 4 falsch verrechnet",
-                "Wurzel nicht gezogen"
-            ],
+            "frage": "Löse die Ungleichung \\(a^2>64\\) für \\(a>0\\).",
+            "antworten": ["\\(a>8\\)","\\(a<8\\)","\\(a>32\\)","\\(a>64\\)"],
+            "fehler": ["Ungleichheitszeichen umgedreht","Halbiert statt die Wurzel gezogen","Wurzel nicht gezogen"],
             "vorlage": {
-                "frage": "Für welche \\(a>0\\) gilt \\([[c]]-\\frac{a^2}{4}<[[p]]\\)?",
-                "antworten": ["\\(a>[[r]]\\)","\\(a<[[r]]\\)","\\(a>[[f2]]\\)","\\(a>[[f3]]\\)"]
+                "frage": "Löse die Ungleichung \\(a^2>[[q]]\\) für \\(a>0\\).",
+                "antworten": ["\\(a>[[r]]\\)","\\(a<[[r]]\\)","\\(a>[[f2]]\\)","\\(a>[[q]]\\)"]
             },
-            "rechnung": {"p": "c-r*r/4", "f2": "r/2", "f3": "r*r"},
+            "rechnung": {"q": "r*r", "f2": "r*r/2"},
             "varianten": [
-                {"c": "64", "r": "8", "p": "48", "f2": "4", "f3": "64"},
-                {"c": "60", "r": "6", "p": "51", "f2": "3", "f3": "36"},
-                {"c": "80", "r": "10", "p": "55", "f2": "5", "f3": "100"},
-                {"c": "50", "r": "4", "p": "46", "f2": "2", "f3": "16"},
-                {"c": "90", "r": "14", "p": "41", "f2": "7", "f3": "196"},
-                {"c": "70", "r": "12", "p": "34", "f2": "6", "f3": "144"}
+                {"r": "8", "q": "64", "f2": "32"},
+                {"r": "6", "q": "36", "f2": "18"},
+                {"r": "10", "q": "100", "f2": "50"},
+                {"r": "12", "q": "144", "f2": "72"},
+                {"r": "20", "q": "400", "f2": "200"},
+                {"r": "14", "q": "196", "f2": "98"}
             ]
         },
         {
@@ -154,7 +145,7 @@
             ]
         },
         {
-            "frage": "Bei \\(K_a(x)=x^3-6x^2+ax+50\\) wird \\(a\\) größer. Wie ändert sich das Betriebsminimum?",
+            "frage": "Bei der Kostenfunktion \\(K_a(x)=x^3-6x^2+ax+50\\) wird \\(a\\) größer. Wie ändert sich das Betriebsminimum?",
             "antworten": [
                 "Es bleibt gleich.",
                 "Es wird größer.",
@@ -168,7 +159,7 @@
             ]
         },
         {
-            "frage": "Bei \\(K_a(x)=x^3-6x^2+12x+a\\) gibt \\(a\\) die Fixkosten an. Wie ändert sich die kurzfristige Preisuntergrenze, wenn \\(a\\) größer wird?",
+            "frage": "Bei der Kostenfunktion \\(K_a(x)=x^3-6x^2+12x+a\\) gibt \\(a\\) die Fixkosten an. Wie ändert sich die kurzfristige Preisuntergrenze, wenn \\(a\\) größer wird?",
             "antworten": [
                 "Sie bleibt gleich.",
                 "Sie steigt.",

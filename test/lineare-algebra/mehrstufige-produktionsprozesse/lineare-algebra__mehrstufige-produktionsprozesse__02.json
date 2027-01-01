@@ -1,26 +1,26 @@
 {
     "fragen": [
         {
-            "frage": "Mit welcher Gleichung berechnet man die Rohstoff-Endprodukt-Matrix?",
+            "frage": "Wie berechnet man die Matrix \\(RE\\) (Rohstoff-Endprodukt) aus den Matrizen \\(RZ\\) (Rohstoff-Zwischenprodukt) und \\(ZE\\) (Zwischenprodukt-Endprodukt)?",
             "antworten": ["\\(RE=RZ\\cdot ZE\\)", "\\(RE=ZE\\cdot RZ\\)", "\\(RE=RZ+ZE\\)", "\\(RE=RZ^{-1}\\cdot ZE\\)"],
             "fehler": ["Multiplikationsreihenfolge vertauscht", "Produkt durch Addition ersetzt", "RZ unnötig invertiert"]
         },
         {
-            "frage": "\\(RE\\) und eine invertierbare Matrix \\(ZE\\) sind gegeben. Wie berechnet man \\(RZ\\)?",
+            "frage": "Die Matrizen \\(RE\\) (Rohstoff-Endprodukt) und \\(ZE\\) (Zwischenprodukt-Endprodukt) sind gegeben, \\(ZE\\) ist invertierbar. Wie berechnet man \\(RZ\\) (Rohstoff-Zwischenprodukt)?",
             "antworten": ["\\(RZ=RE\\cdot ZE^{-1}\\)", "\\(RZ=ZE^{-1}\\cdot RE\\)", "\\(RZ=RE\\cdot ZE\\)", "\\(RZ=RE^{-1}\\cdot ZE\\)"],
             "fehler": ["Inverse auf der falschen Seite multipliziert", "Ohne Inverse multipliziert", "Falsche Matrix invertiert"]
         },
         {
-            "frage": "\\(RE\\) und eine invertierbare Matrix \\(RZ\\) sind gegeben. Wie berechnet man \\(ZE\\)?",
+            "frage": "Die Matrizen \\(RE\\) (Rohstoff-Endprodukt) und \\(RZ\\) (Rohstoff-Zwischenprodukt) sind gegeben, \\(RZ\\) ist invertierbar. Wie berechnet man \\(ZE\\) (Zwischenprodukt-Endprodukt)?",
             "antworten": ["\\(ZE=RZ^{-1}\\cdot RE\\)", "\\(ZE=RE\\cdot RZ^{-1}\\)", "\\(ZE=RZ\\cdot RE\\)", "\\(ZE=RZ^{-1}\\cdot RE^{-1}\\)"],
             "fehler": ["Inverse auf der falschen Seite multipliziert", "Ohne korrekte Umstellung multipliziert", "Beide gegebenen Matrizen invertiert"]
         },
         {
-            "frage": "\\(RZ\\) hat das Format \\(2\\times3\\), \\(ZE\\) das Format \\(3\\times4\\). Welches Format hat \\(RE\\)?",
+            "frage": "Die Matrix \\(RZ\\) (Rohstoff-Zwischenprodukt) hat das Format \\(2\\times3\\), die Matrix \\(ZE\\) (Zwischenprodukt-Endprodukt) das Format \\(3\\times4\\). Welches Format hat \\(RE\\) (Rohstoff-Endprodukt)?",
             "antworten": ["\\(2\\times4\\)", "\\(3\\times3\\)", "\\(4\\times2\\)", "\\(2\\times3\\)"],
             "fehler": ["Innere Dimensionen als Ergebnisformat verwendet", "Zeilen und Spalten des Ergebnisses vertauscht", "Format der ersten Matrix übernommen"],
             "vorlage": {
-                "frage": "\\(RZ\\) hat das Format \\([[m]]\\times[[k]]\\), \\(ZE\\) das Format \\([[k]]\\times[[n]]\\). Welches Format hat \\(RE\\)?",
+                "frage": "Die Matrix \\(RZ\\) (Rohstoff-Zwischenprodukt) hat das Format \\([[m]]\\times[[k]]\\), die Matrix \\(ZE\\) (Zwischenprodukt-Endprodukt) das Format \\([[k]]\\times[[n]]\\). Welches Format hat \\(RE\\) (Rohstoff-Endprodukt)?",
                 "antworten": ["\\([[m]]\\times[[n]]\\)","\\([[k]]\\times[[k]]\\)","\\([[n]]\\times[[m]]\\)","\\([[m]]\\times[[k]]\\)"]
             },
             "varianten": [
@@ -33,11 +33,11 @@
             ]
         },
         {
-            "frage": "\\(RZ\\) ist eine invertierbare \\(3\\times3\\)-Matrix und \\(RE\\) eine \\(3\\times2\\)-Matrix. Welches Format hat \\(ZE\\)?",
+            "frage": "Die Matrix \\(RZ\\) (Rohstoff-Zwischenprodukt) ist eine invertierbare \\(3\\times3\\)-Matrix, \\(RE\\) (Rohstoff-Endprodukt) eine \\(3\\times2\\)-Matrix. Welches Format hat \\(ZE\\) (Zwischenprodukt-Endprodukt)?",
             "antworten": ["\\(3\\times2\\)", "\\(2\\times3\\)", "\\(3\\times3\\)", "\\(2\\times2\\)"],
             "fehler": ["Zeilen und Spalten vertauscht", "Format der invertierten Matrix übernommen", "Nur die Spaltenzahlen berücksichtigt"],
             "vorlage": {
-                "frage": "\\(RZ\\) ist eine invertierbare \\([[k]]\\times[[k]]\\)-Matrix und \\(RE\\) eine \\([[k]]\\times[[n]]\\)-Matrix. Welches Format hat \\(ZE\\)?",
+                "frage": "Die Matrix \\(RZ\\) (Rohstoff-Zwischenprodukt) ist eine invertierbare \\([[k]]\\times[[k]]\\)-Matrix, \\(RE\\) (Rohstoff-Endprodukt) eine \\([[k]]\\times[[n]]\\)-Matrix. Welches Format hat \\(ZE\\) (Zwischenprodukt-Endprodukt)?",
                 "antworten": ["\\([[k]]\\times[[n]]\\)","\\([[n]]\\times[[k]]\\)","\\([[k]]\\times[[k]]\\)","\\([[n]]\\times[[n]]\\)"]
             },
             "varianten": [
@@ -50,11 +50,11 @@
             ]
         },
         {
-            "frage": "\\(RE\\) hat das Format \\(3\\times2\\), \\(ZE\\) ist eine invertierbare \\(2\\times2\\)-Matrix. Welches Format hat \\(RZ=RE\\cdot ZE^{-1}\\)?",
+            "frage": "Die Matrix \\(RE\\) (Rohstoff-Endprodukt) hat das Format \\(3\\times2\\), \\(ZE\\) (Zwischenprodukt-Endprodukt) ist eine invertierbare \\(2\\times2\\)-Matrix. Welches Format hat \\(RZ\\) (Rohstoff-Zwischenprodukt)?",
             "antworten": ["\\(3\\times2\\)", "\\(2\\times3\\)", "\\(3\\times3\\)", "\\(2\\times2\\)"],
             "fehler": ["Ergebnisformat vertauscht", "Äußere Dimension fälschlich verdoppelt", "Format der rechten Matrix übernommen"],
             "vorlage": {
-                "frage": "\\(RE\\) hat das Format \\([[m]]\\times[[n]]\\), \\(ZE\\) ist eine invertierbare \\([[n]]\\times[[n]]\\)-Matrix. Welches Format hat \\(RZ=RE\\cdot ZE^{-1}\\)?",
+                "frage": "Die Matrix \\(RE\\) (Rohstoff-Endprodukt) hat das Format \\([[m]]\\times[[n]]\\), \\(ZE\\) (Zwischenprodukt-Endprodukt) ist eine invertierbare \\([[n]]\\times[[n]]\\)-Matrix. Welches Format hat \\(RZ\\) (Rohstoff-Zwischenprodukt)?",
                 "antworten": ["\\([[m]]\\times[[n]]\\)","\\([[n]]\\times[[m]]\\)","\\([[m]]\\times[[m]]\\)","\\([[n]]\\times[[n]]\\)"]
             },
             "varianten": [
@@ -67,11 +67,11 @@
             ]
         },
         {
-            "frage": "Die erste Zeile von \\(RZ\\) ist \\(\\begin{pmatrix}2&1\\end{pmatrix}\\), die zweite Spalte von \\(ZE\\) ist \\(\\begin{pmatrix}3\\\\4\\end{pmatrix}\\). Wie groß ist \\((RE)_{1,2}\\)?",
+            "frage": "Die erste Zeile der Rohstoff-Zwischenprodukt-Matrix \\(RZ\\) ist \\(\\begin{pmatrix}2&1\\end{pmatrix}\\), die zweite Spalte der Zwischenprodukt-Endprodukt-Matrix \\(ZE\\) ist \\(\\begin{pmatrix}3\\\\4\\end{pmatrix}\\). Wie groß ist der Eintrag \\((RE)_{1,2}\\) der Rohstoff-Endprodukt-Matrix \\(RE\\)?",
             "antworten": ["\\(10\\)", "\\(7\\)", "\\(11\\)", "\\(24\\)"],
             "fehler": ["Nur die Einträge der Spalte addiert", "Über Kreuz multipliziert", "Alle vier Zahlen miteinander multipliziert"],
             "vorlage": {
-                "frage": "Die erste Zeile von \\(RZ\\) ist \\(\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\), die zweite Spalte von \\(ZE\\) ist \\(\\begin{pmatrix}[[c]]\\\\[[d]]\\end{pmatrix}\\). Wie groß ist \\((RE)_{1,2}\\)?",
+                "frage": "Die erste Zeile der Rohstoff-Zwischenprodukt-Matrix \\(RZ\\) ist \\(\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\), die zweite Spalte der Zwischenprodukt-Endprodukt-Matrix \\(ZE\\) ist \\(\\begin{pmatrix}[[c]]\\\\[[d]]\\end{pmatrix}\\). Wie groß ist der Eintrag \\((RE)_{1,2}\\) der Rohstoff-Endprodukt-Matrix \\(RE\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a*c+b*d", "f1": "c+d", "f2": "a*d+b*c", "f3": "a*b*c*d"},
@@ -86,11 +86,11 @@
             ]
         },
         {
-            "frage": "Für einen Eintrag von \\(RE\\) werden die Beiträge \\(1\\cdot4\\) und \\(2\\cdot1\\) addiert. Welchen Wert hat der Eintrag?",
-            "antworten": ["\\(6\\)", "\\(8\\)", "\\(7\\)", "\\(3\\)"],
-            "fehler": ["Beide Teilprodukte miteinander multipliziert", "Beim zweiten Beitrag Faktoren addiert statt multipliziert", "Nur die beiden Koeffizienten addiert"],
+            "frage": "Für 1 ME Endprodukt E1 braucht man 1 ME Z1 und 2 ME Z2. In 1 ME Z1 stecken 4 ME Rohstoff R1, in 1 ME Z2 stecken 1 ME. Wie viele ME R1 braucht man für 1 ME E1?",
+            "antworten": ["\\(6\\)","\\(8\\)","\\(7\\)","\\(3\\)"],
+            "fehler": ["Alle vier Werte multipliziert","Beim zweiten Zwischenprodukt addiert statt multipliziert","Nur die Mengen der Zwischenprodukte addiert"],
             "vorlage": {
-                "frage": "Für einen Eintrag von \\(RE\\) werden die Beiträge \\([[a]]\\cdot[[b]]\\) und \\([[c]]\\cdot[[d]]\\) addiert. Welchen Wert hat der Eintrag?",
+                "frage": "Für 1 ME Endprodukt E1 braucht man [[a]] ME Z1 und [[c]] ME Z2. In 1 ME Z1 stecken [[b]] ME Rohstoff R1, in 1 ME Z2 stecken [[d]] ME. Wie viele ME R1 braucht man für 1 ME E1?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a*b+c*d", "f1": "a*b*c*d", "f2": "a*b+c+d", "f3": "a+c"},
@@ -105,12 +105,12 @@
             ]
         },
         {
-            "frage": "Welche Reihenfolge bildet fachlich den Weg Endprodukte → Zwischenprodukte → Rohstoffe ab?",
+            "frage": "In welcher Reihenfolge multipliziert man die Matrizen \\(RZ\\) (Rohstoff-Zwischenprodukt) und \\(ZE\\) (Zwischenprodukt-Endprodukt), um den Rohstoffbedarf je Endprodukt zu erhalten?",
             "antworten": ["\\(RZ\\cdot ZE\\)", "\\(ZE\\cdot RZ\\)", "\\(RZ^{-1}\\cdot ZE\\)", "\\(ZE^{-1}\\cdot RZ\\)"],
             "fehler": ["Produktionsstufen in umgekehrter Reihenfolge verknüpft", "Erste Stufe unnötig invertiert", "Zweite Stufe unnötig invertiert"]
         },
         {
-            "frage": "Welche Voraussetzung braucht die Formel \\(ZE=RZ^{-1}\\cdot RE\\)?",
+            "frage": "Aus der Gleichung \\(RE=RZ\\cdot ZE\\) für die Bedarfsmatrizen soll \\(ZE=RZ^{-1}\\cdot RE\\) berechnet werden. Welche Voraussetzung ist dafür nötig?",
             "antworten": ["\\(RZ\\) ist invertierbar.", "\\(RZ\\) hat nur nichtnegative Einträge.", "\\(RE\\) ist quadratisch und invertierbar.", "\\(ZE\\) hat gleich viele Zeilen und Spalten."],
             "fehler": ["Nichtnegativität mit Invertierbarkeit verwechselt", "Falsche Matrix auf Invertierbarkeit geprüft", "Gesuchte statt zu invertierende Matrix geprüft"]
         }

@@ -31,11 +31,11 @@
             "fehler": ["Eine Methode zum Bestimmen von Nullstellen statt zum Bilden der Scheitelpunktform gewählt", "Eine Methode für Schnittpunkte statt für die Formumwandlung gewählt", "Den Weg zur Normalform statt zur Scheitelpunktform gewählt"]
         },
         {
-            "frage": "Welche Scheitelpunktform gehört zu \\(f(x)=3(x^2+2x+1-1)+5\\)?",
+            "frage": "Wie lautet die Scheitelpunktform von \\(f(x)=3(x^2+2x+1-1)+5\\)?",
             "antworten": ["\\(f(x)=3(x+1)^2+2\\)", "\\(f(x)=3(x+1)^2+4\\)", "\\(f(x)=3(x+1)^2+5\\)", "\\(f(x)=3(x-1)^2+2\\)"],
             "fehler": ["Die \\(-1\\) aus der Klammer gezogen, ohne sie mit \\(3\\) zu multiplizieren", "Die abgezogene \\(1\\) beim Zusammenfassen weggelassen", "Vorzeichen in der binomischen Klammer vertauscht"],
             "vorlage": {
-                "frage": "Welche Scheitelpunktform gehört zu \\(f(x)=[[a]](x^2+[[z]]x+[[q]]-[[q]])+[[c]]\\)?",
+                "frage": "Wie lautet die Scheitelpunktform von \\(f(x)=[[a]](x^2+[[z]]x+[[q]]-[[q]])+[[c]]\\)?",
                 "antworten": ["\\(f(x)=[[a]](x+[[h]])^2[[va]]\\)", "\\(f(x)=[[a]](x+[[h]])^2[[vb]]\\)", "\\(f(x)=[[a]](x+[[h]])^2[[vc]]\\)", "\\(f(x)=[[a]](x-[[h]])^2[[va]]\\)"],
                 "fehler": ["Die \\(-[[q]]\\) aus der Klammer gezogen, ohne sie mit \\([[a]]\\) zu multiplizieren", "Die abgezogene \\([[q]]\\) beim Zusammenfassen weggelassen", "Vorzeichen in der binomischen Klammer vertauscht"]
             },
@@ -51,11 +51,11 @@
             ]
         },
         {
-            "frage": "Welche Normalform gehört zu \\(f(x)=(x-4)^2+1\\)?",
+            "frage": "Wie lautet die Normalform von \\(f(x)=(x-4)^2+1\\)?",
             "antworten": ["\\(f(x)=x^2-8x+17\\)", "\\(f(x)=x^2-8x+15\\)", "\\(f(x)=x^2-4x+17\\)", "\\(f(x)=x^2+8x+17\\)"],
             "fehler": ["Beim Ausmultiplizieren den konstanten Term \\(16\\) fälschlich um \\(1\\) vermindert", "Den mittleren Term von \\((x-4)^2\\) als \\(-4x\\) statt \\(-8x\\) gebildet", "Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht"],
             "vorlage": {
-                "frage": "Welche Normalform gehört zu \\(f(x)=(x-[[d]])^2+[[e]]\\)?",
+                "frage": "Wie lautet die Normalform von \\(f(x)=(x-[[d]])^2+[[e]]\\)?",
                 "antworten": ["\\(f(x)=[[N]]\\)","\\(f(x)=[[Na]]\\)","\\(f(x)=[[Nb]]\\)","\\(f(x)=[[Nc]]\\)"],
                 "fehler": ["Beim Ausmultiplizieren den konstanten Term \\([[q]]\\) fälschlich um \\([[e]]\\) vermindert","Den mittleren Term von \\((x-[[d]])^2\\) als \\(-[[d]]x\\) statt \\(-[[z]]x\\) gebildet","Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht"]
             },
@@ -71,16 +71,16 @@
             ]
         },
         {
-            "frage": "Welche Normalform gehört zu \\(f(x)=(x-1)(x+3)\\)?",
+            "frage": "Wie lautet die Normalform von \\(f(x)=(x-1)(x+3)\\)?",
             "antworten": ["\\(f(x)=x^2+2x-3\\)", "\\(f(x)=x^2+4x-3\\)", "\\(f(x)=x^2-2x-3\\)", "\\(f(x)=x^2+2x+3\\)"],
             "fehler": ["Das Minuszeichen im Kreuzprodukt \\((-1)\\cdot x=-x\\) übersehen und daher \\(3x+x=4x\\) gerechnet", "Vorzeichen des linearen Terms vertauscht", "Vorzeichen des Produkts \\((-1)\\cdot3\\) vertauscht"]
         },
         {
-            "frage": "Welche Scheitelpunktform gehört zu \\(f(x)=x^2+4x+1\\)?",
+            "frage": "Wie lautet die Scheitelpunktform von \\(f(x)=x^2+4x+1\\)?",
             "antworten": ["\\(f(x)=(x+2)^2-3\\)", "\\(f(x)=(x+2)^2+1\\)", "\\(f(x)=(x-2)^2-3\\)", "\\(f(x)=(x+4)^2-15\\)"],
             "fehler": ["Die bei der quadratischen Ergänzung hinzugefügte \\(4\\) nicht wieder ausgeglichen", "Vorzeichen in der binomischen Klammer vertauscht", "Den linearen Koeffizienten nicht halbiert"],
             "vorlage": {
-                "frage": "Welche Scheitelpunktform gehört zu \\(f(x)=[[T]]\\)?",
+                "frage": "Wie lautet die Scheitelpunktform von \\(f(x)=[[T]]\\)?",
                 "antworten": ["\\(f(x)=(x+[[h]])^2[[va]]\\)","\\(f(x)=(x+[[h]])^2[[vb]]\\)","\\(f(x)=(x-[[h]])^2[[va]]\\)","\\(f(x)=(x+[[hh]])^2[[vc]]\\)"],
                 "fehler": ["Die bei der quadratischen Ergänzung hinzugefügte \\([[q]]\\) nicht wieder ausgeglichen","Vorzeichen in der binomischen Klammer vertauscht","Den linearen Koeffizienten nicht halbiert"]
             },
@@ -115,11 +115,11 @@
             ]
         },
         {
-            "frage": "Welche faktorisierte Form gehört zu \\(f(x)=x^2-5x+6\\)?",
+            "frage": "Wie lautet die faktorisierte Form von \\(f(x)=x^2-5x+6\\)?",
             "antworten": ["\\(f(x)=(x-2)(x-3)\\)", "\\(f(x)=(x+2)(x+3)\\)", "\\(f(x)=(x-1)(x-6)\\)", "\\(f(x)=(x-2)(x+3)\\)"],
             "fehler": ["Vorzeichen beider Nullstellenfaktoren vertauscht", "Zahlen mit passendem Produkt, aber falscher Summe gewählt", "Nur einen Faktor mit passendem Vorzeichen gewählt"],
             "vorlage": {
-                "frage": "Welche faktorisierte Form gehört zu \\(f(x)=[[T]]\\)?",
+                "frage": "Wie lautet die faktorisierte Form von \\(f(x)=[[T]]\\)?",
                 "antworten": ["\\(f(x)=(x-[[a]])(x-[[b]])\\)","\\(f(x)=(x+[[a]])(x+[[b]])\\)","\\(f(x)=(x-1)(x-[[ab]])\\)","\\(f(x)=(x-[[a]])(x+[[b]])\\)"]
             },
             "rechnung": {"T": "term(1,-(a+b),a*b)", "ab": "a*b"},

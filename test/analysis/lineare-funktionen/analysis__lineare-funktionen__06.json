@@ -73,11 +73,11 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(f(x)=2x-1\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=7\\). Welcher Ansatz passt?",
+            "frage": "Gegeben ist \\(f(x)=2x-1\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=7\\). Welche Gleichung löst du dafür?",
             "antworten": ["\\(2x-1=7\\)", "\\(2\\cdot 7-1=x\\)", "\\(2x-1=0\\)", "\\(2x=7\\)"],
             "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt", "Nullstellenansatz statt \\(f(x)=7\\) gewählt", "y-Achsenabschnitt im Ansatz weggelassen"],
             "vorlage": {
-                "frage": "Gegeben ist \\(f(x)=[[T]]\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=[[y]]\\). Welcher Ansatz passt?",
+                "frage": "Gegeben ist \\(f(x)=[[T]]\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=[[y]]\\). Welche Gleichung löst du dafür?",
                 "antworten": ["\\([[T]]=[[y]]\\)","\\([[m]]\\cdot [[y]][[vb]]=x\\)","\\([[T]]=0\\)","\\([[m]]x=[[y]]\\)"],
                 "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt","Nullstellenansatz statt \\(f(x)=[[y]]\\) gewählt","y-Achsenabschnitt im Ansatz weggelassen"]
             },

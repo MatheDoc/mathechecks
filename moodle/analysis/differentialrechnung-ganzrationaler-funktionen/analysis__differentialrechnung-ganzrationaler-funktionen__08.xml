@@ -20,7 +20,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage folgt auf einem Intervall aus \(f'(x)&gt;0\)?</p>]]></text>
+      <text><![CDATA[<p>Auf einem Intervall gilt \(f'(x)&gt;0\). Wie verhält sich \(f\) dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage folgt auf einem Intervall aus \(f'(x)&lt;0\)?</p>]]></text>
+      <text><![CDATA[<p>Auf einem Intervall gilt \(f'(x)&lt;0\). Wie verhält sich \(f\) dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Nullstellen von \(f'\) sind \(x=-1\) und \(x=2\). Welches ist eines der Intervalle, in die sie die Zahlengerade zerlegen?</p>]]></text>
+      <text><![CDATA[<p>Die Nullstellen von \(f'\) sind \(x=-1\) und \(x=2\). In welche Intervalle zerlegen sie die Zahlengerade?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>zwischen \(-1\) und \(2\)</p>]]></text>
+      <text><![CDATA[<p>\(x&lt;-1\); \(-1&lt;x&lt;2\); \(x&gt;2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>zwischen \(-2\) und \(1\)</p>]]></text>
+      <text><![CDATA[<p>\(x&lt;-1\); \(x&gt;2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Intervallgrenzen mit vertauschten Vorzeichen verwendet</p>]]></text>
+        <text><![CDATA[<p>Intervall zwischen den Nullstellen vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>zwischen \(0\) und \(1\)</p>]]></text>
+      <text><![CDATA[<p>\(x&lt;-2\); \(-2&lt;x&lt;1\); \(x&gt;1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur ein Teilintervall zwischen den Nullstellen gewählt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Intervallgrenzen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>rechts von \(x=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x&lt;0\); \(x&gt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Nullstelle als Intervallgrenze ausgelassen</p>]]></text>
+        <text><![CDATA[<p>Nur nach dem Vorzeichen von \(x\) unterschieden</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was folgt aus dem Vorzeichenmuster \(+|-|+\) von \(f'\) in drei aufeinanderfolgenden Intervallen?</p>]]></text>
+      <text><![CDATA[<p>Die Ableitung \(f'\) hat in drei aufeinanderfolgenden Intervallen die Vorzeichen \(+\), \(-\) und \(+\). Wie verhält sich \(f\) dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

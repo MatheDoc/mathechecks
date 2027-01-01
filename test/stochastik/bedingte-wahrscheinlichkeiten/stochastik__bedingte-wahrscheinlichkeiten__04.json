@@ -28,7 +28,7 @@
             ]
         },
         {
-            "frage": "In der \\(B\\)-Zeile beträgt die Zeilensumme \\(0{,}4\\), das innere Feld \\(A\\cap B\\) ist \\(0{,}15\\). Welcher Wert fehlt daneben?",
+            "frage": "In einer Vier-Felder-Tafel ist \\(P(B)=0{,}4\\) der Randwert der \\(B\\)-Zeile, im Feld \\(A\\cap B\\) steht \\(0{,}15\\). Welcher Wert steht im Feld \\(\\overline{A}\\cap B\\)?",
             "antworten": [
                 "\\(P(\\overline{A}\\cap B)=0{,}25\\)",
                 "\\(P(\\overline{A}\\cap B)=0{,}55\\)",
@@ -41,7 +41,7 @@
                 "Bekanntes inneres Feld übernommen"
             ],
             "vorlage": {
-                "frage": "In der \\(B\\)-Zeile beträgt die Zeilensumme \\([[s]]\\), das innere Feld \\(A\\cap B\\) ist \\([[e]]\\). Welcher Wert fehlt daneben?",
+                "frage": "In einer Vier-Felder-Tafel ist \\(P(B)=[[s]]\\) der Randwert der \\(B\\)-Zeile, im Feld \\(A\\cap B\\) steht \\([[e]]\\). Welcher Wert steht im Feld \\(\\overline{A}\\cap B\\)?",
                 "antworten": ["\\(P(\\overline{A}\\cap B)=[[r]]\\)","\\(P(\\overline{A}\\cap B)=[[f1]]\\)","\\(P(\\overline{A}\\cap B)=[[f2]]\\)","\\(P(\\overline{A}\\cap B)=[[f3]]\\)"]
             },
             "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},
@@ -55,7 +55,7 @@
             ]
         },
         {
-            "frage": "In der \\(A\\)-Spalte ist die Summe \\(0{,}7\\), und \\(P(A\\cap B)=0{,}3\\). Welches zweite innere Feld fehlt?",
+            "frage": "In einer Vier-Felder-Tafel ist \\(P(A)=0{,}7\\) der Randwert der \\(A\\)-Spalte, im Feld \\(A\\cap B\\) steht \\(0{,}3\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
             "antworten": [
                 "\\(P(A\\cap\\overline{B})=0{,}4\\)",
                 "\\(P(A\\cap\\overline{B})=1\\)",
@@ -68,7 +68,7 @@
                 "Bekanntes Feld unverändert übernommen"
             ],
             "vorlage": {
-                "frage": "In der \\(A\\)-Spalte ist die Summe \\([[s]]\\), und \\(P(A\\cap B)=[[e]]\\). Welches zweite innere Feld fehlt?",
+                "frage": "In einer Vier-Felder-Tafel ist \\(P(A)=[[s]]\\) der Randwert der \\(A\\)-Spalte, im Feld \\(A\\cap B\\) steht \\([[e]]\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
                 "antworten": ["\\(P(A\\cap\\overline{B})=[[r]]\\)","\\(P(A\\cap\\overline{B})=[[f1]]\\)","\\(P(A\\cap\\overline{B})=[[f2]]\\)","\\(P(A\\cap\\overline{B})=[[f3]]\\)"]
             },
             "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},
@@ -82,7 +82,7 @@
             ]
         },
         {
-            "frage": "In der \\(\\overline{A}\\)-Spalte stehen innen \\(0{,}15\\) und \\(0{,}25\\). Welche Spaltensumme fehlt?",
+            "frage": "In einer Vier-Felder-Tafel stehen in der \\(\\overline{A}\\)-Spalte innen \\(0{,}15\\) und \\(0{,}25\\). Welche Spaltensumme fehlt?",
             "antworten": [
                 "\\(0{,}4\\)",
                 "\\(0{,}1\\)",
@@ -95,7 +95,7 @@
                 "Gegenwahrscheinlichkeit der korrekten Spaltensumme angegeben"
             ],
             "vorlage": {
-                "frage": "In der \\(\\overline{A}\\)-Spalte stehen innen \\([[a]]\\) und \\([[b]]\\). Welche Spaltensumme fehlt?",
+                "frage": "In einer Vier-Felder-Tafel stehen in der \\(\\overline{A}\\)-Spalte innen \\([[a]]\\) und \\([[b]]\\). Welche Spaltensumme fehlt?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a+b", "f1": "b-a", "f2": "a*b", "f3": "1-a-b"},
@@ -109,7 +109,7 @@
             ]
         },
         {
-            "frage": "Die \\(A\\)-Spaltensumme ist \\(0{,}45\\), die \\(B\\)-Zeilensumme \\(0{,}35\\) und das Feld \\(A\\cap B\\) ist \\(0{,}2\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}45\\), \\(P(B)=0{,}35\\) und \\(P(A\\cap B)=0{,}2\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
             "antworten": [
                 "\\(0{,}25\\)",
                 "\\(0{,}15\\)",
@@ -122,7 +122,7 @@
                 "Randwerte multipliziert, obwohl die Unabhängigkeit nicht gegeben ist"
             ],
             "vorlage": {
-                "frage": "Die \\(A\\)-Spaltensumme ist \\([[a]]\\), die \\(B\\)-Zeilensumme \\([[b]]\\) und das Feld \\(A\\cap B\\) ist \\([[e]]\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+                "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=[[a]]\\), \\(P(B)=[[b]]\\) und \\(P(A\\cap B)=[[e]]\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a-e", "f1": "b-e", "f2": "a+b+e", "f3": "a*(1-b)"},
@@ -136,7 +136,7 @@
             ]
         },
         {
-            "frage": "Die \\(\\overline{A}\\)-Spaltensumme ist \\(0{,}55\\), und das Feld \\(\\overline{A}\\cap B\\) enthält \\(0{,}15\\). Welcher Wert ergänzt die Spalte?",
+            "frage": "In einer Vier-Felder-Tafel ist \\(P(\\overline{A})=0{,}55\\) der Randwert der \\(\\overline{A}\\)-Spalte, im Feld \\(\\overline{A}\\cap B\\) steht \\(0{,}15\\). Welcher Wert steht im Feld \\(\\overline{A}\\cap\\overline{B}\\)?",
             "antworten": [
                 "\\(P(\\overline{A}\\cap\\overline{B})=0{,}4\\)",
                 "\\(P(\\overline{A}\\cap\\overline{B})=0{,}7\\)",
@@ -149,7 +149,7 @@
                 "Bekanntes inneres Feld übernommen"
             ],
             "vorlage": {
-                "frage": "Die \\(\\overline{A}\\)-Spaltensumme ist \\([[s]]\\), und das Feld \\(\\overline{A}\\cap B\\) enthält \\([[e]]\\). Welcher Wert ergänzt die Spalte?",
+                "frage": "In einer Vier-Felder-Tafel ist \\(P(\\overline{A})=[[s]]\\) der Randwert der \\(\\overline{A}\\)-Spalte, im Feld \\(\\overline{A}\\cap B\\) steht \\([[e]]\\). Welcher Wert steht im Feld \\(\\overline{A}\\cap\\overline{B}\\)?",
                 "antworten": ["\\(P(\\overline{A}\\cap\\overline{B})=[[r]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f1]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f2]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f3]]\\)"]
             },
             "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},

@@ -77,11 +77,11 @@
             "fehler": ["Negatives Produkt addiert statt subtrahiert", "x-Term weggelassen", "Vorzeichen der y-Koordinate vertauscht: \\(1-(-2)=3\\)"]
         },
         {
-            "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid 2)\\) und \\(P_2(1\\mid 5)\\)?",
+            "frage": "Wie lautet die Gleichung der Geraden durch \\(P_1(0\\mid 2)\\) und \\(P_2(1\\mid 5)\\)?",
             "antworten": ["\\(f(x)=3x+2\\)", "\\(f(x)=2x+3\\)", "\\(f(x)=-3x+2\\)", "\\(f(x)=3x-2\\)"],
             "fehler": ["Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen der Steigung vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
             "vorlage": {
-                "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid [[b]])\\) und \\(P_2(1\\mid [[y]])\\)?",
+                "frage": "Wie lautet die Gleichung der Geraden durch \\(P_1(0\\mid [[b]])\\) und \\(P_2(1\\mid [[y]])\\)?",
                 "antworten": ["\\(f(x)=[[T]]\\)","\\(f(x)=[[Ta]]\\)","\\(f(x)=[[Tb]]\\)","\\(f(x)=[[Tc]]\\)"]
             },
             "rechnung": {"T": "term(y-b,b)", "Ta": "term(b,y-b)", "Tb": "term(b-y,b)", "Tc": "term(y-b,-b)"},
@@ -97,16 +97,16 @@
             ]
         },
         {
-            "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid -1)\\) und \\(P_2(1\\mid 1)\\)?",
+            "frage": "Wie lautet die Gleichung der Geraden durch \\(P_1(0\\mid -1)\\) und \\(P_2(1\\mid 1)\\)?",
             "antworten": ["\\(g(x)=2x-1\\)", "\\(g(x)=x-1\\)", "\\(g(x)=-2x-1\\)", "\\(g(x)=2x+1\\)"],
             "fehler": ["Änderung von \\(y\\) als \\(1\\) statt \\(2\\) gelesen", "Vorzeichen der Steigung vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
         },
         {
-            "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid 4)\\) und \\(P_2(2\\mid 0)\\)?",
+            "frage": "Wie lautet die Gleichung der Geraden durch \\(P_1(0\\mid 4)\\) und \\(P_2(2\\mid 0)\\)?",
             "antworten": ["\\(h(x)=-2x+4\\)", "\\(h(x)=2x+4\\)", "\\(h(x)=-4x+2\\)", "\\(h(x)=-2x-4\\)"],
             "fehler": ["Vorzeichen der Steigung vertauscht", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
             "vorlage": {
-                "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid [[b]])\\) und \\(P_2([[x]]\\mid 0)\\)?",
+                "frage": "Wie lautet die Gleichung der Geraden durch \\(P_1(0\\mid [[b]])\\) und \\(P_2([[x]]\\mid 0)\\)?",
                 "antworten": ["\\(h(x)=[[T]]\\)","\\(h(x)=[[Ta]]\\)","\\(h(x)=[[Tb]]\\)","\\(h(x)=[[Tc]]\\)"]
             },
             "rechnung": {"b": "k*x", "T": "term(-k,k*x)", "Ta": "term(k,k*x)", "Tb": "term(-k*x,k)", "Tc": "term(-k,-k*x)"},
@@ -122,9 +122,9 @@
             ]
         },
         {
-            "frage": "Für die lineare Funktion \\(k(x)=mx+b\\) gilt \\(m=-1\\) und \\(b=3\\). Welche Funktionsgleichung folgt?",
-            "antworten": ["\\(k(x)=-x+3\\)", "\\(k(x)=x+3\\)", "\\(k(x)=-3x+1\\)", "\\(k(x)=-x-3\\)"],
-            "fehler": ["Vorzeichen der Steigung vertauscht", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
+            "frage": "Zwei Punkte einer Geraden haben dieselbe y-Koordinate, aber verschiedene x-Koordinaten. Welche Steigung hat die Gerade?",
+            "antworten": ["\\(m=0\\)","\\(m=1\\)","Die Steigung ist nicht definiert.","\\(m\\) ist gleich der y-Koordinate."],
+            "fehler": ["Gleiche y-Koordinaten als Steigung eins gedeutet","Zähler null mit Nenner null verwechselt","Steigung mit y-Achsenabschnitt verwechselt"]
         }
     ]
 }

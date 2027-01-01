@@ -11,16 +11,16 @@
             "fehler": ["Zinsen und Tilgung werden addiert", "Zinsen und Tilgung werden addiert, nicht multipliziert", "Die Restschuld gehört nicht zur Annuität"]
         },
         {
-            "frage": "Wie werden die Zinsen im Jahr \\(k\\) berechnet?",
+            "frage": "Wie werden bei einem Annuitätendarlehen die Zinsen im Jahr \\(k\\) berechnet?",
             "antworten": ["Aus der Restschuld zu Jahresbeginn: \\(Z_k = RK_{k-1} \\cdot \\frac{p}{100}\\)", "Aus der ursprünglichen Darlehenssumme: \\(Z_k = K_0 \\cdot \\frac{p}{100}\\)", "Aus der Annuität: \\(Z_k = A \\cdot \\frac{p}{100}\\)", "Aus der Restschuld zu Jahresende"],
             "fehler": ["Das gilt nur im ersten Jahr", "Zinsen beziehen sich auf die Schuld, nicht auf die Zahlung", "Die Schuld am Jahresanfang wird verzinst"]
         },
         {
-            "frage": "Restschuld zu Jahresbeginn 10 000 €, Zinssatz 5 %, Annuität 2 500 €. Wie hoch ist die Tilgung?",
+            "frage": "Bei einem Annuitätendarlehen beträgt die Restschuld zu Jahresbeginn 10 000 €, der Zinssatz 5 % und die Annuität (Jahresrate) 2 500 €. Wie hoch ist die Tilgung in diesem Jahr?",
             "antworten": ["\\(2\\,000\\) €", "\\(500\\) €", "\\(2\\,500\\) €", "\\(3\\,000\\) €"],
             "fehler": ["Das sind die Zinsen", "Die Zinsen müssen abgezogen werden", "Zinsen wurden addiert statt subtrahiert"],
             "vorlage": {
-                "frage": "Restschuld zu Jahresbeginn [[kt]] €, Zinssatz [[pt]] %, Annuität [[at]] €. Wie hoch ist die Tilgung?",
+                "frage": "Bei einem Annuitätendarlehen beträgt die Restschuld zu Jahresbeginn [[kt]] €, der Zinssatz [[pt]] % und die Annuität (Jahresrate) [[at]] €. Wie hoch ist die Tilgung in diesem Jahr?",
                 "antworten": ["\\([[t]]\\) €","\\([[z]]\\) €","\\([[a]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"t": "a-k*p/100", "z": "k*p/100", "f3": "a+k*p/100"},
@@ -35,11 +35,11 @@
             ]
         },
         {
-            "frage": "Restschuld zu Jahresbeginn 10 000 €, Annuität 2 500 €, Tilgung 2 000 €. Wie hoch ist die Restschuld am Jahresende?",
+            "frage": "Bei einem Annuitätendarlehen beträgt die Restschuld zu Jahresbeginn 10 000 €. In diesem Jahr wird eine Annuität von 2 500 € gezahlt, davon sind 2 000 € Tilgung. Wie hoch ist die Restschuld am Jahresende?",
             "antworten": ["\\(8\\,000\\) €", "\\(12\\,000\\) €", "\\(7\\,500\\) €", "\\(10\\,000\\) €"],
             "fehler": ["Tilgung verringert die Schuld", "Nur die Tilgung wird abgezogen, nicht die Annuität", "Die Tilgung wurde nicht berücksichtigt"],
             "vorlage": {
-                "frage": "Restschuld zu Jahresbeginn [[kt]] €, Annuität [[at]] €, Tilgung [[tt]] €. Wie hoch ist die Restschuld am Jahresende?",
+                "frage": "Bei einem Annuitätendarlehen beträgt die Restschuld zu Jahresbeginn [[kt]] €. In diesem Jahr wird eine Annuität von [[at]] € gezahlt, davon sind [[tt]] € Tilgung. Wie hoch ist die Restschuld am Jahresende?",
                 "antworten": ["\\([[r]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[k]]\\) €"]
             },
             "rechnung": {"r": "k-t", "f1": "k+t", "f2": "k-a"},
@@ -79,11 +79,11 @@
             ]
         },
         {
-            "frage": "Darlehen 20 000 €, Restschuld am Ende des 1. Jahres 15 000 €, Zinssatz 4 %. Wie hoch sind die Zinsen im 2. Jahr?",
+            "frage": "Ein Darlehen über 20 000 € wird mit 4 % verzinst. Am Ende des 1. Jahres beträgt die Restschuld 15 000 €. Wie hoch sind die Zinsen im 2. Jahr?",
             "antworten": ["\\(600\\) €", "\\(800\\) €", "\\(200\\) €", "\\(15\\,600\\) €"],
             "fehler": ["Zinsen aus der Darlehenssumme statt aus der aktuellen Restschuld", "Zinsen aus der Tilgung des 1. Jahres berechnet", "Das ist die aufgezinste Restschuld, nicht die Zinsen"],
             "vorlage": {
-                "frage": "Darlehen [[kt]] €, Restschuld am Ende des 1. Jahres [[rt]] €, Zinssatz [[pt]] %. Wie hoch sind die Zinsen im 2. Jahr?",
+                "frage": "Ein Darlehen über [[kt]] € wird mit [[pt]] % verzinst. Am Ende des 1. Jahres beträgt die Restschuld [[rt]] €. Wie hoch sind die Zinsen im 2. Jahr?",
                 "antworten": ["\\([[z]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"z": "r*p/100", "f1": "k*p/100", "f2": "(k-r)*p/100", "f3": "r*(1+p/100)"},
@@ -98,11 +98,11 @@
             ]
         },
         {
-            "frage": "Restschuld zu Jahresbeginn 20 000 €, Zinssatz 5 %, Annuität 5 000 €. Wie hoch ist die Restschuld am Jahresende?",
+            "frage": "Bei einem Annuitätendarlehen beträgt die Restschuld zu Jahresbeginn 20 000 €, der Zinssatz 5 % und die Annuität (Jahresrate) 5 000 €. Wie hoch ist die Restschuld am Jahresende?",
             "antworten": ["\\(16\\,000\\) €", "\\(15\\,000\\) €", "\\(19\\,000\\) €", "\\(21\\,000\\) €"],
             "fehler": ["Die ganze Annuität abgezogen statt nur der Tilgung", "Die Zinsen statt der Tilgung abgezogen", "Zinsen addiert, Zahlung vergessen"],
             "vorlage": {
-                "frage": "Restschuld zu Jahresbeginn [[kt]] €, Zinssatz [[pt]] %, Annuität [[at]] €. Wie hoch ist die Restschuld am Jahresende?",
+                "frage": "Bei einem Annuitätendarlehen beträgt die Restschuld zu Jahresbeginn [[kt]] €, der Zinssatz [[pt]] % und die Annuität (Jahresrate) [[at]] €. Wie hoch ist die Restschuld am Jahresende?",
                 "antworten": ["\\([[r]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"r": "k*(1+p/100)-a", "f1": "k-a", "f2": "k-k*p/100", "f3": "k+k*p/100"},

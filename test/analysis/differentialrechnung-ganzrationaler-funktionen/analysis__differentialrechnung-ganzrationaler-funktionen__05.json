@@ -1,32 +1,14 @@
 {
     "fragen": [
         {
-            "frage": "Der Graph von \\(f'\\) wechselt an seiner Nullstelle \\(x=2\\) von positiv nach negativ. Was hat \\(f\\) bei \\(x=2\\)?",
-            "antworten": [
-                "einen Hochpunkt",
-                "einen Tiefpunkt",
-                "eine Wendestelle",
-                "eine Nullstelle"
-            ],
-            "fehler": [
-                "Vorzeichenwechsel eines Hochpunkts mit dem eines Tiefpunkts vertauscht",
-                "Nullstelle mit Vorzeichenwechsel von \\(f'\\) als Wendestelle von \\(f\\) gedeutet",
-                "Nullstelle von \\(f'\\) mit Nullstelle von \\(f\\) verwechselt"
-            ]
+            "frage": "Die Ableitung \\(f'\\) hat bei \\(x=2\\) eine Nullstelle und wechselt dort das Vorzeichen von \\(+\\) nach \\(-\\). Welchen besonderen Punkt hat der Graph von \\(f\\) bei \\(x=2\\)?",
+            "antworten": ["einen Hochpunkt","einen Tiefpunkt","einen Wendepunkt","einen Schnittpunkt mit der x-Achse"],
+            "fehler": ["Vorzeichenwechsel eines Hochpunkts mit dem eines Tiefpunkts vertauscht","Nullstelle mit Vorzeichenwechsel von \\(f'\\) als Wendestelle von \\(f\\) gedeutet","Nullstelle von \\(f'\\) mit Nullstelle von \\(f\\) verwechselt"]
         },
         {
-            "frage": "Der Graph von \\(f'\\) wechselt an seiner Nullstelle \\(x=-3\\) von negativ nach positiv. Was hat \\(f\\) bei \\(x=-3\\)?",
-            "antworten": [
-                "einen Tiefpunkt",
-                "einen Hochpunkt",
-                "eine Wendestelle",
-                "die Steigung \\(-3\\)"
-            ],
-            "fehler": [
-                "Vorzeichenwechsel eines Tiefpunkts mit dem eines Hochpunkts vertauscht",
-                "Nullstelle mit Vorzeichenwechsel von \\(f'\\) als Wendestelle von \\(f\\) gedeutet",
-                "x-Koordinate der Nullstelle als Steigungswert übernommen"
-            ]
+            "frage": "Die Ableitung \\(f'\\) hat bei \\(x=-3\\) eine Nullstelle und wechselt dort das Vorzeichen von \\(-\\) nach \\(+\\). Welchen besonderen Punkt hat der Graph von \\(f\\) bei \\(x=-3\\)?",
+            "antworten": ["einen Tiefpunkt","einen Hochpunkt","einen Wendepunkt","einen Schnittpunkt mit der x-Achse"],
+            "fehler": ["Vorzeichenwechsel eines Tiefpunkts mit dem eines Hochpunkts vertauscht","Nullstelle mit Vorzeichenwechsel von \\(f'\\) als Wendestelle von \\(f\\) gedeutet","Nullstelle von \\(f'\\) mit Nullstelle von \\(f\\) verwechselt"]
         },
         {
             "frage": "Der Graph von \\(f'\\) hat bei \\(x=5\\) einen Hochpunkt. Welche Folgerung gilt für \\(f\\)?",
@@ -57,18 +39,9 @@
             ]
         },
         {
-            "frage": "Der Graph von \\(f'\\) berührt die x-Achse bei \\(x=3\\) von oben, ohne sie zu schneiden. Was folgt daraus für \\(f\\) bei \\(x=3\\)?",
-            "antworten": [
-                "\\(f\\) hat dort einen Wendepunkt mit waagerechter Tangente.",
-                "\\(f\\) hat dort einen Tiefpunkt.",
-                "\\(f\\) hat dort einen Hochpunkt.",
-                "\\(f\\) hat dort eine Nullstelle."
-            ],
-            "fehler": [
-                "Tiefpunkt von \\(f'\\) als Tiefpunkt von \\(f\\) übernommen",
-                "Nullstelle von \\(f'\\) ohne Vorzeichenwechsel als Extremstelle von \\(f\\) gedeutet",
-                "Nullstelle von \\(f'\\) mit Nullstelle von \\(f\\) verwechselt"
-            ]
+            "frage": "Der Graph von \\(f'\\) berührt die x-Achse bei \\(x=3\\) von oben, ohne sie zu schneiden. Welchen besonderen Punkt hat der Graph von \\(f\\) bei \\(x=3\\)?",
+            "antworten": ["einen Wendepunkt mit waagrechter Tangente","einen Tiefpunkt","einen Hochpunkt","einen Schnittpunkt mit der x-Achse"],
+            "fehler": ["Tiefpunkt von \\(f'\\) als Tiefpunkt von \\(f\\) übernommen","Nullstelle von \\(f'\\) ohne Vorzeichenwechsel als Extremstelle von \\(f\\) gedeutet","Nullstelle von \\(f'\\) mit Nullstelle von \\(f\\) verwechselt"]
         },
         {
             "frage": "Für \\(f'\\) gilt: links von \\(x=4\\) positiv und rechts davon negativ. Welchen Extrempunkt hat \\(f\\)?",

@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2+1\) und \(f'(x)=2x\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2+1\) mit \(f'(x)=2x\). Wie groß sind Funktionswert und Tangentensteigung bei \(x=2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei \(x=2\) ist der Funktionswert \(5\) und die Tangentensteigung \(4\).</p>]]></text>
+      <text><![CDATA[<p>Funktionswert \(5\), Steigung \(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=2\) ist der Funktionswert \(4\) und die Tangentensteigung \(5\).</p>]]></text>
+      <text><![CDATA[<p>Funktionswert \(4\), Steigung \(5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Funktionswert und Tangentensteigung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=2\) sind Funktionswert und Tangentensteigung beide \(4\).</p>]]></text>
+      <text><![CDATA[<p>Funktionswert \(4\), Steigung \(4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Konstanten Term beim Funktionswert nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x=2\) sind Funktionswert und Tangentensteigung beide \(5\).</p>]]></text>
+      <text><![CDATA[<p>Funktionswert \(5\), Steigung \(5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ableitungswert fälschlich mit dem Funktionswert gleichgesetzt</p>]]></text>
       </feedback>

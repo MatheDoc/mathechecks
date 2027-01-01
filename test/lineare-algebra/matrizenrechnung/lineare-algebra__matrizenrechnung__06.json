@@ -1,12 +1,12 @@
 {
     "fragen": [
         {
-            "frage": "Aus \\(A\\cdot X=B\\) folgt für invertierbares \\(A\\):",
+            "frage": "Löse \\(A\\cdot X=B\\) nach \\(X\\) auf. Die Matrix \\(A\\) ist invertierbar.",
             "antworten": ["\\(X=A^{-1}\\cdot B\\)", "\\(X=B\\cdot A^{-1}\\)", "\\(X=A\\cdot B^{-1}\\)", "\\(X=B^{-1}\\cdot A\\)"],
             "fehler": ["Inverse auf der falschen Seite multipliziert", "Falsche Matrix invertiert", "Falsche Matrix invertiert und Reihenfolge vertauscht"]
         },
         {
-            "frage": "Aus \\(X\\cdot A=B\\) folgt für invertierbares \\(A\\):",
+            "frage": "Löse \\(X\\cdot A=B\\) nach \\(X\\) auf. Die Matrix \\(A\\) ist invertierbar.",
             "antworten": ["\\(X=B\\cdot A^{-1}\\)", "\\(X=A^{-1}\\cdot B\\)", "\\(X=B^{-1}\\cdot A\\)", "\\(X=A\\cdot B^{-1}\\)"],
             "fehler": ["Inverse auf der falschen Seite multipliziert", "Falsche Matrix invertiert", "Falsche Matrix invertiert und Reihenfolge vertauscht"]
         },
@@ -16,12 +16,12 @@
             "fehler": ["Vorzeichen beim Umstellen nicht geändert", "Subtraktionsreihenfolge vertauscht", "Addition durch Multiplikation ersetzt"]
         },
         {
-            "frage": "Welche Lösung gehört zu \\(A\\cdot X+C=B\\), wenn \\(A\\) invertierbar ist?",
+            "frage": "Löse \\(A\\cdot X+C=B\\) nach \\(X\\) auf. Die Matrix \\(A\\) ist invertierbar.",
             "antworten": ["\\(X=A^{-1}\\cdot (B-C)\\)", "\\(X=(B-C)\\cdot A^{-1}\\)", "\\(X=A\\cdot (B-C)\\)", "\\(X=A^{-1}\\cdot (B+C)\\)"],
             "fehler": ["Inverse wegen der Faktorposition rechts multipliziert", "Mit \\(A\\) statt mit \\(A^{-1}\\) multipliziert", "Vorzeichen beim Umstellen nicht geändert"]
         },
         {
-            "frage": "Welche Lösung gehört zu \\(X\\cdot A+C=B\\), wenn \\(A\\) invertierbar ist?",
+            "frage": "Löse \\(X\\cdot A+C=B\\) nach \\(X\\) auf. Die Matrix \\(A\\) ist invertierbar.",
             "antworten": ["\\(X=(B-C)\\cdot A^{-1}\\)", "\\(X=A^{-1}\\cdot (B-C)\\)", "\\(X=(B+C)\\cdot A^{-1}\\)", "\\(X=(B-C)\\cdot A\\)"],
             "fehler": ["Inverse auf der falschen Seite multipliziert", "Vorzeichen beim Umstellen nicht geändert", "Mit \\(A\\) statt mit \\(A^{-1}\\) multipliziert"]
         },
@@ -31,8 +31,8 @@
             "fehler": ["Existenz invertierbarer Matrizen verneint", "Nichtkommutativität ins Gegenteil verkehrt", "Inverse der falschen Matrix für nötig gehalten"]
         },
         {
-            "frage": "Welche Probe passt zur Lösung von \\(X\\cdot A=B\\)?",
-            "antworten": ["Den berechneten Wert für \\(X\\) in \\(X\\cdot A\\) einsetzen und mit \\(B\\) vergleichen", "Nur \\(A^{-1}\\cdot A\\) berechnen", "\\(A\\cdot X\\) berechnen und mit \\(B\\) vergleichen", "\\(X+A\\) berechnen und mit \\(B\\) vergleichen"],
+            "frage": "Du hast \\(X\\cdot A=B\\) nach \\(X\\) aufgelöst und die Matrix \\(X\\) berechnet. Wie kontrollierst du dein Ergebnis?",
+            "antworten": ["\\(X\\cdot A\\) berechnen und mit \\(B\\) vergleichen", "\\(A^{-1}\\cdot A\\) berechnen und mit \\(E\\) vergleichen", "\\(A\\cdot X\\) berechnen und mit \\(B\\) vergleichen", "\\(X+A\\) berechnen und mit \\(B\\) vergleichen"],
             "fehler": ["Nur die Inverse, nicht die Gleichung kontrolliert", "Faktorreihenfolge der Ausgangsgleichung vertauscht", "Addition statt Multiplikation geprüft"]
         },
         {

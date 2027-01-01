@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Funktion ist quadratisch?</p>]]></text>
+      <text><![CDATA[<p>Ist \(f(x)=x(4-x)\) eine quadratische Funktion? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=x(4-x)\)</p>]]></text>
+      <text><![CDATA[<p>Ja, ausmultipliziert ergibt sich \(-x^2+4x\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=(x+3)^2-x^2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn es kommt kein \(x^2\) vor.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadrat in der Klammer gesehen, \(x^2\) hebt sich aber weg</p>]]></text>
+        <text><![CDATA[<p>Term nicht ausmultipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=2^x\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(f(x)\) ist ein Produkt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponentialfunktion mit Potenz verwechselt</p>]]></text>
+        <text><![CDATA[<p>Faktorisierte Form nicht als quadratisch erkannt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x+9\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn der Term enthält eine Klammer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>lineare Funktion</p>]]></text>
+        <text><![CDATA[<p>Klammer statt der höchsten Potenz als Merkmal verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Zusammenhang ist quadratisch?</p>]]></text>
+      <text><![CDATA[<p>Der Flächeninhalt eines Kreises hängt vom Radius \(r\) ab. Ist dieser Zusammenhang quadratisch? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Flächeninhalt eines Kreises in Abhängigkeit vom Radius</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(A(r)=\pi r^2\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Umfang eines Kreises in Abhängigkeit vom Radius</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(A(r)=2\pi r\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umfang wächst linear mit dem Radius</p>]]></text>
+        <text><![CDATA[<p>Flächeninhalt mit Umfang verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Preis in Abhängigkeit von der Menge bei festem Stückpreis</p>]]></text>
+      <text><![CDATA[<p>Nein, denn ein Kreis ist kein Quadrat.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>proportionaler, also linearer Zusammenhang</p>]]></text>
+        <text><![CDATA[<p>Quadratisch auf die Form der Figur bezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kontostand bei jährlich 3 % Zinsen in Abhängigkeit von der Zeit</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(A(r)=2\pi r\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>exponentielles Wachstum</p>]]></text>
+        <text><![CDATA[<p>Faktor \(2\) mit dem Exponenten \(2\) verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -661,7 +661,7 @@
       <text>analysis__quadratische-funktionen__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Parabel ist breiter als die Normalparabel?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=-0{,}5x^2\), \(g(x)=-2x^2\), \(h(x)=3x^2\) und \(k(x)=x^2-3\). Welche Parabel ist breiter als die Normalparabel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -685,25 +685,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=-0{,}5x^2\)</p>]]></text>
+      <text><![CDATA[<p>die Parabel zu \(f\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-2x^2\)</p>]]></text>
+      <text><![CDATA[<p>die Parabel zu \(g\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>\(-2\) statt des Betrags \(2\) mit \(1\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x^2\)</p>]]></text>
+      <text><![CDATA[<p>die Parabel zu \(h\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ein großer Öffnungsfaktor wurde als breite Parabel gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2-3\)</p>]]></text>
+      <text><![CDATA[<p>die Parabel zu \(k\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Verschiebung nach unten wurde als Verbreiterung gedeutet</p>]]></text>
       </feedback>
@@ -873,7 +873,7 @@
       <text>analysis__quadratische-funktionen__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat den Scheitelpunkt \(S(1\mid -2)\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine verschobene, nach oben geöffnete Normalparabel hat den Scheitelpunkt \(S(1\mid -2)\). Gib ihre Gleichung in Scheitelpunktform an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -926,7 +926,7 @@
       <text>analysis__quadratische-funktionen__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel ist nach unten geöffnet und hat die Nullstellen \(-2\) und \(2\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine verschobene, nach unten geöffnete Normalparabel hat die Nullstellen \(-2\) und \(2\). Gib ihre Gleichung in faktorisierter Form an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -979,7 +979,7 @@
       <text>analysis__quadratische-funktionen__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine nach oben geöffnete Parabel berührt die \(x\)-Achse im Punkt \((3\mid 0)\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine verschobene, nach oben geöffnete Normalparabel berührt die \(x\)-Achse im Punkt \((3\mid 0)\). Gib ihre Gleichung in Scheitelpunktform an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1032,7 +1032,7 @@
       <text>analysis__quadratische-funktionen__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat die Nullstellen \(-1\) und \(3\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine verschobene, nach oben geöffnete Normalparabel hat die Nullstellen \(-1\) und \(3\). Gib ihre Gleichung in faktorisierter Form an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1090,7 +1090,7 @@
       <text>analysis__quadratische-funktionen__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(2\mid -1)\) und den Öffnungsfaktor \(a=1\). Welche Scheitelpunktform passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(2\mid -1)\) und den Öffnungsfaktor \(a=1\). Gib ihre Gleichung in Scheitelpunktform an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1143,7 +1143,7 @@
       <text>analysis__quadratische-funktionen__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(-1\mid 3)\) und den Öffnungsfaktor \(a=-1\). Welche Scheitelpunktform passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(-1\mid 3)\) und den Öffnungsfaktor \(a=-1\). Gib ihre Gleichung in Scheitelpunktform an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1196,7 +1196,7 @@
       <text>analysis__quadratische-funktionen__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat die Nullstellen \(-2\) und \(4\) sowie den Öffnungsfaktor \(a=1\). Welche faktorisierte Form passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat die Nullstellen \(-2\) und \(4\) sowie den Öffnungsfaktor \(a=1\). Gib ihre Gleichung in faktorisierter Form an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1249,7 +1249,7 @@
       <text>analysis__quadratische-funktionen__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat die Nullstellen \(1\) und \(5\) sowie den Öffnungsfaktor \(a=-1\). Welche faktorisierte Form passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat die Nullstellen \(1\) und \(5\) sowie den Öffnungsfaktor \(a=-1\). Gib ihre Gleichung in faktorisierter Form an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1302,7 +1302,7 @@
       <text>analysis__quadratische-funktionen__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph hat den Scheitelpunkt \(S(3\mid 2)\). Welcher Ansatz ist richtig, solange \(a\) noch unbekannt ist?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(3\mid 2)\). Der Öffnungsfaktor \(a\) ist noch unbekannt. Wie lautet der Ansatz in Scheitelpunktform?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1567,7 +1567,7 @@
       <text>analysis__quadratische-funktionen__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(2\mid 0)\) und geht durch \((3\mid 2)\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(2\mid 0)\) und geht durch \((3\mid 2)\). Gib ihre Gleichung in Scheitelpunktform an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1625,7 +1625,7 @@
       <text>analysis__quadratische-funktionen__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=x^2+2\): Welcher Tabellenwert gehört zu \(x=3\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2+2\). Berechne den Funktionswert an der Stelle \(x=3\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1678,7 +1678,7 @@
       <text>analysis__quadratische-funktionen__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=2x^2-1\): Welcher Tabellenwert gehört zu \(x=2\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=2x^2-1\). Berechne den Funktionswert an der Stelle \(x=2\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1731,7 +1731,7 @@
       <text>analysis__quadratische-funktionen__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=x^2-4x\): Welcher Tabellenwert gehört zu \(x=-1\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-4x\). Berechne den Funktionswert an der Stelle \(x=-1\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1784,7 +1784,7 @@
       <text>analysis__quadratische-funktionen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=-x^2+4\): Welcher Tabellenwert gehört zu \(x=-2\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=-x^2+4\). Berechne den Funktionswert an der Stelle \(x=-2\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2102,7 +2102,7 @@
       <text>analysis__quadratische-funktionen__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Wertetabelle zeigt die Nullstellen \(x=-1\) und \(x=4\). Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Die Wertetabelle einer quadratischen Funktion zeigt die Nullstellen \(x=-1\) und \(x=4\). Wie lautet der Ansatz für die Funktionsgleichung in faktorisierter Form?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>analysis__quadratische-funktionen__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche pq-Formel ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die pq-Formel für die Gleichung \(x^2+px+q=0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>analysis__quadratische-funktionen__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt bereits \(x_{1{,}2}=1\pm4\). Welche Nullstellen folgen?</p>]]></text>
+      <text><![CDATA[<p>Die pq-Formel ergibt für eine quadratische Funktion \(x_{1{,}2}=1\pm4\). Wie lauten die beiden Nullstellen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2801,7 +2801,7 @@
       <text>analysis__quadratische-funktionen__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei welcher Funktion ist die pq-Formel der schnellste Weg zu den Nullstellen?</p>]]></text>
+      <text><![CDATA[<p>Die Nullstellen von \(f(x)=x^2+6x-2\) sind gesucht. Welches Verfahren führt direkt zum Ziel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2825,27 +2825,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2+6x-2\)</p>]]></text>
+      <text><![CDATA[<p>pq-Formel</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x^2+11x\)</p>]]></text>
+      <text><![CDATA[<p>\(x\) ausklammern</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehlendes Absolutglied nicht erkannt: \(x\) ausklammern ist schneller</p>]]></text>
+        <text><![CDATA[<p>Absolutglied \(-2\) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=4x^2-28\)</p>]]></text>
+      <text><![CDATA[<p>nach \(x^2\) auflösen und Wurzel ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehlendes \(x\)-Glied nicht erkannt: nach \(x^2\) auflösen ist schneller</p>]]></text>
+        <text><![CDATA[<p>\(x\)-Glied \(6x\) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0{,}5(x-7)^2-3\)</p>]]></text>
+      <text><![CDATA[<p>Satz vom Nullprodukt direkt anwenden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelpunktform nicht genutzt: nach dem Quadrat auflösen ist schneller</p>]]></text>
+        <text><![CDATA[<p>Summe für ein Produkt gehalten</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4242,7 +4242,7 @@
       <text>analysis__quadratische-funktionen__08-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2+2\) und \(g(x)=2x^2-2\). Welche Gleichung entsteht beim Gleichsetzen?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2+2\) und \(g(x)=2x^2-2\). Berechne die \(x\)-Koordinaten der Schnittpunkte.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4266,27 +4266,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x^2+2=2x^2-2\)</p>]]></text>
+      <text><![CDATA[<p>\(x=-2\) und \(x=2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2+2=0\)</p>]]></text>
+      <text><![CDATA[<p>nur \(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Nullstellen von \(f\) angesetzt</p>]]></text>
+        <text><![CDATA[<p>Negative Lösung vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2x^2-2=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x=-4\) und \(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Nullstellen von \(g\) angesetzt</p>]]></text>
+        <text><![CDATA[<p>Aus \(x^2=4\) keine Wurzel gezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x+2=2x-2\)</p>]]></text>
+      <text><![CDATA[<p>nur \(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadrate in beiden Funktionstermen verloren</p>]]></text>
+        <text><![CDATA[<p>Konstante Summanden nicht beachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -4459,7 +4459,7 @@
       <text>analysis__quadratische-funktionen__09-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Scheitelpunktform gehört zu \(f(x)=3(x^2+2x+1-1)+5\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Scheitelpunktform von \(f(x)=3(x^2+2x+1-1)+5\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4512,7 +4512,7 @@
       <text>analysis__quadratische-funktionen__09-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Normalform gehört zu \(f(x)=(x-4)^2+1\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Normalform von \(f(x)=(x-4)^2+1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4565,7 +4565,7 @@
       <text>analysis__quadratische-funktionen__09-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Normalform gehört zu \(f(x)=(x-1)(x+3)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Normalform von \(f(x)=(x-1)(x+3)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4618,7 +4618,7 @@
       <text>analysis__quadratische-funktionen__09-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Scheitelpunktform gehört zu \(f(x)=x^2+4x+1\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Scheitelpunktform von \(f(x)=x^2+4x+1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4724,7 +4724,7 @@
       <text>analysis__quadratische-funktionen__09-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche faktorisierte Form gehört zu \(f(x)=x^2-5x+6\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die faktorisierte Form von \(f(x)=x^2-5x+6\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4835,7 +4835,7 @@
       <text>analysis__quadratische-funktionen__10-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind der Scheitelpunkt \(S(2\mid3)\) und ein weiterer Punkt. Welche Ansatzform ist am günstigsten?</p>]]></text>
+      <text><![CDATA[<p>Von einer Parabel sind der Scheitelpunkt \(S(2\mid3)\) und ein weiterer Punkt gegeben. Welche Ansatzform ist am günstigsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4888,7 +4888,7 @@
       <text>analysis__quadratische-funktionen__10-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind die Nullstellen \(x_1=-1\) und \(x_2=4\). Welche Ansatzform ist am günstigsten?</p>]]></text>
+      <text><![CDATA[<p>Von einer Parabel sind die Nullstellen \(x_1=-1\) und \(x_2=4\) sowie ein weiterer Punkt gegeben. Welche Ansatzform ist am günstigsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4941,7 +4941,7 @@
       <text>analysis__quadratische-funktionen__10-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind drei Punkte einer Parabel. Welche Ansatzform liefert beim Einsetzen direkt drei lineare Gleichungen für \(a,b,c\)?</p>]]></text>
+      <text><![CDATA[<p>Von einer Parabel sind drei beliebige Punkte gegeben, gesucht sind die Koeffizienten \(a\), \(b\) und \(c\). Mit welchem Ansatz für \(f(x)\) beginnst du?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4994,7 +4994,7 @@
       <text>analysis__quadratische-funktionen__10-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Scheitelpunkt ist \(S(-2\mid5)\). Welcher Scheitelpunktansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(-2\mid5)\). Der Öffnungsfaktor \(a\) ist unbekannt. Wie lautet der Ansatz in Scheitelpunktform?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5259,7 +5259,7 @@
       <text>analysis__quadratische-funktionen__10-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Angabe reicht allein noch nicht aus, um eine quadratische Funktion eindeutig zu bestimmen?</p>]]></text>
+      <text><![CDATA[<p>Von einer quadratischen Funktion sind nur die beiden Nullstellen bekannt. Ist sie damit eindeutig bestimmt? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5283,27 +5283,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>zwei Nullstellen</p>]]></text>
+      <text><![CDATA[<p>Nein, der Öffnungsfaktor \(a\) ist noch unbekannt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Scheitelpunkt und ein weiterer Punkt</p>]]></text>
+      <text><![CDATA[<p>Ja, denn der Scheitelpunkt liegt genau dazwischen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit Scheitelpunkt und weiterem Punkt den bestimmbaren Öffnungsfaktor übersehen</p>]]></text>
+        <text><![CDATA[<p>Aus der Scheitelstelle auf den ganzen Scheitelpunkt geschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>zwei Nullstellen und ein weiterer Punkt</p>]]></text>
+      <text><![CDATA[<p>Ja, denn durch zwei Punkte ist der Graph festgelegt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den zusätzlichen Punkt zur Bestimmung des Öffnungsfaktors nicht berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Eigenschaft einer Geraden auf Parabeln übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>drei geeignete Punkte</p>]]></text>
+      <text><![CDATA[<p>Nein, eine dritte Nullstelle fehlt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die drei unabhängigen Punktbedingungen für \(a,b,c\) unterschätzt</p>]]></text>
+        <text><![CDATA[<p>Höchstzahl der Nullstellen nicht beachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5476,7 +5476,7 @@
       <text>analysis__quadratische-funktionen__11-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein parabelförmiger Bogen ist \(6\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Ein parabelförmiger Bogen ist \(6\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Der Öffnungsfaktor \(a\) ist unbekannt. Wie lautet der Ansatz für \(f(x)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5529,7 +5529,7 @@
       <text>analysis__quadratische-funktionen__11-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein parabelförmiger Bogen ist \(5\) m hoch, der Ursprung liegt im höchsten Punkt. Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Ein parabelförmiger Bogen ist \(5\) m hoch, der Ursprung liegt im höchsten Punkt. Der Öffnungsfaktor \(a\) ist unbekannt. Wie lautet der Ansatz für \(f(x)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5582,7 +5582,7 @@
       <text>analysis__quadratische-funktionen__11-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein \(24\) m breiter Bogen wird durch \(f(x)=-0{,}25x^2+36\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen \(2\) m vom linken Rand entfernt?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen ist am Boden \(24\) m breit, der Ursprung liegt in der Mitte auf dem Boden. Welche \(x\)-Koordinate hat die Stelle, die \(2\) m vom rechten Rand entfernt innerhalb des Bogens liegt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5606,27 +5606,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(11\) m</p>]]></text>
+      <text><![CDATA[<p>\(x=10\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(35\) m</p>]]></text>
+      <text><![CDATA[<p>\(x=2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Abstand vom Rand als \(x\)-Koordinate eingesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(33{,}5\) m</p>]]></text>
+      <text><![CDATA[<p>\(x=22\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nicht quadriert</p>]]></text>
+        <text><![CDATA[<p>Ursprung am linken Rand angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(61\) m</p>]]></text>
+      <text><![CDATA[<p>\(x=14\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen von \(a\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Abstand vom Rand nach außen gerechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5794,7 +5794,7 @@
       <text>analysis__quadratische-funktionen__11-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Tor wird durch \(f\) beschrieben (\(x\), \(f(x)\) in m). Wie prüfst du, ob ein \(3\) m hoher und \(2\) m breiter Wagen genau in der Mitte durchpasst?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor wird durch \(f\) beschrieben (\(x\) und \(f(x)\) in m), die Mitte liegt bei \(x=0\). Ein \(2\) m breiter Wagen fährt genau in der Mitte durch. An welcher Stelle vergleichst du die Torhöhe mit der Wagenhöhe?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5818,27 +5818,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Höhe des Tors \(1\) m neben der Mitte mit \(3\) m vergleichen</p>]]></text>
+      <text><![CDATA[<p>bei \(x=1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Höhe des Tors in der Mitte mit \(3\) m vergleichen</p>]]></text>
+      <text><![CDATA[<p>bei \(x=0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Höhe in der Mitte statt am Rand des Wagens</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Höhe des Tors \(2\) m neben der Mitte mit \(3\) m vergleichen</p>]]></text>
+      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>ganze statt halbe Breite des Wagens</p>]]></text>
+        <text><![CDATA[<p>Ganze statt halbe Breite des Wagens</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Breite des Tors am Boden mit \(2\) m vergleichen</p>]]></text>
+      <text><![CDATA[<p>bei \(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur die Breite geprüft</p>]]></text>
+        <text><![CDATA[<p>Breite des Wagens verdoppelt statt halbiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5958,7 +5958,7 @@
       <text>analysis__quadratische-funktionen__12-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welche Zielfunktion liefert der Scheitelpunkt einen kleinsten Wert?</p>]]></text>
+      <text><![CDATA[<p>Liefert der Scheitelpunkt der Zielfunktion \(V(v)=0{,}01v^2-v+40\) den größten oder den kleinsten Wert? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5982,27 +5982,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(V(v)=0{,}01v^2-v+40\)</p>]]></text>
+      <text><![CDATA[<p>den kleinsten, denn \(0{,}01&gt;0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x)=-3x^2+48x\)</p>]]></text>
+      <text><![CDATA[<p>den größten, denn \(0{,}01&gt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
+        <text><![CDATA[<p>Positives \(a\) als nach unten geöffnet gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(t)=-5t^2+30t\)</p>]]></text>
+      <text><![CDATA[<p>den kleinsten, denn \(-1&lt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
+        <text><![CDATA[<p>Koeffizienten von \(v\) statt von \(v^2\) verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(E(p)=-50p^2+600p\)</p>]]></text>
+      <text><![CDATA[<p>den größten, denn \(-1&lt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
+        <text><![CDATA[<p>Koeffizienten von \(v\) statt von \(v^2\) verwendet und Öffnung danach beurteilt</p>]]></text>
       </feedback>
     </answer>
   </question>

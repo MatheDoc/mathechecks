@@ -20,7 +20,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Funktion \(K\) dritten Grades ergibt \(K'(x)=0\) die Lösungen \(x_{1,2}=8\pm\sqrt{3}\). Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K\) dritten Grades hat die Gleichung \(K'(x)=0\) die Lösungen \(x_{1,2}=8\pm\sqrt{3}\). Ist \(K\) überall monoton wachsend? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(K\) fällt in einem Bereich.</p>]]></text>
+      <text><![CDATA[<p>Nein, \(K\) fällt in einem Bereich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K\) wächst monoton.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn beide Lösungen sind positiv.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positive Nullstellen von \(K'\) fälschlich als erfülltes Monotoniekriterium gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K\) hat keine Extremstellen.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn der Term unter der Wurzel ist positiv.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positiven Term unter der Wurzel wie einen negativen gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K\) hat zwei Wendestellen.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(K\) hat zwei Wendestellen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstellen von \(K'\) mit Wendestellen verwechselt</p>]]></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Bedingung muss für alle \(x\) gelten, damit \(K\) monoton wachsend ist?</p>]]></text>
+      <text><![CDATA[<p>Welche Bedingung muss für alle \(x\) gelten, damit eine Kostenfunktion \(K\) monoton wachsend ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Warum ist \(K(x)=2x^2+5x+8\) nicht ertragsgesetzlich?</p>]]></text>
+      <text><![CDATA[<p>Warum ist die Kostenfunktion \(K(x)=2x^2+5x+8\) nicht ertragsgesetzlich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>An welchem Kriterium scheitert \(K(x)=x^3-3x^2+5x-4\) sofort?</p>]]></text>
+      <text><![CDATA[<p>Welches Kriterium einer ertragsgesetzlichen Kostenfunktion verletzt \(K(x)=x^3-3x^2+5x-4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kostenfunktion gilt \(K'(2)=-1\). Welches Kriterium ist damit verletzt?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K\) gilt \(K'(2)=-1\). Welches Kriterium einer ertragsgesetzlichen Kostenfunktion ist verletzt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Kostenfunktion hat die Wendestelle \(x_w=-2\). Welches Kriterium ist verletzt?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion hat die Wendestelle \(x_w=-2\). Welches Kriterium einer ertragsgesetzlichen Kostenfunktion ist verletzt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(K(x)=ax^3+bx^2+cx+d\) entspricht welcher Koeffizient dem \(y\)-Achsenabschnitt?</p>]]></text>
+      <text><![CDATA[<p>Welcher Koeffizient der Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) gibt den \(y\)-Achsenabschnitt an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Funktion ist kubisch, hat positive Fixkosten, ist monoton wachsend und besitzt eine positive Wendestelle. Welche Aussage passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion dritten Grades hat positive Fixkosten, ist monoton wachsend und hat eine positive Wendestelle. Ist sie ertragsgesetzlich? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Funktion hat einen ertragsgesetzlichen Kostenverlauf.</p>]]></text>
+      <text><![CDATA[<p>Ja, alle Kriterien sind erfüllt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Funktion scheitert am Grad.</p>]]></text>
+      <text><![CDATA[<p>Nein, sie müsste vierten Grades sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kubischen Grad trotz Angabe verneint</p>]]></text>
+        <text><![CDATA[<p>Grad des Kriteriums verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Funktion scheitert an den Fixkosten.</p>]]></text>
+      <text><![CDATA[<p>Nein, die Fixkosten müssten null sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Fixkosten trotz Angabe verneint</p>]]></text>
+        <text><![CDATA[<p>Bedingung \(K(0)&gt;0\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Funktion scheitert an der Wendestelle.</p>]]></text>
+      <text><![CDATA[<p>Nein, die Wendestelle müsste negativ sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Wendestelle trotz Angabe verneint</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Wendestelle verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -555,7 +555,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+12x+50\) gilt \(x_{1,2}=\frac{a}{3}\pm\sqrt{\frac{a^2}{9}-4}\). Wann ist der Wurzelterm nicht positiv?</p>]]></text>
+      <text><![CDATA[<p>Löse die Ungleichung \(\frac{a^2}{9}-4\leq0\) nach \(a\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -608,7 +608,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Wendestelle liegt bei \(x_w=a-1\). Für welche Parameter ist sie positiv?</p>]]></text>
+      <text><![CDATA[<p>Die Wendestelle einer Kostenfunktion \(K_a\) liegt bei \(x_w=a-1\). Für welche \(a\) ist sie positiv?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -661,7 +661,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das Minimum von \(K_a'\) beträgt \(a-6\). Für welche Parameter gilt \(K_a'(x)\geq0\) für alle \(x\)?</p>]]></text>
+      <text><![CDATA[<p>Die Ableitung \(K_a'\) einer Kostenfunktion hat als kleinsten Wert \(a-6\). Für welche \(a\) ist \(K_a\) monoton wachsend?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -714,7 +714,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kostenfunktion \(K_a\) liefert die Monotoniebedingung \(6-\frac{a}{3}\leq0\). Welcher Parameterbereich folgt?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K_a\) lautet die Monotoniebedingung \(6-\frac{a}{3}\leq0\). Für welche \(a\) ist sie erfüllt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -767,7 +767,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+12x+50\) gilt \(K_a'\geq 0\) genau für \(-6\leq a\leq 6\) und \(x_w=\frac{a}{3}\). Wann ist \(K_a\) ertragsgesetzlich?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) ist genau für \(-6\leq a\leq6\) monoton wachsend und hat genau für \(a&gt;0\) eine positive Wendestelle. Für welche \(a\) gilt beides?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -820,7 +820,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Monotoniebedingung lautet \(a^2\geq 16\). Welcher Parameterbereich folgt?</p>]]></text>
+      <text><![CDATA[<p>Die Monotoniebedingung einer Kostenfunktion \(K_a\) lautet \(a^2\geq 16\). Für welche \(a\) ist sie erfüllt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -873,7 +873,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) mit \(a&gt;0\) erfordert eine positive Wendestelle \(b&lt;0\). Was folgt für \(t\), wenn \(b=-t\) gilt?</p>]]></text>
+      <text><![CDATA[<p>Die Wendestelle einer Kostenfunktion \(K_t\) liegt bei \(x_w=\frac{t}{3}\). Für welche \(t\) ist sie positiv?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -905,19 +905,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(t&lt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungleichungsrichtung beim Multiplizieren mit \(-1\) nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Ungleichungsrichtung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=0\)</p>]]></text>
+      <text><![CDATA[<p>\(t&gt;3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Strenge Bedingung fälschlich als Gleichung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nenner \(3\) als Grenze übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t\leq0\)</p>]]></text>
+      <text><![CDATA[<p>\(t\geq0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negative und null als zulässige Parameterwerte übernommen</p>]]></text>
+        <text><![CDATA[<p>Wendestelle null als positiv zugelassen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -926,7 +926,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Monotoniebedingung einer Kostenfunktion \(K_t\) lautet \(9\leq3t\). Welcher Parameterbereich folgt?</p>]]></text>
+      <text><![CDATA[<p>Die Monotoniebedingung einer Kostenfunktion \(K_t\) lautet \(9\leq3t\). Für welche \(t\) ist sie erfüllt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -979,7 +979,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In \(K_t(x)=x^3-6x^2+tx+5\) verändert \(t\) nur den linearen Term. Welches Kriterium kann dadurch betroffen sein?</p>]]></text>
+      <text><![CDATA[<p>In der Kostenfunktion \(K_t(x)=x^3-6x^2+tx+5\) steht \(t\) nur im linearen Term. Welches Kriterium einer ertragsgesetzlichen Kostenfunktion hängt von \(t\) ab?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1032,7 +1032,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) ist genau für \(a\geq18\) ertragsgesetzlich. Welcher Wert ist zulässig?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) ist genau für \(a&gt;18\) ertragsgesetzlich. Wie groß ist \(a\) mindestens, wenn \(a\) ganzzahlig ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1056,27 +1056,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a=20\)</p>]]></text>
+      <text><![CDATA[<p>\(a=19\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=15\)</p>]]></text>
+      <text><![CDATA[<p>\(a=18\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Ausgeschlossene Grenze als zulässig angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=10\)</p>]]></text>
+      <text><![CDATA[<p>\(a=17\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Richtung der Ungleichung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(a=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Bedingung nicht beachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1090,7 +1090,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Koordinate des Tiefpunkts von \(k_v\) ist das Betriebsminimum \(BM\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Koordinate des Tiefpunkts der variablen Stückkostenfunktion \(k_v\) ist das Betriebsminimum (BM)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1143,7 +1143,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Koordinate des Tiefpunkts von \(k_v\) ist die kurzfristige Preisuntergrenze \(KPU\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Koordinate des Tiefpunkts der variablen Stückkostenfunktion \(k_v\) ist die kurzfristige Preisuntergrenze (KPU)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1196,7 +1196,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Koordinate des Tiefpunkts von \(k\) ist das Betriebsoptimum \(BO\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Koordinate des Tiefpunkts der Stückkostenfunktion \(k\) ist das Betriebsoptimum (BO)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1249,7 +1249,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Koordinate des Tiefpunkts von \(k\) ist die langfristige Preisuntergrenze \(LPU\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Koordinate des Tiefpunkts der Stückkostenfunktion \(k\) ist die langfristige Preisuntergrenze (LPU)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1302,7 +1302,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Kennzahl ist die positive \(x\)-Koordinate eines Schnittpunkts von \(K'\) und \(k_v\)?</p>]]></text>
+      <text><![CDATA[<p>Die Graphen der Grenzkosten \(K'\) und der variablen Stückkosten \(k_v\) schneiden sich bei einer positiven Menge. Wie heißt diese Menge?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1355,7 +1355,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Kennzahl ist die \(x\)-Koordinate des Schnittpunkts von \(K'\) und \(k\)?</p>]]></text>
+      <text><![CDATA[<p>Die Graphen der Grenzkosten \(K'\) und der Stückkosten \(k\) schneiden sich bei einer positiven Menge. Wie heißt diese Menge?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1408,7 +1408,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Woran erkennt man den Übergang vom degressiven zum progressiven Kostenanstieg am Graphen von \(K'\)?</p>]]></text>
+      <text><![CDATA[<p>Woran erkennt man den Übergang vom degressiven zum progressiven Kostenanstieg am Graphen der Grenzkosten \(K'\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1567,7 +1567,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Tiefpunkt von \(k_v\) ist \(T(5\mid8)\). Wie groß ist die kurzfristige Preisuntergrenze?</p>]]></text>
+      <text><![CDATA[<p>Der Tiefpunkt der variablen Stückkostenfunktion \(k_v\) ist \(T(5\mid8)\). Wie groß ist die kurzfristige Preisuntergrenze?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1625,7 +1625,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(K(x)=x^3-4x^2+6x+8\). Wie lautet die variable Stückkostenfunktion?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Kostenfunktion \(K(x)=x^3-4x^2+6x+8\). Wie lautet die variable Stückkostenfunktion?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1678,7 +1678,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(k_v(x)=x^2-6x+12\). Wie lautet \(k_v'(x)\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die variable Stückkostenfunktion \(k_v(x)=x^2-6x+12\). Wie lautet ihre Ableitung \(k_v'(x)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1731,7 +1731,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(k_v'(x)=2x-6\). Welche Menge ist \(x_{BM}\)?</p>]]></text>
+      <text><![CDATA[<p>Für die variablen Stückkosten \(k_v\) gilt \(k_v'(x)=2x-6\). Berechne das Betriebsminimum \(x_{BM}\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1784,7 +1784,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_{BM}=3\) und \(k_v(x)=x^2-6x+14\). Wie groß ist die kurzfristige Preisuntergrenze?</p>]]></text>
+      <text><![CDATA[<p>Das Betriebsminimum ist \(x_{BM}=3\), die variablen Stückkosten sind \(k_v(x)=x^2-6x+14\). Wie groß ist die kurzfristige Preisuntergrenze?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1943,7 +1943,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(K^{\prime\prime}(x)=6x-12\). Welche Menge ist \(x_w\)?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K\) gilt \(K^{\prime\prime}(x)=6x-12\). Berechne die Wendestelle \(x_w\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(K(x)=x^3-3x^2+5x+4\). Wie lautet die Grenzkostenfunktion?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Kostenfunktion \(K(x)=x^3-3x^2+5x+4\). Wie lautet die Grenzkostenfunktion?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2049,7 +2049,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(k'(x)=2x-6-\frac{32}{x^2}\). Welche Menge ist \(x_{BO}\)?</p>]]></text>
+      <text><![CDATA[<p>Für die Stückkosten \(k\) gilt \(k'(x)=2x-6-\frac{32}{x^2}\). Wie groß ist das Betriebsoptimum \(x_{BO}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2102,7 +2102,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_{BM}=3\), \(x_{BO}=4\), \(k(3)=9\) und \(k(4)=7\). Wie groß ist die langfristige Preisuntergrenze?</p>]]></text>
+      <text><![CDATA[<p>Das Betriebsminimum liegt bei \(3\) ME, das Betriebsoptimum bei \(4\) ME. Für die Stückkosten in GE/ME gilt \(k(3)=9\) und \(k(4)=7\). Wie groß ist die langfristige Preisuntergrenze?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2160,7 +2160,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher allgemeine Ansatz passt zu einer ertragsgesetzlichen Kostenfunktion dritten Grades?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet der allgemeine Ansatz für eine Kostenfunktion dritten Grades?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2213,7 +2213,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(4\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung folgt für \(K(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
+      <text><![CDATA[<p>Bei \(4\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung gilt dort für die Kostenfunktion \(K\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2237,27 +2237,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(24a+2b=0\)</p>]]></text>
+      <text><![CDATA[<p>\(K^{\prime\prime}(4)=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(48a+8b+c=0\)</p>]]></text>
+      <text><![CDATA[<p>\(K'(4)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenzkosten \(K'(4)=0\) statt Wendestelle \(K^{\prime\prime}(4)=0\) angesetzt</p>]]></text>
+        <text><![CDATA[<p>Wendestelle mit Extremstelle verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8a+b=0\)</p>]]></text>
+      <text><![CDATA[<p>\(K(4)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Betriebsminimum \(k_v'(4)=0\) statt Wendestelle angesetzt</p>]]></text>
+        <text><![CDATA[<p>Wendestelle mit Nullstelle verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(12a+2b=0\)</p>]]></text>
+      <text><![CDATA[<p>\(K^{\prime\prime\prime}(4)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor \(6\) in \(K^{\prime\prime}(x)=6ax+2b\) fälschlich als \(3\) gerechnet</p>]]></text>
+        <text><![CDATA[<p>Hinreichende mit notwendiger Bedingung vermischt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2266,7 +2266,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K(x)=ax^3+bx^2+cx+d\) betragen die Fixkosten \(60\) GE. Welche Gleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Für die Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) betragen die Fixkosten \(60\) GE. Welche Gleichung folgt daraus für die Koeffizienten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K(x)=ax^3+bx^2+cx+d\) gilt \(K(2)=20\). Welche Gleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Für die Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) gilt \(K(2)=20\). Welche Gleichung folgt daraus für die Koeffizienten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2372,7 +2372,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die variable Stückkostenfunktion zum Ansatz \(K(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die variable Stückkostenfunktion zur Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2425,7 +2425,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die Ableitung von \(k_v(x)=ax^2+bx+c\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Ableitung der variablen Stückkostenfunktion \(k_v(x)=ax^2+bx+c\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das Betriebsminimum liegt bei \(x=3\). Welche LGS-Gleichung folgt aus \(k_v'(x)=2ax+b\)?</p>]]></text>
+      <text><![CDATA[<p>Das Betriebsminimum liegt bei \(x=3\). Die variablen Stückkosten haben die Ableitung \(k_v'(x)=2ax+b\). Welche Gleichung folgt daraus für \(a\) und \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2531,7 +2531,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die Grenzkostenfunktion zu \(K(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Grenzkostenfunktion zur Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2584,7 +2584,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K(x)=ax^3+bx^2+cx+d\) gilt \(K'(2)=11\). Welche Gleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Für die Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) gilt \(K'(2)=11\). Welche Gleichung folgt daraus für die Koeffizienten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das Betriebsoptimum liegt bei \(2\) ME. Welche Bedingung folgt?</p>]]></text>
+      <text><![CDATA[<p>Das Betriebsoptimum einer Kostenfunktion \(K\) liegt bei \(2\) ME. Welche notwendige Bedingung gilt an dieser Stelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2695,7 +2695,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+64x+100\): Wie lautet die variable Stückkostenfunktion?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die variable Stückkostenfunktion zur Kostenfunktion \(K_a(x)=x^3-ax^2+64x+100\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2748,7 +2748,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(k_v(x)=2x^2-ax+64\) mit \(a&gt;0\): Wo liegt das Betriebsminimum?</p>]]></text>
+      <text><![CDATA[<p>Die variable Stückkostenfunktion ist \(k_v(x)=2x^2-ax+64\) mit \(a&gt;0\). Wo liegt das Betriebsminimum?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2854,7 +2854,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welche \(a&gt;0\) gilt \(64-\frac{a^2}{4}&lt;48\)?</p>]]></text>
+      <text><![CDATA[<p>Löse die Ungleichung \(a^2&gt;64\) für \(a&gt;0\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2886,13 +2886,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(a&lt;8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Multiplizieren mit einer negativen Zahl das Ungleichheitszeichen nicht umgedreht</p>]]></text>
+        <text><![CDATA[<p>Ungleichheitszeichen umgedreht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a&gt;4\)</p>]]></text>
+      <text><![CDATA[<p>\(a&gt;32\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor 4 falsch verrechnet</p>]]></text>
+        <text><![CDATA[<p>Halbiert statt die Wurzel gezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -3119,7 +3119,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(K_a(x)=x^3-6x^2+ax+50\) wird \(a\) größer. Wie ändert sich das Betriebsminimum?</p>]]></text>
+      <text><![CDATA[<p>Bei der Kostenfunktion \(K_a(x)=x^3-6x^2+ax+50\) wird \(a\) größer. Wie ändert sich das Betriebsminimum?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3172,7 +3172,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(K_a(x)=x^3-6x^2+12x+a\) gibt \(a\) die Fixkosten an. Wie ändert sich die kurzfristige Preisuntergrenze, wenn \(a\) größer wird?</p>]]></text>
+      <text><![CDATA[<p>Bei der Kostenfunktion \(K_a(x)=x^3-6x^2+12x+a\) gibt \(a\) die Fixkosten an. Wie ändert sich die kurzfristige Preisuntergrenze, wenn \(a\) größer wird?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

@@ -285,7 +285,7 @@
       <text>stochastik__binomialverteilung__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei 30 unabhängigen Schüssen ist die Trefferchance jedes Mal \(0{,}4\). Welche Aussage prüft die Konstanz?</p>]]></text>
+      <text><![CDATA[<p>Bei 30 unabhängigen Schüssen ist die Trefferchance jedes Mal \(0{,}4\). Welche Bedingung der Binomialverteilung steckt in „jedes Mal \(0{,}4\)“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für jeden Schuss gilt dieselbe Trefferwahrscheinlichkeit \(0{,}4\).</p>]]></text>
+      <text><![CDATA[<p>gleichbleibende Trefferwahrscheinlichkeit</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es fallen genau zwölf Treffer.</p>]]></text>
+      <text><![CDATA[<p>feste Versuchsanzahl</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erwartete Trefferzahl als sichere Trefferzahl gedeutet</p>]]></text>
+        <text><![CDATA[<p>Konstante Wahrscheinlichkeit mit der Anzahl der Schüsse verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt 30 verschiedene Trefferwahrscheinlichkeiten.</p>]]></text>
+      <text><![CDATA[<p>genau zwei Ausgänge je Versuch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanz in ihr Gegenteil verkehrt</p>]]></text>
+        <text><![CDATA[<p>Konstante Wahrscheinlichkeit mit der Einteilung in Treffer und Niete verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nach einem Treffer endet der Versuch.</p>]]></text>
+      <text><![CDATA[<p>mindestens zwölf Treffer</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine nicht gegebene Abbruchregel ergänzt</p>]]></text>
+        <text><![CDATA[<p>Erwartete Trefferzahl als Bedingung gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__binomialverteilung__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Änderung macht zehn Ziehungen aus einer Urne eher binomialgeeignet?</p>]]></text>
+      <text><![CDATA[<p>Aus einer Urne wird zehnmal ohne Zurücklegen gezogen. Was musst du ändern, damit die Anzahl der roten Kugeln binomialverteilt ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Nach jeder Ziehung wird die Kugel zurückgelegt.</p>]]></text>
+      <text><![CDATA[<p>jede Kugel nach dem Ziehen zurücklegen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Ziehung endet beim ersten Treffer.</p>]]></text>
+      <text><![CDATA[<p>nur bis zur ersten roten Kugel ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Feste Versuchsanzahl durch Abbruchregel zerstört</p>]]></text>
+        <text><![CDATA[<p>Feste Versuchsanzahl durch eine Abbruchregel zerstört</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es werden gleichzeitig verschieden viele Kugeln gezogen.</p>]]></text>
+      <text><![CDATA[<p>alle zehn Kugeln gleichzeitig ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichartige Einzelversuche aufgegeben</p>]]></text>
+        <text><![CDATA[<p>Gleichzeitiges Ziehen entspricht dem Ziehen ohne Zurücklegen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Treffer werden nicht gezählt.</p>]]></text>
+      <text><![CDATA[<p>häufiger als zehnmal ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die benötigte Trefferanzahl als Zufallsgröße entfernt</p>]]></text>
+        <text><![CDATA[<p>Versuchsanzahl statt der Trefferwahrscheinlichkeit geändert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>stochastik__binomialverteilung__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage gehört nicht zu den Bedingungen einer Binomialverteilung?</p>]]></text>
+      <text><![CDATA[<p>Muss bei einer Binomialverteilung mindestens ein Treffer auftreten? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Es muss mindestens ein Treffer auftreten.</p>]]></text>
+      <text><![CDATA[<p>Nein, auch \(X=0\) ist ein möglicher Wert.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Versuchsanzahl ist fest.</p>]]></text>
+      <text><![CDATA[<p>Ja, sonst wäre \(X\) nicht definiert.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Den Wert \(0\) für die Trefferzahl ausgeschlossen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Ja, denn die Trefferwahrscheinlichkeit ist größer als \(0\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Mögliche Treffer als sichere Treffer gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Nein, denn die Versuchsanzahl ist nicht fest.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die feste Versuchsanzahl fälschlich verworfen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Pro Versuch gibt es Treffer oder Niete.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Die Zweiteilung in Treffer und Niete fälschlich verworfen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Trefferwahrscheinlichkeit ist konstant.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Die konstante Trefferwahrscheinlichkeit fälschlich verworfen</p>]]></text>
       </feedback>
     </answer>
   </question>

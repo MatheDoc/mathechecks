@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Bei \\(x=5\\) ME beträgt der Erlös \\(35\\) GE. Wie groß ist der Marktpreis?",
+            "frage": "Im Polypol beträgt der Erlös \\(35\\) GE bei einer Menge von \\(5\\) ME. Wie groß ist der Marktpreis?",
             "antworten": [
                 "\\(7\\) GE/ME",
                 "\\(40\\) GE/ME",
@@ -70,7 +70,7 @@
                 "Erlös und Menge multipliziert statt dividiert"
             ],
             "vorlage": {
-                "frage": "Bei \\(x=[[x]]\\) ME beträgt der Erlös \\([[E]]\\) GE. Wie groß ist der Marktpreis?",
+                "frage": "Im Polypol beträgt der Erlös \\([[E]]\\) GE bei einer Menge von \\([[x]]\\) ME. Wie groß ist der Marktpreis?",
                 "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\([[f3]]\\) GE/ME"]
             },
             "rechnung": {"E": "x*r", "f1": "x*r+x", "f2": "x*r-x", "f3": "x*r*x"},
@@ -85,7 +85,7 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(E(x)=-2x^2+12x\\). Welche Preis-Absatz-Funktion gehört dazu?",
+            "frage": "Gegeben ist die Erlösfunktion \\(E(x)=-2x^2+12x\\). Wie lautet die Preis-Absatz-Funktion \\(p(x)\\)?",
             "antworten": [
                 "\\(p(x)=-2x+12\\)",
                 "\\(p(x)=-2x^2+12x\\)",
@@ -98,7 +98,7 @@
                 "Mit \\(x\\) multipliziert statt durch \\(x\\) dividiert"
             ],
             "vorlage": {
-                "frage": "Gegeben ist \\(E(x)=[[E]]\\). Welche Preis-Absatz-Funktion gehört dazu?",
+                "frage": "Gegeben ist die Erlösfunktion \\(E(x)=[[E]]\\). Wie lautet die Preis-Absatz-Funktion \\(p(x)\\)?",
                 "antworten": ["\\(p(x)=[[r]]\\)","\\(p(x)=[[E]]\\)","\\(p(x)=[[f2]]\\)","\\(p(x)=[[f3]]\\)"]
             },
             "rechnung": {"E": "term(a,b,0)", "r": "term(a,b)", "f2": "term(a,0)+vz(b)+'x'", "f3": "term(a,b,0,0)"},
@@ -113,7 +113,7 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(p(x)=10-x\\). Welcher Erlösterm passt?",
+            "frage": "Gegeben ist die Preis-Absatz-Funktion \\(p(x)=10-x\\). Wie lautet die Erlösfunktion \\(E(x)\\)?",
             "antworten": [
                 "\\(E(x)=(10-x)x\\)",
                 "\\(E(x)=10\\)",
@@ -126,7 +126,7 @@
                 "Preis-Absatz-Funktion durch die Menge geteilt statt multipliziert"
             ],
             "vorlage": {
-                "frage": "Gegeben ist \\(p(x)=[[c]]-x\\). Welcher Erlösterm passt?",
+                "frage": "Gegeben ist die Preis-Absatz-Funktion \\(p(x)=[[c]]-x\\). Wie lautet die Erlösfunktion \\(E(x)\\)?",
                 "antworten": ["\\(E(x)=([[c]]-x)x\\)","\\(E(x)=[[c]]\\)","\\(E(x)=[[c]]-2x\\)","\\(E(x)=\\frac{[[c]]-x}{x}\\)"]
             },
             "varianten": [
@@ -139,7 +139,7 @@
             ]
         },
         {
-            "frage": "Bei einer Menge gilt \\(G=9\\) GE und \\(K=11\\) GE. Wie groß ist der Erlös?",
+            "frage": "Bei einer Menge beträgt der Gewinn \\(9\\) GE, die Kosten betragen \\(11\\) GE. Wie groß ist der Erlös?",
             "antworten": [
                 "\\(20\\) GE",
                 "\\(2\\) GE",
@@ -152,7 +152,7 @@
                 "Gewinn und Kosten multipliziert"
             ],
             "vorlage": {
-                "frage": "Bei einer Menge gilt \\(G=[[g]]\\) GE und \\(K=[[k]]\\) GE. Wie groß ist der Erlös?",
+                "frage": "Bei einer Menge beträgt der Gewinn \\([[g]]\\) GE, die Kosten betragen \\([[k]]\\) GE. Wie groß ist der Erlös?",
                 "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
             },
             "rechnung": {"r": "g+k", "f1": "k-g", "f2": "g-k", "f3": "g*k"},
@@ -168,7 +168,7 @@
             ]
         },
         {
-            "frage": "Gegeben sind \\(E(x)=10x\\) und \\(G(x)=-x^3+3x^2+6x-2\\). Welcher Kostenterm passt?",
+            "frage": "Gegeben sind die Erlösfunktion \\(E(x)=10x\\) und die Gewinnfunktion \\(G(x)=-x^3+3x^2+6x-2\\). Wie lautet die Kostenfunktion \\(K(x)\\)?",
             "antworten": [
                 "\\(K(x)=x^3-3x^2+4x+2\\)",
                 "\\(K(x)=-x^3+3x^2+16x-2\\)",
@@ -181,7 +181,7 @@
                 "Vorzeichen des linearen Terms beim Subtrahieren nicht geändert"
             ],
             "vorlage": {
-                "frage": "Gegeben sind \\(E(x)=[[p]]x\\) und \\(G(x)=[[G]]\\). Welcher Kostenterm passt?",
+                "frage": "Gegeben sind die Erlösfunktion \\(E(x)=[[p]]x\\) und die Gewinnfunktion \\(G(x)=[[G]]\\). Wie lautet die Kostenfunktion \\(K(x)\\)?",
                 "antworten": ["\\(K(x)=[[r]]\\)","\\(K(x)=[[f1]]\\)","\\(K(x)=[[f2]]\\)","\\(K(x)=[[f3]]\\)"]
             },
             "rechnung": {"G": "term(-1,q,p-c,-d)", "r": "term(1,-q,c,d)", "f1": "term(-1,q,2*p-c,-d)", "f2": "term(-1,q,-c,-d)", "f3": "term(1,-q,2*p-c,d)"},
@@ -195,7 +195,7 @@
             ]
         },
         {
-            "frage": "Gegeben sind \\(E(x)=12x\\) und \\(K(x)=x^3-3x^2+5x+4\\). Welcher Gewinnterm passt?",
+            "frage": "Gegeben sind die Erlösfunktion \\(E(x)=12x\\) und die Kostenfunktion \\(K(x)=x^3-3x^2+5x+4\\). Wie lautet die Gewinnfunktion \\(G(x)\\)?",
             "antworten": [
                 "\\(G(x)=-x^3+3x^2+7x-4\\)",
                 "\\(G(x)=-x^3-3x^2+17x+4\\)",
@@ -208,7 +208,7 @@
                 "Vorzeichen des linearen Terms beim Subtrahieren nicht geändert"
             ],
             "vorlage": {
-                "frage": "Gegeben sind \\(E(x)=[[p]]x\\) und \\(K(x)=[[K]]\\). Welcher Gewinnterm passt?",
+                "frage": "Gegeben sind die Erlösfunktion \\(E(x)=[[p]]x\\) und die Kostenfunktion \\(K(x)=[[K]]\\). Wie lautet die Gewinnfunktion \\(G(x)\\)?",
                 "antworten": ["\\(G(x)=[[r]]\\)","\\(G(x)=[[f1]]\\)","\\(G(x)=[[f2]]\\)","\\(G(x)=[[f3]]\\)"]
             },
             "rechnung": {"K": "term(1,-q,c,d)", "r": "term(-1,q,p-c,-d)", "f1": "term(-1,-q,p+c,d)", "f2": "term(1,-q,c-p,d)", "f3": "term(-1,q,p+c,-d)"},

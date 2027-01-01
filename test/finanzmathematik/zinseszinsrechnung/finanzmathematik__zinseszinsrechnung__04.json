@@ -11,7 +11,7 @@
             "fehler": ["Das ist der Endwert", "Zinsen sind nur ein Teil der Rechnung", "Der Nennbetrag berücksichtigt den Zeitpunkt nicht"]
         },
         {
-            "frage": "Wie wird eine Zahlung \\(K_n\\), die in \\(n\\) Jahren fällig ist, auf heute abgezinst?",
+            "frage": "Wie wird eine Zahlung \\(K_n\\), die in \\(n\\) Jahren fällig ist, mit dem Zinsfaktor \\(q\\) auf heute abgezinst?",
             "antworten": ["\\(K_0 = \\dfrac{K_n}{q^n}\\)", "\\(K_0 = K_n \\cdot q^n\\)", "\\(K_0 = K_n - n \\cdot p\\)", "\\(K_0 = \\dfrac{K_n}{n}\\)"],
             "fehler": ["Das wäre Aufzinsen", "Das ist keine korrekte Abzinsung", "Die Laufzeit allein bestimmt nicht den Wert"]
         },
@@ -50,9 +50,9 @@
             "fehler": ["Als Zahler möchte er möglichst wenig zahlen", "Die Anzahl der Raten ist kein Kriterium", "Die höchste Summe ist für den Zahler ungünstig"]
         },
         {
-            "frage": "Zwei Angebote: A = 10 000 € sofort, B = 11 000 € in 2 Jahren. Bei welchem Zinssatz sind sie gleichwertig?",
-            "antworten": ["Wenn \\(q^2 = 1{,}1\\), also bei etwa 4,9 %", "Bei 10 %", "Bei 5 %", "Bei 1 %"],
-            "fehler": ["10 % würde nach 2 Jahren 12 100 € ergeben", "5 % ergibt nach 2 Jahren 11 025 €, also etwas mehr als 11 000 €", "1 % ergibt nur etwa 10 201 €"]
+            "frage": "Angebot A: 10 000 € sofort. Angebot B: 11 000 € in einem Jahr. Bei welchem Zinssatz sind beide gleichwertig?",
+            "antworten": ["10 %","11 %","1 %","9 %"],
+            "fehler": ["Ziffern des späteren Betrags als Zinssatz gedeutet","Differenz von 1 000 € als 1 % gedeutet","Differenz auf den späteren statt auf den heutigen Betrag bezogen"]
         },
         {
             "frage": "Was passiert mit dem Barwert einer späteren Zahlung, wenn der Zinssatz steigt?",

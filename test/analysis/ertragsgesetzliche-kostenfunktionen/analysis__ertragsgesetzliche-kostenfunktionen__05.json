@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Welcher allgemeine Ansatz passt zu einer ertragsgesetzlichen Kostenfunktion dritten Grades?",
+            "frage": "Wie lautet der allgemeine Ansatz für eine Kostenfunktion dritten Grades?",
             "antworten": [
                 "\\(K(x)=ax^3+bx^2+cx+d\\)",
                 "\\(K(x)=ax^2+bx+c\\)",
@@ -15,35 +15,24 @@
             ]
         },
         {
-            "frage": "Bei \\(4\\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung folgt für \\(K(x)=ax^3+bx^2+cx+d\\)?",
-            "antworten": [
-                "\\(24a+2b=0\\)",
-                "\\(48a+8b+c=0\\)",
-                "\\(8a+b=0\\)",
-                "\\(12a+2b=0\\)"
-            ],
-            "fehler": [
-                "Grenzkosten \\(K'(4)=0\\) statt Wendestelle \\(K^{\\prime\\prime}(4)=0\\) angesetzt",
-                "Betriebsminimum \\(k_v'(4)=0\\) statt Wendestelle angesetzt",
-                "Faktor \\(6\\) in \\(K^{\\prime\\prime}(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"
-            ],
+            "frage": "Bei \\(4\\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung gilt dort für die Kostenfunktion \\(K\\)?",
+            "antworten": ["\\(K^{\\prime\\prime}(4)=0\\)","\\(K'(4)=0\\)","\\(K(4)=0\\)","\\(K^{\\prime\\prime\\prime}(4)=0\\)"],
+            "fehler": ["Wendestelle mit Extremstelle verwechselt","Wendestelle mit Nullstelle verwechselt","Hinreichende mit notwendiger Bedingung vermischt"],
             "vorlage": {
-                "frage": "Bei \\([[m]]\\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung folgt für \\(K(x)=ax^3+bx^2+cx+d\\)?",
-                "antworten": ["\\([[A]]a+2b=0\\)","\\([[B]]a+[[C]]b+c=0\\)","\\([[C]]a+b=0\\)","\\([[E]]a+2b=0\\)"],
-                "fehler": ["Grenzkosten \\(K'([[m]])=0\\) statt Wendestelle \\(K^{\\prime\\prime}([[m]])=0\\) angesetzt","Betriebsminimum \\(k_v'([[m]])=0\\) statt Wendestelle angesetzt","Faktor \\(6\\) in \\(K^{\\prime\\prime}(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"]
+                "frage": "Bei \\([[m]]\\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung gilt dort für die Kostenfunktion \\(K\\)?",
+                "antworten": ["\\(K^{\\prime\\prime}([[m]])=0\\)","\\(K'([[m]])=0\\)","\\(K([[m]])=0\\)","\\(K^{\\prime\\prime\\prime}([[m]])=0\\)"]
             },
-            "rechnung": {"A": "6*m", "B": "3*m*m", "C": "2*m", "E": "3*m"},
             "varianten": [
-                {"m": "4", "A": "24", "B": "48", "C": "8", "E": "12"},
-                {"m": "2", "A": "12", "B": "12", "C": "4", "E": "6"},
-                {"m": "3", "A": "18", "B": "27", "C": "6", "E": "9"},
-                {"m": "5", "A": "30", "B": "75", "C": "10", "E": "15"},
-                {"m": "6", "A": "36", "B": "108", "C": "12", "E": "18"},
-                {"m": "8", "A": "48", "B": "192", "C": "16", "E": "24"}
+                {"m": "4"},
+                {"m": "2"},
+                {"m": "3"},
+                {"m": "5"},
+                {"m": "6"},
+                {"m": "8"}
             ]
         },
         {
-            "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) betragen die Fixkosten \\(60\\) GE. Welche Gleichung folgt?",
+            "frage": "Für die Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\) betragen die Fixkosten \\(60\\) GE. Welche Gleichung folgt daraus für die Koeffizienten?",
             "antworten": [
                 "\\(d=60\\)",
                 "\\(c=60\\)",
@@ -56,7 +45,7 @@
                 "Grenzkosten bei \\(x=1\\) statt Fixkosten angesetzt"
             ],
             "vorlage": {
-                "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) betragen die Fixkosten \\([[F]]\\) GE. Welche Gleichung folgt?",
+                "frage": "Für die Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\) betragen die Fixkosten \\([[F]]\\) GE. Welche Gleichung folgt daraus für die Koeffizienten?",
                 "antworten": ["\\(d=[[F]]\\)","\\(c=[[F]]\\)","\\(a+b+c+d=[[F]]\\)","\\(3a+2b+c=[[F]]\\)"]
             },
             "varianten": [
@@ -69,7 +58,7 @@
             ]
         },
         {
-            "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K(2)=20\\). Welche Gleichung folgt?",
+            "frage": "Für die Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K(2)=20\\). Welche Gleichung folgt daraus für die Koeffizienten?",
             "antworten": [
                 "\\(8a+4b+2c+d=20\\)",
                 "\\(12a+4b+c=20\\)",
@@ -82,7 +71,7 @@
                 "Konstanten Term \\(d\\) beim Einsetzen in \\(K\\) weggelassen"
             ],
             "vorlage": {
-                "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K([[m]])=[[v]]\\). Welche Gleichung folgt?",
+                "frage": "Für die Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K([[m]])=[[v]]\\). Welche Gleichung folgt daraus für die Koeffizienten?",
                 "antworten": ["\\([[P3]]a+[[P2]]b+[[m]]c+d=[[v]]\\)","\\([[D1]]a+[[D2]]b+c=[[v]]\\)","\\([[P2]]a+[[P2]]b+[[m]]c+d=[[v]]\\)","\\([[P3]]a+[[P2]]b+[[m]]c=[[v]]\\)"],
                 "fehler": ["Statt \\(K([[m]])\\) fälschlich \\(K'([[m]])\\) eingesetzt","Kubischen Term beim Einsetzen fälschlich mit \\([[m]]^2\\) statt \\([[m]]^3\\) berechnet","Konstanten Term \\(d\\) beim Einsetzen in \\(K\\) weggelassen"]
             },
@@ -98,7 +87,7 @@
             ]
         },
         {
-            "frage": "Wie lautet die variable Stückkostenfunktion zum Ansatz \\(K(x)=ax^3+bx^2+cx+d\\)?",
+            "frage": "Wie lautet die variable Stückkostenfunktion zur Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\)?",
             "antworten": [
                 "\\(k_v(x)=ax^2+bx+c\\)",
                 "\\(k_v(x)=ax^2+bx+c+\\frac{d}{x}\\)",
@@ -112,7 +101,7 @@
             ]
         },
         {
-            "frage": "Wie lautet die Ableitung von \\(k_v(x)=ax^2+bx+c\\)?",
+            "frage": "Wie lautet die Ableitung der variablen Stückkostenfunktion \\(k_v(x)=ax^2+bx+c\\)?",
             "antworten": [
                 "\\(k_v'(x)=2ax+b\\)",
                 "\\(k_v'(x)=ax+b\\)",
@@ -126,7 +115,7 @@
             ]
         },
         {
-            "frage": "Das Betriebsminimum liegt bei \\(x=3\\). Welche LGS-Gleichung folgt aus \\(k_v'(x)=2ax+b\\)?",
+            "frage": "Das Betriebsminimum liegt bei \\(x=3\\). Die variablen Stückkosten haben die Ableitung \\(k_v'(x)=2ax+b\\). Welche Gleichung folgt daraus für \\(a\\) und \\(b\\)?",
             "antworten": [
                 "\\(6a+b=0\\)",
                 "\\(3a+b=0\\)",
@@ -139,7 +128,7 @@
                 "Betriebsminimum als Nullstelle von \\(K\\) statt Extremstelle von \\(k_v\\) behandelt"
             ],
             "vorlage": {
-                "frage": "Das Betriebsminimum liegt bei \\(x=[[m]]\\). Welche LGS-Gleichung folgt aus \\(k_v'(x)=2ax+b\\)?",
+                "frage": "Das Betriebsminimum liegt bei \\(x=[[m]]\\). Die variablen Stückkosten haben die Ableitung \\(k_v'(x)=2ax+b\\). Welche Gleichung folgt daraus für \\(a\\) und \\(b\\)?",
                 "antworten": ["\\([[A]]a+b=0\\)","\\([[m]]a+b=0\\)","\\([[A]]a+b+c=0\\)","\\([[P3]]a+[[P2]]b+[[m]]c+d=0\\)"],
                 "fehler": ["Faktor \\(2\\) in \\(k_v'([[m]])\\) vergessen","Konstanten Term aus \\(k_v\\) beim Ableiten beibehalten","Betriebsminimum als Nullstelle von \\(K\\) statt Extremstelle von \\(k_v\\) behandelt"]
             },
@@ -154,7 +143,7 @@
             ]
         },
         {
-            "frage": "Wie lautet die Grenzkostenfunktion zu \\(K(x)=ax^3+bx^2+cx+d\\)?",
+            "frage": "Wie lautet die Grenzkostenfunktion zur Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\)?",
             "antworten": [
                 "\\(K'(x)=3ax^2+2bx+c\\)",
                 "\\(K'(x)=ax^2+bx+c\\)",
@@ -168,7 +157,7 @@
             ]
         },
         {
-            "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K'(2)=11\\). Welche Gleichung folgt?",
+            "frage": "Für die Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K'(2)=11\\). Welche Gleichung folgt daraus für die Koeffizienten?",
             "antworten": [
                 "\\(12a+4b+c=11\\)",
                 "\\(8a+4b+2c+d=11\\)",
@@ -181,7 +170,7 @@
                 "Konstanten Term \\(d\\) fälschlich in die Grenzkosten übernommen"
             ],
             "vorlage": {
-                "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K'([[m]])=[[v]]\\). Welche Gleichung folgt?",
+                "frage": "Für die Kostenfunktion \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K'([[m]])=[[v]]\\). Welche Gleichung folgt daraus für die Koeffizienten?",
                 "antworten": ["\\([[D1]]a+[[D2]]b+c=[[v]]\\)","\\([[P3]]a+[[P2]]b+[[m]]c+d=[[v]]\\)","\\([[E]]a+[[D2]]b+c=[[v]]\\)","\\([[D1]]a+[[D2]]b+c+d=[[v]]\\)"],
                 "fehler": ["Kostenwert \\(K([[m]])\\) statt Grenzkostenwert \\(K'([[m]])\\) angesetzt","Quadrat \\([[m]]^2\\) im Term \\(3a\\cdot [[m]]^2\\) fälschlich als \\([[m]]\\) berechnet","Konstanten Term \\(d\\) fälschlich in die Grenzkosten übernommen"]
             },
@@ -197,7 +186,7 @@
             ]
         },
         {
-            "frage": "Das Betriebsoptimum liegt bei \\(2\\) ME. Welche Bedingung folgt?",
+            "frage": "Das Betriebsoptimum einer Kostenfunktion \\(K\\) liegt bei \\(2\\) ME. Welche notwendige Bedingung gilt an dieser Stelle?",
             "antworten": [
                 "\\(k'(2)=0\\)",
                 "\\(k_v'(2)=0\\)",

@@ -20,7 +20,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Mit welcher Gleichung berechnet man die Rohstoff-Endprodukt-Matrix?</p>]]></text>
+      <text><![CDATA[<p>Wie berechnet man die Matrix \(RE\) (Rohstoff-Endprodukt) aus den Matrizen \(RZ\) (Rohstoff-Zwischenprodukt) und \(ZE\) (Zwischenprodukt-Endprodukt)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RE\) und eine invertierbare Matrix \(ZE\) sind gegeben. Wie berechnet man \(RZ\)?</p>]]></text>
+      <text><![CDATA[<p>Die Matrizen \(RE\) (Rohstoff-Endprodukt) und \(ZE\) (Zwischenprodukt-Endprodukt) sind gegeben, \(ZE\) ist invertierbar. Wie berechnet man \(RZ\) (Rohstoff-Zwischenprodukt)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RE\) und eine invertierbare Matrix \(RZ\) sind gegeben. Wie berechnet man \(ZE\)?</p>]]></text>
+      <text><![CDATA[<p>Die Matrizen \(RE\) (Rohstoff-Endprodukt) und \(RZ\) (Rohstoff-Zwischenprodukt) sind gegeben, \(RZ\) ist invertierbar. Wie berechnet man \(ZE\) (Zwischenprodukt-Endprodukt)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RZ\) hat das Format \(2\times3\), \(ZE\) das Format \(3\times4\). Welches Format hat \(RE\)?</p>]]></text>
+      <text><![CDATA[<p>Die Matrix \(RZ\) (Rohstoff-Zwischenprodukt) hat das Format \(2\times3\), die Matrix \(ZE\) (Zwischenprodukt-Endprodukt) das Format \(3\times4\). Welches Format hat \(RE\) (Rohstoff-Endprodukt)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RZ\) ist eine invertierbare \(3\times3\)-Matrix und \(RE\) eine \(3\times2\)-Matrix. Welches Format hat \(ZE\)?</p>]]></text>
+      <text><![CDATA[<p>Die Matrix \(RZ\) (Rohstoff-Zwischenprodukt) ist eine invertierbare \(3\times3\)-Matrix, \(RE\) (Rohstoff-Endprodukt) eine \(3\times2\)-Matrix. Welches Format hat \(ZE\) (Zwischenprodukt-Endprodukt)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RE\) hat das Format \(3\times2\), \(ZE\) ist eine invertierbare \(2\times2\)-Matrix. Welches Format hat \(RZ=RE\cdot ZE^{-1}\)?</p>]]></text>
+      <text><![CDATA[<p>Die Matrix \(RE\) (Rohstoff-Endprodukt) hat das Format \(3\times2\), \(ZE\) (Zwischenprodukt-Endprodukt) ist eine invertierbare \(2\times2\)-Matrix. Welches Format hat \(RZ\) (Rohstoff-Zwischenprodukt)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die erste Zeile von \(RZ\) ist \(\begin{pmatrix}2&1\end{pmatrix}\), die zweite Spalte von \(ZE\) ist \(\begin{pmatrix}3\\4\end{pmatrix}\). Wie groß ist \((RE)_{1,2}\)?</p>]]></text>
+      <text><![CDATA[<p>Die erste Zeile der Rohstoff-Zwischenprodukt-Matrix \(RZ\) ist \(\begin{pmatrix}2&1\end{pmatrix}\), die zweite Spalte der Zwischenprodukt-Endprodukt-Matrix \(ZE\) ist \(\begin{pmatrix}3\\4\end{pmatrix}\). Wie groß ist der Eintrag \((RE)_{1,2}\) der Rohstoff-Endprodukt-Matrix \(RE\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für einen Eintrag von \(RE\) werden die Beiträge \(1\cdot4\) und \(2\cdot1\) addiert. Welchen Wert hat der Eintrag?</p>]]></text>
+      <text><![CDATA[<p>Für 1 ME Endprodukt E1 braucht man 1 ME Z1 und 2 ME Z2. In 1 ME Z1 stecken 4 ME Rohstoff R1, in 1 ME Z2 stecken 1 ME. Wie viele ME R1 braucht man für 1 ME E1?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Teilprodukte miteinander multipliziert</p>]]></text>
+        <text><![CDATA[<p>Alle vier Werte multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim zweiten Beitrag Faktoren addiert statt multipliziert</p>]]></text>
+        <text><![CDATA[<p>Beim zweiten Zwischenprodukt addiert statt multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die beiden Koeffizienten addiert</p>]]></text>
+        <text><![CDATA[<p>Nur die Mengen der Zwischenprodukte addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Reihenfolge bildet fachlich den Weg Endprodukte → Zwischenprodukte → Rohstoffe ab?</p>]]></text>
+      <text><![CDATA[<p>In welcher Reihenfolge multipliziert man die Matrizen \(RZ\) (Rohstoff-Zwischenprodukt) und \(ZE\) (Zwischenprodukt-Endprodukt), um den Rohstoffbedarf je Endprodukt zu erhalten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Voraussetzung braucht die Formel \(ZE=RZ^{-1}\cdot RE\)?</p>]]></text>
+      <text><![CDATA[<p>Aus der Gleichung \(RE=RZ\cdot ZE\) für die Bedarfsmatrizen soll \(ZE=RZ^{-1}\cdot RE\) berechnet werden. Welche Voraussetzung ist dafür nötig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

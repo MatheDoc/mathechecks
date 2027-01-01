@@ -73,7 +73,7 @@
       <text>finanzmathematik__rentenrechnung__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wodurch unterscheidet sich die Barwertformel von der Endwertformel?</p>]]></text>
+      <text><![CDATA[<p>Wodurch unterscheidet sich die Formel für den Rentenbarwert von der für den Rentenendwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>finanzmathematik__rentenrechnung__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(r = 1\,000\) €, \(q = 1{,}1\), \(n = 1\), nachschüssig. Wie groß ist \(R_0\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Rente besteht aus einer einzigen Rate von \(1\,000\) € am Ende des 1. Jahres, der Zinsfaktor ist \(q=1{,}1\). Wie groß ist ihr Barwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>finanzmathematik__rentenrechnung__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(r = 1\,000\) €, \(q = 1{,}1\), \(n = 1\), vorschüssig. Wie groß ist \(\overline{R}_0\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Rente besteht aus einer einzigen Rate von \(1\,000\) € zu Beginn des 1. Jahres, der Zinsfaktor ist \(q=1{,}1\). Wie groß ist ihr Barwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>finanzmathematik__rentenrechnung__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der nachschüssige Rentenbarwert ist gegeben, gesucht ist \(r\). Welcher Schritt ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Der nachschüssige Rentenbarwert \(R_0\) ist gegeben, gesucht ist die Rate \(r\). Wie gehst du vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>finanzmathematik__rentenrechnung__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Rentenbarwert ist gegeben, gesucht ist \(n\). Warum ist die Umformung schwieriger als beim Endwert?</p>]]></text>
+      <text><![CDATA[<p>Der Rentenbarwert ist gegeben, gesucht ist die Laufzeit \(n\). Warum ist die Umformung schwieriger als beim Rentenendwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>finanzmathematik__rentenrechnung__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Rente mit \(r = 5\,000\) € soll aus \(R_0 = 40\,000\) € bei 2,5 % gezahlt werden. Was ist über \(n\) sicher?</p>]]></text>
+      <text><![CDATA[<p>Aus einem Guthaben von \(40\,000\) € wird am Ende jedes Jahres eine Rate von \(5\,000\) € gezahlt, der Rest wird mit 2,5 % verzinst. Wie viele volle Raten sind möglich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,25 +468,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(n\) ist größer als 8</p>]]></text>
+      <text><![CDATA[<p>mehr als 8</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n\) ist genau 8</p>]]></text>
+      <text><![CDATA[<p>genau 8</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ohne Zinsen wären es genau 8 Raten; die Zinsen verlängern die Dauer</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n\) ist kleiner als 8</p>]]></text>
+      <text><![CDATA[<p>weniger als 8</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Zinsen ermöglichen mehr als 8 Raten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n\) ist unendlich</p>]]></text>
+      <text><![CDATA[<p>unbegrenzt viele</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Rate übersteigt die Zinsen deutlich, das Kapital wird aufgebraucht</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>finanzmathematik__rentenrechnung__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was passiert mit \(R_0\), wenn der Zinssatz steigt (bei gleichem \(r\) und \(n\))?</p>]]></text>
+      <text><![CDATA[<p>Was passiert mit dem Rentenbarwert \(R_0\), wenn bei gleicher Rate und gleicher Laufzeit der Zinssatz steigt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

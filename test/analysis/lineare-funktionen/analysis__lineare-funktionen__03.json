@@ -70,11 +70,11 @@
             ]
         },
         {
-            "frage": "Ein Graph schneidet die y-Achse bei \\(1\\) und steigt pro Einheit nach rechts um \\(3\\). Welche Gleichung gehört zum Graphen?",
+            "frage": "Eine Gerade schneidet die y-Achse bei \\(1\\) und steigt pro Einheit nach rechts um \\(3\\). Gib ihre Gleichung an.",
             "antworten": ["\\(f(x)=3x+1\\)", "\\(f(x)=x+3\\)", "\\(f(x)=-3x+1\\)", "\\(f(x)=3x-1\\)"],
             "fehler": ["Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen der Steigung vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
             "vorlage": {
-                "frage": "Ein Graph schneidet die y-Achse bei \\([[b]]\\) und steigt pro Einheit nach rechts um \\([[m]]\\). Welche Gleichung gehört zum Graphen?",
+                "frage": "Eine Gerade schneidet die y-Achse bei \\([[b]]\\) und steigt pro Einheit nach rechts um \\([[m]]\\). Gib ihre Gleichung an.",
                 "antworten": ["\\(f(x)=[[T]]\\)","\\(f(x)=[[Ta]]\\)","\\(f(x)=[[Tb]]\\)","\\(f(x)=[[Tc]]\\)"]
             },
             "rechnung": {"T": "term(m,b)", "Ta": "term(b,m)", "Tb": "term(-m,b)", "Tc": "term(m,-b)"},
@@ -90,11 +90,11 @@
             ]
         },
         {
-            "frage": "Ein Graph schneidet die y-Achse bei \\(5\\) und fällt pro Einheit nach rechts um \\(2\\). Welche Gleichung gehört zum Graphen?",
+            "frage": "Eine Gerade schneidet die y-Achse bei \\(5\\) und fällt pro Einheit nach rechts um \\(2\\). Gib ihre Gleichung an.",
             "antworten": ["\\(g(x)=-2x+5\\)", "\\(g(x)=2x+5\\)", "\\(g(x)=-5x+2\\)", "\\(g(x)=-2x-5\\)"],
             "fehler": ["Steigung mit falschem Vorzeichen verwendet", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
             "vorlage": {
-                "frage": "Ein Graph schneidet die y-Achse bei \\([[b]]\\) und fällt pro Einheit nach rechts um \\([[k]]\\). Welche Gleichung gehört zum Graphen?",
+                "frage": "Eine Gerade schneidet die y-Achse bei \\([[b]]\\) und fällt pro Einheit nach rechts um \\([[k]]\\). Gib ihre Gleichung an.",
                 "antworten": ["\\(g(x)=[[T]]\\)","\\(g(x)=[[Ta]]\\)","\\(g(x)=[[Tb]]\\)","\\(g(x)=[[Tc]]\\)"]
             },
             "rechnung": {"T": "term(-k,b)", "Ta": "term(k,b)", "Tb": "term(-b,k)", "Tc": "term(-k,-b)"},
@@ -110,12 +110,12 @@
             ]
         },
         {
-            "frage": "Ein horizontaler Graph verläuft durch \\((0\\mid 3)\\). Welche Gleichung gehört zum Graphen?",
+            "frage": "Eine waagrechte Gerade verläuft durch \\((0\\mid 3)\\). Gib ihre Gleichung an.",
             "antworten": ["\\(h(x)=3\\)", "\\(h(x)=3x\\)", "\\(h(x)=x+3\\)", "\\(h(x)=-3\\)"],
             "fehler": ["y-Achsenabschnitt als Steigung verwendet", "Steigung \\(1\\) statt \\(0\\) verwendet", "Vorzeichen des y-Achsenabschnitts vertauscht"]
         },
         {
-            "frage": "Ein Graph verläuft durch den Ursprung und fällt pro Einheit nach rechts um \\(4\\). Welche Gleichung gehört zum Graphen?",
+            "frage": "Eine Gerade verläuft durch den Ursprung und fällt pro Einheit nach rechts um \\(4\\). Gib ihre Gleichung an.",
             "antworten": ["\\(k(x)=-4x\\)", "\\(k(x)=4x\\)", "\\(k(x)=-x+4\\)", "\\(k(x)=-4\\)"],
             "fehler": ["Vorzeichen der Steigung vertauscht", "Steigung als y-Achsenabschnitt verwendet", "Konstante Funktion statt Gerade durch den Ursprung gewählt"]
         },

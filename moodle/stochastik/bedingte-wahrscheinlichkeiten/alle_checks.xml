@@ -391,7 +391,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Schreibweise passt zu: Weder \(A\) noch \(B\) tritt ein?</p>]]></text>
+      <text><![CDATA[<p>Welche Schreibweise bedeutet: Weder \(A\) noch \(B\) tritt ein?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -661,7 +661,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach \(A\) gilt \(P_A(B)=0{,}2\). Welcher Wert ergänzt den zweiten Ast dieses Knotens?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm mit \(A\) auf der ersten und \(B\) auf der zweiten Stufe gilt \(P_A(B)=0{,}2\). Welcher Wert steht am Ast von \(A\) nach \(\overline{B}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -979,7 +979,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Unter \(A\) enden zwei Pfade. Es gilt \(P(A)=0{,}8\) und \(P(A\cap B)=0{,}24\). Welche zweite Endwahrscheinlichkeit fehlt?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm mit \(A\) auf der ersten und \(B\) auf der zweiten Stufe gilt \(P(A)=0{,}8\) und \(P(A\cap B)=0{,}24\). Welche Wahrscheinlichkeit steht am Ende des Pfades \(A\)–\(\overline{B}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1090,7 +1090,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum steht am \(B\)-Ast nach \(A\) der Wert \(0{,}4\). Welche Wahrscheinlichkeit ist das?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm mit \(A\) auf der ersten und \(B\) auf der zweiten Stufe steht am Ast von \(A\) nach \(B\) der Wert \(0{,}4\). Welche Wahrscheinlichkeit ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1302,7 +1302,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum gilt \(P_A(B)=0{,}4\) und \(P_{\overline{A}}(B)=0{,}1\). Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Im Baumdiagramm gilt \(P_A(B)=0{,}4\) und \(P_{\overline{A}}(B)=0{,}1\). Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1326,27 +1326,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind nicht unabhängig.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}4\neq0{,}1\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(0{,}4\neq0{,}1\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ungleiche bedingte Wahrscheinlichkeiten als Unabhängigkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) schließen sich aus.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}4+0{,}1\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeitstest mit gegenseitigem Ausschluss verwechselt</p>]]></text>
+        <text><![CDATA[<p>Summe zweier Äste verschiedener Knoten fälschlich mit \(1\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind Gegenereignisse.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn beide Werte sind größer als \(0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeitstest mit Gegenereignissen verwechselt</p>]]></text>
+        <text><![CDATA[<p>Unabhängigkeit mit „beides ist möglich“ verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1355,7 +1355,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum gilt \(P_A(B)=P_{\overline{A}}(B)=0{,}3\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Im Baumdiagramm gilt \(P_A(B)=P_{\overline{A}}(B)=0{,}3\). Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1379,27 +1379,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn beide Werte sind gleich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) schließen sich aus.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn beide Werte sind gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche bedingte Wahrscheinlichkeiten als gegenseitigen Ausschluss gedeutet</p>]]></text>
+        <text><![CDATA[<p>Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind Gegenereignisse.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}3+0{,}3\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeit mit Gegenereignissen verwechselt</p>]]></text>
+        <text><![CDATA[<p>Summe zweier Äste verschiedener Knoten fälschlich mit \(1\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}6\) muss gelten.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(A\) und \(B\) schließen sich aus.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die gleichen Astwerte fälschlich addiert</p>]]></text>
+        <text><![CDATA[<p>Unabhängigkeit mit gegenseitigem Ausschluss verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1461,7 +1461,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum steht am ersten A-Ast \(0{,}6\). Was lässt sich direkt ablesen?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm mit \(A\) auf der ersten und \(B\) auf der zweiten Stufe steht am Ast von \(\overline{A}\) nach \(B\) der Wert \(0{,}6\). Welche Wahrscheinlichkeit ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1485,27 +1485,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(B)=0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Stufe als bedingte Wahrscheinlichkeit gedeutet</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeit als Endwahrscheinlichkeit des Pfades gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Astwahrscheinlichkeit als Endwahrscheinlichkeit gedeutet</p>]]></text>
+        <text><![CDATA[<p>Bedingung mit dem Gegenereignis verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>A-Ast dem Ereignis B zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit als Gesamtwahrscheinlichkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1678,7 +1678,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der \(B\)-Zeile beträgt die Zeilensumme \(0{,}4\), das innere Feld \(A\cap B\) ist \(0{,}15\). Welcher Wert fehlt daneben?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel ist \(P(B)=0{,}4\) der Randwert der \(B\)-Zeile, im Feld \(A\cap B\) steht \(0{,}15\). Welcher Wert steht im Feld \(\overline{A}\cap B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1731,7 +1731,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der \(A\)-Spalte ist die Summe \(0{,}7\), und \(P(A\cap B)=0{,}3\). Welches zweite innere Feld fehlt?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel ist \(P(A)=0{,}7\) der Randwert der \(A\)-Spalte, im Feld \(A\cap B\) steht \(0{,}3\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1784,7 +1784,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der \(\overline{A}\)-Spalte stehen innen \(0{,}15\) und \(0{,}25\). Welche Spaltensumme fehlt?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel stehen in der \(\overline{A}\)-Spalte innen \(0{,}15\) und \(0{,}25\). Welche Spaltensumme fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1837,7 +1837,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die \(A\)-Spaltensumme ist \(0{,}45\), die \(B\)-Zeilensumme \(0{,}35\) und das Feld \(A\cap B\) ist \(0{,}2\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}45\), \(P(B)=0{,}35\) und \(P(A\cap B)=0{,}2\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1890,7 +1890,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die \(\overline{A}\)-Spaltensumme ist \(0{,}55\), und das Feld \(\overline{A}\cap B\) enthält \(0{,}15\). Welcher Wert ergänzt die Spalte?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel ist \(P(\overline{A})=0{,}55\) der Randwert der \(\overline{A}\)-Spalte, im Feld \(\overline{A}\cap B\) steht \(0{,}15\). Welcher Wert steht im Feld \(\overline{A}\cap\overline{B}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2213,7 +2213,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Am Rand der \(A\)-Spalte steht \(0{,}6\). Was bedeutet dieser Wert?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel steht am Rand der \(A\)-Spalte der Wert \(0{,}6\). Was bedeutet er?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2266,7 +2266,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die inneren Felder für \(A\cap B\), \(A\cap\overline{B}\) und \(\overline{A}\cap B\) enthalten \(0{,}08\), \(0{,}52\) und \(0{,}12\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel enthalten die inneren Felder für \(A\cap B\), \(A\cap\overline{B}\) und \(\overline{A}\cap B\) die Werte \(0{,}08\), \(0{,}52\) und \(0{,}12\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Felder \(A\cap\overline{B}\) und \(\overline{A}\cap B\) enthalten \(0{,}3\) und \(0{,}2\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \(A\) und \(B\) eintritt?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel enthalten die Felder \(A\cap\overline{B}\) und \(\overline{A}\cap B\) die Werte \(0{,}3\) und \(0{,}2\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \(A\) und \(B\) eintritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}6\), \(P(B)=0{,}2\) und \(P(A\cap B)=0{,}08\). Was folgt?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}6\), \(P(B)=0{,}2\) und \(P(A\cap B)=0{,}08\). Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2502,27 +2502,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind abhängig.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}6\cdot0{,}2=0{,}12\neq0{,}08\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(0{,}08\) ist nicht null.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungleichheit von Produkt und Schnittwahrscheinlichkeit übersehen</p>]]></text>
+        <text><![CDATA[<p>Unabhängigkeit mit „beides ist zugleich möglich“ verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) schließen sich aus.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}6\neq0{,}2\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abhängigkeit mit gegenseitigem Ausschluss verwechselt</p>]]></text>
+        <text><![CDATA[<p>Gleiche Wahrscheinlichkeiten für Unabhängigkeit verlangt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=P(A)+P(B)\) gilt.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(0{,}08&lt;0{,}6\cdot0{,}2\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeiten fälschlich addiert</p>]]></text>
+        <text><![CDATA[<p>Kleinere statt gleiche Schnittwahrscheinlichkeit als Kriterium verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2584,7 +2584,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}4\), \(P(B)=0{,}5\) und \(P(A\cap B)=0{,}2\). Welche Beobachtung bestätigt die Unabhängigkeit?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}4\), \(P(B)=0{,}5\) und \(P(A\cap B)=0{,}2\). Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2608,27 +2608,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P_A(B)=P(B)=0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(0{,}4\cdot0{,}5=0{,}2\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(B)=P(A)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}4\neq0{,}5\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit der Wahrscheinlichkeit der Bedingung gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Gleiche Wahrscheinlichkeiten für Unabhängigkeit verlangt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(B)=P(A\cap B)=0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}2\) ist nicht null.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit dem Schnittfeld gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Unabhängigkeit mit gegenseitigem Ausschluss verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)+P(B)=1\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(0{,}2&lt;0{,}4\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine irrelevante Summenbeziehung als Unabhängigkeitskriterium verwendet</p>]]></text>
+        <text><![CDATA[<p>Stets erfüllte Ungleichung als Kriterium verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2907,7 +2907,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(P(B)\) und \(P_B(A)\). Welche Darstellung passt am besten?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(P(B)\) und \(P_B(A)\). Welches Ereignis setzt du im Baumdiagramm auf die erste Stufe?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2931,27 +2931,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Baumdiagramm mit \(B\) auf der ersten Stufe</p>]]></text>
+      <text><![CDATA[<p>\(B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Baumdiagramm mit \(A\) auf der ersten Stufe</p>]]></text>
+      <text><![CDATA[<p>\(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung gegen die Baumrichtung eingetragen</p>]]></text>
+        <text><![CDATA[<p>Bedingung und bedingtes Ereignis vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Baumdiagramm mit \(A\) und \(B\) auf derselben Stufe</p>]]></text>
+      <text><![CDATA[<p>\(A\cap B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>keine Stufen unterschieden</p>]]></text>
+        <text><![CDATA[<p>Pfadende mit einer Stufe verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Keine, die Angaben reichen nie aus</p>]]></text>
+      <text><![CDATA[<p>egal, beides ist direkt möglich</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Darstellung nicht an die Bedingung angepasst</p>]]></text>
+        <text><![CDATA[<p>Übersehen, dass sonst die Astwerte nicht gegeben sind</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3066,7 +3066,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}9\). Jemand folgert daraus \(P_B(A)=0{,}9\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}9\). Folgt daraus \(P_B(A)=0{,}9\)? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3090,25 +3090,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Falsch, Bedingung und Teil sind vertauscht.</p>]]></text>
+      <text><![CDATA[<p>Nein, die Bedingung ist eine andere.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Richtig, beide Wahrscheinlichkeiten sind stets gleich.</p>]]></text>
+      <text><![CDATA[<p>Ja, beide Wahrscheinlichkeiten sind stets gleich.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>\(P_A(B)\) und \(P_B(A)\) gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Richtig, wenn die Ereignisse abhängig sind.</p>]]></text>
+      <text><![CDATA[<p>Ja, wenn \(A\) und \(B\) abhängig sind.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Abhängigkeit als Grund für Gleichheit</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Falsch, es gilt dann \(P_B(A)=0{,}1\).</p>]]></text>
+      <text><![CDATA[<p>Nein, es gilt dann \(P_B(A)=0{,}1\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenwahrscheinlichkeit gebildet</p>]]></text>
       </feedback>
@@ -3119,7 +3119,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. Unter den Fällen, in denen \(A\) eintritt, tritt in 40 % auch \(B\) ein, insgesamt tritt \(B\) ebenfalls in 40 % aller Fälle ein. Was folgt?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. Unter den Fällen, in denen \(A\) eintritt, tritt in 40 % auch \(B\) ein, insgesamt tritt \(B\) ebenfalls in 40 % aller Fälle ein. Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3143,25 +3143,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch unabhängig.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(P_A(B)=P(B)=0{,}4\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch abhängig.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(P_A(B)=P(B)=0{,}4\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>\(P_A(B)=P(B)\) nicht als Unabhängigkeit erkannt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}4+0{,}4\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil einer Gruppe als Pfadende gelesen</p>]]></text>
+        <text><![CDATA[<p>Wahrscheinlichkeiten fälschlich wie Gegenereignisse addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(P(A)=P(B)=0{,}4\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Anteil auf das falsche Ereignis bezogen</p>]]></text>
       </feedback>
@@ -3389,7 +3389,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}2\) und \(P_{\overline{A}}(B)=0{,}2\). Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}2\) und \(P_{\overline{A}}(B)=0{,}2\). Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3413,25 +3413,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch unabhängig.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(B\) ist nach \(A\) und \(\overline{A}\) gleich wahrscheinlich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch abhängig.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(B\) ist nach \(A\) und \(\overline{A}\) gleich wahrscheinlich.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}2+0{,}2\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeiten addiert</p>]]></text>
+        <text><![CDATA[<p>Summe zweier Äste verschiedener Knoten fälschlich mit \(1\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) können nicht zugleich eintreten.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(A\) und \(B\) können nicht zugleich eintreten.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Unabhängigkeit mit Unvereinbarkeit verwechselt</p>]]></text>
       </feedback>
@@ -3654,7 +3654,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Baumdiagramm hat auf der ersten Stufe \(A\) und \(\overline{A}\), auf der zweiten \(B\) und \(\overline{B}\). Welche Wahrscheinlichkeit steht an keinem Ast und muss berechnet werden?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm mit \(A\) auf der ersten und \(B\) auf der zweiten Stufe soll \(P_B(A)\) bestimmt werden. Steht dieser Wert an einem Ast? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3678,27 +3678,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P_B(A)\)</p>]]></text>
+      <text><![CDATA[<p>Nein, dort steht nur \(B\) unter der Bedingung \(A\) oder \(\overline{A}\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)\)</p>]]></text>
+      <text><![CDATA[<p>Ja, am Ast von \(A\) nach \(B\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast der ersten Stufe gewählt</p>]]></text>
+        <text><![CDATA[<p>\(P_B(A)\) mit \(P_A(B)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
+      <text><![CDATA[<p>Ja, am ersten Ast zu \(A\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast der zweiten Stufe nach \(A\) gewählt</p>]]></text>
+        <text><![CDATA[<p>\(P_B(A)\) mit \(P(A)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_{\overline{A}}(B)\)</p>]]></text>
+      <text><![CDATA[<p>Nein, er steht am Ende des Pfades \(A\)–\(B\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast der zweiten Stufe nach \(\overline{A}\) gewählt</p>]]></text>
+        <text><![CDATA[<p>\(P_B(A)\) mit \(P(A\cap B)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

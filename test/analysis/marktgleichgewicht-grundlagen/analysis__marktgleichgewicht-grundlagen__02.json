@@ -6,11 +6,11 @@
             "fehler": ["Ansatz für die Sättigungsmenge gewählt", "Ansatz für die Gleichgewichtsmenge gewählt", "Ansatz für den Mindestangebotspreis gewählt"]
         },
         {
-            "frage": "Gegeben ist \\(p_N(x)=-2x+20\\). Wie groß ist der Höchstpreis?",
+            "frage": "Gegeben ist die Nachfragefunktion \\(p_N(x)=-2x+20\\). Wie groß ist der Höchstpreis?",
             "antworten": ["\\(20\\) GE/ME", "\\(10\\) GE/ME", "\\(-2\\) GE/ME", "\\(0\\) GE/ME"],
             "fehler": ["Sättigungsmenge statt Höchstpreis berechnet", "Steigung statt y-Achsenabschnitt verwendet", "Bei \\(x=0\\) fälschlich den gesamten Term zu null gesetzt"],
             "vorlage": {
-                "frage": "Gegeben ist \\(p_N(x)=[[T]]\\). Wie groß ist der Höchstpreis?",
+                "frage": "Gegeben ist die Nachfragefunktion \\(p_N(x)=[[T]]\\). Wie groß ist der Höchstpreis?",
                 "antworten": ["\\([[c]]\\) GE/ME","\\([[s]]\\) GE/ME","\\([[m]]\\) GE/ME","\\(0\\) GE/ME"]
             },
             "rechnung": {"T": "term(m,c)", "s": "-c/m"},
@@ -25,16 +25,16 @@
             ]
         },
         {
-            "frage": "Welcher Ansatz bestimmt die Sättigungsmenge?",
+            "frage": "Welcher Ansatz bestimmt die Sättigungsmenge, wenn Nachfragefunktion \\(p_N\\) und Angebotsfunktion \\(p_A\\) gegeben sind?",
             "antworten": ["\\(p_N(x)=0\\)", "\\(p_N(0)\\)", "\\(p_A(x)=0\\)", "\\(p_N(x)=p_A(x)\\)"],
             "fehler": ["Höchstpreis statt Sättigungsmenge angesetzt", "Nullstelle der Angebotsfunktion statt der Nachfragefunktion gesucht", "Gleichgewichtsmenge statt Sättigungsmenge angesetzt"]
         },
         {
-            "frage": "Gegeben ist \\(p_N(x)=-3x+18\\). Wie groß ist die Sättigungsmenge?",
+            "frage": "Gegeben ist die Nachfragefunktion \\(p_N(x)=-3x+18\\). Wie groß ist die Sättigungsmenge?",
             "antworten": ["\\(6\\) ME", "\\(18\\) ME", "\\(3\\) ME", "\\(-6\\) ME"],
             "fehler": ["y-Achsenabschnitt statt Nullstelle angegeben", "Nur den Betrag der Steigung verwendet", "Vorzeichen beim Lösen der Gleichung vertauscht"],
             "vorlage": {
-                "frage": "Gegeben ist \\(p_N(x)=[[T]]\\). Wie groß ist die Sättigungsmenge?",
+                "frage": "Gegeben ist die Nachfragefunktion \\(p_N(x)=[[T]]\\). Wie groß ist die Sättigungsmenge?",
                 "antworten": ["\\([[s]]\\) ME","\\([[c]]\\) ME","\\([[m]]\\) ME","\\([[ns]]\\) ME"]
             },
             "rechnung": {"c": "m*s", "T": "term(-m,m*s)", "ns": "-s"},
@@ -50,11 +50,11 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(p_A(x)=2x+5\\). Wie groß ist der Mindestangebotspreis?",
+            "frage": "Gegeben ist die Angebotsfunktion \\(p_A(x)=2x+5\\). Wie groß ist der Mindestangebotspreis?",
             "antworten": ["\\(5\\) GE/ME", "\\(2\\) GE/ME", "\\(7\\) GE/ME", "\\(0\\) GE/ME"],
             "fehler": ["Steigung statt y-Achsenabschnitt verwendet", "Ohne Anlass \\(x=1\\) eingesetzt", "y-Achsenabschnitt der Angebotsfunktion übergangen"],
             "vorlage": {
-                "frage": "Gegeben ist \\(p_A(x)=[[T]]\\). Wie groß ist der Mindestangebotspreis?",
+                "frage": "Gegeben ist die Angebotsfunktion \\(p_A(x)=[[T]]\\). Wie groß ist der Mindestangebotspreis?",
                 "antworten": ["\\([[c]]\\) GE/ME","\\([[m]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\(0\\) GE/ME"]
             },
             "rechnung": {"T": "term(m,c)", "f2": "m+c"},
@@ -69,16 +69,16 @@
             ]
         },
         {
-            "frage": "Welcher Ansatz bestimmt die Gleichgewichtsmenge?",
+            "frage": "Welcher Ansatz bestimmt die Gleichgewichtsmenge aus Nachfragefunktion \\(p_N\\) und Angebotsfunktion \\(p_A\\)?",
             "antworten": ["\\(p_N(x)=p_A(x)\\)", "\\(p_N(x)=0\\)", "\\(p_A(x)=0\\)", "\\(p_N(0)=p_A(0)\\)"],
             "fehler": ["Sättigungsmenge statt Gleichgewichtsmenge angesetzt", "Nullstelle der Angebotsfunktion statt Schnittpunkt gesucht", "Nur die y-Achsenabschnitte statt die Funktionswerte gleichgesetzt"]
         },
         {
-            "frage": "Es gilt \\(p_N(x)=-x+12\\) und \\(p_A(x)=x+4\\). Wie groß ist die Gleichgewichtsmenge \\(x_G\\)?",
+            "frage": "Die Nachfragefunktion ist \\(p_N(x)=-x+12\\), die Angebotsfunktion ist \\(p_A(x)=x+4\\). Wie groß ist die Gleichgewichtsmenge \\(x_G\\)?",
             "antworten": ["\\(4\\) ME", "\\(8\\) ME", "\\(12\\) ME", "\\(16\\) ME"],
             "fehler": ["Nur die Differenz der konstanten Terme berechnet", "Höchstpreis statt Gleichgewichtsmenge angegeben", "Konstante Terme addiert statt die Gleichung zu lösen"],
             "vorlage": {
-                "frage": "Es gilt \\(p_N(x)=-x+[[c]]\\) und \\(p_A(x)=x+[[d]]\\). Wie groß ist die Gleichgewichtsmenge \\(x_G\\)?",
+                "frage": "Die Nachfragefunktion ist \\(p_N(x)=-x+[[c]]\\), die Angebotsfunktion ist \\(p_A(x)=x+[[d]]\\). Wie groß ist die Gleichgewichtsmenge \\(x_G\\)?",
                 "antworten": ["\\([[r]]\\) ME","\\([[f1]]\\) ME","\\([[c]]\\) ME","\\([[f3]]\\) ME"]
             },
             "rechnung": {"r": "(c-d)/2", "f1": "c-d", "f3": "c+d"},
@@ -93,11 +93,11 @@
             ]
         },
         {
-            "frage": "Die Gleichgewichtsmenge ist \\(x_G=3\\) und \\(p_N(x)=-2x+14\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+            "frage": "Die Gleichgewichtsmenge ist \\(x_G=3\\), die Nachfragefunktion ist \\(p_N(x)=-2x+14\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
             "antworten": ["\\(8\\) GE/ME", "\\(11\\) GE/ME", "\\(14\\) GE/ME", "\\(20\\) GE/ME"],
             "fehler": ["Nur \\(14-3\\) statt \\(14-2\\cdot3\\) gerechnet", "Höchstpreis statt Gleichgewichtspreis angegeben", "Vorzeichen des x-Terms vertauscht"],
             "vorlage": {
-                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\) und \\(p_N(x)=[[T]]\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\), die Nachfragefunktion ist \\(p_N(x)=[[T]]\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
                 "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[c]]\\) GE/ME","\\([[f3]]\\) GE/ME"],
                 "fehler": ["Nur \\([[c]]-[[x]]\\) statt \\([[c]]-[[m]]\\cdot[[x]]\\) gerechnet","Höchstpreis statt Gleichgewichtspreis angegeben","Vorzeichen des x-Terms vertauscht"]
             },
@@ -113,11 +113,11 @@
             ]
         },
         {
-            "frage": "Die Gleichgewichtsmenge ist \\(x_G=4\\) und \\(p_A(x)=2x+3\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+            "frage": "Die Gleichgewichtsmenge ist \\(x_G=4\\), die Angebotsfunktion ist \\(p_A(x)=2x+3\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
             "antworten": ["\\(11\\) GE/ME", "\\(9\\) GE/ME", "\\(8\\) GE/ME", "\\(5\\) GE/ME"],
             "fehler": ["Nur \\(2+4+3\\) gerechnet", "Konstanten Term beim Einsetzen weggelassen", "Produkt \\(2\\cdot4\\) als \\(2\\) gerechnet"],
             "vorlage": {
-                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\) und \\(p_A(x)=[[T]]\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\), die Angebotsfunktion ist \\(p_A(x)=[[T]]\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
                 "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\([[f3]]\\) GE/ME"],
                 "fehler": ["Nur \\([[m]]+[[x]]+[[c]]\\) gerechnet","Konstanten Term beim Einsetzen weggelassen","Produkt \\([[m]]\\cdot[[x]]\\) als \\([[m]]\\) gerechnet"]
             },
@@ -133,11 +133,11 @@
             ]
         },
         {
-            "frage": "Im Marktgleichgewicht gilt \\(x_G=5\\) ME und \\(p_G=6\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
+            "frage": "Im Marktgleichgewicht beträgt die Menge \\(x_G=5\\) ME und der Preis \\(p_G=6\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
             "antworten": ["\\(30\\) GE", "\\(11\\) GE", "\\(1\\) GE", "\\(60\\) GE"],
             "fehler": ["Gleichgewichtsmenge und Gleichgewichtspreis addiert", "Differenz statt Produkt berechnet", "Produkt ohne Anlass verdoppelt"],
             "vorlage": {
-                "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\) ME und \\(p_G=[[p]]\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
+                "frage": "Im Marktgleichgewicht beträgt die Menge \\(x_G=[[x]]\\) ME und der Preis \\(p_G=[[p]]\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
                 "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
             },
             "rechnung": {"r": "x*p", "f1": "x+p", "f2": "p-x", "f3": "2*x*p"},

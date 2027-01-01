@@ -16,11 +16,11 @@
             "fehler": ["Parameter unnötig auf positive Werte beschränkt", "Parameter unnötig auf zwei Werte beschränkt", "Parameter unnötig festgelegt"]
         },
         {
-            "frage": "Es gilt \\(-x_2+2t=-3\\). Welche Darstellung von \\(x_2\\) ist richtig?",
+            "frage": "Löse \\(-x_2+2t=-3\\) nach \\(x_2\\) auf.",
             "antworten": ["\\(x_2=3+2t\\)", "\\(x_2=-3+2t\\)", "\\(x_2=3-2t\\)", "\\(x_2=-3-2t\\)"],
             "fehler": ["Vorzeichen der Konstanten falsch", "Vorzeichen von \\(t\\) falsch", "Gleichung nicht mit \\(-1\\) multipliziert"],
             "vorlage": {
-                "frage": "Es gilt \\(-x_2+[[k]]t=-[[c]]\\). Welche Darstellung von \\(x_2\\) ist richtig?",
+                "frage": "Löse \\(-x_2+[[k]]t=-[[c]]\\) nach \\(x_2\\) auf.",
                 "antworten": ["\\(x_2=[[c]]+[[k]]t\\)","\\(x_2=-[[c]]+[[k]]t\\)","\\(x_2=[[c]]-[[k]]t\\)","\\(x_2=-[[c]]-[[k]]t\\)"]
             },
             "varianten": [
@@ -52,16 +52,16 @@
             ]
         },
         {
-            "frage": "Welche Lösungsdarstellung gehört zu \\(x_1=4+t\\), \\(x_2=1-2t\\), \\(x_3=t\\)?",
+            "frage": "Ein LGS hat die Lösungen \\(x_1=4+t\\), \\(x_2=1-2t\\) und \\(x_3=t\\). Schreibe sie als Zahlentripel \\((x_1,x_2,x_3)\\).",
             "antworten": ["\\((x_1,x_2,x_3)=(4+t,1-2t,t)\\)", "\\((x_1,x_2,x_3)=(4-t,1-2t,t)\\)", "\\((x_1,x_2,x_3)=(4+t,1+2t,t)\\)", "\\((x_1,x_2,x_3)=(4+t,1-2t,0)\\)"],
             "fehler": ["Vorzeichen bei \\(x_1\\) geändert", "Vorzeichen bei \\(x_2\\) geändert", "Freie Unbekannte festgelegt"]
         },
         {
-            "frage": "Für \\((x_1,x_2,x_3)=(4+t,1-2t,t)\\) wird \\(t=2\\) gewählt. Welcher Lösungspunkt entsteht?",
+            "frage": "Ein LGS hat die Lösungen \\((x_1,x_2,x_3)=(4+t,1-2t,t)\\). Welche Lösung ergibt sich für \\(t=2\\)?",
             "antworten": ["\\((6,-3,2)\\)", "\\((2,-3,2)\\)", "\\((6,5,2)\\)", "\\((4,1,2)\\)"],
             "fehler": ["Parameter bei \\(x_1\\) subtrahiert statt addiert", "Vorzeichen nur bei \\(x_2\\) falsch", "Parameter nicht in \\(x_1\\) und \\(x_2\\) eingesetzt"],
             "vorlage": {
-                "frage": "Für \\((x_1,x_2,x_3)=(4+t,1-2t,t)\\) wird \\(t=[[t]]\\) gewählt. Welcher Lösungspunkt entsteht?",
+                "frage": "Ein LGS hat die Lösungen \\((x_1,x_2,x_3)=(4+t,1-2t,t)\\). Welche Lösung ergibt sich für \\(t=[[t]]\\)?",
                 "antworten": ["\\(([[a]],[[b]],[[t]])\\)","\\(([[c]],[[b]],[[t]])\\)","\\(([[a]],[[d]],[[t]])\\)","\\((4,1,[[t]])\\)"]
             },
             "rechnung": {"a": "4+t", "b": "1-2*t", "c": "4-t", "d": "1+2*t"},
@@ -80,9 +80,9 @@
             "fehler": ["Eindeutigkeit angenommen", "Anzahl der Gleichungen statt der freien Unbekannten gezählt", "Alle Unbekannten als frei behandelt"]
         },
         {
-            "frage": "Beim Gauß-Algorithmus entsteht die Zeile \\(0=3\\). Welche Folgerung ist richtig?",
-            "antworten": ["Das LGS hat keine Lösung.", "Eine Unbekannte ist frei wählbar.", "Es gilt \\(t=3\\).", "Das LGS hat genau eine Lösung."],
-            "fehler": ["Widerspruch mit Identität verwechselt", "Rechte Seite als Parameterwert gedeutet", "Widerspruch übersehen"]
+            "frage": "Beim Gauß-Algorithmus entsteht die Zeile \\(0=3\\). Wie viele Lösungen hat das LGS?",
+            "antworten": ["keine","unendlich viele","genau drei","genau eine"],
+            "fehler": ["Widerspruch mit Identität verwechselt","Rechte Seite als Parameterwert gedeutet","Widerspruch übersehen"]
         },
         {
             "frage": "Es gilt \\(x_1+x_3=4\\) und \\(x_3=t\\). Wie lautet \\(x_1\\)?",

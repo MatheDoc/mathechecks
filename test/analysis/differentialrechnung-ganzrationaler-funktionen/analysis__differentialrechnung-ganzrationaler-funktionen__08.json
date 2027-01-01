@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Welche Aussage folgt auf einem Intervall aus \\(f'(x)>0\\)?",
+            "frage": "Auf einem Intervall gilt \\(f'(x)>0\\). Wie verhält sich \\(f\\) dort?",
             "antworten": [
                 "\\(f\\) ist dort streng monoton wachsend.",
                 "\\(f\\) ist dort streng monoton fallend.",
@@ -15,7 +15,7 @@
             ]
         },
         {
-            "frage": "Welche Aussage folgt auf einem Intervall aus \\(f'(x)<0\\)?",
+            "frage": "Auf einem Intervall gilt \\(f'(x)<0\\). Wie verhält sich \\(f\\) dort?",
             "antworten": [
                 "\\(f\\) ist dort streng monoton fallend.",
                 "\\(f\\) ist dort streng monoton wachsend.",
@@ -43,21 +43,12 @@
             ]
         },
         {
-            "frage": "Die Nullstellen von \\(f'\\) sind \\(x=-1\\) und \\(x=2\\). Welches ist eines der Intervalle, in die sie die Zahlengerade zerlegen?",
-            "antworten": [
-                "zwischen \\(-1\\) und \\(2\\)",
-                "zwischen \\(-2\\) und \\(1\\)",
-                "zwischen \\(0\\) und \\(1\\)",
-                "rechts von \\(x=-1\\)"
-            ],
-            "fehler": [
-                "Intervallgrenzen mit vertauschten Vorzeichen verwendet",
-                "Nur ein Teilintervall zwischen den Nullstellen gewählt",
-                "Eine Nullstelle als Intervallgrenze ausgelassen"
-            ],
+            "frage": "Die Nullstellen von \\(f'\\) sind \\(x=-1\\) und \\(x=2\\). In welche Intervalle zerlegen sie die Zahlengerade?",
+            "antworten": ["\\(x<-1\\); \\(-1<x<2\\); \\(x>2\\)","\\(x<-1\\); \\(x>2\\)","\\(x<-2\\); \\(-2<x<1\\); \\(x>1\\)","\\(x<0\\); \\(x>0\\)"],
+            "fehler": ["Intervall zwischen den Nullstellen vergessen","Vorzeichen der Intervallgrenzen vertauscht","Nur nach dem Vorzeichen von \\(x\\) unterschieden"],
             "vorlage": {
-                "frage": "Die Nullstellen von \\(f'\\) sind \\(x=[[a]]\\) und \\(x=[[b]]\\). Welches ist eines der Intervalle, in die sie die Zahlengerade zerlegen?",
-                "antworten": ["zwischen \\([[a]]\\) und \\([[b]]\\)","zwischen \\([[nb]]\\) und \\([[na]]\\)","zwischen \\(0\\) und \\(1\\)","rechts von \\(x=[[a]]\\)"]
+                "frage": "Die Nullstellen von \\(f'\\) sind \\(x=[[a]]\\) und \\(x=[[b]]\\). In welche Intervalle zerlegen sie die Zahlengerade?",
+                "antworten": ["\\(x<[[a]]\\); \\([[a]]<x<[[b]]\\); \\(x>[[b]]\\)","\\(x<[[a]]\\); \\(x>[[b]]\\)","\\(x<[[nb]]\\); \\([[nb]]<x<[[na]]\\); \\(x>[[na]]\\)","\\(x<0\\); \\(x>0\\)"]
             },
             "rechnung": {"na": "-a", "nb": "-b"},
             "varianten": [
@@ -160,7 +151,7 @@
             ]
         },
         {
-            "frage": "Was folgt aus dem Vorzeichenmuster \\(+|-|+\\) von \\(f'\\) in drei aufeinanderfolgenden Intervallen?",
+            "frage": "Die Ableitung \\(f'\\) hat in drei aufeinanderfolgenden Intervallen die Vorzeichen \\(+\\), \\(-\\) und \\(+\\). Wie verhält sich \\(f\\) dort?",
             "antworten": [
                 "\\(f\\) ist wachsend, dann fallend, dann wachsend.",
                 "\\(f\\) ist fallend, dann wachsend, dann fallend.",

@@ -285,7 +285,7 @@
       <text>analysis__lineare-funktionen__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Zusammenhang ist linear?</p>]]></text>
+      <text><![CDATA[<p>Der Flächeninhalt eines Quadrats hängt von der Seitenlänge ab. Ist dieser Zusammenhang linear? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Preis in Abhängigkeit von der Menge bei \(3\) € je Kilogramm</p>]]></text>
+      <text><![CDATA[<p>Nein, doppelte Seitenlänge ergibt vierfachen Flächeninhalt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kapital mit \(3\,\%\) Zinseszins in Abhängigkeit von der Zeit</p>]]></text>
+      <text><![CDATA[<p>Ja, denn der Flächeninhalt wächst mit der Seitenlänge.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Prozentuales Wachstum für linear gehalten</p>]]></text>
+        <text><![CDATA[<p>Jedes Wachstum für linear gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Flächeninhalt eines Quadrats in Abhängigkeit von der Seitenlänge</p>]]></text>
+      <text><![CDATA[<p>Ja, doppelte Seitenlänge ergibt doppelten Flächeninhalt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadratischen Zusammenhang für linear gehalten</p>]]></text>
+        <text><![CDATA[<p>Flächeninhalt mit Umfang verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Anzahl von Bakterien, die sich stündlich verdoppeln</p>]]></text>
+      <text><![CDATA[<p>Nein, denn alle vier Seiten sind gleich lang.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Verdoppeln für linear gehalten</p>]]></text>
+        <text><![CDATA[<p>Eigenschaft des Quadrats statt des Zusammenhangs beurteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Zusammenhang ist nicht linear?</p>]]></text>
+      <text><![CDATA[<p>Eine Kerze ist \(20\) cm lang und brennt stündlich \(2\) cm ab. Hängt ihre Länge linear von der Zeit ab? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wert eines Autos, das jährlich \(15\,\%\) seines Werts verliert</p>]]></text>
+      <text><![CDATA[<p>Ja, sie nimmt stündlich um denselben Betrag ab.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Höhe einer Kerze, die stündlich \(2\) cm abbrennt</p>]]></text>
+      <text><![CDATA[<p>Nein, denn die Länge nimmt ab.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleichmäßige Abnahme für nicht linear gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kosten bei \(4\) € Grundgebühr und \(3\) € je Stunde</p>]]></text>
+      <text><![CDATA[<p>Nein, denn sie beginnt nicht bei \(0\) cm.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grundgebühr als Hindernis für Linearität gedeutet</p>]]></text>
+        <text><![CDATA[<p>Anfangswert als Hindernis für Linearität gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Umfang eines Quadrats in Abhängigkeit von der Seitenlänge</p>]]></text>
+      <text><![CDATA[<p>Ja, sie nimmt stündlich um \(10\,\%\) ab.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umfang mit Flächeninhalt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Festen Betrag mit festem Prozentsatz verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

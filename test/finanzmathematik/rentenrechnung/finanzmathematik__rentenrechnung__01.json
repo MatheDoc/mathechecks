@@ -31,11 +31,11 @@
             ]
         },
         {
-            "frage": "Bei \\(r = 1\\,000\\) €, \\(q = 1{,}1\\), \\(n = 2\\) nachschüssig: Wie groß ist \\(R_2\\)?",
+            "frage": "Am Ende jedes Jahres werden \\(1\\,000\\) € eingezahlt, der Zinsfaktor ist \\(q=1{,}1\\). Wie groß ist der Rentenendwert nach \\(2\\) Jahren?",
             "antworten": ["\\(2\\,100\\) €", "\\(2\\,000\\) €", "\\(2\\,310\\) €", "\\(2\\,200\\) €"],
             "fehler": ["Zinsen wurden ganz vergessen", "Das wäre der vorschüssige Endwert", "Beide Raten fälschlich mit \\(q\\) multipliziert"],
             "vorlage": {
-                "frage": "Bei \\(r = [[r]]\\) €, \\(q = [[q]]\\), \\(n = 2\\) nachschüssig: Wie groß ist \\(R_2\\)?",
+                "frage": "Am Ende jedes Jahres werden \\([[r]]\\) € eingezahlt, der Zinsfaktor ist \\(q=[[q]]\\). Wie groß ist der Rentenendwert nach \\(2\\) Jahren?",
                 "antworten": ["\\([[e]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"e": "r*(1+q)", "f1": "2*r", "f2": "r*q*(1+q)", "f3": "2*r*q"},
@@ -51,11 +51,11 @@
             ]
         },
         {
-            "frage": "Bei \\(r = 1\\,000\\) €, \\(q = 1{,}1\\), \\(n = 2\\) vorschüssig: Wie groß ist \\(\\overline{R}_2\\)?",
+            "frage": "Zu Beginn jedes Jahres werden \\(1\\,000\\) € eingezahlt, der Zinsfaktor ist \\(q=1{,}1\\). Wie groß ist der Rentenendwert nach \\(2\\) Jahren?",
             "antworten": ["\\(2\\,310\\) €", "\\(2\\,100\\) €", "\\(2\\,200\\) €", "\\(2\\,000\\) €"],
             "fehler": ["Das wäre der nachschüssige Endwert", "Beide Raten nur je ein Jahr verzinst: 1 100 + 1 100", "Zinsen wurden ganz vergessen"],
             "vorlage": {
-                "frage": "Bei \\(r = [[r]]\\) €, \\(q = [[q]]\\), \\(n = 2\\) vorschüssig: Wie groß ist \\(\\overline{R}_2\\)?",
+                "frage": "Zu Beginn jedes Jahres werden \\([[r]]\\) € eingezahlt, der Zinsfaktor ist \\(q=[[q]]\\). Wie groß ist der Rentenendwert nach \\(2\\) Jahren?",
                 "antworten": ["\\([[e]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"],
                 "fehler": ["Das wäre der nachschüssige Endwert","Beide Raten nur je ein Jahr verzinst: [[rqt]] + [[rqt]]","Zinsen wurden ganz vergessen"]
             },
@@ -72,29 +72,29 @@
             ]
         },
         {
-            "frage": "Der Rentenendwert ist gegeben, gesucht ist die Rate \\(r\\). Wie geht man vor?",
+            "frage": "Der Rentenendwert \\(R_n\\) ist gegeben, gesucht ist die Rate \\(r\\). Wie geht man vor?",
             "antworten": ["Werte einsetzen, Faktor vor \\(r\\) berechnen, \\(R_n\\) durch ihn teilen", "\\(R_n\\) durch \\(n\\) teilen", "\\(R_n\\) mit \\(q^n\\) multiplizieren", "Den Logarithmus von \\(R_n\\) bilden"],
             "fehler": ["Das ignoriert die Zinsen", "Aufzinsen liefert keine Rate", "Der Logarithmus wird gebraucht, wenn \\(n\\) gesucht ist"]
         },
         {
-            "frage": "Der Rentenendwert ist gegeben, gesucht ist \\(n\\). Was ist der erste Umformungsschritt?",
+            "frage": "Der Rentenendwert ist gegeben, gesucht ist die Laufzeit \\(n\\). Was ist der erste Umformungsschritt?",
             "antworten": ["Nach \\(q^n\\) auflösen", "Die \\(n\\)-te Wurzel ziehen", "Durch \\(r\\) teilen und fertig", "Nach \\(q\\) auflösen"],
             "fehler": ["\\(n\\) steht im Exponenten, dafür braucht man den Logarithmus", "Nach dem Teilen durch \\(r\\) bleibt noch \\(q^n-1\\) im Term", "Die Umformung nach \\(q\\) wird nicht behandelt"]
         },
         {
-            "frage": "Aus \\(q^n = 1{,}5\\) folgt für \\(n\\):",
+            "frage": "Löse \\(q^n = 1{,}5\\) nach \\(n\\) auf.",
             "antworten": ["\\(n = \\log_q(1{,}5)\\)", "\\(n = \\dfrac{1{,}5}{q}\\)", "\\(n = \\log_{1{,}5}(q)\\)", "\\(n = 1{,}5^q\\)"],
             "fehler": ["Division löst keine Potenz auf", "Basis und Argument des Logarithmus vertauscht", "Basis und Exponent vertauscht"]
         },
         {
-            "frage": "Welche Größe lässt sich aus der Rentenendwertformel nicht durch Umformen bestimmen?",
-            "antworten": ["Der Zinsfaktor \\(q\\)", "Die Rate \\(r\\)", "Die Laufzeit \\(n\\)", "Der Rentenendwert \\(R_n\\)"],
-            "fehler": ["Nach \\(r\\) wird durch Division aufgelöst", "Nach \\(n\\) wird mit dem Logarithmus aufgelöst", "Der Endwert wird direkt berechnet"]
+            "frage": "Kann man die Formel \\(R_n=\\dfrac{r\\cdot(q^n-1)}{q-1}\\) für den Rentenendwert allgemein nach dem Zinsfaktor \\(q\\) auflösen? Begründe.",
+            "antworten": ["Nein, \\(q\\) lässt sich nicht allein auf eine Seite bringen.","Ja, durch Ziehen der \\(n\\)-ten Wurzel.","Ja, mit dem Logarithmus.","Nein, denn \\(q\\) ist immer vorgegeben."],
+            "fehler": ["Vorgehen bei der Zinseszinsformel auf die Rentenformel übertragen","Auflösen nach \\(q\\) mit Auflösen nach \\(n\\) verwechselt","Umformbarkeit mit gegebenen Werten verwechselt"]
         },
         {
-            "frage": "Bei gleichem \\(r\\), \\(q\\) und \\(n\\): Welcher Wert ist am größten?",
-            "antworten": ["\\(\\overline{R}_n\\)", "\\(R_n\\)", "\\(R_0\\)", "Alle sind gleich groß"],
-            "fehler": ["Der vorschüssige Endwert ist um den Faktor \\(q\\) größer", "Der Barwert ist stets kleiner als der Endwert", "Die Werte unterscheiden sich durch Zeitpunkt und Zahlungsweise"]
+            "frage": "Zwei Renten haben dieselbe Rate, Laufzeit und Verzinsung, eine wird vorschüssig, eine nachschüssig gezahlt. Welche hat den größeren Endwert?",
+            "antworten": ["die vorschüssige, jede Rate wird ein Jahr länger verzinst","die nachschüssige, jede Rate wird ein Jahr länger verzinst","keine, es wird gleich viel eingezahlt","die vorschüssige, es wird eine Rate mehr gezahlt"],
+            "fehler": ["Vorschüssig und nachschüssig vertauscht","Nur die Summe der Raten ohne Zinsen verglichen","Frühere Zahlung mit zusätzlicher Zahlung verwechselt"]
         }
     ]
 }

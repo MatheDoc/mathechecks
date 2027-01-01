@@ -179,7 +179,7 @@
       <text>finanzmathematik__rentenrechnung__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(r = 1\,000\) €, \(q = 1{,}1\), \(n = 2\) nachschüssig: Wie groß ist \(R_2\)?</p>]]></text>
+      <text><![CDATA[<p>Am Ende jedes Jahres werden \(1\,000\) € eingezahlt, der Zinsfaktor ist \(q=1{,}1\). Wie groß ist der Rentenendwert nach \(2\) Jahren?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>finanzmathematik__rentenrechnung__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(r = 1\,000\) €, \(q = 1{,}1\), \(n = 2\) vorschüssig: Wie groß ist \(\overline{R}_2\)?</p>]]></text>
+      <text><![CDATA[<p>Zu Beginn jedes Jahres werden \(1\,000\) € eingezahlt, der Zinsfaktor ist \(q=1{,}1\). Wie groß ist der Rentenendwert nach \(2\) Jahren?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>finanzmathematik__rentenrechnung__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Rentenendwert ist gegeben, gesucht ist die Rate \(r\). Wie geht man vor?</p>]]></text>
+      <text><![CDATA[<p>Der Rentenendwert \(R_n\) ist gegeben, gesucht ist die Rate \(r\). Wie geht man vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>finanzmathematik__rentenrechnung__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Rentenendwert ist gegeben, gesucht ist \(n\). Was ist der erste Umformungsschritt?</p>]]></text>
+      <text><![CDATA[<p>Der Rentenendwert ist gegeben, gesucht ist die Laufzeit \(n\). Was ist der erste Umformungsschritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>finanzmathematik__rentenrechnung__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(q^n = 1{,}5\) folgt für \(n\):</p>]]></text>
+      <text><![CDATA[<p>Löse \(q^n = 1{,}5\) nach \(n\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>finanzmathematik__rentenrechnung__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Größe lässt sich aus der Rentenendwertformel nicht durch Umformen bestimmen?</p>]]></text>
+      <text><![CDATA[<p>Kann man die Formel \(R_n=\dfrac{r\cdot(q^n-1)}{q-1}\) für den Rentenendwert allgemein nach dem Zinsfaktor \(q\) auflösen? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Zinsfaktor \(q\)</p>]]></text>
+      <text><![CDATA[<p>Nein, \(q\) lässt sich nicht allein auf eine Seite bringen.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Rate \(r\)</p>]]></text>
+      <text><![CDATA[<p>Ja, durch Ziehen der \(n\)-ten Wurzel.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach \(r\) wird durch Division aufgelöst</p>]]></text>
+        <text><![CDATA[<p>Vorgehen bei der Zinseszinsformel auf die Rentenformel übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Laufzeit \(n\)</p>]]></text>
+      <text><![CDATA[<p>Ja, mit dem Logarithmus.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach \(n\) wird mit dem Logarithmus aufgelöst</p>]]></text>
+        <text><![CDATA[<p>Auflösen nach \(q\) mit Auflösen nach \(n\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Rentenendwert \(R_n\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(q\) ist immer vorgegeben.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Endwert wird direkt berechnet</p>]]></text>
+        <text><![CDATA[<p>Umformbarkeit mit gegebenen Werten verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>finanzmathematik__rentenrechnung__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei gleichem \(r\), \(q\) und \(n\): Welcher Wert ist am größten?</p>]]></text>
+      <text><![CDATA[<p>Zwei Renten haben dieselbe Rate, Laufzeit und Verzinsung, eine wird vorschüssig, eine nachschüssig gezahlt. Welche hat den größeren Endwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\overline{R}_n\)</p>]]></text>
+      <text><![CDATA[<p>die vorschüssige, jede Rate wird ein Jahr länger verzinst</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(R_n\)</p>]]></text>
+      <text><![CDATA[<p>die nachschüssige, jede Rate wird ein Jahr länger verzinst</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der vorschüssige Endwert ist um den Faktor \(q\) größer</p>]]></text>
+        <text><![CDATA[<p>Vorschüssig und nachschüssig vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(R_0\)</p>]]></text>
+      <text><![CDATA[<p>keine, es wird gleich viel eingezahlt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Barwert ist stets kleiner als der Endwert</p>]]></text>
+        <text><![CDATA[<p>Nur die Summe der Raten ohne Zinsen verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle sind gleich groß</p>]]></text>
+      <text><![CDATA[<p>die vorschüssige, es wird eine Rate mehr gezahlt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Werte unterscheiden sich durch Zeitpunkt und Zahlungsweise</p>]]></text>
+        <text><![CDATA[<p>Frühere Zahlung mit zusätzlicher Zahlung verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -608,7 +608,7 @@
       <text>finanzmathematik__rentenrechnung__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wodurch unterscheidet sich die Barwertformel von der Endwertformel?</p>]]></text>
+      <text><![CDATA[<p>Wodurch unterscheidet sich die Formel für den Rentenbarwert von der für den Rentenendwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -767,7 +767,7 @@
       <text>finanzmathematik__rentenrechnung__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(r = 1\,000\) €, \(q = 1{,}1\), \(n = 1\), nachschüssig. Wie groß ist \(R_0\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Rente besteht aus einer einzigen Rate von \(1\,000\) € am Ende des 1. Jahres, der Zinsfaktor ist \(q=1{,}1\). Wie groß ist ihr Barwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -820,7 +820,7 @@
       <text>finanzmathematik__rentenrechnung__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(r = 1\,000\) €, \(q = 1{,}1\), \(n = 1\), vorschüssig. Wie groß ist \(\overline{R}_0\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Rente besteht aus einer einzigen Rate von \(1\,000\) € zu Beginn des 1. Jahres, der Zinsfaktor ist \(q=1{,}1\). Wie groß ist ihr Barwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -873,7 +873,7 @@
       <text>finanzmathematik__rentenrechnung__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der nachschüssige Rentenbarwert ist gegeben, gesucht ist \(r\). Welcher Schritt ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Der nachschüssige Rentenbarwert \(R_0\) ist gegeben, gesucht ist die Rate \(r\). Wie gehst du vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -926,7 +926,7 @@
       <text>finanzmathematik__rentenrechnung__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Rentenbarwert ist gegeben, gesucht ist \(n\). Warum ist die Umformung schwieriger als beim Endwert?</p>]]></text>
+      <text><![CDATA[<p>Der Rentenbarwert ist gegeben, gesucht ist die Laufzeit \(n\). Warum ist die Umformung schwieriger als beim Rentenendwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -979,7 +979,7 @@
       <text>finanzmathematik__rentenrechnung__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Rente mit \(r = 5\,000\) € soll aus \(R_0 = 40\,000\) € bei 2,5 % gezahlt werden. Was ist über \(n\) sicher?</p>]]></text>
+      <text><![CDATA[<p>Aus einem Guthaben von \(40\,000\) € wird am Ende jedes Jahres eine Rate von \(5\,000\) € gezahlt, der Rest wird mit 2,5 % verzinst. Wie viele volle Raten sind möglich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1003,25 +1003,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(n\) ist größer als 8</p>]]></text>
+      <text><![CDATA[<p>mehr als 8</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n\) ist genau 8</p>]]></text>
+      <text><![CDATA[<p>genau 8</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ohne Zinsen wären es genau 8 Raten; die Zinsen verlängern die Dauer</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n\) ist kleiner als 8</p>]]></text>
+      <text><![CDATA[<p>weniger als 8</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Zinsen ermöglichen mehr als 8 Raten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n\) ist unendlich</p>]]></text>
+      <text><![CDATA[<p>unbegrenzt viele</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Rate übersteigt die Zinsen deutlich, das Kapital wird aufgebraucht</p>]]></text>
       </feedback>
@@ -1032,7 +1032,7 @@
       <text>finanzmathematik__rentenrechnung__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was passiert mit \(R_0\), wenn der Zinssatz steigt (bei gleichem \(r\) und \(n\))?</p>]]></text>
+      <text><![CDATA[<p>Was passiert mit dem Rentenbarwert \(R_0\), wenn bei gleicher Rate und gleicher Laufzeit der Zinssatz steigt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1090,7 +1090,7 @@
       <text>finanzmathematik__rentenrechnung__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formulierung im Text deutet auf eine vorschüssige Rente hin?</p>]]></text>
+      <text><![CDATA[<p>Eine Rente wird „jeweils zu Beginn eines Jahres“ gezahlt. Wie nennt man diese Zahlungsweise?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1114,27 +1114,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>„jeweils zu Beginn eines Jahres“</p>]]></text>
+      <text><![CDATA[<p>vorschüssig</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„jeweils am Ende eines Jahres“</p>]]></text>
+      <text><![CDATA[<p>nachschüssig</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ist nachschüssig</p>]]></text>
+        <text><![CDATA[<p>Zahlung am Jahresbeginn mit Zahlung am Jahresende verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„einmalig heute“</p>]]></text>
+      <text><![CDATA[<p>abgezinst</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Einmalzahlung ist keine Rente</p>]]></text>
+        <text><![CDATA[<p>Zahlungsweise mit der Berechnung des Barwerts verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„nachschüssig“</p>]]></text>
+      <text><![CDATA[<p>aufgezinst</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Wort selbst bedeutet Zahlung am Jahresende</p>]]></text>
+        <text><![CDATA[<p>Zahlungsweise mit der Berechnung des Endwerts verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1678,7 +1678,7 @@
       <text>finanzmathematik__rentenrechnung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Endkapital \(E_n\) und Startkapital \(K_0\) sind gegeben, die Rate \(r\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalaufbau gilt \(E_n=K_0\cdot q^n+R_n\) mit Endkapital \(E_n\), Startkapital \(K_0\) und Rentenendwert \(R_n\). Löse nach \(R_n\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1702,27 +1702,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0 \cdot q^n)\cdot(q-1)}{q^n-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n=E_n-K_0\cdot q^n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(r = \dfrac{(E_n + K_0 \cdot q^n)\cdot(q-1)}{q^n-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n=E_n+K_0\cdot q^n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Kapitalaufbau wird der Zinseszinsanteil abgezogen, nicht addiert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0)\cdot(q-1)}{q^n-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n=E_n-K_0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Startkapital muss aufgezinst werden</p>]]></text>
+        <text><![CDATA[<p>Aufzinsung des Startkapitals vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0 \cdot q^n)\cdot(q^n-1)}{q-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n=\dfrac{E_n}{K_0\cdot q^n}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Durch den Faktor vor \(r\) teilen heißt mit seinem Kehrwert multiplizieren</p>]]></text>
+        <text><![CDATA[<p>Dividiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1731,7 +1731,7 @@
       <text>finanzmathematik__rentenrechnung__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Kapitalabbau werden Beträge …</p>]]></text>
+      <text><![CDATA[<p>Werden die Raten beim Kapitalabbau eingezahlt oder entnommen, und welches Vorzeichen steht in der Formel für \(E_n\) vor \(R_n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1755,27 +1755,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>entnommen, das Vorzeichen vor \(R_n\) ist minus</p>]]></text>
+      <text><![CDATA[<p>Entnommen, vor \(R_n\) steht minus</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eingezahlt, das Vorzeichen vor \(R_n\) ist plus</p>]]></text>
+      <text><![CDATA[<p>Eingezahlt, vor \(R_n\) steht plus</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einzahlungen sind Kapitalaufbau</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>entnommen, das Vorzeichen vor \(K_0 \cdot q^n\) ist minus</p>]]></text>
+      <text><![CDATA[<p>Entnommen, vor \(R_n\) steht plus</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Startkapital bleibt positiv aufgezinst</p>]]></text>
+        <text><![CDATA[<p>Entnahmen verringern das Kapital, ihr Endwert wird abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>weder ein- noch ausgezahlt</p>]]></text>
+      <text><![CDATA[<p>Eingezahlt, vor \(R_n\) steht minus</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne Zahlungen wäre es reine Zinseszinsrechnung</p>]]></text>
+        <text><![CDATA[<p>Beim Kapitalabbau wird entnommen, nicht eingezahlt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1784,7 +1784,7 @@
       <text>finanzmathematik__rentenrechnung__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(K_0 = 1\,000\) €, \(r = 100\) € nachschüssig, \(q = 1{,}1\), \(n = 1\), Kapitalaufbau. Wie groß ist \(E_1\)?</p>]]></text>
+      <text><![CDATA[<p>Auf einem Konto liegen \(1\,000\) €, der Zinsfaktor ist \(q=1{,}1\). Am Jahresende werden \(100\) € eingezahlt. Wie hoch ist das Kapital nach einem Jahr?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1837,7 +1837,7 @@
       <text>finanzmathematik__rentenrechnung__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(K_0 = 1\,000\) €, \(r = 100\) € nachschüssig, \(q = 1{,}1\), \(n = 1\), Kapitalabbau. Wie groß ist \(E_1\)?</p>]]></text>
+      <text><![CDATA[<p>Auf einem Konto liegen \(1\,000\) €, der Zinsfaktor ist \(q=1{,}1\). Am Jahresende werden \(100\) € entnommen. Wie hoch ist das Kapital nach einem Jahr?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1890,7 +1890,7 @@
       <text>finanzmathematik__rentenrechnung__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Endkapital \(E_n\) und Rate \(r\) sind gegeben, das Startkapital \(K_0\) ist gesucht (Kapitalaufbau). Welche Umformung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalaufbau gilt \(E_n=K_0\cdot q^n+R_n\) mit Endkapital \(E_n\), Startkapital \(K_0\) und Rentenendwert \(R_n\). Löse nach \(K_0\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1943,7 +1943,7 @@
       <text>finanzmathematik__rentenrechnung__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie geht man vor, wenn beim Kapitalauf- oder -abbau \(n\) gesucht ist?</p>]]></text>
+      <text><![CDATA[<p>Wie geht man vor, wenn beim Kapitalauf- oder -abbau die Laufzeit \(n\) gesucht ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>finanzmathematik__rentenrechnung__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Kapitalabbau ist das Kapital nach \(n\) Jahren aufgebraucht. Was gilt?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalabbau ist das Kapital nach \(n\) Jahren aufgebraucht. Welchen Wert hat das Endkapital \(E_n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2020,27 +2020,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(E_n = 0\)</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(E_n = K_0\)</p>]]></text>
+      <text><![CDATA[<p>\(K_0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Kapital ist nicht mehr vorhanden</p>]]></text>
+        <text><![CDATA[<p>Endkapital mit dem Startkapital verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(E_n = R_n\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aufgebraucht bedeutet Endkapital null</p>]]></text>
+        <text><![CDATA[<p>Endkapital mit dem Rentenendwert verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(E_n = r\)</p>]]></text>
+      <text><![CDATA[<p>\(r\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Auch die letzte Rate ist bereits entnommen</p>]]></text>
+        <text><![CDATA[<p>Endkapital mit der letzten Rate verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2049,7 +2049,7 @@
       <text>finanzmathematik__rentenrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Vorschüssige Zahlungen beim Kapitalaufbau: Wie ändert sich die Formel?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalaufbau gilt \(E_n=K_0\cdot q^n+R_n\) mit dem nachschüssigen Rentenendwert \(R_n\). Wie ändert sich die Formel bei vorschüssigen Zahlungen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2102,7 +2102,7 @@
       <text>finanzmathematik__rentenrechnung__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Kapitalabbau soll \(n\) bestimmt werden. Unter welcher Bedingung wird das Kapital überhaupt aufgebraucht?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalabbau soll die Laufzeit \(n\) bestimmt werden. Unter welcher Bedingung wird das Kapital überhaupt aufgebraucht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2531,7 +2531,7 @@
       <text>finanzmathematik__rentenrechnung__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Kapitalaufbau mit vorschüssigen Einzahlungen wird das Startkapital wie lange verzinst?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalaufbau wird \(n\) Jahre lang jeweils zu Jahresbeginn eine Rate eingezahlt. Wie lange wird das Startkapital verzinst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2584,7 +2584,7 @@
       <text>finanzmathematik__rentenrechnung__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Kapitalabbau soll berechnet werden, das Ergebnis für \(E_n\) ist negativ. Was bedeutet das?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapitalabbau soll berechnet werden, das Ergebnis für das Endkapital \(E_n\) ist negativ. Was bedeutet das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2801,7 +2801,7 @@
       <text>finanzmathematik__rentenrechnung__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Angebot lautet: „6 Jahreszahlungen von je 3 000 €, die erste sofort.“ Welche Formel passt?</p>]]></text>
+      <text><![CDATA[<p>Ein Angebot lautet: „6 Jahreszahlungen von je 3 000 €, die erste sofort.“ Mit welcher Formel berechnest du den heutigen Wert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3172,7 +3172,7 @@
       <text>finanzmathematik__rentenrechnung__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Angebote haben denselben Barwert. Was gilt?</p>]]></text>
+      <text><![CDATA[<p>Zwei Zahlungsangebote haben beim selben Zinssatz denselben Barwert. Welches ist finanzmathematisch günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3196,25 +3196,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie sind aus finanzmathematischer Sicht gleichwertig</p>]]></text>
+      <text><![CDATA[<p>keines, sie sind gleichwertig</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das frühere Angebot ist besser</p>]]></text>
+      <text><![CDATA[<p>das Angebot mit der früheren Zahlung</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Der Zeitpunkt ist im Barwert schon berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Angebot mit mehr Zahlungen ist besser</p>]]></text>
+      <text><![CDATA[<p>das Angebot mit mehr Zahlungen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Anzahl der Zahlungen ist kein Kriterium</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Angebot mit der höheren Summe ist besser</p>]]></text>
+      <text><![CDATA[<p>das Angebot mit der höheren Summe</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Summe ist kein Kriterium</p>]]></text>
       </feedback>

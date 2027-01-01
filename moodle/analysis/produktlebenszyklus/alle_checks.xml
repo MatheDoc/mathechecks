@@ -285,7 +285,7 @@
       <text>analysis__produktlebenszyklus__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Umsatzgraph wechselt bei \(t=4\) und \(t=10\) jeweils seine Krümmung. Welche Zeitpunkte sind Wendestellen?</p>]]></text>
+      <text><![CDATA[<p>Ein Umsatzgraph ist bis \(t=4\) linksgekrümmt, dann bis \(t=10\) rechtsgekrümmt und danach wieder linksgekrümmt. Wie viele Wendestellen hat er?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t=4\) und \(t=10\)</p>]]></text>
+      <text><![CDATA[<p>zwei</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(t=4\)</p>]]></text>
+      <text><![CDATA[<p>eine</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zweiten Krümmungswechsel übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(t=10\)</p>]]></text>
+      <text><![CDATA[<p>drei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ersten Krümmungswechsel übersehen</p>]]></text>
+        <text><![CDATA[<p>Krümmungsabschnitte statt Krümmungswechsel gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle Zeitpunkte zwischen \(4\) und \(10\)</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Krümmungswechsel mit einem Intervall verwechselt</p>]]></text>
+        <text><![CDATA[<p>Krümmungswechsel nicht als Wendestellen erkannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__produktlebenszyklus__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Umsatzgraph hat Nullstellen bei \(t=0\) und \(t=11\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Der Umsatzgraph eines Produkts hat genau die Nullstellen \(t=0\) und \(t=11\). Was beschreibt die Nullstelle \(t=0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t=11\) beschreibt den Marktaustritt</p>]]></text>
+      <text><![CDATA[<p>die Produkteinführung</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=0\) beschreibt den Marktaustritt</p>]]></text>
+      <text><![CDATA[<p>den Marktaustritt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Produkteinführung mit Marktaustritt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Nullstellen beschreiben einen Marktaustritt</p>]]></text>
+      <text><![CDATA[<p>den Zeitpunkt des höchsten Umsatzes</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung \(t&gt;0\) nicht beachtet</p>]]></text>
+        <text><![CDATA[<p>Nullstelle mit Hochpunkt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Keine Nullstelle beschreibt einen Marktaustritt</p>]]></text>
+      <text><![CDATA[<p>den Zeitpunkt des stärksten Umsatzanstiegs</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Nullstelle als Marktaustritt übersehen</p>]]></text>
+        <text><![CDATA[<p>Nullstelle mit Wendepunkt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__produktlebenszyklus__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Umsatzgraph nähert sich für \(t\to\infty\) der Geraden \(y=6\), ohne die t-Achse zu schneiden. Welche Aussage passt?</p>]]></text>
+      <text><![CDATA[<p>Der Umsatzgraph eines Produkts (\(t\) in Jahren) nähert sich für \(t\to\infty\) der Geraden \(y=6\) und schneidet die t-Achse für \(t&gt;0\) nicht. Gibt es einen Marktaustritt? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der langfristige Umsatz beträgt \(6\) GE/Jahr</p>]]></text>
+      <text><![CDATA[<p>Nein, der Umsatz wird für \(t&gt;0\) nie null.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Marktaustritt erfolgt nach \(6\) Jahren</p>]]></text>
+      <text><![CDATA[<p>Ja, nach \(6\) Jahren.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Asymptotenwert als Marktaustrittszeit gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Umsatz steigt langfristig unbegrenzt</p>]]></text>
+      <text><![CDATA[<p>Ja, sobald der Umsatz \(6\) GE/Jahr beträgt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Annäherung an festen Wert als unbegrenztes Wachstum gedeutet</p>]]></text>
+        <text><![CDATA[<p>Langfristigen Umsatz mit Marktaustritt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Umsatz ist bei der Einführung \(6\) GE/Jahr</p>]]></text>
+      <text><![CDATA[<p>Nein, der Umsatz steigt unbegrenzt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenzwert mit Anfangswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Annäherung an festen Wert als unbegrenztes Wachstum gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -608,7 +608,7 @@
       <text>analysis__produktlebenszyklus__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Umsatzfunktion \(u\) (\(t\) in Jahren) gilt \(u'(6)=-2\) GE/Jahr pro Jahr. Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Für eine Umsatzfunktion \(u\) (\(t\) in Jahren) gilt \(u'(6)=-2\) GE/Jahr pro Jahr. Was bedeutet das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -767,7 +767,7 @@
       <text>analysis__produktlebenszyklus__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(t=3\) berührt der Graph der Ableitung \(u'\) einer Umsatzfunktion \(u\) die \(t\)-Achse, bleibt aber auf beiden Seiten positiv. Welche Aussage über \(u\) ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Die Ableitung \(u'\) einer Umsatzfunktion \(u\) hat bei \(t=3\) den Wert null und ist auf beiden Seiten davon positiv. Hat \(u\) bei \(t=3\) ein Extremum? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -791,25 +791,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(u\) hat dort kein Extremum</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(u'\) wechselt das Vorzeichen nicht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u\) hat dort sicher ein Maximum</p>]]></text>
+      <text><![CDATA[<p>Ja, ein Maximum, denn \(u'(3)=0\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle ohne Vorzeichenwechsel als Maximum gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u\) hat dort sicher ein Minimum</p>]]></text>
+      <text><![CDATA[<p>Ja, ein Minimum, denn \(u'\) ist ringsum positiv.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle ohne Vorzeichenwechsel als Minimum gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u\) hat dort eine Nullstelle</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(u\) hat dort eine Nullstelle.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle von \(u'\) mit Nullstelle von \(u\) verwechselt</p>]]></text>
       </feedback>
@@ -1090,7 +1090,7 @@
       <text>analysis__produktlebenszyklus__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(u(t)=(2t+5)\cdot e^{-t}+3\). Welchem Wert nähert sich der Umsatz langfristig?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Umsatzfunktion \(u(t)=(2t+5)\cdot e^{-t}+3\). Welchem Wert nähert sich der Umsatz langfristig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1143,7 +1143,7 @@
       <text>analysis__produktlebenszyklus__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(u(t)=(t+3)\cdot e^{-t}\). Wie hoch ist der Umsatz bei der Produkteinführung?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Umsatzfunktion \(u(t)=(t+3)\cdot e^{-t}\). Wie hoch ist der Umsatz bei der Produkteinführung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1196,7 +1196,7 @@
       <text>analysis__produktlebenszyklus__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(u(t)=p(t)\cdot e^{-ct}+d\) mit einem Polynom \(p\), \(c&gt;0\) und \(d&gt;0\): Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Der Umsatz ist \(u(t)=p(t)\cdot e^{-ct}+d\) mit einem Polynom \(p\), \(c&gt;0\) und \(d&gt;0\). Welchem Wert nähert er sich langfristig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1220,27 +1220,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Langfristig nähert sich \(u(t)\) dem Wert \(d\).</p>]]></text>
+      <text><![CDATA[<p>\(d\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ist \(p\) vom Grad 2, wächst \(u(t)\) unbegrenzt.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Angenommen, das Polynom wachse schneller, als \(e^{-ct}\) abnimmt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Langfristig nähert sich \(u(t)\) dem Wert \(p(0)+d\).</p>]]></text>
+      <text><![CDATA[<p>\(p(0)+d\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Grenzwert mit dem Anfangswert \(u(0)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Hat \(p\) eine positive Nullstelle \(T\), endet der Zyklus bei \(T\).</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle von \(p\) trotz \(d&gt;0\) als Marktaustritt gedeutet</p>]]></text>
+        <text><![CDATA[<p>Summanden \(d\) vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Er wächst unbegrenzt.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Angenommen, das Polynom wachse schneller, als \(e^{-ct}\) abnimmt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1249,7 +1249,7 @@
       <text>analysis__produktlebenszyklus__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(u(t)=t(8-t)\cdot e^{-t}\). Wann erfolgt der Marktaustritt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist die Umsatzfunktion \(u(t)=t(8-t)\cdot e^{-t}\). Wann erfolgt der Marktaustritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1355,7 +1355,7 @@
       <text>analysis__produktlebenszyklus__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(u'(4)=0\) und \(u^{\prime\prime}(4)=-3\). Was besitzt \(u\) bei \(t=4\)?</p>]]></text>
+      <text><![CDATA[<p>Für eine Umsatzfunktion \(u\) gilt \(u'(4)=0\) und \(u^{\prime\prime}(4)=-3\). Was besitzt \(u\) bei \(t=4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1837,7 +1837,7 @@
       <text>analysis__produktlebenszyklus__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz. \(a\) steigt auf \([0;3]\) mit \(a(1)=2\), \(a(2)=4\) und \(a(3)=7\) ME/Monat. Die Monatsbalken mit der Höhe am rechten Rand ergeben zusammen 13 ME. Was folgt für \(\int_0^3 a(t)\,dt\)?</p>]]></text>
+      <text><![CDATA[<p>Der monatliche Absatz \(a(t)\) steigt auf \([0;3]\). Die Fläche unter dem Graphen wird durch drei Balken angenähert, deren Höhe jeweils am rechten Rand abgelesen wird. Ist die Balkensumme zu groß oder zu klein?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1861,27 +1861,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>kleiner als 13 ME</p>]]></text>
+      <text><![CDATA[<p>zu groß, die Balken ragen über den Graphen hinaus</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>größer als 13 ME</p>]]></text>
+      <text><![CDATA[<p>zu klein, die Balken liegen unter dem Graphen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Lage der Balken zum Graphen falsch eingeschätzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>genau 13 ME</p>]]></text>
+      <text><![CDATA[<p>weder noch, die Summe ist genau der Gesamtabsatz</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Balkensumme für den genauen Wert gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>kleiner als 7 ME</p>]]></text>
+      <text><![CDATA[<p>zu klein, denn es sind nur drei Balken</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert am Rand als Gesamtabsatz genommen</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Balken statt ihrer Lage betrachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1890,7 +1890,7 @@
       <text>analysis__produktlebenszyklus__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz. Auf \([3;7]\) liegt der Graph von \(a\) zwischen 8 und 10 ME/Monat. Welcher Wert kommt für \(\int_3^7 a(t)\,dt\) in Frage?</p>]]></text>
+      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz. Auf \([3;7]\) liegt der Graph von \(a\) zwischen 8 und 10 ME/Monat. In welchem Bereich liegt \(\int_3^7 a(t)\,dt\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1914,27 +1914,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>36 ME</p>]]></text>
+      <text><![CDATA[<p>zwischen 32 und 40 ME</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>9 ME</p>]]></text>
+      <text><![CDATA[<p>zwischen 8 und 10 ME</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die mittlere Höhe angegeben</p>]]></text>
+        <text><![CDATA[<p>Nur die Höhe ohne die Breite des Intervalls angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>20 ME</p>]]></text>
+      <text><![CDATA[<p>zwischen 56 und 70 ME</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit falscher Breite 2 gerechnet</p>]]></text>
+        <text><![CDATA[<p>Mit der oberen Grenze 7 statt der Breite 4 gerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>50 ME</p>]]></text>
+      <text><![CDATA[<p>zwischen 24 und 30 ME</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Obergrenze \(4\cdot 10=40\) überschritten</p>]]></text>
+        <text><![CDATA[<p>Mit der unteren Grenze 3 statt der Breite 4 gerechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2102,7 +2102,7 @@
       <text>analysis__produktlebenszyklus__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz, \(t\) in Monaten. Die Fläche unter dem Graphen von \(a\) ist über \([3;6]\) größer als über \([0;3]\). Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz, \(t\) in Monaten. Die Fläche unter dem Graphen von \(a\) ist über \([3;6]\) größer als über \([0;3]\). Was bedeutet das für den Absatz?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2160,7 +2160,7 @@
       <text>analysis__produktlebenszyklus__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(u(t)\) ist der Umsatz in GE/Jahr, \(t\) in Jahren. Welcher Ausdruck hat die Einheit GE?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der Umsatz in GE/Jahr, \(t\) in Jahren. Welche Einheit hat \(\int_0^4 u(t)\,dt\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2184,27 +2184,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\int_0^4 u(t)\,dt\)</p>]]></text>
+      <text><![CDATA[<p>GE</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u(4)\)</p>]]></text>
+      <text><![CDATA[<p>GE/Jahr</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert hat die Einheit GE/Jahr</p>]]></text>
+        <text><![CDATA[<p>Einheit des Funktionswerts übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u'(4)\)</p>]]></text>
+      <text><![CDATA[<p>GE/Jahr²</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableitung hat die Einheit GE/Jahr²</p>]]></text>
+        <text><![CDATA[<p>Durch die Zeit geteilt statt mit ihr multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\frac{u(4)}{4}\)</p>]]></text>
+      <text><![CDATA[<p>Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert durch Zeit hat die Einheit GE/Jahr²</p>]]></text>
+        <text><![CDATA[<p>Einheit der Zeitachse übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2425,7 +2425,7 @@
       <text>analysis__produktlebenszyklus__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz in ME/Monat. Zu welchem Zeitpunkt \(z\) sind seit Markteinführung insgesamt 50 ME abgesetzt? Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz in ME/Monat. Zu welchem Zeitpunkt \(z\) sind seit Markteinführung insgesamt 50 ME abgesetzt? Welche Gleichung löst man dafür?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>analysis__produktlebenszyklus__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Welche Formel gehört zum Umsatz vom Ende des 4. bis zum Ende des 9. Jahres?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Welche Formel gibt den Umsatz vom Ende des 4. bis zum Ende des 9. Jahres an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

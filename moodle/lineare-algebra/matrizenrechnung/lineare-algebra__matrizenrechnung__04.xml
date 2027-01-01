@@ -73,7 +73,7 @@
       <text>lineare-algebra__matrizenrechnung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\) und \(B=\begin{pmatrix}1&t-1\\-1&2-t\end{pmatrix}\): Für welches \(t\) ist \(B\) die Inverse von \(A\)?</p>]]></text>
+      <text><![CDATA[<p>Für zwei \(2\times2\)-Matrizen \(A\) und \(B\) gilt \(A\cdot B=\begin{pmatrix}1&t\\0&1\end{pmatrix}\). Für welches \(t\) ist \(B\) die Inverse von \(A\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>für jedes \(t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Diagonale von \(A\cdot B=\begin{pmatrix}1&t\\0&1\end{pmatrix}\) mit \(E_2\) verglichen</p>]]></text>
+        <text><![CDATA[<p>Nur die Diagonale von \(A\cdot B\) mit \(E_2\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(t=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(B\) selbst statt \(A\cdot B\) mit \(E_2\) verglichen</p>]]></text>
+        <text><![CDATA[<p>Eintrag oben rechts mit \(1\) statt mit \(0\) gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=2\)</p>]]></text>
+      <text><![CDATA[<p>für kein \(t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintrag \(t-1\) mit \(1\) statt \(0\) gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Übersehen, dass für \(t=0\) die Einheitsmatrix entsteht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__matrizenrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Umformen von \((A\mid E_2)\) entsteht links eine Nullzeile. Welche Folgerung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Umformen von \((A\mid E_2)\) entsteht links eine Nullzeile. Ist \(A\) invertierbar? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,25 +468,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die linke Hälfte kann nicht zu \(E_2\) werden; \(A\) ist nicht invertierbar.</p>]]></text>
+      <text><![CDATA[<p>Nein, links kann \(E_2\) nicht mehr entstehen.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die rechte Hälfte ist automatisch \(E_2\).</p>]]></text>
+      <text><![CDATA[<p>Ja, rechts steht dann schon die Inverse.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte ohne Begründung als Einheitsmatrix angesehen</p>]]></text>
+        <text><![CDATA[<p>Rechte Hälfte ohne Einheitsmatrix links als Inverse abgelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Man tauscht die Nullzeile nach oben und rechnet weiter.</p>]]></text>
+      <text><![CDATA[<p>Ja, man muss nur die Zeilen vertauschen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zeilentausch beseitigt die Nullzeile nicht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Inverse ist die Nullmatrix.</p>]]></text>
+      <text><![CDATA[<p>Ja, die Inverse ist dann die Nullmatrix.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nichtinvertierbarkeit mit Nullmatrix als Inverse verwechselt</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__matrizenrechnung__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Eigenschaft verhindert sicher, dass eine Matrix eine Inverse besitzt?</p>]]></text>
+      <text><![CDATA[<p>Kann eine \(2\times3\)-Matrix eine Inverse haben? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie ist nicht quadratisch.</p>]]></text>
+      <text><![CDATA[<p>Nein, nur quadratische Matrizen können eine haben.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie enthält eine Null.</p>]]></text>
+      <text><![CDATA[<p>Ja, wenn kein Eintrag null ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelne Nulleinträge mit Nullzeile verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nulleinträge für das entscheidende Kriterium gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie hat negative Einträge.</p>]]></text>
+      <text><![CDATA[<p>Ja, ihre Inverse ist eine \(3\times2\)-Matrix.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen für Invertierbarkeit gehalten</p>]]></text>
+        <text><![CDATA[<p>Vertauschte Dimension für die der Inversen gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ihre Inverse enthielte Brüche.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn die Inverse enthielte Brüche.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Brüche in der Inversen sind erlaubt</p>]]></text>
       </feedback>

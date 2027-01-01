@@ -1,26 +1,26 @@
 {
     "fragen": [
         {
-            "frage": "Welche Ergebnismenge gehört zu einem zweistufigen Baum mit \\(A,\\overline{A}\\) und danach \\(B,\\overline{B}\\)?",
+            "frage": "Ein Baumdiagramm verzweigt zuerst in \\(A\\) und \\(\\overline{A}\\), danach in \\(B\\) und \\(\\overline{B}\\). Gib die Ergebnismenge an.",
             "antworten": ["\\(\\{AB,A\\overline{B},\\overline{A}B,\\overline{A}\\,\\overline{B}\\}\\)", "\\(\\{A,\\overline{A},B,\\overline{B}\\}\\)", "\\(\\{AB,\\overline{A}\\,\\overline{B}\\}\\)", "\\(\\{A\\cap\\overline{A},B\\cap\\overline{B}\\}\\)"],
             "fehler": ["Einzelne Stufen statt vollständige Ergebnisse aufgelistet", "Nur zwei von vier Pfaden aufgenommen", "Unmögliche Schnitte von Ereignis und Gegenereignis gewählt"]
         },
         {
-            "frage": "Im Baum steht am ersten Ast zu \\(A\\) die Wahrscheinlichkeit \\(0{,}5\\). Wie groß ist \\(P(A)\\)?",
-            "antworten": ["\\(0{,}5\\)", "\\(0{,}25\\)", "\\(1\\)", "Ohne zweite Stufe nicht bestimmbar"],
-            "fehler": ["Erste Astwahrscheinlichkeit unnötig quadriert", "Ereignis und Gegenereignis addiert", "Wahrscheinlichkeit der ersten Stufe übersehen"],
+            "frage": "In einem Baumdiagramm gilt \\(P(A)=0{,}5\\). Am Ast von \\(A\\) nach \\(B\\) steht \\(0{,}4\\), am Ast von \\(\\overline{A}\\) nach \\(B\\) steht \\(0{,}2\\). Wie groß ist \\(P(B)\\)?",
+            "antworten": ["\\(0{,}3\\)","\\(0{,}6\\)","\\(0{,}2\\)","\\(0{,}1\\)"],
+            "fehler": ["Astwahrscheinlichkeiten der zweiten Stufe addiert","Nur den Pfad über \\(A\\) berücksichtigt","Nur den Pfad über \\(\\overline{A}\\) berücksichtigt"],
             "vorlage": {
-                "frage": "Im Baum steht am ersten Ast zu \\(A\\) die Wahrscheinlichkeit \\([[p]]\\). Wie groß ist \\(P(A)\\)?",
-                "antworten": ["\\([[p]]\\)","\\([[f1]]\\)","\\(1\\)","Ohne zweite Stufe nicht bestimmbar"]
+                "frage": "In einem Baumdiagramm gilt \\(P(A)=[[p]]\\). Am Ast von \\(A\\) nach \\(B\\) steht \\([[q]]\\), am Ast von \\(\\overline{A}\\) nach \\(B\\) steht \\([[s]]\\). Wie groß ist \\(P(B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
-            "rechnung": {"f1": "p*p"},
+            "rechnung": {"r": "p*q+(1-p)*s", "f1": "q+s", "f2": "p*q", "f3": "(1-p)*s"},
             "varianten": [
-                {"p": "0{,}5", "f1": "0{,}25"},
-                {"p": "0{,}4", "f1": "0{,}16"},
-                {"p": "0{,}3", "f1": "0{,}09"},
-                {"p": "0{,}6", "f1": "0{,}36"},
-                {"p": "0{,}2", "f1": "0{,}04"},
-                {"p": "0{,}7", "f1": "0{,}49"}
+                {"p": "0{,}5", "q": "0{,}4", "s": "0{,}2", "r": "0{,}3", "f1": "0{,}6", "f2": "0{,}2", "f3": "0{,}1"},
+                {"p": "0{,}5", "q": "0{,}6", "s": "0{,}2", "r": "0{,}4", "f1": "0{,}8", "f2": "0{,}3", "f3": "0{,}1"},
+                {"p": "0{,}5", "q": "0{,}2", "s": "0{,}6", "r": "0{,}4", "f1": "0{,}8", "f2": "0{,}1", "f3": "0{,}3"},
+                {"p": "0{,}4", "q": "0{,}5", "s": "0{,}1", "r": "0{,}26", "f1": "0{,}6", "f2": "0{,}2", "f3": "0{,}06"},
+                {"p": "0{,}6", "q": "0{,}5", "s": "0{,}2", "r": "0{,}38", "f1": "0{,}7", "f2": "0{,}3", "f3": "0{,}08"},
+                {"p": "0{,}2", "q": "0{,}5", "s": "0{,}1", "r": "0{,}18", "f1": "0{,}6", "f2": "0{,}1", "f3": "0{,}08"}
             ]
         },
         {
@@ -64,7 +64,7 @@
             ]
         },
         {
-            "frage": "Welche Pfade gehören zu \\(A\\cup B\\)?",
+            "frage": "Ein Baumdiagramm verzweigt zuerst in \\(A\\) und \\(\\overline{A}\\), danach in \\(B\\) und \\(\\overline{B}\\). Welche Pfade gehören zu \\(A\\cup B\\)?",
             "antworten": ["\\(AB,A\\overline{B},\\overline{A}B\\)", "Nur \\(AB\\)", "\\(A\\overline{B},\\overline{A}B\\)", "Nur \\(\\overline{A}\\,\\overline{B}\\)"],
             "fehler": ["Vereinigung mit Schnittmenge verwechselt", "Fall, in dem beide Ereignisse eintreten, ausgelassen", "Gegenereignis der Vereinigung gewählt"]
         },
@@ -84,9 +84,9 @@
             "fehler": ["Unmögliches Ereignis mit sicherem Ereignis verwechselt", "Gegenereignis nicht berücksichtigt", "Gleichverteilung ohne Grundlage angenommen"]
         },
         {
-            "frage": "Am zweiten Ast von \\(A\\) zu \\(B\\) steht \\(0{,}8\\), insgesamt gilt aber \\(P(B)=0{,}35\\). Welche Aussage ist richtig?",
-            "antworten": ["Die Astwahrscheinlichkeit \\(0{,}8\\) ist nicht automatisch \\(P(B)\\)", "Es muss \\(P(B)=0{,}8\\) gelten", "Es muss \\(P(B)=0{,}28\\) gelten", "Die zweite Stufe darf keine Wahrscheinlichkeiten enthalten"],
-            "fehler": ["Zweite Astwahrscheinlichkeit mit Gesamtwahrscheinlichkeit von B verwechselt", "Ast- und Gesamtwahrscheinlichkeit ohne passende Regel multipliziert", "Baumstruktur fälschlich als unzulässig angesehen"]
+            "frage": "In einem Baumdiagramm steht am Ast von \\(A\\) nach \\(B\\) der Wert \\(0{,}8\\), insgesamt gilt \\(P(B)=0{,}35\\). Ist das ein Widerspruch? Begründe.",
+            "antworten": ["Nein, \\(0{,}8\\) gilt nur unter der Bedingung \\(A\\).","Ja, am Ast nach \\(B\\) muss \\(P(B)\\) stehen.","Ja, \\(P(B)\\) muss mindestens \\(0{,}8\\) sein.","Nein, denn \\(0{,}8\\) ist \\(P(A\\cap B)\\)."],
+            "fehler": ["Astwahrscheinlichkeit mit Gesamtwahrscheinlichkeit verwechselt","Multiplikation mit der Wahrscheinlichkeit des ersten Astes übersehen","Astwahrscheinlichkeit als Endwahrscheinlichkeit gedeutet"]
         }
     ]
 }

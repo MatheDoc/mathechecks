@@ -6,9 +6,9 @@
             "fehler": ["Linke und rechte Hälfte vertauscht", "Einheitsmatrix durch Nullmatrix ersetzt", "Einheitsmatrix durch \\(A\\) ersetzt"]
         },
         {
-            "frage": "Für \\(A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}1&t-1\\\\-1&2-t\\end{pmatrix}\\): Für welches \\(t\\) ist \\(B\\) die Inverse von \\(A\\)?",
-            "antworten": ["\\(t=0\\)", "für jedes \\(t\\)", "\\(t=1\\)", "\\(t=2\\)"],
-            "fehler": ["Nur die Diagonale von \\(A\\cdot B=\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}\\) mit \\(E_2\\) verglichen", "\\(B\\) selbst statt \\(A\\cdot B\\) mit \\(E_2\\) verglichen", "Eintrag \\(t-1\\) mit \\(1\\) statt \\(0\\) gleichgesetzt"]
+            "frage": "Für zwei \\(2\\times2\\)-Matrizen \\(A\\) und \\(B\\) gilt \\(A\\cdot B=\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}\\). Für welches \\(t\\) ist \\(B\\) die Inverse von \\(A\\)?",
+            "antworten": ["\\(t=0\\)", "für jedes \\(t\\)", "\\(t=1\\)", "für kein \\(t\\)"],
+            "fehler": ["Nur die Diagonale von \\(A\\cdot B\\) mit \\(E_2\\) verglichen", "Eintrag oben rechts mit \\(1\\) statt mit \\(0\\) gleichgesetzt", "Übersehen, dass für \\(t=0\\) die Einheitsmatrix entsteht"]
         },
         {
             "frage": "Gauß-Jordan-Ansatz \\((A\\mid E_2)\\) mit \\(A=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}\\): Welcher linke Teil der zweiten Zeile entsteht aus \\(\\mathrm{II}-2\\cdot\\mathrm{I}\\)?",
@@ -54,14 +54,14 @@
             ]
         },
         {
-            "frage": "Beim Umformen von \\((A\\mid E_2)\\) entsteht links eine Nullzeile. Welche Folgerung ist richtig?",
-            "antworten": ["Die linke Hälfte kann nicht zu \\(E_2\\) werden; \\(A\\) ist nicht invertierbar.", "Die rechte Hälfte ist automatisch \\(E_2\\).", "Man tauscht die Nullzeile nach oben und rechnet weiter.", "Die Inverse ist die Nullmatrix."],
-            "fehler": ["Rechte Hälfte ohne Begründung als Einheitsmatrix angesehen", "Zeilentausch beseitigt die Nullzeile nicht", "Nichtinvertierbarkeit mit Nullmatrix als Inverse verwechselt"]
+            "frage": "Beim Umformen von \\((A\\mid E_2)\\) entsteht links eine Nullzeile. Ist \\(A\\) invertierbar? Begründe.",
+            "antworten": ["Nein, links kann \\(E_2\\) nicht mehr entstehen.","Ja, rechts steht dann schon die Inverse.","Ja, man muss nur die Zeilen vertauschen.","Ja, die Inverse ist dann die Nullmatrix."],
+            "fehler": ["Rechte Hälfte ohne Einheitsmatrix links als Inverse abgelesen","Zeilentausch beseitigt die Nullzeile nicht","Nichtinvertierbarkeit mit Nullmatrix als Inverse verwechselt"]
         },
         {
-            "frage": "Welche Eigenschaft verhindert sicher, dass eine Matrix eine Inverse besitzt?",
-            "antworten": ["Sie ist nicht quadratisch.", "Sie enthält eine Null.", "Sie hat negative Einträge.", "Ihre Inverse enthielte Brüche."],
-            "fehler": ["Einzelne Nulleinträge mit Nullzeile verwechselt", "Vorzeichen für Invertierbarkeit gehalten", "Brüche in der Inversen sind erlaubt"]
+            "frage": "Kann eine \\(2\\times3\\)-Matrix eine Inverse haben? Begründe.",
+            "antworten": ["Nein, nur quadratische Matrizen können eine haben.","Ja, wenn kein Eintrag null ist.","Ja, ihre Inverse ist eine \\(3\\times2\\)-Matrix.","Nein, denn die Inverse enthielte Brüche."],
+            "fehler": ["Nulleinträge für das entscheidende Kriterium gehalten","Vertauschte Dimension für die der Inversen gehalten","Brüche in der Inversen sind erlaubt"]
         }
     ]
 }

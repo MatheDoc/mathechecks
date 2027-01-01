@@ -15,7 +15,7 @@
             ]
         },
         {
-            "frage": "Im Angebotspolypol verläuft der Graph von \\(E'\\) konstant bei \\(20\\). Wie hoch ist der Marktpreis?",
+            "frage": "Im Angebotspolypol verläuft der Graph der Grenzerlösfunktion \\(E'\\) konstant bei \\(20\\). Wie hoch ist der Marktpreis?",
             "antworten": [
                 "\\(20\\) GE/ME",
                 "\\(0\\) GE/ME",
@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Die Graphen von \\(E'\\) und \\(K'\\) schneiden sich bei \\(x=6\\), dort steigt \\(K'\\). Welche Bedeutung hat \\(x=6\\)?",
+            "frage": "Die Graphen von Grenzerlös \\(E'\\) und Grenzkosten \\(K'\\) schneiden sich bei \\(x=6\\), dort steigt \\(K'\\). Welche Bedeutung hat die Menge \\(x=6\\)?",
             "antworten": [
                 "gewinnmaximale Menge",
                 "Gewinnschwelle",
@@ -43,21 +43,12 @@
             ]
         },
         {
-            "frage": "Im Angebotsmonopol hat der Graph von \\(E'\\) die Nullstelle \\(x=8\\). Was folgt daraus?",
-            "antworten": [
-                "Die erlösmaximale Menge beträgt 8 ME.",
-                "Die Sättigungsmenge beträgt 8 ME.",
-                "Die gewinnmaximale Menge beträgt 8 ME.",
-                "Bei 8 ME ist der Erlös null."
-            ],
-            "fehler": [
-                "Nullstelle von \\(E'\\) mit der Nullstelle von \\(p\\) verwechselt",
-                "Erlösmaximum mit Gewinnmaximum verwechselt",
-                "Nullstelle der Ableitung als Nullstelle der Funktion gedeutet"
-            ]
+            "frage": "Im Angebotsmonopol hat die Grenzerlösfunktion \\(E'\\) die Nullstelle \\(x=8\\). Welche Bedeutung hat die Menge 8 ME?",
+            "antworten": ["Sie ist die erlösmaximale Menge.","Sie ist die Sättigungsmenge.","Sie ist die gewinnmaximale Menge.","Bei ihr ist der Erlös null."],
+            "fehler": ["Nullstelle von \\(E'\\) mit der Nullstelle von \\(p\\) verwechselt","Erlösmaximum mit Gewinnmaximum verwechselt","Nullstelle der Ableitung als Nullstelle der Funktion gedeutet"]
         },
         {
-            "frage": "Es gilt \\(E'(3)=30\\) und \\(K'(3)=18\\). Wie groß ist der Grenzgewinn bei \\(3\\) ME?",
+            "frage": "Für Grenzerlös und Grenzkosten gilt \\(E'(3)=30\\) und \\(K'(3)=18\\). Wie groß ist der Grenzgewinn bei \\(3\\) ME?",
             "antworten": [
                 "\\(12\\) GE/ME",
                 "\\(48\\) GE/ME",
@@ -70,7 +61,7 @@
                 "Grenzerlös und Grenzkosten multipliziert"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(E'([[x]])=[[e]]\\) und \\(K'([[x]])=[[k]]\\). Wie groß ist der Grenzgewinn bei \\([[x]]\\) ME?",
+                "frage": "Für Grenzerlös und Grenzkosten gilt \\(E'([[x]])=[[e]]\\) und \\(K'([[x]])=[[k]]\\). Wie groß ist der Grenzgewinn bei \\([[x]]\\) ME?",
                 "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\([[f3]]\\) GE/ME"]
             },
             "rechnung": {"r": "e-k", "f1": "e+k", "f2": "k-e", "f3": "e*k"},
@@ -85,21 +76,12 @@
             ]
         },
         {
-            "frage": "Der Graph von \\(G'\\) hat bei \\(x=7\\) eine Nullstelle und wechselt dort das Vorzeichen von \\(+\\) nach \\(-\\). Was folgt daraus?",
-            "antworten": [
-                "Bei 7 ME ist der Gewinn maximal.",
-                "Bei 7 ME ist der Gewinn null.",
-                "Bei 7 ME steigt der Gewinn am stärksten.",
-                "Bei 7 ME ist der Erlös maximal."
-            ],
-            "fehler": [
-                "Nullstelle der Ableitung als Nullstelle der Funktion gedeutet",
-                "Nullstelle von \\(G'\\) mit dem Hochpunkt von \\(G'\\) verwechselt",
-                "Grenzgewinn mit Grenzerlös verwechselt"
-            ]
+            "frage": "Die Ableitung \\(G'\\) der Gewinnfunktion hat bei \\(x=7\\) eine Nullstelle und wechselt dort das Vorzeichen von \\(+\\) nach \\(-\\). Was bedeutet das für den Gewinn bei 7 ME?",
+            "antworten": ["Er ist dort maximal.","Er ist dort null.","Er steigt dort am stärksten.","Er ist dort minimal."],
+            "fehler": ["Nullstelle der Ableitung als Nullstelle der Funktion gedeutet","Nullstelle von \\(G'\\) mit dem Hochpunkt von \\(G'\\) verwechselt","Richtung des Vorzeichenwechsels vertauscht"]
         },
         {
-            "frage": "Im Angebotsmonopol gilt \\(p(x)=-2x+40\\). Welche Grenzerlösfunktion gehört dazu?",
+            "frage": "Im Angebotsmonopol gilt die Preis-Absatz-Funktion \\(p(x)=-2x+40\\). Wie lautet die Grenzerlösfunktion \\(E'(x)\\)?",
             "antworten": [
                 "\\(E'(x)=-4x+40\\)",
                 "\\(E'(x)=-2x+40\\)",
@@ -112,7 +94,7 @@
                 "Erlösfunktion nicht abgeleitet"
             ],
             "vorlage": {
-                "frage": "Im Angebotsmonopol gilt \\(p(x)=[[T]]\\). Welche Grenzerlösfunktion gehört dazu?",
+                "frage": "Im Angebotsmonopol gilt die Preis-Absatz-Funktion \\(p(x)=[[T]]\\). Wie lautet die Grenzerlösfunktion \\(E'(x)\\)?",
                 "antworten": ["\\(E'(x)=[[r]]\\)","\\(E'(x)=[[T]]\\)","\\(E'(x)=[[m]]\\)","\\(E'(x)=[[f3]]\\)"]
             },
             "rechnung": {"T": "term(m,c)", "r": "term(2*m,c)", "f3": "term(m,c,0)"},
@@ -127,18 +109,9 @@
             ]
         },
         {
-            "frage": "Welche Kennzahl lässt sich aus den Graphen von \\(E'\\) und \\(K'\\) nicht ablesen?",
-            "antworten": [
-                "die Gewinnschwelle",
-                "die gewinnmaximale Menge",
-                "die erlösmaximale Menge",
-                "die Menge mit minimalen Grenzkosten"
-            ],
-            "fehler": [
-                "Schnittpunkt der Grenzfunktionen nicht als Gewinnmaximum erkannt",
-                "Nullstelle von \\(E'\\) nicht als Erlösmaximum erkannt",
-                "Tiefpunkt von \\(K'\\) nicht als ablesbar erkannt"
-            ]
+            "frage": "Gegeben sind die Graphen von Grenzerlös \\(E'\\) und Grenzkosten \\(K'\\). Kannst du daran die Gewinnschwelle direkt ablesen? Begründe.",
+            "antworten": ["Nein, sie ist eine Nullstelle des Gewinns \\(G\\).","Ja, am Schnittpunkt von \\(E'\\) und \\(K'\\).","Ja, an der Nullstelle von \\(E'\\).","Nein, sie ist die Nullstelle von \\(K'\\)."],
+            "fehler": ["Gewinnmaximum mit Gewinnschwelle verwechselt","Erlösmaximum mit Gewinnschwelle verwechselt","Gewinnschwelle den Grenzkosten zugeordnet"]
         },
         {
             "frage": "Im Angebotspolypol beträgt der Marktpreis \\(30\\) GE/ME. Wo liegt die gewinnmaximale Menge?",
@@ -155,7 +128,7 @@
             ]
         },
         {
-            "frage": "Der Graph von \\(G'\\) hat den Hochpunkt \\((3\\mid 20)\\). Was bedeutet das?",
+            "frage": "Die Ableitung \\(G'\\) der Gewinnfunktion hat den Hochpunkt \\((3\\mid 20)\\). Was bedeutet das für den Gewinn?",
             "antworten": [
                 "Bei 3 ME steigt der Gewinn am stärksten.",
                 "Bei 3 ME ist der Gewinn maximal.",

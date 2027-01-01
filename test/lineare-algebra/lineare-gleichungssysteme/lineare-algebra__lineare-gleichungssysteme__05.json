@@ -30,17 +30,17 @@
             "fehler": ["\\(0=0\\) als Widerspruch gedeutet", "durch \\(r+2=0\\) geteilt", "lineares LGS kann nicht genau zwei Lösungen haben"]
         },
         {
-            "frage": "In der Stufenform lautet die letzte Zeile \\((r+2)\\cdot x_3=r+2\\). Was folgt für \\(r\\neq-2\\)?",
+            "frage": "In der Stufenform eines LGS lautet die letzte Zeile \\((r+2)\\cdot x_3=r+2\\). Welchen Wert hat \\(x_3\\) für \\(r\\neq-2\\)?",
             "antworten": ["\\(x_3=1\\)", "\\(x_3=0\\)", "\\(x_3=r+2\\)", "das LGS hat keine Lösung"],
             "fehler": ["Division falsch ausgeführt", "nur eine Seite durch \\(r+2\\) geteilt", "Fall \\(r=-2\\) auf alle \\(r\\) übertragen"]
         },
         {
-            "frage": "Die letzte Zeile der Stufenform lautet \\(a\\cdot x_3=b\\). Wann hat das LGS keine Lösung?",
+            "frage": "Die letzte Zeile der Stufenform eines LGS lautet \\(a\\cdot x_3=b\\). Wann hat das LGS keine Lösung?",
             "antworten": ["\\(a=0\\) und \\(b\\neq0\\)", "\\(a\\neq0\\) und \\(b=0\\)", "\\(a=0\\) und \\(b=0\\)", "\\(b=0\\)"],
             "fehler": ["Rollen von \\(a\\) und \\(b\\) vertauscht", "Fall unendlich vieler Lösungen gewählt", "Bedingung an \\(a\\) vergessen"]
         },
         {
-            "frage": "Die letzte Zeile der Stufenform lautet \\(a\\cdot x_3=b\\). Wann hat das LGS unendlich viele Lösungen?",
+            "frage": "Die letzte Zeile der Stufenform eines LGS lautet \\(a\\cdot x_3=b\\). Wann hat das LGS unendlich viele Lösungen?",
             "antworten": ["\\(a=0\\) und \\(b=0\\)", "\\(a=0\\) und \\(b\\neq0\\)", "\\(a\\neq0\\)", "\\(b\\neq0\\)"],
             "fehler": ["Fall ohne Lösung gewählt", "Fall genau einer Lösung gewählt", "rechte Seite allein betrachtet"]
         },
@@ -68,11 +68,11 @@
             ]
         },
         {
-            "frage": "Die letzte Zeile der Stufenform lautet \\((r-2)(r+1)\\cdot x_3=1\\). Für welche \\(r\\) gibt es keine Lösung?",
+            "frage": "Die letzte Zeile der Stufenform eines LGS lautet \\((r-2)(r+1)\\cdot x_3=1\\). Für welche \\(r\\) hat es keine Lösung?",
             "antworten": ["\\(r=2\\) und \\(r=-1\\)", "nur \\(r=2\\)", "\\(r=-2\\) und \\(r=1\\)", "nur \\(r=-1\\)"],
             "fehler": ["einen Faktor vergessen", "Vorzeichenfehler beim Nullsetzen", "einen Faktor vergessen"],
             "vorlage": {
-                "frage": "Die letzte Zeile der Stufenform lautet \\((r-[[p]])(r+[[q]])\\cdot x_3=1\\). Für welche \\(r\\) gibt es keine Lösung?",
+                "frage": "Die letzte Zeile der Stufenform eines LGS lautet \\((r-[[p]])(r+[[q]])\\cdot x_3=1\\). Für welche \\(r\\) hat es keine Lösung?",
                 "antworten": ["\\(r=[[p]]\\) und \\(r=[[nq]]\\)","nur \\(r=[[p]]\\)","\\(r=[[np]]\\) und \\(r=[[q]]\\)","nur \\(r=[[nq]]\\)"]
             },
             "rechnung": {"nq": "-q", "np": "-p"},

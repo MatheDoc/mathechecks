@@ -497,7 +497,7 @@
       <text>lineare-algebra__matrizenrechnung__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welche Matrizen ist \(A+B\) nicht definiert?</p>]]></text>
+      <text><![CDATA[<p>\(A\) ist eine \(2\times3\)-Matrix und \(B\) eine \(3\times2\)-Matrix. Ist \(A+B\) definiert? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\): \(2\times3\), \(B\): \(3\times2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, die Dimensionen sind verschieden.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\): \(2\times3\), \(B\): \(2\times3\)</p>]]></text>
+      <text><![CDATA[<p>Ja, beide Matrizen haben sechs Einträge.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Dimension für unpassend gehalten</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Einträge statt der Dimension verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\): \(3\times3\), \(B\): \(3\times3\)</p>]]></text>
+      <text><![CDATA[<p>Ja, \(A\) hat so viele Spalten wie \(B\) Zeilen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadratische Matrizen für unpassend gehalten</p>]]></text>
+        <text><![CDATA[<p>Bedingung der Multiplikation auf die Addition übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\): \(1\times2\), \(B\): \(1\times2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, keine der Matrizen ist quadratisch.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenvektoren für nicht addierbar gehalten</p>]]></text>
+        <text><![CDATA[<p>Quadratische Form fälschlich für die Addition verlangt</p>]]></text>
       </feedback>
     </answer>
   </question>

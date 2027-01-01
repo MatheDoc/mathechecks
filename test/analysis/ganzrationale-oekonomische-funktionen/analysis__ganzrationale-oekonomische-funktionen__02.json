@@ -71,7 +71,7 @@
             ]
         },
         {
-            "frage": "Im Monopol schneidet \\(p(x)\\) die \\(y\\)-Achse bei \\(50\\) GE/ME. Wie groß ist der Höchstpreis?",
+            "frage": "Im Monopol schneidet der Graph der Preis-Absatz-Funktion \\(p(x)\\) die \\(y\\)-Achse bei \\(50\\) GE/ME. Wie groß ist der Höchstpreis?",
             "antworten": [
                 "\\(50\\) GE/ME",
                 "\\(0\\) GE/ME",
@@ -85,7 +85,7 @@
             ]
         },
         {
-            "frage": "Im Monopol hat \\(p(x)\\) bei \\(x=10\\) ME eine Nullstelle. Wie groß ist die Sättigungsmenge?",
+            "frage": "Im Monopol hat die Preis-Absatz-Funktion \\(p(x)\\) bei \\(x=10\\) ME eine Nullstelle. Wie groß ist die Sättigungsmenge?",
             "antworten": [
                 "\\(10\\) ME",
                 "\\(0\\) ME",
@@ -99,7 +99,7 @@
             ]
         },
         {
-            "frage": "Der Hochpunkt von \\(E\\) ist \\((4\\mid 80)\\). Welche Menge ist erlösmaximal?",
+            "frage": "Der Hochpunkt der Erlösfunktion \\(E\\) ist \\((4\\mid 80)\\). Welche Menge ist erlösmaximal?",
             "antworten": [
                 "\\(4\\) ME",
                 "\\(80\\) ME",
@@ -112,7 +112,7 @@
                 "Koordinaten des Hochpunkts addiert"
             ],
             "vorlage": {
-                "frage": "Der Hochpunkt von \\(E\\) ist \\(([[x]]\\mid [[y]])\\). Welche Menge ist erlösmaximal?",
+                "frage": "Der Hochpunkt der Erlösfunktion \\(E\\) ist \\(([[x]]\\mid [[y]])\\). Welche Menge ist erlösmaximal?",
                 "antworten": ["\\([[x]]\\) ME","\\([[y]]\\) ME","\\([[f2]]\\) ME","\\([[f3]]\\) ME"]
             },
             "rechnung": {"f2": "y-x", "f3": "x+y"},
@@ -126,7 +126,7 @@
             ]
         },
         {
-            "frage": "Die Wendestelle von \\(K\\) liegt bei \\(x=7\\) ME. Wo geht das degressive in progressives Kostenwachstum über?",
+            "frage": "Die Wendestelle der Kostenfunktion \\(K\\) liegt bei \\(x=7\\) ME. Bei welcher Menge geht das degressive in das progressive Kostenwachstum über?",
             "antworten": [
                 "bei \\(7\\) ME",
                 "bei \\(0\\) ME",
@@ -140,7 +140,7 @@
             ]
         },
         {
-            "frage": "Die positiven Nullstellen von \\(G\\) liegen bei \\(x=2\\) und \\(x=8\\). Welche Zuordnung ist richtig?",
+            "frage": "Die positiven Nullstellen der Gewinnfunktion \\(G\\) liegen bei \\(x=2\\) und \\(x=8\\), dazwischen ist der Gewinn positiv. Wo liegen Gewinnschwelle und Gewinngrenze?",
             "antworten": [
                 "Gewinnschwelle: \\(2\\) ME; Gewinngrenze: \\(8\\) ME",
                 "Gewinnschwelle: \\(8\\) ME; Gewinngrenze: \\(2\\) ME",
@@ -153,7 +153,7 @@
                 "Summe und Differenz der Nullstellen statt der Nullstellen selbst verwendet"
             ],
             "vorlage": {
-                "frage": "Die positiven Nullstellen von \\(G\\) liegen bei \\(x=[[a]]\\) und \\(x=[[b]]\\). Welche Zuordnung ist richtig?",
+                "frage": "Die positiven Nullstellen der Gewinnfunktion \\(G\\) liegen bei \\(x=[[a]]\\) und \\(x=[[b]]\\), dazwischen ist der Gewinn positiv. Wo liegen Gewinnschwelle und Gewinngrenze?",
                 "antworten": ["Gewinnschwelle: \\([[a]]\\) ME; Gewinngrenze: \\([[b]]\\) ME","Gewinnschwelle: \\([[b]]\\) ME; Gewinngrenze: \\([[a]]\\) ME","Gewinnschwelle: \\([[d]]\\) ME; Gewinngrenze: \\([[s]]\\) ME","Gewinnschwelle: \\([[s]]\\) ME; Gewinngrenze: \\([[d]]\\) ME"]
             },
             "rechnung": {"d": "b-a", "s": "a+b"},
@@ -168,7 +168,7 @@
             ]
         },
         {
-            "frage": "Der Hochpunkt von \\(G\\) ist \\((5\\mid 30)\\). Welche Menge ist gewinnmaximal?",
+            "frage": "Der Hochpunkt der Gewinnfunktion \\(G\\) ist \\((5\\mid 30)\\). Welche Menge ist gewinnmaximal?",
             "antworten": [
                 "\\(5\\) ME",
                 "\\(30\\) ME",
@@ -181,7 +181,7 @@
                 "Koordinaten des Hochpunkts addiert"
             ],
             "vorlage": {
-                "frage": "Der Hochpunkt von \\(G\\) ist \\(([[x]]\\mid [[y]])\\). Welche Menge ist gewinnmaximal?",
+                "frage": "Der Hochpunkt der Gewinnfunktion \\(G\\) ist \\(([[x]]\\mid [[y]])\\). Welche Menge ist gewinnmaximal?",
                 "antworten": ["\\([[x]]\\) ME","\\([[y]]\\) ME","\\([[f2]]\\) ME","\\([[f3]]\\) ME"]
             },
             "rechnung": {"f2": "y-x", "f3": "x+y"},
@@ -195,7 +195,7 @@
             ]
         },
         {
-            "frage": "Der Hochpunkt von \\(G\\) ist \\((5\\mid 30)\\). Wie groß ist der maximale Gewinn?",
+            "frage": "Der Hochpunkt der Gewinnfunktion \\(G\\) ist \\((5\\mid 30)\\). Wie groß ist der maximale Gewinn?",
             "antworten": [
                 "\\(30\\) GE",
                 "\\(5\\) GE",
@@ -208,7 +208,7 @@
                 "Koordinaten des Hochpunkts addiert"
             ],
             "vorlage": {
-                "frage": "Der Hochpunkt von \\(G\\) ist \\(([[x]]\\mid [[y]])\\). Wie groß ist der maximale Gewinn?",
+                "frage": "Der Hochpunkt der Gewinnfunktion \\(G\\) ist \\(([[x]]\\mid [[y]])\\). Wie groß ist der maximale Gewinn?",
                 "antworten": ["\\([[y]]\\) GE","\\([[x]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
             },
             "rechnung": {"f2": "y-x", "f3": "x+y"},

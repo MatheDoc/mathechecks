@@ -73,7 +73,7 @@
       <text>analysis__produktlebenszyklus__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Umsatzfunktion \(u\) (\(t\) in Jahren) gilt \(u'(6)=-2\) GE/Jahr pro Jahr. Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Für eine Umsatzfunktion \(u\) (\(t\) in Jahren) gilt \(u'(6)=-2\) GE/Jahr pro Jahr. Was bedeutet das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>analysis__produktlebenszyklus__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(t=3\) berührt der Graph der Ableitung \(u'\) einer Umsatzfunktion \(u\) die \(t\)-Achse, bleibt aber auf beiden Seiten positiv. Welche Aussage über \(u\) ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Die Ableitung \(u'\) einer Umsatzfunktion \(u\) hat bei \(t=3\) den Wert null und ist auf beiden Seiten davon positiv. Hat \(u\) bei \(t=3\) ein Extremum? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,25 +256,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(u\) hat dort kein Extremum</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(u'\) wechselt das Vorzeichen nicht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u\) hat dort sicher ein Maximum</p>]]></text>
+      <text><![CDATA[<p>Ja, ein Maximum, denn \(u'(3)=0\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle ohne Vorzeichenwechsel als Maximum gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u\) hat dort sicher ein Minimum</p>]]></text>
+      <text><![CDATA[<p>Ja, ein Minimum, denn \(u'\) ist ringsum positiv.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle ohne Vorzeichenwechsel als Minimum gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u\) hat dort eine Nullstelle</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(u\) hat dort eine Nullstelle.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle von \(u'\) mit Nullstelle von \(u\) verwechselt</p>]]></text>
       </feedback>

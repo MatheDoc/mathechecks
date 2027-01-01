@@ -73,7 +73,7 @@
       <text>finanzmathematik__rentenrechnung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Endkapital \(E_n\) und Startkapital \(K_0\) sind gegeben, die Rate \(r\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalaufbau gilt \(E_n=K_0\cdot q^n+R_n\) mit Endkapital \(E_n\), Startkapital \(K_0\) und Rentenendwert \(R_n\). Löse nach \(R_n\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0 \cdot q^n)\cdot(q-1)}{q^n-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n=E_n-K_0\cdot q^n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(r = \dfrac{(E_n + K_0 \cdot q^n)\cdot(q-1)}{q^n-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n=E_n+K_0\cdot q^n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Kapitalaufbau wird der Zinseszinsanteil abgezogen, nicht addiert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0)\cdot(q-1)}{q^n-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n=E_n-K_0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Startkapital muss aufgezinst werden</p>]]></text>
+        <text><![CDATA[<p>Aufzinsung des Startkapitals vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0 \cdot q^n)\cdot(q^n-1)}{q-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n=\dfrac{E_n}{K_0\cdot q^n}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Durch den Faktor vor \(r\) teilen heißt mit seinem Kehrwert multiplizieren</p>]]></text>
+        <text><![CDATA[<p>Dividiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>finanzmathematik__rentenrechnung__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Kapitalabbau werden Beträge …</p>]]></text>
+      <text><![CDATA[<p>Werden die Raten beim Kapitalabbau eingezahlt oder entnommen, und welches Vorzeichen steht in der Formel für \(E_n\) vor \(R_n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>entnommen, das Vorzeichen vor \(R_n\) ist minus</p>]]></text>
+      <text><![CDATA[<p>Entnommen, vor \(R_n\) steht minus</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eingezahlt, das Vorzeichen vor \(R_n\) ist plus</p>]]></text>
+      <text><![CDATA[<p>Eingezahlt, vor \(R_n\) steht plus</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einzahlungen sind Kapitalaufbau</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>entnommen, das Vorzeichen vor \(K_0 \cdot q^n\) ist minus</p>]]></text>
+      <text><![CDATA[<p>Entnommen, vor \(R_n\) steht plus</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Startkapital bleibt positiv aufgezinst</p>]]></text>
+        <text><![CDATA[<p>Entnahmen verringern das Kapital, ihr Endwert wird abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>weder ein- noch ausgezahlt</p>]]></text>
+      <text><![CDATA[<p>Eingezahlt, vor \(R_n\) steht minus</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne Zahlungen wäre es reine Zinseszinsrechnung</p>]]></text>
+        <text><![CDATA[<p>Beim Kapitalabbau wird entnommen, nicht eingezahlt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>finanzmathematik__rentenrechnung__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(K_0 = 1\,000\) €, \(r = 100\) € nachschüssig, \(q = 1{,}1\), \(n = 1\), Kapitalaufbau. Wie groß ist \(E_1\)?</p>]]></text>
+      <text><![CDATA[<p>Auf einem Konto liegen \(1\,000\) €, der Zinsfaktor ist \(q=1{,}1\). Am Jahresende werden \(100\) € eingezahlt. Wie hoch ist das Kapital nach einem Jahr?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>finanzmathematik__rentenrechnung__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(K_0 = 1\,000\) €, \(r = 100\) € nachschüssig, \(q = 1{,}1\), \(n = 1\), Kapitalabbau. Wie groß ist \(E_1\)?</p>]]></text>
+      <text><![CDATA[<p>Auf einem Konto liegen \(1\,000\) €, der Zinsfaktor ist \(q=1{,}1\). Am Jahresende werden \(100\) € entnommen. Wie hoch ist das Kapital nach einem Jahr?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>finanzmathematik__rentenrechnung__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Endkapital \(E_n\) und Rate \(r\) sind gegeben, das Startkapital \(K_0\) ist gesucht (Kapitalaufbau). Welche Umformung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalaufbau gilt \(E_n=K_0\cdot q^n+R_n\) mit Endkapital \(E_n\), Startkapital \(K_0\) und Rentenendwert \(R_n\). Löse nach \(K_0\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>finanzmathematik__rentenrechnung__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie geht man vor, wenn beim Kapitalauf- oder -abbau \(n\) gesucht ist?</p>]]></text>
+      <text><![CDATA[<p>Wie geht man vor, wenn beim Kapitalauf- oder -abbau die Laufzeit \(n\) gesucht ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>finanzmathematik__rentenrechnung__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Kapitalabbau ist das Kapital nach \(n\) Jahren aufgebraucht. Was gilt?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalabbau ist das Kapital nach \(n\) Jahren aufgebraucht. Welchen Wert hat das Endkapital \(E_n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(E_n = 0\)</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(E_n = K_0\)</p>]]></text>
+      <text><![CDATA[<p>\(K_0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Kapital ist nicht mehr vorhanden</p>]]></text>
+        <text><![CDATA[<p>Endkapital mit dem Startkapital verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(E_n = R_n\)</p>]]></text>
+      <text><![CDATA[<p>\(R_n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aufgebraucht bedeutet Endkapital null</p>]]></text>
+        <text><![CDATA[<p>Endkapital mit dem Rentenendwert verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(E_n = r\)</p>]]></text>
+      <text><![CDATA[<p>\(r\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Auch die letzte Rate ist bereits entnommen</p>]]></text>
+        <text><![CDATA[<p>Endkapital mit der letzten Rate verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>finanzmathematik__rentenrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Vorschüssige Zahlungen beim Kapitalaufbau: Wie ändert sich die Formel?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalaufbau gilt \(E_n=K_0\cdot q^n+R_n\) mit dem nachschüssigen Rentenendwert \(R_n\). Wie ändert sich die Formel bei vorschüssigen Zahlungen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>finanzmathematik__rentenrechnung__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Kapitalabbau soll \(n\) bestimmt werden. Unter welcher Bedingung wird das Kapital überhaupt aufgebraucht?</p>]]></text>
+      <text><![CDATA[<p>Beim Kapitalabbau soll die Laufzeit \(n\) bestimmt werden. Unter welcher Bedingung wird das Kapital überhaupt aufgebraucht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

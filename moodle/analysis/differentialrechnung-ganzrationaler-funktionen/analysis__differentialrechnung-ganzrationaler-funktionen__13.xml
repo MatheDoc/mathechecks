@@ -338,7 +338,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Funktion \(f\) ist auf \([0;\infty)\) definiert, und es gilt \(f(x)\to-\infty\) für \(x\to\infty\). Was folgt für ein globales Minimum auf \([0;\infty)\)?</p>]]></text>
+      <text><![CDATA[<p>Die Funktion \(f\) ist auf \([0;\infty)\) definiert, und es gilt \(f(x)\to-\infty\) für \(x\to\infty\). Hat \(f\) dort ein globales Minimum? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Es gibt kein globales Minimum.</p>]]></text>
+      <text><![CDATA[<p>Nein, die Funktionswerte werden beliebig klein.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Grenzwert \(-\infty\) ist das globale Minimum.</p>]]></text>
+      <text><![CDATA[<p>Ja, es ist \(-\infty\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>\(-\infty\) fälschlich als angenommenen Funktionswert behandelt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Am linken Rand liegt immer das globale Minimum.</p>]]></text>
+      <text><![CDATA[<p>Ja, es liegt am linken Rand.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Unendlichkeitsverhalten ignoriert und den Rand pauschal gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das globale Minimum liegt im Inneren des Intervalls.</p>]]></text>
+      <text><![CDATA[<p>Ja, es liegt im Inneren des Intervalls.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inneren Tiefpunkt trotz unbeschränkt fallender Werte als globales Minimum angesehen</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Auf \([0;\infty)\) hat \(f\) nur den Hochpunkt \(H(2\mid 5)\) als Extrempunkt. Es gilt \(f(0)=1\) und \(f(x)\to-\infty\) für \(x\to\infty\). Welche Aussage stimmt?</p>]]></text>
+      <text><![CDATA[<p>Auf \([0;\infty)\) hat \(f\) nur den Hochpunkt \(H(2\mid 5)\) als Extrempunkt. Es gilt \(f(0)=1\) und \(f(x)\to-\infty\) für \(x\to\infty\). Welche globalen Extremwerte hat \(f\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Das globale Maximum ist \(5\), ein globales Minimum existiert nicht.</p>]]></text>
+      <text><![CDATA[<p>globales Maximum \(5\), kein globales Minimum</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das globale Maximum ist \(5\), das globale Minimum ist \(1\).</p>]]></text>
+      <text><![CDATA[<p>globales Maximum \(5\), globales Minimum \(1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Randwert als Minimum gewählt, obwohl die Funktionswerte unter jede Grenze fallen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das globale Minimum ist \(1\), ein globales Maximum existiert nicht.</p>]]></text>
+      <text><![CDATA[<p>globales Minimum \(1\), kein globales Maximum</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Verhalten für \(x\to\infty\) mit wachsenden Funktionswerten verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt weder ein globales Maximum noch ein globales Minimum.</p>]]></text>
+      <text><![CDATA[<p>weder ein globales Maximum noch ein globales Minimum</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Aus der unbeschränkten Seite geschlossen, dass auch das Maximum fehlt</p>]]></text>
       </feedback>

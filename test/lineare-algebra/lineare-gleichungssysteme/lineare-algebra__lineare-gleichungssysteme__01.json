@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Gegeben sind \\(\\mathrm{I}:x+y=7\\) und \\(\\mathrm{II}:x-y=1\\). Welche Verknüpfung eliminiert \\(y\\) direkt?",
+            "frage": "Gegeben sind die Gleichungen \\(\\mathrm{I}:x+y=7\\) und \\(\\mathrm{II}:x-y=1\\). Welche Verknüpfung eliminiert \\(y\\) direkt?",
             "antworten": ["\\(\\mathrm{I}+\\mathrm{II}\\)", "\\(\\mathrm{I}-\\mathrm{II}\\)", "\\(2\\cdot \\mathrm{I}+\\mathrm{II}\\)", "\\(\\mathrm{I}+2\\cdot \\mathrm{II}\\)"],
             "fehler": ["Vorzeichen beim Subtrahieren nicht beachtet", "Unnötiges Vielfaches verwendet", "Dadurch fällt \\(y\\) nicht weg"]
         },
@@ -25,11 +25,11 @@
             ]
         },
         {
-            "frage": "Aus \\(2x=8\\) folgt …",
+            "frage": "Löse \\(2x=8\\) nach \\(x\\) auf.",
             "antworten": ["\\(x=4\\)", "\\(x=6\\)", "\\(x=8\\)", "\\(x=16\\)"],
             "fehler": ["Falsch dividiert", "Division nicht ausgeführt", "Mit 2 multipliziert"],
             "vorlage": {
-                "frage": "Aus \\([[a]]x=[[b]]\\) folgt …",
+                "frage": "Löse \\([[a]]x=[[b]]\\) nach \\(x\\) auf.",
                 "antworten": ["\\(x=[[r]]\\)","\\(x=[[f1]]\\)","\\(x=[[b]]\\)","\\(x=[[f3]]\\)"],
                 "fehler": ["Falsch dividiert","Division nicht ausgeführt","Mit [[a]] multipliziert"]
             },
@@ -52,11 +52,11 @@
             ]
         },
         {
-            "frage": "Für \\(x=4\\) gilt in \\(x+y=7\\): Wie groß ist \\(y\\)?",
+            "frage": "In der Gleichung \\(x+y=7\\) ist \\(x=4\\). Wie groß ist \\(y\\)?",
             "antworten": ["\\(3\\)", "\\(11\\)", "\\(-3\\)", "\\(7\\)"],
             "fehler": ["4 addiert statt subtrahiert", "Vorzeichenfehler", "Eingesetzten Wert ignoriert"],
             "vorlage": {
-                "frage": "Für \\(x=[[x]]\\) gilt in \\(x+y=[[s]]\\): Wie groß ist \\(y\\)?",
+                "frage": "In der Gleichung \\(x+y=[[s]]\\) ist \\(x=[[x]]\\). Wie groß ist \\(y\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[s]]\\)"],
                 "fehler": ["[[x]] addiert statt subtrahiert","Vorzeichenfehler","Eingesetzten Wert ignoriert"]
             },
@@ -77,22 +77,22 @@
             ]
         },
         {
-            "frage": "Welche Umformung von \\(x+y=7\\) nach \\(y\\) ist richtig?",
+            "frage": "Löse \\(x+y=7\\) nach \\(y\\) auf.",
             "antworten": ["\\(y=7-x\\)", "\\(y=7+x\\)", "\\(y=x-7\\)", "\\(y=\\frac{7}{x}\\)"],
             "fehler": ["Vorzeichen beim Seitenwechsel nicht geändert", "Seiten vertauscht und Vorzeichen verloren", "Addition mit Division verwechselt"]
         },
         {
-            "frage": "Welche Umformung von \\(2x+y=9\\) nach \\(x\\) ist richtig?",
+            "frage": "Löse \\(2x+y=9\\) nach \\(x\\) auf.",
             "antworten": ["\\(x=\\frac{9-y}{2}\\)", "\\(x=9-2y\\)", "\\(x=\\frac{9+y}{2}\\)", "\\(x=9-y\\)"],
             "fehler": ["Faktor 2 zur falschen Unbekannten gezogen", "Vorzeichen von \\(y\\) falsch", "Division durch 2 vergessen"]
         },
         {
-            "frage": "Aus \\(x+y=7\\) folgt \\(y=7-x\\), aus \\(2x-y=5\\) folgt \\(y=2x-5\\). Welcher Ansatz passt zum Gleichsetzungsverfahren?",
+            "frage": "Aus \\(x+y=7\\) folgt \\(y=7-x\\), aus \\(2x-y=5\\) folgt \\(y=2x-5\\). Welche Gleichung liefert das Gleichsetzungsverfahren?",
             "antworten": ["\\(7-x=2x-5\\)", "\\(7+x=2x-5\\)", "\\(7-x=5-2x\\)", "\\(x+y=2x-y\\)"],
             "fehler": ["Erste Gleichung falsch umgeformt", "Zweite Gleichung falsch umgeformt", "Nicht die isolierten Ausdrücke gleichgesetzt"]
         },
         {
-            "frage": "Gegeben sind \\(\\mathrm{I}:2x+3y=8\\) und \\(\\mathrm{II}:x-y=1\\). Welche Verknüpfung eliminiert \\(x\\)?",
+            "frage": "Gegeben sind die Gleichungen \\(\\mathrm{I}:2x+3y=8\\) und \\(\\mathrm{II}:x-y=1\\). Welche Verknüpfung eliminiert \\(x\\)?",
             "antworten": ["\\(\\mathrm{I}-2\\cdot \\mathrm{II}\\)", "\\(\\mathrm{I}-\\mathrm{II}\\)", "\\(\\mathrm{I}+2\\cdot \\mathrm{II}\\)", "\\(2\\cdot \\mathrm{I}-\\mathrm{II}\\)"],
             "fehler": ["Koeffizienten von \\(x\\) noch verschieden", "Vorzeichen der zweiten Gleichung falsch", "Falsche Gleichung vervielfacht"]
         },

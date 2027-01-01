@@ -179,7 +179,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(-x_2+2t=-3\). Welche Darstellung von \(x_2\) ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Löse \(-x_2+2t=-3\) nach \(x_2\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösungsdarstellung gehört zu \(x_1=4+t\), \(x_2=1-2t\), \(x_3=t\)?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat die Lösungen \(x_1=4+t\), \(x_2=1-2t\) und \(x_3=t\). Schreibe sie als Zahlentripel \((x_1,x_2,x_3)\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \((x_1,x_2,x_3)=(4+t,1-2t,t)\) wird \(t=2\) gewählt. Welcher Lösungspunkt entsteht?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat die Lösungen \((x_1,x_2,x_3)=(4+t,1-2t,t)\). Welche Lösung ergibt sich für \(t=2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Algorithmus entsteht die Zeile \(0=3\). Welche Folgerung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Algorithmus entsteht die Zeile \(0=3\). Wie viele Lösungen hat das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,25 +468,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Das LGS hat keine Lösung.</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine Unbekannte ist frei wählbar.</p>]]></text>
+      <text><![CDATA[<p>unendlich viele</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Widerspruch mit Identität verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gilt \(t=3\).</p>]]></text>
+      <text><![CDATA[<p>genau drei</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Rechte Seite als Parameterwert gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das LGS hat genau eine Lösung.</p>]]></text>
+      <text><![CDATA[<p>genau eine</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Widerspruch übersehen</p>]]></text>
       </feedback>

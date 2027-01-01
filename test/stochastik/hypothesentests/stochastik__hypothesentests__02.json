@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Ein Anteil soll darauf geprüft werden, ob er kleiner als \\(0{,}3\\) geworden ist. Welche Gegenhypothese passt?",
+            "frage": "Ein Anteil \\(p\\) soll mit einem Hypothesentest darauf geprüft werden, ob er kleiner als \\(0{,}3\\) geworden ist. Wie lautet die Gegenhypothese \\(H_1\\)?",
             "antworten": ["\\(H_1:p<0{,}3\\)", "\\(H_1:p>0{,}3\\)", "\\(H_1:p=0{,}3\\)", "\\(H_0:p<0{,}3\\)"],
             "fehler": ["Testrichtung vertauscht", "Nullhypothese statt Gegenhypothese formuliert", "Ungleichung fälschlich der Nullhypothese zugeordnet"],
             "vorlage": {
-                "frage": "Ein Anteil soll darauf geprüft werden, ob er kleiner als \\([[p]]\\) geworden ist. Welche Gegenhypothese passt?",
+                "frage": "Ein Anteil \\(p\\) soll mit einem Hypothesentest darauf geprüft werden, ob er kleiner als \\([[p]]\\) geworden ist. Wie lautet die Gegenhypothese \\(H_1\\)?",
                 "antworten": ["\\(H_1:p<[[p]]\\)","\\(H_1:p>[[p]]\\)","\\(H_1:p=[[p]]\\)","\\(H_0:p<[[p]]\\)"]
             },
             "varianten": [
@@ -18,11 +18,11 @@
             ]
         },
         {
-            "frage": "Welche Nullhypothese gehört zur Gegenhypothese \\(H_1:p>0{,}3\\)?",
+            "frage": "Wie lautet die Nullhypothese \\(H_0\\) zur Gegenhypothese \\(H_1:p>0{,}3\\)?",
             "antworten": ["\\(H_0:p\\leq 0{,}3\\)", "\\(H_0:p>0{,}3\\)", "\\(H_0:p<0{,}3\\)", "\\(H_0:p=0{,}7\\)"],
             "fehler": ["Gegenhypothese als Nullhypothese wiederholt", "Ausgangswert 0,3 nicht in die Nullhypothese aufgenommen", "Gegenwahrscheinlichkeit statt Ausgangswert verwendet"],
             "vorlage": {
-                "frage": "Welche Nullhypothese gehört zur Gegenhypothese \\(H_1:p>[[p]]\\)?",
+                "frage": "Wie lautet die Nullhypothese \\(H_0\\) zur Gegenhypothese \\(H_1:p>[[p]]\\)?",
                 "antworten": ["\\(H_0:p\\leq [[p]]\\)","\\(H_0:p>[[p]]\\)","\\(H_0:p<[[p]]\\)","\\(H_0:p=[[q]]\\)"],
                 "fehler": ["Gegenhypothese als Nullhypothese wiederholt","Ausgangswert [[pf]] nicht in die Nullhypothese aufgenommen","Gegenwahrscheinlichkeit statt Ausgangswert verwendet"]
             },
@@ -37,22 +37,22 @@
             ]
         },
         {
-            "frage": "Bei einem linksseitigen Test bezeichnet \\(k\\) den größten Wert von \\(X\\), bei dem \\(H_0\\) verworfen wird. Wie lautet der Ablehnungsbereich?",
+            "frage": "Bei einem linksseitigen Test bezeichnet \\(k\\) den größten Wert von \\(X\\), bei dem die Nullhypothese verworfen wird. Wie lautet der Ablehnungsbereich?",
             "antworten": ["\\(\\overline{A}=\\{0,\\ldots,k\\}\\)", "\\(\\overline{A}=\\{k,\\ldots,n\\}\\)", "\\(\\overline{A}=\\{k+1,\\ldots,n\\}\\)", "\\(\\overline{A}=\\{0,\\ldots,k-1\\}\\)"],
             "fehler": ["Rechtsseitigen Ablehnungsbereich gewählt", "Annahmebereich des linksseitigen Tests gewählt", "Grenzwert \\(k\\) fälschlich ausgeschlossen"]
         },
         {
-            "frage": "Bei einem rechtsseitigen Test bezeichnet \\(k\\) den kleinsten Wert von \\(X\\), bei dem \\(H_0\\) verworfen wird. Wie lautet der Annahmebereich?",
+            "frage": "Bei einem rechtsseitigen Test bezeichnet \\(k\\) den kleinsten Wert von \\(X\\), bei dem die Nullhypothese verworfen wird. Wie lautet der Annahmebereich?",
             "antworten": ["\\(A=\\{0,\\ldots,k-1\\}\\)", "\\(A=\\{0,\\ldots,k\\}\\)", "\\(A=\\{k,\\ldots,n\\}\\)", "\\(A=\\{k+1,\\ldots,n\\}\\)"],
             "fehler": ["Grenzwert \\(k\\) beiden Bereichen zugeordnet", "Ablehnungsbereich angegeben", "Annahmebereich eines linksseitigen Tests gewählt"]
         },
         {
-            "frage": "Rechtsseitiger Test, \\(X\\sim B(n;p_0)\\): Welche Wahrscheinlichkeit vergleichst du mit \\(\\alpha\\)?",
+            "frage": "Ein rechtsseitiger Hypothesentest hat den Ablehnungsbereich \\(\\{k,\\ldots,n\\}\\). Welche Wahrscheinlichkeit vergleichst du mit dem Signifikanzniveau \\(\\alpha\\)?",
             "antworten": ["\\(P(X\\geq k)\\)", "\\(P(X\\leq k)\\)", "\\(P(X=k-1)\\)", "\\(P(X<k)\\)"],
             "fehler": ["Linke statt rechte Seite der Verteilung gewählt", "Nur einen Einzelwert betrachtet", "Annahme- statt Ablehnungsbereich betrachtet"]
         },
         {
-            "frage": "Nach welchem Kriterium wird \\(k\\) beim linksseitigen Test gewählt?",
+            "frage": "Ein linksseitiger Hypothesentest hat den Ablehnungsbereich \\(\\{0,\\ldots,k\\}\\) und das Signifikanzniveau \\(\\alpha\\). Nach welchem Kriterium wird \\(k\\) gewählt?",
             "antworten": ["\\(k\\) ist möglichst groß und \\(P_{p_0}(X\\leq k)\\leq\\alpha\\)", "\\(k\\) ist möglichst klein und \\(P_{p_0}(X\\leq k)\\leq\\alpha\\)", "\\(k\\) ist möglichst groß und \\(P_{p_0}(X\\leq k)>\\alpha\\)", "\\(k\\) ist immer gleich \\(np_0\\)"],
             "fehler": ["Ablehnungsbereich unnötig verkleinert", "Signifikanzniveau überschritten", "Erwartungswert ohne Wahrscheinlichkeitsprüfung als Grenze verwendet"]
         },
@@ -93,12 +93,12 @@
             ]
         },
         {
-            "frage": "In welcher Reihenfolge wird eine Entscheidungsregel hergeleitet?",
+            "frage": "In welcher Reihenfolge wird die Entscheidungsregel eines Hypothesentests hergeleitet?",
             "antworten": ["Hypothesen formulieren, Bereiche ansetzen, \\(k\\) über \\(\\alpha\\) bestimmen", "\\(k\\) raten, Daten erheben, danach Hypothesen wählen", "Fehler 2. Art bestimmen, dann \\(H_0\\) formulieren", "Stichprobenergebnis ansehen, dann den Ablehnungsbereich festlegen"],
             "fehler": ["Verfahren und Hypothesen erst nachträglich festgelegt", "Mit dem nicht kontrollierten Fehler 2. Art begonnen", "Entscheidungsregel unzulässig an beobachtete Daten angepasst"]
         },
         {
-            "frage": "Warum wird der Ablehnungsbereich unter Einhaltung von \\(\\alpha\\) möglichst groß gewählt?",
+            "frage": "Warum wird der Ablehnungsbereich unter Einhaltung des Signifikanzniveaus \\(\\alpha\\) möglichst groß gewählt?",
             "antworten": ["Damit die Wahrscheinlichkeit für den Fehler 2. Art möglichst klein wird", "Damit der Annahmebereich möglichst groß ist", "Damit die Wahrscheinlichkeit für den Fehler 1. Art größer als \\(\\alpha\\) wird", "Damit stets \\(H_0\\) beibehalten wird"],
             "fehler": ["Zielrichtung des Bereichs vertauscht", "Kontrolle des Signifikanzniveaus umgekehrt", "Test durch einen leeren Ablehnungsbereich wirkungslos gemacht"]
         }

@@ -1,26 +1,26 @@
 {
     "fragen": [
         {
-            "frage": "Ein Baum verzweigt zuerst in A, B und C. Nur bei A und B wird danach zwischen X und Y unterschieden. Welche Aussage stimmt?",
-            "antworten": ["Der Pfad über C endet nach der ersten Stufe.", "Auch C verzweigt danach in X und Y.", "Der Baum hat sechs Pfadenden.", "Nach C folgt ein Ast mit Wahrscheinlichkeit 0."],
-            "fehler": ["Endenden Pfad fortgesetzt", "Pfadenden wie bei einem vollständigen 3×2-Baum gezählt", "Nicht erfasste Stufe als Ast mit Wahrscheinlichkeit 0 gezeichnet"]
+            "frage": "Ein Baumdiagramm verzweigt zuerst in A, B und C. Nur bei A und B wird danach zwischen X und Y unterschieden. Wie viele Pfade hat das Baumdiagramm?",
+            "antworten": ["\\(5\\)","\\(6\\)","\\(3\\)","\\(4\\)"],
+            "fehler": ["Auch C in X und Y verzweigt","Nur die Äste der ersten Stufe gezählt","Den Pfad über C vergessen"]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Wo steht die Angabe „20 % von A haben das Merkmal X“?",
+            "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Wo steht die Angabe „20 % von A haben das Merkmal X“?",
             "antworten": ["am Ast von A nach X", "am Ende des Pfades A → X", "am Ast zu A", "an jedem Ast, der zu X führt"],
             "fehler": ["Anteil einer Gruppe als Anteil aller gedeutet", "Bezugsgruppe als Ast eingetragen", "Anteil von A auf alle Gruppen übertragen"]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Wo steht die Angabe „20 % aller gehören zu A und haben das Merkmal X“?",
+            "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Wo steht die Angabe „20 % aller gehören zu A und haben das Merkmal X“?",
             "antworten": ["am Ende des Pfades A → X", "am Ast von A nach X", "am Ast zu A", "an jedem Ast, der zu X führt"],
             "fehler": ["Anteil aller als Anteil der Gruppe A gedeutet", "Nur das erste Merkmal beachtet", "Gesamtanteil und Pfadende verwechselt"]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Was bedeutet „Insgesamt haben 30 % das Merkmal X“ im Baum?",
+            "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Was bedeutet „Insgesamt haben 30 % das Merkmal X“?",
             "antworten": ["Die Pfadenden von A → X und B → X ergeben 0,3.", "An jedem Ast nach X steht 0,3.", "Das Pfadende von A → X ist 0,3.", "Der Ast zu A hat die Wahrscheinlichkeit 0,3."],
             "fehler": ["Gesamtanteil an jeden Ast geschrieben", "Gesamtanteil einem einzelnen Pfad zugeordnet", "Merkmal der zweiten Stufe mit der ersten Stufe verwechselt"],
             "vorlage": {
-                "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Was bedeutet „Insgesamt haben [[pr]] % das Merkmal X“ im Baum?",
+                "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Was bedeutet „Insgesamt haben [[pr]] % das Merkmal X“?",
                 "antworten": ["Die Pfadenden von A → X und B → X ergeben [[d]].","An jedem Ast nach X steht [[d]].","Das Pfadende von A → X ist [[d]].","Der Ast zu A hat die Wahrscheinlichkeit [[d]]."]
             },
             "rechnung": {"d": "pr/100"},
@@ -52,26 +52,26 @@
             ]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Was gibt das Pfadende von A → X an?",
+            "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Was gibt das Pfadende von A → X an?",
             "antworten": ["den Anteil aller, die zu A gehören und X haben", "den Anteil derer aus A, die X haben", "den Anteil aller, die X haben", "den Anteil aller, die zu A gehören"],
             "fehler": ["Pfadende mit dem Wert am Ast verwechselt", "Pfadende mit dem Gesamtanteil von X verwechselt", "Nur die erste Stufe beachtet"]
         },
         {
-            "frage": "Es gibt höchstens drei Versuche. Wer besteht (B), tritt nicht mehr an, wer nicht besteht (N), hat einen neuen Versuch. Welcher Pfad kommt im Baum nicht vor?",
-            "antworten": ["B → N", "N → B", "N → N → B", "N → N → N"],
-            "fehler": ["Gültiger Pfad: Bestehen im zweiten Versuch", "Gültiger Pfad: Bestehen im dritten Versuch", "Gültiger Pfad: dreimal nicht bestanden"]
+            "frage": "Eine Prüfung darf höchstens dreimal versucht werden. Wer besteht, tritt nicht mehr an. Wie viele Pfade hat das Baumdiagramm?",
+            "antworten": ["\\(4\\)","\\(8\\)","\\(3\\)","\\(6\\)"],
+            "fehler": ["Auch nach dem Bestehen weiter verzweigt","Den Pfad mit drei nicht bestandenen Versuchen vergessen","Alle drei Versuche als unabhängige Zweierverzweigungen addiert"]
         },
         {
-            "frage": "Ein Spiel endet, sobald A oder B zwei Runden gewonnen hat. Welcher Pfad kommt im Baum vor?",
-            "antworten": ["A → B → A", "A → A → B", "B → B → A", "A → B"],
-            "fehler": ["Nach zwei Siegen von A weitergespielt", "Nach zwei Siegen von B weitergespielt", "Beim Stand 1:1 aufgehört, obwohl noch niemand zwei Runden gewonnen hat"]
+            "frage": "Ein Spiel zwischen A und B endet, sobald jemand zwei Runden gewonnen hat. Wie viele Pfade hat das Baumdiagramm?",
+            "antworten": ["\\(6\\)","\\(8\\)","\\(4\\)","\\(2\\)"],
+            "fehler": ["Auch nach zwei Siegen noch weiter verzweigt","Schon nach zwei Runden aufgehört","Nur gezählt, wer gewinnt"]
         },
         {
-            "frage": "Es gilt \\(P(A)=0{,}4\\). Das Pfadende von A → X ist \\(0{,}1\\). Welcher Wert steht am Ast von A nach X?",
+            "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Es gilt \\(P(A)=0{,}4\\). Das Pfadende von A → X ist \\(0{,}1\\). Welcher Wert steht am Ast von A nach X?",
             "antworten": ["\\(0{,}25\\)", "\\(0{,}04\\)", "\\(0{,}3\\)", "\\(4\\)"],
             "fehler": ["Multipliziert statt dividiert", "Subtrahiert statt dividiert", "Division vertauscht"],
             "vorlage": {
-                "frage": "Es gilt \\(P(A)=[[a]]\\). Das Pfadende von A → X ist \\([[e]]\\). Welcher Wert steht am Ast von A nach X?",
+                "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Es gilt \\(P(A)=[[a]]\\). Das Pfadende von A → X ist \\([[e]]\\). Welcher Wert steht am Ast von A nach X?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "e/a", "f1": "a*e", "f2": "a-e", "f3": "a/e"},
@@ -85,11 +85,11 @@
             ]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Insgesamt haben 30 % das Merkmal X, das Pfadende von A → X ist 0,12. Wie groß ist das Pfadende von B → X?",
+            "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Insgesamt haben 30 % das Merkmal X, das Pfadende von A → X ist 0,12. Wie groß ist das Pfadende von B → X?",
             "antworten": ["\\(0{,}18\\)", "\\(0{,}42\\)", "\\(0{,}036\\)", "\\(0{,}7\\)"],
             "fehler": ["Addiert statt subtrahiert", "Multipliziert statt subtrahiert", "Gegenwahrscheinlichkeit des Gesamtanteils gebildet"],
             "vorlage": {
-                "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Insgesamt haben [[pr]] % das Merkmal X, das Pfadende von A → X ist [[a]]. Wie groß ist das Pfadende von B → X?",
+                "frage": "Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Insgesamt haben [[pr]] % das Merkmal X, das Pfadende von A → X ist [[a]]. Wie groß ist das Pfadende von B → X?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "pr/100-a", "f1": "pr/100+a", "f2": "pr/100*a", "f3": "1-pr/100"},

@@ -6,11 +6,11 @@
             "fehler": ["Sondertilgung betrifft die Schuld, nicht die Zinsen", "Das ist eine Tilgungspause", "Sondertilgung verkürzt eher die Laufzeit"]
         },
         {
-            "frage": "Restschuld 72 950 €, Sondertilgung 20 000 €. Wie hoch ist die Restschuld danach?",
+            "frage": "Die Restschuld eines Darlehens beträgt 72 950 €, dann wird eine Sondertilgung von 20 000 € geleistet. Wie hoch ist die Restschuld danach?",
             "antworten": ["\\(52\\,950\\) €", "\\(92\\,950\\) €", "\\(20\\,000\\) €", "\\(72\\,950\\) €"],
             "fehler": ["Die Sondertilgung verringert die Schuld", "Das ist die Sondertilgung selbst", "Die Sondertilgung wurde nicht berücksichtigt"],
             "vorlage": {
-                "frage": "Restschuld [[rt]] €, Sondertilgung [[st]] €. Wie hoch ist die Restschuld danach?",
+                "frage": "Die Restschuld eines Darlehens beträgt [[rt]] €, dann wird eine Sondertilgung von [[st]] € geleistet. Wie hoch ist die Restschuld danach?",
                 "antworten": ["\\([[a]]\\) €","\\([[f1]]\\) €","\\([[s]]\\) €","\\([[r]]\\) €"]
             },
             "rechnung": {"a": "r-s", "f1": "r+s"},
@@ -50,11 +50,11 @@
             "fehler": ["Die Zinsen fallen trotzdem an und werden gezahlt", "Zinsen müssen gezahlt werden, die Tilgung ruht", "Ohne Tilgung bleibt die Schuld unverändert"]
         },
         {
-            "frage": "Restschuld 488 000 €, Zinssatz 4 %. Welche Zahlung ist im Jahr einer Tilgungspause zu leisten?",
+            "frage": "Die Restschuld eines Darlehens beträgt 488 000 €, der Zinssatz 4 %. Wie viel ist in einem Jahr mit Tilgungspause zu zahlen?",
             "antworten": ["\\(19\\,520\\) €", "\\(0\\) €", "\\(48\\,800\\) €", "\\(1\\,952\\) €"],
             "fehler": ["Die Zinsen werden weiterhin gezahlt", "Das wären 10 %", "Kommastelle falsch gesetzt"],
             "vorlage": {
-                "frage": "Restschuld [[rt]] €, Zinssatz [[pt]] %. Welche Zahlung ist im Jahr einer Tilgungspause zu leisten?",
+                "frage": "Die Restschuld eines Darlehens beträgt [[rt]] €, der Zinssatz [[pt]] %. Wie viel ist in einem Jahr mit Tilgungspause zu zahlen?",
                 "antworten": ["\\([[z]]\\) €","\\(0\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"z": "r*p/100", "f2": "r/10", "f3": "r*p/1000"},
@@ -69,9 +69,9 @@
             ]
         },
         {
-            "frage": "Nach einer Tilgungspause soll die Gesamtlaufzeit erhalten bleiben. Was folgt daraus?",
-            "antworten": ["Die Annuität für die verbleibenden Jahre wird neu berechnet und ist höher", "Die alte Annuität wird weitergezahlt", "Die Laufzeit verlängert sich automatisch um ein Jahr", "Die Zinsen entfallen"],
-            "fehler": ["Mit der alten Annuität wäre das Darlehen ein Jahr später getilgt", "Die Laufzeit soll erhalten bleiben", "Zinsen fallen weiterhin an"]
+            "frage": "Nach einer Tilgungspause soll die Gesamtlaufzeit eines Darlehens gleich bleiben. Wie ändert sich die Annuität?",
+            "antworten": ["Sie steigt, es bleiben weniger Jahre zum Tilgen.","Sie bleibt gleich.","Sie sinkt, es wurden ja keine Tilgungen gezahlt.","Sie entfällt für ein weiteres Jahr."],
+            "fehler": ["Übersehen, dass die Restschuld in weniger Jahren getilgt werden muss","Wirkung der Pause auf die Annuität umgekehrt eingeschätzt","Tilgungspause fälschlich verlängert"]
         },
         {
             "frage": "Was haben Sondertilgung, Tilgungspause und Zinssatzwechsel gemeinsam?",

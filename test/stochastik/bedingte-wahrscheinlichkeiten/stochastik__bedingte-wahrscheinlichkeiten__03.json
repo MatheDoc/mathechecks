@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Im Baum steht am \\(B\\)-Ast nach \\(A\\) der Wert \\(0{,}4\\). Welche Wahrscheinlichkeit ist das?",
+            "frage": "In einem Baumdiagramm mit \\(A\\) auf der ersten und \\(B\\) auf der zweiten Stufe steht am Ast von \\(A\\) nach \\(B\\) der Wert \\(0{,}4\\). Welche Wahrscheinlichkeit ist das?",
             "antworten": ["\\(P_A(B)=0{,}4\\)", "\\(P_B(A)=0{,}4\\)", "\\(P(A\\cap B)=0{,}4\\)", "\\(P(A\\cup B)=0{,}4\\)"],
             "fehler": ["Bedingung und betrachtetes Ereignis vertauscht", "Astwert mit Endwahrscheinlichkeit verwechselt", "Astwert als Vereinigungswahrscheinlichkeit gedeutet"]
         },
@@ -59,14 +59,14 @@
             ]
         },
         {
-            "frage": "Im Baum gilt \\(P_A(B)=0{,}4\\) und \\(P_{\\overline{A}}(B)=0{,}1\\). Was folgt?",
-            "antworten": ["\\(A\\) und \\(B\\) sind nicht unabhängig.", "\\(A\\) und \\(B\\) sind unabhängig.", "\\(A\\) und \\(B\\) schließen sich aus.", "\\(A\\) und \\(B\\) sind Gegenereignisse."],
-            "fehler": ["Ungleiche bedingte Wahrscheinlichkeiten als Unabhängigkeit gedeutet", "Unabhängigkeitstest mit gegenseitigem Ausschluss verwechselt", "Unabhängigkeitstest mit Gegenereignissen verwechselt"]
+            "frage": "Im Baumdiagramm gilt \\(P_A(B)=0{,}4\\) und \\(P_{\\overline{A}}(B)=0{,}1\\). Sind \\(A\\) und \\(B\\) unabhängig? Begründe.",
+            "antworten": ["Nein, denn \\(0{,}4\\neq0{,}1\\).","Ja, denn \\(0{,}4\\neq0{,}1\\).","Nein, denn \\(0{,}4+0{,}1\\neq1\\).","Ja, denn beide Werte sind größer als \\(0\\)."],
+            "fehler": ["Ungleiche bedingte Wahrscheinlichkeiten als Unabhängigkeit gedeutet","Summe zweier Äste verschiedener Knoten fälschlich mit \\(1\\) verglichen","Unabhängigkeit mit „beides ist möglich“ verwechselt"]
         },
         {
-            "frage": "Im Baum gilt \\(P_A(B)=P_{\\overline{A}}(B)=0{,}3\\). Welche Aussage ist richtig?",
-            "antworten": ["\\(A\\) und \\(B\\) sind unabhängig.", "\\(A\\) und \\(B\\) schließen sich aus.", "\\(A\\) und \\(B\\) sind Gegenereignisse.", "\\(P(B)=0{,}6\\) muss gelten."],
-            "fehler": ["Gleiche bedingte Wahrscheinlichkeiten als gegenseitigen Ausschluss gedeutet", "Unabhängigkeit mit Gegenereignissen verwechselt", "Die gleichen Astwerte fälschlich addiert"]
+            "frage": "Im Baumdiagramm gilt \\(P_A(B)=P_{\\overline{A}}(B)=0{,}3\\). Sind \\(A\\) und \\(B\\) unabhängig? Begründe.",
+            "antworten": ["Ja, denn beide Werte sind gleich.","Nein, denn beide Werte sind gleich.","Nein, denn \\(0{,}3+0{,}3\\neq1\\).","Ja, denn \\(A\\) und \\(B\\) schließen sich aus."],
+            "fehler": ["Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet","Summe zweier Äste verschiedener Knoten fälschlich mit \\(1\\) verglichen","Unabhängigkeit mit gegenseitigem Ausschluss verwechselt"]
         },
         {
             "frage": "Die vier Endpfade haben die Wahrscheinlichkeiten \\(P(A\\cap B)=0{,}2\\), \\(P(A\\cap\\overline{B})=0{,}3\\), \\(P(\\overline{A}\\cap B)=0{,}1\\) und \\(P(\\overline{A}\\cap\\overline{B})=0{,}4\\). Wie groß ist \\(P(A\\cup B)\\)?",
@@ -87,9 +87,9 @@
             ]
         },
         {
-            "frage": "Im Baum steht am ersten A-Ast \\(0{,}6\\). Was lässt sich direkt ablesen?",
-            "antworten": ["\\(P(A)=0{,}6\\)", "\\(P_A(B)=0{,}6\\)", "\\(P(A\\cap B)=0{,}6\\)", "\\(P(B)=0{,}6\\)"],
-            "fehler": ["Erste Stufe als bedingte Wahrscheinlichkeit gedeutet", "Erste Astwahrscheinlichkeit als Endwahrscheinlichkeit gedeutet", "A-Ast dem Ereignis B zugeordnet"]
+            "frage": "In einem Baumdiagramm mit \\(A\\) auf der ersten und \\(B\\) auf der zweiten Stufe steht am Ast von \\(\\overline{A}\\) nach \\(B\\) der Wert \\(0{,}6\\). Welche Wahrscheinlichkeit ist das?",
+            "antworten": ["\\(P_{\\overline{A}}(B)=0{,}6\\)","\\(P(\\overline{A}\\cap B)=0{,}6\\)","\\(P_A(B)=0{,}6\\)","\\(P(B)=0{,}6\\)"],
+            "fehler": ["Astwahrscheinlichkeit als Endwahrscheinlichkeit des Pfades gedeutet","Bedingung mit dem Gegenereignis verwechselt","Bedingte Wahrscheinlichkeit als Gesamtwahrscheinlichkeit gedeutet"]
         },
         {
             "frage": "Im Baum ist die Endwahrscheinlichkeit des Pfades \\(\\overline{A}\\)–\\(B\\) gleich \\(0{,}12\\). Welche Wahrscheinlichkeit ist das?",

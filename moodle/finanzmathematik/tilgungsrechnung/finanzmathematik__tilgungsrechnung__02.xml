@@ -73,7 +73,7 @@
       <text>finanzmathematik__tilgungsrechnung__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Zusammenhang besteht zwischen Annuität und erster Tilgung?</p>]]></text>
+      <text><![CDATA[<p>Welcher Zusammenhang besteht zwischen der Annuität \(A\) und der ersten Tilgung \(T_1\) eines Annuitätendarlehens?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>finanzmathematik__tilgungsrechnung__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie wird die Tilgung des ersten Jahres berechnet?</p>]]></text>
+      <text><![CDATA[<p>Wie wird bei einem Annuitätendarlehen die Tilgung \(T_1\) des ersten Jahres berechnet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>finanzmathematik__tilgungsrechnung__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Annuität ist gegeben, gesucht ist die Darlehenssumme \(K_0\). Wie geht man vor?</p>]]></text>
+      <text><![CDATA[<p>Die Annuität \(A\) ist gegeben, gesucht ist die Darlehenssumme \(K_0\). Wie geht man vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>finanzmathematik__tilgungsrechnung__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem Annuitätendarlehen sind \(K_0\), \(p\) und \(A\) bekannt, die Laufzeit ist gesucht. Welche Schritte führen zum Ziel?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Annuitätendarlehen sind Darlehenssumme \(K_0\), Zinssatz \(p\) und Annuität \(A\) bekannt, die Laufzeit ist gesucht. Welche Schritte führen zum Ziel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>finanzmathematik__tilgungsrechnung__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(K_0 = 100\,000\) €, \(p = 4\,\%\), \(A = 9\,000\) €. Wie groß ist \(T_1\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Annuitätendarlehen über \(100\,000\) € wird mit \(4\,\%\) verzinst, die Annuität beträgt \(9\,000\) €. Wie hoch ist die Tilgung im 1. Jahr?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>finanzmathematik__tilgungsrechnung__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was gilt für die Annuität im Vergleich zu den Zinsen des ersten Jahres?</p>]]></text>
+      <text><![CDATA[<p>Muss die Annuität eines Darlehens größer sein als die Zinsen des ersten Jahres? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie muss größer sein, sonst sinkt die Schuld nie</p>]]></text>
+      <text><![CDATA[<p>Ja, sonst sinkt die Schuld nicht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie muss kleiner sein</p>]]></text>
+      <text><![CDATA[<p>Nein, sie muss kleiner sein als die Zinsen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Dann würde die Schuld wachsen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie muss gleich groß sein</p>]]></text>
+      <text><![CDATA[<p>Nein, sie muss genau so groß sein wie die Zinsen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Dann bliebe die Schuld konstant</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt keinen Zusammenhang</p>]]></text>
+      <text><![CDATA[<p>Nein, beide Größen sind unabhängig voneinander.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur wenn A die Zinsen übersteigt, wird getilgt</p>]]></text>
       </feedback>

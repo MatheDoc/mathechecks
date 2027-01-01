@@ -73,14 +73,14 @@
             "fehler": ["Gleiche Steigung übersehen", "Zwei Geraden mit zwei Schnittpunkten angenommen", "Parallele mit identischen Geraden verwechselt"]
         },
         {
-            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Die Steigung von \\(f\\) ist \\(1\\), die von \\(g\\) ist \\(-1\\). Welche Aussage stimmt für \\(x>2\\)?",
-            "antworten": ["\\(f(x)>g(x)\\)", "\\(f(x)<g(x)\\)", "\\(f(x)=g(x)\\)", "Beide Funktionswerte sind negativ."],
-            "fehler": ["Steigungsreihenfolge rechts vom Schnittpunkt vertauscht", "Gleichheit fälschlich über den Schnittpunkt hinaus angenommen", "Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet"]
+            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Die Steigung von \\(f\\) ist \\(1\\), die von \\(g\\) ist \\(-1\\). Vergleiche \\(f(x)\\) und \\(g(x)\\) für \\(x>2\\).",
+            "antworten": ["\\(f(x)>g(x)\\)","\\(f(x)<g(x)\\)","\\(f(x)=g(x)\\)","Ohne die Funktionsgleichungen nicht entscheidbar"],
+            "fehler": ["Steigungsreihenfolge rechts vom Schnittpunkt vertauscht","Gleichheit fälschlich über den Schnittpunkt hinaus angenommen","Nicht erkannt, dass Schnittstelle und Steigungen genügen"]
         },
         {
-            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Die Steigung von \\(f\\) ist \\(1\\), die von \\(g\\) ist \\(-1\\). Welche Aussage stimmt für \\(x<2\\)?",
-            "antworten": ["\\(f(x)<g(x)\\)", "\\(f(x)>g(x)\\)", "\\(f(x)=g(x)\\)", "Beide Funktionswerte sind positiv."],
-            "fehler": ["Steigungsreihenfolge links vom Schnittpunkt vertauscht", "Gleichheit fälschlich über den Schnittpunkt hinaus angenommen", "Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet"]
+            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Die Steigung von \\(f\\) ist \\(1\\), die von \\(g\\) ist \\(-1\\). Vergleiche \\(f(x)\\) und \\(g(x)\\) für \\(x<2\\).",
+            "antworten": ["\\(f(x)<g(x)\\)","\\(f(x)>g(x)\\)","\\(f(x)=g(x)\\)","Ohne die Funktionsgleichungen nicht entscheidbar"],
+            "fehler": ["Steigungsreihenfolge links vom Schnittpunkt vertauscht","Gleichheit fälschlich über den Schnittpunkt hinaus angenommen","Nicht erkannt, dass Schnittstelle und Steigungen genügen"]
         },
         {
             "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=4\\). Die Steigung von \\(f\\) ist \\(2\\), die von \\(g\\) ist \\(1\\). Wo gilt \\(f(x)>g(x)\\)?",

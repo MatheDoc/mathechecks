@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Ein Kapital wird 3 Jahre mit \\(q_1\\) und danach 4 Jahre mit \\(q_2\\) verzinst. Wie lautet das Endkapital?",
+            "frage": "Ein Kapital \\(K_0\\) wird 3 Jahre mit dem Zinsfaktor \\(q_1\\) und danach 4 Jahre mit dem Zinsfaktor \\(q_2\\) verzinst. Wie lautet das Endkapital?",
             "antworten": ["\\(K_7 = K_0 \\cdot q_1^3 \\cdot q_2^4\\)", "\\(K_7 = K_0 \\cdot (q_1 + q_2)^7\\)", "\\(K_7 = K_0 \\cdot q_1^3 + K_0 \\cdot q_2^4\\)", "\\(K_7 = K_0 \\cdot (q_1 \\cdot q_2)^7\\)"],
             "fehler": ["Zinsfaktoren werden nicht addiert", "Die Phasen bauen aufeinander auf und werden multipliziert, nicht addiert", "Jeder Faktor gilt nur für seine eigene Phasendauer"]
         },
@@ -31,7 +31,7 @@
             ]
         },
         {
-            "frage": "Bei einem Zinssatzwechsel ist der Zinssatz der zweiten Phase gesucht. Welcher Rechenweg ist richtig?",
+            "frage": "Ein Kapital \\(K_0\\) wird \\(n_1\\) Jahre mit dem Zinsfaktor \\(q_1\\) und danach \\(n_2\\) Jahre mit \\(q_2\\) verzinst. Das Endkapital \\(K_n\\) ist bekannt, \\(q_2\\) gesucht. Wie gehst du vor?",
             "antworten": ["Erst \\(K_{n_1}\\) berechnen, dann \\(q_2\\) über die \\(n_2\\)-te Wurzel", "Den Logarithmus der Laufzeit bilden", "Den Durchschnitt der beiden Laufzeiten bilden", "\\(K_n\\) durch \\(K_0\\) teilen und durch die Gesamtlaufzeit dividieren"],
             "fehler": ["Der Logarithmus wird gebraucht, wenn eine Laufzeit gesucht ist", "Laufzeiten sagen nichts über den Zinssatz aus", "Das wäre lineare Verzinsung"]
         },
@@ -74,11 +74,11 @@
             "fehler": ["Multiplikation ist kommutativ", "Multiplikation ist kommutativ", "Das Anfangskapital ist in beiden Fällen ein gemeinsamer Faktor"]
         },
         {
-            "frage": "Ein Kapital wird zuerst 6 Jahre und danach 4 Jahre mit \\(q_2 = 1{,}025\\) verzinst. Nach den ersten 6 Jahren beträgt es 15 600 €. Welcher Ansatz liefert das Endkapital \\(K_{10}\\)?",
+            "frage": "Ein Kapital wird zuerst 6 Jahre und danach 4 Jahre mit dem Zinsfaktor \\(q_2 = 1{,}025\\) verzinst. Nach den ersten 6 Jahren beträgt es 15 600 €. Welcher Ansatz liefert das Endkapital \\(K_{10}\\)?",
             "antworten": ["\\(K_{10} = 15\\,600 \\cdot 1{,}025^4\\)", "\\(K_{10} = 15\\,600 \\cdot 1{,}025 \\cdot 4\\)", "\\(K_{10} = 15\\,600 + 1{,}025^4\\)", "\\(K_{10} = 15\\,600 \\cdot 1{,}025^{10}\\)"],
             "fehler": ["Das wäre lineare Verzinsung", "Zinsfaktor wird multipliziert, nicht addiert", "Der zweite Zinsfaktor gilt nur für 4 Jahre"],
             "vorlage": {
-                "frage": "Ein Kapital wird zuerst [[n1]] Jahre und danach [[n2]] Jahre mit \\(q_2 = [[q]]\\) verzinst. Nach den ersten [[n1]] Jahren beträgt es [[kt]] €. Welcher Ansatz liefert das Endkapital \\(K_{[[n]]}\\)?",
+                "frage": "Ein Kapital wird zuerst [[n1]] Jahre und danach [[n2]] Jahre mit dem Zinsfaktor \\(q_2 = [[q]]\\) verzinst. Nach den ersten [[n1]] Jahren beträgt es [[kt]] €. Welcher Ansatz liefert das Endkapital \\(K_{[[n]]}\\)?",
                 "antworten": ["\\(K_{[[n]]} = [[k]] \\cdot [[q]]^[[n2]]\\)","\\(K_{[[n]]} = [[k]] \\cdot [[q]] \\cdot [[n2]]\\)","\\(K_{[[n]]} = [[k]] + [[q]]^[[n2]]\\)","\\(K_{[[n]]} = [[k]] \\cdot [[q]]^{[[n]]}\\)"],
                 "fehler": ["Das wäre lineare Verzinsung","Zinsfaktor wird multipliziert, nicht addiert","Der zweite Zinsfaktor gilt nur für [[n2]] Jahre"]
             },

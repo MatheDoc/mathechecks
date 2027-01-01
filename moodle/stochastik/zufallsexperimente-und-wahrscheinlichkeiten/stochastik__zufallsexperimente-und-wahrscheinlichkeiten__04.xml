@@ -126,7 +126,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Münze zeigt fünfmal hintereinander Zahl. Wie groß ist die Wahrscheinlichkeit für Kopf beim nächsten Wurf?</p>]]></text>
+      <text><![CDATA[<p>Eine faire Münze zeigt fünfmal hintereinander Zahl. Wie groß ist die Wahrscheinlichkeit für Kopf beim nächsten Wurf?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -158,7 +158,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>größer als \(0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spielerfehlschluss: Ausgleich erwartet</p>]]></text>
+        <text><![CDATA[<p>Ausgleich erwartet, aber die Münze hat kein Gedächtnis</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -179,7 +179,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Würfel zeigt bei 6 000 Würfen 1 500 Sechsen. Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel zeigt bei 6 000 Würfen 1 500 Sechsen. Ist er vermutlich fair? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Er ist vermutlich nicht fair.</p>]]></text>
+      <text><![CDATA[<p>Nein, zu erwarten wären etwa 1 000 Sechsen.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nichts, das kann immer Zufall sein.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Lange Reihe wie eine kurze beurteilt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er ist fair, Abweichungen sind normal.</p>]]></text>
+      <text><![CDATA[<p>Ja, solche Abweichungen sind auch dann normal.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Deutliche Abweichung trotz vieler Würfe übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Jetzt kommen weniger Sechsen.</p>]]></text>
+      <text><![CDATA[<p>Ja, das gleicht sich bei weiteren Würfen aus.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ausgleichsvorstellung</p>]]></text>
+        <text><![CDATA[<p>Ausgleichsvorstellung: Abweichung werde später durch weniger Sechsen ausgeglichen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Nein, ein fairer Würfel zeigt genau 1 000 Sechsen.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Erwarteten Wert als sicher angenommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein fairer Würfel wird 600-mal geworfen. Welche Aussage über die Anzahl der Sechsen ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Ein fairer Würfel wird 600-mal geworfen. Wie viele Sechsen treten dabei auf?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,25 +309,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie liegt ungefähr bei 100, aber selten genau bei 100.</p>]]></text>
+      <text><![CDATA[<p>ungefähr 100, aber selten genau 100</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie beträgt genau 100.</p>]]></text>
+      <text><![CDATA[<p>genau 100</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erwarteten Wert als sicher angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie beträgt mindestens 100.</p>]]></text>
+      <text><![CDATA[<p>mindestens 100</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erwarteten Wert als Untergrenze gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie kann nicht vorhergesagt werden, auch nicht ungefähr.</p>]]></text>
+      <text><![CDATA[<p>Das ist auch ungefähr nicht vorhersagbar.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gesetz der großen Zahlen ignoriert</p>]]></text>
       </feedback>
@@ -338,7 +338,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Würfel zeigt bei 10 Würfen 4 Sechsen. Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel zeigt bei 10 Würfen 4 Sechsen. Ist er deshalb gezinkt? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Nichts Sicheres, 10 Würfe sind zu wenige.</p>]]></text>
+      <text><![CDATA[<p>Das ist offen, 10 Würfe sind zu wenige.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Würfel ist sicher gezinkt.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn fair wären höchstens 2 Sechsen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kurze Reihe überbewertet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\text{Sechs})=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn es gilt \(P(\text{Sechs})=0{,}4\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Relative Häufigkeit einer kurzen Reihe als Wahrscheinlichkeit</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Jetzt kommen weniger Sechsen.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn jetzt kommen weniger Sechsen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ausgleichsvorstellung</p>]]></text>
       </feedback>

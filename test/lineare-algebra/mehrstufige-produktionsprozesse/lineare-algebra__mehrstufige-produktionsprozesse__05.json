@@ -20,11 +20,11 @@
             ]
         },
         {
-            "frage": "Aus \\(2t-4\\ge0\\) und \\(10-t\\ge0\\) folgt welcher zulässige Bereich?",
+            "frage": "Für eine Produktionsmenge \\(t\\) gilt \\(2t-4\\ge0\\) und \\(10-t\\ge0\\). Für welche \\(t\\) sind beide Ungleichungen erfüllt?",
             "antworten": ["\\(2\\le t\\le10\\)", "\\(-2\\le t\\le10\\)", "\\(t\\ge10\\)", "\\(0\\le t\\le8\\)"],
             "fehler": ["Untere Grenze mit falschem Vorzeichen berechnet", "Ungleichungsrichtung der zweiten Bedingung vertauscht", "Konstanten ohne Lösen der Ungleichungen kombiniert"],
             "vorlage": {
-                "frage": "Aus \\([[k]]t-[[ku]]\\ge0\\) und \\([[o]]-t\\ge0\\) folgt welcher zulässige Bereich?",
+                "frage": "Für eine Produktionsmenge \\(t\\) gilt \\([[k]]t-[[ku]]\\ge0\\) und \\([[o]]-t\\ge0\\). Für welche \\(t\\) sind beide Ungleichungen erfüllt?",
                 "antworten": ["\\([[u]]\\le t\\le[[o]]\\)","\\([[nu]]\\le t\\le[[o]]\\)","\\(t\\ge[[o]]\\)","\\(0\\le t\\le[[d]]\\)"]
             },
             "rechnung": {"ku": "k*u", "nu": "-u", "d": "o-u"},
@@ -105,21 +105,21 @@
             "fehler": ["Beide Intervallgrenzen nach außen gerundet", "Untere Grenze nach außen gerundet", "Obere Grenze nach außen gerundet"]
         },
         {
-            "frage": "Für den Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}4+t\\\\8-2t\\\\t\\end{pmatrix}\\) müssen alle Mengen nichtnegativ sein. Welcher Bereich ist zulässig?",
-            "antworten": ["\\(0\\le t\\le4\\)", "\\(-4\\le t\\le4\\)", "\\(0\\le t\\le8\\)", "\\(t\\ge4\\)"],
-            "fehler": ["Bedingung \\(t\\ge0\\) nicht berücksichtigt", "Faktor 2 in der zweiten Komponente übersehen", "Ungleichungsrichtung der zweiten Komponente vertauscht"]
+            "frage": "Für den Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}t\\\\8-2t\\end{pmatrix}\\) müssen alle Mengen nichtnegativ sein. Welcher Bereich ist zulässig?",
+            "antworten": ["\\(0\\le t\\le4\\)","\\(t\\le4\\)","\\(0\\le t\\le8\\)","\\(t\\ge4\\)"],
+            "fehler": ["Bedingung \\(t\\ge0\\) nicht berücksichtigt","Faktor 2 in der zweiten Komponente übersehen","Ungleichungsrichtung der zweiten Komponente vertauscht"]
         },
         {
-            "frage": "Für den Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}5+t\\\\7-t\\end{pmatrix}\\) und die variablen Stückkosten \\(\\vec{k}_v=\\begin{pmatrix}2&3\\end{pmatrix}\\): Wie lauten die gesamten variablen Kosten \\(K_v(t)\\)?",
-            "antworten": ["\\(31-t\\)", "\\(12\\)", "\\(31+t\\)", "\\(26-t\\)"],
-            "fehler": ["Stückkosten nicht angewendet, nur die Mengen addiert", "Vorzeichenfehler beim Zusammenfassen von \\(2t-3t\\)", "Konstantenanteil falsch addiert"]
+            "frage": "Für den Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}5+t\\\\7-t\\end{pmatrix}\\) und die variablen Stückkosten \\(\\vec{k}_v=\\begin{pmatrix}2&3\\end{pmatrix}\\): Wie lautet der Ansatz für die gesamten variablen Kosten \\(K_v(t)\\), ohne ihn zusammenzufassen?",
+            "antworten": ["\\(2(5+t)+3(7-t)\\)", "\\((5+t)+(7-t)\\)", "\\(3(5+t)+2(7-t)\\)", "\\(2(5+t)\\cdot3(7-t)\\)"],
+            "fehler": ["Stückkosten nicht angewendet, nur die Mengen addiert", "Stückkosten den falschen Endprodukten zugeordnet", "Teilkosten multipliziert statt addiert"]
         },
         {
-            "frage": "\\(G(t)=40-5t\\) gilt auf \\([2;6]\\). Bei welchem Randpunkt ist der Gewinn maximal?",
+            "frage": "Der Gewinn \\(G(t)=40-5t\\) gilt auf \\([2;6]\\). Bei welchem Randpunkt ist der Gewinn maximal?",
             "antworten": ["Bei \\(t=2\\)", "Bei \\(t=6\\)", "Bei \\(t=5\\)", "Bei \\(t=0\\)"],
             "fehler": ["Falschen Randpunkt für eine fallende Funktion gewählt", "Betrag der Steigung als Parameter gewählt", "Unzulässigen Randpunkt verwendet"],
             "vorlage": {
-                "frage": "\\(G(t)=[[c]]-[[m]]t\\) gilt auf \\([[[lo]];[[hi]]]\\). Bei welchem Randpunkt ist der Gewinn maximal?",
+                "frage": "Der Gewinn \\(G(t)=[[c]]-[[m]]t\\) gilt auf \\([[[lo]];[[hi]]]\\). Bei welchem Randpunkt ist der Gewinn maximal?",
                 "antworten": ["Bei \\(t=[[lo]]\\)","Bei \\(t=[[hi]]\\)","Bei \\(t=[[m]]\\)","Bei \\(t=0\\)"]
             },
             "varianten": [

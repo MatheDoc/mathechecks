@@ -59,9 +59,9 @@
             ]
         },
         {
-            "frage": "Welche Matrix ist quadratisch?",
-            "antworten": ["eine \\(3\\times3\\)-Matrix", "eine \\(2\\times3\\)-Matrix", "eine \\(3\\times1\\)-Matrix", "eine \\(1\\times3\\)-Matrix"],
-            "fehler": ["Quadratisch mit „mehrere Zeilen“ verwechselt", "Spaltenvektor für quadratisch gehalten", "Zeilenvektor für quadratisch gehalten"]
+            "frage": "Ist eine \\(2\\times3\\)-Matrix quadratisch? Begründe.",
+            "antworten": ["Nein, sie hat verschieden viele Zeilen und Spalten.","Ja, denn sie hat mehrere Zeilen und Spalten.","Nein, denn sie hat keinen Eintrag null.","Ja, denn alle Zeilen sind gleich lang."],
+            "fehler": ["Quadratisch mit „mehrere Zeilen und Spalten“ verwechselt","Form der Matrix an ihren Einträgen festgemacht","Eigenschaft jeder Matrix für quadratisch gehalten"]
         },
         {
             "frage": "Wie heißt eine Matrix mit nur einer Spalte?",

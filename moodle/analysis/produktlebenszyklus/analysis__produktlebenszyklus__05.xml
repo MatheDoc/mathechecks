@@ -20,7 +20,7 @@
       <text>analysis__produktlebenszyklus__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(u(t)\) ist der Umsatz in GE/Jahr, \(t\) in Jahren. Welcher Ausdruck hat die Einheit GE?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der Umsatz in GE/Jahr, \(t\) in Jahren. Welche Einheit hat \(\int_0^4 u(t)\,dt\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\int_0^4 u(t)\,dt\)</p>]]></text>
+      <text><![CDATA[<p>GE</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u(4)\)</p>]]></text>
+      <text><![CDATA[<p>GE/Jahr</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert hat die Einheit GE/Jahr</p>]]></text>
+        <text><![CDATA[<p>Einheit des Funktionswerts übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u'(4)\)</p>]]></text>
+      <text><![CDATA[<p>GE/Jahr²</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableitung hat die Einheit GE/Jahr²</p>]]></text>
+        <text><![CDATA[<p>Durch die Zeit geteilt statt mit ihr multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\frac{u(4)}{4}\)</p>]]></text>
+      <text><![CDATA[<p>Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert durch Zeit hat die Einheit GE/Jahr²</p>]]></text>
+        <text><![CDATA[<p>Einheit der Zeitachse übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__produktlebenszyklus__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz in ME/Monat. Zu welchem Zeitpunkt \(z\) sind seit Markteinführung insgesamt 50 ME abgesetzt? Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz in ME/Monat. Zu welchem Zeitpunkt \(z\) sind seit Markteinführung insgesamt 50 ME abgesetzt? Welche Gleichung löst man dafür?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__produktlebenszyklus__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Welche Formel gehört zum Umsatz vom Ende des 4. bis zum Ende des 9. Jahres?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Welche Formel gibt den Umsatz vom Ende des 4. bis zum Ende des 9. Jahres an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

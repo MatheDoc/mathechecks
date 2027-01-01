@@ -35,19 +35,19 @@
             ]
         },
         {
-            "frage": "Ein parabelförmiger Bogen ist \\(6\\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Welcher Ansatz passt?",
+            "frage": "Ein parabelförmiger Bogen ist \\(6\\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Der Öffnungsfaktor \\(a\\) ist unbekannt. Wie lautet der Ansatz für \\(f(x)\\)?",
             "antworten": ["\\(f(x)=ax^2+6\\)", "\\(f(x)=a(x-6)^2\\)", "\\(f(x)=ax^2-6\\)", "\\(f(x)=a(x+6)^2\\)"],
             "fehler": ["Höhe als Verschiebung nach rechts gedeutet", "Vorzeichen der Höhe falsch", "Höhe als Verschiebung nach links gedeutet"]
         },
         {
-            "frage": "Ein parabelförmiger Bogen ist \\(5\\) m hoch, der Ursprung liegt im höchsten Punkt. Welcher Ansatz passt?",
+            "frage": "Ein parabelförmiger Bogen ist \\(5\\) m hoch, der Ursprung liegt im höchsten Punkt. Der Öffnungsfaktor \\(a\\) ist unbekannt. Wie lautet der Ansatz für \\(f(x)\\)?",
             "antworten": ["\\(f(x)=ax^2\\)", "\\(f(x)=ax^2+5\\)", "\\(f(x)=ax^2-5\\)", "\\(f(x)=a(x-5)^2\\)"],
             "fehler": ["Höhe trotz Ursprung im Scheitelpunkt addiert", "Fußpunkte statt Scheitelpunkt im Ursprung", "Höhe als Verschiebung nach rechts gedeutet"]
         },
         {
-            "frage": "Ein \\(24\\) m breiter Bogen wird durch \\(f(x)=-0{,}25x^2+36\\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen \\(2\\) m vom linken Rand entfernt?",
-            "antworten": ["\\(11\\) m", "\\(35\\) m", "\\(33{,}5\\) m", "\\(61\\) m"],
-            "fehler": ["Abstand vom Rand als \\(x\\)-Koordinate eingesetzt", "nicht quadriert", "Vorzeichen von \\(a\\) übersehen"]
+            "frage": "Ein Bogen ist am Boden \\(24\\) m breit, der Ursprung liegt in der Mitte auf dem Boden. Welche \\(x\\)-Koordinate hat die Stelle, die \\(2\\) m vom rechten Rand entfernt innerhalb des Bogens liegt?",
+            "antworten": ["\\(x=10\\)","\\(x=2\\)","\\(x=22\\)","\\(x=14\\)"],
+            "fehler": ["Abstand vom Rand als \\(x\\)-Koordinate eingesetzt","Ursprung am linken Rand angenommen","Abstand vom Rand nach außen gerechnet"]
         },
         {
             "frage": "Ein Bogen wird durch \\(f(x)=-x^2+9\\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie breit ist er am Boden?",
@@ -76,9 +76,9 @@
             "fehler": ["Abwurfhöhe statt Aufprall", "höchsten Punkt statt Aufprallpunkt bestimmt", "Lösung hinter dem Abwurf gewählt"]
         },
         {
-            "frage": "Ein Tor wird durch \\(f\\) beschrieben (\\(x\\), \\(f(x)\\) in m). Wie prüfst du, ob ein \\(3\\) m hoher und \\(2\\) m breiter Wagen genau in der Mitte durchpasst?",
-            "antworten": ["Höhe des Tors \\(1\\) m neben der Mitte mit \\(3\\) m vergleichen", "Höhe des Tors in der Mitte mit \\(3\\) m vergleichen", "Höhe des Tors \\(2\\) m neben der Mitte mit \\(3\\) m vergleichen", "Breite des Tors am Boden mit \\(2\\) m vergleichen"],
-            "fehler": ["Höhe in der Mitte statt am Rand des Wagens", "ganze statt halbe Breite des Wagens", "nur die Breite geprüft"]
+            "frage": "Ein Tor wird durch \\(f\\) beschrieben (\\(x\\) und \\(f(x)\\) in m), die Mitte liegt bei \\(x=0\\). Ein \\(2\\) m breiter Wagen fährt genau in der Mitte durch. An welcher Stelle vergleichst du die Torhöhe mit der Wagenhöhe?",
+            "antworten": ["bei \\(x=1\\)","bei \\(x=0\\)","bei \\(x=2\\)","bei \\(x=4\\)"],
+            "fehler": ["Höhe in der Mitte statt am Rand des Wagens","Ganze statt halbe Breite des Wagens","Breite des Wagens verdoppelt statt halbiert"]
         },
         {
             "frage": "Ein Tor wird durch \\(f(x)=-0{,}5x^2+8\\) beschrieben, Ursprung in der Mitte auf dem Boden. Wie hoch ist es \\(2\\) m neben der Mitte?",

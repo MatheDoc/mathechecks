@@ -20,7 +20,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei Preisdifferenzierung wird ein Teilmarkt zum höheren Preis \(p_2\) bedient. Welche Gleichung bestimmt die zugehörige Menge \(x_2\)?</p>]]></text>
+      <text><![CDATA[<p>Bei Preisdifferenzierung wird ein Teilmarkt zum höheren Preis \(p_2\) bedient. Welche Gleichung mit der Nachfragefunktion \(p_N\) bestimmt die zugehörige Menge \(x_2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(x_2\) Einheiten wird statt \(p_G\) der Preis \(p_N(x_2)\) verlangt. Welche Zielfunktion beschreibt den zusätzlichen Erlös?</p>]]></text>
+      <text><![CDATA[<p>Für \(x_2\) Einheiten wird statt des Gleichgewichtspreises \(p_G\) der Preis \(p_N(x_2)\) aus der Nachfragefunktion \(p_N\) verlangt. Welche Zielfunktion beschreibt den zusätzlichen Erlös?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Warum ersetzt man in \(A=x_2(p_2-p_G)\) bei festem \(p_G\) den Preis \(p_2\) durch \(p_N(x_2)\)?</p>]]></text>
+      <text><![CDATA[<p>Der zusätzliche Erlös bei Preisdifferenzierung ist \(A=x_2(p_2-p_G)\) mit festem Gleichgewichtspreis \(p_G\). Warum ersetzt man den Preis \(p_2\) durch den Wert \(p_N(x_2)\) der Nachfragefunktion?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(A'(3)=0\) und \(A^{\prime\prime}(3)=-4\). Welche Aussage folgt?</p>]]></text>
+      <text><![CDATA[<p>\(A(x_2)\) ist der zusätzliche Erlös bei Preisdifferenzierung. Es gilt \(A'(3)=0\) und \(A^{\prime\prime}(3)=-4\). Was hat \(A\) bei \(x_2=3\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei \(x_2=3\) hat \(A\) ein lokales Maximum.</p>]]></text>
+      <text><![CDATA[<p>ein lokales Maximum</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_2=3\) hat \(A\) ein lokales Minimum.</p>]]></text>
+      <text><![CDATA[<p>ein lokales Minimum</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negative zweite Ableitung als Tiefpunktbedingung gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei \(x_2=-4\) hat \(A\) ein lokales Maximum.</p>]]></text>
+      <text><![CDATA[<p>eine Wendestelle</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert der zweiten Ableitung als Teilmarktmenge verwendet</p>]]></text>
+        <text><![CDATA[<p>Bedingungen für Extrem- und Wendestelle verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(3)=0\)</p>]]></text>
+      <text><![CDATA[<p>eine Nullstelle</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Notwendige Bedingung mit dem Funktionswert null verwechselt</p>]]></text>
       </feedback>
@@ -444,7 +444,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei Preisdifferenzierung ist die optimale Teilmarktmenge \(x_2\) bestimmt. Wie erhält man danach den Teilmarktpreis?</p>]]></text>
+      <text><![CDATA[<p>Bei Preisdifferenzierung ist die optimale Teilmarktmenge \(x_2\) bestimmt. Wie erhält man danach mit der Nachfragefunktion \(p_N\) den Teilmarktpreis \(p_2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Setze \(p_N(x_2)=10-x_2\) und \(p_G=4\) in \(A(x_2)=x_2(p_N(x_2)-p_G)\) ein. Welche Zielfunktion folgt?</p>]]></text>
+      <text><![CDATA[<p>Die Nachfragefunktion ist \(p_N(x)=10-x\), der Gleichgewichtspreis \(4\) GE/ME. Um wie viel GE/ME liegt der Preis \(p_N(x_2)\) über dem Gleichgewichtspreis?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A(x_2)=x_2\cdot(6-x_2)\)</p>]]></text>
+      <text><![CDATA[<p>\(6-x_2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x_2)=x_2\cdot(14-x_2)\)</p>]]></text>
+      <text><![CDATA[<p>\(14-x_2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleichgewichtspreis addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x_2)=x_2\cdot(x_2-6)\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2-6\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Preisdifferenz in falscher Reihenfolge gebildet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(x_2)=6-x_2\)</p>]]></text>
+      <text><![CDATA[<p>\(6+x_2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor \(x_2\) aus der Flächenformel weggelassen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen von \(x_2\) verloren</p>]]></text>
       </feedback>
     </answer>
   </question>

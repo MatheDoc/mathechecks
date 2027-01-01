@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Gegeben ist \\(K(x)=x^3-4x^2+6x+8\\). Wie lautet die variable Stückkostenfunktion?",
+            "frage": "Gegeben ist die Kostenfunktion \\(K(x)=x^3-4x^2+6x+8\\). Wie lautet die variable Stückkostenfunktion?",
             "antworten": [
                 "\\(k_v(x)=x^2-4x+6\\)",
                 "\\(k_v(x)=x^2-4x+6+\\frac{8}{x}\\)",
@@ -14,7 +14,7 @@
                 "Variable Gesamtkosten nicht durch \\(x\\) geteilt"
             ],
             "vorlage": {
-                "frage": "Gegeben ist \\(K(x)=[[K]]\\). Wie lautet die variable Stückkostenfunktion?",
+                "frage": "Gegeben ist die Kostenfunktion \\(K(x)=[[K]]\\). Wie lautet die variable Stückkostenfunktion?",
                 "antworten": ["\\(k_v(x)=[[r]]\\)","\\(k_v(x)=[[r]]+\\frac{[[d]]}{x}\\)","\\(k_v(x)=[[G]]\\)","\\(k_v(x)=[[V]]\\)"]
             },
             "rechnung": {"K": "term(1,b,c,d)", "r": "term(1,b,c)", "G": "term(3,2*b,c)", "V": "term(1,b,c,0)"},
@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(k_v(x)=x^2-6x+12\\). Wie lautet \\(k_v'(x)\\)?",
+            "frage": "Gegeben ist die variable Stückkostenfunktion \\(k_v(x)=x^2-6x+12\\). Wie lautet ihre Ableitung \\(k_v'(x)\\)?",
             "antworten": [
                 "\\(k_v'(x)=2x-6\\)",
                 "\\(k_v'(x)=x-6\\)",
@@ -42,7 +42,7 @@
                 "Konstanten Term beim Ableiten beibehalten"
             ],
             "vorlage": {
-                "frage": "Gegeben ist \\(k_v(x)=[[T]]\\). Wie lautet \\(k_v'(x)\\)?",
+                "frage": "Gegeben ist die variable Stückkostenfunktion \\(k_v(x)=[[T]]\\). Wie lautet ihre Ableitung \\(k_v'(x)\\)?",
                 "antworten": ["\\(k_v'(x)=[[r]]\\)","\\(k_v'(x)=[[f1]]\\)","\\(k_v'(x)=[[f2]]\\)","\\(k_v'(x)=[[f3]]\\)"]
             },
             "rechnung": {"T": "term(1,-b,c)", "r": "term(2,-b)", "f1": "term(1,-b)", "f2": "term(2,b)", "f3": "term(2,-b)+vz(c)"},
@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(k_v'(x)=2x-6\\). Welche Menge ist \\(x_{BM}\\)?",
+            "frage": "Für die variablen Stückkosten \\(k_v\\) gilt \\(k_v'(x)=2x-6\\). Berechne das Betriebsminimum \\(x_{BM}\\).",
             "antworten": [
                 "\\(3\\)",
                 "\\(-3\\)",
@@ -70,7 +70,7 @@
                 "Koeffizienten von \\(x\\) als Lösung übernommen"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(k_v'(x)=[[T]]\\). Welche Menge ist \\(x_{BM}\\)?",
+                "frage": "Für die variablen Stückkosten \\(k_v\\) gilt \\(k_v'(x)=[[T]]\\). Berechne das Betriebsminimum \\(x_{BM}\\).",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"],
                 "fehler": ["Vorzeichen beim Lösen von \\([[T]]=0\\) vertauscht","Konstanten Term ohne Division durch \\([[a]]\\) übernommen","Koeffizienten von \\(x\\) als Lösung übernommen"]
             },
@@ -91,7 +91,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(x_{BM}=3\\) und \\(k_v(x)=x^2-6x+14\\). Wie groß ist die kurzfristige Preisuntergrenze?",
+            "frage": "Das Betriebsminimum ist \\(x_{BM}=3\\), die variablen Stückkosten sind \\(k_v(x)=x^2-6x+14\\). Wie groß ist die kurzfristige Preisuntergrenze?",
             "antworten": [
                 "\\(5\\)",
                 "\\(9\\)",
@@ -104,7 +104,7 @@
                 "Minuszeichen des linearen Terms beim Einsetzen als Pluszeichen gelesen"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(x_{BM}=[[m]]\\) und \\(k_v(x)=[[T]]\\). Wie groß ist die kurzfristige Preisuntergrenze?",
+                "frage": "Das Betriebsminimum ist \\(x_{BM}=[[m]]\\), die variablen Stückkosten sind \\(k_v(x)=[[T]]\\). Wie groß ist die kurzfristige Preisuntergrenze?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Nur den quadratischen Term \\([[m]]^2\\) berechnet","Konstanten Term als Ergebnis übernommen","Minuszeichen des linearen Terms beim Einsetzen als Pluszeichen gelesen"]
             },
@@ -149,7 +149,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(K^{\\prime\\prime}(x)=6x-12\\). Welche Menge ist \\(x_w\\)?",
+            "frage": "Für eine Kostenfunktion \\(K\\) gilt \\(K^{\\prime\\prime}(x)=6x-12\\). Berechne die Wendestelle \\(x_w\\).",
             "antworten": [
                 "\\(2\\)",
                 "\\(-2\\)",
@@ -162,7 +162,7 @@
                 "Koeffizienten von \\(x\\) als Lösung übernommen"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(K^{\\prime\\prime}(x)=[[T]]\\). Welche Menge ist \\(x_w\\)?",
+                "frage": "Für eine Kostenfunktion \\(K\\) gilt \\(K^{\\prime\\prime}(x)=[[T]]\\). Berechne die Wendestelle \\(x_w\\).",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"],
                 "fehler": ["Vorzeichen beim Lösen von \\([[T]]=0\\) vertauscht","Konstanten Term ohne Division durch \\([[a]]\\) übernommen","Koeffizienten von \\(x\\) als Lösung übernommen"]
             },
@@ -183,7 +183,7 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(K(x)=x^3-3x^2+5x+4\\). Wie lautet die Grenzkostenfunktion?",
+            "frage": "Gegeben ist die Kostenfunktion \\(K(x)=x^3-3x^2+5x+4\\). Wie lautet die Grenzkostenfunktion?",
             "antworten": [
                 "\\(K'(x)=3x^2-6x+5\\)",
                 "\\(K'(x)=x^2-3x+5\\)",
@@ -196,7 +196,7 @@
                 "Fixkosten beim Ableiten beibehalten"
             ],
             "vorlage": {
-                "frage": "Gegeben ist \\(K(x)=[[T]]\\). Wie lautet die Grenzkostenfunktion?",
+                "frage": "Gegeben ist die Kostenfunktion \\(K(x)=[[T]]\\). Wie lautet die Grenzkostenfunktion?",
                 "antworten": ["\\(K'(x)=[[r]]\\)","\\(K'(x)=[[f1]]\\)","\\(K'(x)=[[f2]]\\)","\\(K'(x)=[[f3]]\\)"]
             },
             "rechnung": {"T": "term(1,b,c,d)", "r": "term(3,2*b,c)", "f1": "term(1,b,c)", "f2": "term(3,-2*b,c)", "f3": "term(3,2*b,c)+vz(d)"},
@@ -211,7 +211,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(k'(x)=2x-6-\\frac{32}{x^2}\\). Welche Menge ist \\(x_{BO}\\)?",
+            "frage": "Für die Stückkosten \\(k\\) gilt \\(k'(x)=2x-6-\\frac{32}{x^2}\\). Wie groß ist das Betriebsoptimum \\(x_{BO}\\)?",
             "antworten": [
                 "\\(4\\)",
                 "\\(3\\)",
@@ -224,7 +224,7 @@
                 "Fixkosten als Menge übernommen"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(k'(x)=[[T]]-\\frac{[[d]]}{x^2}\\). Welche Menge ist \\(x_{BO}\\)?",
+                "frage": "Für die Stückkosten \\(k\\) gilt \\(k'(x)=[[T]]-\\frac{[[d]]}{x^2}\\). Wie groß ist das Betriebsoptimum \\(x_{BO}\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[d]]\\)"]
             },
             "rechnung": {"T": "term(2,-b)", "d": "r*r*(2*r-b)", "f1": "b/2"},
@@ -240,7 +240,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(x_{BM}=3\\), \\(x_{BO}=4\\), \\(k(3)=9\\) und \\(k(4)=7\\). Wie groß ist die langfristige Preisuntergrenze?",
+            "frage": "Das Betriebsminimum liegt bei \\(3\\) ME, das Betriebsoptimum bei \\(4\\) ME. Für die Stückkosten in GE/ME gilt \\(k(3)=9\\) und \\(k(4)=7\\). Wie groß ist die langfristige Preisuntergrenze?",
             "antworten": [
                 "\\(7\\)",
                 "\\(9\\)",
@@ -253,7 +253,7 @@
                 "Menge und Stückkostenwert addiert"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(x_{BM}=[[m]]\\), \\(x_{BO}=[[x]]\\), \\(k([[m]])=[[z]]\\) und \\(k([[x]])=[[y]]\\). Wie groß ist die langfristige Preisuntergrenze?",
+                "frage": "Das Betriebsminimum liegt bei \\([[m]]\\) ME, das Betriebsoptimum bei \\([[x]]\\) ME. Für die Stückkosten in GE/ME gilt \\(k([[m]])=[[z]]\\) und \\(k([[x]])=[[y]]\\). Wie groß ist die langfristige Preisuntergrenze?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "y", "f1": "z", "f2": "x", "f3": "x+y"},

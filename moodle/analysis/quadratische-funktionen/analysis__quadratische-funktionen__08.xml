@@ -497,7 +497,7 @@
       <text>analysis__quadratische-funktionen__08-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2+2\) und \(g(x)=2x^2-2\). Welche Gleichung entsteht beim Gleichsetzen?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=x^2+2\) und \(g(x)=2x^2-2\). Berechne die \(x\)-Koordinaten der Schnittpunkte.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x^2+2=2x^2-2\)</p>]]></text>
+      <text><![CDATA[<p>\(x=-2\) und \(x=2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x^2+2=0\)</p>]]></text>
+      <text><![CDATA[<p>nur \(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Nullstellen von \(f\) angesetzt</p>]]></text>
+        <text><![CDATA[<p>Negative Lösung vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2x^2-2=0\)</p>]]></text>
+      <text><![CDATA[<p>\(x=-4\) und \(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Nullstellen von \(g\) angesetzt</p>]]></text>
+        <text><![CDATA[<p>Aus \(x^2=4\) keine Wurzel gezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x+2=2x-2\)</p>]]></text>
+      <text><![CDATA[<p>nur \(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadrate in beiden Funktionstermen verloren</p>]]></text>
+        <text><![CDATA[<p>Konstante Summanden nicht beachtet</p>]]></text>
       </feedback>
     </answer>
   </question>

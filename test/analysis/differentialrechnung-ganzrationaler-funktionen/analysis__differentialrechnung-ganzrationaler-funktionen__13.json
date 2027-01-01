@@ -65,9 +65,9 @@
             ]
         },
         {
-            "frage": "Die Funktion \\(f\\) ist auf \\([0;\\infty)\\) definiert, und es gilt \\(f(x)\\to-\\infty\\) für \\(x\\to\\infty\\). Was folgt für ein globales Minimum auf \\([0;\\infty)\\)?",
-            "antworten": ["Es gibt kein globales Minimum.", "Der Grenzwert \\(-\\infty\\) ist das globale Minimum.", "Am linken Rand liegt immer das globale Minimum.", "Das globale Minimum liegt im Inneren des Intervalls."],
-            "fehler": ["\\(-\\infty\\) fälschlich als angenommenen Funktionswert behandelt", "Unendlichkeitsverhalten ignoriert und den Rand pauschal gewählt", "Inneren Tiefpunkt trotz unbeschränkt fallender Werte als globales Minimum angesehen"]
+            "frage": "Die Funktion \\(f\\) ist auf \\([0;\\infty)\\) definiert, und es gilt \\(f(x)\\to-\\infty\\) für \\(x\\to\\infty\\). Hat \\(f\\) dort ein globales Minimum? Begründe.",
+            "antworten": ["Nein, die Funktionswerte werden beliebig klein.","Ja, es ist \\(-\\infty\\).","Ja, es liegt am linken Rand.","Ja, es liegt im Inneren des Intervalls."],
+            "fehler": ["\\(-\\infty\\) fälschlich als angenommenen Funktionswert behandelt","Unendlichkeitsverhalten ignoriert und den Rand pauschal gewählt","Inneren Tiefpunkt trotz unbeschränkt fallender Werte als globales Minimum angesehen"]
         },
         {
             "frage": "Welche globalen Extrema besitzt \\(f(x)=x^2\\) auf \\(\\mathbb{R}\\)?",
@@ -80,9 +80,9 @@
             "fehler": ["Randstellen vergessen und Lösung außerhalb des Intervalls verwendet", "Lösung außerhalb des Intervalls nicht aussortiert", "Randstellen vergessen"]
         },
         {
-            "frage": "Auf \\([0;\\infty)\\) hat \\(f\\) nur den Hochpunkt \\(H(2\\mid 5)\\) als Extrempunkt. Es gilt \\(f(0)=1\\) und \\(f(x)\\to-\\infty\\) für \\(x\\to\\infty\\). Welche Aussage stimmt?",
-            "antworten": ["Das globale Maximum ist \\(5\\), ein globales Minimum existiert nicht.", "Das globale Maximum ist \\(5\\), das globale Minimum ist \\(1\\).", "Das globale Minimum ist \\(1\\), ein globales Maximum existiert nicht.", "Es gibt weder ein globales Maximum noch ein globales Minimum."],
-            "fehler": ["Randwert als Minimum gewählt, obwohl die Funktionswerte unter jede Grenze fallen", "Verhalten für \\(x\\to\\infty\\) mit wachsenden Funktionswerten verwechselt", "Aus der unbeschränkten Seite geschlossen, dass auch das Maximum fehlt"]
+            "frage": "Auf \\([0;\\infty)\\) hat \\(f\\) nur den Hochpunkt \\(H(2\\mid 5)\\) als Extrempunkt. Es gilt \\(f(0)=1\\) und \\(f(x)\\to-\\infty\\) für \\(x\\to\\infty\\). Welche globalen Extremwerte hat \\(f\\)?",
+            "antworten": ["globales Maximum \\(5\\), kein globales Minimum","globales Maximum \\(5\\), globales Minimum \\(1\\)","globales Minimum \\(1\\), kein globales Maximum","weder ein globales Maximum noch ein globales Minimum"],
+            "fehler": ["Randwert als Minimum gewählt, obwohl die Funktionswerte unter jede Grenze fallen","Verhalten für \\(x\\to\\infty\\) mit wachsenden Funktionswerten verwechselt","Aus der unbeschränkten Seite geschlossen, dass auch das Maximum fehlt"]
         }
     ]
 }

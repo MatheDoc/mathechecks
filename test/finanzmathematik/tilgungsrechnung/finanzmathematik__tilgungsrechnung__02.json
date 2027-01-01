@@ -6,31 +6,31 @@
             "fehler": ["Das ist die Barwertformel mit \\(K_0\\) statt \\(r\\)", "Das ist die Zinseszinsformel", "Das wäre eine zinslose Ratenzahlung"]
         },
         {
-            "frage": "Welcher Zusammenhang besteht zwischen Annuität und erster Tilgung?",
+            "frage": "Welcher Zusammenhang besteht zwischen der Annuität \\(A\\) und der ersten Tilgung \\(T_1\\) eines Annuitätendarlehens?",
             "antworten": ["\\(A = T_1 \\cdot q^n\\)", "\\(A = T_1 + q^n\\)", "\\(A = T_1 \\cdot n\\)", "\\(A = \\dfrac{T_1}{q^n}\\)"],
             "fehler": ["Der Zusammenhang ist multiplikativ", "Die Laufzeit steht im Exponenten", "\\(T_1\\) wird aufgezinst, nicht abgezinst"]
         },
         {
-            "frage": "Wie wird die Tilgung des ersten Jahres berechnet?",
+            "frage": "Wie wird bei einem Annuitätendarlehen die Tilgung \\(T_1\\) des ersten Jahres berechnet?",
             "antworten": ["\\(T_1 = A - K_0 \\cdot \\frac{p}{100}\\)", "\\(T_1 = A + K_0 \\cdot \\frac{p}{100}\\)", "\\(T_1 = K_0 \\cdot \\frac{p}{100}\\)", "\\(T_1 = \\dfrac{A}{n}\\)"],
             "fehler": ["Zinsen werden von der Annuität abgezogen", "Das sind die Zinsen des ersten Jahres", "Die Tilgung ist nicht gleichmäßig verteilt"]
         },
         {
-            "frage": "Die Annuität ist gegeben, gesucht ist die Darlehenssumme \\(K_0\\). Wie geht man vor?",
+            "frage": "Die Annuität \\(A\\) ist gegeben, gesucht ist die Darlehenssumme \\(K_0\\). Wie geht man vor?",
             "antworten": ["Den Bruch \\(\\frac{q^n \\cdot (q-1)}{q^n - 1}\\) ausrechnen und \\(A\\) dadurch teilen", "\\(A\\) mit \\(n\\) multiplizieren", "\\(A\\) durch \\(q^n\\) teilen", "Den Logarithmus bilden"],
             "fehler": ["Das ignoriert die Zinsen", "Das ist nur die Abzinsung einer einzelnen Zahlung", "Der Logarithmus wird bei gesuchtem \\(n\\) gebraucht"]
         },
         {
-            "frage": "Bei einem Annuitätendarlehen sind \\(K_0\\), \\(p\\) und \\(A\\) bekannt, die Laufzeit ist gesucht. Welche Schritte führen zum Ziel?",
+            "frage": "Bei einem Annuitätendarlehen sind Darlehenssumme \\(K_0\\), Zinssatz \\(p\\) und Annuität \\(A\\) bekannt, die Laufzeit ist gesucht. Welche Schritte führen zum Ziel?",
             "antworten": ["\\(T_1\\) berechnen, dann \\(q^n = \\frac{A}{T_1}\\) und \\(n = \\log_q(A/T_1)\\)", "\\(n = \\frac{K_0}{A}\\)", "\\(n = \\frac{A}{K_0}\\)", "Die \\(n\\)-te Wurzel ziehen"],
             "fehler": ["Das ignoriert die Zinsen", "Das ergibt keine sinnvolle Zahl", "Wurzel löst nach der Basis auf"]
         },
         {
-            "frage": "\\(K_0 = 100\\,000\\) €, \\(p = 4\\,\\%\\), \\(A = 9\\,000\\) €. Wie groß ist \\(T_1\\)?",
+            "frage": "Ein Annuitätendarlehen über \\(100\\,000\\) € wird mit \\(4\\,\\%\\) verzinst, die Annuität beträgt \\(9\\,000\\) €. Wie hoch ist die Tilgung im 1. Jahr?",
             "antworten": ["\\(5\\,000\\) €", "\\(4\\,000\\) €", "\\(9\\,000\\) €", "\\(13\\,000\\) €"],
             "fehler": ["Das sind die Zinsen des ersten Jahres", "Zinsen wurden nicht abgezogen", "Zinsen wurden addiert"],
             "vorlage": {
-                "frage": "\\(K_0 = [[k]]\\) €, \\(p = [[p]]\\,\\%\\), \\(A = [[a]]\\) €. Wie groß ist \\(T_1\\)?",
+                "frage": "Ein Annuitätendarlehen über \\([[k]]\\) € wird mit \\([[p]]\\,\\%\\) verzinst, die Annuität beträgt \\([[a]]\\) €. Wie hoch ist die Tilgung im 1. Jahr?",
                 "antworten": ["\\([[t]]\\) €","\\([[z]]\\) €","\\([[a]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"t": "a-k*p/100", "z": "k*p/100", "f3": "a+k*p/100"},
@@ -45,9 +45,9 @@
             ]
         },
         {
-            "frage": "Was gilt für die Annuität im Vergleich zu den Zinsen des ersten Jahres?",
-            "antworten": ["Sie muss größer sein, sonst sinkt die Schuld nie", "Sie muss kleiner sein", "Sie muss gleich groß sein", "Es gibt keinen Zusammenhang"],
-            "fehler": ["Dann würde die Schuld wachsen", "Dann bliebe die Schuld konstant", "Nur wenn A die Zinsen übersteigt, wird getilgt"]
+            "frage": "Muss die Annuität eines Darlehens größer sein als die Zinsen des ersten Jahres? Begründe.",
+            "antworten": ["Ja, sonst sinkt die Schuld nicht.","Nein, sie muss kleiner sein als die Zinsen.","Nein, sie muss genau so groß sein wie die Zinsen.","Nein, beide Größen sind unabhängig voneinander."],
+            "fehler": ["Dann würde die Schuld wachsen","Dann bliebe die Schuld konstant","Nur wenn A die Zinsen übersteigt, wird getilgt"]
         },
         {
             "frage": "Was passiert mit der Annuität, wenn bei gleicher Darlehenssumme und gleichem Zinssatz die Laufzeit verlängert wird?",

@@ -338,7 +338,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die mittlere Änderungsrate auf einem Intervall ist negativ. Welche Aussage folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Die mittlere Änderungsrate von \(f\) auf \([a;b]\) ist negativ. Fällt der Graph von \(f\) dann im ganzen Intervall? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Funktionswert nimmt im Intervall insgesamt ab.</p>]]></text>
+      <text><![CDATA[<p>Nicht unbedingt, sicher ist nur \(f(b)&lt;f(a)\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Funktionswert ist überall im Intervall negativ.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn alle Funktionswerte sind negativ.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der Änderungsrate mit Vorzeichen der Funktionswerte verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph fällt an jeder Stelle des Intervalls.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn die Steigung ist überall negativ.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negative mittlere Änderung fälschlich als durchgehend fallenden Verlauf gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Intervallgrenzen sind beide negativ.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(a\) und \(b\) sind negativ.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der Änderungsrate auf die Intervallgrenzen übertragen</p>]]></text>
       </feedback>

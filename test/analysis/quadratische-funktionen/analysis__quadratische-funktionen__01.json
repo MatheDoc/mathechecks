@@ -21,9 +21,9 @@
             "fehler": ["Kriterium für lineare Funktionen", "Kriterium für exponentielles Wachstum", "Gleiche Funktionswerte hat nur eine konstante Funktion."]
         },
         {
-            "frage": "Welche Funktion ist quadratisch?",
-            "antworten": ["\\(f(x)=x(4-x)\\)", "\\(f(x)=(x+3)^2-x^2\\)", "\\(f(x)=2^x\\)", "\\(f(x)=3x+9\\)"],
-            "fehler": ["Quadrat in der Klammer gesehen, \\(x^2\\) hebt sich aber weg", "Exponentialfunktion mit Potenz verwechselt", "lineare Funktion"]
+            "frage": "Ist \\(f(x)=x(4-x)\\) eine quadratische Funktion? Begründe.",
+            "antworten": ["Ja, ausmultipliziert ergibt sich \\(-x^2+4x\\).","Nein, denn es kommt kein \\(x^2\\) vor.","Nein, denn \\(f(x)\\) ist ein Produkt.","Ja, denn der Term enthält eine Klammer."],
+            "fehler": ["Term nicht ausmultipliziert","Faktorisierte Form nicht als quadratisch erkannt","Klammer statt der höchsten Potenz als Merkmal verwendet"]
         },
         {
             "frage": "Welcher Zusammenhang liegt bei \\(f(x)=(x+5)^2-x^2\\) vor?",
@@ -36,9 +36,9 @@
             "fehler": ["proportionalen Zusammenhang angenommen", "additiv statt multiplikativ gedacht", "In das neue Quadrat passt das alte viermal."]
         },
         {
-            "frage": "Welcher Zusammenhang ist quadratisch?",
-            "antworten": ["Flächeninhalt eines Kreises in Abhängigkeit vom Radius", "Umfang eines Kreises in Abhängigkeit vom Radius", "Preis in Abhängigkeit von der Menge bei festem Stückpreis", "Kontostand bei jährlich 3 % Zinsen in Abhängigkeit von der Zeit"],
-            "fehler": ["Umfang wächst linear mit dem Radius", "proportionaler, also linearer Zusammenhang", "exponentielles Wachstum"]
+            "frage": "Der Flächeninhalt eines Kreises hängt vom Radius \\(r\\) ab. Ist dieser Zusammenhang quadratisch? Begründe.",
+            "antworten": ["Ja, denn \\(A(r)=\\pi r^2\\).","Nein, denn \\(A(r)=2\\pi r\\).","Nein, denn ein Kreis ist kein Quadrat.","Ja, denn \\(A(r)=2\\pi r\\)."],
+            "fehler": ["Flächeninhalt mit Umfang verwechselt","Quadratisch auf die Form der Figur bezogen","Faktor \\(2\\) mit dem Exponenten \\(2\\) verwechselt"]
         },
         {
             "frage": "Für \\(f(x)=ax^2+bx+c\\) gilt \\(a=0\\). Welche Art von Funktion liegt vor?",

@@ -25,9 +25,9 @@
             ]
         },
         {
-            "frage": "Bei welcher Funktion ist die pq-Formel der schnellste Weg zu den Nullstellen?",
-            "antworten": ["\\(f(x)=x^2+6x-2\\)", "\\(f(x)=3x^2+11x\\)", "\\(f(x)=4x^2-28\\)", "\\(f(x)=0{,}5(x-7)^2-3\\)"],
-            "fehler": ["Fehlendes Absolutglied nicht erkannt: \\(x\\) ausklammern ist schneller", "Fehlendes \\(x\\)-Glied nicht erkannt: nach \\(x^2\\) auflösen ist schneller", "Scheitelpunktform nicht genutzt: nach dem Quadrat auflösen ist schneller"]
+            "frage": "Die Nullstellen von \\(f(x)=x^2+6x-2\\) sind gesucht. Welches Verfahren führt direkt zum Ziel?",
+            "antworten": ["pq-Formel","\\(x\\) ausklammern","nach \\(x^2\\) auflösen und Wurzel ziehen","Satz vom Nullprodukt direkt anwenden"],
+            "fehler": ["Absolutglied \\(-2\\) übersehen","\\(x\\)-Glied \\(6x\\) übersehen","Summe für ein Produkt gehalten"]
         },
         {
             "frage": "Welche Nullstellen hat \\(f(x)=3x(x-4)\\)?",

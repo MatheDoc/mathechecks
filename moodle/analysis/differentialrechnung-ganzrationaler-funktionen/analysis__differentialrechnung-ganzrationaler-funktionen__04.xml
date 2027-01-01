@@ -391,7 +391,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Tangente an den Graphen von \(f\) im Punkt \(P(1 \mid 2)\) hat die Steigung \(1\). Welche Gleichung hat die Normale in \(P\)?</p>]]></text>
+      <text><![CDATA[<p>Die Tangente in einem Punkt des Graphen von \(f\) verläuft waagrecht. Wie verläuft die Normale in diesem Punkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(n(x)=-x+3\)</p>]]></text>
+      <text><![CDATA[<p>senkrecht, also parallel zur y-Achse</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n(x)=-x+1\)</p>]]></text>
+      <text><![CDATA[<p>ebenfalls waagrecht</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenfehler beim Auflösen nach \(b\)</p>]]></text>
+        <text><![CDATA[<p>Normale mit Tangente gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n(x)=x+1\)</p>]]></text>
+      <text><![CDATA[<p>mit der Steigung \(-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Tangente statt Normale aufgestellt</p>]]></text>
+        <text><![CDATA[<p>Beziehung \(m_t\cdot m_n=-1\) trotz \(m_t=0\) angewendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n(x)=-x+2\)</p>]]></text>
+      <text><![CDATA[<p>mit der Steigung \(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(y\)-Wert des Punkts als \(b\) übernommen</p>]]></text>
+        <text><![CDATA[<p>Steigung der Tangente um eins erhöht</p>]]></text>
       </feedback>
     </answer>
   </question>

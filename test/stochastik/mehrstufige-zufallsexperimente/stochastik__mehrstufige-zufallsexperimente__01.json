@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Von einem Knoten gehen zwei Äste ab. Ein Ast hat die Wahrscheinlichkeit \\(0{,}3\\). Welche Wahrscheinlichkeit hat der andere?",
+            "frage": "Von einem Knoten eines Baumdiagramms gehen zwei Äste ab. Ein Ast hat die Wahrscheinlichkeit \\(0{,}3\\). Welche Wahrscheinlichkeit hat der andere?",
             "antworten": ["\\(0{,}7\\)", "\\(0{,}3\\)", "\\(1{,}3\\)", "\\(0{,}09\\)"],
             "fehler": ["Gegebenen Wert unverändert übernommen", "Gegebenen Wert zu 1 addiert", "Gegebenen Wert quadriert"],
             "vorlage": {
-                "frage": "Von einem Knoten gehen zwei Äste ab. Ein Ast hat die Wahrscheinlichkeit \\([[p]]\\). Welche Wahrscheinlichkeit hat der andere?",
+                "frage": "Von einem Knoten eines Baumdiagramms gehen zwei Äste ab. Ein Ast hat die Wahrscheinlichkeit \\([[p]]\\). Welche Wahrscheinlichkeit hat der andere?",
                 "antworten": ["\\([[r]]\\)","\\([[p]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "1-p", "f2": "1+p", "f3": "p*p"},
@@ -20,16 +20,16 @@
             ]
         },
         {
-            "frage": "Welche Summe haben alle Wahrscheinlichkeiten, die von demselben Knoten ausgehen?",
+            "frage": "Welche Summe haben in einem Baumdiagramm die Wahrscheinlichkeiten aller Äste, die von demselben Knoten ausgehen?",
             "antworten": ["\\(1\\)", "\\(0\\)", "\\(0{,}5\\)", "\\(2\\)"],
             "fehler": ["Wahrscheinlichkeiten fälschlich als Gegensätze mit Summe 0 behandelt", "Wert eines fairen Zweigs verallgemeinert", "Anzahl der Äste mit ihrer Wahrscheinlichkeit verwechselt"]
         },
         {
-            "frage": "Ein Pfad hat die Astwahrscheinlichkeiten \\(0{,}4\\) und \\(0{,}5\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
+            "frage": "Ein Pfad im Baumdiagramm hat die Astwahrscheinlichkeiten \\(0{,}4\\) und \\(0{,}5\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
             "antworten": ["\\(0{,}2\\)", "\\(0{,}9\\)", "\\(0{,}45\\)", "\\(0{,}1\\)"],
             "fehler": ["Astwahrscheinlichkeiten addiert", "Ziffern ohne Multiplikation zusammengesetzt", "Astwahrscheinlichkeiten subtrahiert"],
             "vorlage": {
-                "frage": "Ein Pfad hat die Astwahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
+                "frage": "Ein Pfad im Baumdiagramm hat die Astwahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a+b/10", "f3": "abs(a-b)"},
@@ -44,7 +44,7 @@
             ]
         },
         {
-            "frage": "Welche Rechnung gehört zur Pfadmultiplikationsregel?",
+            "frage": "Was besagt die Pfadmultiplikationsregel?",
             "antworten": ["Wahrscheinlichkeiten entlang eines Pfades multiplizieren", "Wahrscheinlichkeiten entlang eines Pfades addieren", "Alle Pfadendwahrscheinlichkeiten multiplizieren", "Die erste Wahrscheinlichkeit von der zweiten abziehen"],
             "fehler": ["Pfadmultiplikation mit Pfadaddition verwechselt", "Verschiedene vollständige Pfade miteinander multipliziert", "Ohne sachlichen Grund eine Differenz gebildet"]
         },
@@ -86,11 +86,11 @@
             ]
         },
         {
-            "frage": "Ein Pfad hat nacheinander die Wahrscheinlichkeiten \\(0{,}5\\), \\(0{,}4\\) und \\(0{,}2\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
+            "frage": "Ein Pfad im Baumdiagramm hat nacheinander die Wahrscheinlichkeiten \\(0{,}5\\), \\(0{,}4\\) und \\(0{,}2\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
             "antworten": ["\\(0{,}04\\)", "\\(1{,}1\\)", "\\(0{,}1\\)", "\\(0{,}08\\)"],
             "fehler": ["Alle Astwahrscheinlichkeiten addiert", "Nur ersten und letzten Ast multipliziert", "Mittleren und letzten Ast multipliziert, ersten Ast vergessen"],
             "vorlage": {
-                "frage": "Ein Pfad hat nacheinander die Wahrscheinlichkeiten \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
+                "frage": "Ein Pfad im Baumdiagramm hat nacheinander die Wahrscheinlichkeiten \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a*b*c", "f1": "a+b+c", "f2": "a*c", "f3": "b*c"},
@@ -104,7 +104,7 @@
             ]
         },
         {
-            "frage": "Bei zwei fairen Münzwürfen: Wie groß ist die Wahrscheinlichkeit des Pfades Kopf–Zahl?",
+            "frage": "Eine faire Münze wird zweimal geworfen. Wie groß ist die Wahrscheinlichkeit für erst Kopf, dann Zahl?",
             "antworten": ["\\(0{,}25\\)", "\\(0{,}5\\)", "\\(1\\)", "\\(0{,}75\\)"],
             "fehler": ["Nur einen Münzwurf berücksichtigt", "Astwahrscheinlichkeiten addiert", "Eine Pfadwahrscheinlichkeit zu einem Einzelast addiert"]
         },
@@ -127,7 +127,7 @@
             ]
         },
         {
-            "frage": "Welche Aussage über die Pfadendwahrscheinlichkeiten eines vollständigen Baumdiagramms ist richtig?",
+            "frage": "Welche Eigenschaft haben die Pfadendwahrscheinlichkeiten eines vollständigen Baumdiagramms?",
             "antworten": ["Ihre Summe ist \\(1\\)", "Jede Pfadendwahrscheinlichkeit ist \\(1\\)", "Ihr Produkt ist \\(1\\)", "Sie müssen alle gleich groß sein"],
             "fehler": ["Gesamtsumme mit jedem Einzelwert verwechselt", "Summenregel fälschlich als Produktregel formuliert", "Gleichverteilung ohne Grundlage angenommen"]
         }

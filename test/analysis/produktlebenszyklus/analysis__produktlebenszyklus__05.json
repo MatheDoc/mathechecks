@@ -1,9 +1,9 @@
 {
     "fragen": [
         {
-            "frage": "\\(u(t)\\) ist der Umsatz in GE/Jahr, \\(t\\) in Jahren. Welcher Ausdruck hat die Einheit GE?",
-            "antworten": ["\\(\\int_0^4 u(t)\\,dt\\)", "\\(u(4)\\)", "\\(u'(4)\\)", "\\(\\frac{u(4)}{4}\\)"],
-            "fehler": ["Funktionswert hat die Einheit GE/Jahr", "Ableitung hat die Einheit GE/Jahr²", "Funktionswert durch Zeit hat die Einheit GE/Jahr²"]
+            "frage": "\\(u(t)\\) ist der Umsatz in GE/Jahr, \\(t\\) in Jahren. Welche Einheit hat \\(\\int_0^4 u(t)\\,dt\\)?",
+            "antworten": ["GE","GE/Jahr","GE/Jahr²","Jahre"],
+            "fehler": ["Einheit des Funktionswerts übernommen","Durch die Zeit geteilt statt mit ihr multipliziert","Einheit der Zeitachse übernommen"]
         },
         {
             "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Welche Formel gibt den Gesamtumsatz vom Ende des 2. bis zum Ende des 5. Jahres an?",
@@ -41,7 +41,7 @@
             ]
         },
         {
-            "frage": "\\(a(t)\\) ist der monatliche Absatz in ME/Monat. Zu welchem Zeitpunkt \\(z\\) sind seit Markteinführung insgesamt 50 ME abgesetzt? Welcher Ansatz passt?",
+            "frage": "\\(a(t)\\) ist der monatliche Absatz in ME/Monat. Zu welchem Zeitpunkt \\(z\\) sind seit Markteinführung insgesamt 50 ME abgesetzt? Welche Gleichung löst man dafür?",
             "antworten": ["\\(\\int_0^z a(t)\\,dt=50\\)", "\\(a(z)=50\\)", "\\(\\int_0^{50} a(t)\\,dt=z\\)", "\\(a'(z)=50\\)"],
             "fehler": ["Monatlichen Absatz statt Gesamtabsatz gleichgesetzt", "Zielwert und obere Grenze vertauscht", "Änderungsrate statt Gesamtabsatz gleichgesetzt"]
         },
@@ -75,7 +75,7 @@
             "fehler": ["Funktionswert mit dem Gesamtumsatz eines Zeitraums verwechselt", "Funktionswert mit dem Durchschnitt eines Zeitraums verwechselt", "Funktionswert mit einer Änderungsrate verwechselt"]
         },
         {
-            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Welche Formel gehört zum Umsatz vom Ende des 4. bis zum Ende des 9. Jahres?",
+            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Welche Formel gibt den Umsatz vom Ende des 4. bis zum Ende des 9. Jahres an?",
             "antworten": ["\\(\\int_4^9 u(t)\\,dt\\)", "\\(\\int_0^9 u(t)\\,dt\\)", "\\(\\int_4^5 u(t)\\,dt\\)", "\\(u(9)-u(4)\\)"],
             "fehler": ["Untere Grenze 0 statt 4 gewählt", "Zeitspanne 5 fälschlich als obere Grenze eingesetzt", "Differenz der Randwerte statt Umsatz im Zeitraum gebildet"]
         }

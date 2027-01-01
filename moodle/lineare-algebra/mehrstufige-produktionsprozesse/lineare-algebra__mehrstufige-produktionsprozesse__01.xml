@@ -20,7 +20,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfeil von R2 zu Z1 trägt den Wert 3. Welcher Eintrag in \(RZ\) gehört dazu?</p>]]></text>
+      <text><![CDATA[<p>In einem Verflechtungsdiagramm trägt der Pfeil von Rohstoff R2 zu Zwischenprodukt Z1 den Wert 3. Wie lautet der zugehörige Eintrag der Rohstoff-Zwischenprodukt-Matrix \(RZ\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfeil von Z3 zu E2 trägt den Wert 4. Welcher Eintrag in \(ZE\) gehört dazu?</p>]]></text>
+      <text><![CDATA[<p>In einem Verflechtungsdiagramm trägt der Pfeil von Zwischenprodukt Z3 zu Endprodukt E2 den Wert 4. Wie lautet der zugehörige Eintrag der Zwischenprodukt-Endprodukt-Matrix \(ZE\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwischen R1 und Z2 gibt es keinen Pfeil. Welcher Matrixeintrag folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>In einem Verflechtungsdiagramm gibt es keinen Pfeil von Rohstoff R1 zu Zwischenprodukt Z2. Wie lautet der zugehörige Eintrag der Rohstoff-Zwischenprodukt-Matrix \(RZ\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -162,15 +162,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((ZE)_{1,2}=0\)</p>]]></text>
+      <text><![CDATA[<p>\((RZ)_{1,2}=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Produktionsstufe gewählt</p>]]></text>
+        <text><![CDATA[<p>Fehlenden Bedarf als eine ME gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((RZ)_{1,2}=1\)</p>]]></text>
+      <text><![CDATA[<p>Der Eintrag bleibt leer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehlenden Pfeil als Bedarf von einer ME gedeutet</p>]]></text>
+        <text><![CDATA[<p>Fehlenden Bedarf nicht als null eingetragen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \((RZ)_{3,1}=5\). Welcher Pfeil wird dadurch beschrieben?</p>]]></text>
+      <text><![CDATA[<p>In der Rohstoff-Zwischenprodukt-Matrix \(RZ\) gilt \((RZ)_{3,1}=5\). Welchen Pfeil beschreibt dieser Eintrag im Verflechtungsdiagramm?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfeil R3 → Z2 mit Wert 1 wird in welcher Position eingetragen?</p>]]></text>
+      <text><![CDATA[<p>In einem Verflechtungsdiagramm führt ein Pfeil von Rohstoff R3 zu Zwischenprodukt Z2. In welcher Zeile und Spalte der Rohstoff-Zwischenprodukt-Matrix \(RZ\) steht sein Wert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>3. Zeile, 2. Spalte von \(RZ\)</p>]]></text>
+      <text><![CDATA[<p>3. Zeile, 2. Spalte</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>2. Zeile, 3. Spalte von \(RZ\)</p>]]></text>
+      <text><![CDATA[<p>2. Zeile, 3. Spalte</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zeile und Spalte vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>3. Zeile, 2. Spalte von \(ZE\)</p>]]></text>
+      <text><![CDATA[<p>3. Zeile, 3. Spalte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Produktionsmatrix gewählt</p>]]></text>
+        <text><![CDATA[<p>Nummer des Rohstoffs auch für die Spalte verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>2. Zeile, 1. Spalte von \(RZ\)</p>]]></text>
+      <text><![CDATA[<p>2. Zeile, 2. Spalte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfeilwert als Spaltennummer verwendet</p>]]></text>
+        <text><![CDATA[<p>Nummer des Zwischenprodukts auch für die Zeile verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \((RZ)_{2,3}=4\). Was bedeutet dieser Eintrag?</p>]]></text>
+      <text><![CDATA[<p>In der Rohstoff-Zwischenprodukt-Matrix \(RZ\) gilt \((RZ)_{2,3}=4\). Was bedeutet dieser Eintrag?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \((ZE)_{1,2}=3\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>In der Zwischenprodukt-Endprodukt-Matrix \(ZE\) gilt \((ZE)_{1,2}=3\). Was bedeutet dieser Eintrag?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Information enthält die 2. Zeile von \(RZ\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Information enthält die 2. Zeile der Rohstoff-Zwischenprodukt-Matrix \(RZ\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Information enthält die 3. Spalte von \(ZE\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Information enthält die 3. Spalte der Zwischenprodukt-Endprodukt-Matrix \(ZE\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RZ\) hat das Format \(3\times2\). Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Die Rohstoff-Zwischenprodukt-Matrix \(RZ\) hat das Format \(3\times2\). Wie viele Rohstoffe und Zwischenprodukte gibt es?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Es gibt 3 Rohstoffarten und 2 Zwischenproduktarten.</p>]]></text>
+      <text><![CDATA[<p>3 Rohstoffe und 2 Zwischenprodukte</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt 2 Rohstoffarten und 3 Zwischenproduktarten.</p>]]></text>
+      <text><![CDATA[<p>2 Rohstoffe und 3 Zwischenprodukte</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zeilen und Spalten vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt 3 Zwischenproduktarten und 2 Endproduktarten.</p>]]></text>
+      <text><![CDATA[<p>6 Rohstoffe und 2 Zwischenprodukte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedeutung von \(ZE\) statt \(RZ\) verwendet</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Einträge als Anzahl der Rohstoffe gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für jedes Zwischenprodukt werden genau 3 ME Rohstoff benötigt.</p>]]></text>
+      <text><![CDATA[<p>3 Rohstoffe und 6 Zwischenprodukte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Matrixformat als Mengenangabe gedeutet</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Einträge als Anzahl der Zwischenprodukte gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -285,7 +285,7 @@
       <text>stochastik__binomialverteilung__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei 30 unabhängigen Schüssen ist die Trefferchance jedes Mal \(0{,}4\). Welche Aussage prüft die Konstanz?</p>]]></text>
+      <text><![CDATA[<p>Bei 30 unabhängigen Schüssen ist die Trefferchance jedes Mal \(0{,}4\). Welche Bedingung der Binomialverteilung steckt in „jedes Mal \(0{,}4\)“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für jeden Schuss gilt dieselbe Trefferwahrscheinlichkeit \(0{,}4\).</p>]]></text>
+      <text><![CDATA[<p>gleichbleibende Trefferwahrscheinlichkeit</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es fallen genau zwölf Treffer.</p>]]></text>
+      <text><![CDATA[<p>feste Versuchsanzahl</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erwartete Trefferzahl als sichere Trefferzahl gedeutet</p>]]></text>
+        <text><![CDATA[<p>Konstante Wahrscheinlichkeit mit der Anzahl der Schüsse verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt 30 verschiedene Trefferwahrscheinlichkeiten.</p>]]></text>
+      <text><![CDATA[<p>genau zwei Ausgänge je Versuch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanz in ihr Gegenteil verkehrt</p>]]></text>
+        <text><![CDATA[<p>Konstante Wahrscheinlichkeit mit der Einteilung in Treffer und Niete verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nach einem Treffer endet der Versuch.</p>]]></text>
+      <text><![CDATA[<p>mindestens zwölf Treffer</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine nicht gegebene Abbruchregel ergänzt</p>]]></text>
+        <text><![CDATA[<p>Erwartete Trefferzahl als Bedingung gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__binomialverteilung__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Änderung macht zehn Ziehungen aus einer Urne eher binomialgeeignet?</p>]]></text>
+      <text><![CDATA[<p>Aus einer Urne wird zehnmal ohne Zurücklegen gezogen. Was musst du ändern, damit die Anzahl der roten Kugeln binomialverteilt ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Nach jeder Ziehung wird die Kugel zurückgelegt.</p>]]></text>
+      <text><![CDATA[<p>jede Kugel nach dem Ziehen zurücklegen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Ziehung endet beim ersten Treffer.</p>]]></text>
+      <text><![CDATA[<p>nur bis zur ersten roten Kugel ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Feste Versuchsanzahl durch Abbruchregel zerstört</p>]]></text>
+        <text><![CDATA[<p>Feste Versuchsanzahl durch eine Abbruchregel zerstört</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es werden gleichzeitig verschieden viele Kugeln gezogen.</p>]]></text>
+      <text><![CDATA[<p>alle zehn Kugeln gleichzeitig ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichartige Einzelversuche aufgegeben</p>]]></text>
+        <text><![CDATA[<p>Gleichzeitiges Ziehen entspricht dem Ziehen ohne Zurücklegen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Treffer werden nicht gezählt.</p>]]></text>
+      <text><![CDATA[<p>häufiger als zehnmal ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die benötigte Trefferanzahl als Zufallsgröße entfernt</p>]]></text>
+        <text><![CDATA[<p>Versuchsanzahl statt der Trefferwahrscheinlichkeit geändert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>stochastik__binomialverteilung__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage gehört nicht zu den Bedingungen einer Binomialverteilung?</p>]]></text>
+      <text><![CDATA[<p>Muss bei einer Binomialverteilung mindestens ein Treffer auftreten? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Es muss mindestens ein Treffer auftreten.</p>]]></text>
+      <text><![CDATA[<p>Nein, auch \(X=0\) ist ein möglicher Wert.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Versuchsanzahl ist fest.</p>]]></text>
+      <text><![CDATA[<p>Ja, sonst wäre \(X\) nicht definiert.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Den Wert \(0\) für die Trefferzahl ausgeschlossen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Ja, denn die Trefferwahrscheinlichkeit ist größer als \(0\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Mögliche Treffer als sichere Treffer gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Nein, denn die Versuchsanzahl ist nicht fest.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die feste Versuchsanzahl fälschlich verworfen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Pro Versuch gibt es Treffer oder Niete.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Die Zweiteilung in Treffer und Niete fälschlich verworfen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Trefferwahrscheinlichkeit ist konstant.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Die konstante Trefferwahrscheinlichkeit fälschlich verworfen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1461,7 +1461,7 @@
       <text>stochastik__binomialverteilung__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Würfel wird 20-mal geworfen, Treffer bedeutet „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel wird 20-mal geworfen, Treffer bedeutet „Sechs“. Gesucht ist die Wahrscheinlichkeit für höchstens drei Sechsen. Gib den Ansatz mit \(n\) und \(p\) an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1625,7 +1625,7 @@
       <text>stochastik__binomialverteilung__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Einzelwahrscheinlichkeits-Histogramm hat bei \(k=3\) die Balkenhöhe \(0{,}24\). Was ist \(P(X=3)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der Einzelwahrscheinlichkeiten \(P(X=k)\) hat der Balken bei \(k=3\) die Höhe \(0{,}24\). Wie groß ist \(P(X=3)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1678,7 +1678,7 @@
       <text>stochastik__binomialverteilung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Einzelbalken bei \(k=2,3,4\) haben die Höhen \(0{,}15;0{,}25;0{,}20\). Wie groß ist \(P(2\leq X\leq4)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der Einzelwahrscheinlichkeiten \(P(X=k)\) haben die Balken bei \(k=2,3,4\) die Höhen \(0{,}15;0{,}25;0{,}20\). Wie groß ist \(P(2\leq X\leq4)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1731,7 +1731,7 @@
       <text>stochastik__binomialverteilung__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Einzelbalken bei \(k=5,6,7\) sind \(0{,}18;0{,}12;0{,}05\). Wie groß ist \(P(X\geq6)\), wenn für größere \(k\) keine Balkenhöhe mehr positiv ist?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der Einzelwahrscheinlichkeiten \(P(X=k)\) haben die Balken bei \(k=5,6,7\) die Höhen \(0{,}18;0{,}12;0{,}05\). Wie groß ist \(P(X\geq6)\), wenn es für größere \(k\) keine Balken gibt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1784,7 +1784,7 @@
       <text>stochastik__binomialverteilung__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Einzelbalken bei \(k=0,1,2\) sind \(0{,}10;0{,}30;0{,}40\). Wie groß ist \(P(X&lt;2)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der Einzelwahrscheinlichkeiten \(P(X=k)\) haben die Balken bei \(k=0,1,2\) die Höhen \(0{,}10;0{,}30;0{,}40\). Wie groß ist \(P(X&lt;2)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1890,7 +1890,7 @@
       <text>stochastik__binomialverteilung__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Einzelbalken: bei \(k=1\) Höhe \(0{,}2\), bei \(k=2\) Höhe \(0{,}3\). Wie groß ist \(P(1\leq X&lt;3)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der Einzelwahrscheinlichkeiten \(P(X=k)\) hat der Balken bei \(k=1\) die Höhe \(0{,}2\) und der bei \(k=2\) die Höhe \(0{,}3\). Wie groß ist \(P(1\leq X&lt;3)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1943,7 +1943,7 @@
       <text>stochastik__binomialverteilung__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Einzelbalken: \(P(X=0)=0{,}1\), \(P(X=1)=0{,}4\), \(P(X=2)=0{,}3\). Wie groß ist \(P(X\leq1)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der Einzelwahrscheinlichkeiten \(P(X=k)\) haben die Balken bei \(k=0,1,2\) die Höhen \(0{,}1;0{,}4;0{,}3\). Wie groß ist \(P(X\leq1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>stochastik__binomialverteilung__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Einzelbalken bei \(k=3\) und \(k=4\) haben die Höhen \(0{,}22\) und \(0{,}18\). Welche Summe liefert \(P(3\leq X\leq4)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der Einzelwahrscheinlichkeiten \(P(X=k)\) haben die Balken bei \(k=4\) und \(k=5\) die Höhen \(0{,}22\) und \(0{,}18\). Wie groß ist die Wahrscheinlichkeit, dass \(X\) weder \(4\) noch \(5\) ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2020,27 +2020,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}22+0{,}18\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}22-0{,}18\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelbalken subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Wahrscheinlichkeit des Gegenereignisses angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1-0{,}22\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}78\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit eines Balkens gebildet</p>]]></text>
+        <text><![CDATA[<p>Nur den ersten Balken abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}22\cdot0{,}18\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}82\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelbalken multipliziert</p>]]></text>
+        <text><![CDATA[<p>Nur den zweiten Balken abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2049,7 +2049,7 @@
       <text>stochastik__binomialverteilung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die einzigen positiven Einzelbalken liegen bei \(k=0,1,2\) mit Höhen \(0{,}25;0{,}50;0{,}25\). Wie groß ist \(P(X&gt;0)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der Einzelwahrscheinlichkeiten \(P(X=k)\) gibt es nur Balken bei \(k=0,1,2\) mit den Höhen \(0{,}25;0{,}50;0{,}25\). Wie groß ist \(P(X&gt;0)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2102,7 +2102,7 @@
       <text>stochastik__binomialverteilung__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Balken werden für \(P(2&lt;X\leq5)\) in einer Einzeldarstellung addiert?</p>]]></text>
+      <text><![CDATA[<p>Welche Balken addierst du für \(P(2&lt;X\leq5)\) in einem Histogramm der Einzelwahrscheinlichkeiten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2160,7 +2160,7 @@
       <text>stochastik__binomialverteilung__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein kumulierter Balken bei \(k=4\) hat die Höhe \(0{,}70\). Was bedeutet sie?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) hat der Balken bei \(k=4\) die Höhe \(0{,}70\). Was bedeutet das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2213,7 +2213,7 @@
       <text>stochastik__binomialverteilung__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Kumulierte Höhen: \(0{,}55\) bei \(k=3\) und \(0{,}75\) bei \(k=4\). Wie groß ist \(P(X=4)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) beträgt die Balkenhöhe \(0{,}55\) bei \(k=3\) und \(0{,}75\) bei \(k=4\). Wie groß ist \(P(X=4)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2266,7 +2266,7 @@
       <text>stochastik__binomialverteilung__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die kumulierte Höhe bei \(k=5\) ist \(0{,}82\). Wie groß ist \(P(X\geq6)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) hat der Balken bei \(k=5\) die Höhe \(0{,}82\). Wie groß ist \(P(X\geq6)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>stochastik__binomialverteilung__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Kumulierte Höhen: \(0{,}25\) bei \(k=1\) und \(0{,}80\) bei \(k=4\). Wie groß ist \(P(2\leq X\leq4)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) beträgt die Balkenhöhe \(0{,}25\) bei \(k=1\) und \(0{,}80\) bei \(k=4\). Wie groß ist \(P(2\leq X\leq4)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2372,7 +2372,7 @@
       <text>stochastik__binomialverteilung__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Höhen braucht man für \(P(X=7)\) in einer kumulierten Darstellung?</p>]]></text>
+      <text><![CDATA[<p>Welche Balkenhöhen brauchst du für \(P(X=7)\), wenn nur ein Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) gegeben ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2425,7 +2425,7 @@
       <text>stochastik__binomialverteilung__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die kumulierte Höhe bei \(k=2\) ist \(0{,}40\). Wie groß ist \(P(X&gt;2)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) hat der Balken bei \(k=2\) die Höhe \(0{,}40\). Wie groß ist \(P(X&gt;2)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>stochastik__binomialverteilung__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Kumulierte Höhen: \(0{,}10\) bei \(k=0\) und \(0{,}35\) bei \(k=1\). Wie groß ist \(P(X=1)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) beträgt die Balkenhöhe \(0{,}10\) bei \(k=0\) und \(0{,}35\) bei \(k=1\). Wie groß ist \(P(X=1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2531,7 +2531,7 @@
       <text>stochastik__binomialverteilung__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Kumulierte Höhen: \(0{,}60\) bei \(k=4\) und \(0{,}95\) bei \(k=8\). Wie groß ist \(P(5\leq X\leq8)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) beträgt die Balkenhöhe \(0{,}60\) bei \(k=4\) und \(0{,}95\) bei \(k=8\). Wie groß ist \(P(5\leq X\leq8)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2584,7 +2584,7 @@
       <text>stochastik__binomialverteilung__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Warum nehmen kumulierte Balkenhöhen mit wachsendem \(k\) nicht ab?</p>]]></text>
+      <text><![CDATA[<p>Warum nehmen die Balkenhöhen in einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) mit wachsendem \(k\) nicht ab?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>stochastik__binomialverteilung__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die kumulierte Höhe bei \(k=6\) ist \(0{,}92\). Welcher Ausdruck liefert \(P(X\geq7)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Histogramm der kumulierten Wahrscheinlichkeiten \(P(X\leq k)\) hat der Balken bei \(k=6\) die Höhe \(0{,}92\). Welcher Ausdruck liefert \(P(X\geq7)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2695,7 +2695,7 @@
       <text>stochastik__binomialverteilung__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz passt zur Frage: Wie oft muss bei Trefferchance \(0{,}4\) mindestens versucht werden, damit mindestens 6 Treffer mit Wahrscheinlichkeit mindestens \(0{,}5\) auftreten?</p>]]></text>
+      <text><![CDATA[<p>Bei der Trefferwahrscheinlichkeit \(0{,}4\) sollen mit einer Wahrscheinlichkeit von mindestens \(0{,}5\) mindestens 6 Treffer auftreten. Welche Versuchsanzahl \(n\) ist gesucht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2719,27 +2719,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Kleinstes \(n\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>das kleinste \(n\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(p\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>das größte \(n\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchtes \(n\) durch \(p\) ersetzt</p>]]></text>
+        <text><![CDATA[<p>Mindestanzahl mit Höchstanzahl verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Größtes \(k\) mit \(P(X\geq k)\geq0{,}5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gegebene Grenze 6 als gesucht behandelt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(n\) mit \(P(X\leq6)\geq0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>das kleinste \(n\) mit \(P(X\leq6)\geq0{,}5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Mindestens 6 mit höchstens 6 verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>das kleinste \(n\) mit \(P(X\geq6)\leq0{,}5\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Mindestwahrscheinlichkeit mit Höchstwahrscheinlichkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2748,7 +2748,7 @@
       <text>stochastik__binomialverteilung__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz bestimmt den Mindestanteil \(p\), sodass höchstens 12 Treffer mit Wahrscheinlichkeit höchstens \(0{,}2\) auftreten?</p>]]></text>
+      <text><![CDATA[<p>Höchstens 12 Treffer sollen mit einer Wahrscheinlichkeit von höchstens \(0{,}2\) auftreten. Schreibe diese Bedingung als Ungleichung für die Trefferzahl \(X\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2772,27 +2772,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Kleinstes \(p\) mit \(P(X\leq12)\leq0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\leq12)\leq0{,}2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(n\) mit \(P(X\leq12)\leq0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\geq12)\leq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchtes \(p\) durch \(n\) ersetzt</p>]]></text>
+        <text><![CDATA[<p>Höchstens 12 Treffer mit mindestens 12 Treffern verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Größtes \(k\) mit \(P(X\leq k)\leq0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\leq12)\geq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegebene Grenze als gesucht behandelt</p>]]></text>
+        <text><![CDATA[<p>Höchstwahrscheinlichkeit mit Mindestwahrscheinlichkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(p\) mit \(P(X\geq12)\leq0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X&lt;12)\leq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höchstens mit mindestens verwechselt</p>]]></text>
+        <text><![CDATA[<p>Den Wert 12 ausgeschlossen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2801,7 +2801,7 @@
       <text>stochastik__binomialverteilung__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz passt zu „höchstens wie viele Treffer mit Wahrscheinlichkeit mindestens \(0{,}75\)“?</p>]]></text>
+      <text><![CDATA[<p>Mit einer Wahrscheinlichkeit von mindestens \(0{,}75\) sollen höchstens \(k\) Treffer auftreten. Schreibe diese Bedingung als Ungleichung für die Trefferzahl \(X\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2825,27 +2825,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Kleinstes \(k\) mit \(P(X\leq k)\geq0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\leq k)\geq0{,}75\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(n\) mit \(P(X\leq k)\geq0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\geq k)\geq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchte Grenze durch Versuchsanzahl ersetzt</p>]]></text>
+        <text><![CDATA[<p>Höchstens \(k\) Treffer mit mindestens \(k\) Treffern verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Kleinstes \(p\) mit \(P(X\leq k)\geq0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X\leq k)\leq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchte Grenze durch Trefferwahrscheinlichkeit ersetzt</p>]]></text>
+        <text><![CDATA[<p>Mindestwahrscheinlichkeit mit Höchstwahrscheinlichkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Größtes \(k\) mit \(P(X\geq k)\geq0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P(X=k)\geq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höchstens-Ereignis mit Mindestens-Ereignis vertauscht</p>]]></text>
+        <text><![CDATA[<p>Höchstens \(k\) Treffer mit genau \(k\) Treffern verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2854,7 +2854,7 @@
       <text>stochastik__binomialverteilung__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei festem \(p\) und festem \(k\): Wie verändert sich \(P(X\geq k)\) typischerweise, wenn \(n\) wächst?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Wie verändert sich \(P(X\geq k)\) bei fester Trefferwahrscheinlichkeit \(p\) und festem \(k\), wenn die Versuchsanzahl \(n\) wächst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2907,7 +2907,7 @@
       <text>stochastik__binomialverteilung__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei festem \(n,k\): Wie verändert sich \(P(X\leq k)\), wenn \(p\) wächst?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Wie verändert sich \(P(X\leq k)\) bei fester Versuchsanzahl \(n\) und festem \(k\), wenn die Trefferwahrscheinlichkeit \(p\) wächst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2960,7 +2960,7 @@
       <text>stochastik__binomialverteilung__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei festem \(n,p\): Wie verändert sich \(P(X\geq k)\), wenn \(k\) wächst?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Wie verändert sich \(P(X\geq k)\) bei fester Versuchsanzahl \(n\) und Trefferwahrscheinlichkeit \(p\), wenn \(k\) wächst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3013,7 +3013,7 @@
       <text>stochastik__binomialverteilung__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das kleinste \(n\) mit \(P(X\geq12)\geq0{,}30\). Für \(n=23\) gilt \(0{,}28\), für \(n=24\) gilt \(0{,}35\). Welches \(n\) passt?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Gesucht ist die kleinste Versuchsanzahl \(n\) mit \(P(X\geq12)\geq0{,}30\). Für \(n=23\) gilt \(0{,}28\), für \(n=24\) gilt \(0{,}35\). Wie groß ist \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3066,7 +3066,7 @@
       <text>stochastik__binomialverteilung__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das kleinste \(p\) in Hundertstelschritten mit \(P(X\leq10)\leq0{,}30\). Für \(p=0{,}16\) gilt \(0{,}33\), für \(p=0{,}17\) gilt \(0{,}25\). Welches \(p\) passt?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Gesucht ist die kleinste Trefferwahrscheinlichkeit \(p\) in Hundertstelschritten mit \(P(X\leq10)\leq0{,}30\). Für \(p=0{,}16\) gilt \(0{,}33\), für \(p=0{,}17\) gilt \(0{,}25\). Wie groß ist \(p\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3119,7 +3119,7 @@
       <text>stochastik__binomialverteilung__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das größte \(k\) mit \(P(X\geq k)\geq0{,}80\). Für \(k=4\) gilt \(0{,}89\), für \(k=5\) gilt \(0{,}77\). Welches \(k\) passt?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Gesucht ist das größte \(k\) mit \(P(X\geq k)\geq0{,}80\). Für \(k=4\) gilt \(0{,}89\), für \(k=5\) gilt \(0{,}77\). Wie groß ist \(k\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3172,7 +3172,7 @@
       <text>stochastik__binomialverteilung__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist das größte \(n\) mit \(P(X\leq5)\geq0{,}70\). Für \(n=17\) gilt \(0{,}73\), für \(n=18\) gilt \(0{,}68\). Welches \(n\) passt?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt. Gesucht ist die größte Versuchsanzahl \(n\) mit \(P(X\leq5)\geq0{,}70\). Für \(n=17\) gilt \(0{,}73\), für \(n=18\) gilt \(0{,}68\). Wie groß ist \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4300,7 +4300,7 @@
       <text>stochastik__binomialverteilung__09-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es ist \(\mu=10{,}5\). Welche noch ungerundeten Grenzen gehören zu „Abweichung höchstens 4“?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße \(X\) hat den Erwartungswert \(\mu=10{,}5\). \(X\) soll höchstens \(4\) davon abweichen. Welche ungerundeten Grenzen ergeben sich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4353,7 +4353,7 @@
       <text>stochastik__binomialverteilung__09-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es ist \(\mu=8{,}2\). Welche ganzzahlige Umgebung gehört zur absoluten Abweichung höchstens \(1{,}5\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße \(X\) hat den Erwartungswert \(\mu=8{,}2\). Welche ganzzahligen Werte weichen höchstens \(1{,}5\) davon ab?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4406,7 +4406,7 @@
       <text>stochastik__binomialverteilung__09-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es ist \(\mu=12\). Wie weit sind die Grenzen einer relativen \(20\,\%\)-Umgebung von \(\mu\) entfernt?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße \(X\) hat den Erwartungswert \(\mu=12\). Wie weit sind die Grenzen einer relativen \(20\,\%\)-Umgebung von \(\mu\) entfernt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4459,7 +4459,7 @@
       <text>stochastik__binomialverteilung__09-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für ganzzahliges \(X\): Welche Grenzen folgen bei \(\mu=15\) und höchstens \(10\,\%\) Abweichung?</p>]]></text>
+      <text><![CDATA[<p>Eine ganzzahlige Zufallsgröße \(X\) hat den Erwartungswert \(\mu=15\) und soll höchstens \(10\,\%\) davon abweichen. Welche Grenzen ergeben sich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4512,7 +4512,7 @@
       <text>stochastik__binomialverteilung__09-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Grenzen hat eine relative \(r\)-Umgebung von \(\mu\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Grenzen hat eine relative \(r\)-Umgebung des Erwartungswerts \(\mu\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4565,7 +4565,7 @@
       <text>stochastik__binomialverteilung__09-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es ist \(\mu=10\) und \(\sigma=2\). Welche Grenzen hat die \(2\sigma\)-Umgebung?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße \(X\) hat den Erwartungswert \(\mu=10\) und die Standardabweichung \(\sigma=2\). Welche Grenzen hat die \(2\sigma\)-Umgebung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4618,7 +4618,7 @@
       <text>stochastik__binomialverteilung__09-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für ganzzahliges \(X\): Welche Grenzen folgen aus \(4{,}37\leq X\leq15{,}63\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße \(X\) nimmt nur ganze Zahlen an, und es gilt \(4{,}37\leq X\leq15{,}63\). Welche ganzzahligen Grenzen ergeben sich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4671,7 +4671,7 @@
       <text>stochastik__binomialverteilung__09-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es ist \(\mu=12{,}5\) und \(\sigma=1{,}5\). Welche ganzzahligen Grenzen hat die \(2\sigma\)-Umgebung?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße \(X\) hat den Erwartungswert \(\mu=12{,}5\) und die Standardabweichung \(\sigma=1{,}5\). Welche ganzzahligen Grenzen hat die \(2\sigma\)-Umgebung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4724,7 +4724,7 @@
       <text>stochastik__binomialverteilung__09-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es ist \(\mu=10\). Welche ganzzahligen Werte gehören zu „um mindestens 3 vom Erwartungswert abweichen“?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße \(X\) hat den Erwartungswert \(\mu=10\). Welche ganzzahligen Werte weichen mindestens \(3\) davon ab?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4777,7 +4777,7 @@
       <text>stochastik__binomialverteilung__09-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welches Ereignis ist das Gegenereignis zu \(|X-\mu|\leq4\)?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist eine Zufallsgröße mit dem Erwartungswert \(\mu\). Welches Ereignis ist das Gegenereignis zu \(|X-\mu|\leq4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

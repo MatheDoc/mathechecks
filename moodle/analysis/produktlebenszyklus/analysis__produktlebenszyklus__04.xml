@@ -232,7 +232,7 @@
       <text>analysis__produktlebenszyklus__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz. \(a\) steigt auf \([0;3]\) mit \(a(1)=2\), \(a(2)=4\) und \(a(3)=7\) ME/Monat. Die Monatsbalken mit der Höhe am rechten Rand ergeben zusammen 13 ME. Was folgt für \(\int_0^3 a(t)\,dt\)?</p>]]></text>
+      <text><![CDATA[<p>Der monatliche Absatz \(a(t)\) steigt auf \([0;3]\). Die Fläche unter dem Graphen wird durch drei Balken angenähert, deren Höhe jeweils am rechten Rand abgelesen wird. Ist die Balkensumme zu groß oder zu klein?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>kleiner als 13 ME</p>]]></text>
+      <text><![CDATA[<p>zu groß, die Balken ragen über den Graphen hinaus</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>größer als 13 ME</p>]]></text>
+      <text><![CDATA[<p>zu klein, die Balken liegen unter dem Graphen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Lage der Balken zum Graphen falsch eingeschätzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>genau 13 ME</p>]]></text>
+      <text><![CDATA[<p>weder noch, die Summe ist genau der Gesamtabsatz</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Balkensumme für den genauen Wert gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>kleiner als 7 ME</p>]]></text>
+      <text><![CDATA[<p>zu klein, denn es sind nur drei Balken</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert am Rand als Gesamtabsatz genommen</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Balken statt ihrer Lage betrachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__produktlebenszyklus__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz. Auf \([3;7]\) liegt der Graph von \(a\) zwischen 8 und 10 ME/Monat. Welcher Wert kommt für \(\int_3^7 a(t)\,dt\) in Frage?</p>]]></text>
+      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz. Auf \([3;7]\) liegt der Graph von \(a\) zwischen 8 und 10 ME/Monat. In welchem Bereich liegt \(\int_3^7 a(t)\,dt\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>36 ME</p>]]></text>
+      <text><![CDATA[<p>zwischen 32 und 40 ME</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>9 ME</p>]]></text>
+      <text><![CDATA[<p>zwischen 8 und 10 ME</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die mittlere Höhe angegeben</p>]]></text>
+        <text><![CDATA[<p>Nur die Höhe ohne die Breite des Intervalls angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>20 ME</p>]]></text>
+      <text><![CDATA[<p>zwischen 56 und 70 ME</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit falscher Breite 2 gerechnet</p>]]></text>
+        <text><![CDATA[<p>Mit der oberen Grenze 7 statt der Breite 4 gerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>50 ME</p>]]></text>
+      <text><![CDATA[<p>zwischen 24 und 30 ME</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Obergrenze \(4\cdot 10=40\) überschritten</p>]]></text>
+        <text><![CDATA[<p>Mit der unteren Grenze 3 statt der Breite 4 gerechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__produktlebenszyklus__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz, \(t\) in Monaten. Die Fläche unter dem Graphen von \(a\) ist über \([3;6]\) größer als über \([0;3]\). Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>\(a(t)\) ist der monatliche Absatz, \(t\) in Monaten. Die Fläche unter dem Graphen von \(a\) ist über \([3;6]\) größer als über \([0;3]\). Was bedeutet das für den Absatz?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

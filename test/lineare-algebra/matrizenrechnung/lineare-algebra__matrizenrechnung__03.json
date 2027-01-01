@@ -23,16 +23,16 @@
             ]
         },
         {
-            "frage": "\\(A\\) ist eine \\(2\\times3\\)-Matrix und \\(B\\) eine \\(2\\times2\\)-Matrix. Welche Aussage zu \\(A\\cdot B\\) stimmt?",
-            "antworten": ["\\(A\\cdot B\\) ist nicht definiert.", "\\(A\\cdot B\\) hat die Dimension \\(2\\times2\\).", "\\(A\\cdot B\\) hat die Dimension \\(3\\times2\\).", "\\(A\\cdot B\\) hat die Dimension \\(2\\times3\\)."],
-            "fehler": ["Nicht übereinstimmende innere Dimensionen übersehen", "Äußere Dimensionen trotz undefiniertem Produkt verwendet", "Dimension von \\(A\\) trotz undefiniertem Produkt übernommen"]
+            "frage": "\\(A\\) ist eine \\(2\\times3\\)-Matrix und \\(B\\) eine \\(2\\times2\\)-Matrix. Welche Dimension hat \\(A\\cdot B\\)?",
+            "antworten": ["keine, das Produkt ist nicht definiert","\\(2\\times2\\)","\\(3\\times2\\)","\\(2\\times3\\)"],
+            "fehler": ["Nicht übereinstimmende innere Dimensionen übersehen","Äußere Dimensionen trotz undefiniertem Produkt verwendet","Dimension von \\(A\\) trotz undefiniertem Produkt übernommen"]
         },
         {
-            "frage": "Für \\(A=\\begin{pmatrix}1&2\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}3\\\\4\\end{pmatrix}\\): Wie groß ist \\(A\\cdot B\\)?",
+            "frage": "Gegeben sind \\(A=\\begin{pmatrix}1&2\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}3\\\\4\\end{pmatrix}\\). Berechne \\(A\\cdot B\\).",
             "antworten": ["\\(11\\)", "\\(10\\)", "\\(8\\)", "\\(\\begin{pmatrix}3&8\\end{pmatrix}\\)"],
             "fehler": ["Einträge nur addiert", "Nur zweites Produkt berücksichtigt", "Elementweise Produkte nicht zum Skalarprodukt addiert"],
             "vorlage": {
-                "frage": "Für \\(A=\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}[[c]]\\\\[[d]]\\end{pmatrix}\\): Wie groß ist \\(A\\cdot B\\)?",
+                "frage": "Gegeben sind \\(A=\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}[[c]]\\\\[[d]]\\end{pmatrix}\\). Berechne \\(A\\cdot B\\).",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\(\\begin{pmatrix}[[p]]&[[q]]\\end{pmatrix}\\)"]
             },
             "rechnung": {"r": "a*c+b*d", "f1": "a+b+c+d", "f2": "b*d", "p": "a*c", "q": "b*d"},
@@ -65,19 +65,19 @@
             ]
         },
         {
-            "frage": "Der Eintrag \\((A\\cdot B)_{23}\\) entsteht aus welcher Kombination?",
+            "frage": "Aus welcher Zeile und welcher Spalte der Matrizen \\(A\\) und \\(B\\) entsteht der Eintrag \\((A\\cdot B)_{23}\\)?",
             "antworten": ["2. Zeile von \\(A\\) und 3. Spalte von \\(B\\)", "2. Spalte von \\(A\\) und 3. Zeile von \\(B\\)", "3. Zeile von \\(A\\) und 2. Spalte von \\(B\\)", "2. Zeile von \\(B\\) und 3. Spalte von \\(A\\)"],
             "fehler": ["Zeile und Spalte vertauscht", "Zeilen- und Spaltennummer vertauscht", "Reihenfolge der Faktoren vertauscht"]
         },
         {
-            "frage": "Welche Aussage gilt im Allgemeinen für Matrizenprodukte?",
-            "antworten": ["\\(A\\cdot B\\neq B\\cdot A\\)", "\\(A\\cdot B=B\\cdot A\\)", "\\(A\\cdot B=A+B\\)", "\\(A\\cdot B\\) ist immer definiert"],
-            "fehler": ["Matrizenmultiplikation fälschlich als kommutativ angesehen", "Multiplikation mit Addition verwechselt", "Dimensionsbedingung übersehen"]
+            "frage": "\\(A\\) und \\(B\\) sind zwei \\(2\\times2\\)-Matrizen. Gilt immer \\(A\\cdot B=B\\cdot A\\)? Begründe.",
+            "antworten": ["Nein, meist ändert die Reihenfolge das Ergebnis.","Ja, wie bei der Multiplikation von Zahlen.","Ja, denn beide haben dieselbe Dimension.","Nein, eines der Produkte ist nicht definiert."],
+            "fehler": ["Matrizenmultiplikation fälschlich als kommutativ angesehen","Von gleicher Dimension auf Vertauschbarkeit geschlossen","Dimensionsbedingung falsch angewendet"]
         },
         {
-            "frage": "Was gilt für eine passende Einheitsmatrix \\(E\\)?",
-            "antworten": ["\\(A\\cdot E=A\\)", "\\(A\\cdot E=E\\)", "\\(A\\cdot E=O\\)", "\\(A\\cdot E=2A\\)"],
-            "fehler": ["Einheitsmatrix fälschlich als absorbierend angesehen", "Einheitsmatrix mit Nullmatrix verwechselt", "Einheitsmatrix wie die Zahl \\(2\\) behandelt"]
+            "frage": "\\(A\\) ist eine Matrix, \\(E\\) die passende Einheitsmatrix. Wie lautet das Produkt \\(A\\cdot E\\)?",
+            "antworten": ["\\(A\\)","\\(E\\)","die Nullmatrix","\\(2A\\)"],
+            "fehler": ["Einheitsmatrix fälschlich als absorbierend angesehen","Einheitsmatrix mit Nullmatrix verwechselt","Einheitsmatrix wie die Zahl \\(2\\) behandelt"]
         },
         {
             "frage": "Für \\(A=\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}\\): Welche Matrix ist \\(A^2\\)?",

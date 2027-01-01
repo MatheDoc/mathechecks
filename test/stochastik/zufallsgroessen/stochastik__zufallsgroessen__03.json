@@ -111,18 +111,9 @@
             ]
         },
         {
-            "frage": "Ein Spiel kostet 1 € Einsatz, die Auszahlung \\(A\\) hat \\(E(A)=1\\). Was gilt?",
-            "antworten": [
-                "Das Spiel ist fair",
-                "Das Spiel begünstigt den Betreiber",
-                "Das Spiel begünstigt die Spielenden",
-                "Bei jedem Spiel wird 1 € ausgezahlt"
-            ],
-            "fehler": [
-                "Fairness falsch eingeschätzt",
-                "Fairness falsch eingeschätzt",
-                "Erwartungswert als sicherer Wert gedeutet"
-            ]
+            "frage": "Ein Spiel kostet 1 € Einsatz, der Erwartungswert der Auszahlung beträgt 1 €. Ist das Spiel fair? Begründe.",
+            "antworten": ["Ja, Einsatz und erwartete Auszahlung sind gleich.","Nein, der Betreiber behält den Einsatz.","Nein, die Spielenden gewinnen im Mittel 1 €.","Ja, denn bei jedem Spiel wird 1 € ausgezahlt."],
+            "fehler": ["Erwartete Auszahlung nicht gegengerechnet","Einsatz nicht abgezogen","Erwartungswert als sicherer Wert gedeutet"]
         },
         {
             "frage": "Es gilt \\(E(X)=4\\), \\(\\sigma(X)=1{,}5\\). Wo liegt der Wert 6 relativ zur Ein-Sigma-Umgebung?",
@@ -153,18 +144,9 @@
             ]
         },
         {
-            "frage": "Zwei Zufallsgrößen haben denselben Erwartungswert, aber unterschiedliche Standardabweichungen. Was folgt?",
-            "antworten": [
-                "Sie haben denselben langfristigen Mittelwert, aber unterschiedlich starke Schwankungen",
-                "Sie haben unterschiedliche Mittelwerte",
-                "Sie besitzen dieselbe Verteilung",
-                "Die mit größerer Standardabweichung hat sicher größere Einzelwerte"
-            ],
-            "fehler": [
-                "Gleiche Erwartungswerte ignoriert",
-                "Gleiche Lage und gleiche Verteilung verwechselt",
-                "Stärkere Streuung als sichere Größenordnung jedes Einzelwerts gedeutet"
-            ]
+            "frage": "Zwei Zufallsgrößen haben denselben Erwartungswert, aber unterschiedliche Standardabweichungen. Worin unterscheiden sie sich?",
+            "antworten": ["in der Streuung um den Erwartungswert","im langfristigen Mittelwert","gar nicht, sie haben dieselbe Verteilung","darin, welche sicher die größeren Werte liefert"],
+            "fehler": ["Gleiche Erwartungswerte ignoriert","Gleiche Lage und gleiche Verteilung verwechselt","Stärkere Streuung als sichere Größenordnung jedes Einzelwerts gedeutet"]
         }
     ]
 }

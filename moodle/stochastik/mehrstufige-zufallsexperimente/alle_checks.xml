@@ -20,7 +20,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Von einem Knoten gehen zwei Äste ab. Ein Ast hat die Wahrscheinlichkeit \(0{,}3\). Welche Wahrscheinlichkeit hat der andere?</p>]]></text>
+      <text><![CDATA[<p>Von einem Knoten eines Baumdiagramms gehen zwei Äste ab. Ein Ast hat die Wahrscheinlichkeit \(0{,}3\). Welche Wahrscheinlichkeit hat der andere?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Summe haben alle Wahrscheinlichkeiten, die von demselben Knoten ausgehen?</p>]]></text>
+      <text><![CDATA[<p>Welche Summe haben in einem Baumdiagramm die Wahrscheinlichkeiten aller Äste, die von demselben Knoten ausgehen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad hat die Astwahrscheinlichkeiten \(0{,}4\) und \(0{,}5\). Wie groß ist seine Pfadendwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>Ein Pfad im Baumdiagramm hat die Astwahrscheinlichkeiten \(0{,}4\) und \(0{,}5\). Wie groß ist seine Pfadendwahrscheinlichkeit?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Rechnung gehört zur Pfadmultiplikationsregel?</p>]]></text>
+      <text><![CDATA[<p>Was besagt die Pfadmultiplikationsregel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad hat nacheinander die Wahrscheinlichkeiten \(0{,}5\), \(0{,}4\) und \(0{,}2\). Wie groß ist seine Pfadendwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>Ein Pfad im Baumdiagramm hat nacheinander die Wahrscheinlichkeiten \(0{,}5\), \(0{,}4\) und \(0{,}2\). Wie groß ist seine Pfadendwahrscheinlichkeit?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei zwei fairen Münzwürfen: Wie groß ist die Wahrscheinlichkeit des Pfades Kopf–Zahl?</p>]]></text>
+      <text><![CDATA[<p>Eine faire Münze wird zweimal geworfen. Wie groß ist die Wahrscheinlichkeit für erst Kopf, dann Zahl?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage über die Pfadendwahrscheinlichkeiten eines vollständigen Baumdiagramms ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Welche Eigenschaft haben die Pfadendwahrscheinlichkeiten eines vollständigen Baumdiagramms?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -555,7 +555,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad beginnt mit Wahrscheinlichkeit \(0{,}4\) und hat Endwahrscheinlichkeit \(0{,}36\). Wie groß ist die zweite Astwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>Der erste Ast eines zweistufigen Pfades hat die Wahrscheinlichkeit \(0{,}4\), die Endwahrscheinlichkeit des Pfades beträgt \(0{,}36\). Wie groß ist die Wahrscheinlichkeit des zweiten Astes?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -661,7 +661,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad beginnt mit \(0{,}6\) und endet mit \(0{,}12\). Welche Wahrscheinlichkeit steht am zweiten Ast?</p>]]></text>
+      <text><![CDATA[<p>Ein zweistufiger Pfad im Baumdiagramm beginnt mit einem Ast der Wahrscheinlichkeit \(0{,}6\) und hat die Endwahrscheinlichkeit \(0{,}12\). Welche Wahrscheinlichkeit steht am zweiten Ast?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -767,7 +767,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>An einem Knoten wurde eine Astwahrscheinlichkeit mit \(0{,}9\) berechnet. Wie groß ist die Wahrscheinlichkeit des Gegenastes?</p>]]></text>
+      <text><![CDATA[<p>An einem Knoten mit zwei Ästen wurde eine Astwahrscheinlichkeit mit \(0{,}9\) berechnet. Wie groß ist die Wahrscheinlichkeit des Gegenastes?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -873,7 +873,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein erster Ast hat Wahrscheinlichkeit \(0{,}3\). Welche Endwahrscheinlichkeit ist auf einem anschließenden Pfad unmöglich?</p>]]></text>
+      <text><![CDATA[<p>Der erste Ast eines Pfades im Baumdiagramm hat die Wahrscheinlichkeit \(0{,}3\). Kann die Endwahrscheinlichkeit des Pfades \(0{,}4\) betragen? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -897,27 +897,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, sie ist höchstens \(0{,}3\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>Ja, wenn am zweiten Ast \(0{,}1\) steht.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Übersehen, dass das Pfadende bei einem zweiten Ast von 1 gleich der ersten Astwahrscheinlichkeit ist</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeiten addiert statt multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(0{,}4\) ist kleiner als \(1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mögliche zweite Astwahrscheinlichkeit \(0{,}5\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Nur geprüft, ob der Wert eine Wahrscheinlichkeit sein kann</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}03\)</p>]]></text>
+      <text><![CDATA[<p>Nein, sie muss genau \(0{,}3\) sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mögliche zweite Astwahrscheinlichkeit \(0{,}1\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Übersehen, dass der zweite Ast die Wahrscheinlichkeit verkleinern kann</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -926,7 +926,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad beginnt mit \(0{,}4\) und endet mit \(0{,}04\). Wie groß ist die zweite Astwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm gilt \(P(A)=0{,}4\) am ersten Ast, der Pfad \(A\)–\(B\) hat die Endwahrscheinlichkeit \(0{,}04\). Wie groß ist die Wahrscheinlichkeit am Ast von \(A\) nach \(B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1090,7 +1090,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Rechnung gehört zur Pfadadditionsregel?</p>]]></text>
+      <text><![CDATA[<p>Was besagt die Pfadadditionsregel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1143,7 +1143,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei vollständige Pfade eines Ereignisses haben die Wahrscheinlichkeiten \(0{,}18\) und \(0{,}42\). Wie groß ist die Ereigniswahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>Zu einem Ereignis gehören im Baumdiagramm zwei Pfade. Sie haben die Wahrscheinlichkeiten \(0{,}18\) und \(0{,}42\). Wie groß ist die Ereigniswahrscheinlichkeit?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1625,7 +1625,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Ergebnismenge gehört zu einem zweistufigen Baum mit \(A,\overline{A}\) und danach \(B,\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in \(A\) und \(\overline{A}\), danach in \(B\) und \(\overline{B}\). Gib die Ergebnismenge an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1678,7 +1678,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum steht am ersten Ast zu \(A\) die Wahrscheinlichkeit \(0{,}5\). Wie groß ist \(P(A)\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm gilt \(P(A)=0{,}5\). Am Ast von \(A\) nach \(B\) steht \(0{,}4\), am Ast von \(\overline{A}\) nach \(B\) steht \(0{,}2\). Wie groß ist \(P(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1702,27 +1702,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Astwahrscheinlichkeit unnötig quadriert</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeiten der zweiten Stufe addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ereignis und Gegenereignis addiert</p>]]></text>
+        <text><![CDATA[<p>Nur den Pfad über \(A\) berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ohne zweite Stufe nicht bestimmbar</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit der ersten Stufe übersehen</p>]]></text>
+        <text><![CDATA[<p>Nur den Pfad über \(\overline{A}\) berücksichtigt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1890,7 +1890,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Pfade gehören zu \(A\cup B\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in \(A\) und \(\overline{A}\), danach in \(B\) und \(\overline{B}\). Welche Pfade gehören zu \(A\cup B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2102,7 +2102,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Am zweiten Ast von \(A\) zu \(B\) steht \(0{,}8\), insgesamt gilt aber \(P(B)=0{,}35\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm steht am Ast von \(A\) nach \(B\) der Wert \(0{,}8\), insgesamt gilt \(P(B)=0{,}35\). Ist das ein Widerspruch? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2126,27 +2126,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Astwahrscheinlichkeit \(0{,}8\) ist nicht automatisch \(P(B)\)</p>]]></text>
+      <text><![CDATA[<p>Nein, \(0{,}8\) gilt nur unter der Bedingung \(A\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es muss \(P(B)=0{,}8\) gelten</p>]]></text>
+      <text><![CDATA[<p>Ja, am Ast nach \(B\) muss \(P(B)\) stehen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweite Astwahrscheinlichkeit mit Gesamtwahrscheinlichkeit von B verwechselt</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeit mit Gesamtwahrscheinlichkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es muss \(P(B)=0{,}28\) gelten</p>]]></text>
+      <text><![CDATA[<p>Ja, \(P(B)\) muss mindestens \(0{,}8\) sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast- und Gesamtwahrscheinlichkeit ohne passende Regel multipliziert</p>]]></text>
+        <text><![CDATA[<p>Multiplikation mit der Wahrscheinlichkeit des ersten Astes übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die zweite Stufe darf keine Wahrscheinlichkeiten enthalten</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}8\) ist \(P(A\cap B)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Baumstruktur fälschlich als unzulässig angesehen</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeit als Endwahrscheinlichkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2160,7 +2160,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Baum verzweigt zuerst in A, B und C. Nur bei A und B wird danach zwischen X und Y unterschieden. Welche Aussage stimmt?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in A, B und C. Nur bei A und B wird danach zwischen X und Y unterschieden. Wie viele Pfade hat das Baumdiagramm?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2184,27 +2184,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Pfad über C endet nach der ersten Stufe.</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Auch C verzweigt danach in X und Y.</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endenden Pfad fortgesetzt</p>]]></text>
+        <text><![CDATA[<p>Auch C in X und Y verzweigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Baum hat sechs Pfadenden.</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadenden wie bei einem vollständigen 3×2-Baum gezählt</p>]]></text>
+        <text><![CDATA[<p>Nur die Äste der ersten Stufe gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nach C folgt ein Ast mit Wahrscheinlichkeit 0.</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht erfasste Stufe als Ast mit Wahrscheinlichkeit 0 gezeichnet</p>]]></text>
+        <text><![CDATA[<p>Den Pfad über C vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2213,7 +2213,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Erste Stufe: A oder B, zweite Stufe: X oder Y. Wo steht die Angabe „20 % von A haben das Merkmal X“?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Wo steht die Angabe „20 % von A haben das Merkmal X“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2266,7 +2266,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Erste Stufe: A oder B, zweite Stufe: X oder Y. Wo steht die Angabe „20 % aller gehören zu A und haben das Merkmal X“?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Wo steht die Angabe „20 % aller gehören zu A und haben das Merkmal X“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Erste Stufe: A oder B, zweite Stufe: X oder Y. Was bedeutet „Insgesamt haben 30 % das Merkmal X“ im Baum?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Was bedeutet „Insgesamt haben 30 % das Merkmal X“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2425,7 +2425,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Erste Stufe: A oder B, zweite Stufe: X oder Y. Was gibt das Pfadende von A → X an?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Was gibt das Pfadende von A → X an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gibt höchstens drei Versuche. Wer besteht (B), tritt nicht mehr an, wer nicht besteht (N), hat einen neuen Versuch. Welcher Pfad kommt im Baum nicht vor?</p>]]></text>
+      <text><![CDATA[<p>Eine Prüfung darf höchstens dreimal versucht werden. Wer besteht, tritt nicht mehr an. Wie viele Pfade hat das Baumdiagramm?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2502,27 +2502,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>B → N</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>N → B</p>]]></text>
+      <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gültiger Pfad: Bestehen im zweiten Versuch</p>]]></text>
+        <text><![CDATA[<p>Auch nach dem Bestehen weiter verzweigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>N → N → B</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gültiger Pfad: Bestehen im dritten Versuch</p>]]></text>
+        <text><![CDATA[<p>Den Pfad mit drei nicht bestandenen Versuchen vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>N → N → N</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gültiger Pfad: dreimal nicht bestanden</p>]]></text>
+        <text><![CDATA[<p>Alle drei Versuche als unabhängige Zweierverzweigungen addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2531,7 +2531,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Spiel endet, sobald A oder B zwei Runden gewonnen hat. Welcher Pfad kommt im Baum vor?</p>]]></text>
+      <text><![CDATA[<p>Ein Spiel zwischen A und B endet, sobald jemand zwei Runden gewonnen hat. Wie viele Pfade hat das Baumdiagramm?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2555,27 +2555,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>A → B → A</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>A → A → B</p>]]></text>
+      <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach zwei Siegen von A weitergespielt</p>]]></text>
+        <text><![CDATA[<p>Auch nach zwei Siegen noch weiter verzweigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>B → B → A</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach zwei Siegen von B weitergespielt</p>]]></text>
+        <text><![CDATA[<p>Schon nach zwei Runden aufgehört</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>A → B</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Stand 1:1 schon beendet</p>]]></text>
+        <text><![CDATA[<p>Nur gezählt, wer gewinnt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2584,7 +2584,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A)=0{,}4\). Das Pfadende von A → X ist \(0{,}1\). Welcher Wert steht am Ast von A nach X?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Es gilt \(P(A)=0{,}4\). Das Pfadende von A → X ist \(0{,}1\). Welcher Wert steht am Ast von A nach X?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Erste Stufe: A oder B, zweite Stufe: X oder Y. Insgesamt haben 30 % das Merkmal X, das Pfadende von A → X ist 0,12. Wie groß ist das Pfadende von B → X?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm verzweigt zuerst in A und B, dann in X und Y. Insgesamt haben 30 % das Merkmal X, das Pfadende von A → X ist 0,12. Wie groß ist das Pfadende von B → X?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

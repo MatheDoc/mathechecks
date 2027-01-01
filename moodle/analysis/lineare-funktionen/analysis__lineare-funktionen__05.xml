@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid 2)\) und \(P_2(1\mid 5)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Gleichung der Geraden durch \(P_1(0\mid 2)\) und \(P_2(1\mid 5)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>analysis__lineare-funktionen__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid -1)\) und \(P_2(1\mid 1)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Gleichung der Geraden durch \(P_1(0\mid -1)\) und \(P_2(1\mid 1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>analysis__lineare-funktionen__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid 4)\) und \(P_2(2\mid 0)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Gleichung der Geraden durch \(P_1(0\mid 4)\) und \(P_2(2\mid 0)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__lineare-funktionen__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für die lineare Funktion \(k(x)=mx+b\) gilt \(m=-1\) und \(b=3\). Welche Funktionsgleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Zwei Punkte einer Geraden haben dieselbe y-Koordinate, aber verschiedene x-Koordinaten. Welche Steigung hat die Gerade?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(k(x)=-x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(m=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(m=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Gleiche y-Koordinaten als Steigung eins gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=-3x+1\)</p>]]></text>
+      <text><![CDATA[<p>Die Steigung ist nicht definiert.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Zähler null mit Nenner null verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=-x-3\)</p>]]></text>
+      <text><![CDATA[<p>\(m\) ist gleich der y-Koordinate.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Steigung mit y-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

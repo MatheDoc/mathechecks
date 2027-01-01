@@ -26,9 +26,9 @@
             "fehler": ["Rot/nicht rot als zwei Ausgänge übersehen","Vorhandene Trefferwahrscheinlichkeit bestritten","„Rote Kugel“ als Trefferdefinition übersehen"]
         },
         {
-            "frage": "Bei 30 unabhängigen Schüssen ist die Trefferchance jedes Mal \\(0{,}4\\). Welche Aussage prüft die Konstanz?",
-            "antworten": ["Für jeden Schuss gilt dieselbe Trefferwahrscheinlichkeit \\(0{,}4\\).","Es fallen genau zwölf Treffer.","Es gibt 30 verschiedene Trefferwahrscheinlichkeiten.","Nach einem Treffer endet der Versuch."],
-            "fehler": ["Erwartete Trefferzahl als sichere Trefferzahl gedeutet","Konstanz in ihr Gegenteil verkehrt","Eine nicht gegebene Abbruchregel ergänzt"]
+            "frage": "Bei 30 unabhängigen Schüssen ist die Trefferchance jedes Mal \\(0{,}4\\). Welche Bedingung der Binomialverteilung steckt in „jedes Mal \\(0{,}4\\)“?",
+            "antworten": ["gleichbleibende Trefferwahrscheinlichkeit","feste Versuchsanzahl","genau zwei Ausgänge je Versuch","mindestens zwölf Treffer"],
+            "fehler": ["Konstante Wahrscheinlichkeit mit der Anzahl der Schüsse verwechselt","Konstante Wahrscheinlichkeit mit der Einteilung in Treffer und Niete verwechselt","Erwartete Trefferzahl als Bedingung gedeutet"]
         },
         {
             "frage": "Ein Würfel wird 15-mal geworfen. Welche Zufallsgröße ist binomialverteilt, wenn „gerade Augenzahl“ als Treffer gilt?",
@@ -41,14 +41,14 @@
             "fehler": ["Eine feste Trefferzahl statt zwei Ausgängen gefordert","Konstante Wahrscheinlichkeit unnötig auf 0,5 festgelegt","Eine Abbruchregel statt fester 40 Prüfungen verlangt"]
         },
         {
-            "frage": "Welche Änderung macht zehn Ziehungen aus einer Urne eher binomialgeeignet?",
-            "antworten": ["Nach jeder Ziehung wird die Kugel zurückgelegt.","Die Ziehung endet beim ersten Treffer.","Es werden gleichzeitig verschieden viele Kugeln gezogen.","Treffer werden nicht gezählt."],
-            "fehler": ["Feste Versuchsanzahl durch Abbruchregel zerstört","Gleichartige Einzelversuche aufgegeben","Die benötigte Trefferanzahl als Zufallsgröße entfernt"]
+            "frage": "Aus einer Urne wird zehnmal ohne Zurücklegen gezogen. Was musst du ändern, damit die Anzahl der roten Kugeln binomialverteilt ist?",
+            "antworten": ["jede Kugel nach dem Ziehen zurücklegen","nur bis zur ersten roten Kugel ziehen","alle zehn Kugeln gleichzeitig ziehen","häufiger als zehnmal ziehen"],
+            "fehler": ["Feste Versuchsanzahl durch eine Abbruchregel zerstört","Gleichzeitiges Ziehen entspricht dem Ziehen ohne Zurücklegen","Versuchsanzahl statt der Trefferwahrscheinlichkeit geändert"]
         },
         {
-            "frage": "Welche Aussage gehört nicht zu den Bedingungen einer Binomialverteilung?",
-            "antworten": ["Es muss mindestens ein Treffer auftreten.","Die Versuchsanzahl ist fest.","Pro Versuch gibt es Treffer oder Niete.","Die Trefferwahrscheinlichkeit ist konstant."],
-            "fehler": ["Die feste Versuchsanzahl fälschlich verworfen","Die Zweiteilung in Treffer und Niete fälschlich verworfen","Die konstante Trefferwahrscheinlichkeit fälschlich verworfen"]
+            "frage": "Muss bei einer Binomialverteilung mindestens ein Treffer auftreten? Begründe.",
+            "antworten": ["Nein, auch \\(X=0\\) ist ein möglicher Wert.","Ja, sonst wäre \\(X\\) nicht definiert.","Ja, denn die Trefferwahrscheinlichkeit ist größer als \\(0\\).","Nein, denn die Versuchsanzahl ist nicht fest."],
+            "fehler": ["Den Wert \\(0\\) für die Trefferzahl ausgeschlossen","Mögliche Treffer als sichere Treffer gedeutet","Die feste Versuchsanzahl fälschlich verworfen"]
         }
     ]
 }

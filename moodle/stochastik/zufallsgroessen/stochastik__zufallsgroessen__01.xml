@@ -391,7 +391,7 @@
       <text>stochastik__zufallsgroessen__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Verteilungstabelle stehen die Wahrscheinlichkeiten \(0{,}5\), \(0{,}3\) und \(0{,}1\). Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße hat vier mögliche Werte. Drei der Wahrscheinlichkeiten sind \(0{,}5\), \(0{,}3\) und \(0{,}1\). Wie groß ist die vierte?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Es fehlt eine Wahrscheinlichkeit von \(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Tabelle ist vollständig</p>]]></text>
+      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summenbedingung nicht geprüft</p>]]></text>
+        <text><![CDATA[<p>Nur die bekannten Wahrscheinlichkeiten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es fehlt eine Wahrscheinlichkeit von \(0{,}9\)</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe statt Ergänzung zu 1</p>]]></text>
+        <text><![CDATA[<p>Angenommen, die bekannten Wahrscheinlichkeiten ergäben schon \(1\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Werte müssen addiert \(0\) ergeben</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich nicht bestimmen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeiten mit Werten verwechselt</p>]]></text>
+        <text><![CDATA[<p>Summe aller Wahrscheinlichkeiten nicht verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>

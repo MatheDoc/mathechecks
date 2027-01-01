@@ -6,9 +6,9 @@
             "fehler": ["Öffnung und Art des Extremwerts verwechselt", "Scheitelpunkt mit Nullstelle verwechselt", "Scheitelpunkt mit \\(y\\)-Achsenabschnitt verwechselt"]
         },
         {
-            "frage": "Für welche Zielfunktion liefert der Scheitelpunkt einen kleinsten Wert?",
-            "antworten": ["\\(V(v)=0{,}01v^2-v+40\\)", "\\(A(x)=-3x^2+48x\\)", "\\(h(t)=-5t^2+30t\\)", "\\(E(p)=-50p^2+600p\\)"],
-            "fehler": ["negatives \\(a\\) bedeutet größter Wert", "negatives \\(a\\) bedeutet größter Wert", "negatives \\(a\\) bedeutet größter Wert"]
+            "frage": "Liefert der Scheitelpunkt der Zielfunktion \\(V(v)=0{,}01v^2-v+40\\) den größten oder den kleinsten Wert? Begründe.",
+            "antworten": ["den kleinsten, denn \\(0{,}01>0\\)","den größten, denn \\(0{,}01>0\\)","den kleinsten, denn \\(-1<0\\)","den größten, denn \\(-1<0\\)"],
+            "fehler": ["Positives \\(a\\) als nach unten geöffnet gedeutet","Koeffizienten von \\(v\\) statt von \\(v^2\\) verwendet","Koeffizienten von \\(v\\) statt von \\(v^2\\) verwendet und Öffnung danach beurteilt"]
         },
         {
             "frage": "Die Höhe einer Rakete ist \\(h(t)=-5(t-4)^2+80\\) (\\(t\\) in s, \\(h\\) in m). Was bedeutet die \\(4\\)?",

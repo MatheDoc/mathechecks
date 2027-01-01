@@ -131,9 +131,9 @@
             ]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=x^2+2\\) und \\(g(x)=2x^2-2\\). Welche Gleichung entsteht beim Gleichsetzen?",
-            "antworten": ["\\(x^2+2=2x^2-2\\)", "\\(x^2+2=0\\)", "\\(2x^2-2=0\\)", "\\(x+2=2x-2\\)"],
-            "fehler": ["Nur die Nullstellen von \\(f\\) angesetzt", "Nur die Nullstellen von \\(g\\) angesetzt", "Quadrate in beiden Funktionstermen verloren"]
+            "frage": "Gegeben sind \\(f(x)=x^2+2\\) und \\(g(x)=2x^2-2\\). Berechne die \\(x\\)-Koordinaten der Schnittpunkte.",
+            "antworten": ["\\(x=-2\\) und \\(x=2\\)","nur \\(x=2\\)","\\(x=-4\\) und \\(x=4\\)","nur \\(x=0\\)"],
+            "fehler": ["Negative Lösung vergessen","Aus \\(x^2=4\\) keine Wurzel gezogen","Konstante Summanden nicht beachtet"]
         }
     ]
 }

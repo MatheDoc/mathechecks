@@ -20,7 +20,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Funktion \(K\) dritten Grades ergibt \(K'(x)=0\) die Lösungen \(x_{1,2}=8\pm\sqrt{3}\). Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K\) dritten Grades hat die Gleichung \(K'(x)=0\) die Lösungen \(x_{1,2}=8\pm\sqrt{3}\). Ist \(K\) überall monoton wachsend? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(K\) fällt in einem Bereich.</p>]]></text>
+      <text><![CDATA[<p>Nein, \(K\) fällt in einem Bereich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K\) wächst monoton.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn beide Lösungen sind positiv.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positive Nullstellen von \(K'\) fälschlich als erfülltes Monotoniekriterium gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K\) hat keine Extremstellen.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn der Term unter der Wurzel ist positiv.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positiven Term unter der Wurzel wie einen negativen gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K\) hat zwei Wendestellen.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(K\) hat zwei Wendestellen.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstellen von \(K'\) mit Wendestellen verwechselt</p>]]></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Bedingung muss für alle \(x\) gelten, damit \(K\) monoton wachsend ist?</p>]]></text>
+      <text><![CDATA[<p>Welche Bedingung muss für alle \(x\) gelten, damit eine Kostenfunktion \(K\) monoton wachsend ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Warum ist \(K(x)=2x^2+5x+8\) nicht ertragsgesetzlich?</p>]]></text>
+      <text><![CDATA[<p>Warum ist die Kostenfunktion \(K(x)=2x^2+5x+8\) nicht ertragsgesetzlich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>An welchem Kriterium scheitert \(K(x)=x^3-3x^2+5x-4\) sofort?</p>]]></text>
+      <text><![CDATA[<p>Welches Kriterium einer ertragsgesetzlichen Kostenfunktion verletzt \(K(x)=x^3-3x^2+5x-4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kostenfunktion gilt \(K'(2)=-1\). Welches Kriterium ist damit verletzt?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K\) gilt \(K'(2)=-1\). Welches Kriterium einer ertragsgesetzlichen Kostenfunktion ist verletzt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Kostenfunktion hat die Wendestelle \(x_w=-2\). Welches Kriterium ist verletzt?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion hat die Wendestelle \(x_w=-2\). Welches Kriterium einer ertragsgesetzlichen Kostenfunktion ist verletzt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(K(x)=ax^3+bx^2+cx+d\) entspricht welcher Koeffizient dem \(y\)-Achsenabschnitt?</p>]]></text>
+      <text><![CDATA[<p>Welcher Koeffizient der Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) gibt den \(y\)-Achsenabschnitt an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Funktion ist kubisch, hat positive Fixkosten, ist monoton wachsend und besitzt eine positive Wendestelle. Welche Aussage passt?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion dritten Grades hat positive Fixkosten, ist monoton wachsend und hat eine positive Wendestelle. Ist sie ertragsgesetzlich? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Funktion hat einen ertragsgesetzlichen Kostenverlauf.</p>]]></text>
+      <text><![CDATA[<p>Ja, alle Kriterien sind erfüllt.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Funktion scheitert am Grad.</p>]]></text>
+      <text><![CDATA[<p>Nein, sie müsste vierten Grades sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kubischen Grad trotz Angabe verneint</p>]]></text>
+        <text><![CDATA[<p>Grad des Kriteriums verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Funktion scheitert an den Fixkosten.</p>]]></text>
+      <text><![CDATA[<p>Nein, die Fixkosten müssten null sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Fixkosten trotz Angabe verneint</p>]]></text>
+        <text><![CDATA[<p>Bedingung \(K(0)&gt;0\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Funktion scheitert an der Wendestelle.</p>]]></text>
+      <text><![CDATA[<p>Nein, die Wendestelle müsste negativ sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Wendestelle trotz Angabe verneint</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Wendestelle verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

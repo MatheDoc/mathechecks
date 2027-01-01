@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Für \\(f(x)=2x+1\\) steht in einer Wertetabelle \\(x=3\\). Welcher Wert gehört in die Zeile für \\(f(x)\\)?",
+            "frage": "In einer Wertetabelle zu \\(f(x)=2x+1\\) steht \\(x=3\\). Berechne den zugehörigen Funktionswert.",
             "antworten": ["\\(7\\)", "\\(6\\)", "\\(5\\)", "\\(9\\)"],
             "fehler": ["y-Achsenabschnitt vergessen", "\\(x\\) und Steigung addiert statt multipliziert", "Erst addiert, dann multipliziert"],
             "vorlage": {
-                "frage": "Für \\(f(x)=[[T]]\\) steht in einer Wertetabelle \\(x=[[x]]\\). Welcher Wert gehört in die Zeile für \\(f(x)\\)?",
+                "frage": "In einer Wertetabelle zu \\(f(x)=[[T]]\\) steht \\(x=[[x]]\\). Berechne den zugehörigen Funktionswert.",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"T": "term(m,b)", "r": "m*x+b", "f1": "m*x", "f2": "m+x", "f3": "(m+b)*x"},
@@ -138,7 +138,7 @@
             ]
         },
         {
-            "frage": "Zu \\(x=0;\\,1;\\,2\\) gehören die Werte \\(3;\\,1;\\,-1\\) einer linearen Funktion. Welche Gleichung passt?",
+            "frage": "Zu \\(x=0;\\,1;\\,2\\) gehören die Werte \\(3;\\,1;\\,-1\\) einer linearen Funktion. Gib die Funktionsgleichung an.",
             "antworten": ["\\(f(x)=-2x+3\\)", "\\(f(x)=2x+3\\)", "\\(f(x)=3x-2\\)", "\\(f(x)=-2x+1\\)"],
             "fehler": ["Abnahme nicht als negative Steigung erkannt", "Steigung und y-Achsenabschnitt vertauscht", "Wert bei \\(x=1\\) als y-Achsenabschnitt genommen"]
         },

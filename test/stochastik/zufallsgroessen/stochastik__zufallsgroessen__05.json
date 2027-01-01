@@ -24,16 +24,16 @@
             ]
         },
         {
-            "frage": "Die fehlende Wahrscheinlichkeit \\(x\\) gehört zum Wert \\(-1\\), die fehlende Wahrscheinlichkeit \\(y\\) zum Wert \\(4\\). Welche Terme stehen in der Erwartungswertgleichung?",
+            "frage": "In einer Wahrscheinlichkeitsverteilung gehört die fehlende Wahrscheinlichkeit \\(x\\) zum Wert \\(-1\\), die fehlende Wahrscheinlichkeit \\(y\\) zum Wert \\(4\\). Welche Terme stehen in der Erwartungswertgleichung?",
             "antworten": ["\\(-x+4y\\)", "\\(x+y\\)", "\\(-4x+y\\)", "\\(4x-y\\)"],
             "fehler": ["Werte der Zufallsgröße nicht als Gewichte verwendet", "Werte −1 und 4 den falschen Wahrscheinlichkeiten zugeordnet", "Vorzeichen und Zuordnung vertauscht"]
         },
         {
-            "frage": "Wie groß ist \\((-4)\\cdot0{,}15+(-2)\\cdot0{,}27+1\\cdot0{,}08\\)?",
+            "frage": "Berechne \\((-4)\\cdot0{,}15+(-2)\\cdot0{,}27+1\\cdot0{,}08\\).",
             "antworten": ["\\(-1{,}06\\)", "\\(-1{,}14\\)", "\\(1{,}22\\)", "\\(-0{,}46\\)"],
             "fehler": ["Positiven Beitrag 0,08 ausgelassen", "Vorzeichen der negativen Beiträge verloren", "Ersten Beitrag \\(-0{,}6\\) ausgelassen"],
             "vorlage": {
-                "frage": "Wie groß ist \\(([[x1]])\\cdot[[p1]]+([[x2]])\\cdot[[p2]]+[[x3]]\\cdot[[p3]]\\)?",
+                "frage": "Berechne \\(([[x1]])\\cdot[[p1]]+([[x2]])\\cdot[[p2]]+[[x3]]\\cdot[[p3]]\\).",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Positiven Beitrag [[b3]] ausgelassen","Vorzeichen der negativen Beiträge verloren","Ersten Beitrag \\([[b1]]\\) ausgelassen"]
             },
@@ -47,7 +47,7 @@
             ]
         },
         {
-            "frage": "Die Erwartungswertgleichung lautet \\(0{,}29=-1{,}06-x+4y\\). Welche Gleichung entsteht nach Zusammenfassen der Zahlen?",
+            "frage": "Gegeben ist die Gleichung \\(0{,}29=-1{,}06-x+4y\\). Bringe \\(-1{,}06\\) auf die andere Seite und fasse zusammen.",
             "antworten": ["\\(-x+4y=1{,}35\\)", "\\(-x+4y=-0{,}77\\)", "\\(x+y=1{,}35\\)", "\\(-x+4y=0{,}29\\)"],
             "fehler": ["Bekannte Beiträge addiert statt auf die andere Seite gebracht", "Gewichte −1 und 4 ausgelassen", "Bekannte Beiträge in der Gleichung ignoriert"]
         },

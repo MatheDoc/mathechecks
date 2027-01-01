@@ -20,7 +20,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(\mathrm{I}:x+y=7\) und \(\mathrm{II}:x-y=1\). Welche Verknüpfung eliminiert \(y\) direkt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind die Gleichungen \(\mathrm{I}:x+y=7\) und \(\mathrm{II}:x-y=1\). Welche Verknüpfung eliminiert \(y\) direkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(2x=8\) folgt …</p>]]></text>
+      <text><![CDATA[<p>Löse \(2x=8\) nach \(x\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(x=4\) gilt in \(x+y=7\): Wie groß ist \(y\)?</p>]]></text>
+      <text><![CDATA[<p>In der Gleichung \(x+y=7\) ist \(x=4\). Wie groß ist \(y\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Umformung von \(x+y=7\) nach \(y\) ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Löse \(x+y=7\) nach \(y\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Umformung von \(2x+y=9\) nach \(x\) ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Löse \(2x+y=9\) nach \(x\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(x+y=7\) folgt \(y=7-x\), aus \(2x-y=5\) folgt \(y=2x-5\). Welcher Ansatz passt zum Gleichsetzungsverfahren?</p>]]></text>
+      <text><![CDATA[<p>Aus \(x+y=7\) folgt \(y=7-x\), aus \(2x-y=5\) folgt \(y=2x-5\). Welche Gleichung liefert das Gleichsetzungsverfahren?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(\mathrm{I}:2x+3y=8\) und \(\mathrm{II}:x-y=1\). Welche Verknüpfung eliminiert \(x\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind die Gleichungen \(\mathrm{I}:2x+3y=8\) und \(\mathrm{II}:x-y=1\). Welche Verknüpfung eliminiert \(x\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -555,7 +555,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Matrixzeile gehört zu \(x_1+2x_2-x_3=4\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Zeile der erweiterten Koeffizientenmatrix zur Gleichung \(x_1+2x_2-x_3=4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -608,7 +608,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Operation ist eine zulässige elementare Zeilenumformung?</p>]]></text>
+      <text><![CDATA[<p>Darf man beim Gauß-Algorithmus die Zeile \(II\) durch \(II-2I\) ersetzen? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -632,27 +632,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(II\rightarrow II-2I\)</p>]]></text>
+      <text><![CDATA[<p>Ja, die Lösungsmenge ändert sich dadurch nicht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(II\rightarrow II-I^2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, man darf Zeilen nur vertauschen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen werden nicht potenziert</p>]]></text>
+        <text><![CDATA[<p>Zulässige Umformungen auf das Vertauschen beschränkt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(II\rightarrow II\cdot I\)</p>]]></text>
+      <text><![CDATA[<p>Nein, \(II\) und \(I\) haben verschiedene Lösungen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen werden nicht miteinander multipliziert</p>]]></text>
+        <text><![CDATA[<p>Einzelne Gleichungen statt des ganzen LGS betrachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(II\rightarrow II+2\)</p>]]></text>
+      <text><![CDATA[<p>Ja, man darf jede Zeile beliebig ändern.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Zahl muss auf die ganze Zeile wirken</p>]]></text>
+        <text><![CDATA[<p>Nicht beachtet, dass die Lösungsmenge erhalten bleiben muss</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -661,7 +661,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(I=(1\;1\;0\mid3)\) und \(II=(2\;3\;1\mid8)\). Was ergibt \(II-2I\)?</p>]]></text>
+      <text><![CDATA[<p>Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \(I=(1\;1\;0\mid3)\) und \(II=(2\;3\;1\mid8)\). Was ergibt \(II-2I\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -767,7 +767,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(II=(0\;1\;2\mid5)\) und \(III=(0\;3\;7\mid16)\). Was ergibt \(III-3II\)?</p>]]></text>
+      <text><![CDATA[<p>Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \(II=(0\;1\;2\mid5)\) und \(III=(0\;3\;7\mid16)\). Was ergibt \(III-3II\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1249,7 +1249,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(-x_2+2t=-3\). Welche Darstellung von \(x_2\) ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Löse \(-x_2+2t=-3\) nach \(x_2\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1355,7 +1355,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösungsdarstellung gehört zu \(x_1=4+t\), \(x_2=1-2t\), \(x_3=t\)?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat die Lösungen \(x_1=4+t\), \(x_2=1-2t\) und \(x_3=t\). Schreibe sie als Zahlentripel \((x_1,x_2,x_3)\).</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1408,7 +1408,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \((x_1,x_2,x_3)=(4+t,1-2t,t)\) wird \(t=2\) gewählt. Welcher Lösungspunkt entsteht?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat die Lösungen \((x_1,x_2,x_3)=(4+t,1-2t,t)\). Welche Lösung ergibt sich für \(t=2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1514,7 +1514,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Algorithmus entsteht die Zeile \(0=3\). Welche Folgerung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Algorithmus entsteht die Zeile \(0=3\). Wie viele Lösungen hat das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1538,25 +1538,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Das LGS hat keine Lösung.</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine Unbekannte ist frei wählbar.</p>]]></text>
+      <text><![CDATA[<p>unendlich viele</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Widerspruch mit Identität verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gilt \(t=3\).</p>]]></text>
+      <text><![CDATA[<p>genau drei</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Rechte Seite als Parameterwert gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das LGS hat genau eine Lösung.</p>]]></text>
+      <text><![CDATA[<p>genau eine</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Widerspruch übersehen</p>]]></text>
       </feedback>
@@ -1625,7 +1625,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Koeffizientenmatrix in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist \(\operatorname{rg}(A)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Koeffizientenmatrix \(A\) in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist ihr Rang \(\operatorname{rg}(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1678,7 +1678,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In \((A\mid y)\) tritt die Zeile \((0\;0\mid1)\) auf. Wie wirkt sie auf die Ränge?</p>]]></text>
+      <text><![CDATA[<p>In der Stufenform der erweiterten Matrix \((A\mid y)\) tritt die Zeile \((0\;0\mid1)\) auf. Wie wirkt sie auf die Ränge?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1731,7 +1731,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Koeffizientenmatrix \(A\) hat vier Spalten. Wie groß ist die Anzahl der Unbekannten \(n\)?</p>]]></text>
+      <text><![CDATA[<p>Die Koeffizientenmatrix \(A\) eines LGS hat vier Spalten. Wie groß ist die Anzahl der Unbekannten \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1943,7 +1943,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=3\), \(\operatorname{rg}(A\mid y)=3\) und \(n=3\) Unbekannte. Wie viele Lösungen besitzt das LGS?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat die Koeffizientenmatrix \(A\) und die erweiterte Matrix \((A\mid y)\). Es gilt \(\operatorname{rg}(A)=3\) und \(\operatorname{rg}(A\mid y)=3\), es gibt \(n=3\) Unbekannte. Wie viele Lösungen hat das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=2\), \(\operatorname{rg}(A\mid y)=2\) und \(n=4\) Unbekannte. Wie viele Lösungen besitzt das LGS?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat die Koeffizientenmatrix \(A\) und die erweiterte Matrix \((A\mid y)\). Es gilt \(\operatorname{rg}(A)=2\) und \(\operatorname{rg}(A\mid y)=2\), es gibt \(n=4\) Unbekannte. Wie viele Lösungen hat das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2049,7 +2049,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=2\) und \(\operatorname{rg}(A\mid y)=3\). Welche Folgerung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat die Koeffizientenmatrix \(A\) und die erweiterte Matrix \((A\mid y)\). Es gilt \(\operatorname{rg}(A)=2\) und \(\operatorname{rg}(A\mid y)=3\). Wie viele Lösungen hat das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2073,25 +2073,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Das LGS hat keine Lösung.</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das LGS hat genau eine Lösung.</p>]]></text>
+      <text><![CDATA[<p>genau eine</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ungleiche Ränge übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das LGS hat unendlich viele Lösungen.</p>]]></text>
+      <text><![CDATA[<p>unendlich viele</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Konsistenz fälschlich angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Anzahl der Unbekannten muss zuerst bekannt sein.</p>]]></text>
+      <text><![CDATA[<p>ohne die Anzahl der Unbekannten nicht bestimmbar</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bei ungleichen Rängen ist \(n\) für die Folgerung nicht nötig</p>]]></text>
       </feedback>
@@ -2102,7 +2102,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein LGS hat drei Variablen und es gilt \(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat die Koeffizientenmatrix \(A\) und die erweiterte Matrix \((A\mid y)\). Es gilt \(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2\), es gibt drei Unbekannte. Wie viele Lösungen hat das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2126,27 +2126,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Das LGS hat unendlich viele Lösungen.</p>]]></text>
+      <text><![CDATA[<p>unendlich viele</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zwei Gleichungen bedeuten genau zwei Lösungen.</p>]]></text>
+      <text><![CDATA[<p>genau zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichungszahl als Lösungszahl gedeutet</p>]]></text>
+        <text><![CDATA[<p>Rang als Anzahl der Lösungen gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das LGS ist eindeutig lösbar.</p>]]></text>
+      <text><![CDATA[<p>genau eine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rang ist kleiner als \(n\)</p>]]></text>
+        <text><![CDATA[<p>Gleiche Ränge als eindeutige Lösbarkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ohne die Anzahl der Gleichungen ist keine Aussage möglich.</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anzahl der Gleichungen nicht nötig, die Ränge und \(n\) reichen aus</p>]]></text>
+        <text><![CDATA[<p>Rang kleiner als die Anzahl der Unbekannten als Widerspruch gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2319,7 +2319,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der Stufenform lautet die letzte Zeile \((r+2)\cdot x_3=r+2\). Was folgt für \(r\neq-2\)?</p>]]></text>
+      <text><![CDATA[<p>In der Stufenform eines LGS lautet die letzte Zeile \((r+2)\cdot x_3=r+2\). Welchen Wert hat \(x_3\) für \(r\neq-2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2372,7 +2372,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die letzte Zeile der Stufenform lautet \(a\cdot x_3=b\). Wann hat das LGS keine Lösung?</p>]]></text>
+      <text><![CDATA[<p>Die letzte Zeile der Stufenform eines LGS lautet \(a\cdot x_3=b\). Wann hat das LGS keine Lösung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2425,7 +2425,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die letzte Zeile der Stufenform lautet \(a\cdot x_3=b\). Wann hat das LGS unendlich viele Lösungen?</p>]]></text>
+      <text><![CDATA[<p>Die letzte Zeile der Stufenform eines LGS lautet \(a\cdot x_3=b\). Wann hat das LGS unendlich viele Lösungen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2584,7 +2584,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die letzte Zeile der Stufenform lautet \((r-2)(r+1)\cdot x_3=1\). Für welche \(r\) gibt es keine Lösung?</p>]]></text>
+      <text><![CDATA[<p>Die letzte Zeile der Stufenform eines LGS lautet \((r-2)(r+1)\cdot x_3=1\). Für welche \(r\) hat es keine Lösung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

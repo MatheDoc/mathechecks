@@ -179,7 +179,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}2\) und \(P_{\overline{A}}(B)=0{,}2\). Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}2\) und \(P_{\overline{A}}(B)=0{,}2\). Sind \(A\) und \(B\) unabhängig? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,25 +203,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch unabhängig.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(B\) ist nach \(A\) und \(\overline{A}\) gleich wahrscheinlich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch abhängig.</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(B\) ist nach \(A\) und \(\overline{A}\) gleich wahrscheinlich.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(0{,}2+0{,}2\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeiten addiert</p>]]></text>
+        <text><![CDATA[<p>Summe zweier Äste verschiedener Knoten fälschlich mit \(1\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) können nicht zugleich eintreten.</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(A\) und \(B\) können nicht zugleich eintreten.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Unabhängigkeit mit Unvereinbarkeit verwechselt</p>]]></text>
       </feedback>
@@ -444,7 +444,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Baumdiagramm hat auf der ersten Stufe \(A\) und \(\overline{A}\), auf der zweiten \(B\) und \(\overline{B}\). Welche Wahrscheinlichkeit steht an keinem Ast und muss berechnet werden?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm mit \(A\) auf der ersten und \(B\) auf der zweiten Stufe soll \(P_B(A)\) bestimmt werden. Steht dieser Wert an einem Ast? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P_B(A)\)</p>]]></text>
+      <text><![CDATA[<p>Nein, dort steht nur \(B\) unter der Bedingung \(A\) oder \(\overline{A}\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)\)</p>]]></text>
+      <text><![CDATA[<p>Ja, am Ast von \(A\) nach \(B\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast der ersten Stufe gewählt</p>]]></text>
+        <text><![CDATA[<p>\(P_B(A)\) mit \(P_A(B)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
+      <text><![CDATA[<p>Ja, am ersten Ast zu \(A\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast der zweiten Stufe nach \(A\) gewählt</p>]]></text>
+        <text><![CDATA[<p>\(P_B(A)\) mit \(P(A)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_{\overline{A}}(B)\)</p>]]></text>
+      <text><![CDATA[<p>Nein, er steht am Ende des Pfades \(A\)–\(B\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast der zweiten Stufe nach \(\overline{A}\) gewählt</p>]]></text>
+        <text><![CDATA[<p>\(P_B(A)\) mit \(P(A\cap B)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

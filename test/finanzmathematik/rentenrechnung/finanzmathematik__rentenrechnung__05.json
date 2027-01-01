@@ -50,12 +50,12 @@
             "fehler": ["5 000 € ist das gegebene Endkapital", "Das Startkapital steht im Text", "15 Jahre sind gegeben"]
         },
         {
-            "frage": "Beim Kapitalaufbau mit vorschüssigen Einzahlungen wird das Startkapital wie lange verzinst?",
+            "frage": "Beim Kapitalaufbau wird \\(n\\) Jahre lang jeweils zu Jahresbeginn eine Rate eingezahlt. Wie lange wird das Startkapital verzinst?",
             "antworten": ["\\(n\\) Jahre", "\\(n + 1\\) Jahre", "\\(n - 1\\) Jahre", "gar nicht"],
             "fehler": ["Die Zahlungsweise betrifft nur die Raten", "Das Startkapital liegt die gesamte Laufzeit an", "Das Startkapital wird stets verzinst"]
         },
         {
-            "frage": "Ein Kapitalabbau soll berechnet werden, das Ergebnis für \\(E_n\\) ist negativ. Was bedeutet das?",
+            "frage": "Ein Kapitalabbau soll berechnet werden, das Ergebnis für das Endkapital \\(E_n\\) ist negativ. Was bedeutet das?",
             "antworten": ["Das Kapital reicht nicht für alle geplanten Entnahmen", "Die Rechnung ist immer falsch", "Das Kapital ist gewachsen", "Es wurde zu wenig entnommen"],
             "fehler": ["Ein negatives Ergebnis kann rechnerisch korrekt sein und zeigt eine Unterdeckung", "Gewachsenes Kapital wäre positiv und größer als K_0", "Zu wenig Entnahme ergibt ein positives Endkapital"]
         },

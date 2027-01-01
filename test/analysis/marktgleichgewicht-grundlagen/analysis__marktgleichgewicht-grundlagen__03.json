@@ -11,11 +11,11 @@
             "fehler": ["Richtung des Mengenvergleichs vertauscht", "Ungleiche Mengen als Marktgleichgewicht gedeutet", "Preisbegriff statt Marktsituation gewählt"]
         },
         {
-            "frage": "Es werden \\(9\\) ME nachgefragt und \\(4\\) ME angeboten. Welcher Überschuss liegt vor?",
+            "frage": "Bei einem festen Preis werden \\(9\\) ME nachgefragt und \\(4\\) ME angeboten. Welcher Überschuss liegt vor?",
             "antworten": ["Nachfrageüberschuss von \\(5\\) ME", "Angebotsüberschuss von \\(5\\) ME", "Nachfrageüberschuss von \\(13\\) ME", "Kein Überschuss"],
             "fehler": ["Überschussart trotz größerer Nachfrage vertauscht", "Mengen addiert statt subtrahiert", "Ungleiche Mengen als Marktgleichgewicht gedeutet"],
             "vorlage": {
-                "frage": "Es werden \\([[n]]\\) ME nachgefragt und \\([[a]]\\) ME angeboten. Welcher Überschuss liegt vor?",
+                "frage": "Bei einem festen Preis werden \\([[n]]\\) ME nachgefragt und \\([[a]]\\) ME angeboten. Welcher Überschuss liegt vor?",
                 "antworten": ["Nachfrageüberschuss von \\([[d]]\\) ME","Angebotsüberschuss von \\([[d]]\\) ME","Nachfrageüberschuss von \\([[s]]\\) ME","Kein Überschuss"]
             },
             "rechnung": {"d": "n-a", "s": "n+a"},
@@ -29,11 +29,11 @@
             ]
         },
         {
-            "frage": "Es werden \\(3\\) ME nachgefragt und \\(8\\) ME angeboten. Welcher Überschuss liegt vor?",
+            "frage": "Bei einem festen Preis werden \\(3\\) ME nachgefragt und \\(8\\) ME angeboten. Welcher Überschuss liegt vor?",
             "antworten": ["Angebotsüberschuss von \\(5\\) ME", "Nachfrageüberschuss von \\(5\\) ME", "Angebotsüberschuss von \\(11\\) ME", "Kein Überschuss"],
             "fehler": ["Überschussart trotz größeren Angebots vertauscht", "Mengen addiert statt subtrahiert", "Ungleiche Mengen als Marktgleichgewicht gedeutet"],
             "vorlage": {
-                "frage": "Es werden \\([[n]]\\) ME nachgefragt und \\([[a]]\\) ME angeboten. Welcher Überschuss liegt vor?",
+                "frage": "Bei einem festen Preis werden \\([[n]]\\) ME nachgefragt und \\([[a]]\\) ME angeboten. Welcher Überschuss liegt vor?",
                 "antworten": ["Angebotsüberschuss von \\([[d]]\\) ME","Nachfrageüberschuss von \\([[d]]\\) ME","Angebotsüberschuss von \\([[s]]\\) ME","Kein Überschuss"]
             },
             "rechnung": {"d": "a-n", "s": "n+a"},

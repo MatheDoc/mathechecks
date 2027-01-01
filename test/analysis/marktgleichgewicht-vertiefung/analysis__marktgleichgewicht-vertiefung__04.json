@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Welcher Term ist gleichwertig zu \\(\\int_0^{x_G}p_N(x)\\,dx-x_G\\cdot p_G\\)?",
+            "frage": "\\(p_N\\) ist die Nachfragefunktion, \\((x_G\\mid p_G)\\) das Marktgleichgewicht. Welcher Term ist gleichwertig zu \\(\\int_0^{x_G}p_N(x)\\,dx-x_G\\cdot p_G\\)?",
             "antworten": [
                 "\\(\\int_0^{x_G}(p_N(x)-p_G)\\,dx\\)",
                 "\\(\\int_0^{x_G}(p_G-p_N(x))\\,dx\\)",
@@ -71,7 +71,7 @@
             ]
         },
         {
-            "frage": "Im Marktgleichgewicht gilt \\(x_G=3\\), \\(p_G=4\\) und \\(\\int_0^{x_G}p_N(x)\\,dx=18\\). Wie groß ist die Konsumentenrente \\(KR\\)?",
+            "frage": "\\(p_N\\) ist die Nachfragefunktion. Im Marktgleichgewicht gilt \\(x_G=3\\), \\(p_G=4\\) und \\(\\int_0^{x_G}p_N(x)\\,dx=18\\). Wie groß ist die Konsumentenrente \\(KR\\)?",
             "antworten": [
                 "\\(6\\) GE",
                 "\\(12\\) GE",
@@ -84,7 +84,7 @@
                 "Umsatz und Zahlungsbereitschaft in falscher Reihenfolge subtrahiert"
             ],
             "vorlage": {
-                "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\), \\(p_G=[[p]]\\) und \\(\\int_0^{x_G}p_N(x)\\,dx=[[I]]\\). Wie groß ist die Konsumentenrente \\(KR\\)?",
+                "frage": "\\(p_N\\) ist die Nachfragefunktion. Im Marktgleichgewicht gilt \\(x_G=[[x]]\\), \\(p_G=[[p]]\\) und \\(\\int_0^{x_G}p_N(x)\\,dx=[[I]]\\). Wie groß ist die Konsumentenrente \\(KR\\)?",
                 "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[I]]\\) GE","\\([[f3]]\\) GE"],
                 "fehler": ["Nur das Umsatzrechteck \\([[x]]\\cdot[[p]]\\) berechnet","Umsatz nicht abgezogen","Umsatz und Zahlungsbereitschaft in falscher Reihenfolge subtrahiert"]
             },
@@ -100,7 +100,7 @@
             ]
         },
         {
-            "frage": "Im Marktgleichgewicht gilt \\(x_G=3\\), \\(p_G=4\\) und \\(\\int_0^{x_G}p_A(x)\\,dx=7\\). Wie groß ist die Produzentenrente \\(PR\\)?",
+            "frage": "\\(p_A\\) ist die Angebotsfunktion. Im Marktgleichgewicht gilt \\(x_G=3\\), \\(p_G=4\\) und \\(\\int_0^{x_G}p_A(x)\\,dx=7\\). Wie groß ist die Produzentenrente \\(PR\\)?",
             "antworten": [
                 "\\(5\\) GE",
                 "\\(7\\) GE",
@@ -113,7 +113,7 @@
                 "Angebotsbereitschaft und Umsatz in falscher Reihenfolge subtrahiert"
             ],
             "vorlage": {
-                "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\), \\(p_G=[[p]]\\) und \\(\\int_0^{x_G}p_A(x)\\,dx=[[I]]\\). Wie groß ist die Produzentenrente \\(PR\\)?",
+                "frage": "\\(p_A\\) ist die Angebotsfunktion. Im Marktgleichgewicht gilt \\(x_G=[[x]]\\), \\(p_G=[[p]]\\) und \\(\\int_0^{x_G}p_A(x)\\,dx=[[I]]\\). Wie groß ist die Produzentenrente \\(PR\\)?",
                 "antworten": ["\\([[r]]\\) GE","\\([[I]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
             },
             "rechnung": {"r": "x*p-I", "f2": "I+x*p", "f3": "I-x*p"},
@@ -142,7 +142,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(KR=50\\) GE und \\(PR=12\\) GE. Ist die Konsumentenrente mehr als 4-mal so groß wie die Produzentenrente?",
+            "frage": "Die Konsumentenrente beträgt \\(50\\) GE, die Produzentenrente \\(12\\) GE. Ist die Konsumentenrente mehr als 4-mal so groß wie die Produzentenrente?",
             "antworten": [
                 "Ja, denn \\(4\\cdot 12=48<50\\).",
                 "Nein, denn \\(50-12=38<48\\).",

@@ -20,7 +20,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+12x+50\) gilt \(x_{1,2}=\frac{a}{3}\pm\sqrt{\frac{a^2}{9}-4}\). Wann ist der Wurzelterm nicht positiv?</p>]]></text>
+      <text><![CDATA[<p>Löse die Ungleichung \(\frac{a^2}{9}-4\leq0\) nach \(a\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Wendestelle liegt bei \(x_w=a-1\). Für welche Parameter ist sie positiv?</p>]]></text>
+      <text><![CDATA[<p>Die Wendestelle einer Kostenfunktion \(K_a\) liegt bei \(x_w=a-1\). Für welche \(a\) ist sie positiv?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das Minimum von \(K_a'\) beträgt \(a-6\). Für welche Parameter gilt \(K_a'(x)\geq0\) für alle \(x\)?</p>]]></text>
+      <text><![CDATA[<p>Die Ableitung \(K_a'\) einer Kostenfunktion hat als kleinsten Wert \(a-6\). Für welche \(a\) ist \(K_a\) monoton wachsend?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kostenfunktion \(K_a\) liefert die Monotoniebedingung \(6-\frac{a}{3}\leq0\). Welcher Parameterbereich folgt?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K_a\) lautet die Monotoniebedingung \(6-\frac{a}{3}\leq0\). Für welche \(a\) ist sie erfüllt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+12x+50\) gilt \(K_a'\geq 0\) genau für \(-6\leq a\leq 6\) und \(x_w=\frac{a}{3}\). Wann ist \(K_a\) ertragsgesetzlich?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) ist genau für \(-6\leq a\leq6\) monoton wachsend und hat genau für \(a&gt;0\) eine positive Wendestelle. Für welche \(a\) gilt beides?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Monotoniebedingung lautet \(a^2\geq 16\). Welcher Parameterbereich folgt?</p>]]></text>
+      <text><![CDATA[<p>Die Monotoniebedingung einer Kostenfunktion \(K_a\) lautet \(a^2\geq 16\). Für welche \(a\) ist sie erfüllt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kostenfunktion \(K(x)=ax^3+bx^2+cx+d\) mit \(a&gt;0\) erfordert eine positive Wendestelle \(b&lt;0\). Was folgt für \(t\), wenn \(b=-t\) gilt?</p>]]></text>
+      <text><![CDATA[<p>Die Wendestelle einer Kostenfunktion \(K_t\) liegt bei \(x_w=\frac{t}{3}\). Für welche \(t\) ist sie positiv?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(t&lt;0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungleichungsrichtung beim Multiplizieren mit \(-1\) nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Ungleichungsrichtung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=0\)</p>]]></text>
+      <text><![CDATA[<p>\(t&gt;3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Strenge Bedingung fälschlich als Gleichung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nenner \(3\) als Grenze übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t\leq0\)</p>]]></text>
+      <text><![CDATA[<p>\(t\geq0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negative und null als zulässige Parameterwerte übernommen</p>]]></text>
+        <text><![CDATA[<p>Wendestelle null als positiv zugelassen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Monotoniebedingung einer Kostenfunktion \(K_t\) lautet \(9\leq3t\). Welcher Parameterbereich folgt?</p>]]></text>
+      <text><![CDATA[<p>Die Monotoniebedingung einer Kostenfunktion \(K_t\) lautet \(9\leq3t\). Für welche \(t\) ist sie erfüllt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In \(K_t(x)=x^3-6x^2+tx+5\) verändert \(t\) nur den linearen Term. Welches Kriterium kann dadurch betroffen sein?</p>]]></text>
+      <text><![CDATA[<p>In der Kostenfunktion \(K_t(x)=x^3-6x^2+tx+5\) steht \(t\) nur im linearen Term. Welches Kriterium einer ertragsgesetzlichen Kostenfunktion hängt von \(t\) ab?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) ist genau für \(a\geq18\) ertragsgesetzlich. Welcher Wert ist zulässig?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) ist genau für \(a&gt;18\) ertragsgesetzlich. Wie groß ist \(a\) mindestens, wenn \(a\) ganzzahlig ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a=20\)</p>]]></text>
+      <text><![CDATA[<p>\(a=19\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=15\)</p>]]></text>
+      <text><![CDATA[<p>\(a=18\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Ausgeschlossene Grenze als zulässig angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=10\)</p>]]></text>
+      <text><![CDATA[<p>\(a=17\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Richtung der Ungleichung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(a=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Bedingung nicht beachtet</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Es gilt \\(x_{Gmax}=5\\) ME und \\(p(x)=-2x+30\\). Wie lautet der Cournotsche Punkt?",
+            "frage": "Die gewinnmaximale Menge ist \\(x_{Gmax}=5\\) ME, die Preis-Absatz-Funktion ist \\(p(x)=-2x+30\\). Wie lautet der Cournotsche Punkt?",
             "antworten": ["\\(C(5\\mid 20)\\)", "\\(C(5\\mid 30)\\)", "\\(C(20\\mid 5)\\)", "\\(C(5\\mid 40)\\)"],
             "fehler": ["Höchstpreis statt Preis bei der gewinnmaximalen Menge verwendet", "Koordinaten vertauscht", "Vorzeichen der Steigung beim Einsetzen nicht beachtet"],
             "vorlage": {
-                "frage": "Es gilt \\(x_{Gmax}=[[x]]\\) ME und \\(p(x)=[[T]]\\). Wie lautet der Cournotsche Punkt?",
+                "frage": "Die gewinnmaximale Menge ist \\(x_{Gmax}=[[x]]\\) ME, die Preis-Absatz-Funktion ist \\(p(x)=[[T]]\\). Wie lautet der Cournotsche Punkt?",
                 "antworten": ["\\(C([[x]]\\mid [[r]])\\)","\\(C([[x]]\\mid [[c]])\\)","\\(C([[r]]\\mid [[x]])\\)","\\(C([[x]]\\mid [[f3]])\\)"]
             },
             "rechnung": {"T": "term(-m,c)", "r": "c-m*x", "f3": "c+m*x"},
@@ -25,11 +25,11 @@
             "fehler": ["Übersehen, dass die Fixkosten beim Ableiten wegfallen", "Höhere Kosten fälschlich mit höherer Produktion verbunden", "Geldbetrag mit einer Menge verwechselt"]
         },
         {
-            "frage": "Bisher gilt \\(G_{max}=50\\) GE. Die Fixkosten steigen um \\(20\\) GE. Wie groß ist der neue maximale Gewinn?",
+            "frage": "Bisher beträgt der maximale Gewinn \\(50\\) GE. Die Fixkosten steigen um \\(20\\) GE. Wie groß ist der neue maximale Gewinn?",
             "antworten": ["\\(30\\) GE", "\\(70\\) GE", "\\(50\\) GE", "\\(20\\) GE"],
             "fehler": ["Fixkostenerhöhung addiert statt abgezogen", "Angenommen, der maximale Gewinn bleibt wie die gewinnmaximale Menge gleich", "Fixkostenerhöhung als neuen maximalen Gewinn übernommen"],
             "vorlage": {
-                "frage": "Bisher gilt \\(G_{max}=[[g]]\\) GE. Die Fixkosten steigen um \\([[f]]\\) GE. Wie groß ist der neue maximale Gewinn?",
+                "frage": "Bisher beträgt der maximale Gewinn \\([[g]]\\) GE. Die Fixkosten steigen um \\([[f]]\\) GE. Wie groß ist der neue maximale Gewinn?",
                 "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[g]]\\) GE","\\([[f]]\\) GE"]
             },
             "rechnung": {"r": "g-f", "f1": "g+f"},
@@ -48,11 +48,11 @@
             "fehler": ["Richtung der Verschiebung des Graphen von G vertauscht", "Gewinnzone mit der gewinnmaximalen Menge verwechselt", "Senkrechte Verschiebung von G als waagerechte gedeutet"]
         },
         {
-            "frage": "Bisher betragen die Fixkosten \\(40\\) GE und es gilt \\(G_{max}=25\\) GE. Wie hoch dürfen die Fixkosten höchstens sein, damit kein Verlust entstehen muss?",
+            "frage": "Die Fixkosten betragen \\(40\\) GE, der maximale Gewinn beträgt \\(25\\) GE. Bei welchen Fixkosten wäre der maximale Gewinn genau null?",
             "antworten": ["\\(65\\) GE", "\\(25\\) GE", "\\(15\\) GE", "\\(40\\) GE"],
             "fehler": ["Nur den maximalen Gewinn statt Fixkosten plus maximalen Gewinn angegeben", "Maximalen Gewinn von den Fixkosten abgezogen", "Bisherige Fixkosten als Obergrenze angenommen"],
             "vorlage": {
-                "frage": "Bisher betragen die Fixkosten \\([[F]]\\) GE und es gilt \\(G_{max}=[[g]]\\) GE. Wie hoch dürfen die Fixkosten höchstens sein, damit kein Verlust entstehen muss?",
+                "frage": "Die Fixkosten betragen \\([[F]]\\) GE, der maximale Gewinn beträgt \\([[g]]\\) GE. Bei welchen Fixkosten wäre der maximale Gewinn genau null?",
                 "antworten": ["\\([[r]]\\) GE","\\([[g]]\\) GE","\\([[f2]]\\) GE","\\([[F]]\\) GE"]
             },
             "rechnung": {"r": "F+g", "f2": "F-g"},
@@ -66,26 +66,26 @@
             ]
         },
         {
-            "frage": "Es gilt \\(G(4)>0\\) und \\(G'(4)=12\\). Wie ist die Absatzmenge \\(4\\) ME einzuordnen?",
+            "frage": "Für den Gewinn gilt \\(G(4)>0\\) und \\(G'(4)=12\\). Wie ist die Absatzmenge \\(4\\) ME einzuordnen?",
             "antworten": ["Gewinnzone, Maximum noch nicht erreicht", "Gewinnzone, Maximum bereits überschritten", "genau im Gewinnmaximum", "Verlustzone"],
             "fehler": ["Positiven Grenzgewinn als fallenden Gewinn gedeutet", "Grenzgewinn mit dem Gewinn verwechselt", "Positiven Gewinn übersehen"]
         },
         {
-            "frage": "Eine Maßnahme kostet \\(30\\) GE und erhöht den Absatz von \\(3\\) auf \\(5\\) ME. Es gilt \\(G(3)=40\\) und \\(G(5)=65\\). Lohnt sie sich?",
+            "frage": "Eine Maßnahme kostet \\(30\\) GE und erhöht den Absatz von \\(3\\) auf \\(5\\) ME. Für den Gewinn gilt \\(G(3)=40\\) und \\(G(5)=65\\). Lohnt sie sich?",
             "antworten": ["Nein, der Gewinn steigt nur um 25 GE.", "Ja, denn 65 GE sind mehr als 30 GE.", "Ja, denn der Gewinn steigt.", "Ja, denn 40 GE sind mehr als 30 GE."],
             "fehler": ["Gesamtgewinn statt Gewinnzuwachs mit den Kosten verglichen", "Kosten der Kampagne nicht berücksichtigt", "Bisherigen Gewinn mit den Kosten verglichen"]
         },
         {
-            "frage": "Gesucht sind die Mengen, bei denen der Gewinn mindestens \\(100\\) GE beträgt. Welcher Ansatz passt?",
+            "frage": "Gesucht sind die Mengen, bei denen der Gewinn \\(G(x)\\) mindestens \\(100\\) GE beträgt. Wie bestimmst du die Grenzen dieses Bereichs?",
             "antworten": ["\\(G(x)=100\\) lösen", "\\(G'(x)=100\\) lösen", "\\(G(100)\\) berechnen", "\\(E(x)=100\\) lösen"],
             "fehler": ["Grenzgewinn statt Gewinn verwendet", "Gewinn als Menge eingesetzt", "Erlös statt Gewinn verwendet"]
         },
         {
-            "frage": "Bei Fixkosten von \\(30\\) GE gilt \\(G(6)=18\\). Bei welchen Fixkosten wäre \\(G(6)=0\\)?",
+            "frage": "Bei Fixkosten von \\(30\\) GE gilt für den Gewinn \\(G(6)=18\\). Bei welchen Fixkosten wäre \\(G(6)=0\\)?",
             "antworten": ["\\(48\\) GE", "\\(12\\) GE", "\\(18\\) GE", "\\(30\\) GE"],
             "fehler": ["Gewinn von den Fixkosten abgezogen statt addiert", "Nur den Gewinn als Fixkosten angegeben", "Bisherige Fixkosten übernommen"],
             "vorlage": {
-                "frage": "Bei Fixkosten von \\([[F]]\\) GE gilt \\(G([[x]])=[[g]]\\). Bei welchen Fixkosten wäre \\(G([[x]])=0\\)?",
+                "frage": "Bei Fixkosten von \\([[F]]\\) GE gilt für den Gewinn \\(G([[x]])=[[g]]\\). Bei welchen Fixkosten wäre \\(G([[x]])=0\\)?",
                 "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[g]]\\) GE","\\([[F]]\\) GE"]
             },
             "rechnung": {"r": "F+g", "f1": "F-g"},
@@ -99,7 +99,7 @@
             ]
         },
         {
-            "frage": "Was bedeutet der Ansatz \\(E'(x)=K'(x)\\)?",
+            "frage": "Was bedeutet der Ansatz \\(E'(x)=K'(x)\\) (Grenzerlös gleich Grenzkosten)?",
             "antworten": ["notwendige Bedingung für das Gewinnmaximum", "Bedingung für den Break-even-Point", "Bedingung für das Erlösmaximum", "Bedingung für die Wendestelle von K"],
             "fehler": ["Gleiche Steigungen mit gleichen Funktionswerten verwechselt", "Grenzkosten nicht berücksichtigt", "Ableitung von K mit der zweiten Ableitung verwechselt"]
         }

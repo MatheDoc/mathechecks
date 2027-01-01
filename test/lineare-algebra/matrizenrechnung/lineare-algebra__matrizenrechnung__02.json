@@ -87,9 +87,9 @@
             ]
         },
         {
-            "frage": "Für welche Matrizen ist \\(A+B\\) nicht definiert?",
-            "antworten": ["\\(A\\): \\(2\\times3\\), \\(B\\): \\(3\\times2\\)", "\\(A\\): \\(2\\times3\\), \\(B\\): \\(2\\times3\\)", "\\(A\\): \\(3\\times3\\), \\(B\\): \\(3\\times3\\)", "\\(A\\): \\(1\\times2\\), \\(B\\): \\(1\\times2\\)"],
-            "fehler": ["Gleiche Dimension für unpassend gehalten", "Quadratische Matrizen für unpassend gehalten", "Zeilenvektoren für nicht addierbar gehalten"]
+            "frage": "\\(A\\) ist eine \\(2\\times3\\)-Matrix und \\(B\\) eine \\(3\\times2\\)-Matrix. Ist \\(A+B\\) definiert? Begründe.",
+            "antworten": ["Nein, die Dimensionen sind verschieden.","Ja, beide Matrizen haben sechs Einträge.","Ja, \\(A\\) hat so viele Spalten wie \\(B\\) Zeilen.","Nein, keine der Matrizen ist quadratisch."],
+            "fehler": ["Anzahl der Einträge statt der Dimension verglichen","Bedingung der Multiplikation auf die Addition übertragen","Quadratische Form fälschlich für die Addition verlangt"]
         }
     ]
 }

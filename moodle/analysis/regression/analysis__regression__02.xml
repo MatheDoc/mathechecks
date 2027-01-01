@@ -20,7 +20,7 @@
       <text>analysis__regression__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz gehört zu einer quadratischen Regressionsfunktion?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet der Ansatz für eine quadratische Regressionsfunktion?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>analysis__regression__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz gehört zu einer kubischen Regressionsfunktion?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet der Ansatz für eine kubische Regressionsfunktion?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__regression__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einer quadratischen Regression liefert das LGS \(a=2\), \(b=-3\), \(c=1\). Wie lautet die quadratische Regressionsfunktion?</p>]]></text>
+      <text><![CDATA[<p>Eine Regressionsfunktion ist \(f(x)=2x^2-3x+1\), gemessen wurde der Punkt \((2\mid 5)\). Berechne die Abweichung \(y-f(x)\) des Messwerts vom Modellwert.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=2x^2-3x+1\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-3x^2+2x+1\)</p>]]></text>
+      <text><![CDATA[<p>\(-2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Werte von \(a\) und \(b\) vertauscht</p>]]></text>
+        <text><![CDATA[<p>Modellwert minus Messwert gerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=2x^3-3x^2+x\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten in einen kubischen Ansatz eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Nur den Modellwert berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=2x^2+3x+1\)</p>]]></text>
+      <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen von \(b\) vertauscht</p>]]></text>
+        <text><![CDATA[<p>Messwert und Modellwert addiert</p>]]></text>
       </feedback>
     </answer>
   </question>

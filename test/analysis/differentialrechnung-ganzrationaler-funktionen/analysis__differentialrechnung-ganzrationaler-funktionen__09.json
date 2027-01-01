@@ -1,18 +1,9 @@
 {
     "fragen": [
         {
-            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f^{\\prime\\prime}(x_0)=0\\). Welche Aussage ist richtig?",
-            "antworten": [
-                "Der Test mit der zweiten Ableitung entscheidet nicht über eine Extremstelle.",
-                "Bei \\(x_0\\) liegt sicher ein Hochpunkt.",
-                "Bei \\(x_0\\) liegt sicher ein Tiefpunkt.",
-                "Bei \\(x_0\\) liegt keine waagrechte Tangente."
-            ],
-            "fehler": [
-                "Unentschiedenen Fall ohne weitere Prüfung als Hochpunkt gewertet",
-                "Unentschiedenen Fall ohne weitere Prüfung als Tiefpunkt gewertet",
-                "Aus \\(f'(x_0)=0\\) folgende waagrechte Tangente verneint"
-            ]
+            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f^{\\prime\\prime}(x_0)=0\\). Hat \\(f\\) bei \\(x_0\\) eine Extremstelle?",
+            "antworten": ["Das lässt sich daraus noch nicht entscheiden.","Ja, dort liegt eine Hochstelle.","Ja, dort liegt eine Tiefstelle.","Nein, denn \\(f^{\\prime\\prime}(x_0)=0\\) schließt das aus."],
+            "fehler": ["Unentschiedenen Fall ohne weitere Prüfung als Hochstelle gewertet","Unentschiedenen Fall ohne weitere Prüfung als Tiefstelle gewertet","\\(f^{\\prime\\prime}(x_0)=0\\) als Ausschluss einer Extremstelle gedeutet"]
         },
         {
             "frage": "Was prüfst du bei \\(f'(x_0)=0\\) und \\(f^{\\prime\\prime}(x_0)=0\\) als Nächstes?",

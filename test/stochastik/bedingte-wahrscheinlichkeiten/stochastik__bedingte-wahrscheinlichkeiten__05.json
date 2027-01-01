@@ -15,7 +15,7 @@
             ]
         },
         {
-            "frage": "Am Rand der \\(A\\)-Spalte steht \\(0{,}6\\). Was bedeutet dieser Wert?",
+            "frage": "In einer Vier-Felder-Tafel steht am Rand der \\(A\\)-Spalte der Wert \\(0{,}6\\). Was bedeutet er?",
             "antworten": [
                 "\\(P(A)=0{,}6\\)",
                 "\\(P(\\overline{A})=0{,}6\\)",
@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Die inneren Felder für \\(A\\cap B\\), \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) enthalten \\(0{,}08\\), \\(0{,}52\\) und \\(0{,}12\\). Wie groß ist \\(P(A\\cup B)\\)?",
+            "frage": "In einer Vier-Felder-Tafel enthalten die inneren Felder für \\(A\\cap B\\), \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) die Werte \\(0{,}08\\), \\(0{,}52\\) und \\(0{,}12\\). Wie groß ist \\(P(A\\cup B)\\)?",
             "antworten": [
                 "\\(0{,}72\\)",
                 "\\(0{,}08\\)",
@@ -42,7 +42,7 @@
                 "Nur das Feld außerhalb beider Ereignisse betrachtet"
             ],
             "vorlage": {
-                "frage": "Die inneren Felder für \\(A\\cap B\\), \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) enthalten \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Wie groß ist \\(P(A\\cup B)\\)?",
+                "frage": "In einer Vier-Felder-Tafel enthalten die inneren Felder für \\(A\\cap B\\), \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) die Werte \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Wie groß ist \\(P(A\\cup B)\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[a]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "a+b+c", "f2": "b+c", "f3": "1-a-b-c"},
@@ -56,7 +56,7 @@
             ]
         },
         {
-            "frage": "Die Felder \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) enthalten \\(0{,}3\\) und \\(0{,}2\\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \\(A\\) und \\(B\\) eintritt?",
+            "frage": "In einer Vier-Felder-Tafel enthalten die Felder \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) die Werte \\(0{,}3\\) und \\(0{,}2\\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \\(A\\) und \\(B\\) eintritt?",
             "antworten": [
                 "\\(0{,}5\\)",
                 "\\(0{,}1\\)",
@@ -69,7 +69,7 @@
                 "Nur das Feld 0,3 von 1 abgezogen"
             ],
             "vorlage": {
-                "frage": "Die Felder \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) enthalten \\([[a]]\\) und \\([[b]]\\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \\(A\\) und \\(B\\) eintritt?",
+                "frage": "In einer Vier-Felder-Tafel enthalten die Felder \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) die Werte \\([[a]]\\) und \\([[b]]\\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \\(A\\) und \\(B\\) eintritt?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Die beiden Felder subtrahiert","Die beiden Felder multipliziert","Nur das Feld [[af]] von 1 abgezogen"]
             },
@@ -138,18 +138,9 @@
             ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}6\\), \\(P(B)=0{,}2\\) und \\(P(A\\cap B)=0{,}08\\). Was folgt?",
-            "antworten": [
-                "\\(A\\) und \\(B\\) sind abhängig.",
-                "\\(A\\) und \\(B\\) sind unabhängig.",
-                "\\(A\\) und \\(B\\) schließen sich aus.",
-                "\\(P(A\\cap B)=P(A)+P(B)\\) gilt."
-            ],
-            "fehler": [
-                "Ungleichheit von Produkt und Schnittwahrscheinlichkeit übersehen",
-                "Abhängigkeit mit gegenseitigem Ausschluss verwechselt",
-                "Schnitt- und Randwahrscheinlichkeiten fälschlich addiert"
-            ]
+            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}6\\), \\(P(B)=0{,}2\\) und \\(P(A\\cap B)=0{,}08\\). Sind \\(A\\) und \\(B\\) unabhängig? Begründe.",
+            "antworten": ["Nein, denn \\(0{,}6\\cdot0{,}2=0{,}12\\neq0{,}08\\).","Ja, denn \\(0{,}08\\) ist nicht null.","Nein, denn \\(0{,}6\\neq0{,}2\\).","Ja, denn \\(0{,}08<0{,}6\\cdot0{,}2\\)."],
+            "fehler": ["Unabhängigkeit mit „beides ist zugleich möglich“ verwechselt","Gleiche Wahrscheinlichkeiten für Unabhängigkeit verlangt","Kleinere statt gleiche Schnittwahrscheinlichkeit als Kriterium verwendet"]
         },
         {
             "frage": "Eine Vier-Felder-Tafel enthält \\(P(A\\cap\\overline{B})=0{,}3\\) und \\(P(A)=0{,}5\\). Welche bedingte Wahrscheinlichkeit folgt?",
@@ -179,18 +170,9 @@
             ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}4\\), \\(P(B)=0{,}5\\) und \\(P(A\\cap B)=0{,}2\\). Welche Beobachtung bestätigt die Unabhängigkeit?",
-            "antworten": [
-                "\\(P_A(B)=P(B)=0{,}5\\)",
-                "\\(P_A(B)=P(A)=0{,}4\\)",
-                "\\(P_A(B)=P(A\\cap B)=0{,}2\\)",
-                "\\(P(A)+P(B)=1\\)"
-            ],
-            "fehler": [
-                "Bedingte Wahrscheinlichkeit mit der Wahrscheinlichkeit der Bedingung gleichgesetzt",
-                "Bedingte Wahrscheinlichkeit mit dem Schnittfeld gleichgesetzt",
-                "Eine irrelevante Summenbeziehung als Unabhängigkeitskriterium verwendet"
-            ]
+            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}4\\), \\(P(B)=0{,}5\\) und \\(P(A\\cap B)=0{,}2\\). Sind \\(A\\) und \\(B\\) unabhängig? Begründe.",
+            "antworten": ["Ja, denn \\(0{,}4\\cdot0{,}5=0{,}2\\).","Nein, denn \\(0{,}4\\neq0{,}5\\).","Nein, denn \\(0{,}2\\) ist nicht null.","Ja, denn \\(0{,}2<0{,}4\\)."],
+            "fehler": ["Gleiche Wahrscheinlichkeiten für Unabhängigkeit verlangt","Unabhängigkeit mit gegenseitigem Ausschluss verwechselt","Stets erfüllte Ungleichung als Kriterium verwendet"]
         },
         {
             "frage": "Eine Vier-Felder-Tafel enthält \\(P(\\overline{A}\\cap B)=0{,}18\\) und \\(P(\\overline{A})=0{,}6\\). Wie groß ist \\(P_{\\overline{A}}(B)\\)?",

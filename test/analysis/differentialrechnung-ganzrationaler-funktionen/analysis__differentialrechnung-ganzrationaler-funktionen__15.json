@@ -53,12 +53,12 @@
             "fehler": ["Funktionswert und Steigung vertauscht", "\\(y\\)-Achsenabschnitt der Tangente statt \\(t(3)\\) als Funktionswert verwendet", "Berührpunkt auf dem Graphen nicht verwendet"]
         },
         {
-            "frage": "Der Graph einer ganzrationalen Funktion vierten Grades ist achsensymmetrisch zur \\(y\\)-Achse. Welcher Ansatz passt?",
+            "frage": "Der Graph einer ganzrationalen Funktion vierten Grades ist achsensymmetrisch zur \\(y\\)-Achse. Wie lautet der Ansatz für \\(f(x)\\)?",
             "antworten": ["\\(f(x)=ax^4+bx^2+c\\)", "\\(f(x)=ax^4+bx^3+cx\\)", "\\(f(x)=ax^4+bx^2+cx\\)", "\\(f(x)=ax^3+bx\\)"],
             "fehler": ["Achsen- mit Punktsymmetrie verwechselt", "Ungeraden Exponenten \\(x^1\\) übersehen", "Grad nicht beachtet"]
         },
         {
-            "frage": "Welche notwendige Bedingung gehört zum Wendepunkt \\(W(x_W\\mid y_W)\\)?",
+            "frage": "Der Graph von \\(f\\) hat den Wendepunkt \\(W(x_W\\mid y_W)\\). Welche notwendige Bedingung gilt an der Stelle \\(x_W\\)?",
             "antworten": [
                 "\\(f^{\\prime\\prime}(x_W)=0\\)",
                 "\\(f'(x_W)=0\\)",
@@ -72,12 +72,12 @@
             ]
         },
         {
-            "frage": "Für \\(f(x)=ax^3+bx^2+cx+d\\) gilt \\(f(0)=5\\). Was folgt direkt?",
+            "frage": "Für \\(f(x)=ax^3+bx^2+cx+d\\) gilt \\(f(0)=5\\). Welcher Koeffizient ist damit bestimmt?",
             "antworten": ["\\(d=5\\)", "\\(c=5\\)", "\\(a=5\\)", "\\(b=5\\)"],
             "fehler": ["Koeffizienten des linearen statt des konstanten Terms gewählt", "Leitkoeffizienten statt des konstanten Terms gewählt", "Koeffizienten des quadratischen statt des konstanten Terms gewählt"]
         },
         {
-            "frage": "Der Graph einer ganzrationalen Funktion dritten Grades ist punktsymmetrisch zum Ursprung. Welcher Ansatz passt?",
+            "frage": "Der Graph einer ganzrationalen Funktion dritten Grades ist punktsymmetrisch zum Ursprung. Wie lautet der Ansatz für \\(f(x)\\)?",
             "antworten": [
                 "\\(f(x)=ax^3+bx\\)",
                 "\\(f(x)=ax^3+bx^2\\)",

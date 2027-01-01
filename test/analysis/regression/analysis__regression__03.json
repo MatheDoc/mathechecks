@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "\\(t\\) zählt die Jahre seit 2020, für 2023 wurde der Wert \\(40\\) gemessen. Welcher Summand gehört in die Summe der quadrierten Abweichungen der Regressionsfunktion \\(f\\)?",
+            "frage": "\\(t\\) zählt die Jahre seit 2020, für 2023 wurde der Wert \\(40\\) gemessen. \\(f(t)\\) ist die Regressionsfunktion. Gib die quadrierte Abweichung dieses Messwerts an.",
             "antworten": ["\\(\\big(40-f(3)\\big)^2\\)", "\\(\\big(40-f(2023)\\big)^2\\)", "\\(\\big(3-f(40)\\big)^2\\)", "\\(40-f(3)\\)"],
             "fehler": ["Jahreszahl eingesetzt statt der Jahre seit 2020", "Zeit und Messwert vertauscht", "Abweichung nicht quadriert"],
             "vorlage": {
-                "frage": "\\(t\\) zählt die Jahre seit 2020, für [[j]] wurde der Wert \\([[y]]\\) gemessen. Welcher Summand gehört in die Summe der quadrierten Abweichungen der Regressionsfunktion \\(f\\)?",
+                "frage": "\\(t\\) zählt die Jahre seit 2020, für [[j]] wurde der Wert \\([[y]]\\) gemessen. \\(f(t)\\) ist die Regressionsfunktion. Gib die quadrierte Abweichung dieses Messwerts an.",
                 "antworten": ["\\(\\big([[y]]-f([[t]])\\big)^2\\)", "\\(\\big([[y]]-f([[j]])\\big)^2\\)", "\\(\\big([[t]]-f([[y]])\\big)^2\\)", "\\([[y]]-f([[t]])\\)"]
             },
             "rechnung": {"t": "j-2020"},
@@ -23,7 +23,7 @@
             "fehler": ["Vorwärtsprognose mit einer Rückwärtsfrage verwechselt", "y-Achsenabschnitt statt Prognosewert berechnet", "x-Wert fälschlich als Koeffizienten gedeutet"]
         },
         {
-            "frage": "Gesucht ist der Zeitpunkt, zu dem das Regressionsmodell \\(f\\) den Wert \\(20\\) erreicht. Welcher Ansatz passt?",
+            "frage": "Gesucht ist die Stelle \\(x\\), an der das Regressionsmodell \\(f\\) den Wert \\(20\\) erreicht. Wie gehst du vor?",
             "antworten": ["\\(f(x)=20\\) lösen", "\\(f(20)\\) berechnen", "\\(f(x)=0\\) lösen", "\\(20x=f(x)\\) lösen"],
             "fehler": ["Zielwert als x-Wert eingesetzt statt als Funktionswert", "Nullstelle statt Erreichen des Zielwerts gesucht", "Zielwert fälschlich mit der Variablen multipliziert"]
         },
@@ -75,9 +75,9 @@
             "fehler": ["Prognose außerhalb des Datenbereichs gewählt", "Modellbildung ohne Messwerte angenommen", "Prognose mit einer Nullstellenfrage verwechselt"]
         },
         {
-            "frage": "Eine Prognose liegt weit außerhalb des Bereichs der gemessenen x-Werte. Welche Aussage ist richtig?",
-            "antworten": ["Die Prognose ist meist weniger zuverlässig.", "Die Prognose ist sicher exakt.", "Das Modell wird dadurch automatisch linear.", "Der prognostizierte Wert muss null sein."],
-            "fehler": ["Extrapolation fälschlich als exakte Vorhersage angesehen", "Datenbereich mit der Funktionsart verwechselt", "Ohne Begründung einen festen Prognosewert angenommen"]
+            "frage": "Eine Prognose mit einer Regressionsfunktion liegt weit außerhalb des Bereichs der gemessenen x-Werte. Wie zuverlässig ist sie?",
+            "antworten": ["weniger zuverlässig als innerhalb des Messbereichs","genauso zuverlässig wie innerhalb des Messbereichs","zuverlässiger als innerhalb des Messbereichs","exakt, denn die Funktion ist bekannt"],
+            "fehler": ["Grenzen des Messbereichs nicht beachtet","Wirkung der Extrapolation umgekehrt eingeschätzt","Extrapolation fälschlich als exakte Vorhersage angesehen"]
         },
         {
             "frage": "Ein Modell für die täglich verkauften Eintrittskarten (\\(t\\) in Tagen) liefert den Wert \\(-30\\). Wie ist dieser Wert im Sachkontext zu beurteilen?",

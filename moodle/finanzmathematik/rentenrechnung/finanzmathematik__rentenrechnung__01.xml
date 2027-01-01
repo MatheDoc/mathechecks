@@ -179,7 +179,7 @@
       <text>finanzmathematik__rentenrechnung__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(r = 1\,000\) €, \(q = 1{,}1\), \(n = 2\) nachschüssig: Wie groß ist \(R_2\)?</p>]]></text>
+      <text><![CDATA[<p>Am Ende jedes Jahres werden \(1\,000\) € eingezahlt, der Zinsfaktor ist \(q=1{,}1\). Wie groß ist der Rentenendwert nach \(2\) Jahren?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>finanzmathematik__rentenrechnung__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(r = 1\,000\) €, \(q = 1{,}1\), \(n = 2\) vorschüssig: Wie groß ist \(\overline{R}_2\)?</p>]]></text>
+      <text><![CDATA[<p>Zu Beginn jedes Jahres werden \(1\,000\) € eingezahlt, der Zinsfaktor ist \(q=1{,}1\). Wie groß ist der Rentenendwert nach \(2\) Jahren?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>finanzmathematik__rentenrechnung__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Rentenendwert ist gegeben, gesucht ist die Rate \(r\). Wie geht man vor?</p>]]></text>
+      <text><![CDATA[<p>Der Rentenendwert \(R_n\) ist gegeben, gesucht ist die Rate \(r\). Wie geht man vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>finanzmathematik__rentenrechnung__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Rentenendwert ist gegeben, gesucht ist \(n\). Was ist der erste Umformungsschritt?</p>]]></text>
+      <text><![CDATA[<p>Der Rentenendwert ist gegeben, gesucht ist die Laufzeit \(n\). Was ist der erste Umformungsschritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>finanzmathematik__rentenrechnung__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(q^n = 1{,}5\) folgt für \(n\):</p>]]></text>
+      <text><![CDATA[<p>Löse \(q^n = 1{,}5\) nach \(n\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>finanzmathematik__rentenrechnung__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Größe lässt sich aus der Rentenendwertformel nicht durch Umformen bestimmen?</p>]]></text>
+      <text><![CDATA[<p>Kann man die Formel \(R_n=\dfrac{r\cdot(q^n-1)}{q-1}\) für den Rentenendwert allgemein nach dem Zinsfaktor \(q\) auflösen? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Zinsfaktor \(q\)</p>]]></text>
+      <text><![CDATA[<p>Nein, \(q\) lässt sich nicht allein auf eine Seite bringen.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Rate \(r\)</p>]]></text>
+      <text><![CDATA[<p>Ja, durch Ziehen der \(n\)-ten Wurzel.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach \(r\) wird durch Division aufgelöst</p>]]></text>
+        <text><![CDATA[<p>Vorgehen bei der Zinseszinsformel auf die Rentenformel übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Laufzeit \(n\)</p>]]></text>
+      <text><![CDATA[<p>Ja, mit dem Logarithmus.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach \(n\) wird mit dem Logarithmus aufgelöst</p>]]></text>
+        <text><![CDATA[<p>Auflösen nach \(q\) mit Auflösen nach \(n\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Rentenendwert \(R_n\)</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(q\) ist immer vorgegeben.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Endwert wird direkt berechnet</p>]]></text>
+        <text><![CDATA[<p>Umformbarkeit mit gegebenen Werten verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>finanzmathematik__rentenrechnung__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei gleichem \(r\), \(q\) und \(n\): Welcher Wert ist am größten?</p>]]></text>
+      <text><![CDATA[<p>Zwei Renten haben dieselbe Rate, Laufzeit und Verzinsung, eine wird vorschüssig, eine nachschüssig gezahlt. Welche hat den größeren Endwert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\overline{R}_n\)</p>]]></text>
+      <text><![CDATA[<p>die vorschüssige, jede Rate wird ein Jahr länger verzinst</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(R_n\)</p>]]></text>
+      <text><![CDATA[<p>die nachschüssige, jede Rate wird ein Jahr länger verzinst</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der vorschüssige Endwert ist um den Faktor \(q\) größer</p>]]></text>
+        <text><![CDATA[<p>Vorschüssig und nachschüssig vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(R_0\)</p>]]></text>
+      <text><![CDATA[<p>keine, es wird gleich viel eingezahlt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Barwert ist stets kleiner als der Endwert</p>]]></text>
+        <text><![CDATA[<p>Nur die Summe der Raten ohne Zinsen verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle sind gleich groß</p>]]></text>
+      <text><![CDATA[<p>die vorschüssige, es wird eine Rate mehr gezahlt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Werte unterscheiden sich durch Zeitpunkt und Zahlungsweise</p>]]></text>
+        <text><![CDATA[<p>Frühere Zahlung mit zusätzlicher Zahlung verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -162,21 +162,12 @@
             ]
         },
         {
-            "frage": "In einer Verteilungstabelle stehen die Wahrscheinlichkeiten \\(0{,}5\\), \\(0{,}3\\) und \\(0{,}1\\). Was folgt?",
-            "antworten": [
-                "Es fehlt eine Wahrscheinlichkeit von \\(0{,}1\\)",
-                "Die Tabelle ist vollständig",
-                "Es fehlt eine Wahrscheinlichkeit von \\(0{,}9\\)",
-                "Die Werte müssen addiert \\(0\\) ergeben"
-            ],
-            "fehler": [
-                "Summenbedingung nicht geprüft",
-                "Summe statt Ergänzung zu 1",
-                "Wahrscheinlichkeiten mit Werten verwechselt"
-            ],
+            "frage": "Eine Zufallsgröße hat vier mögliche Werte. Drei der Wahrscheinlichkeiten sind \\(0{,}5\\), \\(0{,}3\\) und \\(0{,}1\\). Wie groß ist die vierte?",
+            "antworten": ["\\(0{,}1\\)","\\(0{,}9\\)","\\(0\\)","Das lässt sich nicht bestimmen."],
+            "fehler": ["Nur die bekannten Wahrscheinlichkeiten addiert","Angenommen, die bekannten Wahrscheinlichkeiten ergäben schon \\(1\\)","Summe aller Wahrscheinlichkeiten nicht verwendet"],
             "vorlage": {
-                "frage": "In einer Verteilungstabelle stehen die Wahrscheinlichkeiten \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Was folgt?",
-                "antworten": ["Es fehlt eine Wahrscheinlichkeit von \\([[r]]\\)","Die Tabelle ist vollständig","Es fehlt eine Wahrscheinlichkeit von \\([[s]]\\)","Die Werte müssen addiert \\(0\\) ergeben"]
+                "frage": "Eine Zufallsgröße hat vier mögliche Werte. Drei der Wahrscheinlichkeiten sind \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Wie groß ist die vierte?",
+                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\(0\\)","Das lässt sich nicht bestimmen."]
             },
             "rechnung": {"r": "1-(a+b+c)", "s": "a+b+c"},
             "varianten": [

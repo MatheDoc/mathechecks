@@ -124,18 +124,9 @@
             ]
         },
         {
-            "frage": "Es gilt \\(f'(-2)=0\\) und \\(f^{\\prime\\prime}(-2)=5\\). Was folgt?",
-            "antworten": [
-                "Bei \\(x=-2\\) liegt ein Tiefpunkt.",
-                "Bei \\(x=-2\\) liegt ein Hochpunkt.",
-                "Bei \\(x=5\\) liegt ein Tiefpunkt.",
-                "Bei \\(x=-2\\) liegt eine Nullstelle von \\(f\\)."
-            ],
-            "fehler": [
-                "Positiven Wert der zweiten Ableitung als Hochpunkt gedeutet",
-                "Wert der zweiten Ableitung als x-Koordinate übernommen",
-                "Extremstellenprüfung mit Nullstellenprüfung von \\(f\\) verwechselt"
-            ]
+            "frage": "Es gilt \\(f'(-2)=0\\) und \\(f^{\\prime\\prime}(-2)=5\\). Welchen besonderen Punkt hat der Graph von \\(f\\) bei \\(x=-2\\)?",
+            "antworten": ["einen Tiefpunkt","einen Hochpunkt","einen Wendepunkt","einen Schnittpunkt mit der x-Achse"],
+            "fehler": ["Positiven Wert der zweiten Ableitung als Hochpunkt gedeutet","Extremstellenprüfung mit Wendestellenprüfung verwechselt","Extremstellenprüfung mit Nullstellenprüfung von \\(f\\) verwechselt"]
         },
         {
             "frage": "Die Extremstelle \\(x_0\\) und ihre Art sind bekannt. Wie erhältst du die y-Koordinate des Extrempunkts?",

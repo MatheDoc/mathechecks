@@ -80,30 +80,20 @@
             ]
         },
         {
-            "frage": "Es gilt \\(P_A(B)=0{,}2\\) und \\(P_{\\overline{A}}(B)=0{,}2\\). Was folgt daraus?",
-            "antworten": [
-                "\\(A\\) und \\(B\\) sind stochastisch unabhängig.",
-                "\\(A\\) und \\(B\\) sind stochastisch abhängig.",
-                "\\(P(B)=0{,}4\\)",
-                "\\(A\\) und \\(B\\) können nicht zugleich eintreten."
-            ],
-            "fehler": [
-                "Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet",
-                "Bedingte Wahrscheinlichkeiten addiert",
-                "Unabhängigkeit mit Unvereinbarkeit verwechselt"
-            ],
+            "frage": "Es gilt \\(P_A(B)=0{,}2\\) und \\(P_{\\overline{A}}(B)=0{,}2\\). Sind \\(A\\) und \\(B\\) unabhängig? Begründe.",
+            "antworten": ["Ja, denn \\(B\\) ist nach \\(A\\) und \\(\\overline{A}\\) gleich wahrscheinlich.","Nein, denn \\(B\\) ist nach \\(A\\) und \\(\\overline{A}\\) gleich wahrscheinlich.","Nein, denn \\(0{,}2+0{,}2\\neq1\\).","Ja, denn \\(A\\) und \\(B\\) können nicht zugleich eintreten."],
+            "fehler": ["Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet","Summe zweier Äste verschiedener Knoten fälschlich mit \\(1\\) verglichen","Unabhängigkeit mit Unvereinbarkeit verwechselt"],
             "vorlage": {
-                "frage": "Es gilt \\(P_A(B)=[[p]]\\) und \\(P_{\\overline{A}}(B)=[[p]]\\). Was folgt daraus?",
-                "antworten": ["\\(A\\) und \\(B\\) sind stochastisch unabhängig.","\\(A\\) und \\(B\\) sind stochastisch abhängig.","\\(P(B)=[[d]]\\)","\\(A\\) und \\(B\\) können nicht zugleich eintreten."]
+                "frage": "Es gilt \\(P_A(B)=[[p]]\\) und \\(P_{\\overline{A}}(B)=[[p]]\\). Sind \\(A\\) und \\(B\\) unabhängig? Begründe.",
+                "antworten": ["Ja, denn \\(B\\) ist nach \\(A\\) und \\(\\overline{A}\\) gleich wahrscheinlich.","Nein, denn \\(B\\) ist nach \\(A\\) und \\(\\overline{A}\\) gleich wahrscheinlich.","Nein, denn \\([[p]]+[[p]]\\neq1\\).","Ja, denn \\(A\\) und \\(B\\) können nicht zugleich eintreten."]
             },
-            "rechnung": {"d": "2*p"},
             "varianten": [
-                {"p": "0{,}2", "d": "0{,}4"},
-                {"p": "0{,}3", "d": "0{,}6"},
-                {"p": "0{,}15", "d": "0{,}3"},
-                {"p": "0{,}4", "d": "0{,}8"},
-                {"p": "0{,}25", "d": "0{,}5"},
-                {"p": "0{,}35", "d": "0{,}7"}
+                {"p": "0{,}2"},
+                {"p": "0{,}3"},
+                {"p": "0{,}15"},
+                {"p": "0{,}4"},
+                {"p": "0{,}25"},
+                {"p": "0{,}35"}
             ]
         },
         {
@@ -202,18 +192,9 @@
             ]
         },
         {
-            "frage": "Ein Baumdiagramm hat auf der ersten Stufe \\(A\\) und \\(\\overline{A}\\), auf der zweiten \\(B\\) und \\(\\overline{B}\\). Welche Wahrscheinlichkeit steht an keinem Ast und muss berechnet werden?",
-            "antworten": [
-                "\\(P_B(A)\\)",
-                "\\(P(A)\\)",
-                "\\(P_A(B)\\)",
-                "\\(P_{\\overline{A}}(B)\\)"
-            ],
-            "fehler": [
-                "Ast der ersten Stufe gewählt",
-                "Ast der zweiten Stufe nach \\(A\\) gewählt",
-                "Ast der zweiten Stufe nach \\(\\overline{A}\\) gewählt"
-            ]
+            "frage": "In einem Baumdiagramm mit \\(A\\) auf der ersten und \\(B\\) auf der zweiten Stufe soll \\(P_B(A)\\) bestimmt werden. Steht dieser Wert an einem Ast? Begründe.",
+            "antworten": ["Nein, dort steht nur \\(B\\) unter der Bedingung \\(A\\) oder \\(\\overline{A}\\).","Ja, am Ast von \\(A\\) nach \\(B\\).","Ja, am ersten Ast zu \\(A\\).","Nein, er steht am Ende des Pfades \\(A\\)–\\(B\\)."],
+            "fehler": ["\\(P_B(A)\\) mit \\(P_A(B)\\) verwechselt","\\(P_B(A)\\) mit \\(P(A)\\) verwechselt","\\(P_B(A)\\) mit \\(P(A\\cap B)\\) verwechselt"]
         },
         {
             "frage": "Von einem Knoten im Baumdiagramm gehen drei Äste aus. Zwei tragen die Wahrscheinlichkeiten \\(0{,}7\\) und \\(0{,}25\\). Welche Wahrscheinlichkeit trägt der dritte Ast?",

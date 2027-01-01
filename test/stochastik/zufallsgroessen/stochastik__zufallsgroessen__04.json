@@ -24,11 +24,11 @@
             ]
         },
         {
-            "frage": "Ein unbekannter Wert \\(x\\) hat die Wahrscheinlichkeit \\(0{,}39\\). Welcher Term gehört in die Erwartungswertgleichung?",
+            "frage": "Ein Wert \\(x\\) einer Zufallsgröße hat die Wahrscheinlichkeit \\(0{,}39\\). Welchen Summanden liefert er zum Erwartungswert?",
             "antworten": ["\\(0{,}39x\\)", "\\(x+0{,}39\\)", "\\(\\frac{x}{0{,}39}\\)", "\\(0{,}39-x\\)"],
             "fehler": ["Wert und Wahrscheinlichkeit addiert", "Wert durch Wahrscheinlichkeit geteilt", "Differenz statt gewichteten Beitrag gebildet"],
             "vorlage": {
-                "frage": "Ein unbekannter Wert \\(x\\) hat die Wahrscheinlichkeit \\([[p]]\\). Welcher Term gehört in die Erwartungswertgleichung?",
+                "frage": "Ein Wert \\(x\\) einer Zufallsgröße hat die Wahrscheinlichkeit \\([[p]]\\). Welchen Summanden liefert er zum Erwartungswert?",
                 "antworten": ["\\([[p]]x\\)","\\(x+[[p]]\\)","\\(\\frac{x}{[[p]]}\\)","\\([[p]]-x\\)"]
             },
             "varianten": [
@@ -40,11 +40,11 @@
             ]
         },
         {
-            "frage": "Wie groß ist \\((-5)\\cdot0{,}05+1\\cdot0{,}09+4\\cdot0{,}1\\)?",
+            "frage": "Berechne \\((-5)\\cdot0{,}05+1\\cdot0{,}09+4\\cdot0{,}1\\).",
             "antworten": ["\\(0{,}24\\)", "\\(-0{,}24\\)", "\\(0{,}74\\)", "\\(0{,}49\\)"],
             "fehler": ["Vorzeichen des ersten Beitrags auf die ganze Summe übertragen", "Vorzeichen des ersten Beitrags ignoriert", "Ersten negativen Beitrag nicht berücksichtigt"],
             "vorlage": {
-                "frage": "Wie groß ist \\(([[x1]])\\cdot[[p1]]+[[x2]]\\cdot[[p2]]+[[x3]]\\cdot[[p3]]\\)?",
+                "frage": "Berechne \\(([[x1]])\\cdot[[p1]]+[[x2]]\\cdot[[p2]]+[[x3]]\\cdot[[p3]]\\).",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "x1*p1+x2*p2+x3*p3", "f1": "-(x1*p1+x2*p2+x3*p3)", "f2": "-x1*p1+x2*p2+x3*p3", "f3": "x2*p2+x3*p3"},
@@ -58,11 +58,11 @@
             ]
         },
         {
-            "frage": "Es gilt \\(E(X)=-0{,}93\\), der unbekannte Beitrag ist \\(0{,}39x\\), die bekannten Beiträge ergeben \\(0{,}24\\). Welche Gleichung passt?",
+            "frage": "Bei der Berechnung des Erwartungswerts \\(E(X)=-0{,}93\\) ergeben die bekannten Werte zusammen \\(0{,}24\\). Der fehlende Wert \\(x\\) hat die Wahrscheinlichkeit \\(0{,}39\\). Welche Gleichung gilt für \\(x\\)?",
             "antworten": ["\\(-0{,}93=0{,}39x+0{,}24\\)", "\\(-0{,}93=0{,}39+x+0{,}24\\)", "\\(0{,}24=0{,}39x-0{,}93\\)", "\\(-0{,}93=0{,}39x\\cdot0{,}24\\)"],
             "fehler": ["Wert und Wahrscheinlichkeit getrennt addiert", "Erwartungswertgleichung falsch umgestellt", "Beiträge multipliziert statt addiert"],
             "vorlage": {
-                "frage": "Es gilt \\(E(X)=[[e]]\\), der unbekannte Beitrag ist \\([[p]]x\\), die bekannten Beiträge ergeben \\([[c]]\\). Welche Gleichung passt?",
+                "frage": "Bei der Berechnung des Erwartungswerts \\(E(X)=[[e]]\\) ergeben die bekannten Werte zusammen \\([[c]]\\). Der fehlende Wert \\(x\\) hat die Wahrscheinlichkeit \\([[p]]\\). Welche Gleichung gilt für \\(x\\)?",
                 "antworten": ["\\([[e]]=[[p]]x+[[c]]\\)","\\([[e]]=[[p]]+x+[[c]]\\)","\\([[c]]=[[p]]x[[e]]\\)","\\([[e]]=[[p]]x\\cdot[[c]]\\)"]
             },
             "varianten": [
@@ -74,11 +74,11 @@
             ]
         },
         {
-            "frage": "Aus \\(-0{,}93=0{,}39x+0{,}24\\) folgt welcher Zwischenschritt?",
+            "frage": "Gegeben ist die Gleichung \\(-0{,}93=0{,}39x+0{,}24\\). Welche Gleichung entsteht, wenn du auf beiden Seiten \\(0{,}24\\) subtrahierst?",
             "antworten": ["\\(-1{,}17=0{,}39x\\)", "\\(-0{,}69=0{,}39x\\)", "\\(-1{,}17=x\\)", "\\(0{,}24=0{,}39x\\)"],
             "fehler": ["0,24 auf beiden Seiten addiert statt subtrahiert", "Noch nicht durch 0,39 geteilt", "Erwartungswert fälschlich entfernt"],
             "vorlage": {
-                "frage": "Aus \\([[e]]=[[p]]x+[[c]]\\) folgt welcher Zwischenschritt?",
+                "frage": "Gegeben ist die Gleichung \\([[e]]=[[p]]x+[[c]]\\). Welche Gleichung entsteht, wenn du auf beiden Seiten \\([[c]]\\) subtrahierst?",
                 "antworten": ["\\([[d]]=[[p]]x\\)","\\([[s]]=[[p]]x\\)","\\([[d]]=x\\)","\\([[c]]=[[p]]x\\)"],
                 "fehler": ["[[cf]] auf beiden Seiten addiert statt subtrahiert","Noch nicht durch [[pf]] geteilt","Erwartungswert fälschlich entfernt"]
             },
@@ -111,9 +111,9 @@
             ]
         },
         {
-            "frage": "In einer Verteilung fehlen eine Wahrscheinlichkeit und ein Wert \\(x\\), \\(E(X)\\) ist gegeben. Warum wird zuerst die fehlende Wahrscheinlichkeit bestimmt?",
-            "antworten": ["Sie wird für den zugehörigen Term der Erwartungswertgleichung benötigt", "Der Erwartungswert darf vorher nicht bekannt sein", "Wahrscheinlichkeiten müssen ganzzahlig sein", "Der fehlende Wert ist immer gleich der Wahrscheinlichkeit"],
-            "fehler": ["Gegebenen Erwartungswert fälschlich als Hindernis angesehen", "Wahrscheinlichkeiten fälschlich auf ganze Zahlen beschränkt", "Wert und Wahrscheinlichkeit gleichgesetzt"]
+            "frage": "In einer Wahrscheinlichkeitsverteilung fehlen eine Wahrscheinlichkeit und ein Wert \\(x\\), der Erwartungswert ist gegeben. Was bestimmst du zuerst?",
+            "antworten": ["die fehlende Wahrscheinlichkeit","den fehlenden Wert \\(x\\)","die Standardabweichung","Die Reihenfolge ist egal."],
+            "fehler": ["Übersehen, dass für \\(x\\) alle Wahrscheinlichkeiten nötig sein können","Nicht benötigte Kennzahl gewählt","Abhängigkeit der beiden Schritte nicht erkannt"]
         },
         {
             "frage": "Der Betreiber eines Glücksspiels macht pro Spiel im Mittel \\(0{,}35\\) € Gewinn. Welche Gleichung gilt für den Gewinn \\(X\\) der Spielenden in €?",

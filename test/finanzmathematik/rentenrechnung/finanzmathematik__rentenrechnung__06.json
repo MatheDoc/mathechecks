@@ -25,7 +25,7 @@
             ]
         },
         {
-            "frage": "Ein Angebot lautet: „6 Jahreszahlungen von je 3 000 €, die erste sofort.“ Welche Formel passt?",
+            "frage": "Ein Angebot lautet: „6 Jahreszahlungen von je 3 000 €, die erste sofort.“ Mit welcher Formel berechnest du den heutigen Wert?",
             "antworten": ["Vorschüssiger Rentenbarwert \\(\\overline{R}_0\\)", "Nachschüssiger Rentenbarwert \\(R_0\\)", "Vorschüssiger Rentenendwert \\(\\overline{R}_n\\)", "Zinseszinsformel"],
             "fehler": ["Sofortige erste Zahlung ist vorschüssig", "Gesucht ist der Barwert", "Es sind mehrere Zahlungen, also eine Rente"]
         },
@@ -112,9 +112,9 @@
             "fehler": ["Gleich hohe Raten ändern nichts am Zeitwert", "Gerade weil Geld verzinst wird, zählt der Zeitpunkt jeder Rate", "Die Anzahl steckt in der Summe; unberücksichtigt bleiben die Zahlungszeitpunkte"]
         },
         {
-            "frage": "Zwei Angebote haben denselben Barwert. Was gilt?",
-            "antworten": ["Sie sind aus finanzmathematischer Sicht gleichwertig", "Das frühere Angebot ist besser", "Das Angebot mit mehr Zahlungen ist besser", "Das Angebot mit der höheren Summe ist besser"],
-            "fehler": ["Der Zeitpunkt ist im Barwert schon berücksichtigt", "Die Anzahl der Zahlungen ist kein Kriterium", "Die Summe ist kein Kriterium"]
+            "frage": "Zwei Zahlungsangebote haben beim selben Zinssatz denselben Barwert. Welches ist finanzmathematisch günstiger?",
+            "antworten": ["keines, sie sind gleichwertig","das Angebot mit der früheren Zahlung","das Angebot mit mehr Zahlungen","das Angebot mit der höheren Summe"],
+            "fehler": ["Der Zeitpunkt ist im Barwert schon berücksichtigt","Die Anzahl der Zahlungen ist kein Kriterium","Die Summe ist kein Kriterium"]
         }
     ]
 }

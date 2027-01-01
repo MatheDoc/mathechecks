@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Taxikosten in Euro werden durch \\(K(x)=2x+4\\) beschrieben, wobei \\(x\\) die gefahrenen Kilometer angibt. Was bedeutet \\(m=2\\)?",
+            "frage": "Taxikosten in Euro werden durch \\(K(x)=2x+4\\) beschrieben, wobei \\(x\\) die gefahrenen Kilometer angibt. Was bedeutet die Steigung \\(m=2\\)?",
             "antworten": ["Jeder Kilometer kostet zusätzlich \\(2\\) €.", "Die Grundgebühr beträgt \\(2\\) €.", "Nach \\(2\\) km kostet die Fahrt \\(4\\) €.", "Die Fahrt kostet immer \\(2\\) €."],
             "fehler": ["Änderungsrate mit der Grundgebühr verwechselt", "Änderungsrate als konkrete Kilometerzahl gedeutet", "Änderungsrate als konstanten Gesamtpreis gedeutet"]
         },
@@ -25,22 +25,22 @@
             ]
         },
         {
-            "frage": "Ein Wasservorrat in Litern ist \\(V(t)=-5t+40\\), mit \\(t\\) in Stunden. Was bedeutet \\(m=-5\\)?",
+            "frage": "Ein Wasservorrat in Litern ist \\(V(t)=-5t+40\\), mit \\(t\\) in Stunden. Was bedeutet die Steigung \\(m=-5\\)?",
             "antworten": ["Der Vorrat nimmt pro Stunde um \\(5\\) Liter ab.", "Zu Beginn sind \\(5\\) Liter vorhanden.", "Der Vorrat nimmt pro Stunde um \\(5\\) Liter zu.", "Nach \\(5\\) Stunden ist der Vorrat leer."],
             "fehler": ["Änderungsrate mit dem Startwert verwechselt", "Vorzeichen der Änderungsrate übersehen", "Änderungsrate als Zeitpunkt der Leerung gedeutet"]
         },
         {
-            "frage": "Ein Wasservorrat in Litern ist \\(V(t)=-5t+40\\), mit \\(t\\) in Stunden. Was bedeutet \\(b=40\\)?",
+            "frage": "Ein Wasservorrat in Litern ist \\(V(t)=-5t+40\\), mit \\(t\\) in Stunden. Was bedeutet der y-Achsenabschnitt \\(b=40\\)?",
             "antworten": ["Zu Beginn sind \\(40\\) Liter vorhanden.", "Pro Stunde fließen \\(40\\) Liter ab.", "Nach \\(40\\) Stunden ist der Vorrat leer.", "Der Vorrat nimmt pro Stunde um \\(40\\) Liter zu."],
             "fehler": ["Startwert mit der Änderungsrate verwechselt", "Startwert als Zeitpunkt gedeutet", "Startwert als Änderungsrate gedeutet"]
         },
         {
-            "frage": "Eine Größe startet bei \\(3\\) und wächst pro Zeiteinheit um \\(2\\). Welches Modell passt?",
+            "frage": "Eine Größe \\(y\\) startet bei \\(3\\) und wächst pro Zeiteinheit um \\(2\\). Gib die Gleichung für \\(y\\) nach \\(x\\) Zeiteinheiten an.",
             "antworten": ["\\(y=2x+3\\)", "\\(y=3x+2\\)", "\\(y=-2x+3\\)", "\\(y=2x-3\\)"],
             "fehler": ["Startwert und Änderungsrate vertauscht", "Wachstum als Abnahme modelliert", "Positiven Startwert mit negativem Vorzeichen eingesetzt"]
         },
         {
-            "frage": "Ein Vorrat beträgt anfangs \\(20\\) Liter und sinkt pro Stunde um \\(4\\) Liter. Welches Modell passt?",
+            "frage": "Ein Vorrat beträgt anfangs \\(20\\) Liter und sinkt pro Stunde um \\(4\\) Liter. Gib die Gleichung für den Vorrat \\(V(t)\\) nach \\(t\\) Stunden an.",
             "antworten": ["\\(V(t)=-4t+20\\)", "\\(V(t)=4t+20\\)", "\\(V(t)=-20t+4\\)", "\\(V(t)=20t-4\\)"],
             "fehler": ["Abnahme mit positiver Änderungsrate modelliert", "Startwert und Änderungsrate vertauscht", "Startwert und Änderungsrate vertauscht und Vorzeichen falsch zugeordnet"]
         },

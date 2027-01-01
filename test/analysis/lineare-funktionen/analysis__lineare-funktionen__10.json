@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Gegeben sind \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\). Welcher Ansatz bestimmt die Stelle gleicher Kosten?",
+            "frage": "Zwei Optionen A und B kosten \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\). Welche Gleichung bestimmt die Stelle gleicher Kosten?",
             "antworten": ["\\(2x+4=x+8\\)", "\\(2x+4=0\\)", "\\(x+8=0\\)", "\\(2x+x=4+8\\)"],
             "fehler": ["Nullstelle von Option A statt Kosten-Gleichheit gesucht", "Nullstelle von Option B statt Kosten-Gleichheit gesucht", "Gleichartige Terme beider Modelle zusammengefasst statt die Kosten gleichzusetzen"]
         },
@@ -31,21 +31,21 @@
             "fehler": ["x-Koordinate als Kostenwert übernommen", "Nur den variablen Kostenanteil von A berechnet", "Bei \\(K_A\\) die Grundkosten \\(8\\) von Option B eingesetzt: \\(2\\cdot4+8=16\\)"]
         },
         {
-            "frage": "Für \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\) sind die Kosten bei \\(x=4\\) gleich. Welche Option ist für \\(x<4\\) günstiger?",
+            "frage": "Zwei Optionen A und B kosten \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\) (in €). Bei \\(x=4\\) sind die Kosten gleich. Welche Option ist für \\(x<4\\) günstiger?",
             "antworten": ["Option A", "Option B", "Beide sind immer gleich teuer.", "Das lässt sich nicht entscheiden."],
             "fehler": ["Die kleinere Steigung unabhängig von der Grundgebühr gewählt", "Gleichheit an der Schnittstelle auf alle Werte übertragen", "Vergleichsbereich trotz gegebener Modelle und Schnittstelle nicht ausgewertet"]
         },
         {
-            "frage": "Für \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\) sind die Kosten bei \\(x=4\\) gleich. Welche Option ist für \\(x>4\\) günstiger?",
+            "frage": "Zwei Optionen A und B kosten \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\) (in €). Bei \\(x=4\\) sind die Kosten gleich. Welche Option ist für \\(x>4\\) günstiger?",
             "antworten": ["Option B", "Option A", "Beide sind immer gleich teuer.", "Das lässt sich nicht entscheiden."],
             "fehler": ["Die niedrigere Grundgebühr unabhängig von der größeren Steigung gewählt", "Gleichheit an der Schnittstelle auf alle Werte übertragen", "Vergleichsbereich trotz gegebener Modelle und Schnittstelle nicht ausgewertet"]
         },
         {
-            "frage": "Für einen Vergleich gilt \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\). Bei welchem \\(x\\) sind die Kosten gleich?",
+            "frage": "Zwei Optionen A und B kosten \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\). Bei welchem \\(x\\) sind die Kosten gleich?",
             "antworten": ["\\(4\\)", "\\(-4\\)", "\\(8\\)", "\\(2\\)"],
             "fehler": ["Vorzeichen beim Auflösen vertauscht", "Grundkosten addiert statt ihre Differenz zu bilden", "y-Achsenabschnitt von B als Lösung übernommen"],
             "vorlage": {
-                "frage": "Für einen Vergleich gilt \\(K_A(x)=x+[[p]]\\) und \\(K_B(x)=2x+[[q]]\\). Bei welchem \\(x\\) sind die Kosten gleich?",
+                "frage": "Zwei Optionen A und B kosten \\(K_A(x)=x+[[p]]\\) und \\(K_B(x)=2x+[[q]]\\). Bei welchem \\(x\\) sind die Kosten gleich?",
                 "antworten": ["\\([[r]]\\)","\\([[n]]\\)","\\([[s]]\\)","\\([[q]]\\)"]
             },
             "rechnung": {"r": "p-q", "n": "q-p", "s": "p+q"},
@@ -60,12 +60,12 @@
             ]
         },
         {
-            "frage": "Für \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\) sind die Kosten bei \\(x=4\\) gleich. Welche Option ist für \\(x<4\\) günstiger?",
+            "frage": "Zwei Optionen A und B kosten \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\) (in €). Bei \\(x=4\\) sind die Kosten gleich. Welche Option ist für \\(x<4\\) günstiger?",
             "antworten": ["Option B", "Option A", "Beide sind immer gleich teuer.", "Keine der beiden Optionen"],
             "fehler": ["Kleinere Steigung unabhängig von der höheren Grundgebühr gewählt", "Gleichheit an der Schnittstelle auf alle Werte übertragen", "Vorhandene günstigere Option übersehen"]
         },
         {
-            "frage": "Für \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\) sind die Kosten bei \\(x=4\\) gleich. Welche Option ist für \\(x>4\\) günstiger?",
+            "frage": "Zwei Optionen A und B kosten \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\) (in €). Bei \\(x=4\\) sind die Kosten gleich. Welche Option ist für \\(x>4\\) günstiger?",
             "antworten": ["Option A", "Option B", "Beide sind immer gleich teuer.", "Keine der beiden Optionen"],
             "fehler": ["Niedrigere Grundgebühr unabhängig von der größeren Steigung gewählt", "Gleichheit an der Schnittstelle auf alle Werte übertragen", "Vorhandene günstigere Option übersehen"]
         },

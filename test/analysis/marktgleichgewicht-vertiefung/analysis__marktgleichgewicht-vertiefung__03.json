@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Was beschreibt der Term \\(x_G\\cdot p_G\\)?",
+            "frage": "Was beschreibt das Produkt \\(x_G\\cdot p_G\\) aus Gleichgewichtsmenge \\(x_G\\) und Gleichgewichtspreis \\(p_G\\)?",
             "antworten": [
                 "den Umsatz im Marktgleichgewicht",
                 "die gesamte Zahlungsbereitschaft",
@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Was beschreibt der Term \\(\\int_0^{x_G}p_N(x)\\,dx\\)?",
+            "frage": "\\(p_N\\) ist die Nachfragefunktion, \\(x_G\\) die Gleichgewichtsmenge. Was beschreibt der Term \\(\\int_0^{x_G}p_N(x)\\,dx\\)?",
             "antworten": [
                 "die Zahlungsbereitschaft der Konsumenten",
                 "die Konsumentenrente",
@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Das Marktgleichgewicht liegt bei \\((2\\mid 5)\\). Was berechnet \\(\\int_0^{2}p_N(x)\\,dx-2\\cdot 5\\)?",
+            "frage": "\\(p_N\\) ist die Nachfragefunktion, das Marktgleichgewicht liegt bei \\((2\\mid 5)\\). Was berechnet \\(\\int_0^{2}p_N(x)\\,dx-2\\cdot 5\\)?",
             "antworten": [
                 "die Konsumentenrente",
                 "die Produzentenrente",
@@ -71,7 +71,7 @@
             ]
         },
         {
-            "frage": "Das Marktgleichgewicht liegt bei \\((4\\mid 10)\\). Was berechnet \\(4\\cdot 10-\\int_0^{4}p_A(x)\\,dx\\)?",
+            "frage": "\\(p_A\\) ist die Angebotsfunktion, das Marktgleichgewicht liegt bei \\((4\\mid 10)\\). Was berechnet \\(4\\cdot 10-\\int_0^{4}p_A(x)\\,dx\\)?",
             "antworten": [
                 "die Produzentenrente",
                 "die Konsumentenrente",
@@ -127,32 +127,14 @@
             ]
         },
         {
-            "frage": "Die Konsumentenrente wird durch ein Dreieck mit dem Flächeninhalt \\(80\\) GE angenähert. Der Graph von \\(p_N\\) verläuft über der schrägen Dreieckskante. Was folgt daraus?",
-            "antworten": [
-                "Die Konsumentenrente ist größer als \\(80\\) GE.",
-                "Die Konsumentenrente ist kleiner als \\(80\\) GE.",
-                "Die Konsumentenrente beträgt \\(80\\) GE.",
-                "Die Produzentenrente ist größer als \\(80\\) GE."
-            ],
-            "fehler": [
-                "Krümmungsrichtung verwechselt",
-                "Krümmung ignoriert",
-                "auf die falsche Rente bezogen"
-            ]
+            "frage": "Die Konsumentenrente wird durch ein Dreieck mit dem Flächeninhalt \\(80\\) GE angenähert. Der Graph der Nachfragefunktion \\(p_N\\) verläuft über der schrägen Dreieckskante. Wie groß ist die Konsumentenrente im Vergleich zum Dreieck?",
+            "antworten": ["größer als \\(80\\) GE","kleiner als \\(80\\) GE","genau \\(80\\) GE","halb so groß, also \\(40\\) GE"],
+            "fehler": ["Lage des Graphen zur Dreieckskante falsch gedeutet","Näherung als exakten Wert angesehen","Dreiecksfläche ein zweites Mal halbiert"]
         },
         {
-            "frage": "Für die Konsumentenrente gilt \\(KR\\approx 90\\) GE, für die Produzentenrente \\(PR\\approx 40\\) GE. Welche Aussage stimmt?",
-            "antworten": [
-                "\\(KR\\) ist mehr als doppelt so groß wie \\(PR\\).",
-                "\\(KR\\) ist kleiner als \\(PR\\).",
-                "\\(KR\\) und \\(PR\\) sind etwa gleich groß.",
-                "\\(PR\\) ist mehr als doppelt so groß wie \\(KR\\)."
-            ],
-            "fehler": [
-                "Größenvergleich umgekehrt",
-                "Unterschied unterschätzt",
-                "Rollen von \\(KR\\) und \\(PR\\) vertauscht"
-            ]
+            "frage": "Die Konsumentenrente beträgt etwa \\(90\\) GE, die Produzentenrente etwa \\(40\\) GE. Ist die Konsumentenrente mehr als doppelt so groß wie die Produzentenrente? Begründe.",
+            "antworten": ["Ja, denn \\(2\\cdot 40=80<90\\).","Nein, denn \\(90-40=50<80\\).","Nein, denn \\(3\\cdot 40=120>90\\).","Ja, denn \\(90>40\\)."],
+            "fehler": ["Differenz statt Verhältnis betrachtet","Mit dem Dreifachen statt dem Doppelten verglichen","Nur geprüft, welche Rente größer ist"]
         }
     ]
 }

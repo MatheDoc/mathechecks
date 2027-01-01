@@ -1,41 +1,41 @@
 {
     "fragen": [
         {
-            "frage": "Welcher Ansatz passt zur Frage: Wie oft muss bei Trefferchance \\(0{,}4\\) mindestens versucht werden, damit mindestens 6 Treffer mit Wahrscheinlichkeit mindestens \\(0{,}5\\) auftreten?",
-            "antworten": ["Kleinstes \\(n\\) mit \\(P(X\\geq6)\\geq0{,}5\\)","Kleinstes \\(p\\) mit \\(P(X\\geq6)\\geq0{,}5\\)","Größtes \\(k\\) mit \\(P(X\\geq k)\\geq0{,}5\\)","Kleinstes \\(n\\) mit \\(P(X\\leq6)\\geq0{,}5\\)"],
-            "fehler": ["Gesuchtes \\(n\\) durch \\(p\\) ersetzt","Gegebene Grenze 6 als gesucht behandelt","Mindestens 6 mit höchstens 6 verwechselt"]
+            "frage": "Bei der Trefferwahrscheinlichkeit \\(0{,}4\\) sollen mit einer Wahrscheinlichkeit von mindestens \\(0{,}5\\) mindestens 6 Treffer auftreten. Welche Versuchsanzahl \\(n\\) ist gesucht?",
+            "antworten": ["das kleinste \\(n\\) mit \\(P(X\\geq6)\\geq0{,}5\\)","das größte \\(n\\) mit \\(P(X\\geq6)\\geq0{,}5\\)","das kleinste \\(n\\) mit \\(P(X\\leq6)\\geq0{,}5\\)","das kleinste \\(n\\) mit \\(P(X\\geq6)\\leq0{,}5\\)"],
+            "fehler": ["Mindestanzahl mit Höchstanzahl verwechselt","Mindestens 6 mit höchstens 6 verwechselt","Mindestwahrscheinlichkeit mit Höchstwahrscheinlichkeit verwechselt"]
         },
         {
-            "frage": "Welcher Ansatz bestimmt den Mindestanteil \\(p\\), sodass höchstens 12 Treffer mit Wahrscheinlichkeit höchstens \\(0{,}2\\) auftreten?",
-            "antworten": ["Kleinstes \\(p\\) mit \\(P(X\\leq12)\\leq0{,}2\\)","Kleinstes \\(n\\) mit \\(P(X\\leq12)\\leq0{,}2\\)","Größtes \\(k\\) mit \\(P(X\\leq k)\\leq0{,}2\\)","Kleinstes \\(p\\) mit \\(P(X\\geq12)\\leq0{,}2\\)"],
-            "fehler": ["Gesuchtes \\(p\\) durch \\(n\\) ersetzt","Gegebene Grenze als gesucht behandelt","Höchstens mit mindestens verwechselt"]
+            "frage": "Höchstens 12 Treffer sollen mit einer Wahrscheinlichkeit von höchstens \\(0{,}2\\) auftreten. Schreibe diese Bedingung als Ungleichung für die Trefferzahl \\(X\\).",
+            "antworten": ["\\(P(X\\leq12)\\leq0{,}2\\)","\\(P(X\\geq12)\\leq0{,}2\\)","\\(P(X\\leq12)\\geq0{,}2\\)","\\(P(X<12)\\leq0{,}2\\)"],
+            "fehler": ["Höchstens 12 Treffer mit mindestens 12 Treffern verwechselt","Höchstwahrscheinlichkeit mit Mindestwahrscheinlichkeit verwechselt","Den Wert 12 ausgeschlossen"]
         },
         {
-            "frage": "Welcher Ansatz passt zu „höchstens wie viele Treffer mit Wahrscheinlichkeit mindestens \\(0{,}75\\)“?",
-            "antworten": ["Kleinstes \\(k\\) mit \\(P(X\\leq k)\\geq0{,}75\\)","Kleinstes \\(n\\) mit \\(P(X\\leq k)\\geq0{,}75\\)","Kleinstes \\(p\\) mit \\(P(X\\leq k)\\geq0{,}75\\)","Größtes \\(k\\) mit \\(P(X\\geq k)\\geq0{,}75\\)"],
-            "fehler": ["Gesuchte Grenze durch Versuchsanzahl ersetzt","Gesuchte Grenze durch Trefferwahrscheinlichkeit ersetzt","Höchstens-Ereignis mit Mindestens-Ereignis vertauscht"]
+            "frage": "Mit einer Wahrscheinlichkeit von mindestens \\(0{,}75\\) sollen höchstens \\(k\\) Treffer auftreten. Schreibe diese Bedingung als Ungleichung für die Trefferzahl \\(X\\).",
+            "antworten": ["\\(P(X\\leq k)\\geq0{,}75\\)","\\(P(X\\geq k)\\geq0{,}75\\)","\\(P(X\\leq k)\\leq0{,}75\\)","\\(P(X=k)\\geq0{,}75\\)"],
+            "fehler": ["Höchstens \\(k\\) Treffer mit mindestens \\(k\\) Treffern verwechselt","Mindestwahrscheinlichkeit mit Höchstwahrscheinlichkeit verwechselt","Höchstens \\(k\\) Treffer mit genau \\(k\\) Treffern verwechselt"]
         },
         {
-            "frage": "Bei festem \\(p\\) und festem \\(k\\): Wie verändert sich \\(P(X\\geq k)\\) typischerweise, wenn \\(n\\) wächst?",
+            "frage": "\\(X\\) ist binomialverteilt. Wie verändert sich \\(P(X\\geq k)\\) bei fester Trefferwahrscheinlichkeit \\(p\\) und festem \\(k\\), wenn die Versuchsanzahl \\(n\\) wächst?",
             "antworten": ["Sie wächst oder bleibt gleich.","Sie sinkt immer.","Sie bleibt stets gleich.","Sie wird zu \\(p\\)."],
             "fehler": ["Monotonierichtung vertauscht","Zusätzliche Versuche als wirkungslos behandelt","Intervallwahrscheinlichkeit mit Einzelparameter gleichgesetzt"]
         },
         {
-            "frage": "Bei festem \\(n,k\\): Wie verändert sich \\(P(X\\leq k)\\), wenn \\(p\\) wächst?",
+            "frage": "\\(X\\) ist binomialverteilt. Wie verändert sich \\(P(X\\leq k)\\) bei fester Versuchsanzahl \\(n\\) und festem \\(k\\), wenn die Trefferwahrscheinlichkeit \\(p\\) wächst?",
             "antworten": ["Sie sinkt oder bleibt gleich.","Sie wächst immer.","Sie bleibt stets gleich.","Sie wird gleich \\(k\\)."],
             "fehler": ["Monotonierichtung vertauscht","Einfluss von \\(p\\) bestritten","Wahrscheinlichkeit mit Treffergrenze gleichgesetzt"]
         },
         {
-            "frage": "Bei festem \\(n,p\\): Wie verändert sich \\(P(X\\geq k)\\), wenn \\(k\\) wächst?",
+            "frage": "\\(X\\) ist binomialverteilt. Wie verändert sich \\(P(X\\geq k)\\) bei fester Versuchsanzahl \\(n\\) und Trefferwahrscheinlichkeit \\(p\\), wenn \\(k\\) wächst?",
             "antworten": ["Sie sinkt oder bleibt gleich.","Sie wächst immer.","Sie bleibt stets gleich.","Sie wird gleich \\(k/n\\)."],
             "fehler": ["Monotonierichtung vertauscht","Einfluss der Grenze bestritten","Intervallwahrscheinlichkeit als einfachen Anteil gedeutet"]
         },
         {
-            "frage": "Gesucht ist das kleinste \\(n\\) mit \\(P(X\\geq12)\\geq0{,}30\\). Für \\(n=23\\) gilt \\(0{,}28\\), für \\(n=24\\) gilt \\(0{,}35\\). Welches \\(n\\) passt?",
+            "frage": "\\(X\\) ist binomialverteilt. Gesucht ist die kleinste Versuchsanzahl \\(n\\) mit \\(P(X\\geq12)\\geq0{,}30\\). Für \\(n=23\\) gilt \\(0{,}28\\), für \\(n=24\\) gilt \\(0{,}35\\). Wie groß ist \\(n\\)?",
             "antworten": ["\\(24\\)","\\(23\\)","\\(12\\)","\\(25\\)"],
             "fehler": ["Prüfwert unter 0,30 akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Kleinsten bestätigten Wert unnötig überschritten"],
             "vorlage": {
-                "frage": "Gesucht ist das kleinste \\(n\\) mit \\(P(X\\geq[[k]])\\geq[[s]]\\). Für \\(n=[[n1]]\\) gilt \\([[v1]]\\), für \\(n=[[n2]]\\) gilt \\([[v2]]\\). Welches \\(n\\) passt?",
+                "frage": "\\(X\\) ist binomialverteilt. Gesucht ist die kleinste Versuchsanzahl \\(n\\) mit \\(P(X\\geq[[k]])\\geq[[s]]\\). Für \\(n=[[n1]]\\) gilt \\([[v1]]\\), für \\(n=[[n2]]\\) gilt \\([[v2]]\\). Wie groß ist \\(n\\)?",
                 "antworten": ["\\([[n2]]\\)","\\([[n1]]\\)","\\([[k]]\\)","\\([[n3]]\\)"],
                 "fehler": ["Prüfwert unter [[sf]] akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Kleinsten bestätigten Wert unnötig überschritten"]
             },
@@ -50,11 +50,11 @@
             ]
         },
         {
-            "frage": "Gesucht ist das kleinste \\(p\\) in Hundertstelschritten mit \\(P(X\\leq10)\\leq0{,}30\\). Für \\(p=0{,}16\\) gilt \\(0{,}33\\), für \\(p=0{,}17\\) gilt \\(0{,}25\\). Welches \\(p\\) passt?",
+            "frage": "\\(X\\) ist binomialverteilt. Gesucht ist die kleinste Trefferwahrscheinlichkeit \\(p\\) in Hundertstelschritten mit \\(P(X\\leq10)\\leq0{,}30\\). Für \\(p=0{,}16\\) gilt \\(0{,}33\\), für \\(p=0{,}17\\) gilt \\(0{,}25\\). Wie groß ist \\(p\\)?",
             "antworten": ["\\(p=0{,}17\\)","\\(p=0{,}16\\)","\\(p=0{,}30\\)","\\(p=0{,}18\\)"],
             "fehler": ["Prüfwert über 0,30 akzeptiert","Schranke als Trefferwahrscheinlichkeit übernommen","Kleinsten bestätigten Wert überschritten"],
             "vorlage": {
-                "frage": "Gesucht ist das kleinste \\(p\\) in Hundertstelschritten mit \\(P(X\\leq[[k]])\\leq[[s]]\\). Für \\(p=[[p1]]\\) gilt \\([[v1]]\\), für \\(p=[[p2]]\\) gilt \\([[v2]]\\). Welches \\(p\\) passt?",
+                "frage": "\\(X\\) ist binomialverteilt. Gesucht ist die kleinste Trefferwahrscheinlichkeit \\(p\\) in Hundertstelschritten mit \\(P(X\\leq[[k]])\\leq[[s]]\\). Für \\(p=[[p1]]\\) gilt \\([[v1]]\\), für \\(p=[[p2]]\\) gilt \\([[v2]]\\). Wie groß ist \\(p\\)?",
                 "antworten": ["\\(p=[[p2]]\\)","\\(p=[[p1]]\\)","\\(p=[[s]]\\)","\\(p=[[p3]]\\)"],
                 "fehler": ["Prüfwert über [[sf]] akzeptiert","Schranke als Trefferwahrscheinlichkeit übernommen","Kleinsten bestätigten Wert überschritten"]
             },
@@ -68,11 +68,11 @@
             ]
         },
         {
-            "frage": "Gesucht ist das größte \\(k\\) mit \\(P(X\\geq k)\\geq0{,}80\\). Für \\(k=4\\) gilt \\(0{,}89\\), für \\(k=5\\) gilt \\(0{,}77\\). Welches \\(k\\) passt?",
+            "frage": "\\(X\\) ist binomialverteilt. Gesucht ist das größte \\(k\\) mit \\(P(X\\geq k)\\geq0{,}80\\). Für \\(k=4\\) gilt \\(0{,}89\\), für \\(k=5\\) gilt \\(0{,}77\\). Wie groß ist \\(k\\)?",
             "antworten": ["\\(k=4\\)","\\(k=5\\)","\\(k=0{,}80\\)","\\(k=3\\)"],
             "fehler": ["Prüfwert unter 0,80 akzeptiert","Wahrscheinlichkeitsschranke als Trefferzahl gewählt","Größten zulässigen Wert unterschritten"],
             "vorlage": {
-                "frage": "Gesucht ist das größte \\(k\\) mit \\(P(X\\geq k)\\geq[[s]]\\). Für \\(k=[[k1]]\\) gilt \\([[v1]]\\), für \\(k=[[k2]]\\) gilt \\([[v2]]\\). Welches \\(k\\) passt?",
+                "frage": "\\(X\\) ist binomialverteilt. Gesucht ist das größte \\(k\\) mit \\(P(X\\geq k)\\geq[[s]]\\). Für \\(k=[[k1]]\\) gilt \\([[v1]]\\), für \\(k=[[k2]]\\) gilt \\([[v2]]\\). Wie groß ist \\(k\\)?",
                 "antworten": ["\\(k=[[k1]]\\)","\\(k=[[k2]]\\)","\\(k=[[s]]\\)","\\(k=[[k0]]\\)"],
                 "fehler": ["Prüfwert unter [[sf]] akzeptiert","Wahrscheinlichkeitsschranke als Trefferzahl gewählt","Größten zulässigen Wert unterschritten"]
             },
@@ -87,11 +87,11 @@
             ]
         },
         {
-            "frage": "Gesucht ist das größte \\(n\\) mit \\(P(X\\leq5)\\geq0{,}70\\). Für \\(n=17\\) gilt \\(0{,}73\\), für \\(n=18\\) gilt \\(0{,}68\\). Welches \\(n\\) passt?",
+            "frage": "\\(X\\) ist binomialverteilt. Gesucht ist die größte Versuchsanzahl \\(n\\) mit \\(P(X\\leq5)\\geq0{,}70\\). Für \\(n=17\\) gilt \\(0{,}73\\), für \\(n=18\\) gilt \\(0{,}68\\). Wie groß ist \\(n\\)?",
             "antworten": ["\\(n=17\\)","\\(n=18\\)","\\(n=5\\)","\\(n=16\\)"],
             "fehler": ["Prüfwert unter 0,70 akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Größten zulässigen Wert unnötig unterschritten"],
             "vorlage": {
-                "frage": "Gesucht ist das größte \\(n\\) mit \\(P(X\\leq[[k]])\\geq[[s]]\\). Für \\(n=[[n1]]\\) gilt \\([[v1]]\\), für \\(n=[[n2]]\\) gilt \\([[v2]]\\). Welches \\(n\\) passt?",
+                "frage": "\\(X\\) ist binomialverteilt. Gesucht ist die größte Versuchsanzahl \\(n\\) mit \\(P(X\\leq[[k]])\\geq[[s]]\\). Für \\(n=[[n1]]\\) gilt \\([[v1]]\\), für \\(n=[[n2]]\\) gilt \\([[v2]]\\). Wie groß ist \\(n\\)?",
                 "antworten": ["\\(n=[[n1]]\\)","\\(n=[[n2]]\\)","\\(n=[[k]]\\)","\\(n=[[n0]]\\)"],
                 "fehler": ["Prüfwert unter [[sf]] akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Größten zulässigen Wert unnötig unterschritten"]
             },

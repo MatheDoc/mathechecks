@@ -30,7 +30,7 @@
             "fehler": ["Den Faktor \\(-3\\) einfach weggelassen", "Beim Teilen durch \\(-3\\) die Vorzeichen nicht umgekehrt", "Den konstanten Term nicht durch \\(-3\\) geteilt"]
         },
         {
-            "frage": "Welche pq-Formel ist richtig?",
+            "frage": "Wie lautet die pq-Formel für die Gleichung \\(x^2+px+q=0\\)?",
             "antworten": ["\\(x_{1{,}2}=-\\frac{p}{2}\\pm\\sqrt{\\left(\\frac{p}{2}\\right)^2-q}\\)", "\\(x_{1{,}2}=\\frac{p}{2}\\pm\\sqrt{\\left(\\frac{p}{2}\\right)^2-q}\\)", "\\(x_{1{,}2}=-\\frac{p}{2}\\pm\\sqrt{\\left(\\frac{p}{2}\\right)^2+q}\\)", "\\(x_{1{,}2}=-p\\pm\\sqrt{p^2-q}\\)"],
             "fehler": ["Minuszeichen vor \\(\\frac{p}{2}\\) vergessen", "Vorzeichen vor \\(q\\) unter der Wurzel verwechselt", "Die Halbierung von \\(p\\) wurde an beiden Stellen vergessen"]
         },
@@ -90,11 +90,11 @@
             ]
         },
         {
-            "frage": "Es gilt bereits \\(x_{1{,}2}=1\\pm4\\). Welche Nullstellen folgen?",
+            "frage": "Die pq-Formel ergibt für eine quadratische Funktion \\(x_{1{,}2}=1\\pm4\\). Wie lauten die beiden Nullstellen?",
             "antworten": ["\\(x_1=5\\) und \\(x_2=-3\\)", "\\(x_1=4\\) und \\(x_2=-3\\)", "\\(x_1=5\\) und \\(x_2=3\\)", "\\(x_1=1\\) und \\(x_2=4\\)"],
             "fehler": ["Beim Plusfall fälschlich multipliziert", "Beim Minusfall das negative Ergebnis als positiv notiert", "Die beiden Zahlen ohne Plus- und Minusrechnung übernommen"],
             "vorlage": {
-                "frage": "Es gilt bereits \\(x_{1{,}2}=[[h]]\\pm[[w]]\\). Welche Nullstellen folgen?",
+                "frage": "Die pq-Formel ergibt für eine quadratische Funktion \\(x_{1{,}2}=[[h]]\\pm[[w]]\\). Wie lauten die beiden Nullstellen?",
                 "antworten": ["\\(x_1=[[s]]\\) und \\(x_2=[[d]]\\)","\\(x_1=[[m]]\\) und \\(x_2=[[d]]\\)","\\(x_1=[[s]]\\) und \\(x_2=[[e]]\\)","\\(x_1=[[h]]\\) und \\(x_2=[[w]]\\)"]
             },
             "rechnung": {"s": "h+w", "d": "h-w", "m": "h*w", "e": "w-h"},

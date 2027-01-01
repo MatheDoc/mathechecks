@@ -20,7 +20,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad beginnt mit Wahrscheinlichkeit \(0{,}4\) und hat Endwahrscheinlichkeit \(0{,}36\). Wie groß ist die zweite Astwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>Der erste Ast eines zweistufigen Pfades hat die Wahrscheinlichkeit \(0{,}4\), die Endwahrscheinlichkeit des Pfades beträgt \(0{,}36\). Wie groß ist die Wahrscheinlichkeit des zweiten Astes?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad beginnt mit \(0{,}6\) und endet mit \(0{,}12\). Welche Wahrscheinlichkeit steht am zweiten Ast?</p>]]></text>
+      <text><![CDATA[<p>Ein zweistufiger Pfad im Baumdiagramm beginnt mit einem Ast der Wahrscheinlichkeit \(0{,}6\) und hat die Endwahrscheinlichkeit \(0{,}12\). Welche Wahrscheinlichkeit steht am zweiten Ast?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>An einem Knoten wurde eine Astwahrscheinlichkeit mit \(0{,}9\) berechnet. Wie groß ist die Wahrscheinlichkeit des Gegenastes?</p>]]></text>
+      <text><![CDATA[<p>An einem Knoten mit zwei Ästen wurde eine Astwahrscheinlichkeit mit \(0{,}9\) berechnet. Wie groß ist die Wahrscheinlichkeit des Gegenastes?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein erster Ast hat Wahrscheinlichkeit \(0{,}3\). Welche Endwahrscheinlichkeit ist auf einem anschließenden Pfad unmöglich?</p>]]></text>
+      <text><![CDATA[<p>Der erste Ast eines Pfades im Baumdiagramm hat die Wahrscheinlichkeit \(0{,}3\). Kann die Endwahrscheinlichkeit des Pfades \(0{,}4\) betragen? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, sie ist höchstens \(0{,}3\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>Ja, wenn am zweiten Ast \(0{,}1\) steht.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Übersehen, dass das Pfadende bei einem zweiten Ast von 1 gleich der ersten Astwahrscheinlichkeit ist</p>]]></text>
+        <text><![CDATA[<p>Astwahrscheinlichkeiten addiert statt multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(0{,}4\) ist kleiner als \(1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mögliche zweite Astwahrscheinlichkeit \(0{,}5\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Nur geprüft, ob der Wert eine Wahrscheinlichkeit sein kann</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}03\)</p>]]></text>
+      <text><![CDATA[<p>Nein, sie muss genau \(0{,}3\) sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mögliche zweite Astwahrscheinlichkeit \(0{,}1\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Übersehen, dass der zweite Ast die Wahrscheinlichkeit verkleinern kann</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad beginnt mit \(0{,}4\) und endet mit \(0{,}04\). Wie groß ist die zweite Astwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>In einem Baumdiagramm gilt \(P(A)=0{,}4\) am ersten Ast, der Pfad \(A\)–\(B\) hat die Endwahrscheinlichkeit \(0{,}04\). Wie groß ist die Wahrscheinlichkeit am Ast von \(A\) nach \(B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

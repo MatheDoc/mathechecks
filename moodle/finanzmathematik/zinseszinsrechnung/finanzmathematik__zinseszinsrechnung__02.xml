@@ -285,7 +285,7 @@
       <text>finanzmathematik__zinseszinsrechnung__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formulierung im Text deutet auf ein gesuchtes Anfangskapital \(K_0\) hin?</p>]]></text>
+      <text><![CDATA[<p>In einer Aufgabe steht: „Nach 5 Jahren beträgt das Guthaben 10 000 €.“ Welche Größe ist damit gegeben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>„Welcher Betrag muss heute angelegt werden …“</p>]]></text>
+      <text><![CDATA[<p>das Endkapital \(K_n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Über welchen Betrag verfügt man nach … Jahren“</p>]]></text>
+      <text><![CDATA[<p>das Anfangskapital \(K_0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das fragt nach dem Endkapital</p>]]></text>
+        <text><![CDATA[<p>Endkapital mit Anfangskapital verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Nach wie vielen Jahren …“</p>]]></text>
+      <text><![CDATA[<p>der Zinsfaktor \(q\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das fragt nach der Laufzeit</p>]]></text>
+        <text><![CDATA[<p>Geldbetrag mit dem Zinsfaktor verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Mit welchem Zinssatz …“</p>]]></text>
+      <text><![CDATA[<p>die gesamten Zinsen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das fragt nach dem Zinssatz</p>]]></text>
+        <text><![CDATA[<p>Guthaben mit den darin enthaltenen Zinsen verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>finanzmathematik__zinseszinsrechnung__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Rechnung für die Laufzeit liefert \(n=\log_{1{,}04}(1{,}39)\approx 8{,}3962\). Wie lautet der Antwortsatz, gerundet auf zwei Nachkommastellen?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital wird jährlich zum Jahresende verzinst. Für das Erreichen eines Zielbetrags ergibt die Rechnung \(n\approx8{,}3962\) Jahre. Nach wie vielen vollen Jahren ist das Ziel erreicht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Laufzeit beträgt etwa 8,40 Jahre.</p>]]></text>
+      <text><![CDATA[<p>nach 9 Jahren</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Laufzeit beträgt 8 Jahre.</p>]]></text>
+      <text><![CDATA[<p>nach 8 Jahren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abgerundet statt auf zwei Nachkommastellen gerundet</p>]]></text>
+        <text><![CDATA[<p>Abgerundet, obwohl das Ziel dann noch nicht erreicht ist</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Laufzeit beträgt 9 Jahre.</p>]]></text>
+      <text><![CDATA[<p>nach 10 Jahren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aufgerundet statt auf zwei Nachkommastellen gerundet</p>]]></text>
+        <text><![CDATA[<p>Ein Jahr zu viel gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Ergebnis ist falsch, \(n\) muss ganzzahlig sein.</p>]]></text>
+      <text><![CDATA[<p>nach 7 Jahren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht ganzzahlige Laufzeiten sind sinnvoll und werden als Kommazahl angegeben</p>]]></text>
+        <text><![CDATA[<p>Ein Jahr zu wenig gezählt und zusätzlich abgerundet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>finanzmathematik__zinseszinsrechnung__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Rechnung liefert den Zinsfaktor \(q = 1{,}0333\). Wie lautet der Antwortsatz?</p>]]></text>
+      <text><![CDATA[<p>Eine Rechnung ergibt den Zinsfaktor \(q=1{,}0333\). Wie hoch ist der Zinssatz in Prozent?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Zinssatz beträgt etwa 3,33 %.</p>]]></text>
+      <text><![CDATA[<p>3,33 %</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Zinssatz beträgt etwa 1,03 %.</p>]]></text>
+      <text><![CDATA[<p>1,03 %</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zinsfaktor mit Zinssatz verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Zinssatz beträgt etwa 103,33 %.</p>]]></text>
+      <text><![CDATA[<p>103,33 %</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die 1 nicht abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Zinssatz beträgt etwa 0,33 %.</p>]]></text>
+      <text><![CDATA[<p>0,33 %</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kommastelle falsch gesetzt</p>]]></text>
       </feedback>

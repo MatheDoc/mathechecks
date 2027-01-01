@@ -6,7 +6,7 @@
             "fehler": ["Das ist der Rentenendwert", "Das ist der vorschüssige Rentenbarwert", "Das ist der Barwert einer einzelnen Zahlung"]
         },
         {
-            "frage": "Wodurch unterscheidet sich die Barwertformel von der Endwertformel?",
+            "frage": "Wodurch unterscheidet sich die Formel für den Rentenbarwert von der für den Rentenendwert?",
             "antworten": ["Durch den zusätzlichen Faktor \\(q^n\\) im Nenner", "Durch den zusätzlichen Faktor \\(q\\) im Zähler", "Durch ein Minuszeichen", "Gar nicht"],
             "fehler": ["Der Faktor \\(q\\) im Zähler kennzeichnet vorschüssig", "Es gibt kein zusätzliches Minuszeichen", "Barwert = Endwert abgezinst mit \\(q^n\\)"]
         },
@@ -21,11 +21,11 @@
             "fehler": ["Die Zinsen ermöglichen, dass weniger Kapital nötig ist", "Zinsen machen den Barwert kleiner als die Summe", "Das gilt für jede Rate, sofern \\(q>1\\)"]
         },
         {
-            "frage": "\\(r = 1\\,000\\) €, \\(q = 1{,}1\\), \\(n = 1\\), nachschüssig. Wie groß ist \\(R_0\\)?",
+            "frage": "Eine Rente besteht aus einer einzigen Rate von \\(1\\,000\\) € am Ende des 1. Jahres, der Zinsfaktor ist \\(q=1{,}1\\). Wie groß ist ihr Barwert?",
             "antworten": ["etwa \\(909{,}09\\) €", "\\(1\\,000\\) €", "\\(1\\,100\\) €", "\\(100\\) €"],
             "fehler": ["Die Rate muss um ein Jahr abgezinst werden", "Das wäre aufgezinst", "Das sind nur die Zinsen"],
             "vorlage": {
-                "frage": "\\(r = [[r]]\\) €, \\(q = [[q]]\\), \\(n = 1\\), nachschüssig. Wie groß ist \\(R_0\\)?",
+                "frage": "Eine Rente besteht aus einer einzigen Rate von \\([[r]]\\) € am Ende des 1. Jahres, der Zinsfaktor ist \\(q=[[q]]\\). Wie groß ist ihr Barwert?",
                 "antworten": ["etwa \\([[b]]\\) €","\\([[r]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"b": "round(r/q,2)", "f2": "r*q", "f3": "r*(q-1)"},
@@ -40,11 +40,11 @@
             ]
         },
         {
-            "frage": "\\(r = 1\\,000\\) €, \\(q = 1{,}1\\), \\(n = 1\\), vorschüssig. Wie groß ist \\(\\overline{R}_0\\)?",
+            "frage": "Eine Rente besteht aus einer einzigen Rate von \\(1\\,000\\) € zu Beginn des 1. Jahres, der Zinsfaktor ist \\(q=1{,}1\\). Wie groß ist ihr Barwert?",
             "antworten": ["\\(1\\,000\\) €", "etwa \\(909{,}09\\) €", "\\(1\\,100\\) €", "\\(0\\) €"],
             "fehler": ["Die vorschüssige Rate wird sofort gezahlt und nicht abgezinst", "Aufzinsen ist hier falsch", "Die Rate hat ihren vollen Wert"],
             "vorlage": {
-                "frage": "\\(r = [[r]]\\) €, \\(q = [[q]]\\), \\(n = 1\\), vorschüssig. Wie groß ist \\(\\overline{R}_0\\)?",
+                "frage": "Eine Rente besteht aus einer einzigen Rate von \\([[r]]\\) € zu Beginn des 1. Jahres, der Zinsfaktor ist \\(q=[[q]]\\). Wie groß ist ihr Barwert?",
                 "antworten": ["\\([[r]]\\) €","etwa \\([[b]]\\) €","\\([[f2]]\\) €","\\(0\\) €"]
             },
             "rechnung": {"b": "round(r/q,2)", "f2": "r*q"},
@@ -59,22 +59,22 @@
             ]
         },
         {
-            "frage": "Der nachschüssige Rentenbarwert ist gegeben, gesucht ist \\(r\\). Welcher Schritt ist richtig?",
+            "frage": "Der nachschüssige Rentenbarwert \\(R_0\\) ist gegeben, gesucht ist die Rate \\(r\\). Wie gehst du vor?",
             "antworten": ["Den Faktor \\(\\dfrac{q^n - 1}{q^n \\cdot (q - 1)}\\) ausrechnen und \\(R_0\\) dadurch teilen", "\\(R_0\\) durch \\(n\\) teilen", "\\(R_0\\) mit \\(q^n\\) multiplizieren und durch \\(n\\) teilen", "Den Logarithmus bilden"],
             "fehler": ["Zinsen bleiben unberücksichtigt", "Das ist keine korrekte Umformung", "Der Logarithmus wird nur bei gesuchtem \\(n\\) gebraucht"]
         },
         {
-            "frage": "Der Rentenbarwert ist gegeben, gesucht ist \\(n\\). Warum ist die Umformung schwieriger als beim Endwert?",
+            "frage": "Der Rentenbarwert ist gegeben, gesucht ist die Laufzeit \\(n\\). Warum ist die Umformung schwieriger als beim Rentenendwert?",
             "antworten": ["Weil \\(q^n\\) sowohl im Zähler als auch im Nenner steht", "Weil \\(r\\) unbekannt ist", "Weil der Logarithmus nicht anwendbar ist", "Sie ist nicht schwieriger"],
             "fehler": ["\\(r\\) ist gegeben", "Der Logarithmus ist am Ende anwendbar", "Man muss zuerst mit dem Nenner multiplizieren und die Glieder mit \\(q^n\\) zusammenfassen"]
         },
         {
-            "frage": "Eine Rente mit \\(r = 5\\,000\\) € soll aus \\(R_0 = 40\\,000\\) € bei 2,5 % gezahlt werden. Was ist über \\(n\\) sicher?",
-            "antworten": ["\\(n\\) ist größer als 8", "\\(n\\) ist genau 8", "\\(n\\) ist kleiner als 8", "\\(n\\) ist unendlich"],
-            "fehler": ["Ohne Zinsen wären es genau 8 Raten; die Zinsen verlängern die Dauer", "Die Zinsen ermöglichen mehr als 8 Raten", "Die Rate übersteigt die Zinsen deutlich, das Kapital wird aufgebraucht"],
+            "frage": "Aus einem Guthaben von \\(40\\,000\\) € wird am Ende jedes Jahres eine Rate von \\(5\\,000\\) € gezahlt, der Rest wird mit 2,5 % verzinst. Wie viele volle Raten sind möglich?",
+            "antworten": ["mehr als 8","genau 8","weniger als 8","unbegrenzt viele"],
+            "fehler": ["Ohne Zinsen wären es genau 8 Raten; die Zinsen verlängern die Dauer","Die Zinsen ermöglichen mehr als 8 Raten","Die Rate übersteigt die Zinsen deutlich, das Kapital wird aufgebraucht"],
             "vorlage": {
-                "frage": "Eine Rente mit \\(r = [[r]]\\) € soll aus \\(R_0 = [[k]]\\) € bei [[pt]] % gezahlt werden. Was ist über \\(n\\) sicher?",
-                "antworten": ["\\(n\\) ist größer als [[m]]","\\(n\\) ist genau [[m]]","\\(n\\) ist kleiner als [[m]]","\\(n\\) ist unendlich"],
+                "frage": "Aus einem Guthaben von \\([[k]]\\) € wird am Ende jedes Jahres eine Rate von \\([[r]]\\) € gezahlt, der Rest wird mit [[pt]] % verzinst. Wie viele volle Raten sind möglich?",
+                "antworten": ["mehr als [[m]]","genau [[m]]","weniger als [[m]]","unbegrenzt viele"],
                 "fehler": ["Ohne Zinsen wären es genau [[m]] Raten; die Zinsen verlängern die Dauer","Die Zinsen ermöglichen mehr als [[m]] Raten","Die Rate übersteigt die Zinsen deutlich, das Kapital wird aufgebraucht"]
             },
             "rechnung": {"m": "k/r"},
@@ -89,7 +89,7 @@
             ]
         },
         {
-            "frage": "Was passiert mit \\(R_0\\), wenn der Zinssatz steigt (bei gleichem \\(r\\) und \\(n\\))?",
+            "frage": "Was passiert mit dem Rentenbarwert \\(R_0\\), wenn bei gleicher Rate und gleicher Laufzeit der Zinssatz steigt?",
             "antworten": ["\\(R_0\\) wird kleiner", "\\(R_0\\) wird größer", "\\(R_0\\) bleibt gleich", "\\(R_0\\) wird null"],
             "fehler": ["Höhere Zinsen bedeuten, dass weniger Kapital nötig ist", "Der Zinssatz beeinflusst den Barwert", "Der Barwert bleibt positiv"]
         }

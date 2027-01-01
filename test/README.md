@@ -67,7 +67,9 @@ Wo eine Frage eine kleine Rechnung mit konkreten Zahlen ist, droht nach wenigen 
 - Single-Choice, genau 4 Optionen, genau 1 richtig.
 - Keine Hilfsmittel (kein Taschenrechner, keine Formelsammlung); ca. 10–20 Sekunden pro Frage.
 - **Eigenständig verständlich:** Jede Frage funktioniert ohne vorherige Fragen, Skript, Training oder Kenntnis ihrer Lernbereichszuordnung. Konkrete Angaben und Ereigniszuordnungen müssen in der Frage stehen; keine Verweise wie „in diesem Check“.
-- Typische Fachnotation (auch RZ, ZE, m), Fachbegriffe und naheliegende Standardannahmen dürfen vorausgesetzt werden. Nur nötige Angaben ergänzen, keine langen Definitionen. Kontext-Checks prüfen übertragbare Teilkompetenzen statt die Erinnerung an eine konkrete Trainingsaufgabe.
+- **Frage oder Aufforderung:** Karteikarten zeigen die Frage ohne die Antworten. Sie muss deshalb allein sagen, was zu tun ist: als Frage oder als Aufforderung („Löse … nach … auf.“, „Berechne …“), beides ist gleichwertig. Reine Rechenaufträge stehen besser als Aufforderung („Berechne \\(A\\cdot B\\).“ statt „Wie groß ist …?“); nach einer Größe im Sachzusammenhang oder einem einzelnen Wert darf weiter gefragt werden. Nicht geeignet ist ein Satzanfang, den erst die Antwort vervollständigt („Aus … folgt:“, „Beträge werden …“). Auch „Welche Beschreibung/Probe passt zu …?“ ist ohne Antworten zu offen; besser direkt fragen, möglichst so, dass es nur eine richtige Antwort gibt. Ebenso zu offen sind „Welche Aussage ist richtig?“, „Was folgt?“ und „Was gilt?“; besser konkret: „Wie viele Lösungen hat das LGS?“, „Sind \\(A\\) und \\(B\\) unabhängig? Begründe.“ Lässt die Frage mehrere Darstellungen zu, die gewünschte nennen („in Scheitelpunktform“). Die Situation gehört in jede Frage (z. B. „Ein Würfel wird einmal geworfen.“). Gegenprobe: die Frage ohne Antworten und ohne Lernbereich lesen.
+- **Fachkürzel kurz erläutern:** \\(p_N\\), \\(k_v\\), BM, RZ, ZE, \\(\\overline{A}\\) bei Tests usw. in der Frage benennen („die Nachfragefunktion \\(p_N\\)“), außer die Frage zielt gerade auf die Bedeutung des Kürzels.
+- Gängige Schulnotation (\\(f'\\), \\(P(A)\\), \\(\\mu\\) bei Binomialverteilungen), Fachbegriffe und naheliegende Standardannahmen dürfen vorausgesetzt werden. Nur nötige Angaben ergänzen, keine langen Definitionen. Kontext-Checks prüfen übertragbare Teilkompetenzen statt die Erinnerung an eine konkrete Trainingsaufgabe.
 - **Kontextfrei:** Testfragen lehnen sich nicht an die Sachkontexte aus Skript, Beispiel, Training oder Video an (kein Leitszenario, keine wiederkehrenden Flugreisen, Lieferanten usw.). Sie prüfen die Teilkompetenz am abstrakten Kern: Ereignisse \(A\), \(B\), Funktionen, Baum, Tafel, Formel. Wo ein Sachbezug zur Kompetenz gehört (z. B. Text in Symbole übersetzen), genügt ein neutraler Einzeiler ohne Bezug zu den übrigen Inhalten des Lernbereichs.
 - **Atomarität:** Jede Frage prüft möglichst eine kleine Teilkompetenz, kein mehrschrittiges Verfahren.
   - Zu groß: „Aus zwei Punkten die Funktionsgleichung bestimmen."
@@ -81,13 +83,13 @@ Wo eine Frage eine kleine Rechnung mit konkreten Zahlen ist, droht nach wenigen 
 
 - **Wert bestimmen:** Mini-Rechnung mit bewusst einfachen Zahlen (siehe Beispiel oben).
 - **Notation deuten:** z. B. „Was bedeutet \\(P(X \\geq 4)\\)?" → mindestens / höchstens / weniger als / mehr als 4 Treffer.
-- **Notation bilden (Umkehrrichtung):** „‚höchstens 4 Treffer' – welche Schreibweise passt?" → \\(P(X \\leq 4)\\) usw.
+- **Notation bilden (Umkehrrichtung):** „‚höchstens 4 Treffer' – schreibe als Wahrscheinlichkeit." → \\(P(X \\leq 4)\\) usw.
 - **Formel-/Ansatzwahl:** „Welche Formel brauchst du zuerst, um m zu berechnen?"
-- **Satzvervollständigung:** „Die notwendige Bedingung für eine Extremstelle lautet: …"
-- **Aussage beurteilen:** „Welche Aussage ist richtig?" (oder: „Welche ist falsch?") – vier kurze Aussagen als Optionen.
+- **Umformen als Aufforderung:** „Löse \\(A\\cdot X=B\\) nach \\(X\\) auf. Die Matrix \\(A\\) ist invertierbar."
+- **Entscheiden und begründen:** „Ist \\(f(x)=x(4-x)\\) eine quadratische Funktion? Begründe." – vier sinnvolle Optionen aus Ja/Nein mit richtiger und falscher Begründung, nie nur zwei echte Möglichkeiten.
 - **Nächster Schritt:** „Du hast m berechnet. Was ist der nächste Schritt?"
 - **Voraussetzung erkennen:** „Welche Bedingung muss erfüllt sein, damit X binomialverteilt ist?"
-- **Plausibilität/Schätzen ohne Rechnung:** „Ohne zu rechnen: Welcher Wert kommt für \\(\\mu\\) in Frage?" – prüft Größenordnungsgefühl.
+- **Plausibilität/Schätzen ohne Rechnung:** „Ohne zu rechnen: Ist \\(\\mu\\) größer, kleiner oder gleich 10?" mit einer vierten sinnvollen Option – prüft Größenordnungsgefühl.
 - **Begriff ↔ Definition zuordnen:** „Wie heißt die Stelle, an der der Graph die x-Achse schneidet?"
 
 Die Liste ist offen – zulässig ist jede Frageart, die die Regeln oben erfüllt (atomar, ohne Hilfsmittel, ohne Grafik, in 10–20 s beantwortbar).

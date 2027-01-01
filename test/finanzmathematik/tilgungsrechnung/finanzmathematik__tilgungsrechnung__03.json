@@ -1,22 +1,22 @@
 {
     "fragen": [
         {
-            "frage": "Wie lautet die Restschuldformel mit der Annuität?",
+            "frage": "Wie lautet die Restschuldformel mit der Annuität \\(A\\)?",
             "antworten": ["\\(RK_k = K_0 \\cdot q^k - \\dfrac{A \\cdot (q^k - 1)}{q - 1}\\)", "\\(RK_k = K_0 - k \\cdot A\\)", "\\(RK_k = K_0 \\cdot q^k - k \\cdot A\\)", "\\(RK_k = K_0 - \\dfrac{A \\cdot (q^k - 1)}{q - 1}\\)"],
             "fehler": ["Das ignoriert alle Zinsen", "Die Annuitäten müssen aufgezinst werden", "Das Darlehen muss aufgezinst werden"]
         },
         {
-            "frage": "Wie lautet die Restschuldformel mit der ersten Tilgung?",
+            "frage": "Wie lautet die Restschuldformel mit der ersten Tilgung \\(T_1\\)?",
             "antworten": ["\\(RK_k = K_0 - \\dfrac{T_1 \\cdot (q^k - 1)}{q - 1}\\)", "\\(RK_k = K_0 - k \\cdot T_1\\)", "\\(RK_k = K_0 \\cdot q^k - T_1\\)", "\\(RK_k = K_0 - T_1 \\cdot q^k\\)"],
             "fehler": ["Die Tilgungen wachsen mit \\(q\\), sind also nicht konstant", "Es werden alle bisherigen Tilgungen abgezogen", "Es werden alle Tilgungen summiert, nicht nur die letzte"]
         },
         {
-            "frage": "Was bedeutet der Ausdruck \\(K_0 \\cdot q^k\\) in der Restschuldformel anschaulich?",
+            "frage": "Was bedeutet der Ausdruck \\(K_0 \\cdot q^k\\) mit der Darlehenssumme \\(K_0\\) in der Restschuldformel anschaulich?",
             "antworten": ["Die Schuld, wenn \\(k\\) Jahre lang gar nichts gezahlt worden wäre", "Die Summe der gezahlten Annuitäten", "Die Zinsen des Jahres \\(k\\)", "Die Restschuld nach \\(k\\) Jahren"],
             "fehler": ["Das ist der zweite Term der Formel", "Zinsen eines Jahres sind viel kleiner", "Die Restschuld ist die Differenz beider Terme"]
         },
         {
-            "frage": "Was bedeutet der Ausdruck \\(\\dfrac{A \\cdot (q^k - 1)}{q - 1}\\) in der Restschuldformel?",
+            "frage": "Was bedeutet der Ausdruck \\(\\dfrac{A \\cdot (q^k - 1)}{q - 1}\\) mit der Annuität \\(A\\) in der Restschuldformel?",
             "antworten": ["Den Endwert der \\(k\\) bisher gezahlten Annuitäten", "Die Summe der Zinsen", "Die Restschuld", "Den Barwert aller Annuitäten"],
             "fehler": ["Es sind Annuitäten, nicht nur Zinsen", "Die Restschuld ergibt sich erst durch Subtraktion", "Es ist ein Endwert (aufgezinst), kein Barwert"]
         },
@@ -26,7 +26,7 @@
             "fehler": ["Zinsen beziehen sich auf die Schuld", "Das wären die Zinsen des ersten Jahres", "Das ist keine Zinsberechnung"]
         },
         {
-            "frage": "Wie berechnet man die Tilgung im Jahr \\(k + 1\\)?",
+            "frage": "Die Annuität \\(A\\) und die Zinsen \\(Z_{k+1}\\) im Jahr \\(k+1\\) sind bekannt. Wie berechnet man die Tilgung \\(T_{k+1}\\)?",
             "antworten": ["\\(T_{k+1} = A - Z_{k+1}\\)", "\\(T_{k+1} = A + Z_{k+1}\\)", "\\(T_{k+1} = RK_k - Z_{k+1}\\)", "\\(T_{k+1} = Z_{k+1}\\)"],
             "fehler": ["Zinsen werden abgezogen", "Von der Annuität, nicht von der Restschuld", "Tilgung und Zinsen sind verschieden"]
         },

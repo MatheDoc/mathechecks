@@ -1,11 +1,11 @@
 {
     "fragen": [
         {
-            "frage": "Ein kumulierter Balken bei \\(k=4\\) hat die Höhe \\(0{,}70\\). Was bedeutet sie?",
+            "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) hat der Balken bei \\(k=4\\) die Höhe \\(0{,}70\\). Was bedeutet das?",
             "antworten": ["\\(P(X\\leq4)=0{,}70\\)","\\(P(X=4)=0{,}70\\)","\\(P(X\\geq4)=0{,}70\\)","\\(P(X<4)=0{,}70\\)"],
             "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","„Höchstens“ mit „mindestens“ verwechselt","Wert 4 fälschlich ausgeschlossen"],
             "vorlage": {
-                "frage": "Ein kumulierter Balken bei \\(k=[[k]]\\) hat die Höhe \\([[h]]\\). Was bedeutet sie?",
+                "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) hat der Balken bei \\(k=[[k]]\\) die Höhe \\([[h]]\\). Was bedeutet das?",
                 "antworten": ["\\(P(X\\leq[[k]])=[[h]]\\)","\\(P(X=[[k]])=[[h]]\\)","\\(P(X\\geq[[k]])=[[h]]\\)","\\(P(X<[[k]])=[[h]]\\)"],
                 "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","„Höchstens“ mit „mindestens“ verwechselt","Wert [[k]] fälschlich ausgeschlossen"]
             },
@@ -18,11 +18,11 @@
             ]
         },
         {
-            "frage": "Kumulierte Höhen: \\(0{,}55\\) bei \\(k=3\\) und \\(0{,}75\\) bei \\(k=4\\). Wie groß ist \\(P(X=4)\\)?",
+            "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) beträgt die Balkenhöhe \\(0{,}55\\) bei \\(k=3\\) und \\(0{,}75\\) bei \\(k=4\\). Wie groß ist \\(P(X=4)\\)?",
             "antworten": ["\\(0{,}20\\)","\\(0{,}75\\)","\\(0{,}55\\)","\\(1{,}30\\)"],
             "fehler": ["Kumulierte Höhe bei 4 direkt als Einzelwert verwendet","Vorherige kumulierte Höhe als Einzelwert verwendet","Kumulierte Höhen addiert"],
             "vorlage": {
-                "frage": "Kumulierte Höhen: \\([[a]]\\) bei \\(k=[[k]]\\) und \\([[b]]\\) bei \\(k=[[kp]]\\). Wie groß ist \\(P(X=[[kp]])\\)?",
+                "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) beträgt die Balkenhöhe \\([[a]]\\) bei \\(k=[[k]]\\) und \\([[b]]\\) bei \\(k=[[kp]]\\). Wie groß ist \\(P(X=[[kp]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[a]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Kumulierte Höhe bei [[kp]] direkt als Einzelwert verwendet","Vorherige kumulierte Höhe als Einzelwert verwendet","Kumulierte Höhen addiert"]
             },
@@ -37,11 +37,11 @@
             ]
         },
         {
-            "frage": "Die kumulierte Höhe bei \\(k=5\\) ist \\(0{,}82\\). Wie groß ist \\(P(X\\geq6)\\)?",
+            "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) hat der Balken bei \\(k=5\\) die Höhe \\(0{,}82\\). Wie groß ist \\(P(X\\geq6)\\)?",
             "antworten": ["\\(0{,}18\\)","\\(0{,}82\\)","\\(0{,}23\\)","\\(1\\)"],
             "fehler": ["Kumulierte Wahrscheinlichkeit statt Gegenwahrscheinlichkeit gewählt","\\(1-0{,}82\\) falsch berechnet","Mindestens 6 als sicher angenommen"],
             "vorlage": {
-                "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Wie groß ist \\(P(X\\geq[[kp]])\\)?",
+                "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) hat der Balken bei \\(k=[[k]]\\) die Höhe \\([[h]]\\). Wie groß ist \\(P(X\\geq[[kp]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[h]]\\)","\\([[f2]]\\)","\\(1\\)"],
                 "fehler": ["Kumulierte Wahrscheinlichkeit statt Gegenwahrscheinlichkeit gewählt","\\(1-[[h]]\\) falsch berechnet","Mindestens [[kp]] als sicher angenommen"]
             },
@@ -56,11 +56,11 @@
             ]
         },
         {
-            "frage": "Kumulierte Höhen: \\(0{,}25\\) bei \\(k=1\\) und \\(0{,}80\\) bei \\(k=4\\). Wie groß ist \\(P(2\\leq X\\leq4)\\)?",
+            "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) beträgt die Balkenhöhe \\(0{,}25\\) bei \\(k=1\\) und \\(0{,}80\\) bei \\(k=4\\). Wie groß ist \\(P(2\\leq X\\leq4)\\)?",
             "antworten": ["\\(0{,}55\\)","\\(1{,}05\\)","\\(0{,}80\\)","\\(0{,}25\\)"],
             "fehler": ["Kumulierte Höhen addiert","Nur obere kumulierte Höhe verwendet","Nur abzuziehende untere Höhe verwendet"],
             "vorlage": {
-                "frage": "Kumulierte Höhen: \\([[a]]\\) bei \\(k=[[k1]]\\) und \\([[b]]\\) bei \\(k=[[k2]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
+                "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) beträgt die Balkenhöhe \\([[a]]\\) bei \\(k=[[k1]]\\) und \\([[b]]\\) bei \\(k=[[k2]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"]
             },
             "rechnung": {"ku": "k1+1", "r": "b-a", "f1": "a+b"},
@@ -74,11 +74,11 @@
             ]
         },
         {
-            "frage": "Welche Höhen braucht man für \\(P(X=7)\\) in einer kumulierten Darstellung?",
+            "frage": "Welche Balkenhöhen brauchst du für \\(P(X=7)\\), wenn nur ein Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) gegeben ist?",
             "antworten": ["Die Höhen bei \\(7\\) und \\(6\\)","Nur die Höhe bei \\(7\\)","Die Höhen bei \\(8\\) und \\(7\\)","Die Höhen bei \\(7\\) und \\(0\\)"],
             "fehler": ["Kumulierten Wert direkt als Einzelwert verwendet","Einzelwahrscheinlichkeit für 8 vorbereitet","Falsche Ausgangshöhe 0 gewählt"],
             "vorlage": {
-                "frage": "Welche Höhen braucht man für \\(P(X=[[k]])\\) in einer kumulierten Darstellung?",
+                "frage": "Welche Balkenhöhen brauchst du für \\(P(X=[[k]])\\), wenn nur ein Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) gegeben ist?",
                 "antworten": ["Die Höhen bei \\([[k]]\\) und \\([[km]]\\)","Nur die Höhe bei \\([[k]]\\)","Die Höhen bei \\([[kp]]\\) und \\([[k]]\\)","Die Höhen bei \\([[k]]\\) und \\(0\\)"],
                 "fehler": ["Kumulierten Wert direkt als Einzelwert verwendet","Einzelwahrscheinlichkeit für [[kp]] vorbereitet","Falsche Ausgangshöhe 0 gewählt"]
             },
@@ -92,11 +92,11 @@
             ]
         },
         {
-            "frage": "Die kumulierte Höhe bei \\(k=2\\) ist \\(0{,}40\\). Wie groß ist \\(P(X>2)\\)?",
+            "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) hat der Balken bei \\(k=2\\) die Höhe \\(0{,}40\\). Wie groß ist \\(P(X>2)\\)?",
             "antworten": ["\\(0{,}60\\)","\\(0{,}40\\)","\\(0{,}20\\)","\\(1\\)"],
             "fehler": ["Kumulierten Anteil unverändert übernommen","Gegenwahrscheinlichkeit falsch berechnet","Mehr als 2 als sicher angenommen"],
             "vorlage": {
-                "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Wie groß ist \\(P(X>[[k]])\\)?",
+                "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) hat der Balken bei \\(k=[[k]]\\) die Höhe \\([[h]]\\). Wie groß ist \\(P(X>[[k]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[h]]\\)","\\([[f2]]\\)","\\(1\\)"],
                 "fehler": ["Kumulierten Anteil unverändert übernommen","Gegenwahrscheinlichkeit falsch berechnet","Mehr als [[k]] als sicher angenommen"]
             },
@@ -111,11 +111,11 @@
             ]
         },
         {
-            "frage": "Kumulierte Höhen: \\(0{,}10\\) bei \\(k=0\\) und \\(0{,}35\\) bei \\(k=1\\). Wie groß ist \\(P(X=1)\\)?",
+            "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) beträgt die Balkenhöhe \\(0{,}10\\) bei \\(k=0\\) und \\(0{,}35\\) bei \\(k=1\\). Wie groß ist \\(P(X=1)\\)?",
             "antworten": ["\\(0{,}25\\)","\\(0{,}35\\)","\\(0{,}10\\)","\\(0{,}45\\)"],
             "fehler": ["Höhe bei 1 direkt verwendet","Höhe bei 0 statt Differenz verwendet","Kumulierte Höhen addiert"],
             "vorlage": {
-                "frage": "Kumulierte Höhen: \\([[a]]\\) bei \\(k=0\\) und \\([[b]]\\) bei \\(k=1\\). Wie groß ist \\(P(X=1)\\)?",
+                "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) beträgt die Balkenhöhe \\([[a]]\\) bei \\(k=0\\) und \\([[b]]\\) bei \\(k=1\\). Wie groß ist \\(P(X=1)\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[a]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "b-a", "f3": "a+b"},
@@ -129,11 +129,11 @@
             ]
         },
         {
-            "frage": "Kumulierte Höhen: \\(0{,}60\\) bei \\(k=4\\) und \\(0{,}95\\) bei \\(k=8\\). Wie groß ist \\(P(5\\leq X\\leq8)\\)?",
+            "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) beträgt die Balkenhöhe \\(0{,}60\\) bei \\(k=4\\) und \\(0{,}95\\) bei \\(k=8\\). Wie groß ist \\(P(5\\leq X\\leq8)\\)?",
             "antworten": ["\\(0{,}35\\)","\\(1{,}55\\)","\\(0{,}95\\)","\\(0{,}60\\)"],
             "fehler": ["Kumulierte Höhen addiert","Nur obere kumulierte Höhe verwendet","Nur untere kumulierte Höhe verwendet"],
             "vorlage": {
-                "frage": "Kumulierte Höhen: \\([[a]]\\) bei \\(k=[[k1]]\\) und \\([[b]]\\) bei \\(k=[[k2]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
+                "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) beträgt die Balkenhöhe \\([[a]]\\) bei \\(k=[[k1]]\\) und \\([[b]]\\) bei \\(k=[[k2]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"]
             },
             "rechnung": {"ku": "k1+1", "r": "b-a", "f1": "a+b"},
@@ -147,16 +147,16 @@
             ]
         },
         {
-            "frage": "Warum nehmen kumulierte Balkenhöhen mit wachsendem \\(k\\) nicht ab?",
+            "frage": "Warum nehmen die Balkenhöhen in einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) mit wachsendem \\(k\\) nicht ab?",
             "antworten": ["Zu \\(P(X\\leq k)\\) kommen nur weitere Einzelwahrscheinlichkeiten hinzu.","Jede Einzelwahrscheinlichkeit wird größer.","Alle Balken haben dieselbe Höhe.","Die Trefferwahrscheinlichkeit \\(p\\) wächst mit \\(k\\)."],
             "fehler": ["Monotonie fälschlich jeder Einzelwahrscheinlichkeit zugeschrieben","Kumulierte Darstellung als konstant gedeutet","Parameter \\(p\\) fälschlich von \\(k\\) abhängig gemacht"]
         },
         {
-            "frage": "Die kumulierte Höhe bei \\(k=6\\) ist \\(0{,}92\\). Welcher Ausdruck liefert \\(P(X\\geq7)\\)?",
+            "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) hat der Balken bei \\(k=6\\) die Höhe \\(0{,}92\\). Welcher Ausdruck liefert \\(P(X\\geq7)\\)?",
             "antworten": ["\\(1-0{,}92\\)","\\(0{,}92\\)","\\(1+0{,}92\\)","\\(0{,}92-1\\)"],
             "fehler": ["Kumulierten unteren Anteil direkt übernommen","Gegenwahrscheinlichkeit addiert statt subtrahiert","Subtraktionsreihenfolge vertauscht"],
             "vorlage": {
-                "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Welcher Ausdruck liefert \\(P(X\\geq[[kp]])\\)?",
+                "frage": "In einem Histogramm der kumulierten Wahrscheinlichkeiten \\(P(X\\leq k)\\) hat der Balken bei \\(k=[[k]]\\) die Höhe \\([[h]]\\). Welcher Ausdruck liefert \\(P(X\\geq[[kp]])\\)?",
                 "antworten": ["\\(1-[[h]]\\)","\\([[h]]\\)","\\(1+[[h]]\\)","\\([[h]]-1\\)"]
             },
             "rechnung": {"kp": "k+1"},

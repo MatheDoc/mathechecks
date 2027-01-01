@@ -1,17 +1,17 @@
 {
     "fragen": [
         {
-            "frage": "Welche Matrixzeile gehört zu \\(x_1+2x_2-x_3=4\\)?",
+            "frage": "Wie lautet die Zeile der erweiterten Koeffizientenmatrix zur Gleichung \\(x_1+2x_2-x_3=4\\)?",
             "antworten": ["\\((1\\;2\\;-1\\mid4)\\)", "\\((1\\;2\\;1\\mid4)\\)", "\\((1\\;-2\\;-1\\mid4)\\)", "\\((1\\;2\\;-1\\mid0)\\)"],
             "fehler": ["Vorzeichen von \\(x_3\\) verloren", "Vorzeichen von \\(x_2\\) geändert", "Rechte Seite nicht übernommen"]
         },
         {
-            "frage": "Welche Operation ist eine zulässige elementare Zeilenumformung?",
-            "antworten": ["\\(II\\rightarrow II-2I\\)", "\\(II\\rightarrow II-I^2\\)", "\\(II\\rightarrow II\\cdot I\\)", "\\(II\\rightarrow II+2\\)"],
-            "fehler": ["Zeilen werden nicht potenziert", "Zeilen werden nicht miteinander multipliziert", "Eine Zahl muss auf die ganze Zeile wirken"]
+            "frage": "Darf man beim Gauß-Algorithmus die Zeile \\(II\\) durch \\(II-2I\\) ersetzen? Begründe.",
+            "antworten": ["Ja, die Lösungsmenge ändert sich dadurch nicht.","Nein, man darf Zeilen nur vertauschen.","Nein, \\(II\\) und \\(I\\) haben verschiedene Lösungen.","Ja, man darf jede Zeile beliebig ändern."],
+            "fehler": ["Zulässige Umformungen auf das Vertauschen beschränkt","Einzelne Gleichungen statt des ganzen LGS betrachtet","Nicht beachtet, dass die Lösungsmenge erhalten bleiben muss"]
         },
         {
-            "frage": "Es gilt \\(I=(1\\;1\\;0\\mid3)\\) und \\(II=(2\\;3\\;1\\mid8)\\). Was ergibt \\(II-2I\\)?",
+            "frage": "Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \\(I=(1\\;1\\;0\\mid3)\\) und \\(II=(2\\;3\\;1\\mid8)\\). Was ergibt \\(II-2I\\)?",
             "antworten": ["\\((0\\;1\\;1\\mid2)\\)", "\\((0\\;2\\;1\\mid5)\\)", "\\((1\\;2\\;1\\mid5)\\)", "\\((0\\;1\\;1\\mid5)\\)"],
             "fehler": ["Faktor 2 nur auf den ersten Eintrag angewendet", "Zeile I nur einmal subtrahiert", "Rechte Seite nur einmal vermindert"]
         },
@@ -21,7 +21,7 @@
             "fehler": ["Diagonaleintrag muss erhalten bleiben", "Eintrag liegt oberhalb statt unterhalb der Diagonalen", "Rechte Seiten werden nicht separat eliminiert"]
         },
         {
-            "frage": "Es gilt \\(II=(0\\;1\\;2\\mid5)\\) und \\(III=(0\\;3\\;7\\mid16)\\). Was ergibt \\(III-3II\\)?",
+            "frage": "Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \\(II=(0\\;1\\;2\\mid5)\\) und \\(III=(0\\;3\\;7\\mid16)\\). Was ergibt \\(III-3II\\)?",
             "antworten": ["\\((0\\;0\\;1\\mid1)\\)", "\\((0\\;0\\;5\\mid11)\\)", "\\((0\\;2\\;5\\mid11)\\)", "\\((0\\;0\\;1\\mid16)\\)"],
             "fehler": ["Faktor 3 nur auf den zweiten Eintrag angewendet", "Zeile II nur einmal subtrahiert", "Rechte Seite nicht mit umgeformt"]
         },

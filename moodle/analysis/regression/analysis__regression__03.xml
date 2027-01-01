@@ -20,7 +20,7 @@
       <text>analysis__regression__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(t\) zählt die Jahre seit 2020, für 2023 wurde der Wert \(40\) gemessen. Welcher Summand gehört in die Summe der quadrierten Abweichungen der Regressionsfunktion \(f\)?</p>]]></text>
+      <text><![CDATA[<p>\(t\) zählt die Jahre seit 2020, für 2023 wurde der Wert \(40\) gemessen. \(f(t)\) ist die Regressionsfunktion. Gib die quadrierte Abweichung dieses Messwerts an.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>analysis__regression__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist der Zeitpunkt, zu dem das Regressionsmodell \(f\) den Wert \(20\) erreicht. Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Gesucht ist die Stelle \(x\), an der das Regressionsmodell \(f\) den Wert \(20\) erreicht. Wie gehst du vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>analysis__regression__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Prognose liegt weit außerhalb des Bereichs der gemessenen x-Werte. Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Eine Prognose mit einer Regressionsfunktion liegt weit außerhalb des Bereichs der gemessenen x-Werte. Wie zuverlässig ist sie?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Prognose ist meist weniger zuverlässig.</p>]]></text>
+      <text><![CDATA[<p>weniger zuverlässig als innerhalb des Messbereichs</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Prognose ist sicher exakt.</p>]]></text>
+      <text><![CDATA[<p>genauso zuverlässig wie innerhalb des Messbereichs</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Grenzen des Messbereichs nicht beachtet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>zuverlässiger als innerhalb des Messbereichs</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wirkung der Extrapolation umgekehrt eingeschätzt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>exakt, denn die Funktion ist bekannt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Extrapolation fälschlich als exakte Vorhersage angesehen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Modell wird dadurch automatisch linear.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Datenbereich mit der Funktionsart verwechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der prognostizierte Wert muss null sein.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Ohne Begründung einen festen Prognosewert angenommen</p>]]></text>
       </feedback>
     </answer>
   </question>

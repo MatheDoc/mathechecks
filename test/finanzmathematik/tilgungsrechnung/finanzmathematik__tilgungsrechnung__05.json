@@ -6,11 +6,11 @@
             "fehler": ["Zähler und Nenner vertauscht", "Der Zinssatz ist ein Verhältnis, keine Differenz", "Der Zinssatz ist ein Quotient"]
         },
         {
-            "frage": "Restschuld zu Jahresbeginn 20 000 €, Zinsen 900 €. Wie hoch ist der Zinssatz?",
+            "frage": "In einer Zeile eines Tilgungsplans stehen eine Restschuld zu Jahresbeginn von 20 000 € und Zinsen von 900 €. Wie hoch ist der Zinssatz?",
             "antworten": ["\\(4{,}5\\,\\%\\)", "\\(0{,}045\\,\\%\\)", "\\(0{,}45\\,\\%\\)", "\\(45\\,\\%\\)"],
             "fehler": ["Nicht mit 100 multipliziert", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"],
             "vorlage": {
-                "frage": "Restschuld zu Jahresbeginn [[kt]] €, Zinsen [[zt]] €. Wie hoch ist der Zinssatz?",
+                "frage": "In einer Zeile eines Tilgungsplans stehen eine Restschuld zu Jahresbeginn von [[kt]] € und Zinsen von [[zt]] €. Wie hoch ist der Zinssatz?",
                 "antworten": ["\\([[p]]\\,\\%\\)","\\([[f1]]\\,\\%\\)","\\([[f2]]\\,\\%\\)","\\([[f3]]\\,\\%\\)"]
             },
             "rechnung": {"p": "z/k*100", "f1": "z/k", "f2": "z/k*10", "f3": "z/k*1000"},
@@ -44,11 +44,11 @@
             ]
         },
         {
-            "frage": "Restschuld am Jahresende 30 000 € und Tilgung 5 000 € sind bekannt. Wie hoch war die Restschuld zu Jahresbeginn?",
+            "frage": "In einer Zeile eines Tilgungsplans stehen eine Tilgung von 5 000 € und eine Restschuld am Jahresende von 30 000 €. Wie hoch war die Restschuld zu Jahresbeginn?",
             "antworten": ["\\(35\\,000\\) €", "\\(25\\,000\\) €", "\\(30\\,000\\) €", "\\(5\\,000\\) €"],
             "fehler": ["Rückwärts wird die Tilgung addiert", "Die Tilgung hat die Schuld bereits verringert", "Das ist die Tilgung"],
             "vorlage": {
-                "frage": "Restschuld am Jahresende [[rt]] € und Tilgung [[tt]] € sind bekannt. Wie hoch war die Restschuld zu Jahresbeginn?",
+                "frage": "In einer Zeile eines Tilgungsplans stehen eine Tilgung von [[tt]] € und eine Restschuld am Jahresende von [[rt]] €. Wie hoch war die Restschuld zu Jahresbeginn?",
                 "antworten": ["\\([[a]]\\) €","\\([[f1]]\\) €","\\([[r]]\\) €","\\([[t]]\\) €"]
             },
             "rechnung": {"a": "r+t", "f1": "r-t"},
@@ -63,12 +63,12 @@
             ]
         },
         {
-            "frage": "Bekannt sind Annuität \\(A\\), Zinssatz und die Restschuld am Jahresende \\(RK_k\\). Wie erhält man die Restschuld am Jahresanfang \\(RK_{k-1}\\)?",
+            "frage": "Bei einem Darlehen sind bekannt: Annuität \\(A\\), Zinsfaktor \\(q\\) und die Restschuld am Jahresende \\(RK_k\\). Wie erhält man die Restschuld am Jahresanfang \\(RK_{k-1}\\)?",
             "antworten": ["\\(RK_{k-1} = \\dfrac{RK_k + A}{q}\\)", "\\(RK_{k-1} = RK_k + A\\)", "\\(RK_{k-1} = (RK_k + A) \\cdot q\\)", "\\(RK_{k-1} = RK_k - A\\)"],
             "fehler": ["Die Zinsen des Jahres müssen herausgerechnet werden", "Es muss durch \\(q\\) geteilt werden, nicht multipliziert", "Rückwärts wird addiert, nicht subtrahiert"]
         },
         {
-            "frage": "Woher stammt die Beziehung \\(RK_k = q \\cdot RK_{k-1} - A\\)?",
+            "frage": "Woher stammt die Beziehung \\(RK_k = q \\cdot RK_{k-1} - A\\) zwischen Restschuld \\(RK_k\\) und Annuität \\(A\\)?",
             "antworten": ["Aus \\(RK_k = RK_{k-1} - T_k\\) mit \\(T_k = A - RK_{k-1} \\cdot \\frac{p}{100}\\)", "Aus der Zinseszinsformel allein", "Aus der Rentenendwertformel", "Sie ist falsch"],
             "fehler": ["Die Annuität muss berücksichtigt werden", "Es geht um eine einzelne Zeile, nicht um eine Rente", "Sie ergibt sich direkt aus den Zeilenzusammenhängen"]
         },
@@ -78,16 +78,16 @@
             "fehler": ["Die erste Zeile kann unvollständig sein", "Die letzte Zeile kann unvollständig sein", "Die Reihenfolge bestimmt, ob man weiterrechnen kann"]
         },
         {
-            "frage": "Der Zinssatz ist bekannt, die Restschuld am Jahresanfang nicht, aber die Zinsen der Zeile. Wie erhält man die Restschuld am Jahresanfang?",
+            "frage": "In einer Zeile eines Tilgungsplans sind die Zinsen \\(Z_k\\) und der Zinssatz \\(p\\) bekannt. Wie erhält man die Restschuld am Jahresanfang?",
             "antworten": ["\\(RK_{k-1} = \\dfrac{Z_k}{p} \\cdot 100\\)", "\\(RK_{k-1} = Z_k \\cdot p\\)", "\\(RK_{k-1} = Z_k + p\\)", "\\(RK_{k-1} = \\dfrac{p}{Z_k}\\)"],
             "fehler": ["Zinsen sind ein Anteil der Schuld, also wird geteilt", "Prozent und Betrag können nicht addiert werden", "Zähler und Nenner vertauscht"]
         },
         {
-            "frage": "Zinsen 600 €, Zinssatz 3 %. Wie hoch war die Restschuld zu Jahresbeginn?",
+            "frage": "Ein Darlehen wird mit 3 % verzinst, in einem Jahr fallen 600 € Zinsen an. Wie hoch war die Restschuld zu Jahresbeginn?",
             "antworten": ["\\(20\\,000\\) €", "\\(1\\,800\\) €", "\\(2\\,000\\) €", "\\(200\\,000\\) €"],
             "fehler": ["Zinsen mit dem Zinssatz multipliziert statt durch ihn geteilt", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"],
             "vorlage": {
-                "frage": "Zinsen [[zt]] €, Zinssatz [[pt]] %. Wie hoch war die Restschuld zu Jahresbeginn?",
+                "frage": "Ein Darlehen wird mit [[pt]] % verzinst, in einem Jahr fallen [[zt]] € Zinsen an. Wie hoch war die Restschuld zu Jahresbeginn?",
                 "antworten": ["\\([[k]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"k": "z/p*100", "f1": "z*p", "f2": "z/p*10", "f3": "z/p*1000"},

@@ -53,14 +53,14 @@
             "fehler": ["Ungleiche Schritte in \\(x\\) übersehen", "Zahleneigenschaft statt Änderung betrachtet", "Richtige Entscheidung mit falscher Begründung"]
         },
         {
-            "frage": "Welcher Zusammenhang ist linear?",
-            "antworten": ["Preis in Abhängigkeit von der Menge bei \\(3\\) € je Kilogramm", "Kapital mit \\(3\\,\\%\\) Zinseszins in Abhängigkeit von der Zeit", "Flächeninhalt eines Quadrats in Abhängigkeit von der Seitenlänge", "Anzahl von Bakterien, die sich stündlich verdoppeln"],
-            "fehler": ["Prozentuales Wachstum für linear gehalten", "Quadratischen Zusammenhang für linear gehalten", "Verdoppeln für linear gehalten"]
+            "frage": "Der Flächeninhalt eines Quadrats hängt von der Seitenlänge ab. Ist dieser Zusammenhang linear? Begründe.",
+            "antworten": ["Nein, doppelte Seitenlänge ergibt vierfachen Flächeninhalt.","Ja, denn der Flächeninhalt wächst mit der Seitenlänge.","Ja, doppelte Seitenlänge ergibt doppelten Flächeninhalt.","Nein, denn alle vier Seiten sind gleich lang."],
+            "fehler": ["Jedes Wachstum für linear gehalten","Flächeninhalt mit Umfang verwechselt","Eigenschaft des Quadrats statt des Zusammenhangs beurteilt"]
         },
         {
-            "frage": "Welcher Zusammenhang ist nicht linear?",
-            "antworten": ["Wert eines Autos, das jährlich \\(15\\,\\%\\) seines Werts verliert", "Höhe einer Kerze, die stündlich \\(2\\) cm abbrennt", "Kosten bei \\(4\\) € Grundgebühr und \\(3\\) € je Stunde", "Umfang eines Quadrats in Abhängigkeit von der Seitenlänge"],
-            "fehler": ["Gleichmäßige Abnahme für nicht linear gehalten", "Grundgebühr als Hindernis für Linearität gedeutet", "Umfang mit Flächeninhalt verwechselt"]
+            "frage": "Eine Kerze ist \\(20\\) cm lang und brennt stündlich \\(2\\) cm ab. Hängt ihre Länge linear von der Zeit ab? Begründe.",
+            "antworten": ["Ja, sie nimmt stündlich um denselben Betrag ab.","Nein, denn die Länge nimmt ab.","Nein, denn sie beginnt nicht bei \\(0\\) cm.","Ja, sie nimmt stündlich um \\(10\\,\\%\\) ab."],
+            "fehler": ["Gleichmäßige Abnahme für nicht linear gehalten","Anfangswert als Hindernis für Linearität gedeutet","Festen Betrag mit festem Prozentsatz verwechselt"]
         },
         {
             "frage": "Zu \\(x=0;\\,2;\\,4;\\,6\\) gehören die Werte \\(1;\\,4;\\,7;\\,10\\). Ist der Zusammenhang linear?",

@@ -285,7 +285,7 @@
       <text>analysis__produktlebenszyklus__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Umsatzgraph wechselt bei \(t=4\) und \(t=10\) jeweils seine Krümmung. Welche Zeitpunkte sind Wendestellen?</p>]]></text>
+      <text><![CDATA[<p>Ein Umsatzgraph ist bis \(t=4\) linksgekrümmt, dann bis \(t=10\) rechtsgekrümmt und danach wieder linksgekrümmt. Wie viele Wendestellen hat er?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t=4\) und \(t=10\)</p>]]></text>
+      <text><![CDATA[<p>zwei</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(t=4\)</p>]]></text>
+      <text><![CDATA[<p>eine</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zweiten Krümmungswechsel übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(t=10\)</p>]]></text>
+      <text><![CDATA[<p>drei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ersten Krümmungswechsel übersehen</p>]]></text>
+        <text><![CDATA[<p>Krümmungsabschnitte statt Krümmungswechsel gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle Zeitpunkte zwischen \(4\) und \(10\)</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Krümmungswechsel mit einem Intervall verwechselt</p>]]></text>
+        <text><![CDATA[<p>Krümmungswechsel nicht als Wendestellen erkannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__produktlebenszyklus__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Umsatzgraph hat Nullstellen bei \(t=0\) und \(t=11\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Der Umsatzgraph eines Produkts hat genau die Nullstellen \(t=0\) und \(t=11\). Was beschreibt die Nullstelle \(t=0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t=11\) beschreibt den Marktaustritt</p>]]></text>
+      <text><![CDATA[<p>die Produkteinführung</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=0\) beschreibt den Marktaustritt</p>]]></text>
+      <text><![CDATA[<p>den Marktaustritt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Produkteinführung mit Marktaustritt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Nullstellen beschreiben einen Marktaustritt</p>]]></text>
+      <text><![CDATA[<p>den Zeitpunkt des höchsten Umsatzes</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung \(t&gt;0\) nicht beachtet</p>]]></text>
+        <text><![CDATA[<p>Nullstelle mit Hochpunkt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Keine Nullstelle beschreibt einen Marktaustritt</p>]]></text>
+      <text><![CDATA[<p>den Zeitpunkt des stärksten Umsatzanstiegs</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Nullstelle als Marktaustritt übersehen</p>]]></text>
+        <text><![CDATA[<p>Nullstelle mit Wendepunkt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__produktlebenszyklus__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Umsatzgraph nähert sich für \(t\to\infty\) der Geraden \(y=6\), ohne die t-Achse zu schneiden. Welche Aussage passt?</p>]]></text>
+      <text><![CDATA[<p>Der Umsatzgraph eines Produkts (\(t\) in Jahren) nähert sich für \(t\to\infty\) der Geraden \(y=6\) und schneidet die t-Achse für \(t&gt;0\) nicht. Gibt es einen Marktaustritt? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der langfristige Umsatz beträgt \(6\) GE/Jahr</p>]]></text>
+      <text><![CDATA[<p>Nein, der Umsatz wird für \(t&gt;0\) nie null.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Marktaustritt erfolgt nach \(6\) Jahren</p>]]></text>
+      <text><![CDATA[<p>Ja, nach \(6\) Jahren.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Asymptotenwert als Marktaustrittszeit gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Umsatz steigt langfristig unbegrenzt</p>]]></text>
+      <text><![CDATA[<p>Ja, sobald der Umsatz \(6\) GE/Jahr beträgt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Annäherung an festen Wert als unbegrenztes Wachstum gedeutet</p>]]></text>
+        <text><![CDATA[<p>Langfristigen Umsatz mit Marktaustritt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Umsatz ist bei der Einführung \(6\) GE/Jahr</p>]]></text>
+      <text><![CDATA[<p>Nein, der Umsatz steigt unbegrenzt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenzwert mit Anfangswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Annäherung an festen Wert als unbegrenztes Wachstum gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

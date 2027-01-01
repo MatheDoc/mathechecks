@@ -20,7 +20,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Matrixzeile gehört zu \(x_1+2x_2-x_3=4\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Zeile der erweiterten Koeffizientenmatrix zur Gleichung \(x_1+2x_2-x_3=4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Operation ist eine zulässige elementare Zeilenumformung?</p>]]></text>
+      <text><![CDATA[<p>Darf man beim Gauß-Algorithmus die Zeile \(II\) durch \(II-2I\) ersetzen? Begründe.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(II\rightarrow II-2I\)</p>]]></text>
+      <text><![CDATA[<p>Ja, die Lösungsmenge ändert sich dadurch nicht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(II\rightarrow II-I^2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, man darf Zeilen nur vertauschen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen werden nicht potenziert</p>]]></text>
+        <text><![CDATA[<p>Zulässige Umformungen auf das Vertauschen beschränkt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(II\rightarrow II\cdot I\)</p>]]></text>
+      <text><![CDATA[<p>Nein, \(II\) und \(I\) haben verschiedene Lösungen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen werden nicht miteinander multipliziert</p>]]></text>
+        <text><![CDATA[<p>Einzelne Gleichungen statt des ganzen LGS betrachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(II\rightarrow II+2\)</p>]]></text>
+      <text><![CDATA[<p>Ja, man darf jede Zeile beliebig ändern.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Zahl muss auf die ganze Zeile wirken</p>]]></text>
+        <text><![CDATA[<p>Nicht beachtet, dass die Lösungsmenge erhalten bleiben muss</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(I=(1\;1\;0\mid3)\) und \(II=(2\;3\;1\mid8)\). Was ergibt \(II-2I\)?</p>]]></text>
+      <text><![CDATA[<p>Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \(I=(1\;1\;0\mid3)\) und \(II=(2\;3\;1\mid8)\). Was ergibt \(II-2I\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(II=(0\;1\;2\mid5)\) und \(III=(0\;3\;7\mid16)\). Was ergibt \(III-3II\)?</p>]]></text>
+      <text><![CDATA[<p>Zwei Zeilen einer erweiterten Koeffizientenmatrix sind \(II=(0\;1\;2\mid5)\) und \(III=(0\;3\;7\mid16)\). Was ergibt \(III-3II\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

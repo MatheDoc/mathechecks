@@ -73,7 +73,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(f\) ist auf \([0;5]\) streng monoton wachsend. Was folgt daraus für die Krümmung auf \([0;5]\)?</p>]]></text>
+      <text><![CDATA[<p>\(f\) ist auf \([0;5]\) streng monoton wachsend. Wie ist der Graph von \(f\) dort gekrümmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,25 +97,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Nichts, beide Krümmungen sind möglich.</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich daraus nicht entscheiden.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) ist dort linksgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>linksgekrümmt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wachsend mit linksgekrümmt gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) ist dort rechtsgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>rechtsgekrümmt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Monotonie als Aussage über das Vorzeichen der zweiten Ableitung gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) ist dort nicht gekrümmt.</p>]]></text>
+      <text><![CDATA[<p>gar nicht gekrümmt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Streng monotones Wachstum mit linearem Wachstum verwechselt</p>]]></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=x-2\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=x-2\). Wie ist der Graph von \(f\) für \(x&lt;2\) gekrümmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x&lt;2\) ist \(f\) rechtsgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>rechtsgekrümmt</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x&lt;2\) ist \(f\) linksgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>linksgekrümmt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negatives Vorzeichen von \(x-2\) links von \(2\) falsch zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Negatives Vorzeichen der zweiten Ableitung falsch zugeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x&gt;2\) ist \(f\) rechtsgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>gar nicht gekrümmt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positives Vorzeichen von \(x-2\) rechts von \(2\) falsch zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Krümmung nur an der Nullstelle von \(f^{\prime\prime}\) betrachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Auf beiden Seiten von \(2\) ist die Krümmung gleich.</p>]]></text>
+      <text><![CDATA[<p>Die Krümmung wechselt dort.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenwechsel von \(x-2\) bei \(2\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Krümmungswechsel an der Nullstelle auf das ganze Intervall übertragen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt für alle \(x\): \(f^{\prime\prime}(x)=4\). Welche Aussage folgt?</p>]]></text>
+      <text><![CDATA[<p>Für alle \(x\) gilt \(f^{\prime\prime}(x)=4\). Wie ist der Graph von \(f\) gekrümmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,25 +468,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f\) ist auf \(\mathbb{R}\) linksgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>überall linksgekrümmt</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) ist auf \(\mathbb{R}\) rechtsgekrümmt.</p>]]></text>
+      <text><![CDATA[<p>überall rechtsgekrümmt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Positives Vorzeichen der zweiten Ableitung falsch zugeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) wechselt bei \(x=4\) die Krümmung.</p>]]></text>
+      <text><![CDATA[<p>Die Krümmung wechselt bei \(x=4\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ableitungswert \(4\) als Stelle eines Krümmungswechsels gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) besitzt keine Krümmung.</p>]]></text>
+      <text><![CDATA[<p>gar nicht gekrümmt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Konstante positive zweite Ableitung fälschlich als fehlende Krümmung gedeutet</p>]]></text>
       </feedback>

@@ -20,7 +20,7 @@
       <text>stochastik__hypothesentests__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem linksseitigen Test gilt \(A=\{21,\ldots,50\}\). Beobachtet wird \(X=18\). Wie wird entschieden?</p>]]></text>
+      <text><![CDATA[<p>Ein linksseitiger Hypothesentest hat den Annahmebereich \(A=\{21,\ldots,50\}\). Beobachtet werden \(18\) Treffer. Wie wird über die Nullhypothese \(H_0\) entschieden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>stochastik__hypothesentests__01-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem rechtsseitigen Test gilt \(\overline{A}=\{13,\ldots,50\}\). Beobachtet wird \(X=13\). Wie wird entschieden?</p>]]></text>
+      <text><![CDATA[<p>Ein rechtsseitiger Hypothesentest hat den Ablehnungsbereich \(\overline{A}=\{13,\ldots,50\}\). Beobachtet werden \(13\) Treffer. Wie wird über die Nullhypothese \(H_0\) entschieden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>stochastik__hypothesentests__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Entscheidungsregel lautet: Treten mindestens 30 Treffer auf, wird \(H_0\) verworfen. Um welchen Test handelt es sich?</p>]]></text>
+      <text><![CDATA[<p>Die Entscheidungsregel eines Hypothesentests lautet: Treten mindestens 30 Treffer auf, wird die Nullhypothese \(H_0\) verworfen. Um welchen Test handelt es sich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>stochastik__hypothesentests__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welches Ereignis beschreibt beim linksseitigen Test mit \(\overline{A}=\{0,\ldots,k\}\) den Fehler 1. Art?</p>]]></text>
+      <text><![CDATA[<p>Welches Ereignis beschreibt beim linksseitigen Hypothesentest mit dem Ablehnungsbereich \(\overline{A}=\{0,\ldots,k\}\) den Fehler 1. Art?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>stochastik__hypothesentests__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welches Ereignis beschreibt beim rechtsseitigen Test mit \(A=\{0,\ldots,k-1\}\) den Fehler 2. Art?</p>]]></text>
+      <text><![CDATA[<p>Welches Ereignis beschreibt beim rechtsseitigen Hypothesentest mit dem Annahmebereich \(A=\{0,\ldots,k-1\}\) den Fehler 2. Art?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__hypothesentests__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was ist ein Fehler 1. Art?</p>]]></text>
+      <text><![CDATA[<p>Was ist bei einem Hypothesentest ein Fehler 1. Art?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>stochastik__hypothesentests__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was ist ein Fehler 2. Art?</p>]]></text>
+      <text><![CDATA[<p>Was ist bei einem Hypothesentest ein Fehler 2. Art?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>stochastik__hypothesentests__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(H_0:p\leq 0{,}4\) und \(H_1:p&gt;0{,}4\). Welcher Wert für \(p\) wird verwendet, um \(P(\text{Fehler 1. Art})\) zu berechnen?</p>]]></text>
+      <text><![CDATA[<p>Ein Hypothesentest hat die Hypothesen \(H_0:p\leq 0{,}4\) und \(H_1:p&gt;0{,}4\). Welcher Wert für \(p\) wird verwendet, um \(P(\text{Fehler 1. Art})\) zu berechnen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>stochastik__hypothesentests__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(H_0:p\geq 0{,}25\) und tatsächlich \(p_1=0{,}15\). Welcher Wert für \(p\) wird verwendet, um \(P(\text{Fehler 2. Art})\) zu berechnen?</p>]]></text>
+      <text><![CDATA[<p>Die Nullhypothese ist \(H_0:p\geq 0{,}25\), tatsächlich gilt \(p=0{,}15\). Welcher Wert für \(p\) wird verwendet, um \(P(\text{Fehler 2. Art})\) zu berechnen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>stochastik__hypothesentests__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Warum ist die Wahrscheinlichkeit für den Fehler 2. Art oft nicht eindeutig bestimmbar?</p>]]></text>
+      <text><![CDATA[<p>Warum ist bei Hypothesentests die Wahrscheinlichkeit für den Fehler 2. Art oft nicht eindeutig bestimmbar?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -555,7 +555,7 @@
       <text>stochastik__hypothesentests__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Anteil soll darauf geprüft werden, ob er kleiner als \(0{,}3\) geworden ist. Welche Gegenhypothese passt?</p>]]></text>
+      <text><![CDATA[<p>Ein Anteil \(p\) soll mit einem Hypothesentest darauf geprüft werden, ob er kleiner als \(0{,}3\) geworden ist. Wie lautet die Gegenhypothese \(H_1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -608,7 +608,7 @@
       <text>stochastik__hypothesentests__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullhypothese gehört zur Gegenhypothese \(H_1:p&gt;0{,}3\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Nullhypothese \(H_0\) zur Gegenhypothese \(H_1:p&gt;0{,}3\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -661,7 +661,7 @@
       <text>stochastik__hypothesentests__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem linksseitigen Test bezeichnet \(k\) den größten Wert von \(X\), bei dem \(H_0\) verworfen wird. Wie lautet der Ablehnungsbereich?</p>]]></text>
+      <text><![CDATA[<p>Bei einem linksseitigen Test bezeichnet \(k\) den größten Wert von \(X\), bei dem die Nullhypothese verworfen wird. Wie lautet der Ablehnungsbereich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -714,7 +714,7 @@
       <text>stochastik__hypothesentests__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem rechtsseitigen Test bezeichnet \(k\) den kleinsten Wert von \(X\), bei dem \(H_0\) verworfen wird. Wie lautet der Annahmebereich?</p>]]></text>
+      <text><![CDATA[<p>Bei einem rechtsseitigen Test bezeichnet \(k\) den kleinsten Wert von \(X\), bei dem die Nullhypothese verworfen wird. Wie lautet der Annahmebereich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -767,7 +767,7 @@
       <text>stochastik__hypothesentests__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Binomialwahrscheinlichkeit wird beim rechtsseitigen Test mit \(X\sim B(n;p_0)\) mit \(\alpha\) verglichen?</p>]]></text>
+      <text><![CDATA[<p>Ein rechtsseitiger Hypothesentest hat den Ablehnungsbereich \(\{k,\ldots,n\}\). Welche Wahrscheinlichkeit vergleichst du mit dem Signifikanzniveau \(\alpha\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -799,7 +799,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(X\leq k)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linken statt rechten Verteilungsschwanz gewählt</p>]]></text>
+        <text><![CDATA[<p>Linke statt rechte Seite der Verteilung gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -820,7 +820,7 @@
       <text>stochastik__hypothesentests__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach welchem Kriterium wird \(k\) beim linksseitigen Test gewählt?</p>]]></text>
+      <text><![CDATA[<p>Ein linksseitiger Hypothesentest hat den Ablehnungsbereich \(\{0,\ldots,k\}\) und das Signifikanzniveau \(\alpha\). Nach welchem Kriterium wird \(k\) gewählt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -979,7 +979,7 @@
       <text>stochastik__hypothesentests__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In welcher Reihenfolge wird eine Entscheidungsregel hergeleitet?</p>]]></text>
+      <text><![CDATA[<p>In welcher Reihenfolge wird die Entscheidungsregel eines Hypothesentests hergeleitet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1032,7 +1032,7 @@
       <text>stochastik__hypothesentests__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Warum wird der Ablehnungsbereich unter Einhaltung von \(\alpha\) möglichst groß gewählt?</p>]]></text>
+      <text><![CDATA[<p>Warum wird der Ablehnungsbereich unter Einhaltung des Signifikanzniveaus \(\alpha\) möglichst groß gewählt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1068,7 +1068,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Damit der Fehler 1. Art größer als \(\alpha\) wird</p>]]></text>
+      <text><![CDATA[<p>Damit die Wahrscheinlichkeit für den Fehler 1. Art größer als \(\alpha\) wird</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kontrolle des Signifikanzniveaus umgekehrt</p>]]></text>
       </feedback>
@@ -1090,7 +1090,7 @@
       <text>stochastik__hypothesentests__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem linksseitigen Test ist \(\overline{A}=\{0,\ldots,k\}\) und der Fehler 1. Art gegeben. Welcher Ansatz bestimmt \(p_0\)?</p>]]></text>
+      <text><![CDATA[<p>Ein linksseitiger Hypothesentest hat den Ablehnungsbereich \(\{0,\ldots,k\}\), die Wahrscheinlichkeit \(\alpha\) für den Fehler 1. Art ist gegeben. Welcher Ansatz bestimmt den Wert \(p_0\) der Nullhypothese?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1134,7 +1134,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_{p_0}(X\geq k)=\alpha\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenze und Verteilungsschwanz vertauscht</p>]]></text>
+        <text><![CDATA[<p>Grenze und Seite der Verteilung vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1143,7 +1143,7 @@
       <text>stochastik__hypothesentests__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem rechtsseitigen Test ist \(\overline{A}=\{k,\ldots,n\}\) und der Fehler 1. Art gegeben. Welcher Ansatz bestimmt \(p_0\)?</p>]]></text>
+      <text><![CDATA[<p>Ein rechtsseitiger Hypothesentest hat den Ablehnungsbereich \(\{k,\ldots,n\}\), die Wahrscheinlichkeit \(\alpha\) für den Fehler 1. Art ist gegeben. Welcher Ansatz bestimmt den Wert \(p_0\) der Nullhypothese?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1187,7 +1187,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_{p_0}(X\leq k)=\alpha\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenze und Verteilungsschwanz vertauscht</p>]]></text>
+        <text><![CDATA[<p>Grenze und Seite der Verteilung vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1196,7 +1196,7 @@
       <text>stochastik__hypothesentests__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem linksseitigen Test ist \(A=\{k+1,\ldots,n\}\) und der Fehler 2. Art gegeben. Welcher Ansatz bestimmt \(p_1\)?</p>]]></text>
+      <text><![CDATA[<p>Ein linksseitiger Hypothesentest hat den Annahmebereich \(\{k+1,\ldots,n\}\), die Wahrscheinlichkeit \(\beta\) für den Fehler 2. Art ist gegeben. Welcher Ansatz bestimmt den tatsächlichen Wert \(p_1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1249,7 +1249,7 @@
       <text>stochastik__hypothesentests__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem rechtsseitigen Test ist \(A=\{0,\ldots,k-1\}\) und der Fehler 2. Art gegeben. Welcher Ansatz bestimmt \(p_1\)?</p>]]></text>
+      <text><![CDATA[<p>Ein rechtsseitiger Hypothesentest hat den Annahmebereich \(\{0,\ldots,k-1\}\), die Wahrscheinlichkeit \(\beta\) für den Fehler 2. Art ist gegeben. Welcher Ansatz bestimmt den tatsächlichen Wert \(p_1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1302,7 +1302,7 @@
       <text>stochastik__hypothesentests__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Parameterwert gehört in die Berechnung eines Fehlers 1. Art?</p>]]></text>
+      <text><![CDATA[<p>Mit welchem Wert für \(p\) berechnet man bei einem Hypothesentest die Wahrscheinlichkeit für den Fehler 1. Art?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1355,7 +1355,7 @@
       <text>stochastik__hypothesentests__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Parameterwert gehört in die Berechnung eines Fehlers 2. Art?</p>]]></text>
+      <text><![CDATA[<p>Mit welchem Wert für \(p\) berechnet man bei einem Hypothesentest die Wahrscheinlichkeit für den Fehler 2. Art?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1514,7 +1514,7 @@
       <text>stochastik__hypothesentests__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(n=60\) und \(\overline{A}=\{0,\ldots,12\}\) soll \(P_{p_0}(X\leq12)=0{,}0568\) gelten. Probieren ergibt \(P_{0{,}28}(X\leq12)\approx0{,}1056\) und \(P_{0{,}30}(X\leq12)\approx0{,}0568\). Welcher Wert \(p_0\) ist gesucht?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt mit \(n=60\). Gesucht ist \(p\) mit \(P(X\leq12)=0{,}0568\). Für \(p=0{,}28\) ergibt sich \(0{,}1056\). Wie probierst du weiter?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1538,27 +1538,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(p_0=0{,}30\)</p>]]></text>
+      <text><![CDATA[<p>mit einem größeren \(p\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p_0=0{,}28\)</p>]]></text>
+      <text><![CDATA[<p>mit einem kleineren \(p\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kandidaten mit nicht passendem Prüfwert gewählt</p>]]></text>
+        <text><![CDATA[<p>Richtung vertauscht: Ein kleineres \(p\) vergrößert \(P(X\leq k)\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p_0=0{,}0568\)</p>]]></text>
+      <text><![CDATA[<p>gar nicht, \(p=0{,}28\) ist schon die Lösung</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehlerwahrscheinlichkeit als Parameter übernommen</p>]]></text>
+        <text><![CDATA[<p>Abweichung vom geforderten Wert nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p_0=0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>mit einem größeren \(n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenze k als Erwartungswert gedeutet</p>]]></text>
+        <text><![CDATA[<p>Gegebenes \(n\) statt des gesuchten \(p\) verändert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1567,7 +1567,7 @@
       <text>stochastik__hypothesentests__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(p_0=0{,}2\) und \(\overline{A}=\{20,\ldots,n\}\) soll \(P_{0{,}2}(X\geq20)=0{,}0545\) gelten. Probieren ergibt für \(n=65\) den Wert \(0{,}0261\) und für \(n=70\) den Wert \(0{,}0545\). Welcher Stichprobenumfang ist gesucht?</p>]]></text>
+      <text><![CDATA[<p>\(X\) ist binomialverteilt mit \(p=0{,}2\). Gesucht ist \(n\) mit \(P(X\geq20)=0{,}0545\). Für \(n=65\) ergibt sich \(0{,}0261\). Wie probierst du weiter?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1591,27 +1591,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(n=70\)</p>]]></text>
+      <text><![CDATA[<p>mit einem größeren \(n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n=65\)</p>]]></text>
+      <text><![CDATA[<p>mit einem kleineren \(n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kandidaten mit nicht passendem Prüfwert gewählt</p>]]></text>
+        <text><![CDATA[<p>Richtung vertauscht: Ein kleineres \(n\) verkleinert \(P(X\geq k)\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n=20\)</p>]]></text>
+      <text><![CDATA[<p>gar nicht, \(n=65\) ist schon die Lösung</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen</p>]]></text>
+        <text><![CDATA[<p>Abweichung vom geforderten Wert nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n=100\)</p>]]></text>
+      <text><![CDATA[<p>mit einem größeren \(p\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenze k als Erwartungswert gedeutet</p>]]></text>
+        <text><![CDATA[<p>Gegebenes \(p\) statt des gesuchten \(n\) verändert</p>]]></text>
       </feedback>
     </answer>
   </question>

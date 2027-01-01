@@ -18,18 +18,18 @@
             ]
         },
         {
-            "frage": "Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \\(\\{1,3\\}\\)? Die Augenzahl ist …",
-            "antworten": ["ungerade und kleiner als \\(4\\)", "ungerade oder kleiner als \\(4\\)", "entweder ungerade oder kleiner als \\(4\\), aber nicht beides", "ungerade und mindestens \\(4\\)"],
+            "frage": "Ein Würfel wird einmal geworfen. Ereignis \\(A\\): „Die Augenzahl ist ungerade und kleiner als \\(4\\).“ Gib \\(A\\) als Menge an.",
+            "antworten": ["\\(\\{1,3\\}\\)", "\\(\\{1,2,3,5\\}\\)", "\\(\\{2,5\\}\\)", "\\(\\{5\\}\\)"],
             "fehler": ["„Und“ mit „oder“ verwechselt", "Genau eine der beiden Eigenschaften statt beider beschrieben", "Zweite Eigenschaft fälschlich verneint"],
             "vorlage": {
-                "frage": "Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \\([[M]]\\)? Die Augenzahl ist …",
-                "antworten": ["[[a]] und [[b]]", "[[a]] oder [[b]]", "entweder [[a]] oder [[b]], aber nicht beides", "[[a]] und [[nb]]"]
+                "frage": "Ein Würfel wird einmal geworfen. Ereignis \\(A\\): „Die Augenzahl ist [[a]] und [[b]].“ Gib \\(A\\) als Menge an.",
+                "antworten": ["\\([[r]]\\)", "\\([[f1]]\\)", "\\([[f2]]\\)", "\\([[f3]]\\)"]
             },
             "varianten": [
-                {"a": "ungerade", "b": "kleiner als \\(4\\)", "nb": "mindestens \\(4\\)", "M": "\\{1,3\\}"},
-                {"a": "gerade", "b": "größer als \\(3\\)", "nb": "höchstens \\(3\\)", "M": "\\{4,6\\}"},
-                {"a": "ungerade", "b": "größer als \\(2\\)", "nb": "höchstens \\(2\\)", "M": "\\{3,5\\}"},
-                {"a": "gerade", "b": "kleiner als \\(5\\)", "nb": "mindestens \\(5\\)", "M": "\\{2,4\\}"}
+                {"a": "ungerade", "b": "kleiner als \\(4\\)", "r": "\\{1,3\\}", "f1": "\\{1,2,3,5\\}", "f2": "\\{2,5\\}", "f3": "\\{5\\}"},
+                {"a": "gerade", "b": "größer als \\(3\\)", "r": "\\{4,6\\}", "f1": "\\{2,4,5,6\\}", "f2": "\\{2,5\\}", "f3": "\\{2\\}"},
+                {"a": "ungerade", "b": "größer als \\(2\\)", "r": "\\{3,5\\}", "f1": "\\{1,3,4,5,6\\}", "f2": "\\{1,4,6\\}", "f3": "\\{1\\}"},
+                {"a": "gerade", "b": "kleiner als \\(5\\)", "r": "\\{2,4\\}", "f1": "\\{1,2,3,4,6\\}", "f2": "\\{1,3,6\\}", "f3": "\\{6\\}"}
             ]
         },
         {
@@ -54,12 +54,12 @@
             "fehler": ["„Oder“ als Schnittmenge gelesen", "Vereinigung mit Gegenereignis verwechselt", "Nur den Teil von \\(A\\) außerhalb von \\(B\\) gewählt"]
         },
         {
-            "frage": "Ein Würfel wird einmal geworfen. \\(A\\): „Die Augenzahl ist größer als \\(3\\).“ Welche Beschreibung passt zu \\(\\overline{A}\\)? Die Augenzahl ist …",
-            "antworten": ["höchstens \\(3\\)", "kleiner als \\(3\\)", "mindestens \\(3\\)", "mindestens \\(4\\)"],
+            "frage": "Ein Würfel wird einmal geworfen. \\(A\\): „Die Augenzahl ist größer als \\(3\\).“ Beschreibe das Gegenereignis \\(\\overline{A}\\) in Worten.",
+            "antworten": ["Die Augenzahl ist höchstens \\(3\\).", "Die Augenzahl ist kleiner als \\(3\\).", "Die Augenzahl ist mindestens \\(3\\).", "Die Augenzahl ist mindestens \\(4\\)."],
             "fehler": ["Grenze vergessen: Sie gehört zum Gegenereignis", "Grenze richtig, aber Richtung nicht umgekehrt", "Ereignis statt Gegenereignis beschrieben"],
             "vorlage": {
-                "frage": "Ein Würfel wird einmal geworfen. \\(A\\): „Die Augenzahl ist [[a]].“ Welche Beschreibung passt zu \\(\\overline{A}\\)? Die Augenzahl ist …",
-                "antworten": ["[[r]]", "[[f1]]", "[[f2]]", "[[f3]]"]
+                "frage": "Ein Würfel wird einmal geworfen. \\(A\\): „Die Augenzahl ist [[a]].“ Beschreibe das Gegenereignis \\(\\overline{A}\\) in Worten.",
+                "antworten": ["Die Augenzahl ist [[r]].", "Die Augenzahl ist [[f1]].", "Die Augenzahl ist [[f2]].", "Die Augenzahl ist [[f3]]."]
             },
             "varianten": [
                 {"a": "größer als \\(3\\)", "r": "höchstens \\(3\\)", "f1": "kleiner als \\(3\\)", "f2": "mindestens \\(3\\)", "f3": "mindestens \\(4\\)"},
@@ -117,24 +117,24 @@
             ]
         },
         {
-            "frage": "Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \\(\\{2,4,5,6\\}\\)? Die Augenzahl ist …",
-            "antworten": ["gerade oder größer als \\(4\\)", "entweder gerade oder größer als \\(4\\), aber nicht beides", "gerade und größer als \\(4\\)", "weder gerade noch größer als \\(4\\)"],
+            "frage": "Ein Würfel wird einmal geworfen. Ereignis \\(A\\): „Die Augenzahl ist gerade oder größer als \\(4\\).“ Gib \\(A\\) als Menge an.",
+            "antworten": ["\\(\\{2,4,5,6\\}\\)", "\\(\\{2,4,5\\}\\)", "\\(\\{6\\}\\)", "\\(\\{1,3\\}\\)"],
             "fehler": ["Zahlen, die beide Eigenschaften haben, fälschlich ausgeschlossen", "„Oder“ mit „und“ verwechselt", "Gegenereignis der Vereinigung beschrieben"],
             "vorlage": {
-                "frage": "Ein Würfel wird einmal geworfen. Welche Beschreibung passt zum Ereignis \\([[M]]\\)? Die Augenzahl ist …",
-                "antworten": ["[[a]] oder [[b]]", "entweder [[a]] oder [[b]], aber nicht beides", "[[a]] und [[b]]", "weder [[a]] noch [[b]]"]
+                "frage": "Ein Würfel wird einmal geworfen. Ereignis \\(A\\): „Die Augenzahl ist [[a]] oder [[b]].“ Gib \\(A\\) als Menge an.",
+                "antworten": ["\\([[r]]\\)", "\\([[f1]]\\)", "\\([[f2]]\\)", "\\([[f3]]\\)"]
             },
             "varianten": [
-                {"a": "gerade", "b": "größer als \\(4\\)", "M": "\\{2,4,5,6\\}"},
-                {"a": "ungerade", "b": "kleiner als \\(3\\)", "M": "\\{1,2,3,5\\}"},
-                {"a": "gerade", "b": "kleiner als \\(3\\)", "M": "\\{1,2,4,6\\}"},
-                {"a": "ungerade", "b": "größer als \\(4\\)", "M": "\\{1,3,5,6\\}"}
+                {"a": "gerade", "b": "größer als \\(4\\)", "r": "\\{2,4,5,6\\}", "f1": "\\{2,4,5\\}", "f2": "\\{6\\}", "f3": "\\{1,3\\}"},
+                {"a": "ungerade", "b": "kleiner als \\(3\\)", "r": "\\{1,2,3,5\\}", "f1": "\\{2,3,5\\}", "f2": "\\{1\\}", "f3": "\\{4,6\\}"},
+                {"a": "gerade", "b": "kleiner als \\(3\\)", "r": "\\{1,2,4,6\\}", "f1": "\\{1,4,6\\}", "f2": "\\{2\\}", "f3": "\\{3,5\\}"},
+                {"a": "ungerade", "b": "größer als \\(4\\)", "r": "\\{1,3,5,6\\}", "f1": "\\{1,3,6\\}", "f2": "\\{5\\}", "f3": "\\{2,4\\}"}
             ]
         },
         {
-            "frage": "Welche Aussage gilt für jedes Ereignis \\(A\\)?",
-            "antworten": ["\\(A\\cap\\overline{A}=\\emptyset\\)", "\\(A\\cap\\overline{A}=A\\)", "\\(A\\cup\\overline{A}=\\emptyset\\)", "\\(A\\cup\\overline{A}=A\\)"],
-            "fehler": ["Ereignis und Gegenereignis fälschlich als überlappend behandelt", "Vereinigung von Ereignis und Gegenereignis mit der leeren Menge gleichgesetzt", "Gegenereignis in der Vereinigung ignoriert"]
+            "frage": "\\(A\\) ist ein beliebiges Ereignis. Bestimme \\(A\\cap\\overline{A}\\).",
+            "antworten": ["\\(\\emptyset\\)","\\(A\\)","\\(\\overline{A}\\)","\\(\\Omega\\)"],
+            "fehler": ["Nur das Ereignis selbst angegeben","Nur das Gegenereignis angegeben","Schnittmenge mit Vereinigungsmenge verwechselt"]
         }
     ]
 }

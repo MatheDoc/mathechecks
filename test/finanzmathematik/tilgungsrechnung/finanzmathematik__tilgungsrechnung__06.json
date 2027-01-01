@@ -6,12 +6,12 @@
             "fehler": ["Die neue Annuität bezieht sich auf die Restschuld, nicht auf K_0", "Die Gesamtlaufzeit bleibt in der Regel unverändert", "Mit der alten Annuität wäre das Darlehen nicht pünktlich getilgt"]
         },
         {
-            "frage": "Welche Größe übernimmt nach einem Zinssatzwechsel die Rolle von \\(K_0\\) in der Annuitätenformel?",
+            "frage": "Welche Größe übernimmt nach einem Zinssatzwechsel die Rolle der Darlehenssumme \\(K_0\\) in der Annuitätenformel?",
             "antworten": ["Die Restschuld zum Zeitpunkt des Wechsels", "Die ursprüngliche Darlehenssumme", "Die bisher gezahlten Annuitäten", "Die Zinsen des Wechseljahres"],
             "fehler": ["Ein Teil ist bereits getilgt", "Gezahlte Beträge sind keine Schuld mehr", "Zinsen sind keine Schuld"]
         },
         {
-            "frage": "Welche Größe übernimmt nach einem Zinssatzwechsel die Rolle von \\(n\\) in der Annuitätenformel?",
+            "frage": "Welche Größe übernimmt nach einem Zinssatzwechsel die Rolle der Laufzeit \\(n\\) in der Annuitätenformel?",
             "antworten": ["Die Restlaufzeit \\(n - k\\)", "Die ursprüngliche Laufzeit \\(n\\)", "Die bisherige Laufzeit \\(k\\)", "\\(n + k\\)"],
             "fehler": ["\\(k\\) Jahre sind bereits vergangen", "Das ist die vergangene Zeit", "Die Laufzeit verlängert sich nicht"]
         },
@@ -31,11 +31,11 @@
             "fehler": ["Ab dem Wechsel gilt der neue Zinssatz", "Nur die Restschuld wird verzinst", "Zinsen beziehen sich auf die Schuld"]
         },
         {
-            "frage": "Restschuld beim Zinssatzwechsel 200 000 €, neuer Zinssatz 4,5 %. Wie hoch sind die Zinsen im folgenden Jahr?",
+            "frage": "Bei einem Zinssatzwechsel beträgt die Restschuld eines Darlehens 200 000 €, der neue Zinssatz ist 4,5 %. Wie hoch sind die Zinsen im folgenden Jahr?",
             "antworten": ["\\(9\\,000\\) €", "\\(900\\,000\\) €", "\\(90\\,000\\) €", "\\(900\\) €"],
             "fehler": ["Zinssatz nicht durch 100 geteilt", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"],
             "vorlage": {
-                "frage": "Restschuld beim Zinssatzwechsel [[kt]] €, neuer Zinssatz [[pt]] %. Wie hoch sind die Zinsen im folgenden Jahr?",
+                "frage": "Bei einem Zinssatzwechsel beträgt die Restschuld eines Darlehens [[kt]] €, der neue Zinssatz ist [[pt]] %. Wie hoch sind die Zinsen im folgenden Jahr?",
                 "antworten": ["\\([[z]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"z": "k*p/100", "f1": "k*p", "f2": "k*p/10", "f3": "k*p/1000"},

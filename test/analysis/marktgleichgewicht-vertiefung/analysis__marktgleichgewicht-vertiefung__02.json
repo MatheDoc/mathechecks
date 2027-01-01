@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(p_N(x)=20-x^2\\) und \\(p_A(x)=\\sqrt{x}+4\\). Welche Gleichung bestimmt \\(x_G\\)?",
+            "frage": "Die Nachfragefunktion ist \\(p_N(x)=20-x^2\\), die Angebotsfunktion ist \\(p_A(x)=\\sqrt{x}+4\\). Welche Gleichung bestimmt die Gleichgewichtsmenge \\(x_G\\)?",
             "antworten": [
                 "\\(20-x^2=\\sqrt{x}+4\\)",
                 "\\(20-x^2=0\\)",
@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Die Gleichgewichtsmenge ist \\(x_G=3\\) und \\(p_N(x)=18-x^2\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+            "frage": "Die Gleichgewichtsmenge ist \\(x_G=3\\), die Nachfragefunktion ist \\(p_N(x)=18-x^2\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
             "antworten": [
                 "\\(9\\) GE/ME",
                 "\\(15\\) GE/ME",
@@ -70,7 +70,7 @@
                 "Vorzeichen des x-Terms vertauscht"
             ],
             "vorlage": {
-                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\) und \\(p_N(x)=[[c]]-x^2\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\), die Nachfragefunktion ist \\(p_N(x)=[[c]]-x^2\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
                 "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\([[f3]]\\) GE/ME"],
                 "fehler": ["\\(x_G\\) statt \\(x_G^2\\) abgezogen","Quadrat von \\([[x]]\\) falsch berechnet","Vorzeichen des x-Terms vertauscht"]
             },
@@ -86,7 +86,7 @@
             ]
         },
         {
-            "frage": "Im Marktgleichgewicht gilt \\(x_G=4\\) ME und \\(p_G=7\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
+            "frage": "Im Marktgleichgewicht beträgt die Menge \\(x_G=4\\) ME und der Preis \\(p_G=7\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
             "antworten": [
                 "\\(28\\) GE",
                 "\\(11\\) GE",
@@ -99,7 +99,7 @@
                 "Gleichgewichtspreis quadriert statt mit der Gleichgewichtsmenge multipliziert"
             ],
             "vorlage": {
-                "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\) ME und \\(p_G=[[p]]\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
+                "frage": "Im Marktgleichgewicht beträgt die Menge \\(x_G=[[x]]\\) ME und der Preis \\(p_G=[[p]]\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
                 "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
             },
             "rechnung": {"r": "x*p", "f1": "x+p", "f2": "p-x", "f3": "p*p"},
@@ -127,7 +127,7 @@
             ]
         },
         {
-            "frage": "Der Preis wird auf \\(10\\) GE/ME festgelegt. Welcher Ansatz liefert die angebotene Menge?",
+            "frage": "Der Preis wird auf \\(10\\) GE/ME festgelegt. Welcher Ansatz liefert die angebotene Menge bei der Angebotsfunktion \\(p_A\\)?",
             "antworten": [
                 "\\(p_A(x)=10\\)",
                 "\\(p_N(x)=10\\)",
@@ -141,7 +141,7 @@
             ]
         },
         {
-            "frage": "Bei einem Preis von 10 GE/ME liefert \\(p_A(x)=10\\) die Lösungen \\(x=-16\\) und \\(x=15\\). Welche Menge wird angeboten?",
+            "frage": "Bei einem Preis von 10 GE/ME hat die Gleichung \\(p_A(x)=10\\) zur Angebotsfunktion \\(p_A\\) die Lösungen \\(x=-16\\) und \\(x=15\\). Welche Menge wird angeboten?",
             "antworten": [
                 "\\(15\\) ME",
                 "\\(-16\\) ME",

@@ -73,7 +73,7 @@
       <text>finanzmathematik__tilgungsrechnung__07-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Restschuld 72 950 €, Sondertilgung 20 000 €. Wie hoch ist die Restschuld danach?</p>]]></text>
+      <text><![CDATA[<p>Die Restschuld eines Darlehens beträgt 72 950 €, dann wird eine Sondertilgung von 20 000 € geleistet. Wie hoch ist die Restschuld danach?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>finanzmathematik__tilgungsrechnung__07-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Restschuld 488 000 €, Zinssatz 4 %. Welche Zahlung ist im Jahr einer Tilgungspause zu leisten?</p>]]></text>
+      <text><![CDATA[<p>Die Restschuld eines Darlehens beträgt 488 000 €, der Zinssatz 4 %. Wie viel ist in einem Jahr mit Tilgungspause zu zahlen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>finanzmathematik__tilgungsrechnung__07-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach einer Tilgungspause soll die Gesamtlaufzeit erhalten bleiben. Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Nach einer Tilgungspause soll die Gesamtlaufzeit eines Darlehens gleich bleiben. Wie ändert sich die Annuität?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Annuität für die verbleibenden Jahre wird neu berechnet und ist höher</p>]]></text>
+      <text><![CDATA[<p>Sie steigt, es bleiben weniger Jahre zum Tilgen.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die alte Annuität wird weitergezahlt</p>]]></text>
+      <text><![CDATA[<p>Sie bleibt gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit der alten Annuität wäre das Darlehen ein Jahr später getilgt</p>]]></text>
+        <text><![CDATA[<p>Übersehen, dass die Restschuld in weniger Jahren getilgt werden muss</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Laufzeit verlängert sich automatisch um ein Jahr</p>]]></text>
+      <text><![CDATA[<p>Sie sinkt, es wurden ja keine Tilgungen gezahlt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Laufzeit soll erhalten bleiben</p>]]></text>
+        <text><![CDATA[<p>Wirkung der Pause auf die Annuität umgekehrt eingeschätzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Zinsen entfallen</p>]]></text>
+      <text><![CDATA[<p>Sie entfällt für ein weiteres Jahr.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zinsen fallen weiterhin an</p>]]></text>
+        <text><![CDATA[<p>Tilgungspause fälschlich verlängert</p>]]></text>
       </feedback>
     </answer>
   </question>

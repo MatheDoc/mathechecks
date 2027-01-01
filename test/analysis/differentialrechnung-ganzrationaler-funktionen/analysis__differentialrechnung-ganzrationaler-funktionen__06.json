@@ -1,32 +1,14 @@
 {
     "fragen": [
         {
-            "frage": "Der Graph von \\(f'\\) liegt bei \\(x=2\\) oberhalb der x-Achse. Welche Aussage über \\(f\\) gilt dort?",
-            "antworten": [
-                "\\(f\\) steigt bei \\(x=2\\).",
-                "\\(f\\) fällt bei \\(x=2\\).",
-                "\\(f\\) hat bei \\(x=2\\) eine waagrechte Tangente.",
-                "\\(f(2)\\) ist positiv."
-            ],
-            "fehler": [
-                "Positives Vorzeichen von \\(f'\\) als fallenden Verlauf gedeutet",
-                "Positive Ableitung mit einer Ableitung gleich null verwechselt",
-                "Vorzeichen der Ableitung auf den Funktionswert übertragen"
-            ]
+            "frage": "Der Graph der Ableitung \\(f'\\) liegt bei \\(x=2\\) oberhalb der x-Achse. Wie verläuft der Graph von \\(f\\) dort?",
+            "antworten": ["Er steigt.","Er fällt.","Er hat eine waagrechte Tangente.","Er liegt oberhalb der x-Achse."],
+            "fehler": ["Positives Vorzeichen von \\(f'\\) als fallenden Verlauf gedeutet","Positive Ableitung mit einer Ableitung gleich null verwechselt","Vorzeichen der Ableitung auf den Funktionswert übertragen"]
         },
         {
-            "frage": "Der Graph von \\(f'\\) liegt bei \\(x=-1\\) unterhalb der x-Achse. Welche Aussage über \\(f\\) gilt dort?",
-            "antworten": [
-                "\\(f\\) fällt bei \\(x=-1\\).",
-                "\\(f\\) steigt bei \\(x=-1\\).",
-                "\\(f(-1)\\) ist negativ.",
-                "\\(f\\) hat bei \\(x=-1\\) eine waagrechte Tangente."
-            ],
-            "fehler": [
-                "Negatives Vorzeichen von \\(f'\\) als steigenden Verlauf gedeutet",
-                "Vorzeichen der Ableitung auf den Funktionswert übertragen",
-                "Negative Ableitung mit einer Ableitung gleich null verwechselt"
-            ]
+            "frage": "Der Graph der Ableitung \\(f'\\) liegt bei \\(x=-1\\) unterhalb der x-Achse. Wie verläuft der Graph von \\(f\\) dort?",
+            "antworten": ["Er fällt.","Er steigt.","Er liegt unterhalb der x-Achse.","Er hat eine waagrechte Tangente."],
+            "fehler": ["Negatives Vorzeichen von \\(f'\\) als steigenden Verlauf gedeutet","Vorzeichen der Ableitung auf den Funktionswert übertragen","Negative Ableitung mit einer Ableitung gleich null verwechselt"]
         },
         {
             "frage": "Der Graph von \\(f'\\) schneidet bei \\(x=3\\) die x-Achse. Was besitzt der Graph von \\(f\\) dort sicher?",
@@ -43,32 +25,14 @@
             ]
         },
         {
-            "frage": "An welcher Stelle verläuft der Graph von \\(f\\) am steilsten?",
-            "antworten": [
-                "bei \\(x=4\\) mit \\(f'(4)=-5\\)",
-                "bei \\(x=1\\) mit \\(f'(1)=3\\)",
-                "bei \\(x=2\\) mit \\(f'(2)=-2\\)",
-                "bei \\(x=0\\) mit \\(f'(0)=0\\)"
-            ],
-            "fehler": [
-                "Nur die größte positive Ableitung statt des größten Betrags gewählt",
-                "Negative Steigung mit kleinerem Betrag gewählt",
-                "Waagrechte Tangente als besonders steil gedeutet"
-            ]
+            "frage": "Es gilt \\(f'(0)=0\\), \\(f'(1)=3\\), \\(f'(2)=-2\\) und \\(f'(4)=-5\\). An welcher dieser vier Stellen verläuft der Graph von \\(f\\) am steilsten?",
+            "antworten": ["bei \\(x=4\\)","bei \\(x=1\\)","bei \\(x=2\\)","bei \\(x=0\\)"],
+            "fehler": ["Nur die größte positive Ableitung statt des größten Betrags gewählt","Negative Steigung mit kleinerem Betrag gewählt","Waagrechte Tangente als besonders steil gedeutet"]
         },
         {
-            "frage": "Welche Aussage beschreibt \\(f'(x)=0\\) graphisch richtig?",
-            "antworten": [
-                "Der Graph von \\(f\\) hat bei \\(x\\) eine waagrechte Tangente.",
-                "Der Graph von \\(f\\) schneidet bei \\(x\\) die x-Achse.",
-                "Der Graph von \\(f\\) hat bei \\(x\\) die Steigung \\(1\\).",
-                "Der Graph von \\(f'\\) hat bei \\(x\\) einen Extrempunkt."
-            ],
-            "fehler": [
-                "Nullstelle der Ableitung mit Nullstelle der Funktion verwechselt",
-                "Ableitungswert null als Steigung eins gedeutet",
-                "Nullstelle von \\(f'\\) ohne Grundlage als Extrempunkt von \\(f'\\) gedeutet"
-            ]
+            "frage": "Es gilt \\(f'(x_0)=0\\). Was bedeutet das für den Graphen von \\(f\\) an der Stelle \\(x_0\\)?",
+            "antworten": ["Er hat dort eine waagrechte Tangente.","Er schneidet dort die x-Achse.","Er hat dort die Steigung \\(1\\).","Er hat dort sicher einen Hoch- oder Tiefpunkt."],
+            "fehler": ["Nullstelle der Ableitung mit Nullstelle der Funktion verwechselt","Ableitungswert null als Steigung eins gedeutet","Möglichkeit eines Sattelpunkts übersehen"]
         },
         {
             "frage": "Der Graph von \\(f\\) steigt links von \\(x_0\\) und fällt rechts von \\(x_0\\). Wie wechselt das Vorzeichen von \\(f'\\)?",

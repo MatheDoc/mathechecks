@@ -126,7 +126,7 @@
       <text>finanzmathematik__zinseszinsrechnung__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Kapital von \(1\,000\) € wird 2 Jahre lang mit \(10\,\%\) pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Wie hoch ist \(K_2\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital von \(1\,000\) € wird 2 Jahre lang mit \(10\,\%\) pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Wie hoch ist das Kapital danach?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>finanzmathematik__zinseszinsrechnung__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gesucht ist \(K_0\) bei bekanntem \(K_n\), \(q\) und \(n\). Welche Umformung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Löse \(K_n=K_0\cdot q^n\) nach dem Anfangskapital \(K_0\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>finanzmathematik__zinseszinsrechnung__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(K_0 \cdot q^n = K_n\) soll der Zinsfaktor \(q\) bestimmt werden. Welcher Rechenschritt führt zum Ziel?</p>]]></text>
+      <text><![CDATA[<p>Löse \(K_0\cdot q^n=K_n\) nach dem Zinsfaktor \(q\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>finanzmathematik__zinseszinsrechnung__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(q^n = 2\) soll \(n\) bestimmt werden. Welcher Ausdruck ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Löse \(q^n=2\) nach \(n\) auf.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>finanzmathematik__zinseszinsrechnung__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(q = 1{,}0425\) ergibt sich welcher Zinssatz \(p\)?</p>]]></text>
+      <text><![CDATA[<p>Der Zinsfaktor ist \(q=1{,}0425\). Wie groß ist der Zinssatz \(p\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>finanzmathematik__zinseszinsrechnung__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(K_0 = 5\,000\) €, \(q = 1{,}04\), \(n = 8\). Welche Größe ist gesucht, wenn gefragt wird: „Über welchen Betrag kann man nach 8 Jahren verfügen?“</p>]]></text>
+      <text><![CDATA[<p>Anfangskapital \(K_0=5\,000\) €, Zinsfaktor \(q=1{,}04\) und Laufzeit \(n=8\) Jahre sind bekannt. Gefragt ist: „Über welchen Betrag kann man nach 8 Jahren verfügen?“ Welche Größe ist gesucht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>finanzmathematik__zinseszinsrechnung__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Kapital \(K_0\) wird \(n\) Jahre mit Zinseszins angelegt. Was gibt \(K_0 \cdot q^n - K_0\) an?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital \(K_0\) wird \(n\) Jahre mit Zinseszins angelegt. Der Zinsfaktor ist \(q\). Was gibt \(K_0 \cdot q^n - K_0\) an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -820,7 +820,7 @@
       <text>finanzmathematik__zinseszinsrechnung__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formulierung im Text deutet auf ein gesuchtes Anfangskapital \(K_0\) hin?</p>]]></text>
+      <text><![CDATA[<p>In einer Aufgabe steht: „Nach 5 Jahren beträgt das Guthaben 10 000 €.“ Welche Größe ist damit gegeben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -844,27 +844,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>„Welcher Betrag muss heute angelegt werden …“</p>]]></text>
+      <text><![CDATA[<p>das Endkapital \(K_n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Über welchen Betrag verfügt man nach … Jahren“</p>]]></text>
+      <text><![CDATA[<p>das Anfangskapital \(K_0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das fragt nach dem Endkapital</p>]]></text>
+        <text><![CDATA[<p>Endkapital mit Anfangskapital verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Nach wie vielen Jahren …“</p>]]></text>
+      <text><![CDATA[<p>der Zinsfaktor \(q\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das fragt nach der Laufzeit</p>]]></text>
+        <text><![CDATA[<p>Geldbetrag mit dem Zinsfaktor verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„Mit welchem Zinssatz …“</p>]]></text>
+      <text><![CDATA[<p>die gesamten Zinsen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das fragt nach dem Zinssatz</p>]]></text>
+        <text><![CDATA[<p>Guthaben mit den darin enthaltenen Zinsen verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -979,7 +979,7 @@
       <text>finanzmathematik__zinseszinsrechnung__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Rechnung für die Laufzeit liefert \(n=\log_{1{,}04}(1{,}39)\approx 8{,}3962\). Wie lautet der Antwortsatz, gerundet auf zwei Nachkommastellen?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital wird jährlich zum Jahresende verzinst. Für das Erreichen eines Zielbetrags ergibt die Rechnung \(n\approx8{,}3962\) Jahre. Nach wie vielen vollen Jahren ist das Ziel erreicht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1003,27 +1003,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Laufzeit beträgt etwa 8,40 Jahre.</p>]]></text>
+      <text><![CDATA[<p>nach 9 Jahren</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Laufzeit beträgt 8 Jahre.</p>]]></text>
+      <text><![CDATA[<p>nach 8 Jahren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abgerundet statt auf zwei Nachkommastellen gerundet</p>]]></text>
+        <text><![CDATA[<p>Abgerundet, obwohl das Ziel dann noch nicht erreicht ist</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Laufzeit beträgt 9 Jahre.</p>]]></text>
+      <text><![CDATA[<p>nach 10 Jahren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aufgerundet statt auf zwei Nachkommastellen gerundet</p>]]></text>
+        <text><![CDATA[<p>Ein Jahr zu viel gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Ergebnis ist falsch, \(n\) muss ganzzahlig sein.</p>]]></text>
+      <text><![CDATA[<p>nach 7 Jahren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht ganzzahlige Laufzeiten sind sinnvoll und werden als Kommazahl angegeben</p>]]></text>
+        <text><![CDATA[<p>Ein Jahr zu wenig gezählt und zusätzlich abgerundet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1032,7 +1032,7 @@
       <text>finanzmathematik__zinseszinsrechnung__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Rechnung liefert den Zinsfaktor \(q = 1{,}0333\). Wie lautet der Antwortsatz?</p>]]></text>
+      <text><![CDATA[<p>Eine Rechnung ergibt den Zinsfaktor \(q=1{,}0333\). Wie hoch ist der Zinssatz in Prozent?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1056,25 +1056,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Zinssatz beträgt etwa 3,33 %.</p>]]></text>
+      <text><![CDATA[<p>3,33 %</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Zinssatz beträgt etwa 1,03 %.</p>]]></text>
+      <text><![CDATA[<p>1,03 %</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zinsfaktor mit Zinssatz verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Zinssatz beträgt etwa 103,33 %.</p>]]></text>
+      <text><![CDATA[<p>103,33 %</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die 1 nicht abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Zinssatz beträgt etwa 0,33 %.</p>]]></text>
+      <text><![CDATA[<p>0,33 %</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kommastelle falsch gesetzt</p>]]></text>
       </feedback>
@@ -1090,7 +1090,7 @@
       <text>finanzmathematik__zinseszinsrechnung__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Kapital wird 3 Jahre mit \(q_1\) und danach 4 Jahre mit \(q_2\) verzinst. Wie lautet das Endkapital?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital \(K_0\) wird 3 Jahre mit dem Zinsfaktor \(q_1\) und danach 4 Jahre mit dem Zinsfaktor \(q_2\) verzinst. Wie lautet das Endkapital?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1249,7 +1249,7 @@
       <text>finanzmathematik__zinseszinsrechnung__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem Zinssatzwechsel ist der Zinssatz der zweiten Phase gesucht. Welcher Rechenweg ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital \(K_0\) wird \(n_1\) Jahre mit dem Zinsfaktor \(q_1\) und danach \(n_2\) Jahre mit \(q_2\) verzinst. Das Endkapital \(K_n\) ist bekannt, \(q_2\) gesucht. Wie gehst du vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1567,7 +1567,7 @@
       <text>finanzmathematik__zinseszinsrechnung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Kapital wird zuerst 6 Jahre und danach 4 Jahre mit \(q_2 = 1{,}025\) verzinst. Nach den ersten 6 Jahren beträgt es 15 600 €. Welcher Ansatz liefert das Endkapital \(K_{10}\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital wird zuerst 6 Jahre und danach 4 Jahre mit dem Zinsfaktor \(q_2 = 1{,}025\) verzinst. Nach den ersten 6 Jahren beträgt es 15 600 €. Welcher Ansatz liefert das Endkapital \(K_{10}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1731,7 +1731,7 @@
       <text>finanzmathematik__zinseszinsrechnung__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie wird eine Zahlung \(K_n\), die in \(n\) Jahren fällig ist, auf heute abgezinst?</p>]]></text>
+      <text><![CDATA[<p>Wie wird eine Zahlung \(K_n\), die in \(n\) Jahren fällig ist, mit dem Zinsfaktor \(q\) auf heute abgezinst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>finanzmathematik__zinseszinsrechnung__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Angebote: A = 10 000 € sofort, B = 11 000 € in 2 Jahren. Bei welchem Zinssatz sind sie gleichwertig?</p>]]></text>
+      <text><![CDATA[<p>Angebot A: 10 000 € sofort. Angebot B: 11 000 € in einem Jahr. Bei welchem Zinssatz sind beide gleichwertig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2020,27 +2020,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wenn \(q^2 = 1{,}1\), also bei etwa 4,9 %</p>]]></text>
+      <text><![CDATA[<p>10 %</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei 10 %</p>]]></text>
+      <text><![CDATA[<p>11 %</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>10 % würde nach 2 Jahren 12 100 € ergeben</p>]]></text>
+        <text><![CDATA[<p>Ziffern des späteren Betrags als Zinssatz gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei 5 %</p>]]></text>
+      <text><![CDATA[<p>1 %</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>5 % ergibt nach 2 Jahren 11 025 €, also etwas mehr als 11 000 €</p>]]></text>
+        <text><![CDATA[<p>Differenz von 1 000 € als 1 % gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Bei 1 %</p>]]></text>
+      <text><![CDATA[<p>9 %</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>1 % ergibt nur etwa 10 201 €</p>]]></text>
+        <text><![CDATA[<p>Differenz auf den späteren statt auf den heutigen Betrag bezogen</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -40,9 +40,9 @@
             ]
         },
         {
-            "frage": "Welche Formulierung im Text deutet auf ein gesuchtes Anfangskapital \\(K_0\\) hin?",
-            "antworten": ["„Welcher Betrag muss heute angelegt werden …“", "„Über welchen Betrag verfügt man nach … Jahren“", "„Nach wie vielen Jahren …“", "„Mit welchem Zinssatz …“"],
-            "fehler": ["Das fragt nach dem Endkapital", "Das fragt nach der Laufzeit", "Das fragt nach dem Zinssatz"]
+            "frage": "In einer Aufgabe steht: „Nach 5 Jahren beträgt das Guthaben 10 000 €.“ Welche Größe ist damit gegeben?",
+            "antworten": ["das Endkapital \\(K_n\\)","das Anfangskapital \\(K_0\\)","der Zinsfaktor \\(q\\)","die gesamten Zinsen"],
+            "fehler": ["Endkapital mit Anfangskapital verwechselt","Geldbetrag mit dem Zinsfaktor verwechselt","Guthaben mit den darin enthaltenen Zinsen verwechselt"]
         },
         {
             "frage": "„Herr A hat vor 8 Jahren 5 000 € angelegt; heute beträgt sein Guthaben 6 200 €.“ Welche Rolle hat der Betrag 6 200 €?",
@@ -55,28 +55,29 @@
             "fehler": ["Ohne Zuordnung ist unklar, was berechnet werden soll", "Es wird nur nach der konkret gesuchten Größe aufgelöst", "Zahlen haben unterschiedliche Bedeutung und Einheit"]
         },
         {
-            "frage": "Die Rechnung für die Laufzeit liefert \\(n=\\log_{1{,}04}(1{,}39)\\approx 8{,}3962\\). Wie lautet der Antwortsatz, gerundet auf zwei Nachkommastellen?",
-            "antworten": ["Die Laufzeit beträgt etwa 8,40 Jahre.", "Die Laufzeit beträgt 8 Jahre.", "Die Laufzeit beträgt 9 Jahre.", "Das Ergebnis ist falsch, \\(n\\) muss ganzzahlig sein."],
-            "fehler": ["Abgerundet statt auf zwei Nachkommastellen gerundet", "Aufgerundet statt auf zwei Nachkommastellen gerundet", "Nicht ganzzahlige Laufzeiten sind sinnvoll und werden als Kommazahl angegeben"],
+            "frage": "Ein Kapital wird jährlich zum Jahresende verzinst. Für das Erreichen eines Zielbetrags ergibt die Rechnung \\(n\\approx8{,}3962\\) Jahre. Nach wie vielen vollen Jahren ist das Ziel erreicht?",
+            "antworten": ["nach 9 Jahren","nach 8 Jahren","nach 10 Jahren","nach 7 Jahren"],
+            "fehler": ["Abgerundet, obwohl das Ziel dann noch nicht erreicht ist","Ein Jahr zu viel gezählt","Ein Jahr zu wenig gezählt und zusätzlich abgerundet"],
             "vorlage": {
-                "frage": "Die Rechnung für die Laufzeit liefert \\(n=\\log_{[[q]]}([[f]])\\approx [[n4]]\\). Wie lautet der Antwortsatz, gerundet auf zwei Nachkommastellen?",
-                "antworten": ["Die Laufzeit beträgt etwa [[n2t]] Jahre.","Die Laufzeit beträgt [[fl]] Jahre.","Die Laufzeit beträgt [[ce]] Jahre.","Das Ergebnis ist falsch, \\(n\\) muss ganzzahlig sein."]
+                "frage": "Ein Kapital wird jährlich zum Jahresende verzinst. Für das Erreichen eines Zielbetrags ergibt die Rechnung \\(n\\approx[[n4]]\\) Jahre. Nach wie vielen vollen Jahren ist das Ziel erreicht?",
+                "antworten": ["nach [[ce]] Jahren","nach [[fl]] Jahren","nach [[f2]] Jahren","nach [[f3]] Jahren"]
             },
+            "rechnung": {"ce": "ceil(n4)", "fl": "floor(n4)", "f2": "ceil(n4)+1", "f3": "floor(n4)-1"},
             "varianten": [
-                {"q": "1{,}04", "f": "1{,}39", "n4": "8{,}3962", "n2t": "8,40", "fl": "8", "ce": "9"},
-                {"q": "1{,}03", "f": "1{,}25", "n4": "7{,}5491", "n2t": "7,55", "fl": "7", "ce": "8"},
-                {"q": "1{,}05", "f": "1{,}6", "n4": "9{,}6332", "n2t": "9,63", "fl": "9", "ce": "10"},
-                {"q": "1{,}025", "f": "1{,}3", "n4": "10{,}6252", "n2t": "10,63", "fl": "10", "ce": "11"},
-                {"q": "1{,}06", "f": "1{,}5", "n4": "6{,}9585", "n2t": "6,96", "fl": "6", "ce": "7"},
-                {"q": "1{,}035", "f": "1{,}45", "n4": "10{,}8008", "n2t": "10,80", "fl": "10", "ce": "11"},
-                {"q": "1{,}02", "f": "1{,}2", "n4": "9{,}2069", "n2t": "9,21", "fl": "9", "ce": "10"},
-                {"q": "1{,}045", "f": "1{,}7", "n4": "12{,}0551", "n2t": "12,06", "fl": "12", "ce": "13"}
+                {"n4": "8{,}3962", "ce": "9", "fl": "8", "f2": "10", "f3": "7"},
+                {"n4": "7{,}5491", "ce": "8", "fl": "7", "f2": "9", "f3": "6"},
+                {"n4": "9{,}6332", "ce": "10", "fl": "9", "f2": "11", "f3": "8"},
+                {"n4": "10{,}6252", "ce": "11", "fl": "10", "f2": "12", "f3": "9"},
+                {"n4": "6{,}9585", "ce": "7", "fl": "6", "f2": "8", "f3": "5"},
+                {"n4": "10{,}8008", "ce": "11", "fl": "10", "f2": "12", "f3": "9"},
+                {"n4": "9{,}2069", "ce": "10", "fl": "9", "f2": "11", "f3": "8"},
+                {"n4": "12{,}0551", "ce": "13", "fl": "12", "f2": "14", "f3": "11"}
             ]
         },
         {
-            "frage": "Die Rechnung liefert den Zinsfaktor \\(q = 1{,}0333\\). Wie lautet der Antwortsatz?",
-            "antworten": ["Der Zinssatz beträgt etwa 3,33 %.", "Der Zinssatz beträgt etwa 1,03 %.", "Der Zinssatz beträgt etwa 103,33 %.", "Der Zinssatz beträgt etwa 0,33 %."],
-            "fehler": ["Zinsfaktor mit Zinssatz verwechselt", "Die 1 nicht abgezogen", "Kommastelle falsch gesetzt"]
+            "frage": "Eine Rechnung ergibt den Zinsfaktor \\(q=1{,}0333\\). Wie hoch ist der Zinssatz in Prozent?",
+            "antworten": ["3,33 %","1,03 %","103,33 %","0,33 %"],
+            "fehler": ["Zinsfaktor mit Zinssatz verwechselt","Die 1 nicht abgezogen","Kommastelle falsch gesetzt"]
         }
     ]
 }
