@@ -8,11 +8,11 @@ Von einem Tilgungsplan (Annuitätentilgung, Beträge in €) ist nur der folgend
 | 4 | 44 682,76 | 2 010,72 | ? | 7 582,73 | ? |
 | 5 | ? | ? | ? | ? | ? |
 
-a) Mit welchem Zinssatz wird das Darlehen verzinst?
+a) Berechne den Zinssatz, mit dem das Darlehen verzinst wird.
 
 b) Vervollständige die beiden Zeilen.
 
-c) Wie hoch war die Restschuld zu Beginn des 3. Jahres?
+c) Berechne die Restschuld zu Beginn des 3. Jahres.
 
 **Lösung zu a): Zinssatz aus einer Zeile**
 

@@ -4,9 +4,9 @@ permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/beispiele/03-zinssa
 ---
 Eine Tischlerei legt $20\,000$ € an. In den ersten 3 Jahren wird das Kapital mit $2\,\%$ verzinst, anschließend 5 Jahre lang mit einem anderen Zinssatz. Nach insgesamt 8 Jahren beträgt das Guthaben $25\,200$ €.
 
-a) Wie hoch ist das Guthaben am Ende der ersten Zinsphase?
+a) Berechne das Guthaben am Ende der ersten Zinsphase.
 
-b) Mit welchem Zinssatz wurde das Kapital in der zweiten Zinsphase verzinst?
+b) Berechne den Zinssatz der zweiten Zinsphase.
 
 **Gegeben und gesucht in einer Tabelle ordnen**
 

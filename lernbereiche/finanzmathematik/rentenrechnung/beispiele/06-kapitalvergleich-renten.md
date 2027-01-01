@@ -8,7 +8,7 @@ Eine Landwirtin verkauft eine gebrauchte Erntemaschine. Drei Interessenten mache
 - Angebot B: $12\,000$ € sofort und $22\,000$ € in 5 Jahren.
 - Angebot C: 8 Jahreszahlungen von je $4\,500$ €, die erste Zahlung in einem Jahr.
 
-Für welches Angebot sollte sich die Landwirtin bei einem Zinssatz von $3\,\%$ entscheiden?
+Entscheide, welches Angebot die Landwirtin bei einem Zinssatz von $3\,\%$ annehmen sollte.
 
 **Grundidee**
 

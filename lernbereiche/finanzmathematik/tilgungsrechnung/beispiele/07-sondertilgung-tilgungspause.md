@@ -4,11 +4,11 @@ permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/beispiele/07-sonderti
 ---
 Ein Fahrradladen nimmt ein Annuitätendarlehen über $100\,000$ € zu $4\,\%$ mit einer Laufzeit von 15 Jahren auf; die Annuität beträgt $8\,994{,}11$ €. Zusammen mit der 5. Annuität leistet er eine Sondertilgung von $20\,000$ €.
 
-a) Wie hoch ist die Restschuld nach 5 Jahren vor und nach der Sondertilgung?
+a) Berechne die Restschuld nach 5 Jahren vor und nach der Sondertilgung.
 
-b) Die Gesamtlaufzeit von 15 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 10 Jahre?
+b) Die Gesamtlaufzeit von 15 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 10 Jahre.
 
-c) Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?
+c) Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert.
 
 **Lösung zu a): Restschuld**
 

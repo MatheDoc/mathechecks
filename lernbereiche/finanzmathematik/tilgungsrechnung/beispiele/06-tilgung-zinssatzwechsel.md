@@ -4,11 +4,11 @@ permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/beispiele/06-tilgung-
 ---
 Ein Pflegedienst nimmt ein Annuitätendarlehen über $250\,000$ € mit einer Laufzeit von 20 Jahren auf. Der Zinssatz beträgt zunächst $3\,\%$. Nach 5 Jahren wird der Zinssatz auf $4{,}5\,\%$ angepasst; die Gesamtlaufzeit bleibt unverändert.
 
-a) Wie hoch ist die ursprüngliche Annuität?
+a) Berechne die ursprüngliche Annuität.
 
-b) Wie hoch ist die Restschuld nach 5 Jahren?
+b) Berechne die Restschuld nach 5 Jahren.
 
-c) Wie hoch ist die neue Annuität für die verbleibenden 15 Jahre?
+c) Berechne die neue Annuität für die verbleibenden 15 Jahre.
 
 **Lösung zu a): Ursprüngliche Annuität**
 

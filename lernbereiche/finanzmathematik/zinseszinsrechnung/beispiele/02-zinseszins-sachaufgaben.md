@@ -4,9 +4,9 @@ permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/beispiele/02-zinses
 ---
 Ein Schulförderverein legt Spendengelder auf einem Festgeldkonto an. Die Angaben in den Teilaufgaben sind unabhängig voneinander.
 
-a) Der Verein legt $12\,000$ € zu $2{,}5\,\%$ an. Über welchen Betrag kann er nach 7 Jahren verfügen?
+a) Der Verein legt $12\,000$ € zu $2{,}5\,\%$ an. Berechne den Betrag, über den er nach 7 Jahren verfügen kann.
 
-b) Der Verein legt $3\,000$ € zu $3\,\%$ an. Nach wie vielen Jahren ist das Guthaben auf $4\,000$ € angewachsen?
+b) Der Verein legt $3\,000$ € zu $3\,\%$ an. Berechne, nach wie vielen Jahren das Guthaben auf $4\,000$ € angewachsen ist.
 
 **Schritt 1: Gegeben und gesucht klären**
 
@@ -32,4 +32,4 @@ n &= \log_{1{,}03}(1{,}3333) \approx 9{,}73
 
 Das Guthaben erreicht nach etwa $9{,}73$ Jahren die Marke von $4\,000$ €.
 
-Signalwörter: „über welchen Betrag verfügen“ → $K_n$; „heute anlegen“ → $K_0$; „nach wie vielen Jahren“ → $n$; „mit welchem Zinssatz“ → $p$.
+Signalwörter: „Betrag, über den … verfügen kann“ → $K_n$; „heute anlegen“ → $K_0$; „nach wie vielen Jahren“ → $n$; „Zinssatz, mit dem“ → $p$.

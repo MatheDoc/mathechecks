@@ -4,9 +4,9 @@ permalink: /lernbereiche/finanzmathematik/rentenrechnung/beispiele/05-kapitalauf
 ---
 Ein Ingenieurbüro plant Rücklagen. Die Angaben in den Teilaufgaben sind unabhängig voneinander.
 
-a) Das Büro hat bereits $25\,000$ € angespart und zahlt weitere 12 Jahre lang jeweils am Jahresende $3\,000$ € auf dasselbe Konto ein ($3\,\%$). Wie hoch ist das Guthaben am Ende der Laufzeit?
+a) Das Büro hat bereits $25\,000$ € angespart und zahlt weitere 12 Jahre lang jeweils am Jahresende $3\,000$ € auf dasselbe Konto ein ($3\,\%$). Berechne das Guthaben am Ende der Laufzeit.
 
-b) Das Büro hat $60\,000$ € zu $2\,\%$ angelegt und entnimmt jeweils zu Jahresbeginn $5\,000$ €. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?
+b) Das Büro hat $60\,000$ € zu $2\,\%$ angelegt und entnimmt jeweils zu Jahresbeginn $5\,000$ €. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.
 
 **Schritt 1: Kombination erkennen**
 

@@ -4,9 +4,9 @@ permalink: /lernbereiche/finanzmathematik/rentenrechnung/beispiele/03-rente-sach
 ---
 Eine Physiotherapiepraxis plant ihre Finanzen. Die Angaben in den Teilaufgaben sind unabhängig voneinander.
 
-a) Die Praxis zahlt 15 Jahre lang jeweils zu Jahresbeginn $1\,800$ € auf ein mit $3\,\%$ verzinstes Konto ein. Über welchen Betrag verfügt sie am Ende des 15. Jahres?
+a) Die Praxis zahlt 15 Jahre lang jeweils zu Jahresbeginn $1\,800$ € auf ein mit $3\,\%$ verzinstes Konto ein. Berechne den Betrag, über den sie am Ende des 15. Jahres verfügt.
 
-b) Die Praxis legt heute $40\,000$ € zu $2{,}5\,\%$ an und möchte daraus 10 Jahre lang jeweils am Jahresende einen gleich hohen Betrag entnehmen, sodass das Kapital danach aufgebraucht ist. Wie hoch ist dieser Betrag?
+b) Die Praxis legt heute $40\,000$ € zu $2{,}5\,\%$ an und möchte daraus 10 Jahre lang jeweils am Jahresende einen gleich hohen Betrag entnehmen, sodass das Kapital danach aufgebraucht ist. Berechne diesen Betrag.
 
 **Schritt 1: Situation einordnen**
 

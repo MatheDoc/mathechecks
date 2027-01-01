@@ -4,11 +4,11 @@ permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/beispiele/03-restschu
 ---
 Eine Kfz-Werkstatt nimmt ein Annuitätendarlehen über $200\,000$ € auf. Der Zinssatz beträgt $3{,}5\,\%$, die Laufzeit 25 Jahre, die jährliche Annuität $12\,134{,}81$ €.
 
-a) Wie hoch ist die Restschuld nach 10 Jahren?
+a) Berechne die Restschuld nach 10 Jahren.
 
-b) Wie hoch sind Zinsen und Tilgung im 11. Jahr?
+b) Berechne Zinsen und Tilgung im 11. Jahr.
 
-c) Um welchen Betrag weicht die Annuität im letzten Jahr von der vereinbarten Annuität ab?
+c) Berechne den Betrag, um den die Annuität im letzten Jahr von der vereinbarten Annuität abweicht.
 
 **Lösung zu a): Restschuldformel**
 

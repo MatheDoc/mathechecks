@@ -8,7 +8,7 @@ Eine Fahrschule verkauft einen Kleinbus. Drei Interessenten machen folgende Ange
 - Angebot B: $20\,000$ € sofort und $35\,000$ € in 4 Jahren.
 - Angebot C: $60\,000$ € in 3 Jahren.
 
-Für welches Angebot sollte sich die Fahrschule entscheiden, wenn ein Zinssatz von $4\,\%$ zugrunde gelegt wird?
+Entscheide, welches Angebot die Fahrschule annehmen sollte, wenn ein Zinssatz von $4\,\%$ zugrunde gelegt wird.
 
 **Grundidee**
 

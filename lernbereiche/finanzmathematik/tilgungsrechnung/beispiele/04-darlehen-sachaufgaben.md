@@ -4,11 +4,11 @@ permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/beispiele/04-darlehen
 ---
 Ein Cateringbetrieb plant eine Investition. Die Angaben in den Teilaufgaben sind unabhängig voneinander.
 
-a) Der Betrieb nimmt ein Darlehen über $80\,000$ € zu $4\,\%$ auf, das in 10 Jahren durch gleich hohe Jahresraten getilgt werden soll. Wie hoch ist die jährliche Rate?
+a) Der Betrieb nimmt ein Darlehen über $80\,000$ € zu $4\,\%$ auf, das in 10 Jahren durch gleich hohe Jahresraten getilgt werden soll. Berechne die jährliche Rate.
 
-b) Der Betrieb nimmt ein Darlehen über $120\,000$ € zu $3\,\%$ auf und zahlt jährlich eine Annuität von $10\,000$ €. Nach wie vielen Jahren ist das Darlehen getilgt?
+b) Der Betrieb nimmt ein Darlehen über $120\,000$ € zu $3\,\%$ auf und zahlt jährlich eine Annuität von $10\,000$ €. Berechne, nach wie vielen Jahren das Darlehen getilgt ist.
 
-c) Wie viel Zinsen zahlt der Betrieb für das Darlehen aus a) über die gesamte Laufzeit?
+c) Berechne, wie viel Zinsen der Betrieb für das Darlehen aus a) über die gesamte Laufzeit zahlt.
 
 **Schritt 1: Gegeben und gesucht klären**
 
