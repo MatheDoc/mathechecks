@@ -48,10 +48,10 @@ class RestschuldformelGenerator(TaskGenerator):
                 f"Der Zinssatz beträgt {prozent(p)}, die Laufzeit {n} Jahre, die jährliche Annuität {geld(a, cents=True)}."
             )
             fragen = [
-                f"Wie hoch ist die Restschuld nach {k} Jahren?",
-                f"Wie hoch sind die Zinsen im {k + 1}. Jahr?",
-                f"Wie hoch ist die Tilgung im {k + 1}. Jahr?",
-                "Wie groß ist die Rundungsdifferenz, also der Betrag, um den die letzte Annuität von der vereinbarten Annuität abweicht?",
+                f"Berechne die Restschuld nach {k} Jahren.",
+                f"Berechne die Zinsen im {k + 1}. Jahr.",
+                f"Berechne die Tilgung im {k + 1}. Jahr.",
+                "Berechne die Rundungsdifferenz, also den Betrag, um den die letzte Annuität von der vereinbarten Annuität abweicht.",
             ]
             antworten = [
                 numerical_finanz_geld(rk),

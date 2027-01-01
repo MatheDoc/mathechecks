@@ -44,9 +44,9 @@ class TilgungZinssatzwechselGenerator(TaskGenerator):
                 f"auf {prozent(p2)} angepasst; die Gesamtlaufzeit bleibt unverändert."
             )
             fragen = [
-                "Wie hoch ist die ursprüngliche Annuität?",
-                f"Wie hoch ist die Restschuld nach {k} Jahren?",
-                f"Wie hoch ist die neue Annuität für die verbleibenden {n - k} Jahre?",
+                "Berechne die ursprüngliche Annuität.",
+                f"Berechne die Restschuld nach {k} Jahren.",
+                f"Berechne die neue Annuität für die verbleibenden {n - k} Jahre.",
             ]
             antworten = [
                 numerical_finanz_geld(a1),

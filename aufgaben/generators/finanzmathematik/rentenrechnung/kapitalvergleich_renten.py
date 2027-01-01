@@ -104,10 +104,10 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
 
         if verkauf:
             kopf = f"{sz.subjekt} verkauft {sz.verkauf_akk}. Drei Interessenten machen folgende Angebote:"
-            entscheidung = f"Für welches Angebot sollte sich {sz.subjekt_im_satz} aus finanzmathematischer Sicht entscheiden?"
+            entscheidung = f"Entscheide, welches Angebot {sz.subjekt_im_satz} aus finanzmathematischer Sicht annehmen sollte."
         else:
             kopf = f"{sz.subjekt} kauft {sz.kauf_akk}. Der Verkäufer bietet drei Zahlungsvarianten an:"
-            entscheidung = f"Welche Zahlungsvariante ist für {sz.subjekt_akk} aus finanzmathematischer Sicht am günstigsten?"
+            entscheidung = f"Entscheide, welche Zahlungsvariante für {sz.subjekt_akk} aus finanzmathematischer Sicht am günstigsten ist."
 
         intro = (
             kopf

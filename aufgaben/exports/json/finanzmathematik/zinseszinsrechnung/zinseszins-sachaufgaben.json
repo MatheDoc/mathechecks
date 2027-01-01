@@ -2,10 +2,10 @@
   {
     "einleitung": "Der Musiker Jonas Reuter spart auf die Aufnahme eines eigenen Albums und überlegt, wie er seine Einnahmen anlegt.",
     "fragen": [
-      "Er legt 13 500 € zu 2 % an. Nach wie vielen Jahren ist das Kapital auf 14 910 € angewachsen?",
-      "Er möchte in 10 Jahren über 1 830 € verfügen. Welchen Betrag muss er heute zu 2 % anlegen?",
-      "Er hat vor 3 Jahren einen Betrag von 16 000 € angelegt; heute beträgt das Guthaben 17 480 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Er zahlt 16 000 € auf ein Festgeldkonto ein, das mit 4,5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 4 Jahren?"
+      "Er legt 13 500 € zu 2 % an. Berechne, nach wie vielen Jahren das Kapital auf 14 910 € angewachsen ist.",
+      "Er möchte in 10 Jahren über 1 830 € verfügen. Berechne den Betrag, den er heute zu 2 % anlegen muss.",
+      "Er hat vor 3 Jahren einen Betrag von 16 000 € angelegt; heute beträgt das Guthaben 17 480 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Er zahlt 16 000 € auf ein Festgeldkonto ein, das mit 4,5 % jährlich verzinst wird. Berechne das Guthaben nach 4 Jahren."
     ],
     "antworten": [
       "{1:NUMERICAL:=5,02:0,05}",
@@ -17,10 +17,10 @@
   {
     "einleitung": "Frau Dr. Ahrens kümmert sich um ihre private Altersvorsorge und prüft, wie sich verschiedene Anlagen entwickeln.",
     "fragen": [
-      "Sie legt 135 000 € zu 3 % an. Nach wie vielen Jahren ist das Kapital auf 236 700 € angewachsen?",
-      "Sie hat vor 16 Jahren einen Betrag von 140 000 € angelegt; heute beträgt das Guthaben 177 700 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Sie benötigt in 23 Jahren 322 500 € für ihre private Altersvorsorge. Welchen Betrag muss sie dafür heute zu 5 % zurücklegen?",
-      "Sie legt 140 000 € zu einem Zinssatz von 3,5 % an. Über welchen Betrag kann sie nach 23 Jahren verfügen?"
+      "Sie legt 135 000 € zu 3 % an. Berechne, nach wie vielen Jahren das Kapital auf 236 700 € angewachsen ist.",
+      "Sie hat vor 16 Jahren einen Betrag von 140 000 € angelegt; heute beträgt das Guthaben 177 700 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Sie benötigt in 23 Jahren 322 500 € für ihre private Altersvorsorge. Berechne den Betrag, den sie dafür heute zu 5 % zurücklegen muss.",
+      "Sie legt 140 000 € zu einem Zinssatz von 3,5 % an. Berechne den Betrag, über den sie nach 23 Jahren verfügen kann."
     ],
     "antworten": [
       "{1:NUMERICAL:=19,00:0,05}",
@@ -32,10 +32,10 @@
   {
     "einleitung": "Der Sportverein Blau-Weiß Hartmannsdorf legt Geld für die Sanierung des Vereinsheims zurück und berät in der Vorstandssitzung über die Geldanlage.",
     "fragen": [
-      "Er hat vor 6 Jahren einen Betrag von 16 500 € angelegt; heute beträgt das Guthaben 20 880 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Er zahlt 13 500 € auf ein Festgeldkonto ein, das mit 3,5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 6 Jahren?",
-      "Er zahlt 14 000 € auf ein mit 3 % verzinstes Konto ein und benötigt 18 270 € für die Sanierung des Vereinsheims. Wie lange muss das Geld angelegt bleiben?",
-      "Er möchte in 6 Jahren über 17 500 € verfügen. Welchen Betrag muss er heute zu 1,5 % anlegen?"
+      "Er hat vor 6 Jahren einen Betrag von 16 500 € angelegt; heute beträgt das Guthaben 20 880 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Er zahlt 13 500 € auf ein Festgeldkonto ein, das mit 3,5 % jährlich verzinst wird. Berechne das Guthaben nach 6 Jahren.",
+      "Er zahlt 14 000 € auf ein mit 3 % verzinstes Konto ein und benötigt 18 270 € für die Sanierung des Vereinsheims. Berechne, wie lange das Geld angelegt bleiben muss.",
+      "Er möchte in 6 Jahren über 17 500 € verfügen. Berechne den Betrag, den er heute zu 1,5 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,00:0,01:%}",
@@ -47,10 +47,10 @@
   {
     "einleitung": "Familie Yilmaz möchte rechtzeitig für die Hochzeitsfeier der Tochter vorsorgen und vergleicht Sparangebote.",
     "fragen": [
-      "Sie zahlt 7 000 € auf ein Festgeldkonto ein, das mit 4,5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 6 Jahren?",
-      "Sie legt 14 000 € zu 3 % an. Nach wie vielen Jahren ist das Kapital auf 19 960 € angewachsen?",
-      "Sie hat 7 500 € angelegt. Nach 6 Jahren sind daraus 8 320 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Sie benötigt in 11 Jahren 4 620 € für die Hochzeitsfeier der Tochter. Welchen Betrag muss sie dafür heute zu 4 % zurücklegen?"
+      "Sie zahlt 7 000 € auf ein Festgeldkonto ein, das mit 4,5 % jährlich verzinst wird. Berechne das Guthaben nach 6 Jahren.",
+      "Sie legt 14 000 € zu 3 % an. Berechne, nach wie vielen Jahren das Kapital auf 19 960 € angewachsen ist.",
+      "Sie hat 7 500 € angelegt. Nach 6 Jahren sind daraus 8 320 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Sie benötigt in 11 Jahren 4 620 € für die Hochzeitsfeier der Tochter. Berechne den Betrag, den sie dafür heute zu 4 % zurücklegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=9115,82:9,12}",
@@ -62,10 +62,10 @@
   {
     "einleitung": "Frau Kowalski träumt von einer Weltumsegelung im Ruhestand und legt dafür Geld an.",
     "fragen": [
-      "Sie hat 40 000 € angelegt. Nach 15 Jahren sind daraus 67 000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Sie möchte in 24 Jahren über 416 700 € verfügen. Welchen Betrag muss sie heute zu 3 % anlegen?",
-      "Sie zahlt 165 000 € auf ein Festgeldkonto ein, das mit 2,25 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 9 Jahren?",
-      "Sie legt 175 000 € zu 2,5 % an. Nach wie vielen Jahren ist das Kapital auf 247 300 € angewachsen?"
+      "Sie hat 40 000 € angelegt. Nach 15 Jahren sind daraus 67 000 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Sie möchte in 24 Jahren über 416 700 € verfügen. Berechne den Betrag, den sie heute zu 3 % anlegen muss.",
+      "Sie zahlt 165 000 € auf ein Festgeldkonto ein, das mit 2,25 % jährlich verzinst wird. Berechne das Guthaben nach 9 Jahren.",
+      "Sie legt 175 000 € zu 2,5 % an. Berechne, nach wie vielen Jahren das Kapital auf 247 300 € angewachsen ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=3,50:0,01:%}",
@@ -77,10 +77,10 @@
   {
     "einleitung": "Die Gärtnerei Wendland plant den Neubau eines Gewächshauses und legt dafür Geld an.",
     "fragen": [
-      "Sie zahlt 670 000 € auf ein mit 1,75 % verzinstes Konto ein und benötigt 757 000 € für den Neubau eines Gewächshauses. Wie lange muss das Geld angelegt bleiben?",
-      "Sie legt 800 000 € zu einem Zinssatz von 2,25 % an. Über welchen Betrag kann sie nach 14 Jahren verfügen?",
-      "Sie hat 500 000 € angelegt. Nach 13 Jahren sind daraus 607 000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Sie benötigt in 14 Jahren 2 374 000 € für den Neubau eines Gewächshauses. Welchen Betrag muss sie dafür heute zu 6 % zurücklegen?"
+      "Sie zahlt 670 000 € auf ein mit 1,75 % verzinstes Konto ein und benötigt 757 000 € für den Neubau eines Gewächshauses. Berechne, wie lange das Geld angelegt bleiben muss.",
+      "Sie legt 800 000 € zu einem Zinssatz von 2,25 % an. Berechne den Betrag, über den sie nach 14 Jahren verfügen kann.",
+      "Sie hat 500 000 € angelegt. Nach 13 Jahren sind daraus 607 000 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Sie benötigt in 14 Jahren 2 374 000 € für den Neubau eines Gewächshauses. Berechne den Betrag, den sie dafür heute zu 6 % zurücklegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=7,04:0,05}",
@@ -92,10 +92,10 @@
   {
     "einleitung": "Die Zahnarztpraxis Dr. Steinbach bildet Rücklagen für die Erweiterung der Praxis und vergleicht Anlageformen.",
     "fragen": [
-      "Sie legt 90 000 € zu 1,5 % an. Nach wie vielen Jahren ist das Kapital auf 94 000 € angewachsen?",
-      "Sie hat vor 6 Jahren einen Betrag von 600 000 € angelegt; heute beträgt das Guthaben 827 000 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Sie legt 600 000 € zu einem Zinssatz von 4,5 % an. Über welchen Betrag kann sie nach 10 Jahren verfügen?",
-      "Sie möchte in 8 Jahren über 360 000 € verfügen. Welchen Betrag muss sie heute zu 2,75 % anlegen?"
+      "Sie legt 90 000 € zu 1,5 % an. Berechne, nach wie vielen Jahren das Kapital auf 94 000 € angewachsen ist.",
+      "Sie hat vor 6 Jahren einen Betrag von 600 000 € angelegt; heute beträgt das Guthaben 827 000 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Sie legt 600 000 € zu einem Zinssatz von 4,5 % an. Berechne den Betrag, über den sie nach 10 Jahren verfügen kann.",
+      "Sie möchte in 8 Jahren über 360 000 € verfügen. Berechne den Betrag, den sie heute zu 2,75 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=2,92:0,05}",
@@ -107,10 +107,10 @@
   {
     "einleitung": "Das Architekturbüro Feld & Vogt spart auf den Umzug in größere Räume und rechnet verschiedene Sparvarianten durch.",
     "fragen": [
-      "Es hat 210 000 € angelegt. Nach 5 Jahren sind daraus 288 000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Es legt 210 000 € zu 7 % an. Nach wie vielen Jahren ist das Kapital auf 386 000 € angewachsen?",
-      "Es zahlt 320 000 € auf ein Festgeldkonto ein, das mit 3 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 7 Jahren?",
-      "Es möchte in 7 Jahren über 140 000 € verfügen. Welchen Betrag muss es heute zu 2,25 % anlegen?"
+      "Es hat 210 000 € angelegt. Nach 5 Jahren sind daraus 288 000 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Es legt 210 000 € zu 7 % an. Berechne, nach wie vielen Jahren das Kapital auf 386 000 € angewachsen ist.",
+      "Es zahlt 320 000 € auf ein Festgeldkonto ein, das mit 3 % jährlich verzinst wird. Berechne das Guthaben nach 7 Jahren.",
+      "Es möchte in 7 Jahren über 140 000 € verfügen. Berechne den Betrag, den es heute zu 2,25 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=6,52:0,01:%}",
@@ -122,10 +122,10 @@
   {
     "einleitung": "Die Spedition Rademacher spart auf die Erneuerung ihrer Fahrzeugflotte und vergleicht Anlageangebote.",
     "fragen": [
-      "Sie zahlt 600 000 € auf ein Festgeldkonto ein, das mit 6,5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 6 Jahren?",
-      "Sie benötigt in 5 Jahren 1 836 000 € für die Erneuerung der Fahrzeugflotte. Welchen Betrag muss sie dafür heute zu 6,5 % zurücklegen?",
-      "Sie zahlt 850 000 € auf ein mit 6 % verzinstes Konto ein und benötigt 1 012 000 € für die Erneuerung der Fahrzeugflotte. Wie lange muss das Geld angelegt bleiben?",
-      "Sie hat 950 000 € angelegt. Nach 7 Jahren sind daraus 1 271 000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?"
+      "Sie zahlt 600 000 € auf ein Festgeldkonto ein, das mit 6,5 % jährlich verzinst wird. Berechne das Guthaben nach 6 Jahren.",
+      "Sie benötigt in 5 Jahren 1 836 000 € für die Erneuerung der Fahrzeugflotte. Berechne den Betrag, den sie dafür heute zu 6,5 % zurücklegen muss.",
+      "Sie zahlt 850 000 € auf ein mit 6 % verzinstes Konto ein und benötigt 1 012 000 € für die Erneuerung der Fahrzeugflotte. Berechne, wie lange das Geld angelegt bleiben muss.",
+      "Sie hat 950 000 € angelegt. Nach 7 Jahren sind daraus 1 271 000 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz."
     ],
     "antworten": [
       "{1:NUMERICAL:=875485,38:875,49}",
@@ -137,10 +137,10 @@
   {
     "einleitung": "Die Schülerfirma „Grüne Kiste“ verkauft Gemüsekisten und möchte ihre Überschüsse für die Anschaffung eines Lastenrads anlegen.",
     "fragen": [
-      "Sie zahlt 1 250 € auf ein Festgeldkonto ein, das mit 5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 2 Jahren?",
-      "Sie hat 3 750 € angelegt. Nach 4 Jahren sind daraus 4 430 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Sie benötigt in 3 Jahren 3 680 € für die Anschaffung eines Lastenrads. Welchen Betrag muss sie dafür heute zu 7 % zurücklegen?",
-      "Sie zahlt 2 250 € auf ein mit 1,5 % verzinstes Konto ein und benötigt 2 460 € für die Anschaffung eines Lastenrads. Wie lange muss das Geld angelegt bleiben?"
+      "Sie zahlt 1 250 € auf ein Festgeldkonto ein, das mit 5 % jährlich verzinst wird. Berechne das Guthaben nach 2 Jahren.",
+      "Sie hat 3 750 € angelegt. Nach 4 Jahren sind daraus 4 430 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Sie benötigt in 3 Jahren 3 680 € für die Anschaffung eines Lastenrads. Berechne den Betrag, den sie dafür heute zu 7 % zurücklegen muss.",
+      "Sie zahlt 2 250 € auf ein mit 1,5 % verzinstes Konto ein und benötigt 2 460 € für die Anschaffung eines Lastenrads. Berechne, wie lange das Geld angelegt bleiben muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=1378,13:1,38}",
@@ -152,10 +152,10 @@
   {
     "einleitung": "Herr Nowak möchte seine Weiterbildung zum Meister aus eigenen Ersparnissen finanzieren und überlegt, wie er sein Geld am besten anlegt.",
     "fragen": [
-      "Er zahlt 5 500 € auf ein Festgeldkonto ein, das mit 5,5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 8 Jahren?",
-      "Er zahlt 8 000 € auf ein mit 2,25 % verzinstes Konto ein und benötigt 8 740 € für seine Weiterbildung zum Meister. Wie lange muss das Geld angelegt bleiben?",
-      "Er hat vor 7 Jahren einen Betrag von 18 500 € angelegt; heute beträgt das Guthaben 26 910 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Er möchte in 9 Jahren über 28 240 € verfügen. Welchen Betrag muss er heute zu 4,5 % anlegen?"
+      "Er zahlt 5 500 € auf ein Festgeldkonto ein, das mit 5,5 % jährlich verzinst wird. Berechne das Guthaben nach 8 Jahren.",
+      "Er zahlt 8 000 € auf ein mit 2,25 % verzinstes Konto ein und benötigt 8 740 € für seine Weiterbildung zum Meister. Berechne, wie lange das Geld angelegt bleiben muss.",
+      "Er hat vor 7 Jahren einen Betrag von 18 500 € angelegt; heute beträgt das Guthaben 26 910 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Er möchte in 9 Jahren über 28 240 € verfügen. Berechne den Betrag, den er heute zu 4,5 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=8440,78:8,44}",
@@ -167,10 +167,10 @@
   {
     "einleitung": "Das Hotel Seeblick legt Rücklagen für die Renovierung der Zimmer an und lässt verschiedene Anlagevarianten durchrechnen.",
     "fragen": [
-      "Es hat 1 080 000 € angelegt. Nach 12 Jahren sind daraus 1 832 000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Es legt 880 000 € zu einem Zinssatz von 5,5 % an. Über welchen Betrag kann es nach 10 Jahren verfügen?",
-      "Es zahlt 1 450 000 € auf ein mit 2,25 % verzinstes Konto ein und benötigt 1 621 000 € für die Renovierung der Zimmer. Wie lange muss das Geld angelegt bleiben?",
-      "Es möchte in 8 Jahren über 1 216 000 € verfügen. Welchen Betrag muss es heute zu 3 % anlegen?"
+      "Es hat 1 080 000 € angelegt. Nach 12 Jahren sind daraus 1 832 000 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Es legt 880 000 € zu einem Zinssatz von 5,5 % an. Berechne den Betrag, über den es nach 10 Jahren verfügen kann.",
+      "Es zahlt 1 450 000 € auf ein mit 2,25 % verzinstes Konto ein und benötigt 1 621 000 € für die Renovierung der Zimmer. Berechne, wie lange das Geld angelegt bleiben muss.",
+      "Es möchte in 8 Jahren über 1 216 000 € verfügen. Berechne den Betrag, den es heute zu 3 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,50:0,01:%}",
@@ -182,10 +182,10 @@
   {
     "einleitung": "Herr Petersen möchte vorzeitig in den Ruhestand gehen und rechnet aus, wie sich seine Ersparnisse entwickeln.",
     "fragen": [
-      "Er zahlt 85 000 € auf ein Festgeldkonto ein, das mit 7 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 7 Jahren?",
-      "Er legt 205 000 € zu 3,5 % an. Nach wie vielen Jahren ist das Kapital auf 355 500 € angewachsen?",
-      "Er hat vor 10 Jahren einen Betrag von 185 000 € angelegt; heute beträgt das Guthaben 220 000 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Er möchte in 8 Jahren über 277 700 € verfügen. Welchen Betrag muss er heute zu 3,25 % anlegen?"
+      "Er zahlt 85 000 € auf ein Festgeldkonto ein, das mit 7 % jährlich verzinst wird. Berechne das Guthaben nach 7 Jahren.",
+      "Er legt 205 000 € zu 3,5 % an. Berechne, nach wie vielen Jahren das Kapital auf 355 500 € angewachsen ist.",
+      "Er hat vor 10 Jahren einen Betrag von 185 000 € angelegt; heute beträgt das Guthaben 220 000 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Er möchte in 8 Jahren über 277 700 € verfügen. Berechne den Betrag, den er heute zu 3,25 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=136491,43:136,49}",
@@ -197,10 +197,10 @@
   {
     "einleitung": "Herr Brandt möchte das Studium seiner Kinder finanziell absichern und vergleicht dafür Geldanlagen.",
     "fragen": [
-      "Er zahlt 225 000 € auf ein mit 3,75 % verzinstes Konto ein und benötigt 313 400 € für das Studium seiner Kinder. Wie lange muss das Geld angelegt bleiben?",
-      "Er hat vor 6 Jahren einen Betrag von 105 000 € angelegt; heute beträgt das Guthaben 127 200 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Er möchte in 7 Jahren über 94 300 € verfügen. Welchen Betrag muss er heute zu 1,5 % anlegen?",
-      "Er legt 210 000 € zu einem Zinssatz von 1,5 % an. Über welchen Betrag kann er nach 17 Jahren verfügen?"
+      "Er zahlt 225 000 € auf ein mit 3,75 % verzinstes Konto ein und benötigt 313 400 € für das Studium seiner Kinder. Berechne, wie lange das Geld angelegt bleiben muss.",
+      "Er hat vor 6 Jahren einen Betrag von 105 000 € angelegt; heute beträgt das Guthaben 127 200 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Er möchte in 7 Jahren über 94 300 € verfügen. Berechne den Betrag, den er heute zu 1,5 % anlegen muss.",
+      "Er legt 210 000 € zu einem Zinssatz von 1,5 % an. Berechne den Betrag, über den er nach 17 Jahren verfügen kann."
     ],
     "antworten": [
       "{1:NUMERICAL:=9,00:0,05}",
@@ -212,10 +212,10 @@
   {
     "einleitung": "Die Bäckerei Konrad bildet Rücklagen für einen neuen Backofen und lässt sich von ihrer Bank Anlagemöglichkeiten vorrechnen.",
     "fragen": [
-      "Sie legt 45 000 € zu 4,25 % an. Nach wie vielen Jahren ist das Kapital auf 68 000 € angewachsen?",
-      "Sie hat 105 000 € angelegt. Nach 10 Jahren sind daraus 155 000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Sie zahlt 95 000 € auf ein Festgeldkonto ein, das mit 6,5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 3 Jahren?",
-      "Sie möchte in 9 Jahren über 128 000 € verfügen. Welchen Betrag muss sie heute zu 2,25 % anlegen?"
+      "Sie legt 45 000 € zu 4,25 % an. Berechne, nach wie vielen Jahren das Kapital auf 68 000 € angewachsen ist.",
+      "Sie hat 105 000 € angelegt. Nach 10 Jahren sind daraus 155 000 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Sie zahlt 95 000 € auf ein Festgeldkonto ein, das mit 6,5 % jährlich verzinst wird. Berechne das Guthaben nach 3 Jahren.",
+      "Sie möchte in 9 Jahren über 128 000 € verfügen. Berechne den Betrag, den sie heute zu 2,25 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=9,92:0,05}",
@@ -227,10 +227,10 @@
   {
     "einleitung": "Familie Osterloh spart Eigenkapital für ein Eigenheim an und lässt sich verschiedene Anlageformen vorrechnen.",
     "fragen": [
-      "Sie möchte in 15 Jahren über 207 900 € verfügen. Welchen Betrag muss sie heute zu 5 % anlegen?",
-      "Sie zahlt 35 000 € auf ein Festgeldkonto ein, das mit 5,5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 9 Jahren?",
-      "Sie legt 230 000 € zu 5,5 % an. Nach wie vielen Jahren ist das Kapital auf 300 600 € angewachsen?",
-      "Sie hat vor 3 Jahren einen Betrag von 220 000 € angelegt; heute beträgt das Guthaben 269 500 €. Mit welchem Zinssatz wurde das Kapital verzinst?"
+      "Sie möchte in 15 Jahren über 207 900 € verfügen. Berechne den Betrag, den sie heute zu 5 % anlegen muss.",
+      "Sie zahlt 35 000 € auf ein Festgeldkonto ein, das mit 5,5 % jährlich verzinst wird. Berechne das Guthaben nach 9 Jahren.",
+      "Sie legt 230 000 € zu 5,5 % an. Berechne, nach wie vielen Jahren das Kapital auf 300 600 € angewachsen ist.",
+      "Sie hat vor 3 Jahren einen Betrag von 220 000 € angelegt; heute beträgt das Guthaben 269 500 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde."
     ],
     "antworten": [
       "{1:NUMERICAL:=100003,45:100,00}",
@@ -242,10 +242,10 @@
   {
     "einleitung": "Familie Berger möchte für ein Auslandsjahr der Tochter Geld zurücklegen und lässt sich bei der Bank verschiedene Sparmöglichkeiten erklären.",
     "fragen": [
-      "Sie hat vor 9 Jahren einen Betrag von 19 500 € angelegt; heute beträgt das Guthaben 34 370 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Sie zahlt 11 500 € auf ein mit 1,5 % verzinstes Konto ein und benötigt 12 390 € für ein Auslandsjahr der Tochter. Wie lange muss das Geld angelegt bleiben?",
-      "Sie zahlt 15 000 € auf ein Festgeldkonto ein, das mit 3,75 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 6 Jahren?",
-      "Sie möchte in 5 Jahren über 21 900 € verfügen. Welchen Betrag muss sie heute zu 4 % anlegen?"
+      "Sie hat vor 9 Jahren einen Betrag von 19 500 € angelegt; heute beträgt das Guthaben 34 370 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Sie zahlt 11 500 € auf ein mit 1,5 % verzinstes Konto ein und benötigt 12 390 € für ein Auslandsjahr der Tochter. Berechne, wie lange das Geld angelegt bleiben muss.",
+      "Sie zahlt 15 000 € auf ein Festgeldkonto ein, das mit 3,75 % jährlich verzinst wird. Berechne das Guthaben nach 6 Jahren.",
+      "Sie möchte in 5 Jahren über 21 900 € verfügen. Berechne den Betrag, den sie heute zu 4 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=6,50:0,01:%}",
@@ -257,10 +257,10 @@
   {
     "einleitung": "Frau Lindqvist spart für eine Weltreise nach dem Studium und rechnet verschiedene Anlagevarianten durch.",
     "fragen": [
-      "Sie hat vor 3 Jahren einen Betrag von 14 500 € angelegt; heute beträgt das Guthaben 17 030 €. Mit welchem Zinssatz wurde das Kapital verzinst?",
-      "Sie legt 13 500 € zu 2,75 % an. Nach wie vielen Jahren ist das Kapital auf 15 890 € angewachsen?",
-      "Sie möchte in 8 Jahren über 20 690 € verfügen. Welchen Betrag muss sie heute zu 6,5 % anlegen?",
-      "Sie zahlt 16 000 € auf ein Festgeldkonto ein, das mit 3,5 % jährlich verzinst wird. Wie hoch ist das Guthaben nach 8 Jahren?"
+      "Sie hat vor 3 Jahren einen Betrag von 14 500 € angelegt; heute beträgt das Guthaben 17 030 €. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+      "Sie legt 13 500 € zu 2,75 % an. Berechne, nach wie vielen Jahren das Kapital auf 15 890 € angewachsen ist.",
+      "Sie möchte in 8 Jahren über 20 690 € verfügen. Berechne den Betrag, den sie heute zu 6,5 % anlegen muss.",
+      "Sie zahlt 16 000 € auf ein Festgeldkonto ein, das mit 3,5 % jährlich verzinst wird. Berechne das Guthaben nach 8 Jahren."
     ],
     "antworten": [
       "{1:NUMERICAL:=5,51:0,01:%}",
@@ -272,10 +272,10 @@
   {
     "einleitung": "Das Start-up „Solvia Energy“ hat eine Finanzierungsrunde abgeschlossen und möchte einen Teil des Geldes bis zur Entwicklung eines neuen Speichersystems anlegen.",
     "fragen": [
-      "Es hat 980 000 € angelegt. Nach 4 Jahren sind daraus 1 261 000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Es benötigt in 2 Jahren 544 000 € für die Entwicklung eines neuen Speichersystems. Welchen Betrag muss es dafür heute zu 6,5 % zurücklegen?",
-      "Es zahlt 400 000 € auf ein mit 1,75 % verzinstes Konto ein und benötigt 460 000 € für die Entwicklung eines neuen Speichersystems. Wie lange muss das Geld angelegt bleiben?",
-      "Es legt 150 000 € zu einem Zinssatz von 6,5 % an. Über welchen Betrag kann es nach 3 Jahren verfügen?"
+      "Es hat 980 000 € angelegt. Nach 4 Jahren sind daraus 1 261 000 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Es benötigt in 2 Jahren 544 000 € für die Entwicklung eines neuen Speichersystems. Berechne den Betrag, den es dafür heute zu 6,5 % zurücklegen muss.",
+      "Es zahlt 400 000 € auf ein mit 1,75 % verzinstes Konto ein und benötigt 460 000 € für die Entwicklung eines neuen Speichersystems. Berechne, wie lange das Geld angelegt bleiben muss.",
+      "Es legt 150 000 € zu einem Zinssatz von 6,5 % an. Berechne den Betrag, über den es nach 3 Jahren verfügen kann."
     ],
     "antworten": [
       "{1:NUMERICAL:=6,51:0,01:%}",
@@ -287,10 +287,10 @@
   {
     "einleitung": "Die Möbelmanufaktur Lindner möchte ihre Ausstellungsfläche erweitern und legt dafür Gewinne zurück.",
     "fragen": [
-      "Sie legt 1 120 000 € zu einem Zinssatz von 4 % an. Über welchen Betrag kann sie nach 10 Jahren verfügen?",
-      "Sie hat 260 000 € angelegt. Nach 11 Jahren sind daraus 360 000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?",
-      "Sie legt 250 000 € zu 2,25 % an. Nach wie vielen Jahren ist das Kapital auf 299 000 € angewachsen?",
-      "Sie möchte in 8 Jahren über 1 577 000 € verfügen. Welchen Betrag muss sie heute zu 2,25 % anlegen?"
+      "Sie legt 1 120 000 € zu einem Zinssatz von 4 % an. Berechne den Betrag, über den sie nach 10 Jahren verfügen kann.",
+      "Sie hat 260 000 € angelegt. Nach 11 Jahren sind daraus 360 000 € geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
+      "Sie legt 250 000 € zu 2,25 % an. Berechne, nach wie vielen Jahren das Kapital auf 299 000 € angewachsen ist.",
+      "Sie möchte in 8 Jahren über 1 577 000 € verfügen. Berechne den Betrag, den sie heute zu 2,25 % anlegen muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=1657873,60:1657,87}",

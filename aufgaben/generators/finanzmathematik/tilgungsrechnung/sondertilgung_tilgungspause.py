@@ -59,10 +59,10 @@ class SondertilgungTilgungspauseGenerator(TaskGenerator):
             return Task(
                 einleitung=intro,
                 fragen=[
-                    f"Wie hoch ist die Restschuld nach {k} Jahren?",
-                    f"Welche Zahlung ist im {k + 1}. Jahr zu leisten?",
-                    f"Die Gesamtlaufzeit von {n} Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden {n - k - 1} Jahre?",
-                    f"Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem {k + 1}. Jahr noch?",
+                    f"Berechne die Restschuld nach {k} Jahren.",
+                    f"Berechne die Zahlung, die im {k + 1}. Jahr zu leisten ist.",
+                    f"Die Gesamtlaufzeit von {n} Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden {n - k - 1} Jahre.",
+                    f"Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem {k + 1}. Jahr noch dauert.",
                 ],
                 antworten=[
                     numerical_finanz_geld(rk),
@@ -84,10 +84,10 @@ class SondertilgungTilgungspauseGenerator(TaskGenerator):
         return Task(
             einleitung=intro,
             fragen=[
-                f"Wie hoch ist die Restschuld nach {k} Jahren vor der Sondertilgung?",
-                "Wie hoch ist die Restschuld nach der Sondertilgung?",
-                f"Die Gesamtlaufzeit von {n} Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden {n - k} Jahre?",
-                "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?",
+                f"Berechne die Restschuld nach {k} Jahren vor der Sondertilgung.",
+                "Berechne die Restschuld nach der Sondertilgung.",
+                f"Die Gesamtlaufzeit von {n} Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden {n - k} Jahre.",
+                "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert.",
             ],
             antworten=[
                 numerical_finanz_geld(rk),

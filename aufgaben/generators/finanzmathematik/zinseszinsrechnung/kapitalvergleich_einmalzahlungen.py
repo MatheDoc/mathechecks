@@ -110,14 +110,14 @@ class KapitalvergleichEinmalzahlungenGenerator(TaskGenerator):
                 f"{_angebote_liste(angebote)}"
                 f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
             )
-            entscheidung = f"Für welches Angebot sollte sich {sz.subjekt_im_satz} aus finanzmathematischer Sicht entscheiden?"
+            entscheidung = f"Entscheide, welches Angebot {sz.subjekt_im_satz} aus finanzmathematischer Sicht annehmen sollte."
         else:
             intro = (
                 f"{sz.subjekt} kauft {sz.kauf_akk}. Der Verkäufer bietet drei Zahlungsvarianten an:"
                 f"{_angebote_liste(angebote)}"
                 f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
             )
-            entscheidung = f"Welche Zahlungsvariante ist für {sz.subjekt_akk} aus finanzmathematischer Sicht am günstigsten?"
+            entscheidung = f"Entscheide, welche Zahlungsvariante für {sz.subjekt_akk} aus finanzmathematischer Sicht am günstigsten ist."
 
         return Task(
             einleitung=intro,

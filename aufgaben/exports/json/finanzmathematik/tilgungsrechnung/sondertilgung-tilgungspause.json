@@ -2,10 +2,10 @@
   {
     "einleitung": "Die Bäckerei Konrad nimmt für den Umbau der Backstube ein Annuitätendarlehen über 100 000 € zu 4,25 % mit einer Laufzeit von 14 Jahren auf; die Annuität beträgt 9 623,81 €. Zusammen mit der 5. Annuität leistet sie eine Sondertilgung von 14 000 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 5 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 14 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 9 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 5 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 14 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 9 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=70747,94:70,75}",
@@ -17,10 +17,10 @@
   {
     "einleitung": "Familie Osterloh nimmt für den Kauf einer Eigentumswohnung ein Annuitätendarlehen über 180 000 € zu 3,75 % mit einer Laufzeit von 25 Jahren auf; die Annuität beträgt 11 219,70 €. Im 13. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 12 Jahren?",
-      "Welche Zahlung ist im 13. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 25 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 12 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 13. Jahr noch?"
+      "Berechne die Restschuld nach 12 Jahren.",
+      "Berechne die Zahlung, die im 13. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 25 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 12 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 13. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=113794,29:113,79}",
@@ -32,10 +32,10 @@
   {
     "einleitung": "Die Gärtnerei Wendland nimmt für eine Bewässerungsanlage ein Annuitätendarlehen über 200 000 € zu 6 % mit einer Laufzeit von 10 Jahren auf; die Annuität beträgt 27 173,59 €. Zusammen mit der 5. Annuität leistet sie eine Sondertilgung von 34 000 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 5 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 10 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 5 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 5 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 10 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 5 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=114465,06:114,47}",
@@ -47,10 +47,10 @@
   {
     "einleitung": "Frau Kowalski nimmt für den Anbau eines Wintergartens ein Annuitätendarlehen über 55 000 € zu 2,75 % mit einer Laufzeit von 9 Jahren auf; die Annuität beträgt 6 981,75 €. Im 5. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 4 Jahren?",
-      "Welche Zahlung ist im 5. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 9 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 4 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 5. Jahr noch?"
+      "Berechne die Restschuld nach 4 Jahren.",
+      "Berechne die Zahlung, die im 5. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 9 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 4 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 5. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=32203,92:32,20}",
@@ -62,10 +62,10 @@
   {
     "einleitung": "Familie Yilmaz nimmt für eine Photovoltaikanlage ein Annuitätendarlehen über 30 000 € zu 2 % mit einer Laufzeit von 15 Jahren auf; die Annuität beträgt 2 334,76 €. Zusammen mit der 8. Annuität leistet sie eine Sondertilgung von 3 020 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 8 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 15 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 7 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 8 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 15 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 7 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=15110,61:15,11}",
@@ -77,10 +77,10 @@
   {
     "einleitung": "Der Musiker Jonas Reuter nimmt für ein neues Klavier ein Annuitätendarlehen über 24 000 € zu 4,5 % mit einer Laufzeit von 10 Jahren auf; die Annuität beträgt 3 033,09 €. Im 7. Jahr setzt er die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 6 Jahren?",
-      "Welche Zahlung ist im 7. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 10 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 3 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 7. Jahr noch?"
+      "Berechne die Restschuld nach 6 Jahren.",
+      "Berechne die Zahlung, die im 7. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 10 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 3 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 7. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=10881,31:10,88}",
@@ -92,10 +92,10 @@
   {
     "einleitung": "Der Sportverein Blau-Weiß Hartmannsdorf nimmt für einen neuen Rasentraktor ein Annuitätendarlehen über 18 000 € zu 1,75 % mit einer Laufzeit von 8 Jahren auf; die Annuität beträgt 2 430,77 €. Zusammen mit der 4. Annuität leistet er eine Sondertilgung von 2 790 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 4 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 4 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 4 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 4 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=9312,16:9,31}",
@@ -107,10 +107,10 @@
   {
     "einleitung": "Frau Dr. Ahrens nimmt für die Modernisierung ihres Hauses ein Annuitätendarlehen über 60 000 € zu 4 % mit einer Laufzeit von 10 Jahren auf; die Annuität beträgt 7 397,46 €. Im 6. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 5 Jahren?",
-      "Welche Zahlung ist im 6. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 10 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 4 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 6. Jahr noch?"
+      "Berechne die Restschuld nach 5 Jahren.",
+      "Berechne die Zahlung, die im 6. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 10 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 4 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 6. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=32932,14:32,93}",
@@ -122,10 +122,10 @@
   {
     "einleitung": "Das Architekturbüro Feld & Vogt nimmt für neue Büroausstattung und Software ein Annuitätendarlehen über 250 000 € zu 5 % mit einer Laufzeit von 8 Jahren auf; die Annuität beträgt 38 680,45 €. Zusammen mit der 4. Annuität leistet es eine Sondertilgung von 69 000 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 4 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 4 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 4 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 4 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=137158,99:137,16}",
@@ -137,10 +137,10 @@
   {
     "einleitung": "Familie Berger nimmt für die Anschaffung eines Kleinwagens ein Annuitätendarlehen über 19 000 € zu 5 % mit einer Laufzeit von 8 Jahren auf; die Annuität beträgt 2 939,71 €. Im 4. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 3 Jahren?",
-      "Welche Zahlung ist im 4. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 4 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 4. Jahr noch?"
+      "Berechne die Restschuld nach 3 Jahren.",
+      "Berechne die Zahlung, die im 4. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 4 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 4. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=12727,44:12,73}",
@@ -152,10 +152,10 @@
   {
     "einleitung": "Das Hotel Seeblick nimmt für den Bau eines Wellnessbereichs ein Annuitätendarlehen über 1 500 000 € zu 4,25 % mit einer Laufzeit von 17 Jahren auf; die Annuität beträgt 125 700,25 €. Zusammen mit der 8. Annuität leistet es eine Sondertilgung von 277 000 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 8 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 17 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 9 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 8 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 17 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 9 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=924066,48:924,07}",
@@ -167,10 +167,10 @@
   {
     "einleitung": "Das Start-up „Solvia Energy“ nimmt für die Einrichtung eines Prüflabors ein Annuitätendarlehen über 550 000 € zu 3,5 % mit einer Laufzeit von 8 Jahren auf; die Annuität beträgt 80 012,16 €. Im 5. Jahr setzt es die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 4 Jahren?",
-      "Welche Zahlung ist im 5. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 3 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 5. Jahr noch?"
+      "Berechne die Restschuld nach 4 Jahren.",
+      "Berechne die Zahlung, die im 5. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 3 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 5. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=293890,97:293,89}",
@@ -182,10 +182,10 @@
   {
     "einleitung": "Herr Petersen nimmt für den Kauf einer Ferienwohnung ein Annuitätendarlehen über 170 000 € zu 4,25 % mit einer Laufzeit von 23 Jahren auf; die Annuität beträgt 11 727,54 €. Zusammen mit der 3. Annuität leistet er eine Sondertilgung von 39 000 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 3 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 23 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 20 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 3 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 23 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 20 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=155910,17:155,91}",
@@ -197,10 +197,10 @@
   {
     "einleitung": "Herr Brandt nimmt für den Ausbau des Dachgeschosses ein Annuitätendarlehen über 100 000 € zu 5 % mit einer Laufzeit von 16 Jahren auf; die Annuität beträgt 9 226,99 €. Im 11. Jahr setzt er die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 10 Jahren?",
-      "Welche Zahlung ist im 11. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 16 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 5 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 11. Jahr noch?"
+      "Berechne die Restschuld nach 10 Jahren.",
+      "Berechne die Zahlung, die im 11. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 16 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 5 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 11. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=46833,37:46,83}",
@@ -212,10 +212,10 @@
   {
     "einleitung": "Herr Nowak nimmt für eine neue Einbauküche ein Annuitätendarlehen über 15 000 € zu 2,25 % mit einer Laufzeit von 8 Jahren auf; die Annuität beträgt 2 069,77 €. Zusammen mit der 3. Annuität leistet er eine Sondertilgung von 2 420 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 3 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 5 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 3 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 5 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=9685,38:9,69}",
@@ -227,10 +227,10 @@
   {
     "einleitung": "Die Spedition Rademacher nimmt für den Bau einer Lagerhalle ein Annuitätendarlehen über 2 950 000 € zu 4,25 % mit einer Laufzeit von 23 Jahren auf; die Annuität beträgt 203 507,28 €. Im 17. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 16 Jahren?",
-      "Welche Zahlung ist im 17. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 23 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 6 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 17. Jahr noch?"
+      "Berechne die Restschuld nach 16 Jahren.",
+      "Berechne die Zahlung, die im 17. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 23 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 6 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 17. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=1210256,23:1210,26}",
@@ -242,10 +242,10 @@
   {
     "einleitung": "Die Zahnarztpraxis Dr. Steinbach nimmt für zwei neue Behandlungseinheiten ein Annuitätendarlehen über 150 000 € zu 7 % mit einer Laufzeit von 7 Jahren auf; die Annuität beträgt 27 832,98 €. Zusammen mit der 3. Annuität leistet sie eine Sondertilgung von 19 000 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 3 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 7 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 4 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 3 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 7 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 4 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=94276,20:94,28}",
@@ -257,10 +257,10 @@
   {
     "einleitung": "Frau Lindqvist nimmt für die Einrichtung ihrer ersten eigenen Wohnung ein Annuitätendarlehen über 5 000 € zu 7 % mit einer Laufzeit von 8 Jahren auf; die Annuität beträgt 837,34 €. Im 5. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 4 Jahren?",
-      "Welche Zahlung ist im 5. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 3 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 5. Jahr noch?"
+      "Berechne die Restschuld nach 4 Jahren.",
+      "Berechne die Zahlung, die im 5. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 3 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 5. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=2836,24:2,84}",
@@ -272,10 +272,10 @@
   {
     "einleitung": "Die Möbelmanufaktur Lindner nimmt für eine CNC-Fräse ein Annuitätendarlehen über 500 000 € zu 7 % mit einer Laufzeit von 8 Jahren auf; die Annuität beträgt 83 733,88 €. Zusammen mit der 4. Annuität leistet sie eine Sondertilgung von 113 000 €.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 4 Jahren vor der Sondertilgung?",
-      "Wie hoch ist die Restschuld nach der Sondertilgung?",
-      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Wie hoch ist die neue Annuität für die verbleibenden 4 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung ab der Sondertilgung noch?"
+      "Berechne die Restschuld nach 4 Jahren vor der Sondertilgung.",
+      "Berechne die Restschuld nach der Sondertilgung.",
+      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Berechne die neue Annuität für die verbleibenden 4 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung ab der Sondertilgung noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=283624,35:283,62}",
@@ -287,10 +287,10 @@
   {
     "einleitung": "Der Sportverein Blau-Weiß Hartmannsdorf nimmt für einen neuen Rasentraktor ein Annuitätendarlehen über 23 000 € zu 4,25 % mit einer Laufzeit von 8 Jahren auf; die Annuität beträgt 3 451,49 €. Im 5. Jahr setzt er die Tilgung aus und zahlt nur die Zinsen.",
     "fragen": [
-      "Wie hoch ist die Restschuld nach 4 Jahren?",
-      "Welche Zahlung ist im 5. Jahr zu leisten?",
-      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Wie hoch ist die Annuität für die verbleibenden 3 Jahre?",
-      "Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rückzahlung nach dem 5. Jahr noch?"
+      "Berechne die Restschuld nach 4 Jahren.",
+      "Berechne die Zahlung, die im 5. Jahr zu leisten ist.",
+      "Die Gesamtlaufzeit von 8 Jahren soll unverändert bleiben. Berechne die Annuität für die verbleibenden 3 Jahre.",
+      "Stattdessen bleibt die Annuität unverändert. Berechne, wie viele Jahre die Rückzahlung nach dem 5. Jahr noch dauert."
     ],
     "antworten": [
       "{1:NUMERICAL:=12455,11:12,46}",

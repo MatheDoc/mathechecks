@@ -2,10 +2,10 @@
   {
     "einleitung": "Die Möbelmanufaktur Lindner möchte ihre Ausstellungsfläche erweitern und legt dafür Gewinne zurück. Daneben prüft sie, wie viel Kapital sie für die Miete einer zusätzlichen Lagerhalle braucht.",
     "fragen": [
-      "Die Möbelmanufaktur Lindner legt heute für die Erweiterung der Ausstellungsfläche 100 000 € zu 4 % an und möchte in 4 Jahren über 338 000 € verfügen. Welcher Betrag muss dafür zusätzlich jeweils am Jahresanfang eingezahlt werden?",
-      "Die Möbelmanufaktur Lindner möchte in 12 Jahren für die Erweiterung der Ausstellungsfläche über 296 000 € verfügen und wird dafür jeweils zu Beginn eines Jahres 15 000 € einzahlen (3,25 %). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?",
-      "Die Möbelmanufaktur Lindner hat 297 000 € zu 3,5 % angelegt und entnimmt daraus jährlich vorschüssig 47 000 € für die Miete einer zusätzlichen Lagerhalle. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?",
-      "Die Möbelmanufaktur Lindner verfügt über 214 000 €, die zu 2,75 % angelegt sind, und entnimmt daraus 10 Jahre lang jeweils zu Beginn eines Jahres 16 000 € für die Miete einer zusätzlichen Lagerhalle. Welcher Betrag ist danach noch vorhanden?"
+      "Die Möbelmanufaktur Lindner legt heute für die Erweiterung der Ausstellungsfläche 100 000 € zu 4 % an und möchte in 4 Jahren über 338 000 € verfügen. Berechne den Betrag, der dafür zusätzlich jeweils am Jahresanfang eingezahlt werden muss.",
+      "Die Möbelmanufaktur Lindner möchte in 12 Jahren für die Erweiterung der Ausstellungsfläche über 296 000 € verfügen und wird dafür jeweils zu Beginn eines Jahres 15 000 € einzahlen (3,25 %). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
+      "Die Möbelmanufaktur Lindner hat 297 000 € zu 3,5 % angelegt und entnimmt daraus jährlich vorschüssig 47 000 € für die Miete einer zusätzlichen Lagerhalle. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
+      "Die Möbelmanufaktur Lindner verfügt über 214 000 €, die zu 2,75 % angelegt sind, und entnimmt daraus 10 Jahre lang jeweils zu Beginn eines Jahres 16 000 € für die Miete einer zusätzlichen Lagerhalle. Berechne den Betrag, der danach noch vorhanden ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=50044,84:50,04}",
@@ -17,10 +17,10 @@
   {
     "einleitung": "Die Spedition Rademacher spart auf die Erneuerung ihrer Fahrzeugflotte und vergleicht Anlageangebote. Daneben prüft sie, wie viel Kapital sie für die Leasingraten neuer Lkw braucht.",
     "fragen": [
-      "Die Spedition Rademacher hat 476 000 € zu 3,75 % angelegt und entnimmt daraus jährlich nachschüssig 70 000 € für die Leasingraten neuer Lkw. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?",
-      "Die Spedition Rademacher möchte 6 Jahre lang jeweils am Ende eines Jahres 95 000 € für die Leasingraten neuer Lkw entnehmen und am Ende noch über 147 000 € verfügen. Welcher Betrag muss dafür heute zu 3,5 % angelegt werden?",
-      "Die Spedition Rademacher hat 1 109 000 € zu 1,75 % angelegt. Nach 4 Jahren soll noch ein Restbetrag von 429 000 € vorhanden sein. Welchen Betrag kann sie jeweils am Ende eines Jahres für die Leasingraten neuer Lkw entnehmen?",
-      "Die Spedition Rademacher verfügt über 463 000 €, die zu 3,75 % angelegt sind, und entnimmt daraus 5 Jahre lang jeweils am Jahresanfang 80 000 € für die Leasingraten neuer Lkw. Welcher Betrag ist danach noch vorhanden?"
+      "Die Spedition Rademacher hat 476 000 € zu 3,75 % angelegt und entnimmt daraus jährlich nachschüssig 70 000 € für die Leasingraten neuer Lkw. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
+      "Die Spedition Rademacher möchte 6 Jahre lang jeweils am Ende eines Jahres 95 000 € für die Leasingraten neuer Lkw entnehmen und am Ende noch über 147 000 € verfügen. Berechne den Betrag, der dafür heute zu 3,5 % angelegt werden muss.",
+      "Die Spedition Rademacher hat 1 109 000 € zu 1,75 % angelegt. Nach 4 Jahren soll noch ein Restbetrag von 429 000 € vorhanden sein. Berechne den Betrag, den sie jeweils am Ende eines Jahres für die Leasingraten neuer Lkw entnehmen kann.",
+      "Die Spedition Rademacher verfügt über 463 000 €, die zu 3,75 % angelegt sind, und entnimmt daraus 5 Jahre lang jeweils am Jahresanfang 80 000 € für die Leasingraten neuer Lkw. Berechne den Betrag, der danach noch vorhanden ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=8,00:0,05}",
@@ -32,10 +32,10 @@
   {
     "einleitung": "Herr Nowak möchte seine Weiterbildung zum Meister aus eigenen Ersparnissen finanzieren und überlegt, wie er sein Geld am besten anlegt. Daneben prüft er, wie viel Kapital er für den Lebensunterhalt während der Meisterschule braucht.",
     "fragen": [
-      "Herr Nowak legt heute für seine Weiterbildung zum Meister 4 500 € zu 3,5 % an und möchte in 3 Jahren über 8 250 € verfügen. Welcher Betrag muss dafür zusätzlich jeweils zum Jahresende eingezahlt werden?",
-      "Herr Nowak hat 26 090 € zu 6 % angelegt und entnimmt daraus jeweils zum Jahresende 11 500 € für den Lebensunterhalt während der Meisterschule. Nach wie vielen Jahren ist das Guthaben auf 5 620 € gesunken?",
-      "Herr Nowak hat für seine Weiterbildung zum Meister bereits 1 000 € angespart und zahlt weitere 4 Jahre lang jeweils am Ende eines Jahres 1 000 € auf dasselbe Konto ein. Das Guthaben wird mit 1,75 % verzinst. Wie hoch ist es am Ende der Laufzeit?",
-      "Herr Nowak möchte in 8 Jahren für seine Weiterbildung zum Meister über 6 550 € verfügen und wird dafür jeweils am Ende eines Jahres 500 € einzahlen (1,75 %). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?"
+      "Herr Nowak legt heute für seine Weiterbildung zum Meister 4 500 € zu 3,5 % an und möchte in 3 Jahren über 8 250 € verfügen. Berechne den Betrag, der dafür zusätzlich jeweils zum Jahresende eingezahlt werden muss.",
+      "Herr Nowak hat 26 090 € zu 6 % angelegt und entnimmt daraus jeweils zum Jahresende 11 500 € für den Lebensunterhalt während der Meisterschule. Berechne, nach wie vielen Jahren das Guthaben auf 5 620 € gesunken ist.",
+      "Herr Nowak hat für seine Weiterbildung zum Meister bereits 1 000 € angespart und zahlt weitere 4 Jahre lang jeweils am Ende eines Jahres 1 000 € auf dasselbe Konto ein. Das Guthaben wird mit 1,75 % verzinst. Berechne das Guthaben am Ende der Laufzeit.",
+      "Herr Nowak möchte in 8 Jahren für seine Weiterbildung zum Meister über 6 550 € verfügen und wird dafür jeweils am Ende eines Jahres 500 € einzahlen (1,75 %). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=1049,75:1,05}",
@@ -47,10 +47,10 @@
   {
     "einleitung": "Das Architekturbüro Feld & Vogt spart auf den Umzug in größere Räume und rechnet verschiedene Sparvarianten durch. Daneben prüft es, wie viel Kapital es für die Miete der neuen Räume braucht.",
     "fragen": [
-      "Das Architekturbüro Feld & Vogt verfügt über 108 000 €, die zu 3,25 % angelegt sind, und entnimmt daraus 4 Jahre lang jeweils zu Beginn eines Jahres 24 000 € für die Miete der neuen Räume. Welcher Betrag ist danach noch vorhanden?",
-      "Das Architekturbüro Feld & Vogt hat 675 000 € zu 5 % angelegt. Nach 10 Jahren soll noch ein Restbetrag von 254 000 € vorhanden sein. Welchen Betrag kann es jährlich vorschüssig für die Miete der neuen Räume entnehmen?",
-      "Das Architekturbüro Feld & Vogt möchte 3 Jahre lang jeweils am Ende eines Jahres 32 000 € für die Miete der neuen Räume entnehmen und am Ende noch über 17 000 € verfügen. Welcher Betrag muss dafür heute zu 2,25 % angelegt werden?",
-      "Das Architekturbüro Feld & Vogt hat 204 000 € zu 1,5 % angelegt und entnimmt daraus jährlich nachschüssig 70 000 € für die Miete der neuen Räume. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?"
+      "Das Architekturbüro Feld & Vogt verfügt über 108 000 €, die zu 3,25 % angelegt sind, und entnimmt daraus 4 Jahre lang jeweils zu Beginn eines Jahres 24 000 € für die Miete der neuen Räume. Berechne den Betrag, der danach noch vorhanden ist.",
+      "Das Architekturbüro Feld & Vogt hat 675 000 € zu 5 % angelegt. Nach 10 Jahren soll noch ein Restbetrag von 254 000 € vorhanden sein. Berechne den Betrag, den es jährlich vorschüssig für die Miete der neuen Räume entnehmen kann.",
+      "Das Architekturbüro Feld & Vogt möchte 3 Jahre lang jeweils am Ende eines Jahres 32 000 € für die Miete der neuen Räume entnehmen und am Ende noch über 17 000 € verfügen. Berechne den Betrag, der dafür heute zu 2,25 % angelegt werden muss.",
+      "Das Architekturbüro Feld & Vogt hat 204 000 € zu 1,5 % angelegt und entnimmt daraus jährlich nachschüssig 70 000 € für die Miete der neuen Räume. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=18681,75:18,68}",
@@ -62,10 +62,10 @@
   {
     "einleitung": "Herr Petersen möchte vorzeitig in den Ruhestand gehen und rechnet aus, wie sich seine Ersparnisse entwickeln. Daneben prüft er, wie viel Kapital er für die Zeit bis zum Beginn der gesetzlichen Rente braucht.",
     "fragen": [
-      "Herr Petersen verfügt über 101 000 €, die zu 3,25 % angelegt sind, und entnimmt daraus 5 Jahre lang jeweils am Ende eines Jahres 15 000 € für die Zeit bis zum Beginn der gesetzlichen Rente. Welcher Betrag ist danach noch vorhanden?",
-      "Herr Petersen hat 199 500 € zu 2,25 % angelegt. Nach 7 Jahren soll noch ein Restbetrag von 60 800 € vorhanden sein. Welchen Betrag kann er jeweils am Ende eines Jahres für die Zeit bis zum Beginn der gesetzlichen Rente entnehmen?",
-      "Herr Petersen möchte in 11 Jahren für einen vorzeitigen Ruhestand über 133 000 € verfügen und wird dafür jeweils am Ende eines Jahres 8 000 € einzahlen (4,25 %). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?",
-      "Herr Petersen hat 170 400 € zu 2,25 % angelegt und entnimmt daraus jeweils zu Beginn eines Jahres 30 000 € für die Zeit bis zum Beginn der gesetzlichen Rente. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?"
+      "Herr Petersen verfügt über 101 000 €, die zu 3,25 % angelegt sind, und entnimmt daraus 5 Jahre lang jeweils am Ende eines Jahres 15 000 € für die Zeit bis zum Beginn der gesetzlichen Rente. Berechne den Betrag, der danach noch vorhanden ist.",
+      "Herr Petersen hat 199 500 € zu 2,25 % angelegt. Nach 7 Jahren soll noch ein Restbetrag von 60 800 € vorhanden sein. Berechne den Betrag, den er jeweils am Ende eines Jahres für die Zeit bis zum Beginn der gesetzlichen Rente entnehmen kann.",
+      "Herr Petersen möchte in 11 Jahren für einen vorzeitigen Ruhestand über 133 000 € verfügen und wird dafür jeweils am Ende eines Jahres 8 000 € einzahlen (4,25 %). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
+      "Herr Petersen hat 170 400 € zu 2,25 % angelegt und entnimmt daraus jeweils zu Beginn eines Jahres 30 000 € für die Zeit bis zum Beginn der gesetzlichen Rente. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=38478,52:38,48}",
@@ -77,10 +77,10 @@
   {
     "einleitung": "Familie Yilmaz möchte rechtzeitig für die Hochzeitsfeier der Tochter vorsorgen und vergleicht Sparangebote. Daneben prüft sie, wie viel Kapital sie für die Ausbildung des Sohnes braucht.",
     "fragen": [
-      "Familie Yilmaz hat 35 540 € zu 4 % angelegt. Nach 6 Jahren soll noch ein Restbetrag von 13 930 € vorhanden sein. Welchen Betrag kann sie jährlich vorschüssig für die Ausbildung des Sohnes entnehmen?",
-      "Familie Yilmaz hat für die Hochzeitsfeier der Tochter bereits 2 000 € angespart und zahlt weitere 6 Jahre lang jährlich nachschüssig 750 € auf dasselbe Konto ein. Das Guthaben wird mit 1,75 % verzinst. Wie hoch ist es am Ende der Laufzeit?",
-      "Familie Yilmaz hat 26 200 € zu 6,5 % angelegt und entnimmt daraus jeweils am Jahresanfang 6 000 € für die Ausbildung des Sohnes. Nach wie vielen Jahren ist das Guthaben auf 11 210 € gesunken?",
-      "Familie Yilmaz möchte 6 Jahre lang jeweils zum Jahresende 6 000 € für die Ausbildung des Sohnes entnehmen und am Ende noch über 16 340 € verfügen. Welcher Betrag muss dafür heute zu 2,5 % angelegt werden?"
+      "Familie Yilmaz hat 35 540 € zu 4 % angelegt. Nach 6 Jahren soll noch ein Restbetrag von 13 930 € vorhanden sein. Berechne den Betrag, den sie jährlich vorschüssig für die Ausbildung des Sohnes entnehmen kann.",
+      "Familie Yilmaz hat für die Hochzeitsfeier der Tochter bereits 2 000 € angespart und zahlt weitere 6 Jahre lang jährlich nachschüssig 750 € auf dasselbe Konto ein. Das Guthaben wird mit 1,75 % verzinst. Berechne das Guthaben am Ende der Laufzeit.",
+      "Familie Yilmaz hat 26 200 € zu 6,5 % angelegt und entnimmt daraus jeweils am Jahresanfang 6 000 € für die Ausbildung des Sohnes. Berechne, nach wie vielen Jahren das Guthaben auf 11 210 € gesunken ist.",
+      "Familie Yilmaz möchte 6 Jahre lang jeweils zum Jahresende 6 000 € für die Ausbildung des Sohnes entnehmen und am Ende noch über 16 340 € verfügen. Berechne den Betrag, der dafür heute zu 2,5 % angelegt werden muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=4499,58:4,50}",
@@ -92,10 +92,10 @@
   {
     "einleitung": "Frau Kowalski träumt von einer Weltumsegelung im Ruhestand und legt dafür Geld an. Daneben prüft sie, wie viel Kapital sie für die laufenden Kosten der Weltumsegelung braucht.",
     "fragen": [
-      "Frau Kowalski möchte in 9 Jahren für eine Weltumsegelung im Ruhestand über 59 500 € verfügen und wird dafür jeweils am Ende eines Jahres 1 500 € einzahlen (6 %). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?",
-      "Frau Kowalski hat 125 700 € zu 6 % angelegt. Nach 5 Jahren soll noch ein Restbetrag von 42 700 € vorhanden sein. Welchen Betrag kann sie jeweils am Jahresanfang für die laufenden Kosten der Weltumsegelung entnehmen?",
-      "Frau Kowalski hat für eine Weltumsegelung im Ruhestand bereits 25 000 € angespart und zahlt weitere 6 Jahre lang jährlich nachschüssig 8 000 € auf dasselbe Konto ein. Das Guthaben wird mit 5,5 % verzinst. Wie hoch ist es am Ende der Laufzeit?",
-      "Frau Kowalski hat für eine Weltumsegelung im Ruhestand 20 000 € zu 1,5 % angelegt und zahlt zusätzlich jährlich vorschüssig 1 000 € ein. Nach wie vielen Jahren ist ein Guthaben von 35 600 € erreicht?"
+      "Frau Kowalski möchte in 9 Jahren für eine Weltumsegelung im Ruhestand über 59 500 € verfügen und wird dafür jeweils am Ende eines Jahres 1 500 € einzahlen (6 %). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
+      "Frau Kowalski hat 125 700 € zu 6 % angelegt. Nach 5 Jahren soll noch ein Restbetrag von 42 700 € vorhanden sein. Berechne den Betrag, den sie jeweils am Jahresanfang für die laufenden Kosten der Weltumsegelung entnehmen kann.",
+      "Frau Kowalski hat für eine Weltumsegelung im Ruhestand bereits 25 000 € angespart und zahlt weitere 6 Jahre lang jährlich nachschüssig 8 000 € auf dasselbe Konto ein. Das Guthaben wird mit 5,5 % verzinst. Berechne das Guthaben am Ende der Laufzeit.",
+      "Frau Kowalski hat für eine Weltumsegelung im Ruhestand 20 000 € zu 1,5 % angelegt und zahlt zusätzlich jährlich vorschüssig 1 000 € ein. Berechne, nach wie vielen Jahren ein Guthaben von 35 600 € erreicht ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=25015,42:25,02}",
@@ -107,10 +107,10 @@
   {
     "einleitung": "Die Zahnarztpraxis Dr. Steinbach bildet Rücklagen für die Erweiterung der Praxis und vergleicht Anlageformen. Daneben prüft sie, wie viel Kapital sie für die Leasingraten der Behandlungseinheiten braucht.",
     "fragen": [
-      "Die Zahnarztpraxis Dr. Steinbach legt heute für die Erweiterung der Praxis 200 000 € zu 5,5 % an und möchte in 3 Jahren über 377 000 € verfügen. Welcher Betrag muss dafür zusätzlich jeweils zum Jahresende eingezahlt werden?",
-      "Die Zahnarztpraxis Dr. Steinbach hat 107 000 € zu 2,75 % angelegt und entnimmt daraus jährlich nachschüssig 25 000 € für die Leasingraten der Behandlungseinheiten. Nach wie vielen Jahren ist das Guthaben auf 39 000 € gesunken?",
-      "Die Zahnarztpraxis Dr. Steinbach möchte 8 Jahre lang jeweils am Jahresanfang 15 000 € für die Leasingraten der Behandlungseinheiten entnehmen und am Ende noch über 41 000 € verfügen. Welcher Betrag muss dafür heute zu 6,5 % angelegt werden?",
-      "Die Zahnarztpraxis Dr. Steinbach hat für die Erweiterung der Praxis bereits 150 000 € angespart und zahlt weitere 3 Jahre lang jeweils am Jahresanfang 20 000 € auf dasselbe Konto ein. Das Guthaben wird mit 6 % verzinst. Wie hoch ist es am Ende der Laufzeit?"
+      "Die Zahnarztpraxis Dr. Steinbach legt heute für die Erweiterung der Praxis 200 000 € zu 5,5 % an und möchte in 3 Jahren über 377 000 € verfügen. Berechne den Betrag, der dafür zusätzlich jeweils zum Jahresende eingezahlt werden muss.",
+      "Die Zahnarztpraxis Dr. Steinbach hat 107 000 € zu 2,75 % angelegt und entnimmt daraus jährlich nachschüssig 25 000 € für die Leasingraten der Behandlungseinheiten. Berechne, nach wie vielen Jahren das Guthaben auf 39 000 € gesunken ist.",
+      "Die Zahnarztpraxis Dr. Steinbach möchte 8 Jahre lang jeweils am Jahresanfang 15 000 € für die Leasingraten der Behandlungseinheiten entnehmen und am Ende noch über 41 000 € verfügen. Berechne den Betrag, der dafür heute zu 6,5 % angelegt werden muss.",
+      "Die Zahnarztpraxis Dr. Steinbach hat für die Erweiterung der Praxis bereits 150 000 € angespart und zahlt weitere 3 Jahre lang jeweils am Jahresanfang 20 000 € auf dasselbe Konto ein. Das Guthaben wird mit 6 % verzinst. Berechne das Guthaben am Ende der Laufzeit."
     ],
     "antworten": [
       "{1:NUMERICAL:=44870,77:44,87}",
@@ -122,10 +122,10 @@
   {
     "einleitung": "Der Sportverein Blau-Weiß Hartmannsdorf legt Geld für die Sanierung des Vereinsheims zurück und berät in der Vorstandssitzung über die Geldanlage. Daneben prüft er, wie viel Kapital er für den Unterhalt des Vereinsheims braucht.",
     "fragen": [
-      "Der Sportverein Blau-Weiß Hartmannsdorf hat 22 750 € zu 6 % angelegt. Nach 5 Jahren soll noch ein Restbetrag von 5 050 € vorhanden sein. Welchen Betrag kann er jährlich vorschüssig für den Unterhalt des Vereinsheims entnehmen?",
-      "Der Sportverein Blau-Weiß Hartmannsdorf möchte in 11 Jahren für die Sanierung des Vereinsheims über 15 830 € verfügen und wird dafür jeweils zu Beginn eines Jahres 800 € einzahlen (1,75 %). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?",
-      "Der Sportverein Blau-Weiß Hartmannsdorf hat 8 370 € zu 6 % angelegt und entnimmt daraus jährlich nachschüssig 1 500 € für den Unterhalt des Vereinsheims. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?",
-      "Der Sportverein Blau-Weiß Hartmannsdorf hat für die Sanierung des Vereinsheims bereits 3 000 € angespart und zahlt weitere 11 Jahre lang jeweils zu Beginn eines Jahres 700 € auf dasselbe Konto ein. Das Guthaben wird mit 2,25 % verzinst. Wie hoch ist es am Ende der Laufzeit?"
+      "Der Sportverein Blau-Weiß Hartmannsdorf hat 22 750 € zu 6 % angelegt. Nach 5 Jahren soll noch ein Restbetrag von 5 050 € vorhanden sein. Berechne den Betrag, den er jährlich vorschüssig für den Unterhalt des Vereinsheims entnehmen kann.",
+      "Der Sportverein Blau-Weiß Hartmannsdorf möchte in 11 Jahren für die Sanierung des Vereinsheims über 15 830 € verfügen und wird dafür jeweils zu Beginn eines Jahres 800 € einzahlen (1,75 %). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
+      "Der Sportverein Blau-Weiß Hartmannsdorf hat 8 370 € zu 6 % angelegt und entnimmt daraus jährlich nachschüssig 1 500 € für den Unterhalt des Vereinsheims. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
+      "Der Sportverein Blau-Weiß Hartmannsdorf hat für die Sanierung des Vereinsheims bereits 3 000 € angespart und zahlt weitere 11 Jahre lang jeweils zu Beginn eines Jahres 700 € auf dasselbe Konto ein. Das Guthaben wird mit 2,25 % verzinst. Berechne das Guthaben am Ende der Laufzeit."
     ],
     "antworten": [
       "{1:NUMERICAL:=4249,92:4,25}",
@@ -137,10 +137,10 @@
   {
     "einleitung": "Familie Osterloh spart Eigenkapital für ein Eigenheim an und lässt sich verschiedene Anlageformen vorrechnen. Daneben prüft sie, wie viel Kapital sie für die Instandhaltung des Eigenheims braucht.",
     "fragen": [
-      "Familie Osterloh möchte 16 Jahre lang jeweils am Ende eines Jahres 2 750 € für die Instandhaltung des Eigenheims entnehmen und am Ende noch über 34 400 € verfügen. Welcher Betrag muss dafür heute zu 4,5 % angelegt werden?",
-      "Familie Osterloh hat 44 900 € zu 6,5 % angelegt und entnimmt daraus jährlich nachschüssig 3 500 € für die Instandhaltung des Eigenheims. Nach wie vielen Jahren ist das Guthaben auf 33 600 € gesunken?",
-      "Familie Osterloh verfügt über 36 900 €, die zu 3,5 % angelegt sind, und entnimmt daraus 15 Jahre lang jährlich nachschüssig 2 250 € für die Instandhaltung des Eigenheims. Welcher Betrag ist danach noch vorhanden?",
-      "Familie Osterloh hat 81 000 € zu 3,75 % angelegt. Nach 20 Jahren soll noch ein Restbetrag von 48 700 € vorhanden sein. Welchen Betrag kann sie jährlich vorschüssig für die Instandhaltung des Eigenheims entnehmen?"
+      "Familie Osterloh möchte 16 Jahre lang jeweils am Ende eines Jahres 2 750 € für die Instandhaltung des Eigenheims entnehmen und am Ende noch über 34 400 € verfügen. Berechne den Betrag, der dafür heute zu 4,5 % angelegt werden muss.",
+      "Familie Osterloh hat 44 900 € zu 6,5 % angelegt und entnimmt daraus jährlich nachschüssig 3 500 € für die Instandhaltung des Eigenheims. Berechne, nach wie vielen Jahren das Guthaben auf 33 600 € gesunken ist.",
+      "Familie Osterloh verfügt über 36 900 €, die zu 3,5 % angelegt sind, und entnimmt daraus 15 Jahre lang jährlich nachschüssig 2 250 € für die Instandhaltung des Eigenheims. Berechne den Betrag, der danach noch vorhanden ist.",
+      "Familie Osterloh hat 81 000 € zu 3,75 % angelegt. Nach 20 Jahren soll noch ein Restbetrag von 48 700 € vorhanden sein. Berechne den Betrag, den sie jährlich vorschüssig für die Instandhaltung des Eigenheims entnehmen kann."
     ],
     "antworten": [
       "{1:NUMERICAL:=47903,29:47,90}",
@@ -152,10 +152,10 @@
   {
     "einleitung": "Die Gärtnerei Wendland plant den Neubau eines Gewächshauses und legt dafür Geld an. Daneben prüft sie, wie viel Kapital sie für die Heizkosten der Gewächshäuser braucht.",
     "fragen": [
-      "Die Gärtnerei Wendland möchte in 6 Jahren für den Neubau eines Gewächshauses über 297 000 € verfügen und wird dafür jeweils am Jahresanfang 15 000 € einzahlen (4,25 %). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?",
-      "Die Gärtnerei Wendland hat 80 000 € zu 5 % angelegt. Nach 8 Jahren soll noch ein Restbetrag von 23 000 € vorhanden sein. Welchen Betrag kann sie jährlich nachschüssig für die Heizkosten der Gewächshäuser entnehmen?",
-      "Die Gärtnerei Wendland hat für den Neubau eines Gewächshauses bereits 50 000 € angespart und zahlt weitere 12 Jahre lang jeweils am Jahresanfang 20 000 € auf dasselbe Konto ein. Das Guthaben wird mit 4 % verzinst. Wie hoch ist es am Ende der Laufzeit?",
-      "Die Gärtnerei Wendland hat 129 000 € zu 3 % angelegt und entnimmt daraus jeweils zu Beginn eines Jahres 13 000 € für die Heizkosten der Gewächshäuser. Nach wie vielen Jahren ist das Guthaben auf 44 000 € gesunken?"
+      "Die Gärtnerei Wendland möchte in 6 Jahren für den Neubau eines Gewächshauses über 297 000 € verfügen und wird dafür jeweils am Jahresanfang 15 000 € einzahlen (4,25 %). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
+      "Die Gärtnerei Wendland hat 80 000 € zu 5 % angelegt. Nach 8 Jahren soll noch ein Restbetrag von 23 000 € vorhanden sein. Berechne den Betrag, den sie jährlich nachschüssig für die Heizkosten der Gewächshäuser entnehmen kann.",
+      "Die Gärtnerei Wendland hat für den Neubau eines Gewächshauses bereits 50 000 € angespart und zahlt weitere 12 Jahre lang jeweils am Jahresanfang 20 000 € auf dasselbe Konto ein. Das Guthaben wird mit 4 % verzinst. Berechne das Guthaben am Ende der Laufzeit.",
+      "Die Gärtnerei Wendland hat 129 000 € zu 3 % angelegt und entnimmt daraus jeweils zu Beginn eines Jahres 13 000 € für die Heizkosten der Gewächshäuser. Berechne, nach wie vielen Jahren das Guthaben auf 44 000 € gesunken ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=150055,35:150,06}",
@@ -167,10 +167,10 @@
   {
     "einleitung": "Frau Lindqvist spart für eine Weltreise nach dem Studium und rechnet verschiedene Anlagevarianten durch. Daneben prüft sie, wie viel Kapital sie für ihr Masterstudium braucht.",
     "fragen": [
-      "Frau Lindqvist hat 28 990 € zu 7 % angelegt und entnimmt daraus jeweils am Jahresanfang 8 000 € für ihr Masterstudium. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?",
-      "Frau Lindqvist möchte 3 Jahre lang jeweils am Ende eines Jahres 9 500 € für ihr Masterstudium entnehmen und am Ende noch über 12 280 € verfügen. Welcher Betrag muss dafür heute zu 4,5 % angelegt werden?",
-      "Frau Lindqvist hat 31 800 € zu 3,25 % angelegt. Nach 3 Jahren soll noch ein Restbetrag von 8 660 € vorhanden sein. Welchen Betrag kann sie jeweils zum Jahresende für ihr Masterstudium entnehmen?",
-      "Frau Lindqvist verfügt über 27 270 €, die zu 3,25 % angelegt sind, und entnimmt daraus 3 Jahre lang jährlich vorschüssig 8 000 € für ihr Masterstudium. Welcher Betrag ist danach noch vorhanden?"
+      "Frau Lindqvist hat 28 990 € zu 7 % angelegt und entnimmt daraus jeweils am Jahresanfang 8 000 € für ihr Masterstudium. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
+      "Frau Lindqvist möchte 3 Jahre lang jeweils am Ende eines Jahres 9 500 € für ihr Masterstudium entnehmen und am Ende noch über 12 280 € verfügen. Berechne den Betrag, der dafür heute zu 4,5 % angelegt werden muss.",
+      "Frau Lindqvist hat 31 800 € zu 3,25 % angelegt. Nach 3 Jahren soll noch ein Restbetrag von 8 660 € vorhanden sein. Berechne den Betrag, den sie jeweils zum Jahresende für ihr Masterstudium entnehmen kann.",
+      "Frau Lindqvist verfügt über 27 270 €, die zu 3,25 % angelegt sind, und entnimmt daraus 3 Jahre lang jährlich vorschüssig 8 000 € für ihr Masterstudium. Berechne den Betrag, der danach noch vorhanden ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,00:0,05}",
@@ -182,10 +182,10 @@
   {
     "einleitung": "Das Start-up „Solvia Energy“ hat eine Finanzierungsrunde abgeschlossen und möchte einen Teil des Geldes bis zur Entwicklung eines neuen Speichersystems anlegen. Daneben prüft es, wie viel Kapital es für die Gehälter des Entwicklungsteams braucht.",
     "fragen": [
-      "Das Start-up „Solvia Energy“ hat für die Entwicklung eines neuen Speichersystems 200 000 € zu 4 % angelegt und zahlt zusätzlich jeweils am Jahresanfang 95 000 € ein. Nach wie vielen Jahren ist ein Guthaben von 533 000 € erreicht?",
-      "Das Start-up „Solvia Energy“ möchte in 5 Jahren für die Entwicklung eines neuen Speichersystems über 503 000 € verfügen und wird dafür jeweils am Jahresanfang 70 000 € einzahlen (3,25 %). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?",
-      "Das Start-up „Solvia Energy“ hat 722 000 € zu 3,25 % angelegt. Nach 4 Jahren soll noch ein Restbetrag von 127 000 € vorhanden sein. Welchen Betrag kann es jeweils zu Beginn eines Jahres für die Gehälter des Entwicklungsteams entnehmen?",
-      "Das Start-up „Solvia Energy“ hat für die Entwicklung eines neuen Speichersystems bereits 50 000 € angespart und zahlt weitere 3 Jahre lang jährlich nachschüssig 80 000 € auf dasselbe Konto ein. Das Guthaben wird mit 4 % verzinst. Wie hoch ist es am Ende der Laufzeit?"
+      "Das Start-up „Solvia Energy“ hat für die Entwicklung eines neuen Speichersystems 200 000 € zu 4 % angelegt und zahlt zusätzlich jeweils am Jahresanfang 95 000 € ein. Berechne, nach wie vielen Jahren ein Guthaben von 533 000 € erreicht ist.",
+      "Das Start-up „Solvia Energy“ möchte in 5 Jahren für die Entwicklung eines neuen Speichersystems über 503 000 € verfügen und wird dafür jeweils am Jahresanfang 70 000 € einzahlen (3,25 %). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
+      "Das Start-up „Solvia Energy“ hat 722 000 € zu 3,25 % angelegt. Nach 4 Jahren soll noch ein Restbetrag von 127 000 € vorhanden sein. Berechne den Betrag, den es jeweils zu Beginn eines Jahres für die Gehälter des Entwicklungsteams entnehmen kann.",
+      "Das Start-up „Solvia Energy“ hat für die Entwicklung eines neuen Speichersystems bereits 50 000 € angespart und zahlt weitere 3 Jahre lang jährlich nachschüssig 80 000 € auf dasselbe Konto ein. Das Guthaben wird mit 4 % verzinst. Berechne das Guthaben am Ende der Laufzeit."
     ],
     "antworten": [
       "{1:NUMERICAL:=3,00:0,05}",
@@ -197,10 +197,10 @@
   {
     "einleitung": "Die Bäckerei Konrad bildet Rücklagen für einen neuen Backofen und lässt sich von ihrer Bank Anlagemöglichkeiten vorrechnen. Daneben prüft sie, wie viel Kapital sie für die Leasingraten eines Lieferwagens braucht.",
     "fragen": [
-      "Die Bäckerei Konrad hat 58 000 € zu 1,75 % angelegt und entnimmt daraus jeweils am Jahresanfang 7 500 € für die Leasingraten eines Lieferwagens. Nach wie vielen Jahren ist das Guthaben auf 17 000 € gesunken?",
-      "Die Bäckerei Konrad legt heute für einen neuen Backofen 20 000 € zu 4,25 % an und möchte in 3 Jahren über 41 000 € verfügen. Welcher Betrag muss dafür zusätzlich jeweils zum Jahresende eingezahlt werden?",
-      "Die Bäckerei Konrad möchte 6 Jahre lang jährlich vorschüssig 11 500 € für die Leasingraten eines Lieferwagens entnehmen und am Ende noch über 34 000 € verfügen. Welcher Betrag muss dafür heute zu 5 % angelegt werden?",
-      "Die Bäckerei Konrad verfügt über 43 000 €, die zu 2,25 % angelegt sind, und entnimmt daraus 4 Jahre lang jeweils zu Beginn eines Jahres 7 500 € für die Leasingraten eines Lieferwagens. Welcher Betrag ist danach noch vorhanden?"
+      "Die Bäckerei Konrad hat 58 000 € zu 1,75 % angelegt und entnimmt daraus jeweils am Jahresanfang 7 500 € für die Leasingraten eines Lieferwagens. Berechne, nach wie vielen Jahren das Guthaben auf 17 000 € gesunken ist.",
+      "Die Bäckerei Konrad legt heute für einen neuen Backofen 20 000 € zu 4,25 % an und möchte in 3 Jahren über 41 000 € verfügen. Berechne den Betrag, der dafür zusätzlich jeweils zum Jahresende eingezahlt werden muss.",
+      "Die Bäckerei Konrad möchte 6 Jahre lang jährlich vorschüssig 11 500 € für die Leasingraten eines Lieferwagens entnehmen und am Ende noch über 34 000 € verfügen. Berechne den Betrag, der dafür heute zu 5 % angelegt werden muss.",
+      "Die Bäckerei Konrad verfügt über 43 000 €, die zu 2,25 % angelegt sind, und entnimmt daraus 4 Jahre lang jeweils zu Beginn eines Jahres 7 500 € für die Leasingraten eines Lieferwagens. Berechne den Betrag, der danach noch vorhanden ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=5,93:0,05}",
@@ -212,10 +212,10 @@
   {
     "einleitung": "Der Musiker Jonas Reuter spart auf die Aufnahme eines eigenen Albums und überlegt, wie er seine Einnahmen anlegt. Daneben prüft er, wie viel Kapital er für die Miete seines Proberaums braucht.",
     "fragen": [
-      "Der Musiker Jonas Reuter verfügt über 12 450 €, die zu 2 % angelegt sind, und entnimmt daraus 3 Jahre lang jährlich nachschüssig 3 700 € für die Miete seines Proberaums. Welcher Betrag ist danach noch vorhanden?",
-      "Der Musiker Jonas Reuter hat für die Aufnahme eines eigenen Albums 1 000 € zu 5 % angelegt und zahlt zusätzlich jeweils am Jahresanfang 2 000 € ein. Nach wie vielen Jahren ist ein Guthaben von 7 780 € erreicht?",
-      "Der Musiker Jonas Reuter möchte 5 Jahre lang jährlich nachschüssig 2 000 € für die Miete seines Proberaums entnehmen und am Ende noch über 1 650 € verfügen. Welcher Betrag muss dafür heute zu 3 % angelegt werden?",
-      "Der Musiker Jonas Reuter hat 27 420 € zu 6,5 % angelegt. Nach 7 Jahren soll noch ein Restbetrag von 8 520 € vorhanden sein. Welchen Betrag kann er jeweils am Ende eines Jahres für die Miete seines Proberaums entnehmen?"
+      "Der Musiker Jonas Reuter verfügt über 12 450 €, die zu 2 % angelegt sind, und entnimmt daraus 3 Jahre lang jährlich nachschüssig 3 700 € für die Miete seines Proberaums. Berechne den Betrag, der danach noch vorhanden ist.",
+      "Der Musiker Jonas Reuter hat für die Aufnahme eines eigenen Albums 1 000 € zu 5 % angelegt und zahlt zusätzlich jeweils am Jahresanfang 2 000 € ein. Berechne, nach wie vielen Jahren ein Guthaben von 7 780 € erreicht ist.",
+      "Der Musiker Jonas Reuter möchte 5 Jahre lang jährlich nachschüssig 2 000 € für die Miete seines Proberaums entnehmen und am Ende noch über 1 650 € verfügen. Berechne den Betrag, der dafür heute zu 3 % angelegt werden muss.",
+      "Der Musiker Jonas Reuter hat 27 420 € zu 6,5 % angelegt. Nach 7 Jahren soll noch ein Restbetrag von 8 520 € vorhanden sein. Berechne den Betrag, den er jeweils am Ende eines Jahres für die Miete seines Proberaums entnehmen kann."
     ],
     "antworten": [
       "{1:NUMERICAL:=1888,56:1,89}",
@@ -227,10 +227,10 @@
   {
     "einleitung": "Familie Berger möchte für ein Auslandsjahr der Tochter Geld zurücklegen und lässt sich bei der Bank verschiedene Sparmöglichkeiten erklären. Daneben prüft sie, wie viel Kapital sie für das Studium der Tochter braucht.",
     "fragen": [
-      "Familie Berger verfügt über 21 050 €, die zu 4 % angelegt sind, und entnimmt daraus 3 Jahre lang jährlich nachschüssig 5 000 € für das Studium der Tochter. Welcher Betrag ist danach noch vorhanden?",
-      "Familie Berger hat 16 530 € zu 6 % angelegt und entnimmt daraus jeweils am Jahresanfang 4 500 € für das Studium der Tochter. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?",
-      "Familie Berger möchte 5 Jahre lang jeweils zum Jahresende 3 500 € für das Studium der Tochter entnehmen und am Ende noch über 8 750 € verfügen. Welcher Betrag muss dafür heute zu 2,5 % angelegt werden?",
-      "Familie Berger legt heute für ein Auslandsjahr der Tochter 3 500 € zu 2,25 % an und möchte in 12 Jahren über 7 970 € verfügen. Welcher Betrag muss dafür zusätzlich jeweils am Ende eines Jahres eingezahlt werden?"
+      "Familie Berger verfügt über 21 050 €, die zu 4 % angelegt sind, und entnimmt daraus 3 Jahre lang jährlich nachschüssig 5 000 € für das Studium der Tochter. Berechne den Betrag, der danach noch vorhanden ist.",
+      "Familie Berger hat 16 530 € zu 6 % angelegt und entnimmt daraus jeweils am Jahresanfang 4 500 € für das Studium der Tochter. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
+      "Familie Berger möchte 5 Jahre lang jeweils zum Jahresende 3 500 € für das Studium der Tochter entnehmen und am Ende noch über 8 750 € verfügen. Berechne den Betrag, der dafür heute zu 2,5 % angelegt werden muss.",
+      "Familie Berger legt heute für ein Auslandsjahr der Tochter 3 500 € zu 2,25 % an und möchte in 12 Jahren über 7 970 € verfügen. Berechne den Betrag, der dafür zusätzlich jeweils am Ende eines Jahres eingezahlt werden muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=8070,39:8,07}",
@@ -242,10 +242,10 @@
   {
     "einleitung": "Herr Brandt möchte das Studium seiner Kinder finanziell absichern und vergleicht dafür Geldanlagen. Daneben prüft er, wie viel Kapital er für die Miete der Studentenwohnung seines Sohnes braucht.",
     "fragen": [
-      "Herr Brandt hat 11 600 € zu 2,25 % angelegt und entnimmt daraus jeweils am Jahresanfang 3 000 € für die Miete der Studentenwohnung seines Sohnes. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?",
-      "Herr Brandt möchte 6 Jahre lang jeweils am Ende eines Jahres 5 500 € für die Miete der Studentenwohnung seines Sohnes entnehmen und am Ende noch über 19 800 € verfügen. Welcher Betrag muss dafür heute zu 1,5 % angelegt werden?",
-      "Herr Brandt hat 28 100 € zu 3,5 % angelegt. Nach 4 Jahren soll noch ein Restbetrag von 9 100 € vorhanden sein. Welchen Betrag kann er jeweils am Ende eines Jahres für die Miete der Studentenwohnung seines Sohnes entnehmen?",
-      "Herr Brandt hat für das Studium seiner Kinder bereits 5 000 € angespart und zahlt weitere 6 Jahre lang jeweils zu Beginn eines Jahres 2 000 € auf dasselbe Konto ein. Das Guthaben wird mit 2,5 % verzinst. Wie hoch ist es am Ende der Laufzeit?"
+      "Herr Brandt hat 11 600 € zu 2,25 % angelegt und entnimmt daraus jeweils am Jahresanfang 3 000 € für die Miete der Studentenwohnung seines Sohnes. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
+      "Herr Brandt möchte 6 Jahre lang jeweils am Ende eines Jahres 5 500 € für die Miete der Studentenwohnung seines Sohnes entnehmen und am Ende noch über 19 800 € verfügen. Berechne den Betrag, der dafür heute zu 1,5 % angelegt werden muss.",
+      "Herr Brandt hat 28 100 € zu 3,5 % angelegt. Nach 4 Jahren soll noch ein Restbetrag von 9 100 € vorhanden sein. Berechne den Betrag, den er jeweils am Ende eines Jahres für die Miete der Studentenwohnung seines Sohnes entnehmen kann.",
+      "Herr Brandt hat für das Studium seiner Kinder bereits 5 000 € angespart und zahlt weitere 6 Jahre lang jeweils zu Beginn eines Jahres 2 000 € auf dasselbe Konto ein. Das Guthaben wird mit 2,5 % verzinst. Berechne das Guthaben am Ende der Laufzeit."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,00:0,05}",
@@ -257,10 +257,10 @@
   {
     "einleitung": "Das Hotel Seeblick legt Rücklagen für die Renovierung der Zimmer an und lässt verschiedene Anlagevarianten durchrechnen. Daneben prüft es, wie viel Kapital es für die Pacht des Seegrundstücks braucht.",
     "fragen": [
-      "Das Hotel Seeblick möchte in 5 Jahren für die Renovierung der Zimmer über 427 000 € verfügen und wird dafür jeweils am Jahresanfang 50 000 € einzahlen (1,75 %). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?",
-      "Das Hotel Seeblick hat 61 000 € zu 2,25 % angelegt. Nach 5 Jahren soll noch ein Restbetrag von 11 000 € vorhanden sein. Welchen Betrag kann es jeweils am Ende eines Jahres für die Pacht des Seegrundstücks entnehmen?",
-      "Das Hotel Seeblick hat 479 000 € zu 1,5 % angelegt und entnimmt daraus jeweils zu Beginn eines Jahres 18 000 € für die Pacht des Seegrundstücks. Nach wie vielen Jahren ist das Guthaben auf 237 000 € gesunken?",
-      "Das Hotel Seeblick verfügt über 647 000 €, die zu 5 % angelegt sind, und entnimmt daraus 18 Jahre lang jeweils am Jahresanfang 40 000 € für die Pacht des Seegrundstücks. Welcher Betrag ist danach noch vorhanden?"
+      "Das Hotel Seeblick möchte in 5 Jahren für die Renovierung der Zimmer über 427 000 € verfügen und wird dafür jeweils am Jahresanfang 50 000 € einzahlen (1,75 %). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
+      "Das Hotel Seeblick hat 61 000 € zu 2,25 % angelegt. Nach 5 Jahren soll noch ein Restbetrag von 11 000 € vorhanden sein. Berechne den Betrag, den es jeweils am Ende eines Jahres für die Pacht des Seegrundstücks entnehmen kann.",
+      "Das Hotel Seeblick hat 479 000 € zu 1,5 % angelegt und entnimmt daraus jeweils zu Beginn eines Jahres 18 000 € für die Pacht des Seegrundstücks. Berechne, nach wie vielen Jahren das Guthaben auf 237 000 € gesunken ist.",
+      "Das Hotel Seeblick verfügt über 647 000 €, die zu 5 % angelegt sind, und entnimmt daraus 18 Jahre lang jeweils am Jahresanfang 40 000 € für die Pacht des Seegrundstücks. Berechne den Betrag, der danach noch vorhanden ist."
     ],
     "antworten": [
       "{1:NUMERICAL:=149974,53:149,97}",
@@ -272,10 +272,10 @@
   {
     "einleitung": "Frau Dr. Ahrens kümmert sich um ihre private Altersvorsorge und prüft, wie sich verschiedene Anlagen entwickeln. Daneben prüft sie, wie viel Kapital sie als Zusatzrente im Ruhestand braucht.",
     "fragen": [
-      "Frau Dr. Ahrens hat für ihre private Altersvorsorge bereits 5 000 € angespart und zahlt weitere 10 Jahre lang jeweils am Ende eines Jahres 3 000 € auf dasselbe Konto ein. Das Guthaben wird mit 2,75 % verzinst. Wie hoch ist es am Ende der Laufzeit?",
-      "Frau Dr. Ahrens hat für ihre private Altersvorsorge 10 000 € zu 3,75 % angelegt und zahlt zusätzlich jeweils zum Jahresende 6 000 € ein. Nach wie vielen Jahren ist ein Guthaben von 124 600 € erreicht?",
-      "Frau Dr. Ahrens legt heute für ihre private Altersvorsorge 30 000 € zu 3,25 % an und möchte in 23 Jahren über 246 500 € verfügen. Welcher Betrag muss dafür zusätzlich jährlich nachschüssig eingezahlt werden?",
-      "Frau Dr. Ahrens möchte 11 Jahre lang jeweils zu Beginn eines Jahres 7 000 € als Zusatzrente im Ruhestand entnehmen und am Ende noch über 21 500 € verfügen. Welcher Betrag muss dafür heute zu 5 % angelegt werden?"
+      "Frau Dr. Ahrens hat für ihre private Altersvorsorge bereits 5 000 € angespart und zahlt weitere 10 Jahre lang jeweils am Ende eines Jahres 3 000 € auf dasselbe Konto ein. Das Guthaben wird mit 2,75 % verzinst. Berechne das Guthaben am Ende der Laufzeit.",
+      "Frau Dr. Ahrens hat für ihre private Altersvorsorge 10 000 € zu 3,75 % angelegt und zahlt zusätzlich jeweils zum Jahresende 6 000 € ein. Berechne, nach wie vielen Jahren ein Guthaben von 124 600 € erreicht ist.",
+      "Frau Dr. Ahrens legt heute für ihre private Altersvorsorge 30 000 € zu 3,25 % an und möchte in 23 Jahren über 246 500 € verfügen. Berechne den Betrag, der dafür zusätzlich jährlich nachschüssig eingezahlt werden muss.",
+      "Frau Dr. Ahrens möchte 11 Jahre lang jeweils zu Beginn eines Jahres 7 000 € als Zusatzrente im Ruhestand entnehmen und am Ende noch über 21 500 € verfügen. Berechne den Betrag, der dafür heute zu 5 % angelegt werden muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=40556,55:40,56}",
@@ -287,10 +287,10 @@
   {
     "einleitung": "Die Schülerfirma „Grüne Kiste“ verkauft Gemüsekisten und möchte ihre Überschüsse für die Anschaffung eines Lastenrads anlegen. Daneben prüft sie, wie viel Kapital sie für die Wartung des Lastenrads braucht.",
     "fragen": [
-      "Die Schülerfirma „Grüne Kiste“ verfügt über 740 €, die zu 2,75 % angelegt sind, und entnimmt daraus 4 Jahre lang jeweils zum Jahresende 150 € für die Wartung des Lastenrads. Welcher Betrag ist danach noch vorhanden?",
-      "Die Schülerfirma „Grüne Kiste“ hat 510 € zu 4,5 % angelegt. Nach 2 Jahren soll noch ein Restbetrag von 130 € vorhanden sein. Welchen Betrag kann sie jeweils am Jahresanfang für die Wartung des Lastenrads entnehmen?",
-      "Die Schülerfirma „Grüne Kiste“ hat 770 € zu 2,25 % angelegt und entnimmt daraus jeweils zu Beginn eines Jahres 200 € für die Wartung des Lastenrads. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?",
-      "Die Schülerfirma „Grüne Kiste“ möchte 3 Jahre lang jährlich nachschüssig 225 € für die Wartung des Lastenrads entnehmen und am Ende noch über 380 € verfügen. Welcher Betrag muss dafür heute zu 4,25 % angelegt werden?"
+      "Die Schülerfirma „Grüne Kiste“ verfügt über 740 €, die zu 2,75 % angelegt sind, und entnimmt daraus 4 Jahre lang jeweils zum Jahresende 150 € für die Wartung des Lastenrads. Berechne den Betrag, der danach noch vorhanden ist.",
+      "Die Schülerfirma „Grüne Kiste“ hat 510 € zu 4,5 % angelegt. Nach 2 Jahren soll noch ein Restbetrag von 130 € vorhanden sein. Berechne den Betrag, den sie jeweils am Jahresanfang für die Wartung des Lastenrads entnehmen kann.",
+      "Die Schülerfirma „Grüne Kiste“ hat 770 € zu 2,25 % angelegt und entnimmt daraus jeweils zu Beginn eines Jahres 200 € für die Wartung des Lastenrads. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
+      "Die Schülerfirma „Grüne Kiste“ möchte 3 Jahre lang jährlich nachschüssig 225 € für die Wartung des Lastenrads entnehmen und am Ende noch über 380 € verfügen. Berechne den Betrag, der dafür heute zu 4,25 % angelegt werden muss."
     ],
     "antworten": [
       "{1:NUMERICAL:=199,61:0,50}",

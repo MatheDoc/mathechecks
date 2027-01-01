@@ -31,24 +31,24 @@ from aufgaben.generators.finanzmathematik.szenarien import (
 )
 
 _T_RN = (
-    "{S} zahlt {n} Jahre lang {zp} {r} auf ein Konto ein, das mit {p} verzinst wird. Über welchen Betrag verfügt {pron} am Ende der Laufzeit?",
-    "{S} spart {zweck} und legt dafür {n} Jahre lang {zp} {r} zu {p} an. Wie hoch ist das Guthaben am Ende des letzten Jahres?",
+    "{S} zahlt {n} Jahre lang {zp} {r} auf ein Konto ein, das mit {p} verzinst wird. Berechne den Betrag, über den {pron} am Ende der Laufzeit verfügt.",
+    "{S} spart {zweck} und legt dafür {n} Jahre lang {zp} {r} zu {p} an. Berechne das Guthaben am Ende des letzten Jahres.",
 )
 _T_R0 = (
-    "{S} möchte {n} Jahre lang {zp} {r} {ze} entnehmen können. Welcher Betrag muss dafür heute zu {p} angelegt werden?",
-    "Um {n} Jahre lang {zp} {r} {ze} entnehmen zu können, legt {s} heute einen Betrag zu {p} an. Wie hoch muss dieser Betrag sein?",
+    "{S} möchte {n} Jahre lang {zp} {r} {ze} entnehmen können. Berechne den Betrag, der dafür heute zu {p} angelegt werden muss.",
+    "Um {n} Jahre lang {zp} {r} {ze} entnehmen zu können, legt {s} heute einen Betrag zu {p} an. Berechne, wie hoch dieser Betrag sein muss.",
 )
 _T_R_END = (
-    "{S} möchte nach {n} Jahren {zweck} über {rn} verfügen und zahlt dafür {zp} einen festen Betrag auf ein mit {p} verzinstes Konto ein. Wie hoch muss dieser Betrag sein?",
+    "{S} möchte nach {n} Jahren {zweck} über {rn} verfügen und zahlt dafür {zp} einen festen Betrag auf ein mit {p} verzinstes Konto ein. Berechne, wie hoch dieser Betrag sein muss.",
 )
 _T_R_BAR = (
-    "{S} legt heute {r0} zu {p} an und möchte daraus {n} Jahre lang {zp} einen gleich hohen Betrag {ze} entnehmen, sodass das Kapital am Ende aufgebraucht ist. Wie hoch ist dieser Betrag?",
+    "{S} legt heute {r0} zu {p} an und möchte daraus {n} Jahre lang {zp} einen gleich hohen Betrag {ze} entnehmen, sodass das Kapital am Ende aufgebraucht ist. Berechne diesen Betrag.",
 )
 _T_N_END = (
-    "{S} zahlt {zweck} {zp} {r} auf ein mit {p} verzinstes Konto ein. Nach wie vielen Jahren ist ein Guthaben von {rn} erreicht?",
+    "{S} zahlt {zweck} {zp} {r} auf ein mit {p} verzinstes Konto ein. Berechne, nach wie vielen Jahren ein Guthaben von {rn} erreicht ist.",
 )
 _T_N_BAR = (
-    "{S} legt {r0} zu {p} an und entnimmt daraus {zp} {r} {ze}. Wie viele Jahre lang kann {pron} diesen Betrag in voller Höhe entnehmen?",
+    "{S} legt {r0} zu {p} an und entnimmt daraus {zp} {r} {ze}. Berechne, wie viele Jahre lang {pron} diesen Betrag in voller Höhe entnehmen kann.",
 )
 
 

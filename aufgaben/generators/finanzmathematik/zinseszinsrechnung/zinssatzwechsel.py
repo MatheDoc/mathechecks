@@ -28,7 +28,7 @@ from aufgaben.generators.finanzmathematik.shared import (
 from aufgaben.generators.finanzmathematik.szenarien import Szenario, szenario_folge
 
 _TYPEN = ("kn", "k0", "p1", "p2", "n1", "n2")
-_Q_ZWISCHEN = "Wie hoch ist das Guthaben am Ende der ersten Zinsphase?"
+_Q_ZWISCHEN = "Berechne das Guthaben am Ende der ersten Zinsphase."
 
 
 class ZinssatzwechselGenerator(TaskGenerator):
@@ -64,7 +64,7 @@ class ZinssatzwechselGenerator(TaskGenerator):
             )
             return Task(
                 einleitung=intro,
-                fragen=[_Q_ZWISCHEN, f"Über welchen Betrag kann {pron} nach insgesamt {gesamt} Jahren verfügen?"],
+                fragen=[_Q_ZWISCHEN, f"Berechne den Betrag, über den {pron} nach insgesamt {gesamt} Jahren verfügen kann."],
                 antworten=[numerical_finanz_geld(k1), numerical_finanz_geld(k1 * q2**n2)],
             )
 
@@ -79,7 +79,7 @@ class ZinssatzwechselGenerator(TaskGenerator):
             )
             return Task(
                 einleitung=intro,
-                fragen=["Wie hoch war das Guthaben am Ende der ersten Zinsphase?", "Welcher Betrag wurde ursprünglich angelegt?"],
+                fragen=[_Q_ZWISCHEN, "Berechne den ursprünglich angelegten Betrag."],
                 antworten=[numerical_finanz_geld(k1), numerical_finanz_geld(k1 / q1**n1)],
             )
 
@@ -94,7 +94,7 @@ class ZinssatzwechselGenerator(TaskGenerator):
             )
             return Task(
                 einleitung=intro,
-                fragen=[_Q_ZWISCHEN, "Mit welchem Zinssatz wird das Kapital in der ersten Zinsphase verzinst?"],
+                fragen=[_Q_ZWISCHEN, "Berechne den Zinssatz der ersten Zinsphase."],
                 antworten=[numerical_finanz_geld(k1), numerical_finanz_zinssatz(p_of((k1 / k0) ** (1.0 / n1)))],
             )
 
@@ -109,7 +109,7 @@ class ZinssatzwechselGenerator(TaskGenerator):
             )
             return Task(
                 einleitung=intro,
-                fragen=[_Q_ZWISCHEN, "Mit welchem Zinssatz wird das Kapital in der zweiten Zinsphase verzinst?"],
+                fragen=[_Q_ZWISCHEN, "Berechne den Zinssatz der zweiten Zinsphase."],
                 antworten=[numerical_finanz_geld(k1), numerical_finanz_zinssatz(p_of((kn / k1) ** (1.0 / n2)))],
             )
 
@@ -126,7 +126,7 @@ class ZinssatzwechselGenerator(TaskGenerator):
             )
             return Task(
                 einleitung=intro,
-                fragen=[_Q_ZWISCHEN, "Wie viele Jahre dauert die erste Zinsphase?"],
+                fragen=[_Q_ZWISCHEN, "Berechne, wie viele Jahre die erste Zinsphase dauert."],
                 antworten=[numerical_finanz_geld(k1), numerical_finanz_laufzeit(n1_antwort)],
             )
 
@@ -143,6 +143,6 @@ class ZinssatzwechselGenerator(TaskGenerator):
         )
         return Task(
             einleitung=intro,
-            fragen=[_Q_ZWISCHEN, "Wie viele Jahre dauert die zweite Zinsphase?"],
+            fragen=[_Q_ZWISCHEN, "Berechne, wie viele Jahre die zweite Zinsphase dauert."],
             antworten=[numerical_finanz_geld(k1), numerical_finanz_laufzeit(n2_antwort)],
         )

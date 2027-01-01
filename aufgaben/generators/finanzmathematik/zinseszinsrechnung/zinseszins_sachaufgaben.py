@@ -30,20 +30,20 @@ from aufgaben.generators.finanzmathematik.shared import (
 from aufgaben.generators.finanzmathematik.szenarien import Szenario, szenario_folge
 
 _T_KN = (
-    "{S} legt {k0} zu einem Zinssatz von {p} an. Über welchen Betrag kann {pron} nach {n} verfügen?",
-    "{S} zahlt {k0} auf ein Festgeldkonto ein, das mit {p} jährlich verzinst wird. Wie hoch ist das Guthaben nach {n}?",
+    "{S} legt {k0} zu einem Zinssatz von {p} an. Berechne den Betrag, über den {pron} nach {n} verfügen kann.",
+    "{S} zahlt {k0} auf ein Festgeldkonto ein, das mit {p} jährlich verzinst wird. Berechne das Guthaben nach {n}.",
 )
 _T_K0 = (
-    "{S} möchte in {n} über {kn} verfügen. Welchen Betrag muss {pron} heute zu {p} anlegen?",
-    "{S} benötigt in {n} {kn} {zweck}. Welchen Betrag muss {pron} dafür heute zu {p} zurücklegen?",
+    "{S} möchte in {n} über {kn} verfügen. Berechne den Betrag, den {pron} heute zu {p} anlegen muss.",
+    "{S} benötigt in {n} {kn} {zweck}. Berechne den Betrag, den {pron} dafür heute zu {p} zurücklegen muss.",
 )
 _T_P = (
-    "{S} hat vor {n} einen Betrag von {k0} angelegt; heute beträgt das Guthaben {kn}. Mit welchem Zinssatz wurde das Kapital verzinst?",
-    "{S} hat {k0} angelegt. Nach {n} sind daraus {kn} geworden. Welcher jährliche Zinssatz liegt zugrunde?",
+    "{S} hat vor {n} einen Betrag von {k0} angelegt; heute beträgt das Guthaben {kn}. Berechne den Zinssatz, mit dem das Kapital verzinst wurde.",
+    "{S} hat {k0} angelegt. Nach {n} sind daraus {kn} geworden. Berechne den zugrunde liegenden jährlichen Zinssatz.",
 )
 _T_N = (
-    "{S} legt {k0} zu {p} an. Nach wie vielen Jahren ist das Kapital auf {kn} angewachsen?",
-    "{S} zahlt {k0} auf ein mit {p} verzinstes Konto ein und benötigt {kn} {zweck}. Wie lange muss das Geld angelegt bleiben?",
+    "{S} legt {k0} zu {p} an. Berechne, nach wie vielen Jahren das Kapital auf {kn} angewachsen ist.",
+    "{S} zahlt {k0} auf ein mit {p} verzinstes Konto ein und benötigt {kn} {zweck}. Berechne, wie lange das Geld angelegt bleiben muss.",
 )
 
 

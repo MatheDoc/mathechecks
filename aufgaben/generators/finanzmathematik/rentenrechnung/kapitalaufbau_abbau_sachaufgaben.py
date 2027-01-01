@@ -36,29 +36,29 @@ from aufgaben.generators.finanzmathematik.szenarien import (
 )
 
 _T_EN_AUF = (
-    "{S} hat {zweck} bereits {k0} angespart und zahlt weitere {n} Jahre lang {zp} {r} auf dasselbe Konto ein. Das Guthaben wird mit {p} verzinst. Wie hoch ist es am Ende der Laufzeit?",
+    "{S} hat {zweck} bereits {k0} angespart und zahlt weitere {n} Jahre lang {zp} {r} auf dasselbe Konto ein. Das Guthaben wird mit {p} verzinst. Berechne das Guthaben am Ende der Laufzeit.",
 )
 _T_EN_AB = (
-    "{S} verfügt über {k0}, die zu {p} angelegt sind, und entnimmt daraus {n} Jahre lang {zp} {r} {ze}. Welcher Betrag ist danach noch vorhanden?",
+    "{S} verfügt über {k0}, die zu {p} angelegt sind, und entnimmt daraus {n} Jahre lang {zp} {r} {ze}. Berechne den Betrag, der danach noch vorhanden ist.",
 )
 _T_K0_AUF = (
-    "{S} möchte in {n} Jahren {zweck} über {en} verfügen und wird dafür {zp} {r} einzahlen ({p}). Welcher Betrag muss zusätzlich heute einmalig angelegt werden?",
+    "{S} möchte in {n} Jahren {zweck} über {en} verfügen und wird dafür {zp} {r} einzahlen ({p}). Berechne den Betrag, der zusätzlich heute einmalig angelegt werden muss.",
 )
 _T_K0_AB = (
-    "{S} möchte {n} Jahre lang {zp} {r} {ze} entnehmen und am Ende noch über {en} verfügen. Welcher Betrag muss dafür heute zu {p} angelegt werden?",
+    "{S} möchte {n} Jahre lang {zp} {r} {ze} entnehmen und am Ende noch über {en} verfügen. Berechne den Betrag, der dafür heute zu {p} angelegt werden muss.",
 )
 _T_R_AUF = (
-    "{S} legt heute {zweck} {k0} zu {p} an und möchte in {n} Jahren über {en} verfügen. Welcher Betrag muss dafür zusätzlich {zp} eingezahlt werden?",
+    "{S} legt heute {zweck} {k0} zu {p} an und möchte in {n} Jahren über {en} verfügen. Berechne den Betrag, der dafür zusätzlich {zp} eingezahlt werden muss.",
 )
 _T_R_AB = (
-    "{S} hat {k0} zu {p} angelegt. Nach {n} Jahren soll noch ein Restbetrag von {en} vorhanden sein. Welchen Betrag kann {pron} {zp} {ze} entnehmen?",
+    "{S} hat {k0} zu {p} angelegt. Nach {n} Jahren soll noch ein Restbetrag von {en} vorhanden sein. Berechne den Betrag, den {pron} {zp} {ze} entnehmen kann.",
 )
 _T_N_AB = (
-    "{S} hat {k0} zu {p} angelegt und entnimmt daraus {zp} {r} {ze}. Nach wie vielen Jahren ist das Kapital vollständig aufgebraucht?",
-    "{S} hat {k0} zu {p} angelegt und entnimmt daraus {zp} {r} {ze}. Nach wie vielen Jahren ist das Guthaben auf {en} gesunken?",
+    "{S} hat {k0} zu {p} angelegt und entnimmt daraus {zp} {r} {ze}. Berechne, nach wie vielen Jahren das Kapital vollständig aufgebraucht ist.",
+    "{S} hat {k0} zu {p} angelegt und entnimmt daraus {zp} {r} {ze}. Berechne, nach wie vielen Jahren das Guthaben auf {en} gesunken ist.",
 )
 _T_N_AUF = (
-    "{S} hat {zweck} {k0} zu {p} angelegt und zahlt zusätzlich {zp} {r} ein. Nach wie vielen Jahren ist ein Guthaben von {en} erreicht?",
+    "{S} hat {zweck} {k0} zu {p} angelegt und zahlt zusätzlich {zp} {r} ein. Berechne, nach wie vielen Jahren ein Guthaben von {en} erreicht ist.",
 )
 
 

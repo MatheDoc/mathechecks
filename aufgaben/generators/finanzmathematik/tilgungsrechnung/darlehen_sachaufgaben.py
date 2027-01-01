@@ -38,24 +38,24 @@ _ANGEBOT = (
     "Die Bank bietet ein Annuitätendarlehen über {k0} zu {p} an, das in {n} vollständig getilgt sein soll.",
 )
 _T_A = (
-    "Wie hoch ist die jährliche Rate für Zins und Tilgung?",
-    "Welcher Betrag ist jedes Jahr an die Bank zu überweisen?",
+    "Berechne die jährliche Rate für Zins und Tilgung.",
+    "Berechne den Betrag, der jedes Jahr an die Bank zu überweisen ist.",
 )
 _T_ZG = (
-    "Wie viel Zinsen fallen über die gesamte Laufzeit an?",
-    "Was kostet das Darlehen insgesamt an Zinsen?",
+    "Berechne, wie viel Zinsen über die gesamte Laufzeit anfallen.",
+    "Berechne, was das Darlehen insgesamt an Zinsen kostet.",
 )
 _T_RK = (
-    "Wie hoch ist die Restschuld nach {k}?",
-    "Welcher Betrag ist nach der {k_ord}. Rate noch zu tilgen?",
+    "Berechne die Restschuld nach {k}.",
+    "Berechne den Betrag, der nach der {k_ord}. Rate noch zu tilgen ist.",
 )
 _T_N = (
-    "{S} überlegt, statt der vereinbarten Rate jährlich {a} zu zahlen. Nach wie vielen Jahren wäre das Darlehen dann getilgt?",
-    "Mit einer höheren Rate von {a} pro Jahr wäre {S_im} früher schuldenfrei. Wie lange würde die Rückzahlung dann dauern?",
+    "{S} überlegt, statt der vereinbarten Rate jährlich {a} zu zahlen. Berechne, nach wie vielen Jahren das Darlehen dann getilgt wäre.",
+    "Mit einer höheren Rate von {a} pro Jahr wäre {S_im} früher schuldenfrei. Berechne, wie lange die Rückzahlung dann dauern würde.",
 )
 _T_K0 = (
-    "Angenommen, {S_im} kann jährlich höchstens {a} aufbringen. Welche Darlehenssumme wäre bei gleichem Zinssatz und gleicher Laufzeit möglich?",
-    "Wie hoch dürfte die Darlehenssumme zu denselben Konditionen höchstens sein, wenn die jährliche Rate {a} nicht übersteigen soll?",
+    "Angenommen, {S_im} kann jährlich höchstens {a} aufbringen. Berechne die Darlehenssumme, die bei gleichem Zinssatz und gleicher Laufzeit möglich wäre.",
+    "Berechne, wie hoch die Darlehenssumme zu denselben Konditionen höchstens sein dürfte, wenn die jährliche Rate {a} nicht übersteigen soll.",
 )
 
 
