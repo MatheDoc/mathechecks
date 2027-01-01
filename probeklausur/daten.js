@@ -1857,8 +1857,8 @@ window.PROBEKLAUSUR = {
       "analysis__lineare-funktionen__01"
      ],
      "punkte": 3,
-     "text": "Bei einer Vase wurde die Höhe gemessen:\n\n$$\n\\begin{array}{l|cccc}\n\\text{Zeit in s} & 10 & 30 & 40 & 70 \\\\ \\hline\n\\text{Höhe in cm} & 3 & 8 & 10{,}5 & 15\n\\end{array}\n$$\n\nUntersuchen Sie, ob die Höhe linear von der Zeit abhängt, und beschreiben Sie eine Form der Vase, die zu den Messwerten passt.\n",
-     "loesung": "Zunahme je Sekunde: $\\frac{8-3}{30-10}=0{,}25$, $\\frac{10{,}5-8}{40-30}=0{,}25$ und $\\frac{15-10{,}5}{70-40}=0{,}15$ (1 P)\n\nDie Zunahme ist nicht überall gleich, der Zusammenhang ist nicht linear. (1 P)\n\nPassende Form: unten überall gleich breit, weiter oben breiter, denn dort steigt das Wasser langsamer. (1 P)\n"
+     "text": "Bei einer Vase wurde die Höhe gemessen:\n\n$$\n\\begin{array}{l|cccc}\n\\text{Zeit in s} & 10 & 30 & 40 & 70 \\\\ \\hline\n\\text{Höhe in cm} & 2{,}5 & 7{,}5 & 10 & 14{,}5\n\\end{array}\n$$\n\nUntersuchen Sie, ob die Höhe linear von der Zeit abhängt, und beschreiben Sie eine Form der Vase, die zu den Messwerten passt.\n",
+     "loesung": "Zunahme je Sekunde: $\\frac{7{,}5-2{,}5}{30-10}=0{,}25$, $\\frac{10-7{,}5}{40-30}=0{,}25$ und $\\frac{14{,}5-10}{70-40}=0{,}15$ (1 P)\n\nDie Zunahme ist nicht überall gleich, der Zusammenhang ist nicht linear. (1 P)\n\nPassende Form: unten überall gleich breit, weiter oben breiter, denn dort steigt das Wasser langsamer. (1 P)\n"
     }
    ]
   },
@@ -1879,7 +1879,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Begründen Sie, dass die Anzahl der Stäbchen bei Muster 1 linear von $n$ abhängt, und berechnen Sie die Anzahl für $n=20$.\n",
-     "loesung": "Mit jedem weiteren Quadrat kommen 3 Stäbchen dazu, denn eine Seite liegt schon. (1 P)\n\nDie Anzahl nimmt also immer um denselben Betrag zu und hängt linear von $n$ ab. (1 P)\n\nDas erste Quadrat braucht 4 Stäbchen: $4+19\\cdot3=61$ (1 P)\n\nAuch richtig: $3n+1$ mit $n=20$\n"
+     "loesung": "Mit jedem weiteren Quadrat kommen 3 Stäbchen dazu, denn eine Seite liegt schon. (1 P)\n\nDie Anzahl nimmt also immer um denselben Betrag zu und hängt linear von $n$ ab. (1 P)\n\nDas erste Quadrat braucht 4 Stäbchen: $4+19\\cdot3=61$ (1 P)\n\nAuch richtig: Anzahl $3n+1$, das ist ein linearer Term, $3\\cdot20+1=61$ (Term, Begründung und Ergebnis je ein Punkt)\n"
     },
     {
      "checks": [
@@ -1887,7 +1887,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Untersuchen Sie, ob auch bei Muster 2 die Anzahl der Stäbchen linear von $n$ abhängt.\n",
-     "loesung": "Für $n=1$ sind es 4 Stäbchen, für $n=2$ sind es 12 und für $n=3$ sind es 24. (1 P)\n\nErst kommen 8, dann 12 Stäbchen dazu. Die Anzahl hängt nicht linear von $n$ ab. (1 P)\n"
+     "loesung": "Für $n=1$ sind es 4 Stäbchen, für $n=2$ sind es 12 und für $n=3$ sind es 24. (1 P)\n\nErst kommen 8, dann 12 Stäbchen dazu. Die Anzahl hängt nicht linear von $n$ ab. (1 P)\n\nAuch richtig: Es gibt $n+1$ waagerechte und $n+1$ senkrechte Linien aus je $n$ Stäbchen, zusammen $2n(n+1)=2n^2+2n$. Wegen $n^2$ ist das nicht linear (Term und Folgerung je ein Punkt).\n"
     }
    ]
   },
@@ -1900,7 +1900,7 @@ window.PROBEKLAUSUR = {
    "aehnlich": [
     "waldkante-yb1-fallschirmsprung"
    ],
-   "einleitung": "Nele fährt mit dem Rad nach Hause. Das Diagramm zeigt ihre Entfernung von zu Hause in Abhängigkeit von der Zeit $t$ seit der Abfahrt.\n\n![Neles Entfernung von zu Hause](ya15-radtour.png){width=66 %}\n",
+   "einleitung": "Nele fährt mit dem Rad nach Hause. Das Diagramm zeigt ihre Entfernung von zu Hause in Abhängigkeit von der Zeit $t$ seit der Abfahrt. Ein Punkt des Graphen ist markiert.\n\n![Neles Entfernung von zu Hause](ya15-radtour.png){width=66 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -2001,7 +2001,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Bestimmen Sie, nach wie vielen Tagen beide noch gleich viele Seiten vor sich haben und wie viele Seiten das sind.\n",
-     "loesung": "Lea: $L(t)=-40t+400$ (1 P)\n\nAli: $A(t)=-25t+280$ (1 P)\n\n$-40t+400=-25t+280$ ergibt $15t=120$, also $t=8$. (1 P)\n\n$L(8)=80$: Nach 8 Tagen haben beide noch 80 Seiten vor sich. (1 P)\n\nAuch richtig: Lea hat zu Beginn 120 Seiten mehr vor sich und holt jeden Tag 15 Seiten auf, $120:15=8$.\n"
+     "loesung": "Lea: $L(t)=-40t+400$ (1 P)\n\nAli: $A(t)=-25t+280$ (1 P)\n\n$-40t+400=-25t+280$ ergibt $15t=120$, also $t=8$. (1 P)\n\n$L(8)=80$: Nach 8 Tagen haben beide noch 80 Seiten vor sich. (1 P)\n\nAuch richtig: Lea hat zu Beginn 120 Seiten mehr vor sich und holt jeden Tag 15 Seiten auf: $120:15=8$ Tage, dann sind noch $400-8\\cdot40=80$ Seiten übrig (Unterschied, Seiten je Tag, Tage und Restseiten je ein Punkt).\n"
     },
     {
      "checks": [
@@ -2044,6 +2044,58 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Jemand liest den Wert $0{,}3$ im Baumdiagramm so: „30 % aller Gäste leihen ein Gerät aus und besuchen das Café.“ Beurteilen Sie diese Aussage und geben Sie an, wie groß dieser Anteil tatsächlich ist.\n",
      "loesung": "Die Aussage ist falsch. (1 P)\n\nDie 30 % beziehen sich nur auf die Gäste, die ein Gerät ausleihen: Von diesen besuchen 30 % das Café. (1 P)\n\nVon allen Gästen sind es $0{,}4\\cdot0{,}3=0{,}12$, also 12 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za10-vier-pfadenden",
+   "kurz": "Pfadenden gegeben",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Von einem zweistufigen Zufallsexperiment mit den Ereignissen $A$ (erste Stufe) und $B$ (zweite Stufe) sind drei Pfadenden bekannt: $P(A\\cap B)=0{,}45$, $P(A\\cap\\overline{B})=0{,}05$ und $P(\\overline{A}\\cap B)=0{,}1$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie das zugehörige Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Viertes Pfadende: $P(\\overline{A}\\cap\\overline{B})=1-0{,}45-0{,}05-0{,}1=0{,}4$ (1 P)\n\nErste Stufe: $P(A)=0{,}45+0{,}05=0{,}5$ und $P(\\overline{A})=0{,}5$ (1 P)\n\nNach $A$ zu $B$: $\\frac{0{,}45}{0{,}5}=0{,}9$, zu $\\overline{B}$: $0{,}1$ (1 P)\n\nNach $\\overline{A}$ zu $B$: $\\frac{0{,}1}{0{,}5}=0{,}2$, zu $\\overline{B}$: $0{,}8$ (1 P)\n\n![Baumdiagramm zur Lösung](za10-vier-pfadenden-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 2,
+     "text": "In einem anderen Baumdiagramm sind die Werte für $P(\\overline{A}\\cap B)$ und $P(\\overline{A}\\cap\\overline{B})$ vertauscht, die beiden übrigen Pfadenden sind gleich geblieben. Geben Sie an, welche Wahrscheinlichkeiten an den Ästen sich dadurch ändern und welche neuen Werte sie haben, und begründen Sie, warum die anderen gleich bleiben.\n",
+     "loesung": "Nur die beiden Äste nach $\\overline{A}$ ändern sich: Zu $B$ gehört jetzt $0{,}8$, zu $\\overline{B}$ gehört $0{,}2$. (1 P)\n\nDie Summen $P(A)=0{,}5$ und $P(\\overline{A})=0{,}5$ und die Pfadenden nach $A$ sind gleich geblieben, deshalb auch alle anderen Äste. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za14-tanzschule",
+   "kurz": "Tanzschule",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Eine Tanzschule unterrichtet 200 Jugendliche. 30 Jugendliche besuchen den Hip-Hop-Kurs ($K$) und treten beim Sommerfest auf ($S$). 20 Jugendliche besuchen den Hip-Hop-Kurs und treten nicht auf. Insgesamt treten 60 Jugendliche auf.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 5,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Den Hip-Hop-Kurs besuchen $30+20=50$ Jugendliche: $P(K)=\\frac{50}{200}=0{,}25$ und $P(\\overline{K})=0{,}75$ (1 P)\n\n$P(K\\cap S)=\\frac{30}{200}=0{,}15$ und $P(K\\cap\\overline{S})=\\frac{20}{200}=0{,}1$ (1 P)\n\nNach $K$ zu $S$: $\\frac{30}{50}=0{,}6$, zu $\\overline{S}$: $0{,}4$ (1 P)\n\n$P(\\overline{K}\\cap S)=\\frac{60-30}{200}=0{,}15$ und $P(\\overline{K}\\cap\\overline{S})=0{,}75-0{,}15=0{,}6$ (1 P)\n\nNach $\\overline{K}$ zu $S$: $\\frac{30}{150}=0{,}2$, zu $\\overline{S}$: $0{,}8$ (1 P)\n\n![Baumdiagramm zur Lösung](za14-tanzschule-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie den Anteil der Jugendlichen, die entweder den Hip-Hop-Kurs besuchen oder beim Sommerfest auftreten, aber nicht beides.\n",
+     "loesung": "Kurs ohne Auftritt: 20 Jugendliche, Auftritt ohne Kurs: $60-30=30$ Jugendliche (1 P)\n\n$\\frac{20+30}{200}=0{,}25$, also 25 % (1 P)\n\nAuch richtig: $0{,}1+0{,}15=0{,}25$ (Ansatz und Ergebnis je ein Punkt).\n"
     }
    ]
   },
@@ -4187,7 +4239,7 @@ window.PROBEKLAUSUR = {
       "analysis__lineare-funktionen__02"
      ],
      "punkte": 2,
-     "text": "Eine der drei Geraden hat die Gleichung $y=cx-c$ mit einer Zahl $c\\ne0$. Bestimmen Sie, welche der Geraden dafür infrage kommen.\n",
+     "text": "Eine Gerade hat die Gleichung $y=cx-c$, dabei ist $c$ eine Zahl ungleich $0$. Bestimmen Sie, welche der drei abgebildeten Geraden das sein können.\n",
      "loesung": "Die Steigung ist $c$, der $y$-Achsenabschnitt ist $-c$. Beide haben verschiedene Vorzeichen. (1 P)\n\nDas trifft auf $B$ und auf $C$ zu, auf $A$ nicht. (1 P)\n\nAuch richtig: Die Nullstelle ist $1$, also positiv. Nur $B$ und $C$ schneiden die $x$-Achse rechts vom Ursprung.\n"
     }
    ]
@@ -4228,7 +4280,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 2,
    "firma": false,
-   "einleitung": "Das Diagramm zeigt einen Ausschnitt des Graphen einer linearen Funktion $f$. Die $y$-Achse ist nicht zu sehen.\n\n![Ausschnitt des Graphen von $f$](ya14-ausschnitt-einer-geraden.png){width=58 %}\n",
+   "einleitung": "Das Diagramm zeigt einen Ausschnitt des Graphen einer linearen Funktion $f$.\n\n![Ausschnitt des Graphen von $f$](ya14-ausschnitt-einer-geraden.png){width=58 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -4244,7 +4296,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Bestimmen Sie die Funktionsgleichung von $f$.\n",
-     "loesung": "Zum Beispiel von $(6\\mid7)$ nach $(10\\mid1)$: $m=\\frac{1-7}{10-6}=-1{,}5$ (1 P)\n\n$7=-1{,}5\\cdot6+b$, also $b=16$ (1 P)\n\n$f(x)=-1{,}5x+16$ (1 P)\n"
+     "loesung": "Zum Beispiel von $(4\\mid10)$ nach $(8\\mid4)$: $m=\\frac{4-10}{8-4}=-1{,}5$ (1 P)\n\n$10=-1{,}5\\cdot4+b$, also $b=16$ (1 P)\n\n$f(x)=-1{,}5x+16$ (1 P)\n"
     }
    ]
   },
@@ -4260,9 +4312,9 @@ window.PROBEKLAUSUR = {
      "checks": [
       "analysis__lineare-funktionen__04"
      ],
-     "punkte": 3,
+     "punkte": 4,
      "text": "Bestimmen Sie die Funktionsgleichungen von $f$ und $g$.\n",
-     "loesung": "Die Schrittweite ist $2$: $f$ hat die Steigung $\\frac32=1{,}5$, $g$ hat die Steigung $\\frac{-4}{2}=-2$. (1 P)\n\nEinen Schritt zurück: $f(0)=4-3=1$, also $f(x)=1{,}5x+1$ (1 P)\n\n$g(0)=5+4=9$, also $g(x)=-2x+9$ (1 P)\n"
+     "loesung": "Die Schrittweite ist $2$: $f$ hat die Steigung $\\frac32=1{,}5$. (1 P)\n\n$g$ hat die Steigung $\\frac{-4}{2}=-2$. (1 P)\n\nEinen Schritt zurück: $f(0)=4-3=1$, also $f(x)=1{,}5x+1$ (1 P)\n\n$g(0)=5+4=9$, also $g(x)=-2x+9$ (1 P)\n"
     },
     {
      "checks": [
@@ -4290,8 +4342,8 @@ window.PROBEKLAUSUR = {
       "analysis__lineare-funktionen__05"
      ],
      "punkte": 3,
-     "text": "Eine Gerade verläuft durch die Punkte $A(-6\\mid-1)$ und $B(3\\mid5)$. Bestimmen Sie ihre Gleichung.\n",
-     "loesung": "$m=\\frac{5-(-1)}{3-(-6)}=\\frac69=\\frac23$ (1 P)\n\n$5=\\frac23\\cdot3+b$, also $b=3$ (1 P)\n\n$y=\\frac23x+3$ (1 P)\n"
+     "text": "Eine Gerade verläuft durch die Punkte $A(-4\\mid-3)$ und $B(4\\mid7)$. Bestimmen Sie ihre Gleichung.\n",
+     "loesung": "$m=\\frac{7-(-3)}{4-(-4)}=\\frac{10}{8}=1{,}25$ (1 P)\n\n$7=1{,}25\\cdot4+b$, also $b=2$ (1 P)\n\n$y=1{,}25x+2$ (1 P)\n"
     },
     {
      "checks": [
@@ -4383,7 +4435,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 1,
      "text": "Geben Sie an, für welchen Wert von $m$ sich die Graphen von $f$ und $h$ nicht schneiden.\n",
-     "loesung": "Für $m=0{,}5$, dann sind die Graphen parallel. (1 P)\n"
+     "loesung": "Für $m=0{,}5$: Die Steigungen sind dann gleich, die $y$-Achsenabschnitte $4$ und $8$ aber verschieden. Die Graphen sind parallel. (1 P)\n"
     }
    ]
   },
@@ -4430,7 +4482,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Beide fahren gleichzeitig los. Bestimmen Sie, nach welcher Zeit und wie weit von $P$ entfernt sie sich treffen.\n",
-     "loesung": "Entfernung von $P$ in km nach $t$ Stunden: Jonas $J(t)=15t$ (1 P)\n\nSelma: $S(t)=-25t+60$ (1 P)\n\n$15t=-25t+60$ ergibt $40t=60$, also $t=1{,}5$. (1 P)\n\n$J(1{,}5)=22{,}5$: Sie treffen sich nach 1,5 Stunden, 22,5 km von $P$ entfernt. (1 P)\n\nAuch richtig: Beide kommen sich in jeder Stunde 40 km näher, $60:40=1{,}5$.\n"
+     "loesung": "Entfernung von $P$ in km nach $t$ Stunden: Jonas $J(t)=15t$ (1 P)\n\nSelma: $S(t)=-25t+60$ (1 P)\n\n$15t=-25t+60$ ergibt $40t=60$, also $t=1{,}5$. (1 P)\n\n$J(1{,}5)=22{,}5$: Sie treffen sich nach 1,5 Stunden, 22,5 km von $P$ entfernt. (1 P)\n\nAuch richtig: Beide kommen sich in jeder Stunde 40 km näher: $60:40=1{,}5$ Stunden. Jonas ist dann $1{,}5\\cdot15=22{,}5$ km gefahren (40 km je Stunde zwei Punkte, Zeit und Entfernung je ein Punkt).\n"
     },
     {
      "checks": [
@@ -4685,6 +4737,127 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-za12-gluecksrad-und-beutel",
+   "kurz": "Glücksrad und zwei Beutel",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Auf einem Stadtteilfest dreht man zuerst ein Glücksrad. Es zeigt mit der Wahrscheinlichkeit $\\frac14$ „links“, sonst „rechts“. Danach zieht man ohne hinzusehen einen Spielchip aus dem angezeigten Beutel. Im linken Beutel sind 5 Chips, davon ist einer golden. Im rechten Beutel sind ebenfalls 5 Chips, davon sind 4 golden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie das Spiel in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "$L$: linker Beutel, $C$: goldener Chip. Erste Stufe: $P(L)=0{,}25$ und $P(\\overline{L})=0{,}75$ (1 P)\n\nZweite Stufe: nach $L$ zu $C$: $\\frac15=0{,}2$, zu $\\overline{C}$: $0{,}8$; nach $\\overline{L}$ zu $C$: $\\frac45=0{,}8$, zu $\\overline{C}$: $0{,}2$ (1 P)\n\n$P(L\\cap C)=0{,}05$ und $P(L\\cap\\overline{C})=0{,}2$ (1 P)\n\n$P(\\overline{L}\\cap C)=0{,}6$ und $P(\\overline{L}\\cap\\overline{C})=0{,}15$ (1 P)\n\nAuch richtig: Werte als Brüche.\n\n![Baumdiagramm zur Lösung](za12-gluecksrad-und-beutel-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Jemand sagt: „In beiden Beuteln zusammen sind 5 von 10 Chips golden. Also zieht man mit einer Wahrscheinlichkeit von 50 % einen goldenen Chip.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "$P(C)=\\frac14\\cdot\\frac15+\\frac34\\cdot\\frac45$ (1 P)\n\n$P(C)=0{,}05+0{,}6=0{,}65$, die Aussage ist falsch. (1 P)\n\nDie Rechnung würde nur stimmen, wenn beide Beutel gleich oft gewählt würden. Der rechte Beutel mit vielen goldenen Chips wird aber dreimal so oft gewählt. (1 P)\n\nAuch richtig, ohne Rechnung: Bei gleich häufiger Wahl der Beutel wären es 50 %. Der rechte Beutel wird aber häufiger gewählt und enthält mehr goldene Chips, also sind es mehr als 50 % (je Gedanke ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za13-lesekreis",
+   "kurz": "Lesekreis",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-zb5-haustiere",
+    "waldkante-zb8-bergbahn"
+   ],
+   "einleitung": "Ein Lesekreis bespricht jeden Monat ein Buch. Betrachtet werden die Ereignisse $Z$: „Ein Mitglied hat das Buch zu Ende gelesen“ und $T$: „Ein Mitglied kommt zum Treffen“.\n\n![Baumdiagramm zum Lesekreis](za13-lesekreis.png){width=58 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Beschreiben Sie zu jedem Term ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit damit berechnet wird.\n\n1. $0{,}7\\cdot0{,}1$\n2. $0{,}7\\cdot0{,}9+0{,}3\\cdot0{,}6$\n",
+     "loesung": "Zu 1: Das Mitglied hat das Buch zu Ende gelesen, kommt aber nicht zum Treffen. (1 P)\n\nZu 2: Der erste Summand steht für „zu Ende gelesen und beim Treffen“, der zweite für „nicht zu Ende gelesen und nicht beim Treffen“. (1 P)\n\nEreignis: Das Mitglied hat das Buch zu Ende gelesen und kommt zum Treffen, oder es trifft beides nicht zu. (1 P)\n\nWird das Ereignis zu 2 direkt richtig beschrieben: beide Punkte.\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass ein Mitglied das Buch nicht zu Ende gelesen hat oder nicht zum Treffen kommt (oder beides).\n",
+     "loesung": "Gegenereignis: zu Ende gelesen und beim Treffen, $0{,}7\\cdot0{,}9=0{,}63$ (1 P)\n\n$1-0{,}63=0{,}37$ (1 P)\n\nAuch richtig: $0{,}07+0{,}12+0{,}18=0{,}37$ oder $0{,}3+0{,}7\\cdot0{,}1=0{,}37$ (Ansatz und Ergebnis je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za15-heisse-getraenke",
+   "kurz": "Heiße Getränke",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Ein Café wertet aus, welche Getränke zum Mitnehmen verkauft werden ($M$) und welche heiß sind ($H$).\n\n![Baumdiagramm zu den verkauften Getränken](za15-heisse-getraenke.png){width=55 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01",
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeiten an den vier Pfadenden und den Anteil der heißen Getränke an allen verkauften Getränken.\n",
+     "loesung": "$P(M\\cap H)=0{,}3\\cdot0{,}9=0{,}27$ und $P(M\\cap\\overline{H})=0{,}3\\cdot0{,}1=0{,}03$ (1 P)\n\n$P(\\overline{M}\\cap H)=0{,}7\\cdot0{,}6=0{,}42$ und $P(\\overline{M}\\cap\\overline{H})=0{,}7\\cdot0{,}4=0{,}28$ (1 P)\n\n$P(H)=0{,}27+0{,}42=0{,}69$, also 69 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 2,
+     "text": "Der Anteil der Getränke zum Mitnehmen schwankt von Tag zu Tag, die Werte an den Ästen der zweiten Stufe bleiben gleich. Erläutern Sie, warum der Anteil der heißen Getränke trotzdem nie unter 60 % und nie über 90 % liegt.\n",
+     "loesung": "Werden gar keine Getränke zum Mitnehmen verkauft, sind 60 % heiß, werden nur Getränke zum Mitnehmen verkauft, sind es 90 %. (1 P)\n\nSonst mischen sich beide Gruppen. Der Anteil liegt dann dazwischen, und zwar umso höher, je mehr Getränke zum Mitnehmen verkauft werden. (1 P)\n\nAuch richtig: $P(H)=0{,}9p+0{,}6\\cdot(1-p)=0{,}6+0{,}3p$ liegt für $0\\le p\\le1$ zwischen $0{,}6$ und $0{,}9$ (Term und Folgerung je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za16-mit-oder-ohne-zuruecklegen",
+   "kurz": "Mit oder ohne Zurücklegen",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-za5-teebeutel",
+    "waldkante-zb6-batterien"
+   ],
+   "einleitung": "In einem Becher stecken 5 Filzstifte, die gleich aussehen. 4 davon schreiben noch, einer ist eingetrocknet. Es wird zweimal nacheinander zufällig ein Stift gezogen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Wahrscheinlichkeit, dass beide gezogenen Stifte noch schreiben,\n\n1. wenn der erste Stift zurückgelegt wird,\n2. wenn der erste Stift nicht zurückgelegt wird.\n",
+     "loesung": "Zu 1: $\\frac45\\cdot\\frac45=\\frac{16}{25}=0{,}64$ (1 P)\n\nZu 2: $\\frac45\\cdot\\frac34=\\frac{12}{20}=0{,}6$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, ob die Wahrscheinlichkeit, genau einmal den eingetrockneten Stift zu ziehen, mit oder ohne Zurücklegen größer ist.\n",
+     "loesung": "Mit Zurücklegen: $2\\cdot\\frac45\\cdot\\frac15=\\frac{8}{25}=0{,}32$ (1 P)\n\nOhne Zurücklegen: $\\frac45\\cdot\\frac14+\\frac15\\cdot1=\\frac15+\\frac15=0{,}4$ (1 P)\n\nOhne Zurücklegen ist sie größer. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "In einer großen Kiste liegen 500 Filzstifte, 400 davon schreiben noch. Auch hier wird zweimal gezogen. Begründen Sie, warum es für die Wahrscheinlichkeiten kaum eine Rolle spielt, ob der erste Stift zurückgelegt wird.\n",
+     "loesung": "Ohne Zurücklegen ist beim zweiten Zug nur ein Stift von 500 weniger in der Kiste. (1 P)\n\nDer Anteil der Stifte, die noch schreiben, ändert sich dadurch fast nicht: $\\frac{399}{499}$ oder $\\frac{400}{499}$ statt $\\frac{400}{500}$. Die Wahrscheinlichkeiten sind also fast gleich. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-za2-parkhaus",
    "kurz": "Parkhaus",
    "teil": "A",
@@ -4802,6 +4975,99 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Eine Kollegin meint: „Die Beschäftigten aus dem Büro gehen am seltensten in die Kantine. Also kommen auch die meisten, die nicht in der Kantine essen, aus dem Büro.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Nicht in der Kantine essen, bezogen auf alle Beschäftigten: Büro $0{,}2\\cdot0{,}55=0{,}11$, Lager $0{,}3\\cdot0{,}4=0{,}12$, Fertigung $0{,}5\\cdot0{,}3=0{,}15$ (1 P)\n\nDie Schlussfolgerung ist falsch: Die meisten kommen aus der Fertigung. (1 P)\n\nIm Büro ist zwar der Anteil derer, die nicht in der Kantine essen, mit 55 % am größten, dort arbeiten aber viel weniger Menschen. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za7-repair-cafe",
+   "kurz": "Repair-Café",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-zb1-kundenanfragen"
+   ],
+   "einleitung": "In einem Repair-Café werden defekte Gegenstände repariert. 60 % der mitgebrachten Gegenstände sind Elektrogeräte ($E$). 42 % aller Gegenstände sind Elektrogeräte und können repariert werden ($R$). 6 % aller Gegenstände sind keine Elektrogeräte und können nicht repariert werden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "$P(E)=0{,}6$ und $P(\\overline{E})=0{,}4$, gegebene Pfadenden: $P(E\\cap R)=0{,}42$ und $P(\\overline{E}\\cap\\overline{R})=0{,}06$ (1 P)\n\nNach $E$ zu $R$: $\\frac{0{,}42}{0{,}6}=0{,}7$, zu $\\overline{R}$: $0{,}3$ (1 P)\n\nNach $\\overline{E}$ zu $\\overline{R}$: $\\frac{0{,}06}{0{,}4}=0{,}15$, zu $R$: $0{,}85$ (1 P)\n\n$P(E\\cap\\overline{R})=0{,}18$ und $P(\\overline{E}\\cap R)=0{,}34$ (1 P)\n\n![Baumdiagramm zur Lösung](za7-repair-cafe-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02",
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Durch eine Schulung sollen künftig 82 % aller Gegenstände repariert werden können. Die Schulung wirkt sich nur auf Elektrogeräte aus. Bestimmen Sie, welcher Anteil der Elektrogeräte dann repariert werden muss.\n",
+     "loesung": "Die übrigen Gegenstände tragen weiterhin $0{,}4-0{,}06=0{,}34$ bei. (1 P)\n\n$0{,}6x+0{,}34=0{,}82$ (1 P)\n\n$0{,}6x=0{,}48$, also $x=0{,}8$: 80 % der Elektrogeräte (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za8-fehler-im-baumdiagramm",
+   "kurz": "Fehler im Baumdiagramm",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Gegeben sind zwei Baumdiagramme, in denen jeweils genau ein Wert falsch ist. Das erste ist abgebildet:\n\n![Baumdiagramm mit einem falschen Wert](za8-fehler-im-baumdiagramm.png){width=55 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01",
+      "stochastik__mehrstufige-zufallsexperimente__02"
+     ],
+     "punkte": 3,
+     "text": "Im abgebildeten Baumdiagramm ist ein Wert an den Ästen falsch. Die Pfadenden sind richtig: $P(A\\cap B)=0{,}14$, $P(A\\cap\\overline{B})=0{,}56$, $P(\\overline{A}\\cap B)=0{,}18$ und $P(\\overline{A}\\cap\\overline{B})=0{,}12$. Finden Sie den falschen Wert, begründen Sie Ihre Wahl und geben Sie den richtigen Wert an.\n",
+     "loesung": "Die beiden Äste nach $\\overline{A}$ ergeben zusammen $0{,}5+0{,}4=0{,}9$ statt 1. Einer von ihnen ist falsch. (1 P)\n\n$0{,}3\\cdot0{,}4=0{,}12$ passt zum Pfadende, $0{,}3\\cdot0{,}5=0{,}15$ passt nicht zu $0{,}18$. Falsch ist also die $0{,}5$ am Ast von $\\overline{A}$ nach $B$. (1 P)\n\nRichtig ist $1-0{,}4=0{,}6$, denn $0{,}3\\cdot0{,}6=0{,}18$. (1 P)\n\nAuch richtig: nur die Produkte prüfen, $0{,}3\\cdot0{,}5=0{,}15\\ne0{,}18$, und dann $\\frac{0{,}18}{0{,}3}=0{,}6$ berechnen (falscher Wert, Begründung und richtiger Wert je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01",
+      "stochastik__mehrstufige-zufallsexperimente__02"
+     ],
+     "punkte": 3,
+     "text": "Das zweite Baumdiagramm gehört zu den Ereignissen $C$ und $D$. Die Werte an den Ästen sind richtig, darunter $P(C)=0{,}5$ und der Wert $0{,}4$ am Ast von $\\overline{C}$ nach $D$. An den Pfadenden steht:\n\n$$\n\\begin{array}{c|c|c|c}\nP(C\\cap D) & P(C\\cap\\overline{D}) & P(\\overline{C}\\cap D) & P(\\overline{C}\\cap\\overline{D}) \\\\ \\hline\n0{,}1 & 0{,}4 & 0{,}2 & 0{,}4\n\\end{array}\n$$\n\nBestimmen Sie, welches Pfadende falsch ist, und geben Sie den richtigen Wert an.\n",
+     "loesung": "Die Pfadenden nach $\\overline{C}$ müssen zusammen $P(\\overline{C})=0{,}5$ ergeben, es sind aber $0{,}6$. Die Pfadenden nach $C$ passen: $0{,}1+0{,}4=0{,}5$. (1 P)\n\n$P(\\overline{C}\\cap D)=0{,}5\\cdot0{,}4=0{,}2$ ist richtig, also ist $P(\\overline{C}\\cap\\overline{D})=0{,}4$ falsch. (1 P)\n\nRichtig ist $0{,}5\\cdot0{,}6=0{,}3$. (1 P)\n\nAuch richtig: Alle vier Pfadenden ergeben zusammen $1{,}1$ statt 1. Da die anderen drei passen, ist das letzte um $0{,}1$ zu groß (Summe, falsches Pfadende und richtiger Wert je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-za9-kann-das-stimmen",
+   "kurz": "Passen die Angaben?",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Drei Jugendherbergen haben erfasst, welche Gäste mit der Bahn anreisen ($B$) und welche ein Fahrrad leihen ($L$). In den Berichten kann sich ein Fehler eingeschlichen haben.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02"
+     ],
+     "punkte": 2,
+     "text": "Erste Jugendherberge: „30 % der Gäste reisen mit der Bahn an. 36 % aller Gäste reisen mit der Bahn an und leihen ein Fahrrad.“ Begründen Sie, dass diese Angaben nicht zusammenpassen.\n",
+     "loesung": "Wer mit der Bahn anreist und ein Fahrrad leiht, gehört auch zu den Gästen, die mit der Bahn anreisen. (1 P)\n\nDer Anteil kann also höchstens 30 % betragen, 36 % sind nicht möglich. (1 P)\n\nAuch richtig: Am Ast von $B$ nach $L$ stünde $\\frac{0{,}36}{0{,}3}=1{,}2$, das ist größer als 1 (Ansatz und Begründung je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02",
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 3,
+     "text": "Zweite Jugendherberge: „40 % der Gäste reisen mit der Bahn an. 10 % aller Gäste reisen mit der Bahn an und leihen ein Fahrrad. Insgesamt leihen 40 % aller Gäste ein Fahrrad.“ Zeigen Sie, dass diese Angaben zusammenpassen, indem Sie die Wahrscheinlichkeiten an allen Ästen eines Baumdiagramms bestimmen.\n",
+     "loesung": "Erste Stufe: $0{,}4$ und $0{,}6$; nach $B$ zu $L$: $\\frac{0{,}1}{0{,}4}=0{,}25$, zu $\\overline{L}$: $0{,}75$ (1 P)\n\n$P(\\overline{B}\\cap L)=0{,}4-0{,}1=0{,}3$ (1 P)\n\nNach $\\overline{B}$ zu $L$: $\\frac{0{,}3}{0{,}6}=0{,}5$, zu $\\overline{L}$: $0{,}5$. Alle Werte liegen zwischen 0 und 1, die Angaben passen zusammen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 2,
+     "text": "Dritte Jugendherberge: „20 % der Gäste reisen mit der Bahn an. Von den übrigen Gästen leiht die Hälfte ein Fahrrad. Insgesamt leihen 70 % aller Gäste ein Fahrrad.“ Untersuchen Sie, ob diese Angaben zusammenpassen.\n",
+     "loesung": "$P(\\overline{B}\\cap L)=0{,}8\\cdot0{,}5=0{,}4$ (1 P)\n\nSelbst wenn alle Bahnreisenden ein Fahrrad leihen, sind es höchstens $0{,}4+0{,}2=0{,}6$. Die Angaben passen nicht zusammen. (1 P)\n\nAuch richtig: $P(B\\cap L)=0{,}7-0{,}4=0{,}3$ ist größer als $P(B)=0{,}2$ (Ansatz und Folgerung je ein Punkt).\n"
     }
    ]
   },
@@ -6588,6 +6854,40 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-za11-baum-mit-parameter",
+   "kurz": "Baum mit Parameter",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Im Baumdiagramm steht $p$ für eine Zahl zwischen 0 und 1.\n\n![Baumdiagramm mit dem Parameter p](za11-baum-mit-parameter.png){width=55 %}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie die Wahrscheinlichkeiten an den vier Pfadenden in Abhängigkeit von $p$ an.\n",
+     "loesung": "$P(A\\cap B)=0{,}5p$ und $P(A\\cap\\overline{B})=0{,}5\\cdot(1-p)$ (1 P)\n\n$P(\\overline{A}\\cap B)=0{,}5\\cdot(1-p)$ und $P(\\overline{A}\\cap\\overline{B})=0{,}5p$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 2,
+     "text": "Zeigen Sie, dass $P(B)$ nicht von $p$ abhängt.\n",
+     "loesung": "$P(B)=0{,}5\\cdot p+0{,}5\\cdot(1-p)$ (1 P)\n\n$P(B)=0{,}5p+0{,}5-0{,}5p=0{,}5$ für jedes $p$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 3,
+     "text": "Nun wird auf der ersten Stufe $P(A)=0{,}2$ und $P(\\overline{A})=0{,}8$ gesetzt, die zweite Stufe bleibt gleich. Bestimmen Sie $p$ so, dass $P(B)=0{,}41$ gilt.\n",
+     "loesung": "$0{,}2p+0{,}8\\cdot(1-p)=0{,}41$ (1 P)\n\n$0{,}8-0{,}6p=0{,}41$, also $0{,}6p=0{,}39$ (1 P)\n\n$p=0{,}65$ (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-za5-teebeutel",
    "kurz": "Teebeutel",
    "teil": "A",
@@ -8342,6 +8642,44 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-zb11-open-air-kino",
+   "kurz": "Open-Air-Kino",
+   "teil": "B",
+   "anspruch": 1,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-wa3-wetterbericht"
+   ],
+   "einleitung": "Ein Open-Air-Kino zeigt im Sommer jeden Abend einen Film. An 30 % der Tage sagt der Wetterdienst Regen voraus ($R$). Dann wird die Vorstellung mit einer Wahrscheinlichkeit von 62 % abgesagt ($X$). Ist kein Regen vorausgesagt, wird sie mit einer Wahrscheinlichkeit von 5 % abgesagt, zum Beispiel wegen Sturm.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Erste Stufe: $P(R)=0{,}3$ und $P(\\overline{R})=0{,}7$ (1 P)\n\nZweite Stufe: nach $R$ $0{,}62$ und $0{,}38$, nach $\\overline{R}$ $0{,}05$ und $0{,}95$ (1 P)\n\n$P(R\\cap X)=0{,}186$ und $P(R\\cap\\overline{X})=0{,}114$ (1 P)\n\n$P(\\overline{R}\\cap X)=0{,}035$ und $P(\\overline{R}\\cap\\overline{X})=0{,}665$ (1 P)\n\n![Baumdiagramm zur Lösung](zb11-open-air-kino-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01",
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "In einer Saison sind 60 Vorstellungen geplant. Berechnen Sie, mit wie vielen Absagen das Kino rechnen muss.\n",
+     "loesung": "$P(X)=0{,}3\\cdot0{,}62+0{,}7\\cdot0{,}05$ (1 P)\n\n$P(X)=0{,}221$ (1 P)\n\n$60\\cdot0{,}221=13{,}26$, also etwa 13 Absagen (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 3,
+     "text": "In einer anderen Stadt ist an 25 % der Tage Regen vorausgesagt. Ist kein Regen vorausgesagt, wird eine Vorstellung dort mit einer Wahrscheinlichkeit von 4 % abgesagt. Insgesamt werden 16 % aller Vorstellungen abgesagt. Berechnen Sie, mit welcher Wahrscheinlichkeit eine Vorstellung abgesagt wird, wenn Regen vorausgesagt ist.\n",
+     "loesung": "Ohne Voraussage von Regen: $0{,}75\\cdot0{,}04=0{,}03$ (1 P)\n\nMit Voraussage von Regen: $0{,}16-0{,}03=0{,}13$ (1 P)\n\n$\\frac{0{,}13}{0{,}25}=0{,}52$, also 52 % (1 P)\n\nAuch richtig: $0{,}25x+0{,}75\\cdot0{,}04=0{,}16$ (Ansatz zwei Punkte, Ergebnis ein Punkt).\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-zb5-haustiere",
    "kurz": "Garten und Haustier",
    "teil": "B",
@@ -10042,9 +10380,9 @@ window.PROBEKLAUSUR = {
      "checks": [
       "analysis__lineare-funktionen__07"
      ],
-     "punkte": 2,
+     "punkte": 3,
      "text": "Bestimmen Sie alle $x$, für die die Gerade $g$ unterhalb und die Gerade $h$ oberhalb der $x$-Achse verläuft.\n",
-     "loesung": "$1{,}8x+6{,}2=0$ ergibt $x\\approx-3{,}44$; $-0{,}4x+8{,}4=0$ ergibt $x=21$. (1 P)\n\n$g$ steigt und $h$ fällt. Beides gilt also für $x<-3{,}44$ (gerundet). (1 P)\n"
+     "loesung": "$1{,}8x+6{,}2=0$ ergibt $x\\approx-3{,}44$; $-0{,}4x+8{,}4=0$ ergibt $x=21$. (1 P)\n\n$g$ steigt, verläuft also für $x<-3{,}44$ unterhalb. $h$ fällt, verläuft also für $x<21$ oberhalb. (1 P)\n\nBeides zugleich gilt für $x<-3{,}44$ (gerundet). (1 P)\n"
     },
     {
      "checks": [
@@ -10081,7 +10419,7 @@ window.PROBEKLAUSUR = {
       "analysis__lineare-funktionen__10"
      ],
      "punkte": 3,
-     "text": "Bestimmen Sie, nach welcher Zeit der Ladestand von Akku B 1,5-mal so hoch ist wie der von Akku A. Prüfen Sie, ob Akku B dann noch nicht voll ist.\n",
+     "text": "Bestimmen Sie, nach welcher Zeit der Ladestand von Akku B 1,5-mal so hoch ist wie der von Akku A. Prüfen Sie, ob Akku B zu diesem Zeitpunkt schon voll wäre.\n",
      "loesung": "$12{,}5t+20=1{,}5\\cdot(-6{,}5t+92)$ (1 P)\n\n$22{,}25t=118$ ergibt $t\\approx5{,}30$, also nach etwa 5,3 Stunden. (1 P)\n\n$B(5{,}30)\\approx86{,}3<100$, Akku B ist dann noch nicht voll. (1 P)\n"
     },
     {
@@ -10207,7 +10545,8 @@ window.PROBEKLAUSUR = {
    "fest": true,
    "firma": "kurz",
    "aehnlich": [
-    "waldkante-yb5-logos-sticken"
+    "waldkante-yb5-logos-sticken",
+    "waldkante-yb11-zwei-akkus"
    ],
    "einleitung": "Die Waldkante GmbH lässt die Zahlungen in ihrem Online-Shop von einem Zahlungsdienst abwickeln. Die monatlichen Kosten bei Dienst A hängen linear von der Anzahl $x$ der Bestellungen ab. Im März kosteten 1 200 Bestellungen 438 €, im April 1 700 Bestellungen 588 €.\n",
    "teilaufgaben": [
@@ -10241,7 +10580,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Die Waldkante GmbH rechnet im nächsten Jahr mit neun Monaten zu je 800 Bestellungen und drei Monaten zu je 2 600 Bestellungen. Sie muss sich für das ganze Jahr auf einen Dienst festlegen. Untersuchen Sie, welcher Dienst insgesamt weniger kostet.\n",
-     "loesung": "Dienst A: $9\\cdot318+3\\cdot858=5\\,436$, also 5 436 € (1 P)\n\nDienst B: $9\\cdot348+3\\cdot672=5\\,148$, also 5 148 € (1 P)\n\nDienst B kostet im Jahr 288 € weniger, obwohl Dienst A in neun der zwölf Monate günstiger ist. (1 P)\n\nAuch richtig: mit insgesamt 15 000 Bestellungen und zwölf Grundgebühren rechnen\n"
+     "loesung": "Dienst A: $9\\cdot318+3\\cdot858=5\\,436$, also 5 436 € (1 P)\n\nDienst B: $9\\cdot348+3\\cdot672=5\\,148$, also 5 148 € (1 P)\n\nDienst B kostet im Jahr 288 € weniger, obwohl Dienst A in neun der zwölf Monate günstiger ist. (1 P)\n\nAuch richtig: mit insgesamt 15 000 Bestellungen und zwölf Grundgebühren, Dienst A: $0{,}3\\cdot15\\,000+12\\cdot78=5\\,436$, Dienst B: $0{,}18\\cdot15\\,000+12\\cdot204=5\\,148$\n"
     },
     {
      "checks": [
@@ -10251,6 +10590,82 @@ window.PROBEKLAUSUR = {
      "optional": true,
      "text": "Dienst A möchte bei 1 800 Bestellungen im Monat genauso viel kosten wie Dienst B und dafür nur den Preis je Bestellung senken. Berechnen Sie den neuen Preis je Bestellung.\n",
      "loesung": "$K_B(1\\,800)=528$ (1 P)\n\nMit dem neuen Preis $p$ gilt $1\\,800p+78=528$. (1 P)\n\n$p=0{,}25$, der neue Preis beträgt 0,25 € je Bestellung. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb10-nistkaesten",
+   "kurz": "Nistkästen",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-za7-repair-cafe"
+   ],
+   "einleitung": "Ein Naturschutzverein kontrolliert im Frühjahr seine Nistkästen. 68 % der Kästen hängen im Wald ($W$), die übrigen in Gärten. 45,9 % aller Kästen hängen im Wald und sind bewohnt ($B$). 6,4 % aller Kästen hängen in Gärten und sind leer.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Erste Stufe: $P(W)=0{,}68$ und $P(\\overline{W})=0{,}32$ (1 P)\n\nNach $W$ zu $B$: $\\frac{0{,}459}{0{,}68}=0{,}675$, zu $\\overline{B}$: $0{,}325$ (1 P)\n\nNach $\\overline{W}$ zu $\\overline{B}$: $\\frac{0{,}064}{0{,}32}=0{,}2$, zu $B$: $0{,}8$ (1 P)\n\nPfadenden: $P(W\\cap B)=0{,}459$, $P(W\\cap\\overline{B})=0{,}221$, $P(\\overline{W}\\cap B)=0{,}256$ und $P(\\overline{W}\\cap\\overline{B})=0{,}064$ (1 P)\n\n![Baumdiagramm zur Lösung](zb10-nistkaesten-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 4,
+     "text": "Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$E_1$: Ein zufällig ausgewählter Nistkasten ist bewohnt.\n\n$E_2$: Ein zufällig ausgewählter Nistkasten hängt in einem Garten oder ist leer (oder beides).\n",
+     "loesung": "In Gärten und bewohnt: $0{,}32-0{,}064=0{,}256$ (1 P)\n\n$P(E_1)=0{,}459+0{,}256=0{,}715$ (1 P)\n\nGegenereignis zu $E_2$: Der Kasten hängt im Wald und ist bewohnt. (1 P)\n\n$P(E_2)=1-0{,}459=0{,}541$ (1 P)\n\nAuch richtig: $P(E_2)=0{,}221+0{,}256+0{,}064=0{,}541$ oder $P(E_2)=0{,}32+0{,}68-0{,}459=0{,}541$ (Ansatz und Ergebnis je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02"
+     ],
+     "punkte": 3,
+     "text": "Ein Nachbarverein hat zwei Arten von Kästen. 35 % seiner Kästen haben ein großes Einflugloch, 65 % ein kleines. 25,2 % aller Kästen haben ein großes Einflugloch und sind bewohnt, 40,3 % aller Kästen haben ein kleines und sind bewohnt. Untersuchen Sie, bei welcher Art der Anteil der bewohnten Kästen höher ist.\n",
+     "loesung": "Großes Einflugloch: $\\frac{0{,}252}{0{,}35}=0{,}72$ (1 P)\n\nKleines Einflugloch: $\\frac{0{,}403}{0{,}65}=0{,}62$ (1 P)\n\nVon den Kästen mit großem Einflugloch sind 72 % bewohnt, von denen mit kleinem nur 62 %. Der Anteil ist bei den Kästen mit großem Einflugloch höher. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb12-chatbot",
+   "kurz": "Chatbot im Rathaus",
+   "teil": "B",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-zb1-kundenanfragen",
+    "waldkante-zb3-sprachkurse"
+   ],
+   "einleitung": "Auf der Internetseite einer Stadt beantwortet ein Computerprogramm (Chatbot) Anfragen. 55 % der Anfragen betreffen Termine ($T$). 46,2 % aller Anfragen betreffen Termine und werden vom Chatbot gelöst ($L$). Insgesamt löst er 64,2 % aller Anfragen. Alle Anfragen, die er nicht löst, gibt er an Beschäftigte der Stadt weiter.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02",
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n",
+     "loesung": "Erste Stufe $0{,}55$ und $0{,}45$; nach $T$ zu $L$: $\\frac{0{,}462}{0{,}55}=0{,}84$, zu $\\overline{L}$: $0{,}16$ (1 P)\n\n$P(\\overline{T}\\cap L)=0{,}642-0{,}462=0{,}18$ (1 P)\n\nNach $\\overline{T}$ zu $L$: $\\frac{0{,}18}{0{,}45}=0{,}4$, zu $\\overline{L}$: $0{,}6$ (1 P)\n\nÜbrige Pfadenden: $P(T\\cap\\overline{L})=0{,}088$ und $P(\\overline{T}\\cap\\overline{L})=0{,}27$ (1 P)\n\n![Baumdiagramm zur Lösung](zb12-chatbot-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "An einem Tag gehen 1 500 Anfragen ein. Eine beschäftigte Person kann am Tag 60 weitergegebene Anfragen bearbeiten. Berechnen Sie, wie viele Personen dafür mindestens eingeplant werden müssen.\n",
+     "loesung": "Weitergegeben werden $1-0{,}642=0{,}358$ aller Anfragen. (1 P)\n\n$1\\,500\\cdot0{,}358=537$ Anfragen (1 P)\n\n$\\frac{537}{60}=8{,}95$, also mindestens 9 Personen (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 3,
+     "text": "Die Stadt möchte wissen, woher die weitergegebenen Anfragen kommen. Jemand vermutet: „Es werden etwa dreimal so viele sonstige Anfragen weitergegeben wie Anfragen zu Terminen.“ Prüfen Sie diese Vermutung.\n",
+     "loesung": "Termine: $P(T\\cap\\overline{L})=0{,}55-0{,}462=0{,}088$ (1 P)\n\nSonstige: $P(\\overline{T}\\cap\\overline{L})=1-0{,}642-0{,}088=0{,}27$ (1 P)\n\n$\\frac{0{,}27}{0{,}088}\\approx3{,}07$, die Vermutung stimmt. (1 P)\n"
     }
    ]
   },
@@ -10287,6 +10702,62 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Im nächsten Jahr sollen nur noch 60 % der Teilnehmenden einen Abendkurs besuchen. Untersuchen Sie, wie sich das auf den Anteil derjenigen auswirkt, die bis zum Ende dabeibleiben. Gehen Sie davon aus, dass dieser Anteil innerhalb der Abendkurse und innerhalb der Vormittagskurse jeweils gleich bleibt.\n",
      "loesung": "Anteil in den Abendkursen: $\\frac{0{,}594}{0{,}72}=0{,}825$ (1 P)\n\nAnteil in den Vormittagskursen: $\\frac{0{,}776-0{,}594}{0{,}28}=0{,}65$ (1 P)\n\n$0{,}6\\cdot0{,}825+0{,}4\\cdot0{,}65=0{,}755$ (1 P)\n\nDer Anteil sinkt von 77,6 % auf 75,5 %. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb8-bergbahn",
+   "kurz": "Bergbahn",
+   "teil": "B",
+   "anspruch": 2,
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-zb5-haustiere"
+   ],
+   "einleitung": "Auf einen Aussichtsberg führen eine Bergbahn und ein Wanderweg. 64 % der Gäste fahren mit der Bahn hinauf ($H$), die übrigen wandern. Von denen, die hinauffahren, fahren 65 % auch mit der Bahn hinunter ($R$). Von denen, die hinaufwandern, fahren 45 % mit der Bahn hinunter. Wer nicht mit der Bahn hinunterfährt, wandert.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__01"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n\n[Zur Kontrolle: $P(H\\cap R)=0{,}416$]\n",
+     "loesung": "Erste Stufe: $0{,}64$ und $0{,}36$ (1 P)\n\nZweite Stufe: nach $H$ $0{,}65$ und $0{,}35$, nach $\\overline{H}$ $0{,}45$ und $0{,}55$ (1 P)\n\n$P(H\\cap R)=0{,}416$ und $P(H\\cap\\overline{R})=0{,}224$ (1 P)\n\n$P(\\overline{H}\\cap R)=0{,}162$ und $P(\\overline{H}\\cap\\overline{R})=0{,}198$ (1 P)\n\n![Baumdiagramm zur Lösung](zb8-bergbahn-loesung.png){width=60 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.\n\n$E_1$: Ein zufällig ausgewählter Gast fährt mit der Bahn hinunter.\n\n$E_2$: Ein zufällig ausgewählter Gast fährt genau eine der beiden Strecken mit der Bahn.\n",
+     "loesung": "$P(E_1)=0{,}416+0{,}162=0{,}578$ (1 P)\n\n$P(E_2)=P(H\\cap\\overline{R})+P(\\overline{H}\\cap R)$ (1 P)\n\n$P(E_2)=0{,}224+0{,}162=0{,}386$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 2,
+     "optional": true,
+     "text": "Beschreiben Sie ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit mit $1-0{,}36\\cdot0{,}55$ berechnet wird.\n",
+     "loesung": "$0{,}36\\cdot0{,}55$ ist die Wahrscheinlichkeit, dass ein Gast beide Strecken wandert. (1 P)\n\nGegenereignis: Der Gast fährt mindestens eine Strecke mit der Bahn. (1 P)\n\nWird das Ereignis direkt richtig beschrieben: beide Punkte.\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__04"
+     ],
+     "punkte": 3,
+     "text": "Eine einfache Fahrt kostet 14 €, Hin- und Rückfahrt zusammen kosten 22 €. Berechnen Sie, welche Einnahmen an einem Tag mit 1 500 Gästen zu erwarten sind.\n",
+     "loesung": "Hin- und Rückfahrt: $1\\,500\\cdot0{,}416=624$ Gäste (1 P)\n\nEinfache Fahrt: $1\\,500\\cdot(0{,}224+0{,}162)=579$ Gäste (1 P)\n\n$624\\cdot22+579\\cdot14=21\\,834$, also 21 834 € (1 P)\n\nAuch richtig: im Durchschnitt $0{,}416\\cdot22+0{,}386\\cdot14=14{,}556$ € je Gast, bei 1 500 Gästen 21 834 € (Ansatz, Wert je Gast und Ergebnis je ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__03"
+     ],
+     "punkte": 3,
+     "optional": true,
+     "text": "Im Herbst fahren 60 % aller Gäste mit der Bahn hinunter. Die Anteile auf der zweiten Stufe sind gleich geblieben. Bestimmen Sie, welcher Anteil der Gäste im Herbst mit der Bahn hinauffährt.\n",
+     "loesung": "$0{,}65x+0{,}45\\cdot(1-x)=0{,}6$ (1 P)\n\n$0{,}2x=0{,}15$ (1 P)\n\n$x=0{,}75$: 75 % der Gäste (1 P)\n"
     }
    ]
   },
@@ -12310,7 +12781,9 @@ window.PROBEKLAUSUR = {
    "fest": true,
    "firma": false,
    "aehnlich": [
-    "waldkante-yb1-fallschirmsprung"
+    "waldkante-yb1-fallschirmsprung",
+    "waldkante-ya8-aufzug",
+    "waldkante-ya21-sanduhr"
    ],
    "einleitung": "Ein Tauchboot sinkt gleichmäßig zu einem Schiffswrack. Gemessen wird die Tiefe, also der Abstand zur Wasseroberfläche. 6 Minuten nach Beginn der Messung ist das Boot 85 m tief, nach 20 Minuten 232 m. Die Zeit $t$ wird in Minuten seit Beginn der Messung angegeben.\n",
    "teilaufgaben": [
@@ -12330,22 +12803,22 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "optional": true,
      "text": "Das Boot ist vor Beginn der Messung genauso schnell gesunken. Berechnen Sie, wie lange vor Beginn der Messung es an der Wasseroberfläche losgefahren ist.\n",
-     "loesung": "$10{,}5t+22=0$ (1 P)\n\n$t\\approx-2{,}1$: Es ist etwa 2,1 Minuten vor Beginn der Messung losgefahren. (1 P)\n"
+     "loesung": "$10{,}5t+22=0$ (1 P)\n\n$t\\approx-2{,}1$: Es ist etwa 2,1 Minuten vor Beginn der Messung losgefahren. (1 P)\n\nAuch richtig: $22:10{,}5\\approx2{,}1$ (Ansatz und Ergebnis je ein Punkt).\n"
     },
     {
      "checks": [
       "analysis__lineare-funktionen__09"
      ],
      "punkte": 2,
-     "text": "Nach 28 Minuten erreicht das Boot das Wrack. Berechnen Sie, in welcher Tiefe das Wrack liegt und nach welcher Zeit die Hälfte dieser Tiefe erreicht war.\n\n[Zur Kontrolle: Das Wrack liegt in 316 m Tiefe.]\n",
-     "loesung": "$T(28)=316$, das Wrack liegt in 316 m Tiefe. (1 P)\n\n$10{,}5t+22=158$ ergibt $t\\approx12{,}95$, also nach etwa 13 Minuten. (1 P)\n"
+     "text": "28 Minuten nach Beginn der Messung erreicht das Boot das Wrack. Berechnen Sie, in welcher Tiefe das Wrack liegt und wie viele Minuten nach Beginn der Messung die Hälfte dieser Tiefe erreicht war.\n\n[Zur Kontrolle: Das Wrack liegt in 316 m Tiefe.]\n",
+     "loesung": "$T(28)=316$, das Wrack liegt in 316 m Tiefe. (1 P)\n\n$10{,}5t+22=158$ ergibt $t\\approx12{,}95$, also etwa 13 Minuten nach Beginn der Messung. (1 P)\n"
     },
     {
      "checks": [
       "analysis__lineare-funktionen__09"
      ],
      "punkte": 4,
-     "text": "Das Boot bleibt 45 Minuten am Wrack und steigt danach gleichmäßig um 16 m pro Minute. Bestimmen Sie die Gleichung einer linearen Funktion, die die Tiefe beim Aufsteigen beschreibt, und berechnen Sie, wann das Boot wieder an der Oberfläche ist.\n",
+     "text": "Das Boot bleibt 45 Minuten am Wrack und steigt danach gleichmäßig um 16 m pro Minute. Bestimmen Sie die Gleichung einer linearen Funktion, die die Tiefe beim Aufsteigen beschreibt ($t$ weiterhin in Minuten seit Beginn der Messung), und berechnen Sie, wann das Boot wieder an der Oberfläche ist.\n",
      "loesung": "Der Aufstieg beginnt bei $t=28+45=73$ in 316 m Tiefe. (1 P)\n\nDie Tiefe nimmt ab, also ist $m=-16$. (1 P)\n\n$316=-16\\cdot73+b$, also $b=1\\,484$ und $A(t)=-16t+1\\,484$ (1 P)\n\n$-16t+1\\,484=0$ ergibt $t=92{,}75$, also knapp 93 Minuten nach Beginn der Messung. (1 P)\n"
     },
     {
@@ -12354,7 +12827,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "optional": true,
-     "text": "Der Strom an Bord reicht ab Beginn der Messung für 120 Minuten. Zur Sicherheit sollen bei der Ankunft an der Oberfläche noch 20 % davon übrig sein. Berechnen Sie, wie lange das Boot dann höchstens am Wrack bleiben darf.\n",
+     "text": "Der Strom an Bord wird gleichmäßig verbraucht und reicht ab Beginn der Messung für 120 Minuten. Zur Sicherheit sollen bei der Ankunft an der Oberfläche noch 20 % davon übrig sein. Berechnen Sie, wie lange das Boot dann höchstens am Wrack bleiben darf.\n",
      "loesung": "Das Boot muss nach höchstens $0{,}8\\cdot120=96$ Minuten an der Oberfläche sein. (1 P)\n\nDer Aufstieg dauert $316:16=19{,}75$ Minuten. (1 P)\n\n$96-28-19{,}75=48{,}25$: Das Boot darf höchstens etwa 48 Minuten am Wrack bleiben. (1 P)\n"
     }
    ]
@@ -12390,6 +12863,70 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Künftig sollen 60 % aller Anfragen sofort gelöst werden. Dafür sollen nur die E-Mails schneller bearbeitet werden, alles andere bleibt gleich. Bestimmen Sie, welcher Anteil der E-Mails dann sofort gelöst werden muss.\n",
      "loesung": "Telefon und Chat tragen zusammen $0{,}549-0{,}45\\cdot0{,}36=0{,}387$ bei. (1 P)\n\n$x$ ist der gesuchte Anteil: $0{,}387+0{,}45x=0{,}6$ (1 P)\n\n$0{,}45x=0{,}213$ (1 P)\n\n$x\\approx0{,}4733$: Etwa 47,4 % der E-Mails müssen sofort gelöst werden (aufgerundet, damit 60 % erreicht werden). (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb13-sammelbilder",
+   "kurz": "Sammelbilder",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-za4-dosenwerfen",
+    "waldkante-zb4-pfandautomat"
+   ],
+   "einleitung": "In jeder Müslipackung steckt eines von 8 verschiedenen Sammelbildern. Von außen ist nicht zu erkennen, welches Bild darin ist. Alle Bilder sind bei jeder Packung gleich wahrscheinlich.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Ben beginnt neu zu sammeln und kauft drei Packungen. Berechnen Sie die Wahrscheinlichkeit, dass er drei verschiedene Bilder bekommt.\n",
+     "loesung": "Das erste Bild ist beliebig, das zweite und das dritte müssen neu sein: $\\frac88\\cdot\\frac78\\cdot\\frac68$ (1 P)\n\n$=\\frac{42}{64}\\approx0{,}656$, also etwa 65,6 % (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Aylin hat schon 5 der 8 Bilder. Sie kauft so lange einzelne Packungen, bis sie ein neues Bild findet, aber höchstens drei. Berechnen Sie die Wahrscheinlichkeit, dass sie ein neues Bild findet.\n",
+     "loesung": "Gegenereignis: Alle drei Packungen enthalten ein Bild, das sie schon hat. (1 P)\n\n$\\left(\\frac58\\right)^3\\approx0{,}2441$ (1 P)\n\n$1-0{,}2441=0{,}7559$, also etwa 75,6 % (1 P)\n\nAuch richtig: $\\frac38+\\frac58\\cdot\\frac38+\\left(\\frac58\\right)^2\\cdot\\frac38\\approx0{,}7559$ (Ansatz zwei Punkte, Ergebnis ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 4,
+     "text": "Mehmet fehlen nur noch zwei Bilder. Er kauft genau zwei Packungen. Berechnen Sie die Wahrscheinlichkeit, dass ihm danach genau ein Bild fehlt.\n",
+     "loesung": "Erst ein fehlendes Bild, dann nicht das letzte fehlende: $\\frac28\\cdot\\frac78$ (1 P)\n\nErst kein fehlendes Bild, dann eines der beiden fehlenden: $\\frac68\\cdot\\frac28$ (1 P)\n\nBeide Pfade addieren: $\\frac{14}{64}+\\frac{12}{64}$ (1 P)\n\n$=\\frac{26}{64}\\approx0{,}406$, also etwa 40,6 % (1 P)\n\nAuch richtig: $1-\\frac28\\cdot\\frac18-\\frac68\\cdot\\frac68=\\frac{26}{64}$ (beide abgezogenen Pfade, Ansatz und Ergebnis je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb14-drei-wuerfel",
+   "kurz": "Drei besondere Würfel",
+   "teil": "B",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Für ein Spiel gibt es drei Würfel mit jeweils sechs gleich wahrscheinlichen Seiten:\n\n- Rot: 2, 2, 7, 7, 7, 7\n- Blau: 5, 5, 5, 5, 5, 5\n- Grün: 3, 3, 3, 3, 8, 8\n\nZwei Personen nehmen je einen Würfel mit verschiedenen Farben und werfen ihn einmal. Wer die größere Zahl wirft, gewinnt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 4,
+     "text": "Grün spielt gegen Rot. Stellen Sie das Spiel in einem Baumdiagramm mit allen Wahrscheinlichkeiten dar und zeigen Sie, dass Grün mit einer Wahrscheinlichkeit von $\\frac59$ gewinnt.\n",
+     "loesung": "Erste Stufe (Grün): $\\frac23$ für 3 und $\\frac13$ für 8 (1 P)\n\nZweite Stufe (Rot), an beiden Zweigen gleich: $\\frac13$ für 2 und $\\frac23$ für 7; Pfadenden: $\\frac29$, $\\frac49$, $\\frac19$ und $\\frac29$ (1 P)\n\nGrün gewinnt bei 3 gegen 2, bei 8 gegen 2 und bei 8 gegen 7. (1 P)\n\n$\\frac29+\\frac19+\\frac29=\\frac59$ (1 P)\n\n![Baumdiagramm zur Lösung](zb14-drei-wuerfel-loesung.png){width=55 %}\\ \n\nAuch richtig: Baumdiagramm, das mit Rot beginnt. Oder: Mit einer 8 gewinnt Grün immer, dieser Pfad darf früher enden, also $\\frac13+\\frac23\\cdot\\frac13=\\frac59$.\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 4,
+     "text": "Mia lässt ihren Gegner zuerst einen Würfel aussuchen und wählt danach einen der beiden anderen. Zeigen Sie, dass Mia bei jeder Wahl des Gegners einen Würfel nehmen kann, mit dem sie mit einer Wahrscheinlichkeit von mehr als 50 % gewinnt.\n",
+     "loesung": "Gegen Blau nimmt sie Rot: Rot gewinnt mit einer 7, also mit $\\frac23$. (1 P)\n\nGegen Grün nimmt sie Blau: Blau gewinnt, wenn Grün eine 3 zeigt, also mit $\\frac23$. (1 P)\n\nGegen Rot nimmt sie Grün: Grün gewinnt mit $\\frac59$. (1 P)\n\nAlle drei Wahrscheinlichkeiten sind größer als $\\frac12$, Mia ist also immer im Vorteil. (1 P)\n"
     }
    ]
   },
@@ -12526,6 +13063,62 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "Die Besprechung findet nur statt, wenn die Projektleitung und mindestens eine der beiden anderen Personen da sind. Berechnen Sie die Wahrscheinlichkeit dafür.\n",
      "loesung": "Einkauf und Vertrieb fehlen beide: $0{,}08\\cdot0{,}025=0{,}002$ (1 P)\n\nMindestens eine der beiden Personen ist da: $1-0{,}002=0{,}998$ (1 P)\n\n$0{,}94\\cdot0{,}998=0{,}93812$, also etwa 93,8 % (1 P)\n\nAuch richtig: Summe der drei passenden Pfade, $0{,}94\\cdot(0{,}92\\cdot0{,}975+0{,}92\\cdot0{,}025+0{,}08\\cdot0{,}975)=0{,}93812$ (Ansatz zwei Punkte, Ergebnis ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-zb9-mahnungen",
+   "kurz": "Mahnungen",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-zb2-bewerbungen"
+   ],
+   "einleitung": "Die Waldkante GmbH hat ausgewertet, wie 2 000 Rechnungen bezahlt wurden. 1 560 Rechnungen wurden pünktlich bezahlt. Für alle anderen wurde eine erste Mahnung verschickt. 16,5 % aller Rechnungen wurden nach der ersten Mahnung bezahlt. Für die noch offenen Rechnungen wurde eine zweite Mahnung verschickt. Danach wurden 60 % von ihnen bezahlt, die übrigen blieben unbezahlt.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__02",
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 5,
+     "text": "Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.\n\n[Zur Kontrolle: Für 5,5 % aller Rechnungen wurde eine zweite Mahnung verschickt.]\n",
+     "loesung": "$B$: bezahlt, $O$: offen, der Index gibt die Stufe an. Drei Stufen, nach jedem $B$ endet der Pfad. (1 P)\n\nErste Stufe: $\\frac{1\\,560}{2\\,000}=0{,}78$ und $0{,}22$ (1 P)\n\nZweite Stufe: $\\frac{0{,}165}{0{,}22}=0{,}75$ und $0{,}25$ (1 P)\n\nDritte Stufe: $0{,}6$ und $0{,}4$ (1 P)\n\nPfadenden: $0{,}78$, $0{,}165$, $0{,}22\\cdot0{,}25\\cdot0{,}6=0{,}033$ und $0{,}22\\cdot0{,}25\\cdot0{,}4=0{,}022$ (1 P)\n\n![Baumdiagramm zur Lösung](zb9-mahnungen-loesung.png){width=55 %}\\ \n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie, wie viele der 2 000 Rechnungen am Ende bezahlt wurden.\n",
+     "loesung": "Anteil: $1-0{,}022=0{,}978$ (1 P)\n\n$2\\,000\\cdot0{,}978=1\\,956$ Rechnungen (1 P)\n\nAuch richtig: $0{,}78+0{,}165+0{,}033=0{,}978$ (Anteil ein Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "Jede verschickte Mahnung kostet die Waldkante GmbH 3,20 €. Berechnen Sie die Kosten für alle Mahnungen.\n",
+     "loesung": "Erste Mahnung: $2\\,000\\cdot0{,}22=440$ (1 P)\n\nZweite Mahnung: $2\\,000\\cdot0{,}055=110$ (1 P)\n\n$(440+110)\\cdot3{,}20=1\\,760$, also 1 760 € (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 2,
+     "optional": true,
+     "text": "Erläutern Sie im Sachzusammenhang, was mit dem Term $0{,}22\\cdot0{,}25\\cdot0{,}6$ berechnet wird, und geben Sie die zugehörige Anzahl der Rechnungen an.\n",
+     "loesung": "Der Anteil aller Rechnungen, die erst nach der zweiten Mahnung bezahlt wurden (1 P)\n\n$2\\,000\\cdot0{,}033=66$ Rechnungen (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__mehrstufige-zufallsexperimente__05"
+     ],
+     "punkte": 3,
+     "text": "In der Buchhaltung heißt es: „Die erste Mahnung wirkt besser als die zweite, denn nach ihr wurden fünfmal so viele Rechnungen bezahlt.“ Beurteilen Sie die Aussage und die Begründung.\n",
+     "loesung": "Nach der ersten Mahnung wurden 330 Rechnungen bezahlt, nach der zweiten 66. Der Faktor 5 stimmt. (1 P)\n\nDie Begründung überzeugt aber nicht, denn die erste Mahnung wurde für 440 Rechnungen verschickt, die zweite nur für 110. Zu vergleichen sind die Anteile. (1 P)\n\nNach der ersten Mahnung wurden 75 % der angemahnten Rechnungen bezahlt, nach der zweiten 60 %. Die Aussage selbst ist also richtig. (1 P)\n"
     }
    ]
   },

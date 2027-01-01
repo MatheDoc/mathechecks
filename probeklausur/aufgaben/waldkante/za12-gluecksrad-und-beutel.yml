@@ -1,0 +1,36 @@
+id: waldkante-za12-gluecksrad-und-beutel
+kurz: Glücksrad und zwei Beutel
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Auf einem Stadtteilfest dreht man zuerst ein Glücksrad. Es zeigt mit der Wahrscheinlichkeit $\frac14$ „links“, sonst „rechts“. Danach zieht man ohne hinzusehen einen Spielchip aus dem angezeigten Beutel. Im linken Beutel sind 5 Chips, davon ist einer golden. Im rechten Beutel sind ebenfalls 5 Chips, davon sind 4 golden.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01]
+    punkte: 4
+    text: |
+      Stellen Sie das Spiel in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+    loesung: |
+      $L$: linker Beutel, $C$: goldener Chip. Erste Stufe: $P(L)=0{,}25$ und $P(\overline{L})=0{,}75$ (1 P)
+
+      Zweite Stufe: nach $L$ zu $C$: $\frac15=0{,}2$, zu $\overline{C}$: $0{,}8$; nach $\overline{L}$ zu $C$: $\frac45=0{,}8$, zu $\overline{C}$: $0{,}2$ (1 P)
+
+      $P(L\cap C)=0{,}05$ und $P(L\cap\overline{C})=0{,}2$ (1 P)
+
+      $P(\overline{L}\cap C)=0{,}6$ und $P(\overline{L}\cap\overline{C})=0{,}15$ (1 P)
+
+      Auch richtig: Werte als Brüche.
+
+      ![Baumdiagramm zur Lösung](za12-gluecksrad-und-beutel-loesung.png){width=60 %}\ 
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      Jemand sagt: „In beiden Beuteln zusammen sind 5 von 10 Chips golden. Also zieht man mit einer Wahrscheinlichkeit von 50 % einen goldenen Chip.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $P(C)=\frac14\cdot\frac15+\frac34\cdot\frac45$ (1 P)
+
+      $P(C)=0{,}05+0{,}6=0{,}65$, die Aussage ist falsch. (1 P)
+
+      Die Rechnung würde nur stimmen, wenn beide Beutel gleich oft gewählt würden. Der rechte Beutel mit vielen goldenen Chips wird aber dreimal so oft gewählt. (1 P)
+
+      Auch richtig, ohne Rechnung: Bei gleich häufiger Wahl der Beutel wären es 50 %. Der rechte Beutel wird aber häufiger gewählt und enthält mehr goldene Chips, also sind es mehr als 50 % (je Gedanke ein Punkt).

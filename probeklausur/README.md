@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 397 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 414 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -54,7 +54,8 @@ Ablauf:
 | Binomialverteilung | geschrieben 2027-01-01 (`va8` bis `va19`, `vb7` bis `vb12`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Bedingte Wahrscheinlichkeiten | geschrieben 2027-01-01 (`wa8` bis `wa14`, `wb8` bis `wb13`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Ertragsgesetzliche Kostenfunktionen | geschrieben 2027-01-01 (`ka9` bis `ka18`, `kb6` bis `kb11`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
-| Lineare Funktionen | geschrieben 2027-01-01 (`ya10` bis `ya24`, `yb8` bis `yb11`); unabhängige Prüfung und Abnahme offen |
+| Lineare Funktionen | geschrieben 2027-01-01 (`ya10` bis `ya24`, `yb8` bis `yb11`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Mehrstufige Zufallsexperimente | geschrieben 2027-01-01 (`za7` bis `za16`, `zb8` bis `zb14`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -72,6 +73,8 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Binomialverteilung: neue Zahlen in `va11`, `va15`, `va18`, `vb9`, `vb10`
 - Bedingte Wahrscheinlichkeiten: `wa10` (Zahlen und Frage b), `wb9` (neuer Kontext und Zahlen), `wb13` c), Baumdiagramme in den Lösungen
 - Ertragsgesetzliche Kostenfunktionen: neue Zahlen in `ka10`, `ka13`, `ka14`, `kb10` a); neue Fragen in `ka9` b), `ka11` b), `kb11` c)
+- Lineare Funktionen: neue Zahlen in `ya10` b) und `ya17` a), neue Formulierung in `ya12` b)
+- Mehrstufige Zufallsexperimente: `za15` (neuer Kontext, Zahlen und Frage b), `za14` (neuer Kontext und Zahlen), neue Zahlen in `za7`, `za8` a), `za16`, `zb14`
 
 ## Dateien
 

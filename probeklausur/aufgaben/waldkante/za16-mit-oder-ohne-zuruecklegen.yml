@@ -1,0 +1,38 @@
+id: waldkante-za16-mit-oder-ohne-zuruecklegen
+kurz: Mit oder ohne Zurücklegen
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-za5-teebeutel, waldkante-zb6-batterien]
+einleitung: |
+  In einem Becher stecken 5 Filzstifte, die gleich aussehen. 4 davon schreiben noch, einer ist eingetrocknet. Es wird zweimal nacheinander zufällig ein Stift gezogen.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 2
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass beide gezogenen Stifte noch schreiben,
+
+      1. wenn der erste Stift zurückgelegt wird,
+      2. wenn der erste Stift nicht zurückgelegt wird.
+    loesung: |
+      Zu 1: $\frac45\cdot\frac45=\frac{16}{25}=0{,}64$ (1 P)
+
+      Zu 2: $\frac45\cdot\frac34=\frac{12}{20}=0{,}6$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      Untersuchen Sie, ob die Wahrscheinlichkeit, genau einmal den eingetrockneten Stift zu ziehen, mit oder ohne Zurücklegen größer ist.
+    loesung: |
+      Mit Zurücklegen: $2\cdot\frac45\cdot\frac15=\frac{8}{25}=0{,}32$ (1 P)
+
+      Ohne Zurücklegen: $\frac45\cdot\frac14+\frac15\cdot1=\frac15+\frac15=0{,}4$ (1 P)
+
+      Ohne Zurücklegen ist sie größer. (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 2
+    text: |
+      In einer großen Kiste liegen 500 Filzstifte, 400 davon schreiben noch. Auch hier wird zweimal gezogen. Begründen Sie, warum es für die Wahrscheinlichkeiten kaum eine Rolle spielt, ob der erste Stift zurückgelegt wird.
+    loesung: |
+      Ohne Zurücklegen ist beim zweiten Zug nur ein Stift von 500 weniger in der Kiste. (1 P)
+
+      Der Anteil der Stifte, die noch schreiben, ändert sich dadurch fast nicht: $\frac{399}{499}$ oder $\frac{400}{499}$ statt $\frac{400}{500}$. Die Wahrscheinlichkeiten sind also fast gleich. (1 P)

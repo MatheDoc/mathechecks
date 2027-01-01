@@ -1,0 +1,74 @@
+id: waldkante-zb8-bergbahn
+kurz: Bergbahn
+teil: B
+anspruch: 2
+fest: true
+firma: false
+aehnlich: [waldkante-zb5-haustiere]
+einleitung: |
+  Auf einen Aussichtsberg führen eine Bergbahn und ein Wanderweg. 64 % der Gäste fahren mit der Bahn hinauf ($H$), die übrigen wandern. Von denen, die hinauffahren, fahren 65 % auch mit der Bahn hinunter ($R$). Von denen, die hinaufwandern, fahren 45 % mit der Bahn hinunter. Wer nicht mit der Bahn hinunterfährt, wandert.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+
+      [Zur Kontrolle: $P(H\cap R)=0{,}416$]
+    loesung: |
+      Erste Stufe: $0{,}64$ und $0{,}36$ (1 P)
+
+      Zweite Stufe: nach $H$ $0{,}65$ und $0{,}35$, nach $\overline{H}$ $0{,}45$ und $0{,}55$ (1 P)
+
+      $P(H\cap R)=0{,}416$ und $P(H\cap\overline{R})=0{,}224$ (1 P)
+
+      $P(\overline{H}\cap R)=0{,}162$ und $P(\overline{H}\cap\overline{R})=0{,}198$ (1 P)
+
+      ![Baumdiagramm zur Lösung](zb8-bergbahn-loesung.png){width=60 %}\ 
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
+
+      $E_1$: Ein zufällig ausgewählter Gast fährt mit der Bahn hinunter.
+
+      $E_2$: Ein zufällig ausgewählter Gast fährt genau eine der beiden Strecken mit der Bahn.
+    loesung: |
+      $P(E_1)=0{,}416+0{,}162=0{,}578$ (1 P)
+
+      $P(E_2)=P(H\cap\overline{R})+P(\overline{H}\cap R)$ (1 P)
+
+      $P(E_2)=0{,}224+0{,}162=0{,}386$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 2
+    optional: true
+    text: |
+      Beschreiben Sie ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit mit $1-0{,}36\cdot0{,}55$ berechnet wird.
+    loesung: |
+      $0{,}36\cdot0{,}55$ ist die Wahrscheinlichkeit, dass ein Gast beide Strecken wandert. (1 P)
+
+      Gegenereignis: Der Gast fährt mindestens eine Strecke mit der Bahn. (1 P)
+
+      Wird das Ereignis direkt richtig beschrieben: beide Punkte.
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      Eine einfache Fahrt kostet 14 €, Hin- und Rückfahrt zusammen kosten 22 €. Berechnen Sie, welche Einnahmen an einem Tag mit 1 500 Gästen zu erwarten sind.
+    loesung: |
+      Hin- und Rückfahrt: $1\,500\cdot0{,}416=624$ Gäste (1 P)
+
+      Einfache Fahrt: $1\,500\cdot(0{,}224+0{,}162)=579$ Gäste (1 P)
+
+      $624\cdot22+579\cdot14=21\,834$, also 21 834 € (1 P)
+
+      Auch richtig: im Durchschnitt $0{,}416\cdot22+0{,}386\cdot14=14{,}556$ € je Gast, bei 1 500 Gästen 21 834 € (Ansatz, Wert je Gast und Ergebnis je ein Punkt).
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 3
+    optional: true
+    text: |
+      Im Herbst fahren 60 % aller Gäste mit der Bahn hinunter. Die Anteile auf der zweiten Stufe sind gleich geblieben. Bestimmen Sie, welcher Anteil der Gäste im Herbst mit der Bahn hinauffährt.
+    loesung: |
+      $0{,}65x+0{,}45\cdot(1-x)=0{,}6$ (1 P)
+
+      $0{,}2x=0{,}15$ (1 P)
+
+      $x=0{,}75$: 75 % der Gäste (1 P)

@@ -4,7 +4,7 @@ teil: B
 anspruch: 2
 fest: true
 firma: kurz
-aehnlich: [waldkante-yb5-logos-sticken]
+aehnlich: [waldkante-yb5-logos-sticken, waldkante-yb11-zwei-akkus]
 einleitung: |
   Die Waldkante GmbH lässt die Zahlungen in ihrem Online-Shop von einem Zahlungsdienst abwickeln. Die monatlichen Kosten bei Dienst A hängen linear von der Anzahl $x$ der Bestellungen ab. Im März kosteten 1 200 Bestellungen 438 €, im April 1 700 Bestellungen 588 €.
 teilaufgaben:
@@ -51,7 +51,7 @@ teilaufgaben:
 
       Dienst B kostet im Jahr 288 € weniger, obwohl Dienst A in neun der zwölf Monate günstiger ist. (1 P)
 
-      Auch richtig: mit insgesamt 15 000 Bestellungen und zwölf Grundgebühren rechnen
+      Auch richtig: mit insgesamt 15 000 Bestellungen und zwölf Grundgebühren, Dienst A: $0{,}3\cdot15\,000+12\cdot78=5\,436$, Dienst B: $0{,}18\cdot15\,000+12\cdot204=5\,148$
   - checks: [analysis__lineare-funktionen__10]
     punkte: 3
     optional: true

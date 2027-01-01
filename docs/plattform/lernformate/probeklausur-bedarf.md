@@ -7,7 +7,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Lernbereich | Checks | fehlt in A | fehlt in B |
 |---|---|---|---|
 | Binomialverteilung | 9 | 0 | 0 |
-| Mehrstufige Zufallsexperimente | 5 | 4 | 7 |
+| Mehrstufige Zufallsexperimente | 5 | 0 | 0 |
 | Bedingte Wahrscheinlichkeiten | 7 | 0 | 0 |
 | Zufallsexperimente und Wahrscheinlichkeiten | 6 | 7 | 2 |
 | Zufallsgrößen | 5 | 4 | 2 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 46 | 35 |
+| **gesamt** | 136 | 42 | 28 |
 
 ## Binomialverteilung
 
@@ -47,11 +47,11 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Pfadmultiplikation direkt | A und B | 2 | 1 | 1 | 2 |
-| 2 | Pfadmultiplikation indirekt | A und B | 1 | 1 | 2 | 2 |
-| 3 | Pfadadditionsregel | A und B | 2 | 1 | 1 | 2 |
-| 4 | Baumdiagramm interpretieren (ohne bedingte Wahrscheinlichkeiten) | A und B | 4 | 2 | – | 1 |
-| 5 | Komplexes Baumdiagramm | B | 2 | 5 |  | – |
+| 1 | Pfadmultiplikation direkt | A und B | 6 | 3 | – | – |
+| 2 | Pfadmultiplikation indirekt | A und B | 4 | 4 | – | – |
+| 3 | Pfadadditionsregel | A und B | 7 | 4 | – | – |
+| 4 | Baumdiagramm interpretieren (ohne bedingte Wahrscheinlichkeiten) | A und B | 8 | 6 | – | – |
+| 5 | Komplexes Baumdiagramm | B | 3 | 8 |  | – |
 
 ## Bedingte Wahrscheinlichkeiten
 

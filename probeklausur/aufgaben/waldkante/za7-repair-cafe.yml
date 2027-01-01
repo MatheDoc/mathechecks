@@ -1,0 +1,33 @@
+id: waldkante-za7-repair-cafe
+kurz: Repair-Café
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-zb1-kundenanfragen]
+einleitung: |
+  In einem Repair-Café werden defekte Gegenstände repariert. 60 % der mitgebrachten Gegenstände sind Elektrogeräte ($E$). 42 % aller Gegenstände sind Elektrogeräte und können repariert werden ($R$). 6 % aller Gegenstände sind keine Elektrogeräte und können nicht repariert werden.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__02]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+    loesung: |
+      $P(E)=0{,}6$ und $P(\overline{E})=0{,}4$, gegebene Pfadenden: $P(E\cap R)=0{,}42$ und $P(\overline{E}\cap\overline{R})=0{,}06$ (1 P)
+
+      Nach $E$ zu $R$: $\frac{0{,}42}{0{,}6}=0{,}7$, zu $\overline{R}$: $0{,}3$ (1 P)
+
+      Nach $\overline{E}$ zu $\overline{R}$: $\frac{0{,}06}{0{,}4}=0{,}15$, zu $R$: $0{,}85$ (1 P)
+
+      $P(E\cap\overline{R})=0{,}18$ und $P(\overline{E}\cap R)=0{,}34$ (1 P)
+
+      ![Baumdiagramm zur Lösung](za7-repair-cafe-loesung.png){width=60 %}\ 
+  - checks: [stochastik__mehrstufige-zufallsexperimente__02, stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      Durch eine Schulung sollen künftig 82 % aller Gegenstände repariert werden können. Die Schulung wirkt sich nur auf Elektrogeräte aus. Bestimmen Sie, welcher Anteil der Elektrogeräte dann repariert werden muss.
+    loesung: |
+      Die übrigen Gegenstände tragen weiterhin $0{,}4-0{,}06=0{,}34$ bei. (1 P)
+
+      $0{,}6x+0{,}34=0{,}82$ (1 P)
+
+      $0{,}6x=0{,}48$, also $x=0{,}8$: 80 % der Elektrogeräte (1 P)

@@ -24,13 +24,15 @@ teilaufgaben:
 
       $g(1)=8$, also $C(1\mid8)$ (1 P)
   - checks: [analysis__lineare-funktionen__07]
-    punkte: 2
+    punkte: 3
     text: |
       Bestimmen Sie alle $x$, für die die Gerade $g$ unterhalb und die Gerade $h$ oberhalb der $x$-Achse verläuft.
     loesung: |
       $1{,}8x+6{,}2=0$ ergibt $x\approx-3{,}44$; $-0{,}4x+8{,}4=0$ ergibt $x=21$. (1 P)
 
-      $g$ steigt und $h$ fällt. Beides gilt also für $x<-3{,}44$ (gerundet). (1 P)
+      $g$ steigt, verläuft also für $x<-3{,}44$ unterhalb. $h$ fällt, verläuft also für $x<21$ oberhalb. (1 P)
+
+      Beides zugleich gilt für $x<-3{,}44$ (gerundet). (1 P)
   - checks: [analysis__lineare-funktionen__05, analysis__lineare-funktionen__07]
     punkte: 3
     text: |

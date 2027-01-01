@@ -1,0 +1,34 @@
+id: waldkante-za14-tanzschule
+kurz: Tanzschule
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Eine Tanzschule unterrichtet 200 Jugendliche. 30 Jugendliche besuchen den Hip-Hop-Kurs ($K$) und treten beim Sommerfest auf ($S$). 20 Jugendliche besuchen den Hip-Hop-Kurs und treten nicht auf. Insgesamt treten 60 Jugendliche auf.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 5
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+    loesung: |
+      Den Hip-Hop-Kurs besuchen $30+20=50$ Jugendliche: $P(K)=\frac{50}{200}=0{,}25$ und $P(\overline{K})=0{,}75$ (1 P)
+
+      $P(K\cap S)=\frac{30}{200}=0{,}15$ und $P(K\cap\overline{S})=\frac{20}{200}=0{,}1$ (1 P)
+
+      Nach $K$ zu $S$: $\frac{30}{50}=0{,}6$, zu $\overline{S}$: $0{,}4$ (1 P)
+
+      $P(\overline{K}\cap S)=\frac{60-30}{200}=0{,}15$ und $P(\overline{K}\cap\overline{S})=0{,}75-0{,}15=0{,}6$ (1 P)
+
+      Nach $\overline{K}$ zu $S$: $\frac{30}{150}=0{,}2$, zu $\overline{S}$: $0{,}8$ (1 P)
+
+      ![Baumdiagramm zur Lösung](za14-tanzschule-loesung.png){width=60 %}\ 
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 2
+    text: |
+      Bestimmen Sie den Anteil der Jugendlichen, die entweder den Hip-Hop-Kurs besuchen oder beim Sommerfest auftreten, aber nicht beides.
+    loesung: |
+      Kurs ohne Auftritt: 20 Jugendliche, Auftritt ohne Kurs: $60-30=30$ Jugendliche (1 P)
+
+      $\frac{20+30}{200}=0{,}25$, also 25 % (1 P)
+
+      Auch richtig: $0{,}1+0{,}15=0{,}25$ (Ansatz und Ergebnis je ein Punkt).

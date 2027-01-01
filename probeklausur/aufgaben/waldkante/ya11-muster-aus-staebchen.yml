@@ -20,7 +20,7 @@ teilaufgaben:
 
       Das erste Quadrat braucht 4 Stäbchen: $4+19\cdot3=61$ (1 P)
 
-      Auch richtig: $3n+1$ mit $n=20$
+      Auch richtig: Anzahl $3n+1$, das ist ein linearer Term, $3\cdot20+1=61$ (Term, Begründung und Ergebnis je ein Punkt)
   - checks: [analysis__lineare-funktionen__01]
     punkte: 2
     text: |
@@ -29,3 +29,5 @@ teilaufgaben:
       Für $n=1$ sind es 4 Stäbchen, für $n=2$ sind es 12 und für $n=3$ sind es 24. (1 P)
 
       Erst kommen 8, dann 12 Stäbchen dazu. Die Anzahl hängt nicht linear von $n$ ab. (1 P)
+
+      Auch richtig: Es gibt $n+1$ waagerechte und $n+1$ senkrechte Linien aus je $n$ Stäbchen, zusammen $2n(n+1)=2n^2+2n$. Wegen $n^2$ ist das nicht linear (Term und Folgerung je ein Punkt).

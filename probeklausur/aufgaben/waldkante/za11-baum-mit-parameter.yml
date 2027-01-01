@@ -1,0 +1,36 @@
+id: waldkante-za11-baum-mit-parameter
+kurz: Baum mit Parameter
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Im Baumdiagramm steht $p$ für eine Zahl zwischen 0 und 1.
+
+  ![Baumdiagramm mit dem Parameter p](za11-baum-mit-parameter.png){width=55 %}
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01]
+    punkte: 2
+    text: |
+      Geben Sie die Wahrscheinlichkeiten an den vier Pfadenden in Abhängigkeit von $p$ an.
+    loesung: |
+      $P(A\cap B)=0{,}5p$ und $P(A\cap\overline{B})=0{,}5\cdot(1-p)$ (1 P)
+
+      $P(\overline{A}\cap B)=0{,}5\cdot(1-p)$ und $P(\overline{A}\cap\overline{B})=0{,}5p$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 2
+    text: |
+      Zeigen Sie, dass $P(B)$ nicht von $p$ abhängt.
+    loesung: |
+      $P(B)=0{,}5\cdot p+0{,}5\cdot(1-p)$ (1 P)
+
+      $P(B)=0{,}5p+0{,}5-0{,}5p=0{,}5$ für jedes $p$ (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 3
+    text: |
+      Nun wird auf der ersten Stufe $P(A)=0{,}2$ und $P(\overline{A})=0{,}8$ gesetzt, die zweite Stufe bleibt gleich. Bestimmen Sie $p$ so, dass $P(B)=0{,}41$ gilt.
+    loesung: |
+      $0{,}2p+0{,}8\cdot(1-p)=0{,}41$ (1 P)
+
+      $0{,}8-0{,}6p=0{,}41$, also $0{,}6p=0{,}39$ (1 P)
+
+      $p=0{,}65$ (1 P)

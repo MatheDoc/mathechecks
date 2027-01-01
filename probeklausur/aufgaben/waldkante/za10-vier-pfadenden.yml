@@ -1,0 +1,30 @@
+id: waldkante-za10-vier-pfadenden
+kurz: Pfadenden gegeben
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Von einem zweistufigen Zufallsexperiment mit den Ereignissen $A$ (erste Stufe) und $B$ (zweite Stufe) sind drei Pfadenden bekannt: $P(A\cap B)=0{,}45$, $P(A\cap\overline{B})=0{,}05$ und $P(\overline{A}\cap B)=0{,}1$.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 4
+    text: |
+      Stellen Sie das zugehörige Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+    loesung: |
+      Viertes Pfadende: $P(\overline{A}\cap\overline{B})=1-0{,}45-0{,}05-0{,}1=0{,}4$ (1 P)
+
+      Erste Stufe: $P(A)=0{,}45+0{,}05=0{,}5$ und $P(\overline{A})=0{,}5$ (1 P)
+
+      Nach $A$ zu $B$: $\frac{0{,}45}{0{,}5}=0{,}9$, zu $\overline{B}$: $0{,}1$ (1 P)
+
+      Nach $\overline{A}$ zu $B$: $\frac{0{,}1}{0{,}5}=0{,}2$, zu $\overline{B}$: $0{,}8$ (1 P)
+
+      ![Baumdiagramm zur Lösung](za10-vier-pfadenden-loesung.png){width=60 %}\ 
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 2
+    text: |
+      In einem anderen Baumdiagramm sind die Werte für $P(\overline{A}\cap B)$ und $P(\overline{A}\cap\overline{B})$ vertauscht, die beiden übrigen Pfadenden sind gleich geblieben. Geben Sie an, welche Wahrscheinlichkeiten an den Ästen sich dadurch ändern und welche neuen Werte sie haben, und begründen Sie, warum die anderen gleich bleiben.
+    loesung: |
+      Nur die beiden Äste nach $\overline{A}$ ändern sich: Zu $B$ gehört jetzt $0{,}8$, zu $\overline{B}$ gehört $0{,}2$. (1 P)
+
+      Die Summen $P(A)=0{,}5$ und $P(\overline{A})=0{,}5$ und die Pfadenden nach $A$ sind gleich geblieben, deshalb auch alle anderen Äste. (1 P)

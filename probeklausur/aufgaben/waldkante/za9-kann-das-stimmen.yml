@@ -1,0 +1,38 @@
+id: waldkante-za9-kann-das-stimmen
+kurz: Passen die Angaben?
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Drei Jugendherbergen haben erfasst, welche Gäste mit der Bahn anreisen ($B$) und welche ein Fahrrad leihen ($L$). In den Berichten kann sich ein Fehler eingeschlichen haben.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__02]
+    punkte: 2
+    text: |
+      Erste Jugendherberge: „30 % der Gäste reisen mit der Bahn an. 36 % aller Gäste reisen mit der Bahn an und leihen ein Fahrrad.“ Begründen Sie, dass diese Angaben nicht zusammenpassen.
+    loesung: |
+      Wer mit der Bahn anreist und ein Fahrrad leiht, gehört auch zu den Gästen, die mit der Bahn anreisen. (1 P)
+
+      Der Anteil kann also höchstens 30 % betragen, 36 % sind nicht möglich. (1 P)
+
+      Auch richtig: Am Ast von $B$ nach $L$ stünde $\frac{0{,}36}{0{,}3}=1{,}2$, das ist größer als 1 (Ansatz und Begründung je ein Punkt).
+  - checks: [stochastik__mehrstufige-zufallsexperimente__02, stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 3
+    text: |
+      Zweite Jugendherberge: „40 % der Gäste reisen mit der Bahn an. 10 % aller Gäste reisen mit der Bahn an und leihen ein Fahrrad. Insgesamt leihen 40 % aller Gäste ein Fahrrad.“ Zeigen Sie, dass diese Angaben zusammenpassen, indem Sie die Wahrscheinlichkeiten an allen Ästen eines Baumdiagramms bestimmen.
+    loesung: |
+      Erste Stufe: $0{,}4$ und $0{,}6$; nach $B$ zu $L$: $\frac{0{,}1}{0{,}4}=0{,}25$, zu $\overline{L}$: $0{,}75$ (1 P)
+
+      $P(\overline{B}\cap L)=0{,}4-0{,}1=0{,}3$ (1 P)
+
+      Nach $\overline{B}$ zu $L$: $\frac{0{,}3}{0{,}6}=0{,}5$, zu $\overline{L}$: $0{,}5$. Alle Werte liegen zwischen 0 und 1, die Angaben passen zusammen. (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 2
+    text: |
+      Dritte Jugendherberge: „20 % der Gäste reisen mit der Bahn an. Von den übrigen Gästen leiht die Hälfte ein Fahrrad. Insgesamt leihen 70 % aller Gäste ein Fahrrad.“ Untersuchen Sie, ob diese Angaben zusammenpassen.
+    loesung: |
+      $P(\overline{B}\cap L)=0{,}8\cdot0{,}5=0{,}4$ (1 P)
+
+      Selbst wenn alle Bahnreisenden ein Fahrrad leihen, sind es höchstens $0{,}4+0{,}2=0{,}6$. Die Angaben passen nicht zusammen. (1 P)
+
+      Auch richtig: $P(B\cap L)=0{,}7-0{,}4=0{,}3$ ist größer als $P(B)=0{,}2$ (Ansatz und Folgerung je ein Punkt).

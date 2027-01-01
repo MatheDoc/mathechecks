@@ -1,0 +1,36 @@
+id: waldkante-za13-lesekreis
+kurz: Lesekreis
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-zb5-haustiere, waldkante-zb8-bergbahn]
+einleitung: |
+  Ein Lesekreis bespricht jeden Monat ein Buch. Betrachtet werden die Ereignisse $Z$: „Ein Mitglied hat das Buch zu Ende gelesen“ und $T$: „Ein Mitglied kommt zum Treffen“.
+
+  ![Baumdiagramm zum Lesekreis](za13-lesekreis.png){width=58 %}
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      Beschreiben Sie zu jedem Term ein Ereignis im Sachzusammenhang, dessen Wahrscheinlichkeit damit berechnet wird.
+
+      1. $0{,}7\cdot0{,}1$
+      2. $0{,}7\cdot0{,}9+0{,}3\cdot0{,}6$
+    loesung: |
+      Zu 1: Das Mitglied hat das Buch zu Ende gelesen, kommt aber nicht zum Treffen. (1 P)
+
+      Zu 2: Der erste Summand steht für „zu Ende gelesen und beim Treffen“, der zweite für „nicht zu Ende gelesen und nicht beim Treffen“. (1 P)
+
+      Ereignis: Das Mitglied hat das Buch zu Ende gelesen und kommt zum Treffen, oder es trifft beides nicht zu. (1 P)
+
+      Wird das Ereignis zu 2 direkt richtig beschrieben: beide Punkte.
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 2
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass ein Mitglied das Buch nicht zu Ende gelesen hat oder nicht zum Treffen kommt (oder beides).
+    loesung: |
+      Gegenereignis: zu Ende gelesen und beim Treffen, $0{,}7\cdot0{,}9=0{,}63$ (1 P)
+
+      $1-0{,}63=0{,}37$ (1 P)
+
+      Auch richtig: $0{,}07+0{,}12+0{,}18=0{,}37$ oder $0{,}3+0{,}7\cdot0{,}1=0{,}37$ (Ansatz und Ergebnis je ein Punkt).

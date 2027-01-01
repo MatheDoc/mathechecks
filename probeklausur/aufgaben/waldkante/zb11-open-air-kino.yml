@@ -1,0 +1,45 @@
+id: waldkante-zb11-open-air-kino
+kurz: Open-Air-Kino
+teil: B
+anspruch: 1
+firma: false
+aehnlich: [waldkante-wa3-wetterbericht]
+einleitung: |
+  Ein Open-Air-Kino zeigt im Sommer jeden Abend einen Film. An 30 % der Tage sagt der Wetterdienst Regen voraus ($R$). Dann wird die Vorstellung mit einer Wahrscheinlichkeit von 62 % abgesagt ($X$). Ist kein Regen vorausgesagt, wird sie mit einer Wahrscheinlichkeit von 5 % abgesagt, zum Beispiel wegen Sturm.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+    loesung: |
+      Erste Stufe: $P(R)=0{,}3$ und $P(\overline{R})=0{,}7$ (1 P)
+
+      Zweite Stufe: nach $R$ $0{,}62$ und $0{,}38$, nach $\overline{R}$ $0{,}05$ und $0{,}95$ (1 P)
+
+      $P(R\cap X)=0{,}186$ und $P(R\cap\overline{X})=0{,}114$ (1 P)
+
+      $P(\overline{R}\cap X)=0{,}035$ und $P(\overline{R}\cap\overline{X})=0{,}665$ (1 P)
+
+      ![Baumdiagramm zur Lösung](zb11-open-air-kino-loesung.png){width=60 %}\ 
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 3
+    text: |
+      In einer Saison sind 60 Vorstellungen geplant. Berechnen Sie, mit wie vielen Absagen das Kino rechnen muss.
+    loesung: |
+      $P(X)=0{,}3\cdot0{,}62+0{,}7\cdot0{,}05$ (1 P)
+
+      $P(X)=0{,}221$ (1 P)
+
+      $60\cdot0{,}221=13{,}26$, also etwa 13 Absagen (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 3
+    text: |
+      In einer anderen Stadt ist an 25 % der Tage Regen vorausgesagt. Ist kein Regen vorausgesagt, wird eine Vorstellung dort mit einer Wahrscheinlichkeit von 4 % abgesagt. Insgesamt werden 16 % aller Vorstellungen abgesagt. Berechnen Sie, mit welcher Wahrscheinlichkeit eine Vorstellung abgesagt wird, wenn Regen vorausgesagt ist.
+    loesung: |
+      Ohne Voraussage von Regen: $0{,}75\cdot0{,}04=0{,}03$ (1 P)
+
+      Mit Voraussage von Regen: $0{,}16-0{,}03=0{,}13$ (1 P)
+
+      $\frac{0{,}13}{0{,}25}=0{,}52$, also 52 % (1 P)
+
+      Auch richtig: $0{,}25x+0{,}75\cdot0{,}04=0{,}16$ (Ansatz zwei Punkte, Ergebnis ein Punkt).

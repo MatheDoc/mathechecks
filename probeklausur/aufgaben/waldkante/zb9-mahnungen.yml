@@ -1,0 +1,67 @@
+id: waldkante-zb9-mahnungen
+kurz: Mahnungen
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+aehnlich: [waldkante-zb2-bewerbungen]
+einleitung: |
+  Die Waldkante GmbH hat ausgewertet, wie 2 000 Rechnungen bezahlt wurden. 1 560 Rechnungen wurden pünktlich bezahlt. Für alle anderen wurde eine erste Mahnung verschickt. 16,5 % aller Rechnungen wurden nach der ersten Mahnung bezahlt. Für die noch offenen Rechnungen wurde eine zweite Mahnung verschickt. Danach wurden 60 % von ihnen bezahlt, die übrigen blieben unbezahlt.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__02, stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 5
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+
+      [Zur Kontrolle: Für 5,5 % aller Rechnungen wurde eine zweite Mahnung verschickt.]
+    loesung: |
+      $B$: bezahlt, $O$: offen, der Index gibt die Stufe an. Drei Stufen, nach jedem $B$ endet der Pfad. (1 P)
+
+      Erste Stufe: $\frac{1\,560}{2\,000}=0{,}78$ und $0{,}22$ (1 P)
+
+      Zweite Stufe: $\frac{0{,}165}{0{,}22}=0{,}75$ und $0{,}25$ (1 P)
+
+      Dritte Stufe: $0{,}6$ und $0{,}4$ (1 P)
+
+      Pfadenden: $0{,}78$, $0{,}165$, $0{,}22\cdot0{,}25\cdot0{,}6=0{,}033$ und $0{,}22\cdot0{,}25\cdot0{,}4=0{,}022$ (1 P)
+
+      ![Baumdiagramm zur Lösung](zb9-mahnungen-loesung.png){width=55 %}\ 
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 2
+    text: |
+      Berechnen Sie, wie viele der 2 000 Rechnungen am Ende bezahlt wurden.
+    loesung: |
+      Anteil: $1-0{,}022=0{,}978$ (1 P)
+
+      $2\,000\cdot0{,}978=1\,956$ Rechnungen (1 P)
+
+      Auch richtig: $0{,}78+0{,}165+0{,}033=0{,}978$ (Anteil ein Punkt).
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      Jede verschickte Mahnung kostet die Waldkante GmbH 3,20 €. Berechnen Sie die Kosten für alle Mahnungen.
+    loesung: |
+      Erste Mahnung: $2\,000\cdot0{,}22=440$ (1 P)
+
+      Zweite Mahnung: $2\,000\cdot0{,}055=110$ (1 P)
+
+      $(440+110)\cdot3{,}20=1\,760$, also 1 760 € (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 2
+    optional: true
+    text: |
+      Erläutern Sie im Sachzusammenhang, was mit dem Term $0{,}22\cdot0{,}25\cdot0{,}6$ berechnet wird, und geben Sie die zugehörige Anzahl der Rechnungen an.
+    loesung: |
+      Der Anteil aller Rechnungen, die erst nach der zweiten Mahnung bezahlt wurden (1 P)
+
+      $2\,000\cdot0{,}033=66$ Rechnungen (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      In der Buchhaltung heißt es: „Die erste Mahnung wirkt besser als die zweite, denn nach ihr wurden fünfmal so viele Rechnungen bezahlt.“ Beurteilen Sie die Aussage und die Begründung.
+    loesung: |
+      Nach der ersten Mahnung wurden 330 Rechnungen bezahlt, nach der zweiten 66. Der Faktor 5 stimmt. (1 P)
+
+      Die Begründung überzeugt aber nicht, denn die erste Mahnung wurde für 440 Rechnungen verschickt, die zweite nur für 110. Zu vergleichen sind die Anteile. (1 P)
+
+      Nach der ersten Mahnung wurden 75 % der angemahnten Rechnungen bezahlt, nach der zweiten 60 %. Die Aussage selbst ist also richtig. (1 P)

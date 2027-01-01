@@ -1,0 +1,43 @@
+id: waldkante-zb13-sammelbilder
+kurz: Sammelbilder
+teil: B
+anspruch: 3
+firma: false
+aehnlich: [waldkante-za4-dosenwerfen, waldkante-zb4-pfandautomat]
+einleitung: |
+  In jeder Müslipackung steckt eines von 8 verschiedenen Sammelbildern. Von außen ist nicht zu erkennen, welches Bild darin ist. Alle Bilder sind bei jeder Packung gleich wahrscheinlich.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 2
+    text: |
+      Ben beginnt neu zu sammeln und kauft drei Packungen. Berechnen Sie die Wahrscheinlichkeit, dass er drei verschiedene Bilder bekommt.
+    loesung: |
+      Das erste Bild ist beliebig, das zweite und das dritte müssen neu sein: $\frac88\cdot\frac78\cdot\frac68$ (1 P)
+
+      $=\frac{42}{64}\approx0{,}656$, also etwa 65,6 % (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 3
+    text: |
+      Aylin hat schon 5 der 8 Bilder. Sie kauft so lange einzelne Packungen, bis sie ein neues Bild findet, aber höchstens drei. Berechnen Sie die Wahrscheinlichkeit, dass sie ein neues Bild findet.
+    loesung: |
+      Gegenereignis: Alle drei Packungen enthalten ein Bild, das sie schon hat. (1 P)
+
+      $\left(\frac58\right)^3\approx0{,}2441$ (1 P)
+
+      $1-0{,}2441=0{,}7559$, also etwa 75,6 % (1 P)
+
+      Auch richtig: $\frac38+\frac58\cdot\frac38+\left(\frac58\right)^2\cdot\frac38\approx0{,}7559$ (Ansatz zwei Punkte, Ergebnis ein Punkt).
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 4
+    text: |
+      Mehmet fehlen nur noch zwei Bilder. Er kauft genau zwei Packungen. Berechnen Sie die Wahrscheinlichkeit, dass ihm danach genau ein Bild fehlt.
+    loesung: |
+      Erst ein fehlendes Bild, dann nicht das letzte fehlende: $\frac28\cdot\frac78$ (1 P)
+
+      Erst kein fehlendes Bild, dann eines der beiden fehlenden: $\frac68\cdot\frac28$ (1 P)
+
+      Beide Pfade addieren: $\frac{14}{64}+\frac{12}{64}$ (1 P)
+
+      $=\frac{26}{64}\approx0{,}406$, also etwa 40,6 % (1 P)
+
+      Auch richtig: $1-\frac28\cdot\frac18-\frac68\cdot\frac68=\frac{26}{64}$ (beide abgezogenen Pfade, Ansatz und Ergebnis je ein Punkt).

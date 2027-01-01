@@ -1,0 +1,51 @@
+id: waldkante-zb10-nistkaesten
+kurz: Nistkästen
+teil: B
+anspruch: 2
+firma: false
+aehnlich: [waldkante-za7-repair-cafe]
+einleitung: |
+  Ein Naturschutzverein kontrolliert im Frühjahr seine Nistkästen. 68 % der Kästen hängen im Wald ($W$), die übrigen in Gärten. 45,9 % aller Kästen hängen im Wald und sind bewohnt ($B$). 6,4 % aller Kästen hängen in Gärten und sind leer.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__02]
+    punkte: 4
+    text: |
+      Stellen Sie die Situation in einem Baumdiagramm mit allen Wahrscheinlichkeiten an den Ästen und an den Pfadenden dar.
+    loesung: |
+      Erste Stufe: $P(W)=0{,}68$ und $P(\overline{W})=0{,}32$ (1 P)
+
+      Nach $W$ zu $B$: $\frac{0{,}459}{0{,}68}=0{,}675$, zu $\overline{B}$: $0{,}325$ (1 P)
+
+      Nach $\overline{W}$ zu $\overline{B}$: $\frac{0{,}064}{0{,}32}=0{,}2$, zu $B$: $0{,}8$ (1 P)
+
+      Pfadenden: $P(W\cap B)=0{,}459$, $P(W\cap\overline{B})=0{,}221$, $P(\overline{W}\cap B)=0{,}256$ und $P(\overline{W}\cap\overline{B})=0{,}064$ (1 P)
+
+      ![Baumdiagramm zur Lösung](zb10-nistkaesten-loesung.png){width=60 %}\ 
+  - checks: [stochastik__mehrstufige-zufallsexperimente__04]
+    punkte: 4
+    text: |
+      Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
+
+      $E_1$: Ein zufällig ausgewählter Nistkasten ist bewohnt.
+
+      $E_2$: Ein zufällig ausgewählter Nistkasten hängt in einem Garten oder ist leer (oder beides).
+    loesung: |
+      In Gärten und bewohnt: $0{,}32-0{,}064=0{,}256$ (1 P)
+
+      $P(E_1)=0{,}459+0{,}256=0{,}715$ (1 P)
+
+      Gegenereignis zu $E_2$: Der Kasten hängt im Wald und ist bewohnt. (1 P)
+
+      $P(E_2)=1-0{,}459=0{,}541$ (1 P)
+
+      Auch richtig: $P(E_2)=0{,}221+0{,}256+0{,}064=0{,}541$ oder $P(E_2)=0{,}32+0{,}68-0{,}459=0{,}541$ (Ansatz und Ergebnis je ein Punkt).
+  - checks: [stochastik__mehrstufige-zufallsexperimente__02]
+    punkte: 3
+    text: |
+      Ein Nachbarverein hat zwei Arten von Kästen. 35 % seiner Kästen haben ein großes Einflugloch, 65 % ein kleines. 25,2 % aller Kästen haben ein großes Einflugloch und sind bewohnt, 40,3 % aller Kästen haben ein kleines und sind bewohnt. Untersuchen Sie, bei welcher Art der Anteil der bewohnten Kästen höher ist.
+    loesung: |
+      Großes Einflugloch: $\frac{0{,}252}{0{,}35}=0{,}72$ (1 P)
+
+      Kleines Einflugloch: $\frac{0{,}403}{0{,}65}=0{,}62$ (1 P)
+
+      Von den Kästen mit großem Einflugloch sind 72 % bewohnt, von denen mit kleinem nur 62 %. Der Anteil ist bei den Kästen mit großem Einflugloch höher. (1 P)

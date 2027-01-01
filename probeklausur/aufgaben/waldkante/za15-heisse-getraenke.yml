@@ -1,0 +1,30 @@
+id: waldkante-za15-heisse-getraenke
+kurz: Heiße Getränke
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Ein Café wertet aus, welche Getränke zum Mitnehmen verkauft werden ($M$) und welche heiß sind ($H$).
+
+  ![Baumdiagramm zu den verkauften Getränken](za15-heisse-getraenke.png){width=55 %}
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeiten an den vier Pfadenden und den Anteil der heißen Getränke an allen verkauften Getränken.
+    loesung: |
+      $P(M\cap H)=0{,}3\cdot0{,}9=0{,}27$ und $P(M\cap\overline{H})=0{,}3\cdot0{,}1=0{,}03$ (1 P)
+
+      $P(\overline{M}\cap H)=0{,}7\cdot0{,}6=0{,}42$ und $P(\overline{M}\cap\overline{H})=0{,}7\cdot0{,}4=0{,}28$ (1 P)
+
+      $P(H)=0{,}27+0{,}42=0{,}69$, also 69 % (1 P)
+  - checks: [stochastik__mehrstufige-zufallsexperimente__03]
+    punkte: 2
+    text: |
+      Der Anteil der Getränke zum Mitnehmen schwankt von Tag zu Tag, die Werte an den Ästen der zweiten Stufe bleiben gleich. Erläutern Sie, warum der Anteil der heißen Getränke trotzdem nie unter 60 % und nie über 90 % liegt.
+    loesung: |
+      Werden gar keine Getränke zum Mitnehmen verkauft, sind 60 % heiß, werden nur Getränke zum Mitnehmen verkauft, sind es 90 %. (1 P)
+
+      Sonst mischen sich beide Gruppen. Der Anteil liegt dann dazwischen, und zwar umso höher, je mehr Getränke zum Mitnehmen verkauft werden. (1 P)
+
+      Auch richtig: $P(H)=0{,}9p+0{,}6\cdot(1-p)=0{,}6+0{,}3p$ liegt für $0\le p\le1$ zwischen $0{,}6$ und $0{,}9$ (Term und Folgerung je ein Punkt).

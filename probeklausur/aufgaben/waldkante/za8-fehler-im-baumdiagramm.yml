@@ -1,0 +1,43 @@
+id: waldkante-za8-fehler-im-baumdiagramm
+kurz: Fehler im Baumdiagramm
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben sind zwei Baumdiagramme, in denen jeweils genau ein Wert falsch ist. Das erste ist abgebildet:
+
+  ![Baumdiagramm mit einem falschen Wert](za8-fehler-im-baumdiagramm.png){width=55 %}
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__02]
+    punkte: 3
+    text: |
+      Im abgebildeten Baumdiagramm ist ein Wert an den Ästen falsch. Die Pfadenden sind richtig: $P(A\cap B)=0{,}14$, $P(A\cap\overline{B})=0{,}56$, $P(\overline{A}\cap B)=0{,}18$ und $P(\overline{A}\cap\overline{B})=0{,}12$. Finden Sie den falschen Wert, begründen Sie Ihre Wahl und geben Sie den richtigen Wert an.
+    loesung: |
+      Die beiden Äste nach $\overline{A}$ ergeben zusammen $0{,}5+0{,}4=0{,}9$ statt 1. Einer von ihnen ist falsch. (1 P)
+
+      $0{,}3\cdot0{,}4=0{,}12$ passt zum Pfadende, $0{,}3\cdot0{,}5=0{,}15$ passt nicht zu $0{,}18$. Falsch ist also die $0{,}5$ am Ast von $\overline{A}$ nach $B$. (1 P)
+
+      Richtig ist $1-0{,}4=0{,}6$, denn $0{,}3\cdot0{,}6=0{,}18$. (1 P)
+
+      Auch richtig: nur die Produkte prüfen, $0{,}3\cdot0{,}5=0{,}15\ne0{,}18$, und dann $\frac{0{,}18}{0{,}3}=0{,}6$ berechnen (falscher Wert, Begründung und richtiger Wert je ein Punkt).
+  - checks: [stochastik__mehrstufige-zufallsexperimente__01, stochastik__mehrstufige-zufallsexperimente__02]
+    punkte: 3
+    text: |
+      Das zweite Baumdiagramm gehört zu den Ereignissen $C$ und $D$. Die Werte an den Ästen sind richtig, darunter $P(C)=0{,}5$ und der Wert $0{,}4$ am Ast von $\overline{C}$ nach $D$. An den Pfadenden steht:
+
+      $$
+      \begin{array}{c|c|c|c}
+      P(C\cap D) & P(C\cap\overline{D}) & P(\overline{C}\cap D) & P(\overline{C}\cap\overline{D}) \\ \hline
+      0{,}1 & 0{,}4 & 0{,}2 & 0{,}4
+      \end{array}
+      $$
+
+      Bestimmen Sie, welches Pfadende falsch ist, und geben Sie den richtigen Wert an.
+    loesung: |
+      Die Pfadenden nach $\overline{C}$ müssen zusammen $P(\overline{C})=0{,}5$ ergeben, es sind aber $0{,}6$. Die Pfadenden nach $C$ passen: $0{,}1+0{,}4=0{,}5$. (1 P)
+
+      $P(\overline{C}\cap D)=0{,}5\cdot0{,}4=0{,}2$ ist richtig, also ist $P(\overline{C}\cap\overline{D})=0{,}4$ falsch. (1 P)
+
+      Richtig ist $0{,}5\cdot0{,}6=0{,}3$. (1 P)
+
+      Auch richtig: Alle vier Pfadenden ergeben zusammen $1{,}1$ statt 1. Da die anderen drei passen, ist das letzte um $0{,}1$ zu groß (Summe, falsches Pfadende und richtiger Wert je ein Punkt).

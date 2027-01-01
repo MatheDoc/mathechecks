@@ -155,6 +155,24 @@ for name, a, b, p_a, p_b_a, p_b_na in (("za1-museum", "A", "C", "0,4", "0,3", "0
                  [(a, p_a, [(b, p_b_a), (quer(b), None)]), (quer(a), None, [(b, p_b_na), (quer(b), None)])],
                  pfadwahrscheinlichkeiten=True)
 baumdiagramm(OUT / "zb5-haustiere.png", baum_zweistufig(0.38, 0.65, 0.27, "G", "H"))
+baumdiagramm(OUT / "za8-fehler-im-baumdiagramm.png",
+             [("A", "0,7", [("B", "0,2"), (quer("B"), "0,8")]), (quer("A"), "0,3", [("B", "0,5"), (quer("B"), "0,4")])])
+baumdiagramm(OUT / "za11-baum-mit-parameter.png",
+             [("A", "0,5", [("B", "$p$"), (quer("B"), "$1-p$")]), (quer("A"), "0,5", [("B", "$1-p$"), (quer("B"), "$p$")])])
+baumdiagramm(OUT / "za13-lesekreis.png", baum_zweistufig(0.7, 0.9, 0.4, "Z", "T"))
+baumdiagramm(OUT / "za15-heisse-getraenke.png", baum_zweistufig(0.3, 0.9, 0.6, "M", "H"))
+# Baumdiagramme in den Lösungen
+for name, *werte in (("za7-repair-cafe", 0.6, 0.7, 0.85, "E", "R"), ("za10-vier-pfadenden", 0.5, 0.9, 0.2, "A", "B"),
+                     ("za12-gluecksrad-und-beutel", 0.25, 0.2, 0.8, "L", "C"), ("za14-tanzschule", 0.25, 0.6, 0.2, "K", "S"),
+                     ("zb8-bergbahn", 0.64, 0.65, 0.45, "H", "R"),
+                     ("zb10-nistkaesten", 0.68, 0.675, 0.8, "W", "B"), ("zb11-open-air-kino", 0.3, 0.62, 0.05, "R", "X"),
+                     ("zb12-chatbot", 0.55, 0.84, 0.4, "T", "L")):
+    baumdiagramm(OUT / f"{name}-loesung.png", baum_zweistufig(*werte), pfadwahrscheinlichkeiten=True)
+baumdiagramm(OUT / "zb9-mahnungen-loesung.png",
+             [("$B_1$", 0.78), ("$O_1$", 0.22, [("$B_2$", 0.75), ("$O_2$", 0.25, [("$B_3$", 0.6), ("$O_3$", 0.4)])])], pfadwahrscheinlichkeiten=True)
+D, V = r"$\frac{1}{3}$", r"$\frac{2}{3}$"
+baumdiagramm(OUT / "zb14-drei-wuerfel-loesung.png",
+             [("3", V, [("2", D), ("7", V)]), ("8", D, [("2", D), ("7", V)])])
 
 # Marktgleichgewicht
 M = dict(xachse="Menge $x$ in ME", yachse="Preis in GE/ME")
@@ -238,7 +256,7 @@ funktionsgraph(OUT / "ya14-ausschnitt-einer-geraden.png", [Kurve(lambda x: -1.5 
                xlim=(4, 12), ylim=(-2, 11), groesse=(6.5, 7.5), **{**XY, "yhaupt": 2})
 funktionsgraph(OUT / "ya15-radtour.png", [Kurve(lambda t: -18 * t + 60, "$f$", von=0, bis=10 / 3, bei_x=1.5)],
                xlim=(0, 4), ylim=(0, 70), xhaupt=1, xneben=0.5, yhaupt=10, yneben=5, groesse=(9, 6.5),
-               xachse="Zeit $t$ in h", yachse="Entfernung in km")
+               xachse="Zeit $t$ in h", yachse="Entfernung in km", punkte=[Punkt(2.5, 15)])
 
 
 def staebchen(name, muster):

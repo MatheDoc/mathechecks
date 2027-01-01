@@ -1,0 +1,42 @@
+id: waldkante-zb14-drei-wuerfel
+kurz: Drei besondere Würfel
+teil: B
+anspruch: 3
+firma: false
+einleitung: |
+  Für ein Spiel gibt es drei Würfel mit jeweils sechs gleich wahrscheinlichen Seiten:
+
+  - Rot: 2, 2, 7, 7, 7, 7
+  - Blau: 5, 5, 5, 5, 5, 5
+  - Grün: 3, 3, 3, 3, 8, 8
+
+  Zwei Personen nehmen je einen Würfel mit verschiedenen Farben und werfen ihn einmal. Wer die größere Zahl wirft, gewinnt.
+teilaufgaben:
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 4
+    text: |
+      Grün spielt gegen Rot. Stellen Sie das Spiel in einem Baumdiagramm mit allen Wahrscheinlichkeiten dar und zeigen Sie, dass Grün mit einer Wahrscheinlichkeit von $\frac59$ gewinnt.
+    loesung: |
+      Erste Stufe (Grün): $\frac23$ für 3 und $\frac13$ für 8 (1 P)
+
+      Zweite Stufe (Rot), an beiden Zweigen gleich: $\frac13$ für 2 und $\frac23$ für 7; Pfadenden: $\frac29$, $\frac49$, $\frac19$ und $\frac29$ (1 P)
+
+      Grün gewinnt bei 3 gegen 2, bei 8 gegen 2 und bei 8 gegen 7. (1 P)
+
+      $\frac29+\frac19+\frac29=\frac59$ (1 P)
+
+      ![Baumdiagramm zur Lösung](zb14-drei-wuerfel-loesung.png){width=55 %}\ 
+
+      Auch richtig: Baumdiagramm, das mit Rot beginnt. Oder: Mit einer 8 gewinnt Grün immer, dieser Pfad darf früher enden, also $\frac13+\frac23\cdot\frac13=\frac59$.
+  - checks: [stochastik__mehrstufige-zufallsexperimente__05]
+    punkte: 4
+    text: |
+      Mia lässt ihren Gegner zuerst einen Würfel aussuchen und wählt danach einen der beiden anderen. Zeigen Sie, dass Mia bei jeder Wahl des Gegners einen Würfel nehmen kann, mit dem sie mit einer Wahrscheinlichkeit von mehr als 50 % gewinnt.
+    loesung: |
+      Gegen Blau nimmt sie Rot: Rot gewinnt mit einer 7, also mit $\frac23$. (1 P)
+
+      Gegen Grün nimmt sie Blau: Blau gewinnt, wenn Grün eine 3 zeigt, also mit $\frac23$. (1 P)
+
+      Gegen Rot nimmt sie Grün: Grün gewinnt mit $\frac59$. (1 P)
+
+      Alle drei Wahrscheinlichkeiten sind größer als $\frac12$, Mia ist also immer im Vorteil. (1 P)
