@@ -1,0 +1,43 @@
+id: waldkante-sa9-rechenweg
+kurz: Rechenweg mit Fehler
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Jemand löst das Gleichungssystem
+
+  $$
+  \begin{array}{lrcrcr}
+  \mathrm{I} & 3x & + & 2y & = & 7 \\
+  \mathrm{II} & 5x & - & 4y & = & 19
+  \end{array}
+  $$
+
+  und rechnet so:
+
+  (1) $2\cdot\mathrm{I}$: $6x+4y=14$
+
+  (2) davon $\mathrm{II}$ abziehen: $x=-5$
+
+  (3) in $\mathrm{I}$ einsetzen: $-15+2y=7$, also $y=11$
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__01]
+    punkte: 3
+    text: |
+      Geben Sie an, in welcher Zeile ein Fehler steckt, erklären Sie ihn und bestimmen Sie die richtige Lösung.
+    loesung: |
+      Der Fehler steckt in Zeile (2): Beim Abziehen fällt $y$ nicht weg, denn $4y-(-4y)=8y$. (1 P)
+
+      Richtig ist Addieren: $11x=33$, also $x=3$ (1 P)
+
+      $9+2y=7$, also $y=-1$ (1 P)
+
+      Auch richtig: $2\cdot\mathrm{I}-\mathrm{II}$ ergibt $x+8y=-5$, damit weiterrechnen oder ein anderes Verfahren verwenden.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__01]
+    punkte: 2
+    text: |
+      Als Probe wird nur die erste Gleichung verwendet: $3\cdot(-5)+2\cdot11=7$. Erläutern Sie, warum diese Probe nicht ausreicht, und prüfen Sie $x=-5$ und $y=11$ vollständig.
+    loesung: |
+      Eine Lösung muss beide Gleichungen erfüllen. $y$ wurde aus der ersten Gleichung berechnet, deshalb stimmt sie auch mit einem falschen Wert für $x$. (1 P)
+
+      Zweite Gleichung: $5\cdot(-5)-4\cdot11=-69\neq19$. Die Werte sind also keine Lösung. (1 P)

@@ -1,0 +1,51 @@
+id: waldkante-sb9-zwei-parameter
+kurz: Zwei Parameter
+teil: B
+anspruch: 4
+firma: false
+aehnlich: [waldkante-sb5-parameter-mit-hilfsmitteln]
+einleitung: |
+  Gegeben ist das folgende Gleichungssystem mit reellen Zahlen $a$ und $b$.
+
+  $$
+  \begin{array}{rcrcrcr}
+  x_1 & + & 2x_2 & - & x_3 & = & 1 \\
+  2x_1 & + & 5x_2 & + & x_3 & = & 4 \\
+  x_1 & + & 3x_2 & + & ax_3 & = & b
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 4
+    text: |
+      Untersuchen Sie, für welche Werte von $a$ und $b$ es keine, genau eine oder unendlich viele Lösungen gibt.
+    loesung: |
+      $\mathrm{II}-2\cdot\mathrm{I}$: $x_2+3x_3=2$ und $\mathrm{III}-\mathrm{I}$: $x_2+(a+1)\cdot x_3=b-1$. Die Differenz ergibt $(a-2)\cdot x_3=b-3$. (1 P)
+
+      $a\neq2$: Es gibt genau eine Lösung, für jeden Wert von $b$. (1 P)
+
+      $a=2$ und $b\neq3$: Es gibt keine Lösung. (1 P)
+
+      $a=2$ und $b=3$: Es gibt unendlich viele Lösungen. (1 P)
+
+      Auch richtig: mit dem Rangkriterium und $(a-2)\cdot x_3=b-3$ als letzter Zeile der Stufenform.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 3
+    text: |
+      Bestimmen Sie alle Zahlen $x_1$, $x_2$ und $x_3$, die die ersten beiden Gleichungen erfüllen.
+    loesung: |
+      $\mathrm{II}-2\cdot\mathrm{I}$ ergibt $x_2+3x_3=2$. Mit $x_3=t$ folgt $x_2=2-3t$. (1 P)
+
+      $x_1=1-2\cdot(2-3t)+t=-3+7t$ (1 P)
+
+      $\vec x=\begin{pmatrix} -3 \\ 2 \\ 0 \end{pmatrix}+t\cdot\begin{pmatrix} 7 \\ -3 \\ 1 \end{pmatrix}$ mit $t\in\mathbb{R}$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 2
+    text: |
+      Nun ist $a=4$. Jemand sagt: „Wird $b$ um 2 größer, wird $x_3$ um 1 größer.“ Prüfen Sie diese Aussage.
+    loesung: |
+      Für $a=4$ ergibt das Umformen $2x_3=b-3$, also $x_3=\frac{b-3}{2}$. (1 P)
+
+      Ersetzt man $b$ durch $b+2$, erhält man $\frac{b-1}{2}=\frac{b-3}{2}+1$. Die Aussage ist richtig. (1 P)
+
+      Auch richtig: $x_3=0{,}5b-1{,}5$ wächst mit der Steigung 0,5. Ein Zahlenbeispiel allein belegt die Aussage nicht und ergibt höchstens 1 Punkt.

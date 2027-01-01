@@ -1,0 +1,59 @@
+id: waldkante-sb8-skipaesse
+kurz: Skipässe
+teil: B
+anspruch: 3
+fest: true
+firma: false
+aehnlich: [waldkante-sb4-rechnungen]
+einleitung: |
+  An einer Kasse gelten feste Preise für Skipässe: $x_1$ für Erwachsene, $x_2$ für Jugendliche und $x_3$ für Kinder, jeweils in €. Die Tabelle zeigt, was drei Familien gekauft und bezahlt haben. Die Anzahl $n$ der Kinderpässe von Familie 3 ist nicht mehr lesbar.
+
+  $$\begin{array}{l|ccc|c} & \text{Erwachsene} & \text{Jugendliche} & \text{Kinder} & \text{Preis in €} \\ \hline \text{Familie 1} & 2 & 1 & 2 & 190 \\ \text{Familie 2} & 1 & 2 & 1 & 155 \\ \text{Familie 3} & 3 & 3 & n & 295 \end{array}$$
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 4
+    text: |
+      Stellen Sie das zugehörige Gleichungssystem auf. Zeigen Sie, dass daraus $(n-3)\cdot x_3=-50$ folgt, und untersuchen Sie, für welche Werte von $n$ es lösbar ist.
+    loesung: |
+      $2x_1+x_2+2x_3=190$, $x_1+2x_2+x_3=155$ und $3x_1+3x_2+n\cdot x_3=295$ (1 P)
+
+      $\mathrm{III}-\mathrm{I}-\mathrm{II}$: $(n-3)\cdot x_3=-50$ (1 P)
+
+      $n=3$: $0=-50$, es gibt keine Lösung. (1 P)
+
+      $n\neq3$: Es gibt genau eine Lösung. (1 P)
+
+      Ob die Preise sinnvoll sind, ist hier nicht gefragt. Für $n>3$ wäre der Kinderpreis negativ.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 4
+    text: |
+      Zeigen Sie, dass sich der Preis für Jugendliche schon aus den Angaben der Familien 1 und 2 eindeutig ergibt, die beiden anderen Preise aber nicht.
+    loesung: |
+      Mit $x_3=t$: $2x_1+x_2=190-2t$ und $x_1+2x_2=155-t$ (1 P)
+
+      $2\cdot\mathrm{II}-\mathrm{I}$: $3x_2=120$, also $x_2=40$ (1 P)
+
+      $x_1=155-t-80=75-t$ (1 P)
+
+      Jugendliche zahlen immer 40 €. Die Preise für Erwachsene und Kinder hängen von $t$ ab und sind deshalb nicht eindeutig. (1 P)
+
+      Auch richtig: $2\cdot\mathrm{II}-\mathrm{I}$ ergibt $x_2=40$ (2 Punkte). Dann bleibt nur $x_1+x_3=75$ (1 Punkt), und dafür gibt es mehrere Möglichkeiten, zum Beispiel 50 € und 25 € oder 45 € und 30 € (1 Punkt).
+  - checks: [lineare-algebra__lineare-gleichungssysteme__02, lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 3
+    text: |
+      Familie 3 hat mindestens einen Kinderpass gekauft, und Kinder zahlen weniger als Erwachsene. Ermitteln Sie $n$ und die drei Preise.
+    loesung: |
+      $x_3=\frac{-50}{n-3}$ ist nur für $n<3$ positiv. Mit mindestens einem Kinderpass bleiben $n=1$ und $n=2$. (1 P)
+
+      $n=2$: $x_3=50$ und $x_1=25$. Kinder würden mehr zahlen als Erwachsene, das passt nicht. (1 P)
+
+      $n=1$: $x_3=25$, $x_1=50$ und $x_2=40$. Erwachsene zahlen 50 €, Jugendliche 40 € und Kinder 25 €. (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 2
+    optional: true
+    text: |
+      Familie 4 zahlt 345 € für 3 Erwachsene, 3 Jugendliche und 3 Kinder. Untersuchen Sie mit dem Rangkriterium, ob sich die drei Preise allein aus den Angaben der Familien 1, 2 und 4 eindeutig bestimmen lassen.
+    loesung: |
+      Die Zeile von Familie 4 ist die Summe der Zeilen von Familie 1 und 2, und diese beiden sind keine Vielfachen voneinander. Also ist $\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2$. (1 P)
+
+      Das ist kleiner als die Anzahl 3 der Unbekannten, es gibt unendlich viele Lösungen. Die Preise lassen sich nicht eindeutig bestimmen. (1 P)

@@ -1,0 +1,30 @@
+id: waldkante-sa8-obststand
+kurz: Obststand
+teil: A
+anspruch: 1
+firma: false
+einleitung: |
+  Auf einem Markt werden Äpfel und Birnen nach Gewicht verkauft. Rabatte gibt es nicht.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__01]
+    punkte: 3
+    text: |
+      An einem Stand zahlt Mara für 3 kg Äpfel und 2 kg Birnen 13 €. Jonas zahlt dort für 2 kg Äpfel und 5 kg Birnen 16 €. Berechnen Sie, wie viel 1 kg Äpfel und 1 kg Birnen kosten.
+    loesung: |
+      Mit dem Preis $x$ für 1 kg Äpfel und $y$ für 1 kg Birnen in €: $3x+2y=13$ und $2x+5y=16$ (1 P)
+
+      $2\cdot\mathrm{I}-3\cdot\mathrm{II}$: $-11y=-22$, also $y=2$ (1 P)
+
+      $3x+4=13$, also $x=3$. 1 kg Äpfel kostet 3 €, 1 kg Birnen 2 €. (1 P)
+
+      Auch richtig: mit dem Einsetzungs- oder Gleichsetzungsverfahren.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 2
+    text: |
+      An einem anderen Stand zahlt eine Kundin für 2 kg Äpfel und 3 kg Birnen 14 €. Ein Kunde zahlt dort für 4 kg Äpfel und 6 kg Birnen 27 €. Untersuchen Sie, ob beide Einkäufe zu denselben Kilopreisen berechnet wurden.
+    loesung: |
+      Der Kunde kauft von beiden Sorten genau doppelt so viel wie die Kundin. Bei denselben Preisen müsste er $2\cdot14=28$ € zahlen. (1 P)
+
+      Er zahlt aber 27 €. Die Einkäufe wurden nicht zu denselben Preisen berechnet. (1 P)
+
+      Auch richtig: Das Gleichungssystem $2x+3y=14$, $4x+6y=27$ hat keine Lösung, zum Beispiel wegen $\operatorname{rg}(A)=1$ und $\operatorname{rg}(A\mid y)=2$.

@@ -1,0 +1,33 @@
+id: waldkante-sa14-zwei-geraden
+kurz: Zwei Geraden
+teil: A
+anspruch: 4
+firma: false
+einleitung: |
+  Die beiden Gleichungen
+
+  $$
+  \begin{array}{rcrcr}
+  ax & + & 4y & = & 8 \\
+  x & + & ay & = & 4
+  \end{array}
+  $$
+
+  beschreiben für jede reelle Zahl $a$ zwei Geraden im Koordinatensystem.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 5
+    text: |
+      Untersuchen Sie, für welche Werte von $a$ sich die Geraden in genau einem Punkt schneiden, für welche sie parallel und verschieden sind und für welche sie gleich sind.
+    loesung: |
+      $\mathrm{I}-a\cdot\mathrm{II}$: $(4-a^2)\cdot y=8-4a$ (1 P)
+
+      $4-a^2=0$ für $a=2$ und $a=-2$ (1 P)
+
+      $a=2$: $0=0$, es gibt unendlich viele Lösungen. Die Geraden sind gleich. (1 P)
+
+      $a=-2$: $0=16$, es gibt keine Lösung. Die Geraden sind parallel und verschieden. (1 P)
+
+      Für alle anderen Werte gibt es genau eine Lösung. Die Geraden schneiden sich in genau einem Punkt. (1 P)
+
+      Auch richtig: Vergleich der Steigungen $-\frac{a}{4}$ und $-\frac{1}{a}$ sowie der $y$-Achsenabschnitte $2$ und $\frac{4}{a}$ für $a\neq0$. Der Fall $a=0$ muss dann getrennt betrachtet werden, die Geraden schneiden sich in $(4\mid2)$.

@@ -1,0 +1,34 @@
+id: waldkante-sa12-zeile-ergaenzen
+kurz: Zeile ergänzen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Von einer erweiterten Koeffizientenmatrix $(A\mid y)$ mit drei Zeilen sind die ersten beiden bekannt:
+
+  $$
+  \left(\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 2 & 5 & 1 & 8 \\ \cdot & \cdot & \cdot & \cdot \end{array}\right)
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 2
+    text: |
+      Die dritte Zeile lautet $\begin{array}{ccc|c} 3 & 7 & 0 & 11 \end{array}$. Begründen Sie mit dem Rangkriterium, dass das Gleichungssystem unendlich viele Lösungen hat.
+    loesung: |
+      Die dritte Zeile ist die Summe der ersten beiden, in der Stufenform entsteht daraus eine Nullzeile. (1 P)
+
+      Die ersten beiden Zeilen sind keine Vielfachen voneinander, also ist $\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2$. Das ist kleiner als die Anzahl $n=3$ der Unbekannten. (1 P)
+
+      Auch richtig: mit Zeilenumformungen, $\mathrm{II}-2\cdot\mathrm{I}$ und $\mathrm{III}-3\cdot\mathrm{I}$ ergeben beide $\begin{array}{ccc|c} 0 & 1 & 3 & 2 \end{array}$.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 3
+    text: |
+      Geben Sie eine dritte Zeile an, mit der das Gleichungssystem keine Lösung hat, und eine, mit der es genau eine Lösung hat. Geben Sie jeweils $\operatorname{rg}(A)$ und $\operatorname{rg}(A\mid y)$ an.
+    loesung: |
+      Keine Lösung, zum Beispiel $\begin{array}{ccc|c} 0 & 0 & 0 & 1 \end{array}$ (1 P)
+
+      Genau eine Lösung, zum Beispiel $\begin{array}{ccc|c} 0 & 0 & 1 & 5 \end{array}$ (1 P)
+
+      Im ersten Fall ist $\operatorname{rg}(A)=2$ und $\operatorname{rg}(A\mid y)=3$, im zweiten sind beide Ränge 3. (1 P)
+
+      Zur Korrektur: Die Zeile $\begin{array}{ccc|c} p & q & r & w \end{array}$ führt für $7p-3q+r\neq0$ zu genau einer Lösung, für $7p-3q+r=0$ und $w\neq2q-p$ zu keiner.

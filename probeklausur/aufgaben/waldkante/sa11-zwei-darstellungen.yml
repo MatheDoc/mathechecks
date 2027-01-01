@@ -1,0 +1,35 @@
+id: waldkante-sa11-zwei-darstellungen
+kurz: Zwei Darstellungen
+teil: A
+anspruch: 3
+firma: false
+aehnlich: [waldkante-sa10-eine-gleichung-mehr]
+einleitung: |
+  Ben und Mia haben dasselbe lineare Gleichungssystem gelöst. Ihre Ergebnisse sehen verschieden aus:
+
+  $$\text{Ben: }\vec x=\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix}+t\cdot\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix},\qquad\text{Mia: }\vec x=\begin{pmatrix} 5 \\ 0 \\ 2 \end{pmatrix}+s\cdot\begin{pmatrix} -4 \\ 2 \\ -2 \end{pmatrix}$$
+
+  Dabei sind $t$ und $s$ beliebige reelle Zahlen.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 3
+    text: |
+      Zeigen Sie, dass beide Ergebnisse dieselben Lösungen beschreiben.
+    loesung: |
+      Für $t=2$ liefert Bens Ergebnis $\begin{pmatrix} 5 \\ 0 \\ 2 \end{pmatrix}$, das ist der erste Vektor bei Mia. (1 P)
+
+      $\begin{pmatrix} -4 \\ 2 \\ -2 \end{pmatrix}=-2\cdot\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$ (1 P)
+
+      Zu jedem $s$ gehört also $t=2-2s$ und umgekehrt zu jedem $t$ ein $s$. Beide Ergebnisse liefern dieselben Lösungen. (1 P)
+
+      Auch richtig: Beide Ergebnisse beschreiben Geraden mit parallelen Richtungsvektoren und einem gemeinsamen Punkt. Die Geraden sind also gleich.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 2
+    text: |
+      Leo gibt als Ergebnis $\vec x=\begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix}+r\cdot\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$ mit $r\in\mathbb{R}$ an. Untersuchen Sie, ob es dieselben Lösungen beschreibt wie Bens Ergebnis.
+    loesung: |
+      Für $r=0$ erhält Leo $x_1=3$, $x_2=1$, $x_3=0$. (1 P)
+
+      Bei Ben gehört zu $x_3=0$ der Wert $t=0$ und damit $x_1=1$. Leos Ergebnis beschreibt nicht dieselben Lösungen. (1 P)
+
+      Auch richtig: $3=1+2t$ ergibt $t=1$, dann wäre aber $x_3=1$ und nicht 0.

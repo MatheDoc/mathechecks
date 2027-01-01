@@ -1,0 +1,28 @@
+id: waldkante-sa10-eine-gleichung-mehr
+kurz: Eine Gleichung mehr
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Ein lineares Gleichungssystem mit den Unbekannten $x_1$, $x_2$ und $x_3$ hat die Lösungen
+
+  $$\vec x=\begin{pmatrix} 7 \\ 1 \\ 0 \end{pmatrix}+t\cdot\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}\qquad\text{mit } t\in\mathbb{R}.$$
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__03]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Lösung, bei der $x_1$ und $x_2$ gleich groß sind.
+    loesung: |
+      $7-2t=1+t$, also $t=2$ (1 P)
+
+      $x_1=3$, $x_2=3$, $x_3=2$ (1 P)
+  - checks: [lineare-algebra__lineare-gleichungssysteme__05]
+    punkte: 3
+    text: |
+      Zu dem Gleichungssystem kommt die Gleichung $x_1+x_2+a\cdot x_3=8$ mit einer reellen Zahl $a$ hinzu. Untersuchen Sie, wie viele Lösungen das neue Gleichungssystem je nach Wert von $a$ hat.
+    loesung: |
+      Einsetzen: $7-2t+1+t+a\cdot t=8$, also $(a-1)\cdot t=0$ (1 P)
+
+      $a=1$: $0=0$ gilt für jedes $t$. Es gibt weiterhin unendlich viele Lösungen. (1 P)
+
+      $a\neq1$: Nur $t=0$ ist möglich, es gibt genau eine Lösung. (1 P)

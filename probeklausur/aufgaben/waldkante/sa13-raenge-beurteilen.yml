@@ -1,0 +1,31 @@
+id: waldkante-sa13-raenge-beurteilen
+kurz: Ränge beurteilen
+teil: A
+anspruch: 3
+firma: false
+aehnlich: [waldkante-sa5-rang-und-loesungen]
+einleitung: |
+  $A$ ist die Koeffizientenmatrix eines linearen Gleichungssystems, $(A\mid y)$ die erweiterte Koeffizientenmatrix.
+teilaufgaben:
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 3
+    text: |
+      Beurteilen Sie die Aussage: „Ein Gleichungssystem mit drei Gleichungen und vier Unbekannten hat nie genau eine Lösung.“
+    loesung: |
+      Für genau eine Lösung müsste $\operatorname{rg}(A)$ so groß sein wie die Anzahl der Unbekannten, also 4. (1 P)
+
+      $A$ hat nur drei Zeilen, deshalb ist $\operatorname{rg}(A)\le3$. (1 P)
+
+      Die Aussage ist richtig. (1 P)
+
+      Auch richtig: In der Stufenform bleiben höchstens drei Zeilen für vier Unbekannte. Ist das System lösbar, ist mindestens eine Unbekannte frei wählbar.
+  - checks: [lineare-algebra__lineare-gleichungssysteme__04]
+    punkte: 2
+    text: |
+      Bei einem Gleichungssystem mit drei Gleichungen und drei Unbekannten ist $\operatorname{rg}(A)=2$. Jemand sagt: „Dann gibt es keine Lösung.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $\operatorname{rg}(A\mid y)$ kann 2 oder 3 sein. Nur wenn der Wert 3 ist, gibt es keine Lösung. (1 P)
+
+      Ist $\operatorname{rg}(A\mid y)=2$, gibt es unendlich viele Lösungen. Die Aussage ist falsch. (1 P)
+
+      Auch richtig: ein Gegenbeispiel (1 Punkt) mit Folgerung (1 Punkt), zum Beispiel $x_1=1$, $x_2=2$ und $0=0$. Hier ist $x_3$ frei wählbar.

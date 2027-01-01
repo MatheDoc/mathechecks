@@ -1627,6 +1627,32 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-sa8-obststand",
+   "kurz": "Obststand",
+   "teil": "A",
+   "anspruch": 1,
+   "firma": false,
+   "einleitung": "Auf einem Markt werden Äpfel und Birnen nach Gewicht verkauft. Rabatte gibt es nicht.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__01"
+     ],
+     "punkte": 3,
+     "text": "An einem Stand zahlt Mara für 3 kg Äpfel und 2 kg Birnen 13 €. Jonas zahlt dort für 2 kg Äpfel und 5 kg Birnen 16 €. Berechnen Sie, wie viel 1 kg Äpfel und 1 kg Birnen kosten.\n",
+     "loesung": "Mit dem Preis $x$ für 1 kg Äpfel und $y$ für 1 kg Birnen in €: $3x+2y=13$ und $2x+5y=16$ (1 P)\n\n$2\\cdot\\mathrm{I}-3\\cdot\\mathrm{II}$: $-11y=-22$, also $y=2$ (1 P)\n\n$3x+4=13$, also $x=3$. 1 kg Äpfel kostet 3 €, 1 kg Birnen 2 €. (1 P)\n\nAuch richtig: mit dem Einsetzungs- oder Gleichsetzungsverfahren.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__04"
+     ],
+     "punkte": 2,
+     "text": "An einem anderen Stand zahlt eine Kundin für 2 kg Äpfel und 3 kg Birnen 14 €. Ein Kunde zahlt dort für 4 kg Äpfel und 6 kg Birnen 27 €. Untersuchen Sie, ob beide Einkäufe zu denselben Kilopreisen berechnet wurden.\n",
+     "loesung": "Der Kunde kauft von beiden Sorten genau doppelt so viel wie die Kundin. Bei denselben Preisen müsste er $2\\cdot14=28$ € zahlen. (1 P)\n\nEr zahlt aber 27 €. Die Einkäufe wurden nicht zu denselben Preisen berechnet. (1 P)\n\nAuch richtig: Das Gleichungssystem $2x+3y=14$, $4x+6y=27$ hat keine Lösung, zum Beispiel wegen $\\operatorname{rg}(A)=1$ und $\\operatorname{rg}(A\\mid y)=2$.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ta1-bildungsvorschriften",
    "kurz": "Bildungsvorschriften",
    "teil": "A",
@@ -4556,6 +4582,32 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-sa9-rechenweg",
+   "kurz": "Rechenweg mit Fehler",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "einleitung": "Jemand löst das Gleichungssystem\n\n$$\n\\begin{array}{lrcrcr}\n\\mathrm{I} & 3x & + & 2y & = & 7 \\\\\n\\mathrm{II} & 5x & - & 4y & = & 19\n\\end{array}\n$$\n\nund rechnet so:\n\n(1) $2\\cdot\\mathrm{I}$: $6x+4y=14$\n\n(2) davon $\\mathrm{II}$ abziehen: $x=-5$\n\n(3) in $\\mathrm{I}$ einsetzen: $-15+2y=7$, also $y=11$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__01"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie an, in welcher Zeile ein Fehler steckt, erklären Sie ihn und bestimmen Sie die richtige Lösung.\n",
+     "loesung": "Der Fehler steckt in Zeile (2): Beim Abziehen fällt $y$ nicht weg, denn $4y-(-4y)=8y$. (1 P)\n\nRichtig ist Addieren: $11x=33$, also $x=3$ (1 P)\n\n$9+2y=7$, also $y=-1$ (1 P)\n\nAuch richtig: $2\\cdot\\mathrm{I}-\\mathrm{II}$ ergibt $x+8y=-5$, damit weiterrechnen oder ein anderes Verfahren verwenden.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__01"
+     ],
+     "punkte": 2,
+     "text": "Als Probe wird nur die erste Gleichung verwendet: $3\\cdot(-5)+2\\cdot11=7$. Erläutern Sie, warum diese Probe nicht ausreicht, und prüfen Sie $x=-5$ und $y=11$ vollständig.\n",
+     "loesung": "Eine Lösung muss beide Gleichungen erfüllen. $y$ wurde aus der ersten Gleichung berechnet, deshalb stimmt sie auch mit einem falschen Wert für $x$. (1 P)\n\nZweite Gleichung: $5\\cdot(-5)-4\\cdot11=-69\\neq19$. Die Werte sind also keine Lösung. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-ta4-produkte",
    "kurz": "Produkte von Matrizen",
    "teil": "A",
@@ -7253,6 +7305,116 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-sa10-eine-gleichung-mehr",
+   "kurz": "Eine Gleichung mehr",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Ein lineares Gleichungssystem mit den Unbekannten $x_1$, $x_2$ und $x_3$ hat die Lösungen\n\n$$\\vec x=\\begin{pmatrix} 7 \\\\ 1 \\\\ 0 \\end{pmatrix}+t\\cdot\\begin{pmatrix} -2 \\\\ 1 \\\\ 1 \\end{pmatrix}\\qquad\\text{mit } t\\in\\mathbb{R}.$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__03"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie die Lösung, bei der $x_1$ und $x_2$ gleich groß sind.\n",
+     "loesung": "$7-2t=1+t$, also $t=2$ (1 P)\n\n$x_1=3$, $x_2=3$, $x_3=2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 3,
+     "text": "Zu dem Gleichungssystem kommt die Gleichung $x_1+x_2+a\\cdot x_3=8$ mit einer reellen Zahl $a$ hinzu. Untersuchen Sie, wie viele Lösungen das neue Gleichungssystem je nach Wert von $a$ hat.\n",
+     "loesung": "Einsetzen: $7-2t+1+t+a\\cdot t=8$, also $(a-1)\\cdot t=0$ (1 P)\n\n$a=1$: $0=0$ gilt für jedes $t$. Es gibt weiterhin unendlich viele Lösungen. (1 P)\n\n$a\\neq1$: Nur $t=0$ ist möglich, es gibt genau eine Lösung. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-sa11-zwei-darstellungen",
+   "kurz": "Zwei Darstellungen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-sa10-eine-gleichung-mehr"
+   ],
+   "einleitung": "Ben und Mia haben dasselbe lineare Gleichungssystem gelöst. Ihre Ergebnisse sehen verschieden aus:\n\n$$\\text{Ben: }\\vec x=\\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}+t\\cdot\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix},\\qquad\\text{Mia: }\\vec x=\\begin{pmatrix} 5 \\\\ 0 \\\\ 2 \\end{pmatrix}+s\\cdot\\begin{pmatrix} -4 \\\\ 2 \\\\ -2 \\end{pmatrix}$$\n\nDabei sind $t$ und $s$ beliebige reelle Zahlen.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__03"
+     ],
+     "punkte": 3,
+     "text": "Zeigen Sie, dass beide Ergebnisse dieselben Lösungen beschreiben.\n",
+     "loesung": "Für $t=2$ liefert Bens Ergebnis $\\begin{pmatrix} 5 \\\\ 0 \\\\ 2 \\end{pmatrix}$, das ist der erste Vektor bei Mia. (1 P)\n\n$\\begin{pmatrix} -4 \\\\ 2 \\\\ -2 \\end{pmatrix}=-2\\cdot\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}$ (1 P)\n\nZu jedem $s$ gehört also $t=2-2s$ und umgekehrt zu jedem $t$ ein $s$. Beide Ergebnisse liefern dieselben Lösungen. (1 P)\n\nAuch richtig: Beide Ergebnisse beschreiben Geraden mit parallelen Richtungsvektoren und einem gemeinsamen Punkt. Die Geraden sind also gleich.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__03"
+     ],
+     "punkte": 2,
+     "text": "Leo gibt als Ergebnis $\\vec x=\\begin{pmatrix} 3 \\\\ 1 \\\\ 0 \\end{pmatrix}+r\\cdot\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}$ mit $r\\in\\mathbb{R}$ an. Untersuchen Sie, ob es dieselben Lösungen beschreibt wie Bens Ergebnis.\n",
+     "loesung": "Für $r=0$ erhält Leo $x_1=3$, $x_2=1$, $x_3=0$. (1 P)\n\nBei Ben gehört zu $x_3=0$ der Wert $t=0$ und damit $x_1=1$. Leos Ergebnis beschreibt nicht dieselben Lösungen. (1 P)\n\nAuch richtig: $3=1+2t$ ergibt $t=1$, dann wäre aber $x_3=1$ und nicht 0.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-sa12-zeile-ergaenzen",
+   "kurz": "Zeile ergänzen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "einleitung": "Von einer erweiterten Koeffizientenmatrix $(A\\mid y)$ mit drei Zeilen sind die ersten beiden bekannt:\n\n$$\n\\left(\\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\\\ 2 & 5 & 1 & 8 \\\\ \\cdot & \\cdot & \\cdot & \\cdot \\end{array}\\right)\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__04"
+     ],
+     "punkte": 2,
+     "text": "Die dritte Zeile lautet $\\begin{array}{ccc|c} 3 & 7 & 0 & 11 \\end{array}$. Begründen Sie mit dem Rangkriterium, dass das Gleichungssystem unendlich viele Lösungen hat.\n",
+     "loesung": "Die dritte Zeile ist die Summe der ersten beiden, in der Stufenform entsteht daraus eine Nullzeile. (1 P)\n\nDie ersten beiden Zeilen sind keine Vielfachen voneinander, also ist $\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)=2$. Das ist kleiner als die Anzahl $n=3$ der Unbekannten. (1 P)\n\nAuch richtig: mit Zeilenumformungen, $\\mathrm{II}-2\\cdot\\mathrm{I}$ und $\\mathrm{III}-3\\cdot\\mathrm{I}$ ergeben beide $\\begin{array}{ccc|c} 0 & 1 & 3 & 2 \\end{array}$.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__04"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie eine dritte Zeile an, mit der das Gleichungssystem keine Lösung hat, und eine, mit der es genau eine Lösung hat. Geben Sie jeweils $\\operatorname{rg}(A)$ und $\\operatorname{rg}(A\\mid y)$ an.\n",
+     "loesung": "Keine Lösung, zum Beispiel $\\begin{array}{ccc|c} 0 & 0 & 0 & 1 \\end{array}$ (1 P)\n\nGenau eine Lösung, zum Beispiel $\\begin{array}{ccc|c} 0 & 0 & 1 & 5 \\end{array}$ (1 P)\n\nIm ersten Fall ist $\\operatorname{rg}(A)=2$ und $\\operatorname{rg}(A\\mid y)=3$, im zweiten sind beide Ränge 3. (1 P)\n\nZur Korrektur: Die Zeile $\\begin{array}{ccc|c} p & q & r & w \\end{array}$ führt für $7p-3q+r\\neq0$ zu genau einer Lösung, für $7p-3q+r=0$ und $w\\neq2q-p$ zu keiner.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-sa13-raenge-beurteilen",
+   "kurz": "Ränge beurteilen",
+   "teil": "A",
+   "anspruch": 3,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-sa5-rang-und-loesungen"
+   ],
+   "einleitung": "$A$ ist die Koeffizientenmatrix eines linearen Gleichungssystems, $(A\\mid y)$ die erweiterte Koeffizientenmatrix.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__04"
+     ],
+     "punkte": 3,
+     "text": "Beurteilen Sie die Aussage: „Ein Gleichungssystem mit drei Gleichungen und vier Unbekannten hat nie genau eine Lösung.“\n",
+     "loesung": "Für genau eine Lösung müsste $\\operatorname{rg}(A)$ so groß sein wie die Anzahl der Unbekannten, also 4. (1 P)\n\n$A$ hat nur drei Zeilen, deshalb ist $\\operatorname{rg}(A)\\le3$. (1 P)\n\nDie Aussage ist richtig. (1 P)\n\nAuch richtig: In der Stufenform bleiben höchstens drei Zeilen für vier Unbekannte. Ist das System lösbar, ist mindestens eine Unbekannte frei wählbar.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__04"
+     ],
+     "punkte": 2,
+     "text": "Bei einem Gleichungssystem mit drei Gleichungen und drei Unbekannten ist $\\operatorname{rg}(A)=2$. Jemand sagt: „Dann gibt es keine Lösung.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "$\\operatorname{rg}(A\\mid y)$ kann 2 oder 3 sein. Nur wenn der Wert 3 ist, gibt es keine Lösung. (1 P)\n\nIst $\\operatorname{rg}(A\\mid y)=2$, gibt es unendlich viele Lösungen. Die Aussage ist falsch. (1 P)\n\nAuch richtig: ein Gegenbeispiel (1 Punkt) mit Folgerung (1 Punkt), zum Beispiel $x_1=1$, $x_2=2$ und $0=0$. Hier ist $x_3$ frei wählbar.\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-sa4-unendlich-viele-loesungen",
    "kurz": "Unendlich viele Lösungen",
    "teil": "A",
@@ -8060,6 +8222,24 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Untersuchen Sie, ob die Konsumentenrente in jedem Winter doppelt so groß ist wie die Produzentenrente.\n",
      "loesung": "Beide Renten sind Dreiecke mit der Breite $x_G$, wobei $x_G=\\frac{a-6}{3}$ ist. (1 P)\n\nDie Nachfragegerade hat die Steigung $-2$: $KR=\\frac{1}{2}\\cdot x_G\\cdot2x_G=x_G^2$ (1 P)\n\nDie Angebotsgerade hat die Steigung 1: $PR=\\frac{1}{2}\\cdot x_G\\cdot x_G=\\frac{1}{2}x_G^2$ (1 P)\n\nFür jedes $a>6$ gilt $KR=2\\cdot PR$. Die Konsumentenrente ist immer doppelt so groß. (1 P)\n\nAuch richtig: mit Integralen oder in $a$ ausgerechnet, $KR=\\frac{(a-6)^2}{9}$ und $PR=\\frac{(a-6)^2}{18}$ (Gleichgewicht, beide Renten und Vergleich je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-sa14-zwei-geraden",
+   "kurz": "Zwei Geraden",
+   "teil": "A",
+   "anspruch": 4,
+   "firma": false,
+   "einleitung": "Die beiden Gleichungen\n\n$$\n\\begin{array}{rcrcr}\nax & + & 4y & = & 8 \\\\\nx & + & ay & = & 4\n\\end{array}\n$$\n\nbeschreiben für jede reelle Zahl $a$ zwei Geraden im Koordinatensystem.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 5,
+     "text": "Untersuchen Sie, für welche Werte von $a$ sich die Geraden in genau einem Punkt schneiden, für welche sie parallel und verschieden sind und für welche sie gleich sind.\n",
+     "loesung": "$\\mathrm{I}-a\\cdot\\mathrm{II}$: $(4-a^2)\\cdot y=8-4a$ (1 P)\n\n$4-a^2=0$ für $a=2$ und $a=-2$ (1 P)\n\n$a=2$: $0=0$, es gibt unendlich viele Lösungen. Die Geraden sind gleich. (1 P)\n\n$a=-2$: $0=16$, es gibt keine Lösung. Die Geraden sind parallel und verschieden. (1 P)\n\nFür alle anderen Werte gibt es genau eine Lösung. Die Geraden schneiden sich in genau einem Punkt. (1 P)\n\nAuch richtig: Vergleich der Steigungen $-\\frac{a}{4}$ und $-\\frac{1}{a}$ sowie der $y$-Achsenabschnitte $2$ und $\\frac{4}{a}$ für $a\\neq0$. Der Fall $a=0$ muss dann getrennt betrachtet werden, die Geraden schneiden sich in $(4\\mid2)$.\n"
     }
    ]
   },
@@ -13641,6 +13821,100 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-sb7-saftmischung",
+   "kurz": "Saftmischung",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-sb1-proviant"
+   ],
+   "einleitung": "Aus Apfelsaft, Traubensaft und einem dritten Saft sollen 30 Liter gemischt werden. 100 ml Apfelsaft enthalten 10 g Zucker, 100 ml Traubensaft 16 g und 100 ml des dritten Saftes $r$ g. Die Mischung soll doppelt so viel Apfelsaft wie Traubensaft und 13 g Zucker je 100 ml enthalten. Es müssen nicht alle drei Säfte vorkommen. $x_1$, $x_2$ und $x_3$ sind die Mengen von Apfelsaft, Traubensaft und dem dritten Saft in Litern.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__02"
+     ],
+     "punkte": 4,
+     "text": "Begründen Sie die Gleichung $10x_1+16x_2+r\\cdot x_3=390$ und ergänzen Sie sie zu einem Gleichungssystem für die drei Mengen. Berechnen Sie für $r=17$, wie viel Liter von jedem Saft gebraucht werden.\n",
+     "loesung": "$x_1+x_2+x_3=30$ und $x_1=2x_2$ (1 P)\n\nEin Liter enthält zehnmal so viel Zucker wie 100 ml. Für den Zucker in g gilt also $100x_1+160x_2+10r\\cdot x_3=130\\cdot30=3\\,900$, geteilt durch 10 ergibt sich die Gleichung. (1 P)\n\nFür $r=17$ liefert der Rechner $x_1=16$, $x_2=8$, $x_3=6$. (1 P)\n\nGebraucht werden 16 Liter Apfelsaft, 8 Liter Traubensaft und 6 Liter des dritten Saftes. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 4,
+     "text": "Zeigen Sie, dass aus dem Gleichungssystem $(r-12)\\cdot x_3=30$ folgt, und untersuchen Sie, für welche Werte von $r$ es lösbar ist. Erklären Sie das Ergebnis für $r=12$ im Sachzusammenhang.\n",
+     "loesung": "$x_1=2x_2$ einsetzen: $3x_2+x_3=30$ und $36x_2+r\\cdot x_3=390$ (1 P)\n\nZweite minus das Zwölffache der ersten Gleichung: $(r-12)\\cdot x_3=30$ (1 P)\n\nFür $r\\neq12$ gibt es genau eine Lösung, für $r=12$ keine. (1 P)\n\nApfel- und Traubensaft enthalten im Verhältnis 2 : 1 zusammen 12 g Zucker je 100 ml. Enthält auch der dritte Saft 12 g, bleibt es in jeder Mischung bei 12 g statt 13 g. (1 P)\n\nOb die Mengen sinnvoll sind, ist hier nicht gefragt. Für $r<12$ ist $x_3$ negativ.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 3,
+     "text": "Ermitteln Sie, wie viel Gramm Zucker 100 ml des dritten Saftes mindestens enthalten müssen, damit keine der drei Mengen negativ ist.\n",
+     "loesung": "$x_3\\ge0$ gilt nur für $r>12$, dann ist $x_3=\\frac{30}{r-12}$. (1 P)\n\nDamit auch $x_1$ und $x_2$ nicht negativ sind, muss $x_3\\le30$ sein: $\\frac{30}{r-12}\\le30$ (1 P)\n\n$r\\ge13$: 100 ml müssen mindestens 13 g Zucker enthalten. (1 P)\n\nAuch richtig: Apfel- und Traubensaft enthalten im Verhältnis 2 : 1 zusammen 12 g je 100 ml. Für 13 g in der Mischung muss der dritte Saft mindestens 13 g enthalten. Bei genau 13 g besteht die Mischung nur aus ihm.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__03"
+     ],
+     "punkte": 3,
+     "text": "Jetzt soll die Mischung nur 12 g Zucker je 100 ml enthalten, und 100 ml des dritten Saftes enthalten ebenfalls 12 g. Alle anderen Vorgaben bleiben gleich. Bestimmen Sie alle möglichen Mischungen.\n",
+     "loesung": "$10x_1+16x_2+12x_3=360$ liefert mit den beiden anderen Gleichungen keine neue Bedingung, denn aus $x_1=2x_2$ folgt $36x_2+12x_3=360$, also wieder $3x_2+x_3=30$. (1 P)\n\nMit $x_3=t$: $x_2=10-\\frac13t$ und $x_1=20-\\frac23t$ (1 P)\n\nKeine Menge darf negativ sein, also $0\\le t\\le30$. (1 P)\n\nAuch richtig: $10x_1+16x_2+12x_3=360$ aufstellen (1 Punkt) und die Lösungen aus der Diagonalform des Rechners ablesen.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-sb8-skipaesse",
+   "kurz": "Skipässe",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-sb4-rechnungen"
+   ],
+   "einleitung": "An einer Kasse gelten feste Preise für Skipässe: $x_1$ für Erwachsene, $x_2$ für Jugendliche und $x_3$ für Kinder, jeweils in €. Die Tabelle zeigt, was drei Familien gekauft und bezahlt haben. Die Anzahl $n$ der Kinderpässe von Familie 3 ist nicht mehr lesbar.\n\n$$\\begin{array}{l|ccc|c} & \\text{Erwachsene} & \\text{Jugendliche} & \\text{Kinder} & \\text{Preis in €} \\\\ \\hline \\text{Familie 1} & 2 & 1 & 2 & 190 \\\\ \\text{Familie 2} & 1 & 2 & 1 & 155 \\\\ \\text{Familie 3} & 3 & 3 & n & 295 \\end{array}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 4,
+     "text": "Stellen Sie das zugehörige Gleichungssystem auf. Zeigen Sie, dass daraus $(n-3)\\cdot x_3=-50$ folgt, und untersuchen Sie, für welche Werte von $n$ es lösbar ist.\n",
+     "loesung": "$2x_1+x_2+2x_3=190$, $x_1+2x_2+x_3=155$ und $3x_1+3x_2+n\\cdot x_3=295$ (1 P)\n\n$\\mathrm{III}-\\mathrm{I}-\\mathrm{II}$: $(n-3)\\cdot x_3=-50$ (1 P)\n\n$n=3$: $0=-50$, es gibt keine Lösung. (1 P)\n\n$n\\neq3$: Es gibt genau eine Lösung. (1 P)\n\nOb die Preise sinnvoll sind, ist hier nicht gefragt. Für $n>3$ wäre der Kinderpreis negativ.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__03"
+     ],
+     "punkte": 4,
+     "text": "Zeigen Sie, dass sich der Preis für Jugendliche schon aus den Angaben der Familien 1 und 2 eindeutig ergibt, die beiden anderen Preise aber nicht.\n",
+     "loesung": "Mit $x_3=t$: $2x_1+x_2=190-2t$ und $x_1+2x_2=155-t$ (1 P)\n\n$2\\cdot\\mathrm{II}-\\mathrm{I}$: $3x_2=120$, also $x_2=40$ (1 P)\n\n$x_1=155-t-80=75-t$ (1 P)\n\nJugendliche zahlen immer 40 €. Die Preise für Erwachsene und Kinder hängen von $t$ ab und sind deshalb nicht eindeutig. (1 P)\n\nAuch richtig: $2\\cdot\\mathrm{II}-\\mathrm{I}$ ergibt $x_2=40$ (2 Punkte). Dann bleibt nur $x_1+x_3=75$ (1 Punkt), und dafür gibt es mehrere Möglichkeiten, zum Beispiel 50 € und 25 € oder 45 € und 30 € (1 Punkt).\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__02",
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 3,
+     "text": "Familie 3 hat mindestens einen Kinderpass gekauft, und Kinder zahlen weniger als Erwachsene. Ermitteln Sie $n$ und die drei Preise.\n",
+     "loesung": "$x_3=\\frac{-50}{n-3}$ ist nur für $n<3$ positiv. Mit mindestens einem Kinderpass bleiben $n=1$ und $n=2$. (1 P)\n\n$n=2$: $x_3=50$ und $x_1=25$. Kinder würden mehr zahlen als Erwachsene, das passt nicht. (1 P)\n\n$n=1$: $x_3=25$, $x_1=50$ und $x_2=40$. Erwachsene zahlen 50 €, Jugendliche 40 € und Kinder 25 €. (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__04"
+     ],
+     "punkte": 2,
+     "optional": true,
+     "text": "Familie 4 zahlt 345 € für 3 Erwachsene, 3 Jugendliche und 3 Kinder. Untersuchen Sie mit dem Rangkriterium, ob sich die drei Preise allein aus den Angaben der Familien 1, 2 und 4 eindeutig bestimmen lassen.\n",
+     "loesung": "Die Zeile von Familie 4 ist die Summe der Zeilen von Familie 1 und 2, und diese beiden sind keine Vielfachen voneinander. Also ist $\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)=2$. (1 P)\n\nDas ist kleiner als die Anzahl 3 der Unbekannten, es gibt unendlich viele Lösungen. Die Preise lassen sich nicht eindeutig bestimmen. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-tb2-verkauf-in-drei-laeden",
    "kurz": "Verkauf in drei Läden",
    "teil": "B",
@@ -15237,6 +15511,43 @@ window.PROBEKLAUSUR = {
      "punkte": 4,
      "text": "Mit Werbung ist der Gleichgewichtspreis höher als mit neuen Maschinen. Jemand schließt daraus: „Dann ist mit Werbung auch die Produzentenrente größer.“ Prüfen Sie diese Aussage.\n",
      "loesung": "Werbung: $p_G=37{,}5$ GE/ME, $PR=35\\cdot37{,}5-\\int_0^{35}(0{,}5x+20)\\,dx=306{,}25$ GE (1 P)\n\nNeue Maschinen: $p_G=p_N(35)\\approx29{,}59$ GE/ME und $k\\approx29{,}59-17{,}5=12{,}09$ (1 P)\n\n$PR=35\\cdot29{,}59-\\int_0^{35}(0{,}5x+12{,}09)\\,dx\\approx306{,}25$ GE (1 P)\n\nDie Produzentenrente ist in beiden Fällen gleich groß, die Aussage ist falsch. (1 P)\n\nAuch richtig: Die Produzentenrente ist jeweils ein Dreieck mit der Breite 35 ME und der Höhe $0{,}5\\cdot35=17{,}5$ GE/ME, unabhängig von $a$ und $k$ (Dreieck, Höhe, Unabhängigkeit und Urteil je ein Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-sb9-zwei-parameter",
+   "kurz": "Zwei Parameter",
+   "teil": "B",
+   "anspruch": 4,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-sb5-parameter-mit-hilfsmitteln"
+   ],
+   "einleitung": "Gegeben ist das folgende Gleichungssystem mit reellen Zahlen $a$ und $b$.\n\n$$\n\\begin{array}{rcrcrcr}\nx_1 & + & 2x_2 & - & x_3 & = & 1 \\\\\n2x_1 & + & 5x_2 & + & x_3 & = & 4 \\\\\nx_1 & + & 3x_2 & + & ax_3 & = & b\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 4,
+     "text": "Untersuchen Sie, für welche Werte von $a$ und $b$ es keine, genau eine oder unendlich viele Lösungen gibt.\n",
+     "loesung": "$\\mathrm{II}-2\\cdot\\mathrm{I}$: $x_2+3x_3=2$ und $\\mathrm{III}-\\mathrm{I}$: $x_2+(a+1)\\cdot x_3=b-1$. Die Differenz ergibt $(a-2)\\cdot x_3=b-3$. (1 P)\n\n$a\\neq2$: Es gibt genau eine Lösung, für jeden Wert von $b$. (1 P)\n\n$a=2$ und $b\\neq3$: Es gibt keine Lösung. (1 P)\n\n$a=2$ und $b=3$: Es gibt unendlich viele Lösungen. (1 P)\n\nAuch richtig: mit dem Rangkriterium und $(a-2)\\cdot x_3=b-3$ als letzter Zeile der Stufenform.\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__03"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie alle Zahlen $x_1$, $x_2$ und $x_3$, die die ersten beiden Gleichungen erfüllen.\n",
+     "loesung": "$\\mathrm{II}-2\\cdot\\mathrm{I}$ ergibt $x_2+3x_3=2$. Mit $x_3=t$ folgt $x_2=2-3t$. (1 P)\n\n$x_1=1-2\\cdot(2-3t)+t=-3+7t$ (1 P)\n\n$\\vec x=\\begin{pmatrix} -3 \\\\ 2 \\\\ 0 \\end{pmatrix}+t\\cdot\\begin{pmatrix} 7 \\\\ -3 \\\\ 1 \\end{pmatrix}$ mit $t\\in\\mathbb{R}$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "lineare-algebra__lineare-gleichungssysteme__05"
+     ],
+     "punkte": 2,
+     "text": "Nun ist $a=4$. Jemand sagt: „Wird $b$ um 2 größer, wird $x_3$ um 1 größer.“ Prüfen Sie diese Aussage.\n",
+     "loesung": "Für $a=4$ ergibt das Umformen $2x_3=b-3$, also $x_3=\\frac{b-3}{2}$. (1 P)\n\nErsetzt man $b$ durch $b+2$, erhält man $\\frac{b-1}{2}=\\frac{b-3}{2}+1$. Die Aussage ist richtig. (1 P)\n\nAuch richtig: $x_3=0{,}5b-1{,}5$ wächst mit der Steigung 0,5. Ein Zahlenbeispiel allein belegt die Aussage nicht und ergibt höchstens 1 Punkt.\n"
     }
    ]
   },

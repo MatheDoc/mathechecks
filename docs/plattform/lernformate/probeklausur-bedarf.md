@@ -18,7 +18,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Marktgleichgewicht - Vertiefung | 6 | 0 | 0 |
 | Regression | 4 | 0 | 1 |
 | Differentialrechnung ganzrationaler Funktionen | 15 | 0 | 0 |
-| Lineare Gleichungssysteme | 5 | 5 | 2 |
+| Lineare Gleichungssysteme | 5 | 0 | 0 |
 | Matrizenrechnung | 6 | 6 | 1 |
 | Mehrstufige Produktionsprozesse | 6 | 0 | 0 |
 | Produktlebenszyklus | 5 | 0 | 0 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 15 | 22 |
+| **gesamt** | 136 | 10 | 20 |
 
 ## Binomialverteilung
 
@@ -168,11 +168,11 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | LGS 2x2 | A | 2 | 1 | 1 |  |
-| 2 | LGS 3x3 | A und B | 3 | 3 | – | – |
-| 3 | LGS mit Parameter | A und B | 1 | 5 | 2 | – |
-| 4 | Rangkriterium | A und B | 2 | 3 | 1 | – |
-| 5 | Parameterabhängige LGS | A und B | 2 | 1 | 1 | 2 |
+| 1 | LGS 2x2 | A | 4 | 1 | – |  |
+| 2 | LGS 3x3 | A und B | 3 | 5 | – | – |
+| 3 | LGS mit Parameter | A und B | 3 | 8 | – | – |
+| 4 | Rangkriterium | A und B | 5 | 4 | – | – |
+| 5 | Parameterabhängige LGS | A und B | 4 | 4 | – | – |
 
 ## Matrizenrechnung
 
