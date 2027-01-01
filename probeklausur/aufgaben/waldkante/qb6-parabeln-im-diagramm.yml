@@ -6,7 +6,7 @@ firma: false
 einleitung: |
   Das Diagramm zeigt die Parabeln $p$ und $q$.
 
-  ![Parabeln $p$ und $q$](qb6-parabeln-im-diagramm.png){width=66 %}
+  ![Parabeln $p$ und $q$](qb6-parabeln-im-diagramm.png){width=66%}
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 4
@@ -25,6 +25,8 @@ teilaufgaben:
       $q_3$ hat den Scheitelpunkt $(1\mid-2)$, denn $x_S=-\frac{-1{,}5}{2\cdot0{,}75}=1$ und $q_3(1)=-2$. (1 P)
 
       $q_3(3)=6{,}75-4{,}5-1{,}25=1$ passt ebenfalls, also gehört $q_3$ zu $q$. (1 P)
+
+      Auch richtig bei $q_3$: drei abgelesene Punkte einsetzen, zum Beispiel $(-1\mid1)$, $(1\mid-2)$ und $(3\mid1)$ (Einsetzen und Folgerung je ein Punkt). Zwei Punkte reichen nicht.
   - checks: [analysis__quadratische-funktionen__03]
     punkte: 3
     text: |

@@ -4,39 +4,39 @@ teil: A
 anspruch: 3
 firma: false
 einleitung: |
-  Gegeben ist die Funktion $f$ mit $f(x)=2x^2-20x+32$.
+  Gegeben ist die Funktion $f$ mit $f(x)=2x^2-24x+40$.
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__09]
     punkte: 4
     text: |
       Bringen Sie $f$ in die Scheitelpunktform. Begründen Sie, ob der Scheitelpunkt der höchste oder der tiefste Punkt des Graphen ist.
     loesung: |
-      $f(x)=2(x^2-10x)+32$ (1 P)
+      $f(x)=2(x^2-12x)+40$ (1 P)
 
-      $f(x)=2(x^2-10x+25-25)+32$ (1 P)
+      $f(x)=2(x^2-12x+36-36)+40$ (1 P)
 
-      $f(x)=2(x-5)^2-18$ (1 P)
+      $f(x)=2(x-6)^2-32$ (1 P)
 
-      $S(5\mid-18)$ ist der tiefste Punkt, weil die Parabel wegen $a=2>0$ nach oben geöffnet ist. (1 P)
+      $S(6\mid-32)$ ist der tiefste Punkt, weil die Parabel wegen $a=2>0$ nach oben geöffnet ist. (1 P)
 
-      Auch richtig: $x_S=-\frac{-20}{2\cdot2}=5$ und $f(5)=-18$ berechnen (Stelle, Wert und Scheitelpunktform je ein Punkt).
+      Auch richtig: $x_S=-\frac{-24}{2\cdot2}=6$ und $f(6)=-32$ berechnen (Stelle, Wert und Scheitelpunktform je ein Punkt).
   - checks: [analysis__quadratische-funktionen__09]
     punkte: 3
     text: |
       Bestimmen Sie die faktorisierte Form von $f$.
     loesung: |
-      $f(x)=0$, geteilt durch $2$: $x^2-10x+16=0$ (1 P)
+      $f(x)=0$, geteilt durch $2$: $x^2-12x+20=0$ (1 P)
 
-      $x_{1,2}=5\pm\sqrt{25-16}=5\pm3$, also $x_1=2$ und $x_2=8$ (1 P)
+      $x_{1,2}=6\pm\sqrt{36-20}=6\pm4$, also $x_1=2$ und $x_2=10$ (1 P)
 
-      $f(x)=2(x-2)(x-8)$ (1 P)
+      $f(x)=2(x-2)(x-10)$ (1 P)
 
-      Auch richtig: Nullstellen aus der Scheitelpunktform $2(x-5)^2-18=0$ berechnen (Ansatz und Nullstellen je ein Punkt).
+      Auch richtig: Nullstellen aus der Scheitelpunktform $2(x-6)^2-32=0$ berechnen (Ansatz und Nullstellen je ein Punkt).
   - checks: [analysis__quadratische-funktionen__07]
     punkte: 2
     text: |
-      Prüfen Sie, ob der Punkt $P(4\mid-15)$ oberhalb des Graphen, auf dem Graphen oder unterhalb des Graphen liegt.
+      Prüfen Sie, ob der Punkt $P(4\mid-23)$ oberhalb des Graphen, auf dem Graphen oder unterhalb des Graphen liegt.
     loesung: |
-      $f(4)=32-80+32=-16$ (1 P)
+      $f(4)=32-96+40=-24$ (1 P)
 
-      Wegen $-15>-16$ liegt $P$ oberhalb des Graphen. (1 P)
+      Wegen $-23>-24$ liegt $P$ oberhalb des Graphen. (1 P)

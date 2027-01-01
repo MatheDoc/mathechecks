@@ -18,7 +18,7 @@ Beurteile:
 2. Punkte je Aufwand: strenger, gleich, großzügiger? Orientierung, keine harte Vorgabe.
 3. Teilaufgaben deutlich über oder unter dem Niveau der Kompetenzen.
 4. Häufige Aufgabenarten, die fehlen, getrennt nach „eine Kompetenz deckt es ab“ und „gehört zu keiner“. Unnötige Wiederholungen?
-5. Eigenständigkeit: Ist eine Aufgabe einer der Quellen zu nah (Zahlen, Zahlenkombination, Vielfache, gleiche Gleichung, Ergebnis, Szenario mit gleicher Frage, gleiche Pointe)? Standardfragen sind in Ordnung.
+5. Eigenständigkeit: Ist eine Aufgabe einer der Quellen zu nah (Zahlen, Zahlenkombination, Vielfache, gleiche Gleichung, Ergebnis, Szenario mit gleicher Frage, gleiche Pointe)? Standardfragen sind in Ordnung, innermathematisch auch einzelne gleiche, gespiegelte oder verschobene Terme, Nullstellen und Graphen: Sie wiederholen sich zwangsläufig. Ein Befund ist es dort erst, wenn Auftrag und Zahlen zusammen übernommen sind.
 6. Gesamturteil.
 
 Unvoreingenommen, auch „passt“ ist ein Ergebnis. Deutsch, höchstens 600 Wörter, genaue Stellenangaben.

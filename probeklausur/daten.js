@@ -1383,7 +1383,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 1,
    "firma": false,
-   "einleitung": "Das Diagramm zeigt die Parabeln $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:\n$$\\begin{align*}\nf_1(x)&=-(x-1)(x-5) & f_2(x)&=0{,}5x^2+x-3\\\\\nf_3(x)&=2(x-3)^2-4 & f_4(x)&=-(x+1)(x+5)\n\\end{align*}$$\n\n![Parabeln $A$, $B$ und $C$](qa1-graphen-zuordnen.png){width=66 %}\n",
+   "einleitung": "Das Diagramm zeigt die Parabeln $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:\n$$\\begin{align*}\nf_1(x)&=-2(x-5)(x-7) & f_2(x)&=0{,}5x^2+x-3\\\\\nf_3(x)&=1{,}5(x-3)^2-4 & f_4(x)&=-2(x+5)(x+7)\n\\end{align*}$$\n\n![Parabeln $A$, $B$ und $C$](qa1-graphen-zuordnen.png){width=66%}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -1391,7 +1391,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Ordnen Sie jeder Parabel die passende Gleichung zu. Begründen Sie jeweils mit Eigenschaften, die nur zu dieser Gleichung passen.\n",
-     "loesung": "$A$ gehört zu $f_4$: nach unten geöffnet mit den Nullstellen $-5$ und $-1$. (1 P)\n\n$B$ gehört zu $f_2$: nach oben geöffnet und schneidet die $y$-Achse bei $-3$, $f_3$ dagegen bei $14$. (1 P)\n\n$C$ gehört zu $f_3$: Scheitelpunkt $S(3\\mid-4)$. (1 P)\n"
+     "loesung": "$A$ gehört zu $f_4$: nach unten geöffnet mit den Nullstellen $-7$ und $-5$. (1 P)\n\n$B$ gehört zu $f_2$: nach oben geöffnet und schneidet die $y$-Achse bei $-3$, $f_3$ dagegen bei $9{,}5$. (1 P)\n\n$C$ gehört zu $f_3$: Scheitelpunkt $S(3\\mid-4)$. (1 P)\n"
     },
     {
      "checks": [
@@ -1438,7 +1438,7 @@ window.PROBEKLAUSUR = {
     "waldkante-qa1-graphen-zuordnen"
    ],
    "firma": false,
-   "einleitung": "Die Parabeln $A$, $B$ und $C$ im Diagramm haben dieselben Nullstellen. Zu ihnen gehören in anderer Reihenfolge diese Gleichungen:\n$$f_1(x)=0{,}5(x+4)^2-2 \\qquad f_2(x)=-0{,}5(x+2)(x+6) \\qquad f_3(x)=x^2+8x+12$$\n\n![Parabeln $A$, $B$ und $C$](qa15-gleiche-nullstellen.png){width=60 %}\n",
+   "einleitung": "Die Parabeln $A$, $B$ und $C$ im Diagramm haben dieselben Nullstellen. Zu ihnen gehören in anderer Reihenfolge diese Gleichungen:\n$$f_1(x)=0{,}5(x-7)^2-2 \\qquad f_2(x)=-0{,}5(x-5)(x-9) \\qquad f_3(x)=x^2-14x+45$$\n\n![Parabeln $A$, $B$ und $C$](qa15-gleiche-nullstellen.png){width=66%}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -1446,7 +1446,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Ordnen Sie jeder Parabel die passende Gleichung zu und begründen Sie Ihre Zuordnung.\n",
-     "loesung": "$C$ gehört zu $f_2$: Nur diese Parabel ist nach unten geöffnet. (1 P)\n\n$A$ gehört zu $f_1$: Der Scheitelpunkt ist $(-4\\mid-2)$. (1 P)\n\n$B$ gehört zu $f_3$: Die Parabel ist nach oben geöffnet und schmaler als $A$, denn der Öffnungsfaktor ist $1$ statt $0{,}5$. (1 P)\n"
+     "loesung": "$C$ gehört zu $f_2$: Nur diese Parabel ist nach unten geöffnet. (1 P)\n\n$A$ gehört zu $f_1$: Der Scheitelpunkt ist $(7\\mid-2)$. (1 P)\n\n$B$ gehört zu $f_3$: Die Parabel ist nach oben geöffnet und schmaler als $A$, denn der Öffnungsfaktor ist $1$ statt $0{,}5$. (1 P)\n"
     },
     {
      "checks": [
@@ -1454,7 +1454,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Geben Sie die Gleichung einer weiteren Parabel an, die dieselben Nullstellen hat und breiter ist als $A$, $B$ und $C$. Begründen Sie, dass sie breiter ist.\n",
-     "loesung": "Zum Beispiel $f(x)=0{,}25(x+2)(x+6)$ mit den Nullstellen $-2$ und $-6$ (1 P)\n\nDer Betrag des Öffnungsfaktors ist kleiner als $0{,}5$, den kleinsten Betrag bei $A$, $B$ und $C$. (1 P)\n\nRichtig ist jede Gleichung $f(x)=a(x+2)(x+6)$ mit $-0{,}5<a<0{,}5$ und $a\\neq0$.\n"
+     "loesung": "Zum Beispiel $f(x)=0{,}25(x-5)(x-9)$ mit den Nullstellen $5$ und $9$ (1 P)\n\nDer Betrag des Öffnungsfaktors ist kleiner als $0{,}5$, den kleinsten Betrag bei $A$, $B$ und $C$. (1 P)\n\nRichtig ist jede Gleichung $f(x)=a(x-5)(x-9)$ mit $-0{,}5<a<0{,}5$ und $a\\neq0$.\n"
     }
    ]
   },
@@ -3011,7 +3011,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 2,
    "firma": false,
-   "einleitung": "Die Skizze zeigt den Graphen einer quadratischen Funktion $f$ mit $f(x)=ax^2+bx+c$. Auf den Achsen sind keine Zahlen angegeben.\n\n![Skizze des Graphen von $f$](qa14-parabel-ohne-skala.png){width=50 %}\n",
+   "einleitung": "Die Skizze zeigt den Graphen einer quadratischen Funktion $f$ mit $f(x)=ax^2+bx+c$. Auf den Achsen sind keine Zahlen angegeben.\n\n![Skizze des Graphen von $f$](qa14-parabel-ohne-skala.png){width=50%}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -3040,7 +3040,7 @@ window.PROBEKLAUSUR = {
     "waldkante-qa2-gleichung-ablesen"
    ],
    "firma": false,
-   "einleitung": "Das Diagramm zeigt den Graphen einer quadratischen Funktion $f$.\n\n![Graph von $f$](qa16-parabel-ohne-nullstellen.png){width=60 %}\n",
+   "einleitung": "Das Diagramm zeigt den Graphen einer quadratischen Funktion $f$.\n\n![Graph von $f$](qa16-parabel-ohne-nullstellen.png){width=60%}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -4888,7 +4888,7 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__07"
      ],
      "punkte": 2,
-     "text": "An den Stellen $x=0$ und $x=10$ ist das Seil an senkrechten Stützen befestigt, die auf dem Hang stehen. Berechnen Sie, wie hoch die beiden Stützen sind.\n",
+     "text": "An den Stellen $x=0$ und $x=10$ ist das Seil an senkrechten Stützen befestigt, die auf dem Hang stehen. Berechnen Sie, wie viele Meter hoch die beiden Stützen sind.\n",
      "loesung": "$f(0)-h(0)=4{,}5-1=3{,}5$: Die erste Stütze ist 14 m hoch. (1 P)\n\n$f(10)-h(10)=9{,}5-6=3{,}5$: Auch die zweite Stütze ist 14 m hoch. (1 P)\n"
     },
     {
@@ -4907,7 +4907,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 3,
    "firma": false,
-   "einleitung": "Das Diagramm zeigt einen Ausschnitt des Graphen einer quadratischen Funktion $f$. Der Scheitelpunkt ist nicht zu sehen.\n\n![Ausschnitt des Graphen von $f$](qa17-ausschnitt.png){width=52 %}\n",
+   "einleitung": "Das Diagramm zeigt einen Ausschnitt des Graphen einer quadratischen Funktion $f$. Der Scheitelpunkt ist nicht zu sehen.\n\n![Ausschnitt des Graphen von $f$](qa17-ausschnitt.png){width=52%}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -5099,7 +5099,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 3,
    "firma": false,
-   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=2x^2-20x+32$.\n",
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=2x^2-24x+40$.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -5107,7 +5107,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Bringen Sie $f$ in die Scheitelpunktform. Begründen Sie, ob der Scheitelpunkt der höchste oder der tiefste Punkt des Graphen ist.\n",
-     "loesung": "$f(x)=2(x^2-10x)+32$ (1 P)\n\n$f(x)=2(x^2-10x+25-25)+32$ (1 P)\n\n$f(x)=2(x-5)^2-18$ (1 P)\n\n$S(5\\mid-18)$ ist der tiefste Punkt, weil die Parabel wegen $a=2>0$ nach oben geöffnet ist. (1 P)\n\nAuch richtig: $x_S=-\\frac{-20}{2\\cdot2}=5$ und $f(5)=-18$ berechnen (Stelle, Wert und Scheitelpunktform je ein Punkt).\n"
+     "loesung": "$f(x)=2(x^2-12x)+40$ (1 P)\n\n$f(x)=2(x^2-12x+36-36)+40$ (1 P)\n\n$f(x)=2(x-6)^2-32$ (1 P)\n\n$S(6\\mid-32)$ ist der tiefste Punkt, weil die Parabel wegen $a=2>0$ nach oben geöffnet ist. (1 P)\n\nAuch richtig: $x_S=-\\frac{-24}{2\\cdot2}=6$ und $f(6)=-32$ berechnen (Stelle, Wert und Scheitelpunktform je ein Punkt).\n"
     },
     {
      "checks": [
@@ -5115,15 +5115,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Bestimmen Sie die faktorisierte Form von $f$.\n",
-     "loesung": "$f(x)=0$, geteilt durch $2$: $x^2-10x+16=0$ (1 P)\n\n$x_{1,2}=5\\pm\\sqrt{25-16}=5\\pm3$, also $x_1=2$ und $x_2=8$ (1 P)\n\n$f(x)=2(x-2)(x-8)$ (1 P)\n\nAuch richtig: Nullstellen aus der Scheitelpunktform $2(x-5)^2-18=0$ berechnen (Ansatz und Nullstellen je ein Punkt).\n"
+     "loesung": "$f(x)=0$, geteilt durch $2$: $x^2-12x+20=0$ (1 P)\n\n$x_{1,2}=6\\pm\\sqrt{36-20}=6\\pm4$, also $x_1=2$ und $x_2=10$ (1 P)\n\n$f(x)=2(x-2)(x-10)$ (1 P)\n\nAuch richtig: Nullstellen aus der Scheitelpunktform $2(x-6)^2-32=0$ berechnen (Ansatz und Nullstellen je ein Punkt).\n"
     },
     {
      "checks": [
       "analysis__quadratische-funktionen__07"
      ],
      "punkte": 2,
-     "text": "Prüfen Sie, ob der Punkt $P(4\\mid-15)$ oberhalb des Graphen, auf dem Graphen oder unterhalb des Graphen liegt.\n",
-     "loesung": "$f(4)=32-80+32=-16$ (1 P)\n\nWegen $-15>-16$ liegt $P$ oberhalb des Graphen. (1 P)\n"
+     "text": "Prüfen Sie, ob der Punkt $P(4\\mid-23)$ oberhalb des Graphen, auf dem Graphen oder unterhalb des Graphen liegt.\n",
+     "loesung": "$f(4)=32-96+40=-24$ (1 P)\n\nWegen $-23>-24$ liegt $P$ oberhalb des Graphen. (1 P)\n"
     }
    ]
   },
@@ -5185,7 +5185,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 3,
    "firma": false,
-   "einleitung": "Aus einem 48 cm breiten Blechstreifen wird eine Regenrinne gebogen. Dazu werden links und rechts gleich große Ränder senkrecht nach oben geknickt. Der Querschnitt der Rinne ist dann ein oben offenes Rechteck. Die geknickten Ränder sind jeweils $x$ cm hoch.\n",
+   "einleitung": "Aus einem 44 cm breiten Blechstreifen wird eine Regenrinne gebogen. Dazu werden links und rechts gleich große Ränder senkrecht nach oben geknickt. Der Querschnitt der Rinne ist dann ein oben offenes Rechteck. Die geknickten Ränder sind jeweils $x$ cm hoch.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -5193,15 +5193,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 6,
      "text": "Je größer der Querschnitt, desto mehr Wasser fasst die Rinne. Bestimmen Sie die Höhe und die Breite der Rinne mit dem größten Querschnitt und geben Sie seinen Flächeninhalt an.\n",
-     "loesung": "Die Rinne ist $x$ cm hoch und $(48-2x)$ cm breit. (1 P)\n\nFlächeninhalt in cm²: $A(x)=x\\cdot(48-2x)=-2x^2+48x$ (1 P)\n\nWegen $-2<0$ ist der Graph von $A$ nach unten geöffnet, der Scheitelpunkt ist sein höchster Punkt. (1 P)\n\n$x_S=-\\frac{48}{2\\cdot(-2)}=12$ (1 P)\n\nDie Rinne ist 12 cm hoch und $48-2\\cdot12=24$, also 24 cm breit. (1 P)\n\n$A(12)=-288+576=288$, der Flächeninhalt beträgt 288 cm². (1 P)\n\nAuch richtig: $x_S$ als Mitte der Nullstellen $0$ und $24$ bestimmen.\n"
+     "loesung": "Die Rinne ist $x$ cm hoch und $(44-2x)$ cm breit. (1 P)\n\nFlächeninhalt in cm²: $A(x)=x\\cdot(44-2x)=-2x^2+44x$ (1 P)\n\nWegen $-2<0$ ist der Graph von $A$ nach unten geöffnet, der Scheitelpunkt ist sein höchster Punkt. (1 P)\n\n$x_S=-\\frac{44}{2\\cdot(-2)}=11$ (1 P)\n\nDie Rinne ist 11 cm hoch und $44-2\\cdot11=22$, also 22 cm breit. (1 P)\n\n$A(11)=-242+484=242$, der Flächeninhalt beträgt 242 cm². (1 P)\n\nAuch richtig: $x_S$ als Mitte der Nullstellen $0$ und $22$ bestimmen.\n"
     },
     {
      "checks": [
       "analysis__quadratische-funktionen__12"
      ],
      "punkte": 3,
-     "text": "Eine andere Rinne hat in der Mitte eine Trennwand. Der Flächeninhalt ihres Querschnitts (in cm²) wird durch $B(x)=-3x^2+90x$ beschrieben, dabei ist $x$ die Höhe in cm. Am Haus ist nur Platz für eine höchstens 10 cm hohe Rinne. Bestimmen Sie, bei welcher Höhe der Querschnitt hier am größten ist, und begründen Sie Ihre Antwort. Berechnen Sie auch den zugehörigen Flächeninhalt.\n",
-     "loesung": "Der Scheitelpunkt liegt bei $x_S=-\\frac{90}{2\\cdot(-3)}=15$, bis dahin steigt der Graph von $B$. (1 P)\n\nFür Höhen bis 10 cm ist der Querschnitt also bei 10 cm am größten. (1 P)\n\n$B(10)=-300+900=600$, der Flächeninhalt beträgt 600 cm². (1 P)\n"
+     "text": "Eine andere Rinne hat in der Mitte eine Trennwand. Der Flächeninhalt ihres Querschnitts (in cm²) wird durch $B(x)=-3x^2+42x$ beschrieben, dabei ist $x$ die Höhe in cm. Am Haus ist nur Platz für eine höchstens 6 cm hohe Rinne. Bestimmen Sie, bei welcher Höhe der Querschnitt hier am größten ist, und begründen Sie Ihre Antwort. Berechnen Sie auch den zugehörigen Flächeninhalt.\n",
+     "loesung": "Der Scheitelpunkt liegt bei $x_S=-\\frac{42}{2\\cdot(-3)}=7$. Wegen $-3<0$ ist der Graph von $B$ nach unten geöffnet, bis zum Scheitelpunkt steigt er also. (1 P)\n\nFür Höhen bis 6 cm ist der Querschnitt deshalb bei 6 cm am größten. (1 P)\n\n$B(6)=-108+252=144$, der Flächeninhalt beträgt 144 cm². (1 P)\n"
     }
    ]
   },
@@ -6955,7 +6955,7 @@ window.PROBEKLAUSUR = {
    "teil": "B",
    "anspruch": 1,
    "firma": false,
-   "einleitung": "Das Diagramm zeigt die Parabeln $p$ und $q$.\n\n![Parabeln $p$ und $q$](qb6-parabeln-im-diagramm.png){width=66 %}\n",
+   "einleitung": "Das Diagramm zeigt die Parabeln $p$ und $q$.\n\n![Parabeln $p$ und $q$](qb6-parabeln-im-diagramm.png){width=66%}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -6963,7 +6963,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Prüfen Sie für jede der drei Gleichungen, ob sie zu $q$ gehört.\n$$\\begin{align*}\nq_1(x)&=0{,}75(x+1)^2-2\\\\\nq_2(x)&=1{,}5(x-1)^2-2\\\\\nq_3(x)&=0{,}75x^2-1{,}5x-1{,}25\n\\end{align*}$$\n",
-     "loesung": "$q_1$ hat den Scheitelpunkt $(-1\\mid-2)$, $q$ dagegen $(1\\mid-2)$. $q_1$ gehört nicht zu $q$. (1 P)\n\n$q_2(3)=1{,}5\\cdot4-2=4$, $q$ verläuft aber durch $(3\\mid1)$. $q_2$ gehört nicht zu $q$. (1 P)\n\n$q_3$ hat den Scheitelpunkt $(1\\mid-2)$, denn $x_S=-\\frac{-1{,}5}{2\\cdot0{,}75}=1$ und $q_3(1)=-2$. (1 P)\n\n$q_3(3)=6{,}75-4{,}5-1{,}25=1$ passt ebenfalls, also gehört $q_3$ zu $q$. (1 P)\n"
+     "loesung": "$q_1$ hat den Scheitelpunkt $(-1\\mid-2)$, $q$ dagegen $(1\\mid-2)$. $q_1$ gehört nicht zu $q$. (1 P)\n\n$q_2(3)=1{,}5\\cdot4-2=4$, $q$ verläuft aber durch $(3\\mid1)$. $q_2$ gehört nicht zu $q$. (1 P)\n\n$q_3$ hat den Scheitelpunkt $(1\\mid-2)$, denn $x_S=-\\frac{-1{,}5}{2\\cdot0{,}75}=1$ und $q_3(1)=-2$. (1 P)\n\n$q_3(3)=6{,}75-4{,}5-1{,}25=1$ passt ebenfalls, also gehört $q_3$ zu $q$. (1 P)\n\nAuch richtig bei $q_3$: drei abgelesene Punkte einsetzen, zum Beispiel $(-1\\mid1)$, $(1\\mid-2)$ und $(3\\mid1)$ (Einsetzen und Folgerung je ein Punkt). Zwei Punkte reichen nicht.\n"
     },
     {
      "checks": [

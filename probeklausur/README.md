@@ -65,7 +65,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 
 - Ganzrationale ökonomische Funktionen: `a3`, `a4`, `a7`, `b3`, `b5`, dazu die nach der Prüfung geänderten Fassungen von `a9`, `a10`, `b6`, `b8` und `lb6`
 - Differentialrechnung: vor allem Gegenbeispiele (`da24`), die Aussagen zur Funktion, Töpfermarkt und Strom im Rathaus
-- Quadratische Funktionen: die nach der Prüfung geänderten Fassungen von `qa11`, `qa15`, `qa24`, `qa27`, `qb9` e), `qb10`, `qb12` c) und die danach überarbeiteten `qa1` b), `qa3`, `qa6`, `qa9`, `qa10`, `qb6`
+- Quadratische Funktionen: neue Zahlen in `qa1`, `qa6`, `qa9`, `qa15`
 
 ## Dateien
 
@@ -148,7 +148,7 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
   - Anforderungsbereiche I/II/III, Analysis im Pool, nach dem höchsten Bereich je Teilaufgabe: grundlegend etwa 32/45/23, erhöht etwa 21/48/31.
   - Zeit: Der Pool nennt keine. Prüfungen der Länder liegen zwischen 1,9 und 3,0 Minuten je Punkt (NRW Wirtschaft und Verwaltung 1,9 bis 2,4, Sachsen-Anhalt 2,5, Bayern und Hamburg 3,0, teils mit Auswahlzeit und Darstellungsleistung). Die 2,25 Minuten der Probeklausur liegen dazwischen.
 - **Ganzrationale ökonomische Funktionen:** Die Arbeitsblätter decken viele Pointen ab (zwei Schnittpunkte von $E'$ und $K'$, steigende Miete, neue Gewinnzone). Gleiche Schnittstellen fallen beim Vergleich der Terme nicht auf, deshalb auch Nullstellen, Extremstellen und Schnittpunkte vergleichen. Gewinnfunktionen ohne die Fixkosten vergleichen: Nur die Konstante zu ändern, ergibt dieselbe Aufgabe. Verkauft ein Händler im Monopol, sagen, ob der genannte Preis der Ladenpreis ist und wer ihn erhält.
-- **Quadratische Funktionen:** Fast alle Terme mit kleinen ganzen Zahlen kommen im Lernmaterial vor, deshalb auch Vielfache, verschobene Parabeln und die Gleichung nach dem Gleichsetzen vergleichen. Ein Bogen $ax(x-b)$ und eine Flugbahn $ax(x-b)+c$ sind dieselbe Parabel.
+- **Eigenständigkeit nicht zu streng** (Fachautor 2027-01-01): Terme, Nullstellen und Bilder von Parabeln wiederholen sich zwangsläufig, auch gegenüber Originalen. Ändern nur, wenn Auftrag und Zahlen zusammen übernommen sind (Zwilling eines Beispiels, Vielfaches derselben Sachaufgabe), nicht wegen eines gleichen, gespiegelten oder verschobenen Terms.
 - **Aussagen zum Beurteilen** nicht immer falsch machen, sonst lässt sich das Ergebnis erraten.
 - **Mindestwerte aufrunden:** $s\ge7{,}524$ heißt „mindestens etwa 7,53“, mit 7,52 ist die Bedingung nicht erfüllt.
 - **Mehrstufige Produktionsprozesse:** `firma: kurz`, ME und GE in jeder Einleitung erklären. Matrizen als $RZ$, $ZE$, $RE$ oder als Tabelle mit Zeilen- und Spaltenköpfen. Bei Lagerräumung den zulässigen Bereich in jeder Lösung nennen, die ihn braucht, sonst ist die Teilaufgabe nicht für sich lösbar.

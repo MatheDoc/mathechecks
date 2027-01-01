@@ -43,9 +43,9 @@ funktionsgraph(OUT / "a11-zwei-werke.png",
 # Quadratische Funktionen, gleiche Einheiten auf beiden Achsen
 XY = dict(xachse="$x$", yachse="$y$", xhaupt=1, xneben=1, yhaupt=1, yneben=1)
 funktionsgraph(OUT / "qa1-graphen-zuordnen.png",
-               [Kurve(lambda x: -(x + 1) * (x + 5), "$A$"), Kurve(lambda x: 0.5 * x**2 + x - 3, "$B$"),
-                Kurve(lambda x: 2 * (x - 3) ** 2 - 4, "$C$")],
-               xlim=(-7, 7), ylim=(-5, 5), groesse=(9.8, 7), **XY)
+               [Kurve(lambda x: -2 * (x + 5) * (x + 7), "$A$"), Kurve(lambda x: 0.5 * x**2 + x - 3, "$B$"),
+                Kurve(lambda x: 1.5 * (x - 3) ** 2 - 4, "$C$")],
+               xlim=(-8, 7), ylim=(-5, 5), groesse=(10.5, 7), **XY)
 funktionsgraph(OUT / "qa2-gleichung-ablesen.png", [Kurve(lambda x: 0.25 * (x - 2) ** 2 - 4, "$f$")],
                xlim=(-5, 9), ylim=(-5, 5), groesse=(9.8, 7), **XY)
 funktionsgraph(OUT / "qb3-rechteck.png", [Kurve(lambda x: -0.8 * x + 6, "$g$", bei_x=6.2)],
@@ -62,9 +62,9 @@ funktionsgraph(OUT / "qb6-parabeln-im-diagramm.png",
 funktionsgraph(OUT / "qa14-parabel-ohne-skala.png", [Kurve(lambda x: -0.5 * (x - 2) * (x - 6), "$f$", bei_x=5.4)],
                xlim=(-2, 9), ylim=(-8, 4), groesse=(8, 6), skizze=True, xachse="$x$", yachse="$y$")
 funktionsgraph(OUT / "qa15-gleiche-nullstellen.png",
-               [Kurve(lambda x: 0.5 * (x + 4) ** 2 - 2, "$A$"), Kurve(lambda x: (x + 2) * (x + 6), "$B$"),
-                Kurve(lambda x: -0.5 * (x + 2) * (x + 6), "$C$")],
-               xlim=(-9, 1), ylim=(-5, 5), groesse=(8, 8), **XY)
+               [Kurve(lambda x: 0.5 * (x - 7) ** 2 - 2, "$A$"), Kurve(lambda x: (x - 5) * (x - 9), "$B$"),
+                Kurve(lambda x: -0.5 * (x - 5) * (x - 9), "$C$")],
+               xlim=(-1, 12), ylim=(-5, 5), groesse=(10.4, 8), **XY)
 funktionsgraph(OUT / "qa16-parabel-ohne-nullstellen.png", [Kurve(lambda x: 0.5 * (x + 2) ** 2 + 1, "$f$")],
                xlim=(-7, 3), ylim=(-1, 7), groesse=(8.75, 7), **XY)
 funktionsgraph(OUT / "qa17-ausschnitt.png", [Kurve(lambda x: -2 * (x + 5) * (x + 1), "$f$", bei_x=-5.6)],
