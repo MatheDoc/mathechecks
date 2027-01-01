@@ -6,7 +6,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Lernbereich | Checks | fehlt in A | fehlt in B |
 |---|---|---|---|
-| Binomialverteilung | 9 | 13 | 9 |
+| Binomialverteilung | 9 | 0 | 0 |
 | Mehrstufige Zufallsexperimente | 5 | 4 | 7 |
 | Bedingte Wahrscheinlichkeiten | 7 | 9 | 10 |
 | Zufallsexperimente und Wahrscheinlichkeiten | 6 | 7 | 2 |
@@ -27,21 +27,21 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 93 | 67 |
+| **gesamt** | 136 | 80 | 58 |
 
 ## Binomialverteilung
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Eigenschaften Binomialverteilung | A und B | 1 | 1 | 2 | 2 |
-| 2 | Bernoulli-Parameter | A und B | 1 | 1 | 2 | 2 |
-| 3 | Intervallwahrscheinlichkeiten berechnen | A und B | 1 | 4 | 2 | – |
-| 4 | Histogramm der Einzelwahrscheinlichkeiten | A | 1 | 0 | 2 |  |
-| 5 | Histogramm der kumulierten Wahrscheinlichkeiten | A | 1 | 0 | 2 |  |
-| 6 | n, p oder k bestimmen | B | 1 | 3 |  | – |
-| 7 | Kenngrößen direkt berechnen | A und B | 2 | 2 | 1 | 1 |
-| 8 | Kenngrößen aus σ berechnen | A und B | 1 | 1 | 2 | 2 |
-| 9 | Umgebungen des Erwartungswerts | B | 1 | 1 |  | 2 |
+| 1 | Eigenschaften Binomialverteilung | A und B | 3 | 3 | – | – |
+| 2 | Bernoulli-Parameter | A und B | 3 | 3 | – | – |
+| 3 | Intervallwahrscheinlichkeiten berechnen | A und B | 3 | 7 | – | – |
+| 4 | Histogramm der Einzelwahrscheinlichkeiten | A | 3 | 0 | – |  |
+| 5 | Histogramm der kumulierten Wahrscheinlichkeiten | A | 3 | 0 | – |  |
+| 6 | n, p oder k bestimmen | B | 2 | 5 |  | – |
+| 7 | Kenngrößen direkt berechnen | A und B | 3 | 3 | – | – |
+| 8 | Kenngrößen aus σ berechnen | A und B | 3 | 3 | – | – |
+| 9 | Umgebungen des Erwartungswerts | B | 1 | 3 |  | – |
 
 ## Mehrstufige Zufallsexperimente
 

@@ -1,0 +1,27 @@
+id: waldkante-va19-kann-das-sein
+kurz: Kann das sein?
+teil: A
+anspruch: 4
+firma: false
+aehnlich: [waldkante-va5-kenngroessen]
+einleitung: |
+  Eine binomialverteilte Zufallsgröße hat den Erwartungswert $\mu$ und die Standardabweichung $\sigma$.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 5
+    text: |
+      Prüfen Sie jeweils, ob es eine solche Zufallsgröße gibt, und geben Sie gegebenenfalls $n$ und $p$ an.
+
+      (1) $\mu=36$ und $\sigma=3$
+
+      (2) $\mu=16$ und $\sigma=5$
+    loesung: |
+      $\sigma^2=n\cdot p\cdot(1-p)=\mu\cdot(1-p)$ (1 P)
+
+      (1) $9=36\cdot(1-p)$ ergibt $1-p=0{,}25$, also $p=0{,}75$. (1 P)
+
+      $n=\frac{36}{0{,}75}=48$: Diese Zufallsgröße gibt es. (1 P)
+
+      (2) $25=16\cdot(1-p)$ ergibt $1-p=\frac{25}{16}$. (1 P)
+
+      Das ist größer als 1, $p$ wäre also negativ. Diese Zufallsgröße gibt es nicht. (1 P)

@@ -1,0 +1,46 @@
+id: waldkante-vb11-klappstuehle
+kurz: Klappstühle
+teil: B
+anspruch: 4
+firma: kurz
+einleitung: |
+  Im Lager der Waldkante GmbH stehen Klappstühle aus einer Rückrufaktion. Jeder fünfte hat eine lockere Schraube. Ein Mitarbeiter nimmt nacheinander 5 Stühle zufällig heraus und stellt sie nicht zurück. $X$ ist die Anzahl der Stühle mit lockerer Schraube unter diesen 5 Stühlen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__01]
+    punkte: 2
+    text: |
+      Im Lager stehen 30 Stühle, 6 davon haben eine lockere Schraube. Begründen Sie mithilfe der ersten beiden Züge, dass $X$ nicht binomialverteilt ist.
+    loesung: |
+      Beim ersten Zug beträgt die Wahrscheinlichkeit für eine lockere Schraube $\frac{6}{30}$, beim zweiten $\frac{5}{29}$ oder $\frac{6}{29}$. (1 P)
+
+      Sie hängt also vom ersten Zug ab. Bei einer Binomialverteilung müsste sie immer gleich sein. (1 P)
+  - checks: [stochastik__binomialverteilung__01]
+    punkte: 4
+    text: |
+      Nun stehen 3 000 Stühle im Lager, 600 davon haben eine lockere Schraube. Berechnen Sie die Wahrscheinlichkeit, dass keiner der 5 Stühle eine lockere Schraube hat, einmal genau und einmal mit einer Binomialverteilung. Beurteilen Sie damit, ob sich $X$ hier näherungsweise als binomialverteilt ansehen lässt.
+    loesung: |
+      Genau: $\frac{2\,400}{3\,000}\cdot\frac{2\,399}{2\,999}\cdot\frac{2\,398}{2\,998}\cdot\frac{2\,397}{2\,997}\cdot\frac{2\,396}{2\,996}$ (1 P)
+
+      $\approx0{,}3274$ (1 P)
+
+      Mit der Binomialverteilung ($n=5$, $p=0{,}2$): $0{,}8^5\approx0{,}3277$ (1 P)
+
+      Die Werte stimmen fast überein, weil sich der Anteil durch 5 entnommene Stühle kaum ändert. $X$ lässt sich näherungsweise als binomialverteilt ansehen. (1 P)
+  - checks: [stochastik__binomialverteilung__02]
+    punkte: 4
+    text: |
+      Rechnen Sie hier mit einer Binomialverteilung mit $n=5$ und $p=0{,}2$. Beschreiben Sie jeweils ein Ereignis, dessen Wahrscheinlichkeit mit dem Term berechnet wird.
+
+      (1) $0{,}8^3\cdot0{,}2$
+
+      (2) $0{,}8^2\cdot3\cdot0{,}2\cdot0{,}8^2$
+    loesung: |
+      (1) Die ersten drei Stühle sind in Ordnung, (1 P)
+
+      erst der vierte hat eine lockere Schraube. (1 P)
+
+      (2) Die ersten beiden Stühle sind in Ordnung, (1 P)
+
+      und von den drei folgenden hat genau einer eine lockere Schraube. (1 P)
+
+      Auch richtig: dieselben Ereignisse mit anderen festgelegten Plätzen, z. B. „nur der erste der ersten vier Stühle hat eine lockere Schraube“.

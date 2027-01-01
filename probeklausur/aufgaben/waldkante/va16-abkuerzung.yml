@@ -1,0 +1,32 @@
+id: waldkante-va16-abkuerzung
+kurz: Abkürzung
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  An einer Weggabelung nehmen Wandernde mit einer Wahrscheinlichkeit von 30 % die Abkürzung, unabhängig voneinander. $X$ ist die Anzahl der Personen, die die Abkürzung nehmen, unter 11 Wandernden. Das Diagramm zeigt die kumulierten Wahrscheinlichkeiten $P(X\leq k)$.
+
+  ![Histogramm der kumulierten Wahrscheinlichkeiten von $X$](va16-abkuerzung.png){width=70%}
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__05]
+    punkte: 3
+    text: |
+      Bestimmen Sie mithilfe des Diagramms, welche Anzahl an Personen auf der Abkürzung am wahrscheinlichsten ist und wie groß diese Wahrscheinlichkeit etwa ist.
+    loesung: |
+      $P(X=k)$ ist der Höhenunterschied zwischen dem Balken über $k$ und dem Balken links davon. (1 P)
+
+      Der Unterschied ist zwischen den Balken über 2 und 3 am größten. Am wahrscheinlichsten sind also 3 Personen. (1 P)
+
+      $P(X=3)\approx0{,}57-0{,}31=0{,}26$ (1 P)
+
+      Abweichungen bis $0{,}02$ durch das Ablesen sind in Ordnung.
+  - checks: [stochastik__binomialverteilung__05]
+    punkte: 2
+    text: |
+      Bestimmen Sie mithilfe des Diagramms die Wahrscheinlichkeit, dass mehr als 4 Personen die Abkürzung nehmen.
+    loesung: |
+      $P(X>4)=1-P(X\leq4)$ (1 P)
+
+      $\approx1-0{,}79=0{,}21$ (1 P)
+
+      Abweichungen bis $0{,}02$ durch das Ablesen sind in Ordnung.

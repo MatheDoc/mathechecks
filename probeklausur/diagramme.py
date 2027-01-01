@@ -80,6 +80,13 @@ for nr, p, dunkel in ((1, 0.1, (5, 12)), (2, 0.3, None)):
 # Binomialverteilung (Ablesewerte auf zwei Nachkommastellen)
 histogramm_binomial(OUT / "va3-campingplatz.png", 12, 0.35, yhaupt=0.05, yneben=0.01, ymax=0.25, groesse=(9, 6))
 histogramm_binomial(OUT / "va4-radiosendung.png", 15, 0.4, kumuliert=True, ymax=1, yhaupt=0.1, yneben=0.02, groesse=(9, 7))
+# va14: Balken über 2 fehlt, seine Höhe ist gesucht
+from diagramme import histogramm  # noqa: E402
+histogramm(OUT / "va14-kartentrick.png", range(6), [0.07776, 0.2592, 0, 0.2304, 0.0768, 0.01024], yachse=r"$P(X=k)$",
+           yhaupt=0.05, yneben=0.01, ymax=0.4, groesse=(7, 6))
+histogramm_binomial(OUT / "va15-extra-kaese.png", 15, 0.2, kmin=0, kmax=9, yhaupt=0.05, yneben=0.01, ymax=0.3, groesse=(9, 6))
+histogramm_binomial(OUT / "va16-abkuerzung.png", 11, 0.3, kumuliert=True, ymax=1, yhaupt=0.1, yneben=0.02, groesse=(8.5, 7))
+histogramm_binomial(OUT / "va17-allergikerkissen.png", 18, 0.2, kumuliert=True, ymax=1, yhaupt=0.1, yneben=0.02, kmin=0, kmax=12, groesse=(9, 7))
 
 # Ertragsgesetzliche Kostenfunktionen
 funktionsgraph(OUT / "ka3-kennzahlen-ablesen.png",

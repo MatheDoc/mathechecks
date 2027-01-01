@@ -1,0 +1,34 @@
+id: waldkante-va8-pralinen
+kurz: Pralinen und Würfel
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Zwei Zufallsgrößen sollen untersucht werden.
+
+  $X$: In einer Schachtel liegen 12 Pralinen, 5 davon enthalten Nüsse. Tom nimmt nacheinander 4 Pralinen heraus und isst sie. $X$ ist die Anzahl der Pralinen mit Nüssen, die er isst.
+
+  $Y$: Lea würfelt eine Minute lang so oft, wie sie es schafft. $Y$ ist die Anzahl der Sechsen, die sie dabei würfelt.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__01]
+    punkte: 2
+    text: |
+      Begründen Sie für jede der beiden Zufallsgrößen, dass sie nicht binomialverteilt ist.
+    loesung: |
+      $X$: Tom legt die Pralinen nicht zurück. Deshalb ändert sich die Wahrscheinlichkeit für eine Praline mit Nüssen nach jedem Zug. (1 P)
+
+      $Y$: Die Anzahl der Würfe steht nicht vorher fest. (1 P)
+  - checks: [stochastik__binomialverteilung__01]
+    punkte: 4
+    text: |
+      Ändern Sie beide Zufallsversuche jeweils so ab, dass eine binomialverteilte Zufallsgröße entsteht, und geben Sie die zugehörigen Werte von $n$ und $p$ an.
+    loesung: |
+      $X$: Tom nimmt 4-mal eine Praline, sieht nach, ob sie Nüsse enthält, und legt sie jeweils wieder zurück. Danach wird neu gemischt. (1 P)
+
+      Dann ist $n=4$ und $p=\frac{5}{12}$. (1 P)
+
+      $Y$: Lea würfelt genau 20-mal. (1 P)
+
+      Dann ist $n=20$ und $p=\frac{1}{6}$. (1 P)
+
+      Auch richtig: jede andere feste Anzahl an Zügen oder Würfen mit dem passenden $n$.

@@ -1,0 +1,41 @@
+id: waldkante-vb12-tierpark
+kurz: Tierpark
+teil: B
+anspruch: 4
+firma: false
+aehnlich: [waldkante-vb3-tempokontrolle]
+einleitung: |
+  Ein Tierpark wertet aus, was seine Gäste tun. Alle Anzahlen in dieser Aufgabe werden als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 3
+    text: |
+      Mit einer Wahrscheinlichkeit von 30 % hat ein Gast eine Jahreskarte. An Werktagen kommen immer gleich viele Gäste. Für die Anzahl der Gäste mit Jahreskarte an einem Werktag gilt $\sigma=7{,}668$. Bestimmen Sie, wie viele Gäste an einem Werktag kommen und wie viele davon im Mittel eine Jahreskarte haben.
+    loesung: |
+      $7{,}668^2=n\cdot0{,}3\cdot0{,}7$ (1 P)
+
+      $n\approx\frac{58{,}80}{0{,}21}=280$: An einem Werktag kommen 280 Gäste. (1 P)
+
+      $\mu=280\cdot0{,}3=84$: Im Mittel haben 84 davon eine Jahreskarte. (1 P)
+  - checks: [stochastik__binomialverteilung__09]
+    punkte: 3
+    text: |
+      Die Fütterung der Pinguine besucht ein Gast mit einer Wahrscheinlichkeit von 45 %. Berechnen Sie die Wahrscheinlichkeit, dass die Anzahl dieser Personen unter 200 Gästen um mehr als 10 % vom Erwartungswert abweicht.
+    loesung: |
+      $\mu=200\cdot0{,}45=90$, und 10 % davon sind 9. (1 P)
+
+      Gesucht ist $P(X<81)+P(X>99)=P(X\leq80)+P(X\geq100)$. (1 P)
+
+      $\approx0{,}1768$ (1 P)
+  - checks: [stochastik__binomialverteilung__08, stochastik__binomialverteilung__09]
+    punkte: 4
+    text: |
+      Jeder zweite Gast kauft eine Tüte Tierfutter. Für die Anzahl dieser Personen an einem Sonntag gilt $\sigma=8$. Berechnen Sie die Wahrscheinlichkeit, dass diese Anzahl um höchstens eine Standardabweichung vom Erwartungswert abweicht.
+    loesung: |
+      $8^2=n\cdot0{,}5\cdot0{,}5$ ergibt $n=256$. (1 P)
+
+      $\mu=256\cdot0{,}5=128$ (1 P)
+
+      Gesucht ist $P(120\leq X\leq136)$. (1 P)
+
+      $\approx0{,}7120$ (1 P)

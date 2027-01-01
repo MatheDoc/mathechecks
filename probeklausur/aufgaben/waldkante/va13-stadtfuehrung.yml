@@ -1,0 +1,37 @@
+id: waldkante-va13-stadtfuehrung
+kurz: Stadtführung
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  An einer Stadtführung nehmen 25 Personen teil. Erfahrungsgemäß kommen 40 % der Teilnehmenden aus dem Ausland. $X$ ist die Anzahl der Teilnehmenden aus dem Ausland und wird als binomialverteilt angenommen. Die Tabelle zeigt gerundete Werte von $P(X\leq k)$.
+
+  $$
+  \begin{array}{c|ccccccc}
+  k&7&8&9&10&11&12&13\\ \hline
+  P(X\leq k)&0{,}154&0{,}274&0{,}425&0{,}586&0{,}732&0{,}846&0{,}922
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 6
+    text: |
+      Bestimmen Sie mithilfe der Tabelle die Wahrscheinlichkeiten der drei Ereignisse.
+
+      $A$: Genau 10 Teilnehmende kommen aus dem Ausland.
+
+      $B$: Mindestens 12 Teilnehmende kommen aus dem Ausland.
+
+      $C$: Mehr als 7, aber weniger als 13 Teilnehmende kommen aus dem Ausland.
+    loesung: |
+      $P(A)=P(X\leq10)-P(X\leq9)$ (1 P)
+
+      $P(A)\approx0{,}586-0{,}425=0{,}161$ (1 P)
+
+      $P(B)=1-P(X\leq11)$ (1 P)
+
+      $P(B)\approx1-0{,}732=0{,}268$ (1 P)
+
+      $P(C)=P(8\leq X\leq12)=P(X\leq12)-P(X\leq7)$ (1 P)
+
+      $P(C)\approx0{,}846-0{,}154=0{,}692$ (1 P)

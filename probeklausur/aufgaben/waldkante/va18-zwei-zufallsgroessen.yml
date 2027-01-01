@@ -1,0 +1,30 @@
+id: waldkante-va18-zwei-zufallsgroessen
+kurz: Zwei Zufallsgrößen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Die Zufallsgrößen in dieser Aufgabe sind binomialverteilt. Der Erwartungswert heißt $\mu$, die Standardabweichung $\sigma$.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 3
+    text: |
+      Für $X$ gilt $p=0{,}1$ und $\sigma=6$. Berechnen Sie $n$ und $\mu$.
+    loesung: |
+      $\sigma^2=n\cdot p\cdot(1-p)$, also $36=n\cdot0{,}09$ (1 P)
+
+      $n=\frac{36}{0{,}09}=400$ (1 P)
+
+      $\mu=400\cdot0{,}1=40$ (1 P)
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 3
+    text: |
+      $Y$ und $Z$ haben beide den Erwartungswert 30. Für $Y$ gilt $\sigma=5$, für $Z$ gilt $\sigma=3$. Untersuchen Sie, welche der beiden Zufallsgrößen die größere Trefferwahrscheinlichkeit hat.
+    loesung: |
+      $\sigma^2=n\cdot p\cdot(1-p)=\mu\cdot(1-p)$ (1 P)
+
+      $Y$: $1-p=\frac{25}{30}$, also $p=\frac{1}{6}$; $Z$: $1-p=\frac{9}{30}$, also $p=\frac{7}{10}$ (1 P)
+
+      $Z$ hat die größere Trefferwahrscheinlichkeit. (1 P)
+
+      Auch richtig: ohne Ausrechnen begründen. Bei gleichem $\mu$ gehört zum kleineren $\sigma$ das kleinere $1-p$, also das größere $p$.

@@ -1,0 +1,64 @@
+id: waldkante-vb9-karabiner
+kurz: Karabiner
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+einleitung: |
+  Ein Zulieferer schickt der Waldkante GmbH Karabiner in großen Kartons, in jedem Karton sind gleich viele. Die Anzahl $X$ der zerkratzten Karabiner in einem Karton wird als binomialverteilt angenommen. Langfristig hat sich der Erwartungswert $\mu=18$ und die Standardabweichung $\sigma=4{,}157$ ergeben.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__08]
+    punkte: 4
+    text: |
+      Bestimmen Sie, mit welcher Wahrscheinlichkeit ein Karabiner zerkratzt ist und wie viele Karabiner in einem Karton sind.
+
+      [Zur Kontrolle: $p=0{,}04$ und $n=450$]
+    loesung: |
+      $\sigma^2=n\cdot p\cdot(1-p)$ und $\mu=n\cdot p$, also $4{,}157^2=18\cdot(1-p)$ (1 P)
+
+      $1-p\approx\frac{17{,}28}{18}=0{,}96$ (1 P)
+
+      $p\approx0{,}04$: Ein Karabiner ist mit einer Wahrscheinlichkeit von etwa 4 % zerkratzt. (1 P)
+
+      $n=\frac{18}{0{,}04}=450$: In einem Karton sind 450 Karabiner. (1 P)
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 4
+    text: |
+      Berechnen Sie die Wahrscheinlichkeiten der beiden Ereignisse.
+
+      $A$: In einem Karton sind mindestens 25 zerkratzte Karabiner.
+
+      $B$: In einem Karton sind mehr als 11, aber höchstens 20 zerkratzte Karabiner.
+    loesung: |
+      Mit $n=450$ und $p=0{,}04$: $P(A)=P(X\geq25)=1-P(X\leq24)$ (1 P)
+
+      $P(A)\approx0{,}0643$ (1 P)
+
+      $P(B)=P(12\leq X\leq20)=P(X\leq20)-P(X\leq11)$ (1 P)
+
+      $P(B)\approx0{,}6826$ (1 P)
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 3
+    text: |
+      Sind mehr als 5 % der Karabiner in einem Karton zerkratzt, schickt die Waldkante GmbH den Karton zurück. Berechnen Sie die Wahrscheinlichkeit dafür.
+
+      [Zur Kontrolle: etwa 14 %]
+    loesung: |
+      5 % von 450 sind $22{,}5$. (1 P)
+
+      Der Karton geht also ab 23 zerkratzten Karabinern zurück: $P(X\geq23)=1-P(X\leq22)$ (1 P)
+
+      $P(X\geq23)\approx0{,}1403$, also etwa 14 % (1 P)
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 3
+    optional: true
+    text: |
+      Mit einer Lieferung kommen 12 Kartons. Berechnen Sie die Wahrscheinlichkeit, dass mindestens einer davon zurückgeschickt wird.
+    loesung: |
+      Die Wahrscheinlichkeit, dass ein Karton bleibt, ist etwa $1-0{,}14=0{,}86$. (1 P)
+
+      Mindestens ein Karton geht zurück: $1-0{,}86^{12}$ (1 P)
+
+      $\approx0{,}836$, also etwa 84 % (1 P)
+
+      Mit dem genaueren Wert $0{,}1403$ ergibt sich $0{,}837$.

@@ -1,0 +1,28 @@
+id: waldkante-va9-erkaeltungszeit
+kurz: Erkältungszeit
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  In einer Stadt sind im Januar 10 % der Menschen erkältet. Untersucht wird, wie viele von 20 Personen erkältet sind.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__01]
+    punkte: 4
+    text: |
+      Die 20 Personen stammen aus 5 Familien mit je 4 Mitgliedern. Erläutern Sie, warum die Anzahl der Erkälteten nicht als binomialverteilt angenommen werden sollte. Beschreiben Sie außerdem, wie man 20 Personen auswählen könnte, damit die Annahme besser passt.
+    loesung: |
+      Bei einer Binomialverteilung darf es keinen Einfluss auf die anderen Personen haben, ob eine Person erkältet ist. (1 P)
+
+      Familienmitglieder stecken sich aber leicht gegenseitig an. (1 P)
+
+      Besser: 20 Personen zufällig aus der ganzen Stadt auswählen, (1 P)
+
+      sodass sie aus verschiedenen Haushalten kommen und nichts miteinander zu tun haben. (1 P)
+  - checks: [stochastik__binomialverteilung__01]
+    punkte: 2
+    text: |
+      Im Wartezimmer einer Arztpraxis sitzen 20 Personen. Beurteilen Sie die Aussage: „Die Anzahl der Erkälteten im Wartezimmer ist binomialverteilt mit $n=20$ und $p=0{,}1$.“
+    loesung: |
+      In eine Arztpraxis gehen vor allem Menschen, die krank sind. (1 P)
+
+      Der Anteil der Erkälteten ist dort vermutlich größer als 10 %, der Wert $p=0{,}1$ passt also nicht. Die Aussage ist nicht haltbar. (1 P)

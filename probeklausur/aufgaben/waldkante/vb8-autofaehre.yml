@@ -1,0 +1,58 @@
+id: waldkante-vb8-autofaehre
+kurz: Autofähre
+teil: B
+anspruch: 4
+fest: true
+firma: false
+einleitung: |
+  Eine Autofähre befördert täglich 300 Fahrzeuge. Erfahrungsgemäß haben 22 % der Fahrzeuge einen Anhänger. $X$ ist die Anzahl der Fahrzeuge mit Anhänger an einem Tag und wird als binomialverteilt angenommen.
+teilaufgaben:
+  - checks: [stochastik__binomialverteilung__09]
+    punkte: 4
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass $X$ um höchstens eine Standardabweichung vom Erwartungswert abweicht.
+
+      [Zur Kontrolle: $\mu=66$ und $\sigma\approx7{,}17$]
+    loesung: |
+      $\mu=300\cdot0{,}22=66$ und $\sigma=\sqrt{300\cdot0{,}22\cdot0{,}78}\approx7{,}17$ (1 P)
+
+      $\mu-\sigma\approx58{,}83$ und $\mu+\sigma\approx73{,}17$ (1 P)
+
+      Ganze Anzahlen in diesem Bereich: $59\leq X\leq73$ (1 P)
+
+      $P(59\leq X\leq73)\approx0{,}7043$ (1 P)
+  - checks: [stochastik__binomialverteilung__09]
+    punkte: 3
+    text: |
+      Die Reederei nennt einen Tag auffällig, wenn $X$ um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. Berechnen Sie die Wahrscheinlichkeit für einen auffälligen Tag.
+
+      [Zur Kontrolle: etwa 4,3 %]
+    loesung: |
+      $\mu-2\sigma\approx51{,}65$ und $\mu+2\sigma\approx80{,}35$ (1 P)
+
+      Auffällig ist ein Tag mit $X\leq51$ oder $X\geq81$. (1 P)
+
+      $P(X\leq51)+P(X\geq81)\approx0{,}0429$, also etwa 4,3 % (1 P)
+  - checks: [stochastik__binomialverteilung__03]
+    punkte: 3
+    text: |
+      Berechnen Sie die Wahrscheinlichkeit, dass von 30 Tagen höchstens 2 auffällig sind. Nehmen Sie dabei an, dass die Tage voneinander unabhängig sind.
+    loesung: |
+      Die Anzahl $Y$ der auffälligen Tage ist binomialverteilt mit $n=30$ und $p\approx0{,}043$. (1 P)
+
+      Gesucht ist $P(Y\leq2)$. (1 P)
+
+      $P(Y\leq2)\approx0{,}863$, also etwa 86 % (1 P)
+  - checks: [stochastik__binomialverteilung__06, stochastik__binomialverteilung__09]
+    punkte: 4
+    optional: true
+    text: |
+      Für die Planung soll ein Bereich angegeben werden, in dem $X$ mit einer Wahrscheinlichkeit von mindestens 90 % liegt. Der Bereich soll von $66-d$ bis $66+d$ reichen. Bestimmen Sie die kleinste ganze Zahl $d$, für die das gilt.
+    loesung: |
+      Gesucht ist das kleinste $d$ mit $P(66-d\leq X\leq66+d)\geq0{,}9$. (1 P)
+
+      Für $d=11$ ist $P(55\leq X\leq77)\approx0{,}8914<0{,}9$. (1 P)
+
+      Für $d=12$ ist $P(54\leq X\leq78)\approx0{,}9189\geq0{,}9$. (1 P)
+
+      Die kleinste passende Zahl ist $d=12$. (1 P)
