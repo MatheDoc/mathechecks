@@ -52,6 +52,19 @@ Ablauf:
 | Differentialrechnung ganzrationaler Funktionen | geschrieben 2027-01-01 (`da14` bis `da31`, `db7` bis `db13`), Anwendungen in Teil B vom Fachautor gewünscht, obwohl das Lernmaterial innermathematisch ist (ein eigener Check zum Anwenden ist denkbar, aber nicht geplant); Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
+### Offene Punkte
+
+Stand 2027-01-01. Nicht ohne Rückfrage umsetzen:
+
+- **Breite Auswahl:** Bei sehr vielen gewählten Checks fallen ganze Lernbereiche weg. Idee: jeden gewählten Lernbereich möglichst einmal berücksichtigen.
+- **Neuer Haken verwirft Handänderungen** (ausgetauschte, entfernte, hinzugefügte Aufgaben). Der Fachautor lässt das vorerst so.
+- **Schwierigkeit älterer Aufgaben**, Hinweise ohne Entscheidung: `xb2` c) und `tb5` c) vielleicht zu schwer; `ea2` „Flohmarkt“ geht schneller als seine 10 Punkte; lineare Funktionen im Schnitt etwas leichter als die IQB-Aufgaben; `da2` und `db5` rechnen mit einem Parameter; `sa2` setzt den Ansatz $10x+y$ voraus; bei der Regression fehlt der Vergleich zweier Regressionen.
+
+Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mitgeben:
+
+- Ganzrationale ökonomische Funktionen: `a3`, `a4`, `a7`, `b3`, `b5`, dazu die nach der Prüfung geänderten Fassungen von `a9`, `a10`, `b6`, `b8` und `lb6`
+- Differentialrechnung: vor allem Gegenbeispiele (`da24`), die Aussagen zur Funktion, Töpfermarkt und Strom im Rathaus
+
 ## Dateien
 
 | Pfad | Inhalt |

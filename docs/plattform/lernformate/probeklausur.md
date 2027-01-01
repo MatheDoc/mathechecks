@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Konzept, Stand 2026-12-31 (nach dem Gespräch mit dem Fachautor). In `probeklausur/` liegen Aufgaben zu allen 21 Lernbereichen, das Werkzeug und die Seite. Sie ist seit 2026-12-31 als Testversion online und in der Leiste verlinkt. **Zum Weiterarbeiten:** `probeklausur/README.md` (Stand, offene Lernbereiche, Ablauf, Prüfung). Das Gemeinsame aller Formate (Player, Abschluss, Stoffauswahl) steht in `../lernformate.md`. Was unter **Vorschlag** oder **Offene Fragen** steht, ist nicht entschieden.
+Konzept, Stand 2027-01-01 (nach dem Gespräch mit dem Fachautor). In `probeklausur/` liegen Aufgaben zu allen 21 Lernbereichen, das Werkzeug und die Seite. Sie ist seit 2026-12-31 als Testversion online und in der Leiste verlinkt. **Zum Weiterarbeiten:** `probeklausur/README.md` (Stand, offene Lernbereiche, Ablauf, Prüfung). Das Gemeinsame aller Formate (Player, Abschluss, Stoffauswahl) steht in `../lernformate.md`. Was unter **Vorschlag** oder **Offene Fragen** steht, ist nicht entschieden.
 
 Nicht zu verwechseln mit den eigenen Klausuren der Lehrkraft: Die liegen im privaten Repo `klausuren/` und entstehen dort einzeln mit dem Skill `/prompt-klausur-erstellen`. Aufgaben und Lösungen der Probeklausur sind öffentlich und taugen deshalb nur zum Üben, nicht als echte Klausur.
 
@@ -105,7 +105,7 @@ Für die Finanzmathematik fehlt damit eine Stilvorlage. Ton und Schwierigkeit ri
   - innermathematisch (quadratische Funktionen): ohne Firma, Kontext nur bei Anwendungsaufgaben
 - Jede Aufgabe ist für sich verständlich und beginnt auf einer neuen Seite, deshalb stört ein Wechsel des Kontexts nicht. Nur zwei verschiedene Firmen in einer Klausur gibt es nie. ME und GE werden nur erklärt, wenn eine ökonomische Aufgabe dabei ist.
 - Später denkbar: ein Schalter „wirtschaftlich / gemischt“ für die Stochastik; dafür bräuchte sie mehr Aufgaben mit Firma.
-- **Mehrere Fassungen** sind das Ziel, die Zahl ist offen. Eine Klausur stammt immer ganz aus einer Fassung; „Andere Klausur“ wechselt sie.
+- **Viele Varianten statt mehrerer Fassungen** (2027-01-01): Abwechslung entsteht durch mehr Aufgaben je Check, alle bei der Waldkante GmbH mit anderem Produkt. „Andere Klausur“ wählt andere Aufgaben aus demselben Bestand. Eine zweite Firma ist vorerst nicht geplant.
 - **Die Firma muss tragen:** Rohstoffe, Zwischenprodukte und mehrere Endprodukte (Produktionsprozesse), Massenware und etwas Patentiertes (Polypol, Monopol), Neuheiten (Lebenszyklus), Qualitätskontrolle, Kredite.
 - **Neue Namen und Branchen.** Vergeben sind u. a. Velotec, VeloNord, Radwerk, Elbrad (Fahrräder), Klangwerk (Audio), Bohnenwerk (Kaffee), Solaris, Frischwerk, Sprudelhof, Pixelforge, FitTrack, SmartHome, CleanBot, Laufwerk, Möbelwerk. Vor der Wahl die Plattform durchsuchen und prüfen, dass keine bekannte echte Firma so heißt.
 - **Fassung 1** (entschieden 2026-12-30): Waldkante GmbH, Zelte, Schlafsäcke und weitere Ausrüstung, bewusst ohne Rucksäcke, weil die in Musterprüfungen vorkommen (Stoffe und Gestänge → Bauteile → Modelle).
@@ -129,7 +129,7 @@ Es gilt der Skill `systemprompt-klausur` (Anrede „Sie“, unabhängig lösbare
 - **Jede Teilaufgabe nennt ihre Checks.** Sie erscheint nur, wenn alle gewählt sind. Vernetzte Teilaufgaben machen die Klausur also runder, je vollständiger die Auswahl ist.
 - **Mischungen über Lernbereiche und Gebiete sind erlaubt und erwünscht**, ohne feste Quote. Sie bereiten auf schwierige Klausuren vor.
 - **Die Einleitung enthält nur, was jede Teilaufgabe braucht.** Alles Weitere steht bei der Teilaufgabe, damit nach dem Weglassen keine unbenutzten Angaben bleiben. Auch Diagramme zeigen nichts, was nur eine weglassbare Teilaufgabe erklärt.
-- **Keine Kontrollergebnisse, Rechenweg möglichst offen** (Rückmeldung 2026-12-30, Details: `probeklausur/README.md`).
+- **Kontrollergebnisse nur in festen Aufgaben** (gelockert 2027-01-01, siehe oben), Rechenweg möglichst offen. Details: `probeklausur/README.md`.
 - **Keine Verweise auf andere Teilaufgaben** („aus b)“), weil sich die Buchstaben verschieben.
 - **Musterlösung** mit Rechenweg und Teilpunkten je Schritt, sonst ist keine Selbstkorrektur möglich.
 
@@ -192,12 +192,12 @@ Geprüft werden die vollständige Klausur und typische Kürzungen: ohne schwere 
 1. **Pilot:** ganzrationale ökonomische Funktionen (6 Checks), eine Fassung, Teil A und B. Nur die Aufgaben und die gekürzten Klausuren als Dokument, ohne Oberfläche. Erstellt und unabhängig geprüft 2026-12-30, Abnahme durch den Fachautor steht aus.
 2. **Weitere Lernbereiche:** quadratische Funktionen (12 Checks, innermathematisch ohne Firma, eigene Kontexte bei Anwendungen) erstellt und unabhängig geprüft 2026-12-30, Abnahme steht aus. Die Mischung mit Schritt 1 ist erprobt: Der Firmentext steht dann erst bei der ersten Aufgabe, die ihn braucht. Hypothesentests (3 Checks, 11 Aufgaben, 97 Punkte) und Binomialverteilung (9 Checks, 13 Aufgaben, 113 Punkte) erstellt 2026-12-30, Abnahme steht aus. Ertragsgesetzliche Kostenfunktionen (6 Checks, 13 Aufgaben, 153 Punkte) erstellt und unabhängig geprüft 2026-12-30, Abnahme steht aus. Produktlebenszyklus (5 Checks, 11 Aufgaben, 115 Punkte) erstellt und unabhängig geprüft 2026-12-30, mit kurzen Anlässen und mehr Standardaufgaben, Abnahme steht aus. Mehrstufige Produktionsprozesse (6 Checks, 12 Aufgaben, 134 Punkte) erstellt und unabhängig geprüft 2026-12-30, Niveau mit den Originalprüfungen 2021 bis 2025 abgeglichen, Abnahme steht aus. Bedingte Wahrscheinlichkeiten (7 Checks, 14 Aufgaben, 115 Punkte) erstellt und unabhängig geprüft 2026-12-31, Niveau abgeglichen, Abnahme steht aus. Mehrstufige Zufallsexperimente (5 Checks, 13 Aufgaben, 115 Punkte) erstellt und unabhängig geprüft 2026-12-31, Niveau abgeglichen, Abnahme steht aus. Grundlagen des Marktgleichgewichts (3 Checks, 10 Aufgaben, 89 Punkte): erstellt und unabhängig geprüft am 2026-12-31, Abnahme steht aus. Vertiefung des Marktgleichgewichts (6 Checks, 12 Aufgaben, 110 Punkte): erstellt und unabhängig geprüft am 2026-12-31, Abnahme steht aus. Differentialrechnung ganzrationaler Funktionen (15 Checks, 19 Aufgaben, 161 Punkte): erstellt und unabhängig geprüft am 2026-12-31, Niveau mit dem IQB-Pool abgeglichen, Abnahme steht aus. Zufallsgrößen (5 Checks, 13 Aufgaben, 125 Punkte), Matrizenrechnung (6 Checks, 15 Aufgaben, 139 Punkte), lineare Gleichungssysteme (5 Checks, 13 Aufgaben, 130 Punkte), Regression (4 Checks, 15 Aufgaben, 131 Punkte), lineare Funktionen (10 Checks, 16 Aufgaben, 127 Punkte), Zufallsexperimente und Wahrscheinlichkeiten (6 Checks, 13 Aufgaben, 117 Punkte) sowie die Finanzmathematik mit einem Szenario für alle drei Lernbereiche (17 Checks, 21 Aufgaben, 211 Punkte): erstellt und unabhängig geprüft am 2026-12-31, Niveau abgeglichen, Abnahme steht aus.
 3. **Oberfläche:** Auswahl, Zusammenstellung, Druck, Selbstkorrektur, Abschluss. Prototyp für Auswahl, Prüfung der Pflichtzeit, Aufbau der Klausur und Blatt mit Lösungen liegt in `probeklausur/index.html` (2026-12-30), Rückmeldung des Fachautors steht aus. Noch nicht darin: Link zum Teilen, Punkte eintragen, Abschluss.
-4. **Übrige Lernbereiche**, danach weitere Fassungen. Dafür einen eigenen Skill aus den Erfahrungen des Pilots ableiten.
+4. **Übrige Lernbereiche:** erledigt. Seit 2027-01-01 entstehen mehr Varianten, je Sitzung ein Lernbereich (Ablauf und Stand: `probeklausur/README.md`).
 
 ## Offene Fragen
 
 1. Voreinstellung des Umfangs: fest (90 Minuten) oder nach Zahl der gewählten Checks.
-2. Zahl der Fassungen.
+2. Zahl der Fassungen: vorerst bleibt es bei einer (2027-01-01).
 3. Was ein alter Link zeigt, wenn Aufgaben dazugekommen sind oder geändert wurden.
 4. Ob es zusätzlich fertige Klausuren zu häufigen Auswahlen gibt oder die Zusammenstellung dafür gut genug ist.
 5. Kopf und Punktefelder des Dokuments: vorerst wie bei den Klausuren der Lehrkraft, später eventuell anders.
