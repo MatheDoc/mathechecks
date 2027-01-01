@@ -1,0 +1,32 @@
+{% comment %} Stoffauswahl: alle Checks nach Gebiet und Lernbereich zum Anhaken. Genutzt von Spielhalle und Karteikarten; Gestaltung .sh-gebiet, .sh-lb, .sh-check in spielhalle/spielhalle.css, Logik im Skript der Seite. {% endcomment %}
+        {% assign gebiete_sorted = site.data.gebiete | sort: "order" %}
+        {% for g in gebiete_sorted %}
+        {% assign g_lbs = site.data.lernbereiche | where: "gebiet", g.key | sort: "didactic_order" %}
+        {% assign g_checks = site.data.checks | where: "Gebiet", g.key %}
+        {% if g_checks.size > 0 %}
+        <div class="sh-gebiet">
+            <h3 class="sh-gebiet__titel"><i class="fa-solid {{ g.fa_icon }}" aria-hidden="true"></i> {{ g.name }}</h3>
+            {% for lb in g_lbs %}
+            {% assign lb_checks = g_checks | where: "Lernbereich", lb.slug | sort: "Nummer" %}
+            {% if lb_checks.size > 0 %}
+            <details class="sh-lb" data-lb="{{ lb.slug }}">
+                <summary class="sh-lb__kopf">
+                    <span class="sh-haken" role="checkbox" aria-checked="false" tabindex="0" data-lb-alle
+                        aria-label="Alle Checks aus {{ lb.name }}"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                    <span class="sh-lb__name">{{ lb.name }}</span>
+                    <span class="sh-lb__zahl" data-lb-zahl>{{ lb_checks.size }} Checks</span>
+                    <i class="sh-lb__pfeil fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </summary>
+                <div class="sh-checks">
+                    {% for c in lb_checks %}
+                    <button class="sh-check" type="button" aria-pressed="false" data-nr="{{ c.Nummer }}">
+                        <span class="sh-check__nr">{{ c.Nummer }}</span><span>{{ c.Schlagwort }}</span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </details>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endfor %}

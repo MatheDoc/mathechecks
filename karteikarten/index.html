@@ -5,15 +5,31 @@ description: "Karteikarten zu deinen Checks: kurze Runden, Wiederholung mit Abst
 page_context: Karteikarten
 nav: karteikarten
 body_class: page-karteikarten
-page_css: /karteikarten/karteikarten.css?v=1
-module_script: /karteikarten/karteikarten.js?v=2
+page_css: /karteikarten/karteikarten.css?v=2
+page_css_extra:
+  - /spielhalle/spielhalle.css
+module_script: /karteikarten/karteikarten.js?v=3
 noindex: true
 sitemap: false
 permalink: /karteikarten/
 ---
 {% comment %}
   Prototyp des Lernformats Karteikarten, verlinkt in der Leiste links (Aufbau: karteikarten/README.md, Konzept: docs/plattform/lernformate.md).
-  Ohne Angabe Binomialverteilung, sonst ?stoff=… im Format der Spielhalle. Stand nur im Browser.
+  Stoff aus allen Lernbereichen über „Stoff ändern“ oder ?stoff=… im Format der Spielhalle, anfangs Binomialverteilung. Stand nur im Browser.
 {% endcomment %}
 <div class="seite kk" id="kk"><p class="module-status">Karten werden geladen …</p></div>
+<dialog class="sh-fenster kk-fenster" id="kkFenster" aria-labelledby="kkFensterTitel">
+    <div class="sh-fenster__inhalt" tabindex="-1">
+        <h2 class="sh-fenster__titel" id="kkFensterTitel">Stoff ändern</h2>
+        <p>Wähl ganze Lernbereiche oder einzelne Checks. Dein Stand bleibt erhalten, auch bei Checks, die du abwählst.</p>
+{% include stoffliste.html %}
+    </div>
+    <footer class="sh-fenster__fuss">
+        <p class="sh-fenster__status" role="status" data-status></p>
+        <div class="kk-fenster__knoepfe">
+            <button class="knopf" type="button" data-abbrechen>Abbrechen</button>
+            <button class="knopf knopf--haupt" type="button" data-uebernehmen>Übernehmen</button>
+        </div>
+    </footer>
+</dialog>
 <script src="{{ '/spielhalle/stoff.js' | relative_url }}"></script>

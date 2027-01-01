@@ -4,12 +4,12 @@ Lernformat unter `/karteikarten/`, Stand 2026-12-30: Prototyp, zum Ausprobieren 
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Seite (Layout `shell`) |
+| `index.html` | Seite (Layout `shell`) mit dem Fenster „Stoff ändern“; die Liste darin ist `_includes/stoffliste.html` (gemeinsam mit der Spielhalle) |
 | `logik.js` | Regeln ohne Oberfläche: Karten eines Checks, Stufen und Abstände, Zusammenstellung und Auswertung einer Runde |
 | `karteikarten.js` | Start, Runde, Abschluss; lädt Checks, Testfragen, Behauptungen und Beispiele zur Laufzeit |
 | `karteikarten.css` | nur Ergänzungen zu `cards.css`, `knopf.css`, `modul-abschluss.css` |
 
-**Stoff:** ohne Angabe Binomialverteilung, sonst `?stoff=…` wie in der Spielhalle (`/karteikarten/?stoff=zufallsgroessen:1-5`). Auf der Seite lassen sich Checks abwählen.
+**Stoff:** alle Lernbereiche (seit 2027-01-01), wählbar über „Stoff ändern“ oder als Link `?stoff=…` wie in der Spielhalle (`/karteikarten/?stoff=zufallsgroessen:1-5`). Der Link geht vor, sonst gilt der zuletzt gewählte Stoff, beim ersten Besuch die Binomialverteilung. Die Haken auf der Seite nehmen Checks nur vorübergehend aus der Runde. Der Stand gehört zum Check und bleibt bei jedem Wechsel erhalten.
 
 ## Regeln
 
@@ -32,4 +32,4 @@ Wiederholt wird der Check, nicht die Karte.
 ## Nur im Prototyp
 
 - Stand im Browser (`localStorage`, `karteikarten-prototyp`), „heute“ ist ein gezählter Tag. Der Kasten unten auf der Startseite spult Tage vor und spielt Runden automatisch.
-- Offen: Speicherung in `format_runs`, echtes Datum, Einstiege (Meine Checks, Übersicht), freie Auswahl aus allen Lernbereichen. Testfragen haben keine festen Kennungen; „selten gesehen“ hängt an ihrer Position in der Datei.
+- Offen: Speicherung in `format_runs`, echtes Datum, Einstiege (Meine Checks, Übersicht). Testfragen haben keine festen Kennungen; „selten gesehen“ hängt an ihrer Position in der Datei.

@@ -28,8 +28,43 @@
     line-height: 1.45;
 }
 
+.kk-stoff {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.kk-stoff h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: var(--schrift-titel);
+}
+
+/* Fenster „Stoff ändern“: Fenster und Liste aus spielhalle.css, hier ohne Bild und mit zwei Knöpfen */
+.kk-fenster .sh-fenster__inhalt {
+    padding-top: 20px;
+}
+
+.kk-fenster .sh-fenster__fuss {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.kk-fenster .sh-fenster__fuss .knopf {
+    min-width: 0;
+}
+
+.kk-fenster__knoepfe {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
 .kk-lb {
-    margin: 28px 0 8px;
+    margin: 18px 0 8px;
     color: var(--text);
     font-size: 1.1rem;
     font-weight: var(--schrift-titel);

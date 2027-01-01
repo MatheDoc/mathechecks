@@ -6,7 +6,7 @@ Einstieg der Arcade-Spiele unter `/spielhalle/`, verlinkt im Drei-Punkte-Menü d
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite (Jekyll, Layout `shell`): Spielkacheln und ein Fenster (`<dialog>`) mit der Stoffauswahl aus `_data/checks.json` (Gebiet, Lernbereich, Checks) und „Spielen“. |
+| `index.html` | Startseite (Jekyll, Layout `shell`): Spielkacheln und ein Fenster (`<dialog>`) mit der Stoffauswahl aus `_data/checks.json` (Gebiet, Lernbereich, Checks; `_includes/stoffliste.html`, gemeinsam mit den Karteikarten) und „Spielen“. |
 | `spielhalle.js` | Logik der Startseite: Auswahl, Hinweise je Spiel, Abgleich mit URL und Browser, Start. |
 | `spielhalle.css` | Gestaltung der Startseite: Kacheln, Stoffauswahl (auch in Meine Checks), Fenster (auch in den Planspielen). |
 | `fenster.js` | Fenster zu einem Spiel öffnen und schließen, gemeinsam mit den Planspielen. |

@@ -8,8 +8,10 @@ const SCHLUESSEL = "karteikarten-prototyp";
 const STANDARD = "binomialverteilung:1-9";
 const root = document.getElementById("kk");
 
-let checks = [];                 // Einträge aus checks.json, dazu .vorrat
-let gewaehlt = new Set();        // check_ids mit Haken
+let alleChecks = null;           // checks.json
+const geladen = new Map();       // check_id → Eintrag aus checks.json, dazu .vorrat
+let checks = [];                 // der gewählte Stoff, Einträge aus geladen
+let gewaehlt = new Set();        // check_ids mit Haken: daraus kommt die nächste Runde
 let runde = null;
 let speicher = { tag: 1, staende: {} };
 
@@ -42,24 +44,29 @@ async function json(url) {
   return r.json();
 }
 
-async function lade() {
-  const stoff = window.Stoff.zerlege(new URLSearchParams(location.search).get("stoff") || STANDARD);
-  const alle = await json("/checks.json");
-  const liste = [];
-  await Promise.all(stoff.map(async ({ lb, nrs }, platz) => {
-    const eigene = alle.filter((c) => c.Lernbereich === lb && nrs.includes(Number(c.Nummer)));
-    if (!eigene.length) return;
-    const basis = `/lernbereiche/${eigene[0].Gebiet}/${lb}/`;
-    const [behauptungen, warmups] = await Promise.all([json(`${basis}behauptungen-data.json`), json(`${basis}warmup-data.json`)]);
-    const mitWarmup = new Set(Object.values(warmups || {}).map((w) => w?.check_id));
-    liste[platz] = await Promise.all(eigene.map(async (c) => {
-      const test = await json(`/test/${c.Gebiet}/${lb}/${c.check_id}.json`);
-      const eigeneBehauptungen = (behauptungen || []).find((b) => b.check_id === c.check_id)?.behauptungen || [];
-      return { ...c, basis, warmup: mitWarmup.has(c.check_id), vorrat: vorrat(c, test?.fragen || [], eigeneBehauptungen) };
-    }));
+// Lädt den Stoff (Text wie in spielhalle/stoff.js); schon Geladenes wird nicht noch einmal geholt.
+// Schlägt etwas fehl, bleibt der bisherige Stoff stehen.
+async function lade(text) {
+  alleChecks ??= await json("/checks.json");
+  const liste = await Promise.all(window.Stoff.zerlege(text).map(async ({ lb, nrs }) => {
+    const eigene = alleChecks.filter((c) => c.Lernbereich === lb && nrs.includes(Number(c.Nummer))).sort((a, b) => a.Nummer - b.Nummer);
+    const fehlend = eigene.filter((c) => !geladen.has(c.check_id));
+    if (fehlend.length) {
+      const basis = `/lernbereiche/${eigene[0].Gebiet}/${lb}/`;
+      const [behauptungen, warmups] = await Promise.all([json(`${basis}behauptungen-data.json`), json(`${basis}warmup-data.json`)]);
+      const mitWarmup = new Set(Object.values(warmups || {}).map((w) => w?.check_id));
+      await Promise.all(fehlend.map(async (c) => {
+        const test = await json(`/test/${c.Gebiet}/${lb}/${c.check_id}.json`);
+        const eigeneBehauptungen = (behauptungen || []).find((b) => b.check_id === c.check_id)?.behauptungen || [];
+        geladen.set(c.check_id, { ...c, basis, warmup: mitWarmup.has(c.check_id), vorrat: vorrat(c, test?.fragen || [], eigeneBehauptungen) });
+      }));
+    }
+    return eigene.map((c) => geladen.get(c.check_id));
   }));
-  checks = liste.filter(Boolean).flat().sort((a, b) => (a.Lernbereich === b.Lernbereich ? a.Nummer - b.Nummer : 0));
-  gewaehlt = new Set(checks.map((c) => c.check_id));
+  const vorher = new Set(checks.map((c) => c.check_id));
+  checks = liste.flat();
+  // Neue Checks bekommen einen Haken, bei den übrigen bleibt er, wie er war
+  gewaehlt = new Set(checks.map((c) => c.check_id).filter((id) => !vorher.has(id) || gewaehlt.has(id)));
 }
 
 /* ───────── Bausteine ───────── */
@@ -86,8 +93,9 @@ function zeigeStart() {
       <p>Kurze Runden zu deinen Checks. Mit jeder geschafften Runde werden die Karten anspruchsvoller und der Abstand größer.</p>
       <p>Dieses Lernformat ist neu und noch in Arbeit.</p></header>
     <section class="kk-start" aria-live="polite" data-start></section>
+    <div class="kk-stoff"><h2>Dein Stoff</h2><button class="knopf" type="button" data-stoff>Stoff ändern</button></div>
     ${gruppen.map((g) => `
-      <h2 class="kk-lb">${esc(g[0].LernbereichAnzeigename)}</h2>
+      <h3 class="kk-lb">${esc(g[0].LernbereichAnzeigename)}</h3>
       <ul class="kk-liste">${g.map((c) => {
         const stand = speicher.staende[c.check_id] || neu();
         const dran = lage(stand, speicher.tag).art === "dran";
@@ -138,6 +146,88 @@ function neueRunde() {
   const stapel = baueRunde(plan.ids, speicher.staende, vorraete);
   return { stapel, gesamt: stapel.length, fertig: 0, erste: [], vorab: plan.vorab, karte: null, hinten: false, wartet: false };
 }
+
+/* ───────── Stoff ändern ───────── */
+// Fenster und Liste stehen in index.html (_includes/stoffliste.html). Übernommen wird erst mit „Übernehmen“.
+
+const fenster = document.getElementById("kkFenster");
+const bereiche = [...fenster.querySelectorAll(".sh-lb")];
+const knoepfe = (lb) => [...lb.querySelectorAll(".sh-check")];
+const anGeklickt = (lb) => knoepfe(lb).filter((k) => k.getAttribute("aria-pressed") === "true");
+const druecke = (knopf, an) => knopf.setAttribute("aria-pressed", String(an));
+
+function maleFenster(meldung = "") {
+  let n = 0;
+  for (const lb of bereiche) {
+    const alle = knoepfe(lb).length;
+    const an = anGeklickt(lb).length;
+    n += an;
+    lb.classList.toggle("is-gewaehlt", an > 0);
+    lb.querySelector("[data-lb-alle]").setAttribute("aria-checked", an === 0 ? "false" : an === alle ? "true" : "mixed");
+    lb.querySelector("[data-lb-zahl]").textContent = an ? `${an} von ${alle}` : mehrere(alle, "Check", "Checks");
+  }
+  fenster.querySelector("[data-status]").textContent = meldung || (n ? `${mehrere(n, "Check", "Checks")} gewählt` : "Wähl mindestens einen Check.");
+  fenster.querySelector("[data-uebernehmen]").disabled = n === 0;
+}
+
+function oeffneFenster() {
+  for (const lb of bereiche) {
+    const nrs = new Set(checks.filter((c) => c.Lernbereich === lb.dataset.lb).map((c) => Number(c.Nummer)));
+    knoepfe(lb).forEach((k) => druecke(k, nrs.has(Number(k.dataset.nr))));
+    lb.open = nrs.size > 0 && nrs.size < knoepfe(lb).length;   // nur zeigen, was sonst nicht erkennbar ist
+  }
+  maleFenster();
+  fenster.showModal();
+  const inhalt = fenster.querySelector(".sh-fenster__inhalt");
+  inhalt.scrollTop = 0;
+  inhalt.focus({ preventScroll: true });
+}
+
+async function uebernimm() {
+  const text = window.Stoff.formatiere(bereiche.map((lb) => ({ lb: lb.dataset.lb, nrs: anGeklickt(lb).map((k) => Number(k.dataset.nr)) })));
+  const knopf = fenster.querySelector("[data-uebernehmen]");
+  knopf.disabled = true;
+  try {
+    await lade(text);
+  } catch (e) {
+    console.error(e);
+    maleFenster("Der Stoff ließ sich nicht laden. Versuch es noch einmal.");
+    return;
+  }
+  speicher.stoff = text;
+  sichere();
+  history.replaceState(null, "", `${location.pathname}?stoff=${text}`);
+  zeigeStart();
+  fenster.close();
+}
+
+function schalteAlle(lb) {
+  const an = anGeklickt(lb).length < knoepfe(lb).length;
+  knoepfe(lb).forEach((k) => druecke(k, an));
+  maleFenster();
+}
+
+fenster.addEventListener("click", (event) => {
+  const alle = event.target.closest("[data-lb-alle]");
+  const knopf = event.target.closest("button");
+  if (alle) {
+    event.preventDefault();                        // nicht zugleich auf- oder zuklappen
+    schalteAlle(alle.closest(".sh-lb"));
+  } else if (knopf?.matches(".sh-check")) {
+    druecke(knopf, knopf.getAttribute("aria-pressed") !== "true");
+    maleFenster();
+  } else if (knopf && "abbrechen" in knopf.dataset) fenster.close();
+  else if (knopf && "uebernehmen" in knopf.dataset) void uebernimm();
+});
+
+fenster.addEventListener("keydown", (event) => {
+  const alle = event.target.closest("[data-lb-alle]");
+  if (!alle || (event.key !== " " && event.key !== "Enter")) return;
+  event.preventDefault();
+  schalteAlle(alle.closest(".sh-lb"));
+});
+
+fenster.addEventListener("close", () => root.querySelector("[data-stoff]")?.focus({ preventScroll: true }));
 
 /* ───────── Runde ───────── */
 
@@ -289,7 +379,7 @@ function beendeRunde() {
 /* ───────── Prototyp: Zeit und automatische Runden ───────── */
 
 function proto(was) {
-  if (was === "leer") speicher = { tag: 1, staende: {} };
+  if (was === "leer") speicher = { ...speicher, tag: 1, staende: {} };
   if (was === "tag") speicher.tag++;
   if (was === "naechster") {
     const tage = Object.values(speicher.staende).map((s) => s.faellig).filter((t) => t !== null);
@@ -310,6 +400,7 @@ root.addEventListener("click", (event) => {
   if (!ziel) return;
   const d = ziel.dataset;
   if ("los" in d) starteRunde();
+  else if ("stoff" in d) oeffneFenster();
   else if ("um" in d || ziel.classList.contains("kk-vorne")) void umdrehen();
   else if ("gewusst" in d) antworte(d.gewusst === "1");
   else if ("beispiel" in d) void zeigeBeispiel(ziel);
@@ -335,9 +426,10 @@ document.addEventListener("keydown", (event) => {
 window.Stoff.schuetze(() => Boolean(runde?.erste.length));
 
 try {
-  await lade();
-  if (checks.length) zeigeStart();
-  else zeige('<p class="module-status">Zu dieser Auswahl gibt es keine Checks.</p>');
+  // Ein Link mit ?stoff=… geht vor, sonst gilt der zuletzt gewählte Stoff
+  await lade(new URLSearchParams(location.search).get("stoff") || speicher.stoff || STANDARD);
+  if (!checks.length) await lade(STANDARD);
+  zeigeStart();
 } catch (e) {
   console.error(e);
   zeige('<p class="module-status">Die Karten ließen sich nicht laden. Prüf deine Verbindung und lade die Seite neu.</p>');

@@ -328,6 +328,13 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 8. **Skript lernen:** Text und Aufgabe nacheinander oder nebeneinander (Aufgabe dann als Karte im Einheitsmaß)?
 9. **Check-Quote aus allen Modulquoten:** Warm-Up, Training, Test, Recall und Feynman gleichwertig (entschieden 2026-12-14, `quoten.md`); Zusammensetzung und Darstellung mit Meine Checks.
 10. **Wertung unter Rahmenbedingungen:** Bisher zählt alles gleich (entschieden 2026-11-29); `context_key` hält das Format fest, eine andere Gewichtung ließe sich später nachziehen.
+11. **Einheitliche Check-Auswahl** (vorgemerkt 2027-01-01, prüfen, wenn Probeklausur, Karteikarten und Nachhilfe ihre Form gefunden haben): Gewollt ist, dass die Auswahl überall gleich abläuft. Heute:
+    - Spielhalle und Karteikarten teilen die Liste (`_includes/stoffliste.html`) und das Textformat (`spielhalle/stoff.js`), die Bedienung steht in zwei Skripten.
+    - Meine Checks nutzt Aussehen und Textformat, baut die Liste aber selbst und speichert im Konto.
+    - Die Probeklausur hat eine eigene, offene Liste mit „Pflicht“ je Check und ohne Stoff-Link.
+    - Die Nachhilfe hat keine Stoffauswahl.
+
+    Vorschlag: ein Baustein für Liste und Bedienung, der Stoff entgegennimmt und zurückgibt. Speichern und Zusätze (Name und Termin, „Pflicht“) bleiben Sache der Seite. Offen: ob alle Seiten denselben Stoff vorschlagen (Auswahl aus Meine Checks) oder jede ihren letzten; ob die Probeklausur ihre offene Liste behält, weil sich die Klausur beim Anhaken sofort umbaut.
 
 ## Umsetzungsstand
 
@@ -335,7 +342,7 @@ Fertig ist noch kein Format. Drei gibt es als Prototyp, seit 2026-12-31 online u
 
 | Prototyp | Stand | Offen (Auswahl) | Einstieg |
 |---|---|---|---|
-| Karteikarten, `/karteikarten/` | Runden mit wachsenden Kartenarten; Stoff über `?stoff=…`; Stand nur im Browser, Tage werden gezählt | Speicherung in `format_runs`, echtes Datum, Einstieg aus Meine Checks und Übersicht, freie Stoffauswahl | `karteikarten/README.md` |
+| Karteikarten, `/karteikarten/` | Runden mit wachsenden Kartenarten; Stoff aus allen Lernbereichen („Stoff ändern“ oder `?stoff=…`); Stand nur im Browser, Tage werden gezählt | Speicherung in `format_runs`, echtes Datum, Einstieg aus Meine Checks und Übersicht | `karteikarten/README.md` |
 | Probeklausur, `/probeklausur/` | 264 Aufgaben zu allen 21 Lernbereichen, Auswahl und Blatt mit Lösungen | Abnahme der Aufgaben, Link zum Teilen, Punkte eintragen und Abschluss, übrige Lernbereiche | `probeklausur/README.md`, Konzept: `lernformate/probeklausur.md` |
 | Nachhilfe, `/nachhilfe/` | vier Checks, zwei Formen, KI-Auswertung mit Konto (Edge Function `nachhilfe-erklaeren`); nichts wird gespeichert | Wahl der Form, Abgrenzung zu Feynman, weitere Checks, Erprobung | `nachhilfe/README.md` |
 
