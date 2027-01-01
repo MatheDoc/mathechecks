@@ -3,18 +3,14 @@
 Prüfung vom 2027-01-01, Arbeitsstand dieses Tages (`6db1744f`), ohne Anmeldung, in Edge ohne Fenster. Zwei unabhängige Prüfer ohne Projektkontext. Nur Offenes.
 
 - **Aufgabentexte:** alle 200 Aufgaben gelesen und nachgerechnet, Tabellen und Graphen (Check 1 bis 4) aus den Aufgabendaten. **Keine falsche Lösung.**
-- **Behoben:** Check 9: Bei zwei Wertepaaren steht jetzt immer, dass der Zusammenhang linear ist; Dollarkurs unter 1 €; Buchsbaum statt zu langsam wachsender Linde. Check 10: Anmeldegebühr statt Anfahrtspauschale bei der Nachhilfe, Klassenfest statt Schulfest mit 20 Personen. Check 1: Stundenlohn 15 € statt 12 €.
+- **Behoben:** Check 9: Bei zwei Wertepaaren steht jetzt immer, dass der Zusammenhang linear ist; Dollarkurs unter 1 €; Buchsbaum statt zu langsam wachsender Linde; zweites Beispiel mit zwei Wertepaaren, Tipp nennt die Steigungsformel. Check 3: Tipp zum fallenden Graphen. Check 8: gleiche Frage auch bei parallelen Geraden. Alle Lernbereiche: beim Umformen „: 2“ statt „÷ 2“. Check 10: Anmeldegebühr statt Anfahrtspauschale bei der Nachhilfe, Klassenfest statt Schulfest mit 20 Personen. Check 1: Stundenlohn 15 € statt 12 €.
 - **Schüler** (Handy): Training zu Check 2, 3, 7 und 9, Warm-Up und Test zu Check 7. Alles bis zum Abschluss zu schaffen.
 
 ## Offen (Vorschläge)
 
 | Nr. | Wo | Schwere | Befund | Vorschlag | Aufwand |
 |---|---|---|---|---|---|
-| 1 | Check 9, Beispiel und Tipp | wichtig | Die Hälfte der Aufgaben gibt zwei Wertepaare, das Beispiel zeigt nur Startwert und Änderungsrate. Der Tipp „$m$ aus den Differenzen“ sagt nicht, was durch was geteilt wird. | Kurzes zweites Beispiel mit zwei Wertepaaren; im Tipp $m=\frac{\Delta y}{\Delta x}$ | klein |
-| 2 | Check 8, Training | klein | Bei parallelen Geraden (5, 10, 15, 20) lautet die zweite Frage „welcher Graph oberhalb“, sonst „für welche $x$“. Das verrät, ob es einen Schnittpunkt gibt. | Immer „für welche $x$“ fragen, Auswahl um „für alle $x$“ und „für kein $x$“ ergänzen | klein |
-| 3 | Training, Abschluss (alle Lernbereiche) | klein | „Sieh dir zuerst das Beispiel an“ steht ohne Knopf dazu; am Handy liegt das Beispiel im Menü „⋮“. | Mit der offenen Frage zur empfohlenen nächsten Aktion klären | klein |
-| 4 | Check 3, Tipp | klein | „fallender Graph: negativ, weil $\Delta y$ negativ ist“ sagt nicht, dass $m$ gemeint ist. | „$m$ negativ, weil $\Delta y$ negativ ist“ | klein |
-| 5 | Alle Lernbereiche | klein | Beispiele schreiben beim Umformen „÷ 2“, Warm-Ups „: 2“. | Ein Zeichen festlegen | klein |
+| 1 | Training, Abschluss (alle Lernbereiche) | klein | „Sieh dir zuerst das Beispiel an“ steht ohne Knopf dazu; am Handy liegt das Beispiel im Menü „⋮“. | Mit der offenen Frage zur empfohlenen nächsten Aktion klären | klein |
 
 Hinweise unter dem Bildrand im Warm-Up: steht im Bericht Regression.
 

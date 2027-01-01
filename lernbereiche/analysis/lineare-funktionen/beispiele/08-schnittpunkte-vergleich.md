@@ -13,7 +13,7 @@ $$
 \begin{align*}
 x + 1 &= -2x + 7 \quad | +2x \\
 3x + 1 &= 7 \quad | -1 \\
-3x &= 6 \quad | \div 3 \\
+3x &= 6 \quad | :3 \\
 x_S &= 2
 \end{align*}
 $$

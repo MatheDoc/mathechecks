@@ -118,7 +118,7 @@ Vergleich: $\quad -5 \luecke[15mm] f(-2)$, also liegt $P$ <span class="ab-luecke
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
 a) $f(-4)=-6-3=-9$
 
-b) $1{,}5x-3=9 \;\vert +3$, $\;1{,}5x=12 \;\vert \div 1{,}5$, $\;x=8$
+b) $1{,}5x-3=9 \;\vert +3$, $\;1{,}5x=12 \;\vert :1{,}5$, $\;x=8$
 
 c) $f(-2)=1{,}5\cdot(-2)-3=-6$. Wegen $-5>-6$ liegt $P$ oberhalb des Graphen.
 </div>
@@ -131,7 +131,7 @@ c) $f(-2)=1{,}5\cdot(-2)-3=-6$. Wegen $-5>-6$ liegt $P$ oberhalb des Graphen.
 <div class="ab-training-loesung" data-aufgabe="17" markdown="1">
 a) $f(-3)=-1{,}5\cdot(-3)-3=1{,}5$
 
-b) $-1{,}5x-3=-4{,}5 \;\vert +3$, $\;-1{,}5x=-1{,}5 \;\vert \div(-1{,}5)$, $\;x=1$
+b) $-1{,}5x-3=-4{,}5 \;\vert +3$, $\;-1{,}5x=-1{,}5 \;\vert :(-1{,}5)$, $\;x=1$
 
 c) $f(-4)=-1{,}5\cdot(-4)-3=3$. Wegen $-1<3$ liegt $P$ unterhalb des Graphen.
 </div>
@@ -160,7 +160,7 @@ b) Der Punkt $R(a \mid a)$ hat zwei gleiche Koordinaten und liegt auf dem Graphe
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
 a) $f(1)=-2\cdot 1+6=4$. $Q$ liegt unterhalb, wenn $c<4$.
 
-b) Punktprobe mit $x=a$ und $y=a$: $-2a+6=a \;\vert +2a$, $\;6=3a \;\vert \div 3$, $\;a=2$. Also $R(2 \mid 2)$.
+b) Punktprobe mit $x=a$ und $y=a$: $-2a+6=a \;\vert +2a$, $\;6=3a \;\vert :3$, $\;a=2$. Also $R(2 \mid 2)$.
 </div>
 </section>
 

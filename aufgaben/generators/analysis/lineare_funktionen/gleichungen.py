@@ -108,17 +108,24 @@ class SchnittpunkteVergleichGenerator(TaskGenerator):
                 "Gibt es keinen, kreuze „existiert nicht“ an."
             )
 
+            # Frage und Auswahl sind immer gleich, sonst verriete die zweite Frage die Parallelen.
+            # Symbolisch x_S, damit die Auswahl die Schnittstelle nicht verrät.
+            frage_bereich = (
+                "Gib an, für welche $ x $ der Graph von $ f $ oberhalb des Graphen von $ g $ verläuft."
+            )
+            options_bereich = ["für $ x < x_S $", "für $ x > x_S $", "für alle $ x $", "für kein $ x $"]
+
             if parallel:
                 # gleiche Steigung: der Graph mit dem größeren b liegt überall oben
                 tasks.append(Task(
                     einleitung=einleitung,
                     fragen=[
                         frage_s,
-                        "Gib an, welcher Graph oberhalb des anderen verläuft.",
+                        frage_bereich,
                     ],
                     antworten=[
                         punkt_eingabe("S", numerical_opt_none(), numerical_opt_none()),
-                        mc(["Graph von $ f $", "Graph von $ g $"], 0 if b1 > b2 else 1),
+                        mc(options_bereich, 2 if b1 > b2 else 3),
                     ],
                 ))
                 continue
@@ -127,16 +134,14 @@ class SchnittpunkteVergleichGenerator(TaskGenerator):
             y_s = m1 * x_s + b1
 
             # f(x) - g(x) = (m1 - m2)(x - x_s): bei m1 > m2 liegt f rechts der Schnittstelle oben.
-            # Eine Auswahl genügt, die andere Seite folgt daraus; symbolisch x_S,
-            # damit die Auswahl die Schnittstelle nicht verrät.
-            options_bereich = ["für $ x < x_S $", "für $ x > x_S $"]
+            # Eine Auswahl genügt, die andere Seite folgt daraus.
             idx_f_oben = 1 if m1 > m2 else 0
 
             tasks.append(Task(
                 einleitung=einleitung,
                 fragen=[
                     frage_s,
-                    "Gib an, für welche $ x $ der Graph von $ f $ oberhalb des Graphen von $ g $ verläuft.",
+                    frage_bereich,
                 ],
                 antworten=[
                     punkt_eingabe("S", numerical_opt_analysis(x_s), numerical_opt_analysis(y_s)),

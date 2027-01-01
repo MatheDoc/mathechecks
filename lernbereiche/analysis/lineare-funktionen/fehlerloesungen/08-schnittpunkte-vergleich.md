@@ -15,7 +15,7 @@ $$
 \begin{align*}
 -3x+5 &= -x-1 \quad | +x \\
 -2x+5 &= -1 \quad | -5 \\
--2x &= -6 \quad | \div(-2) \\
+-2x &= -6 \quad | :(-2) \\
 x_S &= 3
 \end{align*}
 $$

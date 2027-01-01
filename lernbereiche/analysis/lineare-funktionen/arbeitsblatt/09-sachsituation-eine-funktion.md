@@ -158,7 +158,7 @@ a) $x$: Datenmenge in GB, $K(x)$: Kosten in €. Startwert $b=14$ (Grundgebühr)
 
 b) $K(14)=1{,}5\cdot 14+14=21+14=35$. Bei 14 GB kostet der Tarif 35 € im Monat.
 
-c) $1{,}5x+14=47 \;\vert -14$, $\;1{,}5x=33 \;\vert \div 1{,}5$, $\;x=22$. Bei 22 GB fallen 47 € an.
+c) $1{,}5x+14=47 \;\vert -14$, $\;1{,}5x=33 \;\vert :1{,}5$, $\;x=22$. Bei 22 GB fallen 47 € an.
 </div>
 </div>
 </section>
@@ -172,9 +172,9 @@ a) Wertepaare $(4 \mid 68)$ und $(8 \mid 36)$: $\;m=\frac{36-68}{8-4}=\frac{-32}
 
 b) $G(12)=-8\cdot 12+100=4$. Nach 12 Tagen lagern noch 4 Tonnen im Silo.
 
-c) $-8t+100=12 \;\vert -100$, $\;-8t=-88 \;\vert \div(-8)$, $\;t=11$. Nach 11 Tagen lagern noch 12 Tonnen.
+c) $-8t+100=12 \;\vert -100$, $\;-8t=-88 \;\vert :(-8)$, $\;t=11$. Nach 11 Tagen lagern noch 12 Tonnen.
 
-d) $-8t+100=0 \;\vert -100$, $\;-8t=-100 \;\vert \div(-8)$, $\;t=12{,}5$. Nach 12,5 Tagen ist das Silo rechnerisch leer.
+d) $-8t+100=0 \;\vert -100$, $\;-8t=-100 \;\vert :(-8)$, $\;t=12{,}5$. Nach 12,5 Tagen ist das Silo rechnerisch leer.
 </div>
 </div>
 </section>
@@ -209,9 +209,9 @@ d) Gib an, für welche Zeiten $t$ die Funktion $V$ die Wassermenge im Fass besch
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
 a) Um 8 Uhr ist $t=0$, also $b=40$. Um 11 Uhr ist $t=3$: $m=\frac{100-40}{3-0}=20$. $\;V(t)=20t+40$.
 
-b) $20t+40=200 \;\vert -40$, $\;20t=160 \;\vert \div 20$, $\;t=8$. Das Fass läuft 8 Stunden nach 8 Uhr über, also um 16 Uhr.
+b) $20t+40=200 \;\vert -40$, $\;20t=160 \;\vert :20$, $\;t=8$. Das Fass läuft 8 Stunden nach 8 Uhr über, also um 16 Uhr.
 
-c) $20t+40=0 \;\vert -40$, $\;20t=-40 \;\vert \div 20$, $\;t=-2$. Der negative Wert bedeutet einen Zeitpunkt vor 8 Uhr: Der Regen hat um 6 Uhr eingesetzt.
+c) $20t+40=0 \;\vert -40$, $\;20t=-40 \;\vert :20$, $\;t=-2$. Der negative Wert bedeutet einen Zeitpunkt vor 8 Uhr: Der Regen hat um 6 Uhr eingesetzt.
 
 d) Für $-2\le t\le 8$, also von 6 Uhr bis 16 Uhr. Davor war das Fass leer, danach läuft es über und enthält immer 200 Liter.
 </div>

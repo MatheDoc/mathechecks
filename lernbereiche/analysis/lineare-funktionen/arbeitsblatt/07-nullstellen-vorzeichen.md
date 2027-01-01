@@ -85,7 +85,7 @@ c) Die Steigung ist $m=\luecke[15mm]$, der Graph <span class="ab-luecke"></span>
 Für $x<x_0$ gilt $f(x)\luecke[15mm]0$, für $x>x_0$ gilt $f(x)\luecke[15mm]0$.
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-a) $-4x+6=0 \;\vert -6$, $\;-4x=-6 \;\vert \div(-4)$, $\;x_0=1{,}5$. Also $N(1{,}5 \mid 0)$.
+a) $-4x+6=0 \;\vert -6$, $\;-4x=-6 \;\vert :(-4)$, $\;x_0=1{,}5$. Also $N(1{,}5 \mid 0)$.
 
 b) $S_y(0 \mid 6)$
 
@@ -98,7 +98,7 @@ c) $m=-4<0$, der Graph fällt. Für $x<1{,}5$ gilt $f(x)>0$, für $x>1{,}5$ gilt
 
 <div data-ab-training="14" data-raum="3,0,0" data-titel="Aufgabe 3">
 <div class="ab-training-loesung" data-aufgabe="14" markdown="1">
-a) $2x+13=0 \;\vert -13$, $\;2x=-13 \;\vert \div 2$, $\;x_0=-6{,}5$
+a) $2x+13=0 \;\vert -13$, $\;2x=-13 \;\vert :2$, $\;x_0=-6{,}5$
 
 b) $S_y(0 \mid 13)$
 

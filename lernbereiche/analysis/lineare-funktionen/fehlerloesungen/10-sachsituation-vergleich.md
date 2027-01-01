@@ -28,7 +28,7 @@ $$
 \begin{align*}
 9x+30 &= 6x+105 \quad | -6x \\
 3x+30 &= 105 \quad | -30 \\
-3x &= 75 \quad | \div 3 \\
+3x &= 75 \quad | :3 \\
 x_S &= 25
 \end{align*}
 $$

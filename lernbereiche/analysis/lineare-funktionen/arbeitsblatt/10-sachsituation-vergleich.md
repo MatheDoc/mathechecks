@@ -139,7 +139,7 @@ Für mehr als $\luecke[15mm]$ Stunden ist <span class="ab-luecke" style="width:4
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
 a) $K_P(t)=3{,}5t$ (Startwert $b=0$, Änderungsrate $m=3{,}5$)
 
-b) $3{,}5t=1{,}5t+10 \;\vert -1{,}5t$, $\;2t=10 \;\vert \div 2$, $\;t_S=5$. Kosten: $K_P(5)=3{,}5\cdot 5=17{,}5$. Bei 5 Stunden kosten beide Verleihe 17,50 €.
+b) $3{,}5t=1{,}5t+10 \;\vert -1{,}5t$, $\;2t=10 \;\vert :2$, $\;t_S=5$. Kosten: $K_P(5)=3{,}5\cdot 5=17{,}5$. Bei 5 Stunden kosten beide Verleihe 17,50 €.
 
 c) $K_P(2)=7$, $K_V(2)=13$. Für weniger als 5 Stunden ist Pedalo günstiger, für mehr als 5 Stunden die Velo-Station. Das passt zu den Steigungen: Bei Pedalo kostet jede Stunde mehr ($3{,}5>1{,}5$), rechts der Stelle liegt Pedalo also oben.
 </div>
@@ -154,7 +154,7 @@ a) $t$: Füllzeit in Stunden, $W_A(t)$: Wasservolumen in m³. Startwert $b=20$, 
 
 b) Becken B ist zu Beginn leer, also $b=0$: $W_B(t)=12t$.
 
-c) $8t+20=12t \;\vert -8t$, $\;20=4t \;\vert \div 4$, $\;t_S=5$. Nach 5 Stunden enthalten beide Becken $W_B(5)=60$, also 60 m³.
+c) $8t+20=12t \;\vert -8t$, $\;20=4t \;\vert :4$, $\;t_S=5$. Nach 5 Stunden enthalten beide Becken $W_B(5)=60$, also 60 m³.
 
 d) Becken A: $W_A(3)=8\cdot 3+20=44$, Becken B: $W_B(3)=12\cdot 3=36$. Nach 3 Stunden enthält Becken A mehr Wasser. Gefragt ist hier der größere Wert.
 </div>
@@ -170,7 +170,7 @@ a) $x$: Anzahl der Kursbesuche im Monat, $K_F(x)$: Kosten in €. $K_F(x)=5x+20$
 
 b) Monatsbeitrag $20+20=40$, Preis je Kurs $5-2{,}5=2{,}5$: $K_S(x)=2{,}5x+40$.
 
-c) $5x+20=2{,}5x+40 \;\vert -2{,}5x$, $\;2{,}5x+20=40 \;\vert -20$, $\;2{,}5x=20 \;\vert \div 2{,}5$, $\;x_S=8$. Bei 8 Kursbesuchen kosten beide Studios $K_F(8)=60$, also 60 €.
+c) $5x+20=2{,}5x+40 \;\vert -2{,}5x$, $\;2{,}5x+20=40 \;\vert -20$, $\;2{,}5x=20 \;\vert :2{,}5$, $\;x_S=8$. Bei 8 Kursbesuchen kosten beide Studios $K_F(8)=60$, also 60 €.
 
 d) $K_F(12)=5\cdot 12+20=80$, $K_S(12)=2{,}5\cdot 12+40=70$. Bei 12 Kursen ist SportPlus günstiger.
 </div>
@@ -193,7 +193,7 @@ Die Velo-Station will ihre Grundgebühr behalten und den Stundenpreis so ändern
 <div class="ab-raum" style="--zeilen:5"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-Radwerk bei 3 Stunden: $3\cdot 3+4=13$. Für den neuen Stundenpreis $p$ muss gelten: $10+3p=13 \;\vert -10$, $\;3p=3 \;\vert \div 3$, $\;p=1$. Der neue Stundenpreis beträgt 1 €. Er ist kleiner als der Stundenpreis des Radwerks von 3 €, rechts der Stelle liegt die Velo-Station also unten: Für mehr als 3 Stunden ist sie günstiger (z. B. 4 Stunden: Velo-Station 14 €, Radwerk 16 €).
+Radwerk bei 3 Stunden: $3\cdot 3+4=13$. Für den neuen Stundenpreis $p$ muss gelten: $10+3p=13 \;\vert -10$, $\;3p=3 \;\vert :3$, $\;p=1$. Der neue Stundenpreis beträgt 1 €. Er ist kleiner als der Stundenpreis des Radwerks von 3 €, rechts der Stelle liegt die Velo-Station also unten: Für mehr als 3 Stunden ist sie günstiger (z. B. 4 Stunden: Velo-Station 14 €, Radwerk 16 €).
 </div>
 </section>
 

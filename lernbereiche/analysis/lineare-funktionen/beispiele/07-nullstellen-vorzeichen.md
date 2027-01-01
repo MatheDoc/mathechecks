@@ -10,7 +10,7 @@ Gegeben ist $f(x) = 2x - 5$.
 $$
 \begin{align*}
 2x - 5 &= 0 \quad | +5 \\
-2x &= 5 \quad | \div 2 \\
+2x &= 5 \quad | :2 \\
 x_0 &= 2{,}5
 \end{align*}
 $$

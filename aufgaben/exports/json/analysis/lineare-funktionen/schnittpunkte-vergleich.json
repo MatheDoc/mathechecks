@@ -7,7 +7,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -18,7 +18,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-3,50:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -29,7 +29,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -40,18 +40,18 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\big) $</span>",
-      "{1:MC:~für $ x < x_S $~=für $ x > x_S $}"
+      "{1:MC:~für $ x < x_S $~=für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
     "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=x+6 $$$$ g(x)=x-3 $$",
     "fragen": [
       "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, kreuze „existiert nicht“ an.",
-      "Gib an, welcher Graph oberhalb des anderen verläuft."
+      "Gib an, für welche $ x $ der Graph von $ f $ oberhalb des Graphen von $ g $ verläuft."
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "{1:MC:~=Graph von $ f $~Graph von $ g $}"
+      "{1:MC:~für $ x < x_S $~für $ x > x_S $~=für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -62,7 +62,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=8,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -73,7 +73,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,00:0,01}$ \\big) $</span>",
-      "{1:MC:~für $ x < x_S $~=für $ x > x_S $}"
+      "{1:MC:~für $ x < x_S $~=für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -84,7 +84,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-7,00:0,01}$ \\big) $</span>",
-      "{1:MC:~für $ x < x_S $~=für $ x > x_S $}"
+      "{1:MC:~für $ x < x_S $~=für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -95,18 +95,18 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
     "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-x+6 $$$$ g(x)=-x-5 $$",
     "fragen": [
       "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, kreuze „existiert nicht“ an.",
-      "Gib an, welcher Graph oberhalb des anderen verläuft."
+      "Gib an, für welche $ x $ der Graph von $ f $ oberhalb des Graphen von $ g $ verläuft."
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "{1:MC:~=Graph von $ f $~Graph von $ g $}"
+      "{1:MC:~für $ x < x_S $~für $ x > x_S $~=für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -117,7 +117,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=2,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -128,7 +128,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,50:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -139,7 +139,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -150,18 +150,18 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-8,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
     "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-x-2 $$$$ g(x)=-x-3 $$",
     "fragen": [
       "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, kreuze „existiert nicht“ an.",
-      "Gib an, welcher Graph oberhalb des anderen verläuft."
+      "Gib an, für welche $ x $ der Graph von $ f $ oberhalb des Graphen von $ g $ verläuft."
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "{1:MC:~=Graph von $ f $~Graph von $ g $}"
+      "{1:MC:~für $ x < x_S $~für $ x > x_S $~=für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -172,7 +172,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -183,7 +183,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-2,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,00:0,01}$ \\big) $</span>",
-      "{1:MC:~für $ x < x_S $~=für $ x > x_S $}"
+      "{1:MC:~für $ x < x_S $~=für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -194,7 +194,7 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=4,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,00:0,01}$ \\big) $</span>",
-      "{1:MC:~für $ x < x_S $~=für $ x > x_S $}"
+      "{1:MC:~für $ x < x_S $~=für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
@@ -205,18 +205,18 @@
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>",
-      "{1:MC:~=für $ x < x_S $~für $ x > x_S $}"
+      "{1:MC:~=für $ x < x_S $~für $ x > x_S $~für alle $ x $~für kein $ x $}"
     ]
   },
   {
     "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=2{,}5x-5 $$$$ g(x)=2{,}5x-1 $$",
     "fragen": [
       "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, kreuze „existiert nicht“ an.",
-      "Gib an, welcher Graph oberhalb des anderen verläuft."
+      "Gib an, für welche $ x $ der Graph von $ f $ oberhalb des Graphen von $ g $ verläuft."
     ],
     "antworten": [
       "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
-      "{1:MC:~Graph von $ f $~=Graph von $ g $}"
+      "{1:MC:~für $ x < x_S $~für $ x > x_S $~für alle $ x $~=für kein $ x $}"
     ]
   }
 ]

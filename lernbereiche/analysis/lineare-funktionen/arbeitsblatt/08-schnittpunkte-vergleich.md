@@ -93,7 +93,7 @@ c) Die größere Steigung hat die Funktion $\luecke[15mm]$.
 Für $x<x_S$ gilt $f(x)\luecke[15mm]g(x)$, für $x>x_S$ gilt $f(x)\luecke[15mm]g(x)$.
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-a) $4x-4=8 \;\vert +4$, $\;4x=12 \;\vert \div 4$, $\;x_S=3$
+a) $4x-4=8 \;\vert +4$, $\;4x=12 \;\vert :4$, $\;x_S=3$
 
 b) $f(3)=3\cdot 3-4=5$, Kontrolle: $g(3)=-3+8=5$. Schnittpunkt $S(3 \mid 5)$.
 

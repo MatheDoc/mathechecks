@@ -14,7 +14,7 @@ Nullstelle:
 $$
 \begin{align*}
 -0{,}5x+3&=0 \quad | -3\\
--0{,}5x&=-3 \quad | \div(-0{,}5)\\
+-0{,}5x&=-3 \quad | :(-0{,}5)\\
 x_0&=6
 \end{align*}
 $$
