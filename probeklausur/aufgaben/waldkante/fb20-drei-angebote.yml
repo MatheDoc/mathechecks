@@ -1,0 +1,41 @@
+id: waldkante-fb20-drei-angebote
+kurz: Drei Angebote
+teil: B
+anspruch: 3
+firma: kurz
+aehnlich: [waldkante-fb11-annuitaetenformel, waldkante-fb23-anfangstilgung]
+einleitung: |
+  Die Waldkante GmbH braucht für die Fahrzeuge in ihrem neuen Werk ein Annuitätendarlehen über 360 000 €. Sie vergleicht Angebote von drei Banken. Gezahlt wird jeweils am Jahresende.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__02, finanzmathematik__tilgungsrechnung__04]
+    punkte: 2
+    text: |
+      Bank A bietet einen Zinssatz von 3,6 % und eine Laufzeit von 10 Jahren an. Berechnen Sie die Annuität.
+    loesung: |
+      $A=\frac{360\,000\cdot1{,}036^{10}\cdot0{,}036}{1{,}036^{10}-1}$ (1 P)
+
+      $A\approx43\,505{,}35$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__02, finanzmathematik__tilgungsrechnung__04]
+    punkte: 3
+    text: |
+      Bei Bank B beträgt der Zinssatz 3,4 % und die Annuität 40 000 €. Ermitteln Sie, in welchem Jahr das Darlehen vollständig getilgt ist.
+    loesung: |
+      Tilgung im 1. Jahr: $40\,000-0{,}034\cdot360\,000=27\,760$ € (1 P)
+
+      $40\,000=27\,760\cdot1{,}034^n$, also $n=\log_{1{,}034}\left(\frac{40\,000}{27\,760}\right)\approx10{,}93$ (1 P)
+
+      Das Darlehen ist im 11. Jahr vollständig getilgt. (1 P)
+
+      Auch richtig: Annuitätenformel nach $n$ auflösen
+  - checks: [finanzmathematik__tilgungsrechnung__02, finanzmathematik__tilgungsrechnung__04]
+    punkte: 3
+    text: |
+      Bank C verlangt einen Zinssatz von 4 %. Das Unternehmen möchte dort 10 Jahre lang jeweils 42 000 € zahlen. Untersuchen Sie, ob sich damit die gesamten 360 000 € finanzieren lassen.
+    loesung: |
+      $K_0=\frac{42\,000\cdot(1{,}04^{10}-1)}{1{,}04^{10}\cdot0{,}04}$ (1 P)
+
+      $K_0\approx340\,657{,}62$ € (1 P)
+
+      Das ist weniger als 360 000 €. Die Zahlungen reichen nicht aus. (1 P)
+
+      Auch richtig: Die nötige Annuität beträgt etwa $44\,384{,}74$ € und ist größer als 42 000 €. Oder: Nach 10 Jahren sind noch etwa $28\,631{,}44$ € offen.

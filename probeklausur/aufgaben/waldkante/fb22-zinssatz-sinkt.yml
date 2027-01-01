@@ -1,0 +1,45 @@
+id: waldkante-fb22-zinssatz-sinkt
+kurz: Der Zinssatz sinkt
+teil: B
+anspruch: 3
+firma: kurz
+aehnlich: [waldkante-fb14-neuer-zinssatz, waldkante-fb18-nach-der-zinsbindung]
+einleitung: |
+  Die Waldkante GmbH hat für ihr neues Werk ein Annuitätendarlehen über 750 000 € mit einer Laufzeit von 15 Jahren aufgenommen. Der Zinssatz beträgt in den ersten 6 Jahren 4,5 %, danach 3 %. Die Annuität beträgt in den ersten 6 Jahren 69 835,36 €.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__06]
+    punkte: 5
+    text: |
+      Nach 6 Jahren wird die Annuität an den neuen Zinssatz angepasst. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie, um wie viel Euro die jährliche Zahlung dadurch sinkt.
+    loesung: |
+      $RK_6=750\,000\cdot1{,}045^6-\frac{69\,835{,}36\cdot(1{,}045^6-1)}{0{,}045}$ (1 P)
+
+      $RK_6\approx507\,618{,}55$ € (1 P)
+
+      Neue Annuität für 9 Jahre: $\frac{507\,618{,}55\cdot1{,}03^9\cdot0{,}03}{1{,}03^9-1}$ (1 P)
+
+      Das sind etwa $65\,195{,}41$ €. (1 P)
+
+      Die jährliche Zahlung sinkt um etwa $4\,639{,}95$ €. (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__03]
+    punkte: 4
+    text: |
+      Angenommen, das Unternehmen zahlt nach dem Zinssatzwechsel weiter 69 835,36 € pro Jahr. Im 15. Jahr wird der gesamte Rest gezahlt. Berechnen Sie diese letzte Zahlung.
+    loesung: |
+      Restschuld beim Wechsel: $750\,000\cdot1{,}045^6-\frac{69\,835{,}36\cdot(1{,}045^6-1)}{0{,}045}\approx507\,618{,}55$ € (1 P)
+
+      Restschuld nach 14 Jahren, also nach 8 weiteren Zahlungen: $507\,618{,}55\cdot1{,}03^8-\frac{69\,835{,}36\cdot(1{,}03^8-1)}{0{,}03}$ (1 P)
+
+      Das sind etwa $22\,036{,}50$ €. (1 P)
+
+      Letzte Zahlung mit Zinsen: $22\,036{,}50\cdot1{,}03\approx22\,697{,}60$ € (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__06]
+    punkte: 2
+    text: |
+      Nach dem Zinssatzwechsel könnte das Unternehmen die Annuität senken oder die bisherige Annuität weiterzahlen. Entscheiden Sie, wobei insgesamt weniger Zinsen anfallen, und begründen Sie Ihre Entscheidung.
+    loesung: |
+      Mit der bisherigen, höheren Annuität wird jedes Jahr mehr getilgt, die Restschuld sinkt schneller. (1 P)
+
+      Dadurch fallen in den folgenden Jahren weniger Zinsen an. Die bisherige Annuität führt insgesamt zu weniger Zinsen. (1 P)
+
+      Auch richtig: Ab dem Wechsel fallen mit gesenkter Annuität etwa 79 140 € Zinsen an, mit der bisherigen etwa 73 762 €.

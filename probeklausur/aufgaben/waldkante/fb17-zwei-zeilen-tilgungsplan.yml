@@ -1,0 +1,60 @@
+id: waldkante-fb17-zwei-zeilen-tilgungsplan
+kurz: Zwei Zeilen Tilgungsplan
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+aehnlich: [waldkante-fb13-auszug-tilgungsplan]
+einleitung: |
+  Von einem Annuitätendarlehen der Waldkante GmbH für ihr neues Werk sind nur noch wenige Werte bekannt: Im 4. Jahr werden 12 000 € Zinsen gezahlt und 30 000 € getilgt, im 5. Jahr werden 31 500 € getilgt.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__05, finanzmathematik__tilgungsrechnung__02]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Annuität, den Zinssatz und die Restschuld am Anfang des 4. Jahres.
+
+      [Zur Kontrolle: Der Zinssatz beträgt 5 %.]
+    loesung: |
+      Annuität: $12\,000+30\,000=42\,000$ € (1 P)
+
+      Die Tilgung wächst jedes Jahr um den Faktor $q$: $q=\frac{31\,500}{30\,000}=1{,}05$, der Zinssatz beträgt 5 %. (1 P)
+
+      Restschuld am Anfang des 4. Jahres: $\frac{12\,000}{0{,}05}=240\,000$ € (1 P)
+
+      Auch richtig für den Zinssatz: Im 5. Jahr fallen $42\,000-31\,500=10\,500$ € Zinsen an, also 1 500 € weniger, weil 30 000 € getilgt wurden. $\frac{1\,500}{30\,000}=0{,}05$. Der Punkt für den Zinssatz setzt eine Begründung voraus.
+  - checks: [finanzmathematik__tilgungsrechnung__02]
+    punkte: 3
+    text: |
+      Berechnen Sie die Darlehenssumme.
+    loesung: |
+      $T_1=\frac{30\,000}{1{,}05^3}\approx25\,915{,}13$ € (1 P)
+
+      Zinsen im 1. Jahr: $42\,000-25\,915{,}13=16\,084{,}87$ € (1 P)
+
+      $K_0=\frac{16\,084{,}87}{0{,}05}=321\,697{,}40$ € (1 P)
+
+      Auch richtig: $240\,000=K_0\cdot1{,}05^3-\frac{42\,000\cdot(1{,}05^3-1)}{0{,}05}$ nach $K_0$ auflösen. Kleine Abweichungen entstehen durch das Runden.
+  - checks: [finanzmathematik__tilgungsrechnung__02]
+    punkte: 3
+    text: |
+      Ermitteln Sie, in welchem Jahr das Darlehen vollständig getilgt ist.
+    loesung: |
+      $A=T_1\cdot q^n$, also $42\,000=25\,915{,}13\cdot1{,}05^n$ (1 P)
+
+      $n=\log_{1{,}05}\left(\frac{42\,000}{25\,915{,}13}\right)\approx9{,}90$ (1 P)
+
+      Das Darlehen ist im 10. Jahr vollständig getilgt. (1 P)
+
+      Auch richtig: $42\,000=30\,000\cdot1{,}05^m$ ergibt $m\approx6{,}90$. Ab dem 4. Jahr sind also 7 Zahlungen nötig, das führt ebenfalls zum 10. Jahr.
+  - checks: [finanzmathematik__tilgungsrechnung__03]
+    punkte: 3
+    text: |
+      Im letzten Jahr wird nur noch der Rest gezahlt. Berechnen Sie diese Zahlung.
+    loesung: |
+      $RK_9=321\,697{,}40\cdot1{,}05^9-\frac{42\,000\cdot(1{,}05^9-1)}{0{,}05}$ (1 P)
+
+      $RK_9\approx35\,942{,}55$ € (1 P)
+
+      Mit den Zinsen auf die Restschuld: $35\,942{,}55\cdot1{,}05\approx37\,739{,}68$ € (1 P)
+
+      Auch richtig: $RK_9=240\,000\cdot1{,}05^6-\frac{42\,000\cdot(1{,}05^6-1)}{0{,}05}\approx35\,942{,}62$ €, letzte Zahlung etwa $37\,739{,}75$ €. Kleine Abweichungen entstehen durch das Runden.

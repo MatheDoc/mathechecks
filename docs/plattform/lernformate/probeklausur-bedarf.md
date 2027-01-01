@@ -19,15 +19,15 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Regression | 4 | 0 | 1 |
 | Differentialrechnung ganzrationaler Funktionen | 15 | 0 | 0 |
 | Lineare Gleichungssysteme | 5 | 0 | 0 |
-| Matrizenrechnung | 6 | 6 | 1 |
+| Matrizenrechnung | 6 | 0 | 0 |
 | Mehrstufige Produktionsprozesse | 6 | 0 | 0 |
 | Produktlebenszyklus | 5 | 0 | 0 |
 | Lineare Funktionen | 10 | 0 | 0 |
 | Quadratische Funktionen | 12 | 0 | 0 |
 | Zinseszinsrechnung | 4 | 0 | 2 |
-| Rentenrechnung | 6 | 0 | 6 |
-| Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 10 | 20 |
+| Rentenrechnung | 6 | 0 | 0 |
+| Tilgungsrechnung | 7 | 0 | 0 |
+| **gesamt** | 136 | 4 | 6 |
 
 ## Binomialverteilung
 
@@ -178,12 +178,12 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Matrizen beschreiben | A | 2 | 2 | 1 |  |
-| 2 | Addition und Vielfache | A | 2 | 3 | 1 |  |
-| 3 | Multiplikation | A und B | 2 | 5 | 1 | – |
-| 4 | Inverse 2x2 | A | 2 | 2 | 1 |  |
-| 5 | Inverse 3x3 | B | 1 | 2 |  | 1 |
-| 6 | Matrizengleichungen | A und B | 1 | 4 | 2 | – |
+| 1 | Matrizen beschreiben | A | 3 | 2 | – |  |
+| 2 | Addition und Vielfache | A | 4 | 5 | – |  |
+| 3 | Multiplikation | A und B | 4 | 8 | – | – |
+| 4 | Inverse 2x2 | A | 5 | 3 | – |  |
+| 5 | Inverse 3x3 | B | 1 | 4 |  | – |
+| 6 | Matrizengleichungen | A und B | 3 | 6 | – | – |
 
 ## Mehrstufige Produktionsprozesse
 
@@ -251,21 +251,21 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Rentenendwertformel umformen | B | 0 | 1 |  | 2 |
-| 2 | Rentenbarwertformel umformen | B | 0 | 1 |  | 2 |
-| 3 | Rente im Sachkontext | B | 2 | 3 |  | – |
-| 4 | Kapitalauf- und -abbau | B | 0 | 1 |  | 2 |
-| 5 | Kapitalauf- und -abbau im Sachkontext | B | 1 | 3 |  | – |
-| 6 | Kapitalvergleich mit Renten | B | 1 | 3 |  | – |
+| 1 | Rentenendwertformel umformen | B | 0 | 4 |  | – |
+| 2 | Rentenbarwertformel umformen | B | 0 | 4 |  | – |
+| 3 | Rente im Sachkontext | B | 2 | 6 |  | – |
+| 4 | Kapitalauf- und -abbau | B | 0 | 3 |  | – |
+| 5 | Kapitalauf- und -abbau im Sachkontext | B | 1 | 5 |  | – |
+| 6 | Kapitalvergleich mit Renten | B | 1 | 4 |  | – |
 
 ## Tilgungsrechnung
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Tilgungsplan aufstellen | B | 1 | 2 |  | 1 |
-| 2 | Annuitätenformeln umformen | B | 0 | 1 |  | 2 |
-| 3 | Restschuldformel und letzte Annuität | B | 1 | 3 |  | – |
-| 4 | Darlehen im Sachkontext | B | 1 | 3 |  | – |
-| 5 | Tilgungsplan vervollständigen | B | 1 | 1 |  | 2 |
-| 6 | Zinssatzwechsel im Darlehen | B | 1 | 1 |  | 2 |
+| 1 | Tilgungsplan aufstellen | B | 1 | 4 |  | – |
+| 2 | Annuitätenformeln umformen | B | 0 | 6 |  | – |
+| 3 | Restschuldformel und letzte Annuität | B | 1 | 6 |  | – |
+| 4 | Darlehen im Sachkontext | B | 1 | 6 |  | – |
+| 5 | Tilgungsplan vervollständigen | B | 1 | 3 |  | – |
+| 6 | Zinssatzwechsel im Darlehen | B | 1 | 3 |  | – |
 | 7 | Sondertilgung & Tilgungspause | B | 1 | 3 |  | – |

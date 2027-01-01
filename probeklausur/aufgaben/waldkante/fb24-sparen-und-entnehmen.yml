@@ -1,0 +1,58 @@
+id: waldkante-fb24-sparen-und-entnehmen
+kurz: Sparen und entnehmen
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+aehnlich: [waldkante-fb2-sparplan, waldkante-fb10-wartung]
+einleitung: |
+  Die Waldkante GmbH spart für die Instandhaltung ihres neuen Werks. Sie zahlt 8 Jahre lang jeweils am Jahresende 45 000 € auf ein Konto ein. Der Zinssatz beträgt durchgehend 3 %.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__01, finanzmathematik__rentenrechnung__03]
+    punkte: 2
+    text: |
+      Berechnen Sie das Guthaben am Ende des 8. Jahres.
+
+      [Zur Kontrolle: Es sind etwa 400 000 €.]
+    loesung: |
+      $R_8=\frac{45\,000\cdot(1{,}03^8-1)}{0{,}03}$ (1 P)
+
+      $R_8\approx400\,155{,}12$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__05, finanzmathematik__rentenrechnung__02]
+    punkte: 3
+    text: |
+      Danach sollen 12 Jahre lang jeweils am Jahresende gleich hohe Beträge entnommen werden, bis das Konto leer ist. Berechnen Sie die Höhe einer Entnahme.
+    loesung: |
+      Das Guthaben am Ende des 8. Jahres ist der Barwert der 12 Entnahmen. (1 P)
+
+      $400\,155{,}12=\frac{r\cdot(1{,}03^{12}-1)}{1{,}03^{12}\cdot0{,}03}$ (1 P)
+
+      $r=\frac{400\,155{,}12\cdot1{,}03^{12}\cdot0{,}03}{1{,}03^{12}-1}\approx40\,200{,}42$ € (1 P)
+
+      Auch richtig: mit dem Kontrollwert 400 000 € etwa $40\,184{,}83$ €
+  - checks: [finanzmathematik__rentenrechnung__05]
+    punkte: 4
+    text: |
+      Stattdessen werden ab dem 9. Jahr jeweils am Jahresende 52 000 € entnommen, solange das Guthaben dafür reicht. Ermitteln Sie, wie viel Geld unmittelbar nach der letzten vollen Entnahme noch auf dem Konto ist.
+    loesung: |
+      Ansatz für ein leeres Konto: $400\,155{,}12\cdot1{,}03^n=\frac{52\,000\cdot(1{,}03^n-1)}{0{,}03}$ (1 P)
+
+      $n\approx8{,}88$, also sind 8 volle Entnahmen möglich. (1 P)
+
+      Guthaben danach: $400\,155{,}12\cdot1{,}03^8-\frac{52\,000\cdot(1{,}03^8-1)}{0{,}03}$ (1 P)
+
+      Das sind etwa $44\,503{,}06$ €. (1 P)
+
+      Auch richtig: das Guthaben Jahr für Jahr berechnen, bis es für eine volle Entnahme nicht mehr reicht. Mit dem Kontrollwert 400 000 € bleiben etwa $44\,306{,}56$ € übrig.
+  - checks: [finanzmathematik__rentenrechnung__01, finanzmathematik__rentenrechnung__03]
+    punkte: 3
+    text: |
+      Das Unternehmen könnte auch 8 Jahre lang jeweils am Jahresanfang einzahlen. Berechnen Sie, welcher jährliche Betrag dann für dasselbe Guthaben am Ende des 8. Jahres genügt.
+    loesung: |
+      Vorschüssiger Rentenendwert: $400\,155{,}12=\frac{r\cdot1{,}03\cdot(1{,}03^8-1)}{0{,}03}$ (1 P)
+
+      Nach $r$ auflösen: $r=\frac{400\,155{,}12\cdot0{,}03}{1{,}03\cdot(1{,}03^8-1)}$ (1 P)
+
+      $r\approx43\,689{,}32$ € (1 P)
+
+      Auch richtig: Jede Rate wird ein Jahr länger verzinst, also $r=\frac{45\,000}{1{,}03}$ (Begründung 1 Punkt, Ansatz 1 Punkt, Ergebnis 1 Punkt). Mit dem Kontrollwert 400 000 € ergeben sich etwa $43\,672{,}38$ €.

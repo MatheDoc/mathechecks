@@ -1,0 +1,56 @@
+id: waldkante-fb26-mietvertrag
+kurz: Mietvertrag
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+aehnlich: [waldkante-fb9-leasing-und-ruecklagen, waldkante-fb10-wartung]
+einleitung: |
+  Die Waldkante GmbH mietet für ihr neues Werk eine Lagerhalle. Die Miete beträgt 48 000 € pro Jahr und wird jeweils am Jahresanfang gezahlt, die erste Zahlung ist sofort fällig. Gerechnet wird mit einem Zinssatz von 3 %.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__02, finanzmathematik__rentenrechnung__03]
+    punkte: 2
+    text: |
+      Der Mietvertrag läuft 10 Jahre. Berechnen Sie den Barwert aller Mietzahlungen.
+
+      [Zur Kontrolle: Es sind etwa 422 000 €.]
+    loesung: |
+      $\overline{R}_0=\frac{48\,000\cdot1{,}03\cdot(1{,}03^{10}-1)}{1{,}03^{10}\cdot0{,}03}$ (1 P)
+
+      $\overline{R}_0\approx421\,733{,}23$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__02, finanzmathematik__rentenrechnung__06]
+    punkte: 2
+    text: |
+      Der Vermieter bietet an, dass das Unternehmen stattdessen sofort einmalig 380 000 € für die 10 Jahre zahlt. Berechnen Sie, wie hoch die Jahresmiete sein müsste, damit beide Möglichkeiten gleichwertig sind.
+    loesung: |
+      $380\,000=\frac{r\cdot1{,}03\cdot(1{,}03^{10}-1)}{1{,}03^{10}\cdot0{,}03}$ (1 P)
+
+      $r=\frac{380\,000\cdot1{,}03^{10}\cdot0{,}03}{1{,}03\cdot(1{,}03^{10}-1)}\approx43\,250{,}09$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__02, finanzmathematik__rentenrechnung__06]
+    punkte: 4
+    text: |
+      Das Unternehmen überlegt, die Halle vielleicht weniger als 10 Jahre zu nutzen. Die Einmalzahlung von 380 000 € bliebe dann gleich, die Jahresmiete würde nur für die genutzten Jahre gezahlt. Ermitteln Sie, ab wie vielen ganzen Jahren die Einmalzahlung günstiger ist.
+    loesung: |
+      $380\,000=\frac{48\,000\cdot1{,}03\cdot(1{,}03^n-1)}{1{,}03^n\cdot0{,}03}$ (1 P)
+
+      Mit $1{,}03^n$ multiplizieren und nach $1{,}03^n$ auflösen: $1{,}03^n=\frac{49\,440}{49\,440-11\,400}$ (1 P)
+
+      $n=\log_{1{,}03}\left(\frac{49\,440}{38\,040}\right)\approx8{,}87$ (1 P)
+
+      Ab 9 Jahren ist die Einmalzahlung günstiger. (1 P)
+
+      Auch richtig: Barwerte der Mieten für 8 Jahre (etwa $347\,053{,}58$ €) und 9 Jahre (etwa $384\,945{,}23$ €) mit 380 000 € vergleichen.
+  - checks: [finanzmathematik__rentenrechnung__06]
+    punkte: 4
+    text: |
+      Ein anderer Vermieter bietet eine vergleichbare Halle an. Dort sind die ersten beiden Jahre mietfrei, danach werden 8 Jahre lang jeweils am Jahresanfang 58 000 € gezahlt. Entscheiden Sie, welcher der beiden Mietverträge mit jährlicher Zahlung für die 10 Jahre günstiger ist.
+    loesung: |
+      Barwert zu Beginn des 3. Jahres: $\frac{58\,000\cdot1{,}03\cdot(1{,}03^8-1)}{1{,}03^8\cdot0{,}03}$ (1 P)
+
+      Das sind etwa $419\,356{,}41$ €. (1 P)
+
+      Auf heute abgezinst: $\frac{419\,356{,}41}{1{,}03^2}\approx395\,283{,}64$ € (1 P)
+
+      Der Barwert der Mieten im ersten Vertrag ist mit etwa $421\,733{,}23$ € höher. Der zweite Vertrag ist günstiger. (1 P)
+
+      Auch richtig: mit der nachschüssigen Formel den Wert am Ende des 1. Jahres berechnen und ein Jahr abzinsen. Oder die Endwerte nach 10 Jahren vergleichen, etwa $531\,228{,}16$ € und $566\,774{,}19$ €.

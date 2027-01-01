@@ -1,0 +1,41 @@
+id: waldkante-fb27-sparziel
+kurz: Sparziel
+teil: B
+anspruch: 3
+firma: kurz
+aehnlich: [waldkante-fb9-leasing-und-ruecklagen, waldkante-fb24-sparen-und-entnehmen]
+einleitung: |
+  Die Waldkante GmbH möchte für ihr neues Werk 500 000 € ansparen. Der Zinssatz beträgt 2,8 %.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__01, finanzmathematik__rentenrechnung__03]
+    punkte: 2
+    text: |
+      Das Geld soll in 9 Jahren bereitstehen. Jeweils am Jahresende wird derselbe Betrag eingezahlt. Berechnen Sie diesen Betrag.
+    loesung: |
+      $500\,000=\frac{r\cdot(1{,}028^9-1)}{0{,}028}$ (1 P)
+
+      $r=\frac{500\,000\cdot0{,}028}{1{,}028^9-1}\approx49\,619{,}41$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__01, finanzmathematik__rentenrechnung__03]
+    punkte: 3
+    text: |
+      Jeweils am Jahresanfang werden 60 000 € eingezahlt. Ermitteln Sie, am Ende welches Jahres das Guthaben erstmals mindestens 500 000 € beträgt.
+    loesung: |
+      $500\,000=\frac{60\,000\cdot1{,}028\cdot(1{,}028^n-1)}{0{,}028}$ (1 P)
+
+      $1{,}028^n=1+\frac{500\,000\cdot0{,}028}{60\,000\cdot1{,}028}\approx1{,}2270$, also $n\approx7{,}41$ (1 P)
+
+      Das Guthaben beträgt am Ende des 8. Jahres erstmals mindestens 500 000 €. (1 P)
+
+      Auch richtig: Guthaben Jahr für Jahr berechnen, am Ende des 7. Jahres etwa $469\,768{,}53$ €, am Ende des 8. Jahres etwa $544\,602{,}05$ €.
+  - checks: [finanzmathematik__rentenrechnung__01]
+    punkte: 3
+    text: |
+      Jemand behauptet: „Wenn man bei gleicher Rate doppelt so lange einzahlt, ist das Guthaben am Ende mehr als doppelt so hoch.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      In der zweiten Hälfte der Laufzeit ergeben die Einzahlungen allein noch einmal dasselbe Guthaben wie in der ersten Hälfte. (1 P)
+
+      Das Guthaben aus der ersten Hälfte wird in dieser Zeit weiter verzinst und wächst. (1 P)
+
+      Die Aussage ist richtig. (1 P)
+
+      Auch richtig: Mit der Formel ergibt sich das Verhältnis $\frac{q^{2n}-1}{q^n-1}=q^n+1>2$. Ein Zahlenbeispiel allein ergibt höchstens 1 Punkt.

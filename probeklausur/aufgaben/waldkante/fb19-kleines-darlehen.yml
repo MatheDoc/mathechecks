@@ -1,0 +1,51 @@
+id: waldkante-fb19-kleines-darlehen
+kurz: Kleines Darlehen
+teil: B
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-fb13-auszug-tilgungsplan]
+einleitung: |
+  Die Waldkante GmbH kauft für ihr neues Werk einen Gabelstapler und nimmt dafür ein Annuitätendarlehen über 56 000 € auf. Der Zinssatz beträgt 4,5 %, die Laufzeit 4 Jahre und die jährliche Annuität 15 609,64 €.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__01, finanzmathematik__tilgungsrechnung__03]
+    punkte: 5
+    text: |
+      Stellen Sie den vollständigen Tilgungsplan auf. Passen Sie die letzte Annuität so an, dass die Restschuld am Ende 0 € beträgt.
+    loesung: |
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      1 & 56\,000{,}00 & 2\,520{,}00 & 13\,089{,}64 & 15\,609{,}64 & 42\,910{,}36 \\
+      2 & 42\,910{,}36 & 1\,930{,}97 & 13\,678{,}67 & 15\,609{,}64 & 29\,231{,}69 \\
+      3 & 29\,231{,}69 & 1\,315{,}43 & 14\,294{,}21 & 15\,609{,}64 & 14\,937{,}48 \\
+      4 & 14\,937{,}48 & 672{,}19 & 14\,937{,}48 & 15\,609{,}67 & 0{,}00
+      \end{array}
+      $$
+
+      Werte des 1. Jahres (1 P)
+
+      Werte des 2. Jahres (1 P)
+
+      Werte des 3. Jahres (1 P)
+
+      Zinsen des 4. Jahres, Tilgung gleich der Restschuld (1 P)
+
+      Angepasste letzte Annuität (1 P)
+
+      Auch richtig: Abweichungen von wenigen Cent durch anderes Runden
+  - checks: [finanzmathematik__tilgungsrechnung__01]
+    punkte: 2
+    text: |
+      Im vollständigen Tilgungsplan dieses Darlehens werden alle Werte der Spalte „Tilgung“ addiert. Geben Sie an, welcher Betrag sich ergeben muss, und begründen Sie Ihre Antwort.
+    loesung: |
+      Es müssen sich 56 000 € ergeben. (1 P)
+
+      Mit den Tilgungen wird genau die Darlehenssumme zurückgezahlt, die Zinsen kommen dazu. (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__01]
+    punkte: 2
+    text: |
+      Im Tilgungsplan dieses Darlehens weicht die letzte Annuität um wenige Cent von den anderen ab. Erklären Sie, woran das liegt.
+    loesung: |
+      Die Annuität und die Zinsen werden auf ganze Cent gerundet. (1 P)
+
+      Dadurch bleibt am Ende eine kleine Differenz, die mit der letzten Zahlung ausgeglichen wird. (1 P)

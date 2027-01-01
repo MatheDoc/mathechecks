@@ -1,0 +1,72 @@
+id: waldkante-fb21-luecken-im-tilgungsplan
+kurz: Lücken im Tilgungsplan
+teil: B
+anspruch: 3
+firma: kurz
+aehnlich: [waldkante-fb13-auszug-tilgungsplan, waldkante-fb17-zwei-zeilen-tilgungsplan]
+einleitung: |
+  Die Waldkante GmbH hat für ihr neues Werk mehrere Annuitätendarlehen aufgenommen. In den Tilgungsplänen sind alle Beträge in € angegeben.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__05, finanzmathematik__tilgungsrechnung__02]
+    punkte: 5
+    text: |
+      In einem Tilgungsplan sind nur diese Werte lesbar:
+
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      3 & 160\,000{,}00 & 8\,000{,}00 &  &  &  \\
+      4 &  &  & 26\,250{,}00 &  & 
+      \end{array}
+      $$
+
+      Bestimmen Sie den Zinssatz und die fehlenden Werte.
+    loesung: |
+      Zinssatz: $\frac{8\,000}{160\,000}=0{,}05=5\,\%$ (1 P)
+
+      Die Tilgung wächst jedes Jahr um den Faktor $1{,}05$. Jahr 3, Tilgung: $\frac{26\,250}{1{,}05}=25\,000$ (1 P)
+
+      Annuität: $8\,000+25\,000=33\,000$ (1 P)
+
+      Restschuld nach Jahr 3: $160\,000-25\,000=135\,000$, Zinsen im Jahr 4: $0{,}05\cdot135\,000=6\,750$ (1 P)
+
+      Restschuld nach Jahr 4: $135\,000-26\,250=108\,750$ (1 P)
+
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      3 & 160\,000{,}00 & 8\,000{,}00 & 25\,000{,}00 & 33\,000{,}00 & 135\,000{,}00 \\
+      4 & 135\,000{,}00 & 6\,750{,}00 & 26\,250{,}00 & 33\,000{,}00 & 108\,750{,}00
+      \end{array}
+      $$
+
+      Auch richtig für die Tilgung $T$ im 3. Jahr: Die Annuität ist in beiden Jahren gleich, also $8\,000+T=0{,}05\cdot(160\,000-T)+26\,250$.
+  - checks: [finanzmathematik__tilgungsrechnung__05, finanzmathematik__tilgungsrechnung__01]
+    punkte: 3
+    text: |
+      In diesem Tilgungsplan beträgt der Zinssatz 4 %. In einer Zeile steckt ein Fehler:
+
+      $$
+      \begin{array}{c|c|c|c|c|c}
+      \text{Jahr} & \text{Restschuld (Jahresanfang)} & \text{Zinsen} & \text{Tilgung} & \text{Annuität} & \text{Restschuld (Jahresende)} \\ \hline
+      1 & 80\,000{,}00 & 3\,200{,}00 & 16\,800{,}00 & 20\,000{,}00 & 63\,200{,}00 \\
+      2 & 63\,200{,}00 & 2\,528{,}00 & 17\,472{,}00 & 20\,000{,}00 & 45\,728{,}00 \\
+      3 & 45\,728{,}00 & 1\,929{,}12 & 18\,070{,}88 & 20\,000{,}00 & 27\,657{,}12
+      \end{array}
+      $$
+
+      Finden Sie den Fehler und geben Sie die richtigen Werte für diese Zeile an.
+    loesung: |
+      Der Fehler steckt in den Zinsen im 3. Jahr: $0{,}04\cdot45\,728=1\,829{,}12$ statt $1\,929{,}12$ (1 P)
+
+      Richtige Tilgung: $20\,000-1\,829{,}12=18\,170{,}88$ (1 P)
+
+      Richtige Restschuld am Jahresende: $45\,728-18\,170{,}88=27\,557{,}12$ (1 P)
+  - checks: [finanzmathematik__tilgungsrechnung__05]
+    punkte: 2
+    text: |
+      Bei einem Darlehen mit einem Zinssatz von 4 % sind die Zinsen im 2. Jahr um 900 € niedriger als im 1. Jahr. Bestimmen Sie die Tilgung im 1. Jahr.
+    loesung: |
+      Die Restschuld sinkt um die Tilgung $T_1$, deshalb fallen $0{,}04\cdot T_1$ weniger Zinsen an: $0{,}04\cdot T_1=900$ (1 P)
+
+      $T_1=\frac{900}{0{,}04}=22\,500$ € (1 P)

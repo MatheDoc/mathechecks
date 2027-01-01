@@ -1,0 +1,41 @@
+id: waldkante-fb28-konto-mit-zwei-phasen
+kurz: Konto mit zwei Phasen
+teil: B
+anspruch: 3
+firma: kurz
+aehnlich: [waldkante-fb8-aufbau-und-abbau, waldkante-fb24-sparen-und-entnehmen, waldkante-fb2-sparplan]
+einleitung: |
+  Die Waldkante GmbH führt für ihr neues Werk mehrere Konten mit einem Zinssatz von 2,5 %. Auf jedes Konto wird zuerst 6 Jahre lang eingezahlt, danach wird Geld entnommen.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__04, finanzmathematik__rentenrechnung__05]
+    punkte: 2
+    text: |
+      Auf einem Konto für Reparaturen liegen zu Beginn 80 000 €. In den ersten 6 Jahren werden jeweils am Jahresende 15 000 € eingezahlt. Berechnen Sie das Guthaben am Ende des 6. Jahres.
+    loesung: |
+      $E_6=80\,000\cdot1{,}025^6+\frac{15\,000\cdot(1{,}025^6-1)}{0{,}025}$ (1 P)
+
+      $E_6\approx188\,591{,}52$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__04, finanzmathematik__rentenrechnung__05]
+    punkte: 3
+    text: |
+      Auf ein Konto für neue Maschinen werden 6 Jahre lang jeweils am Jahresende 15 000 € eingezahlt. Am Ende des 6. Jahres sollen dort 200 000 € liegen. Berechnen Sie das nötige Startkapital.
+    loesung: |
+      $200\,000=K_0\cdot1{,}025^6+\frac{15\,000\cdot(1{,}025^6-1)}{0{,}025}$ (1 P)
+
+      Die Einzahlungen ergeben etwa $95\,816{,}05$ €. (1 P)
+
+      $K_0=\frac{200\,000-95\,816{,}05}{1{,}025^6}\approx89\,837{,}49$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__04, finanzmathematik__rentenrechnung__05]
+    punkte: 4
+    text: |
+      Auf einem Konto für Mieten liegen am Ende des 6. Jahres 200 000 €. Ab dem 7. Jahr werden jeweils am Jahresanfang 24 000 € entnommen. Ermitteln Sie, wie viele volle Entnahmen möglich sind.
+    loesung: |
+      Ansatz für ein leeres Konto: $200\,000\cdot1{,}025^n=\frac{24\,000\cdot1{,}025\cdot(1{,}025^n-1)}{0{,}025}$ (1 P)
+
+      $1{,}025^n=\frac{984\,000}{984\,000-200\,000}$ (1 P)
+
+      $n\approx9{,}20$ (1 P)
+
+      Es sind 9 volle Entnahmen möglich. (1 P)
+
+      Auch richtig: Guthaben Jahr für Jahr berechnen. Nach der 9. Entnahme sind noch etwa $4\,772{,}13$ € übrig.

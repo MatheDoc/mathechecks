@@ -1,0 +1,54 @@
+id: waldkante-fb18-nach-der-zinsbindung
+kurz: Nach der Zinsbindung
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+aehnlich: [waldkante-fb14-neuer-zinssatz]
+einleitung: |
+  Die Waldkante GmbH nimmt für ihr neues Werk ein Annuitätendarlehen über 1 200 000 € mit einer Laufzeit von 20 Jahren auf. Der Zinssatz von 3 % gilt nur für die ersten 10 Jahre. Die Annuität beträgt in dieser Zeit 80 658,85 €.
+teilaufgaben:
+  - checks: [finanzmathematik__tilgungsrechnung__06]
+    punkte: 5
+    text: |
+      Ab dem 11. Jahr gilt ein Zinssatz von 4,2 %. Die Gesamtlaufzeit bleibt gleich. Berechnen Sie, um wie viel Euro die Annuität steigt.
+
+      [Zur Kontrolle: Die Restschuld nach 10 Jahren beträgt etwa 688 036,33 €.]
+    loesung: |
+      $RK_{10}=1\,200\,000\cdot1{,}03^{10}-\frac{80\,658{,}85\cdot(1{,}03^{10}-1)}{0{,}03}$ (1 P)
+
+      $RK_{10}\approx688\,036{,}33$ € (1 P)
+
+      Neue Annuität für 10 Jahre: $\frac{688\,036{,}33\cdot1{,}042^{10}\cdot0{,}042}{1{,}042^{10}-1}$ (1 P)
+
+      Das sind etwa $85\,675{,}33$ €. (1 P)
+
+      Die Annuität steigt um etwa $5\,016{,}48$ €. (1 P)
+
+      Die beiden Punkte für die Restschuld gibt es nur mit Ansatz.
+  - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__02]
+    punkte: 4
+    text: |
+      Stattdessen zahlt das Unternehmen auch bei 4,2 % weiter 80 658,85 € pro Jahr. Ermitteln Sie, in welchem Jahr das Darlehen dann vollständig getilgt ist.
+    loesung: |
+      Tilgung im 11. Jahr: $80\,658{,}85-0{,}042\cdot688\,036{,}33\approx51\,761{,}32$ € (1 P)
+
+      $80\,658{,}85=51\,761{,}32\cdot1{,}042^n$ (1 P)
+
+      $n=\log_{1{,}042}\left(\frac{80\,658{,}85}{51\,761{,}32}\right)\approx10{,}78$ (1 P)
+
+      Nach dem 10. Jahr sind noch 11 Zahlungen nötig, die letzte ist kleiner. Das Darlehen ist im 21. Jahr getilgt. (1 P)
+
+      Auch richtig: Nach 20 Jahren sind noch etwa $60\,789{,}98$ € offen (2 Punkte). Mit Zinsen ist das weniger als eine Annuität (1 Punkt), also ist das Darlehen im 21. Jahr getilgt (1 Punkt).
+  - checks: [finanzmathematik__tilgungsrechnung__06, finanzmathematik__tilgungsrechnung__04]
+    punkte: 3
+    text: |
+      Das Unternehmen kann höchstens 90 000 € pro Jahr zahlen. Untersuchen Sie, ob es das Darlehen auch bei einem Zinssatz von 5 % ab dem 11. Jahr nach insgesamt 20 Jahren tilgen könnte.
+    loesung: |
+      Nötige Annuität: $\frac{688\,036{,}33\cdot1{,}05^{10}\cdot0{,}05}{1{,}05^{10}-1}$ (1 P)
+
+      Das sind etwa $89\,103{,}85$ €. (1 P)
+
+      Das ist weniger als 90 000 €, das Unternehmen könnte das Darlehen rechtzeitig tilgen. (1 P)
+
+      Auch richtig: Mit 90 000 € pro Jahr lassen sich bei 5 % in 10 Jahren bis zu etwa $694\,956{,}14$ € tilgen.

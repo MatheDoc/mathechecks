@@ -1,0 +1,45 @@
+id: waldkante-fb25-endwert-und-barwert
+kurz: Endwert und Barwert
+teil: B
+anspruch: 3
+firma: False
+aehnlich: [waldkante-fb7-rentenformeln]
+einleitung: |
+  Die folgenden Teilaufgaben gehören zu verschiedenen Renten mit jährlichen Zahlungen.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__01]
+    punkte: 2
+    text: |
+      Eine nachschüssige Rente hat 10 Raten. Bei einem Zinssatz von 3 % beträgt ihr Endwert 57 000 €. Berechnen Sie die Rate.
+    loesung: |
+      $57\,000=\frac{r\cdot(1{,}03^{10}-1)}{0{,}03}$ (1 P)
+
+      $r=\frac{57\,000\cdot0{,}03}{1{,}03^{10}-1}\approx4\,972{,}14$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__02]
+    punkte: 2
+    text: |
+      Eine vorschüssige Rente hat 12 Raten von je 3 200 €. Der Zinssatz beträgt 2,5 %. Berechnen Sie den Barwert.
+    loesung: |
+      $\overline{R}_0=\frac{3\,200\cdot1{,}025\cdot(1{,}025^{12}-1)}{1{,}025^{12}\cdot0{,}025}$ (1 P)
+
+      $\overline{R}_0\approx33\,645{,}47$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__02]
+    punkte: 3
+    text: |
+      Eine nachschüssige Rente hat bei einem Zinssatz von 4 % einen Barwert von 40 000 € und einen Endwert von 59 209,77 €. Bestimmen Sie die Laufzeit.
+    loesung: |
+      Der Barwert ist der auf heute abgezinste Endwert: $40\,000\cdot1{,}04^n=59\,209{,}77$ (1 P)
+
+      $n=\log_{1{,}04}\left(\frac{59\,209{,}77}{40\,000}\right)$ (1 P)
+
+      $n=10$, die Laufzeit beträgt 10 Jahre. (1 P)
+  - checks: [finanzmathematik__rentenrechnung__02]
+    punkte: 2
+    text: |
+      Jemand behauptet: „Bei gleicher Rate, gleicher Laufzeit und einem Zinssatz von 4 % ist der Barwert einer vorschüssigen Rente um 4 % höher als der Barwert einer nachschüssigen Rente.“ Begründen Sie, dass das stimmt.
+    loesung: |
+      Bei der vorschüssigen Rente wird jede Rate ein Jahr früher gezahlt, also einmal weniger abgezinst. (1 P)
+
+      Der Wert jeder Rate ist deshalb um den Faktor $1{,}04$ höher, also auch die Summe. (1 P)
+
+      Auch richtig: Vergleich der Formeln, $\overline{R}_0=R_0\cdot q$ mit $q=1{,}04$

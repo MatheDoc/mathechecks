@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 486 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 499 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -62,6 +62,8 @@ Ablauf:
 | Marktgleichgewicht, Vertiefung | geschrieben 2027-01-01 (`ra8` bis `ra15`, `rb6` bis `rb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Lineare Gleichungssysteme | geschrieben 2027-01-01 (`sa8` bis `sa14`, `sb7` bis `sb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Matrizenrechnung | geschrieben 2027-01-01 (`ta9` bis `ta15`, `tb8` bis `tb10`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Tilgungsrechnung | geschrieben 2027-01-01 (`fb17` bis `fb23`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Rentenrechnung | geschrieben 2027-01-01 (`fb24` bis `fb29`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -86,6 +88,8 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Marktgleichgewicht, Vertiefung: neue Zahlen in `rb7` c); neue Fragen in `ra10`, `ra11` b), `rb8` b) und c); neue Punkte in `rb7` b), `rb9` c)
 - Lineare Gleichungssysteme: neue Fragen in `sa9` b), `sb7` a) und b), `sb8` a), `sb9` b); ergänzte Lösungswege in `sa9`, `sa11` bis `sa14`, `sb7` bis `sb9`
 - Matrizenrechnung: neue Aussage in `ta12` b), neue Fragen in `ta15` b), `tb8` c), `tb10` b); neue Punkte in `tb10` a) und b); ergänzte Lösungswege in `ta9` bis `ta14`, `tb8`, `tb9`
+- Tilgungsrechnung: neue Zahlen in `fb21` a), `fb23` a); neue oder gekürzte Fragen in `fb17` b), `fb21` c), `fb23` a); Kontrollergebnis in `fb17` b) entfallen; neue Formulierungen in `fb19` b) und c); neue Punkte in `fb20` b); ergänzte Lösungswege in `fb17`, `fb18`, `fb20` bis `fb23`
+- Rentenrechnung: neue Zahlen in `fb26` b) und c); neue Formulierungen in `fb26` d), `fb27` b), `fb28`, `fb29` b); neue Punkte in `fb26` b) und d), `fb27` b), `fb29` c); ergänzte Lösungswege in `fb24`, `fb26` bis `fb29`
 
 ## Dateien
 
@@ -185,7 +189,7 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Lineare Gleichungssysteme:** Einzelne Zeilen und linke Seiten mit dem Lernmaterial vergleichen, nicht nur ganze Systeme. „Zusatzangabe, Rangkriterium, keine Lösung“ höchstens einmal, sonst eine Angabe wählen, die aufgeht. „Alle Lösungen“ bei Anzahlen eindeutig machen: entweder in Abhängigkeit von $t$ oder alle ganzzahligen Möglichkeiten. Lagerräumung und Verflechtung gehören zu den mehrstufigen Produktionsprozessen.
 - **Regression:** Den Ansatz (quadratisch, exponentiell …) in jeder Teilaufgabe nennen, nicht „die beiden Funktionen“. Auch Mittelwerte, Summen und Steigung mit dem Training vergleichen, nicht nur die Datenreihe. Bei Summe der Quadrate von Hand keine $x$-Werte mit Summe null, sonst zerfällt das Gleichungssystem. Exponentielle Regression: Rechner logarithmieren oder passen direkt an, beide Ergebnisse in der Lösung nennen, wenn sie sich merklich unterscheiden.
 - **Lineare Funktionen:** Glatte Terme wie $0{,}5x-3$ kommen im Lernmaterial oft vor, auch Schnittpunkte vergleichen. „Gerade durch zwei Punkte“ überall gleich bewerten (3 Punkte in Teil A, 2 je Gerade in Teil B), eine Gleichung mit dem Rechner lösen: 1 Punkt. Sachkontexte mischen: Zunahme und Abnahme. Der Browsertest kann in eine Zeitüberschreitung laufen, wenn gleichzeitig PDFs gesetzt werden, dann einzeln wiederholen.
-- **Finanzmathematik** (Fachautor): Ton und Schwierigkeit wie im Training der Plattform, weil Musterprüfungen fehlen. Ein Szenario für alle drei Lernbereiche: Die Waldkante GmbH plant ein neues Werk, legt Geld an, spart und nimmt Darlehen auf. Formeln stehen nicht in den Aufgaben. Neue Aufgaben nur für Teil B (Fachautor 2027-01-01): Die Prüfungen dort haben keinen Teil ohne Hilfsmittel. Die fünf vorhandenen A-Aufgaben bleiben für Klausuren ganz ohne Hilfsmittel. Ein Tilgungsplan bis zum Ende braucht Zahlen, bei denen wirklich eine Rundungsdifferenz bleibt.
+- **Finanzmathematik** (Fachautor): Ton und Schwierigkeit wie im Training der Plattform, weil Musterprüfungen fehlen. Ein Szenario für alle drei Lernbereiche: Die Waldkante GmbH plant ein neues Werk, legt Geld an, spart und nimmt Darlehen auf. Formeln stehen nicht in den Aufgaben. Jede Teilaufgabe fragt möglichst nur nach einer Größe, zum Beispiel nach der Rate oder nach dem Barwert, nicht nach beiden (Fachautor 2027-01-01). Neue Aufgaben nur für Teil B (Fachautor 2027-01-01): Die Prüfungen dort haben keinen Teil ohne Hilfsmittel. Die fünf vorhandenen A-Aufgaben bleiben für Klausuren ganz ohne Hilfsmittel. Ein Tilgungsplan bis zum Ende braucht Zahlen, bei denen wirklich eine Rundungsdifferenz bleibt.
 - **Zufallsexperimente und Wahrscheinlichkeiten:** Arbeitsblätter und Warm-Ups zu Gegenwahrscheinlichkeit, Sylvester und Gesetz der großen Zahlen decken viele Zahlen und Pointen schon ab, vorher gezielt vergleichen. Bei zwei gesuchten Wahrscheinlichkeiten die Ereignisse nummerieren, sonst liest man sie als „und“. Ergänzen sich $P(A)$ und $P(B)$ zu 1, ist „beides“ so groß wie „keines“: solche Werte meiden. Gleichwertige Schreibweisen (de Morgan, Summe oder Vereinigung) in der Lösung nennen. Venn-Diagramme zeichnet `venn` in `diagramme.py`.
 - **Marktgleichgewicht:** nur lineare Funktionen, keine Renten, Teilmärkte oder Parameter (Vertiefung). Markt und einzelnes Unternehmen im Text trennen: Funktionen, Gleichgewicht und Umsatz gelten für alle Hersteller zusammen. Bei einem festgelegten Preis klarstellen, ob er genau gilt oder nur eine Grenze ist. Auch mit Arbeitsblättern, Behauptungen und Fehlerlösungen auf gleiche Zahlen vergleichen, nicht nur mit Originalen und Training.
 - **Marktgleichgewicht, Vertiefung:** Beim Teilmarkt bietet zunächst nur die Firma an, sonst passt die Nachfrage des gesamten Marktes nicht zu ihr. Bei linearen und quadratischen Funktionen mit glatten Zahlen entstehen schnell Vielfache oder dieselbe Gleichung wie in einem Original, deshalb auch die Gleichung für die Gleichgewichtsmenge vergleichen. Beispiele und Warm-Ups gehören zum Abgleich dazu.

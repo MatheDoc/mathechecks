@@ -1,0 +1,53 @@
+id: waldkante-fb29-waechst-das-guthaben
+kurz: Wächst das Guthaben?
+teil: B
+anspruch: 3
+firma: kurz
+aehnlich: [waldkante-fb8-aufbau-und-abbau, waldkante-fb10-wartung]
+einleitung: |
+  Die Waldkante GmbH hat für laufende Ausgaben in ihrem neuen Werk 300 000 € zu 3 % angelegt. Jeweils am Jahresende wird ein fester Betrag entnommen.
+teilaufgaben:
+  - checks: [finanzmathematik__rentenrechnung__04]
+    punkte: 2
+    text: |
+      Entnommen werden jedes Jahr 12 000 €. Berechnen Sie das Guthaben nach 10 Jahren.
+    loesung: |
+      $E_{10}=300\,000\cdot1{,}03^{10}-\frac{12\,000\cdot(1{,}03^{10}-1)}{0{,}03}$ (1 P)
+
+      $E_{10}\approx265\,608{,}36$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__04]
+    punkte: 2
+    text: |
+      Bestimmen Sie den höchsten Betrag, der jedes Jahr entnommen werden kann, ohne dass das Guthaben von Jahr zu Jahr kleiner wird.
+    loesung: |
+      Das Guthaben bleibt gleich, wenn genau die Zinsen eines Jahres entnommen werden. (1 P)
+
+      $0{,}03\cdot300\,000=9\,000$ € (1 P)
+  - checks: [finanzmathematik__rentenrechnung__04]
+    punkte: 4
+    text: |
+      Entnommen werden jedes Jahr 15 000 €. Ermitteln Sie, nach wie vielen Jahren das Guthaben erstmals unter 200 000 € liegt.
+    loesung: |
+      $300\,000\cdot1{,}03^n-\frac{15\,000\cdot(1{,}03^n-1)}{0{,}03}=200\,000$ (1 P)
+
+      $500\,000-200\,000\cdot1{,}03^n=200\,000$, also $1{,}03^n=1{,}5$ (1 P)
+
+      $n\approx13{,}72$ (1 P)
+
+      Nach 14 Jahren liegt das Guthaben erstmals unter 200 000 €. (1 P)
+
+      Auch richtig: Guthaben Jahr für Jahr berechnen, nach 14 Jahren sind es etwa $197\,482{,}06$ €.
+  - checks: [finanzmathematik__rentenrechnung__04]
+    punkte: 4
+    text: |
+      Jemand behauptet: „Bei einer Entnahme von 18 000 € pro Jahr reicht das Geld mehr als doppelt so lange wie bei 36 000 € pro Jahr.“ Prüfen Sie diese Aussage.
+    loesung: |
+      Das Konto ist leer, wenn $300\,000\cdot1{,}03^n=\frac{r\cdot(1{,}03^n-1)}{0{,}03}$ gilt. (1 P)
+
+      $r=18\,000$: $1{,}03^n=2$, also $n\approx23{,}45$ (1 P)
+
+      $r=36\,000$: $1{,}03^n=\frac43$, also $n\approx9{,}73$ (1 P)
+
+      $23{,}45>2\cdot9{,}73$, die Aussage ist richtig. (1 P)
+
+      Auch richtig: über die vollen Entnahmen, 23 gegenüber 9.
