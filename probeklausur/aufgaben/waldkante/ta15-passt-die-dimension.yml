@@ -1,0 +1,35 @@
+id: waldkante-ta15-passt-die-dimension
+kurz: Passt die Dimension?
+teil: A
+anspruch: 3
+firma: false
+aehnlich: [waldkante-ta4-produkte]
+einleitung: |
+  In dieser Aufgabe geht es darum, welche Dimensionen Matrizen in einer Gleichung haben können.
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__03]
+    punkte: 2
+    text: |
+      $A$ ist eine $2\times3$-Matrix und $B$ eine $2\times4$-Matrix. Bestimmen Sie die Dimension von $X$, wenn $A\cdot X=B$ gilt, und begründen Sie Ihre Antwort.
+    loesung: |
+      $X$ hat so viele Zeilen, wie $A$ Spalten hat, also drei. (1 P)
+
+      $X$ hat so viele Spalten wie $B$, also vier. $X$ ist eine $3\times4$-Matrix. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__02, lineare-algebra__matrizenrechnung__03]
+    punkte: 3
+    text: |
+      $C$ ist eine $3\times3$-Matrix und $D$ eine $3\times2$-Matrix. Entscheiden Sie für jede Gleichung, ob es eine passende Dimension für $X$ gibt, und geben Sie diese an. Begründen Sie Ihre Entscheidung, wenn es keine gibt.
+
+      (1) $C\cdot X=D$
+
+      (2) $X\cdot C=D$
+
+      (3) $C\cdot X+X=D$
+    loesung: |
+      (1) Ja, $X$ ist eine $3\times2$-Matrix. (1 P)
+
+      (2) Nein, $X\cdot C$ hat drei Spalten, $D$ hat nur zwei. (1 P)
+
+      (3) Ja, $X$ ist eine $3\times2$-Matrix. Dann hat auch $C\cdot X$ diese Dimension, und die Summe ist definiert. (1 P)
+
+      Eine Begründung ist nur bei (2) verlangt.

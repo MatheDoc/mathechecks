@@ -1,0 +1,31 @@
+id: waldkante-ta12-inverse-mit-unbekannten
+kurz: Inverse mit Unbekannten
+teil: A
+anspruch: 3
+firma: false
+aehnlich: [waldkante-ta6-inverse-zweimal-zwei]
+einleitung: |
+  In dieser Aufgabe geht es um Inverse von $2\times2$-Matrizen.
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie alle Zahlen $k$, für die $M=\begin{pmatrix} k & -3 \\ 1 & -k \end{pmatrix}$ ihre eigene Inverse ist.
+    loesung: |
+      Es muss $M\cdot M=E$ gelten. (1 P)
+
+      $M\cdot M=\begin{pmatrix} k^2-3 & 0 \\ 0 & k^2-3 \end{pmatrix}$ (1 P)
+
+      $k^2-3=1$, also $k=2$ oder $k=-2$ (1 P)
+
+      Auch richtig: $M^{-1}=\frac{1}{3-k^2}\cdot\begin{pmatrix} -k & 3 \\ -1 & k \end{pmatrix}$ (1 Punkt), der Vergleich mit $M$ ergibt $3-k^2=-1$ (1 Punkt), also $k=2$ oder $k=-2$ (1 Punkt).
+  - checks: [lineare-algebra__matrizenrechnung__04]
+    punkte: 2
+    text: |
+      $A$ ist eine $2\times2$-Matrix mit der Inversen $A^{-1}$. Jemand sagt: „Die Inverse von $2\cdot A$ ist $\frac12\cdot A^{-1}$.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $(2\cdot A)\cdot\left(\frac12\cdot A^{-1}\right)=2\cdot\frac12\cdot A\cdot A^{-1}=E$ (1 P)
+
+      Die Aussage ist richtig. (1 P)
+
+      Ein Zahlenbeispiel allein genügt nicht, es ergibt höchstens 1 Punkt.

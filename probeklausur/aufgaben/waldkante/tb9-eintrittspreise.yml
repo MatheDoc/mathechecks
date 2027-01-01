@@ -1,0 +1,65 @@
+id: waldkante-tb9-eintrittspreise
+kurz: Eintrittspreise
+teil: B
+anspruch: 3
+fest: true
+firma: false
+aehnlich: [waldkante-tb7-kletterhalle, waldkante-tb2-verkauf-in-drei-laeden, waldkante-sb8-skipaesse]
+einleitung: |
+  Ein Tierpark hat feste Eintrittspreise für Erwachsene, Jugendliche und Kinder. Die Matrix $N$ gibt die Besucherzahlen an drei Tagen an. Die Zeilen gehören zu den Tagen 1 bis 3, die Spalten der Reihe nach zu Erwachsenen, Jugendlichen und Kindern. Der Vektor $\vec e$ enthält die notierten Einnahmen dieser Tage in €.
+
+  $$
+  N=\begin{pmatrix} 50 & 50 & 80 \\ 20 & 20 & 30 \\ 30 & 20 & 60 \end{pmatrix} \qquad \vec e=\begin{pmatrix} 1\,400 \\ 550 \\ 820 \end{pmatrix}
+  $$
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__06]
+    punkte: 4
+    text: |
+      Bestimmen Sie $N^{-1}$ und berechnen Sie damit die drei Eintrittspreise, die zu diesen Angaben gehören.
+
+      [Zur Kontrolle: Erwachsene zahlen 12 €.]
+    loesung: |
+      Für den Preisvektor $\vec p$ gilt $N\cdot\vec p=\vec e$, also $\vec p=N^{-1}\cdot\vec e$. (1 P)
+
+      $N^{-1}=\begin{pmatrix} -0{,}6 & 1{,}4 & 0{,}1 \\ 0{,}3 & -0{,}6 & -0{,}1 \\ 0{,}2 & -0{,}5 & 0 \end{pmatrix}$ (1 P)
+
+      $\vec p=\begin{pmatrix} 12 \\ 8 \\ 5 \end{pmatrix}$ (1 P)
+
+      Erwachsene zahlen 12 €, Jugendliche 8 € und Kinder 5 €. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__02, lineare-algebra__matrizenrechnung__03]
+    punkte: 4
+    text: |
+      Zwei Vorschläge liegen vor: Alle Preise steigen um 10 %, oder alle Preise steigen um 1 €. Untersuchen Sie, welcher Vorschlag bei gleichen Besucherzahlen an den drei Tagen jeweils mehr eingebracht hätte.
+    loesung: |
+      10 % mehr: $N\cdot(1{,}1\cdot\vec p)=1{,}1\cdot\vec e$, die Einnahmen steigen um $0{,}1\cdot\vec e=\begin{pmatrix} 140 \\ 55 \\ 82 \end{pmatrix}$. (1 P)
+
+      1 € mehr: Die Einnahmen steigen um $N\cdot\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$. (1 P)
+
+      $N\cdot\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}=\begin{pmatrix} 180 \\ 70 \\ 110 \end{pmatrix}$ (1 P)
+
+      An jedem der drei Tage bringt die Erhöhung um 1 € mehr ein. (1 P)
+
+      Auch richtig: die neuen Einnahmen $\begin{pmatrix} 1\,540 \\ 605 \\ 902 \end{pmatrix}$ (1 Punkt) und $\begin{pmatrix} 1\,580 \\ 620 \\ 930 \end{pmatrix}$ (Ansatz und Ergebnis je 1 Punkt) berechnen und vergleichen (1 Punkt).
+  - checks: [lineare-algebra__matrizenrechnung__05, lineare-algebra__matrizenrechnung__03]
+    punkte: 3
+    text: |
+      Später stellt sich heraus, dass für Tag 3 versehentlich 20 € zu wenig notiert wurden. Ermitteln Sie, wie sich die berechneten Preise durch die Korrektur ändern.
+    loesung: |
+      Die Preise ändern sich um $N^{-1}\cdot\begin{pmatrix} 0 \\ 0 \\ 20 \end{pmatrix}$. (1 P)
+
+      $=\begin{pmatrix} 2 \\ -2 \\ 0 \end{pmatrix}$ (1 P)
+
+      Erwachsene zahlen 2 € mehr, also 14 €, Jugendliche 2 € weniger, also 6 €. Kinder zahlen weiterhin 5 €. (1 P)
+
+      Auch richtig: $N^{-1}\cdot\begin{pmatrix} 1\,400 \\ 550 \\ 840 \end{pmatrix}$ ansetzen (1 Punkt), die neuen Preise 14 €, 6 € und 5 € berechnen (1 Punkt) und die Änderungen angeben (1 Punkt).
+  - checks: [lineare-algebra__matrizenrechnung__05]
+    punkte: 2
+    optional: true
+    text: |
+      An Tag 4 kamen 70 Erwachsene, 70 Jugendliche und 110 Kinder. Begründen Sie, dass sich die Preise aus den Besucherzahlen und Einnahmen der Tage 1, 2 und 4 nicht eindeutig berechnen lassen.
+    loesung: |
+      Die Zeile von Tag 4 ist die Summe der Zeilen von Tag 1 und Tag 2. (1 P)
+
+      Die Matrix dieser drei Tage hat deshalb keine Inverse, und Tag 4 liefert keine neue Bedingung für die Preise. (1 P)
+
+      Auch richtig: Die Determinante ist 0, oder beim Umformen entsteht eine Nullzeile (1 Punkt). Es gibt also keine Inverse (1 Punkt).

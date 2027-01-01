@@ -1,0 +1,37 @@
+id: waldkante-tb10-inverse-aus-einer-gleichung
+kurz: Inverse aus einer Gleichung
+teil: B
+anspruch: 4
+firma: false
+aehnlich: [waldkante-ta5-potenzen]
+einleitung: |
+  Alle Matrizen in dieser Aufgabe sind $2\times2$-Matrizen. $E$ ist die Einheitsmatrix.
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__02, lineare-algebra__matrizenrechnung__03]
+    punkte: 2
+    text: |
+      Zeigen Sie, dass $A=\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ die Gleichung $A^2=3\cdot A-E$ erfüllt.
+    loesung: |
+      $A^2=\begin{pmatrix} 5 & 3 \\ 3 & 2 \end{pmatrix}$ (1 P)
+
+      $3\cdot A-E=\begin{pmatrix} 6 & 3 \\ 3 & 3 \end{pmatrix}-\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}=\begin{pmatrix} 5 & 3 \\ 3 & 2 \end{pmatrix}$, beide Seiten stimmen überein. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__04]
+    punkte: 2
+    text: |
+      Für eine Matrix $B$ gilt $B^2=5\cdot B-E$. Zeigen Sie, dass $5\cdot E-B$ die Inverse von $B$ ist.
+    loesung: |
+      $B\cdot(5\cdot E-B)=5\cdot B-B^2$ (1 P)
+
+      $=5\cdot B-(5\cdot B-E)=E$, also ist $5\cdot E-B$ die Inverse von $B$. (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__04, lineare-algebra__matrizenrechnung__06]
+    punkte: 3
+    text: |
+      Für eine Matrix $C$ gilt $C^2=2\cdot C$, und $C$ ist nicht $2\cdot E$. Begründen Sie, dass $C$ keine Inverse hat.
+    loesung: |
+      Angenommen, $C$ hat eine Inverse. Dann darf man beide Seiten mit $C^{-1}$ multiplizieren. (1 P)
+
+      Aus $C^{-1}\cdot C^2=2\cdot C^{-1}\cdot C$ folgt $C=2\cdot E$. (1 P)
+
+      Das ist ausgeschlossen, also hat $C$ keine Inverse. (1 P)
+
+      Zur Korrektur: Aus der Gleichung folgt für die Determinante nur der Wert 0 oder 4. Das reicht allein nicht.

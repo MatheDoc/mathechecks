@@ -1,0 +1,33 @@
+id: waldkante-ta10-luecken-in-der-rechnung
+kurz: Lücken in der Rechnung
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-ta3-rechnen-mit-matrizen]
+einleitung: |
+  In dieser Aufgabe geht es um Summen und Vielfache von Matrizen.
+teilaufgaben:
+  - checks: [lineare-algebra__matrizenrechnung__02]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Zahlen $a$, $b$, $c$ und $d$, für die gilt:
+
+      $$
+      2\cdot\begin{pmatrix} 3 & a \\ -1 & 4 \end{pmatrix}-\begin{pmatrix} b & 1 \\ c & 5 \end{pmatrix}=\begin{pmatrix} 4 & 7 \\ -6 & d \end{pmatrix}
+      $$
+    loesung: |
+      Eintragsweise gilt $6-b=4$, $2a-1=7$, $-2-c=-6$ und $8-5=d$. (1 P)
+
+      $a=4$ und $b=2$ (1 P)
+
+      $c=4$ und $d=3$ (1 P)
+  - checks: [lineare-algebra__matrizenrechnung__02]
+    punkte: 2
+    text: |
+      Die Summe aller sechs Einträge einer $2\times3$-Matrix $F$ ist 7. In der $2\times3$-Matrix $J$ ist jeder Eintrag 1. Bestimmen Sie die Summe aller Einträge von $3\cdot F+J$.
+    loesung: |
+      Die Einträge von $3\cdot F$ ergeben zusammen $3\cdot7=21$. (1 P)
+
+      Die Einträge von $J$ ergeben zusammen 6, insgesamt also $21+6=27$. (1 P)
+
+      Auch richtig: mit einer passenden Beispielmatrix rechnen. Eine allgemeine Begründung ist nicht verlangt.

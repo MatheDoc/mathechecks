@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 476 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 486 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -61,6 +61,7 @@ Ablauf:
 | Mehrstufige Produktionsprozesse | geschrieben 2027-01-01 (`ma7` bis `ma16`, `mb8` bis `mb10`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Marktgleichgewicht, Vertiefung | geschrieben 2027-01-01 (`ra8` bis `ra15`, `rb6` bis `rb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Lineare Gleichungssysteme | geschrieben 2027-01-01 (`sa8` bis `sa14`, `sb7` bis `sb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Matrizenrechnung | geschrieben 2027-01-01 (`ta9` bis `ta15`, `tb8` bis `tb10`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -84,6 +85,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Mehrstufige Produktionsprozesse: neue Zahlen in `ma10` a), `ma15` a), `ma16` b), `mb9` d); neue Fragen in `ma11`, `mb8` e), `mb10` a); neue Punkte in `mb8` bis `mb10`
 - Marktgleichgewicht, Vertiefung: neue Zahlen in `rb7` c); neue Fragen in `ra10`, `ra11` b), `rb8` b) und c); neue Punkte in `rb7` b), `rb9` c)
 - Lineare Gleichungssysteme: neue Fragen in `sa9` b), `sb7` a) und b), `sb8` a), `sb9` b); ergänzte Lösungswege in `sa9`, `sa11` bis `sa14`, `sb7` bis `sb9`
+- Matrizenrechnung: neue Aussage in `ta12` b), neue Fragen in `ta15` b), `tb8` c), `tb10` b); neue Punkte in `tb10` a) und b); ergänzte Lösungswege in `ta9` bis `ta14`, `tb8`, `tb9`
 
 ## Dateien
 
