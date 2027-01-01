@@ -1,0 +1,31 @@
+id: waldkante-xa7-eier-vom-hof
+kurz: Eier vom Hof
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-xa5-kinokarten]
+einleitung: |
+  Ein Bauernhof verkauft Eier in Schachteln mit 4, 6 oder 10 Eiern. $X$ ist die Anzahl der Eier in einer verkauften Schachtel.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 3
+    text: |
+      30 % der verkauften Schachteln enthalten 10 Eier. Im Mittel sind es 6,8 Eier je Schachtel. Bestimmen Sie $P(X=4)$ und $P(X=6)$.
+    loesung: |
+      Mit $x=P(X=4)$ und $y=P(X=6)$ gilt $x+y=0{,}7$. (1 P)
+
+      $4x+6y+10\cdot0{,}3=6{,}8$, also $4x+6y=3{,}8$ (1 P)
+
+      Einsetzen von $x=0{,}7-y$ ergibt $2{,}8+2y=3{,}8$, also $y=0{,}5$ und $x=0{,}2$. (1 P)
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 2
+    text: |
+      Ein anderer Hof verkauft nur Schachteln mit 4 und mit 10 Eiern, im Mittel sind es 6 Eier je Schachtel. Zeigen Sie, dass dort doppelt so viele Viererschachteln wie Zehnerschachteln verkauft werden.
+    loesung: |
+      Mit $p$ als Anteil der Viererschachteln gilt $4p+10\cdot(1-p)=6$. (1 P)
+
+      $p=\frac23$, der Anteil der Zehnerschachteln ist $\frac13$, also halb so groß. (1 P)
+
+      Auch richtig: $4x+10y=6\cdot(x+y)$ ansetzen (1 Punkt), daraus folgt $4y=2x$, also $x=2y$ (1 Punkt). Oder über die Abstände: 4 liegt um 2 unter dem Mittelwert, 10 um 4 darüber (1 Punkt), zum Ausgleich braucht es doppelt so viele Viererschachteln (1 Punkt).
+
+      Ebenso richtig: mit den Anteilen $\frac23$ und $\frac13$ den Erwartungswert berechnen (1 Punkt) und begründen, dass nur diese Anteile passen (1 Punkt).

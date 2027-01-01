@@ -1,0 +1,27 @@
+id: waldkante-xa9-wartezeit-an-ampeln
+kurz: Wartezeit an Ampeln
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-xa1-escape-room]
+einleitung: |
+  Auf einem Schulweg stehen zwei Ampeln hintereinander. Die erste ist mit der Wahrscheinlichkeit $0{,}4$ rot, die zweite manchmal auch. Vereinfacht wird angenommen, dass man bei Rot an der ersten Ampel 30 Sekunden wartet und an der zweiten 20 Sekunden. Musste man an der ersten Ampel warten, ist die zweite mit der Wahrscheinlichkeit $0{,}25$ rot, sonst mit der Wahrscheinlichkeit $0{,}5$. $X$ ist die gesamte Wartezeit in Sekunden.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__01]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.
+    loesung: |
+      Mögliche Werte sind 0, 20, 30 und 50. (1 P)
+
+      $P(X=0)=0{,}6\cdot0{,}5=0{,}3$ und $P(X=20)=0{,}6\cdot0{,}5=0{,}3$ (1 P)
+
+      $P(X=30)=0{,}4\cdot0{,}75=0{,}3$ und $P(X=50)=0{,}4\cdot0{,}25=0{,}1$ (1 P)
+  - checks: [stochastik__zufallsgroessen__01]
+    punkte: 2
+    text: |
+      Die erste Ampel soll so umgestellt werden, dass sie seltener rot ist. Die Wahrscheinlichkeiten $0{,}25$ und $0{,}5$ für die zweite Ampel bleiben gleich. Die Wahrscheinlichkeit, an beiden Ampeln zu warten, soll höchstens $0{,}05$ betragen. Bestimmen Sie, mit welcher Wahrscheinlichkeit die erste Ampel dann höchstens rot sein darf.
+    loesung: |
+      Mit $p$ als Wahrscheinlichkeit für Rot an der ersten Ampel gilt $p\cdot0{,}25\leq0{,}05$. (1 P)
+
+      $p\leq0{,}2$, die erste Ampel darf höchstens mit der Wahrscheinlichkeit $0{,}2$ rot sein. (1 P)

@@ -27,7 +27,7 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Sti
 threading.Thread(target=server.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{server.server_port}/probeklausur/"
 ALLE = """()=>{const s=new Set(PROBEKLAUSUR.lernbereiche.flatMap(l=>l.checks.map(c=>c.id)));Klausur.erstelle=()=>{
-const l=Klausur._intern.kandidaten(PROBEKLAUSUR.aufgaben,s,'beides');return{aufgaben:l,punkte:1,minuten:5,dabei:s}}}"""
+const l=Klausur._intern.kandidaten(PROBEKLAUSUR.aufgaben,s,'beides');return{aufgaben:l,punkte:1,minuten:5,dabei:s,ziele:s}}}"""
 BREIT = """()=>[...document.querySelectorAll('#blatt mjx-container')].map(m=>{const s=m.closest('section'),
 d=m.getAttribute('display')==='true',p=m.closest('.ta > div, section');
 const u=d?m.scrollWidth-m.clientWidth:Math.round(m.getBoundingClientRect().right-p.getBoundingClientRect().right);

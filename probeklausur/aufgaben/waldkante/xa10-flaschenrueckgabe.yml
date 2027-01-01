@@ -1,0 +1,36 @@
+id: waldkante-xa10-flaschenrueckgabe
+kurz: Flaschenrückgabe
+teil: A
+anspruch: 2
+firma: false
+aehnlich: [waldkante-xa4-entenangeln]
+einleitung: |
+  Ein Supermarkt wertet seinen Pfandautomaten aus. $X$ ist die Anzahl der Flaschen, die jemand auf einmal abgibt. Der Markt rechnet vereinfacht mit vier Werten.
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__04]
+    punkte: 3
+    text: |
+      Im Mittel werden 6,6 Flaschen abgegeben. Ein Wert $a$ und seine Wahrscheinlichkeit fehlen noch.
+
+      $$
+      \begin{array}{l|cccc}
+      k & 2 & 5 & a & 20 \\ \hline
+      P(X=k) & 0{,}3 & 0{,}4 & & 0{,}1
+      \end{array}
+      $$
+
+      Bestimmen Sie $a$.
+    loesung: |
+      $P(X=a)=1-0{,}3-0{,}4-0{,}1=0{,}2$ (1 P)
+
+      $2\cdot0{,}3+5\cdot0{,}4+a\cdot0{,}2+20\cdot0{,}1=6{,}6$ (1 P)
+
+      $4{,}6+0{,}2a=6{,}6$, also $a=10$ (1 P)
+  - checks: [stochastik__zufallsgroessen__02]
+    punkte: 2
+    text: |
+      Mit der Wahrscheinlichkeit $0{,}1$ werden 20 Flaschen abgegeben. Eine neue Auswertung ergibt, dass es in diesen Fällen 25 Flaschen sind, sonst ändert sich nichts. Begründen Sie, dass der Erwartungswert von $X$ dadurch nur um $0{,}5$ steigt.
+    loesung: |
+      In der Summe für den Erwartungswert ändert sich nur ein Summand: aus $20\cdot0{,}1$ wird $25\cdot0{,}1$. (1 P)
+
+      Der Unterschied ist $5\cdot0{,}1=0{,}5$. (1 P)

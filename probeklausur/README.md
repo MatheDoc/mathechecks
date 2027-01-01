@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 499 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 505 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -64,6 +64,7 @@ Ablauf:
 | Matrizenrechnung | geschrieben 2027-01-01 (`ta9` bis `ta15`, `tb8` bis `tb10`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Tilgungsrechnung | geschrieben 2027-01-01 (`fb17` bis `fb23`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Rentenrechnung | geschrieben 2027-01-01 (`fb24` bis `fb29`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Zufallsgrößen | geschrieben 2027-01-01 (`xa7` bis `xa10`, `xb8`, `xb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -90,6 +91,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Matrizenrechnung: neue Aussage in `ta12` b), neue Fragen in `ta15` b), `tb8` c), `tb10` b); neue Punkte in `tb10` a) und b); ergänzte Lösungswege in `ta9` bis `ta14`, `tb8`, `tb9`
 - Tilgungsrechnung: neue Zahlen in `fb21` a), `fb23` a); neue oder gekürzte Fragen in `fb17` b), `fb21` c), `fb23` a); Kontrollergebnis in `fb17` b) entfallen; neue Formulierungen in `fb19` b) und c); neue Punkte in `fb20` b); ergänzte Lösungswege in `fb17`, `fb18`, `fb20` bis `fb23`
 - Rentenrechnung: neue Zahlen in `fb26` b) und c); neue Formulierungen in `fb26` d), `fb27` b), `fb28`, `fb29` b); neue Punkte in `fb26` b) und d), `fb27` b), `fb29` c); ergänzte Lösungswege in `fb24`, `fb26` bis `fb29`
+- Zufallsgrößen: neue Lücke in `xb9` a); neue Punkte in `xb8` b) und c); neue Formulierungen in `xa8` b), `xa9`, `xa10` b), `xb8`; ergänzte Lösungswege in `xa7`, `xa8`, `xb8`, `xb9`
 
 ## Dateien
 

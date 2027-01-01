@@ -1,0 +1,64 @@
+id: waldkante-xb8-brote-backen
+kurz: Brote backen
+teil: B
+anspruch: 3
+fest: true
+firma: false
+einleitung: |
+  Eine Bäckerei backt jeden Morgen eine besondere Brotsorte. $X$ ist die Anzahl der Brote dieser Sorte, die an einem Tag nachgefragt werden. Die Bäckerei rechnet vereinfacht nur mit vier Werten. Im Mittel werden 34 Brote nachgefragt.
+
+  $$
+  \begin{array}{l|cccc}
+  k & 20 & 30 & 40 & 50 \\ \hline
+  P(X=k) & x & y & 0{,}3 & 0{,}1
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 4
+    text: |
+      Bestimmen Sie $x$ und $y$.
+
+      [Zur Kontrolle: $x=0{,}1$]
+    loesung: |
+      Summe der Wahrscheinlichkeiten: $x+y=0{,}6$ (1 P)
+
+      Erwartungswert: $20x+30y+40\cdot0{,}3+50\cdot0{,}1=34$, also $20x+30y=17$ (1 P)
+
+      Einsetzen von $x=0{,}6-y$ ergibt $12+10y=17$. (1 P)
+
+      $y=0{,}5$ und $x=0{,}1$ (1 P)
+  - checks: [stochastik__zufallsgroessen__02]
+    punkte: 2
+    text: |
+      Berechnen Sie die Standardabweichung von $X$.
+    loesung: |
+      $\sigma(X)=\sqrt{14^2\cdot0{,}1+4^2\cdot0{,}5+6^2\cdot0{,}3+16^2\cdot0{,}1}$ (1 P)
+
+      $\sigma(X)=\sqrt{64}=8$ (1 P)
+  - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
+    punkte: 5
+    text: |
+      Ein Brot kostet in der Herstellung 1,50 € und wird für 5 € verkauft. Was am Abend übrig ist, wird verschenkt. Untersuchen Sie, ob die Bäckerei auf lange Sicht mit 30 oder mit 40 gebackenen Broten pro Tag mehr Gewinn macht.
+    loesung: |
+      Bei 30 Broten werden im Mittel $20\cdot0{,}1+30\cdot0{,}9=29$ Brote verkauft. (1 P)
+
+      Bei 40 Broten sind es $20\cdot0{,}1+30\cdot0{,}5+40\cdot0{,}4=33$ Brote. (1 P)
+
+      Gewinn im Mittel bei 30 Broten: $29\cdot5-30\cdot1{,}5=100$ € (1 P)
+
+      Gewinn im Mittel bei 40 Broten: $33\cdot5-40\cdot1{,}5=105$ € (1 P)
+
+      Mit 40 Broten macht die Bäckerei auf lange Sicht mehr Gewinn. (1 P)
+
+      Auch richtig: die Verteilungen des Gewinns aufstellen (2 Punkte), bei 30 Broten 55 € und 105 €, bei 40 Broten 40 €, 90 € und 140 €. Oder nur die zehn zusätzlichen Brote betrachten: Sie kosten 15 € (1 Punkt) und werden mit der Wahrscheinlichkeit $0{,}3+0{,}1=0{,}4$ verkauft (1 Punkt). Das bringt im Mittel $0{,}4\cdot50=20$ € ein (1 Punkt), also 5 € mehr Gewinn (1 Punkt). 40 Brote sind besser (1 Punkt).
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 2
+    text: |
+      Die Bäckerei backt jeden Tag 40 Brote. Erklären Sie, warum sie im Mittel trotzdem weniger als 34 Brote verkauft.
+    loesung: |
+      Werden 50 Brote nachgefragt, kann sie nur 40 verkaufen. (1 P)
+
+      An allen anderen Tagen verkauft sie genau so viele Brote, wie nachgefragt werden. Der Mittelwert der verkauften Brote liegt deshalb unter dem der Nachfrage. (1 P)
+
+      Auch richtig: mit Rechnung, $33<34$, und dem Hinweis auf die Tage mit 50 nachgefragten Broten

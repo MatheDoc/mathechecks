@@ -1,0 +1,65 @@
+id: waldkante-xb9-reparaturservice
+kurz: Reparaturservice
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+aehnlich: [waldkante-xb8-brote-backen, waldkante-xa6-reparaturwerkstatt, waldkante-xa3-sonnenstunden, waldkante-xb5-weg-zur-arbeit]
+einleitung: |
+  Die Waldkante GmbH repariert beschädigte Zelte. $X$ sind die Kosten einer Reparatur für die Firma in €. Aus Erfahrung rechnet sie mit vier Werten und im Mittel mit Kosten von 24 € je Reparatur.
+
+  $$
+  \begin{array}{l|cccc}
+  k & 10 & 20 & 40 & 90 \\ \hline
+  P(X=k) & x & 0{,}25 & y & 0{,}05
+  \end{array}
+  $$
+teilaufgaben:
+  - checks: [stochastik__zufallsgroessen__05]
+    punkte: 4
+    text: |
+      Bestimmen Sie $x$ und $y$.
+
+      [Zur Kontrolle: $x=0{,}45$]
+    loesung: |
+      Summe der Wahrscheinlichkeiten: $x+y=0{,}7$ (1 P)
+
+      Erwartungswert: $10x+20\cdot0{,}25+40y+90\cdot0{,}05=24$, also $10x+40y=14{,}5$ (1 P)
+
+      Einsetzen von $x=0{,}7-y$ ergibt $7+30y=14{,}5$. (1 P)
+
+      $y=0{,}25$ und $x=0{,}45$ (1 P)
+  - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
+    punkte: 4
+    text: |
+      Ein Wert heißt ungewöhnlich, wenn er um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. Untersuchen Sie, ob Kosten von 90 € ungewöhnlich sind.
+    loesung: |
+      $\sigma(X)=\sqrt{14^2\cdot0{,}45+4^2\cdot0{,}25+16^2\cdot0{,}25+66^2\cdot0{,}05}$ (1 P)
+
+      $\sigma(X)=\sqrt{374}\approx19{,}34$ (1 P)
+
+      $24+2\cdot19{,}34=62{,}68$ (1 P)
+
+      $90>62{,}68$, Kosten von 90 € sind also ungewöhnlich. (1 P)
+
+      Auch richtig: den Abstand vergleichen, $90-24=66>2\cdot19{,}34=38{,}68$.
+  - checks: [stochastik__zufallsgroessen__03]
+    punkte: 2
+    text: |
+      Die Firma verlangt für jede Reparatur pauschal 32 €. Berechnen Sie, welchen Gewinn sie bei 400 Reparaturen erwarten kann.
+    loesung: |
+      Gewinn je Reparatur im Mittel: $32-24=8$ € (1 P)
+
+      $400\cdot8=3\,200$ € (1 P)
+  - checks: [stochastik__zufallsgroessen__02, stochastik__zufallsgroessen__03]
+    punkte: 3
+    text: |
+      Künftig kann man zwischen der Pauschale von 32 € und einer Abrechnung nach Aufwand wählen. Alle, deren Reparatur die Firma 10 € kostet, wählen die Abrechnung nach Aufwand, alle anderen die Pauschale. Untersuchen Sie, ob die Firma mit den pauschal bezahlten Reparaturen auf lange Sicht noch Gewinn macht.
+    loesung: |
+      Pauschal bezahlt wird ein Anteil von $1-0{,}45=0{,}55$ der Reparaturen. (1 P)
+
+      Mittlere Kosten dieser Reparaturen: $\frac{20\cdot0{,}25+40\cdot0{,}25+90\cdot0{,}05}{0{,}55}=\frac{19{,}5}{0{,}55}\approx35{,}45$ € (1 P)
+
+      Das ist mehr als 32 €. Die Firma macht damit auf lange Sicht Verlust. (1 P)
+
+      Auch richtig: je Reparatur vergleichen. Pauschal eingenommen werden im Mittel $0{,}55\cdot32=17{,}60$ € (1 Punkt), die Kosten dafür betragen $20\cdot0{,}25+40\cdot0{,}25+90\cdot0{,}05=19{,}50$ € (1 Punkt), also macht die Firma Verlust (1 Punkt). Ebenso mit 100 Reparaturen: 1 760 € Einnahmen und 1 950 € Kosten.

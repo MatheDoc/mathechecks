@@ -5153,6 +5153,35 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-xa10-flaschenrueckgabe",
+   "kurz": "Flaschenrückgabe",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-xa4-entenangeln"
+   ],
+   "einleitung": "Ein Supermarkt wertet seinen Pfandautomaten aus. $X$ ist die Anzahl der Flaschen, die jemand auf einmal abgibt. Der Markt rechnet vereinfacht mit vier Werten.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 3,
+     "text": "Im Mittel werden 6,6 Flaschen abgegeben. Ein Wert $a$ und seine Wahrscheinlichkeit fehlen noch.\n\n$$\n\\begin{array}{l|cccc}\nk & 2 & 5 & a & 20 \\\\ \\hline\nP(X=k) & 0{,}3 & 0{,}4 & & 0{,}1\n\\end{array}\n$$\n\nBestimmen Sie $a$.\n",
+     "loesung": "$P(X=a)=1-0{,}3-0{,}4-0{,}1=0{,}2$ (1 P)\n\n$2\\cdot0{,}3+5\\cdot0{,}4+a\\cdot0{,}2+20\\cdot0{,}1=6{,}6$ (1 P)\n\n$4{,}6+0{,}2a=6{,}6$, also $a=10$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 2,
+     "text": "Mit der Wahrscheinlichkeit $0{,}1$ werden 20 Flaschen abgegeben. Eine neue Auswertung ergibt, dass es in diesen Fällen 25 Flaschen sind, sonst ändert sich nichts. Begründen Sie, dass der Erwartungswert von $X$ dadurch nur um $0{,}5$ steigt.\n",
+     "loesung": "In der Summe für den Erwartungswert ändert sich nur ein Summand: aus $20\\cdot0{,}1$ wird $25\\cdot0{,}1$. (1 P)\n\nDer Unterschied ist $5\\cdot0{,}1=0{,}5$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-xa2-kenngroessen-einer-verteilung",
    "kurz": "Verteilungen vergleichen",
    "teil": "A",
@@ -5251,6 +5280,94 @@ window.PROBEKLAUSUR = {
      "punkte": 2,
      "text": "Im Mittel werden 2,7 Karten je Buchung gekauft. Eine Mitarbeiterin sagt dazu: „2,7 Karten kann niemand kaufen. Da muss sich jemand verrechnet haben.“ Beurteilen Sie diese Aussage.\n",
      "loesung": "Die Schlussfolgerung ist falsch: 2,7 ist ein Durchschnitt über viele Buchungen. (1 P)\n\nDer Erwartungswert muss kein möglicher Wert der Zufallsgröße sein. Bei 100 Buchungen sind etwa 270 Karten zu erwarten. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa7-eier-vom-hof",
+   "kurz": "Eier vom Hof",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-xa5-kinokarten"
+   ],
+   "einleitung": "Ein Bauernhof verkauft Eier in Schachteln mit 4, 6 oder 10 Eiern. $X$ ist die Anzahl der Eier in einer verkauften Schachtel.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 3,
+     "text": "30 % der verkauften Schachteln enthalten 10 Eier. Im Mittel sind es 6,8 Eier je Schachtel. Bestimmen Sie $P(X=4)$ und $P(X=6)$.\n",
+     "loesung": "Mit $x=P(X=4)$ und $y=P(X=6)$ gilt $x+y=0{,}7$. (1 P)\n\n$4x+6y+10\\cdot0{,}3=6{,}8$, also $4x+6y=3{,}8$ (1 P)\n\nEinsetzen von $x=0{,}7-y$ ergibt $2{,}8+2y=3{,}8$, also $y=0{,}5$ und $x=0{,}2$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__04"
+     ],
+     "punkte": 2,
+     "text": "Ein anderer Hof verkauft nur Schachteln mit 4 und mit 10 Eiern, im Mittel sind es 6 Eier je Schachtel. Zeigen Sie, dass dort doppelt so viele Viererschachteln wie Zehnerschachteln verkauft werden.\n",
+     "loesung": "Mit $p$ als Anteil der Viererschachteln gilt $4p+10\\cdot(1-p)=6$. (1 P)\n\n$p=\\frac23$, der Anteil der Zehnerschachteln ist $\\frac13$, also halb so groß. (1 P)\n\nAuch richtig: $4x+10y=6\\cdot(x+y)$ ansetzen (1 Punkt), daraus folgt $4y=2x$, also $x=2y$ (1 Punkt). Oder über die Abstände: 4 liegt um 2 unter dem Mittelwert, 10 um 4 darüber (1 Punkt), zum Ausgleich braucht es doppelt so viele Viererschachteln (1 Punkt).\n\nEbenso richtig: mit den Anteilen $\\frac23$ und $\\frac13$ den Erwartungswert berechnen (1 Punkt) und begründen, dass nur diese Anteile passen (1 Punkt).\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa8-leihraeder",
+   "kurz": "Leihräder",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-xa5-kinokarten"
+   ],
+   "einleitung": "In einer Stadt stehen Leihräder. Untersucht wird, wie oft ein Rad an einem Tag ausgeliehen wird.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 3,
+     "text": "Ein Rad am Bahnhof wird an einem Tag gar nicht, einmal oder zweimal ausgeliehen, im Mittel 1,4-mal. Zweimal kommt dabei dreimal so oft vor wie einmal. Bestimmen Sie die drei zugehörigen Wahrscheinlichkeiten.\n",
+     "loesung": "Mit $x$ als Wahrscheinlichkeit für einmal ist die für zweimal $3x$. (1 P)\n\nErwartungswert: $1\\cdot x+2\\cdot3x=1{,}4$, also $x=0{,}2$ (1 P)\n\nEinmal: $0{,}2$, zweimal: $0{,}6$, gar nicht: $1-0{,}2-0{,}6=0{,}2$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05",
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Ein Rad am Rathaus wird höchstens zweimal am Tag ausgeliehen, im Mittel 1,2-mal. Jemand behauptet: „Dann wird dieses Rad an mehr als der Hälfte der Tage ausgeliehen.“ Begründen Sie, dass das stimmt.\n",
+     "loesung": "An einem Tag wird das Rad höchstens zweimal ausgeliehen. Würde es nur an höchstens der Hälfte der Tage ausgeliehen, wäre der Mittelwert höchstens $0{,}5\\cdot2=1$. (1 P)\n\nDer Mittelwert ist aber $1{,}2$, also größer. Die Behauptung stimmt. (1 P)\n\nAuch richtig: mit $x$ für einmal und $y$ für zweimal folgt aus $x+2y=1{,}2$, dass $x+y=1{,}2-y$ gilt (1 Punkt). Wegen $y\\leq0{,}6$ ist das mindestens $0{,}6$ (1 Punkt). Ein Zahlenbeispiel allein ergibt höchstens 1 Punkt.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xa9-wartezeit-an-ampeln",
+   "kurz": "Wartezeit an Ampeln",
+   "teil": "A",
+   "anspruch": 2,
+   "firma": false,
+   "aehnlich": [
+    "waldkante-xa1-escape-room"
+   ],
+   "einleitung": "Auf einem Schulweg stehen zwei Ampeln hintereinander. Die erste ist mit der Wahrscheinlichkeit $0{,}4$ rot, die zweite manchmal auch. Vereinfacht wird angenommen, dass man bei Rot an der ersten Ampel 30 Sekunden wartet und an der zweiten 20 Sekunden. Musste man an der ersten Ampel warten, ist die zweite mit der Wahrscheinlichkeit $0{,}25$ rot, sonst mit der Wahrscheinlichkeit $0{,}5$. $X$ ist die gesamte Wartezeit in Sekunden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Wahrscheinlichkeitsverteilung von $X$.\n",
+     "loesung": "Mögliche Werte sind 0, 20, 30 und 50. (1 P)\n\n$P(X=0)=0{,}6\\cdot0{,}5=0{,}3$ und $P(X=20)=0{,}6\\cdot0{,}5=0{,}3$ (1 P)\n\n$P(X=30)=0{,}4\\cdot0{,}75=0{,}3$ und $P(X=50)=0{,}4\\cdot0{,}25=0{,}1$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__01"
+     ],
+     "punkte": 2,
+     "text": "Die erste Ampel soll so umgestellt werden, dass sie seltener rot ist. Die Wahrscheinlichkeiten $0{,}25$ und $0{,}5$ für die zweite Ampel bleiben gleich. Die Wahrscheinlichkeit, an beiden Ampeln zu warten, soll höchstens $0{,}05$ betragen. Bestimmen Sie, mit welcher Wahrscheinlichkeit die erste Ampel dann höchstens rot sein darf.\n",
+     "loesung": "Mit $p$ als Wahrscheinlichkeit für Rot an der ersten Ampel gilt $p\\cdot0{,}25\\leq0{,}05$. (1 P)\n\n$p\\leq0{,}2$, die erste Ampel darf höchstens mit der Wahrscheinlichkeit $0{,}2$ rot sein. (1 P)\n"
     }
    ]
   },
@@ -15423,6 +15540,101 @@ window.PROBEKLAUSUR = {
      "punkte": 3,
      "text": "In einer Sondersendung darf man vor der dritten Frage aufhören und bekommt dann sicher 500 €. Wer weiterspielt, bekommt 2000 €, wenn die Antwort richtig ist, sonst nur 200 €. Beurteilen Sie, ob sich das Weiterspielen lohnt.\n",
      "loesung": "Beim Weiterspielen sind im Mittel $2000\\cdot0{,}25+200\\cdot0{,}75=650$, also 650 € zu erwarten. (1 P)\n\nDas ist mehr als 500 €, im Mittel lohnt sich das Weiterspielen. (1 P)\n\nIn drei von vier Fällen bekommt man aber nur 200 €. Wer nur einmal spielt und die 500 € sicher haben möchte, hört besser auf. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xb8-brote-backen",
+   "kurz": "Brote backen",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": false,
+   "einleitung": "Eine Bäckerei backt jeden Morgen eine besondere Brotsorte. $X$ ist die Anzahl der Brote dieser Sorte, die an einem Tag nachgefragt werden. Die Bäckerei rechnet vereinfacht nur mit vier Werten. Im Mittel werden 34 Brote nachgefragt.\n\n$$\n\\begin{array}{l|cccc}\nk & 20 & 30 & 40 & 50 \\\\ \\hline\nP(X=k) & x & y & 0{,}3 & 0{,}1\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie $x$ und $y$.\n\n[Zur Kontrolle: $x=0{,}1$]\n",
+     "loesung": "Summe der Wahrscheinlichkeiten: $x+y=0{,}6$ (1 P)\n\nErwartungswert: $20x+30y+40\\cdot0{,}3+50\\cdot0{,}1=34$, also $20x+30y=17$ (1 P)\n\nEinsetzen von $x=0{,}6-y$ ergibt $12+10y=17$. (1 P)\n\n$y=0{,}5$ und $x=0{,}1$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02"
+     ],
+     "punkte": 2,
+     "text": "Berechnen Sie die Standardabweichung von $X$.\n",
+     "loesung": "$\\sigma(X)=\\sqrt{14^2\\cdot0{,}1+4^2\\cdot0{,}5+6^2\\cdot0{,}3+16^2\\cdot0{,}1}$ (1 P)\n\n$\\sigma(X)=\\sqrt{64}=8$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02",
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 5,
+     "text": "Ein Brot kostet in der Herstellung 1,50 € und wird für 5 € verkauft. Was am Abend übrig ist, wird verschenkt. Untersuchen Sie, ob die Bäckerei auf lange Sicht mit 30 oder mit 40 gebackenen Broten pro Tag mehr Gewinn macht.\n",
+     "loesung": "Bei 30 Broten werden im Mittel $20\\cdot0{,}1+30\\cdot0{,}9=29$ Brote verkauft. (1 P)\n\nBei 40 Broten sind es $20\\cdot0{,}1+30\\cdot0{,}5+40\\cdot0{,}4=33$ Brote. (1 P)\n\nGewinn im Mittel bei 30 Broten: $29\\cdot5-30\\cdot1{,}5=100$ € (1 P)\n\nGewinn im Mittel bei 40 Broten: $33\\cdot5-40\\cdot1{,}5=105$ € (1 P)\n\nMit 40 Broten macht die Bäckerei auf lange Sicht mehr Gewinn. (1 P)\n\nAuch richtig: die Verteilungen des Gewinns aufstellen (2 Punkte), bei 30 Broten 55 € und 105 €, bei 40 Broten 40 €, 90 € und 140 €. Oder nur die zehn zusätzlichen Brote betrachten: Sie kosten 15 € (1 Punkt) und werden mit der Wahrscheinlichkeit $0{,}3+0{,}1=0{,}4$ verkauft (1 Punkt). Das bringt im Mittel $0{,}4\\cdot50=20$ € ein (1 Punkt), also 5 € mehr Gewinn (1 Punkt). 40 Brote sind besser (1 Punkt).\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Die Bäckerei backt jeden Tag 40 Brote. Erklären Sie, warum sie im Mittel trotzdem weniger als 34 Brote verkauft.\n",
+     "loesung": "Werden 50 Brote nachgefragt, kann sie nur 40 verkaufen. (1 P)\n\nAn allen anderen Tagen verkauft sie genau so viele Brote, wie nachgefragt werden. Der Mittelwert der verkauften Brote liegt deshalb unter dem der Nachfrage. (1 P)\n\nAuch richtig: mit Rechnung, $33<34$, und dem Hinweis auf die Tage mit 50 nachgefragten Broten\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-xb9-reparaturservice",
+   "kurz": "Reparaturservice",
+   "teil": "B",
+   "anspruch": 3,
+   "fest": true,
+   "firma": "kurz",
+   "aehnlich": [
+    "waldkante-xb8-brote-backen",
+    "waldkante-xa6-reparaturwerkstatt",
+    "waldkante-xa3-sonnenstunden",
+    "waldkante-xb5-weg-zur-arbeit"
+   ],
+   "einleitung": "Die Waldkante GmbH repariert beschädigte Zelte. $X$ sind die Kosten einer Reparatur für die Firma in €. Aus Erfahrung rechnet sie mit vier Werten und im Mittel mit Kosten von 24 € je Reparatur.\n\n$$\n\\begin{array}{l|cccc}\nk & 10 & 20 & 40 & 90 \\\\ \\hline\nP(X=k) & x & 0{,}25 & y & 0{,}05\n\\end{array}\n$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__05"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie $x$ und $y$.\n\n[Zur Kontrolle: $x=0{,}45$]\n",
+     "loesung": "Summe der Wahrscheinlichkeiten: $x+y=0{,}7$ (1 P)\n\nErwartungswert: $10x+20\\cdot0{,}25+40y+90\\cdot0{,}05=24$, also $10x+40y=14{,}5$ (1 P)\n\nEinsetzen von $x=0{,}7-y$ ergibt $7+30y=14{,}5$. (1 P)\n\n$y=0{,}25$ und $x=0{,}45$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02",
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 4,
+     "text": "Ein Wert heißt ungewöhnlich, wenn er um mehr als zwei Standardabweichungen vom Erwartungswert abweicht. Untersuchen Sie, ob Kosten von 90 € ungewöhnlich sind.\n",
+     "loesung": "$\\sigma(X)=\\sqrt{14^2\\cdot0{,}45+4^2\\cdot0{,}25+16^2\\cdot0{,}25+66^2\\cdot0{,}05}$ (1 P)\n\n$\\sigma(X)=\\sqrt{374}\\approx19{,}34$ (1 P)\n\n$24+2\\cdot19{,}34=62{,}68$ (1 P)\n\n$90>62{,}68$, Kosten von 90 € sind also ungewöhnlich. (1 P)\n\nAuch richtig: den Abstand vergleichen, $90-24=66>2\\cdot19{,}34=38{,}68$.\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 2,
+     "text": "Die Firma verlangt für jede Reparatur pauschal 32 €. Berechnen Sie, welchen Gewinn sie bei 400 Reparaturen erwarten kann.\n",
+     "loesung": "Gewinn je Reparatur im Mittel: $32-24=8$ € (1 P)\n\n$400\\cdot8=3\\,200$ € (1 P)\n"
+    },
+    {
+     "checks": [
+      "stochastik__zufallsgroessen__02",
+      "stochastik__zufallsgroessen__03"
+     ],
+     "punkte": 3,
+     "text": "Künftig kann man zwischen der Pauschale von 32 € und einer Abrechnung nach Aufwand wählen. Alle, deren Reparatur die Firma 10 € kostet, wählen die Abrechnung nach Aufwand, alle anderen die Pauschale. Untersuchen Sie, ob die Firma mit den pauschal bezahlten Reparaturen auf lange Sicht noch Gewinn macht.\n",
+     "loesung": "Pauschal bezahlt wird ein Anteil von $1-0{,}45=0{,}55$ der Reparaturen. (1 P)\n\nMittlere Kosten dieser Reparaturen: $\\frac{20\\cdot0{,}25+40\\cdot0{,}25+90\\cdot0{,}05}{0{,}55}=\\frac{19{,}5}{0{,}55}\\approx35{,}45$ € (1 P)\n\nDas ist mehr als 32 €. Die Firma macht damit auf lange Sicht Verlust. (1 P)\n\nAuch richtig: je Reparatur vergleichen. Pauschal eingenommen werden im Mittel $0{,}55\\cdot32=17{,}60$ € (1 Punkt), die Kosten dafür betragen $20\\cdot0{,}25+40\\cdot0{,}25+90\\cdot0{,}05=19{,}50$ € (1 Punkt), also macht die Firma Verlust (1 Punkt). Ebenso mit 100 Reparaturen: 1 760 € Einnahmen und 1 950 € Kosten.\n"
     }
    ]
   },

@@ -10,7 +10,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Mehrstufige Zufallsexperimente | 5 | 0 | 0 |
 | Bedingte Wahrscheinlichkeiten | 7 | 0 | 0 |
 | Zufallsexperimente und Wahrscheinlichkeiten | 6 | 0 | 0 |
-| Zufallsgrößen | 5 | 4 | 2 |
+| Zufallsgrößen | 5 | 0 | 0 |
 | Hypothesentests | 3 | 0 | 1 |
 | Ganzrationale ökonomische Funktionen | 6 | 0 | 0 |
 | Ertragsgesetzliche Kostenfunktionen | 6 | 0 | 0 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 0 |
 | Tilgungsrechnung | 7 | 0 | 0 |
-| **gesamt** | 136 | 4 | 6 |
+| **gesamt** | 136 | 0 | 4 |
 
 ## Binomialverteilung
 
@@ -80,11 +80,11 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Verteilung aufstellen | A und B | 2 | 3 | 1 | – |
-| 2 | Erwartungswert und Standardabweichung | A und B | 4 | 4 | – | – |
-| 3 | E(X) und σ interpretieren | A und B | 4 | 6 | – | – |
-| 4 | Wert und Wahrscheinlichkeit bestimmen | A und B | 2 | 3 | 1 | – |
-| 5 | Zwei Wahrscheinlichkeiten bestimmen | A und B | 1 | 1 | 2 | 2 |
+| 1 | Verteilung aufstellen | A und B | 3 | 3 | – | – |
+| 2 | Erwartungswert und Standardabweichung | A und B | 5 | 6 | – | – |
+| 3 | E(X) und σ interpretieren | A und B | 5 | 8 | – | – |
+| 4 | Wert und Wahrscheinlichkeit bestimmen | A und B | 4 | 3 | – | – |
+| 5 | Zwei Wahrscheinlichkeiten bestimmen | A und B | 3 | 3 | – | – |
 
 ## Hypothesentests
 
