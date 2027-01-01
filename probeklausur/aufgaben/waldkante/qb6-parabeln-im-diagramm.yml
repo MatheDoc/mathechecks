@@ -6,7 +6,7 @@ firma: false
 einleitung: |
   Das Diagramm zeigt die Parabeln $p$ und $q$.
 
-  ![Parabeln $p$ und $q$](qb6-parabeln-im-diagramm.png){width=66%}
+  ![Parabeln $p$ und $q$](qb6-parabeln-im-diagramm.png){width=66 %}
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__02]
     punkte: 4
@@ -30,16 +30,16 @@ teilaufgaben:
     text: |
       Bestimmen Sie die Gleichung von $p$ in faktorisierter Form.
     loesung: |
-      Nullstellen $-3$ und $2$ (1 P)
+      Nullstellen $-4$ und $1$ (1 P)
 
-      $p(x)=a(x+3)(x-2)$ mit $p(0)=3$: $-6a=3$ (1 P)
+      $p(x)=a(x+4)(x-1)$ mit $p(0)=2$: $-4a=2$ (1 P)
 
-      $a=-0{,}5$, also $p(x)=-0{,}5(x+3)(x-2)$ (1 P)
+      $a=-0{,}5$, also $p(x)=-0{,}5(x+4)(x-1)$ (1 P)
   - checks: [analysis__quadratische-funktionen__03]
     punkte: 2
     text: |
       Die Parabel $p$ wird an der $x$-Achse gespiegelt und danach um $2$ Einheiten nach rechts verschoben. Geben Sie die Nullstellen der neuen Parabel an und begründen Sie, in welche Richtung sie geöffnet ist.
     loesung: |
-      Beim Spiegeln bleiben die Nullstellen $-3$ und $2$ gleich, beim Verschieben werden sie zu $-1$ und $4$. (1 P)
+      Beim Spiegeln bleiben die Nullstellen $-4$ und $1$ gleich, beim Verschieben werden sie zu $-2$ und $3$. (1 P)
 
       $p$ ist nach unten geöffnet. Durch das Spiegeln ist die neue Parabel nach oben geöffnet, das Verschieben ändert daran nichts. (1 P)

@@ -1383,7 +1383,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 1,
    "firma": false,
-   "einleitung": "Das Diagramm zeigt die Parabeln $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:\n$$\\begin{align*}\nf_1(x)&=-(x-1)(x-5) & f_2(x)&=0{,}5x^2+x-3\\\\\nf_3(x)&=2(x-3)^2-4 & f_4(x)&=-(x+1)(x+5)\n\\end{align*}$$\n\n![Parabeln $A$, $B$ und $C$](qa1-graphen-zuordnen.png){width=66%}\n",
+   "einleitung": "Das Diagramm zeigt die Parabeln $A$, $B$ und $C$. Gegeben sind außerdem vier Gleichungen:\n$$\\begin{align*}\nf_1(x)&=-(x-1)(x-5) & f_2(x)&=0{,}5x^2+x-3\\\\\nf_3(x)&=2(x-3)^2-4 & f_4(x)&=-(x+1)(x+5)\n\\end{align*}$$\n\n![Parabeln $A$, $B$ und $C$](qa1-graphen-zuordnen.png){width=66 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -1398,8 +1398,8 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__02"
      ],
      "punkte": 2,
-     "text": "Eine Gleichung bleibt übrig. Geben Sie Öffnungsrichtung, Nullstellen und Scheitelpunkt der zugehörigen Parabel an.\n",
-     "loesung": "$f_1$ bleibt übrig. Die Parabel ist nach unten geöffnet und hat die Nullstellen $1$ und $5$. (1 P)\n\nIhr Scheitelpunkt liegt in der Mitte bei $x=3$ mit $f_1(3)=-2\\cdot(-2)=4$, also $S(3\\mid4)$. (1 P)\n"
+     "text": "Eine weitere Parabel ist nicht eingezeichnet. Sie hat die Gleichung $f_5(x)=-3x(x-4)$. Geben Sie ihre Öffnungsrichtung, ihre Nullstellen und ihren Scheitelpunkt an.\n",
+     "loesung": "Die Parabel ist wegen $-3<0$ nach unten geöffnet und hat die Nullstellen $0$ und $4$. (1 P)\n\nIhr Scheitelpunkt liegt in der Mitte bei $x=2$ mit $f_5(2)=-6\\cdot(-2)=12$, also $S(2\\mid12)$. (1 P)\n"
     }
    ]
   },
@@ -1471,16 +1471,16 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__01"
      ],
      "punkte": 4,
-     "text": "Entscheiden Sie jeweils begründet, ob die Werte von $f$ und $g$ und der Term von $h$ zu einer linearen Funktion, zu einer quadratischen Funktion oder zu keiner von beiden passen.\n$$\\begin{array}{c|ccccc}\nx & 0 & 1 & 2 & 3 & 4\\\\ \\hline\nf(x) & 5 & 4 & 1 & -4 & -11\\\\\ng(x) & 1 & 2 & 4 & 8 & 16\n\\end{array}\n\\qquad\\qquad h(x)=(x+3)^2-(x-1)^2$$\n",
-     "loesung": "$f$: Die ersten Differenzen sind $-1$, $-3$, $-5$, $-7$, die zweiten immer $-2$. Das passt zu einer quadratischen Funktion. (1 P)\n\n$g$: Die ersten Differenzen sind $1$, $2$, $4$, $8$, die zweiten $1$, $2$, $4$. Beide sind nicht konstant, das passt zu keiner von beiden. (1 P)\n\nBei $f$ und $g$ gibt es den Punkt nur für Differenzen und Entscheidung zusammen.\n\n$h(x)=x^2+6x+9-(x^2-2x+1)=8x+8$ (1 P)\n\n$x^2$ fällt weg, $h$ ist linear. (1 P)\n"
+     "text": "Entscheiden Sie jeweils begründet, ob die Werte von $f$ und $g$ und der Term von $h$ zu einer linearen Funktion, zu einer quadratischen Funktion oder zu keiner von beiden passen.\n$$\\begin{array}{c|ccccc}\nx & 0 & 1 & 2 & 3 & 4\\\\ \\hline\nf(x) & 5 & 4 & 1 & -4 & -11\\\\\ng(x) & -2 & 1 & 4 & 7 & 11\n\\end{array}\n\\qquad\\qquad h(x)=(x+3)^2-(x-1)^2$$\n",
+     "loesung": "$f$: Die ersten Differenzen sind $-1$, $-3$, $-5$, $-7$, die zweiten immer $-2$. Das passt zu einer quadratischen Funktion. (1 P)\n\n$g$: Die ersten Differenzen sind $3$, $3$, $3$, $4$, die zweiten $0$, $0$, $1$. Beide sind nicht konstant, das passt zu keiner von beiden. (1 P)\n\nBei $f$ und $g$ gibt es den Punkt nur für Differenzen und Entscheidung zusammen.\n\n$h(x)=x^2+6x+9-(x^2-2x+1)=8x+8$ (1 P)\n\n$x^2$ fällt weg, $h$ ist linear. (1 P)\n"
     },
     {
      "checks": [
       "analysis__quadratische-funktionen__01"
      ],
      "punkte": 2,
-     "text": "Jemand behauptet: „Verdoppelt man die Seitenlänge eines Quadrats, dann verdoppeln sich auch Umfang und Flächeninhalt.“ Beurteilen Sie diese Aussage.\n",
-     "loesung": "Der Umfang $U(a)=4a$ verdoppelt sich, die Aussage stimmt für den Umfang. (1 P)\n\nFür den Flächeninhalt $A(a)=a^2$ gilt $A(2a)=4a^2$, er vervierfacht sich. Die Aussage ist insgesamt falsch. (1 P)\n"
+     "text": "Bei einem Rechteck ist eine Seite $x$ cm lang, die andere ist 3 cm länger. Jemand behauptet: „Umfang und Flächeninhalt hängen beide linear von $x$ ab.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Umfang in cm: $U(x)=2x+2(x+3)=4x+6$. Er hängt linear von $x$ ab, dafür stimmt die Aussage. (1 P)\n\nFlächeninhalt in cm²: $A(x)=x(x+3)=x^2+3x$. Er hängt quadratisch von $x$ ab, die Aussage ist insgesamt falsch. (1 P)\n"
     }
    ]
   },
@@ -4862,16 +4862,16 @@ window.PROBEKLAUSUR = {
       "analysis__quadratische-funktionen__10"
      ],
      "punkte": 3,
-     "text": "Eine Parabel hat den Scheitelpunkt $S(-1\\mid4)$ und verläuft durch den Punkt $P(1\\mid-4)$. Bestimmen Sie ihre Gleichung in Scheitelpunktform.\n",
-     "loesung": "$f(x)=a(x+1)^2+4$ (1 P)\n\n$P$ einsetzen: $a\\cdot2^2+4=-4$ (1 P)\n\n$a=-2$, also $f(x)=-2(x+1)^2+4$ (1 P)\n"
+     "text": "Eine Parabel hat den Scheitelpunkt $S(3\\mid-1)$ und verläuft durch den Punkt $P(1\\mid-3)$. Bestimmen Sie ihre Gleichung in Scheitelpunktform.\n",
+     "loesung": "$f(x)=a(x-3)^2-1$ (1 P)\n\n$P$ einsetzen: $a\\cdot(-2)^2-1=-3$ (1 P)\n\n$a=-0{,}5$, also $f(x)=-0{,}5(x-3)^2-1$ (1 P)\n"
     },
     {
      "checks": [
       "analysis__quadratische-funktionen__10"
      ],
      "punkte": 4,
-     "text": "Eine andere Parabel verläuft durch die Punkte $A(0\\mid2)$, $B(1\\mid3)$ und $C(2\\mid8)$. Bestimmen Sie ihre Gleichung in Normalform.\n",
-     "loesung": "$g(x)=ax^2+bx+c$; aus $A$ folgt $c=2$. (1 P)\n\n$B$: $a+b+2=3$, also $a+b=1$ (1 P)\n\n$C$: $4a+2b+2=8$, also $2a+b=3$ (1 P)\n\nZweite Gleichung minus erste: $a=2$, dann $b=-1$. Es ist $g(x)=2x^2-x+2$. (1 P)\n"
+     "text": "Eine andere Parabel verläuft durch die Punkte $A(-1\\mid11)$, $B(0\\mid4)$ und $C(1\\mid3)$. Bestimmen Sie ihre Gleichung in Normalform.\n",
+     "loesung": "$g(x)=ax^2+bx+c$; aus $B$ folgt $c=4$. (1 P)\n\n$A$: $a-b+4=11$, also $a-b=7$ (1 P)\n\n$C$: $a+b+4=3$, also $a+b=-1$ (1 P)\n\nBeide Gleichungen addiert: $2a=6$, also $a=3$ und $b=-4$. Es ist $g(x)=3x^2-4x+4$. (1 P)\n"
     }
    ]
   },
@@ -5099,7 +5099,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 3,
    "firma": false,
-   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=2x^2+4x-6$.\n",
+   "einleitung": "Gegeben ist die Funktion $f$ mit $f(x)=2x^2-20x+32$.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -5107,7 +5107,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 4,
      "text": "Bringen Sie $f$ in die Scheitelpunktform. Begründen Sie, ob der Scheitelpunkt der höchste oder der tiefste Punkt des Graphen ist.\n",
-     "loesung": "$f(x)=2(x^2+2x)-6$ (1 P)\n\n$f(x)=2(x^2+2x+1-1)-6$ (1 P)\n\n$f(x)=2(x+1)^2-8$ (1 P)\n\n$S(-1\\mid-8)$ ist der tiefste Punkt, weil die Parabel wegen $a=2>0$ nach oben geöffnet ist. (1 P)\n\nAuch richtig: $x_S=-\\frac{4}{2\\cdot2}=-1$ und $f(-1)=-8$ berechnen (Stelle, Wert und Scheitelpunktform je ein Punkt).\n"
+     "loesung": "$f(x)=2(x^2-10x)+32$ (1 P)\n\n$f(x)=2(x^2-10x+25-25)+32$ (1 P)\n\n$f(x)=2(x-5)^2-18$ (1 P)\n\n$S(5\\mid-18)$ ist der tiefste Punkt, weil die Parabel wegen $a=2>0$ nach oben geöffnet ist. (1 P)\n\nAuch richtig: $x_S=-\\frac{-20}{2\\cdot2}=5$ und $f(5)=-18$ berechnen (Stelle, Wert und Scheitelpunktform je ein Punkt).\n"
     },
     {
      "checks": [
@@ -5115,15 +5115,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Bestimmen Sie die faktorisierte Form von $f$.\n",
-     "loesung": "$f(x)=0$, geteilt durch $2$: $x^2+2x-3=0$ (1 P)\n\n$x_{1,2}=-1\\pm\\sqrt{1+3}=-1\\pm2$, also $x_1=1$ und $x_2=-3$ (1 P)\n\n$f(x)=2(x-1)(x+3)$ (1 P)\n\nAuch richtig: Nullstellen aus der Scheitelpunktform $2(x+1)^2-8=0$ berechnen (Ansatz und Nullstellen je ein Punkt).\n"
+     "loesung": "$f(x)=0$, geteilt durch $2$: $x^2-10x+16=0$ (1 P)\n\n$x_{1,2}=5\\pm\\sqrt{25-16}=5\\pm3$, also $x_1=2$ und $x_2=8$ (1 P)\n\n$f(x)=2(x-2)(x-8)$ (1 P)\n\nAuch richtig: Nullstellen aus der Scheitelpunktform $2(x-5)^2-18=0$ berechnen (Ansatz und Nullstellen je ein Punkt).\n"
     },
     {
      "checks": [
       "analysis__quadratische-funktionen__07"
      ],
      "punkte": 2,
-     "text": "Prüfen Sie, ob der Punkt $P(2\\mid9)$ oberhalb des Graphen, auf dem Graphen oder unterhalb des Graphen liegt.\n",
-     "loesung": "$f(2)=8+8-6=10$ (1 P)\n\nWegen $9<10$ liegt $P$ unterhalb des Graphen. (1 P)\n"
+     "text": "Prüfen Sie, ob der Punkt $P(4\\mid-15)$ oberhalb des Graphen, auf dem Graphen oder unterhalb des Graphen liegt.\n",
+     "loesung": "$f(4)=32-80+32=-16$ (1 P)\n\nWegen $-15>-16$ liegt $P$ oberhalb des Graphen. (1 P)\n"
     }
    ]
   },
@@ -5185,7 +5185,7 @@ window.PROBEKLAUSUR = {
    "teil": "A",
    "anspruch": 3,
    "firma": false,
-   "einleitung": "Aus einem 40 cm breiten Blechstreifen wird eine Regenrinne gebogen. Dazu werden links und rechts gleich große Ränder senkrecht nach oben geknickt. Der Querschnitt der Rinne ist dann ein oben offenes Rechteck. Die geknickten Ränder sind jeweils $x$ cm hoch.\n",
+   "einleitung": "Aus einem 48 cm breiten Blechstreifen wird eine Regenrinne gebogen. Dazu werden links und rechts gleich große Ränder senkrecht nach oben geknickt. Der Querschnitt der Rinne ist dann ein oben offenes Rechteck. Die geknickten Ränder sind jeweils $x$ cm hoch.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -5193,15 +5193,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 6,
      "text": "Je größer der Querschnitt, desto mehr Wasser fasst die Rinne. Bestimmen Sie die Höhe und die Breite der Rinne mit dem größten Querschnitt und geben Sie seinen Flächeninhalt an.\n",
-     "loesung": "Die Rinne ist $x$ cm hoch und $(40-2x)$ cm breit. (1 P)\n\nFlächeninhalt in cm²: $A(x)=x\\cdot(40-2x)=-2x^2+40x$ (1 P)\n\nWegen $-2<0$ ist der Graph von $A$ nach unten geöffnet, der Scheitelpunkt ist sein höchster Punkt. (1 P)\n\n$x_S=-\\frac{40}{2\\cdot(-2)}=10$ (1 P)\n\nDie Rinne ist 10 cm hoch und $40-2\\cdot10=20$, also 20 cm breit. (1 P)\n\n$A(10)=-200+400=200$, der Flächeninhalt beträgt 200 cm². (1 P)\n\nAuch richtig: $x_S$ als Mitte der Nullstellen $0$ und $20$ bestimmen.\n"
+     "loesung": "Die Rinne ist $x$ cm hoch und $(48-2x)$ cm breit. (1 P)\n\nFlächeninhalt in cm²: $A(x)=x\\cdot(48-2x)=-2x^2+48x$ (1 P)\n\nWegen $-2<0$ ist der Graph von $A$ nach unten geöffnet, der Scheitelpunkt ist sein höchster Punkt. (1 P)\n\n$x_S=-\\frac{48}{2\\cdot(-2)}=12$ (1 P)\n\nDie Rinne ist 12 cm hoch und $48-2\\cdot12=24$, also 24 cm breit. (1 P)\n\n$A(12)=-288+576=288$, der Flächeninhalt beträgt 288 cm². (1 P)\n\nAuch richtig: $x_S$ als Mitte der Nullstellen $0$ und $24$ bestimmen.\n"
     },
     {
      "checks": [
       "analysis__quadratische-funktionen__12"
      ],
      "punkte": 3,
-     "text": "Eine andere Rinne hat in der Mitte eine Trennwand. Der Flächeninhalt ihres Querschnitts (in cm²) wird durch $B(x)=-3x^2+90x$ beschrieben, dabei ist $x$ die Höhe in cm. Am Haus ist nur Platz für eine höchstens 12 cm hohe Rinne. Begründen Sie, bei welcher Höhe der Querschnitt hier am größten ist, und berechnen Sie den zugehörigen Flächeninhalt.\n",
-     "loesung": "Der Scheitelpunkt liegt bei $x_S=-\\frac{90}{2\\cdot(-3)}=15$, bis dahin steigt der Graph von $B$. (1 P)\n\nFür Höhen bis 12 cm ist der Querschnitt also bei 12 cm am größten. (1 P)\n\n$B(12)=-432+1\\,080=648$, der Flächeninhalt beträgt 648 cm². (1 P)\n"
+     "text": "Eine andere Rinne hat in der Mitte eine Trennwand. Der Flächeninhalt ihres Querschnitts (in cm²) wird durch $B(x)=-3x^2+90x$ beschrieben, dabei ist $x$ die Höhe in cm. Am Haus ist nur Platz für eine höchstens 10 cm hohe Rinne. Bestimmen Sie, bei welcher Höhe der Querschnitt hier am größten ist, und begründen Sie Ihre Antwort. Berechnen Sie auch den zugehörigen Flächeninhalt.\n",
+     "loesung": "Der Scheitelpunkt liegt bei $x_S=-\\frac{90}{2\\cdot(-3)}=15$, bis dahin steigt der Graph von $B$. (1 P)\n\nFür Höhen bis 10 cm ist der Querschnitt also bei 10 cm am größten. (1 P)\n\n$B(10)=-300+900=600$, der Flächeninhalt beträgt 600 cm². (1 P)\n"
     }
    ]
   },
@@ -6955,7 +6955,7 @@ window.PROBEKLAUSUR = {
    "teil": "B",
    "anspruch": 1,
    "firma": false,
-   "einleitung": "Das Diagramm zeigt die Parabeln $p$ und $q$.\n\n![Parabeln $p$ und $q$](qb6-parabeln-im-diagramm.png){width=66%}\n",
+   "einleitung": "Das Diagramm zeigt die Parabeln $p$ und $q$.\n\n![Parabeln $p$ und $q$](qb6-parabeln-im-diagramm.png){width=66 %}\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -6971,7 +6971,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Bestimmen Sie die Gleichung von $p$ in faktorisierter Form.\n",
-     "loesung": "Nullstellen $-3$ und $2$ (1 P)\n\n$p(x)=a(x+3)(x-2)$ mit $p(0)=3$: $-6a=3$ (1 P)\n\n$a=-0{,}5$, also $p(x)=-0{,}5(x+3)(x-2)$ (1 P)\n"
+     "loesung": "Nullstellen $-4$ und $1$ (1 P)\n\n$p(x)=a(x+4)(x-1)$ mit $p(0)=2$: $-4a=2$ (1 P)\n\n$a=-0{,}5$, also $p(x)=-0{,}5(x+4)(x-1)$ (1 P)\n"
     },
     {
      "checks": [
@@ -6979,7 +6979,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Die Parabel $p$ wird an der $x$-Achse gespiegelt und danach um $2$ Einheiten nach rechts verschoben. Geben Sie die Nullstellen der neuen Parabel an und begründen Sie, in welche Richtung sie geöffnet ist.\n",
-     "loesung": "Beim Spiegeln bleiben die Nullstellen $-3$ und $2$ gleich, beim Verschieben werden sie zu $-1$ und $4$. (1 P)\n\n$p$ ist nach unten geöffnet. Durch das Spiegeln ist die neue Parabel nach oben geöffnet, das Verschieben ändert daran nichts. (1 P)\n"
+     "loesung": "Beim Spiegeln bleiben die Nullstellen $-4$ und $1$ gleich, beim Verschieben werden sie zu $-2$ und $3$. (1 P)\n\n$p$ ist nach unten geöffnet. Durch das Spiegeln ist die neue Parabel nach oben geöffnet, das Verschieben ändert daran nichts. (1 P)\n"
     }
    ]
   },

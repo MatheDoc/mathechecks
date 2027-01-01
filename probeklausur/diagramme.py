@@ -57,7 +57,7 @@ funktionsgraph(OUT / "qb4-motocross.png",
                xlim=(-1, 32), ylim=(0, 8), groesse=(11, 4), skizze=True, xachse="$x$", yachse="$y$",
                flaechen=[Flaeche(oben=3.4, von=2, bis=12, name="Lkw")])
 funktionsgraph(OUT / "qb6-parabeln-im-diagramm.png",
-               [Kurve(lambda x: -0.5 * (x + 3) * (x - 2), "$p$"), Kurve(lambda x: 0.75 * (x - 1) ** 2 - 2, "$q$")],
+               [Kurve(lambda x: -0.5 * (x + 4) * (x - 1), "$p$"), Kurve(lambda x: 0.75 * (x - 1) ** 2 - 2, "$q$")],
                xlim=(-6, 6), ylim=(-4, 5), groesse=(9.33, 7), **XY)
 funktionsgraph(OUT / "qa14-parabel-ohne-skala.png", [Kurve(lambda x: -0.5 * (x - 2) * (x - 6), "$f$", bei_x=5.4)],
                xlim=(-2, 9), ylim=(-8, 4), groesse=(8, 6), skizze=True, xachse="$x$", yachse="$y$")

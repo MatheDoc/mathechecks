@@ -9,22 +9,22 @@ teilaufgaben:
   - checks: [analysis__quadratische-funktionen__10]
     punkte: 3
     text: |
-      Eine Parabel hat den Scheitelpunkt $S(-1\mid4)$ und verläuft durch den Punkt $P(1\mid-4)$. Bestimmen Sie ihre Gleichung in Scheitelpunktform.
+      Eine Parabel hat den Scheitelpunkt $S(3\mid-1)$ und verläuft durch den Punkt $P(1\mid-3)$. Bestimmen Sie ihre Gleichung in Scheitelpunktform.
     loesung: |
-      $f(x)=a(x+1)^2+4$ (1 P)
+      $f(x)=a(x-3)^2-1$ (1 P)
 
-      $P$ einsetzen: $a\cdot2^2+4=-4$ (1 P)
+      $P$ einsetzen: $a\cdot(-2)^2-1=-3$ (1 P)
 
-      $a=-2$, also $f(x)=-2(x+1)^2+4$ (1 P)
+      $a=-0{,}5$, also $f(x)=-0{,}5(x-3)^2-1$ (1 P)
   - checks: [analysis__quadratische-funktionen__10]
     punkte: 4
     text: |
-      Eine andere Parabel verläuft durch die Punkte $A(0\mid2)$, $B(1\mid3)$ und $C(2\mid8)$. Bestimmen Sie ihre Gleichung in Normalform.
+      Eine andere Parabel verläuft durch die Punkte $A(-1\mid11)$, $B(0\mid4)$ und $C(1\mid3)$. Bestimmen Sie ihre Gleichung in Normalform.
     loesung: |
-      $g(x)=ax^2+bx+c$; aus $A$ folgt $c=2$. (1 P)
+      $g(x)=ax^2+bx+c$; aus $B$ folgt $c=4$. (1 P)
 
-      $B$: $a+b+2=3$, also $a+b=1$ (1 P)
+      $A$: $a-b+4=11$, also $a-b=7$ (1 P)
 
-      $C$: $4a+2b+2=8$, also $2a+b=3$ (1 P)
+      $C$: $a+b+4=3$, also $a+b=-1$ (1 P)
 
-      Zweite Gleichung minus erste: $a=2$, dann $b=-1$. Es ist $g(x)=2x^2-x+2$. (1 P)
+      Beide Gleichungen addiert: $2a=6$, also $a=3$ und $b=-4$. Es ist $g(x)=3x^2-4x+4$. (1 P)
