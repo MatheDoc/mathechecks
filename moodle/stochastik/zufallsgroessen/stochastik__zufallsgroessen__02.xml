@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E(X)=\sum x_i+P(X=x_i)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Werte und Wahrscheinlichkeiten addiert statt multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E(X)=\sum P(X=x_i)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die stets 1 ergebende Wahrscheinlichkeitssumme gebildet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E(X)=\sqrt{\sum x_i^2}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungewichtete Quadratsumme verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den wahrscheinlicheren Wert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden Wahrscheinlichkeiten vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Werte ungewichtet gemittelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Als größter möglicher Wert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erwartungswert mit Maximum verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Als wahrscheinlichster Wert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erwartungswert mit Modalwert verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Als Summe aller möglichen Werte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeitsgewichtung ausgelassen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, Wahrscheinlichkeiten sind nicht negativ</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Werte mit dem der Wahrscheinlichkeiten verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nur wenn eine Wahrscheinlichkeit negativ ist</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unzulässige negative Wahrscheinlichkeit vorausgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nur wenn alle Werte positiv sind</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für einen negativen Erwartungswert umgekehrt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Prozent</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeitsangabe mit der Einheit des Werts verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Keine Einheit</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einheit der Zufallsgröße ignoriert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Euro zum Quadrat</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einheit der Varianz statt des Erwartungswerts gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\sigma(X)=\sum x_i\cdot P(X=x_i)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Formel des Erwartungswerts gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\sigma(X)=\sum (x_i-E(X))\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abweichungen weder quadriert noch gewichtet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\sigma(X)=\sqrt{\sum P(X=x_i)}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Wahrscheinlichkeitssumme unter die Wurzel gesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert und Erwartungswert addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtraktionsrichtung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert und Erwartungswert multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(4{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadrierte Abweichung und Wahrscheinlichkeit addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Durch die Wahrscheinlichkeit geteilt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(3{,}8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Durch Quadrieren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umkehrung von Varianz und Standardabweichung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Durch Verdoppeln</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unbegründeten Faktor verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Durch Subtraktion vom Erwartungswert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Varianz fälschlich mit Erwartungswert verrechnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Sicheren Wert mit Streuung verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert quadriert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Sichere Wahrscheinlichkeit als Standardabweichung übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

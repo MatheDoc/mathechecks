@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>das größte \(n\) mit \(P(X\geq6)\geq0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mindestanzahl mit Höchstanzahl verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>das kleinste \(n\) mit \(P(X\leq6)\geq0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mindestens 6 mit höchstens 6 verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>das kleinste \(n\) mit \(P(X\geq6)\leq0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mindestwahrscheinlichkeit mit Höchstwahrscheinlichkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(X\geq12)\leq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höchstens 12 Treffer mit mindestens 12 Treffern verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(X\leq12)\geq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höchstwahrscheinlichkeit mit Mindestwahrscheinlichkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(X&lt;12)\leq0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Wert 12 ausgeschlossen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(X\geq k)\geq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höchstens \(k\) Treffer mit mindestens \(k\) Treffern verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(X\leq k)\leq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mindestwahrscheinlichkeit mit Höchstwahrscheinlichkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(X=k)\geq0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Höchstens \(k\) Treffer mit genau \(k\) Treffern verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie sinkt immer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Monotonierichtung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie bleibt stets gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zusätzliche Versuche als wirkungslos behandelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie wird zu \(p\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Intervallwahrscheinlichkeit mit Einzelparameter gleichgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie wächst immer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Monotonierichtung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie bleibt stets gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einfluss von \(p\) bestritten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie wird gleich \(k\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit mit Treffergrenze gleichgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie wächst immer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Monotonierichtung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie bleibt stets gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einfluss der Grenze bestritten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie wird gleich \(k/n\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Intervallwahrscheinlichkeit als einfachen Anteil gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(23\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Prüfwert unter 0,30 akzeptiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Treffergrenze statt Versuchsanzahl gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kleinsten bestätigten Wert unnötig überschritten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(p=0{,}16\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Prüfwert über 0,30 akzeptiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(p=0{,}30\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schranke als Trefferwahrscheinlichkeit übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(p=0{,}18\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kleinsten bestätigten Wert überschritten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(k=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Prüfwert unter 0,80 akzeptiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(k=0{,}80\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeitsschranke als Trefferzahl gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(k=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größten zulässigen Wert unterschritten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(n=18\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Prüfwert unter 0,70 akzeptiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(n=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Treffergrenze statt Versuchsanzahl gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(n=16\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größten zulässigen Wert unnötig unterschritten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

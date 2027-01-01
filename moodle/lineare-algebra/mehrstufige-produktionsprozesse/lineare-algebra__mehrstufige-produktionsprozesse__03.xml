@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{r}=\vec{m}\cdot RE\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vektor und Matrix in falscher Reihenfolge multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{r}=RE^{-1}\cdot\vec{m}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse trotz Richtung Output → Input verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=RE\cdot\vec{r}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Input und Output in der Gleichung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}4\\5\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenweise statt zeilenweise skalar multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}3\\3\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Zeilensummen gebildet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}4\\3\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beitrag des zweiten Endprodukts zur ersten Rohstoffmenge übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=RE\cdot\vec{r}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne Inverse multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=\vec{r}\cdot RE^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Matrix und Vektor in falscher Reihenfolge multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{r}=RE^{-1}\cdot\vec{m}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Input und Output vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=ZE\cdot\vec{z}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne Inverse multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{z}=ZE^{-1}\cdot\vec{m}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Input und Output vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=RZ^{-1}\cdot\vec{z}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Produktionsmatrix gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}12\\32\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit RE statt mit der Inversen multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}4\\4\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Diagonaleinträge abgezogen statt durch sie geteilt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}2\\3\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ergebniskomponenten vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}-10\\5\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lager − Bedarf statt Fehlmengen angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}10\\-5\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Überschuss als negative Nachbestellung angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}40\\35\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lagerbestand statt Fehlmenge angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Summe von \(RE\cdot\vec{m}\) mit Summe von \(\vec{r}_L\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Engpass einzelner Rohstoffe übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Prüfen, ob \(RE\) invertierbar ist</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Invertierbarkeit statt Bedarf geprüft</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}\) komponentenweise mit \(\vec{r}_L\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endprodukte direkt mit Rohstoffen verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}2\\3\\1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur eine Verhältniseinheit statt Vielfaches</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}x\\3x\\2x\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Reihenfolge der Verhältniszahlen vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}2+x\\3+x\\1+x\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Verhältnis additiv statt multiplikativ gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>größter statt kleinster Quotient (Engpass übersehen)</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quotienten addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(160\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lagerbestände addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(40\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur den ersten Summanden berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(480\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>multipliziert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(60\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>durch 2 statt durch 4 geteilt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

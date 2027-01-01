@@ -169,7 +169,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 ### Abschlusscheck (12)
 
 - 5 der 10 Test-Fragen zum Ankreuzen, **je Blatt gewählt** (2026-12-14; `data-ab-test="0,3,4,7,9"`, Index 0-basiert): Die Auswahl deckt die Teile des Lernziels und die zentrale Fehlvorstellung des Blatts ab, über die Progression verteilt. Die frühere feste Regel (Fragen 1, 3, 5, 7, 9, `auto`) traf oft nicht den Kern. Antwortreihenfolge fest gemischt, damit Blatt und Lösungsblatt zusammenpassen.
-- Das Lösungsblatt nennt zu jeder falschen Antwort die Fehlvorstellung (Test-Feld `fehler`, automatisch).
+- Das Lösungsblatt nennt nur die richtige Antwort; das Test-Feld `fehler` ist intern und wird nicht gezeigt (2027-01-01).
 - Mängel der Testfragen selbst (schwache Distraktoren, richtige Antwort am längsten, Verteilung der Buchstaben) sind Sache des Moduls Test, nicht des Blatts; bei der Auswahl schwache Fragen meiden.
 - Keine Selbsteinschätzung auf dem Blatt (entschieden 2026-12-10): Am Ende eines Arbeitsblatts wirkt sie verloren. Ihr Platz ist später „Meine Checks“. Das Lernziel oben bleibt.
 
@@ -212,7 +212,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 
 ### Lösungsblatt
 
-- Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Abschlusscheck (Buchstaben, dazu die Fehlvorstellung jeder falschen Antwort).
+- Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Abschlusscheck (Buchstabe und richtige Antwort).
 - Lösungen der KI-Stellen stehen in der Quelldatei direkt bei der Aufgabe (`<div class="ab-loesung" data-titel="…">`) und werden beim Aufbau ins Lösungsblatt verschoben.
 - **Lösungen bei den Aufgaben** (2026-12-30): Der Schalter „Lösungen bei den Aufgaben zeigen“ gilt für das ganze Blatt. Karoflächen und Schreiblinien entfallen, dafür steht die Lösung hinter der (Teil-)Aufgabe; Lücken, Tabellen und Kreuze füllt er an Ort und Stelle, soweit sie sich eindeutig zuordnen lassen, sonst steht die Lösung darunter. Verschobene Seitenumbrüche sind dabei in Ordnung; ausgeschaltet bleibt das Blatt unverändert. Damit die Zuordnung gelingt: Lösungen mit a), b), c) wie die Aufgabe gliedern, Lückenrechnungen und Ausfülltabellen in der Lösung in derselben Form wie in der Aufgabe schreiben. Technik: `assets/js/modules/arbeitsblatt-loesungen.js`.
 - Rechnungen zeigen gerundete Zwischenergebnisse, damit Lernende einzelne Schritte nachvollziehen können; jede Zeile muss mit den angegebenen Zahlen nachrechenbar sein (Regel in `docs/inhalte.md`, entschieden 2026-12-08).
@@ -223,7 +223,7 @@ Vom Fachautor entschieden. Die unabhängige Prüfung meldet diese Punkte nicht, 
 
 - **Aufbau:** keine Überschrift über Infotext und Erarbeitung; kein Merkkasten am Ende; keine Selbsteinschätzung; keine Angaben zur Sozialform; keine Fußzeile.
 - **Differenzierung:** Grundanforderung für alle, die Sternchenaufgabe für Schnelle. Keine eigenen Hilfen für Schwächere, keine Erklärung des Sterns (2026-12-14).
-- **Abschlusscheck:** kein Rückverweis „falsch → Aufgabe X“; die Lösung nennt die Fehlvorstellung je falscher Antwort (2026-12-14).
+- **Abschlusscheck:** kein Rückverweis „falsch → Aufgabe X“ (2026-12-14); die Lösung nennt nur die richtige Antwort, keine Fehlvorstellungen (2027-01-01).
 - **Sprache:** „wir“ im Musterbeispiel, Wechsel zwischen „wir“- und „man“-Stil und uneinheitliches Gendern sind in Ordnung (2026-12-14, 2026-12-16). Die Anrede bleibt „du“.
 - **Umbruch und Leerraum:** Das Musterbeispiel darf über zwei Seiten umbrechen (2026-12-14). Leerraum, weil eine Aufgabe geschlossen auf die nächste Seite rückt, und Leerraum nach der letzten Aufgabe sind in Ordnung.
 - **Trainingsaufgaben** (aus dem Export, unverändert): unrunde Zwischenrechnungen (2026-12-08); Lösungen von Ableseaufgaben als „≈ Wert“ ohne Toleranzangabe (2026-12-08); Lückentext-Antworten über der Karofläche (2026-12-16); Ergebnisschablone „$+$ ___ $x^2$“ auch bei negativem Koeffizienten; Formulierung „Das Betriebsoptimum beträgt … ME“ (2026-12-16); Entscheidungsfragen nur zum Ankreuzen, ohne eigene Begründung, auch wenn das Lernziel „begründen“ nennt (2026-12-17); zwei Trainingsaufgaben mit denselben Teilfragen in derselben Reihenfolge, wenn der Pool nur diese Form kennt und die Aufgaben verschiedene Fälle abdecken (Rangkriterium, 2026-12-17).

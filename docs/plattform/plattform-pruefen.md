@@ -35,7 +35,7 @@ Schwere: **kritisch** (falsch, Sackgasse), **wichtig** (Umweg, Missverständnis,
 
 ## Entschieden, nicht melden
 
-- **Test:** 10 Fragen je Check; „Ich will mich prüfen“ führt über die Liste der Checks (2026-12-30). Rückmeldungen benennen den Fehler und erklären die richtige Antwort nicht (2026-12-31).
+- **Test:** 10 Fragen je Check; „Ich will mich prüfen“ führt über die Liste der Checks (2026-12-30). Rückmeldungen zeigen die richtige Antwort, ohne Erklärung und ohne Fehlertext (2027-01-01).
 - **Check-Name** steht am Handy nicht auf der Karte, auch nicht vor dem Teststart: Man kommt aus dem Check, und die Karten sind voll genug (2026-12-31).
 - **Training:** „Lösungen zeigen“ liefert Zahlen ohne Lösungsweg, das Beispiel lässt sich jederzeit einblenden (2026-12-31).
 - **Startseite:** Von den Antworten führt kein Link zur Übersicht des Lernbereichs; sie beantworten eine konkrete Frage, die Übersicht steht in der Navigation (2026-12-31).

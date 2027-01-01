@@ -43,7 +43,7 @@ export function vorrat(check, fragen, behauptungen) {
     key: `t${i}`,
     bau: () => {
       const q = fassung(f);
-      return { art, vorne: { frage: q.frage }, hinten: { antwort: q.antworten[0], falsch: q.antworten[1], fehler: q.fehler?.[0] || "" } };
+      return { art, vorne: { frage: q.frage }, hinten: { antwort: q.antworten[0] } };
     },
   });
   // Rechenfragen haben Zahlenfassungen. Gibt es davon kaum welche, trägt „Anwenden“ alle Testfragen.
@@ -56,11 +56,11 @@ export function vorrat(check, fragen, behauptungen) {
     key: `b${i}`,
     bau: () => ({ art: "fehler", vorne: { behauptung: b.behauptung }, hinten: { erklaerung: b.erklaerung } }),
   }));
-  fehler.push(...test.filter(({ f }) => f.fehler?.[0]).map(({ f, i }) => ({
+  fehler.push(...test.map(({ f, i }) => ({
     key: `f${i}`,
     bau: () => {
       const q = fassung(f);
-      return { art: "fehler", vorne: { frage: q.frage, falsch: q.antworten[1] }, hinten: { antwort: q.antworten[0], fehler: q.fehler[0] } };
+      return { art: "fehler", vorne: { frage: q.frage, falsch: q.antworten[1] }, hinten: { antwort: q.antworten[0] } };
     },
   })));
   return { wissen, anwenden, fehler };
@@ -71,11 +71,7 @@ function fassung(f) {
   if (!f.vorlage || !f.varianten?.length) return f;
   const zeile = f.varianten[zufall(f.varianten.length)];
   const fuelle = (s) => s.replace(/\[\[(\w+)\]\]/g, (_, name) => zeile[name] ?? "");
-  return {
-    frage: fuelle(f.vorlage.frage),
-    antworten: f.vorlage.antworten.map(fuelle),
-    fehler: Array.isArray(f.vorlage.fehler) ? f.vorlage.fehler.map(fuelle) : f.fehler,
-  };
+  return { frage: fuelle(f.vorlage.frage), antworten: f.vorlage.antworten.map(fuelle) };
 }
 
 /* ───────── Stand eines Checks ───────── */

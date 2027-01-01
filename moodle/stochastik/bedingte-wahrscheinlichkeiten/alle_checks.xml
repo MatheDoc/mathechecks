@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit von \(A\) unter der Bedingung \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und betrachtetes Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit von \(A\) und \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit Schnittmenge verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit von \(A\) oder \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit Vereinigungsmenge verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und betrachtetes Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Wort ‚unter‘ fälschlich als Schnittmenge gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit als Oder-Ereignis gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit von \(A\) unter der Bedingung, dass \(B\) nicht eintritt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung, Ereignis und Komplement vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass weder \(A\) noch \(B\) eintritt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Komplement der Bedingung fälschlich auf beide Ereignisse übertragen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass \(A\) oder \(B\) eintritt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit Vereinigungsmenge verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Komplement dem betrachteten Ereignis statt der Bedingung zugeordnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_B(\overline{A})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und betrachtetes Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Eintreten von B fälschlich durch sein Komplement ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\) tritt nicht ein und \(B\) tritt ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Komplement dem falschen Ereignis zugeordnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\) oder \(B\) tritt nicht ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge als Oder-Verknüpfung gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(B\) tritt unter der Bedingung \(A\) nicht ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gemeinsames Ereignis mit bedingter Wahrscheinlichkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vereinigung mit Schnittmenge verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Oder-Ereignis als bedingte Wahrscheinlichkeit gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)-P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Fall ‚beides‘ fälschlich ausgeschlossen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Mindestens eines der Ereignisse \(A\) und \(B\) tritt ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die abgezogene Schnittmenge nicht berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Beide Ereignisse treten ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenz fälschlich als Schnittmenge gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Keines der beiden Ereignisse tritt ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenz fälschlich als Gegenereignis der Vereinigung gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cup\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Weder noch‘ als Vereinigung der Gegenereignisse gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Gegenereignisse durch die ursprünglichen Ereignisse ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Weder noch‘ mit ‚mindestens eines‘ verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass \(B\) nicht eintritt, unter der Bedingung \(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rollen von \(A\) und \(B\) vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass \(A\) und \(B\) nicht eintreten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit dem gemeinsamen Gegenereignis verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass \(A\) nicht eintritt oder \(B\) eintritt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit als Oder-Ereignis gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Und‘ als Vereinigung gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gemeinsames Ereignis mit einer Bedingung verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)+P(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelwahrscheinlichkeiten ohne Korrektur addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -587,19 +587,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A})=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert des A-Astes unverändert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A})=1{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit zu 1 addiert statt von 1 abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A})=0{,}09\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwahrscheinlichkeiten multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -640,19 +640,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)=0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadwerte multipliziert statt Endwert durch ersten Ast zu teilen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)=0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadwerte addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittwahrscheinlichkeit vom ersten Ast abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -693,19 +693,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert des B-Astes übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})=1{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zu 1 addiert statt von 1 abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})=0{,}04\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Wert des B-Astes mit sich selbst multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -746,19 +746,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Trotz Unabhängigkeit die Gegenwahrscheinlichkeit eingesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}16\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeiten trotz Unabhängigkeit multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_{\overline{A}}(B)=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeit mit sicherem Eintreten verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -799,19 +799,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=1{,}05\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadwahrscheinlichkeiten addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}55\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den zweiten Astwert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -852,19 +852,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Statt desselben Astwerts die Gegenwahrscheinlichkeit 0,75 als B-Ast nach A verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}0375\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endwert und Astwert multipliziert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endwert und Astwert addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -905,19 +905,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste und zweite Pfadwahrscheinlichkeit addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweite Pfadwahrscheinlichkeit von der ersten abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die bedingte Wahrscheinlichkeit übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -958,19 +958,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}42\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kleineren Endwert vom größeren subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}0784\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endwahrscheinlichkeiten multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit der korrekten Summe angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1011,19 +1011,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap\overline{B})=1{,}04\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endwahrscheinlichkeit zum A-Ast addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap\overline{B})=0{,}192\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>A-Ast und bekannten Endwert multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap\overline{B})=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingten Astwert statt Endwahrscheinlichkeit angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1064,19 +1064,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=0{,}8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Wahrscheinlichkeit des zweiten Astes übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1122,19 +1122,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_B(A)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und betrachtetes Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwert mit Endwahrscheinlichkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwert als Vereinigungswahrscheinlichkeit gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1175,19 +1175,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwahrscheinlichkeiten addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den zweiten Astwert abgelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1228,19 +1228,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}01\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endwahrscheinlichkeiten multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur einen der beiden B-Pfade berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1281,19 +1281,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}05\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnitt- und Bedingungswahrscheinlichkeit multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}45\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeiten addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Schnittwahrscheinlichkeit übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1334,19 +1334,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, denn \(0{,}4\neq0{,}1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungleiche bedingte Wahrscheinlichkeiten als Unabhängigkeit gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(0{,}4+0{,}1\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe zweier Äste verschiedener Knoten fälschlich mit \(1\) verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, denn beide Werte sind größer als \(0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeit mit „beides ist möglich“ verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1387,19 +1387,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn beide Werte sind gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(0{,}3+0{,}3\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe zweier Äste verschiedener Knoten fälschlich mit \(1\) verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, denn \(A\) und \(B\) schließen sich aus.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeit mit gegenseitigem Ausschluss verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1440,19 +1440,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Schnitt von A und B berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Pfad außerhalb beider Ereignisse berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alle vier Pfade statt der drei zur Vereinigung gehörenden addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1493,19 +1493,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwahrscheinlichkeit als Endwahrscheinlichkeit des Pfades gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung mit dem Gegenereignis verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit als Gesamtwahrscheinlichkeit gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1546,19 +1546,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endwahrscheinlichkeit mit zweitem Astwert verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_B(\overline{A})=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Endwahrscheinlichkeit als umgekehrte bedingte Wahrscheinlichkeit gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cup B)=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfad als Vereinigung statt Schnitt gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1599,19 +1599,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den B-Pfad nach A berechnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den B-Pfad nach dem Gegenereignis berechnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden bedingten Wahrscheinlichkeiten addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1657,19 +1657,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}16\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Innere Felder subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}0336\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Innere Felder multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltensumme stets mit 1 gleichgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1710,19 +1710,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}55\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld zur Zeilensumme addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}06\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld mit Zeilensumme multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bekanntes inneres Feld übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1763,19 +1763,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap\overline{B})=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld zur Spaltensumme addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap\overline{B})=0{,}21\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld mit Spaltensumme multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap\overline{B})=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bekanntes Feld unverändert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1816,19 +1816,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Innere Felder subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}0375\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Innere Felder multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit der korrekten Spaltensumme angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1869,19 +1869,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittfeld von der falschen Randwahrscheinlichkeit abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten addiert und Schnittfeld ebenfalls addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}2925\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwerte multipliziert, obwohl die Unabhängigkeit nicht gegeben ist</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1922,19 +1922,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld zur Spaltensumme addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}0825\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld mit Spaltensumme multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bekanntes inneres Feld übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -1975,19 +1975,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den kleineren Randwert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2028,19 +2028,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Randwert \(P(\overline{B})\) übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2081,19 +2081,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert und Schnittwahrscheinlichkeit multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert und Schnittwahrscheinlichkeit addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittwahrscheinlichkeit unverändert als Randwert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2134,19 +2134,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=P(A)+P(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produktregel durch Addition ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=P(A)-P(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produktregel durch Subtraktion ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=1-P(A)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittwahrscheinlichkeit mit Gegenwahrscheinlichkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2192,19 +2192,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)=0{,}08\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld als Vereinigungswahrscheinlichkeit gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}08\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld als \(A\)-Spaltensumme gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}08\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld als \(B\)-Zeilensumme gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2245,19 +2245,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A})=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(A\)-Spaltensumme dem Gegenereignis zugeordnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert als inneres Schnittfeld gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(A\)-Spaltensumme der \(B\)-Zeile zugeordnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2298,19 +2298,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}08\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur das gemeinsame Feld berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}64\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das gemeinsame Feld nicht berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}28\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur das Feld außerhalb beider Ereignisse betrachtet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2351,19 +2351,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden Felder subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}06\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden Felder multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur das Feld 0,3 von 1 abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2404,19 +2404,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}048\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeit multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}52\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeit addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld direkt als bedingte Wahrscheinlichkeit abgelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2457,19 +2457,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}045\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeit multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Durch \(P(A)\) statt durch den Rand der Bedingung \(B\) geteilt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld ohne Division übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2510,19 +2510,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, denn \(0{,}08\) ist nicht null.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeit mit „beides ist zugleich möglich“ verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(0{,}6\neq0{,}2\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Wahrscheinlichkeiten für Unabhängigkeit verlangt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, denn \(0{,}08&lt;0{,}6\cdot0{,}2\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kleinere statt gleiche Schnittwahrscheinlichkeit als Kriterium verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2563,19 +2563,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})=0{,}15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld und \(A\)-Randwert multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})=0{,}8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld und \(A\)-Randwert addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld direkt als bedingte Wahrscheinlichkeit übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2616,19 +2616,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(0{,}4\neq0{,}5\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Wahrscheinlichkeiten für Unabhängigkeit verlangt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(0{,}2\) ist nicht null.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeit mit gegenseitigem Ausschluss verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, denn \(0{,}2&lt;0{,}4\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stets erfüllte Ungleichung als Kriterium verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2669,19 +2669,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}108\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld und Randwert multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}78\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld und Randwert addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}18\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld ohne Division übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2727,19 +2727,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_B(A)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil einer Gruppe als Anteil aller gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2780,19 +2780,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil aller als Anteil einer Gruppe gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_B(A)=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil aller als Anteil einer Gruppe gelesen, Bedingung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>zweites Merkmal übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2833,19 +2833,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil einer Gruppe als Anteil aller gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2886,19 +2886,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)=0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>„insgesamt“ als Pfadende gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)=0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>„insgesamt“ als Anteil einer Gruppe gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ereignisse verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2939,19 +2939,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und bedingtes Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cap B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadende mit einer Stufe verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>egal, beides ist direkt möglich</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Übersehen, dass sonst die Astwerte nicht gegeben sind</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -2992,19 +2992,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>bedingte Wahrscheinlichkeit statt Pfadende</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur erste Stufe</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}01\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>mit Gegenwahrscheinlichkeit 0,1 multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3045,19 +3045,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}09\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnitt statt bedingte Wahrscheinlichkeit</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}11\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>subtrahiert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}018\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>multipliziert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3098,19 +3098,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, beide Wahrscheinlichkeiten sind stets gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P_A(B)\) und \(P_B(A)\) gleichgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, wenn \(A\) und \(B\) abhängig sind.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abhängigkeit als Grund für Gleichheit</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, es gilt dann \(P_B(A)=0{,}1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit gebildet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3151,19 +3151,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(P_A(B)=P(B)=0{,}4\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P_A(B)=P(B)\) nicht als Unabhängigkeit erkannt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(0{,}4+0{,}4\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeiten fälschlich wie Gegenereignisse addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, denn \(P(A)=P(B)=0{,}4\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil auf das falsche Ereignis bezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3204,19 +3204,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>am Ast von \(A\) nach \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil aller als Anteil einer Gruppe gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>am Ast zu \(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur erstes Merkmal beachtet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>am Ast von \(\overline{A}\) nach \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>falsche Gruppe</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3262,19 +3262,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}006\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadwahrscheinlichkeiten multipliziert statt addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadwahrscheinlichkeiten gemittelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den größten Pfad berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3315,19 +3315,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\frac{0{,}2}{0{,}05}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bruch umgedreht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}05\cdot 0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Multipliziert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}2-0{,}05\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtrahiert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3368,19 +3368,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}6x+0{,}2x=0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit \(1-x\) vergessen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}6+0{,}2(1-x)=0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Stufe beim ersten Pfad vergessen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}6x\cdot 0{,}2(1-x)=0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfade multipliziert statt addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3421,19 +3421,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(B\) ist nach \(A\) und \(\overline{A}\) gleich wahrscheinlich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn \(0{,}2+0{,}2\neq1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe zweier Äste verschiedener Knoten fälschlich mit \(1\) verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, denn \(A\) und \(B\) können nicht zugleich eintreten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unabhängigkeit mit Unvereinbarkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3474,19 +3474,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Multipliziert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtrahiert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addiert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3527,19 +3527,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1-x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ast zu \(A\) nicht berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3-x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Von \(P(A)\) statt vom Rest subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}7+x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(x\) addiert statt subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3580,19 +3580,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Es folgen wieder „gelungen“ und „misslungen“.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Baum schematisch fortgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Es folgt nur noch „gelungen“.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stufe ohne Bezug zum Abbruch ergänzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Der Ast erhält die Wahrscheinlichkeit 1.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadende mit Astwahrscheinlichkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3633,19 +3633,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadwahrscheinlichkeit statt Anteil an \(B\) angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P(B)\) angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil des anderen Pfades angegeben</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3686,19 +3686,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, am Ast von \(A\) nach \(B\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P_B(A)\) mit \(P_A(B)\) verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, am ersten Ast zu \(A\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P_B(A)\) mit \(P(A)\) verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, er steht am Ende des Pfades \(A\)–\(B\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P_B(A)\) mit \(P(A\cap B)\) verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -3739,19 +3739,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den ersten Ast von 1 abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wert eines gegebenen Astes übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den zweiten Ast von 1 abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

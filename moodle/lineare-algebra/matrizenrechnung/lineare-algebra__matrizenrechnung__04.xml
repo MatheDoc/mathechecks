@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((E_2\mid A)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linke und rechte Hälfte vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((A\mid O)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einheitsmatrix durch Nullmatrix ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((A\mid A)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einheitsmatrix durch \(A\) ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>für jedes \(t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Diagonale von \(A\cdot B\) mit \(E_2\) verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(t=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintrag oben rechts mit \(1\) statt mit \(0\) gleichgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>für kein \(t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Übersehen, dass für \(t=0\) die Einheitsmatrix entsteht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}0&1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim zweiten Eintrag \(4-3\) statt \(3-4\) gerechnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}1&1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(\mathrm{I}\) nur einfach statt doppelt abgezogen: \(\mathrm{II}-\mathrm{I}\)</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}2&-1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ersten Eintrag nicht umgeformt, nur den zweiten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{II}+\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addieren von \(\mathrm{I}\) zerstört die Null vorne</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{I}\leftrightarrow\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilentausch ändert kein Vorzeichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit \(2\) statt mit \(-1\) multipliziert, ergibt \(\begin{pmatrix}0&-2\end{pmatrix}\)</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{I}+2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addiert statt abgezogen: oben rechts entsteht \(4\) statt \(0\)</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{II}-2\cdot\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Zeile verändert: die Null unten links geht verloren</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\cdot\mathrm{I}-\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor an die falsche Zeile gesetzt: oben rechts entsteht \(3\)</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse mit der negativen Matrix verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ursprüngliche Matrix statt Ergebnis abgelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E_2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linke Hälfte statt rechter Hälfte abgelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A+B=E_2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addition statt Multiplikation verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cdot B=O\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einheitsmatrix mit Nullmatrix verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A-B=E_2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtraktion statt Multiplikation verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}2&0\\0&1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Diagonaleinträge nicht invertiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}1&0\\0&2\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Diagonaleinträge nur vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}-2&0\\0&-1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenwechsel mit Invertieren verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, rechts steht dann schon die Inverse.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte ohne Einheitsmatrix links als Inverse abgelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, man muss nur die Zeilen vertauschen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilentausch beseitigt die Nullzeile nicht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, die Inverse ist dann die Nullmatrix.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nichtinvertierbarkeit mit Nullmatrix als Inverse verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, wenn kein Eintrag null ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nulleinträge für das entscheidende Kriterium gehalten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, ihre Inverse ist eine \(3\times2\)-Matrix.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vertauschte Dimension für die der Inversen gehalten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nein, denn die Inverse enthielte Brüche.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Brüche in der Inversen sind erlaubt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

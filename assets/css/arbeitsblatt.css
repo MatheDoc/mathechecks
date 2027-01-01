@@ -372,9 +372,6 @@
 
 .ab-sc > li { margin-bottom: 3mm; break-inside: avoid; }
 .ab-sc p { margin: 0; }
-/* Lösung des Abschlusschecks: Fehlvorstellung je falscher Antwort */
-.ab-sc-fehler { margin: 0.5mm 0 1.5mm; padding-left: 4mm; list-style: none; font-size: 9pt; color: #555; }
-
 .ab-teilaufgaben { list-style: lower-alpha; }
 /* Teilaufgaben wie in den eigenen Aufgaben des Blatts: „a)“, nicht fett */
 .ab-teilaufgaben > li::marker { content: counter(list-item, lower-alpha) ") "; }
@@ -441,9 +438,6 @@
     font-weight: bold;
     color: var(--ab-akzent);
 }
-/* Abschlusscheck: Die Lösung ist das Kreuz, darunter steht, was an den anderen Antworten falsch ist */
-.ab-eingeblendet--fehler::before { content: "Fehler in den anderen Antworten"; }
-.ab-eingeblendet .ab-sc-fehler { margin-top: 0; padding-left: 0; }
 .ab-eingeblendet > :last-child { margin-bottom: 0; }
 .ab-eingeblendet :is(.js-plotly-plot, .plot-container, .svg-container) { break-inside: avoid; }
 /* Kopie aus dem Lösungsblatt: so hoch wie dort gezeichnet, nicht wie die Diagramme in .ab-inhalt */

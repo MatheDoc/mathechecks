@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Daten werden zuerst nach den \(y\)-Werten sortiert.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Sortierung der Daten fälschlich als Voraussetzung angesehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Regressionsfunktion wird vorher erraten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Berechnungsergebnis statt Datengrundlage vorausgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Das Bestimmtheitsmaß wird als Datenwert eingegeben.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ausgabewert des GTR fälschlich als Eingabedatum behandelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=5x^2-3x+2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten \(a\) und \(c\) vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=2x^2+3x+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen von \(b\) nicht übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=-3x^2+2x+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten \(a\) und \(b\) vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax+b\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lineare statt quadratische Form gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax^3+bx^2+cx+d\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kubische statt quadratische Form gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=a\cdot e^{bx}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponentielle statt quadratische Form gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie passt gut.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Niedriges Bestimmtheitsmaß als gute Anpassung gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie geht durch 45 % der Punkte.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bestimmtheitsmaß fälschlich als Anteil getroffener Punkte gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie geht durch alle Punkte.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedeutung von \(R^2=1\) auf einen kleineren Wert übertragen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax+b\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lineare statt exponentielle Form gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax^2+bx+c\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadratische statt exponentielle Form gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(x)=ax^3+bx^2+cx+d\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kubische statt exponentielle Form gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>exponentielle Regression</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstante absolute Zuwächse mit konstanten Faktoren verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>kubische Regression</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne weiteren Hinweis ein unnötig komplexes Modell gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>keine Regression</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Trotz erkennbarer Struktur jede Modellierung ausgeschlossen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>lineare Regression</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstante Faktoren mit konstanten absoluten Zuwächsen verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>quadratische Regression</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne Hinweis auf eine Parabelform ein quadratisches Modell gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>keine Regression</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Trotz erkennbarer Struktur jede Modellierung ausgeschlossen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Das Regressionsmodell passt sicher schlecht.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedeutung eines hohen Bestimmtheitsmaßes umgekehrt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Regressionsfunktion ist immer linear.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gütewert fälschlich als Festlegung des Funktionstyps gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Alle Messwerte sind gleich \(1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bestimmtheitsmaß fälschlich als Messwert interpretiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Modell B</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den weiter von \(1\) entfernten Wert gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Beide gleich gut</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unterschiedliche Bestimmtheitsmaße fälschlich als gleich bewertet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Das lässt sich trotz der Werte nicht vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die direkte Vergleichbarkeit der beiden Gütewerte übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>nur den größten \(x\)-Wert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelnen Datenwert statt Gütemaß festgehalten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>nur den ersten Messpunkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelnen Messpunkt statt Gütemaß festgehalten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>den Mittelwert der \(y\)-Werte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mittelwert der Daten statt Gütemaß festgehalten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

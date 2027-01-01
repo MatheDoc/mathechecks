@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>nur innere lokale Extremstellen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randpunkte beim globalen Vergleich weggelassen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>nur die beiden Randpunkte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Innere lokale Extremstellen beim globalen Vergleich weggelassen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>alle Nullstellen von \(f\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen mit Kandidaten für globale Extremwerte verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Dort gilt immer \(f'(x)=0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randpunkte fälschlich als stationäre Stellen behandelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Dort gilt immer \(f(x)=0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randpunkte fälschlich als Nullstellen behandelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Dort liegt immer ein globales Extremum.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Jeden Randpunkt ohne Vergleich als globales Extremum angesehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>die \(x\)-Koordinaten aller Kandidaten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lage der Kandidaten statt ihrer Funktionswerte verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>nur die Werte von \(f'\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigungen statt Funktionswerte verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>nur die Werte von \(f^{\prime\prime}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Krümmungswerte statt Funktionswerte verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>bei \(x=-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linken Randwert \(1\) statt des größeren rechten Randwerts \(4\) gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>bei \(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lokales und globales Minimum bei \(0\) mit dem Maximum verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>bei \(x=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Funktionswerte bei \(1\) und \(-1\) ohne Randvergleich gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(4\) bei \(x=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Randwerte verglichen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\) bei \(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größte Stelle statt größten Funktionswert gewählt und Stelle und Wert vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\) bei \(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linken Randwert ohne Vergleich gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>ein globales Minimum \(-4\) bei \(x=-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert als globales Minimum behandelt, obwohl \(f(x)\to-\infty\) gilt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>ein globales Maximum \(-4\) bei \(x=-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kleineren Randwert fälschlich als globales Maximum gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>kein globaler Extremwert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorhandenes Scheitelmaximum bei \(x=2\) übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, es ist \(-\infty\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(-\infty\) fälschlich als angenommenen Funktionswert behandelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, es liegt am linken Rand.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unendlichkeitsverhalten ignoriert und den Rand pauschal gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ja, es liegt im Inneren des Intervalls.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneren Tiefpunkt trotz unbeschränkt fallender Werte als globales Minimum angesehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>ein globales Maximum bei \(x=0\), aber kein globales Minimum</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minimum und Maximum der nach oben geöffneten Parabel vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>ein globales Minimum und Maximum bei \(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unbeschränktes Wachstum fälschlich als angenommenes Maximum bei \(0\) behandelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>weder Minimum noch Maximum</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das angenommene Minimum bei \(0\) übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-1\) und \(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randstellen vergessen und Lösung außerhalb des Intervalls verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-1\), \(0\), \(3\) und \(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lösung außerhalb des Intervalls nicht aussortiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>nur \(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randstellen vergessen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>globales Maximum \(5\), globales Minimum \(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert als Minimum gewählt, obwohl die Funktionswerte unter jede Grenze fallen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>globales Minimum \(1\), kein globales Maximum</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Verhalten für \(x\to\infty\) mit wachsenden Funktionswerten verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>weder ein globales Maximum noch ein globales Minimum</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus der unbeschränkten Seite geschlossen, dass auch das Maximum fehlt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

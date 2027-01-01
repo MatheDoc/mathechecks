@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(6\times3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen und Spalten vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(3\times3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte nicht mitgezählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(6\times6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Dimensionen verdoppelt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(O\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einheitsmatrix durch Nullmatrix ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchtes Ergebnis bereits eingesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Matrix \(A\) doppelt statt Einheitsmatrix</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{I}+2\cdot\mathrm{III}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addiert statt abgezogen: oben rechts entsteht \(4\) statt \(0\)</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{I}-2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Zeile verwendet: oben rechts entsteht \(-4\), und die Null daneben geht verloren</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{III}-2\cdot\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Zeile verändert: die Nullen in \(\mathrm{III}\) gehen verloren</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{III}-\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(\mathrm{I}\) nur einfach abgezogen, vorne entsteht keine Null</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\mathrm{I}-3\cdot\mathrm{III}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Zeile verändert: \(\mathrm{I}\) statt \(\mathrm{III}\)</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(3\cdot\mathrm{III}-\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor an die falsche Zeile gesetzt, vorne entsteht keine Null</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}*&0&0\\ *&*&0\\ *&*&*\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Obere statt untere Einträge eliminiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}0&*&*\\0&*&*\\0&0&*\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ersten Diagonaleintrag fälschlich zu null gemacht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}*&*&0\\0&*&0\\0&0&0\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Dritten Diagonaleintrag fälschlich als null vorausgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nur den linken Diagonaleintrag durch \(-1\) teilen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenumformung nicht auf die rechte Hälfte angewendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die dritte Spalte mit \(-1\) multiplizieren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenoperation statt Zeilenoperation verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die dritte Zeile zur ersten addieren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Diagonaleintrag nicht normiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Als letzte Spalte von \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur eine Spalte statt der ganzen Inversen abgelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Als linke Hälfte \(E_3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einheitsmatrix statt Inverse abgelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Als Hauptdiagonale von \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur Diagonaleinträge statt der Matrix abgelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintrag außerhalb der Diagonale für einen Diagonaleintrag gehalten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenindex als Wert verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenindex als Wert verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>In der rechten Hälfte tritt eine Null auf.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelne Null rechts fälschlich als Ausschlusskriterium verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Ein Diagonaleintrag ist vor der Normierung nicht \(1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht normierten Diagonaleintrag fälschlich als endgültiges Hindernis angesehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Eine Zeile wird getauscht.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zulässigen Zeilentausch fälschlich als Nichtinvertierbarkeit gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>3. Spalte von \(A\) mal 1. Zeile von \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeile und Spalte vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>1. Zeile von \(A\) mal 3. Spalte von \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Indizes vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>3. Zeile von \(B\) mal 1. Spalte von \(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktorreihenfolge vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

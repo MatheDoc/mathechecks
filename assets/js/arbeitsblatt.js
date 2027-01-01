@@ -22,7 +22,7 @@ import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20270102-strich";
 import { bindeCheckListe, markiereCheck } from "./modules/ui/check-liste.js?v=20261229-zeile";
-import { loesungenUmschalter } from "./modules/arbeitsblatt-loesungen.js?v=20261230-loesung";
+import { loesungenUmschalter } from "./modules/arbeitsblatt-loesungen.js?v=20270101-ohne-fehlertext";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";
 
 const body = document.body;
@@ -470,16 +470,7 @@ async function test(host) {
         li.appendChild(opts);
         ol.appendChild(li);
         const pos = reihenfolge.indexOf(0);
-        const eintrag = el("li", null, `${"ABCD"[pos]})&nbsp;${f.antworten[0]}`);
-        // Zu jeder falschen Antwort die Fehlvorstellung (Test-Feld `fehler`, gehört zu antworten[1…]).
-        if (Array.isArray(f.fehler) && f.fehler.length) {
-            const diag = el("ul", "ab-sc-fehler");
-            reihenfolge.forEach((k, p) => {
-                if (k > 0 && f.fehler[k - 1]) diag.appendChild(el("li", null, `${"ABCD"[p]}) ${f.fehler[k - 1]}`));
-            });
-            eintrag.appendChild(diag);
-        }
-        lsg.appendChild(eintrag);
+        lsg.appendChild(el("li", null, `${"ABCD"[pos]})&nbsp;${f.antworten[0]}`));
     });
     host.appendChild(ol);
     loesungen.push({ titel, el: lsg, art: "test", ort: host });

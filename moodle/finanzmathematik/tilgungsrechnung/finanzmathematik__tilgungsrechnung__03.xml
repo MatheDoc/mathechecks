@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_k = K_0 - k \cdot A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ignoriert alle Zinsen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_k = K_0 \cdot q^k - k \cdot A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Annuitäten müssen aufgezinst werden</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_k = K_0 - \dfrac{A \cdot (q^k - 1)}{q - 1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Darlehen muss aufgezinst werden</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_k = K_0 - k \cdot T_1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Tilgungen wachsen mit \(q\), sind also nicht konstant</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_k = K_0 \cdot q^k - T_1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Es werden alle bisherigen Tilgungen abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_k = K_0 - T_1 \cdot q^k\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Es werden alle Tilgungen summiert, nicht nur die letzte</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Summe der gezahlten Annuitäten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ist der zweite Term der Formel</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Zinsen des Jahres \(k\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zinsen eines Jahres sind viel kleiner</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Restschuld nach \(k\) Jahren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Restschuld ist die Differenz beider Terme</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Summe der Zinsen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Es sind Annuitäten, nicht nur Zinsen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Restschuld</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Restschuld ergibt sich erst durch Subtraktion</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Den Barwert aller Annuitäten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Es ist ein Endwert (aufgezinst), kein Barwert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(Z_{k+1} = A \cdot \frac{p}{100}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zinsen beziehen sich auf die Schuld</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(Z_{k+1} = K_0 \cdot \frac{p}{100}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das wären die Zinsen des ersten Jahres</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(Z_{k+1} = RK_k - A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ist keine Zinsberechnung</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(T_{k+1} = A + Z_{k+1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zinsen werden abgezogen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(T_{k+1} = RK_k - Z_{k+1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Von der Annuität, nicht von der Restschuld</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(T_{k+1} = Z_{k+1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Tilgung und Zinsen sind verschieden</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die letzte Annuität weicht wegen der Rundung meist etwas von \(A\) ab</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_{n-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Zinsen des letzten Jahres fehlen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_{n-1} \cdot \frac{p}{100}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das sind nur die Zinsen, die Tilgung fehlt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil im letzten Jahr keine Zinsen anfallen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Auch im letzten Jahr wird die Restschuld verzinst</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil sich der Zinssatz im letzten Jahr ändert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Zinssatz bleibt gleich</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wegen eines Rechenfehlers im Plan</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Abweichung ist eine Folge der Rundung, kein Fehler</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil der Tilgungsplan falsch ist</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Plan ist korrekt, nur aufwendig</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil die Formel genauer ist als der Plan</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Plan mit Rundung ist der eigentliche Vertrag; die Formel weicht um Cent ab</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Man darf den Plan nicht verwenden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beides ist zulässig</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_n = A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach der letzten Zahlung ist die Schuld getilgt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_n = K_0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Schuld ist am Ende null</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_n = Z_n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zinsen sind Teil der letzten Annuität, keine Restschuld</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit von \(A\) unter der Bedingung \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und betrachtetes Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit von \(A\) und \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit Schnittmenge verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit von \(A\) oder \(B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit Vereinigungsmenge verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und betrachtetes Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Wort ‚unter‘ fälschlich als Schnittmenge gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit als Oder-Ereignis gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit von \(A\) unter der Bedingung, dass \(B\) nicht eintritt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung, Ereignis und Komplement vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass weder \(A\) noch \(B\) eintritt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Komplement der Bedingung fälschlich auf beide Ereignisse übertragen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass \(A\) oder \(B\) eintritt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit Vereinigungsmenge verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Komplement dem betrachteten Ereignis statt der Bedingung zugeordnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_B(\overline{A})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung und betrachtetes Ereignis vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Eintreten von B fälschlich durch sein Komplement ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\) tritt nicht ein und \(B\) tritt ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Komplement dem falschen Ereignis zugeordnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\) oder \(B\) tritt nicht ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge als Oder-Verknüpfung gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(B\) tritt unter der Bedingung \(A\) nicht ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gemeinsames Ereignis mit bedingter Wahrscheinlichkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vereinigung mit Schnittmenge verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Oder-Ereignis als bedingte Wahrscheinlichkeit gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)-P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Fall ‚beides‘ fälschlich ausgeschlossen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Mindestens eines der Ereignisse \(A\) und \(B\) tritt ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die abgezogene Schnittmenge nicht berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Beide Ereignisse treten ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenz fälschlich als Schnittmenge gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Keines der beiden Ereignisse tritt ein</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenz fälschlich als Gegenereignis der Vereinigung gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cup\overline{B})\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Weder noch‘ als Vereinigung der Gegenereignisse gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Gegenereignisse durch die ursprünglichen Ereignisse ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Weder noch‘ mit ‚mindestens eines‘ verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass \(B\) nicht eintritt, unter der Bedingung \(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rollen von \(A\) und \(B\) vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass \(A\) und \(B\) nicht eintreten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit dem gemeinsamen Gegenereignis verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Wahrscheinlichkeit, dass \(A\) nicht eintritt oder \(B\) eintritt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit als Oder-Ereignis gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>‚Und‘ als Vereinigung gelesen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gemeinsames Ereignis mit einer Bedingung verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)+P(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelwahrscheinlichkeiten ohne Korrektur addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

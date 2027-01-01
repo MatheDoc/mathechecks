@@ -20,7 +20,7 @@ Das Skript ist durch Kommentarblöcke in vier Abschnitte geteilt.
 
 - `fassung(q)`: wie in den anderen Hüllen (Variante ziehen).
 - `einzelnBeurteilbar(q)`: nimmt Fragen heraus, die ihre Auswahl vergleichen („Welcher der vier Graphen …“) und sich mit einer einzelnen Antwort nicht beurteilen lassen (`BRAUCHT_AUSWAHL`).
-- `zieheZettel(check, benutzt, gesehen, falsch)`: Frage wählen (selten gesehene bevorzugt), eine Antwort zeigen. Bei `falsch` einen der drei Distraktoren, dazu die Stufe 2, die Korrektur: Auswahl sind die richtige Antwort und die beiden übrigen Distraktoren. Der `fehler`-Text des gezeigten Distraktors ist die Auflösung.
+- `zieheZettel(check, benutzt, gesehen, falsch)`: Frage wählen (selten gesehene bevorzugt), eine Antwort zeigen. Bei `falsch` einen der drei Distraktoren, dazu die Stufe 2, die Korrektur: Auswahl sind die richtige Antwort und die beiden übrigen Distraktoren.
 - `baueStapel(checks, benutzt, gesehen, n, folge)`: 12 Zettel, Checks aus `folge` (`Stoff.reihum`, läuft über die Stapel einer Sitzung weiter, sodass bei mehr als 12 Checks der nächste Stapel die übrigen bringt), 5 bis 7 davon falsch.
 - `bewerteUrteil`, `bewerteStufe2`, `maxPunkte`, `rang`: Wertung.
 - `tafel(zuege)`, `quoten(t)`, `tendenz(t)`: Vier-Felder-Tafel der eigenen Korrektur in der Reihenfolge `[A∩B, A∩B̄, Ā∩B, Ā∩B̄]` (A: Antwort falsch, B: angestrichen; Aufbau wie in `docs/inhalte.md`), daraus $P_A(B)$, $P_{\overline{A}}(B)$, $P_B(A)$ und die Tendenz streng/milde.
@@ -35,7 +35,7 @@ Die Logik ist am Dateiende als `module.exports` verfügbar; Teil 2 bis 4 laufen 
 | (Menü) | Regeln und gewählter Stoff (nur Anzeige) | `neuerStapel()` |
 | `urteil` | Zettel liegt oben: abhaken oder anstreichen | `urteile(angestrichen)` |
 | `stufe2` | nur nach richtig angestrichenem Fehler: korrigieren (richtige Antwort aus drei) | `waehle(i)` |
-| `rueck` | Rotstift am Rand (Fehlertext, richtige Antwort). Zu Recht abgehakt: läuft nach 1 s weiter, sonst wartet das Spiel | `weiter()` |
+| `rueck` | Rotstift am Rand (richtige Antwort). Zu Recht abgehakt: läuft nach 1 s weiter, sonst wartet das Spiel | `weiter()` |
 | `wechsel` | Zettel fliegt vom Stapel | Zeitgeber → `urteil` oder `beende()` |
 | `finale` | Auswertung | `zeigeFinale()` |
 
@@ -75,7 +75,7 @@ Ergebnis je Stapel über `assets/js/spielstand.js` (Format `arcade:rotstift`: Pu
 
 ## Bekannte Lücken
 
-- Die `fehler`-Texte sind nur noch Auflösung am Rand. Eine frühere Fassung ließ den Fehler unter den drei Texten der Frage benennen; das war zu schwer (zwei Texte gehören zu Antworten, die man nicht sieht, und die Texte sind knappe Autorennotizen) und ist gestrichen. In der Finanzmathematik sind die Texte Korrekturhinweise statt Fehlerbenennungen, einzelne sind vage („Vorzeichenfehler“).
+- Die `fehler`-Texte werden nicht angezeigt (seit 2027-01-01): Der Fehler lässt sich nicht klar zuordnen. Eine frühere Fassung ließ den Fehler unter den drei Texten der Frage benennen; das war zu schwer (zwei Texte gehören zu Antworten, die man nicht sieht, und die Texte sind knappe Autorennotizen) und ist gestrichen. In der Finanzmathematik sind die Texte Korrekturhinweise statt Fehlerbenennungen, einzelne sind vage („Vorzeichenfehler“).
 - `BRAUCHT_AUSWAHL` ist eine Heuristik über den Wortlaut. Sauberer wäre eine Kennzeichnung in den Testdateien. Nicht erfasst ist z. B. Differentialrechnung Check 6, Frage 4 („An welcher Stelle verläuft der Graph am steilsten?“).
 - 12 Zettel sind für die Quoten der Vier-Felder-Tafel eine kleine Stichprobe; die Auswertung sagt das und bietet die Tafel über alle Stapel an.
 - Je Check fällt in einem Stapel höchstens ein Zettel an, wenn viele Checks gewählt sind; die Liste „Hier nachlegen“ beruht dann auf einzelnen Fehlurteilen.

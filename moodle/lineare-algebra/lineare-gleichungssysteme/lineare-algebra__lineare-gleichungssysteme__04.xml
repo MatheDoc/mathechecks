@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullzeilen statt Nicht-Nullzeilen gezählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alle Zeilen gezählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht-Nullzeilen übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie erhöht beide Ränge.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Seite der Widerspruchszeile in \(A\) mitgezählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie erhöht nur \(\operatorname{rg}(A)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spalte hinter dem Strich nicht berücksichtigt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie verändert keinen Rang.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht-Nullzeile der erweiterten Matrix übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenzahl angenommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spalte hinter dem Strich mitgezählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nicht bestimmbar</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenzahl von \(A\) nicht genutzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)&lt;n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für unendlich viele Lösungen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A)&lt;\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für keine Lösung</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A)&gt;\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Für eine Erweiterung unmögliche Rangrelation</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für genau eine Lösung</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A)&lt;\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für keine Lösung</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A\mid y)&lt;\operatorname{rg}(A)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Für eine Erweiterung unmögliche Rangrelation</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für genau eine Lösung</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)&lt;n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für unendlich viele Lösungen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\operatorname{rg}(A)&gt;n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rang einer Matrix kann ihre Spaltenzahl nicht übersteigen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Ränge übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Unendlich viele</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vergleich mit \(n\) übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Genau drei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rang als Lösungsanzahl gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Genau eine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ranggleichheit mit Eindeutigkeit verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Ränge übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Genau zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rang als Lösungsanzahl gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>genau eine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungleiche Ränge übersehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>unendlich viele</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konsistenz fälschlich angenommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>ohne die Anzahl der Unbekannten nicht bestimmbar</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei ungleichen Rängen ist \(n\) für die Folgerung nicht nötig</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>genau zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rang als Anzahl der Lösungen gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>genau eine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Ränge als eindeutige Lösbarkeit gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rang kleiner als die Anzahl der Unbekannten als Widerspruch gedeutet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

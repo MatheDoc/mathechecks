@@ -320,7 +320,7 @@ function fassung(q) {
   if (!q.vorlage || !q.varianten || !q.varianten.length) return q;
   const zeile = q.varianten[Math.floor(Math.random() * q.varianten.length)];
   const fuelle = t => t.replace(/\[\[(\w+)\]\]/g, (p, name) => name in zeile ? zeile[name] : p);
-  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle), fehler: q.vorlage.fehler ? q.vorlage.fehler.map(fuelle) : q.fehler };
+  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle) };
 }
 /* Zieht eine Frage eines Checks: in dieser Partie noch nicht gestellt, bevorzugt selten gesehen. tabu: Schlüssel der Fragen
    dieses Sturms; sie kommen auch dann nicht noch einmal, wenn der Vorrat gerade aufgebraucht ist. */
@@ -337,7 +337,6 @@ function zieheFrage(check, benutzt, gesehen, tabu = []) {
   return {
     key, check, text: q.frage,
     antworten: ordnung.map(o => q.antworten[o]),
-    fehler: ordnung.map(o => o > 0 && q.fehler ? q.fehler[o - 1] : null),
     richtig: ordnung.indexOf(0),
   };
 }
@@ -963,11 +962,10 @@ function angriffHtml() {
       <button id="bAuf"><b>Aufhören</b><small>Stärke ${mauern} → ${mauern - n}</small></button>` : '') + '</div>'
       + `<p class="hinweis">${pause ? `Die Uhr steht. Für die nächste Mauer kommt neue Zeit dazu. Eine falsche Antwort stellt alle Mauern wieder auf und kostet dich ${ANGRIFF_VERLUST} Stärke.` : 'Deine Antwort zählt sofort.'}</p>`;
   } else {
-    const ft = L.angriff === 'niete' && q.fehler[G.antwort];
     h += {
       erobert: `<p class="urteil gut">${mauern > 1 ? 'Alle Mauern sind' : 'Die Mauer ist'} gefallen. Das Feld gehört ${G.zwei ? name(G.amZug) : 'dir'}, mit Stärke ${BEUTE}.</p>`,
       geschwaecht: `<p class="urteil gut">Du ziehst dich zurück. Das Feld hat noch Stärke ${f.staerke}.</p>`,
-      niete: `<p class="urteil schlecht">Angriff gescheitert${kosten(L.erg, ': ')}.</p>` + (ft ? `<p class="hinweis">Dein Fehler: ${esc(ft)}</p>` : ''),
+      niete: `<p class="urteil schlecht">Angriff gescheitert${kosten(L.erg, ': ')}.</p>`,
       abgewehrt: `<p class="urteil schlecht">Zeit abgelaufen.</p><p class="hinweis">${n ? 'Alle Mauern stehen wieder' : 'Das Feld hat gehalten'}. Stärke verlierst du nicht.</p>`,
     }[L.erg.art] + '<div class="reihe"><button class="haupt" id="bWeiter">Weiter</button></div>';
   }
@@ -1012,12 +1010,8 @@ function malePanel() {
     } else {
       const L = G.letzte, E = EINSATZ[L.einsatz];
       if (L.treffer) h += `<p class="urteil gut">Treffer. ${E.name} errichtet.</p>`;
-      else {
-        const ft = q.fehler[G.antwort];
-        h += `<p class="urteil schlecht">Niete${kosten(L.erg, ': ')}.</p>`
-          + (ft ? `<p class="hinweis">Dein Fehler: ${esc(ft)}</p>` : '')
+      else h += `<p class="urteil schlecht">Niete${kosten(L.erg, ': ')}.</p>`
           + '<div class="reihe"><button class="haupt" id="bWeiter">Weiter</button></div>';
-      }
     }
     h += '</div>' + logHtml();
   } else if (G.phase === 'gegner') {

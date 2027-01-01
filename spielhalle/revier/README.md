@@ -35,7 +35,7 @@ Zu zweit (`G.zwei`, Menüwahl „Zu zweit“, `zuZweit`): Gelb (`DU`, unten) und
 | `wahl` | Feld wählen; gehört der Seite schon alles, endet die Partie (`beginneZug()`) | `waehleFeld(id)` |
 | `feld` | Karte zum Check, noch umkehrbar | `holeFrage()` oder `abwaehlen()` |
 | `frage` | Freies Feld: Antwort wählen, dann Einsatz. Angriff (`G.angriff`: `mauern`, gefallene `n`, `pause`, `rest`): je Mauer eine Frage, die Antwort zählt sofort, dabei läuft `G.uhr` (`tickeUhr()`, Balken `#uhr`); nach einer gefallenen Mauer steht sie (`pause`), man stürmt weiter oder hört auf. Darstellung in `angriffHtml()` | `waehleAntwort(i)`, `setzeEin(e)`; Angriff: `beantworteMauer()`, `stuermeWeiter()` → `naechsteMauer()`, `hoereAuf()`; Ende über `beendeAngriff(ausgang)` |
-| `rueck` | Treffer: läuft nach 1,1 s weiter, Eroberung nach 1,6 s. Sonst wartet das Spiel: Niete und gescheiterter Angriff mit richtiger Antwort und Fehlertext | `weiter()` |
+| `rueck` | Treffer: läuft nach 1,1 s weiter, Eroberung nach 1,6 s. Sonst wartet das Spiel: Niete und gescheiterter Angriff mit richtiger Antwort | `weiter()` |
 | `gegner` | Ziel der Gegenseite blinkt, dann ihr Ergebnis (nur gegen den Computer) | Zeitgeber → `nachGegner()` |
 | `finale` | Endstand auf der Karte, Auswertung als Ebene | `beende()` → `zeigeFinale()` |
 

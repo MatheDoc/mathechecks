@@ -166,7 +166,6 @@
     <h2>Niete.</h2>
     <dl>
       <dt>Richtig</dt><dd id="fbRichtig"></dd>
-      <dt>Dein Fehler</dt><dd id="fbFehler"></dd>
     </dl>
     <p class="klein" id="fbFolge"></p>
     <button class="gross" id="bWeiter">Weiter</button>
@@ -240,7 +239,7 @@ function fassung(q) {
   if (!q.vorlage || !q.varianten || !q.varianten.length) return q;
   const zeile = q.varianten[Math.floor(Math.random() * q.varianten.length)];
   const fuelle = t => t.replace(/\[\[(\w+)\]\]/g, (p, name) => name in zeile ? zeile[name] : p);
-  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle), fehler: q.vorlage.fehler ? q.vorlage.fehler.map(fuelle) : q.fehler };
+  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle) };
 }
 /* Zieht eine Frage eines Checks: in diesem Lauf noch nicht gestellt, bevorzugt selten gesehen. */
 function zieheFrage(check, benutzt, gesehen) {
@@ -255,7 +254,6 @@ function zieheFrage(check, benutzt, gesehen) {
   return {
     key, check, text: q.frage,
     antworten: ordnung.map(o => q.antworten[o]),
-    fehler: ordnung.map(o => o > 0 && q.fehler ? q.fehler[o - 1] : null),
     richtig: ordnung.indexOf(0),
     lesezeit: LESEZEIT_BASIS + (q.frage.length + q.antworten.join('').length) / LESEZEIT_ZEICHEN,   // Sekunden, in denen der Schwung hält
   };
@@ -386,7 +384,6 @@ function werteAus() {
     klang(140, .5, 'sawtooth', .1, 40); klang(90, .5, 'square', .06, 30);
     G.phase = 'rueckmeldung'; G.tp = 0;
     $('fbRichtig').textContent = f.antworten[f.richtig];
-    $('fbFehler').textContent = f.fehler[G.spur] || 'Diese Antwort passt nicht zur Frage.';
     $('fbFolge').textContent = geschuetzt
       ? 'Dein Schild hat die Niete abgefangen: Schwung und Energie bleiben.'
       : G.energie > 0

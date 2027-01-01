@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(m=\frac{\sum (x_i-\bar{x})^2}{\sum (x_i-\bar{x})(y_i-\bar{y})}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zähler und Nenner der Regressionsformel vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(m=\bar{y}-\bar{x}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Differenz der Mittelwerte verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(m=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (y_i-\bar{y})^2}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Im Nenner die y-Abweichungen statt der x-Abweichungen quadriert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(b=\bar{x}-m\cdot\bar{y}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x- und y-Mittelwert vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(b=\bar{y}+m\cdot\bar{x}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen vor \(m\cdot\bar{x}\) vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(b=m-\bar{x}-\bar{y}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größen ohne Bezug zur Schwerpunktgleichung subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe der x-Werte nicht durch ihre Anzahl geteilt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anzahl der Abstände statt Mittelwert verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größten x-Wert als Mittelwert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe der y-Werte nicht durch ihre Anzahl geteilt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anzahl der Werte als Mittelwert verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen mittleren Tabellenwert statt des Mittelwerts gewählt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenregel beim Multiplizieren zweier negativer Zahlen missachtet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beträge addiert statt multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abweichungen voneinander subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadrat einer negativen Zahl fälschlich negativ berechnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Betrag der Abweichung gebildet statt quadriert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abweichung ohne Quadrieren übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\frac{1}{2}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zähler und Nenner vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Nenner als Steigung übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zähler und Nenner addiert statt dividiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(13\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(m\cdot\bar{x}\) zum y-Mittelwert addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur \(\bar{y}-m\) berechnet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>durch \((0\mid0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ursprung ohne Begründung als festen Punkt angenommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>durch den ersten Datenpunkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen einzelnen Messpunkt fälschlich als sicher getroffen angesehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>durch den letzten Datenpunkt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den letzten Messpunkt fälschlich als sicher getroffen angesehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(9)=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x- und y-Koordinate des Schwerpunkts vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(0)=9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Mittelwert fälschlich als y-Achsenabschnitt verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f(4)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Mittelwert fälschlich als Nullstelle verwendet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

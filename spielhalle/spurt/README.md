@@ -32,7 +32,7 @@ Das Skript ist durch Kommentarblöcke in vier Abschnitte geteilt.
 | `frage` | Spur wählen; Schwung hält die Lesezeit, klingt danach ab | `durchstarten()` → `sprung` |
 | `sprung` | Anlauf durchs Tor | `werteAus()` |
 | `nach` | Treffer: kurz weiterlaufen | `nachFrage()` |
-| `rueckmeldung` | Niete: richtige Antwort und Fehlertext, das Spiel wartet | „Weiter“ → `nachFrage()` |
+| `rueckmeldung` | Niete: richtige Antwort, das Spiel wartet | „Weiter“ → `nachFrage()` |
 | `finale` | Auswertung | `beende()` → `zeigeFinale()` |
 
 `werteAus()` ist die zentrale Stelle für Punkte, Schwung, Energie und den Schild bei einer Niete. `nachFrage()` zählt Sektoren weiter (ein Sektor = `FRAGEN_JE_SEKTOR` Fragen; die Checks kommen gemischt aus `G.folge = Stoff.reihum(...)`, das Tempo steigt je Sektor). Eingabe (Tastatur, Karten, Zeiger), Ton (`klang`, Web Audio) und Kopfzeile (`hud`) stehen im selben Abschnitt.

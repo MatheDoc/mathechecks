@@ -51,23 +51,20 @@ def render_category(path: str) -> str:
 """
 
 
-def render_answer(text: str, correct: bool, feedback: str = "") -> str:
+def render_answer(text: str, correct: bool) -> str:
     fraction = "100" if correct else "0"
-    feedback_markup = cdata(f"<p>{html_text(feedback)}</p>") if feedback else ""
     return f"""    <answer fraction="{fraction}" format="html">
       <text>{cdata(f"<p>{html_text(text)}</p>")}</text>
       <feedback format="html">
-        <text>{feedback_markup}</text>
+        <text></text>
       </feedback>
     </answer>
 """
 
 
-def render_question(name: str, frage: str, antworten: list[str], fehler: list[str]) -> str:
+def render_question(name: str, frage: str, antworten: list[str]) -> str:
     answers = [render_answer(antworten[0], correct=True)]
-    for index, antwort in enumerate(antworten[1:]):
-        feedback = fehler[index] if index < len(fehler) else ""
-        answers.append(render_answer(antwort, correct=False, feedback=feedback))
+    answers += [render_answer(antwort, correct=False) for antwort in antworten[1:]]
 
     return f"""  <question type="multichoice">
     <name>
@@ -114,8 +111,7 @@ def render_check(source: Path, gebiet: str, lernbereich: str) -> tuple[str, int]
         antworten = frage.get("antworten")
         if not text or not isinstance(antworten, list) or len(antworten) != 4:
             raise ValueError(f"{source}: Frage {index} ist unvollständig")
-        fehler = frage.get("fehler") if isinstance(frage.get("fehler"), list) else []
-        parts.append(render_question(f"{check_id}-{index:02d}", text, antworten, fehler))
+        parts.append(render_question(f"{check_id}-{index:02d}", text, antworten))
     return "".join(parts), len(fragen)
 
 

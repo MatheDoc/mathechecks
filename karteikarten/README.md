@@ -19,7 +19,7 @@ Wiederholt wird der Check, nicht die Karte.
 |---|---|---|
 | 0 | Wissen: Recall-Fragen, Testfragen ohne Zahlenfassungen | 1 Tag |
 | 1 | Anwenden: Testfragen mit Zahlenfassungen (hat ein Check davon weniger als drei: alle Testfragen) | 3 Tagen |
-| 2 | Fehler finden: Behauptungen aus `_data/behauptungen/` (zwei je Check), dazu Testfragen mit der ersten falschen Antwort und ihrem beschriebenen Fehler | 7 Tagen |
+| 2 | Fehler finden: Behauptungen aus `_data/behauptungen/` (zwei je Check), dazu Testfragen mit der ersten falschen Antwort zum Richtigstellen (ohne Fehlertext) | 7 Tagen |
 | ab 3 | gemischt („Sitzt“) | 14, dann 30 Tagen |
 
 - **Runde:** 20 Karten aus höchstens 10 Checks, höchstens 4 je Check; zuerst Fälliges, dann Neues. Nie zwei Karten desselben Checks direkt hintereinander, außer bei nur einem Check und bei Karten, die wiederkommen. Selten gesehene Karten zuerst.

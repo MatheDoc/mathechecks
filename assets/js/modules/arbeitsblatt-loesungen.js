@@ -526,17 +526,7 @@ function fehlerEinsetzen(wurzel, loesung) {
     wurzel.append(kasten([...loesung.children]));
 }
 
-function testEinsetzen(wurzel, loesung) {
-    [...wurzel.querySelectorAll(":scope > .ab-sc > li")].forEach((li, i) => {
-        const fehler = loesung.children[i]?.querySelector(".ab-sc-fehler");
-        if (!fehler) return;
-        const box = kasten([fehler]);
-        box.classList.add("ab-eingeblendet--fehler");
-        li.append(box);
-    });
-}
-
-const EINSETZEN = { text: textLoesungEinsetzen, training: trainingEinsetzen, fehler: fehlerEinsetzen, test: testEinsetzen };
+const EINSETZEN = { text: textLoesungEinsetzen, training: trainingEinsetzen, fehler: fehlerEinsetzen, test: () => {} }; // Abschlusscheck: Die Lösung ist das Kreuz
 
 /* ---- Kopieren und umschalten ---- */
 

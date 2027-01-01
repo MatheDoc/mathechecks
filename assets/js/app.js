@@ -1,7 +1,7 @@
 import { initTrainingModule } from "./modules/training.js?v=20270102-kette";
 import { initRecallModule } from "./modules/recall.js?v=20270102-kette";
 import { initFeynmanModule } from "./modules/feynman.js?v=20270102-kette";
-import { initTestModule } from "./modules/test.js?v=20270102-kette";
+import { initTestModule } from "./modules/test.js?v=20270102-ohne-fehlertext";
 import { initCheckAnker } from "./modules/check-anker.js?v=20270102-kette";
 import { initSkriptFormeln } from "./modules/skript-formeln.js?v=20261229-formeln";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261229-zeile";

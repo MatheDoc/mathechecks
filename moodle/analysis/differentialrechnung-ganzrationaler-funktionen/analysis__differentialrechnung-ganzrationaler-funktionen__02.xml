@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(n\cdot x^n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent nicht um eins verringert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x^{n-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alten Exponenten nicht als Faktor übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((n-1)\cdot x^n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent als Faktor und als Potenz falsch verändert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstante beim Ableiten unverändert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableitung einer Konstanten mit der Ableitung von \(x\) verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=7x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstante fälschlich mit \(x\) ergänzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=5x^3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent verringert, aber nicht als Faktor übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=20x^4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent als Faktor übernommen, aber nicht verringert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=4x^3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ursprünglichen Faktor \(5\) beim Ableiten weggelassen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=6x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen beim Ableiten verloren</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=-3x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent nicht als Faktor übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=-6x^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent nicht um eins verringert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=6x^2-4x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linearen Term nicht vollständig abgeleitet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=6x^2-4+7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstante beim Ableiten beibehalten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=2x^2-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent von \(2x^3\) nicht als Faktor übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produkt fälschlich faktorweise abgeleitet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=2x-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach dem Ausmultiplizieren Konstante \(-4\) beibehalten und linearen Term \(3x\) weggelassen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=x+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent von \(x^2\) verringert, aber nicht als Faktor übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Beide Klammern getrennt ableiten und multiplizieren.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produkt fälschlich faktorweise abgeleitet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>In beiden Klammern \(x\) durch \(1\) ersetzen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableiten mit dem Einsetzen einer Stelle verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nur die erste Klammer ableiten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen Faktor beim Ableiten ignoriert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=x+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponent von \(x^2\) verringert, aber nicht als Faktor übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=2x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linearen Term \(3x\) beim Ableiten weggelassen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=x^2+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur \(3x\) abgeleitet, \(x^2\) unverändert übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Grad \(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grad beim Ableiten unverändert gelassen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Grad \(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grad um zwei statt um eins verringert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Grad \(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grad beim Ableiten erhöht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=-6x^2+2x-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term beibehalten und linearen Term nicht korrekt abgeleitet</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=6x^2+2x+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen des führenden Terms verloren</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(f'(x)=-2x^2+x+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponenten nicht als Faktoren übernommen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>

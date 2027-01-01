@@ -1,6 +1,6 @@
 // Karteikarten, Oberfläche des Prototyps: Start, Runde, Abschluss (Aufbau: karteikarten/README.md; Regeln: logik.js).
 // Der Stand liegt nur im Browser (SCHLUESSEL). „Heute“ ist ein gezählter Tag, damit sich Tage vorspulen lassen.
-import { ARTEN, SITZT, baueRunde, kartenart, lage, legeZurueck, neu, rundenChecks, rundenLaenge, schwaechster, vorrat, werteAus } from "./logik.js?v=1";
+import { ARTEN, SITZT, baueRunde, kartenart, lage, legeZurueck, neu, rundenChecks, rundenLaenge, schwaechster, vorrat, werteAus } from "./logik.js?v=2";
 import { fetchBeispielHtml } from "../assets/js/modules/beispiel-loader.js?v=20261127-venn";
 import { initSkriptVisuals, refreshSkriptTables } from "../assets/js/modules/skript-visuals.js?v=20261228-achsen";
 
@@ -236,18 +236,14 @@ const zitat = (vorne) => `<p class="kk-jemand">Jemand ${vorne.behauptung ? "beha
 function vorneHtml({ vorne }) {
   const falsch = vorne.behauptung || vorne.falsch;
   return `<div class="kk-seite">${vorne.frage ? `<p class="kk-frage">${esc(vorne.frage)}</p>` : ""}
-    ${falsch ? `${zitat(vorne)}<p class="kk-auftrag">Was ist daran falsch, und was ist richtig?</p>` : ""}</div>`;
+    ${falsch ? `${zitat(vorne)}<p class="kk-auftrag">${vorne.behauptung ? "Was ist daran falsch, und was ist richtig?" : "Das ist falsch. Was ist richtig?"}</p>` : ""}</div>`;
 }
 
 function hintenHtml({ id, vorne, hinten }) {
   const c = checkVon(id);
   let antwort = "";
   if (hinten.erklaerung) antwort = `<p class="kk-antwort__text kk-antwort__text--lang">${esc(hinten.erklaerung)}</p>`;
-  else {
-    antwort = `${vorne.falsch ? '<p class="kk-jemand">Richtig:</p>' : ""}<p class="kk-antwort__text">${esc(hinten.antwort)}</p>`;
-    if (vorne.falsch) antwort += `<p class="kk-fehler"><b>Der Fehler:</b> ${esc(hinten.fehler)}</p>`;
-    else if (hinten.fehler) antwort += `<p class="kk-fehler"><b>Typischer Fehler:</b> ${esc(hinten.falsch)} (${esc(hinten.fehler)})</p>`;
-  }
+  else antwort = `${vorne.falsch ? '<p class="kk-jemand">Richtig:</p>' : ""}<p class="kk-antwort__text">${esc(hinten.antwort)}</p>`;
   return `<div class="kk-seite kk-hinten">${vorne.frage ? `<p class="kk-frage">${esc(vorne.frage)}</p>` : ""}
     ${vorne.behauptung || vorne.falsch ? zitat(vorne) : ""}
     <div class="kk-antwort" tabindex="-1">${antwort}</div>

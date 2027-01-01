@@ -92,7 +92,7 @@
   .kringel, .haken { clip-path: inset(-12px 112% -12px -12px); }
   .an .kringel, .ab .haken { animation: zeichne .5s ease-out forwards; }
   @keyframes zeichne { to { clip-path: inset(-12px -12px -12px -12px); } }
-  .tinte mjx-container, .randnotiz mjx-container, .fall .rot mjx-container, .fall .gruen mjx-container { -webkit-text-stroke: .2px currentColor; }   /* Formeln etwas kräftiger, passend zum Text */
+  .tinte mjx-container, .randnotiz mjx-container, .fall .gruen mjx-container { -webkit-text-stroke: .2px currentColor; }   /* Formeln etwas kräftiger, passend zum Text */
   .randnotiz { margin-top: 10px; display: grid; gap: 6px; }
   .randnotiz p { font-family: var(--hand); font-weight: 500; font-size: 1.12rem; line-height: 1.4; animation: schreib .35s ease-out; }
   .randnotiz .rot { color: var(--rot); } .randnotiz .gruen { color: var(--gruen); }
@@ -184,8 +184,8 @@
   .fall .wo { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blass); }
   .fall .tinte { font-size: 1.1rem; padding: 0; display: inline; }
   .fall .durch { text-decoration: line-through; text-decoration-color: var(--rot); text-decoration-thickness: 2px; }
-  .fall .rot, .fall .gruen { font-family: var(--hand); font-weight: 500; }
-  .fall .rot { color: var(--rot); } .fall .gruen { color: var(--gruen); }
+  .fall .gruen { font-family: var(--hand); font-weight: 500; }
+  .fall .gruen { color: var(--gruen); }
   .nachlegen { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
   .nachlegen li { display: flex; gap: 10px; align-items: baseline; }
   .nachlegen a { margin-left: auto; white-space: nowrap; font-weight: 700; }
@@ -231,7 +231,7 @@ function fassung(q) {
   if (!q.vorlage || !q.varianten || !q.varianten.length) return q;
   const zeile = q.varianten[Math.floor(Math.random() * q.varianten.length)];
   const fuelle = t => t.replace(/\[\[(\w+)\]\]/g, (p, name) => name in zeile ? zeile[name] : p);
-  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle), fehler: q.vorlage.fehler ? q.vorlage.fehler.map(fuelle) : q.fehler };
+  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle) };
 }
 
 /* Lässt sich die Antwort ohne die drei anderen beurteilen? Nicht, wenn die Frage die Auswahl selbst
@@ -241,7 +241,7 @@ const einzelnBeurteilbar = q => !BRAUCHT_AUSWAHL.test(q.frage);
 
 /* Zieht eine Frage des Checks (im Stapel noch nicht gestellt, bevorzugt selten gesehen) und macht daraus
    einen Zettel mit genau einer Antwort. falsch = true zeigt einen der drei Distraktoren und legt Stufe 2 fest:
-   die Korrektur (richtige Antwort aus den drei übrigen wählen). Der fehler-Text des Distraktors ist die Auflösung. */
+   die Korrektur (richtige Antwort aus den drei übrigen wählen). */
 function zieheZettel(check, benutzt, gesehen, falsch) {
   let pool = check.fragen.map((_, i) => i).filter(i => einzelnBeurteilbar(check.fragen[i]));
   if (!pool.length) pool = check.fragen.map((_, i) => i);
@@ -252,11 +252,10 @@ function zieheZettel(check, benutzt, gesehen, falsch) {
   const i = kand[Math.floor(Math.random() * kand.length)];
   const key = check.id + '#' + i, q = fassung(check.fragen[i]);
   benutzt.add(key); gesehen[key] = (gesehen[key] || 0) + 1;
-  const z = { key, check, text: q.frage, richtig: q.antworten[0], gezeigt: q.antworten[0], istFalsch: !!falsch, fehler: null, stufe2: null };
+  const z = { key, check, text: q.frage, richtig: q.antworten[0], gezeigt: q.antworten[0], istFalsch: !!falsch, stufe2: null };
   if (falsch) {
     const d = Math.floor(Math.random() * 3);
     z.gezeigt = q.antworten[d + 1];
-    z.fehler = q.fehler ? q.fehler[d] : null;
     const o = mische([0, 1, 2, 3].filter(j => j !== d + 1));
     z.stufe2 = { optionen: o.map(j => q.antworten[j]), richtig: o.indexOf(0) };
   }
@@ -529,8 +528,7 @@ function schreibeRand(zg) {
   if (!z.istFalsch) {
     h = `<p class="gruen"><small>Fehlalarm</small>Die Antwort stimmt.</p>`;
   } else {
-    if (!zg.angestrichen) h += `<p class="rot"><small>Fehler übersehen</small>${esc(z.fehler || 'Die Antwort ist falsch.')}</p>`;
-    else if (z.fehler) h += `<p class="rot"><small>Zum Fehler</small>${esc(z.fehler)}</p>`;
+    if (!zg.angestrichen) h += `<p class="rot"><small>Fehler übersehen</small>Die Antwort ist falsch.</p>`;
     h += `<p class="gruen"><small>Richtig</small>${esc(z.richtig)}</p>`;
   }
   r.innerHTML = h; setze([r]);
@@ -670,7 +668,6 @@ function zeigeFinale() {
     if (art === 'alarm') h += `<p><span class="tinte">${esc(z.gezeigt)}</span></p><p class="gruen">Das stimmt. Du hast es angestrichen.</p>`;
     else {
       h += `<p><span class="tinte durch">${esc(z.gezeigt)}</span></p>`;
-      if (z.fehler) h += `<p class="rot">${esc(z.fehler)}</p>`;
       if (art === 's2') h += `<p class="klein">Deine Korrektur: ${esc(z.stufe2.optionen[zg.wahl])}</p>`;
       h += `<p class="gruen">Richtig: ${esc(z.richtig)}</p>`;
     }

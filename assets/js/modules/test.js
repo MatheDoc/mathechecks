@@ -122,14 +122,11 @@ function normalizeQuestion(raw, sourceIndex) {
   const antworten = Array.isArray(raw?.antworten)
     ? raw.antworten.map((item) => (typeof item === "string" ? item.trim() : "")).filter(Boolean)
     : [];
-  const fehler = Array.isArray(raw?.fehler)
-    ? raw.fehler.map((item) => (typeof item === "string" ? item.trim() : ""))
-    : [];
   if (!frage || antworten.length !== 4) return null;
   const vorlage = raw?.vorlage;
   const varianten = Array.isArray(raw?.varianten) ? raw.varianten : [];
   const hatVarianten = typeof vorlage?.frage === "string" && Array.isArray(vorlage?.antworten) && vorlage.antworten.length === 4 && varianten.length > 0;
-  return { frage, antworten, fehler, sourceIndex, ...(hatVarianten ? { vorlage, varianten } : {}) };
+  return { frage, antworten, sourceIndex, ...(hatVarianten ? { vorlage, varianten } : {}) };
 }
 
 // Fragen mit Varianten (test/README.md): je Durchlauf eine Wertezeile in die Vorlage einsetzen.
@@ -140,7 +137,6 @@ function waehleFassung(question) {
   return {
     frage: fuelle(question.vorlage.frage),
     antworten: question.vorlage.antworten.map(fuelle),
-    fehler: Array.isArray(question.vorlage.fehler) ? question.vorlage.fehler.map(fuelle) : question.fehler,
     sourceIndex: question.sourceIndex,
   };
 }
@@ -425,14 +421,11 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
           feedbackEl.innerHTML = `<strong>Richtig.</strong>`;
           feedbackEl.classList.add("is-correct");
         } else {
-          const fehlerText = entry.question.fehler?.[chosenOriginalIndex - 1] || "";
-          feedbackEl.innerHTML = fehlerText
-            ? `<strong>Leider falsch.</strong> ${escapeHtml(fehlerText)}`
-            : `<strong>Leider falsch.</strong>`;
+          feedbackEl.innerHTML = `<strong>Leider falsch.</strong>`;
           feedbackEl.classList.add("is-incorrect");
         }
-        // Schmale Bildschirme: Die Begründung liegt sonst oft unter dem Kartenfuß
-        void renderMath(feedbackEl).finally(() => feedbackEl.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+        // Schmale Bildschirme: Die Rückmeldung liegt sonst oft unter dem Kartenfuß
+        feedbackEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
       }
 
       mode = "ausgewertet";

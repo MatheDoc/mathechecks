@@ -52,19 +52,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=B\cdot A^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=A\cdot B^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Matrix invertiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=B^{-1}\cdot A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Matrix invertiert und Reihenfolge vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=A^{-1}\cdot B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=B^{-1}\cdot A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Matrix invertiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=A\cdot B^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Matrix invertiert und Reihenfolge vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -158,19 +158,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cdot X=B+C\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cdot X=C-B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cdot X=B\cdot C\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addition durch Multiplikation ersetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=(B-C)\cdot A^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse wegen der Faktorposition rechts multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=A\cdot (B-C)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit \(A\) statt mit \(A^{-1}\) multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=A^{-1}\cdot (B+C)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -264,19 +264,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=A^{-1}\cdot (B-C)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=(B+C)\cdot A^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X=(B-C)\cdot A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit \(A\) statt mit \(A^{-1}\) multipliziert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil Matrizen nie invertierbar sind.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Existenz invertierbarer Matrizen verneint</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil \(A\cdot X\) immer gleich \(X\cdot A\) ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nichtkommutativität ins Gegenteil verkehrt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil \(B\) zuerst invertiert werden muss.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse der falschen Matrix für nötig gehalten</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A^{-1}\cdot A\) berechnen und mit \(E\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Inverse, nicht die Gleichung kontrolliert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cdot X\) berechnen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktorreihenfolge der Ausgangsgleichung vertauscht</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X+A\) berechnen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addition statt Multiplikation geprüft</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -423,19 +423,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\cdot A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit zwei multipliziert statt durch zwei geteilt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Skalargleichung unnötig mit Matrixinverser gelöst</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A-2\cdot E\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Skalar fälschlich als Matrixterm subtrahiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((A+1)\cdot X=B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zahl \(1\) statt Einheitsmatrix addiert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(X\cdot (A+E)=B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(X\) auf der falschen Seite ausgeklammert</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\cdot X^2=B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe mit Produkt verwechselt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
@@ -529,19 +529,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(B\) ist invertierbar.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse der falschen Matrix vorausgesetzt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A=B\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichheit der Matrizen unnötig verlangt</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\) ist eine Nullmatrix.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullmatrix fälschlich als invertierbar angesehen</p>]]></text>
+        <text></text>
       </feedback>
     </answer>
   </question>
