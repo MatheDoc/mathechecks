@@ -53,8 +53,8 @@
         "Tipps": [
             {
                 "cue": "Bernoulli-Formel",
-                "frage": "Was berechnest du mit der Bernoulli-Formel?",
-                "response": "Wahrscheinlichkeit für genau $k$ Treffer: $P(X=k)=\\binom{n}{k}\\cdot p^k\\cdot (1-p)^{n-k}$"
+                "frage": "Wie lautet die Bernoulli-Formel für genau $k$ Treffer?",
+                "response": "$P(X=k)=\\binom{n}{k}\\cdot p^k\\cdot (1-p)^{n-k}$"
             },
             {
                 "cue": "$n$, $p$ und $k$",
@@ -825,14 +825,9 @@
                 "response": "$P(A\\cap B)$: Anteil an allen, $P_A(B)$: Anteil nur innerhalb von $A$"
             },
             {
-                "cue": "Fehlalarme bei seltenen Merkmalen",
-                "frage": "Warum kann ein Alarm trotz eines zuverlässigen Tests meistens falsch sein?",
-                "response": "seltenes Merkmal: viele Fälle ohne Merkmal, dort entstehen oft mehr Fehlalarme als echte Treffer"
-            },
-            {
-                "cue": "Test wiederholen",
-                "frage": "Ein Test schlägt manchmal falschen Alarm. Warum hilft eine zweite Prüfung?",
-                "response": "zwei Fehlalarme hintereinander sind selten, zweiter Alarm ist aussagekräftiger"
+                "cue": "wiederholte Prüfung",
+                "frage": "An welche Pfade zeichnest du im Baumdiagramm die Stufe für eine wiederholte Prüfung?",
+                "response": "weitere Stufe nur an den Pfaden, die geprüft werden"
             },
             {
                 "cue": "unbekannte Wahrscheinlichkeit",
@@ -2343,12 +2338,12 @@
             },
             {
                 "cue": "Steigung",
-                "frage": "Wie berechnest du die Steigung $m$ der Regressionsgeraden?",
+                "frage": "Wie lautet die Formel für die Steigung $m$ der Regressionsgeraden?",
                 "response": "$m=\\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{\\sum (x_i-\\bar{x})^2}$"
             },
             {
                 "cue": "y-Abschnitt",
-                "frage": "Wie berechnest du den $y$-Abschnitt $b$ der Regressionsgeraden?",
+                "frage": "Wie lautet die Formel für den $y$-Abschnitt $b$ der Regressionsgeraden?",
                 "response": "$b=\\bar{y}-m\\cdot\\bar{x}$"
             },
             {
@@ -2382,11 +2377,6 @@
                 "cue": "Ziel der Regression",
                 "frage": "Was soll bei einer Regression möglichst klein werden?",
                 "response": "möglichst kleine Summe der quadrierten Abweichungen von den Datenpunkten"
-            },
-            {
-                "cue": "Quadrieren der Abweichungen",
-                "frage": "Warum werden bei einer Regression die Abweichungen quadriert?",
-                "response": "positive und negative Abweichungen würden sich sonst aufheben"
             },
             {
                 "cue": "Gleichungssystem",
@@ -2461,11 +2451,6 @@
                 "cue": "Bestimmtheitsmaß $R^2$",
                 "frage": "Was verrät das Bestimmtheitsmaß $R^2$ über eine Regression?",
                 "response": "je näher an 1, desto besser passt die Regressionsfunktion zu den Daten"
-            },
-            {
-                "cue": "großes $R^2$ und Prognosen",
-                "frage": "Bedeutet ein großes Bestimmtheitsmaß automatisch gute Prognosen?",
-                "response": "keine Garantie: $R^2$ bewertet nur die vorhandenen Daten"
             }
         ]
     },
@@ -3529,13 +3514,8 @@
         "Tipps": [
             {
                 "cue": "Vektor der variablen Stückkosten",
-                "frage": "Wie berechnest du den Vektor der variablen Stückkosten $\\vec{k}_v$?",
+                "frage": "Wie lautet die Formel für den Vektor der variablen Stückkosten $\\vec{k}_v$?",
                 "response": "$\\vec{k}_v = \\vec{k}_R \\cdot RE + \\vec{k}_Z \\cdot ZE + \\vec{k}_E$"
-            },
-            {
-                "cue": "Umrechnung auf Endprodukte",
-                "frage": "Warum kannst du Rohstoffkosten und Fertigungskosten nicht einfach addieren?",
-                "response": "Rohstoff- und Fertigungskosten gelten für verschiedene Güter, daher erst mit $RE$ und $ZE$ auf Endprodukte umrechnen"
             },
             {
                 "cue": "variable Kosten und Erlös",
@@ -4778,11 +4758,6 @@
                 "cue": "$K_0$, $K_n$ und $n$",
                 "frage": "Wofür stehen $K_0$, $K_n$ und $n$ in der Zinseszinsformel?",
                 "response": "$K_0$: angelegter Betrag, $K_n$: Guthaben nach $n$ Jahren, $n$: Laufzeit in Jahren"
-            },
-            {
-                "cue": "Zeit bis zur Verdopplung",
-                "frage": "Wovon hängt es ab, wie lange ein Kapital bis zur Verdopplung braucht?",
-                "response": "hängt nur vom Zinssatz ab, nicht vom Startkapital: $q^n=2$"
             }
         ]
     },
@@ -4879,11 +4854,6 @@
                 "cue": "Vorschüssiger Rentenendwert",
                 "frage": "Wie lautet die Formel für den vorschüssigen Rentenendwert?",
                 "response": "$\\overline{R}_n = \\frac{r \\cdot q \\cdot (q^n - 1)}{q - 1}$"
-            },
-            {
-                "cue": "zusätzlicher Faktor $q$ bei vorschüssiger Rente",
-                "frage": "Warum ist der Endwert einer vorschüssigen Rente größer als der einer nachschüssigen?",
-                "response": "jede Rate wird ein Jahr länger verzinst"
             },
             {
                 "cue": "$r$ gesucht",
@@ -5124,18 +5094,13 @@
             },
             {
                 "cue": "Annuität",
-                "frage": "Wie berechnest du die Annuität für einen Tilgungsplan?",
-                "response": "mit der Annuitätenformel: $A = \\frac{K_0 \\cdot q^n \\cdot (q-1)}{q^n - 1}$"
+                "frage": "Wie lautet die Formel für die Annuität?",
+                "response": "$A = \\frac{K_0 \\cdot q^n \\cdot (q-1)}{q^n - 1}$"
             },
             {
                 "cue": "Restschuld am Jahresende",
                 "frage": "Wie berechnest du im Tilgungsplan die Restschuld am Jahresende?",
                 "response": "Restschuld am Jahresanfang minus Tilgung, zugleich Restschuld zu Beginn des nächsten Jahres"
-            },
-            {
-                "cue": "wachsender Tilgungsanteil",
-                "frage": "Die Annuität bleibt gleich. Warum wird der Tilgungsanteil trotzdem jedes Jahr größer?",
-                "response": "Restschuld sinkt, also weniger Zinsen und mehr Tilgung"
             }
         ]
     },
@@ -5198,8 +5163,8 @@
         "Tipps": [
             {
                 "cue": "Restschuld $RK_k$ nach $k$ Jahren",
-                "frage": "Wie berechnest du die Restschuld eines Darlehens nach $k$ Jahren?",
-                "response": "$RK_k=K_0\\cdot q^k-\\frac{A\\cdot (q^k-1)}{q-1}$: verzinstes Darlehen minus Endwert der gezahlten Annuitäten"
+                "frage": "Wie lautet die Formel für die Restschuld eines Darlehens nach $k$ Jahren?",
+                "response": "$RK_k=K_0\\cdot q^k-\\frac{A\\cdot (q^k-1)}{q-1}$"
             },
             {
                 "cue": "Zinsen und Tilgung des Folgejahres",
