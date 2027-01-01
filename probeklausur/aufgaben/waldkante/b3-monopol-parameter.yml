@@ -2,6 +2,7 @@ id: waldkante-b3-monopol-parameter
 kurz: Leichtzelt
 teil: B
 anspruch: 5
+aehnlich: [waldkante-a4-polypol-parameter, waldkante-b10-wanderhose, waldkante-a16-gummistiefel]
 einleitung: |
   Nur die Waldkante GmbH bietet ein Zelt ohne Gestänge an, das ultraleichte Modell „Hauch“ (Angebotsmonopol). Die Kosten hängen vom Stoffpreis ab. Er geht als Parameter $a$ (in GE/ME) mit $15\le a\le45$ in die Kostenfunktion ein:
   $$K_a(x)=0{,}1x^3-1{,}8x^2+ax+80$$
@@ -11,19 +12,19 @@ teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 4
     text: |
-      Ermitteln Sie in Abhängigkeit von $a$ den geringsten Kostenanstieg und deuten Sie den Einfluss des Stoffpreises.
+      Zurzeit beträgt der Stoffpreis 30 GE/ME. Berechnen Sie die gewinnmaximale Menge und den maximalen Gewinn.
     loesung: |
-      $K_a'(x)=0{,}3x^2-3{,}6x+a$, $K_a^{\prime\prime}(x)=0{,}6x-3{,}6$, $K_a^{\prime\prime\prime}(x)=0{,}6$ (1 P)
+      $G_{30}(x)=-0{,}1x^3-0{,}2x^2+60x-80$, $G_{30}'(x)=-0{,}3x^2-0{,}4x+60$ (1 P)
 
-      $0{,}6x-3{,}6=0$ ergibt $x=6$; wegen $K_a^{\prime\prime\prime}(6)=0{,}6>0$ ist der Kostenanstieg dort minimal. (1 P)
+      $G_{30}'(x)=0$ ergibt $x\approx13{,}49$; die negative Lösung entfällt. (1 P)
 
-      $K_a'(6)=10{,}8-21{,}6+a=a-10{,}8$ (1 P)
+      Wegen $G_{30}^{\prime\prime}(13{,}49)=-0{,}6\cdot13{,}49-0{,}4\approx-8{,}49<0$ liegt ein Maximum vor. (1 P)
 
-      Steigt der Stoffpreis um 1 GE/ME, wird auch der geringste Kostenanstieg um 1 GE/ME größer. (1 P)
+      Die gewinnmaximale Menge beträgt etwa 13,49 ME, der maximale Gewinn $G_{30}(13{,}49)\approx447{,}51$ GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 5
     text: |
-      Die Waldkante GmbH möchte 14 ME herstellen und verkaufen. Berechnen Sie den Wert von $a$, für den diese Menge gewinnmaximal ist, und geben Sie den zugehörigen Preis an.
+      Die Waldkante GmbH möchte 14 ME herstellen und verkaufen. Berechnen Sie den Wert von $a$, für den diese Menge gewinnmaximal ist, und geben Sie den zugehörigen Preis an.
     loesung: |
       $G_a'(x)=-0{,}3x^2-0{,}4x+90-a$, $G_a^{\prime\prime}(x)=-0{,}6x-0{,}4$ (1 P)
 
@@ -33,11 +34,11 @@ teilaufgaben:
 
       Wegen $G_a^{\prime\prime}(14)=-8{,}8<0$ liegt ein Maximum vor. (1 P)
 
-      $p(14)=62$, der Preis beträgt 62 GE/ME. (1 P)
+      $p(14)=62$, der Preis beträgt 62 GE/ME. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 3
     text: |
-      Es werden 12 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $a$ der Gewinn mindestens 400 GE beträgt.
+      Es werden 12 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $a$ der Gewinn mindestens 400 GE beträgt.
     loesung: |
       $G_a(12)=-172{,}8-28{,}8+12\cdot(90-a)-80=798{,}4-12a$ (1 P)
 

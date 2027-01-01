@@ -1,0 +1,30 @@
+id: waldkante-a12-sonnenbrille
+kurz: Sonnenbrille
+teil: A
+anspruch: 3
+einleitung: |
+  Die Sonnenbrille „Gletscherblick“ wird im Angebotspolypol verkauft. Für die Gewinnfunktion gilt
+  $$G(x)=-(x+4)\cdot(x-2)\cdot(x-10).$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 3
+    text: |
+      Geben Sie an, bei welchen Mengen die Waldkante GmbH Gewinn erzielt, und bestimmen Sie die Fixkosten.
+    loesung: |
+      Die Nullstellen von $G$ sind $-4$, 2 und 10, die negative entfällt. (1 P)
+
+      Dazwischen ist z. B. $G(6)=-10\cdot4\cdot(-4)=160>0$. Gewinn wird bei Mengen zwischen 2 ME und 10 ME erzielt. (1 P)
+
+      $G(0)=-4\cdot(-2)\cdot(-10)=-80$, die Fixkosten betragen also 80 GE. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 3
+    text: |
+      Ein Mitarbeiter behauptet: „Der Gewinn ist genau in der Mitte zwischen Gewinnschwelle und Gewinngrenze am größten.“ Untersuchen Sie, ob das für die Sonnenbrille stimmt.
+    loesung: |
+      Die Mitte zwischen 2 ME und 10 ME liegt bei 6 ME, dort ist $G(6)=-10\cdot4\cdot(-4)=160$. (1 P)
+
+      Zum Vergleich: $G(7)=-11\cdot5\cdot(-3)=165$ (1 P)
+
+      Bei 7 ME ist der Gewinn größer als in der Mitte. Die Behauptung ist falsch. (1 P)
+
+      Auch richtig: $G(x)=-x^3+8x^2+28x-80$ ausmultiplizieren, $G'(6)=-108+96+28=16$ berechnen und mit $G'(6)\neq0$ begründen, dass bei 6 ME kein Maximum liegt (je ein Punkt)

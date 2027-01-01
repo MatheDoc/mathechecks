@@ -75,7 +75,7 @@ Dieselbe Aufgabe taugt selten für beides, weil sich Zahlen und Fragestellung ä
 | beides | Teil A, dann Teil B; Richtwert 25 % der Punkte in Teil A |
 
 - **Hilfsmittel** (entschieden 2026-12-30): pragmatisch, ohne Festlegung auf ein Modell oder einen Funktionsumfang. Teil B ist alles, was von Hand unzumutbar ist: Nullstellen von Funktionen 3. Grades ohne Ausklammern, krumme Zahlen mit mehreren Nachkommastellen, fast die ganze Finanzmathematik, viele, aber nicht alle Aufgaben zur Binomialverteilung. Lösungen in Teil B nennen, wo möglich, auch einen Weg mit einfachem Taschenrechner.
-- **Der Anteil von 25 % ist fest**, keine eigene Einstellung. Weil ganze Aufgaben ausgewählt werden, trifft die Klausur ihn nur ungefähr; ein Prozentregler verspräche mehr, als er hält.
+- **Der Anteil von 25 % ist fest**, keine eigene Einstellung. Er sinkt nur, wenn Checks gewählt sind, die allein in Teil B gehören (`probeklausur/teile.yml`, 2027-01-01); reine Finanzmathematik hat keinen Teil A. Weil ganze Aufgaben ausgewählt werden, trifft die Klausur ihn nur ungefähr; ein Prozentregler verspräche mehr, als er hält.
 - **Teil A darf beides enthalten:** Aufgaben, die keinen Rechner brauchen (ablesen, deuten, begründen), und Rechnungen, die man von Hand können soll (pq-Formel, Ableiten, einfache Gleichungssysteme). Lehrkräfte sehen das verschieden; die Plattform legt sich nicht fest und mischt. Zahlen in Teil A sind so gewählt, dass die Rechnung von Hand gut aufgeht.
 - **Hypothesentests ohne Hilfsmittel** (Erfahrung 2026-12-30): gehen mit Histogramm oder Tabelle der Wahrscheinlichkeiten, mit einfachen Potenzen wie $(1-p)^3$ und mit Fragen zum Deuten und Begründen. Binomialkoeffizienten im Kopf sind zu viel (Fachautor).
 - **Teil B darf Teilaufgaben enthalten, die auch ohne Hilfsmittel lösbar sind**, etwa eine Grafik oder einen Wert deuten.
@@ -122,7 +122,7 @@ Für die Finanzmathematik fehlt damit eine Stilvorlage. Ton und Schwierigkeit ri
 
 ## Regeln für Aufgaben
 
-**Eigenständigkeit** (entschieden 2026-12-30): Die Aufgaben sind öffentlich und dürfen nicht wirken, als stammten sie aus einer Prüfung. Firma, Produkt, Szenario, Zahlen und Terme der Musterprüfungen werden nie übernommen, auch nicht abgewandelt. Standardfragen und allgemeine Anlässe (Werbekampagne) sind frei. Details und Prüfskript: `probeklausur/README.md`.
+**Eigenständigkeit** (entschieden 2026-12-30): Die Aufgaben sind öffentlich und dürfen nicht wirken, als stammten sie aus einer Prüfung. Firma, Produkt, Szenario, Zahlen und Terme der Musterprüfungen werden nie übernommen, auch nicht abgewandelt. Standardfragen und allgemeine Anlässe (Werbekampagne) sind frei. Maßstab seit 2027-01-01: Konkrete ökonomische Funktionen und Firmennamen stehen nicht 1:1 im Abitur, einzelne andere Ähnlichkeiten sind bei der Menge unvermeidbar. Details und Prüfskript: `probeklausur/README.md`.
 
 Es gilt der Skill `systemprompt-klausur` (Anrede „Sie“, unabhängig lösbare Teilaufgaben, Umgang mit Musterprüfungen, Punkte, Format). Zusätzlich:
 
@@ -135,7 +135,7 @@ Es gilt der Skill `systemprompt-klausur` (Anrede „Sie“, unabhängig lösbare
 
 ## Zusammenstellung
 
-Im Pilot erprobt: `waehle` in `probeklausur/bauen.py` bewertet alle Kombinationen ganzer Aufgaben nach Pflichtchecks, Abdeckung, Umfang, Anteil Teil A und Doppelungen und nimmt eine der besten. Umfang und Anteil werden nur ungefähr getroffen. Dafür braucht jeder Lernbereich neben den großen auch kleine Aufgaben für Teil A (4 bis 6 Punkte); gewählte Checks haben Vorrang vor der Punktzahl. Einzelne Teilaufgaben entfallen bisher nur wegen abgewählter Checks, nicht wegen der Länge. Über mehrere Lernbereiche braucht die vollständige Suche ein sparsameres Verfahren.
+Im Pilot erprobt: `waehle` in `probeklausur/bauen.py` bewertet alle Kombinationen ganzer Aufgaben nach Pflichtchecks, Abdeckung, Umfang, Anteil Teil A und Doppelungen und nimmt eine der besten. Umfang und Anteil werden nur ungefähr getroffen. Dafür braucht jeder Lernbereich neben den großen auch kleine Aufgaben für Teil A (4 bis 6 Punkte); gewählte Checks haben Vorrang vor der Punktzahl. Einzelne Teilaufgaben entfallen bisher nur wegen abgewählter Checks, nicht wegen der Länge. `bauen.py` sucht vollständig, bricht aussichtslose Kombinationen aber früh ab.
 
 Ursprünglicher Vorschlag für den Ablauf:
 

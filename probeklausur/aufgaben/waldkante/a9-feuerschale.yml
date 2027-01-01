@@ -1,0 +1,30 @@
+id: waldkante-a9-feuerschale
+kurz: Feuerschale
+teil: A
+anspruch: 3
+aehnlich: [waldkante-b2-monopol-entscheidungen]
+einleitung: |
+  Die Feuerschale „Funkenflug“ wird zu einem festen Marktpreis verkauft (Angebotspolypol). Das Diagramm zeigt die Gewinnfunktion $G$.
+
+  ![Gewinnfunktion der Feuerschale](a9-feuerschale.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
+    punkte: 2
+    text: |
+      Bestimmen Sie, wie viel Gewinn mit der Feuerschale höchstens möglich ist und welche Menge dafür hergestellt und verkauft werden muss.
+    loesung: |
+      Abzulesen ist der Hochpunkt von $G$. Der größtmögliche Gewinn beträgt rund 130 GE. (1 P)
+
+      Dafür müssen rund 10 ME hergestellt und verkauft werden. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__02]
+    punkte: 3
+    text: |
+      Vom Gewinn mit der Feuerschale möchte die Waldkante GmbH 60 GE für die Aufforstung eines Waldes spenden. Bestimmen Sie, bei welchen Mengen danach noch Gewinn übrig bleibt, und erläutern Sie Ihr Vorgehen.
+    loesung: |
+      Nach der Spende bleibt dort etwas übrig, wo der Gewinn größer als 60 GE ist. Gesucht sind also die Stellen mit $G(x)=60$. (1 P)
+
+      Abgelesen: $G(6)=60$ und $G(13)=60$ (1 P)
+
+      Dazwischen verläuft der Graph höher. Bei Mengen zwischen 6 ME und 13 ME bleibt Gewinn übrig. (1 P)
+
+      Auch richtig: den Graphen um 60 GE nach unten verschieben und die Nullstellen ablesen

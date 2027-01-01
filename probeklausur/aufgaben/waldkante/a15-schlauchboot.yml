@@ -1,0 +1,31 @@
+id: waldkante-a15-schlauchboot
+kurz: Schlauchboot
+teil: A
+anspruch: 4
+aehnlich: [waldkante-a16-gummistiefel]
+einleitung: |
+  Das Schlauchboot „Seerose“ bläst sich selbst auf. Nur die Waldkante GmbH bietet es an (Angebotsmonopol). Wie stark die Kundschaft auf den Preis achtet, ist noch nicht bekannt. Deshalb enthält die Preis-Absatz-Funktion einen Parameter $b$ mit $2\le b\le5$:
+  $$p_b(x)=-bx+60$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Sättigungsmenge in Abhängigkeit von $b$ und geben Sie an, wie sie sich verändert, wenn $b$ größer wird.
+    loesung: |
+      $-bx+60=0$ ergibt $x=\frac{60}{b}$. (1 P)
+
+      Wird $b$ größer, wird $\frac{60}{b}$ kleiner: Die Sättigungsmenge nimmt ab. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 4
+    text: |
+      Untersuchen Sie, wie der Preis, bei dem der Erlös am größten ist, von $b$ abhängt.
+    loesung: |
+      $E_b(x)=p_b(x)\cdot x=-bx^2+60x$, $E_b'(x)=-2bx+60$ (1 P)
+
+      $-2bx+60=0$ ergibt $x=\frac{30}{b}$. (1 P)
+
+      Wegen $E_b^{\prime\prime}(x)=-2b<0$ liegt ein Maximum vor. (1 P)
+
+      $p_b\left(\frac{30}{b}\right)=-b\cdot\frac{30}{b}+60=30$: Der Preis beträgt immer 30 GE/ME, er hängt nicht von $b$ ab. (1 P)
+
+      Auch richtig: Die erlösmaximale Menge liegt in der Mitte zwischen den Nullstellen 0 und $\frac{60}{b}$ von $E_b$.

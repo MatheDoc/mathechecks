@@ -1,0 +1,27 @@
+id: waldkante-a10-taschenmesser
+kurz: Taschenmesser
+teil: A
+anspruch: 2
+einleitung: |
+  Das Taschenmesser „Specht“ konkurriert mit vielen ähnlichen Modellen (Angebotspolypol). Das Diagramm zeigt die Grenzerlösfunktion $E'$ und die Grenzkostenfunktion $K'$.
+
+  ![Grenzerlös- und Grenzkostenfunktion des Taschenmessers](a10-taschenmesser.png){width=74%}
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
+    punkte: 2
+    text: |
+      Geben Sie den Marktpreis und die gewinnmaximale Menge an.
+    loesung: |
+      Der Marktpreis ist der konstante Wert von $E'$: 42 GE/ME. (1 P)
+
+      Die Graphen von $E'$ und $K'$ schneiden sich bei 13 ME, das ist die gewinnmaximale Menge. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
+    punkte: 3
+    text: |
+      Der Marktpreis sinkt auf 18 GE/ME, die Kosten bleiben gleich. Bestimmen Sie die neue gewinnmaximale Menge und begründen Sie Ihre Wahl.
+    loesung: |
+      Der neue Grenzerlös beträgt 18 GE/ME. Die Grenzkosten sind bei 1 ME und bei 9 ME genauso hoch. (1 P)
+
+      Bis 1 ME sind die Grenzkosten größer als 18 GE/ME, der Gewinn fällt. Zwischen 1 ME und 9 ME sind sie kleiner, der Gewinn steigt. (1 P)
+
+      Danach fällt er wieder. Die gewinnmaximale Menge beträgt deshalb 9 ME. (1 P)

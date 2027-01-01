@@ -3,69 +3,69 @@ kurz: Campingkocher
 teil: A
 anspruch: 3
 einleitung: |
-  Der Campingkocher „Glutnest“ hat einen patentierten Brenner, der auch bei starkem Wind funktioniert. Die Waldkante GmbH ist alleinige Anbieterin (Angebotsmonopol). Die Preis-Absatz-Funktion lautet $p(x)=-3x+66$. Für die Gewinnfunktion gilt
-  $$G(x)=-x^3+6x^2+36x-20.$$
+  Der Campingkocher „Glutnest“ hat einen patentierten Brenner, der auch bei starkem Wind funktioniert. Die Waldkante GmbH ist alleinige Anbieterin (Angebotsmonopol). Die Preis-Absatz-Funktion lautet $p(x)=-3x+132$. Für die Gewinnfunktion gilt
+  $$G(x)=-x^3+9x^2+81x-20.$$
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
     punkte: 3
     text: |
       Bestimmen Sie die Kostenfunktion $K$ und geben Sie die Fixkosten an.
     loesung: |
-      $E(x)=p(x)\cdot x=-3x^2+66x$ (1 P)
+      $E(x)=p(x)\cdot x=-3x^2+132x$ (1 P)
 
       $$
       \begin{align*}
       K(x)&=E(x)-G(x)\\
-      &=-3x^2+66x-(-x^3+6x^2+36x-20)\\
-      &=x^3-9x^2+30x+20&&\text{(1 P)}
+      &=-3x^2+132x-(-x^3+9x^2+81x-20)\\
+      &=x^3-12x^2+51x+20&&\text{(1 P)}
       \end{align*}
       $$
 
-      Die Fixkosten betragen $K(0)=20$ GE. (1 P)
+      Die Fixkosten betragen $K(0)=20$ GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
     punkte: 5
     text: |
       Berechnen Sie die Sättigungsmenge, die erlösmaximale Menge und den maximalen Erlös.
     loesung: |
-      Sättigungsmenge: $-3x+66=0$ ergibt $x=22$ ME. (1 P)
+      Sättigungsmenge: $-3x+132=0$ ergibt $x=44$ ME. (1 P)
 
-      $E(x)=p(x)\cdot x=-3x^2+66x$, $E'(x)=-6x+66$, $E^{\prime\prime}(x)=-6$ (1 P)
+      $E(x)=p(x)\cdot x=-3x^2+132x$, $E'(x)=-6x+132$, $E^{\prime\prime}(x)=-6$ (1 P)
 
-      $-6x+66=0$ ergibt $x=11$. (1 P) Wegen $E^{\prime\prime}(11)=-6<0$ liegt ein Maximum vor. Die erlösmaximale Menge beträgt 11 ME. (1 P)
+      $-6x+132=0$ ergibt $x=22$. (1 P) Wegen $E^{\prime\prime}(22)=-6<0$ liegt ein Maximum vor. Die erlösmaximale Menge beträgt 22 ME. (1 P)
 
-      $E(11)=p(11)\cdot 11=33\cdot 11=363$. Der maximale Erlös beträgt 363 GE. (1 P)
+      $E(22)=p(22)\cdot 22=66\cdot 22=1\,452$. Der maximale Erlös beträgt 1 452 GE. (1 P)
 
-      Auch richtig: Die erlösmaximale Menge liegt in der Mitte zwischen den Nullstellen 0 und 22 von $E$.
+      Auch richtig: Die erlösmaximale Menge liegt in der Mitte zwischen den Nullstellen 0 und 44 von $E$.
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 6
     text: |
       Berechnen Sie den Cournotschen Punkt und deuten Sie ihn im Sachzusammenhang.
     loesung: |
-      $G'(x)=-3x^2+12x+36$, $G^{\prime\prime}(x)=-6x+12$ (1 P)
+      $G'(x)=-3x^2+18x+81$, $G^{\prime\prime}(x)=-6x+18$ (1 P)
 
       $$
       \begin{align*}
-      -3x^2+12x+36&=0&&\text{(1 P)}\\
-      x^2-4x-12&=0\\
-      x_{1,2}&=2\pm\sqrt{4+12}=2\pm4\\
-      x_1&=6,\quad x_2=-2&&\text{(1 P)}
+      -3x^2+18x+81&=0&&\text{(1 P)}\\
+      x^2-6x-27&=0\\
+      x_{1,2}&=3\pm\sqrt{9+27}=3\pm6\\
+      x_1&=9,\quad x_2=-3&&\text{(1 P)}
       \end{align*}
       $$
 
-      Die negative Lösung entfällt. Wegen $G^{\prime\prime}(6)=-24<0$ liegt bei 6 ME ein Maximum. (1 P)
+      Die negative Lösung entfällt. Wegen $G^{\prime\prime}(9)=-36<0$ liegt bei 9 ME ein Maximum. (1 P)
 
-      $p(6)=-18+66=48$, also $C(6\mid48)$. (1 P)
+      $p(9)=-27+132=105$, also $C(9\mid105)$. (1 P)
 
-      Der Gewinn ist am größten, wenn die Waldkante GmbH den Campingkocher zu 48 GE/ME anbietet; dann werden 6 ME verkauft. (1 P)
+      Der Gewinn ist am größten, wenn die Waldkante GmbH den Campingkocher zu 105 GE/ME anbietet; dann werden 9 ME verkauft. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 4
     text: |
-      Ein Bauteil des Campingkochers wird teurer, dadurch steigen die Kosten um 21 GE je ME. Berechnen Sie, welcher Preis nun den größten Gewinn bringt.
+      Ein Bauteil des Campingkochers wird teurer, dadurch steigen die Kosten um 33 GE je ME. Berechnen Sie, welcher Preis nun den größten Gewinn bringt.
     loesung: |
-      Neue Gewinnfunktion: $G_{neu}(x)=G(x)-21x=-x^3+6x^2+15x-20$ (1 P)
+      Neue Gewinnfunktion: $G_{neu}(x)=G(x)-33x=-x^3+9x^2+48x-20$ (1 P)
 
-      $G_{neu}'(x)=-3x^2+12x+15=0$, also $x^2-4x-5=0$ mit $x_1=5$ und $x_2=-1$; die negative Lösung entfällt. (1 P)
+      $G_{neu}'(x)=-3x^2+18x+48=0$, also $x^2-6x-16=0$ mit $x_1=8$ und $x_2=-2$; die negative Lösung entfällt. (1 P)
 
-      Wegen $G_{neu}^{\prime\prime}(5)=-6\cdot5+12=-18<0$ liegt ein Maximum vor. (1 P)
+      Wegen $G_{neu}^{\prime\prime}(8)=-6\cdot8+18=-30<0$ liegt ein Maximum vor. (1 P)
 
-      $p(5)=-15+66=51$: Der Preis von 51 GE/ME bringt nun den größten Gewinn. (1 P)
+      $p(8)=-24+132=108$: Der Preis von 108 GE/ME bringt nun den größten Gewinn. (1 P)

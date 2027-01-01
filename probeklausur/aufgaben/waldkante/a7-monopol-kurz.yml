@@ -4,24 +4,24 @@ teil: A
 anspruch: 2
 einleitung: |
   Die Regenplane „Wolkenbruch“ hat eine besondere Beschichtung, die nur die Waldkante GmbH herstellen kann (Angebotsmonopol). Es gilt
-  $$p(x)=-4x+70 \qquad\text{und}\qquad G(x)=-x^3+3x^2+45x-40.$$
-  Der Gewinn ist bei 5 ME maximal.
+  $$p(x)=-4x+90 \qquad\text{und}\qquad G(x)=-x^3+3x^2+72x-60.$$
+  Der Gewinn ist bei 6 ME maximal.
 teilaufgaben:
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 2
     text: |
       Berechnen Sie den gewinnmaximalen Preis und den maximalen Gewinn.
     loesung: |
-      $p(5)=-20+70=50$, der gewinnmaximale Preis beträgt 50 GE/ME. (1 P)
+      $p(6)=-24+90=66$, der gewinnmaximale Preis beträgt 66 GE/ME. (1 P)
 
-      $G(5)=-125+75+225-40=135$, der maximale Gewinn beträgt 135 GE. (1 P)
+      $G(6)=-216+108+432-60=264$, der maximale Gewinn beträgt 264 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
     text: |
-      Um mehr Kundschaft zu gewinnen, wird die Regenplane eine Zeit lang für 46 GE/ME statt zum gewinnmaximalen Preis angeboten. Berechnen Sie, auf wie viel Gewinn die Waldkante GmbH dadurch verzichtet.
+      Um mehr Kundschaft zu gewinnen, wird die Regenplane eine Zeit lang für 62 GE/ME statt zum gewinnmaximalen Preis angeboten. Berechnen Sie, auf wie viel Gewinn die Waldkante GmbH dadurch verzichtet.
     loesung: |
-      $-4x+70=46$ ergibt $x=6$. (1 P)
+      $-4x+90=62$ ergibt $x=7$. (1 P)
 
-      $G(6)=-216+108+270-40=122$ (1 P)
+      $G(7)=-343+147+504-60=248$ (1 P)
 
-      Im Maximum sind es $G(5)=135$ GE. Sie verzichtet auf 13 GE Gewinn. (1 P)
+      Im Maximum sind es $G(6)=264$ GE. Sie verzichtet auf 16 GE Gewinn. (1 P)

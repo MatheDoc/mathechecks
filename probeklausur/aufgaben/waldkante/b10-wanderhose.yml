@@ -1,0 +1,53 @@
+id: waldkante-b10-wanderhose
+kurz: Wanderhose
+teil: B
+anspruch: 5
+aehnlich: [waldkante-a16-gummistiefel, waldkante-a4-polypol-parameter]
+einleitung: |
+  Die Wanderhose „Distel“ wird im Angebotspolypol verkauft. Die Waldkante GmbH kann zwischen verschieden guten Stoffen wählen. Die Qualität beschreibt der Parameter $q$ mit $0\le q\le5$; je größer $q$ ist, desto besser ist der Stoff. Für bessere Hosen ist der Marktpreis höher, sie verursachen aber auch höhere Kosten:
+  $$\begin{align*}
+  p_q(x)&=40+5q\\
+  K_q(x)&=0{,}04x^3-1{,}2x^2+(20+3q)x+60+20q
+  \end{align*}$$
+  Daraus ergibt sich die Gewinnfunktion
+  $$G_q(x)=-0{,}04x^3+1{,}2x^2+(20+2q)x-60-20q.$$
+  Es können höchstens 30 ME hergestellt werden.
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 3
+    text: |
+      Es werden 25 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $q$ der Gewinn mindestens 640 GE beträgt.
+    loesung: |
+      $G_q(25)=-625+750+25\cdot(20+2q)-60-20q=565+30q$ (1 P)
+
+      $565+30q=640$ ergibt $q=2{,}5$. (1 P)
+
+      Mit wachsendem $q$ steigt der Gewinn, im gegebenen Bereich gilt also $2{,}5\le q\le5$. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 4
+    text: |
+      Im Betrieb heißt es: „Besserer Stoff bringt immer mehr Gewinn.“ Untersuchen Sie, bei welchen Mengen das zutrifft.
+    loesung: |
+      Die Summanden mit $q$ in $G_q(x)$ sind $2qx-20q$ (1 P)
+
+      $=q\cdot(2x-20)$. (1 P)
+
+      Ist $2x-20>0$, also $x>10$, steigt der Gewinn mit $q$. (1 P)
+
+      Bei mehr als 10 ME (bis höchstens 30 ME) trifft die Aussage zu. Bei genau 10 ME hat die Qualität keinen Einfluss auf den Gewinn, bei weniger als 10 ME sinkt er mit besserem Stoff. (1 P)
+
+      Auch richtig: Steigt $q$ um 1, wächst der Erlös um $5x$ und die Kosten wachsen um $3x+20$. Mehr Gewinn entsteht für $5x>3x+20$, also $x>10$.
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    punkte: 5
+    text: |
+      Berechnen Sie, um wie viel die gewinnmaximale Menge größer ist, wenn die Waldkante GmbH den besten Stoff statt des einfachsten wählt.
+    loesung: |
+      $G_q'(x)=-0{,}12x^2+2{,}4x+20+2q$, $G_q^{\prime\prime}(x)=-0{,}24x+2{,}4$ (1 P)
+
+      Einfachster Stoff, $q=0$: $-0{,}12x^2+2{,}4x+20=0$ ergibt $x\approx26{,}33$; die negative Lösung entfällt. (1 P)
+
+      Bester Stoff, $q=5$: $-0{,}12x^2+2{,}4x+30=0$ ergibt $x\approx28{,}71$; die negative Lösung entfällt. (1 P)
+
+      $G_q^{\prime\prime}(26{,}33)\approx-3{,}92<0$ und $G_q^{\prime\prime}(28{,}71)\approx-4{,}49<0$, also liegen Maxima vor. Beide Mengen sind mit höchstens 30 ME möglich. (1 P)
+
+      Die gewinnmaximale Menge ist um etwa 2,38 ME größer. (1 P)

@@ -1,0 +1,63 @@
+id: waldkante-b8-luftbett
+kurz: Luftbett
+teil: B
+anspruch: 4
+aehnlich: [waldkante-b2-monopol-entscheidungen]
+fest: true
+einleitung: |
+  Das Luftbett „Wolke“ wärmt sich selbst auf. Die Waldkante GmbH hat das Patent darauf und ist die einzige Anbieterin (Angebotsmonopol). Die Preis-Absatz-Funktion lautet $p(x)=-3x+130$. Für den Gewinn gilt
+  $$G(x)=-0{,}1x^3-0{,}9x^2+105x-180.$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 5
+    text: |
+      Berechnen Sie den Cournotschen Punkt und den maximalen Gewinn.
+
+      [Zur Kontrolle: Der maximale Gewinn beträgt etwa 860 GE.]
+    loesung: |
+      $G'(x)=-0{,}3x^2-1{,}8x+105$ (1 P)
+
+      $G'(x)=0$ ergibt $x\approx15{,}95$; die negative Lösung entfällt. (1 P)
+
+      $G^{\prime\prime}(15{,}95)=-0{,}6\cdot15{,}95-1{,}8=-11{,}37<0$, also liegt ein Maximum vor. (1 P)
+
+      Mit der ungerundeten Menge ergibt sich der Preis $p(x)\approx82{,}16$, also $C(15{,}95\mid82{,}16)$. (1 P)
+
+      $G(15{,}95)\approx860{,}02$: Der maximale Gewinn beträgt etwa 860,02 GE. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 4
+    text: |
+      Eine Handelskette möchte mit dem Luftbett Kundschaft in ihre Läden locken. Es würde dann nur noch dort verkauft, und zwar zu 67 GE/ME. Diesen Betrag erhält die Waldkante GmbH in voller Höhe. Die Preis-Absatz-Funktion gilt weiterhin. Die Kette übernimmt den Transport, dadurch sinken die Kosten der Waldkante GmbH um 8 GE je ME. Beurteilen Sie dieses Angebot.
+
+      [Zur Kontrolle: Ohne die geringeren Kosten beträgt der Gewinn 702 GE.]
+    loesung: |
+      $-3x+130=67$ ergibt $x=21$. Bei diesem Preis werden 21 ME verkauft. (1 P)
+
+      Ohne Ersparnis: $G(21)=702$ GE (1 P)
+
+      Mit Ersparnis: $702+21\cdot8=870$ GE (1 P)
+
+      Das sind etwa 10 GE mehr als der bisherige maximale Gewinn von 860 GE. Obwohl der Preis deutlich niedriger ist, lohnt sich das Angebot. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
+    punkte: 4
+    text: |
+      Die Waldkante GmbH verkauft das Luftbett doch selbst. Sie möchte den Preis in den nächsten Monaten verändern, um die Reaktion der Kundschaft zu testen. Der Gewinn soll dabei mindestens 800 GE betragen. Bestimmen Sie, in welchem Bereich der Preis liegen darf.
+    loesung: |
+      Ansatz: $G(x)=800$ (1 P)
+
+      Der Rechner liefert $x_1\approx12{,}60$ und $x_2\approx19{,}11$ (sowie eine negative Lösung, die entfällt). Dazwischen ist der Gewinn größer als 800 GE. (1 P)
+
+      Mit den ungerundeten Mengen ergeben sich die Preise $p(x_1)\approx92{,}21$ und $p(x_2)\approx72{,}67$. (1 P)
+
+      Der Preis darf zwischen etwa 72,67 GE/ME und 92,21 GE/ME liegen. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    optional: true
+    punkte: 3
+    text: |
+      Eine zweite Kette macht das gleiche Angebot, ebenfalls mit 67 GE/ME. Wie stark die Kosten dadurch sinken, steht noch nicht fest: um $s$ GE je ME. Ermitteln Sie, für welche Werte von $s$ der Gewinn mindestens so hoch ist wie der bisherige maximale Gewinn von 860 GE.
+    loesung: |
+      Zu 67 GE/ME werden 21 ME verkauft, mit der Ersparnis beträgt der Gewinn $G(21)+21s=702+21s$. (1 P)
+
+      Ansatz: $702+21s\ge860$ (1 P)
+
+      $s\ge\frac{158}{21}\approx7{,}524$: Die Ersparnis muss mindestens etwa 7,53 GE/ME betragen. (1 P)

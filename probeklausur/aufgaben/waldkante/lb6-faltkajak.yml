@@ -5,8 +5,8 @@ anspruch: 3
 fest: true
 firma: kurz
 einleitung: |
-  Die Waldkante GmbH bringt das Faltkajak „Otter“ auf den Markt. Der monatliche Absatz wird beschrieben durch
-  $$f(t)=(6t+4)\cdot e^{-0{,}2t},\qquad t\ge0.$$
+  Die Waldkante GmbH bringt das Faltkajak „Stromer“ auf den Markt. Der monatliche Absatz wird beschrieben durch
+  $$f(t)=(9t+5)\cdot e^{-0{,}3t},\qquad t\ge0.$$
   Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $f(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).
 teilaufgaben:
   - checks: [analysis__produktlebenszyklus__03]
@@ -14,56 +14,56 @@ teilaufgaben:
     text: |
       Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.
 
-      [Zur Kontrolle: $f'(t)=(5{,}2-1{,}2t)\cdot e^{-0{,}2t}$]
+      [Zur Kontrolle: $f'(t)=(7{,}5-2{,}7t)\cdot e^{-0{,}3t}$]
     loesung: |
-      $f'(t)=6e^{-0{,}2t}+(6t+4)\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)
+      $f'(t)=9e^{-0{,}3t}+(9t+5)\cdot(-0{,}3)e^{-0{,}3t}$ (1 P)
 
-      $=(5{,}2-1{,}2t)\cdot e^{-0{,}2t}$ (1 P)
+      $=(7{,}5-2{,}7t)\cdot e^{-0{,}3t}$ (1 P)
 
-      $5{,}2-1{,}2t=0$ ergibt $t\approx4{,}33$. Dort wechselt $f'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)
+      $7{,}5-2{,}7t=0$ ergibt $t\approx2{,}78$. Dort wechselt $f'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)
 
-      $f(4{,}33)\approx12{,}61$: Der Absatz ist nach etwa 4,33 Monaten mit etwa 12,61 ME/Monat am höchsten. (1 P)
+      $f(2{,}78)\approx13{,}04$: Der Absatz ist nach etwa 2,78 Monaten mit etwa 13,04 ME/Monat am höchsten. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
     text: |
       Eine Werbekampagne soll beginnen, wenn der Absatz am stärksten zurückgeht. Bestimmen Sie diesen Zeitpunkt.
     loesung: |
-      $f^{\prime\prime}(t)=-1{,}2e^{-0{,}2t}+(5{,}2-1{,}2t)\cdot(-0{,}2)e^{-0{,}2t}=(0{,}24t-2{,}24)\cdot e^{-0{,}2t}$ (1 P)
+      $f^{\prime\prime}(t)=-2{,}7e^{-0{,}3t}+(7{,}5-2{,}7t)\cdot(-0{,}3)e^{-0{,}3t}=(0{,}81t-4{,}95)\cdot e^{-0{,}3t}$ (1 P)
 
-      $0{,}24t-2{,}24=0$ ergibt $t\approx9{,}33$. (1 P)
+      $0{,}81t-4{,}95=0$ ergibt $t\approx6{,}11$. (1 P)
 
-      Dort wechselt $f^{\prime\prime}$ das Vorzeichen von $-$ nach $+$ und es ist $f'(9{,}33)\approx-0{,}93<0$. Die Kampagne soll nach etwa 9,33 Monaten beginnen. (1 P)
+      Dort wechselt $f^{\prime\prime}$ das Vorzeichen von $-$ nach $+$ und es ist $f'(6{,}11)\approx-1{,}44<0$. Die Kampagne soll nach etwa 6,11 Monaten beginnen. (1 P)
 
       Auch richtig: Tiefpunkt von $f'$ mit dem Rechner bestimmen
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 2
     text: |
-      Sobald der Absatz nach seinem höchsten Wert auf 5 ME/Monat gesunken ist, wird die Produktion eingestellt. Ermitteln Sie, wie viele Monate nach der Markteinführung das der Fall ist.
+      Sobald der Absatz nach seinem höchsten Wert auf 3 ME/Monat gesunken ist, wird die Produktion eingestellt. Ermitteln Sie, wie viele Monate nach der Markteinführung das der Fall ist.
 
-      [Zur Kontrolle: etwa 14,51 Monate]
+      [Zur Kontrolle: etwa 12,13 Monate]
     loesung: |
-      Ansatz: $f(t)=5$ (1 P)
+      Ansatz: $f(t)=3$ (1 P)
 
-      Der Rechner liefert $t_1\approx0{,}20$ und $t_2\approx14{,}51$. Bei $t_1$ steigt der Absatz noch, also wird die Produktion nach etwa 14,51 Monaten eingestellt. (1 P)
+      Der Rechner liefert für $t\ge0$ nur die Lösung $t\approx12{,}13$. Die Produktion wird nach etwa 12,13 Monaten eingestellt. (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
     text: |
-      Für die Entwicklung und Werbung wurde mit insgesamt 120 verkauften ME gerechnet. Untersuchen Sie, ob dieses Ziel bis zum Ende der Produktion erreicht wird, und berechnen Sie den durchschnittlichen monatlichen Absatz in dieser Zeit.
+      Damit sich die Ausgaben für Entwicklung und Werbung lohnen, müssen insgesamt mindestens 90 ME verkauft werden. Untersuchen Sie, ob dieses Ziel bis zum Ende der Produktion erreicht wird, und berechnen Sie den durchschnittlichen monatlichen Absatz in dieser Zeit.
     loesung: |
-      Gesamtabsatz: $\int_0^{14{,}51}f(t)\,dt$ (1 P)
+      Gesamtabsatz: $\int_0^{12{,}13}f(t)\,dt$ (1 P)
 
-      $\approx136{,}76$ ME. Das Ziel von 120 ME wird erreicht. (1 P)
+      $\approx104{,}04$ ME. Das Ziel von 90 ME wird erreicht. (1 P)
 
-      Durchschnittlicher Absatz: $\frac{136{,}76}{14{,}51}\approx9{,}43$ ME/Monat (1 P)
+      Durchschnittlicher Absatz: $\frac{104{,}04}{12{,}13}\approx8{,}58$ ME/Monat (1 P)
   - checks: [analysis__produktlebenszyklus__05]
     punkte: 3
     text: |
-      Die Vertriebsleiterin möchte die Produktion schon nach 12 Monaten beenden. Nehmen Sie dazu Stellung, indem Sie berechnen, wie viel Prozent des bisher geplanten Gesamtabsatzes dadurch wegfallen würden.
+      Die Vertriebsleiterin möchte die Produktion schon nach 9 Monaten beenden. Nehmen Sie dazu Stellung, indem Sie berechnen, wie viel Prozent des bisher geplanten Gesamtabsatzes dadurch wegfallen würden.
     loesung: |
-      Absatz in den ersten 12 Monaten: $\int_0^{12}f(t)\,dt\approx121{,}92$ ME (1 P)
+      Absatz in den ersten 9 Monaten: $\int_0^{9}f(t)\,dt\approx90{,}68$ ME (1 P)
 
-      Es entfallen etwa $136{,}76-121{,}92=14{,}84$ ME. Das sind $\frac{14{,}84}{136{,}76}\approx10{,}9$ %. (1 P)
+      Es entfallen etwa $104{,}04-90{,}68=13{,}36$ ME. Das sind $\frac{13{,}36}{104{,}04}\approx12{,}8$ %. (1 P)
 
-      Zum Beispiel: Das Ziel von 120 ME wird auch nach 12 Monaten knapp erreicht. Wegen des geringen Verlusts ist der Vorschlag vertretbar, wenn die Maschinen für ein neues Produkt gebraucht werden. (1 P)
+      Zum Beispiel: Der Vorschlag ist vertretbar. Auch nach 9 Monaten sind mindestens 90 ME verkauft, und in den gut 3 Monaten danach kämen nur noch rund 13 ME hinzu. (1 P)
 
       Auch richtig: eine andere Stellungnahme, die sich auf die Rechnung stützt

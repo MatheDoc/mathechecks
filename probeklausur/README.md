@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 267 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 280 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -23,14 +23,33 @@ Dateiname: Präfix, Teil, Nummer, Kurzname (`rb3-neoprenanzug.yml` = Vertiefung,
 
 Damit ist jeder Lernbereich abgedeckt.
 
-## Einen Lernbereich ergänzen
+## Varianten für einen Lernbereich schreiben
 
-1. **Lesen:** Checks mit Tipps (`_data/checks.json`), Skript, Beispiele, Arbeitsblätter und Training des Lernbereichs, die echten Teilaufgaben (`_themen.json`) und die eigenen Klausuren. Zahlen und Kontexte notieren, die zu meiden sind. Vergebene Kurztitel: `grep -h "^kurz" aufgaben/waldkante/*.yml`.
-2. **Schreiben:** etwa 10 bis 14 Aufgaben mit 6 bis 12 Punkten, jeder Check möglichst in Teil A und B. Regeln: „Aus der Prüfung gelernt“ unten und das Konzept. Alle Zahlen mit Python nachrechnen.
-3. **Eintragen:** in `bauen.py` die Kurzfunktion für die Checks (wie `r`), den Titel in `TITEL` (ohne Doppelpunkt, sonst scheitert das PDF) und vier Klausuren in `PILOT` (alle Aufgaben, 90 Minuten, Teilauswahl 45 Minuten, Mischung), in `diagramme.py` die Bilder.
-4. **Bauen und prüfen:** siehe unten.
-5. **Unabhängig prüfen:** zwei frische Instanzen ohne Kontext, eine für Rechnung und Verständlichkeit (`pruefauftrag.md`), eine für Niveau und Eigenständigkeit (`pruefauftrag-niveau.md`). Befunde selbst bewerten und einarbeiten.
-6. **Vorlegen:** PDFs (`_L`) an den Fachautor, danach committen. Stand hier und im Konzept („Schritte“) nachtragen, Neues unter „Aus der Prüfung gelernt“.
+Stand 2027-01-01: Alle Lernbereiche haben Aufgaben, jetzt geht es um Auswahl, damit sich Klausuren unterscheiden und Aufgaben austauschen lassen. Je Sitzung ein Lernbereich, nacheinander im Hauptordner: Alle Sitzungen ändern `daten.js` und `bauen.py`, und in getrennten Arbeitskopien fehlen die privaten Musterprüfungen.
+
+**Ziel:** je Check mindestens drei Aufgaben in jedem Teil, in den er gehört (`python bedarf.py <lernbereich>`), dazu zwei bis drei feste Aufgaben in Teil B.
+
+- **Teil A:** kurze, eigenständige Aufgaben um 5 Punkte mit ein bis zwei Teilaufgaben, mit oder ohne Firma. Zahlen nach „Kopfrechnen in Teil A“ unten. Größere Aufgaben gibt es genug.
+- **Teil B, fest** (`fest: true`): 12 bis 18 Punkte, ein Gedankengang, z. B. aufstellen, auswerten, entscheiden. Der Kern umfasst zwei bis drei Checks, die oft zusammen gewählt werden. Die Teilaufgaben dürfen aufeinander aufbauen, dann mit „[Zur Kontrolle: …]“. Muster: `b6-isolierkanne`, `lb6-faltkajak`, `mb7-kochset`.
+- **Teil B, weglassbar:** Jede Teilaufgabe steht für sich. Nötig für Auswahlen, zu denen keine feste Aufgabe passt.
+- **Anders fragen, nicht nur andere Zahlen:** Vor dem Schreiben alle vorhandenen Aufgaben des Lernbereichs lesen. Zwei Aufgaben zum selben Check sollen zusammen in einer Klausur stehen können, ohne dass sich etwas wiederholt.
+- **Firma:** immer die Waldkante GmbH, jeweils mit anderem Produkt. Nur der Name verbindet die Aufgaben, kein durchgehendes Szenario.
+- **Finanzmathematik:** nur Teil B.
+
+Ablauf:
+
+1. **Lesen:** Checks mit Tipps (`_data/checks.json`), Skript, Beispiele, Arbeitsblätter, Warm-Ups und Training des Lernbereichs, die echten Teilaufgaben (`_themen.json`), eigene Klausuren und die vorhandenen Aufgaben. Zahlen und Kontexte notieren, die zu meiden sind. Vergebene Kurztitel: `grep -h "^kurz" aufgaben/waldkante/*.yml`.
+2. **Plan vorlegen:** kurze Liste der geplanten Aufgaben (Teil, Checks, Punkte, Frage in einem Satz) und zwei ausgeschriebene Muster. Erst nach dem Ja des Fachautors weiterschreiben.
+3. **Schreiben:** Regeln unter „Aus der Prüfung gelernt“ und im Konzept. Alle Zahlen mit Python nachrechnen, geschützte Leerzeichen mit `schuetze_leerzeichen` setzen.
+4. **Eintragen:** Bilder in `diagramme.py`. Kurzfunktion, Titel und Klausuren in `bauen.py` gibt es schon; `PILOT` nur ergänzen, wenn eine Mischung fehlt.
+5. **Bauen und prüfen:** siehe unten, danach `python bedarf.py`.
+6. **Unabhängig prüfen:** zwei frische Instanzen ohne Kontext, eine für Rechnung und Verständlichkeit (`pruefauftrag.md`), eine für Niveau und Eigenständigkeit (`pruefauftrag-niveau.md`). Befunde selbst bewerten und einarbeiten.
+7. **Vorlegen:** PDF mit allen Aufgaben des Lernbereichs (`_L`) an den Fachautor, die neuen Aufgaben nennen. Commit und Push nur auf sein Ja. Stand hier nachtragen, Neues unter „Aus der Prüfung gelernt“.
+
+| Lernbereich | Varianten |
+|---|---|
+| Ganzrationale ökonomische Funktionen | geschrieben 2027-01-01 (`a8` bis `a16`, `b7` bis `b10`; `a3`, `a4`, `a7`, `b3`, `b5` überarbeitet), Muster für die übrigen; Abnahme durch den Fachautor offen |
+| alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ## Dateien
 
@@ -39,6 +58,7 @@ Damit ist jeder Lernbereich abgedeckt.
 | `aufgaben/<fassung>/*.yml` | je Aufgabe eine Datei, Diagramme als PNG daneben |
 | `diagramme.py` | erzeugt die Diagramme (nutzt das Paket `diagramme` aus `klausuren/`) |
 | `bauen.py` | prüft alle Kürzungen, wählt Aufgaben aus, schreibt `klausur.md` |
+| `teile.yml`, `bedarf.py` | in welche Teile ein Check gehört; was bis zum Ziel fehlt (Ergebnis: `docs/plattform/lernformate/probeklausur-bedarf.md`) |
 | `abgleich.py` | vergleicht die Aufgaben mit Musterprüfungen und privaten Klausuren |
 | `daten.js` | Aufgaben und Checks für die Oberfläche, erzeugt von `bauen.py`, nicht bearbeiten |
 | `zusammenstellen.js` | Auswahl der Aufgaben im Browser (wie `waehle` und `mindestpunkte` in `bauen.py`) |
@@ -60,6 +80,7 @@ Damit ist jeder Lernbereich abgedeckt.
 | `kurz` | Kurztitel für die Übersicht in der Oberfläche |
 | `einleitung` | nur, was jede Teilaufgabe braucht |
 | `fest` | `true`: Teilaufgaben bauen aufeinander auf. Die Aufgabe erscheint nur, wenn alle Teilaufgaben ohne `optional` möglich sind. Zwischenergebnisse als eigener Absatz „[Zur Kontrolle: …]“ |
+| `aehnlich` | Kennungen von Aufgaben mit fast gleichem Gedankengang. Die Auswahl stellt sie möglichst nicht zusammen, von Hand lassen sie sich weiter kombinieren. Eintrag in einer der beiden Dateien genügt |
 | `teilaufgaben` → `optional` | nur bei `fest`: darf entfallen, nichts Späteres braucht sie |
 | `teilaufgaben` → `checks` | Teilaufgabe erscheint nur, wenn alle gewählt sind |
 | `teilaufgaben` → `ersatz` | tritt an die Stelle der entfallenen Teilaufgabe, wenn ihr Ergebnis später gebraucht wird |
@@ -83,6 +104,7 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 
 - **Nie übernehmen:** Firma, Produkt, Szenario, Zahlen, Funktionsterme, auch nicht leicht abgewandelt. Auffällige Kombinationen meiden, z. B. gleiche Produktgruppe mit gleicher Besonderheit oder derselbe Anlass für dieselbe Frage.
 - **Unproblematisch:** Standardfragen („Berechnen Sie die gewinnmaximale Menge“), Fachbegriffe, Aufbau und allgemeine Anlässe wie eine Werbekampagne.
+- **Maßstab** (Fachautor 2027-01-01): Bei so vielen Aufgaben lassen sich einzelne Ähnlichkeiten nicht vermeiden. Konkrete ökonomische Funktionen und Firmennamen dürfen aber nicht 1:1 in einer Abiturprüfung stehen, auch nicht mit anderen Fixkosten. Innermathematisch sind Übereinstimmungen bei glatten Zahlen in Ordnung.
 - **Musterprüfungen dienen als Hintergrund** für Formulierung, Umfang und Niveau.
 - **Prüfen:** `abgleich.py` findet gleiche Wortfolgen, Terme und Namen. Ähnliche Szenarien findet es nicht; dafür die Prüfungsaufgaben des Lernbereichs (`_themen.json`) lesen und vergleichen.
 
@@ -109,6 +131,9 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
   - Teil A im Pool: kleine Aufgaben mit 5 Punkten, meist ein bis zwei Teilaufgaben, oft mit Begründung statt Rechnung. Teil B: 25 Punkte (grundlegend) oder 30 (erhöht). Im Schnitt 2,5 bis 3,7 Punkte je Teilaufgabe.
   - Anforderungsbereiche I/II/III, Analysis im Pool, nach dem höchsten Bereich je Teilaufgabe: grundlegend etwa 32/45/23, erhöht etwa 21/48/31.
   - Zeit: Der Pool nennt keine. Prüfungen der Länder liegen zwischen 1,9 und 3,0 Minuten je Punkt (NRW Wirtschaft und Verwaltung 1,9 bis 2,4, Sachsen-Anhalt 2,5, Bayern und Hamburg 3,0, teils mit Auswahlzeit und Darstellungsleistung). Die 2,25 Minuten der Probeklausur liegen dazwischen.
+- **Ganzrationale ökonomische Funktionen:** Die Arbeitsblätter decken viele Pointen ab (zwei Schnittpunkte von $E'$ und $K'$, steigende Miete, neue Gewinnzone). Gleiche Schnittstellen fallen beim Vergleich der Terme nicht auf, deshalb auch Nullstellen, Extremstellen und Schnittpunkte vergleichen. Gewinnfunktionen ohne die Fixkosten vergleichen: Nur die Konstante zu ändern, ergibt dieselbe Aufgabe. Verkauft ein Händler im Monopol, sagen, ob der genannte Preis der Ladenpreis ist und wer ihn erhält.
+- **Aussagen zum Beurteilen** nicht immer falsch machen, sonst lässt sich das Ergebnis erraten.
+- **Mindestwerte aufrunden:** $s\ge7{,}524$ heißt „mindestens etwa 7,53“, mit 7,52 ist die Bedingung nicht erfüllt.
 - **Mehrstufige Produktionsprozesse:** `firma: kurz`, ME und GE in jeder Einleitung erklären. Matrizen als $RZ$, $ZE$, $RE$ oder als Tabelle mit Zeilen- und Spaltenköpfen. Bei Lagerräumung den zulässigen Bereich in jeder Lösung nennen, die ihn braucht, sonst ist die Teilaufgabe nicht für sich lösbar.
 - **Kostenfunktionen:** Immer angeben, dass der Verlauf ertragsgesetzlich ist, bei Parametern mit Bereich. Eine genannte Menge darf nicht zufällig eine gesuchte Kennzahl sein (Betriebsminimum). Zahlen zweier Aufgaben nicht auf dieselben Kennzahlen führen lassen.
 - **Produktlebenszyklus:** `firma: kurz`, die Einheiten (ME/Monat, GE/Jahr) und die Bedeutung von $t$ stehen in jeder Einleitung. Absatz im Zeitpunkt, Gesamtabsatz und Durchschnitt sprachlich sauber trennen. Zeiträume als „vom Ende des 4. bis zum Ende des 8. Monats“ angeben.
@@ -119,10 +144,10 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Differentialrechnung:** Terme auch auf Vielfache, Spiegelungen und andere Konstanten vergleichen: Funktionen dritten Grades mit glatten Extremstellen stehen fast alle schon im Training oder in einer Prüfung, und `abgleich.py` findet nur gleiche Schreibweisen. Auch Graphen vergleichen (ein Graph von $f'$ stand so auf dem Arbeitsblatt). Die Einheit der Änderungsrate muss zur Zeitachse passen (Minuten: m/min). „Nach sechs Minuten“ statt „ab der sechsten Minute“. Beim Weiterrechnen keine gerundeten Zwischenwerte.
 - **Zufallsgrößen:** Eine Empfehlung oder Deutung bekommt eigene Kennzahlen, sonst hängt sie an der Rechnung davor. Die Unbekannte soll auch einmal in mehreren Werten stecken (Preis und B-Ware). Bei zwei fehlenden Wahrscheinlichkeiten die Lücken variieren, sonst entsteht zweimal dasselbe Gleichungssystem. Kugeln, Würfel, Glücksräder, Lose und zwei Etikett- oder Verpackungsfehler kommen in Originalen oft vor.
 - **Matrizenrechnung:** Kleine Matrizen mit glatten Inversen stehen schnell schon im Training, deshalb auch Transponierte, Inverse und Vielfache vergleichen, ebenso Bildungsvorschriften. Typische Fehler sind im Skript und in den Behauptungen vergeben, besser Aussagen beurteilen lassen. Neben den Zeilenumformungen auch Formel und Determinante mit Punkten nennen. Transponierte Matrizen gehören zu keinem Check, Übergangs- und Verflechtungsmatrizen zu anderen Lernbereichen.
-- **Lineare Gleichungssysteme:** Einzelne Zeilen und linke Seiten mit dem Lernmaterial vergleichen, nicht nur ganze Systeme. „Zusatzangabe, Rangkriterium, keine Lösung“ höchstens einmal, sonst eine Angabe wählen, die aufgeht. „Alle Lösungen“ bei Anzahlen eindeutig machen: entweder in Abhängigkeit von $t$ oder alle ganzzahligen Möglichkeiten. Lagerräumung und Verflechtung gehören zu den mehrstufigen Produktionsprozessen. `PILOT`-Mischungen klein halten (bis etwa 15 Aufgaben zur Auswahl), `bauen.py` bewertet alle Kombinationen.
+- **Lineare Gleichungssysteme:** Einzelne Zeilen und linke Seiten mit dem Lernmaterial vergleichen, nicht nur ganze Systeme. „Zusatzangabe, Rangkriterium, keine Lösung“ höchstens einmal, sonst eine Angabe wählen, die aufgeht. „Alle Lösungen“ bei Anzahlen eindeutig machen: entweder in Abhängigkeit von $t$ oder alle ganzzahligen Möglichkeiten. Lagerräumung und Verflechtung gehören zu den mehrstufigen Produktionsprozessen.
 - **Regression:** Den Ansatz (quadratisch, exponentiell …) in jeder Teilaufgabe nennen, nicht „die beiden Funktionen“. Auch Mittelwerte, Summen und Steigung mit dem Training vergleichen, nicht nur die Datenreihe. Bei Summe der Quadrate von Hand keine $x$-Werte mit Summe null, sonst zerfällt das Gleichungssystem. Exponentielle Regression: Rechner logarithmieren oder passen direkt an, beide Ergebnisse in der Lösung nennen, wenn sie sich merklich unterscheiden.
 - **Lineare Funktionen:** Glatte Terme wie $0{,}5x-3$ kommen im Lernmaterial oft vor, auch Schnittpunkte vergleichen. „Gerade durch zwei Punkte“ überall gleich bewerten (3 Punkte in Teil A, 2 je Gerade in Teil B), eine Gleichung mit dem Rechner lösen: 1 Punkt. Sachkontexte mischen: Zunahme und Abnahme. Der Browsertest kann in eine Zeitüberschreitung laufen, wenn gleichzeitig PDFs gesetzt werden, dann einzeln wiederholen.
-- **Finanzmathematik** (Fachautor): Ton und Schwierigkeit wie im Training der Plattform, weil Musterprüfungen fehlen. Ein Szenario für alle drei Lernbereiche: Die Waldkante GmbH plant ein neues Werk, legt Geld an, spart und nimmt Darlehen auf. Formeln stehen nicht in den Aufgaben. Reine Umformungs-Checks kommen fast nur in Teil B vor, Teil A deutet, begründet und rechnet mit glatten Zahlen. Ein Tilgungsplan bis zum Ende braucht Zahlen, bei denen wirklich eine Rundungsdifferenz bleibt.
+- **Finanzmathematik** (Fachautor): Ton und Schwierigkeit wie im Training der Plattform, weil Musterprüfungen fehlen. Ein Szenario für alle drei Lernbereiche: Die Waldkante GmbH plant ein neues Werk, legt Geld an, spart und nimmt Darlehen auf. Formeln stehen nicht in den Aufgaben. Neue Aufgaben nur für Teil B (Fachautor 2027-01-01): Die Prüfungen dort haben keinen Teil ohne Hilfsmittel. Die fünf vorhandenen A-Aufgaben bleiben für Klausuren ganz ohne Hilfsmittel. Ein Tilgungsplan bis zum Ende braucht Zahlen, bei denen wirklich eine Rundungsdifferenz bleibt.
 - **Zufallsexperimente und Wahrscheinlichkeiten:** Arbeitsblätter und Warm-Ups zu Gegenwahrscheinlichkeit, Sylvester und Gesetz der großen Zahlen decken viele Zahlen und Pointen schon ab, vorher gezielt vergleichen. Bei zwei gesuchten Wahrscheinlichkeiten die Ereignisse nummerieren, sonst liest man sie als „und“. Ergänzen sich $P(A)$ und $P(B)$ zu 1, ist „beides“ so groß wie „keines“: solche Werte meiden. Gleichwertige Schreibweisen (de Morgan, Summe oder Vereinigung) in der Lösung nennen. Venn-Diagramme zeichnet `venn` in `diagramme.py`.
 - **Marktgleichgewicht:** nur lineare Funktionen, keine Renten, Teilmärkte oder Parameter (Vertiefung). Markt und einzelnes Unternehmen im Text trennen: Funktionen, Gleichgewicht und Umsatz gelten für alle Hersteller zusammen. Bei einem festgelegten Preis klarstellen, ob er genau gilt oder nur eine Grenze ist. Auch mit Arbeitsblättern, Behauptungen und Fehlerlösungen auf gleiche Zahlen vergleichen, nicht nur mit Originalen und Training.
 - **Marktgleichgewicht, Vertiefung:** Beim Teilmarkt bietet zunächst nur die Firma an, sonst passt die Nachfrage des gesamten Marktes nicht zu ihr. Bei linearen und quadratischen Funktionen mit glatten Zahlen entstehen schnell Vielfache oder dieselbe Gleichung wie in einem Original, deshalb auch die Gleichung für die Gleichgewichtsmenge vergleichen. Beispiele und Warm-Ups gehören zum Abgleich dazu.

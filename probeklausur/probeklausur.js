@@ -3,6 +3,7 @@
   'use strict';
   const D = window.PROBEKLAUSUR, $ = id => document.getElementById(id);
   const alle = D.lernbereiche.flatMap(lb => lb.checks), check = new Map(alle.map(c => [c.id, c]));
+  const nurB = new Set(alle.filter(c => c.nurB).map(c => c.id));
   const ZEITEN = [45, 90, 135, 180], MITTEL = [['ohne', 'ohne'], ['beides', 'Teil A ohne, Teil B mit'], ['mit', 'mit']];
 
   // Anfang: ein ganzer Lernbereich, nichts angeheftet
@@ -46,7 +47,7 @@
 
   let dazu = null, dazuAnzahl = 0;   // offene Vorschlagsliste: Teil und Zahl der gezeigten Aufgaben
   const SEITE = 6;
-  const angaben = () => ({ aufgaben: D.aufgaben, gewaehlt: z.gewaehlt, hilfsmittel: z.hilfsmittel });
+  const angaben = () => ({ aufgaben: D.aufgaben, gewaehlt: z.gewaehlt, hilfsmittel: z.hilfsmittel, nurB });
 
   function zeichneKlausur() {
     const pflicht = new Set([...z.pflicht].filter(gibtEs));

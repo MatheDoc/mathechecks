@@ -27,6 +27,8 @@ EINHEITEN = ("In allen Aufgaben gilt: ME = Mengeneinheiten, GE = Geldeinheiten. 
 PUNKTE_JE_MINUTE = 40 / 90  # wie in den Originalprüfungen, siehe Konzept „Punkte und Zeit“
 ANTEIL_A = 0.25
 FEHLT = 12  # Strafe je gewähltem Check, der nicht vorkommt
+NUR_B = {f"{lb}__{nr:02d}" for lb, nummern in yaml.safe_load((HIER / "teile.yml").read_text(encoding="utf-8"))["nur_B"].items() for nr in nummern}
+AEHNLICH = 15  # Strafe für zwei Aufgaben mit fast gleichem Gedankengang (`aehnlich` in einer der beiden Dateien)
 GROSS_B = 12  # Aufgaben in Teil B sollen mindestens so viele Punkte haben, sonst wirkt die Klausur wie eine Sammlung
 
 
@@ -55,6 +57,15 @@ def checks_in(aufgabe):
     return {c for t in aufgabe["teilaufgaben"] if t["drin"] for c in t["checks"]}
 
 
+def nur_b(check_id):
+    return check_id.split("__", 1)[1] in NUR_B
+
+
+def anteil_a(gewaehlt):
+    """Gewünschter Anteil von Teil A: 25 %, weniger, je mehr Checks nur in Teil B gehören (Finanzmathematik: 0)."""
+    return ANTEIL_A * sum(not nur_b(x) for x in gewaehlt) / max(1, len(gewaehlt))
+
+
 def waehle(aufgaben, gewaehlt, minuten=None, hilfsmittel="beides", pflicht=(), mischung=1):
     """Beste Kombination ganzer Aufgaben: Pflicht, Umfang, Abdeckung, Anteil Teil A, wenig Doppelung.
 
@@ -65,29 +76,37 @@ def waehle(aufgaben, gewaehlt, minuten=None, hilfsmittel="beides", pflicht=(), m
     kandidaten = [k for a in aufgaben if a["teil"] in teile and (k := kuerze(a, gewaehlt))]
     moeglich = set().union(*(checks_in(k) for k in kandidaten)) if kandidaten else set()
     ziel = minuten * PUNKTE_JE_MINUTE if minuten else None
-    bewertet = []
-    kleinste = sorted(map(punkte, kandidaten))
-    for n in range(1, len(kandidaten) + 1):
-        if ziel and not pflicht and bewertet:  # noch mehr Aufgaben sprengen die Zeit auf jeden Fall
-            zuviel = sum(kleinste[:n])
-            if 2 * max(0, zuviel - ziel - 1) + 20 * max(0, zuviel - 1.1 * ziel) > min(b[0] for b in bewertet) + 1:
-                break
-        for kombi in itertools.combinations(kandidaten, n):
-            summe = sum(map(punkte, kombi))
-            abgedeckt = set().union(*map(checks_in, kombi))
-            strafe = 10000 * len((set(pflicht) & moeglich) - abgedeckt)
-            strafe += (1000 if ziel is None else FEHLT) * len(moeglich - abgedeckt)
-            strafe += 0.1 * summe if ziel is None else 2 * max(0, abs(summe - ziel) - 1)
-            strafe += 0 if ziel is None else 20 * max(0, summe - 1.1 * ziel)  # Zeit geht vor Kann-Checks, Pflicht vor Zeit
+    pflicht, anteil = set(pflicht) & moeglich, anteil_a(gewaehlt)
+    daten = [(punkte(k), frozenset(checks_in(k)), k["teil"]) for k in kandidaten]
+    paare = [{j for j, l in enumerate(kandidaten) if l["id"] in k.get("aehnlich", ()) or k["id"] in l.get("aehnlich", ())} for k in kandidaten]
+    bewertet, beste = [], float("inf")
+
+    def gehe(start, kombi, summe, in_a, abgedeckt, fest):
+        """Erweitert die Kombination. `fest` (doppelte Checks, ähnliche und kleine B-Aufgaben) und die Überlänge wachsen mit
+        jeder weiteren Aufgabe nur an; sind sie allein schon zu hoch, lohnt kein weiterer Schritt."""
+        nonlocal beste
+        for i in range(start, len(daten)):
+            p, checks, teil = daten[i]
+            s, a, c = summe + p, in_a + p * (teil == "A"), abgedeckt | checks
+            f = fest + AEHNLICH * len(paare[i] & set(kombi)) + 2 * len(abgedeckt & checks) + (1.5 * max(0, GROSS_B - p) if teil == "B" else 0)
+            lang = 0.1 * s if ziel is None else 2 * max(0, s - ziel - 1) + 20 * max(0, s - 1.1 * ziel)  # Zeit geht vor Kann-Checks, Pflicht vor Zeit
+            if f + lang > beste + 1:
+                continue
+            strafe = f + lang + 10000 * len(pflicht - c) + (1000 if ziel is None else FEHLT) * len(moeglich - c)
+            if ziel is not None:
+                strafe += 2 * max(0, ziel - s - 1)
             if hilfsmittel == "beides":
-                strafe += 80 * abs(sum(punkte(k) for k in kombi if k["teil"] == "A") / summe - ANTEIL_A)
-            strafe += 1.5 * sum(max(0, GROSS_B - punkte(k)) for k in kombi if k["teil"] == "B")
-            strafe += 2 * (sum(len(checks_in(k)) for k in kombi) - len(abgedeckt))
-            bewertet.append((round(strafe, 6), kombi))
+                strafe += 80 * abs(a / s - anteil)
+            strafe = round(strafe, 6)
+            if strafe <= beste + 1:
+                bewertet.append((strafe, (*kombi, i)))
+                beste = min(beste, strafe)
+            gehe(i + 1, (*kombi, i), s, a, c, f)
+
+    gehe(0, (), 0, 0, frozenset(), 0)
     if not bewertet:
         return [], moeglich
-    beste = min(s for s, _ in bewertet)
-    gute = [k for s, k in bewertet if s <= beste + 1]
+    gute = [[kandidaten[i] for i in k] for k in sorted((k for s, k in bewertet if s <= beste + 1), key=lambda k: (len(k), k))]
     return list(random.Random(mischung).choice(gute)), moeglich
 
 
@@ -179,8 +198,9 @@ VERWEIS = re.compile(r"\b(aus|in|siehe|von|nach) [a-h]\)|Teilaufgabe|(?<!nach )\
 def pruefe(aufgaben):
     bekannt = {c["check_id"] for c in __import__("json").loads(
         (HIER.parent / "_data" / "checks.json").read_text(encoding="utf-8"))}
-    fehler, kuerzungen = [], 0
+    fehler, kuerzungen, ids = [], 0, {a["id"] for a in aufgaben}
     for a in aufgaben:
+        fehler += [f"{a['id']}: unbekannte ähnliche Aufgabe {x}" for x in a.get("aehnlich", ()) if x not in ids]
         for i, t in enumerate(a["teilaufgaben"], 1):
             ort = f"{a['id']} Teil {i}"
             fehler += [f"{ort}: unbekannter Check {c}" for c in t["checks"] if c not in bekannt]
@@ -404,7 +424,8 @@ def schreibe_daten(aufgaben):
         if x["check_id"] in genutzt:
             lb = lernbereiche.setdefault(x["Lernbereich"], {"slug": x["Lernbereich"],
                                                              "titel": x["LernbereichAnzeigename"], "checks": []})
-            lb["checks"].append({"id": x["check_id"], "nr": x["Nummer"], "kurz": x["Schlagwort"], "kann": x["Ich kann"]})
+            lb["checks"].append({"id": x["check_id"], "nr": x["Nummer"], "kurz": x["Schlagwort"], "kann": x["Ich kann"],
+                                 **({"nurB": True} if nur_b(x["check_id"]) else {})})
     for lb in lernbereiche.values():
         lb["checks"].sort(key=lambda x: x["nr"])
     daten = {"punkteJeMinute": PUNKTE_JE_MINUTE, "anteilA": ANTEIL_A, "firma": FIRMA["waldkante"], "einheiten": EINHEITEN,

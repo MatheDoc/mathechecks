@@ -24,8 +24,21 @@ funktionsgraph(OUT / "b4-verfahren-vergleichen.png",
                xlim=(0, 14), ylim=(0, 600), yhaupt=100, yneben=20, yachse="Betrag in GE", **X)
 
 funktionsgraph(OUT / "b5-grenzgewinn.png",
-               [Kurve(lambda x: -0.5 * (x - 4) ** 2 + 18, "$G'$")],
+               [Kurve(lambda x: -0.5 * (x - 5) ** 2 + 18, "$G'$")],
                xlim=(0, 12), ylim=(-15, 25), yhaupt=5, yneben=1, yachse="Grenzgewinn in GE/ME", **X)
+
+funktionsgraph(OUT / "a8-feldbett.png",
+               [Kurve(lambda x: -5 * x**2 + 80 * x, "$E$", bei_x=9), Kurve(lambda x: 0.1 * x**3 - 1.5 * x**2 + 16 * x + 50, "$K$", bei_x=15)],
+               xlim=(0, 16), ylim=(0, 360), yhaupt=40, yneben=10, yachse="Betrag in GE", **X)
+funktionsgraph(OUT / "a9-feuerschale.png",
+               [Kurve(lambda x: -5 / 12 * x**3 + 25 / 4 * x**2 - 5 / 6 * x - 70, "$G$", bei_x=8)],
+               xlim=(0, 16), ylim=(-80, 160), yhaupt=20, yneben=10, yachse="Gewinn in GE", **X)
+funktionsgraph(OUT / "a10-taschenmesser.png",
+               [Kurve(lambda x: 0 * x + 42, "$E'$", bei_x=3), Kurve(lambda x: 0.5 * (x - 5) ** 2 + 10, "$K'$")],
+               xlim=(0, 16), ylim=(0, 60), yhaupt=10, yneben=2, yachse="Betrag in GE/ME", **X)
+funktionsgraph(OUT / "a11-zwei-werke.png",
+               [Kurve(lambda x: 0.5 * (x - 4) ** 2 + 6, "$K_N'$"), Kurve(lambda x: 0.25 * (x - 8) ** 2 + 10, "$K_S'$")],
+               xlim=(0, 14), ylim=(0, 40), yhaupt=10, yneben=1, yachse="Grenzkosten in GE/ME", **X)
 
 # Quadratische Funktionen, gleiche Einheiten auf beiden Achsen
 XY = dict(xachse="$x$", yachse="$y$", xhaupt=1, xneben=1, yhaupt=1, yneben=1)

@@ -1,0 +1,68 @@
+id: waldkante-b7-campingbesteck
+kurz: Campingbesteck
+teil: B
+anspruch: 3
+aehnlich: [waldkante-b1-polypol-rechnen]
+fest: true
+einleitung: |
+  Das Campingbesteck „Dreizack“ verkauft die Waldkante GmbH zu einem festen Marktpreis, denn es gibt viele Anbieter (Angebotspolypol). Im letzten Monat hat sie mit 12 ME einen Erlös von 456 GE erzielt. Die Fixkosten betragen 120 GE im Monat, die variablen Kosten werden beschrieben durch
+  $$K_v(x)=0{,}05x^3-1{,}5x^2+32x.$$
+  Zurzeit können höchstens 16 ME im Monat hergestellt werden.
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__01]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Gewinnfunktion $G$.
+
+      [Zur Kontrolle: $G(x)=-0{,}05x^3+1{,}5x^2+6x-120$]
+    loesung: |
+      Marktpreis: $\frac{456}{12}=38$ GE/ME (1 P), also $E(x)=38x$ (1 P)
+
+      $K(x)=0{,}05x^3-1{,}5x^2+32x+120$ (1 P)
+
+      $G(x)=E(x)-K(x)=-0{,}05x^3+1{,}5x^2+6x-120$ (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie, mit welchen Mengen die Waldkante GmbH zurzeit Gewinn erzielen kann.
+    loesung: |
+      Ansatz: $G(x)=0$ (1 P)
+
+      Der Rechner liefert $x_1\approx8{,}08$ und $x_2\approx31{,}39$ (sowie eine negative Lösung, die entfällt). (1 P)
+
+      Dazwischen ist der Gewinn positiv, z. B. $G(10)=40$. Die Gewinngrenze liegt über der Kapazitätsgrenze. Gewinn entsteht also bei mehr als etwa 8,08 ME bis zu den möglichen 16 ME. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 5
+    text: |
+      Die Waldkante GmbH könnte eine weitere Maschine mieten. Dann wären bis zu 24 ME im Monat möglich, die Fixkosten würden aber um 45 GE im Monat steigen. Untersuchen Sie, ob sich die Maschine lohnt.
+
+      [Zur Kontrolle: Ohne Kapazitätsgrenze läge die gewinnmaximale Menge bei etwa 21,83 ME.]
+    loesung: |
+      $G'(x)=-0{,}15x^2+3x+6$ (1 P)
+
+      $G'(x)=0$ ergibt $x\approx21{,}83$; die negative Lösung entfällt. (1 P)
+
+      $G^{\prime\prime}(21{,}83)=-0{,}3\cdot21{,}83+3\approx-3{,}55<0$, also liegt ein Maximum vor. Die Menge ist mit der Maschine möglich. (1 P)
+
+      Ohne Maschine steigt der Gewinn bis zur Kapazitätsgrenze. Dort beträgt er $G(16)=155{,}20$ GE. (1 P)
+
+      Mit Maschine sind es $G(21{,}83)-45\approx205{,}65-45=160{,}65$ GE, also etwa 5,45 GE mehr. Die Maschine lohnt sich knapp. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 2
+    text: |
+      Der Werkstattleiter sagt: „Wenn wir die Maschine mieten, müssen wir auch die vollen 24 ME herstellen, sonst lohnt sie sich nicht.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Bei 24 ME beträgt der Gewinn mit Maschine $G(24)-45=196{,}80-45=151{,}80$ GE. (1 P)
+
+      Das ist weniger als die 155,20 GE ohne Maschine. Die Aussage ist falsch: Gerade bei voller Auslastung lohnt sich die Maschine nicht. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
+    optional: true
+    punkte: 3
+    text: |
+      Die Maschine wird nicht gemietet, hergestellt werden 16 ME. Der Marktpreis $p$ kann sich in den nächsten Monaten ändern. Ermitteln Sie, für welche Werte von $p$ die Waldkante GmbH dabei keinen Verlust macht.
+    loesung: |
+      $G_p(16)=16p-K(16)$ mit $K(16)=452{,}80$ (1 P)
+
+      $16p-452{,}80=0$ ergibt $p=28{,}30$. (1 P)
+
+      Mit wachsendem $p$ steigt der Gewinn. Ab einem Marktpreis von 28,30 GE/ME entsteht kein Verlust. (1 P)

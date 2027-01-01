@@ -1,0 +1,51 @@
+id: waldkante-b9-feuerstarter
+kurz: Feuerstarter
+teil: B
+anspruch: 3
+aehnlich: [waldkante-a1-polypol-ablesen, waldkante-a7-monopol-kurz, waldkante-a14-kletterhelm, waldkante-b6-isolierkanne, waldkante-b8-luftbett]
+einleitung: |
+  Der Feuerstarter „Zunder“ zündet sogar unter Wasser. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin (Angebotsmonopol). Es gilt
+  $$\begin{align*}
+  p(x)&=-2{,}5x+85\\
+  K(x)&=0{,}06x^3-1{,}5x^2+20x+90\\
+  G(x)&=-0{,}06x^3-x^2+65x-90
+  \end{align*}$$
+teilaufgaben:
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 3
+    text: |
+      Bestimmen Sie, bei welchen Mengen die Grenzkosten unter 10 GE/ME liegen.
+    loesung: |
+      $K'(x)=0{,}18x^2-3x+20$, Ansatz: $K'(x)=10$ (1 P)
+
+      Der Rechner liefert $x_1\approx4{,}61$ und $x_2\approx12{,}06$. (1 P)
+
+      Dazwischen ist z. B. $K'(8)=7{,}52<10$. Die Grenzkosten liegen bei Mengen zwischen etwa 4,61 ME und 12,06 ME unter 10 GE/ME. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 6
+    text: |
+      Um bekannter zu werden, will die Waldkante GmbH mit dem Feuerstarter einen möglichst großen Erlös erzielen statt eines möglichst großen Gewinns. Berechnen Sie, auf wie viel Gewinn sie dadurch verzichtet.
+    loesung: |
+      $E(x)=p(x)\cdot x=-2{,}5x^2+85x$ und $E'(x)=-5x+85$ (1 P)
+
+      $E'(x)=0$ ergibt $x=17$; wegen $E^{\prime\prime}(17)=-5<0$ liegt ein Maximum vor. (1 P)
+
+      $G'(x)=-0{,}18x^2-2x+65=0$ ergibt $x\approx14{,}24$; die negative Lösung entfällt. (1 P)
+
+      Wegen $G^{\prime\prime}(14{,}24)=-0{,}36\cdot14{,}24-2\approx-7{,}13<0$ liegt ein Maximum vor. (1 P)
+
+      $G(17)=431{,}22$ und $G(14{,}24)\approx459{,}57$ (1 P)
+
+      Die Waldkante GmbH verzichtet auf etwa 28,35 GE Gewinn. (1 P)
+  - checks: [analysis__ganzrationale-oekonomische-funktionen__04]
+    punkte: 3
+    text: |
+      Im Herbst werden 16 ME hergestellt. Der Preis wird so festgelegt, dass 12 ME verkauft werden. Die übrigen 4 ME verschenkt die Waldkante GmbH auf einer Messe. Berechnen Sie, wie viel Gewinn die Waldkante GmbH dadurch weniger erzielt, als wenn sie nur 12 ME hergestellt hätte.
+    loesung: |
+      Erlös für 12 ME: $E(12)=p(12)\cdot12=55\cdot12=660$ GE, Kosten für 16 ME: $K(16)=271{,}76$ GE (1 P)
+
+      Gewinn: $660-271{,}76=388{,}24$ GE (1 P)
+
+      Mit 12 hergestellten ME wären es $G(12)=442{,}32$ GE. Der Gewinn ist um 54,08 GE kleiner. (1 P)
+
+      Auch richtig: Der Erlös ist in beiden Fällen gleich, also genügt der Unterschied der Kosten: $K(16)-K(12)=271{,}76-217{,}68=54{,}08$ GE.

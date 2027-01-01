@@ -43,7 +43,8 @@ window.PROBEKLAUSUR = {
      "id": "stochastik__binomialverteilung__06",
      "nr": 6,
      "kurz": "n, p oder k bestimmen",
-     "kann": "die Versuchsanzahl, die Trefferwahrscheinlichkeit oder eine Trefferanzahl so bestimmen, dass eine Intervallwahrscheinlichkeit eine vorgegebene Bedingung erfüllt."
+     "kann": "die Versuchsanzahl, die Trefferwahrscheinlichkeit oder eine Trefferanzahl so bestimmen, dass eine Intervallwahrscheinlichkeit eine vorgegebene Bedingung erfüllt.",
+     "nurB": true
     },
     {
      "id": "stochastik__binomialverteilung__07",
@@ -61,7 +62,8 @@ window.PROBEKLAUSUR = {
      "id": "stochastik__binomialverteilung__09",
      "nr": 9,
      "kurz": "Umgebungen des Erwartungswerts",
-     "kann": "Wahrscheinlichkeiten für absolute, relative und Sigma-Umgebungen des Erwartungswerts einer binomialverteilten Zufallsgröße berechnen."
+     "kann": "Wahrscheinlichkeiten für absolute, relative und Sigma-Umgebungen des Erwartungswerts einer binomialverteilten Zufallsgröße berechnen.",
+     "nurB": true
     }
    ]
   },
@@ -97,7 +99,8 @@ window.PROBEKLAUSUR = {
      "id": "stochastik__mehrstufige-zufallsexperimente__05",
      "nr": 5,
      "kurz": "Komplexes Baumdiagramm",
-     "kann": "Baumdiagramme zu komplexen Sachverhalten aufstellen und auswerten."
+     "kann": "Baumdiagramme zu komplexen Sachverhalten aufstellen und auswerten.",
+     "nurB": true
     }
    ]
   },
@@ -145,7 +148,8 @@ window.PROBEKLAUSUR = {
      "id": "stochastik__bedingte-wahrscheinlichkeiten__07",
      "nr": 7,
      "kurz": "Komplexe Sachverhalte",
-     "kann": "bedingte Wahrscheinlichkeiten in komplexen Sachverhalten bestimmen."
+     "kann": "bedingte Wahrscheinlichkeiten in komplexen Sachverhalten bestimmen.",
+     "nurB": true
     }
    ]
   },
@@ -247,7 +251,8 @@ window.PROBEKLAUSUR = {
      "id": "stochastik__hypothesentests__03",
      "nr": 3,
      "kurz": "p oder n aus Fehlerwahrscheinlichkeit bestimmen",
-     "kann": "aus einer gegebenen Fehlerwahrscheinlichkeit einen unbekannten Parameter ($p$ oder $n$) eines Hypothesentests bestimmen."
+     "kann": "aus einer gegebenen Fehlerwahrscheinlichkeit einen unbekannten Parameter ($p$ oder $n$) eines Hypothesentests bestimmen.",
+     "nurB": true
     }
    ]
   },
@@ -391,7 +396,8 @@ window.PROBEKLAUSUR = {
      "id": "analysis__marktgleichgewicht-vertiefung__05",
      "nr": 5,
      "kurz": "Abschöpfung der KR",
-     "kann": "den durch einen Teilmarkt abgeschöpften Teil der Konsumentenrente berechnen und den Teilmarktpreis für eine maximale Abschöpfung bestimmen."
+     "kann": "den durch einen Teilmarkt abgeschöpften Teil der Konsumentenrente berechnen und den Teilmarktpreis für eine maximale Abschöpfung bestimmen.",
+     "nurB": true
     },
     {
      "id": "analysis__marktgleichgewicht-vertiefung__06",
@@ -427,7 +433,8 @@ window.PROBEKLAUSUR = {
      "id": "analysis__regression__04",
      "nr": 4,
      "kurz": "Regression + R² mit GTR",
-     "kann": "eine lineare, quadratische, kubische und exponentielle Regression mit dem GTR durchführen und das Bestimmtheitsmaß bestimmen."
+     "kann": "eine lineare, quadratische, kubische und exponentielle Regression mit dem GTR durchführen und das Bestimmtheitsmaß bestimmen.",
+     "nurB": true
     }
    ]
   },
@@ -595,7 +602,8 @@ window.PROBEKLAUSUR = {
      "id": "lineare-algebra__matrizenrechnung__05",
      "nr": 5,
      "kurz": "Inverse 3x3",
-     "kann": "die Inverse einer 3×3-Matrix berechnen."
+     "kann": "die Inverse einer 3×3-Matrix berechnen.",
+     "nurB": true
     },
     {
      "id": "lineare-algebra__matrizenrechnung__06",
@@ -817,7 +825,8 @@ window.PROBEKLAUSUR = {
      "id": "analysis__quadratische-funktionen__11",
      "nr": 11,
      "kurz": "Bögen und Flugbahnen",
-     "kann": "Bögen, Flugbahnen und ähnliche Formen in einem vorgegebenen Koordinatensystem durch eine quadratische Funktion beschreiben und Fragen zu Höhen und Breiten beantworten."
+     "kann": "Bögen, Flugbahnen und ähnliche Formen in einem vorgegebenen Koordinatensystem durch eine quadratische Funktion beschreiben und Fragen zu Höhen und Breiten beantworten.",
+     "nurB": true
     },
     {
      "id": "analysis__quadratische-funktionen__12",
@@ -835,25 +844,29 @@ window.PROBEKLAUSUR = {
      "id": "finanzmathematik__zinseszinsrechnung__01",
      "nr": 1,
      "kurz": "Zinseszinsformel umformen",
-     "kann": "den Zinsfaktor $q$ aus dem Zinssatz $p$ bilden und in der Zinseszinsformel jede Größe durch Einsetzen und Umformen bestimmen."
+     "kann": "den Zinsfaktor $q$ aus dem Zinssatz $p$ bilden und in der Zinseszinsformel jede Größe durch Einsetzen und Umformen bestimmen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__zinseszinsrechnung__02",
      "nr": 2,
      "kurz": "Zinseszins im Sachkontext",
-     "kann": "in Textaufgaben zur Zinseszinsrechnung gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen."
+     "kann": "in Textaufgaben zur Zinseszinsrechnung gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__zinseszinsrechnung__03",
      "nr": 3,
      "kurz": "Zinssatzwechsel",
-     "kann": "Kapitalentwicklungen mit zwei Zinsphasen über den Zwischenwert $K_{n_1}$ berechnen und darin eine fehlende Größe bestimmen."
+     "kann": "Kapitalentwicklungen mit zwei Zinsphasen über den Zwischenwert $K_{n_1}$ berechnen und darin eine fehlende Größe bestimmen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__zinseszinsrechnung__04",
      "nr": 4,
      "kurz": "Kapitalvergleich",
-     "kann": "Angebote mit Einmalzahlungen zu verschiedenen Zeitpunkten über Barwerte vergleichen und die Entscheidung begründen."
+     "kann": "Angebote mit Einmalzahlungen zu verschiedenen Zeitpunkten über Barwerte vergleichen und die Entscheidung begründen.",
+     "nurB": true
     }
    ]
   },
@@ -865,37 +878,43 @@ window.PROBEKLAUSUR = {
      "id": "finanzmathematik__rentenrechnung__01",
      "nr": 1,
      "kurz": "Rentenendwertformel umformen",
-     "kann": "in der vor- oder nachschüssigen Rentenendwertformel jede Größe außer $q$ durch Einsetzen und Umformen bestimmen."
+     "kann": "in der vor- oder nachschüssigen Rentenendwertformel jede Größe außer $q$ durch Einsetzen und Umformen bestimmen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__rentenrechnung__02",
      "nr": 2,
      "kurz": "Rentenbarwertformel umformen",
-     "kann": "in der vor- oder nachschüssigen Rentenbarwertformel jede Größe außer $q$ durch Einsetzen und Umformen bestimmen."
+     "kann": "in der vor- oder nachschüssigen Rentenbarwertformel jede Größe außer $q$ durch Einsetzen und Umformen bestimmen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__rentenrechnung__03",
      "nr": 3,
      "kurz": "Rente im Sachkontext",
-     "kann": "in Textaufgaben zur Rentenrechnung Zahlungsweise, gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen."
+     "kann": "in Textaufgaben zur Rentenrechnung Zahlungsweise, gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__rentenrechnung__04",
      "nr": 4,
      "kurz": "Kapitalauf- und -abbau",
-     "kann": "Zinseszins- und Rentenendwertformel zu $E_n = K_n \\pm R_n$ kombinieren und jede Größe außer $q$ bestimmen."
+     "kann": "Zinseszins- und Rentenendwertformel zu $E_n = K_n \\pm R_n$ kombinieren und jede Größe außer $q$ bestimmen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__rentenrechnung__05",
      "nr": 5,
      "kurz": "Kapitalauf- und -abbau im Sachkontext",
-     "kann": "Sparpläne mit Startkapital und Entnahmepläne im Sachzusammenhang als Kapitalauf- oder -abbau erkennen und berechnen."
+     "kann": "Sparpläne mit Startkapital und Entnahmepläne im Sachzusammenhang als Kapitalauf- oder -abbau erkennen und berechnen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__rentenrechnung__06",
      "nr": 6,
      "kurz": "Kapitalvergleich mit Renten",
-     "kann": "Angebote aus Einmalzahlungen und Renten über Barwerte vergleichen und die Entscheidung begründen."
+     "kann": "Angebote aus Einmalzahlungen und Renten über Barwerte vergleichen und die Entscheidung begründen.",
+     "nurB": true
     }
    ]
   },
@@ -907,43 +926,50 @@ window.PROBEKLAUSUR = {
      "id": "finanzmathematik__tilgungsrechnung__01",
      "nr": 1,
      "kurz": "Tilgungsplan aufstellen",
-     "kann": "einen Tilgungsplan bei Annuitätentilgung zeilenweise aufstellen."
+     "kann": "einen Tilgungsplan bei Annuitätentilgung zeilenweise aufstellen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__tilgungsrechnung__02",
      "nr": 2,
      "kurz": "Annuitätenformeln umformen",
-     "kann": "mit der Annuitätenformel und $A = T_1 \\cdot q^n$ Annuität, Darlehenssumme oder Laufzeit eines Annuitätendarlehens bestimmen."
+     "kann": "mit der Annuitätenformel und $A = T_1 \\cdot q^n$ Annuität, Darlehenssumme oder Laufzeit eines Annuitätendarlehens bestimmen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__tilgungsrechnung__03",
      "nr": 3,
      "kurz": "Restschuldformel und letzte Annuität",
-     "kann": "die Restschuld nach $k$ Jahren mit der Restschuldformel bestimmen und daraus Zins- und Tilgungsanteil des Folgejahres sowie die Rundungsdifferenz im letzten Jahr berechnen."
+     "kann": "die Restschuld nach $k$ Jahren mit der Restschuldformel bestimmen und daraus Zins- und Tilgungsanteil des Folgejahres sowie die Rundungsdifferenz im letzten Jahr berechnen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__tilgungsrechnung__04",
      "nr": 4,
      "kurz": "Darlehen im Sachkontext",
-     "kann": "in Textaufgaben zu Annuitätendarlehen gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen."
+     "kann": "in Textaufgaben zu Annuitätendarlehen gegebene und gesuchte Größe erkennen und die gesuchte Größe berechnen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__tilgungsrechnung__05",
      "nr": 5,
      "kurz": "Tilgungsplan vervollständigen",
-     "kann": "einen lückenhaften Tilgungsplan aus einzelnen gegebenen Werten vervollständigen."
+     "kann": "einen lückenhaften Tilgungsplan aus einzelnen gegebenen Werten vervollständigen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__tilgungsrechnung__06",
      "nr": 6,
      "kurz": "Zinssatzwechsel im Darlehen",
-     "kann": "bei einem Zinssatzwechsel die Restschuld zum Zeitpunkt des Wechsels und die neue Annuität bei unveränderter Gesamtlaufzeit berechnen."
+     "kann": "bei einem Zinssatzwechsel die Restschuld zum Zeitpunkt des Wechsels und die neue Annuität bei unveränderter Gesamtlaufzeit berechnen.",
+     "nurB": true
     },
     {
      "id": "finanzmathematik__tilgungsrechnung__07",
      "nr": 7,
      "kurz": "Sondertilgung & Tilgungspause",
-     "kann": "die Auswirkungen einer Sondertilgung oder einer Tilgungspause auf Restschuld, Annuität oder Laufzeit berechnen."
+     "kann": "die Auswirkungen einer Sondertilgung oder einer Tilgungspause auf Restschuld, Annuität oder Laufzeit berechnen.",
+     "nurB": true
     }
    ]
   }
@@ -4968,6 +4994,31 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-a13-waescheleine",
+   "kurz": "Wäscheleine",
+   "teil": "A",
+   "anspruch": 1,
+   "einleitung": "Die Wäscheleine „Brise“ hält die Kleidung ohne Klammern fest. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin (Angebotsmonopol). Der Höchstpreis beträgt 80 GE/ME, die Sättigungsmenge 20 ME. Der Zusammenhang zwischen Menge und Preis ist linear.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__01"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie die Erlösfunktion $E$.\n",
+     "loesung": "Auf 20 ME sinkt der Preis von 80 GE/ME auf 0, je ME also um $\\frac{80}{20}=4$ GE/ME. (1 P)\n\n$p(x)=-4x+80$ (1 P)\n\n$E(x)=p(x)\\cdot x=-4x^2+80x$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__01"
+     ],
+     "punkte": 2,
+     "text": "Die variablen Kosten werden beschrieben durch $K_v(x)=x^3-7x^2+25x$. Die Herstellung von 2 ME kostet insgesamt 85 GE. Bestimmen Sie die Kostenfunktion $K$.\n",
+     "loesung": "Variable Kosten für 2 ME: $K_v(2)=8-28+50=30$ GE (1 P)\n\nDie Fixkosten betragen $85-30=55$ GE, also $K(x)=x^3-7x^2+25x+55$. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-a5-funktionsterme",
    "kurz": "Campinglaterne",
    "teil": "A",
@@ -4989,6 +5040,56 @@ window.PROBEKLAUSUR = {
      "punkte": 1,
      "text": "Geben Sie an, welche Bedeutung die Zahl 20 im Term von $K$ für die Waldkante GmbH hat.\n",
      "loesung": "Es sind die Fixkosten: 20 GE fallen auch dann an, wenn keine Laterne hergestellt wird. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-a10-taschenmesser",
+   "kurz": "Taschenmesser",
+   "teil": "A",
+   "anspruch": 2,
+   "einleitung": "Das Taschenmesser „Specht“ konkurriert mit vielen ähnlichen Modellen (Angebotspolypol). Das Diagramm zeigt die Grenzerlösfunktion $E'$ und die Grenzkostenfunktion $K'$.\n\n![Grenzerlös- und Grenzkostenfunktion des Taschenmessers](a10-taschenmesser.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__03"
+     ],
+     "punkte": 2,
+     "text": "Geben Sie den Marktpreis und die gewinnmaximale Menge an.\n",
+     "loesung": "Der Marktpreis ist der konstante Wert von $E'$: 42 GE/ME. (1 P)\n\nDie Graphen von $E'$ und $K'$ schneiden sich bei 13 ME, das ist die gewinnmaximale Menge. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Der Marktpreis sinkt auf 18 GE/ME, die Kosten bleiben gleich. Bestimmen Sie die neue gewinnmaximale Menge und begründen Sie Ihre Wahl.\n",
+     "loesung": "Der neue Grenzerlös beträgt 18 GE/ME. Die Grenzkosten sind bei 1 ME und bei 9 ME genauso hoch. (1 P)\n\nBis 1 ME sind die Grenzkosten größer als 18 GE/ME, der Gewinn fällt. Zwischen 1 ME und 9 ME sind sie kleiner, der Gewinn steigt. (1 P)\n\nDanach fällt er wieder. Die gewinnmaximale Menge beträgt deshalb 9 ME. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-a11-zwei-werke",
+   "kurz": "Hundebett",
+   "teil": "A",
+   "anspruch": 2,
+   "einleitung": "Das Hundebett „Körbchen“ wird in zwei Werken hergestellt, in Nord und in Süd. Das Diagramm zeigt die Grenzkosten der beiden Werke ($K_N'$ für Nord, $K_S'$ für Süd) in Abhängigkeit von der Menge, die im jeweiligen Werk hergestellt wird.\n\n![Grenzkostenfunktionen der beiden Werke](a11-zwei-werke.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__03"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie für jedes Werk die Menge, bei der das Kostenwachstum von degressiv zu progressiv übergeht.\n",
+     "loesung": "Der Übergang liegt an der Tiefpunktstelle der Grenzkostenfunktion.\n\nNord: 4 ME (1 P), Süd: 8 ME (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__03"
+     ],
+     "punkte": 3,
+     "text": "Zurzeit stellt jedes der beiden Werke 10 ME her. Nun soll insgesamt eine ME mehr hergestellt werden. Eine Mitarbeiterin schlägt dafür das Werk Nord vor: „Dort sind die niedrigsten Grenzkosten möglich.“ Beurteilen Sie diesen Vorschlag.\n",
+     "loesung": "Entscheidend sind die Grenzkosten bei der jetzigen Menge von 10 ME, nicht die kleinsten möglichen. (1 P)\n\nAbgelesen: $K_N'(10)=24$ GE/ME und $K_S'(10)=11$ GE/ME. (1 P)\n\nEine weitere ME kostet in Nord also ungefähr 24 GE, in Süd nur ungefähr 11 GE. Der Vorschlag ist nicht sinnvoll, die zusätzliche ME sollte in Süd hergestellt werden. (1 P)\n"
     }
    ]
   },
@@ -5055,7 +5156,7 @@ window.PROBEKLAUSUR = {
    "kurz": "Regenplane",
    "teil": "A",
    "anspruch": 2,
-   "einleitung": "Die Regenplane „Wolkenbruch“ hat eine besondere Beschichtung, die nur die Waldkante GmbH herstellen kann (Angebotsmonopol). Es gilt\n$$p(x)=-4x+70 \\qquad\\text{und}\\qquad G(x)=-x^3+3x^2+45x-40.$$\nDer Gewinn ist bei 5 ME maximal.\n",
+   "einleitung": "Die Regenplane „Wolkenbruch“ hat eine besondere Beschichtung, die nur die Waldkante GmbH herstellen kann (Angebotsmonopol). Es gilt\n$$p(x)=-4x+90 \\qquad\\text{und}\\qquad G(x)=-x^3+3x^2+72x-60.$$\nDer Gewinn ist bei 6 ME maximal.\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -5063,15 +5164,40 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 2,
      "text": "Berechnen Sie den gewinnmaximalen Preis und den maximalen Gewinn.\n",
-     "loesung": "$p(5)=-20+70=50$, der gewinnmaximale Preis beträgt 50 GE/ME. (1 P)\n\n$G(5)=-125+75+225-40=135$, der maximale Gewinn beträgt 135 GE. (1 P)\n"
+     "loesung": "$p(6)=-24+90=66$, der gewinnmaximale Preis beträgt 66 GE/ME. (1 P)\n\n$G(6)=-216+108+432-60=264$, der maximale Gewinn beträgt 264 GE. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__05"
      ],
      "punkte": 3,
-     "text": "Um mehr Kundschaft zu gewinnen, wird die Regenplane eine Zeit lang für 46 GE/ME statt zum gewinnmaximalen Preis angeboten. Berechnen Sie, auf wie viel Gewinn die Waldkante GmbH dadurch verzichtet.\n",
-     "loesung": "$-4x+70=46$ ergibt $x=6$. (1 P)\n\n$G(6)=-216+108+270-40=122$ (1 P)\n\nIm Maximum sind es $G(5)=135$ GE. Sie verzichtet auf 13 GE Gewinn. (1 P)\n"
+     "text": "Um mehr Kundschaft zu gewinnen, wird die Regenplane eine Zeit lang für 62 GE/ME statt zum gewinnmaximalen Preis angeboten. Berechnen Sie, auf wie viel Gewinn die Waldkante GmbH dadurch verzichtet.\n",
+     "loesung": "$-4x+90=62$ ergibt $x=7$. (1 P)\n\n$G(7)=-343+147+504-60=248$ (1 P)\n\nIm Maximum sind es $G(6)=264$ GE. Sie verzichtet auf 16 GE Gewinn. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-a8-feldbett",
+   "kurz": "Feldbett",
+   "teil": "A",
+   "anspruch": 2,
+   "einleitung": "Das Feldbett „Nickerchen“ faltet sich auf Knopfdruck von selbst zusammen. Nur die Waldkante GmbH stellt solche Betten her (Angebotsmonopol). Das Diagramm zeigt die Erlösfunktion $E$ und die Kostenfunktion $K$.\n\n![Erlös- und Kostenfunktion des Feldbetts](a8-feldbett.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__02"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie den Preis, zu dem die Waldkante GmbH das Feldbett verkauft, wenn sie den größtmöglichen Erlös erzielt.\n",
+     "loesung": "Der Hochpunkt von $E$ liegt bei $(8\\mid320)$. (1 P)\n\nFür 8 ME werden 320 GE eingenommen, der Preis beträgt also $\\frac{320}{8}=40$ GE/ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__02"
+     ],
+     "punkte": 3,
+     "text": "Mit zwei verschiedenen Mengen erzielt die Waldkante GmbH jeweils einen Erlös von 240 GE. Bestimmen Sie diese Mengen und entscheiden Sie begründet, welche der beiden mehr Gewinn bringt.\n",
+     "loesung": "Abgelesen: $E(4)=240$ und $E(12)=240$, die Mengen sind also 4 ME und 12 ME. (1 P)\n\nDie Kosten betragen bei 4 ME rund 95 GE, bei 12 ME rund 200 GE. (1 P)\n\nDer Erlös ist gleich, deshalb bringt die Menge mit den geringeren Kosten mehr Gewinn: 4 ME (rund 145 GE gegenüber rund 40 GE). (1 P)\n\nAuch richtig: ohne abgelesene Kosten damit begründen, dass $K$ steigt\n"
     }
    ]
   },
@@ -5142,11 +5268,86 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-a12-sonnenbrille",
+   "kurz": "Sonnenbrille",
+   "teil": "A",
+   "anspruch": 3,
+   "einleitung": "Die Sonnenbrille „Gletscherblick“ wird im Angebotspolypol verkauft. Für die Gewinnfunktion gilt\n$$G(x)=-(x+4)\\cdot(x-2)\\cdot(x-10).$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Geben Sie an, bei welchen Mengen die Waldkante GmbH Gewinn erzielt, und bestimmen Sie die Fixkosten.\n",
+     "loesung": "Die Nullstellen von $G$ sind $-4$, 2 und 10, die negative entfällt. (1 P)\n\nDazwischen ist z. B. $G(6)=-10\\cdot4\\cdot(-4)=160>0$. Gewinn wird bei Mengen zwischen 2 ME und 10 ME erzielt. (1 P)\n\n$G(0)=-4\\cdot(-2)\\cdot(-10)=-80$, die Fixkosten betragen also 80 GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Ein Mitarbeiter behauptet: „Der Gewinn ist genau in der Mitte zwischen Gewinnschwelle und Gewinngrenze am größten.“ Untersuchen Sie, ob das für die Sonnenbrille stimmt.\n",
+     "loesung": "Die Mitte zwischen 2 ME und 10 ME liegt bei 6 ME, dort ist $G(6)=-10\\cdot4\\cdot(-4)=160$. (1 P)\n\nZum Vergleich: $G(7)=-11\\cdot5\\cdot(-3)=165$ (1 P)\n\nBei 7 ME ist der Gewinn größer als in der Mitte. Die Behauptung ist falsch. (1 P)\n\nAuch richtig: $G(x)=-x^3+8x^2+28x-80$ ausmultiplizieren, $G'(6)=-108+96+28=16$ berechnen und mit $G'(6)\\neq0$ begründen, dass bei 6 ME kein Maximum liegt (je ein Punkt)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-a14-kletterhelm",
+   "kurz": "Kletterhelm",
+   "teil": "A",
+   "anspruch": 3,
+   "einleitung": "Der Kletterhelm „Steinschlag“ misst, wie stark ein Aufprall war. Diese Technik bietet nur die Waldkante GmbH an (Angebotsmonopol). Für den Helm gilt der Cournotsche Punkt $C(6\\mid42)$.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 2,
+     "text": "Der maximale Gewinn beträgt 92 GE. Bestimmen Sie, wie hoch die Kosten bei der gewinnmaximalen Menge sind.\n",
+     "loesung": "6 ME werden zu 42 GE/ME verkauft, der Erlös beträgt $6\\cdot42=252$ GE. (1 P)\n\nKosten: $252-92=160$ GE (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 3,
+     "text": "Die Vertriebsleiterin möchte nicht 6 ME, sondern die erlösmaximale Menge verkaufen. Die Kosten steigen mit jeder zusätzlichen ME. Begründen Sie ohne Rechnung, dass die erlösmaximale Menge größer als 6 ME ist.\n",
+     "loesung": "Bei der gewinnmaximalen Menge sind Grenzerlös und Grenzkosten gleich: $E'(6)=K'(6)$ (1 P)\n\nWeil die Kosten steigen, ist $K'(6)>0$ und damit auch $E'(6)>0$. (1 P)\n\nDer Erlös steigt bei 6 ME also noch. Sein Maximum liegt deshalb bei einer größeren Menge. (1 P)\n\nAuch richtig: Bei der erlösmaximalen Menge ist $E'(x)=0$ und $K'(x)>0$, der Gewinn fällt dort also schon. Das Gewinnmaximum liegt deshalb bei einer kleineren Menge.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-a16-gummistiefel",
+   "kurz": "Gummistiefel",
+   "teil": "A",
+   "anspruch": 3,
+   "einleitung": "Der Gummistiefel „Pfütze“ wird zu einem festen Marktpreis verkauft (Angebotspolypol). Zurzeit werden die Kosten beschrieben durch\n$$K(x)=x^3-6x^2+18x+35.$$\nDie Waldkante GmbH erwartet, dass alle Kosten um denselben Faktor $f$ mit $1\\le f\\le1{,}5$ steigen. Dann gilt\n$$K_f(x)=f\\cdot(x^3-6x^2+18x+35).$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Untersuchen Sie, ob die Menge, bei der das Kostenwachstum von degressiv zu progressiv übergeht, von $f$ abhängt.\n",
+     "loesung": "$K_f'(x)=f\\cdot(3x^2-12x+18)$, $K_f^{\\prime\\prime}(x)=f\\cdot(6x-12)$ (1 P)\n\n$f\\cdot(6x-12)=0$ ergibt wegen $f\\neq0$ die Lösung $x=2$. Es ist $K_f^{\\prime\\prime\\prime}(x)=6f>0$. (1 P)\n\nDer Übergang liegt immer bei 2 ME, er hängt nicht von $f$ ab. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Der Marktpreis beträgt 24 GE/ME. Ermitteln Sie, für welche Werte von $f$ die Waldkante GmbH beim Verkauf von 5 ME Verlust macht.\n",
+     "loesung": "Erlös: $5\\cdot24=120$ GE (1 P)\n\nKosten: $K_f(5)=f\\cdot(125-150+90+35)=100f$ (1 P)\n\nVerlust entsteht für $100f>120$, also für $f>1{,}2$ (im gegebenen Bereich $1{,}2<f\\le1{,}5$). (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-a3-monopol-rechnen",
    "kurz": "Campingkocher",
    "teil": "A",
    "anspruch": 3,
-   "einleitung": "Der Campingkocher „Glutnest“ hat einen patentierten Brenner, der auch bei starkem Wind funktioniert. Die Waldkante GmbH ist alleinige Anbieterin (Angebotsmonopol). Die Preis-Absatz-Funktion lautet $p(x)=-3x+66$. Für die Gewinnfunktion gilt\n$$G(x)=-x^3+6x^2+36x-20.$$\n",
+   "einleitung": "Der Campingkocher „Glutnest“ hat einen patentierten Brenner, der auch bei starkem Wind funktioniert. Die Waldkante GmbH ist alleinige Anbieterin (Angebotsmonopol). Die Preis-Absatz-Funktion lautet $p(x)=-3x+132$. Für die Gewinnfunktion gilt\n$$G(x)=-x^3+9x^2+81x-20.$$\n",
    "teilaufgaben": [
     {
      "checks": [
@@ -5154,7 +5355,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Bestimmen Sie die Kostenfunktion $K$ und geben Sie die Fixkosten an.\n",
-     "loesung": "$E(x)=p(x)\\cdot x=-3x^2+66x$ (1 P)\n\n$$\n\\begin{align*}\nK(x)&=E(x)-G(x)\\\\\n&=-3x^2+66x-(-x^3+6x^2+36x-20)\\\\\n&=x^3-9x^2+30x+20&&\\text{(1 P)}\n\\end{align*}\n$$\n\nDie Fixkosten betragen $K(0)=20$ GE. (1 P)\n"
+     "loesung": "$E(x)=p(x)\\cdot x=-3x^2+132x$ (1 P)\n\n$$\n\\begin{align*}\nK(x)&=E(x)-G(x)\\\\\n&=-3x^2+132x-(-x^3+9x^2+81x-20)\\\\\n&=x^3-12x^2+51x+20&&\\text{(1 P)}\n\\end{align*}\n$$\n\nDie Fixkosten betragen $K(0)=20$ GE. (1 P)\n"
     },
     {
      "checks": [
@@ -5162,7 +5363,7 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 5,
      "text": "Berechnen Sie die Sättigungsmenge, die erlösmaximale Menge und den maximalen Erlös.\n",
-     "loesung": "Sättigungsmenge: $-3x+66=0$ ergibt $x=22$ ME. (1 P)\n\n$E(x)=p(x)\\cdot x=-3x^2+66x$, $E'(x)=-6x+66$, $E^{\\prime\\prime}(x)=-6$ (1 P)\n\n$-6x+66=0$ ergibt $x=11$. (1 P) Wegen $E^{\\prime\\prime}(11)=-6<0$ liegt ein Maximum vor. Die erlösmaximale Menge beträgt 11 ME. (1 P)\n\n$E(11)=p(11)\\cdot 11=33\\cdot 11=363$. Der maximale Erlös beträgt 363 GE. (1 P)\n\nAuch richtig: Die erlösmaximale Menge liegt in der Mitte zwischen den Nullstellen 0 und 22 von $E$.\n"
+     "loesung": "Sättigungsmenge: $-3x+132=0$ ergibt $x=44$ ME. (1 P)\n\n$E(x)=p(x)\\cdot x=-3x^2+132x$, $E'(x)=-6x+132$, $E^{\\prime\\prime}(x)=-6$ (1 P)\n\n$-6x+132=0$ ergibt $x=22$. (1 P) Wegen $E^{\\prime\\prime}(22)=-6<0$ liegt ein Maximum vor. Die erlösmaximale Menge beträgt 22 ME. (1 P)\n\n$E(22)=p(22)\\cdot 22=66\\cdot 22=1\\,452$. Der maximale Erlös beträgt 1 452 GE. (1 P)\n\nAuch richtig: Die erlösmaximale Menge liegt in der Mitte zwischen den Nullstellen 0 und 44 von $E$.\n"
     },
     {
      "checks": [
@@ -5170,15 +5371,43 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 6,
      "text": "Berechnen Sie den Cournotschen Punkt und deuten Sie ihn im Sachzusammenhang.\n",
-     "loesung": "$G'(x)=-3x^2+12x+36$, $G^{\\prime\\prime}(x)=-6x+12$ (1 P)\n\n$$\n\\begin{align*}\n-3x^2+12x+36&=0&&\\text{(1 P)}\\\\\nx^2-4x-12&=0\\\\\nx_{1,2}&=2\\pm\\sqrt{4+12}=2\\pm4\\\\\nx_1&=6,\\quad x_2=-2&&\\text{(1 P)}\n\\end{align*}\n$$\n\nDie negative Lösung entfällt. Wegen $G^{\\prime\\prime}(6)=-24<0$ liegt bei 6 ME ein Maximum. (1 P)\n\n$p(6)=-18+66=48$, also $C(6\\mid48)$. (1 P)\n\nDer Gewinn ist am größten, wenn die Waldkante GmbH den Campingkocher zu 48 GE/ME anbietet; dann werden 6 ME verkauft. (1 P)\n"
+     "loesung": "$G'(x)=-3x^2+18x+81$, $G^{\\prime\\prime}(x)=-6x+18$ (1 P)\n\n$$\n\\begin{align*}\n-3x^2+18x+81&=0&&\\text{(1 P)}\\\\\nx^2-6x-27&=0\\\\\nx_{1,2}&=3\\pm\\sqrt{9+27}=3\\pm6\\\\\nx_1&=9,\\quad x_2=-3&&\\text{(1 P)}\n\\end{align*}\n$$\n\nDie negative Lösung entfällt. Wegen $G^{\\prime\\prime}(9)=-36<0$ liegt bei 9 ME ein Maximum. (1 P)\n\n$p(9)=-27+132=105$, also $C(9\\mid105)$. (1 P)\n\nDer Gewinn ist am größten, wenn die Waldkante GmbH den Campingkocher zu 105 GE/ME anbietet; dann werden 9 ME verkauft. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__05"
      ],
      "punkte": 4,
-     "text": "Ein Bauteil des Campingkochers wird teurer, dadurch steigen die Kosten um 21 GE je ME. Berechnen Sie, welcher Preis nun den größten Gewinn bringt.\n",
-     "loesung": "Neue Gewinnfunktion: $G_{neu}(x)=G(x)-21x=-x^3+6x^2+15x-20$ (1 P)\n\n$G_{neu}'(x)=-3x^2+12x+15=0$, also $x^2-4x-5=0$ mit $x_1=5$ und $x_2=-1$; die negative Lösung entfällt. (1 P)\n\nWegen $G_{neu}^{\\prime\\prime}(5)=-6\\cdot5+12=-18<0$ liegt ein Maximum vor. (1 P)\n\n$p(5)=-15+66=51$: Der Preis von 51 GE/ME bringt nun den größten Gewinn. (1 P)\n"
+     "text": "Ein Bauteil des Campingkochers wird teurer, dadurch steigen die Kosten um 33 GE je ME. Berechnen Sie, welcher Preis nun den größten Gewinn bringt.\n",
+     "loesung": "Neue Gewinnfunktion: $G_{neu}(x)=G(x)-33x=-x^3+9x^2+48x-20$ (1 P)\n\n$G_{neu}'(x)=-3x^2+18x+48=0$, also $x^2-6x-16=0$ mit $x_1=8$ und $x_2=-2$; die negative Lösung entfällt. (1 P)\n\nWegen $G_{neu}^{\\prime\\prime}(8)=-6\\cdot8+18=-30<0$ liegt ein Maximum vor. (1 P)\n\n$p(8)=-24+132=108$: Der Preis von 108 GE/ME bringt nun den größten Gewinn. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-a9-feuerschale",
+   "kurz": "Feuerschale",
+   "teil": "A",
+   "anspruch": 3,
+   "aehnlich": [
+    "waldkante-b2-monopol-entscheidungen"
+   ],
+   "einleitung": "Die Feuerschale „Funkenflug“ wird zu einem festen Marktpreis verkauft (Angebotspolypol). Das Diagramm zeigt die Gewinnfunktion $G$.\n\n![Gewinnfunktion der Feuerschale](a9-feuerschale.png){width=74%}\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__02"
+     ],
+     "punkte": 2,
+     "text": "Bestimmen Sie, wie viel Gewinn mit der Feuerschale höchstens möglich ist und welche Menge dafür hergestellt und verkauft werden muss.\n",
+     "loesung": "Abzulesen ist der Hochpunkt von $G$. Der größtmögliche Gewinn beträgt rund 130 GE. (1 P)\n\nDafür müssen rund 10 ME hergestellt und verkauft werden. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__02"
+     ],
+     "punkte": 3,
+     "text": "Vom Gewinn mit der Feuerschale möchte die Waldkante GmbH 60 GE für die Aufforstung eines Waldes spenden. Bestimmen Sie, bei welchen Mengen danach noch Gewinn übrig bleibt, und erläutern Sie Ihr Vorgehen.\n",
+     "loesung": "Nach der Spende bleibt dort etwas übrig, wo der Gewinn größer als 60 GE ist. Gesucht sind also die Stellen mit $G(x)=60$. (1 P)\n\nAbgelesen: $G(6)=60$ und $G(13)=60$ (1 P)\n\nDazwischen verläuft der Graph höher. Bei Mengen zwischen 6 ME und 13 ME bleibt Gewinn übrig. (1 P)\n\nAuch richtig: den Graphen um 60 GE nach unten verschieben und die Nullstellen ablesen\n"
     }
    ]
   },
@@ -5274,35 +5503,63 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
-   "id": "waldkante-a4-polypol-parameter",
-   "kurz": "Schlafsack",
+   "id": "waldkante-a15-schlauchboot",
+   "kurz": "Schlauchboot",
    "teil": "A",
    "anspruch": 4,
-   "einleitung": "Der Schlafsack „Murmeltier“ wird im Angebotspolypol verkauft. Seine Kosten hängen davon ab, wie stark die vorhandenen Nähautomaten eingesetzt werden. Das beschreibt der Parameter $a$ mit $6\\le a\\le 9$; je größer $a$ ist, desto mehr Arbeitsschritte übernehmen die Automaten. Es gilt\n$$K_a(x)=x^3-ax^2+33x+36.$$\nMit dem Marktpreis von 38 GE/ME ergibt sich daraus die Gewinnfunktion\n$$G_a(x)=-x^3+ax^2+5x-36.$$\n",
+   "aehnlich": [
+    "waldkante-a16-gummistiefel"
+   ],
+   "einleitung": "Das Schlauchboot „Seerose“ bläst sich selbst auf. Nur die Waldkante GmbH bietet es an (Angebotsmonopol). Wie stark die Kundschaft auf den Preis achtet, ist noch nicht bekannt. Deshalb enthält die Preis-Absatz-Funktion einen Parameter $b$ mit $2\\le b\\le5$:\n$$p_b(x)=-bx+60$$\n",
    "teilaufgaben": [
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__06"
      ],
-     "punkte": 3,
-     "text": "Berechnen Sie in Abhängigkeit von $a$ die Menge, bei der das Kostenwachstum von degressiv zu progressiv übergeht. Geben Sie an, wie sich diese Menge verändert, wenn die Automaten stärker eingesetzt werden.\n",
-     "loesung": "$K_a'(x)=3x^2-2ax+33$, $K_a^{\\prime\\prime}(x)=6x-2a$, $K_a^{\\prime\\prime\\prime}(x)=6$ (1 P)\n\n$6x-2a=0$ ergibt $x_w=\\frac{a}{3}$; wegen $K_a^{\\prime\\prime\\prime}(x)=6>0$ geht das Wachstum dort von degressiv zu progressiv über. (1 P)\n\nMit wachsendem $a$ wird $\\frac{a}{3}$ größer: Der Übergang liegt bei einer größeren Menge. (1 P)\n"
+     "punkte": 2,
+     "text": "Bestimmen Sie die Sättigungsmenge in Abhängigkeit von $b$ und geben Sie an, wie sie sich verändert, wenn $b$ größer wird.\n",
+     "loesung": "$-bx+60=0$ ergibt $x=\\frac{60}{b}$. (1 P)\n\nWird $b$ größer, wird $\\frac{60}{b}$ kleiner: Die Sättigungsmenge nimmt ab. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__06"
      ],
      "punkte": 4,
-     "text": "Die gewinnmaximale Menge soll 5 ME betragen. Berechnen Sie den zugehörigen Wert von $a$.\n",
-     "loesung": "$G_a'(x)=-3x^2+2ax+5$, $G_a^{\\prime\\prime}(x)=-6x+2a$ (1 P)\n\nAnsatz: $G_a'(5)=0$, also $-75+10a+5=0$ (1 P)\n\nDaraus folgt $a=7$, das liegt im gegebenen Bereich. (1 P)\n\nWegen $G_7^{\\prime\\prime}(5)=-30+14=-16<0$ liegt ein Maximum vor. (1 P)\n"
+     "text": "Untersuchen Sie, wie der Preis, bei dem der Erlös am größten ist, von $b$ abhängt.\n",
+     "loesung": "$E_b(x)=p_b(x)\\cdot x=-bx^2+60x$, $E_b'(x)=-2bx+60$ (1 P)\n\n$-2bx+60=0$ ergibt $x=\\frac{30}{b}$. (1 P)\n\nWegen $E_b^{\\prime\\prime}(x)=-2b<0$ liegt ein Maximum vor. (1 P)\n\n$p_b\\left(\\frac{30}{b}\\right)=-b\\cdot\\frac{30}{b}+60=30$: Der Preis beträgt immer 30 GE/ME, er hängt nicht von $b$ ab. (1 P)\n\nAuch richtig: Die erlösmaximale Menge liegt in der Mitte zwischen den Nullstellen 0 und $\\frac{60}{b}$ von $E_b$.\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-a4-polypol-parameter",
+   "kurz": "Schlafsack",
+   "teil": "A",
+   "anspruch": 4,
+   "einleitung": "Der Schlafsack „Murmeltier“ wird im Angebotspolypol verkauft. Seine Kosten hängen davon ab, wie stark die vorhandenen Nähautomaten eingesetzt werden. Das beschreibt der Parameter $a$ mit $6\\le a\\le 9$; je größer $a$ ist, desto mehr Arbeitsschritte übernehmen die Automaten. Es gilt\n$$K_a(x)=x^3-ax^2+33x+30.$$\nMit dem Marktpreis von 45 GE/ME ergibt sich daraus die Gewinnfunktion\n$$G_a(x)=-x^3+ax^2+12x-30.$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Zurzeit werden die Automaten so wenig wie möglich eingesetzt ($a=6$). Berechnen Sie, um wie viel die Kosten für 4 ME sinken, wenn sie stattdessen so stark wie möglich eingesetzt werden.\n",
+     "loesung": "$K_a(4)=64-16a+132+30=226-16a$ (1 P)\n\n$K_6(4)=130$ und $K_9(4)=82$ (1 P)\n\nDie Kosten sinken um 48 GE. (1 P)\n\nAuch richtig: Nur der Summand $-ax^2$ ändert sich, also sinken die Kosten um $(9-6)\\cdot4^2=48$ GE.\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "punkte": 4,
+     "text": "Die gewinnmaximale Menge soll 6 ME betragen. Berechnen Sie den zugehörigen Wert von $a$.\n",
+     "loesung": "$G_a'(x)=-3x^2+2ax+12$, $G_a^{\\prime\\prime}(x)=-6x+2a$ (1 P)\n\nAnsatz: $G_a'(6)=0$, also $-108+12a+12=0$ (1 P)\n\nDaraus folgt $a=8$, das liegt im gegebenen Bereich. (1 P)\n\nWegen $G_8^{\\prime\\prime}(6)=-36+16=-20<0$ liegt ein Maximum vor. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__06"
      ],
      "punkte": 2,
-     "text": "Ermitteln Sie, für welche Werte von $a$ die Waldkante GmbH schon mit 2 ME Gewinn erzielt.\n",
-     "loesung": "$G_a(2)=-8+4a+10-36=4a-34$ (1 P)\n\n$4a-34>0$ gilt für $a>8{,}5$, im gegebenen Bereich also für $8{,}5<a\\le9$. (1 P)\n"
+     "text": "Ermitteln Sie, für welche Werte von $a$ der Gewinn mit 3 ME mindestens 42 GE beträgt.\n",
+     "loesung": "$G_a(3)=-27+9a+36-30=9a-21$ (1 P)\n\n$9a-21\\ge42$ gilt für $a\\ge7$, im gegebenen Bereich also für $7\\le a\\le9$. (1 P)\n"
     }
    ]
   },
@@ -8157,15 +8414,15 @@ window.PROBEKLAUSUR = {
    "anspruch": 3,
    "fest": true,
    "firma": "kurz",
-   "einleitung": "Die Waldkante GmbH bringt das Faltkajak „Otter“ auf den Markt. Der monatliche Absatz wird beschrieben durch\n$$f(t)=(6t+4)\\cdot e^{-0{,}2t},\\qquad t\\ge0.$$\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $f(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
+   "einleitung": "Die Waldkante GmbH bringt das Faltkajak „Stromer“ auf den Markt. Der monatliche Absatz wird beschrieben durch\n$$f(t)=(9t+5)\\cdot e^{-0{,}3t},\\qquad t\\ge0.$$\nDabei ist $t$ die Zeit in Monaten seit der Markteinführung und $f(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat).\n",
    "teilaufgaben": [
     {
      "checks": [
       "analysis__produktlebenszyklus__03"
      ],
      "punkte": 4,
-     "text": "Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.\n\n[Zur Kontrolle: $f'(t)=(5{,}2-1{,}2t)\\cdot e^{-0{,}2t}$]\n",
-     "loesung": "$f'(t)=6e^{-0{,}2t}+(6t+4)\\cdot(-0{,}2)e^{-0{,}2t}$ (1 P)\n\n$=(5{,}2-1{,}2t)\\cdot e^{-0{,}2t}$ (1 P)\n\n$5{,}2-1{,}2t=0$ ergibt $t\\approx4{,}33$. Dort wechselt $f'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)\n\n$f(4{,}33)\\approx12{,}61$: Der Absatz ist nach etwa 4,33 Monaten mit etwa 12,61 ME/Monat am höchsten. (1 P)\n"
+     "text": "Berechnen Sie, wann der Absatz am höchsten ist und wie hoch er dann ist.\n\n[Zur Kontrolle: $f'(t)=(7{,}5-2{,}7t)\\cdot e^{-0{,}3t}$]\n",
+     "loesung": "$f'(t)=9e^{-0{,}3t}+(9t+5)\\cdot(-0{,}3)e^{-0{,}3t}$ (1 P)\n\n$=(7{,}5-2{,}7t)\\cdot e^{-0{,}3t}$ (1 P)\n\n$7{,}5-2{,}7t=0$ ergibt $t\\approx2{,}78$. Dort wechselt $f'$ das Vorzeichen von $+$ nach $-$, also liegt ein Maximum vor. (1 P)\n\n$f(2{,}78)\\approx13{,}04$: Der Absatz ist nach etwa 2,78 Monaten mit etwa 13,04 ME/Monat am höchsten. (1 P)\n"
     },
     {
      "checks": [
@@ -8173,31 +8430,31 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Eine Werbekampagne soll beginnen, wenn der Absatz am stärksten zurückgeht. Bestimmen Sie diesen Zeitpunkt.\n",
-     "loesung": "$f^{\\prime\\prime}(t)=-1{,}2e^{-0{,}2t}+(5{,}2-1{,}2t)\\cdot(-0{,}2)e^{-0{,}2t}=(0{,}24t-2{,}24)\\cdot e^{-0{,}2t}$ (1 P)\n\n$0{,}24t-2{,}24=0$ ergibt $t\\approx9{,}33$. (1 P)\n\nDort wechselt $f^{\\prime\\prime}$ das Vorzeichen von $-$ nach $+$ und es ist $f'(9{,}33)\\approx-0{,}93<0$. Die Kampagne soll nach etwa 9,33 Monaten beginnen. (1 P)\n\nAuch richtig: Tiefpunkt von $f'$ mit dem Rechner bestimmen\n"
+     "loesung": "$f^{\\prime\\prime}(t)=-2{,}7e^{-0{,}3t}+(7{,}5-2{,}7t)\\cdot(-0{,}3)e^{-0{,}3t}=(0{,}81t-4{,}95)\\cdot e^{-0{,}3t}$ (1 P)\n\n$0{,}81t-4{,}95=0$ ergibt $t\\approx6{,}11$. (1 P)\n\nDort wechselt $f^{\\prime\\prime}$ das Vorzeichen von $-$ nach $+$ und es ist $f'(6{,}11)\\approx-1{,}44<0$. Die Kampagne soll nach etwa 6,11 Monaten beginnen. (1 P)\n\nAuch richtig: Tiefpunkt von $f'$ mit dem Rechner bestimmen\n"
     },
     {
      "checks": [
       "analysis__produktlebenszyklus__03"
      ],
      "punkte": 2,
-     "text": "Sobald der Absatz nach seinem höchsten Wert auf 5 ME/Monat gesunken ist, wird die Produktion eingestellt. Ermitteln Sie, wie viele Monate nach der Markteinführung das der Fall ist.\n\n[Zur Kontrolle: etwa 14,51 Monate]\n",
-     "loesung": "Ansatz: $f(t)=5$ (1 P)\n\nDer Rechner liefert $t_1\\approx0{,}20$ und $t_2\\approx14{,}51$. Bei $t_1$ steigt der Absatz noch, also wird die Produktion nach etwa 14,51 Monaten eingestellt. (1 P)\n"
+     "text": "Sobald der Absatz nach seinem höchsten Wert auf 3 ME/Monat gesunken ist, wird die Produktion eingestellt. Ermitteln Sie, wie viele Monate nach der Markteinführung das der Fall ist.\n\n[Zur Kontrolle: etwa 12,13 Monate]\n",
+     "loesung": "Ansatz: $f(t)=3$ (1 P)\n\nDer Rechner liefert für $t\\ge0$ nur die Lösung $t\\approx12{,}13$. Die Produktion wird nach etwa 12,13 Monaten eingestellt. (1 P)\n"
     },
     {
      "checks": [
       "analysis__produktlebenszyklus__05"
      ],
      "punkte": 3,
-     "text": "Für die Entwicklung und Werbung wurde mit insgesamt 120 verkauften ME gerechnet. Untersuchen Sie, ob dieses Ziel bis zum Ende der Produktion erreicht wird, und berechnen Sie den durchschnittlichen monatlichen Absatz in dieser Zeit.\n",
-     "loesung": "Gesamtabsatz: $\\int_0^{14{,}51}f(t)\\,dt$ (1 P)\n\n$\\approx136{,}76$ ME. Das Ziel von 120 ME wird erreicht. (1 P)\n\nDurchschnittlicher Absatz: $\\frac{136{,}76}{14{,}51}\\approx9{,}43$ ME/Monat (1 P)\n"
+     "text": "Damit sich die Ausgaben für Entwicklung und Werbung lohnen, müssen insgesamt mindestens 90 ME verkauft werden. Untersuchen Sie, ob dieses Ziel bis zum Ende der Produktion erreicht wird, und berechnen Sie den durchschnittlichen monatlichen Absatz in dieser Zeit.\n",
+     "loesung": "Gesamtabsatz: $\\int_0^{12{,}13}f(t)\\,dt$ (1 P)\n\n$\\approx104{,}04$ ME. Das Ziel von 90 ME wird erreicht. (1 P)\n\nDurchschnittlicher Absatz: $\\frac{104{,}04}{12{,}13}\\approx8{,}58$ ME/Monat (1 P)\n"
     },
     {
      "checks": [
       "analysis__produktlebenszyklus__05"
      ],
      "punkte": 3,
-     "text": "Die Vertriebsleiterin möchte die Produktion schon nach 12 Monaten beenden. Nehmen Sie dazu Stellung, indem Sie berechnen, wie viel Prozent des bisher geplanten Gesamtabsatzes dadurch wegfallen würden.\n",
-     "loesung": "Absatz in den ersten 12 Monaten: $\\int_0^{12}f(t)\\,dt\\approx121{,}92$ ME (1 P)\n\nEs entfallen etwa $136{,}76-121{,}92=14{,}84$ ME. Das sind $\\frac{14{,}84}{136{,}76}\\approx10{,}9$ %. (1 P)\n\nZum Beispiel: Das Ziel von 120 ME wird auch nach 12 Monaten knapp erreicht. Wegen des geringen Verlusts ist der Vorschlag vertretbar, wenn die Maschinen für ein neues Produkt gebraucht werden. (1 P)\n\nAuch richtig: eine andere Stellungnahme, die sich auf die Rechnung stützt\n"
+     "text": "Die Vertriebsleiterin möchte die Produktion schon nach 9 Monaten beenden. Nehmen Sie dazu Stellung, indem Sie berechnen, wie viel Prozent des bisher geplanten Gesamtabsatzes dadurch wegfallen würden.\n",
+     "loesung": "Absatz in den ersten 9 Monaten: $\\int_0^{9}f(t)\\,dt\\approx90{,}68$ ME (1 P)\n\nEs entfallen etwa $104{,}04-90{,}68=13{,}36$ ME. Das sind $\\frac{13{,}36}{104{,}04}\\approx12{,}8$ %. (1 P)\n\nZum Beispiel: Der Vorschlag ist vertretbar. Auch nach 9 Monaten sind mindestens 90 ME verkauft, und in den gut 3 Monaten danach kämen nur noch rund 13 ME hinzu. (1 P)\n\nAuch richtig: eine andere Stellungnahme, die sich auf die Rechnung stützt\n"
     }
    ]
   },
@@ -8282,6 +8539,11 @@ window.PROBEKLAUSUR = {
    "kurz": "Kochset",
    "teil": "B",
    "anspruch": 3,
+   "aehnlich": [
+    "waldkante-mb2-auftrag-gewinn",
+    "waldkante-ma4-lager-raeumen",
+    "waldkante-mb5-ausverkauf"
+   ],
    "fest": true,
    "firma": "kurz",
    "einleitung": "Das Kochset gibt es in den Ausführungen Solo ($E_1$), Duo ($E_2$) und Familie ($E_3$). Aus den Rohstoffen $R_1$ und $R_2$ entstehen zuerst die Zwischenprodukte $Z_1$, $Z_2$ und $Z_3$, daraus dann die Kochsets. Die Tabellen geben an, wie viele Mengeneinheiten (ME) in der jeweiligen Stufe für je 1 ME benötigt werden.\n\n$$\\begin{array}{c|ccc} & Z_1 & Z_2 & Z_3 \\\\ \\hline R_1 & 2 & 2 & 1 \\\\ R_2 & 4 & 4 & 3 \\end{array}\\qquad \\begin{array}{c|ccc} & E_1 & E_2 & E_3 \\\\ \\hline Z_1 & 0 & 3 & 2 \\\\ Z_2 & 2 & 1 & 3 \\\\ Z_3 & 3 & 1 & 0 \\end{array}$$\n",
@@ -9744,15 +10006,15 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 3,
      "text": "Bestimmen Sie die Menge, bei der der Gewinn am stärksten steigt, und deuten Sie den zugehörigen Grenzgewinn im Sachzusammenhang.\n",
-     "loesung": "Der Hochpunkt von $G'$ liegt bei $(4\\mid18)$ (1 P): Der Gewinn steigt bei 4 ME am stärksten. (1 P)\n\nEine zusätzliche Mengeneinheit erhöht den Gewinn dort um ungefähr 18 GE. (1 P)\n"
+     "loesung": "Der Hochpunkt von $G'$ liegt bei $(5\\mid18)$ (1 P): Der Gewinn steigt bei 5 ME am stärksten. (1 P)\n\nEine zusätzliche Mengeneinheit erhöht den Gewinn dort um ungefähr 18 GE. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__03"
      ],
      "punkte": 3,
-     "text": "Eine Mitarbeiterin schließt aus dem Diagramm: „Rechts vom Hochpunkt wird unser Gewinn kleiner.“ Beurteilen Sie diese Aussage.\n",
-     "loesung": "Die Aussage ist falsch. Nach 4 ME fällt nur der Grenzgewinn $G'$, nicht der Gewinn $G$. (1 P)\n\nBis 10 ME ist $G'(x)>0$, der Gewinn steigt also weiter, nur langsamer. (1 P)\n\nErst ab 10 ME ist $G'(x)<0$ und der Gewinn sinkt. (1 P)\n"
+     "text": "Zurzeit werden 8 ME hergestellt und verkauft. Eine Mitarbeiterin sagt: „Jede weitere Mengeneinheit bringt immer weniger zusätzlichen Gewinn. Trotzdem sollten wir die Menge steigern.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Rechts von 5 ME fällt $G'$. Jede weitere Mengeneinheit bringt also tatsächlich immer weniger zusätzlichen Gewinn. (1 P)\n\nBis 11 ME ist aber $G'(x)>0$, der Gewinn steigt also noch. (1 P)\n\nDie Aussage ist richtig, allerdings nur bis zu einer Menge von 11 ME. Danach sinkt der Gewinn. (1 P)\n"
     }
    ]
   },
@@ -9810,6 +10072,10 @@ window.PROBEKLAUSUR = {
    "kurz": "Isolierkanne",
    "teil": "B",
    "anspruch": 3,
+   "aehnlich": [
+    "waldkante-b8-luftbett",
+    "waldkante-a6-polypol-kurz"
+   ],
    "fest": true,
    "einleitung": "Die Isolierkanne „Glut“ zeigt außen die Temperatur des Getränks an. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin. Die Marktforschung hat ermittelt, dass bei einem Preis von 120 GE/ME genau 8 ME verkauft werden und bei 95 GE/ME genau 13 ME. Der Zusammenhang zwischen Menge und Preis ist linear. Die Kosten werden beschrieben durch\n$$K(x)=0{,}1x^3-2x^2+25x+200.$$\n",
    "teilaufgaben": [
@@ -9835,15 +10101,109 @@ window.PROBEKLAUSUR = {
      ],
      "punkte": 5,
      "text": "Ermitteln Sie den Preis, den die Waldkante GmbH für einen möglichst großen Gewinn verlangen sollte, und den zugehörigen Gewinn.\n\n[Zur Kontrolle: Die gewinnmaximale Menge beträgt etwa 13,45 ME.]\n",
-     "loesung": "$G'(x)=-0{,}3x^2-6x+135$ (1 P)\n\n$G'(x)=0$ ergibt $x\\approx13{,}45$; die negative Lösung entfällt. (1 P)\n\n$G^{\\prime\\prime}(13{,}45)=-0{,}6\\cdot13{,}45-6\\approx-14{,}07<0$, also liegt ein Maximum vor. (1 P)\n\n$p(13{,}45)=92{,}75$: Der Preis sollte etwa 92,75 GE/ME betragen. (1 P)\n\n$G(13{,}45)\\approx829{,}73$: Der Gewinn beträgt dann etwa 829,73 GE. (1 P)\n"
+     "loesung": "$G'(x)=-0{,}3x^2-6x+135$ (1 P)\n\n$G'(x)=0$ ergibt $x\\approx13{,}45$; die negative Lösung entfällt. (1 P)\n\n$G^{\\prime\\prime}(13{,}45)=-0{,}6\\cdot13{,}45-6\\approx-14{,}07<0$, also liegt ein Maximum vor. (1 P)\n\nMit der ungerundeten Menge ergibt sich $p(x)\\approx92{,}74$: Der Preis sollte etwa 92,74 GE/ME betragen. (1 P)\n\n$G(13{,}45)\\approx829{,}73$: Der Gewinn beträgt dann etwa 829,73 GE. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__05"
      ],
      "punkte": 3,
-     "text": "Die Waldkante GmbH stellt die gewinnmaximale Menge her und verkauft sie. Eine Hotelkette im Ausland möchte zusätzlich 3 ME kaufen, will aber nur 45 GE/ME bezahlen. Der Verkauf im Inland ändert sich dadurch nicht. Ein Mitarbeiter sagt: „Das ist nicht einmal die Hälfte unseres Preises, das sollten wir ablehnen.“ Beurteilen Sie diese Aussage.\n",
-     "loesung": "Zusätzlicher Erlös: $3\\cdot45=135$ GE (1 P)\n\nZusätzliche Kosten: $K(16{,}45)-K(13{,}45)\\approx515{,}19-417{,}76=97{,}43$ GE (1 P)\n\nDer Gewinn steigt um etwa 37,57 GE. Die Aussage ist falsch: Entscheidend ist nicht der Preis im Inland, sondern ob der zusätzliche Erlös die zusätzlichen Kosten übersteigt. (1 P)\n"
+     "text": "Die Waldkante GmbH stellt die gewinnmaximale Menge her und verkauft sie. Eine Hotelkette im Ausland möchte zusätzlich 3 ME kaufen, will aber nur 45 GE/ME bezahlen. Der Verkauf im Inland ändert sich dadurch nicht. Ein Mitarbeiter sagt: „Das ist nicht einmal die Hälfte unseres Preises, aber wir sollten trotzdem zusagen.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Zusätzlicher Erlös: $3\\cdot45=135$ GE (1 P)\n\nZusätzliche Kosten: $K(16{,}45)-K(13{,}45)\\approx515{,}19-417{,}76=97{,}43$ GE (1 P)\n\nDer Gewinn steigt um etwa 37,57 GE. Der Mitarbeiter hat recht: Entscheidend ist nicht der Preis im Inland, sondern ob der zusätzliche Erlös die zusätzlichen Kosten übersteigt. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-b7-campingbesteck",
+   "kurz": "Campingbesteck",
+   "teil": "B",
+   "anspruch": 3,
+   "aehnlich": [
+    "waldkante-b1-polypol-rechnen"
+   ],
+   "fest": true,
+   "einleitung": "Das Campingbesteck „Dreizack“ verkauft die Waldkante GmbH zu einem festen Marktpreis, denn es gibt viele Anbieter (Angebotspolypol). Im letzten Monat hat sie mit 12 ME einen Erlös von 456 GE erzielt. Die Fixkosten betragen 120 GE im Monat, die variablen Kosten werden beschrieben durch\n$$K_v(x)=0{,}05x^3-1{,}5x^2+32x.$$\nZurzeit können höchstens 16 ME im Monat hergestellt werden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__01"
+     ],
+     "punkte": 4,
+     "text": "Bestimmen Sie die Gewinnfunktion $G$.\n\n[Zur Kontrolle: $G(x)=-0{,}05x^3+1{,}5x^2+6x-120$]\n",
+     "loesung": "Marktpreis: $\\frac{456}{12}=38$ GE/ME (1 P), also $E(x)=38x$ (1 P)\n\n$K(x)=0{,}05x^3-1{,}5x^2+32x+120$ (1 P)\n\n$G(x)=E(x)-K(x)=-0{,}05x^3+1{,}5x^2+6x-120$ (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, mit welchen Mengen die Waldkante GmbH zurzeit Gewinn erzielen kann.\n",
+     "loesung": "Ansatz: $G(x)=0$ (1 P)\n\nDer Rechner liefert $x_1\\approx8{,}08$ und $x_2\\approx31{,}39$ (sowie eine negative Lösung, die entfällt). (1 P)\n\nDazwischen ist der Gewinn positiv, z. B. $G(10)=40$. Die Gewinngrenze liegt über der Kapazitätsgrenze. Gewinn entsteht also bei mehr als etwa 8,08 ME bis zu den möglichen 16 ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__04"
+     ],
+     "punkte": 5,
+     "text": "Die Waldkante GmbH könnte eine weitere Maschine mieten. Dann wären bis zu 24 ME im Monat möglich, die Fixkosten würden aber um 45 GE im Monat steigen. Untersuchen Sie, ob sich die Maschine lohnt.\n\n[Zur Kontrolle: Ohne Kapazitätsgrenze läge die gewinnmaximale Menge bei etwa 21,83 ME.]\n",
+     "loesung": "$G'(x)=-0{,}15x^2+3x+6$ (1 P)\n\n$G'(x)=0$ ergibt $x\\approx21{,}83$; die negative Lösung entfällt. (1 P)\n\n$G^{\\prime\\prime}(21{,}83)=-0{,}3\\cdot21{,}83+3\\approx-3{,}55<0$, also liegt ein Maximum vor. Die Menge ist mit der Maschine möglich. (1 P)\n\nOhne Maschine steigt der Gewinn bis zur Kapazitätsgrenze. Dort beträgt er $G(16)=155{,}20$ GE. (1 P)\n\nMit Maschine sind es $G(21{,}83)-45\\approx205{,}65-45=160{,}65$ GE, also etwa 5,45 GE mehr. Die Maschine lohnt sich knapp. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__04"
+     ],
+     "punkte": 2,
+     "text": "Der Werkstattleiter sagt: „Wenn wir die Maschine mieten, müssen wir auch die vollen 24 ME herstellen, sonst lohnt sie sich nicht.“ Beurteilen Sie diese Aussage.\n",
+     "loesung": "Bei 24 ME beträgt der Gewinn mit Maschine $G(24)-45=196{,}80-45=151{,}80$ GE. (1 P)\n\nDas ist weniger als die 155,20 GE ohne Maschine. Die Aussage ist falsch: Gerade bei voller Auslastung lohnt sich die Maschine nicht. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "optional": true,
+     "punkte": 3,
+     "text": "Die Maschine wird nicht gemietet, hergestellt werden 16 ME. Der Marktpreis $p$ kann sich in den nächsten Monaten ändern. Ermitteln Sie, für welche Werte von $p$ die Waldkante GmbH dabei keinen Verlust macht.\n",
+     "loesung": "$G_p(16)=16p-K(16)$ mit $K(16)=452{,}80$ (1 P)\n\n$16p-452{,}80=0$ ergibt $p=28{,}30$. (1 P)\n\nMit wachsendem $p$ steigt der Gewinn. Ab einem Marktpreis von 28,30 GE/ME entsteht kein Verlust. (1 P)\n"
+    }
+   ]
+  },
+  {
+   "id": "waldkante-b9-feuerstarter",
+   "kurz": "Feuerstarter",
+   "teil": "B",
+   "anspruch": 3,
+   "aehnlich": [
+    "waldkante-a1-polypol-ablesen",
+    "waldkante-a7-monopol-kurz",
+    "waldkante-a14-kletterhelm",
+    "waldkante-b6-isolierkanne",
+    "waldkante-b8-luftbett"
+   ],
+   "einleitung": "Der Feuerstarter „Zunder“ zündet sogar unter Wasser. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin (Angebotsmonopol). Es gilt\n$$\\begin{align*}\np(x)&=-2{,}5x+85\\\\\nK(x)&=0{,}06x^3-1{,}5x^2+20x+90\\\\\nG(x)&=-0{,}06x^3-x^2+65x-90\n\\end{align*}$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Bestimmen Sie, bei welchen Mengen die Grenzkosten unter 10 GE/ME liegen.\n",
+     "loesung": "$K'(x)=0{,}18x^2-3x+20$, Ansatz: $K'(x)=10$ (1 P)\n\nDer Rechner liefert $x_1\\approx4{,}61$ und $x_2\\approx12{,}06$. (1 P)\n\nDazwischen ist z. B. $K'(8)=7{,}52<10$. Die Grenzkosten liegen bei Mengen zwischen etwa 4,61 ME und 12,06 ME unter 10 GE/ME. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__04"
+     ],
+     "punkte": 6,
+     "text": "Um bekannter zu werden, will die Waldkante GmbH mit dem Feuerstarter einen möglichst großen Erlös erzielen statt eines möglichst großen Gewinns. Berechnen Sie, auf wie viel Gewinn sie dadurch verzichtet.\n",
+     "loesung": "$E(x)=p(x)\\cdot x=-2{,}5x^2+85x$ und $E'(x)=-5x+85$ (1 P)\n\n$E'(x)=0$ ergibt $x=17$; wegen $E^{\\prime\\prime}(17)=-5<0$ liegt ein Maximum vor. (1 P)\n\n$G'(x)=-0{,}18x^2-2x+65=0$ ergibt $x\\approx14{,}24$; die negative Lösung entfällt. (1 P)\n\nWegen $G^{\\prime\\prime}(14{,}24)=-0{,}36\\cdot14{,}24-2\\approx-7{,}13<0$ liegt ein Maximum vor. (1 P)\n\n$G(17)=431{,}22$ und $G(14{,}24)\\approx459{,}57$ (1 P)\n\nDie Waldkante GmbH verzichtet auf etwa 28,35 GE Gewinn. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__04"
+     ],
+     "punkte": 3,
+     "text": "Im Herbst werden 16 ME hergestellt. Der Preis wird so festgelegt, dass 12 ME verkauft werden. Die übrigen 4 ME verschenkt die Waldkante GmbH auf einer Messe. Berechnen Sie, wie viel Gewinn die Waldkante GmbH dadurch weniger erzielt, als wenn sie nur 12 ME hergestellt hätte.\n",
+     "loesung": "Erlös für 12 ME: $E(12)=p(12)\\cdot12=55\\cdot12=660$ GE, Kosten für 16 ME: $K(16)=271{,}76$ GE (1 P)\n\nGewinn: $660-271{,}76=388{,}24$ GE (1 P)\n\nMit 12 hergestellten ME wären es $G(12)=442{,}32$ GE. Der Gewinn ist um 54,08 GE kleiner. (1 P)\n\nAuch richtig: Der Erlös ist in beiden Fällen gleich, also genügt der Unterschied der Kosten: $K(16)-K(12)=271{,}76-217{,}68=54{,}08$ GE.\n"
     }
    ]
   },
@@ -10006,6 +10366,52 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-b8-luftbett",
+   "kurz": "Luftbett",
+   "teil": "B",
+   "anspruch": 4,
+   "aehnlich": [
+    "waldkante-b2-monopol-entscheidungen"
+   ],
+   "fest": true,
+   "einleitung": "Das Luftbett „Wolke“ wärmt sich selbst auf. Die Waldkante GmbH hat das Patent darauf und ist die einzige Anbieterin (Angebotsmonopol). Die Preis-Absatz-Funktion lautet $p(x)=-3x+130$. Für den Gewinn gilt\n$$G(x)=-0{,}1x^3-0{,}9x^2+105x-180.$$\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 5,
+     "text": "Berechnen Sie den Cournotschen Punkt und den maximalen Gewinn.\n\n[Zur Kontrolle: Der maximale Gewinn beträgt etwa 860 GE.]\n",
+     "loesung": "$G'(x)=-0{,}3x^2-1{,}8x+105$ (1 P)\n\n$G'(x)=0$ ergibt $x\\approx15{,}95$; die negative Lösung entfällt. (1 P)\n\n$G^{\\prime\\prime}(15{,}95)=-0{,}6\\cdot15{,}95-1{,}8=-11{,}37<0$, also liegt ein Maximum vor. (1 P)\n\nMit der ungerundeten Menge ergibt sich der Preis $p(x)\\approx82{,}16$, also $C(15{,}95\\mid82{,}16)$. (1 P)\n\n$G(15{,}95)\\approx860{,}02$: Der maximale Gewinn beträgt etwa 860,02 GE. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 4,
+     "text": "Eine Handelskette möchte mit dem Luftbett Kundschaft in ihre Läden locken. Es würde dann nur noch dort verkauft, und zwar zu 67 GE/ME. Diesen Betrag erhält die Waldkante GmbH in voller Höhe. Die Preis-Absatz-Funktion gilt weiterhin. Die Kette übernimmt den Transport, dadurch sinken die Kosten der Waldkante GmbH um 8 GE je ME. Beurteilen Sie dieses Angebot.\n\n[Zur Kontrolle: Ohne die geringeren Kosten beträgt der Gewinn 702 GE.]\n",
+     "loesung": "$-3x+130=67$ ergibt $x=21$. Bei diesem Preis werden 21 ME verkauft. (1 P)\n\nOhne Ersparnis: $G(21)=702$ GE (1 P)\n\nMit Ersparnis: $702+21\\cdot8=870$ GE (1 P)\n\nDas sind etwa 10 GE mehr als der bisherige maximale Gewinn von 860 GE. Obwohl der Preis deutlich niedriger ist, lohnt sich das Angebot. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__05"
+     ],
+     "punkte": 4,
+     "text": "Die Waldkante GmbH verkauft das Luftbett doch selbst. Sie möchte den Preis in den nächsten Monaten verändern, um die Reaktion der Kundschaft zu testen. Der Gewinn soll dabei mindestens 800 GE betragen. Bestimmen Sie, in welchem Bereich der Preis liegen darf.\n",
+     "loesung": "Ansatz: $G(x)=800$ (1 P)\n\nDer Rechner liefert $x_1\\approx12{,}60$ und $x_2\\approx19{,}11$ (sowie eine negative Lösung, die entfällt). Dazwischen ist der Gewinn größer als 800 GE. (1 P)\n\nMit den ungerundeten Mengen ergeben sich die Preise $p(x_1)\\approx92{,}21$ und $p(x_2)\\approx72{,}67$. (1 P)\n\nDer Preis darf zwischen etwa 72,67 GE/ME und 92,21 GE/ME liegen. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "optional": true,
+     "punkte": 3,
+     "text": "Eine zweite Kette macht das gleiche Angebot, ebenfalls mit 67 GE/ME. Wie stark die Kosten dadurch sinken, steht noch nicht fest: um $s$ GE je ME. Ermitteln Sie, für welche Werte von $s$ der Gewinn mindestens so hoch ist wie der bisherige maximale Gewinn von 860 GE.\n",
+     "loesung": "Zu 67 GE/ME werden 21 ME verkauft, mit der Ersparnis beträgt der Gewinn $G(21)+21s=702+21s$. (1 P)\n\nAnsatz: $702+21s\\ge860$ (1 P)\n\n$s\\ge\\frac{158}{21}\\approx7{,}524$: Die Ersparnis muss mindestens etwa 7,53 GE/ME betragen. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-kb2-kostenfunktionen-aufstellen",
    "kurz": "Bollerwagen",
    "teil": "B",
@@ -10105,10 +10511,52 @@ window.PROBEKLAUSUR = {
    ]
   },
   {
+   "id": "waldkante-b10-wanderhose",
+   "kurz": "Wanderhose",
+   "teil": "B",
+   "anspruch": 5,
+   "aehnlich": [
+    "waldkante-a16-gummistiefel",
+    "waldkante-a4-polypol-parameter"
+   ],
+   "einleitung": "Die Wanderhose „Distel“ wird im Angebotspolypol verkauft. Die Waldkante GmbH kann zwischen verschieden guten Stoffen wählen. Die Qualität beschreibt der Parameter $q$ mit $0\\le q\\le5$; je größer $q$ ist, desto besser ist der Stoff. Für bessere Hosen ist der Marktpreis höher, sie verursachen aber auch höhere Kosten:\n$$\\begin{align*}\np_q(x)&=40+5q\\\\\nK_q(x)&=0{,}04x^3-1{,}2x^2+(20+3q)x+60+20q\n\\end{align*}$$\nDaraus ergibt sich die Gewinnfunktion\n$$G_q(x)=-0{,}04x^3+1{,}2x^2+(20+2q)x-60-20q.$$\nEs können höchstens 30 ME hergestellt werden.\n",
+   "teilaufgaben": [
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "punkte": 3,
+     "text": "Es werden 25 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $q$ der Gewinn mindestens 640 GE beträgt.\n",
+     "loesung": "$G_q(25)=-625+750+25\\cdot(20+2q)-60-20q=565+30q$ (1 P)\n\n$565+30q=640$ ergibt $q=2{,}5$. (1 P)\n\nMit wachsendem $q$ steigt der Gewinn, im gegebenen Bereich gilt also $2{,}5\\le q\\le5$. (1 P)\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "punkte": 4,
+     "text": "Im Betrieb heißt es: „Besserer Stoff bringt immer mehr Gewinn.“ Untersuchen Sie, bei welchen Mengen das zutrifft.\n",
+     "loesung": "Die Summanden mit $q$ in $G_q(x)$ sind $2qx-20q$ (1 P)\n\n$=q\\cdot(2x-20)$. (1 P)\n\nIst $2x-20>0$, also $x>10$, steigt der Gewinn mit $q$. (1 P)\n\nBei mehr als 10 ME (bis höchstens 30 ME) trifft die Aussage zu. Bei genau 10 ME hat die Qualität keinen Einfluss auf den Gewinn, bei weniger als 10 ME sinkt er mit besserem Stoff. (1 P)\n\nAuch richtig: Steigt $q$ um 1, wächst der Erlös um $5x$ und die Kosten wachsen um $3x+20$. Mehr Gewinn entsteht für $5x>3x+20$, also $x>10$.\n"
+    },
+    {
+     "checks": [
+      "analysis__ganzrationale-oekonomische-funktionen__06"
+     ],
+     "punkte": 5,
+     "text": "Berechnen Sie, um wie viel die gewinnmaximale Menge größer ist, wenn die Waldkante GmbH den besten Stoff statt des einfachsten wählt.\n",
+     "loesung": "$G_q'(x)=-0{,}12x^2+2{,}4x+20+2q$, $G_q^{\\prime\\prime}(x)=-0{,}24x+2{,}4$ (1 P)\n\nEinfachster Stoff, $q=0$: $-0{,}12x^2+2{,}4x+20=0$ ergibt $x\\approx26{,}33$; die negative Lösung entfällt. (1 P)\n\nBester Stoff, $q=5$: $-0{,}12x^2+2{,}4x+30=0$ ergibt $x\\approx28{,}71$; die negative Lösung entfällt. (1 P)\n\n$G_q^{\\prime\\prime}(26{,}33)\\approx-3{,}92<0$ und $G_q^{\\prime\\prime}(28{,}71)\\approx-4{,}49<0$, also liegen Maxima vor. Beide Mengen sind mit höchstens 30 ME möglich. (1 P)\n\nDie gewinnmaximale Menge ist um etwa 2,38 ME größer. (1 P)\n"
+    }
+   ]
+  },
+  {
    "id": "waldkante-b3-monopol-parameter",
    "kurz": "Leichtzelt",
    "teil": "B",
    "anspruch": 5,
+   "aehnlich": [
+    "waldkante-a4-polypol-parameter",
+    "waldkante-b10-wanderhose",
+    "waldkante-a16-gummistiefel"
+   ],
    "einleitung": "Nur die Waldkante GmbH bietet ein Zelt ohne Gestänge an, das ultraleichte Modell „Hauch“ (Angebotsmonopol). Die Kosten hängen vom Stoffpreis ab. Er geht als Parameter $a$ (in GE/ME) mit $15\\le a\\le45$ in die Kostenfunktion ein:\n$$K_a(x)=0{,}1x^3-1{,}8x^2+ax+80$$\nMit der Preis-Absatz-Funktion $p(x)=-2x+90$ ergibt sich daraus die Gewinnfunktion\n$$G_a(x)=-0{,}1x^3-0{,}2x^2+(90-a)x-80.$$\n",
    "teilaufgaben": [
     {
@@ -10116,23 +10564,23 @@ window.PROBEKLAUSUR = {
       "analysis__ganzrationale-oekonomische-funktionen__06"
      ],
      "punkte": 4,
-     "text": "Ermitteln Sie in Abhängigkeit von $a$ den geringsten Kostenanstieg und deuten Sie den Einfluss des Stoffpreises.\n",
-     "loesung": "$K_a'(x)=0{,}3x^2-3{,}6x+a$, $K_a^{\\prime\\prime}(x)=0{,}6x-3{,}6$, $K_a^{\\prime\\prime\\prime}(x)=0{,}6$ (1 P)\n\n$0{,}6x-3{,}6=0$ ergibt $x=6$; wegen $K_a^{\\prime\\prime\\prime}(6)=0{,}6>0$ ist der Kostenanstieg dort minimal. (1 P)\n\n$K_a'(6)=10{,}8-21{,}6+a=a-10{,}8$ (1 P)\n\nSteigt der Stoffpreis um 1 GE/ME, wird auch der geringste Kostenanstieg um 1 GE/ME größer. (1 P)\n"
+     "text": "Zurzeit beträgt der Stoffpreis 30 GE/ME. Berechnen Sie die gewinnmaximale Menge und den maximalen Gewinn.\n",
+     "loesung": "$G_{30}(x)=-0{,}1x^3-0{,}2x^2+60x-80$, $G_{30}'(x)=-0{,}3x^2-0{,}4x+60$ (1 P)\n\n$G_{30}'(x)=0$ ergibt $x\\approx13{,}49$; die negative Lösung entfällt. (1 P)\n\nWegen $G_{30}^{\\prime\\prime}(13{,}49)=-0{,}6\\cdot13{,}49-0{,}4\\approx-8{,}49<0$ liegt ein Maximum vor. (1 P)\n\nDie gewinnmaximale Menge beträgt etwa 13,49 ME, der maximale Gewinn $G_{30}(13{,}49)\\approx447{,}51$ GE. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__06"
      ],
      "punkte": 5,
-     "text": "Die Waldkante GmbH möchte 14 ME herstellen und verkaufen. Berechnen Sie den Wert von $a$, für den diese Menge gewinnmaximal ist, und geben Sie den zugehörigen Preis an.\n",
-     "loesung": "$G_a'(x)=-0{,}3x^2-0{,}4x+90-a$, $G_a^{\\prime\\prime}(x)=-0{,}6x-0{,}4$ (1 P)\n\n$G_a'(14)=-58{,}8-5{,}6+90-a=25{,}6-a$ (1 P)\n\n$25{,}6-a=0$ ergibt $a=25{,}6$. (1 P)\n\nWegen $G_a^{\\prime\\prime}(14)=-8{,}8<0$ liegt ein Maximum vor. (1 P)\n\n$p(14)=62$, der Preis beträgt 62 GE/ME. (1 P)\n"
+     "text": "Die Waldkante GmbH möchte 14 ME herstellen und verkaufen. Berechnen Sie den Wert von $a$, für den diese Menge gewinnmaximal ist, und geben Sie den zugehörigen Preis an.\n",
+     "loesung": "$G_a'(x)=-0{,}3x^2-0{,}4x+90-a$, $G_a^{\\prime\\prime}(x)=-0{,}6x-0{,}4$ (1 P)\n\n$G_a'(14)=-58{,}8-5{,}6+90-a=25{,}6-a$ (1 P)\n\n$25{,}6-a=0$ ergibt $a=25{,}6$. (1 P)\n\nWegen $G_a^{\\prime\\prime}(14)=-8{,}8<0$ liegt ein Maximum vor. (1 P)\n\n$p(14)=62$, der Preis beträgt 62 GE/ME. (1 P)\n"
     },
     {
      "checks": [
       "analysis__ganzrationale-oekonomische-funktionen__06"
      ],
      "punkte": 3,
-     "text": "Es werden 12 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $a$ der Gewinn mindestens 400 GE beträgt.\n",
+     "text": "Es werden 12 ME hergestellt und verkauft. Ermitteln Sie, für welche Werte von $a$ der Gewinn mindestens 400 GE beträgt.\n",
      "loesung": "$G_a(12)=-172{,}8-28{,}8+12\\cdot(90-a)-80=798{,}4-12a$ (1 P)\n\n$798{,}4-12a=400$ ergibt $a=33{,}2$. (1 P)\n\nMit wachsendem $a$ sinkt der Gewinn, im gegebenen Bereich gilt also $15\\le a\\le33{,}2$. (1 P)\n"
     },
     {

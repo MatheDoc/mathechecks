@@ -12,16 +12,16 @@ teilaufgaben:
     text: |
       Bestimmen Sie die Menge, bei der der Gewinn am stärksten steigt, und deuten Sie den zugehörigen Grenzgewinn im Sachzusammenhang.
     loesung: |
-      Der Hochpunkt von $G'$ liegt bei $(4\mid18)$ (1 P): Der Gewinn steigt bei 4 ME am stärksten. (1 P)
+      Der Hochpunkt von $G'$ liegt bei $(5\mid18)$ (1 P): Der Gewinn steigt bei 5 ME am stärksten. (1 P)
 
-      Eine zusätzliche Mengeneinheit erhöht den Gewinn dort um ungefähr 18 GE. (1 P)
+      Eine zusätzliche Mengeneinheit erhöht den Gewinn dort um ungefähr 18 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__03]
     punkte: 3
     text: |
-      Eine Mitarbeiterin schließt aus dem Diagramm: „Rechts vom Hochpunkt wird unser Gewinn kleiner.“ Beurteilen Sie diese Aussage.
+      Zurzeit werden 8 ME hergestellt und verkauft. Eine Mitarbeiterin sagt: „Jede weitere Mengeneinheit bringt immer weniger zusätzlichen Gewinn. Trotzdem sollten wir die Menge steigern.“ Beurteilen Sie diese Aussage.
     loesung: |
-      Die Aussage ist falsch. Nach 4 ME fällt nur der Grenzgewinn $G'$, nicht der Gewinn $G$. (1 P)
+      Rechts von 5 ME fällt $G'$. Jede weitere Mengeneinheit bringt also tatsächlich immer weniger zusätzlichen Gewinn. (1 P)
 
-      Bis 10 ME ist $G'(x)>0$, der Gewinn steigt also weiter, nur langsamer. (1 P)
+      Bis 11 ME ist aber $G'(x)>0$, der Gewinn steigt also noch. (1 P)
 
-      Erst ab 10 ME ist $G'(x)<0$ und der Gewinn sinkt. (1 P)
+      Die Aussage ist richtig, allerdings nur bis zu einer Menge von 11 ME. Danach sinkt der Gewinn. (1 P)

@@ -1,0 +1,33 @@
+# In welche Teile ein Check gehört (2027-01-01 mit dem Fachautor abgestimmt, einzelne Checks können sich noch ändern).
+# Hier stehen nur die Ausnahmen, alle anderen Checks gehören in A und B. Auswertung: python bedarf.py
+# bauen.py und die Seite senken damit den Anteil von Teil A, wenn viele Checks nur in B gehören.
+# A = ablesen, zuordnen, deuten, von Hand rechnen; B = ohne Rechner unzumutbar.
+ziel: 3   # so viele Aufgaben je Check und Teil
+nur_A:
+  binomialverteilung: [4, 5]
+  zufallsexperimente-und-wahrscheinlichkeiten: [1, 2, 6]
+  ganzrationale-oekonomische-funktionen: [2, 3]
+  ertragsgesetzliche-kostenfunktionen: [3]
+  marktgleichgewicht-grundlagen: [1]
+  marktgleichgewicht-vertiefung: [1, 3]
+  regression: [1]
+  differentialrechnung-ganzrationaler-funktionen: [2, 5, 6]
+  lineare-gleichungssysteme: [1]
+  matrizenrechnung: [1, 2, 4]
+  mehrstufige-produktionsprozesse: [1]
+  produktlebenszyklus: [1, 2, 4]
+  lineare-funktionen: [1, 2, 3, 4]
+  quadratische-funktionen: [1, 2, 3, 6]
+nur_B:
+  binomialverteilung: [6, 9]
+  mehrstufige-zufallsexperimente: [5]
+  bedingte-wahrscheinlichkeiten: [7]
+  hypothesentests: [3]
+  marktgleichgewicht-vertiefung: [5]
+  regression: [4]
+  matrizenrechnung: [5]
+  quadratische-funktionen: [11]
+  # Finanzmathematik (Fachautor 2027-01-01): Die Prüfungen dort haben keinen Teil ohne Hilfsmittel.
+  zinseszinsrechnung: [1, 2, 3, 4]
+  rentenrechnung: [1, 2, 3, 4, 5, 6]
+  tilgungsrechnung: [1, 2, 3, 4, 5, 6, 7]

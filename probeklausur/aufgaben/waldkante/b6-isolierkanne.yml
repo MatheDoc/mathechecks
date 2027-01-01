@@ -2,6 +2,7 @@ id: waldkante-b6-isolierkanne
 kurz: Isolierkanne
 teil: B
 anspruch: 3
+aehnlich: [waldkante-b8-luftbett, waldkante-a6-polypol-kurz]
 fest: true
 einleitung: |
   Die Isolierkanne „Glut“ zeigt außen die Temperatur des Getränks an. Die Waldkante GmbH hat ein Patent darauf und ist deshalb die einzige Anbieterin. Die Marktforschung hat ermittelt, dass bei einem Preis von 120 GE/ME genau 8 ME verkauft werden und bei 95 GE/ME genau 13 ME. Der Zusammenhang zwischen Menge und Preis ist linear. Die Kosten werden beschrieben durch
@@ -44,16 +45,16 @@ teilaufgaben:
 
       $G^{\prime\prime}(13{,}45)=-0{,}6\cdot13{,}45-6\approx-14{,}07<0$, also liegt ein Maximum vor. (1 P)
 
-      $p(13{,}45)=92{,}75$: Der Preis sollte etwa 92,75 GE/ME betragen. (1 P)
+      Mit der ungerundeten Menge ergibt sich $p(x)\approx92{,}74$: Der Preis sollte etwa 92,74 GE/ME betragen. (1 P)
 
       $G(13{,}45)\approx829{,}73$: Der Gewinn beträgt dann etwa 829,73 GE. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__05]
     punkte: 3
     text: |
-      Die Waldkante GmbH stellt die gewinnmaximale Menge her und verkauft sie. Eine Hotelkette im Ausland möchte zusätzlich 3 ME kaufen, will aber nur 45 GE/ME bezahlen. Der Verkauf im Inland ändert sich dadurch nicht. Ein Mitarbeiter sagt: „Das ist nicht einmal die Hälfte unseres Preises, das sollten wir ablehnen.“ Beurteilen Sie diese Aussage.
+      Die Waldkante GmbH stellt die gewinnmaximale Menge her und verkauft sie. Eine Hotelkette im Ausland möchte zusätzlich 3 ME kaufen, will aber nur 45 GE/ME bezahlen. Der Verkauf im Inland ändert sich dadurch nicht. Ein Mitarbeiter sagt: „Das ist nicht einmal die Hälfte unseres Preises, aber wir sollten trotzdem zusagen.“ Beurteilen Sie diese Aussage.
     loesung: |
       Zusätzlicher Erlös: $3\cdot45=135$ GE (1 P)
 
       Zusätzliche Kosten: $K(16{,}45)-K(13{,}45)\approx515{,}19-417{,}76=97{,}43$ GE (1 P)
 
-      Der Gewinn steigt um etwa 37,57 GE. Die Aussage ist falsch: Entscheidend ist nicht der Preis im Inland, sondern ob der zusätzliche Erlös die zusätzlichen Kosten übersteigt. (1 P)
+      Der Gewinn steigt um etwa 37,57 GE. Der Mitarbeiter hat recht: Entscheidend ist nicht der Preis im Inland, sondern ob der zusätzliche Erlös die zusätzlichen Kosten übersteigt. (1 P)

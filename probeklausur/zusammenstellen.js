@@ -7,7 +7,7 @@
    Entspricht waehle und mindestpunkte in bauen.py, sucht aber schrittweise statt alle Kombinationen zu bewerten. */
 (function (wurzel) {
   'use strict';
-  const JE_MINUTE = 40 / 90, ANTEIL_A = 0.25, FEHLT = 12, GROSS_B = 12;
+  const JE_MINUTE = 40 / 90, ANTEIL_A = 0.25, FEHLT = 12, GROSS_B = 12, AEHNLICH = 15;
   const TEILE = { ohne: 'A', mit: 'B', beides: 'AB' };
 
   const minutenFuer = punkte => Math.round(punkte / JE_MINUTE / 5) * 5;
@@ -56,38 +56,44 @@
   /* Kleine Aufgaben in Teil B machen aus der Klausur eine Sammlung */
   const klein = k => (k.teil === 'B' ? 1.5 * Math.max(0, GROSS_B - k.punkte) : 0);
 
-  function strafe(ks, wahl, moeglich, pflicht, ziel, beides, laune) {
+  /* Aufgaben mit fast gleichem Gedankengang (`aehnlich` in einer der beiden Dateien) nicht zusammen stellen */
+  const aehnlich = (a, b) => !!((a.aehnlich && a.aehnlich.includes(b.id)) || (b.aehnlich && b.aehnlich.includes(a.id)));
+
+  function strafe(ks, wahl, moeglich, pflicht, ziel, anteil, laune) {
     let summe = 0, inA = 0, nennungen = 0, s = 0;
     const da = new Set();
     ks.forEach((k, i) => {
       if (!wahl[i]) return;
       summe += k.punkte; if (k.teil === 'A') inA += k.punkte;
       nennungen += k.checks.length; k.checks.forEach(c => da.add(c)); s += laune[i] + klein(k);
+      for (let j = 0; j < i; j++) if (wahl[j] && aehnlich(k, ks[j])) s += AEHNLICH;
     });
     if (!summe) return Infinity;
     for (const c of moeglich) if (!da.has(c)) s += pflicht.has(c) ? 10000 : FEHLT;
     s += 2 * Math.max(0, Math.abs(summe - ziel) - 1) + 20 * Math.max(0, summe - 1.1 * ziel);
-    if (beides) s += 80 * Math.abs(inA / summe - ANTEIL_A);
+    if (anteil !== null) s += 80 * Math.abs(inA / summe - anteil);
     return s + 2 * (nennungen - da.size);
   }
 
-  function suche(ks, pflicht, ziel, beides, mischung) {
+  function suche(ks, pflicht, ziel, anteil, mischung) {
     const n = ks.length, wuerfel = zufall(mischung * 7919), moeglich = new Set(ks.flatMap(k => k.checks));
     const laune = ks.map(() => (mischung > 1 ? 14 * wuerfel() : 0));   // andere Mischung: Vorlieben je Aufgabe
     // Stand wird schrittweise mitgerechnet (gleiche Bewertung wie strafe), sonst dauert es bei vielen Aufgaben zu lange
     const nr = new Map([...moeglich].map((c, i) => [c, i])), fehlt = [...moeglich].map(c => (pflicht.has(c) ? 10000 : FEHLT));
     const checks = ks.map(k => k.checks.map(c => nr.get(c))), anzahl = new Array(nr.size);
+    const paare = ks.map(k => ks.flatMap((l, j) => (aehnlich(k, l) ? [j] : [])));
     let w, summe, inA, doppelt, offen, vorliebe;
     function drehe(i) {
       const plus = !w[i], v = plus ? 1 : -1;
       w[i] = plus; summe += v * ks[i].punkte; vorliebe += v * (laune[i] + klein(ks[i]));
       if (ks[i].teil === 'A') inA += v * ks[i].punkte;
+      for (const j of paare[i]) if (w[j]) vorliebe += v * AEHNLICH;
       for (const c of checks[i]) {
         if (plus) { if (anzahl[c]++) doppelt++; else offen -= fehlt[c]; } else if (--anzahl[c]) doppelt--; else offen += fehlt[c];
       }
     }
     const wert = () => (summe ? vorliebe + offen + 2 * Math.max(0, Math.abs(summe - ziel) - 1) + 20 * Math.max(0, summe - 1.1 * ziel)
-      + (beides ? 80 * Math.abs(inA / summe - ANTEIL_A) : 0) + 2 * doppelt : Infinity);
+      + (anteil !== null ? 80 * Math.abs(inA / summe - anteil) : 0) + 2 * doppelt : Infinity);
     let beste = null, bester = Infinity;
     for (let start = 0; start < 60; start++) {
       w = ks.map(() => false); summe = inA = doppelt = vorliebe = 0; anzahl.fill(0); offen = fehlt.reduce((a, b) => a + b, 0);
@@ -121,7 +127,8 @@
   /* Ähnlichste andere Aufgabe für denselben Teil; `gesehen`: war an dieser Stelle schon da */
   function ersatz({ aufgaben, gewaehlt, hilfsmittel = 'beides' }, liste, id, gesehen = []) {
     const alt = liste.find(k => k.id === id), rest = new Set(liste.filter(k => k.id !== id).flatMap(k => k.checks));
-    const wert = k => 6 * k.checks.filter(c => alt.checks.includes(c)).length - 3 * k.checks.filter(c => rest.has(c)).length - Math.abs(k.punkte - alt.punkte);
+    const wert = k => 6 * k.checks.filter(c => alt.checks.includes(c)).length - 3 * k.checks.filter(c => rest.has(c)).length - Math.abs(k.punkte - alt.punkte)
+      - (liste.some(l => l.id !== id && aehnlich(k, l)) ? AEHNLICH : 0);
     const auswahl = kandidaten(aufgaben, gewaehlt, hilfsmittel).filter(k => k.teil === alt.teil && !liste.some(l => l.id === k.id)
       && !gesehen.includes(k.id) && Math.abs(k.punkte - alt.punkte) <= 6 && k.checks.some(c => alt.checks.some(d => lb(c) === lb(d))));
     return auswahl.sort((a, b) => wert(b) - wert(a))[0] || null;
@@ -129,15 +136,18 @@
   /* Alle weiteren Aufgaben für einen Teil, zuerst die mit den meisten fehlenden Checks */
   function weitere({ aufgaben, gewaehlt, hilfsmittel = 'beides' }, liste, teil) {
     const da = new Set(liste.flatMap(k => k.checks));
-    const wert = k => 10 * k.checks.filter(c => !da.has(c)).length - 3 * k.checks.filter(c => da.has(c)).length - Math.abs(k.punkte - (teil === 'A' ? 5 : 14));
+    const wert = k => 10 * k.checks.filter(c => !da.has(c)).length - 3 * k.checks.filter(c => da.has(c)).length - Math.abs(k.punkte - (teil === 'A' ? 5 : 14))
+      - (liste.some(l => aehnlich(k, l)) ? AEHNLICH : 0);
     return kandidaten(aufgaben, gewaehlt, hilfsmittel).filter(k => k.teil === teil && !liste.some(l => l.id === k.id)).sort((a, b) => wert(b) - wert(a));
   }
 
-  function erstelle({ aufgaben, gewaehlt, pflicht = new Set(), minuten, hilfsmittel = 'beides', mischung = 1 }) {
+  function erstelle({ aufgaben, gewaehlt, pflicht = new Set(), minuten, hilfsmittel = 'beides', mischung = 1, nurB = new Set() }) {
+    // gewünschter Anteil von Teil A: weniger, je mehr Checks nur in Teil B gehören (Finanzmathematik: 0); null: nur ein Teil
+    const anteil = hilfsmittel === 'beides' ? ANTEIL_A * [...gewaehlt].filter(c => !nurB.has(c)).length / Math.max(1, gewaehlt.size) : null;
     const ziel = minuten * JE_MINUTE, punkte = l => l.reduce((s, k) => s + k.punkte, 0);
-    let liste = suche(kandidaten(aufgaben, gewaehlt, hilfsmittel), pflicht, ziel, hilfsmittel === 'beides', mischung);
+    let liste = suche(kandidaten(aufgaben, gewaehlt, hilfsmittel), pflicht, ziel, anteil, mischung);
     if (pflicht.size && punkte(liste) > 1.1 * ziel) {   // zu lang: Teilaufgaben zu Kann-Checks weglassen
-      const knapp = suche(kandidaten(aufgaben, pflicht, hilfsmittel), pflicht, ziel, hilfsmittel === 'beides', mischung);
+      const knapp = suche(kandidaten(aufgaben, pflicht, hilfsmittel), pflicht, ziel, anteil, mischung);
       if (knapp.length && punkte(knapp) < punkte(liste)) liste = knapp;
     }
     return fasse(liste);
