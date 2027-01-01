@@ -1,7 +1,7 @@
 id: waldkante-vb8-autofaehre
 kurz: Autofähre
 teil: B
-anspruch: 4
+anspruch: 3
 fest: true
 firma: false
 aehnlich: [waldkante-vb12-tierpark]
@@ -44,16 +44,16 @@ teilaufgaben:
       Gesucht ist $P(Y\leq2)$. (1 P)
 
       $P(Y\leq2)\approx0{,}863$, also etwa 86 % (1 P)
-  - checks: [stochastik__binomialverteilung__06, stochastik__binomialverteilung__09]
+  - checks: [stochastik__binomialverteilung__06]
     punkte: 4
     optional: true
     text: |
-      Für die Planung soll ein Bereich angegeben werden, in dem $X$ mit einer Wahrscheinlichkeit von mindestens 90 % liegt. Der Bereich soll von $66-d$ bis $66+d$ reichen. Bestimmen Sie die kleinste ganze Zahl $d$, für die das gilt.
+      Eine kleinere Fähre hat 18 lange Stellplätze für Fahrzeuge mit Anhänger. Auch hier wird die Anzahl der Fahrzeuge mit Anhänger als binomialverteilt mit $p=0{,}22$ angenommen. Bestimmen Sie, wie viele Fahrzeuge höchstens mitfahren dürfen, damit die langen Stellplätze mit einer Wahrscheinlichkeit von mindestens 95 % ausreichen.
     loesung: |
-      Gesucht ist das kleinste $d$ mit $P(66-d\leq X\leq66+d)\geq0{,}9$. (1 P)
+      $Z$ ist die Anzahl der Fahrzeuge mit Anhänger auf der kleineren Fähre. Gesucht ist das größte $n$ mit $P(Z\leq18)\geq0{,}95$. (1 P)
 
-      Für $d=11$ ist $P(55\leq X\leq77)\approx0{,}8914<0{,}9$. (1 P)
+      Für $n=59$ ist $P(Z\leq18)\approx0{,}9543\geq0{,}95$. (1 P)
 
-      Für $d=12$ ist $P(54\leq X\leq78)\approx0{,}9189\geq0{,}9$. (1 P)
+      Für $n=60$ ist $P(Z\leq18)\approx0{,}9465<0{,}95$. (1 P)
 
-      Die kleinste passende Zahl ist $d=12$. (1 P)
+      Es dürfen höchstens 59 Fahrzeuge mitfahren. (1 P)

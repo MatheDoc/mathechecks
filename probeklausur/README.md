@@ -34,7 +34,7 @@ Stand 2027-01-01: Alle Lernbereiche haben Aufgaben, jetzt geht es um Auswahl, da
 - **Teil B, weglassbar:** Jede Teilaufgabe steht für sich. Nötig für Auswahlen, zu denen keine feste Aufgabe passt.
 - **Anders fragen, nicht nur andere Zahlen:** Vor dem Schreiben alle vorhandenen Aufgaben des Lernbereichs lesen. Zwei Aufgaben zum selben Check sollen zusammen in einer Klausur stehen können, ohne dass sich etwas wiederholt.
 - **Firma:** immer die Waldkante GmbH, jeweils mit anderem Produkt. Nur der Name verbindet die Aufgaben, kein durchgehendes Szenario.
-- **Finanzmathematik:** nur Teil B.
+- **Finanzmathematik und Regression:** nur Teil B.
 
 Ablauf:
 
@@ -71,11 +71,12 @@ Ablauf:
 
 Stand 2027-01-01. Nicht ohne Rückfrage umsetzen:
 
-- **Sichtung durch den Fachautor** (2027-01-01): 25 Aufgaben quer durch den Bestand, Urteile kommen als Text in den Chat, je Zeile Kennung (`ea2` = Datei `ea2-….yml`), Titel, Stufe und Stichwort. Stufen: 1 zu leicht, 2 eher leicht, 3 passt, 4 eher schwer, 5 zu schwer; „gefällt nicht“ zusätzlich. Auswertung: daraus Regeln für Schwierigkeit und Stil ableiten und vorlegen, nach dem Ja die Regeln unter „Aus der Prüfung gelernt“ eintragen und den ganzen Bestand danach durchsehen. Erst dann neue Aufgaben schreiben. Seite (nur lokal): `_pilot/sichtung/sichtung.html`.
+- **Sichtung durch den Fachautor** (2027-01-01): 25 Urteile ausgewertet (8-mal „passt“, 11-mal „eher schwer“, 6-mal „zu schwer“), Regeln unter „Aus der Sichtung“, die 25 Aufgaben sind danach überarbeitet. **Offen:** den übrigen Bestand je Lernbereich nach diesen Regeln durchsehen (auch `anspruch` neu einstufen), erst danach neue Aufgaben schreiben: Standardaufgaben zuerst für Hypothesentests, Grundlagen des Marktgleichgewichts und Finanzmathematik. Seite der Sichtung (nur lokal): `_pilot/sichtung/sichtung.html`.
+- **Anforderungsbereiche** (Idee des Fachautors 2027-01-01): jeder Teilaufgabe AFB I, II oder III zuordnen und damit die Klausuren ausgewogen zusammenstellen. Noch nicht begonnen. Vorschlag: bei der Durchsicht des Bestands gleich mit eintragen, weil dabei ohnehin jede Aufgabe gelesen wird; Richtwerte stehen unter „Niveau“ und „Orientierung an den Originalen“.
 - **Reihenfolge ändern:** Idee, ganze Aufgaben innerhalb eines Teils mit Pfeilen zu verschieben. Noch nicht entschieden.
 - **Breite Auswahl:** Bei sehr vielen gewählten Checks fallen ganze Lernbereiche weg. Idee: jeden gewählten Lernbereich möglichst einmal berücksichtigen.
 - **Neuer Haken verwirft Handänderungen** (ausgetauschte, entfernte, hinzugefügte Aufgaben). Der Fachautor lässt das vorerst so.
-- **Schwierigkeit älterer Aufgaben**, Hinweise ohne Entscheidung: `xb2` c) und `tb5` c) vielleicht zu schwer; `ea2` „Flohmarkt“ geht schneller als seine 10 Punkte; lineare Funktionen im Schnitt etwas leichter als die IQB-Aufgaben; `da2` und `db5` rechnen mit einem Parameter; bei der Regression fehlt der Vergleich zweier Regressionen.
+- **Ältere Aufgaben**, Hinweise ohne Entscheidung: lineare Funktionen im Schnitt etwas leichter als die IQB-Aufgaben; `da2` rechnet mit einem Parameter; bei der Regression fehlt der Vergleich zweier Regressionen.
 
 Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mitgeben:
 
@@ -93,6 +94,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Matrizenrechnung: neue Aussage in `ta12` b), neue Fragen in `ta15` b), `tb8` c), `tb10` b); neue Punkte in `tb10` a) und b); ergänzte Lösungswege in `ta9` bis `ta14`, `tb8`, `tb9`
 - Tilgungsrechnung: neue Zahlen in `fb21` a), `fb23` a); neue oder gekürzte Fragen in `fb17` b), `fb21` c), `fb23` a); Kontrollergebnis in `fb17` b) entfallen; neue Formulierungen in `fb19` b) und c); neue Punkte in `fb20` b); ergänzte Lösungswege in `fb17`, `fb18`, `fb20` bis `fb23`
 - Rentenrechnung: neue Zahlen in `fb26` b) und c); neue Formulierungen in `fb26` d), `fb27` b), `fb28`, `fb29` b); neue Punkte in `fb26` b) und d), `fb27` b), `fb29` c); ergänzte Lösungswege in `fb24`, `fb26` bis `fb29`
+- Nach der Sichtung (geänderte Aufgaben unabhängig geprüft, danach noch geändert): Einleitung in `b10`; `lb5` jetzt fest, mit Kontrollergebnis; Formulierungen in `mb8` c), `vb8` d), `hb3` a); Lösungen in `wb7` b), `nb9` b) und c), `lb5` c)
 - Zufallsgrößen: neue Lücke in `xb9` a); neue Punkte in `xb8` b) und c); neue Formulierungen in `xa8` b), `xa9`, `xa10` b), `xb8`; ergänzte Lösungswege in `xa7`, `xa8`, `xb8`, `xb9`
 
 ## Dateien
@@ -119,7 +121,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 | Feld | Bedeutung |
 |---|---|
 | `teil` | `A` ohne, `B` mit Hilfsmitteln |
-| `anspruch` | Reihenfolge innerhalb des Teils, 1 = leicht |
+| `anspruch` | 1 bis 5, wie schwer die Aufgabe für Lernende ist (nicht, wie lang), 1 = leicht; bestimmt die Reihenfolge innerhalb des Teils |
 | `firma` | `false` bei Aufgaben ohne die Firma der Fassung (innermathematisch oder eigener Kontext), `kurz` bei Aufgaben mit Firma, aber ohne ME und GE (Stochastik); sonst weglassen |
 | `kurz` | Kurztitel für die Übersicht in der Oberfläche |
 | `einleitung` | nur, was jede Teilaufgabe braucht |
@@ -133,7 +135,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 ## Bauen
 
     python diagramme.py
-    python bauen.py            # --pruefe: nur prüfen
+    python bauen.py            # --pruefe: nur prüfen; mit Nummern (31 63): daten.js und nur diese Klausuren, alle dauern mehrere Minuten
     python abgleich.py
     bash pdf.sh 43 44          # ohne Nummern: alle
     python pruefen/seiten.py 43 44
@@ -151,6 +153,33 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Maßstab** (Fachautor 2027-01-01): Bei so vielen Aufgaben lassen sich einzelne Ähnlichkeiten nicht vermeiden. Konkrete ökonomische Funktionen und Firmennamen dürfen aber nicht 1:1 in einer Abiturprüfung stehen, auch nicht mit anderen Fixkosten. Innermathematisch sind Übereinstimmungen bei glatten Zahlen in Ordnung.
 - **Musterprüfungen dienen als Hintergrund** für Formulierung, Umfang und Niveau.
 - **Prüfen:** `abgleich.py` findet gleiche Wortfolgen, Terme und Namen. Ähnliche Szenarien findet es nicht; dafür die Prüfungsaufgaben des Lernbereichs (`_themen.json`) lesen und vergleichen.
+
+## Aus der Sichtung
+
+Urteile des Fachautors vom 2027-01-01, gehen bei Widersprüchen den Regeln weiter unten vor.
+
+Schwierigkeit:
+
+- **Standard zuerst:** je Check und Teil mindestens zwei Standardaufgaben, wie sie im Training vorkommen. Vorbilder: `gb1`, `fb24`, `la14`, `qa16`, `za11`, für das erhöhte Niveau `kb6`.
+- **Sehr schwere Aufgaben dürfen bleiben**, ohne eigenes Kennzeichen: Wer sie nicht möchte, tauscht sie in der Klausur aus. Es sollen aber wenige sein. Sie bekommen `anspruch` 4 oder 5.
+- **Ist nur eine Teilaufgabe zu schwer**, wird sie vereinfacht oder ersetzt.
+
+Aufbau und Punkte:
+
+- **Eine Frage je Teilaufgabe**, höchstens mit einem kurzen Zusatz. Nicht Mengen bestimmen und zusätzlich einen Unterschied berechnen lassen.
+- **Ein Punkt je eigenem Schritt:** Ansatz und Lösung einer Gleichung je ein Punkt, auch mit Rechner. Ein zulässiger Bereich aus vier Ungleichungen: 3 Punkte (aufstellen, auflösen, zusammenfassen). Die Punkte zwischen Aufgaben vergleichen: Gerade aufstellen und Nullstelle berechnen gibt mehr als nur eine Parabel aufstellen.
+- **Aufbauende Teilaufgaben** brauchen ein Kontrollergebnis und `fest: true`, sonst eigene Angaben. Dass Folgefehler Punkte bekommen, steht einmal über den Lösungen (`bauen.py`, `probeklausur.js`).
+- **Wichtige Bedingungen in die Teilaufgabe**, nicht nur in die Einleitung, zum Beispiel, dass das Lager vollständig geräumt wird.
+- **Skizze**, wenn man sich eine Lage vorstellen muss (`qb14`).
+
+Lernbereiche:
+
+- **Finanzmathematik:** direkt nach Annuität, Laufzeit, Rate oder Restschuld fragen, nicht nach der Differenz zweier Werte. Behauptungen und Vergleiche bleiben die Ausnahme. Maßstab sind die Checks im Sachkontext.
+- **Regression:** nur Teil B (`teile.yml`). Die A-Aufgaben bleiben für Klausuren ganz ohne Hilfsmittel.
+- **Hypothesentests:** Normalfall ist, die Entscheidungsregel herzuleiten und anzuwenden. $p$ oder $n$ bestimmen nur ab und zu.
+- **Bedingte Wahrscheinlichkeiten, Teil B:** am Anfang meist ein Baumdiagramm oder eine Vier-Felder-Tafel erstellen oder ergänzen lassen.
+- **Binomialverteilung, Teil B:** mehrere Intervallwahrscheinlichkeiten in einer Teilaufgabe sind typisch und erwünscht. Umkehraufgaben fragen nach $n$, $p$ oder $k$ wie im Training.
+- **Produktlebenszyklus, Teil B:** in der Regel mit e-Funktion.
 
 ## Aus der Prüfung gelernt
 
@@ -192,7 +221,7 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Matrizenrechnung:** Kleine Matrizen mit glatten Inversen stehen schnell schon im Training, deshalb auch Transponierte, Inverse und Vielfache vergleichen, ebenso Bildungsvorschriften. Typische Fehler sind im Skript und in den Behauptungen vergeben, besser Aussagen beurteilen lassen. Neben den Zeilenumformungen auch Formel und Determinante mit Punkten nennen. Transponierte Matrizen gehören zu keinem Check, Übergangs- und Verflechtungsmatrizen zu anderen Lernbereichen.
 - **Lineare Gleichungssysteme:** Einzelne Zeilen und linke Seiten mit dem Lernmaterial vergleichen, nicht nur ganze Systeme. „Zusatzangabe, Rangkriterium, keine Lösung“ höchstens einmal, sonst eine Angabe wählen, die aufgeht. „Alle Lösungen“ bei Anzahlen eindeutig machen: entweder in Abhängigkeit von $t$ oder alle ganzzahligen Möglichkeiten. Lagerräumung und Verflechtung gehören zu den mehrstufigen Produktionsprozessen.
 - **Regression:** Den Ansatz (quadratisch, exponentiell …) in jeder Teilaufgabe nennen, nicht „die beiden Funktionen“. Auch Mittelwerte, Summen und Steigung mit dem Training vergleichen, nicht nur die Datenreihe. Bei Summe der Quadrate von Hand keine $x$-Werte mit Summe null, sonst zerfällt das Gleichungssystem. Exponentielle Regression: Rechner logarithmieren oder passen direkt an, beide Ergebnisse in der Lösung nennen, wenn sie sich merklich unterscheiden.
-- **Lineare Funktionen:** Glatte Terme wie $0{,}5x-3$ kommen im Lernmaterial oft vor, auch Schnittpunkte vergleichen. „Gerade durch zwei Punkte“ überall gleich bewerten (3 Punkte in Teil A, 2 je Gerade in Teil B), eine Gleichung mit dem Rechner lösen: 1 Punkt. Sachkontexte mischen: Zunahme und Abnahme. Der Browsertest kann in eine Zeitüberschreitung laufen, wenn gleichzeitig PDFs gesetzt werden, dann einzeln wiederholen.
+- **Lineare Funktionen:** Glatte Terme wie $0{,}5x-3$ kommen im Lernmaterial oft vor, auch Schnittpunkte vergleichen. „Gerade durch zwei Punkte“ überall gleich bewerten (3 Punkte in Teil A, 2 je Gerade in Teil B), eine Gleichung mit dem Rechner lösen: 2 Punkte (Ansatz und Lösung). Sachkontexte mischen: Zunahme und Abnahme. Der Browsertest kann in eine Zeitüberschreitung laufen, wenn gleichzeitig PDFs gesetzt werden, dann einzeln wiederholen.
 - **Finanzmathematik** (Fachautor): Ton und Schwierigkeit wie im Training der Plattform, weil Musterprüfungen fehlen. Ein Szenario für alle drei Lernbereiche: Die Waldkante GmbH plant ein neues Werk, legt Geld an, spart und nimmt Darlehen auf. Formeln stehen nicht in den Aufgaben. Jede Teilaufgabe fragt möglichst nur nach einer Größe, zum Beispiel nach der Rate oder nach dem Barwert, nicht nach beiden (Fachautor 2027-01-01). Neue Aufgaben nur für Teil B (Fachautor 2027-01-01): Die Prüfungen dort haben keinen Teil ohne Hilfsmittel. Die fünf vorhandenen A-Aufgaben bleiben für Klausuren ganz ohne Hilfsmittel. Ein Tilgungsplan bis zum Ende braucht Zahlen, bei denen wirklich eine Rundungsdifferenz bleibt.
 - **Zufallsexperimente und Wahrscheinlichkeiten:** Arbeitsblätter und Warm-Ups zu Gegenwahrscheinlichkeit, Sylvester und Gesetz der großen Zahlen decken viele Zahlen und Pointen schon ab, vorher gezielt vergleichen. Bei zwei gesuchten Wahrscheinlichkeiten die Ereignisse nummerieren, sonst liest man sie als „und“. Ergänzen sich $P(A)$ und $P(B)$ zu 1, ist „beides“ so groß wie „keines“: solche Werte meiden. Gleichwertige Schreibweisen (de Morgan, Summe oder Vereinigung) in der Lösung nennen. Venn-Diagramme zeichnet `venn` in `diagramme.py`.
 - **Marktgleichgewicht:** nur lineare Funktionen, keine Renten, Teilmärkte oder Parameter (Vertiefung). Markt und einzelnes Unternehmen im Text trennen: Funktionen, Gleichgewicht und Umsatz gelten für alle Hersteller zusammen. Bei einem festgelegten Preis klarstellen, ob er genau gilt oder nur eine Grenze ist. Auch mit Arbeitsblättern, Behauptungen und Fehlerlösungen auf gleiche Zahlen vergleichen, nicht nur mit Originalen und Training.

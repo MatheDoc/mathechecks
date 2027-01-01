@@ -16,7 +16,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Ertragsgesetzliche Kostenfunktionen | 6 | 0 | 0 |
 | Marktgleichgewicht - Grundlagen | 3 | 0 | 0 |
 | Marktgleichgewicht - Vertiefung | 6 | 0 | 0 |
-| Regression | 4 | 0 | 1 |
+| Regression | 4 | 0 | 2 |
 | Differentialrechnung ganzrationaler Funktionen | 15 | 0 | 0 |
 | Lineare Gleichungssysteme | 5 | 0 | 0 |
 | Matrizenrechnung | 6 | 0 | 0 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 0 |
 | Tilgungsrechnung | 7 | 0 | 0 |
-| **gesamt** | 136 | 0 | 4 |
+| **gesamt** | 136 | 0 | 5 |
 
 ## Binomialverteilung
 
@@ -139,9 +139,9 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Regressionsgerade rechnerisch | A | 3 | 1 | – |  |
-| 2 | Regression via LGS | A und B | 3 | 2 | – | 1 |
-| 3 | Regression im Sachkontext | A und B | 4 | 8 | – | – |
+| 1 | Regressionsgerade rechnerisch | B | 3 | 1 |  | 2 |
+| 2 | Regression via LGS | B | 2 | 3 |  | – |
+| 3 | Regression im Sachkontext | B | 4 | 8 |  | – |
 | 4 | Regression + R² mit GTR | B | 3 | 6 |  | – |
 
 ## Differentialrechnung ganzrationaler Funktionen
@@ -263,7 +263,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
 | 1 | Tilgungsplan aufstellen | B | 1 | 4 |  | – |
-| 2 | Annuitätenformeln umformen | B | 0 | 6 |  | – |
+| 2 | Annuitätenformeln umformen | B | 0 | 7 |  | – |
 | 3 | Restschuldformel und letzte Annuität | B | 1 | 6 |  | – |
 | 4 | Darlehen im Sachkontext | B | 1 | 6 |  | – |
 | 5 | Tilgungsplan vervollständigen | B | 1 | 3 |  | – |

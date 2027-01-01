@@ -4,12 +4,7 @@ teil: B
 anspruch: 5
 aehnlich: [waldkante-a16-gummistiefel, waldkante-a4-polypol-parameter]
 einleitung: |
-  Die Wanderhose „Distel“ wird im Angebotspolypol verkauft. Die Waldkante GmbH kann zwischen verschieden guten Stoffen wählen. Die Qualität beschreibt der Parameter $q$ mit $0\le q\le5$; je größer $q$ ist, desto besser ist der Stoff. Für bessere Hosen ist der Marktpreis höher, sie verursachen aber auch höhere Kosten:
-  $$\begin{align*}
-  p_q(x)&=40+5q\\
-  K_q(x)&=0{,}04x^3-1{,}2x^2+(20+3q)x+60+20q
-  \end{align*}$$
-  Daraus ergibt sich die Gewinnfunktion
+  Die Wanderhose „Distel“ wird im Angebotspolypol verkauft. Die Waldkante GmbH kann zwischen verschieden guten Stoffen wählen. Die Qualität beschreibt der Parameter $q$ mit $0\le q\le5$; je größer $q$ ist, desto besser ist der Stoff. Bessere Hosen lassen sich teurer verkaufen, verursachen aber auch höhere Kosten. Für den Gewinn gilt
   $$G_q(x)=-0{,}04x^3+1{,}2x^2+(20+2q)x-60-20q.$$
   Es können höchstens 30 ME hergestellt werden.
 teilaufgaben:
@@ -24,19 +19,17 @@ teilaufgaben:
 
       Mit wachsendem $q$ steigt der Gewinn, im gegebenen Bereich gilt also $2{,}5\le q\le5$. (1 P)
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
-    punkte: 4
+    punkte: 3
     text: |
-      Im Betrieb heißt es: „Besserer Stoff bringt immer mehr Gewinn.“ Untersuchen Sie, bei welchen Mengen das zutrifft.
+      Im Betrieb heißt es: „Besserer Stoff bringt immer mehr Gewinn.“ Prüfen Sie diese Aussage für den Fall, dass nur 6 ME hergestellt und verkauft werden.
     loesung: |
-      Die Summanden mit $q$ in $G_q(x)$ sind $2qx-20q$ (1 P)
+      $G_q(6)=-8{,}64+43{,}2+6\cdot(20+2q)-60-20q$ (1 P)
 
-      $=q\cdot(2x-20)$. (1 P)
+      $=94{,}56-8q$ (1 P)
 
-      Ist $2x-20>0$, also $x>10$, steigt der Gewinn mit $q$. (1 P)
+      Je größer $q$ ist, desto kleiner ist der Gewinn. Bei 6 ME stimmt die Aussage nicht. (1 P)
 
-      Bei mehr als 10 ME (bis höchstens 30 ME) trifft die Aussage zu. Bei genau 10 ME hat die Qualität keinen Einfluss auf den Gewinn, bei weniger als 10 ME sinkt er mit besserem Stoff. (1 P)
-
-      Auch richtig: Steigt $q$ um 1, wächst der Erlös um $5x$ und die Kosten wachsen um $3x+20$. Mehr Gewinn entsteht für $5x>3x+20$, also $x>10$.
+      Auch richtig: zwei Werte vergleichen, z. B. $G_0(6)=94{,}56$ und $G_5(6)=54{,}56$ (je ein Punkt, Folgerung ein Punkt).
   - checks: [analysis__ganzrationale-oekonomische-funktionen__06]
     punkte: 5
     text: |

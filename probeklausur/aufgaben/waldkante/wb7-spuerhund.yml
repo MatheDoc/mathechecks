@@ -9,13 +9,27 @@ teilaufgaben:
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 3
     text: |
+      Stellen Sie die Situation in einem vollständigen Baumdiagramm oder einer Vier-Felder-Tafel dar.
+    loesung: |
+      Baumdiagramm, erste Stufe: $P(L)=0{,}008$ und $P(\overline{L})=0{,}992$ (1 P)
+
+      Zweite Stufe: $P_L(H)=0{,}92$, $P_L(\overline{H})=0{,}08$, $P_{\overline{L}}(H)=0{,}04$ und $P_{\overline{L}}(\overline{H})=0{,}96$ (1 P)
+
+      Pfadenden: $P(L\cap H)=0{,}00736$, $P(L\cap\overline{H})=0{,}00064$, $P(\overline{L}\cap H)=0{,}03968$ und $P(\overline{L}\cap\overline{H})=0{,}95232$ (1 P)
+
+      ![Baumdiagramm zur Lösung](wb7-spuerhund-loesung.png){width=60 %}\ 
+
+      Auch richtig: Vier-Felder-Tafel mit diesen vier inneren Werten und den Rändern $0{,}008$, $0{,}992$, $P(H)=0{,}04704$ und $P(\overline{H})=0{,}95296$ (Angaben, innere Felder und Ränder je ein Punkt).
+  - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
+    punkte: 3
+    text: |
       Der Hund bellt bei einem Koffer. Berechnen Sie die Wahrscheinlichkeit, dass der Koffer tatsächlich verbotene Lebensmittel enthält.
     loesung: |
-      $P(L\cap H)=0{,}008\cdot0{,}92=0{,}00736$ (1 P)
+      $P(H)=0{,}008\cdot0{,}92+0{,}992\cdot0{,}04=0{,}04704$ (1 P)
 
-      $P(H)=0{,}00736+0{,}992\cdot0{,}04=0{,}04704$ (1 P)
+      $P_H(L)=\frac{0{,}00736}{0{,}04704}$ (1 P)
 
-      $P_H(L)=\frac{0{,}00736}{0{,}04704}\approx0{,}1565$, also etwa 15,6 % (1 P)
+      $P_H(L)\approx0{,}1565$, also etwa 15,6 % (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__06]
     punkte: 2
     text: |
@@ -25,14 +39,14 @@ teilaufgaben:
 
       Schon ein kleiner Anteil davon, hier 4 %, ergibt deshalb viel mehr Fehlalarme (etwa 4 % aller Koffer) als richtige Alarme (etwa 0,7 % aller Koffer). (1 P)
   - checks: [stochastik__bedingte-wahrscheinlichkeiten__07]
-    punkte: 4
+    punkte: 3
     text: |
-      Künftig sollen zwei Hunde nacheinander an jedem Koffer riechen. Jeder Hund bellt mit den angegebenen Wahrscheinlichkeiten, unabhängig davon, wie der andere reagiert. Ein Koffer wird geöffnet, wenn mindestens einer der beiden Hunde bellt. Untersuchen Sie, welchen Vorteil und welchen Nachteil das gegenüber einem einzelnen Hund hat.
+      Künftig sollen zwei Hunde nacheinander an jedem Koffer riechen. Jeder Hund bellt mit den angegebenen Wahrscheinlichkeiten, unabhängig davon, wie der andere reagiert. Ein Koffer wird geöffnet, wenn mindestens einer der beiden Hunde bellt. Berechnen Sie die Wahrscheinlichkeit, dass ein Koffer mit verbotenen Lebensmitteln geöffnet wird, und nennen Sie einen Nachteil gegenüber einem einzelnen Hund.
     loesung: |
-      Mit verbotenen Lebensmitteln bellt mindestens ein Hund mit der Wahrscheinlichkeit $1-0{,}08^2=0{,}9936$. (1 P)
+      Beide Hunde bellen nicht: $0{,}08^2=0{,}0064$ (1 P)
 
-      Ohne verbotene Lebensmittel bellt mindestens ein Hund mit der Wahrscheinlichkeit $1-0{,}96^2=0{,}0784$. (1 P)
+      Mindestens ein Hund bellt: $1-0{,}0064=0{,}9936$, also etwa 99,4 % (1 P)
 
-      Vorteil: Statt 92 % werden etwa 99,4 % der Koffer mit verbotenen Lebensmitteln entdeckt. (1 P)
+      Nachteil, zum Beispiel: Es werden auch mehr Koffer ohne verbotene Lebensmittel geöffnet. (1 P)
 
-      Nachteil: Statt 4 % werden etwa 7,8 % der übrigen Koffer unnötig geöffnet, also fast doppelt so viele. (1 P)
+      Zum Vergleich: Von diesen Koffern werden $1-0{,}96^2=0{,}0784$, also etwa 7,8 % statt 4 % geöffnet. Die Rechnung ist nicht verlangt. Auch richtig: Es werden mehr Hunde gebraucht, oder die Kontrolle dauert länger.

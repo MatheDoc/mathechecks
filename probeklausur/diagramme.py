@@ -70,6 +70,31 @@ funktionsgraph(OUT / "qa16-parabel-ohne-nullstellen.png", [Kurve(lambda x: 0.5 *
 funktionsgraph(OUT / "qa17-ausschnitt.png", [Kurve(lambda x: -2 * (x + 5) * (x + 1), "$f$", bei_x=-5.6)],
                xlim=(-7, 2), ylim=(-11, 4), groesse=(7, 8), **{**XY, "yhaupt": 2})
 
+
+
+def zwei_boote(name):
+    """Skizze zu qb14: Lage beim Start und Fahrtrichtungen."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.plot([0, 10], [0, 0], "k", lw=1, ls=(0, (5, 4)))
+    ax.plot([0, 0], [0, 4.6], "k", lw=1, ls=(0, (5, 4)))
+    ax.plot([0, 10], [0, 0], "ko", ms=7)
+    for ziel, start in (((7.4, 0), (10, 0)), ((0, 2.6), (0, 0))):
+        ax.annotate("", ziel, start, arrowprops=dict(arrowstyle="-|>", color="k", lw=2.2, mutation_scale=20, shrinkA=0, shrinkB=0))
+    texte = ((0, -0.35, "Boje,\nStart von Boot 2", "center", "top"), (10, -0.35, "Start von Boot 1", "center", "top"),
+             (5, -0.35, "10 km", "center", "top"), (8.6, 0.3, "6 km/h", "center", "bottom"), (0.35, 1.5, "8 km/h", "left", "center"))
+    for x, y, text, ha, va in texte:
+        ax.text(x, y, text, ha=ha, va=va, fontsize=14)
+    ax.annotate("", (10, 4.4), (10, 3), arrowprops=dict(arrowstyle="-|>", color="k", lw=1.2, mutation_scale=14))
+    ax.text(10, 4.5, "N", ha="center", va="bottom", fontsize=14)
+    ax.set(xlim=(-2, 12), ylim=(-1.6, 5.2), aspect="equal")
+    ax.axis("off")
+    fig.savefig(OUT / name, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+zwei_boote("qb14-zwei-boote.png")
+
 # Hypothesentests
 from diagramme import histogramm_binomial  # noqa: E402
 histogramm_binomial(OUT / "ha4-wasser-verkostung.png", 8, 0.5, yhaupt=0.05, yneben=0.01, ymax=0.3, groesse=(8, 5.5))
@@ -185,7 +210,7 @@ baumdiagramm(OUT / "wa11-kaffee-und-schlaf.png", baum_zweistufig(0.3, 0.5, 0.2, 
 baumdiagramm(OUT / "wb11-online-kurs.png", baum_zweistufig(0.35, 0.88, 0.56, "V", "B"))
 # Baumdiagramme in den Lösungen
 for name, *werte in (("wa10-fruehstueck", 0.6, 0.9, 0.9, "T", "O"), ("wb8-kindertragen", 0.55, 0.72, 0.4, "E", "S"),
-                     ("wb10-tag-der-offenen-tuer", 0.45, 0.32, 0.32, "K", "F"), ("wb13-bus-und-zug", 0.12, 0.25, 0.25, "B", "Z")):
+                     ("wb7-spuerhund", 0.008, 0.92, 0.04, "L", "H"), ("wb10-tag-der-offenen-tuer", 0.45, 0.32, 0.32, "K", "F"), ("wb13-bus-und-zug", 0.12, 0.25, 0.25, "B", "Z")):
     baumdiagramm(OUT / f"{name}-loesung.png", baum_zweistufig(*werte))
 
 # Mehrstufige Zufallsexperimente (Werte als Text: dann bleiben die Pfadenden leer)

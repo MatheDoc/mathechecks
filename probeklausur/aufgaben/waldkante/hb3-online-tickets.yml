@@ -9,7 +9,7 @@ teilaufgaben:
   - checks: [stochastik__hypothesentests__03]
     punkte: 4
     text: |
-      In Stadt A werden 120 Gäste befragt. Haben mindestens 60 von ihnen online gekauft, geht die Kette von einem gestiegenen Anteil aus. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt bei unverändertem Anteil 0,0287. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil der Online-Tickets in Stadt A bisher war.
+      In Stadt A werden 120 Gäste befragt. Haben mindestens 60 von ihnen online gekauft, geht die Kette von einem gestiegenen Anteil aus. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt bei unverändertem Anteil 0,0287. Bestimmen Sie in ganzen Prozent, wie hoch der Anteil der Gäste mit Online-Ticket in Stadt A bisher war.
     loesung: |
       Ansatz: $P(X\geq60)=0{,}0287$ mit $n=120$ und unbekanntem $p_0$ (1 P)
 
@@ -17,7 +17,7 @@ teilaufgaben:
 
       Für $p=0{,}41$ ist $P(X\geq60)\approx0{,}0287$. (1 P)
 
-      Bisher wurden in Stadt A 41 % der Tickets online gekauft. (1 P)
+      Bisher kauften in Stadt A 41 % der Gäste ihr Ticket online. (1 P)
 
       Auch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.
   - checks: [stochastik__hypothesentests__03]
@@ -35,12 +35,10 @@ teilaufgaben:
 
       Auch richtig: den Wert direkt mit dem Rechner bestimmen (Tabelle oder Gleichungslöser), dann alle Punkte für das Probieren.
   - checks: [stochastik__hypothesentests__03]
-    punkte: 3
+    punkte: 2
     text: |
-      Für Stadt C schlägt ein Mitarbeiter vor: „Wir befragen einfach mehr Gäste und lassen die Grenze, ab der wir von einem Anstieg ausgehen, unverändert. Dann werden beide Fehler unwahrscheinlicher.“ Beurteilen Sie diesen Vorschlag.
+      In Stadt C werden mehr Gäste befragt als geplant. Die Anzahl, ab der die Kette von einem gestiegenen Anteil ausgeht, bleibt aber unverändert. Erläutern Sie, wie sich dadurch die Wahrscheinlichkeiten für die beiden Fehler verändern.
     loesung: |
-      Bei mehr Befragten wird es wahrscheinlicher, dass die unveränderte Grenze erreicht wird. (1 P)
+      Bei mehr Befragten wird die unveränderte Grenze eher erreicht, auch wenn der Anteil gar nicht gestiegen ist. Die Wahrscheinlichkeit für den Fehler 1. Art steigt. (1 P)
 
-      Die Wahrscheinlichkeit für den Fehler 2. Art sinkt dadurch, die für den Fehler 1. Art steigt aber. Die Behauptung ist falsch. (1 P)
-
-      Damit beide Wahrscheinlichkeiten sinken können, muss mit dem Stichprobenumfang auch die Grenze passend erhöht werden. (1 P)
+      Ist der Anteil tatsächlich gestiegen, wird das eher erkannt. Die Wahrscheinlichkeit für den Fehler 2. Art sinkt. (1 P)

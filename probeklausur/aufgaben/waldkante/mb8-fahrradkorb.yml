@@ -31,7 +31,7 @@ teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__03, lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 3
     text: |
-      Im Lager liegen noch 373 ME von $R_1$, 176 ME von $R_2$ und 183 ME von $R_3$. Bestimmen Sie die Mengen von $E_1$, $E_2$ und $E_3$ in Abhängigkeit von der Menge $t$ des Modells $E_4$.
+      Im Lager liegen noch 373 ME von $R_1$, 176 ME von $R_2$ und 183 ME von $R_3$. Das Lager soll vollständig geräumt werden. Bestimmen Sie die Mengen von $E_1$, $E_2$ und $E_3$ in Abhängigkeit von der Menge $t$ des Modells $E_4$.
 
       [Zur Kontrolle: $\vec m(t)=\begin{pmatrix} 46-2t \\ 30-t \\ 5+t \\ t \end{pmatrix}$]
     loesung: |
@@ -41,15 +41,17 @@ teilaufgaben:
 
       Also werden $46-2t$ ME von $E_1$, $30-t$ ME von $E_2$ und $5+t$ ME von $E_3$ hergestellt. (1 P)
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
-    punkte: 5
+    punkte: 6
     text: |
-      Ermitteln Sie den größtmöglichen Deckungsbeitrag.
+      Ermitteln Sie den größtmöglichen Deckungsbeitrag, wenn das Lager vollständig geräumt wird.
 
-      [Zur Kontrolle: 1 885 GE]
+      [Zur Kontrolle: $DB(t)=1\,678+9t$]
     loesung: |
       Keine Menge darf negativ sein: $46-2t\ge0$, $30-t\ge0$, $5+t\ge0$ und $t\ge0$ (1 P)
 
-      Daraus folgt $0\le t\le23$. (1 P)
+      Nach $t$ aufgelöst: $t\le23$, $t\le30$, $t\ge-5$ und $t\ge0$ (1 P)
+
+      Alle vier Bedingungen zusammen: $0\le t\le23$ (1 P)
 
       $DB(t)=\begin{pmatrix} 18 & 25 & 20 & 50 \end{pmatrix}\cdot\vec m(t)$ (1 P)
 
@@ -59,24 +61,20 @@ teilaufgaben:
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__06]
     punkte: 3
     text: |
-      Ein Großkunde würde alle Fahrradkörbe abnehmen, verlangt aber von $E_1$ doppelt so viele ME wie von $E_3$. Bestimmen Sie die Mengen der vier Modelle und berechnen Sie, um wie viele GE der Deckungsbeitrag dann unter dem größtmöglichen Wert liegt.
+      Ein Großkunde würde alle Fahrradkörbe abnehmen, verlangt aber von $E_1$ doppelt so viele ME wie von $E_3$. Das Lager soll auch dabei vollständig geräumt werden. Bestimmen Sie die Mengen der vier Modelle.
     loesung: |
-      $46-2t=2\cdot(5+t)$ ergibt $t=9$. Das liegt im zulässigen Bereich $0\le t\le23$. (1 P)
+      $46-2t=2\cdot(5+t)$ (1 P)
+
+      $t=9$, das liegt im zulässigen Bereich $0\le t\le23$. (1 P)
 
       Hergestellt werden 28 ME von $E_1$, 21 ME von $E_2$, 14 ME von $E_3$ und 9 ME von $E_4$. (1 P)
-
-      Der Deckungsbeitrag ist $DB(9)=1\,759$ GE statt $DB(23)=1\,885$ GE, also um 126 GE kleiner. (1 P)
-
-      Auch richtig: Je Schritt von $t$ sind es 9 GE, zusammen $9\cdot(23-9)=126$ GE.
   - checks: [lineare-algebra__mehrstufige-produktionsprozesse__05]
     punkte: 3
     text: |
-      Der Preis von $E_2$ soll erhöht werden. Bestimmen Sie den Preis, bei dem der Deckungsbeitrag für alle zulässigen Werte von $t$ gleich groß ist.
+      Die Waldkante GmbH ist auch mit einem Deckungsbeitrag von mindestens 1 800 GE zufrieden, wenn das Lager vollständig geräumt wird. Bestimmen Sie, wie viele ME von $E_4$ dafür hergestellt werden können.
     loesung: |
-      Mit dem neuen Preis $p$ von $E_2$: $DB(t)=18\cdot(46-2t)+(p-42)\cdot(30-t)+20\cdot(5+t)+50t$ (1 P)
+      $1\,678+9t\ge1\,800$ (1 P)
 
-      Der Vorfaktor von $t$ ist $-36-(p-42)+20+50=76-p$. (1 P)
+      $t\ge\frac{122}{9}\approx13{,}56$ (1 P)
 
-      Der Deckungsbeitrag hängt nicht von $t$ ab, wenn $76-p=0$ ist. Der Preis muss 76 GE/ME betragen. (1 P)
-
-      Auch richtig: Steigt $t$ um 1, wächst der Deckungsbeitrag bisher um 9 GE, und von $E_2$ wird 1 ME weniger hergestellt. Der Preis muss also um 9 GE/ME steigen.
+      Zulässig ist nur $0\le t\le23$. Es können also etwa 13,56 ME bis 23 ME von $E_4$ hergestellt werden. (1 P)

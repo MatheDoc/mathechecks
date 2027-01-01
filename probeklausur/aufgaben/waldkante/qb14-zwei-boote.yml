@@ -1,11 +1,13 @@
 id: waldkante-qb14-zwei-boote
 kurz: Zwei Boote
 teil: B
-anspruch: 4
+anspruch: 5
 fest: true
 firma: false
 einleitung: |
   Ein Boot ist 10 km östlich einer Boje und fährt mit 6 km/h genau auf die Boje zu. Zur selben Zeit startet ein zweites Boot an der Boje und fährt mit 8 km/h nach Norden. Dabei ist $t$ die Zeit in Stunden seit dem Start, $0\le t\le1{,}5$.
+
+  ![Lage der Boote beim Start (Skizze)](qb14-zwei-boote.png){width=60%}
 teilaufgaben:
   - checks: [analysis__quadratische-funktionen__12]
     punkte: 3

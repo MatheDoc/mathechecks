@@ -139,7 +139,7 @@
     const oek = a => a.firma === undefined, ersteFirma = klausur.aufgaben.find(a => a.firma !== false), ersteOek = klausur.aufgaben.find(oek);
     const einheiten = klausur.aufgaben.every(oek) ? D.einheiten : D.einheiten.replace('In allen Aufgaben', 'In den Aufgaben zu Erlös, Kosten und Gewinn');
     let nr = 0, vorher = '';
-    $('blatt').innerHTML = `<header class="blatt__kopf"><h1>Probeklausur Mathematik</h1><p>${titel}. Bearbeitungszeit: ${klausur.minuten} Minuten, ${klausur.punkte} Punkte</p><div class="blatt__name"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp; &nbsp; &nbsp; / ${klausur.punkte}</span></div></header>` +
+    $('blatt').innerHTML = `<header class="blatt__kopf"><h1>Probeklausur Mathematik</h1><p>${titel}. Bearbeitungszeit: ${klausur.minuten} Minuten, ${klausur.punkte} Punkte</p><div class="blatt__name"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp; &nbsp; &nbsp; / ${klausur.punkte}</span></div></header>${loesungen ? `<p>Wer mit einem falschen Zwischenergebnis richtig weiterrechnet, erhält die folgenden Punkte trotzdem. Für Ergebnisse, die zur Kontrolle angegeben sind, gibt es nur mit Rechenweg Punkte.</p>` : ''}` +
       klausur.aufgaben.map(a => {
         const kopf = a.teil !== vorher ? `<h2>Teil ${a.teil} (${a.teil === 'A' ? 'ohne Hilfsmittel' : 'mit Hilfsmitteln'})</h2>` : '';
         vorher = a.teil; let b = 0;

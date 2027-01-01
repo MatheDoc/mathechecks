@@ -150,10 +150,13 @@ def firmentexte(auswahl, fassung):
     return texte
 
 
+FOLGEFEHLER = "Wer mit einem falschen Zwischenergebnis richtig weiterrechnet, erhält die folgenden Punkte trotzdem. Für Ergebnisse, die zur Kontrolle angegeben sind, gibt es nur mit Rechenweg Punkte."   # steht auch in probeklausur.js
+
+
 def setze(auswahl, fassung, titel, zeit):
     """klausur.md im Format von klausuren/templates/template.md."""
     kopf = f"---\nfach: Probeklausur Mathematik\nklasse: ……\ndatum: ……\nthema: {titel}\nbearbeitungszeit: {zeit}\n---\n\n\\hypersetup{{hidelinks}}\n"
-    auf, loes, nr = [kopf], ["\\newpage\n\n# Lösungen\n"], 0
+    auf, loes, nr = [kopf], ["\\newpage\n\n# Lösungen\n", FOLGEFEHLER + "\n"], 0
     beide = len({a["teil"] for a in auswahl}) == 2
     namen = (("A", "Teil A (ohne Hilfsmittel)"), ("B", "Teil B (mit Hilfsmitteln)")) if beide else (
         ("A", "Aufgaben (ohne Hilfsmittel)"), ("B", "Aufgaben (mit Hilfsmitteln)"))
@@ -450,7 +453,10 @@ def main():
     if fehler or "--pruefe" in sys.argv:
         sys.exit(bool(fehler))
     schreibe_daten(aufgaben)
+    nummern = {x for x in sys.argv[1:] if x.isdigit()}   # ohne Nummern: alle
     for name, wahl in PILOT.items():
+        if nummern and name.split("-")[0] not in nummern:
+            continue
         wahl = wahl or dict(gewaehlt=c(1, 2, 3, 4, 5, 6))
         auswahl = ([k for a in aufgaben if (k := kuerze(a, wahl["gewaehlt"]))] if name.endswith("alle-aufgaben")
                    else waehle(aufgaben, **wahl)[0])

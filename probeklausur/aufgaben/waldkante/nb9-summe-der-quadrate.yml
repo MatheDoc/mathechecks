@@ -1,7 +1,7 @@
-id: waldkante-na3-summe-der-quadrate
+id: waldkante-nb9-summe-der-quadrate
 kurz: Summe der Quadrate
-teil: A
-anspruch: 3
+teil: B
+anspruch: 4
 firma: false
 einleitung: |
   Zu Datenpunkten wird die Funktion gesucht, bei der die Summe $S$ der quadrierten Abweichungen am kleinsten ist.
@@ -32,6 +32,8 @@ teilaufgaben:
       $S'(m)=-2(2-m)-4(5-2m)-6(10-3m)=28m-84$ (1 P)
 
       $28m-84=0$, also $m=3$ (1 P)
+
+      Wegen $S^{\prime\prime}(m)=28>0$ ist es ein Minimum.
   - checks: [analysis__regression__02]
     punkte: 2
     text: |
@@ -39,4 +41,4 @@ teilaufgaben:
     loesung: |
       Die Ableitung nach $a$ (bei festem $c$) und die Ableitung nach $c$ (bei festem $a$) müssen null sein: $S'_c(a)=0$ und $S'_a(c)=0$ (1 P)
 
-      In $S(a,c)$ werden $a$ und $c$ höchstens quadriert, denn die $x$-Werte sind feste Zahlen. Nach dem Ableiten kommen $a$ und $c$ nur noch in der ersten Potenz vor. (1 P)
+      In jeder quadrierten Klammer stehen $a$ und $c$ nur in der ersten Potenz, denn die $x$-Werte sind feste Zahlen. $S(a,c)$ enthält deshalb nur Summanden mit $a^2$, $ac$, $c^2$, $a$, $c$ und Zahlen. Nach dem Ableiten kommen $a$ und $c$ nur noch in der ersten Potenz vor. (1 P)

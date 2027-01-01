@@ -1,7 +1,8 @@
 id: waldkante-lb5-lagerbestand
 kurz: Regenponcho
 teil: B
-anspruch: 5
+anspruch: 4
+fest: true
 firma: kurz
 einleitung: |
   Der Regenponcho „Platzregen“ soll 15 Monate lang verkauft werden. Für den monatlichen Absatz wird erwartet:
@@ -14,6 +15,8 @@ teilaufgaben:
     punkte: 2
     text: |
       Berechnen Sie, wie viele ME in den 15 Monaten insgesamt verkauft werden.
+
+      [Zur Kontrolle: etwa 126,56 ME]
     loesung: |
       $\int_0^{15}a(t)\,dt$ (1 P)
 
@@ -28,6 +31,7 @@ teilaufgaben:
       $135-126{,}56=8{,}44$: Es sind etwa 8,44 ME übrig. (1 P)
   - checks: [analysis__produktlebenszyklus__03]
     punkte: 3
+    optional: true
     text: |
       Zeitweise wird mehr verkauft als hergestellt. Bestimmen Sie diesen Zeitraum.
     loesung: |
@@ -35,18 +39,15 @@ teilaufgaben:
 
       Der Rechner liefert im Bereich $0\le t\le15$ die Lösungen $t_1\approx5{,}67$ und $t_2\approx13{,}31$. (1 P)
 
-      Etwa 5,67 Monate bis 13,31 Monate nach der Markteinführung wird mehr verkauft als hergestellt. (1 P)
-  - checks: [analysis__produktlebenszyklus__03, analysis__produktlebenszyklus__05]
-    punkte: 4
+      Dazwischen ist der Absatz größer als 9, zum Beispiel $a(10)=15$. Etwa 5,67 Monate bis 13,31 Monate nach der Markteinführung wird also mehr verkauft als hergestellt. (1 P)
+  - checks: [analysis__produktlebenszyklus__05]
+    punkte: 3
+    optional: true
     text: |
-      Untersuchen Sie, ob der Vorrat im Lager jederzeit ausreicht, um alle Bestellungen sofort zu erfüllen.
+      Am Ende des 13. Monats möchte ein Händler zusätzlich 5 ME aus dem Lager kaufen. Prüfen Sie, ob der Vorrat dafür reicht.
     loesung: |
-      Bis $t\approx5{,}67$ wächst der Vorrat von 0 an. Danach wird mehr verkauft als hergestellt, und er schrumpft bis $t\approx13{,}31$. Anschließend wächst er wieder. Entscheidend ist also $t\approx13{,}31$. (1 P)
+      Hergestellt werden bis dahin $13\cdot9=117$ ME. (1 P)
 
-      Bis dahin hergestellt: $13{,}31\cdot9\approx119{,}8$ ME (1 P)
+      Verkauft werden $\int_0^{13}a(t)\,dt\approx115{,}34$ ME. (1 P)
 
-      Bis dahin verkauft: $\int_0^{13{,}31}a(t)\,dt\approx118{,}3$ ME (1 P)
-
-      Es bleiben etwa 1,5 ME im Lager. Der Vorrat reicht also jederzeit aus, wenn auch knapp. (1 P)
-
-      Auch richtig: das lokale Minimum der Bestandsfunktion $L(t)=9t-\int_0^t a(s)\,ds$ mit dem Rechner bestimmen.
+      Im Lager sind nur noch etwa 1,66 ME. Der Vorrat reicht nicht. (1 P)
