@@ -135,7 +135,7 @@ class LagerraeumungParameterGenerator(TaskGenerator):
                     f"produziert werden wie von {gut.name(j2)}.",
                     f"Bestimme \\( t \\) so, dass {groesse} {wert3} GE {verb}.",
                 ]
-                antworten = [numerical_int(t1), numerical_int(t2), numerical_int(t3)]
+                antworten = [f"\\( t= \\){numerical_int(t)}" for t in (t1, t2, t3)]
 
                 tasks.append(Task(
                     einleitung=einleitung_text(sz, kontext),

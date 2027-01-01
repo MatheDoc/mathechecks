@@ -82,7 +82,7 @@ KONTEXTE: tuple[Kontext, ...] = (
     _k("Ein Kosmetikhersteller", ("P", "Pflanzenextrakte"), ("G", "Grundmischungen"), ("C", "Cremes")),
     _k("Ein Tierfutterhersteller", ("N", "Nährstoffe"), ("V", "Vormischungen"), ("F", "Futtersorten")),
     _k("Ein Elektronikhersteller", ("B", "Bauelemente"), ("P", "Platinen"), ("S", "Steuergeräte")),
-    _k("Ein Sportartikelhersteller", ("G", "Garne"), ("W", "Webstoffe"), ("T", "Trikots")),
+    _k("Ein Sportartikelhersteller", ("G", "Garne"), ("W", "Webstoffe"), ("T", "Taschen")),
     _k("Ein Düngemittelhersteller", ("N", "Nährsalze"), ("K", "Konzentrate"), ("D", "Dünger")),
     _k("Ein Teehersteller", ("K", "Kräuter"), ("M", "Mischungen"), ("T", "Teesorten")),
     _k("Ein Papierhersteller", ("F", "Faserstoffe"), ("P", "Papiere"), ("K", "Kartonagen")),

@@ -115,7 +115,9 @@ class EkgKennzahlenGenerator(TaskGenerator):
 
                 # Rückwärtsfrage: Preis eines Endprodukts für vorgegebenen Gewinn/DB
                 j_rw = rng.randrange(nE)
-                p_neu = p[j_rw] + rng.choice([-1, 1]) * rng.randint(2, 20) * 5
+                # Das Ziel liegt immer über dem bisherigen Wert, der Preis steigt also
+                # (abs statt geänderter Ziehung: alle übrigen Zahlen bleiben gleich).
+                p_neu = p[j_rw] + abs(rng.choice([-1, 1]) * rng.randint(2, 20) * 5)
                 if p_neu <= 0:
                     continue
                 aenderung = (p_neu - p[j_rw]) * m[j_rw]
@@ -123,8 +125,8 @@ class EkgKennzahlenGenerator(TaskGenerator):
                     groesse, ziel = "der Gewinn", gewinn + aenderung
                 else:
                     groesse, ziel = "der Deckungsbeitrag", deckungsbeitrag + aenderung
-                # kein negativer oder verschwindender Zielwert („Gewinn soll -2 070 GE betragen“)
-                if ziel <= 0:
+                # kein negativer oder winziger Zielwert („Gewinn soll 3 GE betragen“)
+                if ziel < 100:
                     continue
 
                 sig = (

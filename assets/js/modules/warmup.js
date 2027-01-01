@@ -18,7 +18,7 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt"
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261227-umbau";
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
-import { zahlDe } from "../utils/zahlformat.js";
+import { gruppiereZahltext, zahlDe } from "../utils/zahlformat.js";
 import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20270102-eingabetaste";
 import { parseBruch } from "../../../../aufgaben/runtime/answers.js?v=20270102-kurven";
 
@@ -450,7 +450,7 @@ function createNumberLineVisual(spec) {
 
 // Matrixeintrag als Text: Dezimalkomma, echtes Minuszeichen.
 function formatMatrixValue(value) {
-  return String(value).replace(".", ",").replace("-", "−");
+  return gruppiereZahltext(String(value).replace(".", ",").replace("-", "−"));
 }
 
 // Klammermatrix als Tabelle (gemeinsam für matrix und produkt).
@@ -622,7 +622,9 @@ function createProductVisual(spec) {
     if (state.rechnung && state.markiere) {
       const terms = Array.from({ length: inner }, (_, k) => `${factor(a[mi][k])}\\cdot ${factor(b[k][mj])}`).join("+");
       const result = state.sichtbar.has(key(mi, mj)) ? tex(c[mi][mj]) : "\\;?";
-      caption.innerHTML = `$$c_{${mi + 1}${mj + 1}}=${terms}=${result}$$`;
+      // Bei eigenen Namen (RE, r) wäre c_ij ein unerklärtes Zeichen.
+      const entry = spec.namen ? "" : `c_{${mi + 1}${mj + 1}}=`;
+      caption.innerHTML = `$$${entry}${terms}=${result}$$`;
       caption.hidden = false;
       typeset(caption);
     } else {

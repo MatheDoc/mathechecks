@@ -15,7 +15,7 @@ Vier Teilfragen zum selben Prozess (Reihenfolge per questionOrder: shuffle):
 4. Verhältnis:         Güter der letzten Stufe im Verhältnis v, entweder
                        - Höchstmenge: A·(x·v) ≤ Lager, Engpass bestimmt x, oder
                        - Teil-Räumung: ein Input-Bestand wird vollständig verbraucht,
-                         die übrigen Inputs werden passend beschafft.
+                         die übrigen Inputs werden passend bereitgestellt.
 """
 
 import math
@@ -117,11 +117,13 @@ def _frage_lager(rng, alle, dims, k: Kontext):
             lager.append(b + rng.randint(0, max(1, b // 2 // 10)) * 10)
             nachbestellen.append(0)
 
+    # Zwischenprodukte stellt der Betrieb selbst her, nur Rohstoffe bestellt er nach
+    fehlt = "nachbestellt" if inp == "r" else "zusätzlich hergestellt"
     text = (
         f"Ein Auftrag umfasst {mengen_text(s_out.namen(dims[out]), x)}. "
         f"Im Lager befinden sich {mengen_text(s_inp.namen(n_inp), lager)}. "
         f"Bestimme die Mengen der {s_inp.plural}, die für den Auftrag "
-        f"nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht)."
+        f"{fehlt} werden müssen (jeweils 0, falls der Bestand ausreicht)."
     )
     return text, antwort_gueter(s_inp.namen(n_inp), nachbestellen)
 
@@ -172,8 +174,8 @@ def _frage_verhaeltnis(rng, alle, dims, k: Kontext):
             return None
         text = (
             f"Von {s_inp.name(i)} sind noch {bestand} ME vorrätig, die vollständig "
-            f"verbraucht werden sollen; alle übrigen {s_inp.plural} werden passend "
-            f"beschafft. {verhaeltnis} Bestimme die Mengen der "
+            f"verbraucht werden sollen; alles Übrige wird passend "
+            f"bereitgestellt. {verhaeltnis} Bestimme die Mengen der "
             f"{s_out.plural}, die dann hergestellt werden."
         )
     return text, antwort_gueter(namen_out, [x_max * vj for vj in v])

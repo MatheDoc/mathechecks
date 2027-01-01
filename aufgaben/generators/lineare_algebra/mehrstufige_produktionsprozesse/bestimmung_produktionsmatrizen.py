@@ -17,7 +17,7 @@ from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.mpp_shared import (
     antwort_matrix,
     erzeuge_mpp_triple,
-    matrix_latex,
+    matrizen_reihe,
 )
 from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
     kontext_folge,
@@ -59,11 +59,11 @@ class BestimmungProduktionsmatrizenGenerator(TaskGenerator):
                     seen.add(sig)
 
                     alle = {"RZ": rz, "ZE": ze, "RE": re}
-                    gegeben = r"\(,\quad\)".join(
-                        matrix_latex(kontext.matrix(name), alle[name])
+                    gegeben = matrizen_reihe({
+                        kontext.matrix(name): alle[name]
                         for name in ("RZ", "ZE", "RE")
                         if name != gesucht
-                    )
+                    })
                     gesuchte_matrix = alle[gesucht]
                     fragen.append(
                         f"{kontext.prozess_text(nR, nZ, nE)}\n"

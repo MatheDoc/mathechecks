@@ -47,8 +47,8 @@ def dot(a: list[int], b: list[int]) -> int:
 # LaTeX-Formatierung (MPP-Konventionen)
 # ---------------------------------------------------------------------------
 
-def matrix_latex(name: str, mat: list[list[int]]) -> str:
-    r"""``\( KL = \left(\begin{matrix}...\end{matrix}\right) \)``."""
+def matrix_latex(name: str, mat: list[list[int]], danach: str = "") -> str:
+    r"""``\( KL = \left(\begin{matrix}...\end{matrix}\right) \)``, ``danach`` steht noch in der Formel."""
     rows = len(mat)
     cols = len(mat[0])
     row_strs = [
@@ -56,7 +56,7 @@ def matrix_latex(name: str, mat: list[list[int]]) -> str:
         for i in range(rows)
     ]
     inner = "\\\\".join(row_strs)
-    return rf"\( {name} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right) \)"
+    return rf"\( {name} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right){danach} \)"
 
 
 def antwort_matrix(name: str, mat: list[list[int]]) -> str:
@@ -152,12 +152,17 @@ def erzeuge_mpp_triple(
     return nR, nZ, nE, rz, ze, re
 
 
+def matrizen_reihe(teile: dict[str, list[list[int]]]) -> str:
+    """Matrizen mit Komma nebeneinander; das Komma bleibt beim Umbruch an der Matrix davor."""
+    letzte = list(teile)[-1]
+    return "\u2003".join(
+        matrix_latex(name, mat, "" if name == letzte else ",") for name, mat in teile.items()
+    )
+
+
 def einleitung_matrizen(teile: dict[str, list[list[int]]]) -> str:
     """Baue den 'Gegeben:'-Einleitungstext aus den gegebenen Matrizen.
 
     teile: Mapping Anzeigename → Matrix, z. B. {"KL": [[...]], "LS": [[...]]}
     """
-    joined = r"\(,\quad\)".join(
-        matrix_latex(name, mat) for name, mat in teile.items()
-    )
-    return f"Gegeben:</p> <p>{joined}"
+    return f"Gegeben:</p> <p>{matrizen_reihe(teile)}"

@@ -28,6 +28,19 @@ def loesung(antwort):
     return re.sub(r"\{\d+:([A-Z_]+):((?:[^{}]|\{[^{}]*\})*)\}", ersatz, text)
 
 
+def darstellung(spec):
+    """Tabellen und Verflechtungsdiagramme als Text, damit die Aufgabe nachrechenbar ist."""
+    if spec.get("type") == "tabelle":
+        bloecke = [f"{' | '.join(map(str, b['kopf']))}: {' ; '.join(' | '.join(map(str, z)) for z in b['zeilen'])}"
+                   for b in spec.get("bloecke", [])]
+        return "(Tabelle) " + " // ".join(bloecke)
+    if spec.get("type") == "verflechtungsdiagramm":
+        r, z, e = spec["rohstoffe"], spec["zwischenprodukte"], spec["endprodukte"]
+        pfeile = [f"{r[i]}→{z[j]}: {w}" for i, j, w in spec["stufe1"]] + [f"{z[i]}→{e[j]}: {w}" for i, j, w in spec["stufe2"]]
+        return "(Pfeile im Diagramm) " + ", ".join(pfeile)
+    return "(mit Darstellung)"
+
+
 dateien = sorted(quelle.glob("*.json"))
 if not dateien:
     sys.exit(f"Keine Sammlungen unter {quelle}")
@@ -35,9 +48,9 @@ for datei in dateien:
     zeilen = []
     for nr, aufgabe in enumerate(json.loads(datei.read_text(encoding="utf-8-sig")), 1):
         auftrag = ((aufgabe.get("visual") or {}).get("spec") or {}).get("auftrag", "")
-        zeilen.append(f"## Aufgabe {nr}\n{aufgabe.get('einleitung', '')} {auftrag}".rstrip())
+        zeilen.append(f"## Aufgabe {nr}\n{re.sub(r'</?p>|<br ?/?>', ' ', aufgabe.get('einleitung', ''))} {auftrag}".rstrip())
         if aufgabe.get("visual"):
-            zeilen.append("(mit Darstellung)")
+            zeilen.append(darstellung((aufgabe.get("visual") or {}).get("spec") or {}))
         for frage, antwort in zip(aufgabe.get("fragen", []), aufgabe.get("antworten", [])):
             zeilen.append(f"- {frage}  [Lösung: {loesung(antwort)}]")
         zeilen.append("")

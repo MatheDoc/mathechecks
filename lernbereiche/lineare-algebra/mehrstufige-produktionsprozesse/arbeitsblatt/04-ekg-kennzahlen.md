@@ -220,13 +220,13 @@ j) Mit dem gesuchten Preis $p_2$ von L2:
 
 $$
 \begin{align*}
-706 &= 110\cdot 14+(p_2-1\,093)\cdot 3 \\
-706 &= 3\,p_2-1\,739 \\
-p_2 &= 815
+1\,126 &= 110\cdot 14+(p_2-1\,093)\cdot 3 \\
+1\,126 &= 3\,p_2-1\,739 \\
+p_2 &= 955
 \end{align*}
 $$
 
-L2 muss für 815 GE/ME verkauft werden, also 70 GE/ME günstiger als bisher.
+L2 muss für 955 GE/ME verkauft werden, also 70 GE/ME teurer als bisher.
 
 </div>
 </div>

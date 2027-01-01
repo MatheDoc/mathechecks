@@ -195,9 +195,9 @@ $$
 \begin{pmatrix} 30 \\ 55 \end{pmatrix} - \begin{pmatrix} 40 \\ 45 \end{pmatrix} = \begin{pmatrix} -10 \\ 10 \end{pmatrix}
 $$
 
-Es müssen 10 ME W1 nachbestellt werden, W2 reicht (0 ME).
+Es müssen 10 ME W1 zusätzlich hergestellt werden, W2 reicht (0 ME).
 
-c) Garne sind der Input, Trikots der Output; die passende Matrix ist $GT$. Vom Input zum Output mit der Inversen:
+c) Garne sind der Input, Taschen der Output; die passende Matrix ist $GT$. Vom Input zum Output mit der Inversen:
 
 $$
 \vec{t} = GT^{-1}\cdot\vec{g} = \begin{pmatrix} -7 & 5 \\ 3 & -2 \end{pmatrix}\cdot\begin{pmatrix} 29 \\ 41 \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix}

@@ -171,8 +171,10 @@ def _create_task(rng, kontext: Kontext, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
     )
 
     # --- Fragen / Antworten ---
-    fragen = [UNKNOWN_LABELS[idx] for idx, *_ in slots]
-    antworten = [f"{{1:NUMERICAL:={v}:0}}" for _, _, _, _, v, _ in slots]
+    # Frage leer: Die Einleitung stellt sie, die Unbekannte steht vor dem Feld.
+    fragen = ["" for _ in slots]
+    antworten = [f"\\( {UNKNOWN_LABELS[idx]}= \\){{1:NUMERICAL:={v}:0}}"
+                 for idx, _, _, _, v, _ in slots]
 
     # --- Interpretation: je ein Eintrag je Stufe, der keine Unbekannte ist ---
     for name, mat, inp, out in (("rz", rz, s1, s2), ("ze", ze, s2, s3)):

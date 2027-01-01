@@ -62,6 +62,20 @@ $$
 G = DB - K_f = 146\,600 - 10\,000 = 136\,600
 $$
 
+**Frage:** Berechne die Kosten, die für die Rohstoffe, die Zwischenprodukte und die Endprodukte jeweils insgesamt anfallen.
+
+**Lösung:** Die Kosten je Endprodukt stehen schon in den drei Summanden von $\vec{k}_v$. Jeder wird mit $\vec{m}$ multipliziert:
+
+$$
+\begin{align*}
+\text{Rohstoffe:} \quad \vec{k}_R \cdot RE \cdot \vec{m} &= 82 \cdot 100 + 151 \cdot 200 = 38\,400 \\
+\text{Zwischenprodukte:} \quad \vec{k}_Z \cdot ZE \cdot \vec{m} &= 40 \cdot 100 + 70 \cdot 200 = 18\,000 \\
+\text{Endprodukte:} \quad \vec{k}_E \cdot \vec{m} &= 20 \cdot 100 + 25 \cdot 200 = 7\,000
+\end{align*}
+$$
+
+Zusammen sind das die variablen Kosten von 63 400 GE.
+
 **Frage:** Bei unverändertem Preis von E2 soll der Gewinn 150 000 GE betragen. Bestimme den dafür nötigen Preis von E1.
 
 **Lösung:** Mit dem gesuchten Preis $p_1$ für E1 gilt
