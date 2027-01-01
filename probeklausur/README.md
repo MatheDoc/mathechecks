@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 280 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 305 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -44,11 +44,12 @@ Ablauf:
 4. **Eintragen:** Bilder in `diagramme.py`. Kurzfunktion, Titel und Klausuren in `bauen.py` gibt es schon; `PILOT` nur ergänzen, wenn eine Mischung fehlt.
 5. **Bauen und prüfen:** siehe unten, danach `python bedarf.py`.
 6. **Unabhängig prüfen:** zwei frische Instanzen ohne Kontext, eine für Rechnung und Verständlichkeit (`pruefauftrag.md`), eine für Niveau und Eigenständigkeit (`pruefauftrag-niveau.md`). Befunde selbst bewerten und einarbeiten.
-7. **Vorlegen:** PDF mit allen Aufgaben des Lernbereichs (`_L`) an den Fachautor, die neuen Aufgaben nennen. Commit und Push nur auf sein Ja. Stand hier nachtragen, Neues unter „Aus der Prüfung gelernt“.
+7. **Vorlegen:** dem Fachautor die neuen Aufgaben kurz nennen, PDFs nur auf Wunsch schicken (Fachautor 2027-01-01). Ansehen kann er sie auf der Seite `/probeklausur/`. Commit und Push nur auf sein Ja. Stand hier nachtragen, Neues unter „Aus der Prüfung gelernt“.
 
 | Lernbereich | Varianten |
 |---|---|
 | Ganzrationale ökonomische Funktionen | geschrieben 2027-01-01 (`a8` bis `a16`, `b7` bis `b10`; `a3`, `a4`, `a7`, `b3`, `b5` überarbeitet), Muster für die übrigen; Abnahme durch den Fachautor offen |
+| Differentialrechnung ganzrationaler Funktionen | geschrieben 2027-01-01 (`da14` bis `da31`, `db7` bis `db13`), Anwendungen in Teil B vom Fachautor gewünscht, obwohl das Lernmaterial innermathematisch ist (ein eigener Check zum Anwenden ist denkbar, aber nicht geplant); Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ## Dateien
@@ -152,3 +153,6 @@ Die Aufgaben sind öffentlich. Niemand darf den Eindruck haben, sie seien aus ei
 - **Marktgleichgewicht:** nur lineare Funktionen, keine Renten, Teilmärkte oder Parameter (Vertiefung). Markt und einzelnes Unternehmen im Text trennen: Funktionen, Gleichgewicht und Umsatz gelten für alle Hersteller zusammen. Bei einem festgelegten Preis klarstellen, ob er genau gilt oder nur eine Grenze ist. Auch mit Arbeitsblättern, Behauptungen und Fehlerlösungen auf gleiche Zahlen vergleichen, nicht nur mit Originalen und Training.
 - **Marktgleichgewicht, Vertiefung:** Beim Teilmarkt bietet zunächst nur die Firma an, sonst passt die Nachfrage des gesamten Marktes nicht zu ihr. Bei linearen und quadratischen Funktionen mit glatten Zahlen entstehen schnell Vielfache oder dieselbe Gleichung wie in einem Original, deshalb auch die Gleichung für die Gleichgewichtsmenge vergleichen. Beispiele und Warm-Ups gehören zum Abgleich dazu.
 - Schlägt eine Teilaufgabe eine andere Regel oder Zahl vor, muss die nächste sagen, was bei ihr gilt.
+- **Teilaufgaben verraten sich gegenseitig:** „Begründen Sie, dass bei $x=2$ keine Grenze liegt“ löst die Frage nach dem Sattelpunkt davor. Auch Kontrollergebnisse nur nennen, wenn sie keinen Punkt derselben Teilaufgabe verschenken.
+- **Begründungen vollständig:** aus einem Ausschnitt des Graphen folgt nichts über den Rest, dafür den Grad nennen; beim Steckbrief die Art des Extrempunkts prüfen; bei „jeder Wert wird angenommen“ das Verhalten für $x\to\pm\infty$ nennen.
+- **Merksätze und Aussagen** vorher mit `_data/behauptungen/` und den Infokästen der Arbeitsblätter vergleichen, dort stehen viele schon samt Gegenbeispiel.

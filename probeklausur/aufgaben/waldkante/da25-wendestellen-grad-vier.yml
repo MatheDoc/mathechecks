@@ -1,0 +1,29 @@
+id: waldkante-da25-wendestellen-grad-vier
+kurz: Zwei Wendestellen
+teil: A
+anspruch: 2
+aehnlich: [waldkante-da7-wendepunkte]
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^4-10x^3+24x^2+3x$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
+    punkte: 3
+    text: |
+      Zeigen Sie, dass $f$ genau zwei Wendestellen hat.
+    loesung: |
+      $f'(x)=4x^3-30x^2+48x+3$, $f^{\prime\prime}(x)=12x^2-60x+48$, $f^{\prime\prime\prime}(x)=24x-60$ (1 P)
+
+      $12x^2-60x+48=0$, also $x^2-5x+4=0$ mit $x_1=1$ und $x_2=4$ (1 P)
+
+      $f^{\prime\prime\prime}(1)=-36\neq0$ und $f^{\prime\prime\prime}(4)=36\neq0$: Beides sind Wendestellen, weitere gibt es nicht. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
+    punkte: 3
+    text: |
+      Bestimmen Sie, in welchen Intervallen der Graph von $f$ linksgekrümmt und in welchen er rechtsgekrümmt ist.
+    loesung: |
+      $f^{\prime\prime}(x)=12x^2-60x+48=12(x-1)(x-4)$ (1 P)
+
+      $f^{\prime\prime}(0)=48>0$, $f^{\prime\prime}(2)=-24<0$, $f^{\prime\prime}(5)=48>0$ (1 P)
+
+      Linksgekrümmt für $x\le1$ und für $x\ge4$, rechtsgekrümmt für $1\le x\le4$ (1 P)

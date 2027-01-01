@@ -1,0 +1,35 @@
+id: waldkante-da28-rand-oder-innen
+kurz: Rand oder innen?
+teil: A
+anspruch: 3
+aehnlich: [waldkante-da10-groesste-und-kleinste-werte]
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^3-15x^2+63x$ auf dem Intervall $[1;10]$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
+    punkte: 4
+    text: |
+      Untersuchen Sie, ob $f$ seinen größten Wert am Rand oder im Inneren des Intervalls annimmt.
+    loesung: |
+      $f'(x)=3x^2-30x+63=0$, also $x^2-10x+21=0$ mit $x_1=3$ und $x_2=7$ (1 P)
+
+      $f(3)=27-135+189=81$ und $f(7)=343-735+441=49$ (1 P)
+
+      Ränder: $f(1)=1-15+63=49$ und $f(10)=1\,000-1\,500+630=130$ (1 P)
+
+      Der größte Wert ist 130, er wird am rechten Rand angenommen. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
+    punkte: 4
+    text: |
+      Untersuchen Sie, ob die Steigung des Graphen von $f$ am Rand oder im Inneren des Intervalls am kleinsten ist.
+    loesung: |
+      $f'(x)=3x^2-30x+63$, $f^{\prime\prime}(x)=6x-30$ (1 P)
+
+      $6x-30=0$ ergibt $x=5$ mit $f'(5)=75-150+63=-12$. (1 P)
+
+      Ränder: $f'(1)=36$ und $f'(10)=63$ (1 P)
+
+      Die kleinste Steigung ist $-12$, sie liegt im Inneren bei $x=5$. (1 P)
+
+      Auch richtig: Der Graph von $f'$ ist eine nach oben geöffnete Parabel, deren Scheitelpunkt bei $x=5$ im Intervall liegt.

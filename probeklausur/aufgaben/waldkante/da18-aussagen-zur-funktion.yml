@@ -1,0 +1,33 @@
+id: waldkante-da18-aussagen-zur-funktion
+kurz: Aussagen zur Funktion
+teil: A
+anspruch: 3
+aehnlich: [waldkante-da4-graph-der-ableitung, waldkante-da19-zwei-ableitungen]
+firma: false
+einleitung: |
+  Das Diagramm zeigt den Graphen der Ableitungsfunktion $f'$ einer ganzrationalen Funktion $f$ vierten Grades. Alle Nullstellen von $f'$ sind ganzzahlig und im Diagramm zu sehen.
+
+  ![Graph von $f'$](da18-aussagen-zur-funktion.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
+    punkte: 6
+    text: |
+      Entscheiden Sie für jede der drei Aussagen, ob sie wahr ist, falsch ist oder mit dem Diagramm nicht entschieden werden kann. Begründen Sie jeweils.
+
+      (1) Auf dem Intervall $[0;2]$ ist $f(2)$ der kleinste Funktionswert von $f$.
+
+      (2) Der Graph von $f$ hat genau zwei Wendepunkte.
+
+      (3) Der Graph von $f$ schneidet die $x$-Achse.
+    loesung: |
+      Zu (1): Für $0<x<2$ ist $f'(x)>0$, dort steigt $f$ also. (1 P)
+
+      Der kleinste Wert auf dem Intervall ist deshalb $f(0)$, und $f(2)$ ist der größte. Die Aussage ist falsch. (1 P)
+
+      Zu (2): Wendestellen von $f$ sind die Extremstellen von $f'$. (1 P)
+
+      Der Graph von $f'$ hat einen Tiefpunkt und einen Hochpunkt. Mehr sind nicht möglich, weil $f'$ den Grad 3 hat. Die Aussage ist wahr. (1 P)
+
+      Zu (3): $f'$ gibt nur die Steigung von $f$ an. Verschiebt man den Graphen von $f$ nach oben oder unten, ändert sich $f'$ nicht. (1 P)
+
+      Der Graph von $f$ hat zwei Hochpunkte und ist nach unten geöffnet. Je nach Verschiebung liegt er ganz unter der $x$-Achse oder schneidet sie. Die Aussage kann nicht entschieden werden. (1 P)

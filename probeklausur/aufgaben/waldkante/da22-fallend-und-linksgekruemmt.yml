@@ -1,0 +1,24 @@
+id: waldkante-da22-fallend-und-linksgekruemmt
+kurz: Fallend und linksgekrümmt
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^3-15x^2+48x+7$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08, analysis__differentialrechnung-ganzrationaler-funktionen__11]
+    punkte: 6
+    text: |
+      Bestimmen Sie das Intervall, in dem der Graph von $f$ zugleich fällt und linksgekrümmt ist.
+    loesung: |
+      $f'(x)=3x^2-30x+48$, $f^{\prime\prime}(x)=6x-30$ (1 P)
+
+      $3x^2-30x+48=0$, also $x^2-10x+16=0$ mit $x_1=2$ und $x_2=8$ (1 P)
+
+      Dazwischen ist z. B. $f'(5)=-27<0$, der Graph fällt also für $2\le x\le8$. (1 P)
+
+      $6x-30=0$ ergibt $x=5$. (1 P)
+
+      Für $x>5$ ist $f^{\prime\prime}(x)>0$, der Graph ist also für $x\ge5$ linksgekrümmt. (1 P)
+
+      Beides zugleich gilt für $5\le x\le8$. (1 P)

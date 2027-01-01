@@ -1,0 +1,29 @@
+id: waldkante-da26-wendestellen-mit-parameter
+kurz: Wendestellen mit Parameter
+teil: A
+anspruch: 4
+aehnlich: [waldkante-da8-besondere-stellen, waldkante-da23-ableitung-als-produkt]
+firma: false
+einleitung: |
+  Für jede reelle Zahl $k$ ist $g_k$ eine ganzrationale Funktion mit der zweiten Ableitung $g_k^{\prime\prime}(x)=(x-k)(x-3)^2$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
+    punkte: 3
+    text: |
+      Bestimmen Sie die Wendestellen von $g_k$ für $k=-1$.
+    loesung: |
+      $g_{-1}^{\prime\prime}(x)=(x+1)(x-3)^2=0$ ergibt $x_1=-1$ und $x_2=3$. (1 P)
+
+      Bei $x=-1$ wechselt $g_{-1}^{\prime\prime}$ das Vorzeichen, weil $x+1$ es wechselt und $(x-3)^2$ dort positiv ist: Wendestelle (1 P)
+
+      Bei $x=3$ wechselt das Vorzeichen nicht, weil $(x-3)^2$ nie negativ ist: keine Wendestelle (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
+    punkte: 3
+    text: |
+      Jemand behauptet: „Es gibt genau einen Wert von $k$, für den $x=3$ eine Wendestelle von $g_k$ ist.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Für $k\neq3$ ist der Faktor $x-k$ in der Nähe von $x=3$ nur positiv oder nur negativ. $g_k^{\prime\prime}$ wechselt dort das Vorzeichen nicht, $x=3$ ist keine Wendestelle. (1 P)
+
+      Für $k=3$ ist $g_3^{\prime\prime}(x)=(x-3)^3$. Hier wechselt das Vorzeichen bei $x=3$ von $-$ nach $+$, es liegt eine Wendestelle vor. (1 P)
+
+      Die Aussage ist also richtig, der Wert ist $k=3$. (1 P)

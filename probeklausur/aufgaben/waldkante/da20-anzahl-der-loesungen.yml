@@ -1,0 +1,27 @@
+id: waldkante-da20-anzahl-der-loesungen
+kurz: Anzahl der Lösungen
+teil: A
+anspruch: 3
+aehnlich: [waldkante-da6-extrempunkte]
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^3-12x^2+21x+50$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__07, analysis__differentialrechnung-ganzrationaler-funktionen__08]
+    punkte: 7
+    text: |
+      Bestimmen Sie die Extrempunkte des Graphen von $f$. Ermitteln Sie damit, für welche Zahlen $c$ die Gleichung $f(x)=c$ genau drei Lösungen hat.
+    loesung: |
+      $f'(x)=3x^2-24x+21$, $f^{\prime\prime}(x)=6x-24$ (1 P)
+
+      $3x^2-24x+21=0$, also $x^2-8x+7=0$ mit $x_1=1$ und $x_2=7$ (1 P)
+
+      $f^{\prime\prime}(1)=-18<0$ und $f(1)=60$: Hochpunkt $H(1\mid60)$ (1 P)
+
+      $f^{\prime\prime}(7)=18>0$ und $f(7)=-48$: Tiefpunkt $T(7\mid-48)$ (1 P)
+
+      $f$ steigt für $x\le1$, fällt für $1\le x\le7$ und steigt für $x\ge7$. Außerdem gilt $f(x)\to-\infty$ für $x\to-\infty$ und $f(x)\to\infty$ für $x\to\infty$. (1 P)
+
+      Jeder Wert zwischen $-48$ und 60 wird in jedem dieser drei Abschnitte genau einmal angenommen. (1 P)
+
+      Genau drei Lösungen gibt es für $-48<c<60$. (1 P)

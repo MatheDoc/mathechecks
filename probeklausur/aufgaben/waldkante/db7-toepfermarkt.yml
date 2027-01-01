@@ -1,0 +1,62 @@
+id: waldkante-db7-toepfermarkt
+kurz: Töpfermarkt
+teil: B
+anspruch: 3
+fest: true
+firma: false
+einleitung: |
+  Ein Töpfermarkt ist von 9 Uhr bis 17 Uhr geöffnet. Auf dem eingezäunten Gelände wird gezählt, wie viele Gäste gerade da sind. Diese Anzahl soll durch eine ganzrationale Funktion $N$ dritten Grades beschrieben werden. Dabei ist $t$ die Zeit in Stunden seit 9 Uhr und $N(t)$ die Anzahl der Gäste auf dem Gelände, $0\le t\le8$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 5
+    text: |
+      Um 9 Uhr und um 17 Uhr ist niemand auf dem Gelände. Um 12 Uhr sind die meisten Gäste da, nämlich 900. Bestimmen Sie eine Gleichung von $N$.
+
+      [Zur Kontrolle: $N(t)=8t^3-148t^2+672t$]
+    loesung: |
+      Ansatz: $N(t)=at^3+bt^2+ct+d$, $N'(t)=3at^2+2bt+c$ (1 P)
+
+      $N(0)=0$ ergibt $d=0$. (1 P)
+
+      $N(8)=0$: $512a+64b+8c=0$ und $N(3)=900$: $27a+9b+3c=900$ (1 P)
+
+      $N'(3)=0$: $27a+6b+c=0$ (1 P)
+
+      Der Rechner liefert $a=8$, $b=-148$, $c=672$, also $N(t)=8t^3-148t^2+672t$. Wegen $N^{\prime\prime}(3)=-152<0$ liegt bei $t=3$ wirklich ein Hochpunkt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
+    punkte: 5
+    text: |
+      Am Eingang und am Ausgang wird besonders viel Personal gebraucht, wenn sich die Zahl der Gäste am schnellsten ändert. Ermitteln Sie, zu welcher Uhrzeit sie am stärksten zunimmt und zu welcher Uhrzeit sie am stärksten abnimmt.
+    loesung: |
+      $N'(t)=24t^2-296t+672$, $N^{\prime\prime}(t)=48t-296$ (1 P)
+
+      $48t-296=0$ ergibt $t\approx6{,}17$. (1 P)
+
+      Zu vergleichen sind diese Stelle und die Ränder: $N'(0)=672$, $N'(6{,}17)\approx-240{,}67$, $N'(8)=-160$ (1 P)
+
+      Am stärksten nimmt die Zahl der Gäste um 9 Uhr zu, gleich nach dem Öffnen. (1 P)
+
+      Am stärksten nimmt sie nach etwa 6,17 Stunden ab, also gegen 15:10 Uhr. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__03]
+    punkte: 3
+    text: |
+      Berechnen Sie $N(5)$ und $N'(5)$ und deuten Sie beide Ergebnisse im Sachzusammenhang.
+    loesung: |
+      $N(5)=660$ und $N'(5)=24\cdot25-296\cdot5+672=-208$ (1 P)
+
+      Um 14 Uhr sind 660 Gäste auf dem Markt. (1 P)
+
+      Zu diesem Zeitpunkt nimmt die Zahl der Gäste um 208 pro Stunde ab. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
+    optional: true
+    punkte: 4
+    text: |
+      Berechnen Sie die mittlere Änderungsrate von $N$ zwischen 12 Uhr und 16 Uhr. Ein Helfer schließt aus den Zahlen: „In diesen vier Stunden haben genau 704 Gäste das Gelände verlassen.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      $N(3)=900$ und $N(7)=196$ (1 P)
+
+      $\frac{196-900}{7-3}=-176$: Die Zahl der Gäste sinkt im Durchschnitt um 176 pro Stunde. (1 P)
+
+      In den vier Stunden sinkt sie insgesamt um 704. (1 P)
+
+      Es können aber auch noch neue Gäste gekommen sein. Dann haben mehr als 704 das Gelände verlassen, die Aussage ist also nicht gesichert. (1 P)

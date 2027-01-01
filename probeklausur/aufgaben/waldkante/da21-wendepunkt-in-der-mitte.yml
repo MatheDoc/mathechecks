@@ -1,0 +1,33 @@
+id: waldkante-da21-wendepunkt-in-der-mitte
+kurz: Wendepunkt in der Mitte
+teil: A
+anspruch: 2
+aehnlich: [waldkante-da6-extrempunkte, waldkante-da20-anzahl-der-loesungen]
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^3-12x^2+45x-50$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__07]
+    punkte: 4
+    text: |
+      Bestimmen Sie die Koordinaten und die Art der Extrempunkte des Graphen von $f$.
+    loesung: |
+      $f'(x)=3x^2-24x+45$, $f^{\prime\prime}(x)=6x-24$ (1 P)
+
+      $3x^2-24x+45=0$, also $x^2-8x+15=0$ mit $x_1=3$ und $x_2=5$ (1 P)
+
+      $f^{\prime\prime}(3)=-6<0$ und $f(3)=27-108+135-50=4$: Hochpunkt $H(3\mid4)$ (1 P)
+
+      $f^{\prime\prime}(5)=6>0$ und $f(5)=125-300+225-50=0$: Tiefpunkt $T(5\mid0)$ (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
+    punkte: 4
+    text: |
+      Zeigen Sie, dass der Punkt $W(4\mid2)$ ein Wendepunkt des Graphen von $f$ ist und dass es keinen weiteren Wendepunkt gibt.
+    loesung: |
+      $f^{\prime\prime}(x)=6x-24$, $f^{\prime\prime\prime}(x)=6$ (1 P)
+
+      $6x-24=0$ hat nur die Lösung $x=4$, es gibt also höchstens einen Wendepunkt. (1 P)
+
+      $f^{\prime\prime\prime}(4)=6\neq0$, bei $x=4$ liegt also eine Wendestelle. (1 P)
+
+      $f(4)=64-192+180-50=2$, der Wendepunkt ist $W(4\mid2)$. (1 P)

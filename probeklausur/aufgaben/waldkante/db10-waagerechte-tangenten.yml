@@ -1,0 +1,49 @@
+id: waldkante-db10-waagerechte-tangenten
+kurz: Waagerechte Tangenten
+teil: B
+anspruch: 4
+aehnlich: [waldkante-db4-kurvenuntersuchung, waldkante-db5-sattelpunkt-gesucht, waldkante-db9-wendetangente]
+firma: false
+einleitung: |
+  Für jede reelle Zahl $k$ ist die Funktion $f_k$ mit $f_k(x)=0{,}5x^3-3x^2+kx$ gegeben.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__07]
+    punkte: 5
+    text: |
+      Bestimmen Sie für $k=1$ die Koordinaten und die Art der Extrempunkte. Runden Sie auf zwei Nachkommastellen.
+    loesung: |
+      $f_1'(x)=1{,}5x^2-6x+1$, $f_1^{\prime\prime}(x)=3x-6$ (1 P)
+
+      Ansatz: $f_1'(x)=0$ (1 P)
+
+      Der Rechner liefert $x_1\approx0{,}17$ und $x_2\approx3{,}83$. (1 P)
+
+      $f_1^{\prime\prime}(x_1)\approx-5{,}48<0$ und $f_1(x_1)\approx0{,}09$: Hochpunkt $H(0{,}17\mid0{,}09)$ (1 P)
+
+      $f_1^{\prime\prime}(x_2)\approx5{,}48>0$ und $f_1(x_2)\approx-12{,}09$: Tiefpunkt $T(3{,}83\mid-12{,}09)$ (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
+    punkte: 5
+    text: |
+      Untersuchen Sie, wie viele Stellen mit waagerechter Tangente der Graph von $f_k$ in Abhängigkeit von $k$ hat. Geben Sie an, für welchen Wert von $k$ ein Sattelpunkt vorliegt.
+    loesung: |
+      Ansatz: $f_k'(x)=1{,}5x^2-6x+k=0$ (1 P)
+
+      $x_{1,2}=\frac{6\pm\sqrt{36-6k}}{3}$ (1 P)
+
+      Für $k<6$ gibt es zwei Stellen, für $k=6$ genau eine und für $k>6$ keine. (1 P)
+
+      Für $k=6$ ist $f_6'(x)=1{,}5x^2-6x+6=1{,}5(x-2)^2$. (1 P)
+
+      $f_6'$ wechselt bei $x=2$ das Vorzeichen nicht, für $k=6$ liegt dort also ein Sattelpunkt vor. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__10]
+    punkte: 4
+    text: |
+      Zeigen Sie, dass der Graph von $f_k$ für jeden Wert von $k$ genau einen Wendepunkt hat, und bestimmen Sie $k$ so, dass dieser auf der $x$-Achse liegt.
+    loesung: |
+      $f_k^{\prime\prime}(x)=3x-6=0$ ergibt für jedes $k$ nur $x=2$. (1 P)
+
+      $f_k^{\prime\prime\prime}(x)=3\neq0$, also liegt dort für jedes $k$ eine Wendestelle. (1 P)
+
+      $f_k(2)=4-12+2k=2k-8$ (1 P)
+
+      $2k-8=0$ ergibt $k=4$. (1 P)

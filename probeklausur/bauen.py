@@ -189,7 +189,9 @@ def setze(auswahl, fassung, titel, zeit):
                 auf.append(f"{b}) {eingerueckt(t['text'])} \\punkte{{{t['punkte']}}}\n")
                 loes.append(f"{b}) {eingerueckt(t['loesung'])}\n")
     # Bildbreiten sind keine Prozentangaben im Text
-    return re.sub(r"(\{width=\d+)\s*%", r"\1%", schuetze_leerzeichen("\n".join(auf + loes)))
+    # abschnittsweise: schuetze_leerzeichen verträgt höchstens 1000 Formeln je Text
+    text = "".join(map(schuetze_leerzeichen, re.split(r"(?m)^(?=#)", "\n".join(auf + loes))))
+    return re.sub(r"(\{width=\d+)\s*%", r"\1%", text)
 
 
 VERWEIS = re.compile(r"\b(aus|in|siehe|von|nach) [a-h]\)|Teilaufgabe|(?<!nach )\boben\b|vorherig|Kontrollergebnis|Ihre[mnrs]? Ergebnis", re.I)

@@ -1,0 +1,64 @@
+id: waldkante-db8-segelflug
+kurz: Segelflug
+teil: B
+anspruch: 3
+fest: true
+firma: false
+einleitung: |
+  Ein Segelflugzeug wird in die Höhe gezogen und dann ausgeklinkt. Danach sinkt es zunächst, bis es einen Aufwind erreicht. Seine Höhe in den ersten 50 Minuten nach dem Ausklinken wird beschrieben durch
+  $$h(t)=-0{,}02t^3+1{,}5t^2-24t+600,\qquad 0\le t\le50.$$
+  Dabei ist $t$ die Zeit in Minuten seit dem Ausklinken und $h(t)$ die Höhe über dem Flugplatz in Metern.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08]
+    punkte: 5
+    text: |
+      Für ein Abzeichen muss das Flugzeug mindestens 25 Minuten lang ohne Unterbrechung steigen. Prüfen Sie, ob das gelingt.
+
+      [Zur Kontrolle: $h'(t)=0$ gilt für $t=10$ und $t=40$.]
+    loesung: |
+      $h'(t)=-0{,}06t^2+3t-24$ (1 P)
+
+      Ansatz: $h'(t)=0$ (1 P)
+
+      Der Rechner liefert $t_1=10$ und $t_2=40$. (1 P)
+
+      Dazwischen ist z. B. $h'(20)=12>0$, davor und danach ist $h'(t)<0$. Das Flugzeug steigt also nur zwischen der 10. und der 40. Minute. (1 P)
+
+      Es steigt 30 Minuten lang ohne Unterbrechung, das Abzeichen gelingt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
+    punkte: 4
+    text: |
+      Bestimmen Sie die größte und die kleinste Höhe des Flugzeugs in den 50 Minuten.
+
+      [Zur Kontrolle: Die größte Höhe beträgt 760 m.]
+    loesung: |
+      Infrage kommen die Stellen mit $h'(t)=0$, also $t=10$ und $t=40$, und die Ränder. (1 P)
+
+      $h(10)=490$ und $h(40)=760$ (1 P)
+
+      $h(0)=600$ und $h(50)=650$ (1 P)
+
+      Die größte Höhe beträgt 760 m nach 40 Minuten, die kleinste 490 m nach 10 Minuten. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01]
+    punkte: 3
+    text: |
+      Berechnen Sie, um wie viele Meter pro Minute das Flugzeug zwischen dem niedrigsten und dem höchsten Punkt seines Flugs im Durchschnitt steigt.
+    loesung: |
+      Gesucht ist die mittlere Änderungsrate von $h$ auf dem Intervall $[10;40]$. (1 P)
+
+      $\frac{h(40)-h(10)}{40-10}=\frac{760-490}{30}$ (1 P)
+
+      $=9$: Das Flugzeug steigt im Durchschnitt um 9 Meter pro Minute. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
+    optional: true
+    punkte: 4
+    text: |
+      Ein Messgerät im Cockpit gibt einen Ton ab, solange sich das Flugzeug im Steigflug befindet und immer schneller steigt. Bestimmen Sie, in welchem Zeitraum der Ton zu hören ist.
+    loesung: |
+      $h^{\prime\prime}(t)=-0{,}12t+3$ (1 P)
+
+      $-0{,}12t+3=0$ ergibt $t=25$. (1 P)
+
+      Für $t<25$ ist $h^{\prime\prime}(t)>0$: Der Graph ist linksgekrümmt, $h'$ nimmt also zu. (1 P)
+
+      Das Flugzeug steigt erst ab $t=10$. Der Ton ist von der 10. bis zur 25. Minute zu hören. (1 P)

@@ -1,0 +1,22 @@
+id: waldkante-da31-wendetangente-gegeben
+kurz: Wendetangente gegeben
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Der Graph einer ganzrationalen Funktion $f$ dritten Grades hat den Wendepunkt $W(0\mid1)$. Die Tangente in diesem Punkt hat die Gleichung $y=-3x+1$. Außerdem verläuft der Graph durch den Punkt $P(2\mid-1)$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 5
+    text: |
+      Bestimmen Sie eine Gleichung von $f$.
+    loesung: |
+      $f(x)=ax^3+bx^2+cx+d$, $f'(x)=3ax^2+2bx+c$, $f^{\prime\prime}(x)=6ax+2b$ (1 P)
+
+      $f(0)=1$ ergibt $d=1$, $f^{\prime\prime}(0)=0$ ergibt $b=0$. (1 P)
+
+      Die Steigung der Tangente ist $-3$: $f'(0)=-3$ ergibt $c=-3$. (1 P)
+
+      $f(2)=-1$: $8a-6+1=-1$ ergibt $a=\frac{1}{2}$. (1 P)
+
+      $f(x)=\frac{1}{2}x^3-3x+1$ (1 P)

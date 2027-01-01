@@ -17,7 +17,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Marktgleichgewicht - Grundlagen | 3 | 0 | 0 |
 | Marktgleichgewicht - Vertiefung | 6 | 5 | 3 |
 | Regression | 4 | 0 | 1 |
-| Differentialrechnung ganzrationaler Funktionen | 15 | 26 | 21 |
+| Differentialrechnung ganzrationaler Funktionen | 15 | 0 | 0 |
 | Lineare Gleichungssysteme | 5 | 5 | 2 |
 | Matrizenrechnung | 6 | 6 | 1 |
 | Mehrstufige Produktionsprozesse | 6 | 7 | 1 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 140 | 100 |
+| **gesamt** | 136 | 114 | 79 |
 
 ## Binomialverteilung
 
@@ -148,21 +148,21 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | Mittlere Änderungsrate | A und B | 1 | 1 | 2 | 2 |
-| 2 | Polynome ableiten | A | 2 | 0 | 1 |  |
-| 3 | f und f' auswerten | A und B | 2 | 3 | 1 | – |
-| 4 | Tangente und Normale | A und B | 1 | 2 | 2 | 1 |
-| 5 | Aus f' folgern | A | 1 | 1 | 2 |  |
+| 1 | Mittlere Änderungsrate | A und B | 3 | 3 | – | – |
+| 2 | Polynome ableiten | A | 3 | 0 | – |  |
+| 3 | f und f' auswerten | A und B | 3 | 4 | – | – |
+| 4 | Tangente und Normale | A und B | 3 | 3 | – | – |
+| 5 | Aus f' folgern | A | 3 | 1 | – |  |
 | 6 | Graphen deuten | A | 3 | 1 | – |  |
-| 7 | Einfache Extrempunkte | A und B | 1 | 1 | 2 | 2 |
-| 8 | Einfache Monotonie | A und B | 1 | 1 | 2 | 2 |
-| 9 | Komplizierte Extremfälle | A und B | 1 | 1 | 2 | 2 |
-| 10 | Einfache Wendestellen | A und B | 1 | 1 | 2 | 2 |
-| 11 | Einfache Krümmung | A und B | 1 | 1 | 2 | 2 |
-| 12 | Komplizierte Wendefälle | A und B | 1 | 1 | 2 | 2 |
-| 13 | Globale Extrema | A und B | 1 | 1 | 2 | 2 |
-| 14 | Globale Steigungsextrema | A und B | 1 | 1 | 2 | 2 |
-| 15 | Steckbriefaufgaben | A und B | 1 | 1 | 2 | 2 |
+| 7 | Einfache Extrempunkte | A und B | 3 | 3 | – | – |
+| 8 | Einfache Monotonie | A und B | 3 | 3 | – | – |
+| 9 | Komplizierte Extremfälle | A und B | 3 | 3 | – | – |
+| 10 | Einfache Wendestellen | A und B | 3 | 3 | – | – |
+| 11 | Einfache Krümmung | A und B | 3 | 3 | – | – |
+| 12 | Komplizierte Wendefälle | A und B | 3 | 3 | – | – |
+| 13 | Globale Extrema | A und B | 3 | 3 | – | – |
+| 14 | Globale Steigungsextrema | A und B | 3 | 3 | – | – |
+| 15 | Steckbriefaufgaben | A und B | 3 | 3 | – | – |
 
 ## Lineare Gleichungssysteme
 

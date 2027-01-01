@@ -1,0 +1,22 @@
+id: waldkante-da15-sekante-und-tangente
+kurz: Sekante und Tangente
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=x^3-6x^2+10x$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__01, analysis__differentialrechnung-ganzrationaler-funktionen__03]
+    punkte: 5
+    text: |
+      Bestimmen Sie alle Stellen im Intervall $[0;3]$, an denen die Steigung des Graphen von $f$ so groß ist wie die mittlere Änderungsrate von $f$ auf diesem Intervall.
+    loesung: |
+      $f(0)=0$ und $f(3)=27-54+30=3$ (1 P)
+
+      Mittlere Änderungsrate: $\frac{3-0}{3-0}=1$ (1 P)
+
+      $f'(x)=3x^2-12x+10$ (1 P)
+
+      Ansatz: $3x^2-12x+10=1$, also $x^2-4x+3=0$ (1 P)
+
+      $x_1=1$ und $x_2=3$, beide Stellen liegen im Intervall. (1 P)

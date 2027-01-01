@@ -1,0 +1,31 @@
+id: waldkante-da19-zwei-ableitungen
+kurz: Zwei Ableitungen
+teil: A
+anspruch: 2
+aehnlich: [waldkante-da4-graph-der-ableitung]
+firma: false
+einleitung: |
+  Das Diagramm zeigt die Graphen der Ableitungsfunktionen $f'$ und $g'$ von zwei ganzrationalen Funktionen $f$ und $g$ dritten Grades. Alle Nullstellen und Extremstellen der Ableitungsfunktionen sind ganzzahlig.
+
+  ![Graphen von $f'$ und $g'$](da19-zwei-ableitungen.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
+    punkte: 4
+    text: |
+      Untersuchen Sie mithilfe des Diagramms, welche der beiden Funktionen Extremstellen hat. Geben Sie diese Stellen und die Art der Extrempunkte an.
+    loesung: |
+      $f'$ hat nur die Nullstelle $x=2$. Der Graph berührt dort die $x$-Achse, das Vorzeichen wechselt nicht. (1 P)
+
+      $f$ hat also keine Extremstelle. (1 P)
+
+      $g'$ wechselt bei $x=-3$ das Vorzeichen von $-$ nach $+$: Der Graph von $g$ hat dort einen Tiefpunkt. (1 P)
+
+      Bei $x=1$ wechselt es von $+$ nach $-$: Der Graph von $g$ hat dort einen Hochpunkt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__05]
+    punkte: 2
+    text: |
+      Geben Sie die Wendestellen von $f$ und $g$ an.
+    loesung: |
+      Wendestellen sind die Extremstellen der Ableitung. Der Scheitelpunkt von $f'$ liegt bei $x=2$, das ist die Wendestelle von $f$. (1 P)
+
+      Der Scheitelpunkt von $g'$ liegt bei $x=-1$, das ist die Wendestelle von $g$. (1 P)

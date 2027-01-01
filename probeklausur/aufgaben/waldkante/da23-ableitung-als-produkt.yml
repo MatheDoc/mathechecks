@@ -1,0 +1,31 @@
+id: waldkante-da23-ableitung-als-produkt
+kurz: Ableitung als Produkt
+teil: A
+anspruch: 3
+aehnlich: [waldkante-da8-besondere-stellen]
+firma: false
+einleitung: |
+  Von einer ganzrationalen Funktion $f$ vierten Grades ist nur die Ableitung bekannt: $f'(x)=(x+3)(x-2)^2$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
+    punkte: 4
+    text: |
+      Untersuchen Sie, an welchen Stellen der Graph von $f$ Extrempunkte oder Sattelpunkte hat.
+    loesung: |
+      $f'(x)=0$ ergibt $x_1=-3$ und $x_2=2$. (1 P)
+
+      Der Faktor $(x-2)^2$ ist nie negativ, das Vorzeichen von $f'$ hängt also nur von $x+3$ ab. (1 P)
+
+      Bei $x=-3$ wechselt $f'$ das Vorzeichen von $-$ nach $+$: Tiefpunkt (1 P)
+
+      Bei $x=2$ wechselt das Vorzeichen nicht: Sattelpunkt (1 P)
+
+      Auch richtig: Vorzeichen mit einzelnen Werten prüfen, z. B. $f'(-4)=-36$, $f'(0)=12$, $f'(3)=6$
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
+    punkte: 2
+    text: |
+      Geben Sie die Monotonieintervalle von $f$ an und begründen Sie Ihre Angabe.
+    loesung: |
+      $f$ fällt streng monoton für $x\le-3$ und steigt streng monoton für $x\ge-3$. (1 P)
+
+      $f'(x)$ ist negativ für $x<-3$ und sonst bis auf die Nullstelle $x=2$ positiv. Links und rechts von $x=2$ ist $f'(x)>0$. Der Graph hat dort zwar eine waagerechte Tangente, steigt aber vorher und nachher. (1 P)

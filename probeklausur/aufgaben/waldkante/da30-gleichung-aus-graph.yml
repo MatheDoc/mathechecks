@@ -1,0 +1,26 @@
+id: waldkante-da30-gleichung-aus-graph
+kurz: Gleichung aus dem Graphen
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Das Diagramm zeigt den Graphen einer ganzrationalen Funktion $f$ vierten Grades. Er ist symmetrisch zur $y$-Achse, seine Extrempunkte haben ganzzahlige Koordinaten.
+
+  ![Graph von $f$](da30-gleichung-aus-graph.png){width=62%}
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 6
+    text: |
+      Bestimmen Sie eine Gleichung von $f$.
+    loesung: |
+      Wegen der Symmetrie kommen nur gerade Exponenten vor: $f(x)=ax^4+bx^2+c$, $f'(x)=4ax^3+2bx$ (1 P)
+
+      Abgelesen: $H(0\mid2)$ und $T(3\mid-1)$, also $c=2$ (1 P)
+
+      $f(3)=-1$: $81a+9b+2=-1$ (1 P)
+
+      $f'(3)=0$: $108a+6b=0$, also $b=-18a$ (1 P)
+
+      Einsetzen: $81a-162a=-3$ ergibt $a=\frac{1}{27}$ und $b=-\frac{2}{3}$. (1 P)
+
+      $f(x)=\frac{1}{27}x^4-\frac{2}{3}x^2+2$ (1 P)

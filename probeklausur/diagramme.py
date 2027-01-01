@@ -157,6 +157,13 @@ funktionsgraph(OUT / "da5-funktion-und-ableitung.png",
                xlim=(-3, 5), ylim=(-4, 4), groesse=(8.5, 7), **XY)
 funktionsgraph(OUT / "da13-ableitung-skizzieren.png", [Kurve(lambda x: 0.125 * x**3 - 0.375 * x**2 - 1.125 * x + 2.375, "$f$")],
                xlim=(-4, 6), ylim=(-3, 5), groesse=(9, 7.2), **XY)
+funktionsgraph(OUT / "da18-aussagen-zur-funktion.png", [Kurve(lambda x: -0.25 * x * (x + 3) * (x - 2), "$f'$")],
+               xlim=(-5, 4), ylim=(-4, 4), groesse=(8.5, 7), **XY)
+funktionsgraph(OUT / "da19-zwei-ableitungen.png",
+               [Kurve(lambda x: 0.5 * (x - 2) ** 2, "$f'$"), Kurve(lambda x: -0.5 * (x + 1) ** 2 + 2, "$g'$")],
+               xlim=(-5, 6), ylim=(-4, 5), groesse=(9, 7), **XY)
+funktionsgraph(OUT / "da30-gleichung-aus-graph.png", [Kurve(lambda x: x**4 / 27 - 2 * x**2 / 3 + 2, "$f$")],
+               xlim=(-5, 5), ylim=(-3, 5), groesse=(8.5, 7), **XY)
 funktionsgraph(OUT / "db2-rodelhang.png", [Kurve(lambda x: 0.000192 * x**3 - 0.0144 * x**2 + 12, "$h$", bis=50)],
                xlim=(0, 55), ylim=(0, 14), groesse=(11, 4.5), xhaupt=10, xneben=5, yhaupt=2, yneben=2, xachse="$x$ in m", yachse="Höhe in m")
 funktionsgraph(OUT / "db3-gehweg.png", [Kurve(lambda x: x, von=-2, bis=0, stil="-"), Kurve(lambda x: 0 * x + 3, von=4, bis=7, stil="-")],

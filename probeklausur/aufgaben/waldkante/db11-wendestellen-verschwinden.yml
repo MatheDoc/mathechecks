@@ -1,0 +1,41 @@
+id: waldkante-db11-wendestellen-verschwinden
+kurz: Wendestellen verschwinden
+teil: B
+anspruch: 5
+aehnlich: [waldkante-db5-sattelpunkt-gesucht]
+firma: false
+einleitung: |
+  Für jede reelle Zahl $a$ ist die Funktion $f_a$ mit $f_a(x)=0{,}2x^4-1{,}2x^3+ax^2$ gegeben.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
+    punkte: 6
+    text: |
+      Untersuchen Sie den Graphen von $f_0$ auf Extrempunkte und Sattelpunkte.
+    loesung: |
+      $f_0(x)=0{,}2x^4-1{,}2x^3$, $f_0'(x)=0{,}8x^3-3{,}6x^2$, $f_0^{\prime\prime}(x)=2{,}4x^2-7{,}2x$ (1 P)
+
+      $f_0'(x)=0$ ergibt $x_1=0$ und $x_2=4{,}5$. (1 P)
+
+      $f_0^{\prime\prime}(4{,}5)=16{,}2>0$ und $f_0(4{,}5)\approx-27{,}34$: Tiefpunkt $T(4{,}5\mid-27{,}34)$ (1 P)
+
+      $f_0^{\prime\prime}(0)=0$, deshalb wird das Vorzeichen von $f_0'$ geprüft. (1 P)
+
+      $f_0'(-1)=-4{,}4<0$ und $f_0'(1)=-2{,}8<0$: Bei $x=0$ wechselt das Vorzeichen nicht. (1 P)
+
+      Der Graph hat den Sattelpunkt $S(0\mid0)$. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
+    punkte: 6
+    text: |
+      Untersuchen Sie, für welche Werte von $a$ der Graph von $f_a$ keinen Wendepunkt hat.
+    loesung: |
+      $f_a^{\prime\prime}(x)=2{,}4x^2-7{,}2x+2a$ (1 P)
+
+      Ansatz: $2{,}4x^2-7{,}2x+2a=0$, also $x_{1,2}=\frac{7{,}2\pm\sqrt{51{,}84-19{,}2a}}{4{,}8}$ (1 P)
+
+      Für $a>2{,}7$ gibt es keine Lösung, also auch keinen Wendepunkt. (1 P)
+
+      Für $a=2{,}7$ ist $x=1{,}5$ die einzige Lösung und $f_{2{,}7}^{\prime\prime}(x)=2{,}4(x-1{,}5)^2$. Das Vorzeichen wechselt nicht, auch hier gibt es keinen Wendepunkt. (1 P)
+
+      Für $a<2{,}7$ gibt es zwei Lösungen, an denen $f_a^{\prime\prime}$ jeweils das Vorzeichen wechselt: Der Graph hat zwei Wendepunkte. (1 P)
+
+      Keinen Wendepunkt gibt es also genau für $a\ge2{,}7$. (1 P)

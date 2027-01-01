@@ -1,0 +1,49 @@
+id: waldkante-db13-stromverbrauch
+kurz: Strom im Rathaus
+teil: B
+anspruch: 2
+aehnlich: [waldkante-db7-toepfermarkt, waldkante-db1-hefeteig, waldkante-db8-segelflug]
+firma: false
+einleitung: |
+  In einem Rathaus wird von 6 Uhr bis 18 Uhr gemessen, wie viel elektrische Leistung das Gebäude gerade benötigt. Sie wird beschrieben durch
+  $$P(t)=-0{,}4t^3+5{,}4t^2-6t+40,\qquad 0\le t\le12.$$
+  Dabei ist $t$ die Zeit in Stunden seit 6 Uhr und $P(t)$ die Leistung in Kilowatt (kW).
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__13]
+    punkte: 5
+    text: |
+      Der Netzbetreiber stellt höchstens 140 kW bereit. Untersuchen Sie, ob das ausreicht.
+    loesung: |
+      $P'(t)=-1{,}2t^2+10{,}8t-6$ (1 P)
+
+      Der Rechner liefert für $P'(t)=0$ die Lösungen $t_1\approx0{,}59$ und $t_2\approx8{,}41$. (1 P)
+
+      $P(t_1)\approx38{,}26$ und $P(t_2)\approx133{,}54$ (1 P)
+
+      Ränder: $P(0)=40$ und $P(12)=54{,}4$ (1 P)
+
+      Die größte Leistung beträgt etwa 133,54 kW. Die 140 kW reichen aus. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__14]
+    punkte: 4
+    text: |
+      Bestimmen Sie, um wie viel Uhr die Leistung am schnellsten zunimmt, und berechnen Sie die Änderungsrate zu diesem Zeitpunkt.
+    loesung: |
+      $P'(t)=-1{,}2t^2+10{,}8t-6$, $P^{\prime\prime}(t)=-2{,}4t+10{,}8$ (1 P)
+
+      $-2{,}4t+10{,}8=0$ ergibt $t=4{,}5$. (1 P)
+
+      $P'(4{,}5)=18{,}3$; an den Rändern ist $P'(0)=-6$ und $P'(12)=-49{,}2$, also kleiner. (1 P)
+
+      Um 10:30 Uhr nimmt die Leistung am schnellsten zu, und zwar um 18,3 kW pro Stunde. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__08]
+    punkte: 4
+    text: |
+      Eine Anzeige im Eingang zeigt einen Pfeil nach unten, solange die benötigte Leistung sinkt. Ermitteln Sie, in welchen Zeiträumen dieser Pfeil zu sehen ist.
+    loesung: |
+      $P'(t)=-1{,}2t^2+10{,}8t-6=0$ ergibt $t_1\approx0{,}59$ und $t_2\approx8{,}41$. (1 P)
+
+      $P'(0)=-6<0$, $P'(4)=18>0$, $P'(12)=-49{,}2<0$ (1 P)
+
+      Die Leistung sinkt also in den ersten 0,59 Stunden und ab etwa 8,41 Stunden. (1 P)
+
+      Der Pfeil ist von 6 Uhr bis etwa 6:36 Uhr und von etwa 14:24 Uhr bis 18 Uhr zu sehen. (1 P)

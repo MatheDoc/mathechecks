@@ -1,0 +1,30 @@
+id: waldkante-da16-tangente-durch-ursprung
+kurz: Tangente durch den Ursprung
+teil: A
+anspruch: 2
+firma: false
+einleitung: |
+  Gegeben ist die Funktion $f$ mit $f(x)=(x-4)(x^2-x+1)$.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__02]
+    punkte: 2
+    text: |
+      Bestimmen Sie die Ableitung von $f$.
+    loesung: |
+      Ausmultiplizieren: $f(x)=x^3-5x^2+5x-4$ (1 P)
+
+      $f'(x)=3x^2-10x+5$ (1 P)
+
+      Auch richtig: mit der Produktregel ableiten
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__02, analysis__differentialrechnung-ganzrationaler-funktionen__04]
+    punkte: 4
+    text: |
+      Zeigen Sie, dass die Tangente an den Graphen von $f$ an der Stelle $x=2$ durch den Koordinatenursprung verläuft.
+    loesung: |
+      $f(2)=(2-4)\cdot(4-2+1)=-6$ (1 P)
+
+      $f(x)=x^3-5x^2+5x-4$ hat die Ableitung $f'(x)=3x^2-10x+5$, also $f'(2)=12-20+5=-3$. (1 P)
+
+      Tangente $y=-3x+b$ durch $(2\mid-6)$: $-6=-3\cdot2+b$ ergibt $b=0$. (1 P)
+
+      Die Tangente hat die Gleichung $y=-3x$ und verläuft deshalb durch den Ursprung. (1 P)

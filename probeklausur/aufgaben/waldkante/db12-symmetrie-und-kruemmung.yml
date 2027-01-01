@@ -1,0 +1,53 @@
+id: waldkante-db12-symmetrie-und-kruemmung
+kurz: Symmetrie und Krümmung
+teil: B
+anspruch: 4
+aehnlich: [waldkante-db5-sattelpunkt-gesucht]
+firma: false
+einleitung: |
+  Gegeben sind die Funktionen $g$ und $h$ mit
+  $$\begin{align*}
+  g(x)&=0{,}03x^5-0{,}1x^4-0{,}7x^3-1{,}2x^2\\
+  h(x)&=0{,}05x^4-0{,}3x^3-2{,}4x^2+7
+  \end{align*}$$
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__15]
+    punkte: 5
+    text: |
+      Gesucht ist außerdem eine ganzrationale Funktion $f$ fünften Grades. Ihr Graph ist punktsymmetrisch zum Ursprung, hat dort eine waagerechte Tangente und besitzt den Tiefpunkt $T(3\mid-8{,}1)$. Bestimmen Sie eine Gleichung von $f$.
+    loesung: |
+      Wegen der Symmetrie kommen nur ungerade Exponenten vor: $f(x)=ax^5+bx^3+cx$, $f'(x)=5ax^4+3bx^2+c$ (1 P)
+
+      Waagerechte Tangente im Ursprung: $f'(0)=0$ ergibt $c=0$. (1 P)
+
+      $f(3)=-8{,}1$: $243a+27b=-8{,}1$ (1 P)
+
+      $f'(3)=0$: $405a+27b=0$ (1 P)
+
+      Der Rechner liefert $a=0{,}05$ und $b=-0{,}75$, also $f(x)=0{,}05x^5-0{,}75x^3$. Wegen $f^{\prime\prime}(3)=13{,}5>0$ ist $T$ wirklich ein Tiefpunkt. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
+    punkte: 5
+    text: |
+      Untersuchen Sie den Graphen von $g$ auf Wendestellen.
+    loesung: |
+      $g'(x)=0{,}15x^4-0{,}4x^3-2{,}1x^2-2{,}4x$, $g^{\prime\prime}(x)=0{,}6x^3-1{,}2x^2-4{,}2x-2{,}4$ (1 P)
+
+      Der Rechner liefert für $g^{\prime\prime}(x)=0$ die Lösungen $x_1=-1$ und $x_2=4$. (1 P)
+
+      $g^{\prime\prime\prime}(x)=1{,}8x^2-2{,}4x-4{,}2$ mit $g^{\prime\prime\prime}(4)=15\neq0$: Bei $x=4$ liegt eine Wendestelle. (1 P)
+
+      $g^{\prime\prime\prime}(-1)=0$, deshalb wird das Vorzeichen von $g^{\prime\prime}$ geprüft: $g^{\prime\prime}(-2)=-3{,}6<0$ und $g^{\prime\prime}(0)=-2{,}4<0$ (1 P)
+
+      Das Vorzeichen wechselt nicht, bei $x=-1$ liegt keine Wendestelle. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__11]
+    punkte: 4
+    text: |
+      Bestimmen Sie, in welchen Intervallen der Graph von $h$ linksgekrümmt und in welchen er rechtsgekrümmt ist.
+    loesung: |
+      $h'(x)=0{,}2x^3-0{,}9x^2-4{,}8x$, $h^{\prime\prime}(x)=0{,}6x^2-1{,}8x-4{,}8$ (1 P)
+
+      $h^{\prime\prime}(x)=0$ ergibt $x_1\approx-1{,}70$ und $x_2\approx4{,}70$. (1 P)
+
+      $h^{\prime\prime}(-2)=1{,}2>0$, $h^{\prime\prime}(0)=-4{,}8<0$, $h^{\prime\prime}(5)=1{,}2>0$ (1 P)
+
+      Linksgekrümmt für $x\le-1{,}70$ und für $x\ge4{,}70$, rechtsgekrümmt für $-1{,}70\le x\le4{,}70$ (1 P)

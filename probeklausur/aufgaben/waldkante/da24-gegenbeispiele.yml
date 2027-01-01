@@ -1,0 +1,28 @@
+id: waldkante-da24-gegenbeispiele
+kurz: Gegenbeispiele
+teil: A
+anspruch: 3
+firma: false
+einleitung: |
+  Jemand hat sich zwei Merksätze über ganzrationale Funktionen aufgeschrieben. Beide sind falsch.
+teilaufgaben:
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__09]
+    punkte: 3
+    text: |
+      Erster Merksatz: „Hat der Graph von $f$ an der Stelle $a$ einen Hochpunkt, dann ist $f^{\prime\prime}(a)<0$.“ Widerlegen Sie den Satz mit einem Gegenbeispiel.
+    loesung: |
+      Zum Beispiel $f(x)=-x^4$ und $a=0$ (1 P)
+
+      $f'(x)=-4x^3$ wechselt bei $x=0$ das Vorzeichen von $+$ nach $-$, dort liegt also ein Hochpunkt. (1 P)
+
+      $f^{\prime\prime}(x)=-12x^2$, also ist $f^{\prime\prime}(0)=0$ und nicht negativ. (1 P)
+  - checks: [analysis__differentialrechnung-ganzrationaler-funktionen__12]
+    punkte: 3
+    text: |
+      Zweiter Merksatz: „Hat $f^{\prime\prime}$ genau zwei Nullstellen, dann hat $f$ genau zwei Wendestellen.“ Geben Sie einen Term für $f^{\prime\prime}$ an, der den Satz widerlegt, und begründen Sie Ihre Wahl.
+    loesung: |
+      Zum Beispiel $f^{\prime\prime}(x)=x^2(x-1)$ mit den Nullstellen 0 und 1 (1 P)
+
+      Bei $x=1$ wechselt $f^{\prime\prime}$ das Vorzeichen, dort liegt eine Wendestelle. (1 P)
+
+      Bei $x=0$ wechselt das Vorzeichen nicht, weil $x^2$ nie negativ ist. $f$ hat also nur eine Wendestelle. (1 P)
