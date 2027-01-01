@@ -4,7 +4,7 @@ Aufgaben und Werkzeug für das Lernformat Probeklausur. Konzept und Entscheidung
 
 ## Stand
 
-2027-01-01: 454 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
+2027-01-01: 466 Aufgaben der Fassung `waldkante` zu allen 21 Lernbereichen. Die Abnahme durch den Fachautor steht aus. Die Seite ist seit 2026-12-31 online (`/probeklausur/`, Link in der Leiste) und als Testversion gekennzeichnet. Wo sie endgültig hingehört, ist offen. Neue Aufgaben erscheinen nach `python bauen.py` (schreibt `daten.js`), Commit und Push. Lokal ansehen: Vorschau `vorschau` in `.claude/launch.json`.
 
 | Präfix | Lernbereich | Präfix | Lernbereich |
 |---|---|---|---|
@@ -59,6 +59,7 @@ Ablauf:
 | Zufallsexperimente und Wahrscheinlichkeiten | geschrieben 2027-01-01 (`ea8` bis `ea16`, `eb7` bis `eb11`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Produktlebenszyklus | geschrieben 2027-01-01 (`la7` bis `la16`, `lb7` bis `lb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | Mehrstufige Produktionsprozesse | geschrieben 2027-01-01 (`ma7` bis `ma16`, `mb8` bis `mb10`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
+| Marktgleichgewicht, Vertiefung | geschrieben 2027-01-01 (`ra8` bis `ra15`, `rb6` bis `rb9`); unabhängig geprüft, Befunde eingearbeitet; Abnahme offen |
 | alle anderen | offen, Reihenfolge nach `bedarf.py` |
 
 ### Offene Punkte
@@ -80,6 +81,7 @@ Nach der letzten unabhängigen Prüfung geändert, bei der nächsten Prüfung mi
 - Mehrstufige Zufallsexperimente: `za15` (neuer Kontext, Zahlen und Frage b), `za14` (neuer Kontext und Zahlen), neue Zahlen in `za7`, `za8` a), `za16`, `zb14`
 - Produktlebenszyklus: neue Zahlen in `lb8`, neue Graphen in `la10`, neue Aussage in `la7` b), Punkte in `lb7` c) und e), vorgegebene Stammfunktion in `la16` a)
 - Mehrstufige Produktionsprozesse: neue Zahlen in `ma10` a), `ma15` a), `ma16` b), `mb9` d); neue Fragen in `ma11`, `mb8` e), `mb10` a); neue Punkte in `mb8` bis `mb10`
+- Marktgleichgewicht, Vertiefung: neue Zahlen in `rb7` c); neue Fragen in `ra10`, `ra11` b), `rb8` b) und c); neue Punkte in `rb7` b), `rb9` c)
 
 ## Dateien
 

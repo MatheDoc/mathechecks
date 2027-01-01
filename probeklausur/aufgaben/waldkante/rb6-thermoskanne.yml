@@ -1,0 +1,70 @@
+id: waldkante-rb6-thermoskanne
+kurz: Thermoskanne
+teil: B
+anspruch: 3
+fest: true
+firma: kurz
+aehnlich: [waldkante-rb3-neoprenanzug, waldkante-rb8-tauchmaske]
+einleitung: |
+  Eine neuartige Thermoskanne kommt auf den Markt. Für alle Hersteller und alle Kundinnen und Kunden zusammen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-0{,}04x^2-0{,}8x+96\qquad\text{und}\qquad p_A(x)=0{,}02x^2+x+24.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Zunächst bietet nur die Waldkante GmbH solche Kannen an und verlangt einen höheren Einführungspreis. Danach verkaufen alle Hersteller zum Gleichgewichtspreis. So schöpft die Waldkante GmbH einen Teil der Konsumentenrente ab.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 3
+    text: |
+      Berechnen Sie die Sättigungsmenge und das Marktgleichgewicht.
+
+      [Zur Kontrolle: $x_G\approx22{,}75$ ME, $p_G\approx57{,}10$ GE/ME]
+    loesung: |
+      $-0{,}04x^2-0{,}8x+96=0$ ergibt $x_S=40$ ME ($x=-60$ entfällt). (1 P)
+
+      $-0{,}04x^2-0{,}8x+96=0{,}02x^2+x+24$ ergibt $x_G\approx22{,}75$ ME (negative Lösung entfällt). (1 P)
+
+      $p_G=p_N(x_G)\approx57{,}10$ GE/ME (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__04]
+    punkte: 3
+    text: |
+      Berechnen Sie die Konsumentenrente und erläutern Sie ihre Bedeutung im Sachzusammenhang.
+
+      [Zur Kontrolle: etwa 521 GE]
+    loesung: |
+      $KR=\int_0^{x_G}p_N(x)\,dx-x_G\cdot p_G$ (1 P)
+
+      $\approx521$ GE (1 P)
+
+      So viel sparen die Kundinnen und Kunden insgesamt, wenn alle den Gleichgewichtspreis zahlen, weil manche auch mehr bezahlt hätten. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 3
+    text: |
+      Geplant ist ein Einführungspreis von 70 GE/ME. Berechnen Sie, wie viel Prozent der Konsumentenrente dadurch abgeschöpft werden.
+    loesung: |
+      $p_N(x)=70$ ergibt $x\approx17{,}39$ ME. (1 P)
+
+      Abgeschöpfter Betrag: $17{,}39\cdot(70-57{,}10)\approx224$ GE (1 P)
+
+      $\frac{224}{521}\approx0{,}43$, also etwa 43 % (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 4
+    text: |
+      Bestimmen Sie den Einführungspreis, bei dem der abgeschöpfte Betrag am größten ist, und geben Sie diesen Betrag an.
+    loesung: |
+      $A(x)=x\cdot\left(p_N(x)-57{,}10\right)=-0{,}04x^3-0{,}8x^2+38{,}9x$ (1 P)
+
+      $A'(x)=0$ ergibt $x\approx12{,}53$ ME. Wegen $A^{\prime\prime}(12{,}53)<0$ liegt ein Maximum vor. (1 P)
+
+      Einführungspreis: $p_N(x)\approx79{,}69$ GE/ME (1 P)
+
+      Abgeschöpfter Betrag: $A(12{,}53)\approx283$ GE (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 3
+    text: |
+      Der frühere Verkaufsstart verursacht einmalig Kosten von 200 GE. Ermitteln Sie, bei welchen Einführungspreisen der abgeschöpfte Betrag höher ist als diese Kosten.
+    loesung: |
+      $x\cdot\left(p_N(x)-57{,}10\right)=200$ (1 P)
+
+      Zwischen 0 und $x_G$ liegen die Lösungen $x\approx6{,}16$ ME und $x\approx18{,}26$ ME. (1 P)
+
+      Die zugehörigen Preise sind $p_N(18{,}26)\approx68{,}05$ GE/ME und $p_N(6{,}16)\approx89{,}55$ GE/ME. Der Einführungspreis muss zwischen etwa 68,06 und 89,54 GE/ME liegen. (1 P)

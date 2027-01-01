@@ -15,7 +15,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Ganzrationale ökonomische Funktionen | 6 | 0 | 0 |
 | Ertragsgesetzliche Kostenfunktionen | 6 | 0 | 0 |
 | Marktgleichgewicht - Grundlagen | 3 | 0 | 0 |
-| Marktgleichgewicht - Vertiefung | 6 | 5 | 3 |
+| Marktgleichgewicht - Vertiefung | 6 | 0 | 0 |
 | Regression | 4 | 0 | 1 |
 | Differentialrechnung ganzrationaler Funktionen | 15 | 0 | 0 |
 | Lineare Gleichungssysteme | 5 | 5 | 2 |
@@ -27,7 +27,7 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 | Zinseszinsrechnung | 4 | 0 | 2 |
 | Rentenrechnung | 6 | 0 | 6 |
 | Tilgungsrechnung | 7 | 0 | 7 |
-| **gesamt** | 136 | 20 | 25 |
+| **gesamt** | 136 | 15 | 22 |
 
 ## Binomialverteilung
 
@@ -128,12 +128,12 @@ Ziel: je Check mindestens 3 Aufgaben in jedem Teil, in den er gehört. „Fehlt�
 
 | Nr. | Check | gehört in | vorhanden A | vorhanden B | fehlt A | fehlt B |
 |---|---|---|---|---|---|---|
-| 1 | MGG graphisch (allgemein) | A | 1 | 0 | 2 |  |
-| 2 | MGG berechnen (allgemein) | A und B | 1 | 3 | 2 | – |
-| 3 | KR und PR graphisch | A | 3 | 0 | – |  |
-| 4 | KR und PR berechnen | A und B | 2 | 3 | 1 | – |
-| 5 | Abschöpfung der KR | B | 1 | 1 |  | 2 |
-| 6 | MGG mit Parameter | A und B | 3 | 2 | – | 1 |
+| 1 | MGG graphisch (allgemein) | A | 3 | 0 | – |  |
+| 2 | MGG berechnen (allgemein) | A und B | 5 | 5 | – | – |
+| 3 | KR und PR graphisch | A | 4 | 0 | – |  |
+| 4 | KR und PR berechnen | A und B | 4 | 7 | – | – |
+| 5 | Abschöpfung der KR | B | 1 | 3 |  | – |
+| 6 | MGG mit Parameter | A und B | 5 | 4 | – | – |
 
 ## Regression
 

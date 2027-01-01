@@ -1,0 +1,34 @@
+id: waldkante-ra15-kajakhelm
+kurz: Kajakhelm
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Das Interesse an Kajakhelmen ist nicht immer gleich groß. Für den gesamten Markt, auf dem auch die Waldkante GmbH anbietet, gelten die Nachfragefunktion $p_{N,a}$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_{N,a}(x)=-ax^2+48,\quad a>0,\qquad\text{und}\qquad p_A(x)=3x+20.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Der Wert von $a$ ändert sich von Jahr zu Jahr. Das Diagramm zeigt die Graphen von $p_{N,a}$ für drei Jahre mit $a=\frac{1}{3}$, $a=\frac{3}{4}$ und $a=3$.
+
+  ![Nachfrage nach Kajakhelmen für drei Werte von a](ra15-kajakhelm.png){width=62 %}
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 2
+    text: |
+      Ordnen Sie den Graphen I, II und III die Werte von $a$ zu und begründen Sie Ihre Zuordnung.
+    loesung: |
+      I gehört zu $a=3$, II zu $a=\frac{3}{4}$ und III zu $a=\frac{1}{3}$. (1 P)
+
+      Je größer $a$ ist, desto schneller fällt der Graph und desto kleiner ist die Sättigungsmenge. (1 P)
+
+      Auch richtig: die Sättigungsmengen 4, 8 und 12 ME ablesen und einsetzen
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      In einem anderen Jahr beträgt der Gleichgewichtspreis 32 GE/ME. Bestimmen Sie den zugehörigen Wert von $a$.
+    loesung: |
+      $3x+20=32$, also $x_G=4$ ME (1 P)
+
+      $-a\cdot4^2+48=32$ (1 P)
+
+      $a=1$ (1 P)

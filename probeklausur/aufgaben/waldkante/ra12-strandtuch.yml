@@ -1,0 +1,26 @@
+id: waldkante-ra12-strandtuch
+kurz: Strandtuch
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Strandtücher werden von vielen Herstellern angeboten, auch von der Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-0{,}5x^2-x+c\qquad\text{und}\qquad p_A(x)=3x+18.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Der Wert von $c$ ist nicht bekannt. Die Sättigungsmenge beträgt 10 ME.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 5
+    text: |
+      Berechnen Sie das Marktgleichgewicht.
+    loesung: |
+      Sättigungsmenge: $p_N(10)=-50-10+c=0$ (1 P)
+
+      $c=60$ (1 P)
+
+      $-0{,}5x^2-x+60=3x+18$ ergibt $x^2+8x-84=0$. (1 P)
+
+      $x_1=6$, $x_2=-14$. Nur $x_G=6$ ME ist sinnvoll, weil Mengen nicht negativ sind. (1 P)
+
+      $p_G=p_A(6)=36$ GE/ME (1 P)

@@ -1,0 +1,42 @@
+id: waldkante-ra11-badeschuhe
+kurz: Badeschuhe
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH untersucht den Markt für Badeschuhe. Für alle Hersteller und alle Kundinnen und Kunden zusammen gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-x^2-4x+80\qquad\text{und}\qquad p_A(x)=x^2+2x+24.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Ein Praktikant soll das Marktgleichgewicht berechnen. Seine Rechnung enthält einen Fehler:
+
+  (1) $-x^2-4x+80=x^2+2x+24$
+
+  (2) $x^2+3x-28=0$
+
+  (3) $x_1=4$, $x_2=-7$, also $x_G=4$ ME
+
+  (4) $p_G=p_N(4)=16-16+80=80$ GE/ME
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 3
+    text: |
+      Geben Sie an, in welcher Zeile der Fehler steckt, erklären Sie ihn und berechnen Sie den richtigen Gleichgewichtspreis.
+    loesung: |
+      Der Fehler steckt in Zeile (4). (1 P)
+
+      Das Minuszeichen vor $x^2$ wurde mitquadriert. Richtig ist $-4^2=-16$. (1 P)
+
+      $p_G=-16-16+80=48$ GE/ME (1 P)
+
+      Auch richtig: $p_G=p_A(4)=16+8+24=48$ GE/ME
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 2
+    text: |
+      Begründen Sie ohne Berechnung des Marktgleichgewichts, warum der Gleichgewichtspreis nicht 80 GE/ME sein kann.
+    loesung: |
+      80 GE/ME ist der Höchstpreis, denn $p_N(0)=80$. (1 P)
+
+      Zu diesem Preis kauft niemand mehr Badeschuhe, im Marktgleichgewicht werden aber welche verkauft. (1 P)
+
+      Auch richtig: Beim Preis von 80 GE/ME wird nichts nachgefragt. Angeboten wird aber etwas, weil der Mindestangebotspreis $p_A(0)=24$ niedriger ist.

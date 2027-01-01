@@ -1,0 +1,34 @@
+id: waldkante-ra13-trillerpfeife
+kurz: Trillerpfeife
+teil: A
+anspruch: 2
+firma: kurz
+einleitung: |
+  Die Waldkante GmbH bietet neben vielen anderen Herstellern Trillerpfeifen an. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=-0{,}03x^2-1{,}2x+45\qquad\text{und}\qquad p_A(x)=0{,}06x^2+0{,}4x+20.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Im Marktgleichgewicht werden 10 ME zu einem Preis von 30 GE/ME verkauft.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__04]
+    punkte: 4
+    text: |
+      Berechnen Sie die Produzentenrente und erläutern Sie, was sie für die Hersteller bedeutet.
+    loesung: |
+      $PR=10\cdot30-\int_0^{10}\left(0{,}06x^2+0{,}4x+20\right)dx$ (1 P)
+
+      $=300-\left[0{,}02x^3+0{,}2x^2+20x\right]_0^{10}$ (1 P)
+
+      $=300-(20+20+200)=60$ GE (1 P)
+
+      So viel nehmen die Hersteller insgesamt zusätzlich ein, weil manche auch für weniger als 30 GE/ME verkauft hätten. (1 P)
+
+      Auch richtig: $\int_0^{10}\left(30-p_A(x)\right)dx=\left[10x-0{,}2x^2-0{,}02x^3\right]_0^{10}=60$
+  - checks: [analysis__marktgleichgewicht-vertiefung__04]
+    punkte: 1
+    text: |
+      Geben Sie einen Term an, mit dem sich die Konsumentenrente berechnen lässt.
+    loesung: |
+      $\int_0^{10}p_N(x)\,dx-10\cdot30$ (1 P)
+
+      Auch richtig: $\int_0^{10}\left(p_N(x)-30\right)dx$

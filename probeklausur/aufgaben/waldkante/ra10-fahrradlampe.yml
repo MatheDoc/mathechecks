@@ -1,0 +1,32 @@
+id: waldkante-ra10-fahrradlampe
+kurz: Fahrradlampe
+teil: A
+anspruch: 3
+firma: kurz
+einleitung: |
+  Viele Betriebe stellen Fahrradlampen her, auch die Waldkante GmbH. Für den gesamten Markt gelten die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=90e^{-0{,}2x}\qquad\text{und}\qquad p_A(x)=10e^{0{,}2x}.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 3
+    text: |
+      Berechnen Sie die exakte Gleichgewichtsmenge und den Gleichgewichtspreis.
+    loesung: |
+      $90e^{-0{,}2x}=10e^{0{,}2x}$, also $e^{0{,}4x}=9$ (1 P)
+
+      $x_G=\frac{\ln(9)}{0{,}4}$ ME (1 P)
+
+      Aus $e^{0{,}4x_G}=9$ folgt $e^{0{,}2x_G}=3$, also $p_G=10\cdot3=30$ GE/ME. (1 P)
+
+      Auch richtig: $x_G=5\ln(3)$. Der Preis lässt sich auch mit $p_N$ bestimmen: $\frac{90}{3}=30$.
+  - checks: [analysis__marktgleichgewicht-vertiefung__02]
+    punkte: 2
+    text: |
+      Jemand sagt: „Mit $p_N$ lässt sich nicht ausrechnen, wie viele ME nachgefragt werden, wenn die Lampen verschenkt werden.“ Beurteilen Sie diese Aussage.
+    loesung: |
+      Gesucht wäre die Menge, für die $p_N(x)=0$ gilt (Sättigungsmenge). (1 P)
+
+      $90e^{-0{,}2x}$ ist immer größer als null. Es gibt keine solche Menge, die Aussage ist richtig. (1 P)

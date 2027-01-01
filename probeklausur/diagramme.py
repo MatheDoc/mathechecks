@@ -236,6 +236,21 @@ funktionsgraph(OUT / "ra6-schlitten.png", [Kurve(R_N, "$p_N$"), Kurve(R_A, "$p_A
                flaechen=[Flaeche(oben=R_N, unten=20, von=0, bis=30, name="I"),
                          Flaeche(oben=20, unten=R_A, von=0, bis=30, grau="0.95", name="II"),
                          Flaeche(oben=R_A, von=0, bis=30, grau="0.75", name="III")], **M)
+funktionsgraph(OUT / "ra8-sonnenliege.png",
+               [Kurve(lambda x: 0.1 * x**2 - 5.5 * x + 70, "$p_N$", bis=20, bei_x=2),
+                Kurve(lambda x: 10 + 15 * (x / 10) ** (np.log(7 / 3) / np.log(1.5)), "$p_A$", bis=18, bei_x=17)],
+               xlim=(0, 22), ylim=(0, 75), xhaupt=5, xneben=1, yhaupt=10, yneben=5, **M)
+funktionsgraph(OUT / "ra9-rollkoffer.png",
+               [Kurve(lambda x: 0.125 * (x - 16) * (x - 30), "$p_N$", bis=16, bei_x=1.5),
+                Kurve(lambda x: 10 + 5 / 9 * x**2, "$p_{A1}$", bis=9, bei_x=8), Kurve(lambda x: 5 + 0.1 * x**2, "$p_{A2}$", bei_x=15)],
+               xlim=(0, 18), ylim=(0, 65), xhaupt=2, xneben=1, yhaupt=10, yneben=5, **M)
+funktionsgraph(OUT / "ra14-radhose.png",
+               [Kurve(lambda x: -4 * x + 60, "$p_{N1}$", bis=15, bei_x=4), Kurve(lambda x: 60 * 3 ** (-x / 10), "$p_{N2}$", bei_x=14)],
+               xlim=(0, 16), ylim=(0, 65), xhaupt=2, xneben=1, yhaupt=10, yneben=5, **M)
+funktionsgraph(OUT / "ra15-kajakhelm.png",
+               [Kurve(lambda x: 48 - 3 * x**2, "I", bis=4, bei_x=3), Kurve(lambda x: 48 - 0.75 * x**2, "II", bis=8, bei_x=6),
+                Kurve(lambda x: 48 - x**2 / 3, "III", bis=12, bei_x=9)],
+               xlim=(0, 14), ylim=(0, 55), xhaupt=2, xneben=1, yhaupt=10, yneben=5, **M)
 
 # Differentialrechnung ganzrationaler Funktionen
 funktionsgraph(OUT / "da3-batteriespeicher.png", [Kurve(lambda t: 1 + t * (t - 9) ** 2 / 27, "$S$", bis=12)],

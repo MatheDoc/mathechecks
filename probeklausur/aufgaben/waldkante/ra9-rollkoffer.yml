@@ -1,0 +1,31 @@
+id: waldkante-ra9-rollkoffer
+kurz: Rollkoffer
+teil: A
+anspruch: 2
+firma: kurz
+aehnlich: [waldkante-ga4-gamaschen]
+einleitung: |
+  Die Waldkante GmbH beobachtet den Markt für Rollkoffer. Das Diagramm zeigt für alle Hersteller und alle Kundinnen und Kunden zusammen die Nachfragefunktion $p_N$ sowie die Angebotsfunktion im letzten Jahr, $p_{A1}$, und in diesem Jahr, $p_{A2}$. Die Nachfragefunktion ist in beiden Jahren gleich. Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben.
+
+  ![Markt für Rollkoffer in zwei Jahren](ra9-rollkoffer.png){width=62 %}
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__01]
+    punkte: 3
+    text: |
+      Im Marktgleichgewicht werden in diesem Jahr mehr Rollkoffer verkauft als im letzten Jahr. Untersuchen Sie, ob auch der Umsatz im Marktgleichgewicht gestiegen ist.
+    loesung: |
+      Marktgleichgewicht im letzten Jahr: 6 ME zu 30 GE/ME, in diesem Jahr: 10 ME zu 15 GE/ME (1 P)
+
+      Umsatz: $6\cdot30=180$ GE im letzten Jahr und $10\cdot15=150$ GE in diesem Jahr (1 P)
+
+      Der Umsatz ist nicht gestiegen, sondern um 30 GE gesunken. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__01, analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 2
+    text: |
+      Jemand sagt: „Rollkoffer sind in diesem Jahr billiger, weil sich weniger Menschen dafür interessieren.“ Beurteilen Sie diese Aussage mithilfe des Diagramms.
+    loesung: |
+      Die Aussage ist falsch: Die Nachfragefunktion hat sich nicht geändert, das Interesse ist also gleich geblieben. (1 P)
+
+      Der Graph der Angebotsfunktion liegt tiefer: Die Hersteller bieten jede Menge zu einem niedrigeren Preis an, dadurch sinkt der Gleichgewichtspreis. (1 P)
+
+      Auch richtig: Bei geringerem Interesse würde auch die Menge sinken, sie steigt aber von 6 auf 10 ME.

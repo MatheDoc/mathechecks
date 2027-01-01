@@ -1,0 +1,45 @@
+id: waldkante-rb8-tauchmaske
+kurz: Tauchmaske
+teil: B
+anspruch: 4
+firma: kurz
+aehnlich: [waldkante-rb3-neoprenanzug]
+einleitung: |
+  Für eine Tauchmaske mit eingebauter Kamera gilt auf dem gesamten Markt die Nachfragefunktion $p_N$ mit
+
+  $$p_N(x)=-0{,}05x^2-1{,}5x+130.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Im Marktgleichgewicht werden 30 ME zu einem Preis von 40 GE/ME verkauft. Zunächst bietet nur die Waldkante GmbH solche Tauchmasken an. Sie senkt den Preis in Stufen: Wer bereit ist, den Preis einer Stufe zu zahlen, kauft sofort. Danach verkaufen alle Hersteller zum Gleichgewichtspreis. So schöpft die Waldkante GmbH einen Teil der Konsumentenrente ab.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 3
+    text: |
+      Die Waldkante GmbH verlangt zuerst 100 GE/ME und danach 70 GE/ME. Berechnen Sie den Betrag, der dadurch insgesamt abgeschöpft wird.
+    loesung: |
+      $p_N(x)=100$ ergibt $x\approx13{,}72$ ME, $p_N(x)=70$ ergibt $x\approx22{,}75$ ME. (1 P)
+
+      Zu 70 GE/ME werden also noch $22{,}75-13{,}72=9{,}03$ ME verkauft. (1 P)
+
+      $13{,}72\cdot(100-40)+9{,}03\cdot(70-40)\approx1\,094$ GE (1 P)
+
+      Auch richtig: $13{,}72\cdot(100-70)+22{,}75\cdot(70-40)\approx1\,094$
+  - checks: [analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 4
+    text: |
+      Geplant sind genau zwei Stufen. Der Preis der ersten steht mit 100 GE/ME fest, der Preis der zweiten noch nicht. Bestimmen Sie den Preis der zweiten Stufe, bei dem insgesamt am meisten abgeschöpft wird.
+    loesung: |
+      In der ersten Stufe werden $x_1\approx13{,}72$ ME verkauft, weil $p_N(x_1)=100$ gilt. (1 P)
+
+      Ist $x$ die Menge beider Stufen zusammen, wird in der zweiten Stufe $B(x)=(x-13{,}72)\cdot\left(p_N(x)-40\right)$ abgeschöpft. (1 P)
+
+      $B'(x)=0$ ergibt zwischen 13,72 und 30 die Lösung $x\approx22{,}26$ ME. Dort liegt ein Maximum vor, weil $B^{\prime\prime}(22{,}26)<0$ ist. (1 P)
+
+      Preis der zweiten Stufe: $p_N(x)\approx71{,}8$ GE/ME (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__05]
+    punkte: 2
+    text: |
+      Jemand sagt: „Auch mit noch so vielen Preisstufen lassen sich keine 2 000 GE abschöpfen.“ Prüfen Sie diese Aussage.
+    loesung: |
+      $KR=\int_0^{30}p_N(x)\,dx-30\cdot40=1\,575$ GE (1 P)
+
+      Mehr als die gesamte Konsumentenrente lässt sich nicht abschöpfen, denn niemand zahlt mehr, als er zu zahlen bereit ist. Die Aussage ist richtig. (1 P)

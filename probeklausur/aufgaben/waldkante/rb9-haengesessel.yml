@@ -1,0 +1,50 @@
+id: waldkante-rb9-haengesessel
+kurz: Hängesessel
+teil: B
+anspruch: 4
+firma: kurz
+aehnlich: [waldkante-rb5-kletterseil]
+einleitung: |
+  Die Hersteller von Hängesesseln, darunter die Waldkante GmbH, möchten gemeinsam mehr verkaufen. Für den gesamten Markt gelten zurzeit die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ mit
+
+  $$p_N(x)=120e^{-0{,}04x}\qquad\text{und}\qquad p_A(x)=0{,}5x+20.$$
+
+  Dabei ist $x$ die Menge in Mengeneinheiten (ME), die Preise sind in Geldeinheiten pro Mengeneinheit (GE/ME) angegeben. Zwei Maßnahmen stehen zur Wahl. Mit beiden sollen im Marktgleichgewicht 35 ME verkauft werden:
+
+  - Werbung: Die Nachfragefunktion ändert sich zu $p_{N,a}$ mit $p_{N,a}(x)=a\cdot e^{-0{,}04x}$, die Angebotsfunktion bleibt gleich.
+  - Neue Maschinen: Die Angebotsfunktion ändert sich zu $p_{A,k}$ mit $p_{A,k}(x)=0{,}5x+k$, die Nachfragefunktion bleibt gleich.
+teilaufgaben:
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie den Wert von $a$, den die Werbung erreichen muss, und geben Sie seine Bedeutung für den Markt an.
+    loesung: |
+      $a\cdot e^{-0{,}04\cdot35}=0{,}5\cdot35+20=37{,}5$ (1 P)
+
+      $a\approx152{,}07$ (1 P)
+
+      $a$ ist der Höchstpreis in GE/ME. Die Werbung muss ihn von 120 auf etwa 152,07 GE/ME steigern. (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 3
+    text: |
+      Bestimmen Sie den Wert von $k$, der mit neuen Maschinen erreicht werden muss, und den Preis pro ME, den die Kundinnen und Kunden dann bezahlen.
+    loesung: |
+      Preis: $p_N(35)\approx29{,}59$ GE/ME (1 P)
+
+      $0{,}5\cdot35+k=29{,}59$ (1 P)
+
+      $k\approx12{,}09$ (1 P)
+  - checks: [analysis__marktgleichgewicht-vertiefung__04, analysis__marktgleichgewicht-vertiefung__06]
+    punkte: 4
+    text: |
+      Mit Werbung ist der Gleichgewichtspreis höher als mit neuen Maschinen. Jemand schließt daraus: „Dann ist mit Werbung auch die Produzentenrente größer.“ Prüfen Sie diese Aussage.
+    loesung: |
+      Werbung: $p_G=37{,}5$ GE/ME, $PR=35\cdot37{,}5-\int_0^{35}(0{,}5x+20)\,dx=306{,}25$ GE (1 P)
+
+      Neue Maschinen: $p_G=p_N(35)\approx29{,}59$ GE/ME und $k\approx29{,}59-17{,}5=12{,}09$ (1 P)
+
+      $PR=35\cdot29{,}59-\int_0^{35}(0{,}5x+12{,}09)\,dx\approx306{,}25$ GE (1 P)
+
+      Die Produzentenrente ist in beiden Fällen gleich groß, die Aussage ist falsch. (1 P)
+
+      Auch richtig: Die Produzentenrente ist jeweils ein Dreieck mit der Breite 35 ME und der Höhe $0{,}5\cdot35=17{,}5$ GE/ME, unabhängig von $a$ und $k$ (Dreieck, Höhe, Unabhängigkeit und Urteil je ein Punkt).
