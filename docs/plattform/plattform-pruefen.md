@@ -42,6 +42,7 @@ Schwere: **kritisch** (falsch, Sackgasse), **wichtig** (Umweg, Missverständnis,
 - **Handy:** Tipps, Beispiel und Rechner im Menü „⋮“, keine feste Fußleiste, weil sie Höhe kostet; nach einem Fehler führt „Tipps ansehen“ direkt hin (2026-12-30). Das Arbeitsblatt fehlt am Handy in der Modulliste, es ist zum Drucken da.
 - **Rundung:** Aufgaben nennen keine Stellenzahl. In der Stochastik gelten 4 Nachkommastellen, wer stärker rundet, merkt es beim Prüfen. Kein Prozentzeichen neben dem Feld; Prozenteingaben zählen (2026-12-30).
 - **Wörter im Zahlenfeld:** Ins Feld gehört nur die Zahl, auch als Bruch oder mit %. `376-mal`, `ca. 376` und `5 ME` zählen nicht (2026-12-31).
+- **Zinssatz im Training:** `5`, `5 %` und `0,05` zählen. Vor dem Feld steht nicht, welche Größe gesucht ist, das soll man selbst erkennen; das €-Zeichen darf am Handy allein umbrechen (2027-01-01).
 - **Tausenderpunkt:** `57.240` zählt nicht, `57 240` schon. Die Trainingsseite weist nicht darauf hin (2026-12-31).
 - **Lange Formeln am Handy:** Sie lassen sich in Antwortkarten waagerecht wischen (2026-12-31).
 - **Wertung:** Ein Feld, das erst im zweiten Versuch stimmt, zählt halb (`quoten.md`).

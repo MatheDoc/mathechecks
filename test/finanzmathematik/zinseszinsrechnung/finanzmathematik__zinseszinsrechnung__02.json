@@ -55,11 +55,11 @@
             "fehler": ["Ohne Zuordnung ist unklar, was berechnet werden soll", "Es wird nur nach der konkret gesuchten Größe aufgelöst", "Zahlen haben unterschiedliche Bedeutung und Einheit"]
         },
         {
-            "frage": "Die Rechnung für die Laufzeit liefert \\(n=\\log_{1{,}04}(1{,}39)\\approx 8{,}3962\\). Wie lautet der Antwortsatz?",
+            "frage": "Die Rechnung für die Laufzeit liefert \\(n=\\log_{1{,}04}(1{,}39)\\approx 8{,}3962\\). Wie lautet der Antwortsatz, gerundet auf zwei Nachkommastellen?",
             "antworten": ["Die Laufzeit beträgt etwa 8,40 Jahre.", "Die Laufzeit beträgt 8 Jahre.", "Die Laufzeit beträgt 9 Jahre.", "Das Ergebnis ist falsch, \\(n\\) muss ganzzahlig sein."],
             "fehler": ["Abgerundet statt auf zwei Nachkommastellen gerundet", "Aufgerundet statt auf zwei Nachkommastellen gerundet", "Nicht ganzzahlige Laufzeiten sind sinnvoll und werden als Kommazahl angegeben"],
             "vorlage": {
-                "frage": "Die Rechnung für die Laufzeit liefert \\(n=\\log_{[[q]]}([[f]])\\approx [[n4]]\\). Wie lautet der Antwortsatz?",
+                "frage": "Die Rechnung für die Laufzeit liefert \\(n=\\log_{[[q]]}([[f]])\\approx [[n4]]\\). Wie lautet der Antwortsatz, gerundet auf zwei Nachkommastellen?",
                 "antworten": ["Die Laufzeit beträgt etwa [[n2t]] Jahre.","Die Laufzeit beträgt [[fl]] Jahre.","Die Laufzeit beträgt [[ce]] Jahre.","Das Ergebnis ist falsch, \\(n\\) muss ganzzahlig sein."]
             },
             "varianten": [
@@ -74,7 +74,7 @@
             ]
         },
         {
-            "frage": "Ein Ergebnis für den Zinssatz lautet \\(q = 1{,}0333\\). Wie lautet der Antwortsatz?",
+            "frage": "Die Rechnung liefert den Zinsfaktor \\(q = 1{,}0333\\). Wie lautet der Antwortsatz?",
             "antworten": ["Der Zinssatz beträgt etwa 3,33 %.", "Der Zinssatz beträgt etwa 1,03 %.", "Der Zinssatz beträgt etwa 103,33 %.", "Der Zinssatz beträgt etwa 0,33 %."],
             "fehler": ["Zinsfaktor mit Zinssatz verwechselt", "Die 1 nicht abgezogen", "Kommastelle falsch gesetzt"]
         }

@@ -76,13 +76,15 @@ def numerical_finanz_geld(value: float, points: int = 1, decimal_comma: bool = T
 
 
 def numerical_finanz_zinssatz(value: float, points: int = 1, decimal_comma: bool = True) -> str:
-    return numerical(
+    """Zinssatz in Prozent; die Kennung „:%“ lässt im Training auch die Dezimalzahl zu (0,05 für 5)."""
+    feld = numerical(
         value=value,
         tolerance=FINANZ_ZINSSATZ_TOLERANCE,
         points=points,
         decimals=FINANZ_ZINSSATZ_DECIMALS,
         decimal_comma=decimal_comma,
     )
+    return f"{feld[:-1]}:%}}"
 
 
 def numerical_finanz_laufzeit(value: float, points: int = 1, decimal_comma: bool = True) -> str:

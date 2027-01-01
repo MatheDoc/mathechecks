@@ -19,8 +19,8 @@ import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, record
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261231-recall";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261227-umbau";
 import { gruppiereZahltext, zahlDe } from "../utils/zahlformat.js";
-import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20270102-eingabetaste";
-import { parseBruch } from "../../../../aufgaben/runtime/answers.js?v=20270102-kurven";
+import { haltDieLinkeSpalte } from "../../../../aufgaben/runtime/task-render.js?v=20270102-zinssatz";
+import { parseBruch } from "../../../../aufgaben/runtime/answers.js?v=20270102-zinssatz";
 
 
 const PHASES = [

@@ -22,7 +22,6 @@ from aufgaben.generators.finanzmathematik.shared import (
     p_of,
     prozent,
     q_of,
-    sample_kapital,
     sample_zinssatz,
     schoen,
 )
@@ -48,7 +47,7 @@ class ZinssatzwechselGenerator(TaskGenerator):
 
     def _build(self, rng: random.Random, sz: Szenario, typ: str) -> Task | None:
         stufe = sz.stufe
-        k0 = sample_kapital(rng, stufe)
+        k0 = sz.anlagekapital(rng)
         p1 = sample_zinssatz(rng)
         p2 = sample_zinssatz(rng, ohne=p1)
         n1 = rng.randint(2, 8)
@@ -89,13 +88,13 @@ class ZinssatzwechselGenerator(TaskGenerator):
             if k1 <= k0:
                 return None
             intro = (
-                f"{S} legt {geld(k0)} {zweck} an. In den ersten {n1} Jahren wird das Kapital mit einem zunächst "
-                f"unbekannten Zinssatz verzinst, anschließend {n2} Jahre lang mit {prozent(p2)}. "
+                f"{S} legt {geld(k0)} {zweck} an. In den ersten {n1} Jahren wird das Kapital mit einem festen "
+                f"Zinssatz verzinst, anschließend {n2} Jahre lang mit {prozent(p2)}. "
                 f"Nach insgesamt {gesamt} Jahren beträgt das Guthaben {geld(kn)}."
             )
             return Task(
                 einleitung=intro,
-                fragen=[_Q_ZWISCHEN, "Mit welchem Zinssatz wurde das Kapital in der ersten Zinsphase verzinst?"],
+                fragen=[_Q_ZWISCHEN, "Mit welchem Zinssatz wird das Kapital in der ersten Zinsphase verzinst?"],
                 antworten=[numerical_finanz_geld(k1), numerical_finanz_zinssatz(p_of((k1 / k0) ** (1.0 / n1)))],
             )
 
@@ -110,7 +109,7 @@ class ZinssatzwechselGenerator(TaskGenerator):
             )
             return Task(
                 einleitung=intro,
-                fragen=[_Q_ZWISCHEN, "Mit welchem Zinssatz wurde das Kapital in der zweiten Zinsphase verzinst?"],
+                fragen=[_Q_ZWISCHEN, "Mit welchem Zinssatz wird das Kapital in der zweiten Zinsphase verzinst?"],
                 antworten=[numerical_finanz_geld(k1), numerical_finanz_zinssatz(p_of((kn / k1) ** (1.0 / n2)))],
             )
 
@@ -127,7 +126,7 @@ class ZinssatzwechselGenerator(TaskGenerator):
             )
             return Task(
                 einleitung=intro,
-                fragen=[_Q_ZWISCHEN, "Wie viele Jahre dauerte die erste Zinsphase?"],
+                fragen=[_Q_ZWISCHEN, "Wie viele Jahre dauert die erste Zinsphase?"],
                 antworten=[numerical_finanz_geld(k1), numerical_finanz_laufzeit(n1_antwort)],
             )
 

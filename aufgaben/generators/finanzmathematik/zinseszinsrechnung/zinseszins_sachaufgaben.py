@@ -48,7 +48,7 @@ _T_N = (
 
 
 def _fill(template: str, sz: Szenario, **werte: str) -> str:
-    return template.format(S=sz.subjekt, pron=sz.pron, zweck=sz.zweck_anlage, **werte)
+    return template.format(S=sz.pron.capitalize(), pron=sz.pron, zweck=sz.zweck_anlage, **werte)
 
 
 class ZinseszinsSachaufgabenGenerator(TaskGenerator):

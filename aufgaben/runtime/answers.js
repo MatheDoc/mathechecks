@@ -174,9 +174,11 @@ function evaluateNumerical(raw, userValue) {
     const passt = (wert) => Math.abs(wert - expected) <= tolerance + 1e-12;
     // Wahrscheinlichkeiten und Anteile auch in Prozent: „12,34 %“ zählt wie 0,1234.
     const alsAnteil = expected >= 0 && expected <= 1 && PROZENT_EINGABE.test(String(userValue));
+    // Zinssätze (Kennung „:%“ am Feld) auch als Dezimalzahl: „0,05“ zählt wie 5 oder „5 %“.
+    const alsDezimalzahl = /:%$/.test(String(raw).trim()) && !PROZENT_EINGABE.test(String(userValue));
 
     return {
-        isCorrect: passt(entered) || (alsAnteil && passt(entered / 100)),
+        isCorrect: passt(entered) || (alsAnteil && passt(entered / 100)) || (alsDezimalzahl && passt(entered * 100)),
         isComplete: true,
         expected,
     };
